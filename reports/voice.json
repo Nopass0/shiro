@@ -1,0 +1,212 @@
+{
+  "choice": "vs1",
+  "basis": "lowest word errors among adapted trials, small model",
+  "trials": {
+    "synthbase": {
+      "threads": 2,
+      "phrases": 12,
+      "init_ms": 201.19264200002362,
+      "first_ms_p50": 148.64999999999998,
+      "first_ms_p95": 169.405,
+      "rtf": 0.3066175567185817,
+      "errors": 6,
+      "words": 82,
+      "wer": 0.07317073170731707,
+      "similarity": 0.21083340855936208,
+      "target_leave_one_out": 0.634230375289917,
+      "reference": "6 held-out phrases, CAM++ cosine. T-One greedy ASR. Synthetic speech only."
+    },
+    "vs1": {
+      "threads": 2,
+      "phrases": 12,
+      "init_ms": 255.18141999964428,
+      "first_ms_p50": 161.39999999999998,
+      "first_ms_p95": 178.865,
+      "rtf": 0.3172908015555719,
+      "errors": 7,
+      "words": 82,
+      "wer": 0.08536585365853659,
+      "similarity": 0.4211394314964612,
+      "target_leave_one_out": 0.634230375289917,
+      "reference": "6 held-out phrases, CAM++ cosine. T-One greedy ASR. Synthetic speech only."
+    },
+    "vs2": {
+      "threads": 2,
+      "phrases": 12,
+      "init_ms": 250.29376200018305,
+      "first_ms_p50": 171.05,
+      "first_ms_p95": 182.605,
+      "rtf": 0.3539979984980844,
+      "errors": 9,
+      "words": 82,
+      "wer": 0.10975609756097561,
+      "similarity": 0.4163898900151253,
+      "target_leave_one_out": 0.634230375289917,
+      "reference": "6 held-out phrases, CAM++ cosine. T-One greedy ASR. Synthetic speech only."
+    },
+    "vs3": {
+      "threads": 2,
+      "phrases": 12,
+      "init_ms": 347.05781599996044,
+      "first_ms_p50": 163.0,
+      "first_ms_p95": 208.39999999999995,
+      "rtf": 0.35296614641334156,
+      "errors": 10,
+      "words": 82,
+      "wer": 0.12195121951219512,
+      "similarity": 0.4525883197784424,
+      "target_leave_one_out": 0.634230375289917,
+      "reference": "6 held-out phrases, CAM++ cosine. T-One greedy ASR. Synthetic speech only."
+    },
+    "vs4": {
+      "threads": 2,
+      "phrases": 12,
+      "init_ms": 191.67876899973635,
+      "first_ms_p50": 128.65,
+      "first_ms_p95": 188.765,
+      "rtf": 0.3338821866432842,
+      "errors": 12,
+      "words": 82,
+      "wer": 0.14634146341463414,
+      "similarity": 0.427596074839433,
+      "target_leave_one_out": 0.634230375289917,
+      "reference": "6 held-out phrases, CAM++ cosine. T-One greedy ASR. Synthetic speech only."
+    },
+    "vs5": {
+      "threads": 2,
+      "phrases": 12,
+      "init_ms": 215.89357900029427,
+      "first_ms_p50": 147.14999999999998,
+      "first_ms_p95": 199.905,
+      "rtf": 0.34494071619270167,
+      "errors": 8,
+      "words": 82,
+      "wer": 0.0975609756097561,
+      "similarity": 0.4363123153646787,
+      "target_leave_one_out": 0.634230375289917,
+      "reference": "6 held-out phrases, CAM++ cosine. T-One greedy ASR. Synthetic speech only."
+    }
+  },
+  "examples": [
+    {
+      "text": "Как прошёл твой день?",
+      "heard": "как прошел твой день",
+      "words": 4,
+      "errors": 0,
+      "seconds": 2.368,
+      "rtf": 0.341945829814148,
+      "first_ms": 161.7,
+      "similarity": 0.2879467308521271
+    },
+    {
+      "text": "Я нашла ещё два окна. Какое из них открыть?",
+      "heard": "я нашла еще два окна какой из них открыть",
+      "words": 9,
+      "errors": 1,
+      "seconds": 5.2985,
+      "rtf": 0.3536289585732318,
+      "first_ms": 161.1,
+      "similarity": 0.49555134773254395
+    },
+    {
+      "text": "Мне нужно немного времени, чтобы прочитать все письма.",
+      "heard": "мне нужно немного времени чтобы прочитать все письма",
+      "words": 8,
+      "errors": 0,
+      "seconds": 4.208,
+      "rtf": 0.3079907970532154,
+      "first_ms": 132.0,
+      "similarity": 0.48551610112190247
+    },
+    {
+      "text": "Предлагаю начать с самого простого.",
+      "heard": "предлагаю начать с самого простого",
+      "words": 5,
+      "errors": 0,
+      "seconds": 3.024,
+      "rtf": 0.3393281421959047,
+      "first_ms": 115.0,
+      "similarity": 0.4804444909095764
+    },
+    {
+      "text": "Ты можешь остановить меня в любой момент.",
+      "heard": "ты можешь остановить меня в любый момент",
+      "words": 7,
+      "errors": 1,
+      "seconds": 3.28,
+      "rtf": 0.33744983048777394,
+      "first_ms": 122.5,
+      "similarity": 0.43375861644744873
+    },
+    {
+      "text": "В верхнем левом углу находится поле для поиска.",
+      "heard": "в верхнем ревом углу находится пояс для поиска",
+      "words": 8,
+      "errors": 2,
+      "seconds": 3.76,
+      "rtf": 0.3470611827128052,
+      "first_ms": 174.9,
+      "similarity": 0.4736028015613556
+    },
+    {
+      "text": "Я Шира. Сегодня мы будем работать вместе.",
+      "heard": "ещера сегодня мы будем работать вместе",
+      "words": 7,
+      "errors": 2,
+      "seconds": 4.8825,
+      "rtf": 0.29811733230928167,
+      "first_ms": 173.2,
+      "similarity": 0.3490493595600128
+    },
+    {
+      "text": "Давай перейдём к следующему вопросу.",
+      "heard": "давай перейдем к следующему вопросу",
+      "words": 5,
+      "errors": 0,
+      "seconds": 3.248,
+      "rtf": 0.3053410560344308,
+      "first_ms": 155.7,
+      "similarity": 0.4676187336444855
+    },
+    {
+      "text": "Посмотри, какая хорошая погода за окном!",
+      "heard": "посмотри какая хорошая погода за окном",
+      "words": 6,
+      "errors": 0,
+      "seconds": 3.968,
+      "rtf": 0.3174625136088181,
+      "first_ms": 178.1,
+      "similarity": 0.396121084690094
+    },
+    {
+      "text": "Сейчас я не слышу твой голос. Проверь микрофон.",
+      "heard": "сейчас я не слышу твой голос проверь микрофон",
+      "words": 8,
+      "errors": 0,
+      "seconds": 5.2345,
+      "rtf": 0.3171190895023257,
+      "first_ms": 126.3,
+      "similarity": 0.332976758480072
+    },
+    {
+      "text": "Сначала я выделю текст, а затем скопирую его.",
+      "heard": "сначала я выделю текст а затем скопирую его",
+      "words": 8,
+      "errors": 0,
+      "seconds": 4.144,
+      "rtf": 0.29917528233586627,
+      "first_ms": 172.4,
+      "similarity": 0.4213179051876068
+    },
+    {
+      "text": "Отлично! У нас получилось с первой попытки.",
+      "heard": "отлично у нас получилось первой попытки",
+      "words": 7,
+      "errors": 1,
+      "seconds": 4.9145,
+      "rtf": 0.3004442734764616,
+      "first_ms": 179.8,
+      "similarity": 0.42976924777030945
+    }
+  ]
+}

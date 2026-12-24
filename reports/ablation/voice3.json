@@ -1,0 +1,119 @@
+{
+  "train": 56,
+  "valid": 6,
+  "train_seconds": 201.01,
+  "valid_seconds": 23.07,
+  "source": "4c15e4bfdf00afb01eb7c87f08f5310985bfda7b7b815e717f754e5fac577e7c",
+  "seed": 310,
+  "mode": "full",
+  "optimizer": "shira",
+  "lr": 0.00038,
+  "style": 0.04,
+  "batch": 6,
+  "trainable": 2467648,
+  "history": [
+    {
+      "step": 0,
+      "seconds": 0.71,
+      "kl": -0.0222023,
+      "logmel": 0.9116349,
+      "similarity": 0.1620019,
+      "target_similarity": 0.6882815,
+      "score": 0.7822901
+    },
+    {
+      "step": 100,
+      "seconds": 6.57,
+      "kl": -0.0863202,
+      "logmel": 0.7266095,
+      "similarity": 0.3738089,
+      "target_similarity": 0.6882815,
+      "score": 0.4619114
+    },
+    {
+      "step": 200,
+      "seconds": 12.43,
+      "kl": -0.0946513,
+      "logmel": 0.7017708,
+      "similarity": 0.4308236,
+      "target_similarity": 0.6882815,
+      "score": 0.408318
+    },
+    {
+      "step": 300,
+      "seconds": 18.55,
+      "kl": -0.0961396,
+      "logmel": 0.6892783,
+      "similarity": 0.4103531,
+      "target_similarity": 0.6882815,
+      "score": 0.4027406
+    },
+    {
+      "step": 400,
+      "seconds": 24.06,
+      "kl": -0.0976015,
+      "logmel": 0.6782575,
+      "similarity": 0.4291263,
+      "target_similarity": 0.6882815,
+      "score": 0.3836752
+    },
+    {
+      "step": 500,
+      "seconds": 29.46,
+      "kl": -0.0999221,
+      "logmel": 0.6729064,
+      "similarity": 0.4415553,
+      "target_similarity": 0.6882815,
+      "score": 0.371548
+    },
+    {
+      "step": 600,
+      "seconds": 35.06,
+      "kl": -0.1009506,
+      "logmel": 0.6670858,
+      "similarity": 0.4249233,
+      "target_similarity": 0.6882815,
+      "score": 0.37131
+    },
+    {
+      "step": 700,
+      "seconds": 40.69,
+      "kl": -0.1024583,
+      "logmel": 0.6634161,
+      "similarity": 0.4505617,
+      "target_similarity": 0.6882815,
+      "score": 0.3565736
+    },
+    {
+      "step": 800,
+      "seconds": 47.3,
+      "kl": -0.1034422,
+      "logmel": 0.6620484,
+      "similarity": 0.4580583,
+      "target_similarity": 0.6882815,
+      "score": 0.3514417
+    },
+    {
+      "step": 900,
+      "seconds": 53.63,
+      "kl": -0.10384,
+      "logmel": 0.6596415,
+      "similarity": 0.4816979,
+      "target_similarity": 0.6882815,
+      "score": 0.3397742
+    },
+    {
+      "step": 1000,
+      "seconds": 59.59,
+      "kl": -0.1044099,
+      "logmel": 0.6571669,
+      "similarity": 0.4837541,
+      "target_similarity": 0.6882815,
+      "score": 0.3360721
+    }
+  ],
+  "best_step": 1000,
+  "sha256": "a4296c3059e5e8d130494c78d1eb3c4588ed7e79909927ce5d6beefee5861133",
+  "opt_bytes": 4992116,
+  "peak_memory": 1909502976
+}
