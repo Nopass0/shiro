@@ -1,0 +1,583 @@
+{
+  "source": "seamon67/D3-Omni-Mini",
+  "initial_embedding_sha256": "04addac82182539d33d70b429d45442e2ce6212699da105e7f71132be0ac0e2c",
+  "word_count": 1069,
+  "token_rows": 1218,
+  "used_buckets": 2792,
+  "selection": "lowest validation CE over 5 paired seeds and 3 initializers. Separate hand-written queries evaluated only on the winner and existing model.",
+  "mean": {
+    "random": 0.9147333264350891,
+    "d3": 0.9123666763305665,
+    "shuffled": 0.9148666620254516
+  },
+  "winner": {
+    "seed": 100,
+    "method": "d3",
+    "val_best_step": 160,
+    "validation_loss": 0.2660086452960968,
+    "validation_accuracy": 0.9278333187103271
+  },
+  "template_accuracy": 0.9243055555555556,
+  "challenge_baseline": 70,
+  "challenge_correct": 70,
+  "challenge_size": 90,
+  "trials": [
+    {
+      "seed": 23,
+      "method": "random",
+      "val_best_step": 140,
+      "validation_loss": 0.37123847007751465,
+      "validation_accuracy": 0.9013333320617676
+    },
+    {
+      "seed": 23,
+      "method": "d3",
+      "val_best_step": 140,
+      "validation_loss": 0.30435749888420105,
+      "validation_accuracy": 0.9141666889190674
+    },
+    {
+      "seed": 23,
+      "method": "shuffled",
+      "val_best_step": 140,
+      "validation_loss": 0.3816663920879364,
+      "validation_accuracy": 0.8985000252723694
+    },
+    {
+      "seed": 62,
+      "method": "random",
+      "val_best_step": 140,
+      "validation_loss": 0.2764500379562378,
+      "validation_accuracy": 0.9259999990463257
+    },
+    {
+      "seed": 62,
+      "method": "d3",
+      "val_best_step": 140,
+      "validation_loss": 0.3078072965145111,
+      "validation_accuracy": 0.9083333611488342
+    },
+    {
+      "seed": 62,
+      "method": "shuffled",
+      "val_best_step": 140,
+      "validation_loss": 0.2857140898704529,
+      "validation_accuracy": 0.9113333225250244
+    },
+    {
+      "seed": 100,
+      "method": "random",
+      "val_best_step": 160,
+      "validation_loss": 0.3109149932861328,
+      "validation_accuracy": 0.9238333106040955
+    },
+    {
+      "seed": 100,
+      "method": "d3",
+      "val_best_step": 160,
+      "validation_loss": 0.2660086452960968,
+      "validation_accuracy": 0.9278333187103271
+    },
+    {
+      "seed": 100,
+      "method": "shuffled",
+      "val_best_step": 160,
+      "validation_loss": 0.2820987403392792,
+      "validation_accuracy": 0.9319999814033508
+    },
+    {
+      "seed": 250,
+      "method": "random",
+      "val_best_step": 120,
+      "validation_loss": 0.3517087399959564,
+      "validation_accuracy": 0.9086666703224182
+    },
+    {
+      "seed": 250,
+      "method": "d3",
+      "val_best_step": 160,
+      "validation_loss": 0.322832852602005,
+      "validation_accuracy": 0.906000018119812
+    },
+    {
+      "seed": 250,
+      "method": "shuffled",
+      "val_best_step": 160,
+      "validation_loss": 0.38520872592926025,
+      "validation_accuracy": 0.9136666655540466
+    },
+    {
+      "seed": 780,
+      "method": "random",
+      "val_best_step": 120,
+      "validation_loss": 0.33451563119888306,
+      "validation_accuracy": 0.9138333201408386
+    },
+    {
+      "seed": 780,
+      "method": "d3",
+      "val_best_step": 260,
+      "validation_loss": 0.2997209131717682,
+      "validation_accuracy": 0.9054999947547913
+    },
+    {
+      "seed": 780,
+      "method": "shuffled",
+      "val_best_step": 220,
+      "validation_loss": 0.33041679859161377,
+      "validation_accuracy": 0.918833315372467
+    }
+  ],
+  "challenge": [
+    {
+      "query": "Нажми, пожалуйста, на синюю кнопку «Резерв»",
+      "expected": "CLICK",
+      "predicted": "CLICK"
+    },
+    {
+      "query": "Ткни мышкой по колокольчику",
+      "expected": "CLICK",
+      "predicted": "CLICK"
+    },
+    {
+      "query": "Выбери пункт с тремя точками",
+      "expected": "CLICK",
+      "predicted": "CLICK"
+    },
+    {
+      "query": "Жми на имя профиля",
+      "expected": "CLICK",
+      "predicted": "CLICK"
+    },
+    {
+      "query": "Щёлкни слева по надписи «Далее»",
+      "expected": "CLICK",
+      "predicted": "CLICK"
+    },
+    {
+      "query": "Сделай два щелчка по корзине",
+      "expected": "DOUBLE",
+      "predicted": "DOUBLE"
+    },
+    {
+      "query": "Открой папку двойным щелчком",
+      "expected": "DOUBLE",
+      "predicted": "CLICK"
+    },
+    {
+      "query": "Кликни на документ дважды",
+      "expected": "DOUBLE",
+      "predicted": "DOUBLE"
+    },
+    {
+      "query": "Жми по «Отчёт» два раза",
+      "expected": "DOUBLE",
+      "predicted": "DOUBLE"
+    },
+    {
+      "query": "Двойное нажатие на значок компьютера",
+      "expected": "DOUBLE",
+      "predicted": "DOUBLE"
+    },
+    {
+      "query": "Набери в строке «Мария»",
+      "expected": "TYPE",
+      "predicted": "TYPE"
+    },
+    {
+      "query": "Впечатай сюда «Москва»",
+      "expected": "TYPE",
+      "predicted": "TYPE"
+    },
+    {
+      "query": "Печатай «два слова»",
+      "expected": "TYPE",
+      "predicted": "TYPE"
+    },
+    {
+      "query": "Впиши в поле города «Омск»",
+      "expected": "TYPE",
+      "predicted": "TYPE"
+    },
+    {
+      "query": "В графе «Фамилия» напечатай «Климов»",
+      "expected": "TYPE",
+      "predicted": "TYPE"
+    },
+    {
+      "query": "Сдвинь эту страничку вниз",
+      "expected": "SCROLL_DOWN",
+      "predicted": "SCROLL_DOWN"
+    },
+    {
+      "query": "Пролистни к концу",
+      "expected": "SCROLL_DOWN",
+      "predicted": "SCROLL_UP"
+    },
+    {
+      "query": "Хочу опуститься по странице пониже",
+      "expected": "SCROLL_DOWN",
+      "predicted": "CLICK"
+    },
+    {
+      "query": "Спустись вниз на экран",
+      "expected": "SCROLL_DOWN",
+      "predicted": "SCROLL_DOWN"
+    },
+    {
+      "query": "Прокрути к низу списка",
+      "expected": "SCROLL_DOWN",
+      "predicted": "SCROLL_DOWN"
+    },
+    {
+      "query": "Подними страницу на один экран",
+      "expected": "SCROLL_UP",
+      "predicted": "ASK"
+    },
+    {
+      "query": "Чуть вверх, пожалуйста",
+      "expected": "SCROLL_UP",
+      "predicted": "SCROLL_UP"
+    },
+    {
+      "query": "Вернись к началу списка",
+      "expected": "SCROLL_UP",
+      "predicted": "SCROLL_UP"
+    },
+    {
+      "query": "Хочу прокрутить повыше",
+      "expected": "SCROLL_UP",
+      "predicted": "SCROLL_UP"
+    },
+    {
+      "query": "Пролистни к самому верху",
+      "expected": "SCROLL_UP",
+      "predicted": "SCROLL_UP"
+    },
+    {
+      "query": "Зажми контрол и нажми эф",
+      "expected": "KEY",
+      "predicted": "CLICK"
+    },
+    {
+      "query": "Нажимай на Tab",
+      "expected": "KEY",
+      "predicted": "KEY"
+    },
+    {
+      "query": "Вызови поиск сочетанием Ctrl+F",
+      "expected": "KEY",
+      "predicted": "SEARCH"
+    },
+    {
+      "query": "Дай команду Escape",
+      "expected": "KEY",
+      "predicted": "KEY"
+    },
+    {
+      "query": "Нажать клавишу ввода",
+      "expected": "KEY",
+      "predicted": "KEY"
+    },
+    {
+      "query": "Мне надо открыть браузер",
+      "expected": "OPEN_BROWSER",
+      "predicted": "OPEN_BROWSER"
+    },
+    {
+      "query": "Давай запустим хром",
+      "expected": "OPEN_BROWSER",
+      "predicted": "OPEN_BROWSER"
+    },
+    {
+      "query": "Можно мне окно браузера",
+      "expected": "OPEN_BROWSER",
+      "predicted": "OPEN_BROWSER"
+    },
+    {
+      "query": "Включи интернет обозреватель",
+      "expected": "OPEN_BROWSER",
+      "predicted": "CLICK"
+    },
+    {
+      "query": "Перейдём в браузер",
+      "expected": "OPEN_BROWSER",
+      "predicted": "OPEN_BROWSER"
+    },
+    {
+      "query": "Откроешь мои входящие",
+      "expected": "OPEN_MAIL",
+      "predicted": "OPEN_MAIL"
+    },
+    {
+      "query": "Давай в почтовый ящик",
+      "expected": "OPEN_MAIL",
+      "predicted": "OPEN_MAIL"
+    },
+    {
+      "query": "Загляни в почту",
+      "expected": "OPEN_MAIL",
+      "predicted": "OPEN_MAIL"
+    },
+    {
+      "query": "Проверь электронную почту",
+      "expected": "OPEN_MAIL",
+      "predicted": "OPEN_MAIL"
+    },
+    {
+      "query": "Мне нужны входящие письма",
+      "expected": "OPEN_MAIL",
+      "predicted": "SORT_MAIL"
+    },
+    {
+      "query": "Поставь новые письма выше старых",
+      "expected": "SORT_MAIL",
+      "predicted": "SCROLL_UP"
+    },
+    {
+      "query": "Упорядочь по отправителям электронные письма",
+      "expected": "SORT_MAIL",
+      "predicted": "SORT_MAIL"
+    },
+    {
+      "query": "Отсортируй содержимое ящика по времени",
+      "expected": "SORT_MAIL",
+      "predicted": "SORT_MAIL"
+    },
+    {
+      "query": "Наведи порядок во входящих",
+      "expected": "SORT_MAIL",
+      "predicted": "SORT_MAIL"
+    },
+    {
+      "query": "В почте сначала покажи всё непрочитанное",
+      "expected": "SORT_MAIL",
+      "predicted": "SORT_MAIL"
+    },
+    {
+      "query": "Можешь поискать «свежие новости»",
+      "expected": "SEARCH",
+      "predicted": "SEARCH"
+    },
+    {
+      "query": "Посмотри в поиске «погода в Казани»",
+      "expected": "SEARCH",
+      "predicted": "SEARCH"
+    },
+    {
+      "query": "Поищи сведения о трамваях",
+      "expected": "SEARCH",
+      "predicted": "SEARCH"
+    },
+    {
+      "query": "Поиск в интернете про собак",
+      "expected": "SEARCH",
+      "predicted": "SEARCH"
+    },
+    {
+      "query": "Найди мне информацию по запросу «Щука»",
+      "expected": "SEARCH",
+      "predicted": "SEARCH"
+    },
+    {
+      "query": "Погоди секунду",
+      "expected": "WAIT",
+      "predicted": "WAIT"
+    },
+    {
+      "query": "Минуточку, пожалуйста",
+      "expected": "WAIT",
+      "predicted": "WAIT"
+    },
+    {
+      "query": "Дай мне пять секунд",
+      "expected": "WAIT",
+      "predicted": "WAIT"
+    },
+    {
+      "query": "Остановись на секунду",
+      "expected": "WAIT",
+      "predicted": "STOP"
+    },
+    {
+      "query": "Секундочку, я проверю",
+      "expected": "WAIT",
+      "predicted": "WAIT"
+    },
+    {
+      "query": "Шира, хватит уже",
+      "expected": "STOP",
+      "predicted": "STOP"
+    },
+    {
+      "query": "Больше ничего не нажимай",
+      "expected": "STOP",
+      "predicted": "STOP"
+    },
+    {
+      "query": "Сейчас же перестань",
+      "expected": "STOP",
+      "predicted": "STOP"
+    },
+    {
+      "query": "Прекрати выполнение",
+      "expected": "STOP",
+      "predicted": "STOP"
+    },
+    {
+      "query": "Всё, дальше не надо",
+      "expected": "STOP",
+      "predicted": "STOP"
+    },
+    {
+      "query": "Что сейчас видно на мониторе",
+      "expected": "ASK",
+      "predicted": "ASK"
+    },
+    {
+      "query": "Прочитай мне названия кнопок",
+      "expected": "ASK",
+      "predicted": "CLICK"
+    },
+    {
+      "query": "Что у меня открыто в этом окне",
+      "expected": "ASK",
+      "predicted": "ASK"
+    },
+    {
+      "query": "Покажи где здесь надпись «Опции»",
+      "expected": "ASK",
+      "predicted": "ASK"
+    },
+    {
+      "query": "Опиши содержимое экрана",
+      "expected": "ASK",
+      "predicted": "ASK"
+    },
+    {
+      "query": "Можешь объяснить мне теорию вероятностей",
+      "expected": "CHAT",
+      "predicted": "CHAT"
+    },
+    {
+      "query": "Как открыть электронную почту",
+      "expected": "CHAT",
+      "predicted": "CHAT"
+    },
+    {
+      "query": "Мне бы хотелось поговорить",
+      "expected": "CHAT",
+      "predicted": "OPEN_MAIL"
+    },
+    {
+      "query": "Сегодня отличный день",
+      "expected": "CHAT",
+      "predicted": "CLICK"
+    },
+    {
+      "query": "Когда началась промышленная революция",
+      "expected": "CHAT",
+      "predicted": "SEARCH"
+    },
+    {
+      "query": "Сыграем партию в шахматы",
+      "expected": "CHESS",
+      "predicted": "CHESS"
+    },
+    {
+      "query": "Ставлю шахматную фигуру на e4",
+      "expected": "CHESS",
+      "predicted": "CHESS"
+    },
+    {
+      "query": "Давай шахматную партию",
+      "expected": "CHESS",
+      "predicted": "CHESS"
+    },
+    {
+      "query": "Покажи шахматную доску",
+      "expected": "CHESS",
+      "predicted": "CHESS"
+    },
+    {
+      "query": "Посоветуй ход за чёрных",
+      "expected": "CHESS",
+      "predicted": "CHESS"
+    },
+    {
+      "query": "Сохрани как заметку про отпуск",
+      "expected": "REMEMBER",
+      "predicted": "REMEMBER"
+    },
+    {
+      "query": "Запомни мой любимый фильм «Вверх»",
+      "expected": "REMEMBER",
+      "predicted": "REMEMBER"
+    },
+    {
+      "query": "Запиши себе, что меня зовут Олег",
+      "expected": "REMEMBER",
+      "predicted": "CHAT"
+    },
+    {
+      "query": "Добавь в заметки встречу на среду",
+      "expected": "REMEMBER",
+      "predicted": "CLICK"
+    },
+    {
+      "query": "В память запиши адрес проекта",
+      "expected": "REMEMBER",
+      "predicted": "REMEMBER"
+    },
+    {
+      "query": "Что записано насчёт отпуска",
+      "expected": "RECALL",
+      "predicted": "CLICK"
+    },
+    {
+      "query": "Что осталось в памяти об экзамене",
+      "expected": "RECALL",
+      "predicted": "REMEMBER"
+    },
+    {
+      "query": "Найди заметку об озере",
+      "expected": "RECALL",
+      "predicted": "RECALL"
+    },
+    {
+      "query": "Покажи заметки о школе",
+      "expected": "RECALL",
+      "predicted": "CLICK"
+    },
+    {
+      "query": "Не помнишь, как зовут моего кота",
+      "expected": "RECALL",
+      "predicted": "RECALL"
+    },
+    {
+      "query": "Убери запись про школу",
+      "expected": "FORGET",
+      "predicted": "CLICK"
+    },
+    {
+      "query": "Забудь моё любимое блюдо",
+      "expected": "FORGET",
+      "predicted": "FORGET"
+    },
+    {
+      "query": "Удали заметки о среде",
+      "expected": "FORGET",
+      "predicted": "FORGET"
+    },
+    {
+      "query": "Сотри из памяти имя кота",
+      "expected": "FORGET",
+      "predicted": "FORGET"
+    },
+    {
+      "query": "Удали запись про встречу",
+      "expected": "FORGET",
+      "predicted": "FORGET"
+    }
+  ]
+}

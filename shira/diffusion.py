@@ -5,14 +5,18 @@ modeling code. All learned deltas can be folded into the on-disk weights.
 """
 
 from __future__ import annotations
-import hashlib, os
+
+import hashlib
+import os
 from pathlib import Path
+
 import torch
-from torch import nn
-from torch.nn import functional as F
 from safetensors import safe_open
 from safetensors.torch import load_file, save_file
-from .text_codec import MASK, EOS, PAD, BASE, REV, CHECKSUM
+from torch import nn
+from torch.nn import functional as F
+
+from .text_codec import BASE, CHECKSUM, REV
 
 DEPTH = 28
 D = 1024
@@ -28,8 +32,16 @@ SIZES = {
 }
 
 
-def verify_base(folder):
-    for filename, expected in CHECKSUM.items():
+CAUSAL = "Qwen/Qwen3-0.6B"
+CAUSAL_REV = "c1899de289a04d12100db370d81485cdf75e47ca"
+CAUSAL_SHA = {
+    "model.safetensors": "f47f71177f32bcd101b7573ec9171e6a57f4f4d31148d38e382306f42996874b",
+    "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+}
+
+
+def verify_base(folder, block=False):
+    for filename, expected in (CAUSAL_SHA if block else CHECKSUM).items():
         with (folder / filename).open("rb") as file:
             if hashlib.file_digest(file, "sha256").hexdigest() != expected:
                 raise ValueError("Invalid base model file: " + filename)
@@ -98,7 +110,7 @@ class Adapter(nn.Module):
             ws[name] = ws[name].float() + b.T @ a
         return ws
 
-    def save(self, path):
+    def save(self, path, block=False):
         path = Path(path)
         tmp = path.with_suffix(".tmp")
         save_file(
@@ -108,17 +120,19 @@ class Adapter(nn.Module):
                 "shira": "1",
                 "rank": str(self.rank),
                 "modules": ",".join(self.modules_used),
-                "base": BASE,
-                "revision": REV,
+                "base": CAUSAL if block else BASE,
+                "revision": CAUSAL_REV if block else REV,
             },
         )
         os.replace(tmp, path)
 
     @classmethod
-    def open(cls, path, device="cpu"):
+    def open(cls, path, device="cpu", block=False):
         with safe_open(path, framework="pt") as f:
             meta = f.metadata()
-        if meta["revision"] != REV or meta["base"] != BASE:
+        if meta["revision"] != (CAUSAL_REV if block else REV) or meta["base"] != (
+            CAUSAL if block else BASE
+        ):
             raise ValueError("different base model")
         net = cls(int(meta["rank"]), device, meta["modules"].split(","))
         net.load_state_dict(load_file(path, device=str(device)))
@@ -152,14 +166,33 @@ class Denoiser(nn.Module):
         freq = (pos * inv).repeat(1, 2)[None, None, :, :]
         self.cos, self.sin = freq.cos().to(dtype), freq.sin().to(dtype)
 
-    def forward(self, ids, visible=None, adapter_on=True):
+    def forward(
+        self,
+        ids,
+        visible=None,
+        adapter_on=True,
+        positions=None,
+        attention=None,
+        mask_id=None,
+    ):
         b, n = ids.shape
         if n > self.cos.size(2):
             raise ValueError("Use retrieval for longer inputs")
         cos = self.cos[:, :, :n]
         sin = self.sin[:, :, :n]
         x = F.embedding(ids, self.emb)
-        mask = None if visible is None else visible[:, None, None, :]
+        if mask_id is not None:
+            from .text_codec import MASK
+
+            x = torch.where((ids == MASK)[..., None], mask_id.to(x.dtype), x)
+        if positions is not None:
+            cos = self.cos[0, 0, positions][:, None, :, :]
+            sin = self.sin[0, 0, positions][:, None, :, :]
+        mask = (
+            attention
+            if attention is not None
+            else (None if visible is None else visible[:, None, None, :])
+        )
         factors = {}
         if adapter_on and self.adapter is not None:
             for name in self.adapter.modules_used:

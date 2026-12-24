@@ -1,9 +1,20 @@
+import argparse
+import hashlib
+import os
+import time
 from pathlib import Path
-import argparse, hashlib, os, time, requests
-from shira.text_codec import BASE, REV, CHECKSUM
+
+import requests
+
+from shira.text_codec import BASE, CHECKSUM, REV
 
 
-def fetch(root):
+def fetch(root, block=False):
+    base, rev, files = BASE, REV, CHECKSUM
+    if block:
+        from shira.diffusion import CAUSAL, CAUSAL_REV, CAUSAL_SHA
+
+        base, rev, files = CAUSAL, CAUSAL_REV, CAUSAL_SHA
     root.mkdir(parents=True, exist_ok=True)
 
     def valid(p, sha):
@@ -12,14 +23,14 @@ def fetch(root):
         with p.open("rb") as f:
             return hashlib.file_digest(f, "sha256").hexdigest() == sha
 
-    for name, sha in CHECKSUM.items():
+    for name, sha in files.items():
         dst = root / name
         if valid(dst, sha):
             continue
         part = root / (name + ".part")
         for attempt in range(4):
             try:
-                url = f"https://huggingface.co/{BASE}/resolve/{REV}/{name}"
+                url = f"https://huggingface.co/{base}/resolve/{rev}/{name}"
                 with requests.get(url, stream=True, timeout=(10, 120)) as r:
                     r.raise_for_status()
                     with part.open("wb") as f:
@@ -41,4 +52,11 @@ def fetch(root):
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("--root", type=Path, default=Path("data/raw/dllm"))
-    fetch(p.parse_args().root)
+    p.add_argument("--block", action="store_true")
+    a = p.parse_args()
+    fetch(
+        Path("data/raw/causal")
+        if a.block and a.root == Path("data/raw/dllm")
+        else a.root,
+        a.block,
+    )
