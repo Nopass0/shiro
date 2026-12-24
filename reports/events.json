@@ -1,0 +1,86 @@
+{
+  "dataset": "ESC-10",
+  "fold": null,
+  "n": 400,
+  "seconds": 2000,
+  "open_521_top1": 95,
+  "open_521_top3": 244,
+  "closed_10": 377,
+  "open_confident": {
+    "threshold": 0.25,
+    "n": 354,
+    "correct": 88
+  },
+  "potential_false_voice_starts": {
+    "1": 89,
+    "2": 76,
+    "3": 61,
+    "4": 52,
+    "5": 44,
+    "6": 34
+  },
+  "p50_ms_per_clip": 19.46108500033006,
+  "vad_ms_32": 0.1297493076919683,
+  "by_event": {
+    "dog": [
+      2,
+      33,
+      40,
+      40
+    ],
+    "rain": [
+      7,
+      26,
+      37,
+      40
+    ],
+    "crying_baby": [
+      34,
+      37,
+      39,
+      40
+    ],
+    "clock_tick": [
+      13,
+      28,
+      38,
+      40
+    ],
+    "rooster": [
+      0,
+      2,
+      39,
+      40
+    ],
+    "sneezing": [
+      3,
+      30,
+      38,
+      40
+    ],
+    "chainsaw": [
+      19,
+      27,
+      36,
+      40
+    ],
+    "helicopter": [
+      3,
+      19,
+      36,
+      40
+    ],
+    "crackling_fire": [
+      4,
+      11,
+      34,
+      40
+    ],
+    "sea_waves": [
+      10,
+      31,
+      40,
+      40
+    ]
+  }
+}

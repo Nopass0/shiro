@@ -9,3 +9,10 @@
 * Собственные диалоги, задачи, последовательности действий и аугментации находятся в `data/dialogue.tsv`, `shira/examples.py` и `shira/corpus.py`. Фиксированные ревизии и контрольные суммы внешних источников указаны в `scripts/get_data.py` и `shira/text_codec.py`.
 
 Указанные лицензии относятся к соответствующим компонентам. Знаки и содержимое сторонних интерфейсов принадлежат их правообладателям.
+
+## Слух
+
+* [T‑Tech, T‑One](https://huggingface.co/t-tech/T-one), Apache‑2.0. Используется потоковая модель распознавания русской речи в ONNX. Дополнительные модели для определения активности речи и акустических сцен — [Silero VAD](https://huggingface.co/onnx-community/silero-vad) под MIT и [YAMNet, ONNX](https://huggingface.co/zeropointnine/yamnet-onnx) под Apache‑2.0. Веса получены с привязкой к ревизиям в `scripts/get_audio.py`.
+* [Conneau et al., FLEURS, 2022](https://huggingface.co/datasets/google/fleurs), CC BY 4.0. Русская часть dev использована целиком для оценки готового T‑One. Её отдельные отрезки также служат примерами отрицательного класса для двух других сетей. Обучающие, проверочные и тестовые записи этих сетей разделены. Записи и голоса людей в приложение не включены.
+* [Kuzdeuov, Askat and Varol, Huseyin Atakan. Multilingual Speech Command Recognition for Voice Controlled Robots and Smart Systems, ICCAR 2025](https://huggingface.co/datasets/artur-muratov/multilingual-speech-commands-3lang-raw). Русская часть коллекции Artur Muratov, CC BY 4.0. Из 35 категорий выделены 12 команд и фоновый класс. Выполнена аугментация спектров. Разделение по дням записи не доказывает независимость говорящих.
+* [Piczak, Karol J. ESC — Dataset for Environmental Sound Classification. ACM Multimedia 2015, DOI 10.1145/2733373.2806390](https://github.com/karolpiczak/ESC-50). Взяты только 400 записей подмножества ESC‑10 под [CC BY](https://github.com/karolpiczak/ESC-50/blob/33c8ce9eb2cf0b1c2f8bcf322eb349b6be34dbb6/LICENSE), с сохранением разбиения на пять частей. Авторство отдельных записей указано в файле по ссылке. Входные данные приведены к 16 кГц, извлечены признаки YAMNet. Записи не распространяются.

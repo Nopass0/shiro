@@ -8,6 +8,11 @@ EVENTS = "https://huggingface.co/zeropointnine/yamnet-onnx/resolve/ac2ca3bd45d12
 
 def acquire(dest):
     download(
+        "https://huggingface.co/onnx-community/silero-vad/resolve/e71cae966052b992a7eca6b17738916ce0eca4ec/onnx/model.onnx",
+        dest / "vad.onnx",
+        "a4a068cd6cf1ea8355b84327595838ca748ec29a25bc91fc82e6c299ccdc5808",
+    )
+    download(
         TONE + "model.onnx",
         dest / "tone.onnx",
         "707e4a282d5036304a0b8603ad83945840c3075f53c49911ef88c19bcc5a7d52",

@@ -1,0 +1,20 @@
+{
+  "dataset": "Google FLEURS ru_ru dev, normalized, all clips",
+  "files": 356,
+  "seconds": 3883.5600000000004,
+  "words": 6501,
+  "word_errors": 826,
+  "wer": 0.12705737578834025,
+  "characters": 45423,
+  "character_errors": 2275,
+  "cer": 0.0500847588226229,
+  "asr_seconds": 495.496650116017,
+  "rtf": 0.1275882566809878,
+  "threads": 2,
+  "frame_p50_ms": 33.53633799997624,
+  "frame_p95_ms": 46.63988960019195,
+  "vad_speech_detected": 356,
+  "first_trigger_from_clip_ms_p50": 992.0,
+  "vad_p50_ms_from_first_positive": 96.0,
+  "vad_p95_ms_from_first_positive": 96.0
+}
