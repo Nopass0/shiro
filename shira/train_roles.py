@@ -52,7 +52,6 @@ def drawings(n, seed=7):
         elif label in [0, 4]:
             h = rng.randint(14, 20)
         v = rng.choice([246, 255, 31, 19, 236])
-        back = (v,) * 3
         im = np.full((h * 3, w * 2, 3), v, np.uint8)
         l = w // 2
         t = h
