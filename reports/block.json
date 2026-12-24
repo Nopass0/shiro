@@ -1,0 +1,626 @@
+{
+ "mode": "shifted",
+ "k": 6,
+ "seed": 310,
+ "lr": 0.000145,
+ "optimizer": "shira",
+ "batch": 7,
+ "own_prob": 0.055,
+ "trainable": 5505024,
+ "data": {
+  "train_persona": 393,
+  "answer_tokens": 8118605,
+  "val_persona": 171,
+  "train_desktop": 104,
+  "val_desktop": 8,
+  "train_trajectory": 280,
+  "val_trajectory": 56,
+  "val_math": 54,
+  "train_math": 638,
+  "val_memory": 20,
+  "train_memory": 226,
+  "train_alpaca": 22508,
+  "val_alpaca": 473,
+  "train_saiga": 28675,
+  "val_saiga": 605,
+  "train_ruqa": 41865,
+  "val_ruqa": 874,
+  "unique": 96950,
+  "bytes": 78210352
+ },
+ "history": [
+  {
+   "step": 0,
+   "seconds": 1.135,
+   "own": {
+    "nll": 12.848693,
+    "accuracy": 0.167478,
+    "tokens": 1027,
+    "anchor_accuracy": 0.4,
+    "anchor_nll": 3.066908
+   },
+   "web": {
+    "nll": 12.503706,
+    "accuracy": 0.173715,
+    "tokens": 4398,
+    "anchor_accuracy": 0.588156,
+    "anchor_nll": 2.206723
+   },
+   "score": 12.589953
+  },
+  {
+   "step": 500,
+   "seconds": 68.974,
+   "own": {
+    "nll": 4.13737,
+    "accuracy": 0.313535,
+    "tokens": 1027,
+    "anchor_accuracy": 0.528205,
+    "anchor_nll": 2.285162
+   },
+   "web": {
+    "nll": 4.373165,
+    "accuracy": 0.263984,
+    "tokens": 4398,
+    "anchor_accuracy": 0.633917,
+    "anchor_nll": 1.696428
+   },
+   "score": 4.314216
+  },
+  {
+   "step": 1000,
+   "seconds": 133.623,
+   "own": {
+    "nll": 3.776725,
+    "accuracy": 0.368062,
+    "tokens": 1027,
+    "anchor_accuracy": 0.558974,
+    "anchor_nll": 2.076502
+   },
+   "web": {
+    "nll": 4.262031,
+    "accuracy": 0.281719,
+    "tokens": 4398,
+    "anchor_accuracy": 0.648721,
+    "anchor_nll": 1.667741
+   },
+   "score": 4.140705
+  },
+  {
+   "step": 1500,
+   "seconds": 197.602,
+   "own": {
+    "nll": 3.494426,
+    "accuracy": 0.405063,
+    "tokens": 1027,
+    "anchor_accuracy": 0.635897,
+    "anchor_nll": 1.851906
+   },
+   "web": {
+    "nll": 4.192337,
+    "accuracy": 0.290814,
+    "tokens": 4398,
+    "anchor_accuracy": 0.6393,
+    "anchor_nll": 1.650023
+   },
+   "score": 4.017859
+  },
+  {
+   "step": 2000,
+   "seconds": 267.127,
+   "own": {
+    "nll": 3.383116,
+    "accuracy": 0.424537,
+    "tokens": 1027,
+    "anchor_accuracy": 0.630769,
+    "anchor_nll": 1.813848
+   },
+   "web": {
+    "nll": 4.164599,
+    "accuracy": 0.290814,
+    "tokens": 4398,
+    "anchor_accuracy": 0.632571,
+    "anchor_nll": 1.662454
+   },
+   "score": 3.969228
+  },
+  {
+   "step": 2500,
+   "seconds": 332.275,
+   "own": {
+    "nll": 3.248332,
+    "accuracy": 0.432327,
+    "tokens": 1027,
+    "anchor_accuracy": 0.641026,
+    "anchor_nll": 1.735782
+   },
+   "web": {
+    "nll": 4.102895,
+    "accuracy": 0.303547,
+    "tokens": 4398,
+    "anchor_accuracy": 0.654105,
+    "anchor_nll": 1.621278
+   },
+   "score": 3.889254
+  },
+  {
+   "step": 3000,
+   "seconds": 394.867,
+   "own": {
+    "nll": 3.14933,
+    "accuracy": 0.458617,
+    "tokens": 1027,
+    "anchor_accuracy": 0.646154,
+    "anchor_nll": 1.675189
+   },
+   "web": {
+    "nll": 4.060484,
+    "accuracy": 0.305593,
+    "tokens": 4398,
+    "anchor_accuracy": 0.637954,
+    "anchor_nll": 1.610819
+   },
+   "score": 3.832695
+  },
+  {
+   "step": 3500,
+   "seconds": 459.447,
+   "own": {
+    "nll": 3.045131,
+    "accuracy": 0.47517,
+    "tokens": 1027,
+    "anchor_accuracy": 0.651282,
+    "anchor_nll": 1.569561
+   },
+   "web": {
+    "nll": 4.033322,
+    "accuracy": 0.305821,
+    "tokens": 4398,
+    "anchor_accuracy": 0.650067,
+    "anchor_nll": 1.589177
+   },
+   "score": 3.786274
+  },
+  {
+   "step": 4000,
+   "seconds": 527.598,
+   "own": {
+    "nll": 2.973265,
+    "accuracy": 0.481986,
+    "tokens": 1027,
+    "anchor_accuracy": 0.666667,
+    "anchor_nll": 1.54994
+   },
+   "web": {
+    "nll": 4.018389,
+    "accuracy": 0.306276,
+    "tokens": 4398,
+    "anchor_accuracy": 0.640646,
+    "anchor_nll": 1.594233
+   },
+   "score": 3.757108
+  },
+  {
+   "step": 4500,
+   "seconds": 591.835,
+   "own": {
+    "nll": 2.921228,
+    "accuracy": 0.489776,
+    "tokens": 1027,
+    "anchor_accuracy": 0.65641,
+    "anchor_nll": 1.469983
+   },
+   "web": {
+    "nll": 3.979556,
+    "accuracy": 0.309686,
+    "tokens": 4398,
+    "anchor_accuracy": 0.648721,
+    "anchor_nll": 1.570942
+   },
+   "score": 3.714974
+  },
+  {
+   "step": 5000,
+   "seconds": 652.522,
+   "own": {
+    "nll": 2.827442,
+    "accuracy": 0.500487,
+    "tokens": 1027,
+    "anchor_accuracy": 0.682051,
+    "anchor_nll": 1.424007
+   },
+   "web": {
+    "nll": 3.971124,
+    "accuracy": 0.305821,
+    "tokens": 4398,
+    "anchor_accuracy": 0.640646,
+    "anchor_nll": 1.565564
+   },
+   "score": 3.685204
+  },
+  {
+   "step": 5500,
+   "seconds": 718.86,
+   "own": {
+    "nll": 2.823952,
+    "accuracy": 0.491723,
+    "tokens": 1027,
+    "anchor_accuracy": 0.697436,
+    "anchor_nll": 1.37701
+   },
+   "web": {
+    "nll": 3.943435,
+    "accuracy": 0.316735,
+    "tokens": 4398,
+    "anchor_accuracy": 0.654105,
+    "anchor_nll": 1.543505
+   },
+   "score": 3.663564
+  },
+  {
+   "step": 6000,
+   "seconds": 786.173,
+   "own": {
+    "nll": 2.726298,
+    "accuracy": 0.521908,
+    "tokens": 1027,
+    "anchor_accuracy": 0.712821,
+    "anchor_nll": 1.322255
+   },
+   "web": {
+    "nll": 3.927319,
+    "accuracy": 0.309914,
+    "tokens": 4398,
+    "anchor_accuracy": 0.647376,
+    "anchor_nll": 1.552403
+   },
+   "score": 3.627064
+  },
+  {
+   "step": 6500,
+   "seconds": 852.499,
+   "own": {
+    "nll": 2.728481,
+    "accuracy": 0.525803,
+    "tokens": 1027,
+    "anchor_accuracy": 0.728205,
+    "anchor_nll": 1.293363
+   },
+   "web": {
+    "nll": 3.925196,
+    "accuracy": 0.316962,
+    "tokens": 4398,
+    "anchor_accuracy": 0.64603,
+    "anchor_nll": 1.558897
+   },
+   "score": 3.626017
+  },
+  {
+   "step": 7000,
+   "seconds": 912.912,
+   "own": {
+    "nll": 2.680495,
+    "accuracy": 0.529698,
+    "tokens": 1027,
+    "anchor_accuracy": 0.707692,
+    "anchor_nll": 1.247799
+   },
+   "web": {
+    "nll": 3.915997,
+    "accuracy": 0.316962,
+    "tokens": 4398,
+    "anchor_accuracy": 0.651413,
+    "anchor_nll": 1.545726
+   },
+   "score": 3.607121
+  },
+  {
+   "step": 7500,
+   "seconds": 972.053,
+   "own": {
+    "nll": 2.64211,
+    "accuracy": 0.526777,
+    "tokens": 1027,
+    "anchor_accuracy": 0.702564,
+    "anchor_nll": 1.252929
+   },
+   "web": {
+    "nll": 3.894331,
+    "accuracy": 0.317417,
+    "tokens": 4398,
+    "anchor_accuracy": 0.66218,
+    "anchor_nll": 1.525616
+   },
+   "score": 3.581276
+  },
+  {
+   "step": 8000,
+   "seconds": 1032.356,
+   "own": {
+    "nll": 2.50837,
+    "accuracy": 0.544304,
+    "tokens": 1027,
+    "anchor_accuracy": 0.728205,
+    "anchor_nll": 1.182277
+   },
+   "web": {
+    "nll": 3.882733,
+    "accuracy": 0.32151,
+    "tokens": 4398,
+    "anchor_accuracy": 0.666218,
+    "anchor_nll": 1.514916
+   },
+   "score": 3.539142
+  },
+  {
+   "step": 8500,
+   "seconds": 1098.729,
+   "own": {
+    "nll": 2.473615,
+    "accuracy": 0.556962,
+    "tokens": 1027,
+    "anchor_accuracy": 0.723077,
+    "anchor_nll": 1.197153
+   },
+   "web": {
+    "nll": 3.874621,
+    "accuracy": 0.320373,
+    "tokens": 4398,
+    "anchor_accuracy": 0.656797,
+    "anchor_nll": 1.521237
+   },
+   "score": 3.52437
+  },
+  {
+   "step": 9000,
+   "seconds": 1161.031,
+   "own": {
+    "nll": 2.449024,
+    "accuracy": 0.555988,
+    "tokens": 1027,
+    "anchor_accuracy": 0.717949,
+    "anchor_nll": 1.154299
+   },
+   "web": {
+    "nll": 3.857913,
+    "accuracy": 0.323101,
+    "tokens": 4398,
+    "anchor_accuracy": 0.655451,
+    "anchor_nll": 1.501573
+   },
+   "score": 3.505691
+  },
+  {
+   "step": 9500,
+   "seconds": 1223.06,
+   "own": {
+    "nll": 2.399726,
+    "accuracy": 0.566699,
+    "tokens": 1027,
+    "anchor_accuracy": 0.717949,
+    "anchor_nll": 1.13903
+   },
+   "web": {
+    "nll": 3.843915,
+    "accuracy": 0.32492,
+    "tokens": 4398,
+    "anchor_accuracy": 0.656797,
+    "anchor_nll": 1.496754
+   },
+   "score": 3.482868
+  },
+  {
+   "step": 10000,
+   "seconds": 1283.964,
+   "own": {
+    "nll": 2.361894,
+    "accuracy": 0.565725,
+    "tokens": 1027,
+    "anchor_accuracy": 0.702564,
+    "anchor_nll": 1.161137
+   },
+   "web": {
+    "nll": 3.839488,
+    "accuracy": 0.328104,
+    "tokens": 4398,
+    "anchor_accuracy": 0.663526,
+    "anchor_nll": 1.498529
+   },
+   "score": 3.470089
+  },
+  {
+   "step": 10500,
+   "seconds": 1344.559,
+   "own": {
+    "nll": 2.36743,
+    "accuracy": 0.579357,
+    "tokens": 1027,
+    "anchor_accuracy": 0.723077,
+    "anchor_nll": 1.175059
+   },
+   "web": {
+    "nll": 3.839984,
+    "accuracy": 0.326739,
+    "tokens": 4398,
+    "anchor_accuracy": 0.663526,
+    "anchor_nll": 1.494909
+   },
+   "score": 3.471846
+  },
+  {
+   "step": 11000,
+   "seconds": 1403.806,
+   "own": {
+    "nll": 2.298448,
+    "accuracy": 0.578384,
+    "tokens": 1027,
+    "anchor_accuracy": 0.728205,
+    "anchor_nll": 1.094216
+   },
+   "web": {
+    "nll": 3.832772,
+    "accuracy": 0.326285,
+    "tokens": 4398,
+    "anchor_accuracy": 0.663526,
+    "anchor_nll": 1.48961
+   },
+   "score": 3.449191
+  },
+  {
+   "step": 11500,
+   "seconds": 1466.778,
+   "own": {
+    "nll": 2.26673,
+    "accuracy": 0.594937,
+    "tokens": 1027,
+    "anchor_accuracy": 0.712821,
+    "anchor_nll": 1.064387
+   },
+   "web": {
+    "nll": 3.830626,
+    "accuracy": 0.326057,
+    "tokens": 4398,
+    "anchor_accuracy": 0.666218,
+    "anchor_nll": 1.486661
+   },
+   "score": 3.439652
+  },
+  {
+   "step": 12000,
+   "seconds": 1525.334,
+   "own": {
+    "nll": 2.246505,
+    "accuracy": 0.593963,
+    "tokens": 1027,
+    "anchor_accuracy": 0.723077,
+    "anchor_nll": 1.068827
+   },
+   "web": {
+    "nll": 3.823586,
+    "accuracy": 0.327876,
+    "tokens": 4398,
+    "anchor_accuracy": 0.66218,
+    "anchor_nll": 1.486637
+   },
+   "score": 3.429316
+  },
+  {
+   "step": 12500,
+   "seconds": 1588.041,
+   "own": {
+    "nll": 2.198212,
+    "accuracy": 0.6037,
+    "tokens": 1027,
+    "anchor_accuracy": 0.74359,
+    "anchor_nll": 1.060578
+   },
+   "web": {
+    "nll": 3.818474,
+    "accuracy": 0.324693,
+    "tokens": 4398,
+    "anchor_accuracy": 0.654105,
+    "anchor_nll": 1.4823
+   },
+   "score": 3.413409
+  },
+  {
+   "step": 13000,
+   "seconds": 1666.045,
+   "own": {
+    "nll": 2.203521,
+    "accuracy": 0.602726,
+    "tokens": 1027,
+    "anchor_accuracy": 0.733333,
+    "anchor_nll": 1.069889
+   },
+   "web": {
+    "nll": 3.815177,
+    "accuracy": 0.327422,
+    "tokens": 4398,
+    "anchor_accuracy": 0.655451,
+    "anchor_nll": 1.484848
+   },
+   "score": 3.412263
+  },
+  {
+   "step": 13500,
+   "seconds": 1738.274,
+   "own": {
+    "nll": 2.158903,
+    "accuracy": 0.599805,
+    "tokens": 1027,
+    "anchor_accuracy": 0.728205,
+    "anchor_nll": 1.038123
+   },
+   "web": {
+    "nll": 3.813586,
+    "accuracy": 0.326285,
+    "tokens": 4398,
+    "anchor_accuracy": 0.647376,
+    "anchor_nll": 1.482263
+   },
+   "score": 3.399915
+  },
+  {
+   "step": 14000,
+   "seconds": 1797.715,
+   "own": {
+    "nll": 2.138376,
+    "accuracy": 0.610516,
+    "tokens": 1027,
+    "anchor_accuracy": 0.733333,
+    "anchor_nll": 1.028046
+   },
+   "web": {
+    "nll": 3.809387,
+    "accuracy": 0.329241,
+    "tokens": 4398,
+    "anchor_accuracy": 0.656797,
+    "anchor_nll": 1.484934
+   },
+   "score": 3.391634
+  },
+  {
+   "step": 14500,
+   "seconds": 1854.591,
+   "own": {
+    "nll": 2.128597,
+    "accuracy": 0.613437,
+    "tokens": 1027,
+    "anchor_accuracy": 0.738462,
+    "anchor_nll": 1.023527
+   },
+   "web": {
+    "nll": 3.805346,
+    "accuracy": 0.329241,
+    "tokens": 4398,
+    "anchor_accuracy": 0.660834,
+    "anchor_nll": 1.479519
+   },
+   "score": 3.386159
+  },
+  {
+   "step": 14800,
+   "seconds": 1891.046,
+   "own": {
+    "nll": 2.136278,
+    "accuracy": 0.608569,
+    "tokens": 1027,
+    "anchor_accuracy": 0.738462,
+    "anchor_nll": 1.035417
+   },
+   "web": {
+    "nll": 3.807212,
+    "accuracy": 0.32583,
+    "tokens": 4398,
+    "anchor_accuracy": 0.656797,
+    "anchor_nll": 1.483325
+   },
+   "score": 3.389479
+  }
+ ],
+ "best_step": 14500,
+ "sha256": "d6bd92a0d4b1b9a207d92d63aa0e5ac958cf4c2b1ef0522a72ac182ab24ffbdd",
+ "max_allocated": 7969500160,
+ "opt_bytes": 11069952
+}
