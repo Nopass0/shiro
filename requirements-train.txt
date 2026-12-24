@@ -1,0 +1,12 @@
+# Python 3.11 or newer. Install torch >= 2.8 separately for the target device.
+numpy>=1.26,<3
+requests>=2.32,<3
+zstandard>=0.23,<1
+ijson>=3.3,<4
+Pillow>=11,<14
+tokenizers==0.22.2
+safetensors>=0.5,<1
+onnx>=1.17,<2
+onnxruntime>=1.21,<2
+pytest>=8,<10
+psutil>=6,<8

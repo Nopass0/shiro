@@ -1,0 +1,2371 @@
+{
+ "trials": [
+  {
+   "seed": 23,
+   "optimizer": "shira",
+   "lr": 0.004,
+   "parameters": 207555,
+   "seconds": 5.472,
+   "optimizer_bytes": 434374,
+   "history": [
+    {
+     "step": 0,
+     "intent_acc": 0.029999999329447746,
+     "pointer_acc": 0.023000000044703484,
+     "atlas_acc": 0.0010000000474974513,
+     "synthetic_acc": 0.03400000184774399,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 4.860010623931885
+    },
+    {
+     "step": 93,
+     "intent_acc": 0.8028333187103271,
+     "pointer_acc": 0.996666669845581,
+     "atlas_acc": 0.9980000257492065,
+     "synthetic_acc": 0.9959999918937683,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 0.6181461811065674
+    },
+    {
+     "step": 186,
+     "intent_acc": 0.8196666836738586,
+     "pointer_acc": 0.9973333477973938,
+     "atlas_acc": 0.9990000128746033,
+     "synthetic_acc": 0.9965000152587891,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 0.6859303712844849
+    },
+    {
+     "step": 279,
+     "intent_acc": 0.8276666402816772,
+     "pointer_acc": 0.9896666407585144,
+     "atlas_acc": 0.9980000257492065,
+     "synthetic_acc": 0.9854999780654907,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 0.7568246722221375
+    },
+    {
+     "step": 372,
+     "intent_acc": 0.8223333358764648,
+     "pointer_acc": 0.9860000014305115,
+     "atlas_acc": 0.9980000257492065,
+     "synthetic_acc": 0.9800000190734863,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 0.8567125201225281
+    },
+    {
+     "step": 465,
+     "intent_acc": 0.8343333601951599,
+     "pointer_acc": 0.9903333187103271,
+     "atlas_acc": 0.9980000257492065,
+     "synthetic_acc": 0.9865000247955322,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 0.9072613716125488
+    },
+    {
+     "step": 558,
+     "intent_acc": 0.8151666522026062,
+     "pointer_acc": 0.9963333606719971,
+     "atlas_acc": 0.9990000128746033,
+     "synthetic_acc": 0.9950000047683716,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 1.0197231769561768
+    },
+    {
+     "step": 651,
+     "intent_acc": 0.828000009059906,
+     "pointer_acc": 0.9946666955947876,
+     "atlas_acc": 0.9990000128746033,
+     "synthetic_acc": 0.9925000071525574,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 1.0698113441467285
+    },
+    {
+     "step": 744,
+     "intent_acc": 0.8293333053588867,
+     "pointer_acc": 0.9946666955947876,
+     "atlas_acc": 0.9990000128746033,
+     "synthetic_acc": 0.9925000071525574,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 1.0413399934768677
+    },
+    {
+     "step": 750,
+     "intent_acc": 0.8186666369438171,
+     "pointer_acc": 0.9946666955947876,
+     "atlas_acc": 0.9990000128746033,
+     "synthetic_acc": 0.9925000071525574,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 1.1439344882965088
+    }
+   ],
+   "validation_loss": 0.6181461811065674,
+   "file": "shira-0.004-23.npz"
+  },
+  {
+   "seed": 23,
+   "optimizer": "adamw",
+   "lr": 0.004,
+   "parameters": 207555,
+   "seconds": 3.367,
+   "optimizer_bytes": 1660484,
+   "history": [
+    {
+     "step": 0,
+     "intent_acc": 0.029999999329447746,
+     "pointer_acc": 0.023000000044703484,
+     "atlas_acc": 0.0010000000474974513,
+     "synthetic_acc": 0.03400000184774399,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 4.860010623931885
+    },
+    {
+     "step": 93,
+     "intent_acc": 0.8015000224113464,
+     "pointer_acc": 0.9963333606719971,
+     "atlas_acc": 0.996999979019165,
+     "synthetic_acc": 0.9959999918937683,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 0.6628398895263672
+    },
+    {
+     "step": 186,
+     "intent_acc": 0.8125,
+     "pointer_acc": 0.996999979019165,
+     "atlas_acc": 0.9990000128746033,
+     "synthetic_acc": 0.9959999918937683,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 0.7134626507759094
+    },
+    {
+     "step": 279,
+     "intent_acc": 0.8199999928474426,
+     "pointer_acc": 0.9836666584014893,
+     "atlas_acc": 0.9980000257492065,
+     "synthetic_acc": 0.9764999747276306,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 0.7459694147109985
+    },
+    {
+     "step": 372,
+     "intent_acc": 0.8196666836738586,
+     "pointer_acc": 0.9900000095367432,
+     "atlas_acc": 0.9980000257492065,
+     "synthetic_acc": 0.9860000014305115,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 0.7698470950126648
+    },
+    {
+     "step": 465,
+     "intent_acc": 0.8349999785423279,
+     "pointer_acc": 0.9913333058357239,
+     "atlas_acc": 0.9980000257492065,
+     "synthetic_acc": 0.9879999756813049,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 0.7695998549461365
+    },
+    {
+     "step": 558,
+     "intent_acc": 0.8171666860580444,
+     "pointer_acc": 0.9959999918937683,
+     "atlas_acc": 0.9980000257492065,
+     "synthetic_acc": 0.9950000047683716,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 0.882530927658081
+    },
+    {
+     "step": 651,
+     "intent_acc": 0.8295000195503235,
+     "pointer_acc": 0.9883333444595337,
+     "atlas_acc": 0.9980000257492065,
+     "synthetic_acc": 0.9835000038146973,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 0.8670988082885742
+    },
+    {
+     "step": 744,
+     "intent_acc": 0.8368333578109741,
+     "pointer_acc": 0.9893333315849304,
+     "atlas_acc": 0.9980000257492065,
+     "synthetic_acc": 0.9850000143051147,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 0.8329117894172668
+    },
+    {
+     "step": 750,
+     "intent_acc": 0.831333339214325,
+     "pointer_acc": 0.9896666407585144,
+     "atlas_acc": 0.9980000257492065,
+     "synthetic_acc": 0.9854999780654907,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 0.8452863693237305
+    }
+   ],
+   "validation_loss": 0.6628398895263672,
+   "file": "adamw-0.004-23.npz"
+  },
+  {
+   "seed": 23,
+   "optimizer": "unprojected",
+   "lr": 0.004,
+   "parameters": 207555,
+   "seconds": 3.502,
+   "optimizer_bytes": 434374,
+   "history": [
+    {
+     "step": 0,
+     "intent_acc": 0.029999999329447746,
+     "pointer_acc": 0.023000000044703484,
+     "atlas_acc": 0.0010000000474974513,
+     "synthetic_acc": 0.03400000184774399,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 4.860010623931885
+    },
+    {
+     "step": 93,
+     "intent_acc": 0.8176666498184204,
+     "pointer_acc": 0.9973333477973938,
+     "atlas_acc": 0.9980000257492065,
+     "synthetic_acc": 0.996999979019165,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 0.6037580370903015
+    },
+    {
+     "step": 186,
+     "intent_acc": 0.831333339214325,
+     "pointer_acc": 0.9973333477973938,
+     "atlas_acc": 0.9990000128746033,
+     "synthetic_acc": 0.9965000152587891,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 0.6647530794143677
+    },
+    {
+     "step": 279,
+     "intent_acc": 0.8381666541099548,
+     "pointer_acc": 0.9906666874885559,
+     "atlas_acc": 0.9980000257492065,
+     "synthetic_acc": 0.9869999885559082,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 0.7494214773178101
+    },
+    {
+     "step": 372,
+     "intent_acc": 0.8339999914169312,
+     "pointer_acc": 0.9853333234786987,
+     "atlas_acc": 0.9980000257492065,
+     "synthetic_acc": 0.9789999723434448,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 0.834595799446106
+    },
+    {
+     "step": 465,
+     "intent_acc": 0.8598333597183228,
+     "pointer_acc": 0.9896666407585144,
+     "atlas_acc": 0.9980000257492065,
+     "synthetic_acc": 0.9854999780654907,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 0.9234554767608643
+    },
+    {
+     "step": 558,
+     "intent_acc": 0.8303333520889282,
+     "pointer_acc": 0.996666669845581,
+     "atlas_acc": 0.9990000128746033,
+     "synthetic_acc": 0.9955000281333923,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 1.0719038248062134
+    },
+    {
+     "step": 651,
+     "intent_acc": 0.8221666812896729,
+     "pointer_acc": 0.9946666955947876,
+     "atlas_acc": 0.9990000128746033,
+     "synthetic_acc": 0.9925000071525574,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 1.050720453262329
+    },
+    {
+     "step": 744,
+     "intent_acc": 0.8573333621025085,
+     "pointer_acc": 0.9943333268165588,
+     "atlas_acc": 0.9990000128746033,
+     "synthetic_acc": 0.9919999837875366,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 1.0159369707107544
+    },
+    {
+     "step": 750,
+     "intent_acc": 0.8413333296775818,
+     "pointer_acc": 0.9943333268165588,
+     "atlas_acc": 0.9990000128746033,
+     "synthetic_acc": 0.9919999837875366,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 1.1158866882324219
+    }
+   ],
+   "validation_loss": 0.6037580370903015,
+   "file": "unprojected-0.004-23.npz"
+  },
+  {
+   "seed": 23,
+   "optimizer": "sgd",
+   "lr": 0.08,
+   "parameters": 207555,
+   "seconds": 2.483,
+   "optimizer_bytes": 830220,
+   "history": [
+    {
+     "step": 0,
+     "intent_acc": 0.029999999329447746,
+     "pointer_acc": 0.023000000044703484,
+     "atlas_acc": 0.0010000000474974513,
+     "synthetic_acc": 0.03400000184774399,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 4.860010623931885
+    },
+    {
+     "step": 93,
+     "intent_acc": 0.6389999985694885,
+     "pointer_acc": 0.9959999918937683,
+     "atlas_acc": 0.9980000257492065,
+     "synthetic_acc": 0.9950000047683716,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 1.247870922088623
+    },
+    {
+     "step": 186,
+     "intent_acc": 0.6703333258628845,
+     "pointer_acc": 0.996999979019165,
+     "atlas_acc": 0.9990000128746033,
+     "synthetic_acc": 0.9959999918937683,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 1.2776906490325928
+    },
+    {
+     "step": 279,
+     "intent_acc": 0.6583333611488342,
+     "pointer_acc": 0.996666669845581,
+     "atlas_acc": 0.9990000128746033,
+     "synthetic_acc": 0.9955000281333923,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 1.3579267263412476
+    },
+    {
+     "step": 372,
+     "intent_acc": 0.6733333468437195,
+     "pointer_acc": 0.9956666827201843,
+     "atlas_acc": 0.9980000257492065,
+     "synthetic_acc": 0.9944999814033508,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 1.5058021545410156
+    },
+    {
+     "step": 465,
+     "intent_acc": 0.6771666407585144,
+     "pointer_acc": 0.9956666827201843,
+     "atlas_acc": 0.9980000257492065,
+     "synthetic_acc": 0.9944999814033508,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 1.5244561433792114
+    },
+    {
+     "step": 558,
+     "intent_acc": 0.6489999890327454,
+     "pointer_acc": 0.9956666827201843,
+     "atlas_acc": 0.9990000128746033,
+     "synthetic_acc": 0.9940000176429749,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 1.6054092645645142
+    },
+    {
+     "step": 651,
+     "intent_acc": 0.6696666479110718,
+     "pointer_acc": 0.9956666827201843,
+     "atlas_acc": 0.9990000128746033,
+     "synthetic_acc": 0.9940000176429749,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 1.6277400255203247
+    },
+    {
+     "step": 744,
+     "intent_acc": 0.6826666593551636,
+     "pointer_acc": 0.9963333606719971,
+     "atlas_acc": 0.9990000128746033,
+     "synthetic_acc": 0.9950000047683716,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 1.6555578708648682
+    },
+    {
+     "step": 750,
+     "intent_acc": 0.6735000014305115,
+     "pointer_acc": 0.9963333606719971,
+     "atlas_acc": 0.9990000128746033,
+     "synthetic_acc": 0.9950000047683716,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 1.663904070854187
+    }
+   ],
+   "validation_loss": 1.247870922088623,
+   "file": "sgd-0.08-23.npz"
+  },
+  {
+   "seed": 23,
+   "optimizer": "adafactor",
+   "lr": 0.02,
+   "parameters": 207555,
+   "seconds": 3.23,
+   "optimizer_bytes": 19288,
+   "history": [
+    {
+     "step": 0,
+     "intent_acc": 0.029999999329447746,
+     "pointer_acc": 0.023000000044703484,
+     "atlas_acc": 0.0010000000474974513,
+     "synthetic_acc": 0.03400000184774399,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 4.860010623931885
+    },
+    {
+     "step": 93,
+     "intent_acc": 0.9038333296775818,
+     "pointer_acc": 0.9950000047683716,
+     "atlas_acc": 0.9959999918937683,
+     "synthetic_acc": 0.9944999814033508,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 0.43174880743026733
+    },
+    {
+     "step": 186,
+     "intent_acc": 0.9020000100135803,
+     "pointer_acc": 0.9973333477973938,
+     "atlas_acc": 1.0,
+     "synthetic_acc": 0.9959999918937683,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 0.4412802755832672
+    },
+    {
+     "step": 279,
+     "intent_acc": 0.8978333473205566,
+     "pointer_acc": 0.9916666746139526,
+     "atlas_acc": 0.9990000128746033,
+     "synthetic_acc": 0.9879999756813049,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 0.49662113189697266
+    },
+    {
+     "step": 372,
+     "intent_acc": 0.9021666646003723,
+     "pointer_acc": 0.9929999709129333,
+     "atlas_acc": 0.9990000128746033,
+     "synthetic_acc": 0.9900000095367432,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 0.551716148853302
+    },
+    {
+     "step": 465,
+     "intent_acc": 0.9100000262260437,
+     "pointer_acc": 0.984000027179718,
+     "atlas_acc": 0.9980000257492065,
+     "synthetic_acc": 0.9769999980926514,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 0.5667840838432312
+    },
+    {
+     "step": 558,
+     "intent_acc": 0.8951666951179504,
+     "pointer_acc": 0.9953333139419556,
+     "atlas_acc": 1.0,
+     "synthetic_acc": 0.9929999709129333,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 0.5630434155464172
+    },
+    {
+     "step": 651,
+     "intent_acc": 0.9021666646003723,
+     "pointer_acc": 0.9936666488647461,
+     "atlas_acc": 0.9990000128746033,
+     "synthetic_acc": 0.9909999966621399,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 0.5919381380081177
+    },
+    {
+     "step": 744,
+     "intent_acc": 0.887666642665863,
+     "pointer_acc": 0.9933333396911621,
+     "atlas_acc": 0.9990000128746033,
+     "synthetic_acc": 0.9904999732971191,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 0.6383582949638367
+    },
+    {
+     "step": 750,
+     "intent_acc": 0.8991666436195374,
+     "pointer_acc": 0.9933333396911621,
+     "atlas_acc": 0.9990000128746033,
+     "synthetic_acc": 0.9904999732971191,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 0.5927119255065918
+    }
+   ],
+   "validation_loss": 0.43174880743026733,
+   "file": "adafactor-0.02-23.npz"
+  },
+  {
+   "seed": 23,
+   "optimizer": "shira",
+   "lr": 0.009,
+   "parameters": 207555,
+   "seconds": 4.463,
+   "optimizer_bytes": 434374,
+   "history": [
+    {
+     "step": 0,
+     "intent_acc": 0.029999999329447746,
+     "pointer_acc": 0.023000000044703484,
+     "atlas_acc": 0.0010000000474974513,
+     "synthetic_acc": 0.03400000184774399,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 4.860010623931885
+    },
+    {
+     "step": 93,
+     "intent_acc": 0.824999988079071,
+     "pointer_acc": 0.9973333477973938,
+     "atlas_acc": 0.9990000128746033,
+     "synthetic_acc": 0.9965000152587891,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 0.7002378702163696
+    },
+    {
+     "step": 186,
+     "intent_acc": 0.8288333415985107,
+     "pointer_acc": 0.9973333477973938,
+     "atlas_acc": 0.9990000128746033,
+     "synthetic_acc": 0.9965000152587891,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 0.8038380742073059
+    },
+    {
+     "step": 279,
+     "intent_acc": 0.8220000267028809,
+     "pointer_acc": 0.9789999723434448,
+     "atlas_acc": 0.9980000257492065,
+     "synthetic_acc": 0.9695000052452087,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 0.9643526077270508
+    },
+    {
+     "step": 372,
+     "intent_acc": 0.8353333473205566,
+     "pointer_acc": 0.9683333039283752,
+     "atlas_acc": 0.9980000257492065,
+     "synthetic_acc": 0.953499972820282,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 1.1492148637771606
+    },
+    {
+     "step": 465,
+     "intent_acc": 0.8398333191871643,
+     "pointer_acc": 0.9853333234786987,
+     "atlas_acc": 0.9980000257492065,
+     "synthetic_acc": 0.9789999723434448,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 1.1110124588012695
+    },
+    {
+     "step": 558,
+     "intent_acc": 0.8240000009536743,
+     "pointer_acc": 0.9940000176429749,
+     "atlas_acc": 0.9980000257492065,
+     "synthetic_acc": 0.9919999837875366,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 1.2951411008834839
+    },
+    {
+     "step": 651,
+     "intent_acc": 0.8381666541099548,
+     "pointer_acc": 0.9869999885559082,
+     "atlas_acc": 0.9980000257492065,
+     "synthetic_acc": 0.9815000295639038,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 1.2764019966125488
+    },
+    {
+     "step": 744,
+     "intent_acc": 0.8684999942779541,
+     "pointer_acc": 0.9856666922569275,
+     "atlas_acc": 0.9980000257492065,
+     "synthetic_acc": 0.9794999957084656,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 1.1441528797149658
+    },
+    {
+     "step": 750,
+     "intent_acc": 0.8349999785423279,
+     "pointer_acc": 0.9860000014305115,
+     "atlas_acc": 0.9980000257492065,
+     "synthetic_acc": 0.9800000190734863,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 1.2800555229187012
+    }
+   ],
+   "validation_loss": 0.7002378702163696,
+   "file": "shira-0.009-23.npz"
+  },
+  {
+   "seed": 23,
+   "optimizer": "adamw",
+   "lr": 0.009,
+   "parameters": 207555,
+   "seconds": 2.823,
+   "optimizer_bytes": 1660484,
+   "history": [
+    {
+     "step": 0,
+     "intent_acc": 0.029999999329447746,
+     "pointer_acc": 0.023000000044703484,
+     "atlas_acc": 0.0010000000474974513,
+     "synthetic_acc": 0.03400000184774399,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 4.860010623931885
+    },
+    {
+     "step": 93,
+     "intent_acc": 0.809333324432373,
+     "pointer_acc": 0.996666669845581,
+     "atlas_acc": 0.9990000128746033,
+     "synthetic_acc": 0.9955000281333923,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 0.7569559812545776
+    },
+    {
+     "step": 186,
+     "intent_acc": 0.8236666917800903,
+     "pointer_acc": 0.9963333606719971,
+     "atlas_acc": 0.9990000128746033,
+     "synthetic_acc": 0.9950000047683716,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 0.821708619594574
+    },
+    {
+     "step": 279,
+     "intent_acc": 0.8346666693687439,
+     "pointer_acc": 0.9743333458900452,
+     "atlas_acc": 0.9980000257492065,
+     "synthetic_acc": 0.9624999761581421,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 0.8757033944129944
+    },
+    {
+     "step": 372,
+     "intent_acc": 0.8316666483879089,
+     "pointer_acc": 0.984666645526886,
+     "atlas_acc": 0.9980000257492065,
+     "synthetic_acc": 0.9779999852180481,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 0.8377195000648499
+    },
+    {
+     "step": 465,
+     "intent_acc": 0.8411666750907898,
+     "pointer_acc": 0.9863333106040955,
+     "atlas_acc": 0.9980000257492065,
+     "synthetic_acc": 0.9804999828338623,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 0.8565770387649536
+    },
+    {
+     "step": 558,
+     "intent_acc": 0.8299999833106995,
+     "pointer_acc": 0.996666669845581,
+     "atlas_acc": 0.9990000128746033,
+     "synthetic_acc": 0.9955000281333923,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 1.0681570768356323
+    },
+    {
+     "step": 651,
+     "intent_acc": 0.8318333625793457,
+     "pointer_acc": 0.9733333587646484,
+     "atlas_acc": 0.9980000257492065,
+     "synthetic_acc": 0.9610000252723694,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 1.0767905712127686
+    },
+    {
+     "step": 744,
+     "intent_acc": 0.8395000100135803,
+     "pointer_acc": 0.9733333587646484,
+     "atlas_acc": 0.9980000257492065,
+     "synthetic_acc": 0.9610000252723694,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 1.0035204887390137
+    },
+    {
+     "step": 750,
+     "intent_acc": 0.8316666483879089,
+     "pointer_acc": 0.9733333587646484,
+     "atlas_acc": 0.9980000257492065,
+     "synthetic_acc": 0.9610000252723694,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 1.0517469644546509
+    }
+   ],
+   "validation_loss": 0.7569559812545776,
+   "file": "adamw-0.009-23.npz"
+  },
+  {
+   "seed": 62,
+   "optimizer": "shira",
+   "lr": 0.004,
+   "parameters": 207555,
+   "seconds": 4.292,
+   "optimizer_bytes": 434374,
+   "history": [
+    {
+     "step": 0,
+     "intent_acc": 0.05766666680574417,
+     "pointer_acc": 0.01899999938905239,
+     "atlas_acc": 0.054999999701976776,
+     "synthetic_acc": 0.0010000000474974513,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 4.873396396636963
+    },
+    {
+     "step": 93,
+     "intent_acc": 0.781499981880188,
+     "pointer_acc": 0.9973333477973938,
+     "atlas_acc": 1.0,
+     "synthetic_acc": 0.9959999918937683,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 0.6671615839004517
+    },
+    {
+     "step": 186,
+     "intent_acc": 0.8264999985694885,
+     "pointer_acc": 0.996666669845581,
+     "atlas_acc": 1.0,
+     "synthetic_acc": 0.9950000047683716,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 0.6291665434837341
+    },
+    {
+     "step": 279,
+     "intent_acc": 0.8186666369438171,
+     "pointer_acc": 0.9953333139419556,
+     "atlas_acc": 0.9990000128746033,
+     "synthetic_acc": 0.9934999942779541,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 0.6561172008514404
+    },
+    {
+     "step": 372,
+     "intent_acc": 0.8366666436195374,
+     "pointer_acc": 0.9940000176429749,
+     "atlas_acc": 0.9990000128746033,
+     "synthetic_acc": 0.9915000200271606,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 0.6960268020629883
+    },
+    {
+     "step": 465,
+     "intent_acc": 0.8403333425521851,
+     "pointer_acc": 0.9963333606719971,
+     "atlas_acc": 0.9990000128746033,
+     "synthetic_acc": 0.9950000047683716,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 0.7382150888442993
+    },
+    {
+     "step": 558,
+     "intent_acc": 0.8568333387374878,
+     "pointer_acc": 0.9959999918937683,
+     "atlas_acc": 0.9990000128746033,
+     "synthetic_acc": 0.9944999814033508,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 0.7227963805198669
+    },
+    {
+     "step": 651,
+     "intent_acc": 0.8566666841506958,
+     "pointer_acc": 0.9823333621025085,
+     "atlas_acc": 0.9980000257492065,
+     "synthetic_acc": 0.9745000004768372,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 0.8426628708839417
+    },
+    {
+     "step": 744,
+     "intent_acc": 0.8851666450500488,
+     "pointer_acc": 0.9953333139419556,
+     "atlas_acc": 0.9990000128746033,
+     "synthetic_acc": 0.9934999942779541,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 0.7748298645019531
+    },
+    {
+     "step": 750,
+     "intent_acc": 0.8846666812896729,
+     "pointer_acc": 0.9956666827201843,
+     "atlas_acc": 0.9990000128746033,
+     "synthetic_acc": 0.9940000176429749,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 0.7867404222488403
+    }
+   ],
+   "validation_loss": 0.6291665434837341,
+   "file": "shira-0.004-62.npz"
+  },
+  {
+   "seed": 62,
+   "optimizer": "adamw",
+   "lr": 0.004,
+   "parameters": 207555,
+   "seconds": 2.689,
+   "optimizer_bytes": 1660484,
+   "history": [
+    {
+     "step": 0,
+     "intent_acc": 0.05766666680574417,
+     "pointer_acc": 0.01899999938905239,
+     "atlas_acc": 0.054999999701976776,
+     "synthetic_acc": 0.0010000000474974513,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 4.873396396636963
+    },
+    {
+     "step": 93,
+     "intent_acc": 0.7838333249092102,
+     "pointer_acc": 0.9973333477973938,
+     "atlas_acc": 0.9990000128746033,
+     "synthetic_acc": 0.9965000152587891,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 0.6644001007080078
+    },
+    {
+     "step": 186,
+     "intent_acc": 0.809166669845581,
+     "pointer_acc": 0.9953333139419556,
+     "atlas_acc": 0.9990000128746033,
+     "synthetic_acc": 0.9934999942779541,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 0.6239736676216125
+    },
+    {
+     "step": 279,
+     "intent_acc": 0.812333345413208,
+     "pointer_acc": 0.9953333139419556,
+     "atlas_acc": 0.9980000257492065,
+     "synthetic_acc": 0.9940000176429749,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 0.613348662853241
+    },
+    {
+     "step": 372,
+     "intent_acc": 0.8183333277702332,
+     "pointer_acc": 0.9943333268165588,
+     "atlas_acc": 0.9990000128746033,
+     "synthetic_acc": 0.9919999837875366,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 0.6173964738845825
+    },
+    {
+     "step": 465,
+     "intent_acc": 0.8224999904632568,
+     "pointer_acc": 0.9953333139419556,
+     "atlas_acc": 0.9990000128746033,
+     "synthetic_acc": 0.9934999942779541,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 0.6248765587806702
+    },
+    {
+     "step": 558,
+     "intent_acc": 0.8323333263397217,
+     "pointer_acc": 0.9950000047683716,
+     "atlas_acc": 0.9980000257492065,
+     "synthetic_acc": 0.9934999942779541,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 0.6164475679397583
+    },
+    {
+     "step": 651,
+     "intent_acc": 0.8376666903495789,
+     "pointer_acc": 0.9866666793823242,
+     "atlas_acc": 0.9980000257492065,
+     "synthetic_acc": 0.9810000061988831,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 0.6270890831947327
+    },
+    {
+     "step": 744,
+     "intent_acc": 0.8386666774749756,
+     "pointer_acc": 0.9913333058357239,
+     "atlas_acc": 0.9980000257492065,
+     "synthetic_acc": 0.9879999756813049,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 0.614529013633728
+    },
+    {
+     "step": 750,
+     "intent_acc": 0.8391666412353516,
+     "pointer_acc": 0.9913333058357239,
+     "atlas_acc": 0.9980000257492065,
+     "synthetic_acc": 0.9879999756813049,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 0.618044912815094
+    }
+   ],
+   "validation_loss": 0.613348662853241,
+   "file": "adamw-0.004-62.npz"
+  },
+  {
+   "seed": 62,
+   "optimizer": "unprojected",
+   "lr": 0.004,
+   "parameters": 207555,
+   "seconds": 3.375,
+   "optimizer_bytes": 434374,
+   "history": [
+    {
+     "step": 0,
+     "intent_acc": 0.05766666680574417,
+     "pointer_acc": 0.01899999938905239,
+     "atlas_acc": 0.054999999701976776,
+     "synthetic_acc": 0.0010000000474974513,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 4.873396396636963
+    },
+    {
+     "step": 93,
+     "intent_acc": 0.7953333258628845,
+     "pointer_acc": 0.9973333477973938,
+     "atlas_acc": 1.0,
+     "synthetic_acc": 0.9959999918937683,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 0.6329314112663269
+    },
+    {
+     "step": 186,
+     "intent_acc": 0.8276666402816772,
+     "pointer_acc": 0.996666669845581,
+     "atlas_acc": 1.0,
+     "synthetic_acc": 0.9950000047683716,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 0.5834605693817139
+    },
+    {
+     "step": 279,
+     "intent_acc": 0.8318333625793457,
+     "pointer_acc": 0.996666669845581,
+     "atlas_acc": 0.9990000128746033,
+     "synthetic_acc": 0.9955000281333923,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 0.6177600026130676
+    },
+    {
+     "step": 372,
+     "intent_acc": 0.8503333330154419,
+     "pointer_acc": 0.9909999966621399,
+     "atlas_acc": 0.9990000128746033,
+     "synthetic_acc": 0.9869999885559082,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 0.6612981557846069
+    },
+    {
+     "step": 465,
+     "intent_acc": 0.8608333468437195,
+     "pointer_acc": 0.996666669845581,
+     "atlas_acc": 0.9990000128746033,
+     "synthetic_acc": 0.9955000281333923,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 0.6767118573188782
+    },
+    {
+     "step": 558,
+     "intent_acc": 0.8815000057220459,
+     "pointer_acc": 0.9959999918937683,
+     "atlas_acc": 0.9990000128746033,
+     "synthetic_acc": 0.9944999814033508,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 0.6534736752510071
+    },
+    {
+     "step": 651,
+     "intent_acc": 0.8851666450500488,
+     "pointer_acc": 0.9829999804496765,
+     "atlas_acc": 0.9980000257492065,
+     "synthetic_acc": 0.9754999876022339,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 0.7339960932731628
+    },
+    {
+     "step": 744,
+     "intent_acc": 0.893666684627533,
+     "pointer_acc": 0.9959999918937683,
+     "atlas_acc": 0.9990000128746033,
+     "synthetic_acc": 0.9944999814033508,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 0.7329546213150024
+    },
+    {
+     "step": 750,
+     "intent_acc": 0.887333333492279,
+     "pointer_acc": 0.9956666827201843,
+     "atlas_acc": 0.9990000128746033,
+     "synthetic_acc": 0.9940000176429749,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 0.7668541073799133
+    }
+   ],
+   "validation_loss": 0.5834605693817139,
+   "file": "unprojected-0.004-62.npz"
+  },
+  {
+   "seed": 62,
+   "optimizer": "sgd",
+   "lr": 0.08,
+   "parameters": 207555,
+   "seconds": 2.289,
+   "optimizer_bytes": 830220,
+   "history": [
+    {
+     "step": 0,
+     "intent_acc": 0.05766666680574417,
+     "pointer_acc": 0.01899999938905239,
+     "atlas_acc": 0.054999999701976776,
+     "synthetic_acc": 0.0010000000474974513,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 4.873396396636963
+    },
+    {
+     "step": 93,
+     "intent_acc": 0.6006666421890259,
+     "pointer_acc": 0.996666669845581,
+     "atlas_acc": 0.996999979019165,
+     "synthetic_acc": 0.9965000152587891,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 1.3912405967712402
+    },
+    {
+     "step": 186,
+     "intent_acc": 0.6265000104904175,
+     "pointer_acc": 0.996999979019165,
+     "atlas_acc": 0.9990000128746033,
+     "synthetic_acc": 0.9959999918937683,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 1.3530548810958862
+    },
+    {
+     "step": 279,
+     "intent_acc": 0.6583333611488342,
+     "pointer_acc": 0.9973333477973938,
+     "atlas_acc": 0.9990000128746033,
+     "synthetic_acc": 0.9965000152587891,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 1.3362561464309692
+    },
+    {
+     "step": 372,
+     "intent_acc": 0.640666663646698,
+     "pointer_acc": 0.996666669845581,
+     "atlas_acc": 0.9990000128746033,
+     "synthetic_acc": 0.9955000281333923,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 1.4643241167068481
+    },
+    {
+     "step": 465,
+     "intent_acc": 0.6518333554267883,
+     "pointer_acc": 0.9943333268165588,
+     "atlas_acc": 0.9980000257492065,
+     "synthetic_acc": 0.9925000071525574,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 1.5030803680419922
+    },
+    {
+     "step": 558,
+     "intent_acc": 0.6621666550636292,
+     "pointer_acc": 0.9953333139419556,
+     "atlas_acc": 0.9980000257492065,
+     "synthetic_acc": 0.9940000176429749,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 1.504152536392212
+    },
+    {
+     "step": 651,
+     "intent_acc": 0.659500002861023,
+     "pointer_acc": 0.9956666827201843,
+     "atlas_acc": 0.9980000257492065,
+     "synthetic_acc": 0.9944999814033508,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 1.5390467643737793
+    },
+    {
+     "step": 744,
+     "intent_acc": 0.659333348274231,
+     "pointer_acc": 0.9959999918937683,
+     "atlas_acc": 0.9990000128746033,
+     "synthetic_acc": 0.9944999814033508,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 1.5706427097320557
+    },
+    {
+     "step": 750,
+     "intent_acc": 0.6616666913032532,
+     "pointer_acc": 0.9959999918937683,
+     "atlas_acc": 0.9990000128746033,
+     "synthetic_acc": 0.9944999814033508,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 1.58224618434906
+    }
+   ],
+   "validation_loss": 1.3362561464309692,
+   "file": "sgd-0.08-62.npz"
+  },
+  {
+   "seed": 62,
+   "optimizer": "adafactor",
+   "lr": 0.02,
+   "parameters": 207555,
+   "seconds": 2.915,
+   "optimizer_bytes": 19288,
+   "history": [
+    {
+     "step": 0,
+     "intent_acc": 0.05766666680574417,
+     "pointer_acc": 0.01899999938905239,
+     "atlas_acc": 0.054999999701976776,
+     "synthetic_acc": 0.0010000000474974513,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 4.873396396636963
+    },
+    {
+     "step": 93,
+     "intent_acc": 0.8926666378974915,
+     "pointer_acc": 0.9959999918937683,
+     "atlas_acc": 0.9980000257492065,
+     "synthetic_acc": 0.9950000047683716,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 0.41609302163124084
+    },
+    {
+     "step": 186,
+     "intent_acc": 0.9070000052452087,
+     "pointer_acc": 0.9973333477973938,
+     "atlas_acc": 1.0,
+     "synthetic_acc": 0.9959999918937683,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 0.352289617061615
+    },
+    {
+     "step": 279,
+     "intent_acc": 0.9204999804496765,
+     "pointer_acc": 0.996999979019165,
+     "atlas_acc": 1.0,
+     "synthetic_acc": 0.9955000281333923,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 0.36379265785217285
+    },
+    {
+     "step": 372,
+     "intent_acc": 0.9136666655540466,
+     "pointer_acc": 0.9950000047683716,
+     "atlas_acc": 1.0,
+     "synthetic_acc": 0.9925000071525574,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 0.448811799287796
+    },
+    {
+     "step": 465,
+     "intent_acc": 0.9138333201408386,
+     "pointer_acc": 0.9950000047683716,
+     "atlas_acc": 0.9990000128746033,
+     "synthetic_acc": 0.9929999709129333,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 0.41952723264694214
+    },
+    {
+     "step": 558,
+     "intent_acc": 0.9128333330154419,
+     "pointer_acc": 0.9953333139419556,
+     "atlas_acc": 0.9990000128746033,
+     "synthetic_acc": 0.9934999942779541,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 0.4196762442588806
+    },
+    {
+     "step": 651,
+     "intent_acc": 0.9081666469573975,
+     "pointer_acc": 0.9833333492279053,
+     "atlas_acc": 0.9980000257492065,
+     "synthetic_acc": 0.9760000109672546,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 0.4721869230270386
+    },
+    {
+     "step": 744,
+     "intent_acc": 0.8788333535194397,
+     "pointer_acc": 0.9943333268165588,
+     "atlas_acc": 0.9990000128746033,
+     "synthetic_acc": 0.9919999837875366,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 0.5689808130264282
+    },
+    {
+     "step": 750,
+     "intent_acc": 0.9054999947547913,
+     "pointer_acc": 0.9946666955947876,
+     "atlas_acc": 0.9990000128746033,
+     "synthetic_acc": 0.9925000071525574,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 0.46337077021598816
+    }
+   ],
+   "validation_loss": 0.352289617061615,
+   "file": "adafactor-0.02-62.npz"
+  },
+  {
+   "seed": 62,
+   "optimizer": "shira",
+   "lr": 0.009,
+   "parameters": 207555,
+   "seconds": 4.218,
+   "optimizer_bytes": 434374,
+   "history": [
+    {
+     "step": 0,
+     "intent_acc": 0.05766666680574417,
+     "pointer_acc": 0.01899999938905239,
+     "atlas_acc": 0.054999999701976776,
+     "synthetic_acc": 0.0010000000474974513,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 4.873396396636963
+    },
+    {
+     "step": 93,
+     "intent_acc": 0.8199999928474426,
+     "pointer_acc": 0.9956666827201843,
+     "atlas_acc": 0.9980000257492065,
+     "synthetic_acc": 0.9944999814033508,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 0.647808313369751
+    },
+    {
+     "step": 186,
+     "intent_acc": 0.846833348274231,
+     "pointer_acc": 0.9963333606719971,
+     "atlas_acc": 0.9990000128746033,
+     "synthetic_acc": 0.9950000047683716,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 0.663196325302124
+    },
+    {
+     "step": 279,
+     "intent_acc": 0.8504999876022339,
+     "pointer_acc": 0.9863333106040955,
+     "atlas_acc": 0.9980000257492065,
+     "synthetic_acc": 0.9804999828338623,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 0.8031275272369385
+    },
+    {
+     "step": 372,
+     "intent_acc": 0.8213333487510681,
+     "pointer_acc": 0.9746666550636292,
+     "atlas_acc": 0.9980000257492065,
+     "synthetic_acc": 0.9629999995231628,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 0.9261656999588013
+    },
+    {
+     "step": 465,
+     "intent_acc": 0.8659999966621399,
+     "pointer_acc": 0.9886666536331177,
+     "atlas_acc": 0.9980000257492065,
+     "synthetic_acc": 0.984000027179718,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 0.8942665457725525
+    },
+    {
+     "step": 558,
+     "intent_acc": 0.8611666560173035,
+     "pointer_acc": 0.9869999885559082,
+     "atlas_acc": 0.9980000257492065,
+     "synthetic_acc": 0.9815000295639038,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 0.9837498068809509
+    },
+    {
+     "step": 651,
+     "intent_acc": 0.8496666550636292,
+     "pointer_acc": 0.9779999852180481,
+     "atlas_acc": 0.9980000257492065,
+     "synthetic_acc": 0.9679999947547913,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 1.4153739213943481
+    },
+    {
+     "step": 744,
+     "intent_acc": 0.871833324432373,
+     "pointer_acc": 0.9923333525657654,
+     "atlas_acc": 0.9980000257492065,
+     "synthetic_acc": 0.9894999861717224,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 1.0759005546569824
+    },
+    {
+     "step": 750,
+     "intent_acc": 0.874833345413208,
+     "pointer_acc": 0.9913333058357239,
+     "atlas_acc": 0.9980000257492065,
+     "synthetic_acc": 0.9879999756813049,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 1.1078749895095825
+    }
+   ],
+   "validation_loss": 0.647808313369751,
+   "file": "shira-0.009-62.npz"
+  },
+  {
+   "seed": 62,
+   "optimizer": "adamw",
+   "lr": 0.009,
+   "parameters": 207555,
+   "seconds": 2.63,
+   "optimizer_bytes": 1660484,
+   "history": [
+    {
+     "step": 0,
+     "intent_acc": 0.05766666680574417,
+     "pointer_acc": 0.01899999938905239,
+     "atlas_acc": 0.054999999701976776,
+     "synthetic_acc": 0.0010000000474974513,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 4.873396396636963
+    },
+    {
+     "step": 93,
+     "intent_acc": 0.8271666765213013,
+     "pointer_acc": 0.996999979019165,
+     "atlas_acc": 0.9990000128746033,
+     "synthetic_acc": 0.9959999918937683,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 0.6080713272094727
+    },
+    {
+     "step": 186,
+     "intent_acc": 0.8441666960716248,
+     "pointer_acc": 0.996999979019165,
+     "atlas_acc": 0.9990000128746033,
+     "synthetic_acc": 0.9959999918937683,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 0.5816093683242798
+    },
+    {
+     "step": 279,
+     "intent_acc": 0.8266666531562805,
+     "pointer_acc": 0.9860000014305115,
+     "atlas_acc": 0.9980000257492065,
+     "synthetic_acc": 0.9800000190734863,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 0.6267350912094116
+    },
+    {
+     "step": 372,
+     "intent_acc": 0.8339999914169312,
+     "pointer_acc": 0.9883333444595337,
+     "atlas_acc": 0.9980000257492065,
+     "synthetic_acc": 0.9835000038146973,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 0.6925604343414307
+    },
+    {
+     "step": 465,
+     "intent_acc": 0.8475000262260437,
+     "pointer_acc": 0.9856666922569275,
+     "atlas_acc": 0.9980000257492065,
+     "synthetic_acc": 0.9794999957084656,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 0.6333504915237427
+    },
+    {
+     "step": 558,
+     "intent_acc": 0.8644999861717224,
+     "pointer_acc": 0.987333357334137,
+     "atlas_acc": 0.9980000257492065,
+     "synthetic_acc": 0.9819999933242798,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 0.6170878410339355
+    },
+    {
+     "step": 651,
+     "intent_acc": 0.8529999852180481,
+     "pointer_acc": 0.9803333282470703,
+     "atlas_acc": 0.9980000257492065,
+     "synthetic_acc": 0.9714999794960022,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 0.6821544766426086
+    },
+    {
+     "step": 744,
+     "intent_acc": 0.8558333516120911,
+     "pointer_acc": 0.9890000224113464,
+     "atlas_acc": 0.9980000257492065,
+     "synthetic_acc": 0.984499990940094,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 0.6492347717285156
+    },
+    {
+     "step": 750,
+     "intent_acc": 0.8426666855812073,
+     "pointer_acc": 0.9896666407585144,
+     "atlas_acc": 0.9980000257492065,
+     "synthetic_acc": 0.9854999780654907,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 0.6860431432723999
+    }
+   ],
+   "validation_loss": 0.5816093683242798,
+   "file": "adamw-0.009-62.npz"
+  },
+  {
+   "seed": 100,
+   "optimizer": "shira",
+   "lr": 0.004,
+   "parameters": 207555,
+   "seconds": 4.679,
+   "optimizer_bytes": 434374,
+   "history": [
+    {
+     "step": 0,
+     "intent_acc": 0.045499999076128006,
+     "pointer_acc": 0.27399998903274536,
+     "atlas_acc": 0.4950000047683716,
+     "synthetic_acc": 0.16349999606609344,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 4.85606050491333
+    },
+    {
+     "step": 93,
+     "intent_acc": 0.7821666598320007,
+     "pointer_acc": 0.9980000257492065,
+     "atlas_acc": 0.9990000128746033,
+     "synthetic_acc": 0.9975000023841858,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 0.7167429327964783
+    },
+    {
+     "step": 186,
+     "intent_acc": 0.7963333129882812,
+     "pointer_acc": 0.9976666569709778,
+     "atlas_acc": 1.0,
+     "synthetic_acc": 0.9965000152587891,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 0.8376267552375793
+    },
+    {
+     "step": 279,
+     "intent_acc": 0.8026666641235352,
+     "pointer_acc": 0.996999979019165,
+     "atlas_acc": 0.9990000128746033,
+     "synthetic_acc": 0.9959999918937683,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 0.9800882339477539
+    },
+    {
+     "step": 372,
+     "intent_acc": 0.7983333468437195,
+     "pointer_acc": 0.996666669845581,
+     "atlas_acc": 0.9990000128746033,
+     "synthetic_acc": 0.9955000281333923,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 1.0262213945388794
+    },
+    {
+     "step": 465,
+     "intent_acc": 0.8385000228881836,
+     "pointer_acc": 0.9903333187103271,
+     "atlas_acc": 0.9980000257492065,
+     "synthetic_acc": 0.9865000247955322,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 1.1007441282272339
+    },
+    {
+     "step": 558,
+     "intent_acc": 0.831166684627533,
+     "pointer_acc": 0.9943333268165588,
+     "atlas_acc": 0.9990000128746033,
+     "synthetic_acc": 0.9919999837875366,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 1.1942241191864014
+    },
+    {
+     "step": 651,
+     "intent_acc": 0.8420000076293945,
+     "pointer_acc": 0.9950000047683716,
+     "atlas_acc": 0.9990000128746033,
+     "synthetic_acc": 0.9929999709129333,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 1.2502779960632324
+    },
+    {
+     "step": 744,
+     "intent_acc": 0.8389999866485596,
+     "pointer_acc": 0.9886666536331177,
+     "atlas_acc": 0.9980000257492065,
+     "synthetic_acc": 0.984000027179718,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 1.395209789276123
+    },
+    {
+     "step": 750,
+     "intent_acc": 0.840666651725769,
+     "pointer_acc": 0.9890000224113464,
+     "atlas_acc": 0.9980000257492065,
+     "synthetic_acc": 0.984499990940094,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 1.3773847818374634
+    }
+   ],
+   "validation_loss": 0.7167429327964783,
+   "file": "shira-0.004-100.npz"
+  },
+  {
+   "seed": 100,
+   "optimizer": "adamw",
+   "lr": 0.004,
+   "parameters": 207555,
+   "seconds": 2.824,
+   "optimizer_bytes": 1660484,
+   "history": [
+    {
+     "step": 0,
+     "intent_acc": 0.045499999076128006,
+     "pointer_acc": 0.27399998903274536,
+     "atlas_acc": 0.4950000047683716,
+     "synthetic_acc": 0.16349999606609344,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 4.85606050491333
+    },
+    {
+     "step": 93,
+     "intent_acc": 0.8071666955947876,
+     "pointer_acc": 0.996999979019165,
+     "atlas_acc": 0.9980000257492065,
+     "synthetic_acc": 0.9965000152587891,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 0.6857656240463257
+    },
+    {
+     "step": 186,
+     "intent_acc": 0.8218333125114441,
+     "pointer_acc": 0.9973333477973938,
+     "atlas_acc": 0.9990000128746033,
+     "synthetic_acc": 0.9965000152587891,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 0.7506994605064392
+    },
+    {
+     "step": 279,
+     "intent_acc": 0.8161666393280029,
+     "pointer_acc": 0.9963333606719971,
+     "atlas_acc": 0.9990000128746033,
+     "synthetic_acc": 0.9950000047683716,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 0.8385878205299377
+    },
+    {
+     "step": 372,
+     "intent_acc": 0.8218333125114441,
+     "pointer_acc": 0.9963333606719971,
+     "atlas_acc": 0.9990000128746033,
+     "synthetic_acc": 0.9950000047683716,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 0.8425214290618896
+    },
+    {
+     "step": 465,
+     "intent_acc": 0.8301666378974915,
+     "pointer_acc": 0.9929999709129333,
+     "atlas_acc": 0.9980000257492065,
+     "synthetic_acc": 0.9904999732971191,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 0.8945121169090271
+    },
+    {
+     "step": 558,
+     "intent_acc": 0.8345000147819519,
+     "pointer_acc": 0.9933333396911621,
+     "atlas_acc": 0.9980000257492065,
+     "synthetic_acc": 0.9909999966621399,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 0.8798210024833679
+    },
+    {
+     "step": 651,
+     "intent_acc": 0.8289999961853027,
+     "pointer_acc": 0.9929999709129333,
+     "atlas_acc": 0.9980000257492065,
+     "synthetic_acc": 0.9904999732971191,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 0.9341820478439331
+    },
+    {
+     "step": 744,
+     "intent_acc": 0.8326666951179504,
+     "pointer_acc": 0.9943333268165588,
+     "atlas_acc": 0.9980000257492065,
+     "synthetic_acc": 0.9925000071525574,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 1.007231593132019
+    },
+    {
+     "step": 750,
+     "intent_acc": 0.8346666693687439,
+     "pointer_acc": 0.9946666955947876,
+     "atlas_acc": 0.9980000257492065,
+     "synthetic_acc": 0.9929999709129333,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 1.004285454750061
+    }
+   ],
+   "validation_loss": 0.6857656240463257,
+   "file": "adamw-0.004-100.npz"
+  },
+  {
+   "seed": 100,
+   "optimizer": "unprojected",
+   "lr": 0.004,
+   "parameters": 207555,
+   "seconds": 3.322,
+   "optimizer_bytes": 434374,
+   "history": [
+    {
+     "step": 0,
+     "intent_acc": 0.045499999076128006,
+     "pointer_acc": 0.27399998903274536,
+     "atlas_acc": 0.4950000047683716,
+     "synthetic_acc": 0.16349999606609344,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 4.85606050491333
+    },
+    {
+     "step": 93,
+     "intent_acc": 0.7931666374206543,
+     "pointer_acc": 0.9976666569709778,
+     "atlas_acc": 0.9980000257492065,
+     "synthetic_acc": 0.9975000023841858,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 0.7003873586654663
+    },
+    {
+     "step": 186,
+     "intent_acc": 0.8270000219345093,
+     "pointer_acc": 0.9976666569709778,
+     "atlas_acc": 1.0,
+     "synthetic_acc": 0.9965000152587891,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 0.7806364893913269
+    },
+    {
+     "step": 279,
+     "intent_acc": 0.8295000195503235,
+     "pointer_acc": 0.9973333477973938,
+     "atlas_acc": 0.9990000128746033,
+     "synthetic_acc": 0.9965000152587891,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 0.9174755215644836
+    },
+    {
+     "step": 372,
+     "intent_acc": 0.8391666412353516,
+     "pointer_acc": 0.996666669845581,
+     "atlas_acc": 0.9990000128746033,
+     "synthetic_acc": 0.9955000281333923,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 0.9402240514755249
+    },
+    {
+     "step": 465,
+     "intent_acc": 0.8554999828338623,
+     "pointer_acc": 0.9903333187103271,
+     "atlas_acc": 0.9980000257492065,
+     "synthetic_acc": 0.9865000247955322,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 1.0318692922592163
+    },
+    {
+     "step": 558,
+     "intent_acc": 0.8463333249092102,
+     "pointer_acc": 0.9956666827201843,
+     "atlas_acc": 0.9990000128746033,
+     "synthetic_acc": 0.9940000176429749,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 1.1517322063446045
+    },
+    {
+     "step": 651,
+     "intent_acc": 0.846666693687439,
+     "pointer_acc": 0.9953333139419556,
+     "atlas_acc": 0.9990000128746033,
+     "synthetic_acc": 0.9934999942779541,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 1.1756656169891357
+    },
+    {
+     "step": 744,
+     "intent_acc": 0.8454999923706055,
+     "pointer_acc": 0.9869999885559082,
+     "atlas_acc": 0.9980000257492065,
+     "synthetic_acc": 0.9815000295639038,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 1.3569210767745972
+    },
+    {
+     "step": 750,
+     "intent_acc": 0.8349999785423279,
+     "pointer_acc": 0.9883333444595337,
+     "atlas_acc": 0.9980000257492065,
+     "synthetic_acc": 0.9835000038146973,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 1.3933851718902588
+    }
+   ],
+   "validation_loss": 0.7003873586654663,
+   "file": "unprojected-0.004-100.npz"
+  },
+  {
+   "seed": 100,
+   "optimizer": "sgd",
+   "lr": 0.08,
+   "parameters": 207555,
+   "seconds": 2.195,
+   "optimizer_bytes": 830220,
+   "history": [
+    {
+     "step": 0,
+     "intent_acc": 0.045499999076128006,
+     "pointer_acc": 0.27399998903274536,
+     "atlas_acc": 0.4950000047683716,
+     "synthetic_acc": 0.16349999606609344,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 4.85606050491333
+    },
+    {
+     "step": 93,
+     "intent_acc": 0.5789999961853027,
+     "pointer_acc": 0.9956666827201843,
+     "atlas_acc": 0.9959999918937683,
+     "synthetic_acc": 0.9955000281333923,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 1.424147129058838
+    },
+    {
+     "step": 186,
+     "intent_acc": 0.6328333616256714,
+     "pointer_acc": 0.9963333606719971,
+     "atlas_acc": 0.9990000128746033,
+     "synthetic_acc": 0.9950000047683716,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 1.600494146347046
+    },
+    {
+     "step": 279,
+     "intent_acc": 0.6430000066757202,
+     "pointer_acc": 0.996666669845581,
+     "atlas_acc": 0.9990000128746033,
+     "synthetic_acc": 0.9955000281333923,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 1.7109375
+    },
+    {
+     "step": 372,
+     "intent_acc": 0.6461666822433472,
+     "pointer_acc": 0.996666669845581,
+     "atlas_acc": 0.9990000128746033,
+     "synthetic_acc": 0.9955000281333923,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 1.8428713083267212
+    },
+    {
+     "step": 465,
+     "intent_acc": 0.6521666646003723,
+     "pointer_acc": 0.9963333606719971,
+     "atlas_acc": 0.9990000128746033,
+     "synthetic_acc": 0.9950000047683716,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 1.9430705308914185
+    },
+    {
+     "step": 558,
+     "intent_acc": 0.6504999995231628,
+     "pointer_acc": 0.996999979019165,
+     "atlas_acc": 0.9990000128746033,
+     "synthetic_acc": 0.9959999918937683,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 1.9698472023010254
+    },
+    {
+     "step": 651,
+     "intent_acc": 0.6535000205039978,
+     "pointer_acc": 0.996999979019165,
+     "atlas_acc": 0.9990000128746033,
+     "synthetic_acc": 0.9959999918937683,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 2.043689489364624
+    },
+    {
+     "step": 744,
+     "intent_acc": 0.6570000052452087,
+     "pointer_acc": 0.9963333606719971,
+     "atlas_acc": 0.9990000128746033,
+     "synthetic_acc": 0.9950000047683716,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 2.103238821029663
+    },
+    {
+     "step": 750,
+     "intent_acc": 0.6588333249092102,
+     "pointer_acc": 0.9963333606719971,
+     "atlas_acc": 0.9990000128746033,
+     "synthetic_acc": 0.9950000047683716,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 2.091603994369507
+    }
+   ],
+   "validation_loss": 1.424147129058838,
+   "file": "sgd-0.08-100.npz"
+  },
+  {
+   "seed": 100,
+   "optimizer": "adafactor",
+   "lr": 0.02,
+   "parameters": 207555,
+   "seconds": 3.208,
+   "optimizer_bytes": 19288,
+   "history": [
+    {
+     "step": 0,
+     "intent_acc": 0.045499999076128006,
+     "pointer_acc": 0.27399998903274536,
+     "atlas_acc": 0.4950000047683716,
+     "synthetic_acc": 0.16349999606609344,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 4.85606050491333
+    },
+    {
+     "step": 93,
+     "intent_acc": 0.9193333387374878,
+     "pointer_acc": 0.9959999918937683,
+     "atlas_acc": 0.996999979019165,
+     "synthetic_acc": 0.9955000281333923,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 0.3794916272163391
+    },
+    {
+     "step": 186,
+     "intent_acc": 0.9146666526794434,
+     "pointer_acc": 0.9973333477973938,
+     "atlas_acc": 1.0,
+     "synthetic_acc": 0.9959999918937683,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 0.47610825300216675
+    },
+    {
+     "step": 279,
+     "intent_acc": 0.924833357334137,
+     "pointer_acc": 0.996999979019165,
+     "atlas_acc": 1.0,
+     "synthetic_acc": 0.9955000281333923,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 0.5739067792892456
+    },
+    {
+     "step": 372,
+     "intent_acc": 0.9035000205039978,
+     "pointer_acc": 0.996666669845581,
+     "atlas_acc": 1.0,
+     "synthetic_acc": 0.9950000047683716,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 0.6068812608718872
+    },
+    {
+     "step": 465,
+     "intent_acc": 0.9301666617393494,
+     "pointer_acc": 0.9950000047683716,
+     "atlas_acc": 0.9990000128746033,
+     "synthetic_acc": 0.9929999709129333,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 0.5645555257797241
+    },
+    {
+     "step": 558,
+     "intent_acc": 0.9356666803359985,
+     "pointer_acc": 0.9956666827201843,
+     "atlas_acc": 0.9990000128746033,
+     "synthetic_acc": 0.9940000176429749,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 0.5527015924453735
+    },
+    {
+     "step": 651,
+     "intent_acc": 0.9113333225250244,
+     "pointer_acc": 0.9956666827201843,
+     "atlas_acc": 0.9980000257492065,
+     "synthetic_acc": 0.9944999814033508,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 0.6189916729927063
+    },
+    {
+     "step": 744,
+     "intent_acc": 0.8989999890327454,
+     "pointer_acc": 0.9929999709129333,
+     "atlas_acc": 0.9980000257492065,
+     "synthetic_acc": 0.9904999732971191,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 0.6979495286941528
+    },
+    {
+     "step": 750,
+     "intent_acc": 0.8921666741371155,
+     "pointer_acc": 0.9933333396911621,
+     "atlas_acc": 0.9980000257492065,
+     "synthetic_acc": 0.9909999966621399,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 0.6961026787757874
+    }
+   ],
+   "validation_loss": 0.3794916272163391,
+   "file": "adafactor-0.02-100.npz"
+  },
+  {
+   "seed": 100,
+   "optimizer": "shira",
+   "lr": 0.009,
+   "parameters": 207555,
+   "seconds": 4.51,
+   "optimizer_bytes": 434374,
+   "history": [
+    {
+     "step": 0,
+     "intent_acc": 0.045499999076128006,
+     "pointer_acc": 0.27399998903274536,
+     "atlas_acc": 0.4950000047683716,
+     "synthetic_acc": 0.16349999606609344,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 4.85606050491333
+    },
+    {
+     "step": 93,
+     "intent_acc": 0.7663333415985107,
+     "pointer_acc": 0.996999979019165,
+     "atlas_acc": 0.9990000128746033,
+     "synthetic_acc": 0.9959999918937683,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 0.9808487296104431
+    },
+    {
+     "step": 186,
+     "intent_acc": 0.8131666779518127,
+     "pointer_acc": 0.9973333477973938,
+     "atlas_acc": 0.9990000128746033,
+     "synthetic_acc": 0.9965000152587891,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 1.059686303138733
+    },
+    {
+     "step": 279,
+     "intent_acc": 0.8078333139419556,
+     "pointer_acc": 0.996666669845581,
+     "atlas_acc": 0.9990000128746033,
+     "synthetic_acc": 0.9955000281333923,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 1.2395256757736206
+    },
+    {
+     "step": 372,
+     "intent_acc": 0.8058333396911621,
+     "pointer_acc": 0.9956666827201843,
+     "atlas_acc": 0.9980000257492065,
+     "synthetic_acc": 0.9944999814033508,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 1.3127106428146362
+    },
+    {
+     "step": 465,
+     "intent_acc": 0.843999981880188,
+     "pointer_acc": 0.9823333621025085,
+     "atlas_acc": 0.9980000257492065,
+     "synthetic_acc": 0.9745000004768372,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 1.4174453020095825
+    },
+    {
+     "step": 558,
+     "intent_acc": 0.8501666784286499,
+     "pointer_acc": 0.9903333187103271,
+     "atlas_acc": 0.9980000257492065,
+     "synthetic_acc": 0.9865000247955322,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 1.472391963005066
+    },
+    {
+     "step": 651,
+     "intent_acc": 0.8448333144187927,
+     "pointer_acc": 0.9940000176429749,
+     "atlas_acc": 0.9980000257492065,
+     "synthetic_acc": 0.9919999837875366,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 1.5863304138183594
+    },
+    {
+     "step": 744,
+     "intent_acc": 0.8363333344459534,
+     "pointer_acc": 0.9789999723434448,
+     "atlas_acc": 0.9980000257492065,
+     "synthetic_acc": 0.9695000052452087,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 1.9367341995239258
+    },
+    {
+     "step": 750,
+     "intent_acc": 0.8308333158493042,
+     "pointer_acc": 0.9789999723434448,
+     "atlas_acc": 0.9980000257492065,
+     "synthetic_acc": 0.9695000052452087,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 2.1013245582580566
+    }
+   ],
+   "validation_loss": 0.9808487296104431,
+   "file": "shira-0.009-100.npz"
+  },
+  {
+   "seed": 100,
+   "optimizer": "adamw",
+   "lr": 0.009,
+   "parameters": 207555,
+   "seconds": 2.731,
+   "optimizer_bytes": 1660484,
+   "history": [
+    {
+     "step": 0,
+     "intent_acc": 0.045499999076128006,
+     "pointer_acc": 0.27399998903274536,
+     "atlas_acc": 0.4950000047683716,
+     "synthetic_acc": 0.16349999606609344,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 4.85606050491333
+    },
+    {
+     "step": 93,
+     "intent_acc": 0.784333348274231,
+     "pointer_acc": 0.9950000047683716,
+     "atlas_acc": 0.9980000257492065,
+     "synthetic_acc": 0.9934999942779541,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 0.946902334690094
+    },
+    {
+     "step": 186,
+     "intent_acc": 0.8426666855812073,
+     "pointer_acc": 0.996999979019165,
+     "atlas_acc": 0.9990000128746033,
+     "synthetic_acc": 0.9959999918937683,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 0.8785350322723389
+    },
+    {
+     "step": 279,
+     "intent_acc": 0.828499972820282,
+     "pointer_acc": 0.9953333139419556,
+     "atlas_acc": 0.9980000257492065,
+     "synthetic_acc": 0.9940000176429749,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 1.0506528615951538
+    },
+    {
+     "step": 372,
+     "intent_acc": 0.8418333530426025,
+     "pointer_acc": 0.9963333606719971,
+     "atlas_acc": 0.9980000257492065,
+     "synthetic_acc": 0.9955000281333923,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 1.0159690380096436
+    },
+    {
+     "step": 465,
+     "intent_acc": 0.8341666460037231,
+     "pointer_acc": 0.9860000014305115,
+     "atlas_acc": 0.9980000257492065,
+     "synthetic_acc": 0.9800000190734863,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 1.1554185152053833
+    },
+    {
+     "step": 558,
+     "intent_acc": 0.8349999785423279,
+     "pointer_acc": 0.9896666407585144,
+     "atlas_acc": 0.9980000257492065,
+     "synthetic_acc": 0.9854999780654907,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 1.1907684803009033
+    },
+    {
+     "step": 651,
+     "intent_acc": 0.8305000066757202,
+     "pointer_acc": 0.9900000095367432,
+     "atlas_acc": 0.9980000257492065,
+     "synthetic_acc": 0.9860000014305115,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 1.119027853012085
+    },
+    {
+     "step": 744,
+     "intent_acc": 0.8198333382606506,
+     "pointer_acc": 0.9879999756813049,
+     "atlas_acc": 0.9980000257492065,
+     "synthetic_acc": 0.9829999804496765,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 1.2540738582611084
+    },
+    {
+     "step": 750,
+     "intent_acc": 0.8395000100135803,
+     "pointer_acc": 0.9879999756813049,
+     "atlas_acc": 0.9980000257492065,
+     "synthetic_acc": 0.9829999804496765,
+     "atlas_examples": 1000,
+     "examples": 3000,
+     "loss": 1.115746259689331
+    }
+   ],
+   "validation_loss": 0.8785350322723389,
+   "file": "adamw-0.009-100.npz"
+  }
+ ],
+ "winner": "adafactor-0.02-62.npz",
+ "test": {
+  "intent_acc": 0.9011111259460449,
+  "pointer_acc": 0.9961110949516296,
+  "atlas_acc": 0.9975000023841858,
+  "synthetic_acc": 0.9954166412353516,
+  "atlas_examples": 1200,
+  "examples": 3600,
+  "loss": 0.3937152028083801
+ },
+ "train_size": 18000,
+ "train_atlas": 6000,
+ "batch": 160,
+ "device": "cpu",
+ "threads": 2
+}

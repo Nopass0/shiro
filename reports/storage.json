@@ -1,0 +1,70 @@
+{
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "simd": true,
+  "threads": 4,
+  "total_params": 30000000000,
+  "file_bytes": 15001190400,
+  "allocated_bytes": 15001194496,
+  "storage": "cloud overlay, underlying hardware unknown",
+  "write_seconds": 22.96,
+  "cases": [
+    {
+      "params_active": 100000000,
+      "samples": 48,
+      "cold_total": {
+        "p50_ms": 11.415,
+        "p95_ms": 16.302,
+        "min_ms": 9.574,
+        "max_ms": 36.812
+      },
+      "disk": {
+        "p50_ms": 9.304,
+        "p95_ms": 13.048,
+        "min_ms": 7.868,
+        "max_ms": 35.083
+      },
+      "compute_plus_loop": {
+        "p50_ms": 1.783,
+        "p95_ms": 4.148,
+        "min_ms": 1.612,
+        "max_ms": 6.027
+      }
+    },
+    {
+      "params_active": 3000000000,
+      "samples": 6,
+      "cold_total": {
+        "p50_ms": 352.513,
+        "p95_ms": 385.954,
+        "min_ms": 330.632,
+        "max_ms": 389.284
+      },
+      "disk": {
+        "p50_ms": 300.796,
+        "p95_ms": 325.138,
+        "min_ms": 280.724,
+        "max_ms": 325.887
+      },
+      "compute_plus_loop": {
+        "p50_ms": 51.717,
+        "p95_ms": 62.796,
+        "min_ms": 49.908,
+        "max_ms": 66.391
+      }
+    }
+  ],
+  "io": "O_DIRECT",
+  "hot_100M_t1": {
+    "p50_ms": 2.536,
+    "p95_ms": 2.822,
+    "min_ms": 2.377,
+    "max_ms": 2.943
+  },
+  "hot_100M_t4": {
+    "p50_ms": 1.074,
+    "p95_ms": 1.376,
+    "min_ms": 1.014,
+    "max_ms": 2.699
+  },
+  "checksum": 19431234
+}
