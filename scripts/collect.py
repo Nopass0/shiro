@@ -22,7 +22,7 @@ def validate(path, report):
 
     if report["sha256"] != hashlib.sha256(path.read_bytes()).hexdigest():
         raise ValueError("Bad digest")
-    weights = Adapter.open(path)
+    weights = Adapter.open(path, block=report.get("mode") == "shifted")
     if not all(torch.isfinite(v).all().item() for v in weights.parameters()):
         raise ValueError("Non-finite adapter")
     if not any(
@@ -62,7 +62,9 @@ def promote(weights, report, dest, reportfile, publish=False):
     if reportfile.exists():
         prev = json.loads(reportfile.read_text(encoding="utf8"))
         if (
-            prev["data"] != report["data"]
+            prev.get("mode") != report.get("mode")
+            or prev.get("k") != report.get("k")
+            or prev["data"] != report["data"]
             or prev["history"][0]["web"]["tokens"]
             != report["history"][0]["web"]["tokens"]
         ):
@@ -110,17 +112,33 @@ def collect(names, publish=False):
             reports[name] = report
     if not reports:
         raise RuntimeError("no improved checkpoint")
+    if (
+        len(
+            {
+                (
+                    r.get("mode"),
+                    r.get("k"),
+                    json.dumps(r["data"], sort_keys=True),
+                    r["history"][0]["web"]["tokens"],
+                )
+                for r in reports.values()
+            }
+        )
+        != 1
+    ):
+        raise ValueError("validators differ between candidates")
     name = min(
         reports, key=lambda name: min(x["score"] for x in reports[name]["history"])
     )
     report = reports[name]
     target = root / name / "best.safetensors"
     pod.retrieve(name + "/best.safetensors", target, report["sha256"])
+    stem = "block" if report.get("mode") == "shifted" else "dialogue"
     return promote(
         target,
         report,
-        Path("models/dialogue.safetensors"),
-        Path("reports/dialogue.json"),
+        Path(f"models/{stem}.safetensors"),
+        Path(f"reports/{stem}.json"),
         publish,
     )
 
