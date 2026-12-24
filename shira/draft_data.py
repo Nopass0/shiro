@@ -34,7 +34,8 @@ def chat_prompt(query, context="", history=(), system=SYSTEM_RU):
         )
 
     def message(role, body):
-        return f"<|im_start|>{role}\n{safe(body)}<|im_end|>\n"
+        pre = "<think>\n\n</think>\n\n" if role == "assistant" else ""
+        return f"<|im_start|>{role}\n{pre}{safe(body)}<|im_end|>\n"
 
     return (
         message("system", system)
