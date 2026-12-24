@@ -1,12 +1,13 @@
 """Filter aligned Sound utterances locally and write a private training archive."""
 
 import argparse
+import io
 import json
-import subprocess
 import zipfile
 from pathlib import Path
 
 import numpy as np
+import soundfile as sf
 
 from bench.hearing import edit, read
 from shira.hearing import Listener
@@ -100,25 +101,9 @@ def prepare(directory, out, skip):
             checks.append(item)
             if not usable:
                 continue
-            audio = subprocess.check_output(
-                [
-                    "ffmpeg",
-                    "-v",
-                    "error",
-                    "-f",
-                    "s16le",
-                    "-ar",
-                    "16000",
-                    "-ac",
-                    "1",
-                    "-i",
-                    "-",
-                    "-f",
-                    "flac",
-                    "-",
-                ],
-                input=pcm.tobytes(),
-            )
+            buf = io.BytesIO()
+            sf.write(buf, pcm, 16000, format="FLAC", subtype="PCM_16")
+            audio = buf.getvalue()
             archive.writestr(id + ".flac", audio)
             manifest.append(
                 dict(

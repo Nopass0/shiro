@@ -303,32 +303,55 @@ def install(revision=None):
     rev = revision or git_revision()
     if not re.fullmatch("[0-9a-f]{40}", rev):
         raise ValueError("expected commit")
-    print(
+    # Send only committed code and authored data. No checkout secrets or weights.
+    bundle = subprocess.check_output(
+        [
+            "git",
+            "archive",
+            "--format=tar.gz",
+            rev,
+            "shira",
+            "data",
+            "scripts",
+            "configs",
+            "requirements-train.txt",
+        ]
+    )
+    if len(bundle) > 700_000:
+        raise ValueError("Training source bundle too large")
+    txt = base64.b64encode(bundle).decode("ascii")
+    prog = """import base64,hashlib,io,os,sys,tarfile,pathlib
+buf=base64.b64decode(''.join(sys.argv[2:]),validate=True)
+if hashlib.sha256(buf).hexdigest()!=sys.argv[1]:raise ValueError('source checksum')
+root=pathlib.Path('/workspace/project')
+with tarfile.open(fileobj=io.BytesIO(buf),mode='r:gz') as archive:
+ for file in archive:
+  if not file.isfile():continue
+  name=pathlib.PurePosixPath(file.name)
+  if '..' in name.parts or name.is_absolute():raise ValueError(name)
+  if name.parts[0] not in ('shira','data','scripts','configs','requirements-train.txt'):raise ValueError(name)
+  dest=root/name
+  dest.parent.mkdir(parents=True,exist_ok=True)
+  tmp=dest.with_suffix('.tmp')
+  tmp.write_bytes(archive.extractfile(file).read())
+  os.replace(tmp,dest)
+print('verified')
+"""
+    if (
         remote(
             [
                 "python",
                 "-c",
-                """import io,tarfile,sys,urllib.request,os
-os.makedirs('/workspace/project',exist_ok=True)
-url='https://codeload.github.com/'+sys.argv[1]+'/tar.gz/'+sys.argv[2]
-with urllib.request.urlopen(url,timeout=17) as r:
- with tarfile.open(fileobj=r,mode='r|gz') as archive:
-  for file in archive:
-   name=file.name.split('/',1)[-1]
-   if not file.isfile() or '..' in name or name.startswith('/'):continue
-   if not name.startswith(('shira/','data/','scripts/','configs/','requirements')):continue
-   dest='/workspace/project/'+name
-   os.makedirs(os.path.dirname(dest),exist_ok=True)
-   with open(dest,'wb') as out:out.write(archive.extractfile(file).read())
-print('source',sys.argv[2])
-""",
-                REPO,
-                rev,
+                prog,
+                hashlib.sha256(bundle).hexdigest(),
+                *[txt[j : j + 4000] for j in range(0, len(txt), 4000)],
             ],
             25,
-        ),
-        flush=True,
-    )
+        ).strip()
+        != "verified"
+    ):
+        raise IOError("incomplete source transfer")
+    print("source", rev, flush=True)
 
 
 def start(name, argv):

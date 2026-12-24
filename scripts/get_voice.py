@@ -24,3 +24,11 @@ def acquire(dest=Path("data/raw/tts")):
 
 if __name__ == "__main__":
     acquire()
+
+
+def speaker(path=Path("data/raw/wespeaker.onnx")):
+    download(
+        "https://huggingface.co/onnx-community/wespeaker-voxceleb-resnet34-LM/resolve/6a61a1833ff2583aabeba044f5c8221f00b67ceb/onnx/model.onnx",
+        path,
+        "3955447b0499dc9e0a4541a895df08b03c69098eba4e56c02b5603e9f7f4fcbb",
+    )
