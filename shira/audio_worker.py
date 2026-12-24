@@ -1,0 +1,270 @@
+"""Private local audio bridge. Binary PCM in bounded, UTF-8 NDJSON envelopes."""
+
+from __future__ import annotations
+
+import argparse
+import base64
+import json
+import queue
+import sys
+import threading
+from pathlib import Path
+
+import numpy as np
+
+from .duplex import BLOCK, Decoder, Front
+from .events import SoundScene
+from .hearing import Listener
+from .speech import Voice
+
+
+def decode(encoded):
+    if not isinstance(encoded, str) or len(encoded) > 1500:
+        raise ValueError("bad packet")
+    x = np.frombuffer(base64.b64decode(encoded, validate=True), "<i2")
+    if len(x) != BLOCK:
+        raise ValueError("unexpected frame length")
+    return x
+
+
+class Audio:
+    def __init__(self, base, models, emit):
+        self.emit = emit
+        self.base = base
+        self.models = models
+        self.syn = queue.Queue(6)
+        self.asr = queue.Queue(18)
+        self.scene = queue.Queue(6)
+        self.closed = False
+        self.current = 0
+        self.generation = 0
+        self.listen_id = 0
+        self.front = None
+        self.min_id = 0
+        self.last_code = {}
+        self.threads = []
+        for name, handler in [
+            ("speech", self.produce),
+            ("listening", self.transcribe),
+            ("scene", self.classify),
+        ]:
+            t = threading.Thread(target=self.task, args=(name, handler), daemon=True)
+            t.start()
+            self.threads.append(t)
+
+    def task(self, name, handler):
+        try:
+            handler()
+        except Exception as error:
+            self.emit(dict(event="error", part=name, reason=type(error).__name__))
+
+    def report(self, item):
+        if item.get("id", self.min_id) >= self.min_id and self.listen_id:
+            self.emit(dict(**item, generation=self.listen_id))
+
+    def request(self, obj):
+        op = obj["cmd"]
+        if op == "setup":
+            self.listen_id = int(obj.get("generation", 0))
+            if self.listen_id and self.front is None:
+                self.front = Front(
+                    self.base,
+                    self.models,
+                    self.report,
+                    self.queue_asr,
+                    self.queue_event,
+                )
+            self.cancel_input()
+            self.emit(dict(event="ready", generation=self.listen_id))
+        elif op == "frame":
+            if not self.listen_id or self.listen_id != int(obj.get("generation", 0)):
+                return
+            x = decode(obj.get("pcm"))
+            ref = decode(obj["ref"]) if "ref" in obj else None
+            self.front.packet(
+                x, ref, obj.get("source", "mic"), bool(obj.get("playing"))
+            )
+        elif op == "flush":
+            if self.front:
+                self.front.end()
+        elif op == "input_reset":
+            self.cancel_input()
+        elif op in ("speak", "cancel"):
+            token = int(obj["token"])
+            if op == "cancel" or self.current != token:
+                self.generation += 1
+                self.current = token
+                self.drain(self.syn)
+            if op == "speak":
+                txt = str(obj.get("text", ""))[:1500]
+                if not txt:
+                    raise ValueError("empty request")
+                self.syn.put_nowait(
+                    (
+                        token,
+                        self.generation,
+                        txt,
+                        str(obj.get("style", "neutral")),
+                        float(obj.get("rate", 1)),
+                        bool(obj.get("last", True)),
+                    )
+                )
+        else:
+            raise ValueError("unexpected command")
+
+    @staticmethod
+    def drain(q):
+        while True:
+            try:
+                q.get_nowait()
+            except queue.Empty:
+                break
+
+    def cancel_input(self):
+        self.drain(self.asr)
+        self.drain(self.scene)
+        if self.front:
+            self.front.cancel()
+            self.min_id = self.front.serial
+        self.queue_event("reset", None)
+
+    def queue_asr(self, item):
+        try:
+            self.asr.put_nowait(item)
+        except queue.Full:
+            self.drain(self.asr)
+            self.front.reset()
+            self.min_id = self.front.serial
+            self.asr.put_nowait(("reset", self.min_id, None))
+            self.emit(dict(event="overrun", part="listening"))
+
+    def queue_event(self, source, clip):
+        if self.scene.full():
+            try:
+                self.scene.get_nowait()
+            except queue.Empty:
+                pass
+        self.scene.put_nowait((self.listen_id, source, clip))
+
+    def transcribe(self):
+        dec = None
+        while not self.closed:
+            job = self.asr.get()
+            if job is None:
+                break
+            if dec is None:
+                if job[0] == "reset" and not self.listen_id:
+                    continue
+                dec = Decoder(
+                    Listener(self.base, threads=2, with_events=False), self.report
+                )
+            dec.consume(job)
+
+    def classify(self):
+        scene = None
+        while not self.closed:
+            job = self.scene.get()
+            if job is None:
+                break
+            generation, source, x = job
+            if generation != self.listen_id:
+                continue
+            if source == "reset":
+                if scene:
+                    scene.reset()
+                continue
+            if scene is None:
+                scene = SoundScene(self.base, self.models)
+            event = scene.analyze(x, source)
+            if generation == self.listen_id:
+                self.emit(dict(event="sound", generation=generation, **event))
+
+    def produce(self):
+        voice = None
+        while not self.closed:
+            job = self.syn.get()
+            if job is None:
+                break
+            token, generation, text, style, rate, last = job
+
+            def cancelled():
+                return self.closed or self.generation != generation
+
+            if cancelled():
+                continue
+            try:
+                if voice is None:
+                    voice = Voice(self.base, threads=2)
+                for pcm in voice.stream(text, style=style, rate=rate, cancel=cancelled):
+                    if cancelled():
+                        break
+                    self.emit(
+                        dict(
+                            event="pcm",
+                            token=token,
+                            pcm=base64.b64encode(pcm).decode("ascii"),
+                        )
+                    )
+                if last and not cancelled():
+                    self.emit(dict(event="finished", token=token))
+            except Exception as e:
+                self.emit(
+                    dict(
+                        event="error",
+                        part="speech",
+                        token=token,
+                        reason=type(e).__name__,
+                    )
+                )
+
+    def close(self):
+        self.closed = True
+        self.generation += 1
+        for q in [self.asr, self.syn, self.scene]:
+            self.drain(q)
+            q.put_nowait(None)
+        for t in self.threads:
+            t.join(3)
+
+
+def main():
+    p = argparse.ArgumentParser()
+    p.add_argument("--base", type=Path, default=Path(".local/models"))
+    p.add_argument("--models", type=Path, default=Path("models"))
+    a = p.parse_args()
+    lock = threading.Lock()
+
+    def send(data):
+        b = (
+            json.dumps(data, ensure_ascii=False, allow_nan=False, separators=(",", ":"))
+            + "\n"
+        ).encode("utf8")
+        with lock:
+            sys.stdout.buffer.write(b)
+            sys.stdout.buffer.flush()
+
+    engine = Audio(a.base, a.models, send)
+    try:
+        for line in sys.stdin.buffer:
+            try:
+                if len(line) > 32000:
+                    raise ValueError("oversize")
+                obj = json.loads(line)
+                if obj.get("cmd") == "quit":
+                    break
+                engine.request(obj)
+            except (
+                ValueError,
+                TypeError,
+                KeyError,
+                AttributeError,
+                queue.Full,
+                RuntimeError,
+            ) as e:
+                send(dict(event="error", part="control", reason=type(e).__name__))
+    finally:
+        engine.close()
+
+
+if __name__ == "__main__":
+    main()

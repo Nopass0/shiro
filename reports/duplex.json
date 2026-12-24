@@ -1,0 +1,87 @@
+{
+  "frame_ms": 32,
+  "front_p50": 0.45994399988558143,
+  "front_p95": 1.2725560003673309,
+  "condition": "32 ms packets, gain 0.12–0.48, single delayed playback copy 12.5–250 ms + Gaussian 35 PCM RMS, isolated Russian words, ESC-10 fold 5",
+  "clean": {
+    "n": 139,
+    "triggers": 139,
+    "fast_stop": 10,
+    "transcripts": 0,
+    "delay_p50": 98.0,
+    "delay_p95": 294.2,
+    "early": 5
+  },
+  "echo": {
+    "n": 139,
+    "triggers": 0,
+    "fast_stop": 0,
+    "transcripts": 0
+  },
+  "overlap": {
+    "n": 139,
+    "triggers": 139,
+    "fast_stop": 10,
+    "transcripts": 138,
+    "delay_p50": 102.0,
+    "delay_p95": 258.4,
+    "early": 3,
+    "word_exact": 123,
+    "by_keyword": {
+      "стой": [
+        10,
+        11
+      ],
+      "нет": [
+        10,
+        11
+      ],
+      "да": [
+        11,
+        11
+      ],
+      "вверх": [
+        8,
+        12
+      ],
+      "вниз": [
+        8,
+        11
+      ],
+      "назад": [
+        11,
+        12
+      ],
+      "вперед": [
+        10,
+        12
+      ],
+      "налево": [
+        11,
+        12
+      ],
+      "направо": [
+        10,
+        12
+      ],
+      "включи": [
+        11,
+        11
+      ],
+      "выключи": [
+        12,
+        12
+      ],
+      "иди": [
+        11,
+        12
+      ]
+    }
+  },
+  "noise": {
+    "n": 80,
+    "triggers": 9,
+    "fast_stop": 0,
+    "transcripts": 0
+  }
+}

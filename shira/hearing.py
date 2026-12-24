@@ -12,9 +12,9 @@ from .ocr import session
 
 class Listener:
     # All input is mono 16 kHz signed little-endian PCM, not saved to disk.
-    def __init__(self, folder, threads=2):
+    def __init__(self, folder, threads=2, with_events=True):
         self.asr = session(folder / "tone.onnx", threads)
-        self.events = session(folder / "yamnet.onnx", 1)
+        self.events = session(folder / "yamnet.onnx", 1) if with_events else None
         vocab = json.loads((folder / "asr_vocab.json").read_text(encoding="utf8"))
         self.symbols = {v: k.replace("|", " ") for k, v in vocab.items()}
         with (folder / "events.csv").open(encoding="utf8") as f:
