@@ -10,3 +10,7 @@ onnx>=1.17,<2
 onnxruntime>=1.21,<2
 pytest>=8,<10
 psutil>=6,<8
+opencv-python-headless>=4.11,<5
+cairosvg>=2.7,<3
+soundfile==0.13.1
+transformers==4.57.5

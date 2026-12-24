@@ -5,8 +5,21 @@ tightened against the reported compute rate. No persistent volume, no ports.
 """
 
 from __future__ import annotations
-import argparse, base64, datetime as dt, hashlib, json, math, os, re, subprocess, time, uuid
+
+import argparse
+import base64
+import datetime as dt
+import hashlib
+import json
+import math
+import os
+import re
+import subprocess
+import time
+import uuid
+import zipfile
 from pathlib import Path
+
 import requests
 
 API = "https://api.runpod.io/v2"
@@ -456,3 +469,41 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+def send_corpus(path):
+    """Stream a private, reviewed training archive to the current ephemeral disk."""
+    src = Path(path)
+    data = src.read_bytes()
+    if not zipfile.is_zipfile(src) or len(data) > 64_000_000:
+        raise ValueError("expected a small voice archive")
+    sha = hashlib.sha256(data).hexdigest()
+    prog = """import sys,base64,hashlib,pathlib,os
+out=pathlib.Path('/workspace/project/data/raw/voice')
+out.mkdir(parents=True,exist_ok=True,mode=0o700)
+part=out/'voice.zip.part'
+i,total=int(sys.argv[1]),int(sys.argv[2])
+b=base64.b64decode(''.join(sys.argv[4:]),validate=True)
+with part.open('wb' if i==0 else 'r+b') as f:
+ f.seek(i);f.write(b)
+if i+len(b)==total:
+ if hashlib.sha256(part.read_bytes()).hexdigest()!=sys.argv[3]:raise ValueError('bad checksum')
+ os.replace(part,out/'voice.zip')
+print(len(b))"""
+    block = 304000
+    for i in range(0, len(data), block):
+        chunk = data[i : i + block]
+        txt = base64.b64encode(chunk).decode("ascii")
+        args = ["python", "-c", prog, str(i), str(len(data)), sha] + [
+            txt[j : j + 4000] for j in range(0, len(txt), 4000)
+        ]
+        for attempt in range(3):
+            try:
+                written = remote(args)
+                break
+            except (APIError, requests.RequestException):
+                if attempt == 2:
+                    raise
+        if int(written) != len(chunk):
+            raise IOError("short write")
+    return sha

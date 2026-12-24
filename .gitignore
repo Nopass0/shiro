@@ -25,3 +25,6 @@ vendor/
 *.wav
 *.mp3
 *.onnx.data
+
+!assets/voice/*.wav
+.ruff_cache/

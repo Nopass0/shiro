@@ -1,0 +1,162 @@
+{
+  "frames_ms": 300,
+  "seconds": 36.13999999999999,
+  "decode_seconds": 7.0341321780001635,
+  "rtf": 0.19463564410625803,
+  "words": 50,
+  "edits": 2,
+  "wer": 0.04,
+  "source": "15 synthetic voice prompts, no microphone",
+  "samples": [
+    {
+      "id": "agree",
+      "asr": "все в порядке продолжим",
+      "words": 4,
+      "edits": 0,
+      "event": [
+        "Speech",
+        0.9335
+      ]
+    },
+    {
+      "id": "ambiguous",
+      "asr": "вижу два похожих варианта какой выбрать",
+      "words": 6,
+      "edits": 0,
+      "event": [
+        "Speech",
+        0.9978
+      ]
+    },
+    {
+      "id": "confirm",
+      "asr": "подтверди действие пожалуйста",
+      "words": 3,
+      "edits": 0,
+      "event": [
+        "Speech",
+        0.9979
+      ]
+    },
+    {
+      "id": "done",
+      "asr": "готова",
+      "words": 1,
+      "edits": 1,
+      "event": [
+        "Speech",
+        0.4608
+      ]
+    },
+    {
+      "id": "explain",
+      "asr": "конечно давай разберемся",
+      "words": 3,
+      "edits": 0,
+      "event": [
+        "Speech",
+        0.9985
+      ]
+    },
+    {
+      "id": "found",
+      "asr": "нашла",
+      "words": 1,
+      "edits": 0,
+      "event": [
+        "Speech",
+        0.5471
+      ]
+    },
+    {
+      "id": "hello",
+      "asr": "привет я шира",
+      "words": 3,
+      "edits": 0,
+      "event": [
+        "Speech",
+        0.9732
+      ]
+    },
+    {
+      "id": "interrupt",
+      "asr": "можешь перебить меня в любой момент",
+      "words": 6,
+      "edits": 0,
+      "event": [
+        "Speech",
+        0.9902
+      ]
+    },
+    {
+      "id": "listen",
+      "asr": "я слушаю",
+      "words": 2,
+      "edits": 0,
+      "event": [
+        "Speech",
+        0.9306
+      ]
+    },
+    {
+      "id": "login",
+      "asr": "здесь нужен вход",
+      "words": 3,
+      "edits": 0,
+      "event": [
+        "Speech",
+        0.9011
+      ]
+    },
+    {
+      "id": "missing",
+      "asr": "не вижу нужной кнопки проверь какое окно открыто",
+      "words": 8,
+      "edits": 0,
+      "event": [
+        "Speech",
+        0.993
+      ]
+    },
+    {
+      "id": "move",
+      "asr": "хороший ход",
+      "words": 2,
+      "edits": 0,
+      "event": [
+        "Speech",
+        0.2452
+      ]
+    },
+    {
+      "id": "plan",
+      "asr": "покажу что собираюсь делать",
+      "words": 4,
+      "edits": 1,
+      "event": [
+        "Speech",
+        0.9945
+      ]
+    },
+    {
+      "id": "stop",
+      "asr": "остановилась",
+      "words": 1,
+      "edits": 0,
+      "event": [
+        "Speech",
+        0.714
+      ]
+    },
+    {
+      "id": "verify",
+      "asr": "дай секунду проверю",
+      "words": 3,
+      "edits": 0,
+      "event": [
+        "Speech",
+        0.9691
+      ]
+    }
+  ]
+}

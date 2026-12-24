@@ -1,0 +1,137 @@
+{
+ "trainable": 4128768,
+ "seed": 147,
+ "rank": 12,
+ "lr": 0.00016,
+ "optimizer": "adamw",
+ "modules": [
+  "qkv",
+  "out",
+  "down"
+ ],
+ "device": "NVIDIA GeForce RTX 4090",
+ "batch": 12,
+ "own_prob": 0.12,
+ "steps": 800,
+ "data": {
+  "train_persona": 393,
+  "answer_tokens": 8118605,
+  "val_persona": 171,
+  "train_desktop": 104,
+  "val_desktop": 8,
+  "train_trajectory": 280,
+  "val_trajectory": 56,
+  "val_math": 54,
+  "train_math": 638,
+  "val_memory": 20,
+  "train_memory": 226,
+  "train_alpaca": 22508,
+  "val_alpaca": 473,
+  "train_saiga": 28675,
+  "val_saiga": 605,
+  "train_ruqa": 41865,
+  "val_ruqa": 874,
+  "unique": 96950,
+  "bytes": 78210352
+ },
+ "history": [
+  {
+   "step": 0,
+   "seconds": 1.03,
+   "processed": 0,
+   "own": {
+    "nll": 4.972588,
+    "accuracy": 0.229508,
+    "tokens": 1037,
+    "pad_nll": 1.01254
+   },
+   "web": {
+    "nll": 4.648006,
+    "accuracy": 0.25968,
+    "tokens": 5191,
+    "pad_nll": 1.26058
+   },
+   "score": 4.745381
+  },
+  {
+   "step": 200,
+   "seconds": 23.28,
+   "processed": 463104,
+   "own": {
+    "nll": 4.498463,
+    "accuracy": 0.275796,
+    "tokens": 1037,
+    "pad_nll": 0.45487
+   },
+   "web": {
+    "nll": 4.52563,
+    "accuracy": 0.26912,
+    "tokens": 5191,
+    "pad_nll": 0.54712
+   },
+   "score": 4.51748,
+   "train_nll": 4.508315
+  },
+  {
+   "step": 400,
+   "seconds": 45.16,
+   "processed": 926976,
+   "own": {
+    "nll": 4.249768,
+    "accuracy": 0.313404,
+    "tokens": 1037,
+    "pad_nll": 0.36831
+   },
+   "web": {
+    "nll": 4.512685,
+    "accuracy": 0.271239,
+    "tokens": 5191,
+    "pad_nll": 0.45106
+   },
+   "score": 4.43381,
+   "train_nll": 4.397918
+  },
+  {
+   "step": 600,
+   "seconds": 66.89,
+   "processed": 1389312,
+   "own": {
+    "nll": 4.150221,
+    "accuracy": 0.336548,
+    "tokens": 1037,
+    "pad_nll": 0.40841
+   },
+   "web": {
+    "nll": 4.498703,
+    "accuracy": 0.272587,
+    "tokens": 5191,
+    "pad_nll": 0.54593
+   },
+   "score": 4.394158,
+   "train_nll": 4.4359
+  },
+  {
+   "step": 800,
+   "seconds": 89.15,
+   "processed": 1852416,
+   "own": {
+    "nll": 4.105914,
+    "accuracy": 0.34812,
+    "tokens": 1037,
+    "pad_nll": 0.40117
+   },
+   "web": {
+    "nll": 4.492534,
+    "accuracy": 0.27278,
+    "tokens": 5191,
+    "pad_nll": 0.50903
+   },
+   "score": 4.376548,
+   "train_nll": 4.404146
+  }
+ ],
+ "best_step": 800,
+ "sha256": "8d0369466ca19705e345b2d3b80cab5ee2fa8f5dca2a13e3d6a14d0f4e6bb3c5",
+ "opt_bytes": 33030168,
+ "max_allocated": 9411620352
+}
