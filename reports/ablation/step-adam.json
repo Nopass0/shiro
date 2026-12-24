@@ -1,0 +1,161 @@
+{
+  "train": 190653,
+  "valid": 10000,
+  "test_size": 10000,
+  "optimizer": "adamw",
+  "lr": 0.0036,
+  "seed": 550,
+  "parameters": 115994,
+  "history": [
+    {
+      "step": 0,
+      "seconds": 0.0,
+      "exact": 0.0,
+      "steps": 3.4e-05,
+      "first": 0.0,
+      "followup": 0.0,
+      "mail": 0.0
+    },
+    {
+      "step": 500,
+      "seconds": 4.926,
+      "exact": 0.9864,
+      "steps": 0.994263,
+      "first": 0.9907,
+      "followup": 0.953304,
+      "mail": 0.991128
+    },
+    {
+      "step": 1000,
+      "seconds": 8.919,
+      "exact": 0.999,
+      "steps": 0.999556,
+      "first": 0.9992,
+      "followup": 0.997357,
+      "mail": 1.0
+    },
+    {
+      "step": 1500,
+      "seconds": 13.102,
+      "exact": 0.9765,
+      "steps": 0.988799,
+      "first": 0.9867,
+      "followup": 0.923348,
+      "mail": 0.997465
+    },
+    {
+      "step": 2000,
+      "seconds": 16.709,
+      "exact": 0.9994,
+      "steps": 0.999761,
+      "first": 0.9995,
+      "followup": 0.998678,
+      "mail": 1.0
+    },
+    {
+      "step": 2500,
+      "seconds": 20.524,
+      "exact": 0.9999,
+      "steps": 0.999966,
+      "first": 0.9999,
+      "followup": 1.0,
+      "mail": 1.0
+    },
+    {
+      "step": 3000,
+      "seconds": 24.345,
+      "exact": 1.0,
+      "steps": 1.0,
+      "first": 1.0,
+      "followup": 1.0,
+      "mail": 1.0
+    },
+    {
+      "step": 3500,
+      "seconds": 28.086,
+      "exact": 1.0,
+      "steps": 1.0,
+      "first": 1.0,
+      "followup": 1.0,
+      "mail": 1.0
+    },
+    {
+      "step": 4000,
+      "seconds": 31.959,
+      "exact": 1.0,
+      "steps": 1.0,
+      "first": 1.0,
+      "followup": 1.0,
+      "mail": 1.0
+    },
+    {
+      "step": 4500,
+      "seconds": 35.672,
+      "exact": 1.0,
+      "steps": 1.0,
+      "first": 1.0,
+      "followup": 1.0,
+      "mail": 1.0
+    },
+    {
+      "step": 5000,
+      "seconds": 39.169,
+      "exact": 1.0,
+      "steps": 1.0,
+      "first": 1.0,
+      "followup": 1.0,
+      "mail": 1.0
+    },
+    {
+      "step": 5500,
+      "seconds": 42.28,
+      "exact": 1.0,
+      "steps": 1.0,
+      "first": 1.0,
+      "followup": 1.0,
+      "mail": 1.0
+    },
+    {
+      "step": 6000,
+      "seconds": 45.417,
+      "exact": 1.0,
+      "steps": 1.0,
+      "first": 1.0,
+      "followup": 1.0,
+      "mail": 1.0
+    },
+    {
+      "step": 6500,
+      "seconds": 48.722,
+      "exact": 1.0,
+      "steps": 1.0,
+      "first": 1.0,
+      "followup": 1.0,
+      "mail": 1.0
+    }
+  ],
+  "step": 3000,
+  "test": {
+    "exact": 1.0,
+    "steps": 1.0,
+    "first": 1.0,
+    "followup": 1.0,
+    "mail": 1.0
+  },
+  "no_history": {
+    "exact": 0.9751,
+    "steps": 0.972441,
+    "first": 0.9819,
+    "followup": 0.968011,
+    "mail": 1.0
+  },
+  "no_context": {
+    "exact": 0.2742,
+    "steps": 0.441249,
+    "first": 0.2742,
+    "followup": 0.049518,
+    "mail": 0.130435
+  },
+  "opt_bytes": 928004,
+  "sha256": "7c6c2bb71182da2f633c4be4c16f4eb8ef8a7da13214be5cde38d8b3fdd3c96b"
+}

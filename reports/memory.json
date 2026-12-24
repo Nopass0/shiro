@@ -1,0 +1,10 @@
+{
+  "notes": 100000,
+  "queries": 300,
+  "write_s": 7.38616502900004,
+  "bytes": 39804928,
+  "rss_growth": 3293184,
+  "p50_ms": 0.07088700021995464,
+  "p95_ms": 0.13951314972473486,
+  "scenario": "single selective indexed synthetic identifier per query after reopen. Warm OS cache."
+}

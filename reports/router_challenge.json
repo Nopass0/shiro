@@ -1,0 +1,733 @@
+{
+  "n": 90,
+  "p50_ms": 3.032097000414069,
+  "p95_ms": 5.7870216998253445,
+  "correct": {
+    "planner": 62,
+    "semantic": 70,
+    "vote": 71,
+    "guarded": 90
+  },
+  "examples": [
+    {
+      "query": "Нажми, пожалуйста, на синюю кнопку «Резерв»",
+      "expected": "CLICK",
+      "planner": "CLICK",
+      "semantic": "ASK",
+      "vote": "CLICK",
+      "guarded": "CLICK"
+    },
+    {
+      "query": "Ткни мышкой по колокольчику",
+      "expected": "CLICK",
+      "planner": "CLICK",
+      "semantic": "CLICK",
+      "vote": "CLICK",
+      "guarded": "CLICK"
+    },
+    {
+      "query": "Выбери пункт с тремя точками",
+      "expected": "CLICK",
+      "planner": "CLICK",
+      "semantic": "ASK",
+      "vote": "CLICK",
+      "guarded": "CLICK"
+    },
+    {
+      "query": "Жми на имя профиля",
+      "expected": "CLICK",
+      "planner": "CLICK",
+      "semantic": "CLICK",
+      "vote": "CLICK",
+      "guarded": "CLICK"
+    },
+    {
+      "query": "Щёлкни слева по надписи «Далее»",
+      "expected": "CLICK",
+      "planner": "CLICK",
+      "semantic": "CLICK",
+      "vote": "CLICK",
+      "guarded": "CLICK"
+    },
+    {
+      "query": "Сделай два щелчка по корзине",
+      "expected": "DOUBLE",
+      "planner": "DOUBLE",
+      "semantic": "DOUBLE",
+      "vote": "DOUBLE",
+      "guarded": "DOUBLE"
+    },
+    {
+      "query": "Открой папку двойным щелчком",
+      "expected": "DOUBLE",
+      "planner": "DOUBLE",
+      "semantic": "DOUBLE",
+      "vote": "DOUBLE",
+      "guarded": "DOUBLE"
+    },
+    {
+      "query": "Кликни на документ дважды",
+      "expected": "DOUBLE",
+      "planner": "DOUBLE",
+      "semantic": "DOUBLE",
+      "vote": "DOUBLE",
+      "guarded": "DOUBLE"
+    },
+    {
+      "query": "Жми по «Отчёт» два раза",
+      "expected": "DOUBLE",
+      "planner": "DOUBLE",
+      "semantic": "DOUBLE",
+      "vote": "DOUBLE",
+      "guarded": "DOUBLE"
+    },
+    {
+      "query": "Двойное нажатие на значок компьютера",
+      "expected": "DOUBLE",
+      "planner": "DOUBLE",
+      "semantic": "DOUBLE",
+      "vote": "DOUBLE",
+      "guarded": "DOUBLE"
+    },
+    {
+      "query": "Набери в строке «Мария»",
+      "expected": "TYPE",
+      "planner": "TYPE",
+      "semantic": "TYPE",
+      "vote": "TYPE",
+      "guarded": "TYPE"
+    },
+    {
+      "query": "Впечатай сюда «Москва»",
+      "expected": "TYPE",
+      "planner": "TYPE",
+      "semantic": "TYPE",
+      "vote": "TYPE",
+      "guarded": "TYPE"
+    },
+    {
+      "query": "Печатай «два слова»",
+      "expected": "TYPE",
+      "planner": "TYPE",
+      "semantic": "TYPE",
+      "vote": "TYPE",
+      "guarded": "TYPE"
+    },
+    {
+      "query": "Впиши в поле города «Омск»",
+      "expected": "TYPE",
+      "planner": "TYPE",
+      "semantic": "TYPE",
+      "vote": "TYPE",
+      "guarded": "TYPE"
+    },
+    {
+      "query": "В графе «Фамилия» напечатай «Климов»",
+      "expected": "TYPE",
+      "planner": "TYPE",
+      "semantic": "TYPE",
+      "vote": "TYPE",
+      "guarded": "TYPE"
+    },
+    {
+      "query": "Сдвинь эту страничку вниз",
+      "expected": "SCROLL_DOWN",
+      "planner": "SCROLL_DOWN",
+      "semantic": "SCROLL_DOWN",
+      "vote": "SCROLL_DOWN",
+      "guarded": "SCROLL_DOWN"
+    },
+    {
+      "query": "Пролистни к концу",
+      "expected": "SCROLL_DOWN",
+      "planner": "CLICK",
+      "semantic": "SCROLL_DOWN",
+      "vote": "CLICK",
+      "guarded": "SCROLL_DOWN"
+    },
+    {
+      "query": "Хочу опуститься по странице пониже",
+      "expected": "SCROLL_DOWN",
+      "planner": "SCROLL_DOWN",
+      "semantic": "SCROLL_DOWN",
+      "vote": "SCROLL_DOWN",
+      "guarded": "SCROLL_DOWN"
+    },
+    {
+      "query": "Спустись вниз на экран",
+      "expected": "SCROLL_DOWN",
+      "planner": "ASK",
+      "semantic": "SCROLL_DOWN",
+      "vote": "SCROLL_DOWN",
+      "guarded": "SCROLL_DOWN"
+    },
+    {
+      "query": "Прокрути к низу списка",
+      "expected": "SCROLL_DOWN",
+      "planner": "CLICK",
+      "semantic": "SCROLL_DOWN",
+      "vote": "SCROLL_DOWN",
+      "guarded": "SCROLL_DOWN"
+    },
+    {
+      "query": "Подними страницу на один экран",
+      "expected": "SCROLL_UP",
+      "planner": "FIND",
+      "semantic": "CHAT",
+      "vote": "ASK",
+      "guarded": "SCROLL_UP"
+    },
+    {
+      "query": "Чуть вверх, пожалуйста",
+      "expected": "SCROLL_UP",
+      "planner": "SCROLL_UP",
+      "semantic": "SCROLL_UP",
+      "vote": "SCROLL_UP",
+      "guarded": "SCROLL_UP"
+    },
+    {
+      "query": "Вернись к началу списка",
+      "expected": "SCROLL_UP",
+      "planner": "ASK",
+      "semantic": "CLICK",
+      "vote": "CLICK",
+      "guarded": "SCROLL_UP"
+    },
+    {
+      "query": "Хочу прокрутить повыше",
+      "expected": "SCROLL_UP",
+      "planner": "SCROLL_DOWN",
+      "semantic": "SCROLL_UP",
+      "vote": "SCROLL_UP",
+      "guarded": "SCROLL_UP"
+    },
+    {
+      "query": "Пролистни к самому верху",
+      "expected": "SCROLL_UP",
+      "planner": "SCROLL_UP",
+      "semantic": "CLICK",
+      "vote": "SCROLL_UP",
+      "guarded": "SCROLL_UP"
+    },
+    {
+      "query": "Зажми контрол и нажми эф",
+      "expected": "KEY",
+      "planner": "CLICK",
+      "semantic": "KEY",
+      "vote": "CLICK",
+      "guarded": "KEY"
+    },
+    {
+      "query": "Нажимай на Tab",
+      "expected": "KEY",
+      "planner": "KEY",
+      "semantic": "KEY",
+      "vote": "KEY",
+      "guarded": "KEY"
+    },
+    {
+      "query": "Вызови поиск сочетанием Ctrl+F",
+      "expected": "KEY",
+      "planner": "KEY",
+      "semantic": "KEY",
+      "vote": "KEY",
+      "guarded": "KEY"
+    },
+    {
+      "query": "Дай команду Escape",
+      "expected": "KEY",
+      "planner": "KEY",
+      "semantic": "KEY",
+      "vote": "KEY",
+      "guarded": "KEY"
+    },
+    {
+      "query": "Нажать клавишу ввода",
+      "expected": "KEY",
+      "planner": "KEY",
+      "semantic": "KEY",
+      "vote": "KEY",
+      "guarded": "KEY"
+    },
+    {
+      "query": "Мне надо открыть браузер",
+      "expected": "OPEN_BROWSER",
+      "planner": "OPEN_BROWSER",
+      "semantic": "OPEN_BROWSER",
+      "vote": "OPEN_BROWSER",
+      "guarded": "OPEN_BROWSER"
+    },
+    {
+      "query": "Давай запустим хром",
+      "expected": "OPEN_BROWSER",
+      "planner": "OPEN_BROWSER",
+      "semantic": "OPEN_BROWSER",
+      "vote": "OPEN_BROWSER",
+      "guarded": "OPEN_BROWSER"
+    },
+    {
+      "query": "Можно мне окно браузера",
+      "expected": "OPEN_BROWSER",
+      "planner": "ASK",
+      "semantic": "ASK",
+      "vote": "ASK",
+      "guarded": "OPEN_BROWSER"
+    },
+    {
+      "query": "Включи интернет обозреватель",
+      "expected": "OPEN_BROWSER",
+      "planner": "CLICK",
+      "semantic": "OPEN_BROWSER",
+      "vote": "CLICK",
+      "guarded": "OPEN_BROWSER"
+    },
+    {
+      "query": "Перейдём в браузер",
+      "expected": "OPEN_BROWSER",
+      "planner": "OPEN_BROWSER",
+      "semantic": "OPEN_BROWSER",
+      "vote": "OPEN_BROWSER",
+      "guarded": "OPEN_BROWSER"
+    },
+    {
+      "query": "Откроешь мои входящие",
+      "expected": "OPEN_MAIL",
+      "planner": "OPEN_MAIL",
+      "semantic": "OPEN_MAIL",
+      "vote": "OPEN_MAIL",
+      "guarded": "OPEN_MAIL"
+    },
+    {
+      "query": "Давай в почтовый ящик",
+      "expected": "OPEN_MAIL",
+      "planner": "OPEN_MAIL",
+      "semantic": "OPEN_MAIL",
+      "vote": "OPEN_MAIL",
+      "guarded": "OPEN_MAIL"
+    },
+    {
+      "query": "Загляни в почту",
+      "expected": "OPEN_MAIL",
+      "planner": "OPEN_MAIL",
+      "semantic": "OPEN_MAIL",
+      "vote": "OPEN_MAIL",
+      "guarded": "OPEN_MAIL"
+    },
+    {
+      "query": "Проверь электронную почту",
+      "expected": "OPEN_MAIL",
+      "planner": "OPEN_MAIL",
+      "semantic": "OPEN_MAIL",
+      "vote": "OPEN_MAIL",
+      "guarded": "OPEN_MAIL"
+    },
+    {
+      "query": "Мне нужны входящие письма",
+      "expected": "OPEN_MAIL",
+      "planner": "SORT_MAIL",
+      "semantic": "OPEN_MAIL",
+      "vote": "SORT_MAIL",
+      "guarded": "OPEN_MAIL"
+    },
+    {
+      "query": "Поставь новые письма выше старых",
+      "expected": "SORT_MAIL",
+      "planner": "SORT_MAIL",
+      "semantic": "CLICK",
+      "vote": "SORT_MAIL",
+      "guarded": "SORT_MAIL"
+    },
+    {
+      "query": "Упорядочь по отправителям электронные письма",
+      "expected": "SORT_MAIL",
+      "planner": "SORT_MAIL",
+      "semantic": "SORT_MAIL",
+      "vote": "SORT_MAIL",
+      "guarded": "SORT_MAIL"
+    },
+    {
+      "query": "Отсортируй содержимое ящика по времени",
+      "expected": "SORT_MAIL",
+      "planner": "SORT_MAIL",
+      "semantic": "SORT_MAIL",
+      "vote": "SORT_MAIL",
+      "guarded": "SORT_MAIL"
+    },
+    {
+      "query": "Наведи порядок во входящих",
+      "expected": "SORT_MAIL",
+      "planner": "SORT_MAIL",
+      "semantic": "SORT_MAIL",
+      "vote": "SORT_MAIL",
+      "guarded": "SORT_MAIL"
+    },
+    {
+      "query": "В почте сначала покажи всё непрочитанное",
+      "expected": "SORT_MAIL",
+      "planner": "SORT_MAIL",
+      "semantic": "SORT_MAIL",
+      "vote": "SORT_MAIL",
+      "guarded": "SORT_MAIL"
+    },
+    {
+      "query": "Можешь поискать «свежие новости»",
+      "expected": "SEARCH",
+      "planner": "SEARCH",
+      "semantic": "SEARCH",
+      "vote": "SEARCH",
+      "guarded": "SEARCH"
+    },
+    {
+      "query": "Посмотри в поиске «погода в Казани»",
+      "expected": "SEARCH",
+      "planner": "SEARCH",
+      "semantic": "SEARCH",
+      "vote": "SEARCH",
+      "guarded": "SEARCH"
+    },
+    {
+      "query": "Поищи сведения о трамваях",
+      "expected": "SEARCH",
+      "planner": "RECALL",
+      "semantic": "RECALL",
+      "vote": "RECALL",
+      "guarded": "SEARCH"
+    },
+    {
+      "query": "Поиск в интернете про собак",
+      "expected": "SEARCH",
+      "planner": "SEARCH",
+      "semantic": "CHAT",
+      "vote": "SEARCH",
+      "guarded": "SEARCH"
+    },
+    {
+      "query": "Найди мне информацию по запросу «Щука»",
+      "expected": "SEARCH",
+      "planner": "NEXT",
+      "semantic": "SEARCH",
+      "vote": "SEARCH",
+      "guarded": "SEARCH"
+    },
+    {
+      "query": "Погоди секунду",
+      "expected": "WAIT",
+      "planner": "WAIT",
+      "semantic": "WAIT",
+      "vote": "WAIT",
+      "guarded": "WAIT"
+    },
+    {
+      "query": "Минуточку, пожалуйста",
+      "expected": "WAIT",
+      "planner": "WAIT",
+      "semantic": "WAIT",
+      "vote": "WAIT",
+      "guarded": "WAIT"
+    },
+    {
+      "query": "Дай мне пять секунд",
+      "expected": "WAIT",
+      "planner": "WAIT",
+      "semantic": "WAIT",
+      "vote": "WAIT",
+      "guarded": "WAIT"
+    },
+    {
+      "query": "Остановись на секунду",
+      "expected": "WAIT",
+      "planner": "WAIT",
+      "semantic": "WAIT",
+      "vote": "WAIT",
+      "guarded": "WAIT"
+    },
+    {
+      "query": "Секундочку, я проверю",
+      "expected": "WAIT",
+      "planner": "SCROLL_UP",
+      "semantic": "WAIT",
+      "vote": "WAIT",
+      "guarded": "WAIT"
+    },
+    {
+      "query": "Шира, хватит уже",
+      "expected": "STOP",
+      "planner": "STOP",
+      "semantic": "STOP",
+      "vote": "STOP",
+      "guarded": "STOP"
+    },
+    {
+      "query": "Больше ничего не нажимай",
+      "expected": "STOP",
+      "planner": "STOP",
+      "semantic": "STOP",
+      "vote": "STOP",
+      "guarded": "STOP"
+    },
+    {
+      "query": "Сейчас же перестань",
+      "expected": "STOP",
+      "planner": "STOP",
+      "semantic": "STOP",
+      "vote": "STOP",
+      "guarded": "STOP"
+    },
+    {
+      "query": "Прекрати выполнение",
+      "expected": "STOP",
+      "planner": "STOP",
+      "semantic": "STOP",
+      "vote": "STOP",
+      "guarded": "STOP"
+    },
+    {
+      "query": "Всё, дальше не надо",
+      "expected": "STOP",
+      "planner": "STOP",
+      "semantic": "STOP",
+      "vote": "STOP",
+      "guarded": "STOP"
+    },
+    {
+      "query": "Что сейчас видно на мониторе",
+      "expected": "ASK",
+      "planner": "ASK",
+      "semantic": "ASK",
+      "vote": "ASK",
+      "guarded": "ASK"
+    },
+    {
+      "query": "Прочитай мне названия кнопок",
+      "expected": "ASK",
+      "planner": "RECALL",
+      "semantic": "CLICK",
+      "vote": "CLICK",
+      "guarded": "ASK"
+    },
+    {
+      "query": "Что у меня открыто в этом окне",
+      "expected": "ASK",
+      "planner": "ASK",
+      "semantic": "ASK",
+      "vote": "ASK",
+      "guarded": "ASK"
+    },
+    {
+      "query": "Покажи где здесь надпись «Опции»",
+      "expected": "ASK",
+      "planner": "ASK",
+      "semantic": "ASK",
+      "vote": "ASK",
+      "guarded": "ASK"
+    },
+    {
+      "query": "Опиши содержимое экрана",
+      "expected": "ASK",
+      "planner": "ASK",
+      "semantic": "ASK",
+      "vote": "ASK",
+      "guarded": "ASK"
+    },
+    {
+      "query": "Можешь объяснить мне теорию вероятностей",
+      "expected": "CHAT",
+      "planner": "CHAT",
+      "semantic": "CHAT",
+      "vote": "CHAT",
+      "guarded": "CHAT"
+    },
+    {
+      "query": "Как открыть электронную почту",
+      "expected": "CHAT",
+      "planner": "CHAT",
+      "semantic": "CHAT",
+      "vote": "CHAT",
+      "guarded": "CHAT"
+    },
+    {
+      "query": "Мне бы хотелось поговорить",
+      "expected": "CHAT",
+      "planner": "CLICK",
+      "semantic": "CHAT",
+      "vote": "CHAT",
+      "guarded": "CHAT"
+    },
+    {
+      "query": "Сегодня отличный день",
+      "expected": "CHAT",
+      "planner": "CLICK",
+      "semantic": "CHAT",
+      "vote": "CHAT",
+      "guarded": "CHAT"
+    },
+    {
+      "query": "Когда началась промышленная революция",
+      "expected": "CHAT",
+      "planner": "KEY",
+      "semantic": "CHAT",
+      "vote": "CHAT",
+      "guarded": "CHAT"
+    },
+    {
+      "query": "Сыграем партию в шахматы",
+      "expected": "CHESS",
+      "planner": "CHESS",
+      "semantic": "CHESS",
+      "vote": "CHESS",
+      "guarded": "CHESS"
+    },
+    {
+      "query": "Ставлю шахматную фигуру на e4",
+      "expected": "CHESS",
+      "planner": "CHESS",
+      "semantic": "CHESS",
+      "vote": "CHESS",
+      "guarded": "CHESS"
+    },
+    {
+      "query": "Давай шахматную партию",
+      "expected": "CHESS",
+      "planner": "KEY",
+      "semantic": "CHESS",
+      "vote": "CHESS",
+      "guarded": "CHESS"
+    },
+    {
+      "query": "Покажи шахматную доску",
+      "expected": "CHESS",
+      "planner": "STOP",
+      "semantic": "SEARCH",
+      "vote": "STOP",
+      "guarded": "CHESS"
+    },
+    {
+      "query": "Посоветуй ход за чёрных",
+      "expected": "CHESS",
+      "planner": "CHESS",
+      "semantic": "CHESS",
+      "vote": "CHESS",
+      "guarded": "CHESS"
+    },
+    {
+      "query": "Сохрани как заметку про отпуск",
+      "expected": "REMEMBER",
+      "planner": "RECALL",
+      "semantic": "CHAT",
+      "vote": "CHAT",
+      "guarded": "REMEMBER"
+    },
+    {
+      "query": "Запомни мой любимый фильм «Вверх»",
+      "expected": "REMEMBER",
+      "planner": "REMEMBER",
+      "semantic": "CHAT",
+      "vote": "CHAT",
+      "guarded": "REMEMBER"
+    },
+    {
+      "query": "Запиши себе, что меня зовут Олег",
+      "expected": "REMEMBER",
+      "planner": "NEW_TAB",
+      "semantic": "CHAT",
+      "vote": "CHAT",
+      "guarded": "REMEMBER"
+    },
+    {
+      "query": "Добавь в заметки встречу на среду",
+      "expected": "REMEMBER",
+      "planner": "RECALL",
+      "semantic": "RECALL",
+      "vote": "RECALL",
+      "guarded": "REMEMBER"
+    },
+    {
+      "query": "В память запиши адрес проекта",
+      "expected": "REMEMBER",
+      "planner": "REMEMBER",
+      "semantic": "REMEMBER",
+      "vote": "REMEMBER",
+      "guarded": "REMEMBER"
+    },
+    {
+      "query": "Что записано насчёт отпуска",
+      "expected": "RECALL",
+      "planner": "REMEMBER",
+      "semantic": "CHAT",
+      "vote": "CHAT",
+      "guarded": "RECALL"
+    },
+    {
+      "query": "Что осталось в памяти об экзамене",
+      "expected": "RECALL",
+      "planner": "RECALL",
+      "semantic": "CHAT",
+      "vote": "CHAT",
+      "guarded": "RECALL"
+    },
+    {
+      "query": "Найди заметку об озере",
+      "expected": "RECALL",
+      "planner": "WAIT",
+      "semantic": "RECALL",
+      "vote": "WAIT",
+      "guarded": "RECALL"
+    },
+    {
+      "query": "Покажи заметки о школе",
+      "expected": "RECALL",
+      "planner": "RECALL",
+      "semantic": "RECALL",
+      "vote": "RECALL",
+      "guarded": "RECALL"
+    },
+    {
+      "query": "Не помнишь, как зовут моего кота",
+      "expected": "RECALL",
+      "planner": "STOP",
+      "semantic": "CHAT",
+      "vote": "CHAT",
+      "guarded": "RECALL"
+    },
+    {
+      "query": "Убери запись про школу",
+      "expected": "FORGET",
+      "planner": "NEXT",
+      "semantic": "FORGET",
+      "vote": "FORGET",
+      "guarded": "FORGET"
+    },
+    {
+      "query": "Забудь моё любимое блюдо",
+      "expected": "FORGET",
+      "planner": "LEARN",
+      "semantic": "CHAT",
+      "vote": "CHAT",
+      "guarded": "FORGET"
+    },
+    {
+      "query": "Удали заметки о среде",
+      "expected": "FORGET",
+      "planner": "RECALL",
+      "semantic": "FORGET",
+      "vote": "FORGET",
+      "guarded": "FORGET"
+    },
+    {
+      "query": "Сотри из памяти имя кота",
+      "expected": "FORGET",
+      "planner": "FORGET",
+      "semantic": "CHAT",
+      "vote": "FORGET",
+      "guarded": "FORGET"
+    },
+    {
+      "query": "Удали запись про встречу",
+      "expected": "FORGET",
+      "planner": "FORGET",
+      "semantic": "FORGET",
+      "vote": "FORGET",
+      "guarded": "FORGET"
+    }
+  ]
+}
