@@ -43,14 +43,35 @@ def base(path="data/raw/tts", device="cpu"):
     return m
 
 
-def condition(m):
-    return m.embed_speaker.weight[:1, :, None]
+def condition(m, style=None):
+    g = m.embed_speaker.weight[:1, :, None]
+    if style is not None and hasattr(m, "shira_prosody"):
+        g = g + (style @ m.shira_prosody)[:, :, None]
+    return g
+
+
+def add_styles(m):
+    if not hasattr(m, "shira_prosody"):
+        m.register_parameter(
+            "shira_prosody",
+            torch.nn.Parameter(
+                m.embed_speaker.weight.new_zeros((2, m.config.speaker_embedding_size)),
+                requires_grad=False,
+            ),
+        )
+
+
+def tone(m, codes):
+    ids = torch.as_tensor(codes, device=m.device)
+    return F.one_hot(ids, num_classes=3)[:, 1:].float()
 
 
 def configure(m, mode):
     params = []
     for name, p in m.named_parameters():
-        if name == "embed_speaker.weight":
+        if name == "shira_prosody":
+            scale = 9.0
+        elif name == "embed_speaker.weight":
             scale = 12.0
         elif name == "decoder.cond.bias" or (
             name.startswith("flow.") and name.endswith("cond_layer.bias")
@@ -86,8 +107,11 @@ def save(params, file):
 def restore(m, path):
     if path is None:
         return m
+    weights = load_file(str(path))
+    if "shira_prosody" in weights:
+        add_styles(m)
     named = dict(m.named_parameters())
-    for n, x in load_file(str(path)).items():
+    for n, x in weights.items():
         if n not in named or named[n].shape != x.shape or not torch.isfinite(x).all():
             raise ValueError("invalid voice delta")
         named[n].add_(x.to(m.device))
@@ -121,8 +145,9 @@ def align(cost):
     prev[0] = 0
     step = np.zeros((frames, chars), bool)
     for i, row in enumerate(cost):
-        step[i, 1:] = prev[:-1] < prev[1:]
-        prev[1:] = np.minimum(prev[:-1], prev[1:])
+        if i:
+            step[i, 1:] = prev[:-1] < prev[1:]
+            prev[1:] = np.minimum(prev[:-1], prev[1:])
         prev += row
     if not np.isfinite(prev[-1]):
         raise ValueError("bad alignment")
@@ -183,6 +208,7 @@ def prepare(m, source, accent, speaker):
                 id=rec["id"],
                 split=rec["split"],
                 seconds=rec["seconds"],
+                style=rec.get("style", 0),
                 x=x,
                 z=mean,
                 l=sd,
@@ -209,12 +235,19 @@ def batch(data, rng, size, n):
             [t[key][..., i * hop : (i + n) * hop] for t, i in zip(choices, starts)]
         )
 
-    return crop("z"), crop("l"), crop("mu"), crop("logs"), crop("x", 256)
+    return (
+        crop("z"),
+        crop("l"),
+        crop("mu"),
+        crop("logs"),
+        crop("x", 256),
+        [t["style"] for t in choices],
+    )
 
 
-def objective(m, pack, bank, spk, ref, style, noise):
-    z, ls, mu, logs, x = pack
-    g = condition(m)
+def objective(m, pack, bank, spk, ref, style, noise, spectral=0.0):
+    z, ls, mu, logs, x, moods = pack
+    g = condition(m, tone(m, moods) if hasattr(m, "shira_prosody") else None)
     mask = torch.ones_like(z[:, :1])
     post = z + noise * torch.randn_like(z) * ls.exp()
     prior = m.flow(post, mask, g)
@@ -227,7 +260,20 @@ def objective(m, pack, bank, spk, ref, style, noise):
         latent = mu + 0.57 * torch.randn_like(mu) * logs.exp()
         sample = m.decoder(m.flow(latent, mask, g, reverse=True), g).squeeze(1)
         ident = 1.0 - (spk(sample) * ref).sum(-1).mean()
-    return kl + 0.95 * loss + style * ident, (kl, loss, ident)
+    total = kl + 0.95 * loss + style * ident
+    if spectral:
+        # Match pitch resolution at 128 ms and articulation at 32 ms.
+        multires = 0
+        for n in (512, 2048):
+            ps = magnitude(pred, n, n // 4)[..., 2:-2]
+            xs = magnitude(x, n, n // 4)[..., 2:-2]
+            a = ps.clamp_min(1.0e-3).log()
+            b = xs.clamp_min(1.0e-3).log()
+            multires = multires + 0.5 * (a - b).abs().mean()
+        total = total + spectral * multires
+        if hasattr(m, "shira_prosody"):
+            total = total + 0.015 * m.shira_prosody.square().mean()
+    return total, (kl, loss, ident)
 
 
 @torch.no_grad()
@@ -239,9 +285,17 @@ def evaluate(m, val, bank, spk, ref):
         torch.manual_seed(7145)
         for t in val:
             pack = tuple(t[k] for k in ["z", "l", "mu", "logs", "x"])
-            pack = (*pack[:-1], pack[-1][..., : t["frames"] * 256])
+            pack = (*pack[:-1], pack[-1][..., : t["frames"] * 256], [t["style"]])
             _, (kl, loss, _) = objective(m, pack, bank, spk, ref, 0, 0.8)
-            out = m(t["ids"], speaker_id=0).waveform
+            original = m.embed_speaker.weight[0].clone()
+            if hasattr(m, "shira_prosody"):
+                m.embed_speaker.weight[0].copy_(
+                    condition(m, tone(m, [t["style"]]))[0, :, 0]
+                )
+            try:
+                out = m(t["ids"], speaker_id=0).waveform
+            finally:
+                m.embed_speaker.weight[0].copy_(original)
             sim = (spk(out) @ ref.T).mean()
             real = (t["w"] @ ref.T).mean()
             measures.append([kl.item(), loss.item(), sim.item(), real.item()])
@@ -275,6 +329,8 @@ def run(a):
     ref = F.normalize(
         torch.stack([t["w"] for t in train if t["seconds"] > 2.5]).mean(0)
     )
+    if a.prosody:
+        add_styles(m)
     params = configure(m, a.mode)
     scales = sorted(set(f for _, _, f, _ in params))
     groups = [
@@ -298,6 +354,9 @@ def run(a):
         lr=a.lr,
         style=a.style,
         batch=a.batch,
+        spectral=a.spectral,
+        prosody=a.prosody,
+        styles=[sum(t["style"] == i for t in train) for i in range(3)],
         trainable=sum(p.numel() for _, p, _, _ in params),
         history=[],
     )
@@ -342,7 +401,7 @@ def run(a):
             48 if not style else 100,
         )
         opt.zero_grad(set_to_none=True)
-        loss, terms = objective(m, pack, bank, spk, ref, style, 1.0)
+        loss, terms = objective(m, pack, bank, spk, ref, style, 1.0, a.spectral)
         loss.backward()
         torch.nn.utils.clip_grad_norm_(
             [p for _, p, _, _ in params], 2.0, error_if_nonfinite=True
@@ -374,6 +433,8 @@ def args():
     p.add_argument("--lr", type=float, default=0.00034)
     p.add_argument("--style", type=float, default=0.19)
     p.add_argument("--optimizer", default="shira")
+    p.add_argument("--prosody", action="store_true")
+    p.add_argument("--spectral", type=float, default=0.0)
     return p.parse_args()
 
 

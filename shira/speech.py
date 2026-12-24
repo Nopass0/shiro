@@ -21,6 +21,14 @@ def session(path, threads):
     )
 
 
+def inputs(session, style, **values):
+    if any(k.name == "mood" for k in session.get_inputs()):
+        values["mood"] = np.array(
+            [[float(style == "bright"), float(style == "calm")]], dtype=np.float32
+        )
+    return values
+
+
 class Voice:
     def __init__(self, folder=Path(".local/models"), threads=2, accent=None):
         self.reader = Pronouncer(accent or folder / "accent.bin")
@@ -40,11 +48,12 @@ class Voice:
         }.get(style, (1.0, 0.51, 0.25))
         mean, logs, logd = self.enc.run(
             None,
-            {
-                "ids": ids[None],
-                "noise": rng.standard_normal((1, 2, len(ids)), dtype=np.float32)
-                * timing,
-            },
+            inputs(
+                self.enc,
+                style,
+                ids=ids[None],
+                noise=rng.standard_normal((1, 2, len(ids)), dtype=np.float32) * timing,
+            ),
         )
         repeats = (
             np.ceil(np.exp(logd[0]) / np.clip(rate * speed, 0.72, 1.4))
@@ -97,7 +106,12 @@ class Voice:
                     start = max(0, i - margin)
                     stop = min(end, j + margin)
                     y = self.dec.run(
-                        None, {"prior": np.ascontiguousarray(prior[..., start:stop])}
+                        None,
+                        inputs(
+                            self.dec,
+                            style,
+                            prior=np.ascontiguousarray(prior[..., start:stop]),
+                        ),
                     )[0][0]
                     y = y[(i - start) * 256 : (j - start) * 256].copy()
                     if i == 0:

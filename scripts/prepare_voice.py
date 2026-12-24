@@ -34,6 +34,25 @@ OMIT = {
     "studio-2-23",
     "studio-2-24",
     "studio-2-26",
+    "studio-3-09",
+    "studio-3-12",
+    "studio-3-14",
+    "studio-3-16",
+    "studio-3-21",
+    "studio-4-05",
+    "studio-4-12",
+    "studio-4-14",
+    "studio-4-16",
+    "studio-4-23",
+    "studio-4-25",
+    "studio-5-01",
+    "studio-5-02",
+    "studio-5-07",
+    "studio-5-08",
+    "studio-5-11",
+    "studio-5-13",
+    "studio-5-14",
+    "studio-5-15",
 }
 
 
@@ -76,6 +95,7 @@ def prepare(directory, out, skip):
     out.mkdir(parents=True, exist_ok=True)
     checks = []
     manifest = []
+    extra_index = 0
     with zipfile.ZipFile(out / "voice.zip", "w") as archive:
         for id, text, pcm in source(directory):
             heard = net.transcribe(pcm)
@@ -105,12 +125,21 @@ def prepare(directory, out, skip):
             sf.write(buf, pcm, 16000, format="FLAC", subtype="PCM_16")
             audio = buf.getvalue()
             archive.writestr(id + ".flac", audio)
+            extra = id.startswith(("studio-3-", "studio-4-", "studio-5-"))
+            pos = extra_index if extra else len(manifest) - extra_index
+            if extra:
+                extra_index += 1
             manifest.append(
                 dict(
                     id=id,
                     text=text,
                     seconds=item["seconds"],
-                    split="valid" if len(manifest) % 10 == 4 else "train",
+                    split="valid" if pos % 10 == 4 else "train",
+                    style=1
+                    if id.startswith("studio-4-")
+                    else 2
+                    if id.startswith("studio-5-")
+                    else 0,
                 )
             )
         archive.writestr("manifest.json", json.dumps(manifest, ensure_ascii=False))

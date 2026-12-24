@@ -10,7 +10,7 @@ import torch
 from torch import nn
 from torch.nn import functional as F
 
-from shira.train_voice import base, condition, restore
+from shira.train_voice import base, condition, restore, tone
 
 
 def inverse(y, parameters, bins, scale, bound):
@@ -51,12 +51,19 @@ class Encoder(nn.Module):
         self.enc = m.text_encoder
         self.dp = m.duration_predictor
         self.register_buffer("voice", condition(m).detach().clone())
+        self.register_buffer(
+            "styles",
+            getattr(m, "shira_prosody", self.voice.new_zeros((2, self.voice.size(1))))
+            .detach()
+            .clone(),
+        )
 
-    def forward(self, ids, noise):
+    def forward(self, ids, noise, mood):
+        voice = self.voice + (mood @ self.styles).unsqueeze(-1)
         mask = torch.ones_like(ids, dtype=torch.float32)[:, None]
         y = self.enc(ids, mask.transpose(1, 2))
         dp = self.dp
-        x = dp.conv_pre(y.last_hidden_state.transpose(1, 2)) + dp.cond(self.voice)
+        x = dp.conv_pre(y.last_hidden_state.transpose(1, 2)) + dp.cond(voice)
         h = dp.conv_proj(dp.conv_dds(x, mask))
         z = noise
         for f in reversed(list(dp.flows)[2:]):
@@ -75,10 +82,17 @@ class Decoder(nn.Module):
         self.flow = m.flow
         self.decoder = m.decoder
         self.register_buffer("voice", condition(m).detach().clone())
+        self.register_buffer(
+            "styles",
+            getattr(m, "shira_prosody", self.voice.new_zeros((2, self.voice.size(1))))
+            .detach()
+            .clone(),
+        )
 
-    def forward(self, prior):
-        z = self.flow(prior, torch.ones_like(prior[:, :1]), self.voice, reverse=True)
-        return self.decoder(z, self.voice).squeeze(1)
+    def forward(self, prior, mood):
+        voice = self.voice + (mood @ self.styles).unsqueeze(-1)
+        z = self.flow(prior, torch.ones_like(prior[:, :1]), voice, reverse=True)
+        return self.decoder(z, voice).squeeze(1)
 
 
 @torch.no_grad()
@@ -94,9 +108,9 @@ def export(output, weights):
     prior = torch.randn(1, 96, 34)
     torch.onnx.export(
         enc,
-        (ids, noise),
+        (ids, noise, tone(m, [0])),
         str(output / "say.onnx"),
-        input_names=["ids", "noise"],
+        input_names=["ids", "noise", "mood"],
         output_names=["mean", "log_s", "log_d"],
         dynamic_axes={
             "ids": {1: "n"},
@@ -110,9 +124,9 @@ def export(output, weights):
     )
     torch.onnx.export(
         dec,
-        prior,
+        (prior, tone(m, [0])),
         str(output / "wave.onnx"),
-        input_names=["prior"],
+        input_names=["prior", "mood"],
         output_names=["wave"],
         dynamic_axes={"prior": {2: "frames"}, "wave": {1: "samples"}},
         opset_version=17,
@@ -124,7 +138,8 @@ def export(output, weights):
 
     es = session(output / "say.onnx", 2)
     ds = session(output / "wave.onnx", 2)
-    for length in [5, 31, 96, 182]:
+    for i, length in enumerate([5, 31, 96, 182]):
+        mood = tone(m, [i % 3])
         ids = torch.randint(0, 36, (1, length))
         torch.manual_seed(length)
         noise = torch.randn(1, 2, length) * 0.28
@@ -134,18 +149,20 @@ def export(output, weights):
         d = m.duration_predictor(
             text.last_hidden_state.transpose(1, 2),
             mask,
-            condition(m),
+            condition(m, mood),
             reverse=True,
             noise_scale=0.28,
         )
-        outs = es.run(None, {"ids": ids.numpy(), "noise": noise.numpy()})
+        outs = es.run(
+            None, {"ids": ids.numpy(), "noise": noise.numpy(), "mood": mood.numpy()}
+        )
         for got, want in zip(
             outs, [text.prior_means, text.prior_log_variances, d[:, 0]]
         ):
             np.testing.assert_allclose(got, want.numpy(), atol=0.0015, rtol=0.001)
         prior = torch.randn(1, 96, length)
-        wav = ds.run(None, {"prior": prior.numpy()})[0]
-        err = np.abs(wav - dec(prior).numpy())
+        wav = ds.run(None, {"prior": prior.numpy(), "mood": mood.numpy()})[0]
+        err = np.abs(wav - dec(prior, mood).numpy())
         print(length, "voice", float(err.mean()), float(err.max()), flush=True)
         if err.mean() > 0.001 or not np.isfinite(err).all():
             raise ValueError("ONNX waveform disagreement")
