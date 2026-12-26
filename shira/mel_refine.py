@@ -54,7 +54,7 @@ class Judge(nn.Module):
 def adversarial(models, real, fake):
     d = g = match = 0
     for judge in models:
-        scores, _ = judge(torch.cat((real, fake.detach()), 0))
+        scores, _ = judge(torch.cat((real.detach(), fake.detach()), 0))
         pos, neg = scores.chunk(2)
         d = d + 0.5 * ((pos - 1).square().mean() + neg.square().mean())
         judge.requires_grad_(False)
@@ -120,6 +120,11 @@ def run(a):
             part.p = 0.0
     ema = copy.deepcopy(net).eval().requires_grad_(False)
     judged = nn.ModuleList([Judge(100), Judge(100, True)]).to(a.device)
+    if a.wave:
+        from .wave_objective import WaveJudge, probes, vocoder
+
+        voc = vocoder(a.vocos, a.device)
+        wave_judge = WaveJudge().to(a.device)
     data, digests = batches(
         a.source, a.device, a.limit, net.config.get("acting", False)
     )
@@ -131,7 +136,10 @@ def run(a):
     ]
     opt = torch.optim.AdamW(params, lr=a.lr, betas=(0.8, 0.98), fused=amp)
     dopt = torch.optim.AdamW(
-        judged.parameters(), lr=a.dlr, betas=(0.5, 0.95), fused=amp
+        list(judged.parameters()) + (list(wave_judge.parameters()) if a.wave else []),
+        lr=a.dlr,
+        betas=(0.5, 0.95),
+        fused=amp,
     )
     count = sum(p.numel() for p in params)
     stats = {
@@ -168,16 +176,33 @@ def run(a):
             row = row[:, :, None].expand(-1, -1, 100)
             with torch.autocast("cuda", dtype=torch.bfloat16, enabled=amp):
                 d, g, m = adversarial(judged, real.gather(1, row), fake.gather(1, row))
-            d.backward()
             loss = 3 * v[0] + 0.7 * v[1] + 0.6 * v[2] + a.adv * g + a.fm * m
+            extra = []
+            if a.wave:
+                pair = torch.cat((real.gather(1, row), fake.gather(1, row)))
+                feat, meas = probes(voc, pair)
+                with torch.autocast("cuda", dtype=torch.bfloat16, enabled=amp):
+                    wd, wg, wm = adversarial([wave_judge], *feat.chunk(2))
+                d = d + wd
+                loss = loss + a.wave * (
+                    1.25 * meas[0]
+                    + 0.1 * meas[1]
+                    + 0.12 * meas[2]
+                    + 0.28 * wg
+                    + 0.12 * wm
+                )
+                extra = [wd, wg, wm, *meas]
+            d.backward()
             loss.backward()
             torch.nn.utils.clip_grad_norm_(judged.parameters(), 2.0)
             torch.nn.utils.clip_grad_norm_(params, 2.0)
+            if a.wave:
+                torch.nn.utils.clip_grad_norm_(wave_judge.parameters(), 2.0)
             dopt.step()
             opt.step()
             with torch.no_grad():
                 torch._foreach_lerp_(avg, params, max(0.02, 2 / (step + 1)))
-            running.append(torch.stack([d, g, m, loss]).detach())
+            running.append(torch.stack([d, g, m, loss, *extra]).detach())
         if step % a.every and step not in a.keep and step != a.steps:
             continue
         metrics = []
@@ -251,6 +276,8 @@ def main():
     p.add_argument("--every", type=int, default=250)
     p.add_argument("--keep", type=int, nargs="*", default=[])
     p.add_argument("--mid", action="store_true")
+    p.add_argument("--wave", type=float, default=0.0)
+    p.add_argument("--vocos", type=Path, default=Path("data/raw/f5"))
     run(p.parse_args())
 
 
