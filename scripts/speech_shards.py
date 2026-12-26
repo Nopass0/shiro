@@ -364,7 +364,7 @@ def run(args):
             m = teacher.batch(
                 ref,
                 archive["reference"],
-                [r["stress"] for r in items],
+                [r.get("reading", r["stress"]) for r in items],
                 frames,
                 args.steps,
                 args.guide,
