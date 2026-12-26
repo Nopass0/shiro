@@ -1,0 +1,3060 @@
+{
+  "scope": "Synthetic local Chromium screenshots only. No model fitting. This measures OCR and proposal coverage, not agent success or desktop input.",
+  "hardware": {
+    "os": "Linux",
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "python": "3.12.14",
+    "onnxruntime": "1.32.0",
+    "onnx": "1.24.0",
+    "numpy": "2.5.5",
+    "opencv": "5.1.0",
+    "threads": 1
+  },
+  "models": {
+    "display": {
+      "file": "display.onnx",
+      "sha256": "af41e4f71101b968d1b62162c94b860309cb5749c11fd03c1f65dba550642472"
+    },
+    "print": {
+      "file": "glyph_check.onnx",
+      "sha256": "1be97afb267531b258070ab6f4b59a92f81069fdf99c5be7b28dc9c1625728f8"
+    }
+  },
+  "timing": "CPU and wall milliseconds per call. PNG decoding, browser replay and annotation excluded. The cold group clears caches on five frames per session. Each ordered stream frame is immediately repeated once. The variant order rotates at each frame. Profile totals include stream and repeats only, excluding cold reads.",
+  "labels": "A separate loopback replay supplies rectangles of visible DOM text tokens, date spans and empty fields. Quality counts exclude every frame whose pixels changed. Timing includes every recorded frame.",
+  "quality": "Lowercase localized token recall. A token center must fall inside a prediction with 3 px tolerance and more than 48% horizontal overlap. Extra proposals are not penalized. ru_e folds ё to е, russian does not. date includes comma and colon. date_fields compares day, month, hour, minute. empty counts a sight.marks point anywhere in each empty input, empty_plain excludes placeholder text. Gains and losses reference the same model's Index.",
+  "modes": {
+    "index": "shira.watch.Index with PrintReader, original weights",
+    "one": "QuickIndex, one prior distinct frame",
+    "static": "QuickIndex, three prior distinct frames, original weights",
+    "long": "QuickIndex, eight prior distinct frames",
+    "detail": "QuickIndex(split=True), three prior frames, original weights",
+    "width_12_22_180": "Dynamic width, 12 pixel target right margin, 22 high, 180 wide maximum ink",
+    "split_12_22_180": "Dynamic with long-line segmentation",
+    "split_16_24_292": "Dynamic with segmentation, 16 pixel margin, 24 high, 292 wide maximum ink"
+  },
+  "development_policy": "train0, train2 and train5 are development traces. probe1 and probe2 are optional additional public diagnostics. These data are not held out from product development.",
+  "training": {
+    "recordings": {
+      "train0": {
+        "frames": 50,
+        "pixel_matched": 46,
+        "excluded": [
+          6,
+          36,
+          47,
+          48
+        ],
+        "width": 1000,
+        "height": 708,
+        "actions_sha256": "4aad1c6b4a3b27e798f153e8e113460622c478786d01c29aa71f8ca0b85e5ad1"
+      },
+      "train2": {
+        "frames": 50,
+        "pixel_matched": 47,
+        "excluded": [
+          1,
+          22,
+          41
+        ],
+        "width": 1160,
+        "height": 750,
+        "actions_sha256": "a7930c021d4c8d6225919a05112914c234509c3a48ea725cc069d7feeb39e6ab"
+      },
+      "train5": {
+        "frames": 48,
+        "pixel_matched": 44,
+        "excluded": [
+          2,
+          35,
+          37,
+          39
+        ],
+        "width": 1680,
+        "height": 1010,
+        "actions_sha256": "4842665932933856d0e128d9cc3f7ba162043d79849b1f0e7071f938ea7ca782"
+      }
+    },
+    "results": {
+      "display.index": {
+        "setup_cpu_ms": 12.257,
+        "timing": {
+          "cold_cpu_ms": {
+            "n": 15,
+            "mean": 121.3042,
+            "p50": 105.2047,
+            "p95": 243.0017
+          },
+          "cold_wall_ms": {
+            "n": 15,
+            "mean": 150.0209,
+            "p50": 122.9596,
+            "p95": 316.5726
+          },
+          "same_cpu_ms": {
+            "n": 148,
+            "mean": 12.4409,
+            "p50": 7.5658,
+            "p95": 24.7051
+          },
+          "same_wall_ms": {
+            "n": 148,
+            "mean": 14.0396,
+            "p50": 8.0213,
+            "p95": 34.5797
+          },
+          "stream_cpu_ms": {
+            "n": 148,
+            "mean": 44.4089,
+            "p50": 20.7296,
+            "p95": 141.6643
+          },
+          "stream_wall_ms": {
+            "n": 148,
+            "mean": 54.2263,
+            "p50": 23.5804,
+            "p95": 175.7313
+          }
+        },
+        "recall": {
+          "date_fields": {
+            "exact": 186,
+            "n": 338,
+            "fraction": 0.5503,
+            "gained": 0,
+            "lost": 0
+          },
+          "date": {
+            "exact": 0,
+            "n": 338,
+            "fraction": 0.0,
+            "gained": 0,
+            "lost": 0
+          },
+          "empty": {
+            "exact": 57,
+            "n": 57,
+            "fraction": 1.0,
+            "gained": 0,
+            "lost": 0
+          },
+          "empty_plain": {
+            "exact": 37,
+            "n": 37,
+            "fraction": 1.0,
+            "gained": 0,
+            "lost": 0
+          },
+          "number": {
+            "exact": 1254,
+            "n": 2629,
+            "fraction": 0.47699,
+            "gained": 0,
+            "lost": 0
+          },
+          "ru_e": {
+            "exact": 7579,
+            "n": 9705,
+            "fraction": 0.78094,
+            "gained": 0,
+            "lost": 0
+          },
+          "russian": {
+            "exact": 7161,
+            "n": 9705,
+            "fraction": 0.73787,
+            "gained": 0,
+            "lost": 0
+          },
+          "word": {
+            "exact": 8571,
+            "n": 12545,
+            "fraction": 0.68322,
+            "gained": 0,
+            "lost": 0
+          }
+        },
+        "work": {
+          "cold_new": 1295,
+          "cold_parts": 1410,
+          "cold_complete": 15,
+          "stream_new": 2902,
+          "stream_parts": 12068,
+          "stream_complete": 148,
+          "same_new": 0,
+          "same_parts": 12068,
+          "same_complete": 148
+        },
+        "profile_total_cpu_ms": {
+          "read": 4505.704
+        },
+        "mean_width": 192.0,
+        "inference_calls": 315
+      },
+      "display.one": {
+        "setup_cpu_ms": 8.358,
+        "timing": {
+          "cold_cpu_ms": {
+            "n": 15,
+            "mean": 127.3374,
+            "p50": 98.2788,
+            "p95": 275.0884
+          },
+          "cold_wall_ms": {
+            "n": 15,
+            "mean": 225.4073,
+            "p50": 121.0729,
+            "p95": 656.7326
+          },
+          "same_cpu_ms": {
+            "n": 148,
+            "mean": 2.1388,
+            "p50": 1.089,
+            "p95": 3.5875
+          },
+          "same_wall_ms": {
+            "n": 148,
+            "mean": 2.5432,
+            "p50": 1.1224,
+            "p95": 4.651
+          },
+          "stream_cpu_ms": {
+            "n": 148,
+            "mean": 35.6761,
+            "p50": 21.1443,
+            "p95": 110.306
+          },
+          "stream_wall_ms": {
+            "n": 148,
+            "mean": 41.0616,
+            "p50": 23.1874,
+            "p95": 140.0682
+          }
+        },
+        "recall": {
+          "date_fields": {
+            "exact": 289,
+            "n": 338,
+            "fraction": 0.85503,
+            "gained": 103,
+            "lost": 0
+          },
+          "date": {
+            "exact": 289,
+            "n": 338,
+            "fraction": 0.85503,
+            "gained": 289,
+            "lost": 0
+          },
+          "empty": {
+            "exact": 57,
+            "n": 57,
+            "fraction": 1.0,
+            "gained": 0,
+            "lost": 0
+          },
+          "empty_plain": {
+            "exact": 37,
+            "n": 37,
+            "fraction": 1.0,
+            "gained": 0,
+            "lost": 0
+          },
+          "number": {
+            "exact": 1888,
+            "n": 2629,
+            "fraction": 0.71814,
+            "gained": 634,
+            "lost": 0
+          },
+          "ru_e": {
+            "exact": 7670,
+            "n": 9705,
+            "fraction": 0.79031,
+            "gained": 91,
+            "lost": 0
+          },
+          "russian": {
+            "exact": 7252,
+            "n": 9705,
+            "fraction": 0.74724,
+            "gained": 91,
+            "lost": 0
+          },
+          "word": {
+            "exact": 9296,
+            "n": 12545,
+            "fraction": 0.74101,
+            "gained": 725,
+            "lost": 0
+          }
+        },
+        "work": {
+          "cold_new": 1295,
+          "cold_parts": 1410,
+          "cold_complete": 15,
+          "stream_new": 2902,
+          "stream_parts": 12068,
+          "stream_complete": 148,
+          "same_new": 0,
+          "same_parts": 12068,
+          "same_complete": 148
+        },
+        "profile_total_cpu_ms": {
+          "frame": 540.639,
+          "lines": 1086.421,
+          "lookup": 95.872,
+          "crop": 759.438,
+          "pack": 42.8,
+          "net": 2556.046,
+          "decode": 344.116
+        },
+        "mean_width": 192.0,
+        "inference_calls": 358
+      },
+      "display.static": {
+        "setup_cpu_ms": 7.805,
+        "timing": {
+          "cold_cpu_ms": {
+            "n": 15,
+            "mean": 119.4219,
+            "p50": 117.3602,
+            "p95": 190.8633
+          },
+          "cold_wall_ms": {
+            "n": 15,
+            "mean": 159.8619,
+            "p50": 138.0744,
+            "p95": 302.4958
+          },
+          "same_cpu_ms": {
+            "n": 148,
+            "mean": 2.0086,
+            "p50": 1.0829,
+            "p95": 4.4205
+          },
+          "same_wall_ms": {
+            "n": 148,
+            "mean": 2.4675,
+            "p50": 1.1047,
+            "p95": 7.8233
+          },
+          "stream_cpu_ms": {
+            "n": 148,
+            "mean": 34.7033,
+            "p50": 18.5157,
+            "p95": 109.0744
+          },
+          "stream_wall_ms": {
+            "n": 148,
+            "mean": 39.9081,
+            "p50": 20.4894,
+            "p95": 129.7703
+          }
+        },
+        "recall": {
+          "date_fields": {
+            "exact": 289,
+            "n": 338,
+            "fraction": 0.85503,
+            "gained": 103,
+            "lost": 0
+          },
+          "date": {
+            "exact": 289,
+            "n": 338,
+            "fraction": 0.85503,
+            "gained": 289,
+            "lost": 0
+          },
+          "empty": {
+            "exact": 57,
+            "n": 57,
+            "fraction": 1.0,
+            "gained": 0,
+            "lost": 0
+          },
+          "empty_plain": {
+            "exact": 37,
+            "n": 37,
+            "fraction": 1.0,
+            "gained": 0,
+            "lost": 0
+          },
+          "number": {
+            "exact": 1888,
+            "n": 2629,
+            "fraction": 0.71814,
+            "gained": 634,
+            "lost": 0
+          },
+          "ru_e": {
+            "exact": 7670,
+            "n": 9705,
+            "fraction": 0.79031,
+            "gained": 91,
+            "lost": 0
+          },
+          "russian": {
+            "exact": 7252,
+            "n": 9705,
+            "fraction": 0.74724,
+            "gained": 91,
+            "lost": 0
+          },
+          "word": {
+            "exact": 9296,
+            "n": 12545,
+            "fraction": 0.74101,
+            "gained": 725,
+            "lost": 0
+          }
+        },
+        "work": {
+          "cold_new": 1295,
+          "cold_parts": 1410,
+          "cold_complete": 15,
+          "stream_new": 2519,
+          "stream_parts": 12068,
+          "stream_complete": 148,
+          "same_new": 0,
+          "same_parts": 12068,
+          "same_complete": 148
+        },
+        "profile_total_cpu_ms": {
+          "frame": 518.674,
+          "lines": 1409.742,
+          "lookup": 149.487,
+          "crop": 656.971,
+          "pack": 31.73,
+          "net": 2215.887,
+          "decode": 291.531
+        },
+        "mean_width": 192.0,
+        "inference_calls": 321
+      },
+      "display.long": {
+        "setup_cpu_ms": 4.75,
+        "timing": {
+          "cold_cpu_ms": {
+            "n": 15,
+            "mean": 121.8911,
+            "p50": 116.5386,
+            "p95": 212.9186
+          },
+          "cold_wall_ms": {
+            "n": 15,
+            "mean": 150.1716,
+            "p50": 136.016,
+            "p95": 265.9796
+          },
+          "same_cpu_ms": {
+            "n": 148,
+            "mean": 1.4661,
+            "p50": 1.0558,
+            "p95": 3.0626
+          },
+          "same_wall_ms": {
+            "n": 148,
+            "mean": 1.6659,
+            "p50": 1.0936,
+            "p95": 3.4543
+          },
+          "stream_cpu_ms": {
+            "n": 148,
+            "mean": 30.5781,
+            "p50": 15.8717,
+            "p95": 97.2546
+          },
+          "stream_wall_ms": {
+            "n": 148,
+            "mean": 36.0194,
+            "p50": 17.934,
+            "p95": 106.3006
+          }
+        },
+        "recall": {
+          "date_fields": {
+            "exact": 289,
+            "n": 338,
+            "fraction": 0.85503,
+            "gained": 103,
+            "lost": 0
+          },
+          "date": {
+            "exact": 289,
+            "n": 338,
+            "fraction": 0.85503,
+            "gained": 289,
+            "lost": 0
+          },
+          "empty": {
+            "exact": 57,
+            "n": 57,
+            "fraction": 1.0,
+            "gained": 0,
+            "lost": 0
+          },
+          "empty_plain": {
+            "exact": 37,
+            "n": 37,
+            "fraction": 1.0,
+            "gained": 0,
+            "lost": 0
+          },
+          "number": {
+            "exact": 1888,
+            "n": 2629,
+            "fraction": 0.71814,
+            "gained": 634,
+            "lost": 0
+          },
+          "ru_e": {
+            "exact": 7670,
+            "n": 9705,
+            "fraction": 0.79031,
+            "gained": 91,
+            "lost": 0
+          },
+          "russian": {
+            "exact": 7252,
+            "n": 9705,
+            "fraction": 0.74724,
+            "gained": 91,
+            "lost": 0
+          },
+          "word": {
+            "exact": 9296,
+            "n": 12545,
+            "fraction": 0.74101,
+            "gained": 725,
+            "lost": 0
+          }
+        },
+        "work": {
+          "cold_new": 1295,
+          "cold_parts": 1410,
+          "cold_complete": 15,
+          "stream_new": 2132,
+          "stream_parts": 12068,
+          "stream_complete": 148,
+          "same_new": 0,
+          "same_parts": 12068,
+          "same_complete": 148
+        },
+        "profile_total_cpu_ms": {
+          "frame": 437.146,
+          "lines": 1438.062,
+          "lookup": 117.768,
+          "crop": 454.079,
+          "pack": 126.711,
+          "net": 1896.213,
+          "decode": 165.776
+        },
+        "mean_width": 192.0,
+        "inference_calls": 283
+      },
+      "display.detail": {
+        "setup_cpu_ms": 4.313,
+        "timing": {
+          "cold_cpu_ms": {
+            "n": 15,
+            "mean": 130.0197,
+            "p50": 100.2627,
+            "p95": 246.0996
+          },
+          "cold_wall_ms": {
+            "n": 15,
+            "mean": 166.3206,
+            "p50": 137.5381,
+            "p95": 301.5788
+          },
+          "same_cpu_ms": {
+            "n": 148,
+            "mean": 1.6438,
+            "p50": 1.0408,
+            "p95": 3.155
+          },
+          "same_wall_ms": {
+            "n": 148,
+            "mean": 1.879,
+            "p50": 1.0537,
+            "p95": 3.8588
+          },
+          "stream_cpu_ms": {
+            "n": 148,
+            "mean": 35.6332,
+            "p50": 18.2457,
+            "p95": 138.1814
+          },
+          "stream_wall_ms": {
+            "n": 148,
+            "mean": 41.2923,
+            "p50": 19.3451,
+            "p95": 166.2901
+          }
+        },
+        "recall": {
+          "date_fields": {
+            "exact": 313,
+            "n": 338,
+            "fraction": 0.92604,
+            "gained": 127,
+            "lost": 0
+          },
+          "date": {
+            "exact": 313,
+            "n": 338,
+            "fraction": 0.92604,
+            "gained": 313,
+            "lost": 0
+          },
+          "empty": {
+            "exact": 57,
+            "n": 57,
+            "fraction": 1.0,
+            "gained": 0,
+            "lost": 0
+          },
+          "empty_plain": {
+            "exact": 37,
+            "n": 37,
+            "fraction": 1.0,
+            "gained": 0,
+            "lost": 0
+          },
+          "number": {
+            "exact": 1975,
+            "n": 2629,
+            "fraction": 0.75124,
+            "gained": 721,
+            "lost": 0
+          },
+          "ru_e": {
+            "exact": 8978,
+            "n": 9705,
+            "fraction": 0.92509,
+            "gained": 1399,
+            "lost": 0
+          },
+          "russian": {
+            "exact": 8535,
+            "n": 9705,
+            "fraction": 0.87944,
+            "gained": 1374,
+            "lost": 0
+          },
+          "word": {
+            "exact": 10672,
+            "n": 12545,
+            "fraction": 0.8507,
+            "gained": 2101,
+            "lost": 0
+          }
+        },
+        "work": {
+          "cold_new": 1429,
+          "cold_parts": 1544,
+          "cold_complete": 15,
+          "stream_new": 2813,
+          "stream_parts": 12830,
+          "stream_complete": 148,
+          "same_new": 0,
+          "same_parts": 12830,
+          "same_complete": 148
+        },
+        "profile_total_cpu_ms": {
+          "frame": 541.333,
+          "lines": 1281.182,
+          "lookup": 153.824,
+          "crop": 676.082,
+          "pack": 40.235,
+          "net": 2452.605,
+          "decode": 231.334
+        },
+        "mean_width": 192.0,
+        "inference_calls": 344
+      },
+      "display.width_12_22_180": {
+        "setup_cpu_ms": 21.573,
+        "timing": {
+          "cold_cpu_ms": {
+            "n": 15,
+            "mean": 99.1065,
+            "p50": 77.3217,
+            "p95": 203.8709
+          },
+          "cold_wall_ms": {
+            "n": 15,
+            "mean": 128.9927,
+            "p50": 96.6222,
+            "p95": 273.6305
+          },
+          "same_cpu_ms": {
+            "n": 148,
+            "mean": 1.8163,
+            "p50": 1.0458,
+            "p95": 4.1208
+          },
+          "same_wall_ms": {
+            "n": 148,
+            "mean": 1.9825,
+            "p50": 1.0627,
+            "p95": 6.6421
+          },
+          "stream_cpu_ms": {
+            "n": 148,
+            "mean": 30.3845,
+            "p50": 16.7255,
+            "p95": 93.0039
+          },
+          "stream_wall_ms": {
+            "n": 148,
+            "mean": 36.7775,
+            "p50": 18.0584,
+            "p95": 126.2437
+          }
+        },
+        "recall": {
+          "date_fields": {
+            "exact": 289,
+            "n": 338,
+            "fraction": 0.85503,
+            "gained": 103,
+            "lost": 0
+          },
+          "date": {
+            "exact": 289,
+            "n": 338,
+            "fraction": 0.85503,
+            "gained": 289,
+            "lost": 0
+          },
+          "empty": {
+            "exact": 57,
+            "n": 57,
+            "fraction": 1.0,
+            "gained": 0,
+            "lost": 0
+          },
+          "empty_plain": {
+            "exact": 37,
+            "n": 37,
+            "fraction": 1.0,
+            "gained": 0,
+            "lost": 0
+          },
+          "number": {
+            "exact": 1896,
+            "n": 2629,
+            "fraction": 0.72119,
+            "gained": 642,
+            "lost": 0
+          },
+          "ru_e": {
+            "exact": 7670,
+            "n": 9705,
+            "fraction": 0.79031,
+            "gained": 91,
+            "lost": 0
+          },
+          "russian": {
+            "exact": 7252,
+            "n": 9705,
+            "fraction": 0.74724,
+            "gained": 91,
+            "lost": 0
+          },
+          "word": {
+            "exact": 9304,
+            "n": 12545,
+            "fraction": 0.74165,
+            "gained": 733,
+            "lost": 0
+          }
+        },
+        "work": {
+          "cold_new": 1295,
+          "cold_parts": 1398,
+          "cold_complete": 15,
+          "stream_new": 2518,
+          "stream_parts": 12012,
+          "stream_complete": 148,
+          "same_new": 0,
+          "same_parts": 12012,
+          "same_complete": 148
+        },
+        "profile_total_cpu_ms": {
+          "frame": 463.748,
+          "lines": 1169.718,
+          "lookup": 123.013,
+          "crop": 646.185,
+          "pack": 62.522,
+          "net": 1826.879,
+          "decode": 345.637
+        },
+        "mean_width": 126.53,
+        "inference_calls": 677
+      },
+      "display.split_12_22_180": {
+        "setup_cpu_ms": 8.302,
+        "timing": {
+          "cold_cpu_ms": {
+            "n": 15,
+            "mean": 108.0447,
+            "p50": 88.6682,
+            "p95": 215.8687
+          },
+          "cold_wall_ms": {
+            "n": 15,
+            "mean": 159.6882,
+            "p50": 112.051,
+            "p95": 400.8493
+          },
+          "same_cpu_ms": {
+            "n": 148,
+            "mean": 1.6519,
+            "p50": 1.1102,
+            "p95": 4.5014
+          },
+          "same_wall_ms": {
+            "n": 148,
+            "mean": 1.9671,
+            "p50": 1.1477,
+            "p95": 5.5037
+          },
+          "stream_cpu_ms": {
+            "n": 148,
+            "mean": 35.5531,
+            "p50": 17.8668,
+            "p95": 111.5689
+          },
+          "stream_wall_ms": {
+            "n": 148,
+            "mean": 41.2131,
+            "p50": 18.4698,
+            "p95": 145.7739
+          }
+        },
+        "recall": {
+          "date_fields": {
+            "exact": 313,
+            "n": 338,
+            "fraction": 0.92604,
+            "gained": 127,
+            "lost": 0
+          },
+          "date": {
+            "exact": 313,
+            "n": 338,
+            "fraction": 0.92604,
+            "gained": 313,
+            "lost": 0
+          },
+          "empty": {
+            "exact": 57,
+            "n": 57,
+            "fraction": 1.0,
+            "gained": 0,
+            "lost": 0
+          },
+          "empty_plain": {
+            "exact": 37,
+            "n": 37,
+            "fraction": 1.0,
+            "gained": 0,
+            "lost": 0
+          },
+          "number": {
+            "exact": 1983,
+            "n": 2629,
+            "fraction": 0.75428,
+            "gained": 729,
+            "lost": 0
+          },
+          "ru_e": {
+            "exact": 8978,
+            "n": 9705,
+            "fraction": 0.92509,
+            "gained": 1399,
+            "lost": 0
+          },
+          "russian": {
+            "exact": 8535,
+            "n": 9705,
+            "fraction": 0.87944,
+            "gained": 1374,
+            "lost": 0
+          },
+          "word": {
+            "exact": 10680,
+            "n": 12545,
+            "fraction": 0.85134,
+            "gained": 2109,
+            "lost": 0
+          }
+        },
+        "work": {
+          "cold_new": 1429,
+          "cold_parts": 1532,
+          "cold_complete": 15,
+          "stream_new": 2813,
+          "stream_parts": 12774,
+          "stream_complete": 148,
+          "same_new": 0,
+          "same_parts": 12774,
+          "same_complete": 148
+        },
+        "profile_total_cpu_ms": {
+          "frame": 498.402,
+          "lines": 1553.929,
+          "lookup": 195.966,
+          "crop": 760.241,
+          "pack": 72.948,
+          "net": 1951.149,
+          "decode": 357.814
+        },
+        "mean_width": 133.03,
+        "inference_calls": 710
+      },
+      "display.split_16_24_292": {
+        "setup_cpu_ms": 8.187,
+        "timing": {
+          "cold_cpu_ms": {
+            "n": 15,
+            "mean": 112.1455,
+            "p50": 89.7352,
+            "p95": 196.2161
+          },
+          "cold_wall_ms": {
+            "n": 15,
+            "mean": 166.8032,
+            "p50": 112.4938,
+            "p95": 369.1395
+          },
+          "same_cpu_ms": {
+            "n": 148,
+            "mean": 1.3683,
+            "p50": 1.0937,
+            "p95": 2.4849
+          },
+          "same_wall_ms": {
+            "n": 148,
+            "mean": 1.3987,
+            "p50": 1.1267,
+            "p95": 2.4897
+          },
+          "stream_cpu_ms": {
+            "n": 148,
+            "mean": 35.969,
+            "p50": 19.1971,
+            "p95": 113.9729
+          },
+          "stream_wall_ms": {
+            "n": 148,
+            "mean": 41.4309,
+            "p50": 20.2957,
+            "p95": 143.4421
+          }
+        },
+        "recall": {
+          "date_fields": {
+            "exact": 315,
+            "n": 338,
+            "fraction": 0.93195,
+            "gained": 140,
+            "lost": 11
+          },
+          "date": {
+            "exact": 315,
+            "n": 338,
+            "fraction": 0.93195,
+            "gained": 315,
+            "lost": 0
+          },
+          "empty": {
+            "exact": 57,
+            "n": 57,
+            "fraction": 1.0,
+            "gained": 0,
+            "lost": 0
+          },
+          "empty_plain": {
+            "exact": 37,
+            "n": 37,
+            "fraction": 1.0,
+            "gained": 0,
+            "lost": 0
+          },
+          "number": {
+            "exact": 2013,
+            "n": 2629,
+            "fraction": 0.76569,
+            "gained": 768,
+            "lost": 9
+          },
+          "ru_e": {
+            "exact": 9130,
+            "n": 9705,
+            "fraction": 0.94075,
+            "gained": 1674,
+            "lost": 123
+          },
+          "russian": {
+            "exact": 8687,
+            "n": 9705,
+            "fraction": 0.89511,
+            "gained": 1649,
+            "lost": 123
+          },
+          "word": {
+            "exact": 10880,
+            "n": 12545,
+            "fraction": 0.86728,
+            "gained": 2455,
+            "lost": 146
+          }
+        },
+        "work": {
+          "cold_new": 1429,
+          "cold_parts": 1536,
+          "cold_complete": 15,
+          "stream_new": 2813,
+          "stream_parts": 12901,
+          "stream_complete": 148,
+          "same_new": 0,
+          "same_parts": 12901,
+          "same_complete": 148
+        },
+        "profile_total_cpu_ms": {
+          "frame": 409.071,
+          "lines": 1446.692,
+          "lookup": 146.939,
+          "crop": 784.491,
+          "pack": 77.739,
+          "net": 2188.253,
+          "decode": 369.518
+        },
+        "mean_width": 166.99,
+        "inference_calls": 953
+      },
+      "print.index": {
+        "setup_cpu_ms": 5.179,
+        "timing": {
+          "cold_cpu_ms": {
+            "n": 15,
+            "mean": 146.52,
+            "p50": 115.5464,
+            "p95": 354.414
+          },
+          "cold_wall_ms": {
+            "n": 15,
+            "mean": 219.023,
+            "p50": 134.9916,
+            "p95": 646.1611
+          },
+          "same_cpu_ms": {
+            "n": 148,
+            "mean": 9.9395,
+            "p50": 6.9953,
+            "p95": 21.7571
+          },
+          "same_wall_ms": {
+            "n": 148,
+            "mean": 12.3039,
+            "p50": 7.422,
+            "p95": 32.2154
+          },
+          "stream_cpu_ms": {
+            "n": 148,
+            "mean": 38.4917,
+            "p50": 18.4913,
+            "p95": 113.6107
+          },
+          "stream_wall_ms": {
+            "n": 148,
+            "mean": 43.7163,
+            "p50": 21.6254,
+            "p95": 142.2245
+          }
+        },
+        "recall": {
+          "date_fields": {
+            "exact": 251,
+            "n": 338,
+            "fraction": 0.7426,
+            "gained": 0,
+            "lost": 0
+          },
+          "date": {
+            "exact": 0,
+            "n": 338,
+            "fraction": 0.0,
+            "gained": 0,
+            "lost": 0
+          },
+          "empty": {
+            "exact": 57,
+            "n": 57,
+            "fraction": 1.0,
+            "gained": 0,
+            "lost": 0
+          },
+          "empty_plain": {
+            "exact": 37,
+            "n": 37,
+            "fraction": 1.0,
+            "gained": 0,
+            "lost": 0
+          },
+          "number": {
+            "exact": 2282,
+            "n": 2629,
+            "fraction": 0.86801,
+            "gained": 0,
+            "lost": 0
+          },
+          "ru_e": {
+            "exact": 7425,
+            "n": 9705,
+            "fraction": 0.76507,
+            "gained": 0,
+            "lost": 0
+          },
+          "russian": {
+            "exact": 7007,
+            "n": 9705,
+            "fraction": 0.722,
+            "gained": 0,
+            "lost": 0
+          },
+          "word": {
+            "exact": 9450,
+            "n": 12545,
+            "fraction": 0.75329,
+            "gained": 0,
+            "lost": 0
+          }
+        },
+        "work": {
+          "cold_new": 1295,
+          "cold_parts": 1299,
+          "cold_complete": 15,
+          "stream_new": 2902,
+          "stream_parts": 10715,
+          "stream_complete": 148,
+          "same_new": 0,
+          "same_parts": 10715,
+          "same_complete": 148
+        },
+        "profile_total_cpu_ms": {
+          "read": 4083.471
+        },
+        "mean_width": 192.0,
+        "inference_calls": 315
+      },
+      "print.one": {
+        "setup_cpu_ms": 5.11,
+        "timing": {
+          "cold_cpu_ms": {
+            "n": 15,
+            "mean": 141.5635,
+            "p50": 125.3243,
+            "p95": 270.0204
+          },
+          "cold_wall_ms": {
+            "n": 15,
+            "mean": 197.5524,
+            "p50": 140.6834,
+            "p95": 511.2662
+          },
+          "same_cpu_ms": {
+            "n": 148,
+            "mean": 1.4721,
+            "p50": 1.0655,
+            "p95": 2.3986
+          },
+          "same_wall_ms": {
+            "n": 148,
+            "mean": 1.5299,
+            "p50": 1.0824,
+            "p95": 2.6426
+          },
+          "stream_cpu_ms": {
+            "n": 148,
+            "mean": 39.2518,
+            "p50": 20.0399,
+            "p95": 109.6021
+          },
+          "stream_wall_ms": {
+            "n": 148,
+            "mean": 43.7687,
+            "p50": 20.8604,
+            "p95": 128.2481
+          }
+        },
+        "recall": {
+          "date_fields": {
+            "exact": 301,
+            "n": 338,
+            "fraction": 0.89053,
+            "gained": 50,
+            "lost": 0
+          },
+          "date": {
+            "exact": 301,
+            "n": 338,
+            "fraction": 0.89053,
+            "gained": 301,
+            "lost": 0
+          },
+          "empty": {
+            "exact": 57,
+            "n": 57,
+            "fraction": 1.0,
+            "gained": 0,
+            "lost": 0
+          },
+          "empty_plain": {
+            "exact": 37,
+            "n": 37,
+            "fraction": 1.0,
+            "gained": 0,
+            "lost": 0
+          },
+          "number": {
+            "exact": 2338,
+            "n": 2629,
+            "fraction": 0.88931,
+            "gained": 56,
+            "lost": 0
+          },
+          "ru_e": {
+            "exact": 7475,
+            "n": 9705,
+            "fraction": 0.77022,
+            "gained": 50,
+            "lost": 0
+          },
+          "russian": {
+            "exact": 7057,
+            "n": 9705,
+            "fraction": 0.72715,
+            "gained": 50,
+            "lost": 0
+          },
+          "word": {
+            "exact": 9556,
+            "n": 12545,
+            "fraction": 0.76174,
+            "gained": 106,
+            "lost": 0
+          }
+        },
+        "work": {
+          "cold_new": 1295,
+          "cold_parts": 1299,
+          "cold_complete": 15,
+          "stream_new": 2902,
+          "stream_parts": 10715,
+          "stream_complete": 148,
+          "same_new": 0,
+          "same_parts": 10715,
+          "same_complete": 148
+        },
+        "profile_total_cpu_ms": {
+          "frame": 467.336,
+          "lines": 1518.082,
+          "lookup": 118.508,
+          "crop": 1162.878,
+          "pack": 46.467,
+          "net": 2365.963,
+          "decode": 236.237
+        },
+        "mean_width": 192.0,
+        "inference_calls": 358
+      },
+      "print.static": {
+        "setup_cpu_ms": 5.391,
+        "timing": {
+          "cold_cpu_ms": {
+            "n": 15,
+            "mean": 129.1926,
+            "p50": 117.4785,
+            "p95": 210.9684
+          },
+          "cold_wall_ms": {
+            "n": 15,
+            "mean": 174.494,
+            "p50": 147.369,
+            "p95": 351.4444
+          },
+          "same_cpu_ms": {
+            "n": 148,
+            "mean": 1.4351,
+            "p50": 1.0754,
+            "p95": 2.7931
+          },
+          "same_wall_ms": {
+            "n": 148,
+            "mean": 1.6268,
+            "p50": 1.0843,
+            "p95": 3.0603
+          },
+          "stream_cpu_ms": {
+            "n": 148,
+            "mean": 33.0285,
+            "p50": 17.1886,
+            "p95": 91.9308
+          },
+          "stream_wall_ms": {
+            "n": 148,
+            "mean": 37.9336,
+            "p50": 18.0506,
+            "p95": 113.8086
+          }
+        },
+        "recall": {
+          "date_fields": {
+            "exact": 301,
+            "n": 338,
+            "fraction": 0.89053,
+            "gained": 50,
+            "lost": 0
+          },
+          "date": {
+            "exact": 301,
+            "n": 338,
+            "fraction": 0.89053,
+            "gained": 301,
+            "lost": 0
+          },
+          "empty": {
+            "exact": 57,
+            "n": 57,
+            "fraction": 1.0,
+            "gained": 0,
+            "lost": 0
+          },
+          "empty_plain": {
+            "exact": 37,
+            "n": 37,
+            "fraction": 1.0,
+            "gained": 0,
+            "lost": 0
+          },
+          "number": {
+            "exact": 2338,
+            "n": 2629,
+            "fraction": 0.88931,
+            "gained": 56,
+            "lost": 0
+          },
+          "ru_e": {
+            "exact": 7475,
+            "n": 9705,
+            "fraction": 0.77022,
+            "gained": 50,
+            "lost": 0
+          },
+          "russian": {
+            "exact": 7057,
+            "n": 9705,
+            "fraction": 0.72715,
+            "gained": 50,
+            "lost": 0
+          },
+          "word": {
+            "exact": 9556,
+            "n": 12545,
+            "fraction": 0.76174,
+            "gained": 106,
+            "lost": 0
+          }
+        },
+        "work": {
+          "cold_new": 1295,
+          "cold_parts": 1299,
+          "cold_complete": 15,
+          "stream_new": 2518,
+          "stream_parts": 10715,
+          "stream_complete": 148,
+          "same_new": 0,
+          "same_parts": 10715,
+          "same_complete": 148
+        },
+        "profile_total_cpu_ms": {
+          "frame": 425.315,
+          "lines": 1293.21,
+          "lookup": 104.489,
+          "crop": 604.754,
+          "pack": 42.143,
+          "net": 2293.906,
+          "decode": 228.746
+        },
+        "mean_width": 192.0,
+        "inference_calls": 321
+      },
+      "print.long": {
+        "setup_cpu_ms": 4.86,
+        "timing": {
+          "cold_cpu_ms": {
+            "n": 15,
+            "mean": 123.0704,
+            "p50": 114.3357,
+            "p95": 187.392
+          },
+          "cold_wall_ms": {
+            "n": 15,
+            "mean": 174.6789,
+            "p50": 153.1311,
+            "p95": 323.9728
+          },
+          "same_cpu_ms": {
+            "n": 148,
+            "mean": 1.4807,
+            "p50": 1.0477,
+            "p95": 2.7025
+          },
+          "same_wall_ms": {
+            "n": 148,
+            "mean": 1.6413,
+            "p50": 1.0622,
+            "p95": 3.47
+          },
+          "stream_cpu_ms": {
+            "n": 148,
+            "mean": 30.5212,
+            "p50": 15.9112,
+            "p95": 113.0177
+          },
+          "stream_wall_ms": {
+            "n": 148,
+            "mean": 34.4823,
+            "p50": 16.4238,
+            "p95": 133.4168
+          }
+        },
+        "recall": {
+          "date_fields": {
+            "exact": 301,
+            "n": 338,
+            "fraction": 0.89053,
+            "gained": 50,
+            "lost": 0
+          },
+          "date": {
+            "exact": 301,
+            "n": 338,
+            "fraction": 0.89053,
+            "gained": 301,
+            "lost": 0
+          },
+          "empty": {
+            "exact": 57,
+            "n": 57,
+            "fraction": 1.0,
+            "gained": 0,
+            "lost": 0
+          },
+          "empty_plain": {
+            "exact": 37,
+            "n": 37,
+            "fraction": 1.0,
+            "gained": 0,
+            "lost": 0
+          },
+          "number": {
+            "exact": 2338,
+            "n": 2629,
+            "fraction": 0.88931,
+            "gained": 56,
+            "lost": 0
+          },
+          "ru_e": {
+            "exact": 7475,
+            "n": 9705,
+            "fraction": 0.77022,
+            "gained": 50,
+            "lost": 0
+          },
+          "russian": {
+            "exact": 7057,
+            "n": 9705,
+            "fraction": 0.72715,
+            "gained": 50,
+            "lost": 0
+          },
+          "word": {
+            "exact": 9556,
+            "n": 12545,
+            "fraction": 0.76174,
+            "gained": 106,
+            "lost": 0
+          }
+        },
+        "work": {
+          "cold_new": 1295,
+          "cold_parts": 1299,
+          "cold_complete": 15,
+          "stream_new": 2135,
+          "stream_parts": 10715,
+          "stream_complete": 148,
+          "same_new": 0,
+          "same_parts": 10715,
+          "same_complete": 148
+        },
+        "profile_total_cpu_ms": {
+          "frame": 390.389,
+          "lines": 1106.968,
+          "lookup": 115.89,
+          "crop": 524.203,
+          "pack": 56.044,
+          "net": 2116.651,
+          "decode": 253.52
+        },
+        "mean_width": 192.0,
+        "inference_calls": 283
+      },
+      "print.detail": {
+        "setup_cpu_ms": 5.104,
+        "timing": {
+          "cold_cpu_ms": {
+            "n": 15,
+            "mean": 171.1812,
+            "p50": 120.9445,
+            "p95": 417.4405
+          },
+          "cold_wall_ms": {
+            "n": 15,
+            "mean": 253.1909,
+            "p50": 136.5451,
+            "p95": 688.281
+          },
+          "same_cpu_ms": {
+            "n": 148,
+            "mean": 1.4882,
+            "p50": 1.039,
+            "p95": 2.5591
+          },
+          "same_wall_ms": {
+            "n": 148,
+            "mean": 1.5366,
+            "p50": 1.0599,
+            "p95": 2.7159
+          },
+          "stream_cpu_ms": {
+            "n": 148,
+            "mean": 35.3646,
+            "p50": 18.6811,
+            "p95": 116.4116
+          },
+          "stream_wall_ms": {
+            "n": 148,
+            "mean": 39.9957,
+            "p50": 19.8191,
+            "p95": 140.2753
+          }
+        },
+        "recall": {
+          "date_fields": {
+            "exact": 338,
+            "n": 338,
+            "fraction": 1.0,
+            "gained": 87,
+            "lost": 0
+          },
+          "date": {
+            "exact": 338,
+            "n": 338,
+            "fraction": 1.0,
+            "gained": 338,
+            "lost": 0
+          },
+          "empty": {
+            "exact": 57,
+            "n": 57,
+            "fraction": 1.0,
+            "gained": 0,
+            "lost": 0
+          },
+          "empty_plain": {
+            "exact": 37,
+            "n": 37,
+            "fraction": 1.0,
+            "gained": 0,
+            "lost": 0
+          },
+          "number": {
+            "exact": 2455,
+            "n": 2629,
+            "fraction": 0.93382,
+            "gained": 173,
+            "lost": 0
+          },
+          "ru_e": {
+            "exact": 8816,
+            "n": 9705,
+            "fraction": 0.9084,
+            "gained": 1391,
+            "lost": 0
+          },
+          "russian": {
+            "exact": 8373,
+            "n": 9705,
+            "fraction": 0.86275,
+            "gained": 1366,
+            "lost": 0
+          },
+          "word": {
+            "exact": 10995,
+            "n": 12545,
+            "fraction": 0.87644,
+            "gained": 1545,
+            "lost": 0
+          }
+        },
+        "work": {
+          "cold_new": 1429,
+          "cold_parts": 1433,
+          "cold_complete": 15,
+          "stream_new": 2813,
+          "stream_parts": 11477,
+          "stream_complete": 148,
+          "same_new": 0,
+          "same_parts": 11477,
+          "same_complete": 148
+        },
+        "profile_total_cpu_ms": {
+          "frame": 416.809,
+          "lines": 1347.364,
+          "lookup": 109.042,
+          "crop": 739.887,
+          "pack": 35.007,
+          "net": 2461.127,
+          "decode": 237.335
+        },
+        "mean_width": 192.0,
+        "inference_calls": 344
+      },
+      "print.width_12_22_180": {
+        "setup_cpu_ms": 7.814,
+        "timing": {
+          "cold_cpu_ms": {
+            "n": 15,
+            "mean": 142.6492,
+            "p50": 70.8195,
+            "p95": 520.2124
+          },
+          "cold_wall_ms": {
+            "n": 15,
+            "mean": 189.8429,
+            "p50": 92.5715,
+            "p95": 691.7003
+          },
+          "same_cpu_ms": {
+            "n": 148,
+            "mean": 1.6672,
+            "p50": 1.0821,
+            "p95": 2.9067
+          },
+          "same_wall_ms": {
+            "n": 148,
+            "mean": 1.7189,
+            "p50": 1.085,
+            "p95": 3.156
+          },
+          "stream_cpu_ms": {
+            "n": 148,
+            "mean": 26.9211,
+            "p50": 16.1544,
+            "p95": 89.3456
+          },
+          "stream_wall_ms": {
+            "n": 148,
+            "mean": 30.8669,
+            "p50": 17.2818,
+            "p95": 100.7692
+          }
+        },
+        "recall": {
+          "date_fields": {
+            "exact": 301,
+            "n": 338,
+            "fraction": 0.89053,
+            "gained": 50,
+            "lost": 0
+          },
+          "date": {
+            "exact": 301,
+            "n": 338,
+            "fraction": 0.89053,
+            "gained": 301,
+            "lost": 0
+          },
+          "empty": {
+            "exact": 57,
+            "n": 57,
+            "fraction": 1.0,
+            "gained": 0,
+            "lost": 0
+          },
+          "empty_plain": {
+            "exact": 37,
+            "n": 37,
+            "fraction": 1.0,
+            "gained": 0,
+            "lost": 0
+          },
+          "number": {
+            "exact": 2338,
+            "n": 2629,
+            "fraction": 0.88931,
+            "gained": 56,
+            "lost": 0
+          },
+          "ru_e": {
+            "exact": 7486,
+            "n": 9705,
+            "fraction": 0.77135,
+            "gained": 66,
+            "lost": 5
+          },
+          "russian": {
+            "exact": 7068,
+            "n": 9705,
+            "fraction": 0.72828,
+            "gained": 66,
+            "lost": 5
+          },
+          "word": {
+            "exact": 9567,
+            "n": 12545,
+            "fraction": 0.76261,
+            "gained": 122,
+            "lost": 5
+          }
+        },
+        "work": {
+          "cold_new": 1295,
+          "cold_parts": 1292,
+          "cold_complete": 15,
+          "stream_new": 2518,
+          "stream_parts": 10628,
+          "stream_complete": 148,
+          "same_new": 0,
+          "same_parts": 10628,
+          "same_complete": 148
+        },
+        "profile_total_cpu_ms": {
+          "frame": 441.423,
+          "lines": 1075.47,
+          "lookup": 106.367,
+          "crop": 651.642,
+          "pack": 47.041,
+          "net": 1466.353,
+          "decode": 242.873
+        },
+        "mean_width": 126.53,
+        "inference_calls": 677
+      },
+      "print.split_12_22_180": {
+        "setup_cpu_ms": 7.562,
+        "timing": {
+          "cold_cpu_ms": {
+            "n": 15,
+            "mean": 123.8991,
+            "p50": 100.265,
+            "p95": 239.1241
+          },
+          "cold_wall_ms": {
+            "n": 15,
+            "mean": 161.2792,
+            "p50": 123.5838,
+            "p95": 334.5668
+          },
+          "same_cpu_ms": {
+            "n": 148,
+            "mean": 1.8636,
+            "p50": 1.0982,
+            "p95": 4.5398
+          },
+          "same_wall_ms": {
+            "n": 148,
+            "mean": 2.501,
+            "p50": 1.1139,
+            "p95": 6.1524
+          },
+          "stream_cpu_ms": {
+            "n": 148,
+            "mean": 32.7835,
+            "p50": 17.4144,
+            "p95": 90.5556
+          },
+          "stream_wall_ms": {
+            "n": 148,
+            "mean": 38.6168,
+            "p50": 19.11,
+            "p95": 111.8079
+          }
+        },
+        "recall": {
+          "date_fields": {
+            "exact": 338,
+            "n": 338,
+            "fraction": 1.0,
+            "gained": 87,
+            "lost": 0
+          },
+          "date": {
+            "exact": 338,
+            "n": 338,
+            "fraction": 1.0,
+            "gained": 338,
+            "lost": 0
+          },
+          "empty": {
+            "exact": 57,
+            "n": 57,
+            "fraction": 1.0,
+            "gained": 0,
+            "lost": 0
+          },
+          "empty_plain": {
+            "exact": 37,
+            "n": 37,
+            "fraction": 1.0,
+            "gained": 0,
+            "lost": 0
+          },
+          "number": {
+            "exact": 2455,
+            "n": 2629,
+            "fraction": 0.93382,
+            "gained": 173,
+            "lost": 0
+          },
+          "ru_e": {
+            "exact": 8827,
+            "n": 9705,
+            "fraction": 0.90953,
+            "gained": 1407,
+            "lost": 5
+          },
+          "russian": {
+            "exact": 8384,
+            "n": 9705,
+            "fraction": 0.86388,
+            "gained": 1382,
+            "lost": 5
+          },
+          "word": {
+            "exact": 11006,
+            "n": 12545,
+            "fraction": 0.87732,
+            "gained": 1561,
+            "lost": 5
+          }
+        },
+        "work": {
+          "cold_new": 1429,
+          "cold_parts": 1426,
+          "cold_complete": 15,
+          "stream_new": 2813,
+          "stream_parts": 11390,
+          "stream_complete": 148,
+          "same_new": 0,
+          "same_parts": 11390,
+          "same_complete": 148
+        },
+        "profile_total_cpu_ms": {
+          "frame": 461.683,
+          "lines": 1489.383,
+          "lookup": 124.392,
+          "crop": 717.02,
+          "pack": 56.003,
+          "net": 1827.404,
+          "decode": 315.367
+        },
+        "mean_width": 133.03,
+        "inference_calls": 710
+      },
+      "print.split_16_24_292": {
+        "setup_cpu_ms": 6.506,
+        "timing": {
+          "cold_cpu_ms": {
+            "n": 15,
+            "mean": 137.7251,
+            "p50": 101.4843,
+            "p95": 301.3657
+          },
+          "cold_wall_ms": {
+            "n": 15,
+            "mean": 177.5577,
+            "p50": 122.2806,
+            "p95": 417.9045
+          },
+          "same_cpu_ms": {
+            "n": 148,
+            "mean": 2.1488,
+            "p50": 1.0908,
+            "p95": 4.408
+          },
+          "same_wall_ms": {
+            "n": 148,
+            "mean": 2.4473,
+            "p50": 1.1224,
+            "p95": 6.3021
+          },
+          "stream_cpu_ms": {
+            "n": 148,
+            "mean": 38.5012,
+            "p50": 20.3087,
+            "p95": 105.967
+          },
+          "stream_wall_ms": {
+            "n": 148,
+            "mean": 44.1176,
+            "p50": 21.3152,
+            "p95": 144.1546
+          }
+        },
+        "recall": {
+          "date_fields": {
+            "exact": 338,
+            "n": 338,
+            "fraction": 1.0,
+            "gained": 87,
+            "lost": 0
+          },
+          "date": {
+            "exact": 338,
+            "n": 338,
+            "fraction": 1.0,
+            "gained": 338,
+            "lost": 0
+          },
+          "empty": {
+            "exact": 57,
+            "n": 57,
+            "fraction": 1.0,
+            "gained": 0,
+            "lost": 0
+          },
+          "empty_plain": {
+            "exact": 37,
+            "n": 37,
+            "fraction": 1.0,
+            "gained": 0,
+            "lost": 0
+          },
+          "number": {
+            "exact": 2462,
+            "n": 2629,
+            "fraction": 0.93648,
+            "gained": 208,
+            "lost": 28
+          },
+          "ru_e": {
+            "exact": 9108,
+            "n": 9705,
+            "fraction": 0.93849,
+            "gained": 1837,
+            "lost": 154
+          },
+          "russian": {
+            "exact": 8665,
+            "n": 9705,
+            "fraction": 0.89284,
+            "gained": 1812,
+            "lost": 154
+          },
+          "word": {
+            "exact": 11309,
+            "n": 12545,
+            "fraction": 0.90147,
+            "gained": 2047,
+            "lost": 188
+          }
+        },
+        "work": {
+          "cold_new": 1429,
+          "cold_parts": 1380,
+          "cold_complete": 15,
+          "stream_new": 2813,
+          "stream_parts": 11140,
+          "stream_complete": 148,
+          "same_new": 0,
+          "same_parts": 11140,
+          "same_complete": 148
+        },
+        "profile_total_cpu_ms": {
+          "frame": 608.404,
+          "lines": 1524.13,
+          "lookup": 110.882,
+          "crop": 870.931,
+          "pack": 54.202,
+          "net": 2252.571,
+          "decode": 333.26
+        },
+        "mean_width": 166.99,
+        "inference_calls": 953
+      }
+    }
+  },
+  "debug": {
+    "recordings": {
+      "probe1": {
+        "frames": 48,
+        "pixel_matched": 45,
+        "excluded": [
+          18,
+          39,
+          45
+        ],
+        "width": 1280,
+        "height": 800,
+        "actions_sha256": "bee6f42f9028797f5410e0d6968081ed70390c68be43de050544b311f31ab7b3"
+      },
+      "probe2": {
+        "frames": 51,
+        "pixel_matched": 48,
+        "excluded": [
+          20,
+          47,
+          48
+        ],
+        "width": 1030,
+        "height": 720,
+        "actions_sha256": "19e10c4d3ed081c89ff4e6f13f3ddd77254d7a5b9f9bd8950aee2a0b43460906"
+      }
+    },
+    "results": {
+      "display.index": {
+        "setup_cpu_ms": 7.343,
+        "timing": {
+          "cold_cpu_ms": {
+            "n": 10,
+            "mean": 101.5502,
+            "p50": 97.3109,
+            "p95": 167.8961
+          },
+          "cold_wall_ms": {
+            "n": 10,
+            "mean": 102.6392,
+            "p50": 97.3164,
+            "p95": 171.2929
+          },
+          "same_cpu_ms": {
+            "n": 99,
+            "mean": 7.0033,
+            "p50": 6.0066,
+            "p95": 13.1955
+          },
+          "same_wall_ms": {
+            "n": 99,
+            "mean": 7.474,
+            "p50": 6.1372,
+            "p95": 14.2889
+          },
+          "stream_cpu_ms": {
+            "n": 99,
+            "mean": 41.4536,
+            "p50": 14.2177,
+            "p95": 94.9348
+          },
+          "stream_wall_ms": {
+            "n": 99,
+            "mean": 45.3969,
+            "p50": 15.1487,
+            "p95": 104.1731
+          }
+        },
+        "recall": {
+          "date_fields": {
+            "exact": 155,
+            "n": 210,
+            "fraction": 0.7381,
+            "gained": 0,
+            "lost": 0
+          },
+          "date": {
+            "exact": 0,
+            "n": 210,
+            "fraction": 0.0,
+            "gained": 0,
+            "lost": 0
+          },
+          "empty": {
+            "exact": 42,
+            "n": 42,
+            "fraction": 1.0,
+            "gained": 0,
+            "lost": 0
+          },
+          "empty_plain": {
+            "exact": 28,
+            "n": 28,
+            "fraction": 1.0,
+            "gained": 0,
+            "lost": 0
+          },
+          "number": {
+            "exact": 877,
+            "n": 1690,
+            "fraction": 0.51893,
+            "gained": 0,
+            "lost": 0
+          },
+          "ru_e": {
+            "exact": 5188,
+            "n": 6660,
+            "fraction": 0.77898,
+            "gained": 0,
+            "lost": 0
+          },
+          "russian": {
+            "exact": 4735,
+            "n": 6660,
+            "fraction": 0.71096,
+            "gained": 0,
+            "lost": 0
+          },
+          "word": {
+            "exact": 5695,
+            "n": 8486,
+            "fraction": 0.67111,
+            "gained": 0,
+            "lost": 0
+          }
+        },
+        "work": {
+          "cold_new": 829,
+          "cold_parts": 893,
+          "cold_complete": 10,
+          "stream_new": 1879,
+          "stream_parts": 7826,
+          "stream_complete": 99,
+          "same_new": 0,
+          "same_parts": 7826,
+          "same_complete": 99
+        },
+        "profile_total_cpu_ms": {
+          "read": 3294.236
+        },
+        "mean_width": 192.0,
+        "inference_calls": 204
+      },
+      "display.static": {
+        "setup_cpu_ms": 4.922,
+        "timing": {
+          "cold_cpu_ms": {
+            "n": 10,
+            "mean": 169.2792,
+            "p50": 87.6704,
+            "p95": 572.972
+          },
+          "cold_wall_ms": {
+            "n": 10,
+            "mean": 219.3352,
+            "p50": 87.7461,
+            "p95": 843.8029
+          },
+          "same_cpu_ms": {
+            "n": 99,
+            "mean": 1.2038,
+            "p50": 0.9632,
+            "p95": 1.5533
+          },
+          "same_wall_ms": {
+            "n": 99,
+            "mean": 1.2487,
+            "p50": 0.9692,
+            "p95": 1.5671
+          },
+          "stream_cpu_ms": {
+            "n": 99,
+            "mean": 30.0545,
+            "p50": 13.6459,
+            "p95": 81.6849
+          },
+          "stream_wall_ms": {
+            "n": 99,
+            "mean": 33.5298,
+            "p50": 14.325,
+            "p95": 88.4336
+          }
+        },
+        "recall": {
+          "date_fields": {
+            "exact": 187,
+            "n": 210,
+            "fraction": 0.89048,
+            "gained": 32,
+            "lost": 0
+          },
+          "date": {
+            "exact": 187,
+            "n": 210,
+            "fraction": 0.89048,
+            "gained": 187,
+            "lost": 0
+          },
+          "empty": {
+            "exact": 42,
+            "n": 42,
+            "fraction": 1.0,
+            "gained": 0,
+            "lost": 0
+          },
+          "empty_plain": {
+            "exact": 28,
+            "n": 28,
+            "fraction": 1.0,
+            "gained": 0,
+            "lost": 0
+          },
+          "number": {
+            "exact": 1246,
+            "n": 1690,
+            "fraction": 0.73728,
+            "gained": 369,
+            "lost": 0
+          },
+          "ru_e": {
+            "exact": 5216,
+            "n": 6660,
+            "fraction": 0.78318,
+            "gained": 28,
+            "lost": 0
+          },
+          "russian": {
+            "exact": 4763,
+            "n": 6660,
+            "fraction": 0.71517,
+            "gained": 28,
+            "lost": 0
+          },
+          "word": {
+            "exact": 6092,
+            "n": 8486,
+            "fraction": 0.71789,
+            "gained": 397,
+            "lost": 0
+          }
+        },
+        "work": {
+          "cold_new": 829,
+          "cold_parts": 893,
+          "cold_complete": 10,
+          "stream_new": 1638,
+          "stream_parts": 7826,
+          "stream_complete": 99,
+          "same_new": 0,
+          "same_parts": 7826,
+          "same_complete": 99
+        },
+        "profile_total_cpu_ms": {
+          "frame": 216.982,
+          "lines": 540.809,
+          "lookup": 58.111,
+          "crop": 438.177,
+          "pack": 37.859,
+          "net": 1530.526,
+          "decode": 210.102
+        },
+        "mean_width": 192.0,
+        "inference_calls": 210
+      },
+      "display.detail": {
+        "setup_cpu_ms": 4.831,
+        "timing": {
+          "cold_cpu_ms": {
+            "n": 10,
+            "mean": 121.2246,
+            "p50": 95.513,
+            "p95": 251.5523
+          },
+          "cold_wall_ms": {
+            "n": 10,
+            "mean": 131.9679,
+            "p50": 97.2343,
+            "p95": 298.7741
+          },
+          "same_cpu_ms": {
+            "n": 99,
+            "mean": 1.4713,
+            "p50": 0.9509,
+            "p95": 2.6273
+          },
+          "same_wall_ms": {
+            "n": 99,
+            "mean": 1.5545,
+            "p50": 0.9541,
+            "p95": 2.9407
+          },
+          "stream_cpu_ms": {
+            "n": 99,
+            "mean": 31.765,
+            "p50": 15.1118,
+            "p95": 106.6056
+          },
+          "stream_wall_ms": {
+            "n": 99,
+            "mean": 34.4185,
+            "p50": 16.327,
+            "p95": 117.9443
+          }
+        },
+        "recall": {
+          "date_fields": {
+            "exact": 210,
+            "n": 210,
+            "fraction": 1.0,
+            "gained": 55,
+            "lost": 0
+          },
+          "date": {
+            "exact": 210,
+            "n": 210,
+            "fraction": 1.0,
+            "gained": 210,
+            "lost": 0
+          },
+          "empty": {
+            "exact": 42,
+            "n": 42,
+            "fraction": 1.0,
+            "gained": 0,
+            "lost": 0
+          },
+          "empty_plain": {
+            "exact": 28,
+            "n": 28,
+            "fraction": 1.0,
+            "gained": 0,
+            "lost": 0
+          },
+          "number": {
+            "exact": 1316,
+            "n": 1690,
+            "fraction": 0.7787,
+            "gained": 439,
+            "lost": 0
+          },
+          "ru_e": {
+            "exact": 6162,
+            "n": 6660,
+            "fraction": 0.92523,
+            "gained": 974,
+            "lost": 0
+          },
+          "russian": {
+            "exact": 5679,
+            "n": 6660,
+            "fraction": 0.8527,
+            "gained": 944,
+            "lost": 0
+          },
+          "word": {
+            "exact": 7084,
+            "n": 8486,
+            "fraction": 0.83479,
+            "gained": 1389,
+            "lost": 0
+          }
+        },
+        "work": {
+          "cold_new": 911,
+          "cold_parts": 975,
+          "cold_complete": 10,
+          "stream_new": 1820,
+          "stream_parts": 8298,
+          "stream_complete": 99,
+          "same_new": 0,
+          "same_parts": 8298,
+          "same_complete": 99
+        },
+        "profile_total_cpu_ms": {
+          "frame": 241.4,
+          "lines": 660.036,
+          "lookup": 62.27,
+          "crop": 525.824,
+          "pack": 33.068,
+          "net": 1560.283,
+          "decode": 146.941
+        },
+        "mean_width": 192.0,
+        "inference_calls": 223
+      },
+      "display.split_12_22_180": {
+        "setup_cpu_ms": 7.748,
+        "timing": {
+          "cold_cpu_ms": {
+            "n": 10,
+            "mean": 77.6154,
+            "p50": 74.5678,
+            "p95": 104.1808
+          },
+          "cold_wall_ms": {
+            "n": 10,
+            "mean": 79.5536,
+            "p50": 74.6996,
+            "p95": 111.9646
+          },
+          "same_cpu_ms": {
+            "n": 99,
+            "mean": 1.5378,
+            "p50": 0.9481,
+            "p95": 3.9798
+          },
+          "same_wall_ms": {
+            "n": 99,
+            "mean": 1.7218,
+            "p50": 0.9579,
+            "p95": 3.985
+          },
+          "stream_cpu_ms": {
+            "n": 99,
+            "mean": 32.5211,
+            "p50": 15.0818,
+            "p95": 134.5089
+          },
+          "stream_wall_ms": {
+            "n": 99,
+            "mean": 36.2687,
+            "p50": 17.2798,
+            "p95": 141.9031
+          }
+        },
+        "recall": {
+          "date_fields": {
+            "exact": 210,
+            "n": 210,
+            "fraction": 1.0,
+            "gained": 55,
+            "lost": 0
+          },
+          "date": {
+            "exact": 210,
+            "n": 210,
+            "fraction": 1.0,
+            "gained": 210,
+            "lost": 0
+          },
+          "empty": {
+            "exact": 42,
+            "n": 42,
+            "fraction": 1.0,
+            "gained": 0,
+            "lost": 0
+          },
+          "empty_plain": {
+            "exact": 28,
+            "n": 28,
+            "fraction": 1.0,
+            "gained": 0,
+            "lost": 0
+          },
+          "number": {
+            "exact": 1324,
+            "n": 1690,
+            "fraction": 0.78343,
+            "gained": 447,
+            "lost": 0
+          },
+          "ru_e": {
+            "exact": 6162,
+            "n": 6660,
+            "fraction": 0.92523,
+            "gained": 974,
+            "lost": 0
+          },
+          "russian": {
+            "exact": 5679,
+            "n": 6660,
+            "fraction": 0.8527,
+            "gained": 944,
+            "lost": 0
+          },
+          "word": {
+            "exact": 7092,
+            "n": 8486,
+            "fraction": 0.83573,
+            "gained": 1397,
+            "lost": 0
+          }
+        },
+        "work": {
+          "cold_new": 911,
+          "cold_parts": 965,
+          "cold_complete": 10,
+          "stream_new": 1820,
+          "stream_parts": 8257,
+          "stream_complete": 99,
+          "same_new": 0,
+          "same_parts": 8257,
+          "same_complete": 99
+        },
+        "profile_total_cpu_ms": {
+          "frame": 364.334,
+          "lines": 915.532,
+          "lookup": 89.922,
+          "crop": 535.329,
+          "pack": 32.691,
+          "net": 1193.084,
+          "decode": 156.965
+        },
+        "mean_width": 131.76,
+        "inference_calls": 473
+      },
+      "print.index": {
+        "setup_cpu_ms": 4.828,
+        "timing": {
+          "cold_cpu_ms": {
+            "n": 10,
+            "mean": 121.361,
+            "p50": 98.8466,
+            "p95": 214.3035
+          },
+          "cold_wall_ms": {
+            "n": 10,
+            "mean": 125.1636,
+            "p50": 98.8886,
+            "p95": 230.0436
+          },
+          "same_cpu_ms": {
+            "n": 99,
+            "mean": 7.4431,
+            "p50": 6.3565,
+            "p95": 14.9962
+          },
+          "same_wall_ms": {
+            "n": 99,
+            "mean": 7.678,
+            "p50": 6.4462,
+            "p95": 15.444
+          },
+          "stream_cpu_ms": {
+            "n": 99,
+            "mean": 30.9203,
+            "p50": 14.6236,
+            "p95": 101.0839
+          },
+          "stream_wall_ms": {
+            "n": 99,
+            "mean": 32.5671,
+            "p50": 16.3653,
+            "p95": 104.1112
+          }
+        },
+        "recall": {
+          "date_fields": {
+            "exact": 124,
+            "n": 210,
+            "fraction": 0.59048,
+            "gained": 0,
+            "lost": 0
+          },
+          "date": {
+            "exact": 0,
+            "n": 210,
+            "fraction": 0.0,
+            "gained": 0,
+            "lost": 0
+          },
+          "empty": {
+            "exact": 42,
+            "n": 42,
+            "fraction": 1.0,
+            "gained": 0,
+            "lost": 0
+          },
+          "empty_plain": {
+            "exact": 28,
+            "n": 28,
+            "fraction": 1.0,
+            "gained": 0,
+            "lost": 0
+          },
+          "number": {
+            "exact": 1440,
+            "n": 1690,
+            "fraction": 0.85207,
+            "gained": 0,
+            "lost": 0
+          },
+          "ru_e": {
+            "exact": 5026,
+            "n": 6660,
+            "fraction": 0.75465,
+            "gained": 0,
+            "lost": 0
+          },
+          "russian": {
+            "exact": 4573,
+            "n": 6660,
+            "fraction": 0.68664,
+            "gained": 0,
+            "lost": 0
+          },
+          "word": {
+            "exact": 6114,
+            "n": 8486,
+            "fraction": 0.72048,
+            "gained": 0,
+            "lost": 0
+          }
+        },
+        "work": {
+          "cold_new": 829,
+          "cold_parts": 816,
+          "cold_complete": 10,
+          "stream_new": 1879,
+          "stream_parts": 6915,
+          "stream_complete": 99,
+          "same_new": 0,
+          "same_parts": 6915,
+          "same_complete": 99
+        },
+        "profile_total_cpu_ms": {
+          "read": 2283.549
+        },
+        "mean_width": 192.0,
+        "inference_calls": 204
+      },
+      "print.static": {
+        "setup_cpu_ms": 4.662,
+        "timing": {
+          "cold_cpu_ms": {
+            "n": 10,
+            "mean": 163.6447,
+            "p50": 86.1056,
+            "p95": 495.18
+          },
+          "cold_wall_ms": {
+            "n": 10,
+            "mean": 212.9616,
+            "p50": 86.6057,
+            "p95": 760.6002
+          },
+          "same_cpu_ms": {
+            "n": 99,
+            "mean": 1.2172,
+            "p50": 0.9672,
+            "p95": 1.4579
+          },
+          "same_wall_ms": {
+            "n": 99,
+            "mean": 1.4918,
+            "p50": 0.9768,
+            "p95": 2.8436
+          },
+          "stream_cpu_ms": {
+            "n": 99,
+            "mean": 36.9196,
+            "p50": 13.9953,
+            "p95": 118.8263
+          },
+          "stream_wall_ms": {
+            "n": 99,
+            "mean": 44.5512,
+            "p50": 14.6067,
+            "p95": 121.166
+          }
+        },
+        "recall": {
+          "date_fields": {
+            "exact": 187,
+            "n": 210,
+            "fraction": 0.89048,
+            "gained": 63,
+            "lost": 0
+          },
+          "date": {
+            "exact": 187,
+            "n": 210,
+            "fraction": 0.89048,
+            "gained": 187,
+            "lost": 0
+          },
+          "empty": {
+            "exact": 42,
+            "n": 42,
+            "fraction": 1.0,
+            "gained": 0,
+            "lost": 0
+          },
+          "empty_plain": {
+            "exact": 28,
+            "n": 28,
+            "fraction": 1.0,
+            "gained": 0,
+            "lost": 0
+          },
+          "number": {
+            "exact": 1504,
+            "n": 1690,
+            "fraction": 0.88994,
+            "gained": 64,
+            "lost": 0
+          },
+          "ru_e": {
+            "exact": 5089,
+            "n": 6660,
+            "fraction": 0.76411,
+            "gained": 63,
+            "lost": 0
+          },
+          "russian": {
+            "exact": 4636,
+            "n": 6660,
+            "fraction": 0.6961,
+            "gained": 63,
+            "lost": 0
+          },
+          "word": {
+            "exact": 6241,
+            "n": 8486,
+            "fraction": 0.73545,
+            "gained": 127,
+            "lost": 0
+          }
+        },
+        "work": {
+          "cold_new": 829,
+          "cold_parts": 816,
+          "cold_complete": 10,
+          "stream_new": 1638,
+          "stream_parts": 6915,
+          "stream_complete": 99,
+          "same_new": 0,
+          "same_parts": 6915,
+          "same_complete": 99
+        },
+        "profile_total_cpu_ms": {
+          "frame": 233.888,
+          "lines": 558.241,
+          "lookup": 56.278,
+          "crop": 429.477,
+          "pack": 76.885,
+          "net": 1904.534,
+          "decode": 418.157
+        },
+        "mean_width": 192.0,
+        "inference_calls": 210
+      },
+      "print.detail": {
+        "setup_cpu_ms": 9.59,
+        "timing": {
+          "cold_cpu_ms": {
+            "n": 10,
+            "mean": 121.1375,
+            "p50": 105.2918,
+            "p95": 202.7797
+          },
+          "cold_wall_ms": {
+            "n": 10,
+            "mean": 132.2976,
+            "p50": 109.6956,
+            "p95": 234.3287
+          },
+          "same_cpu_ms": {
+            "n": 99,
+            "mean": 1.0114,
+            "p50": 0.9568,
+            "p95": 1.5386
+          },
+          "same_wall_ms": {
+            "n": 99,
+            "mean": 1.138,
+            "p50": 0.9615,
+            "p95": 1.8683
+          },
+          "stream_cpu_ms": {
+            "n": 99,
+            "mean": 31.0324,
+            "p50": 15.2123,
+            "p95": 122.1791
+          },
+          "stream_wall_ms": {
+            "n": 99,
+            "mean": 33.1919,
+            "p50": 15.7392,
+            "p95": 122.4429
+          }
+        },
+        "recall": {
+          "date_fields": {
+            "exact": 210,
+            "n": 210,
+            "fraction": 1.0,
+            "gained": 86,
+            "lost": 0
+          },
+          "date": {
+            "exact": 210,
+            "n": 210,
+            "fraction": 1.0,
+            "gained": 210,
+            "lost": 0
+          },
+          "empty": {
+            "exact": 42,
+            "n": 42,
+            "fraction": 1.0,
+            "gained": 0,
+            "lost": 0
+          },
+          "empty_plain": {
+            "exact": 28,
+            "n": 28,
+            "fraction": 1.0,
+            "gained": 0,
+            "lost": 0
+          },
+          "number": {
+            "exact": 1579,
+            "n": 1690,
+            "fraction": 0.93432,
+            "gained": 139,
+            "lost": 0
+          },
+          "ru_e": {
+            "exact": 6081,
+            "n": 6660,
+            "fraction": 0.91306,
+            "gained": 1055,
+            "lost": 0
+          },
+          "russian": {
+            "exact": 5596,
+            "n": 6660,
+            "fraction": 0.84024,
+            "gained": 1023,
+            "lost": 0
+          },
+          "word": {
+            "exact": 7282,
+            "n": 8486,
+            "fraction": 0.85812,
+            "gained": 1168,
+            "lost": 0
+          }
+        },
+        "work": {
+          "cold_new": 911,
+          "cold_parts": 898,
+          "cold_complete": 10,
+          "stream_new": 1820,
+          "stream_parts": 7387,
+          "stream_complete": 99,
+          "same_new": 0,
+          "same_parts": 7387,
+          "same_complete": 99
+        },
+        "profile_total_cpu_ms": {
+          "frame": 277.98,
+          "lines": 710.315,
+          "lookup": 60.645,
+          "crop": 436.447,
+          "pack": 25.567,
+          "net": 1482.879,
+          "decode": 125.036
+        },
+        "mean_width": 192.0,
+        "inference_calls": 223
+      },
+      "print.split_12_22_180": {
+        "setup_cpu_ms": 10.818,
+        "timing": {
+          "cold_cpu_ms": {
+            "n": 10,
+            "mean": 94.3257,
+            "p50": 80.4932,
+            "p95": 171.5405
+          },
+          "cold_wall_ms": {
+            "n": 10,
+            "mean": 95.3118,
+            "p50": 80.5038,
+            "p95": 174.4441
+          },
+          "same_cpu_ms": {
+            "n": 99,
+            "mean": 1.2489,
+            "p50": 0.9864,
+            "p95": 2.1608
+          },
+          "same_wall_ms": {
+            "n": 99,
+            "mean": 1.4956,
+            "p50": 0.9961,
+            "p95": 3.7698
+          },
+          "stream_cpu_ms": {
+            "n": 99,
+            "mean": 25.9645,
+            "p50": 13.6171,
+            "p95": 75.1861
+          },
+          "stream_wall_ms": {
+            "n": 99,
+            "mean": 27.4564,
+            "p50": 14.8146,
+            "p95": 81.3253
+          }
+        },
+        "recall": {
+          "date_fields": {
+            "exact": 210,
+            "n": 210,
+            "fraction": 1.0,
+            "gained": 86,
+            "lost": 0
+          },
+          "date": {
+            "exact": 210,
+            "n": 210,
+            "fraction": 1.0,
+            "gained": 210,
+            "lost": 0
+          },
+          "empty": {
+            "exact": 42,
+            "n": 42,
+            "fraction": 1.0,
+            "gained": 0,
+            "lost": 0
+          },
+          "empty_plain": {
+            "exact": 28,
+            "n": 28,
+            "fraction": 1.0,
+            "gained": 0,
+            "lost": 0
+          },
+          "number": {
+            "exact": 1579,
+            "n": 1690,
+            "fraction": 0.93432,
+            "gained": 139,
+            "lost": 0
+          },
+          "ru_e": {
+            "exact": 6081,
+            "n": 6660,
+            "fraction": 0.91306,
+            "gained": 1061,
+            "lost": 6
+          },
+          "russian": {
+            "exact": 5596,
+            "n": 6660,
+            "fraction": 0.84024,
+            "gained": 1029,
+            "lost": 6
+          },
+          "word": {
+            "exact": 7282,
+            "n": 8486,
+            "fraction": 0.85812,
+            "gained": 1174,
+            "lost": 6
+          }
+        },
+        "work": {
+          "cold_new": 911,
+          "cold_parts": 890,
+          "cold_complete": 10,
+          "stream_new": 1820,
+          "stream_parts": 7319,
+          "stream_complete": 99,
+          "same_new": 0,
+          "same_parts": 7319,
+          "same_complete": 99
+        },
+        "profile_total_cpu_ms": {
+          "frame": 217.547,
+          "lines": 599.65,
+          "lookup": 60.92,
+          "crop": 391.045,
+          "pack": 39.944,
+          "net": 1146.381,
+          "decode": 178.515
+        },
+        "mean_width": 131.76,
+        "inference_calls": 473
+      }
+    }
+  },
+  "date_crops": {
+    "setup": "Five timestamps in Liberation Sans and DejaVu Sans, four sizes, two polarities. Known boxes, no detector. Example is 12 марта 10:45. This checks typography, not transfer to unknown fonts.",
+    "results": {
+      "display.index": {
+        "n": 80,
+        "exact": 0,
+        "fields": 46,
+        "example_n": 16,
+        "example_exact": 0,
+        "example_fields": 10
+      },
+      "display.static": {
+        "n": 80,
+        "exact": 70,
+        "fields": 70,
+        "example_n": 16,
+        "example_exact": 14,
+        "example_fields": 14
+      },
+      "display.split_12_22_180": {
+        "n": 80,
+        "exact": 70,
+        "fields": 70,
+        "example_n": 16,
+        "example_exact": 14,
+        "example_fields": 14
+      },
+      "display.split_16_24_292": {
+        "n": 80,
+        "exact": 62,
+        "fields": 62,
+        "example_n": 16,
+        "example_exact": 14,
+        "example_fields": 14
+      },
+      "print.index": {
+        "n": 80,
+        "exact": 0,
+        "fields": 68,
+        "example_n": 16,
+        "example_exact": 0,
+        "example_fields": 16
+      },
+      "print.static": {
+        "n": 80,
+        "exact": 78,
+        "fields": 80,
+        "example_n": 16,
+        "example_exact": 16,
+        "example_fields": 16
+      },
+      "print.split_12_22_180": {
+        "n": 80,
+        "exact": 78,
+        "fields": 80,
+        "example_n": 16,
+        "example_exact": 16,
+        "example_fields": 16
+      },
+      "print.split_16_24_292": {
+        "n": 80,
+        "exact": 78,
+        "fields": 80,
+        "example_n": 16,
+        "example_exact": 16,
+        "example_fields": 16
+      }
+    }
+  }
+}
