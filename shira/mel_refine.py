@@ -120,7 +120,9 @@ def run(a):
             part.p = 0.0
     ema = copy.deepcopy(net).eval().requires_grad_(False)
     judged = nn.ModuleList([Judge(100), Judge(100, True)]).to(a.device)
-    data, digests = batches(a.source, a.device, a.limit)
+    data, digests = batches(
+        a.source, a.device, a.limit, net.config.get("acting", False)
+    )
     params = [p for p in net.parameters() if p.requires_grad]
     avg = [
         b

@@ -47,13 +47,15 @@ class Context(nn.Module):
 
 
 class Voice(nn.Module):
-    def __init__(self, width=192, depth=10, residual=False):
+    def __init__(self, width=192, depth=10, residual=False, acting=False):
         super().__init__()
         self.config = {"width": width, "depth": depth, "residual": residual}
         h = width
         self.emb = nn.Embedding(80, h)
         self.hints = nn.Linear(12, h)
-        self.style = nn.Linear(4, h)
+        if acting:
+            self.config["acting"] = True
+        self.style = nn.Linear(10 if acting else 4, h)
         self.enc = nn.ModuleList(
             [
                 Block(h, 1),
@@ -82,6 +84,17 @@ class Voice(nn.Module):
                 nn.Linear(h, h) for _ in range((depth - 1) // 3)
             )
         self.velocity = nn.Sequential(nn.LayerNorm(h), nn.Linear(h, 200))
+
+    def add_delivery(self):
+        if self.config.get("acting"):
+            return
+        old = self.style
+        self.style = nn.Linear(10, old.out_features, device=old.weight.device)
+        with torch.no_grad():
+            self.style.weight[:, :4].copy_(old.weight)
+            self.style.weight[:, 4:].zero_()
+            self.style.bias.copy_(old.bias)
+        self.config["acting"] = True
 
     def encode(self, ids, hints, style, valid):
         x = self.emb(ids) + self.hints(hints) + self.style(style)[:, None]

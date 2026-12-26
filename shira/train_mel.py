@@ -15,13 +15,14 @@ import torch
 from safetensors.torch import save_file
 
 from scripts.speech_shards import restore, unfold
-from shira.mel import letters, stretch, style_target
+from shira.mel import PERFORMANCES, delivery_code, letters, stretch, style_target
 from shira.mel_model import Voice, load
 from shira.optim import optimizer
 
 
-def batches(sources, device, limit=0):
+def batches(sources, device, limit=0, acting=False):
     seen = set()
+    partitions = {}
     sets = {"valid": [], "train": []}
     digests = {}
     for root in sources:
@@ -31,9 +32,14 @@ def batches(sources, device, limit=0):
             ).hexdigest()
             for r in unfold(file):
                 key = "".join(c for c in r["stress"] if c.isalpha()).replace("ё", "е")
-                if key not in seen:
-                    sets[r["split"]].append(r)
-                    seen.add(key)
+                split = partitions.setdefault(key, r["split"])
+                kind = root.name[4:] if root.name.startswith("perf") else ""
+                if kind and kind not in PERFORMANCES:
+                    raise ValueError("unknown performance")
+                pair = (key, kind if acting else "")
+                if pair not in seen:
+                    sets[split].append(dict(r, delivery=kind))
+                    seen.add(pair)
             if limit and len(seen) >= limit:
                 break
     buckets = {}
@@ -50,7 +56,7 @@ def batches(sources, device, limit=0):
             p = ((max(len(r["stress"].replace("+", "")) for r in rs) + 7) // 8) * 8
             ids = np.zeros((b, p), np.int64)
             hints = np.zeros((b, p, 12), np.float32)
-            style = np.zeros((b, 4), np.float32)
+            style = np.zeros((b, 10 if acting else 4), np.float32)
             durations = np.zeros((b, p), np.float32)
             valid = np.zeros((b, p, 1), np.float32)
             indices = np.zeros((b, n), np.int64)
@@ -64,7 +70,9 @@ def batches(sources, device, limit=0):
                 k, m = len(a), len(y)
                 ids[j, :k] = a
                 hints[j, :k] = h
-                style[j] = style_target(y, h)
+                style[j, :4] = style_target(y, h)
+                if acting:
+                    style[j, 4:] = delivery_code(r["delivery"])
                 durations[j, :k] = np.log1p(d.astype(np.float32)) - 2
                 valid[j, :k] = 1
                 indices[j, :m] = i
@@ -144,12 +152,14 @@ def train(a):
     out = a.out
     out.mkdir(parents=True, exist_ok=True)
     start = time.monotonic()
-    data, digests = batches(a.source, device, a.limit)
     net = (
         (load(a.init) if a.init else Voice(a.width, a.depth, a.residual))
         .train()
         .to(device)
     )
+    if a.acting:
+        net.add_delivery()
+    data, digests = batches(a.source, device, a.limit, net.config.get("acting", False))
     ema = copy.deepcopy(net).eval().requires_grad_(False)
     params = list(net.parameters())
     avg = list(ema.parameters())
@@ -278,6 +288,7 @@ def main():
     )
     p.add_argument("--limit", type=int, default=0)
     p.add_argument("--init", type=Path)
+    p.add_argument("--acting", action="store_true")
     p.add_argument("--residual", action="store_true")
     p.add_argument("--keep", type=int, nargs="*", default=[])
     train(p.parse_args())

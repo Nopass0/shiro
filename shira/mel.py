@@ -8,6 +8,15 @@ import numpy as np
 
 from shira.pronounce import SYMBOLS, VOWELS
 
+PERFORMANCES = ("joy", "curious", "playful", "serious", "calm", "annoyed")
+
+
+def delivery_code(kind, intensity=1.0):
+    x = np.zeros(6, np.float32)
+    if kind in PERFORMANCES:
+        x[PERFORMANCES.index(kind)] = np.float32(3.0 * intensity)
+    return x
+
 
 def letters(stress, dur=None):
     """Keep the stress mark on its vowel instead of making an empty phone."""
