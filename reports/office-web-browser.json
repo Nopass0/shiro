@@ -1,0 +1,591 @@
+{
+  "scope": "Синтетическая почта, файлы и браузер. Независимая оценка модели и измерения в нативной Windows в этот опыт не входят.",
+  "environment": {
+    "os": "Linux",
+    "architecture": "x86_64",
+    "python": "3.12.14",
+    "playwright": "1.62.0",
+    "chromium": "156.0.8078.79",
+    "affinity_logical_cpus": 1,
+    "headless": true,
+    "device_scale_factor": 1,
+    "origin": "IPv4 loopback. Новый порт и браузерный контекст для каждого сеанса."
+  },
+  "measurement": "Один запуск на конфигурацию. Общее время в миллисекундах включает создание и закрытие браузера. Время взаимодействия отсчитывается с первого открытия почты. На расход времени влияют другие процессы.",
+  "checks": [
+    "search",
+    "sort",
+    "edition",
+    "repair",
+    "sources",
+    "criteria",
+    "book",
+    "document",
+    "reply",
+    "attachments"
+  ],
+  "provenance": "probe1 и probe2 используются для отладки. train0–train5 содержат учебные демонстрации. shift проверяет другую компоновку при известном номере 173. Все эти условия открыты для разработки.",
+  "training_totals": {
+    "sessions": 6,
+    "actions": {
+      "click": 222,
+      "type": 36,
+      "scroll": 36,
+      "key": 3
+    },
+    "frames": 297,
+    "png_bytes": 28702947
+  },
+  "demonstrations": {
+    "probe1": {
+      "ok": true,
+      "seed": 173,
+      "width": 1280,
+      "height": 800,
+      "keyboard": false,
+      "download_verified": true,
+      "steps": 48,
+      "bytes": 4499477,
+      "actions": {
+        "click": 37,
+        "type": 6,
+        "scroll": 5
+      },
+      "points": 42,
+      "transitions": 14,
+      "issues": [],
+      "localhost_requests": 45,
+      "wall_ms": 22173.22,
+      "theme": "lagoon",
+      "layout": "left",
+      "completed_checks": 10,
+      "events": 11,
+      "labels_sha256": "bee6f42f9028797f5410e0d6968081ed70390c68be43de050544b311f31ab7b3"
+    },
+    "probe2": {
+      "ok": true,
+      "seed": 991,
+      "width": 1030,
+      "height": 720,
+      "keyboard": true,
+      "download_verified": true,
+      "steps": 51,
+      "bytes": 4463987,
+      "actions": {
+        "click": 37,
+        "type": 6,
+        "scroll": 7,
+        "key": 1
+      },
+      "points": 44,
+      "transitions": 14,
+      "issues": [],
+      "localhost_requests": 45,
+      "wall_ms": 19239.01,
+      "theme": "lagoon",
+      "layout": "left",
+      "completed_checks": 10,
+      "events": 11,
+      "labels_sha256": "19e10c4d3ed081c89ff4e6f13f3ddd77254d7a5b9f9bd8950aee2a0b43460906"
+    },
+    "train0": {
+      "ok": true,
+      "seed": 3700,
+      "width": 1000,
+      "height": 708,
+      "keyboard": false,
+      "download_verified": true,
+      "steps": 50,
+      "bytes": 4405549,
+      "actions": {
+        "click": 37,
+        "type": 6,
+        "scroll": 7
+      },
+      "points": 44,
+      "transitions": 14,
+      "issues": [],
+      "localhost_requests": 45,
+      "wall_ms": 17989.76,
+      "theme": "lagoon",
+      "layout": "left",
+      "completed_checks": 10,
+      "events": 11,
+      "labels_sha256": "4aad1c6b4a3b27e798f153e8e113460622c478786d01c29aa71f8ca0b85e5ad1"
+    },
+    "train1": {
+      "ok": true,
+      "seed": 3701,
+      "width": 1100,
+      "height": 725,
+      "keyboard": true,
+      "download_verified": true,
+      "steps": 51,
+      "bytes": 4647020,
+      "actions": {
+        "click": 37,
+        "type": 6,
+        "scroll": 7,
+        "key": 1
+      },
+      "points": 44,
+      "transitions": 14,
+      "issues": [],
+      "localhost_requests": 45,
+      "wall_ms": 19731.99,
+      "theme": "lagoon",
+      "layout": "left",
+      "completed_checks": 10,
+      "events": 11,
+      "labels_sha256": "630b5a1ba33e69cba52b20108449aaab7e44a3b97fce088cc287c6a437d655a7"
+    },
+    "train2": {
+      "ok": true,
+      "seed": 3702,
+      "width": 1160,
+      "height": 750,
+      "keyboard": false,
+      "download_verified": true,
+      "steps": 50,
+      "bytes": 4463495,
+      "actions": {
+        "click": 37,
+        "type": 6,
+        "scroll": 7
+      },
+      "points": 44,
+      "transitions": 14,
+      "issues": [],
+      "localhost_requests": 45,
+      "wall_ms": 18181.31,
+      "theme": "lagoon",
+      "layout": "left",
+      "completed_checks": 10,
+      "events": 11,
+      "labels_sha256": "a7930c021d4c8d6225919a05112914c234509c3a48ea725cc069d7feeb39e6ab"
+    },
+    "train3": {
+      "ok": true,
+      "seed": 3703,
+      "width": 1280,
+      "height": 850,
+      "keyboard": true,
+      "download_verified": true,
+      "steps": 49,
+      "bytes": 4782289,
+      "actions": {
+        "click": 37,
+        "type": 6,
+        "scroll": 5,
+        "key": 1
+      },
+      "points": 42,
+      "transitions": 14,
+      "issues": [],
+      "localhost_requests": 45,
+      "wall_ms": 22606.14,
+      "theme": "lagoon",
+      "layout": "left",
+      "completed_checks": 10,
+      "events": 11,
+      "labels_sha256": "9309dbbc97c37f8fcee3fe03a25c783bbab9c5350fb45945c8b9363a724aab4d"
+    },
+    "train4": {
+      "ok": true,
+      "seed": 3704,
+      "width": 1500,
+      "height": 940,
+      "keyboard": false,
+      "download_verified": true,
+      "steps": 49,
+      "bytes": 5139510,
+      "actions": {
+        "click": 37,
+        "type": 6,
+        "scroll": 6
+      },
+      "points": 43,
+      "transitions": 14,
+      "issues": [],
+      "localhost_requests": 45,
+      "wall_ms": 23364.81,
+      "theme": "lagoon",
+      "layout": "left",
+      "completed_checks": 10,
+      "events": 11,
+      "labels_sha256": "510a8194357d0f9b0d657fc27b0df0f67066fb4fbae6dec223287536c2c67bb5"
+    },
+    "train5": {
+      "ok": true,
+      "seed": 3705,
+      "width": 1680,
+      "height": 1010,
+      "keyboard": true,
+      "download_verified": true,
+      "steps": 48,
+      "bytes": 5326199,
+      "actions": {
+        "click": 37,
+        "type": 6,
+        "scroll": 4,
+        "key": 1
+      },
+      "points": 41,
+      "transitions": 14,
+      "issues": [],
+      "localhost_requests": 45,
+      "wall_ms": 21806.84,
+      "theme": "lagoon",
+      "layout": "left",
+      "completed_checks": 10,
+      "events": 11,
+      "labels_sha256": "4842665932933856d0e128d9cc3f7ba162043d79849b1f0e7071f938ea7ca782"
+    },
+    "shift": {
+      "ok": true,
+      "seed": 173,
+      "width": 960,
+      "height": 700,
+      "theme": "indigo",
+      "layout": "right",
+      "keyboard": true,
+      "download_verified": true,
+      "steps": 50,
+      "bytes": 4157571,
+      "actions": {
+        "click": 37,
+        "type": 6,
+        "scroll": 6,
+        "key": 1
+      },
+      "points": 43,
+      "transitions": 14,
+      "issues": [],
+      "localhost_requests": 45,
+      "wall_ms": 27023.1,
+      "completed_checks": 10,
+      "events": 11,
+      "labels_sha256": "7fe43b027eed95a86b705386a6f9d4060585e3fe78c911c9d48ccee031476573"
+    }
+  },
+  "teacher_assisted_controls": {
+    "protocol": "Для контрольного повтора центр каждой цели из probe1 сдвинут на (+1, −1) при том же окне. Для промаха подана точка (0, 0), для отказа — None. При переносе панели берётся первая исходная точка. Учитель прерывает ввод перед неверным кликом.",
+    "same_scene": {
+      "ok": true,
+      "seed": 173,
+      "width": 1280,
+      "height": 800,
+      "theme": "lagoon",
+      "layout": "left",
+      "keyboard": false,
+      "download_verified": true,
+      "steps": 48,
+      "bytes": 0,
+      "actions": {
+        "click": 37,
+        "type": 6,
+        "scroll": 5
+      },
+      "points": 42,
+      "transitions": 14,
+      "issues": [],
+      "localhost_requests": 45,
+      "wall_ms": 25088.96,
+      "completed_checks": 10,
+      "events": 11
+    },
+    "wrong_point": {
+      "ok": false,
+      "seed": 173,
+      "width": 1280,
+      "height": 800,
+      "theme": "lagoon",
+      "layout": "left",
+      "keyboard": false,
+      "error": "Выбранная точка не попала в нужную область.",
+      "steps": 1,
+      "bytes": 0,
+      "actions": {
+        "click": 1
+      },
+      "points": 0,
+      "transitions": 0,
+      "issues": [],
+      "localhost_requests": 3,
+      "wall_ms": 4808.1,
+      "completed_checks": null,
+      "events": 0
+    },
+    "abstention": {
+      "ok": false,
+      "seed": 173,
+      "width": 1280,
+      "height": 800,
+      "theme": "lagoon",
+      "layout": "right",
+      "keyboard": false,
+      "error": "Политика воздержалась от действия.",
+      "steps": 1,
+      "bytes": 0,
+      "actions": {
+        "click": 1
+      },
+      "points": 0,
+      "transitions": 0,
+      "issues": [],
+      "localhost_requests": 3,
+      "wall_ms": 4784.7,
+      "completed_checks": null,
+      "events": 0
+    },
+    "wrong_layout": {
+      "ok": false,
+      "seed": 173,
+      "width": 1280,
+      "height": 800,
+      "theme": "lagoon",
+      "layout": "right",
+      "keyboard": false,
+      "error": "Выбранная точка не попала в нужную область.",
+      "steps": 1,
+      "bytes": 0,
+      "actions": {
+        "click": 1
+      },
+      "points": 0,
+      "transitions": 0,
+      "issues": [],
+      "localhost_requests": 3,
+      "wall_ms": 5277.79,
+      "completed_checks": null,
+      "events": 0
+    }
+  },
+  "raw_controls": {
+    "protocol": "В первом кадре передано одно поручение, затем только PNG. Для проверки воспроизведены уже известные действия и текст. Координаты не исправлялись. Оценка отложена до завершения сеанса. wrong_layout повторяет probe1 после перестановки панелей. В коротком опыте использовались клик по (0, 0), переход к поиску и строка без результатов.",
+    "probe1_actions": {
+      "ok": true,
+      "seed": 173,
+      "width": 1280,
+      "height": 800,
+      "theme": "lagoon",
+      "layout": "left",
+      "download_verified": true,
+      "actions": {
+        "click": 37,
+        "type": 6,
+        "scroll": 5
+      },
+      "steps": 48,
+      "frames": 49,
+      "reason": "stop",
+      "interaction_ms": 13926.1,
+      "issues": [],
+      "localhost_requests": 45,
+      "downloads": 1,
+      "reviewed": true,
+      "bytes": 4538213,
+      "agent_total_ms": 64.771,
+      "wall_ms": 17528.09,
+      "prompt_once": true,
+      "completed_checks": 10,
+      "events": 11
+    },
+    "probe2_actions": {
+      "ok": true,
+      "seed": 991,
+      "width": 1030,
+      "height": 720,
+      "theme": "lagoon",
+      "layout": "left",
+      "download_verified": true,
+      "actions": {
+        "click": 37,
+        "type": 6,
+        "scroll": 7,
+        "key": 1
+      },
+      "steps": 51,
+      "frames": 52,
+      "reason": "stop",
+      "interaction_ms": 11050.91,
+      "issues": [],
+      "localhost_requests": 45,
+      "downloads": 1,
+      "reviewed": true,
+      "bytes": 4497286,
+      "agent_total_ms": 41.35,
+      "wall_ms": 14305.13,
+      "prompt_once": true,
+      "completed_checks": 10,
+      "events": 11
+    },
+    "shift_actions": {
+      "ok": true,
+      "seed": 173,
+      "width": 960,
+      "height": 700,
+      "theme": "indigo",
+      "layout": "right",
+      "download_verified": true,
+      "actions": {
+        "click": 37,
+        "type": 6,
+        "scroll": 6,
+        "key": 1
+      },
+      "steps": 50,
+      "frames": 51,
+      "reason": "stop",
+      "interaction_ms": 14179.09,
+      "issues": [],
+      "localhost_requests": 45,
+      "downloads": 1,
+      "reviewed": true,
+      "bytes": 4190346,
+      "agent_total_ms": 63.418,
+      "wall_ms": 19855.56,
+      "prompt_once": true,
+      "completed_checks": 10,
+      "events": 11
+    },
+    "wrong_layout": {
+      "ok": false,
+      "seed": 173,
+      "width": 1280,
+      "height": 800,
+      "theme": "indigo",
+      "layout": "right",
+      "download_verified": false,
+      "actions": {
+        "click": 37,
+        "type": 6,
+        "scroll": 5
+      },
+      "steps": 48,
+      "frames": 49,
+      "reason": "stop",
+      "interaction_ms": 7469.11,
+      "issues": [],
+      "localhost_requests": 9,
+      "downloads": 0,
+      "reviewed": false,
+      "bytes": 2038521,
+      "agent_total_ms": 47.944,
+      "wall_ms": 11288.37,
+      "prompt_once": true,
+      "completed_checks": 0,
+      "events": 1
+    },
+    "wrong_point_and_no_result": {
+      "ok": false,
+      "seed": 173,
+      "width": 1280,
+      "height": 800,
+      "theme": "lagoon",
+      "layout": "left",
+      "download_verified": false,
+      "actions": {
+        "click": 1,
+        "key": 1,
+        "type": 1
+      },
+      "steps": 3,
+      "frames": 4,
+      "reason": "stop",
+      "interaction_ms": 1107.79,
+      "issues": [],
+      "localhost_requests": 3,
+      "downloads": 0,
+      "reviewed": false,
+      "bytes": 378975,
+      "agent_total_ms": 4.309,
+      "wall_ms": 5051.12,
+      "prompt_once": true,
+      "completed_checks": 0,
+      "events": 0
+    }
+  },
+  "regression": {
+    "earlier_failure": "На ранней проверке сырого ввода при 960×700 браузер вернул ошибку после 24 действий во время перехода. При прерванном захвате теперь повторяется только наблюдение. В дальнейшем узкое окно прошло проверку и отдельный отрицательный тест с намеренным пропуском скачивания.",
+    "command": "OFFICE_WEB_BROWSER=1 python -m unittest discover -s tests/office_web -v",
+    "passed": 18,
+    "elapsed_seconds": 101.434
+  },
+  "geometry": {
+    "screens": 144,
+    "problems": [],
+    "dimensions": [
+      [
+        960,
+        700
+      ],
+      [
+        1000,
+        730
+      ],
+      [
+        1100,
+        745
+      ],
+      [
+        1120,
+        746
+      ],
+      [
+        1121,
+        700
+      ],
+      [
+        1121,
+        746
+      ],
+      [
+        1200,
+        740
+      ],
+      [
+        1280,
+        768
+      ],
+      [
+        1366,
+        768
+      ],
+      [
+        1536,
+        864
+      ],
+      [
+        1920,
+        1080
+      ],
+      [
+        2400,
+        1500
+      ]
+    ],
+    "scenes": 2,
+    "checks": "Визуальная доступность центров основных кнопок и полей, выход за край, горизонтальное переполнение страницы или сводки. Проверка геометрии после подготовки файлов проводилась средствами DOM отдельно от управления.",
+    "pages": [
+      "mail",
+      "letter",
+      "files",
+      "table",
+      "report",
+      "draft"
+    ],
+    "conditions": [
+      {
+        "seed": 173,
+        "theme": "indigo",
+        "layout": "right"
+      },
+      {
+        "seed": 3702,
+        "theme": "lagoon",
+        "layout": "left"
+      }
+    ]
+  }
+}
