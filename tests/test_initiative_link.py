@@ -155,6 +155,7 @@ def test_ordered_worker_queue_keeps_planner_id_and_stop_priority(monkeypatch):
     class Fake(worker.Local):
         def __init__(self, base, models, gguf, folder, emit):
             self.emit = emit
+            self.actions = SimpleNamespace(router=SimpleNamespace(semantic=None))
             self.ideas = InitiativeLink(models, None)
             self.affect = Affect(models)
             self.search = SimpleNamespace(

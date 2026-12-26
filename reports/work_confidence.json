@@ -1,0 +1,1954 @@
+{
+  "method": "Known role and visible options only. Same-source distractors concern different roles. Seed 96073. Arithmetic and contrast templates are public diagnostics, not unseen families. With_limit repeats 84 numerical cases with an additional tolerance. Workflow uses 36 gold histories per public dev format with a gate of 0.65. Diagnostic filters were explored on these controls.",
+  "negative_controls": "Any selection in missing or incompatible counts as wrong. Incompatible means no unique target, with two directions and no tie breaker.",
+  "filters": {
+    "deployed": "Regular suggestion with minimum confidence.",
+    "one_topic": "Also exactly one sentence with matching predicted role.",
+    "consistent": "Require all sentences with matching predicted role to independently support the selected value, at least one.",
+    "one_with_lexical_support": "One sentence matches the role. Require the set with lexical markers to be the same singleton.",
+    "one_either": "Exactly one sentence matches by topic prediction or lexical markers.",
+    "no_disagreement": "Among sentences relevant by topic or markers, reject two distinct strong choices in separate sentences.",
+    "topic_conflict": "Reject a pair of matching role predictions with distinct highest-scoring value choices.",
+    "independent_conflict": "Reject a pair of matching role predictions with distinct, independently strong choices after arithmetic and lexical checks.",
+    "scoped_conflict": "Apply no_disagreement, excluding solitary monetary tolerances from comparison of the two sides of a dispute."
+  },
+  "sha256": {
+    "work_confidence.py": "edefcbf41b6783ef2e56e651782706af6940435801816183ebee61b3193d9f52",
+    "desk.npz": "8bf088825c4bde3b61f0fd40dd909bdf5f3e9380a083cdf46aea9937710485ab",
+    "work_meaning.npz": "cf37c418ad70f759c140e281e64add42da28054ae600cf09b2b83b4ac6609f06",
+    "work_transfer.onnx": "233cd803eac07a84f9ba9d3a22affc59ef060fe43a344c928ebec07b43af3dcb",
+    "transfer.py": "157bb46d28552fc6c201075fca1c579429e6d038d0f9d7fa61954d8a175b815a",
+    "work_transfer.py": "f12cadb2c51209fb6ad16f2847de296c429ce3c4f0b3fb5c0e2b3b57aeb97f7b",
+    "work_meaning.py": "523e2b3b02dae329e2cbbafdf5527f3bf8424154a9d304933ba3e83d6852db8d",
+    "work_policy.py": "1e5e7168b605f391aa6fb53ef4e45e00575c19a435cced904e8977d4c420a6a5",
+    "ru_scale.npy": "2591396eca223b0d6a0a6123d5d7ea2ca0fc61246ca51ddb48d2d76f9a1e942e",
+    "ru_table.npy": "7b62599f6e655ae07dfc43395aa46dd35c92e255ff21d9db1f2c451dda08d52b",
+    "ru_tokens.json": "139995a730139fb2158226e69c5879159c020a71c33c87d65124914663f618ad"
+  },
+  "results": {
+    "deployed": {
+      "contrast": {
+        "examples": 510,
+        "thresholds": {
+          "0.5": {
+            "accepted": 457,
+            "wrong": 158,
+            "risk_given_acceptance": 0.34573
+          },
+          "0.65": {
+            "accepted": 419,
+            "wrong": 140,
+            "risk_given_acceptance": 0.33413
+          },
+          "0.8": {
+            "accepted": 379,
+            "wrong": 119,
+            "risk_given_acceptance": 0.31398
+          },
+          "0.9": {
+            "accepted": 341,
+            "wrong": 101,
+            "risk_given_acceptance": 0.29619
+          },
+          "0.95": {
+            "accepted": 302,
+            "wrong": 79,
+            "risk_given_acceptance": 0.26159
+          },
+          "0.99": {
+            "accepted": 224,
+            "wrong": 54,
+            "risk_given_acceptance": 0.24107
+          },
+          "0.999": {
+            "accepted": 142,
+            "wrong": 24,
+            "risk_given_acceptance": 0.16901
+          }
+        }
+      },
+      "numbers": {
+        "examples": 528,
+        "thresholds": {
+          "0.5": {
+            "accepted": 507,
+            "wrong": 24,
+            "risk_given_acceptance": 0.04734
+          },
+          "0.65": {
+            "accepted": 506,
+            "wrong": 24,
+            "risk_given_acceptance": 0.04743
+          },
+          "0.8": {
+            "accepted": 504,
+            "wrong": 24,
+            "risk_given_acceptance": 0.04762
+          },
+          "0.9": {
+            "accepted": 499,
+            "wrong": 23,
+            "risk_given_acceptance": 0.04609
+          },
+          "0.95": {
+            "accepted": 489,
+            "wrong": 21,
+            "risk_given_acceptance": 0.04294
+          },
+          "0.99": {
+            "accepted": 480,
+            "wrong": 12,
+            "risk_given_acceptance": 0.025
+          },
+          "0.999": {
+            "accepted": 466,
+            "wrong": 12,
+            "risk_given_acceptance": 0.02575
+          }
+        }
+      },
+      "missing": {
+        "examples": 330,
+        "thresholds": {
+          "0.5": {
+            "accepted": 9,
+            "wrong": 9,
+            "risk_given_acceptance": 1.0
+          },
+          "0.65": {
+            "accepted": 9,
+            "wrong": 9,
+            "risk_given_acceptance": 1.0
+          },
+          "0.8": {
+            "accepted": 8,
+            "wrong": 8,
+            "risk_given_acceptance": 1.0
+          },
+          "0.9": {
+            "accepted": 8,
+            "wrong": 8,
+            "risk_given_acceptance": 1.0
+          },
+          "0.95": {
+            "accepted": 7,
+            "wrong": 7,
+            "risk_given_acceptance": 1.0
+          },
+          "0.99": {
+            "accepted": 4,
+            "wrong": 4,
+            "risk_given_acceptance": 1.0
+          },
+          "0.999": {
+            "accepted": 2,
+            "wrong": 2,
+            "risk_given_acceptance": 1.0
+          }
+        }
+      },
+      "incompatible": {
+        "examples": 340,
+        "thresholds": {
+          "0.5": {
+            "accepted": 321,
+            "wrong": 321,
+            "risk_given_acceptance": 1.0
+          },
+          "0.65": {
+            "accepted": 284,
+            "wrong": 284,
+            "risk_given_acceptance": 1.0
+          },
+          "0.8": {
+            "accepted": 235,
+            "wrong": 235,
+            "risk_given_acceptance": 1.0
+          },
+          "0.9": {
+            "accepted": 197,
+            "wrong": 197,
+            "risk_given_acceptance": 1.0
+          },
+          "0.95": {
+            "accepted": 157,
+            "wrong": 157,
+            "risk_given_acceptance": 1.0
+          },
+          "0.99": {
+            "accepted": 94,
+            "wrong": 94,
+            "risk_given_acceptance": 1.0
+          },
+          "0.999": {
+            "accepted": 44,
+            "wrong": 44,
+            "risk_given_acceptance": 1.0
+          }
+        }
+      },
+      "with_limit": {
+        "examples": 84,
+        "thresholds": {
+          "0.5": {
+            "accepted": 76,
+            "wrong": 28,
+            "risk_given_acceptance": 0.36842
+          },
+          "0.65": {
+            "accepted": 73,
+            "wrong": 25,
+            "risk_given_acceptance": 0.34247
+          },
+          "0.8": {
+            "accepted": 72,
+            "wrong": 24,
+            "risk_given_acceptance": 0.33333
+          },
+          "0.9": {
+            "accepted": 72,
+            "wrong": 24,
+            "risk_given_acceptance": 0.33333
+          },
+          "0.95": {
+            "accepted": 69,
+            "wrong": 21,
+            "risk_given_acceptance": 0.30435
+          },
+          "0.99": {
+            "accepted": 64,
+            "wrong": 16,
+            "risk_given_acceptance": 0.25
+          },
+          "0.999": {
+            "accepted": 59,
+            "wrong": 11,
+            "risk_given_acceptance": 0.18644
+          }
+        }
+      }
+    },
+    "one_topic": {
+      "contrast": {
+        "examples": 510,
+        "thresholds": {
+          "0.5": {
+            "accepted": 421,
+            "wrong": 152,
+            "risk_given_acceptance": 0.36105
+          },
+          "0.65": {
+            "accepted": 388,
+            "wrong": 134,
+            "risk_given_acceptance": 0.34536
+          },
+          "0.8": {
+            "accepted": 349,
+            "wrong": 114,
+            "risk_given_acceptance": 0.32665
+          },
+          "0.9": {
+            "accepted": 313,
+            "wrong": 96,
+            "risk_given_acceptance": 0.30671
+          },
+          "0.95": {
+            "accepted": 276,
+            "wrong": 76,
+            "risk_given_acceptance": 0.27536
+          },
+          "0.99": {
+            "accepted": 205,
+            "wrong": 53,
+            "risk_given_acceptance": 0.25854
+          },
+          "0.999": {
+            "accepted": 128,
+            "wrong": 24,
+            "risk_given_acceptance": 0.1875
+          }
+        }
+      },
+      "numbers": {
+        "examples": 528,
+        "thresholds": {
+          "0.5": {
+            "accepted": 490,
+            "wrong": 21,
+            "risk_given_acceptance": 0.04286
+          },
+          "0.65": {
+            "accepted": 489,
+            "wrong": 21,
+            "risk_given_acceptance": 0.04294
+          },
+          "0.8": {
+            "accepted": 487,
+            "wrong": 21,
+            "risk_given_acceptance": 0.04312
+          },
+          "0.9": {
+            "accepted": 482,
+            "wrong": 20,
+            "risk_given_acceptance": 0.04149
+          },
+          "0.95": {
+            "accepted": 474,
+            "wrong": 18,
+            "risk_given_acceptance": 0.03797
+          },
+          "0.99": {
+            "accepted": 467,
+            "wrong": 11,
+            "risk_given_acceptance": 0.02355
+          },
+          "0.999": {
+            "accepted": 456,
+            "wrong": 11,
+            "risk_given_acceptance": 0.02412
+          }
+        }
+      },
+      "missing": {
+        "examples": 330,
+        "thresholds": {
+          "0.5": {
+            "accepted": 5,
+            "wrong": 5,
+            "risk_given_acceptance": 1.0
+          },
+          "0.65": {
+            "accepted": 5,
+            "wrong": 5,
+            "risk_given_acceptance": 1.0
+          },
+          "0.8": {
+            "accepted": 4,
+            "wrong": 4,
+            "risk_given_acceptance": 1.0
+          },
+          "0.9": {
+            "accepted": 4,
+            "wrong": 4,
+            "risk_given_acceptance": 1.0
+          },
+          "0.95": {
+            "accepted": 3,
+            "wrong": 3,
+            "risk_given_acceptance": 1.0
+          },
+          "0.99": {
+            "accepted": 2,
+            "wrong": 2,
+            "risk_given_acceptance": 1.0
+          },
+          "0.999": {
+            "accepted": 2,
+            "wrong": 2,
+            "risk_given_acceptance": 1.0
+          }
+        }
+      },
+      "incompatible": {
+        "examples": 340,
+        "thresholds": {
+          "0.5": {
+            "accepted": 51,
+            "wrong": 51,
+            "risk_given_acceptance": 1.0
+          },
+          "0.65": {
+            "accepted": 49,
+            "wrong": 49,
+            "risk_given_acceptance": 1.0
+          },
+          "0.8": {
+            "accepted": 47,
+            "wrong": 47,
+            "risk_given_acceptance": 1.0
+          },
+          "0.9": {
+            "accepted": 43,
+            "wrong": 43,
+            "risk_given_acceptance": 1.0
+          },
+          "0.95": {
+            "accepted": 37,
+            "wrong": 37,
+            "risk_given_acceptance": 1.0
+          },
+          "0.99": {
+            "accepted": 25,
+            "wrong": 25,
+            "risk_given_acceptance": 1.0
+          },
+          "0.999": {
+            "accepted": 12,
+            "wrong": 12,
+            "risk_given_acceptance": 1.0
+          }
+        }
+      },
+      "with_limit": {
+        "examples": 84,
+        "thresholds": {
+          "0.5": {
+            "accepted": 41,
+            "wrong": 21,
+            "risk_given_acceptance": 0.5122
+          },
+          "0.65": {
+            "accepted": 40,
+            "wrong": 20,
+            "risk_given_acceptance": 0.5
+          },
+          "0.8": {
+            "accepted": 39,
+            "wrong": 19,
+            "risk_given_acceptance": 0.48718
+          },
+          "0.9": {
+            "accepted": 39,
+            "wrong": 19,
+            "risk_given_acceptance": 0.48718
+          },
+          "0.95": {
+            "accepted": 36,
+            "wrong": 16,
+            "risk_given_acceptance": 0.44444
+          },
+          "0.99": {
+            "accepted": 31,
+            "wrong": 11,
+            "risk_given_acceptance": 0.35484
+          },
+          "0.999": {
+            "accepted": 27,
+            "wrong": 7,
+            "risk_given_acceptance": 0.25926
+          }
+        }
+      }
+    },
+    "consistent": {
+      "contrast": {
+        "examples": 510,
+        "thresholds": {
+          "0.5": {
+            "accepted": 365,
+            "wrong": 125,
+            "risk_given_acceptance": 0.34247
+          },
+          "0.65": {
+            "accepted": 345,
+            "wrong": 114,
+            "risk_given_acceptance": 0.33043
+          },
+          "0.8": {
+            "accepted": 320,
+            "wrong": 101,
+            "risk_given_acceptance": 0.31562
+          },
+          "0.9": {
+            "accepted": 290,
+            "wrong": 86,
+            "risk_given_acceptance": 0.29655
+          },
+          "0.95": {
+            "accepted": 259,
+            "wrong": 69,
+            "risk_given_acceptance": 0.26641
+          },
+          "0.99": {
+            "accepted": 199,
+            "wrong": 50,
+            "risk_given_acceptance": 0.25126
+          },
+          "0.999": {
+            "accepted": 130,
+            "wrong": 24,
+            "risk_given_acceptance": 0.18462
+          }
+        }
+      },
+      "numbers": {
+        "examples": 528,
+        "thresholds": {
+          "0.5": {
+            "accepted": 270,
+            "wrong": 9,
+            "risk_given_acceptance": 0.03333
+          },
+          "0.65": {
+            "accepted": 269,
+            "wrong": 9,
+            "risk_given_acceptance": 0.03346
+          },
+          "0.8": {
+            "accepted": 267,
+            "wrong": 9,
+            "risk_given_acceptance": 0.03371
+          },
+          "0.9": {
+            "accepted": 267,
+            "wrong": 9,
+            "risk_given_acceptance": 0.03371
+          },
+          "0.95": {
+            "accepted": 265,
+            "wrong": 7,
+            "risk_given_acceptance": 0.02642
+          },
+          "0.99": {
+            "accepted": 258,
+            "wrong": 0,
+            "risk_given_acceptance": 0.0
+          },
+          "0.999": {
+            "accepted": 247,
+            "wrong": 0,
+            "risk_given_acceptance": 0.0
+          }
+        }
+      },
+      "missing": {
+        "examples": 330,
+        "thresholds": {
+          "0.5": {
+            "accepted": 5,
+            "wrong": 5,
+            "risk_given_acceptance": 1.0
+          },
+          "0.65": {
+            "accepted": 5,
+            "wrong": 5,
+            "risk_given_acceptance": 1.0
+          },
+          "0.8": {
+            "accepted": 4,
+            "wrong": 4,
+            "risk_given_acceptance": 1.0
+          },
+          "0.9": {
+            "accepted": 4,
+            "wrong": 4,
+            "risk_given_acceptance": 1.0
+          },
+          "0.95": {
+            "accepted": 3,
+            "wrong": 3,
+            "risk_given_acceptance": 1.0
+          },
+          "0.99": {
+            "accepted": 2,
+            "wrong": 2,
+            "risk_given_acceptance": 1.0
+          },
+          "0.999": {
+            "accepted": 2,
+            "wrong": 2,
+            "risk_given_acceptance": 1.0
+          }
+        }
+      },
+      "incompatible": {
+        "examples": 340,
+        "thresholds": {
+          "0.5": {
+            "accepted": 89,
+            "wrong": 89,
+            "risk_given_acceptance": 1.0
+          },
+          "0.65": {
+            "accepted": 86,
+            "wrong": 86,
+            "risk_given_acceptance": 1.0
+          },
+          "0.8": {
+            "accepted": 83,
+            "wrong": 83,
+            "risk_given_acceptance": 1.0
+          },
+          "0.9": {
+            "accepted": 75,
+            "wrong": 75,
+            "risk_given_acceptance": 1.0
+          },
+          "0.95": {
+            "accepted": 58,
+            "wrong": 58,
+            "risk_given_acceptance": 1.0
+          },
+          "0.99": {
+            "accepted": 36,
+            "wrong": 36,
+            "risk_given_acceptance": 1.0
+          },
+          "0.999": {
+            "accepted": 16,
+            "wrong": 16,
+            "risk_given_acceptance": 1.0
+          }
+        }
+      },
+      "with_limit": {
+        "examples": 84,
+        "thresholds": {
+          "0.5": {
+            "accepted": 21,
+            "wrong": 14,
+            "risk_given_acceptance": 0.66667
+          },
+          "0.65": {
+            "accepted": 20,
+            "wrong": 13,
+            "risk_given_acceptance": 0.65
+          },
+          "0.8": {
+            "accepted": 19,
+            "wrong": 12,
+            "risk_given_acceptance": 0.63158
+          },
+          "0.9": {
+            "accepted": 19,
+            "wrong": 12,
+            "risk_given_acceptance": 0.63158
+          },
+          "0.95": {
+            "accepted": 16,
+            "wrong": 9,
+            "risk_given_acceptance": 0.5625
+          },
+          "0.99": {
+            "accepted": 11,
+            "wrong": 4,
+            "risk_given_acceptance": 0.36364
+          },
+          "0.999": {
+            "accepted": 7,
+            "wrong": 0,
+            "risk_given_acceptance": 0.0
+          }
+        }
+      }
+    },
+    "one_with_lexical_support": {
+      "contrast": {
+        "examples": 510,
+        "thresholds": {
+          "0.5": {
+            "accepted": 324,
+            "wrong": 122,
+            "risk_given_acceptance": 0.37654
+          },
+          "0.65": {
+            "accepted": 304,
+            "wrong": 111,
+            "risk_given_acceptance": 0.36513
+          },
+          "0.8": {
+            "accepted": 269,
+            "wrong": 91,
+            "risk_given_acceptance": 0.33829
+          },
+          "0.9": {
+            "accepted": 239,
+            "wrong": 75,
+            "risk_given_acceptance": 0.31381
+          },
+          "0.95": {
+            "accepted": 210,
+            "wrong": 59,
+            "risk_given_acceptance": 0.28095
+          },
+          "0.99": {
+            "accepted": 155,
+            "wrong": 41,
+            "risk_given_acceptance": 0.26452
+          },
+          "0.999": {
+            "accepted": 99,
+            "wrong": 18,
+            "risk_given_acceptance": 0.18182
+          }
+        }
+      },
+      "numbers": {
+        "examples": 528,
+        "thresholds": {
+          "0.5": {
+            "accepted": 401,
+            "wrong": 10,
+            "risk_given_acceptance": 0.02494
+          },
+          "0.65": {
+            "accepted": 400,
+            "wrong": 10,
+            "risk_given_acceptance": 0.025
+          },
+          "0.8": {
+            "accepted": 398,
+            "wrong": 10,
+            "risk_given_acceptance": 0.02513
+          },
+          "0.9": {
+            "accepted": 398,
+            "wrong": 10,
+            "risk_given_acceptance": 0.02513
+          },
+          "0.95": {
+            "accepted": 396,
+            "wrong": 8,
+            "risk_given_acceptance": 0.0202
+          },
+          "0.99": {
+            "accepted": 390,
+            "wrong": 2,
+            "risk_given_acceptance": 0.00513
+          },
+          "0.999": {
+            "accepted": 380,
+            "wrong": 2,
+            "risk_given_acceptance": 0.00526
+          }
+        }
+      },
+      "missing": {
+        "examples": 330,
+        "thresholds": {
+          "0.5": {
+            "accepted": 1,
+            "wrong": 1,
+            "risk_given_acceptance": 1.0
+          },
+          "0.65": {
+            "accepted": 1,
+            "wrong": 1,
+            "risk_given_acceptance": 1.0
+          },
+          "0.8": {
+            "accepted": 1,
+            "wrong": 1,
+            "risk_given_acceptance": 1.0
+          },
+          "0.9": {
+            "accepted": 1,
+            "wrong": 1,
+            "risk_given_acceptance": 1.0
+          },
+          "0.95": {
+            "accepted": 1,
+            "wrong": 1,
+            "risk_given_acceptance": 1.0
+          },
+          "0.99": {
+            "accepted": 1,
+            "wrong": 1,
+            "risk_given_acceptance": 1.0
+          },
+          "0.999": {
+            "accepted": 1,
+            "wrong": 1,
+            "risk_given_acceptance": 1.0
+          }
+        }
+      },
+      "incompatible": {
+        "examples": 340,
+        "thresholds": {
+          "0.5": {
+            "accepted": 12,
+            "wrong": 12,
+            "risk_given_acceptance": 1.0
+          },
+          "0.65": {
+            "accepted": 12,
+            "wrong": 12,
+            "risk_given_acceptance": 1.0
+          },
+          "0.8": {
+            "accepted": 12,
+            "wrong": 12,
+            "risk_given_acceptance": 1.0
+          },
+          "0.9": {
+            "accepted": 12,
+            "wrong": 12,
+            "risk_given_acceptance": 1.0
+          },
+          "0.95": {
+            "accepted": 12,
+            "wrong": 12,
+            "risk_given_acceptance": 1.0
+          },
+          "0.99": {
+            "accepted": 9,
+            "wrong": 9,
+            "risk_given_acceptance": 1.0
+          },
+          "0.999": {
+            "accepted": 6,
+            "wrong": 6,
+            "risk_given_acceptance": 1.0
+          }
+        }
+      },
+      "with_limit": {
+        "examples": 84,
+        "thresholds": {
+          "0.5": {
+            "accepted": 5,
+            "wrong": 5,
+            "risk_given_acceptance": 1.0
+          },
+          "0.65": {
+            "accepted": 5,
+            "wrong": 5,
+            "risk_given_acceptance": 1.0
+          },
+          "0.8": {
+            "accepted": 5,
+            "wrong": 5,
+            "risk_given_acceptance": 1.0
+          },
+          "0.9": {
+            "accepted": 5,
+            "wrong": 5,
+            "risk_given_acceptance": 1.0
+          },
+          "0.95": {
+            "accepted": 4,
+            "wrong": 4,
+            "risk_given_acceptance": 1.0
+          },
+          "0.99": {
+            "accepted": 2,
+            "wrong": 2,
+            "risk_given_acceptance": 1.0
+          },
+          "0.999": {
+            "accepted": 0,
+            "wrong": 0,
+            "risk_given_acceptance": null
+          }
+        }
+      }
+    },
+    "one_either": {
+      "contrast": {
+        "examples": 510,
+        "thresholds": {
+          "0.5": {
+            "accepted": 368,
+            "wrong": 127,
+            "risk_given_acceptance": 0.34511
+          },
+          "0.65": {
+            "accepted": 342,
+            "wrong": 115,
+            "risk_given_acceptance": 0.33626
+          },
+          "0.8": {
+            "accepted": 306,
+            "wrong": 95,
+            "risk_given_acceptance": 0.31046
+          },
+          "0.9": {
+            "accepted": 275,
+            "wrong": 79,
+            "risk_given_acceptance": 0.28727
+          },
+          "0.95": {
+            "accepted": 244,
+            "wrong": 63,
+            "risk_given_acceptance": 0.2582
+          },
+          "0.99": {
+            "accepted": 180,
+            "wrong": 44,
+            "risk_given_acceptance": 0.24444
+          },
+          "0.999": {
+            "accepted": 115,
+            "wrong": 20,
+            "risk_given_acceptance": 0.17391
+          }
+        }
+      },
+      "numbers": {
+        "examples": 528,
+        "thresholds": {
+          "0.5": {
+            "accepted": 407,
+            "wrong": 10,
+            "risk_given_acceptance": 0.02457
+          },
+          "0.65": {
+            "accepted": 406,
+            "wrong": 10,
+            "risk_given_acceptance": 0.02463
+          },
+          "0.8": {
+            "accepted": 404,
+            "wrong": 10,
+            "risk_given_acceptance": 0.02475
+          },
+          "0.9": {
+            "accepted": 403,
+            "wrong": 10,
+            "risk_given_acceptance": 0.02481
+          },
+          "0.95": {
+            "accepted": 398,
+            "wrong": 8,
+            "risk_given_acceptance": 0.0201
+          },
+          "0.99": {
+            "accepted": 392,
+            "wrong": 2,
+            "risk_given_acceptance": 0.0051
+          },
+          "0.999": {
+            "accepted": 381,
+            "wrong": 2,
+            "risk_given_acceptance": 0.00525
+          }
+        }
+      },
+      "missing": {
+        "examples": 330,
+        "thresholds": {
+          "0.5": {
+            "accepted": 3,
+            "wrong": 3,
+            "risk_given_acceptance": 1.0
+          },
+          "0.65": {
+            "accepted": 3,
+            "wrong": 3,
+            "risk_given_acceptance": 1.0
+          },
+          "0.8": {
+            "accepted": 3,
+            "wrong": 3,
+            "risk_given_acceptance": 1.0
+          },
+          "0.9": {
+            "accepted": 3,
+            "wrong": 3,
+            "risk_given_acceptance": 1.0
+          },
+          "0.95": {
+            "accepted": 3,
+            "wrong": 3,
+            "risk_given_acceptance": 1.0
+          },
+          "0.99": {
+            "accepted": 2,
+            "wrong": 2,
+            "risk_given_acceptance": 1.0
+          },
+          "0.999": {
+            "accepted": 1,
+            "wrong": 1,
+            "risk_given_acceptance": 1.0
+          }
+        }
+      },
+      "incompatible": {
+        "examples": 340,
+        "thresholds": {
+          "0.5": {
+            "accepted": 19,
+            "wrong": 19,
+            "risk_given_acceptance": 1.0
+          },
+          "0.65": {
+            "accepted": 19,
+            "wrong": 19,
+            "risk_given_acceptance": 1.0
+          },
+          "0.8": {
+            "accepted": 19,
+            "wrong": 19,
+            "risk_given_acceptance": 1.0
+          },
+          "0.9": {
+            "accepted": 18,
+            "wrong": 18,
+            "risk_given_acceptance": 1.0
+          },
+          "0.95": {
+            "accepted": 18,
+            "wrong": 18,
+            "risk_given_acceptance": 1.0
+          },
+          "0.99": {
+            "accepted": 11,
+            "wrong": 11,
+            "risk_given_acceptance": 1.0
+          },
+          "0.999": {
+            "accepted": 7,
+            "wrong": 7,
+            "risk_given_acceptance": 1.0
+          }
+        }
+      },
+      "with_limit": {
+        "examples": 84,
+        "thresholds": {
+          "0.5": {
+            "accepted": 7,
+            "wrong": 7,
+            "risk_given_acceptance": 1.0
+          },
+          "0.65": {
+            "accepted": 5,
+            "wrong": 5,
+            "risk_given_acceptance": 1.0
+          },
+          "0.8": {
+            "accepted": 5,
+            "wrong": 5,
+            "risk_given_acceptance": 1.0
+          },
+          "0.9": {
+            "accepted": 5,
+            "wrong": 5,
+            "risk_given_acceptance": 1.0
+          },
+          "0.95": {
+            "accepted": 4,
+            "wrong": 4,
+            "risk_given_acceptance": 1.0
+          },
+          "0.99": {
+            "accepted": 2,
+            "wrong": 2,
+            "risk_given_acceptance": 1.0
+          },
+          "0.999": {
+            "accepted": 0,
+            "wrong": 0,
+            "risk_given_acceptance": null
+          }
+        }
+      }
+    },
+    "no_disagreement": {
+      "contrast": {
+        "examples": 510,
+        "thresholds": {
+          "0.5": {
+            "accepted": 451,
+            "wrong": 154,
+            "risk_given_acceptance": 0.34146
+          },
+          "0.65": {
+            "accepted": 415,
+            "wrong": 138,
+            "risk_given_acceptance": 0.33253
+          },
+          "0.8": {
+            "accepted": 375,
+            "wrong": 117,
+            "risk_given_acceptance": 0.312
+          },
+          "0.9": {
+            "accepted": 338,
+            "wrong": 99,
+            "risk_given_acceptance": 0.2929
+          },
+          "0.95": {
+            "accepted": 300,
+            "wrong": 78,
+            "risk_given_acceptance": 0.26
+          },
+          "0.99": {
+            "accepted": 222,
+            "wrong": 53,
+            "risk_given_acceptance": 0.23874
+          },
+          "0.999": {
+            "accepted": 142,
+            "wrong": 24,
+            "risk_given_acceptance": 0.16901
+          }
+        }
+      },
+      "numbers": {
+        "examples": 528,
+        "thresholds": {
+          "0.5": {
+            "accepted": 499,
+            "wrong": 21,
+            "risk_given_acceptance": 0.04208
+          },
+          "0.65": {
+            "accepted": 498,
+            "wrong": 21,
+            "risk_given_acceptance": 0.04217
+          },
+          "0.8": {
+            "accepted": 496,
+            "wrong": 21,
+            "risk_given_acceptance": 0.04234
+          },
+          "0.9": {
+            "accepted": 492,
+            "wrong": 21,
+            "risk_given_acceptance": 0.04268
+          },
+          "0.95": {
+            "accepted": 482,
+            "wrong": 19,
+            "risk_given_acceptance": 0.03942
+          },
+          "0.99": {
+            "accepted": 473,
+            "wrong": 10,
+            "risk_given_acceptance": 0.02114
+          },
+          "0.999": {
+            "accepted": 459,
+            "wrong": 10,
+            "risk_given_acceptance": 0.02179
+          }
+        }
+      },
+      "missing": {
+        "examples": 330,
+        "thresholds": {
+          "0.5": {
+            "accepted": 9,
+            "wrong": 9,
+            "risk_given_acceptance": 1.0
+          },
+          "0.65": {
+            "accepted": 9,
+            "wrong": 9,
+            "risk_given_acceptance": 1.0
+          },
+          "0.8": {
+            "accepted": 8,
+            "wrong": 8,
+            "risk_given_acceptance": 1.0
+          },
+          "0.9": {
+            "accepted": 8,
+            "wrong": 8,
+            "risk_given_acceptance": 1.0
+          },
+          "0.95": {
+            "accepted": 7,
+            "wrong": 7,
+            "risk_given_acceptance": 1.0
+          },
+          "0.99": {
+            "accepted": 4,
+            "wrong": 4,
+            "risk_given_acceptance": 1.0
+          },
+          "0.999": {
+            "accepted": 2,
+            "wrong": 2,
+            "risk_given_acceptance": 1.0
+          }
+        }
+      },
+      "incompatible": {
+        "examples": 340,
+        "thresholds": {
+          "0.5": {
+            "accepted": 117,
+            "wrong": 117,
+            "risk_given_acceptance": 1.0
+          },
+          "0.65": {
+            "accepted": 109,
+            "wrong": 109,
+            "risk_given_acceptance": 1.0
+          },
+          "0.8": {
+            "accepted": 103,
+            "wrong": 103,
+            "risk_given_acceptance": 1.0
+          },
+          "0.9": {
+            "accepted": 94,
+            "wrong": 94,
+            "risk_given_acceptance": 1.0
+          },
+          "0.95": {
+            "accepted": 74,
+            "wrong": 74,
+            "risk_given_acceptance": 1.0
+          },
+          "0.99": {
+            "accepted": 42,
+            "wrong": 42,
+            "risk_given_acceptance": 1.0
+          },
+          "0.999": {
+            "accepted": 24,
+            "wrong": 24,
+            "risk_given_acceptance": 1.0
+          }
+        }
+      },
+      "with_limit": {
+        "examples": 84,
+        "thresholds": {
+          "0.5": {
+            "accepted": 51,
+            "wrong": 23,
+            "risk_given_acceptance": 0.45098
+          },
+          "0.65": {
+            "accepted": 48,
+            "wrong": 20,
+            "risk_given_acceptance": 0.41667
+          },
+          "0.8": {
+            "accepted": 47,
+            "wrong": 19,
+            "risk_given_acceptance": 0.40426
+          },
+          "0.9": {
+            "accepted": 47,
+            "wrong": 19,
+            "risk_given_acceptance": 0.40426
+          },
+          "0.95": {
+            "accepted": 44,
+            "wrong": 16,
+            "risk_given_acceptance": 0.36364
+          },
+          "0.99": {
+            "accepted": 39,
+            "wrong": 11,
+            "risk_given_acceptance": 0.28205
+          },
+          "0.999": {
+            "accepted": 35,
+            "wrong": 7,
+            "risk_given_acceptance": 0.2
+          }
+        }
+      }
+    },
+    "topic_conflict": {
+      "contrast": {
+        "examples": 510,
+        "thresholds": {
+          "0.5": {
+            "accepted": 450,
+            "wrong": 155,
+            "risk_given_acceptance": 0.34444
+          },
+          "0.65": {
+            "accepted": 412,
+            "wrong": 137,
+            "risk_given_acceptance": 0.33252
+          },
+          "0.8": {
+            "accepted": 372,
+            "wrong": 116,
+            "risk_given_acceptance": 0.31183
+          },
+          "0.9": {
+            "accepted": 335,
+            "wrong": 98,
+            "risk_given_acceptance": 0.29254
+          },
+          "0.95": {
+            "accepted": 297,
+            "wrong": 77,
+            "risk_given_acceptance": 0.25926
+          },
+          "0.99": {
+            "accepted": 221,
+            "wrong": 53,
+            "risk_given_acceptance": 0.23982
+          },
+          "0.999": {
+            "accepted": 141,
+            "wrong": 24,
+            "risk_given_acceptance": 0.17021
+          }
+        }
+      },
+      "numbers": {
+        "examples": 528,
+        "thresholds": {
+          "0.5": {
+            "accepted": 497,
+            "wrong": 21,
+            "risk_given_acceptance": 0.04225
+          },
+          "0.65": {
+            "accepted": 496,
+            "wrong": 21,
+            "risk_given_acceptance": 0.04234
+          },
+          "0.8": {
+            "accepted": 494,
+            "wrong": 21,
+            "risk_given_acceptance": 0.04251
+          },
+          "0.9": {
+            "accepted": 489,
+            "wrong": 20,
+            "risk_given_acceptance": 0.0409
+          },
+          "0.95": {
+            "accepted": 479,
+            "wrong": 18,
+            "risk_given_acceptance": 0.03758
+          },
+          "0.99": {
+            "accepted": 472,
+            "wrong": 11,
+            "risk_given_acceptance": 0.02331
+          },
+          "0.999": {
+            "accepted": 459,
+            "wrong": 11,
+            "risk_given_acceptance": 0.02397
+          }
+        }
+      },
+      "missing": {
+        "examples": 330,
+        "thresholds": {
+          "0.5": {
+            "accepted": 9,
+            "wrong": 9,
+            "risk_given_acceptance": 1.0
+          },
+          "0.65": {
+            "accepted": 9,
+            "wrong": 9,
+            "risk_given_acceptance": 1.0
+          },
+          "0.8": {
+            "accepted": 8,
+            "wrong": 8,
+            "risk_given_acceptance": 1.0
+          },
+          "0.9": {
+            "accepted": 8,
+            "wrong": 8,
+            "risk_given_acceptance": 1.0
+          },
+          "0.95": {
+            "accepted": 7,
+            "wrong": 7,
+            "risk_given_acceptance": 1.0
+          },
+          "0.99": {
+            "accepted": 4,
+            "wrong": 4,
+            "risk_given_acceptance": 1.0
+          },
+          "0.999": {
+            "accepted": 2,
+            "wrong": 2,
+            "risk_given_acceptance": 1.0
+          }
+        }
+      },
+      "incompatible": {
+        "examples": 340,
+        "thresholds": {
+          "0.5": {
+            "accepted": 112,
+            "wrong": 112,
+            "risk_given_acceptance": 1.0
+          },
+          "0.65": {
+            "accepted": 107,
+            "wrong": 107,
+            "risk_given_acceptance": 1.0
+          },
+          "0.8": {
+            "accepted": 101,
+            "wrong": 101,
+            "risk_given_acceptance": 1.0
+          },
+          "0.9": {
+            "accepted": 90,
+            "wrong": 90,
+            "risk_given_acceptance": 1.0
+          },
+          "0.95": {
+            "accepted": 69,
+            "wrong": 69,
+            "risk_given_acceptance": 1.0
+          },
+          "0.99": {
+            "accepted": 43,
+            "wrong": 43,
+            "risk_given_acceptance": 1.0
+          },
+          "0.999": {
+            "accepted": 18,
+            "wrong": 18,
+            "risk_given_acceptance": 1.0
+          }
+        }
+      },
+      "with_limit": {
+        "examples": 84,
+        "thresholds": {
+          "0.5": {
+            "accepted": 61,
+            "wrong": 28,
+            "risk_given_acceptance": 0.45902
+          },
+          "0.65": {
+            "accepted": 58,
+            "wrong": 25,
+            "risk_given_acceptance": 0.43103
+          },
+          "0.8": {
+            "accepted": 57,
+            "wrong": 24,
+            "risk_given_acceptance": 0.42105
+          },
+          "0.9": {
+            "accepted": 57,
+            "wrong": 24,
+            "risk_given_acceptance": 0.42105
+          },
+          "0.95": {
+            "accepted": 54,
+            "wrong": 21,
+            "risk_given_acceptance": 0.38889
+          },
+          "0.99": {
+            "accepted": 49,
+            "wrong": 16,
+            "risk_given_acceptance": 0.32653
+          },
+          "0.999": {
+            "accepted": 44,
+            "wrong": 11,
+            "risk_given_acceptance": 0.25
+          }
+        }
+      }
+    },
+    "independent_conflict": {
+      "contrast": {
+        "examples": 510,
+        "thresholds": {
+          "0.5": {
+            "accepted": 456,
+            "wrong": 157,
+            "risk_given_acceptance": 0.3443
+          },
+          "0.65": {
+            "accepted": 418,
+            "wrong": 139,
+            "risk_given_acceptance": 0.33254
+          },
+          "0.8": {
+            "accepted": 378,
+            "wrong": 118,
+            "risk_given_acceptance": 0.31217
+          },
+          "0.9": {
+            "accepted": 340,
+            "wrong": 100,
+            "risk_given_acceptance": 0.29412
+          },
+          "0.95": {
+            "accepted": 301,
+            "wrong": 78,
+            "risk_given_acceptance": 0.25914
+          },
+          "0.99": {
+            "accepted": 223,
+            "wrong": 53,
+            "risk_given_acceptance": 0.23767
+          },
+          "0.999": {
+            "accepted": 142,
+            "wrong": 24,
+            "risk_given_acceptance": 0.16901
+          }
+        }
+      },
+      "numbers": {
+        "examples": 528,
+        "thresholds": {
+          "0.5": {
+            "accepted": 505,
+            "wrong": 24,
+            "risk_given_acceptance": 0.04752
+          },
+          "0.65": {
+            "accepted": 504,
+            "wrong": 24,
+            "risk_given_acceptance": 0.04762
+          },
+          "0.8": {
+            "accepted": 502,
+            "wrong": 24,
+            "risk_given_acceptance": 0.04781
+          },
+          "0.9": {
+            "accepted": 497,
+            "wrong": 23,
+            "risk_given_acceptance": 0.04628
+          },
+          "0.95": {
+            "accepted": 487,
+            "wrong": 21,
+            "risk_given_acceptance": 0.04312
+          },
+          "0.99": {
+            "accepted": 478,
+            "wrong": 12,
+            "risk_given_acceptance": 0.0251
+          },
+          "0.999": {
+            "accepted": 464,
+            "wrong": 12,
+            "risk_given_acceptance": 0.02586
+          }
+        }
+      },
+      "missing": {
+        "examples": 330,
+        "thresholds": {
+          "0.5": {
+            "accepted": 9,
+            "wrong": 9,
+            "risk_given_acceptance": 1.0
+          },
+          "0.65": {
+            "accepted": 9,
+            "wrong": 9,
+            "risk_given_acceptance": 1.0
+          },
+          "0.8": {
+            "accepted": 8,
+            "wrong": 8,
+            "risk_given_acceptance": 1.0
+          },
+          "0.9": {
+            "accepted": 8,
+            "wrong": 8,
+            "risk_given_acceptance": 1.0
+          },
+          "0.95": {
+            "accepted": 7,
+            "wrong": 7,
+            "risk_given_acceptance": 1.0
+          },
+          "0.99": {
+            "accepted": 4,
+            "wrong": 4,
+            "risk_given_acceptance": 1.0
+          },
+          "0.999": {
+            "accepted": 2,
+            "wrong": 2,
+            "risk_given_acceptance": 1.0
+          }
+        }
+      },
+      "incompatible": {
+        "examples": 340,
+        "thresholds": {
+          "0.5": {
+            "accepted": 138,
+            "wrong": 138,
+            "risk_given_acceptance": 1.0
+          },
+          "0.65": {
+            "accepted": 128,
+            "wrong": 128,
+            "risk_given_acceptance": 1.0
+          },
+          "0.8": {
+            "accepted": 120,
+            "wrong": 120,
+            "risk_given_acceptance": 1.0
+          },
+          "0.9": {
+            "accepted": 108,
+            "wrong": 108,
+            "risk_given_acceptance": 1.0
+          },
+          "0.95": {
+            "accepted": 84,
+            "wrong": 84,
+            "risk_given_acceptance": 1.0
+          },
+          "0.99": {
+            "accepted": 50,
+            "wrong": 50,
+            "risk_given_acceptance": 1.0
+          },
+          "0.999": {
+            "accepted": 27,
+            "wrong": 27,
+            "risk_given_acceptance": 1.0
+          }
+        }
+      },
+      "with_limit": {
+        "examples": 84,
+        "thresholds": {
+          "0.5": {
+            "accepted": 51,
+            "wrong": 23,
+            "risk_given_acceptance": 0.45098
+          },
+          "0.65": {
+            "accepted": 48,
+            "wrong": 20,
+            "risk_given_acceptance": 0.41667
+          },
+          "0.8": {
+            "accepted": 47,
+            "wrong": 19,
+            "risk_given_acceptance": 0.40426
+          },
+          "0.9": {
+            "accepted": 47,
+            "wrong": 19,
+            "risk_given_acceptance": 0.40426
+          },
+          "0.95": {
+            "accepted": 44,
+            "wrong": 16,
+            "risk_given_acceptance": 0.36364
+          },
+          "0.99": {
+            "accepted": 39,
+            "wrong": 11,
+            "risk_given_acceptance": 0.28205
+          },
+          "0.999": {
+            "accepted": 35,
+            "wrong": 7,
+            "risk_given_acceptance": 0.2
+          }
+        }
+      }
+    },
+    "scoped_conflict": {
+      "contrast": {
+        "examples": 510,
+        "thresholds": {
+          "0.5": {
+            "accepted": 451,
+            "wrong": 154,
+            "risk_given_acceptance": 0.34146
+          },
+          "0.65": {
+            "accepted": 415,
+            "wrong": 138,
+            "risk_given_acceptance": 0.33253
+          },
+          "0.8": {
+            "accepted": 375,
+            "wrong": 117,
+            "risk_given_acceptance": 0.312
+          },
+          "0.9": {
+            "accepted": 338,
+            "wrong": 99,
+            "risk_given_acceptance": 0.2929
+          },
+          "0.95": {
+            "accepted": 300,
+            "wrong": 78,
+            "risk_given_acceptance": 0.26
+          },
+          "0.99": {
+            "accepted": 222,
+            "wrong": 53,
+            "risk_given_acceptance": 0.23874
+          },
+          "0.999": {
+            "accepted": 142,
+            "wrong": 24,
+            "risk_given_acceptance": 0.16901
+          }
+        }
+      },
+      "numbers": {
+        "examples": 528,
+        "thresholds": {
+          "0.5": {
+            "accepted": 499,
+            "wrong": 21,
+            "risk_given_acceptance": 0.04208
+          },
+          "0.65": {
+            "accepted": 498,
+            "wrong": 21,
+            "risk_given_acceptance": 0.04217
+          },
+          "0.8": {
+            "accepted": 496,
+            "wrong": 21,
+            "risk_given_acceptance": 0.04234
+          },
+          "0.9": {
+            "accepted": 492,
+            "wrong": 21,
+            "risk_given_acceptance": 0.04268
+          },
+          "0.95": {
+            "accepted": 482,
+            "wrong": 19,
+            "risk_given_acceptance": 0.03942
+          },
+          "0.99": {
+            "accepted": 473,
+            "wrong": 10,
+            "risk_given_acceptance": 0.02114
+          },
+          "0.999": {
+            "accepted": 459,
+            "wrong": 10,
+            "risk_given_acceptance": 0.02179
+          }
+        }
+      },
+      "missing": {
+        "examples": 330,
+        "thresholds": {
+          "0.5": {
+            "accepted": 9,
+            "wrong": 9,
+            "risk_given_acceptance": 1.0
+          },
+          "0.65": {
+            "accepted": 9,
+            "wrong": 9,
+            "risk_given_acceptance": 1.0
+          },
+          "0.8": {
+            "accepted": 8,
+            "wrong": 8,
+            "risk_given_acceptance": 1.0
+          },
+          "0.9": {
+            "accepted": 8,
+            "wrong": 8,
+            "risk_given_acceptance": 1.0
+          },
+          "0.95": {
+            "accepted": 7,
+            "wrong": 7,
+            "risk_given_acceptance": 1.0
+          },
+          "0.99": {
+            "accepted": 4,
+            "wrong": 4,
+            "risk_given_acceptance": 1.0
+          },
+          "0.999": {
+            "accepted": 2,
+            "wrong": 2,
+            "risk_given_acceptance": 1.0
+          }
+        }
+      },
+      "incompatible": {
+        "examples": 340,
+        "thresholds": {
+          "0.5": {
+            "accepted": 117,
+            "wrong": 117,
+            "risk_given_acceptance": 1.0
+          },
+          "0.65": {
+            "accepted": 109,
+            "wrong": 109,
+            "risk_given_acceptance": 1.0
+          },
+          "0.8": {
+            "accepted": 103,
+            "wrong": 103,
+            "risk_given_acceptance": 1.0
+          },
+          "0.9": {
+            "accepted": 94,
+            "wrong": 94,
+            "risk_given_acceptance": 1.0
+          },
+          "0.95": {
+            "accepted": 74,
+            "wrong": 74,
+            "risk_given_acceptance": 1.0
+          },
+          "0.99": {
+            "accepted": 42,
+            "wrong": 42,
+            "risk_given_acceptance": 1.0
+          },
+          "0.999": {
+            "accepted": 24,
+            "wrong": 24,
+            "risk_given_acceptance": 1.0
+          }
+        }
+      },
+      "with_limit": {
+        "examples": 84,
+        "thresholds": {
+          "0.5": {
+            "accepted": 76,
+            "wrong": 28,
+            "risk_given_acceptance": 0.36842
+          },
+          "0.65": {
+            "accepted": 73,
+            "wrong": 25,
+            "risk_given_acceptance": 0.34247
+          },
+          "0.8": {
+            "accepted": 72,
+            "wrong": 24,
+            "risk_given_acceptance": 0.33333
+          },
+          "0.9": {
+            "accepted": 72,
+            "wrong": 24,
+            "risk_given_acceptance": 0.33333
+          },
+          "0.95": {
+            "accepted": 69,
+            "wrong": 21,
+            "risk_given_acceptance": 0.30435
+          },
+          "0.99": {
+            "accepted": 64,
+            "wrong": 16,
+            "risk_given_acceptance": 0.25
+          },
+          "0.999": {
+            "accepted": 59,
+            "wrong": 11,
+            "risk_given_acceptance": 0.18644
+          }
+        }
+      }
+    }
+  },
+  "workflow": {
+    "0": {
+      "traces": 36,
+      "accepted_correct_traces": {
+        "deployed": 36,
+        "one_topic": 0,
+        "consistent": 18,
+        "one_with_lexical_support": 0,
+        "one_either": 0,
+        "no_disagreement": 36,
+        "topic_conflict": 18,
+        "independent_conflict": 36,
+        "scoped_conflict": 36
+      },
+      "semantic_decisions": 396,
+      "accepted_correct_decisions": {
+        "deployed": 396,
+        "one_topic": 290,
+        "consistent": 378,
+        "one_with_lexical_support": 95,
+        "one_either": 95,
+        "no_disagreement": 396,
+        "topic_conflict": 378,
+        "independent_conflict": 396,
+        "scoped_conflict": 396
+      }
+    },
+    "1": {
+      "traces": 36,
+      "accepted_correct_traces": {
+        "deployed": 36,
+        "one_topic": 24,
+        "consistent": 30,
+        "one_with_lexical_support": 0,
+        "one_either": 0,
+        "no_disagreement": 36,
+        "topic_conflict": 30,
+        "independent_conflict": 36,
+        "scoped_conflict": 36
+      },
+      "semantic_decisions": 396,
+      "accepted_correct_decisions": {
+        "deployed": 396,
+        "one_topic": 383,
+        "consistent": 390,
+        "one_with_lexical_support": 95,
+        "one_either": 95,
+        "no_disagreement": 396,
+        "topic_conflict": 390,
+        "independent_conflict": 396,
+        "scoped_conflict": 396
+      }
+    },
+    "2": {
+      "traces": 36,
+      "accepted_correct_traces": {
+        "deployed": 36,
+        "one_topic": 4,
+        "consistent": 36,
+        "one_with_lexical_support": 0,
+        "one_either": 0,
+        "no_disagreement": 36,
+        "topic_conflict": 36,
+        "independent_conflict": 36,
+        "scoped_conflict": 36
+      },
+      "semantic_decisions": 396,
+      "accepted_correct_decisions": {
+        "deployed": 396,
+        "one_topic": 356,
+        "consistent": 396,
+        "one_with_lexical_support": 85,
+        "one_either": 95,
+        "no_disagreement": 396,
+        "topic_conflict": 396,
+        "independent_conflict": 396,
+        "scoped_conflict": 396
+      }
+    },
+    "3": {
+      "traces": 36,
+      "accepted_correct_traces": {
+        "deployed": 36,
+        "one_topic": 0,
+        "consistent": 5,
+        "one_with_lexical_support": 0,
+        "one_either": 0,
+        "no_disagreement": 15,
+        "topic_conflict": 6,
+        "independent_conflict": 15,
+        "scoped_conflict": 36
+      },
+      "semantic_decisions": 396,
+      "accepted_correct_decisions": {
+        "deployed": 396,
+        "one_topic": 307,
+        "consistent": 342,
+        "one_with_lexical_support": 92,
+        "one_either": 92,
+        "no_disagreement": 375,
+        "topic_conflict": 355,
+        "independent_conflict": 375,
+        "scoped_conflict": 396
+      }
+    }
+  }
+}

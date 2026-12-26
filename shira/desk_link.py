@@ -139,7 +139,20 @@ class DeskLink:
                     if self.meaning is not None and extra.is_file():
                         from .work_meaning import WorkMeaning
 
-                        self.policy = WorkMeaning(self.policy, extra, self.meaning)
+                        transfer = self.models / "work_transfer.onnx"
+                        if transfer.is_file():
+                            from .work_transfer import WorkTransfer
+
+                            try:
+                                self.policy = WorkTransfer(
+                                    self.policy, transfer, self.meaning
+                                )
+                            except Exception:  # noqa: BLE001 - fall back on incompatible optional ONNX graphs
+                                self.policy = WorkMeaning(
+                                    self.policy, extra, self.meaning
+                                )
+                        else:
+                            self.policy = WorkMeaning(self.policy, extra, self.meaning)
                 view["suggest"] = self.policy.suggest(view)
             except (OSError, ValueError, KeyError, IndexError):
                 # Manual practice remains available without the optional ranker.

@@ -1,0 +1,373 @@
+{
+  "method": "Gold histories from bench.deskwork. Correct trace requires all 29 decisions. Accepted trace also requires all confidences >= 0.65.",
+  "timing": "Warm 1-thread CPU process milliseconds per complete 29-step trace. Reset before each trace. Excludes time to generate the synthetic trajectory.",
+  "split": "bench.train_work test profile identifiers and seeds. Phrasing 3 was used in development.",
+  "sha256": {
+    "desk": "8bf088825c4bde3b61f0fd40dd909bdf5f3e9380a083cdf46aea9937710485ab",
+    "prior": "cf37c418ad70f759c140e281e64add42da28054ae600cf09b2b83b4ac6609f06",
+    "reader": "233cd803eac07a84f9ba9d3a22affc59ef060fe43a344c928ebec07b43af3dcb",
+    "bench/work_transfer.py": "39c382153bbce49011af4f542babac31f4de034fdca4b9cb0115c46e6791b3b7",
+    "bench/train_work_transfer.py": "10e074626fb668aabc278807de183abac304c6226eeb1f9da2eab303182df450",
+    "shira/work_transfer.py": "f12cadb2c51209fb6ad16f2847de296c429ce3c4f0b3fb5c0e2b3b57aeb97f7b",
+    "shira/work_meaning.py": "523e2b3b02dae329e2cbbafdf5527f3bf8424154a9d304933ba3e83d6852db8d",
+    "shira/work_policy.py": "1e5e7168b605f391aa6fb53ef4e45e00575c19a435cced904e8977d4c420a6a5",
+    "deskwork/language.py": "7859bf8467a10c674d79bd7a48847c5f86812936a0334c1949c080184a96239d",
+    "deskwork/transfer.py": "157bb46d28552fc6c201075fca1c579429e6d038d0f9d7fa61954d8a175b815a",
+    "ru_tokens.json": "139995a730139fb2158226e69c5879159c020a71c33c87d65124914663f618ad",
+    "ru_table.npy": "7b62599f6e655ae07dfc43395aa46dd35c92e255ff21d9db1f2c451dda08d52b",
+    "ru_scale.npy": "2591396eca223b0d6a0a6123d5d7ea2ca0fc61246ca51ddb48d2d76f9a1e942e"
+  },
+  "gate": 0.65,
+  "base": {
+    "0": {
+      "total": 4176,
+      "correct": 4176,
+      "accepted_correct": 4176,
+      "accuracy": 1.0,
+      "accepted_wrong": 0,
+      "wrong_by_stage": {},
+      "stage_switch_errors": 0,
+      "abstained": 0,
+      "below_gate": 0,
+      "below_by_stage": {},
+      "traces": 144,
+      "exact_traces": 144,
+      "accepted_traces": 144,
+      "cpu_ms_median": 6.106,
+      "cpu_ms_p95": 10.87,
+      "confusions": []
+    },
+    "1": {
+      "total": 4176,
+      "correct": 4176,
+      "accepted_correct": 4176,
+      "accuracy": 1.0,
+      "accepted_wrong": 0,
+      "wrong_by_stage": {},
+      "stage_switch_errors": 0,
+      "abstained": 0,
+      "below_gate": 0,
+      "below_by_stage": {},
+      "traces": 144,
+      "exact_traces": 144,
+      "accepted_traces": 144,
+      "cpu_ms_median": 5.107,
+      "cpu_ms_p95": 6.952,
+      "confusions": []
+    },
+    "2": {
+      "total": 4176,
+      "correct": 4176,
+      "accepted_correct": 4176,
+      "accuracy": 1.0,
+      "accepted_wrong": 0,
+      "wrong_by_stage": {},
+      "stage_switch_errors": 0,
+      "abstained": 0,
+      "below_gate": 0,
+      "below_by_stage": {},
+      "traces": 144,
+      "exact_traces": 144,
+      "accepted_traces": 144,
+      "cpu_ms_median": 5.264,
+      "cpu_ms_p95": 6.942,
+      "confusions": []
+    },
+    "3": {
+      "total": 4176,
+      "correct": 3281,
+      "accepted_correct": 3049,
+      "accuracy": 0.78568,
+      "accepted_wrong": 426,
+      "wrong_by_stage": {
+        "revision": 68,
+        "status": 105,
+        "offer": 103,
+        "fee": 61,
+        "group": 100,
+        "correction": 47,
+        "returns": 110,
+        "basis": 118,
+        "trigger": 99,
+        "order": 84
+      },
+      "stage_switch_errors": 0,
+      "abstained": 0,
+      "below_gate": 701,
+      "below_by_stage": {
+        "revision": 81,
+        "returns": 104,
+        "basis": 112,
+        "offer": 98,
+        "order": 135,
+        "group": 75,
+        "status": 30,
+        "fee": 19,
+        "correction": 47
+      },
+      "traces": 144,
+      "exact_traces": 0,
+      "accepted_traces": 0,
+      "cpu_ms_median": 5.12,
+      "cpu_ms_p95": 5.735,
+      "confusions": [
+        [
+          "sheet.fee.none",
+          "sheet.fee.once",
+          61
+        ],
+        [
+          "sheet.revision.last",
+          "sheet.revision.first",
+          56
+        ],
+        [
+          "sheet.status.both",
+          "sheet.status.closed",
+          56
+        ],
+        [
+          "sheet.trigger.short",
+          "sheet.trigger.any",
+          56
+        ],
+        [
+          "sheet.offer.fast",
+          "sheet.offer.cheap",
+          51
+        ],
+        [
+          "sheet.offer.reserve",
+          "sheet.offer.cheap",
+          47
+        ],
+        [
+          "sheet.correction.approved",
+          "sheet.correction.final",
+          47
+        ],
+        [
+          "sheet.status.pending",
+          "sheet.status.closed",
+          47
+        ],
+        [
+          "sheet.trigger.excess",
+          "sheet.trigger.any",
+          43
+        ],
+        [
+          "sheet.returns.net",
+          "sheet.returns.sales",
+          41
+        ],
+        [
+          "sheet.returns.refunds",
+          "sheet.returns.sales",
+          39
+        ],
+        [
+          "sheet.group.sku",
+          "sheet.group.branch",
+          36
+        ]
+      ]
+    }
+  },
+  "transfer": {
+    "0": {
+      "total": 4176,
+      "correct": 4176,
+      "accepted_correct": 4176,
+      "accuracy": 1.0,
+      "accepted_wrong": 0,
+      "wrong_by_stage": {},
+      "stage_switch_errors": 0,
+      "abstained": 0,
+      "below_gate": 0,
+      "below_by_stage": {},
+      "traces": 144,
+      "exact_traces": 144,
+      "accepted_traces": 144,
+      "cpu_ms_median": 16.004,
+      "cpu_ms_p95": 46.69,
+      "confusions": []
+    },
+    "1": {
+      "total": 4176,
+      "correct": 4176,
+      "accepted_correct": 4176,
+      "accuracy": 1.0,
+      "accepted_wrong": 0,
+      "wrong_by_stage": {},
+      "stage_switch_errors": 0,
+      "abstained": 0,
+      "below_gate": 0,
+      "below_by_stage": {},
+      "traces": 144,
+      "exact_traces": 144,
+      "accepted_traces": 144,
+      "cpu_ms_median": 12.082,
+      "cpu_ms_p95": 19.801,
+      "confusions": []
+    },
+    "2": {
+      "total": 4176,
+      "correct": 4176,
+      "accepted_correct": 4176,
+      "accuracy": 1.0,
+      "accepted_wrong": 0,
+      "wrong_by_stage": {},
+      "stage_switch_errors": 0,
+      "abstained": 0,
+      "below_gate": 0,
+      "below_by_stage": {},
+      "traces": 144,
+      "exact_traces": 144,
+      "accepted_traces": 144,
+      "cpu_ms_median": 12.312,
+      "cpu_ms_p95": 16.184,
+      "confusions": []
+    },
+    "3": {
+      "total": 4176,
+      "correct": 4176,
+      "accepted_correct": 4176,
+      "accuracy": 1.0,
+      "accepted_wrong": 0,
+      "wrong_by_stage": {},
+      "stage_switch_errors": 0,
+      "abstained": 0,
+      "below_gate": 0,
+      "below_by_stage": {},
+      "traces": 144,
+      "exact_traces": 144,
+      "accepted_traces": 144,
+      "cpu_ms_median": 141.822,
+      "cpu_ms_p95": 203.54,
+      "confusions": []
+    }
+  },
+  "closed_loop": {
+    "wording": 3,
+    "rows": 240,
+    "sessions": 24,
+    "verified": 24,
+    "passed_checks": 360,
+    "operations": 696,
+    "stopped": 0,
+    "cpu_ms_median": 448.293,
+    "cpu_ms_p95": 554.526
+  },
+  "controls": {
+    "wording": 3,
+    "split": "dev",
+    "results": {
+      "reader": {
+        "total": 1044,
+        "correct": 983,
+        "accepted_correct": 983,
+        "accuracy": 0.94157,
+        "accepted_wrong": 13,
+        "wrong_by_stage": {
+          "offer": 21,
+          "returns": 27,
+          "trigger": 13
+        },
+        "stage_switch_errors": 0,
+        "abstained": 48,
+        "below_gate": 48,
+        "below_by_stage": {
+          "offer": 21,
+          "returns": 27
+        },
+        "traces": 36,
+        "exact_traces": 1,
+        "accepted_traces": 1,
+        "cpu_ms_median": 168.561,
+        "cpu_ms_p95": 508.693,
+        "confusions": [
+          [
+            "sheet.returns.net",
+            null,
+            17
+          ],
+          [
+            "sheet.offer.fast",
+            null,
+            13
+          ],
+          [
+            "sheet.trigger.short",
+            "sheet.trigger.excess",
+            13
+          ],
+          [
+            "sheet.returns.sales",
+            null,
+            10
+          ],
+          [
+            "sheet.offer.cheap",
+            null,
+            8
+          ]
+        ]
+      },
+      "clauses": {
+        "total": 1044,
+        "correct": 1044,
+        "accepted_correct": 1044,
+        "accuracy": 1.0,
+        "accepted_wrong": 0,
+        "wrong_by_stage": {},
+        "stage_switch_errors": 0,
+        "abstained": 0,
+        "below_gate": 0,
+        "below_by_stage": {},
+        "traces": 36,
+        "exact_traces": 36,
+        "accepted_traces": 36,
+        "cpu_ms_median": 89.431,
+        "cpu_ms_p95": 262.24,
+        "confusions": []
+      },
+      "no-anchors": {
+        "total": 1044,
+        "correct": 1044,
+        "accepted_correct": 1044,
+        "accuracy": 1.0,
+        "accepted_wrong": 0,
+        "wrong_by_stage": {},
+        "stage_switch_errors": 0,
+        "abstained": 0,
+        "below_gate": 0,
+        "below_by_stage": {},
+        "traces": 36,
+        "exact_traces": 36,
+        "accepted_traces": 36,
+        "cpu_ms_median": 132.378,
+        "cpu_ms_p95": 252.904,
+        "confusions": []
+      },
+      "full": {
+        "total": 1044,
+        "correct": 1044,
+        "accepted_correct": 1044,
+        "accuracy": 1.0,
+        "accepted_wrong": 0,
+        "wrong_by_stage": {},
+        "stage_switch_errors": 0,
+        "abstained": 0,
+        "below_gate": 0,
+        "below_by_stage": {},
+        "traces": 36,
+        "exact_traces": 36,
+        "accepted_traces": 36,
+        "cpu_ms_median": 138.789,
+        "cpu_ms_p95": 460.581,
+        "confusions": []
+      }
+    }
+  }
+}

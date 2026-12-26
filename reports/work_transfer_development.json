@@ -1,0 +1,153 @@
+{
+  "method": "Reused diagnostic set. These three families were first held out for v1, then used to understand errors in v2. No new holdout claim.",
+  "sha256": {
+    "benchmark": "4ca607a3664eedf2b07f5e8b385f718e77684f91e3d212279338e75b59efb013",
+    "reader": "233cd803eac07a84f9ba9d3a22affc59ef060fe43a344c928ebec07b43af3dcb",
+    "context": "f12cadb2c51209fb6ad16f2847de296c429ce3c4f0b3fb5c0e2b3b57aeb97f7b",
+    "prior": "cf37c418ad70f759c140e281e64add42da28054ae600cf09b2b83b4ac6609f06",
+    "desk": "8bf088825c4bde3b61f0fd40dd909bdf5f3e9380a083cdf46aea9937710485ab"
+  },
+  "base": {
+    "4": {
+      "total": 4176,
+      "correct": 3214,
+      "accepted_correct": 3021,
+      "accuracy": 0.76964,
+      "accepted_wrong": 717,
+      "stage_switch_errors": 0,
+      "abstained": 0,
+      "below_gate": 438,
+      "traces": 144,
+      "exact_traces": 0,
+      "accepted_traces": 0,
+      "cpu_ms_median": 7.185,
+      "cpu_ms_p95": 17.866
+    },
+    "5": {
+      "total": 4176,
+      "correct": 3194,
+      "accepted_correct": 3034,
+      "accuracy": 0.76485,
+      "accepted_wrong": 766,
+      "stage_switch_errors": 0,
+      "abstained": 0,
+      "below_gate": 376,
+      "traces": 144,
+      "exact_traces": 0,
+      "accepted_traces": 0,
+      "cpu_ms_median": 10.056,
+      "cpu_ms_p95": 21.859
+    },
+    "6": {
+      "total": 4176,
+      "correct": 3295,
+      "accepted_correct": 3122,
+      "accuracy": 0.78903,
+      "accepted_wrong": 583,
+      "stage_switch_errors": 0,
+      "abstained": 0,
+      "below_gate": 471,
+      "traces": 144,
+      "exact_traces": 0,
+      "accepted_traces": 0,
+      "cpu_ms_median": 6.695,
+      "cpu_ms_p95": 13.929
+    }
+  },
+  "previous": {
+    "4": {
+      "total": 4176,
+      "correct": 3742,
+      "accepted_correct": 3650,
+      "accuracy": 0.89607,
+      "accepted_wrong": 396,
+      "stage_switch_errors": 0,
+      "abstained": 0,
+      "below_gate": 130,
+      "traces": 144,
+      "exact_traces": 4,
+      "accepted_traces": 1,
+      "cpu_ms_median": 198.637,
+      "cpu_ms_p95": 778.386
+    },
+    "5": {
+      "total": 4176,
+      "correct": 3751,
+      "accepted_correct": 3691,
+      "accuracy": 0.89823,
+      "accepted_wrong": 330,
+      "stage_switch_errors": 0,
+      "abstained": 0,
+      "below_gate": 155,
+      "traces": 144,
+      "exact_traces": 1,
+      "accepted_traces": 1,
+      "cpu_ms_median": 160.036,
+      "cpu_ms_p95": 339.136
+    },
+    "6": {
+      "total": 4176,
+      "correct": 3945,
+      "accepted_correct": 3680,
+      "accuracy": 0.94468,
+      "accepted_wrong": 122,
+      "stage_switch_errors": 0,
+      "abstained": 0,
+      "below_gate": 374,
+      "traces": 144,
+      "exact_traces": 25,
+      "accepted_traces": 0,
+      "cpu_ms_median": 168.731,
+      "cpu_ms_p95": 438.146
+    }
+  },
+  "transfer": {
+    "4": {
+      "total": 4176,
+      "correct": 4167,
+      "accepted_correct": 4167,
+      "accuracy": 0.99784,
+      "accepted_wrong": 0,
+      "stage_switch_errors": 0,
+      "abstained": 9,
+      "below_gate": 9,
+      "traces": 144,
+      "exact_traces": 135,
+      "accepted_traces": 135,
+      "cpu_ms_median": 182.722,
+      "cpu_ms_p95": 307.296
+    },
+    "5": {
+      "total": 4176,
+      "correct": 4176,
+      "accepted_correct": 4168,
+      "accuracy": 1.0,
+      "accepted_wrong": 0,
+      "stage_switch_errors": 0,
+      "abstained": 0,
+      "below_gate": 8,
+      "traces": 144,
+      "exact_traces": 144,
+      "accepted_traces": 136,
+      "cpu_ms_median": 181.586,
+      "cpu_ms_p95": 408.435
+    },
+    "6": {
+      "total": 4176,
+      "correct": 4176,
+      "accepted_correct": 4168,
+      "accuracy": 1.0,
+      "accepted_wrong": 0,
+      "stage_switch_errors": 0,
+      "abstained": 0,
+      "below_gate": 8,
+      "traces": 144,
+      "exact_traces": 144,
+      "accepted_traces": 136,
+      "cpu_ms_median": 217.819,
+      "cpu_ms_p95": 330.675
+    }
+  },
+  "gate": 0.65,
+  "split": "six test profiles, seeds 720000 + 10000 * wording + i, rows 24 + (37 * i) % 1977"
+}

@@ -1,0 +1,37 @@
+{
+  "host": "Headless Wine, Windows x64 Python, synthetic inputs only",
+  "python": "3.12.10",
+  "runtime": "1.24.4",
+  "providers": [
+    "CPUExecutionProvider"
+  ],
+  "graph_sha256": "233cd803eac07a84f9ba9d3a22affc59ef060fe43a344c928ebec07b43af3dcb",
+  "warmed_test": {
+    "0": {
+      "total": 348,
+      "correct": 348,
+      "accepted": 348
+    },
+    "1": {
+      "total": 348,
+      "correct": 348,
+      "accepted": 348
+    },
+    "2": {
+      "total": 348,
+      "correct": 348,
+      "accepted": 348
+    },
+    "3": {
+      "total": 348,
+      "correct": 348,
+      "accepted": 348
+    }
+  },
+  "actual_files": {
+    "accepted": true,
+    "operations": 29,
+    "checks": 15,
+    "correct_checks": 15
+  }
+}

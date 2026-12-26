@@ -1,0 +1,140 @@
+{
+  "method": "Eight epochs, mixed natural clauses. Contrast pairs and numeric templates are withheld. Neural predictions only, no symbolic features.",
+  "readers": {
+    "-1": {
+      "training": {
+        "examples": 1446,
+        "depth": -1,
+        "seed": 131,
+        "epochs": 8,
+        "size": 24,
+        "parameters": 256031,
+        "token_length": 15.673582295988934,
+        "setup_seconds": 0.084,
+        "cpu_seconds": 11.332,
+        "final_fit": 0.982711
+      },
+      "controls": {
+        "contrast": {
+          "count": 510,
+          "predicted_label": 203,
+          "predicted_stage": 404,
+          "correct_with_stage_given": 280,
+          "cpu_ms": 192.763
+        },
+        "numbers": {
+          "count": 528,
+          "predicted_label": 194,
+          "predicted_stage": 452,
+          "correct_with_stage_given": 249,
+          "cpu_ms": 157.423
+        }
+      }
+    },
+    "0": {
+      "training": {
+        "examples": 1446,
+        "depth": 0,
+        "seed": 131,
+        "epochs": 8,
+        "size": 24,
+        "parameters": 190847,
+        "token_length": 15.673582295988934,
+        "setup_seconds": 4.861,
+        "cpu_seconds": 8.107,
+        "final_fit": 0.965422
+      },
+      "controls": {
+        "contrast": {
+          "count": 510,
+          "predicted_label": 244,
+          "predicted_stage": 424,
+          "correct_with_stage_given": 311,
+          "cpu_ms": 1026.27
+        },
+        "numbers": {
+          "count": 528,
+          "predicted_label": 233,
+          "predicted_stage": 454,
+          "correct_with_stage_given": 278,
+          "cpu_ms": 1619.541
+        }
+      }
+    },
+    "1": {
+      "training": {
+        "examples": 1446,
+        "depth": 1,
+        "seed": 131,
+        "epochs": 8,
+        "size": 24,
+        "parameters": 958031,
+        "token_length": 15.673582295988934,
+        "setup_seconds": 3.286,
+        "cpu_seconds": 40.501,
+        "final_fit": 0.994467
+      },
+      "controls": {
+        "contrast": {
+          "count": 510,
+          "predicted_label": 267,
+          "predicted_stage": 447,
+          "correct_with_stage_given": 311,
+          "cpu_ms": 956.286
+        },
+        "numbers": {
+          "count": 528,
+          "predicted_label": 254,
+          "predicted_stage": 477,
+          "correct_with_stage_given": 275,
+          "cpu_ms": 1687.681
+        }
+      }
+    },
+    "3": {
+      "training": {
+        "examples": 1446,
+        "depth": 3,
+        "seed": 131,
+        "epochs": 8,
+        "size": 24,
+        "parameters": 2492399,
+        "token_length": 15.673582295988934,
+        "setup_seconds": 3.412,
+        "cpu_seconds": 102.473,
+        "final_fit": 0.999308
+      },
+      "controls": {
+        "contrast": {
+          "count": 510,
+          "predicted_label": 287,
+          "predicted_stage": 470,
+          "correct_with_stage_given": 311,
+          "cpu_ms": 1502.149
+        },
+        "numbers": {
+          "count": 528,
+          "predicted_label": 253,
+          "predicted_stage": 503,
+          "correct_with_stage_given": 275,
+          "cpu_ms": 1982.549
+        }
+      }
+    }
+  },
+  "sha256": {
+    "desk": "8bf088825c4bde3b61f0fd40dd909bdf5f3e9380a083cdf46aea9937710485ab",
+    "prior": "cf37c418ad70f759c140e281e64add42da28054ae600cf09b2b83b4ac6609f06",
+    "reader": "233cd803eac07a84f9ba9d3a22affc59ef060fe43a344c928ebec07b43af3dcb",
+    "bench/work_transfer.py": "39c382153bbce49011af4f542babac31f4de034fdca4b9cb0115c46e6791b3b7",
+    "bench/train_work_transfer.py": "10e074626fb668aabc278807de183abac304c6226eeb1f9da2eab303182df450",
+    "shira/work_transfer.py": "f12cadb2c51209fb6ad16f2847de296c429ce3c4f0b3fb5c0e2b3b57aeb97f7b",
+    "shira/work_meaning.py": "523e2b3b02dae329e2cbbafdf5527f3bf8424154a9d304933ba3e83d6852db8d",
+    "shira/work_policy.py": "1e5e7168b605f391aa6fb53ef4e45e00575c19a435cced904e8977d4c420a6a5",
+    "deskwork/language.py": "7859bf8467a10c674d79bd7a48847c5f86812936a0334c1949c080184a96239d",
+    "deskwork/transfer.py": "157bb46d28552fc6c201075fca1c579429e6d038d0f9d7fa61954d8a175b815a",
+    "ru_tokens.json": "139995a730139fb2158226e69c5879159c020a71c33c87d65124914663f618ad",
+    "ru_table.npy": "7b62599f6e655ae07dfc43395aa46dd35c92e255ff21d9db1f2c451dda08d52b",
+    "ru_scale.npy": "2591396eca223b0d6a0a6123d5d7ea2ca0fc61246ca51ddb48d2d76f9a1e942e"
+  }
+}

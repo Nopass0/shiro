@@ -1,0 +1,27 @@
+{
+  "training": {
+    "examples": 1446,
+    "depth": 3,
+    "seed": 131,
+    "epochs": 8,
+    "size": 24,
+    "parameters": 2492399,
+    "token_length": 15.673582295988934,
+    "setup_seconds": 2.309,
+    "cpu_seconds": 85.855,
+    "final_fit": 0.999308
+  },
+  "corpus": "natural",
+  "fp16_storage": true,
+  "reference_cosine": 1.0,
+  "source_sha256": "92ef89061050e29f478b5037430789109fece437a938fe1c4ab686828441d107",
+  "deployment": {
+    "sha256": "233cd803eac07a84f9ba9d3a22affc59ef060fe43a344c928ebec07b43af3dcb",
+    "bytes": 5104224,
+    "max_abs_error": 0.002359628677368164,
+    "mean_abs_error": 0.00035456466139294207,
+    "top1_agreement": 1446,
+    "rows": 1446,
+    "reader_cpu_ms_per_16": 31.697
+  }
+}

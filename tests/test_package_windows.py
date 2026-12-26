@@ -297,7 +297,14 @@ def test_runtime_projection_and_reachable_imports(tmp_path, monkeypatch):
         "corpus",
         "affect",
         "duplex",
+        "mel",
+        "mel_stream",
     } <= modules
+    assert "mel_model" not in modules
+    for name in ("mel", "mel_stream"):
+        source = (out / "shira" / f"{name}.py").read_text("utf8")
+        assert "torch" not in source and "mel_model" not in source
+        compile(source, name, "exec")
     assert modules.isdisjoint(
         {"train_acoustic", "text_codec", "nano_train_model", "moss", "voice_measure"}
     )
@@ -320,6 +327,47 @@ def test_trainer_overwriting_runtime_is_detected(project):
     put("shira/late.py", b"import torch")
     with pytest.raises(ValueError, match="unexpected import in late"):
         pack.build(Path("bad"), **project)
+
+
+def test_mel_runtime_keeps_only_graph_execution(tmp_path, monkeypatch):
+    import numpy as np
+
+    from shira import ocr, vocos
+
+    paths = []
+
+    class Session:
+        def __init__(self, path, threads):
+            paths.append(path.name)
+            self.name = path.stem
+            self.custom_metadata_map = {"residual": "1"}
+
+        def get_modelmeta(self):
+            return self
+
+        def run(self, _outputs, args):
+            if self.name == "text":
+                n = args["ids"].shape[1]
+                return np.ones((1, n, 8), np.float32), np.zeros((1, n), np.float32)
+            if self.name == "prior":
+                n = args["indices"].shape[1] // 2
+                return np.ones((1, n, 8), np.float32), np.ones((1, n, 200), np.float32)
+            assert self.name == "flow"
+            return [np.zeros_like(args["state"])]
+
+    monkeypatch.setattr(ocr, "session", Session)
+    monkeypatch.setattr(vocos, "Vocoder", Session)
+    source = Path("shira/mel.py").read_bytes()
+    dst = tmp_path / "mel.py"
+    dst.write_bytes(pack.runtime_python("mel", source))
+    synth = runpy.run_path(str(dst))["Synth"]
+    net = synth(tmp_path, steps=2, temperature=0)
+    assert net.net is None and net.residual
+    assert paths == ["vocos.onnx", "text.onnx", "prior.onnx", "flow.onnx"]
+    mel = net.sentence("да.", "neutral", np.random.default_rng(42), lambda: False)
+    assert mel.shape[1] == 100 and np.all(mel == 0)
+    with pytest.raises(ValueError, match="requires ONNX"):
+        synth(tmp_path, model="training.safetensors")
 
 
 @pytest.fixture()
@@ -445,11 +493,12 @@ def test_relative_import_and_dynamic_entry_points(project):
     put("shira/util.py", b"from . import late\n")
     put("shira/episodes.py", b"import sqlite3\n")
     put("shira/colorvoice.py", b"import numpy\n")
+    put("shira/mel_sampler.py", b"import numpy\n")
     root = Path("modules")
     pack.modules(pack.Package(root), None)
     assert all(
         (root / "shira" / (key + ".py")).exists()
-        for key in ("late", "episodes", "colorvoice")
+        for key in ("late", "episodes", "colorvoice", "mel_sampler")
     )
 
 
@@ -606,3 +655,79 @@ def test_practice_fail_closed_and_no_implied_project_license(project):
             pack.build(Path("bad"), blocks_assets=folder, **project)
     with pytest.raises(ValueError, match="PE32"):
         pack.build(Path("bad"), blocks=folder / "CREDITS.txt", **project)
+
+
+def test_needle_and_runtime_plugins_are_limited_to_reviewed_inputs(project):
+    for module in ("boards", "initiative", "needle"):
+        put(f"shira/{module}.py", b"import math\n")
+    put("models/needle.onnx", b"detector")
+    put("models/needle_fast-2.onnx", b"fast")
+    for name in (
+        "models/needle.onnx.data",
+        "models/needle.user.onnx",
+        "models/needle.json",
+        "models/needle/private.onnx",
+        "models/needle-train.pt",
+        "shira/train_needle.py",
+        "runs/needle/private.wav",
+    ):
+        put(name, b"private")
+    exe = put("runs/needle/src.exe", Path("gui.exe").read_bytes())
+    out = Path("demo")
+    pack.main(
+        [
+            "--output",
+            str(out),
+            "--wheels",
+            "wheels",
+            "--exe",
+            "gui.exe",
+            "--needle",
+            str(exe),
+            "--lite",
+        ]
+    )
+    assert pack.verify(out)
+    assert (out / "ShiroNeedle.exe").read_bytes() == exe.read_bytes()
+    assert not (out / "ShiroBlocks.exe").exists()
+    manifest = json.loads((out / pack.INPUTS).read_text())
+    assert manifest["needle"] is True
+    assert manifest["inputs_sha256"]["ShiroNeedle.exe"] == pack.digest(exe)
+    assert "ShiroNeedle.exe" in (out / "NOTICE.txt").read_text("utf8")
+    for module in ("boards", "initiative", "needle"):
+        assert (out / f"shira/{module}.py").is_file()
+    assert {p.name for p in (out / "models").glob("needle*")} == {
+        "needle.onnx",
+        "needle_fast-2.onnx",
+    }
+    assert all((out / n).read_bytes() != b"private" for n in pack.inventory(out))
+    with pytest.raises(ValueError, match="source lock"):
+        pack.build(Path("bad"), lite=True, locked=out / pack.INPUTS, **project)
+    with pytest.raises(ValueError, match="PE32"):
+        pack.build(Path("bad"), needle=Path("models/needle.onnx"), **project)
+    with pytest.raises(SystemExit):
+        pack.main(["--verify", str(out), "--needle", str(exe)])
+    with pytest.raises(SystemExit):
+        pack.main(["--add-nano", str(out), "--nano", "nano", "--needle", str(exe)])
+    Path("models/needle_copy.onnx").symlink_to("needle.onnx")
+    with pytest.raises(ValueError):
+        pack.build(Path("bad"), **project)
+
+
+def test_arc_runtime_and_verified_notice_only(project, monkeypatch):
+    pair = [{"input": [[0, 1]], "output": [[1, 0]]}]
+    put("data/arc/1234abcd.json", pack.as_json({"train": pair, "test": pair}))
+    notice = put("data/arc/NOTICE.txt", b"sample ARC attribution")
+    put("data/arc/LICENSE.txt", b"do not duplicate")
+    put("shira/arc.py", b"import numpy\n")
+    put("shira/arc_task.py", b"from .arc import solve\n")
+    monkeypatch.setattr(pack, "ARC_NOTICE", pack.digest(notice))
+    root = Path("Shiro")
+    pack.build(root, **project)
+    assert (root / "shira/arc.py").is_file()
+    assert (root / "shira/arc_task.py").is_file()
+    assert (root / notice).read_bytes() == notice.read_bytes()
+    assert not (root / "data/arc/LICENSE.txt").exists()
+    put(notice, b"modified")
+    with pytest.raises(ValueError, match="SHA-256 mismatch"):
+        pack.build(Path("bad"), **project)

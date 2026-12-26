@@ -74,7 +74,20 @@ MODELS = [
     "router.npz",
     "stepper.npz",
 ]
-OPTIONAL_MODELS = ("drag.onnx", "drag_seams.onnx", "arc.npz")
+OPTIONAL_MODELS = (
+    "drag.onnx",
+    "drag_seams.onnx",
+    "arc.npz",
+    "panel.onnx",
+    "desk.npz",
+    "work_meaning.npz",
+    "work_transfer.onnx",
+    "sight.npz",
+    "print.onnx",
+    "display.onnx",
+    "read_target.npz",
+)
+ARC_NOTICE = "846800b0191908e989d92ec7f83faa7829e149a64448fc19f24dd6042e6a1a23"
 PEOPLE_DIR = Path("runs/people/models/people")
 PEOPLE_FILES = {
     "yunet.onnx": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
@@ -266,7 +279,34 @@ def engine(pkg, lite):
 
 
 def runtime_python(module, data):
-    """Use just the inference definitions from the two training helpers."""
+    """Keep inference code and exclude optional training backends."""
+    if module == "mel":
+        # The public Synth accepts a local reference checkpoint in development.
+        # Keep its signature, reject that argument in the portable edition and
+        # retain only the ONNX branch in the three inference stages.
+        class PortableMel(ast.NodeTransformer):
+            def visit_If(self, node):
+                test = ast.unparse(node.test)
+                if node.orelse and test == "model is not None":
+                    node.body = ast.parse(
+                        'raise ValueError("portable speech requires ONNX")'
+                    ).body
+                elif node.orelse and test == "self.net is not None":
+                    return node.orelse
+                return self.generic_visit(node)
+
+        tree = ast.parse(data)
+        for cls in tree.body:
+            if isinstance(cls, ast.ClassDef) and cls.name == "Synth":
+                if ast.get_docstring(cls):
+                    cls.body[0].value = ast.Constant("Offline speech using ONNX.")
+                for fn in cls.body:
+                    if isinstance(fn, ast.FunctionDef) and fn.name in {
+                        "__init__",
+                        "sentence",
+                    }:
+                        PortableMel().visit(fn)
+        return (ast.unparse(tree) + "\n").encode("utf-8")
     if module not in {"draft_data", "corpus"}:
         return data
     source = data.decode("utf8")
@@ -302,7 +342,19 @@ def modules(pkg, nano):
     }
     pending = {"worker", "audio_worker", "__init__"}
     # Explicit plug-ins may be loaded by name instead of a static import.
-    for module in ("episodes", "colorvoice", "people"):
+    for module in (
+        "episodes",
+        "colorvoice",
+        "people",
+        "boards",
+        "initiative",
+        "needle",
+        "arc",
+        "arc_task",
+        "mel",
+        "mel_stream",
+        "mel_sampler",
+    ):
         if Path("shira", module + ".py").is_file():
             pending.add(module)
     if nano:
@@ -314,9 +366,23 @@ def modules(pkg, nano):
         if module in seen:
             continue
         seen.add(module)
-        if not re.fullmatch("[a-z_][a-z_0-9]*", module) or module.startswith("train_"):
+        pieces = module.split(".")
+        if (
+            not all(
+                re.fullmatch("[a-z_][a-z_0-9]*", key) and not key.startswith("train_")
+                for key in pieces
+            )
+            or len(pieces) > 1
+            and pieces[0] != "deskwork"
+        ):
             raise ValueError(f"invalid runtime dependency: {module}")
-        path = Path("shira", module + ".py")
+        if module == "deskwork":
+            path = Path("shira", "deskwork", "__init__.py")
+        else:
+            path = Path("shira", *pieces).with_suffix(".py")
+        if path.parent.is_symlink():
+            raise ValueError(f"unexpected source symlink: {module}")
+        prefix = "shira.deskwork." if pieces[0] == "deskwork" else "shira."
         pkg.source(path)
         data = runtime_python(module, path.read_bytes())
         tree = ast.parse(data, filename=str(path))
@@ -326,15 +392,19 @@ def modules(pkg, nano):
             elif isinstance(node, ast.ImportFrom):
                 if node.level > 1:
                     raise ValueError(f"unsupported import in {module}")
-                if not node.module or node.module == "shira":
+                if not node.module:
+                    names = [prefix + alias.name for alias in node.names]
+                elif node.module == "shira":
                     names = ["shira." + alias.name for alias in node.names]
                 else:
-                    names = [("shira." if node.level else "") + node.module]
+                    names = [(prefix if node.level else "") + node.module]
             else:
                 continue
             for name in names:
                 if name.startswith("shira."):
                     child = name.split(".", 1)[1]
+                    if child.startswith("deskwork."):
+                        pending.add("deskwork")
                     if child not in NANO_MODULES or nano or node in tree.body:
                         pending.add(child)
                 elif name.partition(".")[0] not in allowed:
@@ -399,6 +469,9 @@ def optional_files(pkg):
         src = Path("models", name)
         if src.exists():
             pkg.copy(src, weight=True)
+    for src in sorted(Path("models").glob("needle*.onnx")):
+        if re.fullmatch(r"needle[a-zA-Z0-9_-]*\.onnx", src.name):
+            pkg.copy(src, weight=True)
     if PEOPLE_DIR.exists():
         if PEOPLE_DIR.is_symlink() or not PEOPLE_DIR.is_dir():
             raise ValueError("invalid people model directory")
@@ -420,6 +493,9 @@ def optional_files(pkg):
                 raise ValueError("unexpected ARC grid format")
             pkg.source(f, expected=hashlib.sha256(data).hexdigest())
             pkg.write(f.as_posix(), data)
+        notice = folder / "NOTICE.txt"
+        if notice.exists() and any(k.startswith("data/arc/") for k in pkg.sources):
+            pkg.copy(notice, expected=ARC_NOTICE)
 
 
 def valid_arc(task):
@@ -806,6 +882,8 @@ Data and models
         )
     if "shiroblocks.exe" in pkg.paths:
         text += "* ShiroBlocks.exe is a Shiro practice application.\n"
+    if "shironeedle.exe" in pkg.paths:
+        text += "* ShiroNeedle.exe is a Shiro practice application.\n"
     if "practice/credits.txt" in pkg.paths:
         text += "* Practice images and attribution: see practice/CREDITS.txt.\n"
     if "vc-runtime/msvcp140.dll" in pkg.sources:
@@ -826,6 +904,8 @@ Data and models
             "  https://github.com/fchollet/ARC-AGI/tree/master/data/training\n"
             "  Selection by Shiro. See licenses/ARC-AGI-LICENSE.txt.\n"
         )
+        if "data/arc/notice.txt" in pkg.paths:
+            text += "  See data/arc/NOTICE.txt for the selected training tasks.\n"
     pkg.write("NOTICE.txt", text.encode())
 
 
@@ -1040,7 +1120,7 @@ def check_exe(file, *, dll=False):
             return
         if any(key in content for key in (b"/workspace/", b"/home/", b"\\Users\\")):
             print(
-                "Warning: local build paths in Shiro.exe. Remap before release.",
+                f"Warning: local build paths in {file.name}. Remap before release.",
                 file=sys.stderr,
             )
 
@@ -1055,10 +1135,11 @@ def vc_runtime(pkg, folder):
         pkg.copy(matches[0], "runtime/" + name, key="vc-runtime/" + name)
 
 
-def practice(pkg, blocks, assets):
-    if blocks:
-        check_exe(blocks)
-        pkg.copy(blocks, "ShiroBlocks.exe", key="ShiroBlocks.exe")
+def practice(pkg, blocks, assets, needle=None):
+    for path, name in ((blocks, "ShiroBlocks.exe"), (needle, "ShiroNeedle.exe")):
+        if path:
+            check_exe(path)
+            pkg.copy(path, name, key=name)
     if not assets:
         return
     if assets.is_symlink() or not assets.is_dir():
@@ -1094,11 +1175,11 @@ def practice(pkg, blocks, assets):
         pkg.write(key, data)
 
 
-def assemble(pkg, exe, wheels, lite, nano, vc, blocks, assets):
+def assemble(pkg, exe, wheels, lite, nano, vc, blocks, assets, needle=None):
     check_exe(exe)
     pkg.source(Path(__file__), "scripts/package_windows.py")
     pkg.copy(exe, "Shiro.exe", key="Shiro.exe")
-    practice(pkg, blocks, assets)
+    practice(pkg, blocks, assets, needle)
     modules(pkg, nano)
     pkg.copy(Path("data/dialogue.tsv"))
     gestures(pkg)
@@ -1124,6 +1205,7 @@ def assemble(pkg, exe, wheels, lite, nano, vc, blocks, assets):
             "app_local_msvcp": bool(vc),
             "blocks": bool(blocks),
             "blocks_assets": bool(assets),
+            "needle": bool(needle),
             "inputs_sha256": pkg.sources,
             "optional_gguf": {"path": "gguf/" + GGUF, "sha256": GGUF_SHA}
             if lite
@@ -1142,6 +1224,7 @@ def build(
     vc=None,
     blocks=None,
     blocks_assets=None,
+    needle=None,
     test_links=False,
     locked=None,
     archive=None,
@@ -1157,7 +1240,9 @@ def build(
     output.parent.mkdir(exist_ok=True, parents=True)
     with tempfile.TemporaryDirectory(dir=output.parent, prefix=".shiro-build-") as tmp:
         pkg = Package(Path(tmp) / "Shiro", test_links)
-        manifest = assemble(pkg, exe, wheels, lite, nano, vc, blocks, blocks_assets)
+        manifest = assemble(
+            pkg, exe, wheels, lite, nano, vc, blocks, blocks_assets, needle
+        )
         if locked and locked.read_bytes() != manifest:
             raise ValueError("source lock differs from these inputs or build options")
         pkg.write(INPUTS, manifest)
@@ -1185,6 +1270,7 @@ def main(argv=None):
     p.add_argument("--exe", type=Path, default=EXE)
     p.add_argument("--wheels", type=Path, default=WHEELS)
     p.add_argument("--blocks", type=Path, help="include the optional ShiroBlocks.exe")
+    p.add_argument("--needle", type=Path, help="include the optional ShiroNeedle.exe")
     p.add_argument(
         "--blocks-assets",
         type=Path,
@@ -1220,6 +1306,7 @@ def main(argv=None):
                 or a.nano
                 or a.blocks
                 or a.blocks_assets
+                or a.needle
                 or a.vc_runtime
                 or a.test_links
                 or a.lite
@@ -1236,6 +1323,7 @@ def main(argv=None):
                 or a.zip
                 or a.blocks
                 or a.blocks_assets
+                or a.needle
                 or a.vc_runtime
                 or a.test_links
                 or a.lite
@@ -1273,6 +1361,7 @@ def main(argv=None):
             vc=a.vc_runtime,
             blocks=a.blocks,
             blocks_assets=a.blocks_assets,
+            needle=a.needle,
             test_links=a.test_links,
             locked=a.locked,
             archive=a.zip,
