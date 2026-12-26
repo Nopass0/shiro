@@ -1,0 +1,411 @@
+{
+  "scope": "Independent transfer after freezing both contour selectors, vocabulary and network. All Windows icon rows in the two public groups. English query only, no OCR or demonstration crop. Half-open x0 y0 x1 y1 in original image coordinates. CPU scan excludes PNG decoding, resizing and ranking. Secondary scale repeats the same tasks.",
+  "dataset": "likaixin/ScreenSpot-Pro",
+  "revision": "210e78d3844251110bff86c95835ebd37a6930fa",
+  "license_on_dataset_card": "MIT",
+  "groups": {
+    "blender_windows": {
+      "n": 15,
+      "annotation_sha256": "4cfa940040f129dd1c4b1209972fb0ac6f0b5af0ee5d5ea167a34465834673c8"
+    },
+    "windows_common_windows": {
+      "n": 47,
+      "annotation_sha256": "ddc8a84edfcbb98ff00cdbfcaa196badaa672b77d843cca07d274f49598d5c15"
+    }
+  },
+  "image_bytes": 82057180,
+  "image_digest": "fbe82925b0d29343631cf702c9345bda9a24822a51cd254e89f50c63c9df7788",
+  "frozen": {
+    "glyphs.onnx": "b7a255b87de3b2bf5f1a92f899fd56ba77ba23b6862272f91eb77ebf6e5f5cef",
+    "glyph_contours.py": "4735e8a9b19ebe33e75798cfac577f15299823f096be35e3c737fe101f993090",
+    "glyph_dense.py": "43f38b104c62cd5b2d512734dbea424866a999ed469fd3a4f472bb26194f94a2",
+    "glyph_vocab.py": "527a2835512752e24c7709e3ae07b7cbe976103b98187410df2f10a6baf8a20d",
+    "glyphs.py": "3371a4e6cc26e3bdf3df580f7f111046442105907f5405de1c4c1d09418d0b4d"
+  },
+  "metrics": [
+    {
+      "scale": 1.0,
+      "subset": "blender_windows",
+      "method": "legacy",
+      "counts": {
+        "n": 15,
+        "covered": 0,
+        "rank_at_1": 0
+      },
+      "latency_cpu_ms": {
+        "mean": 131.364,
+        "median": 132.186,
+        "p95": 153.013
+      },
+      "candidates": {
+        "mean": 12.133,
+        "median": 12.0,
+        "p95": 14.0
+      }
+    },
+    {
+      "scale": 1.0,
+      "subset": "combined",
+      "method": "legacy",
+      "counts": {
+        "n": 62,
+        "covered": 6,
+        "rank_at_1": 4
+      },
+      "latency_cpu_ms": {
+        "mean": 198.195,
+        "median": 196.426,
+        "p95": 302.53
+      },
+      "candidates": {
+        "mean": 10.226,
+        "median": 10.0,
+        "p95": 16.85
+      }
+    },
+    {
+      "scale": 1.0,
+      "subset": "blender_windows",
+      "method": "default",
+      "counts": {
+        "n": 15,
+        "covered": 4,
+        "rank_at_1": 0,
+        "rank_at_5": 0,
+        "rank_at_10": 0
+      },
+      "latency_cpu_ms": {
+        "mean": 122.41,
+        "median": 119.888,
+        "p95": 156.505
+      },
+      "candidates": {
+        "mean": 180.0,
+        "median": 180.0,
+        "p95": 180.0
+      }
+    },
+    {
+      "scale": 1.0,
+      "subset": "combined",
+      "method": "default",
+      "counts": {
+        "n": 62,
+        "covered": 13,
+        "rank_at_1": 1,
+        "rank_at_5": 2,
+        "rank_at_10": 4
+      },
+      "latency_cpu_ms": {
+        "mean": 247.904,
+        "median": 228.941,
+        "p95": 456.012
+      },
+      "candidates": {
+        "mean": 180.0,
+        "median": 180.0,
+        "p95": 180.0
+      }
+    },
+    {
+      "scale": 1.0,
+      "subset": "blender_windows",
+      "method": "dense",
+      "counts": {
+        "n": 15,
+        "covered": 5,
+        "rank_at_1": 0,
+        "rank_at_5": 0,
+        "rank_at_10": 0
+      },
+      "latency_cpu_ms": {
+        "mean": 131.014,
+        "median": 130.036,
+        "p95": 160.069
+      },
+      "candidates": {
+        "mean": 180.0,
+        "median": 180.0,
+        "p95": 180.0
+      }
+    },
+    {
+      "scale": 1.0,
+      "subset": "combined",
+      "method": "dense",
+      "counts": {
+        "n": 62,
+        "covered": 31,
+        "rank_at_1": 8,
+        "rank_at_5": 14,
+        "rank_at_10": 17
+      },
+      "latency_cpu_ms": {
+        "mean": 254.773,
+        "median": 235.863,
+        "p95": 536.636
+      },
+      "candidates": {
+        "mean": 180.0,
+        "median": 180.0,
+        "p95": 180.0
+      }
+    },
+    {
+      "scale": 1.0,
+      "subset": "windows_common_windows",
+      "method": "legacy",
+      "counts": {
+        "n": 47,
+        "covered": 6,
+        "rank_at_1": 4
+      },
+      "latency_cpu_ms": {
+        "mean": 219.524,
+        "median": 210.121,
+        "p95": 340.433
+      },
+      "candidates": {
+        "mean": 9.617,
+        "median": 10.0,
+        "p95": 17.0
+      }
+    },
+    {
+      "scale": 1.0,
+      "subset": "windows_common_windows",
+      "method": "default",
+      "counts": {
+        "n": 47,
+        "covered": 9,
+        "rank_at_1": 1,
+        "rank_at_5": 2,
+        "rank_at_10": 4
+      },
+      "latency_cpu_ms": {
+        "mean": 287.955,
+        "median": 249.764,
+        "p95": 490.023
+      },
+      "candidates": {
+        "mean": 180.0,
+        "median": 180.0,
+        "p95": 180.0
+      }
+    },
+    {
+      "scale": 1.0,
+      "subset": "windows_common_windows",
+      "method": "dense",
+      "counts": {
+        "n": 47,
+        "covered": 26,
+        "rank_at_1": 8,
+        "rank_at_5": 14,
+        "rank_at_10": 17
+      },
+      "latency_cpu_ms": {
+        "mean": 294.27,
+        "median": 245.805,
+        "p95": 553.919
+      },
+      "candidates": {
+        "mean": 180.0,
+        "median": 180.0,
+        "p95": 180.0
+      }
+    },
+    {
+      "scale": 0.5,
+      "subset": "blender_windows",
+      "method": "legacy",
+      "counts": {
+        "n": 15,
+        "covered": 0,
+        "rank_at_1": 0
+      },
+      "latency_cpu_ms": {
+        "mean": 124.021,
+        "median": 92.309,
+        "p95": 233.814
+      },
+      "candidates": {
+        "mean": 4.933,
+        "median": 5.0,
+        "p95": 6.3
+      }
+    },
+    {
+      "scale": 0.5,
+      "subset": "combined",
+      "method": "legacy",
+      "counts": {
+        "n": 62,
+        "covered": 5,
+        "rank_at_1": 4
+      },
+      "latency_cpu_ms": {
+        "mean": 133.726,
+        "median": 127.024,
+        "p95": 190.129
+      },
+      "candidates": {
+        "mean": 9.726,
+        "median": 10.5,
+        "p95": 14.95
+      }
+    },
+    {
+      "scale": 0.5,
+      "subset": "blender_windows",
+      "method": "default",
+      "counts": {
+        "n": 15,
+        "covered": 6,
+        "rank_at_1": 0,
+        "rank_at_5": 0,
+        "rank_at_10": 0
+      },
+      "latency_cpu_ms": {
+        "mean": 89.062,
+        "median": 58.031,
+        "p95": 233.996
+      },
+      "candidates": {
+        "mean": 180.0,
+        "median": 180.0,
+        "p95": 180.0
+      }
+    },
+    {
+      "scale": 0.5,
+      "subset": "combined",
+      "method": "default",
+      "counts": {
+        "n": 62,
+        "covered": 17,
+        "rank_at_1": 1,
+        "rank_at_5": 3,
+        "rank_at_10": 5
+      },
+      "latency_cpu_ms": {
+        "mean": 129.065,
+        "median": 112.593,
+        "p95": 323.313
+      },
+      "candidates": {
+        "mean": 180.0,
+        "median": 180.0,
+        "p95": 180.0
+      }
+    },
+    {
+      "scale": 0.5,
+      "subset": "blender_windows",
+      "method": "dense",
+      "counts": {
+        "n": 15,
+        "covered": 6,
+        "rank_at_1": 0,
+        "rank_at_5": 0,
+        "rank_at_10": 0
+      },
+      "latency_cpu_ms": {
+        "mean": 70.906,
+        "median": 62.229,
+        "p95": 114.998
+      },
+      "candidates": {
+        "mean": 180.0,
+        "median": 180.0,
+        "p95": 180.0
+      }
+    },
+    {
+      "scale": 0.5,
+      "subset": "combined",
+      "method": "dense",
+      "counts": {
+        "n": 62,
+        "covered": 26,
+        "rank_at_1": 6,
+        "rank_at_5": 9,
+        "rank_at_10": 10
+      },
+      "latency_cpu_ms": {
+        "mean": 114.765,
+        "median": 106.752,
+        "p95": 222.688
+      },
+      "candidates": {
+        "mean": 180.0,
+        "median": 180.0,
+        "p95": 180.0
+      }
+    },
+    {
+      "scale": 0.5,
+      "subset": "windows_common_windows",
+      "method": "legacy",
+      "counts": {
+        "n": 47,
+        "covered": 5,
+        "rank_at_1": 4
+      },
+      "latency_cpu_ms": {
+        "mean": 136.823,
+        "median": 129.661,
+        "p95": 188.783
+      },
+      "candidates": {
+        "mean": 11.255,
+        "median": 11.0,
+        "p95": 15.0
+      }
+    },
+    {
+      "scale": 0.5,
+      "subset": "windows_common_windows",
+      "method": "default",
+      "counts": {
+        "n": 47,
+        "covered": 11,
+        "rank_at_1": 1,
+        "rank_at_5": 3,
+        "rank_at_10": 5
+      },
+      "latency_cpu_ms": {
+        "mean": 141.832,
+        "median": 116.457,
+        "p95": 309.547
+      },
+      "candidates": {
+        "mean": 180.0,
+        "median": 180.0,
+        "p95": 180.0
+      }
+    },
+    {
+      "scale": 0.5,
+      "subset": "windows_common_windows",
+      "method": "dense",
+      "counts": {
+        "n": 47,
+        "covered": 20,
+        "rank_at_1": 6,
+        "rank_at_5": 9,
+        "rank_at_10": 10
+      },
+      "latency_cpu_ms": {
+        "mean": 128.763,
+        "median": 110.493,
+        "p95": 242.171
+      },
+      "candidates": {
+        "mean": 180.0,
+        "median": 180.0,
+        "p95": 180.0
+      }
+    }
+  ]
+}

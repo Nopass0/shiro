@@ -1,0 +1,65 @@
+{
+  "scope": "ScreenSpot-v2 Windows icon queries only. Public regression data. One CPU thread, original image resolution, no OCR. Counts refer to queries.",
+  "vocabulary": "The benchmark has natural instructions and rectangles but no semantic class IDs. GT-crop recognition is diagnostic. unique_mention is the subset with one unambiguous phrase from the existing label and alias tables. Other instructions cannot be assigned an exact reference class this way.",
+  "baseline": {
+    "images": 62,
+    "counts": {
+      "tasks": 63,
+      "direct_label": 1,
+      "any_mention": 47,
+      "unique_mention": 33,
+      "policy_top1": 18,
+      "raw_at_1": 8,
+      "raw_at_3": 17,
+      "raw_at_5": 20,
+      "raw_at_10": 27,
+      "raw_at_30": 44,
+      "raw_at_80": 52,
+      "raw_at_180": 60,
+      "raw_any": 62,
+      "confidence_at_1": 11,
+      "confidence_at_3": 19,
+      "confidence_at_5": 25,
+      "confidence_at_10": 29,
+      "confidence_at_30": 30,
+      "confidence_at_80": 30,
+      "confidence_at_180": 30,
+      "confidence_any": 30,
+      "raw_iou25": 27,
+      "raw_iou50": 9,
+      "accepted_iou25": 10,
+      "accepted_iou50": 1,
+      "gt_other": 41,
+      "gt_accepted": 17,
+      "gt_top1_unique_mention": 11,
+      "gt_top5_unique_mention": 16,
+      "gt_top1_any_mention": 14,
+      "gt_top5_any_mention": 23
+    },
+    "latency_cpu_ms": {
+      "mean": 59.786,
+      "median": 48.622,
+      "p95": 120.691
+    },
+    "latency_wall_ms": {
+      "mean": 63.315,
+      "median": 51.538,
+      "p95": 126.693
+    },
+    "raw_candidates": {
+      "mean": 269.694,
+      "median": 272.0,
+      "p95": 520.0
+    },
+    "accepted_candidates": {
+      "mean": 5.323,
+      "median": 4.0,
+      "p95": 11.95
+    },
+    "target_short_side_px": {
+      "mean": 45.571,
+      "median": 37.0,
+      "p95": 63.2
+    }
+  }
+}

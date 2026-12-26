@@ -1,0 +1,68 @@
+{
+  "scope": "Synthetic Office Web train0..5, frames 1 and 12 only. Excludes PNG decoding, model loading, OCR and ranker. Single-thread CPU time, one observation per image. No labels or actions.",
+  "frames": 12,
+  "latency_cpu_ms": {
+    "glyphs": {
+      "mean": 58.283,
+      "median": 56.045,
+      "p95": 73.557
+    },
+    "legacy": {
+      "mean": 106.075,
+      "median": 99.668,
+      "p95": 150.915
+    },
+    "gray": {
+      "mean": 0.958,
+      "median": 0.57,
+      "p95": 2.648
+    },
+    "chroma": {
+      "mean": 1.699,
+      "median": 1.714,
+      "p95": 2.196
+    },
+    "regions": {
+      "mean": 22.164,
+      "median": 20.023,
+      "p95": 35.37
+    },
+    "normalization": {
+      "mean": 9.039,
+      "median": 9.494,
+      "p95": 10.441
+    },
+    "forward_with_priors": {
+      "mean": 19.099,
+      "median": 18.996,
+      "p95": 22.906
+    },
+    "sort_and_suppress": {
+      "mean": 5.323,
+      "median": 5.248,
+      "p95": 6.74
+    }
+  },
+  "counts": {
+    "legacy": {
+      "mean": 8.25,
+      "median": 8.5,
+      "p95": 10.45
+    },
+    "regions": {
+      "mean": 320.0,
+      "median": 320.0,
+      "p95": 320.0
+    },
+    "unique_tiles": {
+      "mean": 290.333,
+      "median": 288.5,
+      "p95": 309.0
+    },
+    "returned": {
+      "mean": 180.0,
+      "median": 180.0,
+      "p95": 180.0
+    }
+  }
+}

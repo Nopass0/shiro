@@ -1,0 +1,477 @@
+{
+  "scope": "ScreenSpot-v2 Windows icon queries only. Public regression data. One CPU thread, original image resolution, no OCR. Counts refer to queries.",
+  "vocabulary": "The benchmark has natural instructions and rectangles but no semantic class IDs. GT-crop recognition is diagnostic. unique_mention is the subset with one unambiguous phrase from the existing label and alias tables. Other instructions cannot be assigned an exact reference class this way.",
+  "baseline": {
+    "images": 62,
+    "counts": {
+      "tasks": 63,
+      "direct_label": 1,
+      "any_mention": 47,
+      "unique_mention": 33,
+      "policy_top1": 18,
+      "raw_at_1": 8,
+      "raw_at_3": 17,
+      "raw_at_5": 20,
+      "raw_at_10": 27,
+      "raw_at_30": 44,
+      "raw_at_80": 52,
+      "raw_at_180": 60,
+      "raw_any": 62,
+      "confidence_at_1": 11,
+      "confidence_at_3": 19,
+      "confidence_at_5": 25,
+      "confidence_at_10": 29,
+      "confidence_at_30": 30,
+      "confidence_at_80": 30,
+      "confidence_at_180": 30,
+      "confidence_any": 30,
+      "raw_iou25": 27,
+      "raw_iou50": 9,
+      "accepted_iou25": 10,
+      "accepted_iou50": 1,
+      "gt_other": 41,
+      "gt_accepted": 17,
+      "gt_top1_unique_mention": 11,
+      "gt_top5_unique_mention": 16,
+      "gt_top1_any_mention": 14,
+      "gt_top5_any_mention": 23
+    },
+    "latency_cpu_ms": {
+      "mean": 71.823,
+      "median": 58.017,
+      "p95": 182.514
+    },
+    "latency_wall_ms": {
+      "mean": 77.182,
+      "median": 64.463,
+      "p95": 199.109
+    },
+    "raw_candidates": {
+      "mean": 269.694,
+      "median": 272.0,
+      "p95": 520.0
+    },
+    "accepted_candidates": {
+      "mean": 5.323,
+      "median": 4.0,
+      "p95": 11.95
+    },
+    "target_short_side_px": {
+      "mean": 45.571,
+      "median": 37.0,
+      "p95": 63.2
+    }
+  },
+  "note": "glyph_policy runs the old Policy only on scores >= 0.82. old_with_glyph_rank passes approved legacy names and their confidence to the new ranker. glyph_rank uses the new ranker and candidates without confidence filtering. gt_reference uses a target crop drawn from the same image solely as an upper-bound diagnostic. The policy never sees it. Center coverage does not measure selection. Secondary scales use area resampling.",
+  "sha256": {
+    "icons.onnx": "aa2ab4e7f6a88952d35f3bb2df3e1f378deb82713ab21352ae56d1db931e7616",
+    "glyphs.onnx": "b7a255b87de3b2bf5f1a92f899fd56ba77ba23b6862272f91eb77ebf6e5f5cef",
+    "glyphs.py": "3371a4e6cc26e3bdf3df580f7f111046442105907f5405de1c4c1d09418d0b4d",
+    "glyph_vocab.py": "527a2835512752e24c7709e3ae07b7cbe976103b98187410df2f10a6baf8a20d",
+    "glyph_contours.py": "4735e8a9b19ebe33e75798cfac577f15299823f096be35e3c737fe101f993090"
+  },
+  "paired": [
+    {
+      "scale": 1.0,
+      "images": 62,
+      "counts": {
+        "tasks": 63,
+        "old_with_glyph_rank_at_1": 21,
+        "old_with_glyph_rank_at_3": 25,
+        "old_with_glyph_rank_at_5": 27,
+        "old_with_glyph_rank_at_10": 29,
+        "old_with_glyph_rank_at_30": 30,
+        "old_with_glyph_rank_at_80": 30,
+        "old_with_glyph_rank_at_180": 30,
+        "old_with_glyph_rank_any": 30,
+        "old_policy_at_1": 18,
+        "old_policy_at_3": 26,
+        "old_policy_at_5": 29,
+        "old_policy_at_10": 29,
+        "old_policy_at_30": 30,
+        "old_policy_at_80": 30,
+        "old_policy_at_180": 30,
+        "old_policy_any": 30,
+        "old_candidates_at_1": 11,
+        "old_candidates_at_3": 19,
+        "old_candidates_at_5": 25,
+        "old_candidates_at_10": 29,
+        "old_candidates_at_30": 30,
+        "old_candidates_at_80": 30,
+        "old_candidates_at_180": 30,
+        "old_candidates_any": 30,
+        "glyph_policy_at_1": 22,
+        "glyph_policy_at_3": 27,
+        "glyph_policy_at_5": 27,
+        "glyph_policy_at_10": 27,
+        "glyph_policy_at_30": 27,
+        "glyph_policy_at_80": 27,
+        "glyph_policy_at_180": 27,
+        "glyph_policy_any": 27,
+        "glyph_confident_at_1": 11,
+        "glyph_confident_at_3": 15,
+        "glyph_confident_at_5": 20,
+        "glyph_confident_at_10": 26,
+        "glyph_confident_at_30": 27,
+        "glyph_confident_at_80": 27,
+        "glyph_confident_at_180": 27,
+        "glyph_confident_any": 27,
+        "glyph_candidates_at_1": 12,
+        "glyph_candidates_at_3": 20,
+        "glyph_candidates_at_5": 32,
+        "glyph_candidates_at_10": 45,
+        "glyph_candidates_at_30": 55,
+        "glyph_candidates_at_80": 59,
+        "glyph_candidates_at_180": 62,
+        "glyph_candidates_any": 62,
+        "glyph_rank_at_1": 29,
+        "glyph_rank_at_3": 35,
+        "glyph_rank_at_5": 40,
+        "glyph_rank_at_10": 47,
+        "glyph_rank_at_30": 55,
+        "glyph_rank_at_80": 59,
+        "glyph_rank_at_180": 62,
+        "glyph_rank_any": 62,
+        "glyph_iou25": 25,
+        "glyph_iou50": 10,
+        "unique_mention": 33,
+        "gt_other": 26,
+        "gt_accepted": 18,
+        "gt_top1_unique_mention": 14,
+        "gt_top5_unique_mention": 16,
+        "gt_reference_at_1": 45,
+        "gt_reference_at_3": 48,
+        "gt_reference_at_5": 49,
+        "gt_reference_at_10": 51,
+        "gt_reference_at_30": 56,
+        "gt_reference_at_80": 60,
+        "gt_reference_at_180": 62,
+        "gt_reference_any": 62
+      },
+      "paired_top1": {
+        "old_0_new_0": 31,
+        "old_0_new_1": 14,
+        "old_1_new_1": 15,
+        "old_1_new_0": 3,
+        "two_sided_exact_p_descriptive": 0.012726
+      },
+      "latency_ms": {
+        "old_scan_cpu": {
+          "mean": 65.176,
+          "median": 50.953,
+          "p95": 146.879
+        },
+        "old_scan_wall": {
+          "mean": 67.285,
+          "median": 50.955,
+          "p95": 150.034
+        },
+        "glyph_scan_cpu": {
+          "mean": 42.566,
+          "median": 41.031,
+          "p95": 83.05
+        },
+        "glyph_scan_wall": {
+          "mean": 42.956,
+          "median": 41.348,
+          "p95": 83.651
+        },
+        "old_rank_cpu": {
+          "mean": 0.662,
+          "median": 0.304,
+          "p95": 2.073
+        },
+        "glyph_rank_cpu": {
+          "mean": 0.488,
+          "median": 0.431,
+          "p95": 1.109
+        }
+      },
+      "candidates": {
+        "old": {
+          "mean": 5.323,
+          "median": 4.0,
+          "p95": 11.95
+        },
+        "new": {
+          "mean": 123.613,
+          "median": 176.5,
+          "p95": 180.0
+        },
+        "new_confident": {
+          "mean": 5.468,
+          "median": 5.0,
+          "p95": 11.95
+        }
+      }
+    },
+    {
+      "scale": 0.7,
+      "images": 62,
+      "counts": {
+        "tasks": 63,
+        "old_with_glyph_rank_at_1": 20,
+        "old_with_glyph_rank_at_3": 25,
+        "old_with_glyph_rank_at_5": 25,
+        "old_with_glyph_rank_at_10": 25,
+        "old_with_glyph_rank_at_30": 25,
+        "old_with_glyph_rank_at_80": 25,
+        "old_with_glyph_rank_at_180": 25,
+        "old_with_glyph_rank_any": 25,
+        "old_policy_at_1": 21,
+        "old_policy_at_3": 24,
+        "old_policy_at_5": 24,
+        "old_policy_at_10": 25,
+        "old_policy_at_30": 25,
+        "old_policy_at_80": 25,
+        "old_policy_at_180": 25,
+        "old_policy_any": 25,
+        "old_candidates_at_1": 11,
+        "old_candidates_at_3": 18,
+        "old_candidates_at_5": 24,
+        "old_candidates_at_10": 25,
+        "old_candidates_at_30": 25,
+        "old_candidates_at_80": 25,
+        "old_candidates_at_180": 25,
+        "old_candidates_any": 25,
+        "glyph_policy_at_1": 16,
+        "glyph_policy_at_3": 17,
+        "glyph_policy_at_5": 17,
+        "glyph_policy_at_10": 17,
+        "glyph_policy_at_30": 17,
+        "glyph_policy_at_80": 17,
+        "glyph_policy_at_180": 17,
+        "glyph_policy_any": 17,
+        "glyph_confident_at_1": 7,
+        "glyph_confident_at_3": 11,
+        "glyph_confident_at_5": 14,
+        "glyph_confident_at_10": 17,
+        "glyph_confident_at_30": 17,
+        "glyph_confident_at_80": 17,
+        "glyph_confident_at_180": 17,
+        "glyph_confident_any": 17,
+        "glyph_candidates_at_1": 8,
+        "glyph_candidates_at_3": 21,
+        "glyph_candidates_at_5": 33,
+        "glyph_candidates_at_10": 44,
+        "glyph_candidates_at_30": 54,
+        "glyph_candidates_at_80": 61,
+        "glyph_candidates_at_180": 63,
+        "glyph_candidates_any": 63,
+        "glyph_rank_at_1": 30,
+        "glyph_rank_at_3": 36,
+        "glyph_rank_at_5": 41,
+        "glyph_rank_at_10": 48,
+        "glyph_rank_at_30": 56,
+        "glyph_rank_at_80": 62,
+        "glyph_rank_at_180": 63,
+        "glyph_rank_any": 63,
+        "glyph_iou25": 34,
+        "glyph_iou50": 7,
+        "unique_mention": 33,
+        "gt_other": 29,
+        "gt_accepted": 18,
+        "gt_top1_unique_mention": 12,
+        "gt_top5_unique_mention": 16,
+        "gt_reference_at_1": 47,
+        "gt_reference_at_3": 51,
+        "gt_reference_at_5": 53,
+        "gt_reference_at_10": 55,
+        "gt_reference_at_30": 57,
+        "gt_reference_at_80": 62,
+        "gt_reference_at_180": 63,
+        "gt_reference_any": 63
+      },
+      "paired_top1": {
+        "old_0_new_0": 31,
+        "old_1_new_1": 19,
+        "old_0_new_1": 11,
+        "old_1_new_0": 2,
+        "two_sided_exact_p_descriptive": 0.022461
+      },
+      "latency_ms": {
+        "old_scan_cpu": {
+          "mean": 39.006,
+          "median": 25.918,
+          "p95": 77.441
+        },
+        "old_scan_wall": {
+          "mean": 39.354,
+          "median": 26.164,
+          "p95": 77.455
+        },
+        "glyph_scan_cpu": {
+          "mean": 25.011,
+          "median": 24.021,
+          "p95": 52.703
+        },
+        "glyph_scan_wall": {
+          "mean": 25.102,
+          "median": 24.248,
+          "p95": 52.708
+        },
+        "old_rank_cpu": {
+          "mean": 0.319,
+          "median": 0.273,
+          "p95": 0.601
+        },
+        "glyph_rank_cpu": {
+          "mean": 0.334,
+          "median": 0.354,
+          "p95": 0.596
+        }
+      },
+      "candidates": {
+        "old": {
+          "mean": 3.5,
+          "median": 3.0,
+          "p95": 8.95
+        },
+        "new": {
+          "mean": 100.161,
+          "median": 102.5,
+          "p95": 180.0
+        },
+        "new_confident": {
+          "mean": 3.823,
+          "median": 3.0,
+          "p95": 9.95
+        }
+      }
+    },
+    {
+      "scale": 0.5,
+      "images": 62,
+      "counts": {
+        "tasks": 63,
+        "old_with_glyph_rank_at_1": 14,
+        "old_with_glyph_rank_at_3": 18,
+        "old_with_glyph_rank_at_5": 18,
+        "old_with_glyph_rank_at_10": 19,
+        "old_with_glyph_rank_at_30": 19,
+        "old_with_glyph_rank_at_80": 19,
+        "old_with_glyph_rank_at_180": 19,
+        "old_with_glyph_rank_any": 19,
+        "old_policy_at_1": 15,
+        "old_policy_at_3": 18,
+        "old_policy_at_5": 18,
+        "old_policy_at_10": 19,
+        "old_policy_at_30": 19,
+        "old_policy_at_80": 19,
+        "old_policy_at_180": 19,
+        "old_policy_any": 19,
+        "old_candidates_at_1": 6,
+        "old_candidates_at_3": 15,
+        "old_candidates_at_5": 18,
+        "old_candidates_at_10": 19,
+        "old_candidates_at_30": 19,
+        "old_candidates_at_80": 19,
+        "old_candidates_at_180": 19,
+        "old_candidates_any": 19,
+        "glyph_policy_at_1": 17,
+        "glyph_policy_at_3": 17,
+        "glyph_policy_at_5": 17,
+        "glyph_policy_at_10": 17,
+        "glyph_policy_at_30": 17,
+        "glyph_policy_at_80": 17,
+        "glyph_policy_at_180": 17,
+        "glyph_policy_any": 17,
+        "glyph_confident_at_1": 7,
+        "glyph_confident_at_3": 12,
+        "glyph_confident_at_5": 16,
+        "glyph_confident_at_10": 17,
+        "glyph_confident_at_30": 17,
+        "glyph_confident_at_80": 17,
+        "glyph_confident_at_180": 17,
+        "glyph_confident_any": 17,
+        "glyph_candidates_at_1": 7,
+        "glyph_candidates_at_3": 24,
+        "glyph_candidates_at_5": 36,
+        "glyph_candidates_at_10": 44,
+        "glyph_candidates_at_30": 56,
+        "glyph_candidates_at_80": 61,
+        "glyph_candidates_at_180": 62,
+        "glyph_candidates_any": 62,
+        "glyph_rank_at_1": 29,
+        "glyph_rank_at_3": 36,
+        "glyph_rank_at_5": 43,
+        "glyph_rank_at_10": 49,
+        "glyph_rank_at_30": 57,
+        "glyph_rank_at_80": 61,
+        "glyph_rank_at_180": 62,
+        "glyph_rank_any": 62,
+        "glyph_iou25": 48,
+        "glyph_iou50": 18,
+        "unique_mention": 33,
+        "gt_other": 32,
+        "gt_accepted": 15,
+        "gt_top1_unique_mention": 12,
+        "gt_top5_unique_mention": 19,
+        "gt_reference_at_1": 50,
+        "gt_reference_at_3": 52,
+        "gt_reference_at_5": 54,
+        "gt_reference_at_10": 58,
+        "gt_reference_at_30": 59,
+        "gt_reference_at_80": 61,
+        "gt_reference_at_180": 62,
+        "gt_reference_any": 62
+      },
+      "paired_top1": {
+        "old_0_new_0": 32,
+        "old_1_new_1": 13,
+        "old_0_new_1": 16,
+        "old_1_new_0": 2,
+        "two_sided_exact_p_descriptive": 0.001312
+      },
+      "latency_ms": {
+        "old_scan_cpu": {
+          "mean": 21.161,
+          "median": 19.479,
+          "p95": 41.206
+        },
+        "old_scan_wall": {
+          "mean": 21.188,
+          "median": 19.481,
+          "p95": 41.208
+        },
+        "glyph_scan_cpu": {
+          "mean": 24.762,
+          "median": 16.298,
+          "p95": 35.906
+        },
+        "glyph_scan_wall": {
+          "mean": 24.999,
+          "median": 16.303,
+          "p95": 35.912
+        },
+        "old_rank_cpu": {
+          "mean": 0.252,
+          "median": 0.202,
+          "p95": 0.8
+        },
+        "glyph_rank_cpu": {
+          "mean": 0.272,
+          "median": 0.258,
+          "p95": 0.595
+        }
+      },
+      "candidates": {
+        "old": {
+          "mean": 2.629,
+          "median": 2.0,
+          "p95": 7.95
+        },
+        "new": {
+          "mean": 74.339,
+          "median": 75.5,
+          "p95": 160.85
+        },
+        "new_confident": {
+          "mean": 3.258,
+          "median": 2.0,
+          "p95": 8.0
+        }
+      }
+    }
+  ]
+}

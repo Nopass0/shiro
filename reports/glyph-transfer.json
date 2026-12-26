@@ -1,0 +1,66 @@
+{
+  "scope": "Post-freeze diagnostic, not a hidden benchmark. Each of 24 fictional Office Web train scenes has one 12-button translucent panel. 24 Russian requests are hand-authored examples. Background controls may be plausible alternatives and count as misses. Drawing references use another held variant of the same class. No OCR, no panel geometry passed to either model.",
+  "seed": 5823,
+  "scenes": 24,
+  "unique_requests": 24,
+  "frozen": {
+    "glyphs.onnx": "b7a255b87de3b2bf5f1a92f899fd56ba77ba23b6862272f91eb77ebf6e5f5cef",
+    "glyphs.py": "3371a4e6cc26e3bdf3df580f7f111046442105907f5405de1c4c1d09418d0b4d",
+    "glyph_contours.py": "4735e8a9b19ebe33e75798cfac577f15299823f096be35e3c737fe101f993090",
+    "glyph_vocab.py": "527a2835512752e24c7709e3ae07b7cbe976103b98187410df2f10a6baf8a20d"
+  },
+  "all": {
+    "n": 288,
+    "covered_old": 258,
+    "covered_new": 232,
+    "old_ru_at_1": 124,
+    "new_ru_at_1": 132,
+    "new_ru_at_5": 169,
+    "old_canonical_at_1": 249,
+    "new_canonical_at_1": 221,
+    "new_canonical_at_5": 227,
+    "alternate_drawing_at_1": 168,
+    "alternate_drawing_at_5": 215
+  },
+  "by_size": {
+    "10": {
+      "n": 96,
+      "covered_old": 81,
+      "covered_new": 46,
+      "old_ru_at_1": 38,
+      "new_ru_at_1": 19,
+      "new_ru_at_5": 32,
+      "old_canonical_at_1": 80,
+      "new_canonical_at_1": 41,
+      "new_canonical_at_5": 44,
+      "alternate_drawing_at_1": 30,
+      "alternate_drawing_at_5": 41
+    },
+    "14": {
+      "n": 96,
+      "covered_old": 88,
+      "covered_new": 91,
+      "old_ru_at_1": 44,
+      "new_ru_at_1": 55,
+      "new_ru_at_5": 65,
+      "old_canonical_at_1": 84,
+      "new_canonical_at_1": 87,
+      "new_canonical_at_5": 90,
+      "alternate_drawing_at_1": 65,
+      "alternate_drawing_at_5": 86
+    },
+    "20": {
+      "n": 96,
+      "covered_old": 89,
+      "covered_new": 95,
+      "old_ru_at_1": 42,
+      "new_ru_at_1": 58,
+      "new_ru_at_5": 72,
+      "old_canonical_at_1": 85,
+      "new_canonical_at_1": 93,
+      "new_canonical_at_5": 93,
+      "alternate_drawing_at_1": 73,
+      "alternate_drawing_at_5": 88
+    }
+  }
+}

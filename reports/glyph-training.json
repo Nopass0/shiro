@@ -1,0 +1,383 @@
+{
+  "cpu_threads": 1,
+  "seed": 803,
+  "batch": 112,
+  "learning_rate": 0.0033,
+  "steps": 4100,
+  "best_step": 3750,
+  "train": 23227,
+  "dual_geometry": true,
+  "n_classes": 191,
+  "n_parameters": 164447,
+  "source_fluent_sha256": "480f00b88a01e901091be5fe3dfa2aeece46d3ad31da68414327a7e6161b0183",
+  "training_samples": {
+    "svg": 2790,
+    "atlas": 19237,
+    "neg": 1200
+  },
+  "dev_split": "Fluent size 24 and OS-Atlas group hash modulo 10 in {8,9}; exact OS-Atlas duplicate crops removed. Unmapped labels are weak negatives, not confirmed background.",
+  "history": [
+    {
+      "step": 1,
+      "loss": 5.3924,
+      "svg": {
+        "n": 601,
+        "top1": 0.0,
+        "top5": 0.01997,
+        "unmapped": 0,
+        "high_score_unmapped": 0.0
+      },
+      "atlas": {
+        "n": 240,
+        "top1": 0.0,
+        "top5": 0.12917,
+        "unmapped": 1430,
+        "high_score_unmapped": 0.0
+      },
+      "cpu_seconds": 0.26
+    },
+    {
+      "step": 50,
+      "loss": 3.6488,
+      "svg": {
+        "n": 601,
+        "top1": 0.13977,
+        "top5": 0.37105,
+        "unmapped": 0,
+        "high_score_unmapped": 0.0
+      },
+      "atlas": {
+        "n": 240,
+        "top1": 0.05,
+        "top5": 0.38333,
+        "unmapped": 1430,
+        "high_score_unmapped": 0.0
+      },
+      "cpu_seconds": 3.73
+    },
+    {
+      "step": 250,
+      "loss": 1.6827,
+      "svg": {
+        "n": 601,
+        "top1": 0.7005,
+        "top5": 0.90017,
+        "unmapped": 0,
+        "high_score_unmapped": 0.0
+      },
+      "atlas": {
+        "n": 240,
+        "top1": 0.3375,
+        "top5": 0.62917,
+        "unmapped": 1430,
+        "high_score_unmapped": 0.02657
+      },
+      "cpu_seconds": 18.02
+    },
+    {
+      "step": 500,
+      "loss": 0.9414,
+      "svg": {
+        "n": 601,
+        "top1": 0.87687,
+        "top5": 0.97671,
+        "unmapped": 0,
+        "high_score_unmapped": 0.0
+      },
+      "atlas": {
+        "n": 240,
+        "top1": 0.4625,
+        "top5": 0.74167,
+        "unmapped": 1430,
+        "high_score_unmapped": 0.03986
+      },
+      "cpu_seconds": 34.09
+    },
+    {
+      "step": 750,
+      "loss": 0.7405,
+      "svg": {
+        "n": 601,
+        "top1": 0.91514,
+        "top5": 0.99334,
+        "unmapped": 0,
+        "high_score_unmapped": 0.0
+      },
+      "atlas": {
+        "n": 240,
+        "top1": 0.5125,
+        "top5": 0.76667,
+        "unmapped": 1430,
+        "high_score_unmapped": 0.04685
+      },
+      "cpu_seconds": 49.87
+    },
+    {
+      "step": 1000,
+      "loss": 1.0902,
+      "svg": {
+        "n": 601,
+        "top1": 0.92679,
+        "top5": 0.99501,
+        "unmapped": 0,
+        "high_score_unmapped": 0.0
+      },
+      "atlas": {
+        "n": 240,
+        "top1": 0.54167,
+        "top5": 0.82083,
+        "unmapped": 1430,
+        "high_score_unmapped": 0.03706
+      },
+      "cpu_seconds": 71.29
+    },
+    {
+      "step": 1250,
+      "loss": 0.8138,
+      "svg": {
+        "n": 601,
+        "top1": 0.94676,
+        "top5": 0.99834,
+        "unmapped": 0,
+        "high_score_unmapped": 0.0
+      },
+      "atlas": {
+        "n": 240,
+        "top1": 0.57083,
+        "top5": 0.8125,
+        "unmapped": 1430,
+        "high_score_unmapped": 0.04336
+      },
+      "cpu_seconds": 88.18
+    },
+    {
+      "step": 1500,
+      "loss": 0.5973,
+      "svg": {
+        "n": 601,
+        "top1": 0.95341,
+        "top5": 0.99501,
+        "unmapped": 0,
+        "high_score_unmapped": 0.0
+      },
+      "atlas": {
+        "n": 240,
+        "top1": 0.59167,
+        "top5": 0.83333,
+        "unmapped": 1430,
+        "high_score_unmapped": 0.04685
+      },
+      "cpu_seconds": 104.13
+    },
+    {
+      "step": 1750,
+      "loss": 0.7276,
+      "svg": {
+        "n": 601,
+        "top1": 0.9401,
+        "top5": 1.0,
+        "unmapped": 0,
+        "high_score_unmapped": 0.0
+      },
+      "atlas": {
+        "n": 240,
+        "top1": 0.61667,
+        "top5": 0.84583,
+        "unmapped": 1430,
+        "high_score_unmapped": 0.04266
+      },
+      "cpu_seconds": 119.87
+    },
+    {
+      "step": 2000,
+      "loss": 0.3698,
+      "svg": {
+        "n": 601,
+        "top1": 0.95341,
+        "top5": 1.0,
+        "unmapped": 0,
+        "high_score_unmapped": 0.0
+      },
+      "atlas": {
+        "n": 240,
+        "top1": 0.6125,
+        "top5": 0.85417,
+        "unmapped": 1430,
+        "high_score_unmapped": 0.04755
+      },
+      "cpu_seconds": 135.17
+    },
+    {
+      "step": 2250,
+      "loss": 0.521,
+      "svg": {
+        "n": 601,
+        "top1": 0.96339,
+        "top5": 1.0,
+        "unmapped": 0,
+        "high_score_unmapped": 0.0
+      },
+      "atlas": {
+        "n": 240,
+        "top1": 0.6,
+        "top5": 0.85833,
+        "unmapped": 1430,
+        "high_score_unmapped": 0.03706
+      },
+      "cpu_seconds": 150.18
+    },
+    {
+      "step": 2500,
+      "loss": 0.5925,
+      "svg": {
+        "n": 601,
+        "top1": 0.96339,
+        "top5": 1.0,
+        "unmapped": 0,
+        "high_score_unmapped": 0.0
+      },
+      "atlas": {
+        "n": 240,
+        "top1": 0.68333,
+        "top5": 0.85833,
+        "unmapped": 1430,
+        "high_score_unmapped": 0.05105
+      },
+      "cpu_seconds": 165.26
+    },
+    {
+      "step": 2750,
+      "loss": 0.3531,
+      "svg": {
+        "n": 601,
+        "top1": 0.97005,
+        "top5": 1.0,
+        "unmapped": 0,
+        "high_score_unmapped": 0.0
+      },
+      "atlas": {
+        "n": 240,
+        "top1": 0.69167,
+        "top5": 0.85,
+        "unmapped": 1430,
+        "high_score_unmapped": 0.04406
+      },
+      "cpu_seconds": 191.7
+    },
+    {
+      "step": 3000,
+      "loss": 0.3339,
+      "svg": {
+        "n": 601,
+        "top1": 0.98003,
+        "top5": 1.0,
+        "unmapped": 0,
+        "high_score_unmapped": 0.0
+      },
+      "atlas": {
+        "n": 240,
+        "top1": 0.67083,
+        "top5": 0.85,
+        "unmapped": 1430,
+        "high_score_unmapped": 0.04476
+      },
+      "cpu_seconds": 210.7
+    },
+    {
+      "step": 3250,
+      "loss": 0.3948,
+      "svg": {
+        "n": 601,
+        "top1": 0.97338,
+        "top5": 1.0,
+        "unmapped": 0,
+        "high_score_unmapped": 0.0
+      },
+      "atlas": {
+        "n": 240,
+        "top1": 0.6625,
+        "top5": 0.85,
+        "unmapped": 1430,
+        "high_score_unmapped": 0.03706
+      },
+      "cpu_seconds": 227.24
+    },
+    {
+      "step": 3500,
+      "loss": 0.322,
+      "svg": {
+        "n": 601,
+        "top1": 0.9817,
+        "top5": 1.0,
+        "unmapped": 0,
+        "high_score_unmapped": 0.0
+      },
+      "atlas": {
+        "n": 240,
+        "top1": 0.675,
+        "top5": 0.85833,
+        "unmapped": 1430,
+        "high_score_unmapped": 0.02867
+      },
+      "cpu_seconds": 244.5
+    },
+    {
+      "step": 3750,
+      "loss": 0.2758,
+      "svg": {
+        "n": 601,
+        "top1": 0.98003,
+        "top5": 1.0,
+        "unmapped": 0,
+        "high_score_unmapped": 0.0
+      },
+      "atlas": {
+        "n": 240,
+        "top1": 0.6875,
+        "top5": 0.85833,
+        "unmapped": 1430,
+        "high_score_unmapped": 0.02587
+      },
+      "cpu_seconds": 261.77
+    },
+    {
+      "step": 4000,
+      "loss": 0.4232,
+      "svg": {
+        "n": 601,
+        "top1": 0.98003,
+        "top5": 1.0,
+        "unmapped": 0,
+        "high_score_unmapped": 0.0
+      },
+      "atlas": {
+        "n": 240,
+        "top1": 0.67917,
+        "top5": 0.8625,
+        "unmapped": 1430,
+        "high_score_unmapped": 0.03636
+      },
+      "cpu_seconds": 282.59
+    },
+    {
+      "step": 4100,
+      "loss": 0.3673,
+      "svg": {
+        "n": 601,
+        "top1": 0.97837,
+        "top5": 1.0,
+        "unmapped": 0,
+        "high_score_unmapped": 0.0
+      },
+      "atlas": {
+        "n": 240,
+        "top1": 0.69167,
+        "top5": 0.85833,
+        "unmapped": 1430,
+        "high_score_unmapped": 0.03007
+      },
+      "cpu_seconds": 290.3
+    }
+  ],
+  "sha256": "b7a255b87de3b2bf5f1a92f899fd56ba77ba23b6862272f91eb77ebf6e5f5cef"
+}
