@@ -130,6 +130,27 @@ class Camera:
 
         from .panel import Panel, photo_box, polygon, rectify
 
+        if packet.get("op") == "prepare_watch":
+            from .ocr import OCR
+            from .watch import Watch
+
+            if set(packet) - {"cmd", "op", "seq"}:
+                raise ValueError("warm-up payload")
+            if self.watcher is None:
+                self.watcher = Watch(self.models, self.confirm)
+            if cancel():
+                raise Cancelled()
+            if self.reader is None:
+                self.reader = OCR(self.base, threads=1)
+            # Allocate kernels on a blank image only. Never acquire or retain
+            # samples from the user's window for this operation.
+            self.watcher.index.reader.read(
+                np.zeros((32, 96), np.uint8), [(0, 0, 96, 32)]
+            )
+            if cancel():
+                raise Cancelled()
+            self.reader.read(np.zeros((32, 96, 3), np.uint8), [(0, 0, 96, 32)])
+            return {"op": "prepare_watch", "error": None}
         if packet.get("op") == "watch":
             from .watch import Watch
 
@@ -309,7 +330,7 @@ class CameraLink:
                     self.reset_needed = True
                     self.gate.notify()
                 return
-            if op not in ("inspect", "calibrate", "watch"):
+            if op not in ("inspect", "calibrate", "watch", "prepare_watch"):
                 raise ValueError("operation")
             self.cancelled.set()
             self.cancelled = threading.Event()
@@ -359,6 +380,11 @@ class CameraLink:
                 "error": "Не удалось прочитать кадр. Проверь локальные модели камеры и распознавания."
             }
         if not flag.is_set():
+            if packet.get("op") == "prepare_watch" and "op" not in result:
+                result = {
+                    "op": "prepare_watch",
+                    "error": "Не удалось подготовить модель экрана.",
+                }
             if packet.get("op") == "watch" and "op" not in result:
                 from .watch import verdict
 

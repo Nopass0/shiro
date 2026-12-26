@@ -225,6 +225,7 @@ impl Watch {
                         go=primary(ui,"Начать просмотр");
                     });
                     if !ready{ui.label(text("Жду готовности локального движка.",13.,AMBER));}
+                    else if self.init.pending {ui.label(text("Готовлю модели. Кадры окна пока не нужны.",13.,MUTE));}
                 });
                 card(TURQ,10).show(ui,|ui|{
                     ui.set_min_width(ui.available_width());

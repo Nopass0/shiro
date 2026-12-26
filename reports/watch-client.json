@@ -3,14 +3,28 @@
   "physical_windows_desktop_tested": false,
   "camera_or_microphone_used": false,
   "cpu_affinity_logical_cores": 1,
-  "rust_client_tests": {"target": "host Linux", "passed": 162, "failed": 0, "ignored": 23, "watch_standard_tests": 9, "watch_ipc_invoked_separately": true},
+  "rust_client_tests": {
+    "target": "host Linux",
+    "passed": 166,
+    "failed": 0,
+    "ignored": 24,
+    "watch_standard_tests": 12,
+    "watch_ipc_invoked_separately": true,
+    "camera_idle_guard_included": true
+  },
   "ipc": {
     "host": "Linux",
     "test": "watch::tests::watch_live_ipc",
     "path": "Rust request -> local Python worker -> camera/watch -> Rust validation",
     "charts": "tests/watch/charts.py",
-    "frame_size": [560, 368],
-    "themes": ["light", "dark"],
+    "frame_size": [
+      560,
+      368
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ],
     "layouts": 4,
     "count": 24,
     "unambiguous": 16,
@@ -20,7 +34,11 @@
     "correctly_withheld": 8,
     "incorrect_click_proposals": 0,
     "native_clicks_attempted": 0,
-    "worker_reported_ms": {"first": 1785, "median_upper": 111, "p95": 895},
+    "worker_reported_ms": {
+      "first": 1785,
+      "median_upper": 111,
+      "p95": 895
+    },
     "timing_definition": "Milliseconds returned by the worker on the original 24 charts. Sorted zero-based samples 12 and 22. Excludes request transmission and UI drawing.",
     "limitations": "Regression suite, not held out. The similar-label cases informed changes to recognition. Internal OCR alone is insufficient for a click."
   },
@@ -39,25 +57,99 @@
       "fresh_f8_required": true
     },
     "fixture": "bench/windows/watch.c",
-    "fixture_window_size": [446, 528],
-    "shiro_client_size": [892, 832],
+    "fixture_window_size": [
+      446,
+      528
+    ],
+    "shiro_client_size": [
+      892,
+      832
+    ],
     "observation_source": "Native client counters, captured UI frames and fixture counters. Samples from development and acceptance runs, not throughput guarantees.",
     "sampled_runs": [
-      {"scenario": "first OCR", "preview_fps": 3.6, "capture_ms": 12, "worker_ms": 2755, "round_trip_ms": 2801},
-      {"scenario": "reordered", "preview_fps": 3.6, "capture_ms": 13, "worker_ms": 153, "round_trip_ms": 213},
-      {"scenario": "numbered distractors", "preview_fps": 3.7, "capture_ms": 7, "worker_ms": 794, "round_trip_ms": 838, "frames_so_far": 91, "ocr_requests_so_far": 5},
-      {"scenario": "only longer label", "preview_fps": 3.7, "capture_ms": 12, "worker_ms": 190, "round_trip_ms": 221},
-      {"scenario": "duplicate", "preview_fps": 3.5, "capture_ms": 19, "worker_ms": 47, "round_trip_ms": 116},
-      {"scenario": "recorded first OCR", "preview_fps": 4.0, "capture_ms": 13, "worker_ms": 2605, "round_trip_ms": 2697},
-      {"scenario": "recorded numbered distractors", "preview_fps": 3.9, "capture_ms": 10, "worker_ms": 1289, "round_trip_ms": 1378}
+      {
+        "scenario": "first OCR",
+        "preview_fps": 3.6,
+        "capture_ms": 12,
+        "worker_ms": 2755,
+        "round_trip_ms": 2801
+      },
+      {
+        "scenario": "reordered",
+        "preview_fps": 3.6,
+        "capture_ms": 13,
+        "worker_ms": 153,
+        "round_trip_ms": 213
+      },
+      {
+        "scenario": "numbered distractors",
+        "preview_fps": 3.7,
+        "capture_ms": 7,
+        "worker_ms": 794,
+        "round_trip_ms": 838,
+        "frames_so_far": 91,
+        "ocr_requests_so_far": 5
+      },
+      {
+        "scenario": "only longer label",
+        "preview_fps": 3.7,
+        "capture_ms": 12,
+        "worker_ms": 190,
+        "round_trip_ms": 221
+      },
+      {
+        "scenario": "duplicate",
+        "preview_fps": 3.5,
+        "capture_ms": 19,
+        "worker_ms": 47,
+        "round_trip_ms": 116
+      },
+      {
+        "scenario": "recorded first OCR",
+        "preview_fps": 4.0,
+        "capture_ms": 13,
+        "worker_ms": 2605,
+        "round_trip_ms": 2697
+      },
+      {
+        "scenario": "recorded numbered distractors",
+        "preview_fps": 3.9,
+        "capture_ms": 10,
+        "worker_ms": 1289,
+        "round_trip_ms": 1378
+      }
     ],
     "verified_f10_trials": [
-      {"case": "exact with two numbered distractors, upper right", "correct_clicks": 1, "wrong_clicks": 0},
-      {"case": "exact with two numbered distractors, lower left, one-view permission", "correct_clicks": 1, "wrong_clicks": 0},
-      {"case": "exact with two numbered distractors, lower left, recorded", "correct_clicks": 1, "wrong_clicks": 0},
-      {"case": "only longer label", "correct_clicks": 0, "wrong_clicks": 0},
-      {"case": "duplicate", "correct_clicks": 0, "wrong_clicks": 0},
-      {"case": "label moved after hover", "correct_clicks": 0, "wrong_clicks": 0}
+      {
+        "case": "exact with two numbered distractors, upper right",
+        "correct_clicks": 1,
+        "wrong_clicks": 0
+      },
+      {
+        "case": "exact with two numbered distractors, lower left, one-view permission",
+        "correct_clicks": 1,
+        "wrong_clicks": 0
+      },
+      {
+        "case": "exact with two numbered distractors, lower left, recorded",
+        "correct_clicks": 1,
+        "wrong_clicks": 0
+      },
+      {
+        "case": "only longer label",
+        "correct_clicks": 0,
+        "wrong_clicks": 0
+      },
+      {
+        "case": "duplicate",
+        "correct_clicks": 0,
+        "wrong_clicks": 0
+      },
+      {
+        "case": "label moved after hover",
+        "correct_clicks": 0,
+        "wrong_clicks": 0
+      }
     ],
     "verified_stops": [
       "F9, general screenshot permission remains off",
@@ -70,12 +162,374 @@
     "video": {
       "file": "87-watch.mp4",
       "sha256": "c0391433ab4b126f0a0df5ffc189ea1d3082efae938db546ca0ce29ac9c9d33c",
-      "capture": "Continuous real-time capture, side labels identify the synthetic test and Wine. Recorded before the final stale-window badge reset.",
+      "capture": "Continuous real-time capture, side labels identify the synthetic test and Wine. Recorded before the final stale-window badge reset and stream startup optimization.",
       "audio": false,
-      "size": [1364, 866],
+      "size": [
+        1364,
+        866
+      ],
       "fps": 12,
       "frames": 665,
       "duration_seconds": 55.417
+    }
+  },
+  "processing_start": {
+    "test": "bench/watch_start.py",
+    "experiment": "Fresh interpreter, no profile. Time CameraLink on three synthetic 560x368 frames. Uses the packaged interpreter on Wine. Run after constructing Local, no screen capture, rendering or Rust serialization. No OS disk-cache flush.",
+    "trial_order": [
+      "cold",
+      "prepared",
+      "split",
+      "prepared",
+      "cold",
+      "overlap",
+      "cold",
+      "prepared",
+      "split"
+    ],
+    "interpretation": "Prepared first_ms starts after prepare_ms. Startup work is moved earlier. An immediate request can still pay for initialization. All modes check exact safe label and expected location.",
+    "split_definition": "Split isolates imports and model construction in the caller before dispatch. These separate runs are diagnostic. Their times are not additive with the fresh CameraLink timings.",
+    "same_definition": "Same frame immediately resubmitted. Shift moves labels and reuses readings when shape and region bytes still match.",
+    "linux": {
+      "cold": {
+        "samples": 3,
+        "median_ms": {
+          "first": 470.48,
+          "same": 4.68,
+          "shift": 33.47,
+          "next": 43.14
+        },
+        "first_samples_ms": [
+          470.48,
+          316.75,
+          522.9
+        ]
+      },
+      "prepared": {
+        "samples": 3,
+        "median_ms": {
+          "prepare": 262.13,
+          "first": 43.98,
+          "same": 6.55,
+          "shift": 23.57,
+          "next": 24.0
+        },
+        "first_samples_ms": [
+          43.98,
+          45.96,
+          29.66
+        ]
+      },
+      "split": {
+        "samples": 2,
+        "median_ms": {
+          "opencv_import": 98.8,
+          "watch_import": 2.17,
+          "watch_model": 11.52,
+          "ocr_load": 341.16,
+          "first": 94.03,
+          "same": 9.35,
+          "shift": 39.36,
+          "next": 41.12
+        },
+        "first_samples_ms": [
+          150.29,
+          37.77
+        ]
+      },
+      "overlap": {
+        "samples": 1,
+        "median_ms": {
+          "first": 217.55,
+          "same": 4.9,
+          "shift": 23.74,
+          "next": 30.92
+        },
+        "first_samples_ms": [
+          217.55
+        ]
+      }
+    },
+    "wine": {
+      "cold": {
+        "samples": 3,
+        "median_ms": {
+          "first": 1214.35,
+          "same": 6.88,
+          "shift": 32.44,
+          "next": 26.63
+        },
+        "first_samples_ms": [
+          1214.35,
+          747.43,
+          1970.12
+        ]
+      },
+      "prepared": {
+        "samples": 3,
+        "median_ms": {
+          "prepare": 766.24,
+          "first": 56.63,
+          "same": 6.57,
+          "shift": 27.19,
+          "next": 25.59
+        },
+        "first_samples_ms": [
+          79.59,
+          56.63,
+          36.27
+        ]
+      },
+      "split": {
+        "samples": 2,
+        "median_ms": {
+          "opencv_import": 429.32,
+          "watch_import": 12.09,
+          "watch_model": 23.45,
+          "ocr_load": 620.93,
+          "first": 62.02,
+          "same": 13.55,
+          "shift": 35.7,
+          "next": 29.94
+        },
+        "first_samples_ms": [
+          61.48,
+          62.57
+        ]
+      },
+      "overlap": {
+        "samples": 1,
+        "median_ms": {
+          "first": 966.9,
+          "same": 6.83,
+          "shift": 26.44,
+          "next": 25.57
+        },
+        "first_samples_ms": [
+          966.9
+        ]
+      }
+    }
+  },
+  "optimized_client": {
+    "release_sha256": "08232372857d7bef36d433a99dd8cff8fd7330cd1c41622847327f6aab8418de",
+    "previous_release_sha256": "10e98d50566ab525d1c7177119a5e1aef715f05782eed0fed5f03f74fbafe363",
+    "ipc_regression": {
+      "conditions": "Linux Rust client to live Python worker. Same 24 synthetic charts per process, no window capture or native clicks. Single run per mode.",
+      "watch_live_ipc": {
+        "correct": 16,
+        "withheld_negatives": 8,
+        "wrong_click_proposals": 0,
+        "worker_ms": {
+          "first": 361,
+          "median_upper": 89,
+          "p95": 367
+        }
+      },
+      "watch_prepared_ipc": {
+        "correct": 16,
+        "withheld_negatives": 8,
+        "wrong_click_proposals": 0,
+        "worker_ms": {
+          "prepare": 420,
+          "first": 244,
+          "median_upper": 100,
+          "p95": 244
+        }
+      }
+    },
+    "wine_regression": {
+      "environment": "Same synthetic fixture and single-core Wine environment as windows_executable. Each case below is an observed sample.",
+      "prepared_before_one_view_consent": true,
+      "no_window_pixels_during_preparation": true,
+      "first": {
+        "preview_fps": 5.3,
+        "capture_ms": 9,
+        "worker_ms": 203,
+        "round_trip_ms": 269
+      },
+      "reordered": {
+        "preview_fps": 5.4,
+        "capture_ms": 11,
+        "worker_ms": 72,
+        "round_trip_ms": 117
+      },
+      "only_longer_label": {
+        "preview_fps": 5.4,
+        "capture_ms": 18,
+        "worker_ms": 97,
+        "round_trip_ms": 137
+      },
+      "unchanged_negative_with_blink": {
+        "start": {
+          "frames": 81,
+          "queries": 3
+        },
+        "end": {
+          "frames": 126,
+          "queries": 3
+        }
+      },
+      "duplicate": {
+        "preview_fps": 5.3,
+        "capture_ms": 13,
+        "worker_ms": 390,
+        "round_trip_ms": 463,
+        "f10_clicks": 0
+      },
+      "exact_with_two_numbered_distractors": {
+        "preview_fps": 5.2,
+        "capture_ms": 13,
+        "worker_ms": 1023,
+        "round_trip_ms": 1092,
+        "f10_correct_clicks": 1,
+        "wrong_clicks": 0,
+        "one_view_consent_cleared": true
+      },
+      "moved_on_hover": {
+        "before_hover_found": true,
+        "f10_clicks": 0,
+        "window_binding_cleared": true
+      }
+    },
+    "ui_latency": {
+      "environment": "Wine, same fixture, shell, worker, models and logical CPU affinity. Fresh Shiro.exe and WatchLab.exe in each run. OS page cache retained. Existing isolated profile. No physical device.",
+      "protocol": "Open desktop, wait 8 s. F8 select lab, open stream, type query with 130 ms per character, grant one view and start. Read first UI counters at 4.25 s. Press F2 once to reorder, read counters after 1.52 s. Press F9 and verify return to inactive controls. Repeat in the trial order below.",
+      "meaning": "Round trip starts immediately after packing RGB, before client send. Ends after the answer passes Rust validation. No panel opening, user input, preheating, capture or final paint. FPS averages preview captures since starting. Timing values are single observations, noisy under software-rendered Wine.",
+      "all_found_exact_first_and_reordered": true,
+      "all_f9_stopped_streaming": true,
+      "before_median": {
+        "first": {
+          "preview_fps": 3.2,
+          "capture_ms": 13,
+          "worker_ms": 2771,
+          "round_trip_ms": 2880
+        },
+        "reordered": {
+          "preview_fps": 3.5,
+          "capture_ms": 18,
+          "worker_ms": 100,
+          "round_trip_ms": 165
+        }
+      },
+      "after_median": {
+        "first": {
+          "preview_fps": 4.8,
+          "capture_ms": 18,
+          "worker_ms": 229,
+          "round_trip_ms": 355
+        },
+        "reordered": {
+          "preview_fps": 4.8,
+          "capture_ms": 12,
+          "worker_ms": 118,
+          "round_trip_ms": 201
+        }
+      },
+      "samples": [
+        {
+          "trial": "before-1",
+          "first": {
+            "preview_fps": 3.2,
+            "capture_ms": 13,
+            "worker_ms": 2771,
+            "round_trip_ms": 2880
+          },
+          "reordered": {
+            "preview_fps": 3.3,
+            "capture_ms": 46,
+            "worker_ms": 100,
+            "round_trip_ms": 205
+          }
+        },
+        {
+          "trial": "after-1",
+          "first": {
+            "preview_fps": 4.1,
+            "capture_ms": 18,
+            "worker_ms": 164,
+            "round_trip_ms": 227
+          },
+          "reordered": {
+            "preview_fps": 4.6,
+            "capture_ms": 12,
+            "worker_ms": 118,
+            "round_trip_ms": 205
+          }
+        },
+        {
+          "trial": "after-2",
+          "first": {
+            "preview_fps": 4.8,
+            "capture_ms": 9,
+            "worker_ms": 250,
+            "round_trip_ms": 355
+          },
+          "reordered": {
+            "preview_fps": 4.9,
+            "capture_ms": 12,
+            "worker_ms": 96,
+            "round_trip_ms": 171
+          }
+        },
+        {
+          "trial": "before-2",
+          "first": {
+            "preview_fps": 3.2,
+            "capture_ms": 16,
+            "worker_ms": 3530,
+            "round_trip_ms": 3677
+          },
+          "reordered": {
+            "preview_fps": 3.5,
+            "capture_ms": 9,
+            "worker_ms": 99,
+            "round_trip_ms": 165
+          }
+        },
+        {
+          "trial": "before-3",
+          "first": {
+            "preview_fps": 3.6,
+            "capture_ms": 12,
+            "worker_ms": 1939,
+            "round_trip_ms": 2027
+          },
+          "reordered": {
+            "preview_fps": 3.8,
+            "capture_ms": 18,
+            "worker_ms": 116,
+            "round_trip_ms": 163
+          }
+        },
+        {
+          "trial": "after-3",
+          "first": {
+            "preview_fps": 4.8,
+            "capture_ms": 24,
+            "worker_ms": 229,
+            "round_trip_ms": 1063
+          },
+          "reordered": {
+            "preview_fps": 4.8,
+            "capture_ms": 18,
+            "worker_ms": 138,
+            "round_trip_ms": 201
+          }
+        }
+      ]
+    },
+    "windows_rust_tests": {
+      "runtime": "wine-12.0-rc2",
+      "filters": [
+        "watch::",
+        "camera::",
+        "file_copy::"
+      ],
+      "passed": 43,
+      "failed": 0,
+      "ignored": 1,
+      "ignored_test": "win32_marker_popup requires explicit interactive calibration"
     }
   }
 }

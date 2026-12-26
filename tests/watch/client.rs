@@ -294,6 +294,18 @@ fn visible_preview_arms_only_after_paint_and_f9_is_independent_of_general_snapsh
 #[test]
 #[ignore = "Needs local models and a new throwaway profile. Synthetic images only, no window or input."]
 fn watch_live_ipc() {
+    exercise_worker(false)
+}
+
+#[cfg(not(windows))]
+#[test]
+#[ignore = "Same held prompts after explicit preparation on blank pixels. No capture or input."]
+fn watch_prepared_ipc() {
+    exercise_worker(true)
+}
+
+#[cfg(not(windows))]
+fn exercise_worker(prepare: bool) {
     use std::{env, path::PathBuf, process::Command};
     let profile = PathBuf::from(env::var_os("LOCALAPPDATA").expect("throwaway profile"));
     assert!(profile.starts_with(env::temp_dir()) && !profile.exists());
@@ -321,6 +333,17 @@ fn watch_live_ipc() {
         }
     };
     receive("ready");
+    if prepare {
+        let mut watch = Watch::default();
+        watch.open = true;
+        watch.prepare(Some(&worker));
+        let result = receive("camera");
+        assert_eq!(result["op"], "prepare_watch");
+        assert!(result["error"].is_null());
+        watch.receive(&result, Some(&worker));
+        assert!(watch.init.tried && !watch.init.pending && !watch.permit && !watch.active());
+        println!("prepare_ms={}", result["ms"]);
+    }
     let mut good = 0u8;
     let mut misses = vec![];
     let mut correct_rejects = 0;
@@ -372,7 +395,7 @@ fn watch_live_ipc() {
     samples.sort();
     println!("approvable={good}/16 held={misses:?} negatives={correct_rejects}/8 first_ms={first} median_ms={} p95_ms={}",samples[12],samples[22]);
     assert_eq!(correct_rejects, 8);
-    assert!(good >= 8, "insufficient positive coverage");
+    assert_eq!(good, 16, "lost a known positive");
 }
 
 #[test]
@@ -402,4 +425,88 @@ fn failed_capture_removes_window_consent_snapshot_and_stale_label() {
     assert!(!app.feed.open && !app.feed.active() && !app.feed.permit && app.feed.query.is_empty());
     assert!(app.state.target.is_none() && !app.state.pix && app.state.shot.is_none());
     assert_eq!(app.state.warning, "Окно закрыто.");
+}
+
+#[test]
+fn preparation_is_one_camera_idle_hint_and_cannot_arm_a_click() {
+    let mut w = Watch::default();
+    assert!(w.prepare_packet().is_none());
+    w.open = true;
+    w.query = "sensitive text not for the worker".into();
+    let packet = w.prepare_packet().unwrap();
+    let first = packet["seq"].as_u64().unwrap();
+    assert!(first >= PREPARE && first < TAG);
+    assert_eq!(
+        packet,
+        json!({"cmd":"camera","op":"prepare_watch","seq":first})
+    );
+    assert!(w.prepare_packet().is_none() && !w.active() && !w.permit);
+    w.close(None);
+    let receipt =
+        json!({"event":"camera","op":"prepare_watch","seq":first,"safe":true,"found":true});
+    w.receive(&receipt, None);
+    assert!(!w.open && !w.init.pending && !w.init.tried);
+    w.open = true;
+    let seq = w.prepare_packet().unwrap()["seq"].as_u64().unwrap();
+    assert_ne!(first, seq);
+    w.receive(&receipt, None);
+    assert!(w.init.pending);
+    w.receive(
+        &json!({"event":"camera","op":"prepare_watch","seq":seq,"error":null}),
+        None,
+    );
+    assert!(
+        w.init.tried && !w.init.pending && !w.permit && !w.active() && w.prepare_packet().is_none()
+    );
+    w.approve(Instant::now(), None);
+    assert!(w.lane.is_none());
+}
+
+#[test]
+fn waiting_for_initialization_does_not_delay_a_real_request() {
+    let mut w = Watch::default();
+    w.open = true;
+    w.query = GOAL.into();
+    w.permit = true;
+    w.prepare_packet().unwrap();
+    w.begin(window(), &Context::default());
+    assert!(w.init.pending);
+    let s = w.session.as_mut().unwrap();
+    s.next(image(0, 0));
+    assert!(s.request(TAG + 1, w.stream).is_some());
+    assert!(w.prepare_packet().is_none());
+    w.close(None);
+    assert!(!w.init.pending && !w.open && !w.active());
+}
+
+#[test]
+fn identical_frames_keep_texture_but_f10_still_expires() {
+    let mut s = start();
+    let ctx = Context::default();
+    let at = s.latest.as_ref().unwrap().at;
+    s.texture = Some((
+        at,
+        ctx.load_texture(
+            "test",
+            egui::ColorImage::new([4, 4], egui::Color32::BLACK),
+            Default::default(),
+        ),
+    ));
+    let next = image(0, 0);
+    let time = next.at;
+    s.next(next);
+    assert_eq!(s.texture.as_ref().unwrap().0, time);
+    assert!(s.due.duration_since(time) >= QUIET);
+    assert!(s.request(TAG + 2, 1).is_none());
+    s.evidence.as_mut().unwrap().returned = Instant::now() - VALID;
+    s.next(image(0, 0));
+    assert!(s.request(TAG + 2, 1).is_some());
+    s.receive(&json!({"found":false})).unwrap();
+    s.evidence.as_mut().unwrap().returned = Instant::now() - Duration::from_secs(12);
+    s.next(image(0, 0));
+    assert!(s.request(TAG + 3, 1).is_none());
+    assert!(s.confirmation(Instant::now()).is_none());
+    // An arriving label must override the longer no-target interval.
+    s.next(image(0, 53));
+    assert!(s.request(TAG + 3, 1).is_some());
 }

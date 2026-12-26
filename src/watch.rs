@@ -18,11 +18,14 @@ use std::{
     time::{Duration, Instant},
 };
 
-const PERIOD: Duration = Duration::from_millis(220);
+const PERIOD: Duration = Duration::from_millis(125);
+const QUIET: Duration = Duration::from_millis(180);
 const FRESH: Duration = Duration::from_millis(650);
 const TIMEOUT: Duration = Duration::from_secs(25);
 const VALID: Duration = Duration::from_secs(7);
+const NO_TARGET: Duration = Duration::from_secs(24);
 const TAG: u64 = 1 << 63;
+const PREPARE: u64 = 1 << 62;
 const DISCONNECTED: &str = "Распознавание окна остановлено. Проверь локальный движок.";
 #[cfg(not(windows))]
 const PLATFORM: &str = "Поток окна доступен в Windows 10 и 11.";
@@ -102,11 +105,33 @@ impl Session {
             return;
         }
         self.frames = self.frames.saturating_add(1);
+        let identical = self
+            .latest
+            .as_ref()
+            .is_some_and(|prev| prev.client == image.client && prev.rgb == image.rgb);
+        if identical {
+            if let (Some(prev), Some((stamp, _))) = (&self.latest, &mut self.texture) {
+                if *stamp == prev.at {
+                    *stamp = image.at;
+                }
+            }
+        }
         if self.evidence.as_ref().is_some_and(|proof| {
-            proof.returned.elapsed() > VALID || !proof.image.same(&image, proof.answer.bounds())
+            let bounds = proof.answer.bounds();
+            let interval = if bounds.is_some() { VALID } else { NO_TARGET };
+            proof.returned.elapsed() > interval || (!identical && !proof.image.same(&image, bounds))
         }) {
             self.evidence = None;
         }
+        let interval = if identical && self.evidence.is_some() {
+            QUIET
+        } else {
+            PERIOD
+        };
+        // Slow software-rendered windows need breathing room. Do not
+        // continually schedule synchronous captures once rendering dominates.
+        let budget = Duration::from_millis((3 * u64::from(image.capture_ms)).min(350));
+        self.due = image.at + interval.max(budget);
         self.latest = Some(image);
     }
     fn request(&mut self, seq: u64, stream: u64) -> Option<Value> {
@@ -183,6 +208,13 @@ impl Session {
 }
 
 #[derive(Default)]
+struct Preparation {
+    seq: u64,
+    pending: bool,
+    tried: bool,
+}
+
+#[derive(Default)]
 pub struct Watch {
     pub open: bool,
     permit: bool,
@@ -192,6 +224,7 @@ pub struct Watch {
     session: Option<Session>,
     seq: u64,
     stream: u64,
+    init: Preparation,
     note: String,
     detached: Option<String>,
     forget: bool,
@@ -201,10 +234,32 @@ impl Watch {
         self.halt.clone()
     }
     pub fn tagged(v: &Value) -> bool {
-        v["op"] == "watch" || v["seq"].as_u64().is_some_and(|v| v >= TAG)
+        v["op"] == "watch"
+            || v["op"] == "prepare_watch"
+            || v["seq"].as_u64().is_some_and(|v| v >= PREPARE)
     }
     pub fn active(&self) -> bool {
         self.session.is_some()
+    }
+    fn prepare_packet(&mut self) -> Option<Value> {
+        if !self.open || self.active() || self.init.tried || self.init.pending {
+            return None;
+        }
+        self.init.seq = PREPARE | (self.init.seq.wrapping_add(1) & (PREPARE - 1));
+        self.init.pending = true;
+        // Empty-window warm-up only. No target, text, pixels or consent.
+        Some(json!({"cmd":"camera","op":"prepare_watch","seq":self.init.seq}))
+    }
+    pub fn prepare(&mut self, worker: Option<&Worker>) {
+        let Some(w) = worker else {
+            return;
+        };
+        if let Some(msg) = self.prepare_packet() {
+            if !w.send(msg) {
+                self.init.pending = false;
+                self.init.tried = true;
+            }
+        }
     }
     fn begin(&mut self, win: Target, ctx: &Context) {
         if !self.open || !self.permit || self.active() || !frame::valid_query(self.query.trim()) {
@@ -226,6 +281,11 @@ impl Watch {
     fn finish(&mut self, worker: Option<&Worker>, reason: impl Into<String>) {
         self.permit = false;
         self.halt.stop();
+        if std::mem::take(&mut self.init.pending) {
+            if let Some(w) = worker {
+                w.send(json!({"cmd":"camera","op":"cancel","seq":self.init.seq}));
+            }
+        }
         if self.session.take().is_some() && self.seq >= TAG {
             if let Some(w) = worker {
                 w.send(json!({"cmd":"camera","op":"cancel","seq":self.seq,"stream":self.stream}));
@@ -251,6 +311,17 @@ impl Watch {
         self.detached.take()
     }
     pub fn receive(&mut self, v: &Value, worker: Option<&Worker>) {
+        if v["op"] == "prepare_watch" {
+            if self.init.pending
+                && v["event"] == "camera"
+                && v.get("id").is_none()
+                && v["seq"].as_u64() == Some(self.init.seq)
+            {
+                self.init.pending = false;
+                self.init.tried = true;
+            }
+            return;
+        }
         if self.halt.stopped()
             || v["event"] != "camera"
             || v.get("id").is_some()
@@ -322,8 +393,8 @@ impl Watch {
                 "Окно или распознавание не ответило вовремя. Проверь результат вручную.".into(),
             );
         }
-        ctx.request_repaint_after(Duration::from_millis(80));
         if s.clicked.is_some() {
+            ctx.request_repaint_after(Duration::from_millis(240));
             return Ok(None);
         }
         let now = Instant::now();
@@ -337,12 +408,22 @@ impl Watch {
             s.capture = Some(now);
             s.due = now + PERIOD;
         }
+        // The native lane wakes egui when a frame arrives. While it is
+        // idle, wake at the next capture deadline instead of polling.
+        ctx.request_repaint_after(if s.capture.is_some() {
+            Duration::from_millis(360)
+        } else {
+            s.due.saturating_duration_since(now)
+        });
         let next = TAG | (self.seq.wrapping_add(1) & !TAG);
         if let Some(packet) = s.request(next, self.stream) {
             self.halt.check()?;
             if !worker.send(packet) {
                 return Err(DISCONNECTED.into());
             }
+            // CameraLink atomically replaces any unfinished warm-up.
+            self.init.pending = false;
+            self.init.tried = true;
             self.seq = next;
             self.note.clear();
         }

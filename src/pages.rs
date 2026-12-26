@@ -477,6 +477,9 @@ impl App {
     pub fn desk(&mut self, ui: &mut Ui) {
         if self.feed.open {
             let ready = self.local_ready();
+            if ready && self.camera.idle_for_window() {
+                self.feed.prepare(self.worker.as_ref());
+            }
             self.feed.ui(
                 ui,
                 self.state.target.as_ref(),

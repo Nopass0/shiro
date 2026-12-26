@@ -534,3 +534,15 @@ fn camera_live_ipc() {
     app.tick();
     assert!(app.camera.shot.displayed().is_none() && app.camera.shot.pending.is_none());
 }
+
+#[test]
+fn window_preparation_does_not_interrupt_camera_work() {
+    let mut camera = Camera::default();
+    assert!(camera.idle_for_window());
+    camera.shot.pending = Some(Instant::now());
+    assert!(!camera.idle_for_window());
+    camera.shot.pending = None;
+    fake(&mut camera, &Context::default(), pattern(64, 48));
+    assert!(!camera.idle_for_window());
+    camera.stop();
+}

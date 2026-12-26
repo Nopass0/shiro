@@ -280,6 +280,12 @@ impl Camera {
     pub fn emergency(&self) -> Halt {
         self.halt.clone()
     }
+    pub fn idle_for_window(&self) -> bool {
+        self.thread.is_none()
+            && self.shot.pending.is_none()
+            && self.shot.calibrating.is_none()
+            && !self.calibration.painting()
+    }
     fn active(&self) -> bool {
         self.thread
             .as_ref()
