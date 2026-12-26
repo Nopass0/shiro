@@ -179,6 +179,7 @@ class Observation:
     provider: str = ""
     risky: bool = False
     calculator: bool = False
+    editor_checked: str = ""
 
     @property
     def app(self):
@@ -402,6 +403,16 @@ class Ground:
             and klass == "ApplicationFrameWindow"
             and title in ("калькулятор", "calculator")
         )
+        # This field exists only on the host's post-action receipt. A matching
+        # label, visible text or OCR token is never interpreted as a receipt.
+        proof = screen.get("editor_checked")
+        if not (
+            app.casefold() == "notepad.exe"
+            and klass.casefold() == "notepad"
+            and focus == Focus.EDIT
+            and proof in ("typed", "saved", "unchanged")
+        ):
+            proof = ""
         checkpoint(cancel)
         return Observation(
             key,
@@ -414,6 +425,7 @@ class Ground:
             provider,
             risky,
             calculator,
+            proof,
         )
 
     def rank(self, obs, goal, step, target, command):

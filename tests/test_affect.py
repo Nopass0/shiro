@@ -637,3 +637,76 @@ def test_spoken_style_changes_are_not_scored_twice(monkeypatch):
         assert out[-1]["mood"]["style"] == "calm"
     finally:
         worker.close()
+
+
+@pytest.mark.parametrize(
+    ("text", "intent"),
+    [
+        ("Широ, ты тупая!", "с лёгкой обидой"),
+        ("Ты меня бесишь", "с лёгкой обидой"),
+        ("Ты просто дура", "с лёгкой обидой"),
+        ("Широ, опять не получилось", "с досадой"),
+        ("Снова та же ошибка!", "с досадой"),
+        ("Сколько можно повторять?", "с досадой"),
+    ],
+)
+def test_direct_harshness_and_frustration_are_brief(affect, text, intent):
+    affect.feedback("playful")
+    view = affect.ingest(text)
+    check(view)
+    ex = view["expression"]
+    assert ex["intent"] == intent
+    assert ex["tone"] < 0 and ex["delivery"] == view["style"] == "calm"
+    assert view["cue"] == "none"
+    assert affect.snapshot(1)["expression"]["intent"] == intent
+    assert affect.snapshot(90)["expression"]["delivery"] == "playful"
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "Ты не дура",
+        "Она сказала, что ты тупая",
+        "Объясни фразу «ты меня бесишь»",
+        "Переведи «снова та же ошибка»",
+        "Ты такая умница",
+        "Мне сейчас обидно",
+        "Я в опасности, ты меня бесишь",
+        "Опять не сработало, мне страшно",
+    ],
+)
+def test_negative_delivery_does_not_generalize_to_distress_or_quotes(affect, text):
+    state = affect.ingest(text)
+    assert state["expression"]["intent"] not in {"с досадой", "с лёгкой обидой"}
+    affect.reset()
+    command = Intent(np.zeros(96), Goal.TYPE, Slots(content="Ты меня бесишь"), 1)
+    assert (
+        affect.ingest("Ты меня бесишь", command)["expression"]["intent"] == "собранно"
+    )
+
+
+def test_frustration_depends_on_repeated_failure_and_resets_on_success(affect):
+    assert affect.ingest(outcome=False)["expression"]["intent"] == "осторожно"
+    second = affect.ingest(outcome=False, now=3)
+    assert second["expression"]["intent"] == "с досадой"
+    assert second["expression"]["delivery"] == "calm"
+    assert (
+        affect.ingest(outcome="success", now=4)["expression"]["intent"]
+        == "с облегчением"
+    )
+    assert affect.ingest(outcome=False, now=7)["expression"]["intent"] == "осторожно"
+    assert affect.ingest(outcome=False, now=60)["expression"]["intent"] == "осторожно"
+    assert (
+        affect.ingest(outcome="blocked", now=61)["expression"]["intent"]
+        == "осмотрительно"
+    )
+    assert affect.ingest(outcome=False, now=62)["expression"]["intent"] == "осторожно"
+
+
+def test_recovery_does_not_override_distress_or_alarm(affect):
+    affect.ingest(outcome=False)
+    state = affect.ingest("Мне страшно", outcome="success", now=2)
+    assert state["expression"]["intent"] == "бережно"
+    assert state["style"] == "calm"
+    warning = affect.ingest("Помоги, пожар", outcome=True, now=3)
+    assert warning["expression"]["intent"] == "настороженно"

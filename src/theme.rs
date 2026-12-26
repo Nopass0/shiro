@@ -198,6 +198,23 @@ pub fn icon(p: &Painter, center: Pos2, k: usize, c: Color32) {
             line(0., 0., 3., 0.);
         }
         4 => {
+            p.circle_stroke(q(-2., -5.), 3.5, s);
+            p.circle_stroke(q(6., -3.), 2.4, s);
+            p.add(Shape::line(
+                vec![
+                    q(-9., 7.),
+                    q(-8., 4.),
+                    q(-5., 1.6),
+                    q(-1., 1.),
+                    q(2., 2.3),
+                    q(4., 5.),
+                    q(4., 7.),
+                ],
+                s,
+            ));
+            p.add(Shape::line(vec![q(6., 1.), q(9., 3.5), q(9., 6.)], s));
+        }
+        5 => {
             for i in 0..3 {
                 for j in 0..3 {
                     if (i + j) % 2 == 0 {
@@ -213,13 +230,55 @@ pub fn icon(p: &Painter, center: Pos2, k: usize, c: Color32) {
                 }
             }
         }
-        5 => {
+        6 => {
             p.circle_stroke(center, 8., s);
             p.circle_filled(center, 2., c);
             line(-10., 0., -6., 0.);
             line(6., 0., 10., 0.);
             line(0., -10., 0., -6.);
             line(0., 6., 0., 10.);
+        }
+        7 => {
+            // ARC grid: the last tile is transformed.
+            boxy(-8., -8., -2., -2., 1.);
+            boxy(2., -8., 8., -2., 1.);
+            boxy(-8., 2., -2., 8., 1.);
+            p.add(Shape::convex_polygon(
+                vec![q(5., 0.8), q(9.2, 5.), q(5., 9.2), q(0.8, 5.)],
+                c,
+                Stroke::NONE,
+            ));
+        }
+        8 => {
+            // Isometric block from the islands.
+            p.add(Shape::closed_line(
+                vec![
+                    q(0., -9.),
+                    q(8.5, -4.5),
+                    q(8.5, 4.5),
+                    q(0., 9.),
+                    q(-8.5, 4.5),
+                    q(-8.5, -4.5),
+                ],
+                s,
+            ));
+            line(-8.5, -4.5, 0., 0.);
+            line(8.5, -4.5, 0., 0.);
+            line(0., 0., 0., 9.);
+        }
+        9 => {
+            boxy(-9., -7., 9., 6., 4.);
+            p.circle_stroke(q(0., -0.5), 3.3, s);
+            p.circle_filled(q(6., -4.), 0.9, c);
+            line(-4., 9., 4., 9.);
+            line(0., 6., 0., 9.);
+        }
+        10 => {
+            boxy(-7.5, -7., 7.5, 9., 3.);
+            boxy(-3., -9., 3., -5., 1.);
+            line(-4., 0., -2., 2.);
+            line(-2., 2., 1., -1.);
+            line(-4., 5., 4., 5.);
         }
         _ => {}
     }

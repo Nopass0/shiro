@@ -622,6 +622,8 @@ impl Policy {
 }
 
 pub struct Reflex {
+    completed: Option<bool>,
+    manual_only: bool,
     seed: u32,
     course: Course,
     auto: bool,
@@ -653,6 +655,8 @@ impl Default for Reflex {
         let mut frame = Frame::blank();
         frame.render(&backdrop, &course);
         Self {
+            completed: None,
+            manual_only: true,
             seed,
             course,
             auto: true,
@@ -677,6 +681,10 @@ impl Default for Reflex {
 }
 
 impl Reflex {
+    pub fn take_result(&mut self) -> Option<bool> {
+        self.completed.take()
+    }
+
     fn demo(&mut self) {
         let interval = 28 + self.demo_rng.pick(24) as u32;
         let mut scene = Course::new(self.demo_rng.course_seed(), interval);
@@ -711,7 +719,13 @@ impl Reflex {
                 self.review.push((features, self.course.layout().target));
             }
         }
-        if self.course.advance(self.lane).is_some() && self.learning {
+        self.manual_only &= !self.auto;
+        let passed = self.course.advance(self.lane).is_some();
+        // Use only complete manual trials. Half the beacons is a draw.
+        if passed && self.manual_only && self.course.done() && 2 * self.course.hits != GATES {
+            self.completed = Some(2 * self.course.hits > GATES);
+        }
+        if passed && self.learning {
             for (features, teacher) in self.review.drain(..) {
                 self.policy.learn(&features, teacher);
             }
@@ -721,6 +735,7 @@ impl Reflex {
     }
 
     fn restart(&mut self, seed: u32, interval: u32) {
+        self.manual_only = true;
         self.seed = seed;
         self.course = Course::new(seed, interval);
         self.frame.render(&self.backdrop, &self.course);
@@ -1290,6 +1305,35 @@ mod tests {
         });
         assert_eq!(game.policy.examples, examples);
         assert_eq!(game.course.tick(), tick);
+    }
+
+    #[test]
+    fn initiative_only_for_complete_manual_races() {
+        for (hits, automated, expected) in [
+            (13, false, Some(true)),
+            (6, false, Some(false)),
+            (10, false, None),
+            (18, true, None),
+        ] {
+            let mut race = Reflex::default();
+            race.learning = false;
+            if automated {
+                // Even one assisted frame before manual takeover excludes the trial.
+                race.step();
+            }
+            race.auto = false;
+            // Exercise actual gate validation with a known crossing position.
+            for i in 0..GATES {
+                assert_eq!(race.take_result(), None);
+                race.course.remaining = 1;
+                race.lane = (race.course.layout().target + usize::from(i >= hits)) % 3;
+                race.course.pos = race.lane as f32 - 1.;
+                race.course.speed = 0.;
+                race.step();
+            }
+            assert_eq!(race.take_result(), expected);
+            assert_eq!(race.take_result(), None);
+        }
     }
 
     #[test]

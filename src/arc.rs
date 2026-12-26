@@ -263,6 +263,8 @@ pub struct ArcPage {
     raw: String,
     clear_text: bool,
     next_ticket: u64,
+    compared: bool,
+    completed: Option<bool>,
     pending: Option<u64>,
     result: Option<Report>,
     selected: usize,
@@ -288,6 +290,8 @@ impl Default for ArcPage {
             raw: String::new(),
             clear_text: false,
             next_ticket: 0,
+            compared: false,
+            completed: None,
             pending: None,
             result: None,
             selected: 0,
@@ -299,7 +303,29 @@ impl Default for ArcPage {
     }
 }
 impl ArcPage {
+    pub fn take_result(&mut self) -> Option<bool> {
+        self.completed.take()
+    }
+
+    fn reveal(&mut self) {
+        self.revealed = !self.revealed;
+        self.zoom = None;
+        // Only an explicit first reveal with a selected guess is a check.
+        if self.revealed && !self.compared {
+            let answer = self.puzzle.questions[self.question].answer.as_ref();
+            let guess = self
+                .result
+                .as_ref()
+                .and_then(|r| r.choices.get(self.selected));
+            if let (Some(expected), Some(choice)) = (answer, guess) {
+                self.compared = true;
+                self.completed = Some(*expected == choice.output);
+            }
+        }
+    }
+
     fn fresh(&mut self) {
+        self.compared = false;
         self.pending = None;
         self.revealed = false;
         self.selected = 0;
@@ -780,8 +806,7 @@ impl ArcPage {
                     self.revealed,
                 )
             {
-                self.revealed = !self.revealed;
-                self.zoom = None;
+                self.reveal();
             }
         });
     }
@@ -1027,6 +1052,30 @@ mod tests {
         json!({"ticket":ticket,"ok":true,"status":"solved","elapsed_ms":11.2,
             "complete":true,"checked":94,"ranker":true,"hypotheses":[{
                "rule":"Заменить цвета","output":[[8]],"matched":1,"total":1,"confidence":0.67}]})
+    }
+
+    #[test]
+    fn initiative_only_on_first_explicit_comparison() {
+        let mut puzzle = page();
+        puzzle.solve();
+        puzzle.receive(&result(1));
+        assert_eq!(puzzle.take_result(), None);
+        puzzle.reveal();
+        assert_eq!(puzzle.take_result(), Some(true));
+        puzzle.reveal();
+        puzzle.reveal();
+        assert_eq!(puzzle.take_result(), None);
+        puzzle.solve();
+        let mut miss = result(2);
+        miss["hypotheses"][0]["output"] = json!([[7]]);
+        puzzle.receive(&miss);
+        puzzle.reveal();
+        assert_eq!(puzzle.take_result(), Some(false));
+        puzzle.question = 1;
+        puzzle.solve();
+        puzzle.receive(&result(3));
+        puzzle.reveal();
+        assert_eq!(puzzle.take_result(), None);
     }
 
     #[test]

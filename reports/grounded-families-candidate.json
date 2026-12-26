@@ -1,0 +1,43 @@
+{
+  "design": "Template-based direct-decider checks. No claim of unseen free conversation.",
+  "script_sha256": "77d379c6522aa56a3355f4350dc6ac9b21aeb672f5a1015097ca54f569bf8994",
+  "grounding_sha256": "87f092994171768f95dc145b3ef18f4ca88b4e7d811950b9d65cd5710ba96995",
+  "seed": 39513,
+  "repeat": 125,
+  "attempted": {
+    "refund_rub": 125,
+    "objects_left": 125,
+    "share_rub": 125,
+    "fee": 125,
+    "no_price_rule": 125,
+    "new_topic": 125,
+    "multi_stage": 125,
+    "omit": 125,
+    "unrelated_omission": 125
+  },
+  "passed": {
+    "refund_rub": 125,
+    "objects_left": 76,
+    "share_rub": 125,
+    "fee": 125,
+    "no_price_rule": 125,
+    "new_topic": 125,
+    "multi_stage": 125,
+    "omit": 125,
+    "unrelated_omission": 125
+  },
+  "wrong_answer": {},
+  "declined_target": {
+    "objects_left": 49
+  },
+  "examples": {
+    "objects_left": {
+      "request": "Сколько билетов останется?",
+      "expected": [
+        "integer",
+        2
+      ],
+      "actual": null
+    }
+  }
+}

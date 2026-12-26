@@ -1,0 +1,494 @@
+{
+  "vikhr15": {
+    "candidate": "vikhr15",
+    "candidate_sha": "f9acf2f8f43ac466eacf7bcb943dfe9f9154d718347c6ded3467bcb648cdbf04",
+    "draft_model_sha": "aaf42c8b7c3cab2bf3d69c355048d4a0ee9973d48f16c731c0520ee914699223",
+    "draft_sha": "6eb4ad306735bd326c9dbaa42fd7d14f73904fba0127acbe83dbc1e54200acfc",
+    "buffer_seconds": 1.885,
+    "threshold": 0.52,
+    "passes": 2,
+    "threads": 1,
+    "coverage": {
+      "candidate_vocabulary": 151665,
+      "student_ordinary": 8189,
+      "exact": 2946,
+      "ambiguous": 0,
+      "blocked": 15,
+      "map_bytes": 1278856
+    },
+    "wrong_token_probe": {
+      "rejected": true,
+      "replayed": false,
+      "same_next": true
+    },
+    "summary": {
+      "turns": 5,
+      "identical": 5,
+      "plain": {
+        "tokens": 55,
+        "mapped": 54,
+        "proposals": 0,
+        "accepted": 0,
+        "forwards": 55,
+        "replays": 0,
+        "wall_ms": 28785.55,
+        "cpu_ms": 25012.523
+      },
+      "draft": {
+        "tokens": 55,
+        "mapped": 54,
+        "proposals": 8,
+        "accepted": 5,
+        "forwards": 50,
+        "replays": 0,
+        "wall_ms": 27366.07,
+        "cpu_ms": 24840.076
+      }
+    },
+    "rows": [
+      {
+        "scene": "partners",
+        "turn": 0,
+        "identical": true,
+        "plain": {
+          "tokens": 14,
+          "mapped": 14,
+          "prompt_tokens": 135,
+          "proposals": 0,
+          "accepted": 0,
+          "forwards": 14,
+          "replays": 0,
+          "stop": "end",
+          "token_sha": "41aca1ec4b0b897783d46c627dd864b794e23ade75e4aaeaf9d0dda8b1706e34",
+          "wall_ms": 7732.39,
+          "cpu_ms": 6884.262
+        },
+        "draft": {
+          "tokens": 14,
+          "mapped": 14,
+          "prompt_tokens": 135,
+          "proposals": 6,
+          "accepted": 3,
+          "forwards": 11,
+          "replays": 0,
+          "stop": "end",
+          "token_sha": "41aca1ec4b0b897783d46c627dd864b794e23ade75e4aaeaf9d0dda8b1706e34",
+          "wall_ms": 9831.2,
+          "cpu_ms": 7855.809
+        }
+      },
+      {
+        "scene": "partners",
+        "turn": 1,
+        "identical": true,
+        "plain": {
+          "tokens": 15,
+          "mapped": 15,
+          "prompt_tokens": 32,
+          "proposals": 0,
+          "accepted": 0,
+          "forwards": 15,
+          "replays": 0,
+          "stop": "end",
+          "token_sha": "b6357dc3466566bc4a45e8334b46b9708aa0fc759cd8bcda6b549df223454ee5",
+          "wall_ms": 4988.56,
+          "cpu_ms": 3988.949
+        },
+        "draft": {
+          "tokens": 15,
+          "mapped": 15,
+          "prompt_tokens": 32,
+          "proposals": 0,
+          "accepted": 0,
+          "forwards": 15,
+          "replays": 0,
+          "stop": "end",
+          "token_sha": "b6357dc3466566bc4a45e8334b46b9708aa0fc759cd8bcda6b549df223454ee5",
+          "wall_ms": 3626.78,
+          "cpu_ms": 3506.994
+        }
+      },
+      {
+        "scene": "partners",
+        "turn": 2,
+        "identical": true,
+        "plain": {
+          "tokens": 16,
+          "mapped": 16,
+          "prompt_tokens": 28,
+          "proposals": 0,
+          "accepted": 0,
+          "forwards": 16,
+          "replays": 0,
+          "stop": "end",
+          "token_sha": "ba17c33451e0341c685873326f6dc2926e574cbc8747dd36137d526530879f6c",
+          "wall_ms": 5467.88,
+          "cpu_ms": 4309.411
+        },
+        "draft": {
+          "tokens": 16,
+          "mapped": 16,
+          "prompt_tokens": 28,
+          "proposals": 1,
+          "accepted": 1,
+          "forwards": 15,
+          "replays": 0,
+          "stop": "end",
+          "token_sha": "ba17c33451e0341c685873326f6dc2926e574cbc8747dd36137d526530879f6c",
+          "wall_ms": 4176.58,
+          "cpu_ms": 4136.435
+        }
+      },
+      {
+        "scene": "wording",
+        "turn": 0,
+        "identical": true,
+        "plain": {
+          "tokens": 6,
+          "mapped": 5,
+          "prompt_tokens": 139,
+          "proposals": 0,
+          "accepted": 0,
+          "forwards": 6,
+          "replays": 0,
+          "stop": "end",
+          "token_sha": "e365b891d8308dc8e67dff65ddb78888dc39c1c7bdad4d5ca7ce4567fdf238c1",
+          "wall_ms": 7768.12,
+          "cpu_ms": 7048.211
+        },
+        "draft": {
+          "tokens": 6,
+          "mapped": 5,
+          "prompt_tokens": 139,
+          "proposals": 0,
+          "accepted": 0,
+          "forwards": 6,
+          "replays": 0,
+          "stop": "end",
+          "token_sha": "e365b891d8308dc8e67dff65ddb78888dc39c1c7bdad4d5ca7ce4567fdf238c1",
+          "wall_ms": 6531.97,
+          "cpu_ms": 6435.505
+        }
+      },
+      {
+        "scene": "wording",
+        "turn": 1,
+        "identical": true,
+        "plain": {
+          "tokens": 4,
+          "mapped": 4,
+          "prompt_tokens": 34,
+          "proposals": 0,
+          "accepted": 0,
+          "forwards": 4,
+          "replays": 0,
+          "stop": "end",
+          "token_sha": "a3759147e8945878df5daf4981b514f48952055f4091539310b4bcb3cb9561b1",
+          "wall_ms": 2828.6,
+          "cpu_ms": 2781.69
+        },
+        "draft": {
+          "tokens": 4,
+          "mapped": 4,
+          "prompt_tokens": 34,
+          "proposals": 1,
+          "accepted": 1,
+          "forwards": 3,
+          "replays": 0,
+          "stop": "end",
+          "token_sha": "a3759147e8945878df5daf4981b514f48952055f4091539310b4bcb3cb9561b1",
+          "wall_ms": 3199.54,
+          "cpu_ms": 2905.333
+        }
+      }
+    ],
+    "peak_process_bytes": 1443164160
+  },
+  "vikhr17": {
+    "candidate": "vikhr17",
+    "candidate_sha": "f0b36883f449d3919963e08365c62a72bd48868f68cf4e45a2e7ecbe3df53253",
+    "draft_model_sha": "aaf42c8b7c3cab2bf3d69c355048d4a0ee9973d48f16c731c0520ee914699223",
+    "draft_sha": "6eb4ad306735bd326c9dbaa42fd7d14f73904fba0127acbe83dbc1e54200acfc",
+    "buffer_seconds": 1.84,
+    "threshold": 0.52,
+    "passes": 2,
+    "threads": 1,
+    "coverage": {
+      "candidate_vocabulary": 151936,
+      "student_ordinary": 8189,
+      "exact": 2946,
+      "ambiguous": 0,
+      "blocked": 284,
+      "map_bytes": 1281024
+    },
+    "wrong_token_probe": {
+      "rejected": true,
+      "replayed": false,
+      "same_next": true
+    },
+    "summary": {
+      "turns": 5,
+      "identical": 5,
+      "plain": {
+        "tokens": 115,
+        "mapped": 110,
+        "proposals": 0,
+        "accepted": 0,
+        "forwards": 115,
+        "replays": 0,
+        "wall_ms": 31999.7,
+        "cpu_ms": 31439.285
+      },
+      "draft": {
+        "tokens": 115,
+        "mapped": 110,
+        "proposals": 20,
+        "accepted": 9,
+        "forwards": 106,
+        "replays": 0,
+        "wall_ms": 36537.23,
+        "cpu_ms": 35603.406
+      }
+    },
+    "rows": [
+      {
+        "scene": "partners",
+        "turn": 0,
+        "identical": true,
+        "plain": {
+          "tokens": 26,
+          "mapped": 26,
+          "prompt_tokens": 139,
+          "proposals": 0,
+          "accepted": 0,
+          "forwards": 26,
+          "replays": 0,
+          "stop": "end",
+          "token_sha": "7198746e453d44765f5da9de2dad0a4632ce218097d364a489af8523d451e076",
+          "wall_ms": 9422.19,
+          "cpu_ms": 9143.996
+        },
+        "draft": {
+          "tokens": 26,
+          "mapped": 26,
+          "prompt_tokens": 139,
+          "proposals": 4,
+          "accepted": 4,
+          "forwards": 22,
+          "replays": 0,
+          "stop": "end",
+          "token_sha": "7198746e453d44765f5da9de2dad0a4632ce218097d364a489af8523d451e076",
+          "wall_ms": 8176.48,
+          "cpu_ms": 8052.658
+        }
+      },
+      {
+        "scene": "partners",
+        "turn": 1,
+        "identical": true,
+        "plain": {
+          "tokens": 38,
+          "mapped": 36,
+          "prompt_tokens": 36,
+          "proposals": 0,
+          "accepted": 0,
+          "forwards": 38,
+          "replays": 0,
+          "stop": "end",
+          "token_sha": "0f41ce7d13f42fa5d308eb2a8b6cc1dbbf658bd5a8b763377ce51b23d9717bdc",
+          "wall_ms": 8084.12,
+          "cpu_ms": 7903.612
+        },
+        "draft": {
+          "tokens": 38,
+          "mapped": 36,
+          "prompt_tokens": 36,
+          "proposals": 8,
+          "accepted": 2,
+          "forwards": 36,
+          "replays": 0,
+          "stop": "end",
+          "token_sha": "0f41ce7d13f42fa5d308eb2a8b6cc1dbbf658bd5a8b763377ce51b23d9717bdc",
+          "wall_ms": 9161.56,
+          "cpu_ms": 8964.665
+        }
+      },
+      {
+        "scene": "partners",
+        "turn": 2,
+        "identical": true,
+        "plain": {
+          "tokens": 28,
+          "mapped": 27,
+          "prompt_tokens": 32,
+          "proposals": 0,
+          "accepted": 0,
+          "forwards": 28,
+          "replays": 0,
+          "stop": "end",
+          "token_sha": "74a06c0f703488f89faebc94ac6119ddaa7eaf97b89ba496d88d04a1ac595d8e",
+          "wall_ms": 5295.43,
+          "cpu_ms": 5282.428
+        },
+        "draft": {
+          "tokens": 28,
+          "mapped": 27,
+          "prompt_tokens": 32,
+          "proposals": 4,
+          "accepted": 3,
+          "forwards": 25,
+          "replays": 0,
+          "stop": "end",
+          "token_sha": "74a06c0f703488f89faebc94ac6119ddaa7eaf97b89ba496d88d04a1ac595d8e",
+          "wall_ms": 8920.88,
+          "cpu_ms": 8653.859
+        }
+      },
+      {
+        "scene": "wording",
+        "turn": 0,
+        "identical": true,
+        "plain": {
+          "tokens": 21,
+          "mapped": 19,
+          "prompt_tokens": 143,
+          "proposals": 0,
+          "accepted": 0,
+          "forwards": 21,
+          "replays": 0,
+          "stop": "end",
+          "token_sha": "1a7da72fabf78c8730a3c425fcaed8845a424c4be97ce69c9aa6ff1c45eb34c0",
+          "wall_ms": 7661.43,
+          "cpu_ms": 7588.261
+        },
+        "draft": {
+          "tokens": 21,
+          "mapped": 19,
+          "prompt_tokens": 143,
+          "proposals": 2,
+          "accepted": 0,
+          "forwards": 21,
+          "replays": 0,
+          "stop": "end",
+          "token_sha": "1a7da72fabf78c8730a3c425fcaed8845a424c4be97ce69c9aa6ff1c45eb34c0",
+          "wall_ms": 8235.18,
+          "cpu_ms": 7907.416
+        }
+      },
+      {
+        "scene": "wording",
+        "turn": 1,
+        "identical": true,
+        "plain": {
+          "tokens": 2,
+          "mapped": 2,
+          "prompt_tokens": 38,
+          "proposals": 0,
+          "accepted": 0,
+          "forwards": 2,
+          "replays": 0,
+          "stop": "end",
+          "token_sha": "3185b2b18c2ddad92712dd4c8f390a3600292106e2c3de18735b73bacf5da226",
+          "wall_ms": 1536.53,
+          "cpu_ms": 1520.988
+        },
+        "draft": {
+          "tokens": 2,
+          "mapped": 2,
+          "prompt_tokens": 38,
+          "proposals": 2,
+          "accepted": 0,
+          "forwards": 2,
+          "replays": 0,
+          "stop": "end",
+          "token_sha": "3185b2b18c2ddad92712dd4c8f390a3600292106e2c3de18735b73bacf5da226",
+          "wall_ms": 2043.13,
+          "cpu_ms": 2024.808
+        }
+      }
+    ],
+    "peak_process_bytes": 1560866816
+  },
+  "qwen3": {
+    "candidate": "qwen3",
+    "candidate_sha": "3605803b982cb64aead44f6c1b2ae36e3acdb41d8e46c8a94c6533bc4c67e597",
+    "draft_model_sha": "aaf42c8b7c3cab2bf3d69c355048d4a0ee9973d48f16c731c0520ee914699223",
+    "draft_sha": "6eb4ad306735bd326c9dbaa42fd7d14f73904fba0127acbe83dbc1e54200acfc",
+    "buffer_seconds": 3.86,
+    "threshold": 0.52,
+    "passes": 2,
+    "threads": 1,
+    "coverage": {
+      "candidate_vocabulary": 151936,
+      "student_ordinary": 8189,
+      "exact": 2946,
+      "ambiguous": 0,
+      "blocked": 284,
+      "map_bytes": 1281024
+    },
+    "peak_process_bytes": 146378752
+  },
+  "qwen35": {
+    "candidate": "qwen35",
+    "candidate_sha": "27caeb0e4b999d92ce0a9fdbdd1a7ba5112908d9de125645883732274be2ea77",
+    "draft_model_sha": "aaf42c8b7c3cab2bf3d69c355048d4a0ee9973d48f16c731c0520ee914699223",
+    "draft_sha": "6eb4ad306735bd326c9dbaa42fd7d14f73904fba0127acbe83dbc1e54200acfc",
+    "coverage": {
+      "candidate_vocabulary": 248320,
+      "student_ordinary": 8189,
+      "exact": 8189,
+      "ambiguous": 0,
+      "blocked": 267,
+      "map_bytes": 2052096
+    },
+    "baseline": {
+      "token_count": 248320,
+      "tokens_sha256": "a44edcaf46950e1d829a3d7b95ed3b6de4ab5ef4eb6609cd4350f82164b634c4",
+      "probe_count": 21,
+      "probes_sha256": "818afbe6e78775c38fef8d6e31bf88f458f67133b3f3ff9cea97a5287e47c497",
+      "tags": {
+        "<|im_start|>": [
+          248045
+        ],
+        "<|im_end|>": [
+          248046
+        ]
+      }
+    },
+    "alternative": {
+      "token_count": 248320,
+      "tokens_sha256": "a44edcaf46950e1d829a3d7b95ed3b6de4ab5ef4eb6609cd4350f82164b634c4",
+      "probe_count": 21,
+      "probes_sha256": "818afbe6e78775c38fef8d6e31bf88f458f67133b3f3ff9cea97a5287e47c497",
+      "tags": {
+        "<|im_start|>": [
+          248045
+        ],
+        "<|im_end|>": [
+          248046
+        ]
+      }
+    },
+    "same_profile": true,
+    "same_student_ids": true
+  },
+  "ministral3": {
+    "candidate": "ministral3",
+    "candidate_sha": "9ed150d4367e68df0ac8e1540f6ddc65b42d0ee26378329d1ecbca60f93fc5f8",
+    "draft_model_sha": "aaf42c8b7c3cab2bf3d69c355048d4a0ee9973d48f16c731c0520ee914699223",
+    "draft_sha": "6eb4ad306735bd326c9dbaa42fd7d14f73904fba0127acbe83dbc1e54200acfc",
+    "buffer_seconds": 4.449,
+    "threshold": 0.52,
+    "passes": 2,
+    "threads": 1,
+    "coverage": {
+      "candidate_vocabulary": 131072,
+      "student_ordinary": 8189,
+      "exact": 3763,
+      "ambiguous": 0,
+      "blocked": 999,
+      "map_bytes": 1114112
+    },
+    "peak_process_bytes": 146391040
+  }
+}

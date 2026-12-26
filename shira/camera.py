@@ -1,0 +1,392 @@
+"""Opt-in, read-only monitor analysis. Camera text never reaches the command router."""
+
+from __future__ import annotations
+
+import base64
+import threading
+import time
+
+import numpy as np
+
+from .read_target import ReadTarget, normalized, similarity
+
+
+class Cancelled(Exception):
+    """A frame has been superseded or the camera has been closed."""
+
+
+def unpack(packet, *, display=False):
+    """Strict RGB24 input. No filenames, remote references or compressed payloads."""
+    w, h = packet.get("width"), packet.get("height")
+    if not (
+        type(w) is type(h) is int
+        and 32 <= min(w, h)
+        and (
+            max(w, h) <= 3840 and w * h <= 2_073_600
+            if display
+            else min(w, h) <= 1080 and max(w, h) <= 1920
+        )
+    ):
+        raise ValueError("frame size")
+    encoded = packet.get("rgb")
+    if not isinstance(encoded, str) or len(encoded) != 4 * w * h:
+        raise ValueError("frame length")
+    raw = base64.b64decode(encoded, validate=True)
+    if len(raw) != 3 * w * h:
+        raise ValueError("short frame")
+    rgb = np.frombuffer(raw, np.uint8).reshape(h, w, 3)
+    return np.ascontiguousarray(rgb[:, :, ::-1])
+
+
+def plain(s, limit):
+    return " ".join("".join(c if c.isprintable() else " " for c in s).split())[:limit]
+
+
+class Camera:
+    def __init__(self, base, models):
+        self.base = base
+        self.models = models
+        self.panel = None
+        self.reader = None
+        self.roles = None
+        self.ranker = None
+        self.watcher = None
+
+    def read(self, screen, cancel):
+        from .ocr import OCR
+
+        if self.reader is None:
+            self.reader = OCR(self.base, threads=2)
+        h, w = screen.shape[:2]
+        boxes = self.reader.detect(screen, min(w, 1440))
+        parts = []
+        for i in range(0, len(boxes), 10):
+            if cancel():
+                raise Cancelled()
+            buf = boxes[i : i + 10]
+            for box, (s, conf) in zip(buf, self.reader.read(screen, buf)):
+                s = plain(s, 256)
+                if s and conf >= 0.48 and any(c.isalnum() for c in s):
+                    x, y, r, b = box
+                    parts.append(
+                        (x / w, y / h, r / w, b / h, s, float(np.clip(conf, 0, 1)))
+                    )
+        parts.sort(key=lambda p: (round((p[1] + p[3]) * h / 26), p[0]))
+        return parts
+
+    def confirm(self, frame, candidates, cancel):
+        """Read complete proposals with independent punctuation-aware PP-OCR."""
+        from .ocr import OCR
+
+        if self.reader is None:
+            self.reader = OCR(self.base, threads=1)
+        h, w = frame.shape[:2]
+        boxes = []
+        for x, y, r, b, *_ in candidates:
+            pad = max(2, round(0.21 * (b - y) * h))
+            boxes.append(
+                (
+                    max(0, round(x * w) - pad),
+                    max(0, round(y * h) - pad),
+                    min(w, round(r * w) + pad),
+                    min(h, round(b * h) + pad),
+                )
+            )
+        parts = []
+        for i in range(0, len(boxes), 6):
+            if cancel():
+                raise Cancelled()
+            block = boxes[i : i + 6]
+            for item, (s, conf) in zip(
+                candidates[i : i + 6], self.reader.read(frame, block), strict=True
+            ):
+                if s and conf >= 0.48:
+                    parts.append((*item[:4], plain(s, 256), float(np.clip(conf, 0, 1))))
+        return parts
+
+    def role_labels(self, screen, parts):
+        from .language import Element
+        from .roles import Roles
+
+        if not parts or not (self.models / "roles.onnx").is_file():
+            return [""] * len(parts)
+        if self.roles is None:
+            self.roles = Roles(self.models / "roles.onnx", threads=1)
+        elems = [Element(p[4], "text", p[:4], source="ocr") for p in parts]
+        kinds = {
+            "button": "Кнопка",
+            "link": "Ссылка",
+            "entry": "Поле",
+            "menu": "Меню",
+            "check": "Флажок",
+        }
+        return [
+            kinds.get(role, "") if confidence >= 0.76 else ""
+            for role, confidence in self.roles.map(screen, elems)
+        ]
+
+    def inspect(self, packet, cancel=lambda: False):
+        import cv2
+
+        from .panel import Panel, photo_box, polygon, rectify
+
+        if packet.get("op") == "watch":
+            from .watch import Watch
+
+            photo = unpack(packet, display=True)
+            if cancel():
+                raise Cancelled()
+            if self.watcher is None:
+                self.watcher = Watch(self.models, self.confirm)
+            return self.watcher.locate(
+                photo, packet.get("stream"), packet.get("target"), cancel
+            )
+        if self.watcher is not None:
+            self.watcher.reset()
+        if packet.get("op") == "calibrate":
+            from .calibration import estimate
+
+            photo = unpack(packet)
+            if cancel():
+                raise Cancelled()
+            quad, quality, error = estimate(
+                photo,
+                packet.get("monitor"),
+                packet.get("marker_px"),
+                packet.get("inset_px"),
+            )
+            return {
+                "quad": quad.tolist() if quad is not None else None,
+                "calibration": True,
+                "confidence": round(quality, 5),
+                "objects": [],
+                "ocr": "",
+                "text": "Границы монитора определены." if quad is not None else "",
+                "error": error,
+            }
+        target = packet.get("target", "")
+        if (
+            not isinstance(target, str)
+            or len(target) > 128
+            or type(packet.get("repeat", False)) is not bool
+        ):
+            raise ValueError("search")
+        target = normalized(plain(target, 128))
+        photo = unpack(packet)
+        if cancel():
+            raise Cancelled()
+        manual = packet.get("quad") is not None
+        if manual:
+            values = packet["quad"]
+            if (
+                not isinstance(values, list)
+                or len(values) != 4
+                or any(
+                    not isinstance(p, list)
+                    or len(p) != 2
+                    or any(type(n) not in (float, int) for n in p)
+                    for p in values
+                )
+            ):
+                raise ValueError("corners")
+            quad = polygon(values)
+        else:
+            if self.panel is None:
+                self.panel = Panel(self.models / "panel.onnx")
+            quad = self.panel.find(photo)
+            if quad is None:
+                return {
+                    "error": "Не могу уверенно определить границы экрана. Укажи четыре угла по часовой стрелке от верхнего левого."
+                }
+        if cancel():
+            raise Cancelled()
+        sides = np.linalg.norm(
+            (np.roll(quad, -1, axis=0) - quad) * photo.shape[1::-1], axis=1
+        )
+        width = 1280 if max(sides[0], sides[2]) < 950 else 1600
+        calibrated = packet.get("calibrated", False)
+        if type(calibrated) is not bool or (calibrated and not manual):
+            raise ValueError("calibration")
+        aspect = 16 / 9
+        if calibrated:
+            from .calibration import dimensions, shifted
+
+            w, h = dimensions(packet.get("monitor"))
+            aspect = w / h
+            if shifted(photo, quad):
+                return {
+                    "error": "Кажется, камера сдвинулась. Повтори калибровку.",
+                    "moved": True,
+                }
+        screen, inv = rectify(photo, quad, width, aspect)
+        del photo
+        screen = cv2.addWeighted(
+            screen, 1.65, cv2.GaussianBlur(screen, (5, 5), 1.05), -0.65, 0
+        )
+        parts = self.read(screen, cancel)
+        if cancel():
+            raise Cancelled()
+        message = (
+            "Экран откалиброван."
+            if calibrated
+            else ("Углы заданы вручную." if manual else "Нашла экран.")
+        )
+        lines = [p[4] for p in parts if p[5] >= 0.62]
+        message += f" Прочитано фрагментов — {len(lines)}."
+        if not lines:
+            message += " Приблизь камеру и проверь фокус."
+        elif min(sides[0], sides[2]) < 640:
+            message += " Для мелких букв лучше подойти ближе."
+        if target:
+            path = self.models / "read_target.npz"
+            if self.ranker is None and path.is_file():
+                self.ranker = ReadTarget(path)
+            if self.ranker is None:
+                ranked = sorted(
+                    ((similarity(target, normalized(p[4])), p) for p in parts),
+                    key=lambda e: (e[0], e[1][5]),
+                    reverse=True,
+                )
+                matches = [(s, p) for s, p in ranked if s >= 0.74 and p[5] >= 0.60]
+            else:
+                ranked = self.ranker.rank(target, parts)
+                matches = [(s, p) for s, p in ranked if s >= self.ranker.threshold]
+            exact = [p for _, p in matches if normalized(p[4]) == target]
+            if exact:
+                message += f" Совпадений по тексту — {len(exact)}."
+            elif matches:
+                message += " Вижу похожую надпись. Проверь её."
+            else:
+                message += " Не вижу нужной надписи."
+            hits = [p for _, p in matches[:24]]
+        else:
+            hits = [p for p in parts if p[5] >= 0.75 and len(p[4]) >= 2][:24]
+        roles = self.role_labels(screen, hits)
+        objects = []
+        for p, role in zip(hits, roles):
+            objects.append(
+                {
+                    "label": ((role + " · " if role else "") + p[4])[:90],
+                    "confidence": round(p[5], 4),
+                    "bbox": photo_box(inv, p[:4]),
+                }
+            )
+        return {
+            "text": message,
+            "quad": quad.tolist(),
+            "ocr": "\n".join(lines)[:4500],
+            "objects": objects,
+            "error": None,
+        }
+
+
+class CameraLink:
+    """A single replaceable slot outside the planner, audio and initiative queues."""
+
+    def __init__(self, base, models, emit):
+        self.reader = Camera(base, models)
+        self.emit = emit
+        self.gate = threading.Condition()
+        self.seq = None
+        self.latest = None
+        self.cancelled = threading.Event()
+        self.closed = False
+        self.thread = None
+        self.reset_needed = False
+
+    def submit(self, packet):
+        seq = packet.get("seq")
+        if type(seq) is not int or not 0 < seq < 2**64:
+            raise ValueError("sequence")
+        with self.gate:
+            if self.closed:
+                return
+            op = packet.get("op")
+            if op == "cancel":
+                if seq == self.seq:
+                    self.cancelled.set()
+                    self.latest = None
+                    self.reset_needed = True
+                    self.gate.notify()
+                return
+            if op not in ("inspect", "calibrate", "watch"):
+                raise ValueError("operation")
+            self.cancelled.set()
+            self.cancelled = threading.Event()
+            self.seq = seq
+            self.latest = (packet, self.cancelled)
+            if self.thread is None:
+                self.thread = threading.Thread(
+                    target=self._run, name="camera-reader", daemon=True
+                )
+                self.thread.start()
+            self.gate.notify()
+
+    def _run(self):
+        while True:
+            with self.gate:
+                fresh = self.gate.wait_for(
+                    lambda: self.closed or self.reset_needed or self.latest is not None,
+                    timeout=8
+                    if self.reader.watcher and self.reader.watcher.stream is not None
+                    else None,
+                )
+                if self.reset_needed or self.closed or not fresh:
+                    if self.reader.watcher:
+                        self.reader.watcher.reset()
+                    self.reset_needed = False
+                if self.closed:
+                    return
+                if self.latest is None:
+                    continue
+                packet, flag = self.latest
+                self.latest = None
+            try:
+                self._one(packet, flag)
+            finally:
+                del packet, flag
+
+    def _one(self, packet, flag):
+        start = time.monotonic()
+        try:
+            result = self.reader.inspect(packet, flag.is_set)
+        except Cancelled:
+            return
+        except (ValueError, TypeError, OverflowError):
+            result = {"error": "Проверь размер кадра и порядок углов экрана."}
+        except Exception:  # noqa: BLE001 -- keep camera content and private paths out of logs
+            result = {
+                "error": "Не удалось прочитать кадр. Проверь локальные модели камеры и распознавания."
+            }
+        if not flag.is_set():
+            if packet.get("op") == "watch" and "op" not in result:
+                from .watch import verdict
+
+                result.update(verdict("Не удалось проверить кадр."))
+                result["error"] = "Проверь окно, запрос и файлы модели экрана."
+            if packet.get("op") == "calibrate" and "calibration" not in result:
+                result.update(
+                    calibration=True,
+                    quad=None,
+                    confidence=0.0,
+                    objects=[],
+                    ocr="",
+                    text="",
+                )
+            self.emit(
+                {
+                    "event": "camera",
+                    "seq": packet["seq"],
+                    "ms": round((time.monotonic() - start) * 1000),
+                    **result,
+                }
+            )
+
+    def close(self):
+        with self.gate:
+            self.closed = True
+            self.cancelled.set()
+            self.latest = None
+            self.gate.notify_all()
+        if self.thread is not None:
+            self.thread.join(timeout=2)

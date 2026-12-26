@@ -47,7 +47,12 @@ pub fn root() -> PathBuf {
 pub type Hook = Arc<dyn Fn(&Value) -> bool + Send + Sync>;
 
 impl Worker {
-    pub fn open(root: &Path, audio: bool, hook: Option<Hook>) -> Result<Self, String> {
+    pub fn open(
+        root: &Path,
+        audio: bool,
+        hook: Option<Hook>,
+        repaint: egui::Context,
+    ) -> Result<Self, String> {
         let packed = root.join("runtime/python.exe");
         let local = packed.is_file();
         let interp = if local {
@@ -108,12 +113,18 @@ impl Worker {
         let (tx, requests) = mpsc::sync_channel::<Value>(if audio { 40 } else { 16 });
         let (results, rx) = mpsc::sync_channel(128);
         thread::spawn(move || {
+            let mut packet = Vec::with_capacity(8192);
             while let Ok(obj) = requests.recv() {
-                if serde_json::to_writer(&mut output, &obj).is_err()
-                    || output.write_all(b"\n").is_err()
-                    || output.flush().is_err()
-                {
+                packet.clear();
+                if serde_json::to_writer(&mut packet, &obj).is_err() {
                     break;
+                }
+                packet.push(b'\n');
+                if output.write_all(&packet).is_err() || output.flush().is_err() {
+                    break;
+                }
+                if packet.capacity() > 1_048_576 {
+                    packet = Vec::with_capacity(8192);
                 }
             }
         });
@@ -132,9 +143,11 @@ impl Worker {
                     if results.send(value).is_err() {
                         return;
                     }
+                    repaint.request_repaint();
                 }
             }
             let _ = results.try_send(json!({"event":"exit","audio":audio}));
+            repaint.request_repaint();
         });
         Ok(Self {
             child,

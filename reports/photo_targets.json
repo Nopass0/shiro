@@ -1,0 +1,1077 @@
+{
+  "sample": "Open Images hand-picked readable labels. No interaction. No capture from a local webcam.",
+  "license": "https://creativecommons.org/licenses/by/2.0/",
+  "credits": {
+    "ff9d6b864d154460": {
+      "author": "Wendy Berry",
+      "url": "https://www.flickr.com/photos/twodolla/8732954679",
+      "sha256": "41c696612b638fbb501fea6f7ab59540785c87ad33a3785013b30a16e4b376b3"
+    },
+    "96dac0044fbddc36": {
+      "author": "christopher cornelius",
+      "url": "https://www.flickr.com/photos/insidious_plots/4101477686",
+      "sha256": "afdf93b43df3777e63b6c1f452847bda7e2ddf0e77899890161ed652e4aec8a5"
+    },
+    "945782e585e04e0e": {
+      "author": "Noriko YAMAMOTO",
+      "url": "https://www.flickr.com/photos/lllnorikolll-300er/15502140378",
+      "sha256": "ede67681cc7a220abab40442d794706df8431b6a7d04cdd5c19ec3cb7ef10261"
+    },
+    "330cc7e286c669d7": {
+      "author": "David Mellis",
+      "url": "https://www.flickr.com/photos/mellis/4802197370",
+      "sha256": "1fcfc52bd6edf463df919a03b0e4e4c2ae0a384ddfe368c8788fee7017c30634"
+    },
+    "abc86960879d2e09": {
+      "author": "Juan Pablo Ortiz Arechiga",
+      "url": "https://www.flickr.com/photos/pablasso/3386134821",
+      "sha256": "8b49904a2808e957ba95a3fad489d39ba6af1978653fc02a6e069a25f1035132"
+    },
+    "36c17bace8e698ff": {
+      "author": "Poakpong",
+      "url": "https://www.flickr.com/photos/poakpong/437720563",
+      "sha256": "9b00efdd7180cf60edc2d290a1b00d26480325b2eeccdd4fd8f427190538d202"
+    },
+    "4e0277825c80fed8": {
+      "author": "Rocco Lucia",
+      "url": "https://www.flickr.com/photos/foxtwo/11682923",
+      "sha256": "3f0bf4969dd4f413a6ac9fd7ae70e8e057bd50bf66175904cc0ac8bfb60274f6"
+    }
+  },
+  "ranker": "a21effb7069d7056bcecd805e411593eaf7e4e3a438b8222beb29c37681af902",
+  "panels": {
+    "models": "4a445c386f8a597c7bb4ca766156f83b72d054ab1d78ec6c4c9e047bcea7ab87",
+    "panelf": "ae648f82078e0e9c7709f0db65ddbef0e740a22a2837faafae53dce37a6f753d"
+  },
+  "width": 0,
+  "results": {
+    "models_previous": {
+      "processed": 41,
+      "hits": 21,
+      "wrong": 1,
+      "missing": 19,
+      "rejected": 0,
+      "measurements": {
+        "ff9d6b864d154460": {
+          "segments": 5,
+          "ms": 2516.9,
+          "answers": [
+            [
+              1,
+              285.21,
+              92.35
+            ],
+            [
+              1,
+              283.22,
+              336.69
+            ]
+          ]
+        },
+        "96dac0044fbddc36": {
+          "segments": 3,
+          "ms": 607.1,
+          "answers": [
+            [
+              1,
+              279.56,
+              217.72
+            ],
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "945782e585e04e0e": {
+          "segments": 8,
+          "ms": 1294.5,
+          "answers": [
+            [
+              1,
+              413.92,
+              162.49
+            ],
+            [
+              1,
+              423.97,
+              264.14
+            ],
+            [
+              0,
+              487.2,
+              198.36
+            ],
+            null
+          ]
+        },
+        "330cc7e286c669d7": {
+          "segments": 11,
+          "ms": 1114.0,
+          "answers": [
+            [
+              1,
+              168.96,
+              538.57
+            ],
+            null,
+            null
+          ]
+        },
+        "abc86960879d2e09": {
+          "segments": 3,
+          "ms": 291.7,
+          "answers": [
+            [
+              1,
+              398.57,
+              191.33
+            ],
+            [
+              1,
+              368.66,
+              443.13
+            ],
+            [
+              1,
+              433.75,
+              442.52
+            ],
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "36c17bace8e698ff": {
+          "segments": 25,
+          "ms": 1042.0,
+          "answers": [
+            [
+              1,
+              74.92,
+              26.21
+            ],
+            [
+              1,
+              110.39,
+              25.08
+            ],
+            [
+              1,
+              139.86,
+              24.28
+            ],
+            null,
+            null,
+            null,
+            [
+              1,
+              284.92,
+              22.67
+            ],
+            [
+              1,
+              516.68,
+              51.22
+            ],
+            [
+              1,
+              658.43,
+              52.94
+            ],
+            [
+              1,
+              667.15,
+              94.82
+            ],
+            [
+              1,
+              661.51,
+              310.33
+            ],
+            [
+              1,
+              664.34,
+              398.14
+            ],
+            [
+              1,
+              664.16,
+              485.51
+            ]
+          ]
+        },
+        "4e0277825c80fed8": {
+          "segments": 70,
+          "ms": 2008.3,
+          "answers": [
+            [
+              1,
+              649.07,
+              92.12
+            ],
+            [
+              1,
+              648.64,
+              129.81
+            ],
+            null,
+            null
+          ]
+        }
+      }
+    },
+    "models_learned": {
+      "processed": 41,
+      "hits": 21,
+      "wrong": 1,
+      "missing": 19,
+      "rejected": 0,
+      "measurements": {
+        "ff9d6b864d154460": {
+          "segments": 5,
+          "ms": 2516.9,
+          "answers": [
+            [
+              1,
+              285.21,
+              92.35
+            ],
+            [
+              1,
+              283.22,
+              336.69
+            ]
+          ]
+        },
+        "96dac0044fbddc36": {
+          "segments": 3,
+          "ms": 607.1,
+          "answers": [
+            [
+              1,
+              279.56,
+              217.72
+            ],
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "945782e585e04e0e": {
+          "segments": 8,
+          "ms": 1294.5,
+          "answers": [
+            [
+              1,
+              413.92,
+              162.49
+            ],
+            [
+              1,
+              423.97,
+              264.14
+            ],
+            [
+              0,
+              487.2,
+              198.36
+            ],
+            null
+          ]
+        },
+        "330cc7e286c669d7": {
+          "segments": 11,
+          "ms": 1114.0,
+          "answers": [
+            [
+              1,
+              168.96,
+              538.57
+            ],
+            null,
+            null
+          ]
+        },
+        "abc86960879d2e09": {
+          "segments": 3,
+          "ms": 291.7,
+          "answers": [
+            [
+              1,
+              398.57,
+              191.33
+            ],
+            [
+              1,
+              368.66,
+              443.13
+            ],
+            [
+              1,
+              433.75,
+              442.52
+            ],
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "36c17bace8e698ff": {
+          "segments": 25,
+          "ms": 1042.0,
+          "answers": [
+            [
+              1,
+              74.92,
+              26.21
+            ],
+            [
+              1,
+              110.39,
+              25.08
+            ],
+            [
+              1,
+              139.86,
+              24.28
+            ],
+            null,
+            null,
+            null,
+            [
+              1,
+              284.92,
+              22.67
+            ],
+            [
+              1,
+              516.68,
+              51.22
+            ],
+            [
+              1,
+              658.43,
+              52.94
+            ],
+            [
+              1,
+              667.15,
+              94.82
+            ],
+            [
+              1,
+              661.51,
+              310.33
+            ],
+            [
+              1,
+              664.34,
+              398.14
+            ],
+            [
+              1,
+              664.16,
+              485.51
+            ]
+          ]
+        },
+        "4e0277825c80fed8": {
+          "segments": 70,
+          "ms": 2008.3,
+          "answers": [
+            [
+              1,
+              649.07,
+              92.12
+            ],
+            [
+              1,
+              648.64,
+              129.81
+            ],
+            null,
+            null
+          ]
+        }
+      }
+    },
+    "panelf_previous": {
+      "processed": 41,
+      "hits": 15,
+      "wrong": 1,
+      "missing": 25,
+      "rejected": 1,
+      "measurements": {
+        "ff9d6b864d154460": {
+          "segments": 0,
+          "ms": 394.3,
+          "answers": [
+            null,
+            null
+          ]
+        },
+        "96dac0044fbddc36": {
+          "segments": 1,
+          "ms": 850.6,
+          "answers": [
+            [
+              1,
+              279.5,
+              217.16
+            ],
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "945782e585e04e0e": {
+          "segments": 8,
+          "ms": 1927.0,
+          "answers": [
+            [
+              1,
+              413.92,
+              162.53
+            ],
+            [
+              1,
+              424.29,
+              264.01
+            ],
+            [
+              1,
+              536.45,
+              197.03
+            ],
+            null
+          ]
+        },
+        "330cc7e286c669d7": {
+          "segments": 12,
+          "ms": 758.7,
+          "answers": [
+            [
+              1,
+              168.89,
+              539.03
+            ],
+            null,
+            null
+          ]
+        },
+        "abc86960879d2e09": {
+          "segments": 0,
+          "ms": 0.0,
+          "answers": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "36c17bace8e698ff": {
+          "segments": 22,
+          "ms": 1132.5,
+          "answers": [
+            [
+              1,
+              74.44,
+              26.15
+            ],
+            [
+              1,
+              110.99,
+              25.04
+            ],
+            null,
+            null,
+            null,
+            null,
+            [
+              0,
+              661.54,
+              310.4
+            ],
+            [
+              1,
+              516.6,
+              51.29
+            ],
+            [
+              1,
+              658.26,
+              53.13
+            ],
+            [
+              1,
+              666.94,
+              94.8
+            ],
+            [
+              1,
+              661.54,
+              310.4
+            ],
+            [
+              1,
+              663.81,
+              397.82
+            ],
+            [
+              1,
+              664.47,
+              485.65
+            ]
+          ]
+        },
+        "4e0277825c80fed8": {
+          "segments": 63,
+          "ms": 3092.4,
+          "answers": [
+            [
+              1,
+              649.01,
+              91.89
+            ],
+            [
+              1,
+              648.91,
+              129.92
+            ],
+            null,
+            null
+          ]
+        }
+      }
+    },
+    "panelf_learned": {
+      "processed": 41,
+      "hits": 15,
+      "wrong": 0,
+      "missing": 26,
+      "rejected": 1,
+      "measurements": {
+        "ff9d6b864d154460": {
+          "segments": 0,
+          "ms": 394.3,
+          "answers": [
+            null,
+            null
+          ]
+        },
+        "96dac0044fbddc36": {
+          "segments": 1,
+          "ms": 850.6,
+          "answers": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "945782e585e04e0e": {
+          "segments": 8,
+          "ms": 1927.0,
+          "answers": [
+            [
+              1,
+              413.92,
+              162.53
+            ],
+            [
+              1,
+              424.29,
+              264.01
+            ],
+            [
+              1,
+              536.45,
+              197.03
+            ],
+            null
+          ]
+        },
+        "330cc7e286c669d7": {
+          "segments": 12,
+          "ms": 758.7,
+          "answers": [
+            [
+              1,
+              168.89,
+              539.03
+            ],
+            null,
+            null
+          ]
+        },
+        "abc86960879d2e09": {
+          "segments": 0,
+          "ms": 0.0,
+          "answers": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "36c17bace8e698ff": {
+          "segments": 22,
+          "ms": 1132.5,
+          "answers": [
+            [
+              1,
+              74.44,
+              26.15
+            ],
+            [
+              1,
+              110.99,
+              25.04
+            ],
+            null,
+            null,
+            null,
+            null,
+            [
+              1,
+              284.31,
+              22.49
+            ],
+            [
+              1,
+              516.6,
+              51.29
+            ],
+            [
+              1,
+              658.26,
+              53.13
+            ],
+            [
+              1,
+              666.94,
+              94.8
+            ],
+            [
+              1,
+              661.54,
+              310.4
+            ],
+            [
+              1,
+              663.81,
+              397.82
+            ],
+            [
+              1,
+              664.47,
+              485.65
+            ]
+          ]
+        },
+        "4e0277825c80fed8": {
+          "segments": 63,
+          "ms": 3092.4,
+          "answers": [
+            [
+              1,
+              649.01,
+              91.89
+            ],
+            [
+              1,
+              648.91,
+              129.92
+            ],
+            null,
+            null
+          ]
+        }
+      }
+    },
+    "manual_previous": {
+      "processed": 41,
+      "hits": 21,
+      "wrong": 3,
+      "missing": 17,
+      "rejected": 0,
+      "measurements": {
+        "ff9d6b864d154460": {
+          "segments": 6,
+          "ms": 1476.6,
+          "answers": [
+            [
+              1,
+              285.01,
+              92.62
+            ],
+            [
+              1,
+              283.45,
+              336.27
+            ]
+          ]
+        },
+        "96dac0044fbddc36": {
+          "segments": 6,
+          "ms": 1119.1,
+          "answers": [
+            [
+              1,
+              279.55,
+              218.11
+            ],
+            [
+              1,
+              322.55,
+              230.7
+            ],
+            null,
+            [
+              1,
+              411.42,
+              257.86
+            ],
+            null,
+            null
+          ]
+        },
+        "945782e585e04e0e": {
+          "segments": 10,
+          "ms": 2434.2,
+          "answers": [
+            [
+              1,
+              414.09,
+              162.34
+            ],
+            [
+              1,
+              424.24,
+              263.93
+            ],
+            [
+              0,
+              487.33,
+              197.96
+            ],
+            [
+              0,
+              518.7,
+              452.16
+            ]
+          ]
+        },
+        "330cc7e286c669d7": {
+          "segments": 9,
+          "ms": 633.2,
+          "answers": [
+            [
+              1,
+              168.38,
+              538.86
+            ],
+            null,
+            null
+          ]
+        },
+        "abc86960879d2e09": {
+          "segments": 6,
+          "ms": 720.4,
+          "answers": [
+            [
+              1,
+              399.01,
+              191.89
+            ],
+            [
+              1,
+              368.7,
+              442.83
+            ],
+            [
+              1,
+              433.45,
+              442.41
+            ],
+            null,
+            null,
+            null,
+            [
+              1,
+              318.25,
+              101.26
+            ],
+            null,
+            [
+              1,
+              307.57,
+              417.6
+            ]
+          ]
+        },
+        "36c17bace8e698ff": {
+          "segments": 17,
+          "ms": 864.0,
+          "answers": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            [
+              0,
+              661.8,
+              310.76
+            ],
+            [
+              1,
+              516.58,
+              51.35
+            ],
+            [
+              1,
+              658.22,
+              53.27
+            ],
+            [
+              1,
+              666.96,
+              95.23
+            ],
+            [
+              1,
+              661.8,
+              310.76
+            ],
+            [
+              1,
+              663.86,
+              398.19
+            ],
+            [
+              1,
+              664.3,
+              485.44
+            ]
+          ]
+        },
+        "4e0277825c80fed8": {
+          "segments": 62,
+          "ms": 3107.1,
+          "answers": [
+            [
+              1,
+              649.11,
+              91.81
+            ],
+            [
+              1,
+              648.92,
+              129.21
+            ],
+            null,
+            null
+          ]
+        }
+      }
+    },
+    "manual_learned": {
+      "processed": 41,
+      "hits": 19,
+      "wrong": 1,
+      "missing": 21,
+      "rejected": 0,
+      "measurements": {
+        "ff9d6b864d154460": {
+          "segments": 6,
+          "ms": 1476.6,
+          "answers": [
+            [
+              1,
+              285.01,
+              92.62
+            ],
+            [
+              1,
+              283.45,
+              336.27
+            ]
+          ]
+        },
+        "96dac0044fbddc36": {
+          "segments": 6,
+          "ms": 1119.1,
+          "answers": [
+            [
+              1,
+              279.55,
+              218.11
+            ],
+            [
+              1,
+              322.55,
+              230.7
+            ],
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "945782e585e04e0e": {
+          "segments": 10,
+          "ms": 2434.2,
+          "answers": [
+            [
+              1,
+              414.09,
+              162.34
+            ],
+            [
+              1,
+              424.24,
+              263.93
+            ],
+            [
+              0,
+              487.33,
+              197.96
+            ],
+            null
+          ]
+        },
+        "330cc7e286c669d7": {
+          "segments": 9,
+          "ms": 633.2,
+          "answers": [
+            [
+              1,
+              168.38,
+              538.86
+            ],
+            null,
+            null
+          ]
+        },
+        "abc86960879d2e09": {
+          "segments": 6,
+          "ms": 720.4,
+          "answers": [
+            [
+              1,
+              399.01,
+              191.89
+            ],
+            [
+              1,
+              368.7,
+              442.83
+            ],
+            [
+              1,
+              433.45,
+              442.41
+            ],
+            null,
+            null,
+            null,
+            [
+              1,
+              318.25,
+              101.26
+            ],
+            null,
+            null
+          ]
+        },
+        "36c17bace8e698ff": {
+          "segments": 17,
+          "ms": 864.0,
+          "answers": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            [
+              1,
+              516.58,
+              51.35
+            ],
+            [
+              1,
+              658.22,
+              53.27
+            ],
+            [
+              1,
+              666.96,
+              95.23
+            ],
+            [
+              1,
+              661.8,
+              310.76
+            ],
+            [
+              1,
+              663.86,
+              398.19
+            ],
+            [
+              1,
+              664.3,
+              485.44
+            ]
+          ]
+        },
+        "4e0277825c80fed8": {
+          "segments": 62,
+          "ms": 3107.1,
+          "answers": [
+            [
+              1,
+              649.11,
+              91.81
+            ],
+            [
+              1,
+              648.92,
+              129.21
+            ],
+            null,
+            null
+          ]
+        }
+      }
+    }
+  }
+}

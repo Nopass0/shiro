@@ -2,7 +2,7 @@
 use cozy_chess::{
     get_bishop_moves, get_knight_moves, get_pawn_attacks, get_rook_moves,
     util::{display_san_move, display_uci_move, parse_san_move, parse_uci_move},
-    Board, Color, File, GameStatus, Move, Piece, Rank, Square,
+    BitBoard, Board, Color, File, GameStatus, Move, Piece, Rank, Square,
 };
 use egui::{pos2, vec2, Color32, Painter, Pos2, Rect, RichText, Sense, Shape, Stroke, Ui};
 use std::{
@@ -27,6 +27,9 @@ const MATE: i32 = 28_000;
 const INF: i32 = 30_000;
 const TABLE_SIZE: usize = 1 << 16;
 const MAX_PLY: usize = 32;
+const KILLER_PRIORITY: i32 = 16_000;
+#[path = "chess_policy.rs"]
+mod policy;
 
 fn value(p: Piece) -> i32 {
     match p {
@@ -146,6 +149,18 @@ fn captured(b: &Board, m: Move) -> Option<Piece> {
     b.piece_on(m.to)
 }
 
+// For quiescence outside check, an empty square is forcing only if a
+// legal pawn move to it promotes or captures en passant.
+fn forcing_targets(b: &Board) -> (BitBoard, BitBoard) {
+    let us = b.side_to_move();
+    let captures = b.colors(!us);
+    let mut pawns = captures | Rank::Eighth.relative_to(us).bitboard();
+    if let Some(file) = b.en_passant() {
+        pawns |= Square::new(file, Rank::Sixth.relative_to(us)).bitboard();
+    }
+    (captures, pawns)
+}
+
 #[derive(Clone, Copy)]
 enum Bound {
     Exact,
@@ -186,24 +201,41 @@ struct Search<'a> {
     killers: [[Option<Move>; 2]; MAX_PLY],
     history: [[i32; 64]; 64],
     prior: Vec<u64>,
+    // Children append to a disjoint suffix, avoiding an allocation per node.
+    moves: Vec<(i32, Move)>,
+    policy_depth: i8,
 }
 
-impl Search<'_> {
+impl<'a> Search<'a> {
+    fn new(cancel: &'a AtomicBool, deadline: Instant, prior: Vec<u64>, policy_depth: i8) -> Self {
+        Self {
+            cancel,
+            deadline,
+            prior,
+            policy_depth,
+            nodes: 0,
+            table: vec![None; TABLE_SIZE],
+            killers: [[None; 2]; MAX_PLY],
+            history: [[0; 64]; 64],
+            moves: Vec::with_capacity(512),
+        }
+    }
+
     fn entry(&self, b: &Board) -> Option<Entry> {
         let key = table_key(b);
         self.table[key as usize & (TABLE_SIZE - 1)].filter(|e| e.key == key)
     }
 
-    fn order(&self, b: &Board, m: Move, pv: Option<Move>, ply: usize) -> i32 {
+    fn order(&self, b: &Board, m: Move, p: Piece, pv: Option<Move>, ply: usize) -> i32 {
         if pv == Some(m) {
             return 100_000;
         }
         let gain = captured(b, m).map(value).unwrap_or(0) + m.promotion.map(value).unwrap_or(0);
         if gain > 0 {
-            return 20_000 + 12 * gain - value(b.piece_on(m.from).unwrap());
+            return 20_000 + 12 * gain - value(p);
         }
         if self.killers[ply].contains(&Some(m)) {
-            return 16_000;
+            return KILLER_PRIORITY;
         }
         self.history[m.from as usize][m.to as usize].min(15_000)
     }
@@ -271,13 +303,28 @@ impl Search<'_> {
             return Some(if b.generate_moves(|_| true) { best } else { 0 });
         }
         alpha = alpha.max(best);
-        let mut moves = Vec::with_capacity(if quiet && !check { 6 } else { 36 });
+        let start = self.moves.len();
         let mut has_legal = false;
-        b.generate_moves(|group| {
+        let forcing_only = quiet && !check;
+        let learned = !check && depth >= self.policy_depth;
+        let mut first_quiet = start;
+        let tactical = forcing_only.then(|| forcing_targets(b));
+        b.generate_moves(|mut group| {
             has_legal = true;
+            if let Some((captures, pawn_options)) = tactical {
+                group.to &= if group.piece == Piece::Pawn {
+                    pawn_options
+                } else {
+                    captures
+                };
+            }
             for m in group {
-                if !quiet || check || m.promotion.is_some() || captured(b, m).is_some() {
-                    moves.push((self.order(b, m, hit.map(|e| e.best), ply), m));
+                let score = self.order(b, m, group.piece, hit.map(|e| e.best), ply);
+                self.moves.push((score, m));
+                if learned && score >= KILLER_PRIORITY {
+                    let last = self.moves.len() - 1;
+                    self.moves.swap(first_quiet, last);
+                    first_quiet += 1;
                 }
             }
             false
@@ -285,13 +332,27 @@ impl Search<'_> {
         if !has_legal {
             return Some(if check { -MATE + ply as i32 } else { 0 });
         }
-        if moves.is_empty() {
+        let count = self.moves.len() - start;
+        if count == 0 {
             return Some(best);
         }
-        moves.sort_unstable_by_key(|&(rank, _)| -rank);
+        let prefix = if learned { first_quiet } else { start + count };
+        self.moves[start..prefix].sort_unstable_by_key(|&(rank, _)| -rank);
         self.prior.push(hash);
-        let mut chosen = moves[0].1;
-        for (index, (_, m)) in moves.into_iter().enumerate() {
+        let mut chosen = self.moves[start].1;
+        for index in 0..count {
+            // If the hash move, captures, promotions or killers cut off, no
+            // neural evaluation is needed. Only rank the remaining quiet suffix.
+            if start + index == prefix {
+                let tail = &mut self.moves[prefix..];
+                if tail.len() > 1 {
+                    for (rank, m) in tail.iter_mut() {
+                        *rank += policy::bonus(b, *m, b.piece_on(m.from).unwrap());
+                    }
+                    tail.sort_unstable_by_key(|&(rank, _)| -rank);
+                }
+            }
+            let m = self.moves[start + index].1;
             let mut child = b.clone();
             child.play_unchecked(m);
             let mut score = if index == 0 || quiet {
@@ -317,6 +378,7 @@ impl Search<'_> {
                 break;
             }
         }
+        self.moves.truncate(start);
         self.prior.pop();
         if !quiet && (seen == 0 || ply == 0) {
             let bound = if best <= initial {
@@ -354,19 +416,26 @@ impl Search<'_> {
 }
 
 fn analyse(b: &Board, prior: Vec<u64>, ms: u64, cancel: &AtomicBool) -> Option<Analysis> {
+    analyse_at(b, prior, ms, cancel, policy::MIN_DEPTH)
+}
+
+fn analyse_at(
+    b: &Board,
+    prior: Vec<u64>,
+    ms: u64,
+    cancel: &AtomicBool,
+    policy_depth: i8,
+) -> Option<Analysis> {
     if cancel.load(Ordering::Relaxed) || b.status() != GameStatus::Ongoing || bare_material(b) {
         return None;
     }
     let start = Instant::now();
-    let mut engine = Search {
+    let mut engine = Search::new(
         cancel,
-        deadline: start + Duration::from_millis(ms),
-        nodes: 0,
+        start + Duration::from_millis(ms),
         prior,
-        table: vec![None; TABLE_SIZE],
-        killers: [[None; 2]; MAX_PLY],
-        history: [[0; 64]; 64],
-    };
+        policy_depth,
+    );
     let mut depth = 0;
     let mut score = evaluate(b);
     let mut line = Vec::new();
@@ -737,6 +806,7 @@ impl Preview {
 }
 
 pub struct Chess {
+    completed: Option<bool>,
     board: Board,
     turns: Vec<Turn>,
     /// None means both sides are controlled locally.
@@ -754,6 +824,7 @@ pub struct Chess {
 impl Default for Chess {
     fn default() -> Self {
         Self {
+            completed: None,
             board: Board::default(),
             turns: Vec::new(),
             player: Some(Color::White),
@@ -776,6 +847,10 @@ impl Drop for Chess {
 }
 
 impl Chess {
+    pub fn take_result(&mut self) -> Option<bool> {
+        self.completed.take()
+    }
+
     fn end(&self) -> Option<&'static str> {
         match self.board.status() {
             GameStatus::Won if self.board.side_to_move() == Color::White => {
@@ -948,6 +1023,9 @@ impl Chess {
         });
         self.board.play_unchecked(m);
         if let Some(result) = self.end() {
+            if self.board.status() == GameStatus::Won {
+                self.completed = self.player.map(|me| me != self.board.side_to_move());
+            }
             answer.push(' ');
             answer.push_str(result);
         } else {
@@ -1940,6 +2018,23 @@ mod tests {
         assert!(g.turns.is_empty());
         g.command("в коня");
         assert_eq!(g.turns[0].uci, "a7a8n");
+    }
+
+    #[test]
+    fn initiative_only_for_checkmate_against_one_player() {
+        for (player, expected) in [
+            (Some(Color::White), Some(false)),
+            (Some(Color::Black), Some(true)),
+            (None, None),
+        ] {
+            let mut game = manual();
+            play_all(&mut game, "f2f3 e7e5 g2g4");
+            game.player = player;
+            let m = coordinate_move(&game.board, Square::D8, Square::H4, None).unwrap();
+            game.play(m, player == Some(Color::White));
+            assert_eq!(game.take_result(), expected);
+            assert_eq!(game.take_result(), None);
+        }
     }
 
     #[test]

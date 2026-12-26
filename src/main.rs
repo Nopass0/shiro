@@ -1,13 +1,28 @@
 #![cfg_attr(all(windows, not(debug_assertions)), windows_subsystem = "windows")]
+mod arc;
+mod archive;
 mod audio;
 mod bridge;
+mod camera;
 mod chess;
+mod contact_files;
+mod contacts;
+mod cues;
 mod desktop;
+mod deskwork;
 mod engine;
+mod file_copy;
+mod initiative;
+mod ink;
+mod local;
+mod motor;
+mod needle;
 mod pages;
 mod reflex;
 mod studio;
 mod theme;
+mod voxel;
+mod watch;
 
 use bridge::Worker;
 use desktop::{Halt, Snapshot, Target};
@@ -18,7 +33,7 @@ use std::{
     path::PathBuf,
     sync::{
         atomic::Ordering::Acquire,
-        mpsc::{self, Receiver, Sender},
+        mpsc::{self, Receiver},
         Arc,
     },
     time::{Duration, Instant},
@@ -30,17 +45,27 @@ enum Page {
     Chat,
     Voice,
     Desk,
+    Deskwork,
     Notes,
+    People,
+    Camera,
     Chess,
     Reflex,
+    Arc,
+    Islands,
 }
-const PAGES: [(Page, &str); 6] = [
-    (Page::Chat, "Разговор"),
-    (Page::Voice, "Голос"),
-    (Page::Desk, "Действия"),
-    (Page::Notes, "Память"),
-    (Page::Chess, "Шахматы"),
-    (Page::Reflex, "Реакция"),
+const PAGES: [(Page, &str, usize); 11] = [
+    (Page::Chat, "Разговор", 0),
+    (Page::Voice, "Голос", 1),
+    (Page::Desk, "Действия", 2),
+    (Page::Deskwork, "Задачи", 10),
+    (Page::Notes, "Память", 3),
+    (Page::People, "Люди", 4),
+    (Page::Camera, "Камера", 9),
+    (Page::Chess, "Шахматы", 5),
+    (Page::Reflex, "Реакция", 6),
+    (Page::Arc, "ARC-AGI", 7),
+    (Page::Islands, "Острова", 8),
 ];
 
 #[derive(Default, Clone)]
@@ -57,6 +82,7 @@ struct Inspected {
 }
 #[derive(Default)]
 struct State {
+    ideas: initiative::Ideas,
     page_cmd: String,
     text: String,
     warning: String,
@@ -69,6 +95,15 @@ struct State {
     mood: Value,
     result: Value,
     notes: Value,
+    series: Option<desktop::BoardStep>,
+    search: Option<needle::Search>,
+    progress: Value,
+    drawings: bool,
+    guided: bool,
+    zoom: f32,
+    practice_fast: bool,
+    practice_speak: bool,
+    hint: String,
     ready: bool,
     busy: bool,
     emitting: bool,
@@ -87,6 +122,10 @@ struct State {
     sequence: String,
     remember: String,
     query: String,
+    show_archive: bool,
+    erase_archive: bool,
+    erase_episode: Option<i64>,
+    pins: bool,
     forget: Option<(String, i64)>,
     target: Option<Target>,
     shot: Option<Snapshot>,
@@ -99,22 +138,31 @@ struct State {
 }
 struct App {
     root: PathBuf,
+    camera: camera::Camera,
+    work: deskwork::Deskwork,
+    copies: file_copy::Copies,
+    letters: file_copy::Letters,
+    feed: watch::Watch,
+    contacts: contacts::Contacts,
     chess: chess::Chess,
     reflex: reflex::Reflex,
+    arc: arc::ArcPage,
+    voxel: voxel::Voxel,
     page: Page,
     state: State,
     worker: Option<Worker>,
     engine: Option<Worker>,
     sound: Arc<audio::Sound>,
     devices: audio::Devices,
-    tx: Sender<Inspected>,
-    rx: Receiver<Inspected>,
+    desktop: desktop::Lane<Inspected>,
+    motor: motor::Motor,
     clock: Instant,
     sample: String,
+    voice_mode: String,
     tone: f32,
     speed: f32,
     history: VecDeque<f32>,
-    shortcuts: Receiver<usize>,
+    shortcuts: Receiver<(usize, Instant)>,
     closing: Arc<std::sync::atomic::AtomicBool>,
     last_meter: Instant,
 }
@@ -130,8 +178,26 @@ impl App {
         theme::setup(&cc.egui_ctx);
         let root = bridge::root();
         let sound = audio::Sound::new();
-        let (tx, rx) = mpsc::channel();
+        let repaint = cc.egui_ctx.clone();
+        let desktop = desktop::Lane::new(move || repaint.request_repaint());
+        let profile = if cfg!(windows) {
+            std::env::var_os("LOCALAPPDATA")
+                .map(PathBuf::from)
+                .map(|dir| dir.join("Shiro"))
+        } else {
+            None
+        };
         let (sender, shortcuts) = mpsc::sync_channel(8);
+        let halt = Halt::default();
+        let emergency = halt.clone();
+        let camera = camera::Camera::default();
+        let camera_stop = camera.emergency();
+        let copies = file_copy::Copies::default();
+        let copy_stop = copies.emergency();
+        let letters = file_copy::Letters::default();
+        let letter_stop = letters.emergency();
+        let feed = watch::Watch::default();
+        let feed_stop = feed.emergency();
         let closing = Arc::new(std::sync::atomic::AtomicBool::new(false));
         let quit = closing.clone();
         let ctx = cc.egui_ctx.clone();
@@ -141,7 +207,14 @@ impl App {
                 for (i, held) in prev.iter_mut().enumerate() {
                     let key = desktop::down(0x77 + i as i32);
                     if key && !*held {
-                        let _ = sender.try_send(i);
+                        if i == 1 {
+                            emergency.interrupt();
+                            camera_stop.interrupt();
+                            copy_stop.interrupt();
+                            letter_stop.interrupt();
+                            feed_stop.interrupt();
+                        }
+                        let _ = sender.try_send((i, Instant::now()));
                         ctx.request_repaint();
                     }
                     *held = key;
@@ -150,22 +223,31 @@ impl App {
             }
         });
         let mut state = State {
+            halt,
             talk: true,
+            zoom: 1.7,
+            practice_speak: true,
             ..State::default()
         };
         let mut page = Page::Chat;
-        #[cfg(debug_assertions)]
+
         for arg in std::env::args().skip(1) {
             if let Some(v) = arg.strip_prefix("--page=") {
                 page = match v {
                     "voice" => Page::Voice,
                     "desk" => Page::Desk,
+                    "deskwork" => Page::Deskwork,
                     "chess" => Page::Chess,
                     "notes" => Page::Notes,
+                    "people" => Page::People,
+                    "camera" => Page::Camera,
                     "reflex" => Page::Reflex,
+                    "arc" => Page::Arc,
+                    "islands" => Page::Islands,
                     _ => Page::Chat,
                 };
             }
+            #[cfg(debug_assertions)]
             if let Some(v) = arg.strip_prefix("--probe=") {
                 state.page_cmd = v.to_owned();
             }
@@ -173,27 +255,41 @@ impl App {
                 state.talk = false;
             }
         }
-        let worker = Worker::open(&root, false, None)
+        let worker = Worker::open(&root, false, None, cc.egui_ctx.clone())
             .map_err(|e| state.warning = e)
             .ok();
-        let engine = Worker::open(&root, true, Some(sound.hook()))
+        let engine = Worker::open(&root, true, Some(sound.hook()), cc.egui_ctx.clone())
             .map_err(|e| state.warning = e)
             .ok();
+        if let Some(audio) = &engine {
+            if state.talk {
+                audio.send(json!({"cmd":"warm"}));
+            }
+        }
         Self {
+            camera,
+            work: Default::default(),
+            copies,
+            letters,
+            feed,
+            contacts: Default::default(),
             chess: Default::default(),
             reflex: Default::default(),
+            arc: Default::default(),
+            voxel: Default::default(),
             root,
             worker,
             engine,
             state,
             page,
-            tx,
-            rx,
+            desktop,
+            motor: motor::Motor::new(profile),
             sound,
             devices: Default::default(),
             clock: Instant::now(),
             sample: "Давай я сначала расскажу, как это работает, а потом мы вместе всё проверим."
                 .into(),
+            voice_mode: "auto".into(),
             tone: 0.,
             speed: 1.,
             history: VecDeque::from(vec![0.; 46]),
@@ -215,11 +311,35 @@ impl App {
         if self.page == page {
             return;
         }
+        if self.page == Page::Desk {
+            self.copies.leave();
+            self.letters.stop();
+            self.feed.close(self.worker.as_ref());
+        }
+        if self.page == Page::People {
+            self.contacts.leave();
+        }
+        if self.page == Page::Camera {
+            self.stop_camera();
+        }
+        if self.page == Page::Deskwork {
+            self.stop_work();
+        }
+        ink::hide();
         if self.page == Page::Reflex {
             self.reflex.stop();
         }
         if self.page == Page::Chess {
             self.chess.stop();
+        }
+        if self.page == Page::Arc {
+            self.arc.leave();
+        }
+        if self.page == Page::Islands {
+            self.voxel.stop();
+        }
+        if self.state.series.is_some() || self.state.search.is_some() {
+            self.stop();
         }
         self.page = page;
         if page == Page::Notes {
@@ -238,14 +358,19 @@ impl App {
             .show(ctx, |ui| {
                 logo(ui);
                 ui.add_space(17.);
-                for (i, (page, label)) in PAGES.into_iter().enumerate() {
-                    if i == 4 {
+                // Leave room for the practice heading as well as status and audio controls.
+                let gap = ui.spacing().item_spacing.y;
+                let pitch = (ui.available_height() - 265.) / PAGES.len() as f32;
+                ui.spacing_mut().item_spacing.y = (pitch - 24.).clamp(1., gap);
+                let row_h = (pitch - ui.spacing().item_spacing.y).clamp(23., 43.);
+                for (page, label, glyph) in PAGES {
+                    if page == Page::Chess {
                         ui.add_space(12.);
                         ui.label(title(" ПРАКТИКА", 10.5, FAINT));
                         ui.add_space(1.);
                     }
                     let (r, res) =
-                        ui.allocate_exact_size(vec2(ui.available_width(), 43.), Sense::click());
+                        ui.allocate_exact_size(vec2(ui.available_width(), row_h), Sense::click());
                     let active = self.page == page;
                     let res = res.on_hover_cursor(CursorIcon::PointingHand);
                     let color = if active {
@@ -259,7 +384,7 @@ impl App {
                         ui.painter()
                             .rect_filled(r, 12., if active { TURQ } else { PANEL });
                     }
-                    icon(ui.painter(), r.left_center() + vec2(21., 0.), i, color);
+                    icon(ui.painter(), r.left_center() + vec2(21., 0.), glyph, color);
                     ui.painter().text(
                         r.left_center() + vec2(43., 0.),
                         Align2::LEFT_CENTER,
@@ -271,6 +396,7 @@ impl App {
                         self.navigate(page);
                     }
                 }
+                ui.spacing_mut().item_spacing.y = gap;
                 ui.with_layout(Layout::bottom_up(Align::Min), |ui| {
                     let stop = Button::new(title("Стоп        F9", 14., CORAL))
                         .fill(rgb(54, 37, 52))
@@ -281,7 +407,7 @@ impl App {
                         .on_hover_cursor(CursorIcon::PointingHand)
                         .clicked()
                     {
-                        self.stop();
+                        self.emergency_stop();
                     }
                     ui.add_space(5.);
                     if switch(ui, "Голос Shiro", &mut self.state.talk) && !self.state.talk {
@@ -321,6 +447,12 @@ impl App {
 
 impl Drop for App {
     fn drop(&mut self) {
+        ink::hide();
+        self.stop_camera();
+        self.stop_work();
+        self.copies.leave();
+        self.letters.stop();
+        self.feed.close(self.worker.as_ref());
         self.state.halt.stop();
         self.closing
             .store(true, std::sync::atomic::Ordering::Release);
@@ -331,7 +463,35 @@ impl Drop for App {
 }
 impl eframe::App for App {
     fn update(&mut self, ctx: &Context, _: &mut eframe::Frame) {
+        self.idea_input(ctx);
+        if self.feed.active() && ctx.input(|i| i.viewport().minimized == Some(true)) {
+            self.feed.close(self.worker.as_ref());
+        }
         self.tick();
+        self.copies.poll(ctx);
+        self.letters.poll(ctx);
+        let stream_window = if self.page == Page::Desk
+            && !self.state.demo
+            && !self.state.busy
+            && !self.state.pending
+            && !ctx.input(|i| i.viewport().minimized == Some(true))
+        {
+            self.state.target.as_ref()
+        } else {
+            None
+        };
+        self.feed.tick(ctx, self.worker.as_ref(), stream_window);
+        if let Some(reason) = self.feed.take_detach() {
+            self.state.target = None;
+            self.state.shot = None;
+            self.state.pix = false;
+            self.state.status.clear();
+            self.state.warning = reason;
+        }
+        self.camera.tick(
+            self.worker.as_ref(),
+            self.page != Page::Camera || ctx.input(|i| i.viewport().minimized == Some(true)),
+        );
         if self.last_meter.elapsed().as_millis() >= 54 {
             self.last_meter = Instant::now();
             self.history.pop_front();
@@ -343,7 +503,13 @@ impl eframe::App for App {
             || self.sound.queued() > 0
             || self.state.emitting
             || self.state.pending;
-        ctx.request_repaint_after(Duration::from_millis(if active { 25 } else { 88 }));
+        ctx.request_repaint_after(Duration::from_millis(if active {
+            32
+        } else if !self.state.ready || self.page == Page::Voice {
+            120
+        } else {
+            330
+        }));
         self.side(ctx);
         let x = if ctx.available_rect().width() < 840. {
             20
@@ -367,11 +533,15 @@ impl eframe::App for App {
                         });
                     });
                 }
-                if !matches!(self.page, Page::Chess | Page::Reflex) {
+                if !matches!(self.page, Page::Chess | Page::Reflex | Page::Islands) {
                     let heading = match self.page {
                         Page::Chat => "Разговор",
                         Page::Voice => "Голос Shiro",
                         Page::Notes => "Память",
+                        Page::People => "Люди",
+                        Page::Camera => "Камера",
+                        Page::Deskwork => "Задачи",
+                        Page::Arc => "Закономерности",
                         _ => "Действия",
                     };
                     ui.horizontal(|ui| {
@@ -406,8 +576,28 @@ impl eframe::App for App {
                     Page::Voice => self.studio(ui),
                     Page::Chat => self.chat(ui),
                     Page::Notes => self.memory(ui),
+                    Page::Camera => self.camera_page(ui),
+                    Page::Deskwork => self.work_page(ui),
+                    Page::People => {
+                        if let Some(req) = self.contacts.ui(ui, self.state.ready) {
+                            if !self.post(json!({"cmd":"people","request":req})) {
+                                self.contacts.failed();
+                            }
+                        }
+                    }
                     Page::Desk => self.desk(ui),
-                    Page::Chess | Page::Reflex => {
+                    Page::Arc => {
+                        if let Some(req) = self.arc.ui(ui, self.state.ready && !self.state.busy) {
+                            if req.get("op").and_then(Value::as_str) == Some("cancel") {
+                                self.stop();
+                            } else if !self
+                                .post(json!({"cmd":"arc","id":self.state.id,"request":req}))
+                            {
+                                self.arc.failed();
+                            }
+                        }
+                    }
+                    Page::Chess | Page::Reflex | Page::Islands => {
                         let w = ui.available_width();
                         let h = (ui.available_height() - 65.).max(260.);
                         let y = ui
@@ -417,6 +607,17 @@ impl eframe::App for App {
                                 |ui| {
                                     if self.page == Page::Chess {
                                         self.chess.ui(ui)
+                                    } else if self.page == Page::Islands {
+                                        let reply = self.voxel.ui(ui);
+                                        let event = self.voxel.take_event();
+                                        reply.or_else(|| {
+                                            event.filter(|_| {
+                                                self.state.practice_speak
+                                                    && !self.state.busy
+                                                    && !self.state.emitting
+                                                    && self.sound.queued() == 0
+                                            })
+                                        })
                                     } else {
                                         self.reflex.ui(ui)
                                     }
@@ -430,12 +631,14 @@ impl eframe::App for App {
                     }
                 }
             });
+        self.work_tick(ctx);
+        self.idea_tick();
     }
 }
 fn main() -> eframe::Result<()> {
     #[allow(unused_mut)]
     let mut size = [1156., 806.];
-    #[cfg(debug_assertions)]
+
     if std::env::args().any(|x| x == "--compact") {
         size = [892., 832.];
     }

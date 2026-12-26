@@ -1,0 +1,106 @@
+{
+  "seed": 4317,
+  "steps": 1600,
+  "threads": 1,
+  "parameters": 85440,
+  "training": "Procedural RGB patch pairs from scratch. No pretrained weights or board coordinates.",
+  "picture_pairs": 51200,
+  "symbol_pairs": 51200,
+  "blank_patches": 9600,
+  "validation_seed": 38829,
+  "validation_pairs_per_task": 384,
+  "history": [
+    {
+      "step": 0,
+      "picture_top1": 1.0,
+      "same_mean_cosine": 0.99997,
+      "filled_top1": 0.25,
+      "outline_top1": 0.0,
+      "empty_top1": 0.0,
+      "colour_mae": 59.9406,
+      "seconds": 0.197
+    },
+    {
+      "step": 200,
+      "picture_top1": 1.0,
+      "same_mean_cosine": 0.99547,
+      "filled_top1": 1.0,
+      "outline_top1": 1.0,
+      "empty_top1": 1.0,
+      "colour_mae": 15.35216,
+      "seconds": 15.649
+    },
+    {
+      "step": 400,
+      "picture_top1": 1.0,
+      "same_mean_cosine": 0.99571,
+      "filled_top1": 1.0,
+      "outline_top1": 1.0,
+      "empty_top1": 1.0,
+      "colour_mae": 13.35589,
+      "seconds": 31.984
+    },
+    {
+      "step": 600,
+      "picture_top1": 1.0,
+      "same_mean_cosine": 0.99586,
+      "filled_top1": 1.0,
+      "outline_top1": 1.0,
+      "empty_top1": 1.0,
+      "colour_mae": 11.73906,
+      "seconds": 50.019
+    },
+    {
+      "step": 800,
+      "picture_top1": 1.0,
+      "same_mean_cosine": 0.99595,
+      "filled_top1": 1.0,
+      "outline_top1": 1.0,
+      "empty_top1": 1.0,
+      "colour_mae": 9.48205,
+      "seconds": 68.768
+    },
+    {
+      "step": 1000,
+      "picture_top1": 1.0,
+      "same_mean_cosine": 0.99616,
+      "filled_top1": 1.0,
+      "outline_top1": 1.0,
+      "empty_top1": 1.0,
+      "colour_mae": 8.46757,
+      "seconds": 84.695
+    },
+    {
+      "step": 1200,
+      "picture_top1": 1.0,
+      "same_mean_cosine": 0.99644,
+      "filled_top1": 1.0,
+      "outline_top1": 1.0,
+      "empty_top1": 1.0,
+      "colour_mae": 7.91996,
+      "seconds": 99.269
+    },
+    {
+      "step": 1400,
+      "picture_top1": 1.0,
+      "same_mean_cosine": 0.99643,
+      "filled_top1": 1.0,
+      "outline_top1": 1.0,
+      "empty_top1": 1.0,
+      "colour_mae": 7.18367,
+      "seconds": 113.049
+    },
+    {
+      "step": 1600,
+      "picture_top1": 1.0,
+      "same_mean_cosine": 0.99645,
+      "filled_top1": 1.0,
+      "outline_top1": 1.0,
+      "empty_top1": 1.0,
+      "colour_mae": 6.89672,
+      "seconds": 127.524
+    }
+  ],
+  "onnx_bytes": 345305,
+  "onnx_max_abs_error": 9.5367431640625e-07
+}

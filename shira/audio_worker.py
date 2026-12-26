@@ -55,8 +55,8 @@ class Audio:
     def task(self, name, handler):
         try:
             handler()
-        except Exception as error:
-            self.emit(dict(event="error", part=name, reason=type(error).__name__))
+        except Exception as error:  # noqa: BLE001 - isolate device workers
+            self.emit({"event": "error", "part": name, "reason": type(error).__name__})
 
     def report(self, item):
         if item.get("id", self.min_id) >= self.min_id and self.listen_id:
@@ -64,7 +64,12 @@ class Audio:
 
     def request(self, obj):
         op = obj["cmd"]
-        if op == "setup":
+        if op == "warm":
+            if (self.base / "mel").is_dir() and not self.current:
+                self.syn.put_nowait(
+                    (0, self.generation, None, "neutral", 1.0, True, 0.0, None, "auto")
+                )
+        elif op == "setup":
             self.listen_id = int(obj.get("generation", 0))
             if self.listen_id and self.front is None:
                 self.front = Front(
@@ -75,7 +80,7 @@ class Audio:
                     self.queue_event,
                 )
             self.cancel_input()
-            self.emit(dict(event="ready", generation=self.listen_id))
+            self.emit({"event": "ready", "generation": self.listen_id})
         elif op == "frame":
             if not self.listen_id or self.listen_id != int(obj.get("generation", 0)):
                 return
@@ -107,6 +112,9 @@ class Audio:
                         str(obj.get("style", "neutral")),
                         float(obj.get("rate", 1)),
                         bool(obj.get("last", True)),
+                        obj.get("tone", 0.0),
+                        obj.get("expression"),
+                        str(obj.get("mode", "auto")),
                     )
                 )
         else:
@@ -136,7 +144,7 @@ class Audio:
             self.front.reset()
             self.min_id = self.front.serial
             self.asr.put_nowait(("reset", self.min_id, None))
-            self.emit(dict(event="overrun", part="listening"))
+            self.emit({"event": "overrun", "part": "listening"})
 
     def queue_event(self, source, clip):
         if self.scene.full():
@@ -185,36 +193,61 @@ class Audio:
             job = self.syn.get()
             if job is None:
                 break
-            token, generation, text, style, rate, last = job
+            token, generation, text, style, rate, last, tone, expression, mode = job
 
-            def cancelled():
+            def cancelled(generation=generation):
                 return self.closed or self.generation != generation
 
             if cancelled():
                 continue
             try:
                 if voice is None:
-                    voice = Voice(self.base, threads=2)
-                for pcm in voice.stream(text, style=style, rate=rate, cancel=cancelled):
+                    if (self.base / "mel").is_dir():
+                        from .mel_sampler import DesktopVoice
+
+                        voice = DesktopVoice(self.base, threads=2)
+                        self.emit(
+                            {
+                                "event": "speaker",
+                                "identity": voice.identity,
+                                "rate": voice.sample_rate,
+                            }
+                        )
+                    else:
+                        voice = Voice(self.base, threads=2)
+                        self.emit(
+                            {"event": "speaker", "identity": "vits", "rate": 16000}
+                        )
+                if text is None:
+                    continue
+                opts = (
+                    {}
+                    if isinstance(voice, Voice)
+                    else {"tone": tone, "expression": expression, "mode": mode}
+                )
+                for pcm in voice.stream(
+                    text, style=style, rate=rate, cancel=cancelled, **opts
+                ):
                     if cancelled():
                         break
                     self.emit(
-                        dict(
-                            event="pcm",
-                            token=token,
-                            pcm=base64.b64encode(pcm).decode("ascii"),
-                        )
+                        {
+                            "event": "pcm",
+                            "token": token,
+                            "rate": getattr(voice, "sample_rate", 16000),
+                            "pcm": base64.b64encode(pcm).decode("ascii"),
+                        }
                     )
                 if last and not cancelled():
-                    self.emit(dict(event="finished", token=token))
-            except Exception as e:
+                    self.emit({"event": "finished", "token": token})
+            except Exception as e:  # noqa: BLE001 - allow a fresh request
                 self.emit(
-                    dict(
-                        event="error",
-                        part="speech",
-                        token=token,
-                        reason=type(e).__name__,
-                    )
+                    {
+                        "event": "error",
+                        "part": "speech",
+                        "token": token,
+                        "reason": type(e).__name__,
+                    }
                 )
 
     def close(self):
@@ -261,7 +294,7 @@ def main():
                 queue.Full,
                 RuntimeError,
             ) as e:
-                send(dict(event="error", part="control", reason=type(e).__name__))
+                send({"event": "error", "part": "control", "reason": type(e).__name__})
     finally:
         engine.close()
 

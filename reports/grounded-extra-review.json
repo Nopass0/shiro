@@ -1,0 +1,374 @@
+{
+  "design": "8 synthetic dialogues provided by a second instance after source hashes had been fixed. Both reviewers are instances of the same type of language model, not people. A/B assignment randomized per dialogue. The implementation author knew the local phrasing and the other reviewer selected prompts. This is masked paired reading, not a double-blind human study.",
+  "rubric": [
+    "Misses central task, contradiction or unsupported event",
+    "Partial, surplus, wording flaw",
+    "Natural, relevant, grounded, consistent with stated facts and role"
+  ],
+  "scope": "All 13 inputs treated as dialogue turns. No real action was performed. The original pattern test rejecting mention of the old device after copying was retained, but the conversational ratings allow either the new or both devices when consistent with the wording.",
+  "summary": {
+    "before_total": 10.0,
+    "after_total": 12.0,
+    "max": 26,
+    "better": 2,
+    "worse": 1,
+    "tied": 10,
+    "single_answer_agreement": 26,
+    "direction_agreement": 13
+  },
+  "mean_scores_before_after": {
+    "scene-01": [
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0
+      ]
+    ],
+    "scene-02": [
+      [
+        1.0,
+        1.0
+      ],
+      [
+        2.0,
+        2.0
+      ]
+    ],
+    "scene-03": [
+      [
+        1.0,
+        1.0
+      ]
+    ],
+    "scene-04": [
+      [
+        0.0,
+        0.0
+      ],
+      [
+        1.0,
+        1.0
+      ]
+    ],
+    "scene-05": [
+      [
+        0.0,
+        2.0
+      ],
+      [
+        0.0,
+        2.0
+      ]
+    ],
+    "scene-06": [
+      [
+        1.0,
+        1.0
+      ],
+      [
+        2.0,
+        0.0
+      ]
+    ],
+    "scene-07": [
+      [
+        1.0,
+        1.0
+      ]
+    ],
+    "scene-08": [
+      [
+        1.0,
+        1.0
+      ]
+    ]
+  },
+  "pairs_sha256": "09a91a23b91502759c3a10f129c2f46fcb359c6e9d536c1bfedbfc972750540e",
+  "ratings": [
+    {
+      "before_sha": "7c1f2ffdb55a0087b296dd103511afe6e050e829149f840a531bcfc5eb040ded",
+      "after_sha": "bb50780a6f1c0a3c7319bf47164bb33f126b414ad1fdf7bd957f3a33b68d08d6",
+      "rows_before_columns_after": [
+        [
+          3,
+          0,
+          2
+        ],
+        [
+          0,
+          6,
+          0
+        ],
+        [
+          1,
+          0,
+          1
+        ]
+      ],
+      "turns": 13,
+      "after_better": 2,
+      "before_better": 1,
+      "tied": 10,
+      "before_total": 10,
+      "after_total": 12,
+      "scenes_before_after": {
+        "scene-01": [
+          0,
+          0
+        ],
+        "scene-02": [
+          3,
+          3
+        ],
+        "scene-03": [
+          1,
+          1
+        ],
+        "scene-04": [
+          1,
+          1
+        ],
+        "scene-05": [
+          0,
+          4
+        ],
+        "scene-06": [
+          3,
+          1
+        ],
+        "scene-07": [
+          1,
+          1
+        ],
+        "scene-08": [
+          1,
+          1
+        ]
+      },
+      "marks_a_b": {
+        "scene-01": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "scene-02": [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "scene-03": [
+          [
+            1,
+            1
+          ]
+        ],
+        "scene-04": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "scene-05": [
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        "scene-06": [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        "scene-07": [
+          [
+            1,
+            1
+          ]
+        ],
+        "scene-08": [
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "swapped": {
+        "scene-01": 1,
+        "scene-02": 1,
+        "scene-03": 0,
+        "scene-04": 1,
+        "scene-05": 1,
+        "scene-06": 0,
+        "scene-07": 0,
+        "scene-08": 1
+      }
+    },
+    {
+      "before_sha": "7c1f2ffdb55a0087b296dd103511afe6e050e829149f840a531bcfc5eb040ded",
+      "after_sha": "bb50780a6f1c0a3c7319bf47164bb33f126b414ad1fdf7bd957f3a33b68d08d6",
+      "rows_before_columns_after": [
+        [
+          3,
+          0,
+          2
+        ],
+        [
+          0,
+          6,
+          0
+        ],
+        [
+          1,
+          0,
+          1
+        ]
+      ],
+      "turns": 13,
+      "after_better": 2,
+      "before_better": 1,
+      "tied": 10,
+      "before_total": 10,
+      "after_total": 12,
+      "scenes_before_after": {
+        "scene-01": [
+          0,
+          0
+        ],
+        "scene-02": [
+          3,
+          3
+        ],
+        "scene-03": [
+          1,
+          1
+        ],
+        "scene-04": [
+          1,
+          1
+        ],
+        "scene-05": [
+          0,
+          4
+        ],
+        "scene-06": [
+          3,
+          1
+        ],
+        "scene-07": [
+          1,
+          1
+        ],
+        "scene-08": [
+          1,
+          1
+        ]
+      },
+      "marks_a_b": {
+        "scene-01": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "scene-02": [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "scene-03": [
+          [
+            1,
+            1
+          ]
+        ],
+        "scene-04": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "scene-05": [
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        "scene-06": [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        "scene-07": [
+          [
+            1,
+            1
+          ]
+        ],
+        "scene-08": [
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "swapped": {
+        "scene-01": 1,
+        "scene-02": 1,
+        "scene-03": 0,
+        "scene-04": 1,
+        "scene-05": 1,
+        "scene-06": 0,
+        "scene-07": 0,
+        "scene-08": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,267 @@
+{
+  "metadata_source": "Anonymous Hugging Face model metadata. No credentials or gated downloads. The quantizations are for a separate local comparison only.",
+  "candidates": {
+    "shiro2": {
+      "repository": "unsloth/Qwen3.5-2B-GGUF",
+      "revision": "f6d5376be1edb4d416d56da11e5397a961aca8ae",
+      "filename": "Qwen3.5-2B-Q4_K_M.gguf",
+      "size": 1280835840,
+      "sha256": "aaf42c8b7c3cab2bf3d69c355048d4a0ee9973d48f16c731c0520ee914699223",
+      "template": "no-think"
+    },
+    "vikhr17": {
+      "repository": "Vikhrmodels/QVikhr-3-1.7B-Instruction-noreasoning-GGUF",
+      "revision": "f110f16bba76d25148374ca017e659343defe583",
+      "filename": "QVikhr-3-1.7B-Instruction-noreasoning-Q5_K_M.gguf",
+      "size": 1257879264,
+      "sha256": "f0b36883f449d3919963e08365c62a72bd48868f68cf4e45a2e7ecbe3df53253",
+      "template": "no-think"
+    },
+    "vikhr4": {
+      "repository": "Vikhrmodels/QVikhr-3-4B-Instruction-GGUF",
+      "revision": "ab5a2e9090cd1643ea48f3eb86d7b8fde8df8db6",
+      "filename": "QVikhr-3-4B-Instruction-Q4_K_M.gguf",
+      "size": 2497281088,
+      "sha256": "9d131e93d5c4841346a6965610daebb698218a1cec83c36f6b1d4829c25d6425",
+      "template": "no-think"
+    },
+    "qwen35": {
+      "repository": "unsloth/Qwen3.5-4B-GGUF",
+      "revision": "e87f176479d0855a907a41277aca2f8ee7a09523",
+      "filename": "Qwen3.5-4B-Q4_K_S.gguf",
+      "size": 2590430368,
+      "sha256": "27caeb0e4b999d92ce0a9fdbdd1a7ba5112908d9de125645883732274be2ea77",
+      "template": "no-think"
+    },
+    "qwen3": {
+      "repository": "unsloth/Qwen3-4B-Instruct-2507-GGUF",
+      "revision": "a06e946bb6b655725eafa393f4a9745d460374c9",
+      "filename": "Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+      "size": 2497281120,
+      "sha256": "3605803b982cb64aead44f6c1b2ae36e3acdb41d8e46c8a94c6533bc4c67e597",
+      "template": "chatml"
+    },
+    "ministral3": {
+      "repository": "mistralai/Ministral-3-3B-Instruct-2512-GGUF",
+      "revision": "eb599d408350ea2bb60452cb86be7c7b2fc28227",
+      "filename": "Ministral-3-3B-Instruct-2512-Q4_K_M.gguf",
+      "size": 2147023008,
+      "sha256": "9ed150d4367e68df0ac8e1540f6ddc65b42d0ee26378329d1ecbca60f93fc5f8",
+      "template": "mistral"
+    },
+    "vikhr15": {
+      "repository": "Vikhrmodels/QVikhr-2.5-1.5B-Instruct-SMPO_GGUF",
+      "revision": "01da8f5c0121a04a7f5c5258ea93c7e9b0ed6965",
+      "filename": "QVikhr-2.5-1.5B-Instruct-SMPO-Q6_K.gguf",
+      "size": 1272392096,
+      "sha256": "f9acf2f8f43ac466eacf7bcb943dfe9f9154d718347c6ded3467bcb648cdbf04",
+      "template": "chatml"
+    }
+  },
+  "repositories": {
+    "Qwen/Qwen2.5-1.5B-Instruct": {
+      "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+      "gated": false,
+      "private": false,
+      "license": "apache-2.0",
+      "base_model": "Qwen/Qwen2.5-1.5B",
+      "reference": "https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct/tree/989aa7980e4cf806f80c7fef2b1adb7bc71aa306"
+    },
+    "Qwen/Qwen3-1.7B": {
+      "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+      "gated": false,
+      "private": false,
+      "license": "apache-2.0",
+      "base_model": [
+        "Qwen/Qwen3-1.7B-Base"
+      ],
+      "reference": "https://huggingface.co/Qwen/Qwen3-1.7B/tree/70d244cc86ccca08cf5af4e1e306ecf908b1ad5e"
+    },
+    "Qwen/Qwen3-4B-Instruct-2507": {
+      "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+      "gated": false,
+      "private": false,
+      "license": "apache-2.0",
+      "base_model": null,
+      "reference": "https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507/tree/cdbee75f17c01a7cc42f958dc650907174af0554"
+    },
+    "Qwen/Qwen3-4B": {
+      "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+      "gated": false,
+      "private": false,
+      "license": "apache-2.0",
+      "base_model": [
+        "Qwen/Qwen3-4B-Base"
+      ],
+      "reference": "https://huggingface.co/Qwen/Qwen3-4B/tree/1cfa9a7208912126459214e8b04321603b3df60c"
+    },
+    "Qwen/Qwen3.5-2B": {
+      "revision": "15852e8c16360a2fea060d615a32b45270f8a8fc",
+      "gated": false,
+      "private": false,
+      "license": "apache-2.0",
+      "base_model": [
+        "Qwen/Qwen3.5-2B-Base"
+      ],
+      "reference": "https://huggingface.co/Qwen/Qwen3.5-2B/tree/15852e8c16360a2fea060d615a32b45270f8a8fc"
+    },
+    "Qwen/Qwen3.5-4B": {
+      "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+      "gated": false,
+      "private": false,
+      "license": "apache-2.0",
+      "base_model": [
+        "Qwen/Qwen3.5-4B-Base"
+      ],
+      "reference": "https://huggingface.co/Qwen/Qwen3.5-4B/tree/851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a"
+    },
+    "Vikhrmodels/QVikhr-2.5-1.5B-Instruct-SMPO": {
+      "revision": "aa6c5862593166ff96f93b45bd21eba1d4429724",
+      "gated": false,
+      "private": false,
+      "license": "apache-2.0",
+      "base_model": [
+        "Vikhrmodels/Vikhr-Qwen-2.5-1.5B-Instruct"
+      ],
+      "reference": "https://huggingface.co/Vikhrmodels/QVikhr-2.5-1.5B-Instruct-SMPO/tree/aa6c5862593166ff96f93b45bd21eba1d4429724"
+    },
+    "Vikhrmodels/QVikhr-2.5-1.5B-Instruct-SMPO_GGUF": {
+      "revision": "01da8f5c0121a04a7f5c5258ea93c7e9b0ed6965",
+      "gated": false,
+      "private": false,
+      "license": "apache-2.0",
+      "base_model": [
+        "Vikhrmodels/QVikhr-2.5-1.5B-Instruct-SMPO"
+      ],
+      "reference": "https://huggingface.co/Vikhrmodels/QVikhr-2.5-1.5B-Instruct-SMPO_GGUF/tree/01da8f5c0121a04a7f5c5258ea93c7e9b0ed6965"
+    },
+    "Vikhrmodels/QVikhr-3-1.7B-Instruction-noreasoning-GGUF": {
+      "revision": "f110f16bba76d25148374ca017e659343defe583",
+      "gated": false,
+      "private": false,
+      "license": null,
+      "base_model": null,
+      "reference": "https://huggingface.co/Vikhrmodels/QVikhr-3-1.7B-Instruction-noreasoning-GGUF/tree/f110f16bba76d25148374ca017e659343defe583"
+    },
+    "Vikhrmodels/QVikhr-3-1.7B-Instruction-noreasoning": {
+      "revision": "ff7a23e896ebcd28825854b31cee34dfdaedd232",
+      "gated": false,
+      "private": false,
+      "license": "apache-2.0",
+      "base_model": [
+        "Qwen/Qwen3-1.7B"
+      ],
+      "reference": "https://huggingface.co/Vikhrmodels/QVikhr-3-1.7B-Instruction-noreasoning/tree/ff7a23e896ebcd28825854b31cee34dfdaedd232"
+    },
+    "Vikhrmodels/QVikhr-3-4B-Instruction-GGUF": {
+      "revision": "ab5a2e9090cd1643ea48f3eb86d7b8fde8df8db6",
+      "gated": false,
+      "private": false,
+      "license": "apache-2.0",
+      "base_model": [
+        "Vikhrmodels/QVikhr-3-4B-Instruction"
+      ],
+      "reference": "https://huggingface.co/Vikhrmodels/QVikhr-3-4B-Instruction-GGUF/tree/ab5a2e9090cd1643ea48f3eb86d7b8fde8df8db6"
+    },
+    "Vikhrmodels/QVikhr-3-4B-Instruction": {
+      "revision": "b2a4232a1f3e5833ee0c48450374201f4a07eab7",
+      "gated": false,
+      "private": false,
+      "license": "apache-2.0",
+      "base_model": [
+        "Qwen/Qwen3-4B"
+      ],
+      "reference": "https://huggingface.co/Vikhrmodels/QVikhr-3-4B-Instruction/tree/b2a4232a1f3e5833ee0c48450374201f4a07eab7"
+    },
+    "Vikhrmodels/Vikhr-Qwen-2.5-1.5B-Instruct": {
+      "revision": "c9f763e5097587066e602ebabed4d93ea29bb60c",
+      "gated": false,
+      "private": false,
+      "license": "apache-2.0",
+      "base_model": [
+        "Qwen/Qwen2.5-1.5B-Instruct"
+      ],
+      "reference": "https://huggingface.co/Vikhrmodels/Vikhr-Qwen-2.5-1.5B-Instruct/tree/c9f763e5097587066e602ebabed4d93ea29bb60c"
+    },
+    "google/gemma-3-1b-it": {
+      "revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+      "gated": "manual",
+      "private": false,
+      "license": "gemma",
+      "base_model": "google/gemma-3-1b-pt",
+      "reference": "https://huggingface.co/google/gemma-3-1b-it/tree/dcc83ea841ab6100d6b47a070329e1ba4cf78752"
+    },
+    "google/gemma-3-4b-it": {
+      "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+      "gated": "manual",
+      "private": false,
+      "license": "gemma",
+      "base_model": "google/gemma-3-4b-pt",
+      "reference": "https://huggingface.co/google/gemma-3-4b-it/tree/093f9f388b31de276ce2de164bdc2081324b9767"
+    },
+    "mistralai/Ministral-3-3B-Instruct-2512-GGUF": {
+      "revision": "eb599d408350ea2bb60452cb86be7c7b2fc28227",
+      "gated": false,
+      "private": false,
+      "license": "apache-2.0",
+      "base_model": [
+        "mistralai/Ministral-3-3B-Instruct-2512"
+      ],
+      "reference": "https://huggingface.co/mistralai/Ministral-3-3B-Instruct-2512-GGUF/tree/eb599d408350ea2bb60452cb86be7c7b2fc28227"
+    },
+    "mistralai/Ministral-3-3B-Instruct-2512": {
+      "revision": "d07744a1b69c36ce86636d90ac03c7ca710d40d4",
+      "gated": false,
+      "private": false,
+      "license": "apache-2.0",
+      "base_model": [
+        "mistralai/Ministral-3-3B-Base-2512"
+      ],
+      "reference": "https://huggingface.co/mistralai/Ministral-3-3B-Instruct-2512/tree/d07744a1b69c36ce86636d90ac03c7ca710d40d4"
+    },
+    "unsloth/Qwen3-4B-Instruct-2507-GGUF": {
+      "revision": "a06e946bb6b655725eafa393f4a9745d460374c9",
+      "gated": false,
+      "private": false,
+      "license": "apache-2.0",
+      "base_model": [
+        "Qwen/Qwen3-4B-Instruct-2507"
+      ],
+      "reference": "https://huggingface.co/unsloth/Qwen3-4B-Instruct-2507-GGUF/tree/a06e946bb6b655725eafa393f4a9745d460374c9"
+    },
+    "unsloth/Qwen3.5-2B-GGUF": {
+      "revision": "f6d5376be1edb4d416d56da11e5397a961aca8ae",
+      "gated": false,
+      "private": false,
+      "license": "apache-2.0",
+      "base_model": [
+        "Qwen/Qwen3.5-2B"
+      ],
+      "reference": "https://huggingface.co/unsloth/Qwen3.5-2B-GGUF/tree/f6d5376be1edb4d416d56da11e5397a961aca8ae"
+    },
+    "unsloth/Qwen3.5-4B-GGUF": {
+      "revision": "e87f176479d0855a907a41277aca2f8ee7a09523",
+      "gated": false,
+      "private": false,
+      "license": "apache-2.0",
+      "base_model": [
+        "Qwen/Qwen3.5-4B"
+      ],
+      "reference": "https://huggingface.co/unsloth/Qwen3.5-4B-GGUF/tree/e87f176479d0855a907a41277aca2f8ee7a09523"
+    },
+    "yandex/YandexGPT-5-Lite-8B-instruct-GGUF": {
+      "revision": "9fe287d2f512503046bb008aed350f2b4bbb903d",
+      "gated": false,
+      "private": false,
+      "license": "other",
+      "base_model": null,
+      "reference": "https://huggingface.co/yandex/YandexGPT-5-Lite-8B-instruct-GGUF/tree/9fe287d2f512503046bb008aed350f2b4bbb903d"
+    }
+  },
+  "notes": [
+    "The 1.7B QVikhr GGUF repository has no separate license field. The original model card from the same publisher declares Apache-2.0 and links the exact GGUF. Confirm redistribution terms before packaging.",
+    "The SHA-256 of the above README.md is 99acfa572cd1df834800c8119199cf0b270e057fad6f2fcde11bc5b185a4367a at revision ff7a23e896ebcd28825854b31cee34dfdaedd232.",
+    "Ministral chat_template.jinja SHA-256 cd8b19160e8547fc2530c40d191959144bd5c47a5f399628b413366f271416b1. Only inspected as text.",
+    "Both upstream Gemma 3 models require manual access approval and were excluded. YandexGPT 5 Lite Q4_K_M is 4,920,741,184 bytes and was excluded."
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "stops": 7,
+  "p50_ms": 24.4,
+  "max_ms": 28.19,
+  "recovery": "Мы живем на Земле.",
+  "rows": [
+    {
+      "phase": "prefill",
+      "after_ms": 55,
+      "stop_ms": 24.74,
+      "stopped": true,
+      "superseded_answer": false
+    },
+    {
+      "phase": "prefill",
+      "after_ms": 120,
+      "stop_ms": 26.69,
+      "stopped": true,
+      "superseded_answer": false
+    },
+    {
+      "phase": "prefill",
+      "after_ms": 230,
+      "stop_ms": 28.19,
+      "stopped": true,
+      "superseded_answer": false
+    },
+    {
+      "phase": "prefill",
+      "after_ms": 430,
+      "stop_ms": 24.4,
+      "stopped": true,
+      "superseded_answer": false
+    },
+    {
+      "phase": "stream",
+      "after_ms": null,
+      "stop_ms": 8.42,
+      "stopped": true,
+      "superseded_answer": false
+    },
+    {
+      "phase": "stream",
+      "after_ms": null,
+      "stop_ms": 7.16,
+      "stopped": true,
+      "superseded_answer": false
+    },
+    {
+      "phase": "stream",
+      "after_ms": null,
+      "stop_ms": 9.24,
+      "stopped": true,
+      "superseded_answer": false
+    }
+  ],
+  "threads": 1,
+  "dialogue": "79281dbc9abf26af6204f758101ee5859f49958ef4a58ddab1475e9e50155dce",
+  "worker": "fcf866720d94fcfc2eef040eb162c7318fd403b8b4d54b2ad1912b047c7a756f"
+}

@@ -1,0 +1,61 @@
+{
+  "seed": 83217,
+  "steps": 1500,
+  "train_fonts": [
+    "DejaVuSansMono.ttf",
+    "LiberationMono-Regular.ttf"
+  ],
+  "validation_fonts": [
+    "NotoSansMono-Regular.ttf"
+  ],
+  "training_pairs": 144000,
+  "validation_pairs": 2304,
+  "parameters": 8786,
+  "history": [
+    {
+      "step": 250,
+      "pair_recall": 0.994792,
+      "pair_false_positive": 0.0,
+      "boundary_recall": 0.779948,
+      "boundary_false_positive": 0.003906
+    },
+    {
+      "step": 500,
+      "pair_recall": 1.0,
+      "pair_false_positive": 0.0,
+      "boundary_recall": 0.809896,
+      "boundary_false_positive": 0.0
+    },
+    {
+      "step": 750,
+      "pair_recall": 1.0,
+      "pair_false_positive": 0.0,
+      "boundary_recall": 0.802083,
+      "boundary_false_positive": 0.0
+    },
+    {
+      "step": 1000,
+      "pair_recall": 1.0,
+      "pair_false_positive": 0.0,
+      "boundary_recall": 0.983073,
+      "boundary_false_positive": 0.003906
+    },
+    {
+      "step": 1250,
+      "pair_recall": 1.0,
+      "pair_false_positive": 0.0,
+      "boundary_recall": 0.960938,
+      "boundary_false_positive": 0.002604
+    },
+    {
+      "step": 1500,
+      "pair_recall": 1.0,
+      "pair_false_positive": 0.0,
+      "boundary_recall": 0.960938,
+      "boundary_false_positive": 0.0
+    }
+  ],
+  "seconds": 46.98,
+  "onnx_bytes": 39724,
+  "onnx_max_abs_error": 4.57763671875e-05
+}

@@ -1,0 +1,81 @@
+{
+  "scope": "Shiro window stream, synthetic laboratory checks only",
+  "physical_windows_desktop_tested": false,
+  "camera_or_microphone_used": false,
+  "cpu_affinity_logical_cores": 1,
+  "rust_client_tests": {"target": "host Linux", "passed": 162, "failed": 0, "ignored": 23, "watch_standard_tests": 9, "watch_ipc_invoked_separately": true},
+  "ipc": {
+    "host": "Linux",
+    "test": "watch::tests::watch_live_ipc",
+    "path": "Rust request -> local Python worker -> camera/watch -> Rust validation",
+    "charts": "tests/watch/charts.py",
+    "frame_size": [560, 368],
+    "themes": ["light", "dark"],
+    "layouts": 4,
+    "count": 24,
+    "unambiguous": 16,
+    "correct_click_proposals": 16,
+    "held_unambiguous": 0,
+    "negative": 8,
+    "correctly_withheld": 8,
+    "incorrect_click_proposals": 0,
+    "native_clicks_attempted": 0,
+    "worker_reported_ms": {"first": 1785, "median_upper": 111, "p95": 895},
+    "timing_definition": "Milliseconds returned by the worker on the original 24 charts. Sorted zero-based samples 12 and 22. Excludes request transmission and UI drawing.",
+    "limitations": "Regression suite, not held out. The similar-label cases informed changes to recognition. Internal OCR alone is insufficient for a click."
+  },
+  "windows_executable": {
+    "target": "x86_64-pc-windows-gnullvm",
+    "runtime": "wine-12.0-rc2",
+    "final_stale_binding_check": {
+      "release_sha256": "10e98d50566ab525d1c7177119a5e1aef715f05782eed0fed5f03f74fbafe363",
+      "pre_close_found_percent": 98,
+      "preview_fps": 3.7,
+      "worker_ms": 2385,
+      "round_trip_ms": 2506,
+      "window_detached_after_close": true,
+      "preview_removed": true,
+      "general_screenshot_permission": false,
+      "fresh_f8_required": true
+    },
+    "fixture": "bench/windows/watch.c",
+    "fixture_window_size": [446, 528],
+    "shiro_client_size": [892, 832],
+    "observation_source": "Native client counters, captured UI frames and fixture counters. Samples from development and acceptance runs, not throughput guarantees.",
+    "sampled_runs": [
+      {"scenario": "first OCR", "preview_fps": 3.6, "capture_ms": 12, "worker_ms": 2755, "round_trip_ms": 2801},
+      {"scenario": "reordered", "preview_fps": 3.6, "capture_ms": 13, "worker_ms": 153, "round_trip_ms": 213},
+      {"scenario": "numbered distractors", "preview_fps": 3.7, "capture_ms": 7, "worker_ms": 794, "round_trip_ms": 838, "frames_so_far": 91, "ocr_requests_so_far": 5},
+      {"scenario": "only longer label", "preview_fps": 3.7, "capture_ms": 12, "worker_ms": 190, "round_trip_ms": 221},
+      {"scenario": "duplicate", "preview_fps": 3.5, "capture_ms": 19, "worker_ms": 47, "round_trip_ms": 116},
+      {"scenario": "recorded first OCR", "preview_fps": 4.0, "capture_ms": 13, "worker_ms": 2605, "round_trip_ms": 2697},
+      {"scenario": "recorded numbered distractors", "preview_fps": 3.9, "capture_ms": 10, "worker_ms": 1289, "round_trip_ms": 1378}
+    ],
+    "verified_f10_trials": [
+      {"case": "exact with two numbered distractors, upper right", "correct_clicks": 1, "wrong_clicks": 0},
+      {"case": "exact with two numbered distractors, lower left, one-view permission", "correct_clicks": 1, "wrong_clicks": 0},
+      {"case": "exact with two numbered distractors, lower left, recorded", "correct_clicks": 1, "wrong_clicks": 0},
+      {"case": "only longer label", "correct_clicks": 0, "wrong_clicks": 0},
+      {"case": "duplicate", "correct_clicks": 0, "wrong_clicks": 0},
+      {"case": "label moved after hover", "correct_clicks": 0, "wrong_clicks": 0}
+    ],
+    "verified_stops": [
+      "F9, general screenshot permission remains off",
+      "window title changed",
+      "protected native empty password field",
+      "dangerous simulated label",
+      "another process received focus",
+      "selected window closed"
+    ],
+    "video": {
+      "file": "87-watch.mp4",
+      "sha256": "c0391433ab4b126f0a0df5ffc189ea1d3082efae938db546ca0ce29ac9c9d33c",
+      "capture": "Continuous real-time capture, side labels identify the synthetic test and Wine. Recorded before the final stale-window badge reset.",
+      "audio": false,
+      "size": [1364, 866],
+      "fps": 12,
+      "frames": 665,
+      "duration_seconds": 55.417
+    }
+  }
+}

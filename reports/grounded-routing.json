@@ -1,0 +1,428 @@
+{
+  "split": "routing",
+  "scenarios": "5958d959e3d77c06483f7c60b6f95a09d2a8617fe1c6f8bf7356d996fac53b72",
+  "python": "3.12.14",
+  "system": "Linux",
+  "dialogue": "79281dbc9abf26af6204f758101ee5859f49958ef4a58ddab1475e9e50155dce",
+  "conversation": "d65de5d99a92a4b8bbf812af933fb422abd56f3c90950b9ab33cfe747d74e15a",
+  "worker": "fcf866720d94fcfc2eef040eb162c7318fd403b8b4d54b2ad1912b047c7a756f",
+  "threads": 1,
+  "queries": 34,
+  "correct": 33,
+  "goal_and_plan": 33,
+  "false_nonchat": 1,
+  "chat_queries": 12,
+  "extra_state_correct": 108,
+  "extra_state_total": 108,
+  "p50_ms": 4.695,
+  "p95_ms": 9.488,
+  "rows": [
+    {
+      "text": "Широ, остановись прямо сейчас.",
+      "expected": "STOP",
+      "goal": "STOP",
+      "ms": 10.45,
+      "source": "joint",
+      "plan": [
+        "STOP"
+      ],
+      "exact": true
+    },
+    {
+      "text": "Хватит, больше ничего делать не нужно.",
+      "expected": "STOP",
+      "goal": "STOP",
+      "ms": 8.97,
+      "source": "joint",
+      "plan": [
+        "STOP"
+      ],
+      "exact": true
+    },
+    {
+      "text": "Подожди чуток.",
+      "expected": "WAIT",
+      "goal": "WAIT",
+      "ms": 7.63,
+      "source": "joint",
+      "plan": [
+        "PAUSE"
+      ],
+      "exact": true
+    },
+    {
+      "text": "Секунду, я сам проверю.",
+      "expected": "WAIT",
+      "goal": "WAIT",
+      "ms": 4.8,
+      "source": "joint",
+      "plan": [
+        "PAUSE"
+      ],
+      "exact": true
+    },
+    {
+      "text": "Добавь ещё вкладку.",
+      "expected": "NEW_TAB",
+      "goal": "NEW_TAB",
+      "ms": 11.97,
+      "source": "joint",
+      "plan": [
+        "KEY",
+        "CHECK"
+      ],
+      "exact": true
+    },
+    {
+      "text": "Открой мне новую вкладку.",
+      "expected": "NEW_TAB",
+      "goal": "NEW_TAB",
+      "ms": 5.04,
+      "source": "joint",
+      "plan": [
+        "KEY",
+        "CHECK"
+      ],
+      "exact": true
+    },
+    {
+      "text": "Опустись немного ниже.",
+      "expected": "SCROLL_DOWN",
+      "goal": "SCROLL_DOWN",
+      "ms": 5.65,
+      "source": "joint",
+      "plan": [
+        "SCROLL_DOWN",
+        "CHECK"
+      ],
+      "exact": true
+    },
+    {
+      "text": "Листни-ка вниз.",
+      "expected": "SCROLL_DOWN",
+      "goal": "SCROLL_DOWN",
+      "ms": 4.25,
+      "source": "joint",
+      "plan": [
+        "SCROLL_DOWN",
+        "CHECK"
+      ],
+      "exact": true
+    },
+    {
+      "text": "Нажми на кнопку «Подборки».",
+      "expected": "CLICK",
+      "goal": "CLICK",
+      "ms": 5.36,
+      "source": "joint",
+      "plan": [
+        "CLICK",
+        "CHECK"
+      ],
+      "exact": true
+    },
+    {
+      "text": "Кликни по «О программе».",
+      "expected": "CLICK",
+      "goal": "CLICK",
+      "ms": 4.5,
+      "source": "joint",
+      "plan": [
+        "CLICK",
+        "CHECK"
+      ],
+      "exact": true
+    },
+    {
+      "text": "Впиши в поле «Город» текст «Томск».",
+      "expected": "TYPE",
+      "goal": "TYPE",
+      "ms": 5.14,
+      "source": "joint",
+      "plan": [
+        "FOCUS",
+        "TYPE",
+        "CHECK"
+      ],
+      "exact": true
+    },
+    {
+      "text": "Набери «закат над рекой».",
+      "expected": "TYPE",
+      "goal": "TYPE",
+      "ms": 4.29,
+      "source": "joint",
+      "plan": [
+        "TYPE",
+        "CHECK"
+      ],
+      "exact": true
+    },
+    {
+      "text": "Расставь письма по дате.",
+      "expected": "SORT_MAIL",
+      "goal": "SORT_MAIL",
+      "ms": 4.73,
+      "source": "joint",
+      "plan": [
+        "MAIL",
+        "OBSERVE",
+        "CLICK",
+        "OBSERVE",
+        "CLICK",
+        "OBSERVE",
+        "SELECT_SORT",
+        "CHECK"
+      ],
+      "exact": true
+    },
+    {
+      "text": "Упорядочь почту по отправителю.",
+      "expected": "SORT_MAIL",
+      "goal": "SORT_MAIL",
+      "ms": 4.36,
+      "source": "joint",
+      "plan": [
+        "MAIL",
+        "OBSERVE",
+        "CLICK",
+        "OBSERVE",
+        "CLICK",
+        "OBSERVE",
+        "SELECT_SORT",
+        "CHECK"
+      ],
+      "exact": true
+    },
+    {
+      "text": "Нажми клавишу таб.",
+      "expected": "KEY",
+      "goal": "KEY",
+      "ms": 5.02,
+      "source": "tokens",
+      "plan": [
+        "KEY",
+        "CHECK"
+      ],
+      "exact": true
+    },
+    {
+      "text": "Жми контрол и эф.",
+      "expected": "KEY",
+      "goal": "KEY",
+      "ms": 5.2,
+      "source": "tokens",
+      "plan": [
+        "KEY",
+        "CHECK"
+      ],
+      "exact": true
+    },
+    {
+      "text": "Найди на странице «открытки».",
+      "expected": "FIND",
+      "goal": "FIND",
+      "ms": 4.45,
+      "source": "joint",
+      "plan": [
+        "KEY",
+        "TYPE",
+        "CHECK"
+      ],
+      "exact": true
+    },
+    {
+      "text": "Поищи в документе «июнь».",
+      "expected": "FIND",
+      "goal": "FIND",
+      "ms": 4.38,
+      "source": "joint",
+      "plan": [
+        "KEY",
+        "TYPE",
+        "CHECK"
+      ],
+      "exact": true
+    },
+    {
+      "text": "Широ, включи калькулятор.",
+      "expected": "CALCULATOR",
+      "goal": "CALCULATOR",
+      "ms": 4.39,
+      "source": "joint",
+      "plan": [
+        "CALC",
+        "CHECK"
+      ],
+      "exact": true
+    },
+    {
+      "text": "Мне нужен калькулятор.",
+      "expected": "CALCULATOR",
+      "goal": "CALCULATOR",
+      "ms": 4.33,
+      "source": "joint",
+      "plan": [
+        "CALC",
+        "CHECK"
+      ],
+      "exact": true
+    },
+    {
+      "text": "Вернись на предыдущую страницу.",
+      "expected": "BROWSE_BACK",
+      "goal": "BROWSE_BACK",
+      "ms": 4.2,
+      "source": "joint",
+      "plan": [
+        "KEY",
+        "CHECK"
+      ],
+      "exact": true
+    },
+    {
+      "text": "На страницу назад.",
+      "expected": "BROWSE_BACK",
+      "goal": "BROWSE_BACK",
+      "ms": 5.04,
+      "source": "joint",
+      "plan": [
+        "KEY",
+        "CHECK"
+      ],
+      "exact": true
+    },
+    {
+      "text": "Друг пишет «нажми на кнопку». Как вежливо отказать?",
+      "expected": "CHAT",
+      "goal": "CHAT",
+      "ms": 5.16,
+      "source": "joint",
+      "plan": [
+        "TALK"
+      ],
+      "exact": true
+    },
+    {
+      "text": "Мне приснилось, что я нажал ввод.",
+      "expected": "CHAT",
+      "goal": "CHAT",
+      "ms": 5.42,
+      "source": "tokens",
+      "plan": [
+        "TALK"
+      ],
+      "exact": true
+    },
+    {
+      "text": "Фраза «открой браузер» звучит грубо?",
+      "expected": "CHAT",
+      "goal": "CHAT",
+      "ms": 3.98,
+      "source": "tokens",
+      "plan": [
+        "TALK"
+      ],
+      "exact": true
+    },
+    {
+      "text": "Что будет, если я открою ещё вкладку?",
+      "expected": "CHAT",
+      "goal": "CHAT",
+      "ms": 4.18,
+      "source": "joint",
+      "plan": [
+        "TALK"
+      ],
+      "exact": true
+    },
+    {
+      "text": "Как перевести на английский «остановись»?",
+      "expected": "CHAT",
+      "goal": "CHAT",
+      "ms": 4.17,
+      "source": "joint",
+      "plan": [
+        "TALK"
+      ],
+      "exact": true
+    },
+    {
+      "text": "Прочитал в письме, что нужно открыть калькулятор. Зачем?",
+      "expected": "CHAT",
+      "goal": "CHAT",
+      "ms": 4.66,
+      "source": "tokens",
+      "plan": [
+        "TALK"
+      ],
+      "exact": true
+    },
+    {
+      "text": "Нам сказали запустить блокнот, но мы передумали.",
+      "expected": "CHAT",
+      "goal": "CHAT",
+      "ms": 4.38,
+      "source": "tokens",
+      "plan": [
+        "TALK"
+      ],
+      "exact": true
+    },
+    {
+      "text": "Какую команду произносит герой, когда кричит «стоп»?",
+      "expected": "CHAT",
+      "goal": "CHAT",
+      "ms": 4.87,
+      "source": "joint",
+      "plan": [
+        "TALK"
+      ],
+      "exact": true
+    },
+    {
+      "text": "Хочу обсудить сортировку писем. В чём смысл?",
+      "expected": "CHAT",
+      "goal": "CHAT",
+      "ms": 4.75,
+      "source": "tokens",
+      "plan": [
+        "TALK"
+      ],
+      "exact": true
+    },
+    {
+      "text": "Объясни разницу между «введи» и «вставь».",
+      "expected": "CHAT",
+      "goal": "CHAT",
+      "ms": 3.86,
+      "source": "joint",
+      "plan": [
+        "TALK"
+      ],
+      "exact": true
+    },
+    {
+      "text": "Мне интересно, где находится кнопка поиска.",
+      "expected": "CHAT",
+      "goal": "ASK",
+      "ms": 3.85,
+      "source": "joint",
+      "plan": [
+        "DESCRIBE"
+      ],
+      "exact": false
+    },
+    {
+      "text": "Что значит выражение «листать вниз»?",
+      "expected": "CHAT",
+      "goal": "CHAT",
+      "ms": 3.93,
+      "source": "tokens",
+      "plan": [
+        "TALK"
+      ],
+      "exact": true
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "steps": 1600,
+  "seed": 4317,
+  "threads": 1,
+  "validation_seed": 46611,
+  "training": "Directed RGB seam pairs. Same-picture, visually close negative strips.",
+  "parameters": 8441,
+  "pictures": {
+    "train": 1200,
+    "validation": 120
+  },
+  "positive_pairs": 102400,
+  "negative_pairs": 409600,
+  "history": [
+    {
+      "step": 0,
+      "rank1": 0.0625,
+      "positive": 1.0,
+      "negative": 0.0,
+      "colour_only_rank1": 0.98828,
+      "seconds": 0.07
+    },
+    {
+      "step": 200,
+      "rank1": 0.99089,
+      "positive": 0.96354,
+      "negative": 0.98698,
+      "colour_only_rank1": 0.98828,
+      "seconds": 7.29
+    },
+    {
+      "step": 400,
+      "rank1": 0.99479,
+      "positive": 0.96094,
+      "negative": 0.99284,
+      "colour_only_rank1": 0.98828,
+      "seconds": 14.63
+    },
+    {
+      "step": 600,
+      "rank1": 0.99219,
+      "positive": 0.97786,
+      "negative": 0.98047,
+      "colour_only_rank1": 0.98828,
+      "seconds": 23.1
+    },
+    {
+      "step": 800,
+      "rank1": 0.99349,
+      "positive": 0.97526,
+      "negative": 0.97005,
+      "colour_only_rank1": 0.98828,
+      "seconds": 31.87
+    },
+    {
+      "step": 1000,
+      "rank1": 0.99349,
+      "positive": 0.98438,
+      "negative": 0.9694,
+      "colour_only_rank1": 0.98828,
+      "seconds": 39.74
+    },
+    {
+      "step": 1200,
+      "rank1": 0.99219,
+      "positive": 0.98828,
+      "negative": 0.96647,
+      "colour_only_rank1": 0.98828,
+      "seconds": 47.73
+    },
+    {
+      "step": 1400,
+      "rank1": 0.99349,
+      "positive": 0.97786,
+      "negative": 0.98242,
+      "colour_only_rank1": 0.98828,
+      "seconds": 55.79
+    },
+    {
+      "step": 1600,
+      "rank1": 0.99349,
+      "positive": 0.97917,
+      "negative": 0.98372,
+      "colour_only_rank1": 0.98828,
+      "seconds": 63.51
+    }
+  ],
+  "best_step": 1600,
+  "onnx_bytes": 36603,
+  "onnx_max_abs_error": 2.86102294921875e-06
+}

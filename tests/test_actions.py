@@ -401,3 +401,37 @@ def test_indistinguishable_neighbours_and_scope(actions):
     assert actions.begin(command, win)["action"] == picked["action"]
     other = screen(node("Назад", x=0.01), node("Назад", x=0.17))
     assert actions.begin("нажми «Назад»", other)["status"] == "choose"
+
+
+@pytest.mark.parametrize(
+    "command,op,arg,proof,expected",
+    [
+        ("Введи «Роза»", Op.TYPE, "Роза", "typed", "done"),
+        ("Введи «Роза»", Op.TYPE, "Роза", "saved", "unverified"),
+        ("Введи «Роза»", Op.TYPE, "Роза", "unchanged", "unverified"),
+        ("Нажми ctrl+s", Op.KEY, "ctrl+s", "typed", "unverified"),
+        ("Нажми ctrl+s", Op.KEY, "ctrl+s", "saved", "done"),
+        ("Нажми ctrl+s", Op.KEY, "ctrl+s", "unchanged", "unverified"),
+        ("Нажми ctrl+a", Op.KEY, "ctrl+a", "saved", "unverified"),
+    ],
+)
+def test_exact_notepad_receipt(actions, command, op, arg, proof, expected):
+    win = screen(app="notepad.exe", focus="edit", title="Отчёт.txt — Блокнот")
+    win["win"]["class"] = "Notepad"
+    expect_action(actions.begin(command, win), op, arg)
+    # The caption may acquire or lose a '*'. The process and handle cannot.
+    after = dict(win, editor_checked=proof, win=dict(win["win"]))
+    if proof == "typed" and op == Op.TYPE:
+        after["win"]["title"] = "*" + win["win"]["title"]
+    assert actions.advance(after)["status"] == expected
+
+
+@pytest.mark.parametrize(
+    "app,klass,focus",
+    [("other.exe", "Notepad", "edit"), ("notepad.exe", "Other", "edit")],
+)
+def test_editor_receipt_requires_native_window(actions, app, klass, focus):
+    win = screen(node("editor_checked typed"), app=app, focus=focus)
+    win["win"]["class"] = klass
+    expect_action(actions.begin("Введи «Роза»", win), Op.TYPE, "Роза")
+    assert actions.advance(dict(win, editor_checked="typed"))["status"] == "unverified"

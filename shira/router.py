@@ -144,6 +144,13 @@ def boundary(text, g, state, score):
     s = trim(normalized(text))
     if not s or s == "объект":
         return G.CHAT
+    if s.startswith("стой ") and not state.active and state.previous is None:
+        # Only an explicit correction of a duration in an idle conversation.
+        # Never weaken Stop for a pending task, mixed instruction or quote.
+        from .grounding_time import duration_correction
+
+        if duration_correction(s):
+            return G.CHAT
     if re.match(
         r"^(?:стоп|стой|хватит|замолчи|остановись|останови|отмени задачу|перестань|не надо|ничего не делай|не нажимай|больше ничего|прекрати|прервись|замри|stop|все дальше не надо|не продолжай|отмени все)\b",
         s,
@@ -173,6 +180,19 @@ def boundary(text, g, state, score):
     ):
         return G.NEXT if state.previous is not None else G.CHAT
     if re.match(
+        r"^(?:где (?:можно |мне )?(?:проверить|посмотреть|узнать|убедиться)|"
+        r"напомни (?:мне )?(?:как тебя зовут|кто ты|ты (?:человек|программа|живая)|у тебя есть)|"
+        r"во сколько|повтори (?:пожалуйста|что ты|свои слова|последн\w+ (?:фразу|ответ))|"
+        r"ты (?:человек|программа|живая|настоящая))\b",
+        s,
+    ) or s == "повтори":
+        return G.CHAT
+    if "напомни" in s:
+        from .grounding_time import scheduled_reminder
+
+        if scheduled_reminder(s):
+            return G.CHAT
+    if re.match(
         r"^(?:вспомн|напомн|что (?:ты )?помниш|что я (?:говорил|просил запомнить)|покажи (?:память|(?:мои )?заметк)|найди (?:в памят|заметк)|поищи в заметк|проч(?:ти|итай) (?:мои )?заметк|что (?:в заметках|записано|осталось в памят)|не помнишь|память про|выведи (?:заметк|информацию из памят)|recall\b)",
         s,
     ):
@@ -192,13 +212,20 @@ def boundary(text, g, state, score):
         s,
     ):
         return G.LEARN
+    # A change of subject or a first-person statement is not a memory edit.
     if re.match(
-        r"^(?:запомн|запи(?:ши|сать) (?:себе|в памят|в заметк)|в память запиши|сделай (?:заметк|запись)|сохрани (?:в памят|как заметк)|добав\w* (?:в )?заметк|remember\b)",
+        r"^(?:забуд(?:ем|у|ешь|ут|ет|ете)|забудь(?:те)? на (?:секунду|минуту|время)|"
+        r"забыл(?:и|а|о)?|запомн(?:им|ю|ишь|ят|ит|ил|ила|или|илось|ится))\b",
+        s,
+    ):
+        return G.CHAT
+    if re.match(
+        r"^(?:запомни(?:те|ть)?\b|запи(?:ши|сать) (?:себе|в памят|в заметк)|в память запиши|сделай (?:заметк|запись)|сохрани (?:в памят|как заметк)|добав\w* (?:в )?заметк|remember\b)",
         s,
     ):
         return G.REMEMBER
     if re.match(
-        r"^(?:забуд|(?:удали(?:ть)?|убери|сотри) (?:из памят|заметк|(?:эту )?запись)|очисти памят|forget\b)",
+        r"^(?:забудь(?:те)?\b|(?:удали(?:ть)?|убери|сотри) (?:из памят|заметк|(?:эту )?запись)|очисти памят|forget\b)",
         s,
     ):
         return G.FORGET

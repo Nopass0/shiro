@@ -5,14 +5,14 @@ from __future__ import annotations
 import time
 from pathlib import Path
 
+from .conversation import Interrupt, Response, prompt, winner
 from .draft import Draft, verified_prefix
-from .draft_data import END, PAD, chat_prompt
+from .draft_data import END
 from .llama import Controller
 
 
 def best(logits):
-    normal = int(logits[:PAD].argmax())
-    return normal if logits[normal] > max(logits[END], logits[PAD]) else END
+    return winner(logits)
 
 
 class Dialogue:
@@ -43,35 +43,23 @@ class Dialogue:
             )
         self.prefix = None
         self.ids = []
+        self.hints = ()
         self.trace = {}
         self.last = time.monotonic()
 
     def close(self):
         self.prefix = None
         self.ids.clear()
+        self.hints = ()
         self.engine.close()
 
     def clear(self):
         self.ids.clear()
         self.prefix = None
+        self.hints = ()
         self.engine.reset(clear=True)
 
-    def _prompt(self, query, context, history, length):
-        h = list(history[-8:])
-        while True:
-            ids = self.engine.tokenize(chat_prompt(query, context, h))
-            if len(ids) + length + 4 <= self.engine.context:
-                break
-            if h:
-                h = h[2:]
-                continue
-            if context:
-                context = context[len(context) // 2 + 1 :]
-                continue
-            raise ValueError("Запрос слишком длинный. Раздели его на несколько частей.")
-        return ids
-
-    def _prefill(self, pre, cancel):
+    def _prefill(self, pre, cancel, chunk=96):
         m = self.engine
         pos = 0
         if (
@@ -95,15 +83,19 @@ class Dialogue:
             # Save the invariant system segment and the beginning of the user message.
             end = pre.index(END) + 5
             if 0 < end < len(pre) and end <= 128:
-                m.forward(pre[:end])
-                pos = end
+                while pos < end:
+                    if cancel():
+                        return None, 0
+                    k = min(chunk, end - pos)
+                    m.forward(pre[pos : pos + k])
+                    pos += k
                 state = m.snapshot()
                 if state:
                     self.prefix = (pre[:end], state)
         while pos < len(pre):
             if cancel():
                 return None, 0
-            k = min(96, len(pre) - pos)
+            k = min(chunk, len(pre) - pos)
             logits = m.forward(pre[pos : pos + k])[0]
             pos += k
         return logits, cached
@@ -122,30 +114,76 @@ class Dialogue:
         if not 1 <= length <= 512 or not 0 <= passes <= 3:
             raise ValueError("bad generation bounds")
         cancelled = cancel or (lambda: False)
+        self.trace = {"stop": "cancel"}
+        if cancelled():
+            return ""
+        hook = Interrupt(self.engine, cancel)
+        try:
+            with hook:
+                return self._run(
+                    query,
+                    context,
+                    history,
+                    length,
+                    passes,
+                    min_conf,
+                    cancelled,
+                    on_text,
+                    32 if cancel and hook.install is None else 96,
+                )
+        except RuntimeError:
+            if not hook.aborted or hook.failure is not None:
+                raise
+            self.trace["stop"] = "cancel"
+            return ""
+        finally:
+            if hook.aborted:
+                self.ids = []
+                self.hints = ()
+                self.engine.reset(clear=True)
+
+    def _run(
+        self,
+        query,
+        context,
+        history,
+        length,
+        passes,
+        min_conf,
+        cancelled,
+        on_text,
+        chunk,
+    ):
         m = self.engine
         t = time.perf_counter()
         self.last = time.monotonic()
-        pre = self._prompt(query, context, history, length)
-        logits, cached = self._prefill(pre, cancelled)
+        pre, hints, visible = prompt(
+            m, query, context, history, length, self.ids, self.hints
+        )
+        policy = Response(m, query, visible, length)
+        if cancelled():
+            return ""
+        logits, cached = self._prefill(pre, cancelled, chunk)
         if logits is None:
             return ""
         out = []
         content = bytearray()
         text = ""
-        stats = dict(
-            prompt=len(pre),
-            cached=cached,
-            prefill_ms=round(1000 * (time.perf_counter() - t), 2),
-            proposed=0,
-            accepted=0,
-            passes=0,
-            forwards=0,
-            draft_ms=0.0,
-            fallback=0,
-            backend=m.backend,
-            tokens=0,
-            stop="limit",
-        )
+        sent = ""
+        stats = {
+            "prompt": len(pre),
+            "cached": cached,
+            "prefill_ms": round(1000 * (time.perf_counter() - t), 2),
+            "proposed": 0,
+            "accepted": 0,
+            "passes": 0,
+            "forwards": 0,
+            "draft_ms": 0.0,
+            "fallback": 0,
+            "backend": m.backend,
+            "tokens": 0,
+            "stop": "limit",
+        }
         self.trace = stats
         start = time.perf_counter()
         while len(out) < length:
@@ -153,12 +191,22 @@ class Dialogue:
                 self.ids = []
                 stats["stop"] = "cancel"
                 return ""
-            anchor = best(logits)
+            anchor = policy.choose(logits, out)
             if anchor == END:
                 stats["stop"] = "end"
                 break
             if not out:
                 stats["first_ms"] = round(1000 * (time.perf_counter() - t), 2)
+                # This anchor is already decided by the verifier. A following
+                # draft cannot change it, so a visible UTF-8 prefix can reach
+                # the window before the next llama_decode.
+                if on_text and not cancelled():
+                    sent = m.piece(anchor).decode("utf8", "ignore").lstrip()
+                    if sent:
+                        on_text(sent)
+                        if cancelled():
+                            stats["stop"] = "cancel"
+                            return ""
             proposal = []
             if self.draft and passes and len(out) + 1 < length:
                 before = time.perf_counter()
@@ -176,7 +224,15 @@ class Dialogue:
                 return ""
             z = m.forward(block, all_outputs=bool(proposal))
             stats["forwards"] += 1
-            accept = verified_prefix(proposal, [best(row) for row in z[:-1]])
+            # The exact same history-dependent decision is used on both
+            # paths. A speculative token can only affect later positions.
+            accept = verified_prefix(
+                proposal,
+                [
+                    policy.choose(row, out + block[: i + 1])
+                    for i, row in enumerate(z[:-1])
+                ],
+            )
             stats["accepted"] += accept
             take = 1 + accept
             # Copy only on a rollback. Views live until the next llama_decode().
@@ -185,7 +241,9 @@ class Dialogue:
                 if not m.retract(len(block) - take):
                     self.ids = []
                     self.prefix = None
-                    logits, _ = self._prefill(pre + out + block[:take], cancelled)
+                    logits, _ = self._prefill(
+                        pre + out + block[:take], cancelled, chunk
+                    )
                     if logits is None:
                         return ""
                     stats["fallback"] += 1
@@ -194,13 +252,15 @@ class Dialogue:
             for tok in block[:take]:
                 content.extend(m.piece(tok))
                 out.append(tok)
-            text = content.decode("utf8", "ignore")
-            if on_text and not cancelled():
+            text = content.decode("utf8", "ignore").lstrip()
+            if on_text and text != sent and not cancelled():
                 on_text(text)
+                sent = text
             if len(out) > 18 and out[-6:] == out[-12:-6] == out[-18:-12]:
                 stats["stop"] = "repeat"
                 break
         self.ids = pre + out
+        self.hints = hints
         stats.update(
             tokens=len(out),
             tps=round(len(out) / max(1.0e-6, time.perf_counter() - start), 2),

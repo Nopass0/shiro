@@ -93,7 +93,7 @@ def lines(gray, limit=260):
     edge = cv2.Sobel(gray, cv2.CV_16S, 1, 0, ksize=3)
     edge = cv2.convertScaleAbs(edge)
     boxes = []
-    for low, high, radius in ((5, 16, 4), (15, 42, 8)):
+    for low, high, radius in ((5, 23, 3), (15, 42, 7)):
         mask = cv2.threshold(edge, 88, 255, cv2.THRESH_BINARY)[1]
         if low == 5:
             long = cv2.morphologyEx(mask, cv2.MORPH_OPEN, np.ones((22, 1), np.uint8))

@@ -1,0 +1,88 @@
+{
+  "synthetic_only": true,
+  "idle_12h_at_1hz_offer_times_s": [
+    120
+  ],
+  "suppressed_after_f9": 100,
+  "f9_trials": 100,
+  "user_ratings": {
+    "no_ratings": {
+      "hits_by_turn": [
+        27,
+        16,
+        20,
+        14,
+        21,
+        17,
+        25,
+        15,
+        22,
+        21,
+        19,
+        17
+      ],
+      "profiles": 80,
+      "last_8_hits": 157,
+      "last_8_total": 640
+    },
+    "with_ratings": {
+      "hits_by_turn": [
+        27,
+        36,
+        56,
+        77,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80
+      ],
+      "profiles": 80,
+      "last_8_hits": 640,
+      "last_8_total": 640
+    }
+  },
+  "exercise_outcomes": {
+    "no_outcomes": {
+      "selected_less_successful": 100,
+      "trials": 400
+    },
+    "with_outcomes": {
+      "selected_less_successful": 0,
+      "trials": 400
+    }
+  },
+  "tracemalloc_bytes": {
+    "retained": 864,
+    "peak": 1256
+  },
+  "time_in_memory": {
+    "idle": {
+      "n": 2000,
+      "p50_us": 1.603,
+      "p95_us": 2.684,
+      "p99_us": 20.442
+    },
+    "observe": {
+      "n": 2000,
+      "p50_us": 8.482,
+      "p95_us": 16.237,
+      "p99_us": 123.766
+    },
+    "opinion": {
+      "n": 2000,
+      "p50_us": 3.916,
+      "p95_us": 4.366,
+      "p99_us": 24.02
+    },
+    "outcome": {
+      "n": 2000,
+      "p50_us": 2.143,
+      "p95_us": 2.283,
+      "p99_us": 4.007
+    }
+  }
+}

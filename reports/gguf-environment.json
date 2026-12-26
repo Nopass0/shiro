@@ -1,0 +1,37 @@
+{
+  "shared": "AMD EPYC 9V74 80-Core Processor",
+  "hashes": {
+    "bench/gguf_cases.py": "cd491a8674c103b110074355029fffb51d04fa62d2b0a2f8ff6f1a435376800e",
+    "bench/gguf_dialogue.py": "1ac72849cecb111115914c02533b99b03ddca0c44958c0864c64686533b12c7d",
+    "bench/gguf_sources.py": "5eb7c4f49731b6f26f9986c1770dc6101e32c51e83c16924ec0d43e685d0940e",
+    "bench/gguf_pairs.py": "63be832483255553b8026f8a94ee911a749e1f47c2bc292606f8e4029b24f619",
+    "bench/gguf_bridge.py": "cdf81175f3979c3d4d92b58487da087c04d0dcedd3c2a5cb37d1b31e4a4fa204",
+    "bench/gguf_memory.py": "28de5930d8f9dc41a237695371c293a8c5743936382ea1c3eccb2f52564c83ae",
+    "bench/gguf_compat.py": "ec367f7c67d5deff42c5310558a0f22182b823bc4e815dd7997ff17b3f2aa76b"
+  },
+  "app_snapshot": {
+    "shira/worker.py": "2f0d4749b81879219a42b725db7c031c9df7e4377f20b058bb68b815b0862aae",
+    "shira/router.py": "c1ef4186e159fce246d46993374718aa8e9029fc3c9ce5f65fef0f0c53b4e6e8",
+    "shira/dialogue.py": "79281dbc9abf26af6204f758101ee5859f49958ef4a58ddab1475e9e50155dce",
+    "shira/conversation.py": "5d08e33c4cd48f169f253f922beaf63829b40f7160596e554c16915cd8c7c2d0",
+    "shira/llama.py": "e483c34c22211f8076490afbd2899599406900a790f81c311a3588f3720b175e",
+    "shira/affect.py": "6c59bbe68656b876c3daf2532d6da5b2364a1c72dc846406bb76acfc9528b7c6",
+    "shira/draft.py": "30d4a7e8ff6a16d45fb6ef9f53bf541ba85c65d1c59ab208785f5339ccb4939e",
+    "shira/actions.py": "32d83980d8e4df689ac48ccf35c5fa07fc5088023eb49018eba5cc28ca07cc3e",
+    "shira/planner.py": "9e84de79ac632518926e0b8812fffb202cfadd559bef3f2be27c8fc026e5231d",
+    "shira/stepper.py": "853368bca52a4c39d149176f9d0801095ca85aea338159a7b911276c201ecf5e"
+  },
+  "llama": "b13702",
+  "cpu_only": true,
+  "threads": 1,
+  "contexts": 1536,
+  "walltime_note": "One sequential pass per model, variable host load, some downloads overlapped inference. Timing excludes loading and verification.",
+  "pilot": {
+    "model": "vikhr4",
+    "use_extra_bufts": true,
+    "peak_rss_before_interrupt_bytes": 4574347264,
+    "anonymous": 2080632832,
+    "mmap_shmem": 2477322240,
+    "status": "Stopped during initial conversation before reading any model output"
+  }
+}

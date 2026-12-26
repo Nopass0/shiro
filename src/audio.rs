@@ -1,4 +1,5 @@
-//! PCM is always 16 kHz mono inside the app. The WASAPI callbacks do no
+//! Keep native 24 kHz mono synthesis until the device. Echo reference and
+//! input stay at 16 kHz. The WASAPI callbacks do no
 //! inference, blocking pipe writes, disk I/O or JSON work.
 use crate::bridge::{Hook, Sender};
 use base64::{engine::general_purpose::STANDARD, Engine};
@@ -19,13 +20,16 @@ use std::{
 
 const RATE: usize = 16_000;
 const BLOCK: usize = 512;
-const MAX_AUDIO: usize = RATE * 90;
+const MAX_AUDIO: usize = 24_000 * 90;
 #[derive(Default)]
 struct Player {
     token: u64,
     samples: VecDeque<i16>,
     reference: VecDeque<i16>,
     fraction: usize,
+    source_rate: usize,
+    echo_acc: f32,
+    echo_fill: usize,
     flushing: usize,
 }
 
@@ -38,6 +42,7 @@ impl Player {
         paused: bool,
         convert: impl Fn(f32) -> T,
     ) {
+        let hz = self.source_rate.max(RATE);
         for frame in out.chunks_mut(channels) {
             let (a, b) = if paused {
                 (0., 0.)
@@ -47,7 +52,7 @@ impl Player {
             };
             let sample = (a + (b - a) * self.fraction as f32 / rate as f32) / 32768.;
             frame.fill(convert(sample));
-            self.fraction += RATE;
+            self.fraction += hz;
             while self.fraction >= rate {
                 self.fraction -= rate;
                 let x = if paused {
@@ -56,14 +61,26 @@ impl Player {
                     self.samples.pop_front().unwrap_or_default()
                 };
                 self.flushing = if x != 0 {
-                    RATE / 6
+                    hz / 6
                 } else {
                     self.flushing.saturating_sub(1)
                 };
-                if self.reference.len() >= BLOCK * 2 {
-                    self.reference.pop_front();
+                let mut width = RATE;
+                while width != 0 {
+                    let take = width.min(hz - self.echo_fill);
+                    self.echo_acc += (x as f32) * take as f32;
+                    self.echo_fill += take;
+                    width -= take;
+                    if self.echo_fill == hz {
+                        if self.reference.len() >= BLOCK * 2 {
+                            self.reference.pop_front();
+                        }
+                        self.reference
+                            .push_back((self.echo_acc / hz as f32).round() as i16);
+                        self.echo_fill = 0;
+                        self.echo_acc = 0.;
+                    }
                 }
-                self.reference.push_back(x);
             }
         }
     }
@@ -94,7 +111,7 @@ impl Sound {
         let s = Arc::new(Self::default());
         let mut p = s.player.lock().unwrap();
         p.reference.reserve(2 * BLOCK);
-        p.samples.reserve(12 * RATE);
+        p.samples.reserve(24 * 24_000);
         drop(p);
         s
     }
@@ -128,8 +145,16 @@ impl Sound {
             if let (Some(token), Some(pcm)) = (v["token"].as_u64(), v["pcm"].as_str()) {
                 if let Ok(data) = STANDARD.decode(pcm) {
                     if data.len() % 2 == 0 {
+                        let rate = match v.get("rate") {
+                            None => RATE,
+                            Some(x) if matches!(x.as_u64(), Some(16_000 | 24_000)) => {
+                                x.as_u64().unwrap() as usize
+                            }
+                            _ => return true,
+                        };
                         self.enqueue(
                             token,
+                            rate,
                             data.chunks_exact(2)
                                 .map(|b| i16::from_le_bytes([b[0], b[1]])),
                         );
@@ -148,12 +173,24 @@ impl Sound {
         }
         false
     }
-    fn enqueue(&self, token: u64, samples: impl ExactSizeIterator<Item = i16>) {
+    fn enqueue(&self, token: u64, rate: usize, samples: impl ExactSizeIterator<Item = i16>) {
         let mut p = self.player.lock().unwrap();
         if p.token != token {
             return;
         }
-        if p.samples.len() + samples.len() > MAX_AUDIO {
+        if p.source_rate != rate {
+            if !p.samples.is_empty() {
+                self.overflow.store(true, Release);
+                return;
+            }
+            p.source_rate = rate;
+            p.fraction = 0;
+            p.echo_acc = 0.;
+            p.echo_fill = 0;
+        }
+        if p.samples.len() + samples.len() > MAX_AUDIO
+            || p.samples.len() + samples.len() > rate * 90
+        {
             self.overflow.store(true, Release);
             return;
         }
@@ -182,6 +219,10 @@ impl Sound {
         let Ok(data) = w.samples::<i16>().collect::<Result<Vec<_>, _>>() else {
             return false;
         };
+        if matches!(spec.sample_rate, 16_000 | 24_000) && !data.is_empty() {
+            self.enqueue(token, spec.sample_rate as usize, data.into_iter());
+            return true;
+        }
         let mut rate = Resample::new(spec.sample_rate);
         let mut out = Vec::with_capacity(data.len());
         for x in data {
@@ -190,7 +231,7 @@ impl Sound {
         if out.is_empty() {
             return false;
         }
-        self.enqueue(token, out.into_iter());
+        self.enqueue(token, RATE, out.into_iter());
         true
     }
 }
@@ -237,7 +278,7 @@ fn b64(x: &[i16]) -> String {
     for (p, n) in data.chunks_exact_mut(2).zip(x) {
         p.copy_from_slice(&n.to_le_bytes());
     }
-    STANDARD.encode(data)
+    STANDARD.encode(&data[..x.len().min(BLOCK) * 2])
 }
 fn packets(s: &Arc<Sound>, pipe: Sender) -> SyncSender<Packet> {
     let (tx, rx) = mpsc::sync_channel::<Packet>(10);
@@ -463,13 +504,27 @@ mod windows_audio {
                 .default_output_device()
                 .ok_or("Нет устройства воспроизведения.")?;
             let config = device.default_output_config().map_err(|e| e.to_string())?;
+            // One OS quantum is too short on machines doing simultaneous capture
+            // and software rendering. Request ~50 ms, then let the device pick a
+            // supported size if its driver doesn't support that specific duration.
+            let mut output_cfg = config.config();
+            output_cfg.buffer_size = cpal::BufferSize::Fixed(output_cfg.sample_rate.0.div_ceil(20));
             let stream = stream!(
                 config.sample_format(),
                 output,
                 &device,
-                &config.config(),
+                &output_cfg,
                 s.clone()
-            )?;
+            )
+            .or_else(|_| {
+                stream!(
+                    config.sample_format(),
+                    output,
+                    &device,
+                    &config.config(),
+                    s.clone()
+                )
+            })?;
             stream.play().map_err(|e| e.to_string())?;
             self.out = Some(stream);
             Ok(())
@@ -541,12 +596,33 @@ mod tests {
         assert!(!s.held());
     }
     #[test]
+    fn voice_clock_is_separate_from_mic_clock() {
+        let s = Sound::new();
+        s.reset(4);
+        let bytes = [2345i16; 768];
+        for part in bytes.chunks(73) {
+            s.accept(&json!({"event":"pcm","token":4,"rate":24000,"pcm":b64(part)}));
+        }
+        s.accept(&json!({"event":"pcm","token":4,"rate":1,"pcm":b64(&[76])}));
+        s.accept(&json!({"event":"pcm","token":3,"rate":16000,"pcm":b64(&[76])}));
+        assert_eq!(s.queued(), 768);
+        let mut buffer = [0f32; 1536];
+        let mut p = s.player.lock().unwrap();
+        for chunk in buffer.chunks_mut(57) {
+            p.render(chunk, 1, 48000, false, |x| x);
+        }
+        assert!(p.samples.is_empty());
+        assert_eq!(p.reference.len(), BLOCK);
+        assert!(p.reference.iter().all(|&x| x == 2345));
+        assert!(buffer.iter().all(|&x| x == 2345. / 32768.));
+    }
+    #[test]
     fn reference_is_what_was_played() {
         let s = Sound::new();
         s.set_input(1);
         let (tx, rx) = mpsc::sync_channel(1);
         let mut rec = Recorder::new(48000, false, s.clone(), tx);
-        s.enqueue(0, (0..BLOCK).map(|i| i as i16));
+        s.enqueue(0, RATE, (0..BLOCK).map(|i| i as i16));
         let mut data = [0f32; BLOCK * 3];
         s.player
             .lock()

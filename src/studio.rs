@@ -82,12 +82,40 @@ const SETS: [(&str, &[(&str, &str)]); 5] = [
         ],
     ),
 ];
+
+// The editor owns its scroll offset. Even a 650-character sample leaves
+// the palette and playback controls in their usual positions.
+fn sample_editor(ui: &mut Ui, sample: &mut String) -> Response {
+    let size = vec2(ui.available_width() - 151., 48.);
+    let editor = TextEdit::multiline(sample)
+        .hint_text("Напиши текст для озвучивания")
+        .char_limit(650)
+        .font(font(14., false))
+        .desired_width(f32::INFINITY)
+        .desired_rows(2)
+        .frame(false);
+    ui.allocate_ui_with_layout(size, Layout::top_down(Align::Min), |ui| {
+        ScrollArea::vertical()
+            .id_salt("voice-sample")
+            .max_height(size.y)
+            .min_scrolled_height(0.)
+            .auto_shrink([false, false])
+            .show(ui, |ui| ui.add(editor))
+            .inner
+    })
+    .inner
+}
+
 impl App {
     pub fn studio(&mut self, ui: &mut Ui) {
+        let neural = self.root.join("base/mel/flow.onnx").is_file();
+        // Reserve a gutter when scrolling. A floating bar covers right-aligned labels.
+        ui.spacing_mut().scroll = egui::style::ScrollStyle::solid();
         ScrollArea::vertical()
             .auto_shrink([false, false])
             .id_salt("voicepage")
             .show(ui, |ui| {
+                ui.spacing_mut().item_spacing.y = 6.;
                 card(PANEL, 19).show(ui, |ui| {
                     let w = ui.available_width();
                     ui.horizontal(|ui| {
@@ -172,23 +200,22 @@ impl App {
                 ui.horizontal(|ui| {
                     ui.label(title("Своя фраза", 18., INK));
                     ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
-                        ui.label(text("Синтез на компьютере", 12., MUTE));
+                        ui.label(text(
+                            if neural {
+                                "Ши́ро   ·   24 кГц   ·   локально"
+                            } else {
+                                "Синтез на компьютере"
+                            },
+                            12.,
+                            MUTE,
+                        ));
                     });
                 });
                 card(BAR, 11)
                     .stroke(Stroke::new(1_f32, EDGE))
                     .show(ui, |ui| {
                         ui.horizontal_top(|ui| {
-                            let w = ui.available_width();
-                            let edit = ui.add_sized(
-                                [w - 151., 51.],
-                                TextEdit::multiline(&mut self.sample)
-                                    .hint_text("Напиши текст для озвучивания")
-                                    .char_limit(650)
-                                    .font(font(14., false))
-                                    .desired_rows(2)
-                                    .frame(false),
-                            );
+                            let edit = sample_editor(ui, &mut self.sample);
                             let fire = ui
                                 .add_sized(
                                     [136., 44.],
@@ -210,6 +237,24 @@ impl App {
                             }
                         });
                     });
+                if neural {
+                    ui.horizontal_wrapped(|ui| {
+                        for (mode, label) in [
+                            ("auto", "По настроению"),
+                            ("playful", "Игриво"),
+                            ("joy", "Радостно"),
+                            ("curious", "С интересом"),
+                            ("serious", "Серьёзно"),
+                            ("calm", "Мягко"),
+                            ("annoyed", "С досадой"),
+                            ("sad", "Грустно"),
+                        ] {
+                            if key(ui, label, self.voice_mode == mode) {
+                                self.voice_mode = mode.to_owned();
+                            }
+                        }
+                    });
+                }
                 ui.horizontal_wrapped(|ui| {
                     ui.spacing_mut().slider_width =
                         ui.available_width().mul_add(0.18, 0.).clamp(62., 170.);
@@ -224,6 +269,7 @@ impl App {
                     ui.add(Slider::new(&mut self.tone, -1.0..=1.0).fixed_decimals(1));
                     if ui.small_button("Сбросить").clicked() {
                         self.tone = 0.;
+                        self.voice_mode = "auto".into();
                         self.speed = 1.;
                     }
                 });
@@ -285,7 +331,8 @@ impl App {
                 }
                 ui.add_space(7.);
                 ui.horizontal_wrapped(|ui| {
-                    ui.label(text("Настроить ответы", 12., FAINT));
+                    ui.spacing_mut().button_padding.x = 8.;
+                    ui.label(text("Ответы", 13., MUTE));
                     for (k, s) in [
                         ("warmer", "Теплее"),
                         ("calmer", "Спокойнее"),

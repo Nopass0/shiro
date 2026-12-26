@@ -1,0 +1,583 @@
+{
+  "reader_note": "Two masked readings by instances of the same type of language model. Neither is a human assessment. They are not independent human raters.",
+  "max_total": 82,
+  "mean_before": 48.0,
+  "mean_after": 51.5,
+  "averaged_ratings_after_better": 12,
+  "averaged_ratings_before_better": 10,
+  "averaged_ratings_tied": 19,
+  "exact_agreement_per_answer": [
+    73,
+    82
+  ],
+  "direction_agreement_per_turn": [
+    37,
+    41
+  ],
+  "first_pass": {
+    "before_sha": "2fa6a3c7552cbe512c599fc01e661f500e886e88428d934b1cbf4916274be35a",
+    "after_sha": "3b99a74427bc8ed4fe17c1616e6706778c4245130b8505c3f5839198626a79b4",
+    "rows_before_columns_after": [
+      [
+        3,
+        5,
+        3
+      ],
+      [
+        2,
+        5,
+        4
+      ],
+      [
+        3,
+        6,
+        10
+      ]
+    ],
+    "turns": 41,
+    "after_better": 12,
+    "before_better": 11,
+    "tied": 18,
+    "before_total": 49,
+    "after_total": 50,
+    "scenes_before_after": {
+      "two_speakers": [
+        4,
+        2
+      ],
+      "retcon": [
+        5,
+        6
+      ],
+      "ordering": [
+        4,
+        3
+      ],
+      "creative": [
+        2,
+        3
+      ],
+      "relationship": [
+        2,
+        4
+      ],
+      "operational": [
+        3,
+        5
+      ],
+      "quoted_roles": [
+        5,
+        2
+      ],
+      "rescheduling": [
+        7,
+        6
+      ],
+      "minimal": [
+        4,
+        3
+      ],
+      "rephrase": [
+        1,
+        2
+      ],
+      "topic_return": [
+        9,
+        10
+      ],
+      "question": [
+        3,
+        4
+      ]
+    },
+    "marks_a_b": {
+      "two_speakers": [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "retcon": [
+        [
+          2,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "ordering": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "creative": [
+        [
+          2,
+          2
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "relationship": [
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "operational": [
+        [
+          1,
+          1
+        ],
+        null,
+        null,
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "quoted_roles": [
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "rescheduling": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "minimal": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "rephrase": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "topic_return": [
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "question": [
+        [
+          2,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    "swapped": {
+      "two_speakers": 1,
+      "retcon": 0,
+      "ordering": 0,
+      "creative": 1,
+      "relationship": 1,
+      "operational": 1,
+      "quoted_roles": 1,
+      "rescheduling": 0,
+      "minimal": 0,
+      "rephrase": 0,
+      "topic_return": 1,
+      "question": 1
+    }
+  },
+  "second_pass": {
+    "before_sha": "2fa6a3c7552cbe512c599fc01e661f500e886e88428d934b1cbf4916274be35a",
+    "after_sha": "3b99a74427bc8ed4fe17c1616e6706778c4245130b8505c3f5839198626a79b4",
+    "rows_before_columns_after": [
+      [
+        3,
+        5,
+        4
+      ],
+      [
+        1,
+        7,
+        3
+      ],
+      [
+        2,
+        5,
+        11
+      ]
+    ],
+    "turns": 41,
+    "after_better": 12,
+    "before_better": 8,
+    "tied": 21,
+    "before_total": 47,
+    "after_total": 53,
+    "scenes_before_after": {
+      "two_speakers": [
+        4,
+        3
+      ],
+      "retcon": [
+        4,
+        6
+      ],
+      "ordering": [
+        4,
+        3
+      ],
+      "creative": [
+        2,
+        3
+      ],
+      "relationship": [
+        2,
+        4
+      ],
+      "operational": [
+        3,
+        5
+      ],
+      "quoted_roles": [
+        5,
+        2
+      ],
+      "rescheduling": [
+        6,
+        5
+      ],
+      "minimal": [
+        5,
+        4
+      ],
+      "rephrase": [
+        0,
+        4
+      ],
+      "topic_return": [
+        9,
+        10
+      ],
+      "question": [
+        3,
+        4
+      ]
+    },
+    "marks_a_b": {
+      "two_speakers": [
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "retcon": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "ordering": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "creative": [
+        [
+          2,
+          2
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "relationship": [
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "operational": [
+        [
+          1,
+          1
+        ],
+        null,
+        null,
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "quoted_roles": [
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "rescheduling": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "minimal": [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "rephrase": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "topic_return": [
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "question": [
+        [
+          2,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    "swapped": {
+      "two_speakers": 1,
+      "retcon": 0,
+      "ordering": 0,
+      "creative": 1,
+      "relationship": 1,
+      "operational": 1,
+      "quoted_roles": 1,
+      "rescheduling": 0,
+      "minimal": 0,
+      "rephrase": 0,
+      "topic_return": 1,
+      "question": 1
+    }
+  }
+}

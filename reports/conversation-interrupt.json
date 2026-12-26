@@ -1,0 +1,176 @@
+{
+  "worker_before": {
+    "stops": 7,
+    "p50_ms": 2399.06,
+    "max_ms": 3067.93,
+    "recovery": "Земля.",
+    "rows": [
+      {
+        "phase": "prefill",
+        "after_ms": 55,
+        "stop_ms": 3067.93,
+        "stopped": true,
+        "superseded_answer": false
+      },
+      {
+        "phase": "prefill",
+        "after_ms": 120,
+        "stop_ms": 2962.51,
+        "stopped": true,
+        "superseded_answer": false
+      },
+      {
+        "phase": "prefill",
+        "after_ms": 230,
+        "stop_ms": 2899.79,
+        "stopped": true,
+        "superseded_answer": false
+      },
+      {
+        "phase": "prefill",
+        "after_ms": 430,
+        "stop_ms": 2399.06,
+        "stopped": true,
+        "superseded_answer": false
+      },
+      {
+        "phase": "stream",
+        "after_ms": null,
+        "stop_ms": 45.88,
+        "stopped": true,
+        "superseded_answer": false
+      },
+      {
+        "phase": "stream",
+        "after_ms": null,
+        "stop_ms": 7.36,
+        "stopped": true,
+        "superseded_answer": false
+      },
+      {
+        "phase": "stream",
+        "after_ms": null,
+        "stop_ms": 7.17,
+        "stopped": true,
+        "superseded_answer": false
+      }
+    ],
+    "threads": 1,
+    "dialogue": "92266f1465eee6220b05fac11e737bd61ec50af165d161c963e78230b9d3e012",
+    "worker": "197124ef12721119f7deca608b326e689331cfe89dd56fc216a2e6223078eafd"
+  },
+  "worker_after": {
+    "stops": 7,
+    "p50_ms": 12.66,
+    "max_ms": 38.85,
+    "recovery": "Мы живём на Земле.",
+    "rows": [
+      {
+        "phase": "prefill",
+        "after_ms": 55,
+        "stop_ms": 12.66,
+        "stopped": true,
+        "superseded_answer": false
+      },
+      {
+        "phase": "prefill",
+        "after_ms": 120,
+        "stop_ms": 38.85,
+        "stopped": true,
+        "superseded_answer": false
+      },
+      {
+        "phase": "prefill",
+        "after_ms": 230,
+        "stop_ms": 11.22,
+        "stopped": true,
+        "superseded_answer": false
+      },
+      {
+        "phase": "prefill",
+        "after_ms": 430,
+        "stop_ms": 13.15,
+        "stopped": true,
+        "superseded_answer": false
+      },
+      {
+        "phase": "stream",
+        "after_ms": null,
+        "stop_ms": 7.74,
+        "stopped": true,
+        "superseded_answer": false
+      },
+      {
+        "phase": "stream",
+        "after_ms": null,
+        "stop_ms": 14.01,
+        "stopped": true,
+        "superseded_answer": false
+      },
+      {
+        "phase": "stream",
+        "after_ms": null,
+        "stop_ms": 7.41,
+        "stopped": true,
+        "superseded_answer": false
+      }
+    ],
+    "threads": 1,
+    "dialogue": "79281dbc9abf26af6204f758101ee5859f49958ef4a58ddab1475e9e50155dce",
+    "worker": "197124ef12721119f7deca608b326e689331cfe89dd56fc216a2e6223078eafd"
+  },
+  "callback_before": {
+    "split": "cancel",
+    "scenarios": "5958d959e3d77c06483f7c60b6f95a09d2a8617fe1c6f8bf7356d996fac53b72",
+    "python": "3.12.14",
+    "system": "Linux",
+    "dialogue": "92266f1465eee6220b05fac11e737bd61ec50af165d161c963e78230b9d3e012",
+    "conversation": null,
+    "worker": "197124ef12721119f7deca608b326e689331cfe89dd56fc216a2e6223078eafd",
+    "threads": 1,
+    "model": "Qwen3.5-2B-Q4_K_M.gguf",
+    "passes": 2,
+    "model_sha": "aaf42c8b7c3cab2bf3d69c355048d4a0ee9973d48f16c731c0520ee914699223",
+    "draft": "6eb4ad306735bd326c9dbaa42fd7d14f73904fba0127acbe83dbc1e54200acfc",
+    "load_ms": 1788.43,
+    "overrun_ms": [
+      1908.14,
+      2851.62,
+      2905.71,
+      3095.08,
+      3937.41,
+      3655.22,
+      2513.12
+    ],
+    "median_ms": 2905.71,
+    "max_ms": 3937.41,
+    "recovery": "7 дней."
+  },
+  "callback_after": {
+    "split": "cancel",
+    "scenarios": "5958d959e3d77c06483f7c60b6f95a09d2a8617fe1c6f8bf7356d996fac53b72",
+    "python": "3.12.14",
+    "system": "Linux",
+    "dialogue": "79281dbc9abf26af6204f758101ee5859f49958ef4a58ddab1475e9e50155dce",
+    "conversation": "5d08e33c4cd48f169f253f922beaf63829b40f7160596e554c16915cd8c7c2d0",
+    "worker": "197124ef12721119f7deca608b326e689331cfe89dd56fc216a2e6223078eafd",
+    "threads": 1,
+    "model": "Qwen3.5-2B-Q4_K_M.gguf",
+    "passes": 2,
+    "model_sha": "aaf42c8b7c3cab2bf3d69c355048d4a0ee9973d48f16c731c0520ee914699223",
+    "draft": "6eb4ad306735bd326c9dbaa42fd7d14f73904fba0127acbe83dbc1e54200acfc",
+    "load_ms": 2418.39,
+    "overrun_ms": [
+      4.69,
+      42.46,
+      13.74,
+      23.75,
+      200.03,
+      12.67,
+      21.0
+    ],
+    "median_ms": 21.0,
+    "max_ms": 200.03,
+    "recovery": "В неделе семь дней."
+  }
+}

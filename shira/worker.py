@@ -17,10 +17,19 @@ from pathlib import Path
 
 from .actions import Actions
 from .affect import Affect
+from .arc_task import ArcTask
+from .boards import Boards, mode_for
+from .camera import CameraLink
 from .corpus import dialogue
+from .desk_link import DeskLink
+from .episodes import Episodes
 from .events import listen_for
+from .initiative_link import BUSY as INITIATIVE_BUSY
+from .initiative_link import InitiativeLink
 from .language import clean
 from .memory import Memory, sensitive
+from .needle_task import Search, request_for
+from .needle_task import attached as needle_attached
 from .vocal import vocal_request
 
 
@@ -33,6 +42,12 @@ class Local:
         self.emit = emit
         self.memory = Memory(folder)
         self.actions = Actions(models, base, self.memory)
+        self.episodes = Episodes(folder, semantic=self.actions.router.semantic)
+        self.boards = Boards(models)
+        self.search = Search(models, base)
+        self.arc = ArcTask(models)
+        self.ideas = InitiativeLink(models, folder)
+        self.people = None
         self.affect = Affect(
             models, path=(folder / "preferences.json") if folder else None
         )
@@ -63,6 +78,7 @@ class Local:
         self.emit(dict(event=event, **data))
 
     def tick(self):
+        self.search.expire()
         now = time.monotonic()
         if self.generator is not None and now - self.touched > 90:
             self.generator.close()
@@ -131,20 +147,73 @@ class Local:
             return answer("Слушаю. Среагирую один раз.", "sound")
 
     def talk(self, serial, request, r, state, cancel):
+        from .grounding import decide, retainable, visible
+        from .grounding_status import unsupported_action
+
         context = r.pop("context", "")
         idx = r.pop("faq", 0)
         confidence = r.pop("faq_conf", 0.0)
-        q = clean(request)
-        exact = self.lookup.get(q) or self.lookup.get(q.removeprefix("широ "))
-        if exact or (
-            0 < idx <= len(self.faq)
-            and confidence > 0.94
-            and len(q.split()) <= 7
-            and not context
-        ):
-            idx = exact or idx
-            r.update(text=self.faq[idx - 1][3], source="faq")
+        if cancel():
             return
+        if sensitive(request):
+            self.history.clear()
+            if self.generator is not None:
+                self.generator.clear()
+            r.update(
+                text="Пароли и коды вводи самостоятельно в приложении.",
+                status="login",
+                source="guard",
+            )
+            return
+        original = request
+        history = visible(self.history)
+        keep = retainable(original)
+
+        def record(reply, external=False):
+            # Never relay content from notes, archive or an unsafe turn via
+            # "repeat". A gap also invalidates any previous cached prefix.
+            if external or not keep or not retainable(reply, assistant=True):
+                self.history.clear()
+                if self.generator is not None:
+                    self.generator.clear()
+                return
+            if len(history) != len(self.history):
+                self.history.clear()
+                self.history.extend(history)
+            self.history.extend([("user", original), ("assistant", reply)])
+
+        unavailable = unsupported_action(request)
+        if unavailable:
+            if not cancel():
+                r.update(text=unavailable, status="unavailable", source="local")
+                record(unavailable)
+            return
+        direct = decide(
+            request, history, self.faq, self.lookup, idx, confidence, bool(context)
+        )
+        if (
+            not direct
+            and history
+            and self.generator is None
+            and not any(self.gguf.glob("*.gguf"))
+        ):
+            # A machine without a dialogue GGUF can still repeat its FAQ.
+            direct = decide(
+                request, [], self.faq, self.lookup, idx, confidence, bool(context)
+            )
+        if direct:
+            if cancel():
+                return
+            r.update(text=direct.text, source=direct.source)
+            if not direct.replay:
+                record(direct.text)
+            return
+        # Old turns are untrusted quoted context for chat only. Actions and
+        # voice commands are resolved before this point, on the live request.
+        recall = self.episodes.context(request)
+        if recall:
+            context = "\n".join(filter(None, (context, recall)))
+            r["recalled"] = True
         if self.generator is None:
             if not any(self.gguf.glob("*.gguf")):
                 r["text"] = (
@@ -176,37 +245,57 @@ class Local:
                     spoken = end
                     break
 
-        if state.get("persona") == "playful" and state["style"] == "bright":
-            request = "Ответь с лёгкой улыбкой. " + request
-        elif state.get("persona") == "serious":
-            request = "Ответь строго по делу. " + request
-        result = self.generator.generate(
-            request,
-            context=context,
-            history=list(self.history),
-            length=limit,
-            passes=2,
-            min_conf=0.52,
-            cancel=cancel,
-            on_text=stream,
-        )
+        style_hint = state.get("expression", {}).get("instruction", "")
+        if style_hint:
+            request = style_hint + "\n" + request
+        try:
+            result = self.generator.generate(
+                request,
+                context=context,
+                history=history,
+                length=limit,
+                passes=2,
+                min_conf=0.52,
+                cancel=cancel,
+                on_text=stream,
+            )
+        finally:
+            if context or not keep:
+                record("", external=True)
         trace = self.generator.trace
         if cancel():
             return
         r.update(
             text=result or "Не получилось сформулировать ответ. Уточни вопрос.",
-            source="model",
+            source="model" if result else "empty",
             stats=trace,
         )
         if spoken and result[spoken:].strip():
             self.send("speech", id=serial, text=result[spoken:], last=True)
-        if result and not sensitive(result):
-            self.history.extend([("user", request), ("assistant", result)])
+        if result and keep and not context:
+            record(result)
 
     def ask(self, obj, cancel):
         q = obj["text"]
         if not isinstance(q, str) or not 1 <= len(q) <= 4096:
             raise ValueError("request length")
+        self.search.reset()
+        self.boards.reset()
+        if not obj.get("demo"):
+            screen = obj.get("screen")
+            selected = needle_attached(screen)
+            search = request_for(q, selected)
+            if search or selected:
+                self.actions.cancel()
+                if clean(q) in {
+                    "стоп",
+                    "остановись",
+                    "отмени",
+                    "прекрати поиск",
+                    "останови поиск",
+                }:
+                    return answer("Поиск остановлен.", "stop")
+                return self.search.begin(screen, search, cancel)
         if (
             clean(q) in ("продолжи", "продолжай", "возобнови")
             and self.actions.task is None
@@ -215,6 +304,10 @@ class Local:
             return answer(
                 "Сейчас нет приостановленной задачи. Скажи, что сделать.", "ask"
             )
+        mode = mode_for(q)
+        if mode and not obj.get("demo"):
+            self.actions.cancel()
+            return self.boards.begin(obj.get("screen"), mode, cancel)
         kind, val = vocal_request(q)
         if kind == "cue":
             self.actions.cancel()
@@ -245,14 +338,39 @@ class Local:
     def command(self, obj, cancel=lambda: False):
         start = time.perf_counter()
         op = obj["cmd"]
+        if op == "initiative":
+            reply = self.ideas.request(obj, self.affect.snapshot)
+            if reply is not None:
+                self.send("initiative", **reply)
+            return
+        if op not in {"ambient", "feedback", "inputs", "notes", "needle_next", "ask"}:
+            self.search.reset()
         if op == "feedback":
             return self.feedback(obj["value"])
+        if op == "arc":
+            result=self.arc.handle(obj.pop("request",None),cancel)
+            if not cancel():
+                self.send("arc",id=obj.get("id"),result=result)
+            return
+        if op == "people":
+            if self.people is None:
+                from .people import People
+                self.people = People(self.models, self.folder)
+            return self.send("people", result=self.people.handle(obj.pop("request", None)))
         if op == "notes":
+            query = str(obj.get("query", ""))[:160]
+            archive = self.episodes.stats()
             return self.send(
                 "notes",
-                notes=self.memory.notes(obj.get("query", ""), 100),
+                notes=self.memory.notes(query, 100),
                 skills=self.memory.skills(),
                 stats=self.memory.stats(),
+                archive=archive,
+                episodes=self.episodes.records(
+                    query, limit=40, pinned=True if obj.get("pinned") is True else None
+                )
+                if obj.get("show") is True and archive["available"]
+                else [],
                 persistent=self.folder is not None,
             )
         if op == "ambient":
@@ -267,12 +385,14 @@ class Local:
             self.observations.clear()
             return
         if op == "cancel":
+            self.boards.reset()
             self.actions.cancel()
             self.watch = None
             self.forget = None
             self.send("mood", mood=self.affect.ingest(interrupted=True))
             return
         if op == "clear":
+            self.boards.reset()
             self.actions.cancel()
             self.history.clear()
             if self.generator:
@@ -284,7 +404,19 @@ class Local:
         serial = obj["id"]
         q = obj.get("text", "") if op == "ask" else ""
         if op == "ask":
+            if "idea_seq" in obj and not obj.get("demo"):
+                reply = self.ideas.request(
+                    {"op": "turn", "seq": obj["idea_seq"]},
+                    self.affect.snapshot,
+                    human=q,
+                )
+                if reply is not None:
+                    self.send("initiative", **reply)
             r = self.ask(obj, cancel)
+        elif op == "needle_next":
+            r = self.search.advance(obj.get("screen"), cancel)
+        elif op == "board_next":
+            r = self.boards.advance(obj.get("screen"), cancel)
         elif op == "advance":
             r = self.actions.advance(obj.get("screen"), cancel=cancel)
         elif op == "choose":
@@ -293,6 +425,8 @@ class Local:
             r = self.actions.teach(obj["name"], obj["steps"])
         elif op == "undo":
             r = self.actions.undo()
+        elif op in {"archive", "archive_pin", "archive_clear", "archive_forget"}:
+            r = self.manage_archive(obj)
         elif op == "forget":
             if self.forget != obj.get("key") or not self.forget:
                 raise ValueError("expired")
@@ -324,6 +458,15 @@ class Local:
             raise ValueError("unknown command")
         if cancel():
             return
+        if not obj.get("demo") and op in {
+            "ask",
+            "choose",
+            "advance",
+            "board_next",
+            "needle_next",
+            "forget",
+        }:
+            self.ideas.task(r, self.actions.task)
         self.forget = r.get("forget")
         outcome = {
             "stopped": "cancelled",
@@ -332,13 +475,20 @@ class Local:
             "confirm": "pending",
             "unverified": "failure",
         }.get(r["status"])
-        if op == "advance" and r["status"] == "done":
+        if op in {"advance", "board_next", "needle_next"} and r["status"] == "done":
             outcome = "success"
+        if r["route"] in {"board", "needle"} and r["status"] in {"ask", "blocked"}:
+            outcome = "failure"
         mood = (
             self.affect.snapshot()
             if r["route"] == "voice"
             else self.affect.ingest(
-                q, self.actions.last_intent if q else None, outcome=outcome
+                q,
+                self.actions.last_intent
+                if q and r["route"] not in {"board", "needle"}
+                else None,
+                outcome=outcome,
+                activity="puzzle" if r["route"] in {"board", "needle"} else None,
             )
         )
         self.send("mood", id=serial, mood=mood)
@@ -346,12 +496,28 @@ class Local:
             self.talk(serial, q, r, mood, cancel)
         if cancel():
             return
+        if r["status"] == "done" and not obj.get("demo"):
+            if (
+                op == "ask"
+                and r["route"] == "chat"
+                and r.get("source") in {"model", "faq"}
+            ):
+                self.episodes.record(q)
+            elif (
+                op == "advance" and r["route"] == "action" and self.actions.last_intent
+            ):
+                intent = self.actions.last_intent
+                self.episodes.success(
+                    intent.goal, confirmed=True, order=intent.slots.order
+                )
         self.touched = time.monotonic()
         elapsed = round(1000 * (time.perf_counter() - start), 2)
         r.pop("context", None)
         if not r.get("recording"):
             r["recording"] = self.recordings.get(clean(r["text"]), "")
         source = {
+            "board": "Зрение",
+            "needle": "Поиск по образцу",
             "model": "Локальная модель",
             "faq": "Быстрый ответ",
             "joint": "Планировщик",
@@ -362,9 +528,55 @@ class Local:
         info = f"{source}  ·  {round(elapsed)} мс"
         if r.get("stats"):
             info = f"Первый токен за {round(r['stats'].get('first_ms', 0))} мс  ·  {r['stats'].get('tps', 0):.1f} ток/с"
+        if r.get("recalled"):
+            info += "  ·  С памятью"
         self.send("answer", id=serial, mood=mood, ms=elapsed, info=info, **r)
 
+    def manage_archive(self, obj):
+        op = obj["cmd"]
+        ok = False
+        reset = False
+        if op == "archive":
+            value = obj.get("enabled")
+            if type(value) is not bool:
+                raise ValueError("expected boolean")
+            ok = self.episodes.set_enabled(value)
+            reset = not value
+            text = (
+                "Память разговоров включена."
+                if value
+                else "Память выключена. Записи можно просмотреть или удалить."
+            )
+        elif op == "archive_pin":
+            ok = self.episodes.pin(obj["key"], obj.get("pinned"))
+            text = "Запись закреплена." if obj.get("pinned") else "Запись откреплена."
+        elif op in {"archive_clear", "archive_forget"}:
+            if obj.get("confirmed") is not True:
+                raise ValueError("confirmation required")
+            if op == "archive_forget":
+                ok = self.episodes.forget(obj["key"])
+                text = "Эпизод удалён."
+            else:
+                self.episodes.clear()
+                stats = self.episodes.stats()
+                ok = stats["available"] and not stats["total"]
+                text = "Эпизоды удалены. Заметки и навыки сохранены."
+            reset = True
+        if reset:
+            self.history.clear()
+            if self.generator:
+                self.generator.clear()
+        if not ok:
+            text = (
+                "Память отключена до перезапуска. Не удалось сохранить настройку на диск."
+                if op == "archive" and reset
+                else "Не удалось изменить запись. Обнови список."
+            )
+        return answer(text, "memory", silent=True, saved=ok)
+
     def close(self):
+        self.search.reset()
+        self.episodes.close()
         if self.generator:
             self.generator.close()
         self.memory.close()
@@ -391,6 +603,8 @@ def run(base, models, gguf, folder, stdin, stdout):
             }
         )
         raise
+    camera = CameraLink(base, models, emit)
+    desk = DeskLink(models, emit, app.actions.router.semantic)
     jobs = queue.Queue(24)
     shutdown = threading.Event()
     current = 0
@@ -405,11 +619,38 @@ def run(base, models, gguf, folder, stdin, stdout):
                 break
             try:
                 obj = json.loads(line)
+                line = None
                 if not isinstance(obj, dict):
                     raise TypeError()
                 command = obj.get("cmd")
                 if command == "quit":
                     break
+                if command == "deskwork":
+                    desk.submit(obj)
+                    obj = None
+                    continue
+                if command == "camera":
+                    camera.submit(obj)
+                    obj = None
+                    continue
+                if command == "initiative":
+                    # Never replace the planner cancellation id. F9 bypasses
+                    # long generations, even if the normal queue is full.
+                    obj.pop("id", None)
+                    if obj.get("op") == "stop":
+                        app.command(obj)
+                    else:
+                        try:
+                            jobs.put_nowait(obj)
+                        except queue.Full:
+                            emit(
+                                {
+                                    "event": "initiative",
+                                    "seq": obj.get("seq"),
+                                    "error": INITIATIVE_BUSY,
+                                }
+                            )
+                    continue
                 if command in {"inputs", "ambient", "feedback"}:
                     app.command(obj)
                     continue
@@ -446,11 +687,20 @@ def run(base, models, gguf, folder, stdin, stdout):
                 if obj["cmd"] in {"cancel", "clear"} or not cancel():
                     app.command(obj, cancel)
             except Exception as e:  # noqa: BLE001 -- isolate worker requests
+                if obj["cmd"] == "initiative":
+                    app.send("initiative", seq=obj.get("seq"), error=INITIATIVE_BUSY)
+                    continue
+                app.search.reset()
                 if not cancel():
                     app.send(
                         "error", text="Ошибка локального модуля. " + type(e).__name__
                     )
+            finally:
+                # Do not retain a second raw screenshot while waiting on stdin.
+                obj.pop("screen", None)
     finally:
+        camera.close()
+        desk.close()
         app.close()
 
 

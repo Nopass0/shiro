@@ -1,0 +1,301 @@
+{
+  "protocol": "P6 stream of Win32 GDI pages. Present trials measure proposals only. No clicks.",
+  "renderer": "Wine",
+  "executable_sha256": "f525e1339ebb79acef71d91d5046ed9d654639861856e2cfa01ea4e624754d2d",
+  "weights_sha256": "5657bb7f403b8ca12d02ccecedc2e7c23372086c31ebe8367cf9b4c8cc8a6668",
+  "opencv": "5.1.0",
+  "threads": 1,
+  "trials": 27,
+  "passed": 27,
+  "pages_read": 3129,
+  "positive_proposals": 13,
+  "false_proposals": 0,
+  "completed_absences": 14,
+  "read_rgb_ms": {
+    "p50": 9.585,
+    "p95": 15.189,
+    "p99": 32.558
+  },
+  "read_by_kind_ms": {
+    "word": {
+      "p50": 9.093,
+      "p95": 12.934,
+      "p99": 22.074
+    },
+    "phrase": {
+      "p50": 9.047,
+      "p95": 14.326,
+      "p99": 21.375
+    },
+    "visual": {
+      "p50": 11.764,
+      "p95": 16.549,
+      "p99": 37.736
+    }
+  },
+  "negative_sample": {
+    "word": {
+      "absent_sample": 35,
+      "ncc_098_proposals": 33,
+      "ncc_099999_proposals": 32,
+      "solver_proposals": 0
+    },
+    "phrase": {
+      "absent_sample": 28,
+      "ncc_098_proposals": 26,
+      "ncc_099999_proposals": 24,
+      "solver_proposals": 0
+    },
+    "visual": {
+      "absent_sample": 32,
+      "ncc_098_proposals": 32,
+      "ncc_099999_proposals": 0,
+      "solver_proposals": 0
+    }
+  },
+  "cases": [
+    {
+      "seed": 21913,
+      "kind": "word",
+      "pages": 3,
+      "expected_present": false,
+      "visited": 3,
+      "outcome": "not_found",
+      "passed": true
+    },
+    {
+      "seed": 22566,
+      "kind": "word",
+      "pages": 16,
+      "expected_present": true,
+      "visited": 12,
+      "outcome": "click",
+      "passed": true
+    },
+    {
+      "seed": 23219,
+      "kind": "word",
+      "pages": 15,
+      "expected_present": false,
+      "visited": 15,
+      "outcome": "not_found",
+      "passed": true
+    },
+    {
+      "seed": 23872,
+      "kind": "word",
+      "pages": 14,
+      "expected_present": true,
+      "visited": 12,
+      "outcome": "click",
+      "passed": true
+    },
+    {
+      "seed": 24525,
+      "kind": "word",
+      "pages": 13,
+      "expected_present": false,
+      "visited": 13,
+      "outcome": "not_found",
+      "passed": true
+    },
+    {
+      "seed": 25178,
+      "kind": "word",
+      "pages": 12,
+      "expected_present": true,
+      "visited": 11,
+      "outcome": "click",
+      "passed": true
+    },
+    {
+      "seed": 25831,
+      "kind": "word",
+      "pages": 11,
+      "expected_present": false,
+      "visited": 11,
+      "outcome": "not_found",
+      "passed": true
+    },
+    {
+      "seed": 26484,
+      "kind": "word",
+      "pages": 10,
+      "expected_present": true,
+      "visited": 9,
+      "outcome": "click",
+      "passed": true
+    },
+    {
+      "seed": 90136,
+      "kind": "word",
+      "pages": 1000,
+      "expected_present": false,
+      "visited": 1000,
+      "outcome": "not_found",
+      "passed": true
+    },
+    {
+      "seed": 22014,
+      "kind": "phrase",
+      "pages": 4,
+      "expected_present": false,
+      "visited": 4,
+      "outcome": "not_found",
+      "passed": true
+    },
+    {
+      "seed": 22667,
+      "kind": "phrase",
+      "pages": 3,
+      "expected_present": true,
+      "visited": 3,
+      "outcome": "click",
+      "passed": true
+    },
+    {
+      "seed": 23320,
+      "kind": "phrase",
+      "pages": 16,
+      "expected_present": false,
+      "visited": 16,
+      "outcome": "not_found",
+      "passed": true
+    },
+    {
+      "seed": 23973,
+      "kind": "phrase",
+      "pages": 15,
+      "expected_present": true,
+      "visited": 12,
+      "outcome": "click",
+      "passed": true
+    },
+    {
+      "seed": 24626,
+      "kind": "phrase",
+      "pages": 14,
+      "expected_present": false,
+      "visited": 14,
+      "outcome": "not_found",
+      "passed": true
+    },
+    {
+      "seed": 25279,
+      "kind": "phrase",
+      "pages": 13,
+      "expected_present": true,
+      "visited": 13,
+      "outcome": "click",
+      "passed": true
+    },
+    {
+      "seed": 25932,
+      "kind": "phrase",
+      "pages": 12,
+      "expected_present": false,
+      "visited": 12,
+      "outcome": "not_found",
+      "passed": true
+    },
+    {
+      "seed": 26585,
+      "kind": "phrase",
+      "pages": 11,
+      "expected_present": true,
+      "visited": 9,
+      "outcome": "click",
+      "passed": true
+    },
+    {
+      "seed": 91037,
+      "kind": "phrase",
+      "pages": 1000,
+      "expected_present": true,
+      "visited": 885,
+      "outcome": "click",
+      "passed": true
+    },
+    {
+      "seed": 22115,
+      "kind": "visual",
+      "pages": 5,
+      "expected_present": false,
+      "visited": 5,
+      "outcome": "not_found",
+      "passed": true
+    },
+    {
+      "seed": 22768,
+      "kind": "visual",
+      "pages": 4,
+      "expected_present": true,
+      "visited": 3,
+      "outcome": "click",
+      "passed": true
+    },
+    {
+      "seed": 23421,
+      "kind": "visual",
+      "pages": 3,
+      "expected_present": false,
+      "visited": 3,
+      "outcome": "not_found",
+      "passed": true
+    },
+    {
+      "seed": 24074,
+      "kind": "visual",
+      "pages": 16,
+      "expected_present": true,
+      "visited": 14,
+      "outcome": "click",
+      "passed": true
+    },
+    {
+      "seed": 24727,
+      "kind": "visual",
+      "pages": 15,
+      "expected_present": false,
+      "visited": 15,
+      "outcome": "not_found",
+      "passed": true
+    },
+    {
+      "seed": 25380,
+      "kind": "visual",
+      "pages": 14,
+      "expected_present": true,
+      "visited": 11,
+      "outcome": "click",
+      "passed": true
+    },
+    {
+      "seed": 26033,
+      "kind": "visual",
+      "pages": 13,
+      "expected_present": false,
+      "visited": 13,
+      "outcome": "not_found",
+      "passed": true
+    },
+    {
+      "seed": 26686,
+      "kind": "visual",
+      "pages": 12,
+      "expected_present": true,
+      "visited": 11,
+      "outcome": "click",
+      "passed": true
+    },
+    {
+      "seed": 91938,
+      "kind": "visual",
+      "pages": 1000,
+      "expected_present": false,
+      "visited": 1000,
+      "outcome": "not_found",
+      "passed": true
+    }
+  ]
+}

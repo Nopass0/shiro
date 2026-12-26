@@ -2,7 +2,7 @@
 use super::*;
 
 impl App {
-    fn post(&mut self, obj: Value) -> bool {
+    pub fn post(&mut self, obj: Value) -> bool {
         if self.worker.as_ref().is_some_and(|w| w.send(obj)) {
             return true;
         }
@@ -17,7 +17,7 @@ impl App {
         false
     }
     pub fn notes(&mut self) {
-        self.post(json!({"cmd":"notes","query":self.state.query}));
+        self.post(json!({"cmd":"notes","query":self.state.query,"show":self.state.show_archive,"pinned":self.state.pins}));
     }
     pub fn feedback(&mut self, key: &str) {
         self.post(json!({"cmd":"feedback","value":key}));
@@ -31,10 +31,16 @@ impl App {
             w.send(json!({"cmd":"cancel","token":self.state.token}));
         }
     }
+    fn end_series(&mut self) {
+        self.state.series = None;
+        self.state.search = None;
+        self.state.progress = Value::Null;
+    }
     fn invalidate(&mut self) {
+        ink::hide();
+        self.end_series();
         self.state.id += 1;
-        self.state.halt.stop();
-        self.state.halt = Halt::default();
+        self.state.halt.renew();
         self.state.pending = false;
         self.state.shot = None;
         self.state.result = Value::Null;
@@ -43,11 +49,19 @@ impl App {
         self.state.busy = false;
     }
     pub fn stop(&mut self) {
+        self.copies.stop();
+        self.letters.stop();
+        self.feed.close(self.worker.as_ref());
+        self.stop_camera();
+        self.stop_work();
         self.silence();
+        self.cancel_idea();
         self.invalidate();
         self.state.listening_for.clear();
         self.chess.stop();
         self.reflex.stop();
+        self.voxel.stop();
+        self.arc.stop();
         self.post(json!({"cmd":"cancel","id":self.state.id}));
         self.state.status = "Остановлено".into();
     }
@@ -85,7 +99,7 @@ impl App {
         }
         let rate = percent(&self.state.mood["rate"]).clamp(0.95, 1.05) * self.speed;
         let voice = string(&self.state.mood["style"]);
-        let msg = json!({"cmd":"speak","text":body,"style":voice,"rate":rate,"tone":self.tone,"token":self.state.token,"last":last});
+        let msg = json!({"cmd":"speak","text":body,"style":voice,"rate":rate,"tone":self.tone,"mode":self.voice_mode,"expression":self.state.mood.get("expression"),"token":self.state.token,"last":last});
         self.state.emitting = self.send_audio(msg);
     }
     pub fn play(&mut self, body: &str, recording: &str, explicit: bool) {
@@ -99,7 +113,10 @@ impl App {
         if !self.enable() {
             return;
         }
-        if !recording.is_empty() && self.sound.preset(&self.root, recording, self.state.token) {
+        if explicit
+            && !recording.is_empty()
+            && self.sound.preset(&self.root, recording, self.state.token)
+        {
             self.state.playing = recording.to_owned();
         } else {
             self.speak_piece(body, true);
@@ -119,26 +136,88 @@ impl App {
         self.push(Line {
             body: body.into(),
             info: info.into(),
-            recording: wav.into(),
+            recording: String::new(),
             user: false,
         });
         self.play(body, wav, false);
     }
     fn observe(&mut self, msg: Value, action: Option<desktop::Action>) {
-        let sender = self.tx.clone();
         let id = self.state.id;
         let mut target = self.state.target.clone();
         let pix = self.state.pix;
+        let expression = &self.state.mood["expression"];
+        let settle = expression["check_ms"].as_u64().unwrap_or(25).clamp(16, 90);
+        let needle = target.as_ref().is_some_and(desktop::needle_lab);
+        let exercise = needle || (target.as_ref().is_some_and(desktop::block_lab) && pix);
+        let search_start = needle && msg["start"] == true;
+        let selecting = action
+            .as_ref()
+            .is_some_and(|a| a.op == desktop::NEEDLE_CLICK);
         let shot = self.state.shot.take();
+        let progress = &self.state.progress;
+        let placed = progress
+            .get("placed")
+            .and_then(Value::as_u64)
+            .unwrap_or_default();
+        let retry = progress.get("retry") == Some(&Value::Bool(true));
+        let first = if needle { search_start } else { placed == 0 };
+        let detailed = self.state.pix && (first || retry || selecting);
+        let marks = if self.state.drawings
+            && (if needle {
+                selecting
+            } else {
+                self.state.guided || first || retry || !exercise
+            }) {
+            action
+                .as_ref()
+                .map(|a| cues::marks(a, self.state.zoom, detailed, retry))
+                .unwrap_or_default()
+        } else {
+            vec![]
+        };
+        let dwell_ms = if first || retry || !exercise || selecting {
+            1650
+        } else {
+            360
+        };
         let stop = self.state.halt.clone();
         self.state.pending = true;
-        std::thread::spawn(move || {
+        if let Err(e) = self.desktop.submit(stop, move |stop| {
             let result = (|| {
                 stop.check()?;
                 if let Some(a) = action {
                     let launch = desktop::launch_op(a.op);
-                    desktop::perform(shot, a, stop.clone())?;
-                    for _ in 0..if launch { 18 } else { 6 } {
+                    let drag = a.op == desktop::DRAG;
+                    if needle {
+                        let win = target.as_ref().ok_or("Окно поиска отключено.")?;
+                        if !desktop::needle_op(a.op) || !pix {
+                            return Err("Нет разрешения на поиск по образцу.".into());
+                        }
+                        if search_start {
+                            desktop::foreground_target(win, &stop)?;
+                        } else if desktop::foreground()?.ne(win) {
+                            return Err("Окно поиска потеряло фокус.".into());
+                        }
+                    }
+                    if !marks.is_empty() {
+                        if let Some(s) = shot.as_ref() {
+                            cues::display(s, &marks, &stop, dwell_ms, true)?;
+                        }
+                    }
+                    if let Some(verified) = desktop::perform(shot, a, stop.clone())? {
+                        return Ok(Some(verified));
+                    }
+                    if drag || needle {
+                        std::thread::sleep(Duration::from_millis(settle));
+                        stop.check()?;
+                    }
+                    for _ in 0..if launch {
+                        18
+                    } else if drag || needle {
+                        0
+                    } else {
+                        6
+                    } {
                         std::thread::sleep(Duration::from_millis(40));
                         stop.check()?;
                     }
@@ -147,21 +226,33 @@ impl App {
                     }
                 }
                 target
-                    .map(|win| desktop::inspect(win, pix, stop))
+                    .map(|win| {
+                        if exercise {
+                            desktop::inspect_exercise(win, pix, stop)
+                        } else {
+                            desktop::inspect(win, pix, stop)
+                        }
+                    })
                     .transpose()
             })();
-            let _ = sender.send(Inspected {
+            Inspected {
                 id,
                 message: msg,
                 result,
-            });
-        });
+            }
+        }) {
+            self.stop();
+            self.state.warning = e;
+        }
     }
     pub fn command(&mut self, mut msg: Value) {
+        self.copies.leave();
+        self.letters.hide();
+        self.feed.close(self.worker.as_ref());
+        self.end_series();
         self.silence();
         self.state.id += 1;
-        self.state.halt.stop();
-        self.state.halt = Halt::default();
+        self.state.halt.renew();
         self.state.result = Value::Null;
         self.state.spoken.clear();
         self.state.partial.clear();
@@ -169,6 +260,9 @@ impl App {
         self.state.busy = true;
         self.state.pending = false;
         self.state.status.clear();
+        self.state.hint.clear();
+        ink::hide();
+        self.idea_turn(&mut msg);
         msg["id"] = json!(self.state.id);
         if msg["cmd"] == "ask" && self.state.target.is_some() && msg["demo"] != true {
             self.observe(msg, None);
@@ -190,21 +284,80 @@ impl App {
                 "Предыдущее действие остановлено. Проверь результат и повтори запрос.".into();
             return;
         }
+        let words = q
+            .trim_end_matches(['.', '!', '?'])
+            .to_lowercase()
+            .replace('ё', "е")
+            .replace([',', '—'], " ");
+        let key = words
+            .split_whitespace()
+            .filter(|s| !matches!(*s, "широ" | "shiro" | "пожалуйста"))
+            .collect::<Vec<_>>()
+            .join(" ");
+        if !demo
+            && matches!(
+                key.as_str(),
+                "открой камеру" | "включи камеру" | "покажи камеру"
+            )
+        {
+            // A phrase can only navigate. Device access needs the camera page button.
+            self.navigate(Page::Camera);
+            return;
+        }
+        if !demo && matches!(key.as_str(), "выключи камеру" | "отключи камеру")
+        {
+            self.stop_camera();
+            return;
+        }
+        if !demo && self.idea_phrase(&key) {
+            return;
+        }
         self.state.current = q.into();
         self.push(Line {
             body: q.chars().take(4096).collect(),
             user: true,
             ..Default::default()
         });
-        if matches!(self.page, Page::Chess | Page::Reflex) && !demo {
+        if !demo
+            && (voxel::Voxel::bridge_request(q)
+                || matches!(
+                    key.as_str(),
+                    "световые острова"
+                        | "запусти световые острова"
+                        | "поиграй в световые острова"
+                        | "открой острова"
+                ))
+        {
+            self.navigate(Page::Islands);
+        }
+        if !demo
+            && matches!(
+                key.as_str(),
+                "открой задачи"
+                    | "покажи задачи"
+                    | "открой арк"
+                    | "открой arc"
+                    | "открой арк эй джи ай"
+            )
+        {
+            self.navigate(Page::Arc);
+            return;
+        }
+        if matches!(self.page, Page::Chess | Page::Reflex | Page::Islands) && !demo {
             let lower = q.to_lowercase();
-            if lower.starts_with("вернись") || lower == "разговор" || lower == "выйди из игры"
+            if (lower.starts_with("вернись")
+                && !lower.contains("полёт")
+                && !lower.contains("полет"))
+                || lower == "разговор"
+                || lower == "выйди из игры"
             {
                 self.navigate(Page::Chat);
                 return;
             }
             let r = if self.page == Page::Chess {
                 self.chess.command(q)
+            } else if self.page == Page::Islands {
+                self.voxel.command(q)
             } else {
                 self.reflex.command(q)
             };
@@ -214,13 +367,221 @@ impl App {
         self.state.demo = demo;
         self.command(json!({"cmd":"ask","text":q,"demo":demo,"provider":if self.state.gmail{"gmail"}else{"outlook"}}));
     }
-    pub fn approve(&mut self) {
+    // Only the F10 edge can grant this series. Generic approval buttons
+    // and continuation messages do not share this entry point.
+    fn grant_search(&mut self, key: Instant) {
         if self.state.pending
+            || self.state.busy
+            || self.sound.held()
+            || self.state.demo
+            || !self.state.pix
+            || self.page != Page::Desk
+            || self.state.result["status"] != "confirm"
+            || self.state.result["route"] != "needle"
+        {
+            return;
+        }
+        let (Some(mut plan), Some(win), Some(shot)) = (
+            self.state.search.take(),
+            self.state.target.as_ref(),
+            self.state.shot.as_ref(),
+        ) else {
+            self.stop();
+            return;
+        };
+        if let Err(e) = plan.grant(key, win, shot) {
+            self.stop();
+            self.state.warning = e;
+            return;
+        }
+        if self.state.talk && self.state.practice_speak {
+            let comment=match string(&plan.progress["kind"]){
+                "visual"=>"Проверю рисунки по очереди. Тут у многих совпадает цвет, поэтому сравню и мелкие детали.",
+                "phrase"=>"Поищу точное совпадение. Если найду эту фразу, покажу тебе всю строку.",
+                _=>"Я буду листать страницы, пока не найду нужное слово."
+            };
+            self.play(comment, "", false);
+        } else {
+            self.silence();
+        }
+        self.run_search(plan, true);
+    }
+
+    fn run_search(&mut self, plan: needle::Search, start: bool) {
+        let action = plan.action();
+        self.state.search = Some(plan);
+        self.state.result = Value::Null;
+        self.state.busy = true;
+        self.state.warning.clear();
+        self.state.id += 1;
+        self.observe(
+            json!({"cmd":"needle_next","id":self.state.id,"start":start}),
+            Some(action),
+        );
+    }
+
+    // Return true if this answer was consumed by a continuation or rejected.
+    // Initial previews and terminal messages go through the regular UI path.
+    fn review_search(&mut self, v: &Value) -> bool {
+        let prior = self.state.search.take();
+        let running = prior.is_some();
+        if v["route"] != "needle" && !running {
+            return false;
+        }
+        if !running && self.page != Page::Desk {
+            self.navigate(Page::Desk);
+        }
+        let result = (|| {
+            if v["route"] != "needle"
+                || v["id"].as_u64() != Some(self.state.id)
+                || self.page != Page::Desk
+                || self.state.demo
+                || self.state.series.is_some()
+                || self.sound.held()
+                || self.state.pending
+            {
+                return Err("Поиск отменён. Проверь выбранное окно.".to_owned());
+            }
+            if matches!(string(&v["status"]), "ask" | "blocked") && v["action"].is_null() {
+                return Ok(None);
+            }
+            if !self.state.pix {
+                return Err("Нужны снимки выбранного окна.".into());
+            }
+            let win = self
+                .state
+                .target
+                .as_ref()
+                .ok_or("Окно поиска не выбрано.")?;
+            let shot = self.state.shot.as_ref().ok_or("Нет свежего снимка.")?;
+            needle::Search::review(prior.as_ref(), v, win, shot)
+        })();
+        match result {
+            Err(e) => {
+                self.stop();
+                self.state.warning = e;
+                true
+            }
+            Ok(Some(plan)) if running => {
+                self.run_search(plan, false);
+                true
+            }
+            Ok(plan) => {
+                self.state.search = plan;
+                false
+            }
+        }
+    }
+
+    fn run_board(&mut self, step: desktop::BoardStep, first: bool) {
+        let retry = step.retry;
+        let start = first && step.left == step.total;
+        let guided = self.state.drawings && (start || retry);
+        if retry {
+            self.state.hint = format!(
+                "Деталь вернулась. Повторю тот же перенос за {} мс.",
+                step.action.gesture_ms
+            );
+        } else if start {
+            self.state.hint = if guided {
+                "Начну с отмеченной детали."
+            } else {
+                "Сверяю результат после каждого хода."
+            }
+            .into();
+        } else if step.repaired {
+            self.state.hint = "Повтор принят. Продолжаю в новом темпе.".into();
+        }
+        if self.state.talk && self.state.practice_speak {
+            if retry && self.sound.queued() == 0 && !self.state.emitting {
+                self.play(
+                    "Ой, эта деталь вернулась на место. Попробую подержать её чуть дольше.",
+                    "",
+                    false,
+                );
+            } else if start {
+                let n = step.total;
+                let line = match step.kind.as_str() {
+                    "cards" => format!("На поле {n} карточек. Сейчас разложу их по порядку."),
+                    "jigsaw" => format!("Тут {n} деталей, а целой картинки нет. Я посмотрю, где у них сходятся края."),
+                    _ if guided => format!("Вижу {n} деталей. Смотри, я сейчас покажу, куда поставлю первую."),
+                    _ => format!("Давай я соберу эту картинку. Мне осталось поставить {n} деталей."),
+                };
+                self.play(&line, "", false);
+            }
+        }
+        let action = step.action.clone();
+        self.state.series = Some(step);
+        self.dispatch_step(action, "board_next");
+    }
+
+    // Only an inspected, completed operation may receive feedback, and the
+    // matching receipt is consumed before deciding the duration of the next.
+    fn review_board(&mut self, v: &Value) -> bool {
+        let Some(prior) = self.state.series.take() else {
+            return false;
+        };
+        if self.page != Page::Desk || self.sound.held() {
+            self.stop();
+            return true;
+        }
+        let reply = match board_transition(&self.state, &mut self.motor, v, Some(&prior)) {
+            Ok(reply) => reply,
+            Err(e) => {
+                self.stop();
+                self.state.warning = e;
+                return true;
+            }
+        };
+        if let desktop::BoardReply::Next(step) = reply {
+            self.state.progress = v["board"].clone();
+            self.run_board(step, false);
+            return true;
+        }
+        if matches!(reply, desktop::BoardReply::Complete)
+            && matches!(prior.kind.as_str(), "puzzle" | "jigsaw" | "mosaic")
+        {
+            // Count one verified finished puzzle, never the individual gestures.
+            self.idea_outcome("mosaic", true);
+        }
+        self.state.progress = Value::Null;
+        self.state.hint = if prior.repaired && matches!(reply, desktop::BoardReply::Complete) {
+            "Успешно исправила один перенос.".into()
+        } else {
+            String::new()
+        };
+        false
+    }
+
+    pub fn approve(&mut self) {
+        if matches!(self.page, Page::Camera | Page::Deskwork)
+            || self.state.search.is_some()
+            || self.state.series.is_some()
+            || self.state.result["route"] == "needle"
+            || self.state.pending
             || self.state.busy
             || self.sound.held()
             || self.state.result["status"] != "confirm"
             || self.state.demo
+            || self.state.halt.stopped()
         {
+            return;
+        }
+        if self.state.result["route"] == "board" {
+            if self.page != Page::Desk {
+                return;
+            }
+            match board_transition(&self.state, &mut self.motor, &self.state.result, None) {
+                Ok(desktop::BoardReply::Next(step)) => {
+                    self.state.progress = self.state.result["board"].clone();
+                    self.run_board(step, true);
+                }
+                _ => {
+                    self.stop();
+                    self.state.warning =
+                        "Не удалось подтвердить план переносов. Запроси его заново.".into();
+                }
+            }
             return;
         }
         let Ok(action) =
@@ -228,18 +589,30 @@ impl App {
         else {
             return;
         };
+        if desktop::needle_op(action.op)
+            || action.op == desktop::DRAG
+            || self.state.target.as_ref().is_some_and(desktop::needle_lab)
+        {
+            self.stop();
+            return;
+        }
         self.silence();
+        if desktop::launch_op(action.op) {
+            self.state.target = None;
+            self.state.pix = false;
+        }
+        self.dispatch_step(action, "advance");
+    }
+
+    fn dispatch_step(&mut self, action: desktop::Action, next: &str) {
         self.state.warning.clear();
         self.state.result = Value::Null;
         self.state.busy = true;
         self.state.id += 1;
-        if desktop::launch_op(action.op) {
-            self.state.target = None;
-        }
-        self.observe(json!({"cmd":"advance","id":self.state.id}), Some(action));
+        self.observe(json!({"cmd":next,"id":self.state.id}), Some(action));
     }
     fn inspected(&mut self, mut m: Inspected) {
-        if m.id != self.state.id {
+        if m.id != self.state.id || !self.state.pending || self.state.halt.stopped() {
             return;
         }
         self.state.pending = false;
@@ -260,15 +633,35 @@ impl App {
                 self.stop();
                 self.state.warning = e;
                 self.state.target = None;
+                self.state.pix = false;
             }
             Ok(shot) => {
                 m.message["screen"] = json!(&shot);
+                if let Some(s) = &shot {
+                    if let Some(proof) = s.editor.as_ref().and_then(|e| e.verified) {
+                        // Never transmit edit contents, selection or the native fingerprint.
+                        m.message["screen"]["editor_checked"] = json!(proof);
+                        self.state.target = Some(s.win.clone());
+                    }
+                }
                 self.state.shot = shot;
                 self.state.busy = self.post(m.message);
+                if !self.state.busy && (self.state.search.is_some() || self.state.series.is_some())
+                {
+                    self.stop();
+                    self.state.warning = "Движок недоступен. Серия остановлена.".into();
+                }
             }
         }
     }
     pub fn attach(&mut self) {
+        self.copies.leave();
+        self.letters.hide();
+        let replacing_stream = self.feed.open;
+        self.feed.close(self.worker.as_ref());
+        if self.state.search.is_some() {
+            self.stop();
+        }
         let w = desktop::foreground();
         match w {
             Ok(t) => {
@@ -277,15 +670,36 @@ impl App {
                 }
                 self.state.shot = None;
                 self.state.result = Value::Null;
+                let needle = desktop::needle_lab(&t);
+                if self.state.target.as_ref() != Some(&t) && (needle || self.state.target.is_some())
+                {
+                    self.state.pix = false;
+                }
+                if needle {
+                    self.state.demo = false;
+                    self.navigate(Page::Desk);
+                }
                 self.state.target = Some(t);
                 self.state.warning.clear();
-                self.state.status = "Окно подключено".into();
+                self.state.status = if needle {
+                    "Окно подключено. Для поиска разреши снимки и выбери «Найди по образцу»."
+                } else {
+                    "Окно подключено"
+                }
+                .into();
                 #[cfg(debug_assertions)]
                 if self.page == Page::Desk && !self.state.page_cmd.is_empty() {
                     self.state.text = std::mem::take(&mut self.state.page_cmd);
                 }
             }
-            Err(e) => self.state.warning = e,
+            Err(e) => {
+                if replacing_stream {
+                    self.state.target = None;
+                    self.state.shot = None;
+                    self.state.pix = false;
+                }
+                self.state.warning = e;
+            }
         }
     }
     fn audio_event(&mut self, event: Value) {
@@ -299,6 +713,12 @@ impl App {
             if token != self.state.token {
                 return;
             }
+        }
+        if matches!(typ, "voicing" | "partial" | "heard") {
+            if !self.state.mic || !event["generation"].is_u64() {
+                return;
+            }
+            self.idea_touch();
         }
         let id = event["id"].as_u64().unwrap_or(0);
         let body = string(&event["text"]);
@@ -328,7 +748,7 @@ impl App {
                 self.state.partial = "Слушаю…".into();
             }
             "stop" => {
-                self.stop();
+                self.emergency_stop();
                 self.sound.release(id);
             }
             "partial" => {
@@ -352,6 +772,15 @@ impl App {
             }
             "finished" => self.state.emitting = false,
             "sound" => {
+                if !matches!(
+                    (string(&event["source"]), self.state.mic, self.state.system),
+                    ("mic", true, _) | ("desktop", _, true)
+                ) {
+                    return;
+                }
+                if event["silent"] != true && percent(&event["confidence"]) >= 0.20 {
+                    self.idea_touch();
+                }
                 let label = string(&event["label"]);
                 if !label.is_empty() && event["silent"] != true {
                     let src = if event["source"] == "mic" {
@@ -397,6 +826,22 @@ impl App {
     }
 
     fn message(&mut self, v: Value) {
+        if v["event"] == "deskwork" {
+            self.work.receive(&v);
+            return;
+        }
+        if v["event"] == "camera" {
+            if watch::Watch::tagged(&v) {
+                self.feed.receive(&v, self.worker.as_ref());
+            } else {
+                self.camera.receive(&v);
+            }
+            return;
+        }
+        if v["event"] == "initiative" {
+            self.idea_message(&v);
+            return;
+        }
         if v["id"].as_u64().is_some_and(|n| n != self.state.id) {
             return;
         }
@@ -404,22 +849,46 @@ impl App {
             self.state.mood = v["mood"].clone();
         }
         let body = string(&v["text"]);
+        if matches!(string(&v["event"]), "error" | "exit")
+            && (self.state.search.is_some()
+                || self.state.series.is_some()
+                || (self.state.target.as_ref().is_some_and(desktop::needle_lab)
+                    && !self.state.demo))
+        {
+            // A worker failure must also revoke an in-flight native operation.
+            self.silence();
+            self.invalidate();
+        }
         match string(&v["event"]) {
             "ready" => {
                 self.state.ready = true;
+                self.idea_state();
+                if self.page == Page::Notes {
+                    self.notes();
+                }
                 if !self.state.page_cmd.is_empty() && self.page != Page::Desk {
                     let q = std::mem::take(&mut self.state.page_cmd);
                     self.ask(&q, self.page == Page::Desk);
                 }
             }
             "exit" => {
+                self.stop_camera();
+                self.work
+                    .failed("Локальный движок остановился. Открой папку сеанса после перезапуска.");
+                self.contacts.failed();
+                self.arc.failed();
+                self.end_series();
                 self.worker = None;
+                self.state.ideas = Default::default();
                 self.state.busy = false;
                 self.state.ready = false;
                 self.state.warning =
                     "Локальный движок остановился. Проверь комплект файлов.".into();
             }
             "error" => {
+                self.contacts.failed();
+                self.arc.failed();
+                self.end_series();
                 self.state.busy = false;
                 self.state.warning = body.into();
             }
@@ -431,6 +900,8 @@ impl App {
                 self.state.spoken.push_str(body);
             }
             "notes" => self.state.notes = v,
+            "people" => self.contacts.receive(&v["result"]),
+            "arc" => self.arc.receive(&v["result"]),
             "watch" => {
                 self.state.listening_for = body.into();
             }
@@ -448,6 +919,15 @@ impl App {
                 let cue = string(&v["recording"]);
                 let route = string(&v["route"]);
                 let current = self.state.current.clone();
+                if self.review_search(&v) {
+                    return;
+                }
+                if self.review_board(&v) {
+                    return;
+                }
+                if route == "board" && self.page != Page::Desk {
+                    self.navigate(Page::Desk);
+                }
                 match route {
                     "chess" | "play" => {
                         let r = if route == "chess" {
@@ -460,7 +940,7 @@ impl App {
                         self.respond(&r, info, "");
                     }
                     "stop" => {
-                        self.stop();
+                        self.emergency_stop();
                         self.push(Line {
                             body: body.into(),
                             ..Default::default()
@@ -472,10 +952,23 @@ impl App {
                                 body: body.into(),
                                 user: false,
                                 info: info.into(),
-                                recording: cue.into(),
+                                recording: if v["voice_only"] == true {
+                                    cue.into()
+                                } else {
+                                    String::new()
+                                },
                             });
                             if self.state.spoken.is_empty() && v["silent"] != true {
-                                if v["voice_only"] == true {
+                                if matches!(route, "needle" | "board") {
+                                    // Never cut an utterance at the next frame or the final drop.
+                                    if self.state.practice_speak && v["status"] != "confirm" {
+                                        if self.sound.queued() == 0 && !self.state.emitting {
+                                            self.play(body, "", false);
+                                        } else if v["status"] == "done" && self.state.talk {
+                                            self.speak_piece(body, true);
+                                        }
+                                    }
+                                } else if v["voice_only"] == true {
                                     self.play(body, cue, true);
                                 } else {
                                     self.play(body, cue, false);
@@ -508,10 +1001,25 @@ impl App {
         }
     }
     pub fn tick(&mut self) {
-        while let Ok(i) = self.shortcuts.try_recv() {
+        if self
+            .state
+            .search
+            .as_ref()
+            .is_some_and(needle::Search::expired)
+        {
+            self.stop();
+            self.state.warning = "Истекло время поиска. Запроси его заново.".into();
+        }
+        if self.state.halt.stopped() {
+            while self.shortcuts.try_recv().is_ok() {}
+            self.emergency_stop();
+        }
+        while let Ok((i, pressed)) = self.shortcuts.try_recv() {
             match i {
                 0 => self.attach(),
-                1 => self.stop(),
+                1 => self.emergency_stop(),
+                _ if self.feed.open => self.feed.approve(pressed, self.worker.as_ref()),
+                _ if self.state.search.is_some() => self.grant_search(pressed),
                 _ => self.approve(),
             }
         }
@@ -544,8 +1052,106 @@ impl App {
         while let Some(x) = self.worker.as_ref().and_then(|w| w.rx.try_recv().ok()) {
             self.message(x);
         }
-        while let Ok(x) = self.rx.try_recv() {
-            self.inspected(x);
+        loop {
+            match self.desktop.poll() {
+                Ok(x) => self.inspected(x),
+                Err(mpsc::TryRecvError::Disconnected) if self.state.pending => {
+                    self.stop();
+                    self.state.warning = "Поток управления окном остановлен.".into();
+                    break;
+                }
+                Err(_) => break,
+            }
         }
+    }
+}
+
+// One checked transition. In particular, never predict a retry before the
+// just-completed slip has raised the safety floor for this exercise.
+fn board_transition(
+    state: &State,
+    motor: &mut motor::Motor,
+    v: &Value,
+    prior: Option<&desktop::BoardStep>,
+) -> Result<desktop::BoardReply, String> {
+    use desktop::BoardReply;
+    if state.demo || !state.pix || state.pending || state.search.is_some() {
+        return Err("Серия остановлена. Проверь окно и разрешение на снимки.".into());
+    }
+    let win = state.target.as_ref().ok_or("Окно упражнения не выбрано.")?;
+    let shot = state.shot.as_ref().ok_or("Нет свежего снимка поля.")?;
+    let mut result = desktop::board_reply(state.id, win, shot, v, prior)?;
+    state.halt.check()?;
+    if let Some(last) = prior {
+        let accepted = match &result {
+            BoardReply::Next(step) => !step.retry,
+            BoardReply::Complete => true,
+            BoardReply::Uncertain => return Ok(result),
+        };
+        motor.feedback(&last.kind, last.distance, last.action.gesture_ms, accepted);
+    }
+    if let BoardReply::Next(step) = &mut result {
+        step.action.gesture_ms = motor.predict(&step.kind, step.distance, state.practice_fast);
+    }
+    Ok(result)
+}
+
+#[cfg(test)]
+#[path = "../tests/motor/bridge.rs"]
+mod motor_tests;
+
+#[cfg(test)]
+mod initiative_events {
+    use super::*;
+    use crate::pages::layout_tests::fixture;
+
+    #[test]
+    fn system_input_cannot_issue_a_spoken_request() {
+        let (_, mut app) = fixture(Page::Chat);
+        app.state.system = true;
+        app.state.mic = false;
+        app.sound.set_input(1);
+        app.audio_event(json!({"event":"heard","text":"Открой браузер","generation":1}));
+        app.audio_event(json!({"event":"heard","text":"Ты что думаешь?"}));
+        assert!(app.state.current.is_empty() && app.state.lines.is_empty());
+        assert_eq!(app.state.id, 0);
+        assert!(!app.state.busy && !app.state.pending && !app.state.mic);
+    }
+
+    #[test]
+    fn initiative_events_do_not_enter_the_action_or_mood_dispatcher() {
+        let (_, mut app) = fixture(Page::Chat);
+        app.state.id = 92;
+        app.state.busy = true;
+        app.state.result = json!({"route":"action","status":"confirm"});
+        let mood = app.state.mood.clone();
+        app.message(json!({"event":"initiative","seq":1,"id":92,
+            "route":"stop","action":{"op":1},"mood":{"mood":"unexpected"}}));
+        assert_eq!(app.state.id, 92);
+        assert_eq!(app.state.result["status"], "confirm");
+        assert_eq!(app.state.mood, mood);
+        assert!(app.state.busy && !app.state.pending && app.state.lines.is_empty());
+    }
+}
+
+#[cfg(test)]
+mod camera_events {
+    use super::*;
+    #[test]
+    fn camera_observations_never_enter_planning_or_feedback() {
+        let (_, mut app) = crate::pages::layout_tests::fixture(Page::Camera);
+        app.state.id = 63;
+        app.state.result = json!({"status":"confirm","route":"desktop","action":{"op":2}});
+        app.state.busy = true;
+        let mood = app.state.mood.clone();
+        app.message(json!({"event":"camera","seq":7,"text":"Выключи камеру",
+            "route":"board","action":{"op":1},"mood":{"mood":"unexpected"}}));
+        assert_eq!(app.state.id, 63);
+        assert_eq!(app.state.mood, mood);
+        assert!(app.state.busy && app.state.lines.is_empty());
+        app.state.busy = false;
+        app.approve();
+        assert_eq!(app.state.result["status"], "confirm");
+        assert!(!app.state.busy && !app.state.pending && !app.state.mic);
     }
 }

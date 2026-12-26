@@ -1,0 +1,112 @@
+{
+  "training_source": "voxel_horizon_experience, horizontal bands of RGB frames",
+  "worlds": 360,
+  "views": 12960,
+  "training_views": 10368,
+  "split": "by world, 80% train, 10% validation, 10% test",
+  "epochs": 70,
+  "selected_epoch": 70,
+  "seed": 57123,
+  "threads": 1,
+  "architecture": [
+    72,
+    24,
+    8,
+    1
+  ],
+  "parameters": 1961,
+  "weights_bytes": 7844,
+  "sha256": "709286bef97854d6b4345fddd9f91aaf74d99ccee5536cc587d700c716c31c61",
+  "export_max_abs_error": 1.1920928955078125e-07,
+  "seconds": 5.37,
+  "validation": {
+    "views": 1296,
+    "pitch_mae_deg": 0.5796,
+    "pitch_p95_deg": 1.9171,
+    "extreme_views": 274,
+    "extreme_sign_errors": 0,
+    "extreme_pitch_mae_deg": 0.4864
+  },
+  "test": {
+    "views": 1296,
+    "pitch_mae_deg": 0.5239,
+    "pitch_p95_deg": 1.8131,
+    "extreme_views": 273,
+    "extreme_sign_errors": 0,
+    "extreme_pitch_mae_deg": 0.465
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "views": 1296,
+      "pitch_mae_deg": 2.6591,
+      "pitch_p95_deg": 7.1229,
+      "extreme_views": 274,
+      "extreme_sign_errors": 0,
+      "extreme_pitch_mae_deg": 3.5192
+    },
+    {
+      "epoch": 10,
+      "views": 1296,
+      "pitch_mae_deg": 0.9045,
+      "pitch_p95_deg": 2.8285,
+      "extreme_views": 274,
+      "extreme_sign_errors": 0,
+      "extreme_pitch_mae_deg": 0.9192
+    },
+    {
+      "epoch": 20,
+      "views": 1296,
+      "pitch_mae_deg": 0.7293,
+      "pitch_p95_deg": 2.2588,
+      "extreme_views": 274,
+      "extreme_sign_errors": 0,
+      "extreme_pitch_mae_deg": 0.6146
+    },
+    {
+      "epoch": 30,
+      "views": 1296,
+      "pitch_mae_deg": 0.6814,
+      "pitch_p95_deg": 2.1936,
+      "extreme_views": 274,
+      "extreme_sign_errors": 0,
+      "extreme_pitch_mae_deg": 0.574
+    },
+    {
+      "epoch": 40,
+      "views": 1296,
+      "pitch_mae_deg": 0.6524,
+      "pitch_p95_deg": 2.0473,
+      "extreme_views": 274,
+      "extreme_sign_errors": 0,
+      "extreme_pitch_mae_deg": 0.6508
+    },
+    {
+      "epoch": 50,
+      "views": 1296,
+      "pitch_mae_deg": 0.6888,
+      "pitch_p95_deg": 1.9612,
+      "extreme_views": 274,
+      "extreme_sign_errors": 0,
+      "extreme_pitch_mae_deg": 0.7061
+    },
+    {
+      "epoch": 60,
+      "views": 1296,
+      "pitch_mae_deg": 0.5925,
+      "pitch_p95_deg": 1.9727,
+      "extreme_views": 274,
+      "extreme_sign_errors": 0,
+      "extreme_pitch_mae_deg": 0.541
+    },
+    {
+      "epoch": 70,
+      "views": 1296,
+      "pitch_mae_deg": 0.5796,
+      "pitch_p95_deg": 1.9171,
+      "extreme_views": 274,
+      "extreme_sign_errors": 0,
+      "extreme_pitch_mae_deg": 0.4864
+    }
+  ]
+}

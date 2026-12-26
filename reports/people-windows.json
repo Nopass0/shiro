@@ -19,43 +19,43 @@
     "same_id": true,
     "milliseconds": {
       "face_enrolled": [
-        610.95
+        744.51
       ],
       "voice_enrolled": [
-        1254.4
+        1598.8
       ],
       "face_match": [
-        176.08,
-        161.16,
-        112.29,
-        112.28,
-        114.44
+        139.08,
+        139.28,
+        126.36,
+        158.22,
+        122.27
       ],
       "face_unknown": [
-        113.41,
-        106.49,
-        117.36
+        121.3,
+        129.61,
+        115.68
       ],
       "voice_match": [
-        87.96,
-        81.91,
-        78.27,
-        80.16,
-        83.62,
-        195.43,
-        139.15,
-        122.85,
-        131.5
+        78.48,
+        72.95,
+        156.14,
+        311.58,
+        93.6,
+        112.63,
+        119.25,
+        143.85,
+        138.92
       ],
       "voice_unknown": [
-        70.94,
-        61.02,
-        55.91,
-        89.45,
-        86.23,
-        98.81,
-        100.99,
-        73.63
+        76.63,
+        73.45,
+        68.93,
+        99.11,
+        105.32,
+        102.73,
+        118.46,
+        106.47
       ]
     },
     "description": "One profile in a fresh store. Real ONNX inference, one local face and one voice reference sharing an ID. Face samples from the credited CC BY 4.0 synthetic fixture in reports/people.json, audio rendered with Flite. First three examples used to enroll. Timings include protected store access and initialization on first use."

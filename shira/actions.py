@@ -703,6 +703,14 @@ class Actions:
         ):
             # The snapshot deliberately does not read the user's clipboard.
             verified = False
+        elif obs.editor_checked and step.op in (A.TYPE, A.KEY):
+            verified = before.focus == Focus.EDIT and (
+                step.op == A.TYPE
+                and obs.editor_checked == "typed"
+                or step.op == A.KEY
+                and task.intent.slots.shortcut == "ctrl+s"
+                and obs.editor_checked == "saved"
+            )
         elif step.op == A.TYPE:
             query = clean(task.intent.slots.content)
             verified = bool(query) and any(

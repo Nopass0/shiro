@@ -1,0 +1,32 @@
+[
+  {
+    "frames": 412,
+    "long": false,
+    "over_33ms": 2,
+    "p50_ms": 4.40628,
+    "p95_ms": 5.725195,
+    "p99_ms": 8.208572,
+    "scope": "CPU step, RGB controller, egui texture update and tessellation. No OS window or GPU.",
+    "seed": 57815,
+    "size": [
+      840,
+      660
+    ],
+    "warmup": 10
+  },
+  {
+    "frames": 525,
+    "long": true,
+    "over_33ms": 2,
+    "p50_ms": 4.316342,
+    "p95_ms": 5.685045,
+    "p99_ms": 10.382622,
+    "scope": "CPU step, RGB controller, egui texture update and tessellation. No OS window or GPU.",
+    "seed": 57815,
+    "size": [
+      840,
+      660
+    ],
+    "warmup": 10
+  }
+]

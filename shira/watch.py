@@ -1,0 +1,297 @@
+"""Read the current pixels of one explicitly selected, live window.
+
+There is no access to window captions, page markup or application-specific
+coordinates. Only the requested label may leave the worker. This code never
+emits an input event. The desktop client checks focus and a fresh image again.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import re
+import time
+
+import numpy as np
+
+from .ground import LOGIN
+from .memory import sensitive
+from .printnet import PrintReader, lines
+from .read_target import ReadTarget, Word, bits, lcs, normalized
+from .skills import dangerous, printable
+
+
+def literal(text):
+    """Do not fold punctuation or digits between two otherwise similar names."""
+    return " ".join(text.casefold().split())
+
+
+def same(a, b):
+    """Two OCR boxes represent one caption only when their areas largely overlap."""
+    x0, y0, x1, y1 = a[:4]
+    u0, v0, u1, v1 = b[:4]
+    w = max(0.0, min(x1, u1) - max(x0, u0))
+    h = max(0.0, min(y1, v1) - max(y0, v0))
+    smaller, larger = sorted([(x1 - x0) * (y1 - y0), (u1 - u0) * (v1 - v0)])
+    return w * h > 0.55 * larger or (
+        w * h >= 0.90 * smaller and larger <= 2.25 * smaller
+    )
+
+
+def captions(parts):
+    """Exclude a detector fragment if it is contained in a longer caption.
+
+    The CTC may see both "Report" and "Report 17" at different scales on
+    exactly the same row. A short form does not vote for an independent button.
+    """
+    result = []
+    for item in parts:
+        x, y, r, b, text, _ = item
+        name = Word.parse(text).look
+        covered = False
+        for u, v, q, k, other, score in parts:
+            if score < 0.67 or q - u < 1.09 * (r - x) or b <= v or y >= k:
+                continue
+            overlap = (min(r, q) - max(x, u)) * (min(k, b) - max(y, v))
+            if overlap < 0.84 * (r - x) * (b - y):
+                continue
+            full = Word.parse(other).look
+            if name != full and name in full:
+                covered = True
+                break
+        if not covered:
+            result.append(item)
+    return result
+
+
+def distinct(parts):
+    kept = []
+    for item in sorted(parts, key=lambda p: -p[5]):
+        if not any(same(item, other) for other in kept):
+            kept.append(item)
+    return kept
+
+
+def private(parts):
+    return any(
+        LOGIN.search(normalized(s))
+        or sensitive(s)
+        and bool(re.search("[a-zа-я]", s.lower()))
+        for *_, s, _ in parts
+    )
+
+
+def proposals(parts, query):
+    """Collect visually confusable strings too, e.g. 171 vs 117 or с vs c."""
+    wanted = Word.parse(query)
+    mask = bits(wanted.alt)
+    found = []
+    for item in parts:
+        word = Word.parse(item[4])
+        overlap = lcs(mask, word.alt)
+        if wanted.look in word.look or overlap >= 0.65 * max(
+            len(word.alt), len(wanted.alt)
+        ):
+            found.append(item)
+    return found
+
+
+def check(cancel):
+    if cancel():
+        from .camera import Cancelled
+
+        raise Cancelled()
+
+
+class Index:
+    """One rolling frame of strings keyed by exact input to the CTC reader.
+
+    A scrolled or repositioned item reuses its reading, never its coordinates.
+    Old crops and images are not kept. The upper bound is one set of proposals.
+    """
+
+    def __init__(self, reader, limit=220):
+        self.reader = reader
+        self.limit = limit
+        self.clear()
+
+    def clear(self):
+        self.cache = {}
+        self.recent = 0.0
+        self.read_count = 0
+        self.complete = False
+
+    def __call__(self, screen, cancel=lambda: False):
+        import cv2
+
+        check(cancel)
+        gray = cv2.cvtColor(screen, cv2.COLOR_BGR2GRAY)
+        h, w = gray.shape
+        boxes = lines(gray, self.limit + 1)
+        self.complete = len(boxes) <= self.limit
+        if time.monotonic() - self.recent > 8.0:
+            self.cache.clear()
+        fresh = {}
+        items = []
+        for box in boxes[: self.limit]:
+            x, y, r, b = box
+            region = np.ascontiguousarray(gray[y:b, x:r])
+            key = (region.shape, hashlib.blake2b(region, digest_size=16).digest())
+            items.append((box, key))
+            if key not in self.cache:
+                fresh[key] = box
+        keys = list(fresh)
+        new = {}
+        for start in range(0, len(keys), 12):
+            check(cancel)
+            block = keys[start : start + 12]
+            batch = self.reader.read(gray, [fresh[k] for k in block])
+            new.update(zip(block, batch, strict=True))
+        check(cancel)
+        out, current = [], {}
+        for (x, y, r, b), key in items:
+            s, score = new[key] if key in new else self.cache[key]
+            current[key] = s, score
+            if s and score >= 0.53:
+                out.append((x / w, y / h, r / w, b / h, s, score))
+        self.cache = current
+        self.read_count = len(new)
+        self.recent = time.monotonic()
+        return out
+
+
+def verdict(text, *, target=None, item=None, unique=False, safe=False, protected=False):
+    return {
+        "op": "watch",
+        "text": text,
+        "found": item is not None,
+        "protected": protected,
+        "unique": unique,
+        "safe": safe,
+        "label": item[4] if safe else target if item is not None else "",
+        "bbox": list(item[:4]) if item is not None else [0.0, 0.0, 0.0, 0.0],
+        "confidence": round(float(item[5]), 5) if item is not None else 0.0,
+    }
+
+
+class Watch:
+    def __init__(self, models, accurate):
+        self.accurate = accurate
+        self.ranker = ReadTarget(models / "read_target.npz")
+        small = models / "display.onnx"
+        self.index = Index(
+            PrintReader(small if small.is_file() else models / "print.onnx")
+        )
+        self.reset()
+
+    def reset(self):
+        self.index.clear()
+        self.stream = None
+        self.last = None
+
+    def locate(self, frame, stream, target, cancel=lambda: False):
+        if (
+            type(stream) is not int
+            or not 0 < stream < 2**64
+            or not isinstance(target, str)
+            or not printable(target)
+            or not 1 <= len(target) <= 128
+            or not normalized(target)
+        ):
+            raise ValueError("watch target")
+        if dangerous(target) or LOGIN.search(normalized(target)):
+            self.reset()
+            return verdict("Эту операцию оставлю тебе.", protected=True)
+        state = (stream, frame.shape, target)
+        if self.stream != state:
+            self.reset()
+            self.stream = state
+        query = literal(target)
+        check(cancel)
+        digest = hashlib.blake2b(np.ascontiguousarray(frame), digest_size=16).digest()
+        if (
+            self.last
+            and self.last[0] == digest
+            and time.monotonic() - self.last[1] < 2.0
+        ):
+            return dict(self.last[2])
+        self.last = None
+        parts = self.index(frame, cancel)
+        check(cancel)
+        if private(parts):
+            self.reset()
+            return verdict(
+                "Похоже на закрытые данные. Проверь окно вручную.", protected=True
+            )
+        folded = Word.parse(query).look
+        close = [p for p in parts if Word.parse(p[4]).look == folded and p[5] >= 0.72]
+        # The small model omits punctuation, has no ё, and can split compound
+        # labels. Require independent full-line recognition before arming F10.
+        checks = proposals(parts, target)
+        if not checks or len(checks) > 16:
+            return verdict("Не могу выделить одну подпись.")
+        full = self.accurate(frame, checks, cancel)
+        check(cancel)
+        if private(full):
+            self.reset()
+            return verdict(
+                "Похоже на закрытые данные. Проверь окно вручную.", protected=True
+            )
+        full = captions(full)
+        # Consider only independent boxes. Preserve the short box if the
+        # second reader discards a leading non-text icon as decoration.
+        first = distinct(
+            [
+                p
+                for p in close
+                if any(same(p, q) and literal(q[4]) == query for q in full)
+            ]
+        )
+        ranked = self.ranker.rank(target, full)
+        literal_items = [p for p in full if literal(p[4]) == query]
+        exact = distinct(literal_items)
+        if len(exact) > 1:
+            result = verdict(
+                "Вижу несколько одинаковых подписей.", target=target, item=exact[0]
+            )
+        elif not exact:
+            result = verdict("Нет подтверждённого совпадения.")
+        else:
+            # Prefer the tight recognition box over a second crop with an icon.
+            item = max(
+                literal_items,
+                key=lambda p: (bool(first and first[0][:4] == p[:4]), p[5]),
+            )
+            # The detector may have joined several words from the same row.
+            # Always withhold a click for conflicting or partial readings.
+            agreed = len(first) == 1 and same(first[0], item)
+            if not first:
+                folded = normalized(target)
+                partial = distinct(
+                    [p for p in parts if normalized(p[4]) == folded and p[5] >= 0.8]
+                )
+                agreed = len(partial) == 1 and same(partial[0], item)
+            reliable = any(
+                score >= self.ranker.threshold and p == item for score, p in ranked
+            )
+            permitted = (
+                agreed
+                and len(first) <= 1
+                and reliable
+                and item[5] >= 0.80
+                and self.index.complete
+                and len(full) < 220
+                and len(normalized(target)) >= 2
+                and not dangerous(item[4])
+            )
+            result = verdict(
+                "Вижу цель. Проверь выделение перед F10."
+                if permitted
+                else "Надпись видна. Не уверена в точке нажатия.",
+                item=item,
+                target=target,
+                unique=True,
+                safe=permitted,
+            )
+        check(cancel)
+        self.last = digest, time.monotonic(), dict(result)
+        return result

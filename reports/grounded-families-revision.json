@@ -1,0 +1,74 @@
+{
+  "design": "Template-based direct-decider checks. No claim of unseen free conversation.",
+  "script_sha256": "77d379c6522aa56a3355f4350dc6ac9b21aeb672f5a1015097ca54f569bf8994",
+  "grounding_sha256": "ddca19835b2bbb80c10c7807dd71463d699f490c474837473ca1a82fc5a2a337",
+  "seed": 39513,
+  "repeat": 125,
+  "attempted": {
+    "refund_rub": 125,
+    "objects_left": 125,
+    "share_rub": 125,
+    "fee": 125,
+    "no_price_rule": 125,
+    "new_topic": 125,
+    "multi_stage": 125,
+    "omit": 125,
+    "unrelated_omission": 125
+  },
+  "passed": {
+    "fee": 125,
+    "no_price_rule": 125,
+    "new_topic": 125,
+    "unrelated_omission": 125
+  },
+  "wrong_answer": {},
+  "declined_target": {
+    "refund_rub": 125,
+    "objects_left": 125,
+    "share_rub": 125,
+    "multi_stage": 125,
+    "omit": 125
+  },
+  "examples": {
+    "refund_rub": {
+      "request": "Купила 9 билетов за 720 рублей. Из них вернула 8. Все по одной цене. Какую сумму мне вернут?",
+      "expected": [
+        "integer",
+        640
+      ],
+      "actual": null
+    },
+    "objects_left": {
+      "request": "Сколько билетов останется?",
+      "expected": [
+        "integer",
+        1
+      ],
+      "actual": null
+    },
+    "share_rub": {
+      "request": "Раздели 720 руб. поровну на 9 человек.",
+      "expected": [
+        "integer",
+        80
+      ],
+      "actual": null
+    },
+    "multi_stage": {
+      "request": "К 13:25 нужно быть в зале. Планирую 67 минут на дорогу и 7 минут на осмотр. Во сколько выедем? Только время.",
+      "expected": [
+        "exact",
+        "12:11"
+      ],
+      "actual": null
+    },
+    "omit": {
+      "request": "Осмотр отменяется. Назови только время выхода.",
+      "expected": [
+        "exact",
+        "12:18"
+      ],
+      "actual": null
+    }
+  }
+}

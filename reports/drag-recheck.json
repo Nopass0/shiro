@@ -1,0 +1,158 @@
+{
+  "experiment": "Single-core, synthetic, matched PNG inputs. Both planners use the same current code. Redecode drops the previous native visual observation before each call. Both retain the same seam cache.",
+  "timing": "Alternating order. Excludes capture, PNG encoding, mouse gestures and waiting for user approval.",
+  "sha256_drag_py": "db7d5d261d01fd96c20f8d7ee543a0a95226829aed00ae561bebf985e1c3453c",
+  "python": "3.12.14",
+  "platform": "Linux",
+  "numpy": "2.5.5",
+  "opencv": "5.1.0",
+  "seed": 84061,
+  "completed_series": 18,
+  "equal_plans": 192,
+  "equal_pairs": 1146,
+  "initial": {
+    "n": 18,
+    "cpu_ms": {
+      "redecode": {
+        "p50": 22.067,
+        "p95": 65.354,
+        "sum": 457.047
+      },
+      "reuse": {
+        "p50": 22.215,
+        "p95": 65.56,
+        "sum": 480.797
+      },
+      "factor": 0.951
+    },
+    "wall_ms": {
+      "redecode": {
+        "p50": 22.074,
+        "p95": 65.571,
+        "sum": 457.862
+      },
+      "reuse": {
+        "p50": 22.223,
+        "p95": 65.568,
+        "sum": 482.749
+      },
+      "factor": 0.948
+    }
+  },
+  "puzzle": {
+    "n": 58,
+    "cpu_ms": {
+      "redecode": {
+        "p50": 44.63,
+        "p95": 56.354,
+        "sum": 2556.092
+      },
+      "reuse": {
+        "p50": 23.168,
+        "p95": 29.986,
+        "sum": 1507.506
+      },
+      "factor": 1.696
+    },
+    "wall_ms": {
+      "redecode": {
+        "p50": 44.638,
+        "p95": 56.362,
+        "sum": 2557.639
+      },
+      "reuse": {
+        "p50": 23.176,
+        "p95": 29.992,
+        "sum": 1508.651
+      },
+      "factor": 1.695
+    }
+  },
+  "all_rechecks": {
+    "n": 174,
+    "cpu_ms": {
+      "redecode": {
+        "p50": 39.023,
+        "p95": 56.282,
+        "sum": 7215.846
+      },
+      "reuse": {
+        "p50": 20.904,
+        "p95": 33.078,
+        "sum": 4325.46
+      },
+      "factor": 1.668
+    },
+    "wall_ms": {
+      "redecode": {
+        "p50": 39.031,
+        "p95": 56.289,
+        "sum": 7234.294
+      },
+      "reuse": {
+        "p50": 20.912,
+        "p95": 33.085,
+        "sum": 4328.691
+      },
+      "factor": 1.671
+    }
+  },
+  "cards": {
+    "n": 58,
+    "cpu_ms": {
+      "redecode": {
+        "p50": 35.548,
+        "p95": 54.782,
+        "sum": 2192.15
+      },
+      "reuse": {
+        "p50": 19.264,
+        "p95": 31.372,
+        "sum": 1207.591
+      },
+      "factor": 1.815
+    },
+    "wall_ms": {
+      "redecode": {
+        "p50": 35.557,
+        "p95": 54.866,
+        "sum": 2198.181
+      },
+      "reuse": {
+        "p50": 19.27,
+        "p95": 31.379,
+        "sum": 1208.653
+      },
+      "factor": 1.819
+    }
+  },
+  "jigsaw": {
+    "n": 58,
+    "cpu_ms": {
+      "redecode": {
+        "p50": 34.562,
+        "p95": 59.136,
+        "sum": 2467.603
+      },
+      "reuse": {
+        "p50": 18.927,
+        "p95": 36.144,
+        "sum": 1610.363
+      },
+      "factor": 1.532
+    },
+    "wall_ms": {
+      "redecode": {
+        "p50": 34.57,
+        "p95": 59.146,
+        "sum": 2478.473
+      },
+      "reuse": {
+        "p50": 18.942,
+        "p95": 36.15,
+        "sum": 1611.387
+      },
+      "factor": 1.538
+    }
+  }
+}

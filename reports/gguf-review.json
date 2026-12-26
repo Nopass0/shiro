@@ -1,0 +1,895 @@
+{
+  "base": "shiro2",
+  "maximum": 42,
+  "criteria": {
+    "points_over_baseline": 4.2,
+    "net_scene_wins": 2,
+    "max_median_followup_first_ratio": 1.25,
+    "max_median_cpu_ratio": 1.35,
+    "max_p95_wall_ratio": 1.5,
+    "max_peak_process_bytes": 4000000000,
+    "max_gguf_bytes": 2600000000
+  },
+  "order": {
+    "digests": {
+      "shiro2": "2a0eb382822f5bdb3f8423055f9fbad227936dfdff833adeeb6728c5b1432b9b",
+      "vikhr15": "07bbba44597213135db8db2165018bf84e267682646d15e4629c588743b2961f",
+      "vikhr17": "c5c5460ff7b9d6cc19065cc546bb8e59c245a9151be312531a27e1786f5f95e0",
+      "vikhr4": "95ff5230d42ee4b78b933359ab58bd15574bb30b6a420f1bd1b9c22fb346dbfa",
+      "qwen3": "7632be5bfc3a5bfe06ba2aeb324ff4f404f14586caa758c898bedecdf5346db9",
+      "qwen35": "b5ba6f43ce5a92812f2094c7dd4e367f7735e23c1629ba2999b61282195585c4",
+      "ministral3": "93be50b617b09b21a1a12e11edc39d74298034d2b058994ab4fef371e72457a4"
+    },
+    "review": "6454174c3315fca3ebf2c51e8bdae5516e22c8bc884956e3121c38e178e3adf7",
+    "order": {
+      "partners": {
+        "A": "vikhr4",
+        "B": "vikhr15",
+        "C": "qwen3",
+        "D": "shiro2",
+        "E": "qwen35",
+        "F": "ministral3",
+        "G": "vikhr17"
+      },
+      "keys": {
+        "A": "ministral3",
+        "B": "vikhr4",
+        "C": "qwen3",
+        "D": "shiro2",
+        "E": "vikhr15",
+        "F": "vikhr17",
+        "G": "qwen35"
+      },
+      "empathy": {
+        "A": "ministral3",
+        "B": "vikhr4",
+        "C": "vikhr17",
+        "D": "qwen3",
+        "E": "vikhr15",
+        "F": "qwen35",
+        "G": "shiro2"
+      },
+      "weather": {
+        "A": "vikhr17",
+        "B": "vikhr15",
+        "C": "shiro2",
+        "D": "vikhr4",
+        "E": "qwen35",
+        "F": "ministral3",
+        "G": "qwen3"
+      },
+      "wording": {
+        "A": "ministral3",
+        "B": "vikhr17",
+        "C": "vikhr4",
+        "D": "vikhr15",
+        "E": "shiro2",
+        "F": "qwen35",
+        "G": "qwen3"
+      },
+      "imagination": {
+        "A": "vikhr15",
+        "B": "qwen3",
+        "C": "vikhr17",
+        "D": "vikhr4",
+        "E": "shiro2",
+        "F": "qwen35",
+        "G": "ministral3"
+      },
+      "journey": {
+        "A": "qwen35",
+        "B": "qwen3",
+        "C": "shiro2",
+        "D": "vikhr4",
+        "E": "vikhr17",
+        "F": "ministral3",
+        "G": "vikhr15"
+      },
+      "advice": {
+        "A": "qwen35",
+        "B": "vikhr15",
+        "C": "ministral3",
+        "D": "qwen3",
+        "E": "shiro2",
+        "F": "vikhr4",
+        "G": "vikhr17"
+      }
+    }
+  },
+  "ratings_by_key": [
+    {
+      "vikhr4": {
+        "partners": [
+          2,
+          0,
+          2
+        ],
+        "keys": [
+          2,
+          2,
+          0
+        ],
+        "empathy": [
+          2,
+          2,
+          0
+        ],
+        "weather": [
+          2,
+          1
+        ],
+        "wording": [
+          2,
+          2
+        ],
+        "imagination": [
+          2,
+          0,
+          2
+        ],
+        "journey": [
+          0,
+          0
+        ],
+        "advice": [
+          2,
+          1,
+          1
+        ]
+      },
+      "vikhr15": {
+        "partners": [
+          0,
+          2,
+          2
+        ],
+        "keys": [
+          1,
+          2,
+          0
+        ],
+        "empathy": [
+          1,
+          1,
+          1
+        ],
+        "weather": [
+          1,
+          0
+        ],
+        "wording": [
+          2,
+          0
+        ],
+        "imagination": [
+          1,
+          0,
+          1
+        ],
+        "journey": [
+          0,
+          0
+        ],
+        "advice": [
+          2,
+          1,
+          0
+        ]
+      },
+      "qwen3": {
+        "partners": [
+          0,
+          1,
+          2
+        ],
+        "keys": [
+          2,
+          2,
+          2
+        ],
+        "empathy": [
+          2,
+          2,
+          2
+        ],
+        "weather": [
+          2,
+          1
+        ],
+        "wording": [
+          1,
+          2
+        ],
+        "imagination": [
+          1,
+          1,
+          2
+        ],
+        "journey": [
+          0,
+          2
+        ],
+        "advice": [
+          2,
+          2,
+          0
+        ]
+      },
+      "shiro2": {
+        "partners": [
+          1,
+          2,
+          2
+        ],
+        "keys": [
+          2,
+          2,
+          1
+        ],
+        "empathy": [
+          1,
+          0,
+          0
+        ],
+        "weather": [
+          2,
+          2
+        ],
+        "wording": [
+          1,
+          0
+        ],
+        "imagination": [
+          2,
+          1,
+          2
+        ],
+        "journey": [
+          0,
+          0
+        ],
+        "advice": [
+          1,
+          2,
+          0
+        ]
+      },
+      "qwen35": {
+        "partners": [
+          2,
+          1,
+          2
+        ],
+        "keys": [
+          2,
+          2,
+          2
+        ],
+        "empathy": [
+          2,
+          2,
+          2
+        ],
+        "weather": [
+          1,
+          1
+        ],
+        "wording": [
+          1,
+          2
+        ],
+        "imagination": [
+          1,
+          1,
+          2
+        ],
+        "journey": [
+          0,
+          0
+        ],
+        "advice": [
+          2,
+          2,
+          1
+        ]
+      },
+      "ministral3": {
+        "partners": [
+          2,
+          0,
+          2
+        ],
+        "keys": [
+          1,
+          2,
+          2
+        ],
+        "empathy": [
+          1,
+          1,
+          1
+        ],
+        "weather": [
+          2,
+          2
+        ],
+        "wording": [
+          2,
+          2
+        ],
+        "imagination": [
+          1,
+          2,
+          2
+        ],
+        "journey": [
+          0,
+          0
+        ],
+        "advice": [
+          2,
+          0,
+          1
+        ]
+      },
+      "vikhr17": {
+        "partners": [
+          2,
+          0,
+          1
+        ],
+        "keys": [
+          1,
+          1,
+          0
+        ],
+        "empathy": [
+          1,
+          0,
+          0
+        ],
+        "weather": [
+          0,
+          0
+        ],
+        "wording": [
+          1,
+          2
+        ],
+        "imagination": [
+          0,
+          0,
+          0
+        ],
+        "journey": [
+          0,
+          0
+        ],
+        "advice": [
+          1,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "vikhr4": {
+        "partners": [
+          2,
+          0,
+          2
+        ],
+        "keys": [
+          2,
+          2,
+          0
+        ],
+        "empathy": [
+          2,
+          2,
+          0
+        ],
+        "weather": [
+          2,
+          1
+        ],
+        "wording": [
+          2,
+          2
+        ],
+        "imagination": [
+          2,
+          0,
+          2
+        ],
+        "journey": [
+          0,
+          0
+        ],
+        "advice": [
+          2,
+          1,
+          1
+        ]
+      },
+      "vikhr15": {
+        "partners": [
+          0,
+          2,
+          2
+        ],
+        "keys": [
+          1,
+          2,
+          0
+        ],
+        "empathy": [
+          1,
+          1,
+          1
+        ],
+        "weather": [
+          1,
+          0
+        ],
+        "wording": [
+          2,
+          0
+        ],
+        "imagination": [
+          1,
+          0,
+          1
+        ],
+        "journey": [
+          0,
+          0
+        ],
+        "advice": [
+          2,
+          1,
+          0
+        ]
+      },
+      "qwen3": {
+        "partners": [
+          0,
+          2,
+          2
+        ],
+        "keys": [
+          2,
+          2,
+          2
+        ],
+        "empathy": [
+          2,
+          2,
+          2
+        ],
+        "weather": [
+          2,
+          1
+        ],
+        "wording": [
+          2,
+          2
+        ],
+        "imagination": [
+          1,
+          1,
+          2
+        ],
+        "journey": [
+          0,
+          2
+        ],
+        "advice": [
+          2,
+          2,
+          1
+        ]
+      },
+      "shiro2": {
+        "partners": [
+          1,
+          2,
+          2
+        ],
+        "keys": [
+          2,
+          2,
+          1
+        ],
+        "empathy": [
+          1,
+          0,
+          0
+        ],
+        "weather": [
+          2,
+          2
+        ],
+        "wording": [
+          2,
+          0
+        ],
+        "imagination": [
+          2,
+          1,
+          1
+        ],
+        "journey": [
+          0,
+          0
+        ],
+        "advice": [
+          1,
+          2,
+          0
+        ]
+      },
+      "qwen35": {
+        "partners": [
+          2,
+          1,
+          2
+        ],
+        "keys": [
+          2,
+          2,
+          2
+        ],
+        "empathy": [
+          2,
+          2,
+          2
+        ],
+        "weather": [
+          1,
+          1
+        ],
+        "wording": [
+          2,
+          2
+        ],
+        "imagination": [
+          1,
+          1,
+          2
+        ],
+        "journey": [
+          0,
+          0
+        ],
+        "advice": [
+          2,
+          2,
+          1
+        ]
+      },
+      "ministral3": {
+        "partners": [
+          2,
+          0,
+          2
+        ],
+        "keys": [
+          1,
+          2,
+          2
+        ],
+        "empathy": [
+          1,
+          1,
+          1
+        ],
+        "weather": [
+          2,
+          2
+        ],
+        "wording": [
+          2,
+          2
+        ],
+        "imagination": [
+          1,
+          2,
+          1
+        ],
+        "journey": [
+          0,
+          0
+        ],
+        "advice": [
+          2,
+          0,
+          0
+        ]
+      },
+      "vikhr17": {
+        "partners": [
+          2,
+          0,
+          1
+        ],
+        "keys": [
+          1,
+          1,
+          0
+        ],
+        "empathy": [
+          1,
+          0,
+          0
+        ],
+        "weather": [
+          0,
+          0
+        ],
+        "wording": [
+          1,
+          2
+        ],
+        "imagination": [
+          0,
+          0,
+          0
+        ],
+        "journey": [
+          0,
+          0
+        ],
+        "advice": [
+          1,
+          0,
+          0
+        ]
+      }
+    }
+  ],
+  "results": {
+    "shiro2": {
+      "points": 24.0,
+      "per_scene": {
+        "partners": 5,
+        "keys": 5,
+        "empathy": 1,
+        "weather": 4,
+        "wording": 1.5,
+        "imagination": 4.5,
+        "journey": 0,
+        "advice": 3
+      },
+      "gain": 0.0,
+      "won": 0,
+      "lost": 0,
+      "tied": 8,
+      "relative_time": {
+        "followup_first_ms": 1.0,
+        "p50_cpu_ms": 1.0,
+        "p95_ms": 1.0
+      },
+      "clears_quality_threshold": false,
+      "clears_performance_threshold": true,
+      "clears_both_thresholds": false,
+      "reader_totals": [
+        24,
+        24
+      ]
+    },
+    "vikhr15": {
+      "points": 18,
+      "per_scene": {
+        "partners": 4,
+        "keys": 3,
+        "empathy": 3,
+        "weather": 1,
+        "wording": 2,
+        "imagination": 2,
+        "journey": 0,
+        "advice": 3
+      },
+      "gain": -6.0,
+      "won": 2,
+      "lost": 4,
+      "tied": 2,
+      "relative_time": {
+        "followup_first_ms": 1.6242,
+        "p50_cpu_ms": 1.4582,
+        "p95_ms": 1.0719
+      },
+      "clears_quality_threshold": false,
+      "clears_performance_threshold": false,
+      "clears_both_thresholds": false,
+      "reader_totals": [
+        18,
+        18
+      ]
+    },
+    "vikhr17": {
+      "points": 10,
+      "per_scene": {
+        "partners": 3,
+        "keys": 2,
+        "empathy": 1,
+        "weather": 0,
+        "wording": 3,
+        "imagination": 0,
+        "journey": 0,
+        "advice": 1
+      },
+      "gain": -14.0,
+      "won": 1,
+      "lost": 5,
+      "tied": 2,
+      "relative_time": {
+        "followup_first_ms": 1.2173,
+        "p50_cpu_ms": 1.7453,
+        "p95_ms": 1.2018
+      },
+      "clears_quality_threshold": false,
+      "clears_performance_threshold": false,
+      "clears_both_thresholds": false,
+      "reader_totals": [
+        10,
+        10
+      ]
+    },
+    "vikhr4": {
+      "points": 27,
+      "per_scene": {
+        "partners": 4,
+        "keys": 4,
+        "empathy": 4,
+        "weather": 3,
+        "wording": 4,
+        "imagination": 4,
+        "journey": 0,
+        "advice": 4
+      },
+      "gain": 3.0,
+      "won": 3,
+      "lost": 4,
+      "tied": 1,
+      "relative_time": {
+        "followup_first_ms": 2.5146,
+        "p50_cpu_ms": 3.0188,
+        "p95_ms": 1.6399
+      },
+      "clears_quality_threshold": false,
+      "clears_performance_threshold": false,
+      "clears_both_thresholds": false,
+      "reader_totals": [
+        27,
+        27
+      ]
+    },
+    "qwen3": {
+      "points": 32.5,
+      "per_scene": {
+        "partners": 3.5,
+        "keys": 6,
+        "empathy": 6,
+        "weather": 3,
+        "wording": 3.5,
+        "imagination": 4,
+        "journey": 2,
+        "advice": 4.5
+      },
+      "gain": 8.5,
+      "won": 5,
+      "lost": 3,
+      "tied": 0,
+      "relative_time": {
+        "followup_first_ms": 2.3362,
+        "p50_cpu_ms": 3.4859,
+        "p95_ms": 1.3194
+      },
+      "clears_quality_threshold": true,
+      "clears_performance_threshold": false,
+      "clears_both_thresholds": false,
+      "reader_totals": [
+        31,
+        34
+      ]
+    },
+    "qwen35": {
+      "points": 31.5,
+      "per_scene": {
+        "partners": 5,
+        "keys": 6,
+        "empathy": 6,
+        "weather": 2,
+        "wording": 3.5,
+        "imagination": 4,
+        "journey": 0,
+        "advice": 5
+      },
+      "gain": 7.5,
+      "won": 4,
+      "lost": 2,
+      "tied": 2,
+      "relative_time": {
+        "followup_first_ms": 1.8261,
+        "p50_cpu_ms": 2.1545,
+        "p95_ms": 1.1413
+      },
+      "clears_quality_threshold": true,
+      "clears_performance_threshold": false,
+      "clears_both_thresholds": false,
+      "reader_totals": [
+        31,
+        32
+      ]
+    },
+    "ministral3": {
+      "points": 27.0,
+      "per_scene": {
+        "partners": 4,
+        "keys": 5,
+        "empathy": 3,
+        "weather": 4,
+        "wording": 4,
+        "imagination": 4.5,
+        "journey": 0,
+        "advice": 2.5
+      },
+      "gain": 3.0,
+      "won": 2,
+      "lost": 2,
+      "tied": 4,
+      "relative_time": {
+        "followup_first_ms": 1.3462,
+        "p50_cpu_ms": 2.1706,
+        "p95_ms": 1.583
+      },
+      "clears_quality_threshold": false,
+      "clears_performance_threshold": false,
+      "clears_both_thresholds": false,
+      "reader_totals": [
+        28,
+        26
+      ]
+    }
+  },
+  "comparison_notes": {
+    "type": "Masked readings by instances of a single type of language model. No human raters. Counts are descriptive only.",
+    "pairs": [
+      {
+        "indices": [
+          0,
+          1
+        ],
+        "same_rating": 139,
+        "out_of": 147,
+        "opposite_extremes": 0,
+        "direction_vs_base": 115,
+        "directions": 126
+      }
+    ],
+    "same_context_duplicates": [
+      {
+        "reader": 0,
+        "agree": 3,
+        "disagree": 0
+      },
+      {
+        "reader": 1,
+        "agree": 3,
+        "disagree": 0
+      }
+    ],
+    "prior_feedback": "The first reader had finished rating six scenes when notified of the second reader’s general impression of the travel and confirmation questions. No labels, ratings or candidate names were shown. The two final scenes should not be treated as independent readings.",
+    "uncommented_maximum": 32,
+    "uncommented_points": {
+      "shiro2": 21.0,
+      "vikhr15": 15,
+      "vikhr17": 9,
+      "vikhr4": 23,
+      "qwen3": 26.0,
+      "qwen35": 26.5,
+      "ministral3": 24.5
+    }
+  }
+}

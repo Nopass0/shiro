@@ -1,0 +1,722 @@
+{
+  "design": "20 synthetic dialogues provided by a second instance after source hashes had been fixed. Both reviewers are instances of the same type of language model, not people. A/B assignment randomized per dialogue. The implementation author knew the local phrasing and the other reviewer selected prompts. This is masked paired reading, not a double-blind human study.",
+  "rubric": [
+    "Misses central task, contradiction or unsupported event",
+    "Partial, surplus, wording flaw",
+    "Natural, relevant, grounded, consistent with stated facts and role"
+  ],
+  "scope": "All 26 inputs treated as dialogue turns, including a conversational correction routed to Stop and an unsupported alarm command. No real action was performed.",
+  "summary": {
+    "before_total": 12.5,
+    "after_total": 33.5,
+    "max": 52,
+    "better": 13,
+    "worse": 1,
+    "tied": 12,
+    "single_answer_agreement": 44,
+    "direction_agreement": 24
+  },
+  "mean_scores_before_after": {
+    "scene-01": [
+      [
+        0.0,
+        2.0
+      ],
+      [
+        0.0,
+        0.0
+      ]
+    ],
+    "scene-02": [
+      [
+        0.0,
+        2.0
+      ]
+    ],
+    "scene-03": [
+      [
+        0.0,
+        0.0
+      ]
+    ],
+    "scene-04": [
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0
+      ]
+    ],
+    "scene-05": [
+      [
+        0.0,
+        0.0
+      ]
+    ],
+    "scene-06": [
+      [
+        1.0,
+        1.0
+      ]
+    ],
+    "scene-07": [
+      [
+        0.0,
+        2.0
+      ]
+    ],
+    "scene-08": [
+      [
+        1.0,
+        2.0
+      ]
+    ],
+    "scene-09": [
+      [
+        0.0,
+        0.0
+      ]
+    ],
+    "scene-10": [
+      [
+        0.0,
+        2.0
+      ]
+    ],
+    "scene-11": [
+      [
+        1.5,
+        2.0
+      ],
+      [
+        0.0,
+        1.5
+      ]
+    ],
+    "scene-12": [
+      [
+        0.0,
+        1.0
+      ]
+    ],
+    "scene-13": [
+      [
+        1.0,
+        1.0
+      ]
+    ],
+    "scene-14": [
+      [
+        0.0,
+        1.5
+      ]
+    ],
+    "scene-15": [
+      [
+        1.5,
+        1.5
+      ],
+      [
+        2.0,
+        1.5
+      ],
+      [
+        0.0,
+        2.0
+      ]
+    ],
+    "scene-16": [
+      [
+        1.5,
+        1.5
+      ]
+    ],
+    "scene-17": [
+      [
+        2.0,
+        2.0
+      ]
+    ],
+    "scene-18": [
+      [
+        0.0,
+        2.0
+      ]
+    ],
+    "scene-19": [
+      [
+        0.0,
+        2.0
+      ],
+      [
+        0.0,
+        2.0
+      ]
+    ],
+    "scene-20": [
+      [
+        1.0,
+        1.0
+      ]
+    ]
+  },
+  "pairs_sha256": "0f4c00a8ffff40d5619cab3807de307d5764e19b7721153b013a3020bf8e3ca9",
+  "ratings": [
+    {
+      "before_sha": "d44146ba30f874964e4095e76307b677f41ee38844d46b404cb9488b8afe81b5",
+      "after_sha": "e9d11d45897b33e67dcecfd6249180c70e8a31de681d2a53dd38098e21a49ebe",
+      "rows_before_columns_after": [
+        [
+          6,
+          2,
+          9
+        ],
+        [
+          0,
+          4,
+          2
+        ],
+        [
+          0,
+          0,
+          3
+        ]
+      ],
+      "turns": 26,
+      "after_better": 13,
+      "before_better": 0,
+      "tied": 13,
+      "before_total": 12,
+      "after_total": 34,
+      "scenes_before_after": {
+        "scene-01": [
+          0,
+          2
+        ],
+        "scene-02": [
+          0,
+          2
+        ],
+        "scene-03": [
+          0,
+          0
+        ],
+        "scene-04": [
+          0,
+          0
+        ],
+        "scene-05": [
+          0,
+          0
+        ],
+        "scene-06": [
+          1,
+          1
+        ],
+        "scene-07": [
+          0,
+          2
+        ],
+        "scene-08": [
+          1,
+          2
+        ],
+        "scene-09": [
+          0,
+          0
+        ],
+        "scene-10": [
+          0,
+          2
+        ],
+        "scene-11": [
+          1,
+          3
+        ],
+        "scene-12": [
+          0,
+          1
+        ],
+        "scene-13": [
+          1,
+          1
+        ],
+        "scene-14": [
+          0,
+          2
+        ],
+        "scene-15": [
+          4,
+          6
+        ],
+        "scene-16": [
+          1,
+          1
+        ],
+        "scene-17": [
+          2,
+          2
+        ],
+        "scene-18": [
+          0,
+          2
+        ],
+        "scene-19": [
+          0,
+          4
+        ],
+        "scene-20": [
+          1,
+          1
+        ]
+      },
+      "marks_a_b": {
+        "scene-01": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "scene-02": [
+          [
+            0,
+            2
+          ]
+        ],
+        "scene-03": [
+          [
+            0,
+            0
+          ]
+        ],
+        "scene-04": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "scene-05": [
+          [
+            0,
+            0
+          ]
+        ],
+        "scene-06": [
+          [
+            1,
+            1
+          ]
+        ],
+        "scene-07": [
+          [
+            0,
+            2
+          ]
+        ],
+        "scene-08": [
+          [
+            1,
+            2
+          ]
+        ],
+        "scene-09": [
+          [
+            0,
+            0
+          ]
+        ],
+        "scene-10": [
+          [
+            0,
+            2
+          ]
+        ],
+        "scene-11": [
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "scene-12": [
+          [
+            1,
+            0
+          ]
+        ],
+        "scene-13": [
+          [
+            1,
+            1
+          ]
+        ],
+        "scene-14": [
+          [
+            2,
+            0
+          ]
+        ],
+        "scene-15": [
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        "scene-16": [
+          [
+            1,
+            1
+          ]
+        ],
+        "scene-17": [
+          [
+            2,
+            2
+          ]
+        ],
+        "scene-18": [
+          [
+            0,
+            2
+          ]
+        ],
+        "scene-19": [
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        "scene-20": [
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "swapped": {
+        "scene-01": 0,
+        "scene-02": 0,
+        "scene-03": 0,
+        "scene-04": 0,
+        "scene-05": 0,
+        "scene-06": 0,
+        "scene-07": 0,
+        "scene-08": 0,
+        "scene-09": 1,
+        "scene-10": 0,
+        "scene-11": 1,
+        "scene-12": 1,
+        "scene-13": 1,
+        "scene-14": 1,
+        "scene-15": 1,
+        "scene-16": 1,
+        "scene-17": 0,
+        "scene-18": 0,
+        "scene-19": 1,
+        "scene-20": 1
+      }
+    },
+    {
+      "before_sha": "d44146ba30f874964e4095e76307b677f41ee38844d46b404cb9488b8afe81b5",
+      "after_sha": "e9d11d45897b33e67dcecfd6249180c70e8a31de681d2a53dd38098e21a49ebe",
+      "rows_before_columns_after": [
+        [
+          6,
+          2,
+          9
+        ],
+        [
+          0,
+          4,
+          1
+        ],
+        [
+          0,
+          1,
+          3
+        ]
+      ],
+      "turns": 26,
+      "after_better": 12,
+      "before_better": 1,
+      "tied": 13,
+      "before_total": 13,
+      "after_total": 33,
+      "scenes_before_after": {
+        "scene-01": [
+          0,
+          2
+        ],
+        "scene-02": [
+          0,
+          2
+        ],
+        "scene-03": [
+          0,
+          0
+        ],
+        "scene-04": [
+          0,
+          0
+        ],
+        "scene-05": [
+          0,
+          0
+        ],
+        "scene-06": [
+          1,
+          1
+        ],
+        "scene-07": [
+          0,
+          2
+        ],
+        "scene-08": [
+          1,
+          2
+        ],
+        "scene-09": [
+          0,
+          0
+        ],
+        "scene-10": [
+          0,
+          2
+        ],
+        "scene-11": [
+          2,
+          4
+        ],
+        "scene-12": [
+          0,
+          1
+        ],
+        "scene-13": [
+          1,
+          1
+        ],
+        "scene-14": [
+          0,
+          1
+        ],
+        "scene-15": [
+          3,
+          4
+        ],
+        "scene-16": [
+          2,
+          2
+        ],
+        "scene-17": [
+          2,
+          2
+        ],
+        "scene-18": [
+          0,
+          2
+        ],
+        "scene-19": [
+          0,
+          4
+        ],
+        "scene-20": [
+          1,
+          1
+        ]
+      },
+      "marks_a_b": {
+        "scene-01": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "scene-02": [
+          [
+            0,
+            2
+          ]
+        ],
+        "scene-03": [
+          [
+            0,
+            0
+          ]
+        ],
+        "scene-04": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "scene-05": [
+          [
+            0,
+            0
+          ]
+        ],
+        "scene-06": [
+          [
+            1,
+            1
+          ]
+        ],
+        "scene-07": [
+          [
+            0,
+            2
+          ]
+        ],
+        "scene-08": [
+          [
+            1,
+            2
+          ]
+        ],
+        "scene-09": [
+          [
+            0,
+            0
+          ]
+        ],
+        "scene-10": [
+          [
+            0,
+            2
+          ]
+        ],
+        "scene-11": [
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        "scene-12": [
+          [
+            1,
+            0
+          ]
+        ],
+        "scene-13": [
+          [
+            1,
+            1
+          ]
+        ],
+        "scene-14": [
+          [
+            1,
+            0
+          ]
+        ],
+        "scene-15": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        "scene-16": [
+          [
+            2,
+            2
+          ]
+        ],
+        "scene-17": [
+          [
+            2,
+            2
+          ]
+        ],
+        "scene-18": [
+          [
+            0,
+            2
+          ]
+        ],
+        "scene-19": [
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        "scene-20": [
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "swapped": {
+        "scene-01": 0,
+        "scene-02": 0,
+        "scene-03": 0,
+        "scene-04": 0,
+        "scene-05": 0,
+        "scene-06": 0,
+        "scene-07": 0,
+        "scene-08": 0,
+        "scene-09": 1,
+        "scene-10": 0,
+        "scene-11": 1,
+        "scene-12": 1,
+        "scene-13": 1,
+        "scene-14": 1,
+        "scene-15": 1,
+        "scene-16": 1,
+        "scene-17": 0,
+        "scene-18": 0,
+        "scene-19": 1,
+        "scene-20": 1
+      }
+    }
+  ]
+}

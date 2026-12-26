@@ -52,7 +52,7 @@ def mask_iou(quad, mask):
         poly, np.int32(np.rint((quad * [w, h] * 4 - 0.5) * 16)), 255, shift=4
     )
     poly = cv2.resize(poly, (w, h), interpolation=cv2.INTER_AREA) > 127
-    return np.count_nonzero(mask & poly) / max(1, np.count_nonzero(mask | poly))
+    return float(np.count_nonzero(mask & poly) / max(1, np.count_nonzero(mask | poly)))
 
 
 @dataclass
@@ -91,8 +91,9 @@ class Panel:
 def rectify(photo, quad, width=1440, aspect=16 / 9):
     q = polygon(quad)
     h, w = photo.shape[:2]
-    if not (240 <= width <= 1920 and 1.2 <= aspect <= 2.5):
+    if not (240 <= width <= 1920 and 0.38 <= aspect <= 3.65):
         raise ValueError("screen size")
+    width = min(width, round(aspect * 1920))
     height = round(width / aspect)
     dst = UNIT * [width - 1, height - 1]
     points = q * [w - 1, h - 1]

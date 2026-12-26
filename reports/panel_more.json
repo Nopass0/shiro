@@ -1,0 +1,1389 @@
+{
+  "model_sha256": "ae648f82078e0e9c7709f0db65ddbef0e740a22a2837faafae53dce37a6f753d",
+  "split": "test",
+  "license": "https://creativecommons.org/licenses/by/2.0/",
+  "visible": 34,
+  "auto": 25,
+  "all4_lt_8px": 20,
+  "auto_lt_8px": 17,
+  "all4_lt_16px": 24,
+  "auto_lt_16px": 20,
+  "median_max_error": 4.85,
+  "other": {
+    "absent": {
+      "n": 5,
+      "accepted": 0
+    },
+    "partial": {
+      "n": 8,
+      "accepted": 3
+    },
+    "digital": {
+      "n": 2,
+      "accepted": 2
+    }
+  },
+  "ms_p50_p95": [
+    16.736,
+    35.184
+  ],
+  "details": {
+    "e3d9a16b0b22bb6f": {
+      "author": "Bill Bradford",
+      "url": "https://www.flickr.com/photos/mrbill/274832860",
+      "sha256": "6176eeb45a80a97369f73185bf474f5195b7d439ad2ff4472a4f0d60eb2998e8",
+      "predicted": [
+        [
+          29.3,
+          10.0
+        ],
+        [
+          217.3,
+          16.2
+        ],
+        [
+          205.5,
+          97.7
+        ],
+        [
+          36.2,
+          98.0
+        ]
+      ],
+      "accepted": true,
+      "agreement": 0.9686,
+      "mass": 0.995,
+      "kind": "visible",
+      "max_corner_error": 2.312
+    },
+    "ff9d6b864d154460": {
+      "author": "Wendy Berry",
+      "url": "https://www.flickr.com/photos/twodolla/8732954679",
+      "sha256": "41c696612b638fbb501fea6f7ab59540785c87ad33a3785013b30a16e4b376b3",
+      "predicted": [
+        [
+          19.6,
+          19.1
+        ],
+        [
+          252.0,
+          2.9
+        ],
+        [
+          230.8,
+          101.2
+        ],
+        [
+          3.9,
+          134.6
+        ]
+      ],
+      "accepted": true,
+      "agreement": 0.7724,
+      "mass": 0.4824,
+      "kind": "visible",
+      "max_corner_error": 44.879
+    },
+    "e930f96788179c21": {
+      "author": "derÄsthet",
+      "url": "https://www.flickr.com/photos/deraesthet/4603429147",
+      "sha256": "7a7c1cfab50fd36561611591f34b77b9826d586c56975da9ebea73c7b73de009",
+      "predicted": [
+        [
+          62.3,
+          37.1
+        ],
+        [
+          209.0,
+          36.0
+        ],
+        [
+          206.1,
+          88.8
+        ],
+        [
+          66.7,
+          89.8
+        ]
+      ],
+      "accepted": true,
+      "agreement": 0.9074,
+      "mass": 0.9802,
+      "kind": "visible",
+      "max_corner_error": 2.273
+    },
+    "a7e5d2727af4299d": {
+      "author": "mr.rcollins",
+      "url": "https://www.flickr.com/photos/mr_rcollins/6990021012",
+      "sha256": "245ca65368ad9c8816bfc32275e43a24570872a0e701dca26f569f4856a8b1f2",
+      "predicted": [
+        [
+          37.3,
+          18.3
+        ],
+        [
+          134.4,
+          13.2
+        ],
+        [
+          136.8,
+          72.0
+        ],
+        [
+          40.5,
+          71.4
+        ]
+      ],
+      "accepted": true,
+      "agreement": 0.9227,
+      "mass": 0.8568,
+      "kind": "visible",
+      "max_corner_error": 14.574
+    },
+    "96dac0044fbddc36": {
+      "author": "christopher cornelius",
+      "url": "https://www.flickr.com/photos/insidious_plots/4101477686",
+      "sha256": "afdf93b43df3777e63b6c1f452847bda7e2ddf0e77899890161ed652e4aec8a5",
+      "predicted": [
+        [
+          94.1,
+          10.0
+        ],
+        [
+          248.2,
+          39.5
+        ],
+        [
+          224.2,
+          83.5
+        ],
+        [
+          71.7,
+          56.1
+        ]
+      ],
+      "accepted": true,
+      "agreement": 0.9263,
+      "mass": 0.5827,
+      "kind": "visible",
+      "max_corner_error": 8.511
+    },
+    "945782e585e04e0e": {
+      "author": "Noriko YAMAMOTO",
+      "url": "https://www.flickr.com/photos/lllnorikolll-300er/15502140378",
+      "sha256": "ede67681cc7a220abab40442d794706df8431b6a7d04cdd5c19ec3cb7ef10261",
+      "predicted": [
+        [
+          4.4,
+          18.1
+        ],
+        [
+          244.3,
+          15.6
+        ],
+        [
+          238.0,
+          139.3
+        ],
+        [
+          14.2,
+          142.9
+        ]
+      ],
+      "accepted": true,
+      "agreement": 0.9691,
+      "mass": 0.9821,
+      "kind": "visible",
+      "max_corner_error": 2.436
+    },
+    "330cc7e286c669d7": {
+      "author": "David Mellis",
+      "url": "https://www.flickr.com/photos/mellis/4802197370",
+      "sha256": "1fcfc52bd6edf463df919a03b0e4e4c2ae0a384ddfe368c8788fee7017c30634",
+      "predicted": [
+        [
+          29.6,
+          11.7
+        ],
+        [
+          212.1,
+          20.2
+        ],
+        [
+          230.5,
+          123.4
+        ],
+        [
+          48.7,
+          152.5
+        ]
+      ],
+      "accepted": true,
+      "agreement": 0.9895,
+      "mass": 0.9585,
+      "kind": "visible",
+      "max_corner_error": 0.906
+    },
+    "fdec7849a0a64567": {
+      "author": "Digital Game Museum",
+      "url": "https://www.flickr.com/photos/digitalgamemuseum/14580006943",
+      "sha256": "2ab7e8b77df5e97cae9f14b7202ae5deadafcee2b5402f81f0efb27f9b675793",
+      "predicted": [
+        [
+          148.7,
+          46.6
+        ],
+        [
+          234.6,
+          39.4
+        ],
+        [
+          227.0,
+          101.7
+        ],
+        [
+          178.4,
+          91.5
+        ]
+      ],
+      "accepted": false,
+      "agreement": 0.0129,
+      "mass": 0.3166,
+      "kind": "partial"
+    },
+    "ff5e1a90137b3bf7": {
+      "author": "Sid Maharaj",
+      "url": "https://www.flickr.com/photos/126080240@N07/14725233739",
+      "sha256": "17696a13b75dc552229a64bf5603159b1ba6406d106ca45fd8e8b90646196f89",
+      "predicted": [
+        [
+          27.0,
+          25.5
+        ],
+        [
+          226.3,
+          25.4
+        ],
+        [
+          226.4,
+          120.8
+        ],
+        [
+          27.7,
+          119.0
+        ]
+      ],
+      "accepted": true,
+      "agreement": 0.9892,
+      "mass": 0.9875,
+      "kind": "visible",
+      "max_corner_error": 2.841
+    },
+    "8d0b1e22cc02c96a": {
+      "author": "ToddonFlickr",
+      "url": "https://www.flickr.com/photos/toddneville/130345425",
+      "sha256": "6c577ed48934ba8f476855521aa0a0f577b44262c99832c2d197165ddd254191",
+      "predicted": [
+        [
+          145.9,
+          21.9
+        ],
+        [
+          201.2,
+          20.4
+        ],
+        [
+          198.1,
+          46.5
+        ],
+        [
+          144.5,
+          48.0
+        ]
+      ],
+      "accepted": false,
+      "agreement": 0.6837,
+      "mass": 0.4915,
+      "kind": "visible",
+      "max_corner_error": 2.469
+    },
+    "14dab1085d21f94a": {
+      "author": "gilipollastv",
+      "url": "https://www.flickr.com/photos/14387977@N03/6172905377",
+      "sha256": "3feec0a6e2c8006de6e8692061aa052dfa26bbb2f99dc12ca9e3ce055c1b8b57",
+      "predicted": [
+        [
+          6.1,
+          22.5
+        ],
+        [
+          248.3,
+          10.3
+        ],
+        [
+          244.0,
+          157.0
+        ],
+        [
+          4.4,
+          131.2
+        ]
+      ],
+      "accepted": true,
+      "agreement": 0.9455,
+      "mass": 0.8598,
+      "kind": "partial"
+    },
+    "46b3ee69cede9f7c": {
+      "author": "Takumi Suidu",
+      "url": "https://www.flickr.com/photos/workshop/7195722208",
+      "sha256": "366d83099a80eccd9f3abc212ef69da4d4da5d023daa61568881513b9ed4decc",
+      "predicted": [
+        [
+          132.9,
+          49.9
+        ],
+        [
+          205.9,
+          61.5
+        ],
+        [
+          185.6,
+          120.4
+        ],
+        [
+          116.9,
+          97.6
+        ]
+      ],
+      "accepted": true,
+      "agreement": 0.937,
+      "mass": 0.9682,
+      "kind": "visible",
+      "max_corner_error": 1.41
+    },
+    "ea6cf78e6100e813": {
+      "author": "abductit",
+      "url": "https://www.flickr.com/photos/42231620@N07/3918424630",
+      "sha256": "2052fd800cdb31c583f4d578597a1872f9fb1fd04f60870f4859f1d1f71b0df6",
+      "predicted": [
+        [
+          13.6,
+          10.6
+        ],
+        [
+          248.0,
+          34.9
+        ],
+        [
+          251.7,
+          104.3
+        ],
+        [
+          8.2,
+          111.2
+        ]
+      ],
+      "accepted": true,
+      "agreement": 0.8973,
+      "mass": 0.9784,
+      "kind": "visible",
+      "max_corner_error": 5.22
+    },
+    "abc86960879d2e09": {
+      "author": "Juan Pablo Ortiz Arechiga",
+      "url": "https://www.flickr.com/photos/pablasso/3386134821",
+      "sha256": "8b49904a2808e957ba95a3fad489d39ba6af1978653fc02a6e069a25f1035132",
+      "predicted": [
+        [
+          21.2,
+          24.6
+        ],
+        [
+          235.7,
+          27.0
+        ],
+        [
+          216.2,
+          127.7
+        ],
+        [
+          18.8,
+          130.3
+        ]
+      ],
+      "accepted": false,
+      "agreement": 0.9024,
+      "mass": 0.3004,
+      "kind": "visible",
+      "max_corner_error": 24.797
+    },
+    "b2539ea9783fdf47": {
+      "author": "Jose and Roxanne",
+      "url": "https://www.flickr.com/photos/nyc_xmas/2183240239",
+      "sha256": "1f996be5efd967cb42a5980d27028827f571e4ecad4929114ffd92fde92fd6f6",
+      "predicted": [
+        [
+          34.7,
+          32.5
+        ],
+        [
+          239.8,
+          21.0
+        ],
+        [
+          218.3,
+          141.8
+        ],
+        [
+          44.8,
+          139.5
+        ]
+      ],
+      "accepted": false,
+      "agreement": 0.6284,
+      "mass": 0.4429,
+      "kind": "visible",
+      "max_corner_error": 8.428
+    },
+    "e8764046138cd63b": {
+      "author": "Paul Downey",
+      "url": "https://www.flickr.com/photos/psd/2002329062",
+      "sha256": "0eea6fe3a7826924bf41d388590c04660a75cab227a7dedacf9056d616c9ed81",
+      "predicted": [
+        [
+          26.0,
+          61.5
+        ],
+        [
+          79.4,
+          79.1
+        ],
+        [
+          249.0,
+          117.3
+        ],
+        [
+          44.3,
+          157.0
+        ]
+      ],
+      "accepted": false,
+      "agreement": 0.3632,
+      "mass": 0.2737,
+      "kind": "visible",
+      "max_corner_error": 188.738
+    },
+    "36c17bace8e698ff": {
+      "author": "Poakpong",
+      "url": "https://www.flickr.com/photos/poakpong/437720563",
+      "sha256": "9b00efdd7180cf60edc2d290a1b00d26480325b2eeccdd4fd8f427190538d202",
+      "predicted": [
+        [
+          7.4,
+          5.6
+        ],
+        [
+          245.0,
+          4.4
+        ],
+        [
+          249.0,
+          155.4
+        ],
+        [
+          5.4,
+          155.5
+        ]
+      ],
+      "accepted": true,
+      "agreement": 0.9935,
+      "mass": 0.9981,
+      "kind": "visible",
+      "max_corner_error": 4.748
+    },
+    "8b031007bf62947a": {
+      "author": "Dudu Pontes",
+      "url": "https://www.flickr.com/photos/dudup/2606652998",
+      "sha256": "1c2377e184d40ff0839da9316eb68603429518570c26b97e03b09dce662426c5",
+      "predicted": [
+        [
+          58.8,
+          23.0
+        ],
+        [
+          199.7,
+          24.7
+        ],
+        [
+          203.5,
+          98.6
+        ],
+        [
+          53.5,
+          97.7
+        ]
+      ],
+      "accepted": true,
+      "agreement": 0.9586,
+      "mass": 0.9985,
+      "kind": "visible",
+      "max_corner_error": 0.797
+    },
+    "95888085645ae346": {
+      "author": "mavrothal",
+      "url": "https://www.flickr.com/photos/35623379@N07/9756812031",
+      "sha256": "3ccc6216907635563a38ec2739006f727df662ac60478e3cc37e823bf0728aff",
+      "predicted": [
+        [
+          63.3,
+          22.6
+        ],
+        [
+          252.7,
+          30.4
+        ],
+        [
+          250.8,
+          93.2
+        ],
+        [
+          66.9,
+          94.1
+        ]
+      ],
+      "accepted": true,
+      "agreement": 0.7745,
+      "mass": 0.8307,
+      "kind": "digital"
+    },
+    "f5f77d3a50ea6e21": {
+      "author": "Jason Lander",
+      "url": "https://www.flickr.com/photos/eyeliam/2544333973",
+      "sha256": "758b7e6fb17f48822a9d400ad26f3c65aa476ea7e7787c4d92d37fccf2ddfa85",
+      "predicted": [
+        [
+          75.7,
+          24.1
+        ],
+        [
+          177.8,
+          22.1
+        ],
+        [
+          173.4,
+          75.9
+        ],
+        [
+          76.5,
+          74.9
+        ]
+      ],
+      "accepted": true,
+      "agreement": 0.9531,
+      "mass": 0.9319,
+      "kind": "visible",
+      "max_corner_error": 3.981
+    },
+    "61ad317ddcfdb148": {
+      "author": "Carlos Varela",
+      "url": "https://www.flickr.com/photos/c32/4769781969",
+      "sha256": "7fdd75104d4f47351ef176d1064b63f5275a1bc372b6aeefea3b89324076e3b8",
+      "predicted": [
+        [
+          66.4,
+          21.3
+        ],
+        [
+          168.3,
+          58.0
+        ],
+        [
+          172.5,
+          88.9
+        ],
+        [
+          76.3,
+          85.5
+        ]
+      ],
+      "accepted": true,
+      "agreement": 0.8146,
+      "mass": 0.561,
+      "kind": "visible",
+      "max_corner_error": 42.039
+    },
+    "6e2ea48a2474adf1": {
+      "author": "Lachlan Hardy",
+      "url": "https://www.flickr.com/photos/lachlanhardy/8324447255",
+      "sha256": "6b5e335cbd5b8d3db4d9ff9280eeec3427fd207f0000d452a6be3457c7f2b9ee",
+      "predicted": [
+        [
+          43.4,
+          26.7
+        ],
+        [
+          177.6,
+          36.9
+        ],
+        [
+          194.1,
+          99.2
+        ],
+        [
+          44.6,
+          101.9
+        ]
+      ],
+      "accepted": true,
+      "agreement": 0.9382,
+      "mass": 0.9052,
+      "kind": "visible",
+      "max_corner_error": 15.911
+    },
+    "d3ef31f7e41411e2": {
+      "author": "John Kelly",
+      "url": "https://www.flickr.com/photos/thrillho/8707369007",
+      "sha256": "6344a7d9cf2daa5fac5d893705a20f1ef8e7b1b03d104702751748f38813711a",
+      "predicted": [
+        [
+          27.5,
+          42.6
+        ],
+        [
+          220.8,
+          39.5
+        ],
+        [
+          221.6,
+          98.5
+        ],
+        [
+          35.9,
+          103.2
+        ]
+      ],
+      "accepted": true,
+      "agreement": 0.9265,
+      "mass": 0.9861,
+      "kind": "visible",
+      "max_corner_error": 4.884
+    },
+    "b0a6eb74f9722e8b": {
+      "author": "Dani Lurie",
+      "url": "https://www.flickr.com/photos/slushpup/278309162",
+      "sha256": "33eb833c92e2ace580e02c4ae59eeabcee210b648b6d52d950e0b0e41c2e10b5",
+      "predicted": [
+        [
+          73.6,
+          14.0
+        ],
+        [
+          155.0,
+          14.5
+        ],
+        [
+          151.3,
+          109.6
+        ],
+        [
+          86.0,
+          86.5
+        ]
+      ],
+      "accepted": false,
+      "agreement": 0.0,
+      "mass": 0.5514,
+      "kind": "absent"
+    },
+    "b6ab01e24cac855b": {
+      "author": "Jacob Munk-Stander",
+      "url": "https://www.flickr.com/photos/jacobms/4306993853",
+      "sha256": "b8381def85e954abf7d91b6805f2809c35df4bacd1dd644f5e23028d14ab0cf3",
+      "predicted": [
+        [
+          13.4,
+          55.2
+        ],
+        [
+          112.8,
+          54.0
+        ],
+        [
+          114.0,
+          105.7
+        ],
+        [
+          13.1,
+          107.3
+        ]
+      ],
+      "accepted": false,
+      "agreement": 0.7581,
+      "mass": 0.9958,
+      "kind": "visible",
+      "max_corner_error": 0.652
+    },
+    "1f8d2f13a6cd1206": {
+      "author": "iTopic",
+      "url": "https://www.flickr.com/photos/itopic/3581031485",
+      "sha256": "781d0861dcb96973d013627ce62ea898136c9b9e2934f2d3918368e01f6cabeb",
+      "predicted": [
+        [
+          19.9,
+          27.3
+        ],
+        [
+          235.5,
+          39.4
+        ],
+        [
+          236.1,
+          96.1
+        ],
+        [
+          20.9,
+          97.4
+        ]
+      ],
+      "accepted": true,
+      "agreement": 0.888,
+      "mass": 0.756,
+      "kind": "visible",
+      "max_corner_error": 85.116
+    },
+    "4e0277825c80fed8": {
+      "author": "Rocco Lucia",
+      "url": "https://www.flickr.com/photos/foxtwo/11682923",
+      "sha256": "3f0bf4969dd4f413a6ac9fd7ae70e8e057bd50bf66175904cc0ac8bfb60274f6",
+      "predicted": [
+        [
+          29.2,
+          22.4
+        ],
+        [
+          225.9,
+          13.8
+        ],
+        [
+          222.3,
+          135.8
+        ],
+        [
+          22.5,
+          125.1
+        ]
+      ],
+      "accepted": true,
+      "agreement": 0.9769,
+      "mass": 0.998,
+      "kind": "visible",
+      "max_corner_error": 1.578
+    },
+    "f4cf9dc875ce67d7": {
+      "author": "Daniel Davis",
+      "url": "https://www.flickr.com/photos/ourmaninjapan/16894860158/",
+      "sha256": "456e33baf89af858fb032d8e6a10054420c959fc1c620fe4221da64acaeda473",
+      "predicted": [
+        [
+          2.4,
+          15.8
+        ],
+        [
+          253.3,
+          18.9
+        ],
+        [
+          216.9,
+          143.0
+        ],
+        [
+          4.0,
+          155.4
+        ]
+      ],
+      "accepted": false,
+      "agreement": 0.875,
+      "mass": 0.3006,
+      "kind": "visible",
+      "max_corner_error": 35.826
+    },
+    "bfddb520de3c096e": {
+      "author": "Teaching and Learning with Technology",
+      "url": "https://www.flickr.com/photos/psutlt/9080201762",
+      "sha256": "b29a6435666c8e24ea77bc179911d3ed4bea26a83f5046893f6af06fa2be3af1",
+      "predicted": [
+        [
+          102.5,
+          42.3
+        ],
+        [
+          181.5,
+          108.5
+        ],
+        [
+          96.5,
+          88.9
+        ],
+        [
+          45.5,
+          58.8
+        ]
+      ],
+      "accepted": false,
+      "agreement": 0.0,
+      "mass": 0.2205,
+      "kind": "partial"
+    },
+    "4bd22ced20a97685": {
+      "author": "abdallahh",
+      "url": "https://www.flickr.com/photos/husseinabdallah/11504455765",
+      "sha256": "d9b3c80fc3852b02dd8e158729bc9e3b809c940b4267f0dbe1507e6656d17c55",
+      "predicted": [
+        [
+          11.5,
+          20.0
+        ],
+        [
+          203.1,
+          10.7
+        ],
+        [
+          253.4,
+          67.9
+        ],
+        [
+          140.5,
+          118.0
+        ]
+      ],
+      "accepted": false,
+      "agreement": 0.0,
+      "mass": 0.2644,
+      "kind": "partial"
+    },
+    "f3b046e9144b39e9": {
+      "author": "Jin  Li",
+      "url": "https://www.flickr.com/photos/lead_org/15950824410",
+      "sha256": "7d0171ad31b8cf346af049cfe3e35ae924400511716a58500a1a9929ccbeb935",
+      "predicted": [
+        [
+          3.9,
+          77.3
+        ],
+        [
+          170.5,
+          9.5
+        ],
+        [
+          183.5,
+          106.8
+        ],
+        [
+          40.3,
+          156.8
+        ]
+      ],
+      "accepted": false,
+      "agreement": 0.0,
+      "mass": 0.3856,
+      "kind": "visible",
+      "max_corner_error": 119.785
+    },
+    "7c485a7dfe958934": {
+      "author": "Vikalpa | Groundviews | Maatram | CPA",
+      "url": "https://www.flickr.com/photos/vikalpasl/15235585275",
+      "sha256": "34e9b9b633277cbba394494144718667ebff4eb6db1fb6cce040e2e7cf061b61",
+      "predicted": [
+        [
+          65.7,
+          54.4
+        ],
+        [
+          186.1,
+          55.9
+        ],
+        [
+          184.2,
+          112.4
+        ],
+        [
+          66.1,
+          111.9
+        ]
+      ],
+      "accepted": true,
+      "agreement": 0.9455,
+      "mass": 0.998,
+      "kind": "visible",
+      "max_corner_error": 1.393
+    },
+    "b4e3257187e72e00": {
+      "author": "Christine und Hagen Graf",
+      "url": "https://www.flickr.com/photos/hagengraf/2441388228",
+      "sha256": "d046c0ea8d921397406f293ca233eb71f59c49ff5194f9e5e02cdb659030dace",
+      "predicted": [
+        [
+          61.6,
+          53.2
+        ],
+        [
+          236.0,
+          20.5
+        ],
+        [
+          230.9,
+          144.2
+        ],
+        [
+          60.8,
+          144.9
+        ]
+      ],
+      "accepted": true,
+      "agreement": 0.8688,
+      "mass": 0.5633,
+      "kind": "digital"
+    },
+    "d828dedc4bb72794": {
+      "author": "Nick Piggott",
+      "url": "https://www.flickr.com/photos/nickpiggott/562914433",
+      "sha256": "a39fb9342bdcb8e70ec71843fb761d621cae1cc3b9c53ff4be7e60563ccc7f32",
+      "predicted": [
+        [
+          91.7,
+          30.2
+        ],
+        [
+          246.9,
+          25.5
+        ],
+        [
+          241.9,
+          139.7
+        ],
+        [
+          89.7,
+          98.7
+        ]
+      ],
+      "accepted": true,
+      "agreement": 0.8295,
+      "mass": 0.6514,
+      "kind": "partial"
+    },
+    "7408fef212a5d3bc": {
+      "author": "Travis Wise",
+      "url": "https://www.flickr.com/photos/photographingtravis/15297573662",
+      "sha256": "3e0406819c15de87895bbb48055aa92b557000c7a9fbb1d319eae00c2d40bae2",
+      "predicted": [
+        [
+          26.6,
+          5.2
+        ],
+        [
+          119.5,
+          4.7
+        ],
+        [
+          121.0,
+          58.9
+        ],
+        [
+          32.6,
+          60.8
+        ]
+      ],
+      "accepted": false,
+      "agreement": 0.4992,
+      "mass": 0.8795,
+      "kind": "partial"
+    },
+    "a28daae055d8d934": {
+      "author": "Mark Skipper",
+      "url": "https://www.flickr.com/photos/bitterjug/488730151",
+      "sha256": "5d0e62d32aab552ea296bb8aa6ed24536272537d9b98b43b78ecedf35a9ba34c",
+      "predicted": [
+        [
+          185.8,
+          4.8
+        ],
+        [
+          252.7,
+          27.8
+        ],
+        [
+          195.0,
+          41.0
+        ],
+        [
+          142.6,
+          42.2
+        ]
+      ],
+      "accepted": false,
+      "agreement": 0.0,
+      "mass": 0.2673,
+      "kind": "absent"
+    },
+    "84a1048891bb636c": {
+      "author": "Steve Nagata",
+      "url": "https://www.flickr.com/photos/stevenagata/3914072741",
+      "sha256": "19b84ac6b9d2b269d90440a27a14d69e41cfe07f82931bd8816d1b01dd8d2cd8",
+      "predicted": [
+        [
+          49.9,
+          39.3
+        ],
+        [
+          139.2,
+          36.5
+        ],
+        [
+          140.6,
+          86.1
+        ],
+        [
+          55.0,
+          96.3
+        ]
+      ],
+      "accepted": true,
+      "agreement": 0.9563,
+      "mass": 0.9339,
+      "kind": "visible",
+      "max_corner_error": 2.116
+    },
+    "00a36f96e31731c4": {
+      "author": "Johan Larsson",
+      "url": "https://www.flickr.com/photos/johanl/8289365270",
+      "sha256": "c87a0134a53af87739cc60bcf6cec966e7fc475f3d3ae9032095299dbe8a8124",
+      "predicted": [
+        [
+          89.1,
+          46.2
+        ],
+        [
+          176.6,
+          39.1
+        ],
+        [
+          175.4,
+          95.6
+        ],
+        [
+          87.9,
+          87.7
+        ]
+      ],
+      "accepted": true,
+      "agreement": 0.899,
+      "mass": 0.9013,
+      "kind": "visible",
+      "max_corner_error": 4.815
+    },
+    "85788b2e228e3deb": {
+      "author": "246-You",
+      "url": "https://www.flickr.com/photos/fotois/4759074458",
+      "sha256": "1ba194bb5ff118a1cb35d6e9393a03ef36003ac4e249f20f0b9b3ec922055d6b",
+      "predicted": [
+        [
+          31.6,
+          39.9
+        ],
+        [
+          251.8,
+          83.1
+        ],
+        [
+          252.8,
+          119.6
+        ],
+        [
+          119.7,
+          153.0
+        ]
+      ],
+      "accepted": false,
+      "agreement": 0.0543,
+      "mass": 0.4197,
+      "kind": "absent"
+    },
+    "c65d2caef4b798d3": {
+      "author": "Michael Hicks",
+      "url": "https://www.flickr.com/photos/mulad/3240785082",
+      "sha256": "6c01f84042ac65a9736bd4670295a38e32d55c3a8337e8de31d338dab8e1a91e",
+      "predicted": [
+        [
+          117.2,
+          45.1
+        ],
+        [
+          173.5,
+          43.8
+        ],
+        [
+          171.3,
+          79.0
+        ],
+        [
+          113.5,
+          80.3
+        ]
+      ],
+      "accepted": false,
+      "agreement": 0.3988,
+      "mass": 0.6197,
+      "kind": "visible",
+      "max_corner_error": 3.058
+    },
+    "a3a73afe097efbfa": {
+      "author": "carrotmadman6",
+      "url": "https://www.flickr.com/photos/carrotmadman6/3101829919",
+      "sha256": "8f1d7f0e705fd19d222c1b74cd26c3b9dedeef50730d1cef8244bf0be9c746b1",
+      "predicted": [
+        [
+          5.1,
+          7.7
+        ],
+        [
+          133.8,
+          19.2
+        ],
+        [
+          133.2,
+          96.8
+        ],
+        [
+          17.3,
+          97.6
+        ]
+      ],
+      "accepted": true,
+      "agreement": 0.8926,
+      "mass": 0.8414,
+      "kind": "visible",
+      "max_corner_error": 18.702
+    },
+    "84603b2dba0e4eb3": {
+      "author": "We Are Social",
+      "url": "https://www.flickr.com/photos/wearesocial/7996737041",
+      "sha256": "6a86ebefc969eef0f2a826163dac7879b2f799b82b167d166e8127d13b0e8907",
+      "predicted": [
+        [
+          23.8,
+          10.2
+        ],
+        [
+          245.9,
+          18.2
+        ],
+        [
+          248.2,
+          155.1
+        ],
+        [
+          29.6,
+          153.5
+        ]
+      ],
+      "accepted": true,
+      "agreement": 0.9328,
+      "mass": 0.6681,
+      "kind": "visible",
+      "max_corner_error": 18.266
+    },
+    "435d906eb2bbc878": {
+      "author": "Acid Pix",
+      "url": "https://www.flickr.com/photos/acidpix/5276981786",
+      "sha256": "1fec40054521722fa2a86507e587a5025bed0c24bc7ef7202af105e1ee4f76c6",
+      "predicted": [
+        [
+          7.9,
+          62.4
+        ],
+        [
+          247.6,
+          51.1
+        ],
+        [
+          249.9,
+          80.2
+        ],
+        [
+          34.7,
+          74.4
+        ]
+      ],
+      "accepted": false,
+      "agreement": 0.0,
+      "mass": 0.1893,
+      "kind": "absent"
+    },
+    "71037fe3d8da73aa": {
+      "author": "Pittaya Sroilong",
+      "url": "https://www.flickr.com/photos/pittaya/3037142368",
+      "sha256": "f35c50ceb680a41f9cf5dc42ed78e612280293f28d38192553f9f9cf4b19d8ba",
+      "predicted": [
+        [
+          190.8,
+          12.4
+        ],
+        [
+          250.5,
+          4.7
+        ],
+        [
+          249.4,
+          40.2
+        ],
+        [
+          135.6,
+          28.2
+        ]
+      ],
+      "accepted": false,
+      "agreement": 0.4813,
+      "mass": 0.63,
+      "kind": "absent"
+    },
+    "007f71665b0812a7": {
+      "author": "Sorosh Tavakoli",
+      "url": "https://www.flickr.com/photos/sorosh/759905168",
+      "sha256": "414d28641191941f763f59e8ab9a7a3f435c3ed4425055bb163dce6b6abca9e9",
+      "predicted": [
+        [
+          104.3,
+          20.8
+        ],
+        [
+          249.8,
+          2.7
+        ],
+        [
+          240.1,
+          152.9
+        ],
+        [
+          98.3,
+          108.8
+        ]
+      ],
+      "accepted": true,
+      "agreement": 0.9614,
+      "mass": 0.8076,
+      "kind": "partial"
+    },
+    "8dfbdde8cf560c2e": {
+      "author": "Shinji",
+      "url": "https://www.flickr.com/photos/cinz/51041310",
+      "sha256": "7d214642c6ab821fb635ffc02639fdf8acfc87a9f0369259451dfe600339f658",
+      "predicted": [
+        [
+          33.0,
+          13.4
+        ],
+        [
+          150.5,
+          88.5
+        ],
+        [
+          205.8,
+          156.2
+        ],
+        [
+          32.1,
+          126.6
+        ]
+      ],
+      "accepted": false,
+      "agreement": 0.4965,
+      "mass": 0.6101,
+      "kind": "partial"
+    },
+    "16bb316c7c76b5a5": {
+      "author": "Jakob Montrasio",
+      "url": "https://www.flickr.com/photos/yakobusan/141738938",
+      "sha256": "3049676abe565a9f04056fb86a093087389f2f21e46b2ad9fe39d32b248bc64c",
+      "predicted": [
+        [
+          40.7,
+          98.2
+        ],
+        [
+          167.7,
+          27.4
+        ],
+        [
+          158.1,
+          61.5
+        ],
+        [
+          108.5,
+          54.4
+        ]
+      ],
+      "accepted": false,
+      "agreement": 0.163,
+      "mass": 0.314,
+      "kind": "visible",
+      "max_corner_error": 98.446
+    },
+    "b432fc0f7af3a37f": {
+      "author": "Sahil Sagar",
+      "url": "https://www.flickr.com/photos/126390666@N06/14536209980",
+      "sha256": "ae8ca604e30d87f88d54881a7492f69fa3e8ae57eeeba538d0c493688f94db7f",
+      "predicted": [
+        [
+          19.1,
+          12.4
+        ],
+        [
+          236.9,
+          14.0
+        ],
+        [
+          235.4,
+          105.6
+        ],
+        [
+          19.2,
+          104.5
+        ]
+      ],
+      "accepted": true,
+      "agreement": 0.9782,
+      "mass": 0.9507,
+      "kind": "visible",
+      "max_corner_error": 2.111
+    },
+    "2dc6e65820bf79f3": {
+      "author": "pixelrust",
+      "url": "https://www.flickr.com/photos/pixelrust/6796485393",
+      "sha256": "3f74a4c6318f5f3906f3f429af29bdc6ac1fbb4d72b97cf5f6d1dfeb07073bd5",
+      "predicted": [
+        [
+          107.7,
+          20.9
+        ],
+        [
+          197.1,
+          25.7
+        ],
+        [
+          194.6,
+          49.1
+        ],
+        [
+          108.8,
+          51.1
+        ]
+      ],
+      "accepted": true,
+      "agreement": 0.8196,
+      "mass": 0.5276,
+      "kind": "visible",
+      "max_corner_error": 5.168
+    }
+  }
+}

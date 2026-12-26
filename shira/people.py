@@ -424,7 +424,9 @@ def _speech_features(data):
     rms = np.sqrt((frames * frames).mean(axis=1))
     low, high = np.percentile(rms, [10, 90])
     active = rms > max(65.0, high * 0.06)
-    if high < 260 or high < low * 1.6 or active.sum() < 120:
+    # Allow brief pauses in a two-second clip. At least one second must
+    # still have usable energy and time-varying speech structure.
+    if high < 200 or high < low * 1.6 or active.sum() < 100:
         raise _Reject("speech")
     frames = frames[active]
     window = np.hanning(400).astype(np.float32) ** 0.85
@@ -466,7 +468,9 @@ class _Voice:
         response = self.session.run(None, {self.input: x})[0]
         first, last = (_unit(v, 192) for v in response)
         separate = 2 * n <= len(mel)
-        if first @ last < (0.50 if separate else 0.38):
+        # A pair of short excerpts has higher phonetic variation. The two
+        # independent checks against the winning reference below stay strict.
+        if first @ last < (0.43 if separate else 0.28):
             raise _Reject("speech")
         vector = _unit(first + last, 192)
         if profiles:

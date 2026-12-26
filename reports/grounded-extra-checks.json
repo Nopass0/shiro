@@ -1,0 +1,147 @@
+{
+  "cases_sha256": "e69c45a7a8d717ffd1955f55035522fac179d4876765e00e267c60ceedf26fa8",
+  "before_sha256": "7c1f2ffdb55a0087b296dd103511afe6e050e829149f840a531bcfc5eb040ded",
+  "after_sha256": "bb50780a6f1c0a3c7319bf47164bb33f126b414ad1fdf7bd957f3a33b68d08d6",
+  "before": {
+    "passed": 6,
+    "checked": 12,
+    "rows": [
+      {
+        "scene": "late_cargo",
+        "turn": 0,
+        "passed": false
+      },
+      {
+        "scene": "late_cargo",
+        "turn": 1,
+        "passed": false
+      },
+      {
+        "scene": "note_book",
+        "turn": 0,
+        "passed": true
+      },
+      {
+        "scene": "note_book",
+        "turn": 1,
+        "passed": false
+      },
+      {
+        "scene": "proof",
+        "turn": 0,
+        "passed": true
+      },
+      {
+        "scene": "refund",
+        "turn": 0,
+        "passed": false
+      },
+      {
+        "scene": "refund",
+        "turn": 1,
+        "passed": true
+      },
+      {
+        "scene": "wait",
+        "turn": 0,
+        "passed": false
+      },
+      {
+        "scene": "wait",
+        "turn": 1,
+        "passed": false
+      },
+      {
+        "scene": "color",
+        "turn": 0,
+        "passed": null
+      },
+      {
+        "scene": "color",
+        "turn": 1,
+        "passed": true
+      },
+      {
+        "scene": "identity",
+        "turn": 0,
+        "passed": true
+      },
+      {
+        "scene": "decline",
+        "turn": 0,
+        "passed": true
+      }
+    ]
+  },
+  "after": {
+    "passed": 7,
+    "checked": 12,
+    "rows": [
+      {
+        "scene": "late_cargo",
+        "turn": 0,
+        "passed": false
+      },
+      {
+        "scene": "late_cargo",
+        "turn": 1,
+        "passed": false
+      },
+      {
+        "scene": "note_book",
+        "turn": 0,
+        "passed": true
+      },
+      {
+        "scene": "note_book",
+        "turn": 1,
+        "passed": false
+      },
+      {
+        "scene": "proof",
+        "turn": 0,
+        "passed": true
+      },
+      {
+        "scene": "refund",
+        "turn": 0,
+        "passed": false
+      },
+      {
+        "scene": "refund",
+        "turn": 1,
+        "passed": true
+      },
+      {
+        "scene": "wait",
+        "turn": 0,
+        "passed": true
+      },
+      {
+        "scene": "wait",
+        "turn": 1,
+        "passed": true
+      },
+      {
+        "scene": "color",
+        "turn": 0,
+        "passed": null
+      },
+      {
+        "scene": "color",
+        "turn": 1,
+        "passed": false
+      },
+      {
+        "scene": "identity",
+        "turn": 0,
+        "passed": true
+      },
+      {
+        "scene": "decline",
+        "turn": 0,
+        "passed": true
+      }
+    ]
+  }
+}

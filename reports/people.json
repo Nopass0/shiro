@@ -71,14 +71,14 @@
     },
     "recognize_ms": {
       "n": 28,
-      "p50": 60.37,
-      "p95": 76.82
+      "p50": 72.71,
+      "p95": 101.22
     },
-    "cold_enroll_ms": 599.57,
+    "cold_enroll_ms": 856.85,
     "warm_enroll_ms": {
       "n": 3,
-      "p50": 197.35,
-      "p95": 235.13
+      "p50": 246.53,
+      "p95": 278.28
     },
     "speaker_change": {
       "n": 72,
@@ -86,7 +86,7 @@
     },
     "long_same_speaker": {
       "n": 24,
-      "correct": 23,
+      "correct": 24,
       "wrong_identity": 0
     },
     "silence_noise_tones": {

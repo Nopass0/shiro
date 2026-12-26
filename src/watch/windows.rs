@@ -1,0 +1,172 @@
+//! Win32 guardrails for the pixel stream. Native window metadata is used
+//! only to reject an unsafe capture or click, never to locate a label.
+use super::*;
+use crate::watch::frame::{private_context, Frame, Hit, CHANGED};
+use std::time::{Duration, Instant};
+use windows::Win32::Foundation::WPARAM;
+
+const PRIVATE: &str = "Обнаружено защищённое поле. Продолжи вручную.";
+const FOCUS: &str = "Сменилось активное окно. Поток остановлен.";
+const CONCEALED: &str = "Подпись перекрыта или недоступна. Открой выбранное окно.";
+
+unsafe extern "system" fn protected(h: HWND, data: LPARAM) -> BOOL {
+    let n = &mut *(data.0 as *mut u32);
+    *n = n.saturating_add(1);
+    if *n > 1200 || (IsWindowVisible(h).as_bool() && password(h)) {
+        *n = u32::MAX;
+        return BOOL(0);
+    }
+    BOOL(1)
+}
+
+fn guard(t: &Target, stop: &Halt) -> Result<[i32; 4], String> {
+    stop.check()?;
+    if down(120) {
+        stop.stop();
+        return Err("Действие остановлено.".into());
+    }
+    unsafe {
+        let _ = SetThreadDpiAwarenessContext(DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2);
+        unchanged(t)?;
+        let h = hwnd(t);
+        let active = GetForegroundWindow();
+        let mut owner = 0;
+        GetWindowThreadProcessId(active, Some(&mut owner));
+        if active != h && owner != std::process::id() {
+            return Err(FOCUS.into());
+        }
+        if !IsWindowEnabled(h).as_bool()
+            || IsHungAppWindow(h).as_bool()
+            || t.title.encode_utf16().count() >= 319
+            || SendMessageTimeoutW(
+                h,
+                WM_NULL,
+                WPARAM::default(),
+                LPARAM::default(),
+                SMTO_ABORTIFHUNG | SMTO_BLOCK,
+                120,
+                None,
+            )
+            .0 == 0
+        {
+            return Err("Окно недоступно или не отвечает.".into());
+        }
+        let mut count = 0_u32;
+        let _ = EnumChildWindows(
+            Some(h),
+            Some(protected),
+            LPARAM((&mut count as *mut u32) as isize),
+        );
+        if count == u32::MAX
+            || password(h)
+            || native_focus(t).is_some_and(password)
+            || private_context(&t.title)
+        {
+            return Err(PRIVATE.into());
+        }
+        let mut client = RECT::default();
+        GetClientRect(h, &mut client).map_err(|_| CONCEALED)?;
+        let mut origin = POINT::default();
+        if !ClientToScreen(h, &mut origin).as_bool() {
+            return Err(CONCEALED.into());
+        }
+        stop.check()?;
+        let x = origin.x.saturating_sub(t.rect[0]);
+        let y = origin.y.saturating_sub(t.rect[1]);
+        Ok([
+            x,
+            y,
+            x.saturating_add(client.right),
+            y.saturating_add(client.bottom),
+        ])
+    }
+}
+
+pub(crate) fn watch_capture(t: &Target, stop: &Halt) -> Result<Frame, String> {
+    let at = Instant::now();
+    let rect = guard(t, stop)?;
+    let rgb = crate::ink::with_hidden(|| {
+        stop.check()?;
+        capture_unmarked(t, true)
+    })?;
+    if guard(t, stop)? != rect || at.elapsed() > Duration::from_secs(2) {
+        return Err(CHANGED.into());
+    }
+    let (w, h) = rgb.dimensions();
+    let x = w as f64 / f64::from(t.rect[2] - t.rect[0]);
+    let y = h as f64 / f64::from(t.rect[3] - t.rect[1]);
+    let client = [
+        (rect[0] as f64 * x).ceil() as u32,
+        (rect[1] as f64 * y).ceil() as u32,
+        ((rect[2] as f64 * x).floor() as u32).min(w),
+        ((rect[3] as f64 * y).floor() as u32).min(h),
+    ];
+    Frame::new(rgb, client, at)
+}
+fn exposed(t: &Target, hit: &Hit) -> Result<POINT, String> {
+    let [l, y, r, b] = hit.bounds;
+    let dx = (r - l) * 0.12;
+    let dy = (b - y) * 0.18;
+    for q in [
+        [l + dx, y + dy],
+        [r - dx, b - dy],
+        [l + dx, b - dy],
+        [r - dx, y + dy],
+    ] {
+        point_for(t, q)?;
+    }
+    let p = point_for(t, hit.center())?;
+    unsafe {
+        let h = WindowFromPoint(p);
+        if password(h) || !IsWindowEnabled(h).as_bool() {
+            return Err(PRIVATE.into());
+        }
+        let mut pid = 0;
+        GetWindowThreadProcessId(h, Some(&mut pid));
+        if pid != t.pid {
+            return Err(CONCEALED.into());
+        }
+    }
+    Ok(p)
+}
+
+pub(crate) fn watch_click(
+    t: &Target,
+    goal: &str,
+    hit: &Hit,
+    proof: &Frame,
+    stop: &Halt,
+    pressed: Instant,
+) -> Result<(), String> {
+    proof.validate(goal, hit)?;
+    guard(t, stop)?;
+    exposed(t, hit)?;
+    foreground_target(t, stop)?;
+    live(t, stop)?;
+    let before = watch_capture(t, stop)?;
+    if !proof.same(&before, Some(hit.bounds)) {
+        return Err(CHANGED.into());
+    }
+    let p = exposed(t, hit)?;
+    if aim(t, hit.center(), stop)? != p {
+        return Err(CHANGED.into());
+    }
+    // A hover may move or replace the text. Never follow it automatically.
+    std::thread::sleep(Duration::from_millis(45));
+    live(t, stop)?;
+    let fresh = watch_capture(t, stop)?;
+    if !proof.same(&fresh, Some(hit.bounds)) {
+        return Err(CHANGED.into());
+    }
+    let mut cursor = POINT::default();
+    if pressed.elapsed() > Duration::from_millis(1300)
+        || fresh.at.elapsed() > Duration::from_millis(450)
+        || exposed(t, hit)? != p
+        || unsafe { GetCursorPos(&mut cursor) }.is_err()
+        || cursor != p
+    {
+        return Err(CHANGED.into());
+    }
+    live(t, stop)?;
+    dispatch(&[mouse(MOUSEEVENTF_LEFTDOWN, 0), mouse(MOUSEEVENTF_LEFTUP, 0)])
+}

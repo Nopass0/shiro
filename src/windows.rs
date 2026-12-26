@@ -25,6 +25,12 @@ use windows::{
     },
 };
 
+#[path = "notepad.rs"]
+mod notepad;
+#[path = "watch/windows.rs"]
+mod stream;
+pub(crate) use stream::{watch_capture, watch_click};
+
 fn hwnd(t: &Target) -> HWND {
     HWND(t.handle as *mut _)
 }
@@ -41,7 +47,7 @@ fn title(h: HWND) -> String {
     let n = unsafe { GetWindowTextW(h, &mut buf) };
     String::from_utf16_lossy(&buf[..n.max(0) as usize])
 }
-fn exe(pid: u32) -> Result<String, String> {
+fn image_path(pid: u32) -> Result<String, String> {
     unsafe {
         let proc = OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, false, pid)
             .map_err(|_| "Не удалось проверить приложение.")?;
@@ -52,7 +58,7 @@ fn exe(pid: u32) -> Result<String, String> {
         let _ = CloseHandle(proc);
         res.map_err(|_| "Не удалось проверить процесс окна.")?;
         let path = String::from_utf16_lossy(&buf[..n as usize]);
-        Ok(path.rsplit(['\\', '/']).next().unwrap_or("").to_lowercase())
+        Ok(path)
     }
 }
 fn rect(h: HWND) -> Option<[i32; 4]> {
@@ -80,7 +86,11 @@ fn get(h: HWND) -> Result<Target, String> {
         if GetWindowDisplayAffinity(h, &mut affinity).is_ok() && affinity != 0 {
             return Err("Приложение защищает содержимое окна.".into());
         }
-        let app = exe(pid)?;
+        let app = image_path(pid)?
+            .rsplit(['\\', '/'])
+            .next()
+            .unwrap_or("")
+            .to_lowercase();
         let class = class(h);
         if app.is_empty() || unsafe_app(&app, &class) {
             return Err("Управление этим приложением отключено.".into());
@@ -205,7 +215,12 @@ unsafe fn tree(s: &mut Snapshot, halt: &Halt) -> windows::core::Result<()> {
         if e.CachedHasKeyboardFocus().is_ok_and(|x| x.as_bool()) && role == "entry" {
             s.focus = focus_kind(&label);
         }
-        if (label.is_empty() && role != "entry") || s.nodes.len() >= 700 {
+        let label = if role == "entry" && s.win.app == "notepad.exe" {
+            String::new()
+        } else {
+            label
+        };
+        if (label.is_empty() && !matches!(role, "entry" | "tab")) || s.nodes.len() >= 700 {
             continue;
         }
         s.nodes.push(Node {
@@ -290,6 +305,9 @@ unsafe extern "system" fn child(h: HWND, l: LPARAM) -> BOOL {
     BOOL(1)
 }
 fn capture(t: &Target) -> Result<image::RgbImage, String> {
+    crate::ink::with_hidden(|| capture_unmarked(t, false))
+}
+fn capture_unmarked(t: &Target, feed: bool) -> Result<image::RgbImage, String> {
     // Print the selected HWND into a private DIB. Never take a desktop crop
     // containing unrelated windows. Blank images are treated as unavailable.
     let [l, top, r, b] = t.rect;
@@ -346,6 +364,20 @@ fn capture(t: &Target) -> Result<image::RgbImage, String> {
         }
         let src = image::RgbImage::from_raw(w as u32, h as u32, output).ok_or("Пустой кадр.")?;
         let m = w.max(h);
+        if feed {
+            // Constrain both portrait and landscape streams without upscaling.
+            let scale = (2_073_600. / f64::from(w * h)).sqrt().min(3840. / f64::from(m));
+            return Ok(if scale < 1. {
+                image::imageops::resize(
+                    &src,
+                    (w as f64 * scale).floor().max(1.) as u32,
+                    (h as f64 * scale).floor().max(1.) as u32,
+                    image::imageops::FilterType::Triangle,
+                )
+            } else {
+                src
+            });
+        }
         Ok(if m > 1700 {
             image::imageops::resize(
                 &src,
@@ -380,6 +412,7 @@ pub fn inspect(win: Target, pixels: bool, halt: Halt) -> Result<Snapshot, String
     }
     unchanged(&win)?;
     let mut s = Snapshot {
+        editor: None,
         win,
         nodes: Vec::new(),
         protected: false,
@@ -408,6 +441,12 @@ pub fn inspect(win: Target, pixels: bool, halt: Halt) -> Result<Snapshot, String
             }
         }
     }
+    if !s.protected && notepad::supports(&s.win) {
+        // The native edit can lose keyboard focus while the user types the
+        // request into Shiro. A single stable editor can be proposed, but
+        // dispatch still requires that exact control to have focus again.
+        notepad::guard(&mut s);
+    }
     if s.protected {
         s.focus = "protected".into();
         s.nodes.clear();
@@ -423,7 +462,7 @@ pub fn inspect(win: Target, pixels: bool, halt: Halt) -> Result<Snapshot, String
     Ok(s)
 }
 
-fn system_path(windows: bool) -> Result<PathBuf, String> {
+pub(crate) fn system_path(windows: bool) -> Result<PathBuf, String> {
     let mut buf = [0u16; 512];
     let n = unsafe {
         if windows {
@@ -737,15 +776,7 @@ fn click(s: &Snapshot, a: &Action, halt: &Halt) -> Result<(), String> {
     } else {
         return Err("Нет подтверждения расположения цели.".into());
     }
-    live(win, halt)?;
-    let p = point_for(win, q)?;
-    unsafe { SetCursorPos(p.x, p.y) }.map_err(|_| "Не удалось навести курсор.")?;
-    let mut pos = POINT::default();
-    unsafe { GetCursorPos(&mut pos) }.map_err(|_| "Нет позиции курсора.")?;
-    if pos != p || point_for(win, q)? != p {
-        return Err("Положение курсора изменилось.".into());
-    }
-    live(win, halt)?;
+    aim(win, q, halt)?;
     let seq = [mouse(MOUSEEVENTF_LEFTDOWN, 0), mouse(MOUSEEVENTF_LEFTUP, 0)];
     if a.op == DOUBLE {
         dispatch(&[seq[0], seq[1], seq[0], seq[1]])
@@ -753,16 +784,40 @@ fn click(s: &Snapshot, a: &Action, halt: &Halt) -> Result<(), String> {
         dispatch(&seq)
     }
 }
-pub fn perform(s: Option<Snapshot>, a: Action, halt: Halt) -> Result<(), String> {
+fn aim(win: &Target, q: [f32; 2], halt: &Halt) -> Result<POINT, String> {
+    live(win, halt)?;
+    let p = point_for(win, q)?;
+    let cursor = || -> Result<POINT, String> {
+        let mut pos = POINT::default();
+        unsafe { GetCursorPos(&mut pos) }.map_err(|_| "Нет позиции курсора.")?;
+        Ok(pos)
+    };
+    let prior = cursor()?;
+    if p != prior {
+        unsafe { SetCursorPos(p.x, p.y) }.map_err(|_| "Не удалось навести курсор.")?;
+        // The desktop may publish the new coordinates asynchronously.
+        // Wait only for an unchanged old position. Never move twice or
+        // override intervening user input.
+        for _ in 0..12 {
+            let pos = cursor()?;
+            if pos == p {
+                break;
+            }
+            if pos != prior {
+                return Err("Положение курсора изменилось.".into());
+            }
+            live(win, halt)?;
+            std::thread::sleep(std::time::Duration::from_millis(4));
+        }
+    }
+    live(win, halt)?;
+    if point_for(win, q)? != p || cursor()? != p {
+        return Err("Положение курсора изменилось.".into());
+    }
+    Ok(p)
+}
+pub fn foreground_target(win: &Target, halt: &Halt) -> Result<(), String> {
     halt.check()?;
-    if launch_op(a.op) {
-        return launch(a.op, &a.arg);
-    }
-    let screen = s.ok_or("Сначала выбери окно клавишей F8.")?;
-    let win = &screen.win;
-    if screen.protected || screen.focus == "protected" {
-        return Err("Пройди вход прямо в приложении.".into());
-    }
     unsafe {
         let _ = SetThreadDpiAwarenessContext(DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2);
     }
@@ -795,9 +850,39 @@ pub fn perform(s: Option<Snapshot>, a: Action, halt: Halt) -> Result<(), String>
             std::thread::sleep(std::time::Duration::from_millis(8));
         }
     }
+    if unsafe { GetForegroundWindow() } != hwnd(win) {
+        return Err("Выбранное окно сейчас неактивно.".into());
+    }
+    unchanged(win)
+}
+pub fn perform(s: Option<Snapshot>, a: Action, halt: Halt) -> Result<Option<Snapshot>, String> {
+    halt.check()?;
+    if launch_op(a.op) {
+        if s.as_ref().is_some_and(|shot| needle_lab(&shot.win)) {
+            return Err("Запуск программ недоступен во время поиска.".into());
+        }
+        return launch(a.op, &a.arg).map(|_| None);
+    }
+    let screen = s.ok_or("Сначала выбери окно клавишей F8.")?;
+    let win = &screen.win;
+    if screen.protected || screen.focus == "protected" {
+        return Err("Пройди вход прямо в приложении.".into());
+    }
+    unsafe {
+        let _ = SetThreadDpiAwarenessContext(DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2);
+    }
+    unchanged(win)?;
+    if needle_lab(win) || needle_op(a.op) {
+        return needle_input(&screen, &a, &halt).map(|_| None);
+    }
+    foreground_target(win, &halt)?;
     live(win, &halt)?;
+    if win.app == "notepad.exe" && (a.op == TYPE || a.op == KEY && a.arg == "ctrl+s") {
+        return notepad::perform(&screen, &a, &halt).map(Some);
+    }
     match a.op {
         CLICK | DOUBLE => click(&screen, &a, &halt),
+        DRAG => drag_block(&screen, &a, &halt),
         TYPE => write_text(win, &a.arg, &halt),
         KEY => {
             focus_safe(win, a.arg == "ctrl+v")?;
@@ -814,5 +899,265 @@ pub fn perform(s: Option<Snapshot>, a: Action, halt: Halt) -> Result<(), String>
             )])
         }
         _ => Err("Неизвестное действие.".into()),
+    }?;
+    Ok(None)
+}
+
+// Explicit exercise capability. No calls to accessible names, no model-provided
+// HWND, no client-to-client API. Both the source and target are read from pixels.
+pub fn inspect_exercise(win: Target, pixels: bool, halt: Halt) -> Result<Snapshot, String> {
+    halt.check()?;
+    if !(needle_lab(&win) || block_lab(&win)) {
+        return Err("Выбери окно упражнения клавишей F8.".into());
     }
+    unsafe {
+        let _ = SetThreadDpiAwarenessContext(DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2);
+    }
+    unchanged(&win)?;
+    if unsafe { GetWindow(hwnd(&win), GW_CHILD) }.is_ok() {
+        return Err("Внутри упражнения появилось другое окно.".into());
+    }
+    let pixels = if pixels {
+        Some(png(capture(&win)?)?)
+    } else {
+        None
+    };
+    unchanged(&win)?;
+    halt.check()?;
+    Ok(Snapshot {
+        editor: None,
+        win,
+        nodes: Vec::new(),
+        focus: "none".into(),
+        protected: false,
+        via: "RGB".into(),
+        pixels,
+    })
+}
+
+fn client_bounds(win: &Target) -> Result<[i32; 4], String> {
+    let [l, t, _, _] = win.rect;
+    Ok(unsafe {
+        let mut rc = RECT::default();
+        GetClientRect(hwnd(win), &mut rc).map_err(|_| "Нет поля.")?;
+        let mut pt = POINT::default();
+        if !ClientToScreen(hwnd(win), &mut pt).as_bool() {
+            return Err("Нет поля.".into());
+        }
+        [
+            pt.x - l,
+            pt.y - t,
+            pt.x - l + rc.right,
+            pt.y - t + rc.bottom,
+        ]
+    })
+}
+
+// Restrict both the wheel and the one permitted click to the native exercise.
+// The chosen window must remain in front. Never refocus it mid-series.
+fn needle_input(screen: &Snapshot, a: &Action, halt: &Halt) -> Result<(), String> {
+    let win = &screen.win;
+    if !crate::needle::snapshot_ok(win, screen) || !needle_op(a.op) {
+        return Err("Поиск разрешён только в выбранном окне ShiroNeedle.".into());
+    }
+    let (expected, _) = crate::needle::geometry(win, a)?;
+    let q = a.point.ok_or("Нет точки поиска.")?;
+    let bytes = STANDARD
+        .decode(screen.pixels.as_deref().ok_or("Нет снимка.")?)
+        .map_err(|_| "Повреждён снимок поиска.")?;
+    let [l, t, r, b] = win.rect;
+    if bytes.get(16..20) != Some(&((r - l) as u32).to_be_bytes()[..])
+        || bytes.get(20..24) != Some(&((b - t) as u32).to_be_bytes()[..])
+    {
+        return Err("Сменился размер снимка поиска.".into());
+    }
+    let old = image::load_from_memory_with_format(&bytes, image::ImageFormat::Png)
+        .map_err(|_| "Не удалось проверить снимок поиска.")?
+        .into_rgb8();
+    let cursor = || -> Result<POINT, String> {
+        let mut pt = POINT::default();
+        unsafe { GetCursorPos(&mut pt) }.map_err(|_| "Курсор недоступен.")?;
+        Ok(pt)
+    };
+    let check = || -> Result<POINT, String> {
+        live(win, halt)?;
+        if unsafe { GetWindow(hwnd(win), GW_CHILD) }.is_ok()
+            || !unsafe { IsWindowEnabled(hwnd(win)) }.as_bool()
+            || client_bounds(win)? != expected
+        {
+            return Err("Изменилась область упражнения. Поиск остановлен.".into());
+        }
+        point_for(win, q)
+    };
+    let verify = || -> Result<(), String> {
+        if !crate::needle::same_client(&old, &capture(win)?, expected) {
+            return Err("Страница или образец изменились. Остановилась до нажатия.".into());
+        }
+        Ok(())
+    };
+    let point = check()?;
+    if cursor()? != point {
+        verify()?;
+        if check()? != point {
+            return Err("Сместилось окно поиска.".into());
+        }
+        unsafe { SetCursorPos(point.x, point.y) }.map_err(|_| "Курсор недоступен.")?;
+    }
+    verify()?;
+    if check()? != point || cursor()? != point {
+        return Err("Сместился курсор. Поиск остановлен.".into());
+    }
+    halt.check()?;
+    match a.op {
+        NEEDLE_SCROLL => dispatch(&[mouse(MOUSEEVENTF_WHEEL, -360)]),
+        NEEDLE_CLICK => dispatch(&[mouse(MOUSEEVENTF_LEFTDOWN, 0), mouse(MOUSEEVENTF_LEFTUP, 0)]),
+        _ => Err("Неизвестный шаг поиска.".into()),
+    }
+}
+
+struct Held(bool);
+impl Held {
+    fn release(&mut self) -> Result<(), String> {
+        if self.0 {
+            dispatch(&[mouse(MOUSEEVENTF_LEFTUP, 0)])?;
+            self.0 = false;
+        }
+        Ok(())
+    }
+}
+impl Drop for Held {
+    fn drop(&mut self) {
+        let _ = self.release();
+    }
+}
+
+fn drag_block(screen: &Snapshot, a: &Action, halt: &Halt) -> Result<(), String> {
+    use std::time::{Duration, Instant};
+    let win = &screen.win;
+    let (source, target) = board_path(a)?;
+    if !block_lab(win) || screen.protected || screen.via != "RGB" {
+        return Err("Перенос разрешён только в выбранном упражнении.".into());
+    }
+    // Re-read the whole client area. Including neighbouring tiles here is
+    // intentional; changing another tile can change the optimal assignment.
+    let [l, t, r, b] = win.rect;
+    let client = client_bounds(win)?;
+    if r - l > 1700
+        || b - t > 1700
+        || client[0] < 0
+        || client[1] < 0
+        || client[2] > r - l
+        || client[3] > b - t
+    {
+        return Err("Не удалось проверить размер поля.".into());
+    }
+    let bytes = STANDARD
+        .decode(screen.pixels.as_deref().ok_or("Нет изображения поля.")?)
+        .map_err(|_| "Неверный формат изображения.")?;
+    let old = image::load_from_memory_with_format(&bytes, image::ImageFormat::Png)
+        .map_err(|_| "Не удалось проверить изображение.")?
+        .into_rgb8();
+    let fresh = capture(win)?;
+    if old.dimensions() != fresh.dimensions()
+        || fresh.dimensions() != ((r - l) as u32, (b - t) as u32)
+    {
+        return Err(CHANGED.into());
+    }
+    let w = fresh.width() as usize;
+    let h = fresh.height() as usize;
+    // The exercise also shows a live elapsed-time label. The source and
+    // destination must match exactly, including their borders. Elsewhere a
+    // small number of changing timer glyphs may differ.
+    for bounds in [a.source_box, a.target_box].into_iter().flatten() {
+        let [x, y, u, v] = bounds;
+        let lo = (x * w as f32).floor() as usize;
+        let hi = (u * w as f32).ceil() as usize;
+        for row in (y * h as f32).floor() as usize..(v * h as f32).ceil() as usize {
+            let range = 3 * (row * w + lo)..3 * (row * w + hi);
+            if old.as_raw()[range.clone()] != fresh.as_raw()[range] {
+                return Err("Положение деталей изменилось. Запроси новый план.".into());
+            }
+        }
+    }
+    let mut changed = 0;
+    for y in client[1]..client[3] {
+        let idx =
+            3 * (y as usize * w + client[0] as usize)..3 * (y as usize * w + client[2] as usize);
+        let row_0 = &old.as_raw()[idx.clone()];
+        let row_1 = &fresh.as_raw()[idx];
+        if row_0 == row_1 {
+            continue;
+        }
+        changed += row_0
+            .chunks_exact(3)
+            .zip(row_1.chunks_exact(3))
+            .filter(|(a, b)| a != b)
+            .count();
+        if changed > w * h / 900 {
+            return Err("Детали изменились. Остановилась до захвата. Запроси новый план.".into());
+        }
+    }
+    let inside = |p: POINT| {
+        p.x >= l + client[0] && p.y >= t + client[1] && p.x < l + client[2] && p.y < t + client[3]
+    };
+    live(win, halt)?;
+    let a0 = point_for(win, source)?;
+    let b0 = point_for(win, target)?;
+    if !inside(a0) || !inside(b0) {
+        return Err("Перенос за пределы поля отключён.".into());
+    }
+    let pos = || -> Result<POINT, String> {
+        let mut pt = POINT::default();
+        unsafe { GetCursorPos(&mut pt) }.map_err(|_| "Курсор недоступен.")?;
+        Ok(pt)
+    };
+    let goto = |pt: POINT| -> Result<(), String> {
+        unsafe { SetCursorPos(pt.x, pt.y) }.map_err(|_| "Не удалось переместить курсор.")?;
+        Ok(())
+    };
+    goto(a0)?;
+    live(win, halt)?;
+    if pos()? != a0 || point_for(win, source)? != a0 {
+        return Err("Курсор сместился.".into());
+    }
+    let mut held = Held(false);
+    dispatch(&[mouse(MOUSEEVENTF_LEFTDOWN, 0)])?;
+    held.0 = true;
+    let start = Instant::now();
+    let duration = Duration::from_millis(a.gesture_ms.clamp(76, 200));
+    let mut last = a0;
+    let edges = 12;
+    for i in 1..=edges {
+        let deadline = start + duration * i / edges;
+        if let Some(delay) = deadline.checked_duration_since(Instant::now()) {
+            std::thread::sleep(delay);
+        }
+        if down(120) {
+            halt.stop();
+        }
+        halt.check()?;
+        if [2, 16, 17, 18, 91, 92].iter().any(|v| down(*v))
+            || !down(1)
+            || unsafe { GetForegroundWindow() } != hwnd(win)
+            || rect(hwnd(win)) != Some(win.rect)
+            || pos()? != last
+        {
+            return Err("Мышь или окно изменили положение. Перенос остановлен.".into());
+        }
+        let next = point_for(win, trajectory(source, target, i, edges))?;
+        if !inside(next) {
+            return Err("Курсор за рамками задания.".into());
+        }
+        goto(next)?;
+        last = next;
+    }
+    halt.check()?;
+    unchanged(win)?;
+    if pos()? != b0
+        || point_for(win, target)? != b0
+        || unsafe { GetForegroundWindow() } != hwnd(win)
+    {
+        return Err("Точка назначения сместилась.".into());
+    }
+    held.release()
 }

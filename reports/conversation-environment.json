@@ -1,0 +1,50 @@
+{
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "platform": "Linux x86_64",
+  "python": "3.12.14",
+  "packages": {
+    "numpy": "2.5.5",
+    "tokenizers": "0.22.2",
+    "onnxruntime": "1.32.0"
+  },
+  "threads_llama": 1,
+  "logical_cpus": 1,
+  "llama_build": "b13702",
+  "baseline_dialogue": "92266f1465eee6220b05fac11e737bd61ec50af165d161c963e78230b9d3e012",
+  "candidate": {
+    "shira/affect.py": "6c59bbe68656b876c3daf2532d6da5b2364a1c72dc846406bb76acfc9528b7c6",
+    "shira/actions.py": "32d83980d8e4df689ac48ccf35c5fa07fc5088023eb49018eba5cc28ca07cc3e",
+    "shira/router.py": "dd979c391ffbe7ee406a594de7b78dca65a21afa41d9aaf9e05d4d2d45252f6c",
+    "shira/planner.py": "9e84de79ac632518926e0b8812fffb202cfadd559bef3f2be27c8fc026e5231d",
+    "shira/stepper.py": "853368bca52a4c39d149176f9d0801095ca85aea338159a7b911276c201ecf5e",
+    "shira/language.py": "c5e959465646c8df2227f4e5876bfe712659d10ec4b905b331b2c48d1d8b1924",
+    "shira/worker.py": "197124ef12721119f7deca608b326e689331cfe89dd56fc216a2e6223078eafd",
+    "shira/llama.py": "e483c34c22211f8076490afbd2899599406900a790f81c311a3588f3720b175e",
+    "shira/draft.py": "30d4a7e8ff6a16d45fb6ef9f53bf541ba85c65d1c59ab208785f5339ccb4939e",
+    "shira/draft_data.py": "0bbcc3dce660c44c7e12aba22c0ff931fa61a61e7329222169d411f83c2abea2",
+    "shira/dialogue.py": "79281dbc9abf26af6204f758101ee5859f49958ef4a58ddab1475e9e50155dce",
+    "shira/conversation.py": "5d08e33c4cd48f169f253f922beaf63829b40f7160596e554c16915cd8c7c2d0"
+  },
+  "bench": {
+    "bench/conversation.py": "9f67c76aaa5a415fd3478ba45dfc528fc66644eeaf3cb43a87e16305b706327e",
+    "bench/conversation_cases.py": "5958d959e3d77c06483f7c60b6f95a09d2a8617fe1c6f8bf7356d996fac53b72",
+    "bench/conversation_pairs.py": "2e750ef4e9529e693de2f303a33da1eb3e539582d96ddc8b9a1f9a9880e9363a",
+    "bench/conversation_queue.py": "e1e4ea19c1081adff1d01f1be49a80bf604ace17569057bf538e37401706bd8b"
+  },
+  "shared_assets": {
+    "models/affect.npz": "8025840b001a029d4eca6be55f17f1bb920c15ee805c94986b29ab8c4a22e3d1",
+    "models/draft.npz": "6eb4ad306735bd326c9dbaa42fd7d14f73904fba0127acbe83dbc1e54200acfc",
+    "models/router.npz": "8396d16186dc923020144c76bfa5dc4ead94774bcd5a679648f2424009ac4249",
+    "models/planner.npz": "b391bd4e5f47ce788d163def90b9b07ac7595b6f4642ee1c5759c2e12cb76139",
+    "models/stepper.npz": "0dd5018364d2102ffd4cda9e34bd2fb8752444db7f6e3537ca9a710591aa6a1c",
+    "models/policy.npz": "d3f6a7c167ff389bb22974c8934bfb38e7c6df78a4ec78320f97fe9e12e179e3",
+    ".local/models/semantic.onnx": "f3b3f2d6ec6192c65ca88371d7cf67817153891575809cbb22cacf53d9733a7c",
+    "data/dialogue.tsv": "fb8265247d2887270c264c3aa6e4185f78f443814bddee12aae56f2c59b5dda5"
+  },
+  "sequences": {
+    "dev": 18,
+    "transfer": 43,
+    "commands_in_transfer": 2
+  },
+  "published_evaluation": false
+}

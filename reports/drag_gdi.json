@@ -1,0 +1,68 @@
+{
+  "scope": "Explicit mode. Only the initial RGB frame is provided by GDI. Later moves are emulated in memory using predicted rectangles.",
+  "first_frame": {
+    "cards": {
+      "boards": 9,
+      "labels": 87,
+      "accepted": 9,
+      "first_correct": 9,
+      "emitted": 87,
+      "correct": 87,
+      "solved": 9,
+      "wrong_boards": 0,
+      "abstentions": {},
+      "read_ms": {
+        "p50": 14.15,
+        "p95": 25.111
+      },
+      "lowest_score": 0.9719
+    },
+    "jigsaw": {
+      "boards": 9,
+      "labels": 87,
+      "accepted": 9,
+      "first_correct": 9,
+      "emitted": 87,
+      "correct": 85,
+      "solved": 8,
+      "wrong_boards": 1,
+      "abstentions": {},
+      "read_ms": {
+        "p50": 30.269,
+        "p95": 81.478
+      },
+      "lowest_score": 0.93974
+    },
+    "puzzle": {
+      "boards": 9,
+      "labels": 87,
+      "accepted": 9,
+      "first_correct": 9,
+      "emitted": 87,
+      "correct": 87,
+      "solved": 9,
+      "wrong_boards": 0,
+      "abstentions": {},
+      "read_ms": {
+        "p50": 12.562,
+        "p95": 40.369
+      },
+      "lowest_score": 0.98251
+    }
+  },
+  "sequences": {
+    "cards": {
+      "moves": 87,
+      "done": 9
+    },
+    "jigsaw": {
+      "moves": 83,
+      "done": 7,
+      "ambiguous": 2
+    },
+    "puzzle": {
+      "moves": 87,
+      "done": 9
+    }
+  }
+}

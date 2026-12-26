@@ -170,6 +170,20 @@ GENTLE = re.compile(
 COMPLAINT = re.compile(
     r"\b(?:(?<!не )сломал(?:а|и|ось|ся|ись)?|не сработал(?:о|а|и)?|не (?:помогл[аио]|работает))\b"
 )
+# Match only unquoted direct addresses. A discussion of an insult, a command
+# payload or criticism of a result should not be treated as a personal slight.
+HARSH = re.compile(
+    r"(?:эй )?(?:широ )?(?:"
+    r"(?:какая же ты|ты(?: же| такая| просто| совсем)?|широ)"
+    r" (?:тупая|глупая|дура|идиотка|бестолковая|бесполезная|бездарная)"
+    r"|ты меня (?:бесишь|достала|раздражаешь)"
+    r"|(?:я )?ненавижу тебя)(?: широ)?"
+)
+FRUSTRATION = re.compile(
+    r"^(?:широ )?(?:ну )?(?:(?:опять|снова|в который раз) "
+    r"(?:(?:это|все|ничего|у нас) )?(?:не (?:сработало|получилось|работает)|"
+    r"(?:та же )?ошибка|сломалось)|сколько можно повторять)$"
+)
 URGENT = re.compile(
     r"\b(?:пожар|задыхаюсь|взрыв|угрожа|в опасности|я в беде|срочн|sos\b)"
 )
@@ -221,25 +235,29 @@ SETTINGS = {
 }
 
 
-def load_preferences(path):
+def load_preferences(path, *, defaults=DEFAULTS, limits=LIMITS):
     if path is None:
-        return DEFAULTS
+        return defaults
     try:
         with path.open("rb") as stream:
-            data = json.loads(stream.read(512))
+            raw = stream.read(513)
+            if len(raw) > 512:
+                return defaults
+            data = json.loads(raw)
         values = data["values"]
         if (
-            data["version"] == 1
+            type(data["version"]) is int
+            and data["version"] == 1
             and isinstance(values, list)
-            and len(values) == len(LIMITS)
+            and len(values) == len(limits)
             and all(
-                type(x) is int and lo <= x <= hi for x, (lo, hi) in zip(values, LIMITS)
+                type(x) is int and lo <= x <= hi for x, (lo, hi) in zip(values, limits)
             )
         ):
             return tuple(values)
     except (OSError, ValueError, TypeError, KeyError, RecursionError):
         pass
-    return DEFAULTS
+    return defaults
 
 
 def save_preferences(path, values):
@@ -277,6 +295,18 @@ DELIVERY = {
     "play": (0.69, 0.86, "с улыбкой", "Ответь с лёгким юмором, без насмешки."),
     "support": (-0.50, 0.55, "бережно", "Выразись бережно, без шуток и оценок."),
     "repair": (-0.55, 0.52, "внимательно", "Ответь прямо, без шуток и оправданий."),
+    "hurt": (
+        -0.72,
+        0.48,
+        "с лёгкой обидой",
+        "Ответь сдержанно, без упрёков, обидных слов и давления.",
+    ),
+    "frustrated": (
+        -0.43,
+        0.77,
+        "с досадой",
+        "Передай лёгкую досаду из-за трудности, без обвинений и сарказма.",
+    ),
     "explore": (0.14, 0.51, "с интересом", "Рассуждай живо и последовательно."),
     "praise": (
         0.38,
@@ -330,7 +360,7 @@ class _Expression:
         self.kind = "neutral"
         self.activity = "chat"
         self.started = self.pending = None
-        self.call = self.error = -math.inf
+        self.call = self.error = self.failure = -math.inf
         self.signal = None
 
     def observe(self, t, turn, activity, outcome, event, elapsed_ms):
@@ -374,10 +404,15 @@ class _Expression:
                 elapsed = max(elapsed, t - self.pending)
             self.pending = None
             self.kind = outcome
+            if outcome == "failure" and t - self.failure <= 45:
+                self.kind = "frustrated"
+            self.failure = t if outcome == "failure" else -math.inf
             if outcome in ("failure", "blocked"):
                 self.error = t
             elif outcome == "success":
-                if self.activity in ("game", "puzzle"):
+                if turn and turn.target[3] >= 0.5:
+                    self.kind = turn.kind
+                elif self.activity in ("game", "puzzle"):
                     self.kind = "victory"
                 elif elapsed >= 5.0 or t - self.error < 15:
                     self.kind = "relief"
@@ -411,6 +446,9 @@ class _Expression:
             "blocked",
             "support",
             "repair",
+            "hurt",
+            "frustrated",
+            "relief",
             "waiting",
             "encourage",
         ):
@@ -625,6 +663,11 @@ class Affect:
             return _Turn(PROFILES[3], kind="alert")
         if GENTLE.search(s):
             return _Turn(PROFILES[3], kind="support")
+        if goal == Goal.CHAT and activity == "chat":
+            if HARSH.fullmatch(s):
+                return _Turn(PROFILES[4], kind="hurt")
+            if FRUSTRATION.fullmatch(s):
+                return _Turn(PROFILES[4], kind="frustrated")
         if COMPLAINT.search(s):
             return _Turn(PROFILES[4], kind="repair")
         if goal != Goal.CHAT or activity != "chat":

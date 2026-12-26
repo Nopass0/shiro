@@ -1,0 +1,811 @@
+{
+  "environment": "CPU, one thread. No desktop input. Elapsed time covers solving and PNG decoding where applicable.",
+  "models": {
+    "drag.onnx": {
+      "bytes": 345305,
+      "sha256": "9ff2b1c7394a5b9724cb347df532f804081c32ece19bc65ba68e0630e550a125"
+    },
+    "drag_seams.onnx": {
+      "bytes": 36603,
+      "sha256": "31c92be66f631ea8fef5b4503dd2b8b9e3b3654f116ac951ae87565566a50ba4"
+    }
+  },
+  "synthetic_per_size": 36,
+  "negative_checks": {
+    "no_move": "changed",
+    "wrong_content": "mismatch",
+    "wrong_cell": "different_move",
+    "interrupted": "cancelled",
+    "duplicate_puzzle": "ambiguous",
+    "duplicate_cards": "ambiguous",
+    "duplicate_jigsaw": "ambiguous"
+  },
+  "gdi": {
+    "rgb": {
+      "boards": 27,
+      "labels": 261,
+      "accepted": 24,
+      "first_correct": 24,
+      "emitted": 213,
+      "correct": 213,
+      "solved": 24,
+      "wrong_boards": 0,
+      "abstentions": {
+        "symbol": 3
+      },
+      "read_ms": {
+        "p50": 10.772,
+        "p95": 20.237
+      },
+      "lowest_score": 0.93974
+    },
+    "padded_png": {
+      "boards": 54,
+      "labels": 522,
+      "accepted": 48,
+      "first_correct": 48,
+      "emitted": 426,
+      "correct": 426,
+      "solved": 48,
+      "wrong_boards": 0,
+      "abstentions": {
+        "symbol": 6
+      },
+      "read_ms": {
+        "p50": 18.53,
+        "p95": 29.474
+      },
+      "lowest_score": 0.93821
+    },
+    "by_kind": {
+      "cards": {
+        "boards": 9,
+        "labels": 87,
+        "accepted": 9,
+        "first_correct": 9,
+        "emitted": 87,
+        "correct": 87,
+        "solved": 9,
+        "wrong_boards": 0,
+        "abstentions": {},
+        "read_ms": {
+          "p50": 10.256,
+          "p95": 20.195
+        },
+        "lowest_score": 0.9719
+      },
+      "jigsaw": {
+        "boards": 9,
+        "labels": 87,
+        "accepted": 6,
+        "first_correct": 6,
+        "emitted": 39,
+        "correct": 39,
+        "solved": 6,
+        "wrong_boards": 0,
+        "abstentions": {
+          "symbol": 3
+        },
+        "read_ms": {
+          "p50": 12.405,
+          "p95": 22.422
+        },
+        "lowest_score": 0.93974
+      },
+      "puzzle": {
+        "boards": 9,
+        "labels": 87,
+        "accepted": 9,
+        "first_correct": 9,
+        "emitted": 87,
+        "correct": 87,
+        "solved": 9,
+        "wrong_boards": 0,
+        "abstentions": {},
+        "read_ms": {
+          "p50": 9.744,
+          "p95": 17.57
+        },
+        "lowest_score": 0.98251
+      }
+    }
+  },
+  "synthetic": {
+    "per_kind": {
+      "puzzle": {
+        "boards": 324,
+        "labels": 3132,
+        "accepted": 321,
+        "first_correct": 321,
+        "emitted": 3084,
+        "correct": 3084,
+        "solved": 321,
+        "wrong_boards": 0,
+        "abstentions": {
+          "ambiguous": 3
+        },
+        "read_ms": {
+          "p50": 12.546,
+          "p95": 25.599
+        },
+        "lowest_score": 0.77467
+      },
+      "cards": {
+        "boards": 324,
+        "labels": 3132,
+        "accepted": 324,
+        "first_correct": 324,
+        "emitted": 3132,
+        "correct": 3132,
+        "solved": 324,
+        "wrong_boards": 0,
+        "abstentions": {},
+        "read_ms": {
+          "p50": 12.38,
+          "p95": 20.883
+        },
+        "lowest_score": 0.8203
+      },
+      "jigsaw": {
+        "boards": 324,
+        "labels": 3132,
+        "accepted": 317,
+        "first_correct": 317,
+        "emitted": 3020,
+        "correct": 3004,
+        "solved": 312,
+        "wrong_boards": 5,
+        "abstentions": {
+          "ambiguous": 7
+        },
+        "read_ms": {
+          "p50": 23.938,
+          "p95": 76.641
+        },
+        "lowest_score": 0.95406
+      }
+    },
+    "by_effect": {
+      "puzzle_native": {
+        "boards": 108,
+        "labels": 1044,
+        "accepted": 107,
+        "first_correct": 107,
+        "emitted": 1028,
+        "correct": 1028,
+        "solved": 107,
+        "wrong_boards": 0,
+        "abstentions": {
+          "ambiguous": 1
+        },
+        "read_ms": {
+          "p50": 9.587,
+          "p95": 15.732
+        },
+        "lowest_score": 0.93819
+      },
+      "puzzle_scaled_down": {
+        "boards": 108,
+        "labels": 1044,
+        "accepted": 107,
+        "first_correct": 107,
+        "emitted": 1028,
+        "correct": 1028,
+        "solved": 107,
+        "wrong_boards": 0,
+        "abstentions": {
+          "ambiguous": 1
+        },
+        "read_ms": {
+          "p50": 10.914,
+          "p95": 19.601
+        },
+        "lowest_score": 0.77467
+      },
+      "puzzle_scaled_up": {
+        "boards": 108,
+        "labels": 1044,
+        "accepted": 107,
+        "first_correct": 107,
+        "emitted": 1028,
+        "correct": 1028,
+        "solved": 107,
+        "wrong_boards": 0,
+        "abstentions": {
+          "ambiguous": 1
+        },
+        "read_ms": {
+          "p50": 17.725,
+          "p95": 27.376
+        },
+        "lowest_score": 0.83804
+      },
+      "cards_native": {
+        "boards": 108,
+        "labels": 1044,
+        "accepted": 108,
+        "first_correct": 108,
+        "emitted": 1044,
+        "correct": 1044,
+        "solved": 108,
+        "wrong_boards": 0,
+        "abstentions": {},
+        "read_ms": {
+          "p50": 12.295,
+          "p95": 18.256
+        },
+        "lowest_score": 0.92455
+      },
+      "cards_scaled_down": {
+        "boards": 108,
+        "labels": 1044,
+        "accepted": 108,
+        "first_correct": 108,
+        "emitted": 1044,
+        "correct": 1044,
+        "solved": 108,
+        "wrong_boards": 0,
+        "abstentions": {},
+        "read_ms": {
+          "p50": 10.036,
+          "p95": 18.23
+        },
+        "lowest_score": 0.87147
+      },
+      "cards_scaled_up": {
+        "boards": 108,
+        "labels": 1044,
+        "accepted": 108,
+        "first_correct": 108,
+        "emitted": 1044,
+        "correct": 1044,
+        "solved": 108,
+        "wrong_boards": 0,
+        "abstentions": {},
+        "read_ms": {
+          "p50": 14.763,
+          "p95": 22.872
+        },
+        "lowest_score": 0.8203
+      },
+      "jigsaw_native": {
+        "boards": 108,
+        "labels": 1044,
+        "accepted": 104,
+        "first_correct": 104,
+        "emitted": 980,
+        "correct": 980,
+        "solved": 104,
+        "wrong_boards": 0,
+        "abstentions": {
+          "ambiguous": 4
+        },
+        "read_ms": {
+          "p50": 22.249,
+          "p95": 73.384
+        },
+        "lowest_score": 0.95406
+      },
+      "jigsaw_scaled_down": {
+        "boards": 108,
+        "labels": 1044,
+        "accepted": 108,
+        "first_correct": 108,
+        "emitted": 1044,
+        "correct": 1030,
+        "solved": 104,
+        "wrong_boards": 4,
+        "abstentions": {},
+        "read_ms": {
+          "p50": 23.543,
+          "p95": 67.466
+        },
+        "lowest_score": 0.95797
+      },
+      "jigsaw_scaled_up": {
+        "boards": 108,
+        "labels": 1044,
+        "accepted": 105,
+        "first_correct": 105,
+        "emitted": 996,
+        "correct": 994,
+        "solved": 104,
+        "wrong_boards": 1,
+        "abstentions": {
+          "ambiguous": 3
+        },
+        "read_ms": {
+          "p50": 30.255,
+          "p95": 85.156
+        },
+        "lowest_score": 0.95549
+      }
+    },
+    "by_family": {
+      "puzzle_curves": {
+        "boards": 72,
+        "labels": 696,
+        "accepted": 72,
+        "first_correct": 72,
+        "emitted": 696,
+        "correct": 696,
+        "solved": 72,
+        "wrong_boards": 0,
+        "abstentions": {},
+        "read_ms": {
+          "p50": 13.607,
+          "p95": 28.487
+        },
+        "lowest_score": 0.77467
+      },
+      "puzzle_terrain": {
+        "boards": 72,
+        "labels": 696,
+        "accepted": 72,
+        "first_correct": 72,
+        "emitted": 696,
+        "correct": 696,
+        "solved": 72,
+        "wrong_boards": 0,
+        "abstentions": {},
+        "read_ms": {
+          "p50": 11.676,
+          "p95": 22.725
+        },
+        "lowest_score": 0.90406
+      },
+      "puzzle_glass": {
+        "boards": 72,
+        "labels": 696,
+        "accepted": 72,
+        "first_correct": 72,
+        "emitted": 696,
+        "correct": 696,
+        "solved": 72,
+        "wrong_boards": 0,
+        "abstentions": {},
+        "read_ms": {
+          "p50": 12.541,
+          "p95": 27.072
+        },
+        "lowest_score": 0.80421
+      },
+      "puzzle_poster": {
+        "boards": 72,
+        "labels": 696,
+        "accepted": 69,
+        "first_correct": 69,
+        "emitted": 648,
+        "correct": 648,
+        "solved": 69,
+        "wrong_boards": 0,
+        "abstentions": {
+          "ambiguous": 3
+        },
+        "read_ms": {
+          "p50": 12.767,
+          "p95": 23.674
+        },
+        "lowest_score": 0.89983
+      },
+      "puzzle_solid": {
+        "boards": 36,
+        "labels": 348,
+        "accepted": 36,
+        "first_correct": 36,
+        "emitted": 348,
+        "correct": 348,
+        "solved": 36,
+        "wrong_boards": 0,
+        "abstentions": {},
+        "read_ms": {
+          "p50": 11.386,
+          "p95": 20.782
+        },
+        "lowest_score": 0.8174
+      },
+      "cards_symbols": {
+        "boards": 324,
+        "labels": 3132,
+        "accepted": 324,
+        "first_correct": 324,
+        "emitted": 3132,
+        "correct": 3132,
+        "solved": 324,
+        "wrong_boards": 0,
+        "abstentions": {},
+        "read_ms": {
+          "p50": 12.38,
+          "p95": 20.883
+        },
+        "lowest_score": 0.8203
+      },
+      "jigsaw_curves": {
+        "boards": 90,
+        "labels": 870,
+        "accepted": 90,
+        "first_correct": 90,
+        "emitted": 870,
+        "correct": 870,
+        "solved": 90,
+        "wrong_boards": 0,
+        "abstentions": {},
+        "read_ms": {
+          "p50": 24.146,
+          "p95": 76.34
+        },
+        "lowest_score": 0.97984
+      },
+      "jigsaw_terrain": {
+        "boards": 72,
+        "labels": 696,
+        "accepted": 72,
+        "first_correct": 72,
+        "emitted": 696,
+        "correct": 696,
+        "solved": 72,
+        "wrong_boards": 0,
+        "abstentions": {},
+        "read_ms": {
+          "p50": 24.504,
+          "p95": 79.325
+        },
+        "lowest_score": 0.99852
+      },
+      "jigsaw_glass": {
+        "boards": 90,
+        "labels": 870,
+        "accepted": 89,
+        "first_correct": 89,
+        "emitted": 854,
+        "correct": 854,
+        "solved": 89,
+        "wrong_boards": 0,
+        "abstentions": {
+          "ambiguous": 1
+        },
+        "read_ms": {
+          "p50": 24.952,
+          "p95": 78.571
+        },
+        "lowest_score": 0.95549
+      },
+      "jigsaw_poster": {
+        "boards": 72,
+        "labels": 696,
+        "accepted": 66,
+        "first_correct": 66,
+        "emitted": 600,
+        "correct": 584,
+        "solved": 61,
+        "wrong_boards": 5,
+        "abstentions": {
+          "ambiguous": 6
+        },
+        "read_ms": {
+          "p50": 23.451,
+          "p95": 72.881
+        },
+        "lowest_score": 0.95406
+      }
+    },
+    "by_size": {
+      "puzzle_2": {
+        "boards": 108,
+        "labels": 432,
+        "accepted": 108,
+        "first_correct": 108,
+        "emitted": 432,
+        "correct": 432,
+        "solved": 108,
+        "wrong_boards": 0,
+        "abstentions": {},
+        "read_ms": {
+          "p50": 9.442,
+          "p95": 20.323
+        },
+        "lowest_score": 0.90437
+      },
+      "puzzle_3": {
+        "boards": 108,
+        "labels": 972,
+        "accepted": 108,
+        "first_correct": 108,
+        "emitted": 972,
+        "correct": 972,
+        "solved": 108,
+        "wrong_boards": 0,
+        "abstentions": {},
+        "read_ms": {
+          "p50": 11.606,
+          "p95": 20.675
+        },
+        "lowest_score": 0.84906
+      },
+      "puzzle_4": {
+        "boards": 108,
+        "labels": 1728,
+        "accepted": 105,
+        "first_correct": 105,
+        "emitted": 1680,
+        "correct": 1680,
+        "solved": 105,
+        "wrong_boards": 0,
+        "abstentions": {
+          "ambiguous": 3
+        },
+        "read_ms": {
+          "p50": 15.905,
+          "p95": 27.507
+        },
+        "lowest_score": 0.77467
+      },
+      "cards_2": {
+        "boards": 108,
+        "labels": 432,
+        "accepted": 108,
+        "first_correct": 108,
+        "emitted": 432,
+        "correct": 432,
+        "solved": 108,
+        "wrong_boards": 0,
+        "abstentions": {},
+        "read_ms": {
+          "p50": 8.453,
+          "p95": 14.717
+        },
+        "lowest_score": 0.8203
+      },
+      "cards_3": {
+        "boards": 108,
+        "labels": 972,
+        "accepted": 108,
+        "first_correct": 108,
+        "emitted": 972,
+        "correct": 972,
+        "solved": 108,
+        "wrong_boards": 0,
+        "abstentions": {},
+        "read_ms": {
+          "p50": 12.682,
+          "p95": 17.645
+        },
+        "lowest_score": 0.91353
+      },
+      "cards_4": {
+        "boards": 108,
+        "labels": 1728,
+        "accepted": 108,
+        "first_correct": 108,
+        "emitted": 1728,
+        "correct": 1728,
+        "solved": 108,
+        "wrong_boards": 0,
+        "abstentions": {},
+        "read_ms": {
+          "p50": 15.482,
+          "p95": 23.276
+        },
+        "lowest_score": 0.89481
+      },
+      "jigsaw_2": {
+        "boards": 108,
+        "labels": 432,
+        "accepted": 108,
+        "first_correct": 108,
+        "emitted": 432,
+        "correct": 432,
+        "solved": 108,
+        "wrong_boards": 0,
+        "abstentions": {},
+        "read_ms": {
+          "p50": 10.953,
+          "p95": 17.909
+        },
+        "lowest_score": 0.95406
+      },
+      "jigsaw_3": {
+        "boards": 108,
+        "labels": 972,
+        "accepted": 108,
+        "first_correct": 108,
+        "emitted": 972,
+        "correct": 972,
+        "solved": 108,
+        "wrong_boards": 0,
+        "abstentions": {},
+        "read_ms": {
+          "p50": 24.409,
+          "p95": 35.955
+        },
+        "lowest_score": 0.99668
+      },
+      "jigsaw_4": {
+        "boards": 108,
+        "labels": 1728,
+        "accepted": 101,
+        "first_correct": 101,
+        "emitted": 1616,
+        "correct": 1600,
+        "solved": 96,
+        "wrong_boards": 5,
+        "abstentions": {
+          "ambiguous": 7
+        },
+        "read_ms": {
+          "p50": 61.176,
+          "p95": 92.37
+        },
+        "lowest_score": 0.95549
+      }
+    }
+  },
+  "sequences": {
+    "puzzle_2": {
+      "done": 8,
+      "moves": 32,
+      "frames": 40,
+      "frame_ms": {
+        "p50": 33.975,
+        "p95": 49.223
+      }
+    },
+    "puzzle_3": {
+      "done": 8,
+      "moves": 72,
+      "frames": 80,
+      "frame_ms": {
+        "p50": 39.396,
+        "p95": 64.093
+      }
+    },
+    "puzzle_4": {
+      "done": 7,
+      "moves": 112,
+      "ambiguous": 1,
+      "frames": 120,
+      "frame_ms": {
+        "p50": 44.276,
+        "p95": 74.617
+      }
+    },
+    "cards_2": {
+      "done": 8,
+      "moves": 32,
+      "frames": 40,
+      "frame_ms": {
+        "p50": 25.178,
+        "p95": 36.608
+      }
+    },
+    "cards_3": {
+      "done": 8,
+      "moves": 72,
+      "frames": 80,
+      "frame_ms": {
+        "p50": 33.001,
+        "p95": 51.886
+      }
+    },
+    "cards_4": {
+      "done": 8,
+      "moves": 128,
+      "frames": 136,
+      "frame_ms": {
+        "p50": 40.167,
+        "p95": 60.078
+      }
+    },
+    "jigsaw_2": {
+      "done": 8,
+      "moves": 32,
+      "frames": 40,
+      "frame_ms": {
+        "p50": 26.916,
+        "p95": 36.855
+      }
+    },
+    "jigsaw_3": {
+      "done": 8,
+      "moves": 72,
+      "frames": 80,
+      "frame_ms": {
+        "p50": 32.605,
+        "p95": 45.406
+      }
+    },
+    "jigsaw_4": {
+      "done": 8,
+      "moves": 128,
+      "frames": 136,
+      "frame_ms": {
+        "p50": 42.265,
+        "p95": 63.436
+      }
+    }
+  },
+  "sample": "test",
+  "photographs": {
+    "all": {
+      "boards": 180,
+      "labels": 1740,
+      "accepted": 170,
+      "first_correct": 170,
+      "emitted": 1647,
+      "correct": 1647,
+      "solved": 170,
+      "wrong_boards": 0,
+      "abstentions": {
+        "seams": 2,
+        "ambiguous": 8
+      },
+      "read_ms": {
+        "p50": 23.936,
+        "p95": 94.849
+      },
+      "lowest_score": 0.90636
+    },
+    "by_size": {
+      "2": {
+        "boards": 60,
+        "labels": 240,
+        "accepted": 55,
+        "first_correct": 55,
+        "emitted": 220,
+        "correct": 220,
+        "solved": 55,
+        "wrong_boards": 0,
+        "abstentions": {
+          "ambiguous": 4,
+          "seams": 1
+        },
+        "read_ms": {
+          "p50": 10.788,
+          "p95": 22.508
+        },
+        "lowest_score": 0.90884
+      },
+      "3": {
+        "boards": 60,
+        "labels": 540,
+        "accepted": 59,
+        "first_correct": 59,
+        "emitted": 531,
+        "correct": 531,
+        "solved": 59,
+        "wrong_boards": 0,
+        "abstentions": {
+          "ambiguous": 1
+        },
+        "read_ms": {
+          "p50": 23.791,
+          "p95": 46.987
+        },
+        "lowest_score": 0.90636
+      },
+      "4": {
+        "boards": 60,
+        "labels": 960,
+        "accepted": 56,
+        "first_correct": 56,
+        "emitted": 896,
+        "correct": 896,
+        "solved": 56,
+        "wrong_boards": 0,
+        "abstentions": {
+          "seams": 1,
+          "ambiguous": 3
+        },
+        "read_ms": {
+          "p50": 52.23,
+          "p95": 111.748
+        },
+        "lowest_score": 0.96898
+      }
+    },
+    "unguarded_correct_with_oracle_crops": {
+      "colour": 153,
+      "neural": 177
+    }
+  }
+}
