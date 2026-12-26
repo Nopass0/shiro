@@ -94,7 +94,7 @@ def batches(sources, device, limit=0, acting=False):
     return buckets, digests
 
 
-def loss(model, batch, gen, device, training=False):
+def loss(model, batch, gen, device, training=False, pitch_basis=None, teaching=0.0):
     ids, hints, style, durations, valid, indices, phase, mask, mel = batch
     mel = mel.float()
     b = len(ids)
@@ -106,9 +106,31 @@ def loss(model, batch, gen, device, training=False):
     ) / b
     t = t.reshape(b, 1, 1)
     noise = torch.randn(mel.shape, generator=gen, device=device)
+    curves = None
+    if pitch_basis is not None:
+        from .intonation import hints as target
+
+        y = target(mel, mask, pitch_basis)
+        blend = (
+            torch.rand((b, 1, 1), generator=gen, device=device) * teaching
+            if training
+            else 0.0
+        )
+        curves = y, blend
     with torch.autocast("cuda", dtype=torch.bfloat16, enabled=device == "cuda"):
-        d, guess, v = model(
-            ids, hints, style, durations, valid, indices, phase, mask, mel, t, noise
+        d, guess, v, *extra = model(
+            ids,
+            hints,
+            style,
+            durations,
+            valid,
+            indices,
+            phase,
+            mask,
+            mel,
+            t,
+            noise,
+            curves,
         )
     delta = (d.float() - durations) * valid.squeeze(-1)
     pred_ms = (
@@ -122,6 +144,15 @@ def loss(model, batch, gen, device, training=False):
     diff = v.float() if model.config["residual"] else v.float() + noise - mel
     flow = (diff.square().reshape(b, -1, 100) * mask).sum() / (100 * mask.sum())
     total = flow + 0.55 * prior + 0.55 * timing + 0.18 * clock
+    if curves is not None:
+        difference = extra[0] - y
+        active = mask[:, ::2]
+        term = (difference.abs() * active).sum() / (active.sum() * 4)
+        shape = (difference.diff(dim=1).abs() * active[:, 1:]).sum() / (
+            active[:, 1:].sum() * 4
+        )
+        total = total + 0.18 * term + 0.05 * shape
+        return torch.stack([total, flow, prior, timing, clock, term, shape])
     return torch.stack([total, flow, prior, timing, clock])
 
 
@@ -159,6 +190,12 @@ def train(a):
     )
     if a.acting:
         net.add_delivery()
+    if a.melody:
+        net.add_melody()
+        net.to(device)
+    from .intonation import basis
+
+    pitch = basis(device) if net.config.get("melody") else None
     data, digests = batches(a.source, device, a.limit, net.config.get("acting", False))
     ema = copy.deepcopy(net).eval().requires_grad_(False)
     params = list(net.parameters())
@@ -202,7 +239,15 @@ def train(a):
             for group in opt.param_groups:
                 group["lr"] = lr
             opt.zero_grad(set_to_none=True)
-            metrics = loss(net, batch, gen, device, True)
+            metrics = loss(
+                net,
+                batch,
+                gen,
+                device,
+                True,
+                pitch,
+                max(0.0, min(1.0, (1.0 - step / a.steps) * 2.0 - 0.4)),
+            )
             metrics[0].backward()
             torch.nn.utils.clip_grad_norm_(params, 1.0)
             opt.step()
@@ -216,7 +261,7 @@ def train(a):
             test = (
                 torch.stack(
                     [
-                        len(b[0]) * loss(ema, b, testgen, device)
+                        len(b[0]) * loss(ema, b, testgen, device, pitch_basis=pitch)
                         for b in epoch(data["valid"], a.batch, rng, False)
                     ]
                 ).sum(0)
@@ -289,6 +334,7 @@ def main():
     p.add_argument("--limit", type=int, default=0)
     p.add_argument("--init", type=Path)
     p.add_argument("--acting", action="store_true")
+    p.add_argument("--melody", action="store_true")
     p.add_argument("--residual", action="store_true")
     p.add_argument("--keep", type=int, nargs="*", default=[])
     train(p.parse_args())

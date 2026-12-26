@@ -47,7 +47,7 @@ class Context(nn.Module):
 
 
 class Voice(nn.Module):
-    def __init__(self, width=192, depth=10, residual=False, acting=False):
+    def __init__(self, width=192, depth=10, residual=False, acting=False, melody=False):
         super().__init__()
         self.config = {"width": width, "depth": depth, "residual": residual}
         h = width
@@ -85,6 +85,19 @@ class Voice(nn.Module):
             )
         self.velocity = nn.Sequential(nn.LayerNorm(h), nn.Linear(h, 200))
 
+        if melody:
+            self.add_melody()
+
+    def add_melody(self):
+        if self.config.get("melody"):
+            return
+        h = self.config["width"]
+        self.config["melody"] = True
+        self.contour = nn.Sequential(nn.Linear(h, h), nn.SiLU(), nn.Linear(h, 4))
+        self.tune = nn.Sequential(nn.Linear(12, h), nn.SiLU(), nn.Linear(h, h))
+        self.tune[-1].weight.data.zero_()
+        self.tune[-1].bias.data.zero_()
+
     def add_delivery(self):
         if self.config.get("acting"):
             return
@@ -103,7 +116,7 @@ class Voice(nn.Module):
         x = self.norm(x) * valid
         return x, self.timing(x).squeeze(-1)
 
-    def condition(self, x, indices, phase, mask):
+    def condition(self, x, indices, phase, mask, curves=None):
         b = indices.size(0)
         features = torch.gather(x, 1, indices.unsqueeze(-1).expand(-1, -1, x.size(2)))
         both = torch.cat((features, phase), dim=-1) * mask
@@ -111,6 +124,18 @@ class Voice(nn.Module):
         for block in self.mid:
             h = block(h, mask[:, ::2])
         h = self.mid_norm(h) * mask[:, ::2]
+        if self.config.get("melody"):
+            estimate = self.contour(h).float()
+            curve = (
+                estimate
+                if curves is None
+                else curves[1] * curves[0] + (1 - curves[1]) * estimate
+            )
+            marks = curve[..., 0:1] * curve.new_tensor([1.0, 2.0, 4.0, 8.0])
+            detail = self.tune(torch.cat([curve, marks.sin(), marks.cos()], dim=-1))
+            h = h + detail * mask[:, ::2]
+            if curves is not None:
+                return h, self.guess(h), estimate
         return h, self.guess(h)
 
     def rotate(self, cond, spec, t, mask):
@@ -140,19 +165,31 @@ class Voice(nn.Module):
         return self.velocity(z)
 
     def forward(
-        self, ids, hints, style, durations, valid, indices, phase, mask, mel, t, noise
+        self,
+        ids,
+        hints,
+        style,
+        durations,
+        valid,
+        indices,
+        phase,
+        mask,
+        mel,
+        t,
+        noise,
+        curves=None,
     ):
         x, d = self.encode(ids, hints, style, valid)
-        cond, guess = self.condition(x, indices, phase, mask)
+        cond, guess, *additional = self.condition(x, indices, phase, mask, curves)
         if self.config["residual"]:
             y = (mel - guess.detach().float()) * 2
             state = (1 - t) * noise + t * y
             rot = self.rotate(cond, state, t, mask[:, ::2])
             target = ((1 - t) * y - t * noise) / (t.square() + (1 - t).square()).sqrt()
-            return d, guess, rot.float() - target
+            return d, guess, rot.float() - target, *additional
         state = (1 - t) * noise + t * mel
         v = self.predict(cond, state, t, mask[:, ::2])
-        return d, guess, v
+        return d, guess, v, *additional
 
 
 def load(path):
