@@ -102,6 +102,111 @@ def check(cancel):
         raise Cancelled()
 
 
+class CompactSpan(tuple):
+    """A small caption already padded up to its neighbouring icon."""
+
+    tight_crop = True
+
+
+def accelerator_patch(gray):
+    """Remove one short key underline from the *first* reader's crop.
+
+    Look for a disconnected horizontal stroke directly under the ink of a
+    single glyph. An underscore in the gap between words is not a shortcut.
+    The independent verification always reads the original pixels.
+    """
+    h, w = gray.shape
+    if not (10 <= h <= 28 and 14 <= w <= 220):
+        return None
+    bg = int(gray[0, w // 2])
+    ink = np.abs(gray.astype(np.int16) - bg) >= 90
+    isolated = ink[1:-1] & ~ink[:-2] & ~ink[2:]
+    for row in np.where(isolated.sum(axis=1) >= 5)[0] + 1:
+        if row < h * 0.60:
+            continue
+        edges = np.flatnonzero(np.diff(np.r_[False, isolated[row - 1], False]))
+        for x, end in edges.reshape(-1, 2):
+            length = end - x
+            if not 5 <= length <= min(h, w // 2) or np.any(ink[row + 1 :, x:end]):
+                continue
+            above = ink[: row - 1, x:end]
+            if (
+                np.count_nonzero(above.any(axis=0)) < 0.65 * length
+                or np.count_nonzero(above.any(axis=1)) < 4
+                or not np.any(above[-3:])
+            ):
+                continue
+            cleaned = gray.copy()
+            cleaned[row, x:end] = bg
+            return cleaned
+    return None
+
+
+def compact_lines(screen, gray, regular, limit):
+    """Recover small list rows that the edge detector joins via stacked icons.
+
+    Keep the complete text run, including digits separated by word spaces.
+    Only supplement missing regions. A subword cut from a larger line must
+    never become independent evidence for an exact caption.
+    """
+    import cv2
+
+    if limit <= 0:
+        return []
+    h, w = gray.shape
+    blue, green, red = cv2.split(screen)
+    chroma = cv2.subtract(
+        cv2.max(cv2.max(red, green), blue), cv2.min(cv2.min(red, green), blue)
+    )
+    neutral = cv2.inRange(chroma, 0, 47)
+    result = []
+    for low, high in ((0, 110), (155, 255)):
+        ink = cv2.bitwise_and(cv2.inRange(gray, low, high), neutral)
+        if cv2.countNonZero(ink) > h * w * 0.70:
+            continue
+        _, labels, stats, _ = cv2.connectedComponentsWithStats(ink, connectivity=8)
+        _, _, widths, heights, areas = stats.T
+        glyphs = (
+            (heights >= 3)
+            & (heights <= 17)
+            & (areas >= 3)
+            & (widths <= 30)
+            & (widths <= heights * 2.75)
+        )
+        glyphs[0] = False
+        joined = cv2.dilate(glyphs.astype(np.uint8)[labels], np.ones((3, 9), np.uint8))
+        contours, _ = cv2.findContours(
+            joined, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE
+        )
+        for contour in contours:
+            x, y, width, height = cv2.boundingRect(contour)
+            l, r = x + 4, x + width - 4
+            if not (8 <= height <= 19 and 13 <= r - l < height * 13):
+                continue
+            if x == 0 or y == 0 or x + width >= w or y + height >= h:
+                continue
+            # Reject a truncated suffix, including punctuation omitted by
+            # the size filter. A coloured leading icon may touch the row.
+            if np.any(ink[y : y + height, r : r + height]):
+                continue
+            lead = np.s_[y : y + height, max(0, l - height) : l]
+            icon = np.count_nonzero(chroma[lead] > 47) >= height
+            if np.any(ink[lead]) and not icon:
+                continue
+            if any(
+                v < y + height - 2
+                and b > y + 2
+                and min(r, end) - max(l, start) > (r - l) * 0.65
+                and not (icon and start < l - 5 and end <= r + 5)
+                for start, v, end, b in regular
+            ):
+                continue
+            result.append((l - 1, y - 1, r + 1, y + height + 1))
+            if len(result) >= limit:
+                return result
+    return result
+
+
 class Index:
     """One rolling frame of strings keyed by exact input to the CTC reader.
 
@@ -127,6 +232,9 @@ class Index:
         gray = cv2.cvtColor(screen, cv2.COLOR_BGR2GRAY)
         h, w = gray.shape
         boxes = lines(gray, self.limit + 1)
+        regular = len(boxes)
+        boxes.extend(compact_lines(screen, gray, boxes, self.limit + 1 - regular))
+        check(cancel)
         self.complete = len(boxes) <= self.limit
         if time.monotonic() - self.recent > 8.0:
             self.cache.clear()
@@ -139,8 +247,17 @@ class Index:
             items.append((box, key))
             if key not in self.cache:
                 fresh[key] = box
-        keys = list(fresh)
+        keys = []
         new = {}
+        for key, (x, y, r, b) in fresh.items():
+            if len(keys) % 16 == 0:
+                check(cancel)
+            cleaned = accelerator_patch(gray[y:b, x:r])
+            if cleaned is None:
+                keys.append(key)
+            else:
+                check(cancel)
+                new[key] = self.reader.read(cleaned, [(0, 0, r - x, b - y)])[0]
         for start in range(0, len(keys), 12):
             check(cancel)
             block = keys[start : start + 12]
@@ -148,11 +265,12 @@ class Index:
             new.update(zip(block, batch, strict=True))
         check(cancel)
         out, current = [], {}
-        for (x, y, r, b), key in items:
+        for n, ((x, y, r, b), key) in enumerate(items):
             s, score = new[key] if key in new else self.cache[key]
             current[key] = s, score
             if s and score >= 0.53:
-                out.append((x / w, y / h, r / w, b / h, s, score))
+                part = (x / w, y / h, r / w, b / h, s, score)
+                out.append(CompactSpan(part) if n >= regular else part)
         self.cache = current
         self.read_count = len(new)
         self.recent = time.monotonic()

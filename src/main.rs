@@ -486,7 +486,10 @@ impl eframe::App for App {
             self.state.shot = None;
             self.state.pix = false;
             self.state.status.clear();
-            self.state.warning = reason;
+            // A route can show its own review prompt while detaching.
+            if !reason.is_empty() {
+                self.state.warning = reason;
+            }
         }
         self.camera.tick(
             self.worker.as_ref(),

@@ -2,6 +2,7 @@
 //! only to reject an unsafe capture or click, never to locate a label.
 use super::*;
 use crate::watch::frame::{private_context, Frame, Hit, CHANGED};
+use crate::watch::practice::{self, MANUAL_OPEN};
 use std::time::{Duration, Instant};
 use windows::Win32::Foundation::WPARAM;
 
@@ -130,17 +131,86 @@ fn exposed(t: &Target, hit: &Hit) -> Result<POINT, String> {
     Ok(p)
 }
 
+// This check can only veto an exact, independently located RGB hit. Never
+// return a control's position or text to the model, UI, log, or the route.
+fn validate_open(
+    t: &Target,
+    goal: &str,
+    file: Option<&practice::Selection>,
+    point: POINT,
+) -> Result<(), String> {
+    if !practice::open(goal) {
+        return file
+            .is_none()
+            .then_some(())
+            .ok_or_else(|| MANUAL_OPEN.into());
+    }
+    let selection = file.ok_or(MANUAL_OPEN)?;
+    if !practice::available() || !practice::dialog(t) {
+        return Err(MANUAL_OPEN.into());
+    }
+    unsafe {
+        let dialog = hwnd(t);
+        let owner =
+            get(GetWindow(dialog, GW_OWNER).map_err(|_| MANUAL_OPEN)?).map_err(|_| MANUAL_OPEN)?;
+        if owner.pid != t.pid || !notepad::supports(&owner) {
+            return Err(MANUAL_OPEN.into());
+        }
+        let read = |id, expected: &str, under_cursor: bool| -> Result<String, String> {
+            let ctrl = GetDlgItem(Some(dialog), id).map_err(|_| MANUAL_OPEN)?;
+            let mut pid = 0;
+            GetWindowThreadProcessId(ctrl, Some(&mut pid));
+            if pid != t.pid
+                || GetParent(ctrl).ok() != Some(dialog)
+                || !class(ctrl).eq_ignore_ascii_case(expected)
+                || !IsWindowVisible(ctrl).as_bool()
+                || !IsWindowEnabled(ctrl).as_bool()
+                || password(ctrl)
+                || (under_cursor && WindowFromPoint(point) != ctrl)
+            {
+                return Err(MANUAL_OPEN.into());
+            }
+            let mut buf = [0u16; 88];
+            let mut len = 0;
+            if SendMessageTimeoutW(
+                ctrl,
+                WM_GETTEXT,
+                WPARAM(buf.len()),
+                LPARAM(buf.as_mut_ptr() as isize),
+                SMTO_ABORTIFHUNG | SMTO_BLOCK | SMTO_ERRORONEXIT,
+                70,
+                Some(&mut len),
+            )
+            .0 == 0
+                || len == 0
+                || len >= buf.len() - 1
+            {
+                return Err(MANUAL_OPEN.into());
+            }
+            String::from_utf16(&buf[..len]).map_err(|_| MANUAL_OPEN.into())
+        };
+        let button = read(1, "Button", true)?;
+        if button.strip_prefix('&').unwrap_or(&button).to_lowercase() != goal.to_lowercase()
+            || !selection.matches(t, &read(0x047c, "ComboBoxEx32", false)?)
+        {
+            return Err(MANUAL_OPEN.into());
+        }
+    }
+    Ok(())
+}
+
 pub(crate) fn watch_click(
     t: &Target,
     goal: &str,
     hit: &Hit,
     proof: &Frame,
+    file: Option<&practice::Selection>,
     stop: &Halt,
     pressed: Instant,
 ) -> Result<(), String> {
     proof.validate(goal, hit)?;
     guard(t, stop)?;
-    exposed(t, hit)?;
+    validate_open(t, goal, file, exposed(t, hit)?)?;
     foreground_target(t, stop)?;
     live(t, stop)?;
     let before = watch_capture(t, stop)?;
@@ -158,6 +228,8 @@ pub(crate) fn watch_click(
     if !proof.same(&fresh, Some(hit.bounds)) {
         return Err(CHANGED.into());
     }
+    live(t, stop)?;
+    validate_open(t, goal, file, p)?;
     let mut cursor = POINT::default();
     if pressed.elapsed() > Duration::from_millis(1300)
         || fresh.at.elapsed() > Duration::from_millis(450)

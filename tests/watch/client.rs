@@ -510,3 +510,247 @@ fn identical_frames_keep_texture_but_f10_still_expires() {
     s.next(image(0, 53));
     assert!(s.request(TAG + 3, 1).is_some());
 }
+
+fn routed() -> Watch {
+    let mut w = Watch::default();
+    let mut route = route::Route::default();
+    route.text = "Каталог\nИмя | Name".into();
+    route.plan().unwrap();
+    assert!(route.select(1, 1));
+    w.route = Some(route);
+    w.open = true;
+    w.permit = true;
+    w.begin(window(), &Context::default());
+    assert_eq!(w.session.as_ref().unwrap().goal, GOAL);
+    w
+}
+
+#[test]
+fn route_requires_new_evidence_after_each_separate_keypress() {
+    let mut w = routed();
+    let old = w.stream;
+    w.session = Some(start());
+    w.session.as_mut().unwrap().clicked = Some(Instant::now());
+    w.after_click(None, Receipt::Step(route::Change::Stable));
+    assert!(w.active() && w.permit && w.stream > old);
+    let s = w.session.as_ref().unwrap();
+    assert_eq!(s.goal, "Name");
+    assert!(s.latest.is_none() && s.evidence.is_none() && s.pending.is_none());
+    assert!(s.confirmation(Instant::now()).is_none());
+    w.approve(Instant::now(), None);
+    assert!(w.session.as_ref().unwrap().clicked.is_none());
+    let mut stale = answer(w.seq);
+    stale["stream"] = json!(old);
+    w.receive(&stale, None);
+    assert!(w.session.as_ref().unwrap().evidence.is_none());
+    w.session.as_mut().unwrap().clicked = Some(Instant::now());
+    w.after_click(None, Receipt::Step(route::Change::Stable));
+    assert!(w.open && !w.active() && !w.permit && w.route.as_ref().unwrap().complete());
+    w.permit = true;
+    w.begin(window(), &Context::default());
+    assert!(!w.active() && !w.permit);
+}
+
+#[test]
+fn f8_retains_the_list_but_revokes_every_capture_and_click_permission() {
+    let mut w = routed();
+    let mut next = window();
+    next.handle += 1;
+    w.session = Some(start());
+    w.reselect(None);
+    assert!(w.open && !w.active() && !w.permit && w.route.is_some());
+    w.begin(next.clone(), &Context::default());
+    assert!(!w.active());
+    w.permit = true;
+    w.begin(next.clone(), &Context::default());
+    assert!(w.active());
+    w.session.as_mut().unwrap().clicked = Some(Instant::now());
+    w.reselect(None);
+    assert!(w.route.as_ref().unwrap().needs_review);
+    w.permit = true;
+    w.begin(next.clone(), &Context::default());
+    assert!(!w.active() && !w.permit);
+    w.route.as_mut().unwrap().review(false);
+    w.permit = true;
+    w.begin(next.clone(), &Context::default());
+    assert!(w.active());
+    w.emergency().interrupt();
+    w.tick(&Context::default(), None, Some(&next));
+    assert!(!w.open && !w.active() && w.route.is_none());
+}
+
+#[test]
+fn a_rejected_preflight_and_a_lost_post_click_frame_are_distinct() {
+    for cause in [
+        route::Change::Unclear,
+        route::Change::Detached,
+        route::Change::Stable,
+    ] {
+        let mut w = routed();
+        w.session.as_mut().unwrap().clicked = Some(Instant::now());
+        if cause == route::Change::Stable {
+            // Simulate a hover race rejected during validation, before input.
+            w.reject(None, frame::CHANGED.into());
+        } else {
+            w.after_click(None, Receipt::Step(cause));
+        }
+        assert!(!w.active() && !w.permit);
+        let r = w.route.as_ref().unwrap();
+        assert_eq!(r.done(), 0);
+        assert_eq!(r.needs_review, cause != route::Change::Stable);
+        assert_eq!(w.take_detach().is_some(), cause != route::Change::Unclear);
+    }
+}
+
+#[test]
+fn route_editor_is_reachable_without_granting_frame_access() {
+    use crate::pages::layout_tests::{click, draw, fixture, text_rect};
+    use crate::Page;
+    for (x, y) in [(892., 832.), (1100., 780.)] {
+        let size = egui::vec2(x, y);
+        let (ctx, mut app) = fixture(Page::Desk);
+        app.state.target = Some(window());
+        app.state.pix = false;
+        app.feed.open = true;
+        let _ = draw(&ctx, &mut app, size, vec![]);
+        let out = draw(&ctx, &mut app, size, vec![]);
+        click(&ctx, &mut app, size, text_rect(&out, "Маршрут").center());
+        assert!(app.feed.route.is_some() && !app.feed.permit);
+        app.feed.route.as_mut().unwrap().text = "Имя | Name\nСписок".into();
+        let out = draw(&ctx, &mut app, size, vec![]);
+        click(
+            &ctx,
+            &mut app,
+            size,
+            text_rect(&out, "Проверить список").center(),
+        );
+        let out = draw(&ctx, &mut app, size, vec![]);
+        text_rect(&out, "Начать просмотр");
+        text_rect(
+            &out,
+            "Разрешить кадры этого окна до конца маршрута или остановки",
+        );
+        assert!(!app.feed.active() && !app.feed.permit);
+        app.feed.permit = true;
+        click(&ctx, &mut app, size, text_rect(&out, "Name").center());
+        assert_eq!(app.feed.route.as_ref().unwrap().goal(), Some("Name"));
+        assert!(!app.feed.active() && !app.feed.permit && !app.state.pix);
+        app.emergency_stop();
+        assert!(app.feed.route.is_none() && !app.feed.open);
+    }
+}
+
+#[test]
+fn changed_pixels_discard_keypress_and_all_previous_evidence() {
+    let mut s = start();
+    let old = Instant::now();
+    s.clicked = Some(old);
+    s.evidence.as_mut().unwrap().shown = Some(old);
+    let fresh = image(0, 42);
+    s.recheck(fresh.clone());
+    assert!(s.rechecked && s.clicked.is_none() && s.pending.is_none());
+    assert_eq!(s.goal, GOAL);
+    assert!(s.evidence.is_none() && s.texture.is_none());
+    assert!(Arc::ptr_eq(s.latest.as_ref().unwrap(), &fresh));
+    assert!(s.confirmation(old).is_none());
+    assert!(s.request(TAG + 2, 2).is_some());
+    let mut answer = answer(TAG + 2);
+    answer["bbox"] = json!([0.305, 0.28, 0.465, 0.38]);
+    s.receive(&answer).unwrap();
+    assert!(s.confirmation(old).is_none());
+    s.evidence.as_mut().unwrap().shown = Some(Instant::now());
+    assert!(s.confirmation(old).is_none());
+    assert!(s.confirmation(Instant::now()).is_some());
+}
+
+#[test]
+fn manual_open_never_accepts_f10_even_on_an_exact_high_confidence_hit() {
+    for goal in ["Open", "Открыть"] {
+        let mut w = routed();
+        let mut s = Session::new(window(), goal.into());
+        s.next(image(0, 0));
+        s.request(TAG + 1, 1).unwrap();
+        let mut v = answer(TAG + 1);
+        v["label"] = json!(goal);
+        s.receive(&v).unwrap();
+        let e = s.evidence.as_mut().unwrap();
+        assert!(matches!(e.answer, Answer::Found(_)));
+        e.shown = Some(Instant::now());
+        assert!(s.manual() && s.confirmation(Instant::now()).is_none());
+        w.session = Some(s);
+        w.approve(Instant::now(), None);
+        assert!(w.session.as_ref().unwrap().clicked.is_none());
+        assert!(w.note.contains("вручную"));
+    }
+}
+
+#[test]
+fn a_manual_step_a_recheck_and_f8_cannot_grant_practice_open() {
+    let dialog = Target {
+        app: "notepad.exe".into(),
+        class: "#32770".into(),
+        title: "Open".into(),
+        ..window()
+    };
+    let mut w = routed();
+    let r = w.route.as_mut().unwrap();
+    r.text = "PLAN.TXT\nOpen".into();
+    r.plan().unwrap();
+    r.receipt(route::Change::Unclear);
+    r.review(true);
+    w.reselect(None);
+    w.permit = true;
+    w.begin(dialog.clone(), &Context::default());
+    let s = w.session.as_mut().unwrap();
+    assert!(s.manual());
+    s.selected = practice::Selection::new(&dialog, "PLAN.TXT");
+    assert!(!s.manual());
+    s.recheck(image(0, 0));
+    assert!(s.manual());
+    s.selected = practice::Selection::new(&dialog, "PLAN.TXT");
+    w.reselect(None);
+    w.permit = true;
+    w.begin(dialog.clone(), &Context::default());
+    assert!(w.session.as_ref().unwrap().manual());
+    let s = w.session.as_mut().unwrap();
+    s.selected = practice::Selection::new(&dialog, "PLAN.TXT");
+    s.clicked = Some(Instant::now());
+    w.reject(None, practice::MANUAL_OPEN.into());
+    let r = w.route.as_ref().unwrap();
+    assert_eq!(r.done(), 1);
+    assert!(!r.needs_review);
+}
+
+#[test]
+fn an_open_dialog_disappearing_or_repainting_never_proves_the_file_opened() {
+    for response in [
+        route::Change::Detached,
+        route::Change::Stable,
+        route::Change::Unclear,
+    ] {
+        let dialog = Target {
+            app: "notepad.exe".into(),
+            class: "#32770".into(),
+            title: "Открытие файла".into(),
+            ..window()
+        };
+        let mut w = routed();
+        let r = w.route.as_mut().unwrap();
+        r.text = "PLAN.TXT\nОткрыть".into();
+        r.plan().unwrap();
+        r.receipt(route::Change::Stable);
+        let mut s = Session::new(dialog.clone(), "Открыть".into());
+        s.selected = practice::Selection::new(&dialog, "PLAN.TXT");
+        assert!(s.selected.is_some());
+        s.clicked = Some(Instant::now());
+        w.session = Some(s);
+        w.after_click(None, Receipt::Step(response));
+        assert!(w.open && !w.active() && !w.permit);
+        assert!(w.note.contains("Проверь"));
+        assert_eq!(w.take_detach(), Some(String::new()));
+        let r = w.route.as_mut().unwrap();
+        assert!(r.needs_review && !r.complete() && r.done() == 1);
+        r.review(true);
+        assert!(r.complete());
+    }
+}

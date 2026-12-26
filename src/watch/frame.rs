@@ -68,6 +68,29 @@ pub(crate) fn valid_query(s: &str) -> bool {
         && !s.chars().any(|c|c.is_control()|| matches!(c,'\u{061c}'|'\u{200b}'..='\u{200f}'|'\u{202a}'..='\u{202e}'|'\u{2060}'..='\u{2069}'|'\u{feff}'))
 }
 pub(super) fn forbidden(s: &str) -> bool {
+    let lowercase = s.to_lowercase();
+    if s.contains(['\\', '/', ':'])
+        || lowercase.split('.').skip(1).any(|extension| {
+            matches!(
+                extension.trim(),
+                "exe"
+                    | "com"
+                    | "cmd"
+                    | "bat"
+                    | "msi"
+                    | "ps1"
+                    | "vbs"
+                    | "js"
+                    | "scr"
+                    | "url"
+                    | "lnk"
+                    | "hta"
+                    | "msc"
+            )
+        })
+    {
+        return true;
+    }
     let v = flat(s);
     if private_context(s) || v.chars().count() < 3 || v.chars().all(|c| c.is_numeric()) {
         return true;
@@ -93,6 +116,7 @@ pub(super) fn forbidden(s: &str) -> bool {
             | "выполнить"
             | "разрешить"
             | "открыть"
+            | "open"
             | "выход"
             | "next"
             | "continue"
@@ -135,6 +159,7 @@ pub(super) fn forbidden(s: &str) -> bool {
         "выключ",
         "закрыть",
         "отключ",
+        "откры",
         "запусти",
         "загруз",
         "скачать",
@@ -183,6 +208,7 @@ pub(super) fn forbidden(s: &str) -> bool {
         "close",
         "start",
         "launch",
+        "open",
         "download",
         "upload",
         "install",
@@ -242,7 +268,7 @@ impl Frame {
             capture_ms: at.elapsed().as_millis().min(u32::MAX as u128) as u32,
         })
     }
-    fn region(&self, bounds: Bounds) -> Option<[u32; 4]> {
+    pub(super) fn region(&self, bounds: Bounds) -> Option<[u32; 4]> {
         let [l, t, r, b] = bounds;
         if !bounds.iter().all(|v| (0.0..=1.0).contains(v)) || r <= l || b <= t {
             return None;
@@ -272,8 +298,10 @@ impl Frame {
         if !valid_query(goal)
             || !valid_query(&hit.label)
             || phrase(&hit.label) != phrase(goal)
-            || forbidden(goal)
-            || forbidden(&hit.label)
+            // Exact Open captions may be highlighted in read-only mode.
+            // Dispatch also requires the capability checked in watch_click.
+            || ((forbidden(goal) || forbidden(&hit.label)) &&
+                !(super::practice::open(goal) && super::practice::open(&hit.label)))
             || !(0.80..=1.).contains(&hit.score)
             || self.region(hit.bounds).is_none()
         {

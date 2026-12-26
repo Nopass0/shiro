@@ -1,0 +1,355 @@
+{
+  "scope": "Isolated synthetic lab and Windows programs under Wine. No physical Windows test.",
+  "watch_repeated_shifts": {
+    "builds": "previous_release_sha256 and release_sha256 from optimized_client in watch-client.json. Both predate Route.",
+    "environment": "Same 1-CPU isolated WatchLab and Shiro as watch-client.json. Two fresh process launches per build, each with eight F2 rearrangements. Same view permission and same query throughout a run. Sample UI 1.10 s after each F2 command returns. No F10 in the timing series.",
+    "timing": "Client-reported round trip, from request after RGB packing until validated response. Does not include capture, polling lag or final paint.",
+    "order": [
+      "after-4",
+      "before-4",
+      "before-5",
+      "after-5",
+      "after-6"
+    ],
+    "excluded": "after-4 never started a stream, remained on the one-view permission form. Repeated as after-6. before-4 fourth observation had no completed response and a stale capture, so input was disabled at sampling time. It stays listed as null.",
+    "round_trip_ms": {
+      "before-4": [
+        152,
+        452,
+        164,
+        null,
+        220,
+        899,
+        144,
+        136
+      ],
+      "before-5": [
+        244,
+        132,
+        251,
+        121,
+        350,
+        253,
+        149,
+        115
+      ],
+      "after-5": [
+        117,
+        136,
+        216,
+        139,
+        122,
+        127,
+        140,
+        138
+      ],
+      "after-6": [
+        137,
+        152,
+        155,
+        120,
+        134,
+        113,
+        153,
+        161
+      ]
+    },
+    "before": {
+      "attempted": 16,
+      "ready_at_sampling": 15,
+      "median_ready_ms": 164
+    },
+    "after": {
+      "attempted": 16,
+      "ready_at_sampling": 16,
+      "median_ready_ms": 137.5
+    }
+  },
+  "route_test_conditions": {
+    "platform": "x86_64-pc-windows-gnullvm release and Windows Python worker in a dedicated Wine prefix. Synthetic files only. 1 CPU affinity for the client.",
+    "input": "The test harness places windows, enters the user list in Shiro, grants permission and sends individual function keys. Shiro alone gets the click point from the window pixels and performs the one approved action. The harness never supplies file row or Open coordinates to Shiro.",
+    "no_ui_automation_for_search": true,
+    "status": "Exploratory trials, not a representative success rate on Windows or arbitrary applications."
+  },
+  "earlier_real_app_trials": [
+    {
+      "app": "Wine Notepad, common file dialog, 96 dpi, 635x502",
+      "sha256": "df0069f77943f506026822b54917169bc2d0bf170f41dab02d5a49184f1ae663",
+      "labels": [
+        "Alpine",
+        "Catalog",
+        "Reports",
+        "Coral",
+        "ShiroList.txt"
+      ],
+      "distractors": [
+        "Catalog 117",
+        "Catalog 171"
+      ],
+      "approved_selects_confirmed_by_local_frame_change": 5,
+      "manual_step_credits": 0,
+      "reported_stale_approval_requiring_new_key": 1,
+      "notes": "Five separate selections. No Open action requested in this trial. A setup capture timed out and focus change required re-selection."
+    },
+    {
+      "app": "Wine Explorer, 96 dpi, 608x427, 44 synthetic entries",
+      "steps": [
+        "Reports",
+        "Coral"
+      ],
+      "events": [
+        "Reports outside the viewport. No click on premature F10.",
+        "Scrolled down 7 wheel ticks. Reports recognized in 118 ms. Preflight blocked a changed frame.",
+        "Selected the same window using F8 and repeated the consent. Reports recognized in 189 ms and selected.",
+        "Scrolled up 7 wheel ticks. Coral recognized in 275 ms. Two preflight vetoes."
+      ],
+      "observed_selects": 1,
+      "scope": "Before automatic reacquisition of the same window on a rejected preflight. This run did not finish.",
+      "capture_diagnostic": "4 of 9 adjacent static PrintWindow comparisons differed by 1133 pixels in the toolbar."
+    },
+    {
+      "app": "Wine Explorer, 96 dpi",
+      "sha256": "4bc2ca99d7dd67724977fa9243e2c3f81fff7a40181a483f4ce9aac1d786f6a1",
+      "steps": [
+        "Selected Alpine. Catalog displayed as a candidate.",
+        "Moved and resized Explorer from (902,52) 458x686 to (905,128) 442x428."
+      ],
+      "result": "Access revoked on geometry change. Step 2/5 remained pending and required fresh F8 and consent."
+    }
+  ],
+  "common_dialog_dpi_replay": {
+    "method": "Replay three actual Wine Notepad common dialog captures with the current Python Watch.locate and independent Camera.confirm. Confidence rounded to hundredths when safe, null means no action proposal. Distinct synthetic folder entries on each screen. No live input in this replay.",
+    "queries": [
+      "Catalog",
+      "Catalog 171",
+      "Reports",
+      "Open",
+      "Missing",
+      "Catalog 177"
+    ],
+    "expected": [
+      true,
+      true,
+      true,
+      true,
+      false,
+      false
+    ],
+    "rows": [
+      {
+        "dpi": 96,
+        "width": 635,
+        "height": 502,
+        "confidence": [
+          1.0,
+          1.0,
+          1.0,
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "dpi": 120,
+        "width": 749,
+        "height": 571,
+        "confidence": [
+          1.0,
+          0.99,
+          1.0,
+          0.87,
+          null,
+          null
+        ]
+      },
+      {
+        "dpi": 144,
+        "width": 874,
+        "height": 630,
+        "confidence": [
+          1.0,
+          1.0,
+          1.0,
+          null,
+          null,
+          null
+        ]
+      }
+    ],
+    "exact_positive_proposals": 10,
+    "positive_queries": 12,
+    "negative_rejections": 6,
+    "negative_queries": 6,
+    "limitations": "Open withheld at 96 and 144 DPI. No substitutions for mixed Latin/Cyrillic output. The standard release does not authorize an Open click, even on an exact OCR match."
+  },
+  "notepad_practice_initial": {
+    "sha256": "692371213a8294558aa8fa8bc8c28f30410d0f34e3f07ada8cf905e62413cc87",
+    "dpi": 120,
+    "dialog": [
+      749,
+      571
+    ],
+    "labels": [
+      "Catalog",
+      "PLAN.TXT",
+      "Open"
+    ],
+    "f10": 3,
+    "stable_changes": 2,
+    "manual_verification": 1,
+    "result": "The synthetic travel plan was opened in Wine Notepad. No save or other input to the document. Same file hash before and after. This run exposed a duplicate UI warning after losing the closed dialog."
+  },
+  "final_release": {
+    "sha256": "f64d75bb18e5da56f057a35c2f77792f5be93f3c1d340337c0ab0da50fc95198",
+    "lab": {
+      "dpi": 120,
+      "screen": [
+        1920,
+        1200
+      ],
+      "shiro": [
+        1123,
+        1080
+      ],
+      "common_dialog": [
+        749,
+        571
+      ]
+    },
+    "ordinary_notepad": {
+      "caption": "Open",
+      "manual_highlight": true,
+      "f10_clicks": 0,
+      "dialog_stayed_open": true,
+      "f9": "Preview stopped. Capture checkbox clear. F8 window remains selected."
+    },
+    "mismatch_notepad_practice": {
+      "requested": "PLAN.TXT",
+      "changed_field_to": "Summary.txt",
+      "open_confidence": 0.87,
+      "result": "The selected row had been confirmed. The test harness then changed the filename with Alt+N and keyboard input. A new F10 on Open failed its native field check. Dialog remained open. No step credit and capture revoked."
+    },
+    "positive_notepad_practice": {
+      "labels": [
+        "Catalog",
+        "PLAN.TXT",
+        "Open"
+      ],
+      "confidence": [
+        1,
+        0.99,
+        0.87
+      ],
+      "document_sha256_before_and_after": "c6dd478a5d6fb21f4cf7d63a7bad9ada90bef99cebdf41772d9f2c947b9f902e",
+      "successful_selections_per_run": 2,
+      "manual_document_checks_per_run": 1,
+      "runs": [
+        {
+          "f10": 6,
+          "clicks": 3,
+          "vetoes": 3,
+          "result": "One preflight veto on Catalog and one key without fresh evidence on each of PLAN.TXT and Open. Three accepted clicks. Document and hash matched."
+        },
+        {
+          "f10": 6,
+          "clicks": 3,
+          "vetoes": 3,
+          "result": "Three initial F10 attempts did not select Catalog during video capture. After reducing recorder priority, three fresh approvals completed the same route. The short clip started late and was discarded."
+        },
+        {
+          "f10": 4,
+          "clicks": 3,
+          "vetoes": 1,
+          "result": "One preflight veto on Catalog. A new green frame and fresh key selected the right folder. Two separate approvals selected PLAN.TXT and chose Open. Document and hash matched."
+        }
+      ],
+      "video": {
+        "name": "93-route.mp4",
+        "sha256": "dc20a1d530379e31603da323cc75518040cfb9d9d803c9f1e251559f279ba97e",
+        "duration_seconds": 41.8,
+        "frames": 162,
+        "resolution": [
+          1920,
+          1148
+        ],
+        "recording": "Final run in real time, no audio. X11 5 fps requested, variable actual rate. An external test harness supplies a separate F10 after a green indicator. This is not autonomous control."
+      }
+    },
+    "ordinary_wine_explorer": {
+      "geometry": [
+        759,
+        555
+      ],
+      "entries": 44,
+      "labels": [
+        "Reports",
+        "Coral"
+      ],
+      "events": [
+        "Premature F10 with Reports outside the viewport, no click.",
+        "Scrolled down 7 wheel ticks. Window responsiveness guard revoked access. New F8 and affirmative consent retained step 1.",
+        "Reports identified, one F10 selected exactly that row.",
+        "Scrolled up 7 ticks. Coral identified, separately approved and selected."
+      ],
+      "sample_displayed_response_ms": [
+        955,
+        340
+      ],
+      "confidence": [
+        1,
+        0.98
+      ],
+      "f10": 3,
+      "clicks": 2,
+      "stable_changes": 2,
+      "manual_step_credits": 0
+    },
+    "tests": {
+      "linux_rust_test_binary": {
+        "passed": 179,
+        "failed": 0,
+        "ignored": 24
+      },
+      "gnullvm_rust_test_binary_wine": {
+        "suite_filters": [
+          "watch::",
+          "camera::",
+          "file_copy::"
+        ],
+        "passed": 56,
+        "watch_passed": 25,
+        "ignored": 1,
+        "failed": 0,
+        "link_note": "Direct test linker emitted LNK4217 for log::MAX_LOG_LEVEL_FILTER. Release build was clean."
+      },
+      "pytest_route": {
+        "passed": 6,
+        "failed": 0
+      },
+      "extra_host_worker_ipc": {
+        "method": "Each ignored test run separately against the local worker with an empty temporary profile and 24 existing synthetic charts. No system input. Worker ms from one run per variant, not a causal speed estimate.",
+        "live": {
+          "approved_exact": 16,
+          "negatives_rejected": 8,
+          "first_ms": 1290,
+          "median_ms": 84,
+          "p95_ms": 541
+        },
+        "prepared": {
+          "approved_exact": 16,
+          "negatives_rejected": 8,
+          "prepare_ms": 259,
+          "first_ms": 138,
+          "median_ms": 101,
+          "p95_ms": 288
+        }
+      }
+    },
+    "limitations": [
+      "Only Wine, not physical Windows hardware.",
+      "Underlining, low resolution and small text may prevent matching.",
+      "The test harness uses an isolated local fixture. A filename by itself cannot prove directory locality. Therefore Open remains manual by default.",
+      "The final document was inspected visually and file hash compared externally. The dialog closing is not treated as proof."
+    ]
+  }
+}

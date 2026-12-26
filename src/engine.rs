@@ -658,7 +658,10 @@ impl App {
         self.copies.leave();
         self.letters.hide();
         let replacing_stream = self.feed.open;
-        self.feed.close(self.worker.as_ref());
+        self.feed.reselect(self.worker.as_ref());
+        if replacing_stream {
+            self.state.pix = false;
+        }
         if self.state.search.is_some() {
             self.stop();
         }

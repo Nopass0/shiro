@@ -82,8 +82,15 @@ class Camera:
             self.reader = OCR(self.base, threads=1)
         h, w = frame.shape[:2]
         boxes = []
-        for x, y, r, b, *_ in candidates:
-            pad = max(2, round(0.21 * (b - y) * h))
+        for candidate in candidates:
+            x, y, r, b, *_ = candidate
+            # Dense list captions already include a margin of background.
+            # Additional padding may turn an adjacent icon into a prefix.
+            pad = (
+                0
+                if getattr(candidate, "tight_crop", False)
+                else max(2, round(0.21 * (b - y) * h))
+            )
             boxes.append(
                 (
                     max(0, round(x * w) - pad),

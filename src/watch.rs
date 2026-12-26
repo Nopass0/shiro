@@ -1,7 +1,9 @@
 //! A private, explicitly started RGB feed from one selected window. One
-//! native capture at a time, one unresolved OCR request, one F10 at most.
+//! native capture at a time, one unresolved OCR request, one click per F10.
 //! The worker returns observations only. It has no access to input APIs.
 pub(crate) mod frame;
+pub(crate) mod practice;
+mod route;
 mod view;
 #[cfg(windows)]
 use crate::desktop::{watch_capture, watch_click};
@@ -39,15 +41,21 @@ fn watch_click(
     _goal: &str,
     _hit: &Hit,
     _proof: &Frame,
+    _file: Option<&practice::Selection>,
     _stop: &Halt,
     _pressed: Instant,
 ) -> Result<(), String> {
     Err(PLATFORM.into())
 }
 
+enum Receipt {
+    Single,
+    Step(route::Change),
+}
 enum Event {
     Image(Arc<Frame>),
-    Clicked,
+    Recheck(Result<Arc<Frame>, String>),
+    Clicked(Receipt),
 }
 struct Reply {
     stream: u64,
@@ -68,6 +76,7 @@ struct Evidence {
 struct Session {
     win: Target,
     goal: String,
+    selected: Option<practice::Selection>,
     latest: Option<Arc<Frame>>,
     pending: Option<Request>,
     evidence: Option<Evidence>,
@@ -79,6 +88,7 @@ struct Session {
     frames: u32,
     queries: u32,
     stale: u32,
+    rechecked: bool,
 }
 impl Session {
     fn new(win: Target, goal: String) -> Self {
@@ -86,6 +96,7 @@ impl Session {
         Self {
             win,
             goal,
+            selected: None,
             latest: None,
             pending: None,
             evidence: None,
@@ -97,7 +108,18 @@ impl Session {
             frames: 0,
             queries: 0,
             stale: 0,
+            rechecked: false,
         }
+    }
+    fn recheck(&mut self, fresh: Arc<Frame>) {
+        // A preflight veto guarantees that no input was dispatched. Keep
+        // only the selected window and label, not the old authorization.
+        *self = Self::new(self.win.clone(), self.goal.clone());
+        self.rechecked = true;
+        self.next(fresh);
+    }
+    fn manual(&self) -> bool {
+        practice::open(&self.goal) && self.selected.is_none()
     }
     fn next(&mut self, image: Arc<Frame>) {
         self.capture = None;
@@ -188,6 +210,9 @@ impl Session {
         Ok(())
     }
     fn confirmation(&self, pressed: Instant) -> Option<(Hit, Arc<Frame>)> {
+        if self.manual() {
+            return None;
+        }
         let proof = self.evidence.as_ref()?;
         let Answer::Found(hit) = &proof.answer else {
             return None;
@@ -219,6 +244,7 @@ pub struct Watch {
     pub open: bool,
     permit: bool,
     query: String,
+    route: Option<route::Route>,
     halt: Halt,
     lane: Option<Lane<Reply>>,
     session: Option<Session>,
@@ -262,10 +288,20 @@ impl Watch {
         }
     }
     fn begin(&mut self, win: Target, ctx: &Context) {
-        if !self.open || !self.permit || self.active() || !frame::valid_query(self.query.trim()) {
+        if !self.open || !self.permit || self.active() {
             return;
         }
-        if frame::forbidden(self.query.trim()) || frame::private_context(&win.title) {
+        let goal = match self.route.as_ref() {
+            Some(r) if r.needs_review => None,
+            Some(r) => r.goal(),
+            None => Some(self.query.trim()),
+        };
+        let Some(goal) = goal.filter(|s| frame::valid_query(s)).map(str::to_owned) else {
+            self.permit = false;
+            return;
+        };
+        if (frame::forbidden(&goal) && !practice::open(&goal)) || frame::private_context(&win.title)
+        {
             self.finish(None, "Эту цель оставлю тебе. Кадры не запрашивались.");
             return;
         }
@@ -276,7 +312,7 @@ impl Watch {
             let wake = ctx.clone();
             Lane::new(move || wake.request_repaint())
         });
-        self.session = Some(Session::new(win, self.query.trim().to_string()));
+        self.session = Some(Session::new(win, goal));
     }
     fn finish(&mut self, worker: Option<&Worker>, reason: impl Into<String>) {
         self.permit = false;
@@ -301,11 +337,53 @@ impl Watch {
         self.detached = None;
         self.open = false;
         self.query.clear();
+        self.route = None;
         self.forget = true;
     }
+    // An explicit F8 always revokes access to the old window. Only the
+    // user's list and step index can carry over to a new consent screen.
+    pub fn reselect(&mut self, worker: Option<&Worker>) {
+        if self.route.is_none() {
+            self.close(worker);
+            return;
+        }
+        if self.session.as_ref().is_some_and(|s| s.clicked.is_some()) {
+            if let Some(r) = &mut self.route {
+                r.receipt(route::Change::Unclear);
+            }
+        }
+        self.finish(
+            worker,
+            "Окно выбрано заново. Проверь шаг и разреши просмотр.",
+        );
+        self.detached = None;
+    }
     fn reject(&mut self, worker: Option<&Worker>, reason: String) {
-        self.close(worker);
-        self.detached = Some(reason);
+        if reason == frame::CHANGED || reason == practice::MANUAL_OPEN {
+            // This failure is raised before dispatch, including a target
+            // moving on hover. Do not offer to mark such a step complete.
+            if let Some(s) = self.session.as_mut() {
+                s.clicked = None;
+            }
+        }
+        let manual = self.session.as_ref().is_some_and(|s| {
+            s.manual()
+                && s.evidence
+                    .as_ref()
+                    .is_some_and(|p| matches!(p.answer, Answer::Found(_)))
+        });
+        self.reselect(worker);
+        if self.open {
+            if let Some(r) = self.route.as_mut().filter(|_| manual) {
+                // The user may have opened the file. No automatic credit.
+                r.receipt(route::Change::Unclear);
+            }
+            self.note = reason;
+            // Clear the target, but do not duplicate the in-panel message.
+            self.detached = Some(String::new());
+        } else {
+            self.detached = Some(reason);
+        }
     }
     pub fn take_detach(&mut self) -> Option<String> {
         self.detached.take()
@@ -347,23 +425,98 @@ impl Watch {
         if !self.permit || self.halt.stopped() || s.clicked.is_some() {
             return;
         }
+        if s.manual() {
+            self.note = "Открой файл вручную. F10 для этого действия отключён.".into();
+            return;
+        }
         let Some((hit, proof)) = s.confirmation(pressed) else {
             self.note = "Дождись зелёной рамки и нажми F10 ещё раз.".into();
             return;
         };
         let (win, goal, stream) = (s.win.clone(), s.goal.clone(), self.stream);
+        let file = s.selected.clone();
+        let routed = self.route.is_some();
         self.note.clear();
         s.clicked = Some(pressed);
         s.evidence = None;
         if let Err(reason) = lane.submit(self.halt.clone(), move |stop| {
-            let result =
-                watch_click(&win, &goal, &hit, &proof, &stop, pressed).map(|_| Event::Clicked);
+            let result = match watch_click(&win, &goal, &hit, &proof, file.as_ref(), &stop, pressed)
+            {
+                Ok(()) if routed => Ok(Event::Clicked(Receipt::Step(route::verify(
+                    &win, &proof, hit.bounds, &stop,
+                )))),
+                Ok(()) => Ok(Event::Clicked(Receipt::Single)),
+                Err(reason) if routed && reason == frame::CHANGED => {
+                    // Validate the very same HWND again. Changed geometry,
+                    // identity, focus or a blocked capture still detaches it.
+                    Ok(Event::Recheck(watch_capture(&win, &stop).map(Arc::new)))
+                }
+                Err(reason) => Err(reason),
+            };
             Reply { stream, result }
         }) {
             self.finish(worker, reason);
         }
     }
-    fn pump(&mut self, ctx: &Context, worker: &Worker) -> Result<Option<&'static str>, String> {
+    fn after_click(&mut self, worker: Option<&Worker>, receipt: Receipt) {
+        let Receipt::Step(change) = receipt else {
+            self.finish(
+                worker,
+                "Нажала один раз. Поток остановлен. Проверь результат в окне.",
+            );
+            return;
+        };
+        let (Some(r), Some(s)) = (&mut self.route, &mut self.session) else {
+            return;
+        };
+        if self.halt.stopped()
+            || !self.permit
+            || s.clicked.take().is_none()
+            || r.goal() != Some(&s.goal)
+        {
+            self.close(worker);
+            return;
+        }
+        // Never infer which document opened from a closed dialog or a
+        // changed button. Revoke the grant before asking for manual review.
+        if s.selected.is_some() {
+            r.receipt(route::Change::Unclear);
+            self.reject(
+                worker,
+                "Просмотр остановлен. Проверь имя и содержимое файла в Блокноте.".into(),
+            );
+            return;
+        }
+        r.receipt(change);
+        match change {
+            route::Change::Detached => self.reject(
+                worker,
+                "После нажатия окно недоступно. Проверь результат и выбери окно по F8.".into(),
+            ),
+            route::Change::Unclear => self.finish(
+                worker,
+                "Не вижу устойчивого изменения. Проверь результат вручную.",
+            ),
+            route::Change::Stable => {
+                if let Some(goal) = r.goal() {
+                    // Even consecutive equal captions need a new, visible
+                    // proof and a new press. Never transfer OCR or a frame.
+                    self.stream = self.stream.wrapping_add(1).max(1);
+                    let mut next = Session::new(s.win.clone(), goal.to_owned());
+                    if practice::open(goal) && practice::available() && r.done() + 1 == r.len() {
+                        // This capability is never reconstructed after F8, a
+                        // pause, a failed preflight, or a manual completion.
+                        next.selected = practice::Selection::new(&s.win, &s.goal);
+                    }
+                    *s = next;
+                    self.note.clear();
+                } else {
+                    self.finish(worker, "Просмотр завершён. Проверь итог в приложении.");
+                }
+            }
+        }
+    }
+    fn pump(&mut self, ctx: &Context, worker: &Worker) -> Result<Option<Receipt>, String> {
         let (Some(lane), Some(s)) = (&self.lane, &mut self.session) else {
             return Ok(None);
         };
@@ -374,11 +527,15 @@ impl Watch {
             }
             match reply.result? {
                 Event::Image(image) => s.next(image),
-                Event::Clicked => {
-                    return Ok(Some(
-                        "Нажала один раз. Поток остановлен. Проверь результат в окне.",
-                    ))
+                Event::Recheck(image) => {
+                    if self.route.is_none() || s.clicked.take().is_none() {
+                        return Err(frame::CHANGED.into());
+                    }
+                    let image = image?;
+                    self.stream = self.stream.wrapping_add(1).max(1);
+                    s.recheck(image);
                 }
+                Event::Clicked(receipt) => return Ok(Some(receipt)),
             }
         }
         if s.pending
@@ -432,6 +589,7 @@ impl Watch {
     pub fn tick(&mut self, ctx: &Context, worker: Option<&Worker>, target: Option<&Target>) {
         if std::mem::take(&mut self.forget) {
             egui::TextEdit::store_state(ctx, egui::Id::new(view::SEARCH), Default::default());
+            egui::TextEdit::store_state(ctx, egui::Id::new(view::ROUTE), Default::default());
         }
         if !self.active() {
             if let Some(lane) = &self.lane {
@@ -452,7 +610,7 @@ impl Watch {
             return;
         };
         match self.pump(ctx, w) {
-            Ok(Some(note)) => self.finish(worker, note),
+            Ok(Some(receipt)) => self.after_click(worker, receipt),
             Err(reason) => self.reject(worker, reason),
             _ => (),
         }
