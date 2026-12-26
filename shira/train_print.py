@@ -62,6 +62,34 @@ class Reader(nn.Module):
         return self.net(x)[:, :, 0].transpose(1, 2)
 
 
+class SmallReader(nn.Module):
+    """Reduce high-resolution convolutions. Preserve all 48 CTC time steps."""
+
+    def __init__(self):
+        super().__init__()
+        self.net = nn.Sequential(
+            nn.PixelUnshuffle(2),
+            conv(4, 16),
+            conv(16, 24, stride=2),
+            Unit(24),
+            conv(24, 32, stride=(2, 1)),
+            Unit(32),
+            conv(32, 48, stride=(2, 1)),
+            Unit(48),
+            Unit(48),
+            nn.Conv2d(48, 96, (2, 3), padding=(0, 1), bias=False),
+            nn.BatchNorm2d(96),
+            nn.SiLU(),
+            nn.Conv2d(96, 96, (1, 3), padding=(0, 1), bias=False),
+            nn.BatchNorm2d(96),
+            nn.SiLU(),
+            nn.Conv2d(96, len(ALPHABET) + 1, 1),
+        )
+
+    def forward(self, x):
+        return self.net(x)[:, :, 0].transpose(1, 2)
+
+
 class Data:
     def __init__(self, path, device):
         with np.load(path, allow_pickle=False) as z:
@@ -126,8 +154,15 @@ def run(a):
     d = a.device
     amp = d == "cuda"
     g = torch.Generator(device=d).manual_seed(a.seed)
-    model = Reader().to(d, memory_format=torch.channels_last)
+    model = (SmallReader() if a.small else Reader()).to(
+        d, memory_format=torch.channels_last
+    )
+    if a.init:
+        from safetensors.torch import load_file
+
+        model.load_state_dict(load_file(a.init))
     data = Data(a.source, d)
+    extra = Data(a.mix, d) if a.mix else None
     opt = torch.optim.AdamW(model.parameters(), lr=a.lr, fused=amp)
     lossfn = nn.CTCLoss(blank=0, zero_infinity=True)
     width = torch.full((a.batch,), 48, dtype=torch.int32, device=d)
@@ -144,7 +179,8 @@ def run(a):
     for t in range(1, a.steps + 1):
         model.train()
         strength = min(1.0, t / (0.40 * a.steps))
-        x, y, n = data.batch(a.batch, g, strength)
+        current = extra if extra is not None and t % 3 == 0 else data
+        x, y, n = current.batch(a.batch, g, strength * a.noise)
         opt.zero_grad(set_to_none=True)
         with torch.autocast("cuda", enabled=amp, dtype=torch.bfloat16):
             out = model(x.contiguous(memory_format=torch.channels_last))
@@ -209,6 +245,10 @@ if __name__ == "__main__":
     p.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
     p.add_argument("--source", type=Path, default=Path("runs/atlas/glyphs.npz"))
     p.add_argument("--out", type=Path, default=Path("runs/print1"))
+    p.add_argument("--small", action="store_true")
+    p.add_argument("--init", type=Path)
+    p.add_argument("--mix", type=Path)
+    p.add_argument("--noise", type=float, default=1.0)
     p.add_argument("--batch", type=int, default=192)
     p.add_argument("--steps", type=int, default=10500)
     p.add_argument("--lr", type=float, default=0.002)
