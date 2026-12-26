@@ -1,0 +1,81 @@
+{
+  "source": "ConceptARC by Moskvichev, Odouard and Mitchell (2023), MIT License. https://github.com/victorvikram/ConceptARC",
+  "commit": "0e67da6af879e4bad3d7cd3c196e8d551b445725",
+  "sha256": "f3208d8491528921349ba166cd954d923b9c73ba011412de48c4f03875166980",
+  "solver_sha256": {
+    "arc.py": "e8be192b1aee1420f344ecf6b280bd08c03f84283df8c92e8f029e5c3063355b",
+    "arc_rules.py": "0e42207320844b44322b99050f56880e6aa6433e1bcfa4163db927cfb2b2fc4c",
+    "arc_programs.py": "9ad65448974a0853f007aa6527b857ec28b45eed4b5eda40987b3caacc923461",
+    "arc.npz": "6326b4d42b0883d64deaed2444ebb22521f49e0b0ab755b63f1a71e64392de59"
+  },
+  "official_arc_evaluation": false,
+  "used_for_tuning": false,
+  "python": "3.12.14",
+  "numpy": "2.5.5",
+  "system": "Linux",
+  "tasks": 160,
+  "questions": 480,
+  "distinct_unlabeled_tasks": 160,
+  "exact_unlabeled_overlap_with_arc1_training400": 0,
+  "overlap_test": "Exact demonstrated pairs plus new inputs, ignoring order and any test labels. No claim of semantic independence.",
+  "unit": "A task requires every test grid exact, including shape. At top-k the valid rank may differ by question.",
+  "budget_ms": 750,
+  "timeouts": 0,
+  "full_search_ms": {
+    "p50": 25.25,
+    "p90": 64.971,
+    "p95": 79.647,
+    "max": 197.504
+  },
+  "base": {
+    "abstained": 273,
+    "incorrect_questions_first": 107,
+    "tasks_with_any_question_correct_first": 51,
+    "top1": {
+      "tasks": 17,
+      "questions": 100
+    },
+    "top2": {
+      "tasks": 25,
+      "questions": 119
+    },
+    "top3": {
+      "tasks": 28,
+      "questions": 125
+    }
+  },
+  "two_pass": {
+    "abstained": 258,
+    "incorrect_questions_first": 109,
+    "tasks_with_any_question_correct_first": 56,
+    "top1": {
+      "tasks": 21,
+      "questions": 113
+    },
+    "top2": {
+      "tasks": 29,
+      "questions": 132
+    },
+    "top3": {
+      "tasks": 32,
+      "questions": 138
+    }
+  },
+  "verified": {
+    "abstained": 235,
+    "incorrect_questions_first": 124,
+    "tasks_with_any_question_correct_first": 60,
+    "top1": {
+      "tasks": 23,
+      "questions": 121
+    },
+    "top2": {
+      "tasks": 31,
+      "questions": 140
+    },
+    "top3": {
+      "tasks": 34,
+      "questions": 146
+    }
+  }
+}

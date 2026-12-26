@@ -1,0 +1,62 @@
+{
+  "scope": "ARC-AGI-1 training split demonstrations and generated tasks. Internal holdout before final refit.",
+  "source": "data/training",
+  "seed": 1729,
+  "tasks": 320,
+  "id_digest": "2ea6b151f80aa4c4956cb5c6e8c5a267afbfe03512ed12c58968fbad95d5dc2c",
+  "held_out_official_answers_used_for_fit": false,
+  "synthetic_generators": 25,
+  "epochs": 100,
+  "architecture": [
+    87,
+    24,
+    1
+  ],
+  "activation": "tanh",
+  "parameters": 2137,
+  "file_bytes": 9764,
+  "sha256": "6326b4d42b0883d64deaed2444ebb22521f49e0b0ab755b63f1a71e64392de59",
+  "elapsed_seconds": 43.903,
+  "diagnostics": {
+    "arc_demonstrations": {
+      "attempts": 1309,
+      "rows": 1961,
+      "internal_holdout_heuristic": {
+        "with_candidate": 98,
+        "ambiguous": 39,
+        "possible": 95,
+        "correct_first": 80,
+        "correct_two": 89,
+        "correct_three": 93
+      },
+      "internal_holdout_neural": {
+        "with_candidate": 98,
+        "ambiguous": 39,
+        "possible": 95,
+        "correct_first": 84,
+        "correct_two": 92,
+        "correct_three": 94
+      }
+    },
+    "synthetic": {
+      "attempts": 1000,
+      "rows": 2838,
+      "internal_holdout_heuristic": {
+        "with_candidate": 125,
+        "ambiguous": 30,
+        "possible": 124,
+        "correct_first": 120,
+        "correct_two": 122,
+        "correct_three": 122
+      },
+      "internal_holdout_neural": {
+        "with_candidate": 125,
+        "ambiguous": 30,
+        "possible": 124,
+        "correct_first": 121,
+        "correct_two": 123,
+        "correct_three": 123
+      }
+    }
+  }
+}

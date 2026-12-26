@@ -1,0 +1,26 @@
+{
+  "requests_sha256": "3fb1faec4ec9fc7220296e67021f541e2f9b8659f6fd37df3ec6ecdee61bc6c8",
+  "ranker_sha256": "6326b4d42b0883d64deaed2444ebb22521f49e0b0ab755b63f1a71e64392de59",
+  "runtime": "Windows",
+  "python": "3.12.10",
+  "numpy": "2.2.6",
+  "wine": true,
+  "scope": "ARC-AGI-1 fitting split via ArcTask.handle. No query labels or task IDs passed to the runtime.",
+  "task_digest": "2ea6b151f80aa4c4956cb5c6e8c5a267afbfe03512ed12c58968fbad95d5dc2c",
+  "official_evaluation": false,
+  "questions": 335,
+  "tasks": 320,
+  "cancellations": 335,
+  "rejected_payloads_with_answer": 335,
+  "ranker": true,
+  "abstained": 81,
+  "timeouts": 0,
+  "top1": 229,
+  "top2": 231,
+  "top3": 232,
+  "ms": {
+    "p50": 25.542,
+    "p95": 160.463,
+    "max": 345.109
+  }
+}

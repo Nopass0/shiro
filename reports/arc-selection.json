@@ -1,0 +1,89 @@
+{
+  "source": "ARC-AGI-1 training only, seeded 240/80 within a previously used 320.",
+  "split_seed": 314159,
+  "official_evaluation": false,
+  "ranker_sha256": "6326b4d42b0883d64deaed2444ebb22521f49e0b0ab755b63f1a71e64392de59",
+  "budget_ms": 750,
+  "fit240": {
+    "tasks": 240,
+    "questions": 251,
+    "task_digest": "287bf2e21225dbb63d6022a2c56681427cc8907f82188003db390435d99e5ee6",
+    "timeouts_any": 0,
+    "tested_questions": 67,
+    "original": {
+      "exact_tasks": 165,
+      "exact_tasks_top3": 167,
+      "incorrect_questions_first": 10,
+      "new_questions_answered": 0,
+      "new_questions_exact": 0,
+      "extra_cpu_ms_per_abstention": {}
+    },
+    "fit": {
+      "exact_tasks": 170,
+      "exact_tasks_top3": 172,
+      "incorrect_questions_first": 11,
+      "new_questions_answered": 7,
+      "new_questions_exact": 6,
+      "extra_cpu_ms_per_abstention": {
+        "p50": 16.659,
+        "p90": 32.075,
+        "p95": 38.448,
+        "max": 81.459
+      }
+    },
+    "verify": {
+      "exact_tasks": 169,
+      "exact_tasks_top3": 171,
+      "incorrect_questions_first": 10,
+      "new_questions_answered": 4,
+      "new_questions_exact": 4,
+      "extra_cpu_ms_per_abstention": {
+        "p50": 16.108,
+        "p90": 33.271,
+        "p95": 50.009,
+        "max": 82.447
+      }
+    }
+  },
+  "check80": {
+    "tasks": 80,
+    "questions": 84,
+    "task_digest": "264cc7a67792b2e76032cf95bc6b8c30ac3059c59d904d1868de11b5f7a61f28",
+    "timeouts_any": 0,
+    "tested_questions": 19,
+    "original": {
+      "exact_tasks": 59,
+      "exact_tasks_top3": 60,
+      "incorrect_questions_first": 3,
+      "new_questions_answered": 0,
+      "new_questions_exact": 0,
+      "extra_cpu_ms_per_abstention": {}
+    },
+    "fit": {
+      "exact_tasks": 60,
+      "exact_tasks_top3": 61,
+      "incorrect_questions_first": 3,
+      "new_questions_answered": 1,
+      "new_questions_exact": 1,
+      "extra_cpu_ms_per_abstention": {
+        "p50": 10.414,
+        "p90": 25.038,
+        "p95": 30.094,
+        "max": 31.393
+      }
+    },
+    "verify": {
+      "exact_tasks": 60,
+      "exact_tasks_top3": 61,
+      "incorrect_questions_first": 3,
+      "new_questions_answered": 1,
+      "new_questions_exact": 1,
+      "extra_cpu_ms_per_abstention": {
+        "p50": 10.094,
+        "p90": 31.427,
+        "p95": 36.942,
+        "max": 73.813
+      }
+    }
+  }
+}

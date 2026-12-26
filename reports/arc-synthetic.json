@@ -1,0 +1,121 @@
+{
+  "source": "Procedurally generated",
+  "subset": "synthetic",
+  "seed": 91357,
+  "official_evaluation": false,
+  "python": "3.12.14",
+  "numpy": "2.5.5",
+  "system": "Linux",
+  "grammar": "verified",
+  "secondary_pass": {
+    "attempted_questions": 1,
+    "answered_questions": 1,
+    "exact_questions_first": 1,
+    "exact_tasks_gained": 1
+  },
+  "of_which_sparse_programs": {
+    "invoked_questions": 1,
+    "answered_questions": 1,
+    "exact_questions_first": 1,
+    "exact_tasks_gained": 1
+  },
+  "unit": "A task is exact only if every question matches in dimensions and in every cell.",
+  "tasks": 250,
+  "questions": 250,
+  "task_digest": "6c01a183a2c38636fc5342cae5e3e20055c6fa90375a85369b2e8e7419e72a9c",
+  "ranker_sha256": "6326b4d42b0883d64deaed2444ebb22521f49e0b0ab755b63f1a71e64392de59",
+  "budget_ms": 750,
+  "timeouts": 0,
+  "abstained": 0,
+  "multiple_distinct_answers": 83,
+  "oracle_if_perfect_ranking": {
+    "tasks": 247,
+    "questions": 247
+  },
+  "without_network": {
+    "top1": {
+      "tasks": 238,
+      "questions": 238
+    },
+    "top2": {
+      "tasks": 247,
+      "questions": 247
+    },
+    "top3": {
+      "tasks": 247,
+      "questions": 247
+    },
+    "first_wrong": 12,
+    "confidence_groups": [
+      {
+        "min": 0,
+        "max_exclusive": 0.5,
+        "n": 16,
+        "correct_first": 11
+      },
+      {
+        "min": 0.5,
+        "max_exclusive": 0.75,
+        "n": 96,
+        "correct_first": 89
+      },
+      {
+        "min": 0.75,
+        "max_exclusive": 1,
+        "n": 138,
+        "correct_first": 138
+      }
+    ],
+    "mean_squared_confidence_error": 0.09841
+  },
+  "with_network": {
+    "top1": {
+      "tasks": 244,
+      "questions": 244
+    },
+    "top2": {
+      "tasks": 246,
+      "questions": 246
+    },
+    "top3": {
+      "tasks": 247,
+      "questions": 247
+    },
+    "first_wrong": 6,
+    "confidence_groups": [
+      {
+        "min": 0,
+        "max_exclusive": 0.5,
+        "n": 9,
+        "correct_first": 6
+      },
+      {
+        "min": 0.5,
+        "max_exclusive": 0.75,
+        "n": 40,
+        "correct_first": 37
+      },
+      {
+        "min": 0.75,
+        "max_exclusive": 1,
+        "n": 201,
+        "correct_first": 201
+      }
+    ],
+    "mean_squared_confidence_error": 0.04358
+  },
+  "first_improved": 7,
+  "first_regressed": 1,
+  "search_and_neural_ranking_ms": {
+    "p50": 10.758,
+    "p90": 29.424,
+    "p95": 36.049,
+    "max": 173.806
+  },
+  "rules_checked": {
+    "p50": 224.0,
+    "p90": 484.0,
+    "p95": 622.2,
+    "max": 880.0
+  }
+}

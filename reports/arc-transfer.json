@@ -1,0 +1,83 @@
+{
+  "source": "ARC-AGI-1 data/training",
+  "subset": "train",
+  "seed": 1729,
+  "task_digest": "2ea6b151f80aa4c4956cb5c6e8c5a267afbfe03512ed12c58968fbad95d5dc2c",
+  "official_evaluation": false,
+  "frozen_models": {
+    "recursion.npz": "a96949f89b5cee00064480333c506fb2d9a90d741b20c8c971bb2d6efd4d1e5f",
+    "arc.npz": "6326b4d42b0883d64deaed2444ebb22521f49e0b0ab755b63f1a71e64392de59"
+  },
+  "steps": 64,
+  "halt_threshold": 0.99,
+  "max_bfs_masks": 15,
+  "system": "Linux",
+  "python": "3.12.14",
+  "numpy": "2.5.5",
+  "tasks": 320,
+  "questions": 335,
+  "eligible_questions": 110,
+  "adapter_count": 397,
+  "encode_cpu_ms": {
+    "p50": 0.492,
+    "p90": 0.93,
+    "p95": 1.38,
+    "max": 8.214
+  },
+  "base": {
+    "questions_answered": 162,
+    "questions_exact": 149,
+    "tasks_exact": 142,
+    "tasks_top3": 145,
+    "tasks_oracle": 146
+  },
+  "bfs": {
+    "questions_answered": 5,
+    "questions_exact": 5,
+    "tasks_exact": 5,
+    "tasks_top3": 5,
+    "tasks_oracle": 5,
+    "task_ids_train_exact": [
+      "9edfc990",
+      "a699fb00",
+      "b1948b0a",
+      "c8f0f002",
+      "d037b0a7"
+    ],
+    "unique_vs_other_oracle": [
+      "a699fb00"
+    ],
+    "unique_vs_base_oracle": [],
+    "base_then_fallback_exact": 142,
+    "search_cpu_ms_eligible": {
+      "p50": 2.106,
+      "p90": 7.567,
+      "p95": 14.975,
+      "max": 34.442
+    },
+    "search_total_cpu_ms": 413.533
+  },
+  "trm": {
+    "questions_answered": 4,
+    "questions_exact": 4,
+    "tasks_exact": 4,
+    "tasks_top3": 4,
+    "tasks_oracle": 4,
+    "task_ids_train_exact": [
+      "9edfc990",
+      "b1948b0a",
+      "c8f0f002",
+      "d037b0a7"
+    ],
+    "unique_vs_other_oracle": [],
+    "unique_vs_base_oracle": [],
+    "base_then_fallback_exact": 142,
+    "search_cpu_ms_eligible": {
+      "p50": 6.846,
+      "p90": 109.891,
+      "p95": 146.31,
+      "max": 810.596
+    },
+    "search_total_cpu_ms": 4019.519
+  }
+}

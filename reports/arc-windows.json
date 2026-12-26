@@ -1,0 +1,15 @@
+{
+  "scope": "12 selected ARC-AGI-1 fitting examples. Each has one test pair. Windows runtime under Wine.",
+  "python": "3.12.10",
+  "numpy": "2.2.6",
+  "ranker": true,
+  "tasks": 12,
+  "correct_first": 12,
+  "cancellations": 12,
+  "rejected_payloads_with_answer": 12,
+  "ms": {
+    "p50": 16.0335,
+    "p95": 54.17494999999995,
+    "max": 92.934
+  }
+}

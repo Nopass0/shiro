@@ -1,0 +1,108 @@
+{
+  "source": "ARC-AGI-1 data/training",
+  "subset": "train",
+  "seed": 1729,
+  "official_evaluation": false,
+  "python": "3.12.14",
+  "numpy": "2.5.5",
+  "system": "Linux",
+  "unit": "A task is exact only if every question matches in dimensions and in every cell.",
+  "tasks": 320,
+  "questions": 335,
+  "task_digest": "2ea6b151f80aa4c4956cb5c6e8c5a267afbfe03512ed12c58968fbad95d5dc2c",
+  "ranker_sha256": "6326b4d42b0883d64deaed2444ebb22521f49e0b0ab755b63f1a71e64392de59",
+  "budget_ms": 750,
+  "timeouts": 0,
+  "abstained": 173,
+  "multiple_distinct_answers": 32,
+  "oracle_if_perfect_ranking": {
+    "tasks": 146,
+    "questions": 154
+  },
+  "without_network": {
+    "top1": {
+      "tasks": 139,
+      "questions": 147
+    },
+    "top2": {
+      "tasks": 144,
+      "questions": 152
+    },
+    "top3": {
+      "tasks": 145,
+      "questions": 153
+    },
+    "first_wrong": 15,
+    "confidence_groups": [
+      {
+        "min": 0,
+        "max_exclusive": 0.5,
+        "n": 1,
+        "correct_first": 0
+      },
+      {
+        "min": 0.5,
+        "max_exclusive": 0.75,
+        "n": 76,
+        "correct_first": 62
+      },
+      {
+        "min": 0.75,
+        "max_exclusive": 1,
+        "n": 85,
+        "correct_first": 85
+      }
+    ],
+    "mean_squared_confidence_error": 0.09304
+  },
+  "with_network": {
+    "top1": {
+      "tasks": 142,
+      "questions": 149
+    },
+    "top2": {
+      "tasks": 144,
+      "questions": 152
+    },
+    "top3": {
+      "tasks": 145,
+      "questions": 153
+    },
+    "first_wrong": 13,
+    "confidence_groups": [
+      {
+        "min": 0,
+        "max_exclusive": 0.5,
+        "n": 1,
+        "correct_first": 0
+      },
+      {
+        "min": 0.5,
+        "max_exclusive": 0.75,
+        "n": 13,
+        "correct_first": 6
+      },
+      {
+        "min": 0.75,
+        "max_exclusive": 1,
+        "n": 148,
+        "correct_first": 143
+      }
+    ],
+    "mean_squared_confidence_error": 0.04694
+  },
+  "first_improved": 3,
+  "first_regressed": 1,
+  "search_and_neural_ranking_ms": {
+    "p50": 18.565,
+    "p90": 58.23,
+    "p95": 80.869,
+    "max": 421.415
+  },
+  "rules_checked": {
+    "p50": 281.0,
+    "p90": 622.4,
+    "p95": 844.2,
+    "max": 1297.0
+  }
+}
