@@ -109,9 +109,13 @@ def run(a):
                 a.device,
                 jitter=a.jitter,
                 stride=a.stride,
-                paired=bool(a.consistency),
+                paired=bool(a.consistency or getattr(a, "paired", False)),
             )
-            v, term, _, *penalty = net(*example, k=a.books, paired=bool(a.consistency))
+            v, term, _, *penalty = net(
+                *example,
+                k=a.books,
+                paired=bool(a.consistency or getattr(a, "paired", False)),
+            )
             loss = (v * weight).sum() + 0.34 * term
             if penalty:
                 loss = loss + a.consistency * penalty[0]
@@ -201,6 +205,11 @@ def main():
     p.add_argument("--books", type=int, choices=range(1, 17), default=16)
     p.add_argument("--styles", action="store_true")
     p.add_argument("--local", action="store_true")
+    p.add_argument(
+        "--paired",
+        action="store_true",
+        help="draw paired examples even for the zero-penalty control",
+    )
     p.add_argument("--consistency", type=float, default=0.0)
     p.add_argument("--coarse-weight", type=float, default=1.0)
     p.add_argument("--jitter", type=float, default=0.36)
