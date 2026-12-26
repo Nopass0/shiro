@@ -1,0 +1,256 @@
+"""Adversarial mel fine-tuning. No discriminator is shipped at inference."""
+
+from __future__ import annotations
+
+import argparse
+import copy
+import hashlib
+import json
+import math
+import time
+from pathlib import Path
+
+import numpy as np
+import torch
+from safetensors.torch import save_file
+from torch import nn
+from torch.nn import functional as F
+
+from shira.mel_model import load
+from shira.train_mel import batches, epoch
+
+
+class Judge(nn.Module):
+    def __init__(self, bins, frequency=False):
+        super().__init__()
+        self.frequency = frequency
+        if frequency:
+            layers = [
+                nn.Conv2d(1, 32, 5, padding=2, stride=(1, 2)),
+                nn.Conv2d(32, 64, 5, padding=2, stride=2),
+                nn.Conv2d(64, 96, 5, padding=2, stride=2),
+                nn.Conv2d(96, 128, 3, padding=1, stride=2),
+                nn.Conv2d(128, 1, 3, padding=1),
+            ]
+        else:
+            layers = [
+                nn.Conv1d(bins, 128, 3, padding=1),
+                nn.Conv1d(128, 192, 5, padding=2, stride=2),
+                nn.Conv1d(192, 256, 5, padding=2, stride=2),
+                nn.Conv1d(256, 256, 5, padding=2, stride=2),
+                nn.Conv1d(256, 1, 3, padding=1),
+            ]
+        self.body = nn.ModuleList(layers)
+
+    def forward(self, mel):
+        x = mel[:, None] if self.frequency else mel.transpose(1, 2)
+        feats = []
+        for layer in self.body[:-1]:
+            x = F.leaky_relu(layer(x), 0.15)
+            feats.append(x)
+        return self.body[-1](x).float(), feats
+
+
+def adversarial(models, real, fake):
+    d = g = match = 0
+    for judge in models:
+        scores, _ = judge(torch.cat((real, fake.detach()), 0))
+        pos, neg = scores.chunk(2)
+        d = d + 0.5 * ((pos - 1).square().mean() + neg.square().mean())
+        judge.requires_grad_(False)
+        score, feats = judge(torch.cat((real, fake), 0))
+        g = g + (score.chunk(2)[1] - 1).square().mean()
+        for f in feats:
+            a, b = f.float().chunk(2)
+            match = match + (a - b).abs().mean() / a.detach().abs().mean().clamp_min(
+                0.04
+            )
+        judge.requires_grad_(True)
+    return d / len(models), g / len(models), match / (len(models) * 4)
+
+
+def generate(net, batch, gen, k, temp, amp):
+    ids, hints, style, _, valid, indices, phase, mask, mel = batch
+    with torch.autocast("cuda", dtype=torch.bfloat16, enabled=amp):
+        x, _ = net.encode(ids, hints, style, valid)
+        cond, prior = net.condition(x, indices, phase, mask)
+        spec = torch.randn(prior.shape, generator=gen, device=ids.device) * temp
+        for j in range(k):
+            t = spec.new_full((len(ids), 1, 1), j / k)
+            v = net.predict(cond, spec, t, mask[:, ::2])
+            spec = spec + v.float() / k
+        if net.config["residual"]:
+            spec = prior.float() + spec * 0.5
+    real = mel.float().reshape(len(ids), -1, 100)
+    fake = spec.reshape_as(real)
+    return real * mask, fake * mask, mask
+
+
+def spec_metrics(real, fake, mask):
+    def mean(x):
+        return (x.mean(-1, keepdim=True) * mask).sum() / mask.sum()
+
+    error = mean((real - fake).abs())
+    detail_r = real[:, :, 1:] - real[:, :, :-1]
+    detail_f = fake[:, :, 1:] - fake[:, :, :-1]
+    dynamics = (mean(detail_r.abs()) - mean(detail_f.abs())).abs()
+    timbre = (real.mean(1) - fake.mean(1)).abs().mean()
+    return torch.stack((error, dynamics, timbre))
+
+
+def run(a):
+    torch.set_num_threads(a.threads)
+    torch.manual_seed(a.seed)
+    torch.set_float32_matmul_precision("high")
+    rng = np.random.default_rng(a.seed)
+    gen = torch.Generator(device=a.device).manual_seed(a.seed)
+    out = a.out
+    out.mkdir(parents=True, exist_ok=True)
+    start = time.monotonic()
+    amp = a.device == "cuda"
+    net = load(a.init).train().to(a.device)
+    net.requires_grad_(False)
+    for key, layer in net.named_children():
+        if key in {"flow", "noise", "time", "velocity", "reinject"} or (
+            a.mid and key in {"mid", "mid_norm", "guess", "pair"}
+        ):
+            layer.requires_grad_(True)
+    for part in net.modules():
+        if isinstance(part, nn.Dropout):
+            part.p = 0.0
+    ema = copy.deepcopy(net).eval().requires_grad_(False)
+    judged = nn.ModuleList([Judge(100), Judge(100, True)]).to(a.device)
+    data, digests = batches(a.source, a.device, a.limit)
+    params = [p for p in net.parameters() if p.requires_grad]
+    avg = [
+        b
+        for p, b in zip(net.parameters(), ema.parameters(), strict=True)
+        if p.requires_grad
+    ]
+    opt = torch.optim.AdamW(params, lr=a.lr, betas=(0.8, 0.98), fused=amp)
+    dopt = torch.optim.AdamW(
+        judged.parameters(), lr=a.dlr, betas=(0.5, 0.95), fused=amp
+    )
+    count = sum(p.numel() for p in params)
+    stats = {
+        "config": vars(a),
+        "base": hashlib.sha256(a.init.read_bytes()).hexdigest(),
+        "parameters": count,
+        "shards": digests,
+        "scores": [],
+    }
+    print("loaded", count, flush=True)
+    it = iter(())
+    running = []
+    for step in range(a.steps + 1):
+        if step:
+            b = next(it, None)
+            if b is None:
+                it = epoch(data["train"], a.batch, rng, True)
+                b = next(it)
+            for optimizer, lr in [(opt, a.lr), (dopt, a.dlr)]:
+                optimizer.param_groups[0]["lr"] = (
+                    lr
+                    * min(step / 100, 1)
+                    * (0.25 + 0.75 * math.cos(math.pi * step / (2 * a.steps)) ** 2)
+                )
+                optimizer.zero_grad(set_to_none=True)
+            real, fake, mask = generate(net, b, gen, a.k, a.temp, amp)
+            v = spec_metrics(real, fake, mask)
+            # Random, aligned excerpts. Exclude right padding where possible.
+            offsets = (
+                (mask.sum((1, 2)) - 96).clamp_min(0)
+                * torch.rand(len(real), device=a.device, generator=gen)
+            ).long()
+            row = offsets[:, None] + torch.arange(96, device=a.device)
+            row = row[:, :, None].expand(-1, -1, 100)
+            with torch.autocast("cuda", dtype=torch.bfloat16, enabled=amp):
+                d, g, m = adversarial(judged, real.gather(1, row), fake.gather(1, row))
+            d.backward()
+            loss = 3 * v[0] + 0.7 * v[1] + 0.6 * v[2] + a.adv * g + a.fm * m
+            loss.backward()
+            torch.nn.utils.clip_grad_norm_(judged.parameters(), 2.0)
+            torch.nn.utils.clip_grad_norm_(params, 2.0)
+            dopt.step()
+            opt.step()
+            with torch.no_grad():
+                torch._foreach_lerp_(avg, params, max(0.02, 2 / (step + 1)))
+            running.append(torch.stack([d, g, m, loss]).detach())
+        if step % a.every and step not in a.keep and step != a.steps:
+            continue
+        metrics = []
+        with torch.no_grad():
+            valgen = torch.Generator(device=a.device).manual_seed(372)
+            for j, b in enumerate(epoch(data["valid"], a.batch, rng, False)):
+                if j >= a.validation:
+                    break
+                real, fake, mask = generate(ema, b, valgen, a.k, a.temp, amp)
+                metrics.append(spec_metrics(real, fake, mask))
+        values = torch.stack(metrics).mean(0).tolist()
+        fit = torch.stack(running).mean(0).tolist() if running else None
+        if not math.isfinite(sum(values) + sum(fit or [])):
+            raise FloatingPointError("training diverged")
+        running.clear()
+        score = {
+            "step": step,
+            "valid": values,
+            "fit": fit,
+            "wall": round(time.monotonic() - start, 2),
+        }
+        print(
+            step,
+            [round(x, 5) for x in values],
+            [round(x, 4) for x in fit or []],
+            score["wall"],
+            flush=True,
+        )
+        stats["scores"].append(score)
+        if step in a.keep or step == a.steps:
+            tensors = {
+                k: v.detach().cpu().half().contiguous()
+                for k, v in ema.state_dict().items()
+            }
+            save_file(
+                tensors,
+                out / f"step{step}.safetensors",
+                metadata={"config": json.dumps(net.config), "step": str(step)},
+            )
+        (out / "log.tmp").write_text(json.dumps(stats, default=str, indent=2))
+        (out / "log.tmp").replace(out / "report.json")
+
+
+def main():
+    p = argparse.ArgumentParser()
+    p.add_argument("--init", type=Path, default=Path("runs/mel2/step7600.safetensors"))
+    p.add_argument(
+        "--source",
+        type=Path,
+        nargs="+",
+        default=[Path("runs/shards"), Path("runs/names")],
+    )
+    p.add_argument("--out", type=Path, default=Path("runs/refine"))
+    p.add_argument("--batch", type=int, default=12)
+    p.add_argument("--threads", type=int, default=2)
+    p.add_argument("--seed", type=int, default=931)
+    p.add_argument("--steps", type=int, default=4000)
+    p.add_argument("--lr", type=float, default=0.000045)
+    p.add_argument("--dlr", type=float, default=0.00016)
+    p.add_argument("--temp", type=float, default=0.72)
+    p.add_argument("--adv", type=float, default=0.65)
+    p.add_argument("--fm", type=float, default=0.75)
+    p.add_argument("--k", type=int, default=3)
+    p.add_argument("--limit", type=int, default=0)
+    p.add_argument("--validation", type=int, default=48)
+    p.add_argument(
+        "--device",
+        choices=["cpu", "cuda"],
+        default="cuda" if torch.cuda.is_available() else "cpu",
+    )
+    p.add_argument("--every", type=int, default=250)
+    p.add_argument("--keep", type=int, nargs="*", default=[])
+    p.add_argument("--mid", action="store_true")
+    run(p.parse_args())
+
+
+if __name__ == "__main__":
+    main()
