@@ -10,7 +10,7 @@ import numpy as np
 from .codec import Codec
 from .speech import session
 
-STYLE = {"neutral": 0, "bright": 1, "calm": 2}
+STYLE = {"neutral": 0, "bright": 1, "calm": 2, "playful": 3}
 BOOKS = np.arange(16)
 
 
@@ -40,7 +40,7 @@ class FastNano:
         if (
             self.text.shape != (16384, 768)
             or self.audio.shape != (16, 1024, 768)
-            or self.styles.shape != (3, 768)
+            or self.styles.shape not in ((3, 768), (4, 768))
             or not (2 <= len(self.ref) <= 200)
             or self.ref.shape[1:] != (16,)
             or self.ref.min() < 0
@@ -60,6 +60,14 @@ class FastNano:
         self._cos = np.cos(ang)[None, :, None, :]
         self._sin = np.sin(ang)[None, :, None, :]
         self.settings = (0.8, 0.95, 1.2)
+        if "capacity" in {s.name for s in self.g.get_inputs()}:
+            from .nano_cache import SharedGlobal
+
+            SharedGlobal(self.g, capacity=1200).attach(self)
+
+    def _style(self, style):
+        i = STYLE.get(style, 0)
+        return i if i < len(self.styles) else 1
 
     def reset(self):
         self._prefix.clear()
@@ -81,7 +89,7 @@ class FastNano:
         return y[0], y[1:]
 
     def prepare(self, style="neutral"):
-        s = STYLE.get(style, 0)
+        s = self._style(style)
         if s in self._prefix:
             return self._prefix[s]
         ids = [4] + self.before + [6] + [8] * len(self.ref) + [7] + self.after
@@ -102,7 +110,7 @@ class FastNano:
         ids = self.spm.encode(text)
         if len(ids) > 512:
             raise ValueError("speech chunk too long")
-        s = STYLE.get(style, 0)
+        s = self._style(style)
         z = self.styles[s]
         past = self.prepare(style)
         x = self.text[ids + self.suffix + [6]].astype(np.float32)

@@ -310,10 +310,17 @@ def main():
     p.add_argument("--alpha", type=float, default=1.0)
     p.add_argument("--ref", default="studio-1-10")
     p.add_argument("--only", choices=["global", "local", "tables"])
+    p.add_argument(
+        "--shared",
+        action="store_true",
+        help="Use calibrated in-place KV and AVX2-safe weights",
+    )
     p.add_argument("--fp32", action="store_true")
     p.add_argument("--debug", action="store_true")
     p.add_argument("--threads", type=int, default=2)
     args = p.parse_args()
+    if args.shared and (args.fp32 or args.debug):
+        p.error("--shared requires a release INT8 export")
     torch.set_num_threads(args.threads)
     out = args.out
     out.mkdir(exist_ok=True, parents=True)
@@ -337,9 +344,28 @@ def main():
         ):
             shutil.copyfile(args.codec, out / "codec16.onnx")
     if not args.only or args.only == "global":
-        build_global(net, out / "global.onnx", not args.fp32)
+        if args.shared:
+            from .nano_smooth import build_global as shared
+
+            shared(net, out / "global.onnx", args.corpus, args.ref, pairwise=True)
+        else:
+            build_global(net, out / "global.onnx", not args.fp32)
     if not args.only or args.only == "local":
-        build_local(net, out / "local.onnx", not args.fp32, not args.fp32, args.debug)
+        if args.shared:
+            from tempfile import TemporaryDirectory
+
+            from .nano_accel import export
+
+            with TemporaryDirectory(dir=out) as d:
+                raw = Path(d) / "original.onnx"
+                trimmed = Path(d) / "local.onnx"
+                build_local(net, raw)
+                export(raw, trimmed)
+                trimmed.replace(out / "local.onnx")
+        else:
+            build_local(
+                net, out / "local.onnx", not args.fp32, not args.fp32, args.debug
+            )
     for file in out.iterdir():
         print(file, file.stat().st_size)
 

@@ -61,6 +61,8 @@ def collect(root, selected, dest, report, pattern=("*",)):
             "settings": {k: v for k, v in cfg.items() if k in opt},
             "training_examples": doc["train"],
             "validation_examples": doc["valid"],
+            "secondary_examples": doc.get("valid_extra", 0),
+            "metric": doc.get("metric", "batch-mean-v1"),
             "trainable": doc["trainable"],
             "data_sha256": doc["corpus"],
             "weights_sha256": sha,
