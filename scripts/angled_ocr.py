@@ -96,8 +96,9 @@ def run(a):
         files = files[: a.limit]
     files = files[a.start :]
     if a.cuda:
-        import torch
         import onnxruntime as ort
+        import torch
+
         from shira import ocr
 
         assert torch.cuda.is_available()
