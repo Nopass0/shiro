@@ -350,7 +350,10 @@ def run(a):
         if best < key:
             best = key
             report["best"] = i
-            save_file(net.state_dict(), a.out / "best.safetensors")
+            save_file(
+                {k: v.contiguous() for k, v in net.state_dict().items()},
+                a.out / "best.safetensors",
+            )
         (a.out / "report.json").write_text(json.dumps(report, indent=2) + "\n")
     from safetensors.torch import load_file
 
