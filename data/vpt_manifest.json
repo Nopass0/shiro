@@ -1,0 +1,2654 @@
+[
+  {
+    "group": "c07",
+    "shard": 0,
+    "offset": 0,
+    "episode": "c07/00000",
+    "fold": "train",
+    "count": 5656,
+    "actions_sha256": "429cf29b608d797f0a6a53d7da5cd39f36c0379addb0646532a4568462f5668e",
+    "bytes": 115734075,
+    "start": 809472,
+    "part": "train",
+    "sha256": "c8614a9d375dd84919a5339d1a4886780ef897745e6859169d84e69ff89db96b",
+    "axis_agreement": [
+      0.92449,
+      0.92361
+    ]
+  },
+  {
+    "group": "c07",
+    "shard": 9,
+    "offset": 0,
+    "episode": "c07/00478",
+    "fold": "train",
+    "count": 5882,
+    "actions_sha256": "4288ef95752f2a67462de37475f84d9d385c8b79604a1db648675ec170c40a76",
+    "bytes": 140657246,
+    "start": 858624,
+    "part": "dev",
+    "sha256": "3ab5a302efc9687a5e1a6c25758beddf8a17f5dca36a0e2ddbe8ad6150249f1c",
+    "axis_agreement": [
+      0.92637,
+      0.92671
+    ]
+  },
+  {
+    "group": "c07",
+    "shard": 23,
+    "offset": 0,
+    "episode": "c07/01230",
+    "fold": "test",
+    "count": 5979,
+    "actions_sha256": "d70810191976c5a915a1a1a8dae465a8254c335494f6300644a4a8f737ca1889",
+    "bytes": 192971671,
+    "start": 1022976,
+    "part": "test",
+    "sha256": "f0560092944a72fe3b641c0960ac2920ce3b0a816862981af84a99cf17f44fe9",
+    "axis_agreement": [
+      0.99983,
+      0.99983
+    ]
+  },
+  {
+    "group": "c07",
+    "shard": 32,
+    "offset": 0,
+    "episode": "c07/01798",
+    "fold": "train",
+    "count": 5986,
+    "actions_sha256": "264bc75bbbf45f858ea08d5ac49612c81cb250ecaca983c800513d099ca9bcd4",
+    "bytes": 181373160,
+    "start": 993792,
+    "part": "train",
+    "sha256": "c6ae9a4bedae38e552e688c578a50034f62e7448dbac1e588606ee4cad15e410",
+    "axis_agreement": [
+      0.98964,
+      0.98847
+    ]
+  },
+  {
+    "group": "c07",
+    "shard": 34,
+    "offset": 0,
+    "episode": "c07/01907",
+    "fold": "train",
+    "count": 5907,
+    "actions_sha256": "ab87443af2667928afb023441b9571d80764bdcf1f49a408e6ecedd7dfcdb7cd",
+    "bytes": 91266572,
+    "start": 891904,
+    "part": "train",
+    "sha256": "d85f2c1ab3e431a1a76f5738c7bd0d52b485190d40c3393f120a04b65beae8c7",
+    "axis_agreement": [
+      0.79241,
+      0.77379
+    ]
+  },
+  {
+    "group": "c07",
+    "shard": 61,
+    "offset": 0,
+    "episode": "c07/03562",
+    "fold": "train",
+    "count": 5779,
+    "actions_sha256": "a3025570c5ab54d967cce3e014540280fc135b6f2083483aef3525486ab303dc",
+    "bytes": 109310433,
+    "start": 828928,
+    "part": "train",
+    "sha256": "244fae8da9d646246d6876d38263bcc8db9abff6909fbd8e33d18f6eff41f804",
+    "axis_agreement": [
+      0.90706,
+      0.90689
+    ]
+  },
+  {
+    "group": "c07",
+    "shard": 67,
+    "offset": 0,
+    "episode": "c07/03901",
+    "fold": "train",
+    "count": 5862,
+    "actions_sha256": "3ff497f24842df16f0d7d504489c3f3dffd0c283402542606ab756b0daa0b9fc",
+    "bytes": 93463947,
+    "start": 863744,
+    "part": "train",
+    "sha256": "b5c95b8d9dc4c87091890c1d9a7e4c9ae741e7834e8aa8aab8f0c8f145229f23",
+    "axis_agreement": [
+      0.90735,
+      0.89951
+    ]
+  },
+  {
+    "group": "c07",
+    "shard": 76,
+    "offset": 0,
+    "episode": "c07/04407",
+    "fold": "train",
+    "count": 5576,
+    "actions_sha256": "c4bce5529fd3e27dca92c112268934f0a03db7bc021c82177d89046123087684",
+    "bytes": 76606218,
+    "start": 815616,
+    "part": "train",
+    "sha256": "015f2b023a6842ab37010e229d5e6452bc19eb523f3dfa71642fd0b90d174146",
+    "axis_agreement": [
+      0.93794,
+      0.92843
+    ]
+  },
+  {
+    "group": "c07",
+    "shard": 77,
+    "offset": 0,
+    "episode": "c07/04460",
+    "fold": "train",
+    "count": 5485,
+    "actions_sha256": "5270c5c7c22e5a88b3db3a0a298c4e780ff252cc8a0c36f2d3b2a982eda48fae",
+    "bytes": 89058322,
+    "start": 791040,
+    "part": "train",
+    "sha256": "e6d29e77c10aeca59694c375c65546e2d6cd1e25e373322b943c53751071ed26",
+    "axis_agreement": [
+      0.80635,
+      0.78319
+    ]
+  },
+  {
+    "group": "c07",
+    "shard": 81,
+    "offset": 0,
+    "episode": "c07/04762",
+    "fold": "train",
+    "count": 5139,
+    "actions_sha256": "34ad390d4cceeceacc331afd21fb5ea03363d9b30f09d7adc9f1887ffa1b4298",
+    "bytes": 71312166,
+    "start": 691712,
+    "part": "train",
+    "sha256": "ce18ea491ce8c64d4a11d49e6b83a0fb53a1829d3cf79ce695f440cbb3ef635d",
+    "axis_agreement": [
+      0.82542,
+      0.80693
+    ]
+  },
+  {
+    "group": "c07",
+    "shard": 83,
+    "offset": 0,
+    "episode": "c07/04905",
+    "fold": "train",
+    "count": 5565,
+    "actions_sha256": "5317d6ea0b575cee2037eecc6f2fc2d9bde4abd98f38c012cd5b4953fc7ad298",
+    "bytes": 62868745,
+    "start": 760832,
+    "part": "train",
+    "sha256": "a88babcb97cbc5d53616e79fde1019d64f78205d478aec5c4ee2b6d101dc9f82",
+    "axis_agreement": [
+      0.91948,
+      0.92793
+    ]
+  },
+  {
+    "group": "c07",
+    "shard": 85,
+    "offset": 0,
+    "episode": "c07/05025",
+    "fold": "train",
+    "count": 5538,
+    "actions_sha256": "f7da02f4d0b22d9c09c21d1b8374928c9fb8c91acb0ece4c9ea1a543cdd25618",
+    "bytes": 135126080,
+    "start": 824320,
+    "part": "train",
+    "sha256": "fc093f17bd55cc3c6bd98fb5735f1cdaeb927788768588d76465a03a860b8c94",
+    "axis_agreement": [
+      0.98754,
+      0.9935
+    ]
+  },
+  {
+    "group": "c07",
+    "shard": 94,
+    "offset": 0,
+    "episode": "c07/05524",
+    "fold": "train",
+    "count": 2601,
+    "actions_sha256": "6cc581855fc140f62f42b43184af8dddd7f574dd4a4e97aa63dc63564d74c229",
+    "bytes": 75032951,
+    "start": 367616,
+    "part": "train",
+    "sha256": "76153e5590bf4a1e1e52b56debd0d9ee6f0810cf31309540b5627f3928ffa073",
+    "axis_agreement": [
+      0.95538,
+      0.95538
+    ]
+  },
+  {
+    "group": "c07",
+    "shard": 99,
+    "offset": 0,
+    "episode": "c07/05834",
+    "fold": "train",
+    "count": 5490,
+    "actions_sha256": "f7e0ba65c0f35f29db347790a6329b1b3ae1cbb443215869df04c824954f0414",
+    "bytes": 161978304,
+    "start": 791552,
+    "part": "train",
+    "sha256": "db5dacdbb5601c7cba3938e4fa9af1aea0a6f7d28eac9d49bc6fee6b7a2cbef7",
+    "axis_agreement": [
+      0.9918,
+      0.9918
+    ]
+  },
+  {
+    "group": "c07",
+    "shard": 107,
+    "offset": 0,
+    "episode": "c07/06350",
+    "fold": "train",
+    "count": 4683,
+    "actions_sha256": "6e06964bfd77fbbb7d8eadf3da2528afa498fd163625f4e4bc8facee21a98ab3",
+    "bytes": 144279821,
+    "start": 634880,
+    "part": "train",
+    "sha256": "d97e34100dc7159fac3b08440ebcb68f1268a78d2549b7f8709bd623166a2b19",
+    "axis_agreement": [
+      0.99274,
+      0.9921
+    ]
+  },
+  {
+    "group": "c07",
+    "shard": 119,
+    "offset": 0,
+    "episode": "c07/07206",
+    "fold": "train",
+    "count": 5803,
+    "actions_sha256": "edbc5f7f4d178c9299334986a91f366ccd00bb6807374aecd89c8c482e50f988",
+    "bytes": 168710201,
+    "start": 843264,
+    "part": "dev",
+    "sha256": "c1b23c6decc49511c0509b3b46d545f2e479101a3f128c11e5aab15f1325e296",
+    "axis_agreement": [
+      0.99673,
+      0.99759
+    ]
+  },
+  {
+    "group": "c07",
+    "shard": 143,
+    "offset": 0,
+    "episode": "c07/09284",
+    "fold": "train",
+    "count": 5256,
+    "actions_sha256": "10472bc543acd226bce7516f6786d4de444efe82631c9843046da7337be11a44",
+    "bytes": 139296901,
+    "start": 804352,
+    "part": "train",
+    "sha256": "0a3f4d99155a4e0b96d5f54d779eff53737a6cc30f3bc0f3d6863325192b1ffd",
+    "axis_agreement": [
+      0.93625,
+      0.9254
+    ]
+  },
+  {
+    "group": "c07",
+    "shard": 153,
+    "offset": 0,
+    "episode": "c07/09964",
+    "fold": "train",
+    "count": 1834,
+    "actions_sha256": "371fe23553401e35f3a690bdcf4cfc27d0d354a61e3e17345edd941f1e5e169a",
+    "bytes": 45148062,
+    "start": 265728,
+    "part": "train",
+    "sha256": "074622338029d34575670db660218ccce8afd9e6488d0e82c315fb2996f4f4fa",
+    "axis_agreement": [
+      0.96454,
+      0.63612
+    ]
+  },
+  {
+    "group": "c07",
+    "shard": 165,
+    "offset": 0,
+    "episode": "c07/10938",
+    "fold": "train",
+    "count": 5933,
+    "actions_sha256": "85adfd2b17a3687f560afcdb7fa503b7bde9c043a73b1de6e0dd243716988abe",
+    "bytes": 192715156,
+    "start": 876032,
+    "part": "train",
+    "sha256": "816a8bc35145dbbc3eba8b6d8c55006672c15f715bdacc8339a92454c88906bf",
+    "axis_agreement": [
+      0.99916,
+      1.0
+    ]
+  },
+  {
+    "group": "c07",
+    "shard": 174,
+    "offset": 0,
+    "episode": "c07/11410",
+    "fold": "train",
+    "count": 5947,
+    "actions_sha256": "2c24af85a1f9a394213849b791986a3cc2e15a804dab1d7435146f060c1cae32",
+    "bytes": 167060328,
+    "start": 915456,
+    "part": "train",
+    "sha256": "4a644f33ca0bf5e81d5e7f6406287defd102937cd9bd1cabd56848d2175a364a",
+    "axis_agreement": [
+      0.96821,
+      0.96435
+    ]
+  },
+  {
+    "group": "c07",
+    "shard": 186,
+    "offset": 0,
+    "episode": "c07/12386",
+    "fold": "train",
+    "count": 5487,
+    "actions_sha256": "b2d1d8ede3ed76a413daae262db7971aa36730d1f51e2d79b02f53c3089f08c3",
+    "bytes": 69912043,
+    "start": 847360,
+    "part": "train",
+    "sha256": "dc47dea7aee8932d1b8bfa7c677a6a2b1a02331c938913ac5573094f89812caf",
+    "axis_agreement": [
+      0.95242,
+      0.95571
+    ]
+  },
+  {
+    "group": "c07",
+    "shard": 188,
+    "offset": 0,
+    "episode": "c07/12541",
+    "fold": "train",
+    "count": 5957,
+    "actions_sha256": "7f1ac5fd109b8b6b7bcd73c8557742e6c3e3d7936c7e0eb341f55f9e2f2bb435",
+    "bytes": 127600153,
+    "start": 882688,
+    "part": "train",
+    "sha256": "10868bd4119d2637f2329511b57e2c67eb4db0619e6de94b119e6d86cc89e4d1",
+    "axis_agreement": [
+      0.93234,
+      0.92898
+    ]
+  },
+  {
+    "group": "c07",
+    "shard": 204,
+    "offset": 0,
+    "episode": "c07/13663",
+    "fold": "train",
+    "count": 5814,
+    "actions_sha256": "4872a426c12ac203a17a15084224c3d3cadb367f4c52cf892fa19c4f5fa043a9",
+    "bytes": 49791105,
+    "start": 816128,
+    "part": "train",
+    "sha256": "3c2a864f85a6c26da776d39bbbd3a0885e74f87d56b099105e4f93e2e0531d46",
+    "axis_agreement": [
+      0.95114,
+      0.96026
+    ]
+  },
+  {
+    "group": "c07",
+    "shard": 210,
+    "offset": 0,
+    "episode": "c07/14094",
+    "fold": "train",
+    "count": 5491,
+    "actions_sha256": "919d9b66c584e88fb1340c4e25fcdb24b8793a73085de7f46109bd734fb46c94",
+    "bytes": 33821828,
+    "start": 748032,
+    "part": "train",
+    "sha256": "2131d1ab09291d2b23f2e73cdde2669901f52091ff5071d4198c765713fe8098",
+    "axis_agreement": [
+      0.83333,
+      0.81858
+    ]
+  },
+  {
+    "group": "c07",
+    "shard": 216,
+    "offset": 0,
+    "episode": "c07/14500",
+    "fold": "train",
+    "count": 5879,
+    "actions_sha256": "f16ca567839b5c8fad5b22f83456cff7973ab6a3c8531c1a6dea15d8336573f1",
+    "bytes": 156782974,
+    "start": 857088,
+    "part": "train",
+    "sha256": "3db78b1bc10e7eab57eef27f2c8aea423f29dcd06ee4a4802ccacb8c82d47725",
+    "axis_agreement": [
+      0.96121,
+      0.9573
+    ]
+  },
+  {
+    "group": "c07",
+    "shard": 219,
+    "offset": 0,
+    "episode": "c07/14692",
+    "fold": "train",
+    "count": 5767,
+    "actions_sha256": "415fe9d2dfba702d27afce0443cf277f63da490dd1dca99159089785c7ffd85b",
+    "bytes": 65442918,
+    "start": 816128,
+    "part": "train",
+    "sha256": "c757163af5ba541357665c7759dba7adee62cfbd4e016b99d7decd94afa98bce",
+    "axis_agreement": [
+      0.95352,
+      0.95352
+    ]
+  },
+  {
+    "group": "c07",
+    "shard": 222,
+    "offset": 0,
+    "episode": "c07/14858",
+    "fold": "train",
+    "count": 5795,
+    "actions_sha256": "fc288aa8787839df92961db53ab440bb86ca2d2e952cc744b0a2911c625c595e",
+    "bytes": 50189180,
+    "start": 811008,
+    "part": "dev",
+    "sha256": "49d2fd8e705d3370dc32243bd6cd028bcf1859122952b48f1ef9717dec52e5ee",
+    "axis_agreement": [
+      0.94684,
+      0.94425
+    ]
+  },
+  {
+    "group": "c07",
+    "shard": 233,
+    "offset": 0,
+    "episode": "c07/15618",
+    "fold": "train",
+    "count": 5769,
+    "actions_sha256": "dc693276d3113ce3da05a61f2e7422959e7a7b0fcb3db32489ce80d8f3f448d5",
+    "bytes": 168481653,
+    "start": 893440,
+    "part": "train",
+    "sha256": "fd7775aaf59fa016979eb677412f9d90772095efd4dc9e0dcc2bf68752aab4a6",
+    "axis_agreement": [
+      0.96602,
+      0.96931
+    ]
+  },
+  {
+    "group": "c07",
+    "shard": 238,
+    "offset": 0,
+    "episode": "c07/15880",
+    "fold": "train",
+    "count": 3413,
+    "actions_sha256": "0d8ae133e36364a7f265846fc07070f4fda6ac7edc5c9adcdac65e0af15305e9",
+    "bytes": 108572542,
+    "start": 566272,
+    "part": "train",
+    "sha256": "4985233727f10736779c76c44f90798eb5db947b4c9b341ff37bafc9842c8e6f",
+    "axis_agreement": [
+      0.99971,
+      0.99971
+    ]
+  },
+  {
+    "group": "c07",
+    "shard": 244,
+    "offset": 0,
+    "episode": "c07/16212",
+    "fold": "train",
+    "count": 5709,
+    "actions_sha256": "41e6e6cb946bc6d62cf1eac4e168a49541951d31065671367e9792f41637d657",
+    "bytes": 157244328,
+    "start": 932864,
+    "part": "train",
+    "sha256": "b0c81f84f5c63bebc33dcc2ec65626cd41123272b7f4207eb117b1c3b2d43a8a",
+    "axis_agreement": [
+      0.98563,
+      0.98721
+    ]
+  },
+  {
+    "group": "c07",
+    "shard": 246,
+    "offset": 0,
+    "episode": "c07/16351",
+    "fold": "train",
+    "count": 5829,
+    "actions_sha256": "8cbfe8fed653beb2fbf9ca38fe279eb18756661900a8dfb5ae18b5958d6ba123",
+    "bytes": 169633808,
+    "start": 862720,
+    "part": "train",
+    "sha256": "2b1e007456ba7d30189a59665dfa34c306686da9cda945ec3715d81861e5fcff",
+    "axis_agreement": [
+      0.93823,
+      0.93514
+    ]
+  },
+  {
+    "group": "c07",
+    "shard": 249,
+    "offset": 0,
+    "episode": "c07/16553",
+    "fold": "train",
+    "count": 5720,
+    "actions_sha256": "7d908e4d33122971ff5a32d4db6e8889442d8e85fb119bd1438158f62b1979c8",
+    "bytes": 104663949,
+    "start": 832512,
+    "part": "train",
+    "sha256": "589e6611b5db3a55b245e85b1404fff5a1ac14f7ff74b03bf49851820b8ce3a0",
+    "axis_agreement": [
+      0.7517,
+      0.70677
+    ]
+  },
+  {
+    "group": "c07",
+    "shard": 250,
+    "offset": 0,
+    "episode": "c07/16612",
+    "fold": "train",
+    "count": 5879,
+    "actions_sha256": "665abfc48295c7c7536b317261b72fabfbfbf7f6961dad6206b3b80631841777",
+    "bytes": 113003691,
+    "start": 934912,
+    "part": "train",
+    "sha256": "86af659ea3c808d6304599837070ed47984108f21d3d147f792947bd0e78f3f4",
+    "axis_agreement": [
+      0.94658,
+      0.94556
+    ]
+  },
+  {
+    "group": "c07",
+    "shard": 251,
+    "offset": 0,
+    "episode": "c07/16669",
+    "fold": "train",
+    "count": 5695,
+    "actions_sha256": "c2e5d42f4864f26abc70d18d094b135dba46e33d37cc34240d6054a73ec1f788",
+    "bytes": 168745575,
+    "start": 892928,
+    "part": "train",
+    "sha256": "ae2fce5e6caf5979fd9eee9bc91dad69f7fa674004ae41070432bb76dedb204a",
+    "axis_agreement": [
+      0.92132,
+      0.91078
+    ]
+  },
+  {
+    "group": "c07",
+    "shard": 256,
+    "offset": 0,
+    "episode": "c07/16971",
+    "fold": "train",
+    "count": 5993,
+    "actions_sha256": "973c6fd456c62fc335ba200f9d54f42cab7a21e6fab621ca3acc357d2d446912",
+    "bytes": 77362144,
+    "start": 888320,
+    "part": "train",
+    "sha256": "1f5dbe94ea75b3f55456a67ba4abaddafe2390d2f70316b92b2074ef753267d2",
+    "axis_agreement": [
+      0.96479,
+      0.96111
+    ]
+  },
+  {
+    "group": "c07",
+    "shard": 262,
+    "offset": 0,
+    "episode": "c07/17411",
+    "fold": "train",
+    "count": 5889,
+    "actions_sha256": "a67566ab1d77df52aaee85e4f00554a0a156ef75d850eacbffc2598a10ba147f",
+    "bytes": 69574368,
+    "start": 836608,
+    "part": "train",
+    "sha256": "f8f7b8aa37c27180cba7139f187814336a3a22fc0335f10189012b9e118c9b42",
+    "axis_agreement": [
+      0.87857,
+      0.87619
+    ]
+  },
+  {
+    "group": "c07",
+    "shard": 266,
+    "offset": 0,
+    "episode": "c07/17631",
+    "fold": "train",
+    "count": 5607,
+    "actions_sha256": "6217afba1861583b4dd42d7f6852c420e4131667ec8bd12855ff1d5bb5dee149",
+    "bytes": 116866132,
+    "start": 853504,
+    "part": "dev",
+    "sha256": "5c135dcce46ba7a6b91ce767c60e770eecc9d6eb79b33cbc49376ac9c442315f",
+    "axis_agreement": [
+      0.89404,
+      0.89458
+    ]
+  },
+  {
+    "group": "c07",
+    "shard": 268,
+    "offset": 0,
+    "episode": "c07/17730",
+    "fold": "train",
+    "count": 5994,
+    "actions_sha256": "92d22575c371140586abfa9bae2ac53c620af476155b48037c0d0be3a7e5c65c",
+    "bytes": 168205847,
+    "start": 974336,
+    "part": "train",
+    "sha256": "0b1bdc5fd92585dec573b62d9ad7a8ced56ec8df0a5eb14bf40ad90b234c0cc4",
+    "axis_agreement": [
+      0.96996,
+      0.96613
+    ]
+  },
+  {
+    "group": "c07",
+    "shard": 269,
+    "offset": 0,
+    "episode": "c07/17774",
+    "fold": "train",
+    "count": 5955,
+    "actions_sha256": "7758be96d750929d8715827e57ec4de4f57f2c92163b9e013ec8b45d6a9576d2",
+    "bytes": 141683632,
+    "start": 922112,
+    "part": "train",
+    "sha256": "0b34823b85246281daafea58399918d89bb6f41c09d1ec8d57cc39013e005a73",
+    "axis_agreement": [
+      0.98472,
+      0.98253
+    ]
+  },
+  {
+    "group": "c08",
+    "shard": 0,
+    "offset": 0,
+    "episode": "c08/00001",
+    "fold": "train",
+    "count": 5913,
+    "actions_sha256": "a0a7d13a28b1fbc5743e0c0066e3f6d65acc82a7a270e91d37b747b870c00da4",
+    "bytes": 93441410,
+    "start": 836608,
+    "part": "train",
+    "sha256": "7a3d561a5d95767006293b2d4db91ab6465912fb4af7c78b8a843d378099449f",
+    "axis_agreement": [
+      0.83728,
+      0.84185
+    ]
+  },
+  {
+    "group": "c08",
+    "shard": 2,
+    "offset": 0,
+    "episode": "c08/00122",
+    "fold": "train",
+    "count": 5860,
+    "actions_sha256": "d19edbb5c5367755c64c9cbeea39ac18aecad2f9829eae59559978e331f7dccf",
+    "bytes": 78693143,
+    "start": 835072,
+    "part": "dev",
+    "sha256": "a6117c06e5e575cf4453b164e1e6eb4206ea0e125a02d053dc41e5169500734e",
+    "axis_agreement": [
+      0.85424,
+      0.858
+    ]
+  },
+  {
+    "group": "c08",
+    "shard": 3,
+    "offset": 0,
+    "episode": "c08/00181",
+    "fold": "train",
+    "count": 5954,
+    "actions_sha256": "464dad7afbf7d23596e05a4360ec27bd5a664573a2d9b6be1ec952e2ee930a29",
+    "bytes": 87804984,
+    "start": 869888,
+    "part": "train",
+    "sha256": "3b1a77f7e55cb65fd858851cb12ce4852323e0500f3a5d5cc211be842a6adb2d",
+    "axis_agreement": [
+      0.86444,
+      0.87939
+    ]
+  },
+  {
+    "group": "c08",
+    "shard": 4,
+    "offset": 0,
+    "episode": "c08/00240",
+    "fold": "train",
+    "count": 5901,
+    "actions_sha256": "8a6cc5b83708b0464b2fee25c6bf44ba3eaf1eb4f43d40bbe9d22430b4e5fe0e",
+    "bytes": 115672075,
+    "start": 859136,
+    "part": "train",
+    "sha256": "20b763eb957df4ff962c531840af1c69802f99c265f13a2490f6bdf3c4611af8",
+    "axis_agreement": [
+      0.85051,
+      0.86153
+    ]
+  },
+  {
+    "group": "c08",
+    "shard": 5,
+    "offset": 0,
+    "episode": "c08/00299",
+    "fold": "train",
+    "count": 5895,
+    "actions_sha256": "5a4c3e7857a0b9525f46fd48b2c66a66c377d615de330103764fb6129f589a35",
+    "bytes": 87912818,
+    "start": 812544,
+    "part": "train",
+    "sha256": "8c333becb4d22dcbbd026a344128d8a58698acff0ff5f50f6aaa07ce114e2697",
+    "axis_agreement": [
+      0.9172,
+      0.92178
+    ]
+  },
+  {
+    "group": "c08",
+    "shard": 7,
+    "offset": 0,
+    "episode": "c08/00416",
+    "fold": "train",
+    "count": 5828,
+    "actions_sha256": "ef09d24de595ef4d28cdb283e3228ff3c427fdad253a3fd9dd64d9c00abf9699",
+    "bytes": 110133648,
+    "start": 822272,
+    "part": "train",
+    "sha256": "94087d7696701f7a9a01df38758c8403081b0c79578c6e4aac794b385c61c685",
+    "axis_agreement": [
+      0.90287,
+      0.90801
+    ]
+  },
+  {
+    "group": "c08",
+    "shard": 8,
+    "offset": 0,
+    "episode": "c08/00480",
+    "fold": "train",
+    "count": 5952,
+    "actions_sha256": "d5f6f826cffd88acde3926a87bb3f4863281acc74e37ee5f69782bd5ff28b8ea",
+    "bytes": 98428161,
+    "start": 847872,
+    "part": "train",
+    "sha256": "2cd758f98835a1ecba1626f2bdac78570d2a82c4b70d59f2ea61a3a12091c56f",
+    "axis_agreement": [
+      0.92606,
+      0.9343
+    ]
+  },
+  {
+    "group": "c08",
+    "shard": 10,
+    "offset": 0,
+    "episode": "c08/00592",
+    "fold": "train",
+    "count": 5975,
+    "actions_sha256": "3b49c0251b2c6eac7c1eb91ddddcf49e01e2e9e9b32ff82351e7921cf7420e0f",
+    "bytes": 114452771,
+    "start": 872448,
+    "part": "train",
+    "sha256": "dbfeadd92c03d2aca6c1372832d0fc7bb2100ebfd53b99cc9e3da05bee8c5871",
+    "axis_agreement": [
+      0.9384,
+      0.93907
+    ]
+  },
+  {
+    "group": "c08",
+    "shard": 12,
+    "offset": 0,
+    "episode": "c08/00699",
+    "fold": "train",
+    "count": 5932,
+    "actions_sha256": "d63ec64e442585c1b1724625e75a0d1a9ca16fff4482fa415cc368dcc7db1a48",
+    "bytes": 141559032,
+    "start": 857600,
+    "part": "train",
+    "sha256": "a81f5d8b103cbfc619261986e6a069be232066d0cea280737d6721cfca7fbc94",
+    "axis_agreement": [
+      0.91351,
+      0.91266
+    ]
+  },
+  {
+    "group": "c08",
+    "shard": 13,
+    "offset": 0,
+    "episode": "c08/00751",
+    "fold": "train",
+    "count": 5917,
+    "actions_sha256": "af1fd1d5004007623bafc1bbd5c48d1fe67721df5a2928ba36a253c69f538a5f",
+    "bytes": 124830075,
+    "start": 865792,
+    "part": "train",
+    "sha256": "c5c36d625a9233be22878c48d63916c0a650dcfb78af9786e868f821933c6b16",
+    "axis_agreement": [
+      0.87137,
+      0.86258
+    ]
+  },
+  {
+    "group": "c08",
+    "shard": 14,
+    "offset": 0,
+    "episode": "c08/00801",
+    "fold": "test",
+    "count": 5949,
+    "actions_sha256": "d1145eb00b441fff09ed20e906d76dfc4aa96087e39c81c4fc21f05769bc8bab",
+    "bytes": 106232775,
+    "start": 875008,
+    "part": "test",
+    "sha256": "34268e2151289949b168ef7e9677215f360b5b170886ec249b8fe873ca1ab18e",
+    "axis_agreement": [
+      0.89475,
+      0.89543
+    ]
+  },
+  {
+    "group": "c08",
+    "shard": 16,
+    "offset": 0,
+    "episode": "c08/00910",
+    "fold": "train",
+    "count": 5970,
+    "actions_sha256": "84bea2ef934dad33da3ec35b65f1d34c7a9a9e79c83da54afa5843fbd4443426",
+    "bytes": 160491962,
+    "start": 895488,
+    "part": "train",
+    "sha256": "83fc9885e4cf7592f4a61d6b5b42ed4859660b3f91293fa72ce3b2c046c68d10",
+    "axis_agreement": [
+      0.95795,
+      0.95694
+    ]
+  },
+  {
+    "group": "c08",
+    "shard": 17,
+    "offset": 0,
+    "episode": "c08/00956",
+    "fold": "train",
+    "count": 5989,
+    "actions_sha256": "4ee1a502494711c4a00b94db4d059d5f6bbb9f8d42deaa51621e8b33fe02b6db",
+    "bytes": 139037492,
+    "start": 909824,
+    "part": "train",
+    "sha256": "e678913453f009452a34574837cac7b48b47af8d49e2fd022833a76494cd3119",
+    "axis_agreement": [
+      0.90949,
+      0.91049
+    ]
+  },
+  {
+    "group": "c08",
+    "shard": 18,
+    "offset": 0,
+    "episode": "c08/01007",
+    "fold": "test",
+    "count": 3298,
+    "actions_sha256": "7d8dd8bfb29a4b50ff7d8725805151c9705c918a30b1af317647dc8c0f10e505",
+    "bytes": 34010239,
+    "start": 506880,
+    "part": "test",
+    "sha256": "b4586208dc587f05852543137b720c1624961226005737bfd31970cbfeebaaca",
+    "axis_agreement": [
+      0.94328,
+      0.94631
+    ]
+  },
+  {
+    "group": "c08",
+    "shard": 19,
+    "offset": 0,
+    "episode": "c08/01059",
+    "fold": "train",
+    "count": 2933,
+    "actions_sha256": "1ae3ecc25791101ef86f3cd736310f7ea268bbcd5cfe8b28dd42b7991ef46ea8",
+    "bytes": 38633644,
+    "start": 439808,
+    "part": "train",
+    "sha256": "bff4ec599e6fe36eb4dae8f906c1c08a5aeb86c87a0295e3019fcf0f7c9d4958",
+    "axis_agreement": [
+      0.83117,
+      0.82503
+    ]
+  },
+  {
+    "group": "c08",
+    "shard": 21,
+    "offset": 0,
+    "episode": "c08/01163",
+    "fold": "train",
+    "count": 5990,
+    "actions_sha256": "859a74671d7f261cf3c0fecf0aa577e189d4e4e71fb2726d99a8f4059c092cf3",
+    "bytes": 118010130,
+    "start": 921088,
+    "part": "train",
+    "sha256": "bf1191e5adcbf6ba86afd98f1b53df768acb4a0eb8b81752b448ea07d134de0d",
+    "axis_agreement": [
+      0.96644,
+      0.96377
+    ]
+  },
+  {
+    "group": "c08",
+    "shard": 22,
+    "offset": 0,
+    "episode": "c08/01210",
+    "fold": "train",
+    "count": 5952,
+    "actions_sha256": "3e140e7eea26445167c75bc9dbc29edb3757365e6538efaf72135ec9acafcb41",
+    "bytes": 162808576,
+    "start": 888832,
+    "part": "dev",
+    "sha256": "c663404558809fcec855f8226b419df30e4f532ccbecd942711fe9a91894dc7e",
+    "axis_agreement": [
+      0.96673,
+      0.96186
+    ]
+  },
+  {
+    "group": "c08",
+    "shard": 23,
+    "offset": 0,
+    "episode": "c08/01299",
+    "fold": "train",
+    "count": 5855,
+    "actions_sha256": "42dc38e5924b19795c8619b535ddf867c18c297b8247a65a224d456b602d2854",
+    "bytes": 152288993,
+    "start": 894976,
+    "part": "train",
+    "sha256": "9f07e8134d7343b5bebaffba522bdd355706cf155cd9f1cebdea543a21eae3f9",
+    "axis_agreement": [
+      0.94636,
+      0.95268
+    ]
+  },
+  {
+    "group": "c08",
+    "shard": 29,
+    "offset": 0,
+    "episode": "c08/01927",
+    "fold": "train",
+    "count": 5976,
+    "actions_sha256": "9c43285fcb1c6cc2a802e39c201af0932db7663f7a533d5ec901efa09371275e",
+    "bytes": 148581576,
+    "start": 879616,
+    "part": "train",
+    "sha256": "a1fe246cb2d8531d29314ca84bebf760575fc46b40b7c8c19b193efd6c0e10fd",
+    "axis_agreement": [
+      0.96318,
+      0.95933
+    ]
+  },
+  {
+    "group": "c08",
+    "shard": 32,
+    "offset": 0,
+    "episode": "c08/02109",
+    "fold": "train",
+    "count": 5946,
+    "actions_sha256": "225eece5a0a7f09aaca22fbc995d26c8e6d971b4ce95a9d97510ea749763cfdb",
+    "bytes": 129172619,
+    "start": 893952,
+    "part": "train",
+    "sha256": "da4b93bf4fb4bb77ce3b426cc2d6dd4816e9a725994c0ad12d14633c6679bc98",
+    "axis_agreement": [
+      0.90143,
+      0.93019
+    ]
+  },
+  {
+    "group": "c08",
+    "shard": 35,
+    "offset": 0,
+    "episode": "c08/02438",
+    "fold": "train",
+    "count": 5914,
+    "actions_sha256": "0f41fbf9e01a8e81411018f87b1626c936142abd38a5122dfd5afe418c387b35",
+    "bytes": 108595123,
+    "start": 886272,
+    "part": "train",
+    "sha256": "b269c0377d34e9dfda7a59b18f5caf061272ca460c437f51e3616baa676ee3b2",
+    "axis_agreement": [
+      0.94436,
+      0.96415
+    ]
+  },
+  {
+    "group": "c08",
+    "shard": 37,
+    "offset": 0,
+    "episode": "c08/02563",
+    "fold": "train",
+    "count": 5882,
+    "actions_sha256": "446ae6b74513441dcbe5abd2882792554e0418bb08589b29074e86791c6e913f",
+    "bytes": 87931627,
+    "start": 859136,
+    "part": "train",
+    "sha256": "b0d227df5300556acea456a89aaea7e02958ca7fa683582557c3375b07dcedfa",
+    "axis_agreement": [
+      0.93096,
+      0.93556
+    ]
+  },
+  {
+    "group": "c08",
+    "shard": 40,
+    "offset": 0,
+    "episode": "c08/02892",
+    "fold": "train",
+    "count": 5873,
+    "actions_sha256": "b5de6ddd9e7de34e645753fea6406dcda9e09a0b040266199839c95d039db667",
+    "bytes": 154897227,
+    "start": 829440,
+    "part": "train",
+    "sha256": "2eae58169d45853fb1efddabea7783bb4a5f3816e6f7b4b3c545a1ecb364175e",
+    "axis_agreement": [
+      0.90514,
+      0.92013
+    ]
+  },
+  {
+    "group": "c08",
+    "shard": 43,
+    "offset": 0,
+    "episode": "c08/03084",
+    "fold": "train",
+    "count": 5647,
+    "actions_sha256": "368894f00a8bd338dad1144cdf0358d432a3715556cedddbd56e785b7c69235f",
+    "bytes": 95879465,
+    "start": 792576,
+    "part": "train",
+    "sha256": "eb93904b966f5f4a23db6eec5736ac91da273d072d89734f8afc445ca51e9324",
+    "axis_agreement": [
+      0.96989,
+      0.96847
+    ]
+  },
+  {
+    "group": "c08",
+    "shard": 44,
+    "offset": 0,
+    "episode": "c08/03141",
+    "fold": "train",
+    "count": 5687,
+    "actions_sha256": "cbf3c1b173ee38683b0dfc47c9d38a9a63c7b73d3f4a821335f9758a4978fa34",
+    "bytes": 116072584,
+    "start": 821248,
+    "part": "train",
+    "sha256": "4ccd3cc2c29fe3e53e1e78dffe35cb6677c60e286bf08a9ef03de3df3acb5b00",
+    "axis_agreement": [
+      0.9606,
+      0.96008
+    ]
+  },
+  {
+    "group": "c08",
+    "shard": 46,
+    "offset": 0,
+    "episode": "c08/03301",
+    "fold": "train",
+    "count": 5869,
+    "actions_sha256": "29893c55f94eaeec8451aa93030d154b12ec8795ff182af9973299cfbc1eb2fb",
+    "bytes": 97314974,
+    "start": 810496,
+    "part": "train",
+    "sha256": "27ee33a8c8903ecb02f9994bcdf1cf39481b8e1a16d5b6ee8820bba53462958b",
+    "axis_agreement": [
+      0.94513,
+      0.93592
+    ]
+  },
+  {
+    "group": "c08",
+    "shard": 50,
+    "offset": 0,
+    "episode": "c08/03597",
+    "fold": "train",
+    "count": 5863,
+    "actions_sha256": "aa7c8df8da5bd59dab0ba6c5e06ed4511b1f80e43c14fd0ac02340db2dfeffb8",
+    "bytes": 160464863,
+    "start": 875008,
+    "part": "train",
+    "sha256": "4f9ddd8ef4245a81babaca2edcabd2c3b207cfd3db2b1700471927981202384e",
+    "axis_agreement": [
+      0.97015,
+      0.96981
+    ]
+  },
+  {
+    "group": "c08",
+    "shard": 54,
+    "offset": 0,
+    "episode": "c08/03838",
+    "fold": "train",
+    "count": 5837,
+    "actions_sha256": "7b46e20ccc01096261cb1af372e453854ce5d66a755db7adb439fd35ff9eb16d",
+    "bytes": 132969400,
+    "start": 857088,
+    "part": "dev",
+    "sha256": "a13f46633cd2848a9b11888298c0cab8d81908297435dd8e049e17ea88900b6d",
+    "axis_agreement": [
+      0.94962,
+      0.95322
+    ]
+  },
+  {
+    "group": "c08",
+    "shard": 58,
+    "offset": 0,
+    "episode": "c08/04115",
+    "fold": "train",
+    "count": 5957,
+    "actions_sha256": "7258c47b1ef00be6464f735bb16e218dae206dace028672cc00fd881e8a25501",
+    "bytes": 119755973,
+    "start": 863744,
+    "part": "train",
+    "sha256": "a01fadec0f6de5d407b8974e81ba1ffe23380823482cd7446f0ac8d918cbbd58",
+    "axis_agreement": [
+      0.92293,
+      0.91655
+    ]
+  },
+  {
+    "group": "c08",
+    "shard": 59,
+    "offset": 0,
+    "episode": "c08/04174",
+    "fold": "train",
+    "count": 5945,
+    "actions_sha256": "81ea8a0e4b0203a7d9d94780133e96edf5221e9a2e34380d16b5398d4f97fa7a",
+    "bytes": 113011589,
+    "start": 865792,
+    "part": "train",
+    "sha256": "e7d57caa4713aaf79de4ff22c0fbd7d3708899c81709d455063e485df7d1c6e8",
+    "axis_agreement": [
+      0.95626,
+      0.95542
+    ]
+  },
+  {
+    "group": "c08",
+    "shard": 60,
+    "offset": 0,
+    "episode": "c08/04229",
+    "fold": "train",
+    "count": 5741,
+    "actions_sha256": "f18b9dc1fcc549cce864fdc06383ca0e029a757192eac8c9cacd0cb416fb9e8f",
+    "bytes": 101762109,
+    "start": 818176,
+    "part": "train",
+    "sha256": "cd0b5e2899b402fb0b8b7163d1c48efadf4e56b702b4aa5592a826720fc8e0ab",
+    "axis_agreement": [
+      0.90749,
+      0.90557
+    ]
+  },
+  {
+    "group": "c08",
+    "shard": 61,
+    "offset": 0,
+    "episode": "c08/04287",
+    "fold": "train",
+    "count": 5912,
+    "actions_sha256": "af4343951972850dc333427b7c69df3b5828591da9c8e9c28cb8e94e6019bdd0",
+    "bytes": 93525201,
+    "start": 828416,
+    "part": "train",
+    "sha256": "77d790739bcd9c4c88120f26093fe5fa6d29856705b7df311b0099fe6f023097",
+    "axis_agreement": [
+      0.90661,
+      0.91778
+    ]
+  },
+  {
+    "group": "c08",
+    "shard": 62,
+    "offset": 0,
+    "episode": "c08/04346",
+    "fold": "train",
+    "count": 5826,
+    "actions_sha256": "82f5ec20151bcb622fb52d2b6358a9a46ada1c58257a2a2aac6db07544402ff5",
+    "bytes": 97600904,
+    "start": 817152,
+    "part": "train",
+    "sha256": "42f687a9a398a079f4d5cc1f89c8e58fea409ce2fa02630be951b4c9e5828425",
+    "axis_agreement": [
+      0.93562,
+      0.93648
+    ]
+  },
+  {
+    "group": "c08",
+    "shard": 63,
+    "offset": 0,
+    "episode": "c08/04405",
+    "fold": "train",
+    "count": 5897,
+    "actions_sha256": "52b817a08ecb345eeaf5b98c073f0cfe60a6dc548597a3eb95d46156a80db4cb",
+    "bytes": 132889230,
+    "start": 856576,
+    "part": "train",
+    "sha256": "f98ac15d748e2e3314dab5f4f4fa4462045f6837395f36a31afc00284144fde7",
+    "axis_agreement": [
+      0.84413,
+      0.84786
+    ]
+  },
+  {
+    "group": "c08",
+    "shard": 64,
+    "offset": 0,
+    "episode": "c08/04462",
+    "fold": "train",
+    "count": 5861,
+    "actions_sha256": "461133253a788057a698a1bb2bfd6f2f0ffb7de7c65becece7c7eb52225e536e",
+    "bytes": 142874260,
+    "start": 860160,
+    "part": "train",
+    "sha256": "998103431abfdc8614960c20d981853fe75891fcbbceb4301bf28e08b55e4b82",
+    "axis_agreement": [
+      0.91502,
+      0.92201
+    ]
+  },
+  {
+    "group": "c08",
+    "shard": 65,
+    "offset": 0,
+    "episode": "c08/04520",
+    "fold": "train",
+    "count": 5883,
+    "actions_sha256": "8fc7d1fdd9d3f9c76e1e0c14d9f0ce953464eb6c61d488d8eb9731cdbfcb4ef4",
+    "bytes": 154030737,
+    "start": 873984,
+    "part": "train",
+    "sha256": "24a89b97c07da47cacb12cebc7043c703b73c29994aa90428f9630eba66a917a",
+    "axis_agreement": [
+      0.92724,
+      0.93642
+    ]
+  },
+  {
+    "group": "c08",
+    "shard": 69,
+    "offset": 0,
+    "episode": "c08/04737",
+    "fold": "train",
+    "count": 5755,
+    "actions_sha256": "0bf1a5e6d975e0b57232f61fc8b6029e17a8f50080c515742610e0c83322278b",
+    "bytes": 111637914,
+    "start": 816640,
+    "part": "train",
+    "sha256": "9cf6e0358e7d34bc4b7c497c1cc04bcdcfd695ee441c4ecf168a4f5762496e22",
+    "axis_agreement": [
+      0.86635,
+      0.87904
+    ]
+  },
+  {
+    "group": "c08",
+    "shard": 70,
+    "offset": 0,
+    "episode": "c08/04791",
+    "fold": "train",
+    "count": 5914,
+    "actions_sha256": "4ee3e91ffad04e6894d719a337cdb135596853b09abdd99d6f5f2a7c78929521",
+    "bytes": 97775203,
+    "start": 874496,
+    "part": "dev",
+    "sha256": "10f7226d36cb6d45ba6d04535f2000fec022f3aa24818a56c760c2a9b6163357",
+    "axis_agreement": [
+      0.95298,
+      0.9584
+    ]
+  },
+  {
+    "group": "c08",
+    "shard": 72,
+    "offset": 0,
+    "episode": "c08/04947",
+    "fold": "train",
+    "count": 4797,
+    "actions_sha256": "7dccca41c06fd9c6e0f931074432d2201121c3b86b3221f27076dad2c796c68e",
+    "bytes": 119297686,
+    "start": 700416,
+    "part": "train",
+    "sha256": "634254830eed6ee4eb4343f31ba2d92e466e85afaedcc8ea02bdb80e1a84a907",
+    "axis_agreement": [
+      0.95142,
+      0.94683
+    ]
+  },
+  {
+    "group": "c09",
+    "shard": 3,
+    "offset": 0,
+    "episode": "c09/00126",
+    "fold": "train",
+    "count": 4887,
+    "actions_sha256": "a82c2e2bccae4529fdd19c781d3c96abda28a8ee90727d910ef42667c689d997",
+    "bytes": 96077422,
+    "start": 689152,
+    "part": "train",
+    "sha256": "2fb68dc404871f2fb3a3c0182ff5cb22d4f78ccfe6e1adc931cf14eb9b4c1eb6",
+    "axis_agreement": [
+      0.89112,
+      0.90606
+    ]
+  },
+  {
+    "group": "c09",
+    "shard": 6,
+    "offset": 0,
+    "episode": "c09/00248",
+    "fold": "test",
+    "count": 5905,
+    "actions_sha256": "2a7b27ba404b174cdef4b21cb2b1a02cb0d22a10c629ceddf17b00185933cafc",
+    "bytes": 164667035,
+    "start": 859648,
+    "part": "test",
+    "sha256": "23426a51afc83987244c5ecfafd5ae85e9c8affcf70ccbd0992697f9d7ba5eaa",
+    "axis_agreement": [
+      0.97324,
+      0.9773
+    ]
+  },
+  {
+    "group": "c09",
+    "shard": 7,
+    "offset": 0,
+    "episode": "c09/00293",
+    "fold": "test",
+    "count": 5845,
+    "actions_sha256": "5b09c6c50c57e2deaa480e5c4f71a426735d0ce18d674a75dd34a5c4320a1718",
+    "bytes": 151349054,
+    "start": 844800,
+    "part": "test",
+    "sha256": "e0b1a978948ddd4b6585a858e9e31333d617c6dde46a72659febcd51323afab5",
+    "axis_agreement": [
+      0.95089,
+      0.96492
+    ]
+  },
+  {
+    "group": "c09",
+    "shard": 9,
+    "offset": 0,
+    "episode": "c09/00375",
+    "fold": "train",
+    "count": 5833,
+    "actions_sha256": "aa50ce1fe684793398644030adefaa13f149cbf7a4d043fe8bd08746448417c9",
+    "bytes": 110976897,
+    "start": 836608,
+    "part": "dev",
+    "sha256": "06b129e05c90c67ee5d35b8f3a9a8e0740505e73087bb5eb88dcb19b1c08b9fa",
+    "axis_agreement": [
+      0.95542,
+      0.95816
+    ]
+  },
+  {
+    "group": "c09",
+    "shard": 12,
+    "offset": 0,
+    "episode": "c09/00507",
+    "fold": "train",
+    "count": 5734,
+    "actions_sha256": "b4e4f91197fb1ab523fd05083d3dd0089d31014e1780120e90243c0b4b92f775",
+    "bytes": 100151110,
+    "start": 810496,
+    "part": "train",
+    "sha256": "be0df6243a6b63fe36af60d737c99db52fd5e56000b0763603f4ea9f70c4ff0c",
+    "axis_agreement": [
+      0.87685,
+      0.88889
+    ]
+  },
+  {
+    "group": "c09",
+    "shard": 17,
+    "offset": 0,
+    "episode": "c09/00722",
+    "fold": "train",
+    "count": 4955,
+    "actions_sha256": "8c741e0ab30469599896ce0ef0ab2835f61c9e4286217428944c42ccfb261f25",
+    "bytes": 170851807,
+    "start": 760320,
+    "part": "train",
+    "sha256": "edbba5b8c05aedee122eb5356789634d0fe53fbdf2a33837848df8b4dd393036",
+    "axis_agreement": [
+      0.95196,
+      0.95055
+    ]
+  },
+  {
+    "group": "c09",
+    "shard": 19,
+    "offset": 0,
+    "episode": "c09/00804",
+    "fold": "train",
+    "count": 5927,
+    "actions_sha256": "81eade8f64a00e06d4b734f5040fa7b9cd8d9c548151612a6735a20e24b0076a",
+    "bytes": 200461445,
+    "start": 892928,
+    "part": "train",
+    "sha256": "477cea970bc1245b7f656589e7e6d6c0ece5414311ccd0f164e7c620aec2abe8",
+    "axis_agreement": [
+      0.94566,
+      0.93739
+    ]
+  },
+  {
+    "group": "c09",
+    "shard": 25,
+    "offset": 0,
+    "episode": "c09/01036",
+    "fold": "train",
+    "count": 5940,
+    "actions_sha256": "5e8351c9b2c636cff3e9ce07e5b0496c0bfff1578b90104b64cec93a30f50f41",
+    "bytes": 140686150,
+    "start": 903680,
+    "part": "train",
+    "sha256": "46d276671e0a11d29c3f13ee130e1522c42092a08735f59851df3ff9c971b0aa",
+    "axis_agreement": [
+      0.90992,
+      0.90049
+    ]
+  },
+  {
+    "group": "c09",
+    "shard": 29,
+    "offset": 0,
+    "episode": "c09/01200",
+    "fold": "train",
+    "count": 5975,
+    "actions_sha256": "57c200962976cbcf62947e557ba3e0062c2c754ef9f63bbfbd7b7bec4238997a",
+    "bytes": 210440338,
+    "start": 933888,
+    "part": "train",
+    "sha256": "7c61060943f81402c620ee5977fcc21424381db06e9eae66052917e355254c23",
+    "axis_agreement": [
+      0.96384,
+      0.9548
+    ]
+  },
+  {
+    "group": "c09",
+    "shard": 34,
+    "offset": 0,
+    "episode": "c09/01402",
+    "fold": "train",
+    "count": 5021,
+    "actions_sha256": "fd3a4e23160895e2d9231f910ee205ddd14d1c462fe45be020f3d2b16269296e",
+    "bytes": 121096098,
+    "start": 749056,
+    "part": "train",
+    "sha256": "324db5bb7fca8852e9d0da4d8613664dd7c646975d9de67d8d7562fcb0724b7a",
+    "axis_agreement": [
+      0.93486,
+      0.93307
+    ]
+  },
+  {
+    "group": "c09",
+    "shard": 40,
+    "offset": 0,
+    "episode": "c09/01645",
+    "fold": "train",
+    "count": 5877,
+    "actions_sha256": "d37b45a1496d8effb70a98914078ef1365c26d794db84c523b818beb567a90af",
+    "bytes": 159714908,
+    "start": 889344,
+    "part": "train",
+    "sha256": "e8d86882921fa360be04df7460fa2220ec93ac2e2852e08ae7a8d044b677469b",
+    "axis_agreement": [
+      0.93312,
+      0.93193
+    ]
+  },
+  {
+    "group": "c09",
+    "shard": 42,
+    "offset": 0,
+    "episode": "c09/01772",
+    "fold": "train",
+    "count": 5283,
+    "actions_sha256": "06cbeb49c69fb5969c7d5bdcfe6ffb65a625319e98cf4f1c72478b462045d8f9",
+    "bytes": 88904939,
+    "start": 702464,
+    "part": "train",
+    "sha256": "8838a6dcd6f0048f70a8d143d6177c7a97d8f87971876b099bbe7e7807f76b64",
+    "axis_agreement": [
+      0.929,
+      0.9256
+    ]
+  },
+  {
+    "group": "c09",
+    "shard": 45,
+    "offset": 0,
+    "episode": "c09/02032",
+    "fold": "train",
+    "count": 5757,
+    "actions_sha256": "3ded1cf24fb65ab1b27e99122056ebdac14324a51b3c75a49ccb3e992605835a",
+    "bytes": 117754104,
+    "start": 811008,
+    "part": "train",
+    "sha256": "307f75305915c1c97c3c0cac4585fd631e572e1885eee1e6d0791ed981297f30",
+    "axis_agreement": [
+      0.94684,
+      0.9491
+    ]
+  },
+  {
+    "group": "c09",
+    "shard": 56,
+    "offset": 0,
+    "episode": "c09/02859",
+    "fold": "test",
+    "count": 5399,
+    "actions_sha256": "89a98cda46b51e33c3b3020ee3aaf0f0f9d0959e83d97e26f6ce1fe55bed0ab9",
+    "bytes": 123065233,
+    "start": 745472,
+    "part": "test",
+    "sha256": "8da0b362e8a629345f09cd653422e32659d42d91c3a189446ec54f383f3f1dd0",
+    "axis_agreement": [
+      0.9774,
+      0.97184
+    ]
+  },
+  {
+    "group": "c09",
+    "shard": 64,
+    "offset": 0,
+    "episode": "c09/03264",
+    "fold": "train",
+    "count": 5801,
+    "actions_sha256": "9e20f1b3f516cdfc9be7874103a3c8c84f77d981618dcba4a5de52665f207f1b",
+    "bytes": 150313619,
+    "start": 867840,
+    "part": "train",
+    "sha256": "43a48c6c8e6183460275a730bc492e7d3fba1e6971e6a2b24951bb06acf68424",
+    "axis_agreement": [
+      0.93448,
+      0.92793
+    ]
+  },
+  {
+    "group": "c09",
+    "shard": 68,
+    "offset": 0,
+    "episode": "c09/03447",
+    "fold": "train",
+    "count": 5206,
+    "actions_sha256": "44206f1e62de0902c22bb4a6819e270e2328de216edc33be0e4677aab355dc3e",
+    "bytes": 99058834,
+    "start": 758272,
+    "part": "train",
+    "sha256": "b45288633246fbeb0774103bce37d4b3413aa2b5aa9a6d40b56245043988a59c",
+    "axis_agreement": [
+      0.96753,
+      0.96907
+    ]
+  },
+  {
+    "group": "c09",
+    "shard": 70,
+    "offset": 0,
+    "episode": "c09/03534",
+    "fold": "train",
+    "count": 5833,
+    "actions_sha256": "e8543322bdc8326ef88f93750d147fce43f45f09ed750a82997b09ea5ccc5a4d",
+    "bytes": 108968071,
+    "start": 843776,
+    "part": "train",
+    "sha256": "6c2a317c43faaa0d7f17b9749ab2edc5cb8d81bd73e369e9137eb8e920090f73",
+    "axis_agreement": [
+      0.87569,
+      0.8726
+    ]
+  },
+  {
+    "group": "c09",
+    "shard": 71,
+    "offset": 0,
+    "episode": "c09/03579",
+    "fold": "train",
+    "count": 5737,
+    "actions_sha256": "468b577744e4fcea139f4b99320c0b86f8b30610cdc3cc78104b6aae7ef74803",
+    "bytes": 152011887,
+    "start": 809984,
+    "part": "dev",
+    "sha256": "0054016845786546cd291affae2b6c0025311465e0c54f45f3f789a3d47dfacb",
+    "axis_agreement": [
+      0.95275,
+      0.95275
+    ]
+  },
+  {
+    "group": "c09",
+    "shard": 74,
+    "offset": 0,
+    "episode": "c09/03715",
+    "fold": "train",
+    "count": 5911,
+    "actions_sha256": "f908482ccc7679d8e65bcd9680239710c0ff4fb9c5a0cf43b1645908044c2e61",
+    "bytes": 130610664,
+    "start": 860160,
+    "part": "train",
+    "sha256": "1228ae87736f42007bda03e232edddc70651f6279bc7464641d55cd44ebf9622",
+    "axis_agreement": [
+      0.90102,
+      0.90711
+    ]
+  },
+  {
+    "group": "c09",
+    "shard": 79,
+    "offset": 0,
+    "episode": "c09/03943",
+    "fold": "train",
+    "count": 5603,
+    "actions_sha256": "511791d597b48abc707ae427bda3bd475a5629673699e2cf31fbdf3f49ab2376",
+    "bytes": 107540825,
+    "start": 783872,
+    "part": "train",
+    "sha256": "f712b12efd4531a80b8585047f9f3288ef7b20c3dcf5d3f18c6e216851dc1b4f",
+    "axis_agreement": [
+      0.93056,
+      0.92985
+    ]
+  },
+  {
+    "group": "c09",
+    "shard": 81,
+    "offset": 0,
+    "episode": "c09/04040",
+    "fold": "test",
+    "count": 5947,
+    "actions_sha256": "50dc355c18579cf8e347903b3b193e7dbed026999a7a1d750105c009394fe9a5",
+    "bytes": 147200966,
+    "start": 921600,
+    "part": "test",
+    "sha256": "ce87fca9065365015ab0fb646e6f122f20ce6f31affa7c1d4ea853950f611cd3",
+    "axis_agreement": [
+      0.96334,
+      0.96216
+    ]
+  },
+  {
+    "group": "c09",
+    "shard": 89,
+    "offset": 0,
+    "episode": "c09/04510",
+    "fold": "train",
+    "count": 5297,
+    "actions_sha256": "3ace2dc24291664718ecc662ad01a2ac0293cfaf5b87412b76614ac524a5aec5",
+    "bytes": 112550071,
+    "start": 756224,
+    "part": "train",
+    "sha256": "47d619065d9006d96031d7c625fbcd22b620b7c23c2a450e7d74343edb3ad605",
+    "axis_agreement": [
+      0.94826,
+      0.94128
+    ]
+  },
+  {
+    "group": "c09",
+    "shard": 90,
+    "offset": 0,
+    "episode": "c09/04555",
+    "fold": "train",
+    "count": 5481,
+    "actions_sha256": "c5f0a15d58711b045c0135c1d30134a55d955e60a9fe471324f04b9489909b8d",
+    "bytes": 98062158,
+    "start": 767488,
+    "part": "train",
+    "sha256": "5aff44de3d7f06a807224f0db628ecb58397b653f0e9c0e96941ed92b635bfff",
+    "axis_agreement": [
+      0.91204,
+      0.90073
+    ]
+  },
+  {
+    "group": "c09",
+    "shard": 91,
+    "offset": 0,
+    "episode": "c09/04608",
+    "fold": "train",
+    "count": 5860,
+    "actions_sha256": "d1cf8c4d5c4422ea8225d5b92d7de3ca1aab9de8427e7bb14951196a390476ea",
+    "bytes": 122474485,
+    "start": 828416,
+    "part": "train",
+    "sha256": "7a3fdee903d9783cb6737587338fd85a1785456f5269729278b2f90fddf23971",
+    "axis_agreement": [
+      0.88138,
+      0.90698
+    ]
+  },
+  {
+    "group": "c09",
+    "shard": 95,
+    "offset": 0,
+    "episode": "c09/04799",
+    "fold": "train",
+    "count": 5582,
+    "actions_sha256": "b72db1d2da665bfe2677551b7db333cd27f8b83d27edf829554dc14717f696f8",
+    "bytes": 127810533,
+    "start": 786432,
+    "part": "train",
+    "sha256": "a9436d13e839d245ef7fa2d83a854327a30c120021d83946298f00a0d66763df",
+    "axis_agreement": [
+      0.97474,
+      0.96918
+    ]
+  },
+  {
+    "group": "c09",
+    "shard": 103,
+    "offset": 0,
+    "episode": "c09/05224",
+    "fold": "train",
+    "count": 5868,
+    "actions_sha256": "8d970c8791a85d16e6edc5d4f66ceb5d659c4072f945e8019fd6eab960c433af",
+    "bytes": 104523977,
+    "start": 832512,
+    "part": "train",
+    "sha256": "f9e3a948d611454fd3e971d1a9ad88a3f1f0f45ea9c2377a85c8ec62edb52cb4",
+    "axis_agreement": [
+      0.93267,
+      0.92398
+    ]
+  },
+  {
+    "group": "c09",
+    "shard": 108,
+    "offset": 0,
+    "episode": "c09/05510",
+    "fold": "train",
+    "count": 5551,
+    "actions_sha256": "69f89f3adb79278976206cd803939af9e0cbf0da8f7db3ca1ddd4875fc64b0ee",
+    "bytes": 159274611,
+    "start": 800768,
+    "part": "train",
+    "sha256": "1cb8b85e64f26018bd0a70821e8f52f9450eed196a7acc26dfd0e7a1ea83c827",
+    "axis_agreement": [
+      0.92721,
+      0.91874
+    ]
+  },
+  {
+    "group": "c09",
+    "shard": 111,
+    "offset": 0,
+    "episode": "c09/05655",
+    "fold": "train",
+    "count": 5854,
+    "actions_sha256": "d7da83215958a539862c457ed761081c3e819d53cac9d4c003ea40122345a03c",
+    "bytes": 127338318,
+    "start": 861696,
+    "part": "train",
+    "sha256": "25b7eb8d70592b7b6fa7fb3ddd481701f56c7d0a2ce3a758d9c52076b5cba07e",
+    "axis_agreement": [
+      0.92995,
+      0.94926
+    ]
+  },
+  {
+    "group": "c09",
+    "shard": 115,
+    "offset": 0,
+    "episode": "c09/05862",
+    "fold": "train",
+    "count": 5867,
+    "actions_sha256": "25a007d2db0de840400a6bb3993ca07f4f36ab37107982e8c6d0b8b05398d1c7",
+    "bytes": 124823671,
+    "start": 852480,
+    "part": "train",
+    "sha256": "708317aca0819c41662943dbdb004b56138b20889c89ea03a50cc102e3f57e02",
+    "axis_agreement": [
+      0.90811,
+      0.91715
+    ]
+  },
+  {
+    "group": "c09",
+    "shard": 120,
+    "offset": 0,
+    "episode": "c09/06096",
+    "fold": "train",
+    "count": 5632,
+    "actions_sha256": "02eae99c1136a9f814c3e6b70f84b0933c0454e6d221691617e941a99cc4949a",
+    "bytes": 150297952,
+    "start": 834560,
+    "part": "dev",
+    "sha256": "034df3b56a0ac4145e90c5145f2c09a02a20d79c6b30f95e9a5854a787890b05",
+    "axis_agreement": [
+      0.9604,
+      0.95649
+    ]
+  },
+  {
+    "group": "c09",
+    "shard": 123,
+    "offset": 0,
+    "episode": "c09/06250",
+    "fold": "train",
+    "count": 5880,
+    "actions_sha256": "9722fb56dd31f4b272bb67a3a8002f44ed8f021795a271a5902f50ab57e0f844",
+    "bytes": 146538119,
+    "start": 853504,
+    "part": "train",
+    "sha256": "defb287b4c36de11936c42f9c2eecd575109ed44e224580505979eb9658c905a",
+    "axis_agreement": [
+      0.95084,
+      0.94591
+    ]
+  },
+  {
+    "group": "c09",
+    "shard": 124,
+    "offset": 0,
+    "episode": "c09/06298",
+    "fold": "train",
+    "count": 5912,
+    "actions_sha256": "7b14d9135638de33b648e2da17d07428484af05de8b5f1039881a98cb201ad45",
+    "bytes": 146458731,
+    "start": 882176,
+    "part": "train",
+    "sha256": "4da84faf9e251977c145b062efa7229a48fb317cb267f137f809c168689288b5",
+    "axis_agreement": [
+      0.966,
+      0.9643
+    ]
+  },
+  {
+    "group": "c09",
+    "shard": 126,
+    "offset": 0,
+    "episode": "c09/06386",
+    "fold": "train",
+    "count": 5830,
+    "actions_sha256": "93e71df6efede7067aa9721b3d6a2bf6b6b7aa4cce72363097a6fe6331182387",
+    "bytes": 142430519,
+    "start": 875008,
+    "part": "train",
+    "sha256": "33ab4969b0870c93f42ee5f5635700130f8944f3d16b8a55c3adaed3fbfbafe2",
+    "axis_agreement": [
+      0.93498,
+      0.93893
+    ]
+  },
+  {
+    "group": "c09",
+    "shard": 129,
+    "offset": 0,
+    "episode": "c09/06524",
+    "fold": "train",
+    "count": 5884,
+    "actions_sha256": "6edb0a4d0c8fb0fcc46517d6ee18505700f61f4fe13bc15de15e2d74a025f7dc",
+    "bytes": 112173822,
+    "start": 862208,
+    "part": "train",
+    "sha256": "3c4c31607854a1476aac7caf0b25a2e208b8f181d53e780499eeae765a6d5290",
+    "axis_agreement": [
+      0.90668,
+      0.91127
+    ]
+  },
+  {
+    "group": "c09",
+    "shard": 130,
+    "offset": 0,
+    "episode": "c09/06596",
+    "fold": "train",
+    "count": 4038,
+    "actions_sha256": "a88ef1ab202189824d89185751623054708e6177a5efd4a3a8917e8681693015",
+    "bytes": 54349236,
+    "start": 535040,
+    "part": "train",
+    "sha256": "d38eaf13fed4118c045fe38e827bb239acebeb8e1e35eb8c5b4f436b250be565",
+    "axis_agreement": [
+      0.86203,
+      0.86847
+    ]
+  },
+  {
+    "group": "c09",
+    "shard": 133,
+    "offset": 0,
+    "episode": "c09/06833",
+    "fold": "train",
+    "count": 4881,
+    "actions_sha256": "21b80e3e50ff55e674d81b782740b1dbf6e4297395d2b447f57a639593c3135a",
+    "bytes": 129136605,
+    "start": 736256,
+    "part": "train",
+    "sha256": "93199e64c6e2a9b711e03bc0b09c459739220d1c1e1e4e68be98100f9a567030",
+    "axis_agreement": [
+      0.98811,
+      0.98279
+    ]
+  },
+  {
+    "group": "c09",
+    "shard": 143,
+    "offset": 0,
+    "episode": "c09/07621",
+    "fold": "train",
+    "count": 4804,
+    "actions_sha256": "f8d1f9ec240167d730c9ee667ace97fd45cbfcf91220b40ce1c8d33b5522de6d",
+    "bytes": 84020634,
+    "start": 644096,
+    "part": "train",
+    "sha256": "82366ec47734d46565d163f4ee09dfaaec7e14407560c92dc2f1f27e216fb86e",
+    "axis_agreement": [
+      0.99896,
+      1.0
+    ]
+  },
+  {
+    "group": "c09",
+    "shard": 145,
+    "offset": 0,
+    "episode": "c09/07825",
+    "fold": "train",
+    "count": 4938,
+    "actions_sha256": "e67037e749497f8d8235438359011243e447f1034634af29d4a1317d931b003e",
+    "bytes": 101719496,
+    "start": 660480,
+    "part": "train",
+    "sha256": "deac192bca6f3342377cc7e6b747af242040adfe191a2681f5ec82cf94e25cfa",
+    "axis_agreement": [
+      0.93599,
+      0.9362
+    ]
+  },
+  {
+    "group": "c09",
+    "shard": 151,
+    "offset": 0,
+    "episode": "c09/08398",
+    "fold": "train",
+    "count": 5095,
+    "actions_sha256": "35f18896dbb6871b1cbf1aff2aa925e07fb2a71781cf032ba579e4b3f46905b4",
+    "bytes": 92313569,
+    "start": 690176,
+    "part": "train",
+    "sha256": "c8bd1b3d642a1c34d80e1eff99ebc50c88e447a12cbbca2e2e644aaa16d8ce78",
+    "axis_agreement": [
+      0.94621,
+      0.95289
+    ]
+  },
+  {
+    "group": "c10",
+    "shard": 0,
+    "offset": 0,
+    "episode": "c10/00000",
+    "fold": "test",
+    "count": 5843,
+    "actions_sha256": "62391404b2f861c63ddd2da63e8be1382a8da2425c5e8010b89098ed7c83ff5c",
+    "bytes": 69947637,
+    "start": 809984,
+    "part": "test",
+    "sha256": "23ca2558567c7cc52f25c99e7e0a5e3c1b42a062a1f09391777c3a3819db7e98",
+    "axis_agreement": [
+      0.89918,
+      0.9115
+    ]
+  },
+  {
+    "group": "c10",
+    "shard": 1,
+    "offset": 0,
+    "episode": "c10/00108",
+    "fold": "train",
+    "count": 5833,
+    "actions_sha256": "42f2f21a8dd2c1f75a52d877ad0a83f52a4261d5bc33aa40b3568ca41b070b15",
+    "bytes": 58949480,
+    "start": 807424,
+    "part": "train",
+    "sha256": "d2d890083a008af9eb273f3956a2942a8fc8a5d86508900568dbcf0dbc97320f",
+    "axis_agreement": [
+      0.89592,
+      0.90432
+    ]
+  },
+  {
+    "group": "c10",
+    "shard": 2,
+    "offset": 0,
+    "episode": "c10/00210",
+    "fold": "train",
+    "count": 5830,
+    "actions_sha256": "0875c071d2dadaf5bcfb16b3453ad44e3c44f3d78dd83ccc75a53c6c0a1c1164",
+    "bytes": 62593594,
+    "start": 784384,
+    "part": "dev",
+    "sha256": "17308becb9008f9f0f2a01c30814d8ed7a701fc45fe269df50345eb6975e6dfd",
+    "axis_agreement": [
+      0.90461,
+      0.90702
+    ]
+  },
+  {
+    "group": "c10",
+    "shard": 3,
+    "offset": 0,
+    "episode": "c10/00316",
+    "fold": "train",
+    "count": 5909,
+    "actions_sha256": "ceb4d0e9d01887762502cb8a733aeac308398c808059df495fc9cc1a4009592e",
+    "bytes": 54001745,
+    "start": 840704,
+    "part": "train",
+    "sha256": "68e18ffd3ceddc25f372fa200d2b776f20be6801c68d80825ce634ff74f3ed60",
+    "axis_agreement": [
+      0.99797,
+      1.0
+    ]
+  },
+  {
+    "group": "c10",
+    "shard": 4,
+    "offset": 0,
+    "episode": "c10/00407",
+    "fold": "train",
+    "count": 5820,
+    "actions_sha256": "9c27724106fc4a2302ae6efb25776f35d84c2ddc016f0d2321e3f13aed0368d6",
+    "bytes": 58389766,
+    "start": 813568,
+    "part": "train",
+    "sha256": "5c9ac615b41b604b6c2b804aec8114e6d217c31a85a4f0818872448731ba01a0",
+    "axis_agreement": [
+      0.8761,
+      0.87524
+    ]
+  },
+  {
+    "group": "c10",
+    "shard": 7,
+    "offset": 0,
+    "episode": "c10/00709",
+    "fold": "train",
+    "count": 5916,
+    "actions_sha256": "28d16f02e7d21238382517e02d29491e15e35374b63f8d25c0355f4fd966cb83",
+    "bytes": 99460432,
+    "start": 877568,
+    "part": "train",
+    "sha256": "15fea457a78da9ee457c2c52075766908682858649cf2493db908b6efed648d4",
+    "axis_agreement": [
+      0.92426,
+      0.94675
+    ]
+  },
+  {
+    "group": "c10",
+    "shard": 8,
+    "offset": 0,
+    "episode": "c10/00796",
+    "fold": "test",
+    "count": 5948,
+    "actions_sha256": "8050c3f93513920956cc4658a1a255d048c3893ebf3631af84533be088371176",
+    "bytes": 81200248,
+    "start": 862720,
+    "part": "test",
+    "sha256": "ef7e5e7865711b5d4da01898dcbf73eda295e3da06f3684b328a6f0e1260b651",
+    "axis_agreement": [
+      0.8226,
+      0.85875
+    ]
+  },
+  {
+    "group": "c10",
+    "shard": 9,
+    "offset": 0,
+    "episode": "c10/00885",
+    "fold": "test",
+    "count": 2513,
+    "actions_sha256": "686ebdb790ac65deea57b2bd0d91e54b07354d6ddfebc3dd47f4b2554c787bcc",
+    "bytes": 37326565,
+    "start": 380928,
+    "part": "test",
+    "sha256": "8c855ff269f66a22801260d7aa3b6cb217b0840dd714a1665f0485efbf7a55c6",
+    "axis_agreement": [
+      0.93272,
+      0.93073
+    ]
+  },
+  {
+    "group": "c10",
+    "shard": 10,
+    "offset": 0,
+    "episode": "c10/00972",
+    "fold": "test",
+    "count": 5985,
+    "actions_sha256": "6b7f44fb7f0372ff2a7e6a460e049170452e732a552ffa4adea153154cedb4b6",
+    "bytes": 131487701,
+    "start": 962560,
+    "part": "test",
+    "sha256": "fc5c82767380768948121ce5734830b5e6f90283adbce1ed2b094c3d6d008dec",
+    "axis_agreement": [
+      0.92497,
+      0.92263
+    ]
+  },
+  {
+    "group": "c10",
+    "shard": 11,
+    "offset": 0,
+    "episode": "c10/01057",
+    "fold": "train",
+    "count": 5973,
+    "actions_sha256": "550d30ed8963f0aecc668c0298b9ec2d9fce5e42e748777f44c31eb9978f69f6",
+    "bytes": 125101544,
+    "start": 939008,
+    "part": "train",
+    "sha256": "ec50008af1a87d73daefd3b5dcf541679884b6568f8ad44d5ff69676e20be7d7",
+    "axis_agreement": [
+      0.95429,
+      0.96065
+    ]
+  },
+  {
+    "group": "c10",
+    "shard": 12,
+    "offset": 0,
+    "episode": "c10/01143",
+    "fold": "train",
+    "count": 5987,
+    "actions_sha256": "bef741a590ded2b038592cf2d5e4c0d436762aa5aa500d07421694334c4550a6",
+    "bytes": 61208571,
+    "start": 894976,
+    "part": "train",
+    "sha256": "94c40e8a574e97d841b6d512b27b4af707f0e678a5e0a43260d1e966118fe951",
+    "axis_agreement": [
+      0.92332,
+      0.93167
+    ]
+  },
+  {
+    "group": "c10",
+    "shard": 13,
+    "offset": 0,
+    "episode": "c10/01311",
+    "fold": "train",
+    "count": 5333,
+    "actions_sha256": "04b1616ded0aca49838e2fe9316e5d622109cb40f846e93bf73e65b93f420327",
+    "bytes": 21212227,
+    "start": 715264,
+    "part": "train",
+    "sha256": "0ac291b420bb9b64b4b7bb66c1fd9398ba7d9fa09989e26b80d7d0bb887c2763",
+    "axis_agreement": [
+      0.85746,
+      0.85503
+    ]
+  },
+  {
+    "group": "c10",
+    "shard": 14,
+    "offset": 0,
+    "episode": "c10/01524",
+    "fold": "train",
+    "count": 5854,
+    "actions_sha256": "fd6215223e45344c543736158b2b853d5b139362bcbf163124ac9544de0b998a",
+    "bytes": 44211618,
+    "start": 817664,
+    "part": "train",
+    "sha256": "2452eba021b2dc91ba41978b9d2897225e92958b294b94a53cde7e63ecf07fca",
+    "axis_agreement": [
+      1.0,
+      1.0
+    ]
+  },
+  {
+    "group": "c10",
+    "shard": 15,
+    "offset": 0,
+    "episode": "c10/01745",
+    "fold": "train",
+    "count": 5567,
+    "actions_sha256": "b48fc6e72f3aac247a94676f4f304dc9fba844af5692352e6084ee20d3bc34e7",
+    "bytes": 39068485,
+    "start": 773632,
+    "part": "train",
+    "sha256": "add03217fac07c5b0dcbc9a436aa36bd581b400a765df69a4f0239c0d8cd5882",
+    "axis_agreement": [
+      0.93766,
+      0.93802
+    ]
+  },
+  {
+    "group": "c10",
+    "shard": 16,
+    "offset": 0,
+    "episode": "c10/01966",
+    "fold": "train",
+    "count": 5557,
+    "actions_sha256": "518df7c05d14e37862315f0d80016231033e562badf792f4444e6869cd151e51",
+    "bytes": 66330393,
+    "start": 754176,
+    "part": "train",
+    "sha256": "9edc3f51d1183e4b4790383063e002b8f356900163a210256603c9f874802789",
+    "axis_agreement": [
+      0.92801,
+      0.93665
+    ]
+  },
+  {
+    "group": "c10",
+    "shard": 17,
+    "offset": 0,
+    "episode": "c10/02197",
+    "fold": "train",
+    "count": 5752,
+    "actions_sha256": "b1247152feb4abf76b1f165d40331c8f424f6354682beccfc1e3869615ccce05",
+    "bytes": 26895482,
+    "start": 793088,
+    "part": "train",
+    "sha256": "d9a437538b2062e920248901341f66882e4e3057994cb59f83ec1425c159a6f7",
+    "axis_agreement": [
+      0.8602,
+      0.86959
+    ]
+  },
+  {
+    "group": "c10",
+    "shard": 18,
+    "offset": 0,
+    "episode": "c10/02358",
+    "fold": "train",
+    "count": 5388,
+    "actions_sha256": "342d6f9c5a3499d009f91e76628e0544ddd9e4c7867f38c2d7c8501c906921eb",
+    "bytes": 53393376,
+    "start": 702976,
+    "part": "train",
+    "sha256": "249e026c30afe5894a95f8417a96c5edb229d02d5caeb7b7d4dfb3fd29fc299e",
+    "axis_agreement": [
+      0.91145,
+      0.90793
+    ]
+  },
+  {
+    "group": "c10",
+    "shard": 19,
+    "offset": 0,
+    "episode": "c10/02510",
+    "fold": "train",
+    "count": 5906,
+    "actions_sha256": "01b078c4cd88e79e22baf5e6ea6b77b6c13c064d90e765d8a1620df557690c36",
+    "bytes": 54351389,
+    "start": 793600,
+    "part": "train",
+    "sha256": "aab21bd96b83da11c4ae8fb2fd6d276d7ea80a9ea7c9c2db5760bda57024b2fc",
+    "axis_agreement": [
+      0.94818,
+      0.95428
+    ]
+  },
+  {
+    "group": "c10",
+    "shard": 20,
+    "offset": 0,
+    "episode": "c10/02662",
+    "fold": "train",
+    "count": 5780,
+    "actions_sha256": "3267910dc9b75ca34ab505bf1ddd6052dad3f6f66cc9240f960b600ba0fe44ba",
+    "bytes": 62436225,
+    "start": 812032,
+    "part": "dev",
+    "sha256": "62fa4206ab2c835f67e98ab56eb2f71aaa3b55f441141914fa03c7adb2df15ea",
+    "axis_agreement": [
+      0.97266,
+      0.97266
+    ]
+  },
+  {
+    "group": "c10",
+    "shard": 21,
+    "offset": 0,
+    "episode": "c10/02802",
+    "fold": "train",
+    "count": 5268,
+    "actions_sha256": "5f3099edf11bc81a171ecc0eb302805c58827fc08c1fa1a598f4e794befc7b0e",
+    "bytes": 46065454,
+    "start": 720896,
+    "part": "train",
+    "sha256": "361079b426f808d7b59ec11e419e40457b2bbfb9c7c55c13ebff4e885d1d163b",
+    "axis_agreement": [
+      0.88229,
+      0.88399
+    ]
+  },
+  {
+    "group": "c10",
+    "shard": 22,
+    "offset": 0,
+    "episode": "c10/02953",
+    "fold": "train",
+    "count": 5205,
+    "actions_sha256": "32da03cc902b4b8fdb45a5830e556f732856fde2269030fe408d2cc1b42b3550",
+    "bytes": 47041595,
+    "start": 735744,
+    "part": "train",
+    "sha256": "c078654bc15a726a0dab0af82f7b0c4562b9a05c56dcb512192a86c586a0719d",
+    "axis_agreement": [
+      0.902,
+      0.93236
+    ]
+  },
+  {
+    "group": "c10",
+    "shard": 24,
+    "offset": 0,
+    "episode": "c10/03142",
+    "fold": "train",
+    "count": 5918,
+    "actions_sha256": "40e58aa212b9005fa180b781cb71c1faa5e0d006cf75a55fd34d7e0233dc1c06",
+    "bytes": 100867235,
+    "start": 835072,
+    "part": "train",
+    "sha256": "94d52f74045dcd9eb277a31f5d46475443ca420bc506ce7e08fd0376acf65eea",
+    "axis_agreement": [
+      0.91736,
+      0.91786
+    ]
+  },
+  {
+    "group": "c10",
+    "shard": 25,
+    "offset": 0,
+    "episode": "c10/03223",
+    "fold": "train",
+    "count": 5948,
+    "actions_sha256": "109bd0676f2b4a929ed1e99123b1b5ba10e1f9d5f9f522dfa2a1878dab7a4672",
+    "bytes": 112497250,
+    "start": 887296,
+    "part": "train",
+    "sha256": "356c56a8087105b29c8477e38e810068c1d877a5dd500579471a5aa770cf0371",
+    "axis_agreement": [
+      0.90214,
+      0.91525
+    ]
+  },
+  {
+    "group": "c10",
+    "shard": 26,
+    "offset": 0,
+    "episode": "c10/03305",
+    "fold": "train",
+    "count": 5956,
+    "actions_sha256": "a8099fc60d000829fc80e52ee0a135a320a7f872c51e939e72b099724bd0b9b3",
+    "bytes": 64778409,
+    "start": 860160,
+    "part": "train",
+    "sha256": "e3e9c5117a7db296b1b8c1bf9ab70e41a072955a2d05f97ee7c0d4fedb7646aa",
+    "axis_agreement": [
+      0.92427,
+      0.92863
+    ]
+  },
+  {
+    "group": "c10",
+    "shard": 27,
+    "offset": 0,
+    "episode": "c10/03396",
+    "fold": "train",
+    "count": 4665,
+    "actions_sha256": "bde806c109ff584b806b3661da2287ae9f6175137a4300bc9bf6048d8f921635",
+    "bytes": 45260237,
+    "start": 660992,
+    "part": "train",
+    "sha256": "ef9659449c8da7f9353f210907d10a265ca6d5167844c8458334e959139961bd",
+    "axis_agreement": [
+      0.89001,
+      0.90266
+    ]
+  },
+  {
+    "group": "c10",
+    "shard": 28,
+    "offset": 0,
+    "episode": "c10/03483",
+    "fold": "train",
+    "count": 5788,
+    "actions_sha256": "b01e4d87f0e390b8dc31fa115b926ed5e9c9b99db7a088084cb4e7c9807ceeeb",
+    "bytes": 64894423,
+    "start": 816640,
+    "part": "train",
+    "sha256": "d08cc497aed5ca16bbc850bcda89d6965615e3143a9dd481edfb12c8ae28cb91",
+    "axis_agreement": [
+      0.93987,
+      0.94436
+    ]
+  },
+  {
+    "group": "c10",
+    "shard": 29,
+    "offset": 0,
+    "episode": "c10/03568",
+    "fold": "train",
+    "count": 5879,
+    "actions_sha256": "93dbf73b1a3ebdc4ea5cef0dd3dc87149ca4ec6ef0756c4ce543e4869876e656",
+    "bytes": 121450931,
+    "start": 843776,
+    "part": "train",
+    "sha256": "bbaf7ae0ec3615b278bf5773af8e691fcb141bf8b56a83d738c688608390c780",
+    "axis_agreement": [
+      0.89469,
+      0.89724
+    ]
+  },
+  {
+    "group": "c10",
+    "shard": 30,
+    "offset": 0,
+    "episode": "c10/03658",
+    "fold": "train",
+    "count": 5989,
+    "actions_sha256": "6a68a72147701c825403c473719f81a19a79db9e86aa893d2810d527136388d5",
+    "bytes": 56724389,
+    "start": 851456,
+    "part": "train",
+    "sha256": "909db95c3a8d4f5638b174f7728d4fd746d8636010cce168acf0554926b82b96",
+    "axis_agreement": [
+      0.98714,
+      0.98631
+    ]
+  },
+  {
+    "group": "c10",
+    "shard": 31,
+    "offset": 0,
+    "episode": "c10/03733",
+    "fold": "train",
+    "count": 5810,
+    "actions_sha256": "4d7d52990d1bc95f5d8a97a3a6a2bb09f4f3f2d46608633d39e8c3aca88be821",
+    "bytes": 54860658,
+    "start": 808448,
+    "part": "train",
+    "sha256": "8ca0a919113aeddf5fc1e416b47a97283a405a58043510f01696158316b57e1c",
+    "axis_agreement": [
+      0.8838,
+      0.88483
+    ]
+  },
+  {
+    "group": "c10",
+    "shard": 32,
+    "offset": 0,
+    "episode": "c10/03821",
+    "fold": "train",
+    "count": 5879,
+    "actions_sha256": "eb8bcd8da5c0baa347ea27a19bece629e68c54187c77fcd3c257cce216bbde09",
+    "bytes": 93784348,
+    "start": 874496,
+    "part": "dev",
+    "sha256": "6513c17ce87d156d8334d806014b1726f335432b0b702c071a27a5e1a503c003",
+    "axis_agreement": [
+      0.92531,
+      0.91834
+    ]
+  },
+  {
+    "group": "c10",
+    "shard": 33,
+    "offset": 0,
+    "episode": "c10/03919",
+    "fold": "test",
+    "count": 5948,
+    "actions_sha256": "bc5596f6d6a55910b5af30b2984cc3cf48357f7da1e2f28e1521c662dc80608e",
+    "bytes": 87389789,
+    "start": 882688,
+    "part": "test",
+    "sha256": "b8b894e7d01bebda0d11187064b53a3503370140ec42441e669dd7776c94c379",
+    "axis_agreement": [
+      0.92887,
+      0.91811
+    ]
+  },
+  {
+    "group": "c10",
+    "shard": 34,
+    "offset": 0,
+    "episode": "c10/04013",
+    "fold": "train",
+    "count": 5781,
+    "actions_sha256": "303d6a94d21484200bb240777469cd222ad526c84801f7b03d71459576b4a27e",
+    "bytes": 74572194,
+    "start": 852480,
+    "part": "train",
+    "sha256": "84b9682b461da34860b8f38b09c6bfd15a7db194a12ac4e400536e4fc6a79011",
+    "axis_agreement": [
+      0.92249,
+      0.91782
+    ]
+  },
+  {
+    "group": "c10",
+    "shard": 35,
+    "offset": 0,
+    "episode": "c10/04122",
+    "fold": "train",
+    "count": 5811,
+    "actions_sha256": "f38f10d2a38de21f1b81b396a076f6e0b6cf6df81632a5cd9fce15addcc697cc",
+    "bytes": 140642507,
+    "start": 944640,
+    "part": "train",
+    "sha256": "d0a7a680a9df055ed71bf68d1d954740c05fdcbac1097c1c961cea07179b8c93",
+    "axis_agreement": [
+      0.9883,
+      0.98761
+    ]
+  },
+  {
+    "group": "c10",
+    "shard": 36,
+    "offset": 0,
+    "episode": "c10/04238",
+    "fold": "train",
+    "count": 5736,
+    "actions_sha256": "6ae9b061653baf8760735cd818ec54b8a55c78d5478b7b83b2a93a5908b1d7a5",
+    "bytes": 102653828,
+    "start": 878592,
+    "part": "train",
+    "sha256": "eaf5799c045a5059aca6d1a108cf2e7bc2d62db88c80d4e2ab85cb2265b68abf",
+    "axis_agreement": [
+      0.93444,
+      0.93165
+    ]
+  },
+  {
+    "group": "c10",
+    "shard": 37,
+    "offset": 0,
+    "episode": "c10/04378",
+    "fold": "train",
+    "count": 2959,
+    "actions_sha256": "d8cefc16e65370ae8d38c558c014ed857d4941f1e53d362d0265fbfe9d936dc5",
+    "bytes": 32827357,
+    "start": 392704,
+    "part": "train",
+    "sha256": "3e7de4bacf50a5fcbc9f0a2440f0e19a2d93f6bd9ba0e9135b99a936f32a6242",
+    "axis_agreement": [
+      0.93442,
+      0.9334
+    ]
+  },
+  {
+    "group": "c10",
+    "shard": 39,
+    "offset": 0,
+    "episode": "c10/04672",
+    "fold": "train",
+    "count": 5781,
+    "actions_sha256": "2d2d2f8adc6b88ae76b0174aa2ebb3f7097e202269afb7d3b93035b54adc7b99",
+    "bytes": 72930665,
+    "start": 819200,
+    "part": "train",
+    "sha256": "00352a37e8d88f2281acc0fa3c9032837ae3f0ae0d532c0ae3b74019f6dc7c72",
+    "axis_agreement": [
+      0.91021,
+      0.91609
+    ]
+  },
+  {
+    "group": "c10",
+    "shard": 40,
+    "offset": 0,
+    "episode": "c10/04760",
+    "fold": "train",
+    "count": 5790,
+    "actions_sha256": "924e9680e254293f1ed0c30eb6108aba30517c4eb0be974fb7b259a29e5d9d6c",
+    "bytes": 52197973,
+    "start": 819712,
+    "part": "train",
+    "sha256": "7da235f3ffb76ff68373ca16edea703e37633989ce07be946cb9132c9c6a9c20",
+    "axis_agreement": [
+      0.89756,
+      0.8967
+    ]
+  },
+  {
+    "group": "c10",
+    "shard": 41,
+    "offset": 0,
+    "episode": "c10/04845",
+    "fold": "train",
+    "count": 5917,
+    "actions_sha256": "5c97c1808e4ae26fd4fd1672fa34480a939aba35df7d473b02fdae087b5e60e6",
+    "bytes": 71383714,
+    "start": 820736,
+    "part": "train",
+    "sha256": "4169ba11f1124eeb448395d2db5e45c03c0fb51c0add37e64c59fda2cfa9a8fb",
+    "axis_agreement": [
+      0.86342,
+      0.87677
+    ]
+  },
+  {
+    "group": "c10",
+    "shard": 42,
+    "offset": 0,
+    "episode": "c10/05345",
+    "fold": "train",
+    "count": 2840,
+    "actions_sha256": "29487aa62c2c07cdd0509cccb0a77959712cd02ddec6e6195e5eb3de08daf2c7",
+    "bytes": 24595944,
+    "start": 425472,
+    "part": "train",
+    "sha256": "9de94fc2fc0522acbd90ccb1a132b40a20d6ccc60e94084084812daa8b45a1ba",
+    "axis_agreement": [
+      0.95491,
+      0.95386
+    ]
+  }
+]
