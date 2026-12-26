@@ -86,6 +86,21 @@ def generate(net, batch, gen, k, temp, amp):
     return real * mask, fake * mask, mask
 
 
+def interleaving(real, fake, mask):
+    """Match the batch's mean signed high-pass residual on voiced frames.
+    This targets systematic differences between even/odd output channels of
+    the two-frame decoder while retaining independent phonetic transitions.
+    """
+    center = real[:, 1:-1, :22].amax(2)
+    weights = torch.sigmoid(10.0 * (center - 1.14)) * mask[:, 2:, 0]
+    parity = (torch.arange(1, real.size(1) - 1, device=real.device) % 2) * -2 + 1
+    count = weights.sum().clamp_min(1.0)
+    err = fake - real
+    impulse = err[:, 1:-1] - (err[:, 2:] + err[:, :-2]) * 0.5
+    residual = (impulse * (parity * weights).unsqueeze(-1)).sum((0, 1)) / count
+    return residual.square().mean()
+
+
 def spec_metrics(real, fake, mask):
     def mean(x):
         return (x.mean(-1, keepdim=True) * mask).sum() / mask.sum()
@@ -201,6 +216,10 @@ def run(a):
                         + 1.75 * bands[3]
                     )
                     extra.extend(bands)
+            if a.interleave:
+                ripple = interleaving(real, fake, mask)
+                loss = loss + a.interleave * ripple
+                extra.append(ripple)
             d.backward()
             loss.backward()
             torch.nn.utils.clip_grad_norm_(judged.parameters(), 2.0)
@@ -289,6 +308,7 @@ def main():
     p.add_argument("--wave", type=float, default=0.0)
     p.add_argument("--vocos", type=Path, default=Path("data/raw/f5"))
     p.add_argument("--range-loss", type=float, default=0.0)
+    p.add_argument("--interleave", type=float, default=0.0)
     args = p.parse_args()
     if args.range_loss and not args.wave:
         p.error("--range-loss requires --wave")
