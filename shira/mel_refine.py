@@ -126,7 +126,7 @@ def run(a):
         voc = vocoder(a.vocos, a.device)
         wave_judge = WaveJudge().to(a.device)
     data, digests = batches(
-        a.source, a.device, a.limit, net.config.get("acting", False)
+        a.source, a.device, a.limit, net.config.get("acting", False), a.studio_copies
     )
     params = [p for p in net.parameters() if p.requires_grad]
     avg = [
@@ -284,6 +284,7 @@ def main():
     )
     p.add_argument("--every", type=int, default=250)
     p.add_argument("--keep", type=int, nargs="*", default=[])
+    p.add_argument("--studio-copies", type=int, default=1)
     p.add_argument("--mid", action="store_true")
     p.add_argument("--wave", type=float, default=0.0)
     p.add_argument("--vocos", type=Path, default=Path("data/raw/f5"))

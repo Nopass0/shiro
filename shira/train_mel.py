@@ -20,7 +20,10 @@ from shira.mel_model import Voice, load
 from shira.optim import optimizer
 
 
-def batches(sources, device, limit=0, acting=False):
+def batches(sources, device, limit=0, acting=False, studio_copies=1):
+    """Sample direct performances more often, without multiplying validation rows."""
+    if not 1 <= studio_copies <= 96:
+        raise ValueError("studio copies must be in [1, 96]")
     seen = set()
     partitions = {}
     sets = {"valid": [], "train": []}
@@ -33,12 +36,16 @@ def batches(sources, device, limit=0, acting=False):
             for r in unfold(file):
                 key = "".join(c for c in r["stress"] if c.isalpha()).replace("ё", "е")
                 split = partitions.setdefault(key, r["split"])
+                studio = root.name == "direct"
                 kind = root.name[4:] if root.name.startswith("perf") else ""
+                if studio:
+                    kind = r["delivery"]
                 if kind and kind not in PERFORMANCES:
                     raise ValueError("unknown performance")
                 pair = (key, kind if acting else "")
                 if pair not in seen:
-                    sets[split].append(dict(r, delivery=kind))
+                    copies = studio_copies if studio and split == "train" else 1
+                    sets[split].extend([dict(r, delivery=kind)] * copies)
                     seen.add(pair)
             if limit and len(seen) >= limit:
                 break
@@ -196,7 +203,9 @@ def train(a):
     from .intonation import basis
 
     pitch = basis(device) if net.config.get("melody") else None
-    data, digests = batches(a.source, device, a.limit, net.config.get("acting", False))
+    data, digests = batches(
+        a.source, device, a.limit, net.config.get("acting", False), a.studio_copies
+    )
     ema = copy.deepcopy(net).eval().requires_grad_(False)
     params = list(net.parameters())
     avg = list(ema.parameters())
@@ -333,6 +342,7 @@ def main():
     )
     p.add_argument("--limit", type=int, default=0)
     p.add_argument("--init", type=Path)
+    p.add_argument("--studio-copies", type=int, default=1)
     p.add_argument("--acting", action="store_true")
     p.add_argument("--melody", action="store_true")
     p.add_argument("--residual", action="store_true")
