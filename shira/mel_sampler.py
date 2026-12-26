@@ -1,0 +1,161 @@
+"""Active voice for the desktop. All ordinary replies are generated from text."""
+
+from __future__ import annotations
+
+import hashlib
+import math
+import time
+from pathlib import Path
+
+import numpy as np
+
+from .mel import SPEECH, segment
+from .mel_stream import StreamingSynth
+from .ru_front import RussianFront
+
+INTENTS = {
+    "с досадой": "annoyed",
+    "с лёгкой обидой": "sad",
+    "озорно": "playful",
+    "с улыбкой": "playful",
+    "с азартом": "playful",
+    "с любопытством": "curious",
+    "с интересом": "curious",
+    "ликуя": "joy",
+    "внимательно": "focused",
+    "сосредоточенно": "focused",
+    "бережно": "calm",
+    "настороженно": "serious",
+    "сдержанно": "serious",
+}
+
+
+def number(value, default, lo, hi):
+    if not isinstance(value, (int, float)) or not math.isfinite(value):
+        return default
+    return max(lo, min(hi, value))
+
+
+def interpretation(style, tone, expression, mode="auto"):
+    expr = expression if isinstance(expression, dict) else {}
+    kind = INTENTS.get(expr.get("intent"))
+    target = expr.get("delivery", style)
+    if mode in SPEECH:
+        kind = mode
+    elif kind is None or target in ("playful", "calm"):
+        kind = {"bright": "joy"}.get(target, target)
+    if kind not in SPEECH:
+        kind = "neutral"
+    emotion = number(expr.get("tone"), 0.0, -1.0, 1.0) if mode == "auto" else 0.0
+    emphasis = number(expr.get("strength"), 0.3, 0.0, 1.0) if mode == "auto" else 0.8
+    tint = number(tone, 0.0, -1.0, 1.0)
+    ctrl = np.asarray(SPEECH[kind], np.float32) * (0.69 + 0.46 * emphasis)
+    ctrl += np.array(
+        [
+            0.17 * emotion + 1.15 * tint,
+            0.13 * emotion + 0.12 * tint,
+            0.10 * emotion + 0.08 * tint,
+            0.0,
+        ],
+        np.float32,
+    )
+    return kind, np.clip(ctrl, -1.65, 1.65)
+
+
+def acoustic_blocks(fast_cpu, startup=0.0, slow_graph=False):
+    """Prefer short initial latency only if there is enough time for hop two."""
+    if not fast_cpu or startup >= 0.165:
+        return 64, 64
+    if slow_graph or startup >= 0.095:
+        return 40, 56
+    return 24, 64
+
+
+def vector_cpu():
+    try:
+        from numpy._core._multiarray_umath import __cpu_features__
+
+        return bool(__cpu_features__.get("AVX2", False))
+    except (AttributeError, ImportError):
+        return False
+
+
+class DesktopVoice:
+    sample_rate = 24000
+
+    def __init__(self, base: Path, threads=2):
+        self.front = RussianFront(base / "accent.bin")
+        self.synth = StreamingSynth(
+            base / "mel",
+            threads=threads,
+            front=self.front,
+            steps=3,
+            temperature=0.72,
+            rate=1.09,
+        )
+        self.fast_cpu = vector_cpu()
+        self.slow_graph = self.synth.radius > 31
+        self.startup = 0.0
+        self.identity = self.synth.flow.get_modelmeta().custom_metadata_map[
+            "source_sha256"
+        ]
+
+    def stream(
+        self,
+        text,
+        style="neutral",
+        rate=1.0,
+        cancel=None,
+        *,
+        expression=None,
+        tone=0.0,
+        mode="auto",
+        seed=None,
+    ):
+        """One queue consumer owns the synth. Change a voice only between turns."""
+        stop = cancel or (lambda: False)
+        if stop():
+            return
+        kind, ctrl = interpretation(style, tone, expression, mode)
+        self.synth.settings.update(
+            controls=ctrl, rate=1.09 / number(rate, 1.0, 0.82, 1.20)
+        )
+        value = self.front.stress(text)
+        # Repeat a sentence with reproducible fine detail until the style changes.
+        if seed is None:
+            seed = int.from_bytes(
+                hashlib.blake2b((kind + "/" + value).encode(), digest_size=8).digest(),
+                "big",
+            )
+        rng = np.random.default_rng(seed)
+        for sentence in segment(value):
+            if stop():
+                return
+            begin = time.perf_counter()
+            self.synth.first, self.synth.batch = acoustic_blocks(
+                self.fast_cpu, self.startup, self.slow_graph
+            )
+            args = self.synth._condition(sentence, kind, stop)
+            if args is None or stop():
+                return
+            n = args[0]
+            offset = 0
+            for frame in self.synth._emit(*args, rng, stop):
+                if stop():
+                    return
+                if not np.isfinite(frame).all():
+                    raise ValueError("bad vocal output")
+                # Taper only the outer edges. No per-block volume normalization.
+                samples = frame * 1.58
+                if not offset:
+                    elapsed = time.perf_counter() - begin
+                    # Increase the buffer immediately on loaded hosts and shrink
+                    # it more slowly. This does not alter the synthesized samples.
+                    self.startup = max(0.82 * self.startup, elapsed)
+                    length = min(80, len(samples))
+                    samples[:length] *= np.linspace(0.0, 1.0, length, dtype=np.float32)
+                offset += len(samples)
+                if offset >= (n - 1) * 256:
+                    length = min(96, len(samples))
+                    samples[-length:] *= np.linspace(1.0, 0.0, length, dtype=np.float32)
+                yield np.rint(np.clip(samples, -1.0, 1.0) * 32767).astype("<i2")

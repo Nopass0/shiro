@@ -12,7 +12,7 @@ import torch
 import torch.nn.functional as F
 from torch import nn
 
-from .russian_flow import Voc, WEIGHTS
+from .russian_flow import WEIGHTS, Voc
 
 
 def vocoder(path: Path, device):

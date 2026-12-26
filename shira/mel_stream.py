@@ -1,0 +1,227 @@
+"""Incremental CPU inference for Shiro's local, finite-radius mel predictor."""
+
+from __future__ import annotations
+
+import itertools
+import operator
+
+import numpy as np
+
+from .mel import Synth, durations, letters, segment, stretch
+from .vocos import BATCH, FIRST, HOP, RADIUS
+
+
+def _positive(x):
+    if isinstance(x, (bool, np.bool_)) or operator.index(x) < 1:
+        raise ValueError("expected a positive integer")
+    return int(x)
+
+
+def _contract(synth):
+    checkpoint = None
+    for part, graph in (
+        ("text", synth.enc),
+        ("prior", synth.prior),
+        ("flow", synth.flow),
+    ):
+        m = graph.get_modelmeta().custom_metadata_map
+        current = (m.get("source_sha256"), m.get("flow_radius"), m.get("residual"))
+        if (
+            m.get("shiro.mel") != "shiro-mel-1"
+            or m.get("part") != part
+            or not all(current)
+            or checkpoint is not None
+            and current != checkpoint
+        ):
+            raise ValueError("incompatible Shiro mel graphs")
+        checkpoint = current
+    radius = int(checkpoint[1])
+    if not 1 <= radius <= 1024:
+        raise ValueError("invalid flow radius")
+    return radius
+
+
+class _Prefix:
+    """Advance a tapered region of the Euler solve, reusing work at each step.
+
+    At step j the first starts[j] rows already contain a later state. The
+    next rows, up to starts[j-1], are still exactly the input to j. Keep
+    only a radius-wide left edge per step before overwriting those rows.
+    """
+
+    def __init__(self, flow, cond, state, ts, radius, lookahead):
+        self.flow = flow
+        self.cond = cond
+        self.state = state
+        self.radius = radius
+        self.lookahead = lookahead
+        self.times = [
+            (np.full((1, 1, 1), t, np.float32), e - t)
+            for t, e in itertools.pairwise(ts)
+        ]
+        self.starts = [0] * len(self.times)
+        self.edges = [None] * len(self.times)
+
+    def advance(self, target, stop):
+        """Make the requested prefix final. Targets must not move backwards."""
+        n = self.state.shape[1]
+        if not 0 < target <= n or target < self.starts[-1]:
+            raise ValueError("invalid target pair count")
+        for j, (t, dt) in enumerate(self.times):
+            if stop():
+                return False
+            start = self.starts[j]
+            end = min(n, target + (len(self.times) - j - 1) * self.lookahead)
+            if end <= start:
+                continue
+            left = max(0, start - self.radius)
+            right = min(n, end + self.lookahead)
+            # This run already reaches the true edge. Keep all computed
+            # rows for the following stage instead of repeating the tail.
+            if right == n and j + 1 < len(self.times):
+                end = n
+            x = self.state[:, start:right]
+            if start:
+                x = np.concatenate((self.edges[j], x), axis=1)
+            feed = {"context": self.cond[:, left:right], "state": x, "time": t}
+            v = self.flow.run(None, feed)[0]
+            if stop():
+                return False
+            lo, hi = start - left, end - left
+            if end < n:
+                self.edges[j] = x[:, max(0, hi - self.radius) : hi].copy()
+            else:
+                self.edges[j] = None
+            self.state[:, start:end] += v[:, lo:hi] * dt
+            self.starts[j] = end
+        return True
+
+
+class StreamingSynth(Synth):
+    """Same API as Synth. Exact by default. A shorter lookahead is approximate.
+
+    Text features, durations and conditioning see the full sentence. Only
+    finite-context flow and Vocos stages are windowed. The inherited sentence()
+    remains an independent full-length reference.
+    """
+
+    def __init__(self, *args, lookahead=None, first=FIRST, batch=BATCH, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.first = _positive(first)
+        self.batch = _positive(batch)
+        self.radius = _contract(self) if self.net is None else None
+        self.lookahead = self.radius if lookahead is None else _positive(lookahead)
+        if self.radius is not None and self.lookahead > self.radius:
+            raise ValueError("lookahead exceeds flow radius")
+
+    def _condition(self, text, style, stop):
+        ids, hints = letters(text)
+        x, d = self.enc.run(
+            None,
+            {"ids": ids[None], "hints": hints[None], "style": self.controls(style)},
+        )
+        spans = durations(d, hints, self.settings["rate"])
+        n = int(spans.sum())
+        if n < 2 or n > 2048:
+            raise ValueError("bad duration")
+        indices, phase = stretch(spans)
+        if n % 2:
+            indices = np.append(indices, indices[-1])
+            phase = np.vstack([phase, phase[-1]])
+        if stop():
+            return None
+        cond, prior = self.prior.run(
+            None, {"features": x, "indices": indices[None], "phase": phase[None]}
+        )
+        return n, cond, prior
+
+    def _emit(self, n, cond, prior, rng, stop):
+        cfg = self.settings
+        # Draw once for the complete sentence. A partial draw could change both
+        # this sentence and the next one for the same random seed.
+        spec = rng.standard_normal(prior.shape, dtype=np.float32) * np.float32(
+            cfg["temperature"]
+        )
+        ts = np.linspace(0, 1, cfg["steps"] + 1, dtype=np.float32) ** np.float32(
+            cfg["schedule"]
+        )
+        solve = _Prefix(self.flow, cond, spec, ts, self.radius, self.lookahead)
+        start, size = 0, self.first
+        right = 0
+        mel = np.empty((n, 100), np.float32)
+        filled = 0
+        while start < n - 1:
+            if stop():
+                return
+            end = min(n - 1, start + size)
+            if right != n:
+                left = max(0, start - 1 - RADIUS)
+                right = min(n, end + 2 + RADIUS)
+                # With a full block queued, absorb one short final Vocos
+                # rerun and keep yielding exactly the same PCM block sizes.
+                if start > self.first and n - right <= self.batch:
+                    right = n
+                # Pay for a second flow boundary only on long sentences. Once
+                # the second PCM block is available, finish the entire tail.
+                goal = right
+                tail = (
+                    3 * self.batch
+                    if self.first >= 32 or cfg["steps"] <= 4
+                    else self.batch
+                )
+                if self.batch <= 64:
+                    tail = self.batch
+                if start and (
+                    (start > self.first and self.batch > 64) or n - right <= tail
+                ):
+                    goal = n
+                if goal > filled:
+                    pairs = (goal + 1) // 2
+                    if not solve.advance(pairs, stop):
+                        return
+                    sl = slice(filled // 2, pairs)
+                    value = spec[:, sl]
+                    if self.residual:
+                        value = prior[:, sl] + 0.5 * value
+                    last = min(n, 2 * pairs)
+                    y = value.reshape(-1, 100)[: last - filled] * 2 - 2
+                    if not np.isfinite(y).all():
+                        raise ValueError("invalid mel prediction")
+                    mel[filled:last] = np.clip(y, -11.625, 5.375)
+                    filled = last
+                if stop():
+                    return
+                pcm = self.voc.render(mel[left:right])
+                if stop():
+                    return
+            yield pcm[(start - left) * HOP : (end - left) * HOP] * np.float32(
+                cfg["gain"]
+            )
+            start, size = end, self.batch
+
+    def stream(self, text, style="neutral", seed=None, cancel=None):
+        stop = cancel or (lambda: False)
+        if stop():
+            return
+        cfg = self.settings
+        if (
+            isinstance(cfg["steps"], (bool, np.bool_))
+            or operator.index(cfg["steps"]) < 0
+        ):
+            raise ValueError("expected a nonnegative number of speech steps")
+        controls = np.asarray(
+            [cfg[k] for k in ("rate", "schedule", "temperature", "gain")], np.float32
+        )
+        if not np.isfinite(controls).all() or min(controls[:2]) <= 0 or controls[2] < 0:
+            raise ValueError("invalid speech settings")
+        if self.net is not None or cfg["steps"] == 0:
+            yield from super().stream(text, style, seed, cancel)
+            return
+        rng = np.random.default_rng(seed)
+        for s in segment(self.front.stress(text)):
+            if stop():
+                return
+            values = self._condition(s, style, stop)
+            if values is None or stop():
+                return
+            yield from self._emit(*values, rng, stop)

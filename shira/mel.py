@@ -186,10 +186,14 @@ class Synth:
             torch.set_num_threads(threads)
             self.net = load(model).requires_grad_(False)
             self.residual = self.net.config["residual"]
+            self.acting = self.net.config.get("acting", False)
         else:
             from shira.ocr import session
 
             self.enc = session(root / "text.onnx", threads)
+            self.acting = (
+                self.enc.get_modelmeta().custom_metadata_map.get("controls") == "10"
+            )
             self.prior = session(root / "prior.onnx", threads)
             self.flow = session(root / "flow.onnx", threads)
             self.residual = (
@@ -199,16 +203,23 @@ class Synth:
     def prepare(self, style="neutral"):
         list(self.stream("Так.", style, seed=33))
 
-    def sentence(self, s, style, rng, cancel, timing=None):
-        ids, hints = letters(s)
-        cfg = self.settings
-        ctrl = cfg.get("controls")
+    def controls(self, style):
+        ctrl = self.settings.get("controls")
         if ctrl is None:
             ctrl = SPEECH.get(style, SPEECH["neutral"])
         ctrl = np.asarray(ctrl, np.float32).reshape(1, 4)
         if not np.isfinite(ctrl).all():
             raise ValueError("bad speech controls")
-        args = {"ids": ids[None], "hints": hints[None], "style": np.clip(ctrl, -2, 2)}
+        x = np.clip(ctrl, -2, 2)
+        if getattr(self, "acting", False):
+            code = delivery_code(style, self.settings.get("acting_gain", 1.0))
+            x = np.concatenate((x, code[None]), axis=1)
+        return x
+
+    def sentence(self, s, style, rng, cancel, timing=None):
+        ids, hints = letters(s)
+        cfg = self.settings
+        args = {"ids": ids[None], "hints": hints[None], "style": self.controls(style)}
         if self.net is not None:
             import torch
 

@@ -1,0 +1,48 @@
+{
+  "data_sha256": "68176d69cc84025d7be3e773b45f3e48a17fa7012ad54afe0620b11691127b6f",
+  "settings": {
+    "device": "cuda",
+    "download": false,
+    "cpu_asr": false,
+    "threads": 2,
+    "start": 0,
+    "steps": 16,
+    "guide": 1.8,
+    "shard": 192,
+    "batch": 12,
+    "cer": 0.065,
+    "align": 0.61,
+    "examples": 1
+  },
+  "counts": {
+    "alignment": 0,
+    "transcript": 2,
+    "kept": 393,
+    "audio": 1
+  },
+  "generated": 396,
+  "seconds": 1445.16,
+  "wall": 55.92,
+  "profile": {
+    "flow": 46.16,
+    "asr": 7.87,
+    "align": 1.85
+  },
+  "shards": {
+    "mel00000.npz": {
+      "hash": "674a01a25dfe0c4e41b7503e9cdc80f8a4f45a2a3bd8ac249208453fb8ca3f58",
+      "size": 6690422,
+      "kept": 191
+    },
+    "mel00192.npz": {
+      "hash": "90317c9073d6b4c6d53a9bf9a516aff3b5c9a30735c980ad69ea8820dcc4031d",
+      "size": 6671908,
+      "kept": 190
+    },
+    "mel00384.npz": {
+      "hash": "3c701579547408b02ee9c2aa29dbabb6a9500fb48a9ba6cc3a2d2d2566a0a383",
+      "size": 417926,
+      "kept": 12
+    }
+  }
+}

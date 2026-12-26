@@ -1,0 +1,103 @@
+{
+  "data_sha256": "d8f54eb34c2e07b33eb96389e8e7356942882ba978f823f2aeafc6035bbebcb4",
+  "settings": {
+    "device": "cuda",
+    "download": false,
+    "cpu_asr": false,
+    "threads": 2,
+    "start": 0,
+    "steps": 16,
+    "guide": 1.8,
+    "shard": 192,
+    "batch": 12,
+    "cer": 0.065,
+    "align": 0.61,
+    "examples": 2
+  },
+  "counts": {
+    "transcript": 165,
+    "alignment": 13,
+    "kept": 2464,
+    "audio": 3
+  },
+  "generated": 2645,
+  "seconds": 8097.4,
+  "wall": 348.07,
+  "profile": {
+    "flow": 277.63,
+    "asr": 60.79,
+    "align": 9.49
+  },
+  "shards": {
+    "mel00000.npz": {
+      "hash": "9a73a5a85d6692d0797e19084c1c3cbca9f0af408faa53591d69e11a221ad369",
+      "size": 5745558,
+      "kept": 181
+    },
+    "mel00192.npz": {
+      "hash": "ba73a755cf656f868b6482cd9b2a7ee5074abe61f69dd2b1a5b5dc0884a49156",
+      "size": 5622302,
+      "kept": 178
+    },
+    "mel00384.npz": {
+      "hash": "4c22fdb1e24375d276bf33b8428992073abd9deff2cfeacacdceb80f78a9eec2",
+      "size": 5475533,
+      "kept": 175
+    },
+    "mel00576.npz": {
+      "hash": "1a65eae3fe8e5af140c2747487e8535363d23e9bec3f6b46e42211e43847e740",
+      "size": 5554715,
+      "kept": 179
+    },
+    "mel00768.npz": {
+      "hash": "fa4afb93d1b9138c5144acfdd54cb628257578b755a8d1511d9faccc9591ade9",
+      "size": 5551438,
+      "kept": 177
+    },
+    "mel00960.npz": {
+      "hash": "661a5056645c49d60b5ba210ca0ce90edb141f4fb5feb49f226507939abf08a3",
+      "size": 5498417,
+      "kept": 175
+    },
+    "mel01152.npz": {
+      "hash": "e1a48fdc5f332b0ed150b5a72c3f3b873769ac1e5c6fc00b1df9a4c38135388f",
+      "size": 5711581,
+      "kept": 180
+    },
+    "mel01344.npz": {
+      "hash": "df8bc524543a257f8c9c744ac7e6c05849e9a91679adc7dc0c78d0562be963d3",
+      "size": 5767732,
+      "kept": 182
+    },
+    "mel01536.npz": {
+      "hash": "82121533e742797a7ba456b6158d018aa5ad0b8a419e7fc122018ef9fa621d19",
+      "size": 5875060,
+      "kept": 186
+    },
+    "mel01728.npz": {
+      "hash": "a09d10da99754768d3f81ebd2e81916c165a3bad362a296158f3cdd53b83a3e3",
+      "size": 5530901,
+      "kept": 179
+    },
+    "mel01920.npz": {
+      "hash": "2b47544c7944c68dd6d758023cb092b42849a1c926f310124472ccb31db73f48",
+      "size": 5461862,
+      "kept": 176
+    },
+    "mel02112.npz": {
+      "hash": "6a430fb7af272876a0aa5e2ff255c19e011087ceb6bc7eba095e4681252758f4",
+      "size": 5330067,
+      "kept": 175
+    },
+    "mel02304.npz": {
+      "hash": "71d8cb6c25ed01344d46bc825495ea46c32a997f78c59a20404faf5dfbb7a86b",
+      "size": 5534345,
+      "kept": 176
+    },
+    "mel02496.npz": {
+      "hash": "220a402dc7bd19e8a9c09e16332f4bc1118f885c82896c7e083a44275d67440f",
+      "size": 4587516,
+      "kept": 145
+    }
+  }
+}

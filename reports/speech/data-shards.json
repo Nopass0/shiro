@@ -1,0 +1,273 @@
+{
+  "data_sha256": "252d102fbf00f1bcbbf137982d212adc0ab9fb28988ba7906884a04d6634f07f",
+  "settings": {
+    "device": "cuda",
+    "download": false,
+    "cpu_asr": false,
+    "threads": 3,
+    "start": 0,
+    "stop": 9100,
+    "steps": 12,
+    "guide": 1.8,
+    "shard": 192,
+    "batch": 16,
+    "cer": 0.065,
+    "align": 0.61,
+    "examples": 5
+  },
+  "counts": {
+    "transcript": 493,
+    "alignment": 134,
+    "kept": 8473
+  },
+  "generated": 9100,
+  "seconds": 31126.18,
+  "wall": 1033.58,
+  "profile": {
+    "flow": 860.25,
+    "asr": 143.25,
+    "align": 29.51
+  },
+  "shards": {
+    "mel00000.npz": {
+      "hash": "39f18da3bd437e7ae4295a639f5df18dff8f24a93b73a174111983d2be453e74",
+      "size": 5480366,
+      "kept": 167
+    },
+    "mel00192.npz": {
+      "hash": "4eaedc88ff2b06f324ada95e569fb33df79fe69869272ae9d2a2c70ec0be7f37",
+      "size": 5978532,
+      "kept": 179
+    },
+    "mel00384.npz": {
+      "hash": "330d82ff52bbf1c4475f08ccd0184dabe398bcee01773639dba146d642c4b445",
+      "size": 6269773,
+      "kept": 184
+    },
+    "mel00576.npz": {
+      "hash": "2e3969e22f07abbc0e8388dfab41575f56222e1d8100d00d84ee8100f2103e63",
+      "size": 6533691,
+      "kept": 177
+    },
+    "mel00768.npz": {
+      "hash": "38a88c15810b86afc0b3c6220bb730d6fb80ff6f5c6c8d69606e2711f36f2f7e",
+      "size": 6065742,
+      "kept": 178
+    },
+    "mel00960.npz": {
+      "hash": "51e438fe27742497c8fc6530a7ac8801ec2219a6ee6b53516ddaca4038566404",
+      "size": 6407482,
+      "kept": 176
+    },
+    "mel01152.npz": {
+      "hash": "b7f86b3f41e5668bad8347fb3d8aef1ffaf23aaf1277b9147994d35b20dd831e",
+      "size": 6092493,
+      "kept": 182
+    },
+    "mel01344.npz": {
+      "hash": "283846c3250b57ed64529491a1e55f5dcf55be800459beaabe986de006b148b7",
+      "size": 6427858,
+      "kept": 178
+    },
+    "mel01536.npz": {
+      "hash": "cb216bc2cc789089aaa8baa0c6665981a3131abe1c2d6cbff3f1b7d4e25326d0",
+      "size": 5905052,
+      "kept": 172
+    },
+    "mel01728.npz": {
+      "hash": "71c89ee01176de5136c2cc50e03730d7e73efb860cdd681f3001aa8acbdbeda2",
+      "size": 6479498,
+      "kept": 183
+    },
+    "mel01920.npz": {
+      "hash": "bff3af87cbdf3c76929726907488c4f6c3283385e1dbcf0f84b737036b6e5e7a",
+      "size": 6583444,
+      "kept": 179
+    },
+    "mel02112.npz": {
+      "hash": "5584f64eba8cc07539b40afe3b0ac9b34e097955d58c5f9207b2f9db242bc063",
+      "size": 6342412,
+      "kept": 175
+    },
+    "mel02304.npz": {
+      "hash": "52f7b67e0480ec4a2bc4f316926e354d08b5e4057ea820d0434699738bfd5be9",
+      "size": 6254906,
+      "kept": 180
+    },
+    "mel02496.npz": {
+      "hash": "e79b765cba1a5cfbb1545ab08d6f6053455598148d02f072aa0972a39865cd0c",
+      "size": 6182108,
+      "kept": 181
+    },
+    "mel02688.npz": {
+      "hash": "6f8ea075d5d9e19ffaa75ee4a32ba889e08ce06d3d6f7dfebe73dae4a0c7ac60",
+      "size": 6300160,
+      "kept": 178
+    },
+    "mel02880.npz": {
+      "hash": "58702945f5cc22acfecad205c10de063c83948804613d238db5fad32a3d50d66",
+      "size": 6290138,
+      "kept": 179
+    },
+    "mel03072.npz": {
+      "hash": "34dae7dfdf63a3ca53bdff3a2ac973a8003486e9cc875be2071f90a87ff321fc",
+      "size": 6282314,
+      "kept": 182
+    },
+    "mel03264.npz": {
+      "hash": "62934963c724230c412c0b67610f973ebc8c86cfbcf4f2067280d9e8f94cc116",
+      "size": 6220907,
+      "kept": 182
+    },
+    "mel03456.npz": {
+      "hash": "c2176a51f506e0e994b7e1a1bca94720eabae3b3c1db6e5c4bd71955e8b1cd4b",
+      "size": 6666430,
+      "kept": 186
+    },
+    "mel03648.npz": {
+      "hash": "ec2f14f1c3854b2e154421d099d149675f32d450efd1752b071b383cd3fbd3c8",
+      "size": 6331038,
+      "kept": 184
+    },
+    "mel03840.npz": {
+      "hash": "62d093f19f976515b0fb6c3ffb931d9e924829cc72f314212f187195c3d9e901",
+      "size": 5975881,
+      "kept": 170
+    },
+    "mel04032.npz": {
+      "hash": "d6116c3a1199cac3ad8652403e261c9b6b96cecdd18c783c065d214208c588a5",
+      "size": 6534516,
+      "kept": 180
+    },
+    "mel04224.npz": {
+      "hash": "080da01803082b2912969412d6b7497b33336ad46c0d741e43c392eaf4c425a2",
+      "size": 6183108,
+      "kept": 180
+    },
+    "mel04416.npz": {
+      "hash": "38ceb767a2e307442cf49c9bd99fcd502bca85e720ccb4ff47645a00ae4a0883",
+      "size": 6073243,
+      "kept": 175
+    },
+    "mel04608.npz": {
+      "hash": "0311e34c2d3480b4577503caa001f54bba7a47d4951938b2c4ad629d5692aecc",
+      "size": 5935597,
+      "kept": 179
+    },
+    "mel04800.npz": {
+      "hash": "2b6a09a5ec158300f977e677e22dc4de3e85f65767ce4e49e74818ebe5309979",
+      "size": 6353603,
+      "kept": 179
+    },
+    "mel04992.npz": {
+      "hash": "614fa96f4d6e27b3b75bc2580166b5c7d7c72a990a251abac5eca4d1174ef326",
+      "size": 6403796,
+      "kept": 181
+    },
+    "mel05184.npz": {
+      "hash": "77f4a2503c901037e65171103a6e6b56dc32c45d5d0800c6e3b1fc33e503dbd6",
+      "size": 6266448,
+      "kept": 174
+    },
+    "mel05376.npz": {
+      "hash": "a8d77fbb6f4165b5e7bad62184349b791bc0f0c61dbbaf4f7a1b7cfba45bb7dd",
+      "size": 6516878,
+      "kept": 184
+    },
+    "mel05568.npz": {
+      "hash": "bc1a04c6795a890c52580ef9ea923273c322219e2322887a42102e51c0a1bd60",
+      "size": 6369169,
+      "kept": 181
+    },
+    "mel05760.npz": {
+      "hash": "c4dd8720bf24ed7703af451f1a0d0cbd7df1f524b6ad7e4ce70496fc70ba72d4",
+      "size": 6149088,
+      "kept": 174
+    },
+    "mel05952.npz": {
+      "hash": "a6cc00edc1d5bc2482c89241d5c2e4092956a59fc217eb8e6f6c7658976c172b",
+      "size": 6438509,
+      "kept": 181
+    },
+    "mel06144.npz": {
+      "hash": "1c308c424d6afb1cc113e3c34ebb1806c7d7f256b74743e4936e2ed2aaa83dd2",
+      "size": 6091249,
+      "kept": 176
+    },
+    "mel06336.npz": {
+      "hash": "bea03c17c4021d33fb2fb0791c20307d036cd9a4f4da93b2476b94e7e8a09e32",
+      "size": 5999124,
+      "kept": 179
+    },
+    "mel06528.npz": {
+      "hash": "8a333cef7f5f157f58454bfa0cc56f810fdb2b97e851f2b14422aeac1e9476f4",
+      "size": 6573540,
+      "kept": 180
+    },
+    "mel06720.npz": {
+      "hash": "5987e6f56391378a9877998d955b66e5de40ee1a71b269740430ac1459a306ff",
+      "size": 5761064,
+      "kept": 174
+    },
+    "mel06912.npz": {
+      "hash": "89e6c60ed314015c5b24b7bb9e34341fddacde80e29ad3394503012cee6f0970",
+      "size": 6055951,
+      "kept": 181
+    },
+    "mel07104.npz": {
+      "hash": "e9116e55307b513d88f417ebebcab9b0bd1b8869ea7c83732f6f5b869a230644",
+      "size": 6150180,
+      "kept": 173
+    },
+    "mel07296.npz": {
+      "hash": "8aba0b34a9b58bad431abc8df2777c31b2723355def75626ac4498f4377061d2",
+      "size": 6148876,
+      "kept": 181
+    },
+    "mel07488.npz": {
+      "hash": "76038770722f789bbcc0101beabb94019f05f6cf4c27ae46f0f1e81f3454d50c",
+      "size": 6161000,
+      "kept": 176
+    },
+    "mel07680.npz": {
+      "hash": "a3e2d7c8d6f7c21689891d6b58a5f5b94affdb4c712ee7e372064e370eaba66f",
+      "size": 6147348,
+      "kept": 175
+    },
+    "mel07872.npz": {
+      "hash": "5ae8bb703cd929949cf707f78e563418fee243f8b973eaf805cfee60bd4427a6",
+      "size": 6300801,
+      "kept": 177
+    },
+    "mel08064.npz": {
+      "hash": "65c180f0912495c29af0a5e0c06a8e774857d8d10cdac43b3140a1ba35bd3e07",
+      "size": 6466608,
+      "kept": 181
+    },
+    "mel08256.npz": {
+      "hash": "204af5f66b271255067f56453474ae01529f8ee7bdc9f82bb79dfbf62dfee971",
+      "size": 6156207,
+      "kept": 181
+    },
+    "mel08448.npz": {
+      "hash": "6e1db44cf7af55e048ff695dcf618d3324fbb53593d9e44f2ef7c539444de666",
+      "size": 6418022,
+      "kept": 181
+    },
+    "mel08640.npz": {
+      "hash": "520aa49f1b764abc0690a73dab7847f17b09f85f19b01074e694d6248a742080",
+      "size": 6291183,
+      "kept": 182
+    },
+    "mel08832.npz": {
+      "hash": "df34d69f4712b5b7a06c000644953fb686ef79f2bdbd65aca6e86bf44da22f1a",
+      "size": 6425610,
+      "kept": 181
+    },
+    "mel09024.npz": {
+      "hash": "ce6a5f811615d88b7d2848f59c6c592773f2ac6dd8f4c1ff059bca13eafebf3b",
+      "size": 2641849,
+      "kept": 75
+    }
+  }
+}
