@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "shiro_motion",
+  "version": "0.1.0",
+  "name": "Shiro Motion",
+  "description": "Opt-in, short, first-person movement and look trials in a private creative world. Local inference only.",
+  "environment": "client",
+  "entrypoints": { "client": ["dev.shiro.motion.ShiroMotion"] },
+  "depends": {
+    "fabricloader": ">=0.16.14",
+    "fabric-api": ">=0.116.6",
+    "minecraft": "=1.21.1",
+    "java": ">=21"
+  }
+}
