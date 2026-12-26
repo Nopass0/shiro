@@ -1,0 +1,1212 @@
+{
+  "source": "Open Images train, reduced to 256x160, private crops",
+  "license": "https://creativecommons.org/licenses/by/2.0/",
+  "credits": {
+    "c31085d8f3cde533": {
+      "author": "arisexpress",
+      "url": "https://www.flickr.com/photos/ariscommunity/4663078912",
+      "sha256": "69a42bf7d352ec0ef29b0274be9b5d1418bcb23cc7b656340aff408efa2cc378",
+      "split": "train"
+    },
+    "8779f90171743ac5": {
+      "author": "Michel Ngilen",
+      "url": "https://www.flickr.com/photos/20179579@N00/3422200693",
+      "sha256": "2bd27e253ec91359b5f2f25a3e9b82a92e6f74cffc3905e739f44b557c1d46ef",
+      "split": "train"
+    },
+    "a4c2c9a60c64134b": {
+      "author": "MUNDO TECNOLOGICO BY CHILENSIS",
+      "url": "https://www.flickr.com/photos/mundotecnologicobychilensis/3160781947",
+      "sha256": "b7345c114f2c6214d9fc4f4bfdc136e127f79263d3422b40b8898977a2a17764",
+      "split": "train"
+    },
+    "046074b16436791e": {
+      "author": "sIn kZz",
+      "url": "https://www.flickr.com/photos/bunbun/187135138",
+      "sha256": "eae3f3a260c41e5b2ab636d2ade6f8dee69b58fe8544b415cbdff486e9983675",
+      "split": "train"
+    },
+    "26f3be77e356cd20": {
+      "author": "Pixel Creativo",
+      "url": "https://www.flickr.com/photos/pixel-creativo/18857551574",
+      "sha256": "201d9373483810bf42808111b585ae7e113e2b1145524bf41e39085814d814f5",
+      "split": "train"
+    },
+    "0e3f3042e073a989": {
+      "author": "Junpei Abe",
+      "url": "https://www.flickr.com/photos/26958633@N02/5449999361",
+      "sha256": "ce783e932f317835c63d1c4efd95ac6b04a08519b60a99f62e136bea3c62baba",
+      "split": "train"
+    },
+    "b053c1c33514b5ef": {
+      "author": "Edmund Tse",
+      "url": "https://www.flickr.com/photos/tseedmund/4036842222",
+      "sha256": "80591172420709f672cdce97f41ff681da5971f613210767be338d343614450c",
+      "split": "train"
+    },
+    "c7943e61fb48bf48": {
+      "author": "mjtmail (tiggy)",
+      "url": "https://www.flickr.com/photos/mjtmail/5051408051/",
+      "sha256": "cff32a232ed08ebd1f1d61c95b3aa6c92f6f2dab14e03f8d32dbc63cb0db3af8",
+      "split": "train"
+    },
+    "2fda7dceebdfd8f2": {
+      "author": "Anthony Crider",
+      "url": "https://www.flickr.com/photos/acrider/4440187937",
+      "sha256": "43bdc9cd9e3d11fd878d6353ffeacf15f819a9e2b5295d36d609d2655e73c8e3",
+      "split": "train"
+    },
+    "1ef22e5fdc24b52d": {
+      "author": "Dominik Deobald",
+      "url": "https://www.flickr.com/photos/blam4c/2672101712",
+      "sha256": "adc4241a5945fdcb0652ff1d7a13c54ece5cda30c41412354f68b64e459f6760",
+      "split": "train"
+    },
+    "3f75fbf37aafbe13": {
+      "author": "Dave Jones",
+      "url": "https://www.flickr.com/photos/eevblog/15904099430",
+      "sha256": "7f4bcc890018fbcbe1cc0b9a8c51d099d84821141d73262e2165550584a71d8f",
+      "split": "train"
+    },
+    "0e5f3ab79adaebd3": {
+      "author": "Gareth Williams",
+      "url": "https://www.flickr.com/photos/gareth1953/8246228538",
+      "sha256": "39dea858e8b84b2e6eab276bcf5eefa1ca9880e885ab25c6bf51c84fd7f6dd91",
+      "split": "train"
+    },
+    "acc7b1e547d48a4b": {
+      "author": "Michael Coté",
+      "url": "https://www.flickr.com/photos/cote/3328849789",
+      "sha256": "e8a3c616875a1f0ce929f417533138cb19d2ce7e3423aea34ea2197043265ec3",
+      "split": "train"
+    },
+    "d9e22cde9c685770": {
+      "author": "Karolis Parfeniukas",
+      "url": "https://www.flickr.com/photos/parfeniukas/321614764",
+      "sha256": "88b13a2ffda984f17729ac4b4e0abf5b20c73e20785596f21f6365754fd7f621",
+      "split": "train"
+    },
+    "2ab9f49d7d2ec625": {
+      "author": "DeclanTM",
+      "url": "https://www.flickr.com/photos/declanjewell/2140847016",
+      "sha256": "545063aaa50fbbe9936ff9602d7475ec3b67a99a99aabaa81e75ffd410f387cd",
+      "split": "train"
+    },
+    "78d024e6defe0dff": {
+      "author": "Charles J Danoff",
+      "url": "https://www.flickr.com/photos/danoff/3888686569",
+      "sha256": "24bf326ba05b7d6388b59b724e2341aa624da24c7873adbec2c74a8f4b7659b8",
+      "split": "train"
+    },
+    "b6225e1092be63cc": {
+      "author": "Janet Daniel",
+      "url": "https://www.flickr.com/photos/janet-daniel/6967606781",
+      "sha256": "318ac7863827ab7c945f4a2ff1b0fd40cc04347a7b6564420e59a25f02ffc23f",
+      "split": "train"
+    },
+    "b6fe2e648040db9c": {
+      "author": "Ogilvy PR",
+      "url": "https://www.flickr.com/photos/27132029@N06/2610629279",
+      "sha256": "160f38eb3e6228d34068f3e32defd3710e51ad190a9bf815d84d8d0523f8d433",
+      "split": "train"
+    },
+    "ef3cd7003a5637ee": {
+      "author": "Andrew Feinberg",
+      "url": "https://www.flickr.com/photos/andrewfeinberg/2320731796",
+      "sha256": "adb53daeb4154378d237dc1760467a9e25bfcee0dc41c092be59c384045d2f2a",
+      "split": "train"
+    },
+    "97e44c1775937102": {
+      "author": "Kevin Marks",
+      "url": "https://www.flickr.com/photos/kevinmarks/4528435771",
+      "sha256": "becb38daaba0c69b0d148405697627c202ac23ad5acff45c03cfb6e03413f44d",
+      "split": "train"
+    },
+    "0bd3730ebc5214f1": {
+      "author": "born1945",
+      "url": "https://www.flickr.com/photos/12567713@N00/389478277",
+      "sha256": "1b67d830db4160e0a6f329056a320a5830bc4e663189838d48d8ebf22e618e23",
+      "split": "train"
+    },
+    "188b6d2fa5175415": {
+      "author": "Will Scullin",
+      "url": "https://www.flickr.com/photos/wscullin/5671006659",
+      "sha256": "0089a4c032f1afec50fbd9e3f5c101f3dc475b6e0eee767ea9715da87141778b",
+      "split": "train"
+    },
+    "582c0d32b9d3b18e": {
+      "author": "7th Groove",
+      "url": "https://www.flickr.com/photos/jetfuel/2272875468",
+      "sha256": "3fe32dd2180d325b45a71ee46fec85015c130caee2ca37d528de3c2d54ae6886",
+      "split": "train"
+    },
+    "144714e4cd969df5": {
+      "author": "kyle mcmartin",
+      "url": "https://www.flickr.com/photos/__kyle/9092908533",
+      "sha256": "acceea70f5ffff6ab83c3065f227dca66e4eff644a5eeee83b8cb7eb4ebd8b7a",
+      "split": "train"
+    },
+    "e2807fecaaf324ce": {
+      "author": "Melissa Clark",
+      "url": "https://www.flickr.com/photos/melissaclark/3742900392",
+      "sha256": "6da181548b619cafbc80f9dc739e9ef099a2e64792105c16c0dfcf799130388d",
+      "split": "train"
+    },
+    "a97062499cfc3042": {
+      "author": "Andy Black",
+      "url": "https://www.flickr.com/photos/andrewdavidblack/5742156861/",
+      "sha256": "f5002f1a8869fec0ff3267cd154c96f72a487271d87b5b3e0f515cb3930bcae0",
+      "split": "train"
+    },
+    "d529b774ccfed18e": {
+      "author": "Darin McClure",
+      "url": "https://www.flickr.com/photos/darinrmcclure/11628597973",
+      "sha256": "5f3eab9adb91e50e7d4b561d8563f728890ced6eeaac175ce26a8d7a7f917d35",
+      "split": "train"
+    },
+    "3ed7adff006358e7": {
+      "author": "bizmac",
+      "url": "https://www.flickr.com/photos/bizmac/15572863223",
+      "sha256": "0a2d7e406cfb4443ab5d84bfe19170c9ee3fbd23ecccf404f8d5303b066e0250",
+      "split": "train"
+    },
+    "9579811957f0c165": {
+      "author": "Jon Rohan",
+      "url": "https://www.flickr.com/photos/jonrohan/6897216249",
+      "sha256": "81aaffc2f2d732c4dba49bb94626eadc5b153066a356a5206d8a8d8ae77e0dba",
+      "split": "train"
+    },
+    "512f1a88b0e6cf2c": {
+      "author": "Brian DeMaio",
+      "url": "https://www.flickr.com/photos/demaiob/4267850785",
+      "sha256": "daf10739b005c6b71e5ac4dc12e75ac4efb1ccdf63c20c1252ce033adb4fbba3",
+      "split": "train"
+    },
+    "2340bf4db5a702cd": {
+      "author": "Manuel Schmalstieg",
+      "url": "https://www.flickr.com/photos/kinetoskop/12039612153",
+      "sha256": "4b5ef649adc8a7f67069e2a2298ae489b379138fb4a4354a461e6cdb3fa56cda",
+      "split": "train"
+    },
+    "db0d2a051133a056": {
+      "author": "Major Nelson",
+      "url": "https://www.flickr.com/photos/majornelson/51217903/",
+      "sha256": "48456415e24505eab642e4377706f74c7c694ef1f58e16683c0e05d561772b45",
+      "split": "train"
+    },
+    "52c8c541b635f27c": {
+      "author": "kevmann16",
+      "url": "https://www.flickr.com/photos/kevmann16/4537079837",
+      "sha256": "cb0b91d5ff5ab44208a1dd7f5d36522250013ab53f6a773aa43faec6c7731846",
+      "split": "train"
+    },
+    "a5cecaa67e47a917": {
+      "author": "CC China Mainland",
+      "url": "https://www.flickr.com/photos/41288223@N02/3916050590/",
+      "sha256": "1461c227c7aeb50f74f280a83fd4a21375fb43f791caf1d0d5f964458f98e78e",
+      "split": "train"
+    },
+    "5c1310368960680d": {
+      "author": "Mike Renlund",
+      "url": "https://www.flickr.com/photos/deltamike/1449377369",
+      "sha256": "85588cb88602636932151e1a806708f7703667e583864147ce1fd64a5f00f485",
+      "split": "train"
+    },
+    "4e4726c99d80ede4": {
+      "author": "Michael",
+      "url": "https://www.flickr.com/photos/mecookie/3055956138",
+      "sha256": "aea2e264a4c9599a7623bb9726605de6e8535123563b6e68d5a69ce99186ba24",
+      "split": "train"
+    },
+    "95d1e0fcb146c844": {
+      "author": "Jesus Rodriguez",
+      "url": "https://www.flickr.com/photos/jmrodri/8169309639",
+      "sha256": "a985c9f62e095ada61da985346c9b772d571f8c4a9ce79eaa29cd784bfa3f5dc",
+      "split": "train"
+    },
+    "01c866511eb5f91f": {
+      "author": "loisalvar",
+      "url": "https://www.flickr.com/photos/loisalvar/106848186",
+      "sha256": "0e62b4c50d6e0279f03f13f3935f89172bb561a4bf48cdd3b05e515071e443de",
+      "split": "train"
+    },
+    "d3723eaff4c4f0f0": {
+      "author": "muse_web",
+      "url": "https://www.flickr.com/photos/102204195@N06/13516560224",
+      "sha256": "3b502c57cf59923429dbd7dbc18e87d903a51c9cee03a3a44fea76ce6edf8d4e",
+      "split": "train"
+    },
+    "499e54e19cbbaaef": {
+      "author": "Patrick Finnegan",
+      "url": "https://www.flickr.com/photos/vax-o-matic/5617519860",
+      "sha256": "b9bc8d8022f4d17c526e9f684116a71d0bfaa1d7a181167caf1449ad924033d7",
+      "split": "train"
+    },
+    "dfbba99acb7b67b4": {
+      "author": "FabLab Den Haag",
+      "url": "https://www.flickr.com/photos/cabfablab/3881623430",
+      "sha256": "0ce7f818e07d985f0617d6b6ef5a9f9302e82e64398bc30f1c30b70c76c2fd46",
+      "split": "train"
+    },
+    "c0f97c5328d68f3c": {
+      "author": "thinbegin",
+      "url": "https://www.flickr.com/photos/thinbegin/217264492",
+      "sha256": "7aea62830b5826bc544e8e9301110b835eb2dcfdffdef38f4b8da8f816d47b57",
+      "split": "train"
+    },
+    "08841e1cf7cd7688": {
+      "author": "Justin Hall",
+      "url": "https://www.flickr.com/photos/justin/2361835392",
+      "sha256": "764517c1ae42466e6b89c51f8d50f980d9d150901eb6a64d4ee026df495224c3",
+      "split": "train"
+    },
+    "64e35c57653d30c1": {
+      "author": "Sungdo Cho",
+      "url": "https://www.flickr.com/photos/pengdo/12362047903",
+      "sha256": "f34d5ccc7db833ba51c7cd9ec2019761cf450d331ab06a70e555f4ac0d13b662",
+      "split": "train"
+    },
+    "3977831635e30887": {
+      "author": "David Costa",
+      "url": "https://www.flickr.com/photos/101899087@N06/14478076541",
+      "sha256": "5a08bd66109b1ce805d7dc08cc41915a5244816c6a24d91515c7a851e6b50482",
+      "split": "train"
+    },
+    "41f6d110cb7d0e39": {
+      "author": "Ádám Szedlák",
+      "url": "https://www.flickr.com/photos/kelt/6979449136",
+      "sha256": "1393fe79dff78d5f5b6c76ba5940a8a2fdaeb14a0fb05243b52a84c5665fda25",
+      "split": "train"
+    },
+    "1e36fb7825a1f764": {
+      "author": "Frank Hebbert",
+      "url": "https://www.flickr.com/photos/f-r-a-n-k/233456357",
+      "sha256": "bfd848a54e973b6641e527633555182d00485ebb79fd66456c020e97e2eed7ac",
+      "split": "train"
+    },
+    "c551c2f17fb6e6a7": {
+      "author": "kdnewton",
+      "url": "https://www.flickr.com/photos/kdnewton/2417684108",
+      "sha256": "a7ce8d3b391d972615c118d05cc813ec700cea1836950170639bb1a722188915",
+      "split": "train"
+    },
+    "45b2bb8645f4df29": {
+      "author": "Herry Lawford",
+      "url": "https://www.flickr.com/photos/herry/49283195",
+      "sha256": "d8b5deb00057de3bbd3002d6e0a526248704b6db89945efb4d0bcf71e40f6590",
+      "split": "train"
+    },
+    "e2abee15d373066a": {
+      "author": "Jason Flores",
+      "url": "https://www.flickr.com/photos/benderbrodriguez12/6805290599",
+      "sha256": "09493dc82de1ac97a3d0f530749dc2309631d726b07899928806f18397cbc925",
+      "split": "train"
+    },
+    "60a779c70d64080c": {
+      "author": "D&#x27;Arcy Norman",
+      "url": "https://www.flickr.com/photos/dlnorman/11740680473",
+      "sha256": "1113b286fe4e0215186f7d54c4618d1d48e916bc8c5aeafaf81d2fd200c9ff71",
+      "split": "train"
+    },
+    "044ecfc80793a365": {
+      "author": "Lauri Rantala",
+      "url": "https://www.flickr.com/photos/wstryder/3352724543",
+      "sha256": "31cf49c62a3750fd756f079cd81c44efa2c71d2bea844daeb882b1cd1b7e9cf7",
+      "split": "train"
+    },
+    "9721ffbb7cb6e5f5": {
+      "author": "David Berkowitz",
+      "url": "https://www.flickr.com/photos/davidberkowitz/8381785310",
+      "sha256": "0ba581b05b9e494dce8fd771097a26cc49db815c1ff3691d72253483fe83176b",
+      "split": "train"
+    },
+    "768531b50053579f": {
+      "author": "midiman",
+      "url": "https://www.flickr.com/photos/midiman/161186707",
+      "sha256": "9e06997d9e2788e9ea6c37dc0f96d160b9970cb1dab5d4d76a362e6b999eec19",
+      "split": "train"
+    },
+    "2227de9c8682818c": {
+      "author": "herval",
+      "url": "https://www.flickr.com/photos/herval/11695961054",
+      "sha256": "91a3c4f1b2fe23498305bac4d7ece9a0b60aca9bd25f260aa60bcd5a2b2b7593",
+      "split": "train"
+    },
+    "11e02dc789119c5d": {
+      "author": "Eliazar Parra Cardenas",
+      "url": "https://www.flickr.com/photos/eliazar/61865270",
+      "sha256": "216928d28cbdab1670c4645893f1c31699ff9265c6dfd13d7e996417b1962b51",
+      "split": "train"
+    },
+    "ba8a026c1903fbd6": {
+      "author": "David Martyn Hunt",
+      "url": "https://www.flickr.com/photos/davidchief/4479507490",
+      "sha256": "7eb85636ce4932de4c1bda9b98d82c9c48e57f910eef4d242868e83363c75e0c",
+      "split": "train"
+    },
+    "1ed46a1d11ab1978": {
+      "author": "danjo paluska",
+      "url": "https://www.flickr.com/photos/sixmilliondollardan/5662001883",
+      "sha256": "cc6ac1e83b7790bbed187812a333bc71880222385b6b416ad5cb51e6b2bd886b",
+      "split": "train"
+    },
+    "1fd93c0fc967e219": {
+      "author": "Mike Rosenberg",
+      "url": "https://www.flickr.com/photos/aleutia/6417419137",
+      "sha256": "38be3a70af9587b0f7b48dfc067820038d794b5515bd76dbb783c3b67ce74929",
+      "split": "train"
+    },
+    "62d3103c577e7516": {
+      "author": "Jim Winstead",
+      "url": "https://www.flickr.com/photos/jimwinstead/2661651341",
+      "sha256": "1f2af36981bc1cfe17847e06e125c9a16b7a6d14ddaf92a05a89f8a0c3361501",
+      "split": "train"
+    },
+    "d314de8e3379bfba": {
+      "author": "ishawalia",
+      "url": "https://www.flickr.com/photos/irrationalisha/4778017717",
+      "sha256": "67800b4f08c7c62db7dfaf05b2c10ed9b6febf4cd939754ba695fd0620e4abc9",
+      "split": "train"
+    },
+    "d36d8ed0f507daac": {
+      "author": "Matthew Keefe",
+      "url": "https://www.flickr.com/photos/mkeefe/3335241434",
+      "sha256": "94d12ac4a674d9ea6193ceeb98722d9747925fb4d2afd4695d95339ab7cd1847",
+      "split": "train"
+    },
+    "42ef7e0d9c0526bc": {
+      "author": "James &#x27;Silent Penguin&#x27; Kane",
+      "url": "https://www.flickr.com/photos/silentpenguin93/15137967481/",
+      "sha256": "e40513d400379e985ebc2fc38551528d38df282533c48de0e34e6320a09cdf1d",
+      "split": "train"
+    },
+    "0b24cb68baf482d0": {
+      "author": "koka_sexton",
+      "url": "https://www.flickr.com/photos/ikoka/8333433717",
+      "sha256": "38ed3b089008bd17e6f24ddd9016030bc3e19a973100c20e7b57a687e389a31c",
+      "split": "train"
+    },
+    "cd2a9adced20531d": {
+      "author": "Jordanhill School D&amp;T Dept",
+      "url": "https://www.flickr.com/photos/designandtechnologydepartment/5087186341",
+      "sha256": "8801d6772b9b9a3d3e78ad4102931c17d5582d8868171d0da89be59c27d0c2f4",
+      "split": "train"
+    },
+    "2fdaf1c8062acc24": {
+      "author": "yoppy",
+      "url": "https://www.flickr.com/photos/spilt-milk/3244957430",
+      "sha256": "5df9c41ffac193cb6cb4e9f0da2211a8f201363893777d6f09a1f7ff966a4635",
+      "split": "train"
+    },
+    "0632e9e4c876eab0": {
+      "author": "ben wiseley",
+      "url": "https://www.flickr.com/photos/wiseleyb/3361990887",
+      "sha256": "ec09a9aa4ea7d189de22e25937b7f0a6d2464022b62bbbf756d72a03d942d409",
+      "split": "train"
+    },
+    "b30f5de2fc0da0d9": {
+      "author": "Craig Murphy",
+      "url": "https://www.flickr.com/photos/craigmurphy/8236124946",
+      "sha256": "81199d30555fb47c5af611e98ce605d25a663f73864b77dd554d11b7d0fa8d0a",
+      "split": "train"
+    },
+    "58118245dea171c2": {
+      "author": "Simon Vanherweghe",
+      "url": "https://www.flickr.com/photos/simonvanherweghe/6798314222",
+      "sha256": "4310d458785f94e9b3698b6065c3a3d77a3e180f8ab79fe66480e032a606cbb7",
+      "split": "train"
+    },
+    "02029a7e98218318": {
+      "author": "Wolfgang Stief",
+      "url": "https://www.flickr.com/photos/stiefkind/6981093960",
+      "sha256": "e37985ce5a2fe25093618d50fff6b3580e407de94674cb4242f095b2c5f70be4",
+      "split": "train"
+    },
+    "0419c76a50592caf": {
+      "author": "Mary-Lynn",
+      "url": "https://www.flickr.com/photos/mary-lynn/55838619",
+      "sha256": "0b083f532825ef21d8d4e200893155474dd2a8a867419a6d988c5da9565c5736",
+      "split": "train"
+    },
+    "0012853e2e89f53e": {
+      "author": "tomislav medak",
+      "url": "https://www.flickr.com/photos/tomislavmedak/3804037156",
+      "sha256": "b01d923e1793f4b2ed29e1f40454e71b2ee576c0b6bc11aa0bd2868a3fff9bd5",
+      "split": "train"
+    },
+    "e9e8d3186b5e30a8": {
+      "author": "Kathryn Rotondo",
+      "url": "https://www.flickr.com/photos/kathryn_rotondo/1332940455",
+      "sha256": "2376d49f00f6bcc60deffb52a70bbbb002bc171bbe50eead8b93d0edbc9a9b84",
+      "split": "train"
+    },
+    "a79819ab7e7cb772": {
+      "author": "@gletham GIS, Social, Mobile Tech Images",
+      "url": "https://www.flickr.com/photos/gisuser/10496029654",
+      "sha256": "b94dd02411d0f45cb021ba0426aa1406f4a712ed2df51c1cef880b218d1847d6",
+      "split": "train"
+    },
+    "3eaa1dd259313d58": {
+      "author": "Robert Nelson",
+      "url": "https://www.flickr.com/photos/robertnelson/12570537544",
+      "sha256": "89665661548a0b1a9692642dd6cd4b12e1b50fcaadc4ab450796da41d9996252",
+      "split": "train"
+    },
+    "cd4cf4e5510deec4": {
+      "author": "Andrea &amp; Stefan",
+      "url": "https://www.flickr.com/photos/winterbald/3093848716",
+      "sha256": "99249fc2b8b31dcfe8c769091df44a82b9c533294f0de38594f3446e4f60c877",
+      "split": "train"
+    },
+    "0193646887a0c084": {
+      "author": "Peter Robinett",
+      "url": "https://www.flickr.com/photos/pr1001/2394997113/",
+      "sha256": "096e18bdf5d8e50c36019bda0b9baee2337a5f855ce25fc2ee3bfda919060938",
+      "split": "train"
+    },
+    "44cbe8364cb1b123": {
+      "author": "Ged Carroll",
+      "url": "https://www.flickr.com/photos/renaissancechambara/14605760587",
+      "sha256": "75ad1f3dfd875020947eb11d774cc3d880f3f6001f6d8cef7a4e43cdaed32f68",
+      "split": "train"
+    },
+    "23f52c1296c3d09d": {
+      "author": "Kevin Ballard",
+      "url": "https://www.flickr.com/photos/eridius/67872771",
+      "sha256": "edf8d2c35968a24cbaa81799b9558dde9ac654c4e1d9e005c2bfb0c08cc25296",
+      "split": "train"
+    },
+    "85db0c086dd91341": {
+      "author": "Steve Bowbrick",
+      "url": "https://www.flickr.com/photos/bowbrick/9178401324",
+      "sha256": "8d4f9fecfc382e2afea1bb2fb24e65b9d401b73aef55680f20f7145398604f81",
+      "split": "train"
+    },
+    "d6672d742df42421": {
+      "author": "Geoff Stearns",
+      "url": "https://www.flickr.com/photos/tensafefrogs/5008717",
+      "sha256": "dc2500e63c905e850df303d3d2fb626745a9679f54a2b3ae2be99ccd14eac82c",
+      "split": "train"
+    },
+    "e37deb47379844dd": {
+      "author": "Hideto KOBAYASHI",
+      "url": "https://www.flickr.com/photos/hide10/16042255980",
+      "sha256": "10f50ceece26aa633a5b470bd1a7f99d2dc819ec7d8972fde71710ba001bd445",
+      "split": "train"
+    },
+    "49ceb5eb34482495": {
+      "author": "Moto &quot;Club4AG&quot; Miwa",
+      "url": "https://www.flickr.com/photos/moto_club4ag/3967690238",
+      "sha256": "2b8ea24fefa53b61fb75cfdd6fe5cc88b676ab9974f83b0ad69842c4cad6a8e0",
+      "split": "train"
+    },
+    "4053c9437c9e564b": {
+      "author": "Jonathan Aquino",
+      "url": "https://www.flickr.com/photos/jonathanaquino/82804158",
+      "sha256": "6fdc9a5c1d71a3d2b5a33f09628089279dcb7c0e6f3020900cdcd5105bac90c8",
+      "split": "train"
+    },
+    "7fa6c29b414127c0": {
+      "author": "Cole Camplese",
+      "url": "https://www.flickr.com/photos/colecamplese/139857201",
+      "sha256": "7375b352071190e2b664aafeb1e4801e750d695b84f17ccd675b060b9c0233e9",
+      "split": "train"
+    },
+    "da68f3f924325679": {
+      "author": "David Orban",
+      "url": "https://www.flickr.com/photos/davidorban/4666713044",
+      "sha256": "aec55c7cb64c8ca27425e9be646fa81565040a956f1b6807dff0eff52401a0f6",
+      "split": "train"
+    },
+    "0c653f6f82045037": {
+      "author": "Kan Wu",
+      "url": "https://www.flickr.com/photos/alunwk/4446801183",
+      "sha256": "b00a68b090816a6d1adb6bd8c1558f02f06ea598291c5c9bf9a2056a5bc13e1c",
+      "split": "train"
+    },
+    "02ebf26f70a588f3": {
+      "author": "Sakai Yuya",
+      "url": "https://www.flickr.com/photos/sakadon/2227441417",
+      "sha256": "a42d0c9a908c02c964cdea31bc550ba27cafcbd018f610701de8d32ddf85957a",
+      "split": "train"
+    },
+    "ef5889a519e49889": {
+      "author": "Alexander Baxevanis",
+      "url": "https://www.flickr.com/photos/futureshape/6615812679",
+      "sha256": "4b6e4287d74934665462af579b9812bb8fa1e4191c2473bb3bee191998f2fe9f",
+      "split": "train"
+    },
+    "7e7766aa9b3bb4a2": {
+      "author": "Dennis Hamilton",
+      "url": "https://www.flickr.com/photos/orcmid/3143459052",
+      "sha256": "ab0cd62eddaadee955180f78ea714e3c37c670deae0c1588c633aad2635e02e5",
+      "split": "train"
+    },
+    "7307c465b3ea10ea": {
+      "author": "Roland Tanglao",
+      "url": "https://www.flickr.com/photos/roland/8640092567",
+      "sha256": "e13682dff07e62c74f457063ee6b4b347881743e6cc1608c55e954e1d6aa9f11",
+      "split": "train"
+    },
+    "1bf68c932ab6b5e0": {
+      "author": "Linux Screenshots",
+      "url": "https://www.flickr.com/photos/xmodulo/12245810596",
+      "sha256": "b999a764758f473afa16091ad2dbb77f5bd9e745b204a7196f8b93c5a5526843",
+      "split": "train"
+    },
+    "59b9762596b0974c": {
+      "author": "Frankie Roberto",
+      "url": "https://www.flickr.com/photos/frankieroberto/4001679097",
+      "sha256": "41df2aa72d32bca5e0a45d30c888b98061c84ff7b7c4bd3cc87d722cb7c53e52",
+      "split": "train"
+    },
+    "9044115e5734e056": {
+      "author": "Stefano Brivio",
+      "url": "https://www.flickr.com/photos/buggolo/328486881",
+      "sha256": "40b862f7bd8474a32719c6866f278d20e03076eb22dfc8491694c32a9cd77ee6",
+      "split": "train"
+    },
+    "0f509d64dd35f8b4": {
+      "author": "Gustav Holmström",
+      "url": "https://www.flickr.com/photos/hejgustav/3114421656",
+      "sha256": "194c9042390a9007acd2de50a8d04cc82e6c01473019525ce31f99c4aa97f5bf",
+      "split": "train"
+    },
+    "49d8705355c39a9b": {
+      "author": "Chris Harrison",
+      "url": "https://www.flickr.com/photos/cdharrison/4427170927",
+      "sha256": "db1ba27fc553ec70ffefbe21b4cf8316947b77e66b15c2f829e3d532d05e9211",
+      "split": "train"
+    },
+    "0a1312ef780d8d53": {
+      "author": "Mark Wallace",
+      "url": "https://www.flickr.com/photos/walkering/1424813129",
+      "sha256": "bdf7789cf509c8c1adfa63c1022ee1aea934e5691b0a8d70a7d069ee7daa6c52",
+      "split": "train"
+    },
+    "6c4659357fea8e66": {
+      "author": "John December",
+      "url": "https://www.flickr.com/photos/johndecember/2264127650",
+      "sha256": "160b32702b027491e276d19e9f364546d7b29607a67ddf2fc27d8f1adbd7b355",
+      "split": "train"
+    },
+    "04eb1abb91b42b35": {
+      "author": "Marco Arment",
+      "url": "https://www.flickr.com/photos/marcoarment/1961510627",
+      "sha256": "78ce77ab7c79ea0bd1114cc5ae3695021b2962377ebed8cd66e16e0f315ddbc3",
+      "split": "train"
+    },
+    "5753a6c63046fa3c": {
+      "author": "netstrolling",
+      "url": "https://www.flickr.com/photos/netstrolling/6327709129",
+      "sha256": "09b6c5679b29032d83984f46e574ae552d1d52a49f5871dc0df18157bf1530b5",
+      "split": "train"
+    },
+    "61562ac34de6f09f": {
+      "author": "JeanbaptisteM",
+      "url": "https://www.flickr.com/photos/jeanbaptistem/5172985710",
+      "sha256": "4de8d5968af87cb4586d446af66a6d540b3190914bb6fba001e2859c1ac4bd46",
+      "split": "train"
+    },
+    "3dc3e88b7bd88837": {
+      "author": "Steve Shaner",
+      "url": "https://www.flickr.com/photos/gretyl/57895865",
+      "sha256": "4c6757374055c0254050dce9e1b2285622d630457ab1151958459c58d15a35c0",
+      "split": "train"
+    },
+    "7850399028de6ab1": {
+      "author": "John Athayde",
+      "url": "https://www.flickr.com/photos/boboroshi/1434511994",
+      "sha256": "3ef9eb5012867ebae7efcb64732d8a0038143ab4024fa234f75132787ff69e84",
+      "split": "train"
+    },
+    "0eabcfc41e2b615d": {
+      "author": "Danny Sullivan",
+      "url": "https://www.flickr.com/photos/dannysullivan/2328777057",
+      "sha256": "1c5287c4e1425b63beb9215eadbe51297bde8569d3340fc0bfdf01da7a4e86b9",
+      "split": "train"
+    },
+    "1486b9cf34afb107": {
+      "author": "Gregg Tavares",
+      "url": "https://www.flickr.com/photos/greggman/4992768830",
+      "sha256": "18a5a0ba75f28a0757bf648b73674e81a9ba4b30e113ad6b3fe1946e7b590428",
+      "split": "train"
+    },
+    "b634856a39b3ddde": {
+      "author": "Jeremy Keith",
+      "url": "https://www.flickr.com/photos/adactio/15949798431",
+      "sha256": "9909888abe78472d748bbbaff079cc9440d58bf05e002085b9597ea474a8ccc4",
+      "split": "train"
+    },
+    "bda92ece8a89af09": {
+      "author": "Ben and Beth",
+      "url": "https://www.flickr.com/photos/benandbeth/61272324",
+      "sha256": "1b4362a98fda8c994e209d3d0c3de470eb4a8fc0c96e399a69e2ce2fd3dd8625",
+      "split": "train"
+    },
+    "21fed3925b6e2ba4": {
+      "author": "Dave Hogg",
+      "url": "https://www.flickr.com/photos/davehogg/3459352015",
+      "sha256": "8fbbbe6ca1478908b8da1ef9a7055ec920fb13a64cca6291a386dc64d6cb6873",
+      "split": "train"
+    },
+    "9d9b8e858aa519dd": {
+      "author": "Simon Cocks",
+      "url": "https://www.flickr.com/photos/simon_cocks/4281410119",
+      "sha256": "2ff8aadda483df4bb6ba9f7351344f3d120388c4815262102b7e09e7f4df21a9",
+      "split": "train"
+    },
+    "1fe1ff89a5a01c07": {
+      "author": "Raj",
+      "url": "https://www.flickr.com/photos/prince_tigereye/5291242218",
+      "sha256": "647f3665acf6ba86014b0083f985765bb357ddd438dc477f7aeee3204f7f0cb3",
+      "split": "train"
+    },
+    "0444d36fbc4d2900": {
+      "author": "Luis Penados",
+      "url": "https://www.flickr.com/photos/pena2/5759388705",
+      "sha256": "6b46b9d8e03fbe198f5f9524451152360f20704112cf498a342ed3736999214c",
+      "split": "train"
+    },
+    "8fb9512616fd887b": {
+      "author": "Josep Ma. Rosell",
+      "url": "https://www.flickr.com/photos/batega/2146575388/",
+      "sha256": "b13036bbc5f29ebcd02723b39feca911bb4a209cf9912a46d43aeb48257677d9",
+      "split": "train"
+    },
+    "97eb5371f1456366": {
+      "author": "Tiffany",
+      "url": "https://www.flickr.com/photos/13915990@N08/5952918030",
+      "sha256": "df4dccd1084c2531e2b2c4c6b79622c32a7f95aaaaa26807dcd97f15a25193e3",
+      "split": "train"
+    },
+    "10e18691aa164a43": {
+      "author": "Brendan C",
+      "url": "https://www.flickr.com/photos/brendan-c/11215847073/",
+      "sha256": "ba427ba029b3c466bd6fbed225cf3ea17d15f6e76f4de849d49eef5ff905e295",
+      "split": "train"
+    },
+    "96498fb4135444d8": {
+      "author": "Kiyonobu Ito",
+      "url": "https://www.flickr.com/photos/kynbit/3227860359",
+      "sha256": "4d93d4b754244a9c896dd22e1bc67b27534a73b48b39b440d2f7070016ac48f5",
+      "split": "train"
+    },
+    "63677c2221513511": {
+      "author": "K H",
+      "url": "https://www.flickr.com/photos/hirohama/3662997794/",
+      "sha256": "655ea7d3c4e404c939cbead16335c77ba2539d3a49f2796a44f3328c4de01192",
+      "split": "train"
+    },
+    "130e0a6be3d78556": {
+      "author": "Mike Riela",
+      "url": "https://www.flickr.com/photos/mikeriela/5055504091/",
+      "sha256": "f509db350345d0a2f4cca3b5dc727471881a9ef1409224c2edf34e6eb3bc3fb0",
+      "split": "train"
+    },
+    "85cc0864b027a994": {
+      "author": "GotCredit",
+      "url": "https://www.flickr.com/photos/jakerust/16686586187",
+      "sha256": "cfcb2b077ffd8a286dc8ab209ea7604fd22d8d83de0f8448ea9d0eee6ca284c3",
+      "split": "train"
+    },
+    "910f5f2909c3d5eb": {
+      "author": "kelp",
+      "url": "https://www.flickr.com/photos/kelp/97206789",
+      "sha256": "d3cf0b6eeedbbfe592db0b6e9745234e3f396853f97bb7521e510adcc1f4814b",
+      "split": "train"
+    },
+    "704d4921daaa9851": {
+      "author": "Joey deVilla",
+      "url": "https://www.flickr.com/photos/accordionguy/3992981405",
+      "sha256": "c7490da4f71557ee7b43f9f153ca897fe5d758ea55d1e0c17832760a7f773456",
+      "split": "train"
+    },
+    "001b963bc073ef19": {
+      "author": "Jason Rogers",
+      "url": "https://www.flickr.com/photos/restlessglobetrotter/2677069387",
+      "sha256": "86341453afca1864c8eb1f5cb92efd27ea427417d84ed9ec5b46d9a6c61a6a96",
+      "split": "train"
+    },
+    "05224738c89f7a8b": {
+      "author": "Yosomono",
+      "url": "https://www.flickr.com/photos/preetamrai/10438569206",
+      "sha256": "d9a27bfc37a07d28ddca00c26925c25dc54b582fed23b442b2a3b2c4985a40e3",
+      "split": "train"
+    },
+    "8e850cd12a96d0b4": {
+      "author": "ThreeHeadedMonkey",
+      "url": "https://www.flickr.com/photos/threeheadedmonkey/3856171871",
+      "sha256": "afc8e78b7596243ee70d282fc2d1c925169ce265b68918a8466647827dfa74be",
+      "split": "train"
+    },
+    "68c75b3c6041c8dd": {
+      "author": "yuiseki aoba",
+      "url": "https://www.flickr.com/photos/yuiseki/6146815753",
+      "sha256": "0731e4121b1545d3dcb6660cf743134d1991e81b8b0c9ddba521604eaae28eb6",
+      "split": "train"
+    },
+    "20c1f0b34919a14d": {
+      "author": "Bobby Parsa",
+      "url": "https://www.flickr.com/photos/bobbyparsa/9610222809",
+      "sha256": "6a6b5d358b107b05a4808d20c2fa75ab154c42d54f5136280b523f83a47c45d9",
+      "split": "train"
+    },
+    "85202715105cebc8": {
+      "author": "Emmanuel Alanis",
+      "url": "https://www.flickr.com/photos/ealanisln/5763708420/",
+      "sha256": "9a637e86e4a00ec71e8152bbdd99ec519248ba7b61cb586eee9bfe7ca620928b",
+      "split": "train"
+    },
+    "f7a7c54e5b6d2715": {
+      "author": "Miguel Gutierrez Rodriguez",
+      "url": "https://www.flickr.com/photos/soymgr/68449782/",
+      "sha256": "a8f54a3f543a0b96fcbd369ec567951dbc606c30ecfbc130096565b8f82e9e22",
+      "split": "train"
+    },
+    "2274c1e1cc5055f4": {
+      "author": "Martin Dufort",
+      "url": "https://www.flickr.com/photos/kleinman/2930595484",
+      "sha256": "a5734f5b7bb725e7b9d24a99add7ec95c44d8e78c1151773a03f9464dfc47fe6",
+      "split": "train"
+    },
+    "596e22039f86eaf0": {
+      "author": "Max Schwoelk",
+      "url": "https://www.flickr.com/photos/xmax/20538039069",
+      "sha256": "09712cdda04f9e83ad08ab52aa129eb24f139c47dbe5d5e42d07c4f5d41b828c",
+      "split": "train"
+    },
+    "00dac2ec09eeb21a": {
+      "author": "Keith Williamson",
+      "url": "https://www.flickr.com/photos/elwillo/4105353870",
+      "sha256": "45690a269aacd630ca62a05780155f75c8f82acfe90fa90fe1778ab562b51654",
+      "split": "train"
+    },
+    "caa625edda46f32a": {
+      "author": "Fabian Rodriguez",
+      "url": "https://www.flickr.com/photos/magicfab/1641431857",
+      "sha256": "ec84281b3ec7269f401077c695121edba5a0d1cc3a56b34f0196d33b2b1c37bd",
+      "split": "train"
+    },
+    "e3aaa1cbfd03d226": {
+      "author": "Richie Rich",
+      "url": "https://www.flickr.com/photos/bacteriano/2465239993",
+      "sha256": "40d55fdaa237b94c48b173d49fac71f4fd96482a74ccbe7414324e5b47de0589",
+      "split": "train"
+    },
+    "329482a7f2310b84": {
+      "author": "thrivingmom",
+      "url": "https://www.flickr.com/photos/62149868@N05/5657411543",
+      "sha256": "1b03d4321de01da22e142c8dea3db5b316ccf31e2f48e8dec6a8ceb0a01f6fe9",
+      "split": "train"
+    },
+    "c61d23bfd6d2d7d7": {
+      "author": "Edwind Richzendy Contreras Soto",
+      "url": "https://www.flickr.com/photos/35484468@N07/4673592688",
+      "sha256": "92a63d5c817fef1d7728363b6fb2beb06b92bab207e223db7fbd7282ba77de5b",
+      "split": "train"
+    },
+    "21b3400fd2cca60d": {
+      "author": "Stephen Pierzchala",
+      "url": "https://www.flickr.com/photos/spierzchala/105932760",
+      "sha256": "8482fc510bcb16f504ad3f918f2e2fcb462fd6139b2b5574de92810e25ae62c4",
+      "split": "train"
+    },
+    "a6ee129bae1dc02a": {
+      "author": "Rodrigo Ghedin",
+      "url": "https://www.flickr.com/photos/rghedin/8286594899/",
+      "sha256": "6d16e101c7917394613de47a01c68f313842de25332cda2cc228bcf569db36b2",
+      "split": "train"
+    },
+    "abe9b13a6f17f156": {
+      "author": "Chris Baird",
+      "url": "https://www.flickr.com/photos/chris_j_b/4538085276",
+      "sha256": "faa823207ba5dbdd5064f49ce817c728d6ca29417f29803d9ca3d9f670051fff",
+      "split": "train"
+    },
+    "54801f9067cfe974": {
+      "author": "j bizzie",
+      "url": "https://www.flickr.com/photos/k9d/7165197505",
+      "sha256": "dfd62ba963294ad195721e4f2241006fa8e3475f803cc51d3abf1ca1d1d03e44",
+      "split": "train"
+    },
+    "3f0f359e64324096": {
+      "author": "Dylan",
+      "url": "https://www.flickr.com/photos/newchaos/411409012",
+      "sha256": "5a5c0d080cf281afaea5b657b5358b045a84407c2229b07da8b8a635e0cce3ce",
+      "split": "train"
+    },
+    "ef0a5c137007a057": {
+      "author": "Sebastian Serantes",
+      "url": "https://www.flickr.com/photos/124477147@N08/15378305741",
+      "sha256": "efe7ea2f652da9c0b9266e79c595576b049610bc3f594ae1d98eaa6da628fee8",
+      "split": "train"
+    },
+    "89e96f5ddc6f0f5a": {
+      "author": "yoggy0",
+      "url": "https://www.flickr.com/photos/yoggy0/6734549479",
+      "sha256": "348fdcf9ca11bb47ffc79f66c82af94211344446386a61458d29d223a828f2ce",
+      "split": "train"
+    },
+    "40facad82487b348": {
+      "author": "ilouque",
+      "url": "https://www.flickr.com/photos/ilouque/6169402770",
+      "sha256": "c04d8adeb8d13451a73fedb98d3b1aa76bda528b9b10efd743703505770fb574",
+      "split": "train"
+    },
+    "02e54c15b4de6caa": {
+      "author": "Lisa Padilla",
+      "url": "https://www.flickr.com/photos/lisap/191902979",
+      "sha256": "04cb96172f850d922aca1be27e64337be8c21eb816dbd1a320ef55ea842a8afe",
+      "split": "train"
+    },
+    "98abbeba5722b4dd": {
+      "author": "Ian Dick",
+      "url": "https://www.flickr.com/photos/ian_d/7479389440",
+      "sha256": "ca20acb31d9939f484f05964fd6ced088002d5d4716552e731dced5673a83d0d",
+      "split": "train"
+    },
+    "09e2b9181cce585a": {
+      "author": "LinaMon",
+      "url": "https://www.flickr.com/photos/linamon/2881218974",
+      "sha256": "e7c4741bd35258a955a6c2cd2dd8af62a2096582b2558f0d31a1e2c10b841dd6",
+      "split": "train"
+    },
+    "ce9ac6339537b83b": {
+      "author": "lynch",
+      "url": "https://www.flickr.com/photos/imlynch/31031857",
+      "sha256": "8c5810304c54a3feff92fb0bbb2d4815801526cb7dd3c9921b755800feab0300",
+      "split": "train"
+    },
+    "410f70fd83ce50a1": {
+      "author": "Mozilla in Europe",
+      "url": "https://www.flickr.com/photos/55442630@N02/11171189914",
+      "sha256": "0d7390b664fe67e38ca832d4b358b2ccdf3a0406d72c2401dc11fea36692e25a",
+      "split": "train"
+    },
+    "18817795d77f92c9": {
+      "author": "rick",
+      "url": "https://www.flickr.com/photos/spine/209493732",
+      "sha256": "89be29af391c0afb2b2101db48421cadfc8894bb25456463d70e90cc328b3889",
+      "split": "train"
+    },
+    "6dadb54cd656c823": {
+      "author": "politik.de",
+      "url": "https://www.flickr.com/photos/9052354@N02/4132285014",
+      "sha256": "c49eccfbeb2403e938a9d7571e6018158c8118618fe9c69550c9a889c5e72751",
+      "split": "train"
+    },
+    "e826ae8ac1ad7a1c": {
+      "author": "husin.sani",
+      "url": "https://www.flickr.com/photos/9009139@N08/2384133741",
+      "sha256": "199acb24e6a41de39d8b811492fb1329821c53d0f93a2793be4119551b6d141a",
+      "split": "train"
+    },
+    "beed9557550278a3": {
+      "author": "Jorge Correa",
+      "url": "https://www.flickr.com/photos/jorgecorrea/86484695",
+      "sha256": "bece4f50ba7d9f10ab822984a2b541bdcdefb67fbcae27987257b18e969c02ca",
+      "split": "train"
+    },
+    "070938eecb867ea4": {
+      "author": "bfishadow",
+      "url": "https://www.flickr.com/photos/bfishadow/5119770221",
+      "sha256": "fe080d05ab356b2f92b7fbbf26df708bab547cad10ae9b1aa29686e77912472b",
+      "split": "train"
+    },
+    "449175d0ba9971c8": {
+      "author": "Pierre Lecourt",
+      "url": "https://www.flickr.com/photos/13815526@N02/2494012833",
+      "sha256": "32faed93593e7e6f7a767170d6444a7f3bc320e5fee4c735d5273255f186ef41",
+      "split": "train"
+    },
+    "1c052c358790a3fc": {
+      "author": "Nina Hale",
+      "url": "https://www.flickr.com/photos/94693506@N00/332121091",
+      "sha256": "b0c9399f22a23f5c35770c771fea98934606eb7b2f8dd3fa39db1b080fa536d0",
+      "split": "train"
+    },
+    "f13951198d24da4b": {
+      "author": "Brian Solis",
+      "url": "https://www.flickr.com/photos/briansolis/3182351273",
+      "sha256": "d10204cedbcc0be1718d3ca7de2abaed83b6e42e7d293809c90e5739476f0961",
+      "split": "train"
+    },
+    "ba0793eacf5cd309": {
+      "author": "Ray Che",
+      "url": "https://www.flickr.com/photos/rayche1989/5392394804",
+      "sha256": "808890a86b60aee5953b500fe28714ed39219b0d69364ecea9cd03a0368937c0",
+      "split": "train"
+    },
+    "732c22b7ca369c62": {
+      "author": "Mike Licht",
+      "url": "https://www.flickr.com/photos/notionscapital/3228246852",
+      "sha256": "1f4c82035e46f3b17bcaed24f520b4e92e8b3d6c1a0f350f012a872af2b90a91",
+      "split": "train"
+    },
+    "666e0481867a3c39": {
+      "author": "Bryan Alexander",
+      "url": "https://www.flickr.com/photos/bryanalexander/8977990652",
+      "sha256": "5f06b2e174b75f9f580dd35f04fcc6bcad2224f48e305e74b8c39a89de917a40",
+      "split": "train"
+    },
+    "5252c9275c6ff216": {
+      "author": "David Pursehouse",
+      "url": "https://www.flickr.com/photos/mdid/2940760789",
+      "sha256": "a74a08c8c82060c03aba22720f0ee38a3eeeba67606075d9c0edc4faff423029",
+      "split": "train"
+    },
+    "9637c410af7a6aa8": {
+      "author": "Anssi Koskinen",
+      "url": "https://www.flickr.com/photos/ansik/33228778",
+      "sha256": "170ed13c663b3f85941517f6702aeea756b05094c7d8b3f4ea4398e8734a3ca8",
+      "split": "train"
+    },
+    "f1ab7e3f0aa15135": {
+      "author": "Philip mann",
+      "url": "https://www.flickr.com/photos/philip_mann/8503709429",
+      "sha256": "089e374583f9dbffad2eedbda6bb191c7c900c78915f09a6109bec7dcec28f32",
+      "split": "train"
+    },
+    "ab4425283904ee21": {
+      "author": "Sammy Zimmermanns",
+      "url": "https://www.flickr.com/photos/baynado/15339151385/",
+      "sha256": "b6441fbd613b57fb06ba79a8736b51b532e228fe454fde402b899a4a16c37512",
+      "split": "train"
+    },
+    "f0ad96fd9829841e": {
+      "author": "Adam Dachis",
+      "url": "https://www.flickr.com/photos/dachis/20262772883",
+      "sha256": "df0539729faad940b86ec3daddec75186cc312702803b71cf46d99194c563ab9",
+      "split": "train"
+    },
+    "91fb31bfdd4a99a8": {
+      "author": "Michael Walsh",
+      "url": "https://www.flickr.com/photos/lingolook/507810720",
+      "sha256": "540da577d4581b281a2c2049165c936da577688dec66ddc9add884d524f88679",
+      "split": "train"
+    },
+    "c0c31e2be72f9bd7": {
+      "author": "Thaweesak Suksuwan",
+      "url": "https://www.flickr.com/photos/thaweesak/8760047544",
+      "sha256": "ade0851dd568b967454ff3d25c563c079a0676d4bc2e9ef91983de69c8364fba",
+      "split": "train"
+    },
+    "7a7fd9eaf334e928": {
+      "author": "Everjean",
+      "url": "https://www.flickr.com/photos/evert-jan/2829683607",
+      "sha256": "1cb5bae9c7240641405ae71c1e5d4d2bec382a798d34bb4817734f2553f48e53",
+      "split": "train"
+    },
+    "59dc6e6f05af8572": {
+      "author": "Chris Meller",
+      "url": "https://www.flickr.com/photos/mellertime/79123007",
+      "sha256": "1dd5d7438c17b68c4fab058f6a5cd20b3985dae172542903e5836b69d3459e13",
+      "split": "train"
+    },
+    "9f23f6fd5b7075ce": {
+      "author": "Rob DiCaterino",
+      "url": "https://www.flickr.com/photos/goodrob13/2989957259",
+      "sha256": "4a6ceb5edc7174fe00025425f9053dc46cef4bbdfd65c398451bbf24e364bc7a",
+      "split": "train"
+    },
+    "01656c4bc68a45ad": {
+      "author": "Toshiba Deutschland",
+      "url": "https://www.flickr.com/photos/toshibaac100/4996448746",
+      "sha256": "5ffa6ab52a5d2d9c5cd959a499273c60c218aeff80f6fd10cd07f71eff6ab1ce",
+      "split": "train"
+    },
+    "07cadb4e2567b298": {
+      "author": "Kārlis Dambrāns",
+      "url": "https://www.flickr.com/photos/janitors/9653403810",
+      "sha256": "a591010e85d0f1151cc304ea72e7c89da4c09c486b70fca3db538d358e476934",
+      "split": "train"
+    },
+    "1a3b01783d396e4e": {
+      "author": "Micky Aldridge",
+      "url": "https://www.flickr.com/photos/gsi-r/4256233259",
+      "sha256": "abd31f2e0d41c93e80e4df4261970b1eae7cacd4bfb8cd198956d86ddd54ff79",
+      "split": "train"
+    },
+    "e37c65633956d9b5": {
+      "author": "Simon Doggett",
+      "url": "https://www.flickr.com/photos/simondee/3527931826",
+      "sha256": "edef192a3b11766c122e869386c9506ad5d3a19e51dd20fc3457af77dd784e55",
+      "split": "train"
+    },
+    "2ec8e69eb63a904c": {
+      "author": "trenttsd",
+      "url": "https://www.flickr.com/photos/84335369@N00/6902177868",
+      "sha256": "27b5b85702e57a45f71c0316bb45268080ceab889cf9d1a0f28b85cdcea0ded8",
+      "split": "train"
+    },
+    "3ab1fdf285a4867d": {
+      "author": "Stephen Shirley",
+      "url": "https://www.flickr.com/photos/kormat/158792413",
+      "sha256": "8f41dacd7dccabfa1bb8ba2873a0b2ff3f753a55c964140a69fc454159e45182",
+      "split": "train"
+    },
+    "ce9ad630217ae44d": {
+      "author": "jeffrey chan",
+      "url": "https://www.flickr.com/photos/jeffreychan/3753481750",
+      "sha256": "ac423037e418a4f3da4b6de48612682c8a9ba2895305ea0fd7fe92d7bba09b61",
+      "split": "train"
+    },
+    "abf361911116596f": {
+      "author": "jessica mullen",
+      "url": "https://www.flickr.com/photos/jessicamullen/4103631381",
+      "sha256": "030be3832102f8e3837a5c6e68fa38e20400063894c98f030f43531e3580306d",
+      "split": "train"
+    },
+    "542a672ad83b1629": {
+      "author": "Christian Heilmann",
+      "url": "https://www.flickr.com/photos/codepo8/5420835267",
+      "sha256": "b80d60693253adf93f49a9db8a6715a31b711bf90ff3332c9e5f5427fdb948a1",
+      "split": "train"
+    },
+    "d7560be98f3c280c": {
+      "author": "Guttorm Flatabø",
+      "url": "https://www.flickr.com/photos/dittaeva/4541489092",
+      "sha256": "c13009fd953ed5fb05cabb45a0bf1774cb5fe73e80a27c6531c7f60c8328784e",
+      "split": "train"
+    },
+    "0a3ea0762cc4508e": {
+      "author": "Ronier Lopez",
+      "url": "https://www.flickr.com/photos/ronier/3576753994",
+      "sha256": "4f68b5835309fa10e32ecb4981f17d43a9019e70963d63924478ea20b82f18a1",
+      "split": "train"
+    },
+    "02208d385e17d3d7": {
+      "author": "Dwayne LItzenberger",
+      "url": "https://www.flickr.com/photos/dlitz/4605070213",
+      "sha256": "e1243dcecb26cdad2d6cd47fb3fd76e729c9025f5955b0aef9190b406828be99",
+      "split": "validation"
+    },
+    "504e8b8bfc71a193": {
+      "author": "USFWS - Pacific Region",
+      "url": "https://www.flickr.com/photos/usfwspacific/6511759031",
+      "sha256": "a58097a8398d3b652a8bd7a1fb7bdda5af3d306abda1f686d58db02f06873665",
+      "split": "validation"
+    },
+    "7bc0af2b7d78cf80": {
+      "author": "Cameron Neylon",
+      "url": "https://www.flickr.com/photos/24801682@N08/4180917585",
+      "sha256": "79d418d5070d15491da6fd8815d154e7c17d7f046ef8d944b3d820ba8d695ff4",
+      "split": "validation"
+    },
+    "73048e8bb973f588": {
+      "author": "Robert Nyman",
+      "url": "https://www.flickr.com/photos/robertnyman/16229526862",
+      "sha256": "dd0472ccb1c8f241a4c1a45dd7178fb14c180ed334a60060b6f8ef500b3da3d7",
+      "split": "validation"
+    },
+    "7747bf4fb4fdaa70": {
+      "author": "Jon Åslund",
+      "url": "https://www.flickr.com/photos/jooon/3452266189",
+      "sha256": "6b17f1ba94a440c64f906b6b89f6c71b9cd9644214bfe2789e130f039438216c",
+      "split": "validation"
+    },
+    "a3b0c5f6cb737d2a": {
+      "author": "SparkFun Electronics",
+      "url": "https://www.flickr.com/photos/sparkfun/8267577176",
+      "sha256": "6ba9710342531f78049605cded555829dbef5f91afbb0e4cf1da3c82827a96cf",
+      "split": "validation"
+    },
+    "1ef1d7c251429099": {
+      "author": "David Beach",
+      "url": "https://www.flickr.com/photos/itsbeach/4099239778",
+      "sha256": "21604321741d4f4da468403b93a9a2ceac13cef69d100d935eeacece789d39f1",
+      "split": "validation"
+    },
+    "71abb874c51be00c": {
+      "author": "hawken king",
+      "url": "https://www.flickr.com/photos/hawken/2117169680",
+      "sha256": "715e8e1bd4fd5efee95e25bca4f224a75c5448a5cc81a0d49fe9a04d6f8f5cbd",
+      "split": "validation"
+    },
+    "683b8565f429dc74": {
+      "author": "Kars Alfrink",
+      "url": "https://www.flickr.com/photos/kaeru/69420240",
+      "sha256": "7c6efe19fa616e538695c1a2ee9bf3fc3d2bd77c748d261be6ebec497fb445d1",
+      "split": "validation"
+    },
+    "e0cfbe1c13372905": {
+      "author": "Thai Handicrafts",
+      "url": "https://www.flickr.com/photos/thomasthailand/330729846",
+      "sha256": "4124b2771f68daf68cfd14859802499de31c03dee387762d106d50df02daa817",
+      "split": "validation"
+    },
+    "5d99334f782a2b97": {
+      "author": "City University Interaction Lab",
+      "url": "https://www.flickr.com/photos/cinteractionlab/4311026619",
+      "sha256": "ff3c7cb77186efed77f7381a974a9e4a15fa0357faa00dece62c44061a230e7b",
+      "split": "validation"
+    },
+    "303061c35304f057": {
+      "author": "-fabio-",
+      "url": "https://www.flickr.com/photos/fabio2005/136732663",
+      "sha256": "548fe81a666a1d6a0a2a863cf2ffbb4671a4263fdf5844f2de99c894ffe589a0",
+      "split": "validation"
+    },
+    "b566e569b5182add": {
+      "author": "Patrick Kuhl",
+      "url": "https://www.flickr.com/photos/patkuhl/8406461780",
+      "sha256": "7c97398116bb8f0174815ce160850907bcdf064bf2e66aac551043dec580bf49",
+      "split": "validation"
+    },
+    "298904a011bd1012": {
+      "author": "Rosenfeld Media",
+      "url": "https://www.flickr.com/photos/rosenfeldmedia/9355883256",
+      "sha256": "7aadc91225a31a2ca91e9f44ccb01f3bf0805c57c1bcc54a58ae824da39a62a9",
+      "split": "validation"
+    },
+    "9d47ff9d7b94c435": {
+      "author": "Jason Scott",
+      "url": "https://www.flickr.com/photos/textfiles/7086395261/",
+      "sha256": "84cded82d4dc6563da5c74c0f6d281d455e157e83c353cad3c78d89aa9da0930",
+      "split": "validation"
+    },
+    "62daa8fe4efa3107": {
+      "author": "sylvar",
+      "url": "https://www.flickr.com/photos/sylvar/31436966",
+      "sha256": "8640995318d01b504f04bc83fbd9987e687d5ee1a9f6e72c025af119b41c892f",
+      "split": "validation"
+    },
+    "188a1a231c91aee7": {
+      "author": "Yasuhiko Ito",
+      "url": "https://www.flickr.com/photos/tranztec/3895155259",
+      "sha256": "70be8b8217610a68b8deaaa76b08f774941df838c9d811ef2d560ab13a0c1b24",
+      "split": "validation"
+    },
+    "0711f02a26fae0f9": {
+      "author": "micahvandegrift",
+      "url": "https://www.flickr.com/photos/micahvandegrift/8476892724",
+      "sha256": "345dd892e7d9e0b1da8b86883fbac1b7637412a8587c203ec49bf3595b8e7de2",
+      "split": "validation"
+    },
+    "8219eb3a3f1b7785": {
+      "author": "Prefeitura de Olinda",
+      "url": "https://www.flickr.com/photos/prefeituradeolinda/5102532875",
+      "sha256": "d136c5f0b782eb304fdc22046a7d5c570f1641a82b87b147f283de8648d2d19a",
+      "split": "validation"
+    },
+    "1000402c1d6672e2": {
+      "author": "Fox-USA",
+      "url": "https://www.flickr.com/photos/fox-usa/4242432567",
+      "sha256": "ddc22f508e2b010a2deadf981c83bf49e7e5e35422d79fc0a2feefa50b985b6e",
+      "split": "validation"
+    },
+    "dc28ca5719152c1c": {
+      "author": "Travis Goodspeed",
+      "url": "https://www.flickr.com/photos/travisgoodspeed/6799052194",
+      "sha256": "aed5063f4f7f513dc19d1ca774dd7a5f11c1a0717cebc76bb577888d9dbacff4",
+      "split": "validation"
+    },
+    "8f01ca2430f022bb": {
+      "author": "Lyn Lomasi",
+      "url": "https://www.flickr.com/photos/lynlomasi/7782359134",
+      "sha256": "5a5e197c637ad312be759a16f92eefda514c524a07744ae80f0910809cd44bd1",
+      "split": "validation"
+    }
+  }
+}

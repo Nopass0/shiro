@@ -132,7 +132,7 @@ class Camera:
         )[None]
         self.size = torch.tensor([W, H], device=device)
 
-    def sample(self, data, bs, g, hard=False):
+    def sample(self, data, bs, g, hard=False, title_bars=False, rooms=None):
         dev = self.device
 
         def rand(*s):
@@ -203,6 +203,22 @@ class Camera:
             + rand(3, 1, 1) * 0.048
             + (rand(1, 1, 1) < 0.09) * 0.54
         )
+        if title_bars:
+            # Low-contrast bezels and dark/light application strips often look
+            # identical to an extra rim. Vary both features independently.
+            rim = torch.where(rand(1, 1, 1) < 0.32, rim * 0.04, rim)
+            bar = uv[..., 1][:, None] + 1 < uniform(0.065, 0.39, 1, 1, 1)
+            bar = bar & (rand(1, 1, 1) < 0.43)
+            tint = uniform(0.02, 0.19, 1, 1, 1) + rand(3, 1, 1) * 0.12
+            tint = torch.where(rand(1, 1, 1) < 0.27, 1 - tint, tint)
+            photo = torch.where(
+                bar, photo.lerp(tint, uniform(0.78, 1.0, 1, 1, 1)), photo
+            )
+            wall = 0.03 + rand(1, 1, 1) * 0.9 + rand(3, 1, 1) * 0.055
+            bg = torch.where(rand(1, 1, 1) < 0.18, wall, bg)
+        if rooms is not None and len(rooms):
+            idx = torch.randint(len(rooms), (bs,), generator=g, device=dev)
+            bg = torch.where(rand(1, 1, 1) < 0.26, rooms[idx], bg)
         border = torch.where(rad < (1 + rim), color, bg)
         photo = photo * uniform(0.52, 1.12, 1, 1, 1) + uniform(-0.02, 0.15, 1, 1, 1)
         soft = ((1 - rad) * uniform(16.0, 138.0, 1, 1, 1) + 0.5).clamp(0, 1)

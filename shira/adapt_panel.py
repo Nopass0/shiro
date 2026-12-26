@@ -93,6 +93,8 @@ def run(a):
     sim = Camera(device)
     photos = Photos(a.photos, device)
     source = read(a.source, device)
+    tx, _, _, tv = photos.arrays["train"]
+    rooms = tx[~tv] if a.titles else None
     net = Panel()
     net.load_state_dict(load_file(a.pretrained))
     net.to(device, memory_format=torch.channels_last)
@@ -128,7 +130,9 @@ def run(a):
     for i in range(a.steps + 1):
         if i:
             net.train()
-            synth = sim.sample(source["train"], a.synth, g, hard=True)
+            synth = sim.sample(
+                source["train"], a.synth, g, hard=True, title_bars=a.titles, rooms=rooms
+            )
             real = photos.batch(sim, a.real, g)
             x, p, m, vis = (torch.cat([s, r], 0) for s, r in zip(synth, real))
             opt.param_groups[0]["lr"] = (
@@ -212,4 +216,5 @@ if __name__ == "__main__":
     p.add_argument("--seed", type=int, default=1802)
     p.add_argument("--every", type=int, default=100)
     p.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
+    p.add_argument("--titles", action="store_true")
     run(p.parse_args())
