@@ -1,0 +1,100 @@
+{
+  "standard": {
+    "rows_per_session": 240,
+    "first_seed": 21031,
+    "wordings": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "profiles": 24,
+    "cpu_timing": "process_time, one thread, includes choice and validation",
+    "traces": {
+      "sessions": 2400,
+      "actions": 69600,
+      "cpu_ms": {
+        "median": 2.592,
+        "p95": 4.494,
+        "max": 29.097
+      }
+    },
+    "disk": {
+      "sessions": 96,
+      "passed": 96,
+      "checks": 1440,
+      "matching_menus_and_decisions": 2784,
+      "candidate_range": [
+        1,
+        13
+      ],
+      "steps": 2784,
+      "by_application": {
+        "browser": 384,
+        "document": 192,
+        "files": 288,
+        "mail": 384,
+        "review": 96,
+        "sheet": 1440
+      },
+      "creation_cpu_ms": {
+        "median": 42.135,
+        "p95": 79.614,
+        "max": 123.869
+      },
+      "end_to_end_cpu_ms": {
+        "median": 241.655,
+        "p95": 367.123,
+        "max": 515.392
+      },
+      "artifact_bytes": {
+        "median": 201593.0,
+        "p95": 225115,
+        "max": 237979
+      }
+    }
+  },
+  "large": {
+    "rows_per_session": 2000,
+    "first_seed": 98011,
+    "wordings": [
+      2
+    ],
+    "profiles": 24,
+    "cpu_timing": "process_time, one thread, includes choice and validation",
+    "disk": {
+      "sessions": 24,
+      "passed": 24,
+      "checks": 360,
+      "matching_menus_and_decisions": 696,
+      "candidate_range": [
+        1,
+        13
+      ],
+      "steps": 696,
+      "by_application": {
+        "browser": 96,
+        "document": 48,
+        "files": 72,
+        "mail": 96,
+        "review": 24,
+        "sheet": 360
+      },
+      "creation_cpu_ms": {
+        "median": 213.934,
+        "p95": 407.218,
+        "max": 679.252
+      },
+      "end_to_end_cpu_ms": {
+        "median": 815.796,
+        "p95": 1163.283,
+        "max": 1276.702
+      },
+      "artifact_bytes": {
+        "median": 775370.0,
+        "p95": 1010644,
+        "max": 1034046
+      }
+    }
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "method": "First frozen comparison on three unpublished synthetic paraphrase families authored before the extension was fitted. Each family generated 144 traces. No tuning on results.",
+  "sha256": {
+    "shira/work_meaning.py": "523e2b3b02dae329e2cbbafdf5527f3bf8424154a9d304933ba3e83d6852db8d",
+    "shira/work_policy.py": "1e5e7168b605f391aa6fb53ef4e45e00575c19a435cced904e8977d4c420a6a5",
+    "bench/work_meaning.py": "68a17d35386b63bffe0bad5b18bf2c2f5461f918546ce0dc09a2867cfc8bb9e8",
+    "bench/deskwork/language.py": "7859bf8467a10c674d79bd7a48847c5f86812936a0334c1949c080184a96239d",
+    "models/desk.npz": "8bf088825c4bde3b61f0fd40dd909bdf5f3e9380a083cdf46aea9937710485ab",
+    "models/work_meaning.npz": "cf37c418ad70f759c140e281e64add42da28054ae600cf09b2b83b4ac6609f06",
+    "reports/work_meaning.json": "885b8d5bc57e87ddb04383fd4b67c46b3cb206c8607210b889797838639efd62"
+  },
+  "benchmark_sha256": "4ca607a3664eedf2b07f5e8b385f718e77684f91e3d212279338e75b59efb013",
+  "threshold": 0.65,
+  "split": "six test profiles, seeds 720000 + 10000 * wording + i, rows 24 + (37 * i) % 1977",
+  "base": {
+    "4": {
+      "total": 4176,
+      "correct": 3214,
+      "accepted_correct": 3021,
+      "accuracy": 0.76964,
+      "accepted_wrong": 717,
+      "stage_switch_errors": 0,
+      "abstained": 0,
+      "below_gate": 438,
+      "traces": 144,
+      "exact_traces": 0,
+      "accepted_traces": 0,
+      "cpu_ms_median": 7.185,
+      "cpu_ms_p95": 17.866
+    },
+    "5": {
+      "total": 4176,
+      "correct": 3194,
+      "accepted_correct": 3034,
+      "accuracy": 0.76485,
+      "accepted_wrong": 766,
+      "stage_switch_errors": 0,
+      "abstained": 0,
+      "below_gate": 376,
+      "traces": 144,
+      "exact_traces": 0,
+      "accepted_traces": 0,
+      "cpu_ms_median": 10.056,
+      "cpu_ms_p95": 21.859
+    },
+    "6": {
+      "total": 4176,
+      "correct": 3295,
+      "accepted_correct": 3122,
+      "accuracy": 0.78903,
+      "accepted_wrong": 583,
+      "stage_switch_errors": 0,
+      "abstained": 0,
+      "below_gate": 471,
+      "traces": 144,
+      "exact_traces": 0,
+      "accepted_traces": 0,
+      "cpu_ms_median": 6.695,
+      "cpu_ms_p95": 13.929
+    }
+  },
+  "reranked": {
+    "4": {
+      "total": 4176,
+      "correct": 3742,
+      "accepted_correct": 3650,
+      "accuracy": 0.89607,
+      "accepted_wrong": 396,
+      "stage_switch_errors": 0,
+      "abstained": 0,
+      "below_gate": 130,
+      "traces": 144,
+      "exact_traces": 4,
+      "accepted_traces": 1,
+      "cpu_ms_median": 198.637,
+      "cpu_ms_p95": 778.386
+    },
+    "5": {
+      "total": 4176,
+      "correct": 3751,
+      "accepted_correct": 3691,
+      "accuracy": 0.89823,
+      "accepted_wrong": 330,
+      "stage_switch_errors": 0,
+      "abstained": 0,
+      "below_gate": 155,
+      "traces": 144,
+      "exact_traces": 1,
+      "accepted_traces": 1,
+      "cpu_ms_median": 160.036,
+      "cpu_ms_p95": 339.136
+    },
+    "6": {
+      "total": 4176,
+      "correct": 3945,
+      "accepted_correct": 3680,
+      "accuracy": 0.94468,
+      "accepted_wrong": 122,
+      "stage_switch_errors": 0,
+      "abstained": 0,
+      "below_gate": 374,
+      "traces": 144,
+      "exact_traces": 25,
+      "accepted_traces": 0,
+      "cpu_ms_median": 168.731,
+      "cpu_ms_p95": 438.146
+    }
+  }
+}

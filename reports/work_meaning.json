@@ -1,0 +1,611 @@
+{
+  "gate": 0.65,
+  "method": "Gold histories, 29 decisions per trace. All decisions must be correct and meet the gate for a trace to count as accepted.",
+  "split": "bench.train_work test seeds 520000+i, six profiles. Public wording 3 was used in development. Counts measure generated examples, not unique linguistic variants.",
+  "timing": "Process CPU milliseconds per trace, cache reset per trace, warm model, excludes trajectory generation.",
+  "sha256": {
+    "desk": "8bf088825c4bde3b61f0fd40dd909bdf5f3e9380a083cdf46aea9937710485ab",
+    "value_ranker": "cf37c418ad70f759c140e281e64add42da28054ae600cf09b2b83b4ac6609f06",
+    "semantic.onnx": "f3b3f2d6ec6192c65ca88371d7cf67817153891575809cbb22cacf53d9733a7c",
+    "ru_tokens.json": "139995a730139fb2158226e69c5879159c020a71c33c87d65124914663f618ad",
+    "ru_table.npy": "7b62599f6e655ae07dfc43395aa46dd35c92e255ff21d9db1f2c451dda08d52b",
+    "ru_scale.npy": "2591396eca223b0d6a0a6123d5d7ea2ca0fc61246ca51ddb48d2d76f9a1e942e",
+    "bench/work_meaning.py": "68a17d35386b63bffe0bad5b18bf2c2f5461f918546ce0dc09a2867cfc8bb9e8",
+    "shira/work_meaning.py": "523e2b3b02dae329e2cbbafdf5527f3bf8424154a9d304933ba3e83d6852db8d",
+    "shira/work_policy.py": "1e5e7168b605f391aa6fb53ef4e45e00575c19a435cced904e8977d4c420a6a5",
+    "deskwork/language.py": "7859bf8467a10c674d79bd7a48847c5f86812936a0334c1949c080184a96239d"
+  },
+  "base": {
+    "0": {
+      "total": 4176,
+      "correct": 4176,
+      "accepted_correct": 4176,
+      "accuracy": 1.0,
+      "accepted_wrong": 0,
+      "wrong_by_stage": {},
+      "stage_switch_errors": 0,
+      "abstained": 0,
+      "below_gate": 0,
+      "below_by_stage": {},
+      "traces": 144,
+      "exact_traces": 144,
+      "accepted_traces": 144,
+      "cpu_ms_median": 5.654,
+      "cpu_ms_p95": 7.47,
+      "confusions": []
+    },
+    "1": {
+      "total": 4176,
+      "correct": 4176,
+      "accepted_correct": 4176,
+      "accuracy": 1.0,
+      "accepted_wrong": 0,
+      "wrong_by_stage": {},
+      "stage_switch_errors": 0,
+      "abstained": 0,
+      "below_gate": 0,
+      "below_by_stage": {},
+      "traces": 144,
+      "exact_traces": 144,
+      "accepted_traces": 144,
+      "cpu_ms_median": 5.716,
+      "cpu_ms_p95": 7.666,
+      "confusions": []
+    },
+    "2": {
+      "total": 4176,
+      "correct": 4176,
+      "accepted_correct": 4176,
+      "accuracy": 1.0,
+      "accepted_wrong": 0,
+      "wrong_by_stage": {},
+      "stage_switch_errors": 0,
+      "abstained": 0,
+      "below_gate": 0,
+      "below_by_stage": {},
+      "traces": 144,
+      "exact_traces": 144,
+      "accepted_traces": 144,
+      "cpu_ms_median": 6.182,
+      "cpu_ms_p95": 7.053,
+      "confusions": []
+    },
+    "3": {
+      "total": 4176,
+      "correct": 3281,
+      "accepted_correct": 3049,
+      "accuracy": 0.78568,
+      "accepted_wrong": 426,
+      "wrong_by_stage": {
+        "revision": 68,
+        "status": 105,
+        "offer": 103,
+        "fee": 61,
+        "group": 100,
+        "correction": 47,
+        "returns": 110,
+        "basis": 118,
+        "trigger": 99,
+        "order": 84
+      },
+      "stage_switch_errors": 0,
+      "abstained": 0,
+      "below_gate": 701,
+      "below_by_stage": {
+        "revision": 81,
+        "returns": 104,
+        "basis": 112,
+        "offer": 98,
+        "order": 135,
+        "group": 75,
+        "status": 30,
+        "fee": 19,
+        "correction": 47
+      },
+      "traces": 144,
+      "exact_traces": 0,
+      "accepted_traces": 0,
+      "cpu_ms_median": 5.981,
+      "cpu_ms_p95": 12.672,
+      "confusions": [
+        [
+          "sheet.fee.none",
+          "sheet.fee.once",
+          61
+        ],
+        [
+          "sheet.revision.last",
+          "sheet.revision.first",
+          56
+        ],
+        [
+          "sheet.status.both",
+          "sheet.status.closed",
+          56
+        ],
+        [
+          "sheet.trigger.short",
+          "sheet.trigger.any",
+          56
+        ],
+        [
+          "sheet.offer.fast",
+          "sheet.offer.cheap",
+          51
+        ],
+        [
+          "sheet.offer.reserve",
+          "sheet.offer.cheap",
+          47
+        ],
+        [
+          "sheet.correction.approved",
+          "sheet.correction.final",
+          47
+        ],
+        [
+          "sheet.status.pending",
+          "sheet.status.closed",
+          47
+        ],
+        [
+          "sheet.trigger.excess",
+          "sheet.trigger.any",
+          43
+        ],
+        [
+          "sheet.returns.net",
+          "sheet.returns.sales",
+          41
+        ],
+        [
+          "sheet.returns.refunds",
+          "sheet.returns.sales",
+          39
+        ],
+        [
+          "sheet.group.sku",
+          "sheet.group.branch",
+          36
+        ]
+      ]
+    }
+  },
+  "reranked": {
+    "0": {
+      "total": 4176,
+      "correct": 4176,
+      "accepted_correct": 4176,
+      "accuracy": 1.0,
+      "accepted_wrong": 0,
+      "wrong_by_stage": {},
+      "stage_switch_errors": 0,
+      "abstained": 0,
+      "below_gate": 0,
+      "below_by_stage": {},
+      "traces": 144,
+      "exact_traces": 144,
+      "accepted_traces": 144,
+      "cpu_ms_median": 15.084,
+      "cpu_ms_p95": 26.354,
+      "confusions": []
+    },
+    "1": {
+      "total": 4176,
+      "correct": 4176,
+      "accepted_correct": 4176,
+      "accuracy": 1.0,
+      "accepted_wrong": 0,
+      "wrong_by_stage": {},
+      "stage_switch_errors": 0,
+      "abstained": 0,
+      "below_gate": 0,
+      "below_by_stage": {},
+      "traces": 144,
+      "exact_traces": 144,
+      "accepted_traces": 144,
+      "cpu_ms_median": 13.502,
+      "cpu_ms_p95": 20.571,
+      "confusions": []
+    },
+    "2": {
+      "total": 4176,
+      "correct": 4176,
+      "accepted_correct": 4176,
+      "accuracy": 1.0,
+      "accepted_wrong": 0,
+      "wrong_by_stage": {},
+      "stage_switch_errors": 0,
+      "abstained": 0,
+      "below_gate": 0,
+      "below_by_stage": {},
+      "traces": 144,
+      "exact_traces": 144,
+      "accepted_traces": 144,
+      "cpu_ms_median": 13.788,
+      "cpu_ms_p95": 16.508,
+      "confusions": []
+    },
+    "3": {
+      "total": 4176,
+      "correct": 4176,
+      "accepted_correct": 4176,
+      "accuracy": 1.0,
+      "accepted_wrong": 0,
+      "wrong_by_stage": {},
+      "stage_switch_errors": 0,
+      "abstained": 0,
+      "below_gate": 0,
+      "below_by_stage": {},
+      "traces": 144,
+      "exact_traces": 144,
+      "accepted_traces": 144,
+      "cpu_ms_median": 110.879,
+      "cpu_ms_p95": 197.295,
+      "confusions": []
+    }
+  },
+  "closed_loop": {
+    "wording": 3,
+    "rows": 240,
+    "sessions": 24,
+    "verified": 24,
+    "passed_checks": 360,
+    "operations": 696,
+    "stopped": 0,
+    "cpu_ms_median": 388.339,
+    "cpu_ms_p95": 792.496
+  },
+  "controls": {
+    "wording": 3,
+    "split": "dev, seeds 310000+i",
+    "results": {
+      "embedding": {
+        "total": 1392,
+        "correct": 1234,
+        "accepted_correct": 987,
+        "accuracy": 0.88649,
+        "accepted_wrong": 8,
+        "wrong_by_stage": {
+          "status": 34,
+          "returns": 48,
+          "basis": 16,
+          "offer": 17,
+          "trigger": 16,
+          "correction": 27
+        },
+        "stage_switch_errors": 0,
+        "abstained": 59,
+        "below_gate": 397,
+        "below_by_stage": {
+          "correction": 48,
+          "status": 38,
+          "returns": 48,
+          "basis": 48,
+          "offer": 48,
+          "trigger": 36,
+          "order": 48,
+          "fee": 27,
+          "group": 37,
+          "revision": 19
+        },
+        "traces": 48,
+        "exact_traces": 0,
+        "accepted_traces": 0,
+        "cpu_ms_median": 91.606,
+        "cpu_ms_p95": 148.303,
+        "confusions": [
+          [
+            "sheet.correction.approved",
+            "sheet.correction.final",
+            27
+          ],
+          [
+            "sheet.returns.net",
+            "sheet.returns.refunds",
+            23
+          ],
+          [
+            "sheet.status.both",
+            null,
+            21
+          ],
+          [
+            "sheet.offer.fast",
+            "sheet.offer.cheap",
+            17
+          ],
+          [
+            "sheet.trigger.short",
+            "sheet.trigger.excess",
+            16
+          ],
+          [
+            "sheet.status.closed",
+            null,
+            13
+          ],
+          [
+            "sheet.returns.sales",
+            null,
+            13
+          ],
+          [
+            "sheet.returns.refunds",
+            null,
+            12
+          ],
+          [
+            "sheet.basis.unit",
+            "sheet.basis.stock",
+            8
+          ],
+          [
+            "sheet.basis.night",
+            "sheet.basis.day",
+            8
+          ]
+        ]
+      },
+      "lexical": {
+        "total": 1392,
+        "correct": 1215,
+        "accepted_correct": 1070,
+        "accuracy": 0.87284,
+        "accepted_wrong": 0,
+        "wrong_by_stage": {
+          "status": 34,
+          "basis": 16,
+          "offer": 30,
+          "trigger": 48,
+          "group": 11,
+          "order": 15,
+          "returns": 23
+        },
+        "stage_switch_errors": 0,
+        "abstained": 169,
+        "below_gate": 322,
+        "below_by_stage": {
+          "status": 48,
+          "returns": 48,
+          "basis": 48,
+          "offer": 30,
+          "trigger": 48,
+          "group": 33,
+          "order": 48,
+          "revision": 19
+        },
+        "traces": 48,
+        "exact_traces": 0,
+        "accepted_traces": 0,
+        "cpu_ms_median": 93.906,
+        "cpu_ms_p95": 105.327,
+        "confusions": [
+          [
+            "sheet.returns.net",
+            null,
+            23
+          ],
+          [
+            "sheet.status.both",
+            null,
+            21
+          ],
+          [
+            "sheet.trigger.any",
+            null,
+            20
+          ],
+          [
+            "sheet.offer.fast",
+            null,
+            17
+          ],
+          [
+            "sheet.trigger.short",
+            null,
+            16
+          ],
+          [
+            "sheet.order.date",
+            null,
+            15
+          ],
+          [
+            "sheet.status.closed",
+            null,
+            13
+          ],
+          [
+            "sheet.offer.cheap",
+            null,
+            13
+          ],
+          [
+            "sheet.trigger.excess",
+            null,
+            12
+          ],
+          [
+            "sheet.group.branch",
+            null,
+            11
+          ],
+          [
+            "sheet.basis.unit",
+            null,
+            8
+          ],
+          [
+            "sheet.basis.day",
+            "sheet.basis.night",
+            8
+          ]
+        ]
+      },
+      "learned": {
+        "total": 1392,
+        "correct": 1294,
+        "accepted_correct": 1210,
+        "accuracy": 0.9296,
+        "accepted_wrong": 16,
+        "wrong_by_stage": {
+          "status": 34,
+          "offer": 17,
+          "returns": 23,
+          "trigger": 16,
+          "basis": 8
+        },
+        "stage_switch_errors": 0,
+        "abstained": 21,
+        "below_gate": 166,
+        "below_by_stage": {
+          "status": 34,
+          "returns": 48,
+          "basis": 24,
+          "offer": 18,
+          "trigger": 20,
+          "order": 22
+        },
+        "traces": 48,
+        "exact_traces": 4,
+        "accepted_traces": 0,
+        "cpu_ms_median": 96.276,
+        "cpu_ms_p95": 220.892,
+        "confusions": [
+          [
+            "sheet.returns.net",
+            "sheet.returns.refunds",
+            23
+          ],
+          [
+            "sheet.status.both",
+            null,
+            21
+          ],
+          [
+            "sheet.offer.fast",
+            "sheet.offer.cheap",
+            17
+          ],
+          [
+            "sheet.trigger.short",
+            "sheet.trigger.excess",
+            16
+          ],
+          [
+            "sheet.status.closed",
+            "sheet.status.both",
+            13
+          ],
+          [
+            "sheet.basis.night",
+            "sheet.basis.day",
+            8
+          ]
+        ]
+      },
+      "analytic": {
+        "total": 1392,
+        "correct": 1350,
+        "accepted_correct": 1323,
+        "accuracy": 0.96983,
+        "accepted_wrong": 0,
+        "wrong_by_stage": {
+          "revision": 29,
+          "group": 13
+        },
+        "stage_switch_errors": 0,
+        "abstained": 42,
+        "below_gate": 69,
+        "below_by_stage": {
+          "revision": 29,
+          "correction": 27,
+          "group": 13
+        },
+        "traces": 48,
+        "exact_traces": 12,
+        "accepted_traces": 6,
+        "cpu_ms_median": 15.675,
+        "cpu_ms_p95": 39.316,
+        "confusions": [
+          [
+            "sheet.revision.last",
+            null,
+            29
+          ],
+          [
+            "sheet.group.sku",
+            null,
+            6
+          ],
+          [
+            "sheet.group.vendor",
+            null,
+            6
+          ],
+          [
+            "sheet.group.client",
+            null,
+            1
+          ]
+        ]
+      },
+      "no-anchors": {
+        "total": 1392,
+        "correct": 1392,
+        "accepted_correct": 1392,
+        "accuracy": 1.0,
+        "accepted_wrong": 0,
+        "wrong_by_stage": {},
+        "stage_switch_errors": 0,
+        "abstained": 0,
+        "below_gate": 0,
+        "below_by_stage": {},
+        "traces": 48,
+        "exact_traces": 48,
+        "accepted_traces": 48,
+        "cpu_ms_median": 104.964,
+        "cpu_ms_p95": 434.678,
+        "confusions": []
+      },
+      "full": {
+        "total": 1392,
+        "correct": 1392,
+        "accepted_correct": 1392,
+        "accuracy": 1.0,
+        "accepted_wrong": 0,
+        "wrong_by_stage": {},
+        "stage_switch_errors": 0,
+        "abstained": 0,
+        "below_gate": 0,
+        "below_by_stage": {},
+        "traces": 48,
+        "exact_traces": 48,
+        "accepted_traces": 48,
+        "cpu_ms_median": 111.004,
+        "cpu_ms_p95": 289.52,
+        "confusions": []
+      }
+    }
+  },
+  "training": {
+    "examples": 476,
+    "actions": 34,
+    "seen_clauses": 509,
+    "known_associations": 116,
+    "vocabulary": 6114,
+    "fit_scales": [
+      5.467134475708008,
+      9.840842247009277
+    ],
+    "fit_within_stage_top1": {
+      "learned": 0.71394,
+      "analytic": 0.99107,
+      "combined": 0.99492
+    },
+    "linear_loo_top1": 0.69328,
+    "bytes": 326530,
+    "training_cases_per_wording": 300
+  }
+}

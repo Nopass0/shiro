@@ -1,0 +1,1210 @@
+{
+  "model": "8bf088825c4bde3b61f0fd40dd909bdf5f3e9380a083cdf46aea9937710485ab",
+  "trace": {
+    "0": {
+      "steps": 4176,
+      "correct": 4176,
+      "sessions": 144,
+      "exact_and_accepted": 144,
+      "below_gate": 0,
+      "missing": 0,
+      "accepted_wrong": 0,
+      "wrong_or_missing": {},
+      "recommendation_ms_p50_p95_p99": [
+        0.1396,
+        0.9297,
+        2.7596
+      ]
+    },
+    "1": {
+      "steps": 4176,
+      "correct": 4176,
+      "sessions": 144,
+      "exact_and_accepted": 144,
+      "below_gate": 0,
+      "missing": 0,
+      "accepted_wrong": 0,
+      "wrong_or_missing": {},
+      "recommendation_ms_p50_p95_p99": [
+        0.1279,
+        0.7134,
+        2.5256
+      ]
+    },
+    "2": {
+      "steps": 4176,
+      "correct": 4176,
+      "sessions": 144,
+      "exact_and_accepted": 144,
+      "below_gate": 0,
+      "missing": 0,
+      "accepted_wrong": 0,
+      "wrong_or_missing": {},
+      "recommendation_ms_p50_p95_p99": [
+        0.1232,
+        0.5724,
+        0.7166
+      ]
+    },
+    "3": {
+      "steps": 4176,
+      "correct": 3277,
+      "sessions": 144,
+      "exact_and_accepted": 0,
+      "below_gate": 670,
+      "missing": 0,
+      "accepted_wrong": 450,
+      "wrong_or_missing": {
+        "revision": 81,
+        "status": 96,
+        "returns": 104,
+        "trigger": 101,
+        "group": 105,
+        "order": 84,
+        "basis": 120,
+        "offer": 91,
+        "fee": 76,
+        "correction": 41
+      },
+      "recommendation_ms_p50_p95_p99": [
+        0.1253,
+        0.5738,
+        0.7079
+      ]
+    }
+  },
+  "disk": {
+    "success": 36,
+    "sessions": 48,
+    "records": [
+      {
+        "scenario": "kits",
+        "seed": 952300,
+        "rows": 24,
+        "wording": 0,
+        "steps": 29,
+        "status": "done",
+        "reopen_at_13": true,
+        "success": true,
+        "grade_ok": 15,
+        "grade_n": 15,
+        "generation_ms": 24.7,
+        "elapsed_ms": 226.6,
+        "failed_checks": [],
+        "recommend_ms_p50_p95_p99": [
+          0.2712,
+          1.0963,
+          1.3177
+        ]
+      },
+      {
+        "scenario": "sports",
+        "seed": 952301,
+        "rows": 240,
+        "wording": 0,
+        "steps": 29,
+        "status": "done",
+        "reopen_at_13": false,
+        "success": true,
+        "grade_ok": 15,
+        "grade_n": 15,
+        "generation_ms": 43.51,
+        "elapsed_ms": 219.4,
+        "failed_checks": [],
+        "recommend_ms_p50_p95_p99": [
+          0.2768,
+          0.8021,
+          1.0027
+        ]
+      },
+      {
+        "scenario": "atelier",
+        "seed": 952302,
+        "rows": 520,
+        "wording": 0,
+        "steps": 29,
+        "status": "done",
+        "reopen_at_13": true,
+        "success": true,
+        "grade_ok": 15,
+        "grade_n": 15,
+        "generation_ms": 57.78,
+        "elapsed_ms": 478.47,
+        "failed_checks": [],
+        "recommend_ms_p50_p95_p99": [
+          0.2978,
+          0.9373,
+          1.1256
+        ]
+      },
+      {
+        "scenario": "course",
+        "seed": 952303,
+        "rows": 2000,
+        "wording": 0,
+        "steps": 29,
+        "status": "done",
+        "reopen_at_13": false,
+        "success": true,
+        "grade_ok": 15,
+        "grade_n": 15,
+        "generation_ms": 230.05,
+        "elapsed_ms": 509.62,
+        "failed_checks": [],
+        "recommend_ms_p50_p95_p99": [
+          0.244,
+          0.7086,
+          1.1214
+        ]
+      },
+      {
+        "scenario": "marina",
+        "seed": 952304,
+        "rows": 96,
+        "wording": 0,
+        "steps": 29,
+        "status": "done",
+        "reopen_at_13": true,
+        "success": true,
+        "grade_ok": 15,
+        "grade_n": 15,
+        "generation_ms": 22.72,
+        "elapsed_ms": 230.2,
+        "failed_checks": [],
+        "recommend_ms_p50_p95_p99": [
+          0.276,
+          1.0624,
+          1.259
+        ]
+      },
+      {
+        "scenario": "recycle",
+        "seed": 952305,
+        "rows": 340,
+        "wording": 0,
+        "steps": 29,
+        "status": "done",
+        "reopen_at_13": false,
+        "success": true,
+        "grade_ok": 15,
+        "grade_n": 15,
+        "generation_ms": 52.43,
+        "elapsed_ms": 208.98,
+        "failed_checks": [],
+        "recommend_ms_p50_p95_p99": [
+          0.2875,
+          0.7773,
+          0.9875
+        ]
+      },
+      {
+        "scenario": "kits",
+        "seed": 952306,
+        "rows": 240,
+        "wording": 0,
+        "steps": 29,
+        "status": "done",
+        "reopen_at_13": true,
+        "success": true,
+        "grade_ok": 15,
+        "grade_n": 15,
+        "generation_ms": 53.6,
+        "elapsed_ms": 490.11,
+        "failed_checks": [],
+        "recommend_ms_p50_p95_p99": [
+          0.3308,
+          1.5565,
+          1.5965
+        ]
+      },
+      {
+        "scenario": "sports",
+        "seed": 952307,
+        "rows": 520,
+        "wording": 0,
+        "steps": 29,
+        "status": "done",
+        "reopen_at_13": false,
+        "success": true,
+        "grade_ok": 15,
+        "grade_n": 15,
+        "generation_ms": 69.52,
+        "elapsed_ms": 270.91,
+        "failed_checks": [],
+        "recommend_ms_p50_p95_p99": [
+          0.286,
+          1.0518,
+          1.275
+        ]
+      },
+      {
+        "scenario": "atelier",
+        "seed": 952308,
+        "rows": 2000,
+        "wording": 0,
+        "steps": 29,
+        "status": "done",
+        "reopen_at_13": true,
+        "success": true,
+        "grade_ok": 15,
+        "grade_n": 15,
+        "generation_ms": 179.55,
+        "elapsed_ms": 1017.62,
+        "failed_checks": [],
+        "recommend_ms_p50_p95_p99": [
+          0.2749,
+          0.9879,
+          1.1276
+        ]
+      },
+      {
+        "scenario": "course",
+        "seed": 952309,
+        "rows": 96,
+        "wording": 0,
+        "steps": 29,
+        "status": "done",
+        "reopen_at_13": false,
+        "success": true,
+        "grade_ok": 15,
+        "grade_n": 15,
+        "generation_ms": 59.31,
+        "elapsed_ms": 189.22,
+        "failed_checks": [],
+        "recommend_ms_p50_p95_p99": [
+          0.2899,
+          0.8057,
+          0.9466
+        ]
+      },
+      {
+        "scenario": "marina",
+        "seed": 952310,
+        "rows": 340,
+        "wording": 0,
+        "steps": 29,
+        "status": "done",
+        "reopen_at_13": true,
+        "success": true,
+        "grade_ok": 15,
+        "grade_n": 15,
+        "generation_ms": 57.39,
+        "elapsed_ms": 514.61,
+        "failed_checks": [],
+        "recommend_ms_p50_p95_p99": [
+          0.334,
+          2.5635,
+          4.8752
+        ]
+      },
+      {
+        "scenario": "recycle",
+        "seed": 952311,
+        "rows": 24,
+        "wording": 0,
+        "steps": 29,
+        "status": "done",
+        "reopen_at_13": false,
+        "success": true,
+        "grade_ok": 15,
+        "grade_n": 15,
+        "generation_ms": 18.32,
+        "elapsed_ms": 323.41,
+        "failed_checks": [],
+        "recommend_ms_p50_p95_p99": [
+          0.32,
+          3.5439,
+          3.9134
+        ]
+      },
+      {
+        "scenario": "kits",
+        "seed": 962300,
+        "rows": 24,
+        "wording": 1,
+        "steps": 29,
+        "status": "done",
+        "reopen_at_13": true,
+        "success": true,
+        "grade_ok": 15,
+        "grade_n": 15,
+        "generation_ms": 21.26,
+        "elapsed_ms": 243.8,
+        "failed_checks": [],
+        "recommend_ms_p50_p95_p99": [
+          0.3062,
+          1.2436,
+          1.3619
+        ]
+      },
+      {
+        "scenario": "sports",
+        "seed": 962301,
+        "rows": 240,
+        "wording": 1,
+        "steps": 29,
+        "status": "done",
+        "reopen_at_13": false,
+        "success": true,
+        "grade_ok": 15,
+        "grade_n": 15,
+        "generation_ms": 47.88,
+        "elapsed_ms": 251.4,
+        "failed_checks": [],
+        "recommend_ms_p50_p95_p99": [
+          0.3018,
+          0.844,
+          1.0685
+        ]
+      },
+      {
+        "scenario": "atelier",
+        "seed": 962302,
+        "rows": 520,
+        "wording": 1,
+        "steps": 29,
+        "status": "done",
+        "reopen_at_13": true,
+        "success": true,
+        "grade_ok": 15,
+        "grade_n": 15,
+        "generation_ms": 92.59,
+        "elapsed_ms": 940.21,
+        "failed_checks": [],
+        "recommend_ms_p50_p95_p99": [
+          0.3931,
+          2.3042,
+          4.3901
+        ]
+      },
+      {
+        "scenario": "course",
+        "seed": 962303,
+        "rows": 2000,
+        "wording": 1,
+        "steps": 29,
+        "status": "done",
+        "reopen_at_13": false,
+        "success": true,
+        "grade_ok": 15,
+        "grade_n": 15,
+        "generation_ms": 493.24,
+        "elapsed_ms": 933.3,
+        "failed_checks": [],
+        "recommend_ms_p50_p95_p99": [
+          0.3786,
+          1.8274,
+          2.9023
+        ]
+      },
+      {
+        "scenario": "marina",
+        "seed": 962304,
+        "rows": 96,
+        "wording": 1,
+        "steps": 29,
+        "status": "done",
+        "reopen_at_13": true,
+        "success": true,
+        "grade_ok": 15,
+        "grade_n": 15,
+        "generation_ms": 129.61,
+        "elapsed_ms": 316.32,
+        "failed_checks": [],
+        "recommend_ms_p50_p95_p99": [
+          0.3272,
+          1.0459,
+          4.4107
+        ]
+      },
+      {
+        "scenario": "recycle",
+        "seed": 962305,
+        "rows": 340,
+        "wording": 1,
+        "steps": 29,
+        "status": "done",
+        "reopen_at_13": false,
+        "success": true,
+        "grade_ok": 15,
+        "grade_n": 15,
+        "generation_ms": 104.55,
+        "elapsed_ms": 444.09,
+        "failed_checks": [],
+        "recommend_ms_p50_p95_p99": [
+          0.3738,
+          2.3075,
+          4.2047
+        ]
+      },
+      {
+        "scenario": "kits",
+        "seed": 962306,
+        "rows": 240,
+        "wording": 1,
+        "steps": 29,
+        "status": "done",
+        "reopen_at_13": true,
+        "success": true,
+        "grade_ok": 15,
+        "grade_n": 15,
+        "generation_ms": 42.29,
+        "elapsed_ms": 319.17,
+        "failed_checks": [],
+        "recommend_ms_p50_p95_p99": [
+          0.3271,
+          1.0797,
+          1.1305
+        ]
+      },
+      {
+        "scenario": "sports",
+        "seed": 962307,
+        "rows": 520,
+        "wording": 1,
+        "steps": 29,
+        "status": "done",
+        "reopen_at_13": false,
+        "success": true,
+        "grade_ok": 15,
+        "grade_n": 15,
+        "generation_ms": 75.74,
+        "elapsed_ms": 440.32,
+        "failed_checks": [],
+        "recommend_ms_p50_p95_p99": [
+          0.3961,
+          4.3387,
+          15.7578
+        ]
+      },
+      {
+        "scenario": "atelier",
+        "seed": 962308,
+        "rows": 2000,
+        "wording": 1,
+        "steps": 29,
+        "status": "done",
+        "reopen_at_13": true,
+        "success": true,
+        "grade_ok": 15,
+        "grade_n": 15,
+        "generation_ms": 309.13,
+        "elapsed_ms": 1968.36,
+        "failed_checks": [],
+        "recommend_ms_p50_p95_p99": [
+          0.389,
+          1.909,
+          2.9142
+        ]
+      },
+      {
+        "scenario": "course",
+        "seed": 962309,
+        "rows": 96,
+        "wording": 1,
+        "steps": 29,
+        "status": "done",
+        "reopen_at_13": false,
+        "success": true,
+        "grade_ok": 15,
+        "grade_n": 15,
+        "generation_ms": 26.06,
+        "elapsed_ms": 233.01,
+        "failed_checks": [],
+        "recommend_ms_p50_p95_p99": [
+          0.3914,
+          1.0727,
+          1.2235
+        ]
+      },
+      {
+        "scenario": "marina",
+        "seed": 962310,
+        "rows": 340,
+        "wording": 1,
+        "steps": 29,
+        "status": "done",
+        "reopen_at_13": true,
+        "success": true,
+        "grade_ok": 15,
+        "grade_n": 15,
+        "generation_ms": 49.56,
+        "elapsed_ms": 831.47,
+        "failed_checks": [],
+        "recommend_ms_p50_p95_p99": [
+          0.4117,
+          3.4151,
+          5.3192
+        ]
+      },
+      {
+        "scenario": "recycle",
+        "seed": 962311,
+        "rows": 24,
+        "wording": 1,
+        "steps": 29,
+        "status": "done",
+        "reopen_at_13": false,
+        "success": true,
+        "grade_ok": 15,
+        "grade_n": 15,
+        "generation_ms": 21.41,
+        "elapsed_ms": 162.39,
+        "failed_checks": [],
+        "recommend_ms_p50_p95_p99": [
+          0.3112,
+          0.8317,
+          1.0998
+        ]
+      },
+      {
+        "scenario": "kits",
+        "seed": 972300,
+        "rows": 24,
+        "wording": 2,
+        "steps": 29,
+        "status": "done",
+        "reopen_at_13": true,
+        "success": true,
+        "grade_ok": 15,
+        "grade_n": 15,
+        "generation_ms": 22.97,
+        "elapsed_ms": 227.58,
+        "failed_checks": [],
+        "recommend_ms_p50_p95_p99": [
+          0.3073,
+          1.0777,
+          1.1884
+        ]
+      },
+      {
+        "scenario": "sports",
+        "seed": 972301,
+        "rows": 240,
+        "wording": 2,
+        "steps": 29,
+        "status": "done",
+        "reopen_at_13": false,
+        "success": true,
+        "grade_ok": 15,
+        "grade_n": 15,
+        "generation_ms": 52.07,
+        "elapsed_ms": 236.71,
+        "failed_checks": [],
+        "recommend_ms_p50_p95_p99": [
+          0.3463,
+          0.9051,
+          1.0649
+        ]
+      },
+      {
+        "scenario": "atelier",
+        "seed": 972302,
+        "rows": 520,
+        "wording": 2,
+        "steps": 29,
+        "status": "done",
+        "reopen_at_13": true,
+        "success": true,
+        "grade_ok": 15,
+        "grade_n": 15,
+        "generation_ms": 77.53,
+        "elapsed_ms": 717.06,
+        "failed_checks": [],
+        "recommend_ms_p50_p95_p99": [
+          0.3822,
+          3.6393,
+          16.3088
+        ]
+      },
+      {
+        "scenario": "course",
+        "seed": 972303,
+        "rows": 2000,
+        "wording": 2,
+        "steps": 29,
+        "status": "done",
+        "reopen_at_13": false,
+        "success": true,
+        "grade_ok": 15,
+        "grade_n": 15,
+        "generation_ms": 264.95,
+        "elapsed_ms": 856.01,
+        "failed_checks": [],
+        "recommend_ms_p50_p95_p99": [
+          0.421,
+          9.9572,
+          15.8631
+        ]
+      },
+      {
+        "scenario": "marina",
+        "seed": 972304,
+        "rows": 96,
+        "wording": 2,
+        "steps": 29,
+        "status": "done",
+        "reopen_at_13": true,
+        "success": true,
+        "grade_ok": 15,
+        "grade_n": 15,
+        "generation_ms": 53.46,
+        "elapsed_ms": 435.8,
+        "failed_checks": [],
+        "recommend_ms_p50_p95_p99": [
+          0.3786,
+          1.4442,
+          2.0088
+        ]
+      },
+      {
+        "scenario": "recycle",
+        "seed": 972305,
+        "rows": 340,
+        "wording": 2,
+        "steps": 29,
+        "status": "done",
+        "reopen_at_13": false,
+        "success": true,
+        "grade_ok": 15,
+        "grade_n": 15,
+        "generation_ms": 101.47,
+        "elapsed_ms": 600.48,
+        "failed_checks": [],
+        "recommend_ms_p50_p95_p99": [
+          0.4107,
+          2.6211,
+          20.7769
+        ]
+      },
+      {
+        "scenario": "kits",
+        "seed": 972306,
+        "rows": 240,
+        "wording": 2,
+        "steps": 29,
+        "status": "done",
+        "reopen_at_13": true,
+        "success": true,
+        "grade_ok": 15,
+        "grade_n": 15,
+        "generation_ms": 58.47,
+        "elapsed_ms": 597.83,
+        "failed_checks": [],
+        "recommend_ms_p50_p95_p99": [
+          0.3946,
+          3.9397,
+          17.2125
+        ]
+      },
+      {
+        "scenario": "sports",
+        "seed": 972307,
+        "rows": 520,
+        "wording": 2,
+        "steps": 29,
+        "status": "done",
+        "reopen_at_13": false,
+        "success": true,
+        "grade_ok": 15,
+        "grade_n": 15,
+        "generation_ms": 80.69,
+        "elapsed_ms": 749.15,
+        "failed_checks": [],
+        "recommend_ms_p50_p95_p99": [
+          0.4476,
+          3.3642,
+          6.0282
+        ]
+      },
+      {
+        "scenario": "atelier",
+        "seed": 972308,
+        "rows": 2000,
+        "wording": 2,
+        "steps": 29,
+        "status": "done",
+        "reopen_at_13": true,
+        "success": true,
+        "grade_ok": 15,
+        "grade_n": 15,
+        "generation_ms": 299.19,
+        "elapsed_ms": 1554.81,
+        "failed_checks": [],
+        "recommend_ms_p50_p95_p99": [
+          0.3587,
+          2.0126,
+          15.3875
+        ]
+      },
+      {
+        "scenario": "course",
+        "seed": 972309,
+        "rows": 96,
+        "wording": 2,
+        "steps": 29,
+        "status": "done",
+        "reopen_at_13": false,
+        "success": true,
+        "grade_ok": 15,
+        "grade_n": 15,
+        "generation_ms": 24.12,
+        "elapsed_ms": 297.51,
+        "failed_checks": [],
+        "recommend_ms_p50_p95_p99": [
+          0.4274,
+          1.3861,
+          16.1659
+        ]
+      },
+      {
+        "scenario": "marina",
+        "seed": 972310,
+        "rows": 340,
+        "wording": 2,
+        "steps": 29,
+        "status": "done",
+        "reopen_at_13": true,
+        "success": true,
+        "grade_ok": 15,
+        "grade_n": 15,
+        "generation_ms": 75.71,
+        "elapsed_ms": 637.39,
+        "failed_checks": [],
+        "recommend_ms_p50_p95_p99": [
+          0.4218,
+          1.2533,
+          23.8659
+        ]
+      },
+      {
+        "scenario": "recycle",
+        "seed": 972311,
+        "rows": 24,
+        "wording": 2,
+        "steps": 29,
+        "status": "done",
+        "reopen_at_13": false,
+        "success": true,
+        "grade_ok": 15,
+        "grade_n": 15,
+        "generation_ms": 98.78,
+        "elapsed_ms": 210.21,
+        "failed_checks": [],
+        "recommend_ms_p50_p95_p99": [
+          0.307,
+          1.3268,
+          5.5087
+        ]
+      },
+      {
+        "scenario": "kits",
+        "seed": 982300,
+        "rows": 24,
+        "wording": 3,
+        "steps": 10,
+        "status": "active",
+        "reopen_at_13": true,
+        "success": false,
+        "grade_ok": 2,
+        "grade_n": 15,
+        "generation_ms": 35.66,
+        "elapsed_ms": 89.0,
+        "failed_checks": [
+          "registry",
+          "amounts",
+          "links",
+          "groups",
+          "formulas",
+          "flagged",
+          "csv",
+          "proof",
+          "note",
+          "detail",
+          "draft",
+          "body",
+          "attachments"
+        ],
+        "recommend_ms_p50_p95_p99": [
+          0.3075,
+          1.0914,
+          1.1444
+        ]
+      },
+      {
+        "scenario": "sports",
+        "seed": 982301,
+        "rows": 240,
+        "wording": 3,
+        "steps": 14,
+        "status": "active",
+        "reopen_at_13": false,
+        "success": false,
+        "grade_ok": 2,
+        "grade_n": 15,
+        "generation_ms": 42.61,
+        "elapsed_ms": 288.42,
+        "failed_checks": [
+          "registry",
+          "amounts",
+          "links",
+          "groups",
+          "formulas",
+          "flagged",
+          "csv",
+          "proof",
+          "note",
+          "detail",
+          "draft",
+          "body",
+          "attachments"
+        ],
+        "recommend_ms_p50_p95_p99": [
+          0.4606,
+          4.3974,
+          4.5454
+        ]
+      },
+      {
+        "scenario": "atelier",
+        "seed": 982302,
+        "rows": 520,
+        "wording": 3,
+        "steps": 13,
+        "status": "active",
+        "reopen_at_13": true,
+        "success": false,
+        "grade_ok": 2,
+        "grade_n": 15,
+        "generation_ms": 111.64,
+        "elapsed_ms": 487.25,
+        "failed_checks": [
+          "registry",
+          "amounts",
+          "links",
+          "groups",
+          "formulas",
+          "flagged",
+          "csv",
+          "proof",
+          "note",
+          "detail",
+          "draft",
+          "body",
+          "attachments"
+        ],
+        "recommend_ms_p50_p95_p99": [
+          0.3924,
+          1.2969,
+          1.3287
+        ]
+      },
+      {
+        "scenario": "course",
+        "seed": 982303,
+        "rows": 2000,
+        "wording": 3,
+        "steps": 11,
+        "status": "active",
+        "reopen_at_13": false,
+        "success": false,
+        "grade_ok": 2,
+        "grade_n": 15,
+        "generation_ms": 307.81,
+        "elapsed_ms": 570.41,
+        "failed_checks": [
+          "registry",
+          "amounts",
+          "links",
+          "groups",
+          "formulas",
+          "flagged",
+          "csv",
+          "proof",
+          "note",
+          "detail",
+          "draft",
+          "body",
+          "attachments"
+        ],
+        "recommend_ms_p50_p95_p99": [
+          0.3725,
+          1.2253,
+          1.6314
+        ]
+      },
+      {
+        "scenario": "marina",
+        "seed": 982304,
+        "rows": 96,
+        "wording": 3,
+        "steps": 11,
+        "status": "active",
+        "reopen_at_13": true,
+        "success": false,
+        "grade_ok": 2,
+        "grade_n": 15,
+        "generation_ms": 36.2,
+        "elapsed_ms": 104.67,
+        "failed_checks": [
+          "registry",
+          "amounts",
+          "links",
+          "groups",
+          "formulas",
+          "flagged",
+          "csv",
+          "proof",
+          "note",
+          "detail",
+          "draft",
+          "body",
+          "attachments"
+        ],
+        "recommend_ms_p50_p95_p99": [
+          0.4934,
+          1.1318,
+          1.3294
+        ]
+      },
+      {
+        "scenario": "recycle",
+        "seed": 982305,
+        "rows": 340,
+        "wording": 3,
+        "steps": 10,
+        "status": "active",
+        "reopen_at_13": false,
+        "success": false,
+        "grade_ok": 2,
+        "grade_n": 15,
+        "generation_ms": 105.09,
+        "elapsed_ms": 178.88,
+        "failed_checks": [
+          "registry",
+          "amounts",
+          "links",
+          "groups",
+          "formulas",
+          "flagged",
+          "csv",
+          "proof",
+          "note",
+          "detail",
+          "draft",
+          "body",
+          "attachments"
+        ],
+        "recommend_ms_p50_p95_p99": [
+          0.4508,
+          1.4017,
+          1.6725
+        ]
+      },
+      {
+        "scenario": "kits",
+        "seed": 982306,
+        "rows": 240,
+        "wording": 3,
+        "steps": 10,
+        "status": "active",
+        "reopen_at_13": true,
+        "success": false,
+        "grade_ok": 2,
+        "grade_n": 15,
+        "generation_ms": 65.27,
+        "elapsed_ms": 140.53,
+        "failed_checks": [
+          "registry",
+          "amounts",
+          "links",
+          "groups",
+          "formulas",
+          "flagged",
+          "csv",
+          "proof",
+          "note",
+          "detail",
+          "draft",
+          "body",
+          "attachments"
+        ],
+        "recommend_ms_p50_p95_p99": [
+          0.3773,
+          1.2478,
+          1.3261
+        ]
+      },
+      {
+        "scenario": "sports",
+        "seed": 982307,
+        "rows": 520,
+        "wording": 3,
+        "steps": 10,
+        "status": "active",
+        "reopen_at_13": false,
+        "success": false,
+        "grade_ok": 2,
+        "grade_n": 15,
+        "generation_ms": 99.54,
+        "elapsed_ms": 237.79,
+        "failed_checks": [
+          "registry",
+          "amounts",
+          "links",
+          "groups",
+          "formulas",
+          "flagged",
+          "csv",
+          "proof",
+          "note",
+          "detail",
+          "draft",
+          "body",
+          "attachments"
+        ],
+        "recommend_ms_p50_p95_p99": [
+          0.3939,
+          1.1388,
+          1.1401
+        ]
+      },
+      {
+        "scenario": "atelier",
+        "seed": 982308,
+        "rows": 2000,
+        "wording": 3,
+        "steps": 13,
+        "status": "active",
+        "reopen_at_13": true,
+        "success": false,
+        "grade_ok": 2,
+        "grade_n": 15,
+        "generation_ms": 257.45,
+        "elapsed_ms": 1124.37,
+        "failed_checks": [
+          "registry",
+          "amounts",
+          "links",
+          "groups",
+          "formulas",
+          "flagged",
+          "csv",
+          "proof",
+          "note",
+          "detail",
+          "draft",
+          "body",
+          "attachments"
+        ],
+        "recommend_ms_p50_p95_p99": [
+          0.4281,
+          1.1035,
+          1.3116
+        ]
+      },
+      {
+        "scenario": "course",
+        "seed": 982309,
+        "rows": 96,
+        "wording": 3,
+        "steps": 10,
+        "status": "active",
+        "reopen_at_13": false,
+        "success": false,
+        "grade_ok": 2,
+        "grade_n": 15,
+        "generation_ms": 53.43,
+        "elapsed_ms": 129.98,
+        "failed_checks": [
+          "registry",
+          "amounts",
+          "links",
+          "groups",
+          "formulas",
+          "flagged",
+          "csv",
+          "proof",
+          "note",
+          "detail",
+          "draft",
+          "body",
+          "attachments"
+        ],
+        "recommend_ms_p50_p95_p99": [
+          0.4504,
+          2.5287,
+          3.5168
+        ]
+      },
+      {
+        "scenario": "marina",
+        "seed": 982310,
+        "rows": 340,
+        "wording": 3,
+        "steps": 10,
+        "status": "active",
+        "reopen_at_13": true,
+        "success": false,
+        "grade_ok": 2,
+        "grade_n": 15,
+        "generation_ms": 78.42,
+        "elapsed_ms": 167.79,
+        "failed_checks": [
+          "registry",
+          "amounts",
+          "links",
+          "groups",
+          "formulas",
+          "flagged",
+          "csv",
+          "proof",
+          "note",
+          "detail",
+          "draft",
+          "body",
+          "attachments"
+        ],
+        "recommend_ms_p50_p95_p99": [
+          0.3967,
+          1.1087,
+          1.2805
+        ]
+      },
+      {
+        "scenario": "recycle",
+        "seed": 982311,
+        "rows": 24,
+        "wording": 3,
+        "steps": 10,
+        "status": "active",
+        "reopen_at_13": false,
+        "success": false,
+        "grade_ok": 2,
+        "grade_n": 15,
+        "generation_ms": 26.2,
+        "elapsed_ms": 109.43,
+        "failed_checks": [
+          "registry",
+          "amounts",
+          "links",
+          "groups",
+          "formulas",
+          "flagged",
+          "csv",
+          "proof",
+          "note",
+          "detail",
+          "draft",
+          "body",
+          "attachments"
+        ],
+        "recommend_ms_p50_p95_p99": [
+          0.4829,
+          1.2277,
+          1.366
+        ]
+      }
+    ]
+  }
+}
