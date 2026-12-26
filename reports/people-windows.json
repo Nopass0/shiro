@@ -1,0 +1,72 @@
+{
+  "scope": "Windows x64 embedded Python under Wine. Synthetic data only. No microphone, camera or GUI.",
+  "threads": 1,
+  "runtime": {
+    "python": "3.12.10",
+    "numpy": "2.2.6",
+    "cv2": "4.12.0",
+    "ort": "1.24.4"
+  },
+  "storage": {
+    "dpapi": "passed",
+    "concurrent_enrollments": 8,
+    "child_processes": 2,
+    "independent_delete": true,
+    "clear_after_damage": true,
+    "description": "Two independent processes enrolled distinct, synthetic unit vectors in the same DPAPI store. Deleted one while disabled. Cleared an intentionally damaged store."
+  },
+  "combined": {
+    "same_id": true,
+    "milliseconds": {
+      "face_enrolled": [
+        610.95
+      ],
+      "voice_enrolled": [
+        1254.4
+      ],
+      "face_match": [
+        176.08,
+        161.16,
+        112.29,
+        112.28,
+        114.44
+      ],
+      "face_unknown": [
+        113.41,
+        106.49,
+        117.36
+      ],
+      "voice_match": [
+        87.96,
+        81.91,
+        78.27,
+        80.16,
+        83.62,
+        195.43,
+        139.15,
+        122.85,
+        131.5
+      ],
+      "voice_unknown": [
+        70.94,
+        61.02,
+        55.91,
+        89.45,
+        86.23,
+        98.81,
+        100.99,
+        73.63
+      ]
+    },
+    "description": "One profile in a fresh store. Real ONNX inference, one local face and one voice reference sharing an ID. Face samples from the credited CC BY 4.0 synthetic fixture in reports/people.json, audio rendered with Flite. First three examples used to enroll. Timings include protected store access and initialization on first use."
+  },
+  "checks": {
+    "known_face": 5,
+    "unknown_face": 3,
+    "known_voice": 5,
+    "long_same_voice": 4,
+    "unknown_voice": 3,
+    "speaker_change": 5,
+    "all_as_expected": true
+  }
+}

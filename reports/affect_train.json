@@ -14,16 +14,6 @@
     "saiga": 128,
     "ruqa": 128
   },
-  "lexical_bins": 8192,
-  "semantic_dimension": 312,
-  "l2": 0.12,
-  "weak_weight": 0.03,
-  "model_bytes": 27113,
-  "values": 51365,
-  "runtime_max_abs_error": {
-    "joint_int8": 6.858535090414897e-07,
-    "lexical": 7.6054460795838e-07
-  },
   "with_public": {
     "train": 1052,
     "development": {
@@ -132,14 +122,14 @@
     "public_dev": {
       "n": 192,
       "predicted_neutral": 183,
-      "predicted_bright": 0,
-      "nll": 0.13219755106483622
+      "nll": 0.13219755106483622,
+      "predicted_bright": 0
     },
     "public_probe": {
       "n": 96,
       "predicted_neutral": 83,
-      "predicted_bright": 0,
-      "nll": 0.2606399867910491
+      "nll": 0.2606399867910491,
+      "predicted_bright": 0
     }
   },
   "own_only": {
@@ -250,15 +240,309 @@
     "public_dev": {
       "n": 192,
       "predicted_neutral": 166,
-      "predicted_bright": 1,
-      "nll": 0.3745631095336144
+      "nll": 0.3745631095336144,
+      "predicted_bright": 1
     },
     "public_probe": {
       "n": 96,
       "predicted_neutral": 73,
-      "predicted_bright": 0,
-      "nll": 0.5549895979367353
+      "nll": 0.5549895979367353,
+      "predicted_bright": 0
     }
+  },
+  "nuance": {
+    "turns": [
+      "other",
+      "praise",
+      "encourage",
+      "victory",
+      "calling",
+      "waiting",
+      "challenge"
+    ],
+    "sources": {
+      "original": 440,
+      "dialogue": 135,
+      "alpaca": 128,
+      "saiga": 128,
+      "ruqa": 128
+    },
+    "with_public": {
+      "train": 959,
+      "development": {
+        "n": 42,
+        "accuracy": 0.8571428571428571,
+        "macro_f1": 0.8597117168545739,
+        "nll": 0.2990425269165739,
+        "brier": 0.15769297007252792
+      },
+      "test": {
+        "semantic": {
+          "n": 70,
+          "accuracy": 0.9285714285714286,
+          "macro_f1": 0.929762718484523,
+          "nll": 0.2128708794080016,
+          "brier": 0.10968842358657131
+        },
+        "lexical": {
+          "n": 70,
+          "accuracy": 0.8714285714285714,
+          "macro_f1": 0.8735584824041258,
+          "nll": 0.4744144027125541,
+          "brier": 0.21107416394989972
+        },
+        "joint_fp32": {
+          "n": 70,
+          "accuracy": 0.9428571428571428,
+          "macro_f1": 0.943403964456596,
+          "nll": 0.195273836972464,
+          "brier": 0.09737026207759011
+        },
+        "joint_int8": {
+          "n": 70,
+          "accuracy": 0.9428571428571428,
+          "macro_f1": 0.943403964456596,
+          "nll": 0.19486884497153242,
+          "brier": 0.09718389908239625,
+          "f1": {
+            "other": 0.9,
+            "praise": 1.0,
+            "encourage": 0.9473684210526315,
+            "victory": 0.9,
+            "calling": 0.9473684210526315,
+            "waiting": 1.0,
+            "challenge": 0.9090909090909091
+          },
+          "confusion": [
+            [
+              9,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              10,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              9,
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              9,
+              0,
+              0,
+              1
+            ],
+            [
+              1,
+              0,
+              0,
+              0,
+              9,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              10,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              10
+            ]
+          ]
+        }
+      },
+      "temperatures": {
+        "semantic_only": 1.348450779914856,
+        "lexical_only": 1.6892033815383911,
+        "joint": [
+          0.9168728590011597,
+          0.9261443614959717
+        ]
+      },
+      "public_dev": {
+        "n": 192,
+        "predicted_other": 191,
+        "nll": 0.032943742377643914
+      },
+      "public_probe": {
+        "n": 96,
+        "predicted_other": 96,
+        "nll": 0.024230245458284772
+      }
+    },
+    "own_only": {
+      "train": 575,
+      "development": {
+        "n": 42,
+        "accuracy": 0.8571428571428571,
+        "macro_f1": 0.8597117168545739,
+        "nll": 0.30158675592982304,
+        "brier": 0.16067641225743554
+      },
+      "test": {
+        "semantic": {
+          "n": 70,
+          "accuracy": 0.9285714285714286,
+          "macro_f1": 0.929762718484523,
+          "nll": 0.21489381855151157,
+          "brier": 0.11174648363038539
+        },
+        "lexical": {
+          "n": 70,
+          "accuracy": 0.8714285714285714,
+          "macro_f1": 0.8735584824041258,
+          "nll": 0.4751189806416645,
+          "brier": 0.21084160146793296
+        },
+        "joint_fp32": {
+          "n": 70,
+          "accuracy": 0.9285714285714286,
+          "macro_f1": 0.9289272965964696,
+          "nll": 0.1979919472398884,
+          "brier": 0.09857725565264755
+        },
+        "joint_int8": {
+          "n": 70,
+          "accuracy": 0.9285714285714286,
+          "macro_f1": 0.9289272965964696,
+          "nll": 0.1977579093043385,
+          "brier": 0.09842242841608562,
+          "f1": {
+            "other": 0.8571428571428571,
+            "praise": 1.0,
+            "encourage": 0.9473684210526315,
+            "victory": 0.9,
+            "calling": 0.8888888888888888,
+            "waiting": 1.0,
+            "challenge": 0.9090909090909091
+          },
+          "confusion": [
+            [
+              9,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              10,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              9,
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              9,
+              0,
+              0,
+              1
+            ],
+            [
+              2,
+              0,
+              0,
+              0,
+              8,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              10,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              10
+            ]
+          ]
+        }
+      },
+      "temperatures": {
+        "semantic_only": 1.3323215246200562,
+        "lexical_only": 1.6862053871154785,
+        "joint": [
+          0.8964349031448364,
+          0.937977135181427
+        ]
+      },
+      "public_dev": {
+        "n": 192,
+        "predicted_other": 191,
+        "nll": 0.0402580435190211
+      },
+      "public_probe": {
+        "n": 96,
+        "predicted_other": 96,
+        "nll": 0.032763776890282134
+      }
+    }
+  },
+  "lexical_bins": 8192,
+  "semantic_dimension": 312,
+  "l2": 0.12,
+  "weak_weight": 0.03,
+  "model_bytes": 54207,
+  "values": 111236,
+  "runtime_max_abs_error": {
+    "joint_int8": 6.858535090414897e-07,
+    "lexical": 7.6054460795838e-07,
+    "nuance_joint_int8": 5.551059643060796e-07,
+    "nuance_lexical": 3.275147648640342e-07
   },
   "sound": {
     "by_basis": {
@@ -280,5 +564,5 @@
       "calibrated_brier": 0.05930570887994892
     }
   },
-  "seconds": 10.466
+  "seconds": 12.317
 }

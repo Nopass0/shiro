@@ -13,7 +13,7 @@ from pathlib import Path
 
 import numpy as np
 
-from shira.affect import STYLES, TURNS, Affect, masked
+from shira.affect import DELIVERY, NUANCES, STYLES, TURNS, Affect, masked
 from shira.ambience import Ambience
 from shira.events import AMBIENT, GROUPS, choose
 from shira.router import Router
@@ -69,6 +69,84 @@ def held_out(actor, data, router):
             actor.reset()
             outputs["router"].append((label, actor.ingest(text, intent, now=0)))
     return {key: delivery(rows) for key, rows in outputs.items()}
+
+
+def fine_delivery(actor, data, router):
+    """End-to-end nuance agreement including abstentions, routing and guards."""
+    tests = []
+    for row in (data / "affect_expression.tsv").read_text("utf8").splitlines():
+        if row.startswith("test\t"):
+            _, label, variants = row.split("\t")
+            for text in variants.split("|"):
+                tests.append((label, text, router.interpret(text) if router else None))
+    modes = ["lexical", "joint", "router"] if router else ["lexical"]
+    results = {}
+    for mode in modes:
+        table = np.zeros((len(NUANCES), len(NUANCES)), int)
+        for label, text, intent in tests:
+            actor.reset()
+            args = {}
+            if mode == "router":
+                args["intent"] = intent
+            if mode == "joint":
+                args["vector"] = intent.vector
+            state = actor.ingest(text, now=0, **args)
+            kind = actor._expression.kind
+            # A chess turn routed to the game has the same delivery as a challenge.
+            if kind == "game":
+                kind = "challenge"
+            if (
+                kind not in NUANCES
+                or state["expression"]["intent"] != DELIVERY[kind][2]
+            ):
+                kind = "other"
+            table[NUANCES.index(label), NUANCES.index(kind)] += 1
+        results[mode] = {
+            "correct": int(np.trace(table)),
+            "n": int(table.sum()),
+            "class_order": NUANCES,
+            "confusion": table.tolist(),
+        }
+    return results
+
+
+def expression_scenarios(actor):
+    """Only fixed emotion labels and delivery parameters enter this report."""
+    summary = {}
+
+    def record(name, state):
+        summary[name] = {
+            k: v for k, v in state["expression"].items() if k != "instruction"
+        }
+
+    record("initial", actor.reset())
+    record("puzzle", actor.ingest("Собери пазл", activity="puzzle", now=0))
+    record("waiting", actor.tick(9))
+    record("failure", actor.ingest(outcome=False, now=10))
+    record("retry", actor.ingest("Ещё раз", activity="puzzle", now=11))
+    record("recovery", actor.ingest(outcome=True, now=12))
+    for activity in ("task", "puzzle", "game"):
+        actor.reset()
+        actor.ingest(activity=activity, outcome="pending", now=0)
+        record(activity + "_success", actor.ingest(outcome=True, now=1))
+    actor.reset()
+    record("slow_success", actor.ingest(activity="task", outcome=True, elapsed_ms=7000))
+    actor.reset()
+    record("first_call", actor.ingest("Широ", now=0))
+    record("second_call", actor.ingest("Широ", now=3))
+    for name, text in (
+        ("praise", "Ты умница"),
+        ("encourage", "Подбодри меня"),
+        ("play", "Пошути"),
+    ):
+        actor.reset()
+        record(name, actor.ingest(text, now=0))
+        record("playful_" + name, actor.feedback("playful", now=0))
+        record("serious_" + name, actor.feedback("serious", now=0))
+    actor.reset()
+    for t, (name, code) in enumerate((("click", 485), ("signal", 476), ("alarm", 317))):
+        record(name, actor.ingest(sound={"code": code, "confidence": 0.95}, now=t * 3))
+    return summary
 
 
 def audio_replay(actor, data, models):
@@ -182,6 +260,8 @@ def stability(actor):
     t = 0.0
     peak = np.full(6, -np.inf)
     low = np.full(6, np.inf)
+    fields = ("tone", "strength", "gesture_ms", "check_ms")
+    expressive = []
     outcomes = ("success", "blocked", "pending", "cancelled", "failure")
     for _ in range(12000):
         t += float(rng.uniform(0, 2))
@@ -191,9 +271,13 @@ def stability(actor):
             now=t,
         )
         assert state["cue"] == "none"
+        ex = state["expression"]
+        expressive.append([ex[key] for key in fields])
         peak = np.maximum(peak, actor._state)
         low = np.minimum(low, actor._state)
     assert (peak <= 1.0).all() and (low >= [-1, 0, 0, 0, 0, -1]).all()
+    observed = np.array(expressive)
+    assert (observed <= [1, 1, 180, 90]).all() and (observed >= [-1, 0, 76, 16]).all()
     end = actor.tick(t + 3600)
     # Compare direct integration to 3000 GUI ticks, keeping all inputs identical.
     values = []
@@ -207,6 +291,8 @@ def stability(actor):
         "events": 12000,
         "min": low.round(5).tolist(),
         "max": peak.round(5).tolist(),
+        "expression_min": dict(zip(fields, observed.min(0).tolist())),
+        "expression_max": dict(zip(fields, observed.max(0).tolist())),
         "after_one_hour_idle": end,
         "tick_partition_error": float(np.max(np.abs(values[0] - values[1]))),
     }
@@ -264,6 +350,8 @@ def run(models, data, base, report):
     )
     result = {
         "held_out": held_out(actor, data, router),
+        "fine_delivery": fine_delivery(actor, data, router),
+        "expression": expression_scenarios(actor),
         "audio": audio_replay(actor, data, models),
         "context": context(actor),
         "stability": stability(actor),

@@ -1,0 +1,80 @@
+{
+  "environment": {
+    "os": "Linux",
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "python": "3.12.14",
+    "numpy": "2.5.5",
+    "onnxruntime": "1.32.0",
+    "threads": 1
+  },
+  "reference": "exported FP32 model with prepacking enabled and graph optimizations disabled",
+  "count": 8,
+  "first": 1,
+  "batch": 4,
+  "audio_seconds": 29.68,
+  "runs": [
+    {
+      "mode": "fp32",
+      "bytes": 40499314,
+      "session_ms": 134.365,
+      "rtf": 0.15937,
+      "cpu_rtf": 0.15916,
+      "snr_db": null,
+      "max_abs": 0.0
+    },
+    {
+      "mode": "runtime_optimizations",
+      "bytes": 40499314,
+      "session_ms": 58.147,
+      "rtf": 0.20361,
+      "cpu_rtf": 0.19352,
+      "snr_db": null,
+      "max_abs": 0.0
+    },
+    {
+      "mode": "no_prepack",
+      "bytes": 40499314,
+      "session_ms": 20.335,
+      "rtf": 0.14497,
+      "cpu_rtf": 0.14399,
+      "snr_db": 116.5755,
+      "max_abs": 9.834766387939453e-07
+    },
+    {
+      "mode": "skip_norm",
+      "bytes": 40498376,
+      "session_ms": 55.738,
+      "rtf": 0.11672,
+      "cpu_rtf": 0.11617,
+      "snr_db": 117.1811,
+      "max_abs": 9.853392839431763e-07
+    },
+    {
+      "mode": "fast_gelu",
+      "bytes": 40499362,
+      "session_ms": 54.906,
+      "rtf": 0.11634,
+      "cpu_rtf": 0.11552,
+      "snr_db": 51.5413,
+      "max_abs": 0.0031849145889282227
+    },
+    {
+      "mode": "ffn_int8",
+      "bytes": 21704106,
+      "session_ms": 25.945,
+      "rtf": 0.09204,
+      "cpu_rtf": 0.09109,
+      "snr_db": 24.6043,
+      "max_abs": 0.04636748880147934
+    },
+    {
+      "mode": "linear_int8",
+      "bytes": 11158990,
+      "session_ms": 15.986,
+      "rtf": 0.0841,
+      "cpu_rtf": 0.08326,
+      "snr_db": 23.556,
+      "max_abs": 0.04417414963245392
+    }
+  ]
+}

@@ -29,6 +29,7 @@ KEYS = {
     "length",
     "cue",
     "can_undo",
+    "expression",
 }
 
 
@@ -57,6 +58,22 @@ def check(state):
     assert 0.95 <= state["rate"] <= 1.05
     for field in ("energy", "focus", "novelty"):
         assert 0.0 <= state[field] <= 1.0
+    ex = state["expression"]
+    assert set(ex) == {
+        "tone",
+        "strength",
+        "gesture_ms",
+        "check_ms",
+        "instruction",
+        "delivery",
+        "intent",
+    }
+    assert ex["delivery"] in {"neutral", "bright", "calm", "playful"}
+    assert type(ex["gesture_ms"]) is int and 76 <= ex["gesture_ms"] <= 180
+    assert type(ex["check_ms"]) is int and 16 <= ex["check_ms"] <= 90
+    assert type(ex["tone"]) is float and -1.0 <= ex["tone"] <= 1.0
+    assert type(ex["strength"]) is float and 0.0 <= ex["strength"] <= 1.0
+    assert 0 < len(ex["instruction"]) < 90 and 0 < len(ex["intent"]) <= 32
     json.dumps(state, allow_nan=False)
 
 
@@ -402,6 +419,186 @@ def test_new_name_and_positive_recovery(affect):
     assert affect.ingest("Широ, спасибо")["cue"] == "ack"
     affect.reset()
     assert affect.ingest("Ничего не сломалось мы молодцы")["style"] == "bright"
+
+
+@pytest.mark.parametrize(
+    ("text", "intent"),
+    [
+        ("Широ, ты умница", "смущённо"),
+        ("Подбодри меня", "ободряюще"),
+        ("Я проиграл", "ободряюще"),
+        ("Почему так долго", "терпеливо"),
+        ("Мы победили", "ликуя"),
+        ("Давай поиграем", "с азартом"),
+    ],
+)
+def test_learned_expression_is_not_just_the_legacy_style(affect, text, intent):
+    state = affect.ingest(text)
+    check(state)
+    assert state["expression"]["intent"] == intent
+    assert affect.snapshot()["expression"] == state["expression"]
+
+
+def test_repeated_call_habituation_and_reset(affect):
+    first = affect.ingest("Широ", now=1)["expression"]
+    second = affect.ingest("Широ", now=4)["expression"]
+    assert first["intent"] == "внимательно" and second["intent"] == "с готовностью"
+    assert second["strength"] > first["strength"]
+    assert second["instruction"] != first["instruction"]
+    assert affect.ingest("Широ", now=40)["expression"]["intent"] == first["intent"]
+    affect.reset()
+    assert affect.ingest("Широ", now=1)["expression"] == first
+
+
+def test_task_timing_failure_recovery_and_game_context(affect):
+    start = affect.ingest("Собери пазл", activity="puzzle", now=1)
+    assert start["expression"]["intent"] == "с любопытством"
+    assert (
+        affect.ingest(outcome="pending", now=2)["expression"]["intent"]
+        == "с любопытством"
+    )
+    assert affect.tick(8)["expression"]["intent"] == "терпеливо"
+    failure = affect.ingest(outcome=False, now=10)
+    assert failure["expression"]["intent"] == "осторожно"
+    retry = affect.ingest("Ещё раз", activity="puzzle", now=11)
+    win = affect.ingest(outcome=True, now=12)
+    for state in (start, failure, retry, win):
+        check(state)
+        assert state["cue"] == "none"
+    for name in ("gesture_ms", "check_ms"):
+        assert (
+            failure["expression"][name]
+            > retry["expression"][name]
+            > start["expression"][name]
+        )
+    assert win["expression"]["intent"] == "ликуя"
+    assert win["expression"]["strength"] > start["expression"]["strength"]
+    assert (
+        win["expression"]["tone"]
+        > start["expression"]["tone"]
+        > failure["expression"]["tone"]
+    )
+    assert win["valence"] > 0.5 and win["rate"] > failure["rate"]
+    affect.reset()
+    quick = affect.ingest(outcome=True, activity="task", elapsed_ms=120)
+    affect.reset()
+    slow = affect.ingest(outcome=True, activity="task", elapsed_ms=6800)
+    assert quick["expression"]["intent"] == "довольно"
+    assert slow["expression"]["intent"] == "с облегчением"
+    assert (
+        win["expression"]["tone"]
+        > slow["expression"]["tone"]
+        > quick["expression"]["tone"]
+    )
+
+
+def test_slow_action_and_expired_pending(affect):
+    state = affect.ingest(outcome="pending", activity="game", elapsed_ms=8100)
+    assert state["expression"]["intent"] == "терпеливо"
+    assert state["expression"]["delivery"] == "calm"
+    assert affect.tick(200)["expression"]["intent"] == "ровно"
+    assert affect.ingest(outcome=True, now=201)["expression"]["intent"] == "довольно"
+    affect.reset()
+    assert (
+        affect.ingest("Начинаем", activity="task", elapsed_ms=7580)["expression"][
+            "intent"
+        ]
+        == "терпеливо"
+    )
+
+
+def test_game_inferred_from_intent_and_optional_text(affect):
+    intent = Intent(np.zeros(96), Goal.CHESS, Slots(), 1)
+    for args in (("Начни партию", intent), ("Давай поиграем",)):
+        affect.reset()
+        before = affect.ingest(*args)
+        assert before["expression"]["intent"] == "с азартом"
+        assert before["cue"] == "none"
+        assert affect.ingest(outcome="success")["expression"]["intent"] == "ликуя"
+        assert affect.ingest(outcome="success")["expression"]["intent"] == "довольно"
+
+
+def test_playful_serious_and_guarded_expression(affect):
+    serious = affect.feedback("serious")["expression"]
+    playful = affect.feedback("playful")["expression"]
+    assert serious["delivery"] == "neutral" and playful["delivery"] == "playful"
+    assert serious["strength"] < playful["strength"]
+    assert serious["tone"] < playful["tone"]
+    assert serious["gesture_ms"] > playful["gesture_ms"]
+    praise = affect.ingest("Широ, ты лучшая")
+    assert praise["expression"]["intent"] == "смущённо"
+    assert praise["expression"]["delivery"] == "playful"
+    for state in (
+        affect.ingest("Помоги, пожар", now=1),
+        affect.ingest(outcome="success", activity="game", now=2),
+        affect.ingest("Пошути", now=3),
+        affect.ingest(interrupted=True, now=15),
+        affect.feedback("playful", now=16),
+        affect.ingest(outcome="blocked", now=29),
+    ):
+        ex = state["expression"]
+        assert ex["delivery"] == "calm" and ex["tone"] < 0
+        assert ex["intent"] not in ("ликуя", "озорно", "с азартом")
+        assert state["cue"] == "none"
+        assert state["persona"] == "playful"
+    assert affect.snapshot(400)["expression"]["delivery"] == "playful"
+    assert affect.reset()["expression"]["delivery"] == "neutral"
+
+
+def test_expression_context_declines_spurious_clicks_and_signals(affect):
+    click = affect.ingest(sound=event(485))
+    assert click["expression"]["intent"] == "прислушиваясь"
+    for i in range(22):
+        state = affect.ingest(sound=event(485 + i % 2), now=i * 0.4)
+        assert state["cue"] == "none"
+    assert state["expression"]["intent"] == "ровно"
+    signal = affect.ingest(sound=event(476, "desktop"), now=10)
+    assert signal["expression"]["intent"] == "насторожившись"
+    assert signal["cue"] == "none"
+    warning = affect.ingest(sound=event(317), now=11)
+    assert warning["expression"]["intent"] == "настороженно"
+    assert (
+        affect.ingest(sound=event(485, "desktop"), now=12)["expression"]["delivery"]
+        == "calm"
+    )
+
+
+@pytest.mark.parametrize("elapsed", [True, -0.1, float("nan"), float("inf"), "10", [5]])
+def test_invalid_observations_do_not_mutate_state(affect, elapsed):
+    before = affect.snapshot()
+    with pytest.raises(ValueError):
+        affect.ingest("Широ", activity="task", elapsed_ms=elapsed)
+    with pytest.raises(ValueError):
+        affect.ingest("Широ", activity="user-selected text")
+    assert affect.snapshot() == before
+
+
+def test_style_instructions_are_closed_and_session_only(affect):
+    from shira.affect import DELIVERY, PLAYFUL
+
+    private = "перенеси фиолетовый груз в четвёртый квадрат"
+    allowed = {v[3] for v in DELIVERY.values()} | set(PLAYFUL.values())
+    state = affect.ingest(f"Расскажи про «{private}»")
+    assert state["expression"]["instruction"] in allowed
+    assert private not in repr(vars(affect._expression))
+    assert private not in json.dumps(state, ensure_ascii=False)
+    actor = affect.feedback("quieter")
+    assert actor["expression"]["strength"] < state["expression"]["strength"]
+    assert affect.feedback("undo")["expression"] == state["expression"]
+
+
+def test_previous_checkpoint_without_nuance_still_works(tmp_path):
+    with np.load(MODELS / "affect.npz", allow_pickle=False) as archive:
+        old = {
+            key: archive[key] for key in archive.files if not key.startswith("nuance_")
+        }
+    np.savez(tmp_path / "affect.npz", **old)
+    actor = Affect(tmp_path)
+    assert actor.model.nuance is None
+    assert actor.ingest("Спасибо")["expression"]["intent"] == "тепло"
+    assert (
+        actor.ingest(activity="game", outcome=True)["expression"]["intent"] == "ликуя"
+    )
 
 
 def test_spoken_style_changes_are_not_scored_twice(monkeypatch):

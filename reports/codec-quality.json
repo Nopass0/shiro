@@ -1,0 +1,64 @@
+{
+  "runtime_version": "1.32.0",
+  "reference": "original stereo step in groups of 8, channel mean, scipy.signal.resample_poly(1,3)",
+  "first": 1,
+  "batch": 4,
+  "seam_radius_samples": 20,
+  "corpus": {
+    "utterances": 120,
+    "samples": 7141120,
+    "frames": 5579,
+    "aggregate_snr_db": 115.0665,
+    "minimum_snr_db": 112.4971,
+    "rms_error": 5.828298820165024e-08,
+    "max_abs": 3.382563591003418e-06,
+    "seams": 1528,
+    "max_abs_near_seams": 1.1227093636989594e-06
+  },
+  "against_full": {
+    "utterances": 4,
+    "samples": 291840,
+    "frames": 228,
+    "aggregate_snr_db": 114.9656,
+    "minimum_snr_db": 113.9791,
+    "rms_error": 3.6820155405108285e-08,
+    "max_abs": 1.1139782145619392e-06,
+    "seams": 62,
+    "max_abs_near_seams": 4.6566128730773926e-07
+  },
+  "long_sequence": {
+    "first_1_batch_1": {
+      "utterances": 1,
+      "samples": 352000,
+      "frames": 275,
+      "aggregate_snr_db": 114.7788,
+      "minimum_snr_db": 114.7788,
+      "rms_error": 2.9323411865417482e-08,
+      "max_abs": 1.4007091522216797e-06,
+      "seams": 275,
+      "max_abs_near_seams": 8.791685104370117e-07
+    },
+    "first_1_batch_4": {
+      "utterances": 1,
+      "samples": 352000,
+      "frames": 275,
+      "aggregate_snr_db": 114.74,
+      "minimum_snr_db": 114.74,
+      "rms_error": 2.9454627492492846e-08,
+      "max_abs": 1.4007091522216797e-06,
+      "seams": 70,
+      "max_abs_near_seams": 2.966262400150299e-07
+    },
+    "first_1_batch_8": {
+      "utterances": 1,
+      "samples": 352000,
+      "frames": 275,
+      "aggregate_snr_db": 114.5275,
+      "minimum_snr_db": 114.5275,
+      "rms_error": 3.0184420478396515e-08,
+      "max_abs": 1.4007091522216797e-06,
+      "seams": 36,
+      "max_abs_near_seams": 1.6391277313232422e-07
+    }
+  }
+}

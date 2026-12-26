@@ -1,0 +1,102 @@
+{
+  "synthetic_only": true,
+  "mode": "ephemeral",
+  "threads": 1,
+  "scope": "Small development fixture used in threshold selection. Not an independent accuracy estimate.",
+  "runtime": {
+    "platform": "Linux",
+    "python": "3.12.14",
+    "numpy": "2.5.5",
+    "cv2": "5.1.0",
+    "ort": "1.32.0"
+  },
+  "model_sha256": {
+    "yunet.onnx": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
+    "sface.onnx": "0ba9fbfa01b5270c96627c4ef784da859931e02f04419c829e83484087c34e79",
+    "camp.onnx": "dd1740aa1e1ffa3895f96aef2166b8af2bb2ad09c00769dd275ee36aef6a2a7f"
+  },
+  "face_fixture": {
+    "source": "https://huggingface.co/datasets/willalexm/synthetic-identity-faces/resolve/ee3af7a4c93987f58db492149715ed6236c10729/data/test-00002-of-00003.parquet",
+    "sha256": "f7d85d24abf200ce04fd266e2286db22b97f073d4a6d78d3dddf5a2156e09c4a",
+    "credit": "willalexm, CC BY 4.0, JPEG quality 90"
+  },
+  "voice_fixture": "Four Flite voices, ten English prompts rendered in RAM with FFmpeg",
+  "face": {
+    "registered": 5,
+    "enrollment_samples": 15,
+    "known": {
+      "n": 124,
+      "correct": 114,
+      "abstained": 10,
+      "wrong_identity": 0,
+      "quality_abstentions": {
+        "multiple_faces": 1,
+        "face_missing": 1
+      }
+    },
+    "recognize_ms": {
+      "n": 124,
+      "p50": 54.01,
+      "p95": 77.22
+    },
+    "cold_enroll_ms": 627.11,
+    "warm_enroll_ms": {
+      "n": 4,
+      "p50": 172.87,
+      "p95": 179.15
+    },
+    "two_faces": {
+      "n": 10,
+      "false_accepts": 0
+    },
+    "blank": {
+      "n": 3,
+      "false_accepts": 0
+    },
+    "unknown": {
+      "n": 156,
+      "false_accepts": 0,
+      "always_absent": 17
+    }
+  },
+  "voice": {
+    "registered": 4,
+    "enrollment_samples": 12,
+    "known": {
+      "n": 28,
+      "correct": 28,
+      "abstained": 0,
+      "wrong_identity": 0,
+      "quality_abstentions": {}
+    },
+    "recognize_ms": {
+      "n": 28,
+      "p50": 60.37,
+      "p95": 76.82
+    },
+    "cold_enroll_ms": 599.57,
+    "warm_enroll_ms": {
+      "n": 3,
+      "p50": 197.35,
+      "p95": 235.13
+    },
+    "speaker_change": {
+      "n": 72,
+      "false_accepts": 0
+    },
+    "long_same_speaker": {
+      "n": 24,
+      "correct": 23,
+      "wrong_identity": 0
+    },
+    "silence_noise_tones": {
+      "n": 5,
+      "false_accepts": 0
+    },
+    "unknown": {
+      "n": 40,
+      "false_accepts": 0,
+      "always_absent": 0
+    }
+  }
+}

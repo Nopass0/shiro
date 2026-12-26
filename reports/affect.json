@@ -49,13 +49,13 @@
           4
         ],
         [
-          5,
+          3,
           0,
-          35
+          37
         ]
       ],
-      "style_accuracy": 0.8166666666666667,
-      "length_agreement": 0.6833333333333333,
+      "style_accuracy": 0.8333333333333334,
+      "length_agreement": 0.7083333333333334,
       "suggestions": 0,
       "cue_outside_expected_class": 0,
       "bright_on_support_or_repair": 0
@@ -74,18 +74,18 @@
           2
         ],
         [
-          3,
-          36,
+          4,
+          35,
           1
         ],
         [
-          3,
+          2,
           0,
-          37
+          38
         ]
       ],
       "style_accuracy": 0.9083333333333333,
-      "length_agreement": 0.8416666666666667,
+      "length_agreement": 0.8583333333333333,
       "suggestions": 1,
       "cue_outside_expected_class": 0,
       "bright_on_support_or_repair": 0
@@ -104,8 +104,8 @@
           2
         ],
         [
-          3,
-          36,
+          4,
+          35,
           1
         ],
         [
@@ -114,11 +114,441 @@
           36
         ]
       ],
-      "style_accuracy": 0.9,
-      "length_agreement": 0.8166666666666667,
+      "style_accuracy": 0.8916666666666667,
+      "length_agreement": 0.825,
       "suggestions": 1,
       "cue_outside_expected_class": 0,
       "bright_on_support_or_repair": 0
+    }
+  },
+  "fine_delivery": {
+    "lexical": {
+      "correct": 55,
+      "n": 70,
+      "class_order": [
+        "other",
+        "praise",
+        "encourage",
+        "victory",
+        "calling",
+        "waiting",
+        "challenge"
+      ],
+      "confusion": [
+        [
+          10,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          8,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          9,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          4,
+          0,
+          0,
+          5,
+          0,
+          0,
+          1
+        ],
+        [
+          3,
+          0,
+          0,
+          0,
+          7,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          0,
+          0,
+          0,
+          8,
+          0
+        ],
+        [
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          8
+        ]
+      ]
+    },
+    "joint": {
+      "correct": 65,
+      "n": 70,
+      "class_order": [
+        "other",
+        "praise",
+        "encourage",
+        "victory",
+        "calling",
+        "waiting",
+        "challenge"
+      ],
+      "confusion": [
+        [
+          10,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          10,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          9,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          9,
+          0,
+          0,
+          1
+        ],
+        [
+          3,
+          0,
+          0,
+          0,
+          7,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          10,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          10
+        ]
+      ]
+    },
+    "router": {
+      "correct": 65,
+      "n": 70,
+      "class_order": [
+        "other",
+        "praise",
+        "encourage",
+        "victory",
+        "calling",
+        "waiting",
+        "challenge"
+      ],
+      "confusion": [
+        [
+          10,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          10,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          9,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          9,
+          0,
+          0,
+          1
+        ],
+        [
+          3,
+          0,
+          0,
+          0,
+          7,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          10,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          10
+        ]
+      ]
+    }
+  },
+  "expression": {
+    "initial": {
+      "tone": 0.0,
+      "strength": 0.2115,
+      "gesture_ms": 110,
+      "check_ms": 34,
+      "delivery": "neutral",
+      "intent": "ровно"
+    },
+    "puzzle": {
+      "tone": 0.152,
+      "strength": 0.4953,
+      "gesture_ms": 113,
+      "check_ms": 35,
+      "delivery": "neutral",
+      "intent": "с любопытством"
+    },
+    "waiting": {
+      "tone": -0.254,
+      "strength": 0.4773,
+      "gesture_ms": 121,
+      "check_ms": 39,
+      "delivery": "calm",
+      "intent": "терпеливо"
+    },
+    "failure": {
+      "tone": -0.619,
+      "strength": 0.6119,
+      "gesture_ms": 174,
+      "check_ms": 87,
+      "delivery": "calm",
+      "intent": "осторожно"
+    },
+    "retry": {
+      "tone": -0.4483,
+      "strength": 0.508,
+      "gesture_ms": 162,
+      "check_ms": 79,
+      "delivery": "calm",
+      "intent": "бережно"
+    },
+    "recovery": {
+      "tone": 0.8856,
+      "strength": 0.9091,
+      "gesture_ms": 109,
+      "check_ms": 53,
+      "delivery": "bright",
+      "intent": "ликуя"
+    },
+    "task_success": {
+      "tone": 0.4554,
+      "strength": 0.5528,
+      "gesture_ms": 101,
+      "check_ms": 30,
+      "delivery": "bright",
+      "intent": "довольно"
+    },
+    "puzzle_success": {
+      "tone": 0.8956,
+      "strength": 0.907,
+      "gesture_ms": 84,
+      "check_ms": 24,
+      "delivery": "bright",
+      "intent": "ликуя"
+    },
+    "game_success": {
+      "tone": 0.8956,
+      "strength": 0.907,
+      "gesture_ms": 84,
+      "check_ms": 24,
+      "delivery": "bright",
+      "intent": "ликуя"
+    },
+    "slow_success": {
+      "tone": 0.5149,
+      "strength": 0.677,
+      "gesture_ms": 98,
+      "check_ms": 28,
+      "delivery": "bright",
+      "intent": "с облегчением"
+    },
+    "first_call": {
+      "tone": 0.1266,
+      "strength": 0.3898,
+      "gesture_ms": 112,
+      "check_ms": 35,
+      "delivery": "neutral",
+      "intent": "внимательно"
+    },
+    "second_call": {
+      "tone": 0.1702,
+      "strength": 0.5845,
+      "gesture_ms": 111,
+      "check_ms": 35,
+      "delivery": "neutral",
+      "intent": "с готовностью"
+    },
+    "praise": {
+      "tone": 0.4218,
+      "strength": 0.7133,
+      "gesture_ms": 100,
+      "check_ms": 29,
+      "delivery": "bright",
+      "intent": "смущённо"
+    },
+    "playful_praise": {
+      "tone": 0.7018,
+      "strength": 0.8623,
+      "gesture_ms": 93,
+      "check_ms": 26,
+      "delivery": "playful",
+      "intent": "смущённо"
+    },
+    "serious_praise": {
+      "tone": 0.14,
+      "strength": 0.3781,
+      "gesture_ms": 107,
+      "check_ms": 33,
+      "delivery": "neutral",
+      "intent": "сдержанно"
+    },
+    "encourage": {
+      "tone": -0.2222,
+      "strength": 0.6195,
+      "gesture_ms": 132,
+      "check_ms": 46,
+      "delivery": "calm",
+      "intent": "ободряюще"
+    },
+    "playful_encourage": {
+      "tone": -0.2222,
+      "strength": 0.6195,
+      "gesture_ms": 132,
+      "check_ms": 46,
+      "delivery": "calm",
+      "intent": "ободряюще"
+    },
+    "serious_encourage": {
+      "tone": -0.2222,
+      "strength": 0.6195,
+      "gesture_ms": 132,
+      "check_ms": 46,
+      "delivery": "calm",
+      "intent": "ободряюще"
+    },
+    "play": {
+      "tone": 0.6594,
+      "strength": 0.7883,
+      "gesture_ms": 92,
+      "check_ms": 26,
+      "delivery": "bright",
+      "intent": "с улыбкой"
+    },
+    "playful_play": {
+      "tone": 0.9394,
+      "strength": 0.9036,
+      "gesture_ms": 85,
+      "check_ms": 23,
+      "delivery": "playful",
+      "intent": "с улыбкой"
+    },
+    "serious_play": {
+      "tone": 0.14,
+      "strength": 0.4178,
+      "gesture_ms": 104,
+      "check_ms": 33,
+      "delivery": "neutral",
+      "intent": "сдержанно"
+    },
+    "click": {
+      "tone": 0.0222,
+      "strength": 0.298,
+      "gesture_ms": 111,
+      "check_ms": 34,
+      "delivery": "neutral",
+      "intent": "прислушиваясь"
+    },
+    "signal": {
+      "tone": 0.0704,
+      "strength": 0.4448,
+      "gesture_ms": 111,
+      "check_ms": 36,
+      "delivery": "neutral",
+      "intent": "насторожившись"
+    },
+    "alarm": {
+      "tone": -0.6925,
+      "strength": 0.6231,
+      "gesture_ms": 135,
+      "check_ms": 62,
+      "delivery": "calm",
+      "intent": "настороженно"
     }
   },
   "audio": {
@@ -140,14 +570,23 @@
         "style": "bright",
         "mood": "радостно",
         "persona": "auto",
-        "valence": 0.4232,
-        "energy": 0.6597,
-        "focus": 0.5832,
+        "valence": 0.4474,
+        "energy": 0.6883,
+        "focus": 0.5891,
         "novelty": 0.0,
-        "rate": 1.0238,
+        "rate": 1.0281,
         "length": "normal",
         "cue": "none",
-        "can_undo": false
+        "can_undo": false,
+        "expression": {
+          "tone": 0.1655,
+          "strength": 0.2462,
+          "gesture_ms": 106,
+          "check_ms": 33,
+          "instruction": "Ответь естественно, без лишних вступлений.",
+          "delivery": "bright",
+          "intent": "ровно"
+        }
       },
       "after_distress": {
         "style": "calm",
@@ -160,7 +599,16 @@
         "rate": 0.99,
         "length": "normal",
         "cue": "none",
-        "can_undo": false
+        "can_undo": false,
+        "expression": {
+          "tone": -0.4005,
+          "strength": 0.5143,
+          "gesture_ms": 131,
+          "check_ms": 46,
+          "instruction": "Выразись бережно, без шуток и оценок.",
+          "delivery": "calm",
+          "intent": "бережно"
+        }
       }
     },
     "refractory_180_requests_at_1hz": {
@@ -181,7 +629,16 @@
         "rate": 0.9789,
         "length": "short",
         "cue": "none",
-        "can_undo": false
+        "can_undo": false,
+        "expression": {
+          "tone": -0.6986,
+          "strength": 0.6226,
+          "gesture_ms": 135,
+          "check_ms": 63,
+          "instruction": "Говори спокойно и чётко, без шуток.",
+          "delivery": "calm",
+          "intent": "настороженно"
+        }
       },
       "rain_novelty_after_pause": 0.9478
     },
@@ -197,7 +654,16 @@
         "rate": 0.985,
         "length": "short",
         "cue": "none",
-        "can_undo": false
+        "can_undo": false,
+        "expression": {
+          "tone": 0.0,
+          "strength": 0.1121,
+          "gesture_ms": 110,
+          "check_ms": 34,
+          "instruction": "Ответь по существу, без шуток и восклицаний.",
+          "delivery": "neutral",
+          "intent": "сдержанно"
+        }
       },
       "playful": {
         "style": "bright",
@@ -210,7 +676,16 @@
         "rate": 1.025,
         "length": "normal",
         "cue": "none",
-        "can_undo": false
+        "can_undo": false,
+        "expression": {
+          "tone": 0.38,
+          "strength": 0.5863,
+          "gesture_ms": 101,
+          "check_ms": 29,
+          "instruction": "Говори игриво, с улыбкой и лёгкой самоиронией.",
+          "delivery": "playful",
+          "intent": "озорно"
+        }
       },
       "interrupted": {
         "style": "calm",
@@ -223,7 +698,16 @@
         "rate": 0.9587,
         "length": "short",
         "cue": "none",
-        "can_undo": false
+        "can_undo": false,
+        "expression": {
+          "tone": -0.5718,
+          "strength": 0.2772,
+          "gesture_ms": 145,
+          "check_ms": 52,
+          "instruction": "Отвечай предельно кратко и спокойно.",
+          "delivery": "calm",
+          "intent": "сдержанно"
+        }
       },
       "auto": {
         "style": "calm",
@@ -236,7 +720,16 @@
         "rate": 0.9594,
         "length": "short",
         "cue": "none",
-        "can_undo": false
+        "can_undo": false,
+        "expression": {
+          "tone": -0.57,
+          "strength": 0.2763,
+          "gesture_ms": 144,
+          "check_ms": 52,
+          "instruction": "Отвечай предельно кратко и спокойно.",
+          "delivery": "calm",
+          "intent": "сдержанно"
+        }
       }
     }
   },
@@ -258,6 +751,18 @@
       0.8646,
       -0.6708
     ],
+    "expression_min": {
+      "tone": -0.7922,
+      "strength": 0.1951,
+      "gesture_ms": 110.0,
+      "check_ms": 44.0
+    },
+    "expression_max": {
+      "tone": 0.5484,
+      "strength": 0.6906,
+      "gesture_ms": 180.0,
+      "check_ms": 90.0
+    },
     "after_one_hour_idle": {
       "style": "calm",
       "mood": "спокойно",
@@ -269,61 +774,70 @@
       "rate": 0.973,
       "length": "normal",
       "cue": "none",
-      "can_undo": false
+      "can_undo": false,
+      "expression": {
+        "tone": -0.2466,
+        "strength": 0.215,
+        "gesture_ms": 117,
+        "check_ms": 36,
+        "instruction": "Говори спокойно и мягко.",
+        "delivery": "calm",
+        "intent": "ровно"
+      }
     },
-    "tick_partition_error": 3.885780586188048e-15
+    "tick_partition_error": 3.7192471324942744e-15
   },
   "profile": {
     "host": "Linux",
     "python": "3.12.14",
     "numpy": "2.5.5",
-    "model_bytes": 27113,
+    "model_bytes": 54207,
     "warm_load_tracemalloc_bytes": {
-      "retained": 237203,
-      "peak": 341869
+      "retained": 486015,
+      "peak": 602635
     },
     "timing": {
       "load": {
         "n": 60,
-        "p50_us": 1067.266,
-        "p95_us": 2331.409,
-        "p99_us": 3612.994
+        "p50_us": 2350.48,
+        "p95_us": 2780.443,
+        "p99_us": 4059.149
       },
       "tick": {
         "n": 2000,
-        "p50_us": 6.34,
-        "p95_us": 7.201,
-        "p99_us": 39.056
+        "p50_us": 17.987,
+        "p95_us": 20.05,
+        "p99_us": 46.772
       },
       "sound": {
         "n": 2000,
-        "p50_us": 11.877,
-        "p95_us": 16.023,
-        "p99_us": 74.488
+        "p50_us": 27.542,
+        "p95_us": 36.147,
+        "p99_us": 64.851
       },
       "outcome": {
         "n": 2000,
-        "p50_us": 8.603,
-        "p95_us": 10.294,
-        "p99_us": 68.207
+        "p50_us": 21.652,
+        "p95_us": 27.21,
+        "p99_us": 54.824
       },
       "text_only": {
         "n": 2000,
-        "p50_us": 69.489,
-        "p95_us": 197.522,
-        "p99_us": 331.741
+        "p50_us": 158.704,
+        "p95_us": 227.003,
+        "p99_us": 262.899
       },
       "reused_intent": {
         "n": 2000,
-        "p50_us": 84.177,
-        "p95_us": 270.534,
-        "p99_us": 416.776
+        "p50_us": 203.661,
+        "p95_us": 281.864,
+        "p99_us": 326.649
       },
       "encoder_only": {
         "n": 150,
-        "p50_us": 1447.422,
-        "p95_us": 2318.102,
-        "p99_us": 4279.655
+        "p50_us": 1355.088,
+        "p95_us": 1901.029,
+        "p99_us": 2794.989
       }
     }
   }

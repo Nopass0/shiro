@@ -13,7 +13,17 @@ from .events import AMBIENT, GROUPS, SPEECH, WARN
 # Share evidence within a family, but never between microphone and desktop.
 FAMILY = {k: group[0] for group in GROUPS for k in group}
 ESC_LABELS = frozenset(FAMILY)
-for group in (WARN, range(13, 19), (349, 350), (383, 384, 385), (378, 380)):
+CLICKS = (485, 486)
+SIGNALS = (475, 476, 497)
+for group in (
+    WARN,
+    range(13, 19),
+    (349, 350),
+    (383, 384, 385),
+    (378, 380),
+    CLICKS,
+    SIGNALS,
+):
     FAMILY.update(dict.fromkeys(group, min(group)))
 SOOTHING = {77, 106, 107, 108, 283, 286, 288, 292}
 STARTLING = {6, 9, 11, 280, 281, 302, 349, 352, 353, 383, 389, 420, 435, 464}
@@ -77,7 +87,11 @@ class Ambience:
         strength = novelty**2
         if code in WARN:
             return Observation("alert", novelty, max(strength, 0.28 * weight**2))
-        if k in (19, 20, 21, 22):
+        if k in CLICKS:
+            kind = "click"
+        elif k in SIGNALS:
+            kind = "signal"
+        elif k in (19, 20, 21, 22):
             kind = "care"
         elif k in SOOTHING:
             kind = "soft"

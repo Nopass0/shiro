@@ -1,0 +1,73 @@
+{
+  "runner": "Windows embedded CPython under Wine on Linux",
+  "environment": {
+    "os": "Windows",
+    "cpu": "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD",
+    "python": "3.12.10",
+    "numpy": "2.2.6",
+    "onnxruntime": "1.24.4",
+    "threads": 1
+  },
+  "runs": [
+    {
+      "mode": "step",
+      "first": 1,
+      "batch": 4,
+      "count": 8,
+      "audio_seconds": 29.68,
+      "session_ms": 1181.912,
+      "cold_first_ms": 179.463,
+      "first_ms": {
+        "p50": 43.5465,
+        "p95": 61.5213,
+        "max": 67.1023
+      },
+      "block_ms": {
+        "p50": 72.7555,
+        "p95": 86.6602,
+        "max": 113.3273
+      },
+      "rtf_per_utterance": {
+        "p50": 0.2429,
+        "p95": 0.2654,
+        "max": 0.272
+      },
+      "rtf": 0.24111,
+      "cpu_rtf": 0.23922,
+      "rss_base_mib": 222.79,
+      "rss_session_mib": 280.43,
+      "rss_final_mib": 394.43,
+      "rss_peak_mib": 412.3
+    },
+    {
+      "mode": "fast",
+      "first": 1,
+      "batch": 4,
+      "count": 8,
+      "audio_seconds": 29.68,
+      "session_ms": 89.28,
+      "cold_first_ms": 12.8,
+      "first_ms": {
+        "p50": 11.0528,
+        "p95": 12.311,
+        "max": 12.5853
+      },
+      "block_ms": {
+        "p50": 30.958,
+        "p95": 58.3765,
+        "max": 89.9365
+      },
+      "rtf_per_utterance": {
+        "p50": 0.1031,
+        "p95": 0.1375,
+        "max": 0.1431
+      },
+      "rtf": 0.11229,
+      "cpu_rtf": 0.10916,
+      "rss_base_mib": 216.9,
+      "rss_session_mib": 260.12,
+      "rss_final_mib": 271.37,
+      "rss_peak_mib": 296.77
+    }
+  ]
+}

@@ -12,13 +12,14 @@ import re
 import time
 from collections import Counter
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 import numpy as np
 from scipy.optimize import minimize
 from scipy.sparse import csr_matrix
 from scipy.special import log_softmax, softmax
 
-from .affect import BINS, TURNS, TurnModel, angular, lexical, masked
+from .affect import BINS, NUANCES, TURNS, TurnModel, angular, lexical, masked
 from .ambience import ESC_LABELS
 from .corpus import dialogue, permitted, rows
 from .events import GROUPS, choose
@@ -120,10 +121,40 @@ def lexical_matrix(items):
     return csr_matrix((values, indices, indptr), shape=(len(items), BINS))
 
 
+def expressive_examples(data, coarse):
+    """Independent, more specific meanings plus unrelated ordinary questions."""
+    records = []
+    seen = set()
+    partitions = {s: part for s, _, part, _ in coarse}
+    for line in (data / "affect_expression.tsv").read_text("utf8").splitlines():
+        if not line or line.startswith("#"):
+            continue
+        part, label, variants = line.split("\t")
+        for phrase in variants.split("|"):
+            s = masked(phrase)
+            if (
+                not s
+                or s in seen
+                or part not in ("train", "dev", "test")
+                or (s in partitions and (part != "train" or partitions[s] != "train"))
+            ):
+                raise ValueError("duplicate or invalid expression examples")
+            records.append((s, NUANCES.index(label), part, "original"))
+            seen.add(s)
+    for s, label, part, source in coarse:
+        if (
+            s not in seen
+            and TURNS[label] in ("neutral", "explore")
+            and part not in ("test", "dev")
+        ):
+            records.append((s, 0, part, source))
+    return sorted(records, key=lambda r: len(r[0]))
+
+
 def fit(x, y, weight, penalty):
     """Class-balanced, L2-regularized multinomial regression."""
     rows = np.arange(len(y))
-    shape = (x.shape[1] + 1, len(TURNS))
+    shape = (x.shape[1] + 1, int(y.max()) + 1)
 
     def loss(params):
         m = params.reshape(shape)
@@ -149,11 +180,11 @@ def fit(x, y, weight, penalty):
     return params[:-1], params[-1]
 
 
-def quality(p, y, details=False):
+def quality(p, y, names, details=False):
     prediction = p.argmax(1)
-    confusion = np.zeros((len(TURNS), len(TURNS)), int)
+    confusion = np.zeros((len(names), len(names)), int)
     np.add.at(confusion, (y, prediction), 1)
-    y_hot = np.eye(len(TURNS))[y]
+    y_hot = np.eye(len(names))[y]
     f1 = 2.0 * np.diag(confusion) / np.maximum(1, confusion.sum(0) + confusion.sum(1))
     result = {
         "n": len(y),
@@ -163,7 +194,7 @@ def quality(p, y, details=False):
         "brier": float(np.square(p - y_hot).sum(1).mean()),
     }
     if details:
-        result.update(f1=dict(zip(TURNS, f1.tolist())), confusion=confusion.tolist())
+        result.update(f1=dict(zip(names, f1.tolist())), confusion=confusion.tolist())
     return result
 
 
@@ -185,7 +216,7 @@ def quantize(w):
     return np.rint(w / scale).astype(np.int8), scale.astype(np.float32)
 
 
-def experiment(embeddings, lex, y, split, sources, include_public):
+def experiment(embeddings, lex, y, split, sources, include_public, names):
     own = np.isin(sources, ["original", "dialogue"])
     train = (split == "train") & (own | include_public)
     dev = split == "dev"
@@ -223,9 +254,9 @@ def experiment(embeddings, lex, y, split, sources, include_public):
     }
     report = {
         "train": int(train.sum()),
-        "development": quality(predictions["joint_int8"][dev], y[dev]),
+        "development": quality(predictions["joint_int8"][dev], y[dev], names),
         "test": {
-            name: quality(p[test], y[test], name == "joint_int8")
+            name: quality(p[test], y[test], names, name == "joint_int8")
             for name, p in predictions.items()
         },
         "temperatures": {
@@ -239,10 +270,13 @@ def experiment(embeddings, lex, y, split, sources, include_public):
         if len(p):
             report[group] = {
                 "n": len(p),
-                "predicted_neutral": int((p.argmax(1) == 0).sum()),
-                "predicted_bright": int(np.isin(p.argmax(1), (1, 2)).sum()),
+                "predicted_" + names[0]: int((p.argmax(1) == 0).sum()),
                 "nll": float(np.mean(-np.log(p[:, 0]))),
             }
+            if names == TURNS:
+                report[group]["predicted_bright"] = int(
+                    np.isin(p.argmax(1), (1, 2)).sum()
+                )
     return weights, report, predictions
 
 
@@ -291,29 +325,55 @@ def estimate_discounts(cache, models):
 def train(data, base, models, out, report, external):
     start = time.perf_counter()
     records = examples(data, external)
-    text, y, split, sources = zip(*records)
-    y, split, sources = map(np.asarray, (y, split, sources))
     encoder = Meaning(base, threads=1)
-    embeddings = np.concatenate(
-        [encoder.encode(text[i : i + 32]) for i in range(0, len(text), 32)]
-    )
-    lex = lexical_matrix(text)
-    primary, full, reference = experiment(embeddings, lex, y, split, sources, True)
-    _, own, _ = experiment(embeddings, lex, y, split, sources, False)
+    primary, details = {}, {}
+    replay = []
+    for names, prefix, items in (
+        (TURNS, "", records),
+        (NUANCES, "nuance_", expressive_examples(data, records)),
+    ):
+        text, y, split, sources = zip(*items)
+        y, split, sources = map(np.asarray, (y, split, sources))
+        embeddings = np.concatenate(
+            [encoder.encode(text[i : i + 32]) for i in range(0, len(text), 32)]
+        )
+        lex = lexical_matrix(text)
+        weights, full, reference = experiment(
+            embeddings, lex, y, split, sources, True, names
+        )
+        _, own, _ = experiment(embeddings, lex, y, split, sources, False, names)
+        primary.update({prefix + name: value for name, value in weights.items()})
+        details[prefix] = {
+            "turns": names,
+            "sources": dict(Counter(sources[split == "train"].tolist())),
+            "with_public": full,
+            "own_only": own,
+        }
+        replay.append((prefix, text, embeddings, reference))
     primary["discounts"], audio = estimate_discounts(data / "cache", models)
     out.mkdir(parents=True, exist_ok=True)
     path = out / "affect.npz"
-    np.savez_compressed(path, **primary)
-    net = TurnModel(out)
     checks = {}
-    for name, vectors in (("joint_int8", embeddings), ("lexical", [None] * len(text))):
-        deployed = np.stack([net.predict(s, v) for s, v in zip(text, vectors)])
-        checks[name] = float(np.abs(deployed - reference[name]).max())
-        if checks[name] > 1.0e-4:
-            raise ValueError("runtime differs from training")
+    # Never rewrite an existing linked checkpoint or publish an untested one.
+    with TemporaryDirectory(dir=out) as temp:
+        staged = Path(temp) / path.name
+        np.savez_compressed(staged, **primary)
+        net = TurnModel(Path(temp))
+        for prefix, text, embeddings, reference in replay:
+            head = net.nuance if prefix else net
+            for name, vectors in (
+                ("joint_int8", embeddings),
+                ("lexical", [None] * len(text)),
+            ):
+                deployed = np.stack([head.predict(s, v) for s, v in zip(text, vectors)])
+                error = float(np.abs(deployed - reference[name]).max())
+                checks[prefix + name] = error
+                if error > 1.0e-4:
+                    raise ValueError("runtime differs from training")
+        staged.replace(path)
     record = {
-        "turns": TURNS,
-        "sources": dict(Counter(sources[split == "train"].tolist())),
+        **details[""],
+        "nuance": details["nuance_"],
         "lexical_bins": BINS,
         "semantic_dimension": 312,
         "l2": 0.12,
@@ -321,8 +381,6 @@ def train(data, base, models, out, report, external):
         "model_bytes": path.stat().st_size,
         "values": sum(a.size for a in primary.values()),
         "runtime_max_abs_error": checks,
-        "with_public": full,
-        "own_only": own,
         "sound": audio,
         "seconds": round(time.perf_counter() - start, 3),
     }
@@ -331,8 +389,9 @@ def train(data, base, models, out, report, external):
         json.dumps(record, indent=2, allow_nan=False) + "\n", encoding="utf8"
     )
     print(record["sources"], record["model_bytes"], record["seconds"], flush=True)
-    print("development", full["development"])
-    print("weights", full["temperatures"])
+    for name, trained in details.items():
+        print(name or "coarse", "development", trained["with_public"]["development"])
+        print("weights", trained["with_public"]["temperatures"])
     print("sound", audio)
 
 
