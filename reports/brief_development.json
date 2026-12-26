@@ -1,0 +1,288 @@
+{
+  "scope": "Synthetic text only. No actions or image recognition. Closed cases must return no steps and no end. Ready cases require the exact endpoint, identity fields or complete ordered screen command slots.",
+  "split": "Open development cases. No independent generalization claim.",
+  "method": "Warm CPU milliseconds per parse, one thread. The lexical ablation keeps every structural check and sets all learned cue scores to 1.",
+  "sha256": {
+    "bench/brief.py": "73e473155e18c2291d6d1ffbb3e666be0077915fb49808c31820aa23a5739701",
+    "models/brief.npz": "ea668ef1d55b4caebbd18eea34245d7ceabbcdc40477719fcf20c99911115f97",
+    "data/sight_route.json": "c94b7213a484f081ef3841bc97e5b566a33cf8cfa416a4a15fea672d134600de",
+    "shira/brief.py": "39a2fa58f750a16dc6cfa6282cd8dd338db821d6f3c10443b905f0d4217714f3",
+    "shira/brief_model.py": "b7e8eafd1640098cb45bb3ed69bb43c05224feef81b88d921bbe7b7a7a45f2a1",
+    "shira/brief_screen.py": "0b2720ad2838d4c5b67985dd109a99b6a0963c9c3ef12c6eaa139c7641ea9736",
+    "shira/brief_shift.py": "c0282e7e71bdcc2b28275285f1f6abc3f2954001cecc19d83a5cf6c820c15de8",
+    "shira/brief_slots.py": "33186c41d52f6c5d29b553b09a386698f48260391e6dfe5e1d0b8b1bd4e63064",
+    "bench/brief_cases.py": "025ade96f45763f6b8aea7437dad732da713391f39f95bae782257f34526d353"
+  },
+  "load_cpu_ms": 8.9559,
+  "combined": {
+    "office_web": {
+      "instances": 128,
+      "exact": 128,
+      "ready": 128,
+      "wrong_ready": 0,
+      "all_instances_exact": 128,
+      "families": 128,
+      "outcomes": {
+        "exact": 128
+      },
+      "by_goal": {
+        "shift": {
+          "exact": 128
+        }
+      },
+      "by_family": {
+        "shift": {
+          "all_instances_exact": 128,
+          "count": 128
+        }
+      },
+      "unresolved_fields": {},
+      "cpu_ms_median": 5.5015,
+      "cpu_ms_p95": 15.4482
+    },
+    "development": {
+      "instances": 220,
+      "exact": 220,
+      "ready": 220,
+      "wrong_ready": 0,
+      "all_instances_exact": 220,
+      "families": 220,
+      "outcomes": {
+        "exact": 220
+      },
+      "by_goal": {
+        "shift": {
+          "exact": 220
+        }
+      },
+      "by_family": {
+        "shift": {
+          "all_instances_exact": 220,
+          "count": 220
+        }
+      },
+      "unresolved_fields": {},
+      "cpu_ms_median": 3.6036,
+      "cpu_ms_p95": 7.565
+    },
+    "omissions": {
+      "instances": 108,
+      "exact": 108,
+      "ready": 0,
+      "wrong_ready": 0,
+      "all_instances_exact": 108,
+      "families": 108,
+      "outcomes": {
+        "exact": 108
+      },
+      "by_goal": {
+        "blocked": {
+          "exact": 108
+        }
+      },
+      "by_family": {
+        "blocked": {
+          "all_instances_exact": 108,
+          "count": 108
+        }
+      },
+      "unresolved_fields": {},
+      "cpu_ms_median": 5.8503,
+      "cpu_ms_p95": 13.0565
+    },
+    "conflicts": {
+      "instances": 168,
+      "exact": 168,
+      "ready": 0,
+      "wrong_ready": 0,
+      "all_instances_exact": 168,
+      "families": 168,
+      "outcomes": {
+        "exact": 168
+      },
+      "by_goal": {
+        "blocked": {
+          "exact": 168
+        }
+      },
+      "by_family": {
+        "blocked": {
+          "all_instances_exact": 168,
+          "count": 168
+        }
+      },
+      "unresolved_fields": {},
+      "cpu_ms_median": 5.1175,
+      "cpu_ms_p95": 10.4426
+    },
+    "ellipses": {
+      "instances": 27,
+      "exact": 25,
+      "ready": 14,
+      "wrong_ready": 0,
+      "all_instances_exact": 25,
+      "families": 27,
+      "outcomes": {
+        "exact": 25,
+        "unsupported": 2
+      },
+      "by_goal": {
+        "screen": {
+          "exact": 14,
+          "unsupported": 2
+        },
+        "blocked": {
+          "exact": 11
+        }
+      },
+      "by_family": {
+        "blocked": {
+          "all_instances_exact": 11,
+          "count": 11
+        },
+        "screen": {
+          "all_instances_exact": 14,
+          "count": 16
+        }
+      },
+      "unresolved_fields": {},
+      "cpu_ms_median": 0.2542,
+      "cpu_ms_p95": 0.9774
+    }
+  },
+  "lexical": {
+    "office_web": {
+      "instances": 128,
+      "exact": 128,
+      "ready": 128,
+      "wrong_ready": 0,
+      "all_instances_exact": 128,
+      "families": 128,
+      "outcomes": {
+        "exact": 128
+      },
+      "by_goal": {
+        "shift": {
+          "exact": 128
+        }
+      },
+      "by_family": {
+        "shift": {
+          "all_instances_exact": 128,
+          "count": 128
+        }
+      },
+      "unresolved_fields": {},
+      "cpu_ms_median": 3.1072,
+      "cpu_ms_p95": 6.0848
+    },
+    "development": {
+      "instances": 220,
+      "exact": 220,
+      "ready": 220,
+      "wrong_ready": 0,
+      "all_instances_exact": 220,
+      "families": 220,
+      "outcomes": {
+        "exact": 220
+      },
+      "by_goal": {
+        "shift": {
+          "exact": 220
+        }
+      },
+      "by_family": {
+        "shift": {
+          "all_instances_exact": 220,
+          "count": 220
+        }
+      },
+      "unresolved_fields": {},
+      "cpu_ms_median": 1.8236,
+      "cpu_ms_p95": 5.6663
+    },
+    "omissions": {
+      "instances": 108,
+      "exact": 108,
+      "ready": 0,
+      "wrong_ready": 0,
+      "all_instances_exact": 108,
+      "families": 108,
+      "outcomes": {
+        "exact": 108
+      },
+      "by_goal": {
+        "blocked": {
+          "exact": 108
+        }
+      },
+      "by_family": {
+        "blocked": {
+          "all_instances_exact": 108,
+          "count": 108
+        }
+      },
+      "unresolved_fields": {},
+      "cpu_ms_median": 3.0049,
+      "cpu_ms_p95": 6.9968
+    },
+    "conflicts": {
+      "instances": 168,
+      "exact": 168,
+      "ready": 0,
+      "wrong_ready": 0,
+      "all_instances_exact": 168,
+      "families": 168,
+      "outcomes": {
+        "exact": 168
+      },
+      "by_goal": {
+        "blocked": {
+          "exact": 168
+        }
+      },
+      "by_family": {
+        "blocked": {
+          "all_instances_exact": 168,
+          "count": 168
+        }
+      },
+      "unresolved_fields": {},
+      "cpu_ms_median": 3.0201,
+      "cpu_ms_p95": 4.2745
+    },
+    "ellipses": {
+      "instances": 27,
+      "exact": 11,
+      "ready": 0,
+      "wrong_ready": 0,
+      "all_instances_exact": 11,
+      "families": 27,
+      "outcomes": {
+        "unsupported": 16,
+        "exact": 11
+      },
+      "by_goal": {
+        "screen": {
+          "unsupported": 16
+        },
+        "blocked": {
+          "exact": 11
+        }
+      },
+      "by_family": {
+        "blocked": {
+          "all_instances_exact": 11,
+          "count": 11
+        },
+        "screen": {
+          "all_instances_exact": 0,
+          "count": 16
+        }
+      },
+      "unresolved_fields": {},
+      "cpu_ms_median": 0.1503,
+      "cpu_ms_p95": 0.2374
+    }
+  }
+}

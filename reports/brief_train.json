@@ -1,0 +1,77 @@
+{
+  "method": "Synthetic templates. Hold out source patterns for development. Refit on all training templates before the full challenge.",
+  "sha256": {
+    "data/brief_training.tsv": "46179092cdf2248883cfbad6d4ec6309b5285e41ef4281ff8d118de61ec286af",
+    "shira/brief_model.py": "b7e8eafd1640098cb45bb3ed69bb43c05224feef81b88d921bbe7b7a7a45f2a1",
+    "bench/train_brief.py": "3afd283d33e55d518ddcbac0cf9c9e0e74ea857951b774098055e390a0731df1",
+    "model": "ea668ef1d55b4caebbd18eea34245d7ceabbcdc40477719fcf20c99911115f97"
+  },
+  "seed": 5193,
+  "authored": 518,
+  "development_authored": 101,
+  "development": [
+    {
+      "rows": 143,
+      "all_labels_correct": 71,
+      "threshold": 0.2,
+      "micro_precision": 0.64754,
+      "micro_recall": 0.91329,
+      "micro_f1": 0.75779
+    },
+    {
+      "rows": 143,
+      "all_labels_correct": 89,
+      "threshold": 0.35,
+      "micro_precision": 0.77041,
+      "micro_recall": 0.87283,
+      "micro_f1": 0.81843
+    },
+    {
+      "rows": 143,
+      "all_labels_correct": 94,
+      "threshold": 0.5,
+      "micro_precision": 0.81921,
+      "micro_recall": 0.83815,
+      "micro_f1": 0.82857
+    },
+    {
+      "rows": 143,
+      "all_labels_correct": 87,
+      "threshold": 0.65,
+      "micro_precision": 0.85256,
+      "micro_recall": 0.76879,
+      "micro_f1": 0.80851
+    },
+    {
+      "rows": 143,
+      "all_labels_correct": 79,
+      "threshold": 0.8,
+      "micro_precision": 0.86861,
+      "micro_recall": 0.68786,
+      "micro_f1": 0.76774
+    }
+  ],
+  "development_with_pairs": {
+    "rows": 303,
+    "all_labels_correct": 120,
+    "threshold": 0.5,
+    "micro_precision": 0.8516,
+    "micro_recall": 0.642,
+    "micro_f1": 0.73209
+  },
+  "tags": 32,
+  "buckets": 16384,
+  "sample_mix_attempts": 1400,
+  "fitted": {
+    "rows": 1835,
+    "all_labels_correct": 1835,
+    "threshold": 0.5,
+    "micro_precision": 1.0,
+    "micro_recall": 1.0,
+    "micro_f1": 1.0
+  },
+  "bytes": 178462,
+  "max_probability_error": 0.003706,
+  "top_tag_parity": 1828,
+  "cpu_seconds": 3.739
+}

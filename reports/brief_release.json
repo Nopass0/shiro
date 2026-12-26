@@ -1,0 +1,524 @@
+{
+  "development": {
+    "scope": "Synthetic text only. No actions or image recognition. Closed cases must return no steps and no end. Ready cases require the exact endpoint, identity fields or complete ordered screen command slots.",
+    "split": "Open development cases. No independent generalization claim.",
+    "method": "Warm CPU milliseconds per parse, one thread. The lexical ablation keeps every structural check and sets all learned cue scores to 1.",
+    "sha256": {
+      "bench/brief.py": "4be01945ffcf6f3f96f0a67713633b814d14914878e6b37172aee1db040eae78",
+      "models/brief.npz": "ea668ef1d55b4caebbd18eea34245d7ceabbcdc40477719fcf20c99911115f97",
+      "data/sight_route.json": "c94b7213a484f081ef3841bc97e5b566a33cf8cfa416a4a15fea672d134600de",
+      "shira/brief.py": "39a2fa58f750a16dc6cfa6282cd8dd338db821d6f3c10443b905f0d4217714f3",
+      "shira/brief_model.py": "b7e8eafd1640098cb45bb3ed69bb43c05224feef81b88d921bbe7b7a7a45f2a1",
+      "shira/brief_screen.py": "0b2720ad2838d4c5b67985dd109a99b6a0963c9c3ef12c6eaa139c7641ea9736",
+      "shira/brief_shift.py": "e98d65ba394be95d7b9f84d00c4f73130838d3d07f63e4481419a1873e4685e9",
+      "shira/brief_slots.py": "3932f3d397a725bbd754f6f918bfac52230d0209560deea0896453d5f1e28166",
+      "bench/brief_cases.py": "025ade96f45763f6b8aea7437dad732da713391f39f95bae782257f34526d353"
+    },
+    "load_cpu_ms": 6.7365,
+    "combined": {
+      "office_web": {
+        "instances": 128,
+        "exact": 128,
+        "ready": 128,
+        "wrong_ready": 0,
+        "all_instances_exact": 128,
+        "families": 128,
+        "outcomes": {
+          "exact": 128
+        },
+        "by_goal": {
+          "shift": {
+            "exact": 128
+          }
+        },
+        "by_family": {
+          "shift": {
+            "all_instances_exact": 128,
+            "count": 128
+          }
+        },
+        "unresolved_fields": {},
+        "cpu_ms_median": 5.6047,
+        "cpu_ms_p95": 13.0511
+      },
+      "development": {
+        "instances": 220,
+        "exact": 220,
+        "ready": 220,
+        "wrong_ready": 0,
+        "all_instances_exact": 220,
+        "families": 220,
+        "outcomes": {
+          "exact": 220
+        },
+        "by_goal": {
+          "shift": {
+            "exact": 220
+          }
+        },
+        "by_family": {
+          "shift": {
+            "all_instances_exact": 220,
+            "count": 220
+          }
+        },
+        "unresolved_fields": {},
+        "cpu_ms_median": 3.8886,
+        "cpu_ms_p95": 15.3976
+      },
+      "omissions": {
+        "instances": 108,
+        "exact": 108,
+        "ready": 0,
+        "wrong_ready": 0,
+        "all_instances_exact": 108,
+        "families": 108,
+        "outcomes": {
+          "exact": 108
+        },
+        "by_goal": {
+          "blocked": {
+            "exact": 108
+          }
+        },
+        "by_family": {
+          "blocked": {
+            "all_instances_exact": 108,
+            "count": 108
+          }
+        },
+        "unresolved_fields": {},
+        "cpu_ms_median": 5.0219,
+        "cpu_ms_p95": 8.8001
+      },
+      "conflicts": {
+        "instances": 168,
+        "exact": 168,
+        "ready": 0,
+        "wrong_ready": 0,
+        "all_instances_exact": 168,
+        "families": 168,
+        "outcomes": {
+          "exact": 168
+        },
+        "by_goal": {
+          "blocked": {
+            "exact": 168
+          }
+        },
+        "by_family": {
+          "blocked": {
+            "all_instances_exact": 168,
+            "count": 168
+          }
+        },
+        "unresolved_fields": {},
+        "cpu_ms_median": 5.284,
+        "cpu_ms_p95": 7.7543
+      },
+      "ellipses": {
+        "instances": 27,
+        "exact": 25,
+        "ready": 14,
+        "wrong_ready": 0,
+        "all_instances_exact": 25,
+        "families": 27,
+        "outcomes": {
+          "exact": 25,
+          "unsupported": 2
+        },
+        "by_goal": {
+          "screen": {
+            "exact": 14,
+            "unsupported": 2
+          },
+          "blocked": {
+            "exact": 11
+          }
+        },
+        "by_family": {
+          "blocked": {
+            "all_instances_exact": 11,
+            "count": 11
+          },
+          "screen": {
+            "all_instances_exact": 14,
+            "count": 16
+          }
+        },
+        "unresolved_fields": {},
+        "cpu_ms_median": 0.4315,
+        "cpu_ms_p95": 2.5444
+      }
+    },
+    "lexical": {
+      "office_web": {
+        "instances": 128,
+        "exact": 128,
+        "ready": 128,
+        "wrong_ready": 0,
+        "all_instances_exact": 128,
+        "families": 128,
+        "outcomes": {
+          "exact": 128
+        },
+        "by_goal": {
+          "shift": {
+            "exact": 128
+          }
+        },
+        "by_family": {
+          "shift": {
+            "all_instances_exact": 128,
+            "count": 128
+          }
+        },
+        "unresolved_fields": {},
+        "cpu_ms_median": 2.8059,
+        "cpu_ms_p95": 3.3579
+      },
+      "development": {
+        "instances": 220,
+        "exact": 220,
+        "ready": 220,
+        "wrong_ready": 0,
+        "all_instances_exact": 220,
+        "families": 220,
+        "outcomes": {
+          "exact": 220
+        },
+        "by_goal": {
+          "shift": {
+            "exact": 220
+          }
+        },
+        "by_family": {
+          "shift": {
+            "all_instances_exact": 220,
+            "count": 220
+          }
+        },
+        "unresolved_fields": {},
+        "cpu_ms_median": 2.2982,
+        "cpu_ms_p95": 4.2147
+      },
+      "omissions": {
+        "instances": 108,
+        "exact": 108,
+        "ready": 0,
+        "wrong_ready": 0,
+        "all_instances_exact": 108,
+        "families": 108,
+        "outcomes": {
+          "exact": 108
+        },
+        "by_goal": {
+          "blocked": {
+            "exact": 108
+          }
+        },
+        "by_family": {
+          "blocked": {
+            "all_instances_exact": 108,
+            "count": 108
+          }
+        },
+        "unresolved_fields": {},
+        "cpu_ms_median": 3.0574,
+        "cpu_ms_p95": 5.1262
+      },
+      "conflicts": {
+        "instances": 168,
+        "exact": 168,
+        "ready": 0,
+        "wrong_ready": 0,
+        "all_instances_exact": 168,
+        "families": 168,
+        "outcomes": {
+          "exact": 168
+        },
+        "by_goal": {
+          "blocked": {
+            "exact": 168
+          }
+        },
+        "by_family": {
+          "blocked": {
+            "all_instances_exact": 168,
+            "count": 168
+          }
+        },
+        "unresolved_fields": {},
+        "cpu_ms_median": 3.1254,
+        "cpu_ms_p95": 7.5417
+      },
+      "ellipses": {
+        "instances": 27,
+        "exact": 11,
+        "ready": 0,
+        "wrong_ready": 0,
+        "all_instances_exact": 11,
+        "families": 27,
+        "outcomes": {
+          "unsupported": 16,
+          "exact": 11
+        },
+        "by_goal": {
+          "screen": {
+            "unsupported": 16
+          },
+          "blocked": {
+            "exact": 11
+          }
+        },
+        "by_family": {
+          "blocked": {
+            "all_instances_exact": 11,
+            "count": 11
+          },
+          "screen": {
+            "all_instances_exact": 0,
+            "count": 16
+          }
+        },
+        "unresolved_fields": {},
+        "cpu_ms_median": 0.1514,
+        "cpu_ms_p95": 0.2791
+      }
+    }
+  },
+  "revisited": {
+    "scope": "Synthetic text only. No actions or image recognition. Closed cases must return no steps and no end. Ready cases require the exact endpoint, identity fields or complete ordered screen command slots.",
+    "split": "First challenge revisited after error analysis. Development evidence only.",
+    "method": "Warm CPU milliseconds per parse, one thread. The lexical ablation keeps every structural check and sets all learned cue scores to 1.",
+    "sha256": {
+      "bench/brief.py": "4be01945ffcf6f3f96f0a67713633b814d14914878e6b37172aee1db040eae78",
+      "models/brief.npz": "ea668ef1d55b4caebbd18eea34245d7ceabbcdc40477719fcf20c99911115f97",
+      "data/sight_route.json": "c94b7213a484f081ef3841bc97e5b566a33cf8cfa416a4a15fea672d134600de",
+      "shira/brief.py": "39a2fa58f750a16dc6cfa6282cd8dd338db821d6f3c10443b905f0d4217714f3",
+      "shira/brief_model.py": "b7e8eafd1640098cb45bb3ed69bb43c05224feef81b88d921bbe7b7a7a45f2a1",
+      "shira/brief_screen.py": "0b2720ad2838d4c5b67985dd109a99b6a0963c9c3ef12c6eaa139c7641ea9736",
+      "shira/brief_shift.py": "e98d65ba394be95d7b9f84d00c4f73130838d3d07f63e4481419a1873e4685e9",
+      "shira/brief_slots.py": "3932f3d397a725bbd754f6f918bfac52230d0209560deea0896453d5f1e28166",
+      "bench/brief_cases.py": "025ade96f45763f6b8aea7437dad732da713391f39f95bae782257f34526d353",
+      "reports/brief_split.json": "c26e4736ea62f59f9b7ebedec264954606405d166bc85cbb4a4892c4cb44eb82",
+      "data/brief_challenge.json": "c9592d10f09ac590975d151f07a8bdd7d2e3ff730d14646337d6f3bdfdd1ec92"
+    },
+    "load_cpu_ms": 6.7947,
+    "combined": {
+      "challenge": {
+        "instances": 256,
+        "exact": 256,
+        "ready": 139,
+        "wrong_ready": 0,
+        "all_instances_exact": 85,
+        "families": 85,
+        "outcomes": {
+          "exact": 256
+        },
+        "by_goal": {
+          "shift": {
+            "exact": 126
+          },
+          "ask": {
+            "exact": 41
+          },
+          "blocked": {
+            "exact": 76
+          },
+          "screen": {
+            "exact": 13
+          }
+        },
+        "by_family": {
+          "ask": {
+            "all_instances_exact": 11,
+            "count": 11
+          },
+          "blocked": {
+            "all_instances_exact": 28,
+            "count": 28
+          },
+          "screen": {
+            "all_instances_exact": 13,
+            "count": 13
+          },
+          "shift": {
+            "all_instances_exact": 33,
+            "count": 33
+          }
+        },
+        "unresolved_fields": {},
+        "cpu_ms_median": 1.542,
+        "cpu_ms_p95": 7.2224
+      }
+    },
+    "lexical": {
+      "challenge": {
+        "instances": 256,
+        "exact": 256,
+        "ready": 139,
+        "wrong_ready": 0,
+        "all_instances_exact": 85,
+        "families": 85,
+        "outcomes": {
+          "exact": 256
+        },
+        "by_goal": {
+          "shift": {
+            "exact": 126
+          },
+          "ask": {
+            "exact": 41
+          },
+          "blocked": {
+            "exact": 76
+          },
+          "screen": {
+            "exact": 13
+          }
+        },
+        "by_family": {
+          "ask": {
+            "all_instances_exact": 11,
+            "count": 11
+          },
+          "blocked": {
+            "all_instances_exact": 28,
+            "count": 28
+          },
+          "screen": {
+            "all_instances_exact": 13,
+            "count": 13
+          },
+          "shift": {
+            "all_instances_exact": 33,
+            "count": 33
+          }
+        },
+        "unresolved_fields": {},
+        "cpu_ms_median": 0.675,
+        "cpu_ms_p95": 3.6411
+      }
+    }
+  },
+  "transfer": {
+    "scope": "Synthetic text only. No actions or image recognition. Closed cases must return no steps and no end. Ready cases require the exact endpoint, identity fields or complete ordered screen command slots.",
+    "split": "Second challenge revisited after error analysis. Development evidence only. Every parameterized wording must pass for all names for template credit.",
+    "method": "Warm CPU milliseconds per parse, one thread. The lexical ablation keeps every structural check and sets all learned cue scores to 1.",
+    "sha256": {
+      "bench/brief.py": "4be01945ffcf6f3f96f0a67713633b814d14914878e6b37172aee1db040eae78",
+      "models/brief.npz": "ea668ef1d55b4caebbd18eea34245d7ceabbcdc40477719fcf20c99911115f97",
+      "data/sight_route.json": "c94b7213a484f081ef3841bc97e5b566a33cf8cfa416a4a15fea672d134600de",
+      "shira/brief.py": "39a2fa58f750a16dc6cfa6282cd8dd338db821d6f3c10443b905f0d4217714f3",
+      "shira/brief_model.py": "b7e8eafd1640098cb45bb3ed69bb43c05224feef81b88d921bbe7b7a7a45f2a1",
+      "shira/brief_screen.py": "0b2720ad2838d4c5b67985dd109a99b6a0963c9c3ef12c6eaa139c7641ea9736",
+      "shira/brief_shift.py": "e98d65ba394be95d7b9f84d00c4f73130838d3d07f63e4481419a1873e4685e9",
+      "shira/brief_slots.py": "3932f3d397a725bbd754f6f918bfac52230d0209560deea0896453d5f1e28166",
+      "bench/brief_cases.py": "025ade96f45763f6b8aea7437dad732da713391f39f95bae782257f34526d353",
+      "reports/brief_transfer_split.json": "7d2493211055ba2c908c9c64c48bd31077ee6ad812d8d97fb68e9d68e453e7cb",
+      "data/brief_transfer.json": "e5a9a1cdfdb818892ac3fe85202965a43c0fb3bed1d63250cceb3eea12501b80"
+    },
+    "load_cpu_ms": 6.6582,
+    "combined": {
+      "transfer": {
+        "instances": 175,
+        "exact": 171,
+        "ready": 83,
+        "wrong_ready": 0,
+        "all_instances_exact": 57,
+        "families": 58,
+        "outcomes": {
+          "exact": 171,
+          "unresolved": 4
+        },
+        "by_goal": {
+          "shift": {
+            "exact": 73,
+            "unresolved": 4
+          },
+          "ask": {
+            "exact": 32
+          },
+          "blocked": {
+            "exact": 56
+          },
+          "screen": {
+            "exact": 10
+          }
+        },
+        "by_family": {
+          "ask": {
+            "all_instances_exact": 8,
+            "count": 8
+          },
+          "blocked": {
+            "all_instances_exact": 20,
+            "count": 20
+          },
+          "screen": {
+            "all_instances_exact": 10,
+            "count": 10
+          },
+          "shift": {
+            "all_instances_exact": 19,
+            "count": 20
+          }
+        },
+        "unresolved_fields": {
+          "attachments": 4
+        },
+        "cpu_ms_median": 1.0412,
+        "cpu_ms_p95": 7.6047
+      }
+    },
+    "lexical": {
+      "transfer": {
+        "instances": 175,
+        "exact": 175,
+        "ready": 87,
+        "wrong_ready": 0,
+        "all_instances_exact": 58,
+        "families": 58,
+        "outcomes": {
+          "exact": 175
+        },
+        "by_goal": {
+          "shift": {
+            "exact": 77
+          },
+          "ask": {
+            "exact": 32
+          },
+          "blocked": {
+            "exact": 56
+          },
+          "screen": {
+            "exact": 10
+          }
+        },
+        "by_family": {
+          "ask": {
+            "all_instances_exact": 8,
+            "count": 8
+          },
+          "blocked": {
+            "all_instances_exact": 20,
+            "count": 20
+          },
+          "screen": {
+            "all_instances_exact": 10,
+            "count": 10
+          },
+          "shift": {
+            "all_instances_exact": 20,
+            "count": 20
+          }
+        },
+        "unresolved_fields": {},
+        "cpu_ms_median": 0.7103,
+        "cpu_ms_p95": 2.6542
+      }
+    }
+  }
+}

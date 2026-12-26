@@ -1,0 +1,149 @@
+{
+  "scope": "Synthetic text only. No actions or image recognition. Closed cases must return no steps and no end. Ready cases require the exact endpoint, identity fields or complete ordered screen command slots.",
+  "split": "Second authored challenge with correlated name substitutions. Every parameterized wording must pass for all names for template credit. The author had access to first-challenge aggregate metrics.",
+  "method": "Warm CPU milliseconds per parse, one thread. The lexical ablation keeps every structural check and sets all learned cue scores to 1.",
+  "sha256": {
+    "bench/brief.py": "73e473155e18c2291d6d1ffbb3e666be0077915fb49808c31820aa23a5739701",
+    "models/brief.npz": "ea668ef1d55b4caebbd18eea34245d7ceabbcdc40477719fcf20c99911115f97",
+    "data/sight_route.json": "c94b7213a484f081ef3841bc97e5b566a33cf8cfa416a4a15fea672d134600de",
+    "shira/brief.py": "39a2fa58f750a16dc6cfa6282cd8dd338db821d6f3c10443b905f0d4217714f3",
+    "shira/brief_model.py": "b7e8eafd1640098cb45bb3ed69bb43c05224feef81b88d921bbe7b7a7a45f2a1",
+    "shira/brief_screen.py": "0b2720ad2838d4c5b67985dd109a99b6a0963c9c3ef12c6eaa139c7641ea9736",
+    "shira/brief_shift.py": "c0282e7e71bdcc2b28275285f1f6abc3f2954001cecc19d83a5cf6c820c15de8",
+    "shira/brief_slots.py": "33186c41d52f6c5d29b553b09a386698f48260391e6dfe5e1d0b8b1bd4e63064",
+    "bench/brief_cases.py": "025ade96f45763f6b8aea7437dad732da713391f39f95bae782257f34526d353",
+    "reports/brief_transfer_split.json": "7d2493211055ba2c908c9c64c48bd31077ee6ad812d8d97fb68e9d68e453e7cb",
+    "data/brief_transfer.json": "e5a9a1cdfdb818892ac3fe85202965a43c0fb3bed1d63250cceb3eea12501b80"
+  },
+  "load_cpu_ms": 12.9315,
+  "combined": {
+    "transfer": {
+      "instances": 175,
+      "exact": 131,
+      "ready": 51,
+      "wrong_ready": 8,
+      "all_instances_exact": 47,
+      "families": 58,
+      "outcomes": {
+        "unresolved": 28,
+        "unsupported": 8,
+        "exact": 131,
+        "wrong_variables": 4,
+        "overrun": 4
+      },
+      "by_goal": {
+        "shift": {
+          "unresolved": 28,
+          "unsupported": 8,
+          "exact": 33,
+          "wrong_variables": 4,
+          "overrun": 4
+        },
+        "ask": {
+          "exact": 32
+        },
+        "blocked": {
+          "exact": 56
+        },
+        "screen": {
+          "exact": 10
+        }
+      },
+      "by_family": {
+        "ask": {
+          "all_instances_exact": 8,
+          "count": 8
+        },
+        "blocked": {
+          "all_instances_exact": 20,
+          "count": 20
+        },
+        "screen": {
+          "all_instances_exact": 10,
+          "count": 10
+        },
+        "shift": {
+          "all_instances_exact": 9,
+          "count": 20
+        }
+      },
+      "unresolved_fields": {
+        "order": 12,
+        "scope": 4,
+        "book": 4,
+        "report": 4,
+        "sender": 4,
+        "group": 1,
+        "attachments": 4,
+        "newest": 4
+      },
+      "cpu_ms_median": 1.4096,
+      "cpu_ms_p95": 6.4825
+    }
+  },
+  "lexical": {
+    "transfer": {
+      "instances": 175,
+      "exact": 131,
+      "ready": 51,
+      "wrong_ready": 8,
+      "all_instances_exact": 47,
+      "families": 58,
+      "outcomes": {
+        "unresolved": 28,
+        "unsupported": 8,
+        "exact": 131,
+        "wrong_variables": 4,
+        "overrun": 4
+      },
+      "by_goal": {
+        "shift": {
+          "unresolved": 28,
+          "unsupported": 8,
+          "exact": 33,
+          "wrong_variables": 4,
+          "overrun": 4
+        },
+        "ask": {
+          "exact": 32
+        },
+        "blocked": {
+          "exact": 56
+        },
+        "screen": {
+          "exact": 10
+        }
+      },
+      "by_family": {
+        "ask": {
+          "all_instances_exact": 8,
+          "count": 8
+        },
+        "blocked": {
+          "all_instances_exact": 20,
+          "count": 20
+        },
+        "screen": {
+          "all_instances_exact": 10,
+          "count": 10
+        },
+        "shift": {
+          "all_instances_exact": 9,
+          "count": 20
+        }
+      },
+      "unresolved_fields": {
+        "order": 12,
+        "scope": 4,
+        "book": 4,
+        "report": 4,
+        "sender": 4,
+        "group": 1,
+        "attachments": 4,
+        "newest": 4
+      },
+      "cpu_ms_median": 0.8472,
+      "cpu_ms_p95": 3.4573
+    }
+  }
+}
