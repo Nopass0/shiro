@@ -216,6 +216,19 @@ def run(a):
                         + 1.75 * bands[3]
                     )
                     extra.extend(bands)
+                if a.colour:
+                    from .wave_colour import colour
+
+                    measured = colour(voc, pair)
+                    loss = loss + a.colour * (
+                        0.065 * measured[0]
+                        + 0.065 * measured[1]
+                        + 0.040 * measured[2]
+                        + 4.25 * measured[3]
+                        + 0.065 * measured[4]
+                        + 0.18 * measured[5]
+                    )
+                    extra.extend(measured)
             if a.interleave:
                 ripple = interleaving(real, fake, mask)
                 loss = loss + a.interleave * ripple
@@ -308,10 +321,11 @@ def main():
     p.add_argument("--wave", type=float, default=0.0)
     p.add_argument("--vocos", type=Path, default=Path("data/raw/f5"))
     p.add_argument("--range-loss", type=float, default=0.0)
+    p.add_argument("--colour", type=float, default=0.0)
     p.add_argument("--interleave", type=float, default=0.0)
     args = p.parse_args()
-    if args.range_loss and not args.wave:
-        p.error("--range-loss requires --wave")
+    if (args.range_loss or args.colour) and not args.wave:
+        p.error("--range-loss and --colour require --wave")
     run(args)
 
 
