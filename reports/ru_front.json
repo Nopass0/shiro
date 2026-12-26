@@ -1,0 +1,189 @@
+{
+  "accent_sha256": "3612fcf980eb19ee96ce0be4ba633357acb0bed19b200a98bbb54ec205de1f0f",
+  "module_sha256": "c7afbb5438c0b9a7fe76e1e9ee834cbd89472f3fce1132211cc6799db25097c1",
+  "metric": "Strict word order, punctuation and endings. Automatic accent marks ignored except for the accent group.",
+  "reserved": {
+    "units": {
+      "n": 48,
+      "before_exact": 3,
+      "after_exact": 48
+    },
+    "agreement": {
+      "n": 24,
+      "before_exact": 18,
+      "after_exact": 24
+    },
+    "case": {
+      "n": 12,
+      "before_exact": 0,
+      "after_exact": 12
+    },
+    "numeric_notation": {
+      "n": 13,
+      "before_exact": 2,
+      "after_exact": 13
+    },
+    "notations": {
+      "n": 11,
+      "before_exact": 2,
+      "after_exact": 11
+    },
+    "accents": {
+      "n": 13,
+      "before_exact": 2,
+      "after_exact": 13
+    }
+  },
+  "total": {
+    "n": 121,
+    "before_exact": 27,
+    "after_exact": 121
+  },
+  "secondary_utterances": {
+    "n": 24,
+    "before_exact": 3,
+    "after_exact": 24
+  },
+  "project": {
+    "voice_phrases.tsv": {
+      "n": 101,
+      "identical": 101,
+      "valid": 101,
+      "idempotent": 101,
+      "over_128_before": 0,
+      "over_128_after": 0,
+      "max_chars_after": 66
+    },
+    "dialogue.tsv": {
+      "n": 57,
+      "identical": 53,
+      "valid": 57,
+      "idempotent": 57,
+      "over_128_before": 0,
+      "over_128_after": 0,
+      "max_chars_after": 125
+    },
+    "lines.json": {
+      "n": 38,
+      "identical": 38,
+      "valid": 38,
+      "idempotent": 38,
+      "over_128_before": 0,
+      "over_128_after": 0,
+      "max_chars_after": 70
+    },
+    "interface_literals": {
+      "n": 725,
+      "identical": 700,
+      "valid": 725,
+      "idempotent": 725,
+      "over_128_before": 5,
+      "over_128_after": 4,
+      "max_chars_after": 176
+    }
+  },
+  "warm_cpu": {
+    "base": {
+      "median_us": 6.785,
+      "p95_us": 24.011
+    },
+    "new": {
+      "median_us": 23.56,
+      "p95_us": 115.692
+    }
+  },
+  "speech": {
+    "method": "Paired VITS / T-One. Same neutral style and seeds 317+i. Diagnostic only, not a test of the new student's speech or stress fidelity.",
+    "n": 24,
+    "sha256": {
+      "say.onnx": "0abe006cad4b0d5fa15a81902a942bc8595071111f97119c8cb7635f84e86708",
+      "wave.onnx": "94800fe8b957268b7b6d8773647b0a9e6f98a4e2a9abf1801f86a20c6eb94cc0",
+      "tone.onnx": "707e4a282d5036304a0b8603ad83945840c3075f53c49911ef88c19bcc5a7d52"
+    },
+    "before": {
+      "words": 93,
+      "errors": 31,
+      "wer": 0.33333,
+      "empty": 0,
+      "seconds": 65.842
+    },
+    "after": {
+      "words": 93,
+      "errors": 12,
+      "wer": 0.12903,
+      "empty": 0,
+      "seconds": 67.826
+    }
+  },
+  "first_pass": {
+    "explanation": "Each sample was scored before its respective fix. Top-level results are regression runs on the same examples after the fixes.",
+    "lexical": {
+      "n": 121,
+      "before_exact": 27,
+      "after_exact": 120,
+      "issue": "Unknown abbreviated magnitude",
+      "groups": {
+        "units": {
+          "n": 48,
+          "before_exact": 3,
+          "after_exact": 48
+        },
+        "agreement": {
+          "n": 24,
+          "before_exact": 18,
+          "after_exact": 24
+        },
+        "case": {
+          "n": 12,
+          "before_exact": 0,
+          "after_exact": 11
+        },
+        "numeric_notation": {
+          "n": 13,
+          "before_exact": 2,
+          "after_exact": 13
+        },
+        "notations": {
+          "n": 11,
+          "before_exact": 2,
+          "after_exact": 11
+        },
+        "accents": {
+          "n": 13,
+          "before_exact": 2,
+          "after_exact": 13
+        }
+      }
+    },
+    "utterances": {
+      "module_sha256": "05baa162fca68f804ff1f588cc1983f71809b5af325ee623293c4d9ace7a7adb",
+      "n": 24,
+      "before_exact": 3,
+      "after_exact": 22,
+      "issue": "Grammatical gender of unlisted regular nouns",
+      "speech": {
+        "method": "Paired VITS / T-One. Same neutral style and seeds 317+i. Diagnostic only, not a test of the new student's speech or stress fidelity.",
+        "n": 24,
+        "sha256": {
+          "say.onnx": "0abe006cad4b0d5fa15a81902a942bc8595071111f97119c8cb7635f84e86708",
+          "wave.onnx": "94800fe8b957268b7b6d8773647b0a9e6f98a4e2a9abf1801f86a20c6eb94cc0",
+          "tone.onnx": "707e4a282d5036304a0b8603ad83945840c3075f53c49911ef88c19bcc5a7d52"
+        },
+        "before": {
+          "words": 93,
+          "errors": 31,
+          "wer": 0.33333,
+          "empty": 0,
+          "seconds": 65.842
+        },
+        "after": {
+          "words": 93,
+          "errors": 14,
+          "wer": 0.15054,
+          "empty": 0,
+          "seconds": 67.794
+        }
+      }
+    }
+  }
+}
