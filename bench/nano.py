@@ -121,9 +121,14 @@ def evaluate(
             pcm = pcm.astype(np.float32) / 32768.0
         if not np.isfinite(pcm).all():
             raise ValueError("invalid audio samples")
-        elapsed_s = len(pcm) / 16000
+        sr = getattr(voice, "sample_rate", 16000)
+        elapsed_s = len(pcm) / sr
         fname = out / f"sample{i}.wav"
-        sf.write(fname, pcm, 16000)
+        sf.write(fname, pcm, sr)
+        if sr != 16000 and len(pcm):
+            from scipy.signal import resample_poly
+
+            pcm = resample_poly(pcm, 16000, sr)
         hyp = (
             listener.transcribe(np.rint(np.clip(pcm, -1, 1) * 32767).astype("<i2"))
             if len(pcm) > 3200

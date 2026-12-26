@@ -47,9 +47,9 @@ class Context(nn.Module):
 
 
 class Voice(nn.Module):
-    def __init__(self, width=192, depth=10):
+    def __init__(self, width=192, depth=10, residual=False):
         super().__init__()
-        self.config = {"width": width, "depth": depth}
+        self.config = {"width": width, "depth": depth, "residual": residual}
         h = width
         self.emb = nn.Embedding(80, h)
         self.hints = nn.Linear(12, h)
@@ -77,6 +77,10 @@ class Voice(nn.Module):
         self.flow = nn.ModuleList(
             Block(h, [1, 2, 4, 8, 1][i % 5], 0.04) for i in range(depth)
         )
+        if residual:
+            self.reinject = nn.ModuleList(
+                nn.Linear(h, h) for _ in range((depth - 1) // 3)
+            )
         self.velocity = nn.Sequential(nn.LayerNorm(h), nn.Linear(h, 200))
 
     def encode(self, ids, hints, style, valid):
@@ -96,7 +100,25 @@ class Voice(nn.Module):
         h = self.mid_norm(h) * mask[:, ::2]
         return h, self.guess(h)
 
+    def rotate(self, cond, spec, t, mask):
+        # Normalize the linear interpolant. The analytic skip below keeps
+        # the network from wasting capacity reproducing iid input noise.
+        den = (t.square() + (1 - t).square()).sqrt()
+        phase = t * self.freq
+        time = self.time(torch.cat((phase.cos(), phase.sin()), -1))
+        pos = time + self.noise(spec / den)
+        z = cond + pos
+        for k, block in enumerate(self.flow):
+            if k and k % 3 == 0:
+                z = z + self.reinject[k // 3 - 1](cond + pos)
+            z = block(z, mask)
+        return self.velocity(z)
+
     def predict(self, cond, spec, t, mask):
+        if self.config["residual"]:
+            v = self.rotate(cond, spec, t, mask)
+            d = t.square() + (1 - t).square()
+            return ((2 * t - 1) / d) * spec + v / d.sqrt()
         phase = t * self.freq
         time = self.time(torch.cat([phase.cos(), phase.sin()], -1))
         z = cond + time + self.noise(spec)
@@ -109,6 +131,12 @@ class Voice(nn.Module):
     ):
         x, d = self.encode(ids, hints, style, valid)
         cond, guess = self.condition(x, indices, phase, mask)
+        if self.config["residual"]:
+            y = (mel - guess.detach().float()) * 2
+            state = (1 - t) * noise + t * y
+            rot = self.rotate(cond, state, t, mask[:, ::2])
+            target = ((1 - t) * y - t * noise) / (t.square() + (1 - t).square()).sqrt()
+            return d, guess, rot.float() - target
         state = (1 - t) * noise + t * mel
         v = self.predict(cond, state, t, mask[:, ::2])
         return d, guess, v

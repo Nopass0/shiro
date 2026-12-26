@@ -111,9 +111,8 @@ def loss(model, batch, gen, device, training=False):
     prior = ((guess.float() - mel).abs().reshape(b, -1, 100) * mask).sum() / (
         100 * mask.sum()
     )
-    flow = ((v.float() + noise - mel).square().reshape(b, -1, 100) * mask).sum() / (
-        100 * mask.sum()
-    )
+    diff = v.float() if model.config["residual"] else v.float() + noise - mel
+    flow = (diff.square().reshape(b, -1, 100) * mask).sum() / (100 * mask.sum())
     total = flow + 0.55 * prior + 0.55 * timing + 0.18 * clock
     return torch.stack([total, flow, prior, timing, clock])
 
@@ -146,7 +145,11 @@ def train(a):
     out.mkdir(parents=True, exist_ok=True)
     start = time.monotonic()
     data, digests = batches(a.source, device, a.limit)
-    net = (load(a.init) if a.init else Voice(a.width, a.depth)).train().to(device)
+    net = (
+        (load(a.init) if a.init else Voice(a.width, a.depth, a.residual))
+        .train()
+        .to(device)
+    )
     ema = copy.deepcopy(net).eval().requires_grad_(False)
     params = list(net.parameters())
     avg = list(ema.parameters())
@@ -275,6 +278,7 @@ def main():
     )
     p.add_argument("--limit", type=int, default=0)
     p.add_argument("--init", type=Path)
+    p.add_argument("--residual", action="store_true")
     p.add_argument("--keep", type=int, nargs="*", default=[])
     train(p.parse_args())
 

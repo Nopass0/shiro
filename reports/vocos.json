@@ -1,0 +1,835 @@
+{
+  "sha256": "66d25a15c1f3d659f7dcd7b9ddaeec034adcc58aadd37c34f9805517bbdb5d84",
+  "bytes": 28359670,
+  "onnxruntime": "1.32.0",
+  "numpy": "2.5.5",
+  "threads": 1,
+  "rows": {
+    "n12": {
+      "samples": 154624,
+      "blocks": 6,
+      "snr_db": 77.118,
+      "peak_error": 6.344914436340332e-05,
+      "stream_snr_db": 167.666,
+      "stream_peak_error": 1.8044374883174896e-09,
+      "seam_error": 8.149072527885437e-10,
+      "cpu_ms": 208.04,
+      "wall_ms": 208.071,
+      "first_cpu_ms": 19.352,
+      "max_block_cpu_ms": 62.554,
+      "stream_cpu_ms": 294.373,
+      "cpu_rtf": 0.03229,
+      "stream_cpu_rtf": 0.04569,
+      "ideal_queue_deficit_ms": 0.0
+    },
+    "n12_noisy_mel": {
+      "samples": 154624,
+      "blocks": 6,
+      "snr_db": 77.489,
+      "peak_error": 6.828457117080688e-05,
+      "stream_snr_db": 166.746,
+      "stream_peak_error": 2.000888343900442e-09,
+      "seam_error": 2.9103830456733704e-10,
+      "cpu_ms": 207.809,
+      "wall_ms": 207.841,
+      "first_cpu_ms": 19.788,
+      "max_block_cpu_ms": 70.665,
+      "stream_cpu_ms": 306.519,
+      "cpu_rtf": 0.03226,
+      "stream_cpu_rtf": 0.04758,
+      "ideal_queue_deficit_ms": 0.0
+    },
+    "hello": {
+      "samples": 58880,
+      "blocks": 3,
+      "snr_db": 75.31,
+      "peak_error": 0.00021007657051086426,
+      "stream_snr_db": 127.111,
+      "stream_peak_error": 9.909272193908691e-07,
+      "seam_error": 2.2351741790771484e-08,
+      "cpu_ms": 78.67,
+      "wall_ms": 78.722,
+      "first_cpu_ms": 22.544,
+      "max_block_cpu_ms": 68.29,
+      "stream_cpu_ms": 129.672,
+      "cpu_rtf": 0.03207,
+      "stream_cpu_rtf": 0.05286,
+      "ideal_queue_deficit_ms": 0.0
+    },
+    "confirm": {
+      "samples": 72192,
+      "blocks": 4,
+      "snr_db": 74.633,
+      "peak_error": 0.00011641019955277443,
+      "stream_snr_db": 129.855,
+      "stream_peak_error": 3.129243850708008e-07,
+      "seam_error": 2.4586915969848633e-07,
+      "cpu_ms": 109.805,
+      "wall_ms": 109.838,
+      "first_cpu_ms": 18.115,
+      "max_block_cpu_ms": 114.053,
+      "stream_cpu_ms": 188.45,
+      "cpu_rtf": 0.0365,
+      "stream_cpu_rtf": 0.06265,
+      "ideal_queue_deficit_ms": 0.0
+    },
+    "ambiguous": {
+      "samples": 79360,
+      "blocks": 4,
+      "snr_db": 76.752,
+      "peak_error": 7.013976573944092e-05,
+      "stream_snr_db": 125.781,
+      "stream_peak_error": 5.513429641723633e-07,
+      "seam_error": 4.8094079829752445e-09,
+      "cpu_ms": 108.374,
+      "wall_ms": 108.366,
+      "first_cpu_ms": 22.009,
+      "max_block_cpu_ms": 65.988,
+      "stream_cpu_ms": 175.612,
+      "cpu_rtf": 0.03277,
+      "stream_cpu_rtf": 0.05311,
+      "ideal_queue_deficit_ms": 0.0
+    },
+    "aha_full": {
+      "samples": 98304,
+      "blocks": 4,
+      "snr_db": 78.078,
+      "peak_error": 0.00012953951954841614,
+      "stream_snr_db": 130.986,
+      "stream_peak_error": 8.344650268554688e-07,
+      "seam_error": 1.7695128917694092e-08,
+      "cpu_ms": 137.647,
+      "wall_ms": 137.661,
+      "first_cpu_ms": 21.441,
+      "max_block_cpu_ms": 71.331,
+      "stream_cpu_ms": 210.825,
+      "cpu_rtf": 0.03361,
+      "stream_cpu_rtf": 0.05147,
+      "ideal_queue_deficit_ms": 0.0
+    },
+    "interrupt": {
+      "samples": 86528,
+      "blocks": 4,
+      "snr_db": 78.326,
+      "peak_error": 2.807052806019783e-05,
+      "stream_snr_db": 184.076,
+      "stream_peak_error": 2.801243681460619e-10,
+      "seam_error": 4.3655745685100555e-11,
+      "cpu_ms": 122.186,
+      "wall_ms": 122.215,
+      "first_cpu_ms": 24.611,
+      "max_block_cpu_ms": 63.007,
+      "stream_cpu_ms": 182.773,
+      "cpu_rtf": 0.03389,
+      "stream_cpu_rtf": 0.0507,
+      "ideal_queue_deficit_ms": 0.0
+    },
+    "missing": {
+      "samples": 88832,
+      "blocks": 4,
+      "snr_db": 76.708,
+      "peak_error": 9.546428918838501e-05,
+      "stream_snr_db": 136.544,
+      "stream_peak_error": 1.564621925354004e-07,
+      "seam_error": 1.862645149230957e-08,
+      "cpu_ms": 158.023,
+      "wall_ms": 158.015,
+      "first_cpu_ms": 25.578,
+      "max_block_cpu_ms": 84.37,
+      "stream_cpu_ms": 222.018,
+      "cpu_rtf": 0.04269,
+      "stream_cpu_rtf": 0.05998,
+      "ideal_queue_deficit_ms": 0.0
+    },
+    "guess": {
+      "samples": 97280,
+      "blocks": 4,
+      "snr_db": 77.342,
+      "peak_error": 0.00017332285642623901,
+      "stream_snr_db": 127.035,
+      "stream_peak_error": 9.238719940185547e-07,
+      "seam_error": 2.2351741790771484e-08,
+      "cpu_ms": 161.229,
+      "wall_ms": 161.284,
+      "first_cpu_ms": 26.052,
+      "max_block_cpu_ms": 96.532,
+      "stream_cpu_ms": 267.209,
+      "cpu_rtf": 0.03978,
+      "stream_cpu_rtf": 0.06592,
+      "ideal_queue_deficit_ms": 0.0
+    }
+  },
+  "description": "Vocos log-mel-to-wave only. Synthetic local clips and a perturbed log mel. Measures numerical agreement with CPU Torch, no saved PCM or speaker features.",
+  "host": "AMD EPYC 9V74, Linux x86-64, one CPU thread. No GPU. Values include host variability.",
+  "source": {
+    "bytes": 54365991,
+    "sha256": "97ec976ad1fd67a33ab2682d29c0ac7df85234fae875aefcc5fb215681a91b2a",
+    "url": "https://huggingface.co/charactr/vocos-mel-24khz/resolve/0feb3fdd929bcd6649e0e7c5a688cf7dd012ef21/pytorch_model.bin",
+    "license": "MIT",
+    "mit_notice_sha256": "23adeb0496b0d2143f59ce26a7fe414b9eae11907cfe7102a3959479c2c33d5c"
+  },
+  "method": {
+    "source_audio": "24 kHz mono, reference mel from Voc.condition, reference PCM from Voc.render_batch",
+    "noisy_mel": "n12 plus 0.12 * standard normal, NumPy seed 834",
+    "model": "per-128 INT16 weights unpacked to FP32 at load, explicit depthwise slices",
+    "first": 24,
+    "batch": 128,
+    "hop": 256,
+    "filter_radius": 27,
+    "snr_db": "10 log10(sum(reference^2)/sum(error^2)); residual energy clipped to 1e-20",
+    "stream_snr_db": "Same, using one-shot ONNX PCM as reference and concatenated stream as estimate.",
+    "seam_error": "Max absolute difference of adjacent jumps at stream block boundaries versus a full pass.",
+    "ideal_queue_deficit_ms": "Idealized CPU-time playback simulation. Starts after first block. Does not measure an audio device."
+  },
+  "format_ablation": {
+    "setup": "Same samples and slices topology, rotated model order per utterance. Eight-bit path included for comparison only. All rates use thread CPU time.",
+    "fp32": {
+      "bytes": 54161233,
+      "sha256": "28b742fcd6adba719bd16f3d8ee306dffe417fdeced714919e775fb870c6872d",
+      "summary": {
+        "snr_db": {
+          "min": 105.276,
+          "median": 111.225,
+          "max": 113.127
+        },
+        "stream_snr_db": {
+          "min": 125.38,
+          "median": 133.261,
+          "max": 182.443
+        },
+        "peak_error": {
+          "min": 1.5273690223693848e-06,
+          "median": 2.682209014892578e-06,
+          "max": 3.948807716369629e-06
+        },
+        "seam_error": {
+          "min": 2.9103830456733704e-11,
+          "median": 2.60770320892334e-08,
+          "max": 1.4156103134155273e-07
+        },
+        "first_cpu_ms": {
+          "min": 22.35,
+          "median": 24.706,
+          "max": 61.446
+        },
+        "cpu_rtf": {
+          "min": 0.03517,
+          "median": 0.04253,
+          "max": 0.09142
+        },
+        "stream_cpu_rtf": {
+          "min": 0.04968,
+          "median": 0.05609,
+          "max": 0.06632
+        },
+        "ideal_queue_deficit_ms": {
+          "min": 0.0,
+          "median": 0.0,
+          "max": 0.0
+        }
+      },
+      "per_item_snr_db": {
+        "n12": 105.276,
+        "n12_noisy_mel": 112.116,
+        "hello": 110.9,
+        "confirm": 106.924,
+        "ambiguous": 111.716,
+        "aha_full": 113.127,
+        "interrupt": 111.061,
+        "missing": 111.225,
+        "guess": 111.423
+      }
+    },
+    "fp16": {
+      "bytes": 27228707,
+      "sha256": "40535a9b41bc0cd31587bdb5c308eff1ba01ee3807deb9c685dfbff3f8bf9ee6",
+      "summary": {
+        "snr_db": {
+          "min": 57.339,
+          "median": 60.187,
+          "max": 63.415
+        },
+        "stream_snr_db": {
+          "min": 123.131,
+          "median": 136.853,
+          "max": 180.779
+        },
+        "peak_error": {
+          "min": 0.00022271648049354553,
+          "median": 0.0009252522140741348,
+          "max": 0.0012905001640319824
+        },
+        "seam_error": {
+          "min": 5.820766091346741e-11,
+          "median": 1.4901161193847656e-08,
+          "max": 1.9744038581848145e-07
+        },
+        "first_cpu_ms": {
+          "min": 19.473,
+          "median": 23.846,
+          "max": 38.358
+        },
+        "cpu_rtf": {
+          "min": 0.03111,
+          "median": 0.0364,
+          "max": 0.06996
+        },
+        "stream_cpu_rtf": {
+          "min": 0.04171,
+          "median": 0.05475,
+          "max": 0.07277
+        },
+        "ideal_queue_deficit_ms": {
+          "min": 0.0,
+          "median": 0.0,
+          "max": 0.0
+        }
+      },
+      "per_item_snr_db": {
+        "n12": 57.363,
+        "n12_noisy_mel": 57.339,
+        "hello": 59.102,
+        "confirm": 58.071,
+        "ambiguous": 61.35,
+        "aha_full": 63.415,
+        "interrupt": 61.21,
+        "missing": 60.187,
+        "guess": 60.308
+      }
+    },
+    "int16": {
+      "bytes": 28359670,
+      "sha256": "66d25a15c1f3d659f7dcd7b9ddaeec034adcc58aadd37c34f9805517bbdb5d84",
+      "summary": {
+        "snr_db": {
+          "min": 74.633,
+          "median": 77.118,
+          "max": 78.326
+        },
+        "stream_snr_db": {
+          "min": 125.781,
+          "median": 130.986,
+          "max": 184.076
+        },
+        "peak_error": {
+          "min": 2.807052806019783e-05,
+          "median": 9.546428918838501e-05,
+          "max": 0.00021007657051086426
+        },
+        "seam_error": {
+          "min": 4.3655745685100555e-11,
+          "median": 1.7695128917694092e-08,
+          "max": 2.4586915969848633e-07
+        },
+        "first_cpu_ms": {
+          "min": 19.085,
+          "median": 23.877,
+          "max": 34.539
+        },
+        "cpu_rtf": {
+          "min": 0.0287,
+          "median": 0.03716,
+          "max": 0.04172
+        },
+        "stream_cpu_rtf": {
+          "min": 0.05165,
+          "median": 0.06256,
+          "max": 0.06827
+        },
+        "ideal_queue_deficit_ms": {
+          "min": 0.0,
+          "median": 0.0,
+          "max": 0.0
+        }
+      },
+      "per_item_snr_db": {
+        "n12": 77.118,
+        "n12_noisy_mel": 77.489,
+        "hello": 75.31,
+        "confirm": 74.633,
+        "ambiguous": 76.752,
+        "aha_full": 78.078,
+        "interrupt": 78.326,
+        "missing": 76.708,
+        "guess": 77.342
+      }
+    },
+    "uint8": {
+      "bytes": 16487149,
+      "sha256": "f41c98a33a61595632984f0f9d0fff77d6fa828197c2fd6eb1b18d597a4895eb",
+      "summary": {
+        "snr_db": {
+          "min": -0.083,
+          "median": 4.647,
+          "max": 7.348
+        },
+        "stream_snr_db": {
+          "min": 47.217,
+          "median": 132.541,
+          "max": 171.92
+        },
+        "peak_error": {
+          "min": 0.07752035558223724,
+          "median": 0.2754305303096771,
+          "max": 0.6592510938644409
+        },
+        "seam_error": {
+          "min": 6.984919309616089e-10,
+          "median": 1.862645149230957e-08,
+          "max": 0.001073583960533142
+        },
+        "first_cpu_ms": {
+          "min": 14.817,
+          "median": 17.996,
+          "max": 30.328
+        },
+        "cpu_rtf": {
+          "min": 0.02713,
+          "median": 0.03128,
+          "max": 0.03613
+        },
+        "stream_cpu_rtf": {
+          "min": 0.03879,
+          "median": 0.04425,
+          "max": 0.05236
+        },
+        "ideal_queue_deficit_ms": {
+          "min": 0.0,
+          "median": 0.0,
+          "max": 0.0
+        }
+      },
+      "per_item_snr_db": {
+        "n12": 3.943,
+        "n12_noisy_mel": 4.647,
+        "hello": 4.14,
+        "confirm": -0.083,
+        "ambiguous": 4.03,
+        "aha_full": 5.679,
+        "interrupt": 6.956,
+        "missing": 7.348,
+        "guess": 5.173
+      }
+    }
+  },
+  "cpu_dispatch": {
+    "setup": "Same processor. CPUID feature limits in disposable child processes. A reduced ONNX kernel set is not an old physical CPU. N12 timings are medians of three warmed runs. Session load is one separate sample and includes graph optimization.",
+    "native_description": "AVX-512 VNNI host",
+    "avx2_description": "AVX2 without AVX-512 and VNNI",
+    "ssse3_description": "SSSE3 dispatch for ORT. NumPy 2.5.5 uses its x86-64-v2 baseline with AVX/AVX2/FMA3/AVX512F disabled. The host NumPy wheel does not run on SSSE3 alone.",
+    "native": {
+      "n12": {
+        "samples": 154624.0,
+        "blocks": 6.0,
+        "snr_db": 77.118,
+        "peak_error": 6.344914436340332e-05,
+        "stream_snr_db": 167.666,
+        "stream_peak_error": 1.8044374883174896e-09,
+        "seam_error": 8.149072527885437e-10,
+        "cpu_ms": 196.666,
+        "wall_ms": 196.966,
+        "first_cpu_ms": 21.402,
+        "max_block_cpu_ms": 66.545,
+        "stream_cpu_ms": 316.741,
+        "cpu_rtf": 0.03053,
+        "stream_cpu_rtf": 0.04916,
+        "ideal_queue_deficit_ms": 0.0,
+        "load_ms": 476.32
+      },
+      "n12_cpu_ms_runs": [
+        194.56,
+        196.666,
+        217.547
+      ],
+      "n12_first_cpu_ms_runs": [
+        21.402,
+        19.497,
+        22.157
+      ],
+      "n12_ideal_queue_deficit_ms_runs": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "additional": {
+        "hello": {
+          "samples": 58880,
+          "blocks": 3,
+          "snr_db": 75.31,
+          "peak_error": 0.00021007657051086426,
+          "stream_snr_db": 127.111,
+          "stream_peak_error": 9.909272193908691e-07,
+          "seam_error": 2.2351741790771484e-08,
+          "cpu_ms": 82.322,
+          "wall_ms": 82.315,
+          "first_cpu_ms": 21.828,
+          "max_block_cpu_ms": 64.964,
+          "stream_cpu_ms": 125.762,
+          "cpu_rtf": 0.03356,
+          "stream_cpu_rtf": 0.05126,
+          "ideal_queue_deficit_ms": 0.0
+        },
+        "interrupt": {
+          "samples": 86528,
+          "blocks": 4,
+          "snr_db": 78.326,
+          "peak_error": 2.807052806019783e-05,
+          "stream_snr_db": 184.076,
+          "stream_peak_error": 2.801243681460619e-10,
+          "seam_error": 4.3655745685100555e-11,
+          "cpu_ms": 118.097,
+          "wall_ms": 118.292,
+          "first_cpu_ms": 21.244,
+          "max_block_cpu_ms": 63.011,
+          "stream_cpu_ms": 184.381,
+          "cpu_rtf": 0.03276,
+          "stream_cpu_rtf": 0.05114,
+          "ideal_queue_deficit_ms": 0.0
+        },
+        "guess": {
+          "samples": 97280,
+          "blocks": 4,
+          "snr_db": 77.342,
+          "peak_error": 0.00017332285642623901,
+          "stream_snr_db": 127.035,
+          "stream_peak_error": 9.238719940185547e-07,
+          "seam_error": 2.2351741790771484e-08,
+          "cpu_ms": 135.258,
+          "wall_ms": 135.477,
+          "first_cpu_ms": 20.925,
+          "max_block_cpu_ms": 64.934,
+          "stream_cpu_ms": 196.669,
+          "cpu_rtf": 0.03337,
+          "stream_cpu_rtf": 0.04852,
+          "ideal_queue_deficit_ms": 0.0
+        }
+      },
+      "alternative_conv_n12": {
+        "samples": 154624.0,
+        "blocks": 6.0,
+        "snr_db": 77.116,
+        "peak_error": 6.357952952384949e-05,
+        "stream_snr_db": 166.482,
+        "stream_peak_error": 2.1827872842550278e-09,
+        "seam_error": 0.0,
+        "cpu_ms": 226.791,
+        "wall_ms": 227.127,
+        "first_cpu_ms": 32.944,
+        "max_block_cpu_ms": 69.784,
+        "stream_cpu_ms": 368.294,
+        "cpu_rtf": 0.0352,
+        "stream_cpu_rtf": 0.05716,
+        "ideal_queue_deficit_ms": 0.0,
+        "load_ms": 1028.15
+      },
+      "fp32_conv_n12": {
+        "samples": 154624.0,
+        "blocks": 6.0,
+        "snr_db": 106.392,
+        "peak_error": 3.7848949432373047e-06,
+        "stream_snr_db": 166.934,
+        "stream_peak_error": 1.7462298274040222e-09,
+        "seam_error": 6.984919309616089e-10,
+        "cpu_ms": 200.159,
+        "wall_ms": 201.623,
+        "first_cpu_ms": 21.113,
+        "max_block_cpu_ms": 65.402,
+        "stream_cpu_ms": 307.971,
+        "cpu_rtf": 0.03107,
+        "stream_cpu_rtf": 0.0478,
+        "ideal_queue_deficit_ms": 0.0,
+        "load_ms": 60.85
+      }
+    },
+    "avx2": {
+      "n12": {
+        "samples": 154624.0,
+        "blocks": 6.0,
+        "snr_db": 77.118,
+        "peak_error": 6.344914436340332e-05,
+        "stream_snr_db": 167.666,
+        "stream_peak_error": 1.8044374883174896e-09,
+        "seam_error": 8.149072527885437e-10,
+        "cpu_ms": 239.249,
+        "wall_ms": 239.551,
+        "first_cpu_ms": 24.145,
+        "max_block_cpu_ms": 75.918,
+        "stream_cpu_ms": 366.126,
+        "cpu_rtf": 0.03714,
+        "stream_cpu_rtf": 0.05683,
+        "ideal_queue_deficit_ms": 0.0,
+        "load_ms": 221.05
+      },
+      "n12_cpu_ms_runs": [
+        271.692,
+        236.295,
+        239.249
+      ],
+      "n12_first_cpu_ms_runs": [
+        24.405,
+        23.907,
+        24.145
+      ],
+      "n12_ideal_queue_deficit_ms_runs": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "additional": {
+        "hello": {
+          "samples": 58880,
+          "blocks": 3,
+          "snr_db": 75.31,
+          "peak_error": 0.00021007657051086426,
+          "stream_snr_db": 127.111,
+          "stream_peak_error": 9.909272193908691e-07,
+          "seam_error": 2.2351741790771484e-08,
+          "cpu_ms": 96.632,
+          "wall_ms": 96.717,
+          "first_cpu_ms": 24.387,
+          "max_block_cpu_ms": 75.615,
+          "stream_cpu_ms": 145.656,
+          "cpu_rtf": 0.03939,
+          "stream_cpu_rtf": 0.05937,
+          "ideal_queue_deficit_ms": 0.0
+        },
+        "interrupt": {
+          "samples": 86528,
+          "blocks": 4,
+          "snr_db": 78.326,
+          "peak_error": 2.807052806019783e-05,
+          "stream_snr_db": 184.076,
+          "stream_peak_error": 2.801243681460619e-10,
+          "seam_error": 4.3655745685100555e-11,
+          "cpu_ms": 138.177,
+          "wall_ms": 138.543,
+          "first_cpu_ms": 23.979,
+          "max_block_cpu_ms": 76.183,
+          "stream_cpu_ms": 211.419,
+          "cpu_rtf": 0.03833,
+          "stream_cpu_rtf": 0.05864,
+          "ideal_queue_deficit_ms": 0.0
+        },
+        "guess": {
+          "samples": 97280,
+          "blocks": 4,
+          "snr_db": 77.342,
+          "peak_error": 0.00017332285642623901,
+          "stream_snr_db": 127.035,
+          "stream_peak_error": 9.238719940185547e-07,
+          "seam_error": 2.2351741790771484e-08,
+          "cpu_ms": 153.314,
+          "wall_ms": 153.594,
+          "first_cpu_ms": 24.035,
+          "max_block_cpu_ms": 75.499,
+          "stream_cpu_ms": 227.279,
+          "cpu_rtf": 0.03782,
+          "stream_cpu_rtf": 0.05607,
+          "ideal_queue_deficit_ms": 0.0
+        }
+      },
+      "alternative_conv_n12": {
+        "samples": 154624.0,
+        "blocks": 6.0,
+        "snr_db": 77.116,
+        "peak_error": 6.357952952384949e-05,
+        "stream_snr_db": 166.482,
+        "stream_peak_error": 2.1827872842550278e-09,
+        "seam_error": 0.0,
+        "cpu_ms": 256.084,
+        "wall_ms": 256.418,
+        "first_cpu_ms": 26.607,
+        "max_block_cpu_ms": 80.958,
+        "stream_cpu_ms": 391.479,
+        "cpu_rtf": 0.03975,
+        "stream_cpu_rtf": 0.06076,
+        "ideal_queue_deficit_ms": 0.0,
+        "load_ms": 246.17
+      },
+      "fp32_conv_n12": {
+        "samples": 154624.0,
+        "blocks": 6.0,
+        "snr_db": 106.392,
+        "peak_error": 3.7848949432373047e-06,
+        "stream_snr_db": 166.934,
+        "stream_peak_error": 1.7462298274040222e-09,
+        "seam_error": 6.984919309616089e-10,
+        "cpu_ms": 236.119,
+        "wall_ms": 236.453,
+        "first_cpu_ms": 24.091,
+        "max_block_cpu_ms": 75.702,
+        "stream_cpu_ms": 361.363,
+        "cpu_rtf": 0.03665,
+        "stream_cpu_rtf": 0.05609,
+        "ideal_queue_deficit_ms": 0.0,
+        "load_ms": 54.19
+      }
+    },
+    "ssse3": {
+      "n12": {
+        "samples": 154624.0,
+        "blocks": 6.0,
+        "snr_db": 77.199,
+        "peak_error": 6.365776062011719e-05,
+        "stream_snr_db": 165.99,
+        "stream_peak_error": 2.0372681319713593e-09,
+        "seam_error": 5.820766091346741e-11,
+        "cpu_ms": 748.64,
+        "wall_ms": 748.791,
+        "first_cpu_ms": 69.537,
+        "max_block_cpu_ms": 224.047,
+        "stream_cpu_ms": 1031.405,
+        "cpu_rtf": 0.1162,
+        "stream_cpu_rtf": 0.16009,
+        "ideal_queue_deficit_ms": 0.0,
+        "load_ms": 393.93
+      },
+      "n12_cpu_ms_runs": [
+        653.299,
+        840.142,
+        748.64
+      ],
+      "n12_first_cpu_ms_runs": [
+        69.537,
+        73.76,
+        62.351
+      ],
+      "n12_ideal_queue_deficit_ms_runs": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "additional": {
+        "hello": {
+          "samples": 58880,
+          "blocks": 3,
+          "snr_db": 75.325,
+          "peak_error": 0.00021076202392578125,
+          "stream_snr_db": 124.776,
+          "stream_peak_error": 1.2665987014770508e-06,
+          "seam_error": 4.470348358154297e-08,
+          "cpu_ms": 242.552,
+          "wall_ms": 242.568,
+          "first_cpu_ms": 61.547,
+          "max_block_cpu_ms": 208.541,
+          "stream_cpu_ms": 394.18,
+          "cpu_rtf": 0.09887,
+          "stream_cpu_rtf": 0.16067,
+          "ideal_queue_deficit_ms": 0.0
+        },
+        "interrupt": {
+          "samples": 86528,
+          "blocks": 4,
+          "snr_db": 78.32,
+          "peak_error": 2.8194859623908997e-05,
+          "stream_snr_db": 182.039,
+          "stream_peak_error": 7.003109203651547e-10,
+          "seam_error": 1.1641532182693481e-10,
+          "cpu_ms": 392.701,
+          "wall_ms": 392.814,
+          "first_cpu_ms": 52.754,
+          "max_block_cpu_ms": 238.222,
+          "stream_cpu_ms": 606.787,
+          "cpu_rtf": 0.10892,
+          "stream_cpu_rtf": 0.1683,
+          "ideal_queue_deficit_ms": 0.0
+        },
+        "guess": {
+          "samples": 97280,
+          "blocks": 4,
+          "snr_db": 77.351,
+          "peak_error": 0.00017391890287399292,
+          "stream_snr_db": 129.385,
+          "stream_peak_error": 6.332993507385254e-07,
+          "seam_error": 6.705522537231445e-08,
+          "cpu_ms": 484.531,
+          "wall_ms": 484.559,
+          "first_cpu_ms": 67.373,
+          "max_block_cpu_ms": 226.67,
+          "stream_cpu_ms": 668.841,
+          "cpu_rtf": 0.11954,
+          "stream_cpu_rtf": 0.16501,
+          "ideal_queue_deficit_ms": 0.0
+        }
+      },
+      "alternative_conv_n12": {
+        "samples": 154624.0,
+        "blocks": 6.0,
+        "snr_db": 77.218,
+        "peak_error": 6.342679262161255e-05,
+        "stream_snr_db": 166.855,
+        "stream_peak_error": 2.1391315385699272e-09,
+        "seam_error": 3.4924596548080444e-10,
+        "cpu_ms": 727.98,
+        "wall_ms": 728.414,
+        "first_cpu_ms": 64.255,
+        "max_block_cpu_ms": 299.329,
+        "stream_cpu_ms": 1209.08,
+        "cpu_rtf": 0.11299,
+        "stream_cpu_rtf": 0.18767,
+        "ideal_queue_deficit_ms": 0.0,
+        "load_ms": 702.74
+      },
+      "fp32_conv_n12": {
+        "samples": 154624.0,
+        "blocks": 6.0,
+        "snr_db": 108.905,
+        "peak_error": 4.978850483894348e-06,
+        "stream_snr_db": 167.503,
+        "stream_peak_error": 2.3283064365386963e-09,
+        "seam_error": 3.4924596548080444e-10,
+        "cpu_ms": 963.394,
+        "wall_ms": 992.283,
+        "first_cpu_ms": 81.248,
+        "max_block_cpu_ms": 295.965,
+        "stream_cpu_ms": 1318.205,
+        "cpu_rtf": 0.14953,
+        "stream_cpu_rtf": 0.20461,
+        "ideal_queue_deficit_ms": 34.202,
+        "load_ms": 73.12
+      }
+    }
+  },
+  "windows": {
+    "platform": "Windows x64 CPython under Wine",
+    "python": "3.12.10",
+    "onnxruntime": "1.24.4",
+    "numpy": "2.2.6",
+    "pre_cancelled": true,
+    "rows": {
+      "n12": {
+        "n": 154624,
+        "first": 6144,
+        "snr_db": 77.1114,
+        "stream_snr_db": 163.1698,
+        "stream_peak": 2.9976945370435715e-09,
+        "seam_error": 5.820766091346741e-11
+      },
+      "n12_noisy_mel": {
+        "n": 154624,
+        "first": 6144,
+        "snr_db": 77.4632,
+        "stream_snr_db": 168.8012,
+        "stream_peak": 1.979060471057892e-09,
+        "seam_error": 2.3283064365386963e-10
+      },
+      "hello": {
+        "n": 58880,
+        "first": 6144,
+        "snr_db": 75.3125,
+        "stream_snr_db": 124.7485,
+        "stream_peak": 1.3113021850585938e-06,
+        "seam_error": 2.9802322387695312e-08
+      },
+      "confirm": {
+        "n": 72192,
+        "first": 6144,
+        "snr_db": 74.6636,
+        "stream_snr_db": 128.6842,
+        "stream_peak": 2.789311110973358e-07,
+        "seam_error": 2.5331974029541016e-07
+      }
+    },
+    "cpu_provider": "CPUExecutionProvider. Wine reported DXGI factory unavailable. No GPU was requested. No native Windows hardware timing."
+  }
+}
