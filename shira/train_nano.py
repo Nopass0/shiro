@@ -17,13 +17,19 @@ from .optim import ShiraStep
 
 def evaluate(net, ds, indices, bs, k, stride, weight):
     net.eval()
-    scores = []
+    sums = torch.zeros(k + 2, dtype=torch.float64, device=net.device)
+    frames = targets = 0
     with torch.inference_mode():
         for start in range(0, len(indices), bs):
             batch = ds.batch(indices[start : start + bs], net.device, stride=stride)
             v, term, miss = net(*batch, k=k)
-            scores.append(torch.cat((v, term[None], miss[None])))
-    result = torch.stack(scores).mean(0)
+            count = batch[-1].sum()
+            terms = batch[-1].numel()
+            sums[:k] += v * count
+            sums[k:] += torch.stack((term, miss)) * terms
+            frames = frames + count
+            targets += terms
+    result = torch.cat((sums[:k] / frames, sums[k:] / targets))
     net.train()
     return {
         "nll": round(float(result[:k].mean()), 6),
@@ -35,6 +41,14 @@ def evaluate(net, ds, indices, bs, k, stride, weight):
 
 
 def run(a):
+    if not (
+        0 <= a.consistency <= 10
+        and 0 < a.coarse_weight <= 8
+        and 0 <= a.jitter <= 1
+        and a.batch > 0
+        and a.stride >= 1
+    ):
+        raise ValueError("invalid training settings")
     torch.set_num_threads(a.threads)
     torch.manual_seed(a.seed)
     torch.set_float32_matmul_precision("high")
@@ -44,7 +58,15 @@ def run(a):
     dtype = torch.bfloat16 if a.device == "cuda" else torch.float32
     state = checkpoint(a.model)
     net = Acoustic(
-        state, a.device, a.rank, a.depth, dtype, a.styles, a.local, a.dropout
+        state,
+        a.device,
+        a.rank,
+        a.depth,
+        dtype,
+        a.styles,
+        a.local,
+        a.dropout,
+        n_styles=ds.n_styles,
     )
     del state
     p = list(net.parameters())
@@ -54,6 +76,7 @@ def run(a):
         else torch.optim.AdamW(p, lr=a.lr, weight_decay=0.0)
     )
     weight = torch.linspace(1.0, 0.38, a.books, device=a.device)
+    weight[:4] *= a.coarse_weight
     weight /= weight.sum()
     n = sum(t.numel() for t in p)
     validation = ds.val[: a.limit] if a.limit else ds.val
@@ -62,6 +85,8 @@ def run(a):
         "train": len(ds.train),
         "valid": len(validation),
         "trainable": n,
+        "valid_extra": len(ds.newval),
+        "metric": "per-frame-v2",
         "corpus": hashlib.sha256(a.data.read_bytes()).hexdigest(),
         "scores": [],
     }
@@ -80,10 +105,16 @@ def run(a):
                 g["lr"] = lr
             opt.zero_grad(set_to_none=True)
             example = ds.batch(
-                ds.sample(a.batch), a.device, jitter=a.jitter, stride=a.stride
+                ds.sample(a.batch),
+                a.device,
+                jitter=a.jitter,
+                stride=a.stride,
+                paired=bool(a.consistency),
             )
-            v, term, _ = net(*example, k=a.books)
+            v, term, _, *penalty = net(*example, k=a.books, paired=bool(a.consistency))
             loss = (v * weight).sum() + 0.34 * term
+            if penalty:
+                loss = loss + a.consistency * penalty[0]
             if not torch.isfinite(loss):
                 raise ValueError("invalid training loss")
             loss.backward()
@@ -93,6 +124,16 @@ def run(a):
         if i % a.every and i != a.steps:
             continue
         score = evaluate(net, ds, validation, a.batch, a.books, a.stride, weight)
+        if ds.newval:
+            score["extra"] = evaluate(
+                net,
+                ds,
+                ds.newval[: a.limit or None],
+                a.batch,
+                a.books,
+                a.stride,
+                weight,
+            )
         score.update(
             step=i,
             time=round(time.perf_counter() - start, 3),
@@ -160,6 +201,8 @@ def main():
     p.add_argument("--books", type=int, choices=range(1, 17), default=16)
     p.add_argument("--styles", action="store_true")
     p.add_argument("--local", action="store_true")
+    p.add_argument("--consistency", type=float, default=0.0)
+    p.add_argument("--coarse-weight", type=float, default=1.0)
     p.add_argument("--jitter", type=float, default=0.36)
     p.add_argument("--dropout", type=float, default=0.06)
     p.add_argument("--reference", default="studio-1-10")

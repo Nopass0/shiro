@@ -52,6 +52,21 @@ class Residual(nn.Module):
         return F.linear(F.linear(x, self.a.to(x.dtype)), self.b.to(x.dtype))
 
 
+def prompt_consistency(logits, mask, books=4):
+    """Jensen–Shannon divergence in nats between two teacher-forced views.
+
+    Align by target audio steps, omitting the END slots. Never align by prompt
+    positions, as prompt lengths can differ. Evaluate log-probabilities in fp32.
+    """
+    if logits.size(0) % 2 or books <= 0:
+        raise ValueError("unaligned pair or no codebooks")
+    p, q = F.log_softmax(logits[:, :books].float(), -1).chunk(2, 0)
+    m = torch.logaddexp(p, q) - math.log(2.0)
+    d = 0.5 * ((p.exp() * (p - m) + q.exp() * (q - m)).sum(-1)).mean(-1)
+    keep = mask[: len(d)].float()
+    return (keep * d).sum() / keep.sum().clamp_min(1)
+
+
 class Acoustic(nn.Module):
     def __init__(
         self,
@@ -63,6 +78,7 @@ class Acoustic(nn.Module):
         style=False,
         local=False,
         dropout=0.0,
+        n_styles=3,
     ):
         super().__init__()
         self.device = torch.device(device)
@@ -98,7 +114,7 @@ class Acoustic(nn.Module):
         )
         self.register_buffer("idx", torch.arange(16, device=device))
         if style:
-            self.styles = nn.Parameter(torch.zeros((3, D), device=device))
+            self.styles = nn.Parameter(torch.zeros((n_styles, D), device=device))
         else:
             self.styles = None
         self.register_buffer(
@@ -185,7 +201,7 @@ class Acoustic(nn.Module):
         z = torch.bmm(vec[:, 1:].transpose(0, 1), self.audio[:k].transpose(1, 2))
         return end, z.transpose(0, 1)
 
-    def forward(self, x, s, row, t, y, stop, k=16):
+    def forward(self, x, s, row, t, y, stop, k=16, paired=False):
         h = self.hidden(self.embed(x, s))[row, t]
         end, z = self.scores(h, y, k)
         loss = F.cross_entropy(
@@ -195,6 +211,8 @@ class Acoustic(nn.Module):
         term = F.cross_entropy(end.float(), stop, reduction="none")
         err = (end.argmax(-1) != stop).float().mean()
         stop_loss = term.mean()
+        if paired:
+            return loss, stop_loss, err, prompt_consistency(z, stop)
         return loss, stop_loss, err
 
     def dump(self, path):
@@ -238,11 +256,35 @@ class Examples:
         )
         self.train = [j for j, r in enumerate(self.rows) if r[2] == "train"]
         self.val = [j for j, r in enumerate(self.rows) if r[2] == "valid"]
+        self.newval = [j for j, r in enumerate(self.rows) if r[2] == "validation2"]
+        self.n_styles = max(3, max(r[1] for r in self.rows) + 1)
+        if (
+            not self.train
+            or not self.val
+            or not 3 <= self.n_styles <= 8
+            or any(
+                type(r[1]) is not int or not 0 <= r[1] < self.n_styles
+                for r in self.rows
+            )
+        ):
+            raise ValueError("invalid split or style")
         self.refs = [
             j
             for j in self.train
             if self.rows[j][0]
-            in (reference, "studio-3-06", "studio-5-09", "studio-1-10", "studio-1-06")
+            in (
+                reference,
+                "studio-3-06",
+                "studio-5-09",
+                "studio-1-10",
+                "studio-1-06",
+                "pick01-13",
+                "pick02-02",
+                "pick04-03",
+                "pick04-08",
+                "rus01-00",
+                "flow02-11",
+            )
         ]
         self.ref = next(j for j in self.refs if self.rows[j][0] == reference)
         if len(self.refs) < 2:
@@ -251,18 +293,32 @@ class Examples:
     def sample(self, n):
         return self.rng.sample(self.train, min(n, len(self.train)))
 
-    def batch(self, indices, device, *, jitter=0.0, stride=1):
+    def views(self, indices, jitter, paired):
+        first = []
+        second = []
+        for idx in indices:
+            allowed = [k for k in self.refs if k != idx]
+            if self.ref not in allowed or (jitter and self.rng.random() < jitter):
+                ri = self.rng.choice(allowed)
+            else:
+                ri = self.ref
+            first.append((idx, ri))
+            if paired:
+                allowed.remove(ri)
+                if not allowed:
+                    raise ValueError("need two distinct non-target training references")
+                second.append((idx, self.rng.choice(allowed)))
+        return first + second
+
+    def batch(self, indices, device, *, jitter=0.0, stride=1, paired=False):
         prompts = []
         styles = []
         b = []
         t = []
         y = []
         stop = []
-        for j, idx in enumerate(indices):
+        for j, (idx, ri) in enumerate(self.views(indices, jitter, paired)):
             _, style, _, ids = self.rows[idx]
-            ri = self.ref
-            if ri == idx or (jitter and self.rng.random() < jitter):
-                ri = self.rng.choice([k for k in self.refs if k != idx])
             p = prompt(self.before, self.codes[ri], self.after, ids, self.suffix)[0]
             seq = self.codes[idx]
             frame = np.column_stack([np.full(len(seq), 9, np.int32), seq])
