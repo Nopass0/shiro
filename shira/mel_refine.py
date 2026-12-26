@@ -187,6 +187,24 @@ def run(a):
                 (mask.sum((1, 2)) - 96).clamp_min(0)
                 * torch.rand(len(real), device=a.device, generator=gen)
             ).long()
+            if a.closure > 0:
+                # Uniform crops rarely contain a phrase's last syllable. Aim
+                # a fraction at the end, accounting for variable trailing quiet.
+                with torch.no_grad():
+                    t = torch.arange(real.size(1), device=a.device)[None]
+                    power = real.amax(-1)
+                    audible = (power > 0.25) & mask[..., 0].bool()
+                    last = (t * audible).amax(-1)
+                    jitter = torch.randint(5, 22, (len(real),), device=a.device)
+                    end = (last - 96 + jitter).clamp_min(0)
+                    end = torch.minimum(
+                        end, (mask.sum((1, 2)).long() - 96).clamp_min(0)
+                    )
+                    select = (
+                        torch.rand(len(real), generator=gen, device=a.device)
+                        < a.closure
+                    )
+                    offsets = torch.where(select, end, offsets)
             row = offsets[:, None] + torch.arange(96, device=a.device)
             row = row[:, :, None].expand(-1, -1, 100)
             with torch.autocast("cuda", dtype=torch.bfloat16, enabled=amp):
@@ -323,9 +341,12 @@ def main():
     p.add_argument("--range-loss", type=float, default=0.0)
     p.add_argument("--colour", type=float, default=0.0)
     p.add_argument("--interleave", type=float, default=0.0)
+    p.add_argument("--closure", type=float, default=0.0)
     args = p.parse_args()
     if (args.range_loss or args.colour) and not args.wave:
         p.error("--range-loss and --colour require --wave")
+    if not (0 <= args.closure <= 1):
+        p.error("--closure must be a fraction")
     run(args)
 
 
