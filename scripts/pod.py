@@ -101,7 +101,7 @@ def record(s):
 def active():
     s = saved()
     if not s.get("id") or s.get("closed"):
-        raise RuntimeError("No active Shira pod")
+        raise RuntimeError("No active Shiro pod")
     return s
 
 
@@ -144,7 +144,7 @@ def deploy(gpu, cap, minutes, ceiling):
     # Initial short guard. No storage billing after stop, even if this client disappears.
     deadline = allowed_seconds(start, cap, previous, ceiling, min(12, minutes))
     uid = uuid.uuid4().hex
-    name = "shira-" + uid[:12]
+    name = "shiro-" + uid[:12]
     cfg = {
         "name": name,
         "gpu": {"id": GPU[gpu], "count": 1, "minCudaVersion": "12.8"},

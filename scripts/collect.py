@@ -89,7 +89,7 @@ def promote(weights, report, dest, reportfile, publish=False):
             "commit",
             "--only",
             "-m",
-            f"Update verified Shira adapter, validation NLL {score:.4f}",
+            f"Update verified Shiro adapter, validation NLL {score:.4f}",
             "--",
             *paths,
         )

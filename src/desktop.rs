@@ -47,6 +47,7 @@ pub struct Action {
     #[serde(default)]
     pub proof: String,
 }
+pub const CHANGED: &str = "Кнопка переместилась. Нажатия не было. Проверяю новое положение.";
 pub const CLICK: u8 = 2;
 pub const DOUBLE: u8 = 3;
 pub const TYPE: u8 = 4;

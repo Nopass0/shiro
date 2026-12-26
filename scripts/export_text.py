@@ -177,11 +177,11 @@ class Graph:
             shape("logits", ["M", emb.shape[0]]),
             shape("present", [DEPTH, 2, KH, "S", HD]),
         ]
-        graph = oh.make_graph(self.nodes, "ShiraMasked", inputs, outputs, self.init)
+        graph = oh.make_graph(self.nodes, "ShiroMasked", inputs, outputs, self.init)
         return oh.make_model(
             graph,
             ir_version=9,
-            producer_name="Shira",
+            producer_name="Shiro",
             opset_imports=[
                 oh.make_opsetid("", 17),
                 oh.make_opsetid("com.microsoft", 1),

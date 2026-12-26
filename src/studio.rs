@@ -1,0 +1,304 @@
+use super::*;
+const SETS: [(&str, &[(&str, &str)]); 5] = [
+    (
+        "Интонации",
+        &[
+            ("found_neutral", "Спокойно"),
+            ("found_fun", "С восторгом"),
+            ("found_hush", "Шёпотом"),
+            ("serious", "Серьёзно"),
+            ("joking", "Игриво"),
+            ("secret", "По секрету"),
+            ("ponder", "Задумчиво"),
+            ("mumble", "Вполголоса"),
+            ("support", "С поддержкой"),
+            ("shy", "Смущённо"),
+            ("tired", "Сонно"),
+            ("trick", "С улыбкой"),
+        ],
+    ),
+    (
+        "Реакции",
+        &[
+            ("ack", "Угу"),
+            ("aha", "Ага"),
+            ("hmm", "Хм"),
+            ("oops", "Эх"),
+            ("surprise", "Ой!"),
+            ("laugh", "Хитрый смех"),
+            ("giggle", "Радость"),
+            ("chuckle", "Смешок"),
+            ("burst", "Хохот"),
+            ("relief", "Фух"),
+            ("gasp", "Ах!"),
+            ("groan", "Досада"),
+        ],
+    ),
+    (
+        "Без слов",
+        &[
+            ("whistle", "Свист"),
+            ("whistle_low", "Низкий свист"),
+            ("swoop", "Перелив"),
+            ("clicks", "Цоканье"),
+            ("tut", "Щелчки"),
+            ("trill", "Трель губами"),
+            ("sigh", "Вздох"),
+            ("ahem", "Кхм"),
+            ("sniff", "Шмыганье"),
+            ("puff", "Выдох"),
+            ("effort", "Стон усилия"),
+            ("grunt", "Ух!"),
+        ],
+    ),
+    (
+        "Возгласы",
+        &[
+            ("go", "Поехали!"),
+            ("call", "Эй, сюда!"),
+            ("cliff", "Осторожно!"),
+            ("cheer", "Победа!"),
+            ("scream", "Вскрик"),
+            ("delight", "Восторг"),
+            ("count", "Отсчёт"),
+            ("quiet", "Тише..."),
+        ],
+    ),
+    (
+        "Фразы",
+        &[
+            ("hello", "Приветствие"),
+            ("here", "Я здесь"),
+            ("name", "Знакомство"),
+            ("interrupt", "Перебей меня"),
+            ("retry", "Ещё раз?"),
+            ("works", "Получилось"),
+            ("agree", "Продолжим"),
+            ("verify", "Проверю"),
+            ("yawn", "Минутку"),
+            ("move", "Хороший ход"),
+            ("listen", "Я слушаю"),
+            ("stop", "Остановилась"),
+        ],
+    ),
+];
+impl App {
+    pub fn studio(&mut self, ui: &mut Ui) {
+        ScrollArea::vertical()
+            .auto_shrink([false, false])
+            .id_salt("voicepage")
+            .show(ui, |ui| {
+                card(PANEL, 19).show(ui, |ui| {
+                    let w = ui.available_width();
+                    ui.horizontal(|ui| {
+                        let body = (w * 0.28).clamp(150., 244.);
+                        let (r, _) = ui.allocate_exact_size(vec2(body, 158.), Sense::hover());
+                        let v = self.volume();
+                        orb(
+                            ui,
+                            r.center(),
+                            r.height() * 0.414,
+                            v,
+                            self.clock.elapsed().as_secs_f32(),
+                        );
+                        let part = ui.available_width();
+                        ui.allocate_ui_with_layout(
+                            vec2(part, 158.),
+                            Layout::top_down(Align::LEFT),
+                            |ui| {
+                                ui.label(title("Манера речи", 18., INK));
+                                ui.horizontal_wrapped(|ui| {
+                                    let mode = string(&self.state.mood["persona"]).to_string();
+                                    for (i, label) in [
+                                        ("auto", "Авто"),
+                                        ("serious", "Серьёзно"),
+                                        ("playful", "Игриво"),
+                                    ] {
+                                        if key(
+                                            ui,
+                                            label,
+                                            mode == i || (i == "auto" && mode.is_empty()),
+                                        ) {
+                                            self.feedback(i);
+                                        }
+                                    }
+                                });
+                                ui.add_space(5.);
+                                ui.columns(2, |cs| {
+                                    for (i, k, n, c) in [
+                                        (0, "energy", "Энергия", MINT),
+                                        (1, "focus", "Внимание", LILAC),
+                                    ] {
+                                        let x = percent(&self.state.mood[k]);
+                                        let ui = &mut cs[i];
+                                        let padding = 16.;
+                                        let width = ui.available_width() - padding;
+                                        let (r, _) = ui
+                                            .allocate_exact_size(vec2(width, 20.), Sense::hover());
+                                        ui.painter().text(
+                                            r.left_center(),
+                                            Align2::LEFT_CENTER,
+                                            n,
+                                            font(13., false),
+                                            MUTE,
+                                        );
+                                        ui.painter().text(
+                                            r.right_center(),
+                                            Align2::RIGHT_CENTER,
+                                            if self.state.ready {
+                                                format!("{:.0}%", 100. * x)
+                                            } else {
+                                                "—".into()
+                                            },
+                                            font(13., true),
+                                            c,
+                                        );
+                                        meter(ui, x, c, width);
+                                    }
+                                });
+                                let note = match string(&self.state.mood["persona"]) {
+                                    "playful" => "Живее и чуть быстрее. При тревоге тон смягчится.",
+                                    "serious" => {
+                                        "Сдержанный голос, короткие ответы и минимум реакций."
+                                    }
+                                    _ => "Темп и интонация меняются по ходу разговора.",
+                                };
+                                ui.label(text(note, 12., MUTE));
+                            },
+                        );
+                    });
+                });
+                ui.add_space(7.);
+                ui.horizontal(|ui| {
+                    ui.label(title("Своя фраза", 18., INK));
+                    ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
+                        ui.label(text("Синтез на компьютере", 12., MUTE));
+                    });
+                });
+                card(BAR, 11)
+                    .stroke(Stroke::new(1_f32, EDGE))
+                    .show(ui, |ui| {
+                        ui.horizontal_top(|ui| {
+                            let w = ui.available_width();
+                            let edit = ui.add_sized(
+                                [w - 151., 51.],
+                                TextEdit::multiline(&mut self.sample)
+                                    .hint_text("Напиши текст для озвучивания")
+                                    .char_limit(650)
+                                    .font(font(14., false))
+                                    .desired_rows(2)
+                                    .frame(false),
+                            );
+                            let fire = ui
+                                .add_sized(
+                                    [136., 44.],
+                                    Button::new(title("Озвучить", 14., BG))
+                                        .fill(MINT)
+                                        .corner_radius(11)
+                                        .stroke(Stroke::NONE),
+                                )
+                                .on_hover_cursor(CursorIcon::PointingHand)
+                                .clicked();
+                            if fire
+                                || (edit.lost_focus()
+                                    && ui.input(|i| i.modifiers.ctrl && i.key_pressed(Key::Enter)))
+                            {
+                                let text = self.sample.trim().to_owned();
+                                if !text.is_empty() {
+                                    self.play(&text, "", true);
+                                }
+                            }
+                        });
+                    });
+                ui.horizontal_wrapped(|ui| {
+                    ui.spacing_mut().slider_width =
+                        ui.available_width().mul_add(0.18, 0.).clamp(62., 170.);
+                    ui.label(text("Темп", 13., MUTE));
+                    ui.add(
+                        Slider::new(&mut self.speed, 0.82..=1.20)
+                            .fixed_decimals(2)
+                            .suffix("×"),
+                    );
+                    ui.add_space(5.);
+                    ui.label(text("Тембр", 13., MUTE));
+                    ui.add(Slider::new(&mut self.tone, -1.0..=1.0).fixed_decimals(1));
+                    if ui.small_button("Сбросить").clicked() {
+                        self.tone = 0.;
+                        self.speed = 1.;
+                    }
+                });
+                ui.add_space(4.);
+                ui.horizontal_wrapped(|ui| {
+                    ui.label(title("Палитра голоса", 18., INK));
+                    ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
+                        ui.label(text("Студийные записи", 12., MUTE));
+                    });
+                });
+                ui.horizontal_wrapped(|ui| {
+                    for (i, (label, _)) in SETS.iter().enumerate() {
+                        if key(ui, label, self.state.mode == i) {
+                            self.state.mode = i;
+                        }
+                    }
+                });
+                ui.add_space(2.);
+                let cols = if ui.available_width() < 630. { 3 } else { 4 };
+                let w = (ui.available_width() - (cols - 1) as f32 * 8.) / cols as f32;
+                for row in SETS[self.state.mode].1.chunks(cols) {
+                    ui.horizontal(|ui| {
+                        for &(file, label) in row {
+                            let (r, res) = ui.allocate_exact_size(vec2(w, 45.), Sense::click());
+                            let res = res.on_hover_cursor(CursorIcon::PointingHand);
+                            let selected = self.state.playing == file && self.sound.queued() > 0;
+                            let color = if selected { MINT } else { LILAC };
+                            ui.painter().rect_filled(
+                                r,
+                                11.,
+                                if selected {
+                                    TURQ
+                                } else if res.hovered() {
+                                    ROW
+                                } else {
+                                    PANEL
+                                },
+                            );
+                            let m = r.left_center() + vec2(22., 0.);
+                            ui.painter()
+                                .circle_filled(m, 11., if selected { ROW } else { PLUM });
+                            play_icon(ui.painter(), m, color);
+                            ui.painter().text(
+                                m + vec2(21., -1.),
+                                Align2::LEFT_CENTER,
+                                label,
+                                font(13., false),
+                                INK,
+                            );
+                            if res.clicked() {
+                                if selected {
+                                    self.silence();
+                                } else {
+                                    self.play(label, file, true);
+                                }
+                            }
+                        }
+                    });
+                }
+                ui.add_space(7.);
+                ui.horizontal_wrapped(|ui| {
+                    ui.label(text("Настроить ответы", 12., FAINT));
+                    for (k, s) in [
+                        ("warmer", "Теплее"),
+                        ("calmer", "Спокойнее"),
+                        ("shorter", "Короче"),
+                        ("longer", "Подробней"),
+                        ("undo", "Отменить"),
+                        ("reset", "Сбросить"),
+                    ] {
+                        if ui.small_button(s).clicked() {
+                            self.feedback(k);
+                        }
+                    }
+                });
+            });
+    }
+}

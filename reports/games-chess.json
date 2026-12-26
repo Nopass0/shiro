@@ -1,0 +1,181 @@
+{
+  "platform": "linux-x86_64",
+  "threads": 1,
+  "scope": "direct_cpu_search_no_thread_start_ui_or_voice",
+  "timed_runs": [
+    {
+      "moves": "",
+      "budget_ms": 65,
+      "time_us": 65147,
+      "legal_uci": "b1c3",
+      "depth": 6,
+      "nodes": 116737
+    },
+    {
+      "moves": "e2e4",
+      "budget_ms": 65,
+      "time_us": 65037,
+      "legal_uci": "b8c6",
+      "depth": 6,
+      "nodes": 130945
+    },
+    {
+      "moves": "e2e4 e7e5 g1f3 b8c6 f1c4",
+      "budget_ms": 65,
+      "time_us": 65051,
+      "legal_uci": "g8f6",
+      "depth": 5,
+      "nodes": 118273
+    },
+    {
+      "moves": "d2d4 d7d5 c2c4 e7e6 b1c3 g8f6 c1g5 f8e7 e2e3 e8g8",
+      "budget_ms": 65,
+      "time_us": 65075,
+      "legal_uci": "g1f3",
+      "depth": 5,
+      "nodes": 129409
+    },
+    {
+      "moves": "e2e4 c7c5 g1f3 d7d6 d2d4 c5d4 f3d4 g8f6 b1c3 a7a6",
+      "budget_ms": 65,
+      "time_us": 65011,
+      "legal_uci": "f1c4",
+      "depth": 4,
+      "nodes": 125825
+    },
+    {
+      "moves": "d2d4 g8f6 c2c4 g7g6 b1c3 f8g7 e2e4 d7d6",
+      "budget_ms": 65,
+      "time_us": 65051,
+      "legal_uci": "g1f3",
+      "depth": 5,
+      "nodes": 148097
+    },
+    {
+      "moves": "e2e4 e7e6 d2d4 d7d5 b1c3 f8b4",
+      "budget_ms": 65,
+      "time_us": 65008,
+      "legal_uci": "e4d5",
+      "depth": 5,
+      "nodes": 152833
+    },
+    {
+      "moves": "e2e4 c7c6 d2d4 d7d5 e4e5 c8f5",
+      "budget_ms": 65,
+      "time_us": 65021,
+      "legal_uci": "g2g4",
+      "depth": 5,
+      "nodes": 124417
+    },
+    {
+      "moves": "",
+      "budget_ms": 280,
+      "time_us": 280008,
+      "legal_uci": "b1c3",
+      "depth": 7,
+      "nodes": 605825
+    },
+    {
+      "moves": "e2e4",
+      "budget_ms": 280,
+      "time_us": 280063,
+      "legal_uci": "b8c6",
+      "depth": 7,
+      "nodes": 564737
+    },
+    {
+      "moves": "e2e4 e7e5 g1f3 b8c6 f1c4",
+      "budget_ms": 280,
+      "time_us": 280009,
+      "legal_uci": "g8f6",
+      "depth": 6,
+      "nodes": 496129
+    },
+    {
+      "moves": "d2d4 d7d5 c2c4 e7e6 b1c3 g8f6 c1g5 f8e7 e2e3 e8g8",
+      "budget_ms": 280,
+      "time_us": 280393,
+      "legal_uci": "g1f3",
+      "depth": 5,
+      "nodes": 497537
+    },
+    {
+      "moves": "e2e4 c7c5 g1f3 d7d6 d2d4 c5d4 f3d4 g8f6 b1c3 a7a6",
+      "budget_ms": 280,
+      "time_us": 280073,
+      "legal_uci": "c1e3",
+      "depth": 5,
+      "nodes": 267649
+    },
+    {
+      "moves": "d2d4 g8f6 c2c4 g7g6 b1c3 f8g7 e2e4 d7d6",
+      "budget_ms": 280,
+      "time_us": 280171,
+      "legal_uci": "g1f3",
+      "depth": 5,
+      "nodes": 425473
+    },
+    {
+      "moves": "e2e4 e7e6 d2d4 d7d5 b1c3 f8b4",
+      "budget_ms": 280,
+      "time_us": 280054,
+      "legal_uci": "e4e5",
+      "depth": 6,
+      "nodes": 531073
+    },
+    {
+      "moves": "e2e4 c7c6 d2d4 d7d5 e4e5 c8f5",
+      "budget_ms": 280,
+      "time_us": 280004,
+      "legal_uci": "g2g4",
+      "depth": 6,
+      "nodes": 563841
+    }
+  ],
+  "elementary_tactics_budget_ms": 65,
+  "tactics_solved": 6,
+  "tactics": [
+    {
+      "fen": "rnbqkbnr/pppp1ppp/8/4p3/6P1/5P2/PPPPP2P/RNBQKBNR b KQkq g3 0 2",
+      "expect": "mate",
+      "uci": "d8h4",
+      "ok": true
+    },
+    {
+      "fen": "6k1/5ppp/8/8/8/8/8/4R1K1 w - - 0 1",
+      "expect": "mate",
+      "uci": "e1e8",
+      "ok": true
+    },
+    {
+      "fen": "7k/5Q2/6K1/8/8/8/8/8 w - - 0 1",
+      "expect": "mate",
+      "uci": "f7g7",
+      "ok": true
+    },
+    {
+      "fen": "4r1k1/8/8/8/8/8/5PPP/6K1 b - - 0 1",
+      "expect": "mate",
+      "uci": "e8e1",
+      "ok": true
+    },
+    {
+      "fen": "4k3/8/8/8/3q4/8/3R4/4K3 w - - 0 1",
+      "expect": "d2d4",
+      "uci": "d2d4",
+      "ok": true
+    },
+    {
+      "fen": "4k3/3r4/8/3Q4/8/8/8/4K3 b - - 0 1",
+      "expect": "d7d5",
+      "uci": "d7d5",
+      "ok": true
+    }
+  ],
+  "environment": {
+    "cpu": "AMD EPYC 9V74",
+    "cpu_affinity_threads": 1,
+    "compiler": "rustc 1.101.0",
+    "profile": "rustc --test --edition 2021 -Copt-level=3 -Ccodegen-units=1, linked local release crates"
+  }
+}

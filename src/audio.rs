@@ -160,7 +160,10 @@ impl Sound {
         p.samples.extend(samples);
     }
     pub fn preset(&self, root: &Path, name: &str, token: u64) -> bool {
-        if !name.bytes().all(|b| b.is_ascii_lowercase()) || name.len() > 20 || name.is_empty() {
+        if !name.bytes().all(|b| b.is_ascii_lowercase() || b == b'_')
+            || name.len() > 20
+            || name.is_empty()
+        {
             return false;
         }
         let Ok(mut w) =

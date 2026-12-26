@@ -697,7 +697,7 @@ fn click(s: &Snapshot, a: &Action, halt: &Halt) -> Result<(), String> {
                     && n.bounds[3] >= q[1]
             })
         {
-            return Err("Элемент изменился. Обнови окно и повтори запрос.".into());
+            return Err(CHANGED.into());
         }
     } else if matches!(a.proof.as_str(), "ocr" | "icon" | "glyph" | "pixels") {
         let previous = s.pixels.as_deref().ok_or("Нет кадра для проверки.")?;
@@ -732,7 +732,7 @@ fn click(s: &Snapshot, a: &Action, halt: &Halt) -> Result<(), String> {
             }
         }
         if n == 0 || d * 20 > n {
-            return Err("Кнопка изменилась после распознавания. Проверь окно.".into());
+            return Err(CHANGED.into());
         }
     } else {
         return Err("Нет подтверждения расположения цели.".into());
@@ -776,6 +776,23 @@ pub fn perform(s: Option<Snapshot>, a: Action, halt: Halt) -> Result<(), String>
         }
         if pid != std::process::id() || !unsafe { SetForegroundWindow(hwnd(win)) }.as_bool() {
             return Err("Активируй выбранное окно. Для выполнения нажми F10 в нём.".into());
+        }
+        // Win32 posts a cross-thread activation request asynchronously.
+        // Continue only once Windows actually reports the intended window.
+        for _ in 0..32 {
+            halt.check()?;
+            if down(120) {
+                halt.stop();
+                return halt.check();
+            }
+            let observed = unsafe { GetForegroundWindow() };
+            if observed == hwnd(win) {
+                break;
+            }
+            if !observed.0.is_null() && observed != current {
+                return Err("Выбрано другое окно.".into());
+            }
+            std::thread::sleep(std::time::Duration::from_millis(8));
         }
     }
     live(win, &halt)?;

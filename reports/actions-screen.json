@@ -1,0 +1,33 @@
+{
+  "split": "ScreenSpot-v2, Windows. Existing local regression set, English instructions, no UIA.",
+  "method": "Ground.observe on PNG up to 1700 px, one CPU thread. Rank directly on the English target. A proposal still requires host confirmation. No desktop input or OS integration.",
+  "images": 131,
+  "tasks": 159,
+  "by_type": {
+    "icon": {
+      "total": 63,
+      "proposal_reachable": 38,
+      "unrestricted_policy_hits": 14,
+      "asked_choice": 21,
+      "choice_includes_hit": 11,
+      "abstained": 41,
+      "proposed": 1,
+      "proposed_hits": 1
+    },
+    "text": {
+      "total": 96,
+      "proposal_reachable": 93,
+      "unrestricted_policy_hits": 85,
+      "asked_choice": 66,
+      "choice_includes_hit": 64,
+      "proposed": 10,
+      "proposed_hits": 10,
+      "abstained": 18,
+      "protected": 2
+    }
+  },
+  "observation_ms": {
+    "p50": 1034.3,
+    "p95": 2479.9
+  }
+}

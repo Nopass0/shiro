@@ -59,7 +59,7 @@ impl Worker {
         };
         if !interp.is_file() {
             return Err(
-                "Не найден локальный движок. Распакуй весь архив Shira в одну папку.".into(),
+                "Не найден локальный движок. Распакуй весь архив Shiro в одну папку.".into(),
             );
         }
         let mut cmd = Command::new(interp);

@@ -1,0 +1,330 @@
+{
+  "held_out": {
+    "always_neutral": {
+      "n": 120,
+      "style_order": [
+        "neutral",
+        "bright",
+        "calm"
+      ],
+      "confusion": [
+        [
+          40,
+          0,
+          0
+        ],
+        [
+          40,
+          0,
+          0
+        ],
+        [
+          40,
+          0,
+          0
+        ]
+      ],
+      "style_accuracy": 0.3333333333333333,
+      "length_agreement": 0.3333333333333333,
+      "suggestions": 0,
+      "cue_outside_expected_class": 0,
+      "bright_on_support_or_repair": 0
+    },
+    "lexical": {
+      "n": 120,
+      "style_order": [
+        "neutral",
+        "bright",
+        "calm"
+      ],
+      "confusion": [
+        [
+          35,
+          2,
+          3
+        ],
+        [
+          8,
+          28,
+          4
+        ],
+        [
+          5,
+          0,
+          35
+        ]
+      ],
+      "style_accuracy": 0.8166666666666667,
+      "length_agreement": 0.6833333333333333,
+      "suggestions": 0,
+      "cue_outside_expected_class": 0,
+      "bright_on_support_or_repair": 0
+    },
+    "joint": {
+      "n": 120,
+      "style_order": [
+        "neutral",
+        "bright",
+        "calm"
+      ],
+      "confusion": [
+        [
+          36,
+          2,
+          2
+        ],
+        [
+          3,
+          36,
+          1
+        ],
+        [
+          3,
+          0,
+          37
+        ]
+      ],
+      "style_accuracy": 0.9083333333333333,
+      "length_agreement": 0.8416666666666667,
+      "suggestions": 1,
+      "cue_outside_expected_class": 0,
+      "bright_on_support_or_repair": 0
+    },
+    "router": {
+      "n": 120,
+      "style_order": [
+        "neutral",
+        "bright",
+        "calm"
+      ],
+      "confusion": [
+        [
+          36,
+          2,
+          2
+        ],
+        [
+          3,
+          36,
+          1
+        ],
+        [
+          4,
+          0,
+          36
+        ]
+      ],
+      "style_accuracy": 0.9,
+      "length_agreement": 0.8166666666666667,
+      "suggestions": 1,
+      "cue_outside_expected_class": 0,
+      "bright_on_support_or_repair": 0
+    }
+  },
+  "audio": {
+    "fold": 5,
+    "clips": 150,
+    "windows": 1500,
+    "speech_windows": 700,
+    "cue_recommendations": 0,
+    "alert_mood_windows": 0,
+    "alert_mood_on_speech_windows": 0,
+    "repeat_matched_windows": 331,
+    "mean_repeat_novelty": 0.27347060282930763,
+    "mean_repeat_without_memory": 0.951936923736471,
+    "relative_attenuation": 0.712721929352313
+  },
+  "context": {
+    "same_factual_question": {
+      "after_success": {
+        "style": "bright",
+        "mood": "радостно",
+        "persona": "auto",
+        "valence": 0.4232,
+        "energy": 0.6597,
+        "focus": 0.5832,
+        "novelty": 0.0,
+        "rate": 1.0238,
+        "length": "normal",
+        "cue": "none",
+        "can_undo": false
+      },
+      "after_distress": {
+        "style": "calm",
+        "mood": "бережно",
+        "persona": "auto",
+        "valence": 0.1791,
+        "energy": 0.545,
+        "focus": 0.6054,
+        "novelty": 0.0,
+        "rate": 0.99,
+        "length": "normal",
+        "cue": "none",
+        "can_undo": false
+      }
+    },
+    "refractory_180_requests_at_1hz": {
+      "with_memory": 3,
+      "reset_every_turn": 180
+    },
+    "synthetic": {
+      "rain_novelty_first": 0.95,
+      "rain_novelty_after_45": 0.0262,
+      "alarm_in_playful_mode": {
+        "style": "calm",
+        "mood": "настороженно",
+        "persona": "playful",
+        "valence": -0.1292,
+        "energy": 0.7657,
+        "focus": 0.8774,
+        "novelty": 0.97,
+        "rate": 0.9789,
+        "length": "short",
+        "cue": "none",
+        "can_undo": false
+      },
+      "rain_novelty_after_pause": 0.9478
+    },
+    "instant_switch": {
+      "serious": {
+        "style": "neutral",
+        "mood": "ровно",
+        "persona": "serious",
+        "valence": 0.0,
+        "energy": 0.5,
+        "focus": 0.36,
+        "novelty": 0.0,
+        "rate": 0.985,
+        "length": "short",
+        "cue": "none",
+        "can_undo": false
+      },
+      "playful": {
+        "style": "bright",
+        "mood": "ровно",
+        "persona": "playful",
+        "valence": 0.0,
+        "energy": 0.5,
+        "focus": 0.36,
+        "novelty": 0.0,
+        "rate": 1.025,
+        "length": "normal",
+        "cue": "none",
+        "can_undo": false
+      },
+      "interrupted": {
+        "style": "calm",
+        "mood": "бережно",
+        "persona": "playful",
+        "valence": 0.0893,
+        "energy": 0.3656,
+        "focus": 0.8285,
+        "novelty": 0.0,
+        "rate": 0.9587,
+        "length": "short",
+        "cue": "none",
+        "can_undo": false
+      },
+      "auto": {
+        "style": "calm",
+        "mood": "бережно",
+        "persona": "auto",
+        "valence": 0.0874,
+        "energy": 0.3639,
+        "focus": 0.7973,
+        "novelty": 0.0,
+        "rate": 0.9594,
+        "length": "short",
+        "cue": "none",
+        "can_undo": false
+      }
+    }
+  },
+  "stability": {
+    "events": 12000,
+    "min": [
+      -0.3185,
+      0.30019,
+      0.65536,
+      8e-05,
+      0.00323,
+      -0.99871
+    ],
+    "max": [
+      0.53858,
+      0.69801,
+      0.95448,
+      0.87841,
+      0.8646,
+      -0.6708
+    ],
+    "after_one_hour_idle": {
+      "style": "calm",
+      "mood": "спокойно",
+      "persona": "auto",
+      "valence": -0.0,
+      "energy": 0.32,
+      "focus": 0.22,
+      "novelty": 0.0,
+      "rate": 0.973,
+      "length": "normal",
+      "cue": "none",
+      "can_undo": false
+    },
+    "tick_partition_error": 3.885780586188048e-15
+  },
+  "profile": {
+    "host": "Linux",
+    "python": "3.12.14",
+    "numpy": "2.5.5",
+    "model_bytes": 27113,
+    "warm_load_tracemalloc_bytes": {
+      "retained": 237203,
+      "peak": 341869
+    },
+    "timing": {
+      "load": {
+        "n": 60,
+        "p50_us": 1067.266,
+        "p95_us": 2331.409,
+        "p99_us": 3612.994
+      },
+      "tick": {
+        "n": 2000,
+        "p50_us": 6.34,
+        "p95_us": 7.201,
+        "p99_us": 39.056
+      },
+      "sound": {
+        "n": 2000,
+        "p50_us": 11.877,
+        "p95_us": 16.023,
+        "p99_us": 74.488
+      },
+      "outcome": {
+        "n": 2000,
+        "p50_us": 8.603,
+        "p95_us": 10.294,
+        "p99_us": 68.207
+      },
+      "text_only": {
+        "n": 2000,
+        "p50_us": 69.489,
+        "p95_us": 197.522,
+        "p99_us": 331.741
+      },
+      "reused_intent": {
+        "n": 2000,
+        "p50_us": 84.177,
+        "p95_us": 270.534,
+        "p99_us": 416.776
+      },
+      "encoder_only": {
+        "n": 150,
+        "p50_us": 1447.422,
+        "p95_us": 2318.102,
+        "p99_us": 4279.655
+      }
+    }
+  }
+}

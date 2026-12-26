@@ -14,6 +14,8 @@ from shira.hearing import Listener
 from shira.language import clean
 
 OMIT = {
+    "studio-0-00",
+    "studio-3-00",
     "studio-0-01",
     "studio-0-03",
     "studio-0-04",

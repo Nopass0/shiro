@@ -1,0 +1,74 @@
+{
+  "platform": "linux-x86_64",
+  "threads": 1,
+  "scope": "synthetic_fixed_camera_cpu_no_display_or_upload",
+  "camera": [
+    320,
+    180
+  ],
+  "hz": 30,
+  "course_seed": 3274538641,
+  "demo_seed": 79171,
+  "runs_per_condition": 32,
+  "gates_per_run": 20,
+  "intervals_ticks": [
+    43,
+    30
+  ],
+  "parameters": 57,
+  "demos": 192,
+  "init_and_demo_us": 8521,
+  "cold_center": {
+    "frames": 23360,
+    "correct_decisions": 7216,
+    "beacons": 190,
+    "crashes": 299,
+    "switches": 271,
+    "first_tick_correct_after_switch": 79
+  },
+  "trained_frozen": {
+    "frames": 23360,
+    "correct_decisions": 23360,
+    "beacons": 640,
+    "crashes": 0,
+    "switches": 271,
+    "first_tick_correct_after_switch": 271
+  },
+  "trained_drop_every_eleventh_frame": {
+    "frames": 23360,
+    "correct_decisions": 23304,
+    "beacons": 640,
+    "crashes": 0,
+    "switches": 271,
+    "first_tick_correct_after_switch": 251
+  },
+  "online_from_zero": {
+    "frames": 23360,
+    "correct_decisions": 23094,
+    "beacons": 633,
+    "crashes": 2,
+    "switches": 271,
+    "first_tick_correct_after_switch": 269
+  },
+  "online_final_examples": 4480,
+  "rgb_to_lane": {
+    "samples": 3333,
+    "p50_ns": 1282,
+    "p95_ns": 3635,
+    "p99_ns": 4207,
+    "max_ns": 359441
+  },
+  "simulation_step_including_raster": {
+    "samples": 23360,
+    "p50_ns": 12389,
+    "p95_ns": 22444,
+    "p99_ns": 110576,
+    "max_ns": 13137221
+  },
+  "environment": {
+    "cpu": "AMD EPYC 9V74",
+    "cpu_affinity_threads": 1,
+    "compiler": "rustc 1.101.0",
+    "profile": "rustc --test --edition 2021 -Copt-level=3 -Ccodegen-units=1, linked local release crates"
+  }
+}

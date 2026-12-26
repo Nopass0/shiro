@@ -5,6 +5,7 @@ from __future__ import annotations
 import re
 import zlib
 from dataclasses import dataclass
+from itertools import pairwise
 
 from .language import QUOTES, clean, quoted
 from .plan_tokens import NUM_BUCKETS, QUERY_LEN, Goal, Order
@@ -15,7 +16,7 @@ def query_ids(s):
     grams = (
         ["w:" + word for word in words]
         + ["p:" + str(min(i, 2)) + ":" + w for i, w in enumerate(words[:4])]
-        + ["b:" + a + " " + b for a, b in zip(words, words[1:])]
+        + ["b:" + a + " " + b for a, b in pairwise(words)]
     )
     for w in words:
         if w == "slot":
@@ -30,11 +31,17 @@ def query_ids(s):
 
 def order_of(text):
     s = clean(QUOTES.sub(" ", text))
+    if re.search(
+        r"сначала старые|от старых к новым|по возрастанию даты|oldest first", s
+    ):
+        return Order.NONE
     if re.search("отправител|посылал|автору|sender", s):
         return Order.SENDER
     if re.search("непрочитан|не прочитан|unread", s):
         return Order.UNREAD
-    if re.search("дате|дат[аеыу]|времен|новые|свежие|сначала новые|newest|date", s):
+    if re.search(
+        "дат[аеыу]|времен|новые|свежие|сначала новые|от новых к старым|newest|date", s
+    ):
         return Order.DATE
     return Order.NONE
 
@@ -52,13 +59,32 @@ def split_requests(text):
     q = quoted(text)
     if "\x00" in text or len(text) > 4096:
         raise ValueError("bad request")
+    if shortcut(text):
+        return [text]
     i = iter(range(len(q)))
     tmp = QUOTES.sub(lambda m: "\0" + str(next(i)) + "\0", text)
-    parts = re.split(
-        r"\s*(?:[,;]?\s+(?:(?:а\s+)?(?:затем|потом|после этого|далее|и тогда|then)\s+|и\s+(?=(?:нажми|выбери|введи|открой|впиши|листай|прокрути|напечатай|запусти|кликни|набери)\b))|;\s*)",
+    # Selecting an explicitly named field and filling it is one TYPE workflow.
+    tmp = re.sub(
+        r"((?:поставь|установи|помести|перемести) курсор в (?:поле|графу|строку) \0\d+\0)"
+        r",?\s+(?:и |затем )?(?=(?:введи|впиши|напечатай|набери) \0\d+\0)",
+        r"\1 ",
         tmp,
-        flags=re.I,
+        flags=re.IGNORECASE,
     )
+    imperative = (
+        r"(?:нажми|выбери|введи|открой|впиши|листай|прокрути|напечатай|запусти|"
+        r"кликни|набери|зайди|перейди|отсортируй|упорядочь|найди|поищи|подготовь|создай)\b"
+    )
+    parts = re.split(
+        r"[,;]?\s+(?:(?:а|и)\s+)?(?:затем|потом|после этого|далее|и тогда|then)\s+|"
+        rf"(?:,?\s+и\s+|,\s*)(?={imperative})|;\s*",
+        tmp,
+        flags=re.IGNORECASE,
+    )
+    if len(parts) > 1 and re.fullmatch(
+        r"(?:(?:широ|shiro|давай|можешь|привет|пожалуйста) ?)+", clean(parts[0])
+    ):
+        parts.pop(0)
     return [
         re.sub(r"\0(\d+)\0", lambda m: "«" + q[int(m[1])] + "»", s.strip().strip(","))
         for s in parts
@@ -111,7 +137,7 @@ def shortcut(s):
     text = re.sub(r"\bальт\b", "alt", text)
     text = re.sub(r"\bшифт\b", "shift", text)
     text = re.sub(
-        r"^(?:(?:шира|пожалуйста|ты|давай|можешь|нажми|нажать|нажимай|жми|зажми|дай команду|клавишу|клавиши|кнопку|комбинацию|клавиш|сочетание клавиш|сочетание|кнопка|на|вызови поиск сочетанием|press) )+",
+        r"^(?:(?:широ|shiro|пожалуйста|ты|давай|можешь|нажми|нажать|нажимай|жми|зажми|дай команду|клавишу|клавиши|кнопку|комбинацию|клавиш|сочетание клавиш|сочетание|кнопка|на|вызови поиск сочетанием|press) )+",
         "",
         text,
     ).removesuffix(" пожалуйста")
@@ -141,18 +167,21 @@ def shortcut(s):
 def slots(s, goal):
     q = quoted(s)
     order = order_of(s)
+    if goal in (Goal.OPEN_MAIL, Goal.SORT_MAIL):
+        named = re.findall(r"\b(?:gmail|outlook)\b", clean(QUOTES.sub("", s)))
+        return Slots(target=named[0] if named else "", order=order)
     if goal in [Goal.CLICK, Goal.DOUBLE, Goal.SELECT]:
         match = re.sub(
-            r"^(?:(?:шира|пожалуйста|можешь|нужно|мне|ты|дважды|два раза|нажми|жми|кликни|клик|тыкни|ткни|щ[её]лкни|выбери|открой|выдели|отметь|сделай|два щелчка|тапни|по|на|в|пункт|строку|папку|файл|вкладку|значок|иконку|кнопку|кнопке|кнопкой|ссылку|поле|нажать|двойной|двойное нажатие|щелчок|мышкой|open|click|the|choose|double|select|button)\b[, ]*)+",
+            r"^(?:(?:широ|shiro|пожалуйста|можешь|нужно|мне|ты|дважды|два раза|нажми|жми|кликни|клик|тыкни|ткни|щ[её]лкни|выбери|открой|выдели|отметь|сделай|два щелчка|тапни|по|на|в|пункт|строку|папку|файл|вкладку|значок|иконку|кнопку|кнопке|кнопкой|ссылку|поле|нажать|двойной|двойное нажатие|щелчок|мышкой|open|click|the|choose|double|select|button)\b[, ]*)+",
             "",
             s,
-            flags=re.I,
+            flags=re.IGNORECASE,
         )
         match = re.sub(
             r"\s+(?:дважды|два раза|пожалуйста|двойным (?:кликом|нажатием|щелчком))\s*[!.?]*$",
             "",
             match,
-            flags=re.I,
+            flags=re.IGNORECASE,
         )
         return Slots(target=q[0] if q else match.strip(" ?.!,"))
     if goal in [Goal.TYPE, Goal.WRITE_NOTE, Goal.DRAFT]:
@@ -161,7 +190,7 @@ def slots(s, goal):
             if re.search(
                 r"(?:пол[ея]|строк[уе]|граф[уе]|field)\s*$",
                 s[: QUOTES.search(s).start()],
-                re.I,
+                re.IGNORECASE,
             ):
                 target, value = q[:2]
             else:
@@ -173,7 +202,7 @@ def slots(s, goal):
                 m = re.search(
                     r"\b(?:в поле|в строку|в графу|в графе|into|in field)\s+(.+?)\s*$",
                     other,
-                    re.I,
+                    re.IGNORECASE,
                 )
                 if m and clean(m[1]) not in ("введи", "впиши", "набери", "напечатай"):
                     target = m[1].strip(" .,")
@@ -182,21 +211,21 @@ def slots(s, goal):
                 m = re.search(
                     r"\b(?:введи|напечатай|печатай|впечатай|набери|впиши|вставь|внеси|напиши|type|enter)\b[,: ]+(?:(?:сюда|здесь|текст|в активное поле)\s+)?(.+?)(?:\s+(?:в поле|в строку|в графу|into|in field)\s+(.+))?$",
                     s,
-                    re.I,
+                    re.IGNORECASE,
                 )
                 if m:
                     value, target = m[1], m[2] or ""
-                if re.match(r"^(?:в поле|в графу|в строку)\b", value, re.I):
+                if re.match(r"^(?:в поле|в графу|в строку)\b", value, re.IGNORECASE):
                     fields = re.split("[:,]", value, maxsplit=1)
                     target = re.sub(
-                        "^в (?:поле|графу|строку) ", "", fields[0], flags=re.I
+                        "^в (?:поле|графу|строку) ", "", fields[0], flags=re.IGNORECASE
                     ).strip()
                     value = fields[1].strip() if len(fields) > 1 else ""
             else:
                 m = re.search(
                     r"(?:в (?:новом )?блокнот[е]?|черновик(?: письма)?|подготовь письмо)(?: с текстом)?[:, ]+(.+)$",
                     s,
-                    re.I,
+                    re.IGNORECASE,
                 )
                 value = m[1] if m else ""
         return Slots(target=target if goal == Goal.TYPE else "", content=value)
@@ -208,7 +237,7 @@ def slots(s, goal):
                 r"^.*?(?:найди|найти|поищи|ищи|отыщи|поискать|поиск|искать|search for|search|find)\s+(?:(?:мне|в интернете|в сети|на странице|в окне|в документе|в почте|по почте|среди писем|письма от|письма|письмо от|информацию про|сведения о|по запросу|слово|слова|текст|фразу|про)\s+)*",
                 "",
                 s,
-                flags=re.I,
+                flags=re.IGNORECASE,
             )
         )
         return Slots(content="" if value == s else value.strip())
@@ -216,10 +245,17 @@ def slots(s, goal):
         return Slots(shortcut=shortcut(s))
     if goal in [Goal.REMEMBER, Goal.RECALL, Goal.FORGET]:
         body = re.sub(
-            r"^.*?(?:запомни(?: эту информацию)?|вспомни|забудь(?: запись)?|запиши (?:в память|себе|в заметки)|в память запиши|сделай (?:заметку|запись)|сохрани (?:в памяти|как заметку)|добавь (?:в заметки|заметку)|удали из памяти|сотри из памяти|(?:сотри|убери|удали|найди|покажи|прочитай) (?:эту )?(?:заметк[уи]|запись)|найди в памяти|что (?:ты )?помнишь|не помнишь|что записано|что осталось в памяти|напомни|в заметках|remember|recall|forget)\b[,.: ]*(?:пожалуйста[, ]+)?(?:что |про |мне |об |о |насч[её]т )?",
+            r"^.*?(?:запомни(?: эту информацию)?|вспомни(?: заметк[уи])?|забудь(?: запись| заметку)?|"
+            r"запи(?:ши|сать) (?:в память|себе|в заметки)|в память запиши|сделай (?:заметку|запись)|"
+            r"сохрани (?:в памяти|как заметку)|добав(?:ь|ить) (?:в заметки|заметку)|"
+            r"(?:удали(?:ть)?|убери|сотри) из памяти|(?:сотри|убери|удали(?:ть)?|найди|покажи|прочитай|прочти|выведи) "
+            r"(?:(?:эту|мои) )?(?:заметк[уи]|запись)|(?:найди|поищи) в (?:памяти|заметках)|"
+            r"(?:покажи|выведи) (?:память|информацию из памяти)|память про|"
+            r"что (?:ты )?помнишь|что я (?:говорил|просил запомнить)|не помнишь|что записано|что осталось в памяти|"
+            r"напомни(?: что записано)?|в заметках|remember|recall|forget)\b[,.: ]*(?:пожалуйста[, ]+)?(?:(?:что|про|мне|об|о|насч[её]т) )*",
             "",
             s,
-            flags=re.I,
+            flags=re.IGNORECASE,
         )
         body = body.strip(" ,.:?!")
         if q and body in ("«" + q[0] + "»", '"' + q[0] + '"', "“" + q[0] + "”"):

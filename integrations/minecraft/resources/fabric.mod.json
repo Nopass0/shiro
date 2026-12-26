@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "shiro_trail",
+  "version": "0.1.0",
+  "name": "Shiro Trail",
+  "description": "Short, locally armed walks on marked practice tracks in a private creative world.",
+  "environment": "client",
+  "entrypoints": { "client": ["dev.shiro.trail.ShiroTrail"] },
+  "depends": {
+    "fabricloader": ">=0.16.14",
+    "fabric-api": ">=0.116.6",
+    "minecraft": "=1.21.1",
+    "java": ">=21"
+  }
+}

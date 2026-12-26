@@ -1,4 +1,4 @@
-"""Stream short Russian instructions + original, controlled Shira dialogues."""
+"""Stream short Russian instructions + original, controlled Shiro dialogues."""
 
 from __future__ import annotations
 import argparse, collections, hashlib, io, json, random, re
@@ -50,7 +50,7 @@ def original(seed=197):
         for i, q in enumerate(examples):
             for prefix, postfix in [
                 ("", ""),
-                ("Шира, ", "?"),
+                ("Широ, ", "?"),
                 ("скажи, ", " пожалуйста"),
                 ("", "!"),
             ]:

@@ -37,7 +37,7 @@ def samples(n):
 
     for j, (_, _, examples, _) in enumerate(dialogue(), 1):
         for i, q in enumerate(examples):
-            for pre in ["", "шира ", "скажи ", "привет ", "подскажи пожалуйста "]:
+            for pre in ["", "широ ", "скажи ", "привет ", "подскажи пожалуйста "]:
                 add(pre + q, Goal.CHAT, j, i == len(examples) - 1)
     for valid in (True, False):
         for i in range(18000 if valid else n):

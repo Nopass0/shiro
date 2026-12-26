@@ -23,7 +23,7 @@ from .plan_tokens import Goal
 
 SENSITIVE = re.compile(
     r"парол|секретн.{0,6}(?:ключ|слов)|номер карты|код(?:\s+из)?\s+(?:входа|доступа|подтверждения|смс)|одноразов.{0,5}код|токен доступа|api[ _-]?(?:ключ|key)|начальная фраза|private key|auth(?:orization)?[ :=]|bearer\s|password|passcode|\botp\b|\b(?:sk-|gh[pousr]_|rpa_|AKIA|AIza|xox[bp]-)[\w-]+|(?:\d[ -]?){13,19}|[A-Za-z0-9_=-]{32,}",
-    re.I,
+    re.IGNORECASE,
 )
 STOP = {
     "для",
@@ -191,6 +191,13 @@ class Memory:
                 == 1
             )
 
+    def note(self, id):
+        with self.lock:
+            row = self.db.execute(
+                "SELECT id,body FROM notes WHERE id=?", (int(id),)
+            ).fetchone()
+        return dict(row) if row else None
+
     def context(self, query, budget=360):
         out = []
         size = 0
@@ -249,11 +256,13 @@ class Memory:
         if not row:
             return None
         route = []
+        used = False
         for goal, target, content, shortcut, order in json.loads(row[0]):
             if Goal(goal) not in TEACHABLE:
                 raise ValueError("Unsupported skill")
             if "{текст}" in content and not argument:
                 raise ValueError("Добавь к названию текст в кавычках.")
+            used |= "{текст}" in content
             if argument:
                 safe(argument, 300)
             route.append(
@@ -267,7 +276,7 @@ class Memory:
                     ),
                 )
             )
-        return route
+        return route if used or not argument else None
 
     def skills(self):
         with self.lock:
@@ -326,6 +335,24 @@ class Memory:
                 ).rowcount
                 == 1
             )
+
+    def undo_learning(self):
+        """Revert one user lesson or one rank correction, including after restart."""
+        with self.lock, self.db:
+            row = self.db.execute("""
+                SELECT 'skill' AS kind,id,created FROM skills UNION ALL
+                SELECT 'update',id,created FROM updates
+                ORDER BY created DESC, id DESC LIMIT 1
+            """).fetchone()
+            if row is None:
+                return None
+            self.db.execute(
+                "DELETE FROM skills WHERE id=?"
+                if row["kind"] == "skill"
+                else "DELETE FROM updates WHERE id=?",
+                (row["id"],),
+            )
+            return row["kind"]
 
     def stats(self):
         with self.lock:
