@@ -1,0 +1,125 @@
+"""A compact conditional rectified flow on pairs of consecutive mel frames."""
+
+from __future__ import annotations
+
+import math
+
+import torch
+from torch import nn
+from torch.nn import functional as F
+
+
+class Block(nn.Module):
+    def __init__(self, h, dil, drop=0.08):
+        super().__init__()
+        self.norm = nn.LayerNorm(h)
+        self.mix = nn.Conv1d(h, h, 3, dilation=dil, padding=dil)
+        self.expand = nn.Linear(h, 2 * h)
+        self.out = nn.Linear(2 * h, h)
+        self.dropout = nn.Dropout(drop)
+
+    def forward(self, x, mask):
+        a = self.norm(x) * mask
+        a = self.mix(a.transpose(1, 2)).transpose(1, 2)
+        return x + self.out(self.dropout(F.silu(self.expand(a))))
+
+
+class Context(nn.Module):
+    """Let each letter see other words without a frame-rate attention map."""
+
+    def __init__(self, h):
+        super().__init__()
+        self.norm = nn.LayerNorm(h)
+        self.qkv = nn.Linear(h, 3 * h)
+        self.mix = nn.Linear(h, h)
+        self.h = h
+
+    def forward(self, x, mask):
+        b, n, _ = x.shape
+        z = self.qkv(self.norm(x)).reshape(b, n, 3, 4, self.h // 4)
+        q, k, v = z.permute(2, 0, 3, 1, 4).unbind()
+        y = (
+            q @ k.transpose(-1, -2) / math.sqrt(self.h // 4)
+            + (mask[:, None, :, :].transpose(-1, -2) - 1) * 1e4
+        )
+        y = y.softmax(-1) @ v
+        return x + self.mix(y.transpose(1, 2).reshape(b, n, self.h))
+
+
+class Voice(nn.Module):
+    def __init__(self, width=192, depth=10):
+        super().__init__()
+        self.config = {"width": width, "depth": depth}
+        h = width
+        self.emb = nn.Embedding(80, h)
+        self.hints = nn.Linear(12, h)
+        self.style = nn.Linear(4, h)
+        self.enc = nn.ModuleList(
+            [
+                Block(h, 1),
+                Block(h, 1),
+                Block(h, 2),
+                Context(h),
+                Block(h, 1),
+                Block(h, 2),
+                Block(h, 1),
+            ]
+        )
+        self.norm = nn.LayerNorm(h)
+        self.timing = nn.Sequential(nn.Linear(h, h), nn.SiLU(), nn.Linear(h, 1))
+        self.pair = nn.Linear(2 * (h + 8), h)
+        self.mid = nn.ModuleList(Block(h, d) for d in (1, 2, 4, 1))
+        self.mid_norm = nn.LayerNorm(h)
+        self.guess = nn.Linear(h, 200)
+        self.noise = nn.Linear(200, h)
+        self.time = nn.Sequential(nn.Linear(16, h), nn.SiLU(), nn.Linear(h, h))
+        self.register_buffer("freq", torch.arange(1, 9) * math.pi)
+        self.flow = nn.ModuleList(
+            Block(h, [1, 2, 4, 8, 1][i % 5], 0.04) for i in range(depth)
+        )
+        self.velocity = nn.Sequential(nn.LayerNorm(h), nn.Linear(h, 200))
+
+    def encode(self, ids, hints, style, valid):
+        x = self.emb(ids) + self.hints(hints) + self.style(style)[:, None]
+        for block in self.enc:
+            x = block(x, valid)
+        x = self.norm(x) * valid
+        return x, self.timing(x).squeeze(-1)
+
+    def condition(self, x, indices, phase, mask):
+        b = indices.size(0)
+        features = torch.gather(x, 1, indices.unsqueeze(-1).expand(-1, -1, x.size(2)))
+        both = torch.cat((features, phase), dim=-1) * mask
+        h = self.pair(both.reshape(b, -1, 2 * (self.config["width"] + 8)))
+        for block in self.mid:
+            h = block(h, mask[:, ::2])
+        h = self.mid_norm(h) * mask[:, ::2]
+        return h, self.guess(h)
+
+    def predict(self, cond, spec, t, mask):
+        phase = t * self.freq
+        time = self.time(torch.cat([phase.cos(), phase.sin()], -1))
+        z = cond + time + self.noise(spec)
+        for block in self.flow:
+            z = block(z, mask)
+        return self.velocity(z)
+
+    def forward(
+        self, ids, hints, style, durations, valid, indices, phase, mask, mel, t, noise
+    ):
+        x, d = self.encode(ids, hints, style, valid)
+        cond, guess = self.condition(x, indices, phase, mask)
+        state = (1 - t) * noise + t * mel
+        v = self.predict(cond, state, t, mask[:, ::2])
+        return d, guess, v
+
+
+def load(path):
+    import json
+
+    from safetensors import safe_open
+
+    with safe_open(path, framework="pt") as f:
+        net = Voice(**json.loads(f.metadata()["config"]))
+        net.load_state_dict({k: f.get_tensor(k) for k in f.keys()})  # noqa: SIM118
+    return net.eval()
