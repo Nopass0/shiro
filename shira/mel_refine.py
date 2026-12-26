@@ -121,7 +121,7 @@ def run(a):
     ema = copy.deepcopy(net).eval().requires_grad_(False)
     judged = nn.ModuleList([Judge(100), Judge(100, True)]).to(a.device)
     if a.wave:
-        from .wave_objective import WaveJudge, probes, vocoder
+        from .wave_objective import WaveJudge, probes, range_loss, vocoder
 
         voc = vocoder(a.vocos, a.device)
         wave_judge = WaveJudge().to(a.device)
@@ -192,6 +192,15 @@ def run(a):
                     + 0.12 * wm
                 )
                 extra = [wd, wg, wm, *meas]
+                if a.range_loss:
+                    bands = range_loss(voc, pair)
+                    loss = loss + a.range_loss * (
+                        0.09 * bands[0]
+                        + 0.08 * bands[1]
+                        + 0.055 * bands[2]
+                        + 1.75 * bands[3]
+                    )
+                    extra.extend(bands)
             d.backward()
             loss.backward()
             torch.nn.utils.clip_grad_norm_(judged.parameters(), 2.0)
@@ -278,7 +287,11 @@ def main():
     p.add_argument("--mid", action="store_true")
     p.add_argument("--wave", type=float, default=0.0)
     p.add_argument("--vocos", type=Path, default=Path("data/raw/f5"))
-    run(p.parse_args())
+    p.add_argument("--range-loss", type=float, default=0.0)
+    args = p.parse_args()
+    if args.range_loss and not args.wave:
+        p.error("--range-loss requires --wave")
+    run(args)
 
 
 if __name__ == "__main__":

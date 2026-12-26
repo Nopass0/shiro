@@ -108,3 +108,48 @@ def probes(voc, pair):
     envelope = (ma.mean(-1) - mb.mean(-1)).abs().mean()
     mean = (b * voiced).sum() / weight
     return features, torch.stack([weak, contrast, envelope, mean])
+
+
+def range_loss(voc, pair):
+    """Relative formant and sibilance levels with extra weight on high notes.
+
+    Decode before evaluating band energies. A voiced target sets the weighting,
+    so blowing air or reducing level cannot select an easier frame.
+    """
+    wave = waveform(voc, pair)
+    win = voc.t["head.istft.window"]
+    frames = wave.unfold(-1, 1024, 256)
+    z = torch.fft.rfft(frames * win, n=1024)
+    power = z.real.square() + z.imag.square()
+
+    def band(start, end):
+        return (power[..., start:end].sum(-1) + 0.01).log()
+
+    body = band(4, 85)
+    mids = band(85, 171) - body
+    air = band(341, 494) - body
+    consonant = band(171, 341) - body
+    lags, h, e = periodicity(wave, win)
+    a, b = h.chunk(2)
+    pitch = 24000 / (lags.detach().chunk(2)[0].argmax(-1).float() + 48)
+    upper = torch.sigmoid((pitch - 285) * 0.07)
+    voiced = ((a - 0.50) * 4).clamp(0, 1) * ((e.chunk(2)[0] - 0.15) * 2).clamp(0, 1)
+    loud = (e.chunk(2)[0] * 3).clamp(0, 1)
+
+    def masked(x, m):
+        return (x * m).sum() / m.sum().clamp_min(1)
+
+    def diff(v):
+        target, generated = v.chunk(2)
+        return generated - target
+
+    def delta(x, gate):
+        return masked(
+            F.smooth_l1_loss(x, torch.zeros_like(x), beta=1.0, reduction="none"), gate
+        )
+
+    mids = delta(diff(mids), voiced)
+    air = delta(diff(air).relu(), voiced)
+    es = delta(diff(consonant), loud * (1 - 0.7 * voiced))
+    low = masked((a - b - 0.002).relu(), voiced * (0.33 + upper))
+    return torch.stack((mids, air, es, low))
