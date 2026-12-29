@@ -1112,7 +1112,7 @@ impl App {
                 self.speak_piece(body, v["last"] == true);
                 self.state.spoken.push_str(body);
             }
-            "notes" => self.state.notes = v,
+            "notes" if self.page == Page::Notes => self.state.notes = v,
             "people" => self.contacts.receive(&v["result"]),
             "arc" => self.arc.receive(&v["result"]),
             "watch" => {

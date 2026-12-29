@@ -53,7 +53,7 @@ impl Editor {
             });
             if !self.extended {return;}
             ui.add_space(4.);
-            ui.label(text("Научить Широ отвечать на вопрос и его близкие варианты. Ответы остаются на этом компьютере. Действия из них не выполняются.",13.,MUTE));
+            ui.label(text("Широ запомнит ответ и узнает близкую формулировку. Пары хранятся на этом ПК открытым текстом. Не добавляй пароли.",13.,MUTE));
             ui.checkbox(&mut self.spoken,"Разрешить мои ответы на вопросы с микрофона до закрытия");
             let w=ui.available_width();
             if self.replace>0 {ui.label(text("Исправляю сохранённый ответ",13.,LILAC));}
@@ -115,6 +115,14 @@ impl App {
             .map(Vec::as_slice)
             .unwrap_or_default();
         let ready = self.state.ready && !self.state.busy && !self.state.pending;
+        if self.state.result["lesson_updated"] == true {
+            let colour = if self.state.result["status"] == "done" {
+                MINT
+            } else {
+                CORAL
+            };
+            ui.label(text(string(&self.state.result["text"]), 14., colour));
+        }
         if let Some(command) = self.state.answers.editor(ui, rows, ready) {
             self.state.forget = None;
             self.command(command);

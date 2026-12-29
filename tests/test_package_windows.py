@@ -867,3 +867,13 @@ def test_only_the_shared_vocoder_may_be_linked(project, monkeypatch):
     with pytest.raises(ValueError, match="regular file"):
         pack.build(Path("bad"), mel=folder, **project)
     assert not Path("bad").exists()
+
+def test_first_run_guide_and_reviewed_practice_files(tmp_path):
+    root = tmp_path / "package"
+    pack.practice_guide(pack.Package(root), True)
+    text = (root / "START.txt").read_text("utf-8-sig")
+    assert "Shiro.exe" in text and "F9" in text
+    folder = root / "PracticeOffice"
+    assert (folder / "00 Начни здесь.txt").is_file()
+    assert sum(f.is_file() for f in folder.rglob("*")) == 19
+    assert not any(f.suffix.lower() in {".exe",".cmd",".bat"} for f in folder.rglob("*"))

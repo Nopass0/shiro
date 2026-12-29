@@ -34,6 +34,7 @@ class Match:
     key: str
     verified: float = 0.0
     lesson_id: int = 0
+    question: str = ""
 
 
 def table_digest(path):
@@ -319,7 +320,9 @@ class AnswerBank:
             and len(row["reply"]) <= 320
             and _safe(row["reply"])
         ):
-            return Match(row["reply"], "taught", "lesson", lesson_id=row["id"])
+            return Match(
+                row["reply"], "taught", "lesson", lesson_id=row["id"], question=q
+            )
         return None
 
     def supports(self, v, key, active):
@@ -366,7 +369,13 @@ class AnswerBank:
         if private and not active and allowed(text):
             for row in self.personal.relevant(q):
                 if row["question"] == q:
-                    return Match(row["reply"], "taught", "lesson", lesson_id=row["id"])
+                    return Match(
+                        row["reply"],
+                        "taught",
+                        "lesson",
+                        lesson_id=row["id"],
+                        question=q,
+                    )
                 if row["vector"] and domain(q, a, view(row["question"]), personal=True):
                     own.append(row)
         public = [
@@ -416,13 +425,15 @@ class AnswerBank:
                 self.verifier.score(np.asarray(feature(a, b, sim), np.float32))
             )
             if equivalent(a, b, sim, score):
-                ranked[row["reply"]] = max(score, ranked.get(row["reply"], -1e6))
-        ordered = sorted(ranked.items(), key=lambda t: -t[1])
+                old = ranked.get(row["reply"])
+                if old is None or score > old[0]:
+                    ranked[row["reply"]] = (score, row["id"], row["question"])
+        ordered = sorted(ranked.items(), key=lambda t: -t[1][0])
         if not ordered:
             return known
-        if known or len(ordered) > 1 and ordered[0][1] - ordered[1][1] < 2.5:
+        if known or len(ordered) > 1 and ordered[0][1][0] - ordered[1][1][0] < 2.5:
             return Match(
                 "Уточни вопрос. Подходят разные ответы.", "taught", "ambiguous"
             )
-        answer, score = ordered[0]
-        return Match(answer, "taught", "lesson", round(score, 3))
+        answer, (score, key, question) = ordered[0]
+        return Match(answer, "taught", "lesson", round(score, 3), key, question)

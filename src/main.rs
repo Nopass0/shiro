@@ -365,6 +365,7 @@ impl App {
         }
         if self.page == Page::Notes {
             self.state.answers.reset();
+            self.state.notes = Value::Null;
         }
         if self.page == Page::People {
             self.contacts.leave();

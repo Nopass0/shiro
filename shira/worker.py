@@ -269,7 +269,7 @@ class Local:
             learned = bank.taught_exact(request)
             if learned and not cancel():
                 r.update(text=learned.text, source=learned.source, evidence=learned.key,
-                         lesson_id=learned.lesson_id)
+                         lesson_id=learned.lesson_id, lesson_question=learned.question)
                 record(learned.text, external=True)
                 return
         unavailable = unsupported_action(request)
@@ -304,6 +304,8 @@ class Local:
             known = bank.find(request, race=race_state, private=private)
             if known and not cancel():
                 r.update(text=known.text, source=known.source, evidence=known.key)
+                if known.lesson_id:
+                    r.update(lesson_id=known.lesson_id, lesson_question=known.question)
                 record(known.text, external=known.source == "taught")
                 return
         if cancel():
@@ -620,10 +622,10 @@ class Local:
                 r = answer(
                     "Запомнила ответ для личного разговора." if self.folder
                     else "Запомнила ответ до закрытия программы.",
-                    "memory", saved_reply=saved, silent=True,
+                    "memory", saved_reply=saved, lesson_updated=True, silent=True,
                 )
             except ValueError as e:
-                r = answer(str(e), "memory", silent=True)
+                r = answer(str(e), "memory", silent=True, lesson_updated=True)
                 r["status"] = "ask"
         elif op == "save":
             try:

@@ -122,8 +122,10 @@ def test_bounded_store_does_not_evict_without_consent(memory):
 
 def test_high_cosine_cannot_change_meeting_subject_or_time(memory):
     b = AnswerBank("models", Similar(), memory)
-    b.personal.teach(Q, R)
-    assert b.find("Где после репетиции встречаемся?", private=True).text == R
+    lesson_id = b.personal.teach(Q, R)
+    answer = b.find("Где после репетиции встречаемся?", private=True)
+    assert answer.text == R and answer.lesson_id == lesson_id
+    assert answer.question == normalize(Q)
     for q in (
         "Где встречаемся после занятий?",
         "Где встречаемся после репетиции завтра?",

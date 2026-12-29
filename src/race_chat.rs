@@ -222,5 +222,5 @@ impl App {
 }
 
 #[cfg(test)]
-#[path = "../tests/race_chat.rs"]
+#[path = "../tests/race_chat/client.rs"]
 mod tests;

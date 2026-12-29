@@ -347,7 +347,10 @@ impl App {
                                                     {
                                                         let id = self.state.result["lesson_id"].as_i64().unwrap_or(0);
                                                         let a = if id > 0 { line.body.clone() } else { String::new() };
-                                                        correction = Some((self.state.current.clone(), id, a));
+                                                        let question = self.state.result["lesson_question"]
+                                                            .as_str().filter(|s| !s.is_empty() && id > 0)
+                                                            .unwrap_or(&self.state.current).to_owned();
+                                                        correction = Some((question, id, a));
                                                     }
                                                     if !line.info.is_empty() {
                                                         ui.label(text(&line.info, 11., MUTE));
@@ -855,7 +858,7 @@ impl App {
     });
    });
    let last=string(&self.state.result["text"]);
-   if !last.is_empty(){ui.label(text(last,14.,MINT));}
+   if !last.is_empty() && self.state.result["lesson_updated"] != true{ui.label(text(last,14.,MINT));}
    ui.add_space(5.);
    if let Some((typ,id))=self.state.forget.clone(){
     ui.horizontal_wrapped(|ui|{

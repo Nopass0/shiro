@@ -1340,6 +1340,23 @@ def practice(pkg, blocks, assets, needle=None):
         pkg.write(key, data)
 
 
+def practice_guide(pkg, office):
+    guide = Path("docs/START.txt")
+    if guide.is_file():
+        pkg.source(guide)
+        body = guide.read_text("utf-8").replace("\n", "\r\n")
+        pkg.write("START.txt", body.encode("utf-8-sig"))
+    if office:
+        # Only authored examples. Never glob personal or RunOffice work folders.
+        pkg.source(Path("bench/office_start.py"))
+        from bench.office_start import check_all, materials
+
+        examples = materials()
+        check_all(examples)
+        for name, data in examples.items():
+            pkg.write("PracticeOffice/" + name, data)
+
+
 def assemble(
     pkg,
     exe,
@@ -1376,6 +1393,7 @@ def assemble(
     if vc:
         vc_runtime(pkg, vc)
     engine(pkg, lite)
+    practice_guide(pkg, office)
     notices(pkg, nano, lite)
     return as_json(
         {
