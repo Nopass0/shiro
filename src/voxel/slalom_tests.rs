@@ -7,7 +7,7 @@ fn model_file_must_match_abi() {
     assert!(Head::read(MODEL).is_some());
     assert!(Head::read(&MODEL[..BYTES - 1]).is_none());
     let mut b = MODEL.to_vec();
-    b[20..24].copy_from_slice(&4u32.to_le_bytes());
+    b[20..24].copy_from_slice(&5u32.to_le_bytes());
     assert!(Head::read(&b).is_none());
     b.copy_from_slice(MODEL);
     b[24..28].copy_from_slice(&f32::NAN.to_le_bytes());
@@ -257,6 +257,149 @@ fn repaint_lagged_courses() {
             );
             assert_eq!(a.course.done, 6);
             assert_eq!(a.course.bars, 3);
+        }
+    }
+}
+
+#[test]
+fn live_orders_use_the_next_gate_and_stop_discards_the_queue() {
+    let mut v = Voxel::default();
+    v.command("Ши́ро, запусти слалом");
+    assert_eq!(v.command("Ши́ро! Какой цвет?"), "Сейчас бирюзовые.");
+    assert!(v.command("Сколько ещё ворот?").contains("шесть"));
+    let a = v.arena();
+    a.step();
+    a.step();
+    assert!(v.command("Широ, смени цвет.").contains("янтарные"));
+    assert_eq!(v.arena().course.goal, 0);
+    assert_eq!(v.arena().next_goal, Some(1));
+    v.command("Сколько осталось?");
+    assert_eq!(v.arena().course.ticks, 2);
+    assert!(v.active());
+    v.command("Чередуй цвета");
+    assert!(v.arena().alternate && v.arena().next_goal.is_none());
+    v.command("Широ теперь янтарные");
+    assert!(!v.arena().alternate);
+    assert_eq!(v.arena().next_goal, Some(1));
+    v.command("Стой!");
+    assert!(!v.active());
+    assert!(v.arena().next_goal.is_none());
+    v.command("Ши́ро, поменяй цвет");
+    assert!(!v.active());
+    v.command("Продолжай");
+    assert!(v.active());
+    v.command("Не меняй цвет");
+    assert!(!v.active());
+    v.command("Продолжай");
+    v.arena().course.done = GATES - 1;
+    assert!(v.command("Смени цвет").contains("поздно"));
+    assert!(v.arena().next_goal.is_none());
+    assert_eq!(v.command("Сколько осталось?"), "Остались одни ворота.");
+}
+
+#[test]
+fn a_failed_camera_releases_the_keys_and_requires_new_pixels() {
+    assert_eq!(CADENCE_MODEL.len(), BYTES);
+    let mut a = Arena::new(777100);
+    a.economy = true;
+    a.delay = 2;
+    a.begin(true);
+    a.step();
+    assert_eq!(a.seen, 1);
+    let mut sample = |fresh| {
+        a.cadence.decide(
+            &mut a.driver,
+            &a.sparse,
+            if fresh { Some(&a.frame.rgb) } else { None },
+            0,
+            &mut a.pending,
+            2,
+        )
+    };
+    for _ in 0..3 {
+        sample(false);
+    }
+    for _ in 0..2 {
+        let d = sample(false);
+        assert_eq!((d.mask, d.yaw, d.pitch), (0, 0., 0.));
+    }
+    assert_eq!(a.driver.tick, 0);
+    assert!(a
+        .pending
+        .planned(2)
+        .iter()
+        .all(|d| d.mask == 0 && d.yaw == 0.));
+    a.pause();
+    a.begin(true);
+    a.step();
+    assert_eq!(a.seen, 2);
+    assert_eq!(a.driver.tick, 1);
+    assert_eq!(a.latest.mask, 0);
+}
+
+#[test]
+fn the_visual_clock_is_bounded_and_asks_for_a_frame_near_a_gate() {
+    for p in [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] {
+        let mut clock = VisualClock::default();
+        let mut last = 0;
+        for i in 0..100 {
+            let fresh = clock.next(0., p);
+            if i == 0 {
+                assert!(fresh);
+            }
+            if fresh {
+                last = i;
+            }
+            assert!(i - last < 4);
+        }
+    }
+    let mut clock = VisualClock::default();
+    let choices: Vec<_> = [0., 0.33, 0.33, 0.33, 0., 0.34, 0.36, 0.]
+        .into_iter()
+        .map(|v| clock.next(v, CLOCK_POLICY))
+        .collect();
+    assert_eq!(
+        choices,
+        [true, false, false, false, true, true, true, false]
+    );
+}
+
+#[test]
+#[ignore = "four six-gate runs through the client with changing instructions"]
+fn drive_economy_alternating_courses() {
+    let mut a = Arena::new(777100);
+    a.economy = true;
+    for delay in [0, 2] {
+        for goal in 0..2 {
+            a.delay = delay;
+            a.restart(777100, goal);
+            a.begin(true);
+            a.step();
+            assert!(a.command("чередуй цвета").contains("чередовать"));
+            while a.active {
+                assert_eq!(a.course.goal, goal ^ (a.course.done & 1));
+                let old = a.seen;
+                let yaw = a.latest.yaw;
+                a.step();
+                if a.seen == old && a.course.ticks > 3 && a.active && yaw != 0. {
+                    assert_ne!(a.latest.yaw, yaw);
+                }
+            }
+            println!("delay={delay} goal={goal} state={:?} ticks={} frames={} gates={} jumps={} faults={} combo={}",a.course.state,a.course.ticks,a.seen,a.course.done,a.course.jumps,a.course.faults,a.together);
+            // The locked policy misses the sixth gate in this condition,
+            // just as the standalone evaluator does. Keep its failure visible.
+            if (delay, goal) == (2, 0) {
+                assert_eq!(a.course.state, State::WrongGate);
+                assert_eq!(a.course.done, 5);
+                assert!(a.event.take().unwrap().contains("Промах"));
+            } else {
+                assert_eq!(a.course.state, State::Complete);
+                assert_eq!(a.course.done, 6);
+            }
+            assert!(a.seen * 4 >= a.course.ticks && a.seen * 4 < a.course.ticks * 3);
+            a.begin(true);
+            assert_eq!(a.course.goal, goal);
+            assert_eq!(a.seen, 0);
         }
     }
 }

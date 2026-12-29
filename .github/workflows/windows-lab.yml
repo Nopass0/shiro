@@ -70,6 +70,9 @@ jobs:
       - name: Keep the motor queue across irregular egui frames at 50 and 100 ms
         if: always()
         run: cargo test --quiet --locked --bin shiro repaint_lagged_courses -- --ignored --test-threads=1
+      - name: Alternate the goal during a race with intermittent images
+        if: always()
+        run: cargo test --quiet --locked --bin shiro drive_economy_alternating_courses -- --ignored --test-threads=1 --nocapture
       - name: Ink over a test window owned by a separate process
         if: always()
         run: cargo test --quiet --locked --bin shiro overlay_on_fixture -- --ignored --test-threads=1 --nocapture
@@ -92,6 +95,7 @@ jobs:
           SHIRO_EDGE_LAB: '1'
           SHIRO_ENVELOPE_LAB: '1'
           SHIRO_ENVELOPE_GUIDED: '1'
+          SHIRO_EDGE_RAPID: '1'
         run: |
           python -m venv .venv
           if ($LASTEXITCODE -ne 0) { throw 'Runtime preparation failed' }

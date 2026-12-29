@@ -7,6 +7,7 @@ use super::{
     reticle,
     slalom::{
         brain::{Driver, Head},
+        cadence::{Cadence, VisualClock},
         lag::Pending,
         track::{State, Track, DT, GATES},
     },
@@ -19,6 +20,9 @@ const MODEL: &[u8] = include_bytes!("../../models/slalom.bin");
 
 const LAG_MODEL: &[u8] = include_bytes!("../../models/slalom_lag.bin");
 
+const CADENCE_MODEL: &[u8] = include_bytes!("../../models/slalom_cadence.bin");
+const CLOCK_POLICY: u32 = 6;
+
 pub(super) struct Arena {
     pub active: bool,
     pub event: Option<String>,
@@ -28,6 +32,14 @@ pub(super) struct Arena {
     auto: bool,
     network: Head,
     delayed: Head,
+    sparse: Head,
+    economy: bool,
+    cadence: Cadence,
+    clock: VisualClock,
+    seen: u32,
+    first: usize,
+    alternate: bool,
+    next_goal: Option<usize>,
     pending: Pending,
     delay: usize,
     compensate: bool,
@@ -65,6 +77,14 @@ impl Arena {
             auto: true,
             network: Head::read(MODEL).expect("slalom weights"),
             delayed: Head::read(LAG_MODEL).expect("delayed slalom weights"),
+            sparse: Head::read(CADENCE_MODEL).expect("two-rate slalom weights"),
+            economy: false,
+            cadence: Cadence::default(),
+            clock: VisualClock::default(),
+            first: 0,
+            seen: 0,
+            alternate: false,
+            next_goal: None,
             pending: Pending::default(),
             delay: 0,
             compensate: true,
@@ -97,6 +117,9 @@ impl Arena {
     fn reset_inputs(&mut self) {
         self.clear_keys();
         self.pending = Pending::default();
+        self.clock.reset();
+        self.cadence.reset();
+        self.next_goal = None;
         self.latest = Decision::default();
     }
     pub fn pause(&mut self) {
@@ -109,6 +132,8 @@ impl Arena {
     }
     fn restart(&mut self, seed: u32, goal: usize) {
         self.pause();
+        self.first = goal;
+        self.seen = 0;
         self.course = Track::new(seed, goal, self.hard);
         self.course.late = self.wind;
         self.driver.reset();
@@ -125,10 +150,10 @@ impl Arena {
     }
     fn begin(&mut self, auto: bool) {
         if self.course.state != State::Running {
-            self.restart(self.course.seed, self.course.goal);
+            self.restart(self.course.seed, self.first);
         }
         self.pause();
-        if auto != self.auto {
+        if auto != self.auto || self.economy {
             self.driver.reset();
         }
         self.began = true;
@@ -136,7 +161,10 @@ impl Arena {
         self.active = true;
     }
     fn goal(&self) -> &'static str {
-        if self.course.goal == 0 {
+        Self::colour(self.course.goal)
+    }
+    fn colour(goal: usize) -> &'static str {
+        if goal == 0 {
             "бирюзовые"
         } else {
             "янтарные"
@@ -164,14 +192,98 @@ impl Arena {
         }
     }
     pub fn status(&self) -> String {
-        format!(
-            "{}. Пройдено ворот — {} из {}. Прыжков — {}. Время — {:.1} с.",
-            self.label(),
-            self.course.done,
-            GATES,
-            self.course.jumps,
-            self.course.ticks as f32 * DT
-        )
+        let progress = match self.course.done {
+            0 => "Впереди шесть ворот.",
+            1 => "Пройдены первые ворота.",
+            2 => "Позади двое ворот из шести.",
+            3 => "Половина ворот уже позади.",
+            4 => "Позади четверо ворот из шести.",
+            5 => "Остались последние ворота.",
+            _ => "Все шесть ворот пройдены.",
+        };
+        if self.active {
+            return format!("{} Сейчас цель — {} ворота.", progress, self.goal());
+        }
+        format!("{}. {}", self.label(), progress)
+    }
+    fn queue_goal(&mut self, goal: usize) -> String {
+        if self.course.done + 1 >= GATES {
+            return "Уже последние ворота. Цвет менять поздно.".into();
+        }
+        self.alternate = false;
+        self.next_goal = Some(goal);
+        format!("После этих ворот выбираю {}.", Self::colour(goal))
+    }
+    fn left(&self) -> &'static str {
+        match GATES.saturating_sub(self.course.done) {
+            0 => "Всё, финиш!",
+            1 => "Остались одни ворота.",
+            2 => "Ещё двое ворот.",
+            3 => "Ещё трое ворот.",
+            4 => "Осталось четверо ворот.",
+            5 => "Осталось пять ворот.",
+            _ => "Впереди шесть ворот.",
+        }
+    }
+    fn live_reply(&mut self, text: &str) -> Option<String> {
+        match text {
+            "какой цвет"
+            | "какой сейчас цвет"
+            | "куда бежишь"
+            | "какого цвета ворота"
+            | "какие ворота"
+            | "куда сейчас"
+            | "какие сейчас ворота"
+                if self.course.state == State::Running =>
+            {
+                Some(format!("Сейчас {}.", self.goal()))
+            }
+            "сколько осталось"
+            | "сколько еще"
+            | "сколько еще ворот"
+            | "сколько ворот осталось"
+            | "далеко еще"
+            | "сколько осталось ворот" => Some(self.left().into()),
+            "сколько прыжков" | "сколько раз прыгнула" => {
+                Some(format!("Прыжков за забег — {}.", self.course.jumps))
+            }
+            _ if !self.active => None,
+            "смени цвет"
+            | "поменяй цвет"
+            | "другой цвет"
+            | "смени ворота"
+            | "другие ворота"
+            | "поменяй ворота" => Some(self.queue_goal(self.course.goal ^ 1)),
+            "теперь бирюзовые"
+            | "дальше бирюзовые"
+            | "теперь бирюзовые ворота"
+            | "дальше бирюзовые ворота"
+            | "выбери бирюзовые" => Some(self.queue_goal(0)),
+            "теперь янтарные"
+            | "дальше янтарные"
+            | "теперь янтарные ворота"
+            | "дальше янтарные ворота"
+            | "выбери янтарные" => Some(self.queue_goal(1)),
+            "чередуй цвета"
+            | "чередуй"
+            | "по очереди"
+            | "чередуй ворота"
+            | "меняй цвета"
+            | "чередуй цвет" => {
+                if self.course.done + 1 >= GATES {
+                    return Some("Уже последние ворота.".into());
+                }
+                self.next_goal = None;
+                self.alternate = true;
+                Some("Хорошо, буду чередовать.".into())
+            }
+            "оставь этот цвет" | "оставь цвет" | "один цвет" => {
+                self.alternate = false;
+                self.next_goal = None;
+                Some(format!("Оставляю {}.", self.goal()))
+            }
+            _ => None,
+        }
     }
     pub fn command(&mut self, text: &str) -> String {
         let has = |term: &str| text.contains(term);
@@ -179,19 +291,31 @@ impl Arena {
             self.pause();
             return "Ставлю забег на паузу.".into();
         }
+        if let Some(s) = self.live_reply(text) {
+            return s;
+        }
         if text.split_whitespace().any(Self::question_or_note) {
             return self.status();
         }
         if has("нов") && (has("трасс") || has("маршрут")) {
-            self.restart(self.course.seed.wrapping_add(1), self.course.goal);
+            self.restart(self.course.seed.wrapping_add(1), self.first);
         }
         let goal = if has("янтар") || has("оранж") {
             1
         } else if has("бирюз") || has("зелен") {
             0
+        } else if has("заново") || has("повтор") {
+            self.first
         } else {
             self.course.goal
         };
+        if self.active && goal != self.course.goal && !has("заново") && !has("повтор") {
+            return if Self::requested(text) {
+                self.queue_goal(goal)
+            } else {
+                self.status()
+            };
+        }
         if has("заново") || has("повтор") || goal != self.course.goal {
             self.restart(self.course.seed, goal);
         }
@@ -301,8 +425,26 @@ impl Arena {
         if !self.active {
             return;
         }
+        let sparse = self.auto && self.economy;
+        let fresh = !sparse || self.clock.next(self.driver.out[7], CLOCK_POLICY);
+        if self.auto && fresh {
+            self.seen += 1;
+            if sparse && self.course.ticks > 0 {
+                self.course.paint(&mut self.frame);
+                self.dirty = true;
+            }
+        }
         let t = Instant::now();
-        let a = if self.auto {
+        let a = if sparse {
+            self.cadence.decide(
+                &mut self.driver,
+                &self.sparse,
+                fresh.then_some(self.frame.rgb.as_slice()),
+                self.course.goal,
+                &mut self.pending,
+                self.delay,
+            )
+        } else if self.auto {
             if self.delay == 0 {
                 self.driver
                     .command(Some(&self.network), &self.frame.rgb, self.course.goal)
@@ -349,15 +491,23 @@ impl Arena {
             }
         }
         self.latest = a;
-        self.course.paint(&mut self.frame);
-        self.dirty = true;
+        // The colour token changes at the boundary. The eye will see the
+        // new instruction with the next real frame, exactly as in training.
+        if passed != self.course.done && self.course.state == State::Running {
+            if let Some(goal) = self.next_goal.take() {
+                self.course.goal = goal;
+            } else if self.alternate {
+                self.course.goal ^= 1;
+            }
+        }
+        if !sparse || self.course.state != State::Running {
+            self.course.paint(&mut self.frame);
+            self.dirty = true;
+        }
         if self.course.state != State::Running {
             self.pause();
             self.event = Some(match self.course.state {
-                State::Complete => format!(
-                    "Финиш! Все шесть ворот за {:.1} секунды.",
-                    self.course.ticks as f32 * DT
-                ),
+                State::Complete => "Финиш! Все шесть ворот пройдены.".to_string(),
                 State::WrongGate => "Промах. Можно повторить ту же трассу.".into(),
                 _ => self.status(),
             });
@@ -494,8 +644,8 @@ impl Arena {
                 if ui.button(RichText::new(start).strong().color(MINT)).clicked(){
                     if self.active{self.pause();}else{self.begin(self.auto);}
                 }
-                if ui.button("Сначала").clicked(){self.restart(self.course.seed,self.course.goal);}
-                if ui.button("Новая трасса").clicked(){self.restart(self.course.seed.wrapping_add(1),self.course.goal);}
+                if ui.button("Сначала").clicked(){self.restart(self.course.seed,self.first);}
+                if ui.button("Новая трасса").clicked(){self.restart(self.course.seed.wrapping_add(1),self.first);}
                 let mut ai=self.auto;
                 ui.selectable_value(&mut ai,true,"Ведёт Ши́ро");
                 ui.selectable_value(&mut ai,false,"Веду я");
@@ -506,33 +656,42 @@ impl Arena {
                 }
             });
             ui.horizontal_wrapped(|ui|{
-                let mut goal=self.course.goal;
+                let mut goal=self.next_goal.unwrap_or(self.course.goal);
+                let shown=goal;
                 ui.selectable_value(&mut goal,0,RichText::new("Бирюзовые").color(MINT));
                 ui.selectable_value(&mut goal,1,RichText::new("Янтарные").color(GOLD));
                 let level=ui.checkbox(&mut self.hard,"Узкие ворота").changed();
                 let gust=ui.checkbox(&mut self.wind,"Порывы ветра").changed();
-                if goal!=self.course.goal||level||gust{self.restart(self.course.seed,goal);}
+                if goal!=shown {
+                    if self.active {out=Some(self.queue_goal(goal));}
+                    else {self.restart(self.course.seed,goal);}
+                } else if level||gust{self.restart(self.course.seed,self.first);}
+                if ui.checkbox(&mut self.alternate,"Чередовать").on_hover_text("Менять цель после каждых пройденных ворот").changed(){
+                    self.next_goal=None;
+                }
             });
             if self.auto {
                 ui.horizontal_wrapped(|ui| {
                     ui.label(RichText::new("Задержка ввода").color(MUTED).size(13.))
                         .on_hover_text("Искусственная задержка движения и поворота внутри трассы. Изменение перезапускает забег.");
-                    let before = (self.delay, self.compensate);
+                    let before = (self.delay, self.compensate, self.economy);
                     for (n, ms) in ["Нет", "50 мс", "100 мс"].into_iter().enumerate() {
                         ui.selectable_value(&mut self.delay, n, ms);
                     }
-                    if self.delay != 0 {
+                    ui.checkbox(&mut self.economy,"Экономить кадры")
+                        .on_hover_text("Ши́ро оценивает расстояние до ворот и запрашивает от 5 до 20 кадров в секунду. Команды пересчитывает 20 раз в секунду с учётом очереди.");
+                    if self.delay != 0 && !self.economy {
                         ui.checkbox(&mut self.compensate,"Учитывать очередь")
                             .on_hover_text("Вторая сеть видит ещё не исполненные команды. Выключи для сравнения с первой на том же маршруте.");
                     }
-                    if before != (self.delay, self.compensate) {
-                        self.restart(self.course.seed, self.course.goal);
+                    if before != (self.delay, self.compensate, self.economy) {
+                        self.restart(self.course.seed, self.first);
                     }
                 });
             }
             ui.add_space(6.);
             let w=ui.available_width();
-            let reserve=(if w<560.{264.}else{205.})+if !self.auto {0.}else if w<455.{69.}else{35.};
+            let reserve=(if w<560.{264.}else{205.})+if !self.auto {0.}else if w<610.{70.}else{35.};
             let width=w.min((h-reserve).max(158.)*16./9.).clamp(16.,1152.);
             ui.vertical_centered(|ui|self.show(ui,width));
             ui.add_space(6.);
@@ -549,11 +708,20 @@ impl Arena {
                 });
                 ui.add_space(5.);
                 ui.horizontal_wrapped(|ui|{
-                    ui.label(RichText::new(format!("Планки  {}/3     Касания  {}     Бег с поворотом  {}     С прыжком  {}",
+                    ui.label(RichText::new(format!("Планки  {}     Касания  {}     Бег с поворотом  {}     С прыжком  {}",
                         self.course.bars,self.course.faults,self.turns,self.together)).size(13.).color(LIGHT));
                     if ui.small_button("Итог").clicked(){out=Some(self.status());}
                 });
-                let hint=if self.auto {"Пройди ворота своего цвета. Красные планки нужно перепрыгнуть."}else{
+                if self.economy && self.auto {
+                    ui.horizontal_wrapped(|ui|{
+                        ui.label(RichText::new(format!("Кадров  {}     Решений  {}",self.seen,self.course.ticks)).size(13.).color(MINT))
+                            .on_hover_text("Сколько раз модель запросила изображение и сколько раз выбрала действие с начала забега.");
+                        if let Some(next)=self.next_goal {
+                            ui.label(format!("Дальше — {}",Self::colour(next)));
+                        }
+                    });
+                }
+                let hint=if self.auto {"Во время забега скажи «чередуй цвета» или спроси «сколько осталось?»."}else{
                     "WASD — движение, пробел — прыжок, мышь с зажатой кнопкой или стрелки — взгляд."};
                 ui.label(RichText::new(hint).size(13.).color(MUTED));
             });

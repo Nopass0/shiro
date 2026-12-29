@@ -207,7 +207,7 @@ impl Voxel {
         )
     }
     pub fn command(&mut self, text: &str) -> String {
-        let normalized = text.to_lowercase().replace('ё', "е");
+        let normalized = text.to_lowercase().replace('ё', "е").replace('\u{301}', "");
         let words = normalized
             .split(|c: char| !c.is_alphanumeric())
             .filter(|w| !w.is_empty() && !matches!(*w, "широ" | "shiro" | "пожалуйста"))
@@ -217,6 +217,9 @@ impl Voxel {
             .split_whitespace()
             .any(|w| matches!(w, "статус" | "результат" | "сколько" | "счет"))
             || words.contains("как успехи");
+        if query && self.race && !pause_requested(&words) {
+            return self.arena().command(&words);
+        }
         if query && !pause_requested(&words) {
             let result = self.status();
             if self.bridge {
@@ -298,21 +301,24 @@ impl Voxel {
 }
 
 fn pause_requested(words: &str) -> bool {
-    [
-        "пауза",
-        "на паузу",
-        "останов",
-        "стоп",
-        "замри",
-        "не запускай",
-        "не играй",
-        "не лети",
-        "не продолжай",
-        "не начинай",
-        "отмени",
-    ]
-    .iter()
-    .any(|s| words.contains(s))
+    words
+        .split(|c: char| !c.is_alphanumeric())
+        .any(|s| matches!(s, "стой" | "остановись" | "постой"))
+        || [
+            "пауза",
+            "на паузу",
+            "останов",
+            "стоп",
+            "замри",
+            "не запускай",
+            "не играй",
+            "не лети",
+            "не продолжай",
+            "не начинай",
+            "отмени",
+        ]
+        .iter()
+        .any(|s| words.contains(s))
 }
 
 struct Flight {
