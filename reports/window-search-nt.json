@@ -1,0 +1,191 @@
+{
+  "renderer": "Windows",
+  "build": "10.0.26100",
+  "search_forms": {
+    "freeze": "4462a4576a4ca8234570339a7e2a5374c67f9227bfc2785f75211a77095765db",
+    "panels": 36,
+    "source": "self-rendered Win32 search panels",
+    "original": {
+      "all": {
+        "n": 270,
+        "point": 124,
+        "typed": 124,
+        "offered": 59,
+        "offered_typed": 59
+      },
+      "absent": {
+        "n": 162,
+        "offered": 0
+      },
+      "by_layout": {
+        "above": {
+          "n": 90,
+          "point": 41,
+          "typed": 41,
+          "offered": 20,
+          "offered_typed": 20
+        },
+        "horizontal": {
+          "n": 90,
+          "point": 41,
+          "typed": 41,
+          "offered": 20,
+          "offered_typed": 20
+        },
+        "reversed": {
+          "n": 90,
+          "point": 42,
+          "typed": 42,
+          "offered": 19,
+          "offered_typed": 19
+        }
+      },
+      "by_lang": {
+        "en": {
+          "n": 90,
+          "point": 49,
+          "typed": 49,
+          "offered": 30,
+          "offered_typed": 30
+        },
+        "ru_long": {
+          "n": 90,
+          "point": 35,
+          "typed": 35,
+          "offered": 0,
+          "offered_typed": 0
+        },
+        "ru_short": {
+          "n": 90,
+          "point": 40,
+          "typed": 40,
+          "offered": 29,
+          "offered_typed": 29
+        }
+      },
+      "by_role": {
+        "edit-find": {
+          "n": 162,
+          "point": 75,
+          "typed": 75,
+          "offered": 36,
+          "offered_typed": 36
+        },
+        "edit-replace": {
+          "n": 108,
+          "point": 49,
+          "typed": 49,
+          "offered": 23,
+          "offered_typed": 23
+        }
+      },
+      "by_scale": {
+        "100": {
+          "n": 135,
+          "point": 42,
+          "typed": 42,
+          "offered": 30,
+          "offered_typed": 30
+        },
+        "125": {
+          "n": 135,
+          "point": 82,
+          "typed": 82,
+          "offered": 29,
+          "offered_typed": 29
+        }
+      }
+    },
+    "locale": {
+      "all": {
+        "n": 270,
+        "point": 270,
+        "typed": 270,
+        "offered": 264,
+        "offered_typed": 264
+      },
+      "absent": {
+        "n": 162,
+        "offered": 0
+      },
+      "by_layout": {
+        "above": {
+          "n": 90,
+          "point": 90,
+          "typed": 90,
+          "offered": 90,
+          "offered_typed": 90
+        },
+        "horizontal": {
+          "n": 90,
+          "point": 90,
+          "typed": 90,
+          "offered": 90,
+          "offered_typed": 90
+        },
+        "reversed": {
+          "n": 90,
+          "point": 90,
+          "typed": 90,
+          "offered": 84,
+          "offered_typed": 84
+        }
+      },
+      "by_lang": {
+        "en": {
+          "n": 90,
+          "point": 90,
+          "typed": 90,
+          "offered": 90,
+          "offered_typed": 90
+        },
+        "ru_long": {
+          "n": 90,
+          "point": 90,
+          "typed": 90,
+          "offered": 87,
+          "offered_typed": 87
+        },
+        "ru_short": {
+          "n": 90,
+          "point": 90,
+          "typed": 90,
+          "offered": 87,
+          "offered_typed": 87
+        }
+      },
+      "by_role": {
+        "edit-find": {
+          "n": 162,
+          "point": 162,
+          "typed": 162,
+          "offered": 159,
+          "offered_typed": 159
+        },
+        "edit-replace": {
+          "n": 108,
+          "point": 108,
+          "typed": 108,
+          "offered": 105,
+          "offered_typed": 105
+        }
+      },
+      "by_scale": {
+        "100": {
+          "n": 135,
+          "point": 135,
+          "typed": 135,
+          "offered": 132,
+          "offered_typed": 132
+        },
+        "125": {
+          "n": 135,
+          "point": 135,
+          "typed": 135,
+          "offered": 132,
+          "offered_typed": 132
+        }
+      }
+    }
+  }
+}
