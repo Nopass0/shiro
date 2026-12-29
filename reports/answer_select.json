@@ -1,0 +1,26 @@
+{
+  "seed": 41027,
+  "epochs": 90,
+  "parameters": 497,
+  "positives": 543,
+  "rows": 5277,
+  "loss_every_10": [
+    0.6474716,
+    0.1059487,
+    0.0759784,
+    0.0578953,
+    0.0439922,
+    0.0359302,
+    0.0304255,
+    0.0222993,
+    0.0205797,
+    0.0146386
+  ],
+  "optimizer": "shira",
+  "sha256": "727339fb37559b41f5077d4875a4742e83f91aa15379bcb1adde3eefaa5fe4d8",
+  "size": 3676,
+  "train_recall_above_1.5": 525,
+  "train_bad_above_1.5": 1,
+  "input_questions": 1759,
+  "source": "8139944554bcd89f6c4b167b93c9a63ec44a6d97b8caebe049061f78fcc0e786"
+}

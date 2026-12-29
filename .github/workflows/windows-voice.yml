@@ -107,6 +107,10 @@ jobs:
           CARGO_PROFILE_TEST_DEBUG: '0'
           CARGO_INCREMENTAL: '0'
         run: |
+          & .\.venv\Scripts\python.exe -m pip install --only-binary=:all: transformers==4.57.5 tokenizers==0.22.2
+          if ($LASTEXITCODE -ne 0) { throw 'Missing semantic export dependencies' }
+          & .\.venv\Scripts\python.exe -B -m scripts.semantic
+          if ($LASTEXITCODE -ne 0) { throw 'Semantic encoder export failed' }
           & .\.venv\Scripts\python.exe -B -m scripts.get_dialogue
           if ($LASTEXITCODE -ne 0) { throw 'Dialogue model or its checksums are unavailable' }
           & .\.venv\Scripts\python.exe -B -m bench.turn_cost staging/voice/turn-cost.json --mode select --threads 3 --warm --limit 60 --count 3

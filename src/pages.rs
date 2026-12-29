@@ -308,6 +308,7 @@ impl App {
                         }
                     } else {
                         let mut play = None;
+                        let mut correction = None;
                         for (i, line) in self.state.lines.iter().enumerate() {
                             ui.push_id(i, |ui| {
                                 let color = if line.user { PLUM } else { PANEL };
@@ -335,6 +336,19 @@ impl App {
                                                     if ui.small_button("Слушать").clicked() {
                                                         play = Some(line.clone());
                                                     }
+                                                    if !busy && i + 1 == self.state.lines.len()
+                                                        && self.state.result["can_correct"] == true
+                                                        && self.state.result["id"] == self.state.id
+                                                        && self.state.result["text"] == line.body
+                                                        && self.state.lines.get(i.saturating_sub(1)).is_some_and(
+                                                            |q| q.user && q.body == self.state.current
+                                                        )
+                                                        && ui.small_button("Исправить").clicked()
+                                                    {
+                                                        let id = self.state.result["lesson_id"].as_i64().unwrap_or(0);
+                                                        let a = if id > 0 { line.body.clone() } else { String::new() };
+                                                        correction = Some((self.state.current.clone(), id, a));
+                                                    }
                                                     if !line.info.is_empty() {
                                                         ui.label(text(&line.info, 11., MUTE));
                                                     }
@@ -345,6 +359,11 @@ impl App {
                                 );
                                 ui.add_space(4.);
                             });
+                        }
+                        if let Some((q, id, a)) = correction {
+                            self.silence();
+                            self.state.answers.open(&q, id, &a);
+                            self.navigate(Page::Notes);
                         }
                         if let Some(l) = play {
                             self.play(&l.body, &l.recording, true);
@@ -806,6 +825,7 @@ impl App {
     }
    });
    ui.add_space(5.);
+   self.reply_panel(ui, &v);
    self.archive_panel(ui, &v);
    card(PANEL,14).show(ui,|ui|{
     ui.set_min_width(ui.available_width());

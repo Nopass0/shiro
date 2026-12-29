@@ -458,7 +458,9 @@ impl App {
             return;
         }
         self.state.demo = demo;
-        self.command(json!({"cmd":"ask","text":q,"demo":demo,"provider":if self.state.gmail{"gmail"}else{"outlook"}}));
+        let personal = self.page == Page::Chat && !demo && self.state.target.is_none()
+            && (matches!(source, voxel::RaceInput::Typed) || self.state.answers.spoken);
+        self.command(json!({"cmd":"ask","text":q,"personal":personal,"demo":demo,"provider":if self.state.gmail{"gmail"}else{"outlook"}}));
     }
     // Only the F10 edge can grant this series. Generic approval buttons
     // and continuation messages do not share this entry point.
@@ -1212,6 +1214,9 @@ impl App {
                             if self.page != Page::Desk {
                                 self.navigate(Page::Chat);
                             }
+                        }
+                        if route == "memory" && v["saved_reply"].is_number() {
+                            self.state.answers.reset();
                         }
                         if matches!(route, "learn" | "memory") {
                             self.notes();

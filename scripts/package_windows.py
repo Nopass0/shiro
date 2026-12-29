@@ -99,6 +99,8 @@ OPTIONAL_MODELS = (
     "preview.npz",
     "race_ear.npz",
     "race_query.npz",
+    "answer_match.npz",
+    "answer_select.npz",
     "drag.onnx",
     "drag_seams.onnx",
     "arc.npz",
@@ -120,6 +122,7 @@ OPTIONAL_MODELS = (
     "window_swift.onnx",
     "window_ink.onnx",
     "window_numbers.onnx",
+    "window_table.onnx",
     "window_ribbon.onnx",
     "window_point.npz",
     "window_read.onnx",
@@ -614,6 +617,9 @@ def optional_files(pkg):
         for name, sha in PEOPLE_FILES.items():
             src = PEOPLE_DIR / name
             pkg.copy(src, "models/people/" + name, expected=sha, weight=True)
+    if Path("models/answer_match.npz").is_file():
+        pkg.copy(Path("data/answers.tsv"))
+        pkg.copy(Path("data/answer_evidence.tsv"))
     if Path("data/sight_route.json").is_file():
         pkg.copy(Path("data/sight_route.json"))
     folder = Path("data/arc")

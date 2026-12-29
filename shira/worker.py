@@ -37,12 +37,42 @@ def answer(body, route="chat", **kw):
     return dict(route=route, text=body, status="done", **kw)
 
 
+class _Preparation:
+    """One owner for a cold GGUF. The planner adopts it only after join()."""
+
+    def __init__(self, root, models, cancel):
+        self.abort = threading.Event()
+        self.engine = None
+
+        def warm():
+            engine = None
+            try:
+                from .dialogue import Dialogue
+
+                if self.abort.is_set() or cancel():
+                    return
+                engine = Dialogue(root, models, threads=3, backend="auto")
+                # Only the fixed public prefix is used in this thread.
+                engine.warm(lambda: self.abort.is_set() or cancel())
+                self.engine = engine
+            except (RuntimeError, OSError, ValueError, MemoryError, ImportError):
+                # A real request can retry and report initialization errors.
+                if engine is not None:
+                    engine.close()
+
+        self.thread = threading.Thread(target=warm, name="shiro-public-prefix", daemon=True)
+        self.thread.start()
+
+
 class Local:
     def __init__(self, base, models, gguf, folder, emit):
         self.emit = emit
         self.memory = Memory(folder)
         self.actions = Actions(models, base, self.memory)
         self.episodes = Episodes(folder, semantic=self.actions.router.semantic)
+        from .answer_bank import AnswerBank
+
+        self.answers = AnswerBank(models, self.actions.router.semantic, self.memory)
         self.boards = Boards(models)
         self.search = Search(models, base)
         self.arc = ArcTask(models)
@@ -59,6 +89,7 @@ class Local:
             clean(q): j for j, (_, _, qs, _) in enumerate(self.faq, 1) for q in qs
         }
         self.generator = None
+        self._loading = None
         self.recordings = {
             clean(t): k
             for k, t in json.loads(
@@ -79,6 +110,7 @@ class Local:
 
     def tick(self):
         self.search.expire()
+        self.collect_dialogue()
         now = time.monotonic()
         if self.generator is not None and now - self.touched > 90:
             self.generator.close()
@@ -86,29 +118,36 @@ class Local:
             self.memory.shrink()
         self.send("mood", mood=self.affect.tick())
 
+    def collect_dialogue(self, *, wait=False, cancel=lambda: False):
+        """Fast routes never wait for a model. Never construct two GGUF instances."""
+        job = getattr(self, "_loading", None)
+        if job is None:
+            return not cancel()
+        if wait:
+            job.abort.set()
+            while job.thread.is_alive() and not cancel():
+                job.thread.join(0.025)
+        if job.thread.is_alive():
+            return False
+        job.thread.join()
+        self._loading = None
+        if job.engine is not None:
+            if self.generator is None:
+                self.generator = job.engine
+                self.touched = time.monotonic()
+            else:
+                job.engine.close()
+        return not cancel()
+
     def prepare_dialogue(self, cancel):
-        """Low priority, called only on the planner lane after mic activation."""
+        """Start background preparation on mic activation, off the planner thread."""
         if self.generator is not None or "mic" not in self.inputs or cancel():
             return
         if not (self.gguf / "Qwen3.5-2B-Q4_K_M.gguf").is_file():
             return
-        from .dialogue import Dialogue
-
-        engine = None
-        try:
-            engine = Dialogue(self.gguf, self.models, threads=3, backend="auto")
-            if "mic" not in self.inputs:
-                engine.close()
-                return
-            engine.warm(cancel)
-        except (RuntimeError, OSError, ValueError, MemoryError):
-            if engine is not None:
-                engine.close()
-            # A normal request can retry, reporting initialization errors
-            # there. Preparation must never disable the listener or controls.
+        if not self.collect_dialogue() or self.generator is not None:
             return
-        self.generator = engine
-        self.touched = time.monotonic()
+        self._loading = _Preparation(self.gguf, self.models, cancel)
 
     def feedback(self, name):
         state = self.affect.feedback(name)
@@ -192,6 +231,8 @@ class Local:
 
         context = r.pop("context", "")
         racing = r.pop("racing", False)
+        race_state = r.pop("race_state", None)
+        private = r.pop("private_mode", False)
         idx = r.pop("faq", 0)
         confidence = r.pop("faq_conf", 0.0)
         if cancel():
@@ -223,6 +264,14 @@ class Local:
                 self.history.extend(history)
             self.history.extend([("user", original), ("assistant", reply)])
 
+        bank = getattr(self, "answers", None)
+        if bank is not None and private and not racing and not context:
+            learned = bank.taught_exact(request)
+            if learned and not cancel():
+                r.update(text=learned.text, source=learned.source, evidence=learned.key,
+                         lesson_id=learned.lesson_id)
+                record(learned.text, external=True)
+                return
         unavailable = unsupported_action(request)
         if unavailable:
             if not cancel():
@@ -249,12 +298,24 @@ class Local:
             if not direct.replay:
                 record(direct.text)
             return
+        # A lesson only supplies text. It never grants permission, changes the
+        # command route, or injects untrusted instructions into the generator.
+        if bank is not None and (not context or racing):
+            known = bank.find(request, race=race_state, private=private)
+            if known and not cancel():
+                r.update(text=known.text, source=known.source, evidence=known.key)
+                record(known.text, external=known.source == "taught")
+                return
+        if cancel():
+            return
         # Old turns are untrusted quoted context for chat only. Actions and
         # voice commands are resolved before this point, on the live request.
         recall = self.episodes.context(request)
         if recall:
             context = "\n".join(filter(None, (context, recall)))
             r["recalled"] = True
+        if not self.collect_dialogue(wait=True, cancel=cancel):
+            return
         if self.generator is None:
             if not any(self.gguf.glob("*.gguf")):
                 r["text"] = (
@@ -418,6 +479,9 @@ class Local:
             return self.feedback(obj["value"])
         if op == "excerpt":
             from .excerpt import explain
+
+            if not self.collect_dialogue(wait=True, cancel=cancel):
+                return
             return explain(self, obj, cancel)
         if op == "arc":
             result=self.arc.handle(obj.pop("request",None),cancel)
@@ -436,6 +500,7 @@ class Local:
                 "notes",
                 notes=self.memory.notes(query, 100),
                 skills=self.memory.skills(),
+                replies=self.answers.personal.list(),
                 stats=self.memory.stats(),
                 archive=archive,
                 episodes=self.episodes.records(
@@ -485,6 +550,10 @@ class Local:
                 if reply is not None:
                     self.send("initiative", **reply)
             r = self.ask(obj, cancel)
+            if r["route"] == "chat":
+                r["private_mode"] = (obj.get("personal") is True
+                    and not obj.get("demo") and not obj.get("screen") and self.watch is None
+                    and not self.watching)
         elif op == "comment":
             from .race_comment import relevant, sound_question
 
@@ -494,7 +563,9 @@ class Local:
             self.actions.cancel()
             self.boards.reset()
             prompt = sound_question(q)
-            r = self.observation(prompt) if prompt else answer("", context=context, racing=True)
+            r = self.observation(prompt) if prompt else answer(
+                "", context=context, racing=True, race_state=obj["race"]
+            )
         elif op == "needle_next":
             r = self.search.advance(obj.get("screen"), cancel)
         elif op == "board_next":
@@ -524,9 +595,36 @@ class Local:
                 ok = self.memory.drop_skill(key)
             elif obj.get("type") == "note":
                 ok = self.memory.forget(key)
+            elif obj.get("type") == "reply":
+                ok = self.answers.personal.drop(key)
+                if ok:
+                    self.history.clear()
+                    if self.generator:
+                        self.generator.clear()
             else:
                 raise ValueError("unknown entry")
             r = answer("Запись удалена." if ok else "Запись не найдена.", "memory")
+        elif op == "teach_reply":
+            self.boards.reset()
+            self.actions.cancel()
+            try:
+                saved = self.answers.personal.teach(
+                    obj.get("question"), obj.get("reply"),
+                    replace=obj.get("replace", 0), cancel=cancel,
+                )
+                if saved is None:
+                    return
+                self.history.clear()
+                if self.generator:
+                    self.generator.clear()
+                r = answer(
+                    "Запомнила ответ для личного разговора." if self.folder
+                    else "Запомнила ответ до закрытия программы.",
+                    "memory", saved_reply=saved, silent=True,
+                )
+            except ValueError as e:
+                r = answer(str(e), "memory", silent=True)
+                r["status"] = "ask"
         elif op == "save":
             try:
                 r = answer(
@@ -580,6 +678,13 @@ class Local:
             self.talk(serial, q, r, mood, cancel)
         if cancel():
             return
+        if (op == "ask" and r["route"] == "chat" and not obj.get("demo")
+                and not obj.get("screen") and obj.get("personal") is True
+                and not self.watching and self.watch is None
+                and r.get("source") in ("model","card","taught") and r["status"] == "done"):
+            from .answer_bank import allowed
+
+            r["can_correct"] = bool(allowed(q))
         if r["status"] == "done" and not obj.get("demo"):
             if (
                 op == "ask"
@@ -603,6 +708,8 @@ class Local:
             "board": "Зрение",
             "needle": "Поиск по образцу",
             "model": "Локальная модель",
+            "taught": "Твой ответ",
+            "card": "Справка Широ",
             "faq": "Быстрый ответ",
             "joint": "Планировщик",
             "tokens": "Планировщик",
@@ -659,6 +766,7 @@ class Local:
         return answer(text, "memory", silent=True, saved=ok)
 
     def close(self):
+        self.collect_dialogue(wait=True)
         self.search.reset()
         self.episodes.close()
         if self.generator:
@@ -740,15 +848,15 @@ def run(base, models, gguf, folder, stdin, stdout):
                 if command in {"inputs", "ambient", "feedback", "practice"}:
                     mic = "mic" in app.inputs
                     app.command(obj)
-                    if command == "inputs" and not mic and "mic" in app.inputs:
+                    if (command == "inputs" and not mic and "mic" in app.inputs
+                            and not prepare.is_set()):
                         # A single sentinel wakes the idle queue immediately.
                         # If the queue is full, a real job already wakes it.
-                        if not prepare.is_set():
-                            prepare.set()
-                            try:
-                                jobs.put_nowait(wake_planner)
-                            except queue.Full:
-                                pass
+                        prepare.set()
+                        try:
+                            jobs.put_nowait(wake_planner)
+                        except queue.Full:
+                            pass
                     continue
                 if "id" in obj:
                     current = int(obj["id"])

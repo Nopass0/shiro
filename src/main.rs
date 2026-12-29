@@ -20,6 +20,7 @@ mod needle;
 mod pages;
 mod race_chat;
 mod reader;
+mod replies;
 mod reflex;
 mod stop_key;
 mod studio;
@@ -132,6 +133,7 @@ struct State {
     lesson: String,
     sequence: String,
     remember: String,
+    answers: replies::Editor,
     query: String,
     show_archive: bool,
     erase_archive: bool,
@@ -360,6 +362,9 @@ impl App {
             self.copies.leave();
             self.letters.stop();
             self.feed.close(self.worker.as_ref());
+        }
+        if self.page == Page::Notes {
+            self.state.answers.reset();
         }
         if self.page == Page::People {
             self.contacts.leave();
