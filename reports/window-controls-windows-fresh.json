@@ -1,0 +1,193 @@
+{
+  "platform": "Windows 2025Server",
+  "renderer": "Windows",
+  "split": "fresh",
+  "pages": 24,
+  "threshold": 0.8,
+  "freeze": "2776ca3e6650a4a2f4cd4587599f340736bd6bbb86286774dd6204cb3ffa400f",
+  "verification": "own PrintWindow client pixels, local messages, edit focus + 7 or WM_COMMAND",
+  "version": "10.0.26100",
+  "baseline": {
+    "results": {
+      "all": {
+        "n": 237,
+        "inside": 130,
+        "offered": 171,
+        "passed": 130,
+        "offered_passed": 108,
+        "missing": 12
+      },
+      "input": {
+        "n": 117,
+        "inside": 35,
+        "offered": 78,
+        "passed": 35,
+        "offered_passed": 15,
+        "missing": 12
+      },
+      "ru": {
+        "n": 121,
+        "inside": 64,
+        "offered": 87,
+        "passed": 64,
+        "offered_passed": 54,
+        "missing": 6
+      },
+      "en": {
+        "n": 116,
+        "inside": 66,
+        "offered": 84,
+        "passed": 66,
+        "offered_passed": 54,
+        "missing": 6
+      },
+      "edit": {
+        "n": 78,
+        "inside": 20,
+        "offered": 52,
+        "passed": 20,
+        "offered_passed": 10,
+        "missing": 12
+      },
+      "combo": {
+        "n": 39,
+        "inside": 15,
+        "offered": 26,
+        "passed": 15,
+        "offered_passed": 5,
+        "missing": 0
+      },
+      "arrow": {
+        "n": 72,
+        "inside": 47,
+        "offered": 45,
+        "passed": 47,
+        "offered_passed": 45,
+        "missing": 0
+      },
+      "button": {
+        "n": 48,
+        "inside": 48,
+        "offered": 48,
+        "passed": 48,
+        "offered_passed": 48,
+        "missing": 0
+      }
+    },
+    "absent_fields": {
+      "n": 48,
+      "offered": 0
+    },
+    "latency_ms": {
+      "base_cold": {
+        "n": 24,
+        "median": 55.837,
+        "p95": 67.087
+      },
+      "base_warm": {
+        "n": 213,
+        "median": 2.245,
+        "p95": 2.815
+      }
+    }
+  },
+  "control": {
+    "results": {
+      "all": {
+        "n": 237,
+        "inside": 236,
+        "offered": 224,
+        "passed": 236,
+        "offered_passed": 224,
+        "missing": 0
+      },
+      "input": {
+        "n": 117,
+        "inside": 116,
+        "offered": 116,
+        "passed": 116,
+        "offered_passed": 116,
+        "missing": 0
+      },
+      "ru": {
+        "n": 121,
+        "inside": 120,
+        "offered": 114,
+        "passed": 120,
+        "offered_passed": 114,
+        "missing": 0
+      },
+      "en": {
+        "n": 116,
+        "inside": 116,
+        "offered": 110,
+        "passed": 116,
+        "offered_passed": 110,
+        "missing": 0
+      },
+      "edit": {
+        "n": 78,
+        "inside": 78,
+        "offered": 78,
+        "passed": 78,
+        "offered_passed": 78,
+        "missing": 0
+      },
+      "combo": {
+        "n": 39,
+        "inside": 38,
+        "offered": 38,
+        "passed": 38,
+        "offered_passed": 38,
+        "missing": 0
+      },
+      "arrow": {
+        "n": 72,
+        "inside": 72,
+        "offered": 60,
+        "passed": 72,
+        "offered_passed": 60,
+        "missing": 0
+      },
+      "button": {
+        "n": 48,
+        "inside": 48,
+        "offered": 48,
+        "passed": 48,
+        "offered_passed": 48,
+        "missing": 0
+      }
+    },
+    "absent_fields": {
+      "n": 48,
+      "offered": 0
+    },
+    "latency_ms": {
+      "arrow": {
+        "n": 72,
+        "median": 10.773,
+        "p95": 14.738
+      },
+      "input_cold": {
+        "n": 24,
+        "median": 26.848,
+        "p95": 33.454
+      },
+      "input_warm": {
+        "n": 93,
+        "median": 2.071,
+        "p95": 2.547
+      },
+      "base_cold": {
+        "n": 24,
+        "median": 39.361,
+        "p95": 51.831
+      },
+      "base_warm": {
+        "n": 24,
+        "median": 2.301,
+        "p95": 2.751
+      }
+    }
+  }
+}

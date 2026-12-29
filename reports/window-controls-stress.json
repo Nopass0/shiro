@@ -1,0 +1,157 @@
+{
+  "freeze": "2776ca3e6650a4a2f4cd4587599f340736bd6bbb86286774dd6204cb3ffa400f",
+  "split": "dev",
+  "type": "offline sensitivity, no clicks or real camera",
+  "negative_cases": [
+    "no_arrows",
+    "duplicated"
+  ],
+  "Windows": {
+    "original": {
+      "arrow": {
+        "n": 60,
+        "offered": 60,
+        "correct": 60
+      },
+      "input": {
+        "n": 92,
+        "offered": 92,
+        "correct": 92
+      }
+    },
+    "dpi_125": {
+      "arrow": {
+        "n": 60,
+        "offered": 32,
+        "correct": 32
+      },
+      "input": {
+        "n": 92,
+        "offered": 92,
+        "correct": 92
+      }
+    },
+    "down_80": {
+      "arrow": {
+        "n": 60,
+        "offered": 28,
+        "correct": 20
+      },
+      "input": {
+        "n": 92,
+        "offered": 83,
+        "correct": 83
+      }
+    },
+    "jpeg82": {
+      "arrow": {
+        "n": 60,
+        "offered": 41,
+        "correct": 41
+      },
+      "input": {
+        "n": 92,
+        "offered": 92,
+        "correct": 91
+      }
+    },
+    "no_arrows": {
+      "arrow": {
+        "n": 60,
+        "offered": 0,
+        "correct": 0
+      }
+    },
+    "duplicated": {
+      "arrow": {
+        "n": 60,
+        "offered": 0,
+        "correct": 0
+      },
+      "input": {
+        "n": 92,
+        "offered": 0,
+        "correct": 0
+      }
+    },
+    "inputs": {
+      "n": 92,
+      "original_detector": 85,
+      "extra_detector": 92
+    }
+  },
+  "Wine": {
+    "original": {
+      "arrow": {
+        "n": 60,
+        "offered": 59,
+        "correct": 59
+      },
+      "input": {
+        "n": 92,
+        "offered": 92,
+        "correct": 92
+      }
+    },
+    "dpi_125": {
+      "arrow": {
+        "n": 60,
+        "offered": 41,
+        "correct": 41
+      },
+      "input": {
+        "n": 92,
+        "offered": 92,
+        "correct": 92
+      }
+    },
+    "down_80": {
+      "arrow": {
+        "n": 60,
+        "offered": 49,
+        "correct": 49
+      },
+      "input": {
+        "n": 92,
+        "offered": 83,
+        "correct": 83
+      }
+    },
+    "jpeg82": {
+      "arrow": {
+        "n": 60,
+        "offered": 6,
+        "correct": 5
+      },
+      "input": {
+        "n": 92,
+        "offered": 92,
+        "correct": 92
+      }
+    },
+    "no_arrows": {
+      "arrow": {
+        "n": 60,
+        "offered": 0,
+        "correct": 0
+      }
+    },
+    "duplicated": {
+      "arrow": {
+        "n": 60,
+        "offered": 0,
+        "correct": 0
+      },
+      "input": {
+        "n": 92,
+        "offered": 0,
+        "correct": 0
+      }
+    },
+    "inputs": {
+      "n": 92,
+      "original_detector": 92,
+      "extra_detector": 92
+    }
+  }
+}
