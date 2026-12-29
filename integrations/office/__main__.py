@@ -21,10 +21,10 @@ from bench.office_web.records import DRAFT, safe_directory
 from bench.office_web.server import LocalServer
 from bench.office_web.session import Session
 from bench.office_web.verify import LABELS, check
-from shira.office_recovery import AdaptiveShift
 
 from .browser import window
 from .pipe import Closed
+from .pixels import PortableShift
 
 KINDS = {
     "click": "щелчок",
@@ -86,7 +86,7 @@ def output_path(directory):
 def prepare():
     if not all(Path(x).is_file() for x in FILES):
         raise Closed("Запусти тренировку из корня полностью распакованной сборки.")
-    return AdaptiveShift()
+    return PortableShift()
 
 
 def exercise(args):
