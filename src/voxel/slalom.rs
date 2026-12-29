@@ -7,3 +7,5 @@ pub mod brain;
 pub mod retina;
 #[path = "slalom/lag.rs"]
 pub mod lag;
+#[path = "slalom/cadence.rs"]
+pub mod cadence;

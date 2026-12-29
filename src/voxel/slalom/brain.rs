@@ -40,7 +40,7 @@ impl Head {
             }
         }
         let mode = u32::from_le_bytes(chunks.next()?.try_into().ok()?);
-        if mode > 3 {
+        if mode > 4 {
             return None;
         }
         let w: Box<[f32]> = chunks

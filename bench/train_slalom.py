@@ -183,7 +183,7 @@ def save(net, folder):
             DIM,
             HIDDEN,
             GOALS,
-            ["transfer", "visual", "state", "pending"].index(net.mode),
+            ["transfer", "visual", "state", "pending", "cadence"].index(net.mode),
         )
     )
     parts = (
@@ -205,6 +205,28 @@ def save(net, folder):
     return hashlib.sha256(binary).hexdigest()
 
 
+def init_cadence(net, path):
+    """Use the released queue-aware policy, resetting only reassigned features."""
+    buf = path.read_bytes()
+    header = struct.pack("<4s5I", b"SLN1", OBS, DIM, HIDDEN, GOALS, 3)
+    if not buf.startswith(header):
+        raise ValueError("need a pending SLN1 policy")
+    at = len(header)
+    state = {}
+    for key, value in net.state_dict().items():
+        size = value.numel()
+        z = np.frombuffer(buf, "<f4", count=size, offset=at)
+        if not np.isfinite(z).all() or (np.abs(z) > 128).any():
+            raise ValueError("non-finite or out-of-range SLN1")
+        state[key] = torch.from_numpy(z.copy()).reshape(value.shape)
+        at += 4 * size
+    if at != len(buf):
+        raise ValueError("unexpected SLN1 length")
+    net.load_state_dict(state)
+    with torch.no_grad():
+        net.encode.weight[:, -22:-14].zero_()
+
+
 def run(a):
     out = a.out
     out.mkdir(parents=True, exist_ok=True)
@@ -216,7 +238,9 @@ def run(a):
     if train_ids & dev_ids:
         raise ValueError("overlapping worlds")
     net = Reflex(a.mode)
-    if a.init:
+    if a.mode == "cadence" and a.init and a.init.suffix == ".bin":
+        init_cadence(net, a.init)
+    elif a.init:
         with np.load(a.init, allow_pickle=False) as f:
             net.load_state_dict({k: torch.from_numpy(f[k]) for k in f.files})
         if a.mode == "pending" and a.from_transfer:
@@ -234,6 +258,9 @@ def run(a):
         "batch": a.batch,
         "optimizer": a.optimizer,
         "initialized": bool(a.init),
+        "init_sha256": hashlib.sha256(a.init.read_bytes()).hexdigest()
+        if a.init
+        else None,
         "from_transfer": a.from_transfer,
         "files": [
             hashlib.sha256(p.read_bytes()).hexdigest() for p in [*a.train, *a.dev]
@@ -261,6 +288,9 @@ def run(a):
                 if a.mode == "pending":
                     x = x.clone()
                     x[:, :, EYES:-14] *= (torch.rand(len(x), 1, 1) > 0.09).float()
+                if a.mode == "cadence":
+                    x = x.clone()
+                    x[:, :, EYES:-22] *= (torch.rand(len(x), 1, 1) > 0.09).float()
                 opt.zero_grad(set_to_none=True)
                 z, _ = net(x)
                 loss = losses(z, data[:, :, OBS:-1], mask)
@@ -301,7 +331,9 @@ if __name__ == "__main__":
     p.add_argument("--dev", type=Path, nargs="+", required=True)
     p.add_argument("--init", type=Path)
     p.add_argument(
-        "--mode", choices=("transfer", "visual", "state", "pending"), default="transfer"
+        "--mode",
+        choices=("transfer", "visual", "state", "pending", "cadence"),
+        default="transfer",
     )
     p.add_argument(
         "--optimizer", choices=("shira", "adamw", "adafactor"), default="shira"
