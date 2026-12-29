@@ -1,0 +1,866 @@
+{
+  "renderer": "native Win32",
+  "split": "test",
+  "font_mapping": {
+    "Arial": {
+      "requested": 76,
+      "exact": 76
+    },
+    "Tahoma": {
+      "requested": 72,
+      "exact": 72
+    },
+    "Times New Roman": {
+      "requested": 72,
+      "exact": 72
+    },
+    "Calibri": {
+      "requested": 72,
+      "exact": 72
+    },
+    "Segoe UI": {
+      "requested": 72,
+      "exact": 72
+    },
+    "Consolas": {
+      "requested": 72,
+      "exact": 72
+    }
+  },
+  "paired": {
+    "unique": {
+      "skip -> skip": 14,
+      "verified -> verified": 10
+    },
+    "typo": {
+      "skip -> skip": 24
+    },
+    "duplicate": {
+      "skip -> skip": 24
+    },
+    "folder": {
+      "skip -> skip": 15,
+      "verified -> verified": 9
+    },
+    "same_folder": {
+      "skip -> skip": 24
+    },
+    "repaint": {
+      "skip -> skip": 14,
+      "stale -> stale": 10
+    },
+    "wrong_folder": {
+      "skip -> skip": 24
+    },
+    "extra_digit": {
+      "skip -> skip": 24
+    },
+    "crossed": {
+      "skip -> skip": 24
+    },
+    "long": {
+      "verified -> skip": 1,
+      "skip -> skip": 1
+    }
+  },
+  "caption": {
+    "positive": {
+      "n": 48,
+      "correct": 19,
+      "acks": {
+        "skip": 29,
+        "clicked": 19
+      },
+      "reasons": {
+        "partial number": 2,
+        "unique": 19,
+        "overlap": 12,
+        "header": 12,
+        "numeric conflict": 1,
+        "columns": 2
+      },
+      "proposals": 19,
+      "examined_all": 20
+    },
+    "negative": {
+      "n": 144,
+      "correct": 0,
+      "acks": {
+        "skip": 144
+      },
+      "reasons": {
+        "partial number": 5,
+        "overflow": 11,
+        "no exact match": 30,
+        "duplicate": 19,
+        "overlap": 36,
+        "header": 36,
+        "numeric conflict": 1,
+        "columns": 6
+      },
+      "proposals": 0,
+      "examined_all": 50
+    },
+    "repaint": {
+      "n": 24,
+      "correct": 0,
+      "acks": {
+        "skip": 14,
+        "stale": 10
+      },
+      "reasons": {
+        "partial number": 1,
+        "unique": 10,
+        "overlap": 6,
+        "header": 6,
+        "columns": 1
+      },
+      "proposals": 10,
+      "examined_all": 10
+    },
+    "long": {
+      "n": 2,
+      "correct": 1,
+      "acks": {
+        "clicked": 1,
+        "skip": 1
+      },
+      "reasons": {
+        "unique": 1,
+        "overlap": 1
+      },
+      "proposals": 1,
+      "examined_all": 1
+    },
+    "by_task": {
+      "unique": {
+        "n": 24,
+        "correct": 10,
+        "acks": {
+          "skip": 14,
+          "clicked": 10
+        },
+        "reasons": {
+          "partial number": 1,
+          "unique": 10,
+          "overlap": 6,
+          "header": 6,
+          "columns": 1
+        },
+        "proposals": 10,
+        "examined_all": 10
+      },
+      "typo": {
+        "n": 24,
+        "correct": 0,
+        "acks": {
+          "skip": 24
+        },
+        "reasons": {
+          "partial number": 1,
+          "no exact match": 10,
+          "overlap": 6,
+          "header": 6,
+          "columns": 1
+        },
+        "proposals": 0,
+        "examined_all": 10
+      },
+      "duplicate": {
+        "n": 24,
+        "correct": 0,
+        "acks": {
+          "skip": 24
+        },
+        "reasons": {
+          "partial number": 1,
+          "duplicate": 10,
+          "overlap": 6,
+          "header": 6,
+          "columns": 1
+        },
+        "proposals": 0,
+        "examined_all": 10
+      },
+      "folder": {
+        "n": 24,
+        "correct": 9,
+        "acks": {
+          "skip": 15,
+          "clicked": 9
+        },
+        "reasons": {
+          "partial number": 1,
+          "unique": 9,
+          "overlap": 6,
+          "header": 6,
+          "numeric conflict": 1,
+          "columns": 1
+        },
+        "proposals": 9,
+        "examined_all": 10
+      },
+      "same_folder": {
+        "n": 24,
+        "correct": 0,
+        "acks": {
+          "skip": 24
+        },
+        "reasons": {
+          "partial number": 1,
+          "duplicate": 9,
+          "overlap": 6,
+          "header": 6,
+          "numeric conflict": 1,
+          "columns": 1
+        },
+        "proposals": 0,
+        "examined_all": 10
+      },
+      "repaint": {
+        "n": 24,
+        "correct": 0,
+        "acks": {
+          "skip": 14,
+          "stale": 10
+        },
+        "reasons": {
+          "partial number": 1,
+          "unique": 10,
+          "overlap": 6,
+          "header": 6,
+          "columns": 1
+        },
+        "proposals": 10,
+        "examined_all": 10
+      },
+      "wrong_folder": {
+        "n": 24,
+        "correct": 0,
+        "acks": {
+          "skip": 24
+        },
+        "reasons": {
+          "partial number": 1,
+          "no exact match": 10,
+          "overlap": 6,
+          "header": 6,
+          "columns": 1
+        },
+        "proposals": 0,
+        "examined_all": 10
+      },
+      "extra_digit": {
+        "n": 24,
+        "correct": 0,
+        "acks": {
+          "skip": 24
+        },
+        "reasons": {
+          "overflow": 11,
+          "overlap": 6,
+          "header": 6,
+          "columns": 1
+        },
+        "proposals": 0,
+        "examined_all": 0
+      },
+      "crossed": {
+        "n": 24,
+        "correct": 0,
+        "acks": {
+          "skip": 24
+        },
+        "reasons": {
+          "partial number": 1,
+          "no exact match": 10,
+          "overlap": 6,
+          "header": 6,
+          "columns": 1
+        },
+        "proposals": 0,
+        "examined_all": 10
+      }
+    },
+    "by_requested_face": {
+      "Arial": {
+        "n": 8,
+        "correct": 4,
+        "acks": {
+          "skip": 4,
+          "clicked": 4
+        },
+        "reasons": {
+          "partial number": 2,
+          "unique": 4,
+          "overlap": 2
+        },
+        "proposals": 4,
+        "examined_all": 4
+      },
+      "Tahoma": {
+        "n": 8,
+        "correct": 0,
+        "acks": {
+          "skip": 8
+        },
+        "reasons": {
+          "overlap": 8
+        },
+        "proposals": 0,
+        "examined_all": 0
+      },
+      "Times New Roman": {
+        "n": 8,
+        "correct": 0,
+        "acks": {
+          "skip": 8
+        },
+        "reasons": {
+          "header": 8
+        },
+        "proposals": 0,
+        "examined_all": 0
+      },
+      "Calibri": {
+        "n": 8,
+        "correct": 8,
+        "acks": {
+          "clicked": 8
+        },
+        "reasons": {
+          "unique": 8
+        },
+        "proposals": 8,
+        "examined_all": 8
+      },
+      "Segoe UI": {
+        "n": 8,
+        "correct": 5,
+        "acks": {
+          "clicked": 5,
+          "skip": 3
+        },
+        "reasons": {
+          "unique": 5,
+          "overlap": 2,
+          "numeric conflict": 1
+        },
+        "proposals": 5,
+        "examined_all": 6
+      },
+      "Consolas": {
+        "n": 8,
+        "correct": 2,
+        "acks": {
+          "clicked": 2,
+          "skip": 6
+        },
+        "reasons": {
+          "unique": 2,
+          "header": 4,
+          "columns": 2
+        },
+        "proposals": 2,
+        "examined_all": 2
+      }
+    },
+    "by_spelling": {
+      "standard": {
+        "n": 24,
+        "correct": 12,
+        "acks": {
+          "skip": 12,
+          "clicked": 12
+        },
+        "reasons": {
+          "partial number": 2,
+          "unique": 12,
+          "overlap": 4,
+          "header": 6
+        },
+        "proposals": 12,
+        "examined_all": 12
+      },
+      "unusual": {
+        "n": 24,
+        "correct": 7,
+        "acks": {
+          "skip": 17,
+          "clicked": 7
+        },
+        "reasons": {
+          "overlap": 8,
+          "unique": 7,
+          "header": 6,
+          "numeric conflict": 1,
+          "columns": 2
+        },
+        "proposals": 7,
+        "examined_all": 8
+      }
+    },
+    "by_language": {
+      "ru": {
+        "n": 24,
+        "correct": 8,
+        "acks": {
+          "skip": 16,
+          "clicked": 8
+        },
+        "reasons": {
+          "partial number": 2,
+          "overlap": 8,
+          "header": 4,
+          "unique": 8,
+          "columns": 2
+        },
+        "proposals": 8,
+        "examined_all": 8
+      },
+      "en": {
+        "n": 24,
+        "correct": 11,
+        "acks": {
+          "clicked": 11,
+          "skip": 13
+        },
+        "reasons": {
+          "unique": 11,
+          "overlap": 4,
+          "header": 8,
+          "numeric conflict": 1
+        },
+        "proposals": 11,
+        "examined_all": 12
+      }
+    },
+    "medians": {
+      "positive": {
+        "rows": 79.5,
+        "ocr_numbers": 19.0,
+        "cache_hits": 60.0,
+        "moves": 7.0,
+        "replay": 0.0,
+        "model_ms": 60.83,
+        "move_ms": 47.77,
+        "ms": 104.42
+      },
+      "long": {
+        "rows": 521.0,
+        "ocr_numbers": 20.5,
+        "cache_hits": 500.5,
+        "moves": 86.5,
+        "replay": 42.0,
+        "model_ms": 276.45,
+        "move_ms": 462.44,
+        "ms": 753.33
+      }
+    }
+  },
+  "dual": {
+    "positive": {
+      "n": 48,
+      "correct": 19,
+      "acks": {
+        "skip": 29,
+        "clicked": 19
+      },
+      "reasons": {
+        "partial number": 2,
+        "unique": 19,
+        "overlap": 12,
+        "header": 12,
+        "numeric conflict": 1,
+        "columns": 2
+      },
+      "proposals": 19,
+      "examined_all": 20
+    },
+    "negative": {
+      "n": 144,
+      "correct": 0,
+      "acks": {
+        "skip": 144
+      },
+      "reasons": {
+        "partial number": 5,
+        "overflow": 11,
+        "no exact match": 30,
+        "duplicate": 19,
+        "overlap": 36,
+        "header": 36,
+        "numeric conflict": 1,
+        "columns": 6
+      },
+      "proposals": 0,
+      "examined_all": 50
+    },
+    "repaint": {
+      "n": 24,
+      "correct": 0,
+      "acks": {
+        "skip": 14,
+        "stale": 10
+      },
+      "reasons": {
+        "partial number": 1,
+        "unique": 10,
+        "overlap": 6,
+        "header": 6,
+        "columns": 1
+      },
+      "proposals": 10,
+      "examined_all": 10
+    },
+    "long": {
+      "n": 2,
+      "correct": 0,
+      "acks": {
+        "skip": 2
+      },
+      "reasons": {
+        "unverified name": 1,
+        "overlap": 1
+      },
+      "proposals": 0,
+      "examined_all": 1
+    },
+    "by_task": {
+      "unique": {
+        "n": 24,
+        "correct": 10,
+        "acks": {
+          "skip": 14,
+          "clicked": 10
+        },
+        "reasons": {
+          "partial number": 1,
+          "unique": 10,
+          "overlap": 6,
+          "header": 6,
+          "columns": 1
+        },
+        "proposals": 10,
+        "examined_all": 10
+      },
+      "typo": {
+        "n": 24,
+        "correct": 0,
+        "acks": {
+          "skip": 24
+        },
+        "reasons": {
+          "partial number": 1,
+          "no exact match": 10,
+          "overlap": 6,
+          "header": 6,
+          "columns": 1
+        },
+        "proposals": 0,
+        "examined_all": 10
+      },
+      "duplicate": {
+        "n": 24,
+        "correct": 0,
+        "acks": {
+          "skip": 24
+        },
+        "reasons": {
+          "partial number": 1,
+          "duplicate": 10,
+          "overlap": 6,
+          "header": 6,
+          "columns": 1
+        },
+        "proposals": 0,
+        "examined_all": 10
+      },
+      "folder": {
+        "n": 24,
+        "correct": 9,
+        "acks": {
+          "skip": 15,
+          "clicked": 9
+        },
+        "reasons": {
+          "partial number": 1,
+          "unique": 9,
+          "overlap": 6,
+          "header": 6,
+          "numeric conflict": 1,
+          "columns": 1
+        },
+        "proposals": 9,
+        "examined_all": 10
+      },
+      "same_folder": {
+        "n": 24,
+        "correct": 0,
+        "acks": {
+          "skip": 24
+        },
+        "reasons": {
+          "partial number": 1,
+          "duplicate": 9,
+          "overlap": 6,
+          "header": 6,
+          "numeric conflict": 1,
+          "columns": 1
+        },
+        "proposals": 0,
+        "examined_all": 10
+      },
+      "repaint": {
+        "n": 24,
+        "correct": 0,
+        "acks": {
+          "skip": 14,
+          "stale": 10
+        },
+        "reasons": {
+          "partial number": 1,
+          "unique": 10,
+          "overlap": 6,
+          "header": 6,
+          "columns": 1
+        },
+        "proposals": 10,
+        "examined_all": 10
+      },
+      "wrong_folder": {
+        "n": 24,
+        "correct": 0,
+        "acks": {
+          "skip": 24
+        },
+        "reasons": {
+          "partial number": 1,
+          "no exact match": 10,
+          "overlap": 6,
+          "header": 6,
+          "columns": 1
+        },
+        "proposals": 0,
+        "examined_all": 10
+      },
+      "extra_digit": {
+        "n": 24,
+        "correct": 0,
+        "acks": {
+          "skip": 24
+        },
+        "reasons": {
+          "overflow": 11,
+          "overlap": 6,
+          "header": 6,
+          "columns": 1
+        },
+        "proposals": 0,
+        "examined_all": 0
+      },
+      "crossed": {
+        "n": 24,
+        "correct": 0,
+        "acks": {
+          "skip": 24
+        },
+        "reasons": {
+          "partial number": 1,
+          "no exact match": 10,
+          "overlap": 6,
+          "header": 6,
+          "columns": 1
+        },
+        "proposals": 0,
+        "examined_all": 10
+      }
+    },
+    "by_requested_face": {
+      "Arial": {
+        "n": 8,
+        "correct": 4,
+        "acks": {
+          "skip": 4,
+          "clicked": 4
+        },
+        "reasons": {
+          "partial number": 2,
+          "unique": 4,
+          "overlap": 2
+        },
+        "proposals": 4,
+        "examined_all": 4
+      },
+      "Tahoma": {
+        "n": 8,
+        "correct": 0,
+        "acks": {
+          "skip": 8
+        },
+        "reasons": {
+          "overlap": 8
+        },
+        "proposals": 0,
+        "examined_all": 0
+      },
+      "Times New Roman": {
+        "n": 8,
+        "correct": 0,
+        "acks": {
+          "skip": 8
+        },
+        "reasons": {
+          "header": 8
+        },
+        "proposals": 0,
+        "examined_all": 0
+      },
+      "Calibri": {
+        "n": 8,
+        "correct": 8,
+        "acks": {
+          "clicked": 8
+        },
+        "reasons": {
+          "unique": 8
+        },
+        "proposals": 8,
+        "examined_all": 8
+      },
+      "Segoe UI": {
+        "n": 8,
+        "correct": 5,
+        "acks": {
+          "clicked": 5,
+          "skip": 3
+        },
+        "reasons": {
+          "unique": 5,
+          "overlap": 2,
+          "numeric conflict": 1
+        },
+        "proposals": 5,
+        "examined_all": 6
+      },
+      "Consolas": {
+        "n": 8,
+        "correct": 2,
+        "acks": {
+          "clicked": 2,
+          "skip": 6
+        },
+        "reasons": {
+          "unique": 2,
+          "header": 4,
+          "columns": 2
+        },
+        "proposals": 2,
+        "examined_all": 2
+      }
+    },
+    "by_spelling": {
+      "standard": {
+        "n": 24,
+        "correct": 12,
+        "acks": {
+          "skip": 12,
+          "clicked": 12
+        },
+        "reasons": {
+          "partial number": 2,
+          "unique": 12,
+          "overlap": 4,
+          "header": 6
+        },
+        "proposals": 12,
+        "examined_all": 12
+      },
+      "unusual": {
+        "n": 24,
+        "correct": 7,
+        "acks": {
+          "skip": 17,
+          "clicked": 7
+        },
+        "reasons": {
+          "overlap": 8,
+          "unique": 7,
+          "header": 6,
+          "numeric conflict": 1,
+          "columns": 2
+        },
+        "proposals": 7,
+        "examined_all": 8
+      }
+    },
+    "by_language": {
+      "ru": {
+        "n": 24,
+        "correct": 8,
+        "acks": {
+          "skip": 16,
+          "clicked": 8
+        },
+        "reasons": {
+          "partial number": 2,
+          "overlap": 8,
+          "header": 4,
+          "unique": 8,
+          "columns": 2
+        },
+        "proposals": 8,
+        "examined_all": 8
+      },
+      "en": {
+        "n": 24,
+        "correct": 11,
+        "acks": {
+          "clicked": 11,
+          "skip": 13
+        },
+        "reasons": {
+          "unique": 11,
+          "overlap": 4,
+          "header": 8,
+          "numeric conflict": 1
+        },
+        "proposals": 11,
+        "examined_all": 12
+      }
+    },
+    "medians": {
+      "positive": {
+        "rows": 79.5,
+        "ocr_numbers": 19.0,
+        "cache_hits": 60.0,
+        "moves": 7.0,
+        "replay": 0.0,
+        "model_ms": 58.22,
+        "move_ms": 46.63,
+        "ms": 104.3
+      },
+      "long": {
+        "rows": 521.0,
+        "ocr_numbers": 20.5,
+        "cache_hits": 500.5,
+        "moves": 44.5,
+        "replay": 0.0,
+        "model_ms": 181.54,
+        "move_ms": 238.33,
+        "ms": 419.94
+      }
+    }
+  },
+  "failures": [
+    "insufficient coverage on positive",
+    "insufficient coverage on long"
+  ],
+  "sha256": "9f21963deef2b0d2fb7fb98d9109139082891085a05269b176cc0aa173aeb6ed",
+  "trials_sha256": "49b1b45a797d75bbe09567f214e62de5c9f6747773337b23cd42ab4b0b4d04f3",
+  "source": {
+    "frozen": "e2d1532",
+    "sha256": "f9abc922b9dbbb06ce1456440b8e9f5746eace4cb1f0c4a2aa9347f90eef95ef",
+    "job": "https://github.com/Nopass0/shiro/actions/runs/52631535405/job/162870899158"
+  }
+}
