@@ -1,0 +1,175 @@
+{
+  "platform": "Windows",
+  "build": "10.0.26100",
+  "renderer": "Windows",
+  "freeze": "4757f6e0b0bc251c47db5e2a44aae2e845f7ef62f1f24a94b8d7b1ba4cc93a93",
+  "pages": 24,
+  "scales_percent": [
+    100,
+    125
+  ],
+  "threshold": 0.8,
+  "capture": "PrintWindow on own Win32 controls",
+  "events": "local messages only, points inside expected child, state verified",
+  "reference_controls": 216,
+  "control": {
+    "all": {
+      "n": 432,
+      "inside": 276,
+      "passed": 276,
+      "offered": 319,
+      "offered_passed": 195
+    },
+    "by_lang": {
+      "en": {
+        "n": 216,
+        "inside": 149,
+        "passed": 149,
+        "offered": 163,
+        "offered_passed": 107
+      },
+      "ru": {
+        "n": 216,
+        "inside": 127,
+        "passed": 127,
+        "offered": 156,
+        "offered_passed": 88
+      }
+    },
+    "by_scale": {
+      "100": {
+        "n": 216,
+        "inside": 142,
+        "passed": 142,
+        "offered": 150,
+        "offered_passed": 92
+      },
+      "125": {
+        "n": 216,
+        "inside": 134,
+        "passed": 134,
+        "offered": 169,
+        "offered_passed": 103
+      }
+    },
+    "latency_ms": {
+      "first": {
+        "n": 48,
+        "median": 68.372,
+        "p95": 91.685
+      },
+      "repeated": {
+        "n": 384,
+        "median": 2.842,
+        "p95": 3.785
+      }
+    },
+    "absent": {
+      "n": 288,
+      "offered": 108
+    },
+    "by_role": {
+      "check": {
+        "n": 144,
+        "inside": 137,
+        "passed": 137,
+        "offered": 72,
+        "offered_passed": 72
+      },
+      "radio": {
+        "n": 144,
+        "inside": 132,
+        "passed": 132,
+        "offered": 123,
+        "offered_passed": 123
+      },
+      "select": {
+        "n": 144,
+        "inside": 7,
+        "passed": 7,
+        "offered": 124,
+        "offered_passed": 0
+      }
+    }
+  },
+  "select": {
+    "all": {
+      "n": 432,
+      "inside": 432,
+      "passed": 432,
+      "offered": 430,
+      "offered_passed": 430
+    },
+    "by_lang": {
+      "en": {
+        "n": 216,
+        "inside": 216,
+        "passed": 216,
+        "offered": 214,
+        "offered_passed": 214
+      },
+      "ru": {
+        "n": 216,
+        "inside": 216,
+        "passed": 216,
+        "offered": 216,
+        "offered_passed": 216
+      }
+    },
+    "by_scale": {
+      "100": {
+        "n": 216,
+        "inside": 216,
+        "passed": 216,
+        "offered": 216,
+        "offered_passed": 216
+      },
+      "125": {
+        "n": 216,
+        "inside": 216,
+        "passed": 216,
+        "offered": 214,
+        "offered_passed": 214
+      }
+    },
+    "latency_ms": {
+      "first": {
+        "n": 48,
+        "median": 33.539,
+        "p95": 46.959
+      },
+      "repeated": {
+        "n": 384,
+        "median": 1.415,
+        "p95": 2.003
+      }
+    },
+    "absent": {
+      "n": 288,
+      "offered": 0
+    },
+    "by_role": {
+      "check": {
+        "n": 144,
+        "inside": 144,
+        "passed": 144,
+        "offered": 143,
+        "offered_passed": 143
+      },
+      "radio": {
+        "n": 144,
+        "inside": 144,
+        "passed": 144,
+        "offered": 144,
+        "offered_passed": 144
+      },
+      "select": {
+        "n": 144,
+        "inside": 144,
+        "passed": 144,
+        "offered": 143,
+        "offered_passed": 143
+      }
+    }
+  }
+}
