@@ -633,10 +633,15 @@ impl Selection {
             if elapsed < 1.4 {
                 for (id, _, icon) in &rows.boxes {
                     if plan.selected.contains(id) {
-                        ui.painter().circle_stroke(
-                            icon.center(),
-                            12. + 2. * (elapsed * 6.).sin(),
-                            egui::Stroke::new(1.7_f32, MINT),
+                        // Ореол вокруг флажка на пике анимации перекрывал
+                        // первую букву. Полоса слева остаётся за пределами
+                        // самого флажка и подписи при любом масштабе.
+                        let x = icon.left() - 7.;
+                        let y = icon.center().y;
+                        let radius = 9. + 2. * (elapsed * 6.).sin();
+                        ui.painter().line_segment(
+                            [pos2(x, y - radius), pos2(x, y + radius)],
+                            egui::Stroke::new(2.8_f32, MINT),
                         );
                     }
                 }
