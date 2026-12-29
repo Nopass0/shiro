@@ -5,9 +5,10 @@ from __future__ import annotations
 from dataclasses import replace
 from pathlib import Path
 
-from shira.office_recovery import AdaptiveShift
+from shira.office_recovery import BADGES, BUTTONS, TRANSITIONS, AdaptiveShift
 from shira.office_scan import OfficeSight
 from shira.shift import confirms, key_cells, release
+from shira.sight import plain
 
 
 def dates(gray, nodes, stage, primary, secondary):
@@ -51,12 +52,85 @@ def dates(gray, nodes, stage, primary, secondary):
     return [fixed.get(m, m) for m in nodes]
 
 
+def close_caption(first, second):
+    """Разрешена только одна подмена символа, вставка либо удаление."""
+    if min(len(first), len(second)) < 4:
+        return False
+    if len(first) == len(second):
+        return sum(a != b for a, b in zip(first, second, strict=True)) == 1
+    if abs(len(first) - len(second)) != 1:
+        return False
+    a, b = sorted((first, second), key=len)
+    i = next((i for i, (l, r) in enumerate(zip(a, b)) if l != r), len(a))
+    return a[i:] == b[i + 1 :]
+
+
+def captions(gray, nodes, vocabulary, reader):
+    """Выбирать только целую строку, буквально прочитанную одной из сетей."""
+    vocabulary = {plain(x) for x in vocabulary}
+    cells = []
+    for node in nodes:
+        if node.below or node.conf < 0.90:
+            continue
+        text = plain(node.text)
+        if text not in vocabulary and any(
+            close_caption(text, word) for word in vocabulary
+        ):
+            cells.append(node)
+    if not 1 <= len(cells) <= 32:
+        return nodes
+    readings = reader.read(gray, [(n.x, n.y, n.r, n.b) for n in cells])
+    fixed = {
+        n: replace(n, text=word, conf=score)
+        for n, (word, score) in zip(cells, readings, strict=True)
+        if score >= 0.90
+        and plain(word) in vocabulary
+        and close_caption(plain(n.text), plain(word))
+    }
+    return [fixed.get(n, n) for n in nodes]
+
+
 class PortableShift(AdaptiveShift):
     """Изолированное расширение для платформенных шрифтов браузера."""
 
     def __init__(self, root=Path("models")):
         super().__init__(root, sight=PortableSight(root))
         self.sight.secondary = self.reader
+
+    def one(self, image):
+        import cv2
+
+        if self.stage in TRANSITIONS:
+            vocabulary = [
+                *BUTTONS.values(),
+                *(s for pair in BADGES.values() for s in pair),
+            ]
+            reader = self.reader
+        elif self.stage in (6, 13):
+            # Основная проверка этапа уже повторно прочитала заголовки вторым
+            # OCR. Сверяем с первым, когда во втором пропала точная подпись.
+            project = self.vars["project"]
+            vocabulary = [
+                project,
+                project + " Сменный реестр",
+                self.vars["sender"],
+                "Согласовано",
+            ]
+            reader = self.sight.index.reader
+        elif self.stage == 27:
+            vocabulary = ["Сводная таблица", "Сумма", "Итого"]
+            reader = self.reader
+        else:
+            vocabulary = []
+        if vocabulary:
+            self.sight.nodes = captions(
+                cv2.cvtColor(image, cv2.COLOR_BGR2GRAY),
+                self.sight.nodes,
+                vocabulary,
+                reader,
+            )
+            self.nodes = [m for m in self.sight.nodes if not m.below]
+        return super().one(image)
 
     def __call__(self, png, request=None, *, clarification=""):
         self.sight.stage = self.stage if request is None else 0
