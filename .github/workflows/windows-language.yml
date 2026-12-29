@@ -2,6 +2,10 @@ name: Shiro Windows dialogue measurements
 on:
   workflow_dispatch:
     inputs:
+      diagnose:
+        type: boolean
+        description: Inspect CPU device selection across independent load and unload scenarios
+        default: false
       smoke_only:
         type: boolean
         description: Only run the CPU release and draft lifecycle checks
@@ -33,7 +37,11 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw 'Dependency installation failed' }
           python -B -m scripts.get_dialogue
           if ($LASTEXITCODE -ne 0) { throw 'Dialogue model failed validation' }
+      - name: Collect Windows CPU unload diagnostics
+        if: inputs.diagnose
+        run: python -X faulthandler -B -u -m bench.llama_lifetime
       - name: Measure repeated CPU startup, three queries and shutdown in independent processes
+        if: "!inputs.diagnose"
         run: |
           New-Item -Type Directory staging/report -Force
           $failures = @()
@@ -51,14 +59,14 @@ jobs:
           }
           if ($failures.Count) { throw "Incomplete dialogue in $($failures -join ', ')" }
       - name: Compare all 24 orders with the same prefill
-        if: "!inputs.smoke_only"
+        if: "!inputs.smoke_only && !inputs.diagnose"
         run: |
           python -B -u -m bench.draft_pair staging/report/paired.json --limit 44 --threads 2
           if ($LASTEXITCODE -ne 0) { throw 'Language evaluation failed' }
           $report = Get-Content staging/report/paired.json -Raw -Encoding utf8 | ConvertFrom-Json
           if ($report.rows.Count -ne 96 -or !$report.results) { throw 'Incomplete trial' }
       - name: Replay partial ASR hypotheses with the original event delays
-        if: "!inputs.smoke_only"
+        if: "!inputs.smoke_only && !inputs.diagnose"
         run: |
           python -B -u -m bench.spoken_prefix measure reports/spoken_prefix.json --realtime --threads 2 --output staging/report/prefix.json
           if ($LASTEXITCODE -ne 0) { throw 'Prefix replay failed' }
