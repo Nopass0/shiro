@@ -243,3 +243,97 @@ def test_autofill_handle_over_spellcheck_underlining():
         assert not np.array_equal(
             view.page(temp, stabilize=True), view.page(clicked, stabilize=True)
         )
+
+
+def recovery_fixture():
+    from types import SimpleNamespace
+
+    from shira.calc_plan import Edit, Plan
+    from shira.calc_view import NativeAgent, View
+
+    blue = [212, 120, 0]
+    base = np.full((697, 1024, 3), 255, np.uint8)
+    base[154:, 205:716:170] = 204
+    base[177:339:23, 36:] = 204
+    base[359:630:21, 36:] = 204
+    base[154, 36:] = 126
+    base[322:329, 640:670] = 0
+    view = View.locate(base)
+    local_rect = (510, 161, 679, 183)
+    assert view.screen(local_rect) == (546, 316, 715, 338)
+    actor = NativeAgent(SimpleNamespace(model=None), ("Сумма",))
+    actor.core.plan = Plan((Edit("Сумма", None, 10, local_rect),), 6, ())
+    actor.core.retried = True
+    actor.core.previous = view.page(base, stabilize=True)
+    actor.core.phase = "clicked"
+    actor.view = view
+    editor = base.copy()
+    editor[108:120, 188:200] = (59, 61, 237)
+    editor[108:120, 212:226] = (80, 171, 24)
+    editor[339:358, 547] = 0
+    after = base.copy()
+    after[338, 545:716] = blue
+    after[359, 545:716] = blue
+    selected = base.copy()
+    selected[315, 545:716] = blue
+    selected[338, 545:716] = blue
+    return actor, editor, after, selected
+
+
+def test_accidental_editor_cancel_and_recheck_before_type():
+    actor, editor, after, selected = recovery_fixture()
+    assert actor.next(editor).kind == "cancel"
+    command = actor.next(after)
+    assert command.kind == "refocus" and actor.recoveries == 1
+    assert actor.click_point(command) == (672, 327)
+    assert actor.next(selected).kind == "type"
+
+
+@pytest.mark.parametrize("error", ["caret", "icon", "changed", "no_focus", "again"])
+def test_wrong_editor_or_stale_sheet_cannot_retry(error):
+    from shira.calc_read import Unreadable
+
+    actor, editor, after, _ = recovery_fixture()
+    if error == "caret":
+        editor[349, 547] = 255
+    if error == "icon":
+        editor[108:120, 188:200] = 255
+    if error in ("caret", "icon"):
+        with pytest.raises(Unreadable):
+            actor.next(editor)
+        return
+    assert actor.next(editor).kind == "cancel"
+    if error == "changed":
+        after[322, 641] = 255
+    elif error == "no_focus":
+        after[359, 545:716] = 204
+    if error == "again":
+        assert actor.next(after).kind == "refocus"
+        after = editor
+    with pytest.raises(Unreadable):
+        actor.next(after)
+    assert actor.phase == "halted"
+
+
+def test_first_windows_holdout_used_separate_recorded_books():
+    import hashlib
+    import json
+    from pathlib import Path
+
+    from bench.office_calc_native import cases
+
+    data = json.loads(Path("reports/office-calc-window-holdout.json").read_bytes())
+    assert data["suite"] == "holdout"
+    assert [(r["seed"], r["mode"]) for r in data["cases"]] == cases("holdout")
+    assert all(r["saved_correct"] and r["ok"] for r in data["cases"])
+    assert data["summary"]["passed"] == data["summary"]["count"] == 24
+    assert data["summary"]["injected"] == data["summary"]["corrections"] == 4
+    assert (
+        data["summary"]["nonempty_saved_cells"]
+        == data["replay"]["independent_cells"]
+        == 812
+    )
+    assert data["summary"]["actions"] == data["replay"]["commands"]
+    assert sum(data["replay"]["commands"].values()) == data["replay"]["frames"] == 110
+    for name, digest in data["model_sha256"].items():
+        assert hashlib.sha256(Path("models", name).read_bytes()).hexdigest() == digest
