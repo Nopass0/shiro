@@ -1,0 +1,146 @@
+{
+  "method": "Synthetic held-out phrasings in the same finite grammar with synonyms and no exact overlaps. Transcript means text stripped of punctuation, with no synthesized voice or microphone. CPU on a shared Linux host, one logical CPU, thread_time_ns. No file actions.",
+  "regression": {
+    "sha256": "47c788c6ed0ef6f317aa80ac980ddd8b694e4cb424e034cfe765f05afe0ac960",
+    "seed": 20963844,
+    "results": {
+      "typed": {
+        "total": 448,
+        "proposed_correct": 448,
+        "proposed_wrong": 0,
+        "abstained": 0
+      },
+      "transcript": {
+        "total": 448,
+        "proposed_correct": 448,
+        "proposed_wrong": 0,
+        "abstained": 0
+      },
+      "unsupported": {
+        "total": 192,
+        "proposed_correct": 0,
+        "proposed_wrong": 0,
+        "abstained": 192
+      }
+    },
+    "parse_ms": {
+      "median": 0.58,
+      "p95": 1.111
+    },
+    "scope": "Synthetic Russian requests and punctuation-free text, no microphone or file access."
+  },
+  "dev": {
+    "before": {
+      "split": "dev",
+      "seed": 45317590,
+      "model_sha256": "47c788c6ed0ef6f317aa80ac980ddd8b694e4cb424e034cfe765f05afe0ac960",
+      "parser_sha256": "e31cae9200402b8c510a864d28af6169a9cfe30f1f463ba7ecabe8b3a1afd367",
+      "counts": {
+        "typed": {
+          "exact": 288,
+          "wrong": 700,
+          "clarified": 762
+        },
+        "transcript": {
+          "clarified": 491,
+          "wrong": 758,
+          "exact": 244
+        },
+        "unsupported": {
+          "false": 62,
+          "rejected": 118
+        }
+      },
+      "changed": {},
+      "cpu_ms": {
+        "median": 0.3544,
+        "p95": 0.7311
+      }
+    },
+    "after": {
+      "split": "dev",
+      "seed": 45317590,
+      "cases_sha256": "7aa40f1c36e1b1d87a253f4d87f600f1f8c96802b4e8a86bf02cb563c68640f7",
+      "model_sha256": "47c788c6ed0ef6f317aa80ac980ddd8b694e4cb424e034cfe765f05afe0ac960",
+      "parser_sha256": "77254dafdb8dbe10b99a614b7ba88f53c4a4cc021d8e61e23a8239eb61980c75",
+      "counts": {
+        "typed": {
+          "exact": 1750
+        },
+        "transcript": {
+          "exact": 1493
+        },
+        "unsupported": {
+          "rejected": 180
+        }
+      },
+      "changed": {
+        "clarified_to_exact": 1253,
+        "wrong_to_exact": 1458,
+        "false_to_rejected": 62
+      },
+      "cpu_ms": {
+        "median": 0.6934,
+        "p95": 2.1026
+      }
+    }
+  },
+  "held": {
+    "before": {
+      "split": "held",
+      "seed": 59024441,
+      "model_sha256": "47c788c6ed0ef6f317aa80ac980ddd8b694e4cb424e034cfe765f05afe0ac960",
+      "parser_sha256": "e31cae9200402b8c510a864d28af6169a9cfe30f1f463ba7ecabe8b3a1afd367",
+      "counts": {
+        "typed": {
+          "exact": 353,
+          "wrong": 630,
+          "clarified": 785
+        },
+        "transcript": {
+          "clarified": 482,
+          "wrong": 702,
+          "exact": 326
+        },
+        "unsupported": {
+          "false": 62,
+          "rejected": 114
+        }
+      },
+      "changed": {},
+      "cpu_ms": {
+        "median": 0.3261,
+        "p95": 0.7263
+      }
+    },
+    "after": {
+      "split": "held",
+      "seed": 59024441,
+      "cases_sha256": "782bb5013d334463d7dc0636c84d4394333887432a950979c7c521f39f54c112",
+      "model_sha256": "47c788c6ed0ef6f317aa80ac980ddd8b694e4cb424e034cfe765f05afe0ac960",
+      "parser_sha256": "77254dafdb8dbe10b99a614b7ba88f53c4a4cc021d8e61e23a8239eb61980c75",
+      "counts": {
+        "typed": {
+          "exact": 1767,
+          "clarified": 1
+        },
+        "transcript": {
+          "exact": 1507,
+          "clarified": 3
+        },
+        "unsupported": {
+          "rejected": 176
+        }
+      },
+      "changed": {
+        "clarified_to_exact": 1263,
+        "wrong_to_exact": 1332,
+        "false_to_rejected": 62
+      },
+      "cpu_ms": {
+        "median": 0.681,
+        "p95": 1.3616
+      }
+    }
+  }
+}

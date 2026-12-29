@@ -275,3 +275,54 @@ def test_whole_and_split_transcripts_agree(weights):
 def test_second_turn_cannot_authorize_a_send(followup, weights):
     with pytest.raises(Clarify):
         plan("учебная почта проверь заказы " + followup, SEED, weights)
+
+
+@pytest.mark.parametrize(
+    ("phrase", "fields", "view", "mail", "note"),
+    [
+        ("Проверь объём и сумму. Никаких черновиков", 6, False, False, False),
+        ("Сверь выручку. Ответ и записку уберите", 4, False, False, False),
+        ("Сверь сумму. Никаких отчётов, черновиков и записок", 4, False, False, False),
+        ("Нужны заказы. Объём и сумму пропусти", 1, False, False, False),
+        ("Нужны заказы объём и сумму пропусти", 1, False, False, False),
+        ("Никаких справок и черновиков проверь объём", 2, False, False, False),
+        (
+            "Проверь сумму и покажи отчёт. Справку сделай, ответ не нужен",
+            4,
+            True,
+            False,
+            True,
+        ),
+        ("Сверь сумму. Черновик сделай", 4, False, True, False),
+        ("Покажи сводку. Исключи итоговую сумму. Сверь заказы", 1, True, False, False),
+    ],
+)
+def test_explicit_scope(weights, phrase, fields, view, mail, note):
+    result = plan("Учебная почта. " + phrase, SEED, weights)
+    assert tuple(result[k] for k in ("fields", "inspect", "mail", "document")) == (
+        fields,
+        view,
+        mail,
+        note,
+    )
+
+
+@pytest.mark.parametrize(
+    "instruction",
+    [
+        "Сверь объём. Сделай ответ. Никаких черновиков",
+        "Проверь сумму. Никакой сводки не показывай",
+        "Проверь сумму. Никаких черновиков и справку сделай",
+        "Проверь сумму. Никаких черновиков и отчетов не надо",
+        "Сверь сумму. Сумму исключи",
+        "Сверь сумму. Заказы и объём не пропусти",
+        "Проверь сумму. Ответ убери. Сделай черновик",
+        "Проверь сумму. Не исключи ответ",
+        "Сверь сумму. Никаких файлов",
+        "Сверь сумму. Никаких черновиков и ответов",
+        "Сверь заказы. Объём и сумму уберите. Отправь письмо",
+    ],
+)
+def test_ambiguous_explicit_scope(weights, instruction):
+    with pytest.raises(Clarify):
+        plan(instruction, SEED, weights)

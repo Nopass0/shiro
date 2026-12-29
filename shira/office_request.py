@@ -64,7 +64,7 @@ def classify(word):
     return m.lastindex if m else len(LEXICON) + 1
 
 
-def encode(text):
+def _words(text):
     line = normal(text)
     # Устойчивые сочетания одного объекта дают одну позицию для отрицания.
     line = re.sub(r"\b(чернов\w*)\s+ответ\w*", r"\1", line)
@@ -75,7 +75,11 @@ def encode(text):
     words = TOKEN.findall(line)
     if not words or len(words) > MAX_WORDS:
         raise Clarify(UNSUPPORTED)
-    return [classify(word) for word in words]
+    return words
+
+
+def encode(text):
+    return [classify(word) for word in _words(text)]
 
 
 def predict(tokens, values):
@@ -304,13 +308,136 @@ def condition(q):
     return base, {"field": field, "relation": RELATIONS[found["op"]], "value": v}
 
 
-def classify_goals(q, weights):
-    tokens = encode(q)
+# В обычном словаре у «пропусти» и «без» одна категория. Перенос
+# «пропусти» после перечисления меняет область отрицания. Размечаем
+# только явные команды и границы. Остальные формы оценивает сеть.
+SCOPE = re.compile(
+    r"\b(?:никак\w*|(?:исключ|пропуст|убер)и(?:те)?|"
+    r"(?:справку|записку|черновик|ответ|сводку|отчет) сделай(?:те)?)\b"
+)
+NEGATIVE_NOUN = {"никакого", "никакой", "никаких"}
+REMOVE = {"пропусти", "пропустите", "исключи", "исключите", "убери", "уберите"}
+BOUNDARY = {".", ";", "!", ":", "затем", "потом", "а", "но", "далее"}
+GENITIVE = {
+    "заказов",
+    "заказа",
+    "заявок",
+    "заявки",
+    "объемов",
+    "объема",
+    "сумм",
+    "суммы",
+    "выручки",
+    "отчета",
+    "отчетов",
+    "обзора",
+    "обзоров",
+    "сводки",
+    "сводок",
+    "ответа",
+    "ответов",
+    "черновика",
+    "черновиков",
+    "справки",
+    "справок",
+    "записки",
+    "записок",
+}
+INFLECTION = {"справок": "справки", "записок": "записки", "сводок": "сводки"}
+
+
+def _scope(q):
+    if not SCOPE.search(q):
+        return q, {}
+    words = [INFLECTION.get(w, w) for w in _words(q)]
+    categories = [classify(w) for w in words]
+    expected = {}
+    edits = {}
+
+    def obj(i):
+        return 0 <= i < len(words) and categories[i] <= 6
+
+    def boundary(i):
+        return i < 0 or i == len(words) or words[i] in BOUNDARY
+
+    def new_clause(i):
+        # При диктовке теряются точки. Признак границы — другая
+        # команда с явным объектом («никаких отчётов проверь сумму»).
+        return (
+            obj(i + 1)
+            and categories[i] == 11
+            and words[i].endswith(("й", "йте", "и", "ите", "ь", "ьте"))
+        )
+
+    def mark(start, end, terms, positive=False):
+        # Каждая отмеченная цель должна встретиться в команде единожды.
+        # Иначе текст может содержать отмену или взаимоисключающие части.
+        if any(j in edits for j in range(start, end)):
+            raise Clarify(UNSUPPORTED)
+        for j in terms:
+            key = categories[j]
+            if categories.count(key) != 1:
+                raise Clarify(UNSUPPORTED)
+            expected[key] = positive
+        for j in range(start, end):
+            edits[j] = ""
+        verb = "сделай" if positive else "без"
+        edits[start] = ". " + ". ".join(f"{verb} {words[j]}" for j in terms) + "."
+
+    for i, word in enumerate(words):
+        if word.startswith("никак"):
+            if (
+                word not in NEGATIVE_NOUN
+                or not obj(i + 1)
+                or words[i + 1] not in GENITIVE
+            ):
+                raise Clarify(UNSUPPORTED)
+            j = i + 1
+            while (
+                j + 2 < len(words) and words[j + 1] in ("и", "плюс", ",") and obj(j + 2)
+            ):
+                if words[j + 2] not in GENITIVE:
+                    raise Clarify(UNSUPPORTED)
+                j += 2
+            if not (boundary(j + 1) or words[j + 1] in (",", "и") or new_clause(j + 1)):
+                raise Clarify(UNSUPPORTED)
+            mark(i, j + 1, range(i + 1, j + 1, 2))
+        elif word in REMOVE:
+            if i and words[i - 1] in ("не", "ни"):
+                raise Clarify(UNSUPPORTED)
+            if obj(i + 1) or (
+                obj(i + 2) and categories[i + 1] in (14, len(LEXICON) + 1)
+            ):
+                # Обычный порядок «пропусти [итоговую] сумму».
+                continue
+            if not obj(i - 1) or not (boundary(i + 1) or words[i + 1] == ","):
+                raise Clarify(UNSUPPORTED)
+            j = i - 1
+            while j >= 2 and words[j - 1] in ("и", "плюс") and obj(j - 2):
+                j -= 2
+            if not boundary(j - 1) and words[j - 1] != "," and not obj(j - 1):
+                raise Clarify(UNSUPPORTED)
+            mark(j, i + 1, range(j, i, 2))
+        elif (
+            word in ("сделай", "сделайте")
+            and obj(i - 1)
+            and words[i - 1]
+            in {"справку", "записку", "черновик", "ответ", "сводку", "отчет"}
+            and boundary(i - 2)
+            and (boundary(i + 1) or words[i + 1] == ",")
+        ):
+            mark(i - 1, i + 1, (i - 1,), True)
+    if not edits:
+        return q, {}
+    return " ".join(edits.get(i, w) for i, w in enumerate(words)), expected
+
+
+def _votes(tokens, weights, skip=()):
     probs = predict(tokens, weights)
     goals = {}
     confidence = 1.0
     for j, key in enumerate(tokens):
-        if not 1 <= key <= 6:
+        if not 1 <= key <= 6 or key in skip:
             continue
         score = float(max(probs[j]))
         if not MIN_SCORE <= score <= 1:
@@ -319,8 +446,22 @@ def classify_goals(q, weights):
         if goals.setdefault(key, use) != use:
             raise Clarify(UNSUPPORTED)
         confidence = min(confidence, score)
+    return goals, confidence
+
+
+def classify_goals(q, weights):
+    original = q
+    q, constraints = _scope(q)
+    goals, confidence = _votes(encode(q), weights)
     if not any(i <= 3 for i in goals):
         raise Clarify(UNSUPPORTED)
+    if constraints:
+        # Перестановка может повлиять на соседние решения RNN. Иные
+        # позиции обязаны остаться уверенными и не поменять знак.
+        restored, raw = _votes(encode(original), weights, constraints)
+        if restored | constraints != goals:
+            raise Clarify(UNSUPPORTED)
+        confidence = min(confidence, raw)
     # У однозначного отрицания не допускаем решения противоположного знака.
     for part in re.split(r"[,.;]|\b(?:затем|потом|но|а)\b", q):
         segment = encode(part) if TOKEN.search(part) else []
