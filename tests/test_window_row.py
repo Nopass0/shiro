@@ -313,3 +313,46 @@ def test_a_wider_reading_does_not_hide_a_second_exact_caption():
         reader.locate(image, [primary, duplicate, longer], label, lambda: False) is None
     )
     assert reader.locate(image, [duplicate, longer], label, lambda: False) is None
+
+
+def test_run_previews_validate_counts_and_recover_every_channel(monkeypatch):
+    from shira.camera import unpack
+
+    def encode(data):
+        return base64.b64encode(data).decode("ascii")
+
+    # 1089 pixels. Include adjacent runs split at 255, a single colored
+    # pixel and a final run crossing multiple row boundaries.
+    raw = bytes([255, 8, 5, 41] * 4 + [1, 9, 5, 41, 68, 14, 8, 17])
+    bgr = np.array([[41, 5, 8]] * 1020 + [[41, 5, 9]] + [[17, 8, 14]] * 68, np.uint8)
+    frame = bgr.reshape(33, 33, 3)
+    msg = packet(frame, "Report 123")
+    rgb = msg.pop("rgb")
+    msg["runs"] = encode(raw)
+    result = unpack(msg, display=True)
+    assert result.flags.c_contiguous and np.array_equal(result, frame)
+    assert np.array_equal(unpack(msg | {"target": "Кнопка"}, display=True), frame)
+    with pytest.raises(ValueError):
+        unpack(msg)
+
+    def forbidden(*args, **kwargs):
+        pytest.fail("untrusted run counts must be validated before expansion")
+
+    monkeypatch.setattr(np, "repeat", forbidden)
+    for altered in (
+        {"rgb": rgb},
+        {"gray": encode(bytes(1089))},
+        {"op": "inspect"},
+        {"hint": False},
+        {"hint": 1},
+        {"runs": ""},
+        {"runs": None},
+        {"runs": "!!!!"},
+        {"runs": encode(raw + b"x")},
+        {"runs": encode(raw + bytes(4))},
+        {"runs": encode(raw[4:])},
+        {"runs": encode(raw + raw)},
+        {"runs": encode(bytes([255, 3, 2, 1]) * 273)},
+    ):
+        with pytest.raises(ValueError):
+            unpack(msg | altered, display=True)

@@ -5,6 +5,7 @@ mod form;
 pub(crate) mod frame;
 pub(crate) mod practice;
 mod route;
+mod runs;
 mod view;
 #[cfg(windows)]
 use crate::desktop::{watch_capture, watch_click};
@@ -248,11 +249,15 @@ impl Session {
                 packet["target"] = Value::String(role.instruction(&self.goal));
             }
         }
-        let mono = self.hint && self.form == Some(FormRole::Row);
+        let rgb = img.rgb.as_raw();
+        let preview = self.hint && !self.transfer;
+        let mono = preview && self.form == Some(FormRole::Row);
         if let Some(gray) = mono.then(|| gray_rows(&img.rgb)).flatten() {
             packet["gray"] = Value::String(STANDARD.encode(gray));
+        } else if let Some(data) = preview.then(|| runs::encode(rgb)).flatten() {
+            packet["runs"] = Value::String(STANDARD.encode(data));
         } else {
-            packet["rgb"] = Value::String(STANDARD.encode(img.rgb.as_raw()));
+            packet["rgb"] = Value::String(STANDARD.encode(rgb));
         }
         self.pending = Some(Request {
             image: img.clone(),

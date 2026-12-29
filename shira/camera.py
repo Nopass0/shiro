@@ -16,7 +16,7 @@ class Cancelled(Exception):
 
 
 def unpack(packet, *, display=False):
-    """RGB24, or exact monochrome for a read-only list. No image codecs."""
+    """RGB24 or bounded lossless previews. No image codecs."""
     w, h = packet.get("width"), packet.get("height")
     if not (
         type(w) is type(h) is int
@@ -28,6 +28,28 @@ def unpack(packet, *, display=False):
         )
     ):
         raise ValueError("frame size")
+    if "runs" in packet:
+        encoded = packet["runs"]
+        pixels = w * h
+        if not (
+            display
+            and packet.get("op") == "watch"
+            and packet.get("hint") is True
+            and "rgb" not in packet
+            and "gray" not in packet
+            and isinstance(encoded, str)
+            and 0 < len(encoded) <= 4 * ((pixels + 2) // 3)
+        ):
+            raise ValueError("run preview")
+        raw = base64.b64decode(encoded, validate=True)
+        if len(raw) > pixels or len(raw) % 4:
+            raise ValueError("run length")
+        runs = np.frombuffer(raw, np.uint8).reshape(-1, 4)
+        counts = runs[:, 0]
+        # Check the decoded pixel count before allocating any expanded data.
+        if not counts.all() or counts.sum(dtype=np.int64) != pixels:
+            raise ValueError("run total")
+        return np.repeat(runs[:, 3:0:-1], counts, axis=0).reshape(h, w, 3)
     if "gray" in packet:
         encoded = packet["gray"]
         target = packet.get("target")

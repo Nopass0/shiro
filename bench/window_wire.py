@@ -1,4 +1,4 @@
-"""Measure both packet formats over the local NDJSON pipe using one public test table.
+"""Compare lossless packets over the local NDJSON pipe on synthetic editor content.
 
 The parent generates packets before timing, excluding host encoding. A warm
 recognition on a changed stream measures IPC plus OCR. An immediate repeat
@@ -11,6 +11,7 @@ import json
 import os
 import subprocess
 import sys
+import tempfile
 from contextlib import contextmanager
 from pathlib import Path
 from time import perf_counter
@@ -63,26 +64,111 @@ def ephemeral(root, wine):
     assert worker.returncode == 0
 
 
-def measure(root, wine, rounds):
+@contextmanager
+def encoder():
+    with tempfile.TemporaryDirectory() as d:
+        exe = str(Path(d) / "probe.exe")
+        subprocess.run(
+            [
+                "rustc",
+                "--edition",
+                "2021",
+                "-O",
+                "-C",
+                "target-cpu=x86-64",
+                "bench/window_runs.rs",
+                "-o",
+                exe,
+            ],
+            check=True,
+        )
+
+        def encode(rgb):
+            result = subprocess.run(
+                [exe], input=rgb.tobytes(), stdout=subprocess.PIPE, check=True
+            )
+            ns = int.from_bytes(result.stdout[:8], "little")
+            return ns / 1e6, result.stdout[8:]
+
+        yield encode
+
+
+def audit():
+    """No external storage or worker, and no prompts supplied to the encoder."""
+    from bench.window_real import frames
+    from shira.camera import unpack
+
+    report = {}
+    with encoder() as encode:
+        for dataset in ("screenspot", "windesk"):
+            sizes, elapsed, decode = [], [], []
+            for bgr, _ in frames(dataset):
+                h, w = bgr.shape[:2]
+                rgb = cv2.cvtColor(bgr, cv2.COLOR_BGR2RGB)
+                ms, runs = encode(rgb)
+                sizes.append((rgb.size, len(runs) or rgb.size))
+                elapsed.append(ms)
+                if not runs:
+                    continue
+                msg = {"width": w, "height": h, "op": "watch", "hint": True}
+                packets = [
+                    msg | {k: base64.b64encode(v).decode("ascii")}
+                    for k, v in [("rgb", rgb), ("runs", runs)]
+                ]
+                samples = []
+                for i in range(4):
+                    pair = []
+                    for packet in packets[:: (-1 if i % 2 else 1)]:
+                        t = perf_counter()
+                        recovered = unpack(packet, display=True)
+                        pair.append((perf_counter() - t) * 1000)
+                        assert np.array_equal(recovered, bgr)
+                    samples.append(pair[::-1] if i % 2 else pair)
+                decode.append(np.median(samples, axis=0))
+            report[dataset] = {
+                "frames": len(elapsed),
+                "accepted": len(decode),
+                "raw_and_wire_bytes": np.sum(sizes, axis=0).tolist(),
+                "encode_ms_p50_p95": np.percentile(elapsed, [50, 95]).round(3).tolist(),
+                "accepted_decode_rgb_runs_ms_p50_p95": np.percentile(
+                    decode, [50, 95], axis=0
+                )
+                .round(3)
+                .tolist(),
+            }
+    return report
+
+
+def measure(root, wine, rounds, color=False):
     cv2.setNumThreads(1)
-    f = cv2.imread("data/window-row/delivery.png")
-    assert np.all(f == f[:, :, :1])
+    if color:
+        f = cv2.imread("data/window-row/wordpad-fresh-2.png")
+        rgb = cv2.cvtColor(f, cv2.COLOR_BGR2RGB)
+        with encoder() as encode:
+            _, compact = encode(rgb)
+        alternate, target, x, y = "runs", "Invoice 67056", 54, 606
+    else:
+        f = cv2.imread("data/window-row/delivery.png")
+        assert np.all(f == f[:, :, :1])
+        rgb, compact = f, f[:, :, 0].copy()
+        alternate, target, x, y = "gray", "Резерв 54528", 64, 307
     payload = {
         k: base64.b64encode(v).decode("ascii")
-        for k, v in [("rgb", f), ("gray", f[:, :, 0].copy())]
+        for k, v in [("rgb", rgb), (alternate, compact)]
     }
+    assert payload[alternate]
     times = {}
     seq = 1 << 63
     with ephemeral(root, wine) as (worker, receive):
         for j in range(rounds + 1):
-            for k in ("gray", "rgb") if j % 2 else ("rgb", "gray"):
+            for k in (alternate, "rgb") if j % 2 else ("rgb", alternate):
                 query = {
                     "cmd": "camera",
                     "op": "watch",
                     "hint": True,
                     "repeat": True,
                     "stream": seq,
-                    "target": "На форме строка «Резерв 54528»",
+                    "target": f"На форме строка «{target}»",
                     "width": f.shape[1],
                     "height": f.shape[0],
                 }
@@ -101,8 +187,8 @@ def measure(root, wine, rounds):
                     )
                     l, t, r, b = result["bbox"]
                     assert (
-                        l * f.shape[1] <= 64 < r * f.shape[1]
-                        and t * f.shape[0] <= 307 < b * f.shape[0]
+                        l * f.shape[1] <= x < r * f.shape[1]
+                        and t * f.shape[0] <= y < b * f.shape[0]
                     )
                     if j:
                         times.setdefault(k + "_" + phase, []).append((ms, result["ms"]))
@@ -124,7 +210,15 @@ if __name__ == "__main__":
     parser.add_argument("--portable", type=Path)
     parser.add_argument("--wine", action="store_true")
     parser.add_argument("--rounds", type=int, default=16)
+    parser.add_argument("--color", action="store_true")
+    parser.add_argument("--archive", action="store_true")
     args = parser.parse_args()
+    cv2.setNumThreads(1)
     if args.wine and not args.portable or not 2 <= args.rounds <= 100:
         parser.error("Use 2–100 rounds and --portable for Wine")
-    print(json.dumps(measure(args.portable, args.wine, args.rounds), indent=2))
+    result = (
+        audit()
+        if args.archive
+        else measure(args.portable, args.wine, args.rounds, args.color)
+    )
+    print(json.dumps(result, indent=2))

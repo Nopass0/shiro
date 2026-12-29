@@ -1,0 +1,391 @@
+{
+  "scope": "Advisory preview only. Strict equality of BGR arrays after decoding. No capture, input or remote services. Original images and prompts from third parties not retained here.",
+  "host": "Shared Linux AMD EPYC 9V74, one logical core. Rust 1.101.0 -O -C target-cpu=x86-64. Wine 12.0-rc2.",
+  "protocol": "Binary runs are count u8 followed by RGB u8x3, never more than 1 byte per pixel before base64. Sparse scan at stride 257 can reject only. Fallback RGB24 counted. Exact labels, routes, native camera use RGB24. Pure gray list previews keep their existing transport.",
+  "archive_method": "For each frame warm up encoder once and measure median of nine encodings, ignoring process startup and transport. Every accepted image decoded and checked for byte equality, median of four alternating Python decode pairs per image. Aggregate median and p95 by frame, not weighted. Bytes count raw data before base64 including fallbacks.",
+  "archive": {
+    "screenspot": {
+      "frames": 131,
+      "accepted": 91,
+      "raw_and_wire_bytes": [
+        237404931,
+        90933187
+      ],
+      "encode_ms_p50_p95": [
+        0.798,
+        2.442
+      ],
+      "accepted_decode_rgb_runs_ms_p50_p95": [
+        [
+          8.018,
+          3.058
+        ],
+        [
+          28.827,
+          10.159
+        ]
+      ]
+    },
+    "windesk": {
+      "frames": 216,
+      "accepted": 203,
+      "raw_and_wire_bytes": [
+        552978807,
+        86348584
+      ],
+      "encode_ms_p50_p95": [
+        1.437,
+        2.352
+      ],
+      "accepted_decode_rgb_runs_ms_p50_p95": [
+        [
+          13.755,
+          4.749
+        ],
+        [
+          24.487,
+          8.633
+        ]
+      ]
+    }
+  },
+  "preliminary_layouts": {
+    "method": "First standalone probes, comparison of two byte count vs one byte count. Per item median of nine Rust scans following two warm-up calls, four Python decode pairs. Byte ratio counts all frames including fallbacks. Accepted ms arrays are p50 and p95 rows over [Rust encode, Python RGB decode, Python runs decode]. Editors include three monochrome frames here to compare layouts only. Reproduction uses the final u8 implementation in the archive section.",
+    "uint16": {
+      "screenspot": {
+        "n": 131,
+        "accepted": 81,
+        "byte_ratio": 0.4583990970263377,
+        "enc_ms": [
+          0.716,
+          2.038
+        ],
+        "accepted_ms": [
+          [
+            0.829,
+            7.976,
+            3.161
+          ],
+          [
+            3.314,
+            44.186,
+            15.649
+          ]
+        ]
+      },
+      "windesk": {
+        "n": 216,
+        "accepted": 192,
+        "byte_ratio": 0.2088608596531621,
+        "enc_ms": [
+          1.446,
+          2.604
+        ],
+        "accepted_ms": [
+          [
+            1.527,
+            16.06,
+            4.984
+          ],
+          [
+            2.773,
+            27.703,
+            11.148
+          ]
+        ]
+      },
+      "editors": {
+        "n": 6,
+        "accepted": 6,
+        "byte_ratio": 0.0653273603431806,
+        "enc_ms": [
+          0.972,
+          1.106
+        ],
+        "accepted_ms": [
+          [
+            0.972,
+            12.681,
+            3.398
+          ],
+          [
+            1.106,
+            16.026,
+            3.697
+          ]
+        ]
+      }
+    },
+    "uint8": {
+      "screenspot": {
+        "n": 131,
+        "accepted": 91,
+        "byte_ratio": 0.38302990008240395,
+        "enc_ms": [
+          0.794,
+          2.7
+        ],
+        "accepted_ms": [
+          [
+            0.885,
+            10.191,
+            3.519
+          ],
+          [
+            2.811,
+            28.838,
+            14.274
+          ]
+        ]
+      },
+      "windesk": {
+        "n": 216,
+        "accepted": 203,
+        "byte_ratio": 0.15615170582839352,
+        "enc_ms": [
+          1.49,
+          2.341
+        ],
+        "accepted_ms": [
+          [
+            1.538,
+            17.238,
+            4.706
+          ],
+          [
+            2.378,
+            23.38,
+            10.984
+          ]
+        ]
+      },
+      "editors": {
+        "n": 6,
+        "accepted": 6,
+        "byte_ratio": 0.05602536922809223,
+        "enc_ms": [
+          0.956,
+          0.969
+        ],
+        "accepted_ms": [
+          [
+            0.956,
+            9.721,
+            2.919
+          ],
+          [
+            0.969,
+            9.886,
+            3.021
+          ]
+        ]
+      }
+    }
+  },
+  "ipc_method": "One mixed-color WordPad test frame, last row. Every answer localized correctly, no click permissions. CPU wall time from sending pre-encoded NDJSON to parsed reply. Each [roundtrip_ms, worker_ms] aggregate excludes sender encoding and capture. Fresh stream followed by immediate repeat. Order alternates. Both workers run with ephemeral state. Probe uses client Rust encoder and a separate local host script, not the live desktop GUI.",
+  "wordpad_sha256": "d3e45d863530f0f2387ba9b3f6df82e6c431ecbb68fbe92b4ea75e27a2f00c7c",
+  "rust_encoder_sha256": "394c801b797b2d62191b5995f94d9601e3da9de99cf00838e3d0cb8ea37cc28c",
+  "python_receiver_sha256": "56b71288699a164466691eb32bc821002728cd77590d75a1b2913644ce543173",
+  "worker_package_inventory_sha256": "8b7d067eb4bd385dc8bbb4d21451f3992dd2865fab5c4391f9c3f4334aff7ebc",
+  "linux": {
+    "rounds": 48,
+    "wire_bytes": {
+      "rgb": 2503120,
+      "runs": 147096
+    },
+    "ms": {
+      "runs_fresh": {
+        "median": [
+          154.99,
+          154.0
+        ],
+        "p95": [
+          223.22,
+          220.4
+        ]
+      },
+      "runs_repeat": {
+        "median": [
+          7.06,
+          6.0
+        ],
+        "p95": [
+          9.66,
+          7.65
+        ]
+      },
+      "rgb_fresh": {
+        "median": [
+          170.43,
+          158.5
+        ],
+        "p95": [
+          258.18,
+          246.8
+        ]
+      },
+      "rgb_repeat": {
+        "median": [
+          23.34,
+          12.0
+        ],
+        "p95": [
+          30.71,
+          16.65
+        ]
+      }
+    }
+  },
+  "wine": {
+    "rounds": 48,
+    "wire_bytes": {
+      "rgb": 2503120,
+      "runs": 147096
+    },
+    "ms": {
+      "runs_fresh": {
+        "median": [
+          232.14,
+          225.0
+        ],
+        "p95": [
+          299.75,
+          290.4
+        ]
+      },
+      "runs_repeat": {
+        "median": [
+          10.87,
+          0.0
+        ],
+        "p95": [
+          20.02,
+          6.5
+        ]
+      },
+      "rgb_fresh": {
+        "median": [
+          258.91,
+          236.0
+        ],
+        "p95": [
+          395.7,
+          361.75
+        ]
+      },
+      "rgb_repeat": {
+        "median": [
+          34.24,
+          16.0
+        ],
+        "p95": [
+          53.22,
+          22.65
+        ]
+      }
+    }
+  },
+  "linux_pilot": {
+    "rounds": 16,
+    "wire_bytes": {
+      "rgb": 2503120,
+      "runs": 147096
+    },
+    "ms": {
+      "runs_fresh": {
+        "median": [
+          210.78,
+          209.0
+        ],
+        "p95": [
+          408.31,
+          393.5
+        ]
+      },
+      "runs_repeat": {
+        "median": [
+          7.76,
+          6.0
+        ],
+        "p95": [
+          27.96,
+          27.0
+        ]
+      },
+      "rgb_fresh": {
+        "median": [
+          206.51,
+          191.0
+        ],
+        "p95": [
+          276.73,
+          260.25
+        ]
+      },
+      "rgb_repeat": {
+        "median": [
+          26.03,
+          12.5
+        ],
+        "p95": [
+          54.89,
+          40.75
+        ]
+      }
+    }
+  },
+  "wine_pilot": {
+    "rounds": 32,
+    "wire_bytes": {
+      "rgb": 2503120,
+      "runs": 147096
+    },
+    "ms": {
+      "runs_fresh": {
+        "median": [
+          235.49,
+          227.5
+        ],
+        "p95": [
+          554.21,
+          534.95
+        ]
+      },
+      "runs_repeat": {
+        "median": [
+          11.11,
+          0.0
+        ],
+        "p95": [
+          32.22,
+          20.6
+        ]
+      },
+      "rgb_fresh": {
+        "median": [
+          245.56,
+          225.0
+        ],
+        "p95": [
+          329.42,
+          290.8
+        ]
+      },
+      "rgb_repeat": {
+        "median": [
+          33.58,
+          16.0
+        ],
+        "p95": [
+          47.98,
+          17.0
+        ]
+      }
+    }
+  },
+  "checks": {
+    "watch_and_camera_python": 82,
+    "watch_rust": 43,
+    "paper_preview_ipc_pairs": 17
+  }
+}

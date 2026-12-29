@@ -256,6 +256,10 @@ fn paper_worker_child() {
     let dense = image::load_from_memory(include_bytes!("../../data/window-row/delivery.png"))
         .unwrap()
         .to_rgb8();
+    let editor =
+        image::load_from_memory(include_bytes!("../../data/window-row/wordpad-fresh-2.png"))
+            .unwrap()
+            .to_rgb8();
     let cases = [
         (
             FormRole::Row,
@@ -295,6 +299,13 @@ fn paper_worker_child() {
             Some(("Строка списка", 64, 307)),
         ),
         (&dense, FormRole::Row, "Резерв 54999", None),
+        (
+            &editor,
+            FormRole::Row,
+            "Invoice 67056",
+            Some(("Строка списка", 54, 606)),
+        ),
+        (&editor, FormRole::Row, "Invoice 67057", None),
     ];
     let ordinary = cases.into_iter().map(|(role, goal, site)| {
         let raster = if role == FormRole::Row { &list } else { &data };
@@ -307,6 +318,9 @@ fn paper_worker_child() {
         let s = app.session.as_mut().unwrap();
         s.next(pixels(raster.clone()));
         let request = s.request(app.seq, app.stream).unwrap();
+        if std::ptr::eq(raster, &editor) {
+            assert!(request.get("runs").is_some());
+        }
         let start = Instant::now();
         assert!(worker.send(request));
         let e = reply("camera");
@@ -467,4 +481,45 @@ fn row_preview_matches_only_a_fresh_word_and_number() {
     ] {
         assert!(!FormRole::Row.valid(bad), "{bad}");
     }
+}
+
+#[test]
+fn lossless_runs_only_for_hints_within_budget() {
+    let mut rgb = RgbImage::from_pixel(257, 256, Rgb([250, 251, 252]));
+    rgb.put_pixel(254, 0, Rgb([250, 251, 253]));
+    rgb.put_pixel(256, 255, Rgb([11, 3, 29]));
+    for (hint, transfer) in [(false, false), (false, true), (true, true), (true, false)] {
+        let mut s = Session::new(selected(), "Выдели строку".into());
+        s.hint = hint;
+        s.transfer = transfer;
+        s.next(pixels(rgb.clone()));
+        let packet = s.request(TAG + 1, 1).unwrap();
+        assert!(packet.get("gray").is_none());
+        if hint && !transfer {
+            assert!(packet.get("rgb").is_none());
+            let runs = STANDARD.decode(packet["runs"].as_str().unwrap()).unwrap();
+            assert!(runs.len() <= rgb.as_raw().len() / 3);
+            assert_eq!(&runs[..8], &[254, 250, 251, 252, 1, 250, 251, 253]);
+            let mut decoded = vec![];
+            for record in runs.chunks_exact(4) {
+                assert_ne!(record[0], 0);
+                for _ in 0..record[0] {
+                    decoded.extend_from_slice(&record[1..]);
+                }
+            }
+            assert_eq!(decoded, *rgb.as_raw());
+        } else {
+            assert!(packet.get("runs").is_none());
+            assert_eq!(
+                STANDARD.decode(packet["rgb"].as_str().unwrap()).unwrap(),
+                *rgb.as_raw()
+            );
+        }
+    }
+    assert!(runs::encode(&[]).is_none());
+    assert!(runs::encode(&[1; 40]).is_none());
+    // The early sample sees only equal neighbours. The full scan must
+    // still reject a noisy image that would exceed the transport budget.
+    let aliased = RgbImage::from_fn(257, 256, |x, _| Rgb([x.saturating_sub(1) as u8, 5, 7]));
+    assert!(runs::encode(aliased.as_raw()).is_none());
 }
