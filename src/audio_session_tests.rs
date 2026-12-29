@@ -10,6 +10,7 @@ use std::{
 const STEP: Duration = Duration::from_millis(8);
 const TICK: usize = 384;
 const NEAR_AT: usize = 100;
+const TOTAL_TICKS: usize = 340;
 
 fn samples(path: &Path) -> Vec<i16> {
     let bytes = fs::read(path).unwrap();
@@ -52,19 +53,25 @@ fn realtime(tick: usize, t0: Instant, peak: &mut Duration) {
 fn setup(w: &Worker, s: &Arc<Sound>, token: u64) {
     s.set_input(token);
     s.reset(token);
-    {
-        let mut p = s.player.lock().unwrap();
-        *p = Player {
-            token,
-            ..Player::default()
-        };
+    // No active stream when setup is called. Drain previous echo history.
+    for _ in 0..2 {
+        s.reference.take(&mut [0; BLOCK]);
     }
+    s.reference.active.store(false, Release);
     assert!(w.send(json!({"cmd":"cancel","token":token})));
     assert!(w.send(json!({"cmd":"setup","generation":token})));
     assert_eq!(wait_for(w, "ready")["generation"], token);
 }
 
-fn run_turn(w: &Worker, s: &Arc<Sound>, token: u64, case: Option<&Value>, dir: &Path) -> Value {
+fn run_turn(
+    w: &Worker,
+    s: &Arc<Sound>,
+    token: u64,
+    case: Option<&Value>,
+    dir: &Path,
+    device_ms: usize,
+) -> Value {
+    assert!(matches!(device_ms, 8 | 50));
     setup(w, s, token);
     let x = if let Some(c) = case {
         assert_eq!(c["rate"], 16000);
@@ -93,7 +100,9 @@ fn run_turn(w: &Worker, s: &Arc<Sound>, token: u64, case: Option<&Value>, dir: &
     let mut rec = Recorder::new(48000, false, s.clone(), packets(s, w.sender.clone()));
     let t0 = Instant::now();
     let mut peak_late = Duration::ZERO;
-    let mut out = [0.; TICK];
+    let mut out = vec![0.; device_ms * 48];
+    let mut save = Vec::with_capacity(TICK * TOTAL_TICKS);
+    let mut cursor = out.len();
     let mut history = vec![0f32; 15360];
     let mut mute = None;
     let mut mute_audio = None;
@@ -104,7 +113,8 @@ fn run_turn(w: &Worker, s: &Arc<Sound>, token: u64, case: Option<&Value>, dir: &
     let mut first_sample = None;
     let mut partial = None;
     let mut gaps = 0;
-    let mut dropouts = 0;
+    let mut player = Player::open();
+    let mut intact = 0;
     let mut seed = 1177u32;
     let mut near_origin = None;
     let start_ms = case
@@ -112,7 +122,7 @@ fn run_turn(w: &Worker, s: &Arc<Sound>, token: u64, case: Option<&Value>, dir: &
         .unwrap_or_default();
     // Capture the bridge notification on its actual receiving thread through
     // Sound::held. Poll the UI queue separately, just as the application does.
-    for tick in 0..340 {
+    for tick in 0..TOTAL_TICKS {
         realtime(tick, t0, &mut peak_late);
         if tick == NEAR_AT {
             near_origin = Some(Instant::now());
@@ -121,24 +131,28 @@ fn run_turn(w: &Worker, s: &Arc<Sound>, token: u64, case: Option<&Value>, dir: &
         if held && mute.is_none() {
             mute = Some(Instant::now());
         }
-        let at = Instant::now();
-        if let Ok(mut p) = s.player.try_lock() {
-            if !held && p.samples.is_empty() && first_sample.is_some() {
-                gaps += 1;
-            }
-            p.render(&mut out, 1, 48000, held, |v| v);
-        } else {
-            out.fill(0.);
-            dropouts += 1;
-        }
-        if held {
-            assert!(out.iter().all(|x| *x == 0.));
-            mute_audio.get_or_insert(at);
-        }
-        for (j, v) in out.iter().enumerate() {
+        for j in 0..TICK {
             let pos = tick * TICK + j;
-            if v.abs() > 0.001 {
-                first_sample.get_or_insert(at);
+            if cursor == out.len() {
+                cursor = 0;
+                let at = Instant::now();
+                if !held && s.queued() == 0 && first_sample.is_some() {
+                    gaps += 1;
+                }
+                player.render(s, &mut out, 1, 48000, held, |v| v);
+                intact += 1;
+                if held {
+                    assert!(out.iter().all(|x| *x == 0.));
+                    mute_audio.get_or_insert(at);
+                }
+            }
+            let v = out[cursor];
+            cursor += 1;
+            // Log only our synthesised reply, no copied test input. This
+            // preserves actual device boundaries in the callback trace.
+            save.push((v * 32768.).round() as i16);
+            if v.abs() > 0.001 && first_sample.is_none() {
+                first_sample = Some(Instant::now());
             }
             let read = |delay: usize| history[(pos + history.len() - delay) % history.len()];
             // 65 ms direct, 71.5 and 92 ms reflected paths at device rate.
@@ -153,7 +167,7 @@ fn run_turn(w: &Worker, s: &Arc<Sound>, token: u64, case: Option<&Value>, dir: &
                 * 0.47
                 / peak;
             let k = pos % history.len();
-            history[k] = *v;
+            history[k] = v;
             rec.push(echo + near + noise);
         }
         while let Ok(msg) = w.rx.try_recv() {
@@ -204,15 +218,31 @@ fn run_turn(w: &Worker, s: &Arc<Sound>, token: u64, case: Option<&Value>, dir: &
         })
     };
     assert!(!s.overflow.load(Acquire));
+    assert_eq!(intact, (TICK * TOTAL_TICKS).div_ceil(device_ms * 48));
+    let clip = format!("out-{device_ms}-{:02}.wav", token % 100);
+    if std::env::var_os("SHIRO_LAB_PLAYBACK").is_some() {
+        let spec = hound::WavSpec {
+            channels: 1,
+            sample_rate: 48000,
+            bits_per_sample: 16,
+            sample_format: hound::SampleFormat::Int,
+        };
+        let mut wav = hound::WavWriter::create(dir.join(&clip), spec).unwrap();
+        for v in save {
+            wav.write_sample(v).unwrap();
+        }
+        wav.finalize().unwrap();
+    }
     let expected = case.and_then(|v| v["word"].as_str()).unwrap_or("");
     json!({
         "id":case.map(|c|c["id"].clone()),"expected":expected,
         "first_ms":ms(first_sample.unwrap()-t_request),
+        "device_ms":device_ms,"clip":clip,"near_ms":NEAR_AT*8,"onset_ms":start_ms,
         "held":mute.is_some(),"overlap":overlap,
         "hold_after_onset_ms":delta(mute),"quiet_output_ms":delta(mute_audio),
         "partial_after_onset_ms":delta(partial),"word_after_onset_ms":delta(word_at),
         "recognized":heard,"stop_after_onset_ms":delta(stop),
-        "peak_scheduler_lag_ms":ms(peak_late),"starved_callbacks":gaps,"busy_callbacks":dropouts
+        "peak_scheduler_lag_ms":ms(peak_late),"starved_callbacks":gaps,"rendered_callbacks":intact
     })
 }
 
@@ -280,14 +310,14 @@ fn voice_session_in_realtime() {
     assert!(w.send(json!({"cmd":"warm"})));
     let voice = wait_for(&w, "speaker");
     assert_eq!(voice["rate"], 24000);
-    let mut rows = vec![run_turn(&w, &s, 1, None, &dir)];
+    let mut rows = vec![run_turn(&w, &s, 1, None, &dir, 8)];
     let mut scenes = vec![];
     for (i, case) in cases.iter().enumerate() {
         assert_eq!(case["id"], format!("{i:02}"));
         let token = 2 + i as u64;
         let row = match case["kind"].as_str() {
             Some("voice") => {
-                let res = run_turn(&w, &s, token, Some(case), &dir);
+                let res = run_turn(&w, &s, token, Some(case), &dir, 8);
                 rows.push(res.clone());
                 res
             }
@@ -300,8 +330,11 @@ fn voice_session_in_realtime() {
         };
         println!("{row}");
     }
-    let report =
-        json!({"worker":voice,"seconds":ms(t0.elapsed())/1000.0,"turns":rows,"scenes":scenes});
+    let mut long = vec![run_turn(&w, &s, 101, None, &dir, 50)];
+    for (i, case) in cases.iter().take(10).enumerate() {
+        long.push(run_turn(&w, &s, 102 + i as u64, Some(case), &dir, 50));
+    }
+    let report = json!({"worker":voice,"seconds":ms(t0.elapsed())/1000.0,"turns":rows,"device50":long,"scenes":scenes});
     fs::write(
         dir.join("result.json"),
         serde_json::to_vec_pretty(&report).unwrap(),

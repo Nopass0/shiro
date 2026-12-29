@@ -22,10 +22,16 @@ const RATE: usize = 16_000;
 const BLOCK: usize = 512;
 const MAX_AUDIO: usize = 24_000 * 90;
 const MAX_RESERVE_MS: usize = 300;
+#[path = "audio_ring.rs"]
+mod ring;
+use ring::{Playback, Reference};
+
 #[derive(Default)]
 struct Player {
-    token: u64,
-    samples: VecDeque<i16>,
+    // Owned by the output callback. The producer cannot hold it while
+    // preparing the next 24 kHz packet.
+    reservation_start: u64,
+    original: usize,
     // Number of source samples left to wait. Counts down on the audio
     // callback's clock, independent of the UI and the synthesis thread.
     reserve: usize,
@@ -38,21 +44,55 @@ struct Player {
 }
 
 impl Player {
+    fn open() -> Self {
+        Self {
+            reference: VecDeque::with_capacity(2 * BLOCK),
+            ..Default::default()
+        }
+    }
     fn render<T: Copy>(
         &mut self,
+        sound: &Sound,
         out: &mut [T],
         channels: usize,
         rate: usize,
         paused: bool,
         convert: impl Fn(f32) -> T,
     ) {
-        let hz = self.source_rate.max(RATE);
+        let s = sound.pcm.span();
+        let hz = s.hz;
+        if hz != self.source_rate {
+            self.fraction = 0;
+            self.echo_acc = 0.;
+            self.echo_fill = 0;
+            self.source_rate = hz;
+        }
+        // The producer can reduce or release a reserve while output
+        // counts it down, but never restart the clock on old samples.
+        if self.reservation_start != s.first || self.original != s.hold {
+            let spent = if self.reservation_start == s.first {
+                self.original.saturating_sub(self.reserve)
+            } else {
+                0
+            };
+            self.reserve = s.hold.saturating_sub(spent);
+            self.original = s.hold;
+            self.reservation_start = s.first;
+        }
+        let mut next = s.first;
         for frame in out.chunks_mut(channels) {
-            let (a, b) = if paused || self.reserve != 0 {
+            let (a, b) = if paused || self.reserve != 0 || next >= s.last {
                 (0., 0.)
             } else {
-                let a = self.samples.front().copied().unwrap_or(0) as f32;
-                (a, self.samples.get(1).copied().map(f32::from).unwrap_or(a))
+                let a = sound.pcm.at(next) as f32;
+                (
+                    a,
+                    if next + 1 < s.last {
+                        sound.pcm.at(next + 1) as f32
+                    } else {
+                        a
+                    },
+                )
             };
             let sample = (a + (b - a) * self.fraction as f32 / rate as f32) / 32768.;
             frame.fill(convert(sample));
@@ -62,10 +102,12 @@ impl Player {
                 let x = if self.reserve != 0 {
                     self.reserve -= 1;
                     0
-                } else if paused {
+                } else if paused || next >= s.last {
                     0
                 } else {
-                    self.samples.pop_front().unwrap_or_default()
+                    let x = sound.pcm.at(next);
+                    next += 1;
+                    x
                 };
                 self.flushing = if x != 0 {
                     hz / 6
@@ -90,21 +132,33 @@ impl Player {
                 }
             }
         }
-    }
-    fn reference(&mut self, bytes: &mut [i16; BLOCK]) -> bool {
-        // Drop excess silence or drift instead of making echo latency grow.
-        while self.reference.len() > BLOCK + 160 {
-            self.reference.pop_front();
+        if !sound.pcm.commit(s.first, next) {
+            // A cancel raced this callback. Never replay its stale prefix.
+            out.fill(convert(0.));
+            self.reference.make_contiguous().fill(0);
+            self.echo_acc = 0.;
+            self.echo_fill = 0;
+            self.fraction = 0;
+            self.flushing = 0;
         }
-        for s in bytes.iter_mut() {
-            *s = self.reference.pop_front().unwrap_or_default();
-        }
-        self.flushing > 0 || bytes.iter().any(|x| *x != 0)
+        let peak = self
+            .reference
+            .iter()
+            .rev()
+            .take(160)
+            .map(|x| x.unsigned_abs() as u32)
+            .max()
+            .unwrap_or(0);
+        sound.out_level.store(peak, Release);
+        sound
+            .reference
+            .publish(&mut self.reference, self.flushing > 0);
     }
 }
 #[derive(Default)]
 pub struct Sound {
-    player: Mutex<Player>,
+    pcm: Playback,
+    reference: Reference,
     pub generation: AtomicU64,
     held: AtomicU64,
     pub overflow: AtomicBool,
@@ -115,12 +169,7 @@ pub struct Sound {
 }
 impl Sound {
     pub fn new() -> Arc<Self> {
-        let s = Arc::new(Self::default());
-        let mut p = s.player.lock().unwrap();
-        p.reference.reserve(2 * BLOCK);
-        p.samples.reserve(24 * 24_000);
-        drop(p);
-        s
+        Arc::new(Self::default())
     }
 
     pub fn hook(self: &Arc<Self>) -> Hook {
@@ -140,21 +189,15 @@ impl Sound {
         self.held.load(Acquire) != 0
     }
     pub fn reset(&self, token: u64) {
-        let mut p = self.player.lock().unwrap();
-        p.token = token;
-        p.reserve = 0;
-        p.samples.clear();
+        self.pcm.reset(token);
     }
     pub fn queued(&self) -> usize {
-        self.player.lock().unwrap().samples.len()
+        self.pcm.span().len()
     }
     fn accept(&self, v: &Value) -> bool {
         if v["event"] == "finished" || v["event"] == "error" {
             if let Some(token) = v["token"].as_u64() {
-                let mut p = self.player.lock().unwrap();
-                if p.token == token {
-                    p.reserve = 0;
-                }
+                self.pcm.finish(token);
             }
         }
         if v["event"] == "pcm" {
@@ -204,34 +247,9 @@ impl Sound {
         reserve_ms: usize,
         samples: impl ExactSizeIterator<Item = i16>,
     ) {
-        let mut p = self.player.lock().unwrap();
-        if p.token != token || samples.len() == 0 {
-            return;
-        }
-        if p.source_rate != rate {
-            if !p.samples.is_empty() {
-                self.overflow.store(true, Release);
-                return;
-            }
-            p.source_rate = rate;
-            p.fraction = 0;
-            p.echo_acc = 0.;
-            p.echo_fill = 0;
-        }
-        if p.samples.len() + samples.len() > MAX_AUDIO
-            || p.samples.len() + samples.len() > rate * 90
-        {
+        if !self.pcm.write(token, rate, reserve_ms, samples) {
             self.overflow.store(true, Release);
-            return;
         }
-        // Never delay speech already playing. Packet two gives additional
-        // headroom immediately, even if the original hold has not expired.
-        if p.samples.is_empty() {
-            p.reserve = reserve_ms.min(MAX_RESERVE_MS) * rate / 1000;
-        } else {
-            p.reserve = p.reserve.saturating_sub(samples.len());
-        }
-        p.samples.extend(samples);
     }
     pub fn preset(&self, root: &Path, name: &str, token: u64) -> bool {
         if !name.bytes().all(|b| b.is_ascii_lowercase() || b == b'_')
@@ -395,13 +413,11 @@ impl Recorder {
                     reference: [0; BLOCK],
                     playing: false,
                 };
-                if let Ok(mut player) = sound.player.try_lock() {
-                    p.playing = if *desktop {
-                        player.flushing != 0
-                    } else {
-                        player.reference(&mut p.reference)
-                    };
-                }
+                p.playing = if *desktop {
+                    sound.reference.active.load(Acquire)
+                } else {
+                    sound.reference.take(&mut p.reference)
+                };
                 if tx.try_send(p).is_err() {
                     sound.overflow.store(true, Release);
                 }
@@ -454,21 +470,12 @@ mod windows_audio {
         let c = cfg.channels as usize;
         let rate = cfg.sample_rate.0 as usize;
         let err = s.clone();
+        let mut player = Player::open();
         device
             .build_output_stream(
                 cfg,
                 move |b: &mut [T], _| {
-                    if let Ok(mut p) = s.player.try_lock() {
-                        let mut peak = 0.;
-                        p.render(b, c, rate, s.held(), |x| T::from_sample(x));
-                        // Meter the reference, without crossing the UI thread.
-                        for x in p.reference.iter().rev().take(160) {
-                            peak = f32::max(peak, x.unsigned_abs() as f32);
-                        }
-                        s.out_level.store(peak as u32, Release);
-                    } else {
-                        b.fill(T::EQUILIBRIUM);
-                    }
+                    player.render(&s, b, c, rate, s.held(), T::from_sample);
                 },
                 move |_| err.device_error.store(true, Release),
                 None,
@@ -609,20 +616,14 @@ mod tests {
         s.accept(&json!({"event":"pcm","token":3,"pcm":b64(&[777;BLOCK])}));
         s.accept(&json!({"event":"voicing","generation":1,"id":13}));
         let mut data = [1i16; 6];
-        s.player
-            .lock()
-            .unwrap()
-            .render(&mut data, 2, 48000, s.held(), |x| (x * 32768.) as i16);
+        Player::open().render(&s, &mut data, 2, 48000, s.held(), |x| (x * 32768.) as i16);
         assert_eq!(data, [0; 6]);
         assert_eq!(s.queued(), BLOCK);
         s.release(12);
         assert!(s.held());
         s.release(13);
         assert!(!s.held());
-        s.player
-            .lock()
-            .unwrap()
-            .render(&mut data, 2, 48000, s.held(), |x| (x * 32768.) as i16);
+        Player::open().render(&s, &mut data, 2, 48000, s.held(), |x| (x * 32768.) as i16);
         assert_eq!(data, [777; 6]);
         assert_eq!(s.queued(), BLOCK - 1);
         s.reset(4);
@@ -644,13 +645,14 @@ mod tests {
         s.accept(&json!({"event":"pcm","token":3,"rate":16000,"pcm":b64(&[76])}));
         assert_eq!(s.queued(), 768);
         let mut buffer = [0f32; 1536];
-        let mut p = s.player.lock().unwrap();
+        let mut p = Player::open();
         for chunk in buffer.chunks_mut(57) {
-            p.render(chunk, 1, 48000, false, |x| x);
+            p.render(&s, chunk, 1, 48000, false, |x| x);
         }
-        assert!(p.samples.is_empty());
-        assert_eq!(p.reference.len(), BLOCK);
-        assert!(p.reference.iter().all(|&x| x == 2345));
+        assert_eq!(s.queued(), 0);
+        let mut echo = [0; BLOCK];
+        assert!(s.reference.take(&mut echo));
+        assert!(echo.iter().all(|&x| x == 2345));
         assert!(buffer.iter().all(|&x| x == 2345. / 32768.));
     }
     #[test]
@@ -661,10 +663,7 @@ mod tests {
         let mut rec = Recorder::new(48000, false, s.clone(), tx);
         s.enqueue(0, RATE, (0..BLOCK).map(|i| i as i16));
         let mut data = [0f32; BLOCK * 3];
-        s.player
-            .lock()
-            .unwrap()
-            .render(&mut data, 1, 48000, false, |x| x);
+        Player::open().render(&s, &mut data, 1, 48000, false, |x| x);
         for x in data {
             rec.push(x);
         }

@@ -51,12 +51,15 @@ jobs:
           & .\.venv\Scripts\python.exe -B -m bench.audio_lab --online
       - name: Replay speech interruptions and separate desktop events through the Rust client
         env:
+          SHIRO_LAB_PLAYBACK: '1'
           CARGO_PROFILE_TEST_DEBUG: '0'
           CARGO_INCREMENTAL: '0'
         run: |
           cargo test --quiet --locked --bin shiro voice_session_in_realtime -- --ignored --nocapture --test-threads=1
           if ($LASTEXITCODE -ne 0) { throw 'Audio loop failed' }
           Copy-Item runs/listening/result.json staging/voice/session.json
+          New-Item -ItemType Directory staging/voice/callbacks | Out-Null
+          Copy-Item runs/listening/out-*.wav staging/voice/callbacks/
       - name: Export timings and synthesised audio
         if: always()
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
@@ -66,5 +69,6 @@ jobs:
             staging/voice/*.json
             staging/voice/*.wav
             staging/voice/single/*.json
+            staging/voice/callbacks/*.wav
           retention-days: 2
           if-no-files-found: error

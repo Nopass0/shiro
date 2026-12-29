@@ -17,16 +17,17 @@ fn reserve_uses_device_clock_without_consuming_speech_or_faking_echo() {
         s.reset(7);
         frame(&s, 7, 40, 4312, 6144);
         let mut before = vec![1i16; 2 * device / 25];
-        let mut p = s.player.lock().unwrap();
-        p.render(&mut before, 2, device, false, |v| (v * 32768.) as i16);
+        let mut p = Player::open();
+        p.render(&s, &mut before, 2, device, false, |v| (v * 32768.) as i16);
         assert!(before.iter().all(|&x| x == 0));
-        assert_eq!(p.samples.len(), 6144);
+        assert_eq!(s.queued(), 6144);
         assert_eq!(p.reserve, 0);
         assert_eq!(p.flushing, 0);
-        assert_eq!(p.reference.len(), 640);
-        assert!(p.reference.iter().all(|&x| x == 0));
+        let mut quiet = [127; BLOCK];
+        assert!(!s.reference.take(&mut quiet));
+        assert!(quiet.iter().all(|&x| x == 0));
         let mut after = [0; 6];
-        p.render(&mut after, 2, device, false, |v| (v * 32768.) as i16);
+        p.render(&s, &mut after, 2, device, false, |v| (v * 32768.) as i16);
         assert_eq!(after, [4312; 6]);
     }
 }
@@ -38,29 +39,26 @@ fn playback_ignores_stale_turns_and_releases_single_block_immediately() {
     frame(&s, 9, u64::MAX, 650, 240);
     s.accept(&json!({"event":"finished","token":8}));
     frame(&s, 8, 0, 300, 300);
-    assert_eq!(s.player.lock().unwrap().reserve, 7200);
+    assert_eq!(s.pcm.span().hold, 7200);
     assert!(!s.accept(&json!({"event":"finished","token":9})));
-    assert_eq!(s.player.lock().unwrap().reserve, 0);
+    assert_eq!(s.pcm.span().hold, 0);
     s.reset(10);
     frame(&s, 10, 128, 600, 720);
     s.accept(&json!({"event":"voicing","generation":0,"id":9}));
     s.set_input(2);
     s.accept(&json!({"event":"voicing","generation":2,"id":10}));
     let mut buf = [1; 7200];
-    s.player
-        .lock()
-        .unwrap()
-        .render(&mut buf, 1, 24000, s.held(), |v| (v * 32768.) as i16);
+    Player::open().render(&s, &mut buf, 1, 24000, s.held(), |v| (v * 32768.) as i16);
     assert_eq!(buf, [0; 7200]);
     assert_eq!(s.queued(), 720);
     s.reset(11);
     frame(&s, 10, 20, 111, 288);
     assert_eq!(s.queued(), 0);
-    assert_eq!(s.player.lock().unwrap().reserve, 0);
+    assert_eq!(s.pcm.span().hold, 0);
     s.release(10);
     frame(&s, 11, 100, 987, 6144);
     frame(&s, 11, 100, 654, 4800);
-    assert_eq!(s.player.lock().unwrap().reserve, 0);
+    assert_eq!(s.pcm.span().hold, 0);
     assert_eq!(s.queued(), 10944);
 }
 
@@ -70,6 +68,7 @@ fn repeated_clock_traces_cover_a_slow_producer_without_changing_pcm() {
     for delay in [0, 120] {
         let s = Sound::new();
         let mut data = Vec::new();
+        let mut player = Player::open();
         for time in 0..650 {
             if time == 0 {
                 frame(&s, 0, delay, 500, 6144);
@@ -79,10 +78,7 @@ fn repeated_clock_traces_cover_a_slow_producer_without_changing_pcm() {
                 s.accept(&json!({"event":"finished","token":0}));
             }
             let mut b = [0; 24];
-            s.player
-                .lock()
-                .unwrap()
-                .render(&mut b, 1, 24000, false, |v| (v * 32768.) as i16);
+            player.render(&s, &mut b, 1, 24000, false, |v| (v * 32768.) as i16);
             data.extend(b);
         }
         let lo = data.iter().position(|&x| x != 0).unwrap();
@@ -94,5 +90,99 @@ fn repeated_clock_traces_cover_a_slow_producer_without_changing_pcm() {
             data[lo..=hi].iter().filter(|&&v| v == 0).count(),
             if delay == 0 { 2400 } else { 0 }
         );
+    }
+}
+
+#[test]
+fn busy_writer_does_not_skip_the_device_deadline() {
+    use std::sync::mpsc::channel;
+    let s = Sound::new();
+    s.enqueue(0, RATE, std::iter::repeat_n(972, BLOCK * 2));
+    let (start, arrived) = channel();
+    let (done, resume) = channel();
+    let producer = s.clone();
+    let work = std::thread::spawn(move || {
+        let mut first = true;
+        producer.enqueue(
+            0,
+            RATE,
+            (0..BLOCK).map(|_| {
+                if first {
+                    first = false;
+                    start.send(()).unwrap();
+                    resume
+                        .recv_timeout(std::time::Duration::from_secs(3))
+                        .unwrap();
+                }
+                604
+            }),
+        );
+    });
+    arrived
+        .recv_timeout(std::time::Duration::from_secs(3))
+        .unwrap();
+    let mut player = Player::open();
+    for _ in 0..2 {
+        let mut out = [0; BLOCK];
+        player.render(&s, &mut out, 1, RATE, false, |x| (x * 32768.) as i16);
+        assert_eq!(out, [972; BLOCK]);
+        let mut echo = [0; BLOCK];
+        assert!(s.reference.take(&mut echo));
+        assert_eq!(echo, out);
+    }
+    assert_eq!(s.queued(), 0);
+    done.send(()).unwrap();
+    work.join().unwrap();
+    let mut out = [0; BLOCK];
+    player.render(&s, &mut out, 1, RATE, false, |x| (x * 32768.) as i16);
+    assert_eq!(out, [604; BLOCK]);
+}
+
+#[test]
+fn cancel_within_callback_suppresses_old_remainder_and_preserves_new_pcm() {
+    let s = Sound::new();
+    s.enqueue(0, 24_000, std::iter::repeat_n(123, BLOCK * 3));
+    let mut player = Player::open();
+    let count = std::cell::Cell::new(0);
+    let mut out = [0; BLOCK];
+    player.render(&s, &mut out, 1, 24_000, false, |x| {
+        if count.get() == 113 {
+            s.reset(1);
+            s.enqueue(1, RATE, std::iter::repeat_n(880, BLOCK));
+        }
+        count.set(count.get() + 1);
+        (x * 32768.) as i16
+    });
+    assert_eq!(out, [0; BLOCK]);
+    assert_eq!(s.queued(), BLOCK);
+    let mut echo = [0; BLOCK];
+    assert!(!s.reference.take(&mut echo));
+    player.render(&s, &mut out, 1, RATE, false, |x| (x * 32768.) as i16);
+    assert_eq!(out, [880; BLOCK]);
+    assert_eq!(s.queued(), 0);
+}
+
+#[test]
+fn rollover_keeps_the_order_and_never_overwrites_unread_speech() {
+    let s = Sound::new();
+    let mut player = Player::open();
+    for epoch in 0..3 {
+        let n = MAX_AUDIO - 137;
+        s.enqueue(0, 24_000, (0..n).map(|i| ((i + epoch * 59) % 32701) as i16));
+        s.enqueue(0, 24_000, std::iter::repeat_n(-1, 138));
+        assert!(s.overflow.swap(false, AcqRel));
+        assert_eq!(s.queued(), n);
+        s.reset((epoch + 1) as u64);
+        s.enqueue(
+            (epoch + 1) as u64,
+            RATE,
+            (0..BLOCK).map(|i| (i + 300) as i16),
+        );
+        let mut out = [0; BLOCK];
+        player.render(&s, &mut out, 1, RATE, false, |x| (x * 32768.) as i16);
+        for (i, x) in out.iter().enumerate() {
+            assert_eq!(*x, (i + 300) as i16);
+        }
+        s.reset(0);
     }
 }
