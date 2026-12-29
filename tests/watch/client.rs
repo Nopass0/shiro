@@ -919,7 +919,7 @@ fn unpainted() -> Arc<Frame> {
 }
 
 #[test]
-fn preview_skips_incomplete_pixels_but_not_a_ready_or_permanently_empty_list() {
+fn preview_ignores_empty_lists_without_blocking_recovery_or_exact_mode() {
     let mut s = Session::new(window(), GOAL.into());
     s.hint = true;
     s.next(unpainted());
@@ -938,8 +938,31 @@ fn preview_skips_incomplete_pixels_but_not_a_ready_or_permanently_empty_list() {
     assert!(s.evidence.is_none() && s.stale == 1);
     s.painting = Some(Instant::now() - frame::PAINT_BUDGET);
     s.next(unpainted());
-    assert!(s.request(TAG + 2, 20).is_some());
+    assert!(!s.waiting_for_paint());
+    assert!(s.due >= s.latest.as_ref().unwrap().at + QUIET);
+    assert!(s.request(TAG + 2, 20).is_none());
+    assert!(s.evidence.is_none());
+    s.next(image(0, 0));
+    assert!(s.request(TAG + 3, 20).is_some());
     let mut exact = Session::new(window(), GOAL.into());
     exact.next(unpainted());
     assert!(exact.request(TAG, 22).is_some());
+}
+
+#[test]
+fn preview_never_reuses_a_late_answer_after_an_empty_frame() {
+    let mut s = Session::new(window(), GOAL.into());
+    s.hint = true;
+    s.next(image(0, 0));
+    assert!(s.request(TAG, 20).is_some());
+    s.next(unpainted());
+    s.next(image(0, 0));
+    assert!(!s.waiting_for_paint());
+    s.receive(
+        &json!({"hint":true,"found":true,"safe":false,"unique":false,"protected":false,
+        "source":"control-check","bbox":[0.20,0.28,0.36,0.38],"confidence":0.99}),
+    )
+    .unwrap();
+    assert!(s.evidence.is_none() && s.stale == 1);
+    assert!(s.request(TAG + 1, 20).is_some());
 }

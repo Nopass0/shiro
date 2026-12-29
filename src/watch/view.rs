@@ -52,6 +52,14 @@ impl Session {
         let hit = if self.clicked.is_some() {
             ui.label(text("Сверяю окно и проверяю результат нажатия…", 14., MINT));
             None
+        } else if self.hint && self.painting.is_some() {
+            let status = if self.waiting_for_paint() {
+                "Жду, пока отрисуется список…"
+            } else {
+                "Список пуст или ещё не виден. Подсказки нет."
+            };
+            ui.label(text(status, 14., AMBER));
+            None
         } else if !ready {
             ui.label(text("Жду свежий кадр. Нажатие отключено.", 14., AMBER));
             None

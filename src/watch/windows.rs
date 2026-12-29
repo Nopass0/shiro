@@ -162,9 +162,16 @@ pub(super) fn inspect_pixels(
     mut rgb: image::RgbImage,
 ) -> Result<image::RgbImage, String> {
     let started = Instant::now();
-    while waiting_for_list(t, &rgb) && started.elapsed() < crate::watch::frame::PAINT_BUDGET {
+    while waiting_for_list(t, &rgb) {
         stop.check()?;
-        std::thread::sleep(Duration::from_millis(45));
+        if started.elapsed() >= crate::watch::frame::PAINT_BUDGET {
+            return Err("Список пуст или ещё не виден. Повтори снимок позже.".into());
+        }
+        // Short chunks let F9 interrupt the wait before requesting more pixels.
+        for _ in 0..5 {
+            std::thread::sleep(Duration::from_millis(9));
+            stop.check()?;
+        }
         let rect = guard(t, stop)?;
         rgb = capture(t)?;
         if guard(t, stop)? != rect {
@@ -336,3 +343,7 @@ pub(crate) fn watch_click(
     live(t, stop)?;
     dispatch(&[mouse(MOUSEEVENTF_LEFTDOWN, 0), mouse(MOUSEEVENTF_LEFTUP, 0)])
 }
+
+#[cfg(test)]
+#[path = "../../tests/watch/paint_windows.rs"]
+mod paint_windows;

@@ -64,6 +64,7 @@ struct Reply {
 struct Request {
     image: Arc<Frame>,
     sent: Instant,
+    invalidated: bool,
 }
 struct Evidence {
     image: Arc<Frame>,
@@ -133,19 +134,6 @@ impl Session {
             return;
         }
         self.frames = self.frames.saturating_add(1);
-        if self.hint && image.paint_pending {
-            self.painting.get_or_insert(image.at);
-            if self.waiting_for_paint() {
-                self.evidence = None;
-                self.texture = None;
-                let budget = Duration::from_millis((3 * u64::from(image.capture_ms)).min(350));
-                self.due = image.at + budget.max(Duration::from_millis(50));
-                self.latest = Some(image);
-                return;
-            }
-        } else {
-            self.painting = None;
-        }
         let identical = self
             .latest
             .as_ref()
@@ -157,6 +145,24 @@ impl Session {
                 }
             }
         }
+        if self.hint && image.paint_pending {
+            self.painting.get_or_insert(image.at);
+            self.evidence = None;
+            // Even if a similar row reappears, require a new inference.
+            if let Some(query) = self.pending.as_mut() {
+                query.invalidated = true;
+            }
+            let budget = Duration::from_millis((3 * u64::from(image.capture_ms)).min(350));
+            let delay = if self.waiting_for_paint() {
+                Duration::from_millis(50)
+            } else {
+                QUIET
+            };
+            self.due = image.at + budget.max(delay);
+            self.latest = Some(image);
+            return;
+        }
+        self.painting = None;
         if self.evidence.as_ref().is_some_and(|proof| {
             let bounds = proof.answer.bounds();
             let interval = if bounds.is_some() { VALID } else { NO_TARGET };
@@ -182,7 +188,7 @@ impl Session {
                 .is_some_and(|at| at.elapsed() < frame::PAINT_BUDGET)
     }
     fn request(&mut self, seq: u64, stream: u64) -> Option<Value> {
-        if self.waiting_for_paint() {
+        if self.hint && self.painting.is_some() {
             return None;
         }
         if self.pending.is_some() || self.evidence.is_some() || self.clicked.is_some() {
@@ -201,6 +207,7 @@ impl Session {
         self.pending = Some(Request {
             image: img.clone(),
             sent: Instant::now(),
+            invalidated: false,
         });
         self.queries = self.queries.saturating_add(1);
         Some(packet)
@@ -222,7 +229,7 @@ impl Session {
         } else {
             Answer::read(v, &self.goal, &request.image)
         };
-        if self.waiting_for_paint()
+        if request.invalidated
             || self
                 .latest
                 .as_ref()
