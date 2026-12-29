@@ -149,6 +149,15 @@ fn source(path: &Path) -> Result<File, String> {
     opts.open(path).map_err(|_| CHANGED.into())
 }
 
+/// Reuse the verified local chain and Win32 read-sharing mode for explicit
+/// document searches. No copy, persistence, directory enumeration or shell.
+pub(super) fn read_document(path: &Path) -> Result<File, String> {
+    let _directories = guard_dirs(parent(path)?)?;
+    let file = source(path)?;
+    identity(&file)?;
+    Ok(file)
+}
+
 fn destination(path: &Path, folder: &str) -> Result<PathBuf, String> {
     let root = parent(path)?;
     if !local::relative(folder) || folder.contains(['/', '\\']) {

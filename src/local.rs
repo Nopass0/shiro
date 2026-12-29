@@ -105,7 +105,7 @@ pub(super) fn choose(folder: bool) -> Result<Option<PathBuf>, String> {
         dlg.SetTitle(if folder {
             w!("Выбери локальную папку для работы")
         } else {
-            w!("Выбери один файл для копии")
+            w!("Выбери один локальный файл")
         })?;
         dlg.Show(None)?;
         let wide = dlg.GetResult()?.GetDisplayName(SIGDN_FILESYSPATH)?;

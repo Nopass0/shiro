@@ -1,0 +1,324 @@
+use super::{index::Passage, Reader, CHOOSE, FILES};
+use crate::{theme::*, App, Page};
+use egui::{self, text::LayoutJob, *};
+use serde_json::json;
+use std::sync::atomic::Ordering;
+
+enum Intent {
+    Play(String),
+    Explain(usize),
+    Pick,
+}
+
+fn quoted(p: &Passage) -> LayoutJob {
+    let mut job = LayoutJob::default();
+    let plain = TextFormat {
+        font_id: font(15., false),
+        color: INK,
+        ..Default::default()
+    };
+    let focus = TextFormat {
+        font_id: font(15., true),
+        color: MINT,
+        background: TURQ,
+        ..Default::default()
+    };
+    if p.left {
+        job.append("…", 0., plain.clone());
+    }
+    job.append(&p.text[..p.focus.0], 0., plain.clone());
+    job.append(&p.text[p.focus.0..p.focus.1], 0., focus);
+    job.append(&p.text[p.focus.1..], 0., plain.clone());
+    if p.right {
+        job.append("…", 0., plain);
+    }
+    job
+}
+
+fn short(s: &str, limit: usize) -> String {
+    let mut c = s.chars();
+    let mut v = c.by_ref().take(limit).collect::<String>();
+    if c.next().is_some() {
+        v.push('…');
+    }
+    v
+}
+
+impl Reader {
+    fn render(&self, ui: &mut Ui, can_explain: bool) -> Option<Intent> {
+        let mut intent = None;
+        if let Some(doc) = self.doc.as_ref() {
+            card(PANEL, 12).show(ui, |ui| {
+                ui.set_min_width(ui.available_width());
+                ui.horizontal_wrapped(|ui| {
+                    badge(
+                        ui,
+                        if doc.index.cached() {
+                            "Кэш"
+                        } else {
+                            "Диск"
+                        },
+                        MINT,
+                        TURQ,
+                    );
+                    ui.label(title(short(&doc.name, 38), 15., INK))
+                        .on_hover_text(&doc.name);
+                    if !self.working() && ui.small_button("Другой файл").clicked() {
+                        intent = Some(Intent::Pick);
+                    }
+                });
+                ui.label(text(
+                    format!(
+                        "{} строк   ·   {:.2} МиБ   ·   индекс {:.1} МиБ   ·   создан за {:.0} мс",
+                        doc.index.lines,
+                        doc.index.size as f64 / 1048576.,
+                        doc.index.bytes() as f64 / 1048576.,
+                        doc.index.build_ms
+                    ),
+                    12.,
+                    MUTE,
+                ));
+            });
+            ui.add_space(8.);
+            if self.task.is_some() {
+                ui.horizontal_wrapped(|ui| {
+                    ui.spinner();
+                    ui.label(text("Читаю нужные строки…", 15., MINT));
+                });
+            } else if let Some(found) = &self.found {
+                ui.label(title(short(&self.query, 180), 18., INK));
+                ui.label(text(format!("{}  {}   ·   {:.2} мс   ·   прочитано {:.1} КиБ",
+                  if found.quoted {"Совпадений по строкам"}else{"Строк с совпадениями"},found.count,found.ms,found.read as f64/1024.),13.,MUTE))
+                  .on_hover_text(if found.quoted{"Фраза в кавычках ищется по целым словам в пределах одной строки. Регистр, знаки и ё не различаются. Показаны первые пять совпадений."}
+                    else{"До пяти самых вероятных фрагментов. Совпавшие части слов могут быть у разных слов. Проверяй источник."});
+                if found.quotes.is_empty() {
+                    ui.add_space(12.);
+                    ui.label(text(
+                        "Совпадений нет. Проверь номер или попробуй другую формулировку.",
+                        15.,
+                        MUTE,
+                    ));
+                }
+                for (n, p) in found.quotes.iter().enumerate() {
+                    ui.add_space(8.);
+                    let fill = if n == 0 { PANEL } else { BAR };
+                    card(fill,12).stroke(Stroke::new(1_f32,if n==0{TURQ}else{EDGE})).show(ui,|ui|{
+                        ui.set_min_width(ui.available_width());
+                        ui.horizontal_wrapped(|ui|{
+                            badge(ui,&format!("Строка {}",p.line),MINT,TURQ);
+                            ui.label(text(format!("Байт {}",p.offset+1),11.,FAINT));
+                            let play=if p.sentence{"Читать фразу"}else{"Слушать"};
+                            if ui.small_button(play).clicked(){
+                                intent=Some(Intent::Play(if p.sentence{p.text[p.focus.0..p.focus.1].to_owned()}else{p.text.clone()}));
+                            }
+                            if ui.small_button("Скопировать").on_hover_text("Скопировать цитату с именем файла и номером строки").clicked(){
+                                ui.ctx().copy_text(format!("{} · строка {}\n{}{}{}",doc.name,p.line,if p.left{"…"}else{""},p.text,if p.right{"…"}else{""}));
+                            }
+                            if ui.add_enabled(can_explain && !self.working()&&!found.quoted,Button::new("Объяснить").small())
+                                    .on_hover_text("Отправить только этот фрагмент и вопрос локальной языковой модели")
+                                    .on_disabled_hover_text(if found.quoted{"Для объяснения задай вопрос без кавычек."}else{"Нужна полная сборка с локальным языковым модулем."})
+                                    .clicked(){intent=Some(Intent::Explain(n));}
+                        });
+                        ui.add_space(2.);
+                        if p.sentence && !p.strong {
+                            ui.label(text("Подходят разные фразы. Сверь с контекстом.",12.,AMBER));
+                        }
+                        ui.add(Label::new(quoted(p)).wrap().selectable(true));
+                        if self.pending==Some(n){
+                            ui.horizontal_wrapped(|ui|{ui.spinner();ui.label(text("Готовлю объяснение…",13.,LILAC));});
+                        }
+                        if let Some((idx,answer))=&self.explained {
+                            if *idx==n {
+                                ui.add_space(10.);
+                                ui.horizontal(|ui|{
+                                    ui.label(title("Широ   ·   проверь по цитате",13.,LILAC));
+                                    if ui.small_button("Слушать").clicked(){intent=Some(Intent::Play(answer.clone()));}
+                                });
+                                ui.add(Label::new(text(answer,15.,INK)).wrap().selectable(true));
+                            }
+                        }
+                    });
+                }
+            } else {
+                ui.add_space(14.);
+                ui.label(title("Что найти в этом файле?", 21., INK));
+                ui.label(text("Спроси голосом или напиши ниже. Чтобы найти фразу целиком в одной строке, поставь её в кавычки.",15.,MUTE));
+                ui.add_space(10.);
+                ui.label(text(
+                    "Например, «северный ветер» или Когда привезут заказ 704?",
+                    14.,
+                    MINT,
+                ));
+            }
+        } else if self.task.is_some() {
+            ui.add_space(26.);
+            let p = self.progress.load(Ordering::Relaxed) as f32 / 1000.;
+            ui.label(title(
+                if p > 0. {
+                    "Составляю индекс"
+                } else {
+                    "Открываю файл…"
+                },
+                20.,
+                INK,
+            ));
+            ui.add(ProgressBar::new(p).show_percentage());
+        } else {
+            ui.add_space(12.);
+            card(PANEL,18).show(ui,|ui|{
+                ui.set_min_width(ui.available_width());
+                ui.label(title("Поиск в большом тексте",23.,INK));
+                ui.label(text("Перетащи один файл сюда. Широ найдёт нужные фрагменты и покажет строки, из которых их взяла.",15.,MUTE));
+                ui.add_space(15.);
+                if primary(ui,"Выбрать файл    Ctrl+O"){intent=Some(Intent::Pick);}
+                ui.add_space(9.);
+                ui.label(text(FILES,13.,MUTE));
+            });
+            ui.add_space(14.);
+            ui.label(title("Только на этом компьютере", 16., MINT));
+            ui.label(text("Здесь голос и клавиатура задают поиск по файлу. Запросы и цитаты не добавляются в историю диалога. При выходе из раздела индекс освобождается.",14.,MUTE));
+        }
+        intent
+    }
+}
+
+impl App {
+    fn start_reader(&mut self) {
+        if self.page != Page::Chat || self.state.reader.active() {
+            return;
+        }
+        self.stop();
+        self.state.status.clear();
+        self.state
+            .reader
+            .begin(std::mem::take(&mut self.state.text));
+    }
+    pub fn close_reader(&mut self) {
+        if !self.state.reader.active() {
+            return;
+        }
+        self.stop();
+        self.state.text = self.state.reader.close();
+        self.state.status.clear();
+    }
+    pub fn reader_toggle(&mut self, ui: &mut Ui) {
+        if self.state.reader.active() {
+            if ui
+                .small_button("К диалогу")
+                .on_hover_text("Закрыть файл и освободить индекс")
+                .clicked()
+            {
+                self.close_reader();
+            }
+        } else if ui
+            .small_button("Поиск в файле")
+            .on_hover_text("Открыть текстовый документ для вопросов   ·   Ctrl+O")
+            .clicked()
+        {
+            self.start_reader();
+        }
+    }
+    pub fn reader_input(&mut self, q: &str) {
+        let key = q.trim_end_matches(['.', ',', '!', '?']).to_lowercase();
+        let command = key.trim_start_matches("широ, ").trim_start_matches("широ ");
+        if matches!(
+            command,
+            "стоп" | "остановись" | "отмена" | "останови поиск" | "хватит"
+        ) {
+            self.stop();
+        } else if matches!(command, "закрой документ" | "закрой файл" | "к диалогу")
+        {
+            self.close_reader();
+        } else if self.state.reader.working() {
+            self.state.reader.notice = "Поиск ещё идёт. Для остановки нажми F9.".into();
+        } else {
+            self.silence();
+            self.state.reader.queued = Some(q.to_string());
+        }
+    }
+    pub fn reader_panel(&mut self, ui: &mut Ui) -> bool {
+        let ctx = ui.ctx().clone();
+        let open = ctx.input_mut(|i| i.consume_key(Modifiers::CTRL, Key::O));
+        let drop = ctx.input(|i| match i.raw.dropped_files.as_slice() {
+            [] => None,
+            [item] => Some(item.path.clone()),
+            _ => Some(None),
+        });
+        if open || drop.is_some() {
+            self.start_reader();
+        }
+        if !self.state.reader.active() {
+            return false;
+        }
+        if ctx.input_mut(|i| i.consume_key(Modifiers::NONE, Key::Escape)) {
+            self.close_reader();
+            return true;
+        }
+        self.state.reader.poll(&ctx);
+        if !self.state.reader.working() {
+            if open || drop.is_some() {
+                self.silence();
+                self.state.text.clear();
+                if drop == Some(None) {
+                    self.state.reader.notice = CHOOSE.into();
+                } else {
+                    self.state
+                        .reader
+                        .pick(drop.flatten(), &ctx, &self.state.halt);
+                }
+            } else if let Some(q) = self.state.reader.queued.take() {
+                self.state.reader.search(&q, &ctx, &self.state.halt);
+            }
+        }
+        let r = &self.state.reader;
+        let h = (ui.available_height() - 103.).max(48.);
+        let w = ui.available_width();
+        let mut intent = None;
+        ui.allocate_ui_with_layout(vec2(w, h), Layout::top_down(Align::Min), |ui| {
+            ScrollArea::vertical()
+                .id_salt(("passages", r.round))
+                .max_height(h)
+                .auto_shrink([false, false])
+                .show(ui, |ui| {
+                    intent = r.render(ui, self.state.ready);
+                });
+        });
+        let status = if !self.state.partial.is_empty() {
+            &self.state.partial
+        } else if !r.notice.is_empty() {
+            &r.notice
+        } else {
+            "Поиск в файле    ·    F9 остановить    ·    Esc закрыть"
+        };
+        ui.label(text(
+            short(status, 86),
+            13.,
+            if r.notice.is_empty() { MUTE } else { AMBER },
+        ));
+        match intent {
+            Some(Intent::Pick) => {
+                self.state.text.clear();
+                self.silence();
+                self.state.reader.pick(None, &ctx, &self.state.halt);
+            }
+            Some(Intent::Play(t)) => self.play(&t, "", true),
+            Some(Intent::Explain(n)) => {
+                let r = &mut self.state.reader;
+                let p = &r.found.as_ref().unwrap().quotes[n];
+                let msg = json!({"cmd":"excerpt","query":r.query,"excerpt":if p.sentence{&p.text[p.focus.0..p.focus.1]}else{&p.text}});
+                r.notice.clear();
+                r.explained = None;
+                self.command(msg);
+                if self.state.busy {
+                    self.state.reader.pending = Some(n);
+                }
+            }
+            None => {}
+        }
+        self.entry(ui);
+        if self.state.reader.queued.is_some() {
+            ctx.request_repaint();
+        }
+        true
+    }
+}

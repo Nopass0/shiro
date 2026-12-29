@@ -68,6 +68,7 @@ impl App {
         self.state.busy = false;
     }
     pub fn stop(&mut self) {
+        self.state.reader.stop();
         self.copies.stop();
         self.letters.stop();
         self.feed.close(self.worker.as_ref());
@@ -322,6 +323,10 @@ impl App {
     pub fn ask(&mut self, q: &str, demo: bool) {
         let q = q.trim();
         if q.is_empty() {
+            return;
+        }
+        if self.state.reader.active() {
+            self.reader_input(q);
             return;
         }
         if self.state.pending {
@@ -702,6 +707,9 @@ impl App {
         }
     }
     pub fn attach(&mut self) {
+        if self.state.reader.active() {
+            return;
+        }
         self.copies.leave();
         self.letters.hide();
         let replacing_stream = self.feed.open;
@@ -924,6 +932,12 @@ impl App {
             self.invalidate();
         }
         match string(&v["event"]) {
+            "excerpt" => {
+                if self.state.reader.active() && v["id"].as_u64() == Some(self.state.id) {
+                    self.state.busy = false;
+                    self.state.reader.receive(body, v["error"] == true);
+                }
+            }
             "ready" => {
                 self.state.ready = true;
                 self.idea_state();
@@ -936,6 +950,7 @@ impl App {
                 }
             }
             "exit" => {
+                self.state.reader.receive("Движок не отвечает.", true);
                 self.stop_camera();
                 self.work
                     .failed("Локальный движок остановился. Открой папку сеанса после перезапуска.");
@@ -950,6 +965,7 @@ impl App {
                     "Локальный движок остановился. Проверь комплект файлов.".into();
             }
             "error" => {
+                self.state.reader.receive("Ошибка объяснения.", true);
                 self.contacts.failed();
                 self.arc.failed();
                 self.end_series();

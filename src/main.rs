@@ -18,6 +18,7 @@ mod local;
 mod motor;
 mod needle;
 mod pages;
+mod reader;
 mod reflex;
 mod stop_key;
 mod studio;
@@ -85,6 +86,7 @@ struct Inspected {
 struct State {
     need_stop_key: Arc<std::sync::atomic::AtomicBool>,
     ideas: initiative::Ideas,
+    reader: reader::Reader,
     page_cmd: String,
     text: String,
     warning: String,
@@ -314,7 +316,8 @@ impl App {
     }
     fn refresh_stop_key(&self) {
         let s = &self.state;
-        let active = self.feed.active()
+        let active = self.state.reader.working()
+            || self.feed.active()
             || !self.camera.idle_for_window()
             || self.copies.in_progress()
             || self.letters.in_progress()
@@ -341,6 +344,9 @@ impl App {
     fn navigate(&mut self, page: Page) {
         if self.page == page {
             return;
+        }
+        if self.state.reader.active() {
+            self.close_reader();
         }
         if self.page == Page::Desk {
             self.copies.leave();
@@ -574,6 +580,7 @@ impl eframe::App for App {
                 }
                 if !matches!(self.page, Page::Chess | Page::Reflex | Page::Islands) {
                     let heading = match self.page {
+                        Page::Chat if self.state.reader.active() => "Документ",
                         Page::Chat => "Разговор",
                         Page::Voice => "Голос Shiro",
                         Page::Notes => "Память",
@@ -585,6 +592,9 @@ impl eframe::App for App {
                     };
                     ui.horizontal(|ui| {
                         ui.label(title(heading, 26., INK));
+                        if self.page == Page::Chat {
+                            self.reader_toggle(ui);
+                        }
                         ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
                             let mood = string(&self.state.mood["mood"]);
                             let listening = self.state.mic || self.state.system;
@@ -598,6 +608,14 @@ impl eframe::App for App {
                                 "Думаю"
                             } else if listening && self.state.input_ready {
                                 "Слушаю"
+                            } else if self.state.reader.working() {
+                                "Читаю"
+                            } else if self.worker.is_none() {
+                                if self.page == Page::Deskwork {
+                                    "Только задачи"
+                                } else {
+                                    "Без диалога"
+                                }
                             } else if self.state.ready {
                                 "На связи"
                             } else {

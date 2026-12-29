@@ -24,7 +24,10 @@ impl App {
     pub fn entry(&mut self, ui: &mut Ui) {
         let mut fire = false;
         let active = matches!(self.page, Page::Chess | Page::Reflex | Page::Islands);
-        let hint = if active {
+        let reading = self.page == Page::Chat && self.state.reader.active();
+        let hint = if reading {
+            "Вопрос по файлу или «точная фраза»"
+        } else if active {
             "Команда для игры"
         } else if self.page == Page::Desk && self.state.demo {
             "Команда для учебной почты"
@@ -41,7 +44,9 @@ impl App {
                 ui.horizontal_centered(|ui| {
                     ui.set_max_height(39.);
                     let w = ui.available_width();
-                    let id = ui.id().with("message");
+                    let id = ui
+                        .id()
+                        .with(if reading { "reader-input" } else { "message" });
                     ui.add_space(6.);
                     let res = ui.add_sized(
                         [(w - 162.).max(150.), 32.],
@@ -61,7 +66,9 @@ impl App {
                             .add_sized(
                                 [119., 36.],
                                 Button::new(title(
-                                    if self.page == Page::Desk && self.state.demo {
+                                    if reading {
+                                        "Найти"
+                                    } else if self.page == Page::Desk && self.state.demo {
                                         "Проверить"
                                     } else {
                                         "Отправить"
@@ -80,7 +87,7 @@ impl App {
             });
         if fire {
             let q = std::mem::take(&mut self.state.text);
-            if chess::looks_like_move(&q) && self.page == Page::Chat {
+            if !reading && chess::looks_like_move(&q) && self.page == Page::Chat {
                 self.navigate(Page::Chess);
             }
             self.ask(&q, self.page == Page::Desk && self.state.demo);
@@ -219,6 +226,9 @@ impl App {
     }
 
     pub fn chat(&mut self, ui: &mut Ui) {
+        if self.reader_panel(ui) {
+            return;
+        }
         self.initiative_panel(ui);
         let busy = self.state.busy;
         let w = ui.available_width();

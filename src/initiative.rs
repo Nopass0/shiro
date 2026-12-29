@@ -143,6 +143,7 @@ impl App {
     fn free_for_idea(&self) -> bool {
         let s = &self.state;
         self.page == Page::Chat
+            && !s.reader.active()
             && s.ready
             && !s.busy
             && !s.pending

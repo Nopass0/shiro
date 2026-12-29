@@ -347,6 +347,9 @@ class Local:
             self.search.reset()
         if op == "feedback":
             return self.feedback(obj["value"])
+        if op == "excerpt":
+            from .excerpt import explain
+            return explain(self, obj, cancel)
         if op == "arc":
             result=self.arc.handle(obj.pop("request",None),cancel)
             if not cancel():
@@ -698,6 +701,9 @@ def run(base, models, gguf, folder, stdin, stdout):
             finally:
                 # Do not retain a second raw screenshot while waiting on stdin.
                 obj.pop("screen", None)
+                if obj.get("cmd") == "excerpt":
+                    obj.pop("excerpt", None)
+                    obj.pop("query", None)
     finally:
         camera.close()
         desk.close()

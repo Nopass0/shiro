@@ -1,0 +1,272 @@
+use super::*;
+use crate::{
+    pages::layout_tests::{click, draw, fixture, text_rect},
+    Page,
+};
+use std::{
+    fs,
+    io::Write,
+    path::PathBuf,
+    sync::atomic::AtomicU64,
+    time::{Duration, Instant},
+};
+struct Fixture(PathBuf);
+impl Fixture {
+    fn new(text: impl AsRef<[u8]>) -> Self {
+        static N: AtomicU64 = AtomicU64::new(0);
+        let path = std::env::temp_dir().join(format!(
+            "shiro-reader-{}-{}.txt",
+            std::process::id(),
+            N.fetch_add(1, Ordering::Relaxed)
+        ));
+        let mut f = File::create_new(&path).unwrap();
+        f.write_all(text.as_ref()).unwrap();
+        drop(f);
+        Self(path)
+    }
+    fn file(&self) -> File {
+        File::open(&self.0).unwrap()
+    }
+}
+impl Drop for Fixture {
+    fn drop(&mut self) {
+        let _ = fs::remove_file(&self.0);
+    }
+}
+
+fn make(data: &Fixture) -> Index {
+    Index::build(&mut data.file(), &|| false, &|_, _| {}).unwrap()
+}
+
+#[test]
+fn exact_yo_digits_whitespace_punctuation_line_and_anchor() {
+    let data=Fixture::new("\u{feff}Склад 174: отчётная запись.\r\n\nСклад 1740 — отчёт\r\nСкЛа́Д №174, отчёт сегодня.\r\nСклад 174\nотчёт пришёл");
+    let mut index = make(&data);
+    assert_eq!(index.lines, 6);
+    for _ in 0..2 {
+        let mut file = data.file();
+        let res = index
+            .search(&mut file, "«Склад 174 отчет»", &|| false)
+            .unwrap();
+        assert!(res.quoted);
+        assert_eq!(res.count, 1);
+        let p = &res.quotes[0];
+        assert_eq!(p.line, 4);
+        assert_eq!(
+            p.offset,
+            "\u{feff}Склад 174: отчётная запись.\r\n\nСклад 1740 — отчёт\r\n".len() as u64
+        );
+        assert_eq!(&p.text[p.focus.0..p.focus.1], "СкЛа́Д №174, отчёт");
+        assert_eq!(
+            index
+                .search(&mut file, "Склад 173", &|| false)
+                .unwrap()
+                .count,
+            0
+        );
+        index.release_cache();
+    }
+}
+
+#[test]
+fn top_rows_are_in_source_order_when_more_than_48_exact_hits() {
+    let text = (0..75)
+        .map(|i| format!("{} Ключ Ключ {}\n", "лист ".repeat(77 - i), i))
+        .collect::<String>();
+    let d = Fixture::new(text);
+    let idx = make(&d);
+    assert!(idx.pages() > 1);
+    let r = idx
+        .search(&mut d.file(), "\"ключ ключ\"", &|| false)
+        .unwrap();
+    assert_eq!(r.count, 75);
+    assert_eq!(
+        r.quotes.iter().map(|p| p.line).collect::<Vec<_>>(),
+        vec![1, 2, 3, 4, 5]
+    );
+}
+
+#[test]
+fn release_cache_and_skip_do_not_change_neural_or_exact_results() {
+    let mut text = String::new();
+    for i in 1..1120 {
+        text.push_str(&format!("В ящике {} лежат вещи. Сумма {}.\n", i, i % 93));
+        if i == 844 {
+            text.push_str("Семь маяков, пять лодок. Номер 10042.\n");
+        }
+        if i % 127 == 36 {
+            text.push_str("Пять лодок, семь маяков.\n");
+        }
+    }
+    let d = Fixture::new(text);
+    let mut idx = make(&d);
+    assert!(idx.cached());
+    let queries = [
+        "«семь маяков»",
+        "маяк",
+        "Сколько лодок?",
+        "номер 10042",
+        "количество в ящике",
+        "СУММА 10",
+        "«в ящике 10»",
+        "«в»",
+        "чужой",
+        "7 19",
+    ];
+    let map = |r: index::Results| {
+        (
+            r.count,
+            r.quotes
+                .into_iter()
+                .map(|p| (p.text, p.line, p.offset, p.focus))
+                .collect::<Vec<_>>(),
+        )
+    };
+    let mut file = d.file();
+    let controls = queries
+        .iter()
+        .map(|q| map(idx.query(&mut file, q, &|| false, false).unwrap()))
+        .collect::<Vec<_>>();
+    for _ in 0..2 {
+        for (q, expected) in queries.iter().zip(&controls) {
+            assert_eq!(
+                &map(idx.search(&mut file, q, &|| false).unwrap()),
+                expected,
+                "{q}"
+            );
+        }
+        idx.release_cache();
+    }
+    assert!(!idx.cached());
+    assert!(
+        idx.search(&mut file, "«номер 10042»", &|| false)
+            .unwrap()
+            .read
+            < idx.size / 2
+    );
+}
+
+#[test]
+fn late_changes_invalid_bytes_directions_and_unbounded_lines_are_rejected() {
+    for raw in [
+        vec![0u8; 90],
+        vec![255, 254],
+        vec![b' '; 65537],
+        "блок\u{202e}321".as_bytes().to_vec(),
+        vec![],
+    ] {
+        let d = Fixture::new(raw);
+        assert!(Index::build(&mut d.file(), &|| false, &|_, _| {}).is_err());
+    }
+    let d = Fixture::new("Лист 44");
+    let idx = make(&d);
+    fs::write(&d.0, "Уже другой текст").unwrap();
+    assert!(idx.search(&mut d.file(), "44", &|| false).is_err());
+}
+
+#[test]
+fn no_intermediate_rows_on_interrupt_and_no_truncated_question() {
+    let d = Fixture::new("слово ".repeat(65) + "\n");
+    let idx = make(&d);
+    assert!(Index::build(&mut d.file(), &|| true, &|_, _| {}).is_err());
+    for bad in [
+        " ".into(),
+        "*".into(),
+        "ab ".repeat(3000),
+        (0..25).map(|i| format!("q{i} ")).collect(),
+    ] {
+        assert!(idx.search(&mut d.file(), &bad, &|| false).is_err());
+    }
+    let seen = std::cell::Cell::new(0);
+    assert!(idx
+        .search(&mut d.file(), "слово", &|| {
+            seen.set(seen.get() + 1);
+            seen.get() > 1
+        })
+        .is_err());
+}
+
+#[test]
+fn f9_revokes_pending_work_and_discard_does_not_cancel_next_file() {
+    let d = Fixture::new("Ключ 541");
+    let ctx = egui::Context::default();
+    let mut stop = Halt::default();
+    let mut r = Reader::default();
+    r.begin("Дальше".into());
+    r.pick(Some(d.0.clone()), &ctx, &stop);
+    stop.interrupt();
+    r.stop();
+    stop.renew();
+    assert_eq!(r.close(), "Дальше");
+    assert!(!stop.stopped());
+    r.begin("новый".into());
+    r.pick(Some(d.0.clone()), &ctx, &stop);
+    wait(&ctx, &mut r);
+    assert!(r.doc.is_some(), "{}", r.notice);
+    r.search("ключ", &ctx, &stop);
+    wait(&ctx, &mut r);
+    assert_eq!(r.found.as_ref().unwrap().count, 1);
+    assert_eq!(r.close(), "новый");
+    assert!(r.doc.is_none() && r.found.is_none() && r.query.is_empty());
+}
+
+fn wait(ctx: &egui::Context, r: &mut Reader) {
+    let deadline = Instant::now() + Duration::from_secs(3);
+    while r.task.is_some() {
+        std::thread::yield_now();
+        r.poll(ctx);
+        assert!(Instant::now() < deadline);
+    }
+}
+
+#[test]
+fn document_scope_hides_chess_and_action_routes_and_releases_on_exit() {
+    let d = Fixture::new("Открой камеру, c4. Счёт 2351.\nДругая запись.\n");
+    for size in [egui::vec2(822., 630.), egui::vec2(1150., 816.)] {
+        let (ctx, mut a) = fixture(Page::Chat);
+        a.state.text = "Черновик в диалоге".into();
+        let _ = draw(&ctx, &mut a, size, vec![]);
+        let first = draw(&ctx, &mut a, size, vec![]);
+        click(
+            &ctx,
+            &mut a,
+            size,
+            text_rect(&first, "Поиск в файле").center(),
+        );
+        assert!(a.state.reader.active());
+        assert!(a.state.text.is_empty());
+        a.state.reader.pick(Some(d.0.clone()), &ctx, &a.state.halt);
+        wait(&ctx, &mut a.state.reader);
+        assert!(a.state.reader.doc.is_some(), "{}", a.state.reader.notice);
+        let id = a.state.id;
+        for q in ["Открой камеру", "c4", "Счёт 2351"] {
+            a.ask(q, false);
+            let _ = draw(&ctx, &mut a, size, vec![]);
+            wait(&ctx, &mut a.state.reader);
+            let out = draw(&ctx, &mut a, size, vec![]);
+            assert!(a.page == Page::Chat && a.state.reader.active());
+            text_rect(&out, "Строка 1");
+            text_rect(&out, "Найти");
+            assert_eq!(a.state.id, id);
+            assert!(a.state.lines.is_empty());
+            assert!(!a.state.busy && !a.state.pending);
+        }
+        a.state.text = "private".into();
+        a.navigate(Page::Voice);
+        assert!(!a.state.reader.active());
+        assert!(a.state.reader.doc.is_none() && a.state.reader.found.is_none());
+        assert_eq!(a.state.text, "Черновик в диалоге");
+    }
+}
+
+#[cfg(unix)]
+#[test]
+fn reject_symlink_and_unsupported_suffix() {
+    let d = Fixture::new("Текст");
+    let symlink = d.0.with_extension("log");
+    std::os::unix::fs::symlink(&d.0, &symlink).unwrap();
+    for p in [&symlink, &d.0.with_extension("exe")] {
+        assert!(Document::open(p.clone(), &Halt::default(), &AtomicU32::new(0)).is_err());
+    }
+    fs::remove_file(&symlink).unwrap();
+}
