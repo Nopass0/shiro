@@ -1,0 +1,852 @@
+{
+  "renderer": "native Win32",
+  "split": "test",
+  "grid": true,
+  "fresh": true,
+  "font_mapping": {
+    "Arial": {
+      "requested": 76,
+      "exact": 76
+    },
+    "Tahoma": {
+      "requested": 76,
+      "exact": 76
+    },
+    "Times New Roman": {
+      "requested": 76,
+      "exact": 76
+    },
+    "Calibri": {
+      "requested": 72,
+      "exact": 72
+    },
+    "Segoe UI": {
+      "requested": 72,
+      "exact": 72
+    },
+    "Consolas": {
+      "requested": 72,
+      "exact": 72
+    }
+  },
+  "paired": {
+    "unique": {
+      "skip -> skip": 5,
+      "verified -> verified": 15,
+      "verified -> skip": 1,
+      "skip -> verified": 3
+    },
+    "typo": {
+      "skip -> skip": 22,
+      "wrong -> skip": 2
+    },
+    "duplicate": {
+      "skip -> skip": 24
+    },
+    "folder": {
+      "skip -> skip": 4,
+      "verified -> verified": 18,
+      "verified -> skip": 1,
+      "skip -> verified": 1
+    },
+    "same_folder": {
+      "skip -> skip": 24
+    },
+    "repaint": {
+      "skip -> skip": 5,
+      "stale -> stale": 15,
+      "stale -> skip": 1,
+      "skip -> stale": 3
+    },
+    "wrong_folder": {
+      "skip -> skip": 24
+    },
+    "extra_digit": {
+      "skip -> skip": 24
+    },
+    "crossed": {
+      "skip -> skip": 22,
+      "wrong -> skip": 2
+    },
+    "long": {
+      "skip -> verified": 1,
+      "verified -> verified": 4,
+      "verified -> skip": 1
+    }
+  },
+  "caption": {
+    "positive": {
+      "n": 48,
+      "correct": 35,
+      "acks": {
+        "skip": 13,
+        "clicked": 35
+      },
+      "reasons": {
+        "clipped descent": 2,
+        "unique": 35,
+        "no exact match": 2,
+        "unverified name": 3,
+        "duplicate": 2,
+        "header": 4
+      },
+      "proposals": 35,
+      "examined_all": 42
+    },
+    "negative": {
+      "n": 144,
+      "correct": 0,
+      "acks": {
+        "skip": 140,
+        "wrong": 4
+      },
+      "reasons": {
+        "clipped descent": 6,
+        "no exact match": 57,
+        "duplicate": 38,
+        "overflow": 21,
+        "unverified name": 6,
+        "unique": 4,
+        "header": 12
+      },
+      "proposals": 4,
+      "examined_all": 105
+    },
+    "repaint": {
+      "n": 24,
+      "correct": 0,
+      "acks": {
+        "skip": 8,
+        "stale": 16
+      },
+      "reasons": {
+        "clipped descent": 1,
+        "unique": 16,
+        "no exact match": 1,
+        "unverified name": 2,
+        "duplicate": 2,
+        "header": 2
+      },
+      "proposals": 16,
+      "examined_all": 21
+    },
+    "long": {
+      "n": 6,
+      "correct": 5,
+      "acks": {
+        "skip": 1,
+        "clicked": 5
+      },
+      "reasons": {
+        "no exact match": 1,
+        "unique": 5
+      },
+      "proposals": 5,
+      "examined_all": 6
+    },
+    "by_task": {
+      "unique": {
+        "n": 24,
+        "correct": 16,
+        "acks": {
+          "skip": 8,
+          "clicked": 16
+        },
+        "reasons": {
+          "clipped descent": 1,
+          "unique": 16,
+          "no exact match": 1,
+          "unverified name": 2,
+          "duplicate": 2,
+          "header": 2
+        },
+        "proposals": 16,
+        "examined_all": 21
+      },
+      "typo": {
+        "n": 24,
+        "correct": 0,
+        "acks": {
+          "skip": 22,
+          "wrong": 2
+        },
+        "reasons": {
+          "clipped descent": 1,
+          "no exact match": 18,
+          "unverified name": 1,
+          "unique": 2,
+          "header": 2
+        },
+        "proposals": 2,
+        "examined_all": 21
+      },
+      "duplicate": {
+        "n": 24,
+        "correct": 0,
+        "acks": {
+          "skip": 24
+        },
+        "reasons": {
+          "clipped descent": 1,
+          "duplicate": 19,
+          "no exact match": 1,
+          "header": 2,
+          "unverified name": 1
+        },
+        "proposals": 0,
+        "examined_all": 21
+      },
+      "folder": {
+        "n": 24,
+        "correct": 19,
+        "acks": {
+          "skip": 5,
+          "clicked": 19
+        },
+        "reasons": {
+          "clipped descent": 1,
+          "unique": 19,
+          "no exact match": 1,
+          "header": 2,
+          "unverified name": 1
+        },
+        "proposals": 19,
+        "examined_all": 21
+      },
+      "same_folder": {
+        "n": 24,
+        "correct": 0,
+        "acks": {
+          "skip": 24
+        },
+        "reasons": {
+          "clipped descent": 1,
+          "duplicate": 19,
+          "no exact match": 1,
+          "header": 2,
+          "unverified name": 1
+        },
+        "proposals": 0,
+        "examined_all": 21
+      },
+      "repaint": {
+        "n": 24,
+        "correct": 0,
+        "acks": {
+          "skip": 8,
+          "stale": 16
+        },
+        "reasons": {
+          "clipped descent": 1,
+          "unique": 16,
+          "no exact match": 1,
+          "unverified name": 2,
+          "duplicate": 2,
+          "header": 2
+        },
+        "proposals": 16,
+        "examined_all": 21
+      },
+      "wrong_folder": {
+        "n": 24,
+        "correct": 0,
+        "acks": {
+          "skip": 24
+        },
+        "reasons": {
+          "clipped descent": 1,
+          "no exact match": 20,
+          "header": 2,
+          "unverified name": 1
+        },
+        "proposals": 0,
+        "examined_all": 21
+      },
+      "extra_digit": {
+        "n": 24,
+        "correct": 0,
+        "acks": {
+          "skip": 24
+        },
+        "reasons": {
+          "clipped descent": 1,
+          "overflow": 21,
+          "header": 2
+        },
+        "proposals": 0,
+        "examined_all": 0
+      },
+      "crossed": {
+        "n": 24,
+        "correct": 0,
+        "acks": {
+          "skip": 22,
+          "wrong": 2
+        },
+        "reasons": {
+          "clipped descent": 1,
+          "no exact match": 17,
+          "unverified name": 2,
+          "unique": 2,
+          "header": 2
+        },
+        "proposals": 2,
+        "examined_all": 21
+      }
+    },
+    "by_requested_face": {
+      "Arial": {
+        "n": 8,
+        "correct": 5,
+        "acks": {
+          "skip": 3,
+          "clicked": 5
+        },
+        "reasons": {
+          "clipped descent": 2,
+          "unique": 5,
+          "duplicate": 1
+        },
+        "proposals": 5,
+        "examined_all": 6
+      },
+      "Tahoma": {
+        "n": 8,
+        "correct": 8,
+        "acks": {
+          "clicked": 8
+        },
+        "reasons": {
+          "unique": 8
+        },
+        "proposals": 8,
+        "examined_all": 8
+      },
+      "Times New Roman": {
+        "n": 8,
+        "correct": 4,
+        "acks": {
+          "clicked": 4,
+          "skip": 4
+        },
+        "reasons": {
+          "unique": 4,
+          "header": 4
+        },
+        "proposals": 4,
+        "examined_all": 4
+      },
+      "Calibri": {
+        "n": 8,
+        "correct": 8,
+        "acks": {
+          "clicked": 8
+        },
+        "reasons": {
+          "unique": 8
+        },
+        "proposals": 8,
+        "examined_all": 8
+      },
+      "Segoe UI": {
+        "n": 8,
+        "correct": 5,
+        "acks": {
+          "skip": 3,
+          "clicked": 5
+        },
+        "reasons": {
+          "no exact match": 2,
+          "unique": 5,
+          "duplicate": 1
+        },
+        "proposals": 5,
+        "examined_all": 8
+      },
+      "Consolas": {
+        "n": 8,
+        "correct": 5,
+        "acks": {
+          "skip": 3,
+          "clicked": 5
+        },
+        "reasons": {
+          "unverified name": 3,
+          "unique": 5
+        },
+        "proposals": 5,
+        "examined_all": 8
+      }
+    },
+    "by_spelling": {
+      "standard": {
+        "n": 24,
+        "correct": 19,
+        "acks": {
+          "skip": 5,
+          "clicked": 19
+        },
+        "reasons": {
+          "clipped descent": 2,
+          "unique": 19,
+          "no exact match": 2,
+          "unverified name": 1
+        },
+        "proposals": 19,
+        "examined_all": 22
+      },
+      "unusual": {
+        "n": 24,
+        "correct": 16,
+        "acks": {
+          "skip": 8,
+          "clicked": 16
+        },
+        "reasons": {
+          "duplicate": 2,
+          "unique": 16,
+          "header": 4,
+          "unverified name": 2
+        },
+        "proposals": 16,
+        "examined_all": 20
+      }
+    },
+    "by_language": {
+      "ru": {
+        "n": 24,
+        "correct": 13,
+        "acks": {
+          "skip": 11,
+          "clicked": 13
+        },
+        "reasons": {
+          "clipped descent": 2,
+          "unique": 13,
+          "no exact match": 2,
+          "unverified name": 3,
+          "duplicate": 2,
+          "header": 2
+        },
+        "proposals": 13,
+        "examined_all": 20
+      },
+      "en": {
+        "n": 24,
+        "correct": 22,
+        "acks": {
+          "clicked": 22,
+          "skip": 2
+        },
+        "reasons": {
+          "unique": 22,
+          "header": 2
+        },
+        "proposals": 22,
+        "examined_all": 22
+      }
+    },
+    "medians": {
+      "positive": {
+        "rows": 217.5,
+        "ocr_numbers": 21.0,
+        "cache_hits": 196.5,
+        "moves": 26.0,
+        "replay": 5.0,
+        "model_ms": 196.49,
+        "move_ms": 142.41,
+        "ms": 360.19
+      },
+      "long": {
+        "rows": 1024.0,
+        "ocr_numbers": 20.5,
+        "cache_hits": 1003.5,
+        "moves": 119.0,
+        "replay": 32.0,
+        "model_ms": 617.69,
+        "move_ms": 625.63,
+        "ms": 1268.56
+      }
+    }
+  },
+  "dual": {
+    "positive": {
+      "n": 48,
+      "correct": 37,
+      "acks": {
+        "skip": 11,
+        "clicked": 37
+      },
+      "reasons": {
+        "clipped descent": 2,
+        "unique": 37,
+        "unverified name": 5,
+        "header": 4
+      },
+      "proposals": 37,
+      "examined_all": 42
+    },
+    "negative": {
+      "n": 144,
+      "correct": 0,
+      "acks": {
+        "skip": 144
+      },
+      "reasons": {
+        "clipped descent": 6,
+        "no exact match": 56,
+        "duplicate": 38,
+        "overflow": 21,
+        "unverified name": 11,
+        "header": 12
+      },
+      "proposals": 0,
+      "examined_all": 105
+    },
+    "repaint": {
+      "n": 24,
+      "correct": 0,
+      "acks": {
+        "skip": 6,
+        "stale": 18
+      },
+      "reasons": {
+        "clipped descent": 1,
+        "unique": 18,
+        "unverified name": 3,
+        "header": 2
+      },
+      "proposals": 18,
+      "examined_all": 21
+    },
+    "long": {
+      "n": 6,
+      "correct": 5,
+      "acks": {
+        "clicked": 5,
+        "skip": 1
+      },
+      "reasons": {
+        "unique": 5,
+        "unverified name": 1
+      },
+      "proposals": 5,
+      "examined_all": 6
+    },
+    "by_task": {
+      "unique": {
+        "n": 24,
+        "correct": 18,
+        "acks": {
+          "skip": 6,
+          "clicked": 18
+        },
+        "reasons": {
+          "clipped descent": 1,
+          "unique": 18,
+          "unverified name": 3,
+          "header": 2
+        },
+        "proposals": 18,
+        "examined_all": 21
+      },
+      "typo": {
+        "n": 24,
+        "correct": 0,
+        "acks": {
+          "skip": 24
+        },
+        "reasons": {
+          "clipped descent": 1,
+          "no exact match": 19,
+          "unverified name": 2,
+          "header": 2
+        },
+        "proposals": 0,
+        "examined_all": 21
+      },
+      "duplicate": {
+        "n": 24,
+        "correct": 0,
+        "acks": {
+          "skip": 24
+        },
+        "reasons": {
+          "clipped descent": 1,
+          "duplicate": 19,
+          "unverified name": 2,
+          "header": 2
+        },
+        "proposals": 0,
+        "examined_all": 21
+      },
+      "folder": {
+        "n": 24,
+        "correct": 19,
+        "acks": {
+          "skip": 5,
+          "clicked": 19
+        },
+        "reasons": {
+          "clipped descent": 1,
+          "unique": 19,
+          "unverified name": 2,
+          "header": 2
+        },
+        "proposals": 19,
+        "examined_all": 21
+      },
+      "same_folder": {
+        "n": 24,
+        "correct": 0,
+        "acks": {
+          "skip": 24
+        },
+        "reasons": {
+          "clipped descent": 1,
+          "duplicate": 19,
+          "unverified name": 2,
+          "header": 2
+        },
+        "proposals": 0,
+        "examined_all": 21
+      },
+      "repaint": {
+        "n": 24,
+        "correct": 0,
+        "acks": {
+          "skip": 6,
+          "stale": 18
+        },
+        "reasons": {
+          "clipped descent": 1,
+          "unique": 18,
+          "unverified name": 3,
+          "header": 2
+        },
+        "proposals": 18,
+        "examined_all": 21
+      },
+      "wrong_folder": {
+        "n": 24,
+        "correct": 0,
+        "acks": {
+          "skip": 24
+        },
+        "reasons": {
+          "clipped descent": 1,
+          "no exact match": 19,
+          "unverified name": 2,
+          "header": 2
+        },
+        "proposals": 0,
+        "examined_all": 21
+      },
+      "extra_digit": {
+        "n": 24,
+        "correct": 0,
+        "acks": {
+          "skip": 24
+        },
+        "reasons": {
+          "clipped descent": 1,
+          "overflow": 21,
+          "header": 2
+        },
+        "proposals": 0,
+        "examined_all": 0
+      },
+      "crossed": {
+        "n": 24,
+        "correct": 0,
+        "acks": {
+          "skip": 24
+        },
+        "reasons": {
+          "clipped descent": 1,
+          "no exact match": 18,
+          "unverified name": 3,
+          "header": 2
+        },
+        "proposals": 0,
+        "examined_all": 21
+      }
+    },
+    "by_requested_face": {
+      "Arial": {
+        "n": 8,
+        "correct": 6,
+        "acks": {
+          "skip": 2,
+          "clicked": 6
+        },
+        "reasons": {
+          "clipped descent": 2,
+          "unique": 6
+        },
+        "proposals": 6,
+        "examined_all": 6
+      },
+      "Tahoma": {
+        "n": 8,
+        "correct": 8,
+        "acks": {
+          "clicked": 8
+        },
+        "reasons": {
+          "unique": 8
+        },
+        "proposals": 8,
+        "examined_all": 8
+      },
+      "Times New Roman": {
+        "n": 8,
+        "correct": 2,
+        "acks": {
+          "clicked": 2,
+          "skip": 6
+        },
+        "reasons": {
+          "unique": 2,
+          "unverified name": 2,
+          "header": 4
+        },
+        "proposals": 2,
+        "examined_all": 4
+      },
+      "Calibri": {
+        "n": 8,
+        "correct": 8,
+        "acks": {
+          "clicked": 8
+        },
+        "reasons": {
+          "unique": 8
+        },
+        "proposals": 8,
+        "examined_all": 8
+      },
+      "Segoe UI": {
+        "n": 8,
+        "correct": 8,
+        "acks": {
+          "clicked": 8
+        },
+        "reasons": {
+          "unique": 8
+        },
+        "proposals": 8,
+        "examined_all": 8
+      },
+      "Consolas": {
+        "n": 8,
+        "correct": 5,
+        "acks": {
+          "skip": 3,
+          "clicked": 5
+        },
+        "reasons": {
+          "unverified name": 3,
+          "unique": 5
+        },
+        "proposals": 5,
+        "examined_all": 8
+      }
+    },
+    "by_spelling": {
+      "standard": {
+        "n": 24,
+        "correct": 19,
+        "acks": {
+          "skip": 5,
+          "clicked": 19
+        },
+        "reasons": {
+          "clipped descent": 2,
+          "unique": 19,
+          "unverified name": 3
+        },
+        "proposals": 19,
+        "examined_all": 22
+      },
+      "unusual": {
+        "n": 24,
+        "correct": 18,
+        "acks": {
+          "clicked": 18,
+          "skip": 6
+        },
+        "reasons": {
+          "unique": 18,
+          "header": 4,
+          "unverified name": 2
+        },
+        "proposals": 18,
+        "examined_all": 20
+      }
+    },
+    "by_language": {
+      "ru": {
+        "n": 24,
+        "correct": 17,
+        "acks": {
+          "skip": 7,
+          "clicked": 17
+        },
+        "reasons": {
+          "clipped descent": 2,
+          "unique": 17,
+          "unverified name": 3,
+          "header": 2
+        },
+        "proposals": 17,
+        "examined_all": 20
+      },
+      "en": {
+        "n": 24,
+        "correct": 20,
+        "acks": {
+          "clicked": 20,
+          "skip": 4
+        },
+        "reasons": {
+          "unique": 20,
+          "unverified name": 2,
+          "header": 2
+        },
+        "proposals": 20,
+        "examined_all": 22
+      }
+    },
+    "medians": {
+      "positive": {
+        "rows": 217.5,
+        "ocr_numbers": 21.0,
+        "cache_hits": 196.5,
+        "moves": 26.0,
+        "replay": 6.5,
+        "model_ms": 213.91,
+        "move_ms": 138.76,
+        "ms": 379.73
+      },
+      "long": {
+        "rows": 1024.0,
+        "ocr_numbers": 20.5,
+        "cache_hits": 1003.5,
+        "moves": 130.0,
+        "replay": 43.0,
+        "model_ms": 625.65,
+        "move_ms": 694.75,
+        "ms": 1377.62
+      }
+    }
+  },
+  "failures": [],
+  "sha256": "6e13865923319c8c569e03208a6f8436e8d846eebb58f0fe2f941d94d6cc5388",
+  "trials_sha256": "de8b6368a9ba771606cfddcd2d8fe705ba3d171a2c308790ed5b34f75988586d",
+  "source": {
+    "commit": "80fbf87",
+    "sha256": "03c85a2d232f65ec027163f1e5ba7fc5e4d9266767f0850e3ebe31b102998673",
+    "job": "https://github.com/Nopass0/shiro/actions/runs/52635065903"
+  }
+}

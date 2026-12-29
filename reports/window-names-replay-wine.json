@@ -1,0 +1,796 @@
+{
+  "renderer": "Wine",
+  "split": "test",
+  "grid": true,
+  "fresh": false,
+  "font_mapping": {
+    "Arial": {
+      "requested": 76,
+      "exact": 0
+    },
+    "Tahoma": {
+      "requested": 72,
+      "exact": 72
+    },
+    "Times New Roman": {
+      "requested": 72,
+      "exact": 0
+    },
+    "Calibri": {
+      "requested": 72,
+      "exact": 0
+    },
+    "Segoe UI": {
+      "requested": 72,
+      "exact": 0
+    },
+    "Consolas": {
+      "requested": 72,
+      "exact": 0
+    }
+  },
+  "paired": {
+    "unique": {
+      "skip -> skip": 1,
+      "verified -> verified": 19,
+      "skip -> verified": 2,
+      "verified -> skip": 2
+    },
+    "typo": {
+      "skip -> skip": 23,
+      "wrong -> skip": 1
+    },
+    "duplicate": {
+      "skip -> skip": 24
+    },
+    "folder": {
+      "skip -> skip": 1,
+      "verified -> verified": 21,
+      "skip -> verified": 1,
+      "verified -> skip": 1
+    },
+    "same_folder": {
+      "skip -> skip": 24
+    },
+    "repaint": {
+      "skip -> skip": 1,
+      "stale -> stale": 19,
+      "skip -> stale": 2,
+      "stale -> skip": 2
+    },
+    "wrong_folder": {
+      "skip -> skip": 24
+    },
+    "extra_digit": {
+      "skip -> skip": 24
+    },
+    "crossed": {
+      "skip -> skip": 23,
+      "wrong -> skip": 1
+    },
+    "long": {
+      "skip -> skip": 1,
+      "verified -> verified": 1
+    }
+  },
+  "caption": {
+    "positive": {
+      "n": 48,
+      "correct": 43,
+      "acks": {
+        "skip": 5,
+        "clicked": 43
+      },
+      "reasons": {
+        "clipped descent": 2,
+        "unique": 43,
+        "no exact match": 2,
+        "duplicate": 1
+      },
+      "proposals": 43,
+      "examined_all": 46
+    },
+    "negative": {
+      "n": 144,
+      "correct": 0,
+      "acks": {
+        "skip": 142,
+        "wrong": 2
+      },
+      "reasons": {
+        "clipped descent": 6,
+        "no exact match": 69,
+        "duplicate": 44,
+        "overflow": 23,
+        "unique": 2
+      },
+      "proposals": 2,
+      "examined_all": 115
+    },
+    "repaint": {
+      "n": 24,
+      "correct": 0,
+      "acks": {
+        "skip": 3,
+        "stale": 21
+      },
+      "reasons": {
+        "clipped descent": 1,
+        "unique": 21,
+        "no exact match": 1,
+        "duplicate": 1
+      },
+      "proposals": 21,
+      "examined_all": 23
+    },
+    "long": {
+      "n": 2,
+      "correct": 1,
+      "acks": {
+        "skip": 1,
+        "clicked": 1
+      },
+      "reasons": {
+        "unverified name": 1,
+        "unique": 1
+      },
+      "proposals": 1,
+      "examined_all": 2
+    },
+    "by_task": {
+      "unique": {
+        "n": 24,
+        "correct": 21,
+        "acks": {
+          "skip": 3,
+          "clicked": 21
+        },
+        "reasons": {
+          "clipped descent": 1,
+          "unique": 21,
+          "no exact match": 1,
+          "duplicate": 1
+        },
+        "proposals": 21,
+        "examined_all": 23
+      },
+      "typo": {
+        "n": 24,
+        "correct": 0,
+        "acks": {
+          "skip": 23,
+          "wrong": 1
+        },
+        "reasons": {
+          "clipped descent": 1,
+          "no exact match": 22,
+          "unique": 1
+        },
+        "proposals": 1,
+        "examined_all": 23
+      },
+      "duplicate": {
+        "n": 24,
+        "correct": 0,
+        "acks": {
+          "skip": 24
+        },
+        "reasons": {
+          "clipped descent": 1,
+          "duplicate": 22,
+          "no exact match": 1
+        },
+        "proposals": 0,
+        "examined_all": 23
+      },
+      "folder": {
+        "n": 24,
+        "correct": 22,
+        "acks": {
+          "skip": 2,
+          "clicked": 22
+        },
+        "reasons": {
+          "clipped descent": 1,
+          "unique": 22,
+          "no exact match": 1
+        },
+        "proposals": 22,
+        "examined_all": 23
+      },
+      "same_folder": {
+        "n": 24,
+        "correct": 0,
+        "acks": {
+          "skip": 24
+        },
+        "reasons": {
+          "clipped descent": 1,
+          "duplicate": 22,
+          "no exact match": 1
+        },
+        "proposals": 0,
+        "examined_all": 23
+      },
+      "repaint": {
+        "n": 24,
+        "correct": 0,
+        "acks": {
+          "skip": 3,
+          "stale": 21
+        },
+        "reasons": {
+          "clipped descent": 1,
+          "unique": 21,
+          "no exact match": 1,
+          "duplicate": 1
+        },
+        "proposals": 21,
+        "examined_all": 23
+      },
+      "wrong_folder": {
+        "n": 24,
+        "correct": 0,
+        "acks": {
+          "skip": 24
+        },
+        "reasons": {
+          "clipped descent": 1,
+          "no exact match": 23
+        },
+        "proposals": 0,
+        "examined_all": 23
+      },
+      "extra_digit": {
+        "n": 24,
+        "correct": 0,
+        "acks": {
+          "skip": 24
+        },
+        "reasons": {
+          "clipped descent": 1,
+          "overflow": 23
+        },
+        "proposals": 0,
+        "examined_all": 0
+      },
+      "crossed": {
+        "n": 24,
+        "correct": 0,
+        "acks": {
+          "skip": 23,
+          "wrong": 1
+        },
+        "reasons": {
+          "clipped descent": 1,
+          "no exact match": 22,
+          "unique": 1
+        },
+        "proposals": 1,
+        "examined_all": 23
+      }
+    },
+    "by_requested_face": {
+      "Arial": {
+        "n": 8,
+        "correct": 6,
+        "acks": {
+          "skip": 2,
+          "clicked": 6
+        },
+        "reasons": {
+          "clipped descent": 2,
+          "unique": 6
+        },
+        "proposals": 6,
+        "examined_all": 6
+      },
+      "Tahoma": {
+        "n": 8,
+        "correct": 8,
+        "acks": {
+          "clicked": 8
+        },
+        "reasons": {
+          "unique": 8
+        },
+        "proposals": 8,
+        "examined_all": 8
+      },
+      "Times New Roman": {
+        "n": 8,
+        "correct": 5,
+        "acks": {
+          "skip": 3,
+          "clicked": 5
+        },
+        "reasons": {
+          "no exact match": 2,
+          "unique": 5,
+          "duplicate": 1
+        },
+        "proposals": 5,
+        "examined_all": 8
+      },
+      "Calibri": {
+        "n": 8,
+        "correct": 8,
+        "acks": {
+          "clicked": 8
+        },
+        "reasons": {
+          "unique": 8
+        },
+        "proposals": 8,
+        "examined_all": 8
+      },
+      "Segoe UI": {
+        "n": 8,
+        "correct": 8,
+        "acks": {
+          "clicked": 8
+        },
+        "reasons": {
+          "unique": 8
+        },
+        "proposals": 8,
+        "examined_all": 8
+      },
+      "Consolas": {
+        "n": 8,
+        "correct": 8,
+        "acks": {
+          "clicked": 8
+        },
+        "reasons": {
+          "unique": 8
+        },
+        "proposals": 8,
+        "examined_all": 8
+      }
+    },
+    "by_spelling": {
+      "standard": {
+        "n": 24,
+        "correct": 20,
+        "acks": {
+          "skip": 4,
+          "clicked": 20
+        },
+        "reasons": {
+          "clipped descent": 2,
+          "unique": 20,
+          "no exact match": 2
+        },
+        "proposals": 20,
+        "examined_all": 22
+      },
+      "unusual": {
+        "n": 24,
+        "correct": 23,
+        "acks": {
+          "clicked": 23,
+          "skip": 1
+        },
+        "reasons": {
+          "unique": 23,
+          "duplicate": 1
+        },
+        "proposals": 23,
+        "examined_all": 24
+      }
+    },
+    "by_language": {
+      "ru": {
+        "n": 24,
+        "correct": 19,
+        "acks": {
+          "skip": 5,
+          "clicked": 19
+        },
+        "reasons": {
+          "clipped descent": 2,
+          "unique": 19,
+          "no exact match": 2,
+          "duplicate": 1
+        },
+        "proposals": 19,
+        "examined_all": 22
+      },
+      "en": {
+        "n": 24,
+        "correct": 24,
+        "acks": {
+          "clicked": 24
+        },
+        "reasons": {
+          "unique": 24
+        },
+        "proposals": 24,
+        "examined_all": 24
+      }
+    },
+    "medians": {
+      "positive": {
+        "rows": 181.0,
+        "ocr_numbers": 21.0,
+        "cache_hits": 159.5,
+        "moves": 23.0,
+        "replay": 7.0,
+        "model_ms": 361.24,
+        "move_ms": 339.22,
+        "ms": 773.57
+      },
+      "long": {
+        "rows": 1024.0,
+        "ocr_numbers": 21.0,
+        "cache_hits": 1003.0,
+        "moves": 87.0,
+        "replay": 0.0,
+        "model_ms": 915.69,
+        "move_ms": 1712.96,
+        "ms": 2636.52
+      }
+    }
+  },
+  "dual": {
+    "positive": {
+      "n": 48,
+      "correct": 43,
+      "acks": {
+        "skip": 5,
+        "clicked": 43
+      },
+      "reasons": {
+        "clipped descent": 2,
+        "unique": 43,
+        "unverified name": 3
+      },
+      "proposals": 43,
+      "examined_all": 46
+    },
+    "negative": {
+      "n": 144,
+      "correct": 0,
+      "acks": {
+        "skip": 144
+      },
+      "reasons": {
+        "clipped descent": 6,
+        "no exact match": 65,
+        "duplicate": 44,
+        "overflow": 23,
+        "unverified name": 6
+      },
+      "proposals": 0,
+      "examined_all": 115
+    },
+    "repaint": {
+      "n": 24,
+      "correct": 0,
+      "acks": {
+        "skip": 3,
+        "stale": 21
+      },
+      "reasons": {
+        "clipped descent": 1,
+        "unique": 21,
+        "unverified name": 2
+      },
+      "proposals": 21,
+      "examined_all": 23
+    },
+    "long": {
+      "n": 2,
+      "correct": 1,
+      "acks": {
+        "skip": 1,
+        "clicked": 1
+      },
+      "reasons": {
+        "unverified name": 1,
+        "unique": 1
+      },
+      "proposals": 1,
+      "examined_all": 2
+    },
+    "by_task": {
+      "unique": {
+        "n": 24,
+        "correct": 21,
+        "acks": {
+          "skip": 3,
+          "clicked": 21
+        },
+        "reasons": {
+          "clipped descent": 1,
+          "unique": 21,
+          "unverified name": 2
+        },
+        "proposals": 21,
+        "examined_all": 23
+      },
+      "typo": {
+        "n": 24,
+        "correct": 0,
+        "acks": {
+          "skip": 24
+        },
+        "reasons": {
+          "clipped descent": 1,
+          "no exact match": 22,
+          "unverified name": 1
+        },
+        "proposals": 0,
+        "examined_all": 23
+      },
+      "duplicate": {
+        "n": 24,
+        "correct": 0,
+        "acks": {
+          "skip": 24
+        },
+        "reasons": {
+          "clipped descent": 1,
+          "duplicate": 22,
+          "unverified name": 1
+        },
+        "proposals": 0,
+        "examined_all": 23
+      },
+      "folder": {
+        "n": 24,
+        "correct": 22,
+        "acks": {
+          "skip": 2,
+          "clicked": 22
+        },
+        "reasons": {
+          "clipped descent": 1,
+          "unique": 22,
+          "unverified name": 1
+        },
+        "proposals": 22,
+        "examined_all": 23
+      },
+      "same_folder": {
+        "n": 24,
+        "correct": 0,
+        "acks": {
+          "skip": 24
+        },
+        "reasons": {
+          "clipped descent": 1,
+          "duplicate": 22,
+          "unverified name": 1
+        },
+        "proposals": 0,
+        "examined_all": 23
+      },
+      "repaint": {
+        "n": 24,
+        "correct": 0,
+        "acks": {
+          "skip": 3,
+          "stale": 21
+        },
+        "reasons": {
+          "clipped descent": 1,
+          "unique": 21,
+          "unverified name": 2
+        },
+        "proposals": 21,
+        "examined_all": 23
+      },
+      "wrong_folder": {
+        "n": 24,
+        "correct": 0,
+        "acks": {
+          "skip": 24
+        },
+        "reasons": {
+          "clipped descent": 1,
+          "no exact match": 22,
+          "unverified name": 1
+        },
+        "proposals": 0,
+        "examined_all": 23
+      },
+      "extra_digit": {
+        "n": 24,
+        "correct": 0,
+        "acks": {
+          "skip": 24
+        },
+        "reasons": {
+          "clipped descent": 1,
+          "overflow": 23
+        },
+        "proposals": 0,
+        "examined_all": 0
+      },
+      "crossed": {
+        "n": 24,
+        "correct": 0,
+        "acks": {
+          "skip": 24
+        },
+        "reasons": {
+          "clipped descent": 1,
+          "no exact match": 21,
+          "unverified name": 2
+        },
+        "proposals": 0,
+        "examined_all": 23
+      }
+    },
+    "by_requested_face": {
+      "Arial": {
+        "n": 8,
+        "correct": 6,
+        "acks": {
+          "skip": 2,
+          "clicked": 6
+        },
+        "reasons": {
+          "clipped descent": 2,
+          "unique": 6
+        },
+        "proposals": 6,
+        "examined_all": 6
+      },
+      "Tahoma": {
+        "n": 8,
+        "correct": 8,
+        "acks": {
+          "clicked": 8
+        },
+        "reasons": {
+          "unique": 8
+        },
+        "proposals": 8,
+        "examined_all": 8
+      },
+      "Times New Roman": {
+        "n": 8,
+        "correct": 5,
+        "acks": {
+          "clicked": 5,
+          "skip": 3
+        },
+        "reasons": {
+          "unique": 5,
+          "unverified name": 3
+        },
+        "proposals": 5,
+        "examined_all": 8
+      },
+      "Calibri": {
+        "n": 8,
+        "correct": 8,
+        "acks": {
+          "clicked": 8
+        },
+        "reasons": {
+          "unique": 8
+        },
+        "proposals": 8,
+        "examined_all": 8
+      },
+      "Segoe UI": {
+        "n": 8,
+        "correct": 8,
+        "acks": {
+          "clicked": 8
+        },
+        "reasons": {
+          "unique": 8
+        },
+        "proposals": 8,
+        "examined_all": 8
+      },
+      "Consolas": {
+        "n": 8,
+        "correct": 8,
+        "acks": {
+          "clicked": 8
+        },
+        "reasons": {
+          "unique": 8
+        },
+        "proposals": 8,
+        "examined_all": 8
+      }
+    },
+    "by_spelling": {
+      "standard": {
+        "n": 24,
+        "correct": 20,
+        "acks": {
+          "skip": 4,
+          "clicked": 20
+        },
+        "reasons": {
+          "clipped descent": 2,
+          "unique": 20,
+          "unverified name": 2
+        },
+        "proposals": 20,
+        "examined_all": 22
+      },
+      "unusual": {
+        "n": 24,
+        "correct": 23,
+        "acks": {
+          "clicked": 23,
+          "skip": 1
+        },
+        "reasons": {
+          "unique": 23,
+          "unverified name": 1
+        },
+        "proposals": 23,
+        "examined_all": 24
+      }
+    },
+    "by_language": {
+      "ru": {
+        "n": 24,
+        "correct": 22,
+        "acks": {
+          "skip": 2,
+          "clicked": 22
+        },
+        "reasons": {
+          "clipped descent": 2,
+          "unique": 22
+        },
+        "proposals": 22,
+        "examined_all": 22
+      },
+      "en": {
+        "n": 24,
+        "correct": 21,
+        "acks": {
+          "clicked": 21,
+          "skip": 3
+        },
+        "reasons": {
+          "unique": 21,
+          "unverified name": 3
+        },
+        "proposals": 21,
+        "examined_all": 24
+      }
+    },
+    "medians": {
+      "positive": {
+        "rows": 181.0,
+        "ocr_numbers": 21.0,
+        "cache_hits": 159.5,
+        "moves": 23.5,
+        "replay": 7.0,
+        "model_ms": 345.95,
+        "move_ms": 314.48,
+        "ms": 685.01
+      },
+      "long": {
+        "rows": 1024.0,
+        "ocr_numbers": 21.0,
+        "cache_hits": 1003.0,
+        "moves": 87.0,
+        "replay": 0.0,
+        "model_ms": 1678.15,
+        "move_ms": 1699.28,
+        "ms": 3387.39
+      }
+    }
+  },
+  "failures": [],
+  "sha256": "6e13865923319c8c569e03208a6f8436e8d846eebb58f0fe2f941d94d6cc5388",
+  "trials_sha256": "f30d65a4f7a7b75b3128cf524a3e8b7a6466b1d2a1e6b8c9321844140a194d78",
+  "source": {
+    "commit": "80fbf87",
+    "sha256": "eab2db162cd51b9cb47604d1be972d189a17828526dd2a3f38e6288ad43c074e"
+  }
+}
