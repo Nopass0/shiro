@@ -1,0 +1,156 @@
+{
+  "split": "window-select/dev",
+  "independent": false,
+  "views": "One direct view and one simulated projection of every development frame",
+  "models": {
+    "window_caption.onnx": "8a68138dd75c537be6d65a016659e6d198c25b0e674bf94b56b28552fc8ab4f3",
+    "window_read.onnx": "73569c928cb464de5c50b69fd2dfcf68303eaef573810910466773c45c7d0ca0",
+    "window_box.npz": "2fa13020a7714d293f0f8d0f8cd8fb5923822c719ce0e49c6d769c2b77c2e2de",
+    "window_panel.npz": "02d77a596083607c9d87963b4496e3ec751d42eaebefc247254475517aa70f18",
+    "panel.onnx": "4a445c386f8a597c7bb4ca766156f83b72d054ab1d78ec6c4c9e047bcea7ab87"
+  },
+  "timings_ms": {
+    "nt/raw/initial": {
+      "n": 16,
+      "median": 10.578,
+      "p95": 17.907
+    },
+    "nt/raw/adapted": {
+      "n": 16,
+      "median": 12.379,
+      "p95": 18.492
+    },
+    "nt/projection/initial": {
+      "n": 16,
+      "median": 100.911,
+      "p95": 157.214
+    },
+    "nt/projection/adapted": {
+      "n": 16,
+      "median": 101.327,
+      "p95": 675.035
+    },
+    "wine/raw/initial": {
+      "n": 16,
+      "median": 9.717,
+      "p95": 13.296
+    },
+    "wine/raw/adapted": {
+      "n": 16,
+      "median": 11.748,
+      "p95": 18.316
+    },
+    "wine/projection/initial": {
+      "n": 16,
+      "median": 88.065,
+      "p95": 140.31
+    },
+    "wine/projection/adapted": {
+      "n": 16,
+      "median": 96.602,
+      "p95": 518.01
+    }
+  },
+  "scores": {
+    "nt/raw/initial": {
+      "windows": 16,
+      "expected": 48,
+      "returned": 48,
+      "inside": 48,
+      "right_state": 48,
+      "literal": 48,
+      "lookalike": 48,
+      "recognized_and_state": 48,
+      "missing": 0,
+      "all": 16
+    },
+    "nt/raw/adapted": {
+      "windows": 16,
+      "expected": 48,
+      "returned": 48,
+      "inside": 48,
+      "right_state": 48,
+      "literal": 48,
+      "lookalike": 48,
+      "recognized_and_state": 48,
+      "missing": 0,
+      "all": 16
+    },
+    "nt/projection/initial": {
+      "windows": 16,
+      "expected": 48,
+      "returned": 49,
+      "inside": 48,
+      "right_state": 48,
+      "literal": 44,
+      "lookalike": 44,
+      "recognized_and_state": 44,
+      "missing": 0,
+      "all": 13,
+      "extra": 1
+    },
+    "nt/projection/adapted": {
+      "windows": 16,
+      "expected": 48,
+      "returned": 49,
+      "inside": 48,
+      "right_state": 48,
+      "literal": 45,
+      "lookalike": 45,
+      "recognized_and_state": 45,
+      "missing": 0,
+      "all": 12,
+      "extra": 1
+    },
+    "wine/raw/initial": {
+      "windows": 16,
+      "expected": 48,
+      "returned": 48,
+      "inside": 48,
+      "right_state": 48,
+      "literal": 43,
+      "lookalike": 48,
+      "recognized_and_state": 48,
+      "missing": 0,
+      "all": 16
+    },
+    "wine/raw/adapted": {
+      "windows": 16,
+      "expected": 48,
+      "returned": 48,
+      "inside": 48,
+      "right_state": 48,
+      "literal": 48,
+      "lookalike": 48,
+      "recognized_and_state": 48,
+      "missing": 0,
+      "all": 16
+    },
+    "wine/projection/initial": {
+      "windows": 16,
+      "expected": 48,
+      "returned": 49,
+      "inside": 48,
+      "right_state": 48,
+      "literal": 46,
+      "lookalike": 47,
+      "recognized_and_state": 47,
+      "missing": 0,
+      "all": 14,
+      "extra": 1
+    },
+    "wine/projection/adapted": {
+      "windows": 16,
+      "expected": 48,
+      "returned": 49,
+      "inside": 48,
+      "right_state": 48,
+      "literal": 43,
+      "lookalike": 43,
+      "recognized_and_state": 43,
+      "missing": 0,
+      "all": 11,
+      "extra": 1
+    }
+  }
+}
