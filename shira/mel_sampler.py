@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import hashlib
+import itertools
 import math
 import time
 from pathlib import Path
@@ -83,6 +84,15 @@ def vector_cpu():
         return False
 
 
+def soften_peaks(x):
+    """In-place, memoryless overload protection with unity slope at the knee."""
+    peak = np.abs(x) > 0.80
+    if peak.any():
+        s = x[peak]
+        level = 0.80 + 0.17 * np.tanh((np.abs(s) - 0.80) / 0.17)
+        x[peak] = np.copysign(level, s)
+
+
 class DesktopVoice:
     sample_rate = 24000
 
@@ -145,6 +155,9 @@ class DesktopVoice:
         profile = self.profile
         if profile:
             self.synth.settings.update(temperature=0.58, schedule=0.82)
+            ctrl = profile.controls(kind, ctrl)
+            if self.dialogue:
+                ctrl[1] *= 0.78
         breaths = (
             expression.get("breath", self.breaths)
             if isinstance(expression, dict)
@@ -155,7 +168,7 @@ class DesktopVoice:
             dialogue=self.dialogue if profile else None,
             breaths=breaths is True,
             explicit="+" in text or "\u0301" in text,
-            controls=profile.controls(kind, ctrl) if profile else ctrl,
+            controls=ctrl,
             gain=profile.level if profile else 1.0,
             rate=1.09 / number(rate, 1.0, 0.82, 1.20),
             phrasing=0.65,
@@ -176,13 +189,13 @@ class DesktopVoice:
             yield from self._speak(part, kind, turn, stop)
 
     def _speak(self, value, kind, rng, stop):
-        sentences = tuple(segment(value))
-        for index, sentence in enumerate(sentences):
+        sentences = itertools.chain(segment(value), (None,))
+        for index, (sentence, successor) in enumerate(itertools.pairwise(sentences)):
             if stop():
                 return
             begin = time.perf_counter()
             self.synth.settings.update(
-                entering=index > 0, following=index + 1 < len(sentences)
+                entering=index > 0, following=successor is not None
             )
             self.synth.first, self.synth.batch = acoustic_blocks(
                 self.fast_cpu, self.startup, self.slow_graph
@@ -217,4 +230,6 @@ class DesktopVoice:
                 if offset >= (n - 1) * 256:
                     length = min(96, len(samples))
                     samples[-length:] *= np.linspace(1.0, 0.0, length, dtype=np.float32)
+                if self.profile and self.dialogue:
+                    soften_peaks(samples)
                 yield np.rint(np.clip(samples, -1.0, 1.0) * 32767).astype("<i2")

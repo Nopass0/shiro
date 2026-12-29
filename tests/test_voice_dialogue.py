@@ -15,11 +15,12 @@ from shira.mel_dialogue import (
     WEIGHTS,
     Dialogue,
     contour_gate,
+    glide,
     harmonics,
     mix_pause,
     release,
 )
-from shira.mel_sampler import DesktopVoice
+from shira.mel_sampler import DesktopVoice, soften_peaks
 
 CHECKPOINT = "7" * 64
 SOURCE = Path("runs/mel90-base")
@@ -28,6 +29,19 @@ ASSETS = Path("models")
 
 def fields():
     return {k: np.zeros(shape, "f") for k, shape in WEIGHTS.items()}
+
+
+def test_soft_peaks_preserve_ordinary_samples_and_chunk_boundaries():
+    x = np.linspace(-2, 2, 10001, dtype="f")
+    y = x.copy()
+    soften_peaks(y)
+    assert np.max(np.abs(y)) <= 0.970001
+    assert np.min(np.diff(y)) >= 0
+    np.testing.assert_array_equal(y, -y[::-1])
+    np.testing.assert_array_equal(y[3000:7001], x[3000:7001])
+    for part in np.array_split(x, 17):
+        soften_peaks(part)
+    np.testing.assert_array_equal(y, x)
 
 
 def test_file_and_graph_compatibility(tmp_path):
@@ -70,6 +84,22 @@ def test_gate_only_touches_the_boundary():
     assert contour_gate(text[:-1] + ".", spans, len(gate), following=True)[-1] > 0
 
 
+def test_glide_is_voicing_normalized_and_bounded():
+    q = np.array([[0.48, 0.94, 0.7, 0.0]] * 15, "f")
+    q[6:9, 1] = -1.0
+    q[6:9, 0] = -2.7
+    # A quieter voicing confidence cannot drag a sustained F0 towards zero.
+    np.testing.assert_allclose(glide(q), q, atol=1e-6)
+    np.testing.assert_allclose(glide(q[:1]), q[:1], atol=1e-6)
+    q[3, 0] = 2.64
+    y = glide(q)
+    assert 0 < q[3, 0] - y[3, 0] <= 0.175001
+    assert np.max(np.abs(y[:, 0] - q[:, 0])) <= 0.175001
+    np.testing.assert_array_equal(y[:, 1:], q[:, 1:])
+    np.testing.assert_array_equal(y[6:9], q[6:9])
+    assert np.allclose(glide(q[::-1])[::-1], y, atol=1e-6)
+
+
 def test_vowels_and_short_utterances():
     text = "мы успели! поехали?"
     spans = np.full(len(text), 5, dtype="i8")
@@ -91,6 +121,8 @@ def test_explicit_stress_not_overridden():
     d = np.zeros((1, 12), "f")
     assert Dialogue.encode("ур+а, усп+ели!", None, Enc(), x, d, explicit=True)[0] is x
     assert Dialogue.encode("+ура, усп+ели!", None, Enc(), x, d)[0] is x
+    assert Dialogue.encode("аг+а, усп+ели!", None, Enc(), x, d)[0] is x
+    assert Dialogue.encode("нашл+а! усп+ели!", None, Enc(), x, d)[0] is x
 
 
 def test_air_is_sampled_once_and_does_not_depend_on_chunk_sizes():

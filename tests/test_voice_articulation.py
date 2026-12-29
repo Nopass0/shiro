@@ -269,6 +269,10 @@ def test_split_first_statement_only():
 )
 def test_optional_live_intro_and_cancel():
     net = make("runs/mel90-base", patched=True)
+    # Freeze block boundaries for this bitwise test. Otherwise a load spike
+    # can switch queue lengths between the standalone and joined utterances,
+    # changing matrix-kernel rounding by one PCM16 unit.
+    net.fast_cpu = False
     a, b = "Я здесь.", "Давай ещё раз."
     x = np.concatenate(list(net.stream(a)))
     y = np.concatenate(list(net.stream(b)))

@@ -25,7 +25,7 @@ WEIGHTS = {
     "rho": (8,),
     "noise": (100,),
 }
-HEAD = re.compile(r"(ур\+а|ог\+о|аг\+а)[,!?] ")
+HEAD = re.compile(r"(ур\+а|ог\+о)[,!?] ")
 BOUNDARY = re.compile(r"[.!](?= )")
 CENTRES = 700 * np.expm1(np.arange(1, 101) * np.log1p(12000 / 700) / 101)
 ROLL = np.interp(
@@ -57,6 +57,23 @@ def envelope(q):
         ),
         axis=1,
     )
+
+
+def glide(q):
+    """Voicing-normalised pitch inertia on the already available prior.
+
+    The pitch proxy is 4 log(F0/245) at 21.33 ms per pair. A convex
+    neighbourhood plus a hard movement bound preserves sustained notes
+    and leaves unvoiced regions alone, even at the true sentence edges.
+    """
+    confidence = np.clip((q[:, 1] + 0.1) / 0.85, 0, 1)
+    filt = np.array([1, 2, 3, 4, 3, 2, 1], dtype="f")
+    weight = np.convolve(np.pad(confidence, 3, mode="edge"), filt, "valid")
+    value = np.convolve(np.pad(q[:, 0] * confidence, 3, mode="edge"), filt, "valid")
+    delta = value / np.maximum(0.0001, weight) - q[:, 0]
+    target = q.copy()
+    target[:, 0] += 0.70 * np.clip(delta, -0.25, 0.25) * confidence
+    return target
 
 
 def contour_gate(plain, spans, n, *, following=False, entering=False):
@@ -159,7 +176,10 @@ class Dialogue:
                 None, {"ids": ids[None], "hints": hints[None], "style": style}
             )
 
-        alternate = BOUNDARY.sub(lambda m: ":" if m.start() >= 6 else m[0], text)
+        alternate = BOUNDARY.sub(
+            lambda m: ":" if len(text[: m.start()].replace("+", "")) >= 6 else m[0],
+            text,
+        )
         if alternate != text:
             y, t = variant(alternate)
             x = x + 0.30 * (y - x)
@@ -206,7 +226,9 @@ class Dialogue:
         tone = 0.50 * (envelope(q) @ self.colour)
         tone += 1.1 * ROLL * np.clip((pitch + 0.25), 0.15, 1.0)[:, None]
         gain = np.clip(tone, -2.7, 3.35) * np.float32(SIZE) * weight[:, None]
-        return cond, prior + (0.5 * np.repeat(gain, 2, axis=0)).reshape(prior.shape)
+        prior = prior + (0.5 * np.repeat(gain, 2, axis=0)).reshape(prior.shape)
+        delta = (harmonics(glide(q)) - harmonics(q)) @ self.response
+        return cond + delta[None, :, :256], prior + delta[None, :, 256:]
 
     def air(self, n, rng):
         """Sample a low-rank, first-order process in log mel space."""
