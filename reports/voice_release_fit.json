@@ -1,0 +1,191 @@
+{
+  "source": "44069a7bec1383d13f0e3549b41d104f5b9a0f48f3d1a4f0a5e70b922e5196a5",
+  "version": "shiro-release-1",
+  "profile": "9fe82386c72818a750157a6660893b0289243303e8ce6cad9189375551297f21",
+  "bytes": 71760,
+  "parameters": 8704,
+  "pooled_statistics": 8738,
+  "frames": [
+    11.0,
+    7.0,
+    8.5,
+    4.0,
+    15.0,
+    7.0,
+    12.0,
+    4.0,
+    3.0,
+    2.0,
+    11.0,
+    14.0,
+    5.0,
+    7.0,
+    3.0,
+    2.0,
+    7.0,
+    10.5,
+    3.0,
+    5.5,
+    14.5,
+    4.0,
+    3.0,
+    2.0,
+    6.5,
+    10.0,
+    13.0,
+    3.0,
+    3.0,
+    2.0,
+    14.5,
+    11.5,
+    8.0,
+    2.0
+  ],
+  "notes": "Unscaled correction in cl15 with forced alignments. Validation has different full prompts, but the same words. The name uses a selected subset of the existing synthetic cl15 training corpus. Validation for the name therefore does not measure novelty for the base model. See the PCM report for unseen phrases.",
+  "optimizer": "ShiraStep",
+  "lr": 0.005,
+  "steps": 20,
+  "dataset": {
+    "data_sha256": "9f85d29f0757d20bcfeb11ba8a145f39339db4696a39250374057c2327a343ac",
+    "settings": {
+      "device": "cpu",
+      "download": false,
+      "cpu_asr": false,
+      "threads": 1,
+      "start": 0,
+      "stop": 48,
+      "steps": 10,
+      "guide": 1.8,
+      "shard": 16,
+      "batch": 2,
+      "cer": 0.15,
+      "align": 0.61,
+      "examples": 16
+    },
+    "counts": {
+      "transcript": 10,
+      "alignment": 1,
+      "kept": 37
+    },
+    "generated": 48,
+    "seconds": 47.08,
+    "wall": 1841.93,
+    "profile": {
+      "flow": 1818.59,
+      "asr": 20.96,
+      "align": 2.35
+    },
+    "shards": {
+      "mel00000.npz": {
+        "hash": "b17c9c29550c190e6232131ed0f70cde1d9714fe0716351590913ca057613ea8",
+        "size": 153855,
+        "kept": 13
+      },
+      "mel00016.npz": {
+        "hash": "ceb887694bc419370a40fc06225ab99e7f9563b4fc2ac19336de744e5331dc6a",
+        "size": 164912,
+        "kept": 13
+      },
+      "mel00032.npz": {
+        "hash": "d5f4afb1c3a135a95017d57bbe4c71e73cd9695c2ce822d78f88d427330c627c",
+        "size": 134820,
+        "kept": 11
+      }
+    }
+  },
+  "baseline_manifest": "f9f87a540ad07e39571c13fb424c3adce4787fccac022077860ba7fa82f71b4f",
+  "train_counts": {
+    "края": 6,
+    "искать": 5,
+    "открытку": 6,
+    "спешки": 6,
+    "начнём": 5,
+    "широ": 10
+  },
+  "valid_counts": {
+    "края": 2,
+    "искать": 2,
+    "открытку": 2,
+    "спешки": 2,
+    "начнём": 1,
+    "широ": 10
+  },
+  "ignored": [],
+  "history": [
+    {
+      "step": 0,
+      "train": {
+        "objective": 0.663501,
+        "local_mae": 0.782324,
+        "smoothed_mae": 0.658622,
+        "power_huber": 0.773193
+      },
+      "valid": {
+        "objective": 0.586181,
+        "local_mae": 0.696843,
+        "smoothed_mae": 0.569863,
+        "power_huber": 0.710795
+      }
+    },
+    {
+      "step": 5,
+      "train": {
+        "objective": 0.630261,
+        "local_mae": 0.737987,
+        "smoothed_mae": 0.622422,
+        "power_huber": 0.716513
+      },
+      "valid": {
+        "objective": 0.575217,
+        "local_mae": 0.680254,
+        "smoothed_mae": 0.557773,
+        "power_huber": 0.691855
+      }
+    },
+    {
+      "step": 10,
+      "train": {
+        "objective": 0.602348,
+        "local_mae": 0.700247,
+        "smoothed_mae": 0.591767,
+        "power_huber": 0.671687
+      },
+      "valid": {
+        "objective": 0.569232,
+        "local_mae": 0.671216,
+        "smoothed_mae": 0.550935,
+        "power_huber": 0.679464
+      }
+    },
+    {
+      "step": 15,
+      "train": {
+        "objective": 0.579159,
+        "local_mae": 0.668246,
+        "smoothed_mae": 0.56563,
+        "power_huber": 0.639296
+      },
+      "valid": {
+        "objective": 0.567307,
+        "local_mae": 0.668235,
+        "smoothed_mae": 0.548539,
+        "power_huber": 0.671596
+      }
+    },
+    {
+      "step": 20,
+      "train": {
+        "objective": 0.561811,
+        "local_mae": 0.643077,
+        "smoothed_mae": 0.545214,
+        "power_huber": 0.625581
+      },
+      "valid": {
+        "objective": 0.567448,
+        "local_mae": 0.668051,
+        "smoothed_mae": 0.548193,
+        "power_huber": 0.668829
+      }
+    }
+  ]
+}

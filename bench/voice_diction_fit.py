@@ -19,13 +19,15 @@ from torch.nn import functional as F
 from bench.voice_clock import digest
 from scripts.speech_shards import restore, unfold
 from shira.mel import letters, stretch, style_target
-from shira.mel_diction import EDGES, ROWS, VERSION, WORDS, Diction
+from shira.mel_diction import VERSION, WORDS, Diction
 from shira.mel_model import load
 from shira.optim import ShiraStep
 
 
-def group(net, rows):
+def group(net, rows, *, words=WORDS):
     """Align one complete Russian word in each utterance, retaining context."""
+    pattern = re.compile(r"\b(?:" + "|".join(re.escape(w) for w in words) + r")\b")
+    edges = np.r_[0, np.cumsum([len(w) for w in words])]
     width = max(len(r["stress"]) for r in rows)
     n = len(rows)
     length = 2 * ((max(int(r["length"]) for r in rows) + 1) // 2)
@@ -39,17 +41,17 @@ def group(net, rows):
     cut = torch.zeros(n, length, 1)
     y = torch.zeros(n, length, 100)
     address = torch.zeros(n, width, dtype=torch.long)
-    spans = torch.zeros(n, ROWS + 1)
+    spans = torch.zeros(n, int(edges[-1]) + 1)
     counts = Counter()
     for k, r in enumerate(rows):
         text = r["stress"]
         plain = text.replace("+", "")
-        matches = list(re.finditer(r"\b(?:" + "|".join(WORDS) + r")\b", plain))
+        matches = list(pattern.finditer(plain))
         if len(matches) != 1:
             raise ValueError("expected exactly one target term")
         match = matches[0]
         a, b = match.span()
-        j = WORDS.index(match[0])
+        j = words.index(match[0])
         counts[match[0]] += 1
         key, h, d = letters(text, r["dur"])
         mel = restore(r["mel"])
@@ -67,7 +69,7 @@ def group(net, rows):
         right = min(s, int(d[:b].sum()) + 2)
         cut[k, left:right] = 1
         y[k, :s] = torch.from_numpy((mel + 2) * 0.5)
-        index = torch.arange(EDGES[j] + 1, EDGES[j + 1] + 1)
+        index = torch.arange(edges[j] + 1, edges[j + 1] + 1)
         address[k, a:b] = index
         spans[k, index] = torch.from_numpy(d[a:b]).float()
     x, _ = net.encode(ids, hints, styles, valid)
@@ -114,13 +116,15 @@ def measures(terms):
 def coefficients(data):
     """A centre per written position pooled over all training contexts."""
     x, *_, address, spans = data
-    centre = np.stack([x[address == j].mean(0).numpy() for j in range(1, ROWS + 1)])
+    centre = np.stack(
+        [x[address == j].mean(0).numpy() for j in range(1, spans.shape[1])]
+    )
     frames = np.stack([np.median(values[values > 0]) for values in spans.numpy().T[1:]])
     return centre, frames.astype("f")
 
 
 def train(net, train_data, valid_data, steps, lr):
-    delta = torch.nn.Parameter(torch.zeros(ROWS, 256))
+    delta = torch.nn.Parameter(torch.zeros(train_data[-1].shape[1] - 1, 256))
     optimizer = ShiraStep([delta], lr=lr, cap=0.7)
     history = []
     for step in range(steps + 1):

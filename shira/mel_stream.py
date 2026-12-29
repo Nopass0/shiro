@@ -129,6 +129,9 @@ class StreamingSynth(Synth):
             if connected and not self.settings.get("explicit", False)
             else None
         )
+        word_release = (
+            self.settings.get("word_release") if diction is not None else None
+        )
         if articulate:
             text = lead(text)
         if diction is not None:
@@ -157,6 +160,8 @@ class StreamingSynth(Synth):
             x, d = internal(text, controls, self.enc, x, d)
             if diction is not None:
                 x = diction.encode(text, controls, self.enc, x)
+                if word_release is not None:
+                    x = word_release.encode(text, x)
         if profile is not None:
             d = profile.timing(hints, x, d)
         spans = durations(
@@ -179,6 +184,8 @@ class StreamingSynth(Synth):
                 spans = syllables(text, spans, self.settings["rate"])
                 if diction is not None:
                     spans = diction.timing(text, spans, self.settings["rate"])
+                    if word_release is not None:
+                        spans = word_release.timing(text, spans, self.settings["rate"])
                 if (
                     self.settings.get("fluent", False)
                     and reactions is not None

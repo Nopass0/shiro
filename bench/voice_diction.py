@@ -90,30 +90,21 @@ def cases(folder):
         yield "check", name, clean(key), text, state
 
 
-def run(args):
-    prompts = list(cases(args.models))
-    total = verified_count(
-        [(name, text) for _, name, _, text, _ in prompts], args.source, args.reference
-    )
-    if {canonical(line) for line in PROMPTS} & {canonical(p[3]) for p in prompts}:
-        raise ValueError("pronunciation data overlaps evaluation")
-    voice = load_voice(args.base, args.models)
-    profile = Diction.load(args.models / "voice_diction.npz", voice.identity)
-    if profile is None:
-        raise ValueError("missing or incompatible diction profile")
+def evaluate(voice, prompts, folder, candidate, set_profile):
+    """Paired in-order synthesis with alternating execution order."""
     judge = Judge()
     summary = {}
-    for part in ("development", "check"):
-        rows = {"previous": [], "diction": []}
+    for part in dict.fromkeys(p[0] for p in prompts):
+        rows = {"previous": [], candidate: []}
         for i, (group, name, word, text, state) in enumerate(prompts):
             if group != part:
                 continue
             for label in list(rows)[:: 1 if i % 2 == 0 else -1]:
-                voice.diction = profile if label == "diction" else None
+                set_profile(label == candidate)
                 source = voice.front.stress(text)
                 spoken = spelling(source) if voice.diction is not None else source
                 x, times = synthesize(Turn(voice, state), text)
-                listen(args.listen, f"{name}-{label}", x)
+                listen(folder, f"{name}-{label}", x)
                 row = score(judge, text, x)
 
                 expected = clean(text).split().count(word)
@@ -166,6 +157,25 @@ def run(args):
             "paired": paired(*rows.values()),
             "rows": rows,
         }
+    return summary
+
+
+def run(args):
+    prompts = list(cases(args.models))
+    total = verified_count(
+        [(name, text) for _, name, _, text, _ in prompts], args.source, args.reference
+    )
+    if {canonical(line) for line in PROMPTS} & {canonical(p[3]) for p in prompts}:
+        raise ValueError("pronunciation data overlaps evaluation")
+    voice = load_voice(args.base, args.models)
+    profile = Diction.load(args.models / "voice_diction.npz", voice.identity)
+    if profile is None:
+        raise ValueError("missing or incompatible diction profile")
+
+    def set_profile(enabled):
+        voice.diction = profile if enabled else None
+
+    summary = evaluate(voice, prompts, args.listen, "diction", set_profile)
     report = {
         "source": voice.identity,
         "profiles": {

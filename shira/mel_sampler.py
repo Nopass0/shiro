@@ -18,6 +18,7 @@ from .mel_expression import Expression, blend
 from .mel_gestures import Gestures
 from .mel_profile import VoiceProfile
 from .mel_reactions import Reactions, select
+from .mel_release import Release
 from .mel_stream import StreamingSynth
 from .ru_front import RussianFront
 
@@ -114,6 +115,7 @@ class DesktopVoice:
         expressive=True,
         fluent=True,
         diction=True,
+        word_release=True,
     ):
         front = ArticulatedFront if articulation else RussianFront
         self.front = front(base / "accent.bin")
@@ -148,6 +150,11 @@ class DesktopVoice:
         self.diction = (
             Diction.load(base / "voice_diction.npz", self.identity)
             if diction and self.dialogue
+            else None
+        )
+        self.word_release = (
+            Release.load(base / "voice_release.npz", self.identity)
+            if self.diction and word_release
             else None
         )
         self.expression = (
@@ -257,6 +264,7 @@ class DesktopVoice:
             connected=self.connected,
             fluent=self.fluent,
             diction=self.diction,
+            word_release=self.word_release,
             automatic=automatic,
             acting_code=acting_code,
             explicit="+" in text or "\u0301" in text,

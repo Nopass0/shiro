@@ -10,6 +10,7 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass
 from pathlib import Path
+from typing import ClassVar
 
 import numpy as np
 
@@ -52,7 +53,11 @@ def locate(plain):
 
 
 @dataclass(frozen=True)
-class Diction:
+class WordResidual:
+    """Checked position-dependent adapter shared by the cl15 word profiles."""
+
+    version: ClassVar[str]
+    words: ClassVar[tuple[str, ...]]
     source: str
     delta: np.ndarray
     centre: np.ndarray
@@ -61,10 +66,11 @@ class Diction:
     def __post_init__(self):
         if not re.fullmatch("[0-9a-f]{64}", self.source):
             raise ValueError("invalid diction source")
+        rows = sum(map(len, self.words))
         for array, shape, limit in (
-            (self.delta, (ROWS, 256), 1.75),
-            (self.centre, (ROWS, 256), 8),
-            (self.frames, (ROWS,), 24),
+            (self.delta, (rows, 256), 1.75),
+            (self.centre, (rows, 256), 8),
+            (self.frames, (rows,), 24),
         ):
             if (
                 array.shape != shape
@@ -81,12 +87,17 @@ class Diction:
             return None
         with np.load(path, allow_pickle=False) as z:
             if (
-                z["version"].item() != VERSION
+                z["version"].item() != cls.version
                 or z["source"].item() != source
-                or tuple(z["words"].tolist()) != WORDS
+                or tuple(z["words"].tolist()) != cls.words
             ):
                 return None
             return cls(source, z["delta"], z["centre"], z["frames"])
+
+
+class Diction(WordResidual):
+    version = VERSION
+    words = WORDS
 
     def encode(self, text, style, enc, x):
         plain = text.replace("+", "")
