@@ -1,0 +1,81 @@
+{
+  "n_fit": 1577,
+  "n_dev": 213,
+  "positive_fit": 538,
+  "missing_fit": 693,
+  "missing_dev": 100,
+  "before": {
+    "correct": 62,
+    "wrong": 51,
+    "missing_target_wrong": 100,
+    "merit": -291
+  },
+  "models": [
+    {
+      "optimizer": "shira",
+      "seed": 366731,
+      "epoch": 18,
+      "cut": 0.74,
+      "dev": {
+        "correct": 25,
+        "wrong": 4,
+        "missing_target_wrong": 1,
+        "merit": 11
+      },
+      "state_bytes": 1266
+    },
+    {
+      "optimizer": "adamw",
+      "seed": 366731,
+      "epoch": 30,
+      "cut": 0.8,
+      "dev": {
+        "correct": 24,
+        "wrong": 4,
+        "missing_target_wrong": 1,
+        "merit": 10
+      },
+      "state_bytes": 3736
+    },
+    {
+      "optimizer": "shira",
+      "seed": 15801,
+      "epoch": 22,
+      "cut": 0.72,
+      "dev": {
+        "correct": 25,
+        "wrong": 4,
+        "missing_target_wrong": 1,
+        "merit": 11
+      },
+      "state_bytes": 1266
+    },
+    {
+      "optimizer": "adamw",
+      "seed": 15801,
+      "epoch": 3,
+      "cut": 0.82,
+      "dev": {
+        "correct": 11,
+        "wrong": 1,
+        "missing_target_wrong": 0,
+        "merit": 8
+      },
+      "state_bytes": 3736
+    }
+  ],
+  "winner": {
+    "optimizer": "shira",
+    "seed": 366731,
+    "epoch": 18,
+    "cut": 0.74,
+    "dev": {
+      "correct": 25,
+      "wrong": 4,
+      "missing_target_wrong": 1,
+      "merit": 11
+    },
+    "state_bytes": 1266
+  },
+  "digest": "37fa35848bd7aa72a7da4a13f7e3cca0b2fb23d9af2ec3889c9f9ab4d2ab618c"
+}

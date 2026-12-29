@@ -4,6 +4,8 @@
 mod focus;
 #[path = "../src/reader/index.rs"]
 mod index;
+#[path = "../src/reader/judge.rs"]
+mod judge;
 #[path = "../src/reader/rank.rs"]
 mod rank;
 #[path = "../src/reader/span.rs"]

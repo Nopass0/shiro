@@ -32,7 +32,7 @@ fn main() -> std::io::Result<()> {
         let (row, base) = (&txt[a.clone()], a.start);
         if inspect {
             let t = std::time::Instant::now();
-            let result = span::value(q, row);
+            let result = span::proposal(q, row).map(|(r, _)| r);
             let us = t.elapsed().as_secs_f64() * 1e6;
             let (first, last) = result
                 .map(|r| (r.start + base, r.end + base))
@@ -57,6 +57,8 @@ fn main() -> std::io::Result<()> {
             }
         }
     }
-    eprintln!("Yielded {total} spans in {n}/{count} rows");
+    if !inspect {
+        eprintln!("Yielded {total} spans in {n}/{count} rows");
+    }
     out.flush()
 }

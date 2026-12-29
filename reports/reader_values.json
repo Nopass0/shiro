@@ -1,0 +1,399 @@
+{
+  "model_sha256": "0a4f8b9d6acd0b0fd7edfdd62f49b279e43cb6a1c1e4bd53731f9a8ff83769b6",
+  "params": 3889,
+  "normalization": "lowercase, unstressed, yo=e, word and decimal tokens in order",
+  "known_row": {
+    "articles": {
+      "n": 812,
+      "answered": 136,
+      "exact": 110,
+      "incorrect": 26,
+      "abstained": 676,
+      "precision": 0.80882,
+      "recall_over_all": 0.13547,
+      "span_only_us": {
+        "p50": 424.711,
+        "p95": 1506.66915,
+        "p99": 3183.95109,
+        "max": 6086.177
+      },
+      "sentences": 812,
+      "absent_value": {
+        "n": 0,
+        "answered": 0,
+        "exact": 0,
+        "incorrect": 0,
+        "abstained": 0,
+        "precision": null,
+        "recall_over_all": null
+      }
+    },
+    "tickets": {
+      "n": 832,
+      "answered": 496,
+      "exact": 452,
+      "incorrect": 44,
+      "abstained": 336,
+      "precision": 0.91129,
+      "recall_over_all": 0.54327,
+      "span_only_us": {
+        "p50": 76.045,
+        "p95": 161.46,
+        "p99": 300.57051,
+        "max": 2824.123
+      },
+      "sentences": 832,
+      "absent_value": {
+        "n": 0,
+        "answered": 0,
+        "exact": 0,
+        "incorrect": 0,
+        "abstained": 0,
+        "precision": null,
+        "recall_over_all": null
+      },
+      "tasks": {
+        "accepted": {
+          "n": 57,
+          "answered": 57,
+          "exact": 27,
+          "incorrect": 30,
+          "abstained": 0,
+          "precision": 0.47368,
+          "recall_over_all": 0.47368
+        },
+        "ask": {
+          "n": 30,
+          "answered": 30,
+          "exact": 26,
+          "incorrect": 4,
+          "abstained": 0,
+          "precision": 0.86667,
+          "recall_over_all": 0.86667
+        },
+        "code": {
+          "n": 152,
+          "answered": 0,
+          "exact": 0,
+          "incorrect": 0,
+          "abstained": 152,
+          "precision": null,
+          "recall_over_all": 0.0
+        },
+        "date": {
+          "n": 54,
+          "answered": 23,
+          "exact": 23,
+          "incorrect": 0,
+          "abstained": 31,
+          "precision": 1.0,
+          "recall_over_all": 0.42593
+        },
+        "date_old": {
+          "n": 25,
+          "answered": 25,
+          "exact": 25,
+          "incorrect": 0,
+          "abstained": 0,
+          "precision": 1.0,
+          "recall_over_all": 1.0
+        },
+        "debt": {
+          "n": 48,
+          "answered": 48,
+          "exact": 48,
+          "incorrect": 0,
+          "abstained": 0,
+          "precision": 1.0,
+          "recall_over_all": 1.0
+        },
+        "got": {
+          "n": 19,
+          "answered": 19,
+          "exact": 17,
+          "incorrect": 2,
+          "abstained": 0,
+          "precision": 0.89474,
+          "recall_over_all": 0.89474
+        },
+        "keep": {
+          "n": 58,
+          "answered": 0,
+          "exact": 0,
+          "incorrect": 0,
+          "abstained": 58,
+          "precision": null,
+          "recall_over_all": 0.0
+        },
+        "left": {
+          "n": 17,
+          "answered": 17,
+          "exact": 17,
+          "incorrect": 0,
+          "abstained": 0,
+          "precision": 1.0,
+          "recall_over_all": 1.0
+        },
+        "owner": {
+          "n": 148,
+          "answered": 110,
+          "exact": 110,
+          "incorrect": 0,
+          "abstained": 38,
+          "precision": 1.0,
+          "recall_over_all": 0.74324
+        },
+        "paid": {
+          "n": 47,
+          "answered": 47,
+          "exact": 47,
+          "incorrect": 0,
+          "abstained": 0,
+          "precision": 1.0,
+          "recall_over_all": 1.0
+        },
+        "place": {
+          "n": 44,
+          "answered": 0,
+          "exact": 0,
+          "incorrect": 0,
+          "abstained": 44,
+          "precision": null,
+          "recall_over_all": 0.0
+        },
+        "prev": {
+          "n": 22,
+          "answered": 13,
+          "exact": 10,
+          "incorrect": 3,
+          "abstained": 9,
+          "precision": 0.76923,
+          "recall_over_all": 0.45455
+        },
+        "sent": {
+          "n": 26,
+          "answered": 26,
+          "exact": 26,
+          "incorrect": 0,
+          "abstained": 0,
+          "precision": 1.0,
+          "recall_over_all": 1.0
+        },
+        "ship_day": {
+          "n": 27,
+          "answered": 23,
+          "exact": 23,
+          "incorrect": 0,
+          "abstained": 4,
+          "precision": 1.0,
+          "recall_over_all": 0.85185
+        },
+        "start": {
+          "n": 58,
+          "answered": 58,
+          "exact": 53,
+          "incorrect": 5,
+          "abstained": 0,
+          "precision": 0.91379,
+          "recall_over_all": 0.91379
+        }
+      }
+    },
+    "contrasts": {
+      "n": 1080,
+      "answered": 770,
+      "exact": 736,
+      "incorrect": 34,
+      "abstained": 310,
+      "precision": 0.95584,
+      "recall_over_all": 0.68148,
+      "span_only_us": {
+        "p50": 150.8325,
+        "p95": 376.5951,
+        "p99": 812.98064,
+        "max": 6345.288
+      },
+      "sentences": 1080,
+      "absent_value": {
+        "n": 175,
+        "answered": 0,
+        "exact": 0,
+        "incorrect": 0,
+        "abstained": 175,
+        "precision": null,
+        "recall_over_all": 0.0
+      },
+      "tasks": {
+        "distract": {
+          "n": 79,
+          "answered": 0,
+          "exact": 0,
+          "incorrect": 0,
+          "abstained": 79,
+          "precision": null,
+          "recall_over_all": 0.0
+        },
+        "none": {
+          "n": 96,
+          "answered": 0,
+          "exact": 0,
+          "incorrect": 0,
+          "abstained": 96,
+          "precision": null,
+          "recall_over_all": 0.0
+        },
+        "now_pair": {
+          "n": 240,
+          "answered": 207,
+          "exact": 207,
+          "incorrect": 0,
+          "abstained": 33,
+          "precision": 1.0,
+          "recall_over_all": 0.8625
+        },
+        "old_pair": {
+          "n": 240,
+          "answered": 240,
+          "exact": 240,
+          "incorrect": 0,
+          "abstained": 0,
+          "precision": 1.0,
+          "recall_over_all": 1.0
+        },
+        "person": {
+          "n": 57,
+          "answered": 0,
+          "exact": 0,
+          "incorrect": 0,
+          "abstained": 57,
+          "precision": null,
+          "recall_over_all": 0.0
+        },
+        "prior": {
+          "n": 69,
+          "answered": 34,
+          "exact": 0,
+          "incorrect": 34,
+          "abstained": 35,
+          "precision": 0.0,
+          "recall_over_all": 0.0
+        },
+        "received": {
+          "n": 74,
+          "answered": 74,
+          "exact": 74,
+          "incorrect": 0,
+          "abstained": 0,
+          "precision": 1.0,
+          "recall_over_all": 1.0
+        },
+        "sum": {
+          "n": 79,
+          "answered": 79,
+          "exact": 79,
+          "incorrect": 0,
+          "abstained": 0,
+          "precision": 1.0,
+          "recall_over_all": 1.0
+        },
+        "time": {
+          "n": 74,
+          "answered": 64,
+          "exact": 64,
+          "incorrect": 0,
+          "abstained": 10,
+          "precision": 1.0,
+          "recall_over_all": 0.86486
+        },
+        "title": {
+          "n": 72,
+          "answered": 72,
+          "exact": 72,
+          "incorrect": 0,
+          "abstained": 0,
+          "precision": 1.0,
+          "recall_over_all": 1.0
+        }
+      },
+      "pairs": {
+        "count": 240,
+        "both_exact": 207,
+        "any_wrong": 0,
+        "any_abstained": 33
+      }
+    }
+  },
+  "whole_file": {
+    "io": {
+      "index": {
+        "bytes": 6711777,
+        "lines": 6490,
+        "pages": 1328,
+        "retained_bytes": 34907320,
+        "build_ms": 1438.49446,
+        "cached": true
+      },
+      "queries": 812,
+      "ms": {
+        "p50": 4.49174,
+        "p95": 10.92317,
+        "p99": 20.4078,
+        "max": 387.91285
+      },
+      "ge50": 4,
+      "bytes_read": {
+        "p50": 4612.5,
+        "p95": 9203.35,
+        "p99": 18214.01,
+        "max": 38629.0
+      },
+      "target_in_first": 543,
+      "target_in_first_five": 660,
+      "negative_cases": 0,
+      "correct_empty": 0
+    },
+    "sentence": {
+      "correct_line_and_exact_substring_by_rank": [
+        413,
+        52,
+        14,
+        15,
+        3
+      ],
+      "first": 413,
+      "top_five": 497,
+      "high_softmax_first": 458,
+      "high_softmax_first_correct": 290
+    },
+    "first_answer": {
+      "n": 812,
+      "answered": 126,
+      "exact": 82,
+      "incorrect": 44,
+      "abstained": 686,
+      "precision": 0.65079,
+      "recall_over_all": 0.10099
+    },
+    "first_strong_sentence_answer": {
+      "n": 812,
+      "answered": 94,
+      "exact": 64,
+      "incorrect": 30,
+      "abstained": 718,
+      "precision": 0.68085,
+      "recall_over_all": 0.07882
+    },
+    "first_wrong_row_offers": 30,
+    "first_five_exact": 95,
+    "all_offers": {
+      "n": 563,
+      "answered": 563,
+      "exact": 95,
+      "incorrect": 468,
+      "abstained": 0,
+      "precision": 0.16874,
+      "recall_over_all": 0.16874
+    },
+    "byte_offsets_verified": 563
+  }
+}

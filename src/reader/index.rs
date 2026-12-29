@@ -463,7 +463,7 @@ impl Index {
             }
             candidates.sort_by(|a, b| b.hit.score.total_cmp(&a.hit.score));
         }
-        for pick in candidates.iter().take(N) {
+        for (rank, pick) in candidates.iter().take(N).enumerate() {
             cancelled(stop)?;
             buf.resize(pick.bytes, 0);
             at(file, pick.offset, &mut buf)?;
@@ -482,6 +482,7 @@ impl Index {
                 // Never cross a line, and keep even a pathological query/snippet bounded.
                 super::focus::choose(query, text).filter(|(a, _)| a.len() <= 1200)
             };
+            let confidence = highlight.as_ref().map_or(0., |(_, p)| *p);
             let (start, end, sentence, strong) = match highlight {
                 Some((span, p)) => (span.start, span.end, true, p >= 0.80),
                 None => (span.at, span.end, false, false),
@@ -498,9 +499,15 @@ impl Index {
                 .char_indices()
                 .nth(275)
                 .map_or(text.len(), |(i, _)| end + i);
-            let value = if sentence {
-                super::span::value(query, &text[start..end])
-                    .map(|s| (start - left + s.start, start - left + s.end))
+            let value = if sentence && rank == 0 {
+                let excerpt = &text[start..end];
+                super::span::proposal(query, excerpt).and_then(|(s, p)| {
+                    let rivals = candidates.iter().skip(1).map(|x| x.hit.score);
+                    let f = super::judge::features(&q, &pick.hit, rivals, excerpt, confidence, p);
+                    let support = super::judge::probability(&f);
+                    (support >= super::judge::CUT)
+                        .then_some((start - left + s.start, start - left + s.end))
+                })
             } else {
                 None
             };

@@ -1074,12 +1074,12 @@ mod tests {
 }
 
 pub const CUT: f32 = 0.725;
-pub fn value(query: &str, text: &str) -> Option<Range<usize>> {
+pub fn proposal(query: &str, text: &str) -> Option<(Range<usize>, f32)> {
     const MODEL: &[u8; 4 * N] = include_bytes!("../../models/reader-span.bin");
     static CACHE: std::sync::OnceLock<[f32; N]> = std::sync::OnceLock::new();
     let w = CACHE.get_or_init(|| {
         std::array::from_fn(|i| f32::from_le_bytes(MODEL[i * 4..4 * i + 4].try_into().unwrap()))
     });
     let (span, confidence) = select(query, text, w)?;
-    (confidence >= CUT).then_some(span)
+    (confidence >= CUT).then_some((span, confidence))
 }
