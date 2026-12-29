@@ -214,6 +214,7 @@ impl Sheet {
             }
             if let Some(report)=self.saved.as_mut(){
                 draft=report.ui(ui,&mut self.status);
+                self.editor_ctx=report.preview.then(||ctx.clone());
                 return;
             }
             if let Some(file) = self.retry.as_ref() {

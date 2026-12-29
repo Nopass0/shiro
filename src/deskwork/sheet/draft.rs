@@ -4,12 +4,25 @@ use super::*;
 use crate::theme::*;
 use egui::*;
 
+pub(super) fn editor_ids() -> [Id; 2] {
+    [Id::new("local-audit-subject"), Id::new("local-audit-body")]
+}
+
+pub(super) fn clear_editors(ctx: &Context) {
+    // История Ctrl+Z у TextEdit привязана к виджету и без очистки
+    // переживает замену строк в приложении.
+    for id in editor_ids() {
+        ctx.memory_mut(|m| m.surrender_focus(id));
+        ctx.data_mut(|data| data.remove::<egui::text_edit::TextEditState>(id));
+    }
+}
+
 pub(super) struct Report {
     pub(super) book: Published,
     pub(super) audit: Vec<u8>,
     pub(super) letter: Letter,
     pub(super) details: bool,
-    preview: bool,
+    pub(super) preview: bool,
     headers: Vec<String>,
     rows: usize,
     labels: Vec<String>,
@@ -123,6 +136,7 @@ impl Report {
             return false;
         }
         ui.add_space(3.);
+        let [subject_id, body_id] = editor_ids();
         card(PANEL,12).show(ui,|ui| {
             ui.set_min_width(ui.available_width());
             ui.horizontal_wrapped(|ui| {
@@ -131,11 +145,11 @@ impl Report {
                 ui.label(text("Получатель не задан",13.,MUTE));
             });
             ui.add_space(3.);
-            ui.add(TextEdit::singleline(&mut self.letter.subject).desired_width(f32::INFINITY)
+            ui.add(TextEdit::singleline(&mut self.letter.subject).id(subject_id).desired_width(f32::INFINITY)
                 .hint_text("Тема письма").char_limit(125));
             ui.add_space(3.);
             ScrollArea::vertical().id_salt("mail-body").max_height(198.).auto_shrink([false,true]).show(ui,|ui|{
-                ui.add(TextEdit::multiline(&mut self.letter.body)
+                ui.add(TextEdit::multiline(&mut self.letter.body).id(body_id)
                     .desired_width(f32::INFINITY).desired_rows(6).hint_text("Текст письма").char_limit(3000));
             });
             ui.add_space(4.);
@@ -157,6 +171,7 @@ impl Report {
             ui.horizontal_wrapped(|ui| {
                 create=ui.add_enabled_ui(valid,|ui|primary(ui,"Сохранить черновик EML")).inner;
                 if key(ui,"Свернуть",false) {
+                    clear_editors(ui.ctx());
                     self.preview=false;
                     self.details=false;
                     create=false;

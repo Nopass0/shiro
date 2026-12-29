@@ -214,7 +214,7 @@ impl Snapshot {
         let expected: [u8; 32] = Sha256::digest(bytes).into();
         stop.check()?;
         global.check()?;
-        write_exclusive(&output, |file| {
+        let written = write_exclusive(&output, |file| {
             for chunk in bytes.chunks(65536) {
                 stop.check()?;
                 global.check()?;
@@ -235,11 +235,25 @@ impl Snapshot {
             }
             global.check()?;
             stop.check()?;
-            Ok(Published {
-                original: self.clone(),
-                book: recorded,
-                message,
-            })
+            Ok(recorded)
+        })?;
+        // Windows может обновить время изменения при закрытии последнего
+        // дескриптора записи. Для письма запоминаем уже закрытую книгу.
+        let changed="Книга записана, но её не удалось открыть повторно. Проверь файл в папке «Сверка Shiro».";
+        let mut stored = source(&output).map_err(|_| changed)?;
+        let book = stream(&mut stored, None, stop).map_err(|_| changed)?;
+        if book.file_id != written.file_id
+            || book.bytes != written.bytes
+            || book.digest != written.digest
+        {
+            return Err(changed.into());
+        }
+        global.check()?;
+        stop.check()?;
+        Ok(Published {
+            original: self.clone(),
+            book,
+            message,
         })
     }
 }

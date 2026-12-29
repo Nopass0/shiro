@@ -401,17 +401,24 @@ pub(super) struct Sheet {
     retry: Option<Candidate>,
     preview: Option<Check>,
     saved: Option<Report>,
+    editor_ctx: Option<Context>,
     written: Option<(PathBuf, PathBuf)>,
     status: String,
     next: Option<PathBuf>,
 }
 
 impl Sheet {
+    fn clear_editors(&mut self) {
+        if let Some(ctx) = self.editor_ctx.take() {
+            draft::clear_editors(&ctx);
+        }
+    }
     pub(super) fn active(&self) -> bool {
         self.job.is_some()
     }
     pub(super) fn stop(&mut self) {
         self.stop.stop();
+        self.clear_editors();
         self.preview = None;
         self.retry = None;
         self.csv = Csv::default();
@@ -426,6 +433,7 @@ impl Sheet {
         if self.job.is_some() || self.global.stopped() {
             return;
         }
+        self.clear_editors();
         self.preview = None;
         self.retry = None;
         if matches!(action, Action::Pick | Action::Dropped(_)) {
@@ -459,6 +467,7 @@ impl Sheet {
     }
 
     fn drop_input(&mut self, ctx: &Context, files: &[egui::DroppedFile]) {
+        self.clear_editors();
         self.expanded = true;
         self.preview = None;
         self.retry = None;
@@ -509,6 +518,7 @@ impl Sheet {
         }
         self.global = halt.clone();
         if self.root != root {
+            self.clear_editors();
             self.root = root.to_owned();
             self.preview = None;
             self.retry = None;

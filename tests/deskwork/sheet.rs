@@ -292,6 +292,10 @@ fn sheet_runtime_drag_preview_and_save() {
     let compose = draw(&ctx, &mut app, size, vec![]);
     text_rect(&compose, "Получатель не задан");
     text_rect(&compose, "Без отправки");
+    let editors = draft::editor_ids();
+    assert!(editors
+        .iter()
+        .all(|id| egui::TextEdit::load_state(&ctx, *id).is_some()));
     let report = app.work.sheet.saved.as_ref().unwrap();
     assert!(!report.details);
     assert!(report.letter.body.contains("99,10"));
@@ -308,6 +312,9 @@ fn sheet_runtime_drag_preview_and_save() {
     );
     let finished = wait(&mut app);
     text_rect(&finished, "Книга и черновик проверены");
+    assert!(editors
+        .iter()
+        .all(|id| egui::TextEdit::load_state(&ctx, *id).is_none()));
     let bytes = fs::read(&message).unwrap();
     let restored = Letter::verify(&bytes, "Сверка.xlsx", &audit).unwrap();
     assert!(body == restored);
