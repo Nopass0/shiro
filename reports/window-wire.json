@@ -1,0 +1,114 @@
+{
+  "revision": "2416837",
+  "scope": "One monochrome synthetic delivery table. Alternating requests, one warm-up pair for each format. Times in [pipe round-trip, camera worker] ms. Excludes host-side encoding and desktop capture.",
+  "wine_exe_sha256": "51fee11474f9ba97c36140b98b11880ad92fcff044c76fe445d119cf9b890ebd",
+  "wine_inventory_sha256": "2101ac898c344ba194825184b2e7334379b7cb57cfdd3167ac005b624b5762cc",
+  "wine": {
+    "rounds": 16,
+    "wire_bytes": {
+      "rgb": 3070080,
+      "gray": 1023360
+    },
+    "ms": {
+      "gray_fresh": {
+        "median": [
+          311.31,
+          295.5
+        ],
+        "p95": [
+          1032.05,
+          1008.75
+        ]
+      },
+      "gray_repeat": {
+        "median": [
+          16.26,
+          0.0
+        ],
+        "p95": [
+          30.0,
+          0.0
+        ]
+      },
+      "rgb_fresh": {
+        "median": [
+          340.42,
+          315.0
+        ],
+        "p95": [
+          1050.43,
+          1017.25
+        ]
+      },
+      "rgb_repeat": {
+        "median": [
+          45.66,
+          16.0
+        ],
+        "p95": [
+          67.97,
+          32.25
+        ]
+      }
+    }
+  },
+  "linux": {
+    "rounds": 16,
+    "wire_bytes": {
+      "rgb": 3070080,
+      "gray": 1023360
+    },
+    "ms": {
+      "gray_fresh": {
+        "median": [
+          223.24,
+          218.5
+        ],
+        "p95": [
+          429.03,
+          364.0
+        ]
+      },
+      "gray_repeat": {
+        "median": [
+          11.65,
+          7.0
+        ],
+        "p95": [
+          18.94,
+          9.0
+        ]
+      },
+      "rgb_fresh": {
+        "median": [
+          249.66,
+          233.0
+        ],
+        "p95": [
+          1221.04,
+          1202.0
+        ]
+      },
+      "rgb_repeat": {
+        "median": [
+          31.58,
+          16.0
+        ],
+        "p95": [
+          136.81,
+          85.0
+        ]
+      }
+    }
+  },
+  "color_fallback_all_channels_not_equal": {
+    "WinDeskGround-test": {
+      "frames": 216,
+      "rgb24": 216
+    },
+    "ScreenSpot-v2-Windows": {
+      "frames": 131,
+      "rgb24": 131
+    }
+  }
+}
