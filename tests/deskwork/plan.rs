@@ -177,3 +177,151 @@ fn proposal_fits_small_client_screen_before_execution() {
         assert!(!app.work.in_progress());
     }
 }
+
+fn say(app: &mut crate::App, n: u64, text: &str) {
+    use std::sync::atomic::Ordering;
+    app.state.mic = true;
+    app.sound.generation.store(2, Ordering::Release);
+    app.audio_event(json!({"generation":2,"event":"voicing","id":n}));
+    app.audio_event(json!({"generation":2,"event":"heard","id":n,"text":text}));
+}
+
+#[test]
+fn two_adjacent_voice_turns_renew_proposal_and_older_response_cannot_win() {
+    let (_ctx, mut app) = fixture(Page::Deskwork);
+    let first = "учебная почта проверь сумму по районам";
+    let extra = "подготовь записку и черновик если сумма больше семисот тысяч";
+    say(&mut app, 2, first);
+    let msg = app.work.tick(true).unwrap();
+    assert_eq!(msg["text"], first);
+    say(&mut app, 3, extra);
+    let second = app.work.tick(true).unwrap();
+    assert_eq!(second["text"], format!("{first} {extra}"));
+    assert_eq!(second["seq"], 2);
+    app.work.receive(&answer(1));
+    assert!(app.work.pending.is_some() && app.work.proposed().is_none());
+    app.work.receive(&answer(2));
+    assert!(app.work.proposed().is_some());
+    say(&mut app, 4, "не пиши ответ");
+    assert!(app.work.proposed().is_none());
+    let third = app.work.tick(true).unwrap();
+    assert_eq!(third["text"], format!("{first} {extra} не пиши ответ"));
+    assert_eq!(third["seq"], 3);
+}
+
+#[test]
+fn late_typed_or_foreign_followup_does_not_change_the_proposal() {
+    for scenario in 0..8 {
+        let (_ctx, mut app) = fixture(Page::Deskwork);
+        let first = "учебная почта учитывай заказы";
+        say(&mut app, 1, first);
+        app.work.tick(true).unwrap();
+        app.work.receive(&answer(1));
+        match scenario {
+            0 => app.ask("подготовь записку", false),
+            1 => say(&mut app, 2, "а сколько сейчас времени"),
+            2 => say(&mut app, 3, "подготовь записку"),
+            3 => {
+                app.work.outline.dictation.as_mut().unwrap().end -= Duration::from_secs(2);
+                say(&mut app, 2, "подготовь записку");
+            }
+            4 => {
+                app.work.finish_dictation();
+                say(&mut app, 2, "включи сумму");
+            }
+            5 => say(&mut app, 2, "и сколько было заказов"),
+            6 => say(&mut app, 2, "и как готовить записку"),
+            _ => say(&mut app, 2, "учебная почта сверь сумму"),
+        }
+        assert_eq!(app.work.outline.input, first);
+        assert!(
+            app.work.proposed().is_some() && !app.work.in_progress(),
+            "{scenario}"
+        );
+    }
+}
+
+#[test]
+fn test_transcript_window_does_not_outlive_an_incomplete_turn() {
+    for i in 0..4 {
+        let (_ctx, mut app) = fixture(Page::Deskwork);
+        say(&mut app, 8, "учебная почта проверь заказы");
+        app.work.tick(true).unwrap();
+        if i % 2 == 0 {
+            app.work.receive(&answer(1));
+            assert!(app.work.proposed().is_some());
+        }
+        app.audio_event(json!({"generation":2,"event":"voicing","id":9}));
+        if i < 2 {
+            app.audio_event(json!({"generation":2,"event":"incomplete","id":9}));
+        } else {
+            app.work
+                .outline
+                .dictation
+                .as_mut()
+                .unwrap()
+                .next
+                .as_mut()
+                .unwrap()
+                .1 -= Duration::from_secs(26);
+            app.work.expire_dictation();
+        }
+        app.work.receive(&answer(1));
+        assert!(app.work.outline.dictation.is_none());
+        assert!(app.work.proposed().is_none() && app.work.pending.is_none());
+        assert!(app.work.notice.contains("Продолжение"));
+        say(&mut app, 10, "подготовь записку");
+        assert_eq!(app.work.outline.input, "учебная почта проверь заказы");
+    }
+}
+
+#[test]
+fn followup_requiring_external_send_invalidate_previous_pending_plan() {
+    for followup in ["отправь письмо", "вышли", "перешли его", "разошли клиентам"]
+    {
+        let (_ctx, mut app) = fixture(Page::Deskwork);
+        say(&mut app, 1, "учебная почта проверь заказы");
+        app.work.tick(true).unwrap();
+        app.work.receive(&answer(1));
+        say(&mut app, 2, followup);
+        assert!(app.work.proposed().is_none());
+        let pending = app.work.tick(true).unwrap();
+        assert_eq!(pending["seq"], 2);
+        assert!(app.work.outline.input.ends_with(followup));
+    }
+}
+
+#[test]
+fn replay_duplex_events_at_observed_pauses_preserves_requested_words() {
+    let trace: Value =
+        serde_json::from_str(include_str!("../../reports/office-request-turns-dev.json")).unwrap();
+    for item in trace["samples"].as_array().unwrap() {
+        let (_ctx, mut app) = fixture(Page::Deskwork);
+        let mut previous = None;
+        let mut said = vec![];
+        for e in item["events"].as_array().unwrap() {
+            let offset = e["offset_ms"].as_u64().unwrap();
+            if e["event"] == "voicing" {
+                if let Some(t) = previous {
+                    app.work.outline.dictation.as_mut().unwrap().end -=
+                        Duration::from_millis(offset - t);
+                }
+            }
+            let mut event = e.clone();
+            event["generation"] = json!(2);
+            app.state.mic = true;
+            app.sound
+                .generation
+                .store(2, std::sync::atomic::Ordering::Release);
+            app.audio_event(event);
+            if e["event"] == "heard" {
+                previous = Some(offset);
+                said.push(e["text"].as_str().unwrap());
+                let msg = app.work.tick(true).unwrap();
+                assert_eq!(msg["text"], said.join(" "));
+                assert_eq!(msg["op"], "office_plan");
+                assert!(app.work.rehearsal.is_none() && !app.work.edge.active());
+            }
+        }
+    }
+}

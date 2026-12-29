@@ -86,9 +86,9 @@ impl Condition {
             Relation::Eq => n == self.value,
         };
         let outcome = if ok {
-            "Готовлю черновик."
+            "Условие выполнено."
         } else {
-            "Черновик не нужен."
+            "Условие не выполнено."
         };
         (
             ok,
@@ -199,6 +199,22 @@ struct Dictation {
 
 fn continuation(key: &str) -> bool {
     let first = key.split_whitespace().next().unwrap_or("");
+    if key.split_whitespace().any(|word| {
+        matches!(
+            word,
+            "когда" | "почему" | "сколько" | "как" | "зачем" | "что" | "где"
+        )
+    }) {
+        return false;
+    }
+    if matches!(
+        first,
+        "отправь" | "вышли" | "перешли" | "отошли" | "пошли" | "разошли"
+    ) {
+        // Передать потенциально опасное продолжение на полный повторный
+        // разбор. Старый план нельзя подтвердить в обход отказа.
+        return true;
+    }
     let command = matches!(
         first,
         "не" | "ни"
@@ -281,7 +297,7 @@ fn addressed(key: &str) -> bool {
 impl crate::App {
     pub(crate) fn route_office(&mut self, text: &str, key: &str, spoken: bool) -> bool {
         if text.contains('?') {
-            self.work.finish_dictation();
+            self.work.outline.dictation = None;
             return false;
         }
         if matches!(
@@ -296,7 +312,8 @@ impl crate::App {
         if spoken && continuation(key) && self.work.extend_dictation(self.state.closed_turn, text) {
             return true;
         }
-        self.work.finish_dictation();
+        // Посторонний запрос не меняет существующее предложение.
+        self.work.outline.dictation = None;
         if !addressed(key) && !(spoken && matches!(key, "учебная почта" | "учебная смена"))
         {
             return false;
@@ -316,7 +333,31 @@ impl crate::App {
 }
 impl Deskwork {
     pub(crate) fn finish_dictation(&mut self) {
-        self.outline.dictation = None;
+        if self
+            .outline
+            .dictation
+            .take()
+            .is_some_and(|d| d.next.is_some())
+        {
+            if self.pending.as_ref().is_some_and(|p| p.op == "office_plan") {
+                self.pending = None;
+            }
+            self.outline.plan = None;
+            self.outline.scheduled = false;
+            self.notice =
+                "Продолжение не распознано. Проверь текст перед повторным разбором.".into();
+        }
+    }
+    fn expire_dictation(&mut self) {
+        if self
+            .outline
+            .dictation
+            .as_ref()
+            .and_then(|d| d.next)
+            .is_some_and(|(_, at)| at.elapsed() >= Duration::from_secs(25))
+        {
+            self.finish_dictation();
+        }
     }
     pub(crate) fn office_voice_start(&mut self, turn: u64) {
         if let Some(d) = &mut self.outline.dictation {
@@ -332,6 +373,7 @@ impl Deskwork {
         }
     }
     fn extend_dictation(&mut self, turn: u64, text: &str) -> bool {
+        self.expire_dictation();
         let Some(d) = self.outline.dictation.as_mut() else {
             return false;
         };
@@ -347,9 +389,9 @@ impl Deskwork {
         self.outline.plan = None;
         self.outline.scheduled = false;
         if self.outline.input.chars().count() + text.chars().count() + 1 > 480 {
+            self.finish_dictation();
             self.notice =
                 "Диктовка длиннее 480 символов. Проверь текст перед новым разбором.".into();
-            self.finish_dictation();
             return true;
         }
         self.outline.input.push(' ');
@@ -434,6 +476,7 @@ impl Deskwork {
         Ok(())
     }
     pub(super) fn plan_ui(&mut self, ui: &mut Ui, free: bool) -> Option<Value> {
+        self.expire_dictation();
         let mut msg = None;
         egui::ScrollArea::vertical().id_salt("office-outline").auto_shrink([false,false]).show(ui,|ui|{
             ui.horizontal_wrapped(|ui|{
@@ -455,6 +498,7 @@ impl Deskwork {
                 ui.add_space(5.);
                 plan.show(ui);
                 let listening=self.outline.dictation.as_ref().is_some_and(|d|d.next.is_some());
+                if listening {ui.label(text("Слушаю продолжение задания…",14.,MINT));}
                 let enabled=!listening&&free&&self.plan_idle()&&self.edge.available()&&self.sheet.available()&&plan.valid(self.edge.seed());
                 ui.horizontal_wrapped(|ui|{
                     if ui.add_enabled_ui(enabled,|ui|primary(ui,"Выполнить в учебной папке")).inner {

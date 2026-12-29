@@ -1,0 +1,122 @@
+{
+  "samples": [
+    {
+      "sha256": "fcaa23302f5990b3cd7ca9e5dca54079c1ca144f064508352027d50f9d0a77a1",
+      "events": [
+        {
+          "event": "voicing",
+          "id": 2,
+          "frame": 16,
+          "overlap": false,
+          "offset_ms": 512
+        },
+        {
+          "event": "heard",
+          "id": 2,
+          "text": "учебная почта проверь сумму по районам",
+          "code": 0,
+          "offset_ms": 3552
+        },
+        {
+          "event": "voicing",
+          "id": 3,
+          "frame": 118,
+          "overlap": false,
+          "offset_ms": 3776
+        },
+        {
+          "event": "heard",
+          "id": 3,
+          "text": "подготовь записку и черновик если сумма больше семисот тысяч",
+          "code": 0,
+          "offset_ms": 7968
+        }
+      ],
+      "cpu_ms": 2293.9,
+      "one_turn": false,
+      "joined": true
+    },
+    {
+      "sha256": "e1e8372cab92d7bcd910b612920d33c8e280ca91448547da08521fed786bc9f8",
+      "events": [
+        {
+          "event": "voicing",
+          "id": 2,
+          "frame": 13,
+          "overlap": false,
+          "offset_ms": 416
+        },
+        {
+          "event": "heard",
+          "id": 2,
+          "text": "учебная почта свер заказа и сумму покажи сводку сделай записку и черновик если сумма больше ста тысяч",
+          "code": 0,
+          "offset_ms": 8224
+        }
+      ],
+      "cpu_ms": 2534.8,
+      "one_turn": true,
+      "joined": true
+    },
+    {
+      "sha256": "12c44726b2598e05215eae007ff0b3f377f9bf084d1f4ec9342099ea23d800df",
+      "events": [
+        {
+          "event": "voicing",
+          "id": 2,
+          "frame": 15,
+          "overlap": false,
+          "offset_ms": 480
+        },
+        {
+          "event": "heard",
+          "id": 2,
+          "text": "учебная почта сверь объем и сумму составь справку бес черновика",
+          "code": 0,
+          "offset_ms": 5408
+        }
+      ],
+      "cpu_ms": 1574.5,
+      "one_turn": true,
+      "joined": true
+    },
+    {
+      "sha256": "27cbc79a2d509dba612703d26736cdc7e8320d780d451b7dd8b7efb786e4f6b0",
+      "events": [
+        {
+          "event": "voicing",
+          "id": 2,
+          "frame": 13,
+          "overlap": false,
+          "offset_ms": 416
+        },
+        {
+          "event": "heard",
+          "id": 2,
+          "text": "учебная почта пересчитай число заявок",
+          "code": 0,
+          "offset_ms": 3360
+        },
+        {
+          "event": "voicing",
+          "id": 3,
+          "frame": 110,
+          "overlap": false,
+          "offset_ms": 3520
+        },
+        {
+          "event": "heard",
+          "id": 3,
+          "text": "непиши ответ",
+          "code": 0,
+          "offset_ms": 4768
+        }
+      ],
+      "cpu_ms": 1325.37,
+      "one_turn": false,
+      "joined": true
+    }
+  ],
+  "correct": 2,
+  "joined": 4
+}

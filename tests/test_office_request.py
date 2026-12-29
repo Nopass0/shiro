@@ -227,3 +227,51 @@ def test_note_selected_fields_only(mask):
 def test_bad_note_inputs(change):
     with pytest.raises(ValueError):
         compose({"group": 1, "project": 7, "fields": 5, "rows": ROWS} | change)
+
+
+@pytest.mark.parametrize(
+    ("phrase", "fields", "mail", "document", "inspect"),
+    [
+        ("сверь объем и сумму составь справку бес черновика", 6, False, True, False),
+        ("пересчитай число заявок непиши ответ", 1, False, False, False),
+        ("проверь сумму и несоздавай записку", 4, False, False, False),
+        (
+            "проверь число заказов неподготовленный ответ не нужен",
+            1,
+            False,
+            False,
+            False,
+        ),
+        ("сверь все показатели черновик ненужен", 7, False, False, False),
+        ("сверь выручку неоткрывай сводку", 4, False, False, False),
+    ],
+)
+def test_voice_negations(phrase, fields, mail, document, inspect, weights):
+    result = plan("учебная почта " + phrase, SEED, weights)
+    assert (
+        result["fields"],
+        result["mail"],
+        result["document"],
+        result["inspect"],
+    ) == (fields, mail, document, inspect)
+
+
+def test_whole_and_split_transcripts_agree(weights):
+    import json
+
+    records = json.loads((ROOT / "reports/office-request-turns-dev.json").read_bytes())
+    pairs = json.loads((ROOT / "reports/office-request-audio.json").read_bytes())
+    for sample, reference in zip(records["samples"], pairs["samples"], strict=True):
+        pieces = [part["text"] for part in sample["events"] if part["event"] == "heard"]
+        assert sample["sha256"] == reference["sha256"]
+        current = plan(" ".join(pieces), 419956091, weights)
+        current.pop("score")
+        assert current == reference["expected"]
+
+
+@pytest.mark.parametrize(
+    "followup", ["отправь письмо", "вышли", "перешли его", "разошли клиентам"]
+)
+def test_second_turn_cannot_authorize_a_send(followup, weights):
+    with pytest.raises(Clarify):
+        plan("учебная почта проверь заказы " + followup, SEED, weights)
