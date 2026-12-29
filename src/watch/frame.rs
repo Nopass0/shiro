@@ -372,11 +372,44 @@ impl Frame {
 
 pub(super) enum Answer {
     Found(Hit),
+    Hint(Bounds, &'static str, f32),
     Blocked(&'static str),
     Absent,
 }
 impl Answer {
+    pub fn hint(value: &Value, frame: &Frame) -> Self {
+        if value["hint"] != true
+            || value["safe"] != false
+            || value["protected"] != false
+            || value["unique"] != false
+            || value["found"] != true
+        {
+            return Self::Absent;
+        }
+        let kind = match value["source"].as_str() {
+            Some("ocr") => "Подпись",
+            Some("glyph") => "Значок",
+            Some("field") => "Поле",
+            _ => return Self::Absent,
+        };
+        let Some(score) = value["confidence"]
+            .as_f64()
+            .filter(|f| (0.0..=1.0).contains(f) && *f > 0.)
+        else {
+            return Self::Absent;
+        };
+        let Ok(bounds) = serde_json::from_value::<Bounds>(value["bbox"].clone()) else {
+            return Self::Absent;
+        };
+        if frame.region(bounds).is_none() {
+            return Self::Absent;
+        }
+        Self::Hint(bounds, kind, score as f32)
+    }
     pub fn read(value: &Value, goal: &str, frame: &Frame) -> Self {
+        if value["hint"] == true {
+            return Self::Blocked("Подсказки доступны только для просмотра.");
+        }
         if value.get("error").is_some_and(|v| !v.is_null() && v != "") {
             return Self::Blocked("Нет достоверного ответа распознавания.");
         }
@@ -403,10 +436,10 @@ impl Answer {
         Self::Found(hit)
     }
     pub fn bounds(&self) -> Option<Bounds> {
-        if let Self::Found(v) = self {
-            Some(v.bounds)
-        } else {
-            None
+        match self {
+            Self::Found(v) => Some(v.bounds),
+            Self::Hint(bounds, ..) => Some(*bounds),
+            _ => None,
         }
     }
 }

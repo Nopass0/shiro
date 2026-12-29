@@ -57,6 +57,17 @@ impl Session {
             None
         } else if let Some(proof) = &self.evidence {
             match &proof.answer {
+                Answer::Hint(bounds, kind, score) => {
+                    ui.label(title(
+                        format!(
+                            "{kind}   ·   оценка {:.0}%   ·   только подсветка",
+                            score * 100.
+                        ),
+                        15.,
+                        AMBER,
+                    ));
+                    Some(*bounds)
+                }
                 Answer::Found(hit) if manual => {
                     ui.label(text(
                         "Вижу кнопку. Открой файл вручную, F10 здесь отключён.",
@@ -90,7 +101,15 @@ impl Session {
                 }
             }
         } else {
-            ui.label(text("Ищу полную подпись. Клик недоступен.", 14., MUTE));
+            ui.label(text(
+                if self.hint {
+                    "Ищу по описанию. Клик недоступен."
+                } else {
+                    "Ищу полную подпись. Клик недоступен."
+                },
+                14.,
+                MUTE,
+            ));
             None
         };
         let fps = self.frames as f32 / self.began.elapsed().as_secs_f32().max(0.25);
@@ -379,9 +398,17 @@ impl Watch {
                     r.editor(ui,&mut self.note,&mut self.permit);
                     if r.goal().is_none()||r.needs_review||target.is_none() {return;}
                 } else {
-                    ui.label(text("Введи точную надпись на кнопке. Буду искать её на свежих кадрах выбранного окна.",14.,INK));
+                    ui.horizontal_wrapped(|ui|{
+                        let old=self.hint;
+                        ui.selectable_value(&mut self.hint,false,"Точная надпись");
+                        ui.selectable_value(&mut self.hint,true,"По описанию");
+                        if self.hint!=old {self.permit=false; self.note.clear();}
+                    });
+                    ui.label(text(if self.hint {
+                        "Опиши поле, подпись или значок. Подсвечу вероятное место в окне."
+                    }else{"Введи точную надпись на кнопке. Буду искать её на свежих кадрах выбранного окна."},14.,INK));
                     if ui.add(TextEdit::singleline(&mut self.query).id(Id::new(SEARCH))
-                        .char_limit(96).desired_width(f32::INFINITY).hint_text("Например, Каталог")).changed() {
+                        .char_limit(96).desired_width(f32::INFINITY).hint_text(if self.hint{"Например, поле поиска"}else{"Например, Каталог"})).changed() {
                         self.permit=false;
                     }
                 }
@@ -400,8 +427,10 @@ impl Watch {
             }
             card(TURQ,10).show(ui,|ui| {
                 ui.set_min_width(ui.available_width());
-                ui.label(title("Как подтвердить",15.,MINT));
-                ui.label(text(if routed{
+                ui.label(title(if self.hint{"Только подсветка"}else{"Как подтвердить"},15.,MINT));
+                ui.label(text(if self.hint {
+                    "Янтарная рамка показывает подсказку. Проверь её и нажми в самом приложении вручную. F10 здесь отключён."
+                }else if routed{
                     "Проверь зелёную рамку. Одно нажатие F10 разрешает один клик. После видимого изменения я найду следующую подпись. F9 очистит список."
                 }else{"Поставь окна рядом. Проверь зелёную рамку и нажми F10. Широ заново сверит видимую цель, нажмёт один раз и остановится."},14.,INK));
                 ui.label(text("Для другой программы нажми F8 в её окне. Не открывай в потоке приватные данные.",13.,MUTE));
@@ -412,6 +441,7 @@ impl Watch {
         } else if stop || pause {
             self.finish(worker, "Поток остановлен.");
         } else if switch {
+            self.hint = false;
             self.permit = false;
             self.query.clear();
             self.note.clear();

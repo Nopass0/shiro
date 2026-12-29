@@ -76,6 +76,7 @@ struct Evidence {
 struct Session {
     win: Target,
     goal: String,
+    hint: bool,
     selected: Option<practice::Selection>,
     latest: Option<Arc<Frame>>,
     pending: Option<Request>,
@@ -96,6 +97,7 @@ impl Session {
         Self {
             win,
             goal,
+            hint: false,
             selected: None,
             latest: None,
             pending: None,
@@ -114,12 +116,14 @@ impl Session {
     fn recheck(&mut self, fresh: Arc<Frame>) {
         // A preflight veto guarantees that no input was dispatched. Keep
         // only the selected window and label, not the old authorization.
+        let hint = self.hint;
         *self = Self::new(self.win.clone(), self.goal.clone());
+        self.hint = hint;
         self.rechecked = true;
         self.next(fresh);
     }
     fn manual(&self) -> bool {
-        practice::open(&self.goal) && self.selected.is_none()
+        self.hint || (practice::open(&self.goal) && self.selected.is_none())
     }
     fn next(&mut self, image: Arc<Frame>) {
         self.capture = None;
@@ -166,6 +170,9 @@ impl Session {
         }
         let mut packet = json!({"cmd":"camera","op":"watch","seq":seq,"stream":stream,
             "target":self.goal,"repeat":true,"width":img.rgb.width(),"height":img.rgb.height()});
+        if self.hint {
+            packet["hint"] = Value::Bool(true);
+        }
         packet["rgb"] = Value::String(STANDARD.encode(img.rgb.as_raw()));
         self.pending = Some(Request {
             image: img.clone(),
@@ -186,7 +193,11 @@ impl Session {
         if v["protected"] == true {
             return Err("Защищённые данные. Продолжи самостоятельно.".into());
         }
-        let answer = Answer::read(v, &self.goal, &request.image);
+        let answer = if self.hint {
+            Answer::hint(v, &request.image)
+        } else {
+            Answer::read(v, &self.goal, &request.image)
+        };
         if self
             .latest
             .as_ref()
@@ -244,6 +255,7 @@ pub struct Watch {
     pub open: bool,
     permit: bool,
     query: String,
+    hint: bool,
     route: Option<route::Route>,
     halt: Halt,
     lane: Option<Lane<Reply>>,
@@ -312,7 +324,9 @@ impl Watch {
             let wake = ctx.clone();
             Lane::new(move || wake.request_repaint())
         });
-        self.session = Some(Session::new(win, goal));
+        let mut session = Session::new(win, goal);
+        session.hint = self.hint && self.route.is_none();
+        self.session = Some(session);
     }
     fn finish(&mut self, worker: Option<&Worker>, reason: impl Into<String>) {
         self.permit = false;
@@ -337,6 +351,7 @@ impl Watch {
         self.detached = None;
         self.open = false;
         self.query.clear();
+        self.hint = false;
         self.route = None;
         self.forget = true;
     }

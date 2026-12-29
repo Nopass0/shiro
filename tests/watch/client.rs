@@ -754,3 +754,44 @@ fn an_open_dialog_disappearing_or_repainting_never_proves_the_file_opened() {
         assert!(r.complete());
     }
 }
+
+#[test]
+fn semantic_result_is_visible_but_never_authorizes_f10() {
+    let mut s = Session::new(window(), "поле ввода".into());
+    s.hint = true;
+    s.next(image(0, 0));
+    let p = s.request(TAG + 8, 5).unwrap();
+    assert_eq!(p["hint"], true);
+    let v = json!({"hint":true,"found":true,"safe":false,"unique":false,"protected":false,
+            "source":"field","bbox":[0.2,0.28,0.36,0.38],"confidence":0.97});
+    s.receive(&v).unwrap();
+    assert!(s.manual());
+    let proof = s.evidence.as_mut().unwrap();
+    assert!(matches!(proof.answer, Answer::Hint(_, "Поле", _)));
+    proof.shown = Some(Instant::now());
+    assert!(s.confirmation(Instant::now()).is_none());
+    let mut invalid = answer(TAG + 8);
+    invalid["hint"] = json!(true);
+    assert!(!matches!(
+        Answer::read(&invalid, GOAL, &image(0, 0)),
+        Answer::Found(_)
+    ));
+    s.recheck(image(0, 0));
+    assert!(s.hint);
+    s.request(TAG + 9, 5).unwrap();
+    s.receive(&invalid).unwrap();
+    assert!(s.evidence.as_ref().unwrap().answer.bounds().is_none());
+    assert!(s.confirmation(Instant::now()).is_none());
+    for (k, bad) in [
+        ("source", json!("unknown")),
+        ("confidence", json!(1.01)),
+        ("bbox", json!([-0.1, 0., 0.4, 0.3])),
+        ("unique", json!(true)),
+        ("protected", json!(true)),
+        ("safe", json!(true)),
+    ] {
+        let mut badhint = v.clone();
+        badhint[k] = bad;
+        assert!(Answer::hint(&badhint, &image(0, 0)).bounds().is_none());
+    }
+}

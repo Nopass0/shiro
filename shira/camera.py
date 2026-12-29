@@ -167,7 +167,11 @@ class Camera:
             if self.watcher is None:
                 self.watcher = Watch(self.models, self.confirm)
             return self.watcher.locate(
-                photo, packet.get("stream"), packet.get("target"), cancel
+                photo,
+                packet.get("stream"),
+                packet.get("target"),
+                cancel,
+                hint=packet.get("hint", False),
             )
         if self.watcher is not None:
             self.watcher.reset()

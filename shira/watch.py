@@ -293,6 +293,8 @@ def verdict(text, *, target=None, item=None, unique=False, safe=False, protected
 
 class Watch:
     def __init__(self, models, accurate):
+        self.models = models
+        self.pointer = None
         self.accurate = accurate
         self.ranker = ReadTarget(models / "read_target.npz")
         small = models / "display.onnx"
@@ -302,13 +304,16 @@ class Watch:
         self.reset()
 
     def reset(self):
+        if self.pointer is not None:
+            self.pointer.clear()
         self.index.clear()
         self.stream = None
         self.last = None
 
-    def locate(self, frame, stream, target, cancel=lambda: False):
+    def locate(self, frame, stream, target, cancel=lambda: False, *, hint=False):
         if (
-            type(stream) is not int
+            type(hint) is not bool
+            or type(stream) is not int
             or not 0 < stream < 2**64
             or not isinstance(target, str)
             or not printable(target)
@@ -319,7 +324,7 @@ class Watch:
         if dangerous(target) or LOGIN.search(normalized(target)):
             self.reset()
             return verdict("Эту операцию оставлю тебе.", protected=True)
-        state = (stream, frame.shape, target)
+        state = (stream, frame.shape, target, hint)
         if self.stream != state:
             self.reset()
             self.stream = state
@@ -340,6 +345,26 @@ class Watch:
             return verdict(
                 "Похоже на закрытые данные. Проверь окно вручную.", protected=True
             )
+        if hint:
+            if self.pointer is None:
+                from .window_point import WindowPoint
+
+                self.pointer = WindowPoint(self.models, ttl=2.0)
+            # Only the frame and a user-supplied instruction enter the local ranker.
+            # A semantic guess cannot authorize clicks even on an exact label.
+            candidate = self.pointer.suggest(frame, target, cancel=cancel)
+            check(cancel)
+            result = verdict("Подходящего элемента пока не вижу.")
+            if candidate is not None and candidate.source in ("ocr", "field", "glyph"):
+                result = verdict(
+                    "Подсказка. Нажатие отключено.",
+                    target=target,
+                    item=(*candidate.box, target, candidate.confidence),
+                )
+                result["source"] = candidate.source
+            result["hint"] = True
+            self.last = (digest, time.monotonic(), result)
+            return dict(result)
         folded = Word.parse(query).look
         close = [p for p in parts if Word.parse(p[4]).look == folded and p[5] >= 0.72]
         # The small model omits punctuation, has no ё, and can split compound
