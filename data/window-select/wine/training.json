@@ -1,0 +1,8080 @@
+{
+  "version": 1,
+  "os": "Linux",
+  "build": "#1 SMP Fri Nov 20 00:21:14 UTC 2026",
+  "renderer": "Wine",
+  "fixture": {
+    "bench/window_select.c": "d0474c77280e9176b7a5bc0e278ac5c084c4e4d5c86508eac746a3e7959dbd2e",
+    "bench/window_win32.c": "9e058fb0b28970793e4ef868ccbaf44fceae25378fab6ddb21b11f348eeb7c5a"
+  },
+  "splits": {
+    "train": [
+      {
+        "page": 0,
+        "sha256": "dd28eddf9b343f0b6b8ee9f415e27fb7b5bd2dde56d8587a0de60adcb9771d4e",
+        "controls": [
+          {
+            "page": 0,
+            "index": 0,
+            "kind": "select",
+            "label": "Language",
+            "box": [
+              466,
+              41,
+              483,
+              59
+            ]
+          },
+          {
+            "page": 0,
+            "index": 1,
+            "kind": "select",
+            "label": "Format",
+            "box": [
+              548,
+              90,
+              565,
+              108
+            ]
+          },
+          {
+            "page": 0,
+            "index": 2,
+            "kind": "negative",
+            "label": "Layout",
+            "box": [
+              206,
+              138,
+              485,
+              161
+            ]
+          },
+          {
+            "page": 0,
+            "index": 3,
+            "kind": "select",
+            "label": "Paper",
+            "box": [
+              548,
+              189,
+              565,
+              207
+            ]
+          },
+          {
+            "page": 0,
+            "index": 4,
+            "kind": "check",
+            "label": "Visible",
+            "box": [
+              25,
+              241,
+              270,
+              264
+            ]
+          },
+          {
+            "page": 0,
+            "index": 5,
+            "kind": "check",
+            "label": "Merge cells",
+            "box": [
+              25,
+              267,
+              270,
+              290
+            ]
+          },
+          {
+            "page": 0,
+            "index": 6,
+            "kind": "check",
+            "label": "Borders",
+            "box": [
+              25,
+              294,
+              270,
+              317
+            ]
+          },
+          {
+            "page": 0,
+            "index": 7,
+            "kind": "radio",
+            "label": "Flat",
+            "box": [
+              321,
+              241,
+              566,
+              264
+            ]
+          },
+          {
+            "page": 0,
+            "index": 8,
+            "kind": "radio",
+            "label": "Normal",
+            "box": [
+              321,
+              267,
+              566,
+              290
+            ]
+          },
+          {
+            "page": 0,
+            "index": 9,
+            "kind": "radio",
+            "label": "Hidden",
+            "box": [
+              321,
+              294,
+              566,
+              317
+            ]
+          }
+        ]
+      },
+      {
+        "page": 1,
+        "sha256": "baa7723ba60aaf4ade84a9fbc7e01b2a6954f95221c9d3091e2be4a60802fb44",
+        "controls": [
+          {
+            "page": 1,
+            "index": 0,
+            "kind": "select",
+            "label": "\u041a\u0430\u0442\u0435\u0433\u043e\u0440\u0438\u044f",
+            "box": [
+              532,
+              53,
+              549,
+              75
+            ]
+          },
+          {
+            "page": 1,
+            "index": 1,
+            "kind": "negative",
+            "label": "\u0424\u043e\u0440\u043c\u0430\u0442",
+            "box": [
+              220,
+              99,
+              644,
+              125
+            ]
+          },
+          {
+            "page": 1,
+            "index": 2,
+            "kind": "select",
+            "label": "\u042f\u0437\u044b\u043a",
+            "box": [
+              532,
+              148,
+              549,
+              170
+            ]
+          },
+          {
+            "page": 1,
+            "index": 3,
+            "kind": "select",
+            "label": "\u0426\u0432\u0435\u0442",
+            "box": [
+              625,
+              196,
+              642,
+              218
+            ]
+          },
+          {
+            "page": 1,
+            "index": 4,
+            "kind": "radio",
+            "label": "\u041e\u0431\u044b\u0447\u043d\u044b\u0439",
+            "box": [
+              21,
+              246,
+              311,
+              272
+            ]
+          },
+          {
+            "page": 1,
+            "index": 5,
+            "kind": "radio",
+            "label": "\u0421\u043a\u0440\u044b\u0442\u044b\u0439",
+            "box": [
+              21,
+              276,
+              311,
+              302
+            ]
+          },
+          {
+            "page": 1,
+            "index": 6,
+            "kind": "radio",
+            "label": "\u041f\u043b\u043e\u0441\u043a\u0438\u0439",
+            "box": [
+              21,
+              306,
+              311,
+              332
+            ]
+          },
+          {
+            "page": 1,
+            "index": 7,
+            "kind": "check",
+            "label": "\u041e\u0431\u044a\u0435\u0434\u0438\u043d\u0438\u0442\u044c",
+            "box": [
+              354,
+              246,
+              644,
+              272
+            ]
+          },
+          {
+            "page": 1,
+            "index": 8,
+            "kind": "check",
+            "label": "\u0412\u0438\u0434\u0438\u043c\u044b\u0439",
+            "box": [
+              354,
+              276,
+              644,
+              302
+            ]
+          },
+          {
+            "page": 1,
+            "index": 9,
+            "kind": "check",
+            "label": "\u0413\u0440\u0430\u043d\u0438\u0446\u044b",
+            "box": [
+              354,
+              306,
+              644,
+              332
+            ]
+          }
+        ]
+      },
+      {
+        "page": 2,
+        "sha256": "dab98c57bf6323e0a43a2f4aa67aa2febc4c7003a47ee16cb2c3fd9920806313",
+        "controls": [
+          {
+            "page": 2,
+            "index": 0,
+            "kind": "select",
+            "label": "Layout",
+            "box": [
+              370,
+              49,
+              387,
+              69
+            ]
+          },
+          {
+            "page": 2,
+            "index": 1,
+            "kind": "select",
+            "label": "Paper",
+            "box": [
+              444,
+              88,
+              461,
+              108
+            ]
+          },
+          {
+            "page": 2,
+            "index": 2,
+            "kind": "negative",
+            "label": "Category",
+            "box": [
+              186,
+              125,
+              389,
+              146
+            ]
+          },
+          {
+            "page": 2,
+            "index": 3,
+            "kind": "select",
+            "label": "Format",
+            "box": [
+              444,
+              166,
+              461,
+              186
+            ]
+          },
+          {
+            "page": 2,
+            "index": 4,
+            "kind": "check",
+            "label": "Borders",
+            "box": [
+              23,
+              207,
+              220,
+              228
+            ]
+          },
+          {
+            "page": 2,
+            "index": 5,
+            "kind": "check",
+            "label": "Visible",
+            "box": [
+              23,
+              231,
+              220,
+              252
+            ]
+          },
+          {
+            "page": 2,
+            "index": 6,
+            "kind": "check",
+            "label": "Merge cells",
+            "box": [
+              23,
+              255,
+              220,
+              276
+            ]
+          },
+          {
+            "page": 2,
+            "index": 7,
+            "kind": "radio",
+            "label": "Normal",
+            "box": [
+              266,
+              207,
+              463,
+              228
+            ]
+          },
+          {
+            "page": 2,
+            "index": 8,
+            "kind": "radio",
+            "label": "Hidden",
+            "box": [
+              266,
+              231,
+              463,
+              252
+            ]
+          },
+          {
+            "page": 2,
+            "index": 9,
+            "kind": "radio",
+            "label": "Flat",
+            "box": [
+              266,
+              255,
+              463,
+              276
+            ]
+          }
+        ]
+      },
+      {
+        "page": 3,
+        "sha256": "1c2f38894304a5c5830ff29be104acd578156be7c5d52930e6bdb8839309e0c5",
+        "controls": [
+          {
+            "page": 3,
+            "index": 0,
+            "kind": "select",
+            "label": "\u0424\u043e\u0440\u043c\u0430\u0442",
+            "box": [
+              423,
+              40,
+              440,
+              57
+            ]
+          },
+          {
+            "page": 3,
+            "index": 1,
+            "kind": "select",
+            "label": "\u0426\u0432\u0435\u0442",
+            "box": [
+              497,
+              71,
+              514,
+              88
+            ]
+          },
+          {
+            "page": 3,
+            "index": 2,
+            "kind": "negative",
+            "label": "\u042f\u0437\u044b\u043a",
+            "box": [
+              190,
+              100,
+              442,
+              121
+            ]
+          },
+          {
+            "page": 3,
+            "index": 3,
+            "kind": "select",
+            "label": "\u041c\u0430\u043a\u0435\u0442",
+            "box": [
+              497,
+              133,
+              514,
+              150
+            ]
+          },
+          {
+            "page": 3,
+            "index": 4,
+            "kind": "radio",
+            "label": "\u041e\u0431\u044b\u0447\u043d\u044b\u0439",
+            "box": [
+              26,
+              166,
+              245,
+              187
+            ]
+          },
+          {
+            "page": 3,
+            "index": 5,
+            "kind": "radio",
+            "label": "\u0421\u043a\u0440\u044b\u0442\u044b\u0439",
+            "box": [
+              26,
+              190,
+              245,
+              211
+            ]
+          },
+          {
+            "page": 3,
+            "index": 6,
+            "kind": "radio",
+            "label": "\u041f\u043b\u043e\u0441\u043a\u0438\u0439",
+            "box": [
+              26,
+              214,
+              245,
+              235
+            ]
+          },
+          {
+            "page": 3,
+            "index": 7,
+            "kind": "check",
+            "label": "\u0413\u0440\u0430\u043d\u0438\u0446\u044b",
+            "box": [
+              297,
+              166,
+              516,
+              187
+            ]
+          },
+          {
+            "page": 3,
+            "index": 8,
+            "kind": "check",
+            "label": "\u0412\u0438\u0434\u0438\u043c\u044b\u0439",
+            "box": [
+              297,
+              190,
+              516,
+              211
+            ]
+          },
+          {
+            "page": 3,
+            "index": 9,
+            "kind": "check",
+            "label": "\u041e\u0431\u044a\u0435\u0434\u0438\u043d\u0438\u0442\u044c",
+            "box": [
+              297,
+              214,
+              516,
+              235
+            ]
+          }
+        ]
+      },
+      {
+        "page": 4,
+        "sha256": "88661b51a0ec464ee0d77dec753614fbb9d8270a5375d90299c4d7f4805e8eb6",
+        "controls": [
+          {
+            "page": 4,
+            "index": 0,
+            "kind": "select",
+            "label": "\u0426\u0432\u0435\u0442",
+            "box": [
+              385,
+              29,
+              402,
+              46
+            ]
+          },
+          {
+            "page": 4,
+            "index": 1,
+            "kind": "select",
+            "label": "\u0411\u0443\u043c\u0430\u0433\u0430",
+            "box": [
+              459,
+              70,
+              476,
+              87
+            ]
+          },
+          {
+            "page": 4,
+            "index": 2,
+            "kind": "select",
+            "label": "\u0424\u043e\u0440\u043c\u0430\u0442",
+            "box": [
+              385,
+              111,
+              402,
+              128
+            ]
+          },
+          {
+            "page": 4,
+            "index": 3,
+            "kind": "negative",
+            "label": "\u042f\u0437\u044b\u043a",
+            "box": [
+              156,
+              150,
+              478,
+              171
+            ]
+          },
+          {
+            "page": 4,
+            "index": 4,
+            "kind": "check",
+            "label": "\u041e\u0431\u044a\u0435\u0434\u0438\u043d\u0438\u0442\u044c",
+            "box": [
+              16,
+              195,
+              231,
+              216
+            ]
+          },
+          {
+            "page": 4,
+            "index": 5,
+            "kind": "check",
+            "label": "\u0412\u0438\u0434\u0438\u043c\u044b\u0439",
+            "box": [
+              16,
+              219,
+              231,
+              240
+            ]
+          },
+          {
+            "page": 4,
+            "index": 6,
+            "kind": "check",
+            "label": "\u0413\u0440\u0430\u043d\u0438\u0446\u044b",
+            "box": [
+              16,
+              243,
+              231,
+              264
+            ]
+          },
+          {
+            "page": 4,
+            "index": 7,
+            "kind": "radio",
+            "label": "\u041e\u0431\u044b\u0447\u043d\u044b\u0439",
+            "box": [
+              263,
+              195,
+              478,
+              216
+            ]
+          },
+          {
+            "page": 4,
+            "index": 8,
+            "kind": "radio",
+            "label": "\u0421\u043a\u0440\u044b\u0442\u044b\u0439",
+            "box": [
+              263,
+              219,
+              478,
+              240
+            ]
+          },
+          {
+            "page": 4,
+            "index": 9,
+            "kind": "radio",
+            "label": "\u041f\u043b\u043e\u0441\u043a\u0438\u0439",
+            "box": [
+              263,
+              243,
+              478,
+              264
+            ]
+          }
+        ]
+      },
+      {
+        "page": 5,
+        "sha256": "2d92a008d139196385e10dde70e35e383324079e879d09eccbb723b056d489db",
+        "controls": [
+          {
+            "page": 5,
+            "index": 0,
+            "kind": "select",
+            "label": "Category",
+            "box": [
+              491,
+              38,
+              508,
+              59
+            ]
+          },
+          {
+            "page": 5,
+            "index": 1,
+            "kind": "select",
+            "label": "Paper",
+            "box": [
+              580,
+              86,
+              597,
+              107
+            ]
+          },
+          {
+            "page": 5,
+            "index": 2,
+            "kind": "negative",
+            "label": "Language",
+            "box": [
+              193,
+              132,
+              510,
+              157
+            ]
+          },
+          {
+            "page": 5,
+            "index": 3,
+            "kind": "select",
+            "label": "Format",
+            "box": [
+              580,
+              182,
+              597,
+              203
+            ]
+          },
+          {
+            "page": 5,
+            "index": 4,
+            "kind": "radio",
+            "label": "Flat",
+            "box": [
+              26,
+              233,
+              285,
+              258
+            ]
+          },
+          {
+            "page": 5,
+            "index": 5,
+            "kind": "radio",
+            "label": "Hidden",
+            "box": [
+              26,
+              262,
+              285,
+              287
+            ]
+          },
+          {
+            "page": 5,
+            "index": 6,
+            "kind": "radio",
+            "label": "Normal",
+            "box": [
+              26,
+              290,
+              285,
+              315
+            ]
+          },
+          {
+            "page": 5,
+            "index": 7,
+            "kind": "check",
+            "label": "Visible",
+            "box": [
+              338,
+              233,
+              597,
+              258
+            ]
+          },
+          {
+            "page": 5,
+            "index": 8,
+            "kind": "check",
+            "label": "Merge cells",
+            "box": [
+              338,
+              262,
+              597,
+              287
+            ]
+          },
+          {
+            "page": 5,
+            "index": 9,
+            "kind": "check",
+            "label": "Borders",
+            "box": [
+              338,
+              290,
+              597,
+              315
+            ]
+          }
+        ]
+      },
+      {
+        "page": 6,
+        "sha256": "e7f5cf084a3f4d24888b5fd4c777cf02135ae02165554faaa864d40d2e724f27",
+        "controls": [
+          {
+            "page": 6,
+            "index": 0,
+            "kind": "select",
+            "label": "\u042f\u0437\u044b\u043a",
+            "box": [
+              672,
+              61,
+              689,
+              84
+            ]
+          },
+          {
+            "page": 6,
+            "index": 1,
+            "kind": "select",
+            "label": "\u041c\u0430\u043a\u0435\u0442",
+            "box": [
+              772,
+              119,
+              789,
+              142
+            ]
+          },
+          {
+            "page": 6,
+            "index": 2,
+            "kind": "select",
+            "label": "\u0426\u0432\u0435\u0442",
+            "box": [
+              672,
+              178,
+              689,
+              201
+            ]
+          },
+          {
+            "page": 6,
+            "index": 3,
+            "kind": "negative",
+            "label": "\u0411\u0443\u043c\u0430\u0433\u0430",
+            "box": [
+              250,
+              234,
+              791,
+              262
+            ]
+          },
+          {
+            "page": 6,
+            "index": 4,
+            "kind": "check",
+            "label": "\u0413\u0440\u0430\u043d\u0438\u0446\u044b",
+            "box": [
+              38,
+              297,
+              377,
+              325
+            ]
+          },
+          {
+            "page": 6,
+            "index": 5,
+            "kind": "check",
+            "label": "\u0412\u0438\u0434\u0438\u043c\u044b\u0439",
+            "box": [
+              38,
+              329,
+              377,
+              357
+            ]
+          },
+          {
+            "page": 6,
+            "index": 6,
+            "kind": "check",
+            "label": "\u041e\u0431\u044a\u0435\u0434\u0438\u043d\u0438\u0442\u044c",
+            "box": [
+              38,
+              362,
+              377,
+              390
+            ]
+          },
+          {
+            "page": 6,
+            "index": 7,
+            "kind": "radio",
+            "label": "\u041f\u043b\u043e\u0441\u043a\u0438\u0439",
+            "box": [
+              452,
+              297,
+              791,
+              325
+            ]
+          },
+          {
+            "page": 6,
+            "index": 8,
+            "kind": "radio",
+            "label": "\u0421\u043a\u0440\u044b\u0442\u044b\u0439",
+            "box": [
+              452,
+              329,
+              791,
+              357
+            ]
+          },
+          {
+            "page": 6,
+            "index": 9,
+            "kind": "radio",
+            "label": "\u041e\u0431\u044b\u0447\u043d\u044b\u0439",
+            "box": [
+              452,
+              362,
+              791,
+              390
+            ]
+          }
+        ]
+      },
+      {
+        "page": 7,
+        "sha256": "0b485c02f5b60ff81d25dc3e9c0163b16117fa446fbe0626d9fecaab7c11fd1b",
+        "controls": [
+          {
+            "page": 7,
+            "index": 0,
+            "kind": "negative",
+            "label": "Color",
+            "box": [
+              251,
+              43,
+              544,
+              71
+            ]
+          },
+          {
+            "page": 7,
+            "index": 1,
+            "kind": "select",
+            "label": "Language",
+            "box": [
+              625,
+              88,
+              642,
+              110
+            ]
+          },
+          {
+            "page": 7,
+            "index": 2,
+            "kind": "select",
+            "label": "Format",
+            "box": [
+              525,
+              132,
+              542,
+              154
+            ]
+          },
+          {
+            "page": 7,
+            "index": 3,
+            "kind": "select",
+            "label": "Category",
+            "box": [
+              625,
+              175,
+              642,
+              197
+            ]
+          },
+          {
+            "page": 7,
+            "index": 4,
+            "kind": "radio",
+            "label": "Hidden",
+            "box": [
+              38,
+              221,
+              303,
+              249
+            ]
+          },
+          {
+            "page": 7,
+            "index": 5,
+            "kind": "radio",
+            "label": "Normal",
+            "box": [
+              38,
+              254,
+              303,
+              282
+            ]
+          },
+          {
+            "page": 7,
+            "index": 6,
+            "kind": "radio",
+            "label": "Flat",
+            "box": [
+              38,
+              286,
+              303,
+              314
+            ]
+          },
+          {
+            "page": 7,
+            "index": 7,
+            "kind": "check",
+            "label": "Visible",
+            "box": [
+              378,
+              221,
+              643,
+              249
+            ]
+          },
+          {
+            "page": 7,
+            "index": 8,
+            "kind": "check",
+            "label": "Merge cells",
+            "box": [
+              378,
+              254,
+              643,
+              282
+            ]
+          },
+          {
+            "page": 7,
+            "index": 9,
+            "kind": "check",
+            "label": "Borders",
+            "box": [
+              378,
+              286,
+              643,
+              314
+            ]
+          }
+        ]
+      },
+      {
+        "page": 8,
+        "sha256": "10b2617daa2cc7ff55b7955312a7decb23acd01183e875cf82541ba6f6bc3b56",
+        "controls": [
+          {
+            "page": 8,
+            "index": 0,
+            "kind": "negative",
+            "label": "Format",
+            "box": [
+              221,
+              43,
+              634,
+              71
+            ]
+          },
+          {
+            "page": 8,
+            "index": 1,
+            "kind": "select",
+            "label": "Category",
+            "box": [
+              715,
+              102,
+              732,
+              129
+            ]
+          },
+          {
+            "page": 8,
+            "index": 2,
+            "kind": "select",
+            "label": "Language",
+            "box": [
+              615,
+              159,
+              632,
+              186
+            ]
+          },
+          {
+            "page": 8,
+            "index": 3,
+            "kind": "select",
+            "label": "Layout",
+            "box": [
+              715,
+              215,
+              732,
+              242
+            ]
+          },
+          {
+            "page": 8,
+            "index": 4,
+            "kind": "check",
+            "label": "Merge cells",
+            "box": [
+              27,
+              275,
+              354,
+              303
+            ]
+          },
+          {
+            "page": 8,
+            "index": 5,
+            "kind": "check",
+            "label": "Visible",
+            "box": [
+              27,
+              308,
+              354,
+              336
+            ]
+          },
+          {
+            "page": 8,
+            "index": 6,
+            "kind": "check",
+            "label": "Borders",
+            "box": [
+              27,
+              340,
+              354,
+              368
+            ]
+          },
+          {
+            "page": 8,
+            "index": 7,
+            "kind": "radio",
+            "label": "Hidden",
+            "box": [
+              408,
+              275,
+              735,
+              303
+            ]
+          },
+          {
+            "page": 8,
+            "index": 8,
+            "kind": "radio",
+            "label": "Normal",
+            "box": [
+              408,
+              308,
+              735,
+              336
+            ]
+          },
+          {
+            "page": 8,
+            "index": 9,
+            "kind": "radio",
+            "label": "Flat",
+            "box": [
+              408,
+              340,
+              735,
+              368
+            ]
+          }
+        ]
+      },
+      {
+        "page": 9,
+        "sha256": "e469643cf13f561d90955ded301cda01db7f93f7d9814d2ca28837eedc01334f",
+        "controls": [
+          {
+            "page": 9,
+            "index": 0,
+            "kind": "select",
+            "label": "\u042f\u0437\u044b\u043a",
+            "box": [
+              432,
+              50,
+              449,
+              71
+            ]
+          },
+          {
+            "page": 9,
+            "index": 1,
+            "kind": "select",
+            "label": "\u0411\u0443\u043c\u0430\u0433\u0430",
+            "box": [
+              525,
+              98,
+              542,
+              119
+            ]
+          },
+          {
+            "page": 9,
+            "index": 2,
+            "kind": "select",
+            "label": "\u0424\u043e\u0440\u043c\u0430\u0442",
+            "box": [
+              432,
+              147,
+              449,
+              168
+            ]
+          },
+          {
+            "page": 9,
+            "index": 3,
+            "kind": "negative",
+            "label": "\u041c\u0430\u043a\u0435\u0442",
+            "box": [
+              235,
+              194,
+              544,
+              220
+            ]
+          },
+          {
+            "page": 9,
+            "index": 4,
+            "kind": "radio",
+            "label": "\u041e\u0431\u044b\u0447\u043d\u044b\u0439",
+            "box": [
+              38,
+              248,
+              253,
+              274
+            ]
+          },
+          {
+            "page": 9,
+            "index": 5,
+            "kind": "radio",
+            "label": "\u041f\u043b\u043e\u0441\u043a\u0438\u0439",
+            "box": [
+              38,
+              278,
+              253,
+              304
+            ]
+          },
+          {
+            "page": 9,
+            "index": 6,
+            "kind": "radio",
+            "label": "\u0421\u043a\u0440\u044b\u0442\u044b\u0439",
+            "box": [
+              38,
+              308,
+              253,
+              334
+            ]
+          },
+          {
+            "page": 9,
+            "index": 7,
+            "kind": "check",
+            "label": "\u0412\u0438\u0434\u0438\u043c\u044b\u0439",
+            "box": [
+              328,
+              248,
+              543,
+              274
+            ]
+          },
+          {
+            "page": 9,
+            "index": 8,
+            "kind": "check",
+            "label": "\u0413\u0440\u0430\u043d\u0438\u0446\u044b",
+            "box": [
+              328,
+              278,
+              543,
+              304
+            ]
+          },
+          {
+            "page": 9,
+            "index": 9,
+            "kind": "check",
+            "label": "\u041e\u0431\u044a\u0435\u0434\u0438\u043d\u0438\u0442\u044c",
+            "box": [
+              328,
+              308,
+              543,
+              334
+            ]
+          }
+        ]
+      },
+      {
+        "page": 10,
+        "sha256": "3f0bf196e5a00e3fedfe7efb5b21dcbfea0a5149c03b11a78688a877c991934a",
+        "controls": [
+          {
+            "page": 10,
+            "index": 0,
+            "kind": "negative",
+            "label": "Format",
+            "box": [
+              206,
+              53,
+              500,
+              78
+            ]
+          },
+          {
+            "page": 10,
+            "index": 1,
+            "kind": "select",
+            "label": "Layout",
+            "box": [
+              570,
+              102,
+              587,
+              122
+            ]
+          },
+          {
+            "page": 10,
+            "index": 2,
+            "kind": "select",
+            "label": "Paper",
+            "box": [
+              481,
+              148,
+              498,
+              168
+            ]
+          },
+          {
+            "page": 10,
+            "index": 3,
+            "kind": "select",
+            "label": "Color",
+            "box": [
+              570,
+              195,
+              587,
+              215
+            ]
+          },
+          {
+            "page": 10,
+            "index": 4,
+            "kind": "check",
+            "label": "Visible",
+            "box": [
+              24,
+              245,
+              282,
+              270
+            ]
+          },
+          {
+            "page": 10,
+            "index": 5,
+            "kind": "check",
+            "label": "Merge cells",
+            "box": [
+              24,
+              274,
+              282,
+              299
+            ]
+          },
+          {
+            "page": 10,
+            "index": 6,
+            "kind": "check",
+            "label": "Borders",
+            "box": [
+              24,
+              302,
+              282,
+              327
+            ]
+          },
+          {
+            "page": 10,
+            "index": 7,
+            "kind": "radio",
+            "label": "Normal",
+            "box": [
+              330,
+              245,
+              588,
+              270
+            ]
+          },
+          {
+            "page": 10,
+            "index": 8,
+            "kind": "radio",
+            "label": "Flat",
+            "box": [
+              330,
+              274,
+              588,
+              299
+            ]
+          },
+          {
+            "page": 10,
+            "index": 9,
+            "kind": "radio",
+            "label": "Hidden",
+            "box": [
+              330,
+              302,
+              588,
+              327
+            ]
+          }
+        ]
+      },
+      {
+        "page": 11,
+        "sha256": "cb731afec4c6116bd394a89d6610de1fe150cf9890ba02adb2fead6e9ddd090e",
+        "controls": [
+          {
+            "page": 11,
+            "index": 0,
+            "kind": "negative",
+            "label": "\u041c\u0430\u043a\u0435\u0442",
+            "box": [
+              176,
+              44,
+              516,
+              67
+            ]
+          },
+          {
+            "page": 11,
+            "index": 1,
+            "kind": "select",
+            "label": "\u042f\u0437\u044b\u043a",
+            "box": [
+              578,
+              81,
+              595,
+              103
+            ]
+          },
+          {
+            "page": 11,
+            "index": 2,
+            "kind": "select",
+            "label": "\u0424\u043e\u0440\u043c\u0430\u0442",
+            "box": [
+              497,
+              116,
+              514,
+              138
+            ]
+          },
+          {
+            "page": 11,
+            "index": 3,
+            "kind": "select",
+            "label": "\u041a\u0430\u0442\u0435\u0433\u043e\u0440\u0438\u044f",
+            "box": [
+              578,
+              152,
+              595,
+              174
+            ]
+          },
+          {
+            "page": 11,
+            "index": 4,
+            "kind": "radio",
+            "label": "\u041e\u0431\u044b\u0447\u043d\u044b\u0439",
+            "box": [
+              22,
+              189,
+              287,
+              212
+            ]
+          },
+          {
+            "page": 11,
+            "index": 5,
+            "kind": "radio",
+            "label": "\u0421\u043a\u0440\u044b\u0442\u044b\u0439",
+            "box": [
+              22,
+              216,
+              287,
+              239
+            ]
+          },
+          {
+            "page": 11,
+            "index": 6,
+            "kind": "radio",
+            "label": "\u041f\u043b\u043e\u0441\u043a\u0438\u0439",
+            "box": [
+              22,
+              242,
+              287,
+              265
+            ]
+          },
+          {
+            "page": 11,
+            "index": 7,
+            "kind": "check",
+            "label": "\u041e\u0431\u044a\u0435\u0434\u0438\u043d\u0438\u0442\u044c",
+            "box": [
+              331,
+              189,
+              596,
+              212
+            ]
+          },
+          {
+            "page": 11,
+            "index": 8,
+            "kind": "check",
+            "label": "\u0412\u0438\u0434\u0438\u043c\u044b\u0439",
+            "box": [
+              331,
+              216,
+              596,
+              239
+            ]
+          },
+          {
+            "page": 11,
+            "index": 9,
+            "kind": "check",
+            "label": "\u0413\u0440\u0430\u043d\u0438\u0446\u044b",
+            "box": [
+              331,
+              242,
+              596,
+              265
+            ]
+          }
+        ]
+      },
+      {
+        "page": 12,
+        "sha256": "d59ac72f540022f41d5ddc4a127fc60521a6242545227baaadbe5d99fa7f5000",
+        "controls": [
+          {
+            "page": 12,
+            "index": 0,
+            "kind": "select",
+            "label": "\u0426\u0432\u0435\u0442",
+            "box": [
+              554,
+              44,
+              571,
+              62
+            ]
+          },
+          {
+            "page": 12,
+            "index": 1,
+            "kind": "negative",
+            "label": "\u042f\u0437\u044b\u043a",
+            "box": [
+              190,
+              92,
+              654,
+              115
+            ]
+          },
+          {
+            "page": 12,
+            "index": 2,
+            "kind": "select",
+            "label": "\u0411\u0443\u043c\u0430\u0433\u0430",
+            "box": [
+              554,
+              145,
+              571,
+              163
+            ]
+          },
+          {
+            "page": 12,
+            "index": 3,
+            "kind": "select",
+            "label": "\u041a\u0430\u0442\u0435\u0433\u043e\u0440\u0438\u044f",
+            "box": [
+              635,
+              196,
+              652,
+              214
+            ]
+          },
+          {
+            "page": 12,
+            "index": 4,
+            "kind": "check",
+            "label": "\u0412\u0438\u0434\u0438\u043c\u044b\u0439",
+            "box": [
+              29,
+              249,
+              313,
+              272
+            ]
+          },
+          {
+            "page": 12,
+            "index": 5,
+            "kind": "check",
+            "label": "\u0413\u0440\u0430\u043d\u0438\u0446\u044b",
+            "box": [
+              29,
+              275,
+              313,
+              298
+            ]
+          },
+          {
+            "page": 12,
+            "index": 6,
+            "kind": "check",
+            "label": "\u041e\u0431\u044a\u0435\u0434\u0438\u043d\u0438\u0442\u044c",
+            "box": [
+              29,
+              301,
+              313,
+              324
+            ]
+          },
+          {
+            "page": 12,
+            "index": 7,
+            "kind": "radio",
+            "label": "\u041e\u0431\u044b\u0447\u043d\u044b\u0439",
+            "box": [
+              370,
+              249,
+              654,
+              272
+            ]
+          },
+          {
+            "page": 12,
+            "index": 8,
+            "kind": "radio",
+            "label": "\u041f\u043b\u043e\u0441\u043a\u0438\u0439",
+            "box": [
+              370,
+              275,
+              654,
+              298
+            ]
+          },
+          {
+            "page": 12,
+            "index": 9,
+            "kind": "radio",
+            "label": "\u0421\u043a\u0440\u044b\u0442\u044b\u0439",
+            "box": [
+              370,
+              301,
+              654,
+              324
+            ]
+          }
+        ]
+      },
+      {
+        "page": 13,
+        "sha256": "3c5924ecc71606d390410b5ac3ee8438dbc261689a224a2dcd354246df7c1c6b",
+        "controls": [
+          {
+            "page": 13,
+            "index": 0,
+            "kind": "negative",
+            "label": "Paper",
+            "box": [
+              159,
+              40,
+              405,
+              61
+            ]
+          },
+          {
+            "page": 13,
+            "index": 1,
+            "kind": "select",
+            "label": "Category",
+            "box": [
+              460,
+              83,
+              477,
+              101
+            ]
+          },
+          {
+            "page": 13,
+            "index": 2,
+            "kind": "select",
+            "label": "Color",
+            "box": [
+              386,
+              124,
+              403,
+              142
+            ]
+          },
+          {
+            "page": 13,
+            "index": 3,
+            "kind": "select",
+            "label": "Layout",
+            "box": [
+              460,
+              165,
+              477,
+              183
+            ]
+          },
+          {
+            "page": 13,
+            "index": 4,
+            "kind": "radio",
+            "label": "Normal",
+            "box": [
+              24,
+              208,
+              227,
+              229
+            ]
+          },
+          {
+            "page": 13,
+            "index": 5,
+            "kind": "radio",
+            "label": "Flat",
+            "box": [
+              24,
+              232,
+              227,
+              253
+            ]
+          },
+          {
+            "page": 13,
+            "index": 6,
+            "kind": "radio",
+            "label": "Hidden",
+            "box": [
+              24,
+              256,
+              227,
+              277
+            ]
+          },
+          {
+            "page": 13,
+            "index": 7,
+            "kind": "check",
+            "label": "Visible",
+            "box": [
+              275,
+              208,
+              478,
+              229
+            ]
+          },
+          {
+            "page": 13,
+            "index": 8,
+            "kind": "check",
+            "label": "Merge cells",
+            "box": [
+              275,
+              232,
+              478,
+              253
+            ]
+          },
+          {
+            "page": 13,
+            "index": 9,
+            "kind": "check",
+            "label": "Borders",
+            "box": [
+              275,
+              256,
+              478,
+              277
+            ]
+          }
+        ]
+      },
+      {
+        "page": 14,
+        "sha256": "e215a00e4c3055b62bc804798ce3e0560ace8e36b361d2234b3897cd4c19d6c9",
+        "controls": [
+          {
+            "page": 14,
+            "index": 0,
+            "kind": "negative",
+            "label": "\u0411\u0443\u043c\u0430\u0433\u0430",
+            "box": [
+              210,
+              50,
+              558,
+              76
+            ]
+          },
+          {
+            "page": 14,
+            "index": 1,
+            "kind": "select",
+            "label": "\u041a\u0430\u0442\u0435\u0433\u043e\u0440\u0438\u044f",
+            "box": [
+              631,
+              101,
+              648,
+              122
+            ]
+          },
+          {
+            "page": 14,
+            "index": 2,
+            "kind": "select",
+            "label": "\u042f\u0437\u044b\u043a",
+            "box": [
+              539,
+              150,
+              556,
+              171
+            ]
+          },
+          {
+            "page": 14,
+            "index": 3,
+            "kind": "select",
+            "label": "\u041c\u0430\u043a\u0435\u0442",
+            "box": [
+              631,
+              198,
+              648,
+              219
+            ]
+          },
+          {
+            "page": 14,
+            "index": 4,
+            "kind": "check",
+            "label": "\u0413\u0440\u0430\u043d\u0438\u0446\u044b",
+            "box": [
+              21,
+              250,
+              314,
+              276
+            ]
+          },
+          {
+            "page": 14,
+            "index": 5,
+            "kind": "check",
+            "label": "\u041e\u0431\u044a\u0435\u0434\u0438\u043d\u0438\u0442\u044c",
+            "box": [
+              21,
+              280,
+              314,
+              306
+            ]
+          },
+          {
+            "page": 14,
+            "index": 6,
+            "kind": "check",
+            "label": "\u0412\u0438\u0434\u0438\u043c\u044b\u0439",
+            "box": [
+              21,
+              310,
+              314,
+              336
+            ]
+          },
+          {
+            "page": 14,
+            "index": 7,
+            "kind": "radio",
+            "label": "\u041f\u043b\u043e\u0441\u043a\u0438\u0439",
+            "box": [
+              356,
+              250,
+              649,
+              276
+            ]
+          },
+          {
+            "page": 14,
+            "index": 8,
+            "kind": "radio",
+            "label": "\u0421\u043a\u0440\u044b\u0442\u044b\u0439",
+            "box": [
+              356,
+              280,
+              649,
+              306
+            ]
+          },
+          {
+            "page": 14,
+            "index": 9,
+            "kind": "radio",
+            "label": "\u041e\u0431\u044b\u0447\u043d\u044b\u0439",
+            "box": [
+              356,
+              310,
+              649,
+              336
+            ]
+          }
+        ]
+      },
+      {
+        "page": 15,
+        "sha256": "5c1c928452c7232f2bddd6cd2792297ec04bdb076b39fc9e427ee1b23f59e691",
+        "controls": [
+          {
+            "page": 15,
+            "index": 0,
+            "kind": "select",
+            "label": "Category",
+            "box": [
+              512,
+              46,
+              529,
+              67
+            ]
+          },
+          {
+            "page": 15,
+            "index": 1,
+            "kind": "negative",
+            "label": "Paper",
+            "box": [
+              157,
+              76,
+              605,
+              97
+            ]
+          },
+          {
+            "page": 15,
+            "index": 2,
+            "kind": "select",
+            "label": "Format",
+            "box": [
+              512,
+              110,
+              529,
+              131
+            ]
+          },
+          {
+            "page": 15,
+            "index": 3,
+            "kind": "select",
+            "label": "Language",
+            "box": [
+              586,
+              142,
+              603,
+              163
+            ]
+          },
+          {
+            "page": 15,
+            "index": 4,
+            "kind": "radio",
+            "label": "Hidden",
+            "box": [
+              17,
+              176,
+              294,
+              197
+            ]
+          },
+          {
+            "page": 15,
+            "index": 5,
+            "kind": "radio",
+            "label": "Normal",
+            "box": [
+              17,
+              200,
+              294,
+              221
+            ]
+          },
+          {
+            "page": 15,
+            "index": 6,
+            "kind": "radio",
+            "label": "Flat",
+            "box": [
+              17,
+              224,
+              294,
+              245
+            ]
+          },
+          {
+            "page": 15,
+            "index": 7,
+            "kind": "check",
+            "label": "Visible",
+            "box": [
+              328,
+              176,
+              605,
+              197
+            ]
+          },
+          {
+            "page": 15,
+            "index": 8,
+            "kind": "check",
+            "label": "Merge cells",
+            "box": [
+              328,
+              200,
+              605,
+              221
+            ]
+          },
+          {
+            "page": 15,
+            "index": 9,
+            "kind": "check",
+            "label": "Borders",
+            "box": [
+              328,
+              224,
+              605,
+              245
+            ]
+          }
+        ]
+      },
+      {
+        "page": 16,
+        "sha256": "709b3a6c8f323f1059d27fee9564ac92c9a18e06a933bcc1017288aa6e08d88a",
+        "controls": [
+          {
+            "page": 16,
+            "index": 0,
+            "kind": "select",
+            "label": "Language",
+            "box": [
+              468,
+              31,
+              485,
+              53
+            ]
+          },
+          {
+            "page": 16,
+            "index": 1,
+            "kind": "select",
+            "label": "Format",
+            "box": [
+              549,
+              76,
+              566,
+              98
+            ]
+          },
+          {
+            "page": 16,
+            "index": 2,
+            "kind": "negative",
+            "label": "Paper",
+            "box": [
+              193,
+              119,
+              487,
+              142
+            ]
+          },
+          {
+            "page": 16,
+            "index": 3,
+            "kind": "select",
+            "label": "Layout",
+            "box": [
+              549,
+              166,
+              566,
+              188
+            ]
+          },
+          {
+            "page": 16,
+            "index": 4,
+            "kind": "check",
+            "label": "Borders",
+            "box": [
+              25,
+              213,
+              270,
+              236
+            ]
+          },
+          {
+            "page": 16,
+            "index": 5,
+            "kind": "check",
+            "label": "Visible",
+            "box": [
+              25,
+              240,
+              270,
+              263
+            ]
+          },
+          {
+            "page": 16,
+            "index": 6,
+            "kind": "check",
+            "label": "Merge cells",
+            "box": [
+              25,
+              266,
+              270,
+              289
+            ]
+          },
+          {
+            "page": 16,
+            "index": 7,
+            "kind": "radio",
+            "label": "Hidden",
+            "box": [
+              321,
+              213,
+              566,
+              236
+            ]
+          },
+          {
+            "page": 16,
+            "index": 8,
+            "kind": "radio",
+            "label": "Normal",
+            "box": [
+              321,
+              240,
+              566,
+              263
+            ]
+          },
+          {
+            "page": 16,
+            "index": 9,
+            "kind": "radio",
+            "label": "Flat",
+            "box": [
+              321,
+              266,
+              566,
+              289
+            ]
+          }
+        ]
+      },
+      {
+        "page": 17,
+        "sha256": "292f9955991838d8e1b3cebb42a5b7d0b46e0d90c13c79a89204eb65f07c5d89",
+        "controls": [
+          {
+            "page": 17,
+            "index": 0,
+            "kind": "select",
+            "label": "\u041a\u0430\u0442\u0435\u0433\u043e\u0440\u0438\u044f",
+            "box": [
+              465,
+              52,
+              482,
+              73
+            ]
+          },
+          {
+            "page": 17,
+            "index": 1,
+            "kind": "negative",
+            "label": "\u0424\u043e\u0440\u043c\u0430\u0442",
+            "box": [
+              225,
+              99,
+              576,
+              125
+            ]
+          },
+          {
+            "page": 17,
+            "index": 2,
+            "kind": "select",
+            "label": "\u041c\u0430\u043a\u0435\u0442",
+            "box": [
+              465,
+              150,
+              482,
+              171
+            ]
+          },
+          {
+            "page": 17,
+            "index": 3,
+            "kind": "select",
+            "label": "\u0411\u0443\u043c\u0430\u0433\u0430",
+            "box": [
+              557,
+              198,
+              574,
+              219
+            ]
+          },
+          {
+            "page": 17,
+            "index": 4,
+            "kind": "radio",
+            "label": "\u041f\u043b\u043e\u0441\u043a\u0438\u0439",
+            "box": [
+              21,
+              250,
+              277,
+              276
+            ]
+          },
+          {
+            "page": 17,
+            "index": 5,
+            "kind": "radio",
+            "label": "\u041e\u0431\u044b\u0447\u043d\u044b\u0439",
+            "box": [
+              21,
+              280,
+              277,
+              306
+            ]
+          },
+          {
+            "page": 17,
+            "index": 6,
+            "kind": "radio",
+            "label": "\u0421\u043a\u0440\u044b\u0442\u044b\u0439",
+            "box": [
+              21,
+              310,
+              277,
+              336
+            ]
+          },
+          {
+            "page": 17,
+            "index": 7,
+            "kind": "check",
+            "label": "\u0412\u0438\u0434\u0438\u043c\u044b\u0439",
+            "box": [
+              320,
+              250,
+              576,
+              276
+            ]
+          },
+          {
+            "page": 17,
+            "index": 8,
+            "kind": "check",
+            "label": "\u0413\u0440\u0430\u043d\u0438\u0446\u044b",
+            "box": [
+              320,
+              280,
+              576,
+              306
+            ]
+          },
+          {
+            "page": 17,
+            "index": 9,
+            "kind": "check",
+            "label": "\u041e\u0431\u044a\u0435\u0434\u0438\u043d\u0438\u0442\u044c",
+            "box": [
+              320,
+              310,
+              576,
+              336
+            ]
+          }
+        ]
+      },
+      {
+        "page": 18,
+        "sha256": "a99e33f82dde302f60137490a223d7cb010f0df6f443a6dca9927c1cf2387798",
+        "controls": [
+          {
+            "page": 18,
+            "index": 0,
+            "kind": "select",
+            "label": "Layout",
+            "box": [
+              454,
+              35,
+              471,
+              53
+            ]
+          },
+          {
+            "page": 18,
+            "index": 1,
+            "kind": "negative",
+            "label": "Category",
+            "box": [
+              189,
+              76,
+              554,
+              99
+            ]
+          },
+          {
+            "page": 18,
+            "index": 2,
+            "kind": "select",
+            "label": "Language",
+            "box": [
+              454,
+              121,
+              471,
+              139
+            ]
+          },
+          {
+            "page": 18,
+            "index": 3,
+            "kind": "select",
+            "label": "Format",
+            "box": [
+              535,
+              164,
+              552,
+              182
+            ]
+          },
+          {
+            "page": 18,
+            "index": 4,
+            "kind": "check",
+            "label": "Visible",
+            "box": [
+              25,
+              209,
+              264,
+              232
+            ]
+          },
+          {
+            "page": 18,
+            "index": 5,
+            "kind": "check",
+            "label": "Borders",
+            "box": [
+              25,
+              235,
+              264,
+              258
+            ]
+          },
+          {
+            "page": 18,
+            "index": 6,
+            "kind": "check",
+            "label": "Merge cells",
+            "box": [
+              25,
+              262,
+              264,
+              285
+            ]
+          },
+          {
+            "page": 18,
+            "index": 7,
+            "kind": "radio",
+            "label": "Flat",
+            "box": [
+              315,
+              209,
+              554,
+              232
+            ]
+          },
+          {
+            "page": 18,
+            "index": 8,
+            "kind": "radio",
+            "label": "Hidden",
+            "box": [
+              315,
+              235,
+              554,
+              258
+            ]
+          },
+          {
+            "page": 18,
+            "index": 9,
+            "kind": "radio",
+            "label": "Normal",
+            "box": [
+              315,
+              262,
+              554,
+              285
+            ]
+          }
+        ]
+      },
+      {
+        "page": 19,
+        "sha256": "bcf02338a54371c907c1ab2e9ab8d87992b28314d831ec4fbfe0325cd8c0dc6b",
+        "controls": [
+          {
+            "page": 19,
+            "index": 0,
+            "kind": "select",
+            "label": "\u041c\u0430\u043a\u0435\u0442",
+            "box": [
+              398,
+              42,
+              415,
+              63
+            ]
+          },
+          {
+            "page": 19,
+            "index": 1,
+            "kind": "select",
+            "label": "\u041a\u0430\u0442\u0435\u0433\u043e\u0440\u0438\u044f",
+            "box": [
+              480,
+              75,
+              497,
+              96
+            ]
+          },
+          {
+            "page": 19,
+            "index": 2,
+            "kind": "select",
+            "label": "\u0426\u0432\u0435\u0442",
+            "box": [
+              398,
+              108,
+              415,
+              129
+            ]
+          },
+          {
+            "page": 19,
+            "index": 3,
+            "kind": "negative",
+            "label": "\u042f\u0437\u044b\u043a",
+            "box": [
+              195,
+              139,
+              499,
+              162
+            ]
+          },
+          {
+            "page": 19,
+            "index": 4,
+            "kind": "radio",
+            "label": "\u041f\u043b\u043e\u0441\u043a\u0438\u0439",
+            "box": [
+              17,
+              176,
+              241,
+              199
+            ]
+          },
+          {
+            "page": 19,
+            "index": 5,
+            "kind": "radio",
+            "label": "\u041e\u0431\u044b\u0447\u043d\u044b\u0439",
+            "box": [
+              17,
+              202,
+              241,
+              225
+            ]
+          },
+          {
+            "page": 19,
+            "index": 6,
+            "kind": "radio",
+            "label": "\u0421\u043a\u0440\u044b\u0442\u044b\u0439",
+            "box": [
+              17,
+              229,
+              241,
+              252
+            ]
+          },
+          {
+            "page": 19,
+            "index": 7,
+            "kind": "check",
+            "label": "\u0413\u0440\u0430\u043d\u0438\u0446\u044b",
+            "box": [
+              274,
+              176,
+              498,
+              199
+            ]
+          },
+          {
+            "page": 19,
+            "index": 8,
+            "kind": "check",
+            "label": "\u0412\u0438\u0434\u0438\u043c\u044b\u0439",
+            "box": [
+              274,
+              202,
+              498,
+              225
+            ]
+          },
+          {
+            "page": 19,
+            "index": 9,
+            "kind": "check",
+            "label": "\u041e\u0431\u044a\u0435\u0434\u0438\u043d\u0438\u0442\u044c",
+            "box": [
+              274,
+              229,
+              498,
+              252
+            ]
+          }
+        ]
+      },
+      {
+        "page": 20,
+        "sha256": "5b165265b69042c21a6e7ba90998e5a93ddb23c828f585cba1b563f692c267dc",
+        "controls": [
+          {
+            "page": 20,
+            "index": 0,
+            "kind": "select",
+            "label": "\u0424\u043e\u0440\u043c\u0430\u0442",
+            "box": [
+              394,
+              46,
+              411,
+              64
+            ]
+          },
+          {
+            "page": 20,
+            "index": 1,
+            "kind": "select",
+            "label": "\u0426\u0432\u0435\u0442",
+            "box": [
+              475,
+              91,
+              492,
+              109
+            ]
+          },
+          {
+            "page": 20,
+            "index": 2,
+            "kind": "negative",
+            "label": "\u0411\u0443\u043c\u0430\u0433\u0430",
+            "box": [
+              176,
+              134,
+              413,
+              157
+            ]
+          },
+          {
+            "page": 20,
+            "index": 3,
+            "kind": "select",
+            "label": "\u041a\u0430\u0442\u0435\u0433\u043e\u0440\u0438\u044f",
+            "box": [
+              475,
+              181,
+              492,
+              199
+            ]
+          },
+          {
+            "page": 20,
+            "index": 4,
+            "kind": "check",
+            "label": "\u0412\u0438\u0434\u0438\u043c\u044b\u0439",
+            "box": [
+              30,
+              229,
+              232,
+              252
+            ]
+          },
+          {
+            "page": 20,
+            "index": 5,
+            "kind": "check",
+            "label": "\u0413\u0440\u0430\u043d\u0438\u0446\u044b",
+            "box": [
+              30,
+              255,
+              232,
+              278
+            ]
+          },
+          {
+            "page": 20,
+            "index": 6,
+            "kind": "check",
+            "label": "\u041e\u0431\u044a\u0435\u0434\u0438\u043d\u0438\u0442\u044c",
+            "box": [
+              30,
+              282,
+              232,
+              305
+            ]
+          },
+          {
+            "page": 20,
+            "index": 7,
+            "kind": "radio",
+            "label": "\u0421\u043a\u0440\u044b\u0442\u044b\u0439",
+            "box": [
+              292,
+              229,
+              494,
+              252
+            ]
+          },
+          {
+            "page": 20,
+            "index": 8,
+            "kind": "radio",
+            "label": "\u041f\u043b\u043e\u0441\u043a\u0438\u0439",
+            "box": [
+              292,
+              255,
+              494,
+              278
+            ]
+          },
+          {
+            "page": 20,
+            "index": 9,
+            "kind": "radio",
+            "label": "\u041e\u0431\u044b\u0447\u043d\u044b\u0439",
+            "box": [
+              292,
+              282,
+              494,
+              305
+            ]
+          }
+        ]
+      },
+      {
+        "page": 21,
+        "sha256": "6674fc9c72cb60ef9184ad09428ec20c65be25ba4e6a3f871ba489e8dabbec66",
+        "controls": [
+          {
+            "page": 21,
+            "index": 0,
+            "kind": "select",
+            "label": "Format",
+            "box": [
+              544,
+              51,
+              561,
+              78
+            ]
+          },
+          {
+            "page": 21,
+            "index": 1,
+            "kind": "select",
+            "label": "Color",
+            "box": [
+              644,
+              110,
+              661,
+              137
+            ]
+          },
+          {
+            "page": 21,
+            "index": 2,
+            "kind": "select",
+            "label": "Language",
+            "box": [
+              544,
+              169,
+              561,
+              196
+            ]
+          },
+          {
+            "page": 21,
+            "index": 3,
+            "kind": "negative",
+            "label": "Paper",
+            "box": [
+              227,
+              227,
+              663,
+              255
+            ]
+          },
+          {
+            "page": 21,
+            "index": 4,
+            "kind": "radio",
+            "label": "Flat",
+            "box": [
+              36,
+              292,
+              313,
+              320
+            ]
+          },
+          {
+            "page": 21,
+            "index": 5,
+            "kind": "radio",
+            "label": "Hidden",
+            "box": [
+              36,
+              324,
+              313,
+              352
+            ]
+          },
+          {
+            "page": 21,
+            "index": 6,
+            "kind": "radio",
+            "label": "Normal",
+            "box": [
+              36,
+              356,
+              313,
+              384
+            ]
+          },
+          {
+            "page": 21,
+            "index": 7,
+            "kind": "check",
+            "label": "Borders",
+            "box": [
+              386,
+              292,
+              663,
+              320
+            ]
+          },
+          {
+            "page": 21,
+            "index": 8,
+            "kind": "check",
+            "label": "Visible",
+            "box": [
+              386,
+              324,
+              663,
+              352
+            ]
+          },
+          {
+            "page": 21,
+            "index": 9,
+            "kind": "check",
+            "label": "Merge cells",
+            "box": [
+              386,
+              356,
+              663,
+              384
+            ]
+          }
+        ]
+      },
+      {
+        "page": 22,
+        "sha256": "20bab684b9ac67d1500bbd1a94b2e2e53b0a9f6b5dbc58ec39e5ceea19ef9c2a",
+        "controls": [
+          {
+            "page": 22,
+            "index": 0,
+            "kind": "negative",
+            "label": "\u0426\u0432\u0435\u0442",
+            "box": [
+              166,
+              37,
+              509,
+              60
+            ]
+          },
+          {
+            "page": 22,
+            "index": 1,
+            "kind": "select",
+            "label": "\u042f\u0437\u044b\u043a",
+            "box": [
+              572,
+              89,
+              589,
+              111
+            ]
+          },
+          {
+            "page": 22,
+            "index": 2,
+            "kind": "select",
+            "label": "\u041a\u0430\u0442\u0435\u0433\u043e\u0440\u0438\u044f",
+            "box": [
+              490,
+              138,
+              507,
+              160
+            ]
+          },
+          {
+            "page": 22,
+            "index": 3,
+            "kind": "select",
+            "label": "\u0424\u043e\u0440\u043c\u0430\u0442",
+            "box": [
+              572,
+              188,
+              589,
+              210
+            ]
+          },
+          {
+            "page": 22,
+            "index": 4,
+            "kind": "check",
+            "label": "\u041e\u0431\u044a\u0435\u0434\u0438\u043d\u0438\u0442\u044c",
+            "box": [
+              19,
+              240,
+              286,
+              263
+            ]
+          },
+          {
+            "page": 22,
+            "index": 5,
+            "kind": "check",
+            "label": "\u0412\u0438\u0434\u0438\u043c\u044b\u0439",
+            "box": [
+              19,
+              266,
+              286,
+              289
+            ]
+          },
+          {
+            "page": 22,
+            "index": 6,
+            "kind": "check",
+            "label": "\u0413\u0440\u0430\u043d\u0438\u0446\u044b",
+            "box": [
+              19,
+              293,
+              286,
+              316
+            ]
+          },
+          {
+            "page": 22,
+            "index": 7,
+            "kind": "radio",
+            "label": "\u041f\u043b\u043e\u0441\u043a\u0438\u0439",
+            "box": [
+              323,
+              240,
+              590,
+              263
+            ]
+          },
+          {
+            "page": 22,
+            "index": 8,
+            "kind": "radio",
+            "label": "\u0421\u043a\u0440\u044b\u0442\u044b\u0439",
+            "box": [
+              323,
+              266,
+              590,
+              289
+            ]
+          },
+          {
+            "page": 22,
+            "index": 9,
+            "kind": "radio",
+            "label": "\u041e\u0431\u044b\u0447\u043d\u044b\u0439",
+            "box": [
+              323,
+              293,
+              590,
+              316
+            ]
+          }
+        ]
+      },
+      {
+        "page": 23,
+        "sha256": "ed5b9def12a2d375254712c83cd3341bb1c2f3ef2d315c6c7c28b84e0bb5e4e2",
+        "controls": [
+          {
+            "page": 23,
+            "index": 0,
+            "kind": "select",
+            "label": "Format",
+            "box": [
+              519,
+              38,
+              536,
+              61
+            ]
+          },
+          {
+            "page": 23,
+            "index": 1,
+            "kind": "negative",
+            "label": "Color",
+            "box": [
+              203,
+              73,
+              627,
+              98
+            ]
+          },
+          {
+            "page": 23,
+            "index": 2,
+            "kind": "select",
+            "label": "Category",
+            "box": [
+              519,
+              112,
+              536,
+              135
+            ]
+          },
+          {
+            "page": 23,
+            "index": 3,
+            "kind": "select",
+            "label": "Language",
+            "box": [
+              608,
+              150,
+              625,
+              173
+            ]
+          },
+          {
+            "page": 23,
+            "index": 4,
+            "kind": "radio",
+            "label": "Hidden",
+            "box": [
+              20,
+              190,
+              302,
+              215
+            ]
+          },
+          {
+            "page": 23,
+            "index": 5,
+            "kind": "radio",
+            "label": "Normal",
+            "box": [
+              20,
+              218,
+              302,
+              243
+            ]
+          },
+          {
+            "page": 23,
+            "index": 6,
+            "kind": "radio",
+            "label": "Flat",
+            "box": [
+              20,
+              247,
+              302,
+              272
+            ]
+          },
+          {
+            "page": 23,
+            "index": 7,
+            "kind": "check",
+            "label": "Borders",
+            "box": [
+              343,
+              190,
+              625,
+              215
+            ]
+          },
+          {
+            "page": 23,
+            "index": 8,
+            "kind": "check",
+            "label": "Merge cells",
+            "box": [
+              343,
+              218,
+              625,
+              243
+            ]
+          },
+          {
+            "page": 23,
+            "index": 9,
+            "kind": "check",
+            "label": "Visible",
+            "box": [
+              343,
+              247,
+              625,
+              272
+            ]
+          }
+        ]
+      },
+      {
+        "page": 24,
+        "sha256": "f94bf483badb0b296079bf664e8d4eca2584a8ef687ecc7b041e5251f7dd7cf0",
+        "controls": [
+          {
+            "page": 24,
+            "index": 0,
+            "kind": "select",
+            "label": "Language",
+            "box": [
+              559,
+              55,
+              576,
+              77
+            ]
+          },
+          {
+            "page": 24,
+            "index": 1,
+            "kind": "select",
+            "label": "Category",
+            "box": [
+              640,
+              102,
+              657,
+              124
+            ]
+          },
+          {
+            "page": 24,
+            "index": 2,
+            "kind": "select",
+            "label": "Color",
+            "box": [
+              559,
+              149,
+              576,
+              171
+            ]
+          },
+          {
+            "page": 24,
+            "index": 3,
+            "kind": "negative",
+            "label": "Layout",
+            "box": [
+              172,
+              195,
+              659,
+              218
+            ]
+          },
+          {
+            "page": 24,
+            "index": 4,
+            "kind": "check",
+            "label": "Merge cells",
+            "box": [
+              22,
+              246,
+              318,
+              269
+            ]
+          },
+          {
+            "page": 24,
+            "index": 5,
+            "kind": "check",
+            "label": "Borders",
+            "box": [
+              22,
+              273,
+              318,
+              296
+            ]
+          },
+          {
+            "page": 24,
+            "index": 6,
+            "kind": "check",
+            "label": "Visible",
+            "box": [
+              22,
+              299,
+              318,
+              322
+            ]
+          },
+          {
+            "page": 24,
+            "index": 7,
+            "kind": "radio",
+            "label": "Flat",
+            "box": [
+              362,
+              246,
+              658,
+              269
+            ]
+          },
+          {
+            "page": 24,
+            "index": 8,
+            "kind": "radio",
+            "label": "Normal",
+            "box": [
+              362,
+              273,
+              658,
+              296
+            ]
+          },
+          {
+            "page": 24,
+            "index": 9,
+            "kind": "radio",
+            "label": "Hidden",
+            "box": [
+              362,
+              299,
+              658,
+              322
+            ]
+          }
+        ]
+      },
+      {
+        "page": 25,
+        "sha256": "4631e84c74c512a904d03a5bda7ed3913f88f833efaedf83d441c052e3fbb9d0",
+        "controls": [
+          {
+            "page": 25,
+            "index": 0,
+            "kind": "negative",
+            "label": "\u041c\u0430\u043a\u0435\u0442",
+            "box": [
+              173,
+              41,
+              458,
+              64
+            ]
+          },
+          {
+            "page": 25,
+            "index": 1,
+            "kind": "select",
+            "label": "\u0411\u0443\u043c\u0430\u0433\u0430",
+            "box": [
+              520,
+              86,
+              537,
+              107
+            ]
+          },
+          {
+            "page": 25,
+            "index": 2,
+            "kind": "select",
+            "label": "\u041a\u0430\u0442\u0435\u0433\u043e\u0440\u0438\u044f",
+            "box": [
+              439,
+              129,
+              456,
+              150
+            ]
+          },
+          {
+            "page": 25,
+            "index": 3,
+            "kind": "select",
+            "label": "\u0426\u0432\u0435\u0442",
+            "box": [
+              520,
+              171,
+              537,
+              192
+            ]
+          },
+          {
+            "page": 25,
+            "index": 4,
+            "kind": "radio",
+            "label": "\u0421\u043a\u0440\u044b\u0442\u044b\u0439",
+            "box": [
+              22,
+              217,
+              259,
+              240
+            ]
+          },
+          {
+            "page": 25,
+            "index": 5,
+            "kind": "radio",
+            "label": "\u041f\u043b\u043e\u0441\u043a\u0438\u0439",
+            "box": [
+              22,
+              243,
+              259,
+              266
+            ]
+          },
+          {
+            "page": 25,
+            "index": 6,
+            "kind": "radio",
+            "label": "\u041e\u0431\u044b\u0447\u043d\u044b\u0439",
+            "box": [
+              22,
+              270,
+              259,
+              293
+            ]
+          },
+          {
+            "page": 25,
+            "index": 7,
+            "kind": "check",
+            "label": "\u0412\u0438\u0434\u0438\u043c\u044b\u0439",
+            "box": [
+              303,
+              217,
+              540,
+              240
+            ]
+          },
+          {
+            "page": 25,
+            "index": 8,
+            "kind": "check",
+            "label": "\u0413\u0440\u0430\u043d\u0438\u0446\u044b",
+            "box": [
+              303,
+              243,
+              540,
+              266
+            ]
+          },
+          {
+            "page": 25,
+            "index": 9,
+            "kind": "check",
+            "label": "\u041e\u0431\u044a\u0435\u0434\u0438\u043d\u0438\u0442\u044c",
+            "box": [
+              303,
+              270,
+              540,
+              293
+            ]
+          }
+        ]
+      },
+      {
+        "page": 26,
+        "sha256": "8321026cb802ac3a11dbd0a7a268f0f2415b3310244f686e5a9c9c54fbb442f7",
+        "controls": [
+          {
+            "page": 26,
+            "index": 0,
+            "kind": "select",
+            "label": "Paper",
+            "box": [
+              620,
+              56,
+              637,
+              82
+            ]
+          },
+          {
+            "page": 26,
+            "index": 1,
+            "kind": "negative",
+            "label": "Format",
+            "box": [
+              221,
+              109,
+              731,
+              135
+            ]
+          },
+          {
+            "page": 26,
+            "index": 2,
+            "kind": "select",
+            "label": "Language",
+            "box": [
+              620,
+              166,
+              637,
+              192
+            ]
+          },
+          {
+            "page": 26,
+            "index": 3,
+            "kind": "select",
+            "label": "Category",
+            "box": [
+              712,
+              221,
+              729,
+              247
+            ]
+          },
+          {
+            "page": 26,
+            "index": 4,
+            "kind": "check",
+            "label": "Merge cells",
+            "box": [
+              33,
+              279,
+              349,
+              305
+            ]
+          },
+          {
+            "page": 26,
+            "index": 5,
+            "kind": "check",
+            "label": "Visible",
+            "box": [
+              33,
+              309,
+              349,
+              335
+            ]
+          },
+          {
+            "page": 26,
+            "index": 6,
+            "kind": "check",
+            "label": "Borders",
+            "box": [
+              33,
+              339,
+              349,
+              365
+            ]
+          },
+          {
+            "page": 26,
+            "index": 7,
+            "kind": "radio",
+            "label": "Hidden",
+            "box": [
+              414,
+              279,
+              730,
+              305
+            ]
+          },
+          {
+            "page": 26,
+            "index": 8,
+            "kind": "radio",
+            "label": "Flat",
+            "box": [
+              414,
+              309,
+              730,
+              335
+            ]
+          },
+          {
+            "page": 26,
+            "index": 9,
+            "kind": "radio",
+            "label": "Normal",
+            "box": [
+              414,
+              339,
+              730,
+              365
+            ]
+          }
+        ]
+      },
+      {
+        "page": 27,
+        "sha256": "cf22603b23d3d6670285c4da4f8157fe37621a3af61dc928ad6032e678aef069",
+        "controls": [
+          {
+            "page": 27,
+            "index": 0,
+            "kind": "select",
+            "label": "\u0411\u0443\u043c\u0430\u0433\u0430",
+            "box": [
+              484,
+              61,
+              501,
+              84
+            ]
+          },
+          {
+            "page": 27,
+            "index": 1,
+            "kind": "negative",
+            "label": "\u041c\u0430\u043a\u0435\u0442",
+            "box": [
+              223,
+              98,
+              596,
+              124
+            ]
+          },
+          {
+            "page": 27,
+            "index": 2,
+            "kind": "select",
+            "label": "\u041a\u0430\u0442\u0435\u0433\u043e\u0440\u0438\u044f",
+            "box": [
+              484,
+              138,
+              501,
+              161
+            ]
+          },
+          {
+            "page": 27,
+            "index": 3,
+            "kind": "select",
+            "label": "\u0426\u0432\u0435\u0442",
+            "box": [
+              577,
+              177,
+              594,
+              200
+            ]
+          },
+          {
+            "page": 27,
+            "index": 4,
+            "kind": "radio",
+            "label": "\u041e\u0431\u044b\u0447\u043d\u044b\u0439",
+            "box": [
+              33,
+              219,
+              282,
+              245
+            ]
+          },
+          {
+            "page": 27,
+            "index": 5,
+            "kind": "radio",
+            "label": "\u0421\u043a\u0440\u044b\u0442\u044b\u0439",
+            "box": [
+              33,
+              249,
+              282,
+              275
+            ]
+          },
+          {
+            "page": 27,
+            "index": 6,
+            "kind": "radio",
+            "label": "\u041f\u043b\u043e\u0441\u043a\u0438\u0439",
+            "box": [
+              33,
+              279,
+              282,
+              305
+            ]
+          },
+          {
+            "page": 27,
+            "index": 7,
+            "kind": "check",
+            "label": "\u041e\u0431\u044a\u0435\u0434\u0438\u043d\u0438\u0442\u044c",
+            "box": [
+              346,
+              219,
+              595,
+              245
+            ]
+          },
+          {
+            "page": 27,
+            "index": 8,
+            "kind": "check",
+            "label": "\u0413\u0440\u0430\u043d\u0438\u0446\u044b",
+            "box": [
+              346,
+              249,
+              595,
+              275
+            ]
+          },
+          {
+            "page": 27,
+            "index": 9,
+            "kind": "check",
+            "label": "\u0412\u0438\u0434\u0438\u043c\u044b\u0439",
+            "box": [
+              346,
+              279,
+              595,
+              305
+            ]
+          }
+        ]
+      },
+      {
+        "page": 28,
+        "sha256": "dfe4cac10e8b6b08f18099e1229254f455de1fbf12ebbe700d39fe9c98fbc503",
+        "controls": [
+          {
+            "page": 28,
+            "index": 0,
+            "kind": "negative",
+            "label": "\u041a\u0430\u0442\u0435\u0433\u043e\u0440\u0438\u044f",
+            "box": [
+              187,
+              27,
+              400,
+              48
+            ]
+          },
+          {
+            "page": 28,
+            "index": 1,
+            "kind": "select",
+            "label": "\u042f\u0437\u044b\u043a",
+            "box": [
+              455,
+              75,
+              472,
+              92
+            ]
+          },
+          {
+            "page": 28,
+            "index": 2,
+            "kind": "select",
+            "label": "\u0411\u0443\u043c\u0430\u0433\u0430",
+            "box": [
+              381,
+              121,
+              398,
+              138
+            ]
+          },
+          {
+            "page": 28,
+            "index": 3,
+            "kind": "select",
+            "label": "\u0424\u043e\u0440\u043c\u0430\u0442",
+            "box": [
+              455,
+              167,
+              472,
+              184
+            ]
+          },
+          {
+            "page": 28,
+            "index": 4,
+            "kind": "check",
+            "label": "\u0412\u0438\u0434\u0438\u043c\u044b\u0439",
+            "box": [
+              30,
+              215,
+              222,
+              236
+            ]
+          },
+          {
+            "page": 28,
+            "index": 5,
+            "kind": "check",
+            "label": "\u0413\u0440\u0430\u043d\u0438\u0446\u044b",
+            "box": [
+              30,
+              239,
+              222,
+              260
+            ]
+          },
+          {
+            "page": 28,
+            "index": 6,
+            "kind": "check",
+            "label": "\u041e\u0431\u044a\u0435\u0434\u0438\u043d\u0438\u0442\u044c",
+            "box": [
+              30,
+              263,
+              222,
+              284
+            ]
+          },
+          {
+            "page": 28,
+            "index": 7,
+            "kind": "radio",
+            "label": "\u041e\u0431\u044b\u0447\u043d\u044b\u0439",
+            "box": [
+              282,
+              215,
+              474,
+              236
+            ]
+          },
+          {
+            "page": 28,
+            "index": 8,
+            "kind": "radio",
+            "label": "\u0421\u043a\u0440\u044b\u0442\u044b\u0439",
+            "box": [
+              282,
+              239,
+              474,
+              260
+            ]
+          },
+          {
+            "page": 28,
+            "index": 9,
+            "kind": "radio",
+            "label": "\u041f\u043b\u043e\u0441\u043a\u0438\u0439",
+            "box": [
+              282,
+              263,
+              474,
+              284
+            ]
+          }
+        ]
+      },
+      {
+        "page": 29,
+        "sha256": "1fb76ae021125d8203b4b9ed483c8c43df78fbda9a320542a4b6134cb7ba1b68",
+        "controls": [
+          {
+            "page": 29,
+            "index": 0,
+            "kind": "select",
+            "label": "Layout",
+            "box": [
+              482,
+              49,
+              499,
+              70
+            ]
+          },
+          {
+            "page": 29,
+            "index": 1,
+            "kind": "negative",
+            "label": "Format",
+            "box": [
+              176,
+              85,
+              575,
+              106
+            ]
+          },
+          {
+            "page": 29,
+            "index": 2,
+            "kind": "select",
+            "label": "Paper",
+            "box": [
+              482,
+              125,
+              499,
+              146
+            ]
+          },
+          {
+            "page": 29,
+            "index": 3,
+            "kind": "select",
+            "label": "Language",
+            "box": [
+              556,
+              163,
+              573,
+              184
+            ]
+          },
+          {
+            "page": 29,
+            "index": 4,
+            "kind": "radio",
+            "label": "Normal",
+            "box": [
+              30,
+              203,
+              272,
+              224
+            ]
+          },
+          {
+            "page": 29,
+            "index": 5,
+            "kind": "radio",
+            "label": "Flat",
+            "box": [
+              30,
+              227,
+              272,
+              248
+            ]
+          },
+          {
+            "page": 29,
+            "index": 6,
+            "kind": "radio",
+            "label": "Hidden",
+            "box": [
+              30,
+              251,
+              272,
+              272
+            ]
+          },
+          {
+            "page": 29,
+            "index": 7,
+            "kind": "check",
+            "label": "Borders",
+            "box": [
+              332,
+              203,
+              574,
+              224
+            ]
+          },
+          {
+            "page": 29,
+            "index": 8,
+            "kind": "check",
+            "label": "Visible",
+            "box": [
+              332,
+              227,
+              574,
+              248
+            ]
+          },
+          {
+            "page": 29,
+            "index": 9,
+            "kind": "check",
+            "label": "Merge cells",
+            "box": [
+              332,
+              251,
+              574,
+              272
+            ]
+          }
+        ]
+      },
+      {
+        "page": 30,
+        "sha256": "11047869ba1d490c1e2e2eb4e5a1167791126e7bb0b6c7e6acb51b10eafd59f3",
+        "controls": [
+          {
+            "page": 30,
+            "index": 0,
+            "kind": "select",
+            "label": "\u041c\u0430\u043a\u0435\u0442",
+            "box": [
+              505,
+              39,
+              522,
+              62
+            ]
+          },
+          {
+            "page": 30,
+            "index": 1,
+            "kind": "negative",
+            "label": "\u0424\u043e\u0440\u043c\u0430\u0442",
+            "box": [
+              190,
+              86,
+              612,
+              111
+            ]
+          },
+          {
+            "page": 30,
+            "index": 2,
+            "kind": "select",
+            "label": "\u0411\u0443\u043c\u0430\u0433\u0430",
+            "box": [
+              505,
+              138,
+              522,
+              161
+            ]
+          },
+          {
+            "page": 30,
+            "index": 3,
+            "kind": "select",
+            "label": "\u042f\u0437\u044b\u043a",
+            "box": [
+              593,
+              187,
+              610,
+              210
+            ]
+          },
+          {
+            "page": 30,
+            "index": 4,
+            "kind": "check",
+            "label": "\u0413\u0440\u0430\u043d\u0438\u0446\u044b",
+            "box": [
+              26,
+              239,
+              292,
+              264
+            ]
+          },
+          {
+            "page": 30,
+            "index": 5,
+            "kind": "check",
+            "label": "\u041e\u0431\u044a\u0435\u0434\u0438\u043d\u0438\u0442\u044c",
+            "box": [
+              26,
+              268,
+              292,
+              293
+            ]
+          },
+          {
+            "page": 30,
+            "index": 6,
+            "kind": "check",
+            "label": "\u0412\u0438\u0434\u0438\u043c\u044b\u0439",
+            "box": [
+              26,
+              296,
+              292,
+              321
+            ]
+          },
+          {
+            "page": 30,
+            "index": 7,
+            "kind": "radio",
+            "label": "\u041f\u043b\u043e\u0441\u043a\u0438\u0439",
+            "box": [
+              346,
+              239,
+              612,
+              264
+            ]
+          },
+          {
+            "page": 30,
+            "index": 8,
+            "kind": "radio",
+            "label": "\u0421\u043a\u0440\u044b\u0442\u044b\u0439",
+            "box": [
+              346,
+              268,
+              612,
+              293
+            ]
+          },
+          {
+            "page": 30,
+            "index": 9,
+            "kind": "radio",
+            "label": "\u041e\u0431\u044b\u0447\u043d\u044b\u0439",
+            "box": [
+              346,
+              296,
+              612,
+              321
+            ]
+          }
+        ]
+      },
+      {
+        "page": 31,
+        "sha256": "cf8c8caa5db33198abde6ea4b0315a6f4b6a835330500f8ed5b23388249a22bb",
+        "controls": [
+          {
+            "page": 31,
+            "index": 0,
+            "kind": "select",
+            "label": "Layout",
+            "box": [
+              444,
+              36,
+              461,
+              58
+            ]
+          },
+          {
+            "page": 31,
+            "index": 1,
+            "kind": "select",
+            "label": "Language",
+            "box": [
+              536,
+              75,
+              553,
+              97
+            ]
+          },
+          {
+            "page": 31,
+            "index": 2,
+            "kind": "negative",
+            "label": "Format",
+            "box": [
+              214,
+              111,
+              463,
+              137
+            ]
+          },
+          {
+            "page": 31,
+            "index": 3,
+            "kind": "select",
+            "label": "Color",
+            "box": [
+              536,
+              152,
+              553,
+              174
+            ]
+          },
+          {
+            "page": 31,
+            "index": 4,
+            "kind": "radio",
+            "label": "Flat",
+            "box": [
+              28,
+              194,
+              264,
+              220
+            ]
+          },
+          {
+            "page": 31,
+            "index": 5,
+            "kind": "radio",
+            "label": "Hidden",
+            "box": [
+              28,
+              224,
+              264,
+              250
+            ]
+          },
+          {
+            "page": 31,
+            "index": 6,
+            "kind": "radio",
+            "label": "Normal",
+            "box": [
+              28,
+              254,
+              264,
+              280
+            ]
+          },
+          {
+            "page": 31,
+            "index": 7,
+            "kind": "check",
+            "label": "Merge cells",
+            "box": [
+              319,
+              194,
+              555,
+              220
+            ]
+          },
+          {
+            "page": 31,
+            "index": 8,
+            "kind": "check",
+            "label": "Visible",
+            "box": [
+              319,
+              224,
+              555,
+              250
+            ]
+          },
+          {
+            "page": 31,
+            "index": 9,
+            "kind": "check",
+            "label": "Borders",
+            "box": [
+              319,
+              254,
+              555,
+              280
+            ]
+          }
+        ]
+      },
+      {
+        "page": 32,
+        "sha256": "c81350cf56d9ce2cd32fcb8cfdb63b814d2dc915874f8fea9a27a0fb15e5a203",
+        "controls": [
+          {
+            "page": 32,
+            "index": 0,
+            "kind": "select",
+            "label": "Paper",
+            "box": [
+              375,
+              45,
+              392,
+              66
+            ]
+          },
+          {
+            "page": 32,
+            "index": 1,
+            "kind": "negative",
+            "label": "Format",
+            "box": [
+              152,
+              89,
+              468,
+              110
+            ]
+          },
+          {
+            "page": 32,
+            "index": 2,
+            "kind": "select",
+            "label": "Language",
+            "box": [
+              375,
+              137,
+              392,
+              158
+            ]
+          },
+          {
+            "page": 32,
+            "index": 3,
+            "kind": "select",
+            "label": "Category",
+            "box": [
+              449,
+              183,
+              466,
+              204
+            ]
+          },
+          {
+            "page": 32,
+            "index": 4,
+            "kind": "check",
+            "label": "Merge cells",
+            "box": [
+              22,
+              231,
+              223,
+              252
+            ]
+          },
+          {
+            "page": 32,
+            "index": 5,
+            "kind": "check",
+            "label": "Borders",
+            "box": [
+              22,
+              255,
+              223,
+              276
+            ]
+          },
+          {
+            "page": 32,
+            "index": 6,
+            "kind": "check",
+            "label": "Visible",
+            "box": [
+              22,
+              279,
+              223,
+              300
+            ]
+          },
+          {
+            "page": 32,
+            "index": 7,
+            "kind": "radio",
+            "label": "Hidden",
+            "box": [
+              267,
+              231,
+              468,
+              252
+            ]
+          },
+          {
+            "page": 32,
+            "index": 8,
+            "kind": "radio",
+            "label": "Normal",
+            "box": [
+              267,
+              255,
+              468,
+              276
+            ]
+          },
+          {
+            "page": 32,
+            "index": 9,
+            "kind": "radio",
+            "label": "Flat",
+            "box": [
+              267,
+              279,
+              468,
+              300
+            ]
+          }
+        ]
+      },
+      {
+        "page": 33,
+        "sha256": "c549ae4902e5a8f9de9c826fbac2cc88afe13e99a4c0ea004a1268d4a3eefe6d",
+        "controls": [
+          {
+            "page": 33,
+            "index": 0,
+            "kind": "select",
+            "label": "\u041a\u0430\u0442\u0435\u0433\u043e\u0440\u0438\u044f",
+            "box": [
+              529,
+              51,
+              546,
+              74
+            ]
+          },
+          {
+            "page": 33,
+            "index": 1,
+            "kind": "select",
+            "label": "\u042f\u0437\u044b\u043a",
+            "box": [
+              622,
+              100,
+              639,
+              123
+            ]
+          },
+          {
+            "page": 33,
+            "index": 2,
+            "kind": "negative",
+            "label": "\u0411\u0443\u043c\u0430\u0433\u0430",
+            "box": [
+              233,
+              146,
+              548,
+              172
+            ]
+          },
+          {
+            "page": 33,
+            "index": 3,
+            "kind": "select",
+            "label": "\u0424\u043e\u0440\u043c\u0430\u0442",
+            "box": [
+              622,
+              197,
+              639,
+              220
+            ]
+          },
+          {
+            "page": 33,
+            "index": 4,
+            "kind": "radio",
+            "label": "\u0421\u043a\u0440\u044b\u0442\u044b\u0439",
+            "box": [
+              28,
+              249,
+              307,
+              275
+            ]
+          },
+          {
+            "page": 33,
+            "index": 5,
+            "kind": "radio",
+            "label": "\u041e\u0431\u044b\u0447\u043d\u044b\u0439",
+            "box": [
+              28,
+              279,
+              307,
+              305
+            ]
+          },
+          {
+            "page": 33,
+            "index": 6,
+            "kind": "radio",
+            "label": "\u041f\u043b\u043e\u0441\u043a\u0438\u0439",
+            "box": [
+              28,
+              309,
+              307,
+              335
+            ]
+          },
+          {
+            "page": 33,
+            "index": 7,
+            "kind": "check",
+            "label": "\u0412\u0438\u0434\u0438\u043c\u044b\u0439",
+            "box": [
+              361,
+              249,
+              640,
+              275
+            ]
+          },
+          {
+            "page": 33,
+            "index": 8,
+            "kind": "check",
+            "label": "\u0413\u0440\u0430\u043d\u0438\u0446\u044b",
+            "box": [
+              361,
+              279,
+              640,
+              305
+            ]
+          },
+          {
+            "page": 33,
+            "index": 9,
+            "kind": "check",
+            "label": "\u041e\u0431\u044a\u0435\u0434\u0438\u043d\u0438\u0442\u044c",
+            "box": [
+              361,
+              309,
+              640,
+              335
+            ]
+          }
+        ]
+      },
+      {
+        "page": 34,
+        "sha256": "a299dfdb689e3bec719f66aedd477462adc01c32e680fbad67dfc8d116a74123",
+        "controls": [
+          {
+            "page": 34,
+            "index": 0,
+            "kind": "select",
+            "label": "Layout",
+            "box": [
+              674,
+              41,
+              691,
+              67
+            ]
+          },
+          {
+            "page": 34,
+            "index": 1,
+            "kind": "select",
+            "label": "Color",
+            "box": [
+              773,
+              101,
+              790,
+              127
+            ]
+          },
+          {
+            "page": 34,
+            "index": 2,
+            "kind": "negative",
+            "label": "Category",
+            "box": [
+              247,
+              158,
+              693,
+              186
+            ]
+          },
+          {
+            "page": 34,
+            "index": 3,
+            "kind": "select",
+            "label": "Paper",
+            "box": [
+              773,
+              219,
+              790,
+              245
+            ]
+          },
+          {
+            "page": 34,
+            "index": 4,
+            "kind": "check",
+            "label": "Merge cells",
+            "box": [
+              38,
+              282,
+              377,
+              310
+            ]
+          },
+          {
+            "page": 34,
+            "index": 5,
+            "kind": "check",
+            "label": "Visible",
+            "box": [
+              38,
+              315,
+              377,
+              343
+            ]
+          },
+          {
+            "page": 34,
+            "index": 6,
+            "kind": "check",
+            "label": "Borders",
+            "box": [
+              38,
+              347,
+              377,
+              375
+            ]
+          },
+          {
+            "page": 34,
+            "index": 7,
+            "kind": "radio",
+            "label": "Hidden",
+            "box": [
+              452,
+              282,
+              791,
+              310
+            ]
+          },
+          {
+            "page": 34,
+            "index": 8,
+            "kind": "radio",
+            "label": "Normal",
+            "box": [
+              452,
+              315,
+              791,
+              343
+            ]
+          },
+          {
+            "page": 34,
+            "index": 9,
+            "kind": "radio",
+            "label": "Flat",
+            "box": [
+              452,
+              347,
+              791,
+              375
+            ]
+          }
+        ]
+      },
+      {
+        "page": 35,
+        "sha256": "085af5e2044624e443f71d41ba7e5f6847c31d60b5b4dfe49b97cb8a26ab6757",
+        "controls": [
+          {
+            "page": 35,
+            "index": 0,
+            "kind": "select",
+            "label": "\u0426\u0432\u0435\u0442",
+            "box": [
+              457,
+              36,
+              474,
+              58
+            ]
+          },
+          {
+            "page": 35,
+            "index": 1,
+            "kind": "select",
+            "label": "\u0424\u043e\u0440\u043c\u0430\u0442",
+            "box": [
+              550,
+              75,
+              567,
+              97
+            ]
+          },
+          {
+            "page": 35,
+            "index": 2,
+            "kind": "select",
+            "label": "\u0411\u0443\u043c\u0430\u0433\u0430",
+            "box": [
+              457,
+              113,
+              474,
+              135
+            ]
+          },
+          {
+            "page": 35,
+            "index": 3,
+            "kind": "negative",
+            "label": "\u042f\u0437\u044b\u043a",
+            "box": [
+              191,
+              150,
+              569,
+              176
+            ]
+          },
+          {
+            "page": 35,
+            "index": 4,
+            "kind": "radio",
+            "label": "\u041e\u0431\u044b\u0447\u043d\u044b\u0439",
+            "box": [
+              19,
+              194,
+              275,
+              220
+            ]
+          },
+          {
+            "page": 35,
+            "index": 5,
+            "kind": "radio",
+            "label": "\u0421\u043a\u0440\u044b\u0442\u044b\u0439",
+            "box": [
+              19,
+              224,
+              275,
+              250
+            ]
+          },
+          {
+            "page": 35,
+            "index": 6,
+            "kind": "radio",
+            "label": "\u041f\u043b\u043e\u0441\u043a\u0438\u0439",
+            "box": [
+              19,
+              254,
+              275,
+              280
+            ]
+          },
+          {
+            "page": 35,
+            "index": 7,
+            "kind": "check",
+            "label": "\u0412\u0438\u0434\u0438\u043c\u044b\u0439",
+            "box": [
+              313,
+              194,
+              569,
+              220
+            ]
+          },
+          {
+            "page": 35,
+            "index": 8,
+            "kind": "check",
+            "label": "\u041e\u0431\u044a\u0435\u0434\u0438\u043d\u0438\u0442\u044c",
+            "box": [
+              313,
+              224,
+              569,
+              250
+            ]
+          },
+          {
+            "page": 35,
+            "index": 9,
+            "kind": "check",
+            "label": "\u0413\u0440\u0430\u043d\u0438\u0446\u044b",
+            "box": [
+              313,
+              254,
+              569,
+              280
+            ]
+          }
+        ]
+      },
+      {
+        "page": 36,
+        "sha256": "4a2b9fa37e48a69a745bb5820ec8af2eed26a8da9c53dce21f6693aa3f26c4aa",
+        "controls": [
+          {
+            "page": 36,
+            "index": 0,
+            "kind": "select",
+            "label": "\u0424\u043e\u0440\u043c\u0430\u0442",
+            "box": [
+              497,
+              61,
+              514,
+              87
+            ]
+          },
+          {
+            "page": 36,
+            "index": 1,
+            "kind": "select",
+            "label": "\u041c\u0430\u043a\u0435\u0442",
+            "box": [
+              590,
+              118,
+              607,
+              144
+            ]
+          },
+          {
+            "page": 36,
+            "index": 2,
+            "kind": "negative",
+            "label": "\u041a\u0430\u0442\u0435\u0433\u043e\u0440\u0438\u044f",
+            "box": [
+              200,
+              174,
+              516,
+              200
+            ]
+          },
+          {
+            "page": 36,
+            "index": 3,
+            "kind": "select",
+            "label": "\u042f\u0437\u044b\u043a",
+            "box": [
+              590,
+              233,
+              607,
+              259
+            ]
+          },
+          {
+            "page": 36,
+            "index": 4,
+            "kind": "check",
+            "label": "\u041e\u0431\u044a\u0435\u0434\u0438\u043d\u0438\u0442\u044c",
+            "box": [
+              34,
+              294,
+              288,
+              320
+            ]
+          },
+          {
+            "page": 36,
+            "index": 5,
+            "kind": "check",
+            "label": "\u0413\u0440\u0430\u043d\u0438\u0446\u044b",
+            "box": [
+              34,
+              324,
+              288,
+              350
+            ]
+          },
+          {
+            "page": 36,
+            "index": 6,
+            "kind": "check",
+            "label": "\u0412\u0438\u0434\u0438\u043c\u044b\u0439",
+            "box": [
+              34,
+              354,
+              288,
+              380
+            ]
+          },
+          {
+            "page": 36,
+            "index": 7,
+            "kind": "radio",
+            "label": "\u041e\u0431\u044b\u0447\u043d\u044b\u0439",
+            "box": [
+              355,
+              294,
+              609,
+              320
+            ]
+          },
+          {
+            "page": 36,
+            "index": 8,
+            "kind": "radio",
+            "label": "\u041f\u043b\u043e\u0441\u043a\u0438\u0439",
+            "box": [
+              355,
+              324,
+              609,
+              350
+            ]
+          },
+          {
+            "page": 36,
+            "index": 9,
+            "kind": "radio",
+            "label": "\u0421\u043a\u0440\u044b\u0442\u044b\u0439",
+            "box": [
+              355,
+              354,
+              609,
+              380
+            ]
+          }
+        ]
+      },
+      {
+        "page": 37,
+        "sha256": "1cd3b0df7bce37416ad47f9dc3825c47b86f0e5ae43cd42979f8832bb20809c1",
+        "controls": [
+          {
+            "page": 37,
+            "index": 0,
+            "kind": "select",
+            "label": "Language",
+            "box": [
+              642,
+              38,
+              659,
+              64
+            ]
+          },
+          {
+            "page": 37,
+            "index": 1,
+            "kind": "select",
+            "label": "Layout",
+            "box": [
+              741,
+              99,
+              758,
+              125
+            ]
+          },
+          {
+            "page": 37,
+            "index": 2,
+            "kind": "negative",
+            "label": "Color",
+            "box": [
+              238,
+              158,
+              661,
+              186
+            ]
+          },
+          {
+            "page": 37,
+            "index": 3,
+            "kind": "select",
+            "label": "Category",
+            "box": [
+              741,
+              221,
+              758,
+              247
+            ]
+          },
+          {
+            "page": 37,
+            "index": 4,
+            "kind": "radio",
+            "label": "Hidden",
+            "box": [
+              36,
+              285,
+              361,
+              313
+            ]
+          },
+          {
+            "page": 37,
+            "index": 5,
+            "kind": "radio",
+            "label": "Flat",
+            "box": [
+              36,
+              317,
+              361,
+              345
+            ]
+          },
+          {
+            "page": 37,
+            "index": 6,
+            "kind": "radio",
+            "label": "Normal",
+            "box": [
+              36,
+              350,
+              361,
+              378
+            ]
+          },
+          {
+            "page": 37,
+            "index": 7,
+            "kind": "check",
+            "label": "Borders",
+            "box": [
+              435,
+              285,
+              760,
+              313
+            ]
+          },
+          {
+            "page": 37,
+            "index": 8,
+            "kind": "check",
+            "label": "Merge cells",
+            "box": [
+              435,
+              317,
+              760,
+              345
+            ]
+          },
+          {
+            "page": 37,
+            "index": 9,
+            "kind": "check",
+            "label": "Visible",
+            "box": [
+              435,
+              350,
+              760,
+              378
+            ]
+          }
+        ]
+      },
+      {
+        "page": 38,
+        "sha256": "03fb7a8caac6becaf78d41dc95d3d317cb0921d84b5f6a634cda113c587eac36",
+        "controls": [
+          {
+            "page": 38,
+            "index": 0,
+            "kind": "select",
+            "label": "\u0424\u043e\u0440\u043c\u0430\u0442",
+            "box": [
+              689,
+              57,
+              706,
+              83
+            ]
+          },
+          {
+            "page": 38,
+            "index": 1,
+            "kind": "select",
+            "label": "\u041c\u0430\u043a\u0435\u0442",
+            "box": [
+              789,
+              118,
+              806,
+              144
+            ]
+          },
+          {
+            "page": 38,
+            "index": 2,
+            "kind": "select",
+            "label": "\u0411\u0443\u043c\u0430\u0433\u0430",
+            "box": [
+              689,
+              179,
+              706,
+              205
+            ]
+          },
+          {
+            "page": 38,
+            "index": 3,
+            "kind": "negative",
+            "label": "\u042f\u0437\u044b\u043a",
+            "box": [
+              240,
+              238,
+              808,
+              266
+            ]
+          },
+          {
+            "page": 38,
+            "index": 4,
+            "kind": "check",
+            "label": "\u0413\u0440\u0430\u043d\u0438\u0446\u044b",
+            "box": [
+              23,
+              304,
+              393,
+              332
+            ]
+          },
+          {
+            "page": 38,
+            "index": 5,
+            "kind": "check",
+            "label": "\u041e\u0431\u044a\u0435\u0434\u0438\u043d\u0438\u0442\u044c",
+            "box": [
+              23,
+              336,
+              393,
+              364
+            ]
+          },
+          {
+            "page": 38,
+            "index": 6,
+            "kind": "check",
+            "label": "\u0412\u0438\u0434\u0438\u043c\u044b\u0439",
+            "box": [
+              23,
+              369,
+              393,
+              397
+            ]
+          },
+          {
+            "page": 38,
+            "index": 7,
+            "kind": "radio",
+            "label": "\u041e\u0431\u044b\u0447\u043d\u044b\u0439",
+            "box": [
+              439,
+              304,
+              809,
+              332
+            ]
+          },
+          {
+            "page": 38,
+            "index": 8,
+            "kind": "radio",
+            "label": "\u041f\u043b\u043e\u0441\u043a\u0438\u0439",
+            "box": [
+              439,
+              336,
+              809,
+              364
+            ]
+          },
+          {
+            "page": 38,
+            "index": 9,
+            "kind": "radio",
+            "label": "\u0421\u043a\u0440\u044b\u0442\u044b\u0439",
+            "box": [
+              439,
+              369,
+              809,
+              397
+            ]
+          }
+        ]
+      },
+      {
+        "page": 39,
+        "sha256": "2f98830443e57cb6c54621c908a54e049a6254f23ab6d560bf37553fe0b6e51b",
+        "controls": [
+          {
+            "page": 39,
+            "index": 0,
+            "kind": "negative",
+            "label": "Color",
+            "box": [
+              208,
+              48,
+              503,
+              74
+            ]
+          },
+          {
+            "page": 39,
+            "index": 1,
+            "kind": "select",
+            "label": "Language",
+            "box": [
+              577,
+              90,
+              594,
+              112
+            ]
+          },
+          {
+            "page": 39,
+            "index": 2,
+            "kind": "select",
+            "label": "Format",
+            "box": [
+              484,
+              130,
+              501,
+              152
+            ]
+          },
+          {
+            "page": 39,
+            "index": 3,
+            "kind": "select",
+            "label": "Paper",
+            "box": [
+              577,
+              170,
+              594,
+              192
+            ]
+          },
+          {
+            "page": 39,
+            "index": 4,
+            "kind": "radio",
+            "label": "Flat",
+            "box": [
+              21,
+              213,
+              286,
+              239
+            ]
+          },
+          {
+            "page": 39,
+            "index": 5,
+            "kind": "radio",
+            "label": "Normal",
+            "box": [
+              21,
+              243,
+              286,
+              269
+            ]
+          },
+          {
+            "page": 39,
+            "index": 6,
+            "kind": "radio",
+            "label": "Hidden",
+            "box": [
+              21,
+              273,
+              286,
+              299
+            ]
+          },
+          {
+            "page": 39,
+            "index": 7,
+            "kind": "check",
+            "label": "Merge cells",
+            "box": [
+              329,
+              213,
+              594,
+              239
+            ]
+          },
+          {
+            "page": 39,
+            "index": 8,
+            "kind": "check",
+            "label": "Borders",
+            "box": [
+              329,
+              243,
+              594,
+              269
+            ]
+          },
+          {
+            "page": 39,
+            "index": 9,
+            "kind": "check",
+            "label": "Visible",
+            "box": [
+              329,
+              273,
+              594,
+              299
+            ]
+          }
+        ]
+      },
+      {
+        "page": 40,
+        "sha256": "667c75f21b994837208cd3c9e25c73ab8bf13dabfc22ecd98115d61d9920ea3c",
+        "controls": [
+          {
+            "page": 40,
+            "index": 0,
+            "kind": "negative",
+            "label": "Layout",
+            "box": [
+              181,
+              39,
+              481,
+              60
+            ]
+          },
+          {
+            "page": 40,
+            "index": 1,
+            "kind": "select",
+            "label": "Format",
+            "box": [
+              536,
+              86,
+              553,
+              106
+            ]
+          },
+          {
+            "page": 40,
+            "index": 2,
+            "kind": "select",
+            "label": "Paper",
+            "box": [
+              462,
+              131,
+              479,
+              151
+            ]
+          },
+          {
+            "page": 40,
+            "index": 3,
+            "kind": "select",
+            "label": "Language",
+            "box": [
+              536,
+              176,
+              553,
+              196
+            ]
+          },
+          {
+            "page": 40,
+            "index": 4,
+            "kind": "check",
+            "label": "Visible",
+            "box": [
+              25,
+              223,
+              265,
+              244
+            ]
+          },
+          {
+            "page": 40,
+            "index": 5,
+            "kind": "check",
+            "label": "Merge cells",
+            "box": [
+              25,
+              247,
+              265,
+              268
+            ]
+          },
+          {
+            "page": 40,
+            "index": 6,
+            "kind": "check",
+            "label": "Borders",
+            "box": [
+              25,
+              271,
+              265,
+              292
+            ]
+          },
+          {
+            "page": 40,
+            "index": 7,
+            "kind": "radio",
+            "label": "Hidden",
+            "box": [
+              315,
+              223,
+              555,
+              244
+            ]
+          },
+          {
+            "page": 40,
+            "index": 8,
+            "kind": "radio",
+            "label": "Normal",
+            "box": [
+              315,
+              247,
+              555,
+              268
+            ]
+          },
+          {
+            "page": 40,
+            "index": 9,
+            "kind": "radio",
+            "label": "Flat",
+            "box": [
+              315,
+              271,
+              555,
+              292
+            ]
+          }
+        ]
+      },
+      {
+        "page": 41,
+        "sha256": "7c4d6217f4c49d9537de7939b735aee290024504121031d3047c0063fb4450d0",
+        "controls": [
+          {
+            "page": 41,
+            "index": 0,
+            "kind": "select",
+            "label": "\u041c\u0430\u043a\u0435\u0442",
+            "box": [
+              514,
+              46,
+              531,
+              68
+            ]
+          },
+          {
+            "page": 41,
+            "index": 1,
+            "kind": "negative",
+            "label": "\u0426\u0432\u0435\u0442",
+            "box": [
+              218,
+              101,
+              626,
+              127
+            ]
+          },
+          {
+            "page": 41,
+            "index": 2,
+            "kind": "select",
+            "label": "\u041a\u0430\u0442\u0435\u0433\u043e\u0440\u0438\u044f",
+            "box": [
+              514,
+              161,
+              531,
+              183
+            ]
+          },
+          {
+            "page": 41,
+            "index": 3,
+            "kind": "select",
+            "label": "\u0411\u0443\u043c\u0430\u0433\u0430",
+            "box": [
+              607,
+              218,
+              624,
+              240
+            ]
+          },
+          {
+            "page": 41,
+            "index": 4,
+            "kind": "radio",
+            "label": "\u041e\u0431\u044b\u0447\u043d\u044b\u0439",
+            "box": [
+              31,
+              279,
+              296,
+              305
+            ]
+          },
+          {
+            "page": 41,
+            "index": 5,
+            "kind": "radio",
+            "label": "\u041f\u043b\u043e\u0441\u043a\u0438\u0439",
+            "box": [
+              31,
+              309,
+              296,
+              335
+            ]
+          },
+          {
+            "page": 41,
+            "index": 6,
+            "kind": "radio",
+            "label": "\u0421\u043a\u0440\u044b\u0442\u044b\u0439",
+            "box": [
+              31,
+              339,
+              296,
+              365
+            ]
+          },
+          {
+            "page": 41,
+            "index": 7,
+            "kind": "check",
+            "label": "\u0412\u0438\u0434\u0438\u043c\u044b\u0439",
+            "box": [
+              359,
+              279,
+              624,
+              305
+            ]
+          },
+          {
+            "page": 41,
+            "index": 8,
+            "kind": "check",
+            "label": "\u0413\u0440\u0430\u043d\u0438\u0446\u044b",
+            "box": [
+              359,
+              309,
+              624,
+              335
+            ]
+          },
+          {
+            "page": 41,
+            "index": 9,
+            "kind": "check",
+            "label": "\u041e\u0431\u044a\u0435\u0434\u0438\u043d\u0438\u0442\u044c",
+            "box": [
+              359,
+              339,
+              624,
+              365
+            ]
+          }
+        ]
+      },
+      {
+        "page": 42,
+        "sha256": "1ba73f1bf302138107284e8e4d7389367cf5ccb53d551721988ae0cc91626eed",
+        "controls": [
+          {
+            "page": 42,
+            "index": 0,
+            "kind": "select",
+            "label": "Layout",
+            "box": [
+              498,
+              53,
+              515,
+              75
+            ]
+          },
+          {
+            "page": 42,
+            "index": 1,
+            "kind": "negative",
+            "label": "Category",
+            "box": [
+              191,
+              106,
+              610,
+              132
+            ]
+          },
+          {
+            "page": 42,
+            "index": 2,
+            "kind": "select",
+            "label": "Color",
+            "box": [
+              498,
+              163,
+              515,
+              185
+            ]
+          },
+          {
+            "page": 42,
+            "index": 3,
+            "kind": "select",
+            "label": "Language",
+            "box": [
+              591,
+              218,
+              608,
+              240
+            ]
+          },
+          {
+            "page": 42,
+            "index": 4,
+            "kind": "check",
+            "label": "Merge cells",
+            "box": [
+              19,
+              276,
+              295,
+              302
+            ]
+          },
+          {
+            "page": 42,
+            "index": 5,
+            "kind": "check",
+            "label": "Visible",
+            "box": [
+              19,
+              306,
+              295,
+              332
+            ]
+          },
+          {
+            "page": 42,
+            "index": 6,
+            "kind": "check",
+            "label": "Borders",
+            "box": [
+              19,
+              336,
+              295,
+              362
+            ]
+          },
+          {
+            "page": 42,
+            "index": 7,
+            "kind": "radio",
+            "label": "Normal",
+            "box": [
+              333,
+              276,
+              609,
+              302
+            ]
+          },
+          {
+            "page": 42,
+            "index": 8,
+            "kind": "radio",
+            "label": "Hidden",
+            "box": [
+              333,
+              306,
+              609,
+              332
+            ]
+          },
+          {
+            "page": 42,
+            "index": 9,
+            "kind": "radio",
+            "label": "Flat",
+            "box": [
+              333,
+              336,
+              609,
+              362
+            ]
+          }
+        ]
+      },
+      {
+        "page": 43,
+        "sha256": "d5ad2e3c70d3a44236bb65a21e6a258b60bc224147269bab330c13b8f8241d23",
+        "controls": [
+          {
+            "page": 43,
+            "index": 0,
+            "kind": "negative",
+            "label": "\u0426\u0432\u0435\u0442",
+            "box": [
+              259,
+              58,
+              493,
+              86
+            ]
+          },
+          {
+            "page": 43,
+            "index": 1,
+            "kind": "select",
+            "label": "\u042f\u0437\u044b\u043a",
+            "box": [
+              573,
+              103,
+              590,
+              129
+            ]
+          },
+          {
+            "page": 43,
+            "index": 2,
+            "kind": "select",
+            "label": "\u0411\u0443\u043c\u0430\u0433\u0430",
+            "box": [
+              474,
+              146,
+              491,
+              172
+            ]
+          },
+          {
+            "page": 43,
+            "index": 3,
+            "kind": "select",
+            "label": "\u0424\u043e\u0440\u043c\u0430\u0442",
+            "box": [
+              573,
+              190,
+              590,
+              216
+            ]
+          },
+          {
+            "page": 43,
+            "index": 4,
+            "kind": "radio",
+            "label": "\u0421\u043a\u0440\u044b\u0442\u044b\u0439",
+            "box": [
+              39,
+              236,
+              277,
+              264
+            ]
+          },
+          {
+            "page": 43,
+            "index": 5,
+            "kind": "radio",
+            "label": "\u041f\u043b\u043e\u0441\u043a\u0438\u0439",
+            "box": [
+              39,
+              269,
+              277,
+              297
+            ]
+          },
+          {
+            "page": 43,
+            "index": 6,
+            "kind": "radio",
+            "label": "\u041e\u0431\u044b\u0447\u043d\u044b\u0439",
+            "box": [
+              39,
+              301,
+              277,
+              329
+            ]
+          },
+          {
+            "page": 43,
+            "index": 7,
+            "kind": "check",
+            "label": "\u0413\u0440\u0430\u043d\u0438\u0446\u044b",
+            "box": [
+              355,
+              236,
+              593,
+              264
+            ]
+          },
+          {
+            "page": 43,
+            "index": 8,
+            "kind": "check",
+            "label": "\u041e\u0431\u044a\u0435\u0434\u0438\u043d\u0438\u0442\u044c",
+            "box": [
+              355,
+              269,
+              593,
+              297
+            ]
+          },
+          {
+            "page": 43,
+            "index": 9,
+            "kind": "check",
+            "label": "\u0412\u0438\u0434\u0438\u043c\u044b\u0439",
+            "box": [
+              355,
+              301,
+              593,
+              329
+            ]
+          }
+        ]
+      },
+      {
+        "page": 44,
+        "sha256": "e8e53b8529b623d3b8954b52c69c272604a78f74a6b25c8ba9ca975f14d015a8",
+        "controls": [
+          {
+            "page": 44,
+            "index": 0,
+            "kind": "select",
+            "label": "\u041a\u0430\u0442\u0435\u0433\u043e\u0440\u0438\u044f",
+            "box": [
+              545,
+              30,
+              562,
+              51
+            ]
+          },
+          {
+            "page": 44,
+            "index": 1,
+            "kind": "negative",
+            "label": "\u0424\u043e\u0440\u043c\u0430\u0442",
+            "box": [
+              193,
+              75,
+              645,
+              98
+            ]
+          },
+          {
+            "page": 44,
+            "index": 2,
+            "kind": "select",
+            "label": "\u0426\u0432\u0435\u0442",
+            "box": [
+              545,
+              124,
+              562,
+              145
+            ]
+          },
+          {
+            "page": 44,
+            "index": 3,
+            "kind": "select",
+            "label": "\u0411\u0443\u043c\u0430\u0433\u0430",
+            "box": [
+              626,
+              171,
+              643,
+              192
+            ]
+          },
+          {
+            "page": 44,
+            "index": 4,
+            "kind": "check",
+            "label": "\u0412\u0438\u0434\u0438\u043c\u044b\u0439",
+            "box": [
+              21,
+              221,
+              311,
+              244
+            ]
+          },
+          {
+            "page": 44,
+            "index": 5,
+            "kind": "check",
+            "label": "\u041e\u0431\u044a\u0435\u0434\u0438\u043d\u0438\u0442\u044c",
+            "box": [
+              21,
+              248,
+              311,
+              271
+            ]
+          },
+          {
+            "page": 44,
+            "index": 6,
+            "kind": "check",
+            "label": "\u0413\u0440\u0430\u043d\u0438\u0446\u044b",
+            "box": [
+              21,
+              274,
+              311,
+              297
+            ]
+          },
+          {
+            "page": 44,
+            "index": 7,
+            "kind": "radio",
+            "label": "\u041e\u0431\u044b\u0447\u043d\u044b\u0439",
+            "box": [
+              353,
+              221,
+              643,
+              244
+            ]
+          },
+          {
+            "page": 44,
+            "index": 8,
+            "kind": "radio",
+            "label": "\u041f\u043b\u043e\u0441\u043a\u0438\u0439",
+            "box": [
+              353,
+              248,
+              643,
+              271
+            ]
+          },
+          {
+            "page": 44,
+            "index": 9,
+            "kind": "radio",
+            "label": "\u0421\u043a\u0440\u044b\u0442\u044b\u0439",
+            "box": [
+              353,
+              274,
+              643,
+              297
+            ]
+          }
+        ]
+      },
+      {
+        "page": 45,
+        "sha256": "1913c5b6d4f1e03f04730489fae81a1c817be60a482b3f0400e51c23a25836c8",
+        "controls": [
+          {
+            "page": 45,
+            "index": 0,
+            "kind": "select",
+            "label": "Language",
+            "box": [
+              425,
+              44,
+              442,
+              64
+            ]
+          },
+          {
+            "page": 45,
+            "index": 1,
+            "kind": "select",
+            "label": "Category",
+            "box": [
+              506,
+              86,
+              523,
+              106
+            ]
+          },
+          {
+            "page": 45,
+            "index": 2,
+            "kind": "negative",
+            "label": "Paper",
+            "box": [
+              194,
+              125,
+              444,
+              148
+            ]
+          },
+          {
+            "page": 45,
+            "index": 3,
+            "kind": "select",
+            "label": "Layout",
+            "box": [
+              506,
+              169,
+              523,
+              189
+            ]
+          },
+          {
+            "page": 45,
+            "index": 4,
+            "kind": "radio",
+            "label": "Flat",
+            "box": [
+              21,
+              213,
+              252,
+              236
+            ]
+          },
+          {
+            "page": 45,
+            "index": 5,
+            "kind": "radio",
+            "label": "Normal",
+            "box": [
+              21,
+              240,
+              252,
+              263
+            ]
+          },
+          {
+            "page": 45,
+            "index": 6,
+            "kind": "radio",
+            "label": "Hidden",
+            "box": [
+              21,
+              266,
+              252,
+              289
+            ]
+          },
+          {
+            "page": 45,
+            "index": 7,
+            "kind": "check",
+            "label": "Merge cells",
+            "box": [
+              294,
+              213,
+              525,
+              236
+            ]
+          },
+          {
+            "page": 45,
+            "index": 8,
+            "kind": "check",
+            "label": "Borders",
+            "box": [
+              294,
+              240,
+              525,
+              263
+            ]
+          },
+          {
+            "page": 45,
+            "index": 9,
+            "kind": "check",
+            "label": "Visible",
+            "box": [
+              294,
+              266,
+              525,
+              289
+            ]
+          }
+        ]
+      },
+      {
+        "page": 46,
+        "sha256": "8d3efdabfd584af96749ffd892c28bd82a938f730f1699b870c8bd230742ea34",
+        "controls": [
+          {
+            "page": 46,
+            "index": 0,
+            "kind": "select",
+            "label": "\u0424\u043e\u0440\u043c\u0430\u0442",
+            "box": [
+              599,
+              40,
+              616,
+              61
+            ]
+          },
+          {
+            "page": 46,
+            "index": 1,
+            "kind": "select",
+            "label": "\u041a\u0430\u0442\u0435\u0433\u043e\u0440\u0438\u044f",
+            "box": [
+              691,
+              88,
+              708,
+              109
+            ]
+          },
+          {
+            "page": 46,
+            "index": 2,
+            "kind": "negative",
+            "label": "\u0426\u0432\u0435\u0442",
+            "box": [
+              214,
+              135,
+              618,
+              161
+            ]
+          },
+          {
+            "page": 46,
+            "index": 3,
+            "kind": "select",
+            "label": "\u041c\u0430\u043a\u0435\u0442",
+            "box": [
+              691,
+              186,
+              708,
+              207
+            ]
+          },
+          {
+            "page": 46,
+            "index": 4,
+            "kind": "check",
+            "label": "\u041e\u0431\u044a\u0435\u0434\u0438\u043d\u0438\u0442\u044c",
+            "box": [
+              35,
+              238,
+              338,
+              264
+            ]
+          },
+          {
+            "page": 46,
+            "index": 5,
+            "kind": "check",
+            "label": "\u0412\u0438\u0434\u0438\u043c\u044b\u0439",
+            "box": [
+              35,
+              268,
+              338,
+              294
+            ]
+          },
+          {
+            "page": 46,
+            "index": 6,
+            "kind": "check",
+            "label": "\u0413\u0440\u0430\u043d\u0438\u0446\u044b",
+            "box": [
+              35,
+              298,
+              338,
+              324
+            ]
+          },
+          {
+            "page": 46,
+            "index": 7,
+            "kind": "radio",
+            "label": "\u0421\u043a\u0440\u044b\u0442\u044b\u0439",
+            "box": [
+              408,
+              238,
+              711,
+              264
+            ]
+          },
+          {
+            "page": 46,
+            "index": 8,
+            "kind": "radio",
+            "label": "\u041e\u0431\u044b\u0447\u043d\u044b\u0439",
+            "box": [
+              408,
+              268,
+              711,
+              294
+            ]
+          },
+          {
+            "page": 46,
+            "index": 9,
+            "kind": "radio",
+            "label": "\u041f\u043b\u043e\u0441\u043a\u0438\u0439",
+            "box": [
+              408,
+              298,
+              711,
+              324
+            ]
+          }
+        ]
+      },
+      {
+        "page": 47,
+        "sha256": "541eca51eaa3520295fc3c777e076036d6f6d4a215c0223366ca75bb7e022a82",
+        "controls": [
+          {
+            "page": 47,
+            "index": 0,
+            "kind": "select",
+            "label": "Category",
+            "box": [
+              523,
+              38,
+              540,
+              56
+            ]
+          },
+          {
+            "page": 47,
+            "index": 1,
+            "kind": "negative",
+            "label": "Language",
+            "box": [
+              173,
+              68,
+              616,
+              89
+            ]
+          },
+          {
+            "page": 47,
+            "index": 2,
+            "kind": "select",
+            "label": "Layout",
+            "box": [
+              523,
+              102,
+              540,
+              120
+            ]
+          },
+          {
+            "page": 47,
+            "index": 3,
+            "kind": "select",
+            "label": "Color",
+            "box": [
+              597,
+              134,
+              614,
+              152
+            ]
+          },
+          {
+            "page": 47,
+            "index": 4,
+            "kind": "radio",
+            "label": "Flat",
+            "box": [
+              22,
+              168,
+              297,
+              189
+            ]
+          },
+          {
+            "page": 47,
+            "index": 5,
+            "kind": "radio",
+            "label": "Hidden",
+            "box": [
+              22,
+              192,
+              297,
+              213
+            ]
+          },
+          {
+            "page": 47,
+            "index": 6,
+            "kind": "radio",
+            "label": "Normal",
+            "box": [
+              22,
+              216,
+              297,
+              237
+            ]
+          },
+          {
+            "page": 47,
+            "index": 7,
+            "kind": "check",
+            "label": "Borders",
+            "box": [
+              341,
+              168,
+              616,
+              189
+            ]
+          },
+          {
+            "page": 47,
+            "index": 8,
+            "kind": "check",
+            "label": "Visible",
+            "box": [
+              341,
+              192,
+              616,
+              213
+            ]
+          },
+          {
+            "page": 47,
+            "index": 9,
+            "kind": "check",
+            "label": "Merge cells",
+            "box": [
+              341,
+              216,
+              616,
+              237
+            ]
+          }
+        ]
+      }
+    ],
+    "dev": [
+      {
+        "page": 0,
+        "sha256": "f5015278cf130b3461309dcc6b2fad681c9cf275ce21da6b12d662ffb1cebe1f",
+        "controls": [
+          {
+            "page": 0,
+            "index": 0,
+            "kind": "select",
+            "label": "Font",
+            "box": [
+              445,
+              49,
+              462,
+              71
+            ]
+          },
+          {
+            "page": 0,
+            "index": 1,
+            "kind": "select",
+            "label": "Size",
+            "box": [
+              527,
+              99,
+              544,
+              121
+            ]
+          },
+          {
+            "page": 0,
+            "index": 2,
+            "kind": "select",
+            "label": "Target",
+            "box": [
+              445,
+              148,
+              462,
+              170
+            ]
+          },
+          {
+            "page": 0,
+            "index": 3,
+            "kind": "negative",
+            "label": "Workspace",
+            "box": [
+              177,
+              196,
+              546,
+              219
+            ]
+          },
+          {
+            "page": 0,
+            "index": 4,
+            "kind": "check",
+            "label": "Overline",
+            "box": [
+              30,
+              250,
+              258,
+              273
+            ]
+          },
+          {
+            "page": 0,
+            "index": 5,
+            "kind": "check",
+            "label": "Underline",
+            "box": [
+              30,
+              276,
+              258,
+              299
+            ]
+          },
+          {
+            "page": 0,
+            "index": 6,
+            "kind": "check",
+            "label": "Margins",
+            "box": [
+              30,
+              303,
+              258,
+              326
+            ]
+          },
+          {
+            "page": 0,
+            "index": 7,
+            "kind": "radio",
+            "label": "Extended",
+            "box": [
+              317,
+              250,
+              545,
+              273
+            ]
+          },
+          {
+            "page": 0,
+            "index": 8,
+            "kind": "radio",
+            "label": "Brief",
+            "box": [
+              317,
+              276,
+              545,
+              299
+            ]
+          },
+          {
+            "page": 0,
+            "index": 9,
+            "kind": "radio",
+            "label": "Plain",
+            "box": [
+              317,
+              303,
+              545,
+              326
+            ]
+          }
+        ]
+      },
+      {
+        "page": 1,
+        "sha256": "b90a40779ef46962971c1a67e413ab55574b3a0aec8e334e829d9fc674a9b1cd",
+        "controls": [
+          {
+            "page": 1,
+            "index": 0,
+            "kind": "negative",
+            "label": "\u041e\u0431\u043b\u0430\u0441\u0442\u044c",
+            "box": [
+              227,
+              34,
+              562,
+              62
+            ]
+          },
+          {
+            "page": 1,
+            "index": 1,
+            "kind": "select",
+            "label": "\u0428\u0440\u0438\u0444\u0442",
+            "box": [
+              643,
+              97,
+              660,
+              119
+            ]
+          },
+          {
+            "page": 1,
+            "index": 2,
+            "kind": "select",
+            "label": "\u0420\u0430\u0437\u043c\u0435\u0440",
+            "box": [
+              543,
+              157,
+              560,
+              179
+            ]
+          },
+          {
+            "page": 1,
+            "index": 3,
+            "kind": "select",
+            "label": "\u0420\u0430\u0441\u043f\u043e\u043b\u043e\u0436\u0435\u043d\u0438\u0435",
+            "box": [
+              643,
+              218,
+              660,
+              240
+            ]
+          },
+          {
+            "page": 1,
+            "index": 4,
+            "kind": "radio",
+            "label": "\u041f\u0440\u043e\u0441\u0442\u043e\u0439",
+            "box": [
+              23,
+              282,
+              319,
+              310
+            ]
+          },
+          {
+            "page": 1,
+            "index": 5,
+            "kind": "radio",
+            "label": "\u041a\u0440\u0430\u0442\u043a\u043e",
+            "box": [
+              23,
+              315,
+              319,
+              343
+            ]
+          },
+          {
+            "page": 1,
+            "index": 6,
+            "kind": "radio",
+            "label": "\u0420\u0430\u0441\u0448\u0438\u0440\u0435\u043d\u043d\u043e",
+            "box": [
+              23,
+              347,
+              319,
+              375
+            ]
+          },
+          {
+            "page": 1,
+            "index": 7,
+            "kind": "check",
+            "label": "\u041d\u0430\u0434\u0447\u0435\u0440\u043a\u043d\u0443\u0442\u044c",
+            "box": [
+              365,
+              282,
+              661,
+              310
+            ]
+          },
+          {
+            "page": 1,
+            "index": 8,
+            "kind": "check",
+            "label": "\u041f\u043e\u0434\u0447\u0435\u0440\u043a\u043d\u0443\u0442\u044c",
+            "box": [
+              365,
+              315,
+              661,
+              343
+            ]
+          },
+          {
+            "page": 1,
+            "index": 9,
+            "kind": "check",
+            "label": "\u041e\u0442\u0441\u0442\u0443\u043f\u044b",
+            "box": [
+              365,
+              347,
+              661,
+              375
+            ]
+          }
+        ]
+      },
+      {
+        "page": 2,
+        "sha256": "32af43934fceb089a7ce8901cb4d08cefa3a0b853462163190326410be05d265",
+        "controls": [
+          {
+            "page": 2,
+            "index": 0,
+            "kind": "negative",
+            "label": "Workspace",
+            "box": [
+              209,
+              65,
+              598,
+              93
+            ]
+          },
+          {
+            "page": 2,
+            "index": 1,
+            "kind": "select",
+            "label": "Location",
+            "box": [
+              679,
+              122,
+              696,
+              148
+            ]
+          },
+          {
+            "page": 2,
+            "index": 2,
+            "kind": "select",
+            "label": "Size",
+            "box": [
+              579,
+              178,
+              596,
+              204
+            ]
+          },
+          {
+            "page": 2,
+            "index": 3,
+            "kind": "select",
+            "label": "Style",
+            "box": [
+              679,
+              233,
+              696,
+              259
+            ]
+          },
+          {
+            "page": 2,
+            "index": 4,
+            "kind": "check",
+            "label": "Margins",
+            "box": [
+              27,
+              292,
+              335,
+              320
+            ]
+          },
+          {
+            "page": 2,
+            "index": 5,
+            "kind": "check",
+            "label": "Underline",
+            "box": [
+              27,
+              324,
+              335,
+              352
+            ]
+          },
+          {
+            "page": 2,
+            "index": 6,
+            "kind": "check",
+            "label": "Overline",
+            "box": [
+              27,
+              356,
+              335,
+              384
+            ]
+          },
+          {
+            "page": 2,
+            "index": 7,
+            "kind": "radio",
+            "label": "Plain",
+            "box": [
+              389,
+              292,
+              697,
+              320
+            ]
+          },
+          {
+            "page": 2,
+            "index": 8,
+            "kind": "radio",
+            "label": "Brief",
+            "box": [
+              389,
+              324,
+              697,
+              352
+            ]
+          },
+          {
+            "page": 2,
+            "index": 9,
+            "kind": "radio",
+            "label": "Extended",
+            "box": [
+              389,
+              356,
+              697,
+              384
+            ]
+          }
+        ]
+      },
+      {
+        "page": 3,
+        "sha256": "1a05b96bf4edfb0d91489bd540a20c34d1520ece38c654f900197581ffe99dd2",
+        "controls": [
+          {
+            "page": 3,
+            "index": 0,
+            "kind": "select",
+            "label": "\u0426\u0435\u043b\u044c",
+            "box": [
+              359,
+              39,
+              376,
+              59
+            ]
+          },
+          {
+            "page": 3,
+            "index": 1,
+            "kind": "negative",
+            "label": "\u0420\u0430\u0441\u043f\u043e\u043b\u043e\u0436\u0435\u043d\u0438\u0435",
+            "box": [
+              187,
+              69,
+              452,
+              90
+            ]
+          },
+          {
+            "page": 3,
+            "index": 2,
+            "kind": "select",
+            "label": "\u0428\u0440\u0438\u0444\u0442",
+            "box": [
+              359,
+              103,
+              376,
+              123
+            ]
+          },
+          {
+            "page": 3,
+            "index": 3,
+            "kind": "select",
+            "label": "\u0420\u0430\u0437\u043c\u0435\u0440",
+            "box": [
+              433,
+              135,
+              450,
+              155
+            ]
+          },
+          {
+            "page": 3,
+            "index": 4,
+            "kind": "radio",
+            "label": "\u0420\u0430\u0441\u0448\u0438\u0440\u0435\u043d\u043d\u043e",
+            "box": [
+              26,
+              169,
+              213,
+              190
+            ]
+          },
+          {
+            "page": 3,
+            "index": 5,
+            "kind": "radio",
+            "label": "\u041f\u0440\u043e\u0441\u0442\u043e\u0439",
+            "box": [
+              26,
+              193,
+              213,
+              214
+            ]
+          },
+          {
+            "page": 3,
+            "index": 6,
+            "kind": "radio",
+            "label": "\u041a\u0440\u0430\u0442\u043a\u043e",
+            "box": [
+              26,
+              217,
+              213,
+              238
+            ]
+          },
+          {
+            "page": 3,
+            "index": 7,
+            "kind": "check",
+            "label": "\u041d\u0430\u0434\u0447\u0435\u0440\u043a\u043d\u0443\u0442\u044c",
+            "box": [
+              265,
+              169,
+              452,
+              190
+            ]
+          },
+          {
+            "page": 3,
+            "index": 8,
+            "kind": "check",
+            "label": "\u041f\u043e\u0434\u0447\u0435\u0440\u043a\u043d\u0443\u0442\u044c",
+            "box": [
+              265,
+              193,
+              452,
+              214
+            ]
+          },
+          {
+            "page": 3,
+            "index": 9,
+            "kind": "check",
+            "label": "\u041e\u0442\u0441\u0442\u0443\u043f\u044b",
+            "box": [
+              265,
+              217,
+              452,
+              238
+            ]
+          }
+        ]
+      },
+      {
+        "page": 4,
+        "sha256": "034a526da48ce0a93a41b84a46bda14002380f36ef5e7d1ebd8ac96ca8b25880",
+        "controls": [
+          {
+            "page": 4,
+            "index": 0,
+            "kind": "negative",
+            "label": "\u0428\u0440\u0438\u0444\u0442",
+            "box": [
+              219,
+              54,
+              509,
+              82
+            ]
+          },
+          {
+            "page": 4,
+            "index": 1,
+            "kind": "select",
+            "label": "\u0420\u0430\u0437\u043c\u0435\u0440",
+            "box": [
+              590,
+              118,
+              607,
+              145
+            ]
+          },
+          {
+            "page": 4,
+            "index": 2,
+            "kind": "select",
+            "label": "\u0426\u0435\u043b\u044c",
+            "box": [
+              490,
+              180,
+              507,
+              207
+            ]
+          },
+          {
+            "page": 4,
+            "index": 3,
+            "kind": "select",
+            "label": "\u0421\u0442\u0438\u043b\u044c",
+            "box": [
+              590,
+              242,
+              607,
+              269
+            ]
+          },
+          {
+            "page": 4,
+            "index": 4,
+            "kind": "check",
+            "label": "\u041e\u0442\u0441\u0442\u0443\u043f\u044b",
+            "box": [
+              32,
+              308,
+              287,
+              336
+            ]
+          },
+          {
+            "page": 4,
+            "index": 5,
+            "kind": "check",
+            "label": "\u041d\u0430\u0434\u0447\u0435\u0440\u043a\u043d\u0443\u0442\u044c",
+            "box": [
+              32,
+              340,
+              287,
+              368
+            ]
+          },
+          {
+            "page": 4,
+            "index": 6,
+            "kind": "check",
+            "label": "\u041f\u043e\u0434\u0447\u0435\u0440\u043a\u043d\u0443\u0442\u044c",
+            "box": [
+              32,
+              373,
+              287,
+              401
+            ]
+          },
+          {
+            "page": 4,
+            "index": 7,
+            "kind": "radio",
+            "label": "\u041f\u0440\u043e\u0441\u0442\u043e\u0439",
+            "box": [
+              352,
+              308,
+              607,
+              336
+            ]
+          },
+          {
+            "page": 4,
+            "index": 8,
+            "kind": "radio",
+            "label": "\u0420\u0430\u0441\u0448\u0438\u0440\u0435\u043d\u043d\u043e",
+            "box": [
+              352,
+              340,
+              607,
+              368
+            ]
+          },
+          {
+            "page": 4,
+            "index": 9,
+            "kind": "radio",
+            "label": "\u041a\u0440\u0430\u0442\u043a\u043e",
+            "box": [
+              352,
+              373,
+              607,
+              401
+            ]
+          }
+        ]
+      },
+      {
+        "page": 5,
+        "sha256": "ee0c4ef11e83f355b48f0013d42ca39e08851e1faca1dc3e7d9bf7998724847c",
+        "controls": [
+          {
+            "page": 5,
+            "index": 0,
+            "kind": "select",
+            "label": "Location",
+            "box": [
+              351,
+              48,
+              368,
+              69
+            ]
+          },
+          {
+            "page": 5,
+            "index": 1,
+            "kind": "negative",
+            "label": "Size",
+            "box": [
+              193,
+              85,
+              444,
+              106
+            ]
+          },
+          {
+            "page": 5,
+            "index": 2,
+            "kind": "select",
+            "label": "Target",
+            "box": [
+              351,
+              126,
+              368,
+              147
+            ]
+          },
+          {
+            "page": 5,
+            "index": 3,
+            "kind": "select",
+            "label": "Workspace",
+            "box": [
+              425,
+              165,
+              442,
+              186
+            ]
+          },
+          {
+            "page": 5,
+            "index": 4,
+            "kind": "radio",
+            "label": "Brief",
+            "box": [
+              30,
+              206,
+              207,
+              227
+            ]
+          },
+          {
+            "page": 5,
+            "index": 5,
+            "kind": "radio",
+            "label": "Plain",
+            "box": [
+              30,
+              230,
+              207,
+              251
+            ]
+          },
+          {
+            "page": 5,
+            "index": 6,
+            "kind": "radio",
+            "label": "Extended",
+            "box": [
+              30,
+              254,
+              207,
+              275
+            ]
+          },
+          {
+            "page": 5,
+            "index": 7,
+            "kind": "check",
+            "label": "Margins",
+            "box": [
+              267,
+              206,
+              444,
+              227
+            ]
+          },
+          {
+            "page": 5,
+            "index": 8,
+            "kind": "check",
+            "label": "Underline",
+            "box": [
+              267,
+              230,
+              444,
+              251
+            ]
+          },
+          {
+            "page": 5,
+            "index": 9,
+            "kind": "check",
+            "label": "Overline",
+            "box": [
+              267,
+              254,
+              444,
+              275
+            ]
+          }
+        ]
+      },
+      {
+        "page": 6,
+        "sha256": "7c13fc85da30978eba9ebc9d7e616a02556c3a0e98160f7757a2f3558a9366f4",
+        "controls": [
+          {
+            "page": 6,
+            "index": 0,
+            "kind": "select",
+            "label": "\u041e\u0431\u043b\u0430\u0441\u0442\u044c",
+            "box": [
+              470,
+              48,
+              487,
+              69
+            ]
+          },
+          {
+            "page": 6,
+            "index": 1,
+            "kind": "select",
+            "label": "\u0421\u0442\u0438\u043b\u044c",
+            "box": [
+              552,
+              99,
+              569,
+              120
+            ]
+          },
+          {
+            "page": 6,
+            "index": 2,
+            "kind": "negative",
+            "label": "\u0420\u0430\u0441\u043f\u043e\u043b\u043e\u0436\u0435\u043d\u0438\u0435",
+            "box": [
+              189,
+              147,
+              489,
+              170
+            ]
+          },
+          {
+            "page": 6,
+            "index": 3,
+            "kind": "select",
+            "label": "\u0428\u0440\u0438\u0444\u0442",
+            "box": [
+              552,
+              200,
+              569,
+              221
+            ]
+          },
+          {
+            "page": 6,
+            "index": 4,
+            "kind": "check",
+            "label": "\u041e\u0442\u0441\u0442\u0443\u043f\u044b",
+            "box": [
+              33,
+              253,
+              268,
+              276
+            ]
+          },
+          {
+            "page": 6,
+            "index": 5,
+            "kind": "check",
+            "label": "\u041d\u0430\u0434\u0447\u0435\u0440\u043a\u043d\u0443\u0442\u044c",
+            "box": [
+              33,
+              279,
+              268,
+              302
+            ]
+          },
+          {
+            "page": 6,
+            "index": 6,
+            "kind": "check",
+            "label": "\u041f\u043e\u0434\u0447\u0435\u0440\u043a\u043d\u0443\u0442\u044c",
+            "box": [
+              33,
+              306,
+              268,
+              329
+            ]
+          },
+          {
+            "page": 6,
+            "index": 7,
+            "kind": "radio",
+            "label": "\u041f\u0440\u043e\u0441\u0442\u043e\u0439",
+            "box": [
+              334,
+              253,
+              569,
+              276
+            ]
+          },
+          {
+            "page": 6,
+            "index": 8,
+            "kind": "radio",
+            "label": "\u0420\u0430\u0441\u0448\u0438\u0440\u0435\u043d\u043d\u043e",
+            "box": [
+              334,
+              279,
+              569,
+              302
+            ]
+          },
+          {
+            "page": 6,
+            "index": 9,
+            "kind": "radio",
+            "label": "\u041a\u0440\u0430\u0442\u043a\u043e",
+            "box": [
+              334,
+              306,
+              569,
+              329
+            ]
+          }
+        ]
+      },
+      {
+        "page": 7,
+        "sha256": "64a123e6e2114b54fb2bd4c9cced2f7c9c1b5b20085823b702f617a5e2a9bb30",
+        "controls": [
+          {
+            "page": 7,
+            "index": 0,
+            "kind": "select",
+            "label": "Style",
+            "box": [
+              444,
+              44,
+              461,
+              62
+            ]
+          },
+          {
+            "page": 7,
+            "index": 1,
+            "kind": "select",
+            "label": "Location",
+            "box": [
+              518,
+              76,
+              535,
+              94
+            ]
+          },
+          {
+            "page": 7,
+            "index": 2,
+            "kind": "negative",
+            "label": "Font",
+            "box": [
+              155,
+              106,
+              463,
+              127
+            ]
+          },
+          {
+            "page": 7,
+            "index": 3,
+            "kind": "select",
+            "label": "Target",
+            "box": [
+              518,
+              140,
+              535,
+              158
+            ]
+          },
+          {
+            "page": 7,
+            "index": 4,
+            "kind": "radio",
+            "label": "Brief",
+            "box": [
+              22,
+              174,
+              257,
+              195
+            ]
+          },
+          {
+            "page": 7,
+            "index": 5,
+            "kind": "radio",
+            "label": "Plain",
+            "box": [
+              22,
+              198,
+              257,
+              219
+            ]
+          },
+          {
+            "page": 7,
+            "index": 6,
+            "kind": "radio",
+            "label": "Extended",
+            "box": [
+              22,
+              222,
+              257,
+              243
+            ]
+          },
+          {
+            "page": 7,
+            "index": 7,
+            "kind": "check",
+            "label": "Margins",
+            "box": [
+              301,
+              174,
+              536,
+              195
+            ]
+          },
+          {
+            "page": 7,
+            "index": 8,
+            "kind": "check",
+            "label": "Underline",
+            "box": [
+              301,
+              198,
+              536,
+              219
+            ]
+          },
+          {
+            "page": 7,
+            "index": 9,
+            "kind": "check",
+            "label": "Overline",
+            "box": [
+              301,
+              222,
+              536,
+              243
+            ]
+          }
+        ]
+      },
+      {
+        "page": 8,
+        "sha256": "5b6cf4e37da2f1bc011283dd67cfe6bc21e846754f03a806e14c463bc90c78ec",
+        "controls": [
+          {
+            "page": 8,
+            "index": 0,
+            "kind": "select",
+            "label": "Style",
+            "box": [
+              717,
+              45,
+              734,
+              71
+            ]
+          },
+          {
+            "page": 8,
+            "index": 1,
+            "kind": "negative",
+            "label": "Location",
+            "box": [
+              219,
+              95,
+              836,
+              123
+            ]
+          },
+          {
+            "page": 8,
+            "index": 2,
+            "kind": "select",
+            "label": "Font",
+            "box": [
+              717,
+              148,
+              734,
+              174
+            ]
+          },
+          {
+            "page": 8,
+            "index": 3,
+            "kind": "select",
+            "label": "Target",
+            "box": [
+              817,
+              199,
+              834,
+              225
+            ]
+          },
+          {
+            "page": 8,
+            "index": 4,
+            "kind": "check",
+            "label": "Underline",
+            "box": [
+              22,
+              254,
+              407,
+              282
+            ]
+          },
+          {
+            "page": 8,
+            "index": 5,
+            "kind": "check",
+            "label": "Overline",
+            "box": [
+              22,
+              286,
+              407,
+              314
+            ]
+          },
+          {
+            "page": 8,
+            "index": 6,
+            "kind": "check",
+            "label": "Margins",
+            "box": [
+              22,
+              319,
+              407,
+              347
+            ]
+          },
+          {
+            "page": 8,
+            "index": 7,
+            "kind": "radio",
+            "label": "Extended",
+            "box": [
+              450,
+              254,
+              835,
+              282
+            ]
+          },
+          {
+            "page": 8,
+            "index": 8,
+            "kind": "radio",
+            "label": "Plain",
+            "box": [
+              450,
+              286,
+              835,
+              314
+            ]
+          },
+          {
+            "page": 8,
+            "index": 9,
+            "kind": "radio",
+            "label": "Brief",
+            "box": [
+              450,
+              319,
+              835,
+              347
+            ]
+          }
+        ]
+      },
+      {
+        "page": 9,
+        "sha256": "3dfdbe8d113a3b62acd38c156438ae751bfef7b32bfc05d0e001abf9c0f908c9",
+        "controls": [
+          {
+            "page": 9,
+            "index": 0,
+            "kind": "select",
+            "label": "\u041e\u0431\u043b\u0430\u0441\u0442\u044c",
+            "box": [
+              494,
+              43,
+              511,
+              69
+            ]
+          },
+          {
+            "page": 9,
+            "index": 1,
+            "kind": "select",
+            "label": "\u0421\u0442\u0438\u043b\u044c",
+            "box": [
+              594,
+              105,
+              611,
+              131
+            ]
+          },
+          {
+            "page": 9,
+            "index": 2,
+            "kind": "negative",
+            "label": "\u0420\u0430\u0441\u043f\u043e\u043b\u043e\u0436\u0435\u043d\u0438\u0435",
+            "box": [
+              216,
+              165,
+              513,
+              193
+            ]
+          },
+          {
+            "page": 9,
+            "index": 3,
+            "kind": "select",
+            "label": "\u0420\u0430\u0437\u043c\u0435\u0440",
+            "box": [
+              594,
+              229,
+              611,
+              255
+            ]
+          },
+          {
+            "page": 9,
+            "index": 4,
+            "kind": "radio",
+            "label": "\u041f\u0440\u043e\u0441\u0442\u043e\u0439",
+            "box": [
+              30,
+              294,
+              292,
+              322
+            ]
+          },
+          {
+            "page": 9,
+            "index": 5,
+            "kind": "radio",
+            "label": "\u041a\u0440\u0430\u0442\u043a\u043e",
+            "box": [
+              30,
+              327,
+              292,
+              355
+            ]
+          },
+          {
+            "page": 9,
+            "index": 6,
+            "kind": "radio",
+            "label": "\u0420\u0430\u0441\u0448\u0438\u0440\u0435\u043d\u043d\u043e",
+            "box": [
+              30,
+              359,
+              292,
+              387
+            ]
+          },
+          {
+            "page": 9,
+            "index": 7,
+            "kind": "check",
+            "label": "\u041f\u043e\u0434\u0447\u0435\u0440\u043a\u043d\u0443\u0442\u044c",
+            "box": [
+              351,
+              294,
+              613,
+              322
+            ]
+          },
+          {
+            "page": 9,
+            "index": 8,
+            "kind": "check",
+            "label": "\u041e\u0442\u0441\u0442\u0443\u043f\u044b",
+            "box": [
+              351,
+              327,
+              613,
+              355
+            ]
+          },
+          {
+            "page": 9,
+            "index": 9,
+            "kind": "check",
+            "label": "\u041d\u0430\u0434\u0447\u0435\u0440\u043a\u043d\u0443\u0442\u044c",
+            "box": [
+              351,
+              359,
+              613,
+              387
+            ]
+          }
+        ]
+      },
+      {
+        "page": 10,
+        "sha256": "a174d60fdf19582dc8456339e24b15a44dd385ee87613a62da0fcd14635107e1",
+        "controls": [
+          {
+            "page": 10,
+            "index": 0,
+            "kind": "select",
+            "label": "Size",
+            "box": [
+              629,
+              59,
+              646,
+              82
+            ]
+          },
+          {
+            "page": 10,
+            "index": 1,
+            "kind": "select",
+            "label": "Location",
+            "box": [
+              729,
+              114,
+              746,
+              137
+            ]
+          },
+          {
+            "page": 10,
+            "index": 2,
+            "kind": "negative",
+            "label": "Target",
+            "box": [
+              217,
+              167,
+              648,
+              195
+            ]
+          },
+          {
+            "page": 10,
+            "index": 3,
+            "kind": "select",
+            "label": "Font",
+            "box": [
+              729,
+              225,
+              746,
+              248
+            ]
+          },
+          {
+            "page": 10,
+            "index": 4,
+            "kind": "check",
+            "label": "Overline",
+            "box": [
+              30,
+              284,
+              359,
+              312
+            ]
+          },
+          {
+            "page": 10,
+            "index": 5,
+            "kind": "check",
+            "label": "Underline",
+            "box": [
+              30,
+              316,
+              359,
+              344
+            ]
+          },
+          {
+            "page": 10,
+            "index": 6,
+            "kind": "check",
+            "label": "Margins",
+            "box": [
+              30,
+              348,
+              359,
+              376
+            ]
+          },
+          {
+            "page": 10,
+            "index": 7,
+            "kind": "radio",
+            "label": "Extended",
+            "box": [
+              419,
+              284,
+              748,
+              312
+            ]
+          },
+          {
+            "page": 10,
+            "index": 8,
+            "kind": "radio",
+            "label": "Plain",
+            "box": [
+              419,
+              316,
+              748,
+              344
+            ]
+          },
+          {
+            "page": 10,
+            "index": 9,
+            "kind": "radio",
+            "label": "Brief",
+            "box": [
+              419,
+              348,
+              748,
+              376
+            ]
+          }
+        ]
+      },
+      {
+        "page": 11,
+        "sha256": "9f85b9635ea8dff859b63a648a11e5c246abaab58ecc0d95da93acbb9c9bdca9",
+        "controls": [
+          {
+            "page": 11,
+            "index": 0,
+            "kind": "select",
+            "label": "\u041e\u0431\u043b\u0430\u0441\u0442\u044c",
+            "box": [
+              419,
+              50,
+              436,
+              73
+            ]
+          },
+          {
+            "page": 11,
+            "index": 1,
+            "kind": "select",
+            "label": "\u0426\u0435\u043b\u044c",
+            "box": [
+              508,
+              85,
+              525,
+              108
+            ]
+          },
+          {
+            "page": 11,
+            "index": 2,
+            "kind": "select",
+            "label": "\u0428\u0440\u0438\u0444\u0442",
+            "box": [
+              419,
+              120,
+              436,
+              143
+            ]
+          },
+          {
+            "page": 11,
+            "index": 3,
+            "kind": "negative",
+            "label": "\u0421\u0442\u0438\u043b\u044c",
+            "box": [
+              216,
+              152,
+              527,
+              177
+            ]
+          },
+          {
+            "page": 11,
+            "index": 4,
+            "kind": "radio",
+            "label": "\u0420\u0430\u0441\u0448\u0438\u0440\u0435\u043d\u043d\u043e",
+            "box": [
+              34,
+              192,
+              246,
+              217
+            ]
+          },
+          {
+            "page": 11,
+            "index": 5,
+            "kind": "radio",
+            "label": "\u041f\u0440\u043e\u0441\u0442\u043e\u0439",
+            "box": [
+              34,
+              221,
+              246,
+              246
+            ]
+          },
+          {
+            "page": 11,
+            "index": 6,
+            "kind": "radio",
+            "label": "\u041a\u0440\u0430\u0442\u043a\u043e",
+            "box": [
+              34,
+              250,
+              246,
+              275
+            ]
+          },
+          {
+            "page": 11,
+            "index": 7,
+            "kind": "check",
+            "label": "\u041e\u0442\u0441\u0442\u0443\u043f\u044b",
+            "box": [
+              313,
+              192,
+              525,
+              217
+            ]
+          },
+          {
+            "page": 11,
+            "index": 8,
+            "kind": "check",
+            "label": "\u041d\u0430\u0434\u0447\u0435\u0440\u043a\u043d\u0443\u0442\u044c",
+            "box": [
+              313,
+              221,
+              525,
+              246
+            ]
+          },
+          {
+            "page": 11,
+            "index": 9,
+            "kind": "check",
+            "label": "\u041f\u043e\u0434\u0447\u0435\u0440\u043a\u043d\u0443\u0442\u044c",
+            "box": [
+              313,
+              250,
+              525,
+              275
+            ]
+          }
+        ]
+      },
+      {
+        "page": 12,
+        "sha256": "44eed2aae5e1ed7f91fae80f37f7e5122628ebb3479882722da942ed21f495fe",
+        "controls": [
+          {
+            "page": 12,
+            "index": 0,
+            "kind": "select",
+            "label": "\u0428\u0440\u0438\u0444\u0442",
+            "box": [
+              440,
+              39,
+              457,
+              61
+            ]
+          },
+          {
+            "page": 12,
+            "index": 1,
+            "kind": "select",
+            "label": "\u0420\u0430\u0441\u043f\u043e\u043b\u043e\u0436\u0435\u043d\u0438\u0435",
+            "box": [
+              521,
+              88,
+              538,
+              110
+            ]
+          },
+          {
+            "page": 12,
+            "index": 2,
+            "kind": "negative",
+            "label": "\u0420\u0430\u0437\u043c\u0435\u0440",
+            "box": [
+              199,
+              134,
+              459,
+              157
+            ]
+          },
+          {
+            "page": 12,
+            "index": 3,
+            "kind": "select",
+            "label": "\u0421\u0442\u0438\u043b\u044c",
+            "box": [
+              521,
+              185,
+              538,
+              207
+            ]
+          },
+          {
+            "page": 12,
+            "index": 4,
+            "kind": "check",
+            "label": "\u041f\u043e\u0434\u0447\u0435\u0440\u043a\u043d\u0443\u0442\u044c",
+            "box": [
+              20,
+              235,
+              260,
+              258
+            ]
+          },
+          {
+            "page": 12,
+            "index": 5,
+            "kind": "check",
+            "label": "\u041d\u0430\u0434\u0447\u0435\u0440\u043a\u043d\u0443\u0442\u044c",
+            "box": [
+              20,
+              262,
+              260,
+              285
+            ]
+          },
+          {
+            "page": 12,
+            "index": 6,
+            "kind": "check",
+            "label": "\u041e\u0442\u0441\u0442\u0443\u043f\u044b",
+            "box": [
+              20,
+              288,
+              260,
+              311
+            ]
+          },
+          {
+            "page": 12,
+            "index": 7,
+            "kind": "radio",
+            "label": "\u041f\u0440\u043e\u0441\u0442\u043e\u0439",
+            "box": [
+              299,
+              235,
+              539,
+              258
+            ]
+          },
+          {
+            "page": 12,
+            "index": 8,
+            "kind": "radio",
+            "label": "\u041a\u0440\u0430\u0442\u043a\u043e",
+            "box": [
+              299,
+              262,
+              539,
+              285
+            ]
+          },
+          {
+            "page": 12,
+            "index": 9,
+            "kind": "radio",
+            "label": "\u0420\u0430\u0441\u0448\u0438\u0440\u0435\u043d\u043d\u043e",
+            "box": [
+              299,
+              288,
+              539,
+              311
+            ]
+          }
+        ]
+      },
+      {
+        "page": 13,
+        "sha256": "fa2c6170d065e59f8d5c7184f602f8f1348eecdefd795756f7acb1ee73f33372",
+        "controls": [
+          {
+            "page": 13,
+            "index": 0,
+            "kind": "select",
+            "label": "Font",
+            "box": [
+              446,
+              36,
+              463,
+              56
+            ]
+          },
+          {
+            "page": 13,
+            "index": 1,
+            "kind": "select",
+            "label": "Workspace",
+            "box": [
+              520,
+              78,
+              537,
+              98
+            ]
+          },
+          {
+            "page": 13,
+            "index": 2,
+            "kind": "negative",
+            "label": "Style",
+            "box": [
+              184,
+              118,
+              465,
+              139
+            ]
+          },
+          {
+            "page": 13,
+            "index": 3,
+            "kind": "select",
+            "label": "Target",
+            "box": [
+              520,
+              162,
+              537,
+              182
+            ]
+          },
+          {
+            "page": 13,
+            "index": 4,
+            "kind": "radio",
+            "label": "Brief",
+            "box": [
+              27,
+              206,
+              256,
+              227
+            ]
+          },
+          {
+            "page": 13,
+            "index": 5,
+            "kind": "radio",
+            "label": "Extended",
+            "box": [
+              27,
+              230,
+              256,
+              251
+            ]
+          },
+          {
+            "page": 13,
+            "index": 6,
+            "kind": "radio",
+            "label": "Plain",
+            "box": [
+              27,
+              254,
+              256,
+              275
+            ]
+          },
+          {
+            "page": 13,
+            "index": 7,
+            "kind": "check",
+            "label": "Margins",
+            "box": [
+              310,
+              206,
+              539,
+              227
+            ]
+          },
+          {
+            "page": 13,
+            "index": 8,
+            "kind": "check",
+            "label": "Overline",
+            "box": [
+              310,
+              230,
+              539,
+              251
+            ]
+          },
+          {
+            "page": 13,
+            "index": 9,
+            "kind": "check",
+            "label": "Underline",
+            "box": [
+              310,
+              254,
+              539,
+              275
+            ]
+          }
+        ]
+      },
+      {
+        "page": 14,
+        "sha256": "483e92c33faad102ff54ee11e62d6b54b2eeaa99bdbe74749f41514b74f40176",
+        "controls": [
+          {
+            "page": 14,
+            "index": 0,
+            "kind": "select",
+            "label": "\u0426\u0435\u043b\u044c",
+            "box": [
+              580,
+              48,
+              597,
+              69
+            ]
+          },
+          {
+            "page": 14,
+            "index": 1,
+            "kind": "select",
+            "label": "\u0428\u0440\u0438\u0444\u0442",
+            "box": [
+              669,
+              96,
+              686,
+              117
+            ]
+          },
+          {
+            "page": 14,
+            "index": 2,
+            "kind": "select",
+            "label": "\u0420\u0430\u0441\u043f\u043e\u043b\u043e\u0436\u0435\u043d\u0438\u0435",
+            "box": [
+              580,
+              144,
+              597,
+              165
+            ]
+          },
+          {
+            "page": 14,
+            "index": 3,
+            "kind": "negative",
+            "label": "\u0420\u0430\u0437\u043c\u0435\u0440",
+            "box": [
+              203,
+              190,
+              688,
+              215
+            ]
+          },
+          {
+            "page": 14,
+            "index": 4,
+            "kind": "check",
+            "label": "\u041f\u043e\u0434\u0447\u0435\u0440\u043a\u043d\u0443\u0442\u044c",
+            "box": [
+              32,
+              242,
+              327,
+              267
+            ]
+          },
+          {
+            "page": 14,
+            "index": 5,
+            "kind": "check",
+            "label": "\u041d\u0430\u0434\u0447\u0435\u0440\u043a\u043d\u0443\u0442\u044c",
+            "box": [
+              32,
+              271,
+              327,
+              296
+            ]
+          },
+          {
+            "page": 14,
+            "index": 6,
+            "kind": "check",
+            "label": "\u041e\u0442\u0441\u0442\u0443\u043f\u044b",
+            "box": [
+              32,
+              300,
+              327,
+              325
+            ]
+          },
+          {
+            "page": 14,
+            "index": 7,
+            "kind": "radio",
+            "label": "\u041a\u0440\u0430\u0442\u043a\u043e",
+            "box": [
+              392,
+              242,
+              687,
+              267
+            ]
+          },
+          {
+            "page": 14,
+            "index": 8,
+            "kind": "radio",
+            "label": "\u0420\u0430\u0441\u0448\u0438\u0440\u0435\u043d\u043d\u043e",
+            "box": [
+              392,
+              271,
+              687,
+              296
+            ]
+          },
+          {
+            "page": 14,
+            "index": 9,
+            "kind": "radio",
+            "label": "\u041f\u0440\u043e\u0441\u0442\u043e\u0439",
+            "box": [
+              392,
+              300,
+              687,
+              325
+            ]
+          }
+        ]
+      },
+      {
+        "page": 15,
+        "sha256": "e1d37064265baca40cf832016c6fdebaf9d41d47894b705aa9d3b5a1cef16250",
+        "controls": [
+          {
+            "page": 15,
+            "index": 0,
+            "kind": "negative",
+            "label": "Size",
+            "box": [
+              150,
+              28,
+              495,
+              49
+            ]
+          },
+          {
+            "page": 15,
+            "index": 1,
+            "kind": "select",
+            "label": "Location",
+            "box": [
+              550,
+              59,
+              567,
+              77
+            ]
+          },
+          {
+            "page": 15,
+            "index": 2,
+            "kind": "select",
+            "label": "Workspace",
+            "box": [
+              476,
+              88,
+              493,
+              106
+            ]
+          },
+          {
+            "page": 15,
+            "index": 3,
+            "kind": "select",
+            "label": "Style",
+            "box": [
+              550,
+              117,
+              567,
+              135
+            ]
+          },
+          {
+            "page": 15,
+            "index": 4,
+            "kind": "radio",
+            "label": "Brief",
+            "box": [
+              17,
+              148,
+              276,
+              169
+            ]
+          },
+          {
+            "page": 15,
+            "index": 5,
+            "kind": "radio",
+            "label": "Plain",
+            "box": [
+              17,
+              172,
+              276,
+              193
+            ]
+          },
+          {
+            "page": 15,
+            "index": 6,
+            "kind": "radio",
+            "label": "Extended",
+            "box": [
+              17,
+              196,
+              276,
+              217
+            ]
+          },
+          {
+            "page": 15,
+            "index": 7,
+            "kind": "check",
+            "label": "Overline",
+            "box": [
+              310,
+              148,
+              569,
+              169
+            ]
+          },
+          {
+            "page": 15,
+            "index": 8,
+            "kind": "check",
+            "label": "Underline",
+            "box": [
+              310,
+              172,
+              569,
+              193
+            ]
+          },
+          {
+            "page": 15,
+            "index": 9,
+            "kind": "check",
+            "label": "Margins",
+            "box": [
+              310,
+              196,
+              569,
+              217
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,454 @@
+{
+  "platform": "Windows",
+  "version": "10.0.26100",
+  "renderer": "Windows",
+  "control_freeze": "2776ca3e6650a4a2f4cd4587599f340736bd6bbb86286774dd6204cb3ffa400f",
+  "threshold": 0.8,
+  "capture": "own PrintWindow clients only, stock comdlg32",
+  "system_files": {
+    "fixture": "d3ef6e16e93925ce30d8271592fd6a43d7c0fe6f65681db1d21f2dd161693ddc",
+    "measurement": "212e3dbeb3bcbd05a0309128961d826388ff5b9537630f9666e11debd15d1d6c"
+  },
+  "roles_checked_by_event": [
+    "check",
+    "entry",
+    "file",
+    "find",
+    "radio",
+    "select"
+  ],
+  "roles_point_only": [
+    "cancel",
+    "primary"
+  ],
+  "stream_scales_percent": [
+    100,
+    125
+  ],
+  "forms": {
+    "en": {
+      "system_locale": [
+        "en_or_other",
+        "en_or_other",
+        "en_or_other",
+        "en_or_other"
+      ],
+      "dpi": [
+        96,
+        96,
+        96,
+        96
+      ],
+      "targets": {
+        "entry": 5,
+        "check": 4,
+        "radio": 2,
+        "find": 2,
+        "cancel": 4,
+        "select": 2,
+        "file": 12,
+        "primary": 2
+      }
+    },
+    "ru": {
+      "system_locale": [
+        "ru",
+        "ru",
+        "ru",
+        "ru"
+      ],
+      "dpi": [
+        96,
+        96,
+        96,
+        96
+      ],
+      "targets": {
+        "entry": 5,
+        "check": 4,
+        "radio": 2,
+        "find": 2,
+        "cancel": 4,
+        "select": 2,
+        "file": 12,
+        "primary": 2
+      }
+    }
+  },
+  "base": {
+    "all": {
+      "n": 132,
+      "inside": 55,
+      "offered": 50,
+      "offered_inside": 38,
+      "active": 108,
+      "acted": 31,
+      "active_offered": 26,
+      "offered_acted": 14
+    },
+    "by_dialog": {
+      "find": {
+        "n": 28,
+        "inside": 22,
+        "offered": 14,
+        "offered_inside": 14,
+        "active": 24,
+        "acted": 18,
+        "active_offered": 10,
+        "offered_acted": 10
+      },
+      "open": {
+        "n": 40,
+        "inside": 8,
+        "offered": 13,
+        "offered_inside": 8,
+        "active": 32,
+        "acted": 0,
+        "active_offered": 5,
+        "offered_acted": 0
+      },
+      "replace": {
+        "n": 24,
+        "inside": 17,
+        "offered": 11,
+        "offered_inside": 8,
+        "active": 20,
+        "acted": 13,
+        "active_offered": 7,
+        "offered_acted": 4
+      },
+      "save_as": {
+        "n": 40,
+        "inside": 8,
+        "offered": 12,
+        "offered_inside": 8,
+        "active": 32,
+        "acted": 0,
+        "active_offered": 4,
+        "offered_acted": 0
+      }
+    },
+    "by_role": {
+      "cancel": {
+        "n": 16,
+        "inside": 16,
+        "offered": 16,
+        "offered_inside": 16,
+        "active": 0,
+        "acted": 0,
+        "active_offered": 0,
+        "offered_acted": 0
+      },
+      "check": {
+        "n": 16,
+        "inside": 15,
+        "offered": 2,
+        "offered_inside": 2,
+        "active": 16,
+        "acted": 15,
+        "active_offered": 2,
+        "offered_acted": 2
+      },
+      "entry": {
+        "n": 20,
+        "inside": 2,
+        "offered": 7,
+        "offered_inside": 0,
+        "active": 20,
+        "acted": 2,
+        "active_offered": 7,
+        "offered_acted": 0
+      },
+      "file": {
+        "n": 48,
+        "inside": 0,
+        "offered": 0,
+        "offered_inside": 0,
+        "active": 48,
+        "acted": 0,
+        "active_offered": 0,
+        "offered_acted": 0
+      },
+      "find": {
+        "n": 8,
+        "inside": 8,
+        "offered": 8,
+        "offered_inside": 8,
+        "active": 8,
+        "acted": 8,
+        "active_offered": 8,
+        "offered_acted": 8
+      },
+      "primary": {
+        "n": 8,
+        "inside": 8,
+        "offered": 8,
+        "offered_inside": 8,
+        "active": 0,
+        "acted": 0,
+        "active_offered": 0,
+        "offered_acted": 0
+      },
+      "radio": {
+        "n": 8,
+        "inside": 6,
+        "offered": 4,
+        "offered_inside": 4,
+        "active": 8,
+        "acted": 6,
+        "active_offered": 4,
+        "offered_acted": 4
+      },
+      "select": {
+        "n": 8,
+        "inside": 0,
+        "offered": 5,
+        "offered_inside": 0,
+        "active": 8,
+        "acted": 0,
+        "active_offered": 5,
+        "offered_acted": 0
+      }
+    },
+    "by_stream_scale": {
+      "100": {
+        "n": 66,
+        "inside": 28,
+        "offered": 22,
+        "offered_inside": 19,
+        "active": 54,
+        "acted": 16,
+        "active_offered": 10,
+        "offered_acted": 7
+      },
+      "125": {
+        "n": 66,
+        "inside": 27,
+        "offered": 28,
+        "offered_inside": 19,
+        "active": 54,
+        "acted": 15,
+        "active_offered": 16,
+        "offered_acted": 7
+      }
+    },
+    "by_instruction": {
+      "en": {
+        "n": 66,
+        "inside": 30,
+        "offered": 26,
+        "offered_inside": 20,
+        "active": 54,
+        "acted": 18,
+        "active_offered": 14,
+        "offered_acted": 8
+      },
+      "ru": {
+        "n": 66,
+        "inside": 25,
+        "offered": 24,
+        "offered_inside": 18,
+        "active": 54,
+        "acted": 13,
+        "active_offered": 12,
+        "offered_acted": 6
+      }
+    },
+    "absent": {
+      "n": 16,
+      "offered": 0
+    },
+    "latency_ms": {
+      "first": 34.01,
+      "other": 1.314
+    }
+  },
+  "control": {
+    "all": {
+      "n": 132,
+      "inside": 67,
+      "offered": 58,
+      "offered_inside": 52,
+      "active": 108,
+      "acted": 43,
+      "active_offered": 34,
+      "offered_acted": 28
+    },
+    "by_dialog": {
+      "find": {
+        "n": 28,
+        "inside": 23,
+        "offered": 16,
+        "offered_inside": 16,
+        "active": 24,
+        "acted": 19,
+        "active_offered": 12,
+        "offered_acted": 12
+      },
+      "open": {
+        "n": 40,
+        "inside": 12,
+        "offered": 15,
+        "offered_inside": 12,
+        "active": 32,
+        "acted": 4,
+        "active_offered": 7,
+        "offered_acted": 4
+      },
+      "replace": {
+        "n": 24,
+        "inside": 20,
+        "offered": 13,
+        "offered_inside": 12,
+        "active": 20,
+        "acted": 16,
+        "active_offered": 9,
+        "offered_acted": 8
+      },
+      "save_as": {
+        "n": 40,
+        "inside": 12,
+        "offered": 14,
+        "offered_inside": 12,
+        "active": 32,
+        "acted": 4,
+        "active_offered": 6,
+        "offered_acted": 4
+      }
+    },
+    "by_role": {
+      "cancel": {
+        "n": 16,
+        "inside": 16,
+        "offered": 16,
+        "offered_inside": 16,
+        "active": 0,
+        "acted": 0,
+        "active_offered": 0,
+        "offered_acted": 0
+      },
+      "check": {
+        "n": 16,
+        "inside": 15,
+        "offered": 2,
+        "offered_inside": 2,
+        "active": 16,
+        "acted": 15,
+        "active_offered": 2,
+        "offered_acted": 2
+      },
+      "entry": {
+        "n": 20,
+        "inside": 14,
+        "offered": 15,
+        "offered_inside": 14,
+        "active": 20,
+        "acted": 14,
+        "active_offered": 15,
+        "offered_acted": 14
+      },
+      "file": {
+        "n": 48,
+        "inside": 0,
+        "offered": 0,
+        "offered_inside": 0,
+        "active": 48,
+        "acted": 0,
+        "active_offered": 0,
+        "offered_acted": 0
+      },
+      "find": {
+        "n": 8,
+        "inside": 8,
+        "offered": 8,
+        "offered_inside": 8,
+        "active": 8,
+        "acted": 8,
+        "active_offered": 8,
+        "offered_acted": 8
+      },
+      "primary": {
+        "n": 8,
+        "inside": 8,
+        "offered": 8,
+        "offered_inside": 8,
+        "active": 0,
+        "acted": 0,
+        "active_offered": 0,
+        "offered_acted": 0
+      },
+      "radio": {
+        "n": 8,
+        "inside": 6,
+        "offered": 4,
+        "offered_inside": 4,
+        "active": 8,
+        "acted": 6,
+        "active_offered": 4,
+        "offered_acted": 4
+      },
+      "select": {
+        "n": 8,
+        "inside": 0,
+        "offered": 5,
+        "offered_inside": 0,
+        "active": 8,
+        "acted": 0,
+        "active_offered": 5,
+        "offered_acted": 0
+      }
+    },
+    "by_stream_scale": {
+      "100": {
+        "n": 66,
+        "inside": 33,
+        "offered": 29,
+        "offered_inside": 26,
+        "active": 54,
+        "acted": 21,
+        "active_offered": 17,
+        "offered_acted": 14
+      },
+      "125": {
+        "n": 66,
+        "inside": 34,
+        "offered": 29,
+        "offered_inside": 26,
+        "active": 54,
+        "acted": 22,
+        "active_offered": 17,
+        "offered_acted": 14
+      }
+    },
+    "by_instruction": {
+      "en": {
+        "n": 66,
+        "inside": 38,
+        "offered": 33,
+        "offered_inside": 30,
+        "active": 54,
+        "acted": 26,
+        "active_offered": 21,
+        "offered_acted": 18
+      },
+      "ru": {
+        "n": 66,
+        "inside": 29,
+        "offered": 25,
+        "offered_inside": 22,
+        "active": 54,
+        "acted": 17,
+        "active_offered": 13,
+        "offered_acted": 10
+      }
+    },
+    "absent": {
+      "n": 16,
+      "offered": 0
+    },
+    "latency_ms": {
+      "first": 14.752,
+      "other": 1.461
+    }
+  }
+}

@@ -6,7 +6,7 @@
   "threshold": 0.8,
   "capture": "own PrintWindow clients only, stock comdlg32",
   "system_files": {
-    "fixture": "12f8dc3837d18e09273afa4c92422fcf30f4ca8e84549c0b24a9d05531551061",
+    "fixture": "d3ef6e16e93925ce30d8271592fd6a43d7c0fe6f65681db1d21f2dd161693ddc",
     "measurement": "212e3dbeb3bcbd05a0309128961d826388ff5b9537630f9666e11debd15d1d6c"
   },
   "roles_checked_by_event": [
@@ -259,8 +259,8 @@
       "offered": 0
     },
     "latency_ms": {
-      "first": 53.064,
-      "other": 2.656
+      "first": 63.325,
+      "other": 2.848
     }
   },
   "control": {
@@ -447,8 +447,8 @@
       "offered": 0
     },
     "latency_ms": {
-      "first": 27.43,
-      "other": 3.141
+      "first": 31.635,
+      "other": 3.637
     }
   }
 }
