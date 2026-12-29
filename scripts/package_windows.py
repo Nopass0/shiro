@@ -123,6 +123,7 @@ OPTIONAL_MODELS = (
     "window_ink.onnx",
     "window_numbers.onnx",
     "window_table.onnx",
+    "window_names.onnx",
     "window_id.onnx",
     "window_ribbon.onnx",
     "window_point.npz",
