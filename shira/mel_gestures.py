@@ -36,7 +36,7 @@ KINDS = (
     "ack",
     "scream",
 )
-COMMANDS = (*KINDS, "whistle_low")
+COMMANDS = (*KINDS, "whistle_low", "warble")
 HIDDEN = 164
 BINS = 20
 FIELDS = {
@@ -104,6 +104,39 @@ def _percussion(mel, count, bend):
     return np.repeat(mel, copies, axis=0)
 
 
+def _warble(t, spread, bend, jitter):
+    """Reverse the phase of one learned whistle without turning off the air.
+
+    Each interval uses a half cosine, so the first derivative is zero on both
+    sides of a turn. Keep the time warp monotone within each interval and stay
+    inside the trained whistle, clear of its quiet onset and release.
+    """
+    u, _, w = jitter
+    if u + 0.36 * spread > 0.46:
+        knots = (0.65, 0.25, 0.56, 0.25, 0.52, 0.15)
+    elif u + 0.38 * spread < -0.53:
+        knots = (0.71, 0.30, 0.59, 0.17, 0.54)
+    else:
+        knots = (0.58, 0.16, 0.47, 0.19, 0.58)
+    p = np.asarray(knots)
+    # The first and last eighth are spent opening and closing the air valve.
+    x = np.clip((t + bend * np.sin(np.pi * t) - 0.125) / 0.75, 0, 1) * (len(p) - 1)
+    i = x.astype("i").clip(0, len(p) - 2)
+    mix = 0.5 - 0.5 * np.cos(np.pi * (x - i))
+    phase = p[i] + mix * (p[i + 1] - p[i])
+    span = 1.0 + 0.18 * w + 0.12 * spread
+    return np.clip(0.36 + (phase - 0.36) * span + 0.028 * u, 0.13, 0.72)
+
+
+def _groan_release(y):
+    """Fade the glide of «ой» before its training example's next word."""
+    n = max(4, round(0.12 * len(y)))
+    t = np.linspace(0, 1, n, dtype="f")[:, None]
+    high = np.clip((CENTRES - 500) / 2600, 0, 1).astype("f")
+    loss = 16.5 * (t**1.2 + t**2.1) + 4 * high * (1 - np.exp(-4 * t**2))
+    y[-n:] -= np.float32(SIZE) * loss
+
+
 @dataclass(frozen=True)
 class Gestures:
     source: str
@@ -153,8 +186,10 @@ class Gestures:
         """Continuous time and register controls, clipped at the network input."""
         if name not in COMMANDS:
             raise ValueError("unknown vocal request")
-        index = KINDS.index("whistle" if name == "whistle_low" else name)
+        index = KINDS.index("whistle" if name in ("whistle_low", "warble") else name)
         frames = int(self.params["frames"][index])
+        if name == "warble":
+            frames = int(self.params["frames"][KINDS.index("swoop")])
         ctrl = np.asarray(controls, "f")
         if ctrl.shape != (4,) or not np.isfinite(ctrl).all() or not np.isfinite(rate):
             raise ValueError("invalid gesture controls")
@@ -174,7 +209,12 @@ class Gestures:
             y = _percussion(y, n, bend)
         else:
             t = np.linspace(0.0, 1.0, n)
-            y = self.decode(index, t + bend * np.sin(np.pi * t))
+            phase = (
+                _warble(t, spread, bend, jitter)
+                if name == "warble"
+                else t + bend * np.sin(np.pi * t)
+            )
+            y = self.decode(index, phase)
         if name not in NOISE:
             shift = np.clip(0.064 * pitch + 0.020 * jitter[2], -0.095, 0.095)
             if name == "whistle_low":
@@ -182,8 +222,15 @@ class Gestures:
             y = _warp(y, shift)
             if name == "whistle_low":
                 y -= np.float32(3.0 * SIZE) * np.clip((CENTRES - 1700) / 1200, 0, 1)
+            elif name == "warble":
+                envelope = np.minimum(t * 5.5, (1 - t) * 4.95).clip(0, 1)
+                y += np.asarray(2.42 * SIZE - 4 * (1 - envelope) ** 1.5, "f")[:, None]
+            elif name == "groan":
+                _groan_release(y)
         gain = np.clip(2.5 * energy + 0.4 * jitter[1], -3.0, 1.8)
         if name in ("burst", "scream", "puff"):
             gain -= 2.5
+        elif name == "tut":
+            gain -= 1.35
         y += np.float32(gain * SIZE)
         return np.clip(y, -11.625, 5.375)

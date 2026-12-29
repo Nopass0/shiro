@@ -152,9 +152,47 @@ def test_gesture_streaming_and_identity(model):
     a = check(voice, "whistle", {})
     b = check(voice, "whistle_low", {})
     assert a["ridge_hz"] > b["ridge_hz"]
+    for settings in ({}, {"rate": 0.82, "variant": 2}, {"rate": 1.2, "variant": 51}):
+        assert check(voice, "warble", settings)["turns"] >= 2
     done = False
     it = voice.gesture("whistle", cancel=lambda: done)
     assert len(next(it)) > 0
     done = True
     assert not list(it)
     assert not list(voice.gesture("chuckle", cancel=lambda: True))
+
+
+@pytest.mark.parametrize(
+    "question",
+    [
+        "Ши́ро, а можешь, пожалуйста, свистнуть мне как птичка?",
+        "Широ, посвисти по-птичьи.",
+        "А ты сможешь свистнуть как соловей, пожалуйста?",
+        "Shiro, теперь свистни трелью!",
+        "Свистни с трелью.",
+        "Можешь посвистеть птичьей трелью?",
+    ],
+)
+def test_warble_direct_request(question):
+    from shira.vocal import vocal_request
+
+    assert vocal_request(question) == ("cue", ("warble", "Свист трелью"))
+
+
+def test_warble_does_not_swallow_other_sounds_or_work():
+    from shira.vocal import vocal_request
+
+    for text in (
+        "Как свистнуть трелью?",
+        "Не свисти по-птичьи.",
+        "Можешь свистнуть трелью и открыть окно?",
+        "Отыщи фразу «свистни трелью».",
+    ):
+        assert vocal_request(text) == (None, None)
+    for text, command in (
+        ("Свистни с переливом", "swoop"),
+        ("Свистни пониже", "whistle_low"),
+        ("Свистни", "whistle"),
+        ("Сделай трель губами", "trill"),
+    ):
+        assert vocal_request(text)[1][0] == command

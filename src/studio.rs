@@ -1,6 +1,6 @@
 use super::*;
 
-pub(super) const NEURAL_CUES: [&str; 19] = [
+pub(super) const NEURAL_CUES: [&str; 20] = [
     "whistle",
     "woo",
     "swoop",
@@ -20,6 +20,7 @@ pub(super) const NEURAL_CUES: [&str; 19] = [
     "ack",
     "scream",
     "whistle_low",
+    "warble",
 ];
 
 pub(super) fn voice_base(root: &std::path::Path) -> std::path::PathBuf {
@@ -75,6 +76,7 @@ const SETS: [(&str, &[(&str, &str)]); 5] = [
             ("whistle", "Свист"),
             ("whistle_low", "Низкий свист"),
             ("swoop", "Перелив"),
+            ("warble", "Свист трелью"),
             ("clicks", "Цоканье"),
             ("tut", "Щелчки"),
             ("trill", "Трель губами"),

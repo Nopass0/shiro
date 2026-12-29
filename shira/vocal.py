@@ -7,6 +7,10 @@ from .language import clean
 GESTURES = {
     "посвисти|свистни|посвисти пожалуйста": ("whistle", "Свист"),
     "переливчатый свист|свистни с переливом|свистни с переливами": ("swoop", "Перелив"),
+    "свистни трелью|посвисти трелью|птичий свист|свист трелью|свистни как птичка": (
+        "warble",
+        "Свист трелью",
+    ),
     "скажи ууу|протяни у|протяни ууу": ("woo", "У-у-у"),
     "дважды цокни|цокни дважды|цокни два раза": ("clicks", "Два щелчка"),
     "вздохни с досадой|охни с досадой|вырази досаду": ("groan", "Досада"),
@@ -43,6 +47,18 @@ TONES = {
 }
 CUES = {clean(q): v for k, v in GESTURES.items() for q in k.split("|")}
 STYLES = {clean(q): v for k, v in TONES.items() for q in k.split("|")}
+
+# Keep negations, quoted examples, and unrelated questions out of playback.
+# This grammar is applied only after looking up the original exact commands.
+_WARBLE = re.compile(
+    r"(?:(?:пожалуйста|широ|shiro|а теперь|теперь|ну|ты|давай|а|можешь|сможешь) ){0,7}"
+    r"(?:свистни|посвисти|свистнуть|посвистеть) "
+    r"(?:(?:мне|нам|пожалуйста|еще раз|прямо|красиво|весело) ){0,3}"
+    r"(?:как (?:птица|птичка|соловей|соловушка)|по птичьи|"
+    r"(?:птичьей |короткой |веселой )?трелью|свистящую трель|"
+    r"(?:птичью |короткую |веселую )?трель|с трелью|фигурно)"
+    r"(?: пожалуйста)?"
+)
 
 # Keep the body verbatim, including punctuation, ё and explicit accents.
 # A quoted command is always speech. It never enters tool / desktop routing.
@@ -83,4 +99,6 @@ def vocal_request(text):
         return "cue", CUES[key]
     if key in STYLES:
         return "style", STYLES[key]
+    if _WARBLE.fullmatch(key) and not re.search(r'[«»„“”"]', text):
+        return "cue", CUES["свист трелью"]
     return None, None

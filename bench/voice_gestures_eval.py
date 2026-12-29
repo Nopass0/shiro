@@ -1,6 +1,6 @@
 """Render all explicit gesture commands through DesktopVoice and Vocos.
 
-No source recording is loaded. The listen files add 200 ms of tail silence for
+No source recording is loaded. The listen files add 260 ms of tail silence for
 audio players. All measurements and cancellation tests use raw stream output.
 """
 
@@ -67,7 +67,7 @@ def check(voice, name, opts, folder=None):
     if folder is not None:
         import soundfile as sf
 
-        sf.write(folder, np.pad(data, (0, 4800)), voice.sample_rate)
+        sf.write(folder, np.pad(data, (0, 6240)), voice.sample_rate)
     row = {
         "samples": len(data),
         "seconds": round(seconds, 4),
@@ -81,11 +81,40 @@ def check(voice, name, opts, folder=None):
     }
     if name.startswith("whistle"):
         row["ridge_hz"] = active_peaks(pcm)
+    if name == "warble":
+        row["turns"] = reversals(pcm)
+        if row["turns"] < 2:
+            raise ValueError("missing whistle inflections")
     if name == "clicks":
         row["attacks"] = click_count(pcm)
         if row["attacks"] != 2:
             raise ValueError("missing double click")
     return row
+
+
+def reversals(x):
+    """Count turns on a loud ridge with 90 Hz hysteresis."""
+    frames = np.lib.stride_tricks.sliding_window_view(x, 1024)[::256]
+    power = np.mean(frames**2, axis=1)
+    stable = frames[power >= power.max() * 0.045]
+    if len(stable) < 5:
+        return 0
+    spec = np.abs(np.fft.rfft(stable * np.hanning(1024), n=4096))
+    ridge = (np.argmax(spec[:, 55:257], axis=1) + 55) * (24000 / 4096)
+    clean = np.median(np.lib.stride_tricks.sliding_window_view(ridge, 5), axis=1)
+    pivot = clean[0]
+    direction = turns = 0
+    for p in clean[1:]:
+        if not direction and abs(p - pivot) >= 90:
+            direction = 1 if p > pivot else -1
+            pivot = p
+        elif (p - pivot) * direction > 0:
+            pivot = p
+        elif (p - pivot) * direction < -90:
+            turns += 1
+            direction *= -1
+            pivot = p
+    return turns
 
 
 def cancellation(voice):
