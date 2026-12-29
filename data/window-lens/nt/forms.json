@@ -1,0 +1,1202 @@
+{
+  "platform": "Windows",
+  "version": "10.0.26100",
+  "source": {
+    "bench/window_lens.c": "ffd22283c8aa4297eefb4e811c8e377f52698c83cb90bf78cbc969d048889755",
+    "bench/window_win32.c": "9e058fb0b28970793e4ef868ccbaf44fceae25378fab6ddb21b11f348eeb7c5a"
+  },
+  "frames": {
+    "dev-0.png": {
+      "sha256": "a7d321adf202526f54ad8bf62d98d008ca47824ac7d7cabd97643f03252f6762",
+      "controls": [
+        {
+          "page": 0,
+          "index": 0,
+          "kind": "title",
+          "label": "Заявки на отгрузку",
+          "box": [
+            14,
+            10,
+            658,
+            54
+          ]
+        },
+        {
+          "page": 0,
+          "index": 1,
+          "kind": "identifier",
+          "label": "Склад 389",
+          "box": [
+            15,
+            84,
+            221,
+            128
+          ]
+        },
+        {
+          "page": 0,
+          "index": 2,
+          "kind": "amount",
+          "label": "25 938,74",
+          "box": [
+            233,
+            84,
+            439,
+            128
+          ]
+        },
+        {
+          "page": 0,
+          "index": 3,
+          "kind": "status",
+          "label": "Проверено",
+          "box": [
+            451,
+            84,
+            657,
+            128
+          ]
+        },
+        {
+          "page": 0,
+          "index": 4,
+          "kind": "identifier",
+          "label": "Склад 839",
+          "box": [
+            15,
+            146,
+            221,
+            190
+          ]
+        },
+        {
+          "page": 0,
+          "index": 5,
+          "kind": "amount",
+          "label": "25 983,74",
+          "box": [
+            233,
+            146,
+            439,
+            190
+          ]
+        },
+        {
+          "page": 0,
+          "index": 6,
+          "kind": "status",
+          "label": "Проверено",
+          "box": [
+            451,
+            146,
+            657,
+            190
+          ]
+        },
+        {
+          "page": 0,
+          "index": 7,
+          "kind": "identifier",
+          "label": "Склад 398",
+          "box": [
+            15,
+            208,
+            221,
+            252
+          ]
+        },
+        {
+          "page": 0,
+          "index": 8,
+          "kind": "amount",
+          "label": "25 893,74",
+          "box": [
+            233,
+            208,
+            439,
+            252
+          ]
+        },
+        {
+          "page": 0,
+          "index": 9,
+          "kind": "status",
+          "label": "Черновик",
+          "box": [
+            451,
+            208,
+            657,
+            252
+          ]
+        },
+        {
+          "page": 0,
+          "index": 10,
+          "kind": "button",
+          "label": "Открыть партию",
+          "box": [
+            20,
+            294,
+            322,
+            353
+          ]
+        },
+        {
+          "page": 0,
+          "index": 11,
+          "kind": "button",
+          "label": "К отбору",
+          "box": [
+            350,
+            294,
+            652,
+            353
+          ]
+        }
+      ]
+    },
+    "dev-1.png": {
+      "sha256": "814413710688a272ca15c00ff7147941cbecd1dedeffd5d974639598c51a8d41",
+      "controls": [
+        {
+          "page": 1,
+          "index": 0,
+          "kind": "title",
+          "label": "Сводка по сметам",
+          "box": [
+            18,
+            13,
+            823,
+            68
+          ]
+        },
+        {
+          "page": 1,
+          "index": 1,
+          "kind": "identifier",
+          "label": "Смета 378",
+          "box": [
+            564,
+            103,
+            822,
+            158
+          ]
+        },
+        {
+          "page": 1,
+          "index": 2,
+          "kind": "amount",
+          "label": "91 837,26",
+          "box": [
+            291,
+            103,
+            549,
+            158
+          ]
+        },
+        {
+          "page": 1,
+          "index": 3,
+          "kind": "status",
+          "label": "Черновик",
+          "box": [
+            19,
+            103,
+            277,
+            158
+          ]
+        },
+        {
+          "page": 1,
+          "index": 4,
+          "kind": "identifier",
+          "label": "Смета 387",
+          "box": [
+            564,
+            180,
+            822,
+            235
+          ]
+        },
+        {
+          "page": 1,
+          "index": 5,
+          "kind": "amount",
+          "label": "91 873,26",
+          "box": [
+            291,
+            180,
+            549,
+            235
+          ]
+        },
+        {
+          "page": 1,
+          "index": 6,
+          "kind": "status",
+          "label": "Согласовано",
+          "box": [
+            19,
+            180,
+            277,
+            235
+          ]
+        },
+        {
+          "page": 1,
+          "index": 7,
+          "kind": "identifier",
+          "label": "Смета 738",
+          "box": [
+            564,
+            258,
+            822,
+            313
+          ]
+        },
+        {
+          "page": 1,
+          "index": 8,
+          "kind": "amount",
+          "label": "91 783,26",
+          "box": [
+            291,
+            258,
+            549,
+            313
+          ]
+        },
+        {
+          "page": 1,
+          "index": 9,
+          "kind": "status",
+          "label": "Согласовано",
+          "box": [
+            19,
+            258,
+            277,
+            313
+          ]
+        },
+        {
+          "page": 1,
+          "index": 10,
+          "kind": "button",
+          "label": "Сверить итог",
+          "box": [
+            25,
+            368,
+            403,
+            442
+          ]
+        },
+        {
+          "page": 1,
+          "index": 11,
+          "kind": "button",
+          "label": "Обновить",
+          "box": [
+            438,
+            368,
+            816,
+            442
+          ]
+        }
+      ]
+    },
+    "dev-2.png": {
+      "sha256": "ab38956d2cbb8e60045f91ea1f5bd4ae631dfd4384a7ed6dd753784468d6be89",
+      "controls": [
+        {
+          "page": 2,
+          "index": 0,
+          "kind": "title",
+          "label": "Обработка заказов",
+          "box": [
+            14,
+            10,
+            658,
+            54
+          ]
+        },
+        {
+          "page": 2,
+          "index": 1,
+          "kind": "identifier",
+          "label": "Точка 746",
+          "box": [
+            15,
+            88,
+            221,
+            132
+          ]
+        },
+        {
+          "page": 2,
+          "index": 2,
+          "kind": "amount",
+          "label": "19 476,28",
+          "box": [
+            233,
+            88,
+            439,
+            132
+          ]
+        },
+        {
+          "page": 2,
+          "index": 3,
+          "kind": "status",
+          "label": "В работе",
+          "box": [
+            451,
+            88,
+            657,
+            132
+          ]
+        },
+        {
+          "page": 2,
+          "index": 4,
+          "kind": "identifier",
+          "label": "Точка 674",
+          "box": [
+            15,
+            150,
+            221,
+            194
+          ]
+        },
+        {
+          "page": 2,
+          "index": 5,
+          "kind": "amount",
+          "label": "19 467,28",
+          "box": [
+            233,
+            150,
+            439,
+            194
+          ]
+        },
+        {
+          "page": 2,
+          "index": 6,
+          "kind": "status",
+          "label": "Черновик",
+          "box": [
+            451,
+            150,
+            657,
+            194
+          ]
+        },
+        {
+          "page": 2,
+          "index": 7,
+          "kind": "identifier",
+          "label": "Точка 764",
+          "box": [
+            15,
+            212,
+            221,
+            256
+          ]
+        },
+        {
+          "page": 2,
+          "index": 8,
+          "kind": "amount",
+          "label": "19 647,28",
+          "box": [
+            233,
+            212,
+            439,
+            256
+          ]
+        },
+        {
+          "page": 2,
+          "index": 9,
+          "kind": "status",
+          "label": "В работе",
+          "box": [
+            451,
+            212,
+            657,
+            256
+          ]
+        },
+        {
+          "page": 2,
+          "index": 10,
+          "kind": "button",
+          "label": "Список заказов",
+          "box": [
+            20,
+            294,
+            322,
+            353
+          ]
+        },
+        {
+          "page": 2,
+          "index": 11,
+          "kind": "button",
+          "label": "На склад",
+          "box": [
+            350,
+            294,
+            652,
+            353
+          ]
+        }
+      ]
+    },
+    "dev-3.png": {
+      "sha256": "048c61b86f9af9c8cb6c8d2ac38e9aefaa93f3630e3d21b9475fd210b258411e",
+      "controls": [
+        {
+          "page": 3,
+          "index": 0,
+          "kind": "title",
+          "label": "Учебная ведомость",
+          "box": [
+            18,
+            13,
+            823,
+            68
+          ]
+        },
+        {
+          "page": 3,
+          "index": 1,
+          "kind": "identifier",
+          "label": "Лист 536",
+          "box": [
+            564,
+            110,
+            822,
+            165
+          ]
+        },
+        {
+          "page": 3,
+          "index": 2,
+          "kind": "amount",
+          "label": "48 356,72",
+          "box": [
+            291,
+            110,
+            549,
+            165
+          ]
+        },
+        {
+          "page": 3,
+          "index": 3,
+          "kind": "status",
+          "label": "Подписано",
+          "box": [
+            19,
+            110,
+            277,
+            165
+          ]
+        },
+        {
+          "page": 3,
+          "index": 4,
+          "kind": "identifier",
+          "label": "Лист 563",
+          "box": [
+            564,
+            188,
+            822,
+            243
+          ]
+        },
+        {
+          "page": 3,
+          "index": 5,
+          "kind": "amount",
+          "label": "48 365,72",
+          "box": [
+            291,
+            188,
+            549,
+            243
+          ]
+        },
+        {
+          "page": 3,
+          "index": 6,
+          "kind": "status",
+          "label": "Подписано",
+          "box": [
+            19,
+            188,
+            277,
+            243
+          ]
+        },
+        {
+          "page": 3,
+          "index": 7,
+          "kind": "identifier",
+          "label": "Лист 653",
+          "box": [
+            564,
+            265,
+            822,
+            320
+          ]
+        },
+        {
+          "page": 3,
+          "index": 8,
+          "kind": "amount",
+          "label": "48 635,72",
+          "box": [
+            291,
+            265,
+            549,
+            320
+          ]
+        },
+        {
+          "page": 3,
+          "index": 9,
+          "kind": "status",
+          "label": "Черновик",
+          "box": [
+            19,
+            265,
+            277,
+            320
+          ]
+        },
+        {
+          "page": 3,
+          "index": 10,
+          "kind": "button",
+          "label": "Учесть скидку",
+          "box": [
+            25,
+            368,
+            403,
+            442
+          ]
+        },
+        {
+          "page": 3,
+          "index": 11,
+          "kind": "button",
+          "label": "В архив",
+          "box": [
+            438,
+            368,
+            816,
+            442
+          ]
+        }
+      ]
+    },
+    "test-0.png": {
+      "sha256": "30f4dcf14921cb41fd1d9fc1ffe9ac6c0fcd22cd876ead92f597310196f2d4b8",
+      "controls": [
+        {
+          "page": 0,
+          "index": 0,
+          "kind": "title",
+          "label": "Планирование поставок",
+          "box": [
+            14,
+            10,
+            658,
+            54
+          ]
+        },
+        {
+          "page": 0,
+          "index": 1,
+          "kind": "identifier",
+          "label": "Рейс 125",
+          "box": [
+            15,
+            81,
+            221,
+            125
+          ]
+        },
+        {
+          "page": 0,
+          "index": 2,
+          "kind": "amount",
+          "label": "87 251,36",
+          "box": [
+            233,
+            81,
+            439,
+            125
+          ]
+        },
+        {
+          "page": 0,
+          "index": 3,
+          "kind": "status",
+          "label": "Готово",
+          "box": [
+            451,
+            81,
+            657,
+            125
+          ]
+        },
+        {
+          "page": 0,
+          "index": 4,
+          "kind": "identifier",
+          "label": "Рейс 215",
+          "box": [
+            15,
+            143,
+            221,
+            187
+          ]
+        },
+        {
+          "page": 0,
+          "index": 5,
+          "kind": "amount",
+          "label": "87 512,36",
+          "box": [
+            233,
+            143,
+            439,
+            187
+          ]
+        },
+        {
+          "page": 0,
+          "index": 6,
+          "kind": "status",
+          "label": "Готово",
+          "box": [
+            451,
+            143,
+            657,
+            187
+          ]
+        },
+        {
+          "page": 0,
+          "index": 7,
+          "kind": "identifier",
+          "label": "Рейс 152",
+          "box": [
+            15,
+            205,
+            221,
+            249
+          ]
+        },
+        {
+          "page": 0,
+          "index": 8,
+          "kind": "amount",
+          "label": "87 521,36",
+          "box": [
+            233,
+            205,
+            439,
+            249
+          ]
+        },
+        {
+          "page": 0,
+          "index": 9,
+          "kind": "status",
+          "label": "Черновик",
+          "box": [
+            451,
+            205,
+            657,
+            249
+          ]
+        },
+        {
+          "page": 0,
+          "index": 10,
+          "kind": "button",
+          "label": "Выбрать адрес",
+          "box": [
+            20,
+            294,
+            322,
+            353
+          ]
+        },
+        {
+          "page": 0,
+          "index": 11,
+          "kind": "button",
+          "label": "К карте",
+          "box": [
+            350,
+            294,
+            652,
+            353
+          ]
+        }
+      ]
+    },
+    "test-1.png": {
+      "sha256": "f204e9072991c06fc4bf54f461f60c1f63bf6d0121602af7efed6f8e315c7c4b",
+      "controls": [
+        {
+          "page": 1,
+          "index": 0,
+          "kind": "title",
+          "label": "Регистрация платежей",
+          "box": [
+            18,
+            13,
+            823,
+            68
+          ]
+        },
+        {
+          "page": 1,
+          "index": 1,
+          "kind": "identifier",
+          "label": "Счёт 983",
+          "box": [
+            564,
+            109,
+            822,
+            164
+          ]
+        },
+        {
+          "page": 1,
+          "index": 2,
+          "kind": "amount",
+          "label": "74 398,65",
+          "box": [
+            291,
+            109,
+            549,
+            164
+          ]
+        },
+        {
+          "page": 1,
+          "index": 3,
+          "kind": "status",
+          "label": "Отложено",
+          "box": [
+            19,
+            109,
+            277,
+            164
+          ]
+        },
+        {
+          "page": 1,
+          "index": 4,
+          "kind": "identifier",
+          "label": "Счёт 893",
+          "box": [
+            564,
+            186,
+            822,
+            241
+          ]
+        },
+        {
+          "page": 1,
+          "index": 5,
+          "kind": "amount",
+          "label": "74 389,65",
+          "box": [
+            291,
+            186,
+            549,
+            241
+          ]
+        },
+        {
+          "page": 1,
+          "index": 6,
+          "kind": "status",
+          "label": "Черновик",
+          "box": [
+            19,
+            186,
+            277,
+            241
+          ]
+        },
+        {
+          "page": 1,
+          "index": 7,
+          "kind": "identifier",
+          "label": "Счёт 839",
+          "box": [
+            564,
+            264,
+            822,
+            319
+          ]
+        },
+        {
+          "page": 1,
+          "index": 8,
+          "kind": "amount",
+          "label": "74 938,65",
+          "box": [
+            291,
+            264,
+            549,
+            319
+          ]
+        },
+        {
+          "page": 1,
+          "index": 9,
+          "kind": "status",
+          "label": "Отложено",
+          "box": [
+            19,
+            264,
+            277,
+            319
+          ]
+        },
+        {
+          "page": 1,
+          "index": 10,
+          "kind": "button",
+          "label": "Создать сводку",
+          "box": [
+            438,
+            368,
+            816,
+            442
+          ]
+        },
+        {
+          "page": 1,
+          "index": 11,
+          "kind": "button",
+          "label": "Печать",
+          "box": [
+            25,
+            368,
+            403,
+            442
+          ]
+        }
+      ]
+    },
+    "test-2.png": {
+      "sha256": "e050b1b78a30a1082af86890625e3893740054f3eb79afb1c37ffbbaced5bbe9",
+      "controls": [
+        {
+          "page": 2,
+          "index": 0,
+          "kind": "title",
+          "label": "Расписание дежурств",
+          "box": [
+            14,
+            10,
+            658,
+            54
+          ]
+        },
+        {
+          "page": 2,
+          "index": 1,
+          "kind": "identifier",
+          "label": "Пост 538",
+          "box": [
+            15,
+            88,
+            221,
+            132
+          ]
+        },
+        {
+          "page": 2,
+          "index": 2,
+          "kind": "amount",
+          "label": "76 385,12",
+          "box": [
+            233,
+            88,
+            439,
+            132
+          ]
+        },
+        {
+          "page": 2,
+          "index": 3,
+          "kind": "status",
+          "label": "Принято",
+          "box": [
+            451,
+            88,
+            657,
+            132
+          ]
+        },
+        {
+          "page": 2,
+          "index": 4,
+          "kind": "identifier",
+          "label": "Пост 583",
+          "box": [
+            15,
+            150,
+            221,
+            194
+          ]
+        },
+        {
+          "page": 2,
+          "index": 5,
+          "kind": "amount",
+          "label": "76 358,12",
+          "box": [
+            233,
+            150,
+            439,
+            194
+          ]
+        },
+        {
+          "page": 2,
+          "index": 6,
+          "kind": "status",
+          "label": "Принято",
+          "box": [
+            451,
+            150,
+            657,
+            194
+          ]
+        },
+        {
+          "page": 2,
+          "index": 7,
+          "kind": "identifier",
+          "label": "Пост 853",
+          "box": [
+            15,
+            212,
+            221,
+            256
+          ]
+        },
+        {
+          "page": 2,
+          "index": 8,
+          "kind": "amount",
+          "label": "76 835,12",
+          "box": [
+            233,
+            212,
+            439,
+            256
+          ]
+        },
+        {
+          "page": 2,
+          "index": 9,
+          "kind": "status",
+          "label": "Черновик",
+          "box": [
+            451,
+            212,
+            657,
+            256
+          ]
+        },
+        {
+          "page": 2,
+          "index": 10,
+          "kind": "button",
+          "label": "Расчёт часов",
+          "box": [
+            20,
+            294,
+            322,
+            353
+          ]
+        },
+        {
+          "page": 2,
+          "index": 11,
+          "kind": "button",
+          "label": "К списку",
+          "box": [
+            350,
+            294,
+            652,
+            353
+          ]
+        }
+      ]
+    },
+    "test-3.png": {
+      "sha256": "e80f72a0015251d3b13fa6f829511def58b8fe5101d8406b20e0a1b883b31e2f",
+      "controls": [
+        {
+          "page": 3,
+          "index": 0,
+          "kind": "title",
+          "label": "Карточки покупателей",
+          "box": [
+            18,
+            13,
+            823,
+            68
+          ]
+        },
+        {
+          "page": 3,
+          "index": 1,
+          "kind": "identifier",
+          "label": "Отдел 382",
+          "box": [
+            564,
+            110,
+            822,
+            165
+          ]
+        },
+        {
+          "page": 3,
+          "index": 2,
+          "kind": "amount",
+          "label": "97 283,51",
+          "box": [
+            291,
+            110,
+            549,
+            165
+          ]
+        },
+        {
+          "page": 3,
+          "index": 3,
+          "kind": "status",
+          "label": "Черновик",
+          "box": [
+            19,
+            110,
+            277,
+            165
+          ]
+        },
+        {
+          "page": 3,
+          "index": 4,
+          "kind": "identifier",
+          "label": "Отдел 328",
+          "box": [
+            564,
+            188,
+            822,
+            243
+          ]
+        },
+        {
+          "page": 3,
+          "index": 5,
+          "kind": "amount",
+          "label": "97 238,51",
+          "box": [
+            291,
+            188,
+            549,
+            243
+          ]
+        },
+        {
+          "page": 3,
+          "index": 6,
+          "kind": "status",
+          "label": "Сверено",
+          "box": [
+            19,
+            188,
+            277,
+            243
+          ]
+        },
+        {
+          "page": 3,
+          "index": 7,
+          "kind": "identifier",
+          "label": "Отдел 832",
+          "box": [
+            564,
+            265,
+            822,
+            320
+          ]
+        },
+        {
+          "page": 3,
+          "index": 8,
+          "kind": "amount",
+          "label": "97 823,51",
+          "box": [
+            291,
+            265,
+            549,
+            320
+          ]
+        },
+        {
+          "page": 3,
+          "index": 9,
+          "kind": "status",
+          "label": "Сверено",
+          "box": [
+            19,
+            265,
+            277,
+            320
+          ]
+        },
+        {
+          "page": 3,
+          "index": 10,
+          "kind": "button",
+          "label": "Найти покупку",
+          "box": [
+            25,
+            368,
+            403,
+            442
+          ]
+        },
+        {
+          "page": 3,
+          "index": 11,
+          "kind": "button",
+          "label": "Экспорт",
+          "box": [
+            438,
+            368,
+            816,
+            442
+          ]
+        }
+      ]
+    }
+  }
+}
