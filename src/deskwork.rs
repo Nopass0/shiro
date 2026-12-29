@@ -3,6 +3,7 @@
 //! for the worker's receipt before considering another.
 mod edge;
 mod local;
+mod sheet;
 mod view;
 
 use crate::bridge::Worker;
@@ -187,6 +188,7 @@ type Picker = JoinHandle<Result<Option<PathBuf>, String>>;
 
 pub struct Deskwork {
     edge: edge::Practice,
+    sheet: sheet::Sheet,
     scenarios: Vec<Scenario>,
     loaded: bool,
     scenario: usize,
@@ -215,6 +217,7 @@ impl Default for Deskwork {
     fn default() -> Self {
         Self {
             edge: Default::default(),
+            sheet: Default::default(),
             scenarios: vec![],
             loaded: false,
             scenario: 0,
@@ -251,6 +254,7 @@ impl Deskwork {
     ) {
         self.edge.attach(root, halt);
         self.edge.poll(ctx);
+        self.sheet.update(root, halt, ctx);
     }
     fn begin(&mut self, op: &'static str, mut body: Value, detail: String) -> Option<Value> {
         if self.pending.is_some() && op != "cancel" {
@@ -337,10 +341,11 @@ impl Deskwork {
     }
 
     pub fn in_progress(&self) -> bool {
-        self.edge.active() || self.series.is_some() || self.pending.is_some()
+        self.edge.active() || self.sheet.active() || self.series.is_some() || self.pending.is_some()
     }
     pub fn stop(&mut self) -> Option<Value> {
         self.edge.stop();
+        self.sheet.stop();
         self.picker_live = false;
         self.series = None;
         self.confirm = false;

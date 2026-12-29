@@ -1,0 +1,334 @@
+use super::*;
+use crate::theme::*;
+use egui::*;
+
+fn short(ui: &mut Ui, value: impl Into<String>, color: Color32) {
+    let s = value.into();
+    ui.add(Label::new(text(s.clone(), 13., color)).truncate())
+        .on_hover_text(s);
+}
+
+fn value(v: &str) -> &str {
+    if v.is_empty() {
+        "—"
+    } else {
+        v
+    }
+}
+
+fn csv_controls(ui: &mut Ui, current: &mut Csv) -> bool {
+    let previous = *current;
+    ui.label(text("Разделитель", 13., MUTE));
+    let label = |sep| match sep {
+        CsvDelimiter::Auto => "Авто",
+        CsvDelimiter::Semicolon => "Точка с запятой",
+        CsvDelimiter::Comma => "Запятая",
+        CsvDelimiter::Tab => "Табуляция",
+    };
+    ComboBox::from_id_salt("csv-separator")
+        .width(155.)
+        .selected_text(label(current.separator))
+        .show_ui(ui, |ui| {
+            for sep in [
+                CsvDelimiter::Auto,
+                CsvDelimiter::Semicolon,
+                CsvDelimiter::Comma,
+                CsvDelimiter::Tab,
+            ] {
+                ui.selectable_value(&mut current.separator, sep, label(sep));
+            }
+        });
+    ui.checkbox(&mut current.legacy, text("Windows-1251", 13., INK));
+    *current != previous
+}
+
+fn sheet_controls(ui: &mut Ui, tabs: &[String], chosen: usize) -> Option<usize> {
+    let mut tab = chosen;
+    ComboBox::from_id_salt("sheet-picker")
+        .width(ui.available_width().min(210.))
+        .truncate()
+        .selected_text(&tabs[chosen])
+        .show_ui(ui, |ui| {
+            for (n, name) in tabs.iter().enumerate() {
+                ui.selectable_value(&mut tab, n, name);
+            }
+        });
+    (tab != chosen).then_some(tab)
+}
+
+fn worth_summing(name: &str) -> bool {
+    let name = name.to_lowercase();
+    [
+        "сумм",
+        "итог",
+        "стоим",
+        "расход",
+        "платёж",
+        "платеж",
+        "заказов",
+        "объём",
+        "объем",
+        "выручк",
+        "кол-во",
+        "количеств",
+        "приход",
+        "продаж",
+        "доход",
+        "возврат",
+        "amount",
+        "quantity",
+        "total",
+    ]
+    .iter()
+    .any(|part| name.contains(part))
+}
+
+impl Sheet {
+    fn available(&self) -> bool {
+        self.root.is_absolute()
+            && self.root.join("integrations/office/totals.py").is_file()
+            && super::super::edge::python(&self.root).is_some()
+    }
+    pub(in crate::deskwork) fn welcome(&mut self, ui: &mut Ui, free: bool) {
+        if !self.available() {
+            return;
+        }
+        card(PANEL, 12).show(ui, |ui| {
+            ui.set_min_width(ui.available_width());
+            ui.horizontal_wrapped(|ui| {
+                badge(ui, "Свой файл", MINT, TURQ);
+                ui.label(title("Суммы и расхождения", 16., INK));
+                if ui
+                    .add_enabled_ui(free, |ui| primary(ui, "Сверить таблицу"))
+                    .inner
+                {
+                    self.expanded = true;
+                }
+            });
+            ui.label(text(
+                "Перетащи CSV или XLSX сюда или нажми Ctrl+O. Сверка пройдёт на компьютере.",
+                13.,
+                MUTE,
+            ));
+        });
+        ui.add_space(4.);
+    }
+    pub(in crate::deskwork) fn ui(&mut self, ui: &mut Ui, free: bool) -> bool {
+        if !self.available() && !self.expanded {
+            return false;
+        }
+        let ctx = ui.ctx().clone();
+        let dropped = ctx.input(|i| {
+            i.raw
+                .dropped_files
+                .iter()
+                .take(2)
+                .map(|v| DroppedFile {
+                    path: v.path.clone(),
+                    ..Default::default()
+                })
+                .collect::<Vec<_>>()
+        });
+        let hover = ctx.input(|i| !i.raw.hovered_files.is_empty());
+        let open = ctx.input_mut(|i| i.consume_key(Modifiers::CTRL, Key::O));
+        if !dropped.is_empty() && free {
+            self.drop_input(&ctx, &dropped);
+        } else if open && free && !self.active() {
+            self.expanded = true;
+            self.start(&ctx, Action::Pick);
+        }
+        if !self.expanded {
+            return false;
+        }
+        let close = ctx.input_mut(|i| i.consume_key(Modifiers::NONE, Key::Escape));
+        let mut back = close;
+        let mut pick = false;
+        let mut save = false;
+        let mut change = None;
+        let active = self.active();
+        ui.horizontal_wrapped(|ui| {
+            back |= key(ui, "Назад", false);
+            ui.label(title("Сверка таблицы", 19., INK));
+            badge(ui, "Локально", MINT, TURQ);
+            pick = ui
+                .add_enabled_ui(free && !active, |ui| {
+                    key(ui, "Выбрать файл    Ctrl+O", false)
+                })
+                .inner;
+        });
+        if back {
+            self.stop();
+            return true;
+        }
+        ui.add_space(5.);
+        if !self.status.is_empty() {
+            ui.label(text(&self.status, 14., AMBER));
+        }
+        if active {
+            ui.horizontal_wrapped(|ui| {
+                ui.spinner();
+                ui.label(text(
+                    if self.writing {
+                        "Проверяю данные повторно и сохраняю новую книгу…"
+                    } else {
+                        "Читаю только выбранную таблицу…"
+                    },
+                    14.,
+                    MINT,
+                ));
+                if key(ui, "Остановить    F9", false) {
+                    self.stop();
+                }
+            });
+            return true;
+        }
+        let version = self
+            .preview
+            .as_ref()
+            .map(|p| (p.source.digest(), p.view.sheet));
+        ScrollArea::vertical().id_salt(("sheet-view",version)).auto_shrink([false,false]).show(ui,|ui|{
+            if hover {
+                card(TURQ,14).show(ui,|ui|{
+                    ui.set_min_width(ui.available_width());
+                    ui.label(title("Отпусти один файл для новой сверки",16.,MINT));
+                });
+                return;
+            }
+            if let Some(path)=self.saved.as_ref(){
+                card(TURQ,15).show(ui,|ui|{
+                    ui.set_min_width(ui.available_width());
+                    ui.label(title("Новая книга сохранена и проверена",17.,MINT));
+                    ui.label(text(path.display().to_string(),14.,INK));
+                    ui.label(text("Данные и сверка находятся на отдельных листах. Исходный файл не изменён.",13.,INK));
+                    if key(ui,"Показать папку",false){
+                        if let Some(folder)=path.parent(){
+                            self.status=crate::local::folder(folder).err().unwrap_or_default();
+                        }
+                    }
+                });
+                return;
+            }
+            if let Some(file) = self.retry.as_ref() {
+                card(PANEL,15).show(ui,|ui|{
+                    ui.set_min_width(ui.available_width());
+                    short(ui,file.source.path().display().to_string(),LILAC);
+                    ui.horizontal_wrapped(|ui| {
+                        if file.names.is_empty() {
+                            if csv_controls(ui, &mut self.csv) {
+                                change = Some((file.source.clone(), file.sheet));
+                            }
+                        } else {
+                            ui.label(text("Выбери другой лист",14.,INK));
+                            if let Some(tab) = sheet_controls(ui, &file.names, file.sheet) {
+                                change = Some((file.source.clone(), tab));
+                            }
+                        }
+                    });
+                    ui.label(text("При смене настроек заново проверю тот же файл. После редактирования открой его ещё раз.",13.,MUTE));
+                });
+                return;
+            }
+            let Some(plan)=self.preview.as_mut() else {
+                card(PANEL,18).show(ui,|ui|{
+                    ui.set_min_width(ui.available_width());
+                    ui.label(title("Перетащи сюда CSV или XLSX",18.,INK));
+                    ui.label(text("Выбери один файл до 1 МиБ с локального диска. Оригинал останется без изменений.",14.,MUTE));
+                    ui.add_space(9.);
+                    ui.label(title("Что будет проверено",15.,MINT));
+                    ui.label(text("Ши́ро покажет суммы по столбцам, пропущенные числа и отклонения от строки «Итого». Ты выберешь, какие столбцы включить в новую книгу.",14.,INK));
+                    ui.add_space(7.);
+                    ui.label(text("Нужны заголовки в первой строке, до 4 094 строк и 40 столбцов. Для CSV подходят разделители «точка с запятой», «запятая» и табуляция.",13.,MUTE));
+                    ui.label(text("Понимаю 1 230,50 ₽ и 1230.50. До двух знаков после запятой. Пропуски не заменяю нулём.",13.,MUTE));
+                    ui.add_space(6.);
+                    ui.label(text("По умолчанию CSV читается как UTF-8 или UTF-16 с отметкой порядка байтов. После выбора файла можно указать Windows-1251.",12.,MUTE));
+                });
+                return;
+            };
+            let v=&plan.view;
+            card(PANEL,12).show(ui,|ui|{
+                ui.set_min_width(ui.available_width());
+                short(ui,plan.source.path().display().to_string(),LILAC);
+                ui.horizontal_wrapped(|ui|{
+                    ui.label(text(format!("{}   ·   Строк данных — {}",v.codec,v.row_count),13.,INK));
+                    if v.sheets.len()>1 {
+                        if let Some(tab) = sheet_controls(ui, &v.sheets, v.sheet) {
+                            change=Some((plan.source.clone(),tab));
+                        }
+                    }else if plan.source.kind()=="xlsx"{
+                        ui.label(text(format!("Лист «{}»",v.sheets[v.sheet]),13.,MUTE));
+                    }
+                    if plan.source.kind()=="csv" && csv_controls(ui, &mut self.csv){
+                        change=Some((plan.source.clone(),v.sheet));
+                    }
+                });
+                ui.label(text(if v.has_total{"Разница = сумма строк − прежний итог. Пропущенные значения требуют сверки."}else{"Итоговая строка не найдена. Считаю все строки после заголовка."},13.,MUTE));
+            });
+            ui.add_space(3.);
+            ui.horizontal_wrapped(|ui|{
+                ui.label(title("Какие суммы включить",15.,INK));
+                if key(ui,"Предложить",false){
+                    plan.selected=v.columns.iter().filter(|x|x.bad==0 && worth_summing(&x.name)).map(|x|x.index).collect();
+                    self.status=if plan.selected.is_empty(){"По заголовкам неясно, какие столбцы складывать. Отметь их вручную.".into()}else{String::new()};
+                }
+                if !plan.selected.is_empty() && key(ui,"Снять отметки",false){plan.selected.clear();}
+            });
+            for c in &v.columns{
+                card(PANEL,9).show(ui,|ui|{
+                    ui.set_min_width(ui.available_width());
+                    let mut marked=plan.selected.contains(&c.index);
+                    let color=match c.state.as_str(){"Расхождение"|"Нет итога"|"Итог не число"=>AMBER,"Совпало"=>MINT,_ if c.bad!=0=>CORAL,_=>LILAC};
+                    ui.horizontal_wrapped(|ui|{
+                        if ui.add_enabled(c.bad==0,Checkbox::new(&mut marked,text(&c.name,15.,INK))).changed(){
+                            plan.selected.retain(|x|*x!=c.index);
+                            if marked {plan.selected.push(c.index);plan.selected.sort_unstable();}
+                            self.status.clear();
+                        }
+                        ui.label(text(&c.state,13.,color));
+                        if c.bad==0{
+                            ui.label(title(&c.total,16.,MINT));
+                            if v.has_total{
+                                ui.label(text(format!("Было {}    Разница {}",value(&c.before),value(&c.delta)),13.,MUTE));
+                            }
+                        }
+                    });
+                    if c.bad>0{
+                        let rows=c.examples.iter().map(|i|i.to_string()).collect::<Vec<_>>().join(", ");
+                        ui.label(text(format!("Нет числа в {} из {} строк. Проверь строки {}.",c.bad,v.row_count,rows),13.,CORAL));
+                    }
+                });
+            }
+            ui.add_space(5.);
+            card(ROW,12).show(ui,|ui|{
+                ui.set_min_width(ui.available_width());
+                short(ui,plan.source.output().display().to_string(),LILAC);
+                ui.label(text("В новую книгу войдут значения выбранного листа и отдельный лист сравнения. Оформление и формулы не переносятся. Существующие файлы останутся на месте.",13.,MUTE));
+                ui.horizontal_wrapped(|ui|{
+                    save=ui.add_enabled_ui(!plan.selected.is_empty() && change.is_none(),|ui|primary(ui,"Сохранить новый XLSX")).inner;
+                    ui.label(text(format!("Выбрано столбцов — {}",plan.selected.len()),13.,INK));
+                });
+            });
+            ui.collapsing("Первые строки исходной таблицы",|ui|{
+                ScrollArea::horizontal().id_salt("table-sample").show(ui,|ui|{
+                    Grid::new("sheet-grid").striped(true).min_col_width(86.).show(ui,|ui|{
+                        for h in &v.headers{ui.label(title(h,13.,LILAC));}
+                        ui.end_row();
+                        for row in &v.sample{
+                            for cell in row {ui.label(text(value(cell),13.,INK));}
+                            ui.end_row();
+                        }
+                    });
+                });
+            });
+        });
+        if pick {
+            self.start(&ctx, Action::Pick);
+        } else if let Some((source, tab)) = change {
+            self.start(&ctx, Action::Recheck(source, tab));
+        } else if save {
+            if let Some(plan) = self.preview.take() {
+                self.start(&ctx, Action::Save(plan));
+            }
+        }
+        true
+    }
+}

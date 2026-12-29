@@ -189,7 +189,7 @@ fn read_pipe(output: impl Read, events: SyncSender<Option<Event>>, typo: bool, c
     }
 }
 
-fn python(root: &Path) -> Option<PathBuf> {
+pub(super) fn python(root: &Path) -> Option<PathBuf> {
     if !root.join("integrations/office/desktop.py").is_file() {
         return None;
     }

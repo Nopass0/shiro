@@ -64,6 +64,7 @@ impl Deskwork {
         let mut browse = false;
         let mut reload = false;
         ScrollArea::vertical().id_salt("work-start").auto_shrink([false,false]).show(ui,|ui| {
+            self.sheet.welcome(ui,self.picker.is_none());
             self.edge.welcome(ui,free);
             ui.label(text("Учебный сеанс объединяет таблицы, документы, почту и локальный сайт.",14.,INK));
             ui.add_space(4.);
@@ -113,7 +114,7 @@ impl Deskwork {
                     if button(ui,"Создать сеанс",free && self.chosen.is_some(),true) {open=Some(true)}
                 });
             });
-            ui.label(text("Все данные вымышлены. Широ готовит черновики без отправки писем. F9 прерывает серию.",13.,MUTE));
+            ui.label(text("В учебном сеансе все данные вымышлены. Ши́ро готовит черновики без отправки писем. F9 прерывает серию.",13.,MUTE));
         });
         if browse {
             self.choose(ui.ctx())
@@ -432,6 +433,9 @@ impl Deskwork {
         let Some(s) = &self.session else {
             if self.edge.expanded {
                 self.edge.ui(ui, free);
+                return None;
+            }
+            if self.sheet.ui(ui, self.picker.is_none()) {
                 return None;
             }
             return self.welcome(ui, free);

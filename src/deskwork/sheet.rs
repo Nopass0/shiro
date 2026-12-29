@@ -1,0 +1,490 @@
+//! Сверка одной выбранной пользователем локальной копии. Подпроцесс
+//! получает байты по каналу. Путь и право записи остаются у клиента.
+use crate::{desktop::Halt, file_copy::sheet::Snapshot};
+use base64::{engine::general_purpose::STANDARD, Engine as _};
+use egui::Context;
+use serde::Deserialize;
+use serde_json::json;
+use std::{
+    io::{Read, Write},
+    path::{Path, PathBuf},
+    process::{Command, Stdio},
+    thread::{self, JoinHandle},
+    time::{Duration, Instant},
+};
+
+mod panel;
+
+const INVALID: &str =
+    "Не удалось подтвердить расчёт. Проверь таблицу или распакуй приложение заново.";
+const TOO_MANY: &str = "Перетащи один локальный файл CSV или XLSX.";
+const STALE: &str = "Файл или его содержимое изменилось. Открой таблицу заново.";
+const SIZE: u64 = 3_200_000;
+
+#[derive(Deserialize, PartialEq, Debug)]
+#[serde(deny_unknown_fields)]
+struct Column {
+    index: usize,
+    name: String,
+    present: usize,
+    bad: usize,
+    examples: Vec<usize>,
+    total: String,
+    before: String,
+    delta: String,
+    state: String,
+}
+
+#[derive(Deserialize, PartialEq, Debug)]
+#[serde(deny_unknown_fields)]
+struct Overview {
+    ok: bool,
+    sha256: String,
+    sheets: Vec<String>,
+    sheet: usize,
+    codec: String,
+    row_count: usize,
+    has_total: bool,
+    headers: Vec<String>,
+    sample: Vec<Vec<String>>,
+    columns: Vec<Column>,
+    output: Option<String>,
+    output_sha256: Option<String>,
+}
+
+fn plain(s: &str, n: usize) -> bool {
+    s.chars().count() <= n
+        && !s
+            .chars()
+            .any(|c| c.is_control() && !matches!(c, '\r' | '\n' | '\t'))
+}
+impl Overview {
+    fn parse(
+        input: &[u8],
+        data: &Snapshot,
+        tab: usize,
+        selected: &[usize],
+    ) -> Result<(Self, Option<Vec<u8>>), String> {
+        if input.len() > SIZE as usize {
+            return Err(INVALID.into());
+        }
+        let raw: serde_json::Value = serde_json::from_slice(input).map_err(|_| INVALID)?;
+        if raw["ok"] == false {
+            let msg = raw["error"]
+                .as_str()
+                .filter(|s| plain(s, 240))
+                .unwrap_or(INVALID);
+            return Err(msg.into());
+        }
+        let mut reply: Self = serde_json::from_value(raw).map_err(|_| INVALID)?;
+        let n = reply.headers.len();
+        let count = reply.row_count;
+        if !reply.ok
+            || reply.sha256 != data.digest()
+            || reply.sheet != tab
+            || tab >= reply.sheets.len()
+            || reply.sheets.len() > 5
+            || !reply.sheets.iter().all(|s| plain(s, 31))
+            || !(2..=40).contains(&n)
+            || !reply.headers.iter().all(|s| plain(s, 80))
+            || !plain(&reply.codec, 120)
+            || !(1..=4094).contains(&count)
+            || reply.sample.len() != count.min(4)
+            || !reply
+                .sample
+                .iter()
+                .all(|row| row.len() == n && row.iter().all(|s| plain(s, 75)))
+            || reply.columns.is_empty()
+            || reply.columns.len() > n
+            || !reply
+                .columns
+                .windows(2)
+                .all(|cols| cols[0].index < cols[1].index)
+            || !reply.columns.iter().all(|c| {
+                c.index < n
+                    && c.name == reply.headers[c.index]
+                    && c.present > 0
+                    && c.present.checked_add(c.bad) == Some(count)
+                    && c.examples.len() == c.bad.min(5)
+                    && c.examples.iter().all(|i| (2..=count + 1).contains(i))
+                    && c.total.is_empty() == (c.bad > 0)
+                    && [&c.state, &c.before, &c.total, &c.delta]
+                        .iter()
+                        .all(|s| plain(s, 80))
+            })
+            || !selected
+                .iter()
+                .all(|j| reply.columns.iter().any(|c| c.index == *j && c.bad == 0))
+        {
+            return Err(INVALID.into());
+        }
+        let book = match (
+            reply.output.take(),
+            reply.output_sha256.take(),
+            selected.is_empty(),
+        ) {
+            (None, None, true) => None,
+            (Some(wire), Some(digest), false) => {
+                let bytes = STANDARD.decode(wire).map_err(|_| INVALID)?;
+                use sha2::{Digest, Sha256};
+                if !bytes.starts_with(b"PK\x03\x04")
+                    || bytes.len() > 2 * 1024 * 1024
+                    || crate::local::sha256_hex(Sha256::digest(&bytes).into()) != digest
+                {
+                    return Err(INVALID.into());
+                }
+                Some(bytes)
+            }
+            _ => return Err(INVALID.into()),
+        };
+        Ok((reply, book))
+    }
+}
+
+struct Check {
+    source: Snapshot,
+    view: Overview,
+    csv: Csv,
+    selected: Vec<usize>,
+}
+
+#[derive(Default, Clone, Copy, PartialEq)]
+struct Csv {
+    legacy: bool,
+    separator: CsvDelimiter,
+}
+
+#[derive(Default, Clone, Copy, PartialEq)]
+enum CsvDelimiter {
+    #[default]
+    Auto,
+    Semicolon,
+    Comma,
+    Tab,
+}
+
+impl CsvDelimiter {
+    fn wire(self) -> &'static str {
+        match self {
+            Self::Auto => "auto",
+            Self::Semicolon => ";",
+            Self::Comma => ",",
+            Self::Tab => "\t",
+        }
+    }
+}
+
+struct Candidate {
+    source: Snapshot,
+    sheet: usize,
+    names: Vec<String>,
+}
+
+enum Action {
+    Pick,
+    Dropped(PathBuf),
+    Recheck(Snapshot, usize),
+    Save(Check),
+}
+enum Outcome {
+    Empty,
+    Revisit(Candidate, String),
+    Ready(Check),
+    Saved(PathBuf),
+}
+
+fn compute(root: &Path, mut input: Vec<u8>, stop: &Halt, global: &Halt) -> Result<Vec<u8>, String> {
+    stop.check()?;
+    global.check()?;
+    let python = super::edge::python(root).ok_or(INVALID)?;
+    let mut cmd = Command::new(python);
+    cmd.current_dir(root).env_clear()
+        .args(["-I","-S","-X","utf8","-B","-u","-c",
+            "import sys, runpy; sys.path.insert(0, '.'); runpy.run_module('integrations.office.totals',run_name='__main__')"])
+        .stdin(Stdio::piped()).stdout(Stdio::piped()).stderr(Stdio::null());
+    #[cfg(windows)]
+    {
+        use std::os::windows::process::CommandExt;
+        for k in ["SYSTEMROOT", "WINDIR"] {
+            if let Some(value) = std::env::var_os(k) {
+                cmd.env(k, value);
+            }
+        }
+        cmd.creation_flags(0x0800_0000);
+    }
+    let mut child = cmd.spawn().map_err(|_| INVALID)?;
+    input.push(b'\n');
+    let result = (|| -> Result<Vec<u8>, String> {
+        let mut stdin = child.stdin.take().ok_or(INVALID)?;
+        let stdout = child.stdout.take().ok_or(INVALID)?;
+        let transfer = thread::Builder::new()
+            .name("table-pipe".into())
+            .spawn(move || -> std::io::Result<Vec<u8>> {
+                stdin.write_all(&input)?;
+                drop(stdin);
+                drop(input);
+                let mut bytes = vec![];
+                stdout.take(SIZE + 1).read_to_end(&mut bytes)?;
+                Ok(bytes)
+            })
+            .map_err(|_| INVALID)?;
+        let started = Instant::now();
+        loop {
+            stop.check()?;
+            global.check()?;
+            if started.elapsed() > Duration::from_secs(25) {
+                return Err("Проверка заняла больше 25 секунд. Выбери таблицу поменьше.".into());
+            }
+            if let Some(status) = child.try_wait().map_err(|_| INVALID)? {
+                if !status.success() {
+                    return Err(INVALID.into());
+                }
+                let reply = transfer.join().map_err(|_| INVALID)?.map_err(|_| INVALID)?;
+                stop.check()?;
+                global.check()?;
+                return Ok(reply);
+            }
+            thread::sleep(Duration::from_millis(12));
+        }
+    })();
+    if result.is_err() {
+        let _ = child.kill();
+        let _ = child.wait();
+    }
+    result
+}
+
+fn perform(
+    root: &Path,
+    action: Action,
+    csv: Csv,
+    stop: &Halt,
+    global: &Halt,
+) -> Result<Outcome, String> {
+    stop.check()?;
+    global.check()?;
+    let (source, bytes, sheet, selected, prior) = match action {
+        Action::Pick | Action::Dropped(_) => {
+            let path = match action {
+                Action::Dropped(path) => path,
+                _ => match crate::local::choose(false)? {
+                    Some(path) => path,
+                    None => return Ok(Outcome::Empty),
+                },
+            };
+            stop.check()?;
+            global.check()?;
+            let (source, raw) = Snapshot::load(path, stop)?;
+            (source, raw, 0, vec![], None)
+        }
+        Action::Recheck(source, tab) => {
+            let raw = source.read(stop)?;
+            (source, raw, tab, vec![], None)
+        }
+        Action::Save(plan) => {
+            if plan.csv != csv || plan.selected.is_empty() {
+                return Err(STALE.into());
+            }
+            let raw = plan.source.read(stop)?;
+            (
+                plan.source,
+                raw,
+                plan.view.sheet,
+                plan.selected,
+                Some(plan.view),
+            )
+        }
+    };
+    let input = serde_json::to_vec(&json!({
+        "kind":source.kind(),"encoding":if csv.legacy {"cp1251"} else {"auto"},
+        "separator": csv.separator.wire(),
+        "sheet":sheet,"selected":&selected,"data":STANDARD.encode(bytes)
+    }))
+    .map_err(|_| INVALID)?;
+    let output = compute(root, input, stop, global)?;
+    if prior.is_none() && output.len() < 4096 {
+        #[derive(Deserialize)]
+        #[serde(deny_unknown_fields)]
+        struct Problem {
+            ok: bool,
+            error: String,
+            #[serde(default)]
+            sheets: Vec<String>,
+        }
+        if let Ok(problem) = serde_json::from_slice::<Problem>(&output) {
+            if !problem.ok
+                && plain(&problem.error, 240)
+                && (source.kind() == "csv" && problem.sheets.is_empty()
+                    || source.kind() == "xlsx"
+                        && (2..=5).contains(&problem.sheets.len())
+                        && sheet < problem.sheets.len()
+                        && problem
+                            .sheets
+                            .iter()
+                            .all(|s| !s.trim().is_empty() && plain(s, 31)))
+            {
+                source.read(stop)?;
+                global.check()?;
+                return Ok(Outcome::Revisit(
+                    Candidate {
+                        source,
+                        sheet,
+                        names: problem.sheets,
+                    },
+                    problem.error,
+                ));
+            }
+        }
+    }
+    let (view, book) = Overview::parse(&output, &source, sheet, &selected)?;
+    match (prior, book) {
+        (None, None) => {
+            source.read(stop)?;
+            global.check()?;
+            Ok(Outcome::Ready(Check {
+                source,
+                view,
+                csv,
+                selected: vec![],
+            }))
+        }
+        (Some(before), Some(bytes)) if view == before => {
+            source.save(&bytes, stop, global).map(Outcome::Saved)
+        }
+        _ => Err(STALE.into()),
+    }
+}
+
+#[derive(Default)]
+pub(super) struct Sheet {
+    pub(super) expanded: bool,
+    root: PathBuf,
+    global: Halt,
+    stop: Halt,
+    job: Option<JoinHandle<Result<Outcome, String>>>,
+    writing: bool,
+    csv: Csv,
+    retry: Option<Candidate>,
+    preview: Option<Check>,
+    saved: Option<PathBuf>,
+    status: String,
+    next: Option<PathBuf>,
+}
+
+impl Sheet {
+    pub(super) fn active(&self) -> bool {
+        self.job.is_some()
+    }
+    pub(super) fn stop(&mut self) {
+        self.stop.stop();
+        self.preview = None;
+        self.retry = None;
+        self.csv = Csv::default();
+        self.saved = None;
+        self.next = None;
+        self.status.clear();
+        self.expanded = false;
+    }
+
+    fn start(&mut self, ctx: &Context, action: Action) {
+        if self.job.is_some() || self.global.stopped() {
+            return;
+        }
+        self.preview = None;
+        self.retry = None;
+        if matches!(action, Action::Pick | Action::Dropped(_)) {
+            self.csv = Csv::default();
+        }
+        self.saved = None;
+        self.status.clear();
+        self.next = None;
+        self.writing = matches!(action, Action::Save(_));
+        self.stop.renew();
+        let (root, stop, global, csv) = (
+            self.root.clone(),
+            self.stop.clone(),
+            self.global.clone(),
+            self.csv,
+        );
+        let repaint = ctx.clone();
+        let run = thread::Builder::new()
+            .name("shiro-table".into())
+            .spawn(move || {
+                let ret = perform(&root, action, csv, &stop, &global);
+                repaint.request_repaint();
+                ret
+            });
+        match run {
+            Ok(job) => self.job = Some(job),
+            Err(_) => self.status = INVALID.into(),
+        }
+    }
+
+    fn drop_input(&mut self, ctx: &Context, files: &[egui::DroppedFile]) {
+        self.expanded = true;
+        self.preview = None;
+        self.retry = None;
+        self.csv = Csv::default();
+        self.saved = None;
+        self.next = None;
+        self.stop.stop();
+        let [single] = files else {
+            self.status = TOO_MANY.into();
+            return;
+        };
+        let Some(path) = single.path.clone() else {
+            self.status = TOO_MANY.into();
+            return;
+        };
+        if self.active() {
+            self.next = Some(path);
+            self.status = "Жду остановки предыдущей проверки…".into();
+        } else {
+            self.start(ctx, Action::Dropped(path));
+        }
+    }
+
+    pub(super) fn update(&mut self, root: &Path, halt: &Halt, ctx: &Context) {
+        if let Some(job) = &self.job {
+            ctx.request_repaint_after(Duration::from_millis(70));
+            if !job.is_finished() {
+                return;
+            }
+            let finished = self.job.take().unwrap().join();
+            if !self.stop.stopped() && !self.global.stopped() && self.expanded {
+                match finished {
+                    Ok(Ok(Outcome::Empty)) => (),
+                    Ok(Ok(Outcome::Ready(plan))) => self.preview = Some(plan),
+                    Ok(Ok(Outcome::Revisit(file, problem))) => {
+                        self.retry = Some(file);
+                        self.status = problem;
+                    }
+                    Ok(Ok(Outcome::Saved(path))) => self.saved = Some(path),
+                    Ok(Err(err)) => self.status = err,
+                    Err(_) => self.status = INVALID.into(),
+                }
+            }
+            self.writing = false;
+        }
+        self.global = halt.clone();
+        if self.root != root {
+            self.root = root.to_owned();
+            self.preview = None;
+            self.retry = None;
+            self.next = None;
+        }
+        if self.expanded && !halt.stopped() {
+            if let Some(file) = self.next.take() {
+                self.start(ctx, Action::Dropped(file));
+            }
+        }
+    }
+}
+impl Drop for Sheet {
+    fn drop(&mut self) {
+        self.stop.stop();
+    }
+}
+#[cfg(test)]
+#[path = "../../tests/deskwork/sheet.rs"]
+mod tests;

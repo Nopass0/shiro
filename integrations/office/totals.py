@@ -111,10 +111,12 @@ def decode(raw, encoding):
         ) from err
 
 
-def csv_data(raw, encoding):
+def csv_data(raw, encoding, separator="auto"):
     source, codec = decode(raw, encoding)
     choices = []
     for sep, name in ((";", "точка с запятой"), ("\t", "табуляция"), (",", "запятая")):
+        if separator != "auto" and sep != separator:
+            continue
         rows = []
         try:
             for row in csv.reader(
@@ -137,7 +139,11 @@ def csv_data(raw, encoding):
                     choices.append((rows, name))
         except csv.Error:
             continue
-    if len(choices) != 1:
+    if len(choices) > 1:
+        raise Invalid(
+            "Подходят несколько разделителей CSV. Выбери нужный и проверь первые строки."
+        )
+    if not choices:
         raise Invalid(
             "У CSV должны быть заголовки и строки одинаковой ширины. Поддерживаются точка с запятой, запятая и табуляция."
         )
@@ -245,9 +251,9 @@ def guarded_book(raw):
     return books, "XLSX · значения ячеек"
 
 
-def table(raw, kind, sheet, encoding):
+def table(raw, kind, sheet, encoding, separator, alternatives):
     if kind == "csv":
-        books, codec = csv_data(raw, encoding)
+        books, codec = csv_data(raw, encoding, separator)
     else:
         books, codec = guarded_book(raw)
     names = list(books)
@@ -255,6 +261,8 @@ def table(raw, kind, sheet, encoding):
         len(n) > 31 or not clean(n).strip() for n in names
     ):
         raise Invalid("Не найден выбранный лист.")
+    if alternatives is not None and len(names) > 1:
+        alternatives.extend(names)
     rows = books[names[sheet]]
     if not 2 <= len(rows) <= MAX_ROWS + 1 or not 2 <= len(rows[0]) <= MAX_COLS:
         raise Invalid("Нужны заголовки, от 1 до 4 094 строк и от 2 до 40 столбцов.")
@@ -390,8 +398,8 @@ def build(headers, body, last, chosen, results):
     return raw
 
 
-def inspect(request):
-    if not isinstance(request, dict) or set(request) != {
+def inspect(request, alternatives=None):
+    if not isinstance(request, dict) or set(request) - {"separator"} != {
         "kind",
         "sheet",
         "encoding",
@@ -402,9 +410,11 @@ def inspect(request):
     kind, sheet, encoding, chosen, content = (
         request[k] for k in ("kind", "sheet", "encoding", "selected", "data")
     )
+    separator = request.get("separator", "auto")
     if (
         kind not in ("csv", "xlsx")
         or encoding not in ("auto", "cp1251")
+        or separator not in ("auto", ",", ";", "\t")
         or type(sheet) is not int
         or not isinstance(chosen, list)
         or any(type(j) is not int for j in chosen)
@@ -415,7 +425,9 @@ def inspect(request):
     raw = base64.b64decode(content, validate=True)
     if not 0 < len(raw) <= LIMIT:
         raise Invalid("Выбери файл размером до 1 МиБ.")
-    names, codec, headers, body, last = table(raw, kind, sheet, encoding)
+    names, codec, headers, body, last = table(
+        raw, kind, sheet, encoding, separator, None if chosen else alternatives
+    )
     results = {}
     for j, name in enumerate(headers):
         item = check_column(body, last, j, name)
@@ -449,12 +461,16 @@ def inspect(request):
 
 
 def process(line):
+    alternatives = []
     try:
         if len(line) > 1_500_000:
             raise Invalid("Слишком большой файл.")
-        return inspect(json.loads(line))
+        return inspect(json.loads(line), alternatives)
     except Invalid as e:
-        return {"ok": False, "error": str(e)}
+        reply = {"ok": False, "error": str(e)}
+        if alternatives:
+            reply["sheets"] = alternatives
+        return reply
     except (
         ValueError,
         TypeError,

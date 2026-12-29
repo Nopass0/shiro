@@ -207,3 +207,32 @@ def test_standard_library_process_round_trip():
         Decimal("1173.94"),
         20,
     ]
+
+
+def test_ambiguous_decimal_csv_requires_explicit_separator():
+    body = "Бригада;Заказов;Сумма, ₽\nСевер;4;21 231,30\nЮг;3;15 103,90\nИтого;7;36 340,20\n"
+    job = request(body.encode())
+    failure = process(json.dumps(job))
+    assert not failure["ok"] and "несколько разделителей" in failure["error"]
+    result = inspect(job | {"separator": ";", "selected": [1, 2]})
+    assert result["columns"][1]["delta"] == "−5,00"
+    assert output(result)["Данные"][-1] == ["Итого", 7, Decimal("36335.20")]
+    for sep in ["+", "123", [], None]:
+        assert not process(json.dumps(job | {"separator": sep}))["ok"]
+
+
+def test_first_sheet_of_text_does_not_hide_the_table():
+    body = workbook(
+        {
+            "Читай": [["Раздел", "Как читать"], ["Суммы", "Указаны в рублях"]],
+            "Объём": [["Сектор", "Доход"], ["Юг", 7]],
+        }
+    )
+    job = request(body, kind="xlsx")
+    reply = process(json.dumps(job))
+    assert not reply["ok"] and reply["sheets"] == ["Читай", "Объём"]
+    assert output(inspect(job | {"sheet": 1, "selected": [1]}))["Данные"][-1] == [
+        "Итого",
+        7,
+    ]
+    assert "sheets" not in process(json.dumps(job | {"selected": [1]}))

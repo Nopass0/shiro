@@ -2,6 +2,7 @@
 mod letter;
 #[cfg(windows)]
 mod native;
+pub(crate) mod sheet;
 mod view;
 use crate::{desktop::Halt, local};
 pub use letter::Letters;
