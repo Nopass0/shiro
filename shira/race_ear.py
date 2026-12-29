@@ -209,7 +209,8 @@ class RaceEar:
 
     shape = ((16,), (16,), (12, 16), (12,), (12,), (1,), (2,))
 
-    def __init__(self, path):
+    def __init__(self, path, *, queries=None):
+        self.queries = queries
         with np.load(path, allow_pickle=False) as d:
             self.arrays = tuple(
                 d[k] for k in ("center", "scale", "w", "b", "read", "bias", "threshold")
@@ -236,6 +237,11 @@ class RaceEar:
         if result is None:
             return None
         idx, text, z = result
+        if idx < 4 and self.queries is not None:
+            value = self.queries.accept(text, z, logp)
+            if value is None:
+                return None
+            return {"class": idx, "text": text, "score": round(value, 4)}
         # Never reinterpret a negative phrase or resolve a close decision
         # with a guessed mouse action. The client accepts only its own intents.
         if z[1] < 2 or z[3] > 0.40 or z[14] < 0.5 or z[0] > 24 or z[2] > 5:

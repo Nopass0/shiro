@@ -97,6 +97,7 @@ OPTIONAL_MODELS = (
     "anticipate.npz",
     "preview.npz",
     "race_ear.npz",
+    "race_query.npz",
     "drag.onnx",
     "drag_seams.onnx",
     "arc.npz",
@@ -144,7 +145,7 @@ found_neutral gasp giggle go greeting groan grunt guess hello here hmm idea inte
 invite joking laugh link listen login meet missing move mumble name oops plan ponder
 pop pops present puff quiet ready relief retry right scream secret see serious show shy
 sigh sniff start steady stop stress support surprise swipe swoop think tired trick
-trill tsk tut verify warm welcome whisper whistle whistle_low win wonder works yawn
+trill tsk tut verify warble warm welcome whisper whistle whistle_low win wonder works yawn
 """
 GESTURES = tuple(GESTURE_NAMES.split())
 NANO_MODULES = ("codec", "fast_nano", "nano_cache")

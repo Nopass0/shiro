@@ -204,6 +204,11 @@ class Audio:
 
                     try:
                         ear = RaceEar(path)
+                        queries = path.with_name("race_query.npz")
+                        if queries.is_file():
+                            from .race_query import QueryHead
+
+                            ear.queries = QueryHead(queries)
                     except (ValueError, KeyError, OSError):
                         pass
                 dec = Decoder(

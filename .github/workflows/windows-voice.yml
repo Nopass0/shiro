@@ -1,6 +1,11 @@
 name: Shiro Windows speech
 on:
   workflow_dispatch:
+    inputs:
+      conversation:
+        description: Also verify the pinned CPU dialogue model during a race
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -30,10 +35,10 @@ jobs:
       - name: Rebuild pinned graphs and verify weights
         run: python -B -u -m bench.voice_setup --base .local/models
       - name: Test the reserve and interruptions
-        run: python -B -m pytest -q tests/test_playout.py tests/test_race_chat.py tests/test_race_ear.py
+        run: python -B -m pytest -q tests/test_playout.py tests/test_race_chat.py tests/test_race_ear.py tests/test_race_query.py tests/test_grounding_math.py
       - name: Synthesise authored replies using the local affect head
         run: python -B -u -m bench.playout --root . --base .local/models --local --out staging/voice --affect --audio --repeat 3
-      - name: Measure 19 neural reactions in four affect contexts
+      - name: Measure neural reactions in four affect contexts
         run: |
           python -B -u -m bench.playout --root . --base .local/models --local --out staging/voice/gestures --affect --gestures --audio --repeat 4
           if ($LASTEXITCODE -ne 0) { throw 'Gesture synthesis failed' }
@@ -93,6 +98,35 @@ jobs:
             }
             if ($failure -ne 0) { throw "Broken simultaneous audio and control in $key" }
           }
+      - name: Load the pinned dialogue model and replay live microphone questions
+        if: inputs.conversation
+        env:
+          SHIRO_LAB_PLAYBACK: '1'
+          CARGO_PROFILE_TEST_DEBUG: '0'
+          CARGO_INCREMENTAL: '0'
+        run: |
+          & .\.venv\Scripts\python.exe -B -m scripts.get_dialogue
+          if ($LASTEXITCODE -ne 0) { throw 'Dialogue model or its checksums are unavailable' }
+          & .\.venv\Scripts\python.exe -B -m bench.turn_cost staging/voice/turn-cost.json --mode select --threads 3 --warm --limit 60 --count 3
+          if ($LASTEXITCODE -ne 0) { throw 'The GGUF failed on Windows' }
+          $failures = @()
+          foreach ($key in @("name", "sum", "plan", "thought")) {
+            $env:SHIRO_RACE_CASE = $key
+            $env:SHIRO_RACE_IMAGES = if ($key -eq 'sum') { '1' } else { '0' }
+            $env:SHIRO_RACE_OUTPUT = "runs/race-audio/$key"
+            cargo --config 'profile.test.package.shiro.opt-level=2' test --quiet --locked --bin shiro race_voice_live -- --ignored --nocapture --test-threads=1
+            if ($LASTEXITCODE -ne 0) { $failures += $key }
+            $out = New-Item -ItemType Directory "staging/voice/race/$key"
+            Copy-Item "runs/race-audio/$key.json" "$out/input.json"
+            if (Test-Path "$env:SHIRO_RACE_OUTPUT/result.json") {
+              Copy-Item "$env:SHIRO_RACE_OUTPUT/result.json" $out
+              Copy-Item "$env:SHIRO_RACE_OUTPUT/session.wav" $out
+              if ($key -eq "sum") {
+                Get-ChildItem "$env:SHIRO_RACE_OUTPUT/f*.png" | Sort-Object Name | Where-Object { [int]($_.BaseName.Substring(1)) % 800 -lt 52 } | Copy-Item -Destination $out
+              }
+            }
+          }
+          if ($failures.Count) { throw "Unable to finish before timeout in $($failures -join ', ')" }
       - name: Export timings and synthesised audio
         if: always()
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f

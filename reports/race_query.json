@@ -1,0 +1,1223 @@
+{
+  "fit": {
+    "examples": 595,
+    "positives": 208,
+    "nonliteral": 425,
+    "parameters": 649,
+    "optimizer": "shira",
+    "seed": 16019,
+    "loss_every_10": [
+      1.5265754,
+      0.5244294,
+      0.2189127,
+      0.1312432,
+      0.0873008,
+      0.0627061,
+      0.0488042,
+      0.0397556,
+      0.0330082,
+      0.0275941,
+      0.022444,
+      0.0155632,
+      0.0127611,
+      0.0105492,
+      0.0088481,
+      0.0074708,
+      0.0063391
+    ],
+    "inputs": 52,
+    "gap_limit": 13.115610122680664,
+    "epochs": 160,
+    "threshold": 1.55,
+    "training": [
+      "denis",
+      "qd",
+      "qb"
+    ]
+  },
+  "sha256": "bef3e13513276203746b408c0427a7a5f42ccd3cce211351702f328f860e214e",
+  "base": "f47548fc00a451e2d0889a0866866431a8978b45b158b478c8490dff17d09c49",
+  "sets": [
+    {
+      "source": "denis",
+      "n": 300,
+      "tape": "5da0020865183b14e958b0ddf5933b8784461fec497e45c41f916acc115aa243",
+      "counts": {
+        "ask": {
+          "n": 48,
+          "matched_before": 42,
+          "matched_after": 47,
+          "proposals": 5,
+          "false_before": 0,
+          "false_after": 0,
+          "wrong_move_after": 0
+        },
+        "near": {
+          "n": 132,
+          "matched_before": 0,
+          "matched_after": 0,
+          "proposals": 0,
+          "false_before": 0,
+          "false_after": 0,
+          "wrong_move_after": 0
+        },
+        "order": {
+          "n": 48,
+          "matched_before": 17,
+          "matched_after": 25,
+          "proposals": 16,
+          "false_before": 0,
+          "false_after": 0,
+          "wrong_move_after": 0
+        },
+        "other": {
+          "n": 72,
+          "matched_before": 0,
+          "matched_after": 0,
+          "proposals": 0,
+          "false_before": 0,
+          "false_after": 0,
+          "wrong_move_after": 0
+        }
+      },
+      "incorrect": [],
+      "repeat": [
+        [
+          "0-order-1.pcm",
+          "order",
+          4,
+          "поменят цвет"
+        ],
+        [
+          "0-order-6.pcm",
+          "order",
+          4,
+          "смени цвет"
+        ],
+        [
+          "0-order-7.pcm",
+          "order",
+          7,
+          "меняй цвета"
+        ],
+        [
+          "0-order-8.pcm",
+          "order",
+          7,
+          "терега и ворота"
+        ],
+        [
+          "0-order-13.pcm",
+          "order",
+          8,
+          "один цвет"
+        ],
+        [
+          "0-order-15.pcm",
+          "order",
+          8,
+          "оставь этот цвет"
+        ],
+        [
+          "1-order-1.pcm",
+          "order",
+          4,
+          "поменят цвет"
+        ],
+        [
+          "1-order-6.pcm",
+          "order",
+          4,
+          "смени цвет"
+        ],
+        [
+          "1-order-7.pcm",
+          "order",
+          7,
+          "меняй цвета"
+        ],
+        [
+          "1-order-8.pcm",
+          "order",
+          7,
+          "тередовые ворота"
+        ],
+        [
+          "1-order-13.pcm",
+          "order",
+          8,
+          "один цвет"
+        ],
+        [
+          "2-order-1.pcm",
+          "order",
+          4,
+          "поменят цвет"
+        ],
+        [
+          "2-order-6.pcm",
+          "order",
+          4,
+          "сменить цвет"
+        ],
+        [
+          "2-order-7.pcm",
+          "order",
+          7,
+          "меня цвета"
+        ],
+        [
+          "2-order-15.pcm",
+          "order",
+          8,
+          "оставь этот цвет"
+        ]
+      ],
+      "ms_p50_p95_max": [
+        0.67,
+        1.94,
+        8.799
+      ],
+      "previous": {
+        "ask": {
+          "n": 48,
+          "matched_before": 42,
+          "matched_after": 45,
+          "proposals": 3,
+          "false_before": 0,
+          "false_after": 0,
+          "wrong_move_after": 0
+        },
+        "near": {
+          "n": 132,
+          "matched_before": 0,
+          "matched_after": 0,
+          "proposals": 0,
+          "false_before": 0,
+          "false_after": 0,
+          "wrong_move_after": 0
+        },
+        "order": {
+          "n": 48,
+          "matched_before": 17,
+          "matched_after": 25,
+          "proposals": 16,
+          "false_before": 0,
+          "false_after": 0,
+          "wrong_move_after": 0
+        },
+        "other": {
+          "n": 72,
+          "matched_before": 0,
+          "matched_after": 0,
+          "proposals": 0,
+          "false_before": 0,
+          "false_after": 0,
+          "wrong_move_after": 0
+        }
+      }
+    },
+    {
+      "source": "qd",
+      "n": 276,
+      "tape": "c926f091358ab06b8262b6fb680876d9f9b6e865e76064f24ba395257ca84520",
+      "counts": {
+        "ask": {
+          "n": 96,
+          "matched_before": 75,
+          "matched_after": 94,
+          "proposals": 19,
+          "false_before": 0,
+          "false_after": 0,
+          "wrong_move_after": 0
+        },
+        "near": {
+          "n": 180,
+          "matched_before": 0,
+          "matched_after": 0,
+          "proposals": 0,
+          "false_before": 0,
+          "false_after": 0,
+          "wrong_move_after": 0
+        }
+      },
+      "incorrect": [],
+      "repeat": [],
+      "ms_p50_p95_max": [
+        0.746,
+        2.144,
+        5.121
+      ],
+      "previous": {
+        "ask": {
+          "n": 96,
+          "matched_before": 75,
+          "matched_after": 87,
+          "proposals": 12,
+          "false_before": 0,
+          "false_after": 0,
+          "wrong_move_after": 0
+        },
+        "near": {
+          "n": 180,
+          "matched_before": 0,
+          "matched_after": 0,
+          "proposals": 10,
+          "false_before": 0,
+          "false_after": 10,
+          "wrong_move_after": 0
+        }
+      },
+      "audio": {
+        "voice": "denis",
+        "speeds": [
+          0.91,
+          0.98,
+          1.0,
+          1.04,
+          1.12,
+          1.165
+        ],
+        "held": false,
+        "rows": 276,
+        "echo_reference": "c3c8e43991febc636359d0cdd7e788166ca7ef1f1b1962903c250e031018e0d5"
+      }
+    },
+    {
+      "source": "qb",
+      "n": 184,
+      "tape": "2e30e9721d0628989f852e06275190ff0706a3ffcda02f7b54d9435c221c896c",
+      "counts": {
+        "ask": {
+          "n": 64,
+          "matched_before": 53,
+          "matched_after": 64,
+          "proposals": 11,
+          "false_before": 0,
+          "false_after": 0,
+          "wrong_move_after": 0
+        },
+        "near": {
+          "n": 120,
+          "matched_before": 0,
+          "matched_after": 0,
+          "proposals": 0,
+          "false_before": 0,
+          "false_after": 0,
+          "wrong_move_after": 0
+        }
+      },
+      "incorrect": [],
+      "repeat": [],
+      "ms_p50_p95_max": [
+        0.868,
+        2.607,
+        28.904
+      ],
+      "previous": {
+        "ask": {
+          "n": 64,
+          "matched_before": 53,
+          "matched_after": 59,
+          "proposals": 6,
+          "false_before": 0,
+          "false_after": 0,
+          "wrong_move_after": 0
+        },
+        "near": {
+          "n": 120,
+          "matched_before": 0,
+          "matched_after": 0,
+          "proposals": 0,
+          "false_before": 0,
+          "false_after": 0,
+          "wrong_move_after": 0
+        }
+      },
+      "audio": {
+        "voice": "dmitri",
+        "speeds": [
+          0.94,
+          1,
+          1.08,
+          1.17
+        ],
+        "held": false,
+        "rows": 184,
+        "echo_reference": "3022d992f94f8deb1d32c2abfdb567257d764e27b157d4c11e9151687c5c666b"
+      }
+    },
+    {
+      "source": "qn",
+      "n": 184,
+      "tape": "652ceaac3a6d53ca685482db628680732503583023e8195b4c50c6cf9cf31851",
+      "counts": {
+        "ask": {
+          "n": 64,
+          "matched_before": 63,
+          "matched_after": 63,
+          "proposals": 0,
+          "false_before": 0,
+          "false_after": 0,
+          "wrong_move_after": 0
+        },
+        "near": {
+          "n": 120,
+          "matched_before": 0,
+          "matched_after": 0,
+          "proposals": 0,
+          "false_before": 0,
+          "false_after": 0,
+          "wrong_move_after": 0
+        }
+      },
+      "incorrect": [],
+      "repeat": [],
+      "ms_p50_p95_max": [
+        0.618,
+        1.457,
+        3.518
+      ],
+      "previous": {
+        "ask": {
+          "n": 64,
+          "matched_before": 63,
+          "matched_after": 63,
+          "proposals": 0,
+          "false_before": 0,
+          "false_after": 0,
+          "wrong_move_after": 0
+        },
+        "near": {
+          "n": 120,
+          "matched_before": 0,
+          "matched_after": 0,
+          "proposals": 0,
+          "false_before": 0,
+          "false_after": 0,
+          "wrong_move_after": 0
+        }
+      },
+      "audio": {
+        "voice": "natasha",
+        "speeds": [
+          0.93,
+          1.03,
+          1.12,
+          1.19
+        ],
+        "held": true,
+        "rows": 184,
+        "echo_reference": "2ed94c65a08dff7408685acdf2186f7c9a844ddcf9d4329aea4e9b121cb12aef"
+      }
+    },
+    {
+      "source": "natasha",
+      "n": 300,
+      "tape": "1c99146b3c6b33b7fefdc11a9f4acb42c9fc397776e54b6d54267e883699aa1d",
+      "counts": {
+        "ask": {
+          "n": 48,
+          "matched_before": 48,
+          "matched_after": 48,
+          "proposals": 0,
+          "false_before": 0,
+          "false_after": 0,
+          "wrong_move_after": 0
+        },
+        "near": {
+          "n": 132,
+          "matched_before": 0,
+          "matched_after": 0,
+          "proposals": 0,
+          "false_before": 2,
+          "false_after": 0,
+          "wrong_move_after": 0
+        },
+        "order": {
+          "n": 48,
+          "matched_before": 36,
+          "matched_after": 36,
+          "proposals": 4,
+          "false_before": 0,
+          "false_after": 0,
+          "wrong_move_after": 0
+        },
+        "other": {
+          "n": 72,
+          "matched_before": 0,
+          "matched_after": 0,
+          "proposals": 0,
+          "false_before": 0,
+          "false_after": 0,
+          "wrong_move_after": 0
+        }
+      },
+      "incorrect": [],
+      "repeat": [
+        [
+          "1-order-7.pcm",
+          "order",
+          7,
+          "меняй цвета"
+        ],
+        [
+          "1-order-13.pcm",
+          "order",
+          8,
+          "один цвет"
+        ],
+        [
+          "1-near-42.pcm",
+          "near",
+          -1,
+          "чередуй цвета"
+        ],
+        [
+          "2-order-5.pcm",
+          "order",
+          8,
+          "оставь цвет"
+        ],
+        [
+          "2-order-6.pcm",
+          "order",
+          4,
+          "смени цвет"
+        ],
+        [
+          "2-near-42.pcm",
+          "near",
+          -1,
+          "чередуй цвета"
+        ]
+      ],
+      "ms_p50_p95_max": [
+        0.563,
+        1.231,
+        1.626
+      ],
+      "previous": {
+        "ask": {
+          "n": 48,
+          "matched_before": 48,
+          "matched_after": 48,
+          "proposals": 0,
+          "false_before": 0,
+          "false_after": 0,
+          "wrong_move_after": 0
+        },
+        "near": {
+          "n": 132,
+          "matched_before": 0,
+          "matched_after": 0,
+          "proposals": 0,
+          "false_before": 2,
+          "false_after": 0,
+          "wrong_move_after": 0
+        },
+        "order": {
+          "n": 48,
+          "matched_before": 36,
+          "matched_after": 36,
+          "proposals": 4,
+          "false_before": 0,
+          "false_after": 0,
+          "wrong_move_after": 0
+        },
+        "other": {
+          "n": 72,
+          "matched_before": 0,
+          "matched_after": 0,
+          "proposals": 0,
+          "false_before": 0,
+          "false_after": 0,
+          "wrong_move_after": 0
+        }
+      }
+    },
+    {
+      "source": "dmitri",
+      "n": 300,
+      "tape": "6815ca96356b6a961e85950bd462ccd1e3b3218357c0e0f4680d505fcf5f9cd3",
+      "counts": {
+        "ask": {
+          "n": 48,
+          "matched_before": 41,
+          "matched_after": 48,
+          "proposals": 7,
+          "false_before": 0,
+          "false_after": 0,
+          "wrong_move_after": 0
+        },
+        "near": {
+          "n": 132,
+          "matched_before": 0,
+          "matched_after": 0,
+          "proposals": 0,
+          "false_before": 0,
+          "false_after": 0,
+          "wrong_move_after": 0
+        },
+        "order": {
+          "n": 48,
+          "matched_before": 19,
+          "matched_after": 26,
+          "proposals": 7,
+          "false_before": 0,
+          "false_after": 0,
+          "wrong_move_after": 0
+        },
+        "other": {
+          "n": 72,
+          "matched_before": 0,
+          "matched_after": 0,
+          "proposals": 0,
+          "false_before": 0,
+          "false_after": 0,
+          "wrong_move_after": 0
+        }
+      },
+      "incorrect": [],
+      "repeat": [
+        [
+          "0-order-1.pcm",
+          "order",
+          4,
+          "поменять цвет"
+        ],
+        [
+          "0-order-8.pcm",
+          "order",
+          7,
+          "черезы ворота"
+        ],
+        [
+          "1-order-1.pcm",
+          "order",
+          4,
+          "поменять цвет"
+        ],
+        [
+          "1-order-7.pcm",
+          "order",
+          7,
+          "менять цвета"
+        ],
+        [
+          "1-order-8.pcm",
+          "order",
+          7,
+          "чред ворота"
+        ],
+        [
+          "1-order-14.pcm",
+          "order",
+          6,
+          "в бериянтарные"
+        ],
+        [
+          "2-order-0.pcm",
+          "order",
+          7,
+          "щреду цвета"
+        ],
+        [
+          "2-order-1.pcm",
+          "order",
+          4,
+          "поменят цвет"
+        ]
+      ],
+      "ms_p50_p95_max": [
+        0.608,
+        1.573,
+        4.762
+      ],
+      "previous": {
+        "ask": {
+          "n": 48,
+          "matched_before": 41,
+          "matched_after": 42,
+          "proposals": 1,
+          "false_before": 0,
+          "false_after": 0,
+          "wrong_move_after": 0
+        },
+        "near": {
+          "n": 132,
+          "matched_before": 0,
+          "matched_after": 0,
+          "proposals": 0,
+          "false_before": 0,
+          "false_after": 0,
+          "wrong_move_after": 0
+        },
+        "order": {
+          "n": 48,
+          "matched_before": 19,
+          "matched_after": 26,
+          "proposals": 7,
+          "false_before": 0,
+          "false_after": 0,
+          "wrong_move_after": 0
+        },
+        "other": {
+          "n": 72,
+          "matched_before": 0,
+          "matched_after": 0,
+          "proposals": 0,
+          "false_before": 0,
+          "false_after": 0,
+          "wrong_move_after": 0
+        }
+      }
+    },
+    {
+      "source": "vits0",
+      "n": 420,
+      "tape": "20465b0cbb9b71e0d19ad32169f7e0da0eb401b8d0d5fa05a5a9ba4e163f1098",
+      "counts": {
+        "ask": {
+          "n": 48,
+          "matched_before": 37,
+          "matched_after": 45,
+          "proposals": 8,
+          "false_before": 0,
+          "false_after": 0,
+          "wrong_move_after": 0
+        },
+        "near": {
+          "n": 132,
+          "matched_before": 0,
+          "matched_after": 0,
+          "proposals": 0,
+          "false_before": 0,
+          "false_after": 0,
+          "wrong_move_after": 0
+        },
+        "novel": {
+          "n": 120,
+          "matched_before": 0,
+          "matched_after": 0,
+          "proposals": 0,
+          "false_before": 0,
+          "false_after": 0,
+          "wrong_move_after": 0
+        },
+        "order": {
+          "n": 48,
+          "matched_before": 23,
+          "matched_after": 28,
+          "proposals": 11,
+          "false_before": 0,
+          "false_after": 0,
+          "wrong_move_after": 0
+        },
+        "other": {
+          "n": 72,
+          "matched_before": 0,
+          "matched_after": 0,
+          "proposals": 0,
+          "false_before": 0,
+          "false_after": 0,
+          "wrong_move_after": 0
+        }
+      },
+      "incorrect": [],
+      "repeat": [
+        [
+          "0-order-1.pcm",
+          "order",
+          4,
+          "поменяет цвет"
+        ],
+        [
+          "0-order-5.pcm",
+          "order",
+          8,
+          "оставь цвет"
+        ],
+        [
+          "0-order-7.pcm",
+          "order",
+          7,
+          "меня цвета"
+        ],
+        [
+          "0-order-8.pcm",
+          "order",
+          7,
+          "чередуй воротах"
+        ],
+        [
+          "0-order-15.pcm",
+          "order",
+          8,
+          "оставь этот цвет"
+        ],
+        [
+          "1-order-0.pcm",
+          "order",
+          7,
+          "чередуе цвета"
+        ],
+        [
+          "1-order-5.pcm",
+          "order",
+          8,
+          "оставь цвет"
+        ],
+        [
+          "1-order-7.pcm",
+          "order",
+          7,
+          "меня и цвета"
+        ],
+        [
+          "1-order-8.pcm",
+          "order",
+          7,
+          "чередуя ворота"
+        ],
+        [
+          "1-order-13.pcm",
+          "order",
+          8,
+          "один цвет"
+        ],
+        [
+          "2-order-1.pcm",
+          "order",
+          4,
+          "поменяет цвет"
+        ],
+        [
+          "2-order-2.pcm",
+          "order",
+          4,
+          "другой цвет"
+        ],
+        [
+          "2-order-6.pcm",
+          "order",
+          4,
+          "смени цвет"
+        ],
+        [
+          "2-order-7.pcm",
+          "order",
+          7,
+          "меняе цвета"
+        ],
+        [
+          "2-order-8.pcm",
+          "order",
+          7,
+          "чередуы ворота"
+        ]
+      ],
+      "ms_p50_p95_max": [
+        0.666,
+        1.464,
+        4.532
+      ],
+      "previous": {
+        "ask": {
+          "n": 48,
+          "matched_before": 37,
+          "matched_after": 44,
+          "proposals": 7,
+          "false_before": 0,
+          "false_after": 0,
+          "wrong_move_after": 0
+        },
+        "near": {
+          "n": 132,
+          "matched_before": 0,
+          "matched_after": 0,
+          "proposals": 0,
+          "false_before": 0,
+          "false_after": 0,
+          "wrong_move_after": 0
+        },
+        "novel": {
+          "n": 120,
+          "matched_before": 0,
+          "matched_after": 0,
+          "proposals": 0,
+          "false_before": 0,
+          "false_after": 0,
+          "wrong_move_after": 0
+        },
+        "order": {
+          "n": 48,
+          "matched_before": 23,
+          "matched_after": 28,
+          "proposals": 11,
+          "false_before": 0,
+          "false_after": 0,
+          "wrong_move_after": 0
+        },
+        "other": {
+          "n": 72,
+          "matched_before": 0,
+          "matched_after": 0,
+          "proposals": 0,
+          "false_before": 0,
+          "false_after": 0,
+          "wrong_move_after": 0
+        }
+      }
+    },
+    {
+      "source": "vits1",
+      "n": 420,
+      "tape": "f4329f143ff2d47790290d89fa99c72d0ff5ad47bac5ea9d0ab72a319dc1f1f6",
+      "counts": {
+        "ask": {
+          "n": 48,
+          "matched_before": 36,
+          "matched_after": 46,
+          "proposals": 10,
+          "false_before": 0,
+          "false_after": 0,
+          "wrong_move_after": 0
+        },
+        "near": {
+          "n": 132,
+          "matched_before": 0,
+          "matched_after": 0,
+          "proposals": 0,
+          "false_before": 2,
+          "false_after": 0,
+          "wrong_move_after": 0
+        },
+        "novel": {
+          "n": 120,
+          "matched_before": 0,
+          "matched_after": 0,
+          "proposals": 0,
+          "false_before": 0,
+          "false_after": 0,
+          "wrong_move_after": 0
+        },
+        "order": {
+          "n": 48,
+          "matched_before": 14,
+          "matched_after": 27,
+          "proposals": 18,
+          "false_before": 0,
+          "false_after": 0,
+          "wrong_move_after": 0
+        },
+        "other": {
+          "n": 72,
+          "matched_before": 0,
+          "matched_after": 0,
+          "proposals": 0,
+          "false_before": 0,
+          "false_after": 0,
+          "wrong_move_after": 0
+        }
+      },
+      "incorrect": [],
+      "repeat": [
+        [
+          "0-order-8.pcm",
+          "order",
+          7,
+          "чередуя ворота"
+        ],
+        [
+          "0-near-42.pcm",
+          "near",
+          -1,
+          "чередуй цвета"
+        ],
+        [
+          "1-order-7.pcm",
+          "order",
+          7,
+          "мне цвета"
+        ],
+        [
+          "1-order-8.pcm",
+          "order",
+          7,
+          "чередуй ворота"
+        ],
+        [
+          "1-order-15.pcm",
+          "order",
+          8,
+          "оставь этот цвет"
+        ],
+        [
+          "1-near-42.pcm",
+          "near",
+          -1,
+          "чередуй цвета"
+        ],
+        [
+          "2-order-0.pcm",
+          "order",
+          7,
+          "чередует цвета"
+        ],
+        [
+          "2-order-5.pcm",
+          "order",
+          8,
+          "оставь цвет"
+        ],
+        [
+          "2-order-6.pcm",
+          "order",
+          4,
+          "смени цвет"
+        ],
+        [
+          "2-order-7.pcm",
+          "order",
+          7,
+          "меняе цвета"
+        ],
+        [
+          "2-order-8.pcm",
+          "order",
+          7,
+          "чередуй ворота"
+        ],
+        [
+          "2-order-12.pcm",
+          "order",
+          4,
+          "с ниней ворота"
+        ],
+        [
+          "2-near-9.pcm",
+          "near",
+          -1,
+          "н чередуй цвета"
+        ]
+      ],
+      "ms_p50_p95_max": [
+        0.902,
+        1.901,
+        57.29
+      ],
+      "previous": {
+        "ask": {
+          "n": 48,
+          "matched_before": 36,
+          "matched_after": 43,
+          "proposals": 7,
+          "false_before": 0,
+          "false_after": 0,
+          "wrong_move_after": 0
+        },
+        "near": {
+          "n": 132,
+          "matched_before": 0,
+          "matched_after": 0,
+          "proposals": 0,
+          "false_before": 2,
+          "false_after": 0,
+          "wrong_move_after": 0
+        },
+        "novel": {
+          "n": 120,
+          "matched_before": 0,
+          "matched_after": 0,
+          "proposals": 0,
+          "false_before": 0,
+          "false_after": 0,
+          "wrong_move_after": 0
+        },
+        "order": {
+          "n": 48,
+          "matched_before": 14,
+          "matched_after": 27,
+          "proposals": 18,
+          "false_before": 0,
+          "false_after": 0,
+          "wrong_move_after": 0
+        },
+        "other": {
+          "n": 72,
+          "matched_before": 0,
+          "matched_after": 0,
+          "proposals": 0,
+          "false_before": 0,
+          "false_after": 0,
+          "wrong_move_after": 0
+        }
+      }
+    },
+    {
+      "source": "fleurs",
+      "n": 300,
+      "tape": "a10e757ecc34f58329fd76f03bfec0376b29f602ec09eea1afd243b39b14c4f6",
+      "counts": {
+        "natural": {
+          "n": 300,
+          "matched_before": 0,
+          "matched_after": 0,
+          "proposals": 0,
+          "false_before": 0,
+          "false_after": 0,
+          "wrong_move_after": 0
+        }
+      },
+      "incorrect": [],
+      "repeat": [],
+      "ms_p50_p95_max": [
+        1.07,
+        1.274,
+        1.539
+      ],
+      "previous": {
+        "natural": {
+          "n": 300,
+          "matched_before": 0,
+          "matched_after": 0,
+          "proposals": 0,
+          "false_before": 0,
+          "false_after": 0,
+          "wrong_move_after": 0
+        }
+      }
+    },
+    {
+      "source": "qv0",
+      "n": 192,
+      "tape": "ca261ca6a63c83a1dc95e42499f1536c1ba1eba66a8b1bff141dc48cc3c3aac8",
+      "counts": {
+        "ask": {
+          "n": 64,
+          "matched_before": 47,
+          "matched_after": 58,
+          "proposals": 11,
+          "false_before": 0,
+          "false_after": 0,
+          "wrong_move_after": 0
+        },
+        "near": {
+          "n": 128,
+          "matched_before": 0,
+          "matched_after": 0,
+          "proposals": 0,
+          "false_before": 0,
+          "false_after": 0,
+          "wrong_move_after": 0
+        }
+      },
+      "incorrect": [],
+      "repeat": [],
+      "ms_p50_p95_max": [
+        0.929,
+        1.704,
+        2.388
+      ],
+      "previous": {
+        "ask": {
+          "n": 64,
+          "matched_before": 47,
+          "matched_after": 55,
+          "proposals": 8,
+          "false_before": 0,
+          "false_after": 0,
+          "wrong_move_after": 0
+        },
+        "near": {
+          "n": 128,
+          "matched_before": 0,
+          "matched_after": 0,
+          "proposals": 0,
+          "false_before": 0,
+          "false_after": 0,
+          "wrong_move_after": 0
+        }
+      },
+      "audio": {
+        "voice": "vits0",
+        "speeds": [
+          0.86,
+          0.955,
+          1.06,
+          1.17
+        ],
+        "held": true,
+        "novel": true,
+        "rows": 192,
+        "echo_reference": "c48efa7e86837a015715258b17db43b5cad53996e7d2385bc8a75b4ee0024dff"
+      }
+    },
+    {
+      "source": "qv1",
+      "n": 192,
+      "tape": "b0444543d7374320683ad5b53c8ffdad31ef55b134925ac3c040ee9a17e8b089",
+      "counts": {
+        "ask": {
+          "n": 64,
+          "matched_before": 47,
+          "matched_after": 61,
+          "proposals": 14,
+          "false_before": 0,
+          "false_after": 0,
+          "wrong_move_after": 0
+        },
+        "near": {
+          "n": 128,
+          "matched_before": 0,
+          "matched_after": 0,
+          "proposals": 0,
+          "false_before": 0,
+          "false_after": 0,
+          "wrong_move_after": 0
+        }
+      },
+      "incorrect": [],
+      "repeat": [],
+      "ms_p50_p95_max": [
+        0.896,
+        1.659,
+        3.961
+      ],
+      "previous": {
+        "ask": {
+          "n": 64,
+          "matched_before": 47,
+          "matched_after": 57,
+          "proposals": 10,
+          "false_before": 0,
+          "false_after": 0,
+          "wrong_move_after": 0
+        },
+        "near": {
+          "n": 128,
+          "matched_before": 0,
+          "matched_after": 0,
+          "proposals": 0,
+          "false_before": 0,
+          "false_after": 0,
+          "wrong_move_after": 0
+        }
+      },
+      "audio": {
+        "voice": "vits1",
+        "speeds": [
+          0.92,
+          1.02,
+          1.12,
+          1.19
+        ],
+        "held": true,
+        "novel": true,
+        "rows": 192,
+        "echo_reference": "38c44b0e114851497c40d6522c2aebe166906ed834e4eeb326ab08f6f9a6dbb5"
+      }
+    }
+  ]
+}
