@@ -95,6 +95,10 @@ jobs:
         if: always() && steps.python.outcome == 'success'
         run: |
           & .\.venv\Scripts\python.exe -B -m bench.office_choices_native --out staging/office-choice-holdout --seed 3181337 --challenge
+      - name: Probe unseen near-duplicate captions and interference
+        if: always() && steps.python.outcome == 'success'
+        run: |
+          & .\.venv\Scripts\python.exe -B -m bench.office_choices_native --out staging/office-choice-contrast --seed 4917209 --contrast
       - name: Save only the synthetic native form evidence
         if: always()
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
@@ -107,6 +111,9 @@ jobs:
             staging/office-choice-holdout/*.json
             staging/office-choice-holdout/*.png
             staging/office-choice-holdout/worker.txt
+            staging/office-choice-contrast/*.json
+            staging/office-choice-contrast/*.png
+            staging/office-choice-contrast/worker.txt
           if-no-files-found: warn
           retention-days: 5
       - name: Transfer an exact caption across three dedicated Win32 windows
