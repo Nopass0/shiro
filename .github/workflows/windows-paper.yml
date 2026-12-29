@@ -1,6 +1,11 @@
 name: Shiro Windows document lab
 on:
   workflow_dispatch:
+    inputs:
+      render_boards:
+        description: "Render only eight fictional dispatch boards for local camera tests"
+        type: boolean
+        default: false
 
 # Only locally generated PrintWindow images and measurements may leave this job.
 permissions:
@@ -30,12 +35,28 @@ jobs:
           if (!(Get-Command gcc -ErrorAction SilentlyContinue)) { $env:PATH += ";C:\mingw64\bin" }
           gcc --version
           (Get-Command gcc).Source | Split-Path | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+      - name: Render only the local synthetic dispatch board
+        if: inputs.render_boards
+        run: python -B -u -m bench.window_lens_forms --out staging/boards
+      - name: Save only PrintWindow client images and geometry
+        if: inputs.render_boards
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: window-boards
+          path: |
+            staging/boards/forms.json
+            staging/boards/dev-*.png
+            staging/boards/test-*.png
+          if-no-files-found: error
+          retention-days: 2
       - name: Check frozen image recognition rules
+        if: ${{ !inputs.render_boards }}
         run: python -B -m pytest -q tests/test_window_paper.py tests/test_window_address.py
       - name: Render local forms and verify messages inside the fixture
+        if: ${{ !inputs.render_boards }}
         run: python -B -u -m bench.window_paper native --out staging/paper
       - name: Collect only annotated fixture samples and aggregate counts
-        if: always()
+        if: always() && !inputs.render_boards
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         with:
           name: window-paper
