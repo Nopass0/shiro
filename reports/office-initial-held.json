@@ -1,0 +1,44 @@
+{
+  "hash": "db7ce82661a984221f673c1cc0a380dfa30e803dc2080d4a4e346cdace76e0c8",
+  "seed": 9604613,
+  "fonts": [
+    "noto/NotoSansMono-Regular.ttf",
+    "open-sans/OpenSans-CondBold.ttf",
+    "open-sans/OpenSans-Light.ttf",
+    "dejavu/DejaVuSerifCondensed-Bold.ttf",
+    "liberation/LiberationMono-Bold.ttf"
+  ],
+  "summary": {
+    "n": 9024,
+    "correct": 8665,
+    "confident": 7571,
+    "wrong_confident": 22
+  },
+  "by_threshold": [
+    {
+      "threshold": 0.9,
+      "classified": 8149,
+      "wrong": 62
+    },
+    {
+      "threshold": 0.98,
+      "classified": 7571,
+      "wrong": 22
+    },
+    {
+      "threshold": 0.99,
+      "classified": 7274,
+      "wrong": 11
+    },
+    {
+      "threshold": 0.995,
+      "classified": 6944,
+      "wrong": 6
+    },
+    {
+      "threshold": 0.999,
+      "classified": 6135,
+      "wrong": 1
+    }
+  ]
+}
