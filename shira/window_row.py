@@ -200,19 +200,37 @@ class VisibleRow:
         boxes = [pairs[i][0] for i in valid]
         initial = self._lines(gray, boxes, previous, cancel)
         strong = [i for i, (s, _) in zip(valid, initial, strict=True) if s == target]
-        if len(strong) != 1 or (first and first != strong):
-            return None
-        index = strong[0]
-        _, confidence = initial[valid.index(index)]
-        if confidence < 0.90:
-            return None
-        pair = pairs[index]
         number = target.split(" ")[1]
-        # At the regular height a font can give a systematic spelling error
-        # across an entire list. A third scale is used only on disagreement.
-        full = [confidence]
+        if strong:
+            if len(strong) != 1 or (first and first != strong):
+                return None
+            index = strong[0]
+            _, confidence = initial[valid.index(index)]
+            if confidence < 0.90:
+                return None
+            full = [confidence]
+            _, top, _, bottom = pairs[index][0]
+            heights = (22, 27, 24) if bottom - top <= 20 else (22, 27)
+        else:
+            # On tiny print enlarging to 25 px can mix visually identical
+            # Latin and Cyrillic letters. A unique number may nominate one
+            # small row for closer inspection. It gets no full-text vote.
+            possible = [
+                i
+                for i, (s, _) in zip(valid, initial, strict=True)
+                if i in first or s.endswith(" " + number)
+            ]
+            if len(possible) != 1:
+                return None
+            index = possible[0]
+            _, top, _, bottom = pairs[index][0]
+            if bottom - top > 20:
+                return None
+            full = []
+            heights = (22, 19, 18, 16, 14)
+        pair = pairs[index]
         digits = []
-        for height in (22, 27):
+        for height in heights:
             (line, score), (suffix, certainty) = self.reader._read(
                 gray, pair, cancel, height=height
             )

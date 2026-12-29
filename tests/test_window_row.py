@@ -257,3 +257,41 @@ def test_repeated_positions_do_not_hide_private_or_distinct_cells(monkeypatch):
     count = 10
     frame.fill(230)
     assert not index(frame, repeated=True) and not index.complete and not index.cache
+
+
+@pytest.mark.parametrize(
+    ("name", "sha", "label", "y", "stride"),
+    [
+        (
+            "notepad.png",
+            "41c062bfac845ce3666162468db18825e6d75c373cb4d506b7322ac0feb3c7f8",
+            "Договор 48443",
+            126,
+            16,
+        ),
+        (
+            "wordpad.png",
+            "3e4178d6f9db61d642bae8a29d4f897aa8126890978b78ab9372321a43c803aa",
+            "Смета 61682",
+            137,
+            14,
+        ),
+    ],
+)
+def test_small_print_in_editors(name, sha, label, y, stride):
+    raw = (SAMPLES / name).read_bytes()
+    assert hashlib.sha256(raw).hexdigest() == sha
+    frame = cv2.imdecode(np.frombuffer(raw, np.uint8), cv2.IMREAD_COLOR)
+    camera = Camera(None, ROOT / "models")
+    original = locate(camera, frame, label)
+    assert (
+        original and original[0] <= 54 < original[2] and original[1] <= y < original[3]
+    )
+    duplicate = frame.copy()
+    top = y - stride // 2
+    duplicate[top + 4 * stride : top + 5 * stride] = frame[top : top + stride]
+    assert locate(camera, duplicate, label) is None
+    assert locate(camera, frame, label) == original
+    assert locate(camera, frame, label[:-2] + "99") is None
+    word, suffix = label.split()
+    assert locate(camera, frame, word[:-1] + "ы " + suffix) is None
