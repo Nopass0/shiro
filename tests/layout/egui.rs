@@ -281,38 +281,52 @@ fn studio_palette_and_settings_fit_even_with_long_sample() {
     // Trigger the local voice controls with an empty sentinel. No speech worker is started.
     let root = std::env::temp_dir().join(format!("shiro-layout-{}", std::process::id()));
     std::fs::create_dir(&root).unwrap();
+    std::fs::create_dir(root.join("runtime")).unwrap();
+    std::fs::File::create_new(root.join("runtime/python.exe")).unwrap();
     let dir = root.join("base/mel");
     std::fs::create_dir_all(&dir).unwrap();
     std::fs::File::create_new(dir.join("flow.onnx")).unwrap();
     std::fs::File::create_new(root.join("base/voice_dialogue.npz")).unwrap();
-    for size in SIZES {
-        let (ctx, mut app) = fixture(Page::Voice);
-        app.root = root.clone();
-        for (mode, last) in ["С улыбкой", "Досада", "Ух!", "Тише...", "Остановилась"]
-            .into_iter()
-            .enumerate()
-        {
-            app.state.mode = mode;
-            if mode > 0 {
-                app.sample = "Я".repeat(650);
+    for gestures in [false, true] {
+        let caption = if gestures {
+            std::fs::File::create_new(root.join("base/voice_gestures.npz")).unwrap();
+            "• Синтез   /   Остальные из студии"
+        } else {
+            "Студийные записи"
+        };
+        for size in SIZES {
+            let (ctx, mut app) = fixture(Page::Voice);
+            app.root = root.clone();
+            for (mode, last) in ["С улыбкой", "Досада", "Ух!", "Тише...", "Остановилась"]
+                .into_iter()
+                .enumerate()
+            {
+                app.state.mode = mode;
+                if mode > 0 {
+                    app.sample = "Я".repeat(650);
+                }
+                let out = draw(&ctx, &mut app, size, vec![]);
+                for label in [
+                    "Озвучить",
+                    "С досадой",
+                    "Вдохи",
+                    caption,
+                    last,
+                    "Отменить",
+                    "Сбросить",
+                ] {
+                    let r = text_rect(&out, label);
+                    assert!(
+                        r.right() <= size.x - 19.5 && r.bottom() <= size.y - 24.,
+                        "{label} {r:?} {size:?}"
+                    );
+                }
+                if gestures && mode == 3 {
+                    let mark = text_rect(&out, "У-у-у");
+                    assert!(mark.bottom() <= size.y - 24.);
+                }
+                assert!(text_rect(&out, "Сбросить").top() > text_rect(&out, last).bottom());
             }
-            let out = draw(&ctx, &mut app, size, vec![]);
-            for label in [
-                "Озвучить",
-                "С досадой",
-                "Вдохи",
-                "Студийные записи",
-                last,
-                "Отменить",
-                "Сбросить",
-            ] {
-                let r = text_rect(&out, label);
-                assert!(
-                    r.right() <= size.x - 19.5 && r.bottom() <= size.y - 24.,
-                    "{label} {r:?} {size:?}"
-                );
-            }
-            assert!(text_rect(&out, "Сбросить").top() > text_rect(&out, last).bottom());
         }
     }
     std::fs::remove_dir_all(root).unwrap();
