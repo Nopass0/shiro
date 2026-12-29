@@ -1,7 +1,7 @@
 {
   "sha256": {
     "bench/window_win32.c": "dcf99e3ca75b69ebacb64789c9cc4b53cbd9a8ec264f36573a777bcfefb5f0fe",
-    "bench/window_dialog.py": "3f7395e97a4ca2bbe116db2d22d9eaebb10df6782304bf351290835ca81c04c2",
+    "bench/window_dialog.py": "cf88bb863aff5c2b28df9818c44d70a340fe5510d32f71d62ed7ea4f240ae71a",
     "bench/window_dialog_train.py": "b9d91ae717dfdac277792980339a616d336649d1287a7263d3cab89b72afdca3",
     "shira/window_control.py": "1f213c3a66ef1a8502cd00c8200ee7794f49ac0bff90d5903f0f18f7cef188a4",
     "models/window_control.npz": "ecde396d893241d059e64a6bcdf4f9eeace10fbf4522fb1cf929dfcdde97a96f",
@@ -24,5 +24,7 @@
   "previous_id": "e1b5f3887acfc40052c3cfdc31a7c138c89848bd4977d87cd688a324d867a09c",
   "previous_fixture_sha256": "aeccf2dfa1562be4c2916ec1dc0f9eacd650c98210081369d89da164524b0c2a",
   "original_evaluator_sha256": "631a87b0be4d888888b10f0e31296a0d06e48553636daeffbba64f67f09829a0",
-  "geometry": "Measure after first paint, size own window independently of display bounds, export diagnostic frame before scoring"
+  "geometry": "Measure after first paint, size own window independently of display bounds, export diagnostic frame before scoring",
+  "before_export_id": "fd7a5cdd58400671bcdadafaebb980e5bf8c46af592ed3068dd33d8110be62e6",
+  "evaluation_only": "3f7395e97a4ca2bbe116db2d22d9eaebb10df6782304bf351290835ca81c04c2"
 }

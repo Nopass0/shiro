@@ -390,18 +390,86 @@ def evaluate(out, split, n, *, save_examples=True):
     return report
 
 
+def export_training(out):
+    """Generate the two fixed non-test partitions. No model or replay."""
+    cv2.setNumThreads(1)
+    out = out.resolve()
+    out.mkdir(parents=True, exist_ok=True)
+    if any(out.iterdir()):
+        raise ValueError("Please use a new or empty output folder")
+    manifest = {
+        "version": 1,
+        "os": platform.system(),
+        "build": platform.version(),
+        "renderer": "Windows" if os.name == "nt" else "Wine",
+        "fixture": digest()["bench/window_win32.c"],
+        "splits": {},
+    }
+    with tempfile.TemporaryDirectory(dir=out) as work:
+        root = Path(work)
+        exe = compile_fixture(root)
+        for split, n in (("train", 64), ("dev", 20)):
+            run(exe, root, split, n)
+            items = []
+            for image, targets in pages(root):
+                page = targets[0].page
+                if page != len(items):
+                    raise ValueError("Unexpected order of rendered forms")
+                path = out / f"{split}{page:03d}.png"
+                cv2.imencode(".png", image)[1].tofile(path)
+                items.append(
+                    {
+                        "page": page,
+                        "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+                        "controls": [asdict(t) for t in targets],
+                    }
+                )
+            if len(items) != n:
+                raise ValueError("Incomplete training split")
+            manifest["splits"][split] = items
+            print(
+                split,
+                len(items),
+                "forms",
+                sum(len(v["controls"]) for v in items),
+                "tasks",
+            )
+    (out / "training.json").write_text(
+        json.dumps(manifest, indent=2) + "\n", encoding="utf-8"
+    )
+
+
+def check_results(report):
+    """Reject severe role-specific regressions, even if overall accuracy is high."""
+    problems = []
+    for role in ("input", "arrow", "button"):
+        result = report["control"]["results"][role]
+        if result["n"] <= 0 or 2 * result["offered_passed"] < result["n"]:
+            problems.append(
+                f"{role}: {result['offered_passed']}/{result['n']} correctly offered"
+            )
+        if 10 * result["offered_passed"] < 9 * result["offered"]:
+            problems.append(f"{role}: fewer than 90% of offered points worked")
+    if problems:
+        raise SystemExit("Failed native control checks: " + ", ".join(problems))
+
+
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("mode", choices=("native", "wine", "dev"))
+    p.add_argument("mode", choices=("native", "wine", "dev", "examples"))
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--count", type=int, default=16)
     p.add_argument("--no-examples", action="store_true")
     a = p.parse_args()
     if a.mode == "native" and os.name != "nt":
         p.error("native requires Windows")
-    evaluate(
+    if a.mode == "examples":
+        export_training(a.out)
+        raise SystemExit(0)
+    report = evaluate(
         a.out,
         "dev" if a.mode == "dev" else "test",
         a.count,
         save_examples=not a.no_examples,
     )
+    check_results(report)
