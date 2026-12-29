@@ -103,6 +103,7 @@ impl App {
         self.state.status = "Остановлено".into();
     }
     pub fn listening(&mut self) {
+        self.work.finish_dictation();
         self.devices.stop_input();
         self.state.generation += 1;
         let n = if self.state.mic || self.state.system {
@@ -395,7 +396,9 @@ impl App {
             self.stop_camera();
             return;
         }
-        if !demo && self.page == Page::Deskwork && self.route_office(q, &key) {
+        if !demo && self.page == Page::Deskwork
+            && self.route_office(q, &key, matches!(source, voxel::RaceInput::Speech(_)))
+        {
             return;
         }
         if !demo && self.idea_phrase(&key) {
@@ -870,6 +873,9 @@ impl App {
                 }
                 self.state.listening_turn = id;
                 self.state.race_chat.listening_session = self.isolated_run();
+                if self.page == Page::Deskwork {
+                    self.work.office_voice_start(id);
+                }
                 self.state.partial = "Слушаю…".into();
             }
             "keyword" => {
@@ -953,6 +959,7 @@ impl App {
                 }
             }
             "ended" | "incomplete" => {
+                self.work.finish_dictation();
                 self.sound.release(id);
                 self.state.closed_turn = id;
                 self.state.partial.clear();

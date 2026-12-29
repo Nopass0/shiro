@@ -187,6 +187,80 @@ pub(super) struct Outline {
     input: String,
     scheduled: bool,
     plan: Option<Plan>,
+    dictation: Option<Dictation>,
+}
+
+struct Dictation {
+    turn: u64,
+    end: Instant,
+    next: Option<(u64, Instant)>,
+    count: u8,
+}
+
+fn continuation(key: &str) -> bool {
+    let first = key.split_whitespace().next().unwrap_or("");
+    let command = matches!(
+        first,
+        "не" | "ни"
+            | "без"
+            | "бес"
+            | "но"
+            | "плюс"
+            | "потом"
+            | "затем"
+            | "и"
+            | "если"
+            | "также"
+            | "только"
+            | "еще"
+            | "нужен"
+            | "нужна"
+            | "нужны"
+            | "учти"
+            | "пересчитай"
+            | "сверь"
+            | "проверь"
+            | "покажи"
+            | "открой"
+            | "посчитай"
+            | "сделай"
+            | "составь"
+            | "напиши"
+            | "подготовь"
+            | "сохрани"
+            | "создай"
+            | "добавь"
+            | "исключи"
+            | "непиши"
+            | "неделай"
+            | "несохраняй"
+            | "неготовь"
+            | "несоздавай"
+            | "неоткрывай"
+    );
+    command
+        && key.split_whitespace().any(|word| {
+            [
+                "сумм",
+                "объем",
+                "заказ",
+                "заяв",
+                "ответ",
+                "чернов",
+                "записк",
+                "справк",
+                "сводк",
+                "отчет",
+                "показател",
+                "выручк",
+                "проект",
+                "район",
+                "бригад",
+                "отправ",
+            ]
+            .iter()
+            .any(|stem| word.starts_with(stem))
+        })
 }
 
 fn addressed(key: &str) -> bool {
@@ -205,8 +279,9 @@ fn addressed(key: &str) -> bool {
     })
 }
 impl crate::App {
-    pub(crate) fn route_office(&mut self, text: &str, key: &str) -> bool {
+    pub(crate) fn route_office(&mut self, text: &str, key: &str, spoken: bool) -> bool {
         if text.contains('?') {
+            self.work.finish_dictation();
             return false;
         }
         if matches!(
@@ -218,16 +293,75 @@ impl crate::App {
             self.work.notice = "Остановлено. Новых действий не будет.".into();
             return true;
         }
-        if !addressed(key) {
+        if spoken && continuation(key) && self.work.extend_dictation(self.state.closed_turn, text) {
+            return true;
+        }
+        self.work.finish_dictation();
+        if !addressed(key) && !(spoken && matches!(key, "учебная почта" | "учебная смена"))
+        {
             return false;
         }
         if !self.work.offer(text) {
             self.state.warning = LOCKED.into();
+        } else if spoken && self.work.outline.open {
+            self.work.outline.dictation = Some(Dictation {
+                turn: self.state.closed_turn,
+                end: Instant::now(),
+                next: None,
+                count: 1,
+            });
         }
         true
     }
 }
 impl Deskwork {
+    pub(crate) fn finish_dictation(&mut self) {
+        self.outline.dictation = None;
+    }
+    pub(crate) fn office_voice_start(&mut self, turn: u64) {
+        if let Some(d) = &mut self.outline.dictation {
+            if d.turn.checked_add(1) == Some(turn)
+                && d.next.is_none()
+                && d.count < 5
+                && d.end.elapsed() < Duration::from_millis(1100)
+            {
+                d.next = Some((turn, Instant::now()));
+            } else {
+                self.finish_dictation();
+            }
+        }
+    }
+    fn extend_dictation(&mut self, turn: u64, text: &str) -> bool {
+        let Some(d) = self.outline.dictation.as_mut() else {
+            return false;
+        };
+        if !d
+            .next
+            .is_some_and(|(next, at)| next == turn && at.elapsed() < Duration::from_secs(25))
+        {
+            return false;
+        }
+        if self.pending.as_ref().is_some_and(|p| p.op == "office_plan") {
+            self.pending = None;
+        }
+        self.outline.plan = None;
+        self.outline.scheduled = false;
+        if self.outline.input.chars().count() + text.chars().count() + 1 > 480 {
+            self.notice =
+                "Диктовка длиннее 480 символов. Проверь текст перед новым разбором.".into();
+            self.finish_dictation();
+            return true;
+        }
+        self.outline.input.push(' ');
+        self.outline.input.push_str(text);
+        d.turn = turn;
+        d.count += 1;
+        d.next = None;
+        d.end = Instant::now();
+        self.outline.scheduled = true;
+        self.notice.clear();
+        true
+    }
     #[cfg(test)]
     pub(super) fn proposed(&self) -> Option<Value> {
         self.outline.plan.map(|plan| json!(plan))
@@ -256,6 +390,7 @@ impl Deskwork {
             input: text.to_owned(),
             scheduled: true,
             plan: None,
+            dictation: None,
         };
         self.notice.clear();
         true
@@ -319,7 +454,8 @@ impl Deskwork {
                 ui.label(text(&self.outline.input,15.,INK));
                 ui.add_space(5.);
                 plan.show(ui);
-                let enabled=free&&self.plan_idle()&&self.edge.available()&&self.sheet.available()&&plan.valid(self.edge.seed());
+                let listening=self.outline.dictation.as_ref().is_some_and(|d|d.next.is_some());
+                let enabled=!listening&&free&&self.plan_idle()&&self.edge.available()&&self.sheet.available()&&plan.valid(self.edge.seed());
                 ui.horizontal_wrapped(|ui|{
                     if ui.add_enabled_ui(enabled,|ui|primary(ui,"Выполнить в учебной папке")).inner {
                         self.outline=Default::default();
@@ -327,20 +463,25 @@ impl Deskwork {
                     }
                     if key(ui,"Изменить задание",false){
                         self.outline.plan=None;
+                        self.finish_dictation();
                     }
                 });
             } else {
                 let busy=self.pending.is_some()||self.outline.scheduled;
-                ui.add_enabled(!busy,egui::TextEdit::multiline(&mut self.outline.input).desired_rows(4).desired_width(f32::INFINITY).char_limit(480).hint_text(EXAMPLE));
+                if ui.add_enabled(!busy,egui::TextEdit::multiline(&mut self.outline.input).desired_rows(4).desired_width(f32::INFINITY).char_limit(480).hint_text(EXAMPLE)).changed(){
+                    self.finish_dictation();
+                }
                 ui.horizontal_wrapped(|ui|{
                     if ui.add_enabled_ui(!busy&&free&&!self.outline.input.trim().is_empty(),|ui|primary(ui,"Показать план")).inner {
                         msg=self.request_outline();
                     }
                     if ui.add_enabled_ui(!busy,|ui|key(ui,"Подставить пример",false)).inner {
                         self.outline.input=EXAMPLE.to_owned();
+                        self.finish_dictation();
                     }
                     if ui.add_enabled_ui(!busy,|ui|key(ui,"Очистить",false)).inner {
                         self.outline.input.clear();
+                        self.finish_dictation();
                     }
                 });
                 if busy {ui.label(text("Жду локальный разбор задания…",14.,MINT));}
