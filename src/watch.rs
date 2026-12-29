@@ -441,7 +441,12 @@ impl Watch {
             return;
         }
         if s.manual() {
-            self.note = "Открой файл вручную. F10 для этого действия отключён.".into();
+            self.note = if s.hint {
+                "Подсказка только для просмотра. F10 отключён."
+            } else {
+                "Открой файл вручную. F10 для этого действия отключён."
+            }
+            .into();
             return;
         }
         let Some((hit, proof)) = s.confirmation(pressed) else {

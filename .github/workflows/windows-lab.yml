@@ -32,6 +32,9 @@ jobs:
       - name: Replay both goal colours in the 3D client
         if: always()
         run: cargo test --quiet --locked --bin shiro complete_both_held_out_colours -- --include-ignored --test-threads=1
+      - name: Replay a difficult track at 100 ms with two frozen policies
+        if: always()
+        run: cargo test --quiet --locked --bin shiro complete_lagged_course -- --ignored --test-threads=1
       - name: Ink over a test window owned by a separate process
         if: always()
         run: cargo test --quiet --locked --bin shiro overlay_on_fixture -- --ignored --test-threads=1 --nocapture
@@ -62,6 +65,12 @@ jobs:
       - name: Try a different case and window size in Edge
         if: always()
         run: python -B -u -m integrations.office --browser edge --theme indigo --layout right --width 1430 --height 834 --seed 21407081 --delay 240 --record --out staging/office
+      - name: Repeat the task with an ordinary visible Edge window
+        if: always()
+        run: python -B -u -m integrations.office --browser edge --show --record --typo --seed 576983278 --delay 300 --out staging/office
+      - name: New documents with a narrow visible window
+        if: always()
+        run: python -B -u -m integrations.office --browser edge --show --record --theme indigo --layout right --width 1150 --height 744 --seed 16752611 --delay 260 --out staging/office
       - name: Save generated evidence only
         if: always()
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
