@@ -1,0 +1,94 @@
+{
+  "seed": 1402791,
+  "optimizer": "ShiraStep",
+  "lr": 0.005,
+  "epochs": 7,
+  "torch": "2.8.0+cpu",
+  "old_sha256": "f2f0c374229c2576c6d92e0bbc547cb898d70dc3a9081ff3c38760d252a720f9",
+  "sha256": "3b6fb3e267f4ea56ad649a5b0bf979268489ab28f667a72fe335426c6d653bd1",
+  "prior": {
+    "phrases": 1200,
+    "exact": 662,
+    "abstain": 96,
+    "wrong": 442,
+    "overselect": 386,
+    "groups": 6125,
+    "certain_wrong": 920,
+    "unsure": 100
+  },
+  "dev": {
+    "phrases": 1200,
+    "exact": 1200,
+    "abstain": 0,
+    "wrong": 0,
+    "overselect": 0,
+    "groups": 6125,
+    "certain_wrong": 0,
+    "unsure": 0
+  },
+  "short_dev_groups": {
+    "phrases": 1938,
+    "exact": 1938,
+    "abstain": 0,
+    "wrong": 0,
+    "overselect": 0,
+    "groups": 1938,
+    "certain_wrong": 0,
+    "unsure": 0
+  },
+  "fit": {
+    "train": 42025,
+    "progress": [
+      {
+        "epoch": 1,
+        "correct": 8015,
+        "confident": 7983,
+        "n": 8063,
+        "fp": 0
+      },
+      {
+        "epoch": 2,
+        "correct": 8015,
+        "confident": 8015,
+        "n": 8063,
+        "fp": 0
+      },
+      {
+        "epoch": 3,
+        "correct": 8015,
+        "confident": 8015,
+        "n": 8063,
+        "fp": 0
+      },
+      {
+        "epoch": 4,
+        "correct": 8063,
+        "confident": 8015,
+        "n": 8063,
+        "fp": 0
+      },
+      {
+        "epoch": 5,
+        "correct": 8063,
+        "confident": 8015,
+        "n": 8063,
+        "fp": 0
+      },
+      {
+        "epoch": 6,
+        "correct": 8063,
+        "confident": 8055,
+        "n": 8063,
+        "fp": 0
+      },
+      {
+        "epoch": 7,
+        "correct": 8063,
+        "confident": 8063,
+        "n": 8063,
+        "fp": 0
+      }
+    ],
+    "parameters": 9921
+  }
+}

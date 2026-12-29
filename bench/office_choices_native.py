@@ -481,7 +481,13 @@ def run(args):
         styles, cases = CHALLENGE_STYLES, CHALLENGE
     if args.contrast:
         styles, cases = CONTRAST_STYLES, CONTRAST
+    if args.scope:
+        from bench.office_choices_scope import SCOPE
+        from bench.office_choices_scope import STYLES as SCOPE_STYLES
+
+        styles, cases = SCOPE_STYLES, SCOPE
     full = {
+        "scope": args.scope,
         "contrast": args.contrast,
         "challenge": args.challenge,
         "fresh": args.fresh,
@@ -528,6 +534,7 @@ def main():
     group.add_argument("--fresh", action="store_true")
     group.add_argument("--challenge", action="store_true")
     group.add_argument("--contrast", action="store_true")
+    group.add_argument("--scope", action="store_true")
     settings = ap.parse_args()
     results = run(settings)["summary"]
     print(json.dumps(results, ensure_ascii=False), flush=True)

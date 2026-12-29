@@ -186,6 +186,7 @@ class Reader:
 # названий колонок ни в словарь, ни в веса не включается.
 POSITIVE = {
     "сверь",
+    "сравни",
     "проверь",
     "отметь",
     "пометь",
@@ -250,6 +251,7 @@ ACTIONS = {
     "трогай",
     "считай",
     "отмечай",
+    "отмечать",
     "проверяй",
     "трогать",
     "включать",
@@ -294,7 +296,11 @@ IGNORE = {
     "строкам",
     "отдельно",
     "сначала",
+    "тоже",
+    "просто",
     "потом",
+    "далее",
+    "затем",
     "еще",
     "также",
     "флажки",
@@ -322,7 +328,7 @@ SIGNS = "₽€$%"
 WORD = re.compile(r"[+-]?\d+(?:[.,/:\-]\d+)*|[a-zа-я]+|[,.;₽€$%]")
 INDICES = re.compile(r"[+-]?\d+(?:[.,/:\-]\d+)*")
 UNIT_WORDS = (
-    (r"\b(?:в\s+рублях|руб|rub)\b\.?", "₽"),
+    (r"\b(?:в\s+рублях|руб|rub)\b", "₽"),
     (r"\b(?:в\s+евро|евро|eur)\b", "€"),
     (r"\b(?:в\s+долларах|usd)\b", "$"),
     (r"\bв\s+процентах\b", "%"),
@@ -459,20 +465,27 @@ def unit(s):
     return " ".join(w for w in tokens(s) if w not in {",", ".", ";"} and w not in SIGNS)
 
 
+def lexeme(text):
+    word = Word.parse(text)
+    return word, bits(word.look), [forms(part) for part in text.split()]
+
+
 def pair(a, b):
-    x = Word.parse(a)
-    y = Word.parse(b)
+    return compare(lexeme(a), lexeme(b))
+
+
+def compare(a, b):
+    x, left, aa = a
+    y, _, bb = b
     m = max(1, len(x.look))
     n = max(1, len(y.look))
-    common = lcs(bits(x.look), y.look)
+    common = lcs(left, y.look)
     prefix = 0
     for u, v in zip(x.look, y.look):
         if u != v:
             break
         prefix += 1
-    aa = a.split()
-    bb = b.split()
-    same = [bool(forms(u) & forms(v)) for u, v in zip(aa, bb)]
+    same = [bool(u & v) for u, v in zip(aa, bb)]
     return [
         x.look == y.look,
         x.alt == y.alt,
@@ -527,37 +540,45 @@ class Policy:
         measures = [seq[g[-1]] if seq[g[-1]] in SIGNS else "" for g in groups]
         if not all(direct) or "".join(measures) != signature(command)[1]:
             return reject("query")
-        names = [unit(c.label) for c in candidates]
-        roles = predict(self.weights, "role", [context(codes, g) for g in groups])
-        scores = predict(
-            self.weights, "pair", [pair(d, n) for d in direct for n in names]
-        ).reshape(len(groups), -1)
+        if self.weights["role0w"].shape[0] == 308:
+            from .scope import syntax_groups
+
+            roles = predict(self.weights, "role", syntax_groups(seq, codes, groups))
+        else:
+            roles = predict(self.weights, "role", [context(codes, g) for g in groups])
+        if any(threshold > role > 1 - threshold for role in roles):
+            return reject("uncertain")
+        # Разбор каждой строки и её вариантов делается один раз. Кэш
+        # не переживает текущую просьбу и смену открытой таблицы.
+        names = [(c.label, c.confidence) for c in candidates]
+        names.extend(v for c in candidates for v in c.variants)
+        readings = [lexeme(unit(label)) for label, _ in names]
+        signatures = {s: signature(s) for s, _ in names}
+        features = [compare(q, r) for q in map(lexeme, direct) for r in readings]
+        scores = predict(self.weights, "pair", features).reshape(len(groups), -1)
         hits = []
         used = set()
         excluded = set()
         for role, query, measure, row in zip(
             roles, direct, measures, scores, strict=True
         ):
-            choices = [(c.label, c.confidence) for c in candidates]
+            choices = names[: len(candidates)]
+            offset = len(candidates)
             for i, c in enumerate(candidates):
                 if c.variants:
-                    variants = predict(
-                        self.weights,
-                        "pair",
-                        [pair(query, unit(word)) for word, _ in c.variants],
-                    )
+                    variants = row[offset : offset + len(c.variants)]
+                    offset += len(c.variants)
                     k = int(variants.argmax())
                     if variants[k] > row[i] or (
                         variants[k] > 0.95 and choices[i][1] < 0.82
                     ):
                         row[i] = variants[k]
                         choices[i] = c.variants[k]
-            if threshold > role > 1 - threshold:
-                return reject("uncertain")
+            row = row[: len(candidates)]
             # Две одинаковые подписи с разными номерами не конкурируют.
             digits = signature(query)[0]
             for i, (observed, _) in enumerate(choices):
-                numbers, signs = signature(observed)
+                numbers, signs = signatures[observed]
                 if (
                     numbers != digits
                     or len(signs) > 1

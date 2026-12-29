@@ -404,6 +404,7 @@ def test_explicit_money_unit_and_number_parts_are_never_discarded(model):
 
 def test_unchanged_label_does_not_allow_switching_the_currency_in_flight(model):
     from types import SimpleNamespace
+
     from integrations.office.review import Review
 
     view = [box("Премия €", 20)]
@@ -414,3 +415,68 @@ def test_unchanged_label_does_not_allow_switching_the_currency_in_flight(model):
     view[0] = box("Премия ₽", 20)
     assert task.next(frame).state == "changed"
     assert not targets(model.policy.choose(view, "Премия в евро"))
+
+
+def test_scope_orders_and_missing_cells_do_not_allow_partial_commands(model):
+    from itertools import permutations
+
+    labels = (
+        "Бюджет",
+        "Аванс",
+        "План 09",
+        "Код",
+        "Маршрут",
+        "Курс",
+        "Налог",
+        "Счёт ₽",
+        "Счёт €",
+    )
+    rows = [box(name, i + 1) for i, name in enumerate(labels)]
+    for a, b, c in permutations(labels[:3]):
+        for template in (
+            "{a}, {b} и {c} нужны, код, маршрут и курс не нужны",
+            "Код, маршрут и курс не нужны, {a}, {b} и {c} нужны",
+            "Отметь {a}, {b} и {c}, код, маршрут и курс исключи",
+            "Пожалуйста, добавь {a}, {b} и {c}, но код, маршрут и курс не включай",
+        ):
+            cmd = template.format(a=a, b=b, c=c)
+            response = model.policy.choose(rows[::-1], cmd)
+            assert targets(response) == {(42, 1), (42, 2), (42, 3)}, cmd
+            assert not targets(model.policy.choose(rows[1:], cmd)), cmd
+            assert not targets(model.policy.choose([*rows, box(a, 459)], cmd)), cmd
+
+    query = "Выбери счёт в рублях. Код и аванс не трогай. Добавь курс"
+    assert targets(model.policy.choose(rows, query)) == {(42, 8), (42, 6)}
+    assert not targets(model.policy.choose(rows, query + ". Пропусти курс"))
+    assert not targets(model.policy.choose(rows, "Бюджет, налог, код и курс не нужны"))
+    assert not targets(model.policy.choose(rows, "Нужны код или бюджет, курс и налог"))
+
+
+def test_scope_depends_on_grammar_only_and_respects_boundaries():
+    from integrations.office.choices import clauses
+    from integrations.office.scope import syntax_groups
+
+    q = "Сверь поле 09, сектор и номер. Убери тип работ и дату"
+    p = "Покажи баланс, объём продаж и акт 05. Исключи номер и имя"
+    left, right = (np.stack(syntax_groups(*clauses(s))) for s in [q, p])
+    assert left.shape == right.shape == (5, 308)
+    assert np.array_equal(left, right)
+    assert np.array_equal(left[0], left[2])
+    assert not np.array_equal(left[2], left[4])
+    assert np.array_equal(left[3], left[4])
+
+
+def test_batched_secondary_reading_preserves_candidates(model):
+    rows = [
+        Caption(10, 31, "Баюанс", 0.69, (("Баланс", 0.99), ("Валанс", 0.97))),
+        Caption(10, 62, "Отдел", 0.99),
+        Caption(10, 93, "Бпок", 0.75, (("Блок", 0.95),)),
+    ]
+    assert targets(model.policy.choose(rows, "Сверь блок и баланс")) == {
+        (10, 31),
+        (10, 93),
+    }
+    assert not targets(
+        model.policy.choose(rows + [box("Баланс", 133)], "Блок и баланс")
+    )
+    assert not targets(model.policy.choose(rows, "Сверь баланс и отмечай неизвестное"))

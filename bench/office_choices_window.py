@@ -113,7 +113,7 @@ class Panel:
         self.close()
         if (
             mode not in ("steady", "swap", "undo")
-            or len(names) != 6
+            or len(names) not in (6, 9)
             or any(len(s) > 28 for s in names)
         ):
             raise ValueError("Некорректное задание стенда.")
@@ -126,14 +126,21 @@ class Panel:
             "Calibri",
             "Verdana",
             "Courier New",
-        ) or not (14 <= height <= 24 and 560 <= width <= 910 and 36 <= spacing <= 62):
+        ) or not (
+            14 <= height <= 24
+            and 560 <= width <= 910
+            and 36 <= spacing <= 62
+            and 206 + spacing * len(names) <= 700
+        ):
             raise ValueError("Стиль не поддерживается.")
         rng = random.Random(seed)
         self.mode = mode
         self.events = []
         self.width = width
         self.spacing = spacing
-        self.slots = [(rng.randint(43, 132), 115 + i * spacing) for i in range(6)]
+        self.slots = [
+            (rng.randint(43, 132), 115 + i * spacing) for i in range(len(names))
+        ]
         # WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE, типовое окно класса STATIC.
         self.window = own(
             create(
@@ -144,7 +151,7 @@ class Panel:
                 15,
                 12,
                 width,
-                206 + spacing * 6,
+                206 + spacing * len(names),
                 None,
                 None,
                 None,
@@ -202,7 +209,7 @@ class Panel:
         add(
             "Локальная проверка   •   Вымышленные данные",
             30,
-            spacing * 6 + 125,
+            spacing * len(names) + 125,
             width - 60,
             23,
             f=2,

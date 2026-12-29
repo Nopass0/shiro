@@ -184,7 +184,7 @@ DEV_TEMPLATES = (
 )
 
 
-def role_data(seed, n, test):
+def role_data(seed, n, test, feature=None):
     rng = random.Random(seed)
     features = []
     labels = []
@@ -214,7 +214,9 @@ def role_data(seed, n, test):
         for g in groups:
             assert len(g) == 1 and seq[g[0]] in {"a", "b", "c", "x", "y"}, format_str
             labels.append(seq[g[0]] in {"a", "b", "c"})
-            features.append(context(codes, g))
+            features.append(
+                context(codes, g) if feature is None else feature(seq, codes, g)
+            )
     return np.stack(features), np.asarray(labels, "f")
 
 
