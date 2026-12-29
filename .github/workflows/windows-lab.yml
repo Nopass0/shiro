@@ -16,6 +16,8 @@ on:
           - select
           - browser
           - native
+          - pilot
+          - native_pilot
 
 # Manually invoked on a disposable runner. No push, PR or timer trigger.
 permissions:
@@ -29,8 +31,45 @@ env:
   PYTHONUTF8: '1'
 
 jobs:
+  pilot:
+    if: inputs.suite == 'pilot' || inputs.suite == 'native_pilot'
+    name: Full closed-loop test on Windows
+    runs-on: windows-2025
+    timeout-minutes: 32
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - name: Set up a CPU-only trial with no device I/O
+        run: |
+          Get-CimInstance Win32_OperatingSystem | Select-Object Caption,Version,OSArchitecture
+          Get-CimInstance Win32_Processor | Select-Object Name,NumberOfLogicalProcessors
+          rustc --version --verbose
+          python -m pip install --only-binary=:all: numpy==2.2.6 pytest
+          if ($LASTEXITCODE -ne 0) { throw 'Missing test dependencies' }
+          python -m pytest -q tests/test_cadence_report.py
+          if ($LASTEXITCODE -ne 0) { throw 'Invalid evaluation setup' }
+          rustc --edition=2021 -C target-cpu=x86-64 -O bench/cadence.rs -o pilot.exe
+      - name: Replay all 18 conditions with two colours on each of 96 tracks
+        run: python -u -m bench.cadence_report runs/pilot --run pilot.exe --no-parity --out staging/pilot/cadence-windows.json
+      - name: Retain diagnostics for the standard course in the client
+        run: |
+          foreach ($delay in 0,2) {
+            .\pilot.exe eval models/slalom_cadence.bin 777100 2 staging/pilot/course-$delay predict 6 $delay switch
+            if ($LASTEXITCODE -ne 0) { throw 'Standard track failed' }
+          }
+      - name: Save paired outcomes, timings and the four client courses
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: pilot-windows
+          path: staging/pilot/*
+          retention-days: 3
+          if-no-files-found: error
   native:
-    if: inputs.suite == 'all' || inputs.suite == 'native'
+    if: inputs.suite == 'all' || inputs.suite == 'native' || inputs.suite == 'native_pilot'
     name: Win32 and Rust
     runs-on: windows-2025
     timeout-minutes: 25

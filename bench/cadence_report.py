@@ -292,6 +292,11 @@ def main():
         "--parity", type=Path, help="Rust binary to run the GRU parity check"
     )
     ap.add_argument("--training-data", type=Path)
+    ap.add_argument(
+        "--no-parity",
+        action="store_true",
+        help="Only Rust replay, no torch import (native environment)",
+    )
     ap.add_argument("--out", type=Path, default=Path("runs/cadence/report.json"))
     args = ap.parse_args()
     lock = frozen(data=args.training_data)
@@ -310,7 +315,7 @@ def main():
         "bootstrap": {"samples": 10000, "seed": 1786, "unit": "seed, two starts"},
         "environment": "Shiro slalom, hard, late gust, 384x216 software RGB, 20 ticks/s",
     }
-    if extra:
+    if extra and not args.no_parity:
         report["parity"] = parity(extra.resolve(), lock["pilot"][0])
     all_modes = report["modes"] = {
         k: read(args.dir / (k + ".csv"), k, first, n) for k in lock["test_modes"]
