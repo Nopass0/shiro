@@ -11,6 +11,7 @@ on:
           - all
           - dialogs
           - examples
+          - system
           - browser
           - native
 
@@ -101,7 +102,7 @@ jobs:
           retention-days: 2
 
   dialogs:
-    if: inputs.suite == 'all' || inputs.suite == 'dialogs' || inputs.suite == 'examples'
+    if: inputs.suite == 'all' || inputs.suite == 'dialogs' || inputs.suite == 'examples' || inputs.suite == 'system'
     name: Native control perception and input
     runs-on: windows-2025
     timeout-minutes: 12
@@ -123,10 +124,21 @@ jobs:
         if: inputs.suite == 'examples'
         run: python -B -u -m bench.window_dialog examples --out staging/control
       - name: Read pixels and dispatch local mouse and text messages to the test dialogs
-        if: inputs.suite != 'examples'
+        if: inputs.suite == 'all' || inputs.suite == 'dialogs'
         run: python -B -u -m bench.window_dialog native --out staging/control --fresh --count 24
+      - name: Exercise common file and text dialogs inside a private test process
+        if: inputs.suite == 'all' || inputs.suite == 'system'
+        run: python -B -u -m bench.window_system --out staging/system
+      - name: Save only aggregate common dialog statistics
+        if: always() && (inputs.suite == 'system' || inputs.suite == 'all')
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: shiro-system
+          path: staging/system/report.json
+          if-no-files-found: warn
+          retention-days: 2
       - name: Save the generated dialogs and their measurements
-        if: always()
+        if: always() && inputs.suite != 'system'
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         with:
           name: shiro-controls
