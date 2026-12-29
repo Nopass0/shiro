@@ -1,0 +1,96 @@
+{
+  "target": "win64",
+  "method": "Интеграция Office и встроенный Python из сборщика. Запуск под Wine. Отдельная проверка зависимостей без Shiro.exe, GGUF, речевых весов и интерфейса браузера.",
+  "scope": "У --lite и обычной сборки общие компоненты Office. Два варианта проверяют необязательные модули Nano и библиотеку SentencePiece.",
+  "inputs": {
+    "browser": "Edge 52492694135",
+    "envelope": "Windows 52566271334",
+    "numbers": "Windows 52560446938"
+  },
+  "profiles": {
+    "basic": {
+      "nano_imports_and_spm": false,
+      "smoke": {
+        "python": "3.12.10",
+        "cv2": "4.12.0",
+        "numpy": "2.2.6",
+        "onnxruntime": "1.24.4",
+        "edge_installed": false,
+        "browser_replay": {
+          "seed": 576983278,
+          "actions": {
+            "click": 35,
+            "type": 7,
+            "scroll": 5,
+            "key": 1
+          },
+          "frames": 49
+        },
+        "sheet": {
+          "source_sha256": "93ce9485a64fba00cb9d7fc010c934d69f051f4359f86b130b835b0ba3f9802b",
+          "data_rows": 6,
+          "summary_rows": 2
+        },
+        "recognition": {
+          "labels": 2,
+          "currency_rows": 5,
+          "count_rows": 5
+        }
+      }
+    },
+    "nano": {
+      "nano_imports_and_spm": true,
+      "smoke": {
+        "python": "3.12.10",
+        "cv2": "4.12.0",
+        "numpy": "2.2.6",
+        "onnxruntime": "1.24.4",
+        "edge_installed": false,
+        "browser_replay": {
+          "seed": 576983278,
+          "actions": {
+            "click": 35,
+            "type": 7,
+            "scroll": 5,
+            "key": 1
+          },
+          "frames": 49
+        },
+        "sheet": {
+          "source_sha256": "93ce9485a64fba00cb9d7fc010c934d69f051f4359f86b130b835b0ba3f9802b",
+          "data_rows": 6,
+          "summary_rows": 2
+        },
+        "recognition": {
+          "labels": 2,
+          "currency_rows": 5,
+          "count_rows": 5
+        }
+      }
+    }
+  },
+  "required_windows": [
+    "vcruntime140.dll",
+    "vcruntime140_1.dll",
+    "msvcp140.dll",
+    "msvcp140_1.dll",
+    "MF.dll",
+    "MFPlat.dll",
+    "MFReadWrite.dll"
+  ],
+  "office_files": 56,
+  "file_list_sha256": "e13266010f7fdad4657d0456ea424e02f43ac8dcdd7c273460949cade1375c95",
+  "weights": {
+    "models/brief.npz": "ea668ef1d55b4caebbd18eea34245d7ceabbcdc40477719fcf20c99911115f97",
+    "models/dots.npz": "08acb257a30d76a12f775c970e5d97e8203c7877c61a8d44797c522fe142bc19",
+    "models/sight.npz": "92f0517f078e48c480515848e849311b2fef4de1d16c8c3835f9b5fbcb2fe623",
+    "models/office_focus.npz": "874c90d795689d14dd58c2f4cbe05b4e828935b26018e225f39098410a296d26",
+    "models/glyph_check.onnx": "1be97afb267531b258070ab6f4b59a92f81069fdf99c5be7b28dc9c1625728f8",
+    "models/display.onnx": "af41e4f71101b968d1b62162c94b860309cb5749c11fd03c1f65dba550642472",
+    "models/window_box.npz": "2fa13020a7714d293f0f8d0f8cd8fb5923822c719ce0e49c6d769c2b77c2e2de",
+    "models/window_caption.onnx": "8a68138dd75c537be6d65a016659e6d198c25b0e674bf94b56b28552fc8ab4f3",
+    "models/office_choice.npz": "3b6fb3e267f4ea56ad649a5b0bf979268489ab28f667a72fe335426c6d653bd1",
+    "models/office_initial.npz": "db7ce82661a984221f673c1cc0a380dfa30e803dc2080d4a4e346cdace76e0c8",
+    "models/office_digits.npz": "4edbb36ee1c5602f70f80eb784cacc47be79cee2b3574ea678b2f55b27ad6839"
+  }
+}

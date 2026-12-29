@@ -4,12 +4,20 @@ from pathlib import Path
 
 REQUIRED = (
     "shira/deskwork/office.py",
+    "shira/brief.py",
+    "shira/watch.py",
     "shira/shift.py",
     "shira/sight.py",
     "shira/dots.py",
     "shira/office_recovery.py",
     "shira/office_focus.py",
     "shira/office_scan.py",
+    "shira/printnet.py",
+    "shira/quick_ocr.py",
+    "shira/read_target.py",
+    "shira/window_address.py",
+    "shira/window_box.py",
+    "shira/window_units.py",
     "data/sight_route.json",
     "models/brief.npz",
     "models/dots.npz",
@@ -17,6 +25,8 @@ REQUIRED = (
     "models/office_focus.npz",
     "models/glyph_check.onnx",
     "models/display.onnx",
+    "models/window_box.npz",
+    "models/window_caption.onnx",
 )
 
 RUNTIME = (
