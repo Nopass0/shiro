@@ -15,7 +15,7 @@ import torch
 from torch import nn
 from torch.nn import functional as F
 
-from bench.office_decide import ACTIONS, MODEL, STEPS, Observation, bits
+from integrations.office.decide import ACTIONS, MODEL, STEPS, Observation, bits
 from shira.optim import optimizer, state_bytes
 
 SEED = 917629

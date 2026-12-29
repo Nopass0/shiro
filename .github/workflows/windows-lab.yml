@@ -96,6 +96,28 @@ jobs:
           path: staging/office-decision/**
           if-no-files-found: error
           retention-days: 3
+      - name: Exercise the shipping practice panel and its cancellation checks
+        if: success() || failure()
+        env:
+          SHIRO_EDGE_LAB: '1'
+          SHIRO_ENVELOPE_LAB: '1'
+          SHIRO_EDGE_RAPID: '1'
+          SHIRO_OFFICE_APP: '1'
+          SHIRO_ENVELOPE_SEED: '419956091'
+        run: |
+          cargo test --quiet --locked --bin shiro deskwork::sheet::autoplay -- --include-ignored --test-threads=1 --nocapture
+          if ($LASTEXITCODE -ne 0) { throw 'Practice safety and goal checks failed' }
+          cargo test --quiet --locked --bin shiro edge_desktop_full_and_cancel -- --ignored --test-threads=1 --nocapture
+          if ($LASTEXITCODE -ne 0) { throw 'Shipping panel failed' }
+          & .\.venv\Scripts\python.exe -B -m bench.office_app_verify staging/office-app
+      - name: Save pictures and results from the practice panel
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: office-app
+          path: staging/office-app/**
+          if-no-files-found: error
+          retention-days: 3
   pilot:
     if: inputs.suite == 'pilot' || inputs.suite == 'native_pilot'
     name: Full closed-loop test on Windows

@@ -16,6 +16,7 @@ use std::{
     time::{Duration, Instant},
 };
 
+pub(super) mod autoplay;
 mod draft;
 mod lesson;
 mod panel;
@@ -251,6 +252,7 @@ enum Outcome {
 enum Engine {
     Totals,
     Choices,
+    Decision,
 }
 
 fn command(engine: Engine, root: &Path) -> Result<Command, String> {
@@ -262,11 +264,15 @@ fn command(engine: Engine, root: &Path) -> Result<Command, String> {
             cmd.arg("-S");
             "integrations.office.totals"
         }
-        Engine::Choices => {
+        Engine::Choices | Engine::Decision => {
             for key in ["OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"] {
                 cmd.env(key, "1");
             }
-            "integrations.office.choices"
+            if matches!(engine, Engine::Decision) {
+                "integrations.office.decide"
+            } else {
+                "integrations.office.choices"
+            }
         }
     };
     cmd.args(["-X","utf8","-B","-u","-c",
@@ -484,6 +490,9 @@ fn perform(
 #[derive(Default)]
 pub(super) struct Sheet {
     pub(super) expanded: bool,
+    // Частное поле создаётся только из проверенного учебного письма.
+    // Не принимает документы снаружи и не запускает внешние приложения.
+    training_only: bool,
     root: PathBuf,
     global: Halt,
     stop: Halt,
@@ -546,6 +555,15 @@ impl Sheet {
         if self.job.is_some() || self.global.stopped() {
             return;
         }
+        if self.training_only
+            && !matches!(
+                &action,
+                Action::Lesson(_) | Action::Save(_) | Action::Draft(_)
+            )
+        {
+            self.stop();
+            return;
+        }
         match &action {
             Action::Pick => self.collect_transfer(),
             Action::Save(plan) => {
@@ -571,7 +589,16 @@ impl Sheet {
         self.next = None;
         self.writing = matches!(action, Action::Save(_));
         self.drafting = matches!(action, Action::Draft(_));
-        self.stop.renew();
+        if self.training_only {
+            // Все записи связаны с тем же отзывным разрешением. У нового
+            // этапа нет права возобновить остановленное задание.
+            if self.stop.stopped() {
+                self.stop();
+                return;
+            }
+        } else {
+            self.stop.renew();
+        }
         let (root, stop, global, csv) = (
             self.root.clone(),
             self.stop.clone(),
@@ -716,7 +743,9 @@ impl Sheet {
 }
 impl Drop for Sheet {
     fn drop(&mut self) {
-        self.stop.stop();
+        if !self.training_only || self.job.is_some() {
+            self.stop.stop();
+        }
     }
 }
 #[cfg(test)]

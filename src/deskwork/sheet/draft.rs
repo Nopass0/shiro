@@ -17,6 +17,17 @@ pub(super) fn clear_editors(ctx: &Context) {
     }
 }
 
+pub(super) fn shown(path: &Path, training: bool) -> String {
+    if training {
+        path.file_name()
+            .unwrap_or_default()
+            .to_string_lossy()
+            .into_owned()
+    } else {
+        path.display().to_string()
+    }
+}
+
 pub(super) struct Report {
     pub(super) book: Published,
     pub(super) audit: Vec<u8>,
@@ -110,19 +121,19 @@ impl Report {
         self.book
             .save_draft(&self.letter, &self.audit, self.details, stop, global)
     }
-    pub(super) fn ui(&mut self, ui: &mut Ui, status: &mut String) -> bool {
+    pub(super) fn ui(&mut self, ui: &mut Ui, status: &mut String, training: bool) -> bool {
         let mut create = false;
         card(TURQ, 13).show(ui, |ui| {
             ui.set_min_width(ui.available_width());
             ui.label(title("Новая книга сохранена и проверена", 17., MINT));
-            ui.label(text(self.book.path().display().to_string(), 14., INK));
+            ui.label(text(shown(&self.book.path(), training), 14., INK));
             ui.label(text(
                 "Данные и сверка находятся на отдельных листах. Исходный файл не изменён.",
                 13.,
                 INK,
             ));
             ui.horizontal_wrapped(|ui| {
-                if key(ui, "Показать папку", false) {
+                if key(ui, "Показать папку", false) && !training {
                     if let Some(folder) = self.book.path().parent() {
                         *status = crate::local::folder(folder).err().unwrap_or_default();
                     }
@@ -190,7 +201,7 @@ impl Report {
                 ui.label(text(self.labels.join("  ·  "),13.,INK));
             }
             ui.label(text("Проверь текст и названия столбцов. Они могут содержать личные данные.",13.,MUTE));
-            ui.label(text(out.display().to_string(),13.,LILAC));
+            ui.label(text(shown(out, training),13.,LILAC));
             let valid=self.letter.valid();
             if !valid {
                 ui.label(text("Введи тему и текст без управляющих символов.",13.,AMBER));

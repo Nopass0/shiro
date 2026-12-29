@@ -139,13 +139,17 @@ fn edge_desktop_full_and_cancel() {
     let transfer = std::env::var("SHIRO_ENVELOPE_LAB").as_deref() == Ok("1");
     let guided = std::env::var("SHIRO_ENVELOPE_GUIDED").as_deref() == Ok("1");
     let rapid = std::env::var("SHIRO_EDGE_RAPID").as_deref() == Ok("1");
+    let rehearsal = std::env::var("SHIRO_OFFICE_APP").as_deref() == Ok("1");
     assert!(!guided || transfer);
+    assert!(!rehearsal || (transfer && !guided));
     let ctx = Context::default();
     for abort in [true, false] {
         let mut session = Practice::default();
         session.record = transfer && !abort;
         session.rapid = rapid;
         session.guided = guided;
+        session.automatic = rehearsal;
+        session.target = Goal::Review;
         session.expanded = true;
         if let Ok(seed) = std::env::var("SHIRO_ENVELOPE_SEED") {
             session.seed = seed.parse().unwrap();
@@ -185,7 +189,7 @@ fn edge_desktop_full_and_cancel() {
         if !abort
             && result["ok"] != true
             && transfer
-            && std::env::var("SHIRO_OFFICE_DECIDE_LAB").as_deref() == Ok("1")
+            && (rehearsal || std::env::var("SHIRO_OFFICE_DECIDE_LAB").as_deref() == Ok("1"))
         {
             eprintln!(
                 "edge failure={:?} policy={:?} observations={:?}",
@@ -194,7 +198,11 @@ fn edge_desktop_full_and_cancel() {
             // В диагностике только снимки и решение из этой сессии теста.
             let out = root
                 .join(if cfg!(windows) { "staging" } else { "runs" })
-                .join("office-decision");
+                .join(if rehearsal {
+                    "office-app"
+                } else {
+                    "office-decision"
+                });
             let shots = out.join("Кадры");
             std::fs::create_dir_all(out.parent().unwrap()).unwrap();
             std::fs::create_dir(&out).unwrap();
@@ -292,4 +300,17 @@ fn guided_followup_is_opt_in_and_consumed_before_access() {
     let mut valid = fresh();
     assert!(valid.follow_up(true).is_some());
     assert!(!valid.expanded && valid.follow_up(true).is_none());
+    let mut auto = fresh();
+    auto.once = Some(Goal::Book);
+    assert_eq!(auto.follow_up(true).unwrap().1, Some(Goal::Book));
+    assert!(auto.once.is_none() && auto.follow_up(true).is_none());
+    let mut revoke = fresh();
+    revoke.once = Some(Goal::Amount);
+    assert!(revoke.follow_up(false).is_none() && revoke.once.is_none());
+    assert!(revoke.follow_up(true).is_none());
+    let mut cancel = fresh();
+    cancel.once = Some(Goal::Review);
+    cancel.automatic = true;
+    cancel.stop();
+    assert!(!cancel.automatic && cancel.once.is_none() && cancel.follow_up(true).is_none());
 }

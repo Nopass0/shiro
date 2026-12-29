@@ -426,6 +426,13 @@ impl Deskwork {
     }
 
     pub fn ui(&mut self, ui: &mut Ui, ready: bool) -> Option<Value> {
+        if let Some(panel) = self.rehearsal.as_mut() {
+            if panel.ui(ui) {
+                self.rehearsal = None;
+                self.edge.expanded = true;
+            }
+            return None;
+        }
         if !self.notice.is_empty() {
             ui.label(text(&self.notice, 13., AMBER));
         }
@@ -438,8 +445,13 @@ impl Deskwork {
                     && self.pending.is_none()
                     && !self.sheet.active()
                     && self.sheet.available();
-                if let Some((file, guided)) = self.edge.ui(ui, free, can_read) {
-                    self.sheet.accept_download(ui.ctx(), file, guided);
+                if let Some(next) = self.edge.ui(ui, free, can_read) {
+                    match next {
+                        super::edge::Next::Review(file, guided) => {
+                            self.sheet.accept_download(ui.ctx(), file, guided)
+                        }
+                        super::edge::Next::Training(panel) => self.rehearsal = Some(panel),
+                    }
                 }
                 return None;
             }

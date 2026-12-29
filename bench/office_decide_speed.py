@@ -9,7 +9,7 @@ from time import perf_counter
 import cv2
 import numpy as np
 
-from bench.office_decide import WindowAddress, choose, load_model, see
+from integrations.office.decide import WindowAddress, choose, load_model, see
 from bench.office_decide_verify import CASES, verify
 
 

@@ -10,7 +10,7 @@ import cv2
 import numpy as np
 import pytest
 
-from bench.office_decide import (
+from integrations.office.decide import (
     MODEL,
     REFUSE,
     Controller,
@@ -111,8 +111,8 @@ def test_unknown_keys_are_not_accepted():
 
 
 def test_exact_revisit_after_inspecting_document(monkeypatch):
-    from bench import office_decide
-    from bench.office_decide import ACTIONS
+    from integrations.office import decide as office_decide
+    from integrations.office.decide import ACTIONS
 
     def page(img, reader):
         points = tuple((456, 325) if i else None for i in range(len(ACTIONS)))
@@ -210,7 +210,7 @@ def test_external_send_and_tampered_log_are_rejected():
     ],
 )
 def test_adapter_process_does_not_invite_services(event):
-    from bench.office_decide import no_external_calls
+    from integrations.office.decide import no_external_calls
 
     with pytest.raises(PermissionError):
         no_external_calls(event, ())
@@ -222,7 +222,7 @@ def test_process_guard_installed():
 
     # Создаём в отдельном интерпретаторе только неприсоединённый
     # сокет. Проверка должна прерваться ещё до его создания.
-    command = "import sys,socket; from bench.office_decide import no_external_calls; sys.addaudithook(no_external_calls); socket.socket()"
+    command = "import sys,socket; from integrations.office.decide import no_external_calls; sys.addaudithook(no_external_calls); socket.socket()"
     result = subprocess.run(
         [sys.executable, "-B", "-c", command],
         check=False,

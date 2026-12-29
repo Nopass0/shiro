@@ -80,6 +80,9 @@ def test_model_pack_has_no_teacher_or_recordings(tmp_path):
     expected = {"bench/office_web/__init__.py", "runoffice.cmd", *RUNTIME, *REQUIRED}
     assert pkg.paths == {name.casefold() for name in expected}
     assert not (tmp_path / "bench/office_web/teacher.py").exists()
+    assert not (tmp_path / "bench/train_office_decide.py").exists()
+    assert (tmp_path / "integrations/office/decide.py").is_file()
+    assert (tmp_path / "models/office_decide.npz").is_file()
     assert not (tmp_path / "bench/office_web/__init__.py").read_bytes()
     command = (tmp_path / "RunOffice.cmd").read_bytes()
     assert b"\r\n" in command and b"\n" not in command.replace(b"\r\n", b"")
@@ -482,7 +485,9 @@ def test_narrow_inbox_complete_shift(tmp_path):
         (("2т мая 1842", 0.99), ("27 мая 7842", 0.98), False),
     ],
 )
-def test_ambiguous_thin_time_needs_two_complete_identical_readings(small, again, accepted):
+def test_ambiguous_thin_time_needs_two_complete_identical_readings(
+    small, again, accepted
+):
     frame = np.full((48, 162), 255, np.uint8)
     frame[13:23, 31:91] = 93
     node = Mark(15, 10, 115, 28, "27 мая 7842", 0.97, (65, 19), False, False, (), "")
@@ -508,11 +513,17 @@ def test_unread_latest_release_cannot_be_replaced_by_older_mail():
     agent.nodes = []
 
     def label(x, y, s):
-        return Mark(x, y, x + 92, y + 16, s, 0.98, (x + 46, y + 8), False, False, (), "")
+        return Mark(
+            x, y, x + 92, y + 16, s, 0.98, (x + 46, y + 8), False, False, (), ""
+        )
 
     for y in [21, 58]:
         agent.nodes.extend(
-            [label(11, y, "Отдел закупок"), label(122, y, "Ирис"), label(249, y, "Согласовано")]
+            [
+                label(11, y, "Отдел закупок"),
+                label(122, y, "Ирис"),
+                label(249, y, "Согласовано"),
+            ]
         )
     agent.nodes.append(label(355, 58, "7 марта, 08:05"))
     assert agent.find_letter("Прокрути письма") == {"action": "stop"}

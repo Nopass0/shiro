@@ -189,6 +189,7 @@ type Picker = JoinHandle<Result<Option<PathBuf>, String>>;
 pub struct Deskwork {
     edge: edge::Practice,
     sheet: sheet::Sheet,
+    rehearsal: Option<sheet::autoplay::Preview>,
     scenarios: Vec<Scenario>,
     loaded: bool,
     scenario: usize,
@@ -218,6 +219,7 @@ impl Default for Deskwork {
         Self {
             edge: Default::default(),
             sheet: Default::default(),
+            rehearsal: None,
             scenarios: vec![],
             loaded: false,
             scenario: 0,
@@ -252,6 +254,7 @@ impl Deskwork {
         halt: &crate::desktop::Halt,
         ctx: &egui::Context,
     ) {
+        self.guard_rehearsal(ctx);
         self.edge.attach(root, halt);
         self.edge.poll(ctx);
         self.sheet.update(root, halt, ctx);
@@ -341,10 +344,27 @@ impl Deskwork {
     }
 
     pub fn in_progress(&self) -> bool {
-        self.edge.active() || self.sheet.active() || self.series.is_some() || self.pending.is_some()
+        self.edge.active()
+            || self.sheet.active()
+            || self.rehearsal.as_ref().is_some_and(|p| p.active())
+            || self.series.is_some()
+            || self.pending.is_some()
+    }
+    fn guard_rehearsal(&mut self, ctx: &egui::Context) {
+        if let Some(panel) = self.rehearsal.as_mut() {
+            if ctx.input(|i| {
+                i.viewport().minimized == Some(true)
+                    || i.key_pressed(egui::Key::Escape)
+                    || !i.raw.dropped_files.is_empty()
+                    || i.modifiers.command && i.key_pressed(egui::Key::O)
+            }) {
+                panel.cancel();
+            }
+        }
     }
     pub fn stop(&mut self) -> Option<Value> {
         self.edge.stop();
+        self.rehearsal = None;
         self.sheet.stop();
         self.picker_live = false;
         self.series = None;

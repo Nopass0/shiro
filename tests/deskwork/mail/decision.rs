@@ -1,114 +1,11 @@
 //! Отдельный закрытый опыт. Нет разрешений для пользовательских документов,
 //! кликов по рабочему столу и сетевых вызовов. Ввод только в это тестовое окно.
+use super::super::autoplay::policy::{Answer, Policy, ACTIONS};
 use super::*;
-use crate::deskwork::edge::{python, Download};
-use sha2::{Digest, Sha256};
-use std::{
-    io::{BufRead, BufReader},
-    process::Child,
-    sync::mpsc::{self, Receiver, SyncSender},
-};
+use crate::deskwork::edge::Download;
 
-const ACTIONS: [&str; 9] = [
-    "Готово",
-    "Открыть сводку",
-    "Вернуться к выбору",
-    "Заказов",
-    "Объём",
-    "Сумма, ₽",
-    "Сохранить новый XLSX",
-    "Подготовить письмо",
-    "Сохранить черновик EML",
-];
 type Goal = (u8, bool, bool);
 const MAIN: Goal = (5, true, true);
-
-struct PolicyPipe {
-    child: Child,
-    tx: SyncSender<Vec<u8>>,
-    rx: Receiver<Vec<u8>>,
-}
-
-#[derive(Deserialize, serde::Serialize)]
-#[serde(deny_unknown_fields)]
-struct Answer {
-    frame: String,
-    action: usize,
-    page: String,
-    selected: u8,
-    score: f32,
-    point: Option<[u32; 2]>,
-    read: bool,
-    vision_ms: f32,
-    predict_us: f32,
-}
-
-impl PolicyPipe {
-    fn start(root: &Path) -> Self {
-        let mut cmd = Command::new(python(root).unwrap());
-        cmd.current_dir(root).env_clear().args(["-I","-X","utf8","-u","-B","-c","import sys,runpy; sys.path.insert(0,'.'); runpy.run_module('bench.office_decide',run_name='__main__')"])
-            .stdin(Stdio::piped()).stdout(Stdio::piped()).stderr(Stdio::inherit());
-        for key in ["OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"] {
-            cmd.env(key, "1");
-        }
-        #[cfg(windows)]
-        {
-            use std::os::windows::process::CommandExt;
-            for key in ["SYSTEMROOT", "WINDIR"] {
-                if let Some(v) = std::env::var_os(key) {
-                    cmd.env(key, v);
-                }
-            }
-            cmd.creation_flags(0x0800_0000);
-        }
-        let mut child = cmd.spawn().unwrap();
-        let mut input = child.stdin.take().unwrap();
-        let mut output = BufReader::new(child.stdout.take().unwrap());
-        let (tx, requests) = mpsc::sync_channel::<Vec<u8>>(1);
-        let (answers, rx) = mpsc::sync_channel(1);
-        thread::spawn(move || {
-            for line in requests {
-                if input.write_all(&line).is_err() || input.flush().is_err() {
-                    break;
-                }
-                let mut response = vec![];
-                let mut limited = (&mut output).take(2048);
-                if limited.read_until(b'\n', &mut response).is_err()
-                    || !response.ends_with(b"\n")
-                    || answers.send(response).is_err()
-                {
-                    break;
-                }
-            }
-        });
-        Self { child, tx, rx }
-    }
-    fn decide(&self, png: &[u8], goal: Goal) -> Answer {
-        assert!(png.len() < 1_000_000);
-        let mut payload =
-            serde_json::to_vec(&json!({"png":STANDARD.encode(png),"goal":goal})).unwrap();
-        payload.push(b'\n');
-        self.tx.try_send(payload).unwrap();
-        let data = self
-            .rx
-            .recv_timeout(Duration::from_secs(20))
-            .expect("Нет ответа от адаптера");
-        let answer: Answer = serde_json::from_slice(&data).expect("Адаптер отказался");
-        assert_eq!(
-            answer.frame,
-            crate::local::sha256_hex(Sha256::digest(png).into())
-        );
-        assert!(answer.action < ACTIONS.len());
-        assert!((0.95..=1.).contains(&answer.score));
-        answer
-    }
-}
-impl Drop for PolicyPipe {
-    fn drop(&mut self) {
-        let _ = self.child.kill();
-        let _ = self.child.wait();
-    }
-}
 
 // Срабатывает только после получения единственного выбранного действия.
 // Геометрия виджета ограничивает доступ, координаты не возвращаются в модель.
@@ -185,7 +82,7 @@ fn episode(lab: &mut Lab, receipt: &Download, goal: Goal) {
     let mut expected = None;
     let mut draft = None;
     lab.log("goal", json!(goal));
-    let agent = PolicyPipe::start(&lab.app.root);
+    let agent = Policy::start(&lab.app.root).unwrap();
     for _ in 0..14 {
         let name = lab
             .events
@@ -196,7 +93,7 @@ fn episode(lab: &mut Lab, receipt: &Download, goal: Goal) {
             .as_str()
             .unwrap();
         let png = fs::read(lab.scene.join(name)).unwrap();
-        let answer = agent.decide(&png, goal);
+        let answer = agent.decide(&png, goal, || Ok(())).unwrap();
         seen |= lab.app.work.sheet.lesson.visible();
         lab.log("policy", json!(&answer));
         eprintln!(
@@ -265,4 +162,66 @@ pub(super) fn run(mut lab: Lab, receipt: Download, message: Vec<u8>) {
         episode(&mut test, &ticket(), goal);
     }
     assert_eq!(fs::read(receipt.path).unwrap(), message);
+}
+
+// Проверяем обычный, поставляемый с клиентом режим. Никаких команд после
+// разрешения на одну цель. Стенд записывает готовые кадры внешнего окна.
+pub(super) fn app(mut lab: Lab, receipt: Download, message: Vec<u8>) {
+    let start = Instant::now();
+    lab.log("goal", json!(MAIN));
+    let mut n = 0;
+    loop {
+        assert!(
+            start.elapsed() < Duration::from_secs(95),
+            "Панель не ответила"
+        );
+        lab.tick(vec![], None, None);
+        let panel = lab
+            .app
+            .work
+            .rehearsal
+            .as_ref()
+            .expect("Нужен переход в учебную панель");
+        let (step, answer, status, png) = panel.observed();
+        if !panel.active() {
+            assert_eq!(step, 7, "{status}");
+            assert!(
+                status.starts_with("Книга и черновик проверены."),
+                "{status}"
+            );
+            lab.save_frame("finished", vec![]);
+            break;
+        }
+        if n != step {
+            assert_eq!(n + 1, step);
+            fs::File::create_new(lab.scene.join(format!("input-{step:02}.png")))
+                .unwrap()
+                .write_all(png)
+                .unwrap();
+            let event = json!(answer.unwrap());
+            eprintln!("{} мс, {}: {}", start.elapsed().as_millis(), n + 1, status);
+            lab.log("adapter", event);
+            lab.save_frame("shown", vec![]);
+            n = step;
+        }
+        thread::sleep(Duration::from_millis(25));
+    }
+    assert_eq!(n, 7);
+    assert_eq!(fs::read(&receipt.path).unwrap(), message);
+    let folder = receipt.path.with_file_name(crate::file_copy::sheet::FOLDER);
+    assert_eq!(fs::read_dir(&folder).unwrap().count(), 2);
+    envelope::copy_checked(
+        &folder.join("Вложение — сверка 01.xlsx"),
+        &lab.scene.join("Новая книга.xlsx"),
+        2 << 20,
+    );
+    envelope::copy_checked(
+        &folder.join("Черновик сверки 01.eml"),
+        &lab.scene.join("Новый черновик.eml"),
+        1 << 20,
+    );
+    lab.log(
+        "checked",
+        json!({"source_unchanged":true,"embedded":true,"user_inputs":0}),
+    );
 }

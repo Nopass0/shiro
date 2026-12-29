@@ -114,6 +114,7 @@ impl Sheet {
         ui.add_space(4.);
     }
     pub(in crate::deskwork) fn ui(&mut self, ui: &mut Ui, free: bool) -> bool {
+        let free = free && !self.training_only;
         if !self.available() && !self.expanded {
             return false;
         }
@@ -230,10 +231,10 @@ impl Sheet {
                 card(TURQ,15).show(ui,|ui|{
                     ui.set_min_width(ui.available_width());
                     ui.label(title("Книга и черновик проверены",17.,MINT));
-                    ui.label(text(path.display().to_string(),14.,INK));
-                    ui.label(text(mail.display().to_string(),14.,INK));
+                    ui.label(text(draft::shown(path,self.training_only),14.,INK));
+                    ui.label(text(draft::shown(mail,self.training_only),14.,INK));
                     ui.label(text("Отправки не было. Адресат не задан. Исходный файл не изменён.",13.,INK));
-                    if key(ui,"Показать папку",false){
+                    if key(ui,"Показать папку",false) && !self.training_only {
                         if let Some(folder)=path.parent(){
                             self.status=crate::local::folder(folder).err().unwrap_or_default();
                         }
@@ -242,7 +243,7 @@ impl Sheet {
                 return;
             }
             if let Some(report)=self.saved.as_mut(){
-                draft=report.ui(ui,&mut self.status);
+                draft=report.ui(ui,&mut self.status,self.training_only);
                 self.editor_ctx=report.preview.then(||ctx.clone());
                 return;
             }

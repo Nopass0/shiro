@@ -9,7 +9,7 @@ from email.parser import BytesParser
 from pathlib import Path
 from statistics import median
 
-from bench.office_decide import MODEL, Controller
+from integrations.office.decide import MODEL, Controller
 from bench.office_envelope_verify import browser, frame, original, products
 from bench.office_mail_verify import audit_bytes, check, ru, sha
 from shira.deskwork.office import read_book

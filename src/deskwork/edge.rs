@@ -2,6 +2,7 @@
 //! one grant. The child chooses operations and cannot direct the desktop.
 //! No window handles, text input, URLs or shell fragments cross this boundary.
 use super::local;
+use super::sheet::autoplay::{Goal, Preview};
 use crate::{desktop::Halt, theme::*};
 use base64::{engine::general_purpose::STANDARD, Engine as _};
 use egui::{self, *};
@@ -68,6 +69,11 @@ enum Event {
 pub(super) struct Download {
     pub(super) path: PathBuf,
     pub(super) digest: String,
+}
+
+pub(super) enum Next {
+    Review(Download, bool),
+    Training(Preview),
 }
 
 fn valid_folder(name: &str) -> bool {
@@ -361,6 +367,9 @@ pub(super) struct Practice {
     record: bool,
     rapid: bool,
     guided: bool,
+    automatic: bool,
+    target: Goal,
+    once: Option<Goal>,
     continue_once: bool,
     pub(super) expanded: bool,
     folder: Option<PathBuf>,
@@ -383,6 +392,9 @@ impl Default for Practice {
             record: false,
             rapid: false,
             guided: false,
+            automatic: false,
+            target: Goal::default(),
+            once: None,
             continue_once: false,
             expanded: false,
             folder: None,
@@ -413,6 +425,9 @@ impl Practice {
     }
     pub(super) fn stop(&mut self) {
         self.continue_once = false;
+        self.once = None;
+        self.guided = false;
+        self.automatic = false;
         if let Some(j) = self.job.as_mut() {
             j.stop();
             self.status = "Останавливаю учебный браузер…".into();
@@ -438,8 +453,10 @@ impl Practice {
             self.halt.clone(),
             ctx.clone(),
         );
-        self.continue_once = self.active() && self.guided;
+        self.once = (self.active() && self.automatic && !self.guided).then_some(self.target);
+        self.continue_once = self.active() && (self.guided || self.once.is_some());
         self.guided = false;
+        self.automatic = false;
         self.status = if self.active() {
             "Открываю отдельное окно Edge…"
         } else {
@@ -578,27 +595,33 @@ impl Practice {
         })
     }
 
-    fn follow_up(&mut self, can_read: bool) -> Option<Download> {
+    fn follow_up(&mut self, can_read: bool) -> Option<(Download, Option<Goal>)> {
         if self.active() || !std::mem::take(&mut self.continue_once) {
             return None;
         }
+        let once = self.once.take();
         if !self.expanded || !can_read || self.halt.stopped() {
             return None;
         }
         let receipt = self.download()?;
         self.expanded = false;
         self.frame = None;
-        Some(receipt)
+        Some((receipt, once))
     }
 
-    pub(super) fn ui(
-        &mut self,
-        ui: &mut Ui,
-        ready: bool,
-        can_read: bool,
-    ) -> Option<(Download, bool)> {
-        if let Some(receipt) = self.follow_up(can_read) {
-            return Some((receipt, true));
+    pub(super) fn ui(&mut self, ui: &mut Ui, ready: bool, can_read: bool) -> Option<Next> {
+        if let Some((receipt, target)) = self.follow_up(can_read) {
+            return Some(if let Some(goal) = target {
+                Next::Training(Preview::start(
+                    ui.ctx(),
+                    self.root.clone(),
+                    receipt,
+                    goal,
+                    self.halt.clone(),
+                ))
+            } else {
+                Next::Review(receipt, true)
+            });
         }
         let active = self.active();
         let mut next = None;
@@ -608,6 +631,7 @@ impl Practice {
                 if !active && key(ui,"К заданиям",false){
                     self.frame=None;
                     self.expanded=false;
+                    self.stop();
                 }
             });
             ui.add_space(4.);
@@ -627,8 +651,21 @@ impl Practice {
                         ui.checkbox(&mut self.rapid,text("Быстрый темп",13.,MUTE))
                             .on_hover_text("Сократить паузу между шагами до 50 мс. Подтверждение каждого действия клиентом и остановка по F9 сохранятся.");
                     });
-                    ui.checkbox(&mut self.guided,text("После загрузки открыть сводку и проверить заказы, объём и сумму по снимку",13.,MUTE))
-                        .on_hover_text("Только для следующего учебного письма. Новую книгу и ответ сохраняешь ты.");
+                    if ui.checkbox(&mut self.guided,text("После загрузки открыть сводку и проверить заказы, объём и сумму по снимку",13.,MUTE))
+                        .on_hover_text("Только для следующего учебного письма. Новую книгу и ответ сохраняешь ты.").changed(){
+                        self.automatic=false;
+                    }
+                    if can_read && self.root.join("models/office_decide.npz").is_file() && self.root.join("integrations/office/decide.py").is_file(){
+                        if ui.checkbox(&mut self.automatic,text("Разрешить Ши́ро самостоятельно сохранить учебные результаты",14.,LILAC)).changed(){
+                            self.guided=false;
+                        }
+                        if self.automatic{
+                            ComboBox::from_id_salt("practice-goal").selected_text(self.target.name()).show_ui(ui,|ui|{
+                                for goal in Goal::ALL{ui.selectable_value(&mut self.target,goal,goal.name());}
+                            });
+                            ui.label(text("Только в следующем сеансе. После Edge Ши́ро сама будет нажимать кнопки в своей учебной панели. Остановка по F9. Другие файлы не открываются.",13.,INK));
+                        }
+                    }else{self.automatic=false;}
                 }
                 ui.horizontal_wrapped(|ui|{
                     if !active{
@@ -642,7 +679,8 @@ impl Practice {
                         }
                         if let Some(receipt)=self.download(){
                             if ui.add_enabled_ui(can_read,|ui|key(ui,"Сверить вложение",false)).inner{
-                                next=Some((receipt,false));
+                                self.stop();
+                                next=Some(Next::Review(receipt,false));
                                 self.frame=None;
                                 self.expanded=false;
                             }

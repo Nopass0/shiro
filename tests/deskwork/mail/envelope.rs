@@ -28,11 +28,15 @@ pub(in crate::deskwork) fn run_envelope(
 ) {
     let handoff = Instant::now();
     let decide = std::env::var("SHIRO_OFFICE_DECIDE_LAB").as_deref() == Ok("1");
+    let rehearsal = std::env::var("SHIRO_OFFICE_APP").as_deref() == Ok("1");
     assert!(!decide || guided);
+    assert!(!rehearsal || (!decide && !guided));
     let root = std::env::current_dir().unwrap();
     let out = root
         .join(if cfg!(windows) { "staging" } else { "runs" })
-        .join(if decide {
+        .join(if rehearsal {
+            "office-app"
+        } else if decide {
             "office-decision"
         } else if guided && !cfg!(windows) {
             "office-guided"
@@ -77,6 +81,10 @@ pub(in crate::deskwork) fn run_envelope(
         "edge",
         json!({"steps_ms":times,"elapsed_ms":edge_ms,"handoff_ms":handoff_ms,"sha256":receipt.digest}),
     );
+    if rehearsal {
+        super::decision::app(lab, receipt, message);
+        return;
+    }
     if guided {
         lab.log("guided", json!(FULL_QUERY));
         lab.settle("initial");
