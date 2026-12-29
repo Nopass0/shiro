@@ -189,6 +189,7 @@ fn frame(feed: &Feed, shown: Instant, now: Instant) -> Result<Option<Arc<Image>>
 
 impl Shot {
     pub(super) fn clear_corners(&mut self) {
+        self.whole_frame = false;
         self.marking = false;
         self.pts.clear();
         self.calibrated = None;
@@ -200,6 +201,7 @@ impl Camera {
     pub(super) fn show_markers(&mut self) {
         if !self.active()
             || self.shot.repeat
+            || self.shot.whole_frame
             || self.shot.pending.is_some()
             || self.calibration.painting()
         {

@@ -186,6 +186,7 @@ struct Shot {
     uploaded: Option<(Instant, bool)>,
     scene: Option<Scene>,
     target: String,
+    whole_frame: bool,
     pts: Vec<Point>,
     marking: bool,
     calibrated: Option<calibration::Pattern>,
@@ -201,7 +202,22 @@ impl Shot {
     fn displayed(&self) -> Option<&Arc<Image>> {
         self.still.as_ref().or(self.live.as_ref())
     }
+    fn can_search(&self) -> bool {
+        if !self.whole_frame {
+            return self.marked();
+        }
+        let label = self.target.trim();
+        !self.repeat
+            && !self.marking
+            && self.pts.is_empty()
+            && self.calibrated.is_none()
+            && self.calibrating.is_none()
+            && label.chars().count() <= 72
+            && (3..=48).contains(&label.chars().filter(|c| c.is_alphanumeric()).count())
+    }
+
     fn select(&mut self) {
+        self.whole_frame = false;
         self.still = self.displayed().cloned();
         self.scene = None;
         self.marking = true;
@@ -422,7 +438,7 @@ impl Camera {
             return None;
         }
         let s = &mut self.shot;
-        if s.pending.is_some() || !s.marked() || (automatic && !s.repeat) {
+        if s.pending.is_some() || !s.can_search() || (automatic && !s.repeat) {
             return None;
         }
         let image = if automatic || s.still.is_none() {
@@ -445,6 +461,9 @@ impl Camera {
             "width":image.w, "height":image.h, "repeat":automatic,
             "target":clean(&s.target,128), "quad":s.quad()
         });
+        if s.whole_frame {
+            packet["whole_frame"] = json!(true);
+        }
         if let Some(pattern) = s.calibrated {
             if s.quad().is_none() {
                 return None;

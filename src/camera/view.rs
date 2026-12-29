@@ -201,12 +201,24 @@ impl Shot {
         let available = self.displayed().is_some() && self.pending.is_none() && !self.repeat;
         ui.horizontal_wrapped(|ui| {
             ui.add_enabled_ui(available, |ui| {
-                if key(ui, "Указать углы", self.marking) {
-                    self.select()
+                if !self.marking
+                    && ui
+                        .checkbox(&mut self.whole_frame, "По всему кадру")
+                        .on_hover_text(
+                            "Искать одну надпись на снимке, даже если монитор виден не целиком. При сомнении проверь выделение вручную.",
+                        )
+                        .changed()
+                {
+                    self.scene = None;
                 }
-                markers = ui
-                    .add_enabled_ui(ready, |ui| key(ui, "По меткам", self.calibrated.is_some()))
-                    .inner;
+                if !self.whole_frame {
+                    if key(ui, "Указать углы", self.marking) {
+                        self.select()
+                    }
+                    markers = ui
+                        .add_enabled_ui(ready, |ui| key(ui, "По меткам", self.calibrated.is_some()))
+                        .inner;
+                }
                 if self.marking {
                     if !self.pts.is_empty() && key(ui, "Назад", false) {
                         self.still = self.displayed().cloned();
@@ -233,6 +245,8 @@ impl Shot {
                     _ => "Проверь порядок углов",
                 };
                 ui.label(title(step, 12., if self.marked() { MINT } else { AMBER }));
+            } else if self.whole_frame {
+                ui.label(text("Ищу одну надпись без привязки к экрану.", 12., MUTE));
             } else {
                 ui.label(text("Границы определю автоматически.", 12., MUTE));
             }
@@ -433,14 +447,14 @@ impl Camera {
         let mut cancel = false;
         let mut period_changed = false;
         let s = &mut self.shot;
-        let possible = ready && s.displayed().is_some() && s.marked();
+        let possible = ready && s.displayed().is_some();
         let pending = s.pending.is_some();
         let had_repeat = s.repeat;
         ui.horizontal(|ui| {
             let w = (ui.available_width() - 338.).max(120.);
             let edit = TextEdit::singleline(&mut s.target)
                 .id(Id::new(super::SEARCH))
-                .char_limit(128)
+                .char_limit(if s.whole_frame { 72 } else { 128 })
                 .desired_width(w)
                 .hint_text("Какую подпись найти?");
             if ui.add_enabled(!pending && !s.repeat, edit).changed() {
@@ -450,11 +464,11 @@ impl Camera {
                 cancel = key(ui, "Прервать", false);
             } else {
                 ask = ui
-                    .add_enabled_ui(possible, |ui| primary(ui, "Рассмотреть"))
+                    .add_enabled_ui(possible && s.can_search(), |ui| primary(ui, "Рассмотреть"))
                     .inner;
             }
             ui.add_enabled(
-                possible && !pending || s.repeat,
+                possible && s.marked() && !s.whole_frame && !pending || s.repeat,
                 Checkbox::new(&mut s.repeat, "Повтор"),
             )
             .on_hover_text(
@@ -525,6 +539,9 @@ impl Camera {
                         }
                     } else if !ready {
                         ui.label(text("Предпросмотр работает без анализа. Для распознавания нужен свободный локальный движок.",13.,MUTE));
+                    } else if self.shot.whole_frame {
+                        ui.label(text("Введи от 3 до 48 букв или цифр и нажми «Рассмотреть». Пробелы и знаки тоже допустимы. Получится одна подсказка на стоп-кадре.",13.,MUTE));
+                        ui.label(text("Если видишь несколько копий или неясную надпись, проверь её лупой. Нажатий и передачи в чат нет.",12.,MUTE));
                     } else if self.shot.marking && !self.shot.marked() {
                         ui.label(text("Нажимай на углы по часовой стрелке. Лупа показывает исходные пиксели. Правый щелчок отменяет последнюю точку.",13.,MUTE));
                     } else {

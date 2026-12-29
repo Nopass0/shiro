@@ -549,3 +549,65 @@ fn window_preparation_does_not_interrupt_camera_work() {
     assert!(!camera.idle_for_window());
     camera.stop();
 }
+
+#[test]
+fn whole_frame_requires_a_label_and_cannot_repeat_or_reuse_corners() {
+    let mut c = Camera::default();
+    let feed = fake(&mut c, &Context::default(), pattern(96, 56));
+    c.shot.whole_frame = true;
+    for invalid in ["", "П.", "  .  ", "..+ %", &"я".repeat(49)] {
+        c.shot.target = invalid.into();
+        assert!(c.request(false).is_none());
+    }
+    c.shot.target = "Сводка 215".into();
+    c.shot.repeat = true;
+    assert!(c.request(false).is_none());
+    assert!(c.request(true).is_none());
+    c.shot.repeat = false;
+    c.shot.pts = QUAD.to_vec();
+    assert!(c.request(false).is_none());
+    c.shot.pts.clear();
+    let packet = c.request(false).unwrap();
+    assert_eq!(packet["whole_frame"], true);
+    assert_eq!(packet["target"], "Сводка 215");
+    assert_eq!(packet["repeat"], false);
+    assert!(packet["quad"].is_null() && packet.get("monitor").is_none());
+    assert!(c.request(false).is_none());
+    c.stop();
+    assert!(feed.stopped());
+    c.receive(&answer(packet["seq"].as_u64().unwrap()));
+    assert!(c.shot.scene.is_none() && c.shot.target.is_empty() && !c.shot.whole_frame);
+}
+
+#[test]
+fn whole_frame_toggle_clears_stale_marks_and_keeps_default_inspection() {
+    let size = vec2(886., 644.);
+    let (ctx, mut app) = fixture(Page::Camera);
+    fake(&mut app.camera, &ctx, pattern(640, 360));
+    app.camera.shot.scene = Some(Scene::read(&answer(1)));
+    let out = draw(&ctx, &mut app, size, vec![]);
+    click(
+        &ctx,
+        &mut app,
+        size,
+        text_rect(&out, "По всему кадру").center(),
+    );
+    assert!(app.camera.shot.whole_frame && app.camera.shot.scene.is_none());
+    let out = draw(&ctx, &mut app, size, vec![]);
+    click(&ctx, &mut app, size, text_rect(&out, "Повтор").center());
+    assert!(!app.camera.shot.repeat);
+    let out = draw(&ctx, &mut app, size, vec![]);
+    click(
+        &ctx,
+        &mut app,
+        size,
+        text_rect(&out, "По всему кадру").center(),
+    );
+    assert!(!app.camera.shot.whole_frame);
+    app.camera.shot.select();
+    app.camera.shot.pts = QUAD.to_vec();
+    let packet = app.camera.request(false).unwrap();
+    assert_eq!(packet["quad"], json!(QUAD));
+    assert!(packet.get("whole_frame").is_none());
+    assert!(app.state.lines.is_empty() && !app.state.pending);
+}

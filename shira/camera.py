@@ -63,6 +63,7 @@ class Camera:
         self.roles = None
         self.ranker = None
         self.watcher = None
+        self.lens = None
 
     def read(self, screen, cancel):
         from .ocr import OCR
@@ -172,10 +173,76 @@ class Camera:
             "error": None,
         }
 
+    def _whole_frame(self, packet, cancel):
+        from .quick_ocr import check
+        from .window_lens import WindowLens, supported
+
+        check(cancel)
+        if (
+            packet.get("op") != "inspect"
+            or packet.get("repeat", False) is not False
+            or packet.get("quad") is not None
+            or set(packet)
+            - {
+                "cmd",
+                "op",
+                "seq",
+                "target",
+                "width",
+                "height",
+                "rgb",
+                "whole_frame",
+                "repeat",
+                "quad",
+            }
+        ):
+            raise ValueError("single camera frame only")
+        target = packet.get("target")
+        if not supported(target):
+            return {"error": "Введи надпись от 3 до 48 букв или цифр."}
+        frame = unpack(packet)
+        check(cancel)
+        if self.lens is None:
+            self.lens = WindowLens(self.models)
+        hit = self.lens.locate(frame, target, cancel)
+        check(cancel)
+        objects = []
+        if hit is None:
+            message = (
+                "Не вижу одной уверенной подписи. Приблизь камеру или уточни запрос."
+            )
+        else:
+            message = (
+                "Нашла надпись. Проверь выделение на снимке."
+                if hit.literal
+                else "Нашла похожую надпись. Проверь её лупой."
+            )
+            objects.append(
+                {
+                    "label": plain(hit.text, 72),
+                    "bbox": list(hit.box),
+                    "confidence": round(hit.confidence, 4),
+                }
+            )
+        return {
+            "text": message,
+            "quad": None,
+            "ocr": "",
+            "objects": objects,
+            "error": None,
+        }
+
     def inspect(self, packet, cancel=lambda: False):
         import cv2
 
         from .panel import Panel, photo_box, polygon, rectify
+
+        if "whole_frame" in packet:
+            if packet["whole_frame"] is not True:
+                raise ValueError("invalid whole-frame flag")
+            if self.watcher is not None:
+                self.watcher.reset()
+            return self._whole_frame(packet, cancel)
 
         if packet.get("op") == "prepare_watch":
             from .ocr import OCR
