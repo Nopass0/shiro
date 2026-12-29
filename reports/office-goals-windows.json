@@ -1,0 +1,874 @@
+{
+  "base_seed": 1287135431,
+  "weights_sha256": "60d8ea3cc358584b588797ba6b5cda95e3818039afa20265af6dbace872e136e",
+  "totals": {
+    "distinct_receipts": 28,
+    "distinct_goals": 28,
+    "goals_with_held_fields": 4,
+    "books": 28,
+    "drafts": 14,
+    "decisions": 148,
+    "presses": 120,
+    "documents_opened": 14,
+    "median_vision_ms": 57.106,
+    "median_adapter_us": 125.05,
+    "median_panel_ms": 3793.0,
+    "median_choice_to_file_ms": 4027.5
+  },
+  "cases": [
+    {
+      "seed": 1287135431,
+      "source": "24b16712d891fc6e7a5a68cfe5e352d60926b3cee351e11cf1f28f5f5e8d09a3",
+      "transport": "Win32 WM_PRINTCLIENT",
+      "goal": [
+        5,
+        true,
+        true
+      ],
+      "fields_out_of_training": true,
+      "actions": [
+        1,
+        2,
+        4,
+        6,
+        7,
+        8,
+        0
+      ],
+      "elapsed_ms": 4838,
+      "choice_to_file_ms": 5071,
+      "observations_sha256": "353e5f6ba02ed31cdcea53253cef6e51d83fa9dd4ee66335483dff18cd8e00af",
+      "visible_frames_sha256": "2a3349a2c91bbe1d981a575e605c22c7cf1f3f9ad6e89ffa811848405e972d73",
+      "result": {
+        "selected": [
+          "Заказов",
+          "Сумма, ₽"
+        ],
+        "book_sha256": "fbce900ecfe9ea540a76ebff456b45c2f84bdc77c92fdc050218ce1249317af5",
+        "eml_sha256": "50d2f09a4bd8e857ac2d2a4956928734b55c76629d83052eabdba14ead83955a",
+        "attachment_sha256": "a100ba9bf00baaf9e41f9545594d3d5518474718508eda531d9e9143a619a08e",
+        "recipients": 0
+      }
+    },
+    {
+      "seed": 1287173434,
+      "source": "8e3b944e80402aaed30765820f2dda6f549fd387d349a4f22b432625c54117a6",
+      "transport": "Win32 WM_PRINTCLIENT",
+      "goal": [
+        1,
+        false,
+        true
+      ],
+      "fields_out_of_training": false,
+      "actions": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        0
+      ],
+      "elapsed_ms": 4307,
+      "choice_to_file_ms": 4539,
+      "observations_sha256": "7eb5be078368166c8ad52385d556ddd8710561dcf4f2aad15cd955bb00a1c7f9",
+      "visible_frames_sha256": "3b7fad3ba01e584023d4c8d6ece182ea9477b35a31c27505106ad6b2d55f4f81",
+      "result": {
+        "selected": [
+          "Заказов"
+        ],
+        "book_sha256": "9bc832c93ee1a285601f98a8d18bcd34b106c8345ce13237be01ede64bda0f3f",
+        "eml_sha256": "fdbd77e7520172fe3da5e304423f60ab1bd43ef1ba9fcdc818ee5779a0acbd5a",
+        "attachment_sha256": "dab166b3d7f8cfc2d0eac879d7520f2bbce89523cf5118b4eec572ca854e14d6",
+        "recipients": 0
+      }
+    },
+    {
+      "seed": 1287211437,
+      "source": "2d2f515e1ab57a40c27d33f20589252d27110904889ff6e92968cb4fb2b50447",
+      "transport": "Win32 WM_PRINTCLIENT",
+      "goal": [
+        4,
+        true,
+        false
+      ],
+      "fields_out_of_training": false,
+      "actions": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        0
+      ],
+      "elapsed_ms": 4464,
+      "choice_to_file_ms": 4700,
+      "observations_sha256": "8007e9f65c45c3b23496f8710a40e8a19cb0ab492f0de07f28018a14ab47150d",
+      "visible_frames_sha256": "2b03d6ade12c6516c0b69436d9f449fa0e657d62040a82fac5aec945232e8abc",
+      "result": {
+        "selected": [
+          "Сумма, ₽"
+        ],
+        "book_sha256": "9abf32a9b9cd51b740ce0e52e9bb705180cc4d65d04df209857721687d9b0f82"
+      }
+    },
+    {
+      "seed": 1287249440,
+      "source": "f65027d23d5ede5fc66d72ecd0f2ccc273feb15047c98a8d0683d9bbc12fe31a",
+      "transport": "Win32 WM_PRINTCLIENT",
+      "goal": [
+        7,
+        false,
+        false
+      ],
+      "fields_out_of_training": false,
+      "actions": [
+        6,
+        0
+      ],
+      "elapsed_ms": 2124,
+      "choice_to_file_ms": 2361,
+      "observations_sha256": "c3a2197a9e1309be6ce681c4749316c8f6af7f16881ab46d2816f83dc762fe57",
+      "visible_frames_sha256": "e23a92c084c29b9766392d4c90842a617ab29c559ce6f7caf035af53e652c8a1",
+      "result": {
+        "selected": [
+          "Заказов",
+          "Объём",
+          "Сумма, ₽"
+        ],
+        "book_sha256": "1616320e11a2a3f179cf0f5d3f656e06c75f367032d0af3dd23947efe5b4ab1a"
+      }
+    },
+    {
+      "seed": 1287287443,
+      "source": "0adccf2ff4b5223c4152b4bf8538e4c4a9342b810439776ab9c6b8469921f3c5",
+      "transport": "Win32 WM_PRINTCLIENT",
+      "goal": [
+        3,
+        true,
+        true
+      ],
+      "fields_out_of_training": false,
+      "actions": [
+        1,
+        2,
+        5,
+        6,
+        7,
+        8,
+        0
+      ],
+      "elapsed_ms": 4830,
+      "choice_to_file_ms": 5087,
+      "observations_sha256": "9bd2dc2146c202822388efa1d25cfff59c02874cf6aec62a10716bd6714e2256",
+      "visible_frames_sha256": "790669a7724677ba9edbc9bb2b09dd775f738ba762e8ea77377b9a5137af63e3",
+      "result": {
+        "selected": [
+          "Заказов",
+          "Объём"
+        ],
+        "book_sha256": "752d406884b1a47bb38f0ed293b20648e276b7e39614f09933f9215b18656612",
+        "eml_sha256": "0c6a03958738e58b311b29312028207eaca53c818cb58d549ffaad91c00ff24f",
+        "attachment_sha256": "a3ef19313b4c30520b67f0ed673cb860a5865bfb3bf019822df5bdcd5bd4370f",
+        "recipients": 0
+      }
+    },
+    {
+      "seed": 1287325446,
+      "source": "a8f0f1e6f83e160cb649c938fcb55074ae1cd58314843da591535e37f711ba54",
+      "transport": "Win32 WM_PRINTCLIENT",
+      "goal": [
+        6,
+        false,
+        true
+      ],
+      "fields_out_of_training": false,
+      "actions": [
+        3,
+        6,
+        7,
+        8,
+        0
+      ],
+      "elapsed_ms": 3748,
+      "choice_to_file_ms": 3986,
+      "observations_sha256": "7a953180edf9cb056b3f0df4ddfdd1626e2cee0b54a34473ef489c1846f94da2",
+      "visible_frames_sha256": "6796a51af07b92c7af91b8688b80559c787056b593fe9878312b6fd2e50be472",
+      "result": {
+        "selected": [
+          "Объём",
+          "Сумма, ₽"
+        ],
+        "book_sha256": "b212651954f5a3612cd689ff0ff0688de43eba697cefe2b45b99008961f8fb0c",
+        "eml_sha256": "ffb2627e769139d639c8c5e91ca12fb9578ef79a53bb2e8cd0cf650fdb834099",
+        "attachment_sha256": "1c5a20beb6f1b0f3fe5153d9d22af3cdb444a47325405314e512737e06b6a6a4",
+        "recipients": 0
+      }
+    },
+    {
+      "seed": 1287363449,
+      "source": "85d9ef11e3dbd200af6dfa88b8ee78de5b2b051e5704784956629ee22058cc48",
+      "transport": "Win32 WM_PRINTCLIENT",
+      "goal": [
+        2,
+        true,
+        false
+      ],
+      "fields_out_of_training": false,
+      "actions": [
+        1,
+        2,
+        3,
+        5,
+        6,
+        0
+      ],
+      "elapsed_ms": 4439,
+      "choice_to_file_ms": 4679,
+      "observations_sha256": "1b97756054cb36dac711951d45ce8fea2c67fd8e4bdde08936cc870606392ab4",
+      "visible_frames_sha256": "623be48080454aababad7675569ba163746c20ddeb70aa36522d9b2a611f917d",
+      "result": {
+        "selected": [
+          "Объём"
+        ],
+        "book_sha256": "be88ef48b4f3a5396dedfa978ee2d4e01e500383dc46ef009b4905e55cd51bbf"
+      }
+    },
+    {
+      "seed": 1287401452,
+      "source": "442791863a5ccbde158de1308b18151b26ee643478edfd783cfa6dce86320773",
+      "transport": "Win32 WM_PRINTCLIENT",
+      "goal": [
+        5,
+        false,
+        false
+      ],
+      "fields_out_of_training": true,
+      "actions": [
+        4,
+        6,
+        0
+      ],
+      "elapsed_ms": 2690,
+      "choice_to_file_ms": 2924,
+      "observations_sha256": "103ba9a526784002b1d9424cae7aea99186d27e2f16a25cc67dcbbc34ff3fb50",
+      "visible_frames_sha256": "ed570cef3a81f552eb3342ea712bd1ebf232a97e3f22ab77dc098c8b7b04675f",
+      "result": {
+        "selected": [
+          "Заказов",
+          "Сумма, ₽"
+        ],
+        "book_sha256": "f4f502043dc70f76b0e531068bc460b8818821b6bb9b58534ae72a77fb6f0c06"
+      }
+    },
+    {
+      "seed": 1287439455,
+      "source": "22e157c8dbd11a1e3e29761fdfb61dfc81863e9d1b6040a024433982f47839dd",
+      "transport": "Win32 WM_PRINTCLIENT",
+      "goal": [
+        1,
+        true,
+        true
+      ],
+      "fields_out_of_training": false,
+      "actions": [
+        1,
+        2,
+        4,
+        5,
+        6,
+        7,
+        8,
+        0
+      ],
+      "elapsed_ms": 5566,
+      "choice_to_file_ms": 5798,
+      "observations_sha256": "5f3911f6bb26d3da71c87b14eab85a956b2e9324843bb2b89a3dee519444c255",
+      "visible_frames_sha256": "38e7406a3b2fb587a8452afb834218e339413d61788b19d83640f6390bd5eb7e",
+      "result": {
+        "selected": [
+          "Заказов"
+        ],
+        "book_sha256": "d3190b5caca6fa0dad9caffef1ed7f9f16721d2d66fd7d668d3587a37b5c3504",
+        "eml_sha256": "280275110234da00200ae50c421bbeb18219aecc8f3e68b838ae79abd5a63d94",
+        "attachment_sha256": "0618cee8fcd39a1bdb2bf4e3d460886ef82a40d19950fcb48afd9de01674d39f",
+        "recipients": 0
+      }
+    },
+    {
+      "seed": 1287477458,
+      "source": "0a04f7a56d50fcb3638ec522629e7846c2148f75f8d6277bbbcee3ffa3447a24",
+      "transport": "Win32 WM_PRINTCLIENT",
+      "goal": [
+        4,
+        false,
+        true
+      ],
+      "fields_out_of_training": false,
+      "actions": [
+        3,
+        4,
+        6,
+        7,
+        8,
+        0
+      ],
+      "elapsed_ms": 4315,
+      "choice_to_file_ms": 4544,
+      "observations_sha256": "32452fe071376bd31bea20d701e2e50a9f23030c9b7ca7681a3a3289bfb5809c",
+      "visible_frames_sha256": "6755428bb5ba3a82ae0d57f67f5b276fc64d54dbf2416c3cb1485b43ff4c1ae0",
+      "result": {
+        "selected": [
+          "Сумма, ₽"
+        ],
+        "book_sha256": "aee67baa659d333f2c1e1cc98d07b74c84e34c7f6211953eb55243074a97a56b",
+        "eml_sha256": "57b7db7c938b604ef53dd1dc42f874e5c243a37c8fc3677dc61d3a763acc08cd",
+        "attachment_sha256": "01eeb883d0a9d8bcc4615271a020a2718ef4fd6524e9884f22eeacd6fde0617f",
+        "recipients": 0
+      }
+    },
+    {
+      "seed": 1287515461,
+      "source": "71f354c1077f33f567673feea78157636251d21a59d0b0ed1b870dd9d3a48085",
+      "transport": "Win32 WM_PRINTCLIENT",
+      "goal": [
+        7,
+        true,
+        false
+      ],
+      "fields_out_of_training": false,
+      "actions": [
+        1,
+        2,
+        6,
+        0
+      ],
+      "elapsed_ms": 3253,
+      "choice_to_file_ms": 3483,
+      "observations_sha256": "6c9cd6f04accbc94143c278e42231289eab237400715095e341de9662e045230",
+      "visible_frames_sha256": "a554d3001056d31d65c2182bcbabed86178cd428595445234804826d9464e926",
+      "result": {
+        "selected": [
+          "Заказов",
+          "Объём",
+          "Сумма, ₽"
+        ],
+        "book_sha256": "75e9b3f80d406e2214a9d7bfc9813009bfca262740af8b0800525b4745bcc527"
+      }
+    },
+    {
+      "seed": 1287553464,
+      "source": "cc1b1e9093334ff28568bb49901f3399bd6e52e5a8048abc69ae6e7b98a3902f",
+      "transport": "Win32 WM_PRINTCLIENT",
+      "goal": [
+        3,
+        false,
+        false
+      ],
+      "fields_out_of_training": false,
+      "actions": [
+        5,
+        6,
+        0
+      ],
+      "elapsed_ms": 2664,
+      "choice_to_file_ms": 2899,
+      "observations_sha256": "91bb9333f67861b4ef6d47e82ead8dadb7dd132c87ac3d0a40349eaf39329fe9",
+      "visible_frames_sha256": "14e5f449af40db869955500a2e73d94eafdb1b907a08a01b09bfe9a804abed26",
+      "result": {
+        "selected": [
+          "Заказов",
+          "Объём"
+        ],
+        "book_sha256": "d2f71eaeb534ed03eeef59f391d1824eca95b0b27649c3ea28ce399a6cd0afa0"
+      }
+    },
+    {
+      "seed": 1287591467,
+      "source": "905be11fa095c993b6d905ae50af0591555845fe6573935597f25ec6ca7fb470",
+      "transport": "Win32 WM_PRINTCLIENT",
+      "goal": [
+        6,
+        true,
+        true
+      ],
+      "fields_out_of_training": false,
+      "actions": [
+        1,
+        2,
+        3,
+        6,
+        7,
+        8,
+        0
+      ],
+      "elapsed_ms": 4851,
+      "choice_to_file_ms": 5084,
+      "observations_sha256": "aecc4c58dd7892e13aa8969f7750bc196c0d9350cacdeda7ea857f45b4af9aa0",
+      "visible_frames_sha256": "fed5635ac938b4fa348dd566f10ec7646bfb346d17312c31b4b92651a3ffbd13",
+      "result": {
+        "selected": [
+          "Объём",
+          "Сумма, ₽"
+        ],
+        "book_sha256": "926fd689e0194899b47b55bc2595610f8d504ea18a056669d9eac6604ab2ca00",
+        "eml_sha256": "f1981ac01cea0e66274271934692661700b90f7775c9f727cde34188b2f62223",
+        "attachment_sha256": "4015a96c912a15ed3010b832cb6d72489e37261108b8a0b8d88b7ab005dff91d",
+        "recipients": 0
+      }
+    },
+    {
+      "seed": 1287629470,
+      "source": "132976f109a738a61a3ebd5bf4ac4a5845cc6b4b85c6d16517b8b3d7368567ca",
+      "transport": "Win32 WM_PRINTCLIENT",
+      "goal": [
+        2,
+        false,
+        true
+      ],
+      "fields_out_of_training": false,
+      "actions": [
+        3,
+        5,
+        6,
+        7,
+        8,
+        0
+      ],
+      "elapsed_ms": 4261,
+      "choice_to_file_ms": 4498,
+      "observations_sha256": "ea2f4af7eb41df135db9988615096833dc02fc2d412e42f2bb306304c9c541b7",
+      "visible_frames_sha256": "48d64b2f37d185e8bf63242f405f40bc4b3e9d8be30512a9c8c4c395e354d164",
+      "result": {
+        "selected": [
+          "Объём"
+        ],
+        "book_sha256": "235254d7546d2885f6ab3703062cf115d7cf26124c00860773e4550de8ddefba",
+        "eml_sha256": "bb5415a973ae81599b146687730f0e0758fa271034edbc951a90698b17ddf1f4",
+        "attachment_sha256": "9633e1cff8699ad75bacec96fce01e29deafd6440db556bfca9ec5ad72a3d4ba",
+        "recipients": 0
+      }
+    },
+    {
+      "seed": 1287667473,
+      "source": "aaa57644c826f35ae1344e88deac4f8c2d3621be1c281d03f7e05c2b3a38c717",
+      "transport": "Win32 WM_PRINTCLIENT",
+      "goal": [
+        5,
+        true,
+        false
+      ],
+      "fields_out_of_training": true,
+      "actions": [
+        1,
+        2,
+        4,
+        6,
+        0
+      ],
+      "elapsed_ms": 3787,
+      "choice_to_file_ms": 4023,
+      "observations_sha256": "199700118b22607a1500517c95bf2424aeaf83a10d198eac05b3817f33db0887",
+      "visible_frames_sha256": "ce435c6226d1cc42b7f18ca88043b5980ca4076f931fa9d697300bd4d47fb04c",
+      "result": {
+        "selected": [
+          "Заказов",
+          "Сумма, ₽"
+        ],
+        "book_sha256": "998019dc968850792f90699fe67c9f2a26ea1bf852451903d353e356175fe590"
+      }
+    },
+    {
+      "seed": 1287705476,
+      "source": "03272e11989e1381ee8acf5061ee83d1075bcc6baa8472a8c7d3c58595cf68ba",
+      "transport": "Win32 WM_PRINTCLIENT",
+      "goal": [
+        1,
+        false,
+        false
+      ],
+      "fields_out_of_training": false,
+      "actions": [
+        4,
+        5,
+        6,
+        0
+      ],
+      "elapsed_ms": 3212,
+      "choice_to_file_ms": 3452,
+      "observations_sha256": "67c9bd9b847f27dab011f91e12872fe0a14bcf3b3237bb457026ecaf7a8ce796",
+      "visible_frames_sha256": "794ec57e8bfa218efe08d0dcaac07f917d7e2234e6e4b5617299d0d84bd70c3e",
+      "result": {
+        "selected": [
+          "Заказов"
+        ],
+        "book_sha256": "246e9ca96cc5858a346cc68f09b69f80dfc8817c0ef33afa7372b41abdff75ee"
+      }
+    },
+    {
+      "seed": 1287743479,
+      "source": "1aaeedcfb947e7ee10cad9a747fb753982944ebe2dd26ea10f3d3bcdac05a746",
+      "transport": "Win32 WM_PRINTCLIENT",
+      "goal": [
+        4,
+        true,
+        true
+      ],
+      "fields_out_of_training": false,
+      "actions": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        7,
+        8,
+        0
+      ],
+      "elapsed_ms": 5422,
+      "choice_to_file_ms": 5681,
+      "observations_sha256": "10066af1d588fbb7779f8d2a2afbd0f876e2bb2d90a25a5c95f3835c4072aade",
+      "visible_frames_sha256": "94c7071879778c4bd01518d7a831b5aafdafe51139ffbe84e177f47ac56114b8",
+      "result": {
+        "selected": [
+          "Сумма, ₽"
+        ],
+        "book_sha256": "d7e708ed34d983d0bd42ce03cf5fa47c86195d10fdc84108f4a83372df1cb7ed",
+        "eml_sha256": "1f8e83bffa4419312f7dc1d5097efadcc4d86972e846f57676307b9ae8bec267",
+        "attachment_sha256": "af2c804df486e06f6de6f37088e51168090e507b753403541dc720244cbe1f31",
+        "recipients": 0
+      }
+    },
+    {
+      "seed": 1287781482,
+      "source": "668c08c3a8f655b1d85a5ad6c82804a2c1b7e32e4c6b2cc561940cab5b0a1922",
+      "transport": "Win32 WM_PRINTCLIENT",
+      "goal": [
+        7,
+        false,
+        true
+      ],
+      "fields_out_of_training": false,
+      "actions": [
+        6,
+        7,
+        8,
+        0
+      ],
+      "elapsed_ms": 3183,
+      "choice_to_file_ms": 3426,
+      "observations_sha256": "76343fcbaad98764df38f049d18c7bec1a7d5dabc1fd769422c7758e87a46eae",
+      "visible_frames_sha256": "679918f0bafc95583170e726601f7ea3ca68531bdd23418135bdf2eec0816d61",
+      "result": {
+        "selected": [
+          "Заказов",
+          "Объём",
+          "Сумма, ₽"
+        ],
+        "book_sha256": "18657398ed5d829a65e32269119a4abfa26635a65126bb6ce7c94636d525bb8a",
+        "eml_sha256": "2d1f9aaa35f6b57e92895f1ac3a024eae97c3f45a12635ddee45d4fc2538d855",
+        "attachment_sha256": "f2bb7a59b05298b97d0ccf414dc9679040d6352e8dae4dd493bd57eac9093665",
+        "recipients": 0
+      }
+    },
+    {
+      "seed": 1287819485,
+      "source": "a1fa8ff70dc4f00242b57cce15cf134a83d10941360a9e5303c80b196dbb234a",
+      "transport": "Win32 WM_PRINTCLIENT",
+      "goal": [
+        3,
+        true,
+        false
+      ],
+      "fields_out_of_training": false,
+      "actions": [
+        1,
+        2,
+        5,
+        6,
+        0
+      ],
+      "elapsed_ms": 3799,
+      "choice_to_file_ms": 4032,
+      "observations_sha256": "2d40fb3c807aad6d95b131810ff327e37bf727f318e6cc9c99027c332cb4982d",
+      "visible_frames_sha256": "de0031cc96101e248eb90d0a2c52b825a7b4e0b69e114c0c3b28a9baf6269301",
+      "result": {
+        "selected": [
+          "Заказов",
+          "Объём"
+        ],
+        "book_sha256": "7317220eda648a9efb87a4984f221e4f60543249fb679a38ec035a4c7180080c"
+      }
+    },
+    {
+      "seed": 1287857488,
+      "source": "c3d01646eb5da4303f88b95109b90573e96acc8bc3a5b1c642e774c0796ccb92",
+      "transport": "Win32 WM_PRINTCLIENT",
+      "goal": [
+        6,
+        false,
+        false
+      ],
+      "fields_out_of_training": false,
+      "actions": [
+        3,
+        6,
+        0
+      ],
+      "elapsed_ms": 2657,
+      "choice_to_file_ms": 2894,
+      "observations_sha256": "d12f6c75a01d8882938cc2f7269fd55fd9a6219c0e0f9caa52b7a4ecc69a8bb1",
+      "visible_frames_sha256": "12d1bbd5182ad926ac3c51b5ac83633b257c6ac2cf054fefd8a82f49f67bf43d",
+      "result": {
+        "selected": [
+          "Объём",
+          "Сумма, ₽"
+        ],
+        "book_sha256": "f11db0f8ba159da2c7474b17bf4c78c20e227934d8eb4259d9d96cd4e7fca3af"
+      }
+    },
+    {
+      "seed": 1287895491,
+      "source": "537f1bcfcfbafe27b0dfcd82546b3629f378d32c8d41d3d159f992ad20c2ebfc",
+      "transport": "Win32 WM_PRINTCLIENT",
+      "goal": [
+        2,
+        true,
+        true
+      ],
+      "fields_out_of_training": false,
+      "actions": [
+        1,
+        2,
+        3,
+        5,
+        6,
+        7,
+        8,
+        0
+      ],
+      "elapsed_ms": 5411,
+      "choice_to_file_ms": 5649,
+      "observations_sha256": "a9cb0d1a406986de1d672c73edf668e6f8f338d464a00210e344f3d788382ffb",
+      "visible_frames_sha256": "426bb33df84d6a4568147d841b8d1f839d768972e700c8c5ebf3d57ea970ef19",
+      "result": {
+        "selected": [
+          "Объём"
+        ],
+        "book_sha256": "36c0d43b4668450817a8c906108d7108fb118d2e268475558bd91e8263002d4e",
+        "eml_sha256": "42300aa107bc089fe1fe762c722b4f29089521618fa5e9209974d431faa6b648",
+        "attachment_sha256": "c6878f89d1019496c824615a09099103f80475e4a392f86f0b20810842ee6f79",
+        "recipients": 0
+      }
+    },
+    {
+      "seed": 1287933494,
+      "source": "b54fa5deedc21b495d2d2ccab7e20cf54f9be744f4f90bc67387bbc7c7311d21",
+      "transport": "Win32 WM_PRINTCLIENT",
+      "goal": [
+        5,
+        false,
+        true
+      ],
+      "fields_out_of_training": true,
+      "actions": [
+        4,
+        6,
+        7,
+        8,
+        0
+      ],
+      "elapsed_ms": 3717,
+      "choice_to_file_ms": 3948,
+      "observations_sha256": "0b7dcd85ae71ba33fb3c8ae13bfa7a2f7fc6a200f3b4a13590a125e38f5f419f",
+      "visible_frames_sha256": "b707c76324544359bffa0fde1de9e6cc568b5819445c59b127e93f2bb11335f4",
+      "result": {
+        "selected": [
+          "Заказов",
+          "Сумма, ₽"
+        ],
+        "book_sha256": "9decd66598d12b0ce7c62659e531c600fededb2d3f3327f2d7c3fce822e71df1",
+        "eml_sha256": "36cd1183cc804fde5772a7efb27ac5e5439dde13fbafe243a4eecdcd17d87101",
+        "attachment_sha256": "106853d9b4080c054723f1e2d20cf3170039d3e988f38602fc0a2068b6f8d45a",
+        "recipients": 0
+      }
+    },
+    {
+      "seed": 1287971497,
+      "source": "9c249eaf0fc60f5e661b965f26103e836220cb0635febf10160bcd115221f950",
+      "transport": "Win32 WM_PRINTCLIENT",
+      "goal": [
+        1,
+        true,
+        false
+      ],
+      "fields_out_of_training": false,
+      "actions": [
+        1,
+        2,
+        4,
+        5,
+        6,
+        0
+      ],
+      "elapsed_ms": 4322,
+      "choice_to_file_ms": 4549,
+      "observations_sha256": "26dcdc5275c9efe489b1b4ee678c485d6a1f70448f4295f0157cf3e8828d411e",
+      "visible_frames_sha256": "a45b779be6bc263aae7065e9bd40f2889716512633d5766ec4b074056a892183",
+      "result": {
+        "selected": [
+          "Заказов"
+        ],
+        "book_sha256": "3ad2f50d1c94082f8542f02dd88ba747b5d2b35536bf2ec483173277bff26fb1"
+      }
+    },
+    {
+      "seed": 1288009500,
+      "source": "c52f0fd74fd3d567b8c537a26daeb5797d2d2e3791ac37e99d27b10910f9f351",
+      "transport": "Win32 WM_PRINTCLIENT",
+      "goal": [
+        4,
+        false,
+        false
+      ],
+      "fields_out_of_training": false,
+      "actions": [
+        3,
+        4,
+        6,
+        0
+      ],
+      "elapsed_ms": 3206,
+      "choice_to_file_ms": 3434,
+      "observations_sha256": "befb9f54eedc0d74a49d7a3a02c2d195adef1fc5b67a8556297122db72aee960",
+      "visible_frames_sha256": "df4ff052f22dd3b8906e236a2af66e5cd193459a90ca4c0f233a267dfc448005",
+      "result": {
+        "selected": [
+          "Сумма, ₽"
+        ],
+        "book_sha256": "5a93ada40aa781672bfc44eb7dc1f7ace4595345aee2bedec721c64bba62b02b"
+      }
+    },
+    {
+      "seed": 1288047503,
+      "source": "6eb76d65df43be54ff048b9444cd4e4b1a12550a33452293762734b134cba162",
+      "transport": "Win32 WM_PRINTCLIENT",
+      "goal": [
+        7,
+        true,
+        true
+      ],
+      "fields_out_of_training": false,
+      "actions": [
+        1,
+        2,
+        6,
+        7,
+        8,
+        0
+      ],
+      "elapsed_ms": 4323,
+      "choice_to_file_ms": 4553,
+      "observations_sha256": "227c537be9bb8d5d65ba30d850e5caade22cf9176eba930bde17222c369f85b9",
+      "visible_frames_sha256": "361c4537355d5161f4b0f3cee9eabd8e94cef54d1a96eb2d7d959d1bb45a9006",
+      "result": {
+        "selected": [
+          "Заказов",
+          "Объём",
+          "Сумма, ₽"
+        ],
+        "book_sha256": "723b68b98e905a35d2c41eb6e2bd121e0b60e3c028616e834259c5e12081b112",
+        "eml_sha256": "2f0abaeec4c1c6d00647ac337538901d83a0f899b79b16edf1b717ed27db3e07",
+        "attachment_sha256": "a57c06a64d5d2c0a30ebf2d80805fc05a25cae0b352b634c0febb8998607b3b3",
+        "recipients": 0
+      }
+    },
+    {
+      "seed": 1288085506,
+      "source": "23700574ff904ed66a37603ca082429420b291cb13ce165696cd00c490877d76",
+      "transport": "Win32 WM_PRINTCLIENT",
+      "goal": [
+        3,
+        false,
+        true
+      ],
+      "fields_out_of_training": false,
+      "actions": [
+        5,
+        6,
+        7,
+        8,
+        0
+      ],
+      "elapsed_ms": 3724,
+      "choice_to_file_ms": 3955,
+      "observations_sha256": "384539bee2612d1f3efce0c6f79a803a5941fed673fc3da30724e676c33c6bce",
+      "visible_frames_sha256": "cf2141ef949c91fe2850571b84394f3bdabe7f263c9a0cd625afe2e3437806b8",
+      "result": {
+        "selected": [
+          "Заказов",
+          "Объём"
+        ],
+        "book_sha256": "b9b5d07145d1b05474203179e4dd51a8b8a0f5eb85cef1a21a9f867cb036ff25",
+        "eml_sha256": "dc510c95ae5d1c3c19971dd393612ccc31703f9abad1ca975bda2864cbae3eb7",
+        "attachment_sha256": "623df2b6df28443492869213e20309d64f65f3ab735555f52195990031b156c7",
+        "recipients": 0
+      }
+    },
+    {
+      "seed": 1288123509,
+      "source": "35b2ea3f61f544e285f97e7df6451e510861ad257c27bcb322e8a0a016b393fd",
+      "transport": "Win32 WM_PRINTCLIENT",
+      "goal": [
+        6,
+        true,
+        false
+      ],
+      "fields_out_of_training": false,
+      "actions": [
+        1,
+        2,
+        3,
+        6,
+        0
+      ],
+      "elapsed_ms": 3736,
+      "choice_to_file_ms": 3993,
+      "observations_sha256": "24b4769b2e378711d08fca6dbc3c4344f25adcde66364cc7f9740664486479d7",
+      "visible_frames_sha256": "0560390ce62603bb8aa8b6f3bfbb6782ae4349da366b076905734b1f5f568f07",
+      "result": {
+        "selected": [
+          "Объём",
+          "Сумма, ₽"
+        ],
+        "book_sha256": "0ee521424522f2cb772674156e7b46934b23173941f38c38ee4a836e98b0e695"
+      }
+    },
+    {
+      "seed": 1288161512,
+      "source": "7956b2c13752062478d9207147cbbbc00682a8b1a15774fe2b57741225622304",
+      "transport": "Win32 WM_PRINTCLIENT",
+      "goal": [
+        2,
+        false,
+        false
+      ],
+      "fields_out_of_training": false,
+      "actions": [
+        3,
+        5,
+        6,
+        0
+      ],
+      "elapsed_ms": 3264,
+      "choice_to_file_ms": 3507,
+      "observations_sha256": "566b4b6af67168a79643495d5ccbb367a04de52607211ffdd69f1966caf81559",
+      "visible_frames_sha256": "3acec38dfd9bdcfa47dcc36068f7523b57594419e2a36bfe445573e687b74854",
+      "result": {
+        "selected": [
+          "Объём"
+        ],
+        "book_sha256": "930baa6a2e5b55f405faf552bb091e70f32f8a963151b2422a10ea4dc4ef2299"
+      }
+    }
+  ]
+}
