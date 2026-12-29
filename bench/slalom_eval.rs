@@ -10,8 +10,66 @@ use std::{
     time::Instant,
 };
 
+#[derive(Default, Clone, Copy)]
+struct Learn {
+    previous: f32,
+    x: f32,
+    xx: f32,
+    xy: f32,
+    pairs: u32,
+}
+
+impl Learn {
+    fn update(&mut self, value: f32, scale: f32, prior: f32, adapt: bool) -> f32 {
+        let motion = self.x;
+        let change = self.previous - value;
+        self.previous = value;
+        // Robust one-dimensional least squares with a small prior. Reject
+        // changes of target, sudden image cuts and frames with no excitation.
+        if adapt && motion.abs() > scale * 0.18 && (change - prior * motion).abs() < scale * 0.32 {
+            self.xx = self.xx * 0.972 + motion * motion;
+            self.xy = self.xy * 0.972 + motion * change;
+            self.pairs += 1;
+        }
+        let ridge = 1.8 * scale * scale;
+        ((ridge * prior + self.xy) / (ridge + self.xx)).clamp(0.1, 0.58)
+    }
+}
+
+// Comparison with simple proportional and least-squares corrections.
+#[derive(Default)]
+struct Compensator {
+    yaw: Learn,
+    pitch: Learn,
+    gains: [f32; 2],
+}
+impl Compensator {
+    fn adjust(
+        &mut self,
+        mut action: Decision,
+        backlog: &[Decision],
+        gain: f32,
+        adapt: bool,
+    ) -> Decision {
+        if gain > 0. {
+            let k = self.yaw.update(action.yaw, 7., gain, adapt);
+            let q = self.pitch.update(action.pitch, 4., gain, adapt);
+            self.gains = [k, q];
+            for command in backlog.iter() {
+                action.yaw -= k * command.yaw;
+                action.pitch -= q * command.pitch;
+            }
+            action.yaw = action.yaw.clamp(-14., 14.);
+            action.pitch = action.pitch.clamp(-9., 9.);
+        }
+        self.yaw.x = backlog[0].yaw;
+        self.pitch.x = backlog[0].pitch;
+        action
+    }
+}
+
 fn read_net(file: &str) -> Option<Head> {
-    if matches!(file, "base" | "teacher" | "no_turn") {
+    if matches!(file, "base" | "teacher" | "planned" | "no_turn") {
         None
     } else {
         Some(Head::read(&std::fs::read(file).unwrap()).expect("Invalid adapter"))
@@ -23,11 +81,16 @@ pub fn eval(args: &[String]) {
     let first = args[3].parse::<u32>().unwrap();
     let count = args[4].parse::<u32>().unwrap();
     let pattern = args[5].as_str();
-    let mode = &args[6];
+    let variant = args[6].as_str();
+    let mode = match variant {
+        "gust-double-record" | "gust-double-dump" => "gust-double",
+        "gust-delay-record" | "gust-delay-dump" => "gust-delay",
+        _ => variant,
+    };
     assert!(
         count > 0
             && matches!(
-                mode.as_str(),
+                mode,
                 "mixed"
                     | "easy"
                     | "hard"
@@ -53,6 +116,9 @@ pub fn eval(args: &[String]) {
         .get(7)
         .map(|s| s.parse::<f32>().unwrap())
         .unwrap_or(0.58);
+    let gain = args.get(8).map(|s| s.parse::<f32>().unwrap()).unwrap_or(0.);
+    let adapt = args.get(9).is_some_and(|s| s == "adapt");
+    assert!((0.0..=0.58).contains(&gain));
     let net = read_net(file);
     let mut actions = BufWriter::new(File::create(format!("{pattern}.csv")).unwrap());
     let mut log = BufWriter::new(File::create(format!("{pattern}.episodes.csv")).unwrap());
@@ -61,15 +127,15 @@ pub fn eval(args: &[String]) {
         "index,seed,goal,hard,ticks,gates,bars,faults,extra,jumps,knocks,status,scale"
     )
     .unwrap();
-    writeln!(actions,"index,tick,done,mask,yaw,pitch,proto,yaw0,pitch0,steer,clear,obstacle,x,z,height,angle,distance,render_ns,decide_ns,total_ns,knocks,gusts").unwrap();
-    let mut record = if mode == "record" || mode == "flip-record" || mode == "gust-record" {
+    writeln!(actions,"index,tick,done,mask,yaw,pitch,proto,yaw0,pitch0,steer,clear,obstacle,x,z,height,angle,distance,render_ns,decide_ns,total_ns,knocks,gusts,ky,kp,pairs_y,pairs_p").unwrap();
+    let mut record = if variant.ends_with("record") {
         Some(BufWriter::new(
             File::create(format!("{pattern}.rgb")).unwrap(),
         ))
     } else {
         None
     };
-    let mut debug = if mode == "dump" || mode == "gust-dump" {
+    let mut debug = if variant.ends_with("dump") {
         Some(BufWriter::new(
             File::create(format!("{pattern}.float")).unwrap(),
         ))
@@ -81,7 +147,7 @@ pub fn eval(args: &[String]) {
     for n in 0..count {
         let seed = first + n / 2;
         let goal = (n % 2) as usize;
-        let hard = match mode.as_str() {
+        let hard = match mode {
             "easy" => false,
             "hard" | "flip" | "blind" | "flip-record" | "record" | "gust" | "gust-record"
             | "gust-delay" | "gust-flip" | "gust-dump" | "gust-drop" | "gust-double" => true,
@@ -91,10 +157,18 @@ pub fn eval(args: &[String]) {
         t.late = mode.starts_with("gust");
         let mut drop_rng = Rng(seed ^ 0x521b1187);
         let mut queued = Decision::default();
-        let mut extra = Decision::default();
+        let mut comp = Compensator::default();
+        let mut delayed = super::slalom::lag::Pending::default();
+        let delay = if mode == "gust-double" {
+            2
+        } else if mode == "delay" || mode == "gust-delay" {
+            1
+        } else {
+            0
+        };
         driver.reset();
         while t.state == State::Running {
-            let token = match mode.as_str() {
+            let token = match mode {
                 "blind" => 0,
                 "flip" | "flip-record" | "gust-flip" => 1 - goal,
                 _ => goal,
@@ -105,17 +179,16 @@ pub fn eval(args: &[String]) {
             let policy = Instant::now();
             let mut a = match file {
                 "teacher" => teacher::decision(teacher::target(&t)),
+                "planned" => teacher::decision(teacher::queued(&t, delayed.planned(delay))),
                 "no_turn" => Decision {
                     mask: 33,
                     ..Decision::default()
                 },
-                _ => driver.command(net.as_ref(), &frame.rgb, token),
+                _ => driver.planned(net.as_ref(), &frame.rgb, token, delayed.planned(delay)),
             };
-            if mode == "delay" || mode == "gust-delay" || mode == "gust-double" {
-                std::mem::swap(&mut queued, &mut a);
-                if mode == "gust-double" {
-                    std::mem::swap(&mut extra, &mut a);
-                }
+            if delay != 0 {
+                a = comp.adjust(a, delayed.planned(delay), gain, adapt);
+                a = delayed.push(a, delay);
                 driver.sensor.acted(a);
             }
             if (mode == "drop" || mode == "gust-drop") && t.ticks > 1 && drop_rng.pick(10) == 0 {
@@ -135,8 +208,8 @@ pub fn eval(args: &[String]) {
             t.step(a);
             let total = timer.elapsed().as_nanos();
             let base = driver.sensor.base;
-            writeln!(actions,"{n},{},{index},{},{:.6},{:.6},{},{:.6},{:.6},{:.6},{:.6},{:.6},{x:.5},{z:.5},{height:.5},{az:.5},{d:.4},{rendered},{inference},{total},{},{}",
-                t.ticks-1,a.mask,a.yaw,a.pitch,base.mask,base.yaw,base.pitch,driver.out[6],driver.out[3],driver.out[8],t.knocks,t.gusts).unwrap();
+            writeln!(actions,"{n},{},{index},{},{:.6},{:.6},{},{:.6},{:.6},{:.6},{:.6},{:.6},{x:.5},{z:.5},{height:.5},{az:.5},{d:.4},{rendered},{inference},{total},{},{},{:.6},{:.6},{},{}",
+                t.ticks-1,a.mask,a.yaw,a.pitch,base.mask,base.yaw,base.pitch,driver.out[6],driver.out[3],driver.out[8],t.knocks,t.gusts,comp.gains[0],comp.gains[1],comp.yaw.pairs,comp.pitch.pairs).unwrap();
             if let Some(f) = record.as_mut() {
                 f.write_all(&frame.rgb).unwrap();
             }

@@ -183,7 +183,7 @@ def save(net, folder):
             DIM,
             HIDDEN,
             GOALS,
-            ["transfer", "visual", "state"].index(net.mode),
+            ["transfer", "visual", "state", "pending"].index(net.mode),
         )
     )
     parts = (
@@ -219,6 +219,9 @@ def run(a):
     if a.init:
         with np.load(a.init, allow_pickle=False) as f:
             net.load_state_dict({k: torch.from_numpy(f[k]) for k in f.files})
+        if a.mode == "pending" and a.from_transfer:
+            with torch.no_grad():
+                net.encode.weight[:, -14:].zero_()
     opt = optimizer(a.optimizer, net.parameters(), a.lr)
     report = {
         "train": [len(train_ids), len(train), int(train[..., -1].sum())],
@@ -231,6 +234,7 @@ def run(a):
         "batch": a.batch,
         "optimizer": a.optimizer,
         "initialized": bool(a.init),
+        "from_transfer": a.from_transfer,
         "files": [
             hashlib.sha256(p.read_bytes()).hexdigest() for p in [*a.train, *a.dev]
         ],
@@ -254,6 +258,9 @@ def run(a):
                     # Prevent the feedback state from replacing visible evidence.
                     x = x.clone()
                     x[:, :, EYES:] *= (torch.rand(len(x), 1, 1) > 0.09).float()
+                if a.mode == "pending":
+                    x = x.clone()
+                    x[:, :, EYES:-14] *= (torch.rand(len(x), 1, 1) > 0.09).float()
                 opt.zero_grad(set_to_none=True)
                 z, _ = net(x)
                 loss = losses(z, data[:, :, OBS:-1], mask)
@@ -294,7 +301,7 @@ if __name__ == "__main__":
     p.add_argument("--dev", type=Path, nargs="+", required=True)
     p.add_argument("--init", type=Path)
     p.add_argument(
-        "--mode", choices=("transfer", "visual", "state"), default="transfer"
+        "--mode", choices=("transfer", "visual", "state", "pending"), default="transfer"
     )
     p.add_argument(
         "--optimizer", choices=("shira", "adamw", "adafactor"), default="shira"
@@ -303,5 +310,10 @@ if __name__ == "__main__":
     p.add_argument("--batch", type=int, default=32)
     p.add_argument("--lr", type=float, default=0.005)
     p.add_argument("--out", type=Path, required=True)
+    p.add_argument(
+        "--from-transfer",
+        action="store_true",
+        help="zero the 14 replaced inputs when warm-starting the per-queue variant",
+    )
     p.add_argument("--seed", type=int, default=7128)
     run(p.parse_args())

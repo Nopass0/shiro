@@ -89,7 +89,7 @@ def evaluate(root: Path):
     }
 
 
-def parity(folder):
+def parity(folder, delay=0):
     import torch
 
     from .train_slalom import GOALS, OBS, Reflex, inference
@@ -124,6 +124,18 @@ def parity(folder):
         @ bit
     )
     delta = float(np.max(np.abs(y - raw[:, OBS:])))
+    if delay:
+        if delay not in (1, 2):
+            raise ValueError("unsupported command delay")
+        start = 0
+        for episode in r:
+            end = start + int(episode["ticks"])
+            shifted = min(end, start + delay)
+            pred[shifted:end] = pred[start : end - (shifted - start)].copy()
+            keys[shifted:end] = keys[start : end - (shifted - start)].copy()
+            keys[start:shifted] = 0
+            pred[start:shifted] = 0
+            start = end
     angle = float(np.max(np.abs(pred[:, 4:6] - data[:, 4:6])))
     wrong = int(np.sum(keys != data[:, 3]))
     if delta > 0.0001 or angle > 0.001 or wrong:

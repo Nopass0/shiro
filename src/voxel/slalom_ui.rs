@@ -7,6 +7,7 @@ use super::{
     reticle,
     slalom::{
         brain::{Driver, Head},
+        lag::Pending,
         track::{State, Track, DT, GATES},
     },
     GOLD, LIGHT, MINT, MUTED, PANEL, UNDER,
@@ -16,6 +17,8 @@ use std::time::{Duration, Instant};
 
 const MODEL: &[u8] = include_bytes!("../../models/slalom.bin");
 
+const LAG_MODEL: &[u8] = include_bytes!("../../models/slalom_lag.bin");
+
 pub(super) struct Arena {
     pub active: bool,
     pub event: Option<String>,
@@ -24,6 +27,10 @@ pub(super) struct Arena {
     wind: bool,
     auto: bool,
     network: Head,
+    delayed: Head,
+    pending: Pending,
+    delay: usize,
+    compensate: bool,
     driver: Driver,
     frame: Frame,
     dirty: bool,
@@ -57,6 +64,10 @@ impl Arena {
             wind: true,
             auto: true,
             network: Head::read(MODEL).expect("slalom weights"),
+            delayed: Head::read(LAG_MODEL).expect("delayed slalom weights"),
+            pending: Pending::default(),
+            delay: 0,
+            compensate: true,
             driver: Driver::default(),
             frame,
             dirty: true,
@@ -77,6 +88,7 @@ impl Arena {
         }
     }
     fn clear_keys(&mut self) {
+        self.pending = Pending::default();
         self.keys.fill(false);
         self.jump = false;
         self.mouse = [0.; 2];
@@ -286,8 +298,25 @@ impl Arena {
         }
         let t = Instant::now();
         let a = if self.auto {
-            self.driver
-                .command(Some(&self.network), &self.frame.rgb, self.course.goal)
+            if self.delay == 0 {
+                self.driver
+                    .command(Some(&self.network), &self.frame.rgb, self.course.goal)
+            } else {
+                let net = if self.compensate {
+                    &self.delayed
+                } else {
+                    &self.network
+                };
+                let planned = self.driver.planned(
+                    Some(net),
+                    &self.frame.rgb,
+                    self.course.goal,
+                    self.pending.planned(self.delay),
+                );
+                let applied = self.pending.push(planned, self.delay);
+                self.driver.sensor.acted(applied);
+                applied
+            }
         } else {
             self.manual()
         };
@@ -477,9 +506,26 @@ impl Arena {
                 let gust=ui.checkbox(&mut self.wind,"Порывы ветра").changed();
                 if goal!=self.course.goal||level||gust{self.restart(self.course.seed,goal);}
             });
+            if self.auto {
+                ui.horizontal_wrapped(|ui| {
+                    ui.label(RichText::new("Задержка ввода").color(MUTED).size(13.))
+                        .on_hover_text("Искусственная задержка движения и поворота внутри трассы. Изменение перезапускает забег.");
+                    let before = (self.delay, self.compensate);
+                    for (n, ms) in ["Нет", "50 мс", "100 мс"].into_iter().enumerate() {
+                        ui.selectable_value(&mut self.delay, n, ms);
+                    }
+                    if self.delay != 0 {
+                        ui.checkbox(&mut self.compensate,"Учитывать очередь")
+                            .on_hover_text("Вторая сеть видит ещё не исполненные команды. Выключи для сравнения с первой на том же маршруте.");
+                    }
+                    if before != (self.delay, self.compensate) {
+                        self.restart(self.course.seed, self.course.goal);
+                    }
+                });
+            }
             ui.add_space(6.);
             let w=ui.available_width();
-            let reserve=if w<560.{264.}else{205.};
+            let reserve=(if w<560.{264.}else{205.})+if !self.auto {0.}else if w<455.{69.}else{35.};
             let width=w.min((h-reserve).max(158.)*16./9.).clamp(16.,1152.);
             ui.vertical_centered(|ui|self.show(ui,width));
             ui.add_space(6.);

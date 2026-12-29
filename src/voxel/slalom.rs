@@ -5,3 +5,5 @@ pub mod track;
 pub mod brain;
 #[path = "slalom/retina.rs"]
 pub mod retina;
+#[path = "slalom/lag.rs"]
+pub mod lag;

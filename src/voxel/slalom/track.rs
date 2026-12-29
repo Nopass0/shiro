@@ -35,6 +35,7 @@ pub enum State {
     Timeout,
 }
 
+#[derive(Clone)]
 pub struct Track {
     pub seed: u32,
     pub route: Vec<Gate>,
@@ -55,7 +56,7 @@ pub struct Track {
     pub time_at_gate: [u32; GATES],
     scenery: Vec<Brick>,
     paint: [[u8; 3]; 2],
-    next_bump: u32,
+    pub(crate) next_bump: u32,
     pub late: bool,
     pub gusts: u32,
     last_gust: usize,

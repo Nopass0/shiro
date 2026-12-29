@@ -125,6 +125,24 @@ impl Retina {
         self.last = d;
     }
 
+    /// Reuse the last 14 transfer channels only for the queue-aware adapter.
+    /// No lookahead, event flags or absolute target coordinates.
+    pub fn pending(&mut self, pending: &[Decision]) {
+        let tail = &mut self.vector[OBS - 14..];
+        tail.fill(0.);
+        for (d, v) in pending.iter().zip(tail.chunks_exact_mut(7)) {
+            let bit = |i: u8| ((d.mask >> i) & 1) as f32;
+            v.copy_from_slice(&[
+                1.,
+                bit(0),
+                bit(5),
+                bit(3) - bit(2),
+                bit(4),
+                d.yaw / 12.,
+                d.pitch / 6.,
+            ]);
+        }
+    }
     pub fn view(&mut self, frame: &[u8], token: usize) {
         assert_eq!(W, 3 * WIDTH);
         assert_eq!(H, 3 * HEIGHT);

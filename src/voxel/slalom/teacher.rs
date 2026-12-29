@@ -1,5 +1,5 @@
 //! Supervision and diagnostics only. Never used for a live pilot decision.
-use super::slalom::track::{Track, RUN};
+use super::slalom::track::{State, Track, RUN};
 use super::{
     motion::Decision,
     scene::{wrap, Rng},
@@ -76,5 +76,41 @@ pub fn disturb(a: &mut Decision, r: &mut Rng, level: f32) {
     }
     if r.pick(52) == 0 && level > 0. {
         a.mask ^= 32;
+    }
+}
+
+pub fn queued(t: &Track, pending: &[Decision]) -> [f32; 9] {
+    if pending.is_empty() {
+        return target(t);
+    }
+    let projected = t.project_teacher(pending);
+    let mut out = target(&projected);
+    let d = t.route[t.done].z - t.cam.eye.z;
+    let distance = projected.route[t.done].z - projected.cam.eye.z;
+    // Hold the old heading after a gate, instead of leaking the next
+    // pairing to the student. Strengthen recovery on a visible gust.
+    if distance > 0.3 && d <= 3.1 && t.gusts as usize > t.done {
+        let excess = (pending.len() as f32) * 0.43;
+        let aim = out[6].to_degrees() / t.scale;
+        out[4] = (out[4] + excess * aim * (distance / 2.3).clamp(0.05, 1.)).clamp(-13.8, 13.8);
+    }
+    out
+}
+
+impl Track {
+    /// A training-only projection under pending controls. Do not peek at
+    /// future perturbations, gate colours after a crossing, or success.
+    pub fn project_teacher(&self, pending: &[Decision]) -> Self {
+        let mut future = self.clone();
+        future.next_bump = u32::MAX;
+        future.late = false;
+        let idx = future.done;
+        for &queued in pending {
+            future.step(queued);
+            if future.done != idx || future.state != State::Running {
+                return self.clone();
+            }
+        }
+        future
     }
 }

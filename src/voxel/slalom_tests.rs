@@ -7,7 +7,7 @@ fn model_file_must_match_abi() {
     assert!(Head::read(MODEL).is_some());
     assert!(Head::read(&MODEL[..BYTES - 1]).is_none());
     let mut b = MODEL.to_vec();
-    b[20..24].copy_from_slice(&3u32.to_le_bytes());
+    b[20..24].copy_from_slice(&4u32.to_le_bytes());
     assert!(Head::read(&b).is_none());
     b.copy_from_slice(MODEL);
     b[24..28].copy_from_slice(&f32::NAN.to_le_bytes());
@@ -120,5 +120,65 @@ fn complete_both_held_out_colours() {
         assert_eq!(a.course.gusts, 6);
         assert_eq!(a.together, 3);
         assert!(a.event.take().unwrap().contains("Финиш"));
+    }
+}
+
+#[test]
+fn pending_inputs_are_ordered_and_never_survive_pause() {
+    assert_eq!(LAG_MODEL.len(), BYTES);
+    assert_ne!(LAG_MODEL, MODEL);
+    for delay in [1, 2] {
+        for enabled in [false, true] {
+            let mut a = Arena::new(796918);
+            a.delay = delay;
+            a.compensate = enabled;
+            a.begin(true);
+            a.step();
+            let queued = a.pending.planned(delay)[delay - 1];
+            assert_eq!(queued.mask & 1, 1);
+            for _ in 1..delay {
+                assert_eq!(a.latest.mask, 0);
+                a.step();
+            }
+            assert_eq!(a.latest.mask, 0);
+            a.step();
+            assert_eq!(a.latest.mask, queued.mask);
+            assert_eq!(a.latest.yaw, queued.yaw);
+            a.pause();
+            assert!(a
+                .pending
+                .planned(delay)
+                .iter()
+                .all(|d| d.mask == 0 && d.yaw == 0.0 && d.pitch == 0.0));
+            a.begin(true);
+            a.step();
+            assert_eq!(a.latest.mask, 0);
+            a.begin(false);
+            a.keys[0] = true;
+            a.step();
+            assert_eq!(a.latest.mask, 33);
+        }
+    }
+}
+
+#[test]
+#[ignore = "closed-loop pixel replay, including rendering"]
+fn complete_lagged_course_and_reproduce_baseline_miss() {
+    let mut a = Arena::new(796918);
+    a.delay = 2;
+    for enabled in [false, true] {
+        a.compensate = enabled;
+        a.restart(796918, 1);
+        a.begin(true);
+        while a.active {
+            a.step();
+        }
+        if enabled {
+            assert_eq!(a.course.state, State::Complete);
+            assert_eq!(a.course.faults, 0);
+            assert_eq!(a.course.bars, 3);
+        } else {
+            assert_eq!(a.course.state, State::Edge);
+        }
     }
 }

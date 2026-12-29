@@ -21,7 +21,7 @@ use scene::Rng;
 use std::fs::File;
 use std::io::{BufWriter, Write};
 
-fn collect(first: u32, count: u32, path: &str, late: bool) {
+fn collect(first: u32, count: u32, path: &str, late: bool, lag: bool) {
     let mut output = BufWriter::new(File::create(path).unwrap());
     output.write_all(b"SLM1").unwrap();
     for a in [OBS as u32, 9, count] {
@@ -42,15 +42,30 @@ fn collect(first: u32, count: u32, path: &str, late: bool) {
         };
         sensor.reset();
         let mut records = Vec::new();
+        // Matching pairs see the same time delay. More weight on the 100 ms task.
+        let delay = if lag {
+            [2, 1, 2, 0, 2, 1, 2, 0][(n / 2 % 8) as usize]
+        } else {
+            0
+        };
+        let mut line = slalom::lag::Pending::default();
         while t.state == State::Running {
             t.paint(&mut frame);
             sensor.view(&frame.rgb, t.goal);
-            let label = teacher::target(&t);
+            if lag {
+                sensor.pending(line.planned(delay));
+            }
+            let label = if delay == 0 {
+                teacher::target(&t)
+            } else {
+                teacher::queued(&t, line.planned(delay))
+            };
             let mut a = teacher::decision(label);
             for x in sensor.vector.into_iter().chain(label) {
                 records.extend(x.to_le_bytes());
             }
             teacher::disturb(&mut a, &mut rng, level);
+            let a = line.push(a, delay);
             t.step(a);
             sensor.acted(a);
         }
@@ -75,7 +90,9 @@ fn main() {
     let args: Vec<_> = std::env::args().collect();
     let u = |i: usize| args[i].parse::<u32>().unwrap();
     match args[1].as_str() {
-        "teach" | "gust" => collect(u(2), u(3), &args[4], args[1] == "gust"),
+        "teach" | "gust" | "lag" => {
+            collect(u(2), u(3), &args[4], args[1] != "teach", args[1] == "lag")
+        }
         "eval" => measure::eval(&args),
         _ => panic!("use teach FIRST COUNT OUTPUT"),
     }

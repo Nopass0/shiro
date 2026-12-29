@@ -40,7 +40,7 @@ impl Head {
             }
         }
         let mode = u32::from_le_bytes(chunks.next()?.try_into().ok()?);
-        if mode > 2 {
+        if mode > 3 {
             return None;
         }
         let w: Box<[f32]> = chunks
@@ -146,7 +146,19 @@ impl Driver {
         self.sensor.reset();
     }
     pub fn command(&mut self, net: Option<&Head>, frame: &[u8], goal: usize) -> Decision {
+        self.planned(net, frame, goal, &[])
+    }
+    pub fn planned(
+        &mut self,
+        net: Option<&Head>,
+        frame: &[u8],
+        goal: usize,
+        pending: &[Decision],
+    ) -> Decision {
         self.sensor.view(frame, goal);
+        if net.is_some_and(|n| n.mode == 3) {
+            self.sensor.pending(pending);
+        }
         self.tick += 1;
         let a = if let Some(net) = net {
             self.out = net.infer(&self.sensor, &mut self.memory);
