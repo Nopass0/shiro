@@ -1,0 +1,75 @@
+{
+  "procedure": [
+    "fresh Python process, one logical core, four runs per variant per environment",
+    "stock loads detection when creating OCR, lazy defers detection to the camera read",
+    "one prepare_watch, one locate, one camera read of all captions",
+    "timing starts after imports and frame load, first_search_ms combines model_ms, prepare_ms and query_ms, total_ms includes detection",
+    "order within each environment: stock lazy lazy stock stock lazy lazy stock"
+  ],
+  "image": "Synthetic Win32 fixture page 1 before click, rendered in Wine, Atlas 42",
+  "environment": {
+    "linux": {
+      "stock": {
+        "runs": 4,
+        "median": {
+          "model_ms": 323.04,
+          "prepare_ms": 140.36,
+          "query_ms": 545.04,
+          "detect_ms": 1346.91,
+          "first_search_ms": 1073.47,
+          "total_ms": 2420.38,
+          "rss_delta_after_first_search_kib": 51778.0
+        },
+        "exact_unique": 4,
+        "min_detected": 11,
+        "max_detected": 11
+      },
+      "lazy": {
+        "runs": 4,
+        "median": {
+          "model_ms": 150.28,
+          "prepare_ms": 109.45,
+          "query_ms": 503.6,
+          "detect_ms": 1759.71,
+          "first_search_ms": 781.99,
+          "total_ms": 2559.66,
+          "rss_delta_after_first_search_kib": 47820.0
+        },
+        "exact_unique": 4,
+        "min_detected": 11,
+        "max_detected": 11
+      }
+    },
+    "wine": {
+      "stock": {
+        "runs": 4,
+        "median": {
+          "model_ms": 562.71,
+          "prepare_ms": 454.84,
+          "query_ms": 831.85,
+          "detect_ms": 2781.11,
+          "first_search_ms": 1824.89,
+          "total_ms": 4717.79
+        },
+        "exact_unique": 4,
+        "min_detected": 11,
+        "max_detected": 11
+      },
+      "lazy": {
+        "runs": 4,
+        "median": {
+          "model_ms": 437.62,
+          "prepare_ms": 425.1,
+          "query_ms": 896.25,
+          "detect_ms": 3225.99,
+          "first_search_ms": 1996.86,
+          "total_ms": 5222.86
+        },
+        "exact_unique": 4,
+        "min_detected": 11,
+        "max_detected": 11
+      }
+    }
+  },
+  "decision": "keep existing implementation; no consistent end-to-end benefit"
+}
