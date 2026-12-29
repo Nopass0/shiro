@@ -1,0 +1,276 @@
+{
+  "preset": "quiet",
+  "platform": {
+    "system": "Linux x86_64",
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "rustc": "rustc 1.101.0 (4fe83d837 2026-12-22)",
+    "jvm": "openjdk version \"21.0.13\" 2026-10-20",
+    "torch": "2.8.0+cpu",
+    "numpy": "2.5.5"
+  },
+  "affinity": 2,
+  "weights": "14bde2d153526033d1f44d02596ef49b88ba900c2c793f226cb7d208f44a1a95",
+  "model_bytes": 415668,
+  "hashes": {
+    "src/voxel/motion.rs": "e647715e992265490ac164067be7b8ab905bbd8613e7e92c3a788203a42e7f86",
+    "bench/MotionRust.rs": "5078f17197bdcf9963af53571963f29b07cca5b768b6ae65ee1d2b3a2cd013b7",
+    "bench/MotionCheck.java": "c3c61717bde2f4d504a23c579b431525bfefdc2207c57fa193fb7ef21f17148e",
+    "integrations/motion/src/dev/shiro/motion/Controller.java": "0ba86d45126eca10241779b8b37afa400baf22285662857b8212e39129e7433f",
+    "bench/motion_features.cpp": "688ed91f3b2a4ade286d80abc01acfed383fa16ff022275a6ae8b02c83bddb3c",
+    "bench/motion_java.py": "9ebf89bbbbe5518991c064d45e88c118b064bd61b23a619caf85c4b595d4f9ea",
+    "shira/motion.py": "42f7c21db1e46abe2cf5c08f241a62fee12543ce150e318d8bfc671cd2da1030",
+    "bench/motion_rust.py": "438ed5c0fc4bcc875e276a00ec915d9fe07d8e3a5ed1ada37e03ca4e89039f45"
+  },
+  "settings": "rustc -O -C target-cpu=x86-64, SSE2. JVM flags from bench.motion_java (AVX and SuperWord disabled). Single-threaded offline replay of packed 128x72 RGB. Timings cover conversion through simultaneous control outputs, excluding rendering, capture, control dispatch, disk, model load and process startup. Trace diagnostics collected separately.",
+  "synthetic": {
+    "frames": 126,
+    "raw_sha256": "761da205e66ecd05ea7ea6bf8dc7af50cf05c7dc59f76173ea1b889333a1ae44",
+    "predictions_sha256": "7f1bca5bf36a64b50ad385ea6fed666578c4038d1ed6a60cb855626673d9b901",
+    "cpp_kernel": "688ed91f3b2a4a",
+    "features_cpp_abs_max": 0.0,
+    "hidden_torch_abs_max": 3.546476364135742e-06,
+    "torch": {
+      "frames_different_keys": 0,
+      "logits_abs_max": 9.5367431640625e-06,
+      "pitch_yaw_abs_max_deg": 1.0013580322265625e-05,
+      "f32_values_different_bits": 5881
+    },
+    "held_keys_and_look": {
+      "forward": 6,
+      "jump": 0,
+      "horizontal_turn": 37,
+      "forward_and_turn": 2,
+      "forward_jump_and_turn": 0,
+      "turn_threshold_deg": 0.75
+    },
+    "rust_replay": [
+      {
+        "warmup": 0,
+        "frames": 126,
+        "stream_bytes": 5096,
+        "load_ms": 0.599955,
+        "first_ms": 0.058849,
+        "wall_ms": {
+          "p50": 0.03952,
+          "p95": 0.067431,
+          "p99": 0.081964,
+          "p99.9": 0.088463,
+          "max": 4.10378,
+          "ticks_ge_50ms": 0
+        }
+      }
+    ],
+    "java_replay": [
+      {
+        "warmup": 0,
+        "load_ms": 78.552029,
+        "first_ms": 19.732828,
+        "wall_ms": {
+          "p50": 0.516679,
+          "p95": 9.300862,
+          "p99": 16.375464,
+          "p99.9": 18.237291,
+          "max": 19.732828,
+          "ticks_ge_50ms": 0
+        },
+        "frames": 126,
+        "cpu_ms": {
+          "p50": 0.528073,
+          "p95": 3.486776,
+          "p99": 3.960899,
+          "p99.9": 6.655021,
+          "max": 6.856341,
+          "ticks_ge_50ms": 0
+        }
+      }
+    ],
+    "java": {
+      "frames_different_keys": 0,
+      "logits_abs_max": 0.0,
+      "pitch_yaw_abs_max_deg": 0.0,
+      "f32_values_different_bits": 0
+    }
+  },
+  "validation": {
+    "episode": "c07/00478",
+    "video_sha256": "3ab5a302efc9687a5e1a6c25758beddf8a17f5dca36a0e2ddbe8ad6150249f1c",
+    "frames": 5882,
+    "raw_sha256": "55c1f08884cc040f080394a17f3ec43332ac819f82786b20f06a250e8102be92",
+    "predictions_sha256": "e66035bb7e039d237e49dc599c6e00167cbaf1e68716d0e4693366b19f72c343",
+    "cpp_kernel": "688ed91f3b2a4a",
+    "features_cpp_abs_max": 0.0,
+    "hidden_torch_abs_max": 5.476176738739014e-06,
+    "torch": {
+      "frames_different_keys": 0,
+      "logits_abs_max": 9.5367431640625e-06,
+      "pitch_yaw_abs_max_deg": 1.430511474609375e-05,
+      "f32_values_different_bits": 273208
+    },
+    "held_keys_and_look": {
+      "forward": 2710,
+      "jump": 1008,
+      "horizontal_turn": 2232,
+      "forward_and_turn": 1327,
+      "forward_jump_and_turn": 360,
+      "turn_threshold_deg": 0.75
+    },
+    "rust_replay": [
+      {
+        "warmup": 0,
+        "frames": 5882,
+        "stream_bytes": 5096,
+        "load_ms": 0.553586,
+        "first_ms": 0.077667,
+        "wall_ms": {
+          "p50": 0.029855,
+          "p95": 0.080261,
+          "p99": 0.240574,
+          "p99.9": 4.113462,
+          "max": 5.990262,
+          "ticks_ge_50ms": 0
+        }
+      },
+      {
+        "warmup": 2200,
+        "frames": 5882,
+        "stream_bytes": 5096,
+        "load_ms": 0.991186,
+        "first_ms": 0.037726,
+        "wall_ms": {
+          "p50": 0.03947,
+          "p95": 0.070506,
+          "p99": 0.09261,
+          "p99.9": 4.110463,
+          "max": 4.126367,
+          "ticks_ge_50ms": 0
+        }
+      },
+      {
+        "warmup": 2200,
+        "frames": 5882,
+        "stream_bytes": 5096,
+        "load_ms": 0.86783,
+        "first_ms": 0.027591,
+        "wall_ms": {
+          "p50": 0.029795,
+          "p95": 0.128544,
+          "p99": 0.433003,
+          "p99.9": 4.210114,
+          "max": 5.657427,
+          "ticks_ge_50ms": 0
+        }
+      },
+      {
+        "warmup": 2200,
+        "frames": 5882,
+        "stream_bytes": 5096,
+        "load_ms": 1.749891,
+        "first_ms": 0.038829,
+        "wall_ms": {
+          "p50": 0.041783,
+          "p95": 0.079029,
+          "p99": 0.103406,
+          "p99.9": 4.138575,
+          "max": 4.250704,
+          "ticks_ge_50ms": 0
+        }
+      }
+    ],
+    "java_replay": [
+      {
+        "warmup": 0,
+        "load_ms": 68.806027,
+        "first_ms": 28.81955,
+        "wall_ms": {
+          "p50": 0.237679,
+          "p95": 0.367324,
+          "p99": 0.737583,
+          "p99.9": 10.473001,
+          "max": 33.4653,
+          "ticks_ge_50ms": 0
+        },
+        "frames": 5882,
+        "cpu_ms": {
+          "p50": 0.239435,
+          "p95": 0.368585,
+          "p99": 0.670954,
+          "p99.9": 6.117466,
+          "max": 16.241007,
+          "ticks_ge_50ms": 0
+        }
+      },
+      {
+        "warmup": 2200,
+        "load_ms": 66.549935,
+        "first_ms": 0.294565,
+        "wall_ms": {
+          "p50": 0.248084,
+          "p95": 0.353354,
+          "p99": 0.561988,
+          "p99.9": 7.00535,
+          "max": 11.835419,
+          "ticks_ge_50ms": 0
+        },
+        "frames": 5882,
+        "cpu_ms": {
+          "p50": 0.24996,
+          "p95": 0.353814,
+          "p99": 0.536955,
+          "p99.9": 5.552048,
+          "max": 10.919802,
+          "ticks_ge_50ms": 0
+        }
+      },
+      {
+        "warmup": 2200,
+        "load_ms": 74.244176,
+        "first_ms": 0.33789,
+        "wall_ms": {
+          "p50": 0.248475,
+          "p95": 0.343118,
+          "p99": 0.502098,
+          "p99.9": 7.330632,
+          "max": 14.6708,
+          "ticks_ge_50ms": 0
+        },
+        "frames": 5882,
+        "cpu_ms": {
+          "p50": 0.250301,
+          "p95": 0.34387,
+          "p99": 0.453312,
+          "p99.9": 6.075643,
+          "max": 14.114477,
+          "ticks_ge_50ms": 0
+        }
+      },
+      {
+        "warmup": 2200,
+        "load_ms": 70.322234,
+        "first_ms": 0.264389,
+        "wall_ms": {
+          "p50": 0.246792,
+          "p95": 0.346663,
+          "p99": 0.481767,
+          "p99.9": 4.30066,
+          "max": 7.813085,
+          "ticks_ge_50ms": 0
+        },
+        "frames": 5882,
+        "cpu_ms": {
+          "p50": 0.248368,
+          "p95": 0.345502,
+          "p99": 0.457808,
+          "p99.9": 3.169967,
+          "max": 7.818892,
+          "ticks_ge_50ms": 0
+        }
+      }
+    ],
+    "java": {
+      "frames_different_keys": 0,
+      "logits_abs_max": 0.0,
+      "pitch_yaw_abs_max_deg": 0.0,
+      "f32_values_different_bits": 0
+    }
+  }
+}

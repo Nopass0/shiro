@@ -302,6 +302,23 @@ def archive(classes: Path, snapshot: dict[str, bytes], path: Path) -> None:
             raise ValueError("JAR inventory or CRC failure")
 
 
+def policy_files(preset: str) -> tuple[str, dict[str, Path]]:
+    files = {name: RES / name for name in RESOURCES}
+    if preset == "base":
+        return MOD, files
+    if preset not in ("quiet", "control"):
+        raise ValueError("Unknown movement policy")
+    key = "shiro/motion.bin"
+    files[key] = ROOT.parents[1] / "models" / "motion" / f"{preset}.bin"
+    report = json.loads(
+        (ROOT.parents[1] / "reports" / "motion_refine_test.json").read_bytes()
+    )
+    expected = report["models"]["joint" if preset == "quiet" else preset]["binary"]
+    if hashlib.sha256(files[key].read_bytes()).hexdigest() != expected:
+        raise ValueError("Movement policy checksum mismatch")
+    return MOD.replace(".jar", f"-{preset}.jar"), files
+
+
 def execute(root: Path, args: argparse.Namespace) -> None:
     classes = root / "classes"
     classes.mkdir()
@@ -321,13 +338,14 @@ def execute(root: Path, args: argparse.Namespace) -> None:
     sources.extend(app)
     sources.extend(TESTS / f"{name}.java" for name in tests)
     original = {source: source.read_bytes() for source in app}
-    data = {name: (RES / name).read_bytes() for name in RESOURCES}
+    module, resources = policy_files(args.preset)
+    data = {name: path.read_bytes() for name, path in resources.items()}
     weights = classes / "shiro" / "motion.bin"
     weights.parent.mkdir()
     weights.write_bytes(data["shiro/motion.bin"])
     fabric.compile_sources(sources, classes, jars)
     cp = [classes, *jars]
-    jar = root / MOD
+    jar = root / module
     if build:
         archive(classes, data, jar)
         cp.insert(0, jar)  # Exercise the actual distribution first on the classpath.
@@ -366,16 +384,16 @@ def execute(root: Path, args: argparse.Namespace) -> None:
     if check.returncode or "Trials are disabled." not in check.stderr:
         raise ValueError("Controller startup error was not isolated. " + check.stderr)
     if any(source.read_bytes() != raw for source, raw in original.items()) or any(
-        (RES / name).read_bytes() != raw for name, raw in data.items()
+        resources[name].read_bytes() != raw for name, raw in data.items()
     ):
         raise ValueError(
             "Runtime sources or weights changed during build. Please rerun."
         )
-    out = ROOT / "build" / MOD
+    out = ROOT / "build" / module
     out.parent.mkdir(parents=True, exist_ok=True)
     raw = jar.read_bytes()
     with tempfile.TemporaryDirectory(dir=out.parent) as stage:
-        path = Path(stage) / MOD
+        path = Path(stage) / module
         path.write_bytes(raw)
         path.replace(out)
     print("Weights SHA-256", hashlib.sha256(data["shiro/motion.bin"]).hexdigest())
@@ -386,6 +404,9 @@ def execute(root: Path, args: argparse.Namespace) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=("test", "build", "gl"))
+    parser.add_argument(
+        "--preset", choices=("base", "quiet", "control"), default="base"
+    )
     parser.add_argument("--sdk-dir", type=Path, default=ROOT / ".cache")
     parser.add_argument(
         "--fetch-sdk",

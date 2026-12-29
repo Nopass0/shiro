@@ -231,7 +231,7 @@ def idle_diff(a, b):
     }
 
 
-def test(base, source, manifest):
+def test(base, source, manifest, bundled=False):
     fixed = read(OUT / "motion_refine_dev.json")
     manifests = {
         "one": DATA / "vpt_manifest.json",
@@ -259,10 +259,16 @@ def test(base, source, manifest):
     }
     for k in ("control", "joint"):
         name = fixed[k]
-        path = base / name / "motion.npz"
+        if bundled:
+            prefix = Path("models/motion") / ("quiet" if k == "joint" else k)
+            path, recipe = prefix.with_suffix(".npz"), prefix.with_suffix(".json")
+        else:
+            path, recipe = base / name / "motion.npz", base / (name + "-study.json")
         if sha(path) != fixed["trial"][name]["weights"]:
             raise ValueError("stale or changed model")
-        models[k] = audit(path, base / (name + "-study.json"), held)
+        models[k] = audit(path, recipe, held)
+        if bundled and models[k]["binary"] != sha(prefix.with_suffix(".bin")):
+            raise ValueError("packaged decisions differ")
     comparisons = {}
     for group in ("base", "control"):
         a, b = (models[j]["results"] for j in (group, "joint"))
@@ -284,14 +290,23 @@ if __name__ == "__main__":
     p.add_argument("part", choices=("dev", "test"))
     p.add_argument("--base", type=Path, default=BASE)
     p.add_argument("--source", type=Path)
-    p.add_argument("--manifest", type=Path)
+    p.add_argument("--manifest", type=Path, default=DATA / "vpt_followup.json")
+    p.add_argument(
+        "--bundled",
+        action="store_true",
+        help="Evaluate the released pair using its frozen calibration",
+    )
     p.add_argument("--out", type=Path)
     args = p.parse_args()
+    if args.part == "test" and not args.source:
+        p.error("test requires --source with the follow-up features")
+    if args.part == "dev" and args.bundled:
+        p.error("--bundled is only used with test")
     torch.set_num_threads(1)
     report = (
         dev(args.base)
         if args.part == "dev"
-        else test(args.base, args.source, args.manifest)
+        else test(args.base, args.source, args.manifest, bundled=args.bundled)
     )
     dest = args.out or OUT / f"motion_refine_{args.part}.json"
     with dest.open("x") as f:

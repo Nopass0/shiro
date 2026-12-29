@@ -14,6 +14,7 @@ import argparse
 import hashlib
 import json
 import platform
+import shutil
 import subprocess
 import tempfile
 from pathlib import Path
@@ -43,8 +44,17 @@ SHAPE = (72, 128, 3)
 RGB = 128 * 72 * 3
 
 
-def build(directory):
+def build(directory, binary=BINARY):
+    """Compile the unmodified include_bytes! paths in a private source tree."""
     output = directory / "run"
+    for src, dst in (
+        (SOURCE, SOURCE),
+        (DRIVER, DRIVER),
+        (binary, BINARY),
+        (Path("models/motion-slalom.bin"), Path("models/motion-slalom.bin")),
+    ):
+        (directory / dst).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(src, directory / dst)
     subprocess.run(
         [
             "rustc",
@@ -53,7 +63,7 @@ def build(directory):
             "-O",
             "-C",
             "target-cpu=x86-64",
-            str(DRIVER),
+            str(directory / DRIVER),
             "-o",
             str(output),
         ],
@@ -299,19 +309,26 @@ def run(args, folder):
     if not 0 <= args.warm <= 40_000 or not 0 <= args.repeat <= 20:
         raise ValueError("warmup or repeat outside limits")
     torch.set_num_threads(1)
-    model = load(NPZ)
-    dev = json.loads(Path("reports/motion_v2_dev.json").read_text())
-    binary = BINARY.read_bytes()
+    npz, bundle, recipe = NPZ, BINARY, Path("reports/motion_v2_dev.json")
+    if args.preset != "base":
+        variant = Path("models/motion") / args.preset
+        npz, bundle, recipe = (
+            variant.with_suffix(ext) for ext in (".npz", ".bin", ".json")
+        )
+    model = load(npz)
+    dev = json.loads(recipe.read_text())
+    binary = bundle.read_bytes()
     if not (
         dev["part"] == "dev"
-        and dev["weights"] == digest(NPZ)
-        and dev["export"] == digest(BINARY)
+        and dev["weights"] == digest(npz)
+        and dev["export"] == digest(bundle)
         and dump(model, dev["decision"]) == binary
     ):
         raise ValueError("bundled Rust/Java and PyTorch weights differ")
-    exe = build(folder)
+    exe = build(folder, bundle)
     compile_java(folder, binary)
     result = {
+        "preset": args.preset,
         "platform": versions(),
         "affinity": args.core,
         "weights": dev["export"],
@@ -367,6 +384,7 @@ def main():
         action="store_true",
         help="fetch one pinned validation movie for RGB parity",
     )
+    p.add_argument("--preset", choices=("base", "quiet", "control"), default="base")
     p.add_argument("--temp", type=Path)
     p.add_argument("--core", type=int)
     p.add_argument("--warm", type=int, default=2200)

@@ -1,0 +1,546 @@
+[
+  {
+    "group": "c06",
+    "shard": 40,
+    "offset": 187167744,
+    "episode": "c06/15584",
+    "fold": "test",
+    "count": 1509,
+    "actions_sha256": "f3b47754d4352f3002562cde7aeb00e74cf6fbccf790a547693a16a8d04a3e88",
+    "bytes": 13914119,
+    "start": 187405824,
+    "part": "test",
+    "sha256": "b5a7943c491956f4224892d99fe64730c9e222d9f1fcf4a07c2d5cf1b349a506",
+    "axis_agreement": [
+      0.99337,
+      1.0
+    ]
+  },
+  {
+    "group": "c06",
+    "shard": 139,
+    "offset": 130718720,
+    "episode": "c06/71051",
+    "fold": "test",
+    "count": 1123,
+    "actions_sha256": "bca883efecce641d675809f72d9027b9d67908da99e7b35210919d4f8cd2c385",
+    "bytes": 36836097,
+    "start": 130905600,
+    "part": "test",
+    "sha256": "1c667eb56d1e3e7bc554caf1906630bcff1192fe190d18a28b203d059e8364bc",
+    "axis_agreement": [
+      1.0,
+      1.0
+    ]
+  },
+  {
+    "group": "c07",
+    "shard": 23,
+    "offset": 194590720,
+    "episode": "c07/01231",
+    "fold": "test",
+    "count": 4719,
+    "actions_sha256": "13ec19f036fb39412029b85bfd60b5a76c6c014002e93d1a247726ba291f937c",
+    "bytes": 160508366,
+    "start": 195379200,
+    "part": "test",
+    "sha256": "4b78e2dc9b2f642835f1106e9d0558ea4ad6b26037f45c0ddbabddbe43bdd1df",
+    "axis_agreement": [
+      1.0,
+      1.0
+    ]
+  },
+  {
+    "group": "c07",
+    "shard": 58,
+    "offset": 146131456,
+    "episode": "c07/03379",
+    "fold": "test",
+    "count": 5810,
+    "actions_sha256": "106eadeed0028c68324d356cdb19aaede8289ca3f9000490da3b61433b951297",
+    "bytes": 136429119,
+    "start": 146973696,
+    "part": "test",
+    "sha256": "15b91605e938422a200b2dc00d404e419eacefd1c9687b06fdbfc68577868f52",
+    "axis_agreement": [
+      0.91548,
+      0.91513
+    ]
+  },
+  {
+    "group": "c07",
+    "shard": 171,
+    "offset": 408358400,
+    "episode": "c07/11270",
+    "fold": "test",
+    "count": 5751,
+    "actions_sha256": "b40365a8947d800b807402af06503365ea365c9794bf01602b11849f5a0f60ba",
+    "bytes": 90869940,
+    "start": 409150976,
+    "part": "test",
+    "sha256": "36f391f53eec930511cfb80113a4dbad826ac3659948565b828f7c044078b035",
+    "axis_agreement": [
+      0.94122,
+      0.94574
+    ]
+  },
+  {
+    "group": "c08",
+    "shard": 14,
+    "offset": 107553280,
+    "episode": "c08/00802",
+    "fold": "test",
+    "count": 3790,
+    "actions_sha256": "4cf0ed7839be47003cfec46d57e9a58218069dccaa6b543c630c5ff5d6b48374",
+    "bytes": 27009044,
+    "start": 108122112,
+    "part": "test",
+    "sha256": "32c7f926e5f7380167954bcc48e065fc74945790b627cae1327a546ad71375a3",
+    "axis_agreement": [
+      0.95065,
+      0.93508
+    ]
+  },
+  {
+    "group": "c08",
+    "shard": 16,
+    "offset": 517955584,
+    "episode": "c08/00915",
+    "fold": "test",
+    "count": 5963,
+    "actions_sha256": "aa1a4cf5c0f638d573cad75a1568fd8ac702aa2af7fba7f4c52efa3a78c0d393",
+    "bytes": 111090604,
+    "start": 518824448,
+    "part": "test",
+    "sha256": "553617eb5d4b7f1419088e02ab1949bddb2e50d0fb6d0d16649f92dc8a8808e5",
+    "axis_agreement": [
+      0.91597,
+      0.90926
+    ]
+  },
+  {
+    "group": "c08",
+    "shard": 28,
+    "offset": 67589120,
+    "episode": "c08/01861",
+    "fold": "test",
+    "count": 5009,
+    "actions_sha256": "dc3efd41590d6bf4dc5ae869f065e20d24621712ff60eb96ccdd61830f56688c",
+    "bytes": 64637057,
+    "start": 68284416,
+    "part": "test",
+    "sha256": "3c7b6f9be42eaf5be13ee7ed62f980756fcf65c0d337f9802d3dea4f14ca40e7",
+    "axis_agreement": [
+      0.94629,
+      0.94569
+    ]
+  },
+  {
+    "group": "c08",
+    "shard": 41,
+    "offset": 48045568,
+    "episode": "c08/02956",
+    "fold": "test",
+    "count": 5895,
+    "actions_sha256": "0860ba172c4350e9d485e5365fe5a1834feead0d26f87f8cfba7bf69f2fda60d",
+    "bytes": 114199519,
+    "start": 48880640,
+    "part": "test",
+    "sha256": "0a82f2169b8405904efa2379ef637dcd5526d1d23d2d21d3c223103fc2657838",
+    "axis_agreement": [
+      0.97201,
+      0.96369
+    ]
+  },
+  {
+    "group": "c08",
+    "shard": 48,
+    "offset": 85765632,
+    "episode": "c08/03472",
+    "fold": "test",
+    "count": 5861,
+    "actions_sha256": "28a012da138af787977d28e1465f274b558d0951cb1cdad90b98351f96847ecb",
+    "bytes": 81091839,
+    "start": 86585344,
+    "part": "test",
+    "sha256": "e6b8717c53f13e1967c3ff65fa4d23394d2eef80a4c3b66a119692c4f02c2b9e",
+    "axis_agreement": [
+      0.943,
+      0.94625
+    ]
+  },
+  {
+    "group": "c08",
+    "shard": 64,
+    "offset": 418503680,
+    "episode": "c08/04467",
+    "fold": "test",
+    "count": 5941,
+    "actions_sha256": "9a20cffbdd2d720aa1e3fbc15c9f7bc9abc9f5438e9e83f864b01cd060ade945",
+    "bytes": 112851188,
+    "start": 419371520,
+    "part": "test",
+    "sha256": "b761ec124cbcb7d0a2ce065be3b6d04b5170d0e8c2d82261ae2ce3f740fd8c9a",
+    "axis_agreement": [
+      0.9271,
+      0.94747
+    ]
+  },
+  {
+    "group": "c08",
+    "shard": 68,
+    "offset": 143758336,
+    "episode": "c08/04686",
+    "fold": "test",
+    "count": 898,
+    "actions_sha256": "c3e6ea8c0e66dd727ea2c7c49923520fcaa2e9033778562604685a2c0fb90e8a",
+    "bytes": 15014747,
+    "start": 143885824,
+    "part": "test",
+    "sha256": "ed6ffda0ef6e2faa30b556adecf14998f104f470a883e5348b9deef5220dfdc0",
+    "axis_agreement": [
+      0.86288,
+      0.86399
+    ]
+  },
+  {
+    "group": "c09",
+    "shard": 7,
+    "offset": 152580608,
+    "episode": "c09/00294",
+    "fold": "test",
+    "count": 5506,
+    "actions_sha256": "00f1412b137e183e4f4e47c954c048a18fb3bc9e18de55013e50e828a3ecc9c5",
+    "bytes": 112587674,
+    "start": 153381376,
+    "part": "test",
+    "sha256": "6990bcc4485bc0e76d9c1b76ee594e9163bdd6dec91f6117892f78af50bce1a7",
+    "axis_agreement": [
+      0.8574,
+      0.85377
+    ]
+  },
+  {
+    "group": "c09",
+    "shard": 37,
+    "offset": 452768768,
+    "episode": "c09/01516",
+    "fold": "test",
+    "count": 5959,
+    "actions_sha256": "22a9cdc35ffd753191e26f0662c4abf53df1182362ab4ce70173393f11b32c46",
+    "bytes": 130597108,
+    "start": 453696000,
+    "part": "test",
+    "sha256": "734bdbb969d5338191049669c3d001b56bd1f69e32379920537217472845a903",
+    "axis_agreement": [
+      0.95233,
+      0.95116
+    ]
+  },
+  {
+    "group": "c09",
+    "shard": 48,
+    "offset": 101641216,
+    "episode": "c09/02281",
+    "fold": "test",
+    "count": 5162,
+    "actions_sha256": "c334adb057772cffc2b778f1cd7cbdf0e03446d7c8f734fafc06727dcadd89b0",
+    "bytes": 116674578,
+    "start": 102321664,
+    "part": "test",
+    "sha256": "cefed51c3af62001240ce6ad1a6847d8546b50662c05b30bed2be4a2b54c97ef",
+    "axis_agreement": [
+      0.98586,
+      0.98644
+    ]
+  },
+  {
+    "group": "c09",
+    "shard": 56,
+    "offset": 124135936,
+    "episode": "c09/02860",
+    "fold": "test",
+    "count": 4459,
+    "actions_sha256": "2ec84db2220458bf993481b406c5a875439d9dcf75fc7c9db86e9fbf5626fdbb",
+    "bytes": 61416480,
+    "start": 124728320,
+    "part": "test",
+    "sha256": "7286adb294e113976fdd7789d95349c9a31cc3df16eef1d79ee2e3b6d4f10c3a",
+    "axis_agreement": [
+      0.91431,
+      0.91969
+    ]
+  },
+  {
+    "group": "c09",
+    "shard": 58,
+    "offset": 189082112,
+    "episode": "c09/02986",
+    "fold": "test",
+    "count": 4576,
+    "actions_sha256": "193627295488200223a8ce18a1e517bebca96f38fa1e4e447fd2a9b1ed6c8c2a",
+    "bytes": 84934013,
+    "start": 189736960,
+    "part": "test",
+    "sha256": "a2e2352f3865d1075d1436858e55a159292c3cc2b0283d5631c5b21f62587b8c",
+    "axis_agreement": [
+      0.89661,
+      0.88962
+    ]
+  },
+  {
+    "group": "c09",
+    "shard": 64,
+    "offset": 509811712,
+    "episode": "c09/03268",
+    "fold": "test",
+    "count": 5780,
+    "actions_sha256": "666ae4078a32cfae82f3757c9336446c41e655790ca07ef7da2bc46f6c9c370d",
+    "bytes": 167232145,
+    "start": 510661120,
+    "part": "test",
+    "sha256": "9369979a1c18f1191a1f21253b5cfb0b45c8c7735fb34dafc10087906236983e",
+    "axis_agreement": [
+      0.95743,
+      0.95397
+    ]
+  },
+  {
+    "group": "c09",
+    "shard": 80,
+    "offset": 540030976,
+    "episode": "c09/03997",
+    "fold": "test",
+    "count": 5923,
+    "actions_sha256": "165e31f7387b7891b66e3253078dfc9d457ad3c25cfdad89477e0ea35c5d1259",
+    "bytes": 107254297,
+    "start": 540903936,
+    "part": "test",
+    "sha256": "e622a6b41aae6c07f7cbab7b7d237cdb11dfcd1c5ab576b4aa60b712bba97d27",
+    "axis_agreement": [
+      0.92621,
+      0.92587
+    ]
+  },
+  {
+    "group": "c09",
+    "shard": 81,
+    "offset": 148545024,
+    "episode": "c09/04041",
+    "fold": "test",
+    "count": 3572,
+    "actions_sha256": "365113ab3d4fb4f76e6eb26ac1f1e0cd412824a078ab80a582cba46b61706a3e",
+    "bytes": 66869306,
+    "start": 149081088,
+    "part": "test",
+    "sha256": "b482d6923f55cf1ddbebe5880165807e3b5cc02ba1860874fb84e052e8e53034",
+    "axis_agreement": [
+      0.94651,
+      0.94343
+    ]
+  },
+  {
+    "group": "c09",
+    "shard": 86,
+    "offset": 125447680,
+    "episode": "c09/04367",
+    "fold": "test",
+    "count": 4745,
+    "actions_sha256": "b079eed215190f62bd28cac0681db8da66027f6e31c0b0895925236c7cc03082",
+    "bytes": 124491730,
+    "start": 126135808,
+    "part": "test",
+    "sha256": "0b3b0900ec8959c4d9f3dd99692461e11a2d426429bd0d63e2fb7ad6e13e8f4f",
+    "axis_agreement": [
+      0.94309,
+      0.94098
+    ]
+  },
+  {
+    "group": "c09",
+    "shard": 98,
+    "offset": 571397120,
+    "episode": "c09/04932",
+    "fold": "test",
+    "count": 5760,
+    "actions_sha256": "33c5e60800f9c728161efbee1241449221199243dd6623bffb3a0c82f2e88bc5",
+    "bytes": 118937782,
+    "start": 572205568,
+    "part": "test",
+    "sha256": "9bb1c3033dbc66a4e2363b2ac72eec71a3ea99f1936597b74c782e008cac6467",
+    "axis_agreement": [
+      0.96492,
+      0.96024
+    ]
+  },
+  {
+    "group": "c09",
+    "shard": 100,
+    "offset": 301669376,
+    "episode": "c09/05048",
+    "fold": "test",
+    "count": 5857,
+    "actions_sha256": "383e7d2273e3596d9c7859bde169d2ac544954ca6f928d910f2201aae0ed4c35",
+    "bytes": 119549692,
+    "start": 302495232,
+    "part": "test",
+    "sha256": "ef92f7d2cac39a1a38706e7f44d78c752fc11b11b9095f699f745e6acc764fba",
+    "axis_agreement": [
+      0.93374,
+      0.93084
+    ]
+  },
+  {
+    "group": "c09",
+    "shard": 119,
+    "offset": 131904512,
+    "episode": "c09/06056",
+    "fold": "test",
+    "count": 5495,
+    "actions_sha256": "a34a2b4abd12bf8c62a43958db40908f9534a90f4a4b7b49858a766c875725e2",
+    "bytes": 129378221,
+    "start": 132716032,
+    "part": "test",
+    "sha256": "68d0a4d42ff17b542c368c31bda7432227461a876be5b65a42ff87b303bdc019",
+    "axis_agreement": [
+      0.93739,
+      0.93684
+    ]
+  },
+  {
+    "group": "c09",
+    "shard": 124,
+    "offset": 438632448,
+    "episode": "c09/06302",
+    "fold": "test",
+    "count": 5937,
+    "actions_sha256": "f08b1e428f804bc3133553e485299812c2fffbaa35aba146fb10dc82774ceee8",
+    "bytes": 111969387,
+    "start": 439506432,
+    "part": "test",
+    "sha256": "82a13f118a3dea8d748fbcb56ae69d2802d293512c90ee767ab079cdc0a2aa81",
+    "axis_agreement": [
+      0.88477,
+      0.8809
+    ]
+  },
+  {
+    "group": "c09",
+    "shard": 125,
+    "offset": 480769536,
+    "episode": "c09/06343",
+    "fold": "test",
+    "count": 5894,
+    "actions_sha256": "e8d08a3af487d4c600124d5b790ced3e207522075f7f9ab5eea07edf0cdc34b6",
+    "bytes": 114998108,
+    "start": 481630720,
+    "part": "test",
+    "sha256": "7a04f37ecf330f45ca245c3437915ff2450f6e4f030762c9559495163b57f5c8",
+    "axis_agreement": [
+      0.93399,
+      0.93314
+    ]
+  },
+  {
+    "group": "c10",
+    "shard": 0,
+    "offset": 71065600,
+    "episode": "c10/00001",
+    "fold": "test",
+    "count": 3942,
+    "actions_sha256": "a125d029533889e1e9346b18b585d5094cfe9c8025891045cfe27090dd5dae10",
+    "bytes": 24781957,
+    "start": 71622656,
+    "part": "test",
+    "sha256": "9658646beddcc9db7efd8260df806258a410c9d8ebf890595a84dc7085233e49",
+    "axis_agreement": [
+      0.91779,
+      0.92159
+    ]
+  },
+  {
+    "group": "c10",
+    "shard": 8,
+    "offset": 82463232,
+    "episode": "c10/00797",
+    "fold": "test",
+    "count": 1487,
+    "actions_sha256": "af315a3abbb06d9594a3c029814f22842b929e631e3f876a9edc2a60cd04b6f2",
+    "bytes": 12148204,
+    "start": 82682880,
+    "part": "test",
+    "sha256": "a6c9e92ba74ecf43fd9f04625da41423a4a5010d704146af421c33d71a286e5e",
+    "axis_agreement": [
+      0.85935,
+      0.86608
+    ]
+  },
+  {
+    "group": "c10",
+    "shard": 10,
+    "offset": 132884992,
+    "episode": "c10/00973",
+    "fold": "test",
+    "count": 5967,
+    "actions_sha256": "4b8c36e77433f4569527145a0481dd8b88afcbd5e11e1d05291b3c5de23a440f",
+    "bytes": 72836055,
+    "start": 133788160,
+    "part": "test",
+    "sha256": "c434b7ddeb0b1465a4758e9f04d5249385ea69514513f6916afd2d04e800efbc",
+    "axis_agreement": [
+      0.91049,
+      0.91485
+    ]
+  },
+  {
+    "group": "c10",
+    "shard": 11,
+    "offset": 159245312,
+    "episode": "c10/01059",
+    "fold": "test",
+    "count": 5968,
+    "actions_sha256": "dfb03870fc8412468ebfcef099da3a65eb0aadc86ef3023c3eabedbb2ff04a5c",
+    "bytes": 89296902,
+    "start": 160119808,
+    "part": "test",
+    "sha256": "690fc1059fb9419c9e63c11bd386449b3315188da08582d13618f315156a268d",
+    "axis_agreement": [
+      0.89459,
+      0.91218
+    ]
+  },
+  {
+    "group": "c10",
+    "shard": 23,
+    "offset": 92176384,
+    "episode": "c10/03066",
+    "fold": "test",
+    "count": 5482,
+    "actions_sha256": "62510105b0ffc5534103126dacf57d46b3dbdebc06c8f612f999d9de45f28859",
+    "bytes": 49724276,
+    "start": 92929536,
+    "part": "test",
+    "sha256": "8ae4e1a4fba9e8f408ff6079828d3256625bd31b1d7d9e34885d76bfa528d755",
+    "axis_agreement": [
+      0.86389,
+      0.86225
+    ]
+  },
+  {
+    "group": "c10",
+    "shard": 33,
+    "offset": 88668160,
+    "episode": "c10/03920",
+    "fold": "test",
+    "count": 5935,
+    "actions_sha256": "824ffd8e5bd60535b81ebd24b23bc3698c8772450d71a07a2664e89116ffe2a0",
+    "bytes": 67585473,
+    "start": 89549824,
+    "part": "test",
+    "sha256": "778a27b801f23c3faebcbb14b94459d993334fa401aacec243ece0ab62b3ce4b",
+    "axis_agreement": [
+      0.93023,
+      0.9304
+    ]
+  }
+]
