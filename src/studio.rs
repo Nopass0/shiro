@@ -267,7 +267,12 @@ impl App {
                     ui.add_space(5.);
                     ui.label(text("Тембр", 13., MUTE));
                     ui.add(Slider::new(&mut self.tone, -1.0..=1.0).fixed_decimals(1));
+                    if neural && self.root.join("base/voice_dialogue.npz").is_file() {
+                        ui.checkbox(&mut self.state.breaths, text("Вдохи", 13., MUTE))
+                            .on_hover_text("Иногда делать тихий вдох в паузе между фразами");
+                    }
                     if ui.small_button("Сбросить").clicked() {
+                        self.state.breaths = false;
                         self.tone = 0.;
                         self.voice_mode = "auto".into();
                         self.speed = 1.;

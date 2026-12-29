@@ -1,6 +1,25 @@
 //! Resolve one request at a time. Only UI-created receipts reach the desktop.
 use super::*;
 
+fn voice_expression(mood: &Value, breaths: bool) -> Value {
+    // Only the listener may enable breath sounds. Keep the rest of the
+    // expression intact and never let this setting leak into motor timing.
+    let mut style = mood
+        .get("expression")
+        .and_then(Value::as_object)
+        .cloned()
+        .unwrap_or_default();
+    style.remove("breath");
+    if breaths {
+        style.insert("breath".into(), Value::Bool(true));
+    }
+    if style.is_empty() {
+        Value::Null
+    } else {
+        Value::Object(style)
+    }
+}
+
 impl App {
     pub fn post(&mut self, obj: Value) -> bool {
         if self.worker.as_ref().is_some_and(|w| w.send(obj)) {
@@ -99,7 +118,7 @@ impl App {
         }
         let rate = percent(&self.state.mood["rate"]).clamp(0.95, 1.05) * self.speed;
         let voice = string(&self.state.mood["style"]);
-        let msg = json!({"cmd":"speak","text":body,"style":voice,"rate":rate,"tone":self.tone,"mode":self.voice_mode,"expression":self.state.mood.get("expression"),"token":self.state.token,"last":last});
+        let msg = json!({"cmd":"speak","text":body,"style":voice,"rate":rate,"tone":self.tone,"mode":self.voice_mode,"expression":voice_expression(&self.state.mood, self.state.breaths),"token":self.state.token,"last":last});
         self.state.emitting = self.send_audio(msg);
     }
     pub fn play(&mut self, body: &str, recording: &str, explicit: bool) {
@@ -1098,6 +1117,22 @@ fn board_transition(
         step.action.gesture_ms = motor.predict(&step.kind, step.distance, state.practice_fast);
     }
     Ok(result)
+}
+
+#[test]
+fn breath_is_opt_in_and_preserves_other_controls() {
+    let mood = json!({"expression":{"tone":0.1,"check_ms":37,"breath":true}});
+    assert_eq!(
+        voice_expression(&mood, false),
+        json!({"tone":0.1,"check_ms":37})
+    );
+    assert_eq!(voice_expression(&mood, true), mood["expression"]);
+    assert!(voice_expression(&Value::Null, false).is_null());
+    assert_eq!(voice_expression(&Value::Null, true), json!({"breath":true}));
+    assert_eq!(
+        voice_expression(&json!({"expression": "invalid"}), true),
+        json!({"breath":true})
+    );
 }
 
 #[cfg(test)]

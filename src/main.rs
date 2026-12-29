@@ -113,6 +113,7 @@ struct State {
     mic: bool,
     system: bool,
     talk: bool,
+    breaths: bool,
     pix: bool,
     learn: bool,
     gmail: bool,

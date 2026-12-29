@@ -284,6 +284,7 @@ fn studio_palette_and_settings_fit_even_with_long_sample() {
     let dir = root.join("base/mel");
     std::fs::create_dir_all(&dir).unwrap();
     std::fs::File::create_new(dir.join("flow.onnx")).unwrap();
+    std::fs::File::create_new(root.join("base/voice_dialogue.npz")).unwrap();
     for size in SIZES {
         let (ctx, mut app) = fixture(Page::Voice);
         app.root = root.clone();
@@ -299,6 +300,7 @@ fn studio_palette_and_settings_fit_even_with_long_sample() {
             for label in [
                 "Озвучить",
                 "С досадой",
+                "Вдохи",
                 "Студийные записи",
                 last,
                 "Отменить",
