@@ -21,7 +21,7 @@ import numpy as np
 
 from bench.office_calc import Calc, collect, imported, patch, snapshot
 from bench.office_web.artifacts import workbook
-from shira.calc_view import indices
+from shira.calc_view import Unreadable, View, indices
 
 # Модифицируется только новый профиль Calc внутри рабочего каталога прогона.
 # Одиночная F3 не требует системных клавиш-модификаторов и не используется
@@ -113,6 +113,19 @@ def spread(image):
     return float(np.sqrt(np.mean(sigmas**2) + np.var(means)))
 
 
+def painted(image):
+    """Лист с сеткой и видимыми заголовками, без распознавания заданных значений."""
+    try:
+        view = View.locate(image)
+    except Unreadable:
+        return None
+    for i in range(4):
+        l, t, r, b = view.grid.rect(0, i)
+        if (image[t + 2 : b - 2, l + 3 : r - (b - t) - 2, 2] < 160).sum() < 12:
+            return None
+    return view.page(image, stabilize=True)
+
+
 class Deadline:
     """Общий срок и срок отдельного вызова на случай блокировки ReadFile."""
 
@@ -154,6 +167,8 @@ class Window(Calc):
     method: int = 0
     zoom: int = 125
     dirty: bool = False
+    opening: bool = False
+    opening_extra: int = 0
     reopen: bytes | None = None
     source: bytes
     path: Path
@@ -190,6 +205,8 @@ class Window(Calc):
         folder.mkdir(parents=True, exist_ok=False)
         (folder / "registrymodifications.xcu").write_text(PROFILE, encoding="utf8")
         self.accept(f"open {self.episode}")
+        self.opening = True
+        self.opening_extra = 0
 
     def capture(self, method):
         self.send(f"frame {method}")
@@ -200,7 +217,25 @@ class Window(Calc):
         raw = np.frombuffer(self.read(w * h * 4), np.uint8).reshape(h, w, 4)
         return cv2.cvtColor(raw, cv2.COLOR_BGRA2BGR), int(valid)
 
+    def first_frame(self, *, timeout=4.0, interval=0.06):
+        """Не допускаем событий ввода, пока таблица не отрисована дважды."""
+        stop = time.monotonic() + timeout
+        last = None
+        while True:
+            image, ok = self.capture(self.method)
+            page = painted(image) if ok and spread(image) >= 3 else None
+            if page is not None and last is not None and np.array_equal(page, last):
+                self.opening = False
+                return image
+            if time.monotonic() >= stop:
+                raise TimeoutError("Calc не отрисовал устойчивый лист после открытия.")
+            self.opening_extra += 1
+            last = page
+            time.sleep(interval)
+
     def frame(self):
+        if self.opening:
+            return self.first_frame()
         image, ok = self.capture(self.method)
         if not ok or spread(image) < 3:
             raise RuntimeError("Не удалось получить пиксели Calc.")

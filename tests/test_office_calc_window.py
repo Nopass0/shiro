@@ -337,3 +337,28 @@ def test_first_windows_holdout_used_separate_recorded_books():
     assert sum(data["replay"]["commands"].values()) == data["replay"]["frames"] == 110
     for name, digest in data["model_sha256"].items():
         assert hashlib.sha256(Path("models", name).read_bytes()).hexdigest() == digest
+
+
+def test_first_sheet_requires_headers_and_two_stable_paints():
+    from bench.office_calc_window import painted
+
+    old = np.full((697, 1024, 3), 239, np.uint8)
+    old[-22] = 155
+    _, _, ordinary, _ = recovery_fixture()
+    assert painted(old) is None and painted(ordinary) is None
+    for j in range(4):
+        ordinary[160:166, 45 + j * 170 : 75 + j * 170] = 0
+    changed = ordinary.copy()
+    changed[306, 610] = 0
+    assert painted(changed) is not None
+    frames = iter((old, ordinary, old, ordinary, changed, changed))
+    app = Window(None, None)
+    app.opening = True
+    app.capture = lambda _: (next(frames), 1)
+    assert app.first_frame(interval=0) is changed
+    assert not app.opening and app.opening_extra == 5
+    app.opening = True
+    app.capture = lambda _: (old, 1)
+    with pytest.raises(TimeoutError):
+        app.first_frame(timeout=0)
+    assert app.opening

@@ -253,6 +253,7 @@ def evaluate(app, planner, task, dest=None, *, actor=Agent):
     }
     if actor is not Agent:
         stats["retry_geometry"] = "quarter"
+        stats["opening_extra"] = app.opening_extra
     if dest is not None:
         trace = dict(
             stats,
