@@ -10,6 +10,7 @@ import socket
 import struct
 import tempfile
 import time
+from collections import Counter
 from contextlib import contextmanager
 from pathlib import Path
 
@@ -42,6 +43,7 @@ class Screen:
         self.download = None
         self.completed = False
         self.requests = 0
+        self.local_requests = Counter()
         self.version = channel.call("Browser.getVersion")["product"]
         pages = [
             t
@@ -100,6 +102,9 @@ class Screen:
             if not self.allowed(req["url"], req["method"]):
                 raise Closed("Запрос за пределами учебной страницы заблокирован.")
             self.requests += 1
+            self.local_requests[
+                req["method"] + " " + req["url"][len(self.origin) :]
+            ] += 1
             self.pipe.send(
                 "Fetch.continueRequest",
                 {"requestId": params["requestId"]},

@@ -169,6 +169,29 @@ jobs:
           path: staging/office-transfer/**
           if-no-files-found: error
           retention-days: 5
+      - name: Choose actions on the closed practice inbox with three different goals
+        if: always() && steps.python.outcome == 'success'
+        env:
+          SHIRO_EDGE_LAB: '1'
+          SHIRO_ENVELOPE_LAB: '1'
+          SHIRO_ENVELOPE_GUIDED: '1'
+          SHIRO_EDGE_RAPID: '1'
+          SHIRO_OFFICE_DECIDE_LAB: '1'
+          SHIRO_ENVELOPE_SEED: '419956091'
+        run: |
+          & .\.venv\Scripts\python.exe -B -m pytest -q tests/test_office_decide.py
+          if ($LASTEXITCODE -ne 0) { throw 'Adapter or isolation checks failed' }
+          cargo test --quiet --locked --bin shiro edge_desktop_full_and_cancel -- --ignored --test-threads=1 --nocapture
+          if ($LASTEXITCODE -ne 0) { throw 'Autonomous branch failed' }
+          & .\.venv\Scripts\python.exe -B -m bench.office_decide_verify staging/office-decision --require-isolation
+      - name: Save the generated inbox, branch decisions and verified local drafts
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: office-decision
+          path: staging/office-decision/**
+          if-no-files-found: error
+          retention-days: 5
       - name: Check CSV and XLSX processing through the private desktop bridge
         if: always() && steps.python.outcome == 'success'
         env:

@@ -197,6 +197,7 @@ def exercise(args, *, gate=None):
                 )
                 actions[kind] += 1
             result["requests"] = client.requests
+            result["local_requests"] = dict(client.local_requests)
             result["repeat_captures"] = client.repeats
             draft = client.downloaded()
     except (KeyboardInterrupt, Closed, OSError, ValueError) as error:

@@ -358,5 +358,19 @@ def pipe(src, dst):
             return
 
 
+def no_external_calls(event, _args):
+    # Второй барьер внутри отдельного процесса. Он не применяется к
+    # браузеру и проверяется отдельно от адресации сообщений Win32.
+    if event.startswith(("socket.", "smtplib.")) or event in {
+        "subprocess.Popen",
+        "os.system",
+        "os.startfile",
+        "os.exec",
+        "os.spawn",
+    }:
+        raise PermissionError("Процесс принятия решений работает только с каналом.")
+
+
 if __name__ == "__main__":
+    sys.addaudithook(no_external_calls)
     pipe(sys.stdin.buffer, sys.stdout)

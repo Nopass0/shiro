@@ -199,7 +199,35 @@ def replay(folder, goal, name):
     }
 
 
-def verify(folder):
+def local_requests(proof):
+    # Намеренно отдельный список, чтобы сравнить границы двух компонентов.
+    allowed = {
+        "GET /mail",
+        "GET /letter",
+        "GET /files",
+        "GET /table",
+        "GET /report",
+        "GET /draft",
+        "GET /review",
+        "GET /ui.js",
+        "GET /ui.css",
+        "GET /asset/draft",
+        "POST /apply",
+    }
+    requests = proof.get("local_requests")
+    check(
+        isinstance(requests, dict)
+        and requests.keys() <= allowed
+        and all(type(n) is int and n > 0 for n in requests.values())
+        and sum(requests.values()) == proof["requests"]
+        and requests.get("GET /asset/draft") == 1
+        and requests.get("POST /apply", 0) > 0,
+        "Не подтверждён журнал локальных запросов браузера",
+    )
+    return requests
+
+
+def verify(folder, *, isolation=False):
     report = json.loads(Path("reports/office-decide-train.json").read_bytes())
     weights = sha(MODEL.read_bytes())
     check(weights == report["sha256"], "Контрольная сумма модели")
@@ -207,6 +235,8 @@ def verify(folder):
     proof = json.loads((folder / "Проверка.json").read_bytes())
     ticket = route["events"][0]["detail"]
     edge = browser(folder, proof, ticket)
+    if isolation or "local_requests" in proof:
+        edge["local_requests"] = local_requests(proof)
     rows, source = original(folder, proof, ticket)
     output = {}
     for name, goal in CASES.items():
@@ -233,8 +263,9 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("folder", type=Path)
     p.add_argument("--out", type=Path)
+    p.add_argument("--require-isolation", action="store_true")
     args = p.parse_args()
-    results = verify(args.folder)
+    results = verify(args.folder, isolation=args.require_isolation)
     with (args.out or args.folder / "verified.json").open("x", encoding="utf8") as f:
         print(json.dumps(results, indent=2, ensure_ascii=False), file=f)
     print(results["main_ms"], [e["actions"] for e in results["branches"].values()])

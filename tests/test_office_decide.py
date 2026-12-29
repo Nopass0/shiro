@@ -132,3 +132,101 @@ def test_exact_revisit_after_inspecting_document(monkeypatch):
     assert ctrl.decision(table, goal)["action"] == 4
     with pytest.raises(ValueError, match="repeat"):
         ctrl.decision(table, goal)
+
+
+def test_external_send_and_tampered_log_are_rejected():
+    from collections import Counter
+
+    from bench.office_decide_verify import local_requests
+    from integrations.office.browser import Screen
+    from integrations.office.pipe import Closed
+
+    class Channel:
+        def __init__(self):
+            self.sent = []
+
+        def send(self, event, fields, session):
+            self.sent.append((event, session))
+
+    # Имитируем приостановленные запросы. Ни одного сетевого обращения.
+    client = Screen.__new__(Screen)
+    client.origin = "http://127.0.0.1:15892"
+    client.pipe = Channel()
+    client.session = "synthetic"
+    client.requests = 0
+    client.local_requests = Counter()
+
+    def attempt(method, url):
+        client.event(
+            {
+                "method": "Fetch.requestPaused",
+                "params": {
+                    "requestId": "test",
+                    "request": {"method": method, "url": url},
+                },
+            }
+        )
+
+    for method, url in [
+        ("POST", "https://mail.example.invalid/apply"),
+        ("GET", "http://127.0.0.1:15893/mail"),
+        ("POST", client.origin + "/send"),
+        ("POST", client.origin + "/apply?redirect=1"),
+        ("GET", "mailto:person@example.invalid"),
+        ("GET", "https://example.invalid/asset/draft"),
+        ("PUT", client.origin + "/apply"),
+    ]:
+        with pytest.raises(Closed):
+            attempt(method, url)
+    assert client.requests == 0 and not client.pipe.sent
+    attempt("POST", client.origin + "/apply")
+    attempt("GET", client.origin + "/asset/draft")
+    result = {
+        "requests": client.requests,
+        "local_requests": dict(client.local_requests),
+    }
+    assert local_requests(result) == {"POST /apply": 1, "GET /asset/draft": 1}
+    assert client.pipe.sent == [("Fetch.continueRequest", "synthetic")] * 2
+    with pytest.raises(ValueError):
+        local_requests({**result, "requests": 3})
+    with pytest.raises(ValueError):
+        local_requests(
+            {
+                "requests": 3,
+                "local_requests": {**client.local_requests, "POST /send": 1},
+            }
+        )
+
+
+@pytest.mark.parametrize(
+    "event",
+    [
+        "socket.connect",
+        "socket.sendto",
+        "socket.getaddrinfo",
+        "smtplib.send",
+        "subprocess.Popen",
+        "os.startfile",
+    ],
+)
+def test_adapter_process_does_not_invite_services(event):
+    from bench.office_decide import no_external_calls
+
+    with pytest.raises(PermissionError):
+        no_external_calls(event, ())
+
+
+def test_process_guard_installed():
+    import subprocess
+    import sys
+
+    # Создаём в отдельном интерпретаторе только неприсоединённый
+    # сокет. Проверка должна прерваться ещё до его создания.
+    command = "import sys,socket; from bench.office_decide import no_external_calls; sys.addaudithook(no_external_calls); socket.socket()"
+    result = subprocess.run(
+        [sys.executable, "-B", "-c", command],
+        check=False,
+        capture_output=True,
+        timeout=25,
+    )
+    assert result.returncode != 0 and b"PermissionError" in result.stderr
