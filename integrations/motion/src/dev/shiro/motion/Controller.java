@@ -30,7 +30,8 @@ public final class Controller {
     private final float[] feature=new float[D];
     private final int[] grid=new int[81];
     private byte[] previous=new byte[N*3/2],current=new byte[N*3/2];
-    private boolean valid;
+    private boolean valid, usingLesson;
+    private final Timing timing;
     private final float pitchGain, yawGain;
     private final int[] held=new int[7];
     private final float[] offset=new float[7];
@@ -77,6 +78,7 @@ public final class Controller {
 
     void useLesson(Lesson demo) {
         if (valid || !demo.ready()) throw new IllegalStateException("Wrong trial state");
+        usingLesson=true;
         for(int i=0;i<7;i++) offset[i]=demo.bias(i);
     }
 
@@ -103,7 +105,8 @@ public final class Controller {
         return x;
     }
     private Controller(DataInputStream in) throws IOException {
-        if (in.readInt()!=0x534d5431 || in.readInt()!=D) throw new IOException("Unknown model");
+        int version=in.readInt();
+        if ((version!=0x534d5431 && version!=0x534d5432) || in.readInt()!=D) throw new IOException("Unknown model");
         h=in.readInt(); e=in.readInt();
         int plan=in.readInt();
         if (h<8 || h>256 || e<8 || e>256 || (plan!=0 && plan!=1)) throw new IOException("Dimensions");
@@ -118,6 +121,9 @@ public final class Controller {
         pw=values(in,h*AUX); pb=values(in,AUX);
         intermediate=new float[e+h+(hasPlan?AUX:0)];
         mw=values(in,intermediate.length*OUT); mb=values(in,OUT);
+        if(version==0x534d5432 && (h!=112 || e!=96 || !hasPlan))
+            throw new IOException("Timing encoder mismatch");
+        timing=version==0x534d5432 ? new Timing(in) : null;
         if (in.read()!=-1) throw new IOException("Trailing data");
         state=new float[h]; vector=new float[e]; logits=new float[OUT];
         inputGate=new float[3*h]; hiddenGate=new float[3*h];
@@ -126,6 +132,8 @@ public final class Controller {
 
     /** Call before switching streams, after a skipped capture, or on user input. */
     public void reset() {
+        usingLesson=false;
+        if(timing!=null) timing.clear();
         Arrays.fill(offset,0f);
         Arrays.fill(state,0f);
         Arrays.fill(held,0);
@@ -160,7 +168,7 @@ public final class Controller {
         boolean warm=valid;
         motion(current,warm?previous:current,feature,grid);
         byte[] swap=previous; previous=current; current=swap; valid=true;
-        Decision result=predict(feature);
+        Decision result=predict(feature,warm);
         if (!warm) {
             Arrays.fill(held,0);
             return IDLE;
@@ -265,7 +273,137 @@ public final class Controller {
         }
         return Math.max(-bound,Math.min(bound,gain*acc/total));
     }
-    private Decision predict(float[] x) {
+    /**
+     * A causal distribution over W x jump x {stationary, left, right}.
+     * Trained on frozen embeddings. Never reads user inputs, window state
+     * or the preceding player's decisions. The correction depends on the
+     * network's own last proposal. All buffers are fixed size.
+     */
+    private static final class Timing {
+        private static final int N_IN=374, N_H=64, N_OUT=40;
+        private final float[] config,weight,mean,inv,aw,ab,bw,bb,cw,cb;
+        private final float[] previous=new float[112], input=new float[N_IN];
+        private final float[] a=new float[N_H], b=new float[N_H], out=new float[N_OUT];
+        private final float[] utility=new float[8];
+        private final boolean[] prior=new boolean[4];
+
+        Timing(DataInputStream in) throws IOException {
+            if(in.readInt()!=0x4a544d31 || in.readInt()!=N_IN || in.readInt()!=N_H ||
+                    in.readInt()!=N_OUT || in.readInt()!=12) throw new IOException("Timing dimensions");
+            config=values(in,12);
+            for(int i=0;i<12;i++) {
+                if(config[i]<0 || config[i]>(i<3 || i==6 ? 1f : 3f)) throw new IOException("Timing range");
+            }
+            weight=values(in,4);
+            for(int j=0;j<4;j++) {
+                if(weight[j]<=0) throw new IOException("Timing frequency");
+                weight[j]=(float)Math.log(weight[j]);
+            }
+            mean=values(in,N_IN);
+            inv=values(in,N_IN);
+            for(float s:inv) if(s<=0) throw new IOException("Timing scale");
+            aw=values(in,N_IN*N_H); ab=values(in,N_H);
+            bw=values(in,N_H*N_H); bb=values(in,N_H);
+            cw=values(in,N_H*N_OUT); cb=values(in,N_OUT);
+        }
+
+        void clear() {
+            Arrays.fill(previous,0);
+            Arrays.fill(input,0);
+            Arrays.fill(a,0); Arrays.fill(b,0); Arrays.fill(out,0);
+            Arrays.fill(utility,0);
+            Arrays.fill(prior,false);
+        }
+
+        private static void silu(float[] z) {
+            for(int i=0;i<z.length;i++) z[i]*=sigmoid(z[i]);
+        }
+
+        private void normalize(int start) {
+            float top=out[start];
+            for(int i=start+1;i<start+12;i++) top=Math.max(top,out[i]);
+            float total=0;
+            for(int i=start;i<start+12;i++) {
+                out[i]=(float)Math.exp(out[i]-top);
+                total+=out[i];
+            }
+            for(int i=start;i<start+12;i++) out[i]/=total;
+        }
+
+        int decide(Controller c,boolean warm) {
+            // The encoder, GRU, motor logits and plan share one instant.
+            // Only the recurrent difference depends on the previous frame.
+            System.arraycopy(c.vector,0,input,0,96);
+            System.arraycopy(c.state,0,input,96,112);
+            System.arraycopy(c.logits,0,input,208,39);
+            System.arraycopy(c.prediction,0,input,247,11);
+            System.arraycopy(c.feature,240,input,258,4);
+            for(int i=0;i<112;i++) {
+                input[262+i]=warm?c.state[i]-previous[i]:0;
+                previous[i]=c.state[i];
+            }
+            if(!warm) return 0;
+            for(int i=0;i<N_IN;i++) {
+                input[i]=Math.max(-8f,Math.min(8f,(input[i]-mean[i])*inv[i]));
+            }
+            linear(input,a,aw,ab); silu(a);
+            linear(a,b,bw,bb); silu(b);
+            linear(b,out,cw,cb);
+            // out[0..11] estimated the previous action at training time.
+            normalize(12);
+            if(config[6]>0) normalize(24);
+            Arrays.fill(utility,0);
+            float idle=0;
+            for(int i=0;i<12;i++) {
+                float p=out[12+i]+config[6]*(out[24+i]-out[12+i]);
+                boolean walk=i>=6, jump=(i/3)%2==1;
+                if(i==0) idle=config[5]*p;
+                if(walk) utility[0]+=p;
+                if(jump) utility[1]+=p;
+                int side=i%3;
+                if(side!=0) {
+                    utility[side+1]+=p;
+                    if(walk) utility[side+3]+=p;
+                    if(walk && jump) utility[side+5]+=p;
+                }
+            }
+            for(int i=0;i<4;i++) {
+                float onset=sigmoid(out[36+i]-weight[i]);
+                float center=i==0?.022f:i==1?.012f:.075f;
+                utility[i]+=config[7]*onset;
+                if(!prior[i]) utility[i]+=config[i<2?9:10]*(onset-config[11]*center);
+                utility[i]-=config[Math.min(i,2)];
+            }
+            utility[0]*=config[8];
+            utility[1]*=config[8]*1.35f;
+            for(int i=4;i<8;i++) utility[i]=(utility[i]-(i<6?.275f:.22f))*config[i<6?3:4];
+            float best=idle;
+            int action=0;
+            for(int i=1;i<12;i++) {
+                int side=i%3;
+                boolean walk=i>=6,jump=i/3%2==1;
+                float score=(walk?utility[0]:0f)+(jump?utility[1]:0f);
+                if(side!=0) {
+                    score+=utility[side+1];
+                    if(walk) score+=utility[side+3];
+                    if(walk && jump) score+=utility[side+5];
+                }
+                if(score>best) { best=score; action=i; }
+            }
+            return action;
+        }
+
+        float observe(int[] held,int side,float yaw,boolean warm) {
+            if(!warm) return 0;
+            prior[0]=held[0]!=0; prior[1]=held[4]!=0;
+            prior[2]=side==1; prior[3]=side==2;
+            if(side==1) return Math.min(-.751f,yaw);
+            if(side==2) return Math.max(.751f,yaw);
+            return Math.max(-.749f,Math.min(.749f,yaw));
+        }
+    }
+
+    private Decision predict(float[] x,boolean warm) {
         linear(x,vector,ew,eb);
         for(int i=0;i<e;i++)vector[i]=Math.max(0f,vector[i]);
         linear(vector,inputGate,iw,ib);
@@ -283,10 +421,20 @@ public final class Controller {
         linear(intermediate,logits,mw,mb);
         // Never bind attack/use or invent a click. Motion and camera only.
         for(int i=0;i<7;i++)held[i]=sigmoid(logits[i]+offset[i])>=cut[i]?1:0;
-        if(held[0]+held[1]==2)held[logits[0]+offset[0]>=logits[1]+offset[1]?1:0]=0;
+        float yaw=angle(logits,KEYS+BINS,14f,yawGain);
+        if(timing!=null && !usingLesson) {
+            int action=timing.decide(this,warm);
+            held[0]=action>=6?1:0;
+            held[4]=action/3%2;
+            if(held[0]+held[1]==2)held[Math.max(.651f,sigmoid(logits[0]))>=sigmoid(logits[1])?1:0]=0;
+            yaw=timing.observe(held,action%3,yaw,warm);
+        } else {
+            // Demonstrations use exactly the calibrated Quiet lesson path.
+            if(held[0]+held[1]==2)held[logits[0]+offset[0]>=logits[1]+offset[1]?1:0]=0;
+        }
         if(held[2]+held[3]==2)held[logits[2]+offset[2]>=logits[3]+offset[3]?3:2]=0;
         boolean sprint=held[5]!=0&&held[0]!=0&&held[6]==0;
         return new Decision(held[0]!=0,held[1]!=0,held[2]!=0,held[3]!=0,held[4]!=0,
-            sprint,held[6]!=0,angle(logits,KEYS,9f,pitchGain),angle(logits,KEYS+BINS,14f,yawGain));
+            sprint,held[6]!=0,angle(logits,KEYS,9f,pitchGain),yaw);
     }
 }

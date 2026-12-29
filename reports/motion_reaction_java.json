@@ -1,0 +1,206 @@
+{
+ "episode": "c07/00478",
+ "frames": 5882,
+ "source": "3ab5a302efc9687a5e1a6c25758beddf8a17f5dca36a0e2ddbe8ad6150249f1c",
+ "lock": "4e8dc8507a4a147175b92e028bb2ba99fa7e7119b0c271885f38545064158684",
+ "java": "JDK21, serial GC, 1 core, no AVX or SuperWord. Local CPU under concurrent load. YUV: Java vs full-precision PyTorch replay. RGB: same episode decoded at 128x72 for timing. No game, GL, disk or input latency included.",
+ "trials": {
+  "timing": {
+   "model": "adamw",
+   "binary": "c47e7792e2053c942db389f318181ada76ba8cc5adf481eeba5f6c10ddbec5c9",
+   "mean_abs_logit_gap": 6.547239763676771e-07,
+   "key_mismatches": 0,
+   "max_angle_gap": 1.33514404296875e-05,
+   "angle_mismatches_above_0_001_deg": 0,
+   "yuv": {
+    "warmup": 2200,
+    "load_ms": 66.031975,
+    "first_ms": 9.793344,
+    "wall_ms": {
+     "p50": 0.25223,
+     "p95": 0.310388,
+     "p99": 0.375347,
+     "p99.9": 0.711894,
+     "max": 9.793344,
+     "ticks_ge_50ms": 0
+    },
+    "frames": 5882,
+    "cpu_ms": {
+     "p50": 0.253295,
+     "p95": 0.310931,
+     "p99": 0.370749,
+     "p99.9": 0.538248,
+     "max": 1.335639,
+     "ticks_ge_50ms": 0
+    }
+   },
+   "rgb": [
+    {
+     "warmup": 2200,
+     "load_ms": 47.832836,
+     "first_ms": 0.322427,
+     "wall_ms": {
+      "p50": 0.258951,
+      "p95": 0.355407,
+      "p99": 0.502869,
+      "p99.9": 1.989454,
+      "max": 4.389237,
+      "ticks_ge_50ms": 0
+     },
+     "frames": 5882,
+     "cpu_ms": {
+      "p50": 0.259565,
+      "p95": 0.355957,
+      "p99": 0.494423,
+      "p99.9": 1.330552,
+      "max": 2.152109,
+      "ticks_ge_50ms": 0
+     }
+    },
+    {
+     "warmup": 2200,
+     "load_ms": 65.925152,
+     "first_ms": 0.364931,
+     "wall_ms": {
+      "p50": 0.240954,
+      "p95": 0.468798,
+      "p99": 1.472473,
+      "p99.9": 7.320987,
+      "max": 28.766587,
+      "ticks_ge_50ms": 0
+     },
+     "frames": 5882,
+     "cpu_ms": {
+      "p50": 0.241658,
+      "p95": 0.470698,
+      "p99": 1.316461,
+      "p99.9": 5.317991,
+      "max": 28.776415,
+      "ticks_ge_50ms": 0
+     }
+    },
+    {
+     "warmup": 2200,
+     "load_ms": 66.106556,
+     "first_ms": 0.367344,
+     "wall_ms": {
+      "p50": 0.290118,
+      "p95": 0.506054,
+      "p99": 1.326873,
+      "p99.9": 6.404979,
+      "max": 18.325907,
+      "ticks_ge_50ms": 0
+     },
+     "frames": 5882,
+     "cpu_ms": {
+      "p50": 0.290891,
+      "p95": 0.504427,
+      "p99": 1.285575,
+      "p99.9": 3.444745,
+      "max": 11.203553,
+      "ticks_ge_50ms": 0
+     }
+    }
+   ]
+  },
+  "timing_alternate": {
+   "model": "shira",
+   "binary": "90bec55510eefdc1fc8d198a98545e51f7f0698a2b7f3372a68a64989a9a2477",
+   "mean_abs_logit_gap": 6.547239763676771e-07,
+   "key_mismatches": 0,
+   "max_angle_gap": 1.33514404296875e-05,
+   "angle_mismatches_above_0_001_deg": 0,
+   "yuv": {
+    "warmup": 2200,
+    "load_ms": 59.495232,
+    "first_ms": 0.336378,
+    "wall_ms": {
+     "p50": 0.249907,
+     "p95": 0.576991,
+     "p99": 1.249376,
+     "p99.9": 6.258283,
+     "max": 34.895017,
+     "ticks_ge_50ms": 0
+    },
+    "frames": 5882,
+    "cpu_ms": {
+     "p50": 0.251132,
+     "p95": 0.571367,
+     "p99": 1.079059,
+     "p99.9": 3.23223,
+     "max": 5.744252,
+     "ticks_ge_50ms": 0
+    }
+   },
+   "rgb": [
+    {
+     "warmup": 2200,
+     "load_ms": 181.202415,
+     "first_ms": 0.414696,
+     "wall_ms": {
+      "p50": 0.290869,
+      "p95": 0.550802,
+      "p99": 2.046023,
+      "p99.9": 8.59146,
+      "max": 40.255715,
+      "ticks_ge_50ms": 0
+     },
+     "frames": 5882,
+     "cpu_ms": {
+      "p50": 0.291833,
+      "p95": 0.543826,
+      "p99": 1.800487,
+      "p99.9": 7.731187,
+      "max": 16.582364,
+      "ticks_ge_50ms": 0
+     }
+    },
+    {
+     "warmup": 2200,
+     "load_ms": 71.248918,
+     "first_ms": 0.375487,
+     "wall_ms": {
+      "p50": 0.282787,
+      "p95": 0.362387,
+      "p99": 0.501757,
+      "p99.9": 4.394424,
+      "max": 30.668745,
+      "ticks_ge_50ms": 0
+     },
+     "frames": 5882,
+     "cpu_ms": {
+      "p50": 0.28385,
+      "p95": 0.362597,
+      "p99": 0.480913,
+      "p99.9": 1.674671,
+      "max": 20.906903,
+      "ticks_ge_50ms": 0
+     }
+    },
+    {
+     "warmup": 2200,
+     "load_ms": 247.464511,
+     "first_ms": 0.24447,
+     "wall_ms": {
+      "p50": 0.283929,
+      "p95": 0.359162,
+      "p99": 0.751574,
+      "p99.9": 6.381743,
+      "max": 21.220673,
+      "ticks_ge_50ms": 0
+     },
+     "frames": 5882,
+     "cpu_ms": {
+      "p50": 0.284952,
+      "p95": 0.358421,
+      "p99": 0.667008,
+      "p99.9": 2.956913,
+      "max": 16.939674,
+      "ticks_ge_50ms": 0
+     }
+    }
+   ]
+  }
+ },
+ "rgb_sha256": "55c1f08884cc040f080394a17f3ec43332ac819f82786b20f06a250e8102be92"
+}

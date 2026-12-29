@@ -306,6 +306,20 @@ def policy_files(preset: str) -> tuple[str, dict[str, Path]]:
     files = {name: RES / name for name in RESOURCES}
     if preset == "base":
         return MOD, files
+    if preset in ("timing", "timing_alternate"):
+        key = "shiro/motion.bin"
+        files[key] = ROOT.parents[1] / "models" / "motion" / f"{preset}.bin"
+        report = json.loads(
+            (ROOT.parents[1] / "reports" / "motion_reaction_dev.json").read_bytes()
+        )
+        tag = "primary" if preset == "timing" else "other_optimizer"
+        selected = report["selected"][tag]
+        if (
+            hashlib.sha256(files[key].read_bytes()).hexdigest()
+            != report["candidates"][selected]["binary"]
+        ):
+            raise ValueError("Timing policy checksum mismatch")
+        return MOD.replace(".jar", f"-{preset}.jar"), files
     if preset not in ("quiet", "control"):
         raise ValueError("Unknown movement policy")
     key = "shiro/motion.bin"
@@ -405,7 +419,9 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=("test", "build", "gl"))
     parser.add_argument(
-        "--preset", choices=("base", "quiet", "control"), default="base"
+        "--preset",
+        choices=("base", "quiet", "control", "timing", "timing_alternate"),
+        default="base",
     )
     parser.add_argument("--sdk-dir", type=Path, default=ROOT / ".cache")
     parser.add_argument(
