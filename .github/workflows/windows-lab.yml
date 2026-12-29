@@ -91,6 +91,10 @@ jobs:
         if: always() && steps.python.outcome == 'success'
         run: |
           & .\.venv\Scripts\python.exe -B -m bench.office_choices_native --out staging/office-choices --seed 8477521 --fresh
+      - name: Repeat the blind selection challenge on unseen native forms
+        if: always() && steps.python.outcome == 'success'
+        run: |
+          & .\.venv\Scripts\python.exe -B -m bench.office_choices_native --out staging/office-choice-holdout --seed 3181337 --challenge
       - name: Save only the synthetic native form evidence
         if: always()
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
@@ -100,6 +104,9 @@ jobs:
             staging/office-choices/*.json
             staging/office-choices/*.png
             staging/office-choices/worker.txt
+            staging/office-choice-holdout/*.json
+            staging/office-choice-holdout/*.png
+            staging/office-choice-holdout/worker.txt
           if-no-files-found: warn
           retention-days: 5
       - name: Transfer an exact caption across three dedicated Win32 windows
