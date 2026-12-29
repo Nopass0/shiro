@@ -1,4 +1,4 @@
-//! Сверка одной выбранной пользователем локальной копии. Подпроцесс
+//! Сверка явно выбранных локальных копий. Подпроцесс
 //! получает байты по каналу. Путь и право записи остаются у клиента.
 use crate::{
     desktop::Halt,
@@ -17,6 +17,7 @@ use std::{
 };
 
 pub(super) mod autoplay;
+mod compare;
 mod draft;
 mod lesson;
 mod panel;
@@ -251,6 +252,7 @@ enum Outcome {
 
 enum Engine {
     Totals,
+    Compare,
     Choices,
     Decision,
 }
@@ -260,9 +262,13 @@ fn command(engine: Engine, root: &Path) -> Result<Command, String> {
     let mut cmd = Command::new(python);
     cmd.current_dir(root).env_clear().arg("-I");
     let entry = match engine {
-        Engine::Totals => {
+        Engine::Totals | Engine::Compare => {
             cmd.arg("-S");
-            "integrations.office.totals"
+            if matches!(engine, Engine::Compare) {
+                "integrations.office.reconcile"
+            } else {
+                "integrations.office.totals"
+            }
         }
         Engine::Choices | Engine::Decision => {
             for key in ["OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"] {
@@ -501,6 +507,7 @@ pub(super) struct Sheet {
     drafting: bool,
     csv: Csv,
     retry: Option<Candidate>,
+    pair: compare::Panel,
     preview: Option<Check>,
     vision: vision::Selection,
     transfer: Option<vision::Ticket>,
@@ -535,10 +542,11 @@ impl Sheet {
         }
     }
     pub(super) fn active(&self) -> bool {
-        self.job.is_some() || self.vision.busy()
+        self.job.is_some() || self.vision.busy() || self.pair.active()
     }
     pub(super) fn stop(&mut self) {
         self.stop.stop();
+        self.pair.clear();
         self.forget_transfer();
         self.clear_editors();
         self.preview = None;
@@ -673,6 +681,7 @@ impl Sheet {
     }
 
     pub(super) fn update(&mut self, root: &Path, halt: &Halt, ctx: &Context) {
+        self.pair.poll(ctx, root, halt);
         self.vision.maintain(ctx);
         if let Some(ticket) = self.transfer.as_ref() {
             if !ticket.active() || halt.stopped() || !self.expanded || self.root != root {

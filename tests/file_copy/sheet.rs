@@ -207,3 +207,64 @@ fn sheet_checks_entire_envelope_and_keeps_its_name_private() {
     assert!(!report.destination().unwrap().exists());
     assert_eq!(fs::read(&path).unwrap(), b"To: person3\r\n\r\nbody");
 }
+
+#[test]
+fn paired_rechecks_both_copies_before_book_and_draft() {
+    for side in [0, 1] {
+        for late in [false, true] {
+            let left = Fixture::new();
+            let right = Fixture::new();
+            let go = Halt::default();
+            let origin = left.open();
+            let peer = right.open();
+            let chosen = origin.paired(&peer).unwrap();
+            let change = if side == 0 { left.file() } else { right.file() };
+            let output = chosen.output();
+            assert_eq!(output.parent().unwrap(), left.file().with_file_name(FOLDER));
+            assert_ne!(output, origin.output());
+            if late {
+                let saved = chosen.save(b"PK\x03\x04pair", &go, &go).unwrap();
+                fs::write(change, b"X;Y\nA;15\n").unwrap();
+                let letter = Letter {
+                    subject: "Проверить две выгрузки".into(),
+                    body: "Две строки не совпали.".into(),
+                };
+                assert!(saved
+                    .save_draft(&letter, b"PK\x03\x04sample", false, &go, &go)
+                    .is_err());
+                assert!(!saved.destination().unwrap().exists());
+                assert_eq!(fs::read(output).unwrap(), b"PK\x03\x04pair");
+            } else {
+                fs::write(change, b"X;Y\nA;11\n").unwrap();
+                assert!(chosen.save(b"PK\x03\x04pair", &go, &go).is_err());
+                assert!(!output.exists());
+            }
+        }
+    }
+}
+
+#[test]
+fn paired_refuses_one_copy_twice_and_unrelated_write() {
+    let left = Fixture::new();
+    let right = Fixture::new();
+    let key = left.open();
+    let go = Halt::default();
+    assert!(key.paired(&left.open()).is_err());
+    let mut lesson = right.open();
+    lesson.require_new_folder();
+    assert!(key.paired(&lesson).is_err());
+    let second = right.open();
+    let same = key.paired(&second).unwrap();
+    assert!(same.paired(&second).is_err());
+    let output = same.output();
+    fs::create_dir(output.parent().unwrap()).unwrap();
+    fs::write(&output, b"prior").unwrap();
+    assert!(same.save(b"PK\x03\x04new", &go, &go).is_err());
+    assert_eq!(fs::read(&output).unwrap(), b"prior");
+    let fresh = key.paired(&second).unwrap();
+    assert_ne!(output, fresh.output());
+    let stop = Halt::default();
+    stop.stop();
+    assert!(fresh.save(b"PK\x03\x04new", &go, &stop).is_err());
+    assert!(!fresh.output().exists());
+}

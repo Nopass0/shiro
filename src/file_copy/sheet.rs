@@ -45,6 +45,7 @@ impl Published {
         let path = self.path();
         let _guard = guard_dirs(parent(&path)?)?;
         if parent(destination)? != parent(&path)?
+            || (details && self.original.peer.is_some())
             || !letter.valid()
             || audit.is_empty()
             || audit.len() > AUDIT_LIMIT
@@ -52,6 +53,7 @@ impl Published {
             return Err(DRAFT_ERROR.into());
         }
         let (mut original, stamp, _) = snapshot(&self.original.path, stop, INPUT_LIMIT)?;
+        let mut peer = self.original.lock_peer(stop)?;
         let (mut book, book_stamp, bytes) = snapshot(&path, stop, OUTPUT_LIMIT as u64)?;
         if stamp != self.original.stamp
             || book_stamp != self.book
@@ -88,10 +90,17 @@ impl Published {
                 .take(DRAFT_LIMIT as u64 + 1)
                 .read_to_end(&mut observed)
                 .map_err(|_| FAILED)?;
-            if observed != data || [stamp.file_id, book_stamp.file_id].contains(&identity(file)?) {
+            let id = identity(file)?;
+            if observed != data
+                || [stamp.file_id, book_stamp.file_id].contains(&id)
+                || peer.as_ref().is_some_and(|p| p.stamp.file_id == id)
+            {
                 return Err(DRAFT_ERROR.into());
             }
             verify(&observed)?;
+            if let Some(guard) = peer.as_mut() {
+                guard.verify(stop)?;
+            }
             if stream(&mut original, None, stop)? != stamp
                 || stream(&mut book, None, stop)? != book_stamp
                 || identity(&source(&self.original.path)?)? != stamp.file_id
@@ -113,6 +122,26 @@ pub(crate) struct Snapshot {
     stamp: Stamp,
     kind: &'static str,
     new_folder_only: bool,
+    peer: Option<(PathBuf, Stamp)>,
+}
+
+// Для пары оставляем открытыми обе цепочки каталогов и оба файла.
+// На Windows исходные файлы открыты для чтения без разделения записи.
+struct Peer {
+    _dirs: Vec<File>,
+    file: File,
+    path: PathBuf,
+    stamp: Stamp,
+}
+impl Peer {
+    fn verify(&mut self, stop: &Halt) -> Result<(), String> {
+        if stream(&mut self.file, None, stop)? != self.stamp
+            || identity(&source(&self.path)?)? != self.stamp.file_id
+        {
+            return Err(CHANGED.into());
+        }
+        Ok(())
+    }
 }
 
 fn snapshot(path: &Path, halt: &Halt, limit: u64) -> Result<(File, Stamp, Vec<u8>), String> {
@@ -181,6 +210,7 @@ impl Snapshot {
                 stamp,
                 kind,
                 new_folder_only: false,
+                peer: None,
             },
             data,
         ))
@@ -204,6 +234,53 @@ impl Snapshot {
         self.new_folder_only = true;
     }
 
+    pub(crate) fn paired(&self, other: &Self) -> Result<Self, String> {
+        if self.peer.is_some()
+            || other.peer.is_some()
+            || self.new_folder_only
+            || other.new_folder_only
+            || self.kind == "eml"
+            || other.kind == "eml"
+            || self.stamp.file_id == other.stamp.file_id
+        {
+            return Err("Выбери две разные локальные копии CSV или XLSX.".into());
+        }
+        let _guard = guard_dirs(parent(&self.path)?)?;
+        let child = self.path.with_file_name(FOLDER);
+        let _child_guard = match fs::symlink_metadata(&child) {
+            Err(e) if e.kind() == std::io::ErrorKind::NotFound => None,
+            Err(_) => return Err(INVALID.into()),
+            Ok(_) => Some(guard_dirs(&child)?),
+        };
+        let output = (1..=100)
+            .map(|n| child.join(format!("Сопоставление {n:02}.xlsx")))
+            .find(|p| {
+                fs::symlink_metadata(p).is_err_and(|e| e.kind() == std::io::ErrorKind::NotFound)
+            })
+            .ok_or(EXISTS)?;
+        Ok(Self {
+            output,
+            peer: Some((other.path.clone(), other.stamp.clone())),
+            ..self.clone()
+        })
+    }
+    fn lock_peer(&self, stop: &Halt) -> Result<Option<Peer>, String> {
+        let Some((path, stamp)) = &self.peer else {
+            return Ok(None);
+        };
+        let dirs = guard_dirs(parent(path)?)?;
+        let (file, observed, _) = snapshot(path, stop, INPUT_LIMIT)?;
+        if observed != *stamp {
+            return Err(CHANGED.into());
+        }
+        Ok(Some(Peer {
+            _dirs: dirs,
+            file,
+            path: path.clone(),
+            stamp: stamp.clone(),
+        }))
+    }
+
     pub(crate) fn read(&self, halt: &Halt) -> Result<Vec<u8>, String> {
         let _guard = guard_dirs(parent(&self.path)?)?;
         let (_, stamp, data) = snapshot(&self.path, halt, INPUT_LIMIT)?;
@@ -224,6 +301,7 @@ impl Snapshot {
         }
         global.check()?;
         let _source_folder = guard_dirs(parent(&self.path)?)?;
+        let mut peer = self.lock_peer(stop)?;
         let (mut input, stamp, _) = snapshot(&self.path, stop, INPUT_LIMIT)?;
         if stamp != self.stamp {
             return Err(CHANGED.into());
@@ -260,8 +338,14 @@ impl Snapshot {
             if recorded.bytes != bytes.len() as u64
                 || recorded.digest != expected
                 || recorded.file_id == stamp.file_id
+                || peer
+                    .as_ref()
+                    .is_some_and(|p| p.stamp.file_id == recorded.file_id)
             {
                 return Err(FAILED.into());
+            }
+            if let Some(guard) = peer.as_mut() {
+                guard.verify(stop)?;
             }
             if stream(&mut input, None, stop)? != stamp
                 || identity(&source(&self.path)?)? != stamp.file_id

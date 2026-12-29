@@ -21,6 +21,8 @@ mod decision;
 mod envelope;
 #[path = "mail/goals.rs"]
 mod goals;
+#[path = "mail/paired.rs"]
+mod paired;
 #[path = "mail/paint.rs"]
 mod paint;
 #[path = "mail/transfer.rs"]

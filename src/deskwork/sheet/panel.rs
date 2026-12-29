@@ -16,7 +16,7 @@ fn value(v: &str) -> &str {
     }
 }
 
-fn csv_controls(ui: &mut Ui, current: &mut Csv) -> bool {
+pub(super) fn csv_controls(ui: &mut Ui, current: &mut Csv) -> bool {
     let previous = *current;
     ui.label(text("Разделитель", 13., MUTE));
     let label = |sep| match sep {
@@ -42,7 +42,7 @@ fn csv_controls(ui: &mut Ui, current: &mut Csv) -> bool {
     *current != previous
 }
 
-fn sheet_controls(ui: &mut Ui, tabs: &[String], chosen: usize) -> Option<usize> {
+pub(super) fn sheet_controls(ui: &mut Ui, tabs: &[String], chosen: usize) -> Option<usize> {
     let mut tab = chosen;
     ComboBox::from_id_salt("sheet-picker")
         .width(ui.available_width().min(210.))
@@ -104,6 +104,12 @@ impl Sheet {
                 {
                     self.expanded = true;
                 }
+                if free
+                    && self.root.join("integrations/office/reconcile.py").is_file()
+                    && key(ui, "Сравнить два файла", false)
+                {
+                    self.pair.open();
+                }
             });
             ui.label(text(
                 "Перетащи CSV, XLSX или письмо EML с одной таблицей. Выбор файла — Ctrl+O.",
@@ -119,6 +125,16 @@ impl Sheet {
             return false;
         }
         let ctx = ui.ctx().clone();
+        let two = !self.expanded
+            && free
+            && !self.active()
+            && ctx.input(|i| i.raw.dropped_files.len() == 2);
+        if two && self.root.join("integrations/office/reconcile.py").is_file() {
+            self.pair.open();
+        }
+        if !self.training_only && self.pair.ui(ui, free) {
+            return true;
+        }
         let dropped = ctx.input(|i| {
             i.raw
                 .dropped_files
