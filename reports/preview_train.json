@@ -1,0 +1,450 @@
+{
+  "sha256": "4d54c4fbb960108594ac7126cec22c8612a36ec9bbbaaa632347988e8bc328fd",
+  "steps_ms": 32,
+  "params": 87610,
+  "width": 56,
+  "train": {
+    "pAd208": {
+      "seed": 89135,
+      "delay": 208,
+      "optimizer": "adamw",
+      "lr": 0.003,
+      "steps": 2000,
+      "train": 3638,
+      "dev": 960,
+      "params": 43805,
+      "optimizer_bytes": 350520,
+      "winner": {
+        "step": 1875,
+        "loss": 0.039803,
+        "cut": 0.95,
+        "hold": 3,
+        "score": 309.19,
+        "commands": 372,
+        "others": 588,
+        "right": 206,
+        "wrong": 4,
+        "miss": 162,
+        "other_trigger": 5,
+        "stop_ok": 14,
+        "stop_wrong": 0,
+        "median_ms": 352.65625,
+        "p90_ms": 494.094
+      },
+      "sha256": "8c09066b6f954b777eaf71ce0d56ad0ce1cdfe9d61c286f54c83bbd85bc59589"
+    },
+    "pSh208": {
+      "seed": 89135,
+      "delay": 208,
+      "optimizer": "shira",
+      "lr": 0.003,
+      "steps": 2000,
+      "train": 3638,
+      "dev": 960,
+      "params": 43805,
+      "optimizer_bytes": 95050,
+      "winner": {
+        "step": 1625,
+        "loss": 0.029104,
+        "cut": 0.95,
+        "hold": 2,
+        "score": 313.3786,
+        "commands": 372,
+        "others": 588,
+        "right": 241,
+        "wrong": 13,
+        "miss": 118,
+        "other_trigger": 10,
+        "stop_ok": 18,
+        "stop_wrong": 0,
+        "median_ms": 334.9375,
+        "p90_ms": 503.125
+      },
+      "sha256": "e58a97242ea006a6f621a7a7004c2e8a237f79814aac42b1243d2455f88a10a6"
+    },
+    "pAd256": {
+      "seed": 89135,
+      "delay": 256,
+      "optimizer": "adamw",
+      "warp": true,
+      "lr": 0.0024,
+      "steps": 2750,
+      "train": 3638,
+      "dev": 960,
+      "params": 43805,
+      "optimizer_bytes": 350520,
+      "winner": {
+        "step": 2750,
+        "loss": 0.087794,
+        "cut": 0.995,
+        "hold": 1,
+        "score": 375.7292,
+        "commands": 372,
+        "others": 588,
+        "right": 221,
+        "wrong": 0,
+        "miss": 151,
+        "other_trigger": 1,
+        "stop_ok": 14,
+        "stop_wrong": 0,
+        "median_ms": 344.125,
+        "p90_ms": 493.25
+      },
+      "sha256": "943e6529c811548eefa77e0400f0029d28982f7bfd392d761a57f97b4933791c"
+    },
+    "pSh256": {
+      "seed": 89135,
+      "delay": 256,
+      "optimizer": "shira",
+      "warp": true,
+      "lr": 0.0024,
+      "steps": 2750,
+      "train": 3638,
+      "dev": 960,
+      "params": 43805,
+      "optimizer_bytes": 95050,
+      "winner": {
+        "step": 2750,
+        "loss": 0.074813,
+        "cut": 0.99,
+        "hold": 1,
+        "score": 403.4974,
+        "commands": 372,
+        "others": 588,
+        "right": 252,
+        "wrong": 4,
+        "miss": 116,
+        "other_trigger": 4,
+        "stop_ok": 19,
+        "stop_wrong": 0,
+        "median_ms": 330.71875,
+        "p90_ms": 483.181
+      },
+      "sha256": "8b3760d04a9a0a0b66c6d780f17c915f97ff08054e1a9a71eaaaef6a9ce29e32"
+    }
+  },
+  "dev": {
+    "earlier": {
+      "score": 127.1379,
+      "commands": 340,
+      "others": 620,
+      "right": 107,
+      "wrong": 1,
+      "miss": 232,
+      "other_trigger": 0,
+      "stop_ok": 0,
+      "stop_wrong": 0,
+      "median_ms": 604.0,
+      "p90_ms": 798.925,
+      "by_command": {
+        "other": [
+          620,
+          0,
+          0,
+          null
+        ],
+        "stop": [
+          0,
+          0,
+          0,
+          null
+        ],
+        "no": [
+          28,
+          2,
+          1,
+          580.75
+        ],
+        "yes": [
+          32,
+          11,
+          0,
+          472.0
+        ],
+        "up": [
+          32,
+          15,
+          0,
+          571.8125
+        ],
+        "down": [
+          32,
+          10,
+          0,
+          590.40625
+        ],
+        "backward": [
+          32,
+          13,
+          0,
+          603.9375
+        ],
+        "forward": [
+          32,
+          11,
+          0,
+          477.9375
+        ],
+        "left": [
+          32,
+          8,
+          0,
+          708.03125
+        ],
+        "right": [
+          32,
+          15,
+          0,
+          746.3125
+        ],
+        "on": [
+          28,
+          5,
+          0,
+          613.1875
+        ],
+        "off": [
+          28,
+          6,
+          0,
+          811.25
+        ],
+        "go": [
+          32,
+          11,
+          0,
+          604.0
+        ]
+      }
+    },
+    "candidates": [
+      {
+        "cut": 0.992,
+        "hold": 3,
+        "score": 270.5233,
+        "commands": 340,
+        "others": 620,
+        "right": 176,
+        "wrong": 1,
+        "miss": 163,
+        "other_trigger": 2,
+        "stop_ok": 0,
+        "stop_wrong": 0,
+        "median_ms": 389.5,
+        "p90_ms": 582.625,
+        "utility": 233.5233,
+        "members": [
+          "pAd208"
+        ],
+        "net_utility": 233.5233
+      },
+      {
+        "cut": 0.999,
+        "hold": 2,
+        "score": 233.3161,
+        "commands": 340,
+        "others": 620,
+        "right": 157,
+        "wrong": 1,
+        "miss": 182,
+        "other_trigger": 2,
+        "stop_ok": 0,
+        "stop_wrong": 0,
+        "median_ms": 421.1875,
+        "p90_ms": 624.638,
+        "utility": 196.3161,
+        "members": [
+          "pSh208"
+        ],
+        "net_utility": 196.3161
+      },
+      {
+        "cut": 0.997,
+        "hold": 1,
+        "score": 354.5542,
+        "commands": 340,
+        "others": 620,
+        "right": 210,
+        "wrong": 1,
+        "miss": 129,
+        "other_trigger": 0,
+        "stop_ok": 0,
+        "stop_wrong": 0,
+        "median_ms": 351.15625,
+        "p90_ms": 499.062,
+        "utility": 345.5542,
+        "members": [
+          "pAd256"
+        ],
+        "net_utility": 345.5542
+      },
+      {
+        "cut": 0.98,
+        "hold": 2,
+        "score": 375.7489,
+        "commands": 340,
+        "others": 620,
+        "right": 230,
+        "wrong": 1,
+        "miss": 109,
+        "other_trigger": 2,
+        "stop_ok": 0,
+        "stop_wrong": 0,
+        "median_ms": 349.46875,
+        "p90_ms": 506.237,
+        "utility": 338.7489,
+        "members": [
+          "pSh256"
+        ],
+        "net_utility": 338.7489
+      },
+      {
+        "cut": 0.99,
+        "hold": 2,
+        "score": 269.7608,
+        "commands": 340,
+        "others": 620,
+        "right": 172,
+        "wrong": 2,
+        "miss": 166,
+        "other_trigger": 2,
+        "stop_ok": 0,
+        "stop_wrong": 0,
+        "median_ms": 364.09375,
+        "p90_ms": 552.656,
+        "utility": 223.7608,
+        "members": [
+          "pAd208",
+          "pSh208"
+        ],
+        "net_utility": 205.7608
+      },
+      {
+        "cut": 0.99,
+        "hold": 1,
+        "score": 329.4357,
+        "commands": 340,
+        "others": 620,
+        "right": 193,
+        "wrong": 1,
+        "miss": 146,
+        "other_trigger": 0,
+        "stop_ok": 0,
+        "stop_wrong": 0,
+        "median_ms": 339.25,
+        "p90_ms": 499.263,
+        "utility": 320.4357,
+        "members": [
+          "pAd208",
+          "pAd256"
+        ],
+        "net_utility": 302.4357
+      },
+      {
+        "cut": 0.95,
+        "hold": 2,
+        "score": 344.8256,
+        "commands": 340,
+        "others": 620,
+        "right": 204,
+        "wrong": 1,
+        "miss": 135,
+        "other_trigger": 0,
+        "stop_ok": 0,
+        "stop_wrong": 0,
+        "median_ms": 353.09375,
+        "p90_ms": 513.113,
+        "utility": 335.8256,
+        "members": [
+          "pAd208",
+          "pSh256"
+        ],
+        "net_utility": 317.8256
+      },
+      {
+        "cut": 0.99,
+        "hold": 1,
+        "score": 346.3119,
+        "commands": 340,
+        "others": 620,
+        "right": 204,
+        "wrong": 1,
+        "miss": 135,
+        "other_trigger": 0,
+        "stop_ok": 0,
+        "stop_wrong": 0,
+        "median_ms": 348.21875,
+        "p90_ms": 493.294,
+        "utility": 337.3119,
+        "members": [
+          "pSh208",
+          "pAd256"
+        ],
+        "net_utility": 319.3119
+      },
+      {
+        "cut": 0.97,
+        "hold": 1,
+        "score": 388.1935,
+        "commands": 340,
+        "others": 620,
+        "right": 224,
+        "wrong": 2,
+        "miss": 114,
+        "other_trigger": 0,
+        "stop_ok": 0,
+        "stop_wrong": 0,
+        "median_ms": 329.0625,
+        "p90_ms": 475.5,
+        "utility": 370.1935,
+        "members": [
+          "pSh208",
+          "pSh256"
+        ],
+        "net_utility": 352.1935
+      },
+      {
+        "cut": 0.99,
+        "hold": 1,
+        "score": 369.9458,
+        "commands": 340,
+        "others": 620,
+        "right": 216,
+        "wrong": 1,
+        "miss": 123,
+        "other_trigger": 0,
+        "stop_ok": 0,
+        "stop_wrong": 0,
+        "median_ms": 339.75,
+        "p90_ms": 499.812,
+        "utility": 360.9458,
+        "members": [
+          "pAd256",
+          "pSh256"
+        ],
+        "net_utility": 342.9458
+      }
+    ],
+    "selected": {
+      "cut": 0.97,
+      "hold": 1,
+      "score": 388.1935,
+      "commands": 340,
+      "others": 620,
+      "right": 224,
+      "wrong": 2,
+      "miss": 114,
+      "other_trigger": 0,
+      "stop_ok": 0,
+      "stop_wrong": 0,
+      "median_ms": 329.0625,
+      "p90_ms": 475.5,
+      "utility": 370.1935,
+      "members": [
+        "pSh208",
+        "pSh256"
+      ],
+      "net_utility": 352.1935
+    }
+  }
+}

@@ -95,6 +95,7 @@ VOCAL_EVENTS = "fbad24e2e1af46b8d4f4e7221326221d612627ed4bc5de126d444fd33585f9a5
 VOCAL_TERMS = "7abe19ec9bb73b36141b999b861d24ad855e808bafe0f81e84cce28556f6c297"
 OPTIONAL_MODELS = (
     "anticipate.npz",
+    "preview.npz",
     "drag.onnx",
     "drag_seams.onnx",
     "arc.npz",

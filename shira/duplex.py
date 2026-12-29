@@ -14,6 +14,7 @@ import numpy as np
 from .acoustic import WORDS, Activity, Spotter
 from .anticipate import GainHint
 from .language import clean
+from .prefix import Preview
 from .room import Paths
 
 BLOCK = 512
@@ -44,6 +45,8 @@ class Front:
         self.vad = Activity(base / "vad.onnx")
         self.spot = Spotter(models / "commands.onnx")
         self.echo = Paths()
+        path = models / "preview.npz"
+        self.preview = Preview(path) if path.is_file() else None
         hint = models / "anticipate.npz"
         self.gain = GainHint(hint) if hint.is_file() else None
         self.notify = notify
@@ -58,6 +61,8 @@ class Front:
         self.serial += 1
         self.vad.reset()
         self.spot.reset()
+        if self.preview is not None:
+            self.preview.reset()
         self.echo.reset()
         if self.gain is not None:
             self.gain.reset()
@@ -110,6 +115,23 @@ class Front:
         self.last_prob = p
         if echo:
             p = 0.0
+        # This branch is a reversible subtitle. It never assigns trigger or
+        # enters the stop/decoder path. The last silence packet is excluded.
+        if self.preview is not None and not self.trigger and self.duration < 32:
+            ending = p < 0.34 and self.quiet >= 10
+            proposal = self.preview.push(x, self.active and not ending)
+            if proposal:
+                word_id, probability = proposal
+                self.notify(
+                    {
+                        "event": "keyword",
+                        "id": self.serial,
+                        "word": WORDS[word_id],
+                        "code": word_id,
+                        "confidence": round(probability, 5),
+                        "provisional": True,
+                    }
+                )
         self.fast = np.concatenate([self.fast, x])
         if len(self.fast) >= 1600:
             k, conf = self.spot.push(self.fast[:1600])
@@ -180,6 +202,8 @@ class Front:
         self.positive = self.quiet = self.duration = self.trigger = self.last_word = 0
         self.vad.reset()
         self.spot.reset()
+        if self.preview is not None:
+            self.preview.reset()
         self.wave = np.empty(0, "<i2")
         self.fast = np.empty(0, "<i2")
         self.ring["mic"].clear()
