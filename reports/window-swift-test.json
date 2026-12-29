@@ -1,0 +1,792 @@
+{
+  "split": "test",
+  "freeze": "2a734782493aa19922ec9886cd77b33889d0e24d367b1830a48a75b289446abb",
+  "model_sha256": "0387084b6852373c8a11063a47c73b575ecd752474b087794b598ef839b2ed1f",
+  "platform": "Linux",
+  "arch": "x86_64",
+  "versions": {
+    "numpy": "2.5.5",
+    "opencv": "5.1.0",
+    "onnxruntime": "1.32.0"
+  },
+  "results": {
+    "metrics": {
+      "original/ribbon/all": {
+        "hit": 107,
+        "wrong": 1,
+        "skip": 66,
+        "false": 0,
+        "reject": 83
+      },
+      "original/ribbon/letters": {
+        "hit": 94,
+        "wrong": 0,
+        "skip": 54,
+        "false": 0,
+        "reject": 0
+      },
+      "original/ribbon/numeric": {
+        "hit": 13,
+        "wrong": 1,
+        "skip": 12,
+        "false": 0,
+        "reject": 0
+      },
+      "original/ribbon/quad": {
+        "hit": 85,
+        "wrong": 1,
+        "skip": 47,
+        "false": 0,
+        "reject": 68
+      },
+      "original/ribbon/source": {
+        "hit": 107,
+        "wrong": 1,
+        "skip": 66,
+        "false": 0,
+        "reject": 0
+      },
+      "original/ribbon/stress": {
+        "hit": 0,
+        "wrong": 0,
+        "skip": 0,
+        "false": 0,
+        "reject": 664
+      },
+      "original/ribbon/suffix": {
+        "hit": 0,
+        "wrong": 0,
+        "skip": 0,
+        "false": 0,
+        "reject": 83
+      },
+      "original/ribbon/unrectified": {
+        "hit": 22,
+        "wrong": 0,
+        "skip": 19,
+        "false": 0,
+        "reject": 15
+      },
+      "original/swift/all": {
+        "hit": 115,
+        "wrong": 1,
+        "skip": 58,
+        "false": 0,
+        "reject": 83
+      },
+      "original/swift/letters": {
+        "hit": 102,
+        "wrong": 0,
+        "skip": 46,
+        "false": 0,
+        "reject": 0
+      },
+      "original/swift/numeric": {
+        "hit": 13,
+        "wrong": 1,
+        "skip": 12,
+        "false": 0,
+        "reject": 0
+      },
+      "original/swift/quad": {
+        "hit": 88,
+        "wrong": 1,
+        "skip": 44,
+        "false": 0,
+        "reject": 68
+      },
+      "original/swift/source": {
+        "hit": 115,
+        "wrong": 1,
+        "skip": 58,
+        "false": 0,
+        "reject": 0
+      },
+      "original/swift/stress": {
+        "hit": 0,
+        "wrong": 0,
+        "skip": 0,
+        "false": 0,
+        "reject": 664
+      },
+      "original/swift/suffix": {
+        "hit": 0,
+        "wrong": 0,
+        "skip": 0,
+        "false": 0,
+        "reject": 83
+      },
+      "original/swift/unrectified": {
+        "hit": 27,
+        "wrong": 0,
+        "skip": 14,
+        "false": 0,
+        "reject": 15
+      },
+      "projection/ribbon/all": {
+        "hit": 2245,
+        "wrong": 0,
+        "skip": 115,
+        "false": 2,
+        "reject": 1178
+      },
+      "projection/ribbon/amount": {
+        "hit": 683,
+        "wrong": 0,
+        "skip": 25,
+        "false": 0,
+        "reject": 0
+      },
+      "projection/ribbon/button": {
+        "hit": 470,
+        "wrong": 0,
+        "skip": 2,
+        "false": 0,
+        "reject": 0
+      },
+      "projection/ribbon/digit": {
+        "hit": 0,
+        "wrong": 0,
+        "skip": 0,
+        "false": 1,
+        "reject": 471
+      },
+      "projection/ribbon/duplicate": {
+        "hit": 0,
+        "wrong": 0,
+        "skip": 0,
+        "false": 1,
+        "reject": 235
+      },
+      "projection/ribbon/identifier": {
+        "hit": 622,
+        "wrong": 0,
+        "skip": 86,
+        "false": 0,
+        "reject": 0
+      },
+      "projection/ribbon/letters": {
+        "hit": 940,
+        "wrong": 0,
+        "skip": 4,
+        "false": 0,
+        "reject": 0
+      },
+      "projection/ribbon/mild": {
+        "hit": 1172,
+        "wrong": 0,
+        "skip": 48,
+        "false": 1,
+        "reject": 609
+      },
+      "projection/ribbon/numeric": {
+        "hit": 1305,
+        "wrong": 0,
+        "skip": 111,
+        "false": 0,
+        "reject": 0
+      },
+      "projection/ribbon/status": {
+        "hit": 235,
+        "wrong": 0,
+        "skip": 1,
+        "false": 0,
+        "reject": 0
+      },
+      "projection/ribbon/steep": {
+        "hit": 1073,
+        "wrong": 0,
+        "skip": 67,
+        "false": 1,
+        "reject": 569
+      },
+      "projection/ribbon/stress": {
+        "hit": 0,
+        "wrong": 0,
+        "skip": 0,
+        "false": 0,
+        "reject": 1888
+      },
+      "projection/ribbon/suffix": {
+        "hit": 0,
+        "wrong": 0,
+        "skip": 0,
+        "false": 0,
+        "reject": 472
+      },
+      "projection/ribbon/title": {
+        "hit": 235,
+        "wrong": 0,
+        "skip": 1,
+        "false": 0,
+        "reject": 0
+      },
+      "projection/swift/all": {
+        "hit": 2246,
+        "wrong": 0,
+        "skip": 114,
+        "false": 1,
+        "reject": 1179
+      },
+      "projection/swift/amount": {
+        "hit": 680,
+        "wrong": 0,
+        "skip": 28,
+        "false": 0,
+        "reject": 0
+      },
+      "projection/swift/button": {
+        "hit": 472,
+        "wrong": 0,
+        "skip": 0,
+        "false": 0,
+        "reject": 0
+      },
+      "projection/swift/digit": {
+        "hit": 0,
+        "wrong": 0,
+        "skip": 0,
+        "false": 1,
+        "reject": 471
+      },
+      "projection/swift/duplicate": {
+        "hit": 0,
+        "wrong": 0,
+        "skip": 0,
+        "false": 0,
+        "reject": 236
+      },
+      "projection/swift/identifier": {
+        "hit": 624,
+        "wrong": 0,
+        "skip": 84,
+        "false": 0,
+        "reject": 0
+      },
+      "projection/swift/letters": {
+        "hit": 942,
+        "wrong": 0,
+        "skip": 2,
+        "false": 0,
+        "reject": 0
+      },
+      "projection/swift/mild": {
+        "hit": 1167,
+        "wrong": 0,
+        "skip": 53,
+        "false": 0,
+        "reject": 610
+      },
+      "projection/swift/numeric": {
+        "hit": 1304,
+        "wrong": 0,
+        "skip": 112,
+        "false": 0,
+        "reject": 0
+      },
+      "projection/swift/status": {
+        "hit": 235,
+        "wrong": 0,
+        "skip": 1,
+        "false": 0,
+        "reject": 0
+      },
+      "projection/swift/steep": {
+        "hit": 1079,
+        "wrong": 0,
+        "skip": 61,
+        "false": 1,
+        "reject": 569
+      },
+      "projection/swift/stress": {
+        "hit": 0,
+        "wrong": 0,
+        "skip": 0,
+        "false": 0,
+        "reject": 1888
+      },
+      "projection/swift/suffix": {
+        "hit": 0,
+        "wrong": 0,
+        "skip": 0,
+        "false": 0,
+        "reject": 472
+      },
+      "projection/swift/title": {
+        "hit": 235,
+        "wrong": 0,
+        "skip": 1,
+        "false": 0,
+        "reject": 0
+      }
+    },
+    "latency_ms": {
+      "original/ribbon": {
+        "n": 83,
+        "p50": 426.352,
+        "p95": 1304.128
+      },
+      "original/swift": {
+        "n": 83,
+        "p50": 282.145,
+        "p95": 805.798
+      },
+      "projection/ribbon": {
+        "n": 236,
+        "p50": 339.497,
+        "p95": 1194.521
+      },
+      "projection/swift": {
+        "n": 236,
+        "p50": 249.984,
+        "p95": 722.542
+      }
+    },
+    "photo_recall": {
+      "original/ribbon": 0.59008,
+      "original/swift": 0.63369,
+      "projection/ribbon": 0.95127,
+      "projection/swift": 0.95169
+    },
+    "cpu_ms": {
+      "original/ribbon": {
+        "n": 83,
+        "p50": 403.087,
+        "p95": 1084.114
+      },
+      "original/swift": {
+        "n": 83,
+        "p50": 274.37,
+        "p95": 650.766
+      },
+      "projection/ribbon": {
+        "n": 236,
+        "p50": 329.356,
+        "p95": 1001.706
+      },
+      "projection/swift": {
+        "n": 236,
+        "p50": 238.543,
+        "p95": 547.313
+      }
+    },
+    "paired_swift_minus_ribbon": {
+      "original": {
+        "n": 83,
+        "mean": 0.04361,
+        "low": -0.00659,
+        "high": 0.09781,
+        "better": 11,
+        "worse": 5
+      },
+      "projection": {
+        "n": 236,
+        "mean": 0.00042,
+        "low": -0.00975,
+        "high": 0.01144,
+        "better": 28,
+        "worse": 33
+      }
+    },
+    "incomplete": {
+      "original/ribbon": 0,
+      "original/ribbon/both": 0,
+      "original/ribbon/glare": 0,
+      "original/ribbon/jitter": 0,
+      "original/swift": 0,
+      "original/swift/both": 0,
+      "original/swift/glare": 0,
+      "original/swift/jitter": 0,
+      "projection/ribbon": 0,
+      "projection/ribbon/both": 0,
+      "projection/ribbon/glare": 0,
+      "projection/ribbon/jitter": 0,
+      "projection/swift": 0,
+      "projection/swift/both": 0,
+      "projection/swift/glare": 0,
+      "projection/swift/jitter": 0
+    },
+    "changes": {
+      "original/ribbon/both": {
+        "hit": 45,
+        "wrong": 0,
+        "skip": 35,
+        "false": 0,
+        "reject": 48
+      },
+      "original/ribbon/both/stress": {
+        "hit": 0,
+        "wrong": 0,
+        "skip": 0,
+        "false": 0,
+        "reject": 384
+      },
+      "original/ribbon/glare": {
+        "hit": 43,
+        "wrong": 0,
+        "skip": 37,
+        "false": 0,
+        "reject": 48
+      },
+      "original/ribbon/glare/stress": {
+        "hit": 0,
+        "wrong": 0,
+        "skip": 0,
+        "false": 0,
+        "reject": 384
+      },
+      "original/ribbon/jitter": {
+        "hit": 46,
+        "wrong": 0,
+        "skip": 34,
+        "false": 0,
+        "reject": 48
+      },
+      "original/ribbon/jitter/stress": {
+        "hit": 0,
+        "wrong": 0,
+        "skip": 0,
+        "false": 0,
+        "reject": 384
+      },
+      "original/swift/both": {
+        "hit": 48,
+        "wrong": 0,
+        "skip": 32,
+        "false": 0,
+        "reject": 48
+      },
+      "original/swift/both/stress": {
+        "hit": 0,
+        "wrong": 0,
+        "skip": 0,
+        "false": 0,
+        "reject": 384
+      },
+      "original/swift/glare": {
+        "hit": 46,
+        "wrong": 0,
+        "skip": 34,
+        "false": 0,
+        "reject": 48
+      },
+      "original/swift/glare/stress": {
+        "hit": 0,
+        "wrong": 0,
+        "skip": 0,
+        "false": 0,
+        "reject": 384
+      },
+      "original/swift/jitter": {
+        "hit": 48,
+        "wrong": 0,
+        "skip": 32,
+        "false": 0,
+        "reject": 48
+      },
+      "original/swift/jitter/stress": {
+        "hit": 0,
+        "wrong": 0,
+        "skip": 0,
+        "false": 0,
+        "reject": 384
+      },
+      "projection/ribbon/both": {
+        "hit": 461,
+        "wrong": 0,
+        "skip": 19,
+        "false": 0,
+        "reject": 240
+      },
+      "projection/ribbon/both/stress": {
+        "hit": 0,
+        "wrong": 0,
+        "skip": 0,
+        "false": 0,
+        "reject": 384
+      },
+      "projection/ribbon/glare": {
+        "hit": 472,
+        "wrong": 0,
+        "skip": 8,
+        "false": 0,
+        "reject": 240
+      },
+      "projection/ribbon/glare/stress": {
+        "hit": 0,
+        "wrong": 0,
+        "skip": 0,
+        "false": 0,
+        "reject": 384
+      },
+      "projection/ribbon/jitter": {
+        "hit": 469,
+        "wrong": 0,
+        "skip": 11,
+        "false": 0,
+        "reject": 240
+      },
+      "projection/ribbon/jitter/stress": {
+        "hit": 0,
+        "wrong": 0,
+        "skip": 0,
+        "false": 0,
+        "reject": 384
+      },
+      "projection/swift/both": {
+        "hit": 461,
+        "wrong": 0,
+        "skip": 19,
+        "false": 0,
+        "reject": 240
+      },
+      "projection/swift/both/stress": {
+        "hit": 0,
+        "wrong": 0,
+        "skip": 0,
+        "false": 0,
+        "reject": 384
+      },
+      "projection/swift/glare": {
+        "hit": 469,
+        "wrong": 0,
+        "skip": 11,
+        "false": 0,
+        "reject": 240
+      },
+      "projection/swift/glare/stress": {
+        "hit": 0,
+        "wrong": 0,
+        "skip": 0,
+        "false": 0,
+        "reject": 384
+      },
+      "projection/swift/jitter": {
+        "hit": 466,
+        "wrong": 0,
+        "skip": 14,
+        "false": 0,
+        "reject": 240
+      },
+      "projection/swift/jitter/stress": {
+        "hit": 0,
+        "wrong": 0,
+        "skip": 0,
+        "false": 0,
+        "reject": 384
+      }
+    },
+    "swift_without_patch_retry": {
+      "original": {
+        "hit": 111,
+        "wrong": 1,
+        "skip": 62,
+        "false": 0,
+        "reject": 83
+      },
+      "original/stress": {
+        "hit": 0,
+        "wrong": 0,
+        "skip": 0,
+        "false": 0,
+        "reject": 664
+      },
+      "projection": {
+        "hit": 2268,
+        "wrong": 0,
+        "skip": 92,
+        "false": 1,
+        "reject": 1179
+      },
+      "projection/stress": {
+        "hit": 0,
+        "wrong": 0,
+        "skip": 0,
+        "false": 0,
+        "reject": 1888
+      }
+    },
+    "sequences": {
+      "original/ribbon/both": {
+        "scenes": 24,
+        "targets": 40,
+        "wrong_once": 0,
+        "stable": 20,
+        "never": 16,
+        "mixed": 4,
+        "base_hit": 22,
+        "dropped_pairs": 3,
+        "drift_px": {
+          "n": 41,
+          "p50": 0.732,
+          "p95": 5.771
+        }
+      },
+      "original/ribbon/glare": {
+        "scenes": 24,
+        "targets": 40,
+        "wrong_once": 0,
+        "stable": 19,
+        "never": 16,
+        "mixed": 5,
+        "base_hit": 22,
+        "dropped_pairs": 5,
+        "drift_px": {
+          "n": 39,
+          "p50": 0.011,
+          "p95": 1.007
+        }
+      },
+      "original/ribbon/jitter": {
+        "scenes": 24,
+        "targets": 40,
+        "wrong_once": 0,
+        "stable": 21,
+        "never": 15,
+        "mixed": 4,
+        "base_hit": 22,
+        "dropped_pairs": 2,
+        "drift_px": {
+          "n": 42,
+          "p50": 0.713,
+          "p95": 6.148
+        }
+      },
+      "original/swift/both": {
+        "scenes": 24,
+        "targets": 40,
+        "wrong_once": 0,
+        "stable": 19,
+        "never": 14,
+        "mixed": 7,
+        "base_hit": 21,
+        "dropped_pairs": 2,
+        "drift_px": {
+          "n": 40,
+          "p50": 0.711,
+          "p95": 2.354
+        }
+      },
+      "original/swift/glare": {
+        "scenes": 24,
+        "targets": 40,
+        "wrong_once": 0,
+        "stable": 20,
+        "never": 16,
+        "mixed": 4,
+        "base_hit": 21,
+        "dropped_pairs": 1,
+        "drift_px": {
+          "n": 41,
+          "p50": 0.03,
+          "p95": 1.831
+        }
+      },
+      "original/swift/jitter": {
+        "scenes": 24,
+        "targets": 40,
+        "wrong_once": 0,
+        "stable": 20,
+        "never": 14,
+        "mixed": 6,
+        "base_hit": 21,
+        "dropped_pairs": 2,
+        "drift_px": {
+          "n": 40,
+          "p50": 0.784,
+          "p95": 3.03
+        }
+      },
+      "projection/ribbon/both": {
+        "scenes": 24,
+        "targets": 240,
+        "wrong_once": 0,
+        "stable": 221,
+        "never": 2,
+        "mixed": 17,
+        "base_hit": 233,
+        "dropped_pairs": 14,
+        "drift_px": {
+          "n": 452,
+          "p50": 0.53,
+          "p95": 1.803
+        }
+      },
+      "projection/ribbon/glare": {
+        "scenes": 24,
+        "targets": 240,
+        "wrong_once": 0,
+        "stable": 230,
+        "never": 1,
+        "mixed": 9,
+        "base_hit": 233,
+        "dropped_pairs": 3,
+        "drift_px": {
+          "n": 463,
+          "p50": 0.237,
+          "p95": 1.579
+        }
+      },
+      "projection/ribbon/jitter": {
+        "scenes": 24,
+        "targets": 240,
+        "wrong_once": 0,
+        "stable": 229,
+        "never": 2,
+        "mixed": 9,
+        "base_hit": 233,
+        "dropped_pairs": 5,
+        "drift_px": {
+          "n": 461,
+          "p50": 0.456,
+          "p95": 1.697
+        }
+      },
+      "projection/swift/both": {
+        "scenes": 24,
+        "targets": 240,
+        "wrong_once": 0,
+        "stable": 223,
+        "never": 4,
+        "mixed": 13,
+        "base_hit": 231,
+        "dropped_pairs": 11,
+        "drift_px": {
+          "n": 451,
+          "p50": 0.571,
+          "p95": 1.956
+        }
+      },
+      "projection/swift/glare": {
+        "scenes": 24,
+        "targets": 240,
+        "wrong_once": 0,
+        "stable": 230,
+        "never": 2,
+        "mixed": 8,
+        "base_hit": 231,
+        "dropped_pairs": 2,
+        "drift_px": {
+          "n": 460,
+          "p50": 0.225,
+          "p95": 1.702
+        }
+      },
+      "projection/swift/jitter": {
+        "scenes": 24,
+        "targets": 240,
+        "wrong_once": 0,
+        "stable": 226,
+        "never": 3,
+        "mixed": 11,
+        "base_hit": 231,
+        "dropped_pairs": 7,
+        "drift_px": {
+          "n": 455,
+          "p50": 0.491,
+          "p95": 1.952
+        }
+      }
+    }
+  }
+}
