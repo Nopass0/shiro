@@ -12,6 +12,7 @@ import io
 import json
 import os
 import re
+import runpy
 import shutil
 import stat
 import struct
@@ -57,6 +58,15 @@ BASE = {
     "vad.onnx": "a4a068cd6cf1ea8355b84327595838ca748ec29a25bc91fc82e6c299ccdc5808",
     "yamnet.onnx": "1510041dce24a2e9e84ec546807ac408ae496da6d1ed41bc3ccba649623f8e19",
 }
+MEL = {
+    "text.onnx": "292359a2ff97cfb4c30d30d97bfd5755167b146b7c83fd8f939377dff78fa228",
+    "prior.onnx": "a19d78ece0e8f5e7f7455cd91ceb025b8ccc15245d7d8b9f4842ceef76987679",
+    "flow.onnx": "1d13e5883964a3a68cea7303fa77899d6ea9de1eb67628945a961ec3c1736674",
+    "vocos.onnx": "66d25a15c1f3d659f7dcd7b9ddaeec034adcc58aadd37c34f9805517bbdb5d84",
+}
+VOICE_DIALOGUE = "40958c291a58fd3350094b070665f862fa9f77c8645f84ba9c316ba40eea7b9b"
+VOICE_PROFILE = "99ddccdc2873320a8400687f03bfaeccd8d0efe27e4f8ab5983bb366a1578ea3"
+VOCOS_MIT = "23adeb0496b0d2143f59ce26a7fe414b9eae11907cfe7102a3959479c2c33d5c"
 TIMBRE = {
     "say.onnx": "0abe006cad4b0d5fa15a81902a942bc8595071111f97119c8cb7635f84e86708",
     "wave.onnx": "94800fe8b957268b7b6d8773647b0a9e6f98a4e2a9abf1801f86a20c6eb94cc0",
@@ -83,6 +93,15 @@ OPTIONAL_MODELS = (
     "work_meaning.npz",
     "work_transfer.onnx",
     "sight.npz",
+    "brief.npz",
+    "dots.npz",
+    "glyphs.onnx",
+    "glyph_check.onnx",
+    "window_control.npz",
+    "window_select.npz",
+    "window_point.npz",
+    "window_read.onnx",
+    "office_focus.npz",
     "print.onnx",
     "display.onnx",
     "read_target.npz",
@@ -354,6 +373,12 @@ def modules(pkg, nano):
         "mel",
         "mel_stream",
         "mel_sampler",
+        "shift",
+        "window_control",
+        "window_select",
+        "window_locale",
+        "window_point",
+        "office_recovery",
     ):
         if Path("shira", module + ".py").is_file():
             pending.add(module)
@@ -463,6 +488,37 @@ def nano_files(pkg, folder):
         pkg.copy(f, key, key=key, expected=NANO_PINS.get(name), weight=True)
 
 
+def live_voice(pkg, folder):
+    """Ship exactly the pinned speech graphs. No raw references or training audio."""
+    if folder.is_symlink() or not folder.is_dir():
+        raise ValueError("expected a regular live speech export folder")
+    for name, pin in MEL.items():
+        src = folder / name
+        # scripts.mel_export links the shared vocoder. Resolve that one file
+        # once, check its content and put a regular file in the portable tree.
+        if name == "vocos.onnx" and src.is_symlink():
+            src = src.resolve(strict=True)
+        key = "base/mel/" + name
+        pkg.copy(src, key, key=key, expected=pin, weight=True)
+    pkg.copy(
+        Path("models/voice_profile.npz"),
+        "base/voice_profile.npz",
+        expected=VOICE_PROFILE,
+        weight=True,
+    )
+    pkg.copy(
+        Path("models/voice_dialogue.npz"),
+        "base/voice_dialogue.npz",
+        expected=VOICE_DIALOGUE,
+        weight=True,
+    )
+    pkg.copy(
+        Path("models/licenses/Vocos-MIT.txt"),
+        "licenses/Vocos-MIT.txt",
+        expected=VOCOS_MIT,
+    )
+
+
 def optional_files(pkg):
     """Allow published models and ARC grids, never a user's profiles or logs."""
     for name in OPTIONAL_MODELS:
@@ -478,6 +534,8 @@ def optional_files(pkg):
         for name, sha in PEOPLE_FILES.items():
             src = PEOPLE_DIR / name
             pkg.copy(src, "models/people/" + name, expected=sha, weight=True)
+    if Path("data/sight_route.json").is_file():
+        pkg.copy(Path("data/sight_route.json"))
     folder = Path("data/arc")
     if folder.is_symlink():
         raise ValueError("unexpected ARC symlink")
@@ -880,6 +938,18 @@ Data and models
             "* No license for the original Shiro code was supplied. Third-party\n"
             "  licenses apply only to their respective components.\n"
         )
+    if "base/mel/vocos.onnx" in pkg.paths:
+        text += (
+            "* Shiro streaming speech. Adapted local speech predictor and "
+            "Vocos mel-24kHz, ONNX conversion. See licenses/Vocos-MIT.txt.\n"
+        )
+    if Path("models/licenses/VPT-MIT.txt").is_file():
+        pkg.copy(Path("models/licenses/VPT-MIT.txt"), "licenses/VPT-MIT.txt")
+        text += (
+            "* Shiro Motion uses VPT demonstrations, see licenses/VPT-MIT.txt. "
+            "Minecraft is the intellectual property of Microsoft. "
+            "The VPT license grants no rights in Minecraft.\n"
+        )
     if "shiroblocks.exe" in pkg.paths:
         text += "* ShiroBlocks.exe is a Shiro practice application.\n"
     if "shironeedle.exe" in pkg.paths:
@@ -1175,7 +1245,19 @@ def practice(pkg, blocks, assets, needle=None):
         pkg.write(key, data)
 
 
-def assemble(pkg, exe, wheels, lite, nano, vc, blocks, assets, needle=None):
+def assemble(
+    pkg,
+    exe,
+    wheels,
+    lite,
+    nano,
+    vc,
+    blocks,
+    assets,
+    needle=None,
+    mel=None,
+    office=False,
+):
     check_exe(exe)
     pkg.source(Path(__file__), "scripts/package_windows.py")
     pkg.copy(exe, "Shiro.exe", key="Shiro.exe")
@@ -1186,9 +1268,13 @@ def assemble(pkg, exe, wheels, lite, nano, vc, blocks, assets, needle=None):
     for name in MODELS:
         pkg.copy(Path("models") / name, weight=True)
     optional_files(pkg)
+    if office:
+        runpy.run_path("integrations/office/package.py")["pack"](pkg)
     for folder, pins in ((".local/models", BASE), ("runs/timbre", TIMBRE)):
         for name, sha in pins.items():
             pkg.copy(Path(folder, name), "base/" + name, expected=sha, weight=True)
+    if mel:
+        live_voice(pkg, mel)
     runtime(pkg, wheels)
     if nano:
         add_voice_files(pkg, nano, wheels, pkg.root / "runtime")
@@ -1202,6 +1288,8 @@ def assemble(pkg, exe, wheels, lite, nano, vc, blocks, assets, needle=None):
             "target": TARGET,
             "lite": lite,
             "nano": bool(nano),
+            "mel": bool(mel),
+            "office": bool(office),
             "app_local_msvcp": bool(vc),
             "blocks": bool(blocks),
             "blocks_assets": bool(assets),
@@ -1221,6 +1309,8 @@ def build(
     wheels=WHEELS,
     lite=False,
     nano=None,
+    mel=None,
+    office=False,
     vc=None,
     blocks=None,
     blocks_assets=None,
@@ -1241,7 +1331,7 @@ def build(
     with tempfile.TemporaryDirectory(dir=output.parent, prefix=".shiro-build-") as tmp:
         pkg = Package(Path(tmp) / "Shiro", test_links)
         manifest = assemble(
-            pkg, exe, wheels, lite, nano, vc, blocks, blocks_assets, needle
+            pkg, exe, wheels, lite, nano, vc, blocks, blocks_assets, needle, mel, office
         )
         if locked and locked.read_bytes() != manifest:
             raise ValueError("source lock differs from these inputs or build options")
@@ -1269,6 +1359,11 @@ def main(argv=None):
     )
     p.add_argument("--exe", type=Path, default=EXE)
     p.add_argument("--wheels", type=Path, default=WHEELS)
+    p.add_argument(
+        "--office",
+        action="store_true",
+        help="include local browser practice and RunOffice.cmd",
+    )
     p.add_argument("--blocks", type=Path, help="include the optional ShiroBlocks.exe")
     p.add_argument("--needle", type=Path, help="include the optional ShiroNeedle.exe")
     p.add_argument(
@@ -1280,6 +1375,9 @@ def main(argv=None):
         "--vc-runtime",
         type=Path,
         help="licensed app-local Visual C++ x64 CRT directory",
+    )
+    p.add_argument(
+        "--mel", type=Path, help="include the pinned Shiro streaming voice and Vocos"
     )
     p.add_argument("--lite", action="store_true", help="leave out the 2B GGUF")
     p.add_argument(
@@ -1300,6 +1398,10 @@ def main(argv=None):
     )
     a = p.parse_args(argv)
     try:
+        if a.office and (a.add_nano or a.verify):
+            p.error("--office requires --output")
+        if a.mel and (a.add_nano or a.verify):
+            p.error("--mel requires --output")
         if a.verify:
             if (
                 a.zip
@@ -1358,6 +1460,8 @@ def main(argv=None):
             wheels=a.wheels,
             lite=a.lite,
             nano=a.nano,
+            mel=a.mel,
+            office=a.office,
             vc=a.vc_runtime,
             blocks=a.blocks,
             blocks_assets=a.blocks_assets,

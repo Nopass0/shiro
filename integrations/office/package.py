@@ -22,6 +22,7 @@ RUNTIME = (
     "integrations/office/__init__.py",
     "integrations/office/__main__.py",
     "integrations/office/browser.py",
+    "integrations/office/desktop.py",
     "integrations/office/pipe.py",
     "integrations/office/pixels.py",
     "integrations/office/README.md",

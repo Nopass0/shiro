@@ -731,3 +731,65 @@ def test_arc_runtime_and_verified_notice_only(project, monkeypatch):
     put(notice, b"modified")
     with pytest.raises(ValueError, match="SHA-256 mismatch"):
         pack.build(Path("bad"), **project)
+
+
+def _speech_fixture(monkeypatch):
+    folder = Path("runs/exported")
+    files = {}
+    for key in ("text.onnx", "prior.onnx", "flow.onnx", "vocos.onnx"):
+        files[key] = pack.digest(put(folder / key, key.encode()))
+    put(folder / "speaker.wav", b"private")
+    put(folder / "personal.npz", b"private")
+    put(folder / "training.json", b"private")
+    profile = put("models/voice_profile.npz", b"timing")
+    dialogue = put("models/voice_dialogue.npz", b"link")
+    monkeypatch.setattr(pack, "VOICE_DIALOGUE", pack.digest(dialogue))
+    notice = put("models/licenses/Vocos-MIT.txt", b"published license")
+    monkeypatch.setattr(pack, "MEL", files)
+    monkeypatch.setattr(pack, "VOICE_PROFILE", pack.digest(profile))
+    monkeypatch.setattr(pack, "VOCOS_MIT", pack.digest(notice))
+    return folder
+
+
+def test_streaming_speech_graphs_and_profile_are_pinned(project, monkeypatch):
+    folder = _speech_fixture(monkeypatch)
+    pack.build(Path("out"), mel=folder, **project)
+    assert sorted(x.name for x in Path("out/base/mel").iterdir()) == sorted(pack.MEL)
+    assert Path("out/base/voice_profile.npz").read_bytes() == b"timing"
+    assert Path("out/base/voice_dialogue.npz").read_bytes() == b"link"
+    manifest = json.loads(Path("out", pack.INPUTS).read_text())
+    assert manifest["mel"] and not manifest["office"]
+    assert not any(
+        p.name in ("personal.npz", "training.json", "speaker.wav")
+        for p in Path("out").rglob("*")
+    )
+    assert pack.verify(Path("out"))
+    put("models/voice_dialogue.npz", b"incompatible")
+    with pytest.raises(ValueError, match="SHA-256"):
+        pack.build(Path("changed"), mel=folder, **project)
+    assert not Path("changed").exists()
+    put("models/voice_dialogue.npz", b"link")
+    put("models/voice_profile.npz", b"incompatible")
+    with pytest.raises(ValueError, match="SHA-256"):
+        pack.build(Path("changed"), mel=folder, **project)
+    assert not Path("changed").exists()
+
+
+def test_only_the_shared_vocoder_may_be_linked(project, monkeypatch):
+    folder = _speech_fixture(monkeypatch)
+    src = folder / "vocos.onnx"
+    dest = Path("shared.onnx").absolute()
+    src.rename(dest)
+    try:
+        src.symlink_to(dest)
+    except (OSError, NotImplementedError):
+        pytest.skip("symlinks unavailable")
+    pack.build(Path("out"), mel=folder, **project)
+    assert not Path("out/base/mel/vocos.onnx").is_symlink()
+    assert Path("out/base/mel/vocos.onnx").read_bytes() == b"vocos.onnx"
+    model = folder / "text.onnx"
+    model.rename("other.onnx")
+    model.symlink_to(Path("other.onnx").absolute())
+    with pytest.raises(ValueError, match="regular file"):
+        pack.build(Path("bad"), mel=folder, **project)
+    assert not Path("bad").exists()

@@ -58,6 +58,18 @@ jobs:
         if: always()
         run: cargo test --quiet --locked --bin shiro win32_marker_popup -- --ignored --test-threads=1 --nocapture
 
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - name: Create a private Python runtime and run Edge through the Rust client
+        env:
+          SHIRO_EDGE_LAB: '1'
+        run: |
+          python -m venv .venv
+          if ($LASTEXITCODE -ne 0) { throw 'Runtime preparation failed' }
+          & .\.venv\Scripts\python.exe -m pip install --only-binary=:all: numpy==2.2.6 onnxruntime==1.24.4 opencv-python-headless==4.12.0.88 pillow==11.3.0 requests
+          if ($LASTEXITCODE -ne 0) { throw 'Practice dependencies missing' }
+          cargo test --quiet --locked --bin shiro edge_desktop_full_and_cancel -- --ignored --test-threads=1 --nocapture
   browser:
     if: inputs.suite == 'all' || inputs.suite == 'browser'
     name: Edge and visual grounding

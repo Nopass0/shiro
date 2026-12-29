@@ -1004,8 +1004,15 @@ impl App {
         self.work.issue(self.worker.as_ref(), packet);
     }
     pub fn work_tick(&mut self, ctx: &Context) {
-        if self.page == Page::Deskwork && ctx.input(|i| i.viewport().minimized == Some(true)) {
+        let minimized =
+            self.page == Page::Deskwork && ctx.input(|i| i.viewport().minimized == Some(true));
+        if minimized {
             self.stop_work();
+        }
+        if self.page == Page::Deskwork || self.work.in_progress() {
+            self.work.update_practice(&self.root, &self.state.halt, ctx);
+        }
+        if minimized {
             return;
         }
         let msg = self

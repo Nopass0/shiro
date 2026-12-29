@@ -1,6 +1,7 @@
 //! Local practice sessions. The UI never derives operations from displayed
 //! text. Every step cites one candidate from the current revision and waits
 //! for the worker's receipt before considering another.
+mod edge;
 mod local;
 mod view;
 
@@ -185,6 +186,7 @@ struct Series {
 type Picker = JoinHandle<Result<Option<PathBuf>, String>>;
 
 pub struct Deskwork {
+    edge: edge::Practice,
     scenarios: Vec<Scenario>,
     loaded: bool,
     scenario: usize,
@@ -212,6 +214,7 @@ pub struct Deskwork {
 impl Default for Deskwork {
     fn default() -> Self {
         Self {
+            edge: Default::default(),
             scenarios: vec![],
             loaded: false,
             scenario: 0,
@@ -240,6 +243,15 @@ impl Default for Deskwork {
 }
 
 impl Deskwork {
+    pub fn update_practice(
+        &mut self,
+        root: &Path,
+        halt: &crate::desktop::Halt,
+        ctx: &egui::Context,
+    ) {
+        self.edge.attach(root, halt);
+        self.edge.poll(ctx);
+    }
     fn begin(&mut self, op: &'static str, mut body: Value, detail: String) -> Option<Value> {
         if self.pending.is_some() && op != "cancel" {
             return None;
@@ -325,9 +337,10 @@ impl Deskwork {
     }
 
     pub fn in_progress(&self) -> bool {
-        self.series.is_some() || self.pending.is_some()
+        self.edge.active() || self.series.is_some() || self.pending.is_some()
     }
     pub fn stop(&mut self) -> Option<Value> {
+        self.edge.stop();
         self.picker_live = false;
         self.series = None;
         self.confirm = false;
@@ -535,6 +548,9 @@ impl Deskwork {
     }
 
     pub fn tick(&mut self, ready: bool) -> Option<Value> {
+        if self.edge.active() {
+            return None;
+        }
         if self.picker.as_ref().is_some_and(|p| p.is_finished()) {
             let result = self.picker.take()?.join();
             if self.picker_live {

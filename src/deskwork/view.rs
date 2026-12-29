@@ -64,6 +64,7 @@ impl Deskwork {
         let mut browse = false;
         let mut reload = false;
         ScrollArea::vertical().id_salt("work-start").auto_shrink([false,false]).show(ui,|ui| {
+            self.edge.welcome(ui,free);
             ui.label(text("Учебный сеанс объединяет таблицы, документы, почту и локальный сайт.",14.,INK));
             ui.add_space(4.);
             card(PANEL,14).show(ui,|ui| {
@@ -429,6 +430,10 @@ impl Deskwork {
         }
         let free = ready && self.pending.is_none() && self.picker.is_none();
         let Some(s) = &self.session else {
+            if self.edge.expanded {
+                self.edge.ui(ui, free);
+                return None;
+            }
             return self.welcome(ui, free);
         };
         self.summary(ui, s);

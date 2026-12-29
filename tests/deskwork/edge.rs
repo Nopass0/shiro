@@ -1,0 +1,189 @@
+use super::*;
+use serde_json::{json, Value};
+
+fn line(v: &Value) -> Vec<u8> {
+    format!("{v}\n").into_bytes()
+}
+
+fn frame(w: u32, h: u32) -> String {
+    let image = image::DynamicImage::new_rgb8(w, h);
+    let mut bytes = std::io::Cursor::new(Vec::new());
+    image.write_to(&mut bytes, image::ImageFormat::Png).unwrap();
+    STANDARD.encode(bytes.into_inner())
+}
+
+#[test]
+fn folder_labels_are_opaque_and_cannot_direct_the_shell() {
+    for s in [
+        "..",
+        "office-web-abcde/gh",
+        "office-web-:abcdefg",
+        "D:/private",
+        "office-web-123456789",
+        "office-web-ABCDabcd",
+        "office-web-a..b1234",
+        "",
+    ] {
+        assert!(!valid_folder(s), "{s}");
+    }
+    let v = json!({"event":"begin","n":0,"folder":"office-web-a23a_678"});
+    assert!(matches!(parse(&line(&v), 0, false), Some(Event::Begin(_))));
+    assert!(parse(&line(&v), 1, false).is_none());
+    let bad = json!({"event":"begin","n":0,"folder":"office-web-a23a_678","url":"https://not-used.invalid"});
+    assert!(parse(&line(&bad), 0, false).is_none());
+    assert!(parse(&vec![b'x'; 910_000], 0, false).is_none());
+}
+
+#[test]
+fn one_valid_image_per_step() {
+    let v = json!({"event":"action","n":1,"kind":"click","xy":[60,33],"preview":frame(544,340)});
+    let b = line(&v);
+    assert!(matches!(
+        parse(&b, 1, false),
+        Some(Event::Screen(Screen {
+            n: 1,
+            xy: Some([60, 33]),
+            ..
+        }))
+    ));
+    assert!(parse(&b, 0, false).is_none());
+    assert!(parse(&b, 2, false).is_none());
+    for (k, x) in [
+        ("xy", json!([1280, 800])),
+        ("xy", Value::Null),
+        ("kind", json!("run")),
+        ("kind", json!("type")),
+        ("cmd", json!("paste")),
+        ("preview", json!("not PNG")),
+        ("preview", json!(frame(550, 340))),
+        ("n", json!(0)),
+        ("n", json!(101)),
+    ] {
+        let mut changed = v.clone();
+        changed[k] = x;
+        assert!(parse(&line(&changed), 1, false).is_none(), "{k}");
+    }
+}
+
+#[test]
+fn success_requires_all_checks_download_and_receipts() {
+    let v = json!({"event":"finish","ok":true,"steps":48,"total":10,"checked":10,"corrected":1,
+              "download":true,"reviewed":true,"injected":true});
+    assert!(matches!(
+        parse(&line(&v), 49, true),
+        Some(Event::Finish { ok: true, .. })
+    ));
+    assert!(parse(&line(&v), 48, true).is_none());
+    assert!(parse(&line(&v), 49, false).is_none());
+    for (k, x) in [
+        ("download", json!(false)),
+        ("reviewed", json!(false)),
+        ("injected", json!(false)),
+        ("checked", json!(9)),
+        ("total", json!(11)),
+        ("steps", json!(1)),
+        ("corrected", json!(0)),
+    ] {
+        let mut changed = v.clone();
+        changed[k] = x;
+        assert!(parse(&line(&changed), 49, true).is_none(), "{k}");
+    }
+}
+
+#[test]
+fn edge_layout_fits_compact_client_without_starting_browser() {
+    use crate::pages::layout_tests::{draw, fixture, text_rect};
+    use crate::Page;
+    for size in [vec2(892., 832.), vec2(1100., 780.)] {
+        let (ctx, mut app) = fixture(Page::Deskwork);
+        app.work.edge.expanded = true;
+        app.work.loaded = true;
+        app.work.edge.frame = Some(ctx.load_texture(
+            "screen",
+            ColorImage::new(FRAME, Color32::WHITE),
+            TextureOptions::LINEAR,
+        ));
+        app.work.edge.status =
+            "Все 10 проверок пройдены. Опечатка исправлена. Черновик сохранён без отправки.".into();
+        app.work.edge.steps = 48;
+        app.work.edge.done = true;
+        let out = draw(&ctx, &mut app, size, vec![]);
+        for label in [
+            TITLE,
+            "Запустить в Edge",
+            "Проверить опечатку",
+            "Сохранить кадры",
+            "К заданиям",
+            "Шаг 48",
+            "Готово",
+        ] {
+            let rect = text_rect(&out, label);
+            assert!(
+                rect.right() < size.x - 16. && rect.bottom() < size.y - 16.,
+                "{label}: {rect:?}, {size:?}"
+            );
+        }
+        assert!(!app.work.in_progress())
+    }
+}
+
+#[test]
+#[ignore = "runs a dedicated visible browser on generated data, requires the CPU runtime"]
+fn edge_desktop_full_and_cancel() {
+    let root = std::env::current_dir().unwrap();
+    assert_eq!(std::env::var("SHIRO_EDGE_LAB").as_deref(), Ok("1"));
+    let ctx = Context::default();
+    for abort in [true, false] {
+        let mut session = Practice::default();
+        let halt = Halt::default();
+        session.attach(&root, &halt);
+        assert!(session.available());
+        session.begin(&ctx);
+        assert!(session.active());
+        let t = Instant::now();
+        let mut revoke = 0;
+        let mut proposed = Vec::new();
+        while session.active() {
+            session.poll(&ctx);
+            assert!(t.elapsed() < Duration::from_secs(150), "{}", session.status);
+            if session.steps != 0 && session.steps as usize > proposed.len() {
+                assert_eq!(session.steps as usize, proposed.len() + 1);
+                proposed.push(session.label.to_owned());
+                if abort && session.label == "Ввод текста" && revoke == 0 {
+                    revoke = session.steps;
+                    halt.interrupt();
+                }
+            }
+            thread::sleep(Duration::from_millis(9));
+        }
+        eprintln!(
+            "practice abort={abort} steps={} elapsed={:?} {}",
+            session.steps,
+            t.elapsed(),
+            session.status
+        );
+        let path = session.folder.unwrap();
+        let result: serde_json::Value =
+            serde_json::from_slice(&std::fs::read(path.join("Проверка.json")).unwrap()).unwrap();
+        assert_eq!(result["ok"], !abort);
+        assert_eq!(session.done, !abort);
+        assert!(proposed.contains(&"Щелчок".to_string()));
+        let issued: u64 = result["actions"]
+            .as_object()
+            .unwrap()
+            .values()
+            .map(|n| n.as_u64().unwrap())
+            .sum();
+        assert_eq!(issued, session.steps as u64 - u64::from(abort));
+        if abort {
+            assert!(revoke > 0);
+            assert_eq!(revoke, session.steps);
+            assert!(result["actions"]["type"].is_null());
+            assert_eq!(session.status, STOPPED);
+        } else {
+            assert_eq!(result["download_verified"], true);
+            assert_eq!(result["observed"]["correction"], 1);
+            assert!(session.steps > 35);
+        }
+    }
+}

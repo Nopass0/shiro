@@ -89,7 +89,7 @@ def prepare():
     return PortableShift()
 
 
-def exercise(args):
+def exercise(args, *, gate=None):
     viewport(args.width, args.height)
     if not 0 <= args.seed <= 2**31 - 1 or not 50 <= args.delay <= 2000:
         raise ValueError("Проверь номер задания и задержку от 50 до 2000 мс.")
@@ -99,6 +99,8 @@ def exercise(args):
         folder, args.seed, theme=args.theme, layout=args.layout, defer_review=True
     )
     root = session.files.root
+    if gate is not None:
+        gate.begin(root)
     print(f"Новая учебная папка — {root}", flush=True)
     print("Для остановки нажми Ctrl+C в консоли или закрой учебное окно.", flush=True)
     text = session.case.brief + FINISH
@@ -174,6 +176,8 @@ def exercise(args):
                         f"Стенд подменяет сумму {value} на {action['text']}.",
                         flush=True,
                     )
+                if gate is not None:
+                    gate.propose(n + 1, action, png)
                 client.dispatch(action)
                 actions[kind] += 1
             result["requests"] = client.requests
