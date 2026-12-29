@@ -1,0 +1,383 @@
+"""Evaluate pixel suggestions inside stock Win32 common dialogs.
+
+Only aggregate metrics leave the temporary directory. File dialogs are closed
+with Cancel. Successful point tests never invoke Open, Save or Replace.
+"""
+
+from __future__ import annotations
+
+import argparse
+from collections import Counter, defaultdict
+from dataclasses import dataclass
+import hashlib
+import json
+import os
+from pathlib import Path
+import platform
+import shutil
+import subprocess
+import tempfile
+import time
+
+import cv2
+import numpy as np
+
+from bench.window_dialog import MODELS, ROOT, locked
+from shira.window_control import WindowControl
+from shira.window_point import WindowPoint
+
+DIGITS = ("017", "071", "107", "701", "170", "710")
+SCALES = (100, 125)
+ROLES = ("entry", "check", "radio", "find", "cancel", "file", "select", "primary")
+DIALOGS = ("find", "replace", "open", "save_as")
+# Only these unambiguous roles can be checked with window-local messages.
+ACTIVE = frozenset(("entry", "check", "radio", "find", "file", "select"))
+
+
+def name(ru, k):
+    return ("Атлас" if ru else "Atlas") + " " + DIGITS[k] + ".txt"
+
+
+@dataclass(frozen=True)
+class Task:
+    page: int
+    index: int
+    kind: str
+    key: int
+    box: tuple
+
+    def query(self, ru, system_ru):
+        if self.kind == "file":
+            filename = name(ru, self.key)
+            return (
+                f"Выбери файл «{filename}»" if ru else f'Select the file "{filename}"'
+            )
+        eng = {
+            "entry": ("Find what", "Replace with", "File name"),
+            "check": ("Match whole word only", "Match case"),
+            "radio": ("Up", "Down"),
+            "find": ("Find next",),
+            "cancel": ("Cancel",),
+            "select": ("Files of type" if self.page == 2 else "Save as type",),
+            "primary": ("Open", "Save"),
+        }
+        rus = {
+            "entry": ("Образец", "Заменить на", "Имя файла"),
+            "check": ("Только слово целиком", "С учетом регистра"),
+            "radio": ("Вверх", "Вниз"),
+            "find": ("Найти далее",),
+            "cancel": ("Отмена",),
+            "select": ("Тип файлов",),
+            "primary": ("Открыть", "Сохранить"),
+        }
+        button = (rus if system_ru else eng)[self.kind][self.key]
+        if ru:
+            noun = {
+                "entry": "поле",
+                "check": "флажок",
+                "radio": "переключатель",
+                "select": "стрелку списка",
+            }.get(self.kind, "кнопку")
+            return f"Покажи {noun} «{button}»"
+        noun = {
+            "entry": "field",
+            "check": "checkbox",
+            "radio": "radio button",
+            "select": "dropdown arrow",
+        }.get(self.kind, "button")
+        return f'Click the "{button}" {noun}'
+
+    def inside(self, p):
+        if p is None:
+            return False
+        x, y = p
+        l, t, r, b = self.box
+        return l <= x < r and t <= y < b
+
+
+def temporary_parent():
+    if os.name == "nt":
+        return None
+    prefix = os.environ.get("WINEPREFIX")
+    if not prefix or not os.environ.get("DISPLAY"):
+        raise RuntimeError("Use an isolated Wine prefix and display")
+    return Path(prefix) / "drive_c"
+
+
+def build(root):
+    cc = shutil.which("x86_64-w64-mingw32-gcc") or (
+        shutil.which("gcc") if os.name == "nt" else None
+    )
+    if not cc:
+        raise RuntimeError("MinGW gcc is required")
+    exe = root / "system.exe"
+    subprocess.run(
+        [
+            cc,
+            "-std=c11",
+            "-Wall",
+            "-Wextra",
+            "-O2",
+            "-municode",
+            "-finput-charset=UTF-8",
+            str(ROOT / "bench/window_system.c"),
+            "-lcomdlg32",
+            "-lcomctl32",
+            "-lgdi32",
+            "-lole32",
+            "-o",
+            str(exe),
+        ],
+        check=True,
+        timeout=70,
+    )
+    return exe
+
+
+def invoke(exe, working, ru, replay=False):
+    language = "ru" if ru else "en"
+    args = [str(exe), language]
+    env = os.environ.copy()
+    if os.name != "nt":
+        args.insert(0, "wine")
+        locale = "ru_RU.UTF-8" if ru else "en_US.UTF-8"
+        env.update(LC_ALL=locale, LANG=locale)
+    if replay:
+        args.append("clicks.tsv")
+    subprocess.run(args, cwd=working, env=env, check=True, timeout=70)
+
+
+def prepare(exe, working, ru):
+    folder = working / "fixture"
+    folder.mkdir(parents=True, exist_ok=False)
+    for k in range(6):
+        (folder / name(ru, k)).touch(exist_ok=False)
+    invoke(exe, working, ru)
+    tasks = defaultdict(list)
+    for line in (working / "layout.tsv").read_text(encoding="ascii").splitlines():
+        page, index, kind, key, *points = line.split("\t")
+        if kind not in ROLES or len(points) != 4:
+            raise ValueError("Unknown role or bad bounds")
+        item = Task(int(page), int(index), kind, int(key), tuple(map(int, points)))
+        tasks[item.page].append(item)
+    facts = [
+        tuple(map(int, row.split()))
+        for row in (working / "facts.tsv").read_text().splitlines()
+    ]
+    if set(tasks) != set(range(4)) or [r[0] for r in facts] != list(range(4)):
+        raise RuntimeError("Missing common dialog")
+    return tasks, facts
+
+
+def load_image(root, page):
+    path = root / f"image{page}.bmp"
+    image = cv2.imdecode(np.fromfile(path, dtype=np.uint8), cv2.IMREAD_COLOR)
+    if image is None or image.std() < 3:
+        raise ValueError(f"Missing visible dialog pixels on page {page}")
+    return image
+
+
+def rescale(frame, scale):
+    if scale == 100:
+        return frame
+    return cv2.resize(
+        frame, None, fx=scale / 100, fy=scale / 100, interpolation=cv2.INTER_LINEAR
+    )
+
+
+def source_point(point, source, view):
+    x, y = point
+    h, w = source.shape[:2]
+    vh, vw = view.shape[:2]
+    return min(w - 1, int((x + 0.5) * w / vw)), min(h - 1, int((y + 0.5) * h / vh))
+
+
+def replay_points(exe, working, ru, attempts):
+    # Order matters for repeated queries of the same target.
+    attempts.sort(key=lambda item: item[0].page)
+    txt = "".join(f"{t.page}\t{t.index}\t{p[0]}\t{p[1]}\n" for t, p, _ in attempts)
+    (working / "clicks.tsv").write_text(txt, encoding="ascii")
+    invoke(exe, working, ru, True)
+    if (working / "layout.tsv").read_bytes() != (working / "replay.tsv").read_bytes():
+        raise RuntimeError("Native client geometry changed between render and replay")
+    rows = (working / "events.tsv").read_text(encoding="ascii").splitlines()
+    for line, (task, point, record) in zip(rows, attempts, strict=True):
+        page, index, success = map(int, line.split())
+        if (page, index) != (task.page, task.index) or success not in (-1, 0, 1):
+            raise RuntimeError("Bad replay sequence")
+        if record is None:
+            if success != 1:
+                raise RuntimeError(
+                    f"Control self-test failed for {task.kind} on page {task.page}"
+                )
+        else:
+            if success < 0:
+                raise RuntimeError("Refused action reached active replay list")
+            record["action"] = bool(success)
+    expected = {name(ru, k) for k in range(6)}
+    actual = {
+        p.name
+        for p in (working / "fixture").iterdir()
+        if p.is_file() and p.stat().st_size == 0
+    }
+    if expected != actual or len(list((working / "fixture").iterdir())) != 6:
+        raise RuntimeError("Fixture file set changed")
+
+
+def aggregate(rows):
+    active = [r for r in rows if r["kind"] in ACTIVE]
+    offered = [r for r in active if r["offered"]]
+    return {
+        "n": len(rows),
+        "inside": sum(r["inside"] for r in rows),
+        "offered": sum(r["offered"] for r in rows),
+        "offered_inside": sum(r["offered"] and r["inside"] for r in rows),
+        "active": len(active),
+        "acted": sum(r["action"] for r in active),
+        "active_offered": len(offered),
+        "offered_acted": sum(r["action"] for r in offered),
+    }
+
+
+def group(rows, key):
+    return {
+        v: aggregate([r for r in rows if r[key] == v])
+        for v in sorted({r[key] for r in rows})
+    }
+
+
+def measure(exe, working, ru, engines):
+    tasks, facts = prepare(exe, working, ru)
+    rows = []
+    attempts = []
+    negatives = Counter()
+    for page, items in sorted(tasks.items()):
+        system_ru = bool(facts[page][1])
+        original = load_image(working, page)
+        height, width = original.shape[:2]
+        for task in items:
+            l, t, r, b = task.box
+            if not 0 <= l < r <= width or not 0 <= t < b <= height:
+                raise RuntimeError(f"Invalid bounds of {task.kind} on page {page}")
+            if task.kind in ACTIVE:
+                attempts.append((task, ((l + r) // 2, (t + b) // 2), None))
+        for scale in SCALES:
+            frame = rescale(original, scale)
+            for model, engine in engines.items():
+                engine.clear()
+                for j, task in enumerate(items):
+                    query = task.query(ru, system_ru)
+                    stamp = time.perf_counter_ns()
+                    hint = engine.suggest(frame, query, threshold=0)
+                    ms = (time.perf_counter_ns() - stamp) * 1e-6
+                    threshold = (
+                        engine.base if model == "control" else engine
+                    ).scorer.threshold
+                    point = source_point(hint.point, original, frame) if hint else None
+                    record = {
+                        "model": model,
+                        "scale": scale,
+                        "lang": "ru" if ru else "en",
+                        "dialog": DIALOGS[page],
+                        "kind": task.kind,
+                        "inside": task.inside(point),
+                        "offered": bool(hint and hint.confidence >= threshold),
+                        "action": False,
+                        "ms": ms,
+                        "first": j == 0,
+                    }
+                    rows.append(record)
+                    if record["inside"] and task.kind in ACTIVE:
+                        attempts.append((task, point, record))
+                missing = (
+                    "Покажи поле «Закладка»" if ru else 'Click the "Bookmark" field'
+                )
+                if page >= 2:
+                    missing = (
+                        "Выбери файл «Атлас 110.txt»"
+                        if ru
+                        else 'Select the file "Atlas 110.txt"'
+                    )
+                negatives[model] += int(engine.suggest(frame, missing) is not None)
+    replay_points(exe, working, ru, attempts)
+    return (
+        rows,
+        negatives,
+        {
+            "system_locale": ["ru" if row[1] else "en_or_other" for row in facts],
+            "dpi": [row[2] for row in facts],
+            "targets": dict(Counter(t.kind for row in tasks.values() for t in row)),
+        },
+    )
+
+
+def evaluate(out):
+    out = out.resolve()
+    out.mkdir(parents=True, exist_ok=True)
+    if any(out.iterdir()):
+        raise ValueError("Output directory must be empty")
+    cv2.setNumThreads(1)
+    report = {
+        "platform": platform.system(),
+        "version": platform.version(),
+        "renderer": "Windows" if os.name == "nt" else "Wine",
+        "control_freeze": locked(),
+        "threshold": 0.8,
+        "capture": "own PrintWindow clients only, stock comdlg32",
+        "system_files": {
+            "fixture": hashlib.sha256(
+                (ROOT / "bench/window_system.c").read_bytes().replace(b"\r\n", b"\n")
+            ).hexdigest(),
+            "measurement": hashlib.sha256(
+                Path(__file__).read_bytes().replace(b"\r\n", b"\n")
+            ).hexdigest(),
+        },
+        "roles_checked_by_event": sorted(ACTIVE),
+        "roles_point_only": ["cancel", "primary"],
+        "stream_scales_percent": list(SCALES),
+        "forms": {},
+    }
+    rows = []
+    negatives = Counter()
+    engines = {"base": WindowPoint(MODELS), "control": WindowControl(MODELS)}
+    with tempfile.TemporaryDirectory(
+        dir=temporary_parent(), prefix="ShiroFixture-"
+    ) as tmp:
+        workspace = Path(tmp)
+        exe = build(workspace)
+        for ru in [False, True]:
+            lang = "ru" if ru else "en"
+            items, neg, info = measure(exe, workspace / lang, ru, engines)
+            rows.extend(items)
+            negatives.update(neg)
+            report["forms"][lang] = info
+    for name in engines:
+        subset = [r for r in rows if r["model"] == name]
+        report[name] = {
+            "all": aggregate(subset),
+            "by_dialog": group(subset, "dialog"),
+            "by_role": group(subset, "kind"),
+            "by_stream_scale": group(subset, "scale"),
+            "by_instruction": group(subset, "lang"),
+            "absent": {"n": 8 * len(SCALES), "offered": negatives[name]},
+            "latency_ms": {
+                k: round(
+                    float(np.median([r["ms"] for r in subset if r["first"] == first])),
+                    3,
+                )
+                for k, first in (("first", True), ("other", False))
+            },
+        }
+        print(name, report[name]["all"])
+    (out / "report.json").write_text(
+        json.dumps(report, indent=2) + "\n", encoding="utf-8"
+    )
+    if set(report["control"]["by_role"]) != set(ROLES):
+        raise SystemExit("Common dialogs did not expose all expected control roles")
+    return report
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser()
+    p.add_argument("--out", type=Path, required=True)
+    evaluate(p.parse_args().out)
