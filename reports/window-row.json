@@ -1,0 +1,394 @@
+{
+  "platform": {
+    "host": "Linux, shared AMD EPYC 9V74",
+    "cpu_affinity": 4,
+    "threads": 1,
+    "win32": "Wine 12.0-rc2",
+    "python": "3.12.14",
+    "opencv": "5.1.0",
+    "onnxruntime": "1.32.0"
+  },
+  "scope": "Visible row preview only. Repeated states in one fictional Win32 control, for development and regression testing.",
+  "earlier": {
+    "source": "49a699c0005af33fd5417ac98481e28d2bdddffd",
+    "ci_commit": "426b72a667ec124e64adb589055a4d8df1d5b023",
+    "ci": "https://github.com/Nopass0/shiro/actions/runs/52573058140",
+    "ci_outcome": "native passed before dense table update",
+    "linux_ipc": {
+      "worker_ms": [
+        189,
+        130,
+        144,
+        113,
+        111,
+        107,
+        93,
+        848,
+        77,
+        75,
+        96,
+        111,
+        122
+      ],
+      "reply_ms": [
+        253,
+        191,
+        241,
+        216,
+        207,
+        202,
+        181,
+        976,
+        178,
+        176,
+        187,
+        213,
+        225
+      ]
+    },
+    "wine_preview": {
+      "note": "Built during development, before final redundant Rust source guard. Separate takes for stills and movies.",
+      "exe_sha256": "30a87684bbd5e8cbf0acfba301df11059a6d9b02358a03da4310eb02fe70a8fc",
+      "inventory_sha256": "bca32430100010b4b8367829a0bf4581ff87eaefa58599a80b1d9c5f379167eb",
+      "row_preview": {
+        "175-row-gone.png": {
+          "sha256": "8928ed5b4b773621143162fb2d493b8d47b6062ea9622e613bd0a8ce8bc83011"
+        },
+        "175-row-shifted.png": {
+          "sha256": "8a03b5ecb552e79bd58c0f5be6ff487304ac525558b95e100f58720ff61307ea"
+        },
+        "175-row-shiro.mp4": {
+          "sha256": "c4953b124257efe088ccae71f46c9638361b14379cc4d2bb02f2ac9373437f1a",
+          "r_frame_rate": "10/1",
+          "duration": "22.200000",
+          "nb_frames": "221"
+        },
+        "175-row-veto.png": {
+          "sha256": "43d12ca62cd0cd355622e6ed1169dc0118febc1a2f488cea55a2cd8cba0f6ca7"
+        },
+        "175-row-visible.png": {
+          "sha256": "cd0720c5c0d945c02cbcdf7b309eef800476e33ddff3ed45d2db6a8af9dbb3c9"
+        }
+      },
+      "exact_click": {
+        "176-watch-duplicate.png": {
+          "sha256": "4da62b25b7d1a24965b2dd090b384259b288ee3bdf3a3df245582722d58ab82c"
+        },
+        "176-watch-receipt.png": {
+          "sha256": "155e41e3ef0fd7e7911dabb26a4b26e12a4148cc306b3939083079ec8fe564c3"
+        },
+        "176-watch-shiro.mp4": {
+          "sha256": "f0d351c65188a9cbd88cadd48d892a1468c0eadc57a866a6442413bf00d19fab",
+          "r_frame_rate": "10/1",
+          "duration": "20.200000",
+          "nb_frames": "199"
+        },
+        "176-watch-target.png": {
+          "sha256": "7612478c74fc0596827ac8335e791e698ddc44d982eb783059b09d11ddb877f4"
+        }
+      }
+    }
+  },
+  "dense_source": "2ceadbfc6c7ec1644c154f3feb4543aa072b2803",
+  "hashes": {
+    "models/window_caption.onnx": "8a68138dd75c537be6d65a016659e6d198c25b0e674bf94b56b28552fc8ab4f3",
+    "models/display.onnx": "af41e4f71101b968d1b62162c94b860309cb5749c11fd03c1f65dba550642472",
+    "bench/window_row.c": "e73293b015ad2783acbd4d1bee1a8b12f8233442e2e4453bbdebaa6bf7ba2417",
+    "data/window-row/delivery.png": "890cfd04c9847bc3141bfa9403e6e64616f3c85ab7380286acd2e414c888d5a4"
+  },
+  "runs": {
+    "protocol": "Each of 9 queries on initial, F2 duplicate, F3 restored and 38 wheel states. Alternating order. Warmed models, reset stream for each query. Wall times and CPU exclude loading and transport.",
+    "prior": {
+      "total": 369,
+      "visible_correct": 0,
+      "visible_missed": 70,
+      "reject_correct": 299,
+      "incorrect_hint": 0,
+      "first_stage_max_stored": 26,
+      "post_scroll": {
+        "cases": 342,
+        "latency_ms": {
+          "median": 20.273,
+          "p95": 42.801,
+          "max": 361.358
+        },
+        "process_ms": {
+          "median": 19.719,
+          "p95": 34.988,
+          "max": 327.215
+        },
+        "index_readings": 729
+      }
+    },
+    "new_without_row_reuse": {
+      "total": 369,
+      "visible_correct": 70,
+      "visible_missed": 0,
+      "reject_correct": 299,
+      "incorrect_hint": 0,
+      "first_stage_max_stored": 78,
+      "post_scroll": {
+        "cases": 342,
+        "latency_ms": {
+          "median": 105.308,
+          "p95": 235.435,
+          "max": 782.078
+        },
+        "process_ms": {
+          "median": 100.984,
+          "p95": 189.606,
+          "max": 673.194
+        },
+        "index_readings": 2439
+      }
+    },
+    "new": {
+      "total": 369,
+      "visible_correct": 70,
+      "visible_missed": 0,
+      "reject_correct": 299,
+      "incorrect_hint": 0,
+      "first_stage_max_stored": 78,
+      "post_scroll": {
+        "cases": 342,
+        "latency_ms": {
+          "median": 73.1,
+          "p95": 175.363,
+          "max": 954.599
+        },
+        "process_ms": {
+          "median": 69.686,
+          "p95": 147.553,
+          "max": 851.816
+        },
+        "index_readings": 2439
+      },
+      "by_query": [
+        {
+          "index": 13,
+          "visible": 6,
+          "hit": 6
+        },
+        {
+          "index": 12,
+          "visible": 7,
+          "hit": 7
+        },
+        {
+          "index": 14,
+          "visible": 7,
+          "hit": 7
+        },
+        {
+          "index": 29,
+          "visible": 12,
+          "hit": 12
+        },
+        {
+          "index": 45,
+          "visible": 12,
+          "hit": 12
+        },
+        {
+          "index": 81,
+          "visible": 12,
+          "hit": 12
+        },
+        {
+          "index": 119,
+          "visible": 10,
+          "hit": 10
+        },
+        {
+          "index": 136,
+          "visible": 4,
+          "hit": 4
+        },
+        {
+          "index": null,
+          "visible": 0,
+          "hit": 0
+        }
+      ]
+    }
+  },
+  "row_readings_post_scroll": {
+    "changed": 1350,
+    "distinct_current_frame": 11628
+  },
+  "linux_ipc": {
+    "worker_ms": [
+      843,
+      378,
+      443,
+      338,
+      200,
+      904,
+      162,
+      178,
+      1189,
+      182,
+      217,
+      198,
+      1205,
+      343,
+      246
+    ],
+    "reply_ms": [
+      1231,
+      591,
+      1191,
+      911,
+      348,
+      1957,
+      297,
+      296,
+      1345,
+      559,
+      523,
+      323,
+      1366,
+      571,
+      428
+    ]
+  },
+  "wine": {
+    "exe_sha256": "06f62a8b922acee9e9428a634e70c28816608f6e9495e699600d85d7cdad3916",
+    "inventory_sha256": "0bc18f1cbeec2df8d9fccd3a46eb0c52c8f647b6e4595b00543bd6c26868328f",
+    "packaged_worker": {
+      "startup_ms": 3162.83,
+      "log": [
+        {
+          "seq": 1,
+          "op": "prepare_watch",
+          "elapsed_ms": 729.33,
+          "compute_ms": 726
+        },
+        {
+          "seq": 2,
+          "op": "watch",
+          "elapsed_ms": 232.84,
+          "compute_ms": 211,
+          "result": "hit"
+        },
+        {
+          "seq": 3,
+          "op": "watch",
+          "elapsed_ms": 173.84,
+          "compute_ms": 146,
+          "result": "hit"
+        },
+        {
+          "seq": 4,
+          "op": "watch",
+          "elapsed_ms": 737.48,
+          "compute_ms": 575,
+          "result": "hit"
+        },
+        {
+          "seq": 5,
+          "op": "watch",
+          "elapsed_ms": 175.98,
+          "compute_ms": 161,
+          "result": "hit"
+        },
+        {
+          "seq": 6,
+          "op": "watch",
+          "elapsed_ms": 342.05,
+          "compute_ms": 276,
+          "result": "hit"
+        },
+        {
+          "seq": 7,
+          "op": "watch",
+          "elapsed_ms": 160.86,
+          "compute_ms": 113,
+          "result": "reject"
+        },
+        {
+          "seq": 8,
+          "op": "watch",
+          "elapsed_ms": 255.77,
+          "compute_ms": 218,
+          "result": "hit"
+        },
+        {
+          "seq": 9,
+          "op": "watch",
+          "elapsed_ms": 289.2,
+          "compute_ms": 226,
+          "result": "hit"
+        },
+        {
+          "seq": 10,
+          "op": "watch",
+          "elapsed_ms": 194.09,
+          "compute_ms": 161,
+          "result": "reject"
+        },
+        {
+          "seq": 11,
+          "op": "watch",
+          "elapsed_ms": 795.13,
+          "compute_ms": 500,
+          "result": "hit"
+        },
+        {
+          "seq": 12,
+          "op": "inspect",
+          "elapsed_ms": 550.2,
+          "compute_ms": 527,
+          "result": "hit"
+        },
+        {
+          "seq": 13,
+          "op": "inspect",
+          "elapsed_ms": 179.34,
+          "compute_ms": 162,
+          "result": "hit"
+        },
+        {
+          "seq": 14,
+          "op": "inspect",
+          "elapsed_ms": 153.98,
+          "compute_ms": 135,
+          "result": "reject"
+        },
+        {
+          "seq": 15,
+          "op": "inspect",
+          "elapsed_ms": 149.44,
+          "compute_ms": 129,
+          "result": "reject"
+        }
+      ]
+    },
+    "client_note": "Dedicated Wine display. User interaction was simulated with a controller. The first attempt during concurrent compilation stopped on an unresponsive window. The recorded retry completed after the build.",
+    "stills": {
+      "183-delivery-before.png": {
+        "sha256": "b4bd60b13ed5e5d966ed1c37ed538ad8480967503d57112d19ef7ecbb5c9f62b"
+      },
+      "183-delivery-found.png": {
+        "sha256": "a3943aafb068c71ec7355c53a27a34b62eef0b000edfea9bd6c3e45c2db730c8"
+      }
+    },
+    "recording": {
+      "184-delivery-duplicate.png": {
+        "sha256": "7404aa647e32d20a8b7f9063dcd34bc6693e62d8f0e8227f76dc78d320f979f0"
+      },
+      "184-delivery-gone.png": {
+        "sha256": "2ed62bb1d0ef27b897f9c027ea04c01b3c4128029aa771c8f224f5fc03eb1e87"
+      },
+      "184-delivery-shift.png": {
+        "sha256": "cc7dc67edc60cc67fdff47da417841244fad8c40701ee207667e78e1e46ebf5d"
+      },
+      "184-delivery-shiro.mp4": {
+        "sha256": "90e123c905f9aa43bc8ac4623f6bc1a578fefe2a2dc339a135643ee502d5bc81",
+        "r_frame_rate": "8/1",
+        "duration": "27.750000",
+        "nb_frames": "220"
+      }
+    }
+  }
+}
