@@ -3,10 +3,14 @@
 from __future__ import annotations
 
 import argparse
+import csv
+import io
 import json
 import subprocess
 import tempfile
 import zipfile
+from collections import Counter
+from datetime import datetime
 from email import policy
 from email.parser import BytesParser
 from pathlib import Path
@@ -39,12 +43,31 @@ from shira.calc_view import NativePlanner
 
 def verified(root):
     status = json.loads(read(root / "Проверка.json"))
-    require(status["ok"] and all(status["checks"].values()), "Нужна успешная запись.")
+    require(
+        status["ok"]
+        and len(status["base_checks"]) == 10
+        and all(status["base_checks"].values())
+        and len(status["checks"]) == 6
+        and all(status["checks"].values()),
+        "Нужна успешная запись.",
+    )
     with tempfile.TemporaryDirectory(prefix="route-check-") as tmp:
         session = Session(Path(tmp), status["seed"], defer_review=True)
         _, rows = truth(session.case, session.files)
         case = session.case
     original = workbook(case.group, rows[1:-1])
+    if status.get("transport") == "window":
+        actual = source_book(root)
+        require(
+            digest(actual) == status["book_sha256"] and matches_book(actual, original),
+            "Проверь исходную выгрузку браузера.",
+        )
+        for name in ("display.onnx", "calc_win.npz"):
+            require(
+                digest(Path("models", name).read_bytes())
+                == status["model_sha256"][name],
+                "Изменились веса зрительной модели.",
+            )
     directory = root / "Calc"
     prepared = read(directory / "Исходный.xlsx")
     require(
@@ -71,13 +94,20 @@ def verified(root):
         and {p.get_filename(): p.get_payload(decode=True) for p in contents}
         == {BOOK: linked, REPORT: document(case.group, rows[1:-1], fields)}
         and msg["To"] == case.last_approved().address
+        and msg["Subject"] == "Re: " + case.last_approved().title
         and msg["In-Reply-To"] == case.last_approved().ref,
         "Не совпадают данные приложенной таблицы или отчёта.",
     )
     controls = json.loads(read(directory / "Действия.json"))
     require(
         controls["source_sha256"] == digest(prepared)
-        and controls["output_sha256"] == digest(linked),
+        and controls["output_sha256"] == digest(linked)
+        and controls["corrections"] == status["calc_corrections"] == 1
+        and controls["injected"]
+        and not controls["reason"]
+        and len(controls["commands"])
+        == len(controls["decision_ms"])
+        == status["calc_steps"],
         "Не та копия XLSX.",
     )
     handoff = Handoff(prepared, controls["scale"])
@@ -94,13 +124,16 @@ def verified(root):
     reopen = cv2.imread(str(directory / "Повторное открытие.png"))
     plan = planner.page(reopen, COLUMNS)
     require(
-        plan.observed == rows[-1][1:] and not plan.edits,
+        plan.observed == rows[-1][1:]
+        and list(plan.observed) == status["observed"]
+        and not plan.edits,
         "После открытия итоги изменились.",
     )
     actor = Relay()
     actions = read(root / "Браузер" / "actions.jsonl").splitlines()
     require(len(actions) == status["browser_frames"], "Неполный журнал.")
     timeline = []
+    counts = Counter()
     transfers = 0
     for n, item in enumerate(actions, 1):
         action = json.loads(item)
@@ -123,15 +156,136 @@ def verified(root):
             read(filename, 12 * 1024**2), case.brief + FINISH if n == 1 else None
         )
         require(event == action, f"Решение поменялось на кадре {n}.")
+        if event["action"] != "stop":
+            counts[event["action"]] += 1
         timeline.append(
             ("web", filename, event, (actor.notes[-1][0], actor.last_goal, n))
         )
     require(
         transfers == 1
+        and dict(counts) == status["browser_actions"]
+        and sum(counts.values()) + 1 == len(actions)
+        and timeline[-1][2]["action"] == "stop"
         and actor.vars["answer"] == msg.get_body(("plain",)).get_content().strip(),
         "Не совпал текст ответа.",
     )
+    if "frame_ms" in status:
+        journal(status, len(timeline))
     return status, timeline
+
+
+def journal(status, length):
+    times = status["frame_ms"]
+    decisions = status["browser_decision_ms"]
+    require(
+        len(times) == length
+        and len(decisions) == status["browser_frames"]
+        and all(0 < t <= status["wall_ms"] for t in times + decisions)
+        and all(b > a for a, b in zip(times, times[1:])),
+        "Нарушена временная последовательность.",
+    )
+    return [(t - times[0]) / 1000 for t in times]
+
+
+def source_book(root):
+    books = list(root.glob("office-web-*/Итоги/Таблица.xlsx"))
+    if (root / "Выгрузка.xlsx").exists():
+        books.append(root / "Выгрузка.xlsx")
+    require(len(books) == 1, "Нужна единственная выгруженная книга.")
+    return read(books[0])
+
+
+def frame_paths(root, timeline):
+    for app, context, _, details in timeline:
+        if app == "web":
+            yield context.relative_to(root)
+        elif app == "calc":
+            yield Path(f"Calc/{details:02}.png")
+        else:
+            yield Path("Calc/Повторное открытие.png")
+
+
+def zip_stamps(root, source, paths):
+    """Оценка времени от первого снимка по исходному ZIP, шаг в две секунды."""
+    with zipfile.ZipFile(source) as z:
+        times = []
+        for path in paths:
+            item = z.getinfo(f"route/{path.as_posix()}")
+            raw = read(root / path, 12 * 1024**2)
+            require(
+                item.file_size == len(raw) and z.read(item) == raw,
+                "ZIP не соответствует просмотренным кадрам.",
+            )
+            times.append(datetime(*item.date_time))
+    elapsed = [(t - times[0]).total_seconds() for t in times]
+    require(
+        elapsed == sorted(elapsed) and elapsed[-1] <= 244,
+        "Нарушена временная последовательность.",
+    )
+    return elapsed
+
+
+def mark(canvas, stamp, precise=False):
+    """Отдельная полоса разметки. Изображение приложения не закрывается."""
+    draw = ImageDraw.Draw(canvas)
+    draw.rectangle((0, 829, W, H), fill=INK)
+    text = "Темп изменён. Щелчки отмечены. Время решения без снимка и ввода."
+    draw.text((32, 850), text, fill="white", font=font(20))
+    mm, ss = divmod(round(stamp), 60)
+    detail = "по журналу" if precise else "по ZIP, шаг 2 с"
+    draw.text(
+        (W - 32, 849),
+        f"От первого снимка  {mm:02}:{ss:02}  ·  {detail}",
+        fill="#ADDFD8",
+        font=font(21, True),
+        anchor="ra",
+    )
+
+
+def bundle(root, status, z, paths, stamps, precise):
+    note = (
+        "Ши́ро. Учебная смена в Edge и Calc. Все сведения вымышлены. Письмо не отправлялось.\n\n"
+        "1. «Выгрузка.xlsx» — исходная сводная таблица из локальной страницы.\n"
+        "2. В «Calc/Исходный.xlsx» стенд удалил два итога и изменил третий. "
+        "При наборе первой суммы стенд специально заменил последнюю цифру.\n"
+        "3. «Calc/Результат.xlsx» — книга, которую исправила и сохранила Ши́ро. "
+        "Все итоги перечитаны после повторного открытия в Calc.\n"
+        "4. «Проверенный ответ.eml» — скачанный черновик с этой книгой и отчётом. "
+        "Для просмотра отчёта без почтового приложения есть копия вложения «Сводка.html».\n\n"
+        "В папках «Браузер» и «Calc» лежат исходные снимки и журналы действий. "
+        "В «Проверка.json» есть контрольные суммы, версии и результаты независимой проверки. "
+        "Переход между программами выполнял стенд.\n"
+    )
+    if stamps is not None:
+        note += "Время в таблице отсчитывается от первого снимка и получено из " + (
+            "монотонного таймера опыта.\n"
+            if precise
+            else "меток ZIP с шагом две секунды. Приблизительные значения не измеряют время реакции.\n"
+        )
+        csv_text = io.StringIO()
+        table = csv.writer(csv_text, delimiter=";")
+        table.writerow(("Кадр", "Файл", "Секунды от первого снимка"))
+        for i, (name, stamp) in enumerate(zip(paths, stamps, strict=True), 1):
+            table.writerow((i, name.as_posix(), f"{stamp:.3f}".replace(".", ",")))
+        z.writestr("Хронология.csv", csv_text.getvalue().encode("utf-8-sig"))
+    note += f"Длительность всего опыта {status['wall_ms'] / 1000:.3f} с.\n".replace(
+        ".", ",", 1
+    )
+    z.writestr("Прочти меня.txt", note.encode("utf-8-sig"))
+    z.writestr("Выгрузка.xlsx", source_book(root))
+    msg = BytesParser(policy=policy.default).parsebytes(
+        read(root / "Проверенный ответ.eml")
+    )
+    (report,) = [
+        p.get_payload(decode=True)
+        for p in msg.iter_attachments()
+        if p.get_filename() == REPORT
+    ]
+    z.writestr(REPORT, report)
+    z.writestr("Браузер/actions.jsonl", read(root / "Браузер/actions.jsonl"))
+    for name in paths:
+        if name.name != "Повторное открытие.png":
+            z.writestr(name.as_posix(), read(root / name, 12 * 1024**2))
 
 
 def render_web(status, path, event, data):
@@ -223,14 +377,19 @@ def render_web(status, path, event, data):
         draw.textlength(goal, font=font(24, True)) < W - 80,
         "Слишком длинная подпись для ролика.",
     )
-    draw.text((40, 803), goal, font=font(24, True), fill=LIGHT)
+    draw.text((40, 797), goal, font=font(24, True), fill=LIGHT)
     subtitle = f"{label}    ·    Повтор по снимкам с переменным темпом. Отметки щелчков добавлены для показа."
     draw.text((40, 852), subtitle, font=font(20), fill="#ADDFD8")
     return canvas, hold
 
 
-def render(root, video, save, archive):
+def render(root, video, save, archive, source=None):
     status, timeline = verified(root)
+    paths = list(frame_paths(root, timeline))
+    stamps = zip_stamps(root, source, paths) if source else None
+    precise = "frame_ms" in status
+    if precise:
+        stamps = journal(status, len(timeline))
     print(f"Подтверждено кадров {len(timeline)}", flush=True)
     if video is None:
         return
@@ -267,6 +426,8 @@ def render(root, video, save, archive):
                         fill=INK,
                     )
                     hold = 29
+            if stamps is not None:
+                mark(canvas, stamps[i - 1], precise)
             if i in save:
                 with video.with_name(f"{video.stem}-{i:02}.png").open("xb") as f:
                     canvas.save(f, format="PNG")
@@ -277,6 +438,8 @@ def render(root, video, save, archive):
         require(proc.wait(timeout=60) == 0, "Ошибка кодирования повтора.")
     if archive is not None:
         with zipfile.ZipFile(archive, "x", compression=zipfile.ZIP_DEFLATED) as z:
+            if status.get("transport") == "window":
+                bundle(root, status, z, paths, stamps, precise)
             for name in (
                 "Проверенный ответ.eml",
                 "Проверка.json",
@@ -296,8 +459,11 @@ def main():
     p.add_argument("--video", type=Path)
     p.add_argument("--save", nargs="*", type=int, default=[])
     p.add_argument("--archive", type=Path)
+    p.add_argument(
+        "--timestamps", type=Path, help="Исходный ZIP с временем записи снимков"
+    )
     args = p.parse_args()
-    render(args.root, args.video, args.save, args.archive)
+    render(args.root, args.video, args.save, args.archive, args.timestamps)
 
 
 if __name__ == "__main__":

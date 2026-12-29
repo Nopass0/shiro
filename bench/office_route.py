@@ -8,7 +8,7 @@ import json
 import platform
 import time
 from collections import Counter
-from contextlib import contextmanager
+from contextlib import ExitStack, contextmanager
 from dataclasses import dataclass
 from email import policy
 from email.parser import BytesParser
@@ -136,10 +136,15 @@ def transport(args):
             yield entry
 
 
-def calc_result(app, planner, handoff, folder):
+def calc_result(app, planner, handoff, folder, captured):
     native = isinstance(planner, NativePlanner)
     agent, commands, ticks, injected, reason, extra, elapsed, saved = interact(
-        app, planner, handoff, folder, actor=NativeAgent if native else Agent
+        app,
+        planner,
+        handoff,
+        folder,
+        actor=NativeAgent if native else Agent,
+        captured=captured,
     )
     trace = {
         "commands": commands,
@@ -163,6 +168,7 @@ def calc_result(app, planner, handoff, folder):
     # Заново открываем собственный результат. Скрытой проверки XML ещё нет.
     app.generated(saved, handoff.scale)
     page = app.frame()
+    captured()
     snapshot(folder, "Повторное открытие.png", page)
     totals = planner.page(page, COLUMNS)
     require(not totals.edits, "После повторного открытия обнаружена ошибка.")
@@ -242,21 +248,31 @@ def run(args):
             },
         )
     actions = Counter()
+    capture_ms = []
+    browser_ms = []
     start = time.perf_counter_ns()
+
+    def captured():
+        capture_ms.append(ms(start))
+
     current = None
     try:
-        with (
-            transport(args) as (app, version),
-            serving(desk) as url,
-            window(
-                url, args.width, args.height, browser=args.browser, show=native
-            ) as page,
-        ):
+        with ExitStack() as stack:
+            # Отдельный срок жизни Calc. После повторного чтения окно
+            # не должно перекрывать Edge и замедлять отрисовку вкладки.
+            calc = stack.enter_context(ExitStack())
+            app, version = calc.enter_context(transport(args))
+            url = stack.enter_context(serving(desk))
+            page = stack.enter_context(
+                window(url, args.width, args.height, browser=args.browser, show=native)
+            )
             report.update(browser=page.version, calc=version)
             instruction = desk.case.brief + FINISH
             for i in range(100):
                 if ms(start) > 240_000:
                     raise Closed("Истекло время связанного опыта.")
+                # Дожидаемся ответа на действие, в том числе создания
+                # книги на стороне учебного сайта, прежде чем открыть её.
                 png = page.capture(args.delay / 1000)
                 if actor.waiting:
                     require(
@@ -269,8 +285,9 @@ def run(args):
                         interrupted_copy(book), app.zoom if native else args.scale
                     )
                     current, saved, details = calc_result(
-                        app, planner, handoff, root / "Calc"
+                        app, planner, handoff, root / "Calc", captured
                     )
+                    calc.close()
                     actor.accept_totals(current)
                     with desk.lock:
                         desk.calc_copy = saved
@@ -280,12 +297,14 @@ def run(args):
                         calc_corrections=details["corrections"],
                         calc_sha256=details["output_sha256"],
                     )
-                    # Предыдущий кадр вкладки устарел. Любая новая команда
-                    # основывается на свежем снимке после возврата из Calc.
+                    # После возврата требуется новый снимок вкладки.
                     png = page.capture(args.delay / 1000)
+                captured()
+                t = time.perf_counter_ns()
                 cmd = parse_action(
                     actor(png, instruction if i == 0 else None), args.width, args.height
                 )
+                browser_ms.append(ms(t))
                 trace.add(png, cmd)
                 if cmd["action"] == "stop":
                     break
@@ -309,6 +328,8 @@ def run(args):
         report.update(
             browser_actions=dict(actions),
             browser_frames=trace.frames,
+            frame_ms=capture_ms,
+            browser_decision_ms=browser_ms,
             policy_stop=actor.reason,
             wall_ms=ms(start),
         )

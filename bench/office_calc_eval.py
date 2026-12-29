@@ -125,7 +125,7 @@ def record(path, raw):
             stream.write(raw)
 
 
-def interact(app, planner, task, dest=None, *, actor=Agent):
+def interact(app, planner, task, dest=None, *, actor=Agent, captured=None):
     """Из среды к визуальному агенту идут только BGR-кадры и названия колонок."""
     if dest is not None:
         dest.mkdir(parents=True, exist_ok=False)
@@ -149,6 +149,8 @@ def interact(app, planner, task, dest=None, *, actor=Agent):
             extra_frames += count - 1
         else:
             image = app.frame()
+        if captured is not None:
+            captured()
         snapshot(dest, f"{i:02}.png", image)
         t = time.perf_counter_ns()
         try:
