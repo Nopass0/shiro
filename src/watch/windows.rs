@@ -524,14 +524,10 @@ pub(crate) fn watch_guide(
     let y = (t + b) * 0.5;
     let wf = w as f32;
     let hf = h as f32;
-    let line = if (1. - b) * hf >= 14. {
-        b + 11. / hf
-    } else if t * hf >= 14. {
-        t - 11. / hf
-    } else {
-        return Ok(false);
-    };
-    let mut marks = vec![Mark::Pencil(vec![[l, line], [x, line], [r, line]])];
+    let mut marks = Vec::new();
+    if let Some(rule) = crate::ink::reader_rule(&fresh.rgb, bounds) {
+        marks.push(rule);
+    }
     let pixels = if lens {
         marks.push(Mark::Detail(bounds));
         let m = w.max(h).max(1700);
@@ -573,6 +569,9 @@ pub(crate) fn watch_guide(
         }
         None
     };
+    if marks.is_empty() {
+        return Ok(false);
+    }
     let shot = Snapshot {
         win: target.clone(),
         editor: None,

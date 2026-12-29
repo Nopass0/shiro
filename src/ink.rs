@@ -10,6 +10,8 @@ pub type Point = [f32; 2];
 pub enum Mark {
     Ring(Point),
     Pencil(Vec<Point>),
+    #[cfg(any(test, windows))]
+    Rule(Point, Point),
     Arrow(Point, Point),
     Text(Point, String),
     Lens(Point, f32),
@@ -46,6 +48,53 @@ pub fn hide() {
 /// Wait for the owner thread to hide and release any visible layer.
 pub fn hide_sync() -> Result<(), String> {
     with_hidden(|| Ok(()))
+}
+
+/// Place a two-device-pixel rule in a quiet strip near the bottom of an
+/// OCR box. A line-height rectangle may already include the row spacing.
+/// Never paint a fixed offset into the next row. An arrow or magnifier
+/// remains usable even if there is no safe margin for the rule.
+#[cfg(any(windows, test))]
+pub(crate) fn reader_rule(rgb: &image::RgbImage, [l, t, r, b]: [f32; 4]) -> Option<Mark> {
+    let (w, h) = rgb.dimensions();
+    if w < 8
+        || h < 8
+        || l >= r
+        || t >= b
+        || ![l, t, r, b].into_iter().all(|v| (0.0..=1.).contains(&v))
+    {
+        return None;
+    }
+    let x0 = (l * (w - 1) as f32).round() as u32;
+    let x1 = (r * (w - 1) as f32).round() as u32;
+    if x1.saturating_sub(x0) < 5 {
+        return None;
+    }
+    let top = (t * (h - 1) as f32).round() as u32;
+    let bottom = (b * (h - 1) as f32).round() as u32;
+    let height = bottom.saturating_sub(top);
+    if height < 5 {
+        return None;
+    }
+    let reach = (height / 4).clamp(2, 7);
+    let start = bottom.saturating_sub(reach).max(1);
+    let end = (bottom + reach).min(h - 3);
+    // Test the two painted rows plus a pixel of clearance on each side.
+    // Bound the colour range over the whole strip, including thin descenders.
+    let score = |y: &u32| {
+        let ref_pixel = rgb.get_pixel(x0, *y).0;
+        (*y - 1..=*y + 2).all(|row| {
+            (x0..=x1).all(|x| {
+                let c = rgb.get_pixel(x, row).0;
+                (0..3).all(|k| ref_pixel[k].abs_diff(c[k]) <= 16)
+            })
+        })
+    };
+    let at = (start..=end)
+        .filter(score)
+        .min_by_key(|&y| y.abs_diff(bottom))?;
+    let y = at as f32 / (h - 1) as f32;
+    Some(Mark::Rule([l, y], [r, y]))
 }
 
 /// Use around the actual PrintWindow call. Never call show or hide_sync inside.
@@ -277,6 +326,7 @@ mod layout {
                             && line.iter().copied().all(point)
                             && line.windows(2).any(|p| p[0] != p[1])
                     }
+                    Mark::Rule(p, q) => point(*p) && point(*q) && p[0] < q[0] && p[1] == q[1],
                     Mark::Arrow(p, q) => point(*p) && point(*q) && p != q,
                     Mark::Text(p, text) => {
                         point(*p)
@@ -328,6 +378,10 @@ mod layout {
             for mark in &self.marks {
                 match mark {
                     Mark::Ring(p) => extend(*p, 25, 25),
+                    Mark::Rule(p, q) => {
+                        extend(*p, 3, 3);
+                        extend(*q, 3, 3);
+                    }
                     Mark::Arrow(p, q) => {
                         extend(*p, 18, 18);
                         extend(*q, 18, 18);
@@ -995,6 +1049,30 @@ mod native {
                     Mark::Pencil(line) => {
                         self.path(&line.iter().copied().map(point).collect::<Vec<_>>(), MINT)?
                     }
+                    Mark::Rule(a, b) => {
+                        let (p, q) = (point(*a), point(*b));
+                        if p.x < 0
+                            || p.y < 0
+                            || q.x + sample > self.w
+                            || p.y + 2 * sample > self.h
+                            || !GdiFlush().as_bool()
+                        {
+                            return Err(BUSY.into());
+                        }
+                        // Already in device space. Keep exactly two physical rows
+                        // even for 200% DPI and supersampled overlays.
+                        let pixels =
+                            std::slice::from_raw_parts_mut(self.bits, (self.w * self.h) as usize);
+                        for y in p.y..p.y + 2 * sample {
+                            let at = y * self.w;
+                            let ink = if y - p.y < sample {
+                                0xff4ee7bb
+                            } else {
+                                0xff193544
+                            };
+                            pixels[(at + p.x) as usize..(at + q.x + sample) as usize].fill(ink);
+                        }
+                    }
                     Mark::Arrow(a, b) => self.arrow(point(*a), point(*b))?,
                     Mark::Text(p, s) => self.label(point(*p), s)?,
                     Mark::Lens(p, zoom) => self.lens(point(*p), *p, *zoom, frame)?,
@@ -1077,6 +1155,34 @@ mod tests {
     use base64::{engine::general_purpose::STANDARD, Engine};
     use image::{ImageFormat, Rgb, RgbImage};
     use std::{io::Cursor, time::Duration};
+
+    #[test]
+    fn compact_document_rows_leave_the_next_text_visible() {
+        for shade in [0u8, 255] {
+            let mut image = RgbImage::from_pixel(110, 88, Rgb([shade; 3]));
+            for start in [3, 24, 45, 66] {
+                for y in start..start + 17 {
+                    for x in (10..70).step_by(3) {
+                        image.put_pixel(x, y, Rgb([255 - shade; 3]));
+                    }
+                }
+            }
+            // Visible quiet region 41..=44. The previous +11 offset hit row 3.
+            for bottom in 41..=45 {
+                let area = [0.07, 22. / 87., 0.7, bottom as f32 / 87.];
+                let Some(Mark::Rule(p, q)) = reader_rule(&image, area) else {
+                    panic!("missing rule")
+                };
+                assert_eq!(p[1], q[1]);
+                assert_eq!((p[1] * 87.).round(), 42.);
+                Frame::new(&shot(), &[Mark::Rule(p, q)], 500).unwrap();
+            }
+            image.put_pixel(20, 43, Rgb([255 - shade; 3]));
+            assert!(reader_rule(&image, [0.07, 22. / 87., 0.7, 43. / 87.]).is_none());
+            assert!(reader_rule(&image, [f32::NAN, 0., 1., 1.]).is_none());
+            assert!(reader_rule(&image, [0., 0., 0., 1.]).is_none());
+        }
+    }
 
     #[test]
     fn avoid_other_text_on_both_themes() {
