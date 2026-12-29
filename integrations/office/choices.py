@@ -8,6 +8,7 @@ import json
 import re
 import struct
 import sys
+import unicodedata
 from collections import Counter
 from dataclasses import dataclass, replace
 from pathlib import Path
@@ -313,12 +314,19 @@ IGNORE = {
     "на",
     "параметра",
     "параметров",
-    "рублях",
 }
 JOIN = {"и", "плюс", "или"}
 BREAK = {"но", "а", "зато", ".", ";"}
 KINDS = (POSITIVE, NEGATIVE, NOT, ACTIONS, IGNORE, JOIN, BREAK, {","})
-WORD = re.compile(r"[a-zа-я0-9]+|[,.;]")
+SIGNS = "₽€$%"
+WORD = re.compile(r"[+-]?\d+(?:[.,/:\-]\d+)*|[a-zа-я]+|[,.;₽€$%]")
+INDICES = re.compile(r"[+-]?\d+(?:[.,/:\-]\d+)*")
+UNIT_WORDS = (
+    (r"\b(?:в\s+рублях|руб|rub)\b\.?", "₽"),
+    (r"\b(?:в\s+евро|евро|eur)\b", "€"),
+    (r"\b(?:в\s+долларах|usd)\b", "$"),
+    (r"\bв\s+процентах\b", "%"),
+)
 ENDING = [
     "ами",
     "ями",
@@ -359,8 +367,22 @@ def kind(word):
     return next((j for j, group in enumerate(KINDS, 1) if word in group), 0)
 
 
+def notation(command):
+    text = command.lower().replace("ё", "е").replace("№", " номер ").replace("−", "-")
+    for pattern, sign in UNIT_WORDS:
+        text = re.sub(pattern, sign, text)
+    return re.sub(r",\s*(?=[₽€$%])", " ", text)
+
+
 def tokens(command):
-    return WORD.findall(command.lower().replace("ё", "е"))
+    return WORD.findall(notation(command))
+
+
+def signature(text):
+    """Цифры разделены на числа. Нули и внутренние разделители значимы."""
+    text = notation(text)
+    signs = "".join(c for c in text if c == "%" or unicodedata.category(c) == "Sc")
+    return tuple(INDICES.findall(text)), signs
 
 
 def clauses(command):
@@ -430,13 +452,11 @@ def forms(word):
 
 
 def unit(s):
-    s = re.sub(
-        r"(?:[ ,]*(?:₽|руб\.?|rub)|\s[рp])$", "", s.lower().replace("ё", "е")
-    ).strip()
+    s = re.sub(r"\s[рp]$", "", s.lower().replace("ё", "е")).strip()
     # Читается как латинская p в конце слова после символа ₽.
     if re.fullmatch(r"[а-я]{4,}p", s):
         s = s[:-1]
-    return " ".join(w for w in tokens(s) if w not in {",", ".", ";"})
+    return " ".join(w for w in tokens(s) if w not in {",", ".", ";"} and w not in SIGNS)
 
 
 def pair(a, b):
@@ -501,7 +521,12 @@ class Policy:
             or set(seq) & {"или", "все", "оставь"}
         ):
             return reject("query")
-        direct = [" ".join(seq[i] for i in g) for g in groups]
+        direct = [unit(" ".join(seq[i] for i in g)) for g in groups]
+        # Название с явно заданной единицей требует именно её в подписи.
+        # При отсутствии единицы все совпадения продолжают конкурировать.
+        measures = [seq[g[-1]] if seq[g[-1]] in SIGNS else "" for g in groups]
+        if not all(direct) or "".join(measures) != signature(command)[1]:
+            return reject("query")
         names = [unit(c.label) for c in candidates]
         roles = predict(self.weights, "role", [context(codes, g) for g in groups])
         scores = predict(
@@ -510,7 +535,9 @@ class Policy:
         hits = []
         used = set()
         excluded = set()
-        for role, query, row in zip(roles, direct, scores, strict=True):
+        for role, query, measure, row in zip(
+            roles, direct, measures, scores, strict=True
+        ):
             choices = [(c.label, c.confidence) for c in candidates]
             for i, c in enumerate(candidates):
                 if c.variants:
@@ -528,9 +555,17 @@ class Policy:
             if threshold > role > 1 - threshold:
                 return reject("uncertain")
             # Две одинаковые подписи с разными номерами не конкурируют.
-            digits = Word.parse(query).digit
+            digits = signature(query)[0]
             for i, (observed, _) in enumerate(choices):
-                if Word.parse(observed).digit != digits:
+                numbers, signs = signature(observed)
+                if (
+                    numbers != digits
+                    or len(signs) > 1
+                    or signs
+                    and signs not in SIGNS
+                    or measure
+                    and measure != signs
+                ):
                     row[i] = 0
             order = np.argsort(-row)
             j = int(order[0])
@@ -550,6 +585,7 @@ class Policy:
                     "x": c.x,
                     "y": c.y,
                     "label": choices[j][0],
+                    **({"unit": measure} if measure else {}),
                     "score": round(float(min(choices[j][1], role, row[j])), 4),
                 }
             )
@@ -565,7 +601,7 @@ def shortlist(command, rows):
     seq, _, groups = clauses(command)
     if len(groups) > 10 or len(seq) > 48:
         return set()
-    terms = [Word.parse(" ".join(seq[i] for i in group)).look for group in groups]
+    terms = [Word.parse(unit(" ".join(seq[i] for i in group))).look for group in groups]
     keys = [(term, bits(term)) for term in terms]
     selected = set()
     for index, row in enumerate(rows):
@@ -707,15 +743,11 @@ class Choice:
                 )
         enriched = []
         for row, key in zip(options, keys, strict=True):
-
-            def suffix(s):
-                return "".join(ch for ch in s if ch.isdigit() or ch in "₽$€%№")
-
             variants = tuple(
                 dict.fromkeys(
                     (word, prob)
                     for word, prob in cache.get(key, ())
-                    if suffix(word) == suffix(row.label)
+                    if signature(word) == signature(row.label)
                 )
             )
             if self.initial is not None and key in patches:
@@ -735,7 +767,7 @@ class Choice:
                 result = self.policy.choose(
                     self.reread(frame, candidates, command=command), command
                 )
-            if result["reason"] not in ("missing", "empty"):
+            if result["reason"] not in ("missing", "empty") or signature(command)[1]:
                 return result
         # Обратная совместимость со сборками без распознавания состояний
         # и резервное чтение области без отметок в окне сверки.

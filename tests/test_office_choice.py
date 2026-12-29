@@ -342,3 +342,75 @@ def test_role_window_is_invariant_to_caption_length(model):
     assert targets(
         model.policy.choose(rows, "Версия и код 01 не нужны. Нужен код 10")
     ) == {(42, 45)}
+
+
+def test_explicit_money_unit_and_number_parts_are_never_discarded(model):
+    rows = [
+        box(label, 10 * (i + 1))
+        for i, label in enumerate(
+            (
+                "Цена, ₽",
+                "Цена €",
+                "Цена $",
+                "Налог %",
+                "Акт 1.2",
+                "Акт 1,2",
+                "Акт 12",
+                "Акт 1 2",
+                "Код 01",
+                "Код 1",
+                "Код -1",
+                "Бонусы",
+                "Акт 1/2",
+                "Акт 1-2",
+            )
+        )
+    ]
+
+    def check(q, ids):
+        out = model.policy.choose(rows, q)
+        assert targets(out) == {(42, y) for y in ids}, (q, out)
+        return out
+
+    check("Сверь цену, ₽ и бонусы", [10, 120])
+    check("Покажи цену в рублях", [10])
+    check("Цена RUB", [10])
+    check("Цена в евро и цена $", [20, 30])
+    check("Пропусти цену ₽, выбери цену $", [30])
+    check("Налог в процентах", [40])
+    check("Акт 1.2 и акт 1,2", [50, 60])
+    check("Акт 12 и акт 1 2", [70, 80])
+    check("Код 01, код 1 и код −1", [90, 100, 110])
+    check("Акт 1/2 и акт 1-2", [130, 140])
+    hit = check("Цена €", [20])["hits"][0]
+    assert hit["unit"] == "€"
+    for q in (
+        "цена",
+        "Цена %",
+        "Цена £",
+        "Цена ₽ $",
+        "$ цена",
+        "Цена ₸",
+        "Акт 1:2",
+        "Цена € и налог ₽",
+        "Выбери налог в рублях",
+        "Проверь бонусы в долларах",
+    ):
+        check(q, [])
+    for q in ("Цена в долларах", "Цена €", "Цена %", "Цена ¥"):
+        assert not targets(model.policy.choose(rows[:1], q)), q
+    assert targets(model.policy.choose(rows[:1], "цена")) == {(42, 10)}
+
+
+def test_unchanged_label_does_not_allow_switching_the_currency_in_flight(model):
+    from types import SimpleNamespace
+    from integrations.office.review import Review
+
+    view = [box("Премия €", 20)]
+    fake = SimpleNamespace(scan=lambda _image: view, policy=model.policy)
+    task = Review(fake, "Премия")
+    frame = np.full((98, 160, 3), 218, np.uint8)
+    assert task.next(frame).state == "click"
+    view[0] = box("Премия ₽", 20)
+    assert task.next(frame).state == "changed"
+    assert not targets(model.policy.choose(view, "Премия в евро"))

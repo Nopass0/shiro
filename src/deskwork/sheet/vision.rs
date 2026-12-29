@@ -50,6 +50,8 @@ struct Hit {
     x: u32,
     y: u32,
     label: String,
+    #[serde(default)]
+    unit: String,
     score: f32,
 }
 
@@ -84,10 +86,57 @@ fn fold(label: &str) -> String {
         })
         .collect()
 }
+fn money_unit(label: &str) -> Option<char> {
+    let text = label.trim_end().to_lowercase();
+    let mut signs = text
+        .chars()
+        .filter(|c| matches!(c, '₽' | '€' | '$' | '%' | '£' | '¥' | '₴' | '₸' | '₹'));
+    let first = signs.next();
+    if signs.next().is_some() {
+        return Some('?');
+    }
+    if first.is_some() {
+        return first;
+    }
+    match text
+        .trim_end_matches(['.', ','])
+        .split_whitespace()
+        .last()?
+    {
+        "руб" | "rub" => Some('₽'),
+        "eur" | "евро" => Some('€'),
+        "usd" => Some('$'),
+        _ => None,
+    }
+}
+fn numeric_parts(text: &str) -> Vec<String> {
+    let mut numbers = Vec::new();
+    let mut digits = String::new();
+    let mut iter = text.chars().peekable();
+    while let Some(c) = iter.next() {
+        if c.is_ascii_digit()
+            || matches!(c, '+' | '-' | '−' | '.' | ',' | ':' | '/')
+                && iter.peek().is_some_and(|n| n.is_ascii_digit())
+                && (!digits.is_empty() || matches!(c, '+' | '-' | '−'))
+        {
+            digits.push(if c == '−' { '-' } else { c });
+        } else if !digits.is_empty() {
+            numbers.push(std::mem::take(&mut digits));
+        }
+    }
+    if !digits.is_empty() {
+        numbers.push(digits);
+    }
+    numbers
+}
 fn agrees(visible: &str, observed: &str) -> bool {
     let expected = fold(visible);
     let read = fold(observed);
+    let unit = money_unit(observed);
     !expected.is_empty()
+        && unit != Some('?')
+        && (unit.is_none() || unit == money_unit(visible))
+        && numeric_parts(visible) == numeric_parts(observed)
         && (expected == read
             || visible.trim_end().ends_with('₽') && read.strip_suffix('p') == Some(&expected))
 }
@@ -179,12 +228,20 @@ impl Proof {
             let Some(column) = matching.next() else {
                 return Err(MISMATCH);
             };
+            let explicit = !hit.unit.is_empty();
+            let currency = money_unit(&column.name);
             if targets.next().is_some()
                 || matching.next().is_some()
                 || *id != column.index
-                || columns
-                    .iter()
-                    .any(|c| c.index != column.index && fold(&c.name) == fold(&column.name))
+                || explicit
+                    && (!matches!(hit.unit.as_str(), "₽" | "€" | "$" | "%")
+                        || hit.unit.chars().next() != currency
+                        || money_unit(&hit.label) != currency)
+                || columns.iter().any(|c| {
+                    c.index != column.index
+                        && fold(&c.name) == fold(&column.name)
+                        && (!explicit || money_unit(&c.name) == currency)
+                })
                 || column.bad != 0
                 || ids.contains(id)
             {

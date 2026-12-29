@@ -7,7 +7,7 @@ import numpy as np
 
 from shira.read_target import Word
 
-from .choices import unit
+from .choices import signature, unit
 
 
 def without_focus(frame):
@@ -100,7 +100,10 @@ class Review:
         if len(by_point) != len(options):
             return Step("ambiguous")
         chosen = [by_point[h["x"], h["y"]] for h in reply["hits"]]
-        labels = tuple(Word.parse(unit(h["label"])).look for h in reply["hits"])
+        labels = tuple(
+            (Word.parse(unit(h["label"])).look, signature(h["label"]))
+            for h in reply["hits"]
+        )
         if not labels or len(set(labels)) != len(labels):
             return Step("ambiguous")
         targets = frozenset(labels)

@@ -20,6 +20,7 @@ fn hit() -> Hit {
         x: 30,
         y: 36,
         label: "cумма".into(),
+        unit: String::new(),
         score: 0.999,
     }
 }
@@ -255,4 +256,44 @@ fn sheet_explicit_restriction_cannot_be_inferred_or_removed_by_ocr() {
     assert!(split_scope("Сумма, в письмо не только расхождения").is_err());
     assert!(split_scope("Расхождения").is_err());
     assert!(split_scope("Вложи всю книгу").is_err());
+}
+
+#[test]
+fn sheet_unit_and_numeric_group_must_match_visible_text_before_commit() {
+    for (actual, seen) in [
+        ("Цена, ₽", "цена €"),
+        ("Цена", "цена %"),
+        ("Цена, £", "цена $"),
+        ("Налог, %", "налог ₽"),
+        ("Акт 1.2", "акт 12"),
+        ("Акт 1.2", "акт 1,2"),
+        ("Код 02 1", "код 021"),
+        ("План −10", "план 10"),
+    ] {
+        assert!(!agrees(actual, seen), "{actual} — {seen}");
+    }
+    assert!(agrees("Зона 01", "зона01"));
+    assert!(agrees("План −10", "план -10"));
+    let dir = Fixture::new();
+    let mut view = mock(&dir).view;
+    view.columns[0].name = "Сумма, ₽".into();
+    view.columns[1].name = "Сумма, €".into();
+    let (proof, rows) = example();
+    let click = |label: &str, unit: &str| {
+        proof.validate(
+            &rows,
+            &view.columns,
+            &[Hit {
+                label: label.into(),
+                unit: unit.into(),
+                ..hit()
+            }],
+        )
+    };
+    assert!(click("сумма", "").is_err());
+    assert!(click("сумма, ₽", "").is_err());
+    assert!(click("сумма, €", "€").is_err());
+    assert!(click("сумма, ₽", "€").is_err());
+    assert!(click("сумма", "₽").is_err());
+    assert_eq!(click("сумма, ₽", "₽"), Ok(vec![1]));
 }
