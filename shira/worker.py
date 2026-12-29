@@ -354,6 +354,11 @@ class Local:
             return answer(
                 "Сейчас нет приостановленной задачи. Скажи, что сделать.", "ask"
             )
+        from .grounding_math import answer as arithmetic
+
+        if arithmetic(q) is not None:
+            self.actions.cancel()
+            return answer("")
         mode = mode_for(q)
         if mode and not obj.get("demo"):
             self.actions.cancel()
@@ -688,6 +693,7 @@ def run(base, models, gguf, folder, stdin, stdout):
     shutdown = threading.Event()
     current = 0
     prepare = threading.Event()
+    wake_planner = object()
 
     def submit():
         nonlocal current
@@ -735,7 +741,14 @@ def run(base, models, gguf, folder, stdin, stdout):
                     mic = "mic" in app.inputs
                     app.command(obj)
                     if command == "inputs" and not mic and "mic" in app.inputs:
-                        prepare.set()
+                        # A single sentinel wakes the idle queue immediately.
+                        # If the queue is full, a real job already wakes it.
+                        if not prepare.is_set():
+                            prepare.set()
+                            try:
+                                jobs.put_nowait(wake_planner)
+                            except queue.Full:
+                                pass
                     continue
                 if "id" in obj:
                     current = int(obj["id"])
@@ -766,6 +779,8 @@ def run(base, models, gguf, folder, stdin, stdout):
                 obj = jobs.get(timeout=0.8)
             except queue.Empty:
                 app.tick()
+                continue
+            if obj is wake_planner:
                 continue
             tag = obj.get("id")
 

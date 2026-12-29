@@ -11,7 +11,7 @@ import re
 import unicodedata
 from dataclasses import dataclass
 
-from . import grounding_quantity, grounding_status, grounding_time
+from . import grounding_math, grounding_quantity, grounding_status, grounding_time
 from .episodes import _safe
 from .language import QUOTES, clean
 from .memory import sensitive
@@ -334,6 +334,8 @@ def decide(request, history, faq, lookup, index=0, confidence=0.0, has_context=F
         return Reply(
             "В доступной истории нет ответа. Уточни, что повторить.", replay=True
         )
+    if not quoted and (result := grounding_math.answer(request)):
+        return Reply(result)
     timed = grounding_time.answer(request, history) or grounding_time.clarify(request)
     if timed:
         return Reply(timed)
