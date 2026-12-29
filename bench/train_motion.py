@@ -26,7 +26,7 @@ from shira.motion import (
 from shira.optim import optimizer, state_bytes
 
 
-def episodes(source, part, max_per_group=0):
+def episodes(source, part, max_per_group=0, *, native=False):
     seen = Counter()
     for p in sorted(source.glob("c??-?????.npz")):
         with np.load(p, allow_pickle=False) as v:
@@ -35,13 +35,18 @@ def episodes(source, part, max_per_group=0):
             if info["part"] != part or max_per_group and seen[g] >= max_per_group:
                 continue
             seen[g] += 1
-            yield info, v["x"].astype("f"), v["y"].astype("f")
+            x = v["x"]
+            if not native or x.dtype != np.float16:
+                x = x.astype(np.float32, copy=False)
+            yield info, x, v["y"].astype(np.float32, copy=False)
 
 
 def batch_data(source, part, limit):
     xs, ys, starts, ids = [], [], [], []
     rows = 0
-    for info, x, y in episodes(source, part, limit):
+    # Keep the original cache precision. Only the active minibatch needs
+    # promotion to FP32 for the CPU GRU, with no new rounding at any step.
+    for info, x, y in episodes(source, part, limit, native=True):
         if len(x) < ROLL:
             continue
         starts.extend(range(rows, rows + len(x) - ROLL + 1, ROLL))
@@ -60,7 +65,7 @@ def chunks(lst, batch):
         yield lst[i : i + batch]
 
 
-def fit_step(net, opt, inputs, plan_weight, augment, coupled=0.0):
+def fit_step(net, opt, inputs, plan_weight, augment, coupled=0.0, transition=None):
     x, y, aux = inputs
     if augment:
         x, y = mirror(x, y)
@@ -70,7 +75,7 @@ def fit_step(net, opt, inputs, plan_weight, augment, coupled=0.0):
     q = torch.from_numpy(quantize(y[:, :, -2:]))
     rows = torch.from_numpy(y[:, :, :9])
     aux = torch.from_numpy(aux)
-    pred, _ = net(torch.from_numpy(x))
+    pred, _ = net(torch.from_numpy(x).float())
     logits = pred[:, :, 9:MOTOR].reshape(-1, BINS)
     keys = F.binary_cross_entropy_with_logits(pred[:, :, :9], rows, reduction="none")
     keys = (keys * (1 + rows * 1.2)).mean(-1)
@@ -112,6 +117,8 @@ def fit_step(net, opt, inputs, plan_weight, augment, coupled=0.0):
             )
             score = score + coupled * (comp * (1 + outcome * balance)).sum(-1)
     loss = score[:, 6:].mean() + 0.08 * score[:, :6].mean()
+    if transition is not None:
+        loss = loss + transition(pred[:, 5:], torch.from_numpy(y[:, 5:]))
     if not torch.isfinite(loss):
         raise ValueError("unstable loss")
     opt.zero_grad(set_to_none=True)
@@ -189,7 +196,7 @@ def evaluate(net, dev):
     with torch.inference_mode():
         for start in chunks(starts, 96):
             indices = start[:, None] + np.arange(ROLL)
-            pred, _ = net(torch.from_numpy(x[indices]))
+            pred, _ = net(torch.from_numpy(x[indices]).float())
             results.append(pred.numpy())
     net.train()
     z = np.concatenate(results)[:, 6:].reshape(-1, MOTOR + 11)
@@ -207,6 +214,8 @@ def main(a):
     fit = batch_data(a.source, "train", a.limit)
     dev = batch_data(a.source, "dev", a.dev)
     x, y, t, starts, training = fit
+    if set(training).intersection(dev[-1]):
+        raise ValueError("episode appears in training and validation")
     if a.still:
         if not a.single:
             raise ValueError("single-frame baseline needs --single")
@@ -235,6 +244,8 @@ def main(a):
         "train": training,
         "dev": dev[-1],
         "frames": len(x),
+        "feature_bytes": x.nbytes,
+        "feature_dtype": str(x.dtype),
         "scores": [],
     }
     print(

@@ -120,3 +120,48 @@ def test_stream_discards_nan_before_publish(episode, monkeypatch):
     with pytest.raises(RuntimeError):
         stream.build(root, file)
     assert not list(root.iterdir())
+
+
+def test_pin_is_write_once_and_reproducible(episode):
+    root, file, row, calls = episode
+    pin = file.with_name("reviewed.json")
+    with pytest.raises(ValueError):
+        stream.build(root, file, pin=pin)
+    subset = {k: v for k, v in row.items() if k not in ("sha256", "axis_agreement")}
+    file.write_text(json.dumps([subset]))
+    with pytest.raises(ValueError):
+        stream.build(root, file, pin=pin, limit=1)
+    assert not calls
+    assert stream.build(root, file, pin=pin) == (row["bytes"], 3)
+    assert json.loads(pin.read_text()) == [row]
+    with pytest.raises(ValueError):
+        stream.build(root, file, pin=pin)
+    assert stream.build(root, pin) == (0, 3)
+    # Cache recovery after interruption has no reason to request source video.
+    second = file.with_name("reviewed-copy.json")
+    assert stream.build(root, file, pin=second) == (0, 3)
+    assert second.read_bytes() == pin.read_bytes()
+    assert calls == ["split", (100, row["bytes"])]
+
+
+def test_expansion_respects_original_world_boundaries(episode):
+    from bench.motion_expand import select
+
+    _, _, row, _ = episode
+    rows = [
+        dict(
+            row,
+            episode=f"c06/{i:05}",
+            actions_sha256=f"{i:064x}",
+            fold="train" if i < 100 else "test",
+        )
+        for i in range(130)
+    ]
+    fresh = select([row], [row, *rows])
+    assert {r["part"] for r in fresh} == {"train", "dev", "test"}
+    assert all((r["part"] == "test") == (r["fold"] == "test") for r in fresh)
+    assert fresh == select([row], rows[::-1])[::-1]
+    with pytest.raises(ValueError):
+        select([row], [dict(row, episode="c07/00999")])
+    with pytest.raises(ValueError):
+        select([], [dict(row, fold="unreviewed")])
