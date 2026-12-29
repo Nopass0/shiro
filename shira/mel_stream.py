@@ -7,6 +7,7 @@ import operator
 
 import numpy as np
 
+from .articulation import lead, margins
 from .mel import Synth, durations, letters, segment, stretch
 from .vocos import BATCH, FIRST, HOP, RADIUS
 
@@ -115,12 +116,23 @@ class StreamingSynth(Synth):
             raise ValueError("lookahead exceeds flow radius")
 
     def _condition(self, text, style, stop):
+        articulate = self.settings.get("articulation", False)
+        if articulate:
+            text = lead(text)
         ids, hints = letters(text)
         x, d = self.enc.run(
             None,
             {"ids": ids[None], "hints": hints[None], "style": self.controls(style)},
         )
-        spans = durations(d, hints, self.settings["rate"])
+        spans = durations(
+            d,
+            hints,
+            self.settings["rate"],
+            text=text,
+            phrasing=self.settings.get("phrasing", 0.0),
+        )
+        if articulate:
+            spans = margins(text, spans, gap=self.settings.get("onset_gap", 3))
         n = int(spans.sum())
         if n < 2 or n > 2048:
             raise ValueError("bad duration")

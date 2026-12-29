@@ -1,0 +1,6474 @@
+{
+  "meta": {
+    "new_probes": 8,
+    "pilot": [
+      0,
+      1
+    ],
+    "paired_order": [
+      "median_change",
+      "higher",
+      "lower",
+      "valid_pairs"
+    ],
+    "teacher_steps": 12,
+    "teacher_guide": 1.8,
+    "teacher_speed": 1.04,
+    "teacher_precision": "CPU BF16",
+    "student": "harm4 step4600",
+    "student_steps": 4,
+    "temperature": 0.72,
+    "student_rate": 1.09,
+    "model_sha256": "2fd163ac8434a4d18f832920e707b5ce9aaa23bb6eecd713fa76ab0e79d15627",
+    "vocos_sha256": "66d25a15c1f3d659f7dcd7b9ddaeec034adcc58aadd37c34f9805517bbdb5d84",
+    "mel_center_max_err_hz": 0.002177457512516412,
+    "mel_width_max_err": 7.43865966796875e-05
+  },
+  "profiles": {
+    "32": {
+      "cpu_ms": 0.371,
+      "cpu_p95_ms": 0.459,
+      "chunk_max_abs": 0.0
+    },
+    "192": {
+      "cpu_ms": 0.917,
+      "cpu_p95_ms": 0.983,
+      "chunk_max_abs": 0.0
+    },
+    "600": {
+      "cpu_ms": 2.62,
+      "cpu_p95_ms": 2.715,
+      "chunk_max_abs": 0.0
+    }
+  },
+  "results": {
+    "sound": {
+      "count": 26,
+      "aligned": 24,
+      "medians": {
+        "seconds": 4.0,
+        "fit": 0.819,
+        "core_hnr": 9.066,
+        "core_off": -14.671,
+        "core_weak_pct": 11.764,
+        "core_f0": 238.917,
+        "core_air": -38.359,
+        "core_2_4": -20.588,
+        "core_floor": -38.781,
+        "core_cep": 9.772,
+        "vowel_n": 60.5,
+        "fricative_n": 10.5,
+        "vowel_weak_pct": 11.849,
+        "vowel_hnr": 9.589,
+        "vowel_off": -14.463,
+        "vowel_f0": 238.896,
+        "vowel_2_4": -20.662,
+        "vowel_air": -38.127,
+        "vowel_floor": -39.141,
+        "vowel_cep": 9.518,
+        "fricative_hf": -1.635,
+        "fricative_air": -10.677,
+        "core_projection": 0.0,
+        "across_pair_db": 0.082,
+        "boundary_ms": 645.3,
+        "gap_ms": 416.0,
+        "breath_like_ms": 37.35,
+        "breath_level": -31.13,
+        "end_st": -5.543,
+        "raw_core_presence": -21.934,
+        "raw_vowel_presence": -21.771,
+        "raw_core_air": -38.901,
+        "raw_vowel_air": -38.654,
+        "raw_fricative_air": -9.977,
+        "raw_core_hf": -30.458,
+        "raw_vowel_hf": -29.889,
+        "raw_fricative_hf": -1.73,
+        "raw_core_floor": -36.188,
+        "raw_vowel_floor": -36.181,
+        "raw_core_contrast": 11.373,
+        "raw_vowel_contrast": 11.198,
+        "raw_core_rough": 2.313,
+        "raw_vowel_rough": 2.279,
+        "raw_core_texture": 4.165,
+        "raw_vowel_texture": 4.127,
+        "raw_core_level": 23.332,
+        "raw_vowel_level": 22.925,
+        "raw_fricative_level": 14.83
+      },
+      "pauses": {
+        "gaps": 48,
+        "medians": {
+          "duration_ms": 320.0,
+          "mel_level_db": -47.067,
+          "mel_p90_db": -36.281,
+          "pcm_level_db": -44.561,
+          "pcm_p90_db": -37.934,
+          "existing_frames": 9.5,
+          "raised_frames": 0.0,
+          "gain_db": null,
+          "existing_over_minus38": 1.0,
+          "after_over_minus38": 1.0,
+          "affected_pcm_change_db": null,
+          "affected_pcm_before_db": null,
+          "affected_pcm_after_db": null
+        },
+        "changed": 0,
+        "existing": 516,
+        "raised": 0,
+        "above_minus38_before": 112,
+        "above_minus38_after": 112
+      },
+      "anchor": {
+        "index": 3,
+        "seconds": 3.93,
+        "fit": 0.8374,
+        "core_hnr": 11.343,
+        "core_off": -16.375,
+        "core_weak_pct": 9.223,
+        "core_f0": 253.3,
+        "core_air": -40.453,
+        "core_2_4": -19.932,
+        "core_floor": -39.815,
+        "core_cep": 10.363,
+        "vowel_n": 58,
+        "fricative_n": 11,
+        "vowel_weak_pct": 10.345,
+        "vowel_hnr": 10.937,
+        "vowel_off": -14.97,
+        "vowel_f0": 268.454,
+        "vowel_2_4": -15.384,
+        "vowel_air": -39.304,
+        "vowel_floor": -37.752,
+        "vowel_cep": 11.285,
+        "fricative_hf": -30.203,
+        "fricative_air": -40.927,
+        "core_projection": 0.0,
+        "across_pair_db": 0.1,
+        "boundary_ms": 768.0,
+        "gap_ms": 501.3,
+        "breath_like_ms": 181.3,
+        "breath_level": -34.885,
+        "end_st": 5.868,
+        "raw_core_presence": -21.278,
+        "raw_vowel_presence": -17.423,
+        "raw_core_air": -40.862,
+        "raw_vowel_air": -39.524,
+        "raw_fricative_air": -41.295,
+        "raw_core_hf": -32.502,
+        "raw_vowel_hf": -30.994,
+        "raw_fricative_hf": -31.055,
+        "raw_core_floor": -37.41,
+        "raw_vowel_floor": -34.48,
+        "raw_core_contrast": 12.512,
+        "raw_vowel_contrast": 14.467,
+        "raw_core_rough": 2.278,
+        "raw_vowel_rough": 1.928,
+        "raw_core_texture": 4.301,
+        "raw_vowel_texture": 4.832,
+        "raw_core_level": 23.866,
+        "raw_vowel_level": 24.333,
+        "raw_fricative_level": 9.69
+      },
+      "p10_p90": {
+        "seconds": [
+          3.585,
+          4.695
+        ],
+        "fit": [
+          0.729,
+          0.863
+        ],
+        "core_hnr": [
+          8.008,
+          11.705
+        ],
+        "core_off": [
+          -16.982,
+          -12.889
+        ],
+        "core_weak_pct": [
+          3.75,
+          16.402
+        ],
+        "core_f0": [
+          199.619,
+          273.044
+        ],
+        "core_air": [
+          -40.739,
+          -34.791
+        ],
+        "core_2_4": [
+          -25.453,
+          -18.423
+        ],
+        "core_floor": [
+          -41.301,
+          -37.211
+        ],
+        "core_cep": [
+          8.646,
+          10.55
+        ],
+        "vowel_n": [
+          36.5,
+          80.5
+        ],
+        "fricative_n": [
+          3.0,
+          24.0
+        ],
+        "vowel_weak_pct": [
+          2.551,
+          21.649
+        ],
+        "vowel_hnr": [
+          7.198,
+          11.617
+        ],
+        "vowel_off": [
+          -16.703,
+          -11.275
+        ],
+        "vowel_f0": [
+          188.83,
+          269.139
+        ],
+        "vowel_2_4": [
+          -26.194,
+          -17.064
+        ],
+        "vowel_air": [
+          -40.725,
+          -34.482
+        ],
+        "vowel_floor": [
+          -41.03,
+          -36.288
+        ],
+        "vowel_cep": [
+          7.685,
+          10.91
+        ],
+        "fricative_hf": [
+          -17.019,
+          -0.343
+        ],
+        "fricative_air": [
+          -27.13,
+          -2.034
+        ],
+        "core_projection": [
+          0.0,
+          0.0
+        ],
+        "across_pair_db": [
+          -0.247,
+          0.234
+        ],
+        "boundary_ms": [
+          354.11,
+          910.91
+        ],
+        "gap_ms": [
+          234.7,
+          718.91
+        ],
+        "breath_like_ms": [
+          0.0,
+          106.7
+        ],
+        "breath_level": [
+          -35.319,
+          -20.836
+        ],
+        "end_st": [
+          -8.402,
+          1.461
+        ],
+        "raw_core_presence": [
+          -26.601,
+          -19.173
+        ],
+        "raw_vowel_presence": [
+          -27.245,
+          -18.146
+        ],
+        "raw_core_air": [
+          -41.123,
+          -35.282
+        ],
+        "raw_vowel_air": [
+          -41.367,
+          -35.003
+        ],
+        "raw_fricative_air": [
+          -27.428,
+          -2.202
+        ],
+        "raw_core_hf": [
+          -33.139,
+          -26.812
+        ],
+        "raw_vowel_hf": [
+          -31.914,
+          -26.083
+        ],
+        "raw_fricative_hf": [
+          -17.906,
+          -0.296
+        ],
+        "raw_core_floor": [
+          -38.694,
+          -34.496
+        ],
+        "raw_vowel_floor": [
+          -38.383,
+          -33.277
+        ],
+        "raw_core_contrast": [
+          10.128,
+          12.462
+        ],
+        "raw_vowel_contrast": [
+          8.66,
+          13.141
+        ],
+        "raw_core_rough": [
+          2.154,
+          2.592
+        ],
+        "raw_vowel_rough": [
+          1.987,
+          2.552
+        ],
+        "raw_core_texture": [
+          3.71,
+          4.479
+        ],
+        "raw_vowel_texture": [
+          3.529,
+          4.884
+        ],
+        "raw_core_level": [
+          20.521,
+          24.487
+        ],
+        "raw_vowel_level": [
+          20.881,
+          24.515
+        ],
+        "raw_fricative_level": [
+          6.468,
+          18.511
+        ]
+      }
+    },
+    "sound_copy": {
+      "count": 26,
+      "aligned": 24,
+      "medians": {
+        "seconds": 3.995,
+        "fit": 0.819,
+        "core_hnr": 9.07,
+        "core_off": -14.875,
+        "core_weak_pct": 12.077,
+        "core_f0": 238.544,
+        "core_air": -38.174,
+        "core_2_4": -21.026,
+        "core_floor": -38.526,
+        "core_cep": 9.299,
+        "vowel_n": 60.5,
+        "fricative_n": 10.5,
+        "vowel_weak_pct": 12.877,
+        "vowel_hnr": 9.037,
+        "vowel_off": -14.194,
+        "vowel_f0": 243.944,
+        "vowel_2_4": -20.526,
+        "vowel_air": -37.978,
+        "vowel_floor": -38.897,
+        "vowel_cep": 9.28,
+        "fricative_hf": -1.731,
+        "fricative_air": -10.846,
+        "core_projection": 1.403,
+        "across_pair_db": 0.082,
+        "boundary_ms": 645.3,
+        "gap_ms": 416.0,
+        "breath_like_ms": 42.7,
+        "breath_level": -30.168,
+        "end_st": -5.114,
+        "raw_core_presence": -21.934,
+        "raw_vowel_presence": -21.771,
+        "raw_core_air": -38.901,
+        "raw_vowel_air": -38.654,
+        "raw_fricative_air": -9.977,
+        "raw_core_hf": -30.458,
+        "raw_vowel_hf": -29.889,
+        "raw_fricative_hf": -1.73,
+        "raw_core_floor": -36.188,
+        "raw_vowel_floor": -36.181,
+        "raw_core_contrast": 11.209,
+        "raw_vowel_contrast": 11.527,
+        "raw_core_rough": 2.313,
+        "raw_vowel_rough": 2.279,
+        "raw_core_texture": 4.165,
+        "raw_vowel_texture": 4.127,
+        "raw_core_level": 23.332,
+        "raw_vowel_level": 22.925,
+        "raw_fricative_level": 14.83
+      },
+      "pauses": {
+        "gaps": 48,
+        "medians": {
+          "duration_ms": 320.0,
+          "mel_level_db": -47.067,
+          "mel_p90_db": -36.281,
+          "pcm_level_db": -44.677,
+          "pcm_p90_db": -38.751,
+          "existing_frames": 9.5,
+          "raised_frames": 0.0,
+          "gain_db": null,
+          "existing_over_minus38": 1.0,
+          "after_over_minus38": 1.0,
+          "affected_pcm_change_db": null,
+          "affected_pcm_before_db": null,
+          "affected_pcm_after_db": null
+        },
+        "changed": 0,
+        "existing": 516,
+        "raised": 0,
+        "above_minus38_before": 109,
+        "above_minus38_after": 109
+      },
+      "anchor": {
+        "index": 3,
+        "seconds": 3.925,
+        "fit": 0.8374,
+        "core_hnr": 11.713,
+        "core_off": -16.585,
+        "core_weak_pct": 7.767,
+        "core_f0": 252.536,
+        "core_air": -40.481,
+        "core_2_4": -20.121,
+        "core_floor": -39.232,
+        "core_cep": 9.831,
+        "vowel_n": 58,
+        "fricative_n": 11,
+        "vowel_weak_pct": 10.345,
+        "vowel_hnr": 11.07,
+        "vowel_off": -15.623,
+        "vowel_f0": 265.293,
+        "vowel_2_4": -16.218,
+        "vowel_air": -39.34,
+        "vowel_floor": -37.798,
+        "vowel_cep": 10.181,
+        "fricative_hf": -30.122,
+        "fricative_air": -40.917,
+        "core_projection": 1.466,
+        "across_pair_db": 0.1,
+        "boundary_ms": 768.0,
+        "gap_ms": 501.3,
+        "breath_like_ms": 181.3,
+        "breath_level": -34.928,
+        "end_st": 5.849,
+        "raw_core_presence": -21.278,
+        "raw_vowel_presence": -17.423,
+        "raw_core_air": -40.862,
+        "raw_vowel_air": -39.524,
+        "raw_fricative_air": -41.295,
+        "raw_core_hf": -32.502,
+        "raw_vowel_hf": -30.994,
+        "raw_fricative_hf": -31.055,
+        "raw_core_floor": -37.41,
+        "raw_vowel_floor": -34.48,
+        "raw_core_contrast": 12.578,
+        "raw_vowel_contrast": 14.356,
+        "raw_core_rough": 2.278,
+        "raw_vowel_rough": 1.928,
+        "raw_core_texture": 4.301,
+        "raw_vowel_texture": 4.832,
+        "raw_core_level": 23.866,
+        "raw_vowel_level": 24.333,
+        "raw_fricative_level": 9.69
+      },
+      "p10_p90": {
+        "seconds": [
+          3.579,
+          4.688
+        ],
+        "fit": [
+          0.729,
+          0.863
+        ],
+        "core_hnr": [
+          8.059,
+          11.916
+        ],
+        "core_off": [
+          -16.553,
+          -13.053
+        ],
+        "core_weak_pct": [
+          3.479,
+          15.588
+        ],
+        "core_f0": [
+          199.793,
+          276.499
+        ],
+        "core_air": [
+          -40.506,
+          -34.709
+        ],
+        "core_2_4": [
+          -25.528,
+          -18.483
+        ],
+        "core_floor": [
+          -41.168,
+          -36.892
+        ],
+        "core_cep": [
+          8.506,
+          9.997
+        ],
+        "vowel_n": [
+          36.5,
+          80.5
+        ],
+        "fricative_n": [
+          3.0,
+          24.0
+        ],
+        "vowel_weak_pct": [
+          2.16,
+          22.223
+        ],
+        "vowel_hnr": [
+          6.835,
+          11.016
+        ],
+        "vowel_off": [
+          -16.678,
+          -11.57
+        ],
+        "vowel_f0": [
+          189.682,
+          270.965
+        ],
+        "vowel_2_4": [
+          -26.1,
+          -16.959
+        ],
+        "vowel_air": [
+          -40.533,
+          -34.259
+        ],
+        "vowel_floor": [
+          -41.072,
+          -36.184
+        ],
+        "vowel_cep": [
+          7.957,
+          10.393
+        ],
+        "fricative_hf": [
+          -16.319,
+          -0.356
+        ],
+        "fricative_air": [
+          -26.561,
+          -2.139
+        ],
+        "core_projection": [
+          1.306,
+          1.513
+        ],
+        "across_pair_db": [
+          -0.247,
+          0.234
+        ],
+        "boundary_ms": [
+          354.11,
+          910.91
+        ],
+        "gap_ms": [
+          234.7,
+          718.91
+        ],
+        "breath_like_ms": [
+          0.0,
+          106.7
+        ],
+        "breath_level": [
+          -34.504,
+          -20.318
+        ],
+        "end_st": [
+          -8.424,
+          1.025
+        ],
+        "raw_core_presence": [
+          -26.601,
+          -19.173
+        ],
+        "raw_vowel_presence": [
+          -27.245,
+          -18.146
+        ],
+        "raw_core_air": [
+          -41.123,
+          -35.282
+        ],
+        "raw_vowel_air": [
+          -41.367,
+          -35.003
+        ],
+        "raw_fricative_air": [
+          -27.428,
+          -2.202
+        ],
+        "raw_core_hf": [
+          -33.139,
+          -26.812
+        ],
+        "raw_vowel_hf": [
+          -31.914,
+          -26.083
+        ],
+        "raw_fricative_hf": [
+          -17.906,
+          -0.296
+        ],
+        "raw_core_floor": [
+          -38.694,
+          -34.496
+        ],
+        "raw_vowel_floor": [
+          -38.383,
+          -33.277
+        ],
+        "raw_core_contrast": [
+          9.847,
+          12.436
+        ],
+        "raw_vowel_contrast": [
+          8.779,
+          13.155
+        ],
+        "raw_core_rough": [
+          2.154,
+          2.592
+        ],
+        "raw_vowel_rough": [
+          1.987,
+          2.552
+        ],
+        "raw_core_texture": [
+          3.71,
+          4.479
+        ],
+        "raw_vowel_texture": [
+          3.529,
+          4.884
+        ],
+        "raw_core_level": [
+          20.521,
+          24.487
+        ],
+        "raw_vowel_level": [
+          20.881,
+          24.515
+        ],
+        "raw_fricative_level": [
+          6.468,
+          18.511
+        ]
+      },
+      "paired": {
+        "core_hnr": [
+          0.027,
+          14,
+          12,
+          26
+        ],
+        "core_off": [
+          0.009,
+          14,
+          12,
+          26
+        ],
+        "core_f0": [
+          -0.284,
+          9,
+          17,
+          26
+        ],
+        "core_air": [
+          0.216,
+          21,
+          5,
+          26
+        ],
+        "core_floor": [
+          0.233,
+          23,
+          3,
+          26
+        ],
+        "core_2_4": [
+          -0.12,
+          10,
+          15,
+          26
+        ],
+        "core_projection": [
+          1.403,
+          26,
+          0,
+          26
+        ],
+        "core_weak_pct": [
+          0.0,
+          9,
+          10,
+          26
+        ],
+        "vowel_hnr": [
+          -0.168,
+          7,
+          16,
+          24
+        ],
+        "vowel_off": [
+          0.151,
+          13,
+          11,
+          24
+        ],
+        "vowel_weak_pct": [
+          0.0,
+          8,
+          6,
+          24
+        ],
+        "fricative_hf": [
+          0.017,
+          14,
+          10,
+          24
+        ],
+        "fricative_air": [
+          -0.005,
+          12,
+          12,
+          24
+        ],
+        "raw_core_contrast": [
+          -0.135,
+          6,
+          20,
+          26
+        ],
+        "raw_core_rough": [
+          0.0,
+          0,
+          0,
+          26
+        ],
+        "raw_core_texture": [
+          0.0,
+          0,
+          0,
+          26
+        ],
+        "raw_core_floor": [
+          0.0,
+          0,
+          0,
+          26
+        ],
+        "breath_like_ms": [
+          0.0,
+          3,
+          3,
+          24
+        ],
+        "gap_ms": [
+          0.0,
+          0,
+          4,
+          24
+        ]
+      }
+    },
+    "teacher": {
+      "count": 8,
+      "aligned": 3,
+      "medians": {
+        "seconds": 1.36,
+        "fit": 0.619,
+        "core_hnr": 8.158,
+        "core_off": -11.814,
+        "core_weak_pct": 7.357,
+        "core_f0": 270.858,
+        "core_air": -38.887,
+        "core_2_4": -17.284,
+        "core_floor": -35.559,
+        "core_cep": 8.988,
+        "vowel_n": 0.0,
+        "fricative_n": 0.0,
+        "vowel_weak_pct": 7.692,
+        "vowel_hnr": 10.757,
+        "vowel_off": -13.461,
+        "vowel_f0": 301.736,
+        "vowel_2_4": -20.077,
+        "vowel_air": -39.662,
+        "vowel_floor": -35.978,
+        "vowel_cep": 9.407,
+        "fricative_hf": -26.984,
+        "fricative_air": -43.378,
+        "core_projection": 1.53,
+        "across_pair_db": -0.171,
+        "boundary_ms": 128.0,
+        "gap_ms": 0.0,
+        "breath_like_ms": 0.0,
+        "breath_level": null,
+        "end_st": -2.63,
+        "raw_core_presence": -18.144,
+        "raw_vowel_presence": -21.179,
+        "raw_core_air": -38.901,
+        "raw_vowel_air": -39.553,
+        "raw_fricative_air": -42.289,
+        "raw_core_hf": -26.817,
+        "raw_vowel_hf": -28.62,
+        "raw_fricative_hf": -27.306,
+        "raw_core_floor": -32.821,
+        "raw_vowel_floor": -33.548,
+        "raw_core_contrast": 9.796,
+        "raw_vowel_contrast": 10.484,
+        "raw_core_rough": 2.353,
+        "raw_vowel_rough": 2.372,
+        "raw_core_texture": 3.562,
+        "raw_vowel_texture": 3.785,
+        "raw_core_level": 26.469,
+        "raw_vowel_level": 29.62,
+        "raw_fricative_level": 29.474
+      },
+      "recognition": {
+        "errors": 3,
+        "words": 34,
+        "timbre": 0.49,
+        "timbre_count": 7
+      },
+      "recognition_after_pilot": {
+        "errors": 3,
+        "words": 26,
+        "timbre": 0.481,
+        "timbre_count": 5
+      },
+      "pauses": {
+        "gaps": 1,
+        "medians": {
+          "duration_ms": 192.0,
+          "mel_level_db": -43.717,
+          "mel_p90_db": -42.629,
+          "pcm_level_db": -44.356,
+          "pcm_p90_db": -42.122,
+          "existing_frames": 3.0,
+          "raised_frames": 0.0,
+          "gain_db": null,
+          "existing_over_minus38": 0.0,
+          "after_over_minus38": 0.0,
+          "affected_pcm_change_db": null,
+          "affected_pcm_before_db": null,
+          "affected_pcm_after_db": null
+        },
+        "changed": 0,
+        "existing": 3,
+        "raised": 0,
+        "above_minus38_before": 0,
+        "above_minus38_after": 0
+      },
+      "mask": {
+        "active_pct": 68.576,
+        "core_gain": 1.0,
+        "voiced_detection": 99.264,
+        "f0_within_one_st": 94.27,
+        "strong_sibilant_max": null,
+        "quiet_max": 0.008,
+        "boundary_max": null,
+        "vowel_gain": 1.0,
+        "confidence": 0.817
+      },
+      "mask_worst": {
+        "strong_sibilant_max": null,
+        "quiet_max": 0.891,
+        "boundary_max": null
+      },
+      "after_pilot": {
+        "seconds": 1.333,
+        "fit": 0.666,
+        "core_hnr": 8.522,
+        "core_off": -11.867,
+        "core_weak_pct": 6.486,
+        "core_f0": 291.264,
+        "core_air": -37.668,
+        "core_2_4": -16.983,
+        "core_floor": -35.559,
+        "core_cep": 9.065,
+        "vowel_n": 13.0,
+        "fricative_n": 0.0,
+        "vowel_weak_pct": 7.692,
+        "vowel_hnr": 10.757,
+        "vowel_off": -13.461,
+        "vowel_f0": 301.736,
+        "vowel_2_4": -20.077,
+        "vowel_air": -39.662,
+        "vowel_floor": -35.978,
+        "vowel_cep": 9.407,
+        "fricative_hf": -26.984,
+        "fricative_air": -43.378,
+        "core_projection": 1.552,
+        "across_pair_db": -0.213,
+        "boundary_ms": 128.0,
+        "gap_ms": 0.0,
+        "breath_like_ms": 0.0,
+        "breath_level": null,
+        "end_st": -2.053,
+        "raw_core_presence": -18.21,
+        "raw_vowel_presence": -21.179,
+        "raw_core_air": -38.431,
+        "raw_vowel_air": -39.553,
+        "raw_fricative_air": -42.289,
+        "raw_core_hf": -27.317,
+        "raw_vowel_hf": -28.62,
+        "raw_fricative_hf": -27.306,
+        "raw_core_floor": -32.906,
+        "raw_vowel_floor": -33.548,
+        "raw_core_contrast": 9.94,
+        "raw_vowel_contrast": 10.484,
+        "raw_core_rough": 2.304,
+        "raw_vowel_rough": 2.372,
+        "raw_core_texture": 3.562,
+        "raw_vowel_texture": 3.785,
+        "raw_core_level": 28.0,
+        "raw_vowel_level": 29.62,
+        "raw_fricative_level": 29.474
+      },
+      "per_pair": [
+        {
+          "seconds": [
+            1.387,
+            1.387
+          ],
+          "end_st": [
+            -4.388,
+            -3.414
+          ],
+          "gap_ms": [
+            null,
+            null
+          ],
+          "breath_like_ms": [
+            null,
+            null
+          ]
+        },
+        {
+          "seconds": [
+            1.333,
+            1.333
+          ],
+          "end_st": [
+            0.429,
+            -3.104
+          ],
+          "gap_ms": [
+            0.0,
+            null
+          ],
+          "breath_like_ms": [
+            0.0,
+            null
+          ]
+        },
+        {
+          "seconds": [
+            1.6,
+            1.6
+          ],
+          "end_st": [
+            -3.055,
+            -0.194
+          ],
+          "gap_ms": [
+            null,
+            null
+          ],
+          "breath_like_ms": [
+            null,
+            null
+          ]
+        },
+        {
+          "seconds": [
+            1.227,
+            1.227
+          ],
+          "end_st": [
+            -2.204,
+            -1.902
+          ],
+          "gap_ms": [
+            null,
+            null
+          ],
+          "breath_like_ms": [
+            null,
+            null
+          ]
+        }
+      ]
+    },
+    "teacher_blur": {
+      "count": 8,
+      "aligned": 3,
+      "medians": {
+        "seconds": 1.36,
+        "fit": 0.619,
+        "core_hnr": 7.195,
+        "core_off": -10.227,
+        "core_weak_pct": 12.468,
+        "core_f0": 271.257,
+        "core_air": -39.17,
+        "core_2_4": -17.125,
+        "core_floor": -35.629,
+        "core_cep": 8.093,
+        "vowel_n": 0.0,
+        "fricative_n": 0.0,
+        "vowel_weak_pct": 7.692,
+        "vowel_hnr": 9.692,
+        "vowel_off": -10.789,
+        "vowel_f0": 301.256,
+        "vowel_2_4": -19.659,
+        "vowel_air": -39.826,
+        "vowel_floor": -36.433,
+        "vowel_cep": 8.704,
+        "fricative_hf": -27.177,
+        "fricative_air": -43.515,
+        "core_projection": 1.502,
+        "across_pair_db": -0.217,
+        "boundary_ms": 128.0,
+        "gap_ms": 0.0,
+        "breath_like_ms": 0.0,
+        "breath_level": null,
+        "end_st": -2.509,
+        "raw_core_presence": -17.7,
+        "raw_vowel_presence": -20.969,
+        "raw_core_air": -38.898,
+        "raw_vowel_air": -39.549,
+        "raw_fricative_air": -42.289,
+        "raw_core_hf": -26.817,
+        "raw_vowel_hf": -28.619,
+        "raw_fricative_hf": -27.305,
+        "raw_core_floor": -32.82,
+        "raw_vowel_floor": -33.547,
+        "raw_core_contrast": 8.291,
+        "raw_vowel_contrast": 8.558,
+        "raw_core_rough": 2.075,
+        "raw_vowel_rough": 1.969,
+        "raw_core_texture": 2.873,
+        "raw_vowel_texture": 2.999,
+        "raw_core_level": 26.467,
+        "raw_vowel_level": 29.615,
+        "raw_fricative_level": 29.473
+      },
+      "after_pilot": {
+        "seconds": 1.333,
+        "fit": 0.666,
+        "core_hnr": 7.827,
+        "core_off": -10.413,
+        "core_weak_pct": 10.21,
+        "core_f0": 292.632,
+        "core_air": -37.822,
+        "core_2_4": -16.736,
+        "core_floor": -35.629,
+        "core_cep": 8.093,
+        "vowel_n": 13.0,
+        "fricative_n": 0.0,
+        "vowel_weak_pct": 7.692,
+        "vowel_hnr": 9.692,
+        "vowel_off": -10.789,
+        "vowel_f0": 301.256,
+        "vowel_2_4": -19.659,
+        "vowel_air": -39.826,
+        "vowel_floor": -36.433,
+        "vowel_cep": 8.704,
+        "fricative_hf": -27.177,
+        "fricative_air": -43.515,
+        "core_projection": 1.514,
+        "across_pair_db": -0.159,
+        "boundary_ms": 128.0,
+        "gap_ms": 0.0,
+        "breath_like_ms": 0.0,
+        "breath_level": null,
+        "end_st": -1.41,
+        "raw_core_presence": -17.706,
+        "raw_vowel_presence": -20.969,
+        "raw_core_air": -38.43,
+        "raw_vowel_air": -39.549,
+        "raw_fricative_air": -42.289,
+        "raw_core_hf": -27.316,
+        "raw_vowel_hf": -28.619,
+        "raw_fricative_hf": -27.305,
+        "raw_core_floor": -32.905,
+        "raw_vowel_floor": -33.547,
+        "raw_core_contrast": 8.412,
+        "raw_vowel_contrast": 8.558,
+        "raw_core_rough": 2.008,
+        "raw_vowel_rough": 1.969,
+        "raw_core_texture": 2.873,
+        "raw_vowel_texture": 2.999,
+        "raw_core_level": 27.995,
+        "raw_vowel_level": 29.615,
+        "raw_fricative_level": 29.473
+      },
+      "per_pair": [
+        {
+          "seconds": [
+            1.387,
+            1.387
+          ],
+          "end_st": [
+            -3.683,
+            -3.684
+          ],
+          "gap_ms": [
+            null,
+            null
+          ],
+          "breath_like_ms": [
+            null,
+            null
+          ]
+        },
+        {
+          "seconds": [
+            1.333,
+            1.333
+          ],
+          "end_st": [
+            0.459,
+            -3.135
+          ],
+          "gap_ms": [
+            0.0,
+            null
+          ],
+          "breath_like_ms": [
+            0.0,
+            null
+          ]
+        },
+        {
+          "seconds": [
+            1.6,
+            1.6
+          ],
+          "end_st": [
+            -3.128,
+            -0.329
+          ],
+          "gap_ms": [
+            null,
+            null
+          ],
+          "breath_like_ms": [
+            null,
+            null
+          ]
+        },
+        {
+          "seconds": [
+            1.227,
+            1.227
+          ],
+          "end_st": [
+            -0.93,
+            -1.89
+          ],
+          "gap_ms": [
+            null,
+            null
+          ],
+          "breath_like_ms": [
+            null,
+            null
+          ]
+        }
+      ],
+      "paired": {
+        "core_hnr": [
+          -1.034,
+          0,
+          8,
+          8
+        ],
+        "core_off": [
+          1.885,
+          8,
+          0,
+          8
+        ],
+        "core_f0": [
+          0.322,
+          4,
+          4,
+          8
+        ],
+        "core_air": [
+          -0.158,
+          1,
+          7,
+          8
+        ],
+        "core_floor": [
+          -0.193,
+          1,
+          7,
+          8
+        ],
+        "core_2_4": [
+          0.312,
+          8,
+          0,
+          8
+        ],
+        "core_projection": [
+          -0.037,
+          3,
+          5,
+          8
+        ],
+        "core_weak_pct": [
+          3.198,
+          6,
+          0,
+          8
+        ],
+        "vowel_hnr": [
+          -1.065,
+          0,
+          3,
+          3
+        ],
+        "vowel_off": [
+          2.129,
+          3,
+          0,
+          3
+        ],
+        "vowel_weak_pct": [
+          0.0,
+          1,
+          0,
+          3
+        ],
+        "fricative_hf": [
+          -0.193,
+          0,
+          1,
+          1
+        ],
+        "fricative_air": [
+          -0.137,
+          0,
+          1,
+          1
+        ],
+        "raw_core_contrast": [
+          -1.649,
+          0,
+          8,
+          8
+        ],
+        "raw_core_rough": [
+          -0.3,
+          0,
+          8,
+          8
+        ],
+        "raw_core_texture": [
+          -0.699,
+          0,
+          8,
+          8
+        ],
+        "raw_core_floor": [
+          0.001,
+          7,
+          0,
+          8
+        ],
+        "breath_like_ms": [
+          0.0,
+          0,
+          0,
+          1
+        ],
+        "gap_ms": [
+          0.0,
+          0,
+          0,
+          1
+        ]
+      },
+      "paired_after_pilot": {
+        "core_hnr": [
+          -0.913,
+          0,
+          6,
+          6
+        ],
+        "core_off": [
+          1.966,
+          6,
+          0,
+          6
+        ],
+        "core_f0": [
+          -0.105,
+          2,
+          4,
+          6
+        ],
+        "core_air": [
+          -0.158,
+          0,
+          6,
+          6
+        ],
+        "core_floor": [
+          -0.263,
+          0,
+          6,
+          6
+        ],
+        "core_2_4": [
+          0.433,
+          6,
+          0,
+          6
+        ],
+        "core_projection": [
+          -0.037,
+          2,
+          4,
+          6
+        ],
+        "core_weak_pct": [
+          2.112,
+          4,
+          0,
+          6
+        ],
+        "vowel_hnr": [
+          -1.065,
+          0,
+          3,
+          3
+        ],
+        "vowel_off": [
+          2.129,
+          3,
+          0,
+          3
+        ],
+        "vowel_weak_pct": [
+          0.0,
+          1,
+          0,
+          3
+        ],
+        "fricative_hf": [
+          -0.193,
+          0,
+          1,
+          1
+        ],
+        "fricative_air": [
+          -0.137,
+          0,
+          1,
+          1
+        ],
+        "raw_core_contrast": [
+          -1.72,
+          0,
+          6,
+          6
+        ],
+        "raw_core_rough": [
+          -0.308,
+          0,
+          6,
+          6
+        ],
+        "raw_core_texture": [
+          -0.696,
+          0,
+          6,
+          6
+        ],
+        "raw_core_floor": [
+          0.001,
+          5,
+          0,
+          6
+        ],
+        "breath_like_ms": [
+          0.0,
+          0,
+          0,
+          1
+        ],
+        "gap_ms": [
+          0.0,
+          0,
+          0,
+          1
+        ]
+      }
+    },
+    "matched": {
+      "count": 8,
+      "aligned": 4,
+      "medians": {
+        "seconds": 1.637,
+        "fit": 0.71,
+        "core_hnr": 8.68,
+        "core_off": -11.402,
+        "core_weak_pct": 6.231,
+        "core_f0": 268.082,
+        "core_air": -38.28,
+        "core_2_4": -18.121,
+        "core_floor": -35.853,
+        "core_cep": 8.608,
+        "vowel_n": 18.0,
+        "fricative_n": 0.0,
+        "vowel_weak_pct": 6.624,
+        "vowel_hnr": 8.704,
+        "vowel_off": -12.917,
+        "vowel_f0": 264.492,
+        "vowel_2_4": -22.499,
+        "vowel_air": -38.858,
+        "vowel_floor": -36.505,
+        "vowel_cep": 8.631,
+        "fricative_hf": -28.943,
+        "fricative_air": -40.729,
+        "core_projection": 1.512,
+        "across_pair_db": -0.278,
+        "boundary_ms": 341.35,
+        "gap_ms": 309.35,
+        "breath_like_ms": 0.0,
+        "breath_level": null,
+        "end_st": -3.083,
+        "raw_core_presence": -18.977,
+        "raw_vowel_presence": -23.203,
+        "raw_core_air": -38.761,
+        "raw_vowel_air": -38.356,
+        "raw_fricative_air": -43.034,
+        "raw_core_hf": -29.315,
+        "raw_vowel_hf": -29.385,
+        "raw_fricative_hf": -30.444,
+        "raw_core_floor": -33.438,
+        "raw_vowel_floor": -33.589,
+        "raw_core_contrast": 8.328,
+        "raw_vowel_contrast": 9.093,
+        "raw_core_rough": 2.307,
+        "raw_vowel_rough": 2.269,
+        "raw_core_texture": 3.534,
+        "raw_vowel_texture": 3.418,
+        "raw_core_level": 25.891,
+        "raw_vowel_level": 25.683,
+        "raw_fricative_level": 28.899
+      },
+      "recognition": {
+        "errors": 2,
+        "words": 34,
+        "timbre": 0.555,
+        "timbre_count": 6
+      },
+      "recognition_after_pilot": {
+        "errors": 2,
+        "words": 26,
+        "timbre": 0.56,
+        "timbre_count": 4
+      },
+      "pauses": {
+        "gaps": 3,
+        "medians": {
+          "duration_ms": 309.3,
+          "mel_level_db": -50.599,
+          "mel_p90_db": -45.716,
+          "pcm_level_db": -48.285,
+          "pcm_p90_db": -41.805,
+          "existing_frames": 1.0,
+          "raised_frames": 0.0,
+          "gain_db": null,
+          "existing_over_minus38": 0.0,
+          "after_over_minus38": 0.0,
+          "affected_pcm_change_db": null,
+          "affected_pcm_before_db": null,
+          "affected_pcm_after_db": null
+        },
+        "changed": 0,
+        "existing": 2,
+        "raised": 0,
+        "above_minus38_before": 0,
+        "above_minus38_after": 0
+      },
+      "mask": {
+        "active_pct": 54.053,
+        "core_gain": 1.0,
+        "voiced_detection": 98.538,
+        "f0_within_one_st": 92.583,
+        "strong_sibilant_max": null,
+        "quiet_max": 0.045,
+        "boundary_max": 0.002,
+        "vowel_gain": 1.0,
+        "confidence": 0.781
+      },
+      "mask_worst": {
+        "strong_sibilant_max": null,
+        "quiet_max": 0.363,
+        "boundary_max": 0.003
+      },
+      "after_pilot": {
+        "seconds": 1.653,
+        "fit": 0.758,
+        "core_hnr": 8.524,
+        "core_off": -11.402,
+        "core_weak_pct": 9.609,
+        "core_f0": 262.298,
+        "core_air": -38.28,
+        "core_2_4": -19.08,
+        "core_floor": -35.425,
+        "core_cep": 8.608,
+        "vowel_n": 36.5,
+        "fricative_n": 0.0,
+        "vowel_weak_pct": 6.624,
+        "vowel_hnr": 8.704,
+        "vowel_off": -12.917,
+        "vowel_f0": 264.492,
+        "vowel_2_4": -22.499,
+        "vowel_air": -38.858,
+        "vowel_floor": -36.505,
+        "vowel_cep": 8.631,
+        "fricative_hf": -28.943,
+        "fricative_air": -40.729,
+        "core_projection": 1.551,
+        "across_pair_db": -0.027,
+        "boundary_ms": 341.35,
+        "gap_ms": 309.35,
+        "breath_like_ms": 0.0,
+        "breath_level": null,
+        "end_st": -2.104,
+        "raw_core_presence": -20.197,
+        "raw_vowel_presence": -23.203,
+        "raw_core_air": -39.084,
+        "raw_vowel_air": -38.356,
+        "raw_fricative_air": -43.034,
+        "raw_core_hf": -29.673,
+        "raw_vowel_hf": -29.385,
+        "raw_fricative_hf": -30.444,
+        "raw_core_floor": -33.383,
+        "raw_vowel_floor": -33.589,
+        "raw_core_contrast": 8.328,
+        "raw_vowel_contrast": 9.093,
+        "raw_core_rough": 2.307,
+        "raw_vowel_rough": 2.269,
+        "raw_core_texture": 3.534,
+        "raw_vowel_texture": 3.418,
+        "raw_core_level": 25.891,
+        "raw_vowel_level": 25.683,
+        "raw_fricative_level": 28.899
+      },
+      "per_pair": [
+        {
+          "seconds": [
+            1.611,
+            1.653
+          ],
+          "end_st": [
+            -4.595,
+            -6.079
+          ],
+          "gap_ms": [
+            null,
+            null
+          ],
+          "breath_like_ms": [
+            null,
+            null
+          ]
+        },
+        {
+          "seconds": [
+            1.621,
+            1.76
+          ],
+          "end_st": [
+            -0.215,
+            0.067
+          ],
+          "gap_ms": [
+            null,
+            320.0
+          ],
+          "breath_like_ms": [
+            null,
+            0.0
+          ]
+        },
+        {
+          "seconds": [
+            1.685,
+            1.909
+          ],
+          "end_st": [
+            -1.499,
+            -4.519
+          ],
+          "gap_ms": [
+            null,
+            298.7
+          ],
+          "breath_like_ms": [
+            null,
+            0.0
+          ]
+        },
+        {
+          "seconds": [
+            1.397,
+            1.355
+          ],
+          "end_st": [
+            -2.71,
+            -3.457
+          ],
+          "gap_ms": [
+            null,
+            null
+          ],
+          "breath_like_ms": [
+            null,
+            null
+          ]
+        }
+      ]
+    },
+    "matched_blur": {
+      "count": 8,
+      "aligned": 4,
+      "medians": {
+        "seconds": 1.637,
+        "fit": 0.71,
+        "core_hnr": 7.896,
+        "core_off": -10.251,
+        "core_weak_pct": 8.21,
+        "core_f0": 268.794,
+        "core_air": -38.361,
+        "core_2_4": -17.967,
+        "core_floor": -36.048,
+        "core_cep": 7.742,
+        "vowel_n": 18.0,
+        "fricative_n": 0.0,
+        "vowel_weak_pct": 11.859,
+        "vowel_hnr": 7.343,
+        "vowel_off": -12.145,
+        "vowel_f0": 261.211,
+        "vowel_2_4": -22.587,
+        "vowel_air": -39.028,
+        "vowel_floor": -36.714,
+        "vowel_cep": 7.732,
+        "fricative_hf": -29.015,
+        "fricative_air": -41.002,
+        "core_projection": 1.529,
+        "across_pair_db": -0.195,
+        "boundary_ms": 341.35,
+        "gap_ms": 314.7,
+        "breath_like_ms": 0.0,
+        "breath_level": null,
+        "end_st": -2.167,
+        "raw_core_presence": -18.461,
+        "raw_vowel_presence": -23.025,
+        "raw_core_air": -38.76,
+        "raw_vowel_air": -38.356,
+        "raw_fricative_air": -43.033,
+        "raw_core_hf": -29.314,
+        "raw_vowel_hf": -29.384,
+        "raw_fricative_hf": -30.443,
+        "raw_core_floor": -33.436,
+        "raw_vowel_floor": -33.589,
+        "raw_core_contrast": 7.077,
+        "raw_vowel_contrast": 7.957,
+        "raw_core_rough": 2.005,
+        "raw_vowel_rough": 1.985,
+        "raw_core_texture": 2.822,
+        "raw_vowel_texture": 2.745,
+        "raw_core_level": 25.889,
+        "raw_vowel_level": 25.677,
+        "raw_fricative_level": 28.899
+      },
+      "after_pilot": {
+        "seconds": 1.653,
+        "fit": 0.758,
+        "core_hnr": 7.48,
+        "core_off": -10.194,
+        "core_weak_pct": 10.999,
+        "core_f0": 261.583,
+        "core_air": -38.361,
+        "core_2_4": -18.943,
+        "core_floor": -35.683,
+        "core_cep": 7.777,
+        "vowel_n": 36.5,
+        "fricative_n": 0.0,
+        "vowel_weak_pct": 11.859,
+        "vowel_hnr": 7.343,
+        "vowel_off": -12.145,
+        "vowel_f0": 261.211,
+        "vowel_2_4": -22.587,
+        "vowel_air": -39.028,
+        "vowel_floor": -36.714,
+        "vowel_cep": 7.732,
+        "fricative_hf": -29.015,
+        "fricative_air": -41.002,
+        "core_projection": 1.569,
+        "across_pair_db": 0.041,
+        "boundary_ms": 341.35,
+        "gap_ms": 314.7,
+        "breath_like_ms": 0.0,
+        "breath_level": null,
+        "end_st": -1.422,
+        "raw_core_presence": -19.86,
+        "raw_vowel_presence": -23.025,
+        "raw_core_air": -39.082,
+        "raw_vowel_air": -38.356,
+        "raw_fricative_air": -43.033,
+        "raw_core_hf": -29.673,
+        "raw_vowel_hf": -29.384,
+        "raw_fricative_hf": -30.443,
+        "raw_core_floor": -33.381,
+        "raw_vowel_floor": -33.589,
+        "raw_core_contrast": 7.077,
+        "raw_vowel_contrast": 7.957,
+        "raw_core_rough": 2.005,
+        "raw_vowel_rough": 1.985,
+        "raw_core_texture": 2.822,
+        "raw_vowel_texture": 2.745,
+        "raw_core_level": 25.889,
+        "raw_vowel_level": 25.677,
+        "raw_fricative_level": 28.899
+      },
+      "per_pair": [
+        {
+          "seconds": [
+            1.611,
+            1.653
+          ],
+          "end_st": [
+            -4.567,
+            -11.852
+          ],
+          "gap_ms": [
+            null,
+            null
+          ],
+          "breath_like_ms": [
+            null,
+            null
+          ]
+        },
+        {
+          "seconds": [
+            1.621,
+            1.76
+          ],
+          "end_st": [
+            -0.359,
+            -0.072
+          ],
+          "gap_ms": [
+            null,
+            330.7
+          ],
+          "breath_like_ms": [
+            null,
+            0.0
+          ]
+        },
+        {
+          "seconds": [
+            1.685,
+            1.909
+          ],
+          "end_st": [
+            -1.601,
+            -4.534
+          ],
+          "gap_ms": [
+            null,
+            298.7
+          ],
+          "breath_like_ms": [
+            null,
+            0.0
+          ]
+        },
+        {
+          "seconds": [
+            1.397,
+            1.355
+          ],
+          "end_st": [
+            -2.733,
+            -1.243
+          ],
+          "gap_ms": [
+            null,
+            null
+          ],
+          "breath_like_ms": [
+            null,
+            null
+          ]
+        }
+      ],
+      "paired": {
+        "core_hnr": [
+          -0.91,
+          0,
+          8,
+          8
+        ],
+        "core_off": [
+          1.645,
+          8,
+          0,
+          8
+        ],
+        "core_f0": [
+          0.406,
+          4,
+          4,
+          8
+        ],
+        "core_air": [
+          -0.218,
+          1,
+          7,
+          8
+        ],
+        "core_floor": [
+          -0.209,
+          0,
+          8,
+          8
+        ],
+        "core_2_4": [
+          0.228,
+          6,
+          2,
+          8
+        ],
+        "core_projection": [
+          0.011,
+          5,
+          3,
+          8
+        ],
+        "core_weak_pct": [
+          1.39,
+          6,
+          0,
+          8
+        ],
+        "vowel_hnr": [
+          -1.129,
+          0,
+          4,
+          4
+        ],
+        "vowel_off": [
+          0.772,
+          3,
+          1,
+          4
+        ],
+        "vowel_weak_pct": [
+          5.235,
+          3,
+          0,
+          4
+        ],
+        "fricative_hf": [
+          -0.072,
+          0,
+          1,
+          1
+        ],
+        "fricative_air": [
+          -0.273,
+          0,
+          1,
+          1
+        ],
+        "raw_core_contrast": [
+          -1.311,
+          0,
+          8,
+          8
+        ],
+        "raw_core_rough": [
+          -0.306,
+          0,
+          8,
+          8
+        ],
+        "raw_core_texture": [
+          -0.712,
+          0,
+          8,
+          8
+        ],
+        "raw_core_floor": [
+          0.001,
+          5,
+          0,
+          8
+        ],
+        "breath_like_ms": [
+          0.0,
+          0,
+          0,
+          2
+        ],
+        "gap_ms": [
+          5.35,
+          1,
+          0,
+          2
+        ]
+      },
+      "paired_after_pilot": {
+        "core_hnr": [
+          -0.91,
+          0,
+          6,
+          6
+        ],
+        "core_off": [
+          1.645,
+          6,
+          0,
+          6
+        ],
+        "core_f0": [
+          0.406,
+          3,
+          3,
+          6
+        ],
+        "core_air": [
+          -0.18,
+          1,
+          5,
+          6
+        ],
+        "core_floor": [
+          -0.225,
+          0,
+          6,
+          6
+        ],
+        "core_2_4": [
+          0.226,
+          4,
+          2,
+          6
+        ],
+        "core_projection": [
+          0.011,
+          4,
+          2,
+          6
+        ],
+        "core_weak_pct": [
+          1.39,
+          5,
+          0,
+          6
+        ],
+        "vowel_hnr": [
+          -1.129,
+          0,
+          4,
+          4
+        ],
+        "vowel_off": [
+          0.772,
+          3,
+          1,
+          4
+        ],
+        "vowel_weak_pct": [
+          5.235,
+          3,
+          0,
+          4
+        ],
+        "fricative_hf": [
+          -0.072,
+          0,
+          1,
+          1
+        ],
+        "fricative_air": [
+          -0.273,
+          0,
+          1,
+          1
+        ],
+        "raw_core_contrast": [
+          -1.25,
+          0,
+          6,
+          6
+        ],
+        "raw_core_rough": [
+          -0.306,
+          0,
+          6,
+          6
+        ],
+        "raw_core_texture": [
+          -0.712,
+          0,
+          6,
+          6
+        ],
+        "raw_core_floor": [
+          0.001,
+          4,
+          0,
+          6
+        ],
+        "breath_like_ms": [
+          0.0,
+          0,
+          0,
+          2
+        ],
+        "gap_ms": [
+          5.35,
+          1,
+          0,
+          2
+        ]
+      }
+    },
+    "neutral": {
+      "count": 8,
+      "aligned": 8,
+      "medians": {
+        "seconds": 1.637,
+        "fit": 0.869,
+        "core_hnr": 11.43,
+        "core_off": -13.043,
+        "core_weak_pct": 2.409,
+        "core_f0": 247.517,
+        "core_air": -39.594,
+        "core_2_4": -21.378,
+        "core_floor": -37.459,
+        "core_cep": 9.538,
+        "vowel_n": 35.5,
+        "fricative_n": 0.0,
+        "vowel_weak_pct": 5.409,
+        "vowel_hnr": 9.873,
+        "vowel_off": -14.276,
+        "vowel_f0": 248.762,
+        "vowel_2_4": -19.739,
+        "vowel_air": -39.503,
+        "vowel_floor": -37.131,
+        "vowel_cep": 9.751,
+        "fricative_hf": -9.137,
+        "fricative_air": -22.54,
+        "core_projection": 1.641,
+        "across_pair_db": -0.096,
+        "boundary_ms": 325.35,
+        "gap_ms": 304.0,
+        "breath_like_ms": 0.0,
+        "breath_level": null,
+        "end_st": -3.542,
+        "raw_core_presence": -22.04,
+        "raw_vowel_presence": -20.633,
+        "raw_core_air": -40.105,
+        "raw_vowel_air": -40.016,
+        "raw_fricative_air": -22.804,
+        "raw_core_hf": -30.464,
+        "raw_vowel_hf": -30.401,
+        "raw_fricative_hf": -9.008,
+        "raw_core_floor": -35.168,
+        "raw_vowel_floor": -34.93,
+        "raw_core_contrast": 11.008,
+        "raw_vowel_contrast": 11.622,
+        "raw_core_rough": 2.232,
+        "raw_vowel_rough": 2.043,
+        "raw_core_texture": 3.856,
+        "raw_vowel_texture": 4.08,
+        "raw_core_level": 29.974,
+        "raw_vowel_level": 30.393,
+        "raw_fricative_level": 21.22
+      },
+      "recognition": {
+        "errors": 6,
+        "words": 34,
+        "timbre": 0.486,
+        "timbre_count": 8
+      },
+      "recognition_after_pilot": {
+        "errors": 5,
+        "words": 26,
+        "timbre": 0.489,
+        "timbre_count": 6
+      },
+      "pauses": {
+        "gaps": 3,
+        "medians": {
+          "duration_ms": 394.7,
+          "mel_level_db": -51.377,
+          "mel_p90_db": -41.526,
+          "pcm_level_db": -50.375,
+          "pcm_p90_db": -42.088,
+          "existing_frames": 11.0,
+          "raised_frames": 0.0,
+          "gain_db": null,
+          "existing_over_minus38": 0.0,
+          "after_over_minus38": 0.0,
+          "affected_pcm_change_db": null,
+          "affected_pcm_before_db": null,
+          "affected_pcm_after_db": null
+        },
+        "changed": 0,
+        "existing": 32,
+        "raised": 0,
+        "above_minus38_before": 0,
+        "above_minus38_after": 0
+      },
+      "mask": {
+        "active_pct": 61.585,
+        "core_gain": 1.0,
+        "voiced_detection": 99.457,
+        "f0_within_one_st": 95.809,
+        "strong_sibilant_max": 0.0,
+        "quiet_max": 0.136,
+        "boundary_max": 0.022,
+        "vowel_gain": 1.0,
+        "confidence": 0.847
+      },
+      "mask_worst": {
+        "strong_sibilant_max": 0.0,
+        "quiet_max": 0.28,
+        "boundary_max": 1.0
+      },
+      "after_pilot": {
+        "seconds": 1.653,
+        "fit": 0.869,
+        "core_hnr": 11.449,
+        "core_off": -13.216,
+        "core_weak_pct": 2.896,
+        "core_f0": 248.102,
+        "core_air": -39.511,
+        "core_2_4": -21.378,
+        "core_floor": -37.213,
+        "core_cep": 9.538,
+        "vowel_n": 42.0,
+        "fricative_n": 0.0,
+        "vowel_weak_pct": 3.718,
+        "vowel_hnr": 9.873,
+        "vowel_off": -14.276,
+        "vowel_f0": 248.762,
+        "vowel_2_4": -18.843,
+        "vowel_air": -39.169,
+        "vowel_floor": -36.881,
+        "vowel_cep": 9.834,
+        "fricative_hf": null,
+        "fricative_air": null,
+        "core_projection": 1.664,
+        "across_pair_db": -0.167,
+        "boundary_ms": 325.35,
+        "gap_ms": 304.0,
+        "breath_like_ms": 0.0,
+        "breath_level": null,
+        "end_st": -3.303,
+        "raw_core_presence": -22.04,
+        "raw_vowel_presence": -19.654,
+        "raw_core_air": -39.983,
+        "raw_vowel_air": -39.695,
+        "raw_fricative_air": null,
+        "raw_core_hf": -30.294,
+        "raw_vowel_hf": -29.897,
+        "raw_fricative_hf": null,
+        "raw_core_floor": -34.791,
+        "raw_vowel_floor": -34.235,
+        "raw_core_contrast": 11.185,
+        "raw_vowel_contrast": 11.601,
+        "raw_core_rough": 2.282,
+        "raw_vowel_rough": 2.197,
+        "raw_core_texture": 3.836,
+        "raw_vowel_texture": 4.146,
+        "raw_core_level": 30.125,
+        "raw_vowel_level": 30.117,
+        "raw_fricative_level": null
+      },
+      "per_pair": [
+        {
+          "seconds": [
+            1.611,
+            1.653
+          ],
+          "end_st": [
+            -6.74,
+            -7.163
+          ],
+          "gap_ms": [
+            null,
+            null
+          ],
+          "breath_like_ms": [
+            null,
+            null
+          ]
+        },
+        {
+          "seconds": [
+            1.621,
+            1.76
+          ],
+          "end_st": [
+            -2.869,
+            -3.744
+          ],
+          "gap_ms": [
+            256.0,
+            373.3
+          ],
+          "breath_like_ms": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "seconds": [
+            1.685,
+            1.909
+          ],
+          "end_st": [
+            -3.266,
+            -0.097
+          ],
+          "gap_ms": [
+            64.0,
+            352.0
+          ],
+          "breath_like_ms": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "seconds": [
+            1.397,
+            1.355
+          ],
+          "end_st": [
+            -3.339,
+            -5.303
+          ],
+          "gap_ms": [
+            null,
+            null
+          ],
+          "breath_like_ms": [
+            null,
+            null
+          ]
+        }
+      ],
+      "minus_teacher": {
+        "core_hnr": [
+          2.764,
+          6,
+          2,
+          8
+        ],
+        "core_off": [
+          -1.569,
+          3,
+          5,
+          8
+        ],
+        "core_f0": [
+          -20.899,
+          4,
+          4,
+          8
+        ],
+        "core_air": [
+          -2.0,
+          3,
+          5,
+          8
+        ],
+        "core_floor": [
+          -1.879,
+          1,
+          7,
+          8
+        ],
+        "core_2_4": [
+          -5.162,
+          0,
+          8,
+          8
+        ],
+        "core_projection": [
+          0.077,
+          8,
+          0,
+          8
+        ],
+        "core_weak_pct": [
+          -3.417,
+          1,
+          6,
+          8
+        ],
+        "vowel_hnr": [
+          1.418,
+          2,
+          1,
+          3
+        ],
+        "vowel_off": [
+          -1.199,
+          1,
+          2,
+          3
+        ],
+        "vowel_weak_pct": [
+          -5.082,
+          1,
+          2,
+          3
+        ],
+        "fricative_hf": [
+          null,
+          0,
+          0,
+          0
+        ],
+        "fricative_air": [
+          null,
+          0,
+          0,
+          0
+        ],
+        "raw_core_contrast": [
+          1.091,
+          6,
+          2,
+          8
+        ],
+        "raw_core_rough": [
+          -0.065,
+          3,
+          5,
+          8
+        ],
+        "raw_core_texture": [
+          0.153,
+          5,
+          3,
+          8
+        ],
+        "raw_core_floor": [
+          -1.948,
+          0,
+          8,
+          8
+        ],
+        "breath_like_ms": [
+          0.0,
+          0,
+          0,
+          1
+        ],
+        "gap_ms": [
+          256.0,
+          1,
+          0,
+          1
+        ]
+      },
+      "minus_matched": {
+        "core_hnr": [
+          2.711,
+          7,
+          1,
+          8
+        ],
+        "core_off": [
+          -2.152,
+          1,
+          7,
+          8
+        ],
+        "core_f0": [
+          -23.115,
+          1,
+          7,
+          8
+        ],
+        "core_air": [
+          -1.764,
+          2,
+          6,
+          8
+        ],
+        "core_floor": [
+          -1.766,
+          2,
+          6,
+          8
+        ],
+        "core_2_4": [
+          -2.937,
+          2,
+          6,
+          8
+        ],
+        "core_projection": [
+          0.108,
+          8,
+          0,
+          8
+        ],
+        "core_weak_pct": [
+          -3.499,
+          3,
+          5,
+          8
+        ],
+        "vowel_hnr": [
+          1.033,
+          2,
+          2,
+          4
+        ],
+        "vowel_off": [
+          -1.381,
+          1,
+          3,
+          4
+        ],
+        "vowel_weak_pct": [
+          -5.537,
+          1,
+          3,
+          4
+        ],
+        "fricative_hf": [
+          null,
+          0,
+          0,
+          0
+        ],
+        "fricative_air": [
+          null,
+          0,
+          0,
+          0
+        ],
+        "raw_core_contrast": [
+          2.048,
+          6,
+          2,
+          8
+        ],
+        "raw_core_rough": [
+          0.001,
+          4,
+          4,
+          8
+        ],
+        "raw_core_texture": [
+          0.218,
+          7,
+          1,
+          8
+        ],
+        "raw_core_floor": [
+          -2.09,
+          1,
+          7,
+          8
+        ],
+        "breath_like_ms": [
+          0.0,
+          0,
+          0,
+          2
+        ],
+        "gap_ms": [
+          53.3,
+          2,
+          0,
+          2
+        ]
+      }
+    },
+    "neutral_focus": {
+      "count": 8,
+      "aligned": 8,
+      "medians": {
+        "seconds": 1.637,
+        "fit": 0.869,
+        "core_hnr": 11.963,
+        "core_off": -14.367,
+        "core_weak_pct": 0.51,
+        "core_f0": 247.256,
+        "core_air": -39.406,
+        "core_2_4": -21.203,
+        "core_floor": -37.24,
+        "core_cep": 10.274,
+        "vowel_n": 35.5,
+        "fricative_n": 0.0,
+        "vowel_weak_pct": 3.673,
+        "vowel_hnr": 10.582,
+        "vowel_off": -15.178,
+        "vowel_f0": 248.558,
+        "vowel_2_4": -19.887,
+        "vowel_air": -39.209,
+        "vowel_floor": -37.04,
+        "vowel_cep": 10.472,
+        "fricative_hf": -9.11,
+        "fricative_air": -22.523,
+        "core_projection": 1.81,
+        "across_pair_db": -0.097,
+        "boundary_ms": 325.35,
+        "gap_ms": 304.0,
+        "breath_like_ms": 0.0,
+        "breath_level": null,
+        "end_st": -4.502,
+        "raw_core_presence": -22.546,
+        "raw_vowel_presence": -20.811,
+        "raw_core_air": -40.104,
+        "raw_vowel_air": -40.016,
+        "raw_fricative_air": -22.804,
+        "raw_core_hf": -30.463,
+        "raw_vowel_hf": -30.401,
+        "raw_fricative_hf": -9.008,
+        "raw_core_floor": -35.168,
+        "raw_vowel_floor": -34.929,
+        "raw_core_contrast": 12.367,
+        "raw_vowel_contrast": 13.666,
+        "raw_core_rough": 2.474,
+        "raw_vowel_rough": 2.295,
+        "raw_core_texture": 4.498,
+        "raw_vowel_texture": 4.754,
+        "raw_core_level": 29.974,
+        "raw_vowel_level": 30.392,
+        "raw_fricative_level": 21.22
+      },
+      "after_pilot": {
+        "seconds": 1.653,
+        "fit": 0.869,
+        "core_hnr": 11.963,
+        "core_off": -14.221,
+        "core_weak_pct": 0.51,
+        "core_f0": 247.629,
+        "core_air": -39.225,
+        "core_2_4": -21.203,
+        "core_floor": -37.019,
+        "core_cep": 10.274,
+        "vowel_n": 42.0,
+        "fricative_n": 0.0,
+        "vowel_weak_pct": 1.042,
+        "vowel_hnr": 10.625,
+        "vowel_off": -15.178,
+        "vowel_f0": 248.558,
+        "vowel_2_4": -18.916,
+        "vowel_air": -38.893,
+        "vowel_floor": -36.931,
+        "vowel_cep": 10.472,
+        "fricative_hf": null,
+        "fricative_air": null,
+        "core_projection": 1.83,
+        "across_pair_db": -0.196,
+        "boundary_ms": 325.35,
+        "gap_ms": 304.0,
+        "breath_like_ms": 0.0,
+        "breath_level": null,
+        "end_st": -3.541,
+        "raw_core_presence": -22.362,
+        "raw_vowel_presence": -20.133,
+        "raw_core_air": -39.983,
+        "raw_vowel_air": -39.694,
+        "raw_fricative_air": null,
+        "raw_core_hf": -30.294,
+        "raw_vowel_hf": -29.896,
+        "raw_fricative_hf": null,
+        "raw_core_floor": -34.79,
+        "raw_vowel_floor": -34.233,
+        "raw_core_contrast": 12.767,
+        "raw_vowel_contrast": 13.86,
+        "raw_core_rough": 2.511,
+        "raw_vowel_rough": 2.42,
+        "raw_core_texture": 4.465,
+        "raw_vowel_texture": 4.818,
+        "raw_core_level": 30.125,
+        "raw_vowel_level": 30.117,
+        "raw_fricative_level": null
+      },
+      "per_pair": [
+        {
+          "seconds": [
+            1.611,
+            1.653
+          ],
+          "end_st": [
+            -6.722,
+            -7.129
+          ],
+          "gap_ms": [
+            null,
+            null
+          ],
+          "breath_like_ms": [
+            null,
+            null
+          ]
+        },
+        {
+          "seconds": [
+            1.621,
+            1.76
+          ],
+          "end_st": [
+            -2.88,
+            -3.748
+          ],
+          "gap_ms": [
+            256.0,
+            373.3
+          ],
+          "breath_like_ms": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "seconds": [
+            1.685,
+            1.909
+          ],
+          "end_st": [
+            -3.283,
+            -8.431
+          ],
+          "gap_ms": [
+            53.3,
+            352.0
+          ],
+          "breath_like_ms": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "seconds": [
+            1.397,
+            1.355
+          ],
+          "end_st": [
+            -3.333,
+            -5.257
+          ],
+          "gap_ms": [
+            null,
+            null
+          ],
+          "breath_like_ms": [
+            null,
+            null
+          ]
+        }
+      ],
+      "paired": {
+        "core_hnr": [
+          0.725,
+          8,
+          0,
+          8
+        ],
+        "core_off": [
+          -1.423,
+          1,
+          7,
+          8
+        ],
+        "core_f0": [
+          -0.142,
+          3,
+          5,
+          8
+        ],
+        "core_air": [
+          0.214,
+          7,
+          1,
+          8
+        ],
+        "core_floor": [
+          0.245,
+          8,
+          0,
+          8
+        ],
+        "core_2_4": [
+          -0.176,
+          3,
+          5,
+          8
+        ],
+        "core_projection": [
+          0.186,
+          8,
+          0,
+          8
+        ],
+        "core_weak_pct": [
+          0.0,
+          0,
+          3,
+          8
+        ],
+        "vowel_hnr": [
+          0.607,
+          8,
+          0,
+          8
+        ],
+        "vowel_off": [
+          -1.152,
+          0,
+          8,
+          8
+        ],
+        "vowel_weak_pct": [
+          0.0,
+          0,
+          2,
+          8
+        ],
+        "fricative_hf": [
+          0.028,
+          2,
+          0,
+          2
+        ],
+        "fricative_air": [
+          0.018,
+          1,
+          1,
+          2
+        ],
+        "raw_core_contrast": [
+          1.618,
+          8,
+          0,
+          8
+        ],
+        "raw_core_rough": [
+          0.273,
+          8,
+          0,
+          8
+        ],
+        "raw_core_texture": [
+          0.643,
+          8,
+          0,
+          8
+        ],
+        "raw_core_floor": [
+          0.001,
+          5,
+          0,
+          8
+        ],
+        "breath_like_ms": [
+          0.0,
+          0,
+          0,
+          4
+        ],
+        "gap_ms": [
+          0.0,
+          0,
+          1,
+          4
+        ]
+      },
+      "paired_after_pilot": {
+        "core_hnr": [
+          0.545,
+          6,
+          0,
+          6
+        ],
+        "core_off": [
+          -1.329,
+          1,
+          5,
+          6
+        ],
+        "core_f0": [
+          -0.197,
+          2,
+          4,
+          6
+        ],
+        "core_air": [
+          0.214,
+          5,
+          1,
+          6
+        ],
+        "core_floor": [
+          0.245,
+          6,
+          0,
+          6
+        ],
+        "core_2_4": [
+          -0.116,
+          3,
+          3,
+          6
+        ],
+        "core_projection": [
+          0.207,
+          6,
+          0,
+          6
+        ],
+        "core_weak_pct": [
+          0.0,
+          0,
+          2,
+          6
+        ],
+        "vowel_hnr": [
+          0.752,
+          6,
+          0,
+          6
+        ],
+        "vowel_off": [
+          -1.115,
+          0,
+          6,
+          6
+        ],
+        "vowel_weak_pct": [
+          0.0,
+          0,
+          2,
+          6
+        ],
+        "fricative_hf": [
+          null,
+          0,
+          0,
+          0
+        ],
+        "fricative_air": [
+          null,
+          0,
+          0,
+          0
+        ],
+        "raw_core_contrast": [
+          1.714,
+          6,
+          0,
+          6
+        ],
+        "raw_core_rough": [
+          0.276,
+          6,
+          0,
+          6
+        ],
+        "raw_core_texture": [
+          0.633,
+          6,
+          0,
+          6
+        ],
+        "raw_core_floor": [
+          0.001,
+          4,
+          0,
+          6
+        ],
+        "breath_like_ms": [
+          0.0,
+          0,
+          0,
+          4
+        ],
+        "gap_ms": [
+          0.0,
+          0,
+          1,
+          4
+        ]
+      }
+    },
+    "neutral_air": {
+      "count": 8,
+      "aligned": 8,
+      "medians": {
+        "seconds": 1.637,
+        "fit": 0.869,
+        "core_hnr": 11.415,
+        "core_off": -13.066,
+        "core_weak_pct": 2.409,
+        "core_f0": 247.81,
+        "core_air": -39.77,
+        "core_2_4": -21.236,
+        "core_floor": -37.612,
+        "core_cep": 9.575,
+        "vowel_n": 35.5,
+        "fricative_n": 0.0,
+        "vowel_weak_pct": 5.409,
+        "vowel_hnr": 9.796,
+        "vowel_off": -14.169,
+        "vowel_f0": 248.811,
+        "vowel_2_4": -19.715,
+        "vowel_air": -39.577,
+        "vowel_floor": -37.394,
+        "vowel_cep": 9.753,
+        "fricative_hf": -9.148,
+        "fricative_air": -22.542,
+        "core_projection": 1.644,
+        "across_pair_db": -0.096,
+        "boundary_ms": 325.35,
+        "gap_ms": 304.0,
+        "breath_like_ms": 0.0,
+        "breath_level": null,
+        "end_st": -3.555,
+        "raw_core_presence": -22.039,
+        "raw_vowel_presence": -20.633,
+        "raw_core_air": -40.161,
+        "raw_vowel_air": -40.057,
+        "raw_fricative_air": -22.804,
+        "raw_core_hf": -30.656,
+        "raw_vowel_hf": -30.621,
+        "raw_fricative_hf": -9.008,
+        "raw_core_floor": -35.246,
+        "raw_vowel_floor": -35.069,
+        "raw_core_contrast": 10.988,
+        "raw_vowel_contrast": 11.622,
+        "raw_core_rough": 2.232,
+        "raw_vowel_rough": 2.043,
+        "raw_core_texture": 3.856,
+        "raw_vowel_texture": 4.08,
+        "raw_core_level": 29.974,
+        "raw_vowel_level": 30.393,
+        "raw_fricative_level": 21.22
+      },
+      "recognition": {
+        "errors": 6,
+        "words": 34,
+        "timbre": 0.492,
+        "timbre_count": 8
+      },
+      "recognition_after_pilot": {
+        "errors": 5,
+        "words": 26,
+        "timbre": 0.502,
+        "timbre_count": 6
+      },
+      "after_pilot": {
+        "seconds": 1.653,
+        "fit": 0.869,
+        "core_hnr": 11.415,
+        "core_off": -13.212,
+        "core_weak_pct": 2.896,
+        "core_f0": 248.422,
+        "core_air": -39.683,
+        "core_2_4": -21.236,
+        "core_floor": -37.358,
+        "core_cep": 9.575,
+        "vowel_n": 42.0,
+        "fricative_n": 0.0,
+        "vowel_weak_pct": 3.718,
+        "vowel_hnr": 9.796,
+        "vowel_off": -14.169,
+        "vowel_f0": 248.811,
+        "vowel_2_4": -18.688,
+        "vowel_air": -39.359,
+        "vowel_floor": -37.175,
+        "vowel_cep": 9.925,
+        "fricative_hf": null,
+        "fricative_air": null,
+        "core_projection": 1.665,
+        "across_pair_db": -0.167,
+        "boundary_ms": 325.35,
+        "gap_ms": 304.0,
+        "breath_like_ms": 0.0,
+        "breath_level": null,
+        "end_st": -3.3,
+        "raw_core_presence": -22.039,
+        "raw_vowel_presence": -19.654,
+        "raw_core_air": -40.055,
+        "raw_vowel_air": -39.773,
+        "raw_fricative_air": null,
+        "raw_core_hf": -30.529,
+        "raw_vowel_hf": -30.058,
+        "raw_fricative_hf": null,
+        "raw_core_floor": -34.966,
+        "raw_vowel_floor": -34.566,
+        "raw_core_contrast": 11.165,
+        "raw_vowel_contrast": 11.601,
+        "raw_core_rough": 2.282,
+        "raw_vowel_rough": 2.197,
+        "raw_core_texture": 3.836,
+        "raw_vowel_texture": 4.146,
+        "raw_core_level": 30.123,
+        "raw_vowel_level": 30.116,
+        "raw_fricative_level": null
+      },
+      "per_pair": [
+        {
+          "seconds": [
+            1.611,
+            1.653
+          ],
+          "end_st": [
+            -6.742,
+            -7.162
+          ],
+          "gap_ms": [
+            null,
+            null
+          ],
+          "breath_like_ms": [
+            null,
+            null
+          ]
+        },
+        {
+          "seconds": [
+            1.621,
+            1.76
+          ],
+          "end_st": [
+            -2.872,
+            -3.771
+          ],
+          "gap_ms": [
+            256.0,
+            373.3
+          ],
+          "breath_like_ms": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "seconds": [
+            1.685,
+            1.909
+          ],
+          "end_st": [
+            -3.26,
+            -0.139
+          ],
+          "gap_ms": [
+            64.0,
+            352.0
+          ],
+          "breath_like_ms": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "seconds": [
+            1.397,
+            1.355
+          ],
+          "end_st": [
+            -3.34,
+            -5.308
+          ],
+          "gap_ms": [
+            null,
+            null
+          ],
+          "breath_like_ms": [
+            null,
+            null
+          ]
+        }
+      ],
+      "paired": {
+        "core_hnr": [
+          0.016,
+          7,
+          1,
+          8
+        ],
+        "core_off": [
+          -0.013,
+          3,
+          5,
+          8
+        ],
+        "core_f0": [
+          0.015,
+          6,
+          2,
+          8
+        ],
+        "core_air": [
+          -0.162,
+          1,
+          7,
+          8
+        ],
+        "core_floor": [
+          -0.206,
+          0,
+          8,
+          8
+        ],
+        "core_2_4": [
+          0.033,
+          6,
+          2,
+          8
+        ],
+        "core_projection": [
+          -0.002,
+          2,
+          6,
+          8
+        ],
+        "core_weak_pct": [
+          0.0,
+          0,
+          0,
+          8
+        ],
+        "vowel_hnr": [
+          -0.006,
+          3,
+          5,
+          8
+        ],
+        "vowel_off": [
+          0.023,
+          6,
+          2,
+          8
+        ],
+        "vowel_weak_pct": [
+          0.0,
+          0,
+          0,
+          8
+        ],
+        "fricative_hf": [
+          -0.01,
+          0,
+          2,
+          2
+        ],
+        "fricative_air": [
+          -0.002,
+          1,
+          1,
+          2
+        ],
+        "raw_core_contrast": [
+          -0.011,
+          0,
+          4,
+          8
+        ],
+        "raw_core_rough": [
+          0.0,
+          0,
+          0,
+          8
+        ],
+        "raw_core_texture": [
+          0.0,
+          0,
+          0,
+          8
+        ],
+        "raw_core_floor": [
+          -0.147,
+          0,
+          7,
+          8
+        ],
+        "breath_like_ms": [
+          0.0,
+          0,
+          0,
+          4
+        ],
+        "gap_ms": [
+          0.0,
+          0,
+          0,
+          4
+        ]
+      },
+      "paired_after_pilot": {
+        "core_hnr": [
+          0.012,
+          5,
+          1,
+          6
+        ],
+        "core_off": [
+          -0.013,
+          2,
+          4,
+          6
+        ],
+        "core_f0": [
+          0.042,
+          5,
+          1,
+          6
+        ],
+        "core_air": [
+          -0.247,
+          0,
+          6,
+          6
+        ],
+        "core_floor": [
+          -0.218,
+          0,
+          6,
+          6
+        ],
+        "core_2_4": [
+          0.042,
+          4,
+          2,
+          6
+        ],
+        "core_projection": [
+          -0.002,
+          2,
+          4,
+          6
+        ],
+        "core_weak_pct": [
+          0.0,
+          0,
+          0,
+          6
+        ],
+        "vowel_hnr": [
+          -0.008,
+          2,
+          4,
+          6
+        ],
+        "vowel_off": [
+          0.023,
+          5,
+          1,
+          6
+        ],
+        "vowel_weak_pct": [
+          0.0,
+          0,
+          0,
+          6
+        ],
+        "fricative_hf": [
+          null,
+          0,
+          0,
+          0
+        ],
+        "fricative_air": [
+          null,
+          0,
+          0,
+          0
+        ],
+        "raw_core_contrast": [
+          -0.03,
+          0,
+          4,
+          6
+        ],
+        "raw_core_rough": [
+          0.0,
+          0,
+          0,
+          6
+        ],
+        "raw_core_texture": [
+          0.0,
+          0,
+          0,
+          6
+        ],
+        "raw_core_floor": [
+          -0.147,
+          0,
+          6,
+          6
+        ],
+        "breath_like_ms": [
+          0.0,
+          0,
+          0,
+          4
+        ],
+        "gap_ms": [
+          0.0,
+          0,
+          0,
+          4
+        ]
+      }
+    },
+    "neutral_corrected": {
+      "count": 8,
+      "aligned": 8,
+      "medians": {
+        "seconds": 1.637,
+        "fit": 0.869,
+        "core_hnr": 11.715,
+        "core_off": -14.344,
+        "core_weak_pct": 0.51,
+        "core_f0": 247.253,
+        "core_air": -39.51,
+        "core_2_4": -21.225,
+        "core_floor": -37.424,
+        "core_cep": 10.3,
+        "vowel_n": 35.5,
+        "fricative_n": 0.0,
+        "vowel_weak_pct": 3.673,
+        "vowel_hnr": 10.576,
+        "vowel_off": -15.311,
+        "vowel_f0": 248.559,
+        "vowel_2_4": -19.76,
+        "vowel_air": -39.415,
+        "vowel_floor": -37.207,
+        "vowel_cep": 10.505,
+        "fricative_hf": -9.123,
+        "fricative_air": -22.532,
+        "core_projection": 1.823,
+        "across_pair_db": -0.097,
+        "boundary_ms": 325.35,
+        "gap_ms": 304.0,
+        "breath_like_ms": 0.0,
+        "breath_level": null,
+        "end_st": -4.518,
+        "raw_core_presence": -22.546,
+        "raw_vowel_presence": -20.811,
+        "raw_core_air": -40.16,
+        "raw_vowel_air": -40.057,
+        "raw_fricative_air": -22.804,
+        "raw_core_hf": -30.655,
+        "raw_vowel_hf": -30.62,
+        "raw_fricative_hf": -9.008,
+        "raw_core_floor": -35.246,
+        "raw_vowel_floor": -35.068,
+        "raw_core_contrast": 12.418,
+        "raw_vowel_contrast": 13.666,
+        "raw_core_rough": 2.474,
+        "raw_vowel_rough": 2.295,
+        "raw_core_texture": 4.498,
+        "raw_vowel_texture": 4.754,
+        "raw_core_level": 29.974,
+        "raw_vowel_level": 30.392,
+        "raw_fricative_level": 21.22
+      },
+      "recognition": {
+        "errors": 5,
+        "words": 34,
+        "timbre": 0.481,
+        "timbre_count": 8
+      },
+      "recognition_after_pilot": {
+        "errors": 5,
+        "words": 26,
+        "timbre": 0.485,
+        "timbre_count": 6
+      },
+      "after_pilot": {
+        "seconds": 1.653,
+        "fit": 0.869,
+        "core_hnr": 11.715,
+        "core_off": -14.201,
+        "core_weak_pct": 0.51,
+        "core_f0": 247.635,
+        "core_air": -39.303,
+        "core_2_4": -21.225,
+        "core_floor": -37.163,
+        "core_cep": 10.3,
+        "vowel_n": 42.0,
+        "fricative_n": 0.0,
+        "vowel_weak_pct": 1.042,
+        "vowel_hnr": 10.628,
+        "vowel_off": -15.311,
+        "vowel_f0": 248.559,
+        "vowel_2_4": -18.913,
+        "vowel_air": -39.127,
+        "vowel_floor": -37.044,
+        "vowel_cep": 10.549,
+        "fricative_hf": null,
+        "fricative_air": null,
+        "core_projection": 1.823,
+        "across_pair_db": -0.196,
+        "boundary_ms": 325.35,
+        "gap_ms": 304.0,
+        "breath_like_ms": 0.0,
+        "breath_level": null,
+        "end_st": -3.558,
+        "raw_core_presence": -22.362,
+        "raw_vowel_presence": -20.133,
+        "raw_core_air": -40.055,
+        "raw_vowel_air": -39.772,
+        "raw_fricative_air": null,
+        "raw_core_hf": -30.528,
+        "raw_vowel_hf": -30.056,
+        "raw_fricative_hf": null,
+        "raw_core_floor": -34.965,
+        "raw_vowel_floor": -34.563,
+        "raw_core_contrast": 12.817,
+        "raw_vowel_contrast": 13.917,
+        "raw_core_rough": 2.511,
+        "raw_vowel_rough": 2.42,
+        "raw_core_texture": 4.465,
+        "raw_vowel_texture": 4.818,
+        "raw_core_level": 30.123,
+        "raw_vowel_level": 30.116,
+        "raw_fricative_level": null
+      },
+      "per_pair": [
+        {
+          "seconds": [
+            1.611,
+            1.653
+          ],
+          "end_st": [
+            -6.723,
+            -7.128
+          ],
+          "gap_ms": [
+            null,
+            null
+          ],
+          "breath_like_ms": [
+            null,
+            null
+          ]
+        },
+        {
+          "seconds": [
+            1.621,
+            1.76
+          ],
+          "end_st": [
+            -2.881,
+            -3.777
+          ],
+          "gap_ms": [
+            256.0,
+            373.3
+          ],
+          "breath_like_ms": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "seconds": [
+            1.685,
+            1.909
+          ],
+          "end_st": [
+            -3.28,
+            -8.433
+          ],
+          "gap_ms": [
+            53.3,
+            352.0
+          ],
+          "breath_like_ms": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "seconds": [
+            1.397,
+            1.355
+          ],
+          "end_st": [
+            -3.339,
+            -5.259
+          ],
+          "gap_ms": [
+            null,
+            null
+          ],
+          "breath_like_ms": [
+            null,
+            null
+          ]
+        }
+      ],
+      "paired": {
+        "core_hnr": [
+          0.618,
+          8,
+          0,
+          8
+        ],
+        "core_off": [
+          -1.26,
+          1,
+          7,
+          8
+        ],
+        "core_f0": [
+          -0.144,
+          3,
+          5,
+          8
+        ],
+        "core_air": [
+          0.105,
+          5,
+          3,
+          8
+        ],
+        "core_floor": [
+          0.05,
+          4,
+          4,
+          8
+        ],
+        "core_2_4": [
+          -0.165,
+          2,
+          6,
+          8
+        ],
+        "core_projection": [
+          0.185,
+          8,
+          0,
+          8
+        ],
+        "core_weak_pct": [
+          0.0,
+          0,
+          3,
+          8
+        ],
+        "vowel_hnr": [
+          0.712,
+          8,
+          0,
+          8
+        ],
+        "vowel_off": [
+          -1.133,
+          0,
+          8,
+          8
+        ],
+        "vowel_weak_pct": [
+          0.0,
+          0,
+          2,
+          8
+        ],
+        "fricative_hf": [
+          0.014,
+          1,
+          1,
+          2
+        ],
+        "fricative_air": [
+          0.008,
+          1,
+          1,
+          2
+        ],
+        "raw_core_contrast": [
+          1.618,
+          8,
+          0,
+          8
+        ],
+        "raw_core_rough": [
+          0.273,
+          8,
+          0,
+          8
+        ],
+        "raw_core_texture": [
+          0.643,
+          8,
+          0,
+          8
+        ],
+        "raw_core_floor": [
+          -0.147,
+          0,
+          7,
+          8
+        ],
+        "breath_like_ms": [
+          0.0,
+          0,
+          0,
+          4
+        ],
+        "gap_ms": [
+          0.0,
+          0,
+          1,
+          4
+        ]
+      },
+      "paired_after_pilot": {
+        "core_hnr": [
+          0.45,
+          6,
+          0,
+          6
+        ],
+        "core_off": [
+          -1.079,
+          1,
+          5,
+          6
+        ],
+        "core_f0": [
+          -0.183,
+          2,
+          4,
+          6
+        ],
+        "core_air": [
+          0.018,
+          3,
+          3,
+          6
+        ],
+        "core_floor": [
+          -0.104,
+          2,
+          4,
+          6
+        ],
+        "core_2_4": [
+          -0.134,
+          2,
+          4,
+          6
+        ],
+        "core_projection": [
+          0.185,
+          6,
+          0,
+          6
+        ],
+        "core_weak_pct": [
+          0.0,
+          0,
+          2,
+          6
+        ],
+        "vowel_hnr": [
+          0.781,
+          6,
+          0,
+          6
+        ],
+        "vowel_off": [
+          -1.036,
+          0,
+          6,
+          6
+        ],
+        "vowel_weak_pct": [
+          0.0,
+          0,
+          2,
+          6
+        ],
+        "fricative_hf": [
+          null,
+          0,
+          0,
+          0
+        ],
+        "fricative_air": [
+          null,
+          0,
+          0,
+          0
+        ],
+        "raw_core_contrast": [
+          1.714,
+          6,
+          0,
+          6
+        ],
+        "raw_core_rough": [
+          0.276,
+          6,
+          0,
+          6
+        ],
+        "raw_core_texture": [
+          0.633,
+          6,
+          0,
+          6
+        ],
+        "raw_core_floor": [
+          -0.147,
+          0,
+          6,
+          6
+        ],
+        "breath_like_ms": [
+          0.0,
+          0,
+          0,
+          4
+        ],
+        "gap_ms": [
+          0.0,
+          0,
+          1,
+          4
+        ]
+      }
+    },
+    "neutral_selective": {
+      "count": 8,
+      "aligned": 8,
+      "medians": {
+        "seconds": 1.637,
+        "fit": 0.869,
+        "core_hnr": 11.454,
+        "core_off": -13.257,
+        "core_weak_pct": 2.409,
+        "core_f0": 247.071,
+        "core_air": -39.587,
+        "core_2_4": -21.216,
+        "core_floor": -37.456,
+        "core_cep": 9.637,
+        "vowel_n": 35.5,
+        "fricative_n": 0.0,
+        "vowel_weak_pct": 3.718,
+        "vowel_hnr": 9.95,
+        "vowel_off": -14.106,
+        "vowel_f0": 248.358,
+        "vowel_2_4": -19.672,
+        "vowel_air": -39.45,
+        "vowel_floor": -37.106,
+        "vowel_cep": 9.759,
+        "fricative_hf": -9.153,
+        "fricative_air": -22.551,
+        "core_projection": 1.675,
+        "across_pair_db": -0.141,
+        "boundary_ms": 325.35,
+        "gap_ms": 304.0,
+        "breath_like_ms": 0.0,
+        "breath_level": null,
+        "end_st": -3.559,
+        "raw_core_presence": -22.114,
+        "raw_vowel_presence": -20.633,
+        "raw_core_air": -40.105,
+        "raw_vowel_air": -40.016,
+        "raw_fricative_air": -22.804,
+        "raw_core_hf": -30.56,
+        "raw_vowel_hf": -30.596,
+        "raw_fricative_hf": -9.008,
+        "raw_core_floor": -35.168,
+        "raw_vowel_floor": -34.932,
+        "raw_core_contrast": 11.014,
+        "raw_vowel_contrast": 11.811,
+        "raw_core_rough": 2.296,
+        "raw_vowel_rough": 2.1,
+        "raw_core_texture": 3.86,
+        "raw_vowel_texture": 4.207,
+        "raw_core_level": 29.974,
+        "raw_vowel_level": 30.393,
+        "raw_fricative_level": 21.22
+      },
+      "recognition": {
+        "errors": 6,
+        "words": 34,
+        "timbre": 0.484,
+        "timbre_count": 8
+      },
+      "recognition_after_pilot": {
+        "errors": 5,
+        "words": 26,
+        "timbre": 0.497,
+        "timbre_count": 6
+      },
+      "after_pilot": {
+        "seconds": 1.653,
+        "fit": 0.869,
+        "core_hnr": 11.454,
+        "core_off": -13.231,
+        "core_weak_pct": 2.556,
+        "core_f0": 247.724,
+        "core_air": -39.511,
+        "core_2_4": -21.216,
+        "core_floor": -37.282,
+        "core_cep": 9.637,
+        "vowel_n": 42.0,
+        "fricative_n": 0.0,
+        "vowel_weak_pct": 2.128,
+        "vowel_hnr": 9.95,
+        "vowel_off": -14.106,
+        "vowel_f0": 248.358,
+        "vowel_2_4": -18.659,
+        "vowel_air": -39.228,
+        "vowel_floor": -36.883,
+        "vowel_cep": 9.968,
+        "fricative_hf": null,
+        "fricative_air": null,
+        "core_projection": 1.685,
+        "across_pair_db": -0.141,
+        "boundary_ms": 325.35,
+        "gap_ms": 304.0,
+        "breath_like_ms": 0.0,
+        "breath_level": null,
+        "end_st": -3.312,
+        "raw_core_presence": -22.114,
+        "raw_vowel_presence": -19.654,
+        "raw_core_air": -39.983,
+        "raw_vowel_air": -39.695,
+        "raw_fricative_air": null,
+        "raw_core_hf": -30.425,
+        "raw_vowel_hf": -29.922,
+        "raw_fricative_hf": null,
+        "raw_core_floor": -34.834,
+        "raw_vowel_floor": -34.257,
+        "raw_core_contrast": 11.502,
+        "raw_vowel_contrast": 11.93,
+        "raw_core_rough": 2.341,
+        "raw_vowel_rough": 2.231,
+        "raw_core_texture": 4.088,
+        "raw_vowel_texture": 4.229,
+        "raw_core_level": 30.123,
+        "raw_vowel_level": 30.116,
+        "raw_fricative_level": null
+      },
+      "per_pair": [
+        {
+          "seconds": [
+            1.611,
+            1.653
+          ],
+          "end_st": [
+            -6.731,
+            -7.166
+          ],
+          "gap_ms": [
+            null,
+            null
+          ],
+          "breath_like_ms": [
+            null,
+            null
+          ]
+        },
+        {
+          "seconds": [
+            1.621,
+            1.76
+          ],
+          "end_st": [
+            -2.869,
+            -3.763
+          ],
+          "gap_ms": [
+            256.0,
+            373.3
+          ],
+          "breath_like_ms": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "seconds": [
+            1.685,
+            1.909
+          ],
+          "end_st": [
+            -3.269,
+            -1.574
+          ],
+          "gap_ms": [
+            64.0,
+            352.0
+          ],
+          "breath_like_ms": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "seconds": [
+            1.397,
+            1.355
+          ],
+          "end_st": [
+            -3.356,
+            -5.303
+          ],
+          "gap_ms": [
+            null,
+            null
+          ],
+          "breath_like_ms": [
+            null,
+            null
+          ]
+        }
+      ],
+      "paired": {
+        "core_hnr": [
+          0.051,
+          6,
+          2,
+          8
+        ],
+        "core_off": [
+          -0.069,
+          2,
+          6,
+          8
+        ],
+        "core_f0": [
+          0.021,
+          4,
+          4,
+          8
+        ],
+        "core_air": [
+          0.023,
+          6,
+          2,
+          8
+        ],
+        "core_floor": [
+          -0.035,
+          2,
+          6,
+          8
+        ],
+        "core_2_4": [
+          0.058,
+          7,
+          1,
+          8
+        ],
+        "core_projection": [
+          0.036,
+          8,
+          0,
+          8
+        ],
+        "core_weak_pct": [
+          0.0,
+          0,
+          1,
+          8
+        ],
+        "vowel_hnr": [
+          0.014,
+          4,
+          3,
+          8
+        ],
+        "vowel_off": [
+          0.009,
+          4,
+          4,
+          8
+        ],
+        "vowel_weak_pct": [
+          0.0,
+          0,
+          1,
+          8
+        ],
+        "fricative_hf": [
+          -0.016,
+          0,
+          1,
+          2
+        ],
+        "fricative_air": [
+          -0.011,
+          1,
+          1,
+          2
+        ],
+        "raw_core_contrast": [
+          0.055,
+          5,
+          1,
+          8
+        ],
+        "raw_core_rough": [
+          0.058,
+          8,
+          0,
+          8
+        ],
+        "raw_core_texture": [
+          0.096,
+          6,
+          0,
+          8
+        ],
+        "raw_core_floor": [
+          -0.008,
+          0,
+          4,
+          8
+        ],
+        "breath_like_ms": [
+          0.0,
+          0,
+          0,
+          4
+        ],
+        "gap_ms": [
+          0.0,
+          0,
+          0,
+          4
+        ]
+      },
+      "paired_after_pilot": {
+        "core_hnr": [
+          0.04,
+          4,
+          2,
+          6
+        ],
+        "core_off": [
+          -0.008,
+          2,
+          4,
+          6
+        ],
+        "core_f0": [
+          0.052,
+          3,
+          3,
+          6
+        ],
+        "core_air": [
+          0.023,
+          4,
+          2,
+          6
+        ],
+        "core_floor": [
+          -0.066,
+          1,
+          5,
+          6
+        ],
+        "core_2_4": [
+          0.071,
+          5,
+          1,
+          6
+        ],
+        "core_projection": [
+          0.026,
+          6,
+          0,
+          6
+        ],
+        "core_weak_pct": [
+          0.0,
+          0,
+          1,
+          6
+        ],
+        "vowel_hnr": [
+          0.056,
+          3,
+          3,
+          6
+        ],
+        "vowel_off": [
+          0.03,
+          3,
+          3,
+          6
+        ],
+        "vowel_weak_pct": [
+          0.0,
+          0,
+          1,
+          6
+        ],
+        "fricative_hf": [
+          null,
+          0,
+          0,
+          0
+        ],
+        "fricative_air": [
+          null,
+          0,
+          0,
+          0
+        ],
+        "raw_core_contrast": [
+          0.107,
+          5,
+          0,
+          6
+        ],
+        "raw_core_rough": [
+          0.077,
+          6,
+          0,
+          6
+        ],
+        "raw_core_texture": [
+          0.196,
+          6,
+          0,
+          6
+        ],
+        "raw_core_floor": [
+          -0.008,
+          0,
+          3,
+          6
+        ],
+        "breath_like_ms": [
+          0.0,
+          0,
+          0,
+          4
+        ],
+        "gap_ms": [
+          0.0,
+          0,
+          0,
+          4
+        ]
+      }
+    },
+    "playful": {
+      "count": 8,
+      "aligned": 8,
+      "medians": {
+        "seconds": 1.611,
+        "fit": 0.851,
+        "core_hnr": 9.501,
+        "core_off": -12.244,
+        "core_weak_pct": 6.913,
+        "core_f0": 287.627,
+        "core_air": -34.364,
+        "core_2_4": -21.242,
+        "core_floor": -35.392,
+        "core_cep": 8.878,
+        "vowel_n": 33.0,
+        "fricative_n": 1.5,
+        "vowel_weak_pct": 3.49,
+        "vowel_hnr": 8.633,
+        "vowel_off": -12.503,
+        "vowel_f0": 280.321,
+        "vowel_2_4": -22.307,
+        "vowel_air": -33.121,
+        "vowel_floor": -34.357,
+        "vowel_cep": 8.463,
+        "fricative_hf": -5.64,
+        "fricative_air": -17.926,
+        "core_projection": 1.703,
+        "across_pair_db": -0.328,
+        "boundary_ms": 362.65,
+        "gap_ms": 336.0,
+        "breath_like_ms": 0.0,
+        "breath_level": -35.141,
+        "end_st": -3.167,
+        "raw_core_presence": -22.754,
+        "raw_vowel_presence": -22.588,
+        "raw_core_air": -35.19,
+        "raw_vowel_air": -34.163,
+        "raw_fricative_air": -17.965,
+        "raw_core_hf": -29.535,
+        "raw_vowel_hf": -28.565,
+        "raw_fricative_hf": -5.991,
+        "raw_core_floor": -33.275,
+        "raw_vowel_floor": -32.195,
+        "raw_core_contrast": 9.729,
+        "raw_vowel_contrast": 8.28,
+        "raw_core_rough": 2.491,
+        "raw_vowel_rough": 2.337,
+        "raw_core_texture": 3.588,
+        "raw_vowel_texture": 2.973,
+        "raw_core_level": 28.849,
+        "raw_vowel_level": 27.355,
+        "raw_fricative_level": 21.15
+      },
+      "recognition": {
+        "errors": 5,
+        "words": 34,
+        "timbre": 0.505,
+        "timbre_count": 7
+      },
+      "recognition_after_pilot": {
+        "errors": 5,
+        "words": 26,
+        "timbre": 0.444,
+        "timbre_count": 5
+      },
+      "pauses": {
+        "gaps": 4,
+        "medians": {
+          "duration_ms": 341.3,
+          "mel_level_db": -49.513,
+          "mel_p90_db": -41.073,
+          "pcm_level_db": -45.806,
+          "pcm_p90_db": -40.44,
+          "existing_frames": 9.5,
+          "raised_frames": 1.5,
+          "gain_db": 4.585,
+          "existing_over_minus38": 1.5,
+          "after_over_minus38": 1.5,
+          "affected_pcm_change_db": 0.486,
+          "affected_pcm_before_db": -42.122,
+          "affected_pcm_after_db": -41.413
+        },
+        "changed": 2,
+        "existing": 46,
+        "raised": 6,
+        "above_minus38_before": 7,
+        "above_minus38_after": 7
+      },
+      "mask": {
+        "active_pct": 56.877,
+        "core_gain": 1.0,
+        "voiced_detection": 98.55,
+        "f0_within_one_st": 93.958,
+        "strong_sibilant_max": 0.0,
+        "quiet_max": 0.15,
+        "boundary_max": 0.0,
+        "vowel_gain": 1.0,
+        "confidence": 0.81
+      },
+      "mask_worst": {
+        "strong_sibilant_max": 0.0,
+        "quiet_max": 1.0,
+        "boundary_max": 0.005
+      },
+      "after_pilot": {
+        "seconds": 1.611,
+        "fit": 0.851,
+        "core_hnr": 9.486,
+        "core_off": -11.634,
+        "core_weak_pct": 5.397,
+        "core_f0": 287.627,
+        "core_air": -34.364,
+        "core_2_4": -21.596,
+        "core_floor": -35.91,
+        "core_cep": 8.716,
+        "vowel_n": 36.5,
+        "fricative_n": 0.5,
+        "vowel_weak_pct": 4.974,
+        "vowel_hnr": 9.601,
+        "vowel_off": -12.559,
+        "vowel_f0": 300.651,
+        "vowel_2_4": -21.195,
+        "vowel_air": -33.656,
+        "vowel_floor": -34.677,
+        "vowel_cep": 8.463,
+        "fricative_hf": -0.61,
+        "fricative_air": -4.325,
+        "core_projection": 1.744,
+        "across_pair_db": -0.179,
+        "boundary_ms": 362.65,
+        "gap_ms": 336.0,
+        "breath_like_ms": 0.0,
+        "breath_level": -35.141,
+        "end_st": -1.929,
+        "raw_core_presence": -23.178,
+        "raw_vowel_presence": -22.333,
+        "raw_core_air": -35.19,
+        "raw_vowel_air": -34.394,
+        "raw_fricative_air": -4.32,
+        "raw_core_hf": -30.025,
+        "raw_vowel_hf": -29.197,
+        "raw_fricative_hf": -0.567,
+        "raw_core_floor": -33.974,
+        "raw_vowel_floor": -32.659,
+        "raw_core_contrast": 9.713,
+        "raw_vowel_contrast": 9.934,
+        "raw_core_rough": 2.51,
+        "raw_vowel_rough": 2.345,
+        "raw_core_texture": 3.487,
+        "raw_vowel_texture": 3.521,
+        "raw_core_level": 29.083,
+        "raw_vowel_level": 27.854,
+        "raw_fricative_level": 19.702
+      },
+      "per_pair": [
+        {
+          "seconds": [
+            1.579,
+            1.621
+          ],
+          "end_st": [
+            -10.7,
+            -9.504
+          ],
+          "gap_ms": [
+            null,
+            null
+          ],
+          "breath_like_ms": [
+            null,
+            null
+          ]
+        },
+        {
+          "seconds": [
+            1.611,
+            1.675
+          ],
+          "end_st": [
+            -2.52,
+            -3.815
+          ],
+          "gap_ms": [
+            298.7,
+            394.7
+          ],
+          "breath_like_ms": [
+            0.0,
+            10.7
+          ]
+        },
+        {
+          "seconds": [
+            1.611,
+            1.824
+          ],
+          "end_st": [
+            -0.345,
+            -10.412
+          ],
+          "gap_ms": [
+            53.3,
+            373.3
+          ],
+          "breath_like_ms": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "seconds": [
+            1.333,
+            1.323
+          ],
+          "end_st": [
+            -1.337,
+            0.012
+          ],
+          "gap_ms": [
+            null,
+            null
+          ],
+          "breath_like_ms": [
+            null,
+            null
+          ]
+        }
+      ],
+      "minus_teacher": {
+        "core_hnr": [
+          1.209,
+          6,
+          2,
+          8
+        ],
+        "core_off": [
+          0.171,
+          6,
+          2,
+          8
+        ],
+        "core_f0": [
+          23.144,
+          4,
+          4,
+          8
+        ],
+        "core_air": [
+          3.715,
+          8,
+          0,
+          8
+        ],
+        "core_floor": [
+          0.651,
+          5,
+          3,
+          8
+        ],
+        "core_2_4": [
+          -4.002,
+          0,
+          8,
+          8
+        ],
+        "core_projection": [
+          0.231,
+          8,
+          0,
+          8
+        ],
+        "core_weak_pct": [
+          -1.66,
+          3,
+          4,
+          8
+        ],
+        "vowel_hnr": [
+          -0.116,
+          1,
+          2,
+          3
+        ],
+        "vowel_off": [
+          0.792,
+          2,
+          1,
+          3
+        ],
+        "vowel_weak_pct": [
+          -7.692,
+          1,
+          2,
+          3
+        ],
+        "fricative_hf": [
+          null,
+          0,
+          0,
+          0
+        ],
+        "fricative_air": [
+          null,
+          0,
+          0,
+          0
+        ],
+        "raw_core_contrast": [
+          -0.185,
+          3,
+          5,
+          8
+        ],
+        "raw_core_rough": [
+          0.153,
+          5,
+          3,
+          8
+        ],
+        "raw_core_texture": [
+          0.017,
+          4,
+          4,
+          8
+        ],
+        "raw_core_floor": [
+          0.25,
+          4,
+          4,
+          8
+        ],
+        "breath_like_ms": [
+          0.0,
+          0,
+          0,
+          1
+        ],
+        "gap_ms": [
+          298.7,
+          1,
+          0,
+          1
+        ]
+      },
+      "minus_matched": {
+        "core_hnr": [
+          1.049,
+          5,
+          3,
+          8
+        ],
+        "core_off": [
+          -0.165,
+          4,
+          4,
+          8
+        ],
+        "core_f0": [
+          17.323,
+          6,
+          2,
+          8
+        ],
+        "core_air": [
+          3.134,
+          8,
+          0,
+          8
+        ],
+        "core_floor": [
+          0.976,
+          5,
+          3,
+          8
+        ],
+        "core_2_4": [
+          -2.877,
+          1,
+          7,
+          8
+        ],
+        "core_projection": [
+          0.214,
+          8,
+          0,
+          8
+        ],
+        "core_weak_pct": [
+          1.897,
+          5,
+          3,
+          8
+        ],
+        "vowel_hnr": [
+          -0.1,
+          2,
+          2,
+          4
+        ],
+        "vowel_off": [
+          0.358,
+          2,
+          2,
+          4
+        ],
+        "vowel_weak_pct": [
+          -2.966,
+          1,
+          3,
+          4
+        ],
+        "fricative_hf": [
+          14.9,
+          1,
+          0,
+          1
+        ],
+        "fricative_air": [
+          22.119,
+          1,
+          0,
+          1
+        ],
+        "raw_core_contrast": [
+          1.034,
+          6,
+          2,
+          8
+        ],
+        "raw_core_rough": [
+          0.19,
+          7,
+          1,
+          8
+        ],
+        "raw_core_texture": [
+          -0.048,
+          3,
+          5,
+          8
+        ],
+        "raw_core_floor": [
+          0.886,
+          5,
+          3,
+          8
+        ],
+        "breath_like_ms": [
+          5.35,
+          1,
+          0,
+          2
+        ],
+        "gap_ms": [
+          74.65,
+          2,
+          0,
+          2
+        ]
+      },
+      "minus_neutral": {
+        "core_hnr": [
+          -1.514,
+          0,
+          8,
+          8
+        ],
+        "core_off": [
+          1.116,
+          7,
+          1,
+          8
+        ],
+        "core_f0": [
+          41.534,
+          8,
+          0,
+          8
+        ],
+        "core_air": [
+          5.333,
+          8,
+          0,
+          8
+        ],
+        "core_floor": [
+          2.445,
+          7,
+          1,
+          8
+        ],
+        "core_2_4": [
+          -0.217,
+          2,
+          6,
+          8
+        ],
+        "core_projection": [
+          0.075,
+          8,
+          0,
+          8
+        ],
+        "core_weak_pct": [
+          5.318,
+          5,
+          1,
+          8
+        ],
+        "vowel_hnr": [
+          -1.157,
+          1,
+          7,
+          8
+        ],
+        "vowel_off": [
+          1.739,
+          6,
+          2,
+          8
+        ],
+        "vowel_weak_pct": [
+          0.0,
+          3,
+          3,
+          8
+        ],
+        "fricative_hf": [
+          2.577,
+          2,
+          0,
+          2
+        ],
+        "fricative_air": [
+          2.666,
+          1,
+          1,
+          2
+        ],
+        "raw_core_contrast": [
+          -1.517,
+          1,
+          7,
+          8
+        ],
+        "raw_core_rough": [
+          0.256,
+          7,
+          1,
+          8
+        ],
+        "raw_core_texture": [
+          -0.179,
+          1,
+          7,
+          8
+        ],
+        "raw_core_floor": [
+          2.598,
+          5,
+          3,
+          8
+        ],
+        "breath_like_ms": [
+          0.0,
+          1,
+          0,
+          4
+        ],
+        "gap_ms": [
+          21.35,
+          3,
+          1,
+          4
+        ]
+      }
+    },
+    "playful_focus": {
+      "count": 8,
+      "aligned": 8,
+      "medians": {
+        "seconds": 1.611,
+        "fit": 0.851,
+        "core_hnr": 10.344,
+        "core_off": -13.273,
+        "core_weak_pct": 4.258,
+        "core_f0": 286.496,
+        "core_air": -34.109,
+        "core_2_4": -21.247,
+        "core_floor": -35.321,
+        "core_cep": 9.398,
+        "vowel_n": 33.0,
+        "fricative_n": 1.5,
+        "vowel_weak_pct": 1.316,
+        "vowel_hnr": 9.209,
+        "vowel_off": -13.752,
+        "vowel_f0": 279.688,
+        "vowel_2_4": -21.427,
+        "vowel_air": -32.844,
+        "vowel_floor": -33.93,
+        "vowel_cep": 9.152,
+        "fricative_hf": -5.629,
+        "fricative_air": -17.919,
+        "core_projection": 1.865,
+        "across_pair_db": -0.345,
+        "boundary_ms": 362.65,
+        "gap_ms": 330.65,
+        "breath_like_ms": 0.0,
+        "breath_level": -35.045,
+        "end_st": -3.601,
+        "raw_core_presence": -23.188,
+        "raw_vowel_presence": -22.589,
+        "raw_core_air": -35.189,
+        "raw_vowel_air": -34.163,
+        "raw_fricative_air": -17.965,
+        "raw_core_hf": -29.535,
+        "raw_vowel_hf": -28.565,
+        "raw_fricative_hf": -5.991,
+        "raw_core_floor": -33.275,
+        "raw_vowel_floor": -32.195,
+        "raw_core_contrast": 11.014,
+        "raw_vowel_contrast": 9.825,
+        "raw_core_rough": 2.761,
+        "raw_vowel_rough": 2.492,
+        "raw_core_texture": 4.176,
+        "raw_vowel_texture": 3.471,
+        "raw_core_level": 28.849,
+        "raw_vowel_level": 27.354,
+        "raw_fricative_level": 21.15
+      },
+      "after_pilot": {
+        "seconds": 1.611,
+        "fit": 0.851,
+        "core_hnr": 10.119,
+        "core_off": -12.924,
+        "core_weak_pct": 3.788,
+        "core_f0": 286.496,
+        "core_air": -34.044,
+        "core_2_4": -21.406,
+        "core_floor": -35.867,
+        "core_cep": 9.317,
+        "vowel_n": 36.5,
+        "fricative_n": 0.5,
+        "vowel_weak_pct": 4.974,
+        "vowel_hnr": 10.149,
+        "vowel_off": -13.752,
+        "vowel_f0": 301.212,
+        "vowel_2_4": -21.748,
+        "vowel_air": -33.143,
+        "vowel_floor": -34.242,
+        "vowel_cep": 9.139,
+        "fricative_hf": -0.611,
+        "fricative_air": -4.28,
+        "core_projection": 1.937,
+        "across_pair_db": -0.345,
+        "boundary_ms": 362.65,
+        "gap_ms": 330.65,
+        "breath_like_ms": 0.0,
+        "breath_level": -35.045,
+        "end_st": -2.993,
+        "raw_core_presence": -23.413,
+        "raw_vowel_presence": -22.54,
+        "raw_core_air": -35.189,
+        "raw_vowel_air": -34.394,
+        "raw_fricative_air": -4.32,
+        "raw_core_hf": -30.024,
+        "raw_vowel_hf": -29.196,
+        "raw_fricative_hf": -0.567,
+        "raw_core_floor": -33.974,
+        "raw_vowel_floor": -32.659,
+        "raw_core_contrast": 10.87,
+        "raw_vowel_contrast": 11.703,
+        "raw_core_rough": 2.779,
+        "raw_vowel_rough": 2.589,
+        "raw_core_texture": 4.061,
+        "raw_vowel_texture": 4.104,
+        "raw_core_level": 29.082,
+        "raw_vowel_level": 27.853,
+        "raw_fricative_level": 19.702
+      },
+      "per_pair": [
+        {
+          "seconds": [
+            1.579,
+            1.621
+          ],
+          "end_st": [
+            -10.233,
+            -9.337
+          ],
+          "gap_ms": [
+            null,
+            null
+          ],
+          "breath_like_ms": [
+            null,
+            null
+          ]
+        },
+        {
+          "seconds": [
+            1.611,
+            1.675
+          ],
+          "end_st": [
+            -2.563,
+            -3.78
+          ],
+          "gap_ms": [
+            288.0,
+            394.7
+          ],
+          "breath_like_ms": [
+            0.0,
+            10.7
+          ]
+        },
+        {
+          "seconds": [
+            1.611,
+            1.824
+          ],
+          "end_st": [
+            -0.282,
+            -10.304
+          ],
+          "gap_ms": [
+            42.7,
+            373.3
+          ],
+          "breath_like_ms": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "seconds": [
+            1.333,
+            1.323
+          ],
+          "end_st": [
+            -3.422,
+            0.003
+          ],
+          "gap_ms": [
+            null,
+            null
+          ],
+          "breath_like_ms": [
+            null,
+            null
+          ]
+        }
+      ],
+      "paired": {
+        "core_hnr": [
+          0.6,
+          8,
+          0,
+          8
+        ],
+        "core_off": [
+          -1.152,
+          0,
+          8,
+          8
+        ],
+        "core_f0": [
+          -0.713,
+          3,
+          5,
+          8
+        ],
+        "core_air": [
+          0.244,
+          7,
+          1,
+          8
+        ],
+        "core_floor": [
+          0.201,
+          6,
+          2,
+          8
+        ],
+        "core_2_4": [
+          -0.172,
+          2,
+          6,
+          8
+        ],
+        "core_projection": [
+          0.17,
+          8,
+          0,
+          8
+        ],
+        "core_weak_pct": [
+          -1.325,
+          0,
+          5,
+          8
+        ],
+        "vowel_hnr": [
+          0.647,
+          7,
+          1,
+          8
+        ],
+        "vowel_off": [
+          -1.007,
+          0,
+          8,
+          8
+        ],
+        "vowel_weak_pct": [
+          0.0,
+          0,
+          3,
+          8
+        ],
+        "fricative_hf": [
+          -0.001,
+          2,
+          3,
+          5
+        ],
+        "fricative_air": [
+          0.021,
+          4,
+          1,
+          5
+        ],
+        "raw_core_contrast": [
+          1.3,
+          8,
+          0,
+          8
+        ],
+        "raw_core_rough": [
+          0.278,
+          8,
+          0,
+          8
+        ],
+        "raw_core_texture": [
+          0.586,
+          8,
+          0,
+          8
+        ],
+        "raw_core_floor": [
+          0.0,
+          3,
+          0,
+          8
+        ],
+        "breath_like_ms": [
+          0.0,
+          0,
+          0,
+          4
+        ],
+        "gap_ms": [
+          -5.3,
+          0,
+          2,
+          4
+        ]
+      },
+      "paired_after_pilot": {
+        "core_hnr": [
+          0.479,
+          6,
+          0,
+          6
+        ],
+        "core_off": [
+          -1.152,
+          0,
+          6,
+          6
+        ],
+        "core_f0": [
+          -0.167,
+          3,
+          3,
+          6
+        ],
+        "core_air": [
+          0.334,
+          5,
+          1,
+          6
+        ],
+        "core_floor": [
+          0.219,
+          5,
+          1,
+          6
+        ],
+        "core_2_4": [
+          -0.172,
+          2,
+          4,
+          6
+        ],
+        "core_projection": [
+          0.187,
+          6,
+          0,
+          6
+        ],
+        "core_weak_pct": [
+          -0.568,
+          0,
+          3,
+          6
+        ],
+        "vowel_hnr": [
+          0.548,
+          5,
+          1,
+          6
+        ],
+        "vowel_off": [
+          -1.007,
+          0,
+          6,
+          6
+        ],
+        "vowel_weak_pct": [
+          0.0,
+          0,
+          2,
+          6
+        ],
+        "fricative_hf": [
+          -0.018,
+          0,
+          3,
+          3
+        ],
+        "fricative_air": [
+          0.021,
+          2,
+          1,
+          3
+        ],
+        "raw_core_contrast": [
+          1.192,
+          6,
+          0,
+          6
+        ],
+        "raw_core_rough": [
+          0.3,
+          6,
+          0,
+          6
+        ],
+        "raw_core_texture": [
+          0.578,
+          6,
+          0,
+          6
+        ],
+        "raw_core_floor": [
+          0.0,
+          3,
+          0,
+          6
+        ],
+        "breath_like_ms": [
+          0.0,
+          0,
+          0,
+          4
+        ],
+        "gap_ms": [
+          -5.3,
+          0,
+          2,
+          4
+        ]
+      }
+    },
+    "playful_air": {
+      "count": 8,
+      "aligned": 8,
+      "medians": {
+        "seconds": 1.611,
+        "fit": 0.851,
+        "core_hnr": 9.538,
+        "core_off": -12.073,
+        "core_weak_pct": 6.392,
+        "core_f0": 287.646,
+        "core_air": -35.976,
+        "core_2_4": -21.116,
+        "core_floor": -36.316,
+        "core_cep": 8.884,
+        "vowel_n": 33.0,
+        "fricative_n": 1.5,
+        "vowel_weak_pct": 3.49,
+        "vowel_hnr": 8.692,
+        "vowel_off": -12.273,
+        "vowel_f0": 279.405,
+        "vowel_2_4": -22.624,
+        "vowel_air": -34.982,
+        "vowel_floor": -35.059,
+        "vowel_cep": 8.485,
+        "fricative_hf": -5.639,
+        "fricative_air": -17.929,
+        "core_projection": 1.71,
+        "across_pair_db": -0.328,
+        "boundary_ms": 362.65,
+        "gap_ms": 336.0,
+        "breath_like_ms": 0.0,
+        "breath_level": -35.172,
+        "end_st": -3.16,
+        "raw_core_presence": -22.754,
+        "raw_vowel_presence": -22.587,
+        "raw_core_air": -36.699,
+        "raw_vowel_air": -35.936,
+        "raw_fricative_air": -17.965,
+        "raw_core_hf": -30.019,
+        "raw_vowel_hf": -29.246,
+        "raw_fricative_hf": -5.991,
+        "raw_core_floor": -33.958,
+        "raw_vowel_floor": -33.291,
+        "raw_core_contrast": 9.673,
+        "raw_vowel_contrast": 8.402,
+        "raw_core_rough": 2.491,
+        "raw_vowel_rough": 2.337,
+        "raw_core_texture": 3.588,
+        "raw_vowel_texture": 2.973,
+        "raw_core_level": 28.844,
+        "raw_vowel_level": 27.35,
+        "raw_fricative_level": 21.15
+      },
+      "recognition": {
+        "errors": 6,
+        "words": 34,
+        "timbre": 0.5,
+        "timbre_count": 7
+      },
+      "recognition_after_pilot": {
+        "errors": 6,
+        "words": 26,
+        "timbre": 0.45,
+        "timbre_count": 5
+      },
+      "after_pilot": {
+        "seconds": 1.611,
+        "fit": 0.851,
+        "core_hnr": 9.509,
+        "core_off": -11.524,
+        "core_weak_pct": 4.877,
+        "core_f0": 287.646,
+        "core_air": -35.976,
+        "core_2_4": -21.483,
+        "core_floor": -36.718,
+        "core_cep": 8.655,
+        "vowel_n": 36.5,
+        "fricative_n": 0.5,
+        "vowel_weak_pct": 4.974,
+        "vowel_hnr": 9.582,
+        "vowel_off": -12.441,
+        "vowel_f0": 299.587,
+        "vowel_2_4": -21.617,
+        "vowel_air": -35.36,
+        "vowel_floor": -35.59,
+        "vowel_cep": 8.485,
+        "fricative_hf": -0.604,
+        "fricative_air": -4.308,
+        "core_projection": 1.751,
+        "across_pair_db": -0.179,
+        "boundary_ms": 362.65,
+        "gap_ms": 336.0,
+        "breath_like_ms": 0.0,
+        "breath_level": -35.172,
+        "end_st": -1.929,
+        "raw_core_presence": -23.177,
+        "raw_vowel_presence": -22.332,
+        "raw_core_air": -36.699,
+        "raw_vowel_air": -36.088,
+        "raw_fricative_air": -4.32,
+        "raw_core_hf": -30.686,
+        "raw_vowel_hf": -29.607,
+        "raw_fricative_hf": -0.567,
+        "raw_core_floor": -34.552,
+        "raw_vowel_floor": -33.855,
+        "raw_core_contrast": 9.603,
+        "raw_vowel_contrast": 9.983,
+        "raw_core_rough": 2.51,
+        "raw_vowel_rough": 2.345,
+        "raw_core_texture": 3.487,
+        "raw_vowel_texture": 3.521,
+        "raw_core_level": 29.075,
+        "raw_vowel_level": 27.848,
+        "raw_fricative_level": 19.702
+      },
+      "per_pair": [
+        {
+          "seconds": [
+            1.579,
+            1.621
+          ],
+          "end_st": [
+            -10.717,
+            -9.511
+          ],
+          "gap_ms": [
+            null,
+            null
+          ],
+          "breath_like_ms": [
+            null,
+            null
+          ]
+        },
+        {
+          "seconds": [
+            1.611,
+            1.675
+          ],
+          "end_st": [
+            -2.521,
+            -3.799
+          ],
+          "gap_ms": [
+            298.7,
+            394.7
+          ],
+          "breath_like_ms": [
+            0.0,
+            10.7
+          ]
+        },
+        {
+          "seconds": [
+            1.611,
+            1.824
+          ],
+          "end_st": [
+            -0.343,
+            -10.431
+          ],
+          "gap_ms": [
+            53.3,
+            373.3
+          ],
+          "breath_like_ms": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "seconds": [
+            1.333,
+            1.323
+          ],
+          "end_st": [
+            -1.337,
+            0.027
+          ],
+          "gap_ms": [
+            null,
+            null
+          ],
+          "breath_like_ms": [
+            null,
+            null
+          ]
+        }
+      ],
+      "paired": {
+        "core_hnr": [
+          0.051,
+          8,
+          0,
+          8
+        ],
+        "core_off": [
+          0.016,
+          5,
+          3,
+          8
+        ],
+        "core_f0": [
+          0.033,
+          5,
+          3,
+          8
+        ],
+        "core_air": [
+          -1.582,
+          0,
+          8,
+          8
+        ],
+        "core_floor": [
+          -0.86,
+          0,
+          8,
+          8
+        ],
+        "core_2_4": [
+          0.049,
+          6,
+          2,
+          8
+        ],
+        "core_projection": [
+          0.003,
+          4,
+          4,
+          8
+        ],
+        "core_weak_pct": [
+          0.0,
+          0,
+          1,
+          8
+        ],
+        "vowel_hnr": [
+          0.003,
+          4,
+          4,
+          8
+        ],
+        "vowel_off": [
+          0.021,
+          4,
+          3,
+          8
+        ],
+        "vowel_weak_pct": [
+          0.0,
+          0,
+          1,
+          8
+        ],
+        "fricative_hf": [
+          0.001,
+          3,
+          2,
+          5
+        ],
+        "fricative_air": [
+          0.017,
+          3,
+          2,
+          5
+        ],
+        "raw_core_contrast": [
+          0.0,
+          2,
+          3,
+          8
+        ],
+        "raw_core_rough": [
+          0.0,
+          0,
+          0,
+          8
+        ],
+        "raw_core_texture": [
+          0.0,
+          0,
+          0,
+          8
+        ],
+        "raw_core_floor": [
+          -0.638,
+          0,
+          8,
+          8
+        ],
+        "breath_like_ms": [
+          0.0,
+          0,
+          0,
+          4
+        ],
+        "gap_ms": [
+          0.0,
+          0,
+          0,
+          4
+        ]
+      },
+      "paired_after_pilot": {
+        "core_hnr": [
+          0.037,
+          6,
+          0,
+          6
+        ],
+        "core_off": [
+          -0.032,
+          3,
+          3,
+          6
+        ],
+        "core_f0": [
+          0.007,
+          3,
+          3,
+          6
+        ],
+        "core_air": [
+          -1.595,
+          0,
+          6,
+          6
+        ],
+        "core_floor": [
+          -0.796,
+          0,
+          6,
+          6
+        ],
+        "core_2_4": [
+          0.06,
+          4,
+          2,
+          6
+        ],
+        "core_projection": [
+          0.009,
+          4,
+          2,
+          6
+        ],
+        "core_weak_pct": [
+          0.0,
+          0,
+          1,
+          6
+        ],
+        "vowel_hnr": [
+          0.003,
+          3,
+          3,
+          6
+        ],
+        "vowel_off": [
+          0.021,
+          3,
+          2,
+          6
+        ],
+        "vowel_weak_pct": [
+          0.0,
+          0,
+          1,
+          6
+        ],
+        "fricative_hf": [
+          -0.011,
+          1,
+          2,
+          3
+        ],
+        "fricative_air": [
+          0.017,
+          2,
+          1,
+          3
+        ],
+        "raw_core_contrast": [
+          -0.054,
+          2,
+          3,
+          6
+        ],
+        "raw_core_rough": [
+          0.0,
+          0,
+          0,
+          6
+        ],
+        "raw_core_texture": [
+          0.0,
+          0,
+          0,
+          6
+        ],
+        "raw_core_floor": [
+          -0.614,
+          0,
+          6,
+          6
+        ],
+        "breath_like_ms": [
+          0.0,
+          0,
+          0,
+          4
+        ],
+        "gap_ms": [
+          0.0,
+          0,
+          0,
+          4
+        ]
+      }
+    },
+    "playful_corrected": {
+      "count": 8,
+      "aligned": 8,
+      "medians": {
+        "seconds": 1.611,
+        "fit": 0.851,
+        "core_hnr": 10.402,
+        "core_off": -13.332,
+        "core_weak_pct": 3.878,
+        "core_f0": 286.436,
+        "core_air": -35.7,
+        "core_2_4": -21.403,
+        "core_floor": -36.087,
+        "core_cep": 9.375,
+        "vowel_n": 33.0,
+        "fricative_n": 1.5,
+        "vowel_weak_pct": 1.316,
+        "vowel_hnr": 9.268,
+        "vowel_off": -13.785,
+        "vowel_f0": 279.7,
+        "vowel_2_4": -21.499,
+        "vowel_air": -34.82,
+        "vowel_floor": -34.843,
+        "vowel_cep": 9.202,
+        "fricative_hf": -5.627,
+        "fricative_air": -17.923,
+        "core_projection": 1.87,
+        "across_pair_db": -0.345,
+        "boundary_ms": 362.65,
+        "gap_ms": 330.65,
+        "breath_like_ms": 0.0,
+        "breath_level": -35.023,
+        "end_st": -3.591,
+        "raw_core_presence": -23.188,
+        "raw_vowel_presence": -22.588,
+        "raw_core_air": -36.698,
+        "raw_vowel_air": -35.936,
+        "raw_fricative_air": -17.965,
+        "raw_core_hf": -30.018,
+        "raw_vowel_hf": -29.246,
+        "raw_fricative_hf": -5.991,
+        "raw_core_floor": -33.958,
+        "raw_vowel_floor": -33.291,
+        "raw_core_contrast": 11.128,
+        "raw_vowel_contrast": 9.691,
+        "raw_core_rough": 2.761,
+        "raw_vowel_rough": 2.492,
+        "raw_core_texture": 4.176,
+        "raw_vowel_texture": 3.471,
+        "raw_core_level": 28.843,
+        "raw_vowel_level": 27.35,
+        "raw_fricative_level": 21.15
+      },
+      "recognition": {
+        "errors": 6,
+        "words": 34,
+        "timbre": 0.493,
+        "timbre_count": 7
+      },
+      "recognition_after_pilot": {
+        "errors": 6,
+        "words": 26,
+        "timbre": 0.473,
+        "timbre_count": 5
+      },
+      "after_pilot": {
+        "seconds": 1.611,
+        "fit": 0.851,
+        "core_hnr": 10.133,
+        "core_off": -12.979,
+        "core_weak_pct": 3.267,
+        "core_f0": 286.436,
+        "core_air": -35.453,
+        "core_2_4": -21.541,
+        "core_floor": -36.454,
+        "core_cep": 9.169,
+        "vowel_n": 36.5,
+        "fricative_n": 0.5,
+        "vowel_weak_pct": 4.974,
+        "vowel_hnr": 10.189,
+        "vowel_off": -13.785,
+        "vowel_f0": 301.331,
+        "vowel_2_4": -21.758,
+        "vowel_air": -34.929,
+        "vowel_floor": -35.269,
+        "vowel_cep": 9.14,
+        "fricative_hf": -0.61,
+        "fricative_air": -4.31,
+        "core_projection": 1.929,
+        "across_pair_db": -0.345,
+        "boundary_ms": 362.65,
+        "gap_ms": 330.65,
+        "breath_like_ms": 0.0,
+        "breath_level": -35.023,
+        "end_st": -2.982,
+        "raw_core_presence": -23.412,
+        "raw_vowel_presence": -22.539,
+        "raw_core_air": -36.698,
+        "raw_vowel_air": -36.088,
+        "raw_fricative_air": -4.32,
+        "raw_core_hf": -30.685,
+        "raw_vowel_hf": -29.607,
+        "raw_fricative_hf": -0.567,
+        "raw_core_floor": -34.552,
+        "raw_vowel_floor": -33.854,
+        "raw_core_contrast": 10.945,
+        "raw_vowel_contrast": 11.685,
+        "raw_core_rough": 2.779,
+        "raw_vowel_rough": 2.589,
+        "raw_core_texture": 4.061,
+        "raw_vowel_texture": 4.104,
+        "raw_core_level": 29.073,
+        "raw_vowel_level": 27.848,
+        "raw_fricative_level": 19.702
+      },
+      "per_pair": [
+        {
+          "seconds": [
+            1.579,
+            1.621
+          ],
+          "end_st": [
+            -10.239,
+            -9.33
+          ],
+          "gap_ms": [
+            null,
+            null
+          ],
+          "breath_like_ms": [
+            null,
+            null
+          ]
+        },
+        {
+          "seconds": [
+            1.611,
+            1.675
+          ],
+          "end_st": [
+            -2.541,
+            -3.758
+          ],
+          "gap_ms": [
+            288.0,
+            394.7
+          ],
+          "breath_like_ms": [
+            0.0,
+            10.7
+          ]
+        },
+        {
+          "seconds": [
+            1.611,
+            1.824
+          ],
+          "end_st": [
+            -0.356,
+            -10.308
+          ],
+          "gap_ms": [
+            42.7,
+            373.3
+          ],
+          "breath_like_ms": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "seconds": [
+            1.333,
+            1.323
+          ],
+          "end_st": [
+            -3.424,
+            0.017
+          ],
+          "gap_ms": [
+            null,
+            null
+          ],
+          "breath_like_ms": [
+            null,
+            null
+          ]
+        }
+      ],
+      "paired": {
+        "core_hnr": [
+          0.611,
+          8,
+          0,
+          8
+        ],
+        "core_off": [
+          -1.201,
+          0,
+          8,
+          8
+        ],
+        "core_f0": [
+          -0.254,
+          3,
+          5,
+          8
+        ],
+        "core_air": [
+          -1.186,
+          0,
+          8,
+          8
+        ],
+        "core_floor": [
+          -0.627,
+          0,
+          8,
+          8
+        ],
+        "core_2_4": [
+          -0.146,
+          1,
+          6,
+          8
+        ],
+        "core_projection": [
+          0.159,
+          8,
+          0,
+          8
+        ],
+        "core_weak_pct": [
+          -1.325,
+          0,
+          5,
+          8
+        ],
+        "vowel_hnr": [
+          0.661,
+          7,
+          1,
+          8
+        ],
+        "vowel_off": [
+          -1.111,
+          0,
+          8,
+          8
+        ],
+        "vowel_weak_pct": [
+          0.0,
+          0,
+          3,
+          8
+        ],
+        "fricative_hf": [
+          0.0,
+          2,
+          2,
+          5
+        ],
+        "fricative_air": [
+          0.003,
+          3,
+          2,
+          5
+        ],
+        "raw_core_contrast": [
+          1.399,
+          8,
+          0,
+          8
+        ],
+        "raw_core_rough": [
+          0.278,
+          8,
+          0,
+          8
+        ],
+        "raw_core_texture": [
+          0.586,
+          8,
+          0,
+          8
+        ],
+        "raw_core_floor": [
+          -0.638,
+          0,
+          8,
+          8
+        ],
+        "breath_like_ms": [
+          0.0,
+          0,
+          0,
+          4
+        ],
+        "gap_ms": [
+          -5.3,
+          0,
+          2,
+          4
+        ]
+      },
+      "paired_after_pilot": {
+        "core_hnr": [
+          0.53,
+          6,
+          0,
+          6
+        ],
+        "core_off": [
+          -1.201,
+          0,
+          6,
+          6
+        ],
+        "core_f0": [
+          -0.037,
+          3,
+          3,
+          6
+        ],
+        "core_air": [
+          -1.186,
+          0,
+          6,
+          6
+        ],
+        "core_floor": [
+          -0.438,
+          0,
+          6,
+          6
+        ],
+        "core_2_4": [
+          -0.146,
+          1,
+          5,
+          6
+        ],
+        "core_projection": [
+          0.178,
+          6,
+          0,
+          6
+        ],
+        "core_weak_pct": [
+          -0.568,
+          0,
+          3,
+          6
+        ],
+        "vowel_hnr": [
+          0.568,
+          5,
+          1,
+          6
+        ],
+        "vowel_off": [
+          -1.111,
+          0,
+          6,
+          6
+        ],
+        "vowel_weak_pct": [
+          0.0,
+          0,
+          2,
+          6
+        ],
+        "fricative_hf": [
+          -0.016,
+          0,
+          2,
+          3
+        ],
+        "fricative_air": [
+          -0.006,
+          1,
+          2,
+          3
+        ],
+        "raw_core_contrast": [
+          1.358,
+          6,
+          0,
+          6
+        ],
+        "raw_core_rough": [
+          0.3,
+          6,
+          0,
+          6
+        ],
+        "raw_core_texture": [
+          0.578,
+          6,
+          0,
+          6
+        ],
+        "raw_core_floor": [
+          -0.613,
+          0,
+          6,
+          6
+        ],
+        "breath_like_ms": [
+          0.0,
+          0,
+          0,
+          4
+        ],
+        "gap_ms": [
+          -5.3,
+          0,
+          2,
+          4
+        ]
+      }
+    },
+    "playful_selective": {
+      "count": 8,
+      "aligned": 8,
+      "medians": {
+        "seconds": 1.611,
+        "fit": 0.851,
+        "core_hnr": 10.04,
+        "core_off": -12.509,
+        "core_weak_pct": 6.227,
+        "core_f0": 287.569,
+        "core_air": -35.208,
+        "core_2_4": -21.295,
+        "core_floor": -35.93,
+        "core_cep": 9.027,
+        "vowel_n": 33.0,
+        "fricative_n": 1.5,
+        "vowel_weak_pct": 1.316,
+        "vowel_hnr": 8.939,
+        "vowel_off": -13.143,
+        "vowel_f0": 280.442,
+        "vowel_2_4": -22.582,
+        "vowel_air": -34.376,
+        "vowel_floor": -34.678,
+        "vowel_cep": 8.549,
+        "fricative_hf": -5.633,
+        "fricative_air": -17.923,
+        "core_projection": 1.78,
+        "across_pair_db": -0.438,
+        "boundary_ms": 362.65,
+        "gap_ms": 330.65,
+        "breath_like_ms": 0.0,
+        "breath_level": -35.142,
+        "end_st": -3.139,
+        "raw_core_presence": -22.811,
+        "raw_vowel_presence": -22.588,
+        "raw_core_air": -35.865,
+        "raw_vowel_air": -35.44,
+        "raw_fricative_air": -17.965,
+        "raw_core_hf": -29.924,
+        "raw_vowel_hf": -29.088,
+        "raw_fricative_hf": -5.991,
+        "raw_core_floor": -33.594,
+        "raw_vowel_floor": -33.169,
+        "raw_core_contrast": 10.393,
+        "raw_vowel_contrast": 9.287,
+        "raw_core_rough": 2.637,
+        "raw_vowel_rough": 2.492,
+        "raw_core_texture": 3.763,
+        "raw_vowel_texture": 3.397,
+        "raw_core_level": 28.843,
+        "raw_vowel_level": 27.35,
+        "raw_fricative_level": 21.15
+      },
+      "recognition": {
+        "errors": 5,
+        "words": 34,
+        "timbre": 0.48,
+        "timbre_count": 7
+      },
+      "recognition_after_pilot": {
+        "errors": 5,
+        "words": 26,
+        "timbre": 0.48,
+        "timbre_count": 5
+      },
+      "after_pilot": {
+        "seconds": 1.611,
+        "fit": 0.851,
+        "core_hnr": 9.851,
+        "core_off": -11.979,
+        "core_weak_pct": 4.877,
+        "core_f0": 287.569,
+        "core_air": -35.112,
+        "core_2_4": -21.601,
+        "core_floor": -36.256,
+        "core_cep": 8.879,
+        "vowel_n": 36.5,
+        "fricative_n": 0.5,
+        "vowel_weak_pct": 3.755,
+        "vowel_hnr": 9.57,
+        "vowel_off": -13.451,
+        "vowel_f0": 303.015,
+        "vowel_2_4": -21.277,
+        "vowel_air": -34.633,
+        "vowel_floor": -35.326,
+        "vowel_cep": 8.549,
+        "fricative_hf": -0.61,
+        "fricative_air": -4.305,
+        "core_projection": 1.824,
+        "across_pair_db": -0.232,
+        "boundary_ms": 362.65,
+        "gap_ms": 330.65,
+        "breath_like_ms": 0.0,
+        "breath_level": -35.142,
+        "end_st": -1.912,
+        "raw_core_presence": -23.345,
+        "raw_vowel_presence": -22.369,
+        "raw_core_air": -35.865,
+        "raw_vowel_air": -35.522,
+        "raw_fricative_air": -4.32,
+        "raw_core_hf": -30.586,
+        "raw_vowel_hf": -29.53,
+        "raw_fricative_hf": -0.567,
+        "raw_core_floor": -34.197,
+        "raw_vowel_floor": -33.811,
+        "raw_core_contrast": 10.302,
+        "raw_vowel_contrast": 10.63,
+        "raw_core_rough": 2.668,
+        "raw_vowel_rough": 2.558,
+        "raw_core_texture": 3.712,
+        "raw_vowel_texture": 3.771,
+        "raw_core_level": 29.073,
+        "raw_vowel_level": 27.848,
+        "raw_fricative_level": 19.702
+      },
+      "per_pair": [
+        {
+          "seconds": [
+            1.579,
+            1.621
+          ],
+          "end_st": [
+            -10.478,
+            -9.508
+          ],
+          "gap_ms": [
+            null,
+            null
+          ],
+          "breath_like_ms": [
+            null,
+            null
+          ]
+        },
+        {
+          "seconds": [
+            1.611,
+            1.675
+          ],
+          "end_st": [
+            -2.506,
+            -3.773
+          ],
+          "gap_ms": [
+            288.0,
+            394.7
+          ],
+          "breath_like_ms": [
+            0.0,
+            10.7
+          ]
+        },
+        {
+          "seconds": [
+            1.611,
+            1.824
+          ],
+          "end_st": [
+            -0.349,
+            -10.447
+          ],
+          "gap_ms": [
+            53.3,
+            373.3
+          ],
+          "breath_like_ms": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "seconds": [
+            1.333,
+            1.323
+          ],
+          "end_st": [
+            -1.318,
+            0.022
+          ],
+          "gap_ms": [
+            null,
+            null
+          ],
+          "breath_like_ms": [
+            null,
+            null
+          ]
+        }
+      ],
+      "paired": {
+        "core_hnr": [
+          0.364,
+          8,
+          0,
+          8
+        ],
+        "core_off": [
+          -0.345,
+          2,
+          6,
+          8
+        ],
+        "core_f0": [
+          0.002,
+          4,
+          4,
+          8
+        ],
+        "core_air": [
+          -0.754,
+          0,
+          8,
+          8
+        ],
+        "core_floor": [
+          -0.4,
+          1,
+          7,
+          8
+        ],
+        "core_2_4": [
+          -0.168,
+          2,
+          6,
+          8
+        ],
+        "core_projection": [
+          0.057,
+          8,
+          0,
+          8
+        ],
+        "core_weak_pct": [
+          0.0,
+          0,
+          3,
+          8
+        ],
+        "vowel_hnr": [
+          0.219,
+          5,
+          2,
+          8
+        ],
+        "vowel_off": [
+          -0.656,
+          3,
+          5,
+          8
+        ],
+        "vowel_weak_pct": [
+          0.0,
+          0,
+          2,
+          8
+        ],
+        "fricative_hf": [
+          0.0,
+          2,
+          2,
+          5
+        ],
+        "fricative_air": [
+          0.015,
+          4,
+          1,
+          5
+        ],
+        "raw_core_contrast": [
+          0.645,
+          8,
+          0,
+          8
+        ],
+        "raw_core_rough": [
+          0.145,
+          8,
+          0,
+          8
+        ],
+        "raw_core_texture": [
+          0.193,
+          8,
+          0,
+          8
+        ],
+        "raw_core_floor": [
+          -0.301,
+          0,
+          8,
+          8
+        ],
+        "breath_like_ms": [
+          0.0,
+          0,
+          0,
+          4
+        ],
+        "gap_ms": [
+          0.0,
+          0,
+          1,
+          4
+        ]
+      },
+      "paired_after_pilot": {
+        "core_hnr": [
+          0.308,
+          6,
+          0,
+          6
+        ],
+        "core_off": [
+          -0.686,
+          1,
+          5,
+          6
+        ],
+        "core_f0": [
+          0.002,
+          3,
+          3,
+          6
+        ],
+        "core_air": [
+          -0.754,
+          0,
+          6,
+          6
+        ],
+        "core_floor": [
+          -0.293,
+          1,
+          5,
+          6
+        ],
+        "core_2_4": [
+          -0.198,
+          1,
+          5,
+          6
+        ],
+        "core_projection": [
+          0.066,
+          6,
+          0,
+          6
+        ],
+        "core_weak_pct": [
+          0.0,
+          0,
+          2,
+          6
+        ],
+        "vowel_hnr": [
+          0.133,
+          3,
+          2,
+          6
+        ],
+        "vowel_off": [
+          -0.797,
+          1,
+          5,
+          6
+        ],
+        "vowel_weak_pct": [
+          0.0,
+          0,
+          1,
+          6
+        ],
+        "fricative_hf": [
+          -0.016,
+          0,
+          2,
+          3
+        ],
+        "fricative_air": [
+          0.015,
+          2,
+          1,
+          3
+        ],
+        "raw_core_contrast": [
+          0.6,
+          6,
+          0,
+          6
+        ],
+        "raw_core_rough": [
+          0.125,
+          6,
+          0,
+          6
+        ],
+        "raw_core_texture": [
+          0.193,
+          6,
+          0,
+          6
+        ],
+        "raw_core_floor": [
+          -0.301,
+          0,
+          6,
+          6
+        ],
+        "breath_like_ms": [
+          0.0,
+          0,
+          0,
+          4
+        ],
+        "gap_ms": [
+          0.0,
+          0,
+          1,
+          4
+        ]
+      }
+    }
+  }
+}

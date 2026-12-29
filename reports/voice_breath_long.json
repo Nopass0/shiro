@@ -1,0 +1,310 @@
+{
+  "natural_timing": true,
+  "controls_then_code": {
+    "playful": [
+      1.0,
+      1.0
+    ],
+    "less_code": [
+      1.0,
+      0.6
+    ]
+  },
+  "sha256": "2fd163ac8434a4d18f832920e707b5ce9aaa23bb6eecd713fa76ab0e79d15627",
+  "standard_playful": {
+    "playful": {
+      "medians": {
+        "errors": 1.0,
+        "words": 8.0,
+        "timbre": 0.622,
+        "within": 0.599,
+        "hnr_db": 10.517,
+        "hnr_p10_db": 5.505,
+        "weak_core_pct": 1.104,
+        "interharmonic_db": -12.603,
+        "cepstral_peak_db": 8.837,
+        "vowel_hf_floor_db": -36.467,
+        "vowel_2_4k_db": -23.117,
+        "vowel_8_12k_db": -36.584,
+        "sibilant_hf_p90_db": -13.442,
+        "f0_hz": 269.726,
+        "span_st": 9.964,
+        "wobble_p90_cents": 19.73,
+        "pause_pct": 13.375,
+        "short_dip_count": 0.0,
+        "clipped_pct": 0.0,
+        "raw_2_4": -20.303,
+        "raw_8_11": -33.056,
+        "raw_4_10": -26.8,
+        "seconds": 3.109
+      },
+      "paired_vs_playful": {
+        "f0_hz": [
+          0.0,
+          0,
+          0,
+          20
+        ],
+        "span_st": [
+          0.0,
+          0,
+          0,
+          20
+        ],
+        "hnr_db": [
+          0.0,
+          0,
+          0,
+          20
+        ],
+        "hnr_p10_db": [
+          0.0,
+          0,
+          0,
+          20
+        ],
+        "weak_core_pct": [
+          0.0,
+          0,
+          0,
+          20
+        ],
+        "interharmonic_db": [
+          0.0,
+          0,
+          0,
+          20
+        ],
+        "vowel_hf_floor_db": [
+          0.0,
+          0,
+          0,
+          20
+        ],
+        "vowel_2_4k_db": [
+          0.0,
+          0,
+          0,
+          20
+        ],
+        "vowel_8_12k_db": [
+          0.0,
+          0,
+          0,
+          20
+        ],
+        "sibilant_hf_p90_db": [
+          0.0,
+          0,
+          0,
+          20
+        ],
+        "cepstral_peak_db": [
+          0.0,
+          0,
+          0,
+          20
+        ],
+        "pause_pct": [
+          0.0,
+          0,
+          0,
+          20
+        ],
+        "raw_2_4": [
+          0.0,
+          0,
+          0,
+          20
+        ],
+        "raw_8_11": [
+          0.0,
+          0,
+          0,
+          20
+        ],
+        "raw_4_10": [
+          0.0,
+          0,
+          0,
+          20
+        ]
+      },
+      "errors": 17,
+      "words": 164,
+      "paired_recognition": {
+        "errors": [
+          0.0,
+          0,
+          0,
+          20
+        ],
+        "timbre": [
+          0.0,
+          0,
+          0,
+          19
+        ],
+        "within": [
+          0.0,
+          0,
+          0,
+          12
+        ],
+        "seconds": [
+          0.0,
+          0,
+          0,
+          20
+        ]
+      }
+    },
+    "less_code": {
+      "medians": {
+        "errors": 1.0,
+        "words": 8.0,
+        "timbre": 0.614,
+        "within": 0.654,
+        "hnr_db": 10.452,
+        "hnr_p10_db": 5.706,
+        "weak_core_pct": 0.663,
+        "interharmonic_db": -13.025,
+        "cepstral_peak_db": 9.349,
+        "vowel_hf_floor_db": -37.184,
+        "vowel_2_4k_db": -21.612,
+        "vowel_8_12k_db": -38.409,
+        "sibilant_hf_p90_db": -17.252,
+        "f0_hz": 269.683,
+        "span_st": 9.858,
+        "wobble_p90_cents": 19.256,
+        "pause_pct": 13.606,
+        "short_dip_count": 0.0,
+        "clipped_pct": 0.0,
+        "raw_2_4": -20.038,
+        "raw_8_11": -35.871,
+        "raw_4_10": -27.71,
+        "seconds": 3.104
+      },
+      "paired_vs_playful": {
+        "f0_hz": [
+          -2.354,
+          6,
+          14,
+          20
+        ],
+        "span_st": [
+          0.031,
+          11,
+          9,
+          20
+        ],
+        "hnr_db": [
+          0.043,
+          11,
+          9,
+          20
+        ],
+        "hnr_p10_db": [
+          0.133,
+          14,
+          6,
+          20
+        ],
+        "weak_core_pct": [
+          -0.027,
+          6,
+          11,
+          20
+        ],
+        "interharmonic_db": [
+          -0.499,
+          5,
+          15,
+          20
+        ],
+        "vowel_hf_floor_db": [
+          -0.879,
+          3,
+          17,
+          20
+        ],
+        "vowel_2_4k_db": [
+          0.82,
+          19,
+          1,
+          20
+        ],
+        "vowel_8_12k_db": [
+          -2.004,
+          0,
+          20,
+          20
+        ],
+        "sibilant_hf_p90_db": [
+          -2.063,
+          3,
+          17,
+          20
+        ],
+        "cepstral_peak_db": [
+          0.374,
+          16,
+          4,
+          20
+        ],
+        "pause_pct": [
+          -0.152,
+          7,
+          12,
+          20
+        ],
+        "raw_2_4": [
+          0.393,
+          14,
+          6,
+          20
+        ],
+        "raw_8_11": [
+          -2.593,
+          0,
+          20,
+          20
+        ],
+        "raw_4_10": [
+          -0.765,
+          2,
+          18,
+          20
+        ]
+      },
+      "errors": 15,
+      "words": 164,
+      "paired_recognition": {
+        "errors": [
+          0.0,
+          3,
+          3,
+          20
+        ],
+        "timbre": [
+          -0.012,
+          8,
+          11,
+          19
+        ],
+        "within": [
+          0.011,
+          6,
+          6,
+          12
+        ],
+        "seconds": [
+          0.0,
+          7,
+          9,
+          20
+        ]
+      }
+    }
+  }
+}

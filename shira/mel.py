@@ -102,10 +102,31 @@ def stretch(d):
     return i, a.astype(np.float32)
 
 
-def durations(pred, hints, scale=1.0):
+def durations(pred, hints, scale=1.0, *, text=None, phrasing=0.0):
     """Use a rounded cumulative clock to avoid systematic timing drift."""
     raw = np.clip(np.expm1(np.clip(np.asarray(pred).reshape(-1) + 2, 0, 4.2)), 0, 62)
     d = np.clip(raw * scale, np.where(hints[:, 0], 2, 0), 64)
+    if phrasing:
+        s = text.replace("+", "")
+        if len(s) != len(d) or not 0.0 <= phrasing <= 1.0:
+            raise ValueError("bad phrasing")
+        # Compress only the tail. Keep the learned division of a pause between
+        # its punctuation token and the following whitespace.
+        for i, ch in enumerate(s):
+            j = i + 1
+            if ch in ".,!?:" and j < len(s):
+                if s[j] == " ":
+                    j += 1
+                knee, slope = (11, 0.31) if ch in ",:" else (22, 0.45)
+            elif ch == " " and i and s[i - 1].isalpha():
+                knee, slope = 8, 0.48
+            elif ch in "жшщфс":
+                knee, slope = 14, 0.32
+            else:
+                continue
+            length = d[i:j].sum()
+            if length > knee:
+                d[i:j] *= 1 - phrasing * (1 - slope) * (1 - knee / length)
     return np.diff(np.rint(np.cumsum(d)), prepend=0).astype(np.int64)
 
 
@@ -230,7 +251,11 @@ class Synth:
             d = d.numpy()
         else:
             x, d = self.enc.run(None, args)
-        spans = durations(d, hints, cfg["rate"]) if timing is None else timing
+        spans = (
+            durations(d, hints, cfg["rate"], text=s, phrasing=cfg.get("phrasing", 0.0))
+            if timing is None
+            else timing
+        )
         i, a = stretch(spans)
         n = len(i)
         if not 2 <= n <= 2048:

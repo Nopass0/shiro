@@ -1,0 +1,500 @@
+{
+  "mel_frame_hz": 93.75,
+  "reference_count": 12,
+  "ref_body_cosines": [
+    0.9314,
+    0.8751,
+    0.8647
+  ],
+  "template_db": 0.34873,
+  "groups": {
+    "sound": {
+      "count": 26,
+      "mel_body_db": 0.02348,
+      "mel_body_coherence": 0.002,
+      "reanalysis_body_db": 0.02348,
+      "reanalysis_body_coherence": 0.002,
+      "mel_hf_db": 0.01277,
+      "mel_hf_coherence": 0.0046,
+      "reanalysis_hf_db": 0.01277,
+      "reanalysis_hf_coherence": 0.0046,
+      "mel_air_db": 0.00716,
+      "mel_air_coherence": -0.018,
+      "reanalysis_air_db": 0.00716,
+      "reanalysis_air_coherence": -0.018,
+      "pcm_23_db": 0.11911,
+      "pcm_23_coherence": 0.0987,
+      "pcm_46_db": 0.08878,
+      "pcm_46_coherence": 0.1234,
+      "pcm_70_db": 0.04835,
+      "pcm_70_coherence": 0.0694
+    },
+    "teacher": {
+      "count": 8,
+      "mel_body_db": 0.05322,
+      "mel_body_coherence": -0.0362,
+      "reanalysis_body_db": 0.07123,
+      "reanalysis_body_coherence": 0.0084,
+      "mel_hf_db": 0.05378,
+      "mel_hf_coherence": -0.0063,
+      "reanalysis_hf_db": 0.06797,
+      "reanalysis_hf_coherence": 0.1369,
+      "mel_air_db": 0.01954,
+      "mel_air_coherence": -0.0529,
+      "reanalysis_air_db": 0.01845,
+      "reanalysis_air_coherence": -0.0478,
+      "pcm_23_db": 0.23284,
+      "pcm_23_coherence": 0.044,
+      "pcm_46_db": 0.15196,
+      "pcm_46_coherence": 0.065,
+      "pcm_70_db": 0.0931,
+      "pcm_70_coherence": 0.0688
+    },
+    "neutral": {
+      "count": 8,
+      "mel_body_db": 0.48723,
+      "mel_body_coherence": 0.909,
+      "reanalysis_body_db": 0.11914,
+      "reanalysis_body_coherence": 0.2287,
+      "mel_hf_db": 0.30452,
+      "mel_hf_coherence": 0.8168,
+      "reanalysis_hf_db": 0.13206,
+      "reanalysis_hf_coherence": 0.5297,
+      "mel_air_db": 0.33903,
+      "mel_air_coherence": 0.8748,
+      "reanalysis_air_db": 0.16405,
+      "reanalysis_air_coherence": 0.7435,
+      "pcm_23_db": 0.24172,
+      "pcm_23_coherence": 0.1752,
+      "pcm_46_db": 0.21427,
+      "pcm_46_coherence": 0.2363,
+      "pcm_70_db": 0.08045,
+      "pcm_70_coherence": 0.0897,
+      "medians": {
+        "hnr_db": 11.487,
+        "hnr_p10_db": 5.236,
+        "weak_core_pct": 3.675,
+        "interharmonic_db": -12.96,
+        "cepstral_peak_db": 9.5,
+        "f0_hz": 246.766,
+        "span_st": 6.04,
+        "vowel_hf_floor_db": -37.409,
+        "vowel_2_4k_db": -21.386,
+        "vowel_8_12k_db": -39.543
+      }
+    },
+    "neutral_correct": {
+      "count": 8,
+      "mel_body_db": 0.1951,
+      "mel_body_coherence": 0.5905,
+      "reanalysis_body_db": 0.08014,
+      "reanalysis_body_coherence": 0.0608,
+      "mel_hf_db": 0.2395,
+      "mel_hf_coherence": 0.7252,
+      "reanalysis_hf_db": 0.0966,
+      "reanalysis_hf_coherence": 0.3578,
+      "mel_air_db": 0.31448,
+      "mel_air_coherence": 0.8407,
+      "reanalysis_air_db": 0.14958,
+      "reanalysis_air_coherence": 0.7066,
+      "pcm_23_db": 0.25341,
+      "pcm_23_coherence": 0.1824,
+      "pcm_46_db": 0.20598,
+      "pcm_46_coherence": 0.2193,
+      "pcm_70_db": 0.08754,
+      "pcm_70_coherence": 0.0998,
+      "medians": {
+        "hnr_db": 11.573,
+        "hnr_p10_db": 5.277,
+        "weak_core_pct": 3.373,
+        "interharmonic_db": -12.97,
+        "cepstral_peak_db": 9.506,
+        "f0_hz": 246.584,
+        "span_st": 5.934,
+        "vowel_hf_floor_db": -37.442,
+        "vowel_2_4k_db": -21.391,
+        "vowel_8_12k_db": -39.58
+      },
+      "paired_change": {
+        "hnr_db": [
+          0.148,
+          7,
+          1,
+          8
+        ],
+        "hnr_p10_db": [
+          -0.031,
+          3,
+          5,
+          8
+        ],
+        "weak_core_pct": [
+          0.0,
+          2,
+          3,
+          8
+        ],
+        "interharmonic_db": [
+          -0.036,
+          3,
+          5,
+          8
+        ],
+        "cepstral_peak_db": [
+          0.035,
+          5,
+          3,
+          8
+        ],
+        "f0_hz": [
+          -0.078,
+          4,
+          4,
+          8
+        ],
+        "span_st": [
+          0.006,
+          4,
+          4,
+          8
+        ],
+        "vowel_hf_floor_db": [
+          -0.032,
+          2,
+          6,
+          8
+        ],
+        "vowel_2_4k_db": [
+          -0.175,
+          2,
+          6,
+          8
+        ],
+        "vowel_8_12k_db": [
+          -0.014,
+          4,
+          4,
+          8
+        ]
+      }
+    },
+    "neutral_wrong": {
+      "count": 8,
+      "mel_body_db": 0.91434,
+      "mel_body_coherence": 0.9728,
+      "reanalysis_body_db": 0.16449,
+      "reanalysis_body_coherence": 0.4094,
+      "mel_hf_db": 0.51063,
+      "mel_hf_coherence": 0.9287,
+      "reanalysis_hf_db": 0.18996,
+      "reanalysis_hf_coherence": 0.7129,
+      "mel_air_db": 0.56515,
+      "mel_air_coherence": 0.952,
+      "reanalysis_air_db": 0.20488,
+      "reanalysis_air_coherence": 0.8295,
+      "pcm_23_db": 0.23356,
+      "pcm_23_coherence": 0.1557,
+      "pcm_46_db": 0.27638,
+      "pcm_46_coherence": 0.3846,
+      "pcm_70_db": 0.08412,
+      "pcm_70_coherence": 0.0887,
+      "medians": {
+        "hnr_db": 11.335,
+        "hnr_p10_db": 5.123,
+        "weak_core_pct": 2.871,
+        "interharmonic_db": -12.903,
+        "cepstral_peak_db": 9.433,
+        "f0_hz": 247.017,
+        "span_st": 5.973,
+        "vowel_hf_floor_db": -37.381,
+        "vowel_2_4k_db": -21.092,
+        "vowel_8_12k_db": -39.538
+      },
+      "paired_change": {
+        "hnr_db": [
+          0.022,
+          4,
+          3,
+          8
+        ],
+        "hnr_p10_db": [
+          -0.026,
+          3,
+          5,
+          8
+        ],
+        "weak_core_pct": [
+          0.0,
+          1,
+          2,
+          8
+        ],
+        "interharmonic_db": [
+          0.045,
+          4,
+          4,
+          8
+        ],
+        "cepstral_peak_db": [
+          -0.011,
+          3,
+          5,
+          8
+        ],
+        "f0_hz": [
+          0.132,
+          7,
+          1,
+          8
+        ],
+        "span_st": [
+          -0.018,
+          3,
+          5,
+          8
+        ],
+        "vowel_hf_floor_db": [
+          -0.009,
+          4,
+          4,
+          8
+        ],
+        "vowel_2_4k_db": [
+          0.197,
+          5,
+          3,
+          8
+        ],
+        "vowel_8_12k_db": [
+          0.051,
+          5,
+          3,
+          8
+        ]
+      }
+    },
+    "playful": {
+      "count": 8,
+      "mel_body_db": 0.48484,
+      "mel_body_coherence": 0.878,
+      "reanalysis_body_db": 0.10793,
+      "reanalysis_body_coherence": 0.1569,
+      "mel_hf_db": 0.31771,
+      "mel_hf_coherence": 0.8495,
+      "reanalysis_hf_db": 0.13612,
+      "reanalysis_hf_coherence": 0.5654,
+      "mel_air_db": 0.33452,
+      "mel_air_coherence": 0.8625,
+      "reanalysis_air_db": 0.15018,
+      "reanalysis_air_coherence": 0.6961,
+      "pcm_23_db": 0.23803,
+      "pcm_23_coherence": 0.1172,
+      "pcm_46_db": 0.2305,
+      "pcm_46_coherence": 0.1601,
+      "pcm_70_db": 0.04309,
+      "pcm_70_coherence": -0.0646,
+      "medians": {
+        "hnr_db": 9.476,
+        "hnr_p10_db": 2.387,
+        "weak_core_pct": 7.137,
+        "interharmonic_db": -12.172,
+        "cepstral_peak_db": 8.712,
+        "f0_hz": 289.649,
+        "span_st": 8.137,
+        "vowel_hf_floor_db": -35.344,
+        "vowel_2_4k_db": -21.242,
+        "vowel_8_12k_db": -34.417
+      }
+    },
+    "playful_correct": {
+      "count": 8,
+      "mel_body_db": 0.22934,
+      "mel_body_coherence": 0.6046,
+      "reanalysis_body_db": 0.07594,
+      "reanalysis_body_coherence": 0.044,
+      "mel_hf_db": 0.29574,
+      "mel_hf_coherence": 0.8267,
+      "reanalysis_hf_db": 0.1251,
+      "reanalysis_hf_coherence": 0.5449,
+      "mel_air_db": 0.35757,
+      "mel_air_coherence": 0.8723,
+      "reanalysis_air_db": 0.17022,
+      "reanalysis_air_coherence": 0.7814,
+      "pcm_23_db": 0.2322,
+      "pcm_23_coherence": 0.1291,
+      "pcm_46_db": 0.19154,
+      "pcm_46_coherence": 0.0933,
+      "pcm_70_db": 0.05694,
+      "pcm_70_coherence": -0.0039,
+      "medians": {
+        "hnr_db": 9.648,
+        "hnr_p10_db": 2.412,
+        "weak_core_pct": 6.585,
+        "interharmonic_db": -12.24,
+        "cepstral_peak_db": 8.703,
+        "f0_hz": 289.832,
+        "span_st": 8.04,
+        "vowel_hf_floor_db": -35.344,
+        "vowel_2_4k_db": -21.238,
+        "vowel_8_12k_db": -34.412
+      },
+      "paired_change": {
+        "hnr_db": [
+          0.08,
+          5,
+          3,
+          8
+        ],
+        "hnr_p10_db": [
+          -0.064,
+          3,
+          5,
+          8
+        ],
+        "weak_core_pct": [
+          0.0,
+          2,
+          2,
+          8
+        ],
+        "interharmonic_db": [
+          0.008,
+          4,
+          3,
+          8
+        ],
+        "cepstral_peak_db": [
+          -0.014,
+          4,
+          4,
+          8
+        ],
+        "f0_hz": [
+          -0.242,
+          3,
+          5,
+          8
+        ],
+        "span_st": [
+          0.165,
+          4,
+          4,
+          8
+        ],
+        "vowel_hf_floor_db": [
+          -0.053,
+          3,
+          5,
+          8
+        ],
+        "vowel_2_4k_db": [
+          0.003,
+          4,
+          4,
+          8
+        ],
+        "vowel_8_12k_db": [
+          0.006,
+          4,
+          4,
+          8
+        ]
+      }
+    },
+    "playful_wrong": {
+      "count": 8,
+      "mel_body_db": 0.90379,
+      "mel_body_coherence": 0.9619,
+      "reanalysis_body_db": 0.15636,
+      "reanalysis_body_coherence": 0.3433,
+      "mel_hf_db": 0.49704,
+      "mel_hf_coherence": 0.934,
+      "reanalysis_hf_db": 0.19101,
+      "reanalysis_hf_coherence": 0.7229,
+      "mel_air_db": 0.53326,
+      "mel_air_coherence": 0.9435,
+      "reanalysis_air_db": 0.18971,
+      "reanalysis_air_coherence": 0.7955,
+      "pcm_23_db": 0.23882,
+      "pcm_23_coherence": 0.113,
+      "pcm_46_db": 0.29976,
+      "pcm_46_coherence": 0.3131,
+      "pcm_70_db": 0.05039,
+      "pcm_70_coherence": -0.0491,
+      "medians": {
+        "hnr_db": 9.489,
+        "hnr_p10_db": 2.411,
+        "weak_core_pct": 5.854,
+        "interharmonic_db": -11.855,
+        "cepstral_peak_db": 8.664,
+        "f0_hz": 288.346,
+        "span_st": 8.281,
+        "vowel_hf_floor_db": -35.337,
+        "vowel_2_4k_db": -20.993,
+        "vowel_8_12k_db": -34.425
+      },
+      "paired_change": {
+        "hnr_db": [
+          0.002,
+          4,
+          4,
+          8
+        ],
+        "hnr_p10_db": [
+          0.006,
+          4,
+          4,
+          8
+        ],
+        "weak_core_pct": [
+          -0.044,
+          1,
+          4,
+          8
+        ],
+        "interharmonic_db": [
+          0.002,
+          4,
+          4,
+          8
+        ],
+        "cepstral_peak_db": [
+          -0.049,
+          1,
+          7,
+          8
+        ],
+        "f0_hz": [
+          -0.328,
+          2,
+          6,
+          8
+        ],
+        "span_st": [
+          0.056,
+          6,
+          2,
+          8
+        ],
+        "vowel_hf_floor_db": [
+          -0.02,
+          3,
+          5,
+          8
+        ],
+        "vowel_2_4k_db": [
+          0.027,
+          4,
+          4,
+          8
+        ],
+        "vowel_8_12k_db": [
+          0.067,
+          6,
+          2,
+          8
+        ]
+      }
+    }
+  }
+}

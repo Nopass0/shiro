@@ -1,0 +1,5276 @@
+{
+  "scope": "Local fixed synthetic speech at 24 kHz, one CPU thread. Development diagnostics only. No music, device, private recordings, training, PCM filters or remote services.",
+  "method": [
+    "Loaded DesktopVoice and the native streaming _emit. The adjusted variant uses the production onset cue, duration margins, isolated two-word introductions and stress fixes. The same controller settings are used on both graphs.",
+    "Seven development prompts. Three additional controls first synthesized after choosing the hooks and schedule candidate. These longer controls test non-regression, not broad generalization.",
+    "T-One greedy 16 kHz recognition after rational resampling. Case and punctuation insensitive, ё equals е. An optional second recognition pads 220 ms of silence only at the recognizer input.",
+    "Timing arrays are warm p50 and p95, interleaved variants. First is wall time to PCM. Required includes protection against later buffer starvation. CPU figures exclude scheduling delays. Signal and recognition checks are outside timers.",
+    "CAM++ cosine between concatenated synthetic prompts and the group's first condition is a relative consistency diagnostic. It does not establish identity or naturalness.",
+    "Sonorant HNR and weak-period metrics follow bench.voice_quality. Frication uses 20 ms Hann windows, 5 ms grid, 3.5 to 10.5 kHz at least 4 dB above 0.1 to 1.8 kHz for 20 ms. A drop requires at least 12 dB loss for up to 30 ms between two regions without strong voicing. No detected gaps does not rule out an audible defect.",
+    "Different styles and seeds of one text are correlated. Differences compare corresponding utterances. Alternative solver settings are diagnostics only."
+  ],
+  "threads": 1,
+  "timing_repeats": 3,
+  "affinity_count": 5,
+  "checkpoints": {
+    "current": "44069a7bec1383d13f0e3549b41d104f5b9a0f48f3d1a4f0a5e70b922e5196a5",
+    "earlier": "3a859ce93dbe7cac7c588589d8e8190670392e283e9e5d71c4537ee7f598cf3b"
+  },
+  "steps_temperature_schedule": {
+    "normal": [
+      4,
+      0.72,
+      1.0
+    ],
+    "cool": [
+      4,
+      0.6,
+      1.0
+    ],
+    "cold": [
+      4,
+      0.48,
+      1.0
+    ],
+    "warm": [
+      4,
+      0.84,
+      1.0
+    ],
+    "early": [
+      4,
+      0.72,
+      1.25
+    ],
+    "late": [
+      4,
+      0.72,
+      0.8
+    ],
+    "more": [
+      6,
+      0.72,
+      1.0
+    ]
+  },
+  "sha256": {
+    "bench/voice_articulation.py": "4548b6d0b683d432b7ea552be96a2f5d702ebd401f19b10e791f2e4d3bcc947b",
+    "bench/voice_quality.py": "d0028ba76bdbe4eb6e4f4e925d0fb9b5bee33f5ca5cfae377aeae701797cd826",
+    "bench/hearing.py": "1ca4637593267ab3d02b22fb00f78e006a158e4c3547b05422cbf9bda725ee42",
+    "bench/voice_continuity.py": "efa8f70fc8221ca4a3d86e872f5f362d1b21c10765a50d058f148a32d5007061",
+    "shira/articulation.py": "9ae4186ac0d68bab271564bfb0a169e1410029e5bb79151e136c7d54cd2e7715",
+    "shira/mel.py": "5282455aa88fa9a7bd7c108de1e430e77de3d7c352df6cde92a9d88c3c87ec04",
+    "shira/mel_sampler.py": "a72f194248b3865b45dcd3dc605e68873d0547240a59e91e6d63901b7a7ba162",
+    "shira/mel_stream.py": "0d02bc6a15b2864488a90288d99e620270c42d3aa52ff625fb43f5779e6ac60a",
+    "shira/hearing.py": "9a58a636e969e93f7bd80ff787c10e8c58aed5fc07769f98727e447ada1ab494",
+    "shira/vocos.py": "9257b7bd57712236ddf939cd1a42a503f0aa5c1e3ee7c56da9abaa78015116c1",
+    "shira/ru_front.py": "c7afbb5438c0b9a7fe76e1e9ee834cbd89472f3fce1132211cc6799db25097c1",
+    "shira/pronounce.py": "c68d7231e94d420461da392a6e3b223f90935e66ec0669de50a182e5e0810245",
+    ".local/models/tone.onnx": "707e4a282d5036304a0b8603ad83945840c3075f53c49911ef88c19bcc5a7d52",
+    ".local/models/asr_vocab.json": "9b5c1255eb3d2e2bcd3021fd9edb606fef735c3a3fc9841e56f3014829ea25a6",
+    "data/raw/camp.onnx": "dd1740aa1e1ffa3895f96aef2166b8af2bb2ad09c00769dd275ee36aef6a2a7f",
+    "runs/mel90-base/accent.bin": "3612fcf980eb19ee96ce0be4ba633357acb0bed19b200a98bbb54ec205de1f0f",
+    "runs/mel90-base/mel/text.onnx": "292359a2ff97cfb4c30d30d97bfd5755167b146b7c83fd8f939377dff78fa228",
+    "runs/mel90-base/mel/prior.onnx": "a19d78ece0e8f5e7f7455cd91ceb025b8ccc15245d7d8b9f4842ceef76987679",
+    "runs/mel90-base/mel/flow.onnx": "1d13e5883964a3a68cea7303fa77899d6ea9de1eb67628945a961ec3c1736674",
+    "runs/mel90-base/mel/vocos.onnx": "66d25a15c1f3d659f7dcd7b9ddaeec034adcc58aadd37c34f9805517bbdb5d84",
+    ".local/models/accent.bin": "3612fcf980eb19ee96ce0be4ba633357acb0bed19b200a98bbb54ec205de1f0f",
+    ".local/models/mel/text.onnx": "103fe7a911fdb92d14d690e11ac7671a1b3af7eb9c07451e6e9e314c3a177f7f",
+    ".local/models/mel/prior.onnx": "70e74e9d028c5b0dca974a23956afb277f2a71f5d4f3a0f6cf365225b207afd6",
+    ".local/models/mel/flow.onnx": "c957e780cc864f009257db599f65445d9c928e6dfb1ec16f4ac3537e22671c3c",
+    ".local/models/mel/vocos.onnx": "66d25a15c1f3d659f7dcd7b9ddaeec034adcc58aadd37c34f9805517bbdb5d84"
+  },
+  "groups": {
+    "dev": {
+      "cl15": {
+        "cases": 7,
+        "exact": 4,
+        "words": 17,
+        "errors": 5,
+        "wer": 0.29412,
+        "frication_gaps": 0,
+        "medians": {
+          "hnr_db": 10.116,
+          "hnr_p10_db": 4.717,
+          "weak_core_pct": 1.961,
+          "interharmonic_db": -10.287,
+          "f0_hz": 248.699,
+          "span_st": 9.935,
+          "vowel_hf_floor_db": -35.989,
+          "sibilant_hf_p90_db": -9.512,
+          "vowel_2_4k_db": -16.528,
+          "vowel_8_12k_db": -36.299,
+          "clipped_pct": 0.0,
+          "length_ms": 1077.333,
+          "leading_ms": 55.0,
+          "frication_ms": 160.0,
+          "frication_max_ms": 95.0,
+          "frication_change_db": 2.192
+        },
+        "errors_220": 4,
+        "speed": {
+          "first_ms": [
+            54.079,
+            79.921
+          ],
+          "required_ms": [
+            54.079,
+            79.921
+          ],
+          "cpu_first_ms": [
+            54.085,
+            79.927
+          ],
+          "cpu_rtf": [
+            0.0887,
+            0.1308
+          ],
+          "rtf": [
+            0.0887,
+            0.1308
+          ]
+        },
+        "cam_cos_vs_first": 1.0,
+        "cases_detail": [
+          {
+            "ref": "Я здесь.",
+            "style": "neutral",
+            "seed": null,
+            "length_ms": 512.0,
+            "words": 2,
+            "errors": 2,
+            "hyp": "",
+            "hnr_db": 10.115,
+            "hnr_p10_db": 4.577,
+            "weak_core_pct": 0.0,
+            "interharmonic_db": -10.287,
+            "f0_hz": 221.867,
+            "span_st": 4.552,
+            "vowel_hf_floor_db": -28.6,
+            "sibilant_hf_p90_db": -19.179,
+            "vowel_2_4k_db": -16.528,
+            "vowel_8_12k_db": -30.494,
+            "clipped_pct": 0.0,
+            "leading_ms": 45,
+            "frication_ms": 50,
+            "frication_max_ms": 50,
+            "frication_gaps": 0,
+            "frication_gap_db": null,
+            "frication_change_db": 2.192,
+            "errors_220": 2,
+            "hyp_220": "есь"
+          },
+          {
+            "ref": "Сейчас открою.",
+            "style": "neutral",
+            "seed": null,
+            "length_ms": 1013.333,
+            "words": 2,
+            "errors": 2,
+            "hyp": "сейчас о краю",
+            "hnr_db": 9.107,
+            "hnr_p10_db": 6.31,
+            "weak_core_pct": 0.0,
+            "interharmonic_db": -9.699,
+            "f0_hz": 249.647,
+            "span_st": 7.895,
+            "vowel_hf_floor_db": -36.006,
+            "sibilant_hf_p90_db": -9.512,
+            "vowel_2_4k_db": -16.068,
+            "vowel_8_12k_db": -36.299,
+            "clipped_pct": 0.0,
+            "leading_ms": 50,
+            "frication_ms": 160,
+            "frication_max_ms": 65,
+            "frication_gaps": 0,
+            "frication_gap_db": null,
+            "frication_change_db": 2.444,
+            "errors_220": 2,
+            "hyp_220": "сейчас о краю"
+          },
+          {
+            "ref": "Щёлкнула не туда.",
+            "style": "neutral",
+            "seed": null,
+            "length_ms": 1205.333,
+            "words": 3,
+            "errors": 0,
+            "hyp": "щелкнула не туда",
+            "hnr_db": 12.686,
+            "hnr_p10_db": 4.717,
+            "weak_core_pct": 5.405,
+            "interharmonic_db": -14.509,
+            "f0_hz": 243.712,
+            "span_st": 6.904,
+            "vowel_hf_floor_db": -38.589,
+            "sibilant_hf_p90_db": -19.202,
+            "vowel_2_4k_db": -30.222,
+            "vowel_8_12k_db": -40.67,
+            "clipped_pct": 0.0,
+            "leading_ms": 55,
+            "frication_ms": 95,
+            "frication_max_ms": 95,
+            "frication_gaps": 0,
+            "frication_gap_db": null,
+            "frication_change_db": 2.247,
+            "errors_220": 0,
+            "hyp_220": "щелкнула не туда"
+          },
+          {
+            "ref": "Слышишь меня?",
+            "style": "neutral",
+            "seed": null,
+            "length_ms": 1013.333,
+            "words": 2,
+            "errors": 0,
+            "hyp": "слышишь меня",
+            "hnr_db": 10.242,
+            "hnr_p10_db": 2.199,
+            "weak_core_pct": 1.961,
+            "interharmonic_db": -9.337,
+            "f0_hz": 264.784,
+            "span_st": 10.701,
+            "vowel_hf_floor_db": -35.842,
+            "sibilant_hf_p90_db": -6.276,
+            "vowel_2_4k_db": -19.999,
+            "vowel_8_12k_db": -36.216,
+            "clipped_pct": 0.0,
+            "leading_ms": 60,
+            "frication_ms": 245,
+            "frication_max_ms": 100,
+            "frication_gaps": 0,
+            "frication_gap_db": null,
+            "frication_change_db": 2.363,
+            "errors_220": 0,
+            "hyp_220": "слышишь меня"
+          },
+          {
+            "ref": "Ещё чуть-чуть.",
+            "style": "neutral",
+            "seed": null,
+            "length_ms": 1077.333,
+            "words": 3,
+            "errors": 1,
+            "hyp": "ее чуть чуть",
+            "hnr_db": 8.452,
+            "hnr_p10_db": 2.255,
+            "weak_core_pct": 9.615,
+            "interharmonic_db": -5.294,
+            "f0_hz": 260.342,
+            "span_st": 13.418,
+            "vowel_hf_floor_db": -31.981,
+            "sibilant_hf_p90_db": -5.282,
+            "vowel_2_4k_db": -16.102,
+            "vowel_8_12k_db": -34.113,
+            "clipped_pct": 0.0,
+            "leading_ms": 55,
+            "frication_ms": 220,
+            "frication_max_ms": 125,
+            "frication_gaps": 0,
+            "frication_gap_db": null,
+            "frication_change_db": 2.124,
+            "errors_220": 0,
+            "hyp_220": "еще чуть чуть"
+          },
+          {
+            "ref": "Всё получилось.",
+            "style": "neutral",
+            "seed": null,
+            "length_ms": 1088.0,
+            "words": 2,
+            "errors": 0,
+            "hyp": "все получилось",
+            "hnr_db": 10.141,
+            "hnr_p10_db": 8.076,
+            "weak_core_pct": 0.0,
+            "interharmonic_db": -12.814,
+            "f0_hz": 248.699,
+            "span_st": 11.69,
+            "vowel_hf_floor_db": -35.989,
+            "sibilant_hf_p90_db": -2.911,
+            "vowel_2_4k_db": -25.755,
+            "vowel_8_12k_db": -39.295,
+            "clipped_pct": 0.0,
+            "leading_ms": 50,
+            "frication_ms": 240,
+            "frication_max_ms": 100,
+            "frication_gaps": 0,
+            "frication_gap_db": null,
+            "frication_change_db": 1.671,
+            "errors_220": 0,
+            "hyp_220": "все получилось"
+          },
+          {
+            "ref": "Давай сначала проверю.",
+            "style": "neutral",
+            "seed": null,
+            "length_ms": 1621.333,
+            "words": 3,
+            "errors": 0,
+            "hyp": "давай сначала проверю",
+            "hnr_db": 10.116,
+            "hnr_p10_db": 6.507,
+            "weak_core_pct": 2.041,
+            "interharmonic_db": -14.202,
+            "f0_hz": 238.068,
+            "span_st": 9.935,
+            "vowel_hf_floor_db": -37.544,
+            "sibilant_hf_p90_db": -24.384,
+            "vowel_2_4k_db": -15.81,
+            "vowel_8_12k_db": -40.548,
+            "clipped_pct": 0.0,
+            "leading_ms": 115,
+            "frication_ms": 100,
+            "frication_max_ms": 60,
+            "frication_gaps": 0,
+            "frication_gap_db": null,
+            "frication_change_db": 2.03,
+            "errors_220": 0,
+            "hyp_220": "давай сначала проверю"
+          }
+        ]
+      },
+      "adjusted": {
+        "cases": 7,
+        "exact": 6,
+        "words": 17,
+        "errors": 1,
+        "wer": 0.05882,
+        "frication_gaps": 0,
+        "medians": {
+          "hnr_db": 10.116,
+          "hnr_p10_db": 6.507,
+          "weak_core_pct": 1.961,
+          "interharmonic_db": -12.158,
+          "f0_hz": 243.712,
+          "span_st": 9.935,
+          "vowel_hf_floor_db": -35.989,
+          "sibilant_hf_p90_db": -15.669,
+          "vowel_2_4k_db": -19.999,
+          "vowel_8_12k_db": -38.563,
+          "clipped_pct": 0.0,
+          "length_ms": 1088.0,
+          "leading_ms": 55.0,
+          "frication_ms": 180.0,
+          "frication_max_ms": 95.0,
+          "frication_change_db": 2.124
+        },
+        "errors_220": 0,
+        "speed": {
+          "first_ms": [
+            54.839,
+            64.06
+          ],
+          "required_ms": [
+            54.839,
+            64.06
+          ],
+          "cpu_first_ms": [
+            54.838,
+            63.98
+          ],
+          "cpu_rtf": [
+            0.0909,
+            0.1191
+          ],
+          "rtf": [
+            0.0909,
+            0.1242
+          ]
+        },
+        "cam_cos_vs_first": 0.98439,
+        "vs_cl15": {
+          "wer_wins": 2,
+          "wer_losses": 0,
+          "equal": 5,
+          "hnr_db": {
+            "median_delta": 0.0,
+            "positive": 1,
+            "paired": 7
+          },
+          "hnr_p10_db": {
+            "median_delta": 0.0,
+            "positive": 2,
+            "paired": 7
+          },
+          "weak_core_pct": {
+            "median_delta": 0.0,
+            "positive": 0,
+            "paired": 7
+          },
+          "interharmonic_db": {
+            "median_delta": 0.0,
+            "positive": 0,
+            "paired": 7
+          },
+          "vowel_2_4k_db": {
+            "median_delta": 0.0,
+            "positive": 1,
+            "paired": 7
+          },
+          "vowel_8_12k_db": {
+            "median_delta": 0.0,
+            "positive": 0,
+            "paired": 7
+          },
+          "frication_change_db": {
+            "median_delta": 0.0,
+            "positive": 0,
+            "paired": 7
+          },
+          "length_ms": {
+            "median_delta": 0.0,
+            "positive": 2,
+            "paired": 7
+          },
+          "leading_ms": {
+            "median_delta": 0.0,
+            "positive": 0,
+            "paired": 7
+          }
+        },
+        "cases_detail": [
+          {
+            "ref": "Я здесь.",
+            "style": "neutral",
+            "seed": null,
+            "length_ms": 608.0,
+            "words": 2,
+            "errors": 0,
+            "hyp": "я здесь",
+            "hnr_db": 10.073,
+            "hnr_p10_db": 7.901,
+            "weak_core_pct": 0.0,
+            "interharmonic_db": -12.158,
+            "f0_hz": 233.347,
+            "span_st": 5.162,
+            "vowel_hf_floor_db": -32.605,
+            "sibilant_hf_p90_db": -18.758,
+            "vowel_2_4k_db": -13.43,
+            "vowel_8_12k_db": -33.501,
+            "clipped_pct": 0.0,
+            "leading_ms": 35,
+            "frication_ms": 35,
+            "frication_max_ms": 35,
+            "frication_gaps": 0,
+            "frication_gap_db": null,
+            "frication_change_db": 0.702,
+            "errors_220": 0,
+            "hyp_220": "я здесь"
+          },
+          {
+            "ref": "Сейчас открою.",
+            "style": "neutral",
+            "seed": null,
+            "length_ms": 1120.0,
+            "words": 2,
+            "errors": 0,
+            "hyp": "сейчас открою",
+            "hnr_db": 9.972,
+            "hnr_p10_db": 7.301,
+            "weak_core_pct": 0.0,
+            "interharmonic_db": -12.008,
+            "f0_hz": 222.401,
+            "span_st": 8.977,
+            "vowel_hf_floor_db": -38.587,
+            "sibilant_hf_p90_db": -15.669,
+            "vowel_2_4k_db": -23.894,
+            "vowel_8_12k_db": -38.563,
+            "clipped_pct": 0.0,
+            "leading_ms": 50,
+            "frication_ms": 180,
+            "frication_max_ms": 85,
+            "frication_gaps": 0,
+            "frication_gap_db": null,
+            "frication_change_db": 2.325,
+            "errors_220": 0,
+            "hyp_220": "сейчас открою"
+          },
+          {
+            "ref": "Щёлкнула не туда.",
+            "style": "neutral",
+            "seed": null,
+            "length_ms": 1205.333,
+            "words": 3,
+            "errors": 0,
+            "hyp": "щелкнула не туда",
+            "hnr_db": 12.686,
+            "hnr_p10_db": 4.717,
+            "weak_core_pct": 5.405,
+            "interharmonic_db": -14.509,
+            "f0_hz": 243.712,
+            "span_st": 6.904,
+            "vowel_hf_floor_db": -38.589,
+            "sibilant_hf_p90_db": -19.202,
+            "vowel_2_4k_db": -30.222,
+            "vowel_8_12k_db": -40.67,
+            "clipped_pct": 0.0,
+            "leading_ms": 55,
+            "frication_ms": 95,
+            "frication_max_ms": 95,
+            "frication_gaps": 0,
+            "frication_gap_db": null,
+            "frication_change_db": 2.247,
+            "errors_220": 0,
+            "hyp_220": "щелкнула не туда"
+          },
+          {
+            "ref": "Слышишь меня?",
+            "style": "neutral",
+            "seed": null,
+            "length_ms": 1013.333,
+            "words": 2,
+            "errors": 0,
+            "hyp": "слышишь меня",
+            "hnr_db": 10.242,
+            "hnr_p10_db": 2.199,
+            "weak_core_pct": 1.961,
+            "interharmonic_db": -9.337,
+            "f0_hz": 264.784,
+            "span_st": 10.701,
+            "vowel_hf_floor_db": -35.842,
+            "sibilant_hf_p90_db": -6.276,
+            "vowel_2_4k_db": -19.999,
+            "vowel_8_12k_db": -36.216,
+            "clipped_pct": 0.0,
+            "leading_ms": 60,
+            "frication_ms": 245,
+            "frication_max_ms": 100,
+            "frication_gaps": 0,
+            "frication_gap_db": null,
+            "frication_change_db": 2.363,
+            "errors_220": 0,
+            "hyp_220": "слышишь меня"
+          },
+          {
+            "ref": "Ещё чуть-чуть.",
+            "style": "neutral",
+            "seed": null,
+            "length_ms": 1077.333,
+            "words": 3,
+            "errors": 1,
+            "hyp": "ее чуть чуть",
+            "hnr_db": 8.452,
+            "hnr_p10_db": 2.255,
+            "weak_core_pct": 9.615,
+            "interharmonic_db": -5.294,
+            "f0_hz": 260.342,
+            "span_st": 13.418,
+            "vowel_hf_floor_db": -31.981,
+            "sibilant_hf_p90_db": -5.282,
+            "vowel_2_4k_db": -16.102,
+            "vowel_8_12k_db": -34.113,
+            "clipped_pct": 0.0,
+            "leading_ms": 55,
+            "frication_ms": 220,
+            "frication_max_ms": 125,
+            "frication_gaps": 0,
+            "frication_gap_db": null,
+            "frication_change_db": 2.124,
+            "errors_220": 0,
+            "hyp_220": "еще чуть чуть"
+          },
+          {
+            "ref": "Всё получилось.",
+            "style": "neutral",
+            "seed": null,
+            "length_ms": 1088.0,
+            "words": 2,
+            "errors": 0,
+            "hyp": "все получилось",
+            "hnr_db": 10.141,
+            "hnr_p10_db": 8.076,
+            "weak_core_pct": 0.0,
+            "interharmonic_db": -12.814,
+            "f0_hz": 248.699,
+            "span_st": 11.69,
+            "vowel_hf_floor_db": -35.989,
+            "sibilant_hf_p90_db": -2.911,
+            "vowel_2_4k_db": -25.755,
+            "vowel_8_12k_db": -39.295,
+            "clipped_pct": 0.0,
+            "leading_ms": 50,
+            "frication_ms": 240,
+            "frication_max_ms": 100,
+            "frication_gaps": 0,
+            "frication_gap_db": null,
+            "frication_change_db": 1.671,
+            "errors_220": 0,
+            "hyp_220": "все получилось"
+          },
+          {
+            "ref": "Давай сначала проверю.",
+            "style": "neutral",
+            "seed": null,
+            "length_ms": 1621.333,
+            "words": 3,
+            "errors": 0,
+            "hyp": "давай сначала проверю",
+            "hnr_db": 10.116,
+            "hnr_p10_db": 6.507,
+            "weak_core_pct": 2.041,
+            "interharmonic_db": -14.202,
+            "f0_hz": 238.068,
+            "span_st": 9.935,
+            "vowel_hf_floor_db": -37.544,
+            "sibilant_hf_p90_db": -24.384,
+            "vowel_2_4k_db": -15.81,
+            "vowel_8_12k_db": -40.548,
+            "clipped_pct": 0.0,
+            "leading_ms": 115,
+            "frication_ms": 100,
+            "frication_max_ms": 60,
+            "frication_gaps": 0,
+            "frication_gap_db": null,
+            "frication_change_db": 2.03,
+            "errors_220": 0,
+            "hyp_220": "давай сначала проверю"
+          }
+        ]
+      },
+      "adv1": {
+        "cases": 7,
+        "exact": 5,
+        "words": 17,
+        "errors": 3,
+        "wer": 0.17647,
+        "frication_gaps": 0,
+        "medians": {
+          "hnr_db": 10.979,
+          "hnr_p10_db": 5.901,
+          "weak_core_pct": 1.408,
+          "interharmonic_db": -11.411,
+          "f0_hz": 241.089,
+          "span_st": 9.457,
+          "vowel_hf_floor_db": -38.113,
+          "sibilant_hf_p90_db": -11.773,
+          "vowel_2_4k_db": -16.877,
+          "vowel_8_12k_db": -39.871,
+          "clipped_pct": 0.0,
+          "length_ms": 1066.667,
+          "leading_ms": 55.0,
+          "frication_ms": 130.0,
+          "frication_max_ms": 85.0,
+          "frication_change_db": 2.193
+        },
+        "errors_220": 3,
+        "speed": {
+          "first_ms": [
+            57.631,
+            70.844
+          ],
+          "required_ms": [
+            57.631,
+            70.844
+          ],
+          "cpu_first_ms": [
+            57.637,
+            70.858
+          ],
+          "cpu_rtf": [
+            0.0938,
+            0.1079
+          ],
+          "rtf": [
+            0.0938,
+            0.1079
+          ]
+        },
+        "cam_cos_vs_first": 0.91284,
+        "vs_cl15": {
+          "wer_wins": 2,
+          "wer_losses": 0,
+          "equal": 5,
+          "hnr_db": {
+            "median_delta": 1.277,
+            "positive": 5,
+            "paired": 7
+          },
+          "hnr_p10_db": {
+            "median_delta": -0.014,
+            "positive": 3,
+            "paired": 7
+          },
+          "weak_core_pct": {
+            "median_delta": 0.0,
+            "positive": 2,
+            "paired": 7
+          },
+          "interharmonic_db": {
+            "median_delta": -0.467,
+            "positive": 3,
+            "paired": 7
+          },
+          "vowel_2_4k_db": {
+            "median_delta": 0.118,
+            "positive": 4,
+            "paired": 7
+          },
+          "vowel_8_12k_db": {
+            "median_delta": -1.917,
+            "positive": 1,
+            "paired": 7
+          },
+          "frication_change_db": {
+            "median_delta": 0.298,
+            "positive": 5,
+            "paired": 7
+          },
+          "length_ms": {
+            "median_delta": 0.0,
+            "positive": 3,
+            "paired": 7
+          },
+          "leading_ms": {
+            "median_delta": 5.0,
+            "positive": 5,
+            "paired": 7
+          }
+        },
+        "cases_detail": [
+          {
+            "ref": "Я здесь.",
+            "style": "neutral",
+            "seed": null,
+            "length_ms": 554.667,
+            "words": 2,
+            "errors": 2,
+            "hyp": "",
+            "hnr_db": 7.873,
+            "hnr_p10_db": 4.783,
+            "weak_core_pct": 0.0,
+            "interharmonic_db": -4.579,
+            "f0_hz": 212.037,
+            "span_st": 4.398,
+            "vowel_hf_floor_db": -22.057,
+            "sibilant_hf_p90_db": -11.773,
+            "vowel_2_4k_db": -16.075,
+            "vowel_8_12k_db": -24.998,
+            "clipped_pct": 0.0,
+            "leading_ms": 45,
+            "frication_ms": 65,
+            "frication_max_ms": 65,
+            "frication_gaps": 0,
+            "frication_gap_db": null,
+            "frication_change_db": 1.328,
+            "errors_220": 2,
+            "hyp_220": ""
+          },
+          {
+            "ref": "Сейчас открою.",
+            "style": "neutral",
+            "seed": null,
+            "length_ms": 1066.667,
+            "words": 2,
+            "errors": 1,
+            "hyp": "сейчас каю",
+            "hnr_db": 9.573,
+            "hnr_p10_db": 5.901,
+            "weak_core_pct": 0.0,
+            "interharmonic_db": -10.166,
+            "f0_hz": 227.326,
+            "span_st": 9.457,
+            "vowel_hf_floor_db": -38.462,
+            "sibilant_hf_p90_db": -12.453,
+            "vowel_2_4k_db": -14.24,
+            "vowel_8_12k_db": -38.216,
+            "clipped_pct": 0.0,
+            "leading_ms": 55,
+            "frication_ms": 170,
+            "frication_max_ms": 65,
+            "frication_gaps": 0,
+            "frication_gap_db": null,
+            "frication_change_db": 2.742,
+            "errors_220": 1,
+            "hyp_220": "сейчас каю"
+          },
+          {
+            "ref": "Щёлкнула не туда.",
+            "style": "neutral",
+            "seed": null,
+            "length_ms": 1226.667,
+            "words": 3,
+            "errors": 0,
+            "hyp": "щелкнула не туда",
+            "hnr_db": 13.963,
+            "hnr_p10_db": 3.988,
+            "weak_core_pct": 1.408,
+            "interharmonic_db": -14.444,
+            "f0_hz": 241.089,
+            "span_st": 11.558,
+            "vowel_hf_floor_db": -39.973,
+            "sibilant_hf_p90_db": -24.51,
+            "vowel_2_4k_db": -28.841,
+            "vowel_8_12k_db": -42.724,
+            "clipped_pct": 0.0,
+            "leading_ms": 55,
+            "frication_ms": 120,
+            "frication_max_ms": 120,
+            "frication_gaps": 0,
+            "frication_gap_db": null,
+            "frication_change_db": 2.193,
+            "errors_220": 0,
+            "hyp_220": "щелкнула не туда"
+          },
+          {
+            "ref": "Слышишь меня?",
+            "style": "neutral",
+            "seed": null,
+            "length_ms": 1013.333,
+            "words": 2,
+            "errors": 0,
+            "hyp": "слышишь меня",
+            "hnr_db": 11.809,
+            "hnr_p10_db": 5.142,
+            "weak_core_pct": 2.439,
+            "interharmonic_db": -11.411,
+            "f0_hz": 244.325,
+            "span_st": 11.419,
+            "vowel_hf_floor_db": -37.528,
+            "sibilant_hf_p90_db": -6.164,
+            "vowel_2_4k_db": -21.105,
+            "vowel_8_12k_db": -39.871,
+            "clipped_pct": 0.0,
+            "leading_ms": 85,
+            "frication_ms": 130,
+            "frication_max_ms": 85,
+            "frication_gaps": 0,
+            "frication_gap_db": null,
+            "frication_change_db": 2.694,
+            "errors_220": 0,
+            "hyp_220": "слышишь меня"
+          },
+          {
+            "ref": "Ещё чуть-чуть.",
+            "style": "neutral",
+            "seed": null,
+            "length_ms": 1034.667,
+            "words": 3,
+            "errors": 0,
+            "hyp": "еще чуть чуть",
+            "hnr_db": 10.979,
+            "hnr_p10_db": 7.234,
+            "weak_core_pct": 2.941,
+            "interharmonic_db": -7.271,
+            "f0_hz": 250.038,
+            "span_st": 3.269,
+            "vowel_hf_floor_db": -35.922,
+            "sibilant_hf_p90_db": -3.703,
+            "vowel_2_4k_db": -15.984,
+            "vowel_8_12k_db": -36.833,
+            "clipped_pct": 0.0,
+            "leading_ms": 60,
+            "frication_ms": 305,
+            "frication_max_ms": 155,
+            "frication_gaps": 0,
+            "frication_gap_db": null,
+            "frication_change_db": 2.876,
+            "errors_220": 0,
+            "hyp_220": "еще чуть чуть"
+          },
+          {
+            "ref": "Всё получилось.",
+            "style": "neutral",
+            "seed": null,
+            "length_ms": 1088.0,
+            "words": 2,
+            "errors": 0,
+            "hyp": "все получилось",
+            "hnr_db": 13.468,
+            "hnr_p10_db": 6.195,
+            "weak_core_pct": 2.439,
+            "interharmonic_db": -15.545,
+            "f0_hz": 251.134,
+            "span_st": 12.038,
+            "vowel_hf_floor_db": -38.113,
+            "sibilant_hf_p90_db": -3.293,
+            "vowel_2_4k_db": -28.921,
+            "vowel_8_12k_db": -40.673,
+            "clipped_pct": 0.0,
+            "leading_ms": 55,
+            "frication_ms": 295,
+            "frication_max_ms": 150,
+            "frication_gaps": 0,
+            "frication_gap_db": null,
+            "frication_change_db": 2.128,
+            "errors_220": 0,
+            "hyp_220": "все получилось"
+          },
+          {
+            "ref": "Давай сначала проверю.",
+            "style": "neutral",
+            "seed": null,
+            "length_ms": 1610.667,
+            "words": 3,
+            "errors": 0,
+            "hyp": "давай сначала проверю",
+            "hnr_db": 9.921,
+            "hnr_p10_db": 6.493,
+            "weak_core_pct": 0.0,
+            "interharmonic_db": -11.637,
+            "f0_hz": 233.713,
+            "span_st": 8.453,
+            "vowel_hf_floor_db": -38.562,
+            "sibilant_hf_p90_db": -23.085,
+            "vowel_2_4k_db": -16.877,
+            "vowel_8_12k_db": -41.417,
+            "clipped_pct": 0.0,
+            "leading_ms": 120,
+            "frication_ms": 105,
+            "frication_max_ms": 60,
+            "frication_gaps": 0,
+            "frication_gap_db": null,
+            "frication_change_db": 2.183,
+            "errors_220": 0,
+            "hyp_220": "давай сначала проверю"
+          }
+        ]
+      },
+      "adjusted08": {
+        "cases": 7,
+        "exact": 6,
+        "words": 17,
+        "errors": 1,
+        "wer": 0.05882,
+        "frication_gaps": 0,
+        "medians": {
+          "hnr_db": 10.818,
+          "hnr_p10_db": 7.1,
+          "weak_core_pct": 0.0,
+          "interharmonic_db": -12.728,
+          "f0_hz": 242.842,
+          "span_st": 9.88,
+          "vowel_hf_floor_db": -36.561,
+          "sibilant_hf_p90_db": -16.339,
+          "vowel_2_4k_db": -21.26,
+          "vowel_8_12k_db": -39.103,
+          "clipped_pct": 0.0,
+          "length_ms": 1088.0,
+          "leading_ms": 55.0,
+          "frication_ms": 175.0,
+          "frication_max_ms": 95.0,
+          "frication_change_db": 2.066
+        },
+        "errors_220": 0,
+        "speed": {
+          "first_ms": [
+            55.835,
+            73.413
+          ],
+          "required_ms": [
+            55.835,
+            73.413
+          ],
+          "cpu_first_ms": [
+            55.842,
+            73.397
+          ],
+          "cpu_rtf": [
+            0.0939,
+            0.1122
+          ],
+          "rtf": [
+            0.0939,
+            0.1122
+          ]
+        },
+        "cam_cos_vs_first": 0.97459,
+        "vs_cl15": {
+          "wer_wins": 2,
+          "wer_losses": 0,
+          "equal": 5,
+          "hnr_db": {
+            "median_delta": 0.702,
+            "positive": 7,
+            "paired": 7
+          },
+          "hnr_p10_db": {
+            "median_delta": 0.731,
+            "positive": 6,
+            "paired": 7
+          },
+          "weak_core_pct": {
+            "median_delta": 0.0,
+            "positive": 0,
+            "paired": 7
+          },
+          "interharmonic_db": {
+            "median_delta": -1.613,
+            "positive": 0,
+            "paired": 7
+          },
+          "vowel_2_4k_db": {
+            "median_delta": -0.236,
+            "positive": 2,
+            "paired": 7
+          },
+          "vowel_8_12k_db": {
+            "median_delta": -0.808,
+            "positive": 0,
+            "paired": 7
+          },
+          "frication_change_db": {
+            "median_delta": -0.02,
+            "positive": 3,
+            "paired": 6
+          },
+          "length_ms": {
+            "median_delta": 0.0,
+            "positive": 2,
+            "paired": 7
+          },
+          "leading_ms": {
+            "median_delta": 0.0,
+            "positive": 1,
+            "paired": 7
+          }
+        },
+        "cases_detail": [
+          {
+            "ref": "Я здесь.",
+            "style": "neutral",
+            "seed": null,
+            "length_ms": 608.0,
+            "words": 2,
+            "errors": 0,
+            "hyp": "я здесь",
+            "hnr_db": 10.431,
+            "hnr_p10_db": 7.769,
+            "weak_core_pct": 0.0,
+            "interharmonic_db": -12.728,
+            "f0_hz": 229.349,
+            "span_st": 5.086,
+            "vowel_hf_floor_db": -31.687,
+            "sibilant_hf_p90_db": -18.486,
+            "vowel_2_4k_db": -13.662,
+            "vowel_8_12k_db": -33.861,
+            "clipped_pct": 0.0,
+            "leading_ms": 35,
+            "frication_ms": 0,
+            "frication_max_ms": 0,
+            "frication_gaps": 0,
+            "frication_gap_db": null,
+            "frication_change_db": null,
+            "errors_220": 0,
+            "hyp_220": "я здесь"
+          },
+          {
+            "ref": "Сейчас открою.",
+            "style": "neutral",
+            "seed": null,
+            "length_ms": 1120.0,
+            "words": 2,
+            "errors": 0,
+            "hyp": "сейчас открою",
+            "hnr_db": 10.36,
+            "hnr_p10_db": 7.684,
+            "weak_core_pct": 0.0,
+            "interharmonic_db": -11.459,
+            "f0_hz": 222.285,
+            "span_st": 9.288,
+            "vowel_hf_floor_db": -39.514,
+            "sibilant_hf_p90_db": -16.339,
+            "vowel_2_4k_db": -24.239,
+            "vowel_8_12k_db": -39.103,
+            "clipped_pct": 0.0,
+            "leading_ms": 50,
+            "frication_ms": 175,
+            "frication_max_ms": 75,
+            "frication_gaps": 0,
+            "frication_gap_db": null,
+            "frication_change_db": 1.973,
+            "errors_220": 0,
+            "hyp_220": "сейчас открою"
+          },
+          {
+            "ref": "Щёлкнула не туда.",
+            "style": "neutral",
+            "seed": null,
+            "length_ms": 1205.333,
+            "words": 3,
+            "errors": 0,
+            "hyp": "щелкнула не туда",
+            "hnr_db": 13.447,
+            "hnr_p10_db": 5.071,
+            "weak_core_pct": 5.405,
+            "interharmonic_db": -15.231,
+            "f0_hz": 243.509,
+            "span_st": 6.935,
+            "vowel_hf_floor_db": -39.639,
+            "sibilant_hf_p90_db": -22.28,
+            "vowel_2_4k_db": -30.364,
+            "vowel_8_12k_db": -41.321,
+            "clipped_pct": 0.0,
+            "leading_ms": 55,
+            "frication_ms": 95,
+            "frication_max_ms": 95,
+            "frication_gaps": 0,
+            "frication_gap_db": null,
+            "frication_change_db": 2.292,
+            "errors_220": 0,
+            "hyp_220": "щелкнула не туда"
+          },
+          {
+            "ref": "Слышишь меня?",
+            "style": "neutral",
+            "seed": null,
+            "length_ms": 1013.333,
+            "words": 2,
+            "errors": 0,
+            "hyp": "слышишь меня",
+            "hnr_db": 10.87,
+            "hnr_p10_db": 2.93,
+            "weak_core_pct": 0.0,
+            "interharmonic_db": -10.452,
+            "f0_hz": 261.678,
+            "span_st": 11.249,
+            "vowel_hf_floor_db": -36.49,
+            "sibilant_hf_p90_db": -6.583,
+            "vowel_2_4k_db": -21.26,
+            "vowel_8_12k_db": -36.512,
+            "clipped_pct": 0.0,
+            "leading_ms": 65,
+            "frication_ms": 230,
+            "frication_max_ms": 95,
+            "frication_gaps": 0,
+            "frication_gap_db": null,
+            "frication_change_db": 2.288,
+            "errors_220": 0,
+            "hyp_220": "слышишь меня"
+          },
+          {
+            "ref": "Ещё чуть-чуть.",
+            "style": "neutral",
+            "seed": null,
+            "length_ms": 1077.333,
+            "words": 3,
+            "errors": 1,
+            "hyp": "ея чуть чуть",
+            "hnr_db": 8.901,
+            "hnr_p10_db": 3.506,
+            "weak_core_pct": 7.547,
+            "interharmonic_db": -7.008,
+            "f0_hz": 259.325,
+            "span_st": 13.347,
+            "vowel_hf_floor_db": -31.903,
+            "sibilant_hf_p90_db": -4.764,
+            "vowel_2_4k_db": -16.6,
+            "vowel_8_12k_db": -34.998,
+            "clipped_pct": 0.0,
+            "leading_ms": 55,
+            "frication_ms": 210,
+            "frication_max_ms": 120,
+            "frication_gaps": 0,
+            "frication_gap_db": null,
+            "frication_change_db": 2.159,
+            "errors_220": 0,
+            "hyp_220": "еще чуть чуть"
+          },
+          {
+            "ref": "Всё получилось.",
+            "style": "neutral",
+            "seed": null,
+            "length_ms": 1088.0,
+            "words": 2,
+            "errors": 0,
+            "hyp": "все получилось",
+            "hnr_db": 10.953,
+            "hnr_p10_db": 7.712,
+            "weak_core_pct": 0.0,
+            "interharmonic_db": -14.427,
+            "f0_hz": 242.842,
+            "span_st": 11.597,
+            "vowel_hf_floor_db": -36.561,
+            "sibilant_hf_p90_db": -3.702,
+            "vowel_2_4k_db": -25.991,
+            "vowel_8_12k_db": -39.872,
+            "clipped_pct": 0.0,
+            "leading_ms": 50,
+            "frication_ms": 235,
+            "frication_max_ms": 100,
+            "frication_gaps": 0,
+            "frication_gap_db": null,
+            "frication_change_db": 1.806,
+            "errors_220": 0,
+            "hyp_220": "все получилось"
+          },
+          {
+            "ref": "Давай сначала проверю.",
+            "style": "neutral",
+            "seed": null,
+            "length_ms": 1621.333,
+            "words": 3,
+            "errors": 0,
+            "hyp": "давай сначала проверю",
+            "hnr_db": 10.818,
+            "hnr_p10_db": 7.1,
+            "weak_core_pct": 0.0,
+            "interharmonic_db": -15.072,
+            "f0_hz": 237.896,
+            "span_st": 9.88,
+            "vowel_hf_floor_db": -38.056,
+            "sibilant_hf_p90_db": -24.865,
+            "vowel_2_4k_db": -15.771,
+            "vowel_8_12k_db": -41.356,
+            "clipped_pct": 0.0,
+            "leading_ms": 115,
+            "frication_ms": 95,
+            "frication_max_ms": 55,
+            "frication_gaps": 0,
+            "frication_gap_db": null,
+            "frication_change_db": 1.924,
+            "errors_220": 0,
+            "hyp_220": "давай сначала проверю"
+          }
+        ]
+      }
+    },
+    "check": {
+      "cl15": {
+        "cases": 3,
+        "exact": 3,
+        "words": 15,
+        "errors": 0,
+        "wer": 0.0,
+        "frication_gaps": 0,
+        "medians": {
+          "hnr_db": 10.513,
+          "hnr_p10_db": 6.964,
+          "weak_core_pct": 0.0,
+          "interharmonic_db": -12.417,
+          "f0_hz": 250.71,
+          "span_st": 3.899,
+          "vowel_hf_floor_db": -36.225,
+          "sibilant_hf_p90_db": -14.975,
+          "vowel_2_4k_db": -16.819,
+          "vowel_8_12k_db": -38.922,
+          "clipped_pct": 0.0,
+          "length_ms": 1653.333,
+          "leading_ms": 60.0,
+          "frication_ms": 240.0,
+          "frication_max_ms": 110.0,
+          "frication_change_db": 2.176
+        },
+        "errors_220": 0,
+        "speed": {
+          "first_ms": [
+            71.55,
+            87.7698
+          ],
+          "required_ms": [
+            71.55,
+            87.7698
+          ],
+          "cpu_first_ms": [
+            71.556,
+            87.333
+          ],
+          "cpu_rtf": [
+            0.0976,
+            0.1085
+          ],
+          "rtf": [
+            0.0977,
+            0.1085
+          ]
+        },
+        "cam_cos_vs_first": 1.0,
+        "cases_detail": [
+          {
+            "ref": "Что у нас с почтой?",
+            "style": "neutral",
+            "seed": null,
+            "length_ms": 1290.667,
+            "words": 5,
+            "errors": 0,
+            "hyp": "что у нас с почтой",
+            "hnr_db": 13.712,
+            "hnr_p10_db": 10.08,
+            "weak_core_pct": 0.0,
+            "interharmonic_db": -16.576,
+            "f0_hz": 273.481,
+            "span_st": 2.973,
+            "vowel_hf_floor_db": -39.842,
+            "sibilant_hf_p90_db": -25.335,
+            "vowel_2_4k_db": -26.274,
+            "vowel_8_12k_db": -39.49,
+            "clipped_pct": 0.0,
+            "leading_ms": 60,
+            "frication_ms": 180,
+            "frication_max_ms": 115,
+            "frication_gaps": 0,
+            "frication_gap_db": null,
+            "frication_change_db": 2.176,
+            "errors_220": 0,
+            "hyp_220": "что у нас с почтой"
+          },
+          {
+            "ref": "Кажется, я нашла ошибку.",
+            "style": "neutral",
+            "seed": null,
+            "length_ms": 1653.333,
+            "words": 4,
+            "errors": 0,
+            "hyp": "кажется я нашла ошибку",
+            "hnr_db": 10.513,
+            "hnr_p10_db": 6.964,
+            "weak_core_pct": 0.0,
+            "interharmonic_db": -12.417,
+            "f0_hz": 250.71,
+            "span_st": 3.899,
+            "vowel_hf_floor_db": -36.225,
+            "sibilant_hf_p90_db": -7.432,
+            "vowel_2_4k_db": -16.819,
+            "vowel_8_12k_db": -38.922,
+            "clipped_pct": 0.0,
+            "leading_ms": 50,
+            "frication_ms": 255,
+            "frication_max_ms": 110,
+            "frication_gaps": 0,
+            "frication_gap_db": null,
+            "frication_change_db": 1.677,
+            "errors_220": 0,
+            "hyp_220": "кажется я нашла ошибку"
+          },
+          {
+            "ref": "Подожди, пожалуйста, я сверю два списка.",
+            "style": "neutral",
+            "seed": null,
+            "length_ms": 2762.667,
+            "words": 6,
+            "errors": 0,
+            "hyp": "подожди пожалуйста я сверю два списка",
+            "hnr_db": 9.638,
+            "hnr_p10_db": 6.492,
+            "weak_core_pct": 0.699,
+            "interharmonic_db": -12.022,
+            "f0_hz": 245.837,
+            "span_st": 6.851,
+            "vowel_hf_floor_db": -35.086,
+            "sibilant_hf_p90_db": -14.975,
+            "vowel_2_4k_db": -16.62,
+            "vowel_8_12k_db": -37.758,
+            "clipped_pct": 0.0,
+            "leading_ms": 60,
+            "frication_ms": 240,
+            "frication_max_ms": 75,
+            "frication_gaps": 0,
+            "frication_gap_db": null,
+            "frication_change_db": 2.257,
+            "errors_220": 0,
+            "hyp_220": "подожди пожалуйста я сверю два списка"
+          }
+        ]
+      },
+      "adjusted": {
+        "cases": 3,
+        "exact": 3,
+        "words": 15,
+        "errors": 0,
+        "wer": 0.0,
+        "frication_gaps": 0,
+        "medians": {
+          "hnr_db": 10.513,
+          "hnr_p10_db": 6.964,
+          "weak_core_pct": 0.0,
+          "interharmonic_db": -12.417,
+          "f0_hz": 250.71,
+          "span_st": 3.899,
+          "vowel_hf_floor_db": -36.225,
+          "sibilant_hf_p90_db": -14.975,
+          "vowel_2_4k_db": -16.819,
+          "vowel_8_12k_db": -38.922,
+          "clipped_pct": 0.0,
+          "length_ms": 1653.333,
+          "leading_ms": 60.0,
+          "frication_ms": 240.0,
+          "frication_max_ms": 110.0,
+          "frication_change_db": 2.176
+        },
+        "errors_220": 0,
+        "speed": {
+          "first_ms": [
+            76.126,
+            91.8716
+          ],
+          "required_ms": [
+            76.126,
+            91.8716
+          ],
+          "cpu_first_ms": [
+            76.133,
+            91.7874
+          ],
+          "cpu_rtf": [
+            0.0978,
+            0.1069
+          ],
+          "rtf": [
+            0.0978,
+            0.107
+          ]
+        },
+        "cam_cos_vs_first": 1.0,
+        "vs_cl15": {
+          "wer_wins": 0,
+          "wer_losses": 0,
+          "equal": 3,
+          "hnr_db": {
+            "median_delta": 0.0,
+            "positive": 0,
+            "paired": 3
+          },
+          "hnr_p10_db": {
+            "median_delta": 0.0,
+            "positive": 0,
+            "paired": 3
+          },
+          "weak_core_pct": {
+            "median_delta": 0.0,
+            "positive": 0,
+            "paired": 3
+          },
+          "interharmonic_db": {
+            "median_delta": 0.0,
+            "positive": 0,
+            "paired": 3
+          },
+          "vowel_2_4k_db": {
+            "median_delta": 0.0,
+            "positive": 0,
+            "paired": 3
+          },
+          "vowel_8_12k_db": {
+            "median_delta": 0.0,
+            "positive": 0,
+            "paired": 3
+          },
+          "frication_change_db": {
+            "median_delta": 0.0,
+            "positive": 0,
+            "paired": 3
+          },
+          "length_ms": {
+            "median_delta": 0.0,
+            "positive": 0,
+            "paired": 3
+          },
+          "leading_ms": {
+            "median_delta": 0.0,
+            "positive": 0,
+            "paired": 3
+          }
+        },
+        "cases_detail": [
+          {
+            "ref": "Что у нас с почтой?",
+            "style": "neutral",
+            "seed": null,
+            "length_ms": 1290.667,
+            "words": 5,
+            "errors": 0,
+            "hyp": "что у нас с почтой",
+            "hnr_db": 13.712,
+            "hnr_p10_db": 10.08,
+            "weak_core_pct": 0.0,
+            "interharmonic_db": -16.576,
+            "f0_hz": 273.481,
+            "span_st": 2.973,
+            "vowel_hf_floor_db": -39.842,
+            "sibilant_hf_p90_db": -25.335,
+            "vowel_2_4k_db": -26.274,
+            "vowel_8_12k_db": -39.49,
+            "clipped_pct": 0.0,
+            "leading_ms": 60,
+            "frication_ms": 180,
+            "frication_max_ms": 115,
+            "frication_gaps": 0,
+            "frication_gap_db": null,
+            "frication_change_db": 2.176,
+            "errors_220": 0,
+            "hyp_220": "что у нас с почтой"
+          },
+          {
+            "ref": "Кажется, я нашла ошибку.",
+            "style": "neutral",
+            "seed": null,
+            "length_ms": 1653.333,
+            "words": 4,
+            "errors": 0,
+            "hyp": "кажется я нашла ошибку",
+            "hnr_db": 10.513,
+            "hnr_p10_db": 6.964,
+            "weak_core_pct": 0.0,
+            "interharmonic_db": -12.417,
+            "f0_hz": 250.71,
+            "span_st": 3.899,
+            "vowel_hf_floor_db": -36.225,
+            "sibilant_hf_p90_db": -7.432,
+            "vowel_2_4k_db": -16.819,
+            "vowel_8_12k_db": -38.922,
+            "clipped_pct": 0.0,
+            "leading_ms": 50,
+            "frication_ms": 255,
+            "frication_max_ms": 110,
+            "frication_gaps": 0,
+            "frication_gap_db": null,
+            "frication_change_db": 1.677,
+            "errors_220": 0,
+            "hyp_220": "кажется я нашла ошибку"
+          },
+          {
+            "ref": "Подожди, пожалуйста, я сверю два списка.",
+            "style": "neutral",
+            "seed": null,
+            "length_ms": 2762.667,
+            "words": 6,
+            "errors": 0,
+            "hyp": "подожди пожалуйста я сверю два списка",
+            "hnr_db": 9.638,
+            "hnr_p10_db": 6.492,
+            "weak_core_pct": 0.699,
+            "interharmonic_db": -12.022,
+            "f0_hz": 245.837,
+            "span_st": 6.851,
+            "vowel_hf_floor_db": -35.086,
+            "sibilant_hf_p90_db": -14.975,
+            "vowel_2_4k_db": -16.62,
+            "vowel_8_12k_db": -37.758,
+            "clipped_pct": 0.0,
+            "leading_ms": 60,
+            "frication_ms": 240,
+            "frication_max_ms": 75,
+            "frication_gaps": 0,
+            "frication_gap_db": null,
+            "frication_change_db": 2.257,
+            "errors_220": 0,
+            "hyp_220": "подожди пожалуйста я сверю два списка"
+          }
+        ]
+      },
+      "adv1": {
+        "cases": 3,
+        "exact": 3,
+        "words": 15,
+        "errors": 0,
+        "wer": 0.0,
+        "frication_gaps": 0,
+        "medians": {
+          "hnr_db": 9.427,
+          "hnr_p10_db": 3.032,
+          "weak_core_pct": 3.759,
+          "interharmonic_db": -10.181,
+          "f0_hz": 256.3,
+          "span_st": 5.529,
+          "vowel_hf_floor_db": -35.04,
+          "sibilant_hf_p90_db": -15.629,
+          "vowel_2_4k_db": -17.73,
+          "vowel_8_12k_db": -38.257,
+          "clipped_pct": 0.0,
+          "length_ms": 1706.667,
+          "leading_ms": 60.0,
+          "frication_ms": 235.0,
+          "frication_max_ms": 90.0,
+          "frication_change_db": 1.351
+        },
+        "errors_220": 0,
+        "speed": {
+          "first_ms": [
+            69.662,
+            77.1424
+          ],
+          "required_ms": [
+            69.662,
+            77.1424
+          ],
+          "cpu_first_ms": [
+            69.658,
+            77.1486
+          ],
+          "cpu_rtf": [
+            0.0907,
+            0.0956
+          ],
+          "rtf": [
+            0.0908,
+            0.0956
+          ]
+        },
+        "cam_cos_vs_first": 0.89537,
+        "vs_cl15": {
+          "wer_wins": 0,
+          "wer_losses": 0,
+          "equal": 3,
+          "hnr_db": {
+            "median_delta": -0.481,
+            "positive": 0,
+            "paired": 3
+          },
+          "hnr_p10_db": {
+            "median_delta": -3.932,
+            "positive": 0,
+            "paired": 3
+          },
+          "weak_core_pct": {
+            "median_delta": 3.06,
+            "positive": 3,
+            "paired": 3
+          },
+          "interharmonic_db": {
+            "median_delta": 1.841,
+            "positive": 3,
+            "paired": 3
+          },
+          "vowel_2_4k_db": {
+            "median_delta": -0.385,
+            "positive": 0,
+            "paired": 3
+          },
+          "vowel_8_12k_db": {
+            "median_delta": -0.33,
+            "positive": 1,
+            "paired": 3
+          },
+          "frication_change_db": {
+            "median_delta": -0.871,
+            "positive": 0,
+            "paired": 3
+          },
+          "length_ms": {
+            "median_delta": 53.334,
+            "positive": 2,
+            "paired": 3
+          },
+          "leading_ms": {
+            "median_delta": 5.0,
+            "positive": 2,
+            "paired": 3
+          }
+        },
+        "cases_detail": [
+          {
+            "ref": "Что у нас с почтой?",
+            "style": "neutral",
+            "seed": null,
+            "length_ms": 1237.333,
+            "words": 5,
+            "errors": 0,
+            "hyp": "что у нас с почтой",
+            "hnr_db": 13.231,
+            "hnr_p10_db": 1.718,
+            "weak_core_pct": 15.789,
+            "interharmonic_db": -14.864,
+            "f0_hz": 257.934,
+            "span_st": 1.499,
+            "vowel_hf_floor_db": -41.442,
+            "sibilant_hf_p90_db": -25.956,
+            "vowel_2_4k_db": -26.659,
+            "vowel_8_12k_db": -41.31,
+            "clipped_pct": 0.0,
+            "leading_ms": 65,
+            "frication_ms": 215,
+            "frication_max_ms": 90,
+            "frication_gaps": 0,
+            "frication_gap_db": null,
+            "frication_change_db": 1.305,
+            "errors_220": 0,
+            "hyp_220": "что у нас с почтой"
+          },
+          {
+            "ref": "Кажется, я нашла ошибку.",
+            "style": "neutral",
+            "seed": null,
+            "length_ms": 1706.667,
+            "words": 4,
+            "errors": 0,
+            "hyp": "кажется я нашла ошибку",
+            "hnr_db": 9.228,
+            "hnr_p10_db": 3.032,
+            "weak_core_pct": 2.41,
+            "interharmonic_db": -9.603,
+            "f0_hz": 245.66,
+            "span_st": 5.529,
+            "vowel_hf_floor_db": -34.693,
+            "sibilant_hf_p90_db": -6.386,
+            "vowel_2_4k_db": -17.014,
+            "vowel_8_12k_db": -38.257,
+            "clipped_pct": 0.0,
+            "leading_ms": 55,
+            "frication_ms": 285,
+            "frication_max_ms": 135,
+            "frication_gaps": 0,
+            "frication_gap_db": null,
+            "frication_change_db": 1.504,
+            "errors_220": 0,
+            "hyp_220": "кажется я нашла ошибку"
+          },
+          {
+            "ref": "Подожди, пожалуйста, я сверю два списка.",
+            "style": "neutral",
+            "seed": null,
+            "length_ms": 2826.667,
+            "words": 6,
+            "errors": 0,
+            "hyp": "подожди пожалуйста я сверю два списка",
+            "hnr_db": 9.427,
+            "hnr_p10_db": 5.183,
+            "weak_core_pct": 3.759,
+            "interharmonic_db": -10.181,
+            "f0_hz": 256.3,
+            "span_st": 6.333,
+            "vowel_hf_floor_db": -35.04,
+            "sibilant_hf_p90_db": -15.629,
+            "vowel_2_4k_db": -17.73,
+            "vowel_8_12k_db": -38.088,
+            "clipped_pct": 0.0,
+            "leading_ms": 60,
+            "frication_ms": 235,
+            "frication_max_ms": 85,
+            "frication_gaps": 0,
+            "frication_gap_db": null,
+            "frication_change_db": 1.351,
+            "errors_220": 0,
+            "hyp_220": "подожди пожалуйста я сверю два списка"
+          }
+        ]
+      },
+      "adjusted08": {
+        "cases": 3,
+        "exact": 3,
+        "words": 15,
+        "errors": 0,
+        "wer": 0.0,
+        "frication_gaps": 0,
+        "medians": {
+          "hnr_db": 11.095,
+          "hnr_p10_db": 7.753,
+          "weak_core_pct": 0.0,
+          "interharmonic_db": -13.744,
+          "f0_hz": 250.959,
+          "span_st": 3.64,
+          "vowel_hf_floor_db": -36.725,
+          "sibilant_hf_p90_db": -15.774,
+          "vowel_2_4k_db": -16.796,
+          "vowel_8_12k_db": -39.566,
+          "clipped_pct": 0.0,
+          "length_ms": 1653.333,
+          "leading_ms": 60.0,
+          "frication_ms": 235.0,
+          "frication_max_ms": 105.0,
+          "frication_change_db": 1.671
+        },
+        "errors_220": 0,
+        "speed": {
+          "first_ms": [
+            67.453,
+            87.746
+          ],
+          "required_ms": [
+            67.453,
+            87.746
+          ],
+          "cpu_first_ms": [
+            67.416,
+            87.6972
+          ],
+          "cpu_rtf": [
+            0.0995,
+            0.1053
+          ],
+          "rtf": [
+            0.0995,
+            0.1054
+          ]
+        },
+        "cam_cos_vs_first": 0.98726,
+        "vs_cl15": {
+          "wer_wins": 0,
+          "wer_losses": 0,
+          "equal": 3,
+          "hnr_db": {
+            "median_delta": 0.586,
+            "positive": 3,
+            "paired": 3
+          },
+          "hnr_p10_db": {
+            "median_delta": 0.789,
+            "positive": 3,
+            "paired": 3
+          },
+          "weak_core_pct": {
+            "median_delta": 0.0,
+            "positive": 0,
+            "paired": 3
+          },
+          "interharmonic_db": {
+            "median_delta": -1.311,
+            "positive": 0,
+            "paired": 3
+          },
+          "vowel_2_4k_db": {
+            "median_delta": 0.14,
+            "positive": 2,
+            "paired": 3
+          },
+          "vowel_8_12k_db": {
+            "median_delta": -0.644,
+            "positive": 0,
+            "paired": 3
+          },
+          "frication_change_db": {
+            "median_delta": -0.399,
+            "positive": 0,
+            "paired": 3
+          },
+          "length_ms": {
+            "median_delta": 0.0,
+            "positive": 0,
+            "paired": 3
+          },
+          "leading_ms": {
+            "median_delta": 0.0,
+            "positive": 0,
+            "paired": 3
+          }
+        },
+        "cases_detail": [
+          {
+            "ref": "Что у нас с почтой?",
+            "style": "neutral",
+            "seed": null,
+            "length_ms": 1290.667,
+            "words": 5,
+            "errors": 0,
+            "hyp": "что у нас с почтой",
+            "hnr_db": 14.906,
+            "hnr_p10_db": 10.631,
+            "weak_core_pct": 0.0,
+            "interharmonic_db": -17.887,
+            "f0_hz": 273.28,
+            "span_st": 2.933,
+            "vowel_hf_floor_db": -40.228,
+            "sibilant_hf_p90_db": -25.572,
+            "vowel_2_4k_db": -25.959,
+            "vowel_8_12k_db": -40.295,
+            "clipped_pct": 0.0,
+            "leading_ms": 60,
+            "frication_ms": 175,
+            "frication_max_ms": 110,
+            "frication_gaps": 0,
+            "frication_gap_db": null,
+            "frication_change_db": 1.671,
+            "errors_220": 0,
+            "hyp_220": "что у нас с почтой"
+          },
+          {
+            "ref": "Кажется, я нашла ошибку.",
+            "style": "neutral",
+            "seed": null,
+            "length_ms": 1653.333,
+            "words": 4,
+            "errors": 0,
+            "hyp": "кажется я нашла ошибку",
+            "hnr_db": 11.095,
+            "hnr_p10_db": 7.753,
+            "weak_core_pct": 0.0,
+            "interharmonic_db": -13.744,
+            "f0_hz": 250.959,
+            "span_st": 3.64,
+            "vowel_hf_floor_db": -36.725,
+            "sibilant_hf_p90_db": -13.128,
+            "vowel_2_4k_db": -16.679,
+            "vowel_8_12k_db": -39.566,
+            "clipped_pct": 0.0,
+            "leading_ms": 50,
+            "frication_ms": 245,
+            "frication_max_ms": 105,
+            "frication_gaps": 0,
+            "frication_gap_db": null,
+            "frication_change_db": 1.311,
+            "errors_220": 0,
+            "hyp_220": "кажется я нашла ошибку"
+          },
+          {
+            "ref": "Подожди, пожалуйста, я сверю два списка.",
+            "style": "neutral",
+            "seed": null,
+            "length_ms": 2762.667,
+            "words": 6,
+            "errors": 0,
+            "hyp": "подожди пожалуйста я сверю два списка",
+            "hnr_db": 10.224,
+            "hnr_p10_db": 7.327,
+            "weak_core_pct": 0.699,
+            "interharmonic_db": -12.41,
+            "f0_hz": 245.703,
+            "span_st": 7.185,
+            "vowel_hf_floor_db": -35.792,
+            "sibilant_hf_p90_db": -15.774,
+            "vowel_2_4k_db": -16.796,
+            "vowel_8_12k_db": -38.185,
+            "clipped_pct": 0.0,
+            "leading_ms": 60,
+            "frication_ms": 235,
+            "frication_max_ms": 75,
+            "frication_gaps": 0,
+            "frication_gap_db": null,
+            "frication_change_db": 1.858,
+            "errors_220": 0,
+            "hyp_220": "подожди пожалуйста я сверю два списка"
+          }
+        ]
+      }
+    },
+    "stress": {
+      "cl15": {
+        "cases": 8,
+        "exact": 0,
+        "words": 20,
+        "errors": 16,
+        "wer": 0.8,
+        "frication_gaps": 0,
+        "medians": {
+          "hnr_db": 10.1345,
+          "hnr_p10_db": 6.4475,
+          "weak_core_pct": 0.0,
+          "interharmonic_db": -12.115,
+          "f0_hz": 249.596,
+          "span_st": 5.6835,
+          "vowel_hf_floor_db": -38.008,
+          "sibilant_hf_p90_db": -22.4225,
+          "vowel_2_4k_db": -17.2855,
+          "vowel_8_12k_db": -38.166,
+          "clipped_pct": 0.0,
+          "length_ms": 1104.0,
+          "leading_ms": 52.5,
+          "frication_ms": 27.5,
+          "frication_max_ms": 27.5,
+          "frication_change_db": 1.968
+        },
+        "errors_220": 13,
+        "speed": {
+          "first_ms": [
+            56.771,
+            91.1502
+          ],
+          "required_ms": [
+            56.771,
+            91.1502
+          ],
+          "cpu_first_ms": [
+            56.753,
+            91.2262
+          ],
+          "cpu_rtf": [
+            0.0933,
+            0.1338
+          ],
+          "rtf": [
+            0.0933,
+            0.1339
+          ]
+        },
+        "cam_cos_vs_first": 1.0,
+        "cases_detail": [
+          {
+            "ref": "Сейчас открою.",
+            "style": "neutral",
+            "seed": null,
+            "length_ms": 1013.333,
+            "words": 2,
+            "errors": 2,
+            "hyp": "сейчас о краю",
+            "hnr_db": 9.107,
+            "hnr_p10_db": 6.31,
+            "weak_core_pct": 0.0,
+            "interharmonic_db": -9.699,
+            "f0_hz": 249.647,
+            "span_st": 7.895,
+            "vowel_hf_floor_db": -36.006,
+            "sibilant_hf_p90_db": -9.512,
+            "vowel_2_4k_db": -16.068,
+            "vowel_8_12k_db": -36.299,
+            "clipped_pct": 0.0,
+            "leading_ms": 50,
+            "frication_ms": 160,
+            "frication_max_ms": 65,
+            "frication_gaps": 0,
+            "frication_gap_db": null,
+            "frication_change_db": 2.444,
+            "errors_220": 2,
+            "hyp_220": "сейчас о краю"
+          },
+          {
+            "ref": "Открою список.",
+            "style": "neutral",
+            "seed": null,
+            "length_ms": 992.0,
+            "words": 2,
+            "errors": 1,
+            "hyp": "а список",
+            "hnr_db": 9.375,
+            "hnr_p10_db": 3.248,
+            "weak_core_pct": 5.128,
+            "interharmonic_db": -12.161,
+            "f0_hz": 229.825,
+            "span_st": 4.421,
+            "vowel_hf_floor_db": -38.372,
+            "sibilant_hf_p90_db": -22.209,
+            "vowel_2_4k_db": -15.323,
+            "vowel_8_12k_db": -38.018,
+            "clipped_pct": 0.0,
+            "leading_ms": 45,
+            "frication_ms": 110,
+            "frication_max_ms": 75,
+            "frication_gaps": 0,
+            "frication_gap_db": null,
+            "frication_change_db": 1.461,
+            "errors_220": 1,
+            "hyp_220": "откраю список"
+          },
+          {
+            "ref": "Сначала открою окно.",
+            "style": "neutral",
+            "seed": null,
+            "length_ms": 1472.0,
+            "words": 3,
+            "errors": 1,
+            "hyp": "сначала открыл окно",
+            "hnr_db": 11.22,
+            "hnr_p10_db": 7.092,
+            "weak_core_pct": 0.0,
+            "interharmonic_db": -16.109,
+            "f0_hz": 235.014,
+            "span_st": 5.797,
+            "vowel_hf_floor_db": -41.229,
+            "sibilant_hf_p90_db": -25.231,
+            "vowel_2_4k_db": -21.334,
+            "vowel_8_12k_db": -41.171,
+            "clipped_pct": 0.0,
+            "leading_ms": 70,
+            "frication_ms": 55,
+            "frication_max_ms": 55,
+            "frication_gaps": 0,
+            "frication_gap_db": null,
+            "frication_change_db": 2.174,
+            "errors_220": 1,
+            "hyp_220": "сначала открыл окно"
+          },
+          {
+            "ref": "Закрою вкладку.",
+            "style": "neutral",
+            "seed": null,
+            "length_ms": 1088.0,
+            "words": 2,
+            "errors": 1,
+            "hyp": "закрыл вкладку",
+            "hnr_db": 9.129,
+            "hnr_p10_db": 6.585,
+            "weak_core_pct": 0.0,
+            "interharmonic_db": -13.149,
+            "f0_hz": 220.937,
+            "span_st": 5.57,
+            "vowel_hf_floor_db": -37.208,
+            "sibilant_hf_p90_db": -20.044,
+            "vowel_2_4k_db": -18.503,
+            "vowel_8_12k_db": -38.119,
+            "clipped_pct": 0.0,
+            "leading_ms": 55,
+            "frication_ms": 0,
+            "frication_max_ms": 0,
+            "frication_gaps": 0,
+            "frication_gap_db": null,
+            "frication_change_db": null,
+            "errors_220": 1,
+            "hyp_220": "закрыли вкладку"
+          },
+          {
+            "ref": "Потом закрою дверь.",
+            "style": "neutral",
+            "seed": null,
+            "length_ms": 1205.333,
+            "words": 3,
+            "errors": 3,
+            "hyp": "вотом за краю дверь",
+            "hnr_db": 10.592,
+            "hnr_p10_db": 7.486,
+            "weak_core_pct": 0.0,
+            "interharmonic_db": -11.523,
+            "f0_hz": 257.666,
+            "span_st": 8.154,
+            "vowel_hf_floor_db": -36.238,
+            "sibilant_hf_p90_db": -22.172,
+            "vowel_2_4k_db": -20.442,
+            "vowel_8_12k_db": -38.213,
+            "clipped_pct": 0.0,
+            "leading_ms": 115,
+            "frication_ms": 0,
+            "frication_max_ms": 0,
+            "frication_gaps": 0,
+            "frication_gap_db": null,
+            "frication_change_db": null,
+            "errors_220": 2,
+            "hyp_220": "потом за краю дверь"
+          },
+          {
+            "ref": "Закрою лишнее.",
+            "style": "neutral",
+            "seed": null,
+            "length_ms": 1120.0,
+            "words": 2,
+            "errors": 2,
+            "hyp": "за краю лишнее",
+            "hnr_db": 11.302,
+            "hnr_p10_db": 8.853,
+            "weak_core_pct": 0.0,
+            "interharmonic_db": -10.165,
+            "f0_hz": 274.058,
+            "span_st": 5.077,
+            "vowel_hf_floor_db": -37.644,
+            "sibilant_hf_p90_db": -26.302,
+            "vowel_2_4k_db": -15.282,
+            "vowel_8_12k_db": -37.937,
+            "clipped_pct": 0.0,
+            "leading_ms": 50,
+            "frication_ms": 105,
+            "frication_max_ms": 105,
+            "frication_gaps": 0,
+            "frication_gap_db": null,
+            "frication_change_db": 1.762,
+            "errors_220": 2,
+            "hyp_220": "за краю лишнее"
+          },
+          {
+            "ref": "Я прикрою окно.",
+            "style": "neutral",
+            "seed": null,
+            "length_ms": 1045.333,
+            "words": 3,
+            "errors": 2,
+            "hyp": "яликраю окно",
+            "hnr_db": 9.677,
+            "hnr_p10_db": 5.488,
+            "weak_core_pct": 2.817,
+            "interharmonic_db": -12.168,
+            "f0_hz": 264.081,
+            "span_st": 4.759,
+            "vowel_hf_floor_db": -40.713,
+            "sibilant_hf_p90_db": -26.399,
+            "vowel_2_4k_db": -19.378,
+            "vowel_8_12k_db": -40.232,
+            "clipped_pct": 0.0,
+            "leading_ms": 45,
+            "frication_ms": 0,
+            "frication_max_ms": 0,
+            "frication_gaps": 0,
+            "frication_gap_db": null,
+            "frication_change_db": null,
+            "errors_220": 1,
+            "hyp_220": "я векраю окно"
+          },
+          {
+            "ref": "Пожалуй, прикрою дверь.",
+            "style": "neutral",
+            "seed": null,
+            "length_ms": 1610.667,
+            "words": 3,
+            "errors": 4,
+            "hyp": "пожалуй при краю он лель",
+            "hnr_db": 10.614,
+            "hnr_p10_db": 4.595,
+            "weak_core_pct": 6.186,
+            "interharmonic_db": -12.069,
+            "f0_hz": 249.545,
+            "span_st": 8.444,
+            "vowel_hf_floor_db": -39.349,
+            "sibilant_hf_p90_db": -22.636,
+            "vowel_2_4k_db": -15.732,
+            "vowel_8_12k_db": -40.129,
+            "clipped_pct": 0.0,
+            "leading_ms": 60,
+            "frication_ms": 0,
+            "frication_max_ms": 0,
+            "frication_gaps": 0,
+            "frication_gap_db": null,
+            "frication_change_db": null,
+            "errors_220": 3,
+            "hyp_220": "пожалуй при краю нлерь"
+          }
+        ]
+      },
+      "adjusted": {
+        "cases": 8,
+        "exact": 5,
+        "words": 20,
+        "errors": 5,
+        "wer": 0.25,
+        "frication_gaps": 0,
+        "medians": {
+          "hnr_db": 10.209,
+          "hnr_p10_db": 6.8835,
+          "weak_core_pct": 0.0,
+          "interharmonic_db": -13.058,
+          "f0_hz": 237.253,
+          "span_st": 6.462,
+          "vowel_hf_floor_db": -38.767,
+          "sibilant_hf_p90_db": -22.0635,
+          "vowel_2_4k_db": -24.2325,
+          "vowel_8_12k_db": -38.8075,
+          "clipped_pct": 0.0,
+          "length_ms": 1114.6665,
+          "leading_ms": 50.0,
+          "frication_ms": 27.5,
+          "frication_max_ms": 27.5,
+          "frication_change_db": 2.307
+        },
+        "errors_220": 4,
+        "speed": {
+          "first_ms": [
+            55.777,
+            62.1783
+          ],
+          "required_ms": [
+            55.777,
+            62.1783
+          ],
+          "cpu_first_ms": [
+            55.7465,
+            62.1568
+          ],
+          "cpu_rtf": [
+            0.0887,
+            0.101
+          ],
+          "rtf": [
+            0.0887,
+            0.101
+          ]
+        },
+        "cam_cos_vs_first": 0.95907,
+        "vs_cl15": {
+          "wer_wins": 6,
+          "wer_losses": 0,
+          "equal": 2,
+          "hnr_db": {
+            "median_delta": 0.7335,
+            "positive": 6,
+            "paired": 8
+          },
+          "hnr_p10_db": {
+            "median_delta": 0.2855,
+            "positive": 7,
+            "paired": 8
+          },
+          "weak_core_pct": {
+            "median_delta": 0.0,
+            "positive": 0,
+            "paired": 8
+          },
+          "interharmonic_db": {
+            "median_delta": -1.4515,
+            "positive": 1,
+            "paired": 8
+          },
+          "vowel_2_4k_db": {
+            "median_delta": -4.728,
+            "positive": 0,
+            "paired": 8
+          },
+          "vowel_8_12k_db": {
+            "median_delta": 0.148,
+            "positive": 5,
+            "paired": 8
+          },
+          "frication_change_db": {
+            "median_delta": 0.2845,
+            "positive": 3,
+            "paired": 4
+          },
+          "length_ms": {
+            "median_delta": 0.0,
+            "positive": 3,
+            "paired": 8
+          },
+          "leading_ms": {
+            "median_delta": -2.5,
+            "positive": 0,
+            "paired": 8
+          }
+        },
+        "cases_detail": [
+          {
+            "ref": "Сейчас открою.",
+            "style": "neutral",
+            "seed": null,
+            "length_ms": 1120.0,
+            "words": 2,
+            "errors": 0,
+            "hyp": "сейчас открою",
+            "hnr_db": 9.972,
+            "hnr_p10_db": 7.301,
+            "weak_core_pct": 0.0,
+            "interharmonic_db": -12.008,
+            "f0_hz": 222.401,
+            "span_st": 8.977,
+            "vowel_hf_floor_db": -38.587,
+            "sibilant_hf_p90_db": -15.669,
+            "vowel_2_4k_db": -23.894,
+            "vowel_8_12k_db": -38.563,
+            "clipped_pct": 0.0,
+            "leading_ms": 50,
+            "frication_ms": 180,
+            "frication_max_ms": 85,
+            "frication_gaps": 0,
+            "frication_gap_db": null,
+            "frication_change_db": 2.325,
+            "errors_220": 0,
+            "hyp_220": "сейчас открою"
+          },
+          {
+            "ref": "Открою список.",
+            "style": "neutral",
+            "seed": null,
+            "length_ms": 1066.667,
+            "words": 2,
+            "errors": 0,
+            "hyp": "открою список",
+            "hnr_db": 11.026,
+            "hnr_p10_db": 6.682,
+            "weak_core_pct": 2.778,
+            "interharmonic_db": -13.47,
+            "f0_hz": 271.408,
+            "span_st": 5.116,
+            "vowel_hf_floor_db": -38.799,
+            "sibilant_hf_p90_db": -19.626,
+            "vowel_2_4k_db": -20.076,
+            "vowel_8_12k_db": -36.85,
+            "clipped_pct": 0.0,
+            "leading_ms": 45,
+            "frication_ms": 125,
+            "frication_max_ms": 65,
+            "frication_gaps": 0,
+            "frication_gap_db": null,
+            "frication_change_db": 1.814,
+            "errors_220": 0,
+            "hyp_220": "открою список"
+          },
+          {
+            "ref": "Сначала открою окно.",
+            "style": "neutral",
+            "seed": null,
+            "length_ms": 1472.0,
+            "words": 3,
+            "errors": 1,
+            "hyp": "сначала открою к окно",
+            "hnr_db": 9.929,
+            "hnr_p10_db": 5.675,
+            "weak_core_pct": 0.0,
+            "interharmonic_db": -14.172,
+            "f0_hz": 208.979,
+            "span_st": 5.45,
+            "vowel_hf_floor_db": -41.062,
+            "sibilant_hf_p90_db": -26.184,
+            "vowel_2_4k_db": -24.71,
+            "vowel_8_12k_db": -41.049,
+            "clipped_pct": 0.0,
+            "leading_ms": 65,
+            "frication_ms": 55,
+            "frication_max_ms": 55,
+            "frication_gaps": 0,
+            "frication_gap_db": null,
+            "frication_change_db": 2.39,
+            "errors_220": 1,
+            "hyp_220": "сначала открою в окно"
+          },
+          {
+            "ref": "Закрою вкладку.",
+            "style": "neutral",
+            "seed": null,
+            "length_ms": 1088.0,
+            "words": 2,
+            "errors": 0,
+            "hyp": "закрою вкладку",
+            "hnr_db": 10.139,
+            "hnr_p10_db": 7.085,
+            "weak_core_pct": 0.0,
+            "interharmonic_db": -14.743,
+            "f0_hz": 228.662,
+            "span_st": 8.067,
+            "vowel_hf_floor_db": -37.606,
+            "sibilant_hf_p90_db": -23.321,
+            "vowel_2_4k_db": -24.571,
+            "vowel_8_12k_db": -39.052,
+            "clipped_pct": 0.0,
+            "leading_ms": 50,
+            "frication_ms": 0,
+            "frication_max_ms": 0,
+            "frication_gaps": 0,
+            "frication_gap_db": null,
+            "frication_change_db": null,
+            "errors_220": 0,
+            "hyp_220": "закрою вкладку"
+          },
+          {
+            "ref": "Потом закрою дверь.",
+            "style": "neutral",
+            "seed": null,
+            "length_ms": 1152.0,
+            "words": 3,
+            "errors": 2,
+            "hyp": "вы там закрою дверь",
+            "hnr_db": 11.986,
+            "hnr_p10_db": 7.597,
+            "weak_core_pct": 0.0,
+            "interharmonic_db": -14.395,
+            "f0_hz": 262.88,
+            "span_st": 6.126,
+            "vowel_hf_floor_db": -38.034,
+            "sibilant_hf_p90_db": -20.806,
+            "vowel_2_4k_db": -25.05,
+            "vowel_8_12k_db": -37.171,
+            "clipped_pct": 0.0,
+            "leading_ms": 65,
+            "frication_ms": 0,
+            "frication_max_ms": 0,
+            "frication_gaps": 0,
+            "frication_gap_db": null,
+            "frication_change_db": null,
+            "errors_220": 0,
+            "hyp_220": "потом закрою дверь"
+          },
+          {
+            "ref": "Закрою лишнее.",
+            "style": "neutral",
+            "seed": null,
+            "length_ms": 1109.333,
+            "words": 2,
+            "errors": 0,
+            "hyp": "закрою лишнее",
+            "hnr_db": 11.858,
+            "hnr_p10_db": 8.87,
+            "weak_core_pct": 0.0,
+            "interharmonic_db": -12.167,
+            "f0_hz": 273.126,
+            "span_st": 4.581,
+            "vowel_hf_floor_db": -39.598,
+            "sibilant_hf_p90_db": -23.664,
+            "vowel_2_4k_db": -19.985,
+            "vowel_8_12k_db": -36.683,
+            "clipped_pct": 0.0,
+            "leading_ms": 50,
+            "frication_ms": 105,
+            "frication_max_ms": 105,
+            "frication_gaps": 0,
+            "frication_gap_db": null,
+            "frication_change_db": 2.289,
+            "errors_220": 0,
+            "hyp_220": "закрою лишнее"
+          },
+          {
+            "ref": "Я прикрою окно.",
+            "style": "neutral",
+            "seed": null,
+            "length_ms": 1088.0,
+            "words": 3,
+            "errors": 2,
+            "hyp": "я ликрою в окно",
+            "hnr_db": 10.279,
+            "hnr_p10_db": 5.79,
+            "weak_core_pct": 0.0,
+            "interharmonic_db": -12.495,
+            "f0_hz": 224.608,
+            "span_st": 6.798,
+            "vowel_hf_floor_db": -42.048,
+            "sibilant_hf_p90_db": -27.363,
+            "vowel_2_4k_db": -25.15,
+            "vowel_8_12k_db": -40.655,
+            "clipped_pct": 0.0,
+            "leading_ms": 45,
+            "frication_ms": 0,
+            "frication_max_ms": 0,
+            "frication_gaps": 0,
+            "frication_gap_db": null,
+            "frication_change_db": null,
+            "errors_220": 3,
+            "hyp_220": "я век крою в окно"
+          },
+          {
+            "ref": "Пожалуй, прикрою дверь.",
+            "style": "neutral",
+            "seed": null,
+            "length_ms": 1610.667,
+            "words": 3,
+            "errors": 0,
+            "hyp": "пожалуй прикрою дверь",
+            "hnr_db": 10.043,
+            "hnr_p10_db": 4.864,
+            "weak_core_pct": 1.031,
+            "interharmonic_db": -12.646,
+            "f0_hz": 245.844,
+            "span_st": 7.185,
+            "vowel_hf_floor_db": -38.735,
+            "sibilant_hf_p90_db": -20.186,
+            "vowel_2_4k_db": -19.056,
+            "vowel_8_12k_db": -39.955,
+            "clipped_pct": 0.0,
+            "leading_ms": 50,
+            "frication_ms": 0,
+            "frication_max_ms": 0,
+            "frication_gaps": 0,
+            "frication_gap_db": null,
+            "frication_change_db": null,
+            "errors_220": 0,
+            "hyp_220": "пожалуй прикрою дверь"
+          }
+        ]
+      }
+    },
+    "solver": {
+      "normal": {
+        "cases": 7,
+        "exact": 6,
+        "words": 17,
+        "errors": 1,
+        "wer": 0.05882,
+        "frication_gaps": 0,
+        "medians": {
+          "hnr_db": 10.116,
+          "hnr_p10_db": 6.507,
+          "weak_core_pct": 1.961,
+          "interharmonic_db": -12.158,
+          "f0_hz": 243.712,
+          "span_st": 9.935,
+          "vowel_hf_floor_db": -35.989,
+          "sibilant_hf_p90_db": -15.669,
+          "vowel_2_4k_db": -19.999,
+          "vowel_8_12k_db": -38.563,
+          "clipped_pct": 0.0,
+          "length_ms": 1088.0,
+          "leading_ms": 55.0,
+          "frication_ms": 180.0,
+          "frication_max_ms": 95.0,
+          "frication_change_db": 2.124
+        },
+        "speed": {
+          "first_ms": [
+            54.301,
+            102.2835
+          ],
+          "required_ms": [
+            54.301,
+            102.2835
+          ],
+          "cpu_first_ms": [
+            54.311,
+            102.1809
+          ],
+          "cpu_rtf": [
+            0.0906,
+            0.141
+          ],
+          "rtf": [
+            0.0906,
+            0.1411
+          ]
+        },
+        "cam_cos_vs_first": 1.0,
+        "mistakes": [
+          {
+            "ref": "Ещё чуть-чуть.",
+            "style": "neutral",
+            "seed": null,
+            "hyp": "ее чуть чуть"
+          }
+        ]
+      },
+      "cool": {
+        "cases": 7,
+        "exact": 6,
+        "words": 17,
+        "errors": 1,
+        "wer": 0.05882,
+        "frication_gaps": 0,
+        "medians": {
+          "hnr_db": 10.192,
+          "hnr_p10_db": 6.543,
+          "weak_core_pct": 0.0,
+          "interharmonic_db": -12.481,
+          "f0_hz": 243.174,
+          "span_st": 9.84,
+          "vowel_hf_floor_db": -36.092,
+          "sibilant_hf_p90_db": -14.786,
+          "vowel_2_4k_db": -21.243,
+          "vowel_8_12k_db": -38.686,
+          "clipped_pct": 0.0,
+          "length_ms": 1088.0,
+          "leading_ms": 55.0,
+          "frication_ms": 190.0,
+          "frication_max_ms": 95.0,
+          "frication_change_db": 2.183
+        },
+        "speed": {
+          "first_ms": [
+            55.188,
+            160.4845
+          ],
+          "required_ms": [
+            55.188,
+            160.4845
+          ],
+          "cpu_first_ms": [
+            55.201,
+            160.1553
+          ],
+          "cpu_rtf": [
+            0.0911,
+            0.1833
+          ],
+          "rtf": [
+            0.0911,
+            0.1849
+          ]
+        },
+        "cam_cos_vs_first": 0.9946,
+        "vs_normal": {
+          "wer_wins": 0,
+          "wer_losses": 0,
+          "equal": 7,
+          "hnr_db": {
+            "median_delta": 0.071,
+            "positive": 7,
+            "paired": 7
+          },
+          "hnr_p10_db": {
+            "median_delta": -0.1,
+            "positive": 1,
+            "paired": 7
+          },
+          "weak_core_pct": {
+            "median_delta": 0.0,
+            "positive": 1,
+            "paired": 7
+          },
+          "interharmonic_db": {
+            "median_delta": -0.451,
+            "positive": 2,
+            "paired": 7
+          },
+          "vowel_2_4k_db": {
+            "median_delta": -0.024,
+            "positive": 3,
+            "paired": 7
+          },
+          "vowel_8_12k_db": {
+            "median_delta": -0.058,
+            "positive": 2,
+            "paired": 7
+          },
+          "frication_change_db": {
+            "median_delta": -0.061,
+            "positive": 3,
+            "paired": 7
+          },
+          "length_ms": {
+            "median_delta": 0.0,
+            "positive": 0,
+            "paired": 7
+          },
+          "leading_ms": {
+            "median_delta": 0.0,
+            "positive": 1,
+            "paired": 7
+          }
+        },
+        "mistakes": [
+          {
+            "ref": "Ещё чуть-чуть.",
+            "style": "neutral",
+            "seed": null,
+            "hyp": "ее чуть чуть"
+          }
+        ]
+      },
+      "cold": {
+        "cases": 7,
+        "exact": 6,
+        "words": 17,
+        "errors": 1,
+        "wer": 0.05882,
+        "frication_gaps": 0,
+        "medians": {
+          "hnr_db": 10.144,
+          "hnr_p10_db": 6.505,
+          "weak_core_pct": 0.0,
+          "interharmonic_db": -12.348,
+          "f0_hz": 242.658,
+          "span_st": 9.839,
+          "vowel_hf_floor_db": -36.136,
+          "sibilant_hf_p90_db": -13.519,
+          "vowel_2_4k_db": -21.266,
+          "vowel_8_12k_db": -38.535,
+          "clipped_pct": 0.0,
+          "length_ms": 1088.0,
+          "leading_ms": 55.0,
+          "frication_ms": 190.0,
+          "frication_max_ms": 95.0,
+          "frication_change_db": 2.34
+        },
+        "speed": {
+          "first_ms": [
+            54.252,
+            120.3265
+          ],
+          "required_ms": [
+            54.252,
+            120.3265
+          ],
+          "cpu_first_ms": [
+            54.263,
+            114.5315
+          ],
+          "cpu_rtf": [
+            0.0904,
+            0.1745
+          ],
+          "rtf": [
+            0.0904,
+            0.1843
+          ]
+        },
+        "cam_cos_vs_first": 0.98764,
+        "vs_normal": {
+          "wer_wins": 0,
+          "wer_losses": 0,
+          "equal": 7,
+          "hnr_db": {
+            "median_delta": 0.071,
+            "positive": 6,
+            "paired": 7
+          },
+          "hnr_p10_db": {
+            "median_delta": -0.195,
+            "positive": 0,
+            "paired": 7
+          },
+          "weak_core_pct": {
+            "median_delta": 0.0,
+            "positive": 1,
+            "paired": 7
+          },
+          "interharmonic_db": {
+            "median_delta": -0.34,
+            "positive": 2,
+            "paired": 7
+          },
+          "vowel_2_4k_db": {
+            "median_delta": 0.105,
+            "positive": 4,
+            "paired": 7
+          },
+          "vowel_8_12k_db": {
+            "median_delta": -0.077,
+            "positive": 3,
+            "paired": 7
+          },
+          "frication_change_db": {
+            "median_delta": 0.065,
+            "positive": 5,
+            "paired": 6
+          },
+          "length_ms": {
+            "median_delta": 0.0,
+            "positive": 0,
+            "paired": 7
+          },
+          "leading_ms": {
+            "median_delta": 0.0,
+            "positive": 0,
+            "paired": 7
+          }
+        },
+        "mistakes": [
+          {
+            "ref": "Ещё чуть-чуть.",
+            "style": "neutral",
+            "seed": null,
+            "hyp": "ее чуть чуть"
+          }
+        ]
+      },
+      "warm": {
+        "cases": 7,
+        "exact": 6,
+        "words": 17,
+        "errors": 1,
+        "wer": 0.05882,
+        "frication_gaps": 0,
+        "medians": {
+          "hnr_db": 10.219,
+          "hnr_p10_db": 6.39,
+          "weak_core_pct": 2.041,
+          "interharmonic_db": -11.754,
+          "f0_hz": 244.197,
+          "span_st": 9.914,
+          "vowel_hf_floor_db": -36.13,
+          "sibilant_hf_p90_db": -16.035,
+          "vowel_2_4k_db": -19.682,
+          "vowel_8_12k_db": -38.613,
+          "clipped_pct": 0.0,
+          "length_ms": 1088.0,
+          "leading_ms": 55.0,
+          "frication_ms": 175.0,
+          "frication_max_ms": 95.0,
+          "frication_change_db": 2.191
+        },
+        "speed": {
+          "first_ms": [
+            55.293,
+            89.8334
+          ],
+          "required_ms": [
+            55.293,
+            89.8334
+          ],
+          "cpu_first_ms": [
+            55.29,
+            89.4429
+          ],
+          "cpu_rtf": [
+            0.0884,
+            0.1247
+          ],
+          "rtf": [
+            0.0885,
+            0.1248
+          ]
+        },
+        "cam_cos_vs_first": 0.99227,
+        "vs_normal": {
+          "wer_wins": 0,
+          "wer_losses": 0,
+          "equal": 7,
+          "hnr_db": {
+            "median_delta": 0.055,
+            "positive": 5,
+            "paired": 7
+          },
+          "hnr_p10_db": {
+            "median_delta": 0.16,
+            "positive": 5,
+            "paired": 7
+          },
+          "weak_core_pct": {
+            "median_delta": 0.0,
+            "positive": 1,
+            "paired": 7
+          },
+          "interharmonic_db": {
+            "median_delta": 0.159,
+            "positive": 6,
+            "paired": 7
+          },
+          "vowel_2_4k_db": {
+            "median_delta": -0.02,
+            "positive": 3,
+            "paired": 7
+          },
+          "vowel_8_12k_db": {
+            "median_delta": -0.045,
+            "positive": 2,
+            "paired": 7
+          },
+          "frication_change_db": {
+            "median_delta": 0.083,
+            "positive": 6,
+            "paired": 7
+          },
+          "length_ms": {
+            "median_delta": 0.0,
+            "positive": 0,
+            "paired": 7
+          },
+          "leading_ms": {
+            "median_delta": 0.0,
+            "positive": 0,
+            "paired": 7
+          }
+        },
+        "mistakes": [
+          {
+            "ref": "Ещё чуть-чуть.",
+            "style": "neutral",
+            "seed": null,
+            "hyp": "ее чуть чуть"
+          }
+        ]
+      },
+      "early": {
+        "cases": 7,
+        "exact": 6,
+        "words": 17,
+        "errors": 1,
+        "wer": 0.05882,
+        "frication_gaps": 0,
+        "medians": {
+          "hnr_db": 10.358,
+          "hnr_p10_db": 6.984,
+          "weak_core_pct": 0.0,
+          "interharmonic_db": -13.018,
+          "f0_hz": 242.247,
+          "span_st": 9.837,
+          "vowel_hf_floor_db": -36.404,
+          "sibilant_hf_p90_db": -15.65,
+          "vowel_2_4k_db": -20.528,
+          "vowel_8_12k_db": -38.86,
+          "clipped_pct": 0.0,
+          "length_ms": 1088.0,
+          "leading_ms": 55.0,
+          "frication_ms": 185.0,
+          "frication_max_ms": 95.0,
+          "frication_change_db": 2.2345
+        },
+        "speed": {
+          "first_ms": [
+            71.131,
+            102.4762
+          ],
+          "required_ms": [
+            71.131,
+            102.4762
+          ],
+          "cpu_first_ms": [
+            70.908,
+            102.4856
+          ],
+          "cpu_rtf": [
+            0.1041,
+            0.1357
+          ],
+          "rtf": [
+            0.1044,
+            0.1357
+          ]
+        },
+        "cam_cos_vs_first": 0.99619,
+        "vs_normal": {
+          "wer_wins": 0,
+          "wer_losses": 0,
+          "equal": 7,
+          "hnr_db": {
+            "median_delta": 0.242,
+            "positive": 7,
+            "paired": 7
+          },
+          "hnr_p10_db": {
+            "median_delta": 0.477,
+            "positive": 6,
+            "paired": 7
+          },
+          "weak_core_pct": {
+            "median_delta": 0.0,
+            "positive": 1,
+            "paired": 7
+          },
+          "interharmonic_db": {
+            "median_delta": -0.88,
+            "positive": 0,
+            "paired": 7
+          },
+          "vowel_2_4k_db": {
+            "median_delta": -0.271,
+            "positive": 1,
+            "paired": 7
+          },
+          "vowel_8_12k_db": {
+            "median_delta": -0.297,
+            "positive": 1,
+            "paired": 7
+          },
+          "frication_change_db": {
+            "median_delta": -0.008,
+            "positive": 3,
+            "paired": 6
+          },
+          "length_ms": {
+            "median_delta": 0.0,
+            "positive": 0,
+            "paired": 7
+          },
+          "leading_ms": {
+            "median_delta": 0.0,
+            "positive": 1,
+            "paired": 7
+          }
+        },
+        "mistakes": [
+          {
+            "ref": "Ещё чуть-чуть.",
+            "style": "neutral",
+            "seed": null,
+            "hyp": "ея чуть чуть"
+          }
+        ]
+      },
+      "late": {
+        "cases": 7,
+        "exact": 6,
+        "words": 17,
+        "errors": 1,
+        "wer": 0.05882,
+        "frication_gaps": 0,
+        "medians": {
+          "hnr_db": 10.818,
+          "hnr_p10_db": 7.1,
+          "weak_core_pct": 0.0,
+          "interharmonic_db": -12.728,
+          "f0_hz": 242.842,
+          "span_st": 9.88,
+          "vowel_hf_floor_db": -36.561,
+          "sibilant_hf_p90_db": -16.339,
+          "vowel_2_4k_db": -21.26,
+          "vowel_8_12k_db": -39.103,
+          "clipped_pct": 0.0,
+          "length_ms": 1088.0,
+          "leading_ms": 55.0,
+          "frication_ms": 175.0,
+          "frication_max_ms": 95.0,
+          "frication_change_db": 2.066
+        },
+        "speed": {
+          "first_ms": [
+            60.508,
+            95.1984
+          ],
+          "required_ms": [
+            60.508,
+            95.1984
+          ],
+          "cpu_first_ms": [
+            60.515,
+            95.2081
+          ],
+          "cpu_rtf": [
+            0.1067,
+            0.1215
+          ],
+          "rtf": [
+            0.1069,
+            0.1215
+          ]
+        },
+        "cam_cos_vs_first": 0.98968,
+        "vs_normal": {
+          "wer_wins": 0,
+          "wer_losses": 0,
+          "equal": 7,
+          "hnr_db": {
+            "median_delta": 0.628,
+            "positive": 7,
+            "paired": 7
+          },
+          "hnr_p10_db": {
+            "median_delta": 0.383,
+            "positive": 5,
+            "paired": 7
+          },
+          "weak_core_pct": {
+            "median_delta": 0.0,
+            "positive": 0,
+            "paired": 7
+          },
+          "interharmonic_db": {
+            "median_delta": -0.87,
+            "positive": 1,
+            "paired": 7
+          },
+          "vowel_2_4k_db": {
+            "median_delta": -0.236,
+            "positive": 1,
+            "paired": 7
+          },
+          "vowel_8_12k_db": {
+            "median_delta": -0.577,
+            "positive": 0,
+            "paired": 7
+          },
+          "frication_change_db": {
+            "median_delta": -0.02,
+            "positive": 3,
+            "paired": 6
+          },
+          "length_ms": {
+            "median_delta": 0.0,
+            "positive": 0,
+            "paired": 7
+          },
+          "leading_ms": {
+            "median_delta": 0.0,
+            "positive": 1,
+            "paired": 7
+          }
+        },
+        "mistakes": [
+          {
+            "ref": "Ещё чуть-чуть.",
+            "style": "neutral",
+            "seed": null,
+            "hyp": "ея чуть чуть"
+          }
+        ]
+      },
+      "more": {
+        "cases": 7,
+        "exact": 6,
+        "words": 17,
+        "errors": 1,
+        "wer": 0.05882,
+        "frication_gaps": 0,
+        "medians": {
+          "hnr_db": 10.773,
+          "hnr_p10_db": 6.94,
+          "weak_core_pct": 1.02,
+          "interharmonic_db": -13.391,
+          "f0_hz": 242.709,
+          "span_st": 9.944,
+          "vowel_hf_floor_db": -36.993,
+          "sibilant_hf_p90_db": -17.502,
+          "vowel_2_4k_db": -20.857,
+          "vowel_8_12k_db": -39.417,
+          "clipped_pct": 0.0,
+          "length_ms": 1088.0,
+          "leading_ms": 55.0,
+          "frication_ms": 165.0,
+          "frication_max_ms": 95.0,
+          "frication_change_db": 2.0245
+        },
+        "speed": {
+          "first_ms": [
+            74.548,
+            100.9482
+          ],
+          "required_ms": [
+            74.548,
+            100.9482
+          ],
+          "cpu_first_ms": [
+            74.555,
+            100.9467
+          ],
+          "cpu_rtf": [
+            0.113,
+            0.1315
+          ],
+          "rtf": [
+            0.1146,
+            0.1315
+          ]
+        },
+        "cam_cos_vs_first": 0.99428,
+        "vs_normal": {
+          "wer_wins": 0,
+          "wer_losses": 0,
+          "equal": 7,
+          "hnr_db": {
+            "median_delta": 0.531,
+            "positive": 7,
+            "paired": 7
+          },
+          "hnr_p10_db": {
+            "median_delta": 0.485,
+            "positive": 7,
+            "paired": 7
+          },
+          "weak_core_pct": {
+            "median_delta": -0.038,
+            "positive": 0,
+            "paired": 7
+          },
+          "interharmonic_db": {
+            "median_delta": -1.233,
+            "positive": 0,
+            "paired": 7
+          },
+          "vowel_2_4k_db": {
+            "median_delta": -0.523,
+            "positive": 0,
+            "paired": 7
+          },
+          "vowel_8_12k_db": {
+            "median_delta": -0.849,
+            "positive": 0,
+            "paired": 7
+          },
+          "frication_change_db": {
+            "median_delta": -0.0305,
+            "positive": 1,
+            "paired": 6
+          },
+          "length_ms": {
+            "median_delta": 0.0,
+            "positive": 0,
+            "paired": 7
+          },
+          "leading_ms": {
+            "median_delta": 0.0,
+            "positive": 2,
+            "paired": 7
+          }
+        },
+        "mistakes": [
+          {
+            "ref": "Ещё чуть-чуть.",
+            "style": "neutral",
+            "seed": null,
+            "hyp": "я чуть чуть"
+          }
+        ]
+      }
+    },
+    "speaker_modes": {
+      "normal": {
+        "cases": 21,
+        "exact": 17,
+        "words": 51,
+        "errors": 4,
+        "wer": 0.07843,
+        "frication_gaps": 0,
+        "medians": {
+          "hnr_db": 9.996,
+          "hnr_p10_db": 5.366,
+          "weak_core_pct": 0.0,
+          "interharmonic_db": -11.42,
+          "f0_hz": 243.451,
+          "span_st": 9.844,
+          "vowel_hf_floor_db": -35.021,
+          "sibilant_hf_p90_db": -5.585,
+          "vowel_2_4k_db": -19.619,
+          "vowel_8_12k_db": -35.694,
+          "clipped_pct": 0.0,
+          "length_ms": 1088.0,
+          "leading_ms": 55.0,
+          "frication_ms": 200.0,
+          "frication_max_ms": 95.0,
+          "frication_change_db": 2.1085
+        },
+        "speed": {
+          "first_ms": [
+            63.461,
+            94.49
+          ],
+          "required_ms": [
+            63.461,
+            94.49
+          ],
+          "cpu_first_ms": [
+            63.472,
+            94.499
+          ],
+          "cpu_rtf": [
+            0.1073,
+            0.1391
+          ],
+          "rtf": [
+            0.1072,
+            0.1391
+          ]
+        },
+        "cam_cos_vs_first": 1.0,
+        "mistakes": [
+          {
+            "ref": "Сейчас открою.",
+            "style": "calm",
+            "seed": null,
+            "hyp": "сейчас окрою"
+          },
+          {
+            "ref": "Ещё чуть-чуть.",
+            "style": "calm",
+            "seed": null,
+            "hyp": "я чуть чуть"
+          },
+          {
+            "ref": "Я здесь.",
+            "style": "playful",
+            "seed": null,
+            "hyp": "здесь"
+          },
+          {
+            "ref": "Щёлкнула не туда.",
+            "style": "playful",
+            "seed": null,
+            "hyp": "окнула не туда"
+          }
+        ]
+      },
+      "late": {
+        "cases": 21,
+        "exact": 16,
+        "words": 51,
+        "errors": 5,
+        "wer": 0.09804,
+        "frication_gaps": 0,
+        "medians": {
+          "hnr_db": 10.738,
+          "hnr_p10_db": 5.882,
+          "weak_core_pct": 0.0,
+          "interharmonic_db": -13.119,
+          "f0_hz": 244.05,
+          "span_st": 10.331,
+          "vowel_hf_floor_db": -35.784,
+          "sibilant_hf_p90_db": -5.635,
+          "vowel_2_4k_db": -20.199,
+          "vowel_8_12k_db": -36.592,
+          "clipped_pct": 0.0,
+          "length_ms": 1088.0,
+          "leading_ms": 55.0,
+          "frication_ms": 185.0,
+          "frication_max_ms": 90.0,
+          "frication_change_db": 1.891
+        },
+        "speed": {
+          "first_ms": [
+            72.409,
+            107.198
+          ],
+          "required_ms": [
+            72.409,
+            107.198
+          ],
+          "cpu_first_ms": [
+            72.417,
+            107.197
+          ],
+          "cpu_rtf": [
+            0.1137,
+            0.2203
+          ],
+          "rtf": [
+            0.1137,
+            0.2207
+          ]
+        },
+        "cam_cos_vs_first": 0.99178,
+        "vs_normal": {
+          "wer_wins": 0,
+          "wer_losses": 1,
+          "equal": 20,
+          "hnr_db": {
+            "median_delta": 0.481,
+            "positive": 20,
+            "paired": 21
+          },
+          "hnr_p10_db": {
+            "median_delta": 0.5,
+            "positive": 20,
+            "paired": 21
+          },
+          "weak_core_pct": {
+            "median_delta": 0.0,
+            "positive": 3,
+            "paired": 21
+          },
+          "interharmonic_db": {
+            "median_delta": -1.104,
+            "positive": 0,
+            "paired": 21
+          },
+          "vowel_2_4k_db": {
+            "median_delta": -0.435,
+            "positive": 4,
+            "paired": 21
+          },
+          "vowel_8_12k_db": {
+            "median_delta": -0.578,
+            "positive": 1,
+            "paired": 21
+          },
+          "frication_change_db": {
+            "median_delta": -0.2235,
+            "positive": 6,
+            "paired": 20
+          },
+          "length_ms": {
+            "median_delta": 0.0,
+            "positive": 0,
+            "paired": 21
+          },
+          "leading_ms": {
+            "median_delta": 0.0,
+            "positive": 5,
+            "paired": 21
+          }
+        },
+        "mistakes": [
+          {
+            "ref": "Сейчас открою.",
+            "style": "calm",
+            "seed": null,
+            "hyp": "сейчас окрою"
+          },
+          {
+            "ref": "Ещё чуть-чуть.",
+            "style": "calm",
+            "seed": null,
+            "hyp": "я чуть чуть"
+          },
+          {
+            "ref": "Я здесь.",
+            "style": "playful",
+            "seed": null,
+            "hyp": "здесь"
+          },
+          {
+            "ref": "Щёлкнула не туда.",
+            "style": "playful",
+            "seed": null,
+            "hyp": "окнула не туда"
+          },
+          {
+            "ref": "Ещё чуть-чуть.",
+            "style": "neutral",
+            "seed": 917,
+            "hyp": "ее чуть чуть"
+          }
+        ]
+      }
+    },
+    "starts": {
+      "cl15": {
+        "cases": 24,
+        "exact": 7,
+        "words": 48,
+        "errors": 30,
+        "wer": 0.625,
+        "frication_gaps": 0,
+        "medians": {
+          "hnr_db": 8.88,
+          "hnr_p10_db": 5.302,
+          "weak_core_pct": 0.0,
+          "interharmonic_db": -9.934,
+          "f0_hz": 247.7845,
+          "span_st": 5.342,
+          "vowel_hf_floor_db": -32.6045,
+          "sibilant_hf_p90_db": -18.14,
+          "vowel_2_4k_db": -18.6,
+          "vowel_8_12k_db": -34.024,
+          "clipped_pct": 0.0,
+          "length_ms": 544.0,
+          "leading_ms": 45.0,
+          "frication_ms": 0.0,
+          "frication_max_ms": 0.0,
+          "frication_change_db": 1.7015
+        },
+        "speed": {
+          "first_ms": [
+            45.8125,
+            63.8649
+          ],
+          "required_ms": [
+            45.8125,
+            63.8649
+          ],
+          "cpu_first_ms": [
+            45.822,
+            63.5162
+          ],
+          "cpu_rtf": [
+            0.1141,
+            0.159
+          ],
+          "rtf": [
+            0.1161,
+            0.159
+          ]
+        },
+        "cam_cos_vs_first": 1.0,
+        "mistakes": [
+          {
+            "ref": "Я здесь.",
+            "style": "neutral",
+            "seed": null,
+            "hyp": ""
+          },
+          {
+            "ref": "Я тут.",
+            "style": "neutral",
+            "seed": null,
+            "hyp": ""
+          },
+          {
+            "ref": "Я жду.",
+            "style": "neutral",
+            "seed": null,
+            "hyp": ""
+          },
+          {
+            "ref": "Я вижу.",
+            "style": "neutral",
+            "seed": null,
+            "hyp": "вижу"
+          },
+          {
+            "ref": "Я пойду?",
+            "style": "neutral",
+            "seed": null,
+            "hyp": "я иду"
+          },
+          {
+            "ref": "Я здесь.",
+            "style": "calm",
+            "seed": null,
+            "hyp": ""
+          },
+          {
+            "ref": "Я тут.",
+            "style": "calm",
+            "seed": null,
+            "hyp": ""
+          },
+          {
+            "ref": "Я жду.",
+            "style": "calm",
+            "seed": null,
+            "hyp": ""
+          },
+          {
+            "ref": "Я пойду?",
+            "style": "calm",
+            "seed": null,
+            "hyp": "я иду"
+          },
+          {
+            "ref": "Я здесь.",
+            "style": "playful",
+            "seed": null,
+            "hyp": ""
+          },
+          {
+            "ref": "Я тут.",
+            "style": "playful",
+            "seed": null,
+            "hyp": ""
+          },
+          {
+            "ref": "Я жду.",
+            "style": "playful",
+            "seed": null,
+            "hyp": "б"
+          },
+          {
+            "ref": "Я пойду?",
+            "style": "playful",
+            "seed": null,
+            "hyp": "иду"
+          },
+          {
+            "ref": "Я здесь.",
+            "style": "neutral",
+            "seed": 917,
+            "hyp": ""
+          },
+          {
+            "ref": "Я тут.",
+            "style": "neutral",
+            "seed": 917,
+            "hyp": ""
+          },
+          {
+            "ref": "Я жду.",
+            "style": "neutral",
+            "seed": 917,
+            "hyp": ""
+          },
+          {
+            "ref": "Я пойду?",
+            "style": "neutral",
+            "seed": 917,
+            "hyp": "я иду"
+          }
+        ]
+      },
+      "adjusted": {
+        "cases": 24,
+        "exact": 22,
+        "words": 48,
+        "errors": 3,
+        "wer": 0.0625,
+        "frication_gaps": 0,
+        "medians": {
+          "hnr_db": 8.777,
+          "hnr_p10_db": 5.4235,
+          "weak_core_pct": 0.0,
+          "interharmonic_db": -10.217,
+          "f0_hz": 231.109,
+          "span_st": 5.7535,
+          "vowel_hf_floor_db": -35.195,
+          "sibilant_hf_p90_db": -19.231,
+          "vowel_2_4k_db": -15.785,
+          "vowel_8_12k_db": -37.464,
+          "clipped_pct": 0.0,
+          "length_ms": 608.0,
+          "leading_ms": 35.0,
+          "frication_ms": 0.0,
+          "frication_max_ms": 0.0,
+          "frication_change_db": 1.646
+        },
+        "speed": {
+          "first_ms": [
+            47.451,
+            83.0957
+          ],
+          "required_ms": [
+            47.451,
+            83.0957
+          ],
+          "cpu_first_ms": [
+            47.4595,
+            83.1067
+          ],
+          "cpu_rtf": [
+            0.1188,
+            0.2162
+          ],
+          "rtf": [
+            0.1189,
+            0.2162
+          ]
+        },
+        "cam_cos_vs_first": 0.91611,
+        "vs_cl15": {
+          "wer_wins": 16,
+          "wer_losses": 0,
+          "equal": 8,
+          "hnr_db": {
+            "median_delta": -0.0685,
+            "positive": 11,
+            "paired": 24
+          },
+          "hnr_p10_db": {
+            "median_delta": 0.089,
+            "positive": 12,
+            "paired": 24
+          },
+          "weak_core_pct": {
+            "median_delta": 0.0,
+            "positive": 7,
+            "paired": 24
+          },
+          "interharmonic_db": {
+            "median_delta": -0.2295,
+            "positive": 11,
+            "paired": 24
+          },
+          "vowel_2_4k_db": {
+            "median_delta": 1.4145,
+            "positive": 14,
+            "paired": 24
+          },
+          "vowel_8_12k_db": {
+            "median_delta": -3.3665,
+            "positive": 3,
+            "paired": 24
+          },
+          "frication_change_db": {
+            "median_delta": -0.084,
+            "positive": 3,
+            "paired": 7
+          },
+          "length_ms": {
+            "median_delta": 53.334,
+            "positive": 24,
+            "paired": 24
+          },
+          "leading_ms": {
+            "median_delta": -10.0,
+            "positive": 0,
+            "paired": 24
+          }
+        },
+        "mistakes": [
+          {
+            "ref": "Я здесь.",
+            "style": "playful",
+            "seed": null,
+            "hyp": "здесь"
+          },
+          {
+            "ref": "Я жду.",
+            "style": "neutral",
+            "seed": 917,
+            "hyp": "яжду"
+          }
+        ]
+      },
+      "lead_only": {
+        "cases": 24,
+        "exact": 19,
+        "words": 48,
+        "errors": 9,
+        "wer": 0.1875,
+        "frication_gaps": 0,
+        "medians": {
+          "hnr_db": 9.132,
+          "hnr_p10_db": 5.5995,
+          "weak_core_pct": 0.0,
+          "interharmonic_db": -10.6705,
+          "f0_hz": 242.737,
+          "span_st": 4.7835,
+          "vowel_hf_floor_db": -35.195,
+          "sibilant_hf_p90_db": -18.78,
+          "vowel_2_4k_db": -16.6425,
+          "vowel_8_12k_db": -37.8405,
+          "clipped_pct": 0.0,
+          "length_ms": 581.3335,
+          "leading_ms": 35.0,
+          "frication_ms": 0.0,
+          "frication_max_ms": 0.0,
+          "frication_change_db": 1.7225
+        },
+        "speed": {
+          "first_ms": [
+            43.9925,
+            75.6657
+          ],
+          "required_ms": [
+            43.9925,
+            75.6657
+          ],
+          "cpu_first_ms": [
+            44.0035,
+            75.6743
+          ],
+          "cpu_rtf": [
+            0.1101,
+            0.2163
+          ],
+          "rtf": [
+            0.1101,
+            0.2276
+          ]
+        },
+        "cam_cos_vs_first": 0.92017,
+        "vs_cl15": {
+          "wer_wins": 14,
+          "wer_losses": 1,
+          "equal": 9,
+          "hnr_db": {
+            "median_delta": 0.41,
+            "positive": 17,
+            "paired": 24
+          },
+          "hnr_p10_db": {
+            "median_delta": 0.588,
+            "positive": 14,
+            "paired": 24
+          },
+          "weak_core_pct": {
+            "median_delta": 0.0,
+            "positive": 1,
+            "paired": 24
+          },
+          "interharmonic_db": {
+            "median_delta": -0.609,
+            "positive": 6,
+            "paired": 24
+          },
+          "vowel_2_4k_db": {
+            "median_delta": 0.484,
+            "positive": 12,
+            "paired": 24
+          },
+          "vowel_8_12k_db": {
+            "median_delta": -3.1105,
+            "positive": 1,
+            "paired": 24
+          },
+          "frication_change_db": {
+            "median_delta": -0.0135,
+            "positive": 3,
+            "paired": 6
+          },
+          "length_ms": {
+            "median_delta": 53.333,
+            "positive": 23,
+            "paired": 24
+          },
+          "leading_ms": {
+            "median_delta": -10.0,
+            "positive": 0,
+            "paired": 24
+          }
+        },
+        "mistakes": [
+          {
+            "ref": "Я тут.",
+            "style": "calm",
+            "seed": null,
+            "hyp": "ято"
+          },
+          {
+            "ref": "Я жду.",
+            "style": "calm",
+            "seed": null,
+            "hyp": "жду"
+          },
+          {
+            "ref": "Я здесь.",
+            "style": "playful",
+            "seed": null,
+            "hyp": "с"
+          },
+          {
+            "ref": "Я вижу.",
+            "style": "playful",
+            "seed": null,
+            "hyp": "явижу"
+          },
+          {
+            "ref": "Я здесь.",
+            "style": "neutral",
+            "seed": 917,
+            "hyp": "десь"
+          }
+        ]
+      }
+    },
+    "starts_transfer": {
+      "cl15": {
+        "cases": 32,
+        "exact": 4,
+        "words": 64,
+        "errors": 53,
+        "wer": 0.82812,
+        "frication_gaps": 0,
+        "medians": {
+          "hnr_db": 8.4815,
+          "hnr_p10_db": 4.0045,
+          "weak_core_pct": 2.929,
+          "interharmonic_db": -7.8325,
+          "f0_hz": 259.242,
+          "span_st": 5.934,
+          "vowel_hf_floor_db": -34.4055,
+          "sibilant_hf_p90_db": -19.332,
+          "vowel_2_4k_db": -17.048,
+          "vowel_8_12k_db": -34.9105,
+          "clipped_pct": 0.0,
+          "length_ms": 538.6665,
+          "leading_ms": 45.0,
+          "frication_ms": 0.0,
+          "frication_max_ms": 0.0,
+          "frication_change_db": 1.805
+        },
+        "speed": {
+          "first_ms": [
+            51.56,
+            94.6604
+          ],
+          "required_ms": [
+            51.56,
+            94.6604
+          ],
+          "cpu_first_ms": [
+            51.5665,
+            94.5968
+          ],
+          "cpu_rtf": [
+            0.1155,
+            0.187
+          ],
+          "rtf": [
+            0.1168,
+            0.1811
+          ]
+        },
+        "cam_cos_vs_first": 1.0,
+        "mistakes": [
+          {
+            "ref": "Я сплю.",
+            "style": "neutral",
+            "seed": null,
+            "hyp": ""
+          },
+          {
+            "ref": "Я знаю.",
+            "style": "neutral",
+            "seed": null,
+            "hyp": "я на"
+          },
+          {
+            "ref": "Я смогу.",
+            "style": "neutral",
+            "seed": null,
+            "hyp": ""
+          },
+          {
+            "ref": "Я скажу.",
+            "style": "neutral",
+            "seed": null,
+            "hyp": "я вожу"
+          },
+          {
+            "ref": "Я боюсь.",
+            "style": "neutral",
+            "seed": null,
+            "hyp": "исть"
+          },
+          {
+            "ref": "Я сижу.",
+            "style": "neutral",
+            "seed": null,
+            "hyp": ""
+          },
+          {
+            "ref": "Я хочу.",
+            "style": "neutral",
+            "seed": null,
+            "hyp": "ячу"
+          },
+          {
+            "ref": "Я жива.",
+            "style": "neutral",
+            "seed": null,
+            "hyp": ""
+          },
+          {
+            "ref": "Я сплю.",
+            "style": "calm",
+            "seed": null,
+            "hyp": ""
+          },
+          {
+            "ref": "Я знаю.",
+            "style": "calm",
+            "seed": null,
+            "hyp": "яна"
+          },
+          {
+            "ref": "Я скажу.",
+            "style": "calm",
+            "seed": null,
+            "hyp": "жу"
+          },
+          {
+            "ref": "Я боюсь.",
+            "style": "calm",
+            "seed": null,
+            "hyp": "юсь"
+          },
+          {
+            "ref": "Я сижу.",
+            "style": "calm",
+            "seed": null,
+            "hyp": ""
+          },
+          {
+            "ref": "Я хочу.",
+            "style": "calm",
+            "seed": null,
+            "hyp": ""
+          },
+          {
+            "ref": "Я жива.",
+            "style": "calm",
+            "seed": null,
+            "hyp": "ж"
+          },
+          {
+            "ref": "Я сплю.",
+            "style": "playful",
+            "seed": null,
+            "hyp": "я"
+          },
+          {
+            "ref": "Я смогу.",
+            "style": "playful",
+            "seed": null,
+            "hyp": ""
+          },
+          {
+            "ref": "Я скажу.",
+            "style": "playful",
+            "seed": null,
+            "hyp": "ясижу"
+          },
+          {
+            "ref": "Я боюсь.",
+            "style": "playful",
+            "seed": null,
+            "hyp": ""
+          },
+          {
+            "ref": "Я сижу.",
+            "style": "playful",
+            "seed": null,
+            "hyp": ""
+          },
+          {
+            "ref": "Я хочу.",
+            "style": "playful",
+            "seed": null,
+            "hyp": ""
+          },
+          {
+            "ref": "Я жива.",
+            "style": "playful",
+            "seed": null,
+            "hyp": ""
+          },
+          {
+            "ref": "Я сплю.",
+            "style": "neutral",
+            "seed": 917,
+            "hyp": ""
+          },
+          {
+            "ref": "Я смогу.",
+            "style": "neutral",
+            "seed": 917,
+            "hyp": ""
+          },
+          {
+            "ref": "Я скажу.",
+            "style": "neutral",
+            "seed": 917,
+            "hyp": "явожу"
+          },
+          {
+            "ref": "Я боюсь.",
+            "style": "neutral",
+            "seed": 917,
+            "hyp": "реисть"
+          },
+          {
+            "ref": "Я хочу.",
+            "style": "neutral",
+            "seed": 917,
+            "hyp": ""
+          },
+          {
+            "ref": "Я жива.",
+            "style": "neutral",
+            "seed": 917,
+            "hyp": ""
+          }
+        ]
+      },
+      "adjusted": {
+        "cases": 32,
+        "exact": 19,
+        "words": 64,
+        "errors": 21,
+        "wer": 0.32812,
+        "frication_gaps": 1,
+        "medians": {
+          "hnr_db": 8.299,
+          "hnr_p10_db": 4.032,
+          "weak_core_pct": 2.9435,
+          "interharmonic_db": -8.9005,
+          "f0_hz": 246.9285,
+          "span_st": 5.963,
+          "vowel_hf_floor_db": -35.346,
+          "sibilant_hf_p90_db": -14.5835,
+          "vowel_2_4k_db": -15.177,
+          "vowel_8_12k_db": -37.2475,
+          "clipped_pct": 0.0,
+          "length_ms": 597.333,
+          "leading_ms": 35.0,
+          "frication_ms": 55.0,
+          "frication_max_ms": 50.0,
+          "frication_change_db": 1.817
+        },
+        "speed": {
+          "first_ms": [
+            52.883,
+            89.5592
+          ],
+          "required_ms": [
+            52.883,
+            89.5592
+          ],
+          "cpu_first_ms": [
+            52.8905,
+            89.584
+          ],
+          "cpu_rtf": [
+            0.127,
+            0.2038
+          ],
+          "rtf": [
+            0.1271,
+            0.2098
+          ]
+        },
+        "cam_cos_vs_first": 0.94646,
+        "vs_cl15": {
+          "wer_wins": 20,
+          "wer_losses": 2,
+          "equal": 10,
+          "hnr_db": {
+            "median_delta": -0.447,
+            "positive": 14,
+            "paired": 32
+          },
+          "hnr_p10_db": {
+            "median_delta": -0.38,
+            "positive": 13,
+            "paired": 32
+          },
+          "weak_core_pct": {
+            "median_delta": 0.0,
+            "positive": 9,
+            "paired": 32
+          },
+          "interharmonic_db": {
+            "median_delta": -0.9625,
+            "positive": 12,
+            "paired": 32
+          },
+          "vowel_2_4k_db": {
+            "median_delta": 0.917,
+            "positive": 22,
+            "paired": 32
+          },
+          "vowel_8_12k_db": {
+            "median_delta": -2.0995,
+            "positive": 5,
+            "paired": 32
+          },
+          "frication_change_db": {
+            "median_delta": 0.1515,
+            "positive": 6,
+            "paired": 10
+          },
+          "length_ms": {
+            "median_delta": 53.333,
+            "positive": 32,
+            "paired": 32
+          },
+          "leading_ms": {
+            "median_delta": -15.0,
+            "positive": 0,
+            "paired": 32
+          }
+        },
+        "mistakes": [
+          {
+            "ref": "Я жива.",
+            "style": "neutral",
+            "seed": null,
+            "hyp": "ошла"
+          },
+          {
+            "ref": "Я сплю.",
+            "style": "calm",
+            "seed": null,
+            "hyp": "ясно"
+          },
+          {
+            "ref": "Я смогу.",
+            "style": "calm",
+            "seed": null,
+            "hyp": "я самогу"
+          },
+          {
+            "ref": "Я боюсь.",
+            "style": "calm",
+            "seed": null,
+            "hyp": "даваюсь"
+          },
+          {
+            "ref": "Я сижу.",
+            "style": "calm",
+            "seed": null,
+            "hyp": "у"
+          },
+          {
+            "ref": "Я жива.",
+            "style": "calm",
+            "seed": null,
+            "hyp": "я жила"
+          },
+          {
+            "ref": "Я сплю.",
+            "style": "playful",
+            "seed": null,
+            "hyp": ""
+          },
+          {
+            "ref": "Я смогу.",
+            "style": "playful",
+            "seed": null,
+            "hyp": ""
+          },
+          {
+            "ref": "Я сижу.",
+            "style": "playful",
+            "seed": null,
+            "hyp": "сижу"
+          },
+          {
+            "ref": "Я жива.",
+            "style": "playful",
+            "seed": null,
+            "hyp": "ненажила"
+          },
+          {
+            "ref": "Я сплю.",
+            "style": "neutral",
+            "seed": 917,
+            "hyp": "я плю"
+          },
+          {
+            "ref": "Я смогу.",
+            "style": "neutral",
+            "seed": 917,
+            "hyp": "я сам"
+          },
+          {
+            "ref": "Я жива.",
+            "style": "neutral",
+            "seed": 917,
+            "hyp": "ороша"
+          }
+        ]
+      },
+      "lead_only": {
+        "cases": 32,
+        "exact": 13,
+        "words": 64,
+        "errors": 33,
+        "wer": 0.51562,
+        "frication_gaps": 0,
+        "medians": {
+          "hnr_db": 8.816,
+          "hnr_p10_db": 4.074,
+          "weak_core_pct": 2.6335,
+          "interharmonic_db": -9.1375,
+          "f0_hz": 251.423,
+          "span_st": 5.168,
+          "vowel_hf_floor_db": -35.2255,
+          "sibilant_hf_p90_db": -14.5715,
+          "vowel_2_4k_db": -15.1105,
+          "vowel_8_12k_db": -37.294,
+          "clipped_pct": 0.0,
+          "length_ms": 576.0,
+          "leading_ms": 35.0,
+          "frication_ms": 40.0,
+          "frication_max_ms": 40.0,
+          "frication_change_db": 1.6195
+        },
+        "speed": {
+          "first_ms": [
+            46.681,
+            75.0942
+          ],
+          "required_ms": [
+            46.681,
+            75.0942
+          ],
+          "cpu_first_ms": [
+            46.682,
+            74.0768
+          ],
+          "cpu_rtf": [
+            0.121,
+            0.1939
+          ],
+          "rtf": [
+            0.1207,
+            0.1998
+          ]
+        },
+        "cam_cos_vs_first": 0.94451,
+        "vs_cl15": {
+          "wer_wins": 15,
+          "wer_losses": 3,
+          "equal": 14,
+          "hnr_db": {
+            "median_delta": 0.195,
+            "positive": 18,
+            "paired": 32
+          },
+          "hnr_p10_db": {
+            "median_delta": -0.1145,
+            "positive": 15,
+            "paired": 32
+          },
+          "weak_core_pct": {
+            "median_delta": 0.0,
+            "positive": 9,
+            "paired": 32
+          },
+          "interharmonic_db": {
+            "median_delta": -1.276,
+            "positive": 7,
+            "paired": 32
+          },
+          "vowel_2_4k_db": {
+            "median_delta": 0.608,
+            "positive": 20,
+            "paired": 32
+          },
+          "vowel_8_12k_db": {
+            "median_delta": -2.23,
+            "positive": 8,
+            "paired": 32
+          },
+          "frication_change_db": {
+            "median_delta": -0.1215,
+            "positive": 2,
+            "paired": 8
+          },
+          "length_ms": {
+            "median_delta": 42.667,
+            "positive": 32,
+            "paired": 32
+          },
+          "leading_ms": {
+            "median_delta": -12.5,
+            "positive": 0,
+            "paired": 32
+          }
+        },
+        "mistakes": [
+          {
+            "ref": "Я боюсь.",
+            "style": "neutral",
+            "seed": null,
+            "hyp": "дя боюсь"
+          },
+          {
+            "ref": "Я сижу.",
+            "style": "neutral",
+            "seed": null,
+            "hyp": ""
+          },
+          {
+            "ref": "Я хочу.",
+            "style": "neutral",
+            "seed": null,
+            "hyp": ""
+          },
+          {
+            "ref": "Я жива.",
+            "style": "neutral",
+            "seed": null,
+            "hyp": ""
+          },
+          {
+            "ref": "Я сплю.",
+            "style": "calm",
+            "seed": null,
+            "hyp": "ясно"
+          },
+          {
+            "ref": "Я смогу.",
+            "style": "calm",
+            "seed": null,
+            "hyp": "я самогу"
+          },
+          {
+            "ref": "Я сижу.",
+            "style": "calm",
+            "seed": null,
+            "hyp": "су"
+          },
+          {
+            "ref": "Я жива.",
+            "style": "calm",
+            "seed": null,
+            "hyp": "жива"
+          },
+          {
+            "ref": "Я сплю.",
+            "style": "playful",
+            "seed": null,
+            "hyp": ""
+          },
+          {
+            "ref": "Я смогу.",
+            "style": "playful",
+            "seed": null,
+            "hyp": ""
+          },
+          {
+            "ref": "Я сижу.",
+            "style": "playful",
+            "seed": null,
+            "hyp": ""
+          },
+          {
+            "ref": "Я хочу.",
+            "style": "playful",
+            "seed": null,
+            "hyp": ""
+          },
+          {
+            "ref": "Я жива.",
+            "style": "playful",
+            "seed": null,
+            "hyp": "не пережива"
+          },
+          {
+            "ref": "Я сплю.",
+            "style": "neutral",
+            "seed": 917,
+            "hyp": "я плю"
+          },
+          {
+            "ref": "Я смогу.",
+            "style": "neutral",
+            "seed": 917,
+            "hyp": "я сам"
+          },
+          {
+            "ref": "Я боюсь.",
+            "style": "neutral",
+            "seed": 917,
+            "hyp": "ля наюсть"
+          },
+          {
+            "ref": "Я сижу.",
+            "style": "neutral",
+            "seed": 917,
+            "hyp": ""
+          },
+          {
+            "ref": "Я хочу.",
+            "style": "neutral",
+            "seed": 917,
+            "hyp": ""
+          },
+          {
+            "ref": "Я жива.",
+            "style": "neutral",
+            "seed": 917,
+            "hyp": "ила"
+          }
+        ]
+      }
+    },
+    "starts_style": {
+      "cl15": {
+        "cases": 28,
+        "exact": 5,
+        "words": 56,
+        "errors": 44,
+        "wer": 0.78571,
+        "frication_gaps": 0,
+        "medians": {
+          "hnr_db": 9.1025,
+          "hnr_p10_db": 4.5315,
+          "weak_core_pct": 1.1905,
+          "interharmonic_db": -8.455,
+          "f0_hz": 240.585,
+          "span_st": 5.2105,
+          "vowel_hf_floor_db": -33.7155,
+          "sibilant_hf_p90_db": -18.059,
+          "vowel_2_4k_db": -18.299,
+          "vowel_8_12k_db": -34.66,
+          "clipped_pct": 0.0,
+          "length_ms": 522.667,
+          "leading_ms": 45.0,
+          "frication_ms": 0.0,
+          "frication_max_ms": 0.0,
+          "frication_change_db": 1.733
+        },
+        "speed": {
+          "first_ms": [
+            56.396,
+            86.8545
+          ],
+          "required_ms": [
+            56.396,
+            86.8545
+          ],
+          "cpu_first_ms": [
+            56.4035,
+            86.858
+          ],
+          "cpu_rtf": [
+            0.1261,
+            0.2187
+          ],
+          "rtf": [
+            0.1264,
+            0.2186
+          ]
+        },
+        "cam_cos_vs_first": 1.0,
+        "mistakes": [
+          {
+            "ref": "Я здесь.",
+            "style": "focused",
+            "seed": null,
+            "hyp": ""
+          },
+          {
+            "ref": "Я тут.",
+            "style": "focused",
+            "seed": null,
+            "hyp": ""
+          },
+          {
+            "ref": "Я жду.",
+            "style": "focused",
+            "seed": null,
+            "hyp": ""
+          },
+          {
+            "ref": "Я вижу.",
+            "style": "focused",
+            "seed": null,
+            "hyp": "вижу"
+          },
+          {
+            "ref": "Я пойду?",
+            "style": "focused",
+            "seed": null,
+            "hyp": ""
+          },
+          {
+            "ref": "Я сплю.",
+            "style": "focused",
+            "seed": null,
+            "hyp": ""
+          },
+          {
+            "ref": "Я знаю.",
+            "style": "focused",
+            "seed": null,
+            "hyp": "на"
+          },
+          {
+            "ref": "Я смогу.",
+            "style": "focused",
+            "seed": null,
+            "hyp": ""
+          },
+          {
+            "ref": "Я скажу.",
+            "style": "focused",
+            "seed": null,
+            "hyp": "я хожу"
+          },
+          {
+            "ref": "Я боюсь.",
+            "style": "focused",
+            "seed": null,
+            "hyp": ""
+          },
+          {
+            "ref": "Я хочу.",
+            "style": "focused",
+            "seed": null,
+            "hyp": ""
+          },
+          {
+            "ref": "Я жива.",
+            "style": "focused",
+            "seed": null,
+            "hyp": "а"
+          },
+          {
+            "ref": "Я здесь.",
+            "style": "serious",
+            "seed": null,
+            "hyp": "есь"
+          },
+          {
+            "ref": "Я тут.",
+            "style": "serious",
+            "seed": null,
+            "hyp": ""
+          },
+          {
+            "ref": "Я жду.",
+            "style": "serious",
+            "seed": null,
+            "hyp": ""
+          },
+          {
+            "ref": "Я пойду?",
+            "style": "serious",
+            "seed": null,
+            "hyp": ""
+          },
+          {
+            "ref": "Я сплю.",
+            "style": "serious",
+            "seed": null,
+            "hyp": ""
+          },
+          {
+            "ref": "Я знаю.",
+            "style": "serious",
+            "seed": null,
+            "hyp": "а"
+          },
+          {
+            "ref": "Я скажу.",
+            "style": "serious",
+            "seed": null,
+            "hyp": "завожу"
+          },
+          {
+            "ref": "Я боюсь.",
+            "style": "serious",
+            "seed": null,
+            "hyp": "юсь"
+          },
+          {
+            "ref": "Я сижу.",
+            "style": "serious",
+            "seed": null,
+            "hyp": ""
+          },
+          {
+            "ref": "Я хочу.",
+            "style": "serious",
+            "seed": null,
+            "hyp": ""
+          },
+          {
+            "ref": "Я жива.",
+            "style": "serious",
+            "seed": null,
+            "hyp": "яжила"
+          }
+        ]
+      },
+      "adjusted": {
+        "cases": 28,
+        "exact": 18,
+        "words": 56,
+        "errors": 16,
+        "wer": 0.28571,
+        "frication_gaps": 0,
+        "medians": {
+          "hnr_db": 8.5125,
+          "hnr_p10_db": 4.607,
+          "weak_core_pct": 2.6335,
+          "interharmonic_db": -9.3825,
+          "f0_hz": 218.9195,
+          "span_st": 4.5265,
+          "vowel_hf_floor_db": -34.8665,
+          "sibilant_hf_p90_db": -19.85,
+          "vowel_2_4k_db": -15.8875,
+          "vowel_8_12k_db": -37.425,
+          "clipped_pct": 0.0,
+          "length_ms": 608.0,
+          "leading_ms": 35.0,
+          "frication_ms": 42.5,
+          "frication_max_ms": 42.5,
+          "frication_change_db": 1.58
+        },
+        "speed": {
+          "first_ms": [
+            59.4545,
+            96.6414
+          ],
+          "required_ms": [
+            59.4545,
+            96.6414
+          ],
+          "cpu_first_ms": [
+            58.5215,
+            96.6452
+          ],
+          "cpu_rtf": [
+            0.1311,
+            0.2388
+          ],
+          "rtf": [
+            0.1315,
+            0.2388
+          ]
+        },
+        "cam_cos_vs_first": 0.91989,
+        "vs_cl15": {
+          "wer_wins": 17,
+          "wer_losses": 1,
+          "equal": 10,
+          "hnr_db": {
+            "median_delta": -0.2585,
+            "positive": 12,
+            "paired": 28
+          },
+          "hnr_p10_db": {
+            "median_delta": 0.668,
+            "positive": 16,
+            "paired": 28
+          },
+          "weak_core_pct": {
+            "median_delta": 0.0,
+            "positive": 8,
+            "paired": 28
+          },
+          "interharmonic_db": {
+            "median_delta": -1.167,
+            "positive": 9,
+            "paired": 28
+          },
+          "vowel_2_4k_db": {
+            "median_delta": 0.8895,
+            "positive": 18,
+            "paired": 28
+          },
+          "vowel_8_12k_db": {
+            "median_delta": -2.97,
+            "positive": 5,
+            "paired": 28
+          },
+          "frication_change_db": {
+            "median_delta": 0.03,
+            "positive": 4,
+            "paired": 7
+          },
+          "length_ms": {
+            "median_delta": 58.6665,
+            "positive": 28,
+            "paired": 28
+          },
+          "leading_ms": {
+            "median_delta": -10.0,
+            "positive": 0,
+            "paired": 28
+          }
+        },
+        "mistakes": [
+          {
+            "ref": "Я тут.",
+            "style": "focused",
+            "seed": null,
+            "hyp": "т"
+          },
+          {
+            "ref": "Я жду.",
+            "style": "focused",
+            "seed": null,
+            "hyp": "яжду"
+          },
+          {
+            "ref": "Я смогу.",
+            "style": "focused",
+            "seed": null,
+            "hyp": "я саму"
+          },
+          {
+            "ref": "Я боюсь.",
+            "style": "focused",
+            "seed": null,
+            "hyp": "я баюсь"
+          },
+          {
+            "ref": "Я сижу.",
+            "style": "focused",
+            "seed": null,
+            "hyp": "сижу"
+          },
+          {
+            "ref": "Я жива.",
+            "style": "focused",
+            "seed": null,
+            "hyp": "пнажима"
+          },
+          {
+            "ref": "Я сплю.",
+            "style": "serious",
+            "seed": null,
+            "hyp": ""
+          },
+          {
+            "ref": "Я знаю.",
+            "style": "serious",
+            "seed": null,
+            "hyp": "я знал"
+          },
+          {
+            "ref": "Я сижу.",
+            "style": "serious",
+            "seed": null,
+            "hyp": "жу"
+          },
+          {
+            "ref": "Я жива.",
+            "style": "serious",
+            "seed": null,
+            "hyp": "нашила"
+          }
+        ]
+      }
+    },
+    "clauses": {
+      "cl15": {
+        "cases": 54,
+        "exact": 22,
+        "words": 345,
+        "errors": 55,
+        "wer": 0.15942,
+        "frication_gaps": 0,
+        "medians": {
+          "hnr_db": 9.4685,
+          "hnr_p10_db": 5.3705,
+          "weak_core_pct": 0.7935,
+          "interharmonic_db": -10.556,
+          "f0_hz": 251.027,
+          "span_st": 7.8715,
+          "vowel_hf_floor_db": -35.6485,
+          "sibilant_hf_p90_db": -15.554,
+          "vowel_2_4k_db": -19.5395,
+          "vowel_8_12k_db": -36.4655,
+          "clipped_pct": 0.0,
+          "length_ms": 2224.0,
+          "leading_ms": 45.0,
+          "frication_ms": 172.5,
+          "frication_max_ms": 90.0,
+          "frication_change_db": 1.796
+        },
+        "speed": {
+          "first_ms": [
+            82.424,
+            143.016
+          ],
+          "required_ms": [
+            82.424,
+            143.016
+          ],
+          "cpu_first_ms": [
+            82.4195,
+            142.596
+          ],
+          "cpu_rtf": [
+            0.1019,
+            0.1609
+          ],
+          "rtf": [
+            0.1058,
+            0.1616
+          ]
+        },
+        "cam_cos_vs_first": 1.0,
+        "mistakes": [
+          {
+            "ref": "Я здесь. Всё в порядке, давай ещё раз, без спешки.",
+            "style": "neutral",
+            "seed": null,
+            "hyp": "есь все в порядке давай еще раз без спешки"
+          },
+          {
+            "ref": "Я тут. А тебя, кажется, не слышно.",
+            "style": "neutral",
+            "seed": null,
+            "hyp": "не а тебя кажется не слышно"
+          },
+          {
+            "ref": "Я жду. Скажи, когда можно начинать.",
+            "style": "neutral",
+            "seed": null,
+            "hyp": "к подъеду скажи когда можно начинать"
+          },
+          {
+            "ref": "Я скажу. Обещаешь не смеяться?",
+            "style": "neutral",
+            "seed": null,
+            "hyp": "я хожу обещаешь не смеяться"
+          },
+          {
+            "ref": "Я всё. Сейчас расскажу, что получилось.",
+            "style": "neutral",
+            "seed": null,
+            "hyp": "я сиже сейчас расскажу что получилось"
+          },
+          {
+            "ref": "Я сплю. Ты мне приснился.",
+            "style": "neutral",
+            "seed": null,
+            "hyp": "ты мне приснился"
+          },
+          {
+            "ref": "Я жду! А ты где сейчас?",
+            "style": "neutral",
+            "seed": null,
+            "hyp": "яжду а ты где сейчас"
+          },
+          {
+            "ref": "Я сплю? Но почему я тебя слышу?",
+            "style": "neutral",
+            "seed": null,
+            "hyp": "я но почему я тебя слышу"
+          },
+          {
+            "ref": "Я приду. Ты только подожди немного.",
+            "style": "neutral",
+            "seed": null,
+            "hyp": "я реду ты только подожди немного"
+          },
+          {
+            "ref": "Я здесь. Всё в порядке, давай ещё раз, без спешки.",
+            "style": "calm",
+            "seed": null,
+            "hyp": "лилиесть все в порядке давай еще раз без спешки"
+          },
+          {
+            "ref": "Я тут. А тебя, кажется, не слышно.",
+            "style": "calm",
+            "seed": null,
+            "hyp": "я тут а тебе кажется не слышно"
+          },
+          {
+            "ref": "Я жду. Скажи, когда можно начинать.",
+            "style": "calm",
+            "seed": null,
+            "hyp": "яжду скажи когда можно начинать"
+          },
+          {
+            "ref": "Я сплю! Кто там опять шумит?",
+            "style": "calm",
+            "seed": null,
+            "hyp": "яслю кто там опять шумит"
+          },
+          {
+            "ref": "Я скажу. Обещаешь не смеяться?",
+            "style": "calm",
+            "seed": null,
+            "hyp": "я хожу обещаешь не смеяться"
+          },
+          {
+            "ref": "Я всё. Сейчас расскажу, что получилось.",
+            "style": "calm",
+            "seed": null,
+            "hyp": "ясель сейчас расскажу что получилось"
+          },
+          {
+            "ref": "Я сплю. Ты мне приснился.",
+            "style": "calm",
+            "seed": null,
+            "hyp": "ят ты мне приснился"
+          },
+          {
+            "ref": "Я жду! А ты где сейчас?",
+            "style": "calm",
+            "seed": null,
+            "hyp": "яжду а ты где сейчас"
+          },
+          {
+            "ref": "Я сплю? Но почему я тебя слышу?",
+            "style": "calm",
+            "seed": null,
+            "hyp": "н но почему я тебя слышу"
+          },
+          {
+            "ref": "Я здесь. Всё в порядке, давай ещё раз, без спешки.",
+            "style": "playful",
+            "seed": null,
+            "hyp": "десь все в порядке давай еще раз без спишки"
+          },
+          {
+            "ref": "Я тут. А тебя, кажется, не слышно.",
+            "style": "playful",
+            "seed": null,
+            "hyp": "тут а тебя кажется не слышно"
+          },
+          {
+            "ref": "Я жду. Скажи, когда можно начинать.",
+            "style": "playful",
+            "seed": null,
+            "hyp": "скажи когда можно начинать"
+          },
+          {
+            "ref": "Я вижу. Погоди, а где сама таблица?",
+            "style": "playful",
+            "seed": null,
+            "hyp": "я и вижу погоди а где сама таблица"
+          },
+          {
+            "ref": "Я сплю! Кто там опять шумит?",
+            "style": "playful",
+            "seed": null,
+            "hyp": "ткто там опять шумит"
+          },
+          {
+            "ref": "Я скажу. Обещаешь не смеяться?",
+            "style": "playful",
+            "seed": null,
+            "hyp": "я хожу обещаешь не смеяться"
+          },
+          {
+            "ref": "Я боюсь. А вдруг мы потеряем все данные?",
+            "style": "playful",
+            "seed": null,
+            "hyp": "илья боюсь а вдруг мы потеряем все данные"
+          },
+          {
+            "ref": "Я всё. Сейчас расскажу, что получилось.",
+            "style": "playful",
+            "seed": null,
+            "hyp": "я сейчас расскажу что получилось"
+          },
+          {
+            "ref": "Я сплю. Ты мне приснился.",
+            "style": "playful",
+            "seed": null,
+            "hyp": "ты мне приснился"
+          },
+          {
+            "ref": "Я жду! А ты где сейчас?",
+            "style": "playful",
+            "seed": null,
+            "hyp": "одежду а ты где сейчас"
+          },
+          {
+            "ref": "Я здесь. Как у тебя дела?",
+            "style": "playful",
+            "seed": null,
+            "hyp": "ись как у тебя дела"
+          },
+          {
+            "ref": "Я сплю? Но почему я тебя слышу?",
+            "style": "playful",
+            "seed": null,
+            "hyp": "яс но почему я тебя слышу"
+          },
+          {
+            "ref": "Я приду. Ты только подожди немного.",
+            "style": "playful",
+            "seed": null,
+            "hyp": "ты только подожди немного"
+          },
+          {
+            "ref": "Я тут! Уже смотрю на экран.",
+            "style": "playful",
+            "seed": null,
+            "hyp": "уже смотрю на экран"
+          }
+        ]
+      },
+      "adjusted": {
+        "cases": 54,
+        "exact": 33,
+        "words": 345,
+        "errors": 37,
+        "wer": 0.10725,
+        "frication_gaps": 0,
+        "medians": {
+          "hnr_db": 9.729,
+          "hnr_p10_db": 5.05,
+          "weak_core_pct": 1.078,
+          "interharmonic_db": -10.4735,
+          "f0_hz": 251.868,
+          "span_st": 7.9205,
+          "vowel_hf_floor_db": -35.719,
+          "sibilant_hf_p90_db": -14.58,
+          "vowel_2_4k_db": -18.8115,
+          "vowel_8_12k_db": -37.2915,
+          "clipped_pct": 0.0,
+          "length_ms": 2176.0,
+          "leading_ms": 35.0,
+          "frication_ms": 175.0,
+          "frication_max_ms": 95.0,
+          "frication_change_db": 1.955
+        },
+        "speed": {
+          "first_ms": [
+            45.3665,
+            86.7575
+          ],
+          "required_ms": [
+            45.3665,
+            86.7575
+          ],
+          "cpu_first_ms": [
+            45.3765,
+            86.7664
+          ],
+          "cpu_rtf": [
+            0.1054,
+            0.1623
+          ],
+          "rtf": [
+            0.1075,
+            0.1627
+          ]
+        },
+        "cam_cos_vs_first": 0.97912,
+        "vs_cl15": {
+          "wer_wins": 20,
+          "wer_losses": 9,
+          "equal": 25,
+          "hnr_db": {
+            "median_delta": -0.071,
+            "positive": 26,
+            "paired": 54
+          },
+          "hnr_p10_db": {
+            "median_delta": -0.286,
+            "positive": 20,
+            "paired": 54
+          },
+          "weak_core_pct": {
+            "median_delta": 0.0,
+            "positive": 24,
+            "paired": 54
+          },
+          "interharmonic_db": {
+            "median_delta": 0.0,
+            "positive": 27,
+            "paired": 54
+          },
+          "vowel_2_4k_db": {
+            "median_delta": 0.2915,
+            "positive": 31,
+            "paired": 54
+          },
+          "vowel_8_12k_db": {
+            "median_delta": -0.6705,
+            "positive": 16,
+            "paired": 54
+          },
+          "frication_change_db": {
+            "median_delta": 0.013,
+            "positive": 26,
+            "paired": 51
+          },
+          "length_ms": {
+            "median_delta": -16.0,
+            "positive": 25,
+            "paired": 54
+          },
+          "leading_ms": {
+            "median_delta": -15.0,
+            "positive": 0,
+            "paired": 54
+          }
+        },
+        "mistakes": [
+          {
+            "ref": "Я тут. А тебя, кажется, не слышно.",
+            "style": "neutral",
+            "seed": null,
+            "hyp": "а тебя кажется не слышно"
+          },
+          {
+            "ref": "Я жду. Скажи, когда можно начинать.",
+            "style": "neutral",
+            "seed": null,
+            "hyp": "яжду скажи когда можно начинать"
+          },
+          {
+            "ref": "Я всё. Сейчас расскажу, что получилось.",
+            "style": "neutral",
+            "seed": null,
+            "hyp": "сейчас расскажу что получилось"
+          },
+          {
+            "ref": "Я жду! А ты где сейчас?",
+            "style": "neutral",
+            "seed": null,
+            "hyp": "а ты где сейчас"
+          },
+          {
+            "ref": "Я сплю? Но почему я тебя слышу?",
+            "style": "neutral",
+            "seed": null,
+            "hyp": "ялю но почему я тебя слышу"
+          },
+          {
+            "ref": "Я приду. Ты только подожди немного.",
+            "style": "neutral",
+            "seed": null,
+            "hyp": "я приду ты только подожди много"
+          },
+          {
+            "ref": "Я тут. А тебя, кажется, не слышно.",
+            "style": "calm",
+            "seed": null,
+            "hyp": "ятуа тебя кажется не слышно"
+          },
+          {
+            "ref": "Я смогу. Дай мне ещё одну минуту.",
+            "style": "calm",
+            "seed": null,
+            "hyp": "я самогу дай мне еще одну минуту"
+          },
+          {
+            "ref": "Я боюсь. А вдруг мы потеряем все данные?",
+            "style": "calm",
+            "seed": null,
+            "hyp": "аь а вдруг мы потеряем все данные"
+          },
+          {
+            "ref": "Я всё. Сейчас расскажу, что получилось.",
+            "style": "calm",
+            "seed": null,
+            "hyp": "все сейчас расскажу что получилось"
+          },
+          {
+            "ref": "Я сплю. Ты мне приснился.",
+            "style": "calm",
+            "seed": null,
+            "hyp": "ясно ты мне приснился"
+          },
+          {
+            "ref": "Я жду! А ты где сейчас?",
+            "style": "calm",
+            "seed": null,
+            "hyp": "жду а ты где сейчас"
+          },
+          {
+            "ref": "Я сплю? Но почему я тебя слышу?",
+            "style": "calm",
+            "seed": null,
+            "hyp": "с но почему я тебя слышу"
+          },
+          {
+            "ref": "Я тут! Уже смотрю на экран.",
+            "style": "calm",
+            "seed": null,
+            "hyp": "вот уже смотрю на экран"
+          },
+          {
+            "ref": "Я здесь. Всё в порядке, давай ещё раз, без спешки.",
+            "style": "playful",
+            "seed": null,
+            "hyp": "здесь все в порядке давай еще раз без спешки"
+          },
+          {
+            "ref": "Я сплю! Кто там опять шумит?",
+            "style": "playful",
+            "seed": null,
+            "hyp": "я спю кто там опять шумит"
+          },
+          {
+            "ref": "Я смогу. Дай мне ещё одну минуту.",
+            "style": "playful",
+            "seed": null,
+            "hyp": "дай мне еще одну минуту"
+          },
+          {
+            "ref": "Я всё. Сейчас расскажу, что получилось.",
+            "style": "playful",
+            "seed": null,
+            "hyp": "сейчас расскажу что получилось"
+          },
+          {
+            "ref": "Я сплю. Ты мне приснился.",
+            "style": "playful",
+            "seed": null,
+            "hyp": "яслты мне приснился"
+          },
+          {
+            "ref": "Я жду! А ты где сейчас?",
+            "style": "playful",
+            "seed": null,
+            "hyp": "яжду а ты где сейчас"
+          },
+          {
+            "ref": "Я здесь. Как у тебя дела?",
+            "style": "playful",
+            "seed": null,
+            "hyp": "здесь как у тебя дела"
+          }
+        ]
+      }
+    }
+  }
+}

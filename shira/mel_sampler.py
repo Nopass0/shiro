@@ -9,6 +9,7 @@ from pathlib import Path
 
 import numpy as np
 
+from .articulation import ArticulatedFront, split_intro
 from .mel import SPEECH, segment
 from .mel_stream import StreamingSynth
 from .ru_front import RussianFront
@@ -83,16 +84,18 @@ def vector_cpu():
 class DesktopVoice:
     sample_rate = 24000
 
-    def __init__(self, base: Path, threads=2):
-        self.front = RussianFront(base / "accent.bin")
+    def __init__(self, base: Path, threads=2, *, articulation=True):
+        front = ArticulatedFront if articulation else RussianFront
+        self.front = front(base / "accent.bin")
         self.synth = StreamingSynth(
             base / "mel",
             threads=threads,
             front=self.front,
-            steps=3,
+            steps=4,
             temperature=0.72,
             rate=1.09,
         )
+        self.synth.settings["articulation"] = articulation
         self.fast_cpu = vector_cpu()
         self.slow_graph = self.synth.radius > 31
         self.startup = 0.0
@@ -118,16 +121,26 @@ class DesktopVoice:
             return
         kind, ctrl = interpretation(style, tone, expression, mode)
         self.synth.settings.update(
-            controls=ctrl, rate=1.09 / number(rate, 1.0, 0.82, 1.20)
+            controls=ctrl,
+            rate=1.09 / number(rate, 1.0, 0.82, 1.20),
+            phrasing=0.65,
+            acting_gain=0.60 if kind == "playful" else 1.0,
         )
         value = self.front.stress(text)
-        # Repeat a sentence with reproducible fine detail until the style changes.
-        if seed is None:
-            seed = int.from_bytes(
-                hashlib.blake2b((kind + "/" + value).encode(), digest_size=8).digest(),
-                "big",
-            )
-        rng = np.random.default_rng(seed)
+        parts = split_intro(value) if self.synth.settings["articulation"] else (value,)
+        rng = np.random.default_rng(seed) if seed is not None else None
+        for part in parts:
+            if stop():
+                return
+            # Each isolated turn sounds like its standalone version. An
+            # explicit seed always advances one RNG through the entire call.
+            turn = rng
+            if turn is None:
+                key = hashlib.blake2b((kind + "/" + part).encode(), digest_size=8)
+                turn = np.random.default_rng(int.from_bytes(key.digest(), "big"))
+            yield from self._speak(part, kind, turn, stop)
+
+    def _speak(self, value, kind, rng, stop):
         for sentence in segment(value):
             if stop():
                 return
