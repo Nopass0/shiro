@@ -116,6 +116,7 @@ fn edge_layout_fits_compact_client_without_starting_browser() {
             "Запустить в Edge",
             "Проверить опечатку",
             "Сохранить кадры",
+            "Быстрый темп",
             "К заданиям",
             "Шаг 48",
             "Готово",
@@ -137,11 +138,13 @@ fn edge_desktop_full_and_cancel() {
     assert_eq!(std::env::var("SHIRO_EDGE_LAB").as_deref(), Ok("1"));
     let transfer = std::env::var("SHIRO_ENVELOPE_LAB").as_deref() == Ok("1");
     let guided = std::env::var("SHIRO_ENVELOPE_GUIDED").as_deref() == Ok("1");
+    let rapid = std::env::var("SHIRO_EDGE_RAPID").as_deref() == Ok("1");
     assert!(!guided || transfer);
     let ctx = Context::default();
     for abort in [true, false] {
         let mut session = Practice::default();
         session.record = transfer && !abort;
+        session.rapid = rapid;
         session.guided = guided;
         session.expanded = true;
         if let Ok(seed) = std::env::var("SHIRO_ENVELOPE_SEED") {
@@ -180,6 +183,8 @@ fn edge_desktop_full_and_cancel() {
         let result: serde_json::Value =
             serde_json::from_slice(&std::fs::read(path.join("Проверка.json")).unwrap()).unwrap();
         assert_eq!(result["ok"], !abort);
+        assert_eq!(result["rapid"], rapid);
+        assert_eq!(result["delay_ms"], if rapid { 50 } else { 320 });
         assert_eq!(session.done, !abort);
         assert!(proposed.contains(&"Щелчок".to_string()));
         let issued: u64 = result["actions"]
@@ -189,6 +194,13 @@ fn edge_desktop_full_and_cancel() {
             .map(|n| n.as_u64().unwrap())
             .sum();
         assert_eq!(issued, session.steps as u64 - u64::from(abort));
+        for key in ["gate_ms", "dispatch_ms"] {
+            assert_eq!(result[key].as_array().unwrap().len() as u64, issued);
+        }
+        let captures = session.steps as usize + usize::from(!abort);
+        for key in ["capture_ms", "elapsed_ms"] {
+            assert_eq!(result[key].as_array().unwrap().len(), captures);
+        }
         if abort {
             assert!(session.download().is_none());
             assert!(session.follow_up(true).is_none());

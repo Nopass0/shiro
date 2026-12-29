@@ -85,14 +85,15 @@ class Gate:
         )
 
 
-def run(gate, seed, *, record=False, typo=False, show=True, out=None):
+def run(gate, seed, *, record=False, typo=False, show=True, out=None, rapid=False):
     if not 0 <= seed < 2**31:
         raise ValueError("Неверный номер задания.")
     args = SimpleNamespace(
         seed=seed,
         width=WIDTH,
         height=HEIGHT,
-        delay=320,
+        delay=50 if rapid else 320,
+        rapid=rapid,
         browser="edge" if os.name == "nt" else "auto",
         show=show,
         theme="lagoon",
@@ -112,11 +113,12 @@ def main():
     p.add_argument("--seed", required=True, type=int)
     p.add_argument("--record", action="store_true")
     p.add_argument("--typo", action="store_true")
+    p.add_argument("--rapid", action="store_true")
     a = p.parse_args()
     cv2.setNumThreads(1)
     gate = Gate(sys.stdin.buffer, sys.stdout.buffer)
     try:
-        return run(gate, a.seed, record=a.record, typo=a.typo)
+        return run(gate, a.seed, record=a.record, typo=a.typo, rapid=a.rapid)
     except (Closed, OSError, ValueError, cv2.error):
         # On lost communication the browser context manager closes its private
         # process. Downstream callers must not treat an early exit as success.

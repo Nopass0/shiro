@@ -173,6 +173,44 @@ def test_one_action_per_observation_only_to_private_target(screen):
     assert [v for k, v in screen.pipe.sent if k.startswith("Input.")] == ["private"] * 3
 
 
+@pytest.mark.parametrize("change", [False, True])
+def test_repeated_rapid_capture_always_rechecks_without_issuing_input(
+    monkeypatch, screen, change
+):
+    import base64
+
+    import cv2
+
+    def png(value):
+        image = np.full((800, 1280, 3), value, np.uint8)
+        return cv2.imencode(".png", image)[1].tobytes()
+
+    first, second = png(140), png(141)
+    responses = iter([first, first, second])
+    calls, delays = [], []
+
+    def capture(method, params):
+        assert method == "Page.captureScreenshot" and params["optimizeForSpeed"]
+        calls.append(method)
+        if change and len(calls) == 2:
+            screen.pipe.target["url"] = "https://example.invalid/"
+        return {"data": base64.b64encode(next(responses))}
+
+    monkeypatch.setattr("integrations.office.browser.time.sleep", delays.append)
+    monkeypatch.setattr(screen, "command", capture)
+    assert screen.capture(0.05, rapid=True) == first
+    if change:
+        with pytest.raises(Closed):
+            screen.capture(0.05, rapid=True)
+        assert screen.observation is None and len(calls) == 2
+    else:
+        assert screen.capture(0.05, rapid=True) == second
+        assert screen.observation is not None and len(calls) == 3
+    assert delays == pytest.approx([0.05, 0.05, 0.27])
+    assert screen.repeats == 1
+    assert not any(name.startswith("Input.") for name, _ in screen.pipe.sent)
+
+
 def test_refuse_invalid_commands_and_foreign_address(screen):
     with pytest.raises(ValueError):
         screen.dispatch({"action": "click", "x": 1280, "y": 700})

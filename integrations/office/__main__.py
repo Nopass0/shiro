@@ -115,6 +115,10 @@ def exercise(args, *, gate=None):
         "height": args.height,
         "visible": args.show,
         "delay_ms": args.delay,
+        "rapid": bool(getattr(args, "rapid", False)),
+        "capture_ms": [],
+        "gate_ms": [],
+        "dispatch_ms": [],
         "injected_typo": False,
         "download_verified": False,
         "elapsed_ms": [],
@@ -136,7 +140,11 @@ def exercise(args, *, gate=None):
             for n in range(100):
                 if time.monotonic() >= deadline:
                     raise Closed("Истекло время смены.")
-                png = client.capture(args.delay / 1000)
+                start = time.perf_counter_ns()
+                png = client.capture(args.delay / 1000, rapid=result["rapid"])
+                result["capture_ms"].append(
+                    round((time.perf_counter_ns() - start) / 1e6, 3)
+                )
                 start = time.perf_counter_ns()
                 action = parse_action(
                     agent(png, text if n == 0 else None), args.width, args.height
@@ -176,11 +184,20 @@ def exercise(args, *, gate=None):
                         f"Стенд подменяет сумму {value} на {action['text']}.",
                         flush=True,
                     )
+                start = time.perf_counter_ns()
                 if gate is not None:
                     gate.propose(n + 1, action, png)
+                result["gate_ms"].append(
+                    round((time.perf_counter_ns() - start) / 1e6, 3)
+                )
+                start = time.perf_counter_ns()
                 client.dispatch(action)
+                result["dispatch_ms"].append(
+                    round((time.perf_counter_ns() - start) / 1e6, 3)
+                )
                 actions[kind] += 1
             result["requests"] = client.requests
+            result["repeat_captures"] = client.repeats
             draft = client.downloaded()
     except (KeyboardInterrupt, Closed, OSError, ValueError) as error:
         result["reason"] = "interrupted"

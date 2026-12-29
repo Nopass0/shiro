@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import base64
+import hashlib
 import json
 import re
 import socket
@@ -35,6 +36,8 @@ class Screen:
         self.ready = False
         self.navigation = 0
         self.observation = None
+        self.last_frame = None
+        self.repeats = 0
         self.main_frame = None
         self.download = None
         self.completed = False
@@ -158,15 +161,18 @@ class Screen:
             raise Closed("Открыт посторонний адрес.")
         return self.ready
 
-    def capture(self, delay):
+    def capture(self, delay, *, rapid=False):
+        self.observation = None
         deadline = time.monotonic() + 12
+        retried = False
+        params = {"format": "png", "fromSurface": True}
+        if rapid:
+            params["optimizeForSpeed"] = True
         time.sleep(delay)
         while time.monotonic() < deadline:
             if self.check_target():
                 version = self.navigation
-                data = self.command(
-                    "Page.captureScreenshot", {"format": "png", "fromSurface": True}
-                )["data"]
+                data = self.command("Page.captureScreenshot", params)["data"]
                 if not self.ready or version != self.navigation:
                     continue
                 png = base64.b64decode(data, validate=True)
@@ -177,6 +183,19 @@ class Screen:
                     or struct.unpack(">II", png[16:24]) != (self.width, self.height)
                 ):
                     raise Closed("Неверный размер кадра.")
+                if rapid:
+                    key = hashlib.sha256(png).digest()
+                    # Не повторяем ввод или действие по старому кадру.
+                    # Если новый снимок совпал с предыдущим, даём странице
+                    # обычные 320 мс и ещё раз проверяем адрес и навигацию.
+                    if key == self.last_frame and not retried:
+                        self.repeats += 1
+                        retried = True
+                        time.sleep(max(0.0, 0.320 - delay))
+                        continue
+                    self.last_frame = key
+                else:
+                    self.last_frame = None
                 self.observation = version
                 return png
             time.sleep(0.015)

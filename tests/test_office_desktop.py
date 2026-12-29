@@ -55,6 +55,25 @@ def test_desktop_request_is_fixed_and_has_no_network_or_path_override(monkeypatc
         assert e.value.code == 2
 
 
+@pytest.mark.parametrize("flag,delay", [(False, 320), (True, 50)])
+def test_speed_only_changes_the_pacing_and_capture(monkeypatch, flag, delay):
+    import integrations.office.desktop as runner
+
+    seen = []
+
+    def fake(args, *, gate):
+        seen.append((args, gate))
+        return {"ok": True}
+
+    gate = type("Stub", (), {"finish": lambda self, result: None})()
+    monkeypatch.setattr(runner, "exercise", fake)
+    assert runner.run(gate, 432, rapid=flag) == 0
+    [(args, active)] = seen
+    assert active is gate and args.show and not args.record
+    assert args.delay == delay and args.rapid == flag
+    assert args.seed == 432 and args.width == 1280 and args.height == 800
+
+
 @pytest.mark.skipif(
     os.getenv("OFFICE_WEB_BROWSER") != "1",
     reason="uses an isolated local teaching browser",

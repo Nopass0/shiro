@@ -243,6 +243,7 @@ impl Job {
         seed: u32,
         typo: bool,
         record: bool,
+        rapid: bool,
         halt: Halt,
         ctx: Context,
     ) -> Option<Self> {
@@ -275,6 +276,9 @@ impl Job {
         }
         if record {
             cmd.arg("--record");
+        }
+        if rapid {
+            cmd.arg("--rapid");
         }
         #[cfg(windows)]
         {
@@ -355,6 +359,7 @@ pub(super) struct Practice {
     seed: u32,
     typo: bool,
     record: bool,
+    rapid: bool,
     guided: bool,
     continue_once: bool,
     pub(super) expanded: bool,
@@ -376,6 +381,7 @@ impl Default for Practice {
             seed: 576983278,
             typo: true,
             record: false,
+            rapid: false,
             guided: false,
             continue_once: false,
             expanded: false,
@@ -428,6 +434,7 @@ impl Practice {
             self.seed,
             self.typo,
             self.record,
+            self.rapid,
             self.halt.clone(),
             ctx.clone(),
         );
@@ -617,6 +624,8 @@ impl Practice {
                             .on_hover_text("Изменить одну цифру в учебной сумме. Ши́ро должна заметить ошибку.");
                         ui.checkbox(&mut self.record,text("Сохранить кадры",13.,MUTE))
                             .on_hover_text("Только учебное окно и действия, до 100 шагов");
+                        ui.checkbox(&mut self.rapid,text("Быстрый темп",13.,MUTE))
+                            .on_hover_text("Сократить паузу между шагами до 50 мс. Подтверждение каждого действия клиентом и остановка по F9 сохранятся.");
                     });
                     ui.checkbox(&mut self.guided,text("После загрузки открыть сводку и проверить заказы, объём и сумму по снимку",13.,MUTE))
                         .on_hover_text("Только для следующего учебного письма. Новую книгу и ответ сохраняешь ты.");
