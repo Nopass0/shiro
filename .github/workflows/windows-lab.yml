@@ -101,7 +101,7 @@ jobs:
         env:
           SHIRO_NUMBER_FRAMES: staging/office-numbers
         run: |
-          & .\.venv\Scripts\python.exe -B -m pytest -q tests/test_office_totals.py tests/test_office_choice.py tests/test_office_amounts.py
+          & .\.venv\Scripts\python.exe -B -m pytest -q tests/test_office_totals.py tests/test_office_choice.py tests/test_office_amounts.py tests/test_office_counts.py
           if ($LASTEXITCODE -ne 0) { throw 'Spreadsheet processor tests failed' }
           cargo test --quiet --locked --bin shiro sheet -- --include-ignored --test-threads=1
       - name: Save numeric comparison results from the controlled form
@@ -134,6 +134,21 @@ jobs:
             staging/office-mail/**/*.xlsx
             staging/office-mail/**/*.eml
           if-no-files-found: warn
+          retention-days: 5
+      - name: Compare quantities by pixels before touching a Win32 checkbox
+        if: always() && steps.python.outcome == 'success'
+        run: |
+          & .\.venv\Scripts\python.exe -B -m bench.office_counts_native --out staging/office-counts --seed 67039183
+      - name: Save only dedicated form captures and input receipts
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: office-counts
+          path: |
+            staging/office-counts/*.png
+            staging/office-counts/result.json
+            staging/office-counts/worker.txt
+          if-no-files-found: error
           retention-days: 5
       - name: Select checkboxes in moving Win32 forms and recheck after a reset
         if: always() && steps.python.outcome == 'success'
