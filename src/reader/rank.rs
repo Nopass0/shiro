@@ -9,13 +9,13 @@ pub const WEIGHTS: usize = DIM * H + 2 * H + 1;
 pub const TOP: usize = 48;
 const BAD: u8 = u8::MAX;
 
-#[derive(Clone, Copy, Debug, Default)]
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub struct Word {
     pub full: u64,
     pub root: u64,
     pub stem: u64,
     pub pos: u32,
-    pub width: u16,
+    pub width: u32,
     pub digit: bool,
     pub named: bool,
     pub stop: bool,
@@ -213,7 +213,7 @@ pub fn tokenize(input: &str, out: &mut Vec<Word>) {
                 named,
                 stop: stopword(&s),
                 pos: start as u32,
-                width: (pos - start).min(u16::MAX as usize) as u16,
+                width: (pos - start) as u32,
             });
             s.clear();
         }
@@ -428,6 +428,10 @@ impl Question {
             if w.digit {
                 digits += 1;
                 year |= w.width == 4;
+                // Numeric placeholders are interchangeable for a number-free question.
+                if self.numbers == 0 {
+                    continue;
+                }
             }
             let Some(i) = self.slot(w.stem) else {
                 continue;

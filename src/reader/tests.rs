@@ -270,3 +270,78 @@ fn reject_symlink_and_unsupported_suffix() {
     }
     fs::remove_file(&symlink).unwrap();
 }
+
+#[test]
+fn repeated_shapes_preserve_order_positions_numbers_and_all_counts() {
+    let mut rows = String::new();
+    for i in 0..1047 {
+        let n = if i % 3 == 0 {
+            i
+        } else if i % 5 == 0 {
+            i + 915
+        } else {
+            100_057 + i
+        };
+        let key = ["Город", "город", "Города", "городской", "городу", "горы"][i % 6];
+        let tail = if i % 7 == 0 { "окно" } else { "дупло" };
+        let space = if i % 11 == 0 { "      " } else { " " };
+        rows.push_str(&format!("{n} {key} {space}{tail} {i}.\r\n"));
+        if i % 13 == 0 {
+            rows.push_str("\n");
+        }
+    }
+    let d = Fixture::new(rows);
+    let mut file = d.file();
+    let mut idx = make(&d);
+    assert!((6..100).contains(&idx.groups()));
+    let full = |r: index::Results| {
+        (
+            r.count,
+            r.quotes
+                .into_iter()
+                .map(|p| (p.line, p.offset, p.text, p.focus, p.strong, p.sentence))
+                .collect::<Vec<_>>(),
+        )
+    };
+    let queries = [
+        "Город",
+        "города",
+        "горы",
+        "окно",
+        "дупло город",
+        "Городской",
+        "В каком году город получит окно?",
+        "Сколько городов?",
+        "окно 100064",
+        "«город окно»",
+        "«100061 Городу»",
+        "зонт",
+    ];
+    for pass in 0..2 {
+        for q in queries {
+            let a = idx.search(&mut file, q, &|| false).unwrap();
+            if pass == 0 && q == "окно" {
+                assert_eq!(a.count, 150);
+                assert!(a.read < 512);
+            }
+            let ref_out = idx.query(&mut file, q, &|| false, false).unwrap();
+            assert_eq!(full(a), full(ref_out), "{q}");
+        }
+        idx.release_cache();
+        assert_eq!(idx.groups(), 0);
+    }
+}
+#[test]
+fn no_pattern_fallback_can_lose_a_late_outlier() {
+    // More distinct patterns than the dictionary accepts.
+    let text: String = (0..8500u32)
+        .map(|i| format!("Позиция{}: {}.\n", i, char::from_u32(0x4e00 + i).unwrap()))
+        .collect();
+    let d = Fixture::new(text + "Отдельная память. Будет окно.\n");
+    let mut idx = make(&d);
+    assert_eq!(idx.groups(), 0);
+    idx.release_cache();
+    let a = idx.search(&mut d.file(), "окно", &|| false).unwrap();
+    assert_eq!(a.count, 1);
+    assert_eq!(a.quotes[0].line, 8501);
+}

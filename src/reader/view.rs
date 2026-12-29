@@ -8,6 +8,7 @@ enum Intent {
     Play(String),
     Explain(usize),
     Pick,
+    Release,
 }
 
 fn quoted(p: &Passage) -> LayoutJob {
@@ -53,7 +54,9 @@ impl Reader {
                 ui.horizontal_wrapped(|ui| {
                     badge(
                         ui,
-                        if doc.index.cached() {
+                        if doc.index.groups() != 0 {
+                            "Повторы"
+                        } else if doc.index.cached() {
                             "Кэш"
                         } else {
                             "Диск"
@@ -65,6 +68,17 @@ impl Reader {
                         .on_hover_text(&doc.name);
                     if !self.working() && ui.small_button("Другой файл").clicked() {
                         intent = Some(Intent::Pick);
+                    }
+                    if !self.working()
+                        && (doc.index.cached() || doc.index.groups() > 0)
+                        && ui
+                            .small_button("Освободить кэш")
+                            .on_hover_text(
+                                "Оставить только указатели страниц. Поиск может занять дольше.",
+                            )
+                            .clicked()
+                    {
+                        intent = Some(Intent::Release);
                     }
                 });
                 ui.label(text(
@@ -300,6 +314,17 @@ impl App {
                 self.state.text.clear();
                 self.silence();
                 self.state.reader.pick(None, &ctx, &self.state.halt);
+            }
+            Some(Intent::Release) => {
+                if let Some(d) = self
+                    .state
+                    .reader
+                    .doc
+                    .as_mut()
+                    .and_then(std::sync::Arc::get_mut)
+                {
+                    d.index.release_cache();
+                }
             }
             Some(Intent::Play(t)) => self.play(&t, "", true),
             Some(Intent::Explain(n)) => {

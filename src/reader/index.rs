@@ -2,8 +2,11 @@
 //! All results point back into the original file by byte offset and line number.
 #[path = "cache.rs"]
 mod cache;
+#[path = "pattern.rs"]
+mod pattern;
 use super::rank::{neural, tokenize, Freq, Match, Question, Word, MAX_TERMS, TOP, WEIGHTS};
 use cache::Cache;
+use pattern::{Location, Patterns};
 use std::{
     fs::File,
     io::{BufRead, BufReader, Read, Seek, SeekFrom},
@@ -151,6 +154,7 @@ struct Candidate {
 pub struct Index {
     freq: Freq,
     cache: Option<Cache>,
+    patterns: Option<Patterns>,
     modified: std::time::SystemTime,
     pages: Vec<Page>,
     pub size: u64,
@@ -205,6 +209,8 @@ impl Index {
         let mut input = BufReader::with_capacity(128 * 1024, file);
         let mut freq = Freq::default();
         let mut cache = Cache::new(size);
+        let mut patterns = Some(Patterns::new());
+        let mut shape = Vec::new();
         let mut pages = Vec::with_capacity((size as usize).div_ceil(PAGE));
         let mut raw = Vec::with_capacity(PAGE);
         let mut tokens = vec![];
@@ -251,6 +257,20 @@ impl Index {
             }
             tokenize(safe(&raw)?, &mut tokens);
             freq.count(&tokens);
+            if patterns.as_mut().is_some_and(|p| {
+                !p.add(
+                    Location {
+                        line: lines + 1,
+                        offset: used as u32,
+                        bytes: n as u32,
+                    },
+                    &tokens,
+                    &mut shape,
+                )
+            }) {
+                patterns = None;
+                shape = Vec::new();
+            }
             if cache
                 .as_mut()
                 .is_some_and(|c| !c.add(lines + 1, used, n, &tokens))
@@ -281,6 +301,7 @@ impl Index {
             freq,
             pages,
             cache,
+            patterns: patterns.filter(|p| p.useful()),
             modified,
             size,
             lines,
@@ -290,11 +311,16 @@ impl Index {
 
     pub fn bytes(&self) -> usize {
         self.cache.as_ref().map_or(0, Cache::bytes)
+            + self.patterns.as_ref().map_or(0, Patterns::bytes)
             + self.freq.bytes()
             + self.pages.capacity() * std::mem::size_of::<Page>()
     }
     pub(super) fn release_cache(&mut self) {
         self.cache = None;
+        self.patterns = None;
+    }
+    pub fn groups(&self) -> usize {
+        self.patterns.as_ref().map_or(0, Patterns::len)
     }
     pub fn cached(&self) -> bool {
         self.cache.is_some()
@@ -347,8 +373,8 @@ impl Index {
         };
 
         let quoted = answer.quoted;
-        let mut accept = |hit: Match, line: u32, pos: u64, bytes: usize| {
-            answer.count += 1;
+        let mut accept = |hit: Match, line: u32, pos: u64, bytes: usize, count: u32| {
+            answer.count += count;
             let item = Candidate {
                 hit,
                 line,
@@ -358,7 +384,9 @@ impl Index {
             let i = if quoted {
                 candidates.len()
             } else {
-                candidates.partition_point(|x| x.hit.score >= hit.score)
+                candidates.partition_point(|x| {
+                    x.hit.score > hit.score || x.hit.score == hit.score && x.line < line
+                })
             };
             if i < TOP {
                 if candidates.len() >= TOP {
@@ -367,7 +395,15 @@ impl Index {
                 candidates.insert(i, item);
             }
         };
-        if let Some(cache) = self.cache.as_ref().filter(|_| skip) {
+        let grouped = self
+            .patterns
+            .as_ref()
+            .filter(|_| skip && q.numbers == 0 && !quoted);
+        if let Some(groups) = grouped {
+            groups.visit(&q, stop, |hit, loc, count| {
+                accept(hit, loc.line, loc.offset as u64, loc.bytes as usize, count)
+            })?;
+        } else if let Some(cache) = self.cache.as_ref().filter(|_| skip) {
             cache.visit(&q, stop, |line, pos, bytes, tokens| {
                 if let Some(hit) = q.score(tokens) {
                     if let Some(needle) = &explicit {
@@ -379,7 +415,7 @@ impl Index {
                             return Ok(());
                         }
                     }
-                    accept(hit, line, pos, bytes);
+                    accept(hit, line, pos, bytes, 1);
                 }
                 Ok(())
             })?;
@@ -415,7 +451,7 @@ impl Index {
                         }
                     }
 
-                    accept(hit, page.line + j as u32, pos, bytes.len());
+                    accept(hit, page.line + j as u32, pos, bytes.len(), 1);
                 }
             }
         }
@@ -432,6 +468,13 @@ impl Index {
             at(file, pick.offset, &mut buf)?;
             answer.read += pick.bytes as u64;
             let text = safe(&buf)?.trim_end_matches(['\r', '\n']);
+            // Recover the original word boundaries for grouped matches.
+            let span = if grouped.is_some() {
+                tokenize(text, &mut words);
+                q.score(&words).ok_or(INCOMPLETE)?
+            } else {
+                pick.hit
+            };
             let highlight = if answer.quoted {
                 None
             } else {
@@ -440,7 +483,7 @@ impl Index {
             };
             let (start, end, sentence, strong) = match highlight {
                 Some((span, p)) => (span.start, span.end, true, p >= 0.80),
-                None => (pick.hit.at, pick.hit.end, false, false),
+                None => (span.at, span.end, false, false),
             };
             if text.get(start..end).is_none() {
                 return Err(INCOMPLETE.into());
