@@ -3,6 +3,7 @@
 use super::*;
 mod amount;
 mod correction;
+pub(super) use correction::Ticket;
 mod scroll;
 mod session;
 use crate::theme::{key, text, MINT, MUTE};
@@ -451,6 +452,18 @@ pub(super) enum Navigate {
 }
 
 impl Selection {
+    pub(super) fn take_transfer(&mut self, plan: &Check) -> Option<Ticket> {
+        if self.busy() {
+            return None;
+        }
+        self.correction.take(plan)
+    }
+    pub(super) fn offer_transfer(&mut self, plan: &Check, ticket: Ticket) -> bool {
+        self.correction.offer(plan, ticket)
+    }
+    pub(super) fn maintain(&mut self, ctx: &Context) {
+        self.correction.maintain(ctx)
+    }
     pub(super) fn begin_lesson(&mut self) {
         self.query = "Сверь заказы, объём и сумму".into();
         self.guided = true;

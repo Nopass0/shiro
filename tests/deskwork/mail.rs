@@ -21,6 +21,8 @@ mod paint;
 mod window;
 #[path = "mail/envelope.rs"]
 mod envelope;
+#[path = "mail/transfer.rs"]
+mod transfer;
 pub(in crate::deskwork) use envelope::run_envelope;
 
 const W: usize = 1120;

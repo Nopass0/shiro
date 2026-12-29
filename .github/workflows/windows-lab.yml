@@ -153,6 +153,22 @@ jobs:
           path: staging/office-envelope/**
           if-no-files-found: error
           retention-days: 5
+      - name: Transfer a correction across generated workbooks and refuse an inconsistent total
+        if: always() && steps.python.outcome == 'success'
+        env:
+          SHIRO_SHEET_TRANSFER_LAB: '1'
+        run: |
+          cargo test --quiet --locked --bin shiro office_corrected_copy_route -- --ignored --test-threads=1 --nocapture
+          if ($LASTEXITCODE -ne 0) { throw 'Correction transfer failed' }
+          & .\.venv\Scripts\python.exe -B -m bench.office_transfer_verify staging/office-transfer
+      - name: Save only the training forms, results and native window captures from transfer
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: office-transfer
+          path: staging/office-transfer/**
+          if-no-files-found: error
+          retention-days: 5
       - name: Check CSV and XLSX processing through the private desktop bridge
         if: always() && steps.python.outcome == 'success'
         env:

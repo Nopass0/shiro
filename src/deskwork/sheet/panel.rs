@@ -168,6 +168,18 @@ impl Sheet {
         if !self.status.is_empty() {
             ui.label(text(&self.status, 14., AMBER));
         }
+        if self.transfer.is_some() {
+            ui.horizontal_wrapped(|ui| {
+                ui.label(text(
+                    "В памяти одна правка для следующей таблицы",
+                    13.,
+                    MINT,
+                ));
+                if key(ui, "Отменить перенос", false) {
+                    self.forget_transfer();
+                }
+            });
+        }
         if active {
             ui.horizontal_wrapped(|ui| {
                 ui.spinner();
@@ -405,8 +417,8 @@ impl Sheet {
                 });
             });
         });
-        if let Some(plan)=self.preview.as_ref() {
-            self.lesson.show(&ctx,&plan.view);
+        if let Some(plan) = self.preview.as_ref() {
+            self.lesson.show(&ctx, &plan.view);
         }
         if pick {
             self.start(&ctx, Action::Pick);

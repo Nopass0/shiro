@@ -494,6 +494,8 @@ pub(super) struct Sheet {
     retry: Option<Candidate>,
     preview: Option<Check>,
     vision: vision::Selection,
+    transfer: Option<vision::Ticket>,
+    receiving: bool,
     lesson: lesson::Panel,
     saved: Option<Report>,
     editor_ctx: Option<Context>,
@@ -503,6 +505,19 @@ pub(super) struct Sheet {
 }
 
 impl Sheet {
+    fn forget_transfer(&mut self) {
+        self.transfer = None;
+        self.receiving = false;
+    }
+    fn collect_transfer(&mut self) {
+        if self.receiving {
+            self.forget_transfer();
+        }
+        if let Some(plan) = self.preview.as_ref() {
+            self.transfer = self.vision.take_transfer(plan);
+        }
+        self.receiving = self.transfer.is_some();
+    }
     fn clear_editors(&mut self) {
         self.vision.clear();
         self.lesson = lesson::Panel::default();
@@ -515,6 +530,7 @@ impl Sheet {
     }
     pub(super) fn stop(&mut self) {
         self.stop.stop();
+        self.forget_transfer();
         self.clear_editors();
         self.preview = None;
         self.retry = None;
@@ -529,6 +545,16 @@ impl Sheet {
     fn start(&mut self, ctx: &Context, action: Action) {
         if self.job.is_some() || self.global.stopped() {
             return;
+        }
+        match &action {
+            Action::Pick => self.collect_transfer(),
+            Action::Save(plan) => {
+                self.transfer = self.vision.take_transfer(plan);
+                self.receiving = false;
+            }
+            Action::Lesson(_) | Action::Download(_) => self.forget_transfer(),
+            Action::Recheck(_, _) if self.retry.is_none() => self.forget_transfer(),
+            _ => (),
         }
         self.clear_editors();
         self.preview = None;
@@ -562,7 +588,10 @@ impl Sheet {
             });
         match run {
             Ok(job) => self.job = Some(job),
-            Err(_) => self.status = INVALID.into(),
+            Err(_) => {
+                self.status = INVALID.into();
+                self.forget_transfer();
+            }
         }
     }
 
@@ -586,6 +615,11 @@ impl Sheet {
     }
 
     fn drop_input(&mut self, ctx: &Context, files: &[egui::DroppedFile]) {
+        if self.active() || !matches!(files, [one] if one.path.is_some()) {
+            self.forget_transfer();
+        } else {
+            self.collect_transfer();
+        }
         self.clear_editors();
         self.expanded = true;
         self.preview = None;
@@ -612,6 +646,14 @@ impl Sheet {
     }
 
     pub(super) fn update(&mut self, root: &Path, halt: &Halt, ctx: &Context) {
+        self.vision.maintain(ctx);
+        if let Some(ticket) = self.transfer.as_ref() {
+            if !ticket.active() || halt.stopped() || !self.expanded || self.root != root {
+                self.forget_transfer();
+            } else {
+                ctx.request_repaint_after(Duration::from_secs(1));
+            }
+        }
         if let Some(job) = &self.job {
             ctx.request_repaint_after(Duration::from_millis(70));
             if !job.is_finished() {
@@ -620,11 +662,20 @@ impl Sheet {
             let finished = self.job.take().unwrap().join();
             if !self.stop.stopped() && !self.global.stopped() && self.expanded {
                 match finished {
-                    Ok(Ok(Outcome::Empty)) => (),
+                    Ok(Ok(Outcome::Empty)) => self.forget_transfer(),
                     Ok(Ok(Outcome::Ready(plan))) => {
                         if plan.view.document.is_some() {
                             self.vision.begin_lesson();
+                        } else if self.receiving {
+                            if let Some(ticket) = self.transfer.take() {
+                                self.status=if self.vision.offer_transfer(&plan,ticket){
+                                    "Заголовки совпали. Повтори запрос по окну, чтобы проверить правку."
+                                }else{
+                                    "Перенос отменён. Для него нужны одинаковые заголовки, единицы и формат."
+                                }.into();
+                            }
                         }
+                        self.forget_transfer();
                         self.preview = Some(plan);
                     }
                     Ok(Ok(Outcome::Revisit(file, problem))) => {
@@ -633,8 +684,14 @@ impl Sheet {
                     }
                     Ok(Ok(Outcome::Saved(report))) => self.saved = Some(report),
                     Ok(Ok(Outcome::Written(book, message))) => self.written = Some((book, message)),
-                    Ok(Err(err)) => self.status = err,
-                    Err(_) => self.status = INVALID.into(),
+                    Ok(Err(err)) => {
+                        self.forget_transfer();
+                        self.status = err;
+                    }
+                    Err(_) => {
+                        self.forget_transfer();
+                        self.status = INVALID.into();
+                    }
                 }
             }
             self.writing = false;

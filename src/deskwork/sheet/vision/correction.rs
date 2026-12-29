@@ -3,6 +3,8 @@
 use super::*;
 use crate::theme::AMBER;
 use egui::Label;
+mod transfer;
+pub(in crate::deskwork::sheet) use transfer::Ticket;
 
 const D: usize = 256;
 type Features = [f32; D];
@@ -54,6 +56,7 @@ fn dot(w: &Features, x: &Features) -> f32 {
 #[derive(PartialEq)]
 struct Evidence {
     scope: Key,
+    request: Key,
     predicted: Vec<usize>,
 }
 
@@ -73,13 +76,16 @@ impl Evidence {
         }
         let mut h = Sha256::new();
         h.update(digest(&command(query)?));
-        h.update(plan.view.sha256.as_bytes());
-        h.update((plan.view.sheet as u64).to_le_bytes());
         for label in labels {
             h.update(label);
         }
+        let request: Key = h.finalize_reset().into();
+        h.update(request);
+        h.update(plan.view.sha256.as_bytes());
+        h.update((plan.view.sheet as u64).to_le_bytes());
         Some(Self {
             scope: h.finalize().into(),
+            request,
             predicted: plan.selected.clone(),
         })
     }
@@ -94,6 +100,7 @@ impl Evidence {
 
 struct Model {
     scope: Key,
+    request: Key,
     weights: Box<Features>,
 }
 
@@ -104,6 +111,7 @@ impl Model {
         }
         let mut model = Self {
             scope: example.scope,
+            request: example.request,
             weights: Box::new([0.; D]),
         };
         // Passive-Aggressive для единичного вектора. Один шаг проекции
@@ -162,6 +170,7 @@ pub(super) struct Adapt {
     current: Option<Evidence>,
     model: Option<Model>,
     pending: Option<Vec<usize>>,
+    transfer: transfer::State,
 }
 
 impl Adapt {
@@ -171,12 +180,23 @@ impl Adapt {
     }
     pub(super) fn observe(&mut self, query: &str, plan: &Check) {
         self.invalidate();
+        let incoming = self.transfer.incoming.take();
         if let Some(evidence) = Evidence::build(query, plan) {
+            if let Some(invite) = incoming {
+                let agreed = invite.agreed;
+                self.model = invite.accept(&evidence, plan);
+                self.transfer.imported = self.model.as_ref().map(|_| agreed);
+                if self.transfer.imported.is_none() {
+                    self.reject();
+                }
+            }
             self.pending = self
                 .model
                 .as_ref()
                 .and_then(|m| m.recommend(&evidence, &plan.view));
             self.current = Some(evidence);
+        } else if incoming.is_some() {
+            self.reject();
         }
     }
     fn apply(&mut self, query: &str, plan: &mut Check) -> bool {
@@ -184,7 +204,8 @@ impl Adapt {
         let basis = Evidence::build(query, plan);
         let ready =
             if let (Some(basis), Some(ids), Some(model)) = (basis, next, self.model.as_ref()) {
-                if self.current.as_ref() == Some(&basis)
+                if !self.expired()
+                    && self.current.as_ref() == Some(&basis)
                     && model.recommend(&basis, &plan.view).as_ref() == Some(&ids)
                 {
                     plan.selected = ids;
@@ -205,6 +226,7 @@ impl Adapt {
         plan: &mut Check,
         status: &mut String,
     ) -> bool {
+        self.report(ui);
         if plan.only_differences {
             self.invalidate();
         }
@@ -224,7 +246,11 @@ impl Adapt {
                 .collect::<Vec<_>>()
                 .join(" · ");
             ui.add_space(3.);
-            let message = format!("По прошлой правке можно исключить «{labels}».");
+            let message = if self.transfer.imported.is_some() {
+                transfer::preview(plan, ids)
+            } else {
+                format!("По прошлой правке можно исключить «{labels}».")
+            };
             ui.add(Label::new(text(&message, 14., AMBER)).wrap());
             ui.horizontal_wrapped(|ui| {
                 apply = key_button(ui, "Применить правку");
@@ -238,7 +264,7 @@ impl Adapt {
             ui.horizontal_wrapped(|ui| {
                 train = key_button(ui, "Обучить на правке");
                 ui.label(text(
-                    "Только до закрытия таблицы. Повторная подсказка потребует подтверждения.",
+                    "По умолчанию до закрытия таблицы. Подсказка требует подтверждения.",
                     12.,
                     MUTE,
                 ));
@@ -247,14 +273,31 @@ impl Adapt {
         let mut forget = false;
         if self.model.is_some() {
             ui.horizontal_wrapped(|ui| {
-                ui.label(text("Правка в памяти этой таблицы", 13., MINT));
+                ui.label(text(
+                    if self.transfer.imported.is_some() {
+                        "Правка из прошлой таблицы"
+                    } else {
+                        "Правка в памяти этой таблицы"
+                    },
+                    13.,
+                    MINT,
+                ));
                 forget = key_button(ui, "Забыть правку");
+            });
+            self.transfer.outgoing_ui(ui, plan, self.pending.is_none());
+        } else if self.transfer.incoming.is_some() {
+            ui.horizontal_wrapped(|ui| {
+                ui.label(text("Для переноса повтори запрос по снимку.", 13., MINT));
+                forget = key_button(ui, "Отменить перенос");
             });
         }
         if forget {
             *self = Self::default();
             *status = "Правка удалена из памяти. Отметки оставлены.".into();
         } else if dismiss {
+            if self.transfer.imported.is_some() {
+                *self = Self::default();
+            }
             self.invalidate();
             *status = "Все текущие отметки сохранены.".into();
         } else if apply {
@@ -268,6 +311,7 @@ impl Adapt {
             let model = self.current.as_ref().and_then(|b| Model::learn(b, plan));
             if let Some(m) = model {
                 self.invalidate();
+                self.transfer = transfer::State::default();
                 self.model = Some(m);
                 *status = "Учла правку. Сними отметки и повтори запрос, чтобы проверить подсказку."
                     .into();
