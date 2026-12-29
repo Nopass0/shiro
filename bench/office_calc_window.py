@@ -21,6 +21,7 @@ import numpy as np
 
 from bench.office_calc import Calc, collect, imported, patch, snapshot
 from bench.office_web.artifacts import workbook
+from shira.calc_view import indices
 
 # Модифицируется только новый профиль Calc внутри рабочего каталога прогона.
 # Одиночная F3 не требует системных клавиш-модификаторов и не используется
@@ -63,15 +64,6 @@ def layout(book, zoom):
                 compress_type=zipfile.ZIP_DEFLATED,
             )
     return raw.getvalue()
-
-
-def indices(mask):
-    starts = np.flatnonzero(mask)
-    return [
-        round(block.mean())
-        for block in np.split(starts, np.flatnonzero(np.diff(starts) > 1) + 1)
-        if block.size
-    ]
 
 
 def find_probe(frame):
@@ -154,6 +146,8 @@ class Window(Calc):
     token: str
     method: int = 0
     zoom: int = 125
+    dirty: bool = False
+    reopen: bytes | None = None
     source: bytes
     path: Path
 
@@ -176,7 +170,13 @@ class Window(Calc):
     def generated(self, document, scale):
         self.episode += 1
         self.path = self.root / f"Shiro-{self.token}-{self.episode}.xlsx"
-        self.source = layout(document, self.zoom)
+        self.dirty = False
+        self.source = (
+            document
+            if self.reopen is not None and self.reopen == document
+            else layout(document, self.zoom)
+        )
+        self.reopen = None
         with self.path.open("xb") as f:
             f.write(self.source)
         folder = self.root / f"p{self.episode}" / "user"
@@ -204,7 +204,18 @@ class Window(Calc):
             raise ValueError("Нужна точка на листе.")
         self.accept(f"click {x} {y}")
 
+    def type(self, number):
+        super().type(number)
+        self.dirty = True
+
+    def settled(self, previous, *, timeout=2.0, interval=0.012):
+        return super().settled(previous, timeout=timeout, interval=interval)
+
     def save(self):
+        if not self.dirty:
+            if self.path.is_symlink() or self.path.read_bytes() != self.source:
+                raise ValueError("Файл изменился без команды сохранения.")
+            return self.source
         self.accept("save")
         expiry = time.monotonic() + 3.5
         while time.monotonic() < expiry:
@@ -214,6 +225,7 @@ class Window(Calc):
                 raw = self.path.read_bytes()
                 if raw != self.source:
                     imported(raw)
+                    self.reopen = raw
                     return raw
             except (OSError, zipfile.BadZipFile, ET.ParseError):
                 pass

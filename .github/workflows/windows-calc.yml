@@ -6,11 +6,13 @@ on:
         description: 'Run an isolated Calc experiment on generated XLSX'
         type: choice
         required: true
-        default: pilot
+        default: native
         options:
           - pilot
           - full
           - window
+          - native
+          - holdout
 
 permissions:
   contents: read
@@ -55,8 +57,14 @@ jobs:
         if: inputs.suite == 'window'
         shell: pwsh
         run: python -B -u -m bench.office_calc_window
+      - name: Read and correct visible totals with the trained Windows weights
+        if: inputs.suite == 'native' || inputs.suite == 'holdout'
+        shell: pwsh
+        env:
+          CALC_SUITE: ${{ inputs.suite }}
+        run: python -B -u -m bench.office_calc_native --suite "$env:CALC_SUITE"
       - name: Check document loading and keyboard events in private Calc processes
-        if: inputs.suite != 'window'
+        if: inputs.suite == 'pilot' || inputs.suite == 'full'
         shell: pwsh
         run: python -B -u -m bench.office_calc_probe
       - name: Collect labelled examples from separate training books
@@ -65,7 +73,7 @@ jobs:
         run: |
           python -B -u -m bench.office_calc --program "$env:CALC_PROGRAM" --headers "$env:CALC_HEADERS" --collect staging/calc/calibration --seed 20513215 --count 65
       - name: Read the worksheet, click cells, type totals and check saved values
-        if: inputs.suite != 'window'
+        if: inputs.suite == 'pilot' || inputs.suite == 'full'
         shell: pwsh
         env:
           CALC_SUITE: ${{ inputs.suite }}

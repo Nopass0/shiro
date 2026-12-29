@@ -125,13 +125,13 @@ def record(path, raw):
             stream.write(raw)
 
 
-def interact(app, planner, task, dest=None):
+def interact(app, planner, task, dest=None, *, actor=Agent):
     """Из среды к визуальному агенту идут только BGR-кадры и названия колонок."""
     if dest is not None:
         dest.mkdir(parents=True, exist_ok=False)
         record(dest / "Исходный.xlsx", task.source)
     # Агент не получает путь к книге, масштаб, адреса, номер задания и эталоны.
-    agent = Agent(planner, task.requested)
+    agent = actor(planner, task.requested)
     ticks, commands = [], []
     injected = False
     reason = ""
@@ -193,9 +193,9 @@ def interact(app, planner, task, dest=None):
     return agent, commands, ticks, injected, reason, extra_frames, elapsed, saved
 
 
-def evaluate(app, planner, task, dest=None):
+def evaluate(app, planner, task, dest=None, *, actor=Agent):
     agent, commands, ticks, injected, reason, extra_frames, elapsed, saved = interact(
-        app, planner, task, dest
+        app, planner, task, dest, actor=actor
     )
     actual = imported(saved)
     actions = Counter(item["action"] for item in commands)
@@ -216,6 +216,7 @@ def evaluate(app, planner, task, dest=None):
     stats = {
         "seed": task.seed,
         "os": platform.system(),
+        "transport": "kit" if actor is Agent else "window",
         "mode": task.mode,
         "scale": task.scale,
         "order": task.order,

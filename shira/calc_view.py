@@ -1,0 +1,185 @@
+"""Границы видимого листа среди панелей обычного окна Calc."""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+
+import cv2
+import numpy as np
+
+from .calc_read import Grid, Unreadable
+
+
+def indices(mask):
+    starts = np.flatnonzero(mask)
+    return [
+        round(block.mean())
+        for block in np.split(starts, np.flatnonzero(np.diff(starts) > 1) + 1)
+        if block.size
+    ]
+
+
+@dataclass(frozen=True)
+class View:
+    grid: Grid
+
+    @classmethod
+    def locate(cls, frame):
+        if frame.ndim != 3 or frame.shape[2] != 3 or frame.dtype != np.uint8:
+            raise Unreadable("Требуется цветной кадр окна.")
+        h, w = frame.shape[:2]
+        if h < 580 or w < 740:
+            raise Unreadable("Мало места для таблицы.")
+        gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
+        # Длинные вертикальные линии под панелями инструментов. У таблицы
+        # 4 равношироких столбца в начале листа, затем стандартный шаг.
+        mid = (gray < 247) & (gray > 130)
+        xs = indices(
+            mid[min(round(h * 0.43), 360) : min(round(h * 0.77), 575)].mean(0) > 0.74
+        )
+        cols = []
+        for j in range(len(xs) - 3):
+            u = xs[j : j + 4]
+            dx = round(np.diff(u).mean())
+            x0 = u[0] - dx
+            if 110 <= dx <= 245 and 20 <= x0 <= 100 and np.ptp(np.diff(u)) <= 2:
+                cols.append((x0, *u))
+        if len(cols) != 1:
+            raise Unreadable("Не найдены четыре видимых столбца.")
+        cols = cols[0]
+        ys = indices(mid[:, cols[0] + 4 : cols[4] - 1].mean(1) > 0.67)
+        # Только длинная непрерывная серия горизонтальных границ с шагом
+        # 14..36 px. В первой строке рамка активной ячейки.
+        for j in range(len(ys) - 6):
+            head = ys[j : j + 7]
+            dy = round(np.median(np.diff(head)))
+            if head[0] < 100 or not 14 <= dy <= 36 or np.ptp(np.diff(head)) > 4:
+                continue
+            tail = ys[j : j + 18]
+            for k in range(len(tail) - 1):
+                if abs(tail[k + 1] - tail[k] - dy) > 4:
+                    tail = tail[: k + 1]
+                    break
+            y0 = head[0] - dy
+            # Разделитель заголовков имеет более тёмный цвет, чем сетка.
+            region = gray[y0 - 3 : y0 + 4, cols[0] + 2 : cols[4] - 2]
+            edges = np.flatnonzero((region < 180).mean(1) > 0.88)
+            if len(edges) == 1:
+                y0 += int(edges[0]) - 3
+            return cls(Grid(tuple(cols), (y0, *tail)))
+        raise Unreadable("Не найдена непрерывная сетка строк.")
+
+    def page(self, image):
+        x, y = self.grid.xs[0] + 1, self.grid.ys[0] + 1
+        area = image[y : self.grid.ys[-1] + 1, x : self.grid.xs[4] + 18].copy()
+        focus = cv2.inRange(area, (212, 120, 0), (212, 120, 0))
+        area[focus != 0] = 255
+        for col in self.grid.xs[1:]:
+            area[:, col - x] = 204
+        for row in self.grid.ys[1:]:
+            area[row - y, :] = 204
+        # Треугольник автофильтра и красное подчёркивание заголовков
+        # меняются от фокуса. Отделяем текст заголовка до запятой.
+        red = area[: self.grid.ys[1] - y, :, 2].copy()
+        for j in range(4):
+            l, _, r, _ = self.grid.rect(0, j)
+            a = l - x
+            b = r - x - red.shape[0] - 2
+            red[:, b : r - x] = 255
+            patch = red[:, a:b]
+            _, _, stats, _ = cv2.connectedComponentsWithStats(
+                (patch < 140).astype(np.uint8)
+            )
+            for xx, yy, ww, hh, _ in stats[1:]:
+                if (
+                    yy > 0.55 * len(patch)
+                    and hh < 0.28 * len(patch)
+                    and ww < 0.24 * len(patch)
+                ):
+                    patch[:, xx:] = 255
+                    break
+        area[: len(red)] = red[:, :, None]
+        return area
+
+    def screen(self, rect):
+        x, y = self.grid.xs[0] + 1, self.grid.ys[0] + 1
+        l, t, r, b = rect
+        return x + l, y + t, x + r, y + b
+
+    def selected(self, image, rect, *, advance=False):
+        """Две видимые линии фокуса над ячейкой и под ней."""
+        l, t, r, b = self.screen(rect)
+        if advance:
+            row = self.grid.ys.index(b)
+            if row + 1 >= len(self.grid.ys):
+                return False
+            t, b = b + 1, self.grid.ys[row + 1]
+        patch = image[max(0, t - 3) : b + 3, l + 4 : r - 4]
+        if patch.shape[0] != b - t + 6 or patch.shape[1] < 24:
+            return False
+        blue = cv2.inRange(patch, (212, 120, 0), (212, 120, 0))
+        bands = (blue != 0).mean(1) > 0.9
+        return bool(bands[:3].any() and bands[-3:].any() and not bands[3:-3].any())
+
+
+class NativePlanner:
+    """Распознавание видимых ячеек. Вход — кадр клиентской области окна."""
+
+    def __init__(self):
+        from pathlib import Path
+
+        from .calc_plan import Planner
+        from .calc_read import Reader
+
+        self.model = Planner()
+        self.model.numbers = Reader(Path("models/calc_win.npz"))
+
+    def page(self, frame, requested):
+        return self.model.page(View.locate(frame).page(frame), requested)
+
+
+class NativeAgent:
+    """Состояние ввода и проверка видимой рамки до и после Enter."""
+
+    def __init__(self, planner, requested):
+        from .calc_plan import Agent
+
+        self.core = Agent(planner.model, requested)
+        self.view = None
+
+    @property
+    def phase(self):
+        return self.core.phase
+
+    @property
+    def corrections(self):
+        return self.core.corrections
+
+    @property
+    def readback(self):
+        return self.core.readback
+
+    def next(self, image):
+        from dataclasses import replace
+
+        if self.core.phase in ("done", "halted"):
+            raise RuntimeError("Сеанс завершён.")
+        try:
+            view = View.locate(image)
+            if self.view is None:
+                self.view = view
+            elif view != self.view:
+                raise Unreadable("Изменилось положение ячеек.")
+            if self.core.phase in ("clicked", "typed"):
+                rect = self.core.plan.edits[self.core.index].rect
+                if not view.selected(image, rect, advance=self.core.phase == "typed"):
+                    raise Unreadable("Не видна рамка выбранной ячейки.")
+            event = self.core.next(view.page(image))
+        except Unreadable:
+            self.core.phase = "halted"
+            raise
+        if event.edit is None:
+            return event
+        return replace(
+            event, edit=replace(event.edit, rect=view.screen(event.edit.rect))
+        )

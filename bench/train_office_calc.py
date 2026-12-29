@@ -17,7 +17,7 @@ from shira.calc_read import EMPTY, SLOTS, Grid, Reader, Unreadable, decode, feat
 from shira.optim import optimizer
 
 
-def extract(directory):
+def extract(directory, *, window=False):
     digest = hashlib.sha256()
     cells, labels, seeds = [], [], set()
     sources = sorted(directory.glob("*.json"))
@@ -25,7 +25,13 @@ def extract(directory):
         image = source.with_suffix(".png").read_bytes()
         digest.update(source.read_bytes())
         digest.update(image)
-        gray = cv2.imdecode(np.frombuffer(image, np.uint8), cv2.IMREAD_GRAYSCALE)
+        if window:
+            from shira.calc_view import View
+
+            frame = cv2.imdecode(np.frombuffer(image, np.uint8), cv2.IMREAD_COLOR)
+            gray = cv2.cvtColor(View.locate(frame).page(frame), cv2.COLOR_BGR2GRAY)
+        else:
+            gray = cv2.imdecode(np.frombuffer(image, np.uint8), cv2.IMREAD_GRAYSCALE)
         grid = Grid.locate(gray)
         record = json.loads(source.read_text(encoding="utf8"))
         seeds.add(record["seed"])
@@ -59,12 +65,12 @@ def measure(x, y, weights):
     }
 
 
-def train(root, dev, out, report):
+def train(root, dev, out, report, *, window=False):
     torch.set_num_threads(1)
     cv2.setNumThreads(1)
     torch.manual_seed(784376)
-    _, tx, ty, training = extract(root)
-    cells, xv, yv, validation = extract(dev)
+    _, tx, ty, training = extract(root, window=window)
+    cells, xv, yv, validation = extract(dev, window=window)
     if training["seed"] == validation["seed"]:
         raise ValueError("Пересечение заданий.")
     net = nn.Sequential(
@@ -117,6 +123,11 @@ def train(root, dev, out, report):
         "reader_dev": {"rejected": rejected, "incorrect": errors},
         "sha256": hashlib.sha256(out.read_bytes()).hexdigest(),
     }
+    if window:
+        result["scope"] = (
+            "Окна LibreOffice Calc 26.8.4 в Windows Server 2025. Раздельные серии синтетических книг, 125% в параметрах XLSX, фактическая геометрия 170×23 пикселя на ячейку, обычное и полужирное начертание. Разряды одного листа зависимы. Данные визуальной проверки итогов не участвовали в обучении."
+        )
+        result["baseline_dev"] = measure(xv, yv, Reader().weights)
     print(result["reader_dev"])
     report.parent.mkdir(parents=True, exist_ok=True)
     report.write_text(
@@ -130,8 +141,9 @@ def main():
     p.add_argument("--dev", type=Path, required=True)
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--report", type=Path, required=True)
+    p.add_argument("--window", action="store_true")
     args = p.parse_args()
-    train(args.train, args.dev, args.out, args.report)
+    train(args.train, args.dev, args.out, args.report, window=args.window)
 
 
 if __name__ == "__main__":

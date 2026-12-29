@@ -1,0 +1,90 @@
+{
+  "scope": "Окна LibreOffice Calc 26.8.4 в Windows Server 2025. Раздельные серии синтетических книг, 125% в параметрах XLSX, фактическая геометрия 170×23 пикселя на ячейку, обычное и полужирное начертание. Разряды одного листа зависимы. Данные визуальной проверки итогов не участвовали в обучении.",
+  "training": {
+    "seed": 5039187,
+    "sheets": 40,
+    "sha256": "5d1554403e6df256d7ee5a9a822a202c2f5eec48d701450773de3e9989186593",
+    "cells": 1440,
+    "digits": 5372
+  },
+  "development": {
+    "seed": 1295493,
+    "sheets": 12,
+    "sha256": "1a920a13c191e05c34191126daf7de2f9ffd13677ebb41f2cef8528e286233c0",
+    "cells": 432,
+    "digits": 1690
+  },
+  "parameters": 12251,
+  "optimizer": "ShiraStep",
+  "epochs": 35,
+  "initial_dev": {
+    "incorrect_slots": 3261,
+    "incorrect_numbers": 432,
+    "uncertain_numbers": 432
+  },
+  "final_train": {
+    "incorrect_slots": 0,
+    "incorrect_numbers": 0,
+    "uncertain_numbers": 0
+  },
+  "validation": [
+    {
+      "epoch": 1,
+      "dev": {
+        "incorrect_slots": 31,
+        "incorrect_numbers": 30,
+        "uncertain_numbers": 432
+      }
+    },
+    {
+      "epoch": 5,
+      "dev": {
+        "incorrect_slots": 0,
+        "incorrect_numbers": 0,
+        "uncertain_numbers": 0
+      }
+    },
+    {
+      "epoch": 10,
+      "dev": {
+        "incorrect_slots": 0,
+        "incorrect_numbers": 0,
+        "uncertain_numbers": 0
+      }
+    },
+    {
+      "epoch": 15,
+      "dev": {
+        "incorrect_slots": 0,
+        "incorrect_numbers": 0,
+        "uncertain_numbers": 0
+      }
+    },
+    {
+      "epoch": 25,
+      "dev": {
+        "incorrect_slots": 0,
+        "incorrect_numbers": 0,
+        "uncertain_numbers": 0
+      }
+    },
+    {
+      "epoch": 35,
+      "dev": {
+        "incorrect_slots": 0,
+        "incorrect_numbers": 0,
+        "uncertain_numbers": 0
+      }
+    }
+  ],
+  "reader_dev": {
+    "rejected": 0,
+    "incorrect": 0
+  },
+  "sha256": "707dddfd003559f5a7c555652286a882e9efc410dcb4751ab2fb4d4fd08c9e16",
+  "baseline_dev": {
+    "incorrect_slots": 307,
+    "incorrect_numbers": 184,
+    "uncertain_numbers": 195
+  }
+}

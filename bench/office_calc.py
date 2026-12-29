@@ -338,17 +338,30 @@ def imported(data):
                 raise ValueError("Неожиданный XML.")
             return ET.fromstring(content)
 
-        strings = [item.findtext("{*}t") for item in xml("xl/sharedStrings.xml")]
+        strings = (
+            [item.findtext("{*}t") for item in xml("xl/sharedStrings.xml")]
+            if "xl/sharedStrings.xml" in book.namelist()
+            else []
+        )
         sheet = xml("xl/worksheets/sheet1.xml")
-        out = {}
+        out, seen = {}, set()
         for c in sheet.findall("./{*}sheetData/{*}row/{*}c"):
             tag = c.get("r")
-            if tag in out or c.find("{*}f") is not None:
+            if not tag or tag in seen or c.find("{*}f") is not None:
                 raise ValueError("Повторная ячейка или незаявленная формула.")
+            seen.add(tag)
+            if c.get("t") == "inlineStr":
+                text = c.findtext("./{*}is/{*}t")
+                if text is None or c.find("{*}v") is not None:
+                    raise ValueError("Повреждённая текстовая ячейка.")
+                out[tag] = text
+                continue
             value = c.findtext("{*}v")
             if not value:
                 continue
             if c.get("t") == "s":
+                if not value.isdecimal() or int(value) >= len(strings):
+                    raise ValueError("Неверный индекс текста.")
                 out[tag] = strings[int(value)]
             elif c.get("t", "n") == "n" and value.isdecimal():
                 out[tag] = int(value)
