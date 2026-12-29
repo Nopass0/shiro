@@ -118,22 +118,26 @@ def test_question_pause_and_word_slots_protected():
 
 
 def test_vulnerable_syllables_and_early_cancellation():
-    t = "снач+ала од+ин +адрес, пот+ом од+ин отв+ет. котёнок."
+    t = "снач+ала од+ин +адрес, пот+ом од+ин отв+ет. котёнок. спит."
     ids, h, d = encode(t, internal)
     assert [len(a) for a in ids] == [len(h), len(h) + 2]
     assert (h > 0).any() and (d > 0).any()
     assert np.max(h) < 1
     s = np.full(len(h), 17, "i8")
-    s[-5:] = 1
+    at = t.replace("+", "").index("ёнок.")
+    s[at : at + 5] = 1
     v = syllables(t, s, 1.09)
     assert v[1] == 8 and v[3] == 8 and v[4] == 16
-    np.testing.assert_array_equal(v[-5:], [7, 11, 9, 5, 1])
-    assert (s[-5:] == 1).all()
+    np.testing.assert_array_equal(v[at : at + 5], [7, 11, 9, 5, 1])
+    assert (s[at : at + 5] == 1).all()
     for word in (
         "од+ин дом.",
         "один +адрес.",
         "рис+унок.",
         "котёнок спит.",
+        "где котёнок?",
+        "спит ребёнок.",
+        "утёнок!",
         "начал+а.",
     ):
         assert not encode(word, internal)[0]

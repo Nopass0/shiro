@@ -131,8 +131,10 @@ def shorten(plain, spans, adjusted, rate):
     return result
 
 
-# Preserve the weak vowel in the diminutive suffix, only at a hard boundary.
-DIMINUTIVE = re.compile(r"\b[а-я]+ёнок(?=[.!?])")
+# A weak vowel can be lost before the next sentence in the *same* acoustic
+# segment. At the true end, the same intervention can add a spurious syllable.
+# Only a hard boundary followed by whitespace is internal to this segment.
+DIMINUTIVE = re.compile(r"\b[а-я]+ёнок(?=[.!?] )")
 ONE = re.compile(r"\bод\+ин (?=\+?[аеёиоуыэюя])")
 
 
