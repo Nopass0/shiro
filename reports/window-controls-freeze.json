@@ -1,0 +1,21 @@
+{
+  "sha256": {
+    "bench/window_win32.c": "0822e4e4fa7886e6afa9beb77acbe8c861cc03796fc20f7987fc63f17c11f3f0",
+    "bench/window_dialog.py": "631a87b0be4d888888b10f0e31296a0d06e48553636daeffbba64f67f09829a0",
+    "bench/window_dialog_train.py": "b9d91ae717dfdac277792980339a616d336649d1287a7263d3cab89b72afdca3",
+    "shira/window_control.py": "1f213c3a66ef1a8502cd00c8200ee7794f49ac0bff90d5903f0f18f7cef188a4",
+    "models/window_control.npz": "ecde396d893241d059e64a6bcdf4f9eeace10fbf4522fb1cf929dfcdde97a96f",
+    "reports/window-freeze.json": "a7fecdb650f236b62faeb65eedef9fae3eef615d05377a548fe2013e7b68d02e",
+    "shira/window_point.py": "1608d179910db513a45bed6d8de59b9ed7c7b09b00dbff528000c40f9562c777",
+    "shira/window_features.py": "cdf13bd6d4cf8258112a52e9e116e0bcb1c34000e57c7605f5d2f52977a7e46e",
+    "shira/window_text.py": "a1b39a60a07e462f94ff82cd2646b87c3171d530cde30c01bd76a949e3e1b5b8",
+    "models/window_point.npz": "f08e5bc55364c4092d5e746d0bc2b6d4d3ab0524d5104dfb6b9d1880cf98b67c",
+    "models/window_read.onnx": "73569c928cb464de5c50b69fd2dfcf68303eaef573810910466773c45c7d0ca0",
+    "models/glyphs.onnx": "b7a255b87de3b2bf5f1a92f899fd56ba77ba23b6862272f91eb77ebf6e5f5cef"
+  },
+  "threshold": 0.8,
+  "seed": 147,
+  "development_pages": 20,
+  "wine_test_pages": 32,
+  "native_pages_default": 16
+}

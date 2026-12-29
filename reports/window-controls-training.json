@@ -1,0 +1,36 @@
+{
+  "seed": 147,
+  "optimizer": "shira",
+  "epochs": 120,
+  "field_examples": 410,
+  "field_absent": 128,
+  "field_curve": [
+    {
+      "epoch": 1,
+      "field_loss": 0.504767,
+      "correct": 396
+    },
+    {
+      "epoch": 61,
+      "field_loss": 0.000764,
+      "correct": 410
+    },
+    {
+      "epoch": 120,
+      "field_loss": 4.4e-05,
+      "correct": 410
+    }
+  ],
+  "arrow_epochs": 72,
+  "arrow_components": 566,
+  "arrows": 192,
+  "classes": [
+    64,
+    64,
+    64,
+    374
+  ],
+  "arrow_correct": 566,
+  "missed_proposals": 0,
+  "parameters": 3344
+}
