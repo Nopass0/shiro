@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+import itertools
+from dataclasses import dataclass, replace
+from statistics import median
 
 import cv2
 import numpy as np
@@ -12,11 +14,11 @@ from .calc_read import Grid, Unreadable
 
 def indices(mask):
     starts = np.flatnonzero(mask)
-    return [
-        round(block.mean())
-        for block in np.split(starts, np.flatnonzero(np.diff(starts) > 1) + 1)
-        if block.size
-    ]
+    if starts.size == 0:
+        return []
+    step = np.flatnonzero(np.diff(starts) > 1)
+    left, right = starts[np.r_[0, step + 1]], starts[np.r_[step, len(starts) - 1]]
+    return np.rint((left + right) * 0.5).astype(np.int32).tolist()
 
 
 @dataclass(frozen=True)
@@ -33,27 +35,33 @@ class View:
         gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
         # Длинные вертикальные линии под панелями инструментов. У таблицы
         # 4 равношироких столбца в начале листа, затем стандартный шаг.
-        mid = (gray < 247) & (gray > 130)
-        xs = indices(
-            mid[min(round(h * 0.43), 360) : min(round(h * 0.77), 575)].mean(0) > 0.74
-        )
+        mid = cv2.inRange(gray, 131, 246)
+        band = mid[min(round(h * 0.43), 360) : min(round(h * 0.77), 575)]
+        projection = cv2.reduce(band, 0, cv2.REDUCE_SUM, dtype=cv2.CV_32S)
+        xs = indices(projection.ravel() > 0.74 * 255 * len(band))
         cols = []
         for j in range(len(xs) - 3):
             u = xs[j : j + 4]
-            dx = round(np.diff(u).mean())
+            dx = round((u[3] - u[0]) / 3)
             x0 = u[0] - dx
-            if 110 <= dx <= 245 and 20 <= x0 <= 100 and np.ptp(np.diff(u)) <= 2:
+            if not 110 <= dx <= 245 or not 20 <= x0 <= 100:
+                continue
+            steps = [b - a for a, b in itertools.pairwise(u)]
+            if max(steps) - min(steps) <= 2:
                 cols.append((x0, *u))
         if len(cols) != 1:
             raise Unreadable("Не найдены четыре видимых столбца.")
         cols = cols[0]
-        ys = indices(mid[:, cols[0] + 4 : cols[4] - 1].mean(1) > 0.67)
+        band = mid[:, cols[0] + 4 : cols[4] - 1]
+        projection = cv2.reduce(band, 1, cv2.REDUCE_SUM, dtype=cv2.CV_32S)
+        ys = indices(projection.ravel() > 0.67 * 255 * band.shape[1])
         # Только длинная непрерывная серия горизонтальных границ с шагом
         # 14..36 px. В первой строке рамка активной ячейки.
         for j in range(len(ys) - 6):
             head = ys[j : j + 7]
-            dy = round(np.median(np.diff(head)))
-            if head[0] < 100 or not 14 <= dy <= 36 or np.ptp(np.diff(head)) > 4:
+            steps = [b - a for a, b in itertools.pairwise(head)]
+            dy = round(median(steps))
+            if head[0] < 100 or not 14 <= dy <= 36 or max(steps) - min(steps) > 4:
                 continue
             tail = ys[j : j + 18]
             for k in range(len(tail) - 1):
@@ -73,7 +81,7 @@ class View:
         x, y = self.grid.xs[0] + 1, self.grid.ys[0] + 1
         area = image[y : self.grid.ys[-1] + 1, x : self.grid.xs[4] + 18].copy()
         focus = cv2.inRange(area, (212, 120, 0), (212, 120, 0))
-        area[focus != 0] = 255
+        cv2.bitwise_or(area, (255, 255, 255), dst=area, mask=focus)
         for col in self.grid.xs[1:]:
             # Синяя граница прикрывает правый край сглаженного глифа
             # соседней ячейки. Нормализуем только светлую кайму шириной
@@ -105,7 +113,7 @@ class View:
                 ):
                     patch[:, xx:] = 255
                     break
-        area[: len(red)] = red[:, :, None]
+        cv2.cvtColor(red, cv2.COLOR_GRAY2BGR, dst=area[: len(red)])
         return area
 
     def screen(self, rect):
@@ -169,8 +177,6 @@ class NativeAgent:
         return self.core.readback
 
     def next(self, image):
-        from dataclasses import replace
-
         if self.core.phase in ("done", "halted"):
             raise RuntimeError("Сеанс завершён.")
         try:
