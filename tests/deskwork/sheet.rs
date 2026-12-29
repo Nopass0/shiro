@@ -9,9 +9,9 @@ use std::sync::atomic::{AtomicUsize, Ordering};
 
 const A: &str = "Заказ;Сумма;Возвраты\nA01;1 252,12;33\nА02;47,88;0\nИтого;1 299;33\n";
 const B: &str = "Заказ;Сумма;Возвраты\nБ01;99,01;10\nБ02;0,09;11\nИтого;90;21\n";
-struct Fixture(PathBuf);
+pub(super) struct Fixture(PathBuf);
 impl Fixture {
-    fn new() -> Self {
+    pub(super) fn new() -> Self {
         static N: AtomicUsize = AtomicUsize::new(0);
         let dir = std::env::temp_dir().join(format!(
             "shiro-clientsheet-{}-{}",
@@ -23,7 +23,7 @@ impl Fixture {
         fs::write(dir.join("Второй.csv"), B).unwrap();
         Self(dir)
     }
-    fn first(&self) -> PathBuf {
+    pub(super) fn first(&self) -> PathBuf {
         self.0.join("Первый.csv")
     }
     fn second(&self) -> PathBuf {
@@ -49,7 +49,7 @@ fn sample(dir: &Fixture) -> serde_json::Value {
         ]
     })
 }
-fn mock(dir: &Fixture) -> Check {
+pub(super) fn mock(dir: &Fixture) -> Check {
     let src = source(dir);
     let (view, _) =
         Overview::parse(&serde_json::to_vec(&sample(dir)).unwrap(), &src, 0, &[]).unwrap();
@@ -60,7 +60,7 @@ fn mock(dir: &Fixture) -> Check {
         selected: vec![],
     }
 }
-fn root() -> PathBuf {
+pub(super) fn root() -> PathBuf {
     std::env::var_os("SHIRO_TABLE_TEST_ROOT")
         .map(PathBuf::from)
         .unwrap_or_else(|| std::env::current_dir().unwrap())

@@ -133,7 +133,7 @@ impl Sheet {
         let open = ctx.input_mut(|i| i.consume_key(Modifiers::CTRL, Key::O));
         if !dropped.is_empty() && free {
             self.drop_input(&ctx, &dropped);
-        } else if open && free && !self.active() {
+        } else if open && free && self.job.is_none() {
             self.expanded = true;
             self.start(&ctx, Action::Pick);
         }
@@ -146,7 +146,7 @@ impl Sheet {
         let mut save = false;
         let mut draft = false;
         let mut change = None;
-        let active = self.active();
+        let active = self.job.is_some();
         ui.horizontal_wrapped(|ui| {
             back |= key(ui, "Назад", false);
             ui.label(title("Сверка таблицы", 19., INK));
@@ -184,6 +184,9 @@ impl Sheet {
                 }
             });
             return true;
+        }
+        if hover {
+            self.vision.cancel();
         }
         let version = self
             .preview
@@ -276,22 +279,29 @@ impl Sheet {
             ui.horizontal_wrapped(|ui|{
                 ui.label(title("Какие суммы включить",15.,INK));
                 if key(ui,"Предложить",false){
+                    self.vision.cancel();
                     plan.selected=v.columns.iter().filter(|x|x.bad==0 && worth_summing(&x.name)).map(|x|x.index).collect();
                     self.status=if plan.selected.is_empty(){"По заголовкам неясно, какие столбцы складывать. Отметь их вручную.".into()}else{String::new()};
                 }
-                if !plan.selected.is_empty() && key(ui,"Снять отметки",false){plan.selected.clear();}
+                if !plan.selected.is_empty() && key(ui,"Снять отметки",false){self.vision.cancel();plan.selected.clear();self.status.clear();}
             });
+            let request=self.vision.controls(ui,&self.root,plan.selected.is_empty());
+            let mut rows=vision::Rows::default();
             for c in &v.columns{
                 card(PANEL,9).show(ui,|ui|{
                     ui.set_min_width(ui.available_width());
                     let mut marked=plan.selected.contains(&c.index);
                     let color=match c.state.as_str(){"Расхождение"|"Нет итога"|"Итог не число"=>AMBER,"Совпало"=>MINT,_ if c.bad!=0=>CORAL,_=>LILAC};
                     ui.horizontal_wrapped(|ui|{
-                        if ui.add_enabled(c.bad==0,Checkbox::new(&mut marked,text(&c.name,15.,INK))).changed(){
+                        let box_response=ui.add_enabled(c.bad==0,Checkbox::new(&mut marked,text(&c.name,15.,INK)));
+                        rows.record(ui,c.index,&box_response);
+                        if box_response.changed(){
+                            self.vision.cancel();
                             plan.selected.retain(|x|*x!=c.index);
                             if marked {plan.selected.push(c.index);plan.selected.sort_unstable();}
                             self.status.clear();
                         }
+                        ui.add_space(7.);
                         ui.label(text(&c.state,13.,color));
                         if c.bad==0{
                             ui.label(title(&c.total,16.,MINT));
@@ -306,6 +316,10 @@ impl Sheet {
                     }
                 });
             }
+            if let Some(status)=self.vision.tick(ui,rows,request,&self.root,&self.global,plan){
+                self.status=status;
+            }
+            let v=&plan.view;
             ui.add_space(5.);
             card(ROW,12).show(ui,|ui|{
                 ui.set_min_width(ui.available_width());

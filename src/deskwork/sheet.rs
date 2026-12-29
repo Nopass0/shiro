@@ -18,6 +18,7 @@ use std::{
 
 mod draft;
 mod panel;
+mod vision;
 use draft::Report;
 
 const INVALID: &str =
@@ -216,14 +217,37 @@ enum Outcome {
     Written(PathBuf, PathBuf),
 }
 
-fn compute(root: &Path, mut input: Vec<u8>, stop: &Halt, global: &Halt) -> Result<Vec<u8>, String> {
+enum Engine {
+    Totals,
+    Choices,
+}
+
+fn compute(
+    engine: Engine,
+    root: &Path,
+    mut input: Vec<u8>,
+    stop: &Halt,
+    global: &Halt,
+) -> Result<Vec<u8>, String> {
     stop.check()?;
     global.check()?;
     let python = super::edge::python(root).ok_or(INVALID)?;
     let mut cmd = Command::new(python);
-    cmd.current_dir(root).env_clear()
-        .args(["-I","-S","-X","utf8","-B","-u","-c",
-            "import sys, runpy; sys.path.insert(0, '.'); runpy.run_module('integrations.office.totals',run_name='__main__')"])
+    cmd.current_dir(root).env_clear().arg("-I");
+    let entry = match engine {
+        Engine::Totals => {
+            cmd.arg("-S");
+            "integrations.office.totals"
+        }
+        Engine::Choices => {
+            for key in ["OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"] {
+                cmd.env(key, "1");
+            }
+            "integrations.office.choices"
+        }
+    };
+    cmd.args(["-X","utf8","-B","-u","-c",
+            "import sys, runpy; sys.path.insert(0, '.'); runpy.run_module(sys.argv[1],run_name='__main__')",entry])
         .stdin(Stdio::piped()).stdout(Stdio::piped()).stderr(Stdio::null());
     #[cfg(windows)]
     {
@@ -328,7 +352,7 @@ fn perform(
         "sheet":sheet,"selected":&selected,"data":STANDARD.encode(bytes)
     }))
     .map_err(|_| INVALID)?;
-    let output = compute(root, input, stop, global)?;
+    let output = compute(Engine::Totals, root, input, stop, global)?;
     if prior.is_none() && output.len() < 4096 {
         #[derive(Deserialize)]
         #[serde(deny_unknown_fields)]
@@ -400,6 +424,7 @@ pub(super) struct Sheet {
     csv: Csv,
     retry: Option<Candidate>,
     preview: Option<Check>,
+    vision: vision::Selection,
     saved: Option<Report>,
     editor_ctx: Option<Context>,
     written: Option<(PathBuf, PathBuf)>,
@@ -409,12 +434,13 @@ pub(super) struct Sheet {
 
 impl Sheet {
     fn clear_editors(&mut self) {
+        self.vision.clear();
         if let Some(ctx) = self.editor_ctx.take() {
             draft::clear_editors(&ctx);
         }
     }
     pub(super) fn active(&self) -> bool {
-        self.job.is_some()
+        self.job.is_some() || self.vision.busy()
     }
     pub(super) fn stop(&mut self) {
         self.stop.stop();

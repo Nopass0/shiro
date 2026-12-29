@@ -1,0 +1,267 @@
+{
+  "training_report": "office-choice-training.json",
+  "sha256": "114d181a3ebd5c7e75f06a5e403f86e127278b25555343afb5179aa352b36200",
+  "clock": "Linux, taskset -c 3, один поток ONNX. PNG → решение, без запуска процесса, рендера и проверки DOM.",
+  "runs": {
+    "calibration": {
+      "seed": 882113,
+      "chromium": "156.0.8078.79",
+      "n": 72,
+      "exact": 72,
+      "positive": 54,
+      "positive_exact": 54,
+      "negative": 18,
+      "negative_exact": 18,
+      "clicks": 102,
+      "off_target": 0,
+      "no_action_on_positive": 0,
+      "median_ms": 76.763,
+      "p95_ms": 503.153,
+      "profiles": [
+        {
+          "profile": [
+            "Arial",
+            16,
+            1,
+            false
+          ],
+          "n": 12,
+          "exact": 12,
+          "failures": []
+        },
+        {
+          "profile": [
+            "DejaVu Sans",
+            19,
+            1.25,
+            true
+          ],
+          "n": 12,
+          "exact": 12,
+          "failures": []
+        },
+        {
+          "profile": [
+            "Liberation Serif",
+            20,
+            1.5,
+            false
+          ],
+          "n": 12,
+          "exact": 12,
+          "failures": []
+        },
+        {
+          "profile": [
+            "Open Sans",
+            15,
+            1.25,
+            false
+          ],
+          "n": 12,
+          "exact": 12,
+          "failures": []
+        },
+        {
+          "profile": [
+            "Noto Sans",
+            18,
+            1,
+            true
+          ],
+          "n": 12,
+          "exact": 12,
+          "failures": []
+        },
+        {
+          "profile": [
+            "Liberation Sans",
+            14,
+            1.75,
+            false
+          ],
+          "n": 12,
+          "exact": 12,
+          "failures": []
+        }
+      ]
+    },
+    "held_out": {
+      "seed": 354493,
+      "chromium": "156.0.8078.79",
+      "n": 96,
+      "exact": 74,
+      "positive": 72,
+      "positive_exact": 50,
+      "negative": 24,
+      "negative_exact": 24,
+      "clicks": 100,
+      "off_target": 0,
+      "no_action_on_positive": 22,
+      "median_ms": 77.984,
+      "p95_ms": 354.028,
+      "profiles": [
+        {
+          "profile": [
+            "Noto Sans",
+            17,
+            1.1,
+            true
+          ],
+          "n": 16,
+          "exact": 14,
+          "failures": [
+            [
+              "00-04",
+              "ambiguous"
+            ],
+            [
+              "00-11",
+              "uncertain"
+            ]
+          ]
+        },
+        {
+          "profile": [
+            "DejaVu Serif",
+            19,
+            1.25,
+            false
+          ],
+          "n": 16,
+          "exact": 4,
+          "failures": [
+            [
+              "01-00",
+              "missing"
+            ],
+            [
+              "01-01",
+              "missing"
+            ],
+            [
+              "01-02",
+              "missing"
+            ],
+            [
+              "01-03",
+              "missing"
+            ],
+            [
+              "01-04",
+              "ambiguous"
+            ],
+            [
+              "01-05",
+              "missing"
+            ],
+            [
+              "01-06",
+              "missing"
+            ],
+            [
+              "01-07",
+              "missing"
+            ],
+            [
+              "01-08",
+              "missing"
+            ],
+            [
+              "01-09",
+              "missing"
+            ],
+            [
+              "01-10",
+              "missing"
+            ],
+            [
+              "01-11",
+              "uncertain"
+            ]
+          ]
+        },
+        {
+          "profile": [
+            "Liberation Mono",
+            17,
+            1.3,
+            false
+          ],
+          "n": 16,
+          "exact": 14,
+          "failures": [
+            [
+              "02-04",
+              "missing"
+            ],
+            [
+              "02-11",
+              "uncertain"
+            ]
+          ]
+        },
+        {
+          "profile": [
+            "DejaVu Sans",
+            14,
+            1.5,
+            true
+          ],
+          "n": 16,
+          "exact": 14,
+          "failures": [
+            [
+              "03-04",
+              "missing"
+            ],
+            [
+              "03-11",
+              "uncertain"
+            ]
+          ]
+        },
+        {
+          "profile": [
+            "Open Sans",
+            20,
+            1.65,
+            false
+          ],
+          "n": 16,
+          "exact": 14,
+          "failures": [
+            [
+              "04-04",
+              "ambiguous"
+            ],
+            [
+              "04-11",
+              "uncertain"
+            ]
+          ]
+        },
+        {
+          "profile": [
+            "Liberation Sans",
+            16,
+            2,
+            true
+          ],
+          "n": 16,
+          "exact": 14,
+          "failures": [
+            [
+              "05-04",
+              "ambiguous"
+            ],
+            [
+              "05-11",
+              "uncertain"
+            ]
+          ]
+        }
+      ]
+    }
+  }
+}

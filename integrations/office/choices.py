@@ -1,0 +1,599 @@
+"""Выбор подписей по заданию и пикселям. Не видит DOM, метаданные книги или пути."""
+
+from __future__ import annotations
+
+import base64
+import json
+import re
+import struct
+import sys
+from dataclasses import dataclass
+from pathlib import Path
+
+import cv2
+import numpy as np
+
+from shira.printnet import PrintReader
+from shira.read_target import Word, bits, lcs
+
+
+@dataclass(frozen=True)
+class Caption:
+    x: int
+    y: int
+    label: str
+    confidence: float
+    variants: tuple = ()
+
+
+def squares(gray):
+    """Кандидаты по локальным замкнутым квадратным контурам. Выбрасываем дубликаты."""
+    mask = cv2.morphologyEx(
+        cv2.Canny(gray, 8, 18), cv2.MORPH_CLOSE, np.ones((3, 3), np.uint8)
+    )
+    contours, _ = cv2.findContours(mask, cv2.RETR_LIST, cv2.CHAIN_APPROX_SIMPLE)
+    keep = []
+    for c in contours:
+        x, y, w, h = cv2.boundingRect(c)
+        if not (
+            10 <= w <= 57
+            and 10 <= h <= 57
+            and abs(w - h) <= max(2, 0.12 * h)
+            and x >= 2
+            and y >= 2
+        ):
+            continue
+        solidity = cv2.contourArea(c) / (w * h)
+        if solidity < 0.70:
+            continue
+        if y + h + 2 >= gray.shape[0] or x + w * 2 >= gray.shape[1]:
+            continue
+        box = gray[y : y + h, x : x + w]
+        # Внутри пустого флажка нет чернил. Отмеченные поля оставляем человеку.
+        a, b = max(2, h // 4), max(2, w // 4)
+        if np.ptp(box[a:-a, b:-b]) > 24:
+            continue
+        keep.append((-w * h, x, y, w, h))
+    result = []
+    for _, x, y, w, h in sorted(keep)[:400]:
+        if not any(
+            abs(x - a) < w * 0.4 and abs(y - b) < h * 0.4 for a, b, _, _ in result
+        ):
+            result.append((x, y, w, h))
+    return sorted(result, key=lambda b: b[1])[:90]
+
+
+def caption(gray, box):
+    """Прочесть горизонтальную подпись у текущего контура до разрыва или смены тона."""
+    x, y, w, h = box
+    l = x + w + 2
+    top = max(0, y - int(0.27 * h))
+    bottom = min(gray.shape[0], y + h + int(0.27 * h))
+    patch = gray[top:bottom, l : l + min(560, h * 17)]
+    if min(patch.shape) < h:
+        return None
+    bg = float(np.median(patch[: max(1, h // 8)]))
+    ink = np.abs(patch.astype("f") - bg)
+    marked = ink > 45
+    # Линии таблиц могут касаться окна поиска подписи.
+    marked[marked.mean(axis=1) > 0.68] = False
+    ys, xs = np.nonzero(marked)
+    xs = np.unique(xs)
+    if len(xs) < 3 or xs[0] > h * 1.9:
+        return None
+    splits = np.flatnonzero(np.diff(xs) >= max(5, round(h * 0.48)))
+    left = int(xs[0])
+    right = int(xs[splits[0]] + 1) if len(splits) else int(xs[-1] + 1)
+    if right - left < h * 0.80:
+        return None
+    local = marked[:, left:right]
+    ys = np.flatnonzero(local.any(axis=1))
+    if not len(ys) or (ys[-1] - ys[0]) < h * 0.33:
+        return None
+    if abs((ys[0] + ys[-1]) / 2 + top - (y + h / 2)) > h * 0.36:
+        return None
+    return (
+        l + max(left - 2, 0),
+        top + max(int(ys[0]) - 2, 0),
+        l + right + 2,
+        top + int(ys[-1]) + 3,
+    )
+
+
+class Reader:
+    def __init__(self, root=Path("models")):
+        cv2.setNumThreads(1)
+        self.a = PrintReader(root / "display.onnx")
+        self.b = PrintReader(root / "glyph_check.onnx")
+
+    def scan(self, frame, *, recheck=False):
+        gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
+        spans = []
+        points = []
+        for cell in squares(gray):
+            box = caption(gray, cell)
+            if box:
+                spans.append(box)
+                x, y, w, h = cell
+                points.append((x + w // 2, y + h // 2))
+        # Круглые буквы в уже найденной подписи не являются вторым флажком.
+        keep = [
+            i
+            for i, (x, y) in enumerate(points)
+            if not any(l <= x < r and t <= y < b for l, t, r, b in spans)
+        ]
+        spans = [spans[i] for i in keep]
+        points = [points[i] for i in keep]
+        if not spans:
+            return []
+        primary = self.a.read(gray, spans)
+        secondary = self.b.read(gray, spans)
+        extras = [[] for _ in spans]
+        if recheck and len(spans) <= 24:
+            # Независимые наблюдения тех же штрихов. Точки не меняются.
+            for i, (x, y, r, b) in enumerate(spans):
+                source = gray[y:b, x:r]
+                dark = int(np.median(source[0])) < 126
+                bold = (cv2.dilate if dark else cv2.erode)(
+                    source, np.ones((2, 2), np.uint8)
+                )
+                # Пакет из нескольких масштабов читается двумя вызовами CTC.
+                samples = [
+                    cv2.resize(part, None, fx=scale, fy=1)
+                    for scale, part in [
+                        (0.7, source),
+                        (1.5, source),
+                        (2.0, source),
+                        (0.8, source),
+                        (1.0, bold),
+                        (0.8, bold),
+                    ]
+                ]
+                combined = np.hstack(samples)
+                local = []
+                start = 0
+                for sample in samples:
+                    local.append((start, 0, start + sample.shape[1], sample.shape[0]))
+                    start += sample.shape[1]
+                readings = self.a.read(combined, local) + self.b.read(combined, local)
+                full = [primary[i], secondary[i], *readings]
+                for word, confidence in full:
+                    agreements = sum(
+                        Word.parse(v).look == Word.parse(word).look and score >= 0.77
+                        for v, score in full
+                    )
+                    if agreements >= 2 and confidence >= 0.83:
+                        extras[i].append((word, confidence))
+        output = []
+        for (x, y), p, q, extra in zip(points, primary, secondary, extras, strict=True):
+            label, score = max((p, q), key=lambda item: item[1])
+            if not label or score < 0.65:
+                continue
+            if Word.parse(p[0]).look == Word.parse(q[0]).look:
+                score = max(score, 0.95)
+            output.append(
+                Caption(x, y, label, float(score), tuple(dict.fromkeys(extra)))
+            )
+        return output
+
+
+# Типы соседних слов относятся к синтаксису просьбы. Набор возможных
+# названий колонок ни в словарь, ни в веса не включается.
+POSITIVE = {
+    "сверь",
+    "проверь",
+    "отметь",
+    "пометь",
+    "возьми",
+    "посчитай",
+    "пересчитай",
+    "сложи",
+    "сосчитай",
+    "добавь",
+    "включи",
+    "покажи",
+    "дай",
+    "нужны",
+    "нужно",
+    "требуется",
+    "требуются",
+    "выбери",
+    "выбирай",
+    "добавляй",
+    "включай",
+    "брать",
+    "взять",
+    "возьмем",
+    "учитывай",
+    "учти",
+    "сверить",
+    "выбрать",
+    "посчитать",
+    "отметим",
+    "выберем",
+    "отобрать",
+    "выделить",
+    "поставить",
+    "выдели",
+    "берем",
+    "включить",
+    "бери",
+    "выбираем",
+}
+NEGATIVE = {
+    "исключи",
+    "исключить",
+    "пропусти",
+    "пропустить",
+    "убери",
+    "убирай",
+    "игнорируй",
+    "исключаем",
+    "исключая",
+    "без",
+    "кроме",
+    "отбрось",
+    "оставь",
+    "вычеркни",
+}
+NOT = {"не", "ни"}
+ACTIONS = {
+    "трогай",
+    "считай",
+    "отмечай",
+    "проверяй",
+    "трогать",
+    "включать",
+    "выбирать",
+    "надо",
+    "нужна",
+    "нужен",
+    "берем",
+    "рассматривай",
+    "стоит",
+    "оставляй",
+    "указывай",
+    "показывай",
+    "добавлять",
+}
+IGNORE = {
+    "ты",
+    "давай",
+    "пожалуйста",
+    "мне",
+    "нам",
+    "сегодня",
+    "только",
+    "эти",
+    "столбец",
+    "столбцы",
+    "столбцов",
+    "колонки",
+    "колонку",
+    "столбика",
+    "поля",
+    "поле",
+    "показатель",
+    "показатели",
+    "для",
+    "отчета",
+    "отчёт",
+    "в",
+    "из",
+    "таблицы",
+    "таблицу",
+    "быстро",
+    "сразу",
+    "по",
+    "строкам",
+    "отдельно",
+    "сначала",
+    "потом",
+    "еще",
+    "также",
+    "флажки",
+    "флажок",
+    "галочки",
+    "галочку",
+    "ставь",
+    "два",
+    "три",
+    "четыре",
+    "их",
+    "все",
+    "все-таки",
+    "теперь",
+    "вместе",
+    "одновременно",
+    "на",
+    "параметра",
+    "параметров",
+    "рублях",
+}
+JOIN = {"и", "плюс", "или"}
+BREAK = {"но", "а", "зато", ".", ";"}
+KINDS = (POSITIVE, NEGATIVE, NOT, ACTIONS, IGNORE, JOIN, BREAK, {","})
+WORD = re.compile(r"[a-zа-я0-9]+|[,.;]")
+ENDING = [
+    "ами",
+    "ями",
+    "ов",
+    "ев",
+    "ей",
+    "ам",
+    "ям",
+    "ах",
+    "ях",
+    "ы",
+    "и",
+    "а",
+    "я",
+    "у",
+    "е",
+    "о",
+    "ю",
+    "ом",
+    "ем",
+    "ью",
+    "ой",
+    "ая",
+    "ые",
+    "ых",
+    "ий",
+    "ым",
+    "ую",
+    "ый",
+    "ое",
+    "ие",
+    "ые",
+]
+ENDING = sorted(set(ENDING), key=len, reverse=True)
+
+
+def kind(word):
+    return next((j for j, group in enumerate(KINDS, 1) if word in group), 0)
+
+
+def tokens(command):
+    return WORD.findall(command.lower().replace("ё", "е"))
+
+
+def clauses(command):
+    seq = tokens(command)
+    codes = [kind(w) for w in seq]
+    indices = []
+    for i, (word, code) in enumerate(zip(seq, codes, strict=True)):
+        if code != 0:
+            continue
+        if indices and indices[-1][-1] == i - 1:
+            indices[-1].append(i)
+        else:
+            indices.append([i])
+    return seq, codes, indices
+
+
+def context(codes, indices):
+    a, b = indices[0], indices[-1] + 1
+    before = codes[:a][::-1]
+    after = codes[b:]
+
+    def strip(seq):
+        kept = []
+        for c in seq:
+            if c in (5,):
+                continue
+            kept.append(c)
+        return kept
+
+    before = strip(before)
+    after = strip(after)
+    # Роли соседних значимых слов и разделителей. До восьми слева и шести справа.
+    positions = (before + [9] * 8)[:8] + (after + [9] * 6)[:6]
+
+    # Контекст перед ближайшим глаголом и после следующего не должен
+    # определять действие в этом фрагменте просьбы.
+    def local(seq, stop_at_target):
+        for n, v in enumerate(seq):
+            if v in (6, 8) and not stop_at_target:
+                continue
+            if v == 0 and not stop_at_target:
+                continue
+            if v in (1, 2, 3, 4):
+                return [v, seq[n + 1] if n + 1 < len(seq) else 9]
+            break
+        return [9, 9]
+
+    left = local(before, False)
+    right = local(after, True)
+    positions += left + right
+    return np.eye(10, dtype=np.float32)[positions].reshape(-1)
+
+
+def forms(word):
+    out = {word}
+    for ending in ENDING:
+        if len(word) - len(ending) >= 3 and word.endswith(ending):
+            out.add(word[: -len(ending)])
+    return {Word.parse(w).look for w in out}
+
+
+def unit(s):
+    s = re.sub(
+        r"(?:[ ,]*(?:₽|руб\.?|rub)|\s[рp])$", "", s.lower().replace("ё", "е")
+    ).strip()
+    # Читается как латинская p в конце слова после символа ₽.
+    if re.fullmatch(r"[а-я]{4,}p", s):
+        s = s[:-1]
+    return " ".join(w for w in tokens(s) if w not in {",", ".", ";"})
+
+
+def pair(a, b):
+    x = Word.parse(a)
+    y = Word.parse(b)
+    m = max(1, len(x.look))
+    n = max(1, len(y.look))
+    common = lcs(bits(x.look), y.look)
+    prefix = 0
+    for u, v in zip(x.look, y.look):
+        if u != v:
+            break
+        prefix += 1
+    aa = a.split()
+    bb = b.split()
+    same = [bool(forms(u) & forms(v)) for u, v in zip(aa, bb)]
+    return [
+        x.look == y.look,
+        x.alt == y.alt,
+        common / max(m, n),
+        common / min(m, n),
+        min(m, n) / max(m, n),
+        prefix / max(m, n),
+        prefix / min(m, n),
+        len(x.pairs & y.pairs) / max(1, len(x.pairs | y.pairs)),
+        len(aa) == len(bb),
+        bool(same) and all(same) and len(aa) == len(bb),
+        sum(same) / max(1, len(aa), len(bb)),
+        len(x.tokens & y.tokens) / max(1, len(x.tokens | y.tokens)),
+        m <= 3,
+        n <= 3,
+        m == n,
+        x.digit == y.digit,
+        len(x.digit) > 0,
+        abs(m - n) <= 1,
+    ]
+
+
+def predict(w, tag, x):
+    x = np.asarray(x, dtype=np.float32)
+    for j in range(2):
+        x = x @ w[tag + str(j) + "w"] + w[tag + str(j) + "b"]
+        if not j:
+            x = np.maximum(x, 0)
+    return 1 / (1 + np.exp(-np.clip(x.reshape(-1), -40, 40)))
+
+
+class Policy:
+    def __init__(self, path):
+        with np.load(path, allow_pickle=False) as d:
+            self.weights = {k: d[k] for k in d.files}
+
+    def choose(self, candidates, command, threshold=0.93):
+        reject = lambda reason: {"hits": [], "reason": reason}
+        if not candidates:
+            return reject("empty")
+        seq, codes, groups = clauses(command)
+        if (
+            not groups
+            or len(groups) > 10
+            or len(seq) > 48
+            or set(seq) & {"или", "все", "оставь"}
+        ):
+            return reject("query")
+        direct = [" ".join(seq[i] for i in g) for g in groups]
+        names = [unit(c.label) for c in candidates]
+        roles = predict(self.weights, "role", [context(codes, g) for g in groups])
+        scores = predict(
+            self.weights, "pair", [pair(d, n) for d in direct for n in names]
+        ).reshape(len(groups), -1)
+        hits = []
+        used = set()
+        excluded = set()
+        for role, query, row in zip(roles, direct, scores, strict=True):
+            choices = [(c.label, c.confidence) for c in candidates]
+            for i, c in enumerate(candidates):
+                if c.variants:
+                    variants = predict(
+                        self.weights,
+                        "pair",
+                        [pair(query, unit(word)) for word, _ in c.variants],
+                    )
+                    k = int(variants.argmax())
+                    if variants[k] > row[i] or (
+                        variants[k] > 0.95 and choices[i][1] < 0.82
+                    ):
+                        row[i] = variants[k]
+                        choices[i] = c.variants[k]
+            if threshold > role > 1 - threshold:
+                return reject("uncertain")
+            order = np.argsort(-row)
+            j = int(order[0])
+            if role <= 1 - threshold:
+                excluded.update(i for i, v in enumerate(row) if v >= 0.5)
+                continue
+            if row[j] < threshold or choices[j][1] < 0.82:
+                return reject("missing")
+            if len(order) > 1 and row[order[1]] >= 0.50:
+                return reject("ambiguous")
+            if Word.parse(choices[j][0]).digit != Word.parse(query).digit:
+                return reject("missing")
+            if j in used:
+                continue
+            used.add(j)
+            c = candidates[j]
+            hits.append(
+                {
+                    "x": c.x,
+                    "y": c.y,
+                    "label": choices[j][0],
+                    "score": round(float(min(choices[j][1], role, row[j])), 4),
+                }
+            )
+        if not hits or excluded & used:
+            return reject("query")
+        return {"hits": hits, "reason": "ok"}
+
+
+class Choice:
+    def __init__(self, root=Path("models")):
+        self.reader = Reader(root)
+        self.policy = Policy(root / "office_choice.npz")
+
+    def __call__(self, png, command):
+        if not (
+            isinstance(png, bytes)
+            and 24 <= len(png) <= 8 * 1024**2
+            and png[:8] == b"\x89PNG\r\n\x1a\n"
+            and png[12:16] == b"IHDR"
+            and all(8 <= v <= 4096 for v in struct.unpack(">II", png[16:24]))
+            and isinstance(command, str)
+            and 1 <= len(command) <= 220
+        ):
+            raise ValueError("input")
+        im = cv2.imdecode(
+            np.frombuffer(png, np.uint8),
+            cv2.IMREAD_COLOR | cv2.IMREAD_IGNORE_ORIENTATION,
+        )
+        if im is None:
+            raise ValueError("image")
+        result = self.policy.choose(self.reader.scan(im), command)
+        if result["reason"] == "missing":
+            result = self.policy.choose(self.reader.scan(im, recheck=True), command)
+        return result
+
+
+def main():
+    try:
+        line = sys.stdin.buffer.readline(12 * 1024**2)
+        packet = json.loads(line)
+        if set(packet) != {"png", "query"}:
+            raise ValueError("packet")
+        result = Choice()(
+            base64.b64decode(packet["png"], validate=True), packet["query"]
+        )
+    except (
+        ValueError,
+        KeyError,
+        IndexError,
+        TypeError,
+        RuntimeError,
+        OSError,
+        cv2.error,
+    ):
+        result = {"hits": [], "reason": "invalid"}
+    sys.stdout.buffer.write(
+        json.dumps(result, ensure_ascii=False).encode("utf8") + b"\n"
+    )
+
+
+if __name__ == "__main__":
+    main()

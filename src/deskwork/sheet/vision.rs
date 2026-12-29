@@ -1,0 +1,466 @@
+//! Выбор по кадру своего окна. Модели видны только пиксели и фраза.
+//! Геометрия egui служит для проверки уже полученной точки перед отметкой.
+use super::*;
+use crate::theme::{key, text, MINT, MUTE};
+use egui::{
+    pos2, ColorImage, Event, Id, Rect, Response, TextEdit, Ui, UserData, ViewportCommand,
+    ViewportId,
+};
+use image::{
+    codecs::png::{CompressionType, FilterType, PngEncoder},
+    ExtendedColorType, ImageEncoder,
+};
+use sha2::{Digest, Sha256};
+
+const CHANGED: &str = "Вид окна изменился. Проверь список и повтори выбор.";
+const INCOMPLETE: &str = "Для выбора покажи все флажки целиком или отметь столбцы вручную.";
+const MISMATCH: &str = "Не удалось подтвердить подписи и точки нажатий. Отметь столбцы вручную.";
+const UNAVAILABLE: &str = "Не удалось получить ответ модели. Отметь столбцы вручную.";
+const NOTE: &str =
+    "Нужны видимые флажки. После выбора проверь отметки. Файл не будет записан автоматически.";
+
+#[derive(Default, PartialEq, Clone)]
+pub(super) struct Rows {
+    boxes: Vec<(usize, Rect, Rect)>,
+    clipped: bool,
+}
+impl Rows {
+    pub(super) fn record(&mut self, ui: &Ui, index: usize, response: &Response) {
+        let (_, icon) = ui.spacing().icon_rectangles(response.rect);
+        self.boxes.push((index, response.rect, icon));
+        self.clipped |= !ui.clip_rect().contains_rect(response.rect);
+    }
+    fn bounds(&self) -> Result<Rect, &'static str> {
+        if self.clipped || self.boxes.is_empty() {
+            return Err(INCOMPLETE);
+        }
+        let bounds = self
+            .boxes
+            .iter()
+            .fold(Rect::NOTHING, |area, (_, r, _)| area.union(*r));
+        Ok(bounds.expand(7.))
+    }
+}
+
+#[derive(Deserialize, Debug)]
+#[serde(deny_unknown_fields)]
+struct Hit {
+    x: u32,
+    y: u32,
+    label: String,
+    score: f32,
+}
+
+#[derive(Deserialize, Debug)]
+#[serde(deny_unknown_fields)]
+struct Reply {
+    reason: String,
+    hits: Vec<Hit>,
+}
+
+fn fold(label: &str) -> String {
+    label
+        .to_lowercase()
+        .chars()
+        .filter(|c| c.is_alphanumeric())
+        .map(|c| match c {
+            'а' => 'a',
+            'в' => 'b',
+            'е' | 'ё' => 'e',
+            'к' => 'k',
+            'м' => 'm',
+            'н' => 'h',
+            'о' => 'o',
+            'р' => 'p',
+            'с' => 'c',
+            'т' => 't',
+            'у' => 'y',
+            'х' => 'x',
+            'і' => 'i',
+            'ј' => 'j',
+            c => c,
+        })
+        .collect()
+}
+fn agrees(visible: &str, observed: &str) -> bool {
+    let expected = fold(visible);
+    let read = fold(observed);
+    !expected.is_empty()
+        && (expected == read
+            || visible.trim_end().ends_with('₽') && read.strip_suffix('p') == Some(&expected))
+}
+
+#[derive(PartialEq, Debug)]
+struct Proof {
+    width: u32,
+    height: u32,
+    left: u32,
+    top: u32,
+    scale: f32,
+    hash: [u8; 32],
+}
+
+impl Proof {
+    fn crop(image: &ColorImage, rect: Rect, scale: f32) -> Result<(Proof, Vec<u8>), &'static str> {
+        if !rect.is_positive()
+            || !rect.is_finite()
+            || !(0.5..=6.).contains(&scale)
+            || rect.left() < 0.
+            || rect.top() < 0.
+        {
+            return Err(INCOMPLETE);
+        }
+        let left = (rect.left() * scale).floor() as u32;
+        let top = (rect.top() * scale).floor() as u32;
+        let right = (rect.right() * scale).ceil() as u32;
+        let bottom = (rect.bottom() * scale).ceil() as u32;
+        let width = right - left;
+        let height = bottom - top;
+        if !(8..=4096).contains(&width)
+            || !(8..=4096).contains(&height)
+            || width * height > 2_500_000
+            || right as usize > image.width()
+            || bottom as usize > image.height()
+        {
+            return Err(INCOMPLETE);
+        }
+        let mut bytes = Vec::with_capacity((width * height * 3) as usize);
+        for y in top..bottom {
+            let start = y as usize * image.width() + left as usize;
+            for c in &image.pixels[start..start + width as usize] {
+                bytes.extend_from_slice(&[c.r(), c.g(), c.b()]);
+            }
+        }
+        let hash = Sha256::digest(&bytes).into();
+        Ok((
+            Self {
+                width,
+                height,
+                left,
+                top,
+                scale,
+                hash,
+            },
+            bytes,
+        ))
+    }
+    fn validate(
+        &self,
+        rows: &Rows,
+        columns: &[Column],
+        hits: &[Hit],
+    ) -> Result<Vec<usize>, &'static str> {
+        if rows.clipped || hits.is_empty() || hits.len() > 10 || rows.boxes.len() != columns.len() {
+            return Err(MISMATCH);
+        }
+        let mut ids = Vec::with_capacity(hits.len());
+        for hit in hits {
+            if hit.x >= self.width
+                || hit.y >= self.height
+                || !(0.82..=1.).contains(&hit.score)
+                || !plain(&hit.label, 100)
+            {
+                return Err(MISMATCH);
+            }
+            let point = pos2(
+                (self.left + hit.x) as f32 / self.scale,
+                (self.top + hit.y) as f32 / self.scale,
+            );
+            let mut targets = rows
+                .boxes
+                .iter()
+                .filter(|(_, _, icon)| icon.contains(point));
+            let Some((id, _, _)) = targets.next() else {
+                return Err(MISMATCH);
+            };
+            let mut matching = columns.iter().filter(|c| agrees(&c.name, &hit.label));
+            let Some(column) = matching.next() else {
+                return Err(MISMATCH);
+            };
+            if targets.next().is_some()
+                || matching.next().is_some()
+                || *id != column.index
+                || columns
+                    .iter()
+                    .any(|c| c.index != column.index && fold(&c.name) == fold(&column.name))
+                || column.bad != 0
+                || ids.contains(id)
+            {
+                return Err(MISMATCH);
+            }
+            ids.push(*id);
+        }
+        ids.sort_unstable();
+        Ok(ids)
+    }
+}
+
+fn infer(
+    root: PathBuf,
+    query: String,
+    proof: Proof,
+    rgb: Vec<u8>,
+    source: Snapshot,
+    stop: Halt,
+    global: Halt,
+) -> Result<(Proof, Vec<Hit>), String> {
+    stop.check()?;
+    global.check()?;
+    let mut png = Vec::new();
+    PngEncoder::new_with_quality(&mut png, CompressionType::Fast, FilterType::Sub)
+        .write_image(&rgb, proof.width, proof.height, ExtendedColorType::Rgb8)
+        .map_err(|_| UNAVAILABLE)?;
+    drop(rgb);
+    if png.len() > 8 * 1024 * 1024 {
+        return Err(INCOMPLETE.into());
+    }
+    let input = serde_json::to_vec(&json!({"query":query,"png":STANDARD.encode(png)}))
+        .map_err(|_| UNAVAILABLE)?;
+    let result = compute(Engine::Choices, &root, input, &stop, &global).map_err(|_| UNAVAILABLE)?;
+    if result.len() > 8192 {
+        return Err(UNAVAILABLE.into());
+    }
+    let reply: Reply = serde_json::from_slice(&result).map_err(|_| UNAVAILABLE)?;
+    match reply.reason.as_str() {
+        "ok" if !reply.hits.is_empty() => {
+            // После работы модели повторно читаем именно выбранную копию.
+            source.read(&stop)?;
+            global.check()?;
+            Ok((proof, reply.hits))
+        }
+        "missing" | "empty" => {
+            Err("Не вижу все запрошенные названия. Уточни их или отметь вручную.".into())
+        }
+        "ambiguous" => Err("Нашла несколько похожих названий. Выбери нужное вручную.".into()),
+        "query" | "uncertain" => {
+            Err("Неясно, что выбрать. Укажи названия через «и» или запятую.".into())
+        }
+        _ => Err(UNAVAILABLE.into()),
+    }
+}
+
+enum Step {
+    Read(UserData),
+    Thinking(JoinHandle<Result<(Proof, Vec<Hit>), String>>),
+    Check(UserData, Proof, Vec<Hit>),
+}
+struct Request {
+    rows: Rows,
+    started: Instant,
+    step: Step,
+}
+fn screenshot(ctx: &Context) -> UserData {
+    let marker = UserData::new(());
+    ctx.send_viewport_cmd(ViewportCommand::Screenshot(marker.clone()));
+    marker
+}
+fn frame(
+    ctx: &Context,
+    marker: &UserData,
+    rows: &Rows,
+) -> Result<Option<(Proof, Vec<u8>)>, String> {
+    let image = ctx.input(|i| {
+        i.events.iter().find_map(|e| match e {
+            Event::Screenshot {
+                viewport_id,
+                user_data,
+                image,
+            } if *viewport_id == ViewportId::ROOT && user_data == marker => Some(image.clone()),
+            _ => None,
+        })
+    });
+    let Some(image) = image else { return Ok(None) };
+    Ok(Some(Proof::crop(
+        &image,
+        rows.bounds()?,
+        ctx.pixels_per_point(),
+    )?))
+}
+
+#[derive(Default)]
+pub(super) struct Selection {
+    query: String,
+    request: Option<Request>,
+    stop: Halt,
+    ctx: Option<Context>,
+    highlight: Option<Instant>,
+}
+
+impl Selection {
+    fn id() -> Id {
+        Id::new("shiro-sheet-pixel-query")
+    }
+    pub(super) fn busy(&self) -> bool {
+        self.request.is_some()
+    }
+    pub(super) fn cancel(&mut self) {
+        self.stop.stop();
+        self.request = None;
+        self.highlight = None;
+    }
+    pub(super) fn clear(&mut self) {
+        self.cancel();
+        self.query.clear();
+        if let Some(ctx) = self.ctx.take() {
+            ctx.memory_mut(|m| m.surrender_focus(Self::id()));
+            ctx.data_mut(|d| d.remove::<egui::text_edit::TextEditState>(Self::id()));
+        }
+    }
+    pub(super) fn controls(&mut self, ui: &mut Ui, root: &Path, empty: bool) -> bool {
+        if !root.join("models/office_choice.npz").is_file() {
+            return false;
+        }
+        self.ctx = Some(ui.ctx().clone());
+        let busy = self.busy();
+        let mut request = false;
+        ui.horizontal_wrapped(|ui| {
+            let w = (ui.available_width() - 189.).clamp(145., 460.);
+            let input = ui.add_enabled(
+                !busy,
+                TextEdit::singleline(&mut self.query)
+                    .id(Self::id())
+                    .desired_width(w)
+                    .char_limit(220)
+                    .hint_text("Сверь заказы и сумму без объёма"),
+            );
+            let enter = input.lost_focus() && ui.input(|i| i.key_pressed(egui::Key::Enter));
+            if busy {
+                if key(ui, "Отменить выбор", false) {
+                    self.cancel();
+                }
+                ui.spinner();
+            } else {
+                let valid = empty && !self.query.trim().is_empty();
+                let control = ui.add_enabled_ui(valid, |ui| key(ui, "Выбрать по окну", false));
+                control.response.on_hover_text(NOTE);
+                request = valid && (control.inner || enter);
+                if !empty {
+                    ui.label(text("Для повторного выбора сними отметки.", 12., MUTE));
+                }
+            }
+        });
+        request
+    }
+    pub(super) fn tick(
+        &mut self,
+        ui: &mut Ui,
+        rows: Rows,
+        request: bool,
+        root: &Path,
+        global: &Halt,
+        plan: &mut Check,
+    ) -> Option<String> {
+        let ctx = ui.ctx();
+        if let Some(start) = self.highlight {
+            let elapsed = start.elapsed().as_secs_f32();
+            if elapsed < 1.4 {
+                for (id, _, icon) in &rows.boxes {
+                    if plan.selected.contains(id) {
+                        ui.painter().circle_stroke(
+                            icon.center(),
+                            12. + 2. * (elapsed * 6.).sin(),
+                            egui::Stroke::new(1.7_f32, MINT),
+                        );
+                    }
+                }
+                ctx.request_repaint_after(Duration::from_millis(18));
+            } else {
+                self.highlight = None;
+            }
+        }
+        if request && !global.stopped() && plan.selected.is_empty() {
+            if let Err(msg) = rows.bounds() {
+                return Some(msg.into());
+            }
+            self.stop.renew();
+            self.request = Some(Request {
+                rows,
+                started: Instant::now(),
+                step: Step::Read(screenshot(ctx)),
+            });
+            ctx.request_repaint_after(Duration::from_millis(20));
+            return None;
+        }
+        let mut current = self.request.take()?;
+        if global.stopped()
+            || self.stop.stopped()
+            || current.rows != rows
+            || !plan.selected.is_empty()
+        {
+            self.cancel();
+            return Some(CHANGED.into());
+        }
+        if current.started.elapsed() > Duration::from_secs(28) {
+            self.cancel();
+            return Some("Не дождалась снимка или ответа. Отметь столбцы вручную.".into());
+        }
+        ctx.request_repaint_after(Duration::from_millis(42));
+        let next: Result<Step, String> = match current.step {
+            Step::Read(token) => match frame(ctx, &token, &rows) {
+                Ok(None) => Ok(Step::Read(token)),
+                Err(msg) => Err(msg),
+                Ok(Some((proof, rgb))) => {
+                    let root = root.to_owned();
+                    let source = plan.source.clone();
+                    let query = self.query.clone();
+                    let stop = self.stop.clone();
+                    let global = global.clone();
+                    let repaint = ctx.clone();
+                    thread::Builder::new()
+                        .name("shiro-pixel-choice".to_owned())
+                        .spawn(move || {
+                            let result = infer(root, query, proof, rgb, source, stop, global);
+                            repaint.request_repaint();
+                            result
+                        })
+                        .map(Step::Thinking)
+                        .map_err(|_| UNAVAILABLE.into())
+                }
+            },
+            Step::Thinking(job) if job.is_finished() => match job.join() {
+                Ok(Ok((proof, hits))) => Ok(Step::Check(screenshot(ctx), proof, hits)),
+                Ok(Err(msg)) => Err(msg),
+                Err(_) => Err(UNAVAILABLE.into()),
+            },
+            Step::Thinking(job) => Ok(Step::Thinking(job)),
+            Step::Check(token, proof, hits) => match frame(ctx, &token, &rows) {
+                Ok(None) => Ok(Step::Check(token, proof, hits)),
+                Err(msg) => Err(msg),
+                Ok(Some((current, _))) if current == proof => {
+                    match proof.validate(&rows, &plan.view.columns, &hits) {
+                        Ok(ids) if !self.stop.stopped() && !global.stopped() => {
+                            plan.selected = ids;
+                            self.highlight = Some(Instant::now());
+                            ctx.request_repaint();
+                            return Some(
+                                "Отметила по снимку окна. Проверь выбор перед сохранением.".into(),
+                            );
+                        }
+                        _ => Err(MISMATCH.into()),
+                    }
+                }
+                Ok(Some(_)) => Err(CHANGED.into()),
+            },
+        };
+        match next {
+            Ok(step) => {
+                current.step = step;
+                self.request = Some(current);
+                None
+            }
+            Err(msg) => {
+                self.cancel();
+                Some(msg)
+            }
+        }
+    }
+}
+impl Drop for Selection {
+    fn drop(&mut self) {
+        self.stop.stop();
+    }
+}
+
+#[cfg(test)]
+#[path = "../../../tests/deskwork/sheet_vision.rs"]
+mod tests;

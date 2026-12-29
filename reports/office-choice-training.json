@@ -1,0 +1,189 @@
+{
+  "seed": 472093,
+  "epochs": 12,
+  "optimizer": "ShiraStep",
+  "lr": 0.005,
+  "role": {
+    "train": 10635,
+    "progress": [
+      {
+        "epoch": 1,
+        "correct": 1887,
+        "confident": 1670,
+        "n": 1887,
+        "fp": 0
+      },
+      {
+        "epoch": 2,
+        "correct": 1887,
+        "confident": 1670,
+        "n": 1887,
+        "fp": 0
+      },
+      {
+        "epoch": 3,
+        "correct": 1887,
+        "confident": 1731,
+        "n": 1887,
+        "fp": 0
+      },
+      {
+        "epoch": 4,
+        "correct": 1887,
+        "confident": 1820,
+        "n": 1887,
+        "fp": 0
+      },
+      {
+        "epoch": 5,
+        "correct": 1887,
+        "confident": 1887,
+        "n": 1887,
+        "fp": 0
+      },
+      {
+        "epoch": 6,
+        "correct": 1887,
+        "confident": 1887,
+        "n": 1887,
+        "fp": 0
+      },
+      {
+        "epoch": 7,
+        "correct": 1887,
+        "confident": 1887,
+        "n": 1887,
+        "fp": 0
+      },
+      {
+        "epoch": 8,
+        "correct": 1887,
+        "confident": 1887,
+        "n": 1887,
+        "fp": 0
+      },
+      {
+        "epoch": 9,
+        "correct": 1887,
+        "confident": 1887,
+        "n": 1887,
+        "fp": 0
+      },
+      {
+        "epoch": 10,
+        "correct": 1887,
+        "confident": 1887,
+        "n": 1887,
+        "fp": 0
+      },
+      {
+        "epoch": 11,
+        "correct": 1887,
+        "confident": 1887,
+        "n": 1887,
+        "fp": 0
+      },
+      {
+        "epoch": 12,
+        "correct": 1887,
+        "confident": 1887,
+        "n": 1887,
+        "fp": 0
+      }
+    ],
+    "parameters": 5825
+  },
+  "pair": {
+    "train": 8400,
+    "progress": [
+      {
+        "epoch": 1,
+        "correct": 1349,
+        "confident": 921,
+        "n": 1400,
+        "fp": 0
+      },
+      {
+        "epoch": 2,
+        "correct": 1363,
+        "confident": 1244,
+        "n": 1400,
+        "fp": 0
+      },
+      {
+        "epoch": 3,
+        "correct": 1363,
+        "confident": 1304,
+        "n": 1400,
+        "fp": 0
+      },
+      {
+        "epoch": 4,
+        "correct": 1382,
+        "confident": 1317,
+        "n": 1400,
+        "fp": 0
+      },
+      {
+        "epoch": 5,
+        "correct": 1368,
+        "confident": 1312,
+        "n": 1400,
+        "fp": 0
+      },
+      {
+        "epoch": 6,
+        "correct": 1392,
+        "confident": 1310,
+        "n": 1400,
+        "fp": 0
+      },
+      {
+        "epoch": 7,
+        "correct": 1374,
+        "confident": 1320,
+        "n": 1400,
+        "fp": 0
+      },
+      {
+        "epoch": 8,
+        "correct": 1379,
+        "confident": 1323,
+        "n": 1400,
+        "fp": 0
+      },
+      {
+        "epoch": 9,
+        "correct": 1378,
+        "confident": 1323,
+        "n": 1400,
+        "fp": 0
+      },
+      {
+        "epoch": 10,
+        "correct": 1391,
+        "confident": 1340,
+        "n": 1400,
+        "fp": 1
+      },
+      {
+        "epoch": 11,
+        "correct": 1380,
+        "confident": 1334,
+        "n": 1400,
+        "fp": 0
+      },
+      {
+        "epoch": 12,
+        "correct": 1379,
+        "confident": 1334,
+        "n": 1400,
+        "fp": 1
+      }
+    ],
+    "parameters": 641
+  },
+  "sha256": "114d181a3ebd5c7e75f06a5e403f86e127278b25555343afb5179aa352b36200",
+  "seconds": 10.039,
+  "torch": "2.8.0+cpu"
+}
