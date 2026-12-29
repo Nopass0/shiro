@@ -1,0 +1,105 @@
+{
+  "scope": "Единица оценки — сторона поля. В каждой паре кадров четыре зависимые стороны. Одна положительная и четыре отрицательные пары на ввод. В проверке используется тот же шаблон с другими размерами и данными.",
+  "training_episodes": [
+    51102550,
+    277280528,
+    170382449,
+    2093922631,
+    344988565,
+    1261273507,
+    149765461,
+    1927912674
+  ],
+  "validation_episodes": [
+    1443654076,
+    697009683,
+    1579726940,
+    1380343341
+  ],
+  "pairs_with_focus": {
+    "train": 48,
+    "dev": 24
+  },
+  "parameters": 801,
+  "optimizer": "ShiraStep",
+  "epochs": 60,
+  "threshold": 0.95,
+  "initial_dev": {
+    "positive": 96,
+    "negative": 384,
+    "missed": 96,
+    "extra": 0
+  },
+  "training": {
+    "positive": 192,
+    "negative": 768,
+    "missed": 0,
+    "extra": 0
+  },
+  "validation": [
+    {
+      "epoch": 1,
+      "dev": {
+        "positive": 96,
+        "negative": 384,
+        "missed": 96,
+        "extra": 0
+      }
+    },
+    {
+      "epoch": 5,
+      "dev": {
+        "positive": 96,
+        "negative": 384,
+        "missed": 96,
+        "extra": 0
+      }
+    },
+    {
+      "epoch": 10,
+      "dev": {
+        "positive": 96,
+        "negative": 384,
+        "missed": 96,
+        "extra": 0
+      }
+    },
+    {
+      "epoch": 20,
+      "dev": {
+        "positive": 96,
+        "negative": 384,
+        "missed": 96,
+        "extra": 0
+      }
+    },
+    {
+      "epoch": 28,
+      "dev": {
+        "positive": 96,
+        "negative": 384,
+        "missed": 96,
+        "extra": 0
+      }
+    },
+    {
+      "epoch": 40,
+      "dev": {
+        "positive": 96,
+        "negative": 384,
+        "missed": 0,
+        "extra": 0
+      }
+    },
+    {
+      "epoch": 60,
+      "dev": {
+        "positive": 96,
+        "negative": 384,
+        "missed": 0,
+        "extra": 0
+      }
+    }
+  ],
+  "sha256": "874c90d795689d14dd58c2f4cbe05b4e828935b26018e225f39098410a296d26"
+}
