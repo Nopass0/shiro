@@ -1,0 +1,103 @@
+{
+  "matched": {
+    "commands_sha256": "2864fa699a583e98a40f885c6d807307ceb1ee951774dbf22efd2ed8c6f38ee3",
+    "source": {
+      "eml_sha256": "93ce9485a64fba00cb9d7fc010c934d69f051f4359f86b130b835b0ba3f9802b",
+      "book_sha256": "b1c29452a318c74cc953553870f17bf24dc2ed0ba95385713f91dda155422029",
+      "document_sha256": "1c1d00341d50a359b80852c8b517e7f97cde66abff7e993ca934d5fc474b9110",
+      "group_by": "Бригада",
+      "data_rows": 6,
+      "columns": 4,
+      "orders": 58,
+      "volume": 1546,
+      "rubles": 707876
+    },
+    "products": {
+      "selected": [
+        "Заказов",
+        "Сумма, ₽"
+      ],
+      "book_sha256": "d3c94eda74eef4e9c76c9c576f901491f1a170eaadd570502243f49a9f62c0f5",
+      "eml_sha256": "49a476ee865523c9557f2bebddae517c27ebb5ea46766951844e95aa8ce49393",
+      "attachment_sha256": "9781920e929af82d5d3970fa80a2f12d76aceebd5cf5e944320537154608234f",
+      "recipients": 0,
+      "attachment_sheets": 1,
+      "attachment_rows": 2
+    },
+    "actions": {
+      "click": 35,
+      "type": 7,
+      "scroll": 5,
+      "key": 1
+    },
+    "seed": 576983278,
+    "version": "Edg/159.0.4402.55"
+  },
+  "runs": [
+    {
+      "mode": "normal",
+      "delay_ms": 320,
+      "browser_ms": 29050,
+      "handoff_ms": 110,
+      "client_ms": 7886,
+      "total_ms": 37046,
+      "screen_decision_ms": 2901.981,
+      "median_decision_ms": 52.866,
+      "median_step_gap_ms": 506,
+      "time_between_sheet_captures_ms": [
+        841,
+        813
+      ],
+      "edge_frames_sha256": "dc76c710559913207a5b760ad3ef75578caf185a84cd0b012724e82d119480c4",
+      "client_frames_sha256": "e0054237f2acb71501fa4213be52d4bf9054c67577bed950b3ad0aaf3a4cc9e3"
+    },
+    {
+      "mode": "rapid",
+      "delay_ms": 50,
+      "browser_ms": 15283,
+      "handoff_ms": 109,
+      "client_ms": 7512,
+      "total_ms": 22904,
+      "screen_decision_ms": 2707.508,
+      "median_decision_ms": 46.739,
+      "median_step_gap_ms": 207,
+      "time_between_sheet_captures_ms": [
+        806,
+        413
+      ],
+      "edge_frames_sha256": "f8ede388c31823d3674a9b76c9e57ac77e4f98b7deb7276395fbab7f8b604636",
+      "client_frames_sha256": "26328fdab43c5f2db714253445d18c4dbcebc9e63b82df194e00d3f336c216a1",
+      "phases_ms": {
+        "capture": 5273.817,
+        "elapsed": 2707.508,
+        "gate": 2805.032,
+        "dispatch": 351.839
+      },
+      "repeat_captures": 0
+    },
+    {
+      "mode": "rapid",
+      "delay_ms": 50,
+      "browser_ms": 14874,
+      "handoff_ms": 63,
+      "client_ms": 6551,
+      "total_ms": 21488,
+      "screen_decision_ms": 2774.663,
+      "median_decision_ms": 52.448,
+      "median_step_gap_ms": 207,
+      "time_between_sheet_captures_ms": [
+        745,
+        348
+      ],
+      "edge_frames_sha256": "c9ddb12b09e6a4bdd908a5de6ffe8a95f2d49ff482bcb13e14f9b0e22af1701f",
+      "client_frames_sha256": "6f7d03f4a9032dd3e92416508e9838dad4d70b2f9d06cddb5d99315e3b425237",
+      "phases_ms": {
+        "capture": 5300.264,
+        "elapsed": 2774.663,
+        "gate": 2546.045,
+        "dispatch": 384.375
+      },
+      "repeat_captures": 0
+    }
+  ]
+}
