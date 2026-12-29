@@ -26,6 +26,7 @@ FILE_END = re.compile(r"""\.[^\W\d_][\w]{0,9}["'»”’]?$""", re.UNICODE)
 
 FORM_ROLES = {
     "сумма": "amount",
+    "строка": "row",
     "надпись": "text",
     "поле": "edit",
     "список": "select",
@@ -323,6 +324,7 @@ class Watch:
         self.choices = None
         self.localized = None
         self.paper = None
+        self.rows = None
         self.accurate = accurate
         self.ranker = ReadTarget(models / "read_target.npz")
         small = models / "display.onnx"
@@ -342,7 +344,7 @@ class Watch:
         self.stream = None
         self.last = None
 
-    def form_hint(self, frame, target, cancel):
+    def form_hint(self, frame, target, cancel, parts):
         result = verdict("На форме нет однозначного совпадения.")
         result["hint"] = True
         match = FORM_HINT.fullmatch(target)
@@ -355,6 +357,18 @@ class Watch:
         if dangerous(label) or LOGIN.search(normalized(label)):
             self.reset()
             return verdict("Эту операцию оставлю тебе.", protected=True)
+        if kind == "row":
+            if self.rows is None:
+                from .window_row import VisibleRow
+
+                self.rows = VisibleRow(self.models)
+            item = self.rows.locate(frame, parts, label, cancel)
+            if item is not None:
+                result = verdict(
+                    "Строка видна. Нажатие отключено.", target=label, item=item
+                )
+                result.update(hint=True, source="list-row")
+            return result
         if self.paper is None:
             from .window_paper import WindowPaper
 
@@ -422,7 +436,7 @@ class Watch:
                 "Похоже на закрытые данные. Проверь окно вручную.", protected=True
             )
         if hint and query.startswith("на форме "):
-            result = self.form_hint(frame, target, cancel)
+            result = self.form_hint(frame, target, cancel, parts)
             if not result["protected"]:
                 self.last = (digest, time.monotonic(), result)
             return dict(result)

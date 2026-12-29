@@ -467,6 +467,7 @@ impl Answer {
             Some("control-check") => "Флажок",
             Some("control-radio") => "Переключатель",
             Some("paper-amount") => "Сумма",
+            Some("list-row") => "Строка списка",
             Some("paper-text") => "Надпись",
             Some("paper-edit") => "Поле ввода",
             Some("paper-select") => "Стрелка списка",
@@ -504,6 +505,7 @@ impl Answer {
                         | "control-select"
                         | "control-check"
                         | "control-radio"
+                        | "list-row"
                 )
             )
         {

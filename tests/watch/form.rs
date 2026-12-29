@@ -161,6 +161,7 @@ fn paper_sources_cannot_supply_exact_clicks() {
         "paper-button",
         "paper-amount",
         "paper-future",
+        "list-row",
     ] {
         let mut result = answer(source);
         result["hint"] = json!(false);
@@ -249,7 +250,16 @@ fn paper_worker_child() {
     let data = image::load_from_memory(include_bytes!("../../data/window-paper/dev0.png"))
         .unwrap()
         .to_rgb8();
+    let list = image::load_from_memory(include_bytes!("../../data/window-row/case-06-start.png"))
+        .unwrap()
+        .to_rgb8();
     let cases = [
+        (
+            FormRole::Row,
+            "Резерв 54527",
+            Some(("Строка списка", 70, 110)),
+        ),
+        (FormRole::Row, "Резерв 54528", None),
         (FormRole::Amount, "1 482,00", Some(("Сумма", 332, 257))),
         (FormRole::Amount, "482,00", None),
         (FormRole::Edit, "Редактор", Some(("Поле ввода", 764, 225))),
@@ -279,7 +289,8 @@ fn paper_worker_child() {
         app.seq = TAG + i as u64 + 1;
         app.stream = 100 + i as u64;
         let s = app.session.as_mut().unwrap();
-        s.next(pixels(data.clone()));
+        let raster = if role == FormRole::Row { &list } else { &data };
+        s.next(pixels(raster.clone()));
         let request = s.request(app.seq, app.stream).unwrap();
         let start = Instant::now();
         assert!(worker.send(request));
@@ -354,4 +365,63 @@ fn form_selector_is_reachable_and_never_reuses_access() {
     app.feed.permit = true;
     app.feed.begin(selected(), &ctx);
     assert!(!app.feed.active() && !app.feed.permit);
+}
+
+#[test]
+fn row_preview_matches_only_a_fresh_word_and_number() {
+    for label in ["Заявка 17781", "Report 008", "Резерв 123456789"] {
+        assert!(FormRole::Row.valid(label));
+        let mut app = start(FormRole::Row, label);
+        let s = app.session.as_mut().unwrap();
+        s.next(sample());
+        let packet = s.request(TAG + 123, app.stream).unwrap();
+        assert_eq!(packet["target"], format!("На форме строка «{label}»"));
+        assert_eq!(packet["hint"], true);
+        let mut result = answer("list-row");
+        result["label"] = json!(label);
+        s.receive(&result).unwrap();
+        assert!(matches!(
+            s.evidence.as_ref().unwrap().answer,
+            Answer::Hint(_, "Строка списка", _)
+        ));
+        assert!(s.confirmation(Instant::now()).is_none());
+        let mut altered = sample();
+        Arc::get_mut(&mut altered)
+            .unwrap()
+            .rgb
+            .put_pixel(1, 1, Rgb([0; 3]));
+        s.next(altered);
+        assert!(s.evidence.is_none());
+        assert!(s.confirmation(Instant::now()).is_none());
+        s.request(TAG + 124, app.stream).unwrap();
+        let mut wrong = result.clone();
+        wrong["source"] = json!("paper-text");
+        s.receive(&wrong).unwrap();
+        assert!(matches!(
+            s.evidence.as_ref().unwrap().answer,
+            Answer::Absent
+        ));
+        app.approve(Instant::now(), None);
+        assert!(app.session.as_ref().unwrap().clicked.is_none());
+        app.reselect(None);
+        assert!(!app.active() && !app.hint && !app.permit);
+    }
+    for bad in [
+        "З 123",
+        "Резерв 12",
+        "Резерв 1234567890",
+        "Заявка  123",
+        "Документ №123",
+        "Билет １２３",
+        "Вход 123",
+        "Pезерв 123",
+        "Продать 777.txt",
+        "Ёлка 100",
+        "Запрос 4 502",
+        "Отправить 555",
+        "Book_2 334",
+        "Book +234",
+    ] {
+        assert!(!FormRole::Row.valid(bad), "{bad}");
+    }
 }
