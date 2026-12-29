@@ -1,0 +1,103 @@
+{
+  "seed": 905,
+  "epochs": 50,
+  "optimizer": "shira",
+  "parameters": 3676,
+  "curve": [
+    {
+      "epoch": 1,
+      "loss": 0.134763,
+      "correct": 27985
+    },
+    {
+      "epoch": 26,
+      "loss": 8e-06,
+      "correct": 28499
+    },
+    {
+      "epoch": 50,
+      "loss": 0.0,
+      "correct": 28499
+    }
+  ],
+  "classes": {
+    "select": 1440,
+    "check": 1440,
+    "radio": 1440,
+    "other": 24179
+  },
+  "components": 28499,
+  "target_icons": 4320,
+  "missed_components": 0,
+  "sha256": "f922627d7d219f74684f32a07959fe773e06cfd21eea8f91e6081afff6a6d0cf",
+  "inputs": {
+    "Windows": "4d59a37b4f4c2f69d92519a70f0b364cd00fc09b5083475879d5be29b979ab4e",
+    "Wine": "90b38d827d860e7097741a63690d4efabc9991dfefabdba7d958b11da0f114e7"
+  },
+  "dev": {
+    "Windows": {
+      "select": {
+        "n": 96,
+        "hits": 96,
+        "offered": 95,
+        "correct": 95
+      },
+      "check": {
+        "n": 96,
+        "hits": 96,
+        "offered": 93,
+        "correct": 93
+      },
+      "radio": {
+        "n": 96,
+        "hits": 96,
+        "offered": 96,
+        "correct": 96
+      },
+      "absent": {
+        "n": 192,
+        "offered": 0
+      }
+    },
+    "Wine": {
+      "select": {
+        "n": 96,
+        "hits": 96,
+        "offered": 95,
+        "correct": 95
+      },
+      "check": {
+        "n": 96,
+        "hits": 96,
+        "offered": 95,
+        "correct": 95
+      },
+      "radio": {
+        "n": 96,
+        "hits": 96,
+        "offered": 96,
+        "correct": 96
+      },
+      "absent": {
+        "n": 192,
+        "offered": 0
+      }
+    }
+  },
+  "transfer_dev": {
+    "nt": {
+      "n": 31,
+      "offered": 31,
+      "correct": 31,
+      "negative": 365,
+      "false": 0
+    },
+    "wine": {
+      "n": 31,
+      "offered": 31,
+      "correct": 31,
+      "negative": 365,
+      "false": 0
+    }
+  }
+}

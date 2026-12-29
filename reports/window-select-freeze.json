@@ -1,0 +1,19 @@
+{
+  "control": "2776ca3e6650a4a2f4cd4587599f340736bd6bbb86286774dd6204cb3ffa400f",
+  "sha256": {
+    "bench/window_select.c": "d0474c77280e9176b7a5bc0e278ac5c084c4e4d5c86508eac746a3e7959dbd2e",
+    "bench/window_win32.c": "9e058fb0b28970793e4ef868ccbaf44fceae25378fab6ddb21b11f348eeb7c5a",
+    "bench/window_select.py": "f1ce24e3582a8d1c00ddf898fb35adfb6d40ae36a8e5bf37704c139231c64c4c",
+    "bench/window_select_train.py": "9c50123d0c8689b611671e860de203d2c48467ea5822369cf1a37b524a4bb746",
+    "shira/window_select.py": "4f10d81af558c47ec8f59df794e1df9e8df44172fb2d076494501fe9bc6f71de",
+    "models/window_select.npz": "f922627d7d219f74684f32a07959fe773e06cfd21eea8f91e6081afff6a6d0cf",
+    "data/window-select/nt/training.json": "4d59a37b4f4c2f69d92519a70f0b364cd00fc09b5083475879d5be29b979ab4e",
+    "data/window-select/wine/training.json": "90b38d827d860e7097741a63690d4efabc9991dfefabdba7d958b11da0f114e7"
+  },
+  "threshold": 0.8,
+  "pages": 24,
+  "scales_percent": [
+    100,
+    125
+  ]
+}
