@@ -109,12 +109,27 @@ unsafe extern "system" fn list_area(child: HWND, data: LPARAM) -> BOOL {
         && area.bottom >= 60
         && ClientToScreen(child, &mut pt).as_bool()
     {
-        context.areas.push([
-            pt.x,
-            pt.y,
-            pt.x.saturating_add(area.right),
-            pt.y.saturating_add(area.bottom),
-        ]);
+        let bottom = pt.y.saturating_add(area.bottom);
+        let mut top = pt.y;
+        // A report view can paint its column names before any data rows.
+        // Exclude the visible header as a whole, without reading its text.
+        if let Ok(header) = FindWindowExW(Some(child), None, w!("SysHeader32"), PCWSTR::null()) {
+            let mut owner = 0;
+            GetWindowThreadProcessId(header, Some(&mut owner));
+            let mut rect = RECT::default();
+            if owner == context.pid
+                && IsWindowVisible(header).as_bool()
+                && GetWindowRect(header, &mut rect).is_ok()
+                && rect.top <= pt.y.saturating_add(4)
+                && rect.bottom > pt.y
+                && rect.bottom < bottom
+            {
+                top = rect.bottom;
+            }
+        }
+        context
+            .areas
+            .push([pt.x, top, pt.x.saturating_add(area.right), bottom]);
     }
     BOOL(1)
 }

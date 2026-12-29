@@ -7,8 +7,9 @@ use windows::Win32::{
     Foundation::HINSTANCE,
     System::LibraryLoader::GetModuleHandleW,
     UI::Controls::{
-        InitCommonControlsEx, ICC_LISTVIEW_CLASSES, INITCOMMONCONTROLSEX, LVIF_TEXT, LVITEMW,
-        LVM_DELETEALLITEMS, LVM_INSERTITEMW, LVS_LIST, WC_LISTVIEWW,
+        InitCommonControlsEx, ICC_LISTVIEW_CLASSES, INITCOMMONCONTROLSEX, LVCF_TEXT, LVCF_WIDTH,
+        LVCOLUMNW, LVIF_TEXT, LVITEMW, LVM_DELETEALLITEMS, LVM_INSERTCOLUMNW, LVM_INSERTITEMW,
+        LVS_LIST, LVS_REPORT, WC_LISTVIEWW,
     },
 };
 
@@ -113,11 +114,12 @@ fn owned_delayed_dialog() {
         )
         .unwrap();
         SetWindowTextW(dialog, w!("Shiro synthetic list")).unwrap();
-        CreateWindowExW(
+        let details = std::env::var("SHIRO_OWN_LIST_TEST").as_deref() == Ok("details");
+        let list = CreateWindowExW(
             Default::default(),
             WC_LISTVIEWW,
             w!(""),
-            WS_CHILD | WS_VISIBLE | WINDOW_STYLE(LVS_LIST),
+            WS_CHILD | WS_VISIBLE | WINDOW_STYLE(if details { LVS_REPORT } else { LVS_LIST }),
             12,
             14,
             320,
@@ -128,6 +130,27 @@ fn owned_delayed_dialog() {
             None,
         )
         .unwrap();
+        if details {
+            for (i, label) in ["Document name", "Size"].iter().enumerate() {
+                let mut text: Vec<_> = label.encode_utf16().chain([0]).collect();
+                let column = LVCOLUMNW {
+                    mask: LVCF_TEXT | LVCF_WIDTH,
+                    cx: if i == 0 { 200 } else { 80 },
+                    pszText: PWSTR(text.as_mut_ptr()),
+                    ..Default::default()
+                };
+                assert_eq!(
+                    SendMessageW(
+                        list,
+                        LVM_INSERTCOLUMNW,
+                        Some(WPARAM(i)),
+                        Some(LPARAM((&column as *const LVCOLUMNW) as isize)),
+                    )
+                    .0,
+                    i as isize
+                );
+            }
+        }
         contents(dialog, false);
         let _ = ShowWindow(dialog, SW_SHOWNORMAL);
         let _ = SetForegroundWindow(dialog);
@@ -192,6 +215,16 @@ fn reset_list(target: &Target, delayed: bool) {
 #[test]
 #[ignore = "requires a dedicated Windows desktop, only uses windows of its own test process"]
 fn preview_list_readiness_win32() {
+    preview_own_list(false);
+}
+
+#[test]
+#[ignore = "requires a dedicated Windows desktop, only uses windows of its own test process"]
+fn preview_list_readiness_win32_details() {
+    preview_own_list(true);
+}
+
+fn preview_own_list(details: bool) {
     let child = Fixture(
         Command::new(std::env::current_exe().unwrap())
             .args([
@@ -200,12 +233,23 @@ fn preview_list_readiness_win32() {
                 "desktop::native::stream::paint_windows::owned_delayed_dialog",
                 "--test-threads=1",
             ])
-            .env("SHIRO_OWN_LIST_TEST", "1")
+            .env(
+                "SHIRO_OWN_LIST_TEST",
+                if details { "details" } else { "rows" },
+            )
             .spawn()
             .unwrap(),
     );
     let win = owned_window(&child);
     let halt = Halt::default();
+    if details {
+        unsafe {
+            let list = GetDlgItem(Some(hwnd(&win)), LIST_ID).unwrap();
+            let header =
+                FindWindowExW(Some(list), None, w!("SysHeader32"), PCWSTR::null()).unwrap();
+            assert!(IsWindowVisible(header).as_bool());
+        }
+    }
     reset_list(&win, false);
     let blank = watch_capture(&win, &halt).unwrap();
     assert!(blank.paint_pending, "blank list was reported as visible");
@@ -243,7 +287,7 @@ fn preview_list_readiness_win32() {
         .contains("остановлено"));
     assert!(cancelled < Duration::from_millis(350));
     eprintln!(
-        "list ready_ms={} blank_refused_ms={} interrupt_ms={}",
+        "list details={details} ready_ms={} blank_refused_ms={} interrupt_ms={}",
         loaded.as_millis(),
         timeout.as_millis(),
         cancelled.as_millis()
