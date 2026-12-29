@@ -10,10 +10,10 @@ from pathlib import Path
 
 import numpy as np
 
-from . import mel_emphasis
+from . import mel_emphasis, mel_links
 from .articulation import ArticulatedFront, split_intro
 from .mel import SPEECH, segment
-from .mel_boundaries import Boundaries
+from .mel_boundaries import WINDOW, Boundaries
 from .mel_clusters import Clusters
 from .mel_dialogue import Dialogue
 from .mel_diction import Diction
@@ -124,6 +124,7 @@ class DesktopVoice:
         clusters=True,
         questions=True,
         boundaries=True,
+        links=True,
     ):
         front = ArticulatedFront if articulation else RussianFront
         self.front = front(base / "accent.bin")
@@ -154,6 +155,7 @@ class DesktopVoice:
         )
         self.breaths = bool(breaths)
         self.connected = bool(connected)
+        self.links = bool(links)
         self.questions = bool(questions)
         self.fluent = bool(fluent)
         self.diction = (
@@ -346,21 +348,34 @@ class DesktopVoice:
             cue = None
 
     def _speak(self, value, kind, rng, stop, cue=None):
-        split = (
-            self.boundaries.segment
-            if self.boundaries and self.clusters and self.connected
-            else segment
+        profile = self.boundaries if self.clusters and self.connected else None
+        split = profile.segment if profile is not None else segment
+        links = (
+            profile
+            if self.links
+            and len(value) > WINDOW
+            and not self.synth.settings.get("explicit")
+            and not self.synth.settings.get("marked")
+            else None
         )
+        if links is not None and len(value) <= 2048:
+            value = mel_links.restore(value, links)
+        incoming = False
         sentences = itertools.chain(split(value), (None,))
         for index, (sentence, successor) in enumerate(itertools.pairwise(sentences)):
             if stop():
                 return
             begin = time.perf_counter()
+            outgoing = successor is not None and sentence.endswith(",")
             self.synth.settings.update(
                 entering=index > 0,
                 following=successor is not None,
                 cue=cue if index == 0 else None,
+                links=links if incoming or outgoing or len(sentence) > WINDOW else None,
+                link_incoming=incoming,
+                link_outgoing=outgoing,
             )
+            incoming = outgoing
             self.synth.first, self.synth.batch = acoustic_blocks(
                 self.fast_cpu, self.startup, self.slow_graph
             )

@@ -7,7 +7,7 @@ import operator
 
 import numpy as np
 
-from . import mel_emphasis, mel_questions
+from . import mel_emphasis, mel_links, mel_questions
 from .articulation import lead, margins
 from .mel import Synth, durations, letters, segment, stretch
 from .mel_dialogue import mix_pause, release
@@ -128,6 +128,7 @@ class StreamingSynth(Synth):
             raise ValueError("lookahead exceeds flow radius")
 
     def _condition(self, text, style, stop):
+        self._noise_order = None
         articulate = self.settings.get("articulation", False)
         profile = self.settings.get("profile")
         dialogue = self.settings.get("dialogue") if profile is not None else None
@@ -141,6 +142,11 @@ class StreamingSynth(Synth):
             self.settings.get("word_release") if diction is not None else None
         )
         clusters = self.settings.get("clusters") if word_release is not None else None
+        links = (
+            self.settings.get("links")
+            if clusters is not None and clusters.source == mel_emphasis.SOURCE
+            else None
+        )
         if articulate:
             text = lead(text)
         if diction is not None:
@@ -166,6 +172,8 @@ class StreamingSynth(Synth):
             if stop():
                 return None
             x, d = connect(text, controls, self.enc, x, d)
+            if links is not None:
+                x = mel_links.encode(text, controls, self.enc, x)
             x, d = internal(text, controls, self.enc, x, d)
             if diction is not None:
                 x = diction.encode(text, controls, self.enc, x)
@@ -219,6 +227,10 @@ class StreamingSynth(Synth):
                 spans = shorten(plain, original, spans, self.settings["rate"])
                 if clusters is not None and clusters.source == mel_emphasis.SOURCE:
                     spans = initial_fricative(text, spans, self.settings["rate"])
+            if links is not None:
+                original = spans
+                spans = mel_links.clock(text, spans, self.settings["rate"], links)
+                self._noise_order = mel_links.noise_order(original, spans)
             if question:
                 spans = mel_questions.cadence(
                     plain, spans, self.settings["rate"], style
@@ -263,6 +275,17 @@ class StreamingSynth(Synth):
                 cond, prior = mel_questions.adjust(
                     style, plain, hints, spans, cond, prior, dialogue
                 )
+            if links is not None:
+                cond, prior = mel_links.apply(
+                    dialogue,
+                    plain,
+                    hints,
+                    spans,
+                    cond,
+                    prior,
+                    incoming=self.settings.get("link_incoming", False),
+                    outgoing=self.settings.get("link_outgoing", False),
+                )
             pause = (
                 dialogue.pause(plain, spans, style)
                 if self.settings.get("breaths", False)
@@ -288,9 +311,15 @@ class StreamingSynth(Synth):
         cfg = self.settings
         # Draw once for the complete sentence. A partial draw could change both
         # this sentence and the next one for the same random seed.
-        spec = rng.standard_normal(prior.shape, dtype=np.float32) * np.float32(
-            cfg["temperature"]
-        )
+        alignment = getattr(self, "_noise_order", None)
+        self._noise_order = None
+        if alignment is None or len(alignment[1]) != 2 * prior.shape[1]:
+            noise = rng.standard_normal(prior.shape, dtype=np.float32)
+        else:
+            count, order = alignment
+            noise = rng.standard_normal((1, count, 200), dtype=np.float32)
+            noise = noise.reshape(-1, 100)[order].reshape(prior.shape)
+        spec = noise * np.float32(cfg["temperature"])
         ts = np.linspace(0, 1, cfg["steps"] + 1, dtype=np.float32) ** np.float32(
             cfg["schedule"]
         )

@@ -1,0 +1,170 @@
+{
+  "source": "44069a7bec1383d13f0e3549b41d104f5b9a0f48f3d1a4f0a5e70b922e5196a5",
+  "train_checked": 18316,
+  "strength": 0.82,
+  "prompt_keys": [
+    "garden",
+    "road",
+    "evening",
+    "sound",
+    "switch",
+    "rumble",
+    "shore",
+    "hearing",
+    "mint",
+    "queue",
+    "west",
+    "marker",
+    "book",
+    "change",
+    "feedback",
+    "light",
+    "beach",
+    "white",
+    "same",
+    "show",
+    "photo",
+    "trip",
+    "breeze",
+    "draft",
+    "lightning",
+    "word",
+    "caret",
+    "scan",
+    "title",
+    "duet",
+    "wet",
+    "voice",
+    "neighbour",
+    "warning",
+    "wrong",
+    "entry",
+    "sink",
+    "slope",
+    "dev",
+    "winter",
+    "holiday",
+    "copy",
+    "missing",
+    "translate",
+    "fine",
+    "morning",
+    "spare",
+    "angle",
+    "offer",
+    "stairs",
+    "listen",
+    "edge",
+    "plan",
+    "how",
+    "year",
+    "rate",
+    "hello",
+    "cat",
+    "child",
+    "duck",
+    "name",
+    "aunt",
+    "hot",
+    "stop"
+  ],
+  "base": {
+    "words": 364,
+    "errors": 36,
+    "errors_220": 25,
+    "last_word_error_220": 9,
+    "clicks": 0,
+    "timbre": 0.60505,
+    "within": 0.5629,
+    "hnr_db": 11.434,
+    "span_st": 8.829,
+    "f0_hz": 246.623,
+    "overhead": 0.0
+  },
+  "ctc9-1960": {
+    "words": 364,
+    "errors": 38,
+    "errors_220": 23,
+    "last_word_error_220": 7,
+    "clicks": 0,
+    "timbre": 0.60845,
+    "within": 0.5722,
+    "hnr_db": 11.4005,
+    "span_st": 8.802,
+    "f0_hz": 246.903,
+    "overhead": 0.7747,
+    "paired": {
+      "wer_points": {
+        "value": 0.0,
+        "interval_95": [
+          -1.65746,
+          1.52355
+        ]
+      },
+      "timbre": {
+        "value": -0.00165,
+        "interval_95": [
+          -0.0052,
+          0.0013
+        ]
+      },
+      "hnr_db": {
+        "value": 0.0005,
+        "interval_95": [
+          -0.041,
+          0.046
+        ]
+      },
+      "span_st": {
+        "value": 0.01,
+        "interval_95": [
+          -0.013,
+          0.058
+        ]
+      }
+    }
+  },
+  "care-990": {
+    "words": 364,
+    "errors": 39,
+    "errors_220": 23,
+    "last_word_error_220": 8,
+    "clicks": 0,
+    "timbre": 0.6119,
+    "within": 0.5776,
+    "hnr_db": 11.5195,
+    "span_st": 8.901,
+    "f0_hz": 247.2015,
+    "overhead": 0.67339,
+    "paired": {
+      "wer_points": {
+        "value": 0.13736,
+        "interval_95": [
+          -1.52778,
+          1.65289
+        ]
+      },
+      "timbre": {
+        "value": 0.00115,
+        "interval_95": [
+          -0.0006,
+          0.0045
+        ]
+      },
+      "hnr_db": {
+        "value": -0.011,
+        "interval_95": [
+          -0.03962,
+          0.036
+        ]
+      },
+      "span_st": {
+        "value": 0.004,
+        "interval_95": [
+          -0.026,
+          0.029
+        ]
+      }
+    }
+  }
+}

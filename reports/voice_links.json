@@ -1,0 +1,362 @@
+{
+  "source": "44069a7bec1383d13f0e3549b41d104f5b9a0f48f3d1a4f0a5e70b922e5196a5",
+  "train_checked": 18316,
+  "boundary_hash": "56cc46d2c337e49b738c60ae4717b6084cd2844feb4c179fdf942e4ad46255ef",
+  "block": 64,
+  "threads": 1,
+  "prompt_keys": [
+    "route",
+    "tower",
+    "wait",
+    "late",
+    "chess",
+    "side",
+    "wave",
+    "guest",
+    "read",
+    "angle",
+    "task",
+    "export",
+    "word",
+    "snow",
+    "wind",
+    "lost",
+    "camera",
+    "mail",
+    "desk",
+    "keys",
+    "missed",
+    "count",
+    "note",
+    "story"
+  ],
+  "separate": {
+    "turns": 24,
+    "words": 519,
+    "errors": 25,
+    "errors_220": 18,
+    "last_word_error_220": 0,
+    "clicks": 0,
+    "break_count": 13,
+    "clipped": 0,
+    "all_joins": {
+      "count": 20,
+      "measured": 20,
+      "pitch_st": {
+        "median": 3.006,
+        "p90": 6.0587,
+        "p95": 6.3977
+      },
+      "level_db": {
+        "median": 7.752,
+        "p90": 10.9572,
+        "p95": 11.2417
+      },
+      "gap_ms": {
+        "median": 165.0,
+        "p90": 295.5,
+        "p95": 347.5
+      },
+      "loud_edges": 1
+    },
+    "commas": {
+      "count": 15,
+      "measured": 15,
+      "pitch_st": {
+        "median": 2.3358,
+        "p90": 4.8839,
+        "p95": 5.376
+      },
+      "level_db": {
+        "median": 8.6818,
+        "p90": 10.6003,
+        "p95": 11.5797
+      },
+      "gap_ms": {
+        "median": 150.0,
+        "p90": 239.0,
+        "p95": 259.5
+      },
+      "loud_edges": 1
+    },
+    "metrics": {
+      "timbre": {
+        "median": 0.6566,
+        "p90": 0.6817,
+        "p95": 0.6864
+      },
+      "within": {
+        "median": 0.8144,
+        "p90": 0.8555,
+        "p95": 0.862
+      },
+      "f0_hz": {
+        "median": 238.866,
+        "p90": 252.8144,
+        "p95": 254.6034
+      },
+      "span_st": {
+        "median": 7.627,
+        "p90": 8.9609,
+        "p95": 9.2664
+      },
+      "hnr_db": {
+        "median": 11.7185,
+        "p90": 12.1427,
+        "p95": 12.1614
+      },
+      "cpu_first": {
+        "median": 158.9157,
+        "p90": 261.4698,
+        "p95": 330.0376
+      },
+      "cpu_required": {
+        "median": 158.9157,
+        "p90": 261.4698,
+        "p95": 330.0376
+      },
+      "cpu_rtf": {
+        "median": 0.1418,
+        "p90": 0.2505,
+        "p95": 0.2831
+      },
+      "duration": {
+        "median": 9232.0,
+        "p90": 9838.9333,
+        "p95": 9881.6
+      },
+      "local_st_p95": {
+        "median": 3.2035,
+        "p90": 3.5922,
+        "p95": 3.6567
+      },
+      "dips_ms": {
+        "median": 485.0,
+        "p90": 677.0,
+        "p95": 807.5
+      }
+    }
+  },
+  "linked": {
+    "turns": 24,
+    "words": 519,
+    "errors": 23,
+    "errors_220": 14,
+    "last_word_error_220": 0,
+    "clicks": 0,
+    "break_count": 20,
+    "clipped": 0,
+    "all_joins": {
+      "count": 22,
+      "measured": 22,
+      "pitch_st": {
+        "median": 2.8444,
+        "p90": 5.662,
+        "p95": 6.3567
+      },
+      "level_db": {
+        "median": 5.115,
+        "p90": 8.0109,
+        "p95": 10.7916
+      },
+      "gap_ms": {
+        "median": 160.0,
+        "p90": 289.5,
+        "p95": 342.25
+      },
+      "loud_edges": 0
+    },
+    "commas": {
+      "count": 17,
+      "measured": 17,
+      "pitch_st": {
+        "median": 1.836,
+        "p90": 3.5674,
+        "p95": 4.0057
+      },
+      "level_db": {
+        "median": 5.4386,
+        "p90": 7.5485,
+        "p95": 9.2236
+      },
+      "gap_ms": {
+        "median": 145.0,
+        "p90": 259.0,
+        "p95": 267.0
+      },
+      "loud_edges": 0
+    },
+    "metrics": {
+      "timbre": {
+        "median": 0.6566,
+        "p90": 0.693,
+        "p95": 0.7032
+      },
+      "within": {
+        "median": 0.816,
+        "p90": 0.8508,
+        "p95": 0.8609
+      },
+      "f0_hz": {
+        "median": 236.1355,
+        "p90": 249.9922,
+        "p95": 252.8172
+      },
+      "span_st": {
+        "median": 8.0815,
+        "p90": 9.2356,
+        "p95": 9.3085
+      },
+      "hnr_db": {
+        "median": 11.6225,
+        "p90": 12.0229,
+        "p95": 12.0407
+      },
+      "cpu_first": {
+        "median": 179.7718,
+        "p90": 274.1566,
+        "p95": 590.9274
+      },
+      "cpu_required": {
+        "median": 179.7718,
+        "p90": 274.1566,
+        "p95": 590.9274
+      },
+      "cpu_rtf": {
+        "median": 0.1402,
+        "p90": 0.2643,
+        "p95": 0.3076
+      },
+      "duration": {
+        "median": 9130.6667,
+        "p90": 9661.8667,
+        "p95": 9792.5333
+      },
+      "local_st_p95": {
+        "median": 3.1347,
+        "p90": 3.5763,
+        "p95": 3.8857
+      },
+      "dips_ms": {
+        "median": 430.0,
+        "p90": 826.0,
+        "p95": 884.0
+      }
+    }
+  },
+  "paired": {
+    "wer_points": {
+      "value": -0.57803,
+      "interval_95": [
+        -1.87383,
+        0.49121
+      ]
+    },
+    "timbre": {
+      "value": 0.0,
+      "interval_95": [
+        -0.0025,
+        0.0092
+      ]
+    },
+    "within": {
+      "value": 0.0,
+      "interval_95": [
+        -0.0078,
+        0.0075
+      ]
+    },
+    "hnr_db": {
+      "value": -0.0135,
+      "interval_95": [
+        -0.16,
+        0.0
+      ]
+    },
+    "span_st": {
+      "value": 0.2705,
+      "interval_95": [
+        0.082,
+        0.497
+      ]
+    },
+    "local_st_p95": {
+      "value": 0.0,
+      "interval_95": [
+        -0.0631,
+        0.00895
+      ]
+    },
+    "cpu_first": {
+      "value": 6.08901,
+      "interval_95": [
+        -20.12899,
+        69.17671
+      ]
+    },
+    "cpu_rtf": {
+      "value": -0.00559,
+      "interval_95": [
+        -0.02192,
+        0.00688
+      ]
+    },
+    "dips_ms": {
+      "value": 0.0,
+      "interval_95": [
+        -60.0,
+        50.0
+      ]
+    }
+  },
+  "same_comma": {
+    "pairs": 15,
+    "only_separate": 0,
+    "only_linked": 2,
+    "pitch_st": {
+      "separate": {
+        "median": 2.3358,
+        "p90": 4.8839,
+        "p95": 5.376
+      },
+      "linked": {
+        "median": 0.7659,
+        "p90": 3.5117,
+        "p95": 4.2105
+      },
+      "lower": 13,
+      "higher": 2,
+      "median_difference": -0.8268
+    },
+    "level_db": {
+      "separate": {
+        "median": 8.6818,
+        "p90": 10.6003,
+        "p95": 11.5797
+      },
+      "linked": {
+        "median": 5.4386,
+        "p90": 7.7334,
+        "p95": 9.7837
+      },
+      "lower": 12,
+      "higher": 3,
+      "median_difference": -2.8341
+    },
+    "gap": {
+      "separate": {
+        "median": 150.0,
+        "p90": 239.0,
+        "p95": 259.5
+      },
+      "linked": {
+        "median": 140.0,
+        "p90": 233.0,
+        "p95": 258.0
+      },
+      "lower": 7,
+      "higher": 2,
+      "median_difference": 0.0
+    }
+  }
+}
