@@ -188,6 +188,18 @@ pub(super) struct Outline {
     scheduled: bool,
     plan: Option<Plan>,
     dictation: Option<Dictation>,
+    voice: Option<VoiceWindow>,
+}
+
+// Этот буфер существует только до финала текущего высказывания. В нём
+// может быть одна явно адресованная предыдущая часть. Никаких действий
+// по ней отдельно не предпринимается.
+struct VoiceWindow {
+    id: u64,
+    generation: u64,
+    start: Instant,
+    addressed: bool,
+    prefix: Option<(u64, Option<String>)>,
 }
 
 struct Dictation {
@@ -296,6 +308,7 @@ fn addressed(key: &str) -> bool {
 }
 impl crate::App {
     pub(crate) fn route_office(&mut self, text: &str, key: &str, spoken: bool) -> bool {
+        let window = self.work.outline.voice.take();
         if text.contains('?') {
             self.work.outline.dictation = None;
             return false;
@@ -311,6 +324,30 @@ impl crate::App {
         }
         if spoken && continuation(key) && self.work.extend_dictation(self.state.closed_turn, text) {
             return true;
+        }
+        if spoken && continuation(key) {
+            if let Some(VoiceWindow {
+                id,
+                start,
+                prefix: Some((_, Some(prefix))),
+                ..
+            }) = window
+            {
+                if id == self.state.closed_turn && start.elapsed() < Duration::from_secs(25) {
+                    let joined = format!("{prefix} {text}");
+                    if !self.work.offer(&joined) {
+                        self.state.warning = LOCKED.into();
+                    } else if self.work.outline.open {
+                        self.work.outline.dictation = Some(Dictation {
+                            turn: id,
+                            end: Instant::now(),
+                            next: None,
+                            count: 2,
+                        });
+                    }
+                    return true;
+                }
+            }
         }
         // Посторонний запрос не меняет существующее предложение.
         self.work.outline.dictation = None;
@@ -333,6 +370,7 @@ impl crate::App {
 }
 impl Deskwork {
     pub(crate) fn finish_dictation(&mut self) {
+        self.outline.voice = None;
         if self
             .outline
             .dictation
@@ -359,7 +397,58 @@ impl Deskwork {
             self.finish_dictation();
         }
     }
-    pub(crate) fn office_voice_start(&mut self, turn: u64) {
+    pub(crate) fn office_partial(&mut self, turn: u64, body: &str) {
+        if let Some(voice) = self.outline.voice.as_mut().filter(|v| v.id == turn) {
+            let key = body.trim().to_lowercase().replace('ё', "е");
+            voice.addressed =
+                addressed(&key) || matches!(key.as_str(), "учебная почта" | "учебная смена");
+        }
+    }
+    pub(crate) fn office_late_prefix(&mut self, turn: u64, body: &str) {
+        if self.outline.open
+            || !self.plan_idle()
+            || body.contains('?')
+            || body.chars().count() > 480
+        {
+            return;
+        }
+        let Some(voice) = self.outline.voice.as_mut() else {
+            return;
+        };
+        let Some((previous, value)) = &mut voice.prefix else {
+            return;
+        };
+        if *previous != turn
+            || value.is_some()
+            || voice.start.elapsed() > Duration::from_millis(1100)
+        {
+            return;
+        }
+        let command = body.trim().to_lowercase().replace('ё', "е");
+        if addressed(&command) || matches!(command.as_str(), "учебная почта" | "учебная смена")
+        {
+            *value = Some(body.trim().to_owned());
+        }
+    }
+    pub(crate) fn office_voice_start(&mut self, turn: u64, generation: u64) {
+        let previous = self.outline.voice.take();
+        if !self.outline.open && self.plan_idle() {
+            let prefix = previous
+                .filter(|p| {
+                    p.addressed
+                        && p.generation == generation
+                        && p.id.checked_add(1) == Some(turn)
+                        && p.start.elapsed() < Duration::from_secs(25)
+                })
+                .map(|p| (p.id, None));
+            self.outline.voice = Some(VoiceWindow {
+                id: turn,
+                generation,
+                start: Instant::now(),
+                prefix,
+                addressed: false,
+            });
+        }
         if let Some(d) = &mut self.outline.dictation {
             if d.turn.checked_add(1) == Some(turn)
                 && d.next.is_none()
@@ -433,6 +522,7 @@ impl Deskwork {
             scheduled: true,
             plan: None,
             dictation: None,
+            voice: None,
         };
         self.notice.clear();
         true

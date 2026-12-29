@@ -928,6 +928,16 @@ impl App {
                     id != self.state.listening_turn
                 });
             if missed {
+                // VAD иногда открывает вторую часть команды раньше, чем
+                // декодер закончил первую. Допускается только текстовый
+                // префикс учебного плана. Старое событие не исполняется.
+                if typ == "heard"
+                    && self.page == Page::Deskwork
+                    && id > self.state.closed_turn
+                    && id.checked_add(1) == Some(self.state.listening_turn)
+                {
+                    self.work.office_late_prefix(id, body);
+                }
                 if id != self.state.listening_turn || id <= self.state.closed_turn {
                     self.sound.release(id);
                 }
@@ -961,7 +971,8 @@ impl App {
                 self.state.listening_turn = id;
                 self.state.race_chat.listening_session = self.isolated_run();
                 if self.page == Page::Deskwork {
-                    self.work.office_voice_start(id);
+                    self.work
+                        .office_voice_start(id, self.sound.generation.load(Acquire));
                 }
                 self.state.partial = "Слушаю…".into();
             }
@@ -1005,6 +1016,9 @@ impl App {
                 if !body.is_empty() {
                     if self.state.race_chat.listening_session != self.isolated_run() {
                         return;
+                    }
+                    if self.page == Page::Deskwork {
+                        self.work.office_partial(id, body);
                     }
                     if self.state.busy || self.state.emitting || self.sound.queued() > 0 {
                         let race = self.isolated_run();

@@ -325,3 +325,60 @@ fn replay_duplex_events_at_observed_pauses_preserves_requested_words() {
         }
     }
 }
+
+#[test]
+fn reordered_heard_can_only_join_an_addressed_pair_before_any_execution() {
+    use std::sync::atomic::Ordering;
+    for case in 0..9 {
+        let (_ctx, mut app) = fixture(Page::Deskwork);
+        let first = "учебная почта проверь сумму по районам";
+        let extra = "подготовь записку и черновик если сумма больше семисот тысяч";
+        if case == 8 {
+            app.ask("учебная почта сверь заказы", false);
+            app.work.tick(true).unwrap();
+            app.work.receive(&answer(1));
+        }
+        app.state.mic = true;
+        app.sound.generation.store(3, Ordering::Release);
+        app.audio_event(json!({"generation":3,"event":"voicing","id":3}));
+        if case != 1 {
+            app.audio_event(json!({"generation":3,"event":"partial","id":3,"text":first}));
+        }
+        let generation = if case == 2 { 4 } else { 3 };
+        app.sound.generation.store(generation, Ordering::Release);
+        let next = if case == 3 { 5 } else { 4 };
+        app.audio_event(json!({"generation":generation,"event":"voicing","id":next}));
+        if case == 4 {
+            app.work.outline.voice.as_mut().unwrap().start -= Duration::from_secs(2);
+        }
+        let previous = if case == 5 {
+            "открой камеру"
+        } else {
+            first
+        };
+        app.audio_event(json!({"generation":generation,"event":"heard","id":3,"text":previous}));
+        assert_eq!(app.state.listening_turn, next);
+        assert_eq!(app.work.outline.open, case == 8);
+        if case == 6 {
+            app.work.finish_dictation();
+        }
+        let text = if case == 7 {
+            "сколько сейчас времени"
+        } else {
+            extra
+        };
+        app.audio_event(json!({"generation":generation,"event":"heard","id":next,"text":text}));
+        if case == 0 {
+            assert_eq!(app.work.outline.input, format!("{first} {extra}"));
+            let msg = app.work.tick(true).unwrap();
+            assert_eq!(msg["op"], "office_plan");
+        } else if case == 8 {
+            assert_eq!(app.work.outline.input, "учебная почта сверь заказы");
+            assert!(app.work.proposed().is_some());
+        } else {
+            assert!(!app.work.outline.open, "{case}");
+        }
+        assert!(!app.work.edge.active());
+        assert!(matches!(app.page, Page::Deskwork));
+    }
+}
