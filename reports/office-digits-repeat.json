@@ -1,0 +1,73 @@
+{
+  "mode": "CPU, проверка чисел на первых кадрах уже снятых задач в Windows, без ввода. Повтор на известных примерах после доработки.",
+  "tasks": [
+    "Итоги шт наибольшие 3",
+    "Итоги шт наименьшие 2",
+    "Итоги шт не меньше 4000"
+  ],
+  "weights": {
+    "window_caption.onnx": "8a68138dd75c537be6d65a016659e6d198c25b0e674bf94b56b28552fc8ab4f3",
+    "window_box.npz": "2fa13020a7714d293f0f8d0f8cd8fb5923822c719ce0e49c6d769c2b77c2e2de",
+    "office_digits.npz": "4edbb36ee1c5602f70f80eb784cacc47be79cee2b3574ea678b2f55b27ad6839"
+  },
+  "development": {
+    "input_sha256": "b7c7d769f53161f65b1ec0136aa6f783e8e01a577654afad4d447b57907e20ef",
+    "counts": {
+      "wrong": 0,
+      "empty": 0,
+      "wrong_points": 0,
+      "wrong_selections": 0,
+      "missed_selections": 0,
+      "frames": 264,
+      "numbers": 1584,
+      "baseline_correct": 1510,
+      "correct": 1584,
+      "first_pass": 1566,
+      "complete_frames": 264,
+      "questions": 792,
+      "points": 2093,
+      "empty_target": 3,
+      "exact_selections": 792,
+      "retry": 18
+    },
+    "all_ms": {
+      "p50": 70.31,
+      "p95": 164.16
+    },
+    "digits_and_selection_ms": {
+      "p50": 39.31,
+      "p95": 104.62
+    },
+    "errors": []
+  },
+  "repeat": {
+    "input_sha256": "9927730332e802602ef7e28c3d677ec4ae1c3dae01da0b6908d30db4e55e7148",
+    "counts": {
+      "wrong": 0,
+      "empty": 0,
+      "wrong_points": 0,
+      "wrong_selections": 0,
+      "missed_selections": 0,
+      "frames": 96,
+      "numbers": 864,
+      "baseline_correct": 823,
+      "correct": 864,
+      "first_pass": 851,
+      "complete_frames": 96,
+      "questions": 288,
+      "points": 891,
+      "empty_target": 0,
+      "exact_selections": 288,
+      "retry": 13
+    },
+    "all_ms": {
+      "p50": 89.09,
+      "p95": 205.94
+    },
+    "digits_and_selection_ms": {
+      "p50": 55.48,
+      "p95": 109.3
+    },
+    "errors": []
+  }
+}
