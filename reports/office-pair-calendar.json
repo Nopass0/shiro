@@ -1,0 +1,759 @@
+{
+  "seed": 802110,
+  "sha256": "8210256cd4f43d07eea9c3b1fb9aab94ed6dbe624e4ec2762556c413fd60b1b5",
+  "training": {
+    "pairs": 1400,
+    "positive": 700,
+    "epoch": 1,
+    "history": [
+      {
+        "epoch": 1,
+        "loss": 0.69883,
+        "accepted": 20,
+        "wrong": 0,
+        "floor": 0.0,
+        "gap": 10.0
+      },
+      {
+        "epoch": 3,
+        "loss": 0.68951,
+        "accepted": 0,
+        "wrong": 0,
+        "floor": 12.0,
+        "gap": 10.0
+      },
+      {
+        "epoch": 6,
+        "loss": 0.66993,
+        "accepted": 0,
+        "wrong": 0,
+        "floor": 12.0,
+        "gap": 10.0
+      },
+      {
+        "epoch": 10,
+        "loss": 0.64179,
+        "accepted": 0,
+        "wrong": 0,
+        "floor": 12.0,
+        "gap": 10.0
+      },
+      {
+        "epoch": 12,
+        "loss": 0.63472,
+        "accepted": 0,
+        "wrong": 0,
+        "floor": 12.0,
+        "gap": 10.0
+      }
+    ]
+  },
+  "dev": {
+    "seed": 802112,
+    "items": 480,
+    "totals": {
+      "base": {
+        "missed": 206,
+        "accepted": 94,
+        "refused": 123,
+        "wrong": 57
+      },
+      "strict": {
+        "accepted": 299,
+        "refused": 122,
+        "wrong": 58,
+        "missed": 1
+      },
+      "retrained": {
+        "missed": 182,
+        "accepted": 118,
+        "refused": 123,
+        "wrong": 57
+      },
+      "calendar": {
+        "accepted": 299,
+        "refused": 180,
+        "missed": 1
+      },
+      "adjusted": {
+        "accepted": 295,
+        "refused": 180,
+        "missed": 5
+      }
+    },
+    "cases": {
+      "iso": {
+        "base": {
+          "missed": 28,
+          "accepted": 2
+        },
+        "calendar": {
+          "accepted": 30
+        },
+        "adjusted": {
+          "accepted": 30
+        },
+        "strict": {
+          "accepted": 30
+        },
+        "retrained": {
+          "missed": 28,
+          "accepted": 2
+        }
+      },
+      "local": {
+        "base": {
+          "missed": 29,
+          "accepted": 1
+        },
+        "calendar": {
+          "accepted": 30
+        },
+        "adjusted": {
+          "accepted": 30
+        },
+        "strict": {
+          "accepted": 30
+        },
+        "retrained": {
+          "missed": 29,
+          "accepted": 1
+        }
+      },
+      "typed": {
+        "base": {
+          "missed": 28,
+          "accepted": 2
+        },
+        "calendar": {
+          "accepted": 30
+        },
+        "adjusted": {
+          "accepted": 30
+        },
+        "strict": {
+          "accepted": 30
+        },
+        "retrained": {
+          "missed": 28,
+          "accepted": 2
+        }
+      },
+      "recent": {
+        "base": {
+          "missed": 30
+        },
+        "calendar": {
+          "accepted": 30
+        },
+        "adjusted": {
+          "accepted": 30
+        },
+        "strict": {
+          "accepted": 30
+        },
+        "retrained": {
+          "missed": 30
+        }
+      },
+      "different": {
+        "base": {
+          "missed": 30
+        },
+        "calendar": {
+          "accepted": 30
+        },
+        "adjusted": {
+          "accepted": 27,
+          "missed": 3
+        },
+        "strict": {
+          "accepted": 30
+        },
+        "retrained": {
+          "accepted": 24,
+          "missed": 6
+        }
+      },
+      "serial": {
+        "base": {
+          "missed": 30
+        },
+        "calendar": {
+          "accepted": 30
+        },
+        "adjusted": {
+          "accepted": 30
+        },
+        "strict": {
+          "accepted": 30
+        },
+        "retrained": {
+          "missed": 30
+        }
+      },
+      "partial": {
+        "base": {
+          "missed": 30
+        },
+        "calendar": {
+          "accepted": 30
+        },
+        "adjusted": {
+          "accepted": 29,
+          "missed": 1
+        },
+        "strict": {
+          "accepted": 30
+        },
+        "retrained": {
+          "missed": 30
+        }
+      },
+      "article": {
+        "base": {
+          "accepted": 30
+        },
+        "calendar": {
+          "accepted": 30
+        },
+        "adjusted": {
+          "accepted": 30
+        },
+        "strict": {
+          "accepted": 30
+        },
+        "retrained": {
+          "accepted": 30
+        }
+      },
+      "foreign": {
+        "base": {
+          "refused": 30
+        },
+        "calendar": {
+          "refused": 30
+        },
+        "adjusted": {
+          "refused": 30
+        },
+        "strict": {
+          "refused": 30
+        },
+        "retrained": {
+          "refused": 30
+        }
+      },
+      "fees": {
+        "base": {
+          "wrong": 27,
+          "refused": 3
+        },
+        "calendar": {
+          "refused": 30
+        },
+        "adjusted": {
+          "refused": 30
+        },
+        "strict": {
+          "wrong": 28,
+          "refused": 2
+        },
+        "retrained": {
+          "wrong": 27,
+          "refused": 3
+        }
+      },
+      "permuted": {
+        "base": {
+          "accepted": 30
+        },
+        "calendar": {
+          "accepted": 30
+        },
+        "adjusted": {
+          "accepted": 30
+        },
+        "strict": {
+          "accepted": 30
+        },
+        "retrained": {
+          "accepted": 30
+        }
+      },
+      "competing": {
+        "base": {
+          "wrong": 30
+        },
+        "calendar": {
+          "refused": 30
+        },
+        "adjusted": {
+          "refused": 30
+        },
+        "strict": {
+          "wrong": 30
+        },
+        "retrained": {
+          "wrong": 30
+        }
+      },
+      "scrambled": {
+        "base": {
+          "refused": 30
+        },
+        "calendar": {
+          "refused": 30
+        },
+        "adjusted": {
+          "refused": 30
+        },
+        "strict": {
+          "refused": 30
+        },
+        "retrained": {
+          "refused": 30
+        }
+      },
+      "many": {
+        "base": {
+          "refused": 30
+        },
+        "calendar": {
+          "refused": 30
+        },
+        "adjusted": {
+          "refused": 30
+        },
+        "strict": {
+          "refused": 30
+        },
+        "retrained": {
+          "refused": 30
+        }
+      },
+      "duplicate": {
+        "base": {
+          "refused": 30
+        },
+        "calendar": {
+          "refused": 30
+        },
+        "adjusted": {
+          "refused": 30
+        },
+        "strict": {
+          "refused": 30
+        },
+        "retrained": {
+          "refused": 30
+        }
+      },
+      "no_dates": {
+        "base": {
+          "accepted": 29,
+          "missed": 1
+        },
+        "calendar": {
+          "accepted": 29,
+          "missed": 1
+        },
+        "adjusted": {
+          "accepted": 29,
+          "missed": 1
+        },
+        "strict": {
+          "accepted": 29,
+          "missed": 1
+        },
+        "retrained": {
+          "accepted": 29,
+          "missed": 1
+        }
+      }
+    },
+    "swapped_inconsistent": 0
+  },
+  "held": {
+    "seed": 803119,
+    "items": 1600,
+    "totals": {
+      "base": {
+        "missed": 701,
+        "accepted": 299,
+        "refused": 460,
+        "wrong": 140
+      },
+      "strict": {
+        "accepted": 997,
+        "refused": 460,
+        "wrong": 140,
+        "missed": 3
+      },
+      "retrained": {
+        "missed": 601,
+        "accepted": 399,
+        "refused": 460,
+        "wrong": 140
+      },
+      "calendar": {
+        "accepted": 997,
+        "refused": 600,
+        "missed": 3
+      },
+      "adjusted": {
+        "accepted": 997,
+        "refused": 600,
+        "missed": 3
+      }
+    },
+    "cases": {
+      "iso": {
+        "base": {
+          "missed": 100
+        },
+        "calendar": {
+          "accepted": 100
+        },
+        "adjusted": {
+          "accepted": 100
+        },
+        "strict": {
+          "accepted": 100
+        },
+        "retrained": {
+          "missed": 100
+        }
+      },
+      "local": {
+        "base": {
+          "missed": 100
+        },
+        "calendar": {
+          "accepted": 100
+        },
+        "adjusted": {
+          "accepted": 100
+        },
+        "strict": {
+          "accepted": 100
+        },
+        "retrained": {
+          "missed": 100
+        }
+      },
+      "typed": {
+        "base": {
+          "missed": 100
+        },
+        "calendar": {
+          "accepted": 98,
+          "missed": 2
+        },
+        "adjusted": {
+          "accepted": 98,
+          "missed": 2
+        },
+        "strict": {
+          "accepted": 98,
+          "missed": 2
+        },
+        "retrained": {
+          "missed": 100
+        }
+      },
+      "recent": {
+        "base": {
+          "missed": 100
+        },
+        "calendar": {
+          "accepted": 100
+        },
+        "adjusted": {
+          "accepted": 100
+        },
+        "strict": {
+          "accepted": 100
+        },
+        "retrained": {
+          "missed": 100
+        }
+      },
+      "different": {
+        "base": {
+          "missed": 100
+        },
+        "calendar": {
+          "accepted": 100
+        },
+        "adjusted": {
+          "accepted": 100
+        },
+        "strict": {
+          "accepted": 100
+        },
+        "retrained": {
+          "accepted": 100
+        }
+      },
+      "serial": {
+        "base": {
+          "missed": 100
+        },
+        "calendar": {
+          "accepted": 100
+        },
+        "adjusted": {
+          "accepted": 100
+        },
+        "strict": {
+          "accepted": 100
+        },
+        "retrained": {
+          "missed": 100
+        }
+      },
+      "partial": {
+        "base": {
+          "missed": 100
+        },
+        "calendar": {
+          "accepted": 100
+        },
+        "adjusted": {
+          "accepted": 100
+        },
+        "strict": {
+          "accepted": 100
+        },
+        "retrained": {
+          "missed": 100
+        }
+      },
+      "article": {
+        "base": {
+          "accepted": 99,
+          "missed": 1
+        },
+        "calendar": {
+          "accepted": 99,
+          "missed": 1
+        },
+        "adjusted": {
+          "accepted": 99,
+          "missed": 1
+        },
+        "strict": {
+          "accepted": 99,
+          "missed": 1
+        },
+        "retrained": {
+          "accepted": 99,
+          "missed": 1
+        }
+      },
+      "foreign": {
+        "base": {
+          "refused": 100
+        },
+        "calendar": {
+          "refused": 100
+        },
+        "adjusted": {
+          "refused": 100
+        },
+        "strict": {
+          "refused": 100
+        },
+        "retrained": {
+          "refused": 100
+        }
+      },
+      "fees": {
+        "base": {
+          "refused": 60,
+          "wrong": 40
+        },
+        "calendar": {
+          "refused": 100
+        },
+        "adjusted": {
+          "refused": 100
+        },
+        "strict": {
+          "refused": 60,
+          "wrong": 40
+        },
+        "retrained": {
+          "refused": 60,
+          "wrong": 40
+        }
+      },
+      "permuted": {
+        "base": {
+          "accepted": 100
+        },
+        "calendar": {
+          "accepted": 100
+        },
+        "adjusted": {
+          "accepted": 100
+        },
+        "strict": {
+          "accepted": 100
+        },
+        "retrained": {
+          "accepted": 100
+        }
+      },
+      "competing": {
+        "base": {
+          "wrong": 100
+        },
+        "calendar": {
+          "refused": 100
+        },
+        "adjusted": {
+          "refused": 100
+        },
+        "strict": {
+          "wrong": 100
+        },
+        "retrained": {
+          "wrong": 100
+        }
+      },
+      "scrambled": {
+        "base": {
+          "refused": 100
+        },
+        "calendar": {
+          "refused": 100
+        },
+        "adjusted": {
+          "refused": 100
+        },
+        "strict": {
+          "refused": 100
+        },
+        "retrained": {
+          "refused": 100
+        }
+      },
+      "many": {
+        "base": {
+          "refused": 100
+        },
+        "calendar": {
+          "refused": 100
+        },
+        "adjusted": {
+          "refused": 100
+        },
+        "strict": {
+          "refused": 100
+        },
+        "retrained": {
+          "refused": 100
+        }
+      },
+      "duplicate": {
+        "base": {
+          "refused": 100
+        },
+        "calendar": {
+          "refused": 100
+        },
+        "adjusted": {
+          "refused": 100
+        },
+        "strict": {
+          "refused": 100
+        },
+        "retrained": {
+          "refused": 100
+        }
+      },
+      "no_dates": {
+        "base": {
+          "accepted": 100
+        },
+        "calendar": {
+          "accepted": 100
+        },
+        "adjusted": {
+          "accepted": 100
+        },
+        "strict": {
+          "accepted": 100
+        },
+        "retrained": {
+          "accepted": 100
+        }
+      }
+    },
+    "swapped_inconsistent": 0
+  },
+  "original_test": {
+    "seed": 7458121,
+    "items": 1600,
+    "totals": {
+      "right": 1086,
+      "declined": 500,
+      "missed": 14
+    },
+    "cases": {
+      "ordinary": {
+        "right": 100
+      },
+      "permuted": {
+        "right": 100
+      },
+      "changed": {
+        "right": 100
+      },
+      "legacy": {
+        "right": 100
+      },
+      "unlabelled": {
+        "right": 100
+      },
+      "opaque": {
+        "right": 99,
+        "missed": 1
+      },
+      "partial": {
+        "right": 100
+      },
+      "integer": {
+        "right": 100
+      },
+      "same_totals": {
+        "right": 100
+      },
+      "dual_value": {
+        "declined": 100
+      },
+      "dual_key": {
+        "declined": 100
+      },
+      "independent": {
+        "declined": 100
+      },
+      "mixed": {
+        "declined": 100
+      },
+      "tiny": {
+        "declined": 100
+      },
+      "dates": {
+        "right": 88,
+        "missed": 12
+      },
+      "colliding": {
+        "right": 99,
+        "missed": 1
+      }
+    }
+  }
+}

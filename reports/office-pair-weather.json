@@ -1,0 +1,2522 @@
+{
+  "USW00024233.dly": {
+    "inputs": {
+      "weather.csv": "27219f1ca8dbd94c9b6f4b9f4f52ab2f1eb33dfdcf719cd9fc6481ed50b74549",
+      "seattle-weather.csv": "0845078a290b48e3149ab8639966824110a251db4e06fc144c06ebb534af23be",
+      "USW00024233.dly": "c2787a740cde2a86497235a61ffa6b1f9605d701dc26a7845bd77181b8825efe",
+      "USW00094789.dly": "df6d48fffb860aa229e84d183dbfb85203104ced14efd7d33802a1a1ce8b82af",
+      "USW00014732.dly": "3849237aafdcbb83449efefeffc90457c50d54c23621ab34494d134bc3d5a3d5",
+      "USW00014734.dly": "58789ff0a627bfb19d7d3c4ec75791c78c822179941484a84b64d8c5dbdb4fa0",
+      "USW00094728.dly": "03b0d26e71428c5fc4ddc0a9969f0d22bab13f075ff8730cfeaf077a8adc55af"
+    },
+    "sha256": "8210256cd4f43d07eea9c3b1fb9aab94ed6dbe624e4ec2762556c413fd60b1b5",
+    "source_days": 1461,
+    "totals": {
+      "baseline": {
+        "missed": 15,
+        "refused": 85
+      },
+      "calendar": {
+        "accepted": 3,
+        "refused": 85,
+        "missed": 12
+      },
+      "periods": {
+        "accepted": 15,
+        "refused": 85
+      },
+      "adjusted": {
+        "accepted": 15,
+        "refused": 85
+      }
+    },
+    "cases": [
+      {
+        "location": "USW00024233.dly",
+        "year": null,
+        "keys": [
+          "TMAX"
+        ],
+        "baseline": "missed",
+        "calendar": "accepted",
+        "periods": "accepted",
+        "adjusted": "accepted",
+        "reference": {
+          "same": 1461,
+          "mismatch": 0,
+          "left_only": 0
+        }
+      },
+      {
+        "location": "USW00024233.dly",
+        "year": null,
+        "keys": [
+          "TMIN"
+        ],
+        "baseline": "missed",
+        "calendar": "accepted",
+        "periods": "accepted",
+        "adjusted": "accepted",
+        "reference": {
+          "same": 1461,
+          "mismatch": 0,
+          "left_only": 0
+        }
+      },
+      {
+        "location": "USW00024233.dly",
+        "year": null,
+        "keys": [
+          "PRCP"
+        ],
+        "baseline": "missed",
+        "calendar": "accepted",
+        "periods": "accepted",
+        "adjusted": "accepted",
+        "reference": {
+          "same": 1461,
+          "mismatch": 0,
+          "left_only": 0
+        }
+      },
+      {
+        "location": "USW00024233.dly",
+        "year": null,
+        "keys": [
+          "TMAX",
+          "TMIN",
+          "PRCP"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "refused",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00024233.dly",
+        "year": 2012,
+        "keys": [
+          "TMAX"
+        ],
+        "baseline": "missed",
+        "calendar": "missed",
+        "periods": "accepted",
+        "adjusted": "accepted",
+        "reference": {
+          "same": 366,
+          "mismatch": 0,
+          "left_only": 1095
+        }
+      },
+      {
+        "location": "USW00024233.dly",
+        "year": 2012,
+        "keys": [
+          "TMIN"
+        ],
+        "baseline": "missed",
+        "calendar": "missed",
+        "periods": "accepted",
+        "adjusted": "accepted",
+        "reference": {
+          "same": 366,
+          "mismatch": 0,
+          "left_only": 1095
+        }
+      },
+      {
+        "location": "USW00024233.dly",
+        "year": 2012,
+        "keys": [
+          "PRCP"
+        ],
+        "baseline": "missed",
+        "calendar": "missed",
+        "periods": "accepted",
+        "adjusted": "accepted",
+        "reference": {
+          "same": 366,
+          "mismatch": 0,
+          "left_only": 1095
+        }
+      },
+      {
+        "location": "USW00024233.dly",
+        "year": 2012,
+        "keys": [
+          "TMAX",
+          "TMIN",
+          "PRCP"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "refused",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00024233.dly",
+        "year": 2013,
+        "keys": [
+          "TMAX"
+        ],
+        "baseline": "missed",
+        "calendar": "missed",
+        "periods": "accepted",
+        "adjusted": "accepted",
+        "reference": {
+          "same": 365,
+          "mismatch": 0,
+          "left_only": 1096
+        }
+      },
+      {
+        "location": "USW00024233.dly",
+        "year": 2013,
+        "keys": [
+          "TMIN"
+        ],
+        "baseline": "missed",
+        "calendar": "missed",
+        "periods": "accepted",
+        "adjusted": "accepted",
+        "reference": {
+          "same": 365,
+          "mismatch": 0,
+          "left_only": 1096
+        }
+      },
+      {
+        "location": "USW00024233.dly",
+        "year": 2013,
+        "keys": [
+          "PRCP"
+        ],
+        "baseline": "missed",
+        "calendar": "missed",
+        "periods": "accepted",
+        "adjusted": "accepted",
+        "reference": {
+          "same": 365,
+          "mismatch": 0,
+          "left_only": 1096
+        }
+      },
+      {
+        "location": "USW00024233.dly",
+        "year": 2013,
+        "keys": [
+          "TMAX",
+          "TMIN",
+          "PRCP"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "refused",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00024233.dly",
+        "year": 2014,
+        "keys": [
+          "TMAX"
+        ],
+        "baseline": "missed",
+        "calendar": "missed",
+        "periods": "accepted",
+        "adjusted": "accepted",
+        "reference": {
+          "same": 365,
+          "mismatch": 0,
+          "left_only": 1096
+        }
+      },
+      {
+        "location": "USW00024233.dly",
+        "year": 2014,
+        "keys": [
+          "TMIN"
+        ],
+        "baseline": "missed",
+        "calendar": "missed",
+        "periods": "accepted",
+        "adjusted": "accepted",
+        "reference": {
+          "same": 365,
+          "mismatch": 0,
+          "left_only": 1096
+        }
+      },
+      {
+        "location": "USW00024233.dly",
+        "year": 2014,
+        "keys": [
+          "PRCP"
+        ],
+        "baseline": "missed",
+        "calendar": "missed",
+        "periods": "accepted",
+        "adjusted": "accepted",
+        "reference": {
+          "same": 365,
+          "mismatch": 0,
+          "left_only": 1096
+        }
+      },
+      {
+        "location": "USW00024233.dly",
+        "year": 2014,
+        "keys": [
+          "TMAX",
+          "TMIN",
+          "PRCP"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "refused",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00024233.dly",
+        "year": 2015,
+        "keys": [
+          "TMAX"
+        ],
+        "baseline": "missed",
+        "calendar": "missed",
+        "periods": "accepted",
+        "adjusted": "accepted",
+        "reference": {
+          "same": 365,
+          "mismatch": 0,
+          "left_only": 1096
+        }
+      },
+      {
+        "location": "USW00024233.dly",
+        "year": 2015,
+        "keys": [
+          "TMIN"
+        ],
+        "baseline": "missed",
+        "calendar": "missed",
+        "periods": "accepted",
+        "adjusted": "accepted",
+        "reference": {
+          "same": 365,
+          "mismatch": 0,
+          "left_only": 1096
+        }
+      },
+      {
+        "location": "USW00024233.dly",
+        "year": 2015,
+        "keys": [
+          "PRCP"
+        ],
+        "baseline": "missed",
+        "calendar": "missed",
+        "periods": "accepted",
+        "adjusted": "accepted",
+        "reference": {
+          "same": 365,
+          "mismatch": 0,
+          "left_only": 1096
+        }
+      },
+      {
+        "location": "USW00024233.dly",
+        "year": 2015,
+        "keys": [
+          "TMAX",
+          "TMIN",
+          "PRCP"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "refused",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00094789.dly",
+        "year": null,
+        "keys": [
+          "TMAX"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "refused",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00094789.dly",
+        "year": null,
+        "keys": [
+          "TMIN"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "refused",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00094789.dly",
+        "year": null,
+        "keys": [
+          "PRCP"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "refused",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00094789.dly",
+        "year": null,
+        "keys": [
+          "TMAX",
+          "TMIN",
+          "PRCP"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "refused",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00094789.dly",
+        "year": 2012,
+        "keys": [
+          "TMAX"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "refused",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00094789.dly",
+        "year": 2012,
+        "keys": [
+          "TMIN"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "refused",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00094789.dly",
+        "year": 2012,
+        "keys": [
+          "PRCP"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "refused",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00094789.dly",
+        "year": 2012,
+        "keys": [
+          "TMAX",
+          "TMIN",
+          "PRCP"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "refused",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00094789.dly",
+        "year": 2013,
+        "keys": [
+          "TMAX"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "refused",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00094789.dly",
+        "year": 2013,
+        "keys": [
+          "TMIN"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "refused",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00094789.dly",
+        "year": 2013,
+        "keys": [
+          "PRCP"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "refused",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00094789.dly",
+        "year": 2013,
+        "keys": [
+          "TMAX",
+          "TMIN",
+          "PRCP"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "refused",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00094789.dly",
+        "year": 2014,
+        "keys": [
+          "TMAX"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "refused",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00094789.dly",
+        "year": 2014,
+        "keys": [
+          "TMIN"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "refused",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00094789.dly",
+        "year": 2014,
+        "keys": [
+          "PRCP"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "refused",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00094789.dly",
+        "year": 2014,
+        "keys": [
+          "TMAX",
+          "TMIN",
+          "PRCP"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "refused",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00094789.dly",
+        "year": 2015,
+        "keys": [
+          "TMAX"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "refused",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00094789.dly",
+        "year": 2015,
+        "keys": [
+          "TMIN"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "refused",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00094789.dly",
+        "year": 2015,
+        "keys": [
+          "PRCP"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "refused",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00094789.dly",
+        "year": 2015,
+        "keys": [
+          "TMAX",
+          "TMIN",
+          "PRCP"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "refused",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00094728.dly",
+        "year": null,
+        "keys": [
+          "TMAX"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "refused",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00094728.dly",
+        "year": null,
+        "keys": [
+          "TMIN"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "refused",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00094728.dly",
+        "year": null,
+        "keys": [
+          "PRCP"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "refused",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00094728.dly",
+        "year": null,
+        "keys": [
+          "TMAX",
+          "TMIN",
+          "PRCP"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "refused",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00094728.dly",
+        "year": 2012,
+        "keys": [
+          "TMAX"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "refused",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00094728.dly",
+        "year": 2012,
+        "keys": [
+          "TMIN"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "refused",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00094728.dly",
+        "year": 2012,
+        "keys": [
+          "PRCP"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "refused",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00094728.dly",
+        "year": 2012,
+        "keys": [
+          "TMAX",
+          "TMIN",
+          "PRCP"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "refused",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00094728.dly",
+        "year": 2013,
+        "keys": [
+          "TMAX"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "refused",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00094728.dly",
+        "year": 2013,
+        "keys": [
+          "TMIN"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "refused",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00094728.dly",
+        "year": 2013,
+        "keys": [
+          "PRCP"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "refused",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00094728.dly",
+        "year": 2013,
+        "keys": [
+          "TMAX",
+          "TMIN",
+          "PRCP"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "refused",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00094728.dly",
+        "year": 2014,
+        "keys": [
+          "TMAX"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "refused",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00094728.dly",
+        "year": 2014,
+        "keys": [
+          "TMIN"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "refused",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00094728.dly",
+        "year": 2014,
+        "keys": [
+          "PRCP"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "refused",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00094728.dly",
+        "year": 2014,
+        "keys": [
+          "TMAX",
+          "TMIN",
+          "PRCP"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "refused",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00094728.dly",
+        "year": 2015,
+        "keys": [
+          "TMAX"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "refused",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00094728.dly",
+        "year": 2015,
+        "keys": [
+          "TMIN"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "refused",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00094728.dly",
+        "year": 2015,
+        "keys": [
+          "PRCP"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "refused",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00094728.dly",
+        "year": 2015,
+        "keys": [
+          "TMAX",
+          "TMIN",
+          "PRCP"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "refused",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00014732.dly",
+        "year": null,
+        "keys": [
+          "TMAX"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "refused",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00014732.dly",
+        "year": null,
+        "keys": [
+          "TMIN"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "refused",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00014732.dly",
+        "year": null,
+        "keys": [
+          "PRCP"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "refused",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00014732.dly",
+        "year": null,
+        "keys": [
+          "TMAX",
+          "TMIN",
+          "PRCP"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "refused",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00014732.dly",
+        "year": 2012,
+        "keys": [
+          "TMAX"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "refused",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00014732.dly",
+        "year": 2012,
+        "keys": [
+          "TMIN"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "refused",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00014732.dly",
+        "year": 2012,
+        "keys": [
+          "PRCP"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "refused",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00014732.dly",
+        "year": 2012,
+        "keys": [
+          "TMAX",
+          "TMIN",
+          "PRCP"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "refused",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00014732.dly",
+        "year": 2013,
+        "keys": [
+          "TMAX"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "refused",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00014732.dly",
+        "year": 2013,
+        "keys": [
+          "TMIN"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "refused",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00014732.dly",
+        "year": 2013,
+        "keys": [
+          "PRCP"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "refused",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00014732.dly",
+        "year": 2013,
+        "keys": [
+          "TMAX",
+          "TMIN",
+          "PRCP"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "refused",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00014732.dly",
+        "year": 2014,
+        "keys": [
+          "TMAX"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "refused",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00014732.dly",
+        "year": 2014,
+        "keys": [
+          "TMIN"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "refused",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00014732.dly",
+        "year": 2014,
+        "keys": [
+          "PRCP"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "refused",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00014732.dly",
+        "year": 2014,
+        "keys": [
+          "TMAX",
+          "TMIN",
+          "PRCP"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "refused",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00014732.dly",
+        "year": 2015,
+        "keys": [
+          "TMAX"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "refused",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00014732.dly",
+        "year": 2015,
+        "keys": [
+          "TMIN"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "refused",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00014732.dly",
+        "year": 2015,
+        "keys": [
+          "PRCP"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "refused",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00014732.dly",
+        "year": 2015,
+        "keys": [
+          "TMAX",
+          "TMIN",
+          "PRCP"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "refused",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00014734.dly",
+        "year": null,
+        "keys": [
+          "TMAX"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "refused",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00014734.dly",
+        "year": null,
+        "keys": [
+          "TMIN"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "refused",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00014734.dly",
+        "year": null,
+        "keys": [
+          "PRCP"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "refused",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00014734.dly",
+        "year": null,
+        "keys": [
+          "TMAX",
+          "TMIN",
+          "PRCP"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "refused",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00014734.dly",
+        "year": 2012,
+        "keys": [
+          "TMAX"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "refused",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00014734.dly",
+        "year": 2012,
+        "keys": [
+          "TMIN"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "refused",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00014734.dly",
+        "year": 2012,
+        "keys": [
+          "PRCP"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "refused",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00014734.dly",
+        "year": 2012,
+        "keys": [
+          "TMAX",
+          "TMIN",
+          "PRCP"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "refused",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00014734.dly",
+        "year": 2013,
+        "keys": [
+          "TMAX"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "refused",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00014734.dly",
+        "year": 2013,
+        "keys": [
+          "TMIN"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "refused",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00014734.dly",
+        "year": 2013,
+        "keys": [
+          "PRCP"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "refused",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00014734.dly",
+        "year": 2013,
+        "keys": [
+          "TMAX",
+          "TMIN",
+          "PRCP"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "refused",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00014734.dly",
+        "year": 2014,
+        "keys": [
+          "TMAX"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "refused",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00014734.dly",
+        "year": 2014,
+        "keys": [
+          "TMIN"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "refused",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00014734.dly",
+        "year": 2014,
+        "keys": [
+          "PRCP"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "refused",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00014734.dly",
+        "year": 2014,
+        "keys": [
+          "TMAX",
+          "TMIN",
+          "PRCP"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "refused",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00014734.dly",
+        "year": 2015,
+        "keys": [
+          "TMAX"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "refused",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00014734.dly",
+        "year": 2015,
+        "keys": [
+          "TMIN"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "refused",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00014734.dly",
+        "year": 2015,
+        "keys": [
+          "PRCP"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "refused",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00014734.dly",
+        "year": 2015,
+        "keys": [
+          "TMAX",
+          "TMIN",
+          "PRCP"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "refused",
+        "adjusted": "refused"
+      }
+    ]
+  },
+  "USW00094789.dly": {
+    "inputs": {
+      "weather.csv": "27219f1ca8dbd94c9b6f4b9f4f52ab2f1eb33dfdcf719cd9fc6481ed50b74549",
+      "seattle-weather.csv": "0845078a290b48e3149ab8639966824110a251db4e06fc144c06ebb534af23be",
+      "USW00024233.dly": "c2787a740cde2a86497235a61ffa6b1f9605d701dc26a7845bd77181b8825efe",
+      "USW00094789.dly": "df6d48fffb860aa229e84d183dbfb85203104ced14efd7d33802a1a1ce8b82af",
+      "USW00014732.dly": "3849237aafdcbb83449efefeffc90457c50d54c23621ab34494d134bc3d5a3d5",
+      "USW00014734.dly": "58789ff0a627bfb19d7d3c4ec75791c78c822179941484a84b64d8c5dbdb4fa0",
+      "USW00094728.dly": "03b0d26e71428c5fc4ddc0a9969f0d22bab13f075ff8730cfeaf077a8adc55af"
+    },
+    "sha256": "8210256cd4f43d07eea9c3b1fb9aab94ed6dbe624e4ec2762556c413fd60b1b5",
+    "source_days": 1461,
+    "totals": {
+      "baseline": {
+        "refused": 85,
+        "missed": 15
+      },
+      "calendar": {
+        "refused": 79,
+        "accepted": 3,
+        "missed": 12,
+        "wrong": 6
+      },
+      "periods": {
+        "refused": 55,
+        "accepted": 15,
+        "wrong": 30
+      },
+      "adjusted": {
+        "refused": 85,
+        "accepted": 15
+      }
+    },
+    "cases": [
+      {
+        "location": "USW00024233.dly",
+        "year": null,
+        "keys": [
+          "TMAX"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "refused",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00024233.dly",
+        "year": null,
+        "keys": [
+          "TMIN"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "refused",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00024233.dly",
+        "year": null,
+        "keys": [
+          "PRCP"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "refused",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00024233.dly",
+        "year": null,
+        "keys": [
+          "TMAX",
+          "TMIN",
+          "PRCP"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "refused",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00024233.dly",
+        "year": 2012,
+        "keys": [
+          "TMAX"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "refused",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00024233.dly",
+        "year": 2012,
+        "keys": [
+          "TMIN"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "refused",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00024233.dly",
+        "year": 2012,
+        "keys": [
+          "PRCP"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "refused",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00024233.dly",
+        "year": 2012,
+        "keys": [
+          "TMAX",
+          "TMIN",
+          "PRCP"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "refused",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00024233.dly",
+        "year": 2013,
+        "keys": [
+          "TMAX"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "refused",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00024233.dly",
+        "year": 2013,
+        "keys": [
+          "TMIN"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "refused",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00024233.dly",
+        "year": 2013,
+        "keys": [
+          "PRCP"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "refused",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00024233.dly",
+        "year": 2013,
+        "keys": [
+          "TMAX",
+          "TMIN",
+          "PRCP"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "refused",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00024233.dly",
+        "year": 2014,
+        "keys": [
+          "TMAX"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "refused",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00024233.dly",
+        "year": 2014,
+        "keys": [
+          "TMIN"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "refused",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00024233.dly",
+        "year": 2014,
+        "keys": [
+          "PRCP"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "refused",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00024233.dly",
+        "year": 2014,
+        "keys": [
+          "TMAX",
+          "TMIN",
+          "PRCP"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "refused",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00024233.dly",
+        "year": 2015,
+        "keys": [
+          "TMAX"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "refused",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00024233.dly",
+        "year": 2015,
+        "keys": [
+          "TMIN"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "refused",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00024233.dly",
+        "year": 2015,
+        "keys": [
+          "PRCP"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "refused",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00024233.dly",
+        "year": 2015,
+        "keys": [
+          "TMAX",
+          "TMIN",
+          "PRCP"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "refused",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00094789.dly",
+        "year": null,
+        "keys": [
+          "TMAX"
+        ],
+        "baseline": "missed",
+        "calendar": "accepted",
+        "periods": "accepted",
+        "adjusted": "accepted",
+        "reference": {
+          "same": 1461,
+          "mismatch": 0,
+          "left_only": 0
+        }
+      },
+      {
+        "location": "USW00094789.dly",
+        "year": null,
+        "keys": [
+          "TMIN"
+        ],
+        "baseline": "missed",
+        "calendar": "accepted",
+        "periods": "accepted",
+        "adjusted": "accepted",
+        "reference": {
+          "same": 1461,
+          "mismatch": 0,
+          "left_only": 0
+        }
+      },
+      {
+        "location": "USW00094789.dly",
+        "year": null,
+        "keys": [
+          "PRCP"
+        ],
+        "baseline": "missed",
+        "calendar": "accepted",
+        "periods": "accepted",
+        "adjusted": "accepted",
+        "reference": {
+          "same": 1461,
+          "mismatch": 0,
+          "left_only": 0
+        }
+      },
+      {
+        "location": "USW00094789.dly",
+        "year": null,
+        "keys": [
+          "TMAX",
+          "TMIN",
+          "PRCP"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "refused",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00094789.dly",
+        "year": 2012,
+        "keys": [
+          "TMAX"
+        ],
+        "baseline": "missed",
+        "calendar": "missed",
+        "periods": "accepted",
+        "adjusted": "accepted",
+        "reference": {
+          "same": 366,
+          "mismatch": 0,
+          "left_only": 1095
+        }
+      },
+      {
+        "location": "USW00094789.dly",
+        "year": 2012,
+        "keys": [
+          "TMIN"
+        ],
+        "baseline": "missed",
+        "calendar": "missed",
+        "periods": "accepted",
+        "adjusted": "accepted",
+        "reference": {
+          "same": 366,
+          "mismatch": 0,
+          "left_only": 1095
+        }
+      },
+      {
+        "location": "USW00094789.dly",
+        "year": 2012,
+        "keys": [
+          "PRCP"
+        ],
+        "baseline": "missed",
+        "calendar": "missed",
+        "periods": "accepted",
+        "adjusted": "accepted",
+        "reference": {
+          "same": 366,
+          "mismatch": 0,
+          "left_only": 1095
+        }
+      },
+      {
+        "location": "USW00094789.dly",
+        "year": 2012,
+        "keys": [
+          "TMAX",
+          "TMIN",
+          "PRCP"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "refused",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00094789.dly",
+        "year": 2013,
+        "keys": [
+          "TMAX"
+        ],
+        "baseline": "missed",
+        "calendar": "missed",
+        "periods": "accepted",
+        "adjusted": "accepted",
+        "reference": {
+          "same": 365,
+          "mismatch": 0,
+          "left_only": 1096
+        }
+      },
+      {
+        "location": "USW00094789.dly",
+        "year": 2013,
+        "keys": [
+          "TMIN"
+        ],
+        "baseline": "missed",
+        "calendar": "missed",
+        "periods": "accepted",
+        "adjusted": "accepted",
+        "reference": {
+          "same": 365,
+          "mismatch": 0,
+          "left_only": 1096
+        }
+      },
+      {
+        "location": "USW00094789.dly",
+        "year": 2013,
+        "keys": [
+          "PRCP"
+        ],
+        "baseline": "missed",
+        "calendar": "missed",
+        "periods": "accepted",
+        "adjusted": "accepted",
+        "reference": {
+          "same": 365,
+          "mismatch": 0,
+          "left_only": 1096
+        }
+      },
+      {
+        "location": "USW00094789.dly",
+        "year": 2013,
+        "keys": [
+          "TMAX",
+          "TMIN",
+          "PRCP"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "refused",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00094789.dly",
+        "year": 2014,
+        "keys": [
+          "TMAX"
+        ],
+        "baseline": "missed",
+        "calendar": "missed",
+        "periods": "accepted",
+        "adjusted": "accepted",
+        "reference": {
+          "same": 365,
+          "mismatch": 0,
+          "left_only": 1096
+        }
+      },
+      {
+        "location": "USW00094789.dly",
+        "year": 2014,
+        "keys": [
+          "TMIN"
+        ],
+        "baseline": "missed",
+        "calendar": "missed",
+        "periods": "accepted",
+        "adjusted": "accepted",
+        "reference": {
+          "same": 365,
+          "mismatch": 0,
+          "left_only": 1096
+        }
+      },
+      {
+        "location": "USW00094789.dly",
+        "year": 2014,
+        "keys": [
+          "PRCP"
+        ],
+        "baseline": "missed",
+        "calendar": "missed",
+        "periods": "accepted",
+        "adjusted": "accepted",
+        "reference": {
+          "same": 365,
+          "mismatch": 0,
+          "left_only": 1096
+        }
+      },
+      {
+        "location": "USW00094789.dly",
+        "year": 2014,
+        "keys": [
+          "TMAX",
+          "TMIN",
+          "PRCP"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "refused",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00094789.dly",
+        "year": 2015,
+        "keys": [
+          "TMAX"
+        ],
+        "baseline": "missed",
+        "calendar": "missed",
+        "periods": "accepted",
+        "adjusted": "accepted",
+        "reference": {
+          "same": 365,
+          "mismatch": 0,
+          "left_only": 1096
+        }
+      },
+      {
+        "location": "USW00094789.dly",
+        "year": 2015,
+        "keys": [
+          "TMIN"
+        ],
+        "baseline": "missed",
+        "calendar": "missed",
+        "periods": "accepted",
+        "adjusted": "accepted",
+        "reference": {
+          "same": 365,
+          "mismatch": 0,
+          "left_only": 1096
+        }
+      },
+      {
+        "location": "USW00094789.dly",
+        "year": 2015,
+        "keys": [
+          "PRCP"
+        ],
+        "baseline": "missed",
+        "calendar": "missed",
+        "periods": "accepted",
+        "adjusted": "accepted",
+        "reference": {
+          "same": 365,
+          "mismatch": 0,
+          "left_only": 1096
+        }
+      },
+      {
+        "location": "USW00094789.dly",
+        "year": 2015,
+        "keys": [
+          "TMAX",
+          "TMIN",
+          "PRCP"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "refused",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00094728.dly",
+        "year": null,
+        "keys": [
+          "TMAX"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "refused",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00094728.dly",
+        "year": null,
+        "keys": [
+          "TMIN"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "refused",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00094728.dly",
+        "year": null,
+        "keys": [
+          "PRCP"
+        ],
+        "baseline": "refused",
+        "calendar": "wrong",
+        "periods": "wrong",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00094728.dly",
+        "year": null,
+        "keys": [
+          "TMAX",
+          "TMIN",
+          "PRCP"
+        ],
+        "baseline": "refused",
+        "calendar": "wrong",
+        "periods": "wrong",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00094728.dly",
+        "year": 2012,
+        "keys": [
+          "TMAX"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "refused",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00094728.dly",
+        "year": 2012,
+        "keys": [
+          "TMIN"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "refused",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00094728.dly",
+        "year": 2012,
+        "keys": [
+          "PRCP"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "wrong",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00094728.dly",
+        "year": 2012,
+        "keys": [
+          "TMAX",
+          "TMIN",
+          "PRCP"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "wrong",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00094728.dly",
+        "year": 2013,
+        "keys": [
+          "TMAX"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "refused",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00094728.dly",
+        "year": 2013,
+        "keys": [
+          "TMIN"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "refused",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00094728.dly",
+        "year": 2013,
+        "keys": [
+          "PRCP"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "wrong",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00094728.dly",
+        "year": 2013,
+        "keys": [
+          "TMAX",
+          "TMIN",
+          "PRCP"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "wrong",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00094728.dly",
+        "year": 2014,
+        "keys": [
+          "TMAX"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "refused",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00094728.dly",
+        "year": 2014,
+        "keys": [
+          "TMIN"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "refused",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00094728.dly",
+        "year": 2014,
+        "keys": [
+          "PRCP"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "wrong",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00094728.dly",
+        "year": 2014,
+        "keys": [
+          "TMAX",
+          "TMIN",
+          "PRCP"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "wrong",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00094728.dly",
+        "year": 2015,
+        "keys": [
+          "TMAX"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "refused",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00094728.dly",
+        "year": 2015,
+        "keys": [
+          "TMIN"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "refused",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00094728.dly",
+        "year": 2015,
+        "keys": [
+          "PRCP"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "wrong",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00094728.dly",
+        "year": 2015,
+        "keys": [
+          "TMAX",
+          "TMIN",
+          "PRCP"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "wrong",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00014732.dly",
+        "year": null,
+        "keys": [
+          "TMAX"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "refused",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00014732.dly",
+        "year": null,
+        "keys": [
+          "TMIN"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "refused",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00014732.dly",
+        "year": null,
+        "keys": [
+          "PRCP"
+        ],
+        "baseline": "refused",
+        "calendar": "wrong",
+        "periods": "wrong",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00014732.dly",
+        "year": null,
+        "keys": [
+          "TMAX",
+          "TMIN",
+          "PRCP"
+        ],
+        "baseline": "refused",
+        "calendar": "wrong",
+        "periods": "wrong",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00014732.dly",
+        "year": 2012,
+        "keys": [
+          "TMAX"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "refused",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00014732.dly",
+        "year": 2012,
+        "keys": [
+          "TMIN"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "refused",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00014732.dly",
+        "year": 2012,
+        "keys": [
+          "PRCP"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "wrong",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00014732.dly",
+        "year": 2012,
+        "keys": [
+          "TMAX",
+          "TMIN",
+          "PRCP"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "wrong",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00014732.dly",
+        "year": 2013,
+        "keys": [
+          "TMAX"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "refused",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00014732.dly",
+        "year": 2013,
+        "keys": [
+          "TMIN"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "refused",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00014732.dly",
+        "year": 2013,
+        "keys": [
+          "PRCP"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "wrong",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00014732.dly",
+        "year": 2013,
+        "keys": [
+          "TMAX",
+          "TMIN",
+          "PRCP"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "wrong",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00014732.dly",
+        "year": 2014,
+        "keys": [
+          "TMAX"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "refused",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00014732.dly",
+        "year": 2014,
+        "keys": [
+          "TMIN"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "refused",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00014732.dly",
+        "year": 2014,
+        "keys": [
+          "PRCP"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "wrong",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00014732.dly",
+        "year": 2014,
+        "keys": [
+          "TMAX",
+          "TMIN",
+          "PRCP"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "wrong",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00014732.dly",
+        "year": 2015,
+        "keys": [
+          "TMAX"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "refused",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00014732.dly",
+        "year": 2015,
+        "keys": [
+          "TMIN"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "refused",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00014732.dly",
+        "year": 2015,
+        "keys": [
+          "PRCP"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "wrong",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00014732.dly",
+        "year": 2015,
+        "keys": [
+          "TMAX",
+          "TMIN",
+          "PRCP"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "wrong",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00014734.dly",
+        "year": null,
+        "keys": [
+          "TMAX"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "refused",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00014734.dly",
+        "year": null,
+        "keys": [
+          "TMIN"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "refused",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00014734.dly",
+        "year": null,
+        "keys": [
+          "PRCP"
+        ],
+        "baseline": "refused",
+        "calendar": "wrong",
+        "periods": "wrong",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00014734.dly",
+        "year": null,
+        "keys": [
+          "TMAX",
+          "TMIN",
+          "PRCP"
+        ],
+        "baseline": "refused",
+        "calendar": "wrong",
+        "periods": "wrong",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00014734.dly",
+        "year": 2012,
+        "keys": [
+          "TMAX"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "refused",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00014734.dly",
+        "year": 2012,
+        "keys": [
+          "TMIN"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "refused",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00014734.dly",
+        "year": 2012,
+        "keys": [
+          "PRCP"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "wrong",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00014734.dly",
+        "year": 2012,
+        "keys": [
+          "TMAX",
+          "TMIN",
+          "PRCP"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "wrong",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00014734.dly",
+        "year": 2013,
+        "keys": [
+          "TMAX"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "refused",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00014734.dly",
+        "year": 2013,
+        "keys": [
+          "TMIN"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "refused",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00014734.dly",
+        "year": 2013,
+        "keys": [
+          "PRCP"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "wrong",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00014734.dly",
+        "year": 2013,
+        "keys": [
+          "TMAX",
+          "TMIN",
+          "PRCP"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "wrong",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00014734.dly",
+        "year": 2014,
+        "keys": [
+          "TMAX"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "refused",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00014734.dly",
+        "year": 2014,
+        "keys": [
+          "TMIN"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "refused",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00014734.dly",
+        "year": 2014,
+        "keys": [
+          "PRCP"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "wrong",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00014734.dly",
+        "year": 2014,
+        "keys": [
+          "TMAX",
+          "TMIN",
+          "PRCP"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "wrong",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00014734.dly",
+        "year": 2015,
+        "keys": [
+          "TMAX"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "refused",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00014734.dly",
+        "year": 2015,
+        "keys": [
+          "TMIN"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "refused",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00014734.dly",
+        "year": 2015,
+        "keys": [
+          "PRCP"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "wrong",
+        "adjusted": "refused"
+      },
+      {
+        "location": "USW00014734.dly",
+        "year": 2015,
+        "keys": [
+          "TMAX",
+          "TMIN",
+          "PRCP"
+        ],
+        "baseline": "refused",
+        "calendar": "refused",
+        "periods": "wrong",
+        "adjusted": "refused"
+      }
+    ]
+  }
+}

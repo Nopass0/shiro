@@ -85,7 +85,7 @@ def copy(kind, values, rng):
     ], changed
 
 
-def benchmark():
+def benchmark(*, calendar=False):
     if hashlib.sha256(WEIGHTS.read_bytes()).hexdigest() != SHA:
         raise ValueError("Нужна проверяемая версия модели")
     rng = random.Random(506907)
@@ -114,7 +114,16 @@ def benchmark():
                     wanted = None
                 request = {"files": files, "mapping": "suggest", "confirm_unit": False}
                 start = time.perf_counter_ns()
-                res = process(json.dumps(request).encode())
+                if calendar:
+                    from bench.office_calendar_policy import suggest
+                    from integrations.office.reconcile import load
+
+                    solution = suggest(
+                        *(load(item) for item in files), periods=True, adjusted=True
+                    )
+                    res = {"ok": True, "suggestion": solution}
+                else:
+                    res = process(json.dumps(request).encode())
                 times.append((time.perf_counter_ns() - start) / 1e6)
                 guess = res.get("suggestion")
                 if not res["ok"] and "однозначно" not in res["error"]:
@@ -166,8 +175,16 @@ def benchmark():
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--out", type=Path, required=True)
+    cli.add_argument(
+        "--calendar",
+        action="store_true",
+        help="Проверить лабораторный вариант для календарных рядов",
+    )
     args = cli.parse_args()
-    report = benchmark()
+    report = benchmark(calendar=args.calendar)
+    if args.calendar:
+        report["mode"] = "calendar_periods_adjusted"
+        report["median_parse_and_suggest_ms"] = report.pop("median_request_ms")
     print(report["totals"])
     with args.out.open("x", encoding="utf8") as f:
         print(json.dumps(report, indent=2, ensure_ascii=False), file=f)

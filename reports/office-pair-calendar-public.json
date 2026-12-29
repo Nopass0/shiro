@@ -1,0 +1,499 @@
+{
+  "inputs": {
+    "msft.csv": "180aca6f43b70e029946c29d25fea55f7acc49ff8f09e908881a0b35d805ecc9",
+    "Stocks.csv": "ef6f3bf1a64d5c6c5de702ef154c3fae78fe9df83882ab6bb9c6638bec3cdf47"
+  },
+  "weights": "8210256cd4f43d07eea9c3b1fb9aab94ed6dbe624e4ec2762556c413fd60b1b5",
+  "totals": {
+    "correct": 48,
+    "declined": 32
+  },
+  "records": {
+    "msft.csv": [
+      {
+        "column": 1,
+        "rows": 65,
+        "kind": "numbers",
+        "outcome": "correct"
+      },
+      {
+        "column": 1,
+        "rows": 65,
+        "kind": "reordered",
+        "outcome": "correct"
+      },
+      {
+        "column": 1,
+        "rows": 65,
+        "kind": "currency",
+        "outcome": "declined"
+      },
+      {
+        "column": 1,
+        "rows": 65,
+        "kind": "second_choice",
+        "outcome": "declined"
+      },
+      {
+        "column": 1,
+        "rows": 65,
+        "kind": "half_missing",
+        "outcome": "correct"
+      },
+      {
+        "column": 2,
+        "rows": 65,
+        "kind": "numbers",
+        "outcome": "correct"
+      },
+      {
+        "column": 2,
+        "rows": 65,
+        "kind": "reordered",
+        "outcome": "correct"
+      },
+      {
+        "column": 2,
+        "rows": 65,
+        "kind": "currency",
+        "outcome": "declined"
+      },
+      {
+        "column": 2,
+        "rows": 65,
+        "kind": "second_choice",
+        "outcome": "declined"
+      },
+      {
+        "column": 2,
+        "rows": 65,
+        "kind": "half_missing",
+        "outcome": "correct"
+      },
+      {
+        "column": 3,
+        "rows": 65,
+        "kind": "numbers",
+        "outcome": "correct"
+      },
+      {
+        "column": 3,
+        "rows": 65,
+        "kind": "reordered",
+        "outcome": "correct"
+      },
+      {
+        "column": 3,
+        "rows": 65,
+        "kind": "currency",
+        "outcome": "declined"
+      },
+      {
+        "column": 3,
+        "rows": 65,
+        "kind": "second_choice",
+        "outcome": "declined"
+      },
+      {
+        "column": 3,
+        "rows": 65,
+        "kind": "half_missing",
+        "outcome": "correct"
+      },
+      {
+        "column": 4,
+        "rows": 65,
+        "kind": "numbers",
+        "outcome": "correct"
+      },
+      {
+        "column": 4,
+        "rows": 65,
+        "kind": "reordered",
+        "outcome": "correct"
+      },
+      {
+        "column": 4,
+        "rows": 65,
+        "kind": "currency",
+        "outcome": "declined"
+      },
+      {
+        "column": 4,
+        "rows": 65,
+        "kind": "second_choice",
+        "outcome": "declined"
+      },
+      {
+        "column": 4,
+        "rows": 65,
+        "kind": "half_missing",
+        "outcome": "correct"
+      },
+      {
+        "column": 5,
+        "rows": 65,
+        "kind": "numbers",
+        "outcome": "correct"
+      },
+      {
+        "column": 5,
+        "rows": 65,
+        "kind": "reordered",
+        "outcome": "correct"
+      },
+      {
+        "column": 5,
+        "rows": 65,
+        "kind": "currency",
+        "outcome": "declined"
+      },
+      {
+        "column": 5,
+        "rows": 65,
+        "kind": "second_choice",
+        "outcome": "declined"
+      },
+      {
+        "column": 5,
+        "rows": 65,
+        "kind": "half_missing",
+        "outcome": "correct"
+      },
+      {
+        "column": 6,
+        "rows": 65,
+        "kind": "numbers",
+        "outcome": "correct"
+      },
+      {
+        "column": 6,
+        "rows": 65,
+        "kind": "reordered",
+        "outcome": "correct"
+      },
+      {
+        "column": 6,
+        "rows": 65,
+        "kind": "currency",
+        "outcome": "declined"
+      },
+      {
+        "column": 6,
+        "rows": 65,
+        "kind": "second_choice",
+        "outcome": "declined"
+      },
+      {
+        "column": 6,
+        "rows": 65,
+        "kind": "half_missing",
+        "outcome": "correct"
+      }
+    ],
+    "Stocks.csv": [
+      {
+        "column": 1,
+        "rows": 391,
+        "kind": "numbers",
+        "outcome": "correct"
+      },
+      {
+        "column": 1,
+        "rows": 391,
+        "kind": "reordered",
+        "outcome": "correct"
+      },
+      {
+        "column": 1,
+        "rows": 391,
+        "kind": "currency",
+        "outcome": "declined"
+      },
+      {
+        "column": 1,
+        "rows": 391,
+        "kind": "second_choice",
+        "outcome": "declined"
+      },
+      {
+        "column": 1,
+        "rows": 391,
+        "kind": "half_missing",
+        "outcome": "correct"
+      },
+      {
+        "column": 2,
+        "rows": 391,
+        "kind": "numbers",
+        "outcome": "correct"
+      },
+      {
+        "column": 2,
+        "rows": 391,
+        "kind": "reordered",
+        "outcome": "correct"
+      },
+      {
+        "column": 2,
+        "rows": 391,
+        "kind": "currency",
+        "outcome": "declined"
+      },
+      {
+        "column": 2,
+        "rows": 391,
+        "kind": "second_choice",
+        "outcome": "declined"
+      },
+      {
+        "column": 2,
+        "rows": 391,
+        "kind": "half_missing",
+        "outcome": "correct"
+      },
+      {
+        "column": 3,
+        "rows": 391,
+        "kind": "numbers",
+        "outcome": "correct"
+      },
+      {
+        "column": 3,
+        "rows": 391,
+        "kind": "reordered",
+        "outcome": "correct"
+      },
+      {
+        "column": 3,
+        "rows": 391,
+        "kind": "currency",
+        "outcome": "declined"
+      },
+      {
+        "column": 3,
+        "rows": 391,
+        "kind": "second_choice",
+        "outcome": "declined"
+      },
+      {
+        "column": 3,
+        "rows": 391,
+        "kind": "half_missing",
+        "outcome": "correct"
+      },
+      {
+        "column": 4,
+        "rows": 391,
+        "kind": "numbers",
+        "outcome": "correct"
+      },
+      {
+        "column": 4,
+        "rows": 391,
+        "kind": "reordered",
+        "outcome": "correct"
+      },
+      {
+        "column": 4,
+        "rows": 391,
+        "kind": "currency",
+        "outcome": "declined"
+      },
+      {
+        "column": 4,
+        "rows": 391,
+        "kind": "second_choice",
+        "outcome": "declined"
+      },
+      {
+        "column": 4,
+        "rows": 391,
+        "kind": "half_missing",
+        "outcome": "correct"
+      },
+      {
+        "column": 5,
+        "rows": 302,
+        "kind": "numbers",
+        "outcome": "correct"
+      },
+      {
+        "column": 5,
+        "rows": 302,
+        "kind": "reordered",
+        "outcome": "correct"
+      },
+      {
+        "column": 5,
+        "rows": 302,
+        "kind": "currency",
+        "outcome": "declined"
+      },
+      {
+        "column": 5,
+        "rows": 302,
+        "kind": "second_choice",
+        "outcome": "declined"
+      },
+      {
+        "column": 5,
+        "rows": 302,
+        "kind": "half_missing",
+        "outcome": "correct"
+      },
+      {
+        "column": 6,
+        "rows": 71,
+        "kind": "numbers",
+        "outcome": "correct"
+      },
+      {
+        "column": 6,
+        "rows": 71,
+        "kind": "reordered",
+        "outcome": "correct"
+      },
+      {
+        "column": 6,
+        "rows": 71,
+        "kind": "currency",
+        "outcome": "declined"
+      },
+      {
+        "column": 6,
+        "rows": 71,
+        "kind": "second_choice",
+        "outcome": "declined"
+      },
+      {
+        "column": 6,
+        "rows": 71,
+        "kind": "half_missing",
+        "outcome": "correct"
+      },
+      {
+        "column": 7,
+        "rows": 215,
+        "kind": "numbers",
+        "outcome": "correct"
+      },
+      {
+        "column": 7,
+        "rows": 215,
+        "kind": "reordered",
+        "outcome": "correct"
+      },
+      {
+        "column": 7,
+        "rows": 215,
+        "kind": "currency",
+        "outcome": "declined"
+      },
+      {
+        "column": 7,
+        "rows": 215,
+        "kind": "second_choice",
+        "outcome": "declined"
+      },
+      {
+        "column": 7,
+        "rows": 215,
+        "kind": "half_missing",
+        "outcome": "correct"
+      },
+      {
+        "column": 8,
+        "rows": 391,
+        "kind": "numbers",
+        "outcome": "correct"
+      },
+      {
+        "column": 8,
+        "rows": 391,
+        "kind": "reordered",
+        "outcome": "correct"
+      },
+      {
+        "column": 8,
+        "rows": 391,
+        "kind": "currency",
+        "outcome": "declined"
+      },
+      {
+        "column": 8,
+        "rows": 391,
+        "kind": "second_choice",
+        "outcome": "declined"
+      },
+      {
+        "column": 8,
+        "rows": 391,
+        "kind": "half_missing",
+        "outcome": "correct"
+      },
+      {
+        "column": 9,
+        "rows": 391,
+        "kind": "numbers",
+        "outcome": "correct"
+      },
+      {
+        "column": 9,
+        "rows": 391,
+        "kind": "reordered",
+        "outcome": "correct"
+      },
+      {
+        "column": 9,
+        "rows": 391,
+        "kind": "currency",
+        "outcome": "declined"
+      },
+      {
+        "column": 9,
+        "rows": 391,
+        "kind": "second_choice",
+        "outcome": "declined"
+      },
+      {
+        "column": 9,
+        "rows": 391,
+        "kind": "half_missing",
+        "outcome": "correct"
+      },
+      {
+        "column": 10,
+        "rows": 391,
+        "kind": "numbers",
+        "outcome": "correct"
+      },
+      {
+        "column": 10,
+        "rows": 391,
+        "kind": "reordered",
+        "outcome": "correct"
+      },
+      {
+        "column": 10,
+        "rows": 391,
+        "kind": "currency",
+        "outcome": "declined"
+      },
+      {
+        "column": 10,
+        "rows": 391,
+        "kind": "second_choice",
+        "outcome": "declined"
+      },
+      {
+        "column": 10,
+        "rows": 391,
+        "kind": "half_missing",
+        "outcome": "correct"
+      }
+    ]
+  },
+  "mode": "calendar_periods_adjusted",
+  "median_parse_and_suggest_ms": 74.18
+}
