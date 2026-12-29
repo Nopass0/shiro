@@ -1,0 +1,371 @@
+{
+  "seed": 993024,
+  "python": "3.12.14",
+  "weights": "8210256cd4f43d07eea9c3b1fb9aab94ed6dbe624e4ec2762556c413fd60b1b5",
+  "repeats": 6,
+  "timings": [
+    {
+      "rows": 20,
+      "columns": 4,
+      "shape": "random",
+      "bytes": [
+        510,
+        510
+      ],
+      "choice": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "candidate_counts": [
+        2,
+        9
+      ],
+      "median_cpu_ms": {
+        "suggest": 2.976,
+        "fast": 3.058,
+        "selective": 2.972
+      },
+      "factor": 0.973,
+      "selective_factor": 1.001
+    },
+    {
+      "rows": 20,
+      "columns": 4,
+      "shape": "copies",
+      "bytes": [
+        510,
+        510
+      ],
+      "choice": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "candidate_counts": [
+        10,
+        1
+      ],
+      "median_cpu_ms": {
+        "suggest": 2.433,
+        "fast": 2.599,
+        "selective": 2.598
+      },
+      "factor": 0.936,
+      "selective_factor": 0.936
+    },
+    {
+      "rows": 20,
+      "columns": 4,
+      "shape": "none",
+      "bytes": [
+        590,
+        590
+      ],
+      "choice": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "candidate_counts": [
+        2,
+        9
+      ],
+      "median_cpu_ms": {
+        "suggest": 2.864,
+        "fast": 2.983,
+        "selective": 2.777
+      },
+      "factor": 0.96,
+      "selective_factor": 1.031
+    },
+    {
+      "rows": 20,
+      "columns": 4,
+      "shape": "dates",
+      "bytes": [
+        710,
+        710
+      ],
+      "choice": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "candidate_counts": [
+        6,
+        1
+      ],
+      "median_cpu_ms": {
+        "suggest": 2.532,
+        "fast": 2.665,
+        "selective": 2.646
+      },
+      "factor": 0.95,
+      "selective_factor": 0.957
+    },
+    {
+      "rows": 500,
+      "columns": 12,
+      "shape": "random",
+      "bytes": [
+        36119,
+        36119
+      ],
+      "choice": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "candidate_counts": [
+        2,
+        121
+      ],
+      "median_cpu_ms": {
+        "suggest": 90.692,
+        "fast": 91.686,
+        "selective": 65.998
+      },
+      "factor": 0.989,
+      "selective_factor": 1.374
+    },
+    {
+      "rows": 500,
+      "columns": 12,
+      "shape": "copies",
+      "bytes": [
+        36119,
+        36119
+      ],
+      "choice": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "candidate_counts": [
+        122,
+        1
+      ],
+      "median_cpu_ms": {
+        "suggest": 70.499,
+        "fast": 59.615,
+        "selective": 45.02
+      },
+      "factor": 1.183,
+      "selective_factor": 1.566
+    },
+    {
+      "rows": 500,
+      "columns": 12,
+      "shape": "none",
+      "bytes": [
+        46119,
+        46119
+      ],
+      "choice": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "candidate_counts": [
+        2,
+        121
+      ],
+      "median_cpu_ms": {
+        "suggest": 121.236,
+        "fast": 174.307,
+        "selective": 74.706
+      },
+      "factor": 0.696,
+      "selective_factor": 1.623
+    },
+    {
+      "rows": 500,
+      "columns": 12,
+      "shape": "dates",
+      "bytes": [
+        61119,
+        61119
+      ],
+      "choice": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "candidate_counts": [
+        2,
+        1
+      ],
+      "median_cpu_ms": {
+        "suggest": 73.184,
+        "fast": 72.291,
+        "selective": 42.716
+      },
+      "factor": 1.012,
+      "selective_factor": 1.713
+    },
+    {
+      "rows": 2300,
+      "columns": 40,
+      "shape": "random",
+      "bytes": [
+        554354,
+        554354
+      ],
+      "choice": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "candidate_counts": [
+        2,
+        1521
+      ],
+      "median_cpu_ms": {
+        "suggest": 1472.525,
+        "fast": 667.76,
+        "selective": 705.793
+      },
+      "factor": 2.205,
+      "selective_factor": 2.086
+    },
+    {
+      "rows": 2300,
+      "columns": 40,
+      "shape": "copies",
+      "bytes": [
+        554354,
+        554354
+      ],
+      "choice": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "candidate_counts": [
+        1522,
+        1
+      ],
+      "median_cpu_ms": {
+        "suggest": 994.986,
+        "fast": 378.766,
+        "selective": 277.277
+      },
+      "factor": 2.627,
+      "selective_factor": 3.588
+    },
+    {
+      "rows": 2300,
+      "columns": 40,
+      "shape": "none",
+      "bytes": [
+        729154,
+        729154
+      ],
+      "choice": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "candidate_counts": [
+        2,
+        1521
+      ],
+      "median_cpu_ms": {
+        "suggest": 1866.858,
+        "fast": 657.167,
+        "selective": 575.191
+      },
+      "factor": 2.841,
+      "selective_factor": 3.246
+    },
+    {
+      "rows": 2300,
+      "columns": 40,
+      "shape": "dates",
+      "bytes": [
+        991354,
+        991354
+      ],
+      "choice": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "candidate_counts": [
+        2,
+        1
+      ],
+      "median_cpu_ms": {
+        "suggest": 330.323,
+        "fast": 390.544,
+        "selective": 220.253
+      },
+      "factor": 0.846,
+      "selective_factor": 1.5
+    }
+  ],
+  "checked_pairs": 1600,
+  "matching_key_vectors": 2665,
+  "matching_value_vectors": 13150
+}
