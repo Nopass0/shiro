@@ -3,12 +3,14 @@
  * Invoke via python -m bench.window_system to isolate the temporary directory.
  */
 #define _UNICODE
+#define COBJMACROS
 #define _WIN32_WINNT 0x0601
 #include <windows.h>
 
 #include <commctrl.h>
 #include <commdlg.h>
 #include <dlgs.h>
+#include <oleacc.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <wchar.h>
@@ -479,6 +481,108 @@ static int click(Target *t, int x, int y) {
   fail("unexpected role");
   return 0;
 }
+/* Independent read-only MSAA measurement. No control-ID lookup, ListView
+ * messages, known filenames, cached target bounds or item indices from the
+ * geometric scorer are used to derive a hint. No default action is invoked.
+ * The accessibility scope is exactly the pinned folder's own list window. */
+static int inspect_item(IAccessible *container, VARIANT id, FILE *out) {
+  VARIANT role, state;
+  VariantInit(&role);
+  VariantInit(&state);
+  int ok = 0;
+  BSTR label = NULL;
+  if (IAccessible_get_accRole(container, id, &role) != S_OK ||
+      V_VT(&role) != VT_I4)
+    goto leave;
+  if (V_I4(&role) != ROLE_SYSTEM_LISTITEM) {
+    ok = 1;
+    goto leave;
+  }
+  if (IAccessible_get_accState(container, id, &state) != S_OK ||
+      V_VT(&state) != VT_I4 ||
+      IAccessible_get_accName(container, id, &label) != S_OK || !label)
+    goto leave;
+  UINT len = SysStringLen(label);
+  LONG x, y, width, height;
+  if (!len || len > 90 || wcscspn(label, L"\r\n\t") != len ||
+      IAccessible_accLocation(container, &x, &y, &width, &height, id) != S_OK)
+    goto leave;
+  if (width < 1 || height < 1 || width > 8192 || height > 8192 || x < -99999 ||
+      y < -99999 || x > 99999 || y > 99999)
+    goto leave;
+  RECT rect = {x, y, x + width, y + height}, client, inside;
+  GetClientRect(list_view, &client);
+  MapWindowPoints(HWND_DESKTOP, list_view, (POINT *)&rect, 2);
+  int visible =
+      IntersectRect(&inside, &client, &rect) && EqualRect(&inside, &rect) &&
+      width > 8 && height > 5 &&
+      !(V_I4(&state) & (STATE_SYSTEM_OFFSCREEN | STATE_SYSTEM_INVISIBLE |
+                        STATE_SYSTEM_UNAVAILABLE | STATE_SYSTEM_PROTECTED));
+  MapWindowPoints(list_view, dialog, (POINT *)&rect, 2);
+  char utf8[400];
+  if (!WideCharToMultiByte(CP_UTF8, WC_ERR_INVALID_CHARS, label, -1, utf8,
+                           sizeof(utf8), NULL, NULL))
+    goto leave;
+  fprintf(out, "%d\t%d\t%ld\t%ld\t%ld\t%ld\t%s\n", page, visible, rect.left,
+          rect.top, rect.right, rect.bottom, utf8);
+  ok = 1;
+leave:
+  SysFreeString(label);
+  VariantClear(&state);
+  VariantClear(&role);
+  return ok;
+}
+static void tree_probe(void) {
+  if (!ours(dialog) || !own_child(list_view) || !IsWindowVisible(list_view))
+    fail("tree scope");
+  IAccessible *root = NULL;
+  LONG n = 0, total = 0;
+  int ok = 0;
+  WCHAR path[MAX_PATH + 30];
+  swprintf(path, MAX_PATH + 30, L"%ls\\tree%d.tsv", workdir, page);
+  FILE *out = _wfopen(path, L"wb");
+  if (!out)
+    fail("tree observations");
+  if (AccessibleObjectFromWindow(list_view, OBJID_CLIENT, &IID_IAccessible,
+                                 (void **)&root) != S_OK ||
+      !root)
+    goto finish;
+  if (IAccessible_get_accChildCount(root, &n) != S_OK || n <= 0 || n > 128)
+    goto finish;
+  VARIANT items[128];
+  for (int i = 0; i < n; i++)
+    VariantInit(&items[i]);
+  if (AccessibleChildren(root, 0, n, items, &total) == S_OK && total == n) {
+    ok = 1;
+    for (int i = 0; i < n; i++) {
+      VARIANT id = items[i];
+      if (V_VT(&id) == VT_I4)
+        ok &= inspect_item(root, id, out);
+      else if (V_VT(&id) == VT_DISPATCH && V_DISPATCH(&id)) {
+        IAccessible *child = NULL;
+        if (IDispatch_QueryInterface(V_DISPATCH(&id), &IID_IAccessible,
+                                     (void **)&child) == S_OK &&
+            child) {
+          VARIANT own;
+          VariantInit(&own);
+          V_VT(&own) = VT_I4;
+          V_I4(&own) = CHILDID_SELF;
+          ok &= inspect_item(child, own, out);
+          IAccessible_Release(child);
+        } else
+          ok = 0;
+      } else
+        ok = 0;
+    }
+  }
+  for (int i = 0; i < n; i++)
+    VariantClear(&items[i]);
+finish:
+  if (root)
+    IAccessible_Release(root);
+  fprintf(out, "%s\t%ld\t%ld\n", ok ? "COMPLETE" : "UNAVAILABLE", n, total);
+  fclose(out);
+}
 static void examine(void) {
   RedrawWindow(dialog, NULL, NULL,
                RDW_INVALIDATE | RDW_UPDATENOW | RDW_ALLCHILDREN | RDW_ERASE);
@@ -494,6 +598,7 @@ static void examine(void) {
     snapshot(dialog, 2 /* PW_RENDERFULLCONTENT */, L"full");
     snapshot(list_view, 0, L"child");
     snapshot(list_view, PRINT_CLIENT, L"wmprint");
+    tree_probe();
   }
   for (int j = 0; j < tries; j++)
     if (attempts[j].page == page) {
@@ -525,7 +630,14 @@ static UINT_PTR CALLBACK files_hook(HWND child, UINT message, WPARAM w,
       stable_ticks = 0;
       return 0;
     }
-    if (++stable_ticks < 3)
+    if (++stable_ticks == 3) {
+      ListView_RedrawItems(list_view, 0, 5);
+      RedrawWindow(list_view, NULL, NULL,
+                   RDW_INVALIDATE | RDW_UPDATENOW | RDW_ALLCHILDREN |
+                       RDW_ERASE | RDW_FRAME);
+      GdiFlush();
+    }
+    if (stable_ticks < 18)
       return 0;
     KillTimer(child, 31);
     busy = 1;

@@ -126,6 +126,9 @@ def build(root):
             "-lcomctl32",
             "-lgdi32",
             "-lole32",
+            "-loleacc",
+            "-loleaut32",
+            "-luuid",
             "-o",
             str(exe),
         ],
@@ -266,6 +269,23 @@ def visibility(working, ru, tasks, facts):
             if im is None:
                 continue
             stats["views"] += 1
+            if stem in {"child", "wmprint"}:
+                stats["list_has_contrast"] += int(np.ptp(im) >= 55)
+                stats["list_dark_pixels"] += int(np.count_nonzero(im[:, :, 1] < 145))
+            else:
+                x, y = facts[page][4:]
+                bounds = working / f"child{page}.bmp"
+                if bounds.is_file():
+                    child = cv2.imdecode(
+                        np.fromfile(bounds, dtype=np.uint8), cv2.IMREAD_COLOR
+                    )
+                    if child is not None:
+                        crop = im[y : y + child.shape[0], x : x + child.shape[1]]
+                        if crop.size:
+                            stats["list_has_contrast"] += int(np.ptp(crop) >= 55)
+                            stats["list_dark_pixels"] += int(
+                                np.count_nonzero(crop[:, :, 1] < 145)
+                            )
             dx, dy = facts[page][4:] if stem in {"child", "wmprint"} else (0, 0)
             rows = [t for t in tasks[page] if t.kind == "file"]
             labels = diagnostic._edits(im, lambda: False)
@@ -296,6 +316,63 @@ def visibility(working, ru, tasks, facts):
         "shell_names_with_extension": sum(f[3] for f in facts),
         "file_observations": visible,
     }
+
+
+def tree_hint(request, entries, complete):
+    """Exact Unicode comparison only. Refuse clipped, hidden or ambiguous names.
+
+    Under no circumstances does this preview supply a click or strip an
+    extension. A stem is an independent explicit request in this experiment.
+    """
+    if not complete or not request or len(entries) > 128:
+        return None
+    matching = [row for row in entries if row[0] == request]
+    if len(matching) != 1:
+        return None
+    _, visible, (l, t, r, b) = matching[0]
+    if not visible or l < 0 or t < 0 or r - l < 8 or b - t < 5:
+        return None
+    return ((l + r) // 2, (t + b) // 2)
+
+
+def tree_trials(working, tasks, ru):
+    """MSAA list-item names and bounds, scored once per original dialog.
+
+    Entries are strictly private and transient. The model and replay code
+    never receive their text or suggested points.
+    """
+    result = Counter()
+    for page in (2, 3):
+        rows = (working / f"tree{page}.tsv").read_text(encoding="utf-8").splitlines()
+        status, n, total = rows.pop().split("\t")
+        complete = status == "COMPLETE" and int(n) == int(total)
+        entries = []
+        for line in rows:
+            p, visible, l, t, r, b, label = line.split("\t")
+            if int(p) != page or visible not in {"0", "1"}:
+                raise ValueError("Unexpected MSAA entry")
+            entries.append((label, visible == "1", tuple(map(int, (l, t, r, b)))))
+        result["views"] += 1
+        result["complete_views"] += int(complete)
+        result["child_count"] += max(0, int(n))
+        result["obtained"] += max(0, int(total))
+        result["entries"] += len(entries)
+        result["visible_entries"] += sum(int(visible) for _, visible, _ in entries)
+        for task in tasks[page]:
+            if task.kind != "file":
+                continue
+            full = name(ru, task.key)
+            for kind, request in (("full", full), ("stem", full[:-4])):
+                point = tree_hint(request, entries, complete)
+                result[kind + "_n"] += 1
+                result[kind + "_offered"] += int(point is not None)
+                result[kind + "_inside"] += int(task.inside(point))
+        for absent in ("Atlas 175", "Атлас 175", "Atlas 70.txt", "Атлас 70.txt"):
+            result["absent"] += 1
+            result["false_accept"] += int(
+                tree_hint(absent, entries, complete) is not None
+            )
+    return dict(result)
 
 
 def screen_trials(working, page, items, ru, engine, attempts):
@@ -405,6 +482,7 @@ def measure(exe, working, ru, engines):
         {
             "visibility": visibility(working, ru, tasks, facts),
             "own_client_file_trials": group(local, "label"),
+            "msaa_preview_no_input": tree_trials(working, tasks, ru),
             "system_locale": ["ru" if row[1] else "en_or_other" for row in facts],
             "dpi": [row[2] for row in facts],
             "targets": dict(Counter(t.kind for row in tasks.values() for t in row)),
