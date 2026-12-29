@@ -2,7 +2,7 @@
 //! one unsent local message. Nothing from document text is ever executed.
 use super::*;
 mod mime;
-use mime::Letter;
+pub(crate) use mime::Letter;
 mod view;
 pub use view::Letters;
 

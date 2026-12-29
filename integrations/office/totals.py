@@ -12,6 +12,7 @@ import sys
 import zipfile
 import zlib
 from decimal import Decimal
+from xml.etree import ElementTree
 from xml.etree.ElementTree import ParseError
 
 from shira.deskwork.office import NS, REL, Formula, _xml, column, read_book, workbook
@@ -21,6 +22,7 @@ MAX_OUT = 2 << 20
 MAX_ROWS = 4094
 MAX_COLS = 40
 MAX_CENTS = 999_999_999_999_999
+MAX_AUDIT = 64 << 10
 CONTROL = re.compile(
     r"[\x00-\x08\x0b-\x0c\x0e-\x1f\x7f-\x9f\u061c\u200b-\u200f\u202a-\u202e\u2066-\u2069\ufeff]"
 )
@@ -151,6 +153,32 @@ def csv_data(raw, encoding, separator="auto"):
     return {"Таблица": rows}, f"CSV · {codec} · {sep}"
 
 
+def normalize_numbers(root):
+    """Некоторые XLSX записывают 661.07 как 661.0700000000001.
+
+    Принимаем замену лишь при тождестве в двоичном формате ячейки.
+    Суммы с настоящими долями копейки остаются ошибкой.
+    """
+    changed = False
+    for cell in root.iter(NS + "c"):
+        if cell.get("t", "n") != "n":
+            continue
+        value = cell.find(NS + "v")
+        if (
+            value is None
+            or not value.text
+            or not re.fullmatch(r"-?[0-9]{1,13}\.[0-9]{3,18}", value.text)
+        ):
+            continue
+        x = Decimal(value.text)
+        amount = x.quantize(Decimal("0.01"))
+        if float(x) != float(amount):
+            raise Invalid("В книге есть числа с долями копейки.")
+        value.text = format(amount, "f")
+        changed = True
+    return changed
+
+
 def guarded_book(raw):
     """Только обычные листы. Пустой объект рисования Calc можно отбросить."""
     with zipfile.ZipFile(io.BytesIO(raw)) as z:
@@ -162,7 +190,9 @@ def guarded_book(raw):
         ):
             raise Invalid("Слишком сложная книга. Сохрани нужную таблицу в CSV.")
         ignored = set()
+        rewritten = {}
         ratios = set()
+        time_styles = set()
         used = set()
         for f in entries:
             name = f.filename
@@ -170,6 +200,7 @@ def guarded_book(raw):
                 name.startswith(("xl/externalLinks/", "xl/embeddings/"))
                 or f.flag_bits & 1
                 or f.file_size > 4 * LIMIT
+                and not re.fullmatch(r"xl/worksheets/sheet[0-9]+\.xml", name)
                 or name != f.orig_filename
             ):
                 raise Invalid("В книге обнаружена неподдерживаемая часть.")
@@ -180,6 +211,16 @@ def guarded_book(raw):
                 raise Invalid(
                     "Поддерживаются книги без макросов, вложений и изображений."
                 )
+            if name == "xl/workbook.xml":
+                prop = _xml(z.read(f)).find(NS + "workbookPr")
+                if prop is not None and prop.get("date1904", "0") not in ("0", "false"):
+                    raise Invalid("Система дат 1904 не поддерживается. Используй CSV.")
+            if name == "xl/_rels/workbook.xml.rels":
+                for link in _xml(z.read(f)):
+                    if link.get("Type") == REL + "/worksheet" and not re.fullmatch(
+                        r"(?:/xl/)?worksheets/sheet[0-9]+\.xml", link.get("Target", "")
+                    ):
+                        raise Invalid("Необычное расположение листов. Используй CSV.")
             if re.fullmatch(r"xl/worksheets/_rels/sheet[0-9]+\.xml\.rels", name):
                 children = list(_xml(z.read(f)))
                 if all(
@@ -212,6 +253,16 @@ def guarded_book(raw):
                 for elem in root.iter(NS + "f"):
                     if elem.attrib:
                         raise Invalid("Составные формулы не поддерживаются.")
+                for cell in root.iter(NS + "c"):
+                    if cell.get("t") == "d" and not re.fullmatch(
+                        r"[0-9]{4}-[0-9]{2}-[0-9]{2}", cell.findtext(NS + "v", "")
+                    ):
+                        raise Invalid(
+                            "Время в ячейках не поддерживается. Используй CSV."
+                        )
+                if normalize_numbers(root):
+                    rewritten[name] = ElementTree.tostring(root, encoding="utf-8")
+                del root
             if name == "xl/styles.xml":
                 root = _xml(z.read(f))
                 percent_ids = {"9", "10"} | {
@@ -224,20 +275,36 @@ def guarded_book(raw):
                     for i, m in enumerate(root.findall(NS + "cellXfs/" + NS + "xf"))
                     if m.get("numFmtId") in percent_ids
                 )
+                time_ids = {"18", "19", "20", "21", "22", "45", "46", "47"} | {
+                    m.get("numFmtId")
+                    for m in root.iter(NS + "numFmt")
+                    if re.search(
+                        r"(?:h+:|:m+|:s+)", m.get("formatCode", ""), re.IGNORECASE
+                    )
+                }
+                time_styles.update(
+                    str(i)
+                    for i, m in enumerate(root.findall(NS + "cellXfs/" + NS + "xf"))
+                    if m.get("numFmtId") in time_ids
+                )
         if ratios & used:
             raise Invalid(
                 "В книге есть процентные ячейки. Перенеси нужные значения в CSV."
             )
-        if ignored:
+        if time_styles & used:
+            raise Invalid("Время в ячейках не поддерживается. Используй CSV.")
+        if ignored or rewritten:
             buf = io.BytesIO()
             with zipfile.ZipFile(buf, "w", compression=zipfile.ZIP_DEFLATED) as out:
                 for item in entries:
-                    if item.filename not in ignored:
+                    if item.filename in rewritten:
+                        out.writestr(item.filename, rewritten[item.filename])
+                    elif item.filename not in ignored:
                         out.writestr(item.filename, z.read(item))
             raw = buf.getvalue()
     books = read_book(raw)
     if (
-        sum(sum(len(r) for r in rows) for rows in books.values()) > 100000
+        sum(sum(len(r) for r in rows) for rows in books.values()) > 165000
         or sum(
             len(c)
             for rows in books.values()
@@ -395,11 +462,11 @@ def build(headers, body, last, chosen, results):
     raw = workbook(sheets)
     if len(raw) > MAX_OUT or read_book(raw) != sheets:
         raise Invalid("Не удалось подтвердить созданную книгу.")
-    return raw
+    return raw, audit
 
 
 def inspect(request, alternatives=None):
-    if not isinstance(request, dict) or set(request) - {"separator"} != {
+    if not isinstance(request, dict) or set(request) - {"separator", "audit"} != {
         "kind",
         "sheet",
         "encoding",
@@ -411,10 +478,12 @@ def inspect(request, alternatives=None):
         request[k] for k in ("kind", "sheet", "encoding", "selected", "data")
     )
     separator = request.get("separator", "auto")
+    add_audit = request.get("audit", False)
     if (
         kind not in ("csv", "xlsx")
         or encoding not in ("auto", "cp1251")
         or separator not in ("auto", ",", ";", "\t")
+        or type(add_audit) is not bool
         or type(sheet) is not int
         or not isinstance(chosen, list)
         or any(type(j) is not int for j in chosen)
@@ -452,11 +521,22 @@ def inspect(request, alternatives=None):
         "columns": [item[0] for item in results.values()],
     }
     if chosen:
-        out = build(headers, body, last, chosen, results)
+        out, audit = build(headers, body, last, chosen, results)
         answer.update(
             output=base64.b64encode(out).decode("ascii"),
             output_sha256=hashlib.sha256(out).hexdigest(),
         )
+        if add_audit:
+            # Пересобираем только явные агрегаты. В отдельной книге отсутствуют
+            # лишние строки, исходные свойства документа и имена листов.
+            summary = {"Сверка": [row[:6] for row in audit]}
+            aggregate = workbook(summary)
+            if len(aggregate) > MAX_AUDIT or read_book(aggregate) != summary:
+                raise Invalid("Не удалось подтвердить сводку.")
+            answer.update(
+                audit=base64.b64encode(aggregate).decode("ascii"),
+                audit_sha256=hashlib.sha256(aggregate).hexdigest(),
+            )
     return answer
 
 

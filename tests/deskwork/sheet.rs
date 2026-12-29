@@ -184,10 +184,11 @@ fn sheet_runtime_round_trip_and_replace() {
     assert_eq!(plan.view.columns[0].delta, "1,00");
     assert!(plan.selected.is_empty());
     plan.selected = vec![1, 2];
-    let Outcome::Saved(file) = run_command(&root, Action::Save(plan)).unwrap() else {
+    let Outcome::Saved(report) = run_command(&root, Action::Save(plan)).unwrap() else {
         panic!()
     };
     assert_eq!(fs::read_to_string(dir.first()).unwrap(), A);
+    let file = report.book.path();
     assert_eq!(source(&dir).output(), file);
     let Outcome::Ready(reopened) = run_command(&root, Action::Dropped(file)).unwrap() else {
         panic!()
@@ -271,6 +272,55 @@ fn sheet_runtime_drag_preview_and_save() {
     text_rect(&done, "Новая книга сохранена и проверена");
     assert!(expected.is_file());
     assert!(!source(&dir).output().exists());
+    let message = app
+        .work
+        .sheet
+        .saved
+        .as_ref()
+        .unwrap()
+        .book
+        .destination()
+        .unwrap()
+        .to_owned();
+    assert!(!message.exists());
+    click(
+        &ctx,
+        &mut app,
+        size,
+        text_rect(&done, "Подготовить письмо").center(),
+    );
+    let compose = draw(&ctx, &mut app, size, vec![]);
+    text_rect(&compose, "Получатель не задан");
+    text_rect(&compose, "Без отправки");
+    let report = app.work.sheet.saved.as_ref().unwrap();
+    assert!(!report.details);
+    assert!(report.letter.body.contains("99,10"));
+    assert!(report.letter.body.contains("9,10"));
+    assert!(!report.letter.body.contains("Б01") && !report.letter.body.contains("Второй"));
+    let audit = report.audit.clone();
+    let body = report.letter.clone();
+    assert!(!message.exists());
+    click(
+        &ctx,
+        &mut app,
+        size,
+        text_rect(&compose, "Сохранить черновик EML").center(),
+    );
+    let finished = wait(&mut app);
+    text_rect(&finished, "Книга и черновик проверены");
+    let bytes = fs::read(&message).unwrap();
+    let restored = Letter::verify(&bytes, "Сверка.xlsx", &audit).unwrap();
+    assert!(body == restored);
+    assert!(Letter::verify(
+        &bytes,
+        "Данные и сверка.xlsx",
+        &fs::read(&expected).unwrap()
+    )
+    .is_err());
+    assert_eq!(
+        app.work.sheet.written.as_ref().unwrap(),
+        &(expected, message)
+    );
     assert_eq!(fs::read_to_string(dir.first()).unwrap(), A);
     assert_eq!(fs::read_to_string(dir.second()).unwrap(), B);
 }

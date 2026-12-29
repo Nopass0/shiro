@@ -1,6 +1,9 @@
 //! Сверка одной выбранной пользователем локальной копии. Подпроцесс
 //! получает байты по каналу. Путь и право записи остаются у клиента.
-use crate::{desktop::Halt, file_copy::sheet::Snapshot};
+use crate::{
+    desktop::Halt,
+    file_copy::sheet::{Letter, Published, Snapshot, AUDIT_LIMIT},
+};
 use base64::{engine::general_purpose::STANDARD, Engine as _};
 use egui::Context;
 use serde::Deserialize;
@@ -13,7 +16,9 @@ use std::{
     time::{Duration, Instant},
 };
 
+mod draft;
 mod panel;
+use draft::Report;
 
 const INVALID: &str =
     "Не удалось подтвердить расчёт. Проверь таблицу или распакуй приложение заново.";
@@ -50,6 +55,25 @@ struct Overview {
     columns: Vec<Column>,
     output: Option<String>,
     output_sha256: Option<String>,
+    audit: Option<String>,
+    audit_sha256: Option<String>,
+}
+
+struct Artifacts {
+    book: Vec<u8>,
+    audit: Vec<u8>,
+}
+
+fn payload(wire: String, digest: String, limit: usize) -> Result<Vec<u8>, String> {
+    let bytes = STANDARD.decode(wire).map_err(|_| INVALID)?;
+    use sha2::{Digest, Sha256};
+    if !bytes.starts_with(b"PK\x03\x04")
+        || bytes.len() > limit
+        || crate::local::sha256_hex(Sha256::digest(&bytes).into()) != digest
+    {
+        return Err(INVALID.into());
+    }
+    Ok(bytes)
 }
 
 fn plain(s: &str, n: usize) -> bool {
@@ -64,7 +88,7 @@ impl Overview {
         data: &Snapshot,
         tab: usize,
         selected: &[usize],
-    ) -> Result<(Self, Option<Vec<u8>>), String> {
+    ) -> Result<(Self, Option<Artifacts>), String> {
         if input.len() > SIZE as usize {
             return Err(INVALID.into());
         }
@@ -121,19 +145,16 @@ impl Overview {
         let book = match (
             reply.output.take(),
             reply.output_sha256.take(),
+            reply.audit.take(),
+            reply.audit_sha256.take(),
             selected.is_empty(),
         ) {
-            (None, None, true) => None,
-            (Some(wire), Some(digest), false) => {
-                let bytes = STANDARD.decode(wire).map_err(|_| INVALID)?;
-                use sha2::{Digest, Sha256};
-                if !bytes.starts_with(b"PK\x03\x04")
-                    || bytes.len() > 2 * 1024 * 1024
-                    || crate::local::sha256_hex(Sha256::digest(&bytes).into()) != digest
-                {
-                    return Err(INVALID.into());
-                }
-                Some(bytes)
+            (None, None, None, None, true) => None,
+            (Some(wire), Some(digest), Some(audit), Some(sha), false) if digest != sha => {
+                Some(Artifacts {
+                    book: payload(wire, digest, 2 * 1024 * 1024)?,
+                    audit: payload(audit, sha, AUDIT_LIMIT)?,
+                })
             }
             _ => return Err(INVALID.into()),
         };
@@ -185,12 +206,14 @@ enum Action {
     Dropped(PathBuf),
     Recheck(Snapshot, usize),
     Save(Check),
+    Draft(Report),
 }
 enum Outcome {
     Empty,
     Revisit(Candidate, String),
     Ready(Check),
-    Saved(PathBuf),
+    Saved(Report),
+    Written(PathBuf, PathBuf),
 }
 
 fn compute(root: &Path, mut input: Vec<u8>, stop: &Halt, global: &Halt) -> Result<Vec<u8>, String> {
@@ -264,6 +287,10 @@ fn perform(
     stop.check()?;
     global.check()?;
     let (source, bytes, sheet, selected, prior) = match action {
+        Action::Draft(report) => {
+            let file = report.write(stop, global)?;
+            return Ok(Outcome::Written(report.book.path(), file));
+        }
         Action::Pick | Action::Dropped(_) => {
             let path = match action {
                 Action::Dropped(path) => path,
@@ -297,7 +324,7 @@ fn perform(
     };
     let input = serde_json::to_vec(&json!({
         "kind":source.kind(),"encoding":if csv.legacy {"cp1251"} else {"auto"},
-        "separator": csv.separator.wire(),
+        "separator": csv.separator.wire(), "audit": !selected.is_empty(),
         "sheet":sheet,"selected":&selected,"data":STANDARD.encode(bytes)
     }))
     .map_err(|_| INVALID)?;
@@ -348,8 +375,14 @@ fn perform(
                 selected: vec![],
             }))
         }
-        (Some(before), Some(bytes)) if view == before => {
-            source.save(&bytes, stop, global).map(Outcome::Saved)
+        (Some(before), Some(files)) if view == before => {
+            let book = source.save(&files.book, stop, global)?;
+            Ok(Outcome::Saved(Report::new(
+                book,
+                &view,
+                &selected,
+                files.audit,
+            )))
         }
         _ => Err(STALE.into()),
     }
@@ -363,10 +396,12 @@ pub(super) struct Sheet {
     stop: Halt,
     job: Option<JoinHandle<Result<Outcome, String>>>,
     writing: bool,
+    drafting: bool,
     csv: Csv,
     retry: Option<Candidate>,
     preview: Option<Check>,
-    saved: Option<PathBuf>,
+    saved: Option<Report>,
+    written: Option<(PathBuf, PathBuf)>,
     status: String,
     next: Option<PathBuf>,
 }
@@ -381,6 +416,7 @@ impl Sheet {
         self.retry = None;
         self.csv = Csv::default();
         self.saved = None;
+        self.written = None;
         self.next = None;
         self.status.clear();
         self.expanded = false;
@@ -396,9 +432,11 @@ impl Sheet {
             self.csv = Csv::default();
         }
         self.saved = None;
+        self.written = None;
         self.status.clear();
         self.next = None;
         self.writing = matches!(action, Action::Save(_));
+        self.drafting = matches!(action, Action::Draft(_));
         self.stop.renew();
         let (root, stop, global, csv) = (
             self.root.clone(),
@@ -426,6 +464,7 @@ impl Sheet {
         self.retry = None;
         self.csv = Csv::default();
         self.saved = None;
+        self.written = None;
         self.next = None;
         self.stop.stop();
         let [single] = files else {
@@ -459,18 +498,22 @@ impl Sheet {
                         self.retry = Some(file);
                         self.status = problem;
                     }
-                    Ok(Ok(Outcome::Saved(path))) => self.saved = Some(path),
+                    Ok(Ok(Outcome::Saved(report))) => self.saved = Some(report),
+                    Ok(Ok(Outcome::Written(book, message))) => self.written = Some((book, message)),
                     Ok(Err(err)) => self.status = err,
                     Err(_) => self.status = INVALID.into(),
                 }
             }
             self.writing = false;
+            self.drafting = false;
         }
         self.global = halt.clone();
         if self.root != root {
             self.root = root.to_owned();
             self.preview = None;
             self.retry = None;
+            self.saved = None;
+            self.written = None;
             self.next = None;
         }
         if self.expanded && !halt.stopped() {

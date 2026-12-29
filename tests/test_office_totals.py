@@ -236,3 +236,88 @@ def test_first_sheet_of_text_does_not_hide_the_table():
         7,
     ]
     assert "sheets" not in process(json.dumps(job | {"selected": [1]}))
+
+
+def rewrite_xlsx(raw, replace):
+    buf = io.BytesIO()
+    with (
+        zipfile.ZipFile(io.BytesIO(raw)) as z,
+        zipfile.ZipFile(buf, "w", compression=zipfile.ZIP_DEFLATED) as out,
+    ):
+        for f in z.infolist():
+            part = z.read(f)
+            if f.filename in replace:
+                old, new = replace[f.filename]
+                assert old in part
+                part = part.replace(old, new)
+            out.writestr(f.filename, part)
+    return buf.getvalue()
+
+
+def test_summary_omits_data_rows_names_and_properties():
+    raw = workbook(
+        {
+            "ЛИЧНОЕ": [
+                ["Имена", "Идентификаторы", "Сумма"],
+                ["Алиса", "70098", Decimal("7.10")],
+                ["Влад", "70090", Decimal("3.00")],
+                ["Итого", None, Decimal("10.11")],
+            ],
+            "Другие": [["Пример", "Код"], ["Чужая строка", "Y57"]],
+        }
+    )
+    data = io.BytesIO(raw)
+    with zipfile.ZipFile(data, "a") as z:
+        z.writestr("docProps/core.xml", b"<creator>Unrelated author</creator>")
+    req = request(data.getvalue(), [2], "xlsx")
+    answer = inspect(req | {"audit": True})
+    blob = base64.b64decode(answer["audit"], validate=True)
+    assert hashlib.sha256(blob).hexdigest() == answer["audit_sha256"]
+    assert len(blob) < 65536
+    stripped = read_book(blob)
+    assert list(stripped) == ["Сверка"]
+    assert stripped["Сверка"][1] == [
+        "Сумма",
+        "Расхождение",
+        Decimal("10.11"),
+        Decimal("10.10"),
+        Decimal("-0.01"),
+        2,
+    ]
+    full = output(answer)
+    assert list(full) == ["Данные", "Сверка"]
+    assert full["Данные"][1][:2] == ["Алиса", "70098"]
+    for raw in [blob, base64.b64decode(answer["output"])]:
+        with zipfile.ZipFile(io.BytesIO(raw)) as z:
+            assert all(f.date_time == (2020, 1, 1, 0, 0, 0) for f in z.infolist())
+            assert not z.comment and all(not f.extra for f in z.infolist())
+            xml = b"".join(z.read(name) for name in z.namelist()).decode()
+            assert all(not name.startswith("docProps/") for name in z.namelist())
+            private = ["ЛИЧНОЕ", "Чужая строка", "Unrelated author"]
+            if raw == blob:
+                private += ["Имена", "Идентификаторы", "Алиса", "Влад", "70098"]
+            assert all(v not in xml for v in private)
+    assert "audit" not in inspect(req)
+    assert "audit" not in inspect(req | {"selected": [], "audit": True})
+    assert process(json.dumps(req | {"audit": 1}))["ok"] is False
+
+
+def test_decimal_binary_representations_and_fractional_kopeks():
+    raw = workbook({"Лист": [["Зона", "Сумма"], ["Юг", Decimal("661.07")]]})
+
+    def check(value):
+        source = rewrite_xlsx(raw, {"xl/worksheets/sheet1.xml": (b"661.07", value)})
+        return process(json.dumps(request(source, [1], "xlsx")))
+
+    assert output(check(b"661.0700000000001"))["Данные"][-1][1] == Decimal("661.07")
+    for v in [b"661.0699999999999", b"661.074", b"661.075", b"661.071000001"]:
+        assert not check(v)["ok"]
+    for change in [
+        {"xl/workbook.xml": (b"<bookViews>", b'<workbookPr date1904="1"/><bookViews>')},
+        {"xl/styles.xml": (b'numFmtId="164"', b'numFmtId="10"')},
+        {"xl/styles.xml": (b'numFmtId="164"', b'numFmtId="21"')},
+        {"xl/worksheets/sheet1.xml": (b'<col min="1"', b'<col hidden="1" min="1"')},
+    ]:
+        assert not process(json.dumps(request(rewrite_xlsx(raw, change), [1], "xlsx")))[
+            "ok"
+        ]

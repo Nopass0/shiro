@@ -144,6 +144,7 @@ impl Sheet {
         let mut back = close;
         let mut pick = false;
         let mut save = false;
+        let mut draft = false;
         let mut change = None;
         let active = self.active();
         ui.horizontal_wrapped(|ui| {
@@ -168,7 +169,9 @@ impl Sheet {
             ui.horizontal_wrapped(|ui| {
                 ui.spinner();
                 ui.label(text(
-                    if self.writing {
+                    if self.drafting {
+                        "Проверяю источник, книгу и письмо с вложением…"
+                    } else if self.writing {
                         "Проверяю данные повторно и сохраняю новую книгу…"
                     } else {
                         "Читаю только выбранную таблицу…"
@@ -194,18 +197,23 @@ impl Sheet {
                 });
                 return;
             }
-            if let Some(path)=self.saved.as_ref(){
+            if let Some((path,mail))=self.written.as_ref(){
                 card(TURQ,15).show(ui,|ui|{
                     ui.set_min_width(ui.available_width());
-                    ui.label(title("Новая книга сохранена и проверена",17.,MINT));
+                    ui.label(title("Книга и черновик проверены",17.,MINT));
                     ui.label(text(path.display().to_string(),14.,INK));
-                    ui.label(text("Данные и сверка находятся на отдельных листах. Исходный файл не изменён.",13.,INK));
+                    ui.label(text(mail.display().to_string(),14.,INK));
+                    ui.label(text("Отправки не было. Адресат не задан. Исходный файл не изменён.",13.,INK));
                     if key(ui,"Показать папку",false){
                         if let Some(folder)=path.parent(){
                             self.status=crate::local::folder(folder).err().unwrap_or_default();
                         }
                     }
                 });
+                return;
+            }
+            if let Some(report)=self.saved.as_mut(){
+                draft=report.ui(ui,&mut self.status);
                 return;
             }
             if let Some(file) = self.retry.as_ref() {
@@ -324,6 +332,10 @@ impl Sheet {
             self.start(&ctx, Action::Pick);
         } else if let Some((source, tab)) = change {
             self.start(&ctx, Action::Recheck(source, tab));
+        } else if draft {
+            if let Some(report) = self.saved.take() {
+                self.start(&ctx, Action::Draft(report));
+            }
         } else if save {
             if let Some(plan) = self.preview.take() {
                 self.start(&ctx, Action::Save(plan));

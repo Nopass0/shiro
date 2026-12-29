@@ -1,10 +1,110 @@
 //! Копия ровно одного локального CSV или XLSX. До повторной сверки записи нет.
+pub(crate) use super::letter::Letter;
 use super::*;
 
 const INPUT_LIMIT: u64 = 1024 * 1024;
 const OUTPUT_LIMIT: usize = 2 * 1024 * 1024;
 const FORMAT: &str = "Выбери непустой CSV или XLSX до 1 МиБ.";
 pub(crate) const FOLDER: &str = "Сверка Shiro";
+pub(crate) const AUDIT_LIMIT: usize = 64 * 1024;
+const DRAFT_LIMIT: usize = 3 * 1024 * 1024;
+const DRAFT_ERROR: &str = "Не удалось проверить письмо и вложение. Сверенная книга сохранена.";
+
+pub(crate) struct Published {
+    original: Snapshot,
+    book: Stamp,
+    message: Option<PathBuf>,
+}
+
+impl Published {
+    pub(crate) fn path(&self) -> PathBuf {
+        self.original.output()
+    }
+    pub(crate) fn destination(&self) -> Option<&Path> {
+        self.message.as_deref()
+    }
+    pub(crate) fn filename(details: bool) -> &'static str {
+        if details {
+            "Данные и сверка.xlsx"
+        } else {
+            "Сверка.xlsx"
+        }
+    }
+
+    pub(crate) fn save_draft(
+        &self,
+        letter: &Letter,
+        audit: &[u8],
+        details: bool,
+        stop: &Halt,
+        global: &Halt,
+    ) -> Result<PathBuf, String> {
+        stop.check()?;
+        global.check()?;
+        let destination = self.destination().ok_or(EXISTS)?;
+        let path = self.path();
+        let _guard = guard_dirs(parent(&path)?)?;
+        if parent(destination)? != parent(&path)?
+            || !letter.valid()
+            || audit.is_empty()
+            || audit.len() > AUDIT_LIMIT
+        {
+            return Err(DRAFT_ERROR.into());
+        }
+        let (mut original, stamp, _) = snapshot(&self.original.path, stop, INPUT_LIMIT)?;
+        let (mut book, book_stamp, bytes) = snapshot(&path, stop, OUTPUT_LIMIT as u64)?;
+        if stamp != self.original.stamp
+            || book_stamp != self.book
+            || stamp.file_id == book_stamp.file_id
+        {
+            return Err(CHANGED.into());
+        }
+        let name = Self::filename(details);
+        let attachment = if details { bytes.as_slice() } else { audit };
+        let data = letter.encode(name, attachment)?;
+        if !attachment.starts_with(b"PK\x03\x04") || data.len() > DRAFT_LIMIT {
+            return Err(DRAFT_ERROR.into());
+        }
+        let verify = |raw: &[u8]| {
+            if Letter::verify(raw, name, attachment).is_ok_and(|value| &value == letter) {
+                Ok(())
+            } else {
+                Err(String::from(DRAFT_ERROR))
+            }
+        };
+        verify(&data)?;
+        stop.check()?;
+        global.check()?;
+        write_exclusive(destination, |file| {
+            for chunk in data.chunks(65536) {
+                stop.check()?;
+                global.check()?;
+                file.write_all(chunk).map_err(|_| FAILED)?;
+            }
+            file.sync_all().map_err(|_| FAILED)?;
+            file.rewind().map_err(|_| FAILED)?;
+            let mut observed = Vec::with_capacity(data.len());
+            (&mut *file)
+                .take(DRAFT_LIMIT as u64 + 1)
+                .read_to_end(&mut observed)
+                .map_err(|_| FAILED)?;
+            if observed != data || [stamp.file_id, book_stamp.file_id].contains(&identity(file)?) {
+                return Err(DRAFT_ERROR.into());
+            }
+            verify(&observed)?;
+            if stream(&mut original, None, stop)? != stamp
+                || stream(&mut book, None, stop)? != book_stamp
+                || identity(&source(&self.original.path)?)? != stamp.file_id
+                || identity(&source(&path)?)? != book_stamp.file_id
+            {
+                return Err(CHANGED.into());
+            }
+            global.check()?;
+            stop.check()?;
+            Ok(destination.to_owned())
+        })
+    }
+}
 
 #[derive(Clone)]
 pub(crate) struct Snapshot {
@@ -13,11 +113,11 @@ pub(crate) struct Snapshot {
     kind: &'static str,
 }
 
-fn snapshot(path: &Path, halt: &Halt) -> Result<(File, Stamp, Vec<u8>), String> {
+fn snapshot(path: &Path, halt: &Halt, limit: u64) -> Result<(File, Stamp, Vec<u8>), String> {
     halt.check()?;
     let mut file = source(path)?;
     let m = file.metadata().map_err(|_| INVALID)?;
-    if !(1..=INPUT_LIMIT).contains(&m.len()) {
+    if !(1..=limit).contains(&m.len()) {
         return Err(FORMAT.into());
     }
     let expected = stream(&mut file, None, halt)?;
@@ -27,7 +127,7 @@ fn snapshot(path: &Path, halt: &Halt) -> Result<(File, Stamp, Vec<u8>), String> 
     file.rewind().map_err(|_| CHANGED)?;
     let mut data = Vec::with_capacity(expected.bytes as usize);
     (&mut file)
-        .take(INPUT_LIMIT + 1)
+        .take(limit + 1)
         .read_to_end(&mut data)
         .map_err(|_| CHANGED)?;
     if data.len() as u64 != expected.bytes
@@ -50,7 +150,7 @@ impl Snapshot {
         } else {
             return Err(FORMAT.into());
         };
-        let (_, stamp, data) = snapshot(&path, halt)?;
+        let (_, stamp, data) = snapshot(&path, halt, INPUT_LIMIT)?;
         Ok((Self { path, stamp, kind }, data))
     }
     pub(crate) fn kind(&self) -> &'static str {
@@ -72,20 +172,25 @@ impl Snapshot {
 
     pub(crate) fn read(&self, halt: &Halt) -> Result<Vec<u8>, String> {
         let _guard = guard_dirs(parent(&self.path)?)?;
-        let (_, stamp, data) = snapshot(&self.path, halt)?;
+        let (_, stamp, data) = snapshot(&self.path, halt, INPUT_LIMIT)?;
         if stamp != self.stamp {
             return Err(CHANGED.into());
         }
         Ok(data)
     }
 
-    pub(crate) fn save(&self, bytes: &[u8], stop: &Halt, global: &Halt) -> Result<PathBuf, String> {
+    pub(crate) fn save(
+        &self,
+        bytes: &[u8],
+        stop: &Halt,
+        global: &Halt,
+    ) -> Result<Published, String> {
         if bytes.is_empty() || bytes.len() > OUTPUT_LIMIT {
             return Err(FAILED.into());
         }
         global.check()?;
         let _source_folder = guard_dirs(parent(&self.path)?)?;
-        let (mut input, stamp, _) = snapshot(&self.path, stop)?;
+        let (mut input, stamp, _) = snapshot(&self.path, stop, INPUT_LIMIT)?;
         if stamp != self.stamp {
             return Err(CHANGED.into());
         }
@@ -100,6 +205,12 @@ impl Snapshot {
         }
         let _guard = guard_dirs(child)?;
         parent(&output)?;
+        // В имя письма не попадают ни исходное имя, ни имена листов.
+        let message = (1..=100)
+            .map(|n| child.join(format!("Черновик сверки {n:02}.eml")))
+            .find(|p| {
+                fs::symlink_metadata(p).is_err_and(|e| e.kind() == std::io::ErrorKind::NotFound)
+            });
         let expected: [u8; 32] = Sha256::digest(bytes).into();
         stop.check()?;
         global.check()?;
@@ -124,7 +235,11 @@ impl Snapshot {
             }
             global.check()?;
             stop.check()?;
-            Ok(output.clone())
+            Ok(Published {
+                original: self.clone(),
+                book: recorded,
+                message,
+            })
         })
     }
 }

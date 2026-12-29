@@ -1,0 +1,168 @@
+//! По умолчанию в письме только сводка выбранных столбцов.
+//! Редактирование не меняет вложения и исходную книгу.
+use super::*;
+use crate::theme::*;
+use egui::*;
+
+pub(super) struct Report {
+    pub(super) book: Published,
+    pub(super) audit: Vec<u8>,
+    pub(super) letter: Letter,
+    pub(super) details: bool,
+    preview: bool,
+    headers: Vec<String>,
+    rows: usize,
+    labels: Vec<String>,
+}
+
+fn line(c: &Column) -> String {
+    let remark = match c.state.as_str() {
+        "Расхождение" => format!("было {}, разница {}", c.before, c.delta),
+        "Нет итога" => "прежний итог отсутствовал".into(),
+        "Итог не число" => "прежний итог не удалось прочитать".into(),
+        "Совпало" => "итог совпадает".into(),
+        _ => "сумма строк".into(),
+    };
+    format!("{} — {} ({remark}).", c.name, c.total)
+}
+
+impl Report {
+    pub(super) fn new(
+        book: Published,
+        view: &Overview,
+        selected: &[usize],
+        audit: Vec<u8>,
+    ) -> Self {
+        let mut columns: Vec<_> = view
+            .columns
+            .iter()
+            .filter(|c| selected.contains(&c.index))
+            .collect();
+        columns.sort_by_key(|c| match c.state.as_str() {
+            "Расхождение" => 0,
+            "Итог не число" | "Нет итога" => 1,
+            _ => 2,
+        });
+        let labels = columns.iter().map(|c| c.name.clone()).collect();
+        let mut body = format!(
+            "Здравствуйте!\n\nВо вложении сводка по таблице. Строк данных — {}. Проверено столбцов — {}.\n",
+            view.row_count, columns.len()
+        );
+        if columns
+            .iter()
+            .any(|c| !c.delta.is_empty() && c.delta != "0,00")
+        {
+            body.push_str("Разница рассчитана как сумма строк минус прежний итог.\n");
+        }
+        body.push('\n');
+        for c in columns.iter().take(8) {
+            body.push_str(&line(c));
+            body.push('\n');
+        }
+        if columns.len() > 8 {
+            body.push_str("Остальные столбцы приведены на листе «Сверка».\n");
+        }
+        body.push_str("\nПожалуйста, проверьте результаты перед использованием.");
+        Self {
+            book,
+            audit,
+            letter: Letter {
+                subject: "Сверка итогов таблицы".into(),
+                body,
+            },
+            details: false,
+            preview: false,
+            headers: view.headers.clone(),
+            rows: view.row_count,
+            labels,
+        }
+    }
+
+    pub(super) fn write(&self, stop: &Halt, global: &Halt) -> Result<PathBuf, String> {
+        if !self.preview {
+            return Err("Открой предпросмотр письма и проверь вложение.".into());
+        }
+        self.book
+            .save_draft(&self.letter, &self.audit, self.details, stop, global)
+    }
+    pub(super) fn ui(&mut self, ui: &mut Ui, status: &mut String) -> bool {
+        let mut create = false;
+        card(TURQ, 13).show(ui, |ui| {
+            ui.set_min_width(ui.available_width());
+            ui.label(title("Новая книга сохранена и проверена", 17., MINT));
+            ui.label(text(self.book.path().display().to_string(), 14., INK));
+            ui.label(text(
+                "Данные и сверка находятся на отдельных листах. Исходный файл не изменён.",
+                13.,
+                INK,
+            ));
+            ui.horizontal_wrapped(|ui| {
+                if key(ui, "Показать папку", false) {
+                    if let Some(folder) = self.book.path().parent() {
+                        *status = crate::local::folder(folder).err().unwrap_or_default();
+                    }
+                }
+                if !self.preview
+                    && self.book.destination().is_some()
+                    && primary(ui, "Подготовить письмо")
+                {
+                    self.preview = true;
+                }
+            });
+        });
+        let Some(out) = self.book.destination() else {
+            ui.label(text(
+                "Нет свободного имени для черновика. Файлы в папке оставлены без изменений.",
+                13.,
+                AMBER,
+            ));
+            return false;
+        };
+        if !self.preview {
+            ui.label(text("Письмо можно сохранить в файл без адресата и отправки. Сначала покажу текст и состав вложения.",13.,MUTE));
+            return false;
+        }
+        ui.add_space(3.);
+        card(PANEL,12).show(ui,|ui| {
+            ui.set_min_width(ui.available_width());
+            ui.horizontal_wrapped(|ui| {
+                ui.label(title("Черновик письма",16.,INK));
+                badge(ui,"Без отправки",MINT,TURQ);
+                ui.label(text("Получатель не задан",13.,MUTE));
+            });
+            ui.add_space(3.);
+            ui.add(TextEdit::singleline(&mut self.letter.subject).desired_width(f32::INFINITY)
+                .hint_text("Тема письма").char_limit(125));
+            ui.add_space(3.);
+            ScrollArea::vertical().id_salt("mail-body").max_height(198.).auto_shrink([false,true]).show(ui,|ui|{
+                ui.add(TextEdit::multiline(&mut self.letter.body)
+                    .desired_width(f32::INFINITY).desired_rows(6).hint_text("Текст письма").char_limit(3000));
+            });
+            ui.add_space(4.);
+            ui.checkbox(&mut self.details,text("Включить весь обработанный лист",14.,INK));
+            let label=Published::filename(self.details);
+            if self.details {
+                ui.label(text(format!("Вложение «{label}» содержит сводку и все строки выбранного листа. Строк данных — {}. Включены даже неотмеченные столбцы.",self.rows),14.,AMBER));
+                ui.label(text(self.headers.join("  ·  "),13.,AMBER));
+            } else {
+                ui.label(text(format!("Вложение «{label}» содержит названия, суммы, расхождения и число значений. Без исходных строк."),14.,MINT));
+                ui.label(text(self.labels.join("  ·  "),13.,INK));
+            }
+            ui.label(text("Проверь текст и названия столбцов. Они могут содержать личные данные.",13.,MUTE));
+            ui.label(text(out.display().to_string(),13.,LILAC));
+            let valid=self.letter.valid();
+            if !valid {
+                ui.label(text("Введи тему и текст без управляющих символов.",13.,AMBER));
+            }
+            ui.horizontal_wrapped(|ui| {
+                create=ui.add_enabled_ui(valid,|ui|primary(ui,"Сохранить черновик EML")).inner;
+                if key(ui,"Свернуть",false) {
+                    self.preview=false;
+                    self.details=false;
+                    create=false;
+                }
+            });
+        });
+        create
+    }
+}

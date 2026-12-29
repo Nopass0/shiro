@@ -42,7 +42,7 @@ fn file_label(name: &str) -> String {
     out
 }
 #[derive(Default, Clone, PartialEq, Eq)]
-pub(super) struct Letter {
+pub(crate) struct Letter {
     pub subject: String,
     pub body: String,
 }
@@ -65,7 +65,11 @@ impl Letter {
         let mut out = format!("{HEAD}{}{PARTS}", subject(&self.subject));
         encode_lines(&mut out, self.body.replace('\n', "\r\n").as_bytes());
         out.push_str(ATTACH);
-        out.push_str("Content-Type: application/octet-stream\r\n");
+        if name.ends_with(".xlsx") {
+            out.push_str("Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet\r\n");
+        } else {
+            out.push_str("Content-Type: application/octet-stream\r\n");
+        }
         out.push_str(&format!(
             "Content-Disposition: attachment;\r\n filename*=UTF-8''{label}\r\n"
         ));

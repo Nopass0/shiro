@@ -37,7 +37,7 @@ fn sheet_creates_only_new_file_after_right_input() {
     assert_eq!(source.kind(), "csv");
     assert_eq!(source.path(), dir.file());
     assert!(!source.output().exists());
-    let out = source.save(b"PK book", &halt, &halt).unwrap();
+    let out = source.save(b"PK book", &halt, &halt).unwrap().path();
     assert_eq!(out, dir.0.join(FOLDER).join("Товар — сверка.xlsx"));
     assert_eq!(fs::read(dir.file()).unwrap(), b"X;Y\nA;12\n");
     assert_eq!(fs::read(&out).unwrap(), b"PK book");
@@ -86,4 +86,88 @@ fn sheet_refuses_output_folder_link() {
     symlink(&other.0, dir.0.join(FOLDER)).unwrap();
     assert!(s.save(b"PK book", &go, &go).is_err());
     assert_eq!(fs::read_dir(&other.0).unwrap().count(), 1);
+}
+
+fn draft_fixture(dir: &Fixture) -> (Published, Letter) {
+    let halt = Halt::default();
+    let report = dir.open().save(b"PK\x03\x04source", &halt, &halt).unwrap();
+    let letter = Letter {
+        subject: "Сверка итогов".into(),
+        body: "Десять заказов.".into(),
+    };
+    (report, letter)
+}
+
+#[test]
+fn sheet_draft_rechecks_both_files_and_stops() {
+    let post = |item: &Published, mail: &Letter, stop: &Halt, global: &Halt| {
+        item.save_draft(mail, b"PK\x03\x04summary", false, stop, global)
+    };
+    let go = Halt::default();
+    let stop = Halt::default();
+    stop.stop();
+    for changed in [false, true] {
+        let dir = Fixture::new();
+        let (item, letter) = draft_fixture(&dir);
+        assert!(post(&item, &letter, &stop, &go).is_err());
+        assert!(post(&item, &letter, &go, &stop).is_err());
+        assert!(!item.destination().unwrap().exists());
+        if changed {
+            fs::write(item.path(), b"PK\x03\x04edited").unwrap();
+        } else {
+            fs::write(dir.file(), b"X;Y\nA;13\n").unwrap();
+        }
+        assert!(post(&item, &letter, &go, &go).is_err());
+        assert!(!item.destination().unwrap().exists());
+    }
+}
+#[test]
+fn sheet_draft_no_name_leak_no_overwrite_and_explicit_full_book() {
+    let go = Halt::default();
+    for full in [false, true] {
+        let dir = Fixture::new();
+        let (item, letter) = draft_fixture(&dir);
+        let audit = b"PK\x03\x04summary";
+        let path = item.save_draft(&letter, audit, full, &go, &go).unwrap();
+        assert_eq!(path.file_name().unwrap(), "Черновик сверки 01.eml");
+        let bytes = fs::read(&path).unwrap();
+        let name = Published::filename(full);
+        let attachment: &[u8] = if full { b"PK\x03\x04source" } else { audit };
+        let parsed = Letter::verify(&bytes, name, attachment).unwrap();
+        assert!(parsed == letter);
+        assert!(!parsed.body.contains("Товар"));
+        let raw = std::str::from_utf8(&bytes).unwrap();
+        assert!(raw.contains("X-Unsent: 1\r\n"));
+        assert!(raw.contains(
+            "Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet\r\n"
+        ));
+        for extra in [
+            "To:",
+            "Bcc:",
+            "Cc:",
+            "From:",
+            "Message-ID:",
+            "Date:",
+            "Товар",
+            "shiro-sheet-",
+        ] {
+            assert!(!raw.contains(extra));
+        }
+        assert!(item.save_draft(&letter, audit, !full, &go, &go).is_err());
+        assert_eq!(fs::read(&path).unwrap(), bytes);
+    }
+}
+#[test]
+fn sheet_draft_rejects_header_injection_and_unexpected_payload() {
+    let go = Halt::default();
+    let dir = Fixture::new();
+    let (item, mut letter) = draft_fixture(&dir);
+    for data in [vec![1; 10], vec![1; AUDIT_LIMIT + 1]] {
+        assert!(item.save_draft(&letter, &data, false, &go, &go).is_err());
+    }
+    letter.subject = "Тест\r\nBcc: nobody@example.invalid".into();
+    assert!(item
+        .save_draft(&letter, b"PK\x03\x04summary", false, &go, &go)
+        .is_err());
+    assert!(!item.destination().unwrap().exists());
 }
