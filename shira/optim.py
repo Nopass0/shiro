@@ -84,7 +84,7 @@ class ShiraStep(Optimizer):
                 gg = g.square()
                 row = s["row"].lerp_(gg.mean(1, True), 1 - b2)
                 col = s["col"].lerp_(gg.mean(0, True), 1 - b2)
-                # Unbiased separable variance estimate. One-row tensors are exact.
+                # Factored approximation with EMA bias correction. Exact for one row.
                 var = (row * col) / (row.mean().clamp_min(1e-30) * (1 - b2 ** s["t"]))
                 a = (g / (var.sqrt() + eps)).clamp_(-4.0, 4.0)
                 m = s["m"].float().lerp_(a, 1 - b1)

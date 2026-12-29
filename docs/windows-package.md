@@ -42,7 +42,7 @@ cargo build --release --locked --offline --target x86_64-pc-windows-gnullvm
 Укажите ещё не существующие выходные пути. Ранее собранные папки не обновляются. Упаковщик сначала создаёт временное дерево, проверяет его и только затем перемещает целиком на указанное место. Стандартный режим копирует исходные файлы независимо.
 
 ~~~sh
-.venv/bin/python -m scripts.package_windows --output dist/full/Shiro --nano runs/fast --zip dist/Shiro-win-x64.zip
+.venv/bin/python -m scripts.package_windows --output dist/full/Shiro --mel runs/mel90 --blocks dist/Shiro/ShiroBlocks.exe --needle dist/Shiro/ShiroNeedle.exe --blocks-assets dist/Shiro/practice --office --zip dist/Shiro-win-x64.zip
 .venv/bin/python -m scripts.package_windows --verify dist/full/Shiro
 .venv/bin/python -m scripts.package_windows --verify dist/Shiro-win-x64.zip
 ~~~
@@ -61,7 +61,7 @@ Get-FileHash -Algorithm SHA256 -LiteralPath .\Shiro-win-x64.zip
 Для точного повтора сборки с теми же исходными файлами укажите её `SOURCES.json`. Изменение EXE, скрипта, текстов, аудиоклипов, моделей или выбранного состава приведёт к ошибке. ZIP использует фиксированные дату, порядок файлов и права доступа. Для побайтного совпадения архивов используйте те же версии Python и zlib. Воспроизводимость относится к упаковке уже готового EXE и весов. Пересборка самого EXE и повторное обучение проверяются отдельно.
 
 ~~~sh
-.venv/bin/python -m scripts.package_windows --output runs/repeat/Shiro --nano runs/fast --locked dist/full/Shiro/SOURCES.json
+.venv/bin/python -m scripts.package_windows --output runs/repeat/Shiro --mel runs/mel90 --blocks dist/Shiro/ShiroBlocks.exe --needle dist/Shiro/ShiroNeedle.exe --blocks-assets dist/Shiro/practice --office --locked dist/full/Shiro/SOURCES.json
 ~~~
 
 ## Lite и отдельная языковая модель
@@ -78,11 +78,15 @@ Get-FileHash -Algorithm SHA256 -LiteralPath .\Shiro-win-x64.zip
 
 Добавьте к основной команде `--blocks runs/blocks/ShiroBlocks.exe` для установки подготовленного x64 PE рядом с `Shiro.exe`. Для готовых демонстрационных изображений можно добавить `--blocks-assets ПАПКА`. В `practice/` попадут только файлы с именами от `photo01.bmp` до `photo99.bmp` и непустой `CREDITS.txt` в UTF-8. Допускается несжатый BMP 288 × 288, 24 бита на пиксель, стандартный заголовок в 54 байта. Проверьте права и атрибуцию каждого снимка. Контрольные суммы охватывают изображения, приложение и файл с указанием авторов. Без этих параметров учебное приложение и фотографии не добавляются.
 
-## Основной вариант с Nano и облегчённый с VITS
+## Голос в текущей сборке
+
+Полная и Lite используют один [локальный потоковый синтез cl15](cl15.md). Перед сборкой подготовьте папку для `--mel runs/mel90` по [описанию экспорта](mel-export.md), соберите дополнительные приложения и подготовьте офисные данные. Параметр `--lite` исключает большой GGUF для свободного диалога. Он не меняет выбранную акустическую модель. Точные имена и контрольные суммы включённых файлов есть в поставке.
+
+## Исследовательские варианты с Nano и VITS
 
 Переносимый экспорт для процессоров без VNNI и измерения поточной выдачи описаны в [проверке Nano на CPU](nano-accel.md). Для него используется `scripts.nano_export --shared`.
 
-Для основной поставки явно укажите `--nano runs/fast`. VITS сохранится как запасной вариант. Без флага упаковывается только VITS. Флаг `--lite` управляет языковой моделью независимо от выбора голоса. Каталог Nano должен содержать `global.onnx`, `local.onnx`, `codec16.onnx`, `tokenizer.model` и `tables.npz`. В пакет попадают ровно эти пять файлов в `base/nano`. Подпапки, ссылки, непредусмотренные таблицы NPZ и посторонние файлы отклоняются. Тестовые файлы вида `demo*.wav` игнорируются. Словарь и декодер дополнительно проверяются по зафиксированным SHA-256. При замене экспорта проверяйте также содержимое таблицы `ref`. В ней находится закодированный акустический образец, который следует считать данными голоса.
+Для эксперимента с Nano укажите `--nano runs/fast`. VITS сохранится как запасной вариант. Без параметров `--mel` и `--nano` упаковывается только VITS. Флаг `--lite` управляет языковой моделью независимо от выбора голоса. Каталог Nano должен содержать `global.onnx`, `local.onnx`, `codec16.onnx`, `tokenizer.model` и `tables.npz`. В пакет попадают ровно эти пять файлов в `base/nano`. Подпапки, ссылки, непредусмотренные таблицы NPZ и посторонние файлы отклоняются. Тестовые файлы вида `demo*.wav` игнорируются. Словарь и декодер дополнительно проверяются по зафиксированным SHA-256. При замене экспорта проверяйте также содержимое таблицы `ref`. В ней находится закодированный акустический образец, который следует считать данными голоса.
 
 ~~~sh
 .venv/bin/python -m scripts.package_windows --output dist/speech/Shiro --nano runs/fast
