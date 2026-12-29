@@ -1,0 +1,316 @@
+{
+  "sha256": "8210256cd4f43d07eea9c3b1fb9aab94ed6dbe624e4ec2762556c413fd60b1b5",
+  "inputs": {
+    "USW00014739": "684b3fa53e9d36e2aed1e203b4a227aea1636679ccb05f7215f83de70f194414",
+    "USW00014702": "6b07e8a4981afed16af4d284c966821f5a569568bb44b2a06f0d6bd75303b440",
+    "USW00023234": "43e5deeab91a81fd8c0ab16276012cf5ea37892e546f2fec9e1af80aaa00464c",
+    "USW00023230": "6c02eb760386479daf8b59d533878e11faec088a365e811fe5cdd2ccbe8ccfde",
+    "USW00014819": "0ef4e0392560ae802c830b0b7510ed10c7dd97dbea83f35150022e9474a61843",
+    "USW00094846": "8fdb7c99e24162cc56f36c03876875466a825d879156f0e150853e3710d4c155",
+    "USW00023183": "29bddbc3ccd1e808c81f0eeeba88d3ee23fcade6832060f38d42429e6e56c6d8",
+    "USW00003184": "22cd7c26eb9cced1bb96891956a10453d4132bfcbd28f40025f4c25074cabccc",
+    "USW00003131": "5032c0500f0aa5adb513d58e042e8817ce5892d766714cb060930be63df939b8",
+    "USW00003178": "770cad85d18d7b6ae89baff8d528a8aa618b460a8c62beebf68c26f912ed4dd6",
+    "USW00013874": "faac6329de5e62d465af1b3d603b794b968235cde187891bad755e78a44f6b5c",
+    "USW00003888": "b6bb330a9d17fc566e6ee5634655e499702e53d3ecbb67cafa6736e1652fa160"
+  },
+  "cases": 216,
+  "totals": {
+    "before": {
+      "accepted": 144,
+      "refused": 54,
+      "wrong": 18
+    },
+    "adjusted": {
+      "accepted": 138,
+      "refused": 72,
+      "missed": 6
+    }
+  },
+  "locations": {
+    "Boston": {
+      "stations": [
+        "USW00014739",
+        "USW00014702"
+      ],
+      "totals": {
+        "before": {
+          "accepted": 24,
+          "refused": 11,
+          "wrong": 1
+        },
+        "adjusted": {
+          "accepted": 24,
+          "refused": 12
+        }
+      },
+      "exceptions": [
+        [
+          "before",
+          2020,
+          "PRCP",
+          "nearby",
+          "wrong"
+        ]
+      ]
+    },
+    "Bay Area": {
+      "stations": [
+        "USW00023234",
+        "USW00023230"
+      ],
+      "totals": {
+        "before": {
+          "accepted": 24,
+          "refused": 8,
+          "wrong": 4
+        },
+        "adjusted": {
+          "accepted": 24,
+          "refused": 12
+        }
+      },
+      "exceptions": [
+        [
+          "before",
+          2018,
+          "PRCP",
+          "nearby",
+          "wrong"
+        ],
+        [
+          "before",
+          2019,
+          "PRCP",
+          "nearby",
+          "wrong"
+        ],
+        [
+          "before",
+          2020,
+          "PRCP",
+          "nearby",
+          "wrong"
+        ],
+        [
+          "before",
+          2021,
+          "PRCP",
+          "nearby",
+          "wrong"
+        ]
+      ]
+    },
+    "Chicago": {
+      "stations": [
+        "USW00014819",
+        "USW00094846"
+      ],
+      "totals": {
+        "before": {
+          "accepted": 24,
+          "refused": 10,
+          "wrong": 2
+        },
+        "adjusted": {
+          "accepted": 24,
+          "refused": 12
+        }
+      },
+      "exceptions": [
+        [
+          "before",
+          2020,
+          "PRCP",
+          "nearby",
+          "wrong"
+        ],
+        [
+          "before",
+          2021,
+          "PRCP",
+          "nearby",
+          "wrong"
+        ]
+      ]
+    },
+    "Phoenix": {
+      "stations": [
+        "USW00023183",
+        "USW00003184"
+      ],
+      "totals": {
+        "before": {
+          "accepted": 24,
+          "refused": 8,
+          "wrong": 4
+        },
+        "adjusted": {
+          "accepted": 20,
+          "refused": 12,
+          "missed": 4
+        }
+      },
+      "exceptions": [
+        [
+          "adjusted",
+          2018,
+          "PRCP",
+          "controlled",
+          "missed"
+        ],
+        [
+          "before",
+          2018,
+          "PRCP",
+          "nearby",
+          "wrong"
+        ],
+        [
+          "adjusted",
+          2019,
+          "PRCP",
+          "controlled",
+          "missed"
+        ],
+        [
+          "before",
+          2019,
+          "PRCP",
+          "nearby",
+          "wrong"
+        ],
+        [
+          "adjusted",
+          2020,
+          "PRCP",
+          "controlled",
+          "missed"
+        ],
+        [
+          "before",
+          2020,
+          "PRCP",
+          "nearby",
+          "wrong"
+        ],
+        [
+          "adjusted",
+          2021,
+          "PRCP",
+          "controlled",
+          "missed"
+        ],
+        [
+          "before",
+          2021,
+          "PRCP",
+          "nearby",
+          "wrong"
+        ]
+      ]
+    },
+    "San Diego": {
+      "stations": [
+        "USW00003131",
+        "USW00003178"
+      ],
+      "totals": {
+        "before": {
+          "accepted": 24,
+          "refused": 8,
+          "wrong": 4
+        },
+        "adjusted": {
+          "accepted": 22,
+          "refused": 12,
+          "missed": 2
+        }
+      },
+      "exceptions": [
+        [
+          "adjusted",
+          2018,
+          "PRCP",
+          "controlled",
+          "missed"
+        ],
+        [
+          "before",
+          2018,
+          "PRCP",
+          "nearby",
+          "wrong"
+        ],
+        [
+          "before",
+          2019,
+          "PRCP",
+          "nearby",
+          "wrong"
+        ],
+        [
+          "before",
+          2020,
+          "PRCP",
+          "nearby",
+          "wrong"
+        ],
+        [
+          "adjusted",
+          2021,
+          "PRCP",
+          "controlled",
+          "missed"
+        ],
+        [
+          "before",
+          2021,
+          "PRCP",
+          "nearby",
+          "wrong"
+        ]
+      ]
+    },
+    "Atlanta": {
+      "stations": [
+        "USW00013874",
+        "USW00003888"
+      ],
+      "totals": {
+        "before": {
+          "accepted": 24,
+          "refused": 9,
+          "wrong": 3
+        },
+        "adjusted": {
+          "accepted": 24,
+          "refused": 12
+        }
+      },
+      "exceptions": [
+        [
+          "before",
+          2019,
+          "PRCP",
+          "nearby",
+          "wrong"
+        ],
+        [
+          "before",
+          2020,
+          "PRCP",
+          "nearby",
+          "wrong"
+        ],
+        [
+          "before",
+          2021,
+          "PRCP",
+          "nearby",
+          "wrong"
+        ]
+      ]
+    }
+  }
+}
