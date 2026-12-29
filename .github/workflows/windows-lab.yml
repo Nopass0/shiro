@@ -62,7 +62,7 @@ jobs:
   office_decision:
     if: inputs.suite == 'office_decision'
     runs-on: windows-2025
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
@@ -116,6 +116,25 @@ jobs:
         with:
           name: office-app
           path: staging/office-app/**
+          if-no-files-found: error
+          retention-days: 3
+      - name: Choose 28 practice goals in the client and audit generated files
+        if: success() || failure()
+        env:
+          SHIRO_OFFICE_GOALS: '1'
+          SHIRO_GOAL_SEED: '1287135431'
+        run: |
+          cargo test --quiet --locked --bin shiro automatic_practice_is_visible_opt_in -- --test-threads=1 --nocapture
+          if ($LASTEXITCODE -ne 0) { throw 'Goal controls unavailable' }
+          cargo test --quiet --locked --bin shiro office_practice_goals -- --ignored --test-threads=1 --nocapture
+          if ($LASTEXITCODE -ne 0) { throw 'Practice goals failed' }
+          & .\.venv\Scripts\python.exe -B -m bench.office_goals_verify staging/office-goals --seed $env:SHIRO_GOAL_SEED
+      - name: Save decisions for each goal and local outputs
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: office-goals
+          path: staging/office-goals/**
           if-no-files-found: error
           retention-days: 3
   pilot:

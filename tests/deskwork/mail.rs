@@ -19,6 +19,8 @@ use std::{fs, sync::Arc};
 mod decision;
 #[path = "mail/envelope.rs"]
 mod envelope;
+#[path = "mail/goals.rs"]
+mod goals;
 #[path = "mail/paint.rs"]
 mod paint;
 #[path = "mail/transfer.rs"]

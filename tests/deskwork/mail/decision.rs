@@ -166,9 +166,14 @@ pub(super) fn run(mut lab: Lab, receipt: Download, message: Vec<u8>) {
 
 // Проверяем обычный, поставляемый с клиентом режим. Никаких команд после
 // разрешения на одну цель. Стенд записывает готовые кадры внешнего окна.
-pub(super) fn app(mut lab: Lab, receipt: Download, message: Vec<u8>) {
+pub(super) fn app(lab: Lab, receipt: Download, message: Vec<u8>) {
+    app_goal(lab, receipt, message, MAIN);
+}
+
+pub(super) fn app_goal(mut lab: Lab, receipt: Download, message: Vec<u8>, goal: Goal) {
     let start = Instant::now();
-    lab.log("goal", json!(MAIN));
+    lab.log("goal", json!(goal));
+    let expected = (7 ^ goal.0).count_ones() as u8 + 2 + 2 * (goal.1 as u8 + goal.2 as u8);
     let mut n = 0;
     loop {
         assert!(
@@ -184,11 +189,13 @@ pub(super) fn app(mut lab: Lab, receipt: Download, message: Vec<u8>) {
             .expect("Нужен переход в учебную панель");
         let (step, answer, status, png) = panel.observed();
         if !panel.active() {
-            assert_eq!(step, 7, "{status}");
-            assert!(
-                status.starts_with("Книга и черновик проверены."),
-                "{status}"
-            );
+            assert_eq!(step, expected, "{status}");
+            let prefix = if goal.2 {
+                "Книга и черновик проверены."
+            } else {
+                "Книга проверена."
+            };
+            assert!(status.starts_with(prefix), "{status}");
             lab.save_frame("finished", vec![]);
             break;
         }
@@ -206,22 +213,27 @@ pub(super) fn app(mut lab: Lab, receipt: Download, message: Vec<u8>) {
         }
         thread::sleep(Duration::from_millis(25));
     }
-    assert_eq!(n, 7);
+    assert_eq!(n, expected);
     assert_eq!(fs::read(&receipt.path).unwrap(), message);
     let folder = receipt.path.with_file_name(crate::file_copy::sheet::FOLDER);
-    assert_eq!(fs::read_dir(&folder).unwrap().count(), 2);
+    assert_eq!(
+        fs::read_dir(&folder).unwrap().count(),
+        1 + usize::from(goal.2)
+    );
     envelope::copy_checked(
         &folder.join("Вложение — сверка 01.xlsx"),
         &lab.scene.join("Новая книга.xlsx"),
         2 << 20,
     );
-    envelope::copy_checked(
-        &folder.join("Черновик сверки 01.eml"),
-        &lab.scene.join("Новый черновик.eml"),
-        1 << 20,
-    );
+    if goal.2 {
+        envelope::copy_checked(
+            &folder.join("Черновик сверки 01.eml"),
+            &lab.scene.join("Новый черновик.eml"),
+            1 << 20,
+        );
+    }
     lab.log(
         "checked",
-        json!({"source_unchanged":true,"embedded":true,"user_inputs":0}),
+        json!({"source_unchanged":true,"embedded":goal.2,"user_inputs":0}),
     );
 }

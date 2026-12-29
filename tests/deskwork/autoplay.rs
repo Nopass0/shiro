@@ -6,6 +6,20 @@ use std::fs;
 // Создаём одноразовые учебные вложения через генератор теста, вне policy.
 // Данные на вход поступают точно так же, как после скачивания из Edge.
 fn temporary(seed: u32, goal: Goal) -> (Fixture, Task) {
+    let (dir, file) = sample_download(seed);
+    (
+        dir,
+        Task {
+            root: root(),
+            file,
+            goal,
+            cancel: Halt::default(),
+            global: Halt::default(),
+        },
+    )
+}
+
+pub(in crate::deskwork::sheet) fn sample_download(seed: u32) -> (Fixture, Download) {
     let dir = Fixture::new();
     let path = dir.first().with_file_name("Загруженный черновик.eml");
     let root = root();
@@ -30,16 +44,7 @@ sys.stdout.buffer.write(draft(case.last_approved(),"Приложены резу�
     );
     let digest = crate::local::sha256_hex(Sha256::digest(&out.stdout).into());
     fs::write(&path, &out.stdout).unwrap();
-    (
-        dir,
-        Task {
-            root,
-            file: Download { path, digest },
-            goal,
-            cancel: Halt::default(),
-            global: Halt::default(),
-        },
-    )
+    (dir, Download { path, digest })
 }
 
 fn answer(page: &str, action: usize, read: bool, mask: u8) -> Answer {
@@ -58,19 +63,19 @@ fn answer(page: &str, action: usize, read: bool, mask: u8) -> Answer {
 
 #[test]
 fn guard_matches_only_requested_outputs_and_fields() {
-    assert!(!allowed(&answer("table", 6, false, 5), Goal::Review));
-    assert!(!allowed(&answer("table", 6, true, 7), Goal::Review));
-    assert!(allowed(&answer("table", 6, true, 5), Goal::Review));
-    assert!(!allowed(&answer("table", 3, true, 5), Goal::Review));
-    assert!(allowed(&answer("table", 4, true, 7), Goal::Review));
-    assert!(!allowed(&answer("table", 4, true, 7), Goal::Book));
-    assert!(!allowed(&answer("book", 7, false, 0), Goal::Book));
-    assert!(!allowed(&answer("letter", 8, false, 0), Goal::Book));
-    assert!(!allowed(&answer("saved", 0, true, 0), Goal::Book));
-    assert!(allowed(&answer("book", 0, false, 0), Goal::Book));
-    assert!(!allowed(&answer("book", 0, true, 0), Goal::Amount));
-    assert!(allowed(&answer("saved", 0, true, 0), Goal::Amount));
-    assert!(!allowed(&answer("unknown", 10, true, 0), Goal::Review));
+    assert!(!allowed(&answer("table", 6, false, 5), Goal::REVIEW));
+    assert!(!allowed(&answer("table", 6, true, 7), Goal::REVIEW));
+    assert!(allowed(&answer("table", 6, true, 5), Goal::REVIEW));
+    assert!(!allowed(&answer("table", 3, true, 5), Goal::REVIEW));
+    assert!(allowed(&answer("table", 4, true, 7), Goal::REVIEW));
+    assert!(!allowed(&answer("table", 4, true, 7), Goal::BOOK));
+    assert!(!allowed(&answer("book", 7, false, 0), Goal::BOOK));
+    assert!(!allowed(&answer("letter", 8, false, 0), Goal::BOOK));
+    assert!(!allowed(&answer("saved", 0, true, 0), Goal::BOOK));
+    assert!(allowed(&answer("book", 0, false, 0), Goal::BOOK));
+    assert!(!allowed(&answer("book", 0, true, 0), Goal::AMOUNT));
+    assert!(allowed(&answer("saved", 0, true, 0), Goal::AMOUNT));
+    assert!(!allowed(&answer("unknown", 10, true, 0), Goal::REVIEW));
     let path = Path::new("private").join("file.xlsx");
     assert_eq!(draft::shown(&path, true), "file.xlsx");
     assert_eq!(draft::shown(&path, false), path.display().to_string());
@@ -91,9 +96,9 @@ fn private_panel_has_no_picker_or_drop_action() {
 #[ignore = "Нужен локальный CPU runtime и учебные веса."]
 fn rehearsal_closed_goals() {
     for (goal, seed) in [
-        (Goal::Review, 419956091),
-        (Goal::Book, 501827329),
-        (Goal::Amount, 812617228),
+        (Goal::REVIEW, 419956091),
+        (Goal::BOOK, 501827329),
+        (Goal::AMOUNT, 812617228),
     ] {
         let (_dir, task) = temporary(seed, goal);
         let original = fs::read(&task.file.path).unwrap();
@@ -114,21 +119,20 @@ fn rehearsal_closed_goals() {
             .unwrap()
             .map(|v| v.unwrap().path())
             .collect();
-        assert_eq!(files.len(), if goal == Goal::Book { 1 } else { 2 });
+        assert_eq!(files.len(), if goal == Goal::BOOK { 1 } else { 2 });
         assert_eq!(
             files
                 .iter()
                 .any(|f| f.extension().is_some_and(|e| e == "eml")),
-            goal != Goal::Book
+            goal != Goal::BOOK
         );
         assert_eq!(chosen.last(), Some(&0));
+        let (mask, inspect, mail) = goal.tokens();
+        // Одно сохранение и завершение. Каждая правка требует одного нажатия,
+        // просмотр документа и создание черновика добавляют по два.
         assert_eq!(
             chosen.len(),
-            match goal {
-                Goal::Review => 7,
-                Goal::Book => 3,
-                Goal::Amount => 8,
-            }
+            (7 ^ mask).count_ones() as usize + 2 + 2 * (inspect as usize + mail as usize)
         );
         assert_eq!(fs::read(&task.file.path).unwrap(), original);
     }
@@ -138,7 +142,7 @@ fn rehearsal_closed_goals() {
 #[ignore = "Нужен локальный CPU runtime и учебные веса."]
 fn rehearsal_rechecks_permission_before_write() {
     for revoke in [0, 1, 2, 3] {
-        let (_dir, task) = temporary(801956027, Goal::Book);
+        let (_dir, task) = temporary(801956027, Goal::BOOK);
         let output = task
             .file
             .path

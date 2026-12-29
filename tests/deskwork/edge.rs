@@ -149,7 +149,7 @@ fn edge_desktop_full_and_cancel() {
         session.rapid = rapid;
         session.guided = guided;
         session.automatic = rehearsal;
-        session.target = Goal::Review;
+        session.target = Goal::REVIEW;
         session.expanded = true;
         if let Ok(seed) = std::env::var("SHIRO_ENVELOPE_SEED") {
             session.seed = seed.parse().unwrap();
@@ -301,15 +301,15 @@ fn guided_followup_is_opt_in_and_consumed_before_access() {
     assert!(valid.follow_up(true).is_some());
     assert!(!valid.expanded && valid.follow_up(true).is_none());
     let mut auto = fresh();
-    auto.once = Some(Goal::Book);
-    assert_eq!(auto.follow_up(true).unwrap().1, Some(Goal::Book));
+    auto.once = Some(Goal::BOOK);
+    assert_eq!(auto.follow_up(true).unwrap().1, Some(Goal::BOOK));
     assert!(auto.once.is_none() && auto.follow_up(true).is_none());
     let mut revoke = fresh();
-    revoke.once = Some(Goal::Amount);
+    revoke.once = Some(Goal::AMOUNT);
     assert!(revoke.follow_up(false).is_none() && revoke.once.is_none());
     assert!(revoke.follow_up(true).is_none());
     let mut cancel = fresh();
-    cancel.once = Some(Goal::Review);
+    cancel.once = Some(Goal::REVIEW);
     cancel.automatic = true;
     cancel.stop();
     assert!(!cancel.automatic && cancel.once.is_none() && cancel.follow_up(true).is_none());
@@ -355,14 +355,34 @@ fn automatic_practice_is_visible_opt_in_and_single_use_in_compact_window() {
         click(&ctx, &mut app, size, text_rect(&first, agreement).center());
         assert!(app.work.edge.automatic && !app.work.edge.guided);
         let visible = draw(&ctx, &mut app, size, vec![]);
-        for label in [agreement, Goal::Review.name(), "Запустить в Edge"] {
+        for label in [
+            agreement,
+            Goal::REVIEW.name().as_str(),
+            Goal::INSPECT,
+            Goal::MAIL,
+            "Запустить в Edge",
+            "Заказы",
+            "Объём",
+            "Сумма, ₽",
+        ] {
             let r = text_rect(&visible, label);
             assert!(
                 r.right() < size.x - 16. && r.bottom() < size.y - 16.,
                 "{r:?}"
             );
         }
-        click(&ctx, &mut app, size, text_rect(&visible, guided).center());
+        // При попытке снять единственную отметку остаётся допустимая цель.
+        for label in ["Сумма, ₽", "Заказы", Goal::INSPECT, Goal::MAIL] {
+            let out = draw(&ctx, &mut app, size, vec![]);
+            click(&ctx, &mut app, size, text_rect(&out, label).center());
+        }
+        assert_eq!(
+            app.work.edge.selected_goal().unwrap().tokens(),
+            (1, false, false)
+        );
+        let choice = draw(&ctx, &mut app, size, vec![]);
+        text_rect(&choice, "Только заказы · только книга");
+        click(&ctx, &mut app, size, text_rect(&choice, guided).center());
         assert!(!app.work.edge.automatic && app.work.edge.guided);
         let changed = draw(&ctx, &mut app, size, vec![]);
         click(

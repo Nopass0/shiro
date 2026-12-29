@@ -409,6 +409,9 @@ impl Default for Practice {
     }
 }
 impl Practice {
+    pub(super) fn selected_goal(&self) -> Option<Goal> {
+        (self.automatic && !self.guided).then_some(self.target)
+    }
     pub(super) fn attach(&mut self, root: &Path, halt: &Halt) {
         if self.job.is_none() {
             if self.root != root {
@@ -453,7 +456,7 @@ impl Practice {
             self.halt.clone(),
             ctx.clone(),
         );
-        self.once = (self.active() && self.automatic && !self.guided).then_some(self.target);
+        self.once = self.selected_goal().filter(|_| self.active());
         self.continue_once = self.active() && (self.guided || self.once.is_some());
         self.guided = false;
         self.automatic = false;
@@ -660,10 +663,7 @@ impl Practice {
                             self.guided=false;
                         }
                         if self.automatic{
-                            ComboBox::from_id_salt("practice-goal").selected_text(self.target.name()).show_ui(ui,|ui|{
-                                for goal in Goal::ALL{ui.selectable_value(&mut self.target,goal,goal.name());}
-                            });
-                            ui.label(text("Только в следующем сеансе. После Edge Ши́ро сама будет нажимать кнопки в своей учебной панели. Остановка по F9. Другие файлы не открываются.",13.,INK));
+                            self.target.controls(ui);
                         }
                     }else{self.automatic=false;}
                 }

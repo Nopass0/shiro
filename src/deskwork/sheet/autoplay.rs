@@ -18,31 +18,8 @@ const BLOCKED: &str = "Не удалось однозначно подтверд
 const UNAVAILABLE: &str = "Учебный модуль не ответил. Проверь, полностью ли распакована сборка.";
 const STOP: &str = "Сеанс остановлен. Уже сохранённые файлы остались в учебной папке.";
 
-#[derive(Debug, Default, Clone, Copy, PartialEq)]
-pub(in crate::deskwork) enum Goal {
-    #[default]
-    Review,
-    Book,
-    Amount,
-}
-
-impl Goal {
-    pub(in crate::deskwork) const ALL: [Goal; 3] = [Goal::Review, Goal::Book, Goal::Amount];
-    pub(in crate::deskwork) fn name(self) -> &'static str {
-        match self {
-            Self::Review => "Заказы и сумма · книга и черновик",
-            Self::Book => "Заказы и объём · только книга",
-            Self::Amount => "Только сумма · книга и черновик",
-        }
-    }
-    fn tokens(self) -> (u8, bool, bool) {
-        match self {
-            Self::Review => (5, true, true),
-            Self::Book => (3, false, false),
-            Self::Amount => (4, true, true),
-        }
-    }
-}
+mod goal;
+pub(in crate::deskwork) use goal::Goal;
 
 fn receive<T>(rx: &Receiver<T>, check: impl Fn() -> Result<(), String>) -> Result<T, String> {
     let start = Instant::now();
@@ -241,3 +218,5 @@ fn allowed(a: &Answer, goal: Goal) -> bool {
 #[cfg(test)]
 #[path = "../../../tests/deskwork/autoplay.rs"]
 mod tests;
+#[cfg(test)]
+pub(super) use tests::sample_download;

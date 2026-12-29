@@ -144,7 +144,7 @@ impl Preview {
             self.status = match done {
                 Ok(book) => {
                     self.folder = book.parent().map(Path::to_owned);
-                    if self.goal == Goal::Book {
+                    if !self.goal.tokens().2 {
                         "Книга проверена. Дополнительный черновик не создавался."
                     } else {
                         "Книга и черновик проверены. В черновике только сводка, получателя нет."

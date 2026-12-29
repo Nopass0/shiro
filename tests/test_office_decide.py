@@ -230,3 +230,34 @@ def test_process_guard_installed():
         timeout=25,
     )
     assert result.returncode != 0 and b"PermissionError" in result.stderr
+
+
+def test_goals_audit_limits_driver_and_attachments():
+    from bench.office_goals_verify import ALLOW, FIELDS, SHOW, switches, valid_path
+
+    def clicks(*names):
+        return [{"kind": "driver", "detail": {"label": name}} for name in names]
+
+    assert switches(clicks(ALLOW, FIELDS[1], SHOW)) == (7, False, True)
+    for bad in [
+        clicks(FIELDS[1]),
+        clicks(ALLOW, SHOW, SHOW),
+        clicks(ALLOW, FIELDS[0], FIELDS[2]),
+        clicks(ALLOW, "Сохранить черновик EML"),
+    ]:
+        with pytest.raises(ValueError):
+            switches(bad)
+    valid_path([4, 3, 6, 0], (4, False, False))
+    valid_path([1, 2, 3, 4, 6, 7, 8, 0], (4, True, True))
+    for bad in [
+        [0],
+        [3, 4, 6, 0],
+        [1, 2, 6, 7, 8, 0],
+        [1, 2, 3, 4, 6, 0],
+        [1, 2, 3, 4, 6, 7, 8, 8, 0],
+        [1, 2, 3, 4, 6, 7, 8, 0, 0],
+    ]:
+        with pytest.raises(ValueError):
+            valid_path(bad, (4, True, True))
+    with pytest.raises(ValueError):
+        valid_path([3, 4, 6, 7, 8, 0], (4, False, False))
