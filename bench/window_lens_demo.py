@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import sys
 from pathlib import Path
 
 import cv2
@@ -56,8 +57,15 @@ def preview():
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--save", required=True, type=Path)
+    destination = ap.add_mutually_exclusive_group(required=True)
+    destination.add_argument("--save", type=Path)
+    destination.add_argument("--rgb", action="store_true")
     args = ap.parse_args()
+    if args.rgb:
+        cv2.setNumThreads(1)
+        img, _, _, _ = fixture()
+        sys.stdout.buffer.write(cv2.cvtColor(img, cv2.COLOR_BGR2RGB).tobytes())
+        return
     args.save.mkdir(parents=True, exist_ok=True)
     samples = []
     for index, (img, target, result, outcome) in enumerate(preview()):

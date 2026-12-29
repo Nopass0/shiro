@@ -1,5 +1,5 @@
-// The same five synthetic frames as bench.window_panel_demo, sent through
-// the client's actual RGB24 bridge. No access to hardware or screen capture.
+// The five tilted monitor frames plus four whole-frame queries on a cropped
+// synthetic board. No access to hardware, private images or screen capture.
 use super::*;
 use std::{
     env, fs,
@@ -149,6 +149,74 @@ fn caption_frame_child() {
             started.elapsed().as_millis()
         );
     }
+    // Turn repeat off, leave the previous view and search an incomplete
+    // monitor. The generator only sends RGB24. Expected centres were
+    // precomputed by projecting our fixture's control rectangles.
+    let crop = Command::new(root.join(python))
+        .args(["-B", "-m", "bench.window_lens_demo", "--rgb"])
+        .output()
+        .unwrap();
+    assert!(crop.status.success());
+    assert_eq!(crop.stdout.len(), 748 * 469 * 3);
+    assert!(cam.cancel().is_none());
+    cam.shot.resume();
+    feed.publish(Image {
+        w: 748,
+        h: 469,
+        rgb: crop.stdout,
+        at: Instant::now(),
+    });
+    assert!(cam.poll().is_none());
+    cam.shot.whole_frame = true;
+    let targets = [
+        ("Смета 387", Some([0.886, 0.382])),
+        ("91 783,26", Some([0.593, 0.539])),
+        ("Согласовано", None),
+        ("Смета 370", None),
+    ];
+    for (i, (query, point)) in targets.into_iter().enumerate() {
+        cam.shot.target = query.into();
+        assert!(cam.request(true).is_none());
+        let started = Instant::now();
+        let packet = cam.request(false).unwrap();
+        assert_eq!(packet["whole_frame"], true);
+        assert_eq!(packet["repeat"], false);
+        assert!(packet["quad"].is_null());
+        assert!(cam.shot.scene.is_none());
+        cam.issue(Some(&worker), Some(packet));
+        let answer = read("camera");
+        assert_eq!(answer["seq"], cam.seq);
+        assert!(answer["error"].is_null());
+        for key in ["action", "safe", "id", "click", "path"] {
+            assert!(answer.get(key).is_none());
+        }
+        cam.receive(&answer);
+        let scene = cam.shot.scene.as_ref().unwrap();
+        assert!(cam.shot.due.is_none() && cam.shot.pending.is_none());
+        assert!(scene.quad.is_none() && scene.ocr.is_empty());
+        if let Some([x, y]) = point {
+            assert_eq!(scene.marks.len(), 1);
+            let [l, t, r, b] = scene.marks[0].bbox.unwrap();
+            assert!(
+                l < x && x < r && t < y && y < b,
+                "whole-frame case {}",
+                i + 1
+            );
+        } else {
+            assert!(scene.marks.is_empty());
+        }
+        eprintln!(
+            "lens={} marks={} worker_ms={} bridge_ms={}",
+            i + 1,
+            scene.marks.len(),
+            scene.ms.unwrap(),
+            started.elapsed().as_millis()
+        );
+    }
+    cam.shot.resume();
+    cam.shot.whole_frame = false;
+    cam.shot.target = "Atlas 42".into();
+    cam.shot.repeat = true;
     // A pending repeat may be cancelled immediately. Its late reply cannot
     // restore the previous frame or mark.
     feed.publish(image(0));
@@ -163,5 +231,9 @@ fn caption_frame_child() {
     assert!(!cam.active() && cam.shot.scene.is_none() && cam.shot.displayed().is_none());
     assert!(cam.shot.target.is_empty() && !cam.shot.repeat);
     drop(worker);
-    fs::write(lab.join("complete"), b"verified 5 cases").unwrap();
+    fs::write(
+        lab.join("complete"),
+        b"verified 5 repeats and 4 whole-frame previews",
+    )
+    .unwrap();
 }
