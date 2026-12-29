@@ -10,6 +10,7 @@ on:
         options:
           - all
           - dialogs
+          - examples
           - browser
           - native
 
@@ -100,7 +101,7 @@ jobs:
           retention-days: 2
 
   dialogs:
-    if: inputs.suite == 'all' || inputs.suite == 'dialogs'
+    if: inputs.suite == 'all' || inputs.suite == 'dialogs' || inputs.suite == 'examples'
     name: Native control perception and input
     runs-on: windows-2025
     timeout-minutes: 12
@@ -118,7 +119,11 @@ jobs:
           if (!(Get-Command gcc -ErrorAction SilentlyContinue)) { $env:PATH += ";C:\mingw64\bin" }
           gcc --version
           (Get-Command gcc).Source | Split-Path | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+      - name: Generate dedicated Windows training and validation images only
+        if: inputs.suite == 'examples'
+        run: python -B -u -m bench.window_dialog examples --out staging/control
       - name: Read pixels and dispatch local mouse and text messages to the test dialogs
+        if: inputs.suite != 'examples'
         run: python -B -u -m bench.window_dialog native --out staging/control --count 16
       - name: Save the generated dialogs and their measurements
         if: always()
