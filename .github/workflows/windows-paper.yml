@@ -2,6 +2,10 @@ name: Shiro Windows document lab
 on:
   workflow_dispatch:
     inputs:
+      exercise_list:
+        description: "Exercise only a private fictional Win32 ListView and its local selections"
+        type: boolean
+        default: false
       render_boards:
         description: "Render only eight fictional dispatch boards for local camera tests"
         type: boolean
@@ -36,10 +40,10 @@ jobs:
           gcc --version
           (Get-Command gcc).Source | Split-Path | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
       - name: Render only the local synthetic dispatch board
-        if: inputs.render_boards
+        if: inputs.render_boards && !inputs.exercise_list
         run: python -B -u -m bench.window_lens_forms --out staging/boards
       - name: Save only PrintWindow client images and geometry
-        if: inputs.render_boards
+        if: inputs.render_boards && !inputs.exercise_list
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         with:
           name: window-boards
@@ -50,13 +54,13 @@ jobs:
           if-no-files-found: error
           retention-days: 2
       - name: Check frozen image recognition rules
-        if: ${{ !inputs.render_boards }}
-        run: python -B -m pytest -q tests/test_window_paper.py tests/test_window_address.py tests/test_window_lens.py
+        if: ${{ !inputs.render_boards && !inputs.exercise_list }}
+        run: python -B -m pytest -q tests/test_window_paper.py tests/test_window_address.py tests/test_window_lens.py tests/test_window_swift.py
       - name: Render local forms and verify messages inside the fixture
-        if: ${{ !inputs.render_boards }}
+        if: ${{ !inputs.render_boards && !inputs.exercise_list }}
         run: python -B -u -m bench.window_paper native --out staging/paper
       - name: Collect only annotated fixture samples and aggregate counts
-        if: always() && !inputs.render_boards
+        if: always() && !inputs.render_boards && !inputs.exercise_list
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         with:
           name: window-paper
@@ -66,5 +70,24 @@ jobs:
             staging/paper/form-0-auto.png
             staging/paper/form-1-raw.png
             staging/paper/form-1-auto.png
+          if-no-files-found: warn
+          retention-days: 2
+
+      - name: Check row search, cancellation, stale images and camera preview
+        if: inputs.exercise_list
+        run: python -B -m pytest -q tests/test_window_list.py tests/test_window_lens.py tests/test_window_swift.py
+      - name: Search by wheel and verify local row selection
+        if: inputs.exercise_list
+        run: python -B -u -m bench.window_list --split test --out staging/list
+      - name: Save only synthetic ListView client pixels and trials
+        if: always() && inputs.exercise_list
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: window-list
+          path: |
+            staging/list/report.json
+            staging/list/case-*-start.png
+            staging/list/case-*-before.png
+            staging/list/case-*-after.png
           if-no-files-found: warn
           retention-days: 2
