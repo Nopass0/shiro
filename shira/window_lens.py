@@ -17,12 +17,14 @@ from .panel import photo_box, rectify
 from .quick_ocr import check, detailed_lines
 from .read_target import Word, bits, lcs
 from .watch import same
+from .window_ink import surface
 from .window_panel import WindowPanel
 from .window_paper import amount, normalize
 from .window_ribbon import RibbonDetector
+from .window_stripe import pattern, project, read
 from .window_units import CaptionReader
 
-MAX_PATCHES = 150
+MAX_PATCHES = 192
 
 
 @dataclass(frozen=True, slots=True)
@@ -37,12 +39,18 @@ class LensHit:
 class Observation:
     views: tuple
     complete: bool
+    stripes: tuple = ()
 
     def search(self, target):
         if not self.complete or not supported(target):
             return None
         pooled = [p for group in self.views for p in group]
-        winner = match(pooled, target)
+        winner, conflict = _match(pooled, target)
+        if conflict:
+            return None
+        needle = pattern(target)
+        if needle is not None and self.stripes:
+            return aligned(self.stripes, needle, target, pooled, winner)
         if winner is None or not any(c.isdecimal() for c in target):
             return winner
         # Two *views* must agree on a number. Multiple proposals from the
@@ -55,6 +63,72 @@ class Observation:
                 if votes == 2:
                     return winner
         return None
+
+
+def aligned(stripes, needle, target, pooled, strict):
+    # Competing sites count even when a caption has no complete greedy
+    # decode. Repeated readings of the same crop are a single possible site.
+    hits = []
+    slots = []
+    for group in stripes:
+        slot = []
+        for stripe in group:
+            result = stripe.align(needle)
+            if result is not None and result.score >= 0.60:
+                hits.append(result)
+                slot.append(result)
+        slots.append(slot)
+    if not hits:
+        return strict
+    best = max(hits, key=lambda h: h.score)
+    score = best.score
+    if best.repeated:
+        return None
+    if strict and not same(best.box, strict.box):
+        if score >= 0.70:
+            return None
+        return strict
+    if any(
+        v.score >= max(0.67, score - 0.13) and not same(v.box, best.box) for v in hits
+    ):
+        return None
+    if strict and strict.literal:
+        return strict
+    exact = canonical(best.raw) == canonical(target) and best.boundary
+    agreed = (
+        sum(
+            any(same(h.box, best.box) and h.score >= score - 0.09 for h in group)
+            for group in slots
+        )
+        >= 2
+    )
+    if not exact and not best.boundary and score < (0.82 if agreed else 0.91):
+        return None
+    if not exact and len(needle.code) <= 4 and score < 0.91:
+        return None
+    if not exact and score < (0.73 if agreed and len(needle.code) >= 8 else 0.78):
+        return None
+    # Software titles may include a slash or punctuation interpreted
+    # as a glyph. Only preview the approximate reading when the two
+    # crops agree. This route is never entered for a digit query.
+    if (
+        not exact
+        and marks(target) != marks(best.raw)
+        and (marks(target) or not agreed or score < 0.81 or len(needle.code) < 7)
+    ):
+        return None
+    if any(c.isdecimal() for c in best.raw):
+        return None
+    # Avoid reinserting a direct match when another full caption already
+    # reads as the same label, e.g. a result inside and outside the panel.
+    for p in pooled:
+        if (
+            p[5] >= 0.50
+            and canonical(p[4]) == canonical(target)
+            and not same(p, best.box)
+        ):
+            return None
+    return LensHit(best.box, best.raw, best.score, exact)
 
 
 def monetary(text):
@@ -71,7 +145,9 @@ def canonical(text):
 
 
 def supported(text):
-    if not isinstance(text, str) or len(text) > 72 or not text.isprintable():
+    if not isinstance(text, str) or len(text) > 72:
+        return False
+    if not text.replace("\xa0", " ").replace("\u202f", " ").isprintable():
         return False
     return 3 <= sum(c.isalnum() for c in text) <= 48
 
@@ -82,8 +158,12 @@ def marks(text):
 
 def match(parts, target):
     """Require a unique site, with stricter comparison when digits are visible."""
+    return _match(parts, target)[0]
+
+
+def _match(parts, target):
     if not supported(target):
-        return None
+        return None, False
     query = Word.parse(target)
     signs = marks(target)
     exact = canonical(target)
@@ -124,32 +204,15 @@ def match(parts, target):
         if confidence >= 0.82:
             candidates.append((confidence, p, strict))
     if not candidates:
-        return None
+        return None, False
     confidence, p, strict = max(candidates, key=lambda v: v[0])
     if any(not same(p, other) for other in rivals):
-        return None
-    return LensHit(tuple(p[:4]), p[4], float(confidence), strict)
-
-
-def packed(crops):
-    if not crops:
-        return np.zeros((1, 1), np.uint8), []
-    shapes = [c.shape for c in crops]
-    canvas = np.zeros(
-        (sum(h + 2 for h, _ in shapes), max(w for _, w in shapes)), np.uint8
-    )
-    y = 0
-    boxes = []
-    for patch in crops:
-        h, w = patch.shape
-        canvas[y : y + h, :w] = patch
-        boxes.append((0, y, w, y + h))
-        y += h + 2
-    return canvas, boxes
+        return None, True
+    return LensHit(tuple(p[:4]), p[4], float(confidence), strict), False
 
 
 class WindowLens:
-    """A small detector and two CTC readers. Predictions never persist to disk."""
+    """A small detector and two compact CTC readers. Predictions never persist to disk."""
 
     def __init__(self, models="models", *, panel=None):
         root = Path(models)
@@ -157,42 +220,35 @@ class WindowLens:
         self.panel = panel or WindowPanel(root)
         self.detector = RibbonDetector(root / "window_ribbon.onnx")
         self.reader = CaptionReader(root / "window_lens.onnx")
-        self.backup = CaptionReader(root / "window_caption.onnx")
+        self.ink = CaptionReader(root / "window_ink.onnx")
 
     def _read(self, gray, cancel):
         h, w = gray.shape
         ribbons, complete = self.detector.detect(gray, cancel, limit=MAX_PATCHES)
         if not complete:
             return None
-        boxes = []
-        crops = []
-        for i, item in enumerate(ribbons):
-            if i % 16 == 0:
-                check(cancel)
-            xy = item.points()
-            box = np.r_[xy.min(0), xy.max(0)] / [w - 1, h - 1, w - 1, h - 1]
-            box = box.clip(0, 1)
-            if box[0] >= box[2] or box[1] >= box[3]:
-                continue
-            boxes.append(tuple(map(float, box)))
-            crops.append(item.cut(gray, pad=0.19))
-        canvas, regions = packed(crops)
-        lines = self.reader.read_all(canvas, regions, cancel)
-        primary = []
-        confirm = []
-        for i, (box, (name, p)) in enumerate(zip(boxes, lines, strict=True)):
-            if name and p >= 0.43:
-                primary.append((*box, name, p))
-                if len(name) >= 3 and (p < 0.91 or any(c.isdecimal() for c in name)):
-                    confirm.append(i)
-        secondary = []
-        if confirm:
-            ids = [regions[i] for i in confirm]
-            extra = self.backup.read_all(canvas, ids, cancel)
-            for i, (name, p) in zip(confirm, extra, strict=True):
-                if name and p >= 0.43:
-                    secondary.append((*boxes[i], name, p))
-        return primary, secondary
+        stripes = []
+        groups = []
+        for name, pad, net in (("slim", 0.12, self.reader), ("ink", 0.19, self.ink)):
+            crops = []
+            for i, item in enumerate(ribbons):
+                if i % 12 == 0:
+                    check(cancel)
+                crop = item.cut(gray, pad=pad)
+                crops.append(surface(crop) if name == "ink" else crop)
+            output = read(net, (h, w), ribbons, crops, cancel)
+            group = []
+            strands = []
+            for item, (line, p, stripe) in zip(ribbons, output, strict=True):
+                if stripe:
+                    strands.append(stripe)
+                if line and p >= 0.43:
+                    box = project(item, (h, w), 0.0, 1.0)
+                    if box[0] < box[2] and box[1] < box[3]:
+                        group.append((*box, line, p))
+            groups.append(group)
+            stripes.append(strands)
+        return groups, tuple(stripes)
 
     def _display(self, frame, q, cancel, width):
         screen, inv = rectify(frame, q, width)
@@ -230,7 +286,7 @@ class WindowLens:
         lines = self._read(gray, cancel)
         if lines is None:
             return Observation((), False)
-        groups = list(lines)
+        groups, stripes = lines
         q = self.panel.find(frame, cancel)
         if q is None:
             alternative = self.panel.find(np.ascontiguousarray(frame[:, ::-1]), cancel)
@@ -241,7 +297,7 @@ class WindowLens:
             groups.append(self._display(frame, q, cancel, 720))
             groups.append(self._display(frame, q, cancel, 904))
         check(cancel)
-        return Observation(tuple(groups), True)
+        return Observation(tuple(groups), True, stripes)
 
     def locate(self, frame, query, cancel=lambda: False):
         check(cancel)

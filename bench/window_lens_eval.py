@@ -33,15 +33,33 @@ from shira.window_panel import WindowPanel
 FORMS = STORE.parent / "nt"
 LOCK = Path("reports/window-lens-freeze.json")
 
+# Independent stress queries. On incompletely annotated photographs, a
+# proposal may also be a real but unlabelled word. Report separately.
+STRESS = (
+    "Землекоп",
+    "Геометрия",
+    "Крепление",
+    "Озеро",
+    "Amaryllis",
+    "Umbrella",
+    "Chestnut",
+    "Afternoon",
+)
+
 
 def manifest():
     paths = [
         STORE,
         FORMS / "forms.json",
         *sorted(FORMS.glob("*.png")),
+        Path("scripts/open_puzzles.py"),
+        Path("scripts/camera_frames.py"),
+        Path("scripts/get_data.py"),
+        Path("scripts/get_vision.py"),
         *(
             Path("bench") / s
             for s in (
+                "panel.py",
                 "window_lens.c",
                 "window_win32.c",
                 "window_lens_forms.py",
@@ -54,6 +72,7 @@ def manifest():
                 "window_caption_train.py",
                 "window_panel_train.py",
                 "window_ribbon_train.py",
+                "window_ink_train.py",
             )
         ),
         *(
@@ -70,6 +89,8 @@ def manifest():
                 "window_units",
                 "window_lens",
                 "window_ribbon",
+                "window_ink",
+                "window_stripe",
                 "watch",
                 "window_paper",
                 "optim",
@@ -85,6 +106,7 @@ def manifest():
                 "window_caption.onnx",
                 "window_ribbon.onnx",
                 "window_lens.onnx",
+                "window_ink.onnx",
             )
         ),
         *(VISION / s for s in ("det.onnx", "rec.onnx", "dict.txt")),
@@ -93,6 +115,7 @@ def manifest():
             for s in (
                 "window-lens-training.json",
                 "window-ribbon-training.json",
+                "window-ink-training.json",
                 "panel_more_sources.json",
                 "panel_training_sources.json",
             )
@@ -330,6 +353,9 @@ def counters():
 def update(table, domain, group, engine, tasks, answers, duration):
     name = domain + "/" + engine
     for task, value in zip(tasks, answers, strict=True):
+        if task.kind == "stress":
+            table["counts"][name + "/stress"][value] += 1
+            continue
         keys = ["all", group, task.kind]
         if task.box is not None:
             keys.append("numeric" if re.search(r"\d", task.text) else "letters")
@@ -392,6 +418,9 @@ def evaluate(split, engines):
     table = counters()
     incomplete = Counter()
     for i, (domain, kind, frame, tasks, shape, back) in enumerate(datasets(split)):
+        if {t.text.casefold() for t in tasks} & {t.casefold() for t in STRESS}:
+            raise ValueError("Stress word overlaps a labelled target")
+        tasks = [*tasks, *(Query(s, "stress", None) for s in STRESS)]
         labels = [task.text for task in tasks]
         if lens is not None:
             boxes, ms, complete = lens_prediction(lens, frame, labels)

@@ -51,7 +51,7 @@ jobs:
           retention-days: 2
       - name: Check frozen image recognition rules
         if: ${{ !inputs.render_boards }}
-        run: python -B -m pytest -q tests/test_window_paper.py tests/test_window_address.py
+        run: python -B -m pytest -q tests/test_window_paper.py tests/test_window_address.py tests/test_window_lens.py
       - name: Render local forms and verify messages inside the fixture
         if: ${{ !inputs.render_boards }}
         run: python -B -u -m bench.window_paper native --out staging/paper

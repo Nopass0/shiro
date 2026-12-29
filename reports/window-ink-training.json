@@ -1,0 +1,226 @@
+{
+  "seed": 197221,
+  "steps": 2500,
+  "batch": 32,
+  "lr": 9.5e-05,
+  "optimizer": "ShiraStep",
+  "qa_sha256": "e70126804df63e2b1aa14160c2f599eedae4ce060def7328e155ac95ce2293ad",
+  "words": 8326,
+  "fonts": {
+    "liberation/LiberationSerif-Regular.ttf": "9caef765d2e891c10dd73658894f01e660fe0c1c83e0bda7d6edf561d8f623d4",
+    "liberation/LiberationSans-Regular.ttf": "bade59d822652f76e6941aa87b40a87c13d1cc70db98ededb5011127efafd1d3",
+    "liberation/LiberationMono-Regular.ttf": "5883330d94debd992952cd8f0571b225f478c2d797d3f36c7521b0a5c9bde0f2",
+    "liberation/LiberationSerif-Bold.ttf": "443a4dbd694b6e4689925947b456e0532e10b19c90fa32eb39ea6c2cd9db9ebd",
+    "liberation/LiberationSans-Bold.ttf": "1b5f2da6f4cadce4c05b9ecebe3a6fcd374eb95ae443605e799f4c3287978939",
+    "dejavu/DejaVuSans.ttf": "57f73e11f51999432bf7ab22ce55b6f945d5eca1bf824404cfa9ec2e3718c84e",
+    "dejavu/DejaVuSerif.ttf": "8cb29f7db250ebb2551a6ce2c1e0bfd5a0eb520e9e233370db0493e82e1f36f7",
+    "dejavu/DejaVuSans-Bold.ttf": "a4c5bc453ca281d90ea079e596da7ae0dfeb5777497c29ec254e76d97ff6f890",
+    "open-sans/OpenSans-Regular.ttf": "e64e508b2aa2880f907e470c4550980ec4c0694d103a43f36150ac3f93189bee",
+    "open-sans/OpenSans-Bold.ttf": "5894a3649b213cf5b2d673b6e7a871815fd1d120fa68a463592f27db14eae323",
+    "liberation/LiberationSans-Italic.ttf": "93ff5260834141b6f9d8f2b846d427f3a5dc492dbdce8ebdad406e38a38f34bb",
+    "liberation/LiberationSans-BoldItalic.ttf": "352e9dc2be89f210dbd3c0fd5dfaf97135de70e0beb5f22378601861462493a7",
+    "liberation/LiberationSerif-Italic.ttf": "de18fe26337e03241952dca46398d5b66f3c5738d080bfd284f66e67b926f597",
+    "dejavu/DejaVuSansCondensed.ttf": "6de96c09bf752e3774583eea6bc3fb0b60f1733c595f22a926c89219ba8ade43",
+    "dejavu/DejaVuSansCondensed-Bold.ttf": "21f02ebcea75529d3ed9d26e089cd1b9c59a4b784119ba3a96e9bc83cf755ec7",
+    "open-sans/OpenSans-CondBold.ttf": "a859a438018739aee16c306586d91a453c208ee500c827d9e9aa063155c8a6e8",
+    "open-sans/OpenSans-Light.ttf": "cf5f5184c1441a1660aa52526328e9d5c2793e77b6d8d3a3ad654bdb07ab8424",
+    "open-sans/OpenSans-Semibold.ttf": "aa3b0ef53db12e3d45094030cac0e69d384e44cc5978643dd4390041cad546e2",
+    "open-sans/OpenSans-Italic.ttf": "a54dc8488f8193bf30c3820cf6f261f911f9d328d699e1a1b8042641554cec70"
+  },
+  "source_sha256": "582a331e261c1ad4f7c0597b82ef4c9b41ff0e34b5bc8a2d6fae316617d898bb",
+  "parameters": 200184,
+  "transfer_error": 5.626678466796875e-05,
+  "validation": [
+    {
+      "step": 0,
+      "difficult": 393,
+      "ordinary": 188,
+      "plain": 115
+    },
+    {
+      "step": 25,
+      "difficult": 393,
+      "ordinary": 185,
+      "plain": 118,
+      "loss": 0.717673
+    },
+    {
+      "step": 100,
+      "difficult": 406,
+      "ordinary": 180,
+      "plain": 113,
+      "loss": 1.442982
+    },
+    {
+      "step": 200,
+      "difficult": 407,
+      "ordinary": 181,
+      "plain": 114,
+      "loss": 0.972845
+    },
+    {
+      "step": 300,
+      "difficult": 408,
+      "ordinary": 179,
+      "plain": 113,
+      "loss": 0.7073
+    },
+    {
+      "step": 400,
+      "difficult": 410,
+      "ordinary": 180,
+      "plain": 111,
+      "loss": 0.691733
+    },
+    {
+      "step": 500,
+      "difficult": 410,
+      "ordinary": 186,
+      "plain": 110,
+      "loss": 1.074385
+    },
+    {
+      "step": 600,
+      "difficult": 412,
+      "ordinary": 185,
+      "plain": 112,
+      "loss": 1.096743
+    },
+    {
+      "step": 700,
+      "difficult": 410,
+      "ordinary": 183,
+      "plain": 114,
+      "loss": 1.07422
+    },
+    {
+      "step": 800,
+      "difficult": 417,
+      "ordinary": 185,
+      "plain": 112,
+      "loss": 1.308773
+    },
+    {
+      "step": 900,
+      "difficult": 420,
+      "ordinary": 183,
+      "plain": 112,
+      "loss": 1.036722
+    },
+    {
+      "step": 1000,
+      "difficult": 415,
+      "ordinary": 183,
+      "plain": 114,
+      "loss": 1.149237
+    },
+    {
+      "step": 1100,
+      "difficult": 419,
+      "ordinary": 186,
+      "plain": 114,
+      "loss": 1.172015
+    },
+    {
+      "step": 1200,
+      "difficult": 419,
+      "ordinary": 187,
+      "plain": 114,
+      "loss": 0.993491
+    },
+    {
+      "step": 1300,
+      "difficult": 417,
+      "ordinary": 181,
+      "plain": 113,
+      "loss": 0.950659
+    },
+    {
+      "step": 1400,
+      "difficult": 415,
+      "ordinary": 183,
+      "plain": 114,
+      "loss": 1.315014
+    },
+    {
+      "step": 1500,
+      "difficult": 409,
+      "ordinary": 181,
+      "plain": 113,
+      "loss": 0.656172
+    },
+    {
+      "step": 1600,
+      "difficult": 422,
+      "ordinary": 185,
+      "plain": 113,
+      "loss": 0.831091
+    },
+    {
+      "step": 1700,
+      "difficult": 421,
+      "ordinary": 187,
+      "plain": 114,
+      "loss": 1.153255
+    },
+    {
+      "step": 1800,
+      "difficult": 428,
+      "ordinary": 188,
+      "plain": 115,
+      "loss": 0.495553
+    },
+    {
+      "step": 1900,
+      "difficult": 419,
+      "ordinary": 184,
+      "plain": 113,
+      "loss": 0.901149
+    },
+    {
+      "step": 2000,
+      "difficult": 426,
+      "ordinary": 184,
+      "plain": 112,
+      "loss": 0.927898
+    },
+    {
+      "step": 2100,
+      "difficult": 420,
+      "ordinary": 183,
+      "plain": 112,
+      "loss": 1.069463
+    },
+    {
+      "step": 2200,
+      "difficult": 422,
+      "ordinary": 186,
+      "plain": 112,
+      "loss": 1.642247
+    },
+    {
+      "step": 2300,
+      "difficult": 428,
+      "ordinary": 188,
+      "plain": 112,
+      "loss": 1.018198
+    },
+    {
+      "step": 2400,
+      "difficult": 429,
+      "ordinary": 187,
+      "plain": 112,
+      "loss": 0.81446
+    },
+    {
+      "step": 2500,
+      "difficult": 427,
+      "ordinary": 186,
+      "plain": 112,
+      "loss": 0.686119
+    }
+  ],
+  "best_step": 1800,
+  "sha256": "45ddb107e3262b6a92a041a7615d03e3f5bf68ac63f2ef6e95131d5d88b300fa",
+  "max_export_error": 2.7894973754882812e-05
+}

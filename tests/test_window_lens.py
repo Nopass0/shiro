@@ -13,8 +13,11 @@ import pytest
 from bench.window_lens_cache import registry
 from bench.window_lens_eval import Query, forms, grade, paired
 from shira.camera import Camera, Cancelled
-from shira.window_lens import LensHit, Observation, WindowLens, match, packed, supported
+from shira.window_ink import surface
+from shira.window_lens import LensHit, Observation, WindowLens, match, supported
 from shira.window_ribbon import Ribbon, contrast, decode
+from shira.window_stripe import INDEX, collapse, pattern, project, read, span
+from shira.window_units import SYMBOLS, CaptionReader
 
 MODELS = Path("models")
 
@@ -85,15 +88,51 @@ def test_decode_flat_noise_dense_and_tilted_masks():
     np.testing.assert_allclose(box.points().mean(0), [box.x, box.y], atol=1e-5)
 
 
-def test_packed_odd_disjoint_crops():
+def test_batched_odd_disjoint_crops():
     gray = np.arange(54 * 137, dtype=np.uint8).reshape(54, 137)
     picks = [Ribbon(68, 26, 49, 20, 1, 0, 0.95), Ribbon(131, 50, 14, 11, 1, 0, 0.9)]
-    views = [b.cut(gray, pad=0.2) for b in picks]
-    sheet, regions = packed(views)
-    for expected, (x, y, r, b) in zip(views, regions, strict=True):
-        np.testing.assert_array_equal(expected, sheet[y:b, x:r])
-    assert regions[0][3] < regions[1][1]
-    assert packed([])[1] == []
+    views = [surface(b.cut(gray, pad=0.2)) for b in picks]
+    net = CaptionReader(MODELS / "window_lens.onnx")
+    results = read(net, gray.shape, picks, views, lambda: False)
+    assert len(results) == 2 and all(0 <= v[1] <= 1 for v in results)
+    with pytest.raises(Cancelled):
+        read(net, gray.shape, picks, views, lambda: True)
+    assert read(net, gray.shape, [], [], lambda: False) == []
+
+
+def stripe_for(text):
+    z = np.full((2 * len(text) + 1, len(SYMBOLS) + 1), -15.0, np.float32)
+    z[::2, 0] = 10.0
+    for i, c in enumerate(text):
+        z[2 * i + 1, INDEX[c]] = 10.0
+    source = Ribbon(250, 76, 340, 18, 0.98, 0.199, 0.98)
+    return collapse(source, (170, 500), z)
+
+
+def test_semiglobal_alignment_uses_a_subregion_and_ignores_number_requests():
+    text = "нижняя часть документа"
+    transcript, confidence, row = stripe_for(text)
+    assert transcript == text and confidence > 0.999
+    left = row.align(pattern("Нижняя"))
+    right = row.align(pattern("документа"))
+    assert left.literal and right.literal
+    assert left.box[2] < right.box[0] and left.box[1] < right.box[1]
+    assert project(row.source, row.shape, 0, 1)[0] == pytest.approx(left.box[0])
+    assert pattern("сумма 789") is None and pattern("123") is None
+    assert pattern("42,09") is None and pattern("xy") is None
+
+
+def test_complete_character_duplicates_and_alignment_scores():
+    text = "заказы заказы"
+    _caption, _, row = stripe_for(text)
+    target = pattern("заказы")
+    assert row.align(target).repeated
+    view = Observation(([],), True, ([row],))
+    assert view.search("Заказы") is None
+    matrix = np.vstack((np.zeros((2, 3)), np.eye(3), np.zeros((1, 3))))
+    start, end, value = span(matrix)
+    assert (start, end) == (2, 5)
+    assert value == pytest.approx(1.0)
 
 
 def packet(frame, text="К отбору"):
@@ -193,3 +232,25 @@ def test_aggregate_and_grade_checks():
     diff = paired({"original/lens": [1.0, 0.5], "original/inspect": [0.5, 0.5]})
     assert diff["original/inspect"]["mean"] == 0.25
     assert diff["original/inspect"]["better"] == 1
+
+
+def test_real_windows_form_through_the_entire_camera_route_without_ppocr():
+    from bench.window_lens_demo import preview
+
+    results = list(preview())
+    assert len(results) == 4
+    assert [v[-1] for v in results] == ["hit", "hit", "reject", "reject"]
+    assert all("ocr" in reply for _, _, reply, _ in results)
+
+
+def test_two_sites_cannot_be_reinstated_by_alignment():
+    _, _, stripe = stripe_for("накладная")
+    first = (0.16, 0.19, 0.84, 0.71, "накладная", 0.99)
+    second = (0.19, 0.8, 0.7, 0.9, "накладная", 0.98)
+    assert (
+        Observation(([first, second],), True, ([stripe],)).search("накладная") is None
+    )
+    assert Observation(([],), True, ([stripe], [stripe])).search("-накладная") is None
+    assert Observation(([],), True, ([stripe],)).search("накладная").literal
+    assert supported("12\xa0345,94")
+    assert supported("123\u202f904,08")

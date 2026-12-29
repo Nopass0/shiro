@@ -11,7 +11,6 @@ from pathlib import Path
 
 import cv2
 import numpy as np
-from PIL import Image, ImageDraw, ImageFont
 
 from bench.window_photo import MODELS, TARGET, VISION, fixtures, grade, overlay
 from shira.camera import Camera
@@ -63,6 +62,8 @@ def packet(frame, target):
 
 
 def draw(result, frame, idx, query, filename):
+    from PIL import Image, ImageDraw, ImageFont
+
     text = "#172235"
     muted = "#50617B"
     teal = "#056F67"
