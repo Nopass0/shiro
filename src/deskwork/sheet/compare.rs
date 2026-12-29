@@ -42,6 +42,7 @@ enum Task {
     Choose(usize),
     Copies(Vec<(usize, PathBuf)>),
     Reload(usize, Snapshot, Layout, Vec<String>),
+    Suggest(Box<[Pick; 2]>),
     Compare(Box<[Pick; 2]>, bool),
     Save(Box<Preview>),
     Write(Box<Saved>),
@@ -50,6 +51,7 @@ enum Task {
 enum ResultView {
     Nothing,
     Selected(Vec<(usize, Slot)>),
+    Suggested([[usize; 2]; 2]),
     Preview(Box<Preview>),
     Saved(Box<Saved>),
 }
@@ -93,6 +95,7 @@ fn run(root: &Path, task: Task, stop: &Halt, global: &Halt) -> Result<ResultView
             index,
             Slot::read(root, source, layout, tabs, stop, global),
         )]),
+        Task::Suggest(picks) => ResultView::Suggested(model::suggest(root, *picks, stop, global)?),
         Task::Compare(picks, confirmed) => ResultView::Preview(Box::new(model::compare(
             root, *picks, confirmed, stop, global,
         )?)),
@@ -112,6 +115,7 @@ pub(super) struct Panel {
     cancel: Halt,
     slots: [Option<Slot>; 2],
     confirmed: bool,
+    suggested: bool,
     preview: Option<Box<Preview>>,
     saved: Option<Box<Saved>>,
     message: String,
@@ -129,6 +133,7 @@ impl Panel {
     }
     fn reset(&mut self) {
         self.confirmed = false;
+        self.suggested = false;
         self.preview = None;
         self.saved = None;
         self.message.clear();
@@ -177,7 +182,10 @@ impl Panel {
         if self.active() || !self.expanded || self.global.stopped() {
             return;
         }
-        if matches!(task, Task::Choose(_) | Task::Copies(_) | Task::Reload(..)) {
+        if matches!(
+            task,
+            Task::Choose(_) | Task::Copies(_) | Task::Reload(..) | Task::Suggest(_)
+        ) {
             self.reset();
         }
         if let Task::Choose(i) | Task::Reload(i, ..) = &task {
@@ -190,6 +198,7 @@ impl Panel {
         self.progress = match &task {
             Task::Choose(_) => "Выбери локальную копию CSV или XLSX.",
             Task::Copies(_) | Task::Reload(..) => "Читаю выбранные копии…",
+            Task::Suggest(_) => "Сопоставляю столбцы по совпадениям в обеих таблицах…",
             Task::Compare(..) => "Сопоставляю строки и проверяю итоги…",
             Task::Save(_) => "Повторно проверяю обе копии и сохраняю книгу…",
             Task::Write(_) => "Проверяю входные файлы, книгу и вложение…",
@@ -232,6 +241,14 @@ impl Panel {
                         }
                     }
                     Ok(Ok(ResultView::Preview(view))) => self.preview = Some(view),
+                    Ok(Ok(ResultView::Suggested(pairs))) => {
+                        for (entry, pair) in self.slots.iter_mut().zip(pairs) {
+                            if let Some(Ok(pick)) = entry.as_mut().map(|slot| &mut slot.loaded) {
+                                pick.chosen = pair.map(Some);
+                            }
+                        }
+                        self.suggested = true;
+                    }
                     Ok(Ok(ResultView::Saved(saved))) => self.saved = Some(saved),
                     Ok(Err(error)) => self.message = error,
                     Err(_) => self.message = INVALID.into(),

@@ -1,0 +1,230 @@
+{
+  "seed": 7458121,
+  "tables": 1600,
+  "sha256": "8210256cd4f43d07eea9c3b1fb9aab94ed6dbe624e4ec2762556c413fd60b1b5",
+  "bytes": 22551,
+  "median_ms": 11.392,
+  "p95_ms": 34.279,
+  "swapped_inconsistent": 0,
+  "totals": {
+    "headers": {
+      "right": 114,
+      "missed": 945,
+      "declined": 479,
+      "unsafe": 21,
+      "wrong": 41
+    },
+    "overlap": {
+      "missed": 645,
+      "right": 454,
+      "declined": 500,
+      "wrong": 1
+    },
+    "learned": {
+      "right": 1098,
+      "declined": 500,
+      "missed": 2
+    }
+  },
+  "profiles": {
+    "ordinary": {
+      "headers": {
+        "right": 32,
+        "missed": 57,
+        "wrong": 11
+      },
+      "overlap": {
+        "missed": 100
+      },
+      "learned": {
+        "right": 100
+      }
+    },
+    "permuted": {
+      "headers": {
+        "missed": 86,
+        "wrong": 8,
+        "right": 6
+      },
+      "overlap": {
+        "missed": 100
+      },
+      "learned": {
+        "right": 100
+      }
+    },
+    "changed": {
+      "headers": {
+        "missed": 84,
+        "wrong": 10,
+        "right": 6
+      },
+      "overlap": {
+        "missed": 100
+      },
+      "learned": {
+        "right": 100
+      }
+    },
+    "legacy": {
+      "headers": {
+        "right": 18,
+        "missed": 82
+      },
+      "overlap": {
+        "right": 50,
+        "missed": 50
+      },
+      "learned": {
+        "right": 100
+      }
+    },
+    "unlabelled": {
+      "headers": {
+        "missed": 100
+      },
+      "overlap": {
+        "right": 95,
+        "missed": 5
+      },
+      "learned": {
+        "right": 100
+      }
+    },
+    "opaque": {
+      "headers": {
+        "missed": 100
+      },
+      "overlap": {
+        "right": 100
+      },
+      "learned": {
+        "right": 99,
+        "missed": 1
+      }
+    },
+    "partial": {
+      "headers": {
+        "missed": 83,
+        "right": 17
+      },
+      "overlap": {
+        "right": 100
+      },
+      "learned": {
+        "right": 100
+      }
+    },
+    "integer": {
+      "headers": {
+        "missed": 80,
+        "right": 12,
+        "wrong": 8
+      },
+      "overlap": {
+        "missed": 100
+      },
+      "learned": {
+        "right": 100
+      }
+    },
+    "same_totals": {
+      "headers": {
+        "missed": 90,
+        "wrong": 4,
+        "right": 6
+      },
+      "overlap": {
+        "missed": 100
+      },
+      "learned": {
+        "right": 100
+      }
+    },
+    "dual_value": {
+      "headers": {
+        "declined": 100
+      },
+      "overlap": {
+        "declined": 100
+      },
+      "learned": {
+        "declined": 100
+      }
+    },
+    "dual_key": {
+      "headers": {
+        "declined": 100
+      },
+      "overlap": {
+        "declined": 100
+      },
+      "learned": {
+        "declined": 100
+      }
+    },
+    "independent": {
+      "headers": {
+        "declined": 92,
+        "unsafe": 8
+      },
+      "overlap": {
+        "declined": 100
+      },
+      "learned": {
+        "declined": 100
+      }
+    },
+    "mixed": {
+      "headers": {
+        "declined": 100
+      },
+      "overlap": {
+        "declined": 100
+      },
+      "learned": {
+        "declined": 100
+      }
+    },
+    "tiny": {
+      "headers": {
+        "declined": 87,
+        "unsafe": 13
+      },
+      "overlap": {
+        "declined": 100
+      },
+      "learned": {
+        "declined": 100
+      }
+    },
+    "dates": {
+      "headers": {
+        "right": 10,
+        "missed": 90
+      },
+      "overlap": {
+        "right": 66,
+        "missed": 33,
+        "wrong": 1
+      },
+      "learned": {
+        "right": 100
+      }
+    },
+    "colliding": {
+      "headers": {
+        "missed": 93,
+        "right": 7
+      },
+      "overlap": {
+        "missed": 57,
+        "right": 43
+      },
+      "learned": {
+        "right": 99,
+        "missed": 1
+      }
+    }
+  }
+}

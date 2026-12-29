@@ -457,7 +457,18 @@ def inspect(req):
         "files": [item.metadata() for item in files],
         "comparison": None,
     }
-    if len(files) == 2:
+    if len(files) == 2 and req["mapping"] == "suggest":
+        if req["confirm_unit"]:
+            raise Invalid(
+                "Сначала подбери поля, затем отдельно проверь единицы измерения."
+            )
+        from .matching import MISSING, suggest
+
+        suggestion = suggest(*files)
+        if suggestion is None:
+            raise Invalid(MISSING)
+        result["suggestion"] = suggestion
+    elif len(files) == 2:
         result["comparison"] = join(
             files[0], files[1], req["mapping"], req["confirm_unit"]
         )

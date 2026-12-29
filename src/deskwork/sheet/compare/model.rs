@@ -187,6 +187,7 @@ struct Reply {
     ok: bool,
     files: Vec<Metadata>,
     comparison: Option<Summary>,
+    suggestion: Option<[[usize; 2]; 2]>,
 }
 
 #[derive(Default, Clone, Copy)]
@@ -288,7 +289,11 @@ pub(super) fn load(
         Some(tabs),
     )?;
     let view = reply.files.pop().ok_or(INVALID)?;
-    if !reply.files.is_empty() || reply.comparison.is_some() || !view.valid(&source, layout.tab) {
+    if !reply.files.is_empty()
+        || reply.comparison.is_some()
+        || reply.suggestion.is_some()
+        || !view.valid(&source, layout.tab)
+    {
         return Err(INVALID.into());
     }
     source.read(stop)?;
@@ -304,6 +309,42 @@ pub(super) struct Preview {
     pub(super) destination: Snapshot,
     pub(super) data: Summary,
     pub(super) footer: [bool; 2],
+}
+
+pub(super) fn suggest(
+    root: &Path,
+    picks: [Pick; 2],
+    stop: &Halt,
+    global: &Halt,
+) -> Result<[[usize; 2]; 2], String> {
+    let [mut a, mut b] = picks;
+    a.source.paired(&b.source)?;
+    let files = [
+        a.layout.wire(&a.source, a.source.read(stop)?),
+        b.layout.wire(&b.source, b.source.read(stop)?),
+    ];
+    let reply = invoke(
+        root,
+        json!({"files":files,"mapping":"suggest","confirm_unit":false}),
+        stop,
+        global,
+        None,
+    )?;
+    if reply.comparison.is_some() || reply.files != [a.view.clone(), b.view.clone()] {
+        return Err(INVALID.into());
+    }
+    let fields = reply.suggestion.ok_or(INVALID)?;
+    for (pick, pair) in [&mut a, &mut b].into_iter().zip(fields) {
+        pick.chosen = pair.map(Some);
+        if pick.fields() != Some(pair) {
+            return Err(INVALID.into());
+        }
+        pick.source.read(stop)?;
+    }
+    if !(a.implicit() || b.implicit()) && a.view.units[fields[0][1]] != b.view.units[fields[1][1]] {
+        return Err(INVALID.into());
+    }
+    Ok(fields)
 }
 
 pub(super) fn compare(
@@ -332,7 +373,8 @@ pub(super) fn compare(
     )?;
     let data = reply.comparison.ok_or(INVALID)?;
     let footer = [a.view.footer, b.view.footer];
-    if data.unit_confirmed != (a.implicit() || b.implicit())
+    if reply.suggestion.is_some()
+        || data.unit_confirmed != (a.implicit() || b.implicit())
         || [&a, &b].iter().zip(mapping).any(|(p, [_, i])| {
             p.view.units[i]
                 .as_ref()

@@ -363,6 +363,30 @@ impl Panel {
             ui.label(text("Сопоставление идёт по точному ключу. Для кодов с нулями в начале выбирай текстовый столбец. Регистр и пробелы важны.",13.,MUTE));
             return true;
         };
+        if self.preview.is_none()
+            && task.is_none()
+            && self.root.join("models/office_pair.json").is_file()
+        {
+            ui.horizontal_wrapped(|ui| {
+                if self.suggested {
+                    badge(ui, "Подсказка модели", MINT, TURQ);
+                    ui.label(text(
+                        "Проверь ключ и показатель в обеих таблицах. Можно изменить выбор.",
+                        13.,
+                        INK,
+                    ));
+                } else {
+                    if key(ui, "Подобрать по данным", false) {
+                        task = Some(Task::Suggest(Box::new([a.clone(), b.clone()])));
+                    }
+                    ui.label(text(
+                        "Модель ищет совпадения по строкам. Текущий выбор может измениться.",
+                        13.,
+                        MUTE,
+                    ));
+                }
+            });
+        }
         if let (Some([_, i]), Some([_, j])) = (a.fields(), b.fields()) {
             if a.implicit() || b.implicit() {
                 if ui.checkbox(&mut self.confirmed,text("Проверил единицы измерения. Оба столбца используют одинаковый масштаб.",14.,INK)).changed(){self.preview=None;}

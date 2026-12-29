@@ -1,0 +1,273 @@
+{
+  "optimizer": "ShiraStep",
+  "lr": 0.007,
+  "seed": 728661,
+  "parameters": 1106,
+  "train": 4800,
+  "dev": 960,
+  "keys": {
+    "pairs": 8386,
+    "positive": 3900,
+    "epoch": 3,
+    "history": [
+      {
+        "epoch": 1,
+        "loss": 0.56588,
+        "accepted": 735,
+        "wrong": 0,
+        "floor": -1.0,
+        "gap": 0.75
+      },
+      {
+        "epoch": 3,
+        "loss": 0.24124,
+        "accepted": 780,
+        "wrong": 0,
+        "floor": -1.0,
+        "gap": 0.25
+      },
+      {
+        "epoch": 6,
+        "loss": 0.19084,
+        "accepted": 774,
+        "wrong": 0,
+        "floor": -1.0,
+        "gap": 1.5
+      },
+      {
+        "epoch": 10,
+        "loss": 0.1736,
+        "accepted": 779,
+        "wrong": 0,
+        "floor": -0.25,
+        "gap": 1.5
+      },
+      {
+        "epoch": 15,
+        "loss": 0.16469,
+        "accepted": 780,
+        "wrong": 0,
+        "floor": -0.5,
+        "gap": 2.0
+      },
+      {
+        "epoch": 20,
+        "loss": 0.15937,
+        "accepted": 780,
+        "wrong": 0,
+        "floor": -0.5,
+        "gap": 2.0
+      },
+      {
+        "epoch": 30,
+        "loss": 0.15646,
+        "accepted": 780,
+        "wrong": 0,
+        "floor": -1.0,
+        "gap": 3.0
+      }
+    ]
+  },
+  "amounts": {
+    "pairs": 39232,
+    "positive": 3300,
+    "epoch": 20,
+    "history": [
+      {
+        "epoch": 1,
+        "loss": 0.15424,
+        "accepted": 655,
+        "wrong": 0,
+        "floor": 0.0,
+        "gap": 8.0
+      },
+      {
+        "epoch": 3,
+        "loss": 0.00459,
+        "accepted": 659,
+        "wrong": 0,
+        "floor": 1.0,
+        "gap": 10.0
+      },
+      {
+        "epoch": 6,
+        "loss": 0.00367,
+        "accepted": 659,
+        "wrong": 0,
+        "floor": 2.0,
+        "gap": 10.0
+      },
+      {
+        "epoch": 10,
+        "loss": 0.00404,
+        "accepted": 659,
+        "wrong": 0,
+        "floor": 1.0,
+        "gap": 10.0
+      },
+      {
+        "epoch": 15,
+        "loss": 0.0037,
+        "accepted": 659,
+        "wrong": 0,
+        "floor": 2.0,
+        "gap": 10.0
+      },
+      {
+        "epoch": 20,
+        "loss": 0.00347,
+        "accepted": 660,
+        "wrong": 0,
+        "floor": -1.0,
+        "gap": 10.0
+      },
+      {
+        "epoch": 30,
+        "loss": 0.00375,
+        "accepted": 659,
+        "wrong": 0,
+        "floor": 1.0,
+        "gap": 10.0
+      }
+    ]
+  },
+  "elapsed_s": 51.371,
+  "sha256": "8210256cd4f43d07eea9c3b1fb9aab94ed6dbe624e4ec2762556c413fd60b1b5",
+  "dev_check": {
+    "items": 960,
+    "seed": 728663,
+    "median_ms": 3.187,
+    "p95_ms": 8.611,
+    "rules": {
+      "total": {
+        "right": 109,
+        "missed": 526,
+        "declined": 276,
+        "unsafe": 24,
+        "wrong": 25
+      },
+      "profiles": {
+        "ordinary": {
+          "right": 12,
+          "missed": 36,
+          "wrong": 12
+        },
+        "permuted": {
+          "right": 11,
+          "missed": 46,
+          "wrong": 3
+        },
+        "changed": {
+          "missed": 47,
+          "right": 12,
+          "wrong": 1
+        },
+        "legacy": {
+          "missed": 48,
+          "right": 12
+        },
+        "unlabelled": {
+          "missed": 60
+        },
+        "opaque": {
+          "missed": 60
+        },
+        "partial": {
+          "missed": 44,
+          "right": 16
+        },
+        "integer": {
+          "missed": 45,
+          "right": 8,
+          "wrong": 7
+        },
+        "same_totals": {
+          "missed": 48,
+          "wrong": 2,
+          "right": 10
+        },
+        "dual_value": {
+          "declined": 60
+        },
+        "dual_key": {
+          "declined": 60
+        },
+        "independent": {
+          "declined": 51,
+          "unsafe": 9
+        },
+        "mixed": {
+          "declined": 60
+        },
+        "tiny": {
+          "declined": 45,
+          "unsafe": 15
+        },
+        "dates": {
+          "missed": 45,
+          "right": 15
+        },
+        "colliding": {
+          "missed": 47,
+          "right": 13
+        }
+      }
+    },
+    "learned": {
+      "total": {
+        "right": 660,
+        "declined": 300
+      },
+      "profiles": {
+        "ordinary": {
+          "right": 60
+        },
+        "permuted": {
+          "right": 60
+        },
+        "changed": {
+          "right": 60
+        },
+        "legacy": {
+          "right": 60
+        },
+        "unlabelled": {
+          "right": 60
+        },
+        "opaque": {
+          "right": 60
+        },
+        "partial": {
+          "right": 60
+        },
+        "integer": {
+          "right": 60
+        },
+        "same_totals": {
+          "right": 60
+        },
+        "dual_value": {
+          "declined": 60
+        },
+        "dual_key": {
+          "declined": 60
+        },
+        "independent": {
+          "declined": 60
+        },
+        "mixed": {
+          "declined": 60
+        },
+        "tiny": {
+          "declined": 60
+        },
+        "dates": {
+          "right": 60
+        },
+        "colliding": {
+          "right": 60
+        }
+      }
+    }
+  }
+}

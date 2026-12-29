@@ -192,6 +192,26 @@ jobs:
           path: staging/office-pair/**
           if-no-files-found: error
           retention-days: 3
+      - name: Suggest matching columns from values and decline a tied result
+        if: success() || failure()
+        env:
+          SHIRO_MATCH_LAB: '1'
+        run: |
+          & .\.venv\Scripts\python.exe -B -m pytest -q tests/test_office_matching.py
+          if ($LASTEXITCODE -ne 0) { throw 'Column matching failed' }
+          & .\.venv\Scripts\python.exe -B -m bench.office_match_verify staging/office-match --prepare
+          if ($LASTEXITCODE -ne 0) { throw 'Matching fixtures unavailable' }
+          cargo test --quiet --locked --bin shiro office_match_workflow -- --ignored --test-threads=1 --nocapture
+          if ($LASTEXITCODE -ne 0) { throw 'Suggestion failed in the client' }
+          & .\.venv\Scripts\python.exe -B -m bench.office_match_verify staging/office-match
+      - name: Save the matching examples with operator confirmations
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: office-match
+          path: staging/office-match/**
+          if-no-files-found: error
+          retention-days: 3
   pilot:
     if: inputs.suite == 'pilot' || inputs.suite == 'native_pilot'
     name: Full closed-loop test on Windows
