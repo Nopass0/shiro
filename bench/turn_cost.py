@@ -87,7 +87,12 @@ def evaluate(args):
 
     t = time.perf_counter()
     bot = Dialogue(
-        args.root, args.models, threads=args.threads, backend="cpu", model=args.model
+        args.root,
+        args.models,
+        threads=args.threads,
+        backend="cpu",
+        model=args.model,
+        verify=None if args.client else True,
     )
     try:
         opened = stamp(t)
@@ -107,7 +112,9 @@ def evaluate(args):
             samples.append(test(bot, q, info, args.passes, args.limit, old_boundary))
             if not args.warm:
                 bot.clear()
+        print("Scoring complete, validating model digest", flush=True)
         return {
+            "policy": "client" if args.client else "draft",
             "cpus": cpu_budget(),
             "threads": args.threads,
             "passes": args.passes,
@@ -118,7 +125,9 @@ def evaluate(args):
             "samples": samples,
         }
     finally:
+        print("Releasing dialogue buffers", flush=True)
         bot.close()
+        print("Dialogue released", flush=True)
 
 
 if __name__ == "__main__":
@@ -129,6 +138,9 @@ if __name__ == "__main__":
     parser.add_argument("--model", default="Qwen3.5-2B-Q4_K_M.gguf")
     parser.add_argument("--threads", type=int, default=3)
     parser.add_argument("--warm", action="store_true")
+    parser.add_argument(
+        "--client", action="store_true", help="use the shipped CPU policy"
+    )
     parser.add_argument(
         "--mode", choices=("full", "empty", "short", "select"), default="full"
     )

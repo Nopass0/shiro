@@ -872,6 +872,7 @@ def test_only_the_shared_vocoder_may_be_linked(project, monkeypatch):
         pack.build(Path("bad"), mel=folder, **project)
     assert not Path("bad").exists()
 
+
 def test_first_run_guide_and_reviewed_practice_files(tmp_path):
     root = tmp_path / "package"
     pack.practice_guide(pack.Package(root), True)
@@ -880,4 +881,26 @@ def test_first_run_guide_and_reviewed_practice_files(tmp_path):
     folder = root / "PracticeOffice"
     assert (folder / "00 Начни здесь.txt").is_file()
     assert sum(f.is_file() for f in folder.rglob("*")) == 19
-    assert not any(f.suffix.lower() in {".exe",".cmd",".bat"} for f in folder.rglob("*"))
+    assert not any(
+        f.suffix.lower() in {".exe", ".cmd", ".bat"} for f in folder.rglob("*")
+    )
+
+
+def test_only_verified_compact_asr_is_packaged(project, monkeypatch):
+    alternative = put("other/converted.bin", b"reduced-range weights").resolve()
+    out = Path("Shiro")
+    with pytest.raises(ValueError, match="SHA-256 mismatch"):
+        pack.build(out, compact_asr=alternative, **project)
+    assert not out.exists()
+    before = pack.digest(Path(".local/models/tone.onnx"))
+    monkeypatch.setattr(pack, "COMPACT_ASR", pack.digest(alternative))
+    sha = pack.build(out, compact_asr=alternative, **project)
+    assert pack.verify(out, sha) == sha
+    info = json.loads((out / "SOURCES.json").read_text("utf8"))
+    assert info["compact_asr"]
+    assert info["inputs_sha256"]["converted/tone-cpu-q7.onnx"] == pack.COMPACT_ASR
+    assert ".local/models/tone.onnx" not in info["inputs_sha256"]
+    assert str(alternative) not in str(info)
+    assert pack.digest(out / "base/tone.onnx") == pack.COMPACT_ASR
+    assert pack.digest(Path(".local/models/tone.onnx")) == before
+    assert [p.name for p in out.rglob("*tone*")] == ["tone.onnx"]

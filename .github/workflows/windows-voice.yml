@@ -2,6 +2,10 @@ name: Shiro Windows speech
 on:
   workflow_dispatch:
     inputs:
+      compact_asr:
+        description: Test the shipped compact speech projection
+        type: boolean
+        default: false
       conversation:
         description: Also verify the pinned CPU dialogue model during a race
         type: boolean
@@ -61,6 +65,16 @@ jobs:
           python -m venv --system-site-packages .venv
           if ($LASTEXITCODE -ne 0) { throw 'No private runtime' }
           & .\.venv\Scripts\python.exe -B -m bench.audio_lab --online
+      - name: Verify the optional compact recognizer before replay
+        if: inputs.compact_asr
+        run: |
+          python -B -m scripts.tone_cpu runs/asr/tone-q7.onnx --bits 7
+          if ($LASTEXITCODE -ne 0) { throw 'ASR conversion failed' }
+          $sha = (Get-FileHash "runs/asr/tone-q7.onnx" -Algorithm SHA256).Hash
+          if ($sha -ne 'b7e843dee0e656374e778171f9eaf0fbf2cc40c3226da45b903f81d5f17d4c59') { throw 'Unknown conversion' }
+          Move-Item ".local/models/tone.onnx" "runs/asr/original.onnx"
+          Copy-Item "runs/asr/tone-q7.onnx" ".local/models/tone.onnx"
+          Set-Content -Path staging/voice/asr.json -Value (@{sha256=$sha} | ConvertTo-Json)
       - name: Replay speech interruptions and separate desktop events through the Rust client
         env:
           SHIRO_LAB_PLAYBACK: '1'
@@ -113,8 +127,8 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw 'Semantic encoder export failed' }
           & .\.venv\Scripts\python.exe -B -m scripts.get_dialogue
           if ($LASTEXITCODE -ne 0) { throw 'Dialogue model or its checksums are unavailable' }
-          & .\.venv\Scripts\python.exe -B -m bench.turn_cost staging/voice/turn-cost.json --mode select --threads 3 --warm --limit 60 --count 3
-          if ($LASTEXITCODE -ne 0) { throw 'The GGUF failed on Windows' }
+          & .\.venv\Scripts\python.exe -X faulthandler -B -u -m bench.turn_cost staging/voice/turn-cost.json --mode select --threads 3 --warm --limit 60 --count 3 --client
+          if ($LASTEXITCODE -ne 0) { throw "Client dialogue failed on Windows ($LASTEXITCODE)" }
           $failures = @()
           foreach ($key in @("name", "sum", "plan", "thought")) {
             $env:SHIRO_RACE_CASE = $key

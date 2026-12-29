@@ -43,6 +43,7 @@ RUNTIME = {
     "sentencepiece-0.2.1-cp312-cp312-win_amd64.whl": "4cdc7c36234fda305e85c32949c5211faaf8dd886096c7cea289ddc12a2d02de",
 }
 # Deliberately omit the earlier say.onnx and wave.onnx from .local/models.
+COMPACT_ASR = "b7e843dee0e656374e778171f9eaf0fbf2cc40c3226da45b903f81d5f17d4c59"
 BASE = {
     "accent.bin": "3612fcf980eb19ee96ce0be4ba633357acb0bed19b200a98bbb54ec205de1f0f",
     "asr_vocab.json": "9b5c1255eb3d2e2bcd3021fd9edb606fef735c3a3fc9841e56f3014829ea25a6",
@@ -604,8 +605,11 @@ def optional_files(pkg):
     specialist = Path("models/vocal-events.npz")
     if specialist.exists():
         pkg.copy(specialist, expected=VOCAL_EVENTS, weight=True)
-        pkg.copy(Path("models/licenses/VocalSound-CC-BY-SA-4.0.txt"),
-                 "licenses/VocalSound-CC-BY-SA-4.0.txt", expected=VOCAL_TERMS)
+        pkg.copy(
+            Path("models/licenses/VocalSound-CC-BY-SA-4.0.txt"),
+            "licenses/VocalSound-CC-BY-SA-4.0.txt",
+            expected=VOCAL_TERMS,
+        )
     for name in OPTIONAL_MODELS:
         src = Path("models", name)
         if src.exists():
@@ -792,7 +796,13 @@ See RuBERT-LICENSE.txt. Shiro converted the encoder to ONNX and separated
 the quantized token embedding table, scales and vocabulary.
 https://huggingface.co/sergeyzh/rubert-tiny-turbo/tree/93769a3baad2b037e5c2e4312fccf6bcfe082bf1
 https://huggingface.co/cointegrated/rubert-tiny2/tree/e8ed3b0c8bbf4fb6984c3de043bf7d2f4e5969ae
-""",
+""".replace(
+            b"Original ASR model and vocabulary, renamed.",
+            b"ASR model modified by Shiro. 137 MatMul projections use dynamic\n"
+            b"quantization with 7-bit symmetric weights. Original vocabulary, renamed."
+            if "converted/tone-cpu-q7.onnx" in pkg.sources
+            else b"Original ASR model and vocabulary, renamed.",
+        ),
     )
 
 
@@ -1371,6 +1381,7 @@ def assemble(
     needle=None,
     mel=None,
     office=False,
+    compact_asr=None,
 ):
     check_exe(exe)
     pkg.source(Path(__file__), "scripts/package_windows.py")
@@ -1386,7 +1397,16 @@ def assemble(
         runpy.run_path("integrations/office/package.py")["pack"](pkg)
     for folder, pins in ((".local/models", BASE), ("runs/timbre", TIMBRE)):
         for name, sha in pins.items():
-            pkg.copy(Path(folder, name), "base/" + name, expected=sha, weight=True)
+            if name == "tone.onnx" and compact_asr is not None:
+                # The optional conversion may live on a different volume.
+                pkg.copy(
+                    compact_asr,
+                    "base/tone.onnx",
+                    expected=COMPACT_ASR,
+                    key="converted/tone-cpu-q7.onnx",
+                )
+            else:
+                pkg.copy(Path(folder, name), "base/" + name, expected=sha, weight=True)
     if mel:
         live_voice(pkg, mel)
     runtime(pkg, wheels)
@@ -1405,6 +1425,7 @@ def assemble(
             "nano": bool(nano),
             "mel": bool(mel),
             "office": bool(office),
+            "compact_asr": compact_asr is not None,
             "app_local_msvcp": bool(vc),
             "blocks": bool(blocks),
             "blocks_assets": bool(assets),
@@ -1426,6 +1447,7 @@ def build(
     nano=None,
     mel=None,
     office=False,
+    compact_asr=None,
     vc=None,
     blocks=None,
     blocks_assets=None,
@@ -1446,7 +1468,18 @@ def build(
     with tempfile.TemporaryDirectory(dir=output.parent, prefix=".shiro-build-") as tmp:
         pkg = Package(Path(tmp) / "Shiro", test_links)
         manifest = assemble(
-            pkg, exe, wheels, lite, nano, vc, blocks, blocks_assets, needle, mel, office
+            pkg,
+            exe,
+            wheels,
+            lite,
+            nano,
+            vc,
+            blocks,
+            blocks_assets,
+            needle,
+            mel,
+            office,
+            compact_asr,
         )
         if locked and locked.read_bytes() != manifest:
             raise ValueError("source lock differs from these inputs or build options")
@@ -1474,6 +1507,9 @@ def main(argv=None):
     )
     p.add_argument("--exe", type=Path, default=EXE)
     p.add_argument("--wheels", type=Path, default=WHEELS)
+    p.add_argument(
+        "--compact-asr", type=Path, help="verified Q7 output of scripts.tone_cpu"
+    )
     p.add_argument(
         "--office",
         action="store_true",
@@ -1513,6 +1549,8 @@ def main(argv=None):
     )
     a = p.parse_args(argv)
     try:
+        if a.compact_asr and (a.add_nano or a.verify):
+            p.error("--compact-asr requires --output")
         if a.office and (a.add_nano or a.verify):
             p.error("--office requires --output")
         if a.mel and (a.add_nano or a.verify):
@@ -1577,6 +1615,7 @@ def main(argv=None):
             nano=a.nano,
             mel=a.mel,
             office=a.office,
+            compact_asr=a.compact_asr,
             vc=a.vc_runtime,
             blocks=a.blocks,
             blocks_assets=a.blocks_assets,
