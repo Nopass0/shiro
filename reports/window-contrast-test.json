@@ -1,0 +1,166 @@
+{
+  "freeze": "b2d895e649cb12cb9d31613e06f406610c835f0d328c7be7e62e527a1482c903",
+  "platform": "Linux",
+  "boards": 12,
+  "photo_counts": {
+    "mild": 27,
+    "incomplete": 0,
+    "steep": 21
+  },
+  "results": {
+    "preview/all": {
+      "hit": 184,
+      "wrong": 0,
+      "skip": 8,
+      "false": 2,
+      "reject": 1102
+    },
+    "preview/appended": {
+      "hit": 0,
+      "wrong": 0,
+      "skip": 0,
+      "false": 0,
+      "reject": 192
+    },
+    "preview/changed": {
+      "hit": 0,
+      "wrong": 0,
+      "skip": 0,
+      "false": 1,
+      "reject": 767
+    },
+    "preview/duplicate": {
+      "hit": 0,
+      "wrong": 0,
+      "skip": 0,
+      "false": 0,
+      "reject": 48
+    },
+    "preview/en": {
+      "hit": 95,
+      "wrong": 0,
+      "skip": 1,
+      "false": 0,
+      "reject": 552
+    },
+    "preview/mild": {
+      "hit": 104,
+      "wrong": 0,
+      "skip": 4,
+      "false": 2,
+      "reject": 619
+    },
+    "preview/ru": {
+      "hit": 89,
+      "wrong": 0,
+      "skip": 7,
+      "false": 2,
+      "reject": 550
+    },
+    "preview/single": {
+      "hit": 0,
+      "wrong": 0,
+      "skip": 0,
+      "false": 0,
+      "reject": 48
+    },
+    "preview/steep": {
+      "hit": 80,
+      "wrong": 0,
+      "skip": 4,
+      "false": 0,
+      "reject": 483
+    },
+    "preview/subphrase": {
+      "hit": 0,
+      "wrong": 0,
+      "skip": 0,
+      "false": 1,
+      "reject": 47
+    },
+    "preview/unique": {
+      "hit": 184,
+      "wrong": 0,
+      "skip": 8,
+      "false": 0,
+      "reject": 0
+    },
+    "without_guard/all": {
+      "hit": 184,
+      "wrong": 0,
+      "skip": 8,
+      "false": 25,
+      "reject": 1079
+    },
+    "without_guard/appended": {
+      "hit": 0,
+      "wrong": 0,
+      "skip": 0,
+      "false": 0,
+      "reject": 192
+    },
+    "without_guard/changed": {
+      "hit": 0,
+      "wrong": 0,
+      "skip": 0,
+      "false": 1,
+      "reject": 767
+    },
+    "without_guard/duplicate": {
+      "hit": 0,
+      "wrong": 0,
+      "skip": 0,
+      "false": 0,
+      "reject": 48
+    },
+    "without_guard/en": {
+      "hit": 95,
+      "wrong": 0,
+      "skip": 1,
+      "false": 0,
+      "reject": 552
+    },
+    "without_guard/mild": {
+      "hit": 104,
+      "wrong": 0,
+      "skip": 4,
+      "false": 13,
+      "reject": 608
+    },
+    "without_guard/ru": {
+      "hit": 89,
+      "wrong": 0,
+      "skip": 7,
+      "false": 25,
+      "reject": 527
+    },
+    "without_guard/single": {
+      "hit": 0,
+      "wrong": 0,
+      "skip": 0,
+      "false": 0,
+      "reject": 48
+    },
+    "without_guard/steep": {
+      "hit": 80,
+      "wrong": 0,
+      "skip": 4,
+      "false": 12,
+      "reject": 471
+    },
+    "without_guard/subphrase": {
+      "hit": 0,
+      "wrong": 0,
+      "skip": 0,
+      "false": 24,
+      "reject": 24
+    },
+    "without_guard/unique": {
+      "hit": 184,
+      "wrong": 0,
+      "skip": 8,
+      "false": 0,
+      "reject": 0
+    }
+  }
+}
