@@ -26,6 +26,7 @@ from bench.window_dialog import MODELS, ROOT, locked
 from bench.window_select import require_freeze
 from shira.read_target import Word
 from shira.window_control import WindowControl
+from shira.window_locale import WindowLocale
 from shira.window_point import WindowPoint
 from shira.window_select import WindowSelect
 
@@ -398,6 +399,63 @@ def label_diagnostics(working, tasks, facts, ru):
     return summary
 
 
+def translation_probe(working, tasks):
+    """Read-only alternate descriptions. No extra mouse input is dispatched."""
+    result = {}
+    for label, engine in (
+        ("before", WindowSelect(MODELS)),
+        ("after", WindowLocale(MODELS)),
+    ):
+        positive = Counter()
+        negatives = Counter()
+        for page in (0, 1):
+            source = load_image(working, page)
+            for scale in SCALES:
+                image = rescale(source, scale)
+                for requested, queries in (
+                    (
+                        0,
+                        (
+                            "Покажи поле «Что»",
+                            "Покажи поле поиска",
+                            'Click the "Find what" field',
+                        ),
+                    ),
+                    (
+                        1,
+                        (
+                            "Покажи поле «Чем»",
+                            "Покажи поле замены",
+                            'Click the "Replace with" field',
+                        ),
+                    ),
+                ):
+                    expected = next(
+                        (
+                            v
+                            for v in tasks[page]
+                            if v.kind == "entry" and v.key == requested
+                        ),
+                        None,
+                    )
+                    for query in queries:
+                        hint = engine.suggest(image, query)
+                        if expected is None:
+                            negatives["n"] += 1
+                            negatives["offered"] += int(hint is not None)
+                        else:
+                            pt = (
+                                source_point(hint.point, source, image)
+                                if hint
+                                else None
+                            )
+                            positive["n"] += 1
+                            positive["offered"] += int(hint is not None)
+                            positive["correct"] += int(expected.inside(pt))
+        result[label] = {"known": dict(positive), "missing_replace": dict(negatives)}
+    return result
+
+
 def tree_hint(request, entries, complete):
     """Exact Unicode comparison only. Refuse clipped, hidden or ambiguous names.
 
@@ -562,6 +620,7 @@ def measure(exe, working, ru, engines):
             "own_client_file_trials": group(local, "label"),
             "msaa_preview_no_input": tree_trials(working, tasks, ru),
             "entry_variants_no_input": label_diagnostics(working, tasks, facts, ru),
+            "alias_preview_no_input": translation_probe(working, tasks),
             "system_locale": ["ru" if row[1] else "en_or_other" for row in facts],
             "dpi": [row[2] for row in facts],
             "targets": dict(Counter(t.kind for row in tasks.values() for t in row)),
@@ -583,6 +642,9 @@ def evaluate(out):
         "control_freeze": locked(),
         "select_freeze": require_freeze(),
         "threshold": 0.8,
+        "locale_code": hashlib.sha256(
+            (ROOT / "shira/window_locale.py").read_bytes().replace(b"\r\n", b"\n")
+        ).hexdigest(),
         "capture": "primary PrintWindow, separate visible own-client DC trials",
         "system_files": {
             "fixture": hashlib.sha256(
@@ -603,6 +665,7 @@ def evaluate(out):
         "base": WindowPoint(MODELS),
         "control": WindowControl(MODELS),
         "select": WindowSelect(MODELS),
+        "locale": WindowLocale(MODELS),
     }
     with tempfile.TemporaryDirectory(
         dir=temporary_parent(), prefix="ShiroFixture-"
