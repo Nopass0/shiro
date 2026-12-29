@@ -32,6 +32,7 @@ fn preview(image: &Frame) -> ColorImage {
 impl Session {
     fn paint(&mut self, ui: &mut Ui, h: f32) {
         let manual = self.manual();
+        let comparing = self.compares();
         ui.horizontal_wrapped(|ui| {
             badge(ui, "СМОТРЮ", MINT, TURQ);
             ui.label(title(format!("«{}»", self.goal), 15., INK));
@@ -101,7 +102,11 @@ impl Session {
                 }
                 Answer::Absent => {
                     ui.label(text(
-                        if self.form == Some(FormRole::Row) {
+                        if self.review.is_some() {
+                            "Повторная проверка не пройдена. Выдели строку вручную."
+                        } else if self.form == Some(FormRole::Compare) {
+                            "Не вижу всех полей в одной строке. Прокрути список вручную."
+                        } else if self.form == Some(FormRole::Row) {
                             "Нет однозначной строки. Листай список вручную."
                         } else {
                             "Видимой цели пока нет. Продолжаю смотреть."
@@ -114,7 +119,11 @@ impl Session {
             }
         } else {
             ui.label(text(
-                if self.form == Some(FormRole::Row) {
+                if self.review.is_some() {
+                    "Заново сверяю номер, дату и сумму. Дождись зелёной рамки."
+                } else if self.form == Some(FormRole::Compare) {
+                    "Сверяю все три значения в одной строке."
+                } else if self.form == Some(FormRole::Row) {
                     "Проверяю номер в видимой части списка. Клик недоступен."
                 } else if self.hint {
                     "Ищу по описанию. Клик недоступен."
@@ -126,6 +135,11 @@ impl Session {
             ));
             None
         };
+        if hit.is_none() {
+            if let Some(proof) = &mut self.evidence {
+                proof.shown = None;
+            }
+        }
         let fps = self.frames as f32 / self.began.elapsed().as_secs_f32().max(0.25);
         let ocr = if let Some(proof) = &self.evidence {
             format!("OCR {} мс   ·   ответ {} мс", proof.ocr_ms, proof.round_ms)
@@ -187,6 +201,20 @@ impl Session {
             let marked = region.expand(3.);
             painter.rect_stroke(marked, 3., Stroke::new(5_f32, BG), StrokeKind::Outside);
             painter.rect_stroke(marked, 3., Stroke::new(3_f32, accent), StrokeKind::Outside);
+            if let Some(fields) = self.evidence.as_ref().and_then(|p| p.fields) {
+                for [l, t, r, b] in fields {
+                    let rect = Rect::from_min_max(
+                        area.min + vec2(l, t) * area.size(),
+                        area.min + vec2(r, b) * area.size(),
+                    );
+                    painter.rect_stroke(
+                        rect.expand(1.),
+                        2.,
+                        Stroke::new(2_f32, accent),
+                        StrokeKind::Outside,
+                    );
+                }
+            }
             let center = region.center();
             let hint_width = if manual { 84. } else { 42. };
             let edge = hint_width * 0.5 + 3.;
@@ -208,12 +236,18 @@ impl Session {
             painter.text(
                 hint.center(),
                 Align2::CENTER_CENTER,
-                if manual { "Вручную" } else { "F10" },
+                if self.compares() && manual {
+                    "Сверка"
+                } else if manual {
+                    "Вручную"
+                } else {
+                    "F10"
+                },
                 font(13., true),
                 BG,
             );
             if let Some(proof) = self.evidence.as_mut() {
-                if visible && !manual {
+                if visible && (!manual || comparing) {
                     proof.shown.get_or_insert_with(Instant::now);
                 } else {
                     proof.shown = None;
@@ -414,6 +448,8 @@ impl Watch {
             ui.label(text(
                 if role == FormRole::Amount {
                     "Введи сумму с копейками. Укажи валюту, если она видна рядом."
+                } else if role == FormRole::Compare {
+                    "Укажи документ с номером, дату и сумму через |. Новый F8 сохранит значения и выключит доступ к кадрам."
                 } else if role == FormRole::Row {
                     "Укажи слово и номер из 3–9 цифр. Листай список вручную, я подсвечу одну видимую строку."
                 } else {
@@ -439,6 +475,10 @@ impl Watch {
             "Например, Каталог"
         };
         if previous != (self.hint, self.form) {
+            if previous.1 == Some(FormRole::Compare) {
+                self.query.clear();
+                self.forget = true;
+            }
             self.permit = false;
             self.note.clear();
         }
@@ -480,7 +520,9 @@ impl Watch {
                 back=key(ui,"К действиям",false);
                 ui.label(title("Поток окна",18.,INK));
                 if self.active() {
-                    if routed {
+                    if self.form==Some(FormRole::Compare) {
+                        pause=ui.add_enabled_ui(self.session.as_ref().is_none_or(|s|s.clicked.is_none()),|ui|key(ui,"В другое окно",false)).inner;
+                    } else if routed {
                         pause=ui.add_enabled_ui(self.session.as_ref().is_none_or(|s|s.clicked.is_none()),|ui|key(ui,"Пауза",false)).inner;
                     }
                     stop=key(ui,"Стоп   F9",true);
@@ -503,10 +545,25 @@ impl Watch {
                     } else {
                         ui.label(text("F10 на каждый шаг. Прокручивай вручную. Для другого окна нажми F8.",13.,MUTE));
                     }
+                } else if s.compares() {
+                    if s.rechecked {
+                        ui.label(text("Кадр изменился. Нажатие отменено, снова проверяю все три значения.",13.,AMBER));
+                    }
+                    if s.review.is_some() {
+                        ui.label(text("Только в списке Windows. F10 нажмёт по номеру один раз. Проверь все три поля.",14.,MINT));
+                    } else {
+                        ui.horizontal_wrapped(|ui|{
+                            if ui.add_enabled_ui(s.can_choose_row(),|ui|key(ui,"Проверить для выбора",false)).inner {
+                                s.choose_row(&mut self.stream);
+                                self.note.clear();
+                            }
+                            ui.label(text("Для следующей сверки нажми «В другое окно», затем F8.",13.,MUTE));
+                        });
+                    }
                 } else if s.rechecked && s.clicked.is_none() {
                     ui.label(text("Кадр изменился. Клика не было. Проверь новую рамку перед F10.",13.,AMBER));
                 }
-                s.paint(ui,height-if routed{62.}else if s.rechecked{22.}else{0.});
+                s.paint(ui,height-if routed||s.compares(){62.}else if s.rechecked{22.}else{0.});
                 return;
             }
             card(PANEL,12).show(ui,|ui| {
@@ -556,8 +613,10 @@ impl Watch {
             }
             card(TURQ,10).show(ui,|ui| {
                 ui.set_min_width(ui.available_width());
-                ui.label(title(if self.hint{"Только подсветка"}else{"Как подтвердить"},15.,MINT));
-                ui.label(text(if self.hint {
+                ui.label(title(if self.form==Some(FormRole::Compare){"Сверка по трём значениям"}else if self.hint{"Только подсветка"}else{"Как подтвердить"},15.,MINT));
+                ui.label(text(if self.form==Some(FormRole::Compare){
+                    "Сначала подсвечу три поля. Для выбора строки в обычном списке Windows нажми «Проверить для выбора». Один клик возможен только после повторной сверки и F10."
+                }else if self.hint {
                     "Янтарная рамка показывает подсказку. Проверь её и нажми в самом приложении вручную. F10 здесь отключён."
                 }else if routed{
                     "Проверь зелёную рамку. Одно нажатие F10 разрешает один клик. После видимого изменения я найду следующую подпись. F9 очистит список."
@@ -565,8 +624,13 @@ impl Watch {
                 ui.label(text("Для другой программы нажми F8 в её окне. Не открывай в потоке приватные данные.",13.,MUTE));
             });
         });
-        if back || (routed && stop) {
+        if back || ((routed || self.form == Some(FormRole::Compare)) && stop) {
             self.close(worker);
+        } else if pause && self.form == Some(FormRole::Compare) {
+            self.finish(
+                worker,
+                "Поток остановлен, значения сохранены. В нужном окне нажми F8.",
+            );
         } else if stop || pause {
             self.finish(worker, "Поток остановлен.");
         } else if switch {

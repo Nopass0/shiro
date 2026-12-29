@@ -72,16 +72,26 @@ struct Request {
 struct Evidence {
     image: Arc<Frame>,
     answer: Answer,
+    fields: Option<[frame::Bounds; 2]>,
     returned: Instant,
     shown: Option<Instant>,
     ocr_ms: u32,
     round_ms: u32,
+}
+// Explicit request for one fresh verification of exactly the three fields
+// just shown. Any changed client pixel revokes this request, even if it
+// changes back while the independent OCR is running.
+struct Review {
+    image: Arc<Frame>,
+    boxes: [frame::Bounds; 3],
+    started: Instant,
 }
 struct Session {
     win: Target,
     goal: String,
     hint: bool,
     form: Option<FormRole>,
+    review: Option<Review>,
     transfer: bool,
     selected: Option<practice::Selection>,
     latest: Option<Arc<Frame>>,
@@ -126,6 +136,7 @@ impl Session {
             hint: false,
             form: None,
             transfer: false,
+            review: None,
             selected: None,
             latest: None,
             pending: None,
@@ -169,8 +180,56 @@ impl Session {
         self.recheck(fresh);
         Ok(())
     }
+    fn compares(&self) -> bool {
+        self.hint
+            && self.form == Some(FormRole::Compare)
+            && !self.transfer
+            && self.selected.is_none()
+            && form::comparison(&self.goal).is_some()
+    }
     fn manual(&self) -> bool {
+        if self.compares() && self.review.is_some() {
+            return false;
+        }
         self.hint || self.form.is_some() || (practice::open(&self.goal) && self.selected.is_none())
+    }
+    fn can_choose_row(&self) -> bool {
+        self.compares()
+            && self.review.is_none()
+            && self.clicked.is_none()
+            && self.pending.is_none()
+            && self.evidence.as_ref().is_some_and(|proof| {
+                matches!(proof.answer, Answer::Hint(..))
+                    && proof.fields.is_some()
+                    && proof.shown.is_some()
+                    && proof.returned.elapsed() <= VALID
+                    && self.latest.as_ref().is_some_and(|img| {
+                        img.at.elapsed() <= FRESH && proof.image.unchanged_client(img)
+                    })
+            })
+    }
+    fn choose_row(&mut self, stream: &mut u64) {
+        if self.can_choose_row() {
+            // A preview can never be promoted to a click. Require a fresh
+            // capture, an independent OCR, a visible overlay and a new F10.
+            let Some(proof) = self.evidence.take() else {
+                return;
+            };
+            let (Some(id), Some([date, amount])) = (proof.answer.bounds(), proof.fields) else {
+                return;
+            };
+            self.review = Some(Review {
+                image: proof.image,
+                boxes: [id, date, amount],
+                started: Instant::now(),
+            });
+            self.latest = None;
+            self.texture = None;
+            self.capture = None;
+            self.rechecked = false;
+            self.due = Instant::now();
+            *stream = stream.wrapping_add(1).max(1);
+        }
     }
     fn next(&mut self, image: Arc<Frame>) {
         self.capture = None;
@@ -182,6 +241,18 @@ impl Session {
             .latest
             .as_ref()
             .is_some_and(|prev| prev.client == image.client && prev.rgb == image.rgb);
+        if self.review.as_ref().is_some_and(|requested| {
+            image.paint_pending
+                || requested.started.elapsed() > TIMEOUT
+                || (!identical && !requested.image.unchanged_client(&image))
+        }) {
+            self.review = None;
+            self.evidence = None;
+            self.rechecked = true;
+            if let Some(query) = &mut self.pending {
+                query.invalidated = true;
+            }
+        }
         if identical {
             if let (Some(prev), Some((stamp, _))) = (&self.latest, &mut self.texture) {
                 if *stamp == prev.at {
@@ -269,8 +340,11 @@ impl Session {
                 packet["target"] = Value::String(role.instruction(&self.goal));
             }
         }
+        if self.compares() && self.review.is_some() {
+            packet["choose_row"] = Value::Bool(true);
+        }
         let rgb = img.rgb.as_raw();
-        let preview = self.hint && !self.transfer;
+        let preview = self.hint && !self.transfer && self.review.is_none();
         let mono = preview && self.form == Some(FormRole::Row);
         if let Some(gray) = mono.then(|| gray_rows(&img.rgb)).flatten() {
             packet["gray"] = Value::String(STANDARD.encode(gray));
@@ -299,17 +373,33 @@ impl Session {
         if v["protected"] == true {
             return Err("Защищённые данные. Продолжи самостоятельно.".into());
         }
-        let mut answer = if self.hint {
+        let (mut answer, fields) = if self.compares() {
+            let (answer, fields) =
+                Answer::comparison(v, &self.goal, &request.image, self.review.is_some());
+            if let Some(review) = &self.review {
+                match (answer.bounds(), fields) {
+                    (Some(id), Some([date, amount]))
+                        if review.boxes == [id, date, amount]
+                            && review.image.unchanged_client(&request.image) =>
+                    {
+                        (answer, fields)
+                    }
+                    _ => (Answer::Absent, None),
+                }
+            } else {
+                (answer, fields)
+            }
+        } else if self.hint {
             if self.form.is_some_and(|role| {
                 v["label"].as_str() != Some(self.goal.as_str())
                     || !v["source"].as_str().is_some_and(|name| role.accepts(name))
             }) {
-                Answer::Absent
+                (Answer::Absent, None)
             } else {
-                Answer::hint(v, &request.image)
+                (Answer::hint(v, &request.image), None)
             }
         } else {
-            Answer::read(v, &self.goal, &request.image)
+            (Answer::read(v, &self.goal, &request.image), None)
         };
         if let Answer::Found(hit) = &mut answer {
             hit.transferred = self.transfer;
@@ -326,6 +416,7 @@ impl Session {
         self.evidence = Some(Evidence {
             image: request.image,
             answer,
+            fields,
             returned: Instant::now(),
             shown: None,
             ocr_ms: v["ms"]
@@ -345,6 +436,17 @@ impl Session {
         let Answer::Found(hit) = &proof.answer else {
             return None;
         };
+        if hit.compared.is_some() != (self.compares() && self.review.is_some())
+            || (hit.compared.is_some()
+                && (proof.fields != hit.compared
+                    || self
+                        .review
+                        .as_ref()
+                        .is_none_or(|r| r.started.elapsed() > TIMEOUT)
+                    || form::comparison(&self.goal) != Some(hit.label.as_str())))
+        {
+            return None;
+        }
         let current = self.latest.as_ref()?;
         if pressed.elapsed() > Duration::from_millis(620)
             || pressed < proof.shown?
@@ -510,8 +612,23 @@ impl Watch {
         self.forget = true;
     }
     // An explicit F8 always revokes access to the old window. Only the
-    // user's list and step index can carry over to a new consent screen.
+    // user's list and step index or their own comparison query can carry
+    // over to a new consent screen.
     pub fn reselect(&mut self, worker: Option<&Worker>) {
+        if self.open
+            && self.route.is_none()
+            && self.hint
+            && self.form == Some(FormRole::Compare)
+            && FormRole::Compare.valid(self.query.trim())
+            && self.session.as_ref().is_none_or(|s| s.clicked.is_none())
+        {
+            self.finish(
+                worker,
+                "Окно выбрано заново. Проверь свои три значения и разреши просмотр.",
+            );
+            self.detached = None;
+            return;
+        }
         if self.route.is_none() {
             self.close(worker);
             return;
@@ -528,6 +645,12 @@ impl Watch {
         self.detached = None;
     }
     fn reject(&mut self, worker: Option<&Worker>, reason: String) {
+        if self.form == Some(FormRole::Compare) {
+            // Only explicit F8 may carry this tuple into another window.
+            self.close(worker);
+            self.detached = Some(reason);
+            return;
+        }
         if reason == frame::CHANGED || reason == practice::MANUAL_OPEN {
             // This failure is raised before dispatch, including a target
             // moving on hover. Do not offer to mark such a step complete.
@@ -607,7 +730,15 @@ impl Watch {
             self.note = "Дождись зелёной рамки и нажми F10 ещё раз.".into();
             return;
         };
-        let (win, goal, stream) = (s.win.clone(), s.goal.clone(), self.stream);
+        let goal = if hit.compared.is_some() {
+            let Some(key) = form::comparison(&s.goal) else {
+                return;
+            };
+            key.to_owned()
+        } else {
+            s.goal.clone()
+        };
+        let (win, stream) = (s.win.clone(), self.stream);
         let file = s.selected.clone();
         let routed = self.route.is_some();
         self.note.clear();

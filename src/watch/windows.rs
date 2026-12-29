@@ -220,18 +220,55 @@ pub(crate) fn watch_capture(t: &Target, stop: &Halt) -> Result<Frame, String> {
     frame.paint_pending = waiting_for_list(t, &frame.rgb);
     Ok(frame)
 }
-fn exposed(t: &Target, hit: &Hit) -> Result<POINT, String> {
-    let [l, y, r, b] = hit.bounds;
-    let dx = (r - l) * 0.12;
-    let dy = (b - y) * 0.18;
-    for q in [
-        [l + dx, y + dy],
-        [r - dx, b - dy],
-        [l + dx, b - dy],
-        [r - dx, y + dy],
-    ] {
-        point_for(t, q)?;
+// Veto only. Never choose a row from accessibility names or the list's index.
+// The optional three-field confirmation can select a standard list item,
+// but not an edit, hyperlink, checkbox, owner-drawn row, or arbitrary button.
+fn ordinary_list(t: &Target, h: HWND) -> bool {
+    use windows::Win32::UI::Controls::{
+        LVM_GETEXTENDEDLISTVIEWSTYLE, LVS_EDITLABELS, LVS_EX_CHECKBOXES, LVS_EX_FULLROWSELECT,
+        LVS_EX_ONECLICKACTIVATE, LVS_EX_TRACKSELECT, LVS_NOCOLUMNHEADER, LVS_OWNERDRAWFIXED,
+        LVS_REPORT, LVS_TYPEMASK,
+    };
+    unsafe {
+        let style = GetWindowLongW(h, GWL_STYLE) as u32;
+        if !class(h).eq_ignore_ascii_case("SysListView32")
+            || !IsChild(hwnd(t), h).as_bool()
+            || !IsWindowVisible(h).as_bool()
+            || style & LVS_TYPEMASK != LVS_REPORT
+            || style & (LVS_EDITLABELS | LVS_OWNERDRAWFIXED | LVS_NOCOLUMNHEADER) != 0
+        {
+            return false;
+        }
+        let mut extra = 0;
+        if SendMessageTimeoutW(
+            h,
+            LVM_GETEXTENDEDLISTVIEWSTYLE,
+            WPARAM(0),
+            LPARAM(0),
+            SMTO_ABORTIFHUNG | SMTO_BLOCK | SMTO_ERRORONEXIT,
+            60,
+            Some(&mut extra),
+        )
+        .0 == 0
+        {
+            return false;
+        }
+        let extension = extra as u32;
+        extension & LVS_EX_FULLROWSELECT != 0
+            && extension & (LVS_EX_CHECKBOXES | LVS_EX_ONECLICKACTIVATE | LVS_EX_TRACKSELECT) == 0
     }
+}
+fn exposed(t: &Target, hit: &Hit) -> Result<POINT, String> {
+    let corners = |[l, y, r, b]: [f32; 4]| {
+        let dx = (r - l) * 0.12;
+        let dy = (b - y) * 0.18;
+        [
+            [l + dx, y + dy],
+            [r - dx, b - dy],
+            [l + dx, b - dy],
+            [r - dx, y + dy],
+        ]
+    };
     let p = point_for(t, hit.center())?;
     unsafe {
         let h = WindowFromPoint(p);
@@ -242,6 +279,23 @@ fn exposed(t: &Target, hit: &Hit) -> Result<POINT, String> {
         GetWindowThreadProcessId(h, Some(&mut pid));
         if pid != t.pid {
             return Err(CONCEALED.into());
+        }
+        if let Some(fields) = hit.compared {
+            if !ordinary_list(t, h) {
+                return Err("Это не обычный список Windows. Выдели строку вручную.".into());
+            }
+            for bounds @ [l, y, r, b] in [hit.bounds, fields[0], fields[1]] {
+                let center = [(l + r) * 0.5, (y + b) * 0.5];
+                for q in corners(bounds).into_iter().chain([center]) {
+                    if WindowFromPoint(point_for(t, q)?) != h {
+                        return Err(CONCEALED.into());
+                    }
+                }
+            }
+        } else {
+            for q in corners(hit.bounds) {
+                point_for(t, q)?;
+            }
         }
     }
     Ok(p)

@@ -254,6 +254,34 @@ fn preview_own_list(details: bool) {
     );
     let win = owned_window(&child);
     let halt = Halt::default();
+    // Only the pristine full-row report list is eligible for a second
+    // check. Do not send any input or selection message in this test.
+    unsafe {
+        use windows::Win32::UI::Controls::{
+            LVM_SETEXTENDEDLISTVIEWSTYLE, LVS_EX_CHECKBOXES, LVS_EX_FULLROWSELECT,
+            LVS_EX_ONECLICKACTIVATE, LVS_EX_TRACKSELECT,
+        };
+        let list = GetDlgItem(Some(hwnd(&win)), LIST_ID).unwrap();
+        let mut owner = 0;
+        GetWindowThreadProcessId(list, Some(&mut owner));
+        assert_eq!(owner, child.0.id());
+        let selectable = LVS_EX_FULLROWSELECT;
+        for style in [
+            selectable,
+            selectable | LVS_EX_ONECLICKACTIVATE,
+            selectable | LVS_EX_CHECKBOXES,
+            selectable | LVS_EX_TRACKSELECT,
+            0,
+        ] {
+            SendMessageW(
+                list,
+                LVM_SETEXTENDEDLISTVIEWSTYLE,
+                Some(WPARAM(0)),
+                Some(LPARAM(style as isize)),
+            );
+            assert_eq!(ordinary_list(&win, list), details && style == selectable);
+        }
+    }
     if details {
         unsafe {
             let list = GetDlgItem(Some(hwnd(&win)), LIST_ID).unwrap();

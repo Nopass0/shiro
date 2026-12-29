@@ -15,6 +15,8 @@ pub(crate) struct Hit {
     pub score: f32,
     // Assigned by the local route, never deserialized from the worker.
     pub(super) transferred: bool,
+    // Assigned only after a distinct explicit comparison in the live UI.
+    pub(crate) compared: Option<[Bounds; 2]>,
 }
 impl Hit {
     pub fn center(&self) -> [f32; 2] {
@@ -390,7 +392,7 @@ impl Frame {
     }
     #[cfg(any(windows, test))]
     pub(crate) fn matches_hit(&self, other: &Self, hit: &Hit) -> bool {
-        if hit.transferred {
+        if hit.transferred || hit.compared.is_some() {
             self.unchanged_client(other)
         } else {
             self.same(other, Some(hit.bounds))
@@ -428,6 +430,7 @@ impl Answer {
             Some("control-radio") => "Переключатель",
             Some("paper-amount") => "Сумма",
             Some("list-row") => "Строка списка",
+            Some("paper-compare") => "Номер, дата и сумма совпадают",
             Some("paper-text") => "Надпись",
             Some("paper-edit") => "Поле ввода",
             Some("paper-select") => "Стрелка списка",
@@ -453,6 +456,12 @@ impl Answer {
         Self::Hint(bounds, kind, score as f32)
     }
     pub fn read(value: &Value, goal: &str, frame: &Frame) -> Self {
+        if value["source"] == "verified-row" || value.get("reference").is_some() {
+            return Self::Blocked("Сверка требует отдельного подтверждения.");
+        }
+        Self::exact(value, goal, frame)
+    }
+    fn exact(value: &Value, goal: &str, frame: &Frame) -> Self {
         if value["hint"] == true
             || value["source"]
                 .as_str()
@@ -489,6 +498,7 @@ impl Answer {
         let hit = Hit {
             label: value["label"].as_str().unwrap_or_default().to_owned(),
             transferred: false,
+            compared: None,
             bounds,
             score: value["confidence"].as_f64().unwrap_or_default() as f32,
         };
@@ -496,6 +506,71 @@ impl Answer {
             return Self::Blocked("Подпись, уверенность или действие не прошли проверку.");
         }
         Self::Found(hit)
+    }
+    /// The literal label, linked amount and date must appear in distinct
+    /// fields on the same line. These checks never grant other actions.
+    pub(super) fn comparison(
+        value: &Value,
+        goal: &str,
+        frame: &Frame,
+        select: bool,
+    ) -> (Self, Option<[Bounds; 2]>) {
+        let absent = || (Self::Absent, None);
+        let Some(key) = super::form::comparison(goal) else {
+            return absent();
+        };
+        if value["found"] == false && value["hint"] == true && !select {
+            let note = match value["discrepancy"].as_str() {
+                Some("amount") => "Номер и дата совпадают. Сумма отличается.",
+                Some("date") => "Номер и сумма совпадают. Дата отличается.",
+                Some("both") => "Номер совпадает. Сумма и дата отличаются.",
+                Some("id") => "Нет единственной видимой строки с этим номером. Прокрути список.",
+                _ => "Не могу уверенно прочитать все поля одной строки.",
+            };
+            return (Self::Blocked(note), None);
+        }
+        let mut answer = if select {
+            if value["source"] != "verified-row"
+                || value["reference"] != goal
+                || value["label"] != key
+                || value["protected"] != false
+                || value["confidence"].as_f64().unwrap_or(0.) < 0.90
+            {
+                return absent();
+            }
+            let Self::Found(hit) = Self::exact(value, key, frame) else {
+                return absent();
+            };
+            Self::Found(hit)
+        } else if value["source"] == "paper-compare" && value["label"] == goal {
+            Self::hint(value, frame)
+        } else {
+            return absent();
+        };
+        let Some(id) = answer.bounds() else {
+            return absent();
+        };
+        let Ok(fields) = serde_json::from_value::<[Bounds; 2]>(value["fields"].clone()) else {
+            return absent();
+        };
+        let mut regions = [id, fields[0], fields[1]];
+        if regions.iter().any(|v| frame.region(*v).is_none()) {
+            return absent();
+        }
+        let center = (id[1] + id[3]) * 0.5;
+        if !fields.iter().all(|[_, y, _, b]| {
+            *y < center && center < *b && id[1] < (*y + *b) * 0.5 && (*y + *b) * 0.5 < id[3]
+        }) {
+            return absent();
+        }
+        regions.sort_by(|a, b| a[0].total_cmp(&b[0]));
+        if regions.windows(2).any(|pair| pair[0][2] >= pair[1][0]) {
+            return absent();
+        }
+        if let Self::Found(hit) = &mut answer {
+            hit.compared = Some(fields);
+        }
+        (answer, Some(fields))
     }
     pub fn bounds(&self) -> Option<Bounds> {
         match self {

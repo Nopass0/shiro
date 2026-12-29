@@ -5,6 +5,7 @@
 pub(super) enum FormRole {
     Amount,
     Row,
+    Compare,
     Text,
     Edit,
     Select,
@@ -14,9 +15,10 @@ pub(super) enum FormRole {
 }
 
 impl FormRole {
-    pub(super) const ALL: [Self; 8] = [
+    pub(super) const ALL: [Self; 9] = [
         Self::Amount,
         Self::Row,
+        Self::Compare,
         Self::Text,
         Self::Edit,
         Self::Select,
@@ -29,6 +31,7 @@ impl FormRole {
         match self {
             Self::Amount => "Сумма",
             Self::Row => "Строка",
+            Self::Compare => "Сверка",
             Self::Text => "Надпись",
             Self::Edit => "Поле",
             Self::Select => "Список",
@@ -41,6 +44,7 @@ impl FormRole {
         match self {
             Self::Amount => "Например, 1 482,00",
             Self::Row => "Например, Заявка 17781",
+            Self::Compare => "Пакет 12345 | 15.03.2026 | 1 482,00",
             Self::Text => "Например, Дело 837-Б",
             Self::Edit => "Например, Редактор",
             Self::Select => "Например, Версия",
@@ -53,6 +57,7 @@ impl FormRole {
         match self {
             Self::Amount => source == "paper-amount",
             Self::Row => source == "list-row",
+            Self::Compare => source == "paper-compare",
             Self::Text => source == "paper-text",
             Self::Edit => source == "paper-edit",
             Self::Select => source == "paper-select",
@@ -67,6 +72,9 @@ impl FormRole {
     pub(super) fn valid(self, input: &str) -> bool {
         if !super::frame::valid_query(input) || input.contains(['«', '»', '"']) {
             return false;
+        }
+        if self == Self::Compare {
+            return comparison(input).is_some();
         }
         if self == Self::Row {
             let Some((word, digits)) = input.split_once(' ') else {
@@ -108,4 +116,44 @@ impl FormRole {
             && groups
                 .all(|g| head.len() <= 3 && g.len() == 3 && g.bytes().all(|b| b.is_ascii_digit()))
     }
+}
+
+/// Accept only a complete record typed by the user. Both calendar
+/// formats are unambiguous, so a day/month reversal cannot be inferred.
+pub(super) fn comparison(value: &str) -> Option<&str> {
+    let mut fields = value.split(" | ");
+    let (key, date, amount) = (fields.next()?, fields.next()?, fields.next()?);
+    if fields.next().is_some()
+        || !FormRole::Row.valid(key)
+        || !FormRole::Amount.valid(amount)
+        || amount.chars().filter(|c| c.is_ascii_digit()).count() > 11
+        || date.len() != 10
+        || !date.is_ascii()
+    {
+        return None;
+    }
+    let (y, m, d) = if &date[2..3] == "." && &date[5..6] == "." {
+        (&date[6..], &date[3..5], &date[..2])
+    } else if &date[4..5] == "-" && &date[7..8] == "-" {
+        (&date[..4], &date[5..7], &date[8..])
+    } else {
+        return None;
+    };
+    if ![y, m, d]
+        .iter()
+        .all(|n| n.bytes().all(|c| c.is_ascii_digit()))
+    {
+        return None;
+    }
+    let year = y.parse::<u32>().ok()?;
+    let month = m.parse::<u32>().ok()?;
+    let day = d.parse::<u32>().ok()?;
+    let max_day = match month {
+        1 | 3 | 5 | 7 | 8 | 10 | 12 => 31,
+        4 | 6 | 9 | 11 => 30,
+        2 if year % 4 == 0 && (year % 100 != 0 || year % 400 == 0) => 29,
+        2 => 28,
+        _ => return None,
+    };
+    (year > 0 && (1..=max_day).contains(&day)).then_some(key)
 }

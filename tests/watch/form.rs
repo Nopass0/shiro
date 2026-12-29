@@ -351,6 +351,35 @@ fn paper_worker_child() {
         );
         assert!(s.confirmation(Instant::now()).is_none());
     }
+    // Capture is supplied by a fixed synthetic fixture. No input is sent.
+    let raster = image::load_from_memory(include_bytes!("../../data/window-row/compare-ru.png"))
+        .unwrap()
+        .to_rgb8();
+    let mut app = start(FormRole::Compare, RECORD);
+    app.stream = 200;
+    for choose in [false, true] {
+        app.seq = TAG + 82 + choose as u64;
+        let s = app.session.as_mut().unwrap();
+        s.next(pixels(raster.clone()));
+        let packet = s.request(app.seq, app.stream).unwrap();
+        assert_eq!(packet["choose_row"] == true, choose);
+        assert!(worker.send(packet));
+        let answer = reply("camera");
+        assert_eq!(answer["seq"], app.seq);
+        assert_eq!(answer["safe"], choose);
+        assert!(answer.get("action").is_none());
+        app.receive(&answer, Some(&worker));
+        let s = app.session.as_mut().unwrap();
+        s.next(pixels(raster.clone()));
+        let proof = s.evidence.as_mut().unwrap();
+        assert!(proof.fields.is_some());
+        eprintln!("comparison choose={choose} worker_ms={}", proof.ocr_ms);
+        proof.shown = Some(Instant::now());
+        assert_eq!(s.confirmation(Instant::now()).is_some(), choose);
+        if !choose {
+            s.choose_row(&mut app.stream);
+        }
+    }
     drop(worker);
     fs::write(dir.join("complete"), b"ok").unwrap();
 }
@@ -522,4 +551,172 @@ fn lossless_runs_only_for_hints_within_budget() {
     // still reject a noisy image that would exceed the transport budget.
     let aliased = RgbImage::from_fn(257, 256, |x, _| Rgb([x.saturating_sub(1) as u8, 5, 7]));
     assert!(runs::encode(aliased.as_raw()).is_none());
+}
+
+const RECORD: &str = "Пакет 69341 | 13.08.2027 | 36 466,69";
+
+fn comparison_reply(choose: bool) -> Value {
+    let mut v = answer("paper-compare");
+    v["label"] = json!(RECORD);
+    v["bbox"] = json!([0.08, 0.4, 0.25, 0.48]);
+    v["fields"] = json!([[0.32, 0.4, 0.48, 0.48], [0.52, 0.4, 0.72, 0.48]]);
+    if choose {
+        v["reference"] = json!(RECORD);
+        v["label"] = json!("Пакет 69341");
+        v["source"] = json!("verified-row");
+        v["hint"] = json!(false);
+        v["safe"] = json!(true);
+        v["unique"] = json!(true);
+    }
+    v
+}
+
+fn preview() -> Watch {
+    let mut app = start(FormRole::Compare, RECORD);
+    let s = app.session.as_mut().unwrap();
+    s.next(sample());
+    let p = s.request(TAG + 1, app.stream).unwrap();
+    assert!(p.get("choose_row").is_none() && p["hint"] == true);
+    s.receive(&comparison_reply(false)).unwrap();
+    assert!(!s.can_choose_row());
+    s.evidence.as_mut().unwrap().shown = Some(Instant::now());
+    assert!(s.can_choose_row() && s.manual());
+    assert!(s.confirmation(Instant::now()).is_none());
+    app
+}
+
+#[test]
+fn compare_rechecks_the_same_visible_fields_before_one_f10() {
+    let mut app = preview();
+    let s = app.session.as_mut().unwrap();
+    let old = app.stream;
+    s.choose_row(&mut app.stream);
+    assert_ne!(old, app.stream);
+    assert!(s.latest.is_none() && s.evidence.is_none());
+    assert!(s.request(TAG + 2, app.stream).is_none());
+    let early = Instant::now();
+    s.next(sample());
+    let p = s.request(TAG + 2, app.stream).unwrap();
+    assert!(p["choose_row"] == true && p["rgb"].is_string() && p.get("runs").is_none());
+    let chosen = comparison_reply(true);
+    s.receive(&chosen).unwrap();
+    assert!(s.confirmation(Instant::now()).is_none());
+    s.evidence.as_mut().unwrap().shown = Some(Instant::now());
+    assert!(s.confirmation(early).is_none());
+    let (hit, proof) = s.confirmation(Instant::now()).unwrap();
+    assert_eq!(hit.label, "Пакет 69341");
+    assert!(hit.compared.is_some() && !hit.transferred);
+    assert!(matches!(
+        Answer::read(&chosen, &hit.label, &proof),
+        Answer::Blocked(_)
+    ));
+    s.clicked = Some(Instant::now());
+    assert!(s.confirmation(Instant::now()).is_none());
+    s.after_veto(&mut app.stream, sample()).unwrap();
+    assert!(s.manual() && s.review.is_none() && s.evidence.is_none());
+    assert!(s
+        .request(TAG + 3, app.stream)
+        .unwrap()
+        .get("choose_row")
+        .is_none());
+}
+
+#[test]
+fn compare_disarms_on_transient_changes_interruption_or_different_proof() {
+    for step in 0..3 {
+        let mut app = preview();
+        let s = app.session.as_mut().unwrap();
+        s.choose_row(&mut app.stream);
+        if step > 0 {
+            s.next(sample());
+            s.request(TAG + 2, app.stream).unwrap();
+        }
+        if step > 1 {
+            s.receive(&comparison_reply(true)).unwrap();
+        }
+        let mut changed = sample();
+        Arc::get_mut(&mut changed)
+            .unwrap()
+            .rgb
+            .put_pixel(3, 3, Rgb([201, 210, 220]));
+        s.next(changed);
+        s.next(sample());
+        if step == 1 {
+            s.receive(&comparison_reply(true)).unwrap();
+            assert_eq!(s.stale, 1);
+        }
+        assert!(s.manual() && s.review.is_none() && s.evidence.is_none());
+        assert!(s.confirmation(Instant::now()).is_none());
+    }
+    for (key, bad) in [
+        ("source", json!("paper-compare")),
+        ("unique", json!(false)),
+        ("label", json!("Пакет 69342")),
+        ("reference", json!(RECORD.replace("66,69", "66,70"))),
+        ("confidence", json!(0.899)),
+        (
+            "fields",
+            json!([[0.32, 0.5, 0.48, 0.58], [0.52, 0.4, 0.72, 0.48]]),
+        ),
+        (
+            "fields",
+            json!([[0.02, 0.4, 0.25, 0.48], [0.52, 0.4, 0.72, 0.48]]),
+        ),
+        (
+            "fields",
+            json!([[0.33, 0.4, 0.48, 0.48], [0.52, 0.4, 0.72, 0.48]]),
+        ),
+        ("fields", Value::Null),
+    ] {
+        let mut app = preview();
+        let s = app.session.as_mut().unwrap();
+        s.choose_row(&mut app.stream);
+        s.next(sample());
+        s.request(TAG + 2, app.stream).unwrap();
+        let mut changed = comparison_reply(true);
+        changed[key] = bad;
+        s.receive(&changed).unwrap();
+        s.evidence.as_mut().unwrap().shown = Some(Instant::now());
+        assert!(s.confirmation(Instant::now()).is_none(), "{key}");
+    }
+}
+
+#[test]
+fn f8_keeps_only_typed_record_and_rejects_bad_inputs() {
+    for date in ["29.02.2000", "2024-02-29"] {
+        assert!(FormRole::Compare.valid(&RECORD.replace("13.08.2027", date)));
+    }
+    for date in [
+        "29.02.2100",
+        "2023-02-29",
+        "31.06.2024",
+        "1.1.2027",
+        "13/08/2027",
+    ] {
+        assert!(!FormRole::Compare.valid(&RECORD.replace("13.08.2027", date)));
+    }
+    for bad in [
+        RECORD.replace(" | ", "|"),
+        RECORD.replace("Пакет", "Удалить"),
+        RECORD.replace("36 466,69", "36466"),
+        format!("{RECORD} | 10,00"),
+    ] {
+        assert!(!FormRole::Compare.valid(&bad));
+    }
+    let mut app = preview();
+    let s = app.session.as_mut().unwrap();
+    s.choose_row(&mut app.stream);
+    let old_stream = app.stream;
+    app.reselect(None);
+    assert!(!app.permit && !app.active() && app.open && app.query == RECORD);
+    assert!(app.halt.stopped() && app.form == Some(FormRole::Compare));
+    app.permit = true;
+    let mut next = selected();
+    next.pid += 1;
+    app.begin(next, &Context::default());
+    assert_ne!(app.stream, old_stream);
+    let s = app.session.as_ref().unwrap();
+    assert!(s.manual() && s.latest.is_none() && s.evidence.is_none() && s.review.is_none());
+    app.reject(None, "закрытые данные".into());
+    assert!(!app.open && app.query.is_empty() && !app.permit);
 }

@@ -27,6 +27,7 @@ FILE_END = re.compile(r"""\.[^\W\d_][\w]{0,9}["'»”’]?$""", re.UNICODE)
 FORM_ROLES = {
     "сумма": "amount",
     "строка": "row",
+    "сверка": "compare",
     "надпись": "text",
     "поле": "edit",
     "список": "select",
@@ -338,6 +339,7 @@ class Watch:
         self.localized = None
         self.paper = None
         self.rows = None
+        self.numbers = None
         self.accurate = accurate
         self.ranker = ReadTarget(models / "read_target.npz")
         small = models / "display.onnx"
@@ -385,6 +387,17 @@ class Watch:
         full = self.accurate(frame, checks, cancel)
         return full, (key, time.monotonic(), full)
 
+    def _compare_readers(self):
+        if self.rows is None:
+            from .window_row import VisibleRow
+
+            self.rows = VisibleRow(self.models)
+        if self.numbers is None:
+            from .window_numbers import Numbers
+
+            self.numbers = Numbers(self.models / "window_numbers.onnx")
+        return self.rows, self.numbers
+
     def form_hint(self, frame, target, cancel, parts):
         result = verdict("На форме нет однозначного совпадения.")
         result["hint"] = True
@@ -398,6 +411,21 @@ class Watch:
         if dangerous(label) or LOGIN.search(normalized(label)):
             self.reset()
             return verdict("Эту операцию оставлю тебе.", protected=True)
+        if kind == "compare":
+            from .window_compare import locate
+
+            reason, match = locate(
+                *self._compare_readers(), frame, parts, label, cancel
+            )
+            if match is None:
+                result["discrepancy"] = reason
+            else:
+                item, boxes = match
+                result = verdict(
+                    "Строка, дата и сумма совпадают.", target=label, item=item
+                )
+                result.update(hint=True, source="paper-compare", fields=boxes)
+            return result
         if kind == "row":
             if self.rows is None:
                 from .window_row import VisibleRow
@@ -441,9 +469,59 @@ class Watch:
         result.update(hint=True, source=source)
         return result
 
-    def locate(self, frame, stream, target, cancel=lambda: False, *, hint=False):
+    def _choice(self, frame, target, parts, cancel):
+        # A request to select a row must pass both the ordinary exact-label
+        # path (including PP-OCR) and the independent three-field comparison.
+        from .window_compare import request
+
+        match = FORM_HINT.fullmatch(target)
+        parsed = request(match[2]) if match and match[1].lower() == "сверка" else None
+        absent = verdict("Сверка не подтверждена. Выбери строку вручную.")
+        if not parsed or not self.index.complete:
+            return absent
+        key = parsed[0]
+        preview = self.form_hint(frame, target, cancel, parts)
+        if preview["protected"]:
+            return preview
+        if not preview["found"] or preview.get("source") != "paper-compare":
+            return absent
+        result = self._exact(frame, key, literal(key), parts, cancel)
+        if result["protected"]:
+            return result
+        if not (
+            result["found"]
+            and result["safe"]
+            and result["unique"]
+            and literal(result["label"]) == literal(key)
+            and same(preview["bbox"], result["bbox"])
+            and result["confidence"] >= 0.90
+        ):
+            return absent
+        # Use the user's key and the independently localized bounds. Never
+        # propagate any characters from a transcript to the next window.
+        result.update(
+            label=key,
+            reference=match[2],
+            source="verified-row",
+            fields=preview["fields"],
+            bbox=preview["bbox"],
+            confidence=min(preview["confidence"], result["confidence"]),
+        )
+        return result
+
+    def locate(
+        self,
+        frame,
+        stream,
+        target,
+        cancel=lambda: False,
+        *,
+        hint=False,
+        choose_row=False,
+    ):
         if (
-            type(hint) is not bool
+            type(choose_row) is not bool
+            or type(hint) is not bool
             or type(stream) is not int
             or not 0 < stream < 2**64
             or not isinstance(target, str)
@@ -455,7 +533,9 @@ class Watch:
         if dangerous(target) or LOGIN.search(normalized(target)):
             self.reset()
             return verdict("Эту операцию оставлю тебе.", protected=True)
-        state = (stream, frame.shape, target, hint)
+        if choose_row and (not hint or not target.startswith("На форме сверка «")):
+            raise ValueError("row selection requires a fresh comparison")
+        state = (stream, frame.shape, target, hint, choose_row)
         if self.stream != state:
             self.reset()
             self.stream = state
@@ -469,18 +549,38 @@ class Watch:
         ):
             return dict(self.last[2])
         self.last = None
-        if hint and query.startswith("на форме строка "):
+        compare = hint and query.startswith("на форме сверка ")
+        if (
+            (compare and not choose_row)
+            or hint
+            and query.startswith("на форме строка ")
+        ):
             parts = self.index(frame, cancel, repeated=True)
             if not self.index.complete and self.rows is not None:
                 self.rows.clear()
         else:
             parts = self.index(frame, cancel)
         check(cancel)
-        if private(parts):
+        protected = private(parts)
+        if compare and self.index.complete:
+            from .window_compare import joined, request, separate_columns
+
+            # Keep the ordinary exact-label vetoes for all clicks. Numeric
+            # runs without words also require review in the comparison mode.
+            if protected or any(joined(p[4]) for p in parts):
+                match = FORM_HINT.fullmatch(target)
+                protected = (protected and choose_row) or not (
+                    match
+                    and request(match[2])
+                    and separate_columns(frame, parts, *self._compare_readers(), cancel)
+                )
+        if protected:
             self.reset()
             return verdict(
                 "Похоже на закрытые данные. Проверь окно вручную.", protected=True
             )
+        if choose_row:
+            return self._choice(frame, target, parts, cancel)
         if hint and query.startswith("на форме "):
             result = self.form_hint(frame, target, cancel, parts)
             if not result["protected"]:
@@ -543,6 +643,12 @@ class Watch:
             result["hint"] = True
             self.last = (digest, time.monotonic(), result)
             return dict(result)
+        result = self._exact(frame, target, query, parts, cancel)
+        if self._confirmed is not None and not result["protected"]:
+            self.last = digest, time.monotonic(), dict(result)
+        return result
+
+    def _exact(self, frame, target, query, parts, cancel):
         folded = Word.parse(query).look
         close = [p for p in parts if Word.parse(p[4]).look == folded and p[5] >= 0.72]
         # The small model omits punctuation, has no ё, and can split compound
@@ -616,5 +722,4 @@ class Watch:
                 safe=permitted,
             )
         check(cancel)
-        self.last = digest, time.monotonic(), dict(result)
         return result

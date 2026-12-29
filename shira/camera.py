@@ -320,6 +320,10 @@ class Camera:
         if packet.get("op") == "watch":
             from .watch import Watch
 
+            if "choose_row" in packet and (
+                packet["choose_row"] is not True or "rgb" not in packet
+            ):
+                raise ValueError("row selection requires a complete RGB frame")
             photo = unpack(packet, display=True)
             if cancel():
                 raise Cancelled()
@@ -331,6 +335,7 @@ class Camera:
                 packet.get("target"),
                 cancel,
                 hint=packet.get("hint", False),
+                choose_row=packet.get("choose_row", False),
             )
         if self.watcher is not None:
             self.watcher.reset()
