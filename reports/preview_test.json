@@ -1,0 +1,481 @@
+{
+  "sha256": "4d54c4fbb960108594ac7126cec22c8612a36ec9bbbaaa632347988e8bc328fd",
+  "part": 2,
+  "identical_asr_messages": 7674,
+  "time_old_new": [
+    {
+      "packets": 105336,
+      "mean_ms": 1.736929,
+      "over_32_ms": 171,
+      "p50_p95_p99_max_ms": [
+        0.715309,
+        6.003103,
+        12.018598,
+        1807.168681
+      ]
+    },
+    {
+      "packets": 105336,
+      "mean_ms": 2.788697,
+      "over_32_ms": 319,
+      "p50_p95_p99_max_ms": [
+        1.20797,
+        7.567632,
+        16.662301,
+        1353.947309
+      ]
+    }
+  ],
+  "results": {
+    "distinct_ordinary": 128,
+    "views": 1386,
+    "original": {
+      "score": 259.6662,
+      "commands": 512,
+      "others": 874,
+      "right": 214,
+      "wrong": 0,
+      "miss": 298,
+      "other_trigger": 1,
+      "stop_ok": 0,
+      "stop_wrong": 0,
+      "median_ms": 591.4375,
+      "p90_ms": 807.831,
+      "by_command": {
+        "other": [
+          874,
+          0,
+          1,
+          null
+        ],
+        "stop": [
+          0,
+          0,
+          0,
+          null
+        ],
+        "no": [
+          44,
+          4,
+          0,
+          570.59375
+        ],
+        "yes": [
+          44,
+          13,
+          0,
+          477.75
+        ],
+        "up": [
+          48,
+          20,
+          0,
+          580.78125
+        ],
+        "down": [
+          44,
+          25,
+          0,
+          591.4375
+        ],
+        "backward": [
+          48,
+          19,
+          0,
+          564.8125
+        ],
+        "forward": [
+          48,
+          28,
+          0,
+          467.34375
+        ],
+        "left": [
+          48,
+          21,
+          0,
+          716.25
+        ],
+        "right": [
+          48,
+          20,
+          0,
+          735.75
+        ],
+        "on": [
+          44,
+          25,
+          0,
+          543.25
+        ],
+        "off": [
+          48,
+          20,
+          0,
+          788.4375
+        ],
+        "go": [
+          48,
+          19,
+          0,
+          548.25
+        ]
+      }
+    },
+    "updated": {
+      "score": 707.5831,
+      "commands": 512,
+      "others": 874,
+      "right": 420,
+      "wrong": 5,
+      "miss": 87,
+      "other_trigger": 2,
+      "stop_ok": 0,
+      "stop_wrong": 0,
+      "median_ms": 323.25,
+      "p90_ms": 498.206,
+      "by_command": {
+        "other": [
+          874,
+          0,
+          2,
+          null
+        ],
+        "stop": [
+          0,
+          0,
+          0,
+          null
+        ],
+        "no": [
+          44,
+          32,
+          0,
+          340.34375
+        ],
+        "yes": [
+          44,
+          34,
+          0,
+          313.65625
+        ],
+        "up": [
+          48,
+          34,
+          4,
+          336.9375
+        ],
+        "down": [
+          44,
+          40,
+          0,
+          408.5
+        ],
+        "backward": [
+          48,
+          36,
+          0,
+          324.59375
+        ],
+        "forward": [
+          48,
+          39,
+          0,
+          296.3125
+        ],
+        "left": [
+          48,
+          43,
+          0,
+          288.5
+        ],
+        "right": [
+          48,
+          42,
+          0,
+          292.3125
+        ],
+        "on": [
+          44,
+          40,
+          1,
+          356.71875
+        ],
+        "off": [
+          48,
+          37,
+          0,
+          380.0625
+        ],
+        "go": [
+          48,
+          43,
+          0,
+          288.25
+        ]
+      }
+    },
+    "preview_only": {
+      "score": 697.1479,
+      "commands": 512,
+      "others": 874,
+      "right": 407,
+      "wrong": 5,
+      "miss": 100,
+      "other_trigger": 1,
+      "stop_ok": 0,
+      "stop_wrong": 0,
+      "median_ms": 320.0,
+      "p90_ms": 477.513,
+      "by_command": {
+        "other": [
+          874,
+          0,
+          1,
+          null
+        ],
+        "stop": [
+          0,
+          0,
+          0,
+          null
+        ],
+        "no": [
+          44,
+          31,
+          0,
+          336.5
+        ],
+        "yes": [
+          44,
+          34,
+          0,
+          313.65625
+        ],
+        "up": [
+          48,
+          33,
+          4,
+          335.625
+        ],
+        "down": [
+          44,
+          39,
+          0,
+          406.25
+        ],
+        "backward": [
+          48,
+          36,
+          0,
+          324.59375
+        ],
+        "forward": [
+          48,
+          32,
+          0,
+          283.125
+        ],
+        "left": [
+          48,
+          43,
+          0,
+          288.5
+        ],
+        "right": [
+          48,
+          42,
+          0,
+          292.3125
+        ],
+        "on": [
+          44,
+          37,
+          1,
+          354.5625
+        ],
+        "off": [
+          48,
+          37,
+          0,
+          380.0625
+        ],
+        "go": [
+          48,
+          43,
+          0,
+          288.25
+        ]
+      }
+    },
+    "both_right": 213,
+    "saved_median_ms": 256.0,
+    "earlier": 199,
+    "later": 0,
+    "new_only": 207,
+    "old_only": 1,
+    "change_source_cluster_interval": [
+      0.34375,
+      0.460938
+    ],
+    "other_previews": {
+      "ambient": [
+        160,
+        0
+      ],
+      "far": [
+        90,
+        0
+      ],
+      "sentence": [
+        70,
+        0
+      ],
+      "word": [
+        510,
+        2
+      ]
+    },
+    "provisional_on_stop": 0,
+    "all_codes_original": {
+      "score": 281.0617,
+      "commands": 556,
+      "others": 830,
+      "right": 247,
+      "wrong": 0,
+      "miss": 309,
+      "other_trigger": 3,
+      "stop_ok": 33,
+      "stop_wrong": 2,
+      "median_ms": 571.875,
+      "p90_ms": 801.462
+    },
+    "all_codes_first_event": {
+      "score": 728.9785,
+      "commands": 556,
+      "others": 830,
+      "right": 453,
+      "wrong": 5,
+      "miss": 98,
+      "other_trigger": 4,
+      "stop_ok": 33,
+      "stop_wrong": 2,
+      "median_ms": 330.4375,
+      "p90_ms": 505.812
+    }
+  },
+  "environments": {
+    "dry": {
+      "old": {
+        "score": 70.4038,
+        "commands": 128,
+        "others": 381,
+        "right": 60,
+        "wrong": 0,
+        "miss": 68,
+        "other_trigger": 0,
+        "stop_ok": 0,
+        "stop_wrong": 0,
+        "median_ms": 637.59375,
+        "p90_ms": 832.45
+      },
+      "new": {
+        "score": 193.8883,
+        "commands": 128,
+        "others": 381,
+        "right": 111,
+        "wrong": 0,
+        "miss": 17,
+        "other_trigger": 0,
+        "stop_ok": 0,
+        "stop_wrong": 0,
+        "median_ms": 323.6875,
+        "p90_ms": 515.375
+      }
+    },
+    "single": {
+      "old": {
+        "score": 73.0415,
+        "commands": 128,
+        "others": 165,
+        "right": 61,
+        "wrong": 0,
+        "miss": 67,
+        "other_trigger": 1,
+        "stop_ok": 0,
+        "stop_wrong": 0,
+        "median_ms": 564.8125,
+        "p90_ms": 762.312
+      },
+      "new": {
+        "score": 172.4515,
+        "commands": 128,
+        "others": 165,
+        "right": 106,
+        "wrong": 1,
+        "miss": 21,
+        "other_trigger": 2,
+        "stop_ok": 0,
+        "stop_wrong": 0,
+        "median_ms": 316.71875,
+        "p90_ms": 486.344
+      }
+    },
+    "room": {
+      "old": {
+        "score": 71.4346,
+        "commands": 128,
+        "others": 153,
+        "right": 57,
+        "wrong": 0,
+        "miss": 71,
+        "other_trigger": 0,
+        "stop_ok": 0,
+        "stop_wrong": 0,
+        "median_ms": 580.0625,
+        "p90_ms": 781.038
+      },
+      "new": {
+        "score": 186.4631,
+        "commands": 128,
+        "others": 153,
+        "right": 109,
+        "wrong": 1,
+        "miss": 18,
+        "other_trigger": 0,
+        "stop_ok": 0,
+        "stop_wrong": 0,
+        "median_ms": 330.4375,
+        "p90_ms": 500.75
+      }
+    },
+    "drift": {
+      "old": {
+        "score": 44.7864,
+        "commands": 128,
+        "others": 175,
+        "right": 36,
+        "wrong": 0,
+        "miss": 92,
+        "other_trigger": 0,
+        "stop_ok": 0,
+        "stop_wrong": 0,
+        "median_ms": 584.84375,
+        "p90_ms": 837.625
+      },
+      "new": {
+        "score": 154.7801,
+        "commands": 128,
+        "others": 175,
+        "right": 94,
+        "wrong": 3,
+        "miss": 31,
+        "other_trigger": 0,
+        "stop_ok": 0,
+        "stop_wrong": 0,
+        "median_ms": 323.875,
+        "p90_ms": 441.144
+      }
+    }
+  }
+}
