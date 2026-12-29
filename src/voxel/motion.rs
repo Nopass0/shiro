@@ -198,6 +198,7 @@ fn angle(bins: &[f32], bound: f32, gain: f32) -> f32 {
 
 /// A causal RGB controller. The immutable parameters are shared between
 /// streams. Each instance owns its previous observation and GRU state.
+#[derive(Clone)]
 pub struct Motion {
     model: &'static Model,
     previous: [u8; FRAME],

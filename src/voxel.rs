@@ -147,6 +147,11 @@ impl Voxel {
         }
         self.track.as_ref().map_or(0, |t| t.active_session())
     }
+    pub fn set_race_guard(&mut self, guard: &std::sync::Arc<std::sync::atomic::AtomicU64>) {
+        if self.race {
+            self.arena().set_guard(guard);
+        }
+    }
     pub fn race_context(&self) -> Option<[u32; 6]> {
         (self.active_race() != 0).then(|| self.track.as_ref().unwrap().context())
     }
@@ -162,7 +167,12 @@ impl Voxel {
         self.arena().test_options(delay, economy);
     }
     #[cfg(test)]
-    pub fn test_race_sampler(&mut self, enable: bool) -> Option<Vec<[f32; 3]>> {
+    pub fn test_race_thread(&mut self, enabled: bool) {
+        self.arena().parallel = enabled;
+    }
+    #[cfg(test)]
+    pub fn test_race_sampler(&mut self, enable: bool) -> Option<Vec<[f32; 4]>> {
+        self.arena().receive();
         std::mem::replace(
             &mut self.arena().clock_samples,
             enable.then(|| Vec::with_capacity(500)),

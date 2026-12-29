@@ -188,6 +188,9 @@ pub struct Sound {
     pcm: Playback,
     reference: Reference,
     pub generation: AtomicU64,
+    // A stop key or a final, current-generation stop word can silence the
+    // isolated simulation even if the UI thread is currently stalled.
+    pub simulation_stop: Arc<AtomicU64>,
     held: AtomicU64,
     prevoice: AtomicU64,
     pub overflow: AtomicBool,
@@ -268,6 +271,9 @@ impl Sound {
                 }
                 // Pass through for test timestamps. Engine ignores this.
                 return false;
+            }
+            if v["event"] == "stop" {
+                self.simulation_stop.fetch_add(1, AcqRel);
             }
             if v["event"] == "voicing" || v["event"] == "stop" {
                 self.held.fetch_max(id, AcqRel);
@@ -672,6 +678,9 @@ mod tests {
         s.accept(&json!({"event":"stop","id":14,"generation":1}));
         assert_eq!(s.queued(), 0);
         assert!(!s.held());
+        assert_eq!(s.simulation_stop.load(Acquire), 0);
+        s.accept(&json!({"event":"stop","id":15,"generation":2}));
+        assert_eq!(s.simulation_stop.load(Acquire), 1);
     }
     #[test]
     fn voice_clock_is_separate_from_mic_clock() {

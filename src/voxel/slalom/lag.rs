@@ -4,7 +4,7 @@ use super::super::motion::Decision;
 
 /// Fixed and known actuator delay, in physics ticks. At most two pending
 /// commands, independent of episode length. The queue is never serialized.
-#[derive(Default)]
+#[derive(Clone, Default)]
 pub struct Pending {
     buffer: [Decision; 2],
 }

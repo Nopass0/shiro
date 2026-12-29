@@ -24,6 +24,7 @@ fn logistic(v: f32) -> f32 {
     1. / (1. + (-v).exp())
 }
 
+#[derive(Clone)]
 pub struct Head {
     mode: u8,
     w: Box<[f32]>,
@@ -118,6 +119,7 @@ impl Head {
     }
 }
 
+#[derive(Clone)]
 pub struct Driver {
     pub memory: [f32; H],
     pub out: [f32; Y],

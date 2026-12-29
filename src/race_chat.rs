@@ -120,6 +120,7 @@ impl App {
     }
 
     pub(crate) fn island_frame(&mut self, ui: &mut egui::Ui) -> Option<String> {
+        self.voxel.set_race_guard(&self.sound.simulation_stop);
         let s = &self.state;
         let caption = if !s.partial.is_empty() {
             format!("Ты   ·   {}", s.partial)

@@ -121,10 +121,11 @@ fn project(v: V) -> V {
     )
 }
 
+#[derive(Clone)]
 pub(super) struct Frame {
     pub rgb: Vec<u8>,
     z: Vec<f32>,
-    sky: Vec<Rgb>,
+    sky: std::sync::Arc<[Rgb]>,
 }
 
 impl Frame {
@@ -132,7 +133,7 @@ impl Frame {
         Self {
             rgb: vec![0; W * H * 3],
             z: vec![0.; W * H],
-            sky: atmosphere(),
+            sky: atmosphere().into(),
         }
     }
 

@@ -201,6 +201,7 @@ impl App {
         let (sender, shortcuts) = mpsc::sync_channel(8);
         let halt = Halt::default();
         let emergency = halt.clone();
+        let simulation_stop = sound.simulation_stop.clone();
         let camera = camera::Camera::default();
         let camera_stop = camera.emergency();
         let copies = file_copy::Copies::default();
@@ -223,6 +224,7 @@ impl App {
                     let key = desktop::down(0x77 + i as i32);
                     if (key && !*held) || (i == 1 && tapped) {
                         if i == 1 {
+                            simulation_stop.fetch_add(1, std::sync::atomic::Ordering::AcqRel);
                             emergency.interrupt();
                             camera_stop.interrupt();
                             copy_stop.interrupt();

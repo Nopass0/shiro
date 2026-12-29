@@ -94,6 +94,7 @@ impl Region {
     }
 }
 
+#[derive(Clone)]
 pub struct Retina {
     rgb: Box<[u8]>,
     core: Motion,

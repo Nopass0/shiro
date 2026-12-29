@@ -167,6 +167,14 @@ fn race_voice_live() {
     app.worker = Some(worker);
     assert!(app.post(json!({"cmd":"inputs","mic":true,"system":false})));
     app.voxel.test_race_options(0, true);
+    let threaded = std::env::var("SHIRO_RACE_THREAD").as_deref() != Ok("0");
+    let pause_ms = std::env::var("SHIRO_RACE_FREEZE_MS")
+        .ok()
+        .and_then(|x| x.parse::<u64>().ok())
+        .unwrap_or(0)
+        .min(1500);
+    let mut freeze = vec![];
+    app.voxel.test_race_thread(threaded);
     app.voxel.test_race_sampler(true);
     let mut frames = vec![];
     let viewport = egui::vec2(W as f32, H as f32);
@@ -193,6 +201,11 @@ fn race_voice_live() {
     let mut largest = 0;
     while origin.elapsed() < Duration::from_millis(total_ms as u64 + 20) {
         let t = origin.elapsed().as_millis() as usize;
+        if pause_ms > 0 && freeze.len() < 3 && t >= [2020, 5100, 8830][freeze.len()] {
+            thread::sleep(Duration::from_millis(pause_ms));
+            freeze.push([t, origin.elapsed().as_millis() as usize]);
+            continue;
+        }
         if t >= next {
             let repaint = Instant::now();
             let f = draw(&ctx, &mut app, viewport, vec![]);
@@ -242,7 +255,7 @@ fn race_voice_live() {
     app.tick();
     let samples = app.voxel.test_race_sampler(false).unwrap();
     assert_eq!(samples.len(), app.voxel.test_race_stats()[0] as usize);
-    let report = json!({"scenario":case,"cold_ms":cold,"moves":samples,"length_ms":total_ms,"speaker":speaker,"max_ui_gap_ms":largest,
+    let report = json!({"scenario":case,"cold_ms":cold,"moves":samples,"parallel":threaded,"stalls_ms":freeze,"length_ms":total_ms,"speaker":speaker,"max_ui_gap_ms":largest,
         "frames":timeline,"labels":captions,"heard":events,"warning":warning,
         "audio":callbacks,"scores":app.voxel.test_race_stats(),"last":app.voxel.brief(),
         "events":ambient,"messages":app.state.lines.iter().map(|l|(&l.body,l.user)).collect::<Vec<_>>()});

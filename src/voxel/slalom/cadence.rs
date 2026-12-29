@@ -4,7 +4,7 @@
 use super::super::motion::Decision;
 use super::retina::{Retina, OBS};
 
-#[derive(Default)]
+#[derive(Clone, Default)]
 pub struct Cadence {
     age: u32,
     yaw: f32,
@@ -100,7 +100,7 @@ impl Cadence {
 
 /// A visual clock for the model's own depth estimate (channel 7, trained
 /// toward inverse range). No absolute position, ground truth or goal changes.
-#[derive(Default)]
+#[derive(Clone, Default)]
 pub struct VisualClock {
     age: u32,
 }

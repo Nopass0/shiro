@@ -23,7 +23,15 @@ const LAG_MODEL: &[u8] = include_bytes!("../../models/slalom_lag.bin");
 const CADENCE_MODEL: &[u8] = include_bytes!("../../models/slalom_cadence.bin");
 const CLOCK_POLICY: u32 = 6;
 
+#[path = "slalom_thread.rs"]
+mod runner;
+
 pub(super) struct Arena {
+    lane: Option<runner::Lane>,
+    pub parallel: bool,
+    guard: std::sync::Arc<std::sync::atomic::AtomicU64>,
+    #[cfg(test)]
+    last_tick: Option<Instant>,
     pub active: bool,
     epoch: u64,
     pub event: Option<String>,
@@ -58,7 +66,7 @@ pub(super) struct Arena {
     turns: u32,
     latency: f32,
     #[cfg(test)]
-    pub clock_samples: Option<Vec<[f32; 3]>>,
+    pub clock_samples: Option<Vec<[f32; 4]>>,
     peak: f32,
     flash_until: u32,
     cue_until: u32,
@@ -72,6 +80,11 @@ impl Arena {
         let mut frame = Frame::new();
         track.paint(&mut frame);
         Self {
+            lane: None,
+            parallel: true,
+            guard: Default::default(),
+            #[cfg(test)]
+            last_tick: None,
             active: false,
             epoch: 0,
             event: None,
@@ -129,6 +142,7 @@ impl Arena {
         self.latest = Decision::default();
     }
     pub fn pause(&mut self) {
+        self.halt_worker();
         self.active = false;
         self.prev = None;
         self.rest = 0.;
@@ -268,6 +282,7 @@ impl Arena {
         }
         self.alternate = false;
         self.next_goal = Some(goal);
+        self.send_goal();
         format!("После этих ворот выбираю {}.", Self::colour(goal))
     }
     fn left(&self) -> &'static str {
@@ -282,6 +297,7 @@ impl Arena {
         }
     }
     pub fn live_reply(&mut self, text: &str) -> Option<String> {
+        self.receive();
         match text {
             "какой цвет"
             | "какой сейчас цвет"
@@ -331,11 +347,13 @@ impl Arena {
                 }
                 self.next_goal = None;
                 self.alternate = true;
+                self.send_goal();
                 Some("Хорошо, буду чередовать.".into())
             }
             "оставь этот цвет" | "оставь цвет" | "один цвет" => {
                 self.alternate = false;
                 self.next_goal = None;
+                self.send_goal();
                 Some(format!("Оставляю {}.", self.goal()))
             }
             _ => None,
@@ -568,6 +586,9 @@ impl Arena {
                 if fresh { 1. } else { 0. },
                 cost,
                 tick_start.elapsed().as_secs_f32() * 1000.,
+                self.last_tick
+                    .replace(tick_start)
+                    .map_or(0., |p| tick_start.duration_since(p).as_secs_f32() * 1000.),
             ]);
         }
         if self.course.state != State::Running {
@@ -582,6 +603,20 @@ impl Arena {
         }
     }
     fn update(&mut self, ui: &Ui) {
+        self.receive();
+        if self.active && self.auto && self.parallel {
+            if self.lane.is_none() {
+                self.lane = runner::Lane::start(self);
+                if self.lane.is_none() {
+                    self.parallel = false;
+                    self.prev = None;
+                }
+            }
+            if self.lane.is_some() {
+                ui.ctx().request_repaint_after(Duration::from_millis(24));
+                return;
+            }
+        }
         self.update_at(ui, Instant::now());
     }
     fn update_at(&mut self, ui: &Ui, now: Instant) {
@@ -716,6 +751,7 @@ impl Arena {
                 ui.selectable_value(&mut ai,true,"Ведёт Ши́ро");
                 ui.selectable_value(&mut ai,false,"Веду я");
                 if ai!=self.auto{
+                    self.halt_worker();
                     self.reset_inputs();
                     self.driver.reset();
                     self.auto=ai;
@@ -735,10 +771,21 @@ impl Arena {
                 } else if level||gust{self.restart(self.course.seed,self.first);}
                 if ui.checkbox(&mut self.alternate,"Чередовать").on_hover_text("Менять цель после каждых пройденных ворот").changed(){
                     self.next_goal=None;
+                    self.send_goal();
                 }
             });
             if self.auto {
                 ui.horizontal_wrapped(|ui| {
+                    if ui.checkbox(&mut self.parallel,"Отдельный поток")
+                        .on_hover_text("Движение и повороты продолжаются, пока окно рисует кадр. F9 останавливает забег.")
+                        .changed(){
+                        self.halt_worker();
+                        self.prev=None;
+                        self.rest=0.;
+                        self.reset_inputs();
+                        self.driver.reset();
+                        self.epoch=self.epoch.saturating_add(1);
+                    }
                     ui.label(RichText::new("Задержка ввода").color(MUTED).size(13.))
                         .on_hover_text("Искусственная задержка движения и поворота внутри трассы. Изменение перезапускает забег.");
                     let before = (self.delay, self.compensate, self.economy);

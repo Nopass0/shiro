@@ -33,6 +33,9 @@ def summary(path, spec, with_words=True):
     moves = np.array(rec["moves"])
     assert len(moves) == logical
     assert fresh == moves[:, 0].sum()
+    # The fourth column is measured within the physics step, before any
+    # mailbox delivery, and is independent of UI and callback sampling.
+    intervals = moves[1:, 3] if moves.shape[1] == 4 else None
     wall = np.array([r["ms"] for r in frame], np.int32)
     times = np.diff(wall)
     assert not (times < 0).any()
@@ -106,6 +109,15 @@ def summary(path, spec, with_words=True):
         "egui_ms": stats([r["draw_ms"] for r in frame]),
         "egui_gap_ms": stats(times),
         "move_update_gap_ms": stats(gaps),
+        "threaded": rec.get("parallel", False),
+        "stalls_ms": rec.get("stalls_ms", []),
+        "step_interval_ms": stats(intervals) if intervals is not None else None,
+        "step_gap_over_75ms": int((intervals > 75).sum())
+        if intervals is not None
+        else None,
+        "step_gap_under_25ms": int((intervals < 25).sum())
+        if intervals is not None
+        else None,
         "step_backlog": int(np.sum(np.maximum(np.diff(game) - 1, 0))),
         "over_50ms": int((moves[:, 2] > 50).sum()),
         "over_100ms_gap": int((gaps > 100).sum()),
