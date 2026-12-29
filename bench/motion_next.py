@@ -68,11 +68,11 @@ def visit(job, folds):
     return {**row, "part": "test"}
 
 
-def draw(output, depth, jobs):
+def draw(output, depth, jobs, *, skip_followup=False):
     folds = split()
     prev = [
         row
-        for k in MANIFESTS
+        for k in (MANIFESTS + (("vpt_followup",) if skip_followup else ()))
         for row in json.loads(Path("data", k + ".json").read_bytes())
     ]
     chosen = list(candidates(prev, folds, depth))
@@ -114,4 +114,5 @@ if __name__ == "__main__":
     p.add_argument("output", type=Path)
     p.add_argument("--depth", type=int, default=6)
     p.add_argument("--jobs", type=int, default=3, choices=range(1, 5))
+    p.add_argument("--skip-followup", action="store_true")
     draw(**vars(p.parse_args()))
