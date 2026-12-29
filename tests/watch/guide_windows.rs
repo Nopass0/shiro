@@ -112,6 +112,12 @@ fn stream_guide_win32() {
         }
         if name == "zoom" {
             assert!(pixels > 14_500);
+            // The nearby hard negative must stay readable as well.
+            for y in (0.528 * h) as u32..(0.58 * h) as u32 {
+                for x in (0.646 * w) as u32..(0.834 * w) as u32 {
+                    assert_eq!(display.get_pixel(x, y), src.rgb.get_pixel(x, y));
+                }
+            }
         }
         src.rgb
             .save(out.join(format!("guide-{name}-before.png")))

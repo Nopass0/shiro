@@ -116,9 +116,51 @@ mod layout {
         pub src: [i32; 4],
         pub zoom: f32,
     }
+    // Estimate how much existing content a candidate would hide. The score
+    // uses only the same immutable RGB from the selected window. Sampling
+    // is capped per box, even on a 16K desktop. Text, tab edges and icons
+    // carry high contrast in either direction on both light and dark themes.
+    fn occupied(img: &RgbImage, rect: [i32; 4], w: i32, h: i32) -> u64 {
+        let [x, y, r, b] = rect;
+        let nx = img.width();
+        let ny = img.height();
+        if nx < 2 || ny < 2 {
+            return 0;
+        }
+        let map = |v: i32, n: u32, d: i32| (v as u32 * n / d as u32).min(n - 1);
+        let (x, y) = (map(x, nx, w), map(y, ny, h));
+        let (r, b) = (map(r, nx, w), map(b, ny, h));
+        let dx = (r - x).div_ceil(84).max(1);
+        let dy = (b - y).div_ceil(42).max(1);
+        let mut edges = 0;
+        let mut sites = 0;
+        for j in (y..b).step_by(dy as usize) {
+            for i in (x..r).step_by(dx as usize) {
+                let p = img.get_pixel(i, j).0;
+                let u = img.get_pixel(i + 1, j).0;
+                let v = img.get_pixel(i, j + 1).0;
+                sites += 1;
+                if (0..3).any(|k| p[k].abs_diff(u[k]).max(p[k].abs_diff(v[k])) > 38) {
+                    edges += 1;
+                }
+            }
+        }
+        100_000 * edges / sites.max(1)
+    }
+
     // Try a full 2x inset, then trade magnification for the *entire*
     // caption. Never place the inset over the rectangle it explains.
     pub(super) fn detail(b: [f32; 4], w: i32, h: i32, dpi: f32) -> Option<Detail> {
+        place(b, w, h, dpi, None)
+    }
+
+    pub(super) fn place(
+        b: [f32; 4],
+        w: i32,
+        h: i32,
+        dpi: f32,
+        image: Option<&RgbImage>,
+    ) -> Option<Detail> {
         if !(72..=16384).contains(&w)
             || !(72..=16384).contains(&h)
             || !(1.0..=2.5).contains(&dpi)
@@ -154,20 +196,56 @@ mod layout {
             let x = (cx - dw / 2).clamp(gap, w - gap - dw);
             let y = (cy - dh / 2).clamp(gap, h - gap - dh);
             let space = px(20.);
-            for (left, top) in [
+            let mut best = None;
+            let mut min = u64::MAX;
+            let nearby = [
                 (x, b + space),
                 (x, t - space - dh),
                 (r + space, y),
                 (l - space - dw, y),
-            ] {
+            ];
+            let grid = (0..=6).flat_map(|i| {
+                (0..=5).map(move |j| {
+                    (
+                        gap + (w - 2 * gap - dw) * i / 6,
+                        gap + (h - 2 * gap - dh) * j / 5,
+                    )
+                })
+            });
+            for (left, top) in nearby.into_iter().chain(grid) {
                 let (right, bottom) = (left + dw, top + dh);
-                if left >= gap && top >= gap && right <= w - gap && bottom <= h - gap {
-                    return Some(Detail {
-                        dst: [left, top, right, bottom],
-                        src,
-                        zoom,
-                    });
+                if left < gap
+                    || top < gap
+                    || right > w - gap
+                    || bottom > h - gap
+                    || !(bottom + space <= t
+                        || b + space <= top
+                        || right + space <= l
+                        || r + space <= left)
+                {
+                    continue;
                 }
+                let candidate = Detail {
+                    dst: [left, top, right, bottom],
+                    src,
+                    zoom,
+                };
+                let Some(pixels) = image else {
+                    return Some(candidate);
+                };
+                let margin = px(5.);
+                let area = [left - margin, top - margin, right + margin, bottom + margin];
+                let clutter = occupied(pixels, area, w, h);
+                let delta = ((left + dw / 2 - cx).unsigned_abs()
+                    + (top + dh / 2 - cy).unsigned_abs()) as u64;
+                let cost = clutter + delta * 120 / (w + h) as u64;
+                if cost < min {
+                    min = cost;
+                    best = Some(candidate);
+                }
+            }
+            if best.is_some() {
+                return best;
             }
         }
         None
@@ -264,7 +342,7 @@ mod layout {
                     Mark::Detail(bounds) => {
                         let Detail {
                             dst: [x, y, u, v], ..
-                        } = detail(*bounds, self.width, self.height, dpi)
+                        } = place(*bounds, self.width, self.height, dpi, self.pixels.as_ref())
                             .ok_or("Недостаточно места, чтобы показать надпись целиком.")?;
                         for (i, j) in [(x, y), (u, v)] {
                             extend(
@@ -821,11 +899,12 @@ mod native {
             top: i32,
         ) -> Result<(), String> {
             let image = frame.pixels.as_ref().ok_or(BUSY)?;
-            let zoom = super::layout::detail(
+            let zoom = super::layout::place(
                 bounds,
                 frame.width,
                 frame.height,
                 self.unit / self.sample as f32,
+                Some(image),
             )
             .ok_or(BUSY)?;
             let [l, t, r, b] = zoom.dst;
@@ -998,6 +1077,31 @@ mod tests {
     use base64::{engine::general_purpose::STANDARD, Engine};
     use image::{ImageFormat, Rgb, RgbImage};
     use std::{io::Cursor, time::Duration};
+
+    #[test]
+    fn avoid_other_text_on_both_themes() {
+        let target = [458. / 690., 134. / 430., 561. / 690., 160. / 430.];
+        for shade in [0u8, 255] {
+            let mut frame = RgbImage::from_pixel(690, 430, Rgb([shade; 3]));
+            for (x, y) in [(450, 220), (450, 310), (135, 130), (135, 220), (135, 310)] {
+                for j in y..y + 27 {
+                    for i in x..x + 125 {
+                        if (i + j) % 6 < 3 {
+                            frame.put_pixel(i, j, Rgb([255 - shade; 3]));
+                        }
+                    }
+                }
+            }
+            let mask = layout::place(target, 690, 430, 1., Some(&frame)).unwrap();
+            let [x, y, r, b] = mask.dst;
+            for j in y..b {
+                for i in x..r {
+                    assert_eq!(frame.get_pixel(i as u32, j as u32).0, [shade; 3]);
+                }
+            }
+            assert_eq!(mask.zoom, 2.);
+        }
+    }
 
     #[test]
     fn label_detail_contains_both_edges_without_hiding_the_source() {
