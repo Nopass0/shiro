@@ -186,7 +186,12 @@ def interact(app, planner, task, dest=None, *, actor=Agent):
             raise ValueError("Недопустимая команда.")
     else:
         reason = "Превышен лимит действий."
-    saved = app.save()
+    if actor is not Agent and (agent.phase != "done" or reason):
+        # При неподтверждённом фокусе не сохраняем даже ранее введённые числа.
+        # На диске остаётся исходный файл, временный процесс будет закрыт.
+        saved = app.unchanged()
+    else:
+        saved = app.save()
     elapsed = ms(start)
     if dest is not None:
         record(dest / "Результат.xlsx", saved)

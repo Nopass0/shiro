@@ -175,3 +175,31 @@ def test_unchanged_xlsx_and_tamper_detection(tmp_path):
     app.path.write_bytes(app.source + b"tampered")
     with pytest.raises(ValueError):
         app.save()
+
+
+def test_selection_only_normalizes_single_light_pixel_at_right_border():
+    from shira.calc_read import Grid
+    from shira.calc_view import View
+
+    view = View(
+        Grid(
+            (35, 205, 375, 545, 715), (154, 177, 200, 223, 244, 265, 286, 307, 328, 349)
+        )
+    )
+    blank = np.full((697, 1024, 3), 255, np.uint8)
+    old = blank.copy()
+    old[211, 374] = [255, 255, 247]
+    clicked = blank.copy()
+    clicked[211, 374] = [212, 120, 0]
+    assert np.array_equal(
+        view.page(old, stabilize=True), view.page(clicked, stabilize=True)
+    )
+    old[211, 374] = [40, 20, 10]
+    assert not np.array_equal(
+        view.page(old, stabilize=True), view.page(clicked, stabilize=True)
+    )
+    old[211, 374] = 255
+    old[211, 373] = [255, 255, 247]
+    assert not np.array_equal(
+        view.page(old, stabilize=True), view.page(clicked, stabilize=True)
+    )

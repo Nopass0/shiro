@@ -69,12 +69,19 @@ class View:
             return cls(Grid(tuple(cols), (y0, *tail)))
         raise Unreadable("Не найдена непрерывная сетка строк.")
 
-    def page(self, image):
+    def page(self, image, *, stabilize=False):
         x, y = self.grid.xs[0] + 1, self.grid.ys[0] + 1
         area = image[y : self.grid.ys[-1] + 1, x : self.grid.xs[4] + 18].copy()
         focus = cv2.inRange(area, (212, 120, 0), (212, 120, 0))
         area[focus != 0] = 255
         for col in self.grid.xs[1:]:
+            # Синяя граница прикрывает правый край сглаженного глифа
+            # соседней ячейки. Нормализуем только светлую кайму шириной
+            # в один пиксель. Тёмный штрих остаётся видимым.
+            edge = area[:, col - x - 1]
+            fringe = (edge[:, 0] == 255) & (edge[:, 1] == 255) & (edge[:, 2] >= 191)
+            if stabilize:
+                edge[fringe] = 255
             area[:, col - x] = 204
         for row in self.grid.ys[1:]:
             area[row - y, :] = 204
@@ -135,7 +142,9 @@ class NativePlanner:
         self.model.numbers = Reader(Path("models/calc_win.npz"))
 
     def page(self, frame, requested):
-        return self.model.page(View.locate(frame).page(frame), requested)
+        return self.model.page(
+            View.locate(frame).page(frame, stabilize=True), requested
+        )
 
 
 class NativeAgent:
@@ -174,7 +183,7 @@ class NativeAgent:
                 rect = self.core.plan.edits[self.core.index].rect
                 if not view.selected(image, rect, advance=self.core.phase == "typed"):
                     raise Unreadable("Не видна рамка выбранной ячейки.")
-            event = self.core.next(view.page(image))
+            event = self.core.next(view.page(image, stabilize=True))
         except Unreadable:
             self.core.phase = "halted"
             raise

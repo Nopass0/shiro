@@ -211,11 +211,14 @@ class Window(Calc):
     def settled(self, previous, *, timeout=2.0, interval=0.012):
         return super().settled(previous, timeout=timeout, interval=interval)
 
+    def unchanged(self):
+        if self.path.is_symlink() or self.path.read_bytes() != self.source:
+            raise ValueError("Файл изменился без команды сохранения.")
+        return self.source
+
     def save(self):
         if not self.dirty:
-            if self.path.is_symlink() or self.path.read_bytes() != self.source:
-                raise ValueError("Файл изменился без команды сохранения.")
-            return self.source
+            return self.unchanged()
         self.accept("save")
         expiry = time.monotonic() + 3.5
         while time.monotonic() < expiry:
