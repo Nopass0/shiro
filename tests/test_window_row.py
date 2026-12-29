@@ -163,3 +163,71 @@ def test_overflow_or_fragment_rejects():
     assert fields(gray, box)
     gray[227:241, 132:134] = 0
     assert not fields(gray, box)
+
+
+def test_dense_visible_table_moves_and_ambiguity_at_bottom(monkeypatch):
+    raw = (SAMPLES / "delivery.png").read_bytes()
+    assert hashlib.sha256(raw).hexdigest() == (
+        "890cfd04c9847bc3141bfa9403e6e64616f3c85ab7380286acd2e414c888d5a4"
+    )
+    frame = cv2.imdecode(np.frombuffer(raw, np.uint8), cv2.IMREAD_COLOR)
+    camera = Camera(None, ROOT / "models")
+    q = "Резерв 54528"
+    first = locate(camera, frame, q)
+    assert first and first[1] < 307 < first[3]
+    watch = camera.watcher
+    assert watch.index.complete and watch.index.read_count < 100
+    assert 0 < len(watch.rows.cache) <= MAX_PROPOSALS
+    previous = watch.rows.reader._read
+    calls = []
+
+    def read(gray, boxes, cancel, *, height=22):
+        calls.append((len(boxes), height))
+        return previous(gray, boxes, cancel, height=height)
+
+    monkeypatch.setattr(watch.rows.reader, "_read", read)
+    moved = frame.copy()
+    moved[296:317], moved[485:506] = frame[485:506], frame[296:317]
+    assert locate(camera, moved, q)[1] == first[1] + 189
+    # Same ink with new geometry still requires a fresh digit check.
+    assert (2, 22) in calls and all(h != 25 for _, h in calls)
+    duplicate = moved.copy()
+    duplicate[716:737, 1:136] = frame[296:317, 1:136]
+    assert locate(camera, duplicate, q) is None
+    assert locate(camera, frame, q) == first
+    watch.index(frame)
+    assert not watch.index.complete
+    watch.reset()
+    assert not watch.index.cache and not watch.rows.cache
+
+
+def test_repeated_positions_do_not_hide_private_or_distinct_cells(monkeypatch):
+    from shira.watch import Index, Watch
+
+    class Reader:
+        def read(self, gray, boxes):
+            return [
+                ("password" if gray[y, x] == 111 else "label", 0.99)
+                for x, y, _, _ in boxes
+            ]
+
+    watcher = Watch(ROOT / "models", None)
+    watcher.index = Index(Reader(), limit=3)
+    boxes = [(x, 3, x + 10, 11) for x in range(0, 120, 12)]
+    monkeypatch.setattr("shira.watch.lines", lambda gray, n: boxes[: min(count, n)])
+    monkeypatch.setattr("shira.watch.compact_lines", lambda *_: [])
+    frame = np.full((32, 128, 3), 230, np.uint8)
+    count = 8
+    frame[:, 84:] = 111
+    result = watcher.locate(frame, 8, "На форме строка «Резерв 54528»", hint=True)
+    assert result["protected"] and not result["found"] and not watcher.index.cache
+    index = watcher.index
+    assert len(index(frame, repeated=True)) == count
+    assert index.complete and index.read_count == 2
+    # Count cached keys as well as fresh ones. Keep no partial result.
+    frame[:, :12] = 120
+    frame[:, 12:24] = 130
+    assert not index(frame, repeated=True) and not index.complete and not index.cache
+    count = 10
+    frame.fill(230)
+    assert not index(frame, repeated=True) and not index.complete and not index.cache

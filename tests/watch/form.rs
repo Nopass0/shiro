@@ -253,6 +253,9 @@ fn paper_worker_child() {
     let list = image::load_from_memory(include_bytes!("../../data/window-row/case-06-start.png"))
         .unwrap()
         .to_rgb8();
+    let dense = image::load_from_memory(include_bytes!("../../data/window-row/delivery.png"))
+        .unwrap()
+        .to_rgb8();
     let cases = [
         (
             FormRole::Row,
@@ -284,12 +287,24 @@ fn paper_worker_child() {
         (FormRole::Text, "Дело 837-Б", Some(("Надпись", 79, 224))),
         (FormRole::Text, "Локальная копия", None),
     ];
-    for (i, (role, goal, site)) in cases.into_iter().enumerate() {
+    let dense_cases = [
+        (
+            &dense,
+            FormRole::Row,
+            "Резерв 54528",
+            Some(("Строка списка", 64, 307)),
+        ),
+        (&dense, FormRole::Row, "Резерв 54999", None),
+    ];
+    let ordinary = cases.into_iter().map(|(role, goal, site)| {
+        let raster = if role == FormRole::Row { &list } else { &data };
+        (raster, role, goal, site)
+    });
+    for (i, (raster, role, goal, site)) in ordinary.chain(dense_cases).enumerate() {
         let mut app = start(role, goal);
         app.seq = TAG + i as u64 + 1;
         app.stream = 100 + i as u64;
         let s = app.session.as_mut().unwrap();
-        let raster = if role == FormRole::Row { &list } else { &data };
         s.next(pixels(raster.clone()));
         let request = s.request(app.seq, app.stream).unwrap();
         let start = Instant::now();

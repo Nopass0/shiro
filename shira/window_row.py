@@ -6,7 +6,9 @@ requests movement, stores screenshots, uses a fixed vocabulary, or emits input.
 
 from __future__ import annotations
 
+import hashlib
 import re
+import time
 from pathlib import Path
 
 import cv2
@@ -99,13 +101,17 @@ def fields(gray, span):
     l, t, r, b = (
         round(q * extent) for q, extent in zip(span[:4], (w, h, w, h), strict=True)
     )
-    if not (0 <= l < r <= w and 0 < t < b < h and 10 <= b - t <= 56):
+    if not (0 <= l < r <= w and 0 <= t < b <= h and 10 <= b - t <= 56):
         return None
     patch = gray[t:b, l:r]
     if patch.size < 50:
         return None
     background = int(np.median(np.r_[patch[0], patch[-1], patch[:, 0], patch[:, -1]]))
     ink = cv2.absdiff(patch, background) > 59
+    # A detector's padding can touch the viewport. Keep the last row only
+    # if a full strip of background still separates the letters from its edge.
+    if (t == 0 and ink[0].any()) or (b == h and ink[-1].any()):
+        return None
     columns = ink.any(0)
     active = np.flatnonzero(columns)
     if not len(active):
@@ -146,8 +152,34 @@ class VisibleRow:
 
     def __init__(self, models):
         self.reader = CaptionReader(Path(models) / "window_caption.onnx")
+        self.clear()
+
+    def clear(self):
+        self.cache = {}
+        self.recent = 0.0
+
+    def _lines(self, gray, boxes, previous, cancel):
+        """Reuse the first vote on unchanged ink, never a position or decision."""
+        keys, fresh = [], {}
+        for box in boxes:
+            x, y, r, b = box
+            patch = np.ascontiguousarray(gray[y:b, x:r])
+            key = (patch.shape, hashlib.blake2b(patch, digest_size=16).digest())
+            keys.append(key)
+            if key not in previous:
+                fresh[key] = box
+        if fresh:
+            votes = self.reader._read(gray, list(fresh.values()), cancel, height=25)
+            previous.update(zip(fresh, votes, strict=True))
+        check(cancel)
+        self.cache = {key: previous[key] for key in keys}
+        self.recent = time.monotonic()
+        # Preserve every occurrence, including duplicates at different positions.
+        return [self.cache[key] for key in keys]
 
     def locate(self, frame, parts, label, cancel):
+        previous = self.cache if time.monotonic() - self.recent < 8.0 else {}
+        self.clear()
         check(cancel)
         target = label.lower()
         if not ROW.fullmatch(target):
@@ -166,7 +198,7 @@ class VisibleRow:
         if not valid:
             return None
         boxes = [pairs[i][0] for i in valid]
-        initial = self.reader._read(gray, boxes, cancel, height=25)
+        initial = self._lines(gray, boxes, previous, cancel)
         strong = [i for i, (s, _) in zip(valid, initial, strict=True) if s == target]
         if len(strong) != 1 or (first and first != strong):
             return None

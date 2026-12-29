@@ -250,25 +250,38 @@ class Index:
         self.read_count = 0
         self.complete = False
 
-    def __call__(self, screen, cancel=lambda: False):
+    def __call__(self, screen, cancel=lambda: False, *, repeated=False):
         import cv2
 
         check(cancel)
         gray = cv2.cvtColor(screen, cv2.COLOR_BGR2GRAY)
         h, w = gray.shape
-        boxes = lines(gray, self.limit + 1)
+        # A table can repeat each status dozens of times. For read-only row
+        # hints count distinct reader inputs separately from their positions.
+        # Keep every position for duplicate and sensitive-caption checks.
+        positions = self.limit * (3 if repeated else 1)
+        boxes = lines(gray, positions + 1)
         regular = len(boxes)
-        boxes.extend(compact_lines(screen, gray, boxes, self.limit + 1 - regular))
+        boxes.extend(compact_lines(screen, gray, boxes, positions + 1 - regular))
         check(cancel)
-        self.complete = len(boxes) <= self.limit
+        self.complete = len(boxes) <= positions
+        if repeated and not self.complete:
+            self.clear()
+            return []
         if time.monotonic() - self.recent > 8.0:
             self.cache.clear()
         fresh = {}
         items = []
-        for box in boxes[: self.limit]:
+        seen = set()
+        for box in boxes[:positions]:
             x, y, r, b = box
             region = np.ascontiguousarray(gray[y:b, x:r])
             key = (region.shape, hashlib.blake2b(region, digest_size=16).digest())
+            if repeated:
+                seen.add(key)
+                if len(seen) > self.limit:
+                    self.clear()
+                    return []
             items.append((box, key))
             if key not in self.cache:
                 fresh[key] = box
@@ -340,6 +353,8 @@ class Watch:
             self.controls.clear()  # Also clears its shared WindowPoint reader.
         elif self.pointer is not None:
             self.pointer.clear()
+        if self.rows is not None:
+            self.rows.clear()
         self.index.clear()
         self.stream = None
         self.last = None
@@ -428,7 +443,12 @@ class Watch:
         ):
             return dict(self.last[2])
         self.last = None
-        parts = self.index(frame, cancel)
+        if hint and query.startswith("на форме строка "):
+            parts = self.index(frame, cancel, repeated=True)
+            if not self.index.complete and self.rows is not None:
+                self.rows.clear()
+        else:
+            parts = self.index(frame, cancel)
         check(cancel)
         if private(parts):
             self.reset()
