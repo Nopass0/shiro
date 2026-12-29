@@ -1,0 +1,27 @@
+{
+  "source": "44069a7bec1383d13f0e3549b41d104f5b9a0f48f3d1a4f0a5e70b922e5196a5",
+  "profile": "99ddccdc2873320a8400687f03bfaeccd8d0efe27e4f8ab5983bb366a1578ea3",
+  "version": "shiro-dialogue-1",
+  "reference": "f9f87a540ad07e39571c13fb424c3adce4787fccac022077860ba7fa82f71b4f",
+  "digest": "40958c291a58fd3350094b070665f862fa9f77c8645f84ba9c316ba40eea7b9b",
+  "size": 87544,
+  "parameters": 21252,
+  "direct_rows": {
+    "train": 128,
+    "dev": 19,
+    "excluded": 14
+  },
+  "breath_candidates": 12,
+  "readout_mae": [
+    0.033054471015930176,
+    0.04701743274927139,
+    0.044833771884441376,
+    0.027775414288043976
+  ],
+  "no_adapter_mae": 0.06657306849956512,
+  "linked_context_mae": 0.016182662919163704,
+  "vowel_frames": 15503,
+  "dev_vowel_frames": 2269,
+  "bands_unadapted_mae": 4.492037296295166,
+  "bands_full_estimate_mae": 4.257014471210518
+}

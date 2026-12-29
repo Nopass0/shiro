@@ -11,6 +11,7 @@ import numpy as np
 
 from .articulation import ArticulatedFront, split_intro
 from .mel import SPEECH, segment
+from .mel_dialogue import Dialogue
 from .mel_profile import VoiceProfile
 from .mel_stream import StreamingSynth
 from .ru_front import RussianFront
@@ -85,7 +86,16 @@ def vector_cpu():
 class DesktopVoice:
     sample_rate = 24000
 
-    def __init__(self, base: Path, threads=2, *, articulation=True, calibrated=True):
+    def __init__(
+        self,
+        base: Path,
+        threads=2,
+        *,
+        articulation=True,
+        calibrated=True,
+        dialogue=True,
+        breaths=False,
+    ):
         front = ArticulatedFront if articulation else RussianFront
         self.front = front(base / "accent.bin")
         self.synth = StreamingSynth(
@@ -108,6 +118,12 @@ class DesktopVoice:
             if articulation and calibrated
             else None
         )
+        self.dialogue = (
+            Dialogue.load(base / "voice_dialogue.npz", self.identity)
+            if self.profile and dialogue
+            else None
+        )
+        self.breaths = bool(breaths)
 
     def stream(
         self,
@@ -129,8 +145,16 @@ class DesktopVoice:
         profile = self.profile
         if profile:
             self.synth.settings.update(temperature=0.58, schedule=0.82)
+        breaths = (
+            expression.get("breath", self.breaths)
+            if isinstance(expression, dict)
+            else self.breaths
+        )
         self.synth.settings.update(
             profile=profile,
+            dialogue=self.dialogue if profile else None,
+            breaths=breaths is True,
+            explicit="+" in text or "\u0301" in text,
             controls=profile.controls(kind, ctrl) if profile else ctrl,
             gain=profile.level if profile else 1.0,
             rate=1.09 / number(rate, 1.0, 0.82, 1.20),
@@ -152,10 +176,14 @@ class DesktopVoice:
             yield from self._speak(part, kind, turn, stop)
 
     def _speak(self, value, kind, rng, stop):
-        for sentence in segment(value):
+        sentences = tuple(segment(value))
+        for index, sentence in enumerate(sentences):
             if stop():
                 return
             begin = time.perf_counter()
+            self.synth.settings.update(
+                entering=index > 0, following=index + 1 < len(sentences)
+            )
             self.synth.first, self.synth.batch = acoustic_blocks(
                 self.fast_cpu, self.startup, self.slow_graph
             )
@@ -171,7 +199,7 @@ class DesktopVoice:
                 return
             n = args[0]
             offset = 0
-            for frame in self.synth._emit(*args, rng, stop):
+            for frame in self.synth._emit(*args[:3], rng, stop, *args[3:]):
                 if stop():
                     return
                 if not np.isfinite(frame).all():

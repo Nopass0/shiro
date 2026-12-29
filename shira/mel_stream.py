@@ -9,6 +9,7 @@ import numpy as np
 
 from .articulation import lead, margins
 from .mel import Synth, durations, letters, segment, stretch
+from .mel_dialogue import mix_pause, release
 from .vocos import BATCH, FIRST, HOP, RADIUS
 
 
@@ -120,11 +121,24 @@ class StreamingSynth(Synth):
         if articulate:
             text = lead(text)
         ids, hints = letters(text)
+        controls = self.controls(style)
         x, d = self.enc.run(
             None,
-            {"ids": ids[None], "hints": hints[None], "style": self.controls(style)},
+            {"ids": ids[None], "hints": hints[None], "style": controls},
         )
         profile = self.settings.get("profile")
+        dialogue = self.settings.get("dialogue") if profile is not None else None
+        if dialogue is not None:
+            if stop():
+                return None
+            x, d = dialogue.encode(
+                text,
+                controls,
+                self.enc,
+                x,
+                d,
+                explicit=self.settings.get("explicit", False),
+            )
         if profile is not None:
             d = profile.timing(hints, x, d)
         spans = durations(
@@ -136,6 +150,10 @@ class StreamingSynth(Synth):
         )
         if articulate:
             spans = margins(text, spans, gap=self.settings.get("onset_gap", 3))
+        if dialogue is not None:
+            plain = text.replace("+", "")
+            following = self.settings.get("following", False)
+            spans = release(plain, spans, self.settings["rate"], following=following)
         n = int(spans.sum())
         if n < 2 or n > 2048:
             raise ValueError("bad duration")
@@ -148,9 +166,22 @@ class StreamingSynth(Synth):
         cond, prior = self.prior.run(
             None, {"features": x, "indices": indices[None], "phase": phase[None]}
         )
+        if dialogue is not None:
+            cond, prior = dialogue.adjust(
+                plain,
+                spans,
+                cond,
+                prior,
+                following=following,
+                entering=self.settings.get("entering", False),
+            )
+            if self.settings.get("breaths", False):
+                pause = dialogue.pause(plain, spans, style)
+                if pause is not None:
+                    return n, cond, prior, pause
         return n, cond, prior
 
-    def _emit(self, n, cond, prior, rng, stop):
+    def _emit(self, n, cond, prior, rng, stop, pause=None):
         cfg = self.settings
         # Draw once for the complete sentence. A partial draw could change both
         # this sentence and the next one for the same random seed.
@@ -198,6 +229,8 @@ class StreamingSynth(Synth):
                     if not np.isfinite(y).all():
                         raise ValueError("invalid mel prediction")
                     mel[filled:last] = np.clip(y, -11.625, 5.375)
+                    if pause is not None:
+                        mix_pause(mel[filled:last], filled, pause)
                     filled = last
                 if stop():
                     return
@@ -236,4 +269,4 @@ class StreamingSynth(Synth):
             values = self._condition(s, style, stop)
             if values is None or stop():
                 return
-            yield from self._emit(*values, rng, stop)
+            yield from self._emit(*values[:3], rng, stop, *values[3:])
