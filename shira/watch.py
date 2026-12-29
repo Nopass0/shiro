@@ -339,6 +339,7 @@ class Watch:
         self.localized = None
         self.paper = None
         self.rows = None
+        self.folders = None
         self.table = None
         self.table_check = None
         self.id_reader = None
@@ -436,7 +437,20 @@ class Watch:
                 from .window_row import VisibleRow
 
                 self.rows = VisibleRow(self.models)
-            item = self.rows.locate(frame, parts, label, cancel)
+            if "|" in label:
+                if self.folders is None:
+                    from .window_names import VisibleFolder
+
+                    model = self.models / "window_names.onnx"
+                    if not model.is_file():
+                        return result
+                    table, numbers = self._compare_readers()
+                    self.folders = VisibleFolder(
+                        model, self.rows.reader, table.reader, numbers
+                    )
+                item = self.folders.locate(frame, label, cancel)
+            else:
+                item = self.rows.locate(frame, parts, label, cancel)
             if item is not None:
                 result = verdict(
                     "Строка видна. Нажатие отключено.", target=label, item=item

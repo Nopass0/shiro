@@ -356,3 +356,112 @@ def test_run_previews_validate_counts_and_recover_every_channel(monkeypatch):
     ):
         with pytest.raises(ValueError):
             unpack(msg | altered, display=True)
+
+
+# Unmodified child-window rasters from the fictional Win32 development forms.
+FOLDER_FRAMES = {
+    "ru": "bb967c4b1bfe3da9cf680b00fd3ec026e154b990a68487d5b81b8ba261dc8cf1",
+    "en": "018e680ad39e0bd12922a4d1c3cc78d1772b8f80e3192846366dd781e63e9a0f",
+    "start": "c3c190eab597a6dac1a53315be196aa1b74e9d252f9a0fb58a8b92db88c74db5",
+}
+
+
+def folder_frame(key):
+    raw = (SAMPLES / f"folder-{key}.png").read_bytes()
+    assert hashlib.sha256(raw).hexdigest() == FOLDER_FRAMES[key]
+    return cv2.imdecode(np.frombuffer(raw, np.uint8), cv2.IMREAD_COLOR)
+
+
+@pytest.mark.parametrize(
+    ("lang", "label", "x", "y"),
+    [
+        ("ru", "Расчет 80969 | 1518", 31, 362),
+        ("en", "Record 44497 | 7412", 44, 320),
+    ],
+)
+@pytest.mark.parametrize(
+    ("top", "pad", "color"), [(0, 0, 0), (32, 6, 15), (46, 9, 248)]
+)
+def test_document_number_and_folder(lang, label, x, y, top, pad, color):
+    camera = Camera(None, ROOT / "models")
+    frame = cv2.copyMakeBorder(
+        folder_frame(lang), top, pad, pad, pad, cv2.BORDER_CONSTANT, value=(color,) * 3
+    )
+    assert camera.watcher is None
+    box = locate(camera, frame, label)
+    assert box and box[0] <= x + pad < box[2] and box[1] <= y + top < box[3]
+    assert camera.watcher.folders is not None
+    assert locate(camera, frame, label) == box
+    assert not locate(camera, frame, label[:-1] + "0")
+
+
+def test_current_view_only_and_no_rollback_to_simple_or_approximate_name():
+    camera = Camera(None, ROOT / "models")
+    first = folder_frame("start")
+    second = folder_frame("ru")
+    label = "Расчет 80969 | 1518"
+    assert not locate(camera, first, label)
+    assert locate(camera, second, label)
+    assert not locate(camera, first, label)
+    for wrong in (
+        "Расчёт 80969 | 1518",
+        "Расчет 80969 | 1519",
+        "Расчет 80969|1518",
+        "Расчет 80969 | 1518 | 999",
+    ):
+        assert not locate(camera, second, wrong)
+    with pytest.raises(ValueError):
+        camera.inspect(packet(second, label) | {"choose_row": True})
+    with pytest.raises(Cancelled):
+        camera.watcher.folders.locate(second, label, lambda: True)
+
+
+def test_identical_titles_and_numbers_must_be_resolved_by_visible_folder():
+    camera = Camera(None, ROOT / "models")
+    screen = folder_frame("ru")
+    q = "Расчет 80969 | 1518"
+    original = locate(camera, screen, q)
+    assert original
+    # Replace another row with the same name and number but keep folder 5290.
+    # All replacements are copies of native client pixels at the same scale.
+    screen[29:52, :381] = screen[351:374, :381]
+    assert locate(camera, screen, q) == original
+    other = locate(camera, screen, "Расчет 80969 | 5290")
+    assert other and other[1] <= 39 < other[3]
+    screen[29:52, 381:] = screen[351:374, 381:]
+    assert not locate(camera, screen, q)
+    screen[29:52, 381:] = 255
+    assert not locate(camera, screen, q)
+    assert not locate(camera, screen, "Расчет 80969 | 5290")
+
+
+def test_conflicting_title_extra_table_and_misaligned_rows():
+    camera = Camera(None, ROOT / "models")
+    screen = folder_frame("ru")
+    q = "Расчет 80969 | 1518"
+    swapped = screen.copy()
+    swapped[:23, 228:305], swapped[:23, 389:466] = (
+        screen[:23, 389:466],
+        screen[:23, 228:305],
+    )
+    assert not locate(camera, swapped, q)
+    assert not locate(camera, np.vstack([screen, screen]), q)
+    assert not locate(camera, np.hstack([screen, screen]), q)
+    hidden = screen.copy()
+    hidden[351:374, 223:381] = 255
+    assert not locate(camera, hidden, q)
+    # A different number after a single row changes prevents reuse.
+    assert locate(camera, screen, q)
+    hidden[351:374, 223:381] = screen[374:397, 223:381]
+    assert not locate(camera, hidden, q)
+
+
+def test_no_names_model_never_falls_back_to_another_reader(tmp_path, monkeypatch):
+    camera = Camera(None, ROOT / "models")
+    screen = folder_frame("ru")
+    # Force creation of the ordinary readers before making the optional
+    # spelling verifier unavailable.
+    assert not locate(camera, screen, "Расчет 80969")
+    monkeypatch.setattr(camera.watcher, "models", tmp_path)
+    assert not locate(camera, screen, "Расчет 80969 | 1518")
+    assert camera.watcher.folders is None

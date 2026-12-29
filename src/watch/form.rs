@@ -43,7 +43,7 @@ impl FormRole {
     pub(super) fn example(self) -> &'static str {
         match self {
             Self::Amount => "Например, 1 482,00",
-            Self::Row => "Например, Заявка 17781",
+            Self::Row => "Заявка 17781 или Расчет 80969 | 1518",
             Self::Compare => "Пакет 12345 | 15.03.2026 | 1 482,00",
             Self::Text => "Например, Дело 837-Б",
             Self::Edit => "Например, Редактор",
@@ -80,6 +80,19 @@ impl FormRole {
             let Some((word, digits)) = input.split_once(' ') else {
                 return false;
             };
+            if let Some((number, folder)) = digits.split_once(" | ") {
+                return (3..=16).contains(&word.chars().count())
+                    && (word.bytes().all(|c| c.is_ascii_alphabetic())
+                        || word.chars().all(|c| matches!(c, 'А'..='я' | 'Ё' | 'ё')))
+                    && (3..=8).contains(&number.len())
+                    && (2..=8).contains(&folder.len())
+                    && number
+                        .bytes()
+                        .chain(folder.bytes())
+                        .all(|c| c.is_ascii_digit())
+                    && !super::frame::forbidden(word)
+                    && !super::frame::forbidden(input);
+            }
             return (2..=24).contains(&word.chars().count())
                 && word
                     .chars()

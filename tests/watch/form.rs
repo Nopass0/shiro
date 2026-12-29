@@ -291,6 +291,10 @@ fn paper_worker_child() {
         (FormRole::Text, "Дело 837-Б", Some(("Надпись", 79, 224))),
         (FormRole::Text, "Локальная копия", None),
     ];
+    let folders =
+        image::load_from_memory(include_bytes!("../../data/window-row/folder-ru.png"))
+            .unwrap()
+            .to_rgb8();
     let dense_cases = [
         (
             &dense,
@@ -306,6 +310,14 @@ fn paper_worker_child() {
             Some(("Строка списка", 54, 606)),
         ),
         (&editor, FormRole::Row, "Invoice 67057", None),
+        (
+            &folders,
+            FormRole::Row,
+            "Расчет 80969 | 1518",
+            Some(("Строка списка", 31, 362)),
+        ),
+        (&folders, FormRole::Row, "Расчет 80969 | 1519", None),
+        (&folders, FormRole::Row, "Расчёт 80969 | 1518", None),
     ];
     let ordinary = cases.into_iter().map(|(role, goal, site)| {
         let raster = if role == FormRole::Row { &list } else { &data };
@@ -455,7 +467,14 @@ fn only_monochrome_row_previews_may_omit_the_other_channels() {
 
 #[test]
 fn row_preview_matches_only_a_fresh_word_and_number() {
-    for label in ["Заявка 17781", "Report 008", "Резерв 123456789"] {
+    for label in [
+        "Заявка 17781",
+        "Report 008",
+        "Резерв 123456789",
+        "Расчет 80969 | 1518",
+        "Расчёт 80969 | 001518",
+        "Record 44497 | 7412",
+    ] {
         assert!(FormRole::Row.valid(label));
         let mut app = start(FormRole::Row, label);
         let s = app.session.as_mut().unwrap();
@@ -507,6 +526,17 @@ fn row_preview_matches_only_a_fresh_word_and_number() {
         "Отправить 555",
         "Book_2 334",
         "Book +234",
+        "Book 234 | 1",
+        "Book 234 | 123456789",
+        "Расчет 80969|1518",
+        "Расчет 80969 | 1518 | 1519",
+        "Расчет 80969 | 1518.00",
+        "Расчет 80969 | １2",
+        "Pасчет 80969 | 1518",
+        "КБ 80969 | 1518",
+        "Заявка 809698999 | 1518",
+        "Вход 80969 | 1518",
+        "Отправить 80969 | 1518",
     ] {
         assert!(!FormRole::Row.valid(bad), "{bad}");
     }
