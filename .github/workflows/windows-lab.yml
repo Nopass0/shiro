@@ -98,10 +98,22 @@ jobs:
           cargo test --quiet --locked --bin shiro edge_desktop_full_and_cancel -- --ignored --test-threads=1 --nocapture
       - name: Check CSV and XLSX processing through the private desktop bridge
         if: always() && steps.python.outcome == 'success'
+        env:
+          SHIRO_NUMBER_FRAMES: staging/office-numbers
         run: |
-          & .\.venv\Scripts\python.exe -B -m pytest -q tests/test_office_totals.py tests/test_office_choice.py
+          & .\.venv\Scripts\python.exe -B -m pytest -q tests/test_office_totals.py tests/test_office_choice.py tests/test_office_amounts.py
           if ($LASTEXITCODE -ne 0) { throw 'Spreadsheet processor tests failed' }
           cargo test --quiet --locked --bin shiro sheet -- --include-ignored --test-threads=1
+      - name: Save numeric comparison results from the controlled form
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: office-numbers
+          path: |
+            staging/office-numbers/*.png
+            staging/office-numbers/checked.json
+          if-no-files-found: error
+          retention-days: 5
       - name: Scroll the desktop client's 33-column form and compare the draft to the workbook
         if: always() && steps.python.outcome == 'success'
         env:
