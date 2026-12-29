@@ -5,6 +5,17 @@ import numpy as np
 from .race_ear import ALPHABET, ctc, evidence, intent, trim_outer_spaces
 from .race_prefix import marginal
 
+# An imperative can differ from an observation by one final consonant.
+# Use the same suffix for the matched target and its non-imperative forms.
+INFLECTIONS = {
+    "смени": ("сменив", "сменил", "сменила", "сменю", "сменить", "сменит"),
+    "поменяй": ("поменяю", "поменял", "поменяла", "поменяет", "поменять"),
+    "чередуй": ("чередую", "чередует", "чередуют", "чередуем", "чередуя"),
+    "меняй": ("меняю", "меняет", "меняют", "меняем", "меняя", "менял"),
+    "выбери": ("выберем", "выберу", "выберет", "выбираю"),
+    "оставь": ("оставив", "оставил", "оставила", "оставлю", "оставит"),
+}
+
 
 def uncertain_prefix(raw, target, logp):
     """Compare the whole command with the same words after a weak negation.
@@ -28,7 +39,12 @@ def uncertain_prefix(raw, target, logp):
         "отмена",
     }:
         return True
+    verb, _, tail = target.partition(" ")
+    varied = INFLECTIONS.get(verb, ())
+    if first in varied:
+        return True
     candidates = tuple((pre + target)[::-1] for pre in ("", "не ", "не", "н ", "нет "))
+    candidates += tuple((word + " " + tail)[::-1] for word in varied if tail)
     x = trim_outer_spaces(logp)
     if x is None:
         return True

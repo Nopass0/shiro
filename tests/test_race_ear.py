@@ -124,6 +124,25 @@ def test_lost_negative_prefix_and_conflicting_evidence():
         assert verify(fake, pre + cmd, near(cmd)) == 9
 
 
+def test_command_and_statement_share_an_acoustic_suffix():
+    m = RaceEar(Path("models/race_ear.npz"))
+    for command, sentence in [
+        ("чередуй цвета", "чередую цвета"),
+        ("смени цвет", "сменив цвет"),
+        ("поменяй ворота", "поменял ворота"),
+        ("оставь этот цвет", "оставив этот цвет"),
+    ]:
+        assert verify(m, command, near(command)) is None
+        assert verify(m, command, near(sentence)) == 9
+        scores = near(sentence)
+        np.testing.assert_allclose(
+            ctc(scores, (command, sentence)),
+            marginal(scores[::-1], (command[::-1], sentence[::-1]), ALPHABET),
+            rtol=3e-6,
+            atol=4e-5,
+        )
+
+
 def test_cannot_load_corrupt_head(tmp_path):
     with np.load("models/race_ear.npz", allow_pickle=False) as data:
         original = dict(data)
