@@ -1,6 +1,6 @@
 {
   "sha256": {
-    "bench/window_win32.c": "0822e4e4fa7886e6afa9beb77acbe8c861cc03796fc20f7987fc63f17c11f3f0",
+    "bench/window_win32.c": "aeccf2dfa1562be4c2916ec1dc0f9eacd650c98210081369d89da164524b0c2a",
     "bench/window_dialog.py": "631a87b0be4d888888b10f0e31296a0d06e48553636daeffbba64f67f09829a0",
     "bench/window_dialog_train.py": "b9d91ae717dfdac277792980339a616d336649d1287a7263d3cab89b72afdca3",
     "shira/window_control.py": "1f213c3a66ef1a8502cd00c8200ee7794f49ac0bff90d5903f0f18f7cef188a4",
@@ -17,5 +17,8 @@
   "seed": 147,
   "development_pages": 20,
   "wine_test_pages": 32,
-  "native_pages_default": 16
+  "native_pages_default": 16,
+  "original_id": "8d956d64656c1a256cd01bc211d33fb35ef4d07018f647857300af8440b9c2bb",
+  "original_fixture_sha256": "0822e4e4fa7886e6afa9beb77acbe8c861cc03796fc20f7987fc63f17c11f3f0",
+  "change": "Win32 common controls initialization and diagnostics only"
 }

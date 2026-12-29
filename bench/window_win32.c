@@ -31,6 +31,8 @@ static Item items[MAX_ITEMS];
 static Attempt attempts[MAX_REPLAYS];
 static int nitems, nattempts, last_command;
 static HWND window;
+static WCHAR fixture_class[80];
+static unsigned observed_classes;
 static HFONT normal;
 static HINSTANCE instance;
 static uint32_t state;
@@ -133,8 +135,21 @@ static HWND control(const WCHAR *klass, const WCHAR *text, DWORD style,
   HWND child = CreateWindowExW(
       extra, klass, text, WS_CHILD | WS_VISIBLE | style, px(x), px(y),
       px(width), px(height), window, (HMENU)(INT_PTR)id, instance, NULL);
-  if (!child)
-    fail("control");
+  if (!child) {
+    DWORD error = GetLastError();
+    fprintf(stderr, "fixture: CreateWindowExW(%ls, id=%d) failed (%lu)\n",
+            klass, id, error);
+    exit(2);
+  }
+  const WCHAR *classes[] = {L"STATIC", L"BUTTON", L"EDIT", L"COMBOBOX",
+                            TOOLBARCLASSNAMEW};
+  for (size_t i = 0; i < sizeof(classes) / sizeof(classes[0]); ++i) {
+    unsigned bit = 1u << i;
+    if (!(observed_classes & bit) && !wcscmp(klass, classes[i])) {
+      observed_classes |= bit;
+      fprintf(stderr, "fixture: CreateWindowExW(%ls) ok\n", klass);
+    }
+  }
   SendMessageW(child, WM_SETFONT, (WPARAM)normal, TRUE);
   return child;
 }
@@ -278,7 +293,7 @@ static void page(int split, int index) {
   RECT rect = {0, 0, px(width), px(height)};
   DWORD style = WS_CAPTION | WS_SYSMENU | WS_CLIPCHILDREN;
   AdjustWindowRectEx(&rect, style, 0, WS_EX_DLGMODALFRAME);
-  window = CreateWindowExW(WS_EX_DLGMODALFRAME, L"ShiroTestControls",
+  window = CreateWindowExW(WS_EX_DLGMODALFRAME, fixture_class,
                            L"Shiro Win32 fixture", style, 34, 30,
                            rect.right - rect.left, rect.bottom - rect.top, NULL,
                            NULL, instance, NULL);
@@ -461,18 +476,38 @@ int wmain(int argc, WCHAR **argv) {
     fclose(log);
   }
   SetProcessDPIAware();
-  INITCOMMONCONTROLSEX init = {sizeof(init),
-                               ICC_BAR_CLASSES | ICC_STANDARD_CLASSES};
-  if (!InitCommonControlsEx(&init))
-    fail("common controls");
-  instance = GetModuleHandle(NULL);
-  WNDCLASSW k = {0};
+  /* Our only Common Controls class is a toolbar. BUTTON, STATIC, EDIT and
+   * COMBOBOX belong to USER32. ICC_STANDARD_CLASSES requires v6 and is
+   * invalid for unmanifested executables on Windows with ComCtl32 v5. */
+  _Static_assert(sizeof(INITCOMMONCONTROLSEX) == 8, "unexpected commctrl ABI");
+  INITCOMMONCONTROLSEX init = {0};
+  init.dwSize = sizeof(INITCOMMONCONTROLSEX);
+  init.dwICC = ICC_BAR_CLASSES;
+  SetLastError(ERROR_SUCCESS);
+  BOOL registered = InitCommonControlsEx(&init);
+  DWORD control_error = GetLastError();
+  fprintf(stderr,
+          "fixture: InitCommonControlsEx(size=%lu, ICC_BAR_CLASSES=0x%lx) = "
+          "%d, error=%lu\n",
+          init.dwSize, init.dwICC, registered, control_error);
+  /* Some systems already registered the toolbar or only support the legacy
+   * initializer. The decisive check is actual creation of the toolbar. */
+  if (!registered)
+    InitCommonControls();
+  instance = GetModuleHandleW(NULL);
+  if (!instance)
+    fail("module");
+  swprintf(fixture_class, sizeof(fixture_class) / sizeof(*fixture_class),
+           L"ShiroTestControls_%lu", GetCurrentProcessId());
+  WNDCLASSEXW k = {0};
+  k.cbSize = sizeof(k);
   k.lpfnWndProc = handle;
   k.hInstance = instance;
-  k.lpszClassName = L"ShiroTestControls";
+  k.lpszClassName = fixture_class;
   k.hbrBackground = (HBRUSH)(COLOR_BTNFACE + 1);
-  if (!RegisterClassW(&k))
-    fail("register");
+  if (!RegisterClassExW(&k))
+    fail("RegisterClassExW");
+  fprintf(stderr, "fixture: registered local parent class\n");
   FILE *layout =
       fopen(argc == 4 ? "replay-controls.tsv" : "controls.tsv", "wb");
   FILE *report = argc == 4 ? fopen("events.tsv", "wb") : NULL;
@@ -489,6 +524,8 @@ int wmain(int argc, WCHAR **argv) {
     pump();
     DeleteObject(normal);
   }
+  if (!UnregisterClassW(fixture_class, instance))
+    fail("UnregisterClassW");
   if (fclose(layout) || (report && fclose(report)))
     fail("close manifest");
   return 0;
