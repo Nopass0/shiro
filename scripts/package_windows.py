@@ -108,6 +108,8 @@ OPTIONAL_MODELS = (
     "window_select.npz",
     "window_box.npz",
     "window_caption.onnx",
+    "window_lens.onnx",
+    "window_ribbon.onnx",
     "window_point.npz",
     "window_read.onnx",
     "office_focus.npz",
