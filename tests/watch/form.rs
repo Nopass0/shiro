@@ -383,6 +383,34 @@ fn form_selector_is_reachable_and_never_reuses_access() {
 }
 
 #[test]
+fn only_monochrome_row_previews_may_omit_the_other_channels() {
+    let mono = RgbImage::from_fn(173, 123, |x, y| Rgb([(x + 5 * y) as u8; 3]));
+    let request = |frame, role: Option<FormRole>| {
+        let mut s = Session::new(selected(), "Резерв 54528".into());
+        s.hint = role.is_some();
+        s.form = role;
+        s.next(pixels(frame));
+        s.request(TAG + 1, 1).unwrap()
+    };
+    let row = Some(FormRole::Row);
+    let packet = request(mono.clone(), row);
+    assert!(packet.get("rgb").is_none());
+    let gray = STANDARD.decode(packet["gray"].as_str().unwrap()).unwrap();
+    let decoded: Vec<_> = gray.iter().flat_map(|&v| [v; 3]).collect();
+    assert_eq!(decoded, *mono.as_raw());
+    for role in [None, Some(FormRole::Text), row] {
+        let mut frame = mono.clone();
+        if role == row {
+            frame.get_pixel_mut(172, 122)[2] ^= 1;
+        }
+        let packet = request(frame.clone(), role);
+        assert!(packet.get("gray").is_none());
+        let decoded = STANDARD.decode(packet["rgb"].as_str().unwrap()).unwrap();
+        assert_eq!(decoded, *frame.as_raw());
+    }
+}
+
+#[test]
 fn row_preview_matches_only_a_fresh_word_and_number() {
     for label in ["Заявка 17781", "Report 008", "Резерв 123456789"] {
         assert!(FormRole::Row.valid(label));

@@ -201,6 +201,32 @@ def test_dense_visible_table_moves_and_ambiguity_at_bottom(monkeypatch):
     assert not watch.index.cache and not watch.rows.cache
 
 
+def test_lossless_monochrome_is_limited_to_explicit_row_hints():
+    from shira.camera import unpack
+
+    gray = np.arange(79 * 85, dtype=np.uint8).reshape(79, 85)
+    frame = cv2.cvtColor(gray, cv2.COLOR_GRAY2BGR)
+    msg = packet(frame, "Report 123")
+    rgb = msg.pop("rgb")
+    msg["gray"] = base64.b64encode(gray).decode("ascii")
+    assert np.array_equal(unpack(msg, display=True), frame)
+    with pytest.raises(ValueError):
+        unpack(msg)
+    for altered in (
+        {"rgb": rgb},
+        {"op": "inspect"},
+        {"hint": False},
+        {"hint": 1},
+        {"target": "Report 123"},
+        {"target": "На форме поле «Report 123»"},
+        {"gray": "?" * len(msg["gray"])},
+        {"gray": msg["gray"][:-4]},
+        {"gray": base64.b64encode(gray.tobytes() + b"\0").decode("ascii")},
+    ):
+        with pytest.raises(ValueError):
+            unpack(msg | altered, display=True)
+
+
 def test_repeated_positions_do_not_hide_private_or_distinct_cells(monkeypatch):
     from shira.watch import Index, Watch
 

@@ -97,6 +97,25 @@ struct Session {
     rechecked: bool,
     painting: Option<Instant>,
 }
+
+/// One channel suffices if every RGB triplet agrees. The sparse pass only
+/// rejects colourful windows early. Every accepted pixel is checked below.
+fn gray_rows(rgb: &image::RgbImage) -> Option<Vec<u8>> {
+    let pixels = rgb.as_raw().chunks_exact(3);
+    let color = |p: &[u8]| p[0] != p[1] || p[0] != p[2];
+    if pixels.clone().step_by(257).any(color) {
+        return None;
+    }
+    let mut gray = Vec::with_capacity(pixels.len());
+    for p in pixels {
+        if color(p) {
+            return None;
+        }
+        gray.push(p[0]);
+    }
+    Some(gray)
+}
+
 impl Session {
     fn new(win: Target, goal: String) -> Self {
         let now = Instant::now();
@@ -229,7 +248,12 @@ impl Session {
                 packet["target"] = Value::String(role.instruction(&self.goal));
             }
         }
-        packet["rgb"] = Value::String(STANDARD.encode(img.rgb.as_raw()));
+        let mono = self.hint && self.form == Some(FormRole::Row);
+        if let Some(gray) = mono.then(|| gray_rows(&img.rgb)).flatten() {
+            packet["gray"] = Value::String(STANDARD.encode(gray));
+        } else {
+            packet["rgb"] = Value::String(STANDARD.encode(img.rgb.as_raw()));
+        }
         self.pending = Some(Request {
             image: img.clone(),
             sent: Instant::now(),

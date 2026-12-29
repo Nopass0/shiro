@@ -16,7 +16,7 @@ class Cancelled(Exception):
 
 
 def unpack(packet, *, display=False):
-    """Strict RGB24 input. No filenames, remote references or compressed payloads."""
+    """RGB24, or exact monochrome for a read-only list. No image codecs."""
     w, h = packet.get("width"), packet.get("height")
     if not (
         type(w) is type(h) is int
@@ -28,6 +28,29 @@ def unpack(packet, *, display=False):
         )
     ):
         raise ValueError("frame size")
+    if "gray" in packet:
+        encoded = packet["gray"]
+        target = packet.get("target")
+        if not (
+            display
+            and packet.get("op") == "watch"
+            and packet.get("hint") is True
+            and isinstance(target, str)
+            and target.startswith("На форме строка «")
+            and target.endswith("»")
+            and "rgb" not in packet
+            and isinstance(encoded, str)
+            and len(encoded) == 4 * ((w * h + 2) // 3)
+        ):
+            raise ValueError("monochrome preview")
+        raw = base64.b64decode(encoded, validate=True)
+        if len(raw) != w * h:
+            raise ValueError("short frame")
+        import cv2
+
+        return cv2.cvtColor(
+            np.frombuffer(raw, np.uint8).reshape(h, w), cv2.COLOR_GRAY2BGR
+        )
     encoded = packet.get("rgb")
     if not isinstance(encoded, str) or len(encoded) != 4 * w * h:
         raise ValueError("frame length")
