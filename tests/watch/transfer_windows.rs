@@ -1,5 +1,5 @@
-//! Only run on a dedicated Windows test desktop. Every window is a second
-//! instance of this test binary and all visible records are invented. The
+//! Only run on a dedicated Windows test desktop. Test windows belong to
+//! child processes built here and all visible records are invented. The
 //! application performs its own OCR, approval checks and SendInput calls.
 use super::*;
 use crate::desktop;
@@ -344,6 +344,9 @@ impl Owned {
                 .spawn()
                 .unwrap(),
         );
+        Self::wait(child, "Shiro route test", "ShiroTransferTest")
+    }
+    fn wait(child: Self, title: &str, class: &str) -> (Self, Target) {
         let until = Instant::now() + Duration::from_secs(6);
         loop {
             let h = unsafe { GetForegroundWindow() };
@@ -353,10 +356,7 @@ impl Owned {
             }
             if pid == child.0.id() {
                 if let Ok(t) = desktop::foreground() {
-                    if t.pid == pid
-                        && t.title == "Shiro route test"
-                        && t.class == "ShiroTransferTest"
-                    {
+                    if t.pid == pid && t.title == title && t.class == class {
                         return (child, t);
                     }
                 }
@@ -388,6 +388,9 @@ impl Owned {
         assert_eq!(self.selection(t), page | (mode << 2));
     }
     fn selection(&self, t: &Target) -> usize {
+        self.read(t, READ_CHOICE, 0)
+    }
+    fn read(&self, t: &Target, msg: u32, index: usize) -> usize {
         assert_eq!(self.0.id(), t.pid);
         assert_eq!(desktop::foreground().unwrap(), *t);
         let mut result = 0;
@@ -395,8 +398,8 @@ impl Owned {
             assert_ne!(
                 SendMessageTimeoutW(
                     HWND(t.handle as _),
-                    READ_CHOICE,
-                    WPARAM(0),
+                    msg,
+                    WPARAM(index),
                     LPARAM(0),
                     SMTO_ABORTIFHUNG | SMTO_BLOCK,
                     300,
@@ -592,9 +595,7 @@ fn run_step(ctx: &Context, feed: &mut Watch, worker: &Worker, page: usize, out: 
     result
 }
 
-#[test]
-#[ignore = "uses real clicks in dedicated child windows on a disposable Windows desktop"]
-fn route_three_windows_win32() {
+fn lab() -> (Context, Worker, PathBuf, PathBuf) {
     assert_eq!(env::var("SHIRO_TRANSFER_LAB").as_deref(), Ok("1"));
     let root = env::var_os("SHIRO_TRANSFER_PACKAGE")
         .map(PathBuf::from)
@@ -627,7 +628,7 @@ fn route_three_windows_win32() {
     } else {
         private.join("transfer")
     };
-    fs::create_dir(&out).unwrap();
+    fs::create_dir_all(&out).unwrap();
     // All caller state remains out of the artifact folder.
     env::set_var("LOCALAPPDATA", private.join("throwaway"));
     unsafe {
@@ -644,6 +645,18 @@ fn route_three_windows_win32() {
         }
         assert!(ev["event"] != "exit" && Instant::now() < until);
     }
+    if stage {
+        eprintln!("Synthetic report in staging/transfer");
+    } else {
+        eprintln!("Synthetic report in %TEMP%\\{name}\\transfer");
+    }
+    (ctx, worker, out, private)
+}
+
+#[test]
+#[ignore = "uses real clicks in dedicated child windows on a disposable Windows desktop"]
+fn route_three_windows_win32() {
+    let (ctx, worker, out, _) = lab();
     let mut feed = Watch::default();
     feed.open = true;
     let route = feed.route.get_or_insert_default();
@@ -665,9 +678,7 @@ fn route_three_windows_win32() {
         serde_json::to_vec_pretty(&report).unwrap(),
     )
     .unwrap();
-    if stage {
-        eprintln!("Synthetic report in staging/transfer");
-    } else {
-        eprintln!("Synthetic report in %TEMP%\\{name}\\transfer");
-    }
 }
+
+#[path = "table_windows.rs"]
+mod table_windows;

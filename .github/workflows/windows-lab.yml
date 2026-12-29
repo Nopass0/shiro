@@ -524,6 +524,16 @@ jobs:
           }
           cargo test --quiet --locked --bin shiro route_three_windows_win32 -- --ignored --test-threads=1 --nocapture
           if ($LASTEXITCODE -ne 0 -or !(Test-Path staging/transfer/route.json)) { throw 'Transfer test did not complete' }
+      - name: Verify real list selections, a mismatched amount and a hover-time substitution
+        if: always() && steps.python.outcome == 'success'
+        env:
+          SHIRO_TRANSFER_LAB: '1'
+          SHIRO_TRANSFER_STAGE: '1'
+        run: |
+          if (!(Get-Command gcc -ErrorAction SilentlyContinue)) { $env:PATH += ";C:\mingw64\bin" }
+          if ((gcc -dumpmachine) -notlike "x86_64*-mingw*") { throw 'MinGW x64 is required' }
+          cargo test --quiet --locked --bin shiro compare_live_windows_win32 -- --ignored --test-threads=1 --nocapture
+          if ($LASTEXITCODE -ne 0 -or !(Test-Path staging/transfer/table.json)) { throw 'List comparison did not complete' }
       - name: Track the visible numbered row and reject a nearby document identifier
         if: always() && steps.python.outcome == 'success'
         run: |
@@ -544,6 +554,9 @@ jobs:
           name: shiro-transfer
           path: |
             staging/transfer/route.json
+            staging/transfer/table.json
+            staging/transfer/table-*-before.png
+            staging/transfer/table-*-after.png
             staging/transfer/page-*.png
             staging/transfer/rejected-*.png
           if-no-files-found: warn
