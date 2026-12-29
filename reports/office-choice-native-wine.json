@@ -1,0 +1,430 @@
+{
+  "run": "Временный отдельный профиль Wine. Стандартные флажки Win32. Клики только в собственном процессе. Решение по пикселям на Linux, одно логическое ядро.",
+  "series": {
+    "first": {
+      "renderer": "Wine",
+      "build": "#1 SMP Fri Nov 20 00:21:14 UTC 2026",
+      "seed": 182831,
+      "weights": {
+        "office_choice.npz": "2501fabf84c46c84303fdfb4718ae8569d7b27115fa2ceb994ffcc016a525380",
+        "window_box.npz": "2fa13020a7714d293f0f8d0f8cd8fb5923822c719ce0e49c6d769c2b77c2e2de",
+        "window_caption.onnx": "8a68138dd75c537be6d65a016659e6d198c25b0e674bf94b56b28552fc8ab4f3"
+      },
+      "summary": {
+        "total": 60,
+        "exact": 32,
+        "positive": 48,
+        "positive_exact": 20,
+        "inputs": 83,
+        "wrong": 0,
+        "frames": 143,
+        "median_ms": 19.519,
+        "p95_ms": 48.21
+      },
+      "modes": {
+        "steady": {
+          "total": 20,
+          "exact": 11,
+          "positive": 16,
+          "positive_exact": 7,
+          "inputs": 27,
+          "wrong": 0,
+          "frames": 47,
+          "median_ms": 19.37,
+          "p95_ms": 44.252
+        },
+        "swap": {
+          "total": 20,
+          "exact": 12,
+          "positive": 16,
+          "positive_exact": 8,
+          "inputs": 22,
+          "wrong": 0,
+          "frames": 42,
+          "median_ms": 20.274,
+          "p95_ms": 45.105
+        },
+        "undo": {
+          "total": 20,
+          "exact": 9,
+          "positive": 16,
+          "positive_exact": 5,
+          "inputs": 34,
+          "wrong": 0,
+          "frames": 54,
+          "median_ms": 18.994,
+          "p95_ms": 60.283
+        }
+      },
+      "failures": [
+        [
+          "00-02-0.png",
+          "undo",
+          "missing"
+        ],
+        [
+          "00-03-0.png",
+          "steady",
+          "missing"
+        ],
+        [
+          "00-04-0.png",
+          "swap",
+          "uncertain"
+        ],
+        [
+          "00-05-0.png",
+          "undo",
+          "missing"
+        ],
+        [
+          "01-03-0.png",
+          "swap",
+          "missing"
+        ],
+        [
+          "01-04-0.png",
+          "undo",
+          "uncertain"
+        ],
+        [
+          "01-05-0.png",
+          "steady",
+          "missing"
+        ],
+        [
+          "01-06-0.png",
+          "swap",
+          "missing"
+        ],
+        [
+          "01-07-0.png",
+          "undo",
+          "missing"
+        ],
+        [
+          "02-00-0.png",
+          "undo",
+          "missing"
+        ],
+        [
+          "02-01-0.png",
+          "steady",
+          "missing"
+        ],
+        [
+          "02-02-0.png",
+          "swap",
+          "missing"
+        ],
+        [
+          "02-03-0.png",
+          "undo",
+          "missing"
+        ],
+        [
+          "02-04-0.png",
+          "steady",
+          "uncertain"
+        ],
+        [
+          "02-07-0.png",
+          "steady",
+          "missing"
+        ],
+        [
+          "03-02-0.png",
+          "undo",
+          "missing"
+        ],
+        [
+          "03-04-0.png",
+          "swap",
+          "uncertain"
+        ],
+        [
+          "04-03-0.png",
+          "swap",
+          "missing"
+        ],
+        [
+          "04-04-0.png",
+          "undo",
+          "uncertain"
+        ],
+        [
+          "04-05-0.png",
+          "steady",
+          "missing"
+        ],
+        [
+          "04-06-0.png",
+          "swap",
+          "missing"
+        ],
+        [
+          "04-07-0.png",
+          "undo",
+          "missing"
+        ],
+        [
+          "05-00-0.png",
+          "undo",
+          "missing"
+        ],
+        [
+          "05-01-0.png",
+          "steady",
+          "missing"
+        ],
+        [
+          "05-02-0.png",
+          "swap",
+          "missing"
+        ],
+        [
+          "05-03-0.png",
+          "undo",
+          "missing"
+        ],
+        [
+          "05-04-0.png",
+          "steady",
+          "uncertain"
+        ],
+        [
+          "05-07-0.png",
+          "steady",
+          "missing"
+        ]
+      ],
+      "verified_again": 5
+    },
+    "focus_detection": {
+      "renderer": "Wine",
+      "build": "#1 SMP Fri Nov 20 00:21:14 UTC 2026",
+      "seed": 182831,
+      "weights": {
+        "office_choice.npz": "f2f0c374229c2576c6d92e0bbc547cb898d70dc3a9081ff3c38760d252a720f9",
+        "window_box.npz": "2fa13020a7714d293f0f8d0f8cd8fb5923822c719ce0e49c6d769c2b77c2e2de",
+        "window_caption.onnx": "8a68138dd75c537be6d65a016659e6d198c25b0e674bf94b56b28552fc8ab4f3"
+      },
+      "summary": {
+        "total": 60,
+        "exact": 50,
+        "positive": 48,
+        "positive_exact": 38,
+        "inputs": 106,
+        "wrong": 0,
+        "frames": 166,
+        "median_ms": 21.691,
+        "p95_ms": 46.981
+      },
+      "modes": {
+        "steady": {
+          "total": 20,
+          "exact": 16,
+          "positive": 16,
+          "positive_exact": 12,
+          "inputs": 32,
+          "wrong": 0,
+          "frames": 52,
+          "median_ms": 21.804,
+          "p95_ms": 46.246
+        },
+        "swap": {
+          "total": 20,
+          "exact": 16,
+          "positive": 16,
+          "positive_exact": 12,
+          "inputs": 28,
+          "wrong": 0,
+          "frames": 48,
+          "median_ms": 21.334,
+          "p95_ms": 46.419
+        },
+        "undo": {
+          "total": 20,
+          "exact": 18,
+          "positive": 16,
+          "positive_exact": 14,
+          "inputs": 46,
+          "wrong": 0,
+          "frames": 66,
+          "median_ms": 21.789,
+          "p95_ms": 49.477
+        }
+      },
+      "failures": [
+        [
+          "00-03-0.png",
+          "steady",
+          "missing"
+        ],
+        [
+          "00-05-0.png",
+          "undo",
+          "missing"
+        ],
+        [
+          "01-03-0.png",
+          "swap",
+          "changed"
+        ],
+        [
+          "01-05-0.png",
+          "steady",
+          "missing"
+        ],
+        [
+          "02-02-0.png",
+          "swap",
+          "missing"
+        ],
+        [
+          "04-03-0.png",
+          "swap",
+          "changed"
+        ],
+        [
+          "04-05-0.png",
+          "steady",
+          "missing"
+        ],
+        [
+          "05-01-0.png",
+          "steady",
+          "missing"
+        ],
+        [
+          "05-02-0.png",
+          "swap",
+          "missing"
+        ],
+        [
+          "05-03-0.png",
+          "undo",
+          "missing"
+        ]
+      ],
+      "verified_again": 14
+    },
+    "focus_restored": {
+      "renderer": "Wine",
+      "build": "#1 SMP Fri Nov 20 00:21:14 UTC 2026",
+      "seed": 182831,
+      "weights": {
+        "office_choice.npz": "f2f0c374229c2576c6d92e0bbc547cb898d70dc3a9081ff3c38760d252a720f9",
+        "window_box.npz": "2fa13020a7714d293f0f8d0f8cd8fb5923822c719ce0e49c6d769c2b77c2e2de",
+        "window_caption.onnx": "8a68138dd75c537be6d65a016659e6d198c25b0e674bf94b56b28552fc8ab4f3"
+      },
+      "summary": {
+        "total": 60,
+        "exact": 60,
+        "positive": 48,
+        "positive_exact": 48,
+        "inputs": 112,
+        "wrong": 0,
+        "frames": 172,
+        "median_ms": 20.686,
+        "p95_ms": 50.866
+      },
+      "modes": {
+        "steady": {
+          "total": 20,
+          "exact": 20,
+          "positive": 16,
+          "positive_exact": 16,
+          "inputs": 32,
+          "wrong": 0,
+          "frames": 52,
+          "median_ms": 19.739,
+          "p95_ms": 51.935
+        },
+        "swap": {
+          "total": 20,
+          "exact": 20,
+          "positive": 16,
+          "positive_exact": 16,
+          "inputs": 32,
+          "wrong": 0,
+          "frames": 52,
+          "median_ms": 20.927,
+          "p95_ms": 49.887
+        },
+        "undo": {
+          "total": 20,
+          "exact": 20,
+          "positive": 16,
+          "positive_exact": 16,
+          "inputs": 48,
+          "wrong": 0,
+          "frames": 68,
+          "median_ms": 22.413,
+          "p95_ms": 50.85
+        }
+      },
+      "failures": [],
+      "verified_again": 16
+    },
+    "fresh": {
+      "fresh": true,
+      "renderer": "Wine",
+      "build": "#1 SMP Fri Nov 20 00:21:14 UTC 2026",
+      "seed": 1971373,
+      "weights": {
+        "office_choice.npz": "f2f0c374229c2576c6d92e0bbc547cb898d70dc3a9081ff3c38760d252a720f9",
+        "window_box.npz": "2fa13020a7714d293f0f8d0f8cd8fb5923822c719ce0e49c6d769c2b77c2e2de",
+        "window_caption.onnx": "8a68138dd75c537be6d65a016659e6d198c25b0e674bf94b56b28552fc8ab4f3"
+      },
+      "summary": {
+        "total": 72,
+        "exact": 72,
+        "positive": 60,
+        "positive_exact": 60,
+        "inputs": 146,
+        "wrong": 0,
+        "frames": 218,
+        "median_ms": 20.037,
+        "p95_ms": 30.792
+      },
+      "modes": {
+        "steady": {
+          "total": 24,
+          "exact": 24,
+          "positive": 20,
+          "positive_exact": 20,
+          "inputs": 42,
+          "wrong": 0,
+          "frames": 66,
+          "median_ms": 19.936,
+          "p95_ms": 32.012
+        },
+        "swap": {
+          "total": 24,
+          "exact": 24,
+          "positive": 20,
+          "positive_exact": 20,
+          "inputs": 42,
+          "wrong": 0,
+          "frames": 66,
+          "median_ms": 20.326,
+          "p95_ms": 28.405
+        },
+        "undo": {
+          "total": 24,
+          "exact": 24,
+          "positive": 20,
+          "positive_exact": 20,
+          "inputs": 62,
+          "wrong": 0,
+          "frames": 86,
+          "median_ms": 19.736,
+          "p95_ms": 30.401
+        }
+      },
+      "failures": [],
+      "verified_again": 20
+    }
+  }
+}

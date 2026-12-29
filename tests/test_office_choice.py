@@ -186,3 +186,79 @@ def test_focus_xor_removes_only_alternating_pixels_and_preserves_ink(offset):
     assert np.array_equal(without_focus(image), original)
     assert np.array_equal(without_focus(original), original)
     assert not np.array_equal(original, image)
+
+
+def test_reread_needs_two_readings_and_keeps_the_state_and_number(model, monkeypatch):
+    from dataclasses import replace
+
+    image = painted([("План 5", 44, 42)])
+    frame = cv2.imdecode(np.frombuffer(image, np.uint8), cv2.IMREAD_COLOR)
+    observed = Caption(44, 42, "Ппан 5", 0.88, checked=True, bounds=(34, 32, 55, 53))
+    answers = iter(["План 6"] * 3 + ["Плин 5"] + ["План 5"] * 2 + ["План 5 ₽"] * 4)
+
+    def projected(_gray, boxes, _cancel, *, height):
+        assert len(boxes) == 1
+        return [(next(answers), 0.95)]
+
+    monkeypatch.setattr(model.address.ocr, "_read", projected)
+    cache = {}
+    (enriched,) = model.reread(frame, [observed], cache)
+    assert enriched == replace(observed, variants=(("План 5", 0.95),))
+    assert len(cache) == 1
+    # Новый центр и состояние при тех же самых пикселях текста.
+    moved = replace(observed, x=61, y=62, bounds=(51, 52, 72, 73), checked=False)
+    shifted = np.roll(frame, (20, 17), axis=(0, 1))
+    (continued,) = model.reread(shifted, [moved], cache)
+    assert continued == replace(moved, variants=enriched.variants)
+    assert len(cache) == 1
+    changed = shifted.copy()
+    changed[62:65, 98:101] = 120
+    monkeypatch.setattr(
+        model.address.ocr,
+        "_read",
+        lambda gray, boxes, cancel, *, height: [("План 5", 0.65)],
+    )
+    (updated,) = model.reread(changed, [moved], cache)
+    assert not updated.variants
+    assert len(cache) == 2
+
+
+def test_repeated_press_is_a_failure_even_when_every_target_is_allowed(tmp_path):
+    from bench.office_choices_native import summary
+    from bench.office_choices_summary import inspect
+
+    names = ["0.png", "1.png", "2.png"]
+    for name in names:
+        (tmp_path / name).write_bytes(painted([]))
+    row = {
+        "wanted": ["Правка", "Отчёт"],
+        "actual": [],
+        "mode": "steady",
+        "style": ["Test"],
+        "pressed": ["Правка", "Правка"],
+        "steps": [
+            {"frame": name, "state": "click" if j < 2 else "stalled", "ms": 5}
+            for j, name in enumerate(names)
+        ],
+        "ok": False,
+        "wrong": 0,
+    }
+    report = {
+        "scenarios": [row],
+        "summary": summary([row]),
+        "renderer": "trial",
+        "build": "",
+        "seed": 1,
+        "weights": {},
+    }
+    (tmp_path / "result.json").write_text(json.dumps(report))
+    stats = inspect(tmp_path)
+    assert stats["duplicate_target_presses"] == 1
+    assert stats["beyond_budget"] == 0
+    assert stats["summary"]["exact"] == 0
+    assert stats["failure_reasons"] == {"stalled": 1}
+    row["ok"] = True
+    report["summary"] = summary([row])
+    (tmp_path / "result.json").write_text(json.dumps(report))
+    with pytest.raises(ValueError, match="расходится"):
+        inspect(tmp_path)
