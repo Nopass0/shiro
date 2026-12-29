@@ -1,0 +1,230 @@
+{
+  "scope": "Повтор четырёх учебных записей combined из серии pilot, один поток и отдельный процесс на вариант. Время загрузки PNG с диска и подготовка поручения исключены. Пик RSS включает интерпретатор, подготовку поручения и загрузку моделей. Браузер не запущен. Точность означает совпадение действия со своим журналом до оптимизации.",
+  "platform": "Linux",
+  "python": "3.12.14",
+  "sha256": {
+    "models/display.onnx": "af41e4f71101b968d1b62162c94b860309cb5749c11fd03c1f65dba550642472",
+    "models/glyph_check.onnx": "1be97afb267531b258070ab6f4b59a92f81069fdf99c5be7b28dc9c1625728f8",
+    "models/dots.npz": "08acb257a30d76a12f775c970e5d97e8203c7877c61a8d44797c522fe142bc19",
+    "models/sight.npz": "92f0517f078e48c480515848e849311b2fef4de1d16c8c3835f9b5fbcb2fe623",
+    "models/brief.npz": "ea668ef1d55b4caebbd18eea34245d7ceabbcdc40477719fcf20c99911115f97",
+    "data/sight_route.json": "c94b7213a484f081ef3841bc97e5b566a33cf8cfa416a4a15fea672d134600de",
+    "shira/shift.py": "278ca98f20b5c161efea73bf8c412fa7c8eaf9fc0e04b2d93610b09780ec1d09",
+    "shira/dots.py": "0ffc3bab0f9122f0d7edb6249690823165dff455ed2a508baecec66d9047deed",
+    "shira/sight.py": "df2bc1367569a0505fbd257a85a1c70e10900bee4b99fcd5f1552dd4887c9779",
+    "shira/brief.py": "39a2fa58f750a16dc6cfa6282cd8dd338db821d6f3c10443b905f0d4217714f3",
+    "shira/brief_shift.py": "e98d65ba394be95d7b9f84d00c4f73130838d3d07f63e4481419a1873e4685e9",
+    "shira/brief_slots.py": "3932f3d397a725bbd754f6f918bfac52230d0209560deea0896453d5f1e28166",
+    "shira/brief_screen.py": "0b2720ad2838d4c5b67985dd109a99b6a0963c9c3ef12c6eaa139c7641ea9736",
+    "shira/brief_model.py": "b7e8eafd1640098cb45bb3ed69bb43c05224feef81b88d921bbe7b7a7a45f2a1",
+    "shira/watch.py": "bd1363716130bcbd246d41030731df7cd2281d19ddce7fccf3d3b69bc1312a57",
+    "shira/quick_ocr.py": "5ea3541f06af4121a2312277bf19acebad7eab86f62e9ba76f3655849591961d",
+    "shira/printnet.py": "307cceb3183d923e611740ef1c69d4f5bfe177909269a6240dc030c2d500c63c",
+    "bench/office_web/loop.py": "b6fde18ea733ab30397b9608f8144bcbed3eb0dd49dc87a970929323f2a1db5e",
+    "shira/office_recovery.py": "9048e17a6da025d01c4300da2e457156421b44bc09706f1f3c7ce5011f3ac95d",
+    "shira/office_focus.py": "94c94ab4799e29aedbfcf588e733f13a2604aef7f91cae1f93d749597e0f91be",
+    "shira/office_scan.py": "994865dde339897e4adacae309ea08459218e6dc482c1c6560de60e2488cbd3c",
+    "models/office_focus.npz": "874c90d795689d14dd58c2f4cbe05b4e828935b26018e225f39098410a296d26",
+    "bench/office_variants.py": "8a3b6ac4c73ff7ff114a596bf3c83910aecc13490d0dd4a9f4da9e100d15f85e",
+    "bench/office_agent.py": "f7916c47ed477b5e8864161e72536acbeff69edef9a2a615f410771d91ae9af0",
+    "shira/read_target.py": "0b91c41bc661aac61c42adb9f57895c8061ad56f2022919f72448c9de177769b",
+    "bench/office_web/__init__.py": "0f0185c191c4f46b81dfb9a98574644be43d325af40d22fb1f3ace32ae919291",
+    "bench/office_web/__main__.py": "c402ee4a6e17482a2a2c857387cc7520fdc87f56ac4bf0d614729e29a7d9362c",
+    "bench/office_web/actions.py": "673fba922b71b2cf9dccfada241b1f9fe15e28f452838781baadbab584844e36",
+    "bench/office_web/artifacts.py": "9d58905e3a17cce6e87b477e3b9a19edd25c9ee93d21ee61899d9dfcb1da8520",
+    "bench/office_web/browser.py": "b7473059196e200494beb8ffbb6264a7cebc392b78efdbdb2b5604eab8f3361c",
+    "bench/office_web/isolated.py": "e67221a148d90ac4d34e39b12108b33fe52f5d2dc00cdab9a8be1e0916bde355",
+    "bench/office_web/pilot.py": "8f1a5f9e62617b80f0da525f490fde1a50bd4fa8114d551dde0f406d9df2460e",
+    "bench/office_web/records.py": "996a344e91eac9ac3046edf2c57645330ce57315f0a8aac160525dfdff1189f1",
+    "bench/office_web/server.py": "4afcfd90ad0f76d5d887117aa0301c62f76bfa7cea1c1c983fd94c43cc191964",
+    "bench/office_web/session.py": "989276b952de2e2fe19189df31c021594f1cb25927b7feed96e91c729a06ea2c",
+    "bench/office_web/teacher.py": "f89f310f6beac7f6d2aad87ec3550c983a211a965a0ca2f7b1c0615ed07eec1d",
+    "bench/office_web/ui.css": "0199a261867b7c8f95e2f5f7e3b70ece95b7ab2e3f9f9dd26d50dd7bd56fd014",
+    "bench/office_web/ui.js": "697e95d9bf4408189b4c47eb83af3829d2a2c145ea7542b2a3240ffe3b9ee757",
+    "bench/office_web/verify.py": "158dc1051862a139f549c21064110f41f75b329c8608505d57ccc85790ee7e73",
+    "bench/office_web/views.py": "78bd898823303a66c7074e4a79076ae51875b5ee0c5676d5a7770fd75e98a42e",
+    "bench/office_replay.py": "3df4825e9120bbda490a52399ab9cd2c9e05cfc3beae22fd2edb39c92bec18e1"
+  },
+  "results": [
+    {
+      "mode": "quick",
+      "initialization_cpu_ms": 178.108,
+      "imported_rss_bytes": 33988608,
+      "loaded_rss_bytes": 84996096,
+      "peak_rss_bytes": 132231168,
+      "calls": 210,
+      "matched": 210,
+      "input_sha256": "30054c286887fc5491c88c0ab4980d046af70f606f206428a93ee55585819f49",
+      "cpu_ms": {
+        "mean": 83.595,
+        "median": 67.085,
+        "p95": 163.368
+      },
+      "wall_ms": {
+        "mean": 86.851,
+        "median": 67.188,
+        "p95": 163.45
+      },
+      "runs": [
+        {
+          "seed": 576983278,
+          "width": 1509,
+          "height": 815,
+          "theme": "lagoon",
+          "layout": "left",
+          "calls": 52,
+          "cpu_ms": {
+            "mean": 99.049,
+            "median": 66.337,
+            "p95": 178.423
+          },
+          "end": 46,
+          "mismatch": [],
+          "new_ocr_patches": 732,
+          "rss_bytes": 121950208
+        },
+        {
+          "seed": 83998887,
+          "width": 1297,
+          "height": 754,
+          "theme": "indigo",
+          "layout": "left",
+          "calls": 53,
+          "cpu_ms": {
+            "mean": 76.038,
+            "median": 58.825,
+            "p95": 153.115
+          },
+          "end": 46,
+          "mismatch": [],
+          "new_ocr_patches": 717,
+          "rss_bytes": 124108800
+        },
+        {
+          "seed": 118466793,
+          "width": 1216,
+          "height": 793,
+          "theme": "lagoon",
+          "layout": "right",
+          "calls": 53,
+          "cpu_ms": {
+            "mean": 66.156,
+            "median": 50.599,
+            "p95": 138.691
+          },
+          "end": 46,
+          "mismatch": [],
+          "new_ocr_patches": 736,
+          "rss_bytes": 124215296
+        },
+        {
+          "seed": 188857929,
+          "width": 1672,
+          "height": 956,
+          "theme": "indigo",
+          "layout": "right",
+          "calls": 52,
+          "cpu_ms": {
+            "mean": 93.615,
+            "median": 74.169,
+            "p95": 182.954
+          },
+          "end": 46,
+          "mismatch": [],
+          "new_ocr_patches": 756,
+          "rss_bytes": 130109440
+        }
+      ]
+    },
+    {
+      "mode": "grouped",
+      "initialization_cpu_ms": 77.973,
+      "imported_rss_bytes": 33992704,
+      "loaded_rss_bytes": 84930560,
+      "peak_rss_bytes": 132489216,
+      "calls": 210,
+      "matched": 210,
+      "input_sha256": "30054c286887fc5491c88c0ab4980d046af70f606f206428a93ee55585819f49",
+      "cpu_ms": {
+        "mean": 62.813,
+        "median": 53.789,
+        "p95": 151.167
+      },
+      "wall_ms": {
+        "mean": 63.825,
+        "median": 53.806,
+        "p95": 151.24
+      },
+      "runs": [
+        {
+          "seed": 576983278,
+          "width": 1509,
+          "height": 815,
+          "theme": "lagoon",
+          "layout": "left",
+          "calls": 52,
+          "cpu_ms": {
+            "mean": 63.055,
+            "median": 48.169,
+            "p95": 157.887
+          },
+          "end": 46,
+          "mismatch": [],
+          "new_ocr_patches": 729,
+          "rss_bytes": 124637184
+        },
+        {
+          "seed": 83998887,
+          "width": 1297,
+          "height": 754,
+          "theme": "indigo",
+          "layout": "left",
+          "calls": 53,
+          "cpu_ms": {
+            "mean": 57.75,
+            "median": 47.167,
+            "p95": 126.556
+          },
+          "end": 46,
+          "mismatch": [],
+          "new_ocr_patches": 716,
+          "rss_bytes": 124755968
+        },
+        {
+          "seed": 118466793,
+          "width": 1216,
+          "height": 793,
+          "theme": "lagoon",
+          "layout": "right",
+          "calls": 53,
+          "cpu_ms": {
+            "mean": 57.038,
+            "median": 50.453,
+            "p95": 124.438
+          },
+          "end": 46,
+          "mismatch": [],
+          "new_ocr_patches": 735,
+          "rss_bytes": 126640128
+        },
+        {
+          "seed": 188857929,
+          "width": 1672,
+          "height": 956,
+          "theme": "indigo",
+          "layout": "right",
+          "calls": 52,
+          "cpu_ms": {
+            "mean": 73.616,
+            "median": 68.369,
+            "p95": 155.964
+          },
+          "end": 46,
+          "mismatch": [],
+          "new_ocr_patches": 754,
+          "rss_bytes": 132603904
+        }
+      ]
+    }
+  ]
+}
