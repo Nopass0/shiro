@@ -89,6 +89,42 @@ class Box:
         return (self.left + self.right) // 2, (self.top + self.bottom) // 2
 
 
+def _suppress_interior(gray, proposals, choice, score, threshold):
+    """Remove an inset false 'empty' inside a confidently filled square.
+
+    On an accent-colour theme the bright check itself can yield an off-centre
+    outline proposal. Its confidence on this crop need not imply that its
+    *boundary* is a real border. Only prefer another neural proposal if it
+    contains the smaller one and the enclosing square has actual solid fill.
+    """
+    filled = np.flatnonzero((choice == 2) & (score >= threshold))
+    empty = np.flatnonzero((choice == 1) & (score >= threshold))
+    if not len(filled) or not len(empty):
+        return
+    a, b, c, d = proposals[empty].T
+    for i in filled:
+        x, y, w, h = map(int, proposals[i])
+        if x < 2 or y < 2 or x + w + 2 > gray.shape[1] or y + h + 2 > gray.shape[0]:
+            continue
+        nested = (
+            (x <= a)
+            & (y <= b)
+            & (x + w >= a + c)
+            & (y + h >= b + d)
+            & (1.16 * c <= w)
+            & (1.16 * d <= h)
+            & (w <= 1.65 * c)
+            & (h <= 1.65 * d)
+        )
+        if not nested.any():
+            continue
+        region = gray[y - 2 : y + h + 2, x - 2 : x + w + 2]
+        surround = np.concatenate((region[0], region[-1], region[:, 0], region[:, -1]))
+        contrast = cv2.absdiff(region[2:-2, 2:-2], float(np.median(surround)))
+        if np.mean(contrast > 38) >= 0.72:
+            score[empty[nested]] = -1
+
+
 class BoxReader:
     def __init__(self, path=Path("models/window_box.npz")):
         shapes = ((WIDTH, HIDDEN), (HIDDEN,), (HIDDEN, CLASSES), (CLASSES,))
@@ -118,6 +154,7 @@ class BoxReader:
         check(cancel)
         choice = p[:, 1:].argmax(axis=1) + 1
         score = p[np.arange(len(p)), choice]
+        _suppress_interior(gray, proposals, choice, score, threshold)
         chosen = []
         for i in np.argsort(-score, kind="stable"):
             if score[i] < threshold:

@@ -168,3 +168,31 @@ def test_state_decoder_and_empty_batch():
             matrix[0, i, 1 + SYMBOLS.index(ch)] = 20
     assert decode(matrix)[0][0] == "₽$€%"
     assert decode(matrix)[1] == ("", 0)
+
+
+def test_filled_check_on_accent_theme(reader):
+    # A pair of crops from the same fictional control in the native office
+    # fixture, taken before and after a real press. The bright check itself
+    # previously appeared as an additional high-scoring empty square.
+    path = ROOT / "data/window-select/nt/check-state.png"
+    image = cv2.imdecode(np.fromfile(path, dtype=np.uint8), cv2.IMREAD_COLOR)
+    for pic in (image, 255 - image, cv2.resize(image, None, fx=1.5, fy=1.5)):
+        first, second = reader.scan(pic)
+        assert not first.checked and second.checked
+        assert first.text == second.text == "выплата"
+        assert reader.locate(pic, ["Выплата"]) == [None]
+
+
+def test_nested_crop_needs_solid_outer_fill():
+    from shira.window_box import _suppress_interior
+
+    gray = np.full((40, 45), 235, np.uint8)
+    regions = np.int32([[5, 6, 16, 16], [8, 9, 13, 13], [28, 3, 13, 13]])
+    roles = np.int32([2, 1, 1])
+    scores = np.float32([0.9, 0.99, 0.99])
+    cv2.rectangle(gray, (5, 6), (20, 21), 46, 1)
+    _suppress_interior(gray, regions, roles, scores, 0.85)
+    assert np.all(scores >= 0.85)
+    gray[6:22, 5:21] = 80
+    _suppress_interior(gray, regions, roles, scores, 0.85)
+    assert (scores >= 0.85).tolist() == [True, False, True]
