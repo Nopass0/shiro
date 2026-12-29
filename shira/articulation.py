@@ -7,9 +7,11 @@ or retained utterances.
 from __future__ import annotations
 
 import re
+from pathlib import Path
 
 import numpy as np
 
+from . import mel_stress
 from .ru_front import RussianFront
 
 # The automatic dictionary often chooses the ending of a verb in -кроить
@@ -62,12 +64,22 @@ _VOWELS = frozenset("аеёиоуыэюя")
 class ArticulatedFront(RussianFront):
     """Use instead of RussianFront at inference. Explicit accents bypass this."""
 
+    def __init__(self, path=None):
+        super().__init__(path)
+        self.readings = mel_stress.lookup(
+            Path(path).with_name("voice_stress.bin") if path else None
+        )
+
     def stress(self, text):
         text = re.sub(r"\bsh(?:í|i\u0301)ro\b", "ш+иро", text, flags=re.IGNORECASE)
         text = _ADVERB.sub(r"по-\1+\2", text)
         text = _GREAT.sub(lambda m: (m[1] or "") + "зд+орово", text)
         text = _SWEAT.sub(r"\1п+отом", text)
         text = _CASE.sub(lambda m: m[1] + _NOUN[m[2].lower()], text)
+        if self.readings is not None:
+            # Expand numbers and interface keys before contextual stress.
+            # RussianFront.stress keeps all manual accents left in the result.
+            text = mel_stress.normalize(self.normalize(text), self.readings)
         return super().stress(text)
 
     def accent(self, w):

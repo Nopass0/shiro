@@ -1,0 +1,123 @@
+"""The ё reader changes spoken Russian only, without a runtime analyser."""
+
+import hashlib
+from pathlib import Path
+
+import numpy as np
+
+from bench.voice_stress import CONTROL, prompts
+from shira.articulation import ArticulatedFront
+from shira.mel_diction import spelling
+from shira.mel_stress import SHA256, SIZE, lookup, normalize, restored
+from shira.pronounce import key
+
+TABLE = Path("models/voice_stress.bin")
+
+
+def test_paged_index_is_sorted_and_optional(tmp_path):
+    assert lookup(None) is None
+    assert lookup(tmp_path / "missing") is None
+    bad = tmp_path / "voice_stress.bin"
+    bad.write_bytes(b"\0")
+    assert lookup(bad) is None
+    assert normalize("новый отчет.", None) == "новый отчет."
+    table = lookup(TABLE)
+    assert isinstance(table, np.memmap)
+    assert table.flags.writeable is False
+    assert hashlib.sha256(TABLE.read_bytes()).hexdigest() == SHA256
+    assert table.shape == (SIZE,)
+    assert np.all((table[1:] >> 6) > (table[:-1] >> 6))
+
+
+def test_restoration_respects_collisions_and_ambiguity():
+    t = lookup(TABLE)
+    for word in (
+        "отчёт",
+        "отчётами",
+        "чёрная",
+        "ещё",
+        "найдём",
+        "жёлтый",
+        "четвёртого",
+        "подождём",
+    ):
+        assert restored(word.replace("ё", "е"), t) == word
+        assert restored(word, t) == word
+    for w in (
+        "все",
+        "села",
+        "перед",
+        "узнает",
+        "открыть",
+        "подальше",
+        "текст",
+        "уже",
+        "нос",
+        "затем",
+        "е" * 65,
+    ):
+        assert restored(w, t) == w
+    for j in (0, 1, 3, 6, 28, 63):
+        fake = np.asarray([key("стена") | j], dtype="<u8")
+        assert restored("стена", fake) == "стена"
+
+
+def test_automatic_loading_no_external_data_needed(tmp_path):
+    path = tmp_path / "accent.bin"
+    before = ArticulatedFront(path)
+    assert before.readings is None
+    (tmp_path / "voice_stress.bin").write_bytes(TABLE.read_bytes())
+    voice = ArticulatedFront(path)
+    assert voice.readings is not None
+    assert voice.stress("Отчет.") == "отчёт."
+    assert voice.stress("Широ.") == "ш+иро."
+    assert voice.stress("Я Ши́ро.") == "я ш+иро."
+    assert voice.stress("Все письма.") == "все п+исьма."
+    assert voice.stress("Открою почту.").endswith("п+очту.")
+    assert voice.stress("Почту за честь.").startswith("почт+у ")
+    assert voice.stress("Два часа.") == "два час+а."
+    assert voice.stress("Восемь утра.").endswith("утр+а.")
+    assert voice.stress("Три вечера.").endswith("в+ечера.")
+    assert voice.stress("Все еще здесь?") == "всё ещё здесь?"
+    assert voice.stress("Мы все еще здесь?") == "мы все ещё здесь?"
+    assert voice.stress("Я была дома.").endswith("д+ома.")
+    assert voice.stress("Два слова.") == "два сл+ова."
+    assert voice.stress("У самого края.") == "у с+амого кр+ая."
+    assert voice.stress("С края поля.") == "с кр+ая п+оля."
+    assert voice.stress("В моем отчете.") == "в моём отчёте."
+    for text in (
+        "Мой отче́т.",
+        "Отч+ет за май.",
+        "В+се хорошо.",
+        "т+акая",
+        "Почт+у",
+        "Пор+а",
+        "П+ора",
+        "Го́лоса",
+        "0,5 × 3 = 1,5",
+        "Пробел + Enter",
+        "Я Ши́ро.",
+        "Ctrl+Shift+Esc.",
+        "Папка.xlsx",
+        "Скриншот 1024×768",
+        "В 13:05.",
+        "Сюда 4 ГБ.",
+        "На 3 процента.",
+    ):
+        assert voice.stress(text) == before.stress(text)
+
+
+def test_authored_reading_targets_and_desired_non_changes():
+    base = ArticulatedFront(".local/models/accent.bin")
+    base.readings = None
+    front = ArticulatedFront(".local/models/accent.bin")
+    front.readings = lookup(TABLE)
+    for _, _, _, text, expected in prompts():
+        output = spelling(front.stress(text))
+        for target in expected:
+            assert target in output
+        assert output.replace("+", "").replace("ё", "е") == base.stress(text).replace(
+            "+", ""
+        ).replace("ё", "е")
+    for text in CONTROL:
+        assert front.stress(text) == base.stress(text)
