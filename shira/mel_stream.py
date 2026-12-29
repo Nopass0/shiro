@@ -10,6 +10,7 @@ import numpy as np
 from .articulation import lead, margins
 from .mel import Synth, durations, letters, segment, stretch
 from .mel_dialogue import mix_pause, release
+from .mel_reactions import surprise_clock
 from .mel_rhythm import connect, internal, name_duration, shorten, syllables
 from .vocos import BATCH, FIRST, HOP, RADIUS
 
@@ -119,6 +120,9 @@ class StreamingSynth(Synth):
 
     def _condition(self, text, style, stop):
         articulate = self.settings.get("articulation", False)
+        profile = self.settings.get("profile")
+        dialogue = self.settings.get("dialogue") if profile is not None else None
+        connected = dialogue is not None and self.settings.get("connected", False)
         if articulate:
             text = lead(text)
         ids, hints = letters(text)
@@ -127,9 +131,6 @@ class StreamingSynth(Synth):
             None,
             {"ids": ids[None], "hints": hints[None], "style": controls},
         )
-        profile = self.settings.get("profile")
-        dialogue = self.settings.get("dialogue") if profile is not None else None
-        connected = dialogue is not None and self.settings.get("connected", False)
         if dialogue is not None:
             if stop():
                 return None
@@ -160,9 +161,20 @@ class StreamingSynth(Synth):
         if dialogue is not None:
             plain = text.replace("+", "")
             following = self.settings.get("following", False)
+            reactions = self.settings.get("reactions")
+            cue = self.settings.get("cue")
+            spoken_cue = False
             if connected:
                 spans = name_duration(text, spans)
                 spans = syllables(text, spans, self.settings["rate"])
+                if (
+                    self.settings.get("fluent", False)
+                    and reactions is not None
+                    and cue == "surprise"
+                ):
+                    clock = surprise_clock(plain, spans, self.settings["rate"])
+                    spoken_cue = clock is not spans
+                    spans = clock
             original = spans
             spans = release(plain, spans, self.settings["rate"], following=following)
             if connected:
@@ -188,6 +200,7 @@ class StreamingSynth(Synth):
                 following=following,
                 entering=self.settings.get("entering", False),
                 connected=connected,
+                spoken_cue=spoken_cue,
             )
             automatic = self.settings.get("automatic")
             if automatic:
@@ -199,8 +212,6 @@ class StreamingSynth(Synth):
                 if self.settings.get("breaths", False)
                 else None
             )
-            reactions = self.settings.get("reactions")
-            cue = self.settings.get("cue")
             if reactions is not None and cue is not None:
                 intro = reactions.plan(
                     cue,
@@ -209,6 +220,7 @@ class StreamingSynth(Synth):
                     dialogue.estimate(cond),
                     prior,
                     self.settings["rate"],
+                    inhale=spoken_cue,
                 )
                 if intro is not None:
                     return n, cond, prior, pause, intro

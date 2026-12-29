@@ -111,6 +111,7 @@ class DesktopVoice:
         reactions=True,
         connected=True,
         expressive=True,
+        fluent=True,
     ):
         front = ArticulatedFront if articulation else RussianFront
         self.front = front(base / "accent.bin")
@@ -141,6 +142,7 @@ class DesktopVoice:
         )
         self.breaths = bool(breaths)
         self.connected = bool(connected)
+        self.fluent = bool(fluent)
         self.expression = (
             Expression.load(base / "voice_expression.npz", self.identity)
             if self.dialogue and expressive
@@ -246,6 +248,7 @@ class DesktopVoice:
             dialogue=self.dialogue if profile else None,
             breaths=breaths is True,
             connected=self.connected,
+            fluent=self.fluent,
             automatic=automatic,
             acting_code=acting_code,
             explicit="+" in text or "\u0301" in text,

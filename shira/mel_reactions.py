@@ -83,6 +83,20 @@ def features(i, t):
     return np.concatenate((one, t[:, None], np.cos(x), np.sin(x)), axis=1).astype("f")
 
 
+def surprise_clock(plain, spans, rate):
+    """A brief spoken «ой» with its own pause. Keep both letters in cl15."""
+    match = OPEN.match(plain)
+    if not match or match[1] != "ой" or match[2] != "," or match.end() != 4:
+        return spans
+    if spans[4:].sum() < 12:
+        return spans
+    out = spans.copy()
+    scale = rate / 1.09
+    gap = round(0.30 * int(spans[2:4].sum()) + 0.70 * 12 * scale) + 2
+    out[:4] = round(14 * scale), round(12 * scale), gap // 2, gap - gap // 2
+    return out
+
+
 # Average broad-band shape with level removed. The concentration of adjacent
 # mel filters approximates their relative width in Hz.
 BANDS = np.array(
@@ -177,7 +191,7 @@ class Reactions:
         y = block(z, "head") * self.params["std"] + self.params["means"]
         return np.clip(y, -11.625, 5.375)
 
-    def plan(self, kind, plain, spans, q, prior, rate):
+    def plan(self, kind, plain, spans, q, prior, rate, *, inhale=False):
         """Fit to the first 30 reliably voiced frames after the written cue."""
         match = OPEN.match(plain)
         if not match or kind not in KINDS:
@@ -229,6 +243,13 @@ class Reactions:
         colour = np.interp(CENTRES, BANDS, np.clip(shape, -6, 6))
         roll = 0.75 * ROLL - 0.4 * np.clip((CENTRES - 2000) / 3000, 0, 1)
         y += (SIZE * (0.39 * colour + roll)).astype("f")
+        if inhale and kind == "surprise" and match[1] == "ой":
+            # Just the initial aspiration. The vowel and glide come from the
+            # same Euler solve as the whole reply. Two frames are preroll.
+            size = max(4, round(0.25 * length))
+            breath = y[2:size].copy() - np.float32(4 * SIZE)
+            breath[-1] = np.minimum(breath[-1], p[2])
+            return Intro(2, np.clip(breath, -11.625, 5.375), 12)
         gap = max(0, (2 if match[2] == "," else 5) - (body - cut) // 3)
         if gap:
             bridge = np.linspace(y[-1], p[cut], gap + 2)[1:-1]

@@ -156,7 +156,7 @@ def run(args):
 
 
 def compare(args):
-    voice = DesktopVoice(args.base, threads=1, calibrated=False)
+    voice = DesktopVoice(args.base, threads=1, calibrated=False, fluent=False)
     folder = args.models
     source = voice.identity
     voice.profile = VoiceProfile.load(folder / "voice_profile.npz", source)

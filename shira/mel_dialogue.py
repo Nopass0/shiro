@@ -135,6 +135,30 @@ def release(plain, spans, rate, *, following=False):
     return modified
 
 
+def pickup(q, spans):
+    """Base the inflection of «ой» on the next six voiced pairs.
+
+    Pitch stays in the readout's 4 log(F0/245) coordinates. The early
+    rise is allowed to relax over 150 ms. Keep the rest of the sentence
+    unaltered and limit the residual energy correction to the opening.
+    """
+    centres = 2 * np.arange(len(q)) + 1
+    head = int(spans[:2].sum())
+    body = head + int(spans[2:4].sum())
+    voiced = (q[:, 1] > 0.45) & (q[:, 2] > 0.16)
+    start = np.flatnonzero(voiced & (centres >= 4) & (centres < head - 1))
+    following = np.flatnonzero(voiced & (centres >= body))[:6]
+    if not len(start) or not len(following):
+        return None
+    anchor = np.clip(np.median(q[following, 0]), -0.60, 0.75)
+    taper = np.clip((head - centres + 2) / 5, 0, 1).astype("f")
+    fall = np.clip((centres - 5) / max(1, head - 10), 0, 1)
+    guide = 0.84 * anchor + 0.60 - 0.62 * fall
+    target = q.copy()
+    target[:, 0] += 0.54 * taper * np.clip(guide - q[:, 0], -1.35, 1.30)
+    return target, taper * np.clip((q[:, 1] - 0.2) * 1.5, 0, 1), start, following
+
+
 @dataclass(frozen=True)
 class Dialogue:
     source: str
@@ -217,8 +241,15 @@ class Dialogue:
         following=False,
         entering=False,
         connected=False,
+        spoken_cue=False,
     ):
         q = self.estimate(cond)
+        lift = pickup(q, spans) if spoken_cue else None
+        if lift is not None:
+            delta = (harmonics(lift[0]) - harmonics(q)) @ self.response
+            cond = cond + delta[None, :, :256]
+            prior = prior + delta[None, :, 256:]
+            q = self.estimate(cond)
         gate = contour_gate(
             plain, spans, len(q), following=following, entering=entering
         )
@@ -246,6 +277,13 @@ class Dialogue:
         if connected and BOUNDARY.search(plain):
             gain = balance(plain, spans, self.estimate(cond))
             level = np.float32(SIZE / 2) * gain.reshape(1, -1, 2, 1)
+            prior = (prior.reshape(1, -1, 2, 100) + level).reshape(prior.shape)
+        if lift is not None:
+            _, taper, before, after = lift
+            power = self.estimate(cond)[:, 2]
+            jump = np.quantile(power[after], 0.7) - np.quantile(power[before], 0.7)
+            db = np.clip(-1.2 + 0.75 * 13.57 * jump, -4.8, 2.7)
+            level = taper[None, :, None, None] * np.float32(db * SIZE / 2)
             prior = (prior.reshape(1, -1, 2, 100) + level).reshape(prior.shape)
         return cond, prior
 
