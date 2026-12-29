@@ -1,6 +1,7 @@
 //! Выбор по кадру своего окна. Модели видны только пиксели и фраза.
 //! Геометрия egui служит для проверки уже полученной точки перед отметкой.
 use super::*;
+mod scroll;
 use crate::theme::{key, text, MINT, MUTE};
 use egui::{
     pos2, ColorImage, Event, Id, Rect, Response, TextEdit, Ui, UserData, ViewportCommand,
@@ -13,11 +14,12 @@ use image::{
 use sha2::{Digest, Sha256};
 
 const CHANGED: &str = "Вид окна изменился. Проверь список и повтори выбор.";
-const INCOMPLETE: &str = "Для выбора покажи все флажки целиком или отметь столбцы вручную.";
+const INCOMPLETE: &str =
+    "Не получилось собрать все строки. Увеличь окно или выбери столбцы вручную.";
 const MISMATCH: &str = "Не удалось подтвердить подписи и точки нажатий. Отметь столбцы вручную.";
 const UNAVAILABLE: &str = "Не удалось получить ответ модели. Отметь столбцы вручную.";
 const NOTE: &str =
-    "Нужны видимые флажки. После выбора проверь отметки. Файл не будет записан автоматически.";
+    "Длинный список пролистаю сама. После выбора проверь отметки. Файл автоматически не сохраняется.";
 
 #[derive(Default, PartialEq, Clone)]
 pub(super) struct Rows {
@@ -283,6 +285,8 @@ fn frame(
 pub(super) struct Selection {
     query: String,
     request: Option<Request>,
+    sweep: Option<scroll::Sweep>,
+    current_target: usize,
     stop: Halt,
     ctx: Option<Context>,
     highlight: Option<Instant>,
@@ -339,16 +343,88 @@ fn split_scope(phrase: &str) -> Result<(String, bool), &'static str> {
     Ok((choice.to_owned(), limited))
 }
 
+#[derive(Default, Clone, Copy, PartialEq)]
+pub(super) enum Navigate {
+    #[default]
+    Idle,
+    Column(usize),
+    Save,
+    Query,
+}
+
 impl Selection {
+    pub(super) fn navigate(&mut self, ui: &mut Ui, plan: &mut Check) -> Navigate {
+        let mut target = Navigate::Idle;
+        let n = plan.selected.len();
+        if n == 0 {
+            return target;
+        }
+        self.current_target = self.current_target.min(n - 1);
+        ui.horizontal_wrapped(|ui| {
+            let cursor = self.current_target;
+            let id = plan.selected[cursor];
+            let Some(item) = plan.view.columns.iter().find(|c| c.index == id) else {
+                return;
+            };
+            if key(ui, "Снять отметки", false) {
+                target = Navigate::Query;
+            }
+            if n > 1 && key(ui, "Назад по списку", false) {
+                self.current_target = (cursor + n - 1) % n;
+                target = Navigate::Column(plan.selected[self.current_target]);
+            }
+            let caption = format!("{} из {} · {}", cursor + 1, n, item.name);
+            let selected = ui.add_sized(
+                [ui.available_width().clamp(96., 186.), 23.],
+                egui::Button::new(text(caption, 13., MINT)).truncate(),
+            );
+            if selected.clicked() {
+                target = Navigate::Column(id);
+            }
+            selected.on_hover_text(format!("Показать «{}»", item.name));
+            if n > 1 && key(ui, "Следующий", false) {
+                self.current_target = (cursor + 1) % n;
+                target = Navigate::Column(plan.selected[self.current_target]);
+            }
+            if key(ui, "К сохранению", false) {
+                target = Navigate::Save;
+            }
+        });
+        if target == Navigate::Query {
+            self.cancel();
+            plan.selected.clear();
+        }
+        if matches!(target, Navigate::Column(_)) {
+            self.highlight = Some(Instant::now());
+        }
+        target
+    }
     fn id() -> Id {
         Id::new("shiro-sheet-pixel-query")
     }
     pub(super) fn busy(&self) -> bool {
-        self.request.is_some()
+        self.request.is_some() || self.sweep.is_some()
+    }
+    pub(super) fn sweeping(&self) -> bool {
+        self.sweep.is_some()
+    }
+    pub(super) fn banner(&mut self, ui: &mut Ui) {
+        if let Some(sweep) = &self.sweep {
+            let msg = sweep.progress();
+            ui.horizontal_wrapped(|ui| {
+                ui.spinner();
+                ui.label(text(msg, 13., MINT));
+                if key(ui, "Прервать просмотр", false) {
+                    self.cancel();
+                }
+            });
+        }
     }
     pub(super) fn cancel(&mut self) {
         self.stop.stop();
         self.request = None;
+        self.sweep = None;
+        self.current_target = 0;
         self.highlight = None;
     }
     pub(super) fn clear(&mut self) {
@@ -422,14 +498,21 @@ impl Selection {
             }
         }
         if request && !global.stopped() && plan.selected.is_empty() {
-            if let Err(msg) = rows.bounds() {
-                return Some(msg.into());
-            }
             let (command, only_differences) = match split_scope(&self.query) {
                 Ok(request) => request,
                 Err(msg) => return Some(msg.into()),
             };
             self.stop.renew();
+            self.current_target = 0;
+            self.highlight = None;
+            if rows.clipped {
+                self.sweep = Some(scroll::Sweep::new(root, command, only_differences, plan));
+                ctx.request_repaint();
+                return None;
+            }
+            if let Err(msg) = rows.bounds() {
+                return Some(msg.into());
+            }
             self.request = Some(Request {
                 rows,
                 command,
@@ -439,6 +522,31 @@ impl Selection {
             });
             ctx.request_repaint_after(Duration::from_millis(20));
             return None;
+        }
+        if let Some(mut sweep) = self.sweep.take() {
+            match sweep.advance(ui, rows, plan, &self.stop, global) {
+                Err(msg) => {
+                    self.cancel();
+                    return Some(msg);
+                }
+                Ok(false) => {
+                    self.sweep = Some(sweep);
+                    return None;
+                }
+                Ok(true) => {
+                    self.highlight = Some(Instant::now());
+                    ctx.request_repaint();
+                    let note = if plan.only_differences {
+                        " В письмо войдут только расхождения."
+                    } else {
+                        ""
+                    };
+                    return Some(format!(
+                        "Просмотрела весь список. Выбрано столбцов — {}.{note} Проверь отметки.",
+                        plan.selected.len()
+                    ));
+                }
+            }
         }
         let mut current = self.request.take()?;
         if global.stopped()

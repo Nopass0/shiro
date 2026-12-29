@@ -155,7 +155,7 @@ fn sheet_prediction_ignores_foreign_screenshot_and_late_results() {
 
 // Автономная синтетическая форма для CI. Используем растр глифов,
 // а не готовый снимок из репозитория или подсказки расположения модели.
-fn sample_window(labels: [&str; 2]) -> ColorImage {
+pub(super) fn sample_window(labels: [&str; 2]) -> ColorImage {
     let mut image = ColorImage::new([340, 160], Color32::WHITE);
     let ctx = Context::default();
     crate::theme::setup(&ctx);

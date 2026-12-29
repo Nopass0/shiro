@@ -188,11 +188,22 @@ impl Sheet {
         if hover {
             self.vision.cancel();
         }
+        self.vision.banner(ui);
+        let mut navigation = vision::Navigate::default();
+        if let Some(plan) = self.preview.as_mut() {
+            if !hover && plan.view.columns.len() > 8 && !plan.selected.is_empty() {
+                navigation = self.vision.navigate(ui, plan);
+                if plan.selected.is_empty() {
+                    self.status.clear();
+                }
+            }
+        }
+        let reviewing = self.vision.sweeping();
         let version = self
             .preview
             .as_ref()
             .map(|p| (p.source.digest(), p.view.sheet));
-        ScrollArea::vertical().id_salt(("sheet-view",version)).auto_shrink([false,false]).show(ui,|ui|{
+        ScrollArea::vertical().id_salt(("sheet-view",version)).animated(false).enable_scrolling(!reviewing).auto_shrink([false,false]).show(ui,|ui|{
             if hover {
                 card(TURQ,14).show(ui,|ui|{
                     ui.set_min_width(ui.available_width());
@@ -283,9 +294,14 @@ impl Sheet {
                     plan.selected=v.columns.iter().filter(|x|x.bad==0 && worth_summing(&x.name)).map(|x|x.index).collect();
                     self.status=if plan.selected.is_empty(){"По заголовкам неясно, какие столбцы складывать. Отметь их вручную.".into()}else{String::new()};
                 }
-                if !plan.selected.is_empty() && key(ui,"Снять отметки",false){self.vision.cancel();plan.selected.clear();self.status.clear();}
+                if v.columns.len()<=8 && !plan.selected.is_empty() && key(ui,"Снять отметки",false){self.vision.cancel();plan.selected.clear();self.status.clear();}
             });
+            let heading=ui.next_widget_position();
             let request=self.vision.controls(ui,&self.root,plan.selected.is_empty());
+            let mut focus=match navigation{
+                vision::Navigate::Query=>Some(heading),
+                _=>None
+            };
             let mut rows=vision::Rows::default();
             for c in &v.columns{
                 card(PANEL,9).show(ui,|ui|{
@@ -295,6 +311,7 @@ impl Sheet {
                     ui.horizontal_wrapped(|ui|{
                         let box_response=ui.add_enabled(c.bad==0,Checkbox::new(&mut marked,text(&c.name,15.,INK)));
                         rows.record(ui,c.index,&box_response);
+                        if navigation==vision::Navigate::Column(c.index){focus=Some(box_response.rect.center());}
                         if box_response.changed(){
                             self.vision.cancel();
                             plan.selected.retain(|x|*x!=c.index);
@@ -322,6 +339,12 @@ impl Sheet {
             let differences=plan.diff_count();
             let v=&plan.view;
             ui.add_space(5.);
+            if navigation==vision::Navigate::Save{
+                focus=Some(ui.next_widget_position());
+            }
+            if let Some(point)=focus{
+                ui.scroll_to_rect(Rect::from_center_size(point,vec2(2.,38.)),Some(Align::Center));
+            }
             card(ROW,12).show(ui,|ui|{
                 ui.set_min_width(ui.available_width());
                 short(ui,plan.source.output().display().to_string(),LILAC);

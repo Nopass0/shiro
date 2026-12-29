@@ -427,3 +427,52 @@ fn sheet_runtime_no_difference_prevents_any_draft() {
     assert!(report.write(&Halt::default(), &Halt::default()).is_err());
     assert!(!path.exists());
 }
+
+#[test]
+fn sheet_long_selection_can_be_reviewed_and_reset_without_writing() {
+    let dir = Fixture::new();
+    for size in [vec2(886., 644.), vec2(1100., 780.)] {
+        let (ctx, mut app) = fixture(Page::Deskwork);
+        let mut plan = mock(&dir);
+        for index in 3..40 {
+            let name = format!("Столбец {index}");
+            plan.view.headers.push(name.clone());
+            for row in &mut plan.view.sample {
+                row.push("1".to_string());
+            }
+            plan.view.columns.push(Column {
+                index,
+                name,
+                present: 2,
+                bad: 0,
+                examples: vec![],
+                total: "2,00".into(),
+                before: "2,00".into(),
+                delta: "0,00".into(),
+                state: "Совпало".into(),
+            });
+        }
+        plan.selected = vec![1, 15, 39];
+        app.work.sheet.expanded = true;
+        app.work.sheet.preview = Some(plan);
+        let _ = draw(&ctx, &mut app, size, vec![]);
+        let mut out = draw(&ctx, &mut app, size, vec![]);
+        text_rect(&out, "1 из 3 · Сумма");
+        for (key, visible) in [
+            ("Следующий", "Столбец 15"),
+            ("Следующий", "Столбец 39"),
+            ("Назад по списку", "Столбец 15"),
+            ("К сохранению", "Сохранить новый XLSX"),
+            ("Снять отметки", "Предложить"),
+        ] {
+            let location = text_rect(&out, key).center();
+            click(&ctx, &mut app, size, location);
+            let _ = draw(&ctx, &mut app, size, vec![]);
+            out = draw(&ctx, &mut app, size, vec![]);
+            text_rect(&out, visible);
+            assert!(!app.work.sheet.active());
+        }
+        assert!(app.work.sheet.preview.as_ref().unwrap().selected.is_empty());
+        assert!(!source(&dir).output().exists());
+    }
+}
