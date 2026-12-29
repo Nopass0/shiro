@@ -13,6 +13,7 @@ import numpy as np
 from . import mel_emphasis
 from .articulation import ArticulatedFront, split_intro
 from .mel import SPEECH, segment
+from .mel_clusters import Clusters
 from .mel_dialogue import Dialogue
 from .mel_diction import Diction
 from .mel_expression import Expression, blend
@@ -119,6 +120,7 @@ class DesktopVoice:
         fluent=True,
         diction=True,
         word_release=True,
+        clusters=True,
     ):
         front = ArticulatedFront if articulation else RussianFront
         self.front = front(base / "accent.bin")
@@ -158,6 +160,11 @@ class DesktopVoice:
         self.word_release = (
             Release.load(base / "voice_release.npz", self.identity)
             if self.diction and word_release
+            else None
+        )
+        self.clusters = (
+            Clusters.load(base / "voice_clusters.npz", self.identity)
+            if self.word_release and clusters
             else None
         )
         self.expression = (
@@ -282,6 +289,7 @@ class DesktopVoice:
             fluent=self.fluent,
             diction=self.diction,
             word_release=self.word_release,
+            clusters=self.clusters,
             marked=marked,
             automatic=automatic,
             acting_code=acting_code,

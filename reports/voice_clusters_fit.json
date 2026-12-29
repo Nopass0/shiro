@@ -1,0 +1,195 @@
+{
+  "source": "44069a7bec1383d13f0e3549b41d104f5b9a0f48f3d1a4f0a5e70b922e5196a5",
+  "version": "shiro-clusters-1",
+  "profile": "fc4dada87dd5af5634e5a582aca7734a95f40e53dfac65cab78cddeed7522b55",
+  "bytes": 53232,
+  "parameters": 6400,
+  "pooled_statistics": 6425,
+  "frames": [
+    11.5,
+    8.0,
+    5.5,
+    5.5,
+    17.0,
+    4.0,
+    8.0,
+    6.0,
+    8.0,
+    4.0,
+    8.0,
+    12.0,
+    9.0,
+    8.0,
+    5.0,
+    10.0,
+    3.0,
+    3.0,
+    2.0,
+    9.0,
+    7.0,
+    5.0,
+    3.0,
+    6.0,
+    2.0
+  ],
+  "notes": "Known target words in disjoint synthetic sentences. Unscaled correction with forced training alignments. Evaluate final waveforms separately.",
+  "optimizer": "ShiraStep",
+  "lr": 0.0095,
+  "steps": 20,
+  "dataset": {
+    "data_sha256": "5bdd8f5fe1c47eab517a958405e9cddea58d19b61d4c74e4c2400cda28e6a6b2",
+    "settings": {
+      "device": "cpu",
+      "download": false,
+      "cpu_asr": false,
+      "threads": 1,
+      "start": 0,
+      "stop": 48,
+      "steps": 10,
+      "guide": 1.8,
+      "shard": 16,
+      "batch": 2,
+      "cer": 0.15,
+      "align": 0.61,
+      "examples": 0
+    },
+    "counts": {
+      "alignment": 2,
+      "kept": 46
+    },
+    "generated": 48,
+    "seconds": 57.98,
+    "wall": 2832.23,
+    "profile": {
+      "flow": 2797.37,
+      "asr": 30.15,
+      "align": 4.7
+    },
+    "shards": {
+      "mel00000.npz": {
+        "hash": "1df7116a5eedda54c2fa30606d1ae4c7f627bb9f310d0169fbbf22ea97c8adb5",
+        "size": 179786,
+        "kept": 15
+      },
+      "mel00016.npz": {
+        "hash": "a958bbfcb94287c029725d7a99827ff0037e72a2c0968c7096ab778cc32de310",
+        "size": 195055,
+        "kept": 16
+      },
+      "mel00032.npz": {
+        "hash": "8cc6022c15fdcfbabe0d0a5108ebdca7048bcc28692a8e0e07b845d4752a6da9",
+        "size": 183680,
+        "kept": 15
+      }
+    }
+  },
+  "shortened": {
+    "81514b1ef5ff7bd4fbb8": 4,
+    "a8f380aaac96709719f8": 10,
+    "e84bfd38320a0cd67729": 19,
+    "f5069bf61c130994d172": 16,
+    "e51e6b427f21a606cad0": 9,
+    "4ee33205bd74a84a8628": 10,
+    "9795eeb0b3cf4ec72d30": 18,
+    "58298b61f0380e59d37d": 18,
+    "f352201ac8188fab4e29": 13,
+    "dda083c3fea14998e313": 17,
+    "10746826a998e46fe6f6": 19,
+    "d1edddd6b34e0f69f057": 14,
+    "3adda3bb9973b7263ae2": 18,
+    "616a9467282e2fe3c14e": 19,
+    "5b586b107b582db5da20": 17,
+    "9e3b47d7ce76c8dae6c2": 11,
+    "ddb90cb640f122a601bb": 15,
+    "a49505ed080ab6fb52bf": 12
+  },
+  "train_counts": {
+    "исправлю": 9,
+    "уголок": 9,
+    "анна": 8,
+    "открыла": 9
+  },
+  "valid_counts": {
+    "исправлю": 3,
+    "уголок": 3,
+    "анна": 2,
+    "открыла": 3
+  },
+  "history": [
+    {
+      "step": 0,
+      "train": {
+        "objective": 0.757017,
+        "local_mae": 0.897911,
+        "smoothed_mae": 0.724784,
+        "power_huber": 1.018418
+      },
+      "valid": {
+        "objective": 0.797266,
+        "local_mae": 0.943545,
+        "smoothed_mae": 0.76237,
+        "power_huber": 1.083833
+      }
+    },
+    {
+      "step": 5,
+      "train": {
+        "objective": 0.698485,
+        "local_mae": 0.825405,
+        "smoothed_mae": 0.659312,
+        "power_huber": 0.926968
+      },
+      "valid": {
+        "objective": 0.781539,
+        "local_mae": 0.92246,
+        "smoothed_mae": 0.746787,
+        "power_huber": 1.057541
+      }
+    },
+    {
+      "step": 10,
+      "train": {
+        "objective": 0.660292,
+        "local_mae": 0.777019,
+        "smoothed_mae": 0.616375,
+        "power_huber": 0.868774
+      },
+      "valid": {
+        "objective": 0.779253,
+        "local_mae": 0.915159,
+        "smoothed_mae": 0.746985,
+        "power_huber": 1.06164
+      }
+    },
+    {
+      "step": 15,
+      "train": {
+        "objective": 0.617396,
+        "local_mae": 0.723757,
+        "smoothed_mae": 0.569578,
+        "power_huber": 0.784611
+      },
+      "valid": {
+        "objective": 0.752885,
+        "local_mae": 0.882005,
+        "smoothed_mae": 0.718187,
+        "power_huber": 1.010122
+      }
+    },
+    {
+      "step": 20,
+      "train": {
+        "objective": 0.584723,
+        "local_mae": 0.683788,
+        "smoothed_mae": 0.533289,
+        "power_huber": 0.714871
+      },
+      "valid": {
+        "objective": 0.726296,
+        "local_mae": 0.850088,
+        "smoothed_mae": 0.688385,
+        "power_huber": 0.949183
+      }
+    }
+  ]
+}
