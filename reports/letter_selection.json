@@ -1,0 +1,293 @@
+{
+ "dev5": {
+  "mlp": "f102bde1437284e8d907d2d2272c2787d34abba4dbbc3c7afbd23364dedac9af",
+  "width": 5,
+  "cutoff": 7.0,
+  "split": "dev",
+  "n": 164,
+  "greedy": {
+   "words": 3001,
+   "errors": 468,
+   "wer": 0.15595,
+   "cer": 0.06945,
+   "better": 0,
+   "worse": 0,
+   "changed": 0,
+   "improved_edits": 0,
+   "extra_edits": 0,
+   "exact": 46
+  },
+  "beam": {
+   "words": 3001,
+   "errors": 463,
+   "wer": 0.15428,
+   "cer": 0.069114,
+   "better": 8,
+   "worse": 4,
+   "changed": 20,
+   "improved_edits": 9,
+   "extra_edits": 4,
+   "exact": 45
+  },
+  "oracle": {
+   "words": 3001,
+   "errors": 404,
+   "wer": 0.13462,
+   "cer": 0.066718,
+   "better": 56,
+   "worse": 1,
+   "changed": 65,
+   "improved_edits": 65,
+   "extra_edits": 1,
+   "exact": 59
+  },
+  "ms": {
+   "search": [
+    6.828,
+    13.836
+   ],
+   "total": [
+    7.804,
+    19.343
+   ]
+  },
+  "selected": [
+   0.32,
+   0.75,
+   -0.45,
+   0.0,
+   0.25
+  ],
+  "result": {
+   "words": 3001,
+   "errors": 444,
+   "wer": 0.14795,
+   "cer": 0.068779,
+   "better": 22,
+   "worse": 4,
+   "changed": 44,
+   "improved_edits": 28,
+   "extra_edits": 4,
+   "exact": 49
+  }
+ },
+ "dev10": {
+  "mlp": "f102bde1437284e8d907d2d2272c2787d34abba4dbbc3c7afbd23364dedac9af",
+  "width": 10,
+  "cutoff": 7.0,
+  "split": "dev",
+  "n": 164,
+  "greedy": {
+   "words": 3001,
+   "errors": 468,
+   "wer": 0.15595,
+   "cer": 0.06945,
+   "better": 0,
+   "worse": 0,
+   "changed": 0,
+   "improved_edits": 0,
+   "extra_edits": 0,
+   "exact": 46
+  },
+  "beam": {
+   "words": 3001,
+   "errors": 464,
+   "wer": 0.15462,
+   "cer": 0.069114,
+   "better": 8,
+   "worse": 5,
+   "changed": 22,
+   "improved_edits": 9,
+   "extra_edits": 5,
+   "exact": 45
+  },
+  "oracle": {
+   "words": 3001,
+   "errors": 370,
+   "wer": 0.12329,
+   "cer": 0.065088,
+   "better": 79,
+   "worse": 0,
+   "changed": 83,
+   "improved_edits": 98,
+   "extra_edits": 0,
+   "exact": 69
+  },
+  "ms": {
+   "search": [
+    9.457,
+    32.092
+   ],
+   "total": [
+    13.456,
+    46.138
+   ]
+  },
+  "selected": [
+   0.24,
+   1.5,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "result": {
+   "words": 3001,
+   "errors": 442,
+   "wer": 0.14728,
+   "cer": 0.068539,
+   "better": 26,
+   "worse": 9,
+   "changed": 55,
+   "improved_edits": 37,
+   "extra_edits": 11,
+   "exact": 49
+  }
+ },
+ "dev20": {
+  "mlp": "f102bde1437284e8d907d2d2272c2787d34abba4dbbc3c7afbd23364dedac9af",
+  "width": 20,
+  "cutoff": 7.0,
+  "split": "dev",
+  "n": 164,
+  "greedy": {
+   "words": 3001,
+   "errors": 468,
+   "wer": 0.15595,
+   "cer": 0.06945,
+   "better": 0,
+   "worse": 0,
+   "changed": 0,
+   "improved_edits": 0,
+   "extra_edits": 0,
+   "exact": 46
+  },
+  "beam": {
+   "words": 3001,
+   "errors": 465,
+   "wer": 0.15495,
+   "cer": 0.069162,
+   "better": 8,
+   "worse": 6,
+   "changed": 24,
+   "improved_edits": 9,
+   "extra_edits": 6,
+   "exact": 45
+  },
+  "oracle": {
+   "words": 3001,
+   "errors": 355,
+   "wer": 0.11829,
+   "cer": 0.06413,
+   "better": 87,
+   "worse": 0,
+   "changed": 90,
+   "improved_edits": 113,
+   "extra_edits": 0,
+   "exact": 75
+  },
+  "ms": {
+   "search": [
+    16.656,
+    50.801
+   ],
+   "total": [
+    21.081,
+    63.95
+   ]
+  },
+  "selected": [
+   0.32,
+   0.0,
+   -0.45,
+   0.0,
+   0.25
+  ],
+  "result": {
+   "words": 3001,
+   "errors": 439,
+   "wer": 0.14628,
+   "cer": 0.068443,
+   "better": 27,
+   "worse": 7,
+   "changed": 54,
+   "improved_edits": 36,
+   "extra_edits": 7,
+   "exact": 50
+  }
+ },
+ "dev-lex": {
+  "mlp": "f102bde1437284e8d907d2d2272c2787d34abba4dbbc3c7afbd23364dedac9af",
+  "width": 10,
+  "cutoff": 7.0,
+  "split": "dev",
+  "n": 164,
+  "greedy": {
+   "words": 3001,
+   "errors": 468,
+   "wer": 0.15595,
+   "cer": 0.06945,
+   "better": 0,
+   "worse": 0,
+   "changed": 0,
+   "improved_edits": 0,
+   "extra_edits": 0,
+   "exact": 46
+  },
+  "beam": {
+   "words": 3001,
+   "errors": 464,
+   "wer": 0.15462,
+   "cer": 0.069114,
+   "better": 8,
+   "worse": 5,
+   "changed": 22,
+   "improved_edits": 9,
+   "extra_edits": 5,
+   "exact": 45
+  },
+  "oracle": {
+   "words": 3001,
+   "errors": 370,
+   "wer": 0.12329,
+   "cer": 0.065088,
+   "better": 79,
+   "worse": 0,
+   "changed": 83,
+   "improved_edits": 98,
+   "extra_edits": 0,
+   "exact": 69
+  },
+  "ms": {
+   "search": [
+    9.526,
+    52.835
+   ],
+   "total": [
+    14.375,
+    60.684
+   ]
+  },
+  "selected": [
+   0.16,
+   0.0,
+   -0.45,
+   0.08,
+   0.0
+  ],
+  "result": {
+   "words": 3001,
+   "errors": 440,
+   "wer": 0.14662,
+   "cer": 0.068347,
+   "better": 27,
+   "worse": 7,
+   "changed": 51,
+   "improved_edits": 36,
+   "extra_edits": 8,
+   "exact": 49
+  }
+ },
+ "chosen": "dev5",
+ "selection": "Fewest regressed clips followed by median CPU latency. Hold out transcript-hash folds 2, 3, 4.",
+ "frozen_controls": "Always route unmodified ASR. Consider variants only after routing, in free generation."
+}
