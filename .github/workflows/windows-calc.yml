@@ -45,6 +45,9 @@ jobs:
       - name: Validate the official MSI and headers, extract to temporary storage
         shell: pwsh
         run: ./bench/office_calc_prepare.ps1
+      - name: Check document loading and keyboard events in two private Calc processes
+        shell: pwsh
+        run: python -B -u -m bench.office_calc_probe
       - name: Collect labelled examples from separate training books
         if: inputs.suite == 'pilot'
         shell: pwsh

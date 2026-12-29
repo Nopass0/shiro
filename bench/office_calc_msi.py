@@ -87,11 +87,11 @@ def destinations(table):
             if name != ".":
                 names.append(part(name))
         require(directory in (ROOT, "TARGETDIR"))
-        # Не переносим системные файлы, шрифты, справку и службы установки.
-        if directory == ROOT and names[-1] not in {"help", "readmes"}:
+        # Не переносим системные файлы, шрифты и службы установки.
+        if directory == ROOT:
             targets[identifier] = (Path(*reversed(names)), size - 2**31)
     require(
-        len(targets) == len({str(p).casefold() for p, _ in targets.values()}) == 13819
+        len(targets) == len({str(p).casefold() for p, _ in targets.values()}) == 19277
     )
     return targets
 

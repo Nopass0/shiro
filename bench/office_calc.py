@@ -62,7 +62,7 @@ def build(directory, headers):
             "-I",
             str(headers),
             str(source),
-            *(["-static", "-municode"] if windows else ["-ldl"]),
+            *(["-static", "-municode", "-luser32"] if windows else ["-ldl"]),
             "-o",
             str(dest),
         ],
@@ -104,7 +104,7 @@ class Calc:
         self.process.stdin.flush()
 
     def read(self, count):
-        stop = time.monotonic() + 180
+        stop = time.monotonic() + (35 if os.name == "nt" else 180)
         buffer = bytearray()
         stream = self.process.stdout.fileno()
         while len(buffer) < count:
@@ -237,6 +237,10 @@ def isolated(program, headers):
                 "OMP_NUM_THREADS": "1",
                 "SAL_DISABLESKIA": "1",
             }
+            if os.environ.get("SHIRO_CALC_LOOP") == "integrated":
+                env["SAL_LOK_OPTIONS"] = "unipoll"
+            if os.environ.get("SHIRO_CALC_TRACE") == "1":
+                env["SHIRO_CALC_TRACE"] = "1"
         with subprocess.Popen(
             [str(exe), str(program)],
             creationflags=subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0,

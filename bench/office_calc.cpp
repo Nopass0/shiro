@@ -13,7 +13,11 @@
 #include <LibreOfficeKitInit.h>
 #include <LibreOfficeKitEnums.h>
 
+#include <atomic>
 #include <cctype>
+#include <cstdio>
+#include <cstdlib>
+#include <functional>
 #include <chrono>
 #include <filesystem>
 #include <iostream>
@@ -32,6 +36,71 @@ constexpr int enter = 1280;  // com.sun.star.awt.Key.RETURN
 static void require(bool ok) {
     if (!ok) throw std::runtime_error("Неверная команда или ошибка Calc.");
 }
+
+#ifdef _WIN32
+static bool verbose() { return std::getenv("SHIRO_CALC_TRACE") != nullptr; }
+
+static void marker(const char *label) {
+    if (verbose()) {
+        // Без путей, названий окон и содержимого документа.
+        std::fprintf(stderr, "calc: %s\n", label);
+        std::fflush(stderr);
+    }
+}
+
+static BOOL CALLBACK owned_windows(HWND handle, LPARAM ref) {
+    DWORD owner = 0;
+    GetWindowThreadProcessId(handle, &owner);
+    if (owner == GetCurrentProcessId()) {
+        int *counts = reinterpret_cast<int *>(ref);
+        ++counts[0];
+        if (IsWindowVisible(handle)) ++counts[1];
+        wchar_t name[80]{};
+        if (GetClassNameW(handle, name, 80) && wcscmp(name, L"#32770") == 0) ++counts[2];
+    }
+    return TRUE;
+}
+
+static void progress(int event, const char *, void *) {
+    static std::atomic<int> left{12};
+    if (left.fetch_sub(1) > 0) {
+        std::fprintf(stderr, "calc: callback %d\n", event);
+        std::fflush(stderr);
+    }
+}
+
+static void monitor() {
+    for (int i = 0; i < 5; ++i) {
+        Sleep(5000);
+        int windows[3]{};
+        EnumWindows(owned_windows, reinterpret_cast<LPARAM>(windows));
+        std::fprintf(stderr, "calc: own windows %d; visible %d; standard dialogs %d\n",
+                     windows[0], windows[1], windows[2]);
+        std::fflush(stderr);
+    }
+}
+
+static std::function<bool()> receive;
+static void CALLBACK tick(HWND, UINT, UINT_PTR, DWORD) {
+    // Только сообщения текущего процесса. Из-за вложенных циклов диспетчер
+    // может повторно вызвать таймер во время открытия документа.
+    static bool busy = false;
+    if (busy) return;
+    busy = true;
+    try {
+        DWORD available = 0;
+        if (!PeekNamedPipe(GetStdHandle(STD_INPUT_HANDLE), nullptr, 0, nullptr, &available, nullptr))
+            std::_Exit(2);
+        if (available && !receive()) std::_Exit(0);
+    } catch (const std::exception &error) {
+        std::fprintf(stderr, "calc: %s\n", error.what());
+        std::_Exit(2);
+    }
+    busy = false;
+}
+#else
+static void marker(const char *) {}
+#endif
 
 static std::string url(const fs::path &path) {
     auto raw = fs::absolute(path).generic_u8string();
@@ -76,8 +145,13 @@ static void run(const char *program) {
     auto close_document = [](LibreOfficeKitDocument *doc) { doc->pClass->destroy(doc); };
     using Office = std::unique_ptr<LibreOfficeKit, decltype(close_office)>;
     using Sheet = std::unique_ptr<LibreOfficeKitDocument, decltype(close_document)>;
+    marker("begin init");
+#ifdef _WIN32
+    if (verbose()) std::thread(monitor).detach();
+#endif
     Office office(lok_init_2(program, url("profile").c_str()), close_office);
     require(office != nullptr && LIBREOFFICEKIT_HAS(office, getVersionInfo));
+    marker("init ready");
     char *version = office->pClass->getVersionInfo(office.get());
     require(version != nullptr);
     std::cout << "READY " << version << std::endl;
@@ -89,14 +163,26 @@ static void run(const char *program) {
     int scale = 0;
     int episode = -1;
     bool clicked = false;
-    for (int cycle = 0; cycle < 32768 && std::getline(std::cin, line); ++cycle) {
+    int cycle = 0;
+    auto command_once = [&]() -> bool {
+        if (cycle >= 32768 || !std::getline(std::cin, line)) return false;
+        if (++cycle == 1) {
+            marker("first command received");
+#ifdef _WIN32
+            if (verbose()) {
+                office->pClass->registerCallback(office.get(), progress, nullptr);
+                marker("callback ready");
+            }
+#endif
+        }
         require(line.size() <= 64);
         std::istringstream input(line);
         std::string command;
         require(bool(input >> command));
         if (command == "quit") {
             end(input);
-            return;
+            sheet.reset();
+            return false;
         }
         if (command == "open") {
             int n = integer(input, 0, 999);
@@ -109,11 +195,22 @@ static void run(const char *program) {
             fs::path path = "input-" + name + ".xlsx";
             require(fs::is_regular_file(fs::symlink_status(path)) && fs::file_size(path) < 65536);
             sheet.reset();
+            marker("load start");
+#ifdef _WIN32
+            auto address = url(path);
+            require(address.rfind("file:///", 0) == 0);
+            sheet.reset(office->pClass->documentLoadWithOptions(
+                office.get(), address.c_str(), "Batch=true,Language=en-US,EnableMacrosExecution=false"));
+#else
             sheet.reset(office->pClass->documentLoad(office.get(), url(path).c_str()));
+#endif
+            marker("load returned");
             require(sheet != nullptr && LIBREOFFICEKIT_DOCUMENT_HAS(sheet, setClientZoom));
             auto c = sheet->pClass;
             require(c->getDocumentType(sheet.get()) == LOK_DOCTYPE_SPREADSHEET);
+            marker("sheet detected");
             c->initializeForRendering(sheet.get(), "{}");
+            marker("render ready");
             c->setClientZoom(sheet.get(), width, height, width * scale, height * scale);
         } else {
             require(sheet != nullptr);
@@ -127,7 +224,7 @@ static void run(const char *program) {
                 std::cout << (mode == LOK_TILEMODE_RGBA ? "RGBA" : "BGRA") << '\n';
                 std::cout.write(reinterpret_cast<const char *>(data.data()), data.size());
                 std::cout.flush();
-                continue;
+                return true;
             } else if (command == "click") {
                 int x = integer(input, 0, width - 1);
                 int y = integer(input, 0, height - 1);
@@ -158,7 +255,20 @@ static void run(const char *program) {
             }
         }
         std::cout << "OK" << std::endl;
+        return true;
+    };
+#ifdef _WIN32
+    if (std::getenv("SAL_LOK_OPTIONS")) {
+        marker("start integrated loop");
+        receive = command_once;
+        require(SetTimer(nullptr, 0, 10, tick) != 0);
+        office->pClass->runLoop(office.get(),
+            [](void *, int) -> int { return 0; }, [](void *) {}, nullptr);
+        throw std::runtime_error("Calc loop ended.");
     }
+#endif
+    marker("standard loop");
+    while (command_once()) {}
 }
 
 #ifdef _WIN32
