@@ -306,6 +306,7 @@ class Watch:
         self.models = models
         self.pointer = None
         self.controls = None
+        self.choices = None
         self.accurate = accurate
         self.ranker = ReadTarget(models / "read_target.npz")
         small = models / "display.onnx"
@@ -315,7 +316,9 @@ class Watch:
         self.reset()
 
     def reset(self):
-        if self.controls is not None:
+        if self.choices is not None:
+            self.choices.clear()
+        elif self.controls is not None:
             self.controls.clear()  # Also clears its shared WindowPoint reader.
         elif self.pointer is not None:
             self.pointer.clear()
@@ -367,13 +370,17 @@ class Watch:
                     from .window_control import WindowControl
 
                     self.controls = WindowControl(self.models, base=point)
+                    if (self.models / "window_select.npz").is_file():
+                        from .window_select import WindowSelect
+
+                        self.choices = WindowSelect(self.models, control=self.controls)
                 self.pointer = point
             # Only the frame and a user-supplied instruction enter the local ranker.
             # A semantic guess cannot authorize clicks even on an exact label.
             advisor = (
                 self.pointer
                 if FILE_END.search(target.rstrip())
-                else self.controls or self.pointer
+                else self.choices or self.controls or self.pointer
             )
             candidate = advisor.suggest(frame, target, cancel=cancel)
             check(cancel)
@@ -384,11 +391,26 @@ class Watch:
                 "glyph",
                 "control-field",
                 "control-arrow",
+                "control-select",
+                "control-check",
+                "control-radio",
             ):
+                box = candidate.box
+                if candidate.source == "control-select":
+                    # A classic Win32 triangle is just 7x4. Give its read-only
+                    # highlight a two-pixel margin without moving its center.
+                    h, w = frame.shape[:2]
+                    l, t, r, b = box
+                    box = (
+                        max(0.0, l - 2 / w),
+                        max(0.0, t - 2 / h),
+                        min(1.0, r + 2 / w),
+                        min(1.0, b + 2 / h),
+                    )
                 result = verdict(
                     "Подсказка. Нажатие отключено.",
                     target=target,
-                    item=(*candidate.box, target, candidate.confidence),
+                    item=(*box, target, candidate.confidence),
                 )
                 result["source"] = candidate.source
             result["hint"] = True

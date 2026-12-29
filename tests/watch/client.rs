@@ -801,6 +801,9 @@ fn control_hints_drop_after_frame_change_focus_loss_or_window_switch() {
     for (source, caption) in [
         ("control-field", "Поле ввода"),
         ("control-arrow", "Стрелка"),
+        ("control-select", "Стрелка списка"),
+        ("control-check", "Флажок"),
+        ("control-radio", "Переключатель"),
     ] {
         for cause in ["frame", "focus", "window"] {
             let ctx = Context::default();
@@ -885,4 +888,58 @@ fn f9_is_reserved_only_while_work_is_in_progress_and_discards_queued_confirmatio
     app.emergency_stop();
     app.refresh_stop_key();
     assert!(!app.state.need_stop_key.load(Acquire));
+}
+
+#[test]
+fn list_contrast_rejects_empty_fill_and_one_rule() {
+    let mut rgb = RgbImage::from_pixel(210, 150, Rgb([244, 244, 244]));
+    let area = [20, 20, 190, 110];
+    assert!(!frame::list_ink(&rgb, area));
+    for x in 22..185 {
+        rgb.put_pixel(x, 20, Rgb([0, 0, 0]));
+        rgb.put_pixel(x, 60, Rgb([18, 18, 18]));
+        rgb.put_pixel(x, 126, Rgb([0, 0, 0]));
+    }
+    assert!(!frame::list_ink(&rgb, area));
+    for x in (41..101).step_by(5) {
+        for y in 40..49 {
+            rgb.put_pixel(x, y, Rgb([25, 25, 25]));
+        }
+    }
+    assert!(frame::list_ink(&rgb, area));
+    assert!(!frame::list_ink(&rgb, [0, 0, 99999, 300]));
+    assert!(!frame::list_ink(&rgb, [200, 130, 80, 90]));
+    assert!(!frame::list_ink(&rgb, [120, 20, 200, 100]));
+}
+
+fn unpainted() -> Arc<Frame> {
+    let mut frame = image(0, 0);
+    Arc::get_mut(&mut frame).unwrap().paint_pending = true;
+    frame
+}
+
+#[test]
+fn preview_skips_incomplete_pixels_but_not_a_ready_or_permanently_empty_list() {
+    let mut s = Session::new(window(), GOAL.into());
+    s.hint = true;
+    s.next(unpainted());
+    assert!(s.waiting_for_paint());
+    assert!(s.request(TAG, 20).is_none());
+    assert_eq!(s.queries, 0);
+    s.next(image(0, 0));
+    assert!(!s.waiting_for_paint());
+    assert!(s.request(TAG + 1, 20).is_some());
+    s.next(unpainted());
+    s.receive(
+        &json!({"hint":true,"found":true,"safe":false,"unique":false,"protected":false,
+                      "source":"control-check","bbox":[0.20,0.28,0.36,0.38],"confidence":0.99}),
+    )
+    .unwrap();
+    assert!(s.evidence.is_none() && s.stale == 1);
+    s.painting = Some(Instant::now() - frame::PAINT_BUDGET);
+    s.next(unpainted());
+    assert!(s.request(TAG + 2, 20).is_some());
+    let mut exact = Session::new(window(), GOAL.into());
+    exact.next(unpainted());
+    assert!(exact.request(TAG, 22).is_some());
 }

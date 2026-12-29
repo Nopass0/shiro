@@ -83,6 +83,98 @@ fn guard(t: &Target, stop: &Halt) -> Result<[i32; 4], String> {
     }
 }
 
+struct Lists {
+    pid: u32,
+    seen: u32,
+    areas: Vec<[i32; 4]>,
+}
+unsafe extern "system" fn list_area(child: HWND, data: LPARAM) -> BOOL {
+    let context = &mut *(data.0 as *mut Lists);
+    context.seen += 1;
+    if context.seen > 1200 || context.areas.len() >= 8 {
+        return BOOL(0);
+    }
+    if !IsWindowVisible(child).as_bool() || !class(child).eq_ignore_ascii_case("SysListView32") {
+        return BOOL(1);
+    }
+    let mut pid = 0;
+    GetWindowThreadProcessId(child, Some(&mut pid));
+    if pid != context.pid {
+        return BOOL(1);
+    }
+    let mut area = RECT::default();
+    let mut pt = POINT::default();
+    if GetClientRect(child, &mut area).is_ok()
+        && area.right >= 100
+        && area.bottom >= 60
+        && ClientToScreen(child, &mut pt).as_bool()
+    {
+        context.areas.push([
+            pt.x,
+            pt.y,
+            pt.x.saturating_add(area.right),
+            pt.y.saturating_add(area.bottom),
+        ]);
+    }
+    BOOL(1)
+}
+
+/// Even a fully populated shell list can produce a blank PrintWindow view
+/// while the shell builds its UI. Inspect the list client only as a whole.
+/// No list item names, accessible nodes or target rectangles are requested.
+fn waiting_for_list(t: &Target, rgb: &image::RgbImage) -> bool {
+    if t.class != "#32770" {
+        return false;
+    }
+    let mut context = Lists {
+        pid: t.pid,
+        seen: 0,
+        areas: Vec::new(),
+    };
+    unsafe {
+        let _ = EnumChildWindows(
+            Some(hwnd(t)),
+            Some(list_area),
+            LPARAM((&mut context as *mut Lists) as isize),
+        );
+    }
+    context.areas.into_iter().any(|area| {
+        let Some([l, y, r, b]) = normalized(t, area) else {
+            return false;
+        };
+        let (w, h) = (rgb.width() as f32, rgb.height() as f32);
+        let coords = [
+            (l * w).ceil() as u32,
+            (y * h).ceil() as u32,
+            (r * w).floor() as u32,
+            (b * h).floor() as u32,
+        ];
+        !crate::watch::frame::list_ink(rgb, coords)
+    })
+}
+
+/// A one-shot request has no subsequent frames. Poll on the worker thread
+/// only while the list still looks empty. Existing capture and action paths
+/// keep their separate security checks and retain their original pixel sizes.
+pub(super) fn inspect_pixels(
+    t: &Target,
+    stop: &Halt,
+    mut rgb: image::RgbImage,
+) -> Result<image::RgbImage, String> {
+    let started = Instant::now();
+    while waiting_for_list(t, &rgb) && started.elapsed() < crate::watch::frame::PAINT_BUDGET {
+        stop.check()?;
+        std::thread::sleep(Duration::from_millis(45));
+        let rect = guard(t, stop)?;
+        rgb = capture(t)?;
+        if guard(t, stop)? != rect {
+            return Err(CHANGED.into());
+        }
+    }
+    stop.check()?;
+    Ok(rgb)
+}
+
 pub(crate) fn watch_capture(t: &Target, stop: &Halt) -> Result<Frame, String> {
     let at = Instant::now();
     let rect = guard(t, stop)?;
@@ -102,7 +194,9 @@ pub(crate) fn watch_capture(t: &Target, stop: &Halt) -> Result<Frame, String> {
         ((rect[2] as f64 * x).floor() as u32).min(w),
         ((rect[3] as f64 * y).floor() as u32).min(h),
     ];
-    Frame::new(rgb, client, at)
+    let mut frame = Frame::new(rgb, client, at)?;
+    frame.paint_pending = waiting_for_list(t, &frame.rgb);
+    Ok(frame)
 }
 fn exposed(t: &Target, hit: &Hit) -> Result<POINT, String> {
     let [l, y, r, b] = hit.bounds;

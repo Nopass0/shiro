@@ -90,6 +90,7 @@ struct Session {
     queries: u32,
     stale: u32,
     rechecked: bool,
+    painting: Option<Instant>,
 }
 impl Session {
     fn new(win: Target, goal: String) -> Self {
@@ -111,6 +112,7 @@ impl Session {
             queries: 0,
             stale: 0,
             rechecked: false,
+            painting: None,
         }
     }
     fn recheck(&mut self, fresh: Arc<Frame>) {
@@ -131,6 +133,19 @@ impl Session {
             return;
         }
         self.frames = self.frames.saturating_add(1);
+        if self.hint && image.paint_pending {
+            self.painting.get_or_insert(image.at);
+            if self.waiting_for_paint() {
+                self.evidence = None;
+                self.texture = None;
+                let budget = Duration::from_millis((3 * u64::from(image.capture_ms)).min(350));
+                self.due = image.at + budget.max(Duration::from_millis(50));
+                self.latest = Some(image);
+                return;
+            }
+        } else {
+            self.painting = None;
+        }
         let identical = self
             .latest
             .as_ref()
@@ -160,7 +175,16 @@ impl Session {
         self.due = image.at + interval.max(budget);
         self.latest = Some(image);
     }
+    fn waiting_for_paint(&self) -> bool {
+        self.hint
+            && self
+                .painting
+                .is_some_and(|at| at.elapsed() < frame::PAINT_BUDGET)
+    }
     fn request(&mut self, seq: u64, stream: u64) -> Option<Value> {
+        if self.waiting_for_paint() {
+            return None;
+        }
         if self.pending.is_some() || self.evidence.is_some() || self.clicked.is_some() {
             return None;
         }
@@ -198,10 +222,11 @@ impl Session {
         } else {
             Answer::read(v, &self.goal, &request.image)
         };
-        if self
-            .latest
-            .as_ref()
-            .is_none_or(|latest| !request.image.same(latest, answer.bounds()))
+        if self.waiting_for_paint()
+            || self
+                .latest
+                .as_ref()
+                .is_none_or(|latest| !request.image.same(latest, answer.bounds()))
         {
             self.stale = self.stale.saturating_add(1);
             return Ok(());

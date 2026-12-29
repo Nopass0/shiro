@@ -238,11 +238,50 @@ pub(super) fn forbidden(s: &str) -> bool {
     .any(|w| v.contains(w))
 }
 
+pub(crate) const PAINT_BUDGET: std::time::Duration = std::time::Duration::from_millis(1400);
+
+/// Readiness probe for a large, visible list inside a classic dialog.
+/// Border pixels and solid fills are ignored. This is only a scheduling hint,
+/// never evidence for a target or a source of click coordinates.
+#[cfg(any(windows, test))]
+pub(crate) fn list_ink(rgb: &RgbImage, area: [u32; 4]) -> bool {
+    let [l, t, r, b] = area;
+    if r > rgb.width() || b > rgb.height() || r.saturating_sub(l) < 64 || b.saturating_sub(t) < 32 {
+        return false;
+    }
+    let mut marked = 0;
+    for y in t + 3..b - 3 {
+        let index = ((y as usize * rgb.width() as usize) + l as usize + 3) * 3;
+        let end = index + ((r - l - 6) as usize) * 3;
+        let row = &rgb.as_raw()[index..end];
+        let mut edges = 0;
+        let mut prev = row[1];
+        for pixel in row[3..].chunks_exact(3) {
+            let value = pixel[1];
+            if value.abs_diff(prev) >= 48 {
+                edges += 1;
+                if edges == 8 {
+                    break;
+                }
+            }
+            prev = value;
+        }
+        if edges >= 8 {
+            marked += 1;
+            if marked == 2 {
+                return true;
+            }
+        }
+    }
+    false
+}
+
 pub(crate) struct Frame {
     pub rgb: RgbImage,
     pub client: [u32; 4],
     pub at: Instant,
     pub capture_ms: u32,
+    pub paint_pending: bool,
 }
 impl Frame {
     pub fn new(rgb: RgbImage, client: [u32; 4], at: Instant) -> Result<Self, String> {
@@ -265,6 +304,7 @@ impl Frame {
             rgb,
             client,
             at,
+            paint_pending: false,
             capture_ms: at.elapsed().as_millis().min(u32::MAX as u128) as u32,
         })
     }
@@ -392,6 +432,9 @@ impl Answer {
             Some("field") => "Поле",
             Some("control-field") => "Поле ввода",
             Some("control-arrow") => "Стрелка",
+            Some("control-select") => "Стрелка списка",
+            Some("control-check") => "Флажок",
+            Some("control-radio") => "Переключатель",
             _ => return Self::Absent,
         };
         let Some(score) = value["confidence"]
@@ -412,7 +455,13 @@ impl Answer {
         if value["hint"] == true
             || matches!(
                 value["source"].as_str(),
-                Some("control-field" | "control-arrow")
+                Some(
+                    "control-field"
+                        | "control-arrow"
+                        | "control-select"
+                        | "control-check"
+                        | "control-radio"
+                )
             )
         {
             return Self::Blocked("Подсказки доступны только для просмотра.");

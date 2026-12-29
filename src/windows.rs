@@ -458,7 +458,13 @@ pub fn inspect(win: Target, pixels: bool, halt: Halt) -> Result<Snapshot, String
         s.focus = "protected".into();
         s.nodes.clear();
     } else if pixels {
-        match capture(&s.win).and_then(png) {
+        // Unavailable pixels may fall back to UIA. A mid-retry focus or
+        // protection change must invalidate the entire snapshot.
+        let captured = match capture(&s.win) {
+            Ok(frame) => png(stream::inspect_pixels(&s.win, &halt, frame)?),
+            Err(error) => Err(error),
+        };
+        match captured {
             Ok(data) => s.pixels = Some(data),
             Err(e) if s.nodes.is_empty() => return Err(e),
             Err(_) => {}
