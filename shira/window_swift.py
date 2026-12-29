@@ -339,3 +339,54 @@ class SwiftLens(WindowLens):
                 view = Observation(view.views + extra, True, view.stripes)
         check(cancel)
         return Frame(view, gray, self.reader, self.ink, cancel)
+
+
+def allow_preview(view, target, answer):
+    """Veto contradictory numbers and distinct occurrences inside longer lines.
+
+    This is a post-evaluation safeguard for the camera UI. It may only
+    withdraw a proposal. Neither reading nor location is repaired.
+    """
+    import re
+
+    if answer is None or not view.complete:
+        return False
+    # Apply the existing digit veto symmetrically to the rectified views.
+    if digits(target) and len(view.views) > 2:
+        rectified = Observation(view.views[2:], True)
+        if verified(answer, target, rectified) is None:
+            return False
+    literal = re.compile(r"(?<!\w)" + re.escape(canonical(target)) + r"(?!\w)")
+    for group in view.views:
+        for item in group:
+            if item[5] < 0.58:
+                continue
+            text = canonical(item[4])
+            matches = literal.findall(text)
+            if not matches:
+                continue
+            if len(matches) > 1:
+                return False
+            if same(item, answer.box):
+                continue
+            # A full line can enclose an aligned substring at the *same*
+            # visual site. Its size by itself does not constitute a repeat.
+            x = (answer.box[0] + answer.box[2]) * 0.5
+            y = (answer.box[1] + answer.box[3]) * 0.5
+            if not item[0] <= x <= item[2] or not item[1] <= y <= item[3]:
+                return False
+    return True
+
+
+class PreviewLens(SwiftLens):
+    """Read-only preview with additional post-evaluation abstentions."""
+
+    def locate(self, frame, query, cancel=lambda: False):
+        if not supported(query):
+            return None
+        view = self.observe(frame, cancel)
+        answer = view.search(query)
+        if not allow_preview(view.base, query, answer):
+            answer = None
+        check(cancel)
+        return answer

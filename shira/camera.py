@@ -175,7 +175,8 @@ class Camera:
 
     def _whole_frame(self, packet, cancel):
         from .quick_ocr import check
-        from .window_lens import WindowLens, supported
+        from .window_lens import supported
+        from .window_swift import PreviewLens
 
         check(cancel)
         if (
@@ -203,7 +204,7 @@ class Camera:
         frame = unpack(packet)
         check(cancel)
         if self.lens is None:
-            self.lens = WindowLens(self.models)
+            self.lens = PreviewLens(self.models)
         hit = self.lens.locate(frame, target, cancel)
         check(cancel)
         objects = []

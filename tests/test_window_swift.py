@@ -237,3 +237,39 @@ def test_short_fuzzy_word_inside_another_word_is_not_a_button():
         assert verified(answer, "Send", view, retry=True) is None
     view = Observation(([],), True, (yes, yes, yes, yes))
     assert verified(answer, "Send", view, retry=True) is answer
+
+
+def test_explicit_preview_can_only_withdraw_after_new_contradictory_evidence():
+    from shira.window_lens import LensHit, Observation
+    from shira.window_swift import allow_preview
+
+    exact = LensHit((0.11, 0.21, 0.31, 0.28), "рейс 295", 0.99, True)
+    site = (*exact.box, exact.text, 0.99)
+    conflict = (*exact.box, "рейс 296", 0.997)
+    query = "Рейс 295"
+    assert not allow_preview(
+        Observation(([site], [site], [conflict], [conflict]), True), query, exact
+    )
+    repeated = (*site[:4], "рейс 295 рейс 295", 0.98)
+    other = (0.11, 0.61, 0.4, 0.71, "ранний рейс 295, вечерний рейс 793", 0.98)
+    for row in (repeated, other):
+        assert not allow_preview(Observation(([site], [row]), True), query, exact)
+    suffix = (*other[:4], "Рейс 2951", 0.98)
+    larger = (0.03, 0.18, 0.81, 0.33, "Рейс 295 забронирован", 0.98)
+    assert allow_preview(Observation(([site], [suffix], [larger]), True), query, exact)
+    assert not allow_preview(Observation(([site],), False), query, exact)
+    assert not allow_preview(Observation(([site],), True), query, None)
+
+
+def test_single_digit_never_opens_camera_decoder_and_any_new_duplicate_withdraws():
+    from shira.window_lens import LensHit, Observation
+    from shira.window_swift import PreviewLens, allow_preview
+
+    engine = object.__new__(PreviewLens)
+    assert engine.locate(None, "8") is None
+    answer = LensHit((0.23, 0.36, 0.45, 0.44), "50x", 0.93, True)
+    item = (*answer.box, "50x", 0.92)
+    second = (0.03, 0.70, 0.22, 0.84, "50x 12x", 0.88)
+    assert not allow_preview(
+        Observation(([item], [item], [second]), True), "50x", answer
+    )
