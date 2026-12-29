@@ -748,6 +748,8 @@ def _speech_fixture(monkeypatch):
     monkeypatch.setattr(pack, "VOICE_GESTURES", pack.digest(voice))
     gesture = put("models/voice_reactions.npz", b"reaction")
     monkeypatch.setattr(pack, "VOICE_REACTIONS", pack.digest(gesture))
+    stress = put("models/voice_stress.bin", b"stress")
+    monkeypatch.setattr(pack, "VOICE_STRESS", pack.digest(stress))
     diction = put("models/voice_diction.npz", b"diction")
     monkeypatch.setattr(pack, "VOICE_DICTION", pack.digest(diction))
     dialogue = put("models/voice_dialogue.npz", b"link")
@@ -767,6 +769,7 @@ def test_streaming_speech_graphs_and_profile_are_pinned(project, monkeypatch):
     assert Path("out/base/voice_profile.npz").read_bytes() == b"timing"
     assert Path("out/base/voice_reactions.npz").read_bytes() == b"reaction"
     assert Path("out/base/voice_expression.npz").read_bytes() == b"intonation"
+    assert Path("out/base/voice_stress.bin").read_bytes() == b"stress"
     assert Path("out/base/voice_diction.npz").read_bytes() == b"diction"
     assert Path("out/base/voice_dialogue.npz").read_bytes() == b"link"
     manifest = json.loads(Path("out", pack.INPUTS).read_text())

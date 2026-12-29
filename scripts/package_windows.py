@@ -67,6 +67,7 @@ MEL = {
 VOICE_GESTURES = "73d408e4d28f94ab004df8fb566d45bf23f72f3dba773c7a8febdc17eeed4ae6"
 VOICE_EXPRESSION = "d9dc950bb59aff49796a7383803c795a5000beb7e71081eb33afeeb57745c822"
 VOICE_REACTIONS = "4f532db2e7edb9306c3924a7fd05442922eab3ae5829d807129422574192153b"
+VOICE_STRESS = "4b665e30b5e8336cb10447acb5af66627987933f3efd394c052f73e771fb92e1"
 VOICE_DICTION = "3378f4941e153beae5777f17b17b0b1ecfe8a449ab044f83fd72de84ae11df45"
 VOICE_DIALOGUE = "40958c291a58fd3350094b070665f862fa9f77c8645f84ba9c316ba40eea7b9b"
 VOICE_PROFILE = "99ddccdc2873320a8400687f03bfaeccd8d0efe27e4f8ab5983bb366a1578ea3"
@@ -384,6 +385,7 @@ def modules(pkg, nano):
         "window_control",
         "window_select",
         "window_address",
+        "window_paper",
         "window_box",
         "window_units",
         "window_locale",
@@ -514,6 +516,12 @@ def live_voice(pkg, folder):
         Path("models/voice_profile.npz"),
         "base/voice_profile.npz",
         expected=VOICE_PROFILE,
+        weight=True,
+    )
+    pkg.copy(
+        Path("models/voice_stress.bin"),
+        "base/voice_stress.bin",
+        expected=VOICE_STRESS,
         weight=True,
     )
     pkg.copy(
