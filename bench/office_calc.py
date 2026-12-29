@@ -9,6 +9,7 @@ import json
 import os
 import random
 import select
+import shutil
 import subprocess
 import tempfile
 import time
@@ -43,11 +44,17 @@ def header_hashes(folder):
 
 
 def build(directory, headers):
-    dest = directory / "office-calc"
+    windows = os.name == "nt"
+    dest = directory / ("office-calc.exe" if windows else "office-calc")
+    compiler = (
+        shutil.which("x86_64-w64-mingw32-g++") if windows else None
+    ) or shutil.which("g++")
+    if not compiler:
+        raise RuntimeError("Нужен g++ с поддержкой C++17.")
     source = Path(__file__).with_suffix(".cpp")
     subprocess.run(
         [
-            "g++",
+            compiler,
             "-std=c++17",
             "-Wall",
             "-Wextra",
@@ -55,7 +62,7 @@ def build(directory, headers):
             "-I",
             str(headers),
             str(source),
-            "-ldl",
+            *(["-static", "-municode"] if windows else ["-ldl"]),
             "-o",
             str(dest),
         ],
@@ -63,6 +70,27 @@ def build(directory, headers):
         timeout=120,
     )
     return dest
+
+
+def await_data(stream, stop):
+    if os.name != "nt":
+        return bool(select.select([stream], [], [], max(0, stop - time.monotonic()))[0])
+    # В Windows select работает только с сокетами. Канал у этого процесса
+    # анонимный, с одним читателем. В общий ввод Windows не обращаемся.
+    import ctypes
+    import msvcrt
+    from ctypes import wintypes
+
+    pipe = wintypes.HANDLE(msvcrt.get_osfhandle(stream))
+    available = wintypes.DWORD()
+    peek = ctypes.windll.kernel32.PeekNamedPipe
+    while time.monotonic() < stop:
+        if not peek(pipe, None, 0, None, ctypes.byref(available), None):
+            raise RuntimeError("Закрылся канал процесса Calc.")
+        if available.value:
+            return True
+        time.sleep(0.001)
+    return False
 
 
 @dataclass
@@ -80,10 +108,7 @@ class Calc:
         buffer = bytearray()
         stream = self.process.stdout.fileno()
         while len(buffer) < count:
-            ready, _, _ = select.select(
-                [stream], [], [], max(0, stop - time.monotonic())
-            )
-            if not ready:
+            if not await_data(stream, stop):
                 raise RuntimeError("Истекло время ответа Calc.")
             chunk = os.read(stream, count - len(buffer))
             if not chunk:
@@ -173,7 +198,12 @@ def isolated(program, headers):
     cv2.setNumThreads(1)
     program = program.resolve(strict=True)
     headers = headers.resolve(strict=True)
-    if not (program / "libsofficeapp.so").is_file():
+    names = (
+        ("mergedlo.dll", "sofficeapp.dll")
+        if os.name == "nt"
+        else ("libsofficeapp.so", "libmergedlo.so")
+    )
+    if not any((program / name).is_file() for name in names):
         raise ValueError("Укажи каталог program установленной LibreOffice.")
     with tempfile.TemporaryDirectory(prefix="office-calc-") as directory:
         root = Path(directory).resolve()
@@ -187,8 +217,29 @@ def isolated(program, headers):
             "SAL_USE_VCLPLUGIN": "svp",
             "LD_LIBRARY_PATH": str(program),
         }
+        if os.name == "nt":
+            system = Path(os.environ["SystemRoot"])
+            local = root / "Local"
+            roaming = root / "Roaming"
+            local.mkdir()
+            roaming.mkdir()
+            env = {
+                "SystemRoot": str(system),
+                "WINDIR": str(system),
+                "PATH": os.pathsep.join(
+                    map(str, (program, system / "System32", system))
+                ),
+                "TEMP": str(root),
+                "TMP": str(root),
+                "USERPROFILE": str(root),
+                "APPDATA": str(roaming),
+                "LOCALAPPDATA": str(local),
+                "OMP_NUM_THREADS": "1",
+                "SAL_DISABLESKIA": "1",
+            }
         with subprocess.Popen(
             [str(exe), str(program)],
+            creationflags=subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0,
             cwd=root,
             env=env,
             stdin=subprocess.PIPE,

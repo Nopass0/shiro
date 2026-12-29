@@ -1,0 +1,71 @@
+name: Shiro LibreOffice Calc lab
+on:
+  workflow_dispatch:
+    inputs:
+      suite:
+        description: 'Run the isolated LibreOfficeKit experiment on generated XLSX'
+        type: choice
+        required: true
+        default: pilot
+        options:
+          - pilot
+          - full
+
+permissions:
+  contents: read
+
+env:
+  PYTHONUTF8: '1'
+  OMP_NUM_THREADS: '1'
+  OPENBLAS_NUM_THREADS: '1'
+  MKL_NUM_THREADS: '1'
+
+jobs:
+  calc:
+    runs-on: windows-2025
+    timeout-minutes: 25
+    name: Calc visual input on Windows
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - name: Prepare CPU inference and read-only MSI support
+        shell: pwsh
+        run: |
+          Get-CimInstance Win32_OperatingSystem | Select-Object Caption,Version,OSArchitecture
+          g++ --version
+          python -m pip install --only-binary=:all: numpy==2.2.6 onnxruntime==1.24.4 opencv-python-headless==4.12.0.88 pillow==11.3.0
+          if ($LASTEXITCODE -ne 0) { throw 'CPU dependency installation failed.' }
+          $deps = Join-Path $env:RUNNER_TEMP 'calc-olefile.txt'
+          'olefile==0.47 --hash=sha256:543c7da2a7adadf21214938bb79c83ea12b473a4b6ee4ad4bf854e7715e13d1f' | Set-Content -Encoding ascii -LiteralPath $deps
+          python -m pip install --no-deps --only-binary=:all: --require-hashes -r $deps
+      - name: Validate the official MSI and headers, extract to temporary storage
+        shell: pwsh
+        run: ./bench/office_calc_prepare.ps1
+      - name: Collect labelled examples from separate training books
+        if: inputs.suite == 'pilot'
+        shell: pwsh
+        run: |
+          python -B -u -m bench.office_calc --program "$env:CALC_PROGRAM" --headers "$env:CALC_HEADERS" --collect staging/calc/calibration --seed 20513215 --count 65
+      - name: Read the worksheet, click cells, type totals and check saved values
+        shell: pwsh
+        env:
+          CALC_SUITE: ${{ inputs.suite }}
+        run: |
+          $count = if ($env:CALC_SUITE -eq 'pilot') { 6 } else { 60 }
+          $seed = if ($env:CALC_SUITE -eq 'pilot') { 451167 } else { 41932377 }
+          python -B -u -m bench.office_calc_eval --program "$env:CALC_PROGRAM" --headers "$env:CALC_HEADERS" --transfer --record staging/calc/records --out staging/calc/result.json --seed $seed --count $count
+      - name: Keep only generated pages, values and measurements
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: shiro-calc-${{ inputs.suite }}
+          path: |
+            staging/calc/**/*.png
+            staging/calc/**/*.json
+            staging/calc/**/*.xlsx
+          retention-days: 2
+          if-no-files-found: warn

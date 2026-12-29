@@ -1,5 +1,14 @@
 // Только изолированная проверка Calc. Доступ к книге через отрисовку
 // и события мыши и клавиатуры. Координаты и цифры выбирает внешний агент.
+#ifdef _WIN32
+#define NOMINMAX 1
+#ifndef _WIN32_WINNT
+#define _WIN32_WINNT 0x0A00
+#endif
+#include <fcntl.h>
+#include <io.h>
+#endif
+#include <cassert>
 #define LOK_USE_UNSTABLE_API 1
 #include <LibreOfficeKitInit.h>
 #include <LibreOfficeKitEnums.h>
@@ -25,8 +34,13 @@ static void require(bool ok) {
 }
 
 static std::string url(const fs::path &path) {
-    auto raw = fs::absolute(path).generic_string();
+    auto raw = fs::absolute(path).generic_u8string();
     std::string output = "file://";
+#ifdef _WIN32
+    require(raw.size() > 3 && raw[1] == ':' && raw[2] == '/');
+    output += "/" + raw.substr(0, 2);
+    raw.erase(0, 2);
+#endif
     const char *alphabet = "0123456789ABCDEF";
     for (unsigned char c : raw) {
         if (std::isalnum(c) || c == '/' || c == '-' || c == '_' || c == '.') {
@@ -147,10 +161,21 @@ static void run(const char *program) {
     }
 }
 
+#ifdef _WIN32
+int wmain(int argc, wchar_t **argv) {
+#else
 int main(int argc, char **argv) {
+#endif
     try {
         require(argc == 2 && fs::path(argv[1]).is_absolute());
-        run(argv[1]);
+#ifdef _WIN32
+        require(_setmode(_fileno(stdin), _O_BINARY) != -1);
+        require(_setmode(_fileno(stdout), _O_BINARY) != -1);
+        SetErrorMode(SEM_FAILCRITICALERRORS | SEM_NOGPFAULTERRORBOX | SEM_NOOPENFILEERRORBOX);
+        require(SetDefaultDllDirectories(LOAD_LIBRARY_SEARCH_SYSTEM32 | LOAD_LIBRARY_SEARCH_USER_DIRS));
+        require(AddDllDirectory(argv[1]) != nullptr);
+#endif
+        run(fs::path(argv[1]).u8string().c_str());
         return 0;
     } catch (const std::exception &error) {
         std::cerr << error.what() << std::endl;
