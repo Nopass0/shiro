@@ -42,26 +42,59 @@ SENTENCES = [
 ]
 
 
+INTERNAL = [
+    ("neutral", "Вот какую страницу я открыла. Посмотри на вторую строчку."),
+    ("curious", "Ты помнишь, какой документ я открыла? Я забыла."),
+    ("serious", "Вот файл, который я открыла. Он пустой."),
+    ("playful", "А угадай, что я открыла? Подскажу, это игра."),
+    ("focused", "Посмотри на карту, которую я открыла. Видишь мост?"),
+    ("neutral", "Ты видишь, что я открыла? Внизу список."),
+    ("calm", "Именно это окно я открыла. Давай посмотрим ещё раз."),
+    ("joy", "Наконец я открыла! Полчаса уже пытаюсь."),
+    ("serious", "Смотри, какую папку я открыла. Она чужая."),
+    ("curious", "А ты видел, какую карту я открыла? Как её зовут?"),
+    ("neutral", "Вот две таблицы, которые я открыла. У них разные даты."),
+    ("focused", "Сколько окон я открыла? У меня получилось пять."),
+    ("playful", "Интересно, что же я открыла? Это сюрприз."),
+    ("neutral", "Проверь адрес, который я открыла. Тут пропущена буква."),
+    ("calm", "Это не то письмо, которое я открыла. Нужное ниже."),
+    ("curious", "Видишь, сколько ссылок я открыла? Их уже десять."),
+    ("neutral", "Я выбрала ролик, который я открыла. Он короткий."),
+    ("serious", "Ты уверен, что это я открыла? Я не помню."),
+    ("focused", "Проверь, какую версию я открыла. Вверху номер."),
+    ("neutral", "Уже не помню, сколько их я открыла. Надо посчитать."),
+]
+
+
+class SegmentOnly(Clusters):
+    """The version that protected the last sentence of a segment only."""
+
+    protect_internal = False
+
+
 def run(args):
+    examples = INTERNAL if args.internal else SENTENCES
     checked = verified_count(
-        [(str(i), t) for i, (_, t) in enumerate(SENTENCES)],
+        [(str(i), t) for i, (_, t) in enumerate(examples)],
         args.source,
         args.source / "cl15/report.json",
     )
     known = {canonical(t) for lines in DATA.values() for t in lines} | {
         canonical(t) for lines in CHECK.values() for _, t in lines
     }
-    if {canonical(t) for _, t in SENTENCES} & known:
+    if {canonical(t) for _, t in examples} & known:
         raise ValueError("repeated test prompt")
     v = active(args.base, args.models)
+    v.questions = False
     path = args.models / "voice_clusters.npz"
-    original = InitialClusters.load(path, v.identity)
+    before = SegmentOnly if args.internal else InitialClusters
+    original = before.load(path, v.identity)
     final = Clusters.load(path, v.identity)
     if original is None or final is None:
         raise ValueError("matched cluster profiles required")
     prompts = [
         ("check", f"q{i}", "открыла", t, {"style": s, "rate": 1.0, "expression": None})
-        for i, (s, t) in enumerate(SENTENCES)
+        for i, (s, t) in enumerate(examples)
     ]
 
     def toggle(enabled):
@@ -72,7 +105,8 @@ def run(args):
         "source": v.identity,
         "profile": digest(path),
         "training_rows_checked": checked,
-        "notes": "One known phrase ending in 24 previously unseen contexts. Same trained checkpoint, different placement of the learned residual. ASR onset padding is for diagnosis only.",
+        "notes": "One known verb in new contexts. Same trained checkpoint, different placement of the learned residual. ASR onset padding is for diagnosis only.",
+        "position": "within segment" if args.internal else "end of segment",
         **result,
     }
     args.report.parent.mkdir(parents=True, exist_ok=True)
@@ -88,8 +122,13 @@ def main():
     p.add_argument("--source", type=Path, default=ROOT)
     p.add_argument("--base", type=Path, default=BASE)
     p.add_argument("--models", type=Path, default=Path("models"))
-    p.add_argument("--report", type=Path, default=Path("reports/voice_terminal.json"))
-    run(p.parse_args())
+    p.add_argument("--internal", action="store_true")
+    p.add_argument("--report", type=Path)
+    args = p.parse_args()
+    if not args.report:
+        name = "voice_internal" if args.internal else "voice_terminal"
+        args.report = Path("reports") / (name + ".json")
+    run(args)
 
 
 if __name__ == "__main__":

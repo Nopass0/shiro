@@ -34,11 +34,28 @@ class Clusters(WordResidual):
     # «Я открыла …» was recorded only before a following word. At the end
     # of a segment its final consonant and vowel need the base release.
     protect_end = True
+    protect_internal = True
+
+    def _closing(self, key, pos, plain):
+        if key != "открыла" or not self.protect_end:
+            return False
+        if pos.stop + 1 >= len(plain):
+            return True
+        # In «что я открыла? Вот…» an all-word residual weakens the [t]
+        # into a gap. Preserve the original rendering of isolated «Я открыла?»
+        # and cases followed by a word or comma.
+        return (
+            self.protect_internal
+            and plain[pos.stop] in "?!."
+            and pos.start > 3
+            and plain[pos.start - 4] not in ".!?"
+        )
 
     def encode(self, text, x):
         out = x
+        plain = text.replace("+", "")
         for key, pos, block in locate(text):
-            if self.protect_end and key == "открыла" and pos.stop + 1 >= x.shape[1]:
+            if self._closing(key, pos, plain):
                 continue
             if out is x:
                 out = x.copy()
@@ -54,6 +71,7 @@ class Clusters(WordResidual):
 
     def timing(self, text, spans, rate):
         out = spans
+        plain = text.replace("+", "")
         scale = rate / 1.09
         for key, pos, block in locate(text):
             if out is spans:
@@ -66,7 +84,7 @@ class Clusters(WordResidual):
                     out[4] = max(out[4], round(5 * scale))
                 continue
             if key == "открыла":
-                if self.protect_end and pos.stop + 1 >= len(spans):
+                if self._closing(key, pos, plain):
                     # Keep the duration of «рыла» and the punctuation as
                     # predicted. Limit the correction to «я отк».
                     out[pos.start - 2 : pos.start + 3] = np.rint(

@@ -16,7 +16,7 @@ from bench.voice_clusters_fit import short_onset
 from bench.voice_diction_data import PROMPTS
 from bench.voice_emphasis import active
 from bench.voice_release_data import CUES
-from bench.voice_terminal import SENTENCES
+from bench.voice_terminal import INTERNAL, SENTENCES, SegmentOnly
 from shira.mel_clusters import VERSION, WORDS, Clusters, locate
 from shira.mel_emphasis import SOURCE
 from shira.mel_release import Release
@@ -131,6 +131,44 @@ def test_nonterminal_readings_keep_the_learned_word_profile():
         final.timing(text, d, 1.09), original.timing(text, d, 1.09)
     )
     assert len({canonical(t) for _, t in SENTENCES}) == len(SENTENCES) == 24
+
+
+@pytest.mark.parametrize("mark", (".", "!", "?"))
+def test_closed_internal_question_retains_dental(mark):
+    final = Clusters.load(FILE, SOURCE)
+    legacy = SegmentOnly.load(FILE, SOURCE)
+    text = "вот что я откр+ыла" + mark + " погляд+и."
+    n = len(text.replace("+", ""))
+    x = np.zeros((1, n, 256), "f")
+    d = np.full(n, 3, "i8")
+    assert final.encode(text, x) is x
+    assert legacy.encode(text, x) is not x
+    y = final.timing(text, d, 1.09)
+    start = text.index("я ")
+    assert y[start : start + 5].tolist() == [10, 2, 7, 8, 7]
+    np.testing.assert_array_equal(y[start + 5 :], d[start + 5 :])
+    assert len({canonical(t) for _, t in INTERNAL + SENTENCES}) == 44
+
+
+@pytest.mark.parametrize(
+    "text",
+    (
+        "я откр+ыла? ещё раз.",
+        "ты здесь? я откр+ыла. смотри.",
+        "вот что я откр+ыла, смотри.",
+    ),
+)
+def test_short_override_and_comma_still_use_the_word_profile(text):
+    final = Clusters.load(FILE, SOURCE)
+    legacy = SegmentOnly.load(FILE, SOURCE)
+    n = len(text.replace("+", ""))
+    x = np.zeros((1, n, 256), "f")
+    d = np.full(n, 3, "i8")
+    assert final.encode(text, x) is not x
+    np.testing.assert_array_equal(final.encode(text, x), legacy.encode(text, x))
+    np.testing.assert_array_equal(
+        final.timing(text, d, 1.09), legacy.timing(text, d, 1.09)
+    )
 
 
 @pytest.mark.skipif(
