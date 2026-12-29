@@ -116,7 +116,7 @@ def ms(start):
 
 
 def should_inject(task):
-    return task.mode in ("typo", "transfer")
+    return task.mode in ("typo", "transfer", "route")
 
 
 def record(path, raw):
@@ -125,7 +125,7 @@ def record(path, raw):
             stream.write(raw)
 
 
-def evaluate(app, planner, task, dest=None):
+def interact(app, planner, task, dest=None):
     """Из среды к визуальному агенту идут только BGR-кадры и названия колонок."""
     if dest is not None:
         dest.mkdir(parents=True, exist_ok=False)
@@ -188,9 +188,16 @@ def evaluate(app, planner, task, dest=None):
         reason = "Превышен лимит действий."
     saved = app.save()
     elapsed = ms(start)
-    actual = imported(saved)
     if dest is not None:
         record(dest / "Результат.xlsx", saved)
+    return agent, commands, ticks, injected, reason, extra_frames, elapsed, saved
+
+
+def evaluate(app, planner, task, dest=None):
+    agent, commands, ticks, injected, reason, extra_frames, elapsed, saved = interact(
+        app, planner, task, dest
+    )
+    actual = imported(saved)
     actions = Counter(item["action"] for item in commands)
     edits = task.edits + int(should_inject(task))
     if task.mode == "missing_data":
@@ -208,6 +215,7 @@ def evaluate(app, planner, task, dest=None):
     success &= actual == task.expected and actions["click"] == actions["type"] == edits
     stats = {
         "seed": task.seed,
+        "os": platform.system(),
         "mode": task.mode,
         "scale": task.scale,
         "order": task.order,

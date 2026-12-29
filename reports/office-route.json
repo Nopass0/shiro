@@ -1,0 +1,175 @@
+{
+  "scope": "Повтор трёх уже известных учебных заданий с передачей книги между Chromium и Calc. Локальное сохранение и проверка EML. Запись без системного ввода или отправки почты. Полное время включает запуск браузера, компиляцию моста и открытие Calc, без загрузки моделей и генерации почты.",
+  "checked_frames": 177,
+  "input_actions": 168,
+  "cases": [
+    {
+      "scope": "Отдельная учебная вкладка и процесс LibreOfficeKit. Выбор процесса задан сценарием. Исправление через координаты и клавиши. Реального почтового аккаунта и отправки нет.",
+      "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+      "seed": 576983278,
+      "width": 1280,
+      "height": 800,
+      "delay_ms": 150,
+      "ok": true,
+      "browser": "Chrome/156.0.8078.79",
+      "calc": {
+        "ProductName": "LibreOfficeDev",
+        "ProductVersion": "26.8",
+        "ProductExtension": ".0.0.alpha0",
+        "BuildId": "2c87e51eeaa2b413ff4ae097b2705eea1995d8e5"
+      },
+      "after_browser_step": 28,
+      "book_sha256": "12023f4d264b19da8d43d3363dc478ae29ac2c6e2efa10412005c28266026308",
+      "observed": [
+        58,
+        1546,
+        707876
+      ],
+      "calc_steps": 9,
+      "calc_corrections": 1,
+      "calc_sha256": "caf2acf444fd2012ed39eb59abb81da03db902c6804d6a6bf8f56ea775c890e5",
+      "base_checks": {
+        "search": true,
+        "sort": true,
+        "edition": true,
+        "repair": true,
+        "sources": true,
+        "criteria": true,
+        "book": true,
+        "document": true,
+        "reply": true,
+        "attachments": true
+      },
+      "checks": {
+        "base": true,
+        "typed": true,
+        "xlsx": true,
+        "download": true,
+        "reply": true,
+        "attachments": true
+      },
+      "draft_sha256": "ba7092b270ed203142204b749cd3d99022fd1b0b737f4f49ca8832246faf8f65",
+      "browser_actions": {
+        "click": 35,
+        "type": 6,
+        "scroll": 5
+      },
+      "browser_frames": 47,
+      "policy_stop": "end of learned route",
+      "wall_ms": 24655.639,
+      "scale": 10
+    },
+    {
+      "scope": "Отдельная учебная вкладка и процесс LibreOfficeKit. Выбор процесса задан сценарием. Исправление через координаты и клавиши. Реального почтового аккаунта и отправки нет.",
+      "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+      "seed": 21407081,
+      "width": 1430,
+      "height": 834,
+      "delay_ms": 150,
+      "ok": true,
+      "browser": "Chrome/156.0.8078.79",
+      "calc": {
+        "ProductName": "LibreOfficeDev",
+        "ProductVersion": "26.8",
+        "ProductExtension": ".0.0.alpha0",
+        "BuildId": "2c87e51eeaa2b413ff4ae097b2705eea1995d8e5"
+      },
+      "after_browser_step": 31,
+      "book_sha256": "6dbdb7b8bbb23c60acd1aeb40efbe08b295d8b1bb09641365462e2ea8341de94",
+      "observed": [
+        57,
+        1495,
+        685698
+      ],
+      "calc_steps": 9,
+      "calc_corrections": 1,
+      "calc_sha256": "a866be9d9a971c497d1c9b0e95fa3a5e57e5f0a089ab276a7efdbd083e456f8c",
+      "base_checks": {
+        "search": true,
+        "sort": true,
+        "edition": true,
+        "repair": true,
+        "sources": true,
+        "criteria": true,
+        "book": true,
+        "document": true,
+        "reply": true,
+        "attachments": true
+      },
+      "checks": {
+        "base": true,
+        "typed": true,
+        "xlsx": true,
+        "download": true,
+        "reply": true,
+        "attachments": true
+      },
+      "draft_sha256": "d478f2cd314a53c1000e8bd8fc8bd0b7247c7b3b8fea398f6ab799612d458d43",
+      "browser_actions": {
+        "click": 35,
+        "type": 6,
+        "scroll": 8
+      },
+      "browser_frames": 50,
+      "policy_stop": "end of learned route",
+      "wall_ms": 26104.598,
+      "scale": 11
+    },
+    {
+      "scope": "Отдельная учебная вкладка и процесс LibreOfficeKit. Выбор процесса задан сценарием. Исправление через координаты и клавиши. Реального почтового аккаунта и отправки нет.",
+      "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+      "seed": 16752611,
+      "width": 1150,
+      "height": 744,
+      "delay_ms": 150,
+      "ok": true,
+      "browser": "Chrome/156.0.8078.79",
+      "calc": {
+        "ProductName": "LibreOfficeDev",
+        "ProductVersion": "26.8",
+        "ProductExtension": ".0.0.alpha0",
+        "BuildId": "2c87e51eeaa2b413ff4ae097b2705eea1995d8e5"
+      },
+      "after_browser_step": 31,
+      "book_sha256": "99a02d6f52523625040c86af91b1ff58424fc31787eadaf576c6991e0f3c78eb",
+      "observed": [
+        63,
+        1562,
+        617960
+      ],
+      "calc_steps": 9,
+      "calc_corrections": 1,
+      "calc_sha256": "f8e5421edaad191cdbae08c87f2657dc4f4f91173d592f5b1bf105964b9d78b7",
+      "base_checks": {
+        "search": true,
+        "sort": true,
+        "edition": true,
+        "repair": true,
+        "sources": true,
+        "criteria": true,
+        "book": true,
+        "document": true,
+        "reply": true,
+        "attachments": true
+      },
+      "checks": {
+        "base": true,
+        "typed": true,
+        "xlsx": true,
+        "download": true,
+        "reply": true,
+        "attachments": true
+      },
+      "draft_sha256": "a312b3c4ea2be5167dfb974e29e29fd6b9d31ba03ca5bef9d78fed3e0a1d62c9",
+      "browser_actions": {
+        "click": 35,
+        "type": 6,
+        "scroll": 8
+      },
+      "browser_frames": 50,
+      "policy_stop": "end of learned route",
+      "wall_ms": 25605.675,
+      "scale": 12
+    }
+  ]
+}

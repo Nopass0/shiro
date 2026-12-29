@@ -15,6 +15,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 from bench.office_calc import imported
 from bench.office_calc_eval import change, generated, should_inject
+from bench.office_portable import matches_book
 from shira.calc_plan import Agent, Planner, Unreadable
 from shira.calc_read import Grid
 
@@ -26,6 +27,7 @@ LIGHT = "#EFF5F8"
 FONT = Path("assets/fonts")
 NAMES = {
     "transfer": "Исправление ввода",
+    "route": "Проверка книги из браузера",
     "typo": "Исправление ввода",
     "partial": "Только указанные столбцы",
     "wrong": "Переставленные столбцы",
@@ -41,7 +43,7 @@ def check(folder, planner):
         raise ValueError("В записи есть несовпадение с эталоном.")
     with tempfile.TemporaryDirectory(prefix="calc-control-") as root:
         task = generated(Path(root), result["seed"], result["mode"], result["scale"])
-    if (folder / "Исходный.xlsx").read_bytes() != task.source:
+    if not matches_book((folder / "Исходный.xlsx").read_bytes(), task.source):
         raise ValueError("Проверь исходный учебный файл.")
     saved = (folder / "Результат.xlsx").read_bytes()
     if (
@@ -49,6 +51,10 @@ def check(folder, planner):
         or imported(saved) != task.expected
     ):
         raise ValueError("Проверь сохранённый XLSX.")
+    return result, replay(folder, planner, task, result)
+
+
+def replay(folder, planner, task, result):
     actor = Agent(planner, task.requested)
     injected = False
     frames = []
@@ -89,7 +95,7 @@ def check(folder, planner):
         or actor.corrections != int(should_inject(task))
     ):
         raise ValueError("Незавершённая запись.")
-    return result, frames
+    return frames
 
 
 def number(n):
@@ -226,19 +232,15 @@ def draw_frame(result, frame, i, number, total):
     draw.text((48, 773), message, fill=INK, font=font(26))
     draw.text(
         (48, 846),
-        "Замедленный повтор  ·  Linux, LibreOfficeKit  ·  Снимки листа из Calc. Рамка и точка щелчка добавлены для показа.",
+        f"Повтор по кадрам  ·  {result.get('os', 'Linux')}, LibreOfficeKit  ·  Снимки листа из Calc. Рамка и точка щелчка добавлены для показа.",
         fill="#52687B",
         font=font(20),
     )
     return canvas, hold
 
 
-def render(paths, dest, save, archive):
-    if dest.exists() or (archive and archive.exists()):
-        raise FileExistsError("Выбери новое имя для записи.")
-    planner = Planner()
-    verified = [check(folder, planner) for folder in paths]
-    args = [
+def encoding(dest):
+    return [
         "ffmpeg",
         "-n",
         "-v",
@@ -270,6 +272,14 @@ def render(paths, dest, save, archive):
         "+faststart",
         str(dest),
     ]
+
+
+def render(paths, dest, save, archive):
+    if dest.exists() or (archive and archive.exists()):
+        raise FileExistsError("Выбери новое имя для записи.")
+    planner = Planner()
+    verified = [check(folder, planner) for folder in paths]
+    args = encoding(dest)
     with subprocess.Popen(args, stdin=subprocess.PIPE) as worker:
         for index, (result, frames) in enumerate(verified, 1):
             for i, frame in enumerate(frames):

@@ -35,6 +35,7 @@ class Plan:
     edits: tuple[Edit, ...]
     rows: int
     headers: tuple[str, ...]
+    observed: tuple[int | None, ...] = ()
 
 
 class Planner:
@@ -101,6 +102,7 @@ class Planner:
             tuple(edits[name] for name in requested if name in edits),
             last - 1,
             headers,
+            tuple(values[last - 1 :: last]),
         )
 
 
