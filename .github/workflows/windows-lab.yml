@@ -124,7 +124,7 @@ jobs:
         run: python -B -u -m bench.window_dialog examples --out staging/control
       - name: Read pixels and dispatch local mouse and text messages to the test dialogs
         if: inputs.suite != 'examples'
-        run: python -B -u -m bench.window_dialog native --out staging/control --count 16
+        run: python -B -u -m bench.window_dialog native --out staging/control --fresh --count 24
       - name: Save the generated dialogs and their measurements
         if: always()
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
