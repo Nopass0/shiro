@@ -1,0 +1,569 @@
+{
+  "split": "development",
+  "photographs": 15,
+  "angled": 6,
+  "protocol": "Static Open Images. Real captions scored in original source pixels. Projected cells and headers are simulated. No live device, input or click. First two modes require a unique ranked PP-OCR match. Compact uses two CTC scales and PP-OCR confirmation. Repeat adds a strict fallback, refusing detected duplicates.",
+  "times": "One CPU thread, initialized models. Compact times include panel, two-scale index and verification of one target. Repeat adds measured full reading on a miss. No queue, frame encoding, capture, role prediction or rendering.",
+  "environment": {
+    "python": "3.12.14",
+    "numpy": "2.5.5",
+    "cv2": "5.1.0",
+    "onnxruntime": "1.32.0"
+  },
+  "geometry": {
+    "markers": {
+      "total": 15,
+      "auto": 14,
+      "max_error_lt8": 14,
+      "max_error_lt16": 14,
+      "max_error_ge24": 0,
+      "error_on_accepted": {
+        "n": 14,
+        "p50": 0.03,
+        "p95": 0.058
+      }
+    },
+    "real/base": {
+      "total": 15,
+      "auto": 11,
+      "max_error_lt8": 8,
+      "max_error_lt16": 10,
+      "max_error_ge24": 1,
+      "error_on_accepted": {
+        "n": 11,
+        "p50": 3.497,
+        "p95": 32.814
+      }
+    },
+    "real/joint": {
+      "total": 15,
+      "auto": 12,
+      "max_error_lt8": 10,
+      "max_error_lt16": 12,
+      "max_error_ge24": 0,
+      "error_on_accepted": {
+        "n": 12,
+        "p50": 2.999,
+        "p95": 11.069
+      }
+    },
+    "projected/base": {
+      "total": 105,
+      "auto": 73,
+      "max_error_lt8": 50,
+      "max_error_lt16": 63,
+      "max_error_ge24": 10,
+      "error_on_accepted": {
+        "n": 73,
+        "p50": 3.226,
+        "p95": 49.729
+      }
+    },
+    "projected/joint": {
+      "total": 105,
+      "auto": 104,
+      "max_error_lt8": 97,
+      "max_error_lt16": 104,
+      "max_error_ge24": 0,
+      "error_on_accepted": {
+        "n": 104,
+        "p50": 3.072,
+        "p95": 10.485
+      }
+    }
+  },
+  "extra": {
+    "description": "absent means no upright display, partial means clipped, multiple has no unique screen",
+    "absent/base": {
+      "n": 7,
+      "auto": 0
+    },
+    "absent/joint": {
+      "n": 7,
+      "auto": 0
+    },
+    "partial/base": {
+      "n": 14,
+      "auto": 4
+    },
+    "partial/joint": {
+      "n": 14,
+      "auto": 2
+    },
+    "multiple/base": {
+      "n": 2,
+      "auto": 1
+    },
+    "multiple/joint": {
+      "n": 2,
+      "auto": 2
+    }
+  },
+  "outcomes": {
+    "cells/base": {
+      "hit": 186,
+      "wrong": 0,
+      "skip": 84,
+      "false": 0
+    },
+    "angled/cells/base": {
+      "hit": 72,
+      "wrong": 0,
+      "skip": 36,
+      "false": 0
+    },
+    "russian/base": {
+      "hit": 58,
+      "wrong": 0,
+      "skip": 32,
+      "false": 0
+    },
+    "angled/russian/base": {
+      "hit": 20,
+      "wrong": 0,
+      "skip": 16,
+      "false": 0
+    },
+    "cells/joint": {
+      "hit": 270,
+      "wrong": 0,
+      "skip": 0,
+      "false": 0
+    },
+    "angled/cells/joint": {
+      "hit": 108,
+      "wrong": 0,
+      "skip": 0,
+      "false": 0
+    },
+    "russian/joint": {
+      "hit": 82,
+      "wrong": 0,
+      "skip": 8,
+      "false": 0
+    },
+    "angled/russian/joint": {
+      "hit": 32,
+      "wrong": 0,
+      "skip": 4,
+      "false": 0
+    },
+    "cells/compact": {
+      "hit": 267,
+      "wrong": 0,
+      "skip": 3,
+      "false": 0
+    },
+    "angled/cells/compact": {
+      "hit": 106,
+      "wrong": 0,
+      "skip": 2,
+      "false": 0
+    },
+    "russian/compact": {
+      "hit": 73,
+      "wrong": 0,
+      "skip": 17,
+      "false": 0
+    },
+    "angled/russian/compact": {
+      "hit": 28,
+      "wrong": 0,
+      "skip": 8,
+      "false": 0
+    },
+    "cells/repeat": {
+      "hit": 270,
+      "wrong": 0,
+      "skip": 0,
+      "false": 0
+    },
+    "angled/cells/repeat": {
+      "hit": 108,
+      "wrong": 0,
+      "skip": 0,
+      "false": 0
+    },
+    "russian/repeat": {
+      "hit": 85,
+      "wrong": 0,
+      "skip": 5,
+      "false": 0
+    },
+    "angled/russian/repeat": {
+      "hit": 33,
+      "wrong": 0,
+      "skip": 3,
+      "false": 0
+    },
+    "absent/base": {
+      "hit": 0,
+      "wrong": 0,
+      "skip": 30,
+      "false": 0
+    },
+    "angled/absent/base": {
+      "hit": 0,
+      "wrong": 0,
+      "skip": 12,
+      "false": 0
+    },
+    "absent/joint": {
+      "hit": 0,
+      "wrong": 0,
+      "skip": 30,
+      "false": 0
+    },
+    "angled/absent/joint": {
+      "hit": 0,
+      "wrong": 0,
+      "skip": 12,
+      "false": 0
+    },
+    "absent/compact": {
+      "hit": 0,
+      "wrong": 0,
+      "skip": 30,
+      "false": 0
+    },
+    "angled/absent/compact": {
+      "hit": 0,
+      "wrong": 0,
+      "skip": 12,
+      "false": 0
+    },
+    "absent/repeat": {
+      "hit": 0,
+      "wrong": 0,
+      "skip": 30,
+      "false": 0
+    },
+    "angled/absent/repeat": {
+      "hit": 0,
+      "wrong": 0,
+      "skip": 12,
+      "false": 0
+    },
+    "duplicate/base": {
+      "hit": 0,
+      "wrong": 0,
+      "skip": 30,
+      "false": 0
+    },
+    "angled/duplicate/base": {
+      "hit": 0,
+      "wrong": 0,
+      "skip": 12,
+      "false": 0
+    },
+    "duplicate/joint": {
+      "hit": 0,
+      "wrong": 0,
+      "skip": 30,
+      "false": 0
+    },
+    "angled/duplicate/joint": {
+      "hit": 0,
+      "wrong": 0,
+      "skip": 12,
+      "false": 0
+    },
+    "duplicate/compact": {
+      "hit": 0,
+      "wrong": 0,
+      "skip": 30,
+      "false": 0
+    },
+    "angled/duplicate/compact": {
+      "hit": 0,
+      "wrong": 0,
+      "skip": 12,
+      "false": 0
+    },
+    "duplicate/repeat": {
+      "hit": 0,
+      "wrong": 0,
+      "skip": 30,
+      "false": 0
+    },
+    "angled/duplicate/repeat": {
+      "hit": 0,
+      "wrong": 0,
+      "skip": 12,
+      "false": 0
+    },
+    "original/base": {
+      "hit": 14,
+      "wrong": 0,
+      "skip": 12,
+      "false": 0
+    },
+    "angled/original/base": {
+      "hit": 9,
+      "wrong": 0,
+      "skip": 7,
+      "false": 0
+    },
+    "original/joint": {
+      "hit": 18,
+      "wrong": 0,
+      "skip": 8,
+      "false": 0
+    },
+    "angled/original/joint": {
+      "hit": 9,
+      "wrong": 0,
+      "skip": 7,
+      "false": 0
+    },
+    "original/manual": {
+      "hit": 16,
+      "wrong": 0,
+      "skip": 10,
+      "false": 0
+    },
+    "angled/original/manual": {
+      "hit": 8,
+      "wrong": 0,
+      "skip": 8,
+      "false": 0
+    },
+    "original/compact": {
+      "hit": 1,
+      "wrong": 0,
+      "skip": 25,
+      "false": 0
+    },
+    "angled/original/compact": {
+      "hit": 0,
+      "wrong": 0,
+      "skip": 16,
+      "false": 0
+    },
+    "original/repeat": {
+      "hit": 14,
+      "wrong": 0,
+      "skip": 12,
+      "false": 0
+    },
+    "angled/original/repeat": {
+      "hit": 8,
+      "wrong": 0,
+      "skip": 8,
+      "false": 0
+    }
+  },
+  "mean_fraction_found_per_photo_or_frame": {
+    "cells/base": 0.6889,
+    "russian/base": 0.6444,
+    "cells/joint": 1.0,
+    "russian/joint": 0.9111,
+    "cells/compact": 0.9889,
+    "russian/compact": 0.8111,
+    "cells/repeat": 1.0,
+    "russian/repeat": 0.9444,
+    "original/base": 0.6111,
+    "original/joint": 0.8333,
+    "original/manual": 0.7083,
+    "original/compact": 0.1111,
+    "original/repeat": 0.5417
+  },
+  "all_three_atlas42": {
+    "base": {
+      "n": 15,
+      "hit": 10
+    },
+    "joint": {
+      "n": 15,
+      "hit": 15
+    },
+    "compact": {
+      "n": 15,
+      "hit": 15
+    },
+    "repeat": {
+      "n": 15,
+      "hit": 15
+    }
+  },
+  "ms": {
+    "marker": {
+      "n": 15,
+      "p50": 29.714,
+      "p95": 99.954
+    },
+    "panel/real/base": {
+      "n": 15,
+      "p50": 15.482,
+      "p95": 28.127
+    },
+    "panel/real/joint": {
+      "n": 15,
+      "p50": 23.584,
+      "p95": 47.338
+    },
+    "panel/projected/base": {
+      "n": 105,
+      "p50": 15.699,
+      "p95": 22.726
+    },
+    "panel/projected/joint": {
+      "n": 105,
+      "p50": 18.099,
+      "p95": 30.879
+    },
+    "ocr/projected/base": {
+      "n": 73,
+      "p50": 1058.49,
+      "p95": 1644.104
+    },
+    "vision/positive/base": {
+      "n": 31,
+      "p50": 971.201,
+      "p95": 1579.926
+    },
+    "ocr/projected/joint": {
+      "n": 104,
+      "p50": 996.137,
+      "p95": 1848.439
+    },
+    "vision/positive/joint": {
+      "n": 45,
+      "p50": 1015.207,
+      "p95": 1888.689
+    },
+    "vision/positive/compact": {
+      "n": 45,
+      "p50": 82.841,
+      "p95": 126.591
+    },
+    "vision/positive/repeat": {
+      "n": 45,
+      "p50": 82.841,
+      "p95": 126.591
+    },
+    "vision/absent/base": {
+      "n": 21,
+      "p50": 1161.858,
+      "p95": 1675.941
+    },
+    "vision/absent/joint": {
+      "n": 29,
+      "p50": 1039.028,
+      "p95": 1831.715
+    },
+    "vision/absent/compact": {
+      "n": 29,
+      "p50": 71.8,
+      "p95": 89.764
+    },
+    "vision/absent/repeat": {
+      "n": 29,
+      "p50": 1094.034,
+      "p95": 1924.28
+    },
+    "vision/duplicate/base": {
+      "n": 21,
+      "p50": 1080.278,
+      "p95": 1648.746
+    },
+    "vision/duplicate/joint": {
+      "n": 30,
+      "p50": 938.947,
+      "p95": 1515.412
+    },
+    "vision/duplicate/compact": {
+      "n": 30,
+      "p50": 70.358,
+      "p95": 366.128
+    },
+    "vision/duplicate/repeat": {
+      "n": 30,
+      "p50": 70.358,
+      "p95": 366.128
+    },
+    "ocr/real/base": {
+      "n": 6,
+      "p50": 1126.503,
+      "p95": 1578.533
+    },
+    "vision/original/base": {
+      "n": 6,
+      "p50": 1142.237,
+      "p95": 1592.141
+    },
+    "ocr/real/joint": {
+      "n": 8,
+      "p50": 530.294,
+      "p95": 1581.38
+    },
+    "vision/original/joint": {
+      "n": 8,
+      "p50": 551.236,
+      "p95": 1614.898
+    },
+    "ocr/real/manual": {
+      "n": 9,
+      "p50": 790.696,
+      "p95": 1619.97
+    },
+    "vision/original/manual": {
+      "n": 9,
+      "p50": 790.696,
+      "p95": 1619.97
+    },
+    "vision/original/compact": {
+      "n": 8,
+      "p50": 80.071,
+      "p95": 120.703
+    },
+    "vision/original/repeat": {
+      "n": 8,
+      "p50": 573.952,
+      "p95": 1680.133
+    }
+  },
+  "other": {
+    "marker_motion": {
+      "n": 98,
+      "sum": 0
+    },
+    "projected/base": {
+      "n": 73,
+      "sum": 1100
+    },
+    "projected/joint": {
+      "n": 104,
+      "sum": 1563
+    },
+    "fallback/positive": {
+      "n": 45,
+      "sum": 0
+    },
+    "fallback/absent": {
+      "n": 29,
+      "sum": 29
+    },
+    "fallback/duplicate": {
+      "n": 30,
+      "sum": 0
+    },
+    "real/base": {
+      "n": 6,
+      "sum": 50
+    },
+    "real/joint": {
+      "n": 8,
+      "sum": 64
+    },
+    "real/manual": {
+      "n": 9,
+      "sum": 63
+    },
+    "fallback/original": {
+      "n": 8,
+      "sum": 7
+    }
+  },
+  "freeze_sha256": "36e1a3d62fd24fde0d4427166f634148a37a112781a39f1387c8d4f4dc1f707c"
+}
