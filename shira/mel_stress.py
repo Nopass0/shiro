@@ -193,6 +193,26 @@ GATE_MODIFIER = re.compile(r"[а-яё]+(?:ых|их)")
 # Leave the second meaning of «во́рот» intact even when its owner has
 # a word ending in -их, as in «у них ворот рубашки».
 GARMENT = _words("платья рубашки пальто свитера куртки кофты халата плаща шубы")
+COLOUR_DATIVE = _words(
+    "по к благодаря вопреки согласно соответствует соответствуют соответствовать "
+    "соответствовал соответствовала подобен подобна"
+)
+DATIVE_ADJECTIVE = re.compile(r"[а-яё]+(?:ому|ему)")
+COLOUR_SOURCE = _words(
+    "выбор выбора смена смены смену изменение изменения изменении замену замена "
+    "оттенок яркость насыщенность определение определения название подбор подбора "
+    "совпадение распознавание распознавания различие символ значение значения "
+    "проверку проверке смене сменой определению установку настройку настройка выбору "
+    "сопоставление коррекция корректировка совпадения"
+)
+COLOUR_PLURAL = _words(
+    "какие эти те все разные другие новые основные яркие нужны выберу выбери "
+    "сравни перечисли назови запомни покажи повтори различаю"
+)
+GATE_TINT = _words(
+    "мяч блок флаг флажок шар шарик деталь метка краска линия оттенка рамка "
+    "лента полоска образец код"
+)
 
 
 def counted(word, prev, following):
@@ -203,13 +223,36 @@ def counted(word, prev, following):
         and (
             prev in GATE_COUNT
             or prev in LEADING
-            or prev in {"напротив", "после"}
+            or prev in {"напротив", "после", "цвет", "цвета", "цвету", "цветом"}
             or GATE_MODIFIER.fullmatch(prev)
         )
     ):
         return "вор+от"
     if word == "шесть" and following:
         return "ш+есть"
+    return None
+
+
+def colour(word, prev, left, following, earlier):
+    """Dative, singular genitive and plural. Leave «я цвету́» untouched."""
+    if word == "цвету":
+        if (
+            prev in COLOUR_DATIVE
+            or following == "ворот"
+            or DATIVE_ADJECTIVE.fullmatch(prev)
+            and left in COLOUR_DATIVE
+            or earlier in COLOUR_DATIVE
+            and DATIVE_ADJECTIVE.fullmatch(left)
+            and (prev == "же" or DATIVE_ADJECTIVE.fullmatch(prev))
+        ):
+            return "цв+ету"
+    elif word == "цвета":
+        if prev in COLOUR_SOURCE or following == "ворот" and prev in GATE_TINT:
+            return "цв+ета"
+        if following == "ворот" and (
+            not prev or prev in COLOUR_PLURAL or prev.endswith("ые")
+        ):
+            return "цвет+а"
     return None
 
 
@@ -284,6 +327,10 @@ def lexical(words, i, index, *, contextual=True):
     following = words[i + 1] if i + 1 < len(words) else ""
     after = words[i + 2] if i + 2 < len(words) else ""
     if contextual:
+        if word in {"цвету", "цвета"}:
+            mark = colour(word, prev, left, following, words[i - 3] if i >= 3 else "")
+            if mark:
+                return mark
         override = agreement(word, prev, left, following, after)
         if override:
             return override
