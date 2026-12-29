@@ -1,7 +1,7 @@
 //! Win32 guardrails for the pixel stream. Native window metadata is used
 //! only to reject an unsafe capture or click, never to locate a label.
 use super::*;
-use crate::watch::frame::{private_context, Frame, Hit, CHANGED};
+use crate::watch::frame::{private_context, Click, Frame, Hit, CHANGED};
 use crate::watch::practice::{self, MANUAL_OPEN};
 use std::time::{Duration, Instant};
 use windows::Win32::Foundation::WPARAM;
@@ -323,7 +323,7 @@ pub(crate) fn watch_click(
     file: Option<&practice::Selection>,
     stop: &Halt,
     pressed: Instant,
-) -> Result<(), String> {
+) -> Result<Click, String> {
     proof.validate(goal, hit)?;
     guard(t, stop)?;
     validate_open(t, goal, file, exposed(t, hit)?)?;
@@ -331,7 +331,8 @@ pub(crate) fn watch_click(
     live(t, stop)?;
     let before = watch_capture(t, stop)?;
     if !proof.matches_hit(&before, hit) {
-        return Err(CHANGED.into());
+        live(t, stop)?;
+        return Ok(Click::PixelsChanged(before));
     }
     let p = exposed(t, hit)?;
     if aim(t, hit.center(), stop)? != p {
@@ -341,9 +342,7 @@ pub(crate) fn watch_click(
     std::thread::sleep(Duration::from_millis(45));
     live(t, stop)?;
     let fresh = watch_capture(t, stop)?;
-    if !proof.matches_hit(&fresh, hit) {
-        return Err(CHANGED.into());
-    }
+    let changed = !proof.matches_hit(&fresh, hit);
     live(t, stop)?;
     validate_open(t, goal, file, p)?;
     let mut cursor = POINT::default();
@@ -356,7 +355,11 @@ pub(crate) fn watch_click(
         return Err(CHANGED.into());
     }
     live(t, stop)?;
-    dispatch(&[mouse(MOUSEEVENTF_LEFTDOWN, 0), mouse(MOUSEEVENTF_LEFTUP, 0)])
+    if changed {
+        return Ok(Click::PixelsChanged(fresh));
+    }
+    dispatch(&[mouse(MOUSEEVENTF_LEFTDOWN, 0), mouse(MOUSEEVENTF_LEFTUP, 0)])?;
+    Ok(Click::Sent)
 }
 
 #[cfg(test)]

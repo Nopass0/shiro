@@ -16,7 +16,7 @@ use crate::{
 use base64::{engine::general_purpose::STANDARD, Engine};
 use egui::{Context, TextureHandle};
 use form::FormRole;
-use frame::{Answer, Frame, Hit};
+use frame::{Answer, Click, Frame, Hit};
 use serde_json::{json, Value};
 use std::{
     sync::Arc,
@@ -47,7 +47,7 @@ fn watch_click(
     _file: Option<&practice::Selection>,
     _stop: &Halt,
     _pressed: Instant,
-) -> Result<(), String> {
+) -> Result<Click, String> {
     Err(PLATFORM.into())
 }
 
@@ -57,7 +57,7 @@ enum Receipt {
 }
 enum Event {
     Image(Arc<Frame>),
-    Recheck(Result<Arc<Frame>, String>),
+    Recheck(Arc<Frame>),
     Clicked(Receipt),
 }
 struct Reply {
@@ -152,6 +152,22 @@ impl Session {
         self.transfer = transfer;
         self.rechecked = true;
         self.next(fresh);
+    }
+    fn after_veto(&mut self, stream: &mut u64, fresh: Arc<Frame>) -> Result<(), String> {
+        // Only an actual attempted input may be vetoed. A failed capture,
+        // new client size, lost focus or dispatch error must stop the feed.
+        if self.manual()
+            || self.clicked.take().is_none()
+            || fresh.at.elapsed() > FRESH
+            || self.latest.as_ref().is_none_or(|old| {
+                old.client != fresh.client || old.rgb.dimensions() != fresh.rgb.dimensions()
+            })
+        {
+            return Err(frame::CHANGED.into());
+        }
+        *stream = stream.wrapping_add(1).max(1);
+        self.recheck(fresh);
+        Ok(())
     }
     fn manual(&self) -> bool {
         self.hint || self.form.is_some() || (practice::open(&self.goal) && self.selected.is_none())
@@ -600,15 +616,11 @@ impl Watch {
         if let Err(reason) = lane.submit(self.halt.clone(), move |stop| {
             let result = match watch_click(&win, &goal, &hit, &proof, file.as_ref(), &stop, pressed)
             {
-                Ok(()) if routed => Ok(Event::Clicked(Receipt::Step(route::verify(
+                Ok(Click::Sent) if routed => Ok(Event::Clicked(Receipt::Step(route::verify(
                     &win, &proof, hit.bounds, &stop,
                 )))),
-                Ok(()) => Ok(Event::Clicked(Receipt::Single)),
-                Err(reason) if routed && reason == frame::CHANGED => {
-                    // Validate the very same HWND again. Changed geometry,
-                    // identity, focus or a blocked capture still detaches it.
-                    Ok(Event::Recheck(watch_capture(&win, &stop).map(Arc::new)))
-                }
+                Ok(Click::Sent) => Ok(Event::Clicked(Receipt::Single)),
+                Ok(Click::PixelsChanged(image)) => Ok(Event::Recheck(Arc::new(image))),
                 Err(reason) => Err(reason),
             };
             Reply { stream, result }
@@ -693,14 +705,7 @@ impl Watch {
             }
             match reply.result? {
                 Event::Image(image) => s.next(image),
-                Event::Recheck(image) => {
-                    if self.route.is_none() || s.clicked.take().is_none() {
-                        return Err(frame::CHANGED.into());
-                    }
-                    let image = image?;
-                    self.stream = self.stream.wrapping_add(1).max(1);
-                    s.recheck(image);
-                }
+                Event::Recheck(image) => s.after_veto(&mut self.stream, image)?,
                 Event::Clicked(receipt) => return Ok(Some(receipt)),
             }
         }

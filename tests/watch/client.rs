@@ -735,6 +735,63 @@ fn changed_pixels_discard_keypress_and_all_previous_evidence() {
 }
 
 #[test]
+fn a_preflight_repaint_keeps_the_view_and_requires_new_evidence_and_f10() {
+    let mut s = start();
+    let mut stream = 34;
+    let old_press = Instant::now();
+    s.clicked = Some(old_press);
+    s.after_veto(&mut stream, image(0, 16)).unwrap();
+    assert!(s.rechecked && stream == 35);
+    assert!(s.clicked.is_none() && s.evidence.is_none() && s.texture.is_none());
+    assert_eq!(s.win, window());
+    assert_eq!(s.goal, GOAL);
+    let packet = s.request(TAG + 2, stream).unwrap();
+    assert_eq!(packet["stream"], 35);
+    let mut w = Watch::default();
+    w.open = true;
+    w.permit = true;
+    w.stream = stream;
+    w.session = Some(s);
+    w.seq = TAG + 2;
+    let mut reply = answer(w.seq);
+    reply["stream"] = json!(34);
+    w.receive(&reply, None);
+    assert!(w.session.as_ref().unwrap().pending.is_some());
+    reply["stream"] = json!(35);
+    reply["bbox"] = json!([0.24, 0.28, 0.40, 0.38]);
+    w.receive(&reply, None);
+    let s = w.session.as_mut().unwrap();
+    assert!(s.confirmation(Instant::now()).is_none());
+    s.evidence.as_mut().unwrap().shown = Some(Instant::now());
+    assert!(s.confirmation(old_press).is_none());
+    assert!(s.confirmation(Instant::now()).is_some());
+    w.emergency().interrupt();
+    w.tick(&Context::default(), None, Some(&window()));
+    assert!(!w.active() && !w.permit);
+}
+
+#[test]
+fn veto_without_matching_window_geometry_or_attempt_is_never_reusable() {
+    let mut stream = 3;
+    let mut s = start();
+    assert!(s.after_veto(&mut stream, image(0, 24)).is_err());
+    for mode in 0..4 {
+        let mut s = start();
+        s.clicked = Some(Instant::now());
+        let mut next = image(0, 23);
+        let frame = Arc::get_mut(&mut next).unwrap();
+        match mode {
+            0 => frame.client[1] += 2,
+            1 => frame.rgb = RgbImage::new(420, 280),
+            2 => frame.at -= FRESH,
+            _ => s.hint = true,
+        }
+        assert!(s.after_veto(&mut stream, next).is_err());
+        assert!(!s.rechecked && stream == 3);
+    }
+}
+
+#[test]
 fn manual_open_never_accepts_f10_even_on_an_exact_high_confidence_hit() {
     for goal in ["Open", "Открыть"] {
         let mut w = routed();

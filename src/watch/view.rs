@@ -503,8 +503,10 @@ impl Watch {
                     } else {
                         ui.label(text("F10 на каждый шаг. Прокручивай вручную. Для другого окна нажми F8.",13.,MUTE));
                     }
+                } else if s.rechecked && s.clicked.is_none() {
+                    ui.label(text("Кадр изменился. Клика не было. Проверь новую рамку перед F10.",13.,AMBER));
                 }
-                s.paint(ui,height-if routed{62.}else{0.});
+                s.paint(ui,height-if routed{62.}else if s.rechecked{22.}else{0.});
                 return;
             }
             card(PANEL,12).show(ui,|ui| {

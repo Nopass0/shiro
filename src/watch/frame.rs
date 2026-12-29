@@ -278,6 +278,14 @@ pub(crate) fn list_ink(rgb: &RgbImage, area: [u32; 4]) -> bool {
     false
 }
 
+/// Only a pixel mismatch on a freshly validated window can preserve preview.
+/// Errors or partial input must never be interpreted as a retry invitation.
+#[cfg_attr(not(windows), allow(dead_code))]
+pub(crate) enum Click {
+    Sent,
+    PixelsChanged(Frame),
+}
+
 pub(crate) struct Frame {
     pub rgb: RgbImage,
     pub client: [u32; 4],
