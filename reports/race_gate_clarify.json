@@ -1,0 +1,473 @@
+{
+  "sha256": "f47548fc00a451e2d0889a0866866431a8978b45b158b478c8490dff17d09c49",
+  "code": {
+    "race_gate.py": "405eb9e41d3e412e5296beeb50cd4886b454ec3f239f40a8d5ee65c3f1873f42",
+    "race_ear.py": "c0bfe50b5987b543e2c968e38b54e06ef7fc0a722abda6ed61f226b9cd530c8c"
+  },
+  "sets": [
+    {
+      "source": "denis",
+      "n": 300,
+      "tape": "5da0020865183b14e958b0ddf5933b8784461fec497e45c41f916acc115aa243",
+      "counts": {
+        "ask": {
+          "n": 48,
+          "matched_before": 42,
+          "matched_after": 45,
+          "proposals": 3,
+          "false_before": 0,
+          "false_after": 0,
+          "wrong_move_after": 0
+        },
+        "near": {
+          "n": 132,
+          "matched_before": 0,
+          "matched_after": 0,
+          "proposals": 0,
+          "false_before": 0,
+          "false_after": 0,
+          "wrong_move_after": 0
+        },
+        "order": {
+          "n": 48,
+          "matched_before": 17,
+          "matched_after": 32,
+          "proposals": 23,
+          "false_before": 0,
+          "false_after": 0,
+          "wrong_move_after": 0
+        },
+        "other": {
+          "n": 72,
+          "matched_before": 0,
+          "matched_after": 0,
+          "proposals": 0,
+          "false_before": 0,
+          "false_after": 0,
+          "wrong_move_after": 0
+        }
+      },
+      "incorrect": [],
+      "repeat": [
+        [
+          "0-order-6.pcm",
+          "order",
+          4,
+          "смени цвет"
+        ],
+        [
+          "0-order-7.pcm",
+          "order",
+          7,
+          "меняй цвета"
+        ],
+        [
+          "0-order-13.pcm",
+          "order",
+          8,
+          "один цвет"
+        ],
+        [
+          "0-order-15.pcm",
+          "order",
+          8,
+          "оставь этот цвет"
+        ],
+        [
+          "1-order-6.pcm",
+          "order",
+          4,
+          "смени цвет"
+        ],
+        [
+          "1-order-7.pcm",
+          "order",
+          7,
+          "меняй цвета"
+        ],
+        [
+          "1-order-13.pcm",
+          "order",
+          8,
+          "один цвет"
+        ],
+        [
+          "2-order-15.pcm",
+          "order",
+          8,
+          "оставь этот цвет"
+        ]
+      ],
+      "ms_p50_p95_max": [
+        0.847,
+        1.556,
+        2.466
+      ]
+    },
+    {
+      "source": "dmitri",
+      "n": 300,
+      "tape": "6815ca96356b6a961e85950bd462ccd1e3b3218357c0e0f4680d505fcf5f9cd3",
+      "counts": {
+        "ask": {
+          "n": 48,
+          "matched_before": 41,
+          "matched_after": 42,
+          "proposals": 1,
+          "false_before": 0,
+          "false_after": 0,
+          "wrong_move_after": 0
+        },
+        "near": {
+          "n": 132,
+          "matched_before": 0,
+          "matched_after": 0,
+          "proposals": 0,
+          "false_before": 0,
+          "false_after": 0,
+          "wrong_move_after": 0
+        },
+        "order": {
+          "n": 48,
+          "matched_before": 19,
+          "matched_after": 33,
+          "proposals": 14,
+          "false_before": 0,
+          "false_after": 0,
+          "wrong_move_after": 0
+        },
+        "other": {
+          "n": 72,
+          "matched_before": 0,
+          "matched_after": 0,
+          "proposals": 0,
+          "false_before": 0,
+          "false_after": 0,
+          "wrong_move_after": 0
+        }
+      },
+      "incorrect": [],
+      "repeat": [
+        [
+          "1-order-14.pcm",
+          "order",
+          6,
+          "в бериянтарные"
+        ]
+      ],
+      "ms_p50_p95_max": [
+        0.794,
+        1.362,
+        1.579
+      ]
+    },
+    {
+      "source": "natasha",
+      "n": 300,
+      "tape": "1c99146b3c6b33b7fefdc11a9f4acb42c9fc397776e54b6d54267e883699aa1d",
+      "counts": {
+        "ask": {
+          "n": 48,
+          "matched_before": 48,
+          "matched_after": 48,
+          "proposals": 0,
+          "false_before": 0,
+          "false_after": 0,
+          "wrong_move_after": 0
+        },
+        "near": {
+          "n": 132,
+          "matched_before": 0,
+          "matched_after": 0,
+          "proposals": 0,
+          "false_before": 2,
+          "false_after": 0,
+          "wrong_move_after": 0
+        },
+        "order": {
+          "n": 48,
+          "matched_before": 36,
+          "matched_after": 36,
+          "proposals": 4,
+          "false_before": 0,
+          "false_after": 0,
+          "wrong_move_after": 0
+        },
+        "other": {
+          "n": 72,
+          "matched_before": 0,
+          "matched_after": 0,
+          "proposals": 0,
+          "false_before": 0,
+          "false_after": 0,
+          "wrong_move_after": 0
+        }
+      },
+      "incorrect": [],
+      "repeat": [
+        [
+          "1-order-7.pcm",
+          "order",
+          7,
+          "меняй цвета"
+        ],
+        [
+          "1-order-13.pcm",
+          "order",
+          8,
+          "один цвет"
+        ],
+        [
+          "1-near-42.pcm",
+          "near",
+          -1,
+          "чередуй цвета"
+        ],
+        [
+          "2-order-5.pcm",
+          "order",
+          8,
+          "оставь цвет"
+        ],
+        [
+          "2-order-6.pcm",
+          "order",
+          4,
+          "смени цвет"
+        ],
+        [
+          "2-near-42.pcm",
+          "near",
+          -1,
+          "чередуй цвета"
+        ]
+      ],
+      "ms_p50_p95_max": [
+        0.637,
+        1.528,
+        3.542
+      ]
+    },
+    {
+      "source": "fleurs",
+      "n": 300,
+      "tape": "a10e757ecc34f58329fd76f03bfec0376b29f602ec09eea1afd243b39b14c4f6",
+      "counts": {
+        "natural": {
+          "n": 300,
+          "matched_before": 0,
+          "matched_after": 0,
+          "proposals": 0,
+          "false_before": 0,
+          "false_after": 0,
+          "wrong_move_after": 0
+        }
+      },
+      "incorrect": [],
+      "repeat": [],
+      "ms_p50_p95_max": [
+        1.026,
+        1.582,
+        40.439
+      ]
+    },
+    {
+      "source": "vits0",
+      "n": 420,
+      "tape": "20465b0cbb9b71e0d19ad32169f7e0da0eb401b8d0d5fa05a5a9ba4e163f1098",
+      "counts": {
+        "ask": {
+          "n": 48,
+          "matched_before": 37,
+          "matched_after": 44,
+          "proposals": 7,
+          "false_before": 0,
+          "false_after": 0,
+          "wrong_move_after": 0
+        },
+        "near": {
+          "n": 132,
+          "matched_before": 0,
+          "matched_after": 0,
+          "proposals": 0,
+          "false_before": 0,
+          "false_after": 0,
+          "wrong_move_after": 0
+        },
+        "novel": {
+          "n": 120,
+          "matched_before": 0,
+          "matched_after": 0,
+          "proposals": 0,
+          "false_before": 0,
+          "false_after": 0,
+          "wrong_move_after": 0
+        },
+        "order": {
+          "n": 48,
+          "matched_before": 23,
+          "matched_after": 37,
+          "proposals": 20,
+          "false_before": 0,
+          "false_after": 0,
+          "wrong_move_after": 0
+        },
+        "other": {
+          "n": 72,
+          "matched_before": 0,
+          "matched_after": 0,
+          "proposals": 0,
+          "false_before": 0,
+          "false_after": 0,
+          "wrong_move_after": 0
+        }
+      },
+      "incorrect": [],
+      "repeat": [
+        [
+          "0-order-5.pcm",
+          "order",
+          8,
+          "оставь цвет"
+        ],
+        [
+          "0-order-15.pcm",
+          "order",
+          8,
+          "оставь этот цвет"
+        ],
+        [
+          "1-order-5.pcm",
+          "order",
+          8,
+          "оставь цвет"
+        ],
+        [
+          "1-order-13.pcm",
+          "order",
+          8,
+          "один цвет"
+        ],
+        [
+          "2-order-2.pcm",
+          "order",
+          4,
+          "другой цвет"
+        ],
+        [
+          "2-order-6.pcm",
+          "order",
+          4,
+          "смени цвет"
+        ]
+      ],
+      "ms_p50_p95_max": [
+        0.754,
+        1.252,
+        3.165
+      ]
+    },
+    {
+      "source": "vits1",
+      "n": 420,
+      "tape": "f4329f143ff2d47790290d89fa99c72d0ff5ad47bac5ea9d0ab72a319dc1f1f6",
+      "counts": {
+        "ask": {
+          "n": 48,
+          "matched_before": 36,
+          "matched_after": 43,
+          "proposals": 7,
+          "false_before": 0,
+          "false_after": 0,
+          "wrong_move_after": 0
+        },
+        "near": {
+          "n": 132,
+          "matched_before": 0,
+          "matched_after": 0,
+          "proposals": 0,
+          "false_before": 2,
+          "false_after": 0,
+          "wrong_move_after": 0
+        },
+        "novel": {
+          "n": 120,
+          "matched_before": 0,
+          "matched_after": 0,
+          "proposals": 0,
+          "false_before": 0,
+          "false_after": 0,
+          "wrong_move_after": 0
+        },
+        "order": {
+          "n": 48,
+          "matched_before": 14,
+          "matched_after": 33,
+          "proposals": 22,
+          "false_before": 0,
+          "false_after": 0,
+          "wrong_move_after": 0
+        },
+        "other": {
+          "n": 72,
+          "matched_before": 0,
+          "matched_after": 0,
+          "proposals": 0,
+          "false_before": 0,
+          "false_after": 0,
+          "wrong_move_after": 0
+        }
+      },
+      "incorrect": [],
+      "repeat": [
+        [
+          "0-near-42.pcm",
+          "near",
+          -1,
+          "чередуй цвета"
+        ],
+        [
+          "1-order-15.pcm",
+          "order",
+          8,
+          "оставь этот цвет"
+        ],
+        [
+          "1-near-42.pcm",
+          "near",
+          -1,
+          "чередуй цвета"
+        ],
+        [
+          "2-order-5.pcm",
+          "order",
+          8,
+          "оставь цвет"
+        ],
+        [
+          "2-order-6.pcm",
+          "order",
+          4,
+          "смени цвет"
+        ],
+        [
+          "2-order-12.pcm",
+          "order",
+          4,
+          "с ниней ворота"
+        ],
+        [
+          "2-near-9.pcm",
+          "near",
+          -1,
+          "н чередуй цвета"
+        ]
+      ],
+      "ms_p50_p95_max": [
+        0.658,
+        1.137,
+        2.554
+      ]
+    }
+  ]
+}

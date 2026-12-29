@@ -106,6 +106,24 @@ def test_uncertainty_and_prohibitions():
     assert marginal(np.full((135, 35), -3.0), NAMES, ALPHABET) is None
 
 
+def test_lost_negative_prefix_and_conflicting_evidence():
+    m = RaceEar(Path("models/race_ear.npz"))
+    cmd = "чередуй цвета"
+    assert verify(m, cmd, None) == 9
+    assert verify(m, "как успехи", None) is None
+    assert verify(m, cmd, near(cmd)) is None
+    assert verify(m, cmd, near("не " + cmd)) == 9
+    lost = near("не " + cmd)
+    # Greedy CTC drops every initial character. A path through 'не '
+    # remains very nearly as plausible as the affirmative command.
+    lost[[3, 5, 7], BLANK] = 0.3
+    assert collapse(lost.argmax(axis=1)) == cmd
+    assert verify(m, cmd, lost) == 9
+    fake = SimpleNamespace(suggest=lambda *_: {"text": cmd, "class": 7})
+    for pre in ("н ", "ни ", "нет ", "без ", "не ", "е "):
+        assert verify(fake, pre + cmd, near(cmd)) == 9
+
+
 def test_cannot_load_corrupt_head(tmp_path):
     with np.load("models/race_ear.npz", allow_pickle=False) as data:
         original = dict(data)
@@ -173,8 +191,8 @@ def test_decoder_stale_packets_stop_and_session(monkeypatch):
     heard = [e for e in events if e["event"] == "heard"]
     assert [e["id"] for e in heard] == [3, 4, 5, 7]
     assert [e.get("race") for e in heard] == [None, 7, None, 2]
-    assert [e.get("race_vote") for e in heard] == [None, 9, None, None]
-    assert len(calls) == 1
+    assert [e.get("race_vote") for e in heard] == [None, 9, None, 9]
+    assert len(calls) == 2
     assert any(e["event"] == "stop" and e["id"] == 6 for e in events)
     assert not d.net.turn_scores
 

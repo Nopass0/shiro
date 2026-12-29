@@ -297,11 +297,15 @@ class Decoder:
             }
             if self.race:
                 result["race"] = self.race
-                if self.ear is not None and self.net.turn_scores and not key:
+                if self.ear is not None:
                     from .race_gate import verify
 
                     vote = verify(
-                        self.ear, clean(text), np.concatenate(self.net.turn_scores)
+                        self.ear,
+                        clean(text),
+                        np.concatenate(self.net.turn_scores)
+                        if self.net.turn_scores and not key
+                        else None,
                     )
                     if vote is not None:
                         result["race_vote"] = vote

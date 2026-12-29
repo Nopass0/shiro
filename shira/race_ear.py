@@ -124,6 +124,20 @@ def edits(x, y):
     return last[-1]
 
 
+def trim_outer_spaces(logp):
+    # Collapse whitespace at either end of the greedy path by absorbing it
+    # into the blank score. Keep separator evidence between words.
+    seq = logp.argmax(axis=1)
+    letters = np.flatnonzero(seq < 33)
+    if not len(letters):
+        return None
+    y = logp.copy()
+    for part in (y[: letters[0]], y[letters[-1] + 1 :]):
+        part[:, 34] = np.logaddexp(part[:, 34], part[:, 33])
+        part[:, 33] = -np.inf
+    return y
+
+
 def evidence(raw, logp, *, shared=True):
     """Rank by likelihood and expose evidence for calibration, never execute."""
     if not (
@@ -138,16 +152,9 @@ def evidence(raw, logp, *, shared=True):
         for w in raw.split()
     ):
         return None
-    # Collapse whitespace at either end of the greedy path by absorbing it
-    # into the blank score. Keep separator evidence between words.
-    seq = logp.argmax(axis=1)
-    letters = np.flatnonzero(seq < 33)
-    if not len(letters):
+    y = trim_outer_spaces(logp)
+    if y is None:
         return None
-    y = logp.copy()
-    for part in (y[: letters[0]], y[letters[-1] + 1 :]):
-        part[:, 34] = np.logaddexp(part[:, 34], part[:, 33])
-        part[:, 33] = -np.inf
     all_scores = marginal(y, NAMES + OTHER, ALPHABET) if shared else None
     if all_scores is None:
         scores, rivals = ctc(y), ctc(y, OTHER)

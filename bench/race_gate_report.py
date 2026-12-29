@@ -20,9 +20,9 @@ def test(model, folder):
     for file, kind, true, raw, lp in samples(folder):
         base = intent(raw) if lp is not None else -1
         hint = None
-        if lp is not None and len(lp) <= 120:
+        if lp is not None:
             t = time.perf_counter_ns()
-            hint = verify(model, raw, lp)
+            hint = verify(model, raw, lp if len(lp) <= 120 else None)
             cost.append(time.perf_counter_ns() - t)
         if hint == 9:
             rejected.append([file, kind, true, raw])
