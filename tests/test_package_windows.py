@@ -564,6 +564,7 @@ def test_optional_people_uses_runtime_sources_only(project, monkeypatch):
     put("models/arc.npz", b"arc")
     put("models/window_lens.onnx", b"lens")
     put("models/window_ink.onnx", b"ink")
+    put("models/window_numbers.onnx", b"numbers")
     put("models/window_ribbon.onnx", b"ribbon")
     out = Path("Shiro")
     pack.build(out, **project)
@@ -573,6 +574,7 @@ def test_optional_people_uses_runtime_sources_only(project, monkeypatch):
     assert (out / "models/arc.npz").read_bytes() == b"arc"
     assert (out / "models/window_lens.onnx").read_bytes() == b"lens"
     assert (out / "models/window_ink.onnx").read_bytes() == b"ink"
+    assert (out / "models/window_numbers.onnx").read_bytes() == b"numbers"
     assert (out / "models/window_ribbon.onnx").read_bytes() == b"ribbon"
     assert "models/people/NOTICE.txt" in (out / "NOTICE.txt").read_text("utf8")
     put(pack.PEOPLE_DIR / "camp.onnx", b"bad")
