@@ -21,6 +21,7 @@ on:
           - office_edge
           - office_decision
           - compare
+          - compare_examples
 
 # Manually invoked on a disposable runner. No push, PR or timer trigger.
 permissions:
@@ -62,6 +63,37 @@ jobs:
         with:
           name: window-compare
           path: staging/compare/report.json
+          if-no-files-found: error
+          retention-days: 3
+  compare_examples:
+    if: inputs.suite == 'compare_examples'
+    name: Generate fictional Win32 list examples
+    runs-on: windows-2025
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - name: Prepare pixel encoder and MinGW x64
+        run: |
+          python -m pip install --only-binary=:all: numpy==2.2.6 opencv-python-headless==4.12.0.88
+          if ($LASTEXITCODE -ne 0) { throw 'Python dependencies missing' }
+          if (!(Get-Command gcc -ErrorAction SilentlyContinue)) { $env:PATH += ";C:\mingw64\bin" }
+          gcc -dumpmachine
+          (Get-Command gcc).Source | Split-Path | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+
+      - name: Export private ListView pixels and cell annotations
+        run: python -B -u -m bench.window_compare_collect staging/compare_examples
+      - name: Save only synthetic development data
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: window-compare-examples
+          path: |
+            staging/compare_examples/manifest.json
+            staging/compare_examples/example-*.png
           if-no-files-found: error
           retention-days: 3
   office_edge:
