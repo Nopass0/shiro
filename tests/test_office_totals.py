@@ -321,3 +321,37 @@ def test_decimal_binary_representations_and_fractional_kopeks():
         assert not process(json.dumps(request(rewrite_xlsx(raw, change), [1], "xlsx")))[
             "ok"
         ]
+
+
+def test_filtered_audit_has_only_real_differences_and_no_source_labels():
+    source = (
+        "Имя;Платёж;Код;Подтверждение;Масса;Выплаты\n"
+        "Подрядчик;10;91;8;3;5\n"
+        "Итого;11;91;нет;;7\n"
+    ).encode()
+    base = request(source, [1, 2, 3, 4, 5]) | {"audit": True}
+    ordinary = inspect(base)
+    answer = inspect(base | {"differences": True})
+    assert ordinary["output"] == answer["output"]
+    assert ordinary["audit_columns"] == [1, 2, 3, 4, 5]
+    assert answer["audit_columns"] == [1, 5]
+    blob = base64.b64decode(answer["audit"], validate=True)
+    assert hashlib.sha256(blob).hexdigest() == answer["audit_sha256"]
+    rows = read_book(blob)["Сверка"]
+    assert [r[0] for r in rows[1:]] == ["Платёж", "Выплаты"]
+    assert [r[4] for r in rows[1:]] == [-1, -2]
+    with zipfile.ZipFile(io.BytesIO(blob)) as zip_file:
+        xml = b"".join(zip_file.read(name) for name in zip_file.namelist()).decode()
+        for hidden in ["Код", "Масса", "Имя", "Подрядчик", "Подтверждение", "Совпало"]:
+            assert hidden not in xml
+    # Ни отсутствие расхождений, ни пустой предыдущий итог не означают
+    # разрешение вернуть полную таблицу.
+    empty = inspect(base | {"selected": [2, 3, 4], "differences": True})
+    assert empty["audit_columns"] == []
+    assert len(read_book(base64.b64decode(empty["audit"]))["Сверка"]) == 1
+    for job in (
+        {"differences": 1},
+        {"differences": True, "audit": False},
+        {"differences": True, "selected": []},
+    ):
+        assert process(json.dumps(base | job))["ok"] is False

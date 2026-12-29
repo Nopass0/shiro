@@ -58,11 +58,13 @@ struct Overview {
     output_sha256: Option<String>,
     audit: Option<String>,
     audit_sha256: Option<String>,
+    audit_columns: Option<Vec<usize>>,
 }
 
 struct Artifacts {
     book: Vec<u8>,
     audit: Vec<u8>,
+    audit_columns: Vec<usize>,
 }
 
 fn payload(wire: String, digest: String, limit: usize) -> Result<Vec<u8>, String> {
@@ -148,11 +150,15 @@ impl Overview {
             reply.output_sha256.take(),
             reply.audit.take(),
             reply.audit_sha256.take(),
+            reply.audit_columns.take(),
             selected.is_empty(),
         ) {
-            (None, None, None, None, true) => None,
-            (Some(wire), Some(digest), Some(audit), Some(sha), false) if digest != sha => {
+            (None, None, None, None, None, true) => None,
+            (Some(wire), Some(digest), Some(audit), Some(sha), Some(audit_columns), false)
+                if digest != sha =>
+            {
                 Some(Artifacts {
+                    audit_columns,
                     book: payload(wire, digest, 2 * 1024 * 1024)?,
                     audit: payload(audit, sha, AUDIT_LIMIT)?,
                 })
@@ -168,6 +174,16 @@ struct Check {
     view: Overview,
     csv: Csv,
     selected: Vec<usize>,
+    only_differences: bool,
+}
+impl Check {
+    fn diff_count(&self) -> usize {
+        self.view
+            .columns
+            .iter()
+            .filter(|c| self.selected.contains(&c.index) && c.state == "Расхождение")
+            .count()
+    }
 }
 
 #[derive(Default, Clone, Copy, PartialEq)]
@@ -310,6 +326,7 @@ fn perform(
 ) -> Result<Outcome, String> {
     stop.check()?;
     global.check()?;
+    let only_differences = matches!(&action,Action::Save(plan) if plan.only_differences);
     let (source, bytes, sheet, selected, prior) = match action {
         Action::Draft(report) => {
             let file = report.write(stop, global)?;
@@ -348,7 +365,7 @@ fn perform(
     };
     let input = serde_json::to_vec(&json!({
         "kind":source.kind(),"encoding":if csv.legacy {"cp1251"} else {"auto"},
-        "separator": csv.separator.wire(), "audit": !selected.is_empty(),
+        "separator": csv.separator.wire(), "audit": !selected.is_empty(),"differences":only_differences,
         "sheet":sheet,"selected":&selected,"data":STANDARD.encode(bytes)
     }))
     .map_err(|_| INVALID)?;
@@ -397,15 +414,31 @@ fn perform(
                 view,
                 csv,
                 selected: vec![],
+                only_differences: false,
             }))
         }
         (Some(before), Some(files)) if view == before => {
+            let expected: Vec<_> = selected
+                .iter()
+                .copied()
+                .filter(|id| {
+                    !only_differences
+                        || view
+                            .columns
+                            .iter()
+                            .any(|c| c.index == *id && c.state == "Расхождение")
+                })
+                .collect();
+            if files.audit_columns != expected {
+                return Err(INVALID.into());
+            }
             let book = source.save(&files.book, stop, global)?;
             Ok(Outcome::Saved(Report::new(
                 book,
                 &view,
-                &selected,
+                &files.audit_columns,
                 files.audit,
+                only_differences,
             )))
         }
         _ => Err(STALE.into()),

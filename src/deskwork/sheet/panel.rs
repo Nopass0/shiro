@@ -319,12 +319,21 @@ impl Sheet {
             if let Some(status)=self.vision.tick(ui,rows,request,&self.root,&self.global,plan){
                 self.status=status;
             }
+            let differences=plan.diff_count();
             let v=&plan.view;
             ui.add_space(5.);
             card(ROW,12).show(ui,|ui|{
                 ui.set_min_width(ui.available_width());
                 short(ui,plan.source.output().display().to_string(),LILAC);
                 ui.label(text("В новую книгу войдут значения выбранного листа и отдельный лист сравнения. Оформление и формулы не переносятся. Существующие файлы останутся на месте.",13.,MUTE));
+                ui.horizontal_wrapped(|ui|{
+                    if ui.checkbox(&mut plan.only_differences,text("В письмо только расхождения",14.,INK)).changed(){self.status.clear();}
+                    if plan.only_differences {
+                        let n=differences;
+                        let label=if n==0{"Нет числовых расхождений. Письма не будет.".into()}else{format!("Во вложении будет столбцов — {n}. Пропуски не включены.")};
+                        ui.label(text(label,13.,if n==0{AMBER}else{MINT}));
+                    }
+                });
                 ui.horizontal_wrapped(|ui|{
                     save=ui.add_enabled_ui(!plan.selected.is_empty() && change.is_none(),|ui|primary(ui,"Сохранить новый XLSX")).inner;
                     ui.label(text(format!("Выбрано столбцов — {}",plan.selected.len()),13.,INK));

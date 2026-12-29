@@ -22,6 +22,7 @@ pub(super) struct Report {
     pub(super) audit: Vec<u8>,
     pub(super) letter: Letter,
     pub(super) details: bool,
+    pub(super) only_differences: bool,
     pub(super) preview: bool,
     headers: Vec<String>,
     rows: usize,
@@ -45,6 +46,7 @@ impl Report {
         view: &Overview,
         selected: &[usize],
         audit: Vec<u8>,
+        only_differences: bool,
     ) -> Self {
         let mut columns: Vec<_> = view
             .columns
@@ -57,10 +59,11 @@ impl Report {
             _ => 2,
         });
         let labels = columns.iter().map(|c| c.name.clone()).collect();
-        let mut body = format!(
-            "Здравствуйте!\n\nВо вложении сводка по таблице. Строк данных — {}. Проверено столбцов — {}.\n",
-            view.row_count, columns.len()
-        );
+        let mut body = if only_differences {
+            format!("Здравствуйте!\n\nВо вложении только расхождения с прежними итогами. Столбцов с расхождением — {}.\n", columns.len())
+        } else {
+            format!("Здравствуйте!\n\nВо вложении сводка по таблице. Строк данных — {}. Проверено столбцов — {}.\n",view.row_count,columns.len())
+        };
         if columns
             .iter()
             .any(|c| !c.delta.is_empty() && c.delta != "0,00")
@@ -80,10 +83,16 @@ impl Report {
             book,
             audit,
             letter: Letter {
-                subject: "Сверка итогов таблицы".into(),
+                subject: if only_differences {
+                    "Расхождения в итогах таблицы"
+                } else {
+                    "Сверка итогов таблицы"
+                }
+                .into(),
                 body,
             },
             details: false,
+            only_differences,
             preview: false,
             headers: view.headers.clone(),
             rows: view.row_count,
@@ -92,6 +101,9 @@ impl Report {
     }
 
     pub(super) fn write(&self, stop: &Halt, global: &Halt) -> Result<PathBuf, String> {
+        if self.only_differences && (self.details || self.labels.is_empty()) {
+            return Err("Для письма нужны только отмеченные числовые расхождения.".into());
+        }
         if !self.preview {
             return Err("Открой предпросмотр письма и проверь вложение.".into());
         }
@@ -116,6 +128,7 @@ impl Report {
                     }
                 }
                 if !self.preview
+                    && !self.labels.is_empty()
                     && self.book.destination().is_some()
                     && primary(ui, "Подготовить письмо")
                 {
@@ -123,6 +136,10 @@ impl Report {
                 }
             });
         });
+        if self.only_differences && self.labels.is_empty() {
+            ui.label(text("В выбранных столбцах нет числовых расхождений с прежними итогами. Пропуски не сравнивались. Письмо не подготовлено.",14.,MINT));
+            return false;
+        }
         let Some(out) = self.book.destination() else {
             ui.label(text(
                 "Нет свободного имени для черновика. Файлы в папке оставлены без изменений.",
@@ -153,13 +170,23 @@ impl Report {
                     .desired_width(f32::INFINITY).desired_rows(6).hint_text("Текст письма").char_limit(3000));
             });
             ui.add_space(4.);
-            ui.checkbox(&mut self.details,text("Включить весь обработанный лист",14.,INK));
+            if self.only_differences {
+                self.details=false;
+                badge(ui,"Только расхождения",MINT,TURQ);
+            } else {
+                ui.checkbox(&mut self.details,text("Включить весь обработанный лист",14.,INK));
+            }
             let label=Published::filename(self.details);
             if self.details {
                 ui.label(text(format!("Вложение «{label}» содержит сводку и все строки выбранного листа. Строк данных — {}. Включены даже неотмеченные столбцы.",self.rows),14.,AMBER));
                 ui.label(text(self.headers.join("  ·  "),13.,AMBER));
             } else {
-                ui.label(text(format!("Вложение «{label}» содержит названия, суммы, расхождения и число значений. Без исходных строк."),14.,MINT));
+                let description=if self.only_differences {
+                    "Только столбцы с числовыми расхождениями. Без совпадений, пропусков и исходных строк."
+                }else{
+                    "Названия, суммы, расхождения и число значений. Без исходных строк."
+                };
+                ui.label(text(format!("Вложение «{label}». {description}"),14.,MINT));
                 ui.label(text(self.labels.join("  ·  "),13.,INK));
             }
             ui.label(text("Проверь текст и названия столбцов. Они могут содержать личные данные.",13.,MUTE));

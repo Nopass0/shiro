@@ -58,6 +58,7 @@ pub(super) fn mock(dir: &Fixture) -> Check {
         view,
         csv: Csv::default(),
         selected: vec![],
+        only_differences: false,
     }
 }
 pub(super) fn root() -> PathBuf {
@@ -368,4 +369,61 @@ fn sheet_runtime_ambiguous_csv_can_be_retried_only_for_same_bytes() {
     fs::write(dir.first(), DATA.replace("35,28", "35,29")).unwrap();
     assert!(check().is_err());
     assert!(!file.source.output().exists());
+}
+
+#[test]
+#[ignore = "Реальное пересчитывание и повторная проверка ограниченного вложения."]
+fn sheet_runtime_restricts_draft_and_preserves_full_local_book() {
+    let dir = Fixture::new();
+    let root = root();
+    let Outcome::Ready(mut plan) = run_command(&root, Action::Dropped(dir.first())).unwrap() else {
+        panic!()
+    };
+    plan.selected = vec![1, 2];
+    plan.only_differences = true;
+    assert_eq!(plan.diff_count(), 1);
+    let Outcome::Saved(mut report) = run_command(&root, Action::Save(plan)).unwrap() else {
+        panic!()
+    };
+    let full = fs::read(report.book.path()).unwrap();
+    let audit = report.audit.clone();
+    assert!(report.only_differences && !report.details);
+    assert!(report.letter.body.contains("1 300,00") && !report.letter.body.contains("Возвраты"));
+    assert_eq!(report.letter.subject, "Расхождения в итогах таблицы");
+    report.preview = true;
+    report.details = true;
+    assert!(report.write(&Halt::default(), &Halt::default()).is_err());
+    assert!(!report.book.destination().unwrap().exists());
+    report.details = false;
+    let letter = report.letter.clone();
+    let Outcome::Written(book, mail) = run_command(&root, Action::Draft(report)).unwrap() else {
+        panic!()
+    };
+    let eml = fs::read(mail).unwrap();
+    assert!(Letter::verify(&eml, "Сверка.xlsx", &audit).is_ok_and(|v| v == letter));
+    assert!(Letter::verify(&eml, "Данные и сверка.xlsx", &full).is_err());
+    assert_eq!(fs::read(book).unwrap(), full);
+    assert_eq!(fs::read_to_string(dir.first()).unwrap(), A);
+}
+
+#[test]
+#[ignore = "При отсутствии отклонений не переносятся суммы из полного отчёта."]
+fn sheet_runtime_no_difference_prevents_any_draft() {
+    let dir = Fixture::new();
+    let root = root();
+    let Outcome::Ready(mut plan) = run_command(&root, Action::Dropped(dir.first())).unwrap() else {
+        panic!()
+    };
+    plan.selected = vec![2];
+    plan.only_differences = true;
+    assert_eq!(plan.diff_count(), 0);
+    let Outcome::Saved(mut report) = run_command(&root, Action::Save(plan)).unwrap() else {
+        panic!()
+    };
+    let path = report.book.destination().unwrap().to_owned();
+    assert!(report.book.path().is_file());
+    assert!(!path.exists());
+    report.preview = true;
+    assert!(report.write(&Halt::default(), &Halt::default()).is_err());
+    assert!(!path.exists());
 }

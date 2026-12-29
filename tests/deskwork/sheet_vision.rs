@@ -111,6 +111,8 @@ fn sheet_prediction_ignores_foreign_screenshot_and_late_results() {
     let original = example().0;
     vision.request = Some(Request {
         rows: boxes(),
+        command: "Сверь сумму".into(),
+        only_differences: false,
         started: Instant::now(),
         step: Step::Check(current.clone(), original, vec![hit()]),
     });
@@ -140,6 +142,8 @@ fn sheet_prediction_ignores_foreign_screenshot_and_late_results() {
     assert!(!vision.busy() && plan.selected.is_empty());
     vision.request = Some(Request {
         rows: boxes(),
+        command: "Сверь сумму".into(),
+        only_differences: false,
         started: Instant::now(),
         step: Step::Read(UserData::new(())),
     });
@@ -227,4 +231,28 @@ fn sheet_runtime_pixel_prediction_follows_text_after_swap() {
         assert!(point.distance(pos2(x, y)) < 3.);
     }
     assert!(plan.selected.is_empty() && !plan.source.output().exists());
+}
+
+#[test]
+fn sheet_explicit_restriction_cannot_be_inferred_or_removed_by_ocr() {
+    for (query, expected) in [
+        ("Только расхождения по сумме и заказам", "сумме и заказам"),
+        (
+            "Сверь заказы и сумму, в письмо только расхождения.",
+            "сверь заказы и сумму",
+        ),
+        ("Покажи только расхождения по цене", "цене"),
+        ("Учти взнос. В черновик только расхождения!", "учти взнос"),
+    ] {
+        let (task, limited) = split_scope(query).unwrap();
+        assert_eq!(task, expected);
+        assert!(limited);
+    }
+    assert_eq!(
+        split_scope("Только сумму").unwrap(),
+        ("только сумму".into(), false)
+    );
+    assert!(split_scope("Сумма, в письмо не только расхождения").is_err());
+    assert!(split_scope("Расхождения").is_err());
+    assert!(split_scope("Вложи всю книгу").is_err());
 }

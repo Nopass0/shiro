@@ -246,6 +246,8 @@ enum Step {
 }
 struct Request {
     rows: Rows,
+    command: String,
+    only_differences: bool,
     started: Instant,
     step: Step,
 }
@@ -284,6 +286,57 @@ pub(super) struct Selection {
     stop: Halt,
     ctx: Option<Context>,
     highlight: Option<Instant>,
+}
+
+// Явный ограничитель раскрытия данных. Подпроцессу передаётся
+// оставшаяся просьба о выборе колонок. Обратно расширить состав
+// вложения модель не может.
+fn split_scope(phrase: &str) -> Result<(String, bool), &'static str> {
+    let normalized = phrase.to_lowercase().replace('ё', "е");
+    let cleaned = normalized.split_whitespace().collect::<Vec<_>>().join(" ");
+    let s = cleaned.trim_end_matches(['.', '!', '?']);
+    let prefixes = [
+        "только расхождения по ",
+        "в письмо только расхождения по ",
+        "покажи только расхождения по ",
+        "сверь только расхождения по ",
+    ];
+    let suffixes = [
+        "в письмо только расхождения",
+        "в черновик только расхождения",
+        "в письме только расхождения",
+        "вложи только расхождения",
+        "только расхождения",
+    ];
+    let mut choice = s;
+    let mut limited = false;
+    for prefix in prefixes {
+        if let Some(rest) = s.strip_prefix(prefix) {
+            choice = rest;
+            limited = true;
+            break;
+        }
+    }
+    if !limited {
+        for suffix in suffixes {
+            if let Some(rest) = s.strip_suffix(suffix) {
+                if rest.ends_with([' ', ',', '.', ';']) {
+                    choice = rest.trim_end_matches([' ', ',', '.', ';']);
+                    limited = true;
+                    break;
+                }
+            }
+        }
+    }
+    if choice.is_empty()
+        || choice.contains("расхожд")
+        || choice.contains("письм")
+        || choice.contains("черновик")
+        || choice.contains("вложи")
+    {
+        return Err("Укажи названия, например «Только расхождения по сумме и заказам».");
+    }
+    Ok((choice.to_owned(), limited))
 }
 
 impl Selection {
@@ -372,9 +425,15 @@ impl Selection {
             if let Err(msg) = rows.bounds() {
                 return Some(msg.into());
             }
+            let (command, only_differences) = match split_scope(&self.query) {
+                Ok(request) => request,
+                Err(msg) => return Some(msg.into()),
+            };
             self.stop.renew();
             self.request = Some(Request {
                 rows,
+                command,
+                only_differences,
                 started: Instant::now(),
                 step: Step::Read(screenshot(ctx)),
             });
@@ -402,7 +461,7 @@ impl Selection {
                 Ok(Some((proof, rgb))) => {
                     let root = root.to_owned();
                     let source = plan.source.clone();
-                    let query = self.query.clone();
+                    let query = current.command.clone();
                     let stop = self.stop.clone();
                     let global = global.clone();
                     let repaint = ctx.clone();
@@ -426,15 +485,18 @@ impl Selection {
             Step::Check(token, proof, hits) => match frame(ctx, &token, &rows) {
                 Ok(None) => Ok(Step::Check(token, proof, hits)),
                 Err(msg) => Err(msg),
-                Ok(Some((current, _))) if current == proof => {
+                Ok(Some((latest, _))) if latest == proof => {
                     match proof.validate(&rows, &plan.view.columns, &hits) {
                         Ok(ids) if !self.stop.stopped() && !global.stopped() => {
                             plan.selected = ids;
+                            plan.only_differences |= current.only_differences;
                             self.highlight = Some(Instant::now());
                             ctx.request_repaint();
-                            return Some(
-                                "Отметила по снимку окна. Проверь выбор перед сохранением.".into(),
-                            );
+                            return Some(if plan.only_differences {
+                                "Отметила по снимку. В письмо войдут только расхождения. Проверь выбор.".into()
+                            } else {
+                                "Отметила по снимку окна. Проверь выбор перед сохранением.".into()
+                            });
                         }
                         _ => Err(MISMATCH.into()),
                     }

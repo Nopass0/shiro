@@ -466,7 +466,11 @@ def build(headers, body, last, chosen, results):
 
 
 def inspect(request, alternatives=None):
-    if not isinstance(request, dict) or set(request) - {"separator", "audit"} != {
+    if not isinstance(request, dict) or set(request) - {
+        "separator",
+        "audit",
+        "differences",
+    } != {
         "kind",
         "sheet",
         "encoding",
@@ -479,11 +483,14 @@ def inspect(request, alternatives=None):
     )
     separator = request.get("separator", "auto")
     add_audit = request.get("audit", False)
+    differences = request.get("differences", False)
     if (
         kind not in ("csv", "xlsx")
         or encoding not in ("auto", "cp1251")
         or separator not in ("auto", ",", ";", "\t")
         or type(add_audit) is not bool
+        or type(differences) is not bool
+        or (differences and (not add_audit or not chosen))
         or type(sheet) is not int
         or not isinstance(chosen, list)
         or any(type(j) is not int for j in chosen)
@@ -529,11 +536,19 @@ def inspect(request, alternatives=None):
         if add_audit:
             # Пересобираем только явные агрегаты. В отдельной книге отсутствуют
             # лишние строки, исходные свойства документа и имена листов.
-            summary = {"Сверка": [row[:6] for row in audit]}
+            columns = [
+                j
+                for j in chosen
+                if not differences or results[j][0]["state"] == "Расхождение"
+            ]
+            # При нуле различий остаётся одна строка заголовков. Не подменяем
+            # пустой список всеми проверенными столбцами или исходными строками.
+            summary = {"Сверка": [audit[0][:6], *(results[j][1][:6] for j in columns)]}
             aggregate = workbook(summary)
             if len(aggregate) > MAX_AUDIT or read_book(aggregate) != summary:
                 raise Invalid("Не удалось подтвердить сводку.")
             answer.update(
+                audit_columns=columns,
                 audit=base64.b64encode(aggregate).decode("ascii"),
                 audit_sha256=hashlib.sha256(aggregate).hexdigest(),
             )
