@@ -10,6 +10,7 @@ import numpy as np
 from .articulation import lead, margins
 from .mel import Synth, durations, letters, segment, stretch
 from .mel_dialogue import mix_pause, release
+from .mel_diction import spelling
 from .mel_reactions import surprise_clock
 from .mel_rhythm import connect, internal, name_duration, shorten, syllables
 from .vocos import BATCH, FIRST, HOP, RADIUS
@@ -123,8 +124,15 @@ class StreamingSynth(Synth):
         profile = self.settings.get("profile")
         dialogue = self.settings.get("dialogue") if profile is not None else None
         connected = dialogue is not None and self.settings.get("connected", False)
+        diction = (
+            self.settings.get("diction")
+            if connected and not self.settings.get("explicit", False)
+            else None
+        )
         if articulate:
             text = lead(text)
+        if diction is not None:
+            text = spelling(text)
         ids, hints = letters(text)
         controls = self.controls(style)
         x, d = self.enc.run(
@@ -147,6 +155,8 @@ class StreamingSynth(Synth):
                 return None
             x, d = connect(text, controls, self.enc, x, d)
             x, d = internal(text, controls, self.enc, x, d)
+            if diction is not None:
+                x = diction.encode(text, controls, self.enc, x)
         if profile is not None:
             d = profile.timing(hints, x, d)
         spans = durations(
@@ -167,6 +177,8 @@ class StreamingSynth(Synth):
             if connected:
                 spans = name_duration(text, spans)
                 spans = syllables(text, spans, self.settings["rate"])
+                if diction is not None:
+                    spans = diction.timing(text, spans, self.settings["rate"])
                 if (
                     self.settings.get("fluent", False)
                     and reactions is not None

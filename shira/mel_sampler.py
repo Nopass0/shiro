@@ -13,6 +13,7 @@ import numpy as np
 from .articulation import ArticulatedFront, split_intro
 from .mel import SPEECH, segment
 from .mel_dialogue import Dialogue
+from .mel_diction import Diction
 from .mel_expression import Expression, blend
 from .mel_gestures import Gestures
 from .mel_profile import VoiceProfile
@@ -112,6 +113,7 @@ class DesktopVoice:
         connected=True,
         expressive=True,
         fluent=True,
+        diction=True,
     ):
         front = ArticulatedFront if articulation else RussianFront
         self.front = front(base / "accent.bin")
@@ -143,6 +145,11 @@ class DesktopVoice:
         self.breaths = bool(breaths)
         self.connected = bool(connected)
         self.fluent = bool(fluent)
+        self.diction = (
+            Diction.load(base / "voice_diction.npz", self.identity)
+            if diction and self.dialogue
+            else None
+        )
         self.expression = (
             Expression.load(base / "voice_expression.npz", self.identity)
             if self.dialogue and expressive
@@ -249,6 +256,7 @@ class DesktopVoice:
             breaths=breaths is True,
             connected=self.connected,
             fluent=self.fluent,
+            diction=self.diction,
             automatic=automatic,
             acting_code=acting_code,
             explicit="+" in text or "\u0301" in text,

@@ -1,0 +1,260 @@
+{
+  "source": "44069a7bec1383d13f0e3549b41d104f5b9a0f48f3d1a4f0a5e70b922e5196a5",
+  "version": "shiro-diction-1",
+  "profile": "3378f4941e153beae5777f17b17b0b1ecfe8a449ab044f83fd72de84ae11df45",
+  "bytes": 42936,
+  "parameters": 5120,
+  "pooled_statistics": 5140,
+  "frames": [
+    14.0,
+    8.5,
+    10.0,
+    8.5,
+    7.0,
+    12.5,
+    5.0,
+    6.5,
+    2.0,
+    9.5,
+    9.5,
+    4.0,
+    7.0,
+    5.0,
+    10.0,
+    10.0,
+    5.0,
+    3.5,
+    3.0,
+    2.0
+  ],
+  "notes": "Unscaled learned residual on the frozen prior with forced alignments. Validation phrases share the target word with training, but no full texts. Separate PCM checks are required for the shipped clock and style controls.",
+  "optimizer": "ShiraStep",
+  "lr": 0.006,
+  "steps": 50,
+  "dataset": {
+    "data_sha256": "6f8b58459d4848066e7277b3d543149c672d1dad7a793fdbfdd9f4a31defb733",
+    "settings": {
+      "device": "cpu",
+      "download": false,
+      "cpu_asr": false,
+      "threads": 1,
+      "start": 0,
+      "stop": 32,
+      "steps": 10,
+      "guide": 1.8,
+      "shard": 16,
+      "batch": 2,
+      "cer": 0.15,
+      "align": 0.61,
+      "examples": 16
+    },
+    "counts": {
+      "alignment": 1,
+      "transcript": 3,
+      "kept": 28
+    },
+    "generated": 32,
+    "seconds": 36.83,
+    "wall": 1233.72,
+    "profile": {
+      "flow": 1218.24,
+      "asr": 13.68,
+      "align": 1.78
+    },
+    "shards": {
+      "mel00000.npz": {
+        "hash": "f36d21e1e31034afb98b307dbfc8aee8b781ae2e94b86384ec768be7f384cee4",
+        "size": 166954,
+        "kept": 14
+      },
+      "mel00016.npz": {
+        "hash": "4c175c2b01ea484fa4578e9204b2b38948a8277e7a677be84efb230d432ae143",
+        "size": 187661,
+        "kept": 14
+      }
+    }
+  },
+  "train_counts": {
+    "сверю": 6,
+    "маяк": 6,
+    "ферзь": 4,
+    "отчёта": 4
+  },
+  "valid_counts": {
+    "маяк": 2,
+    "сверю": 2,
+    "отчёта": 1
+  },
+  "ignored": [
+    "bcfd5491cb98e41ed504",
+    "f7025a8bff0039203c14",
+    "7eb12ee378042a3efe61"
+  ],
+  "history": [
+    {
+      "step": 0,
+      "train": {
+        "objective": 0.802244,
+        "local_mae": 0.944471,
+        "smoothed_mae": 0.808401,
+        "power_huber": 0.982858
+      },
+      "valid": {
+        "objective": 0.936154,
+        "local_mae": 1.105241,
+        "smoothed_mae": 0.933244,
+        "power_huber": 1.531873
+      }
+    },
+    {
+      "step": 5,
+      "train": {
+        "objective": 0.74802,
+        "local_mae": 0.874217,
+        "smoothed_mae": 0.74899,
+        "power_huber": 0.882775
+      },
+      "valid": {
+        "objective": 0.88542,
+        "local_mae": 1.041487,
+        "smoothed_mae": 0.87896,
+        "power_huber": 1.41869
+      }
+    },
+    {
+      "step": 10,
+      "train": {
+        "objective": 0.705159,
+        "local_mae": 0.817613,
+        "smoothed_mae": 0.699982,
+        "power_huber": 0.820997
+      },
+      "valid": {
+        "objective": 0.836242,
+        "local_mae": 0.98173,
+        "smoothed_mae": 0.82526,
+        "power_huber": 1.296926
+      }
+    },
+    {
+      "step": 15,
+      "train": {
+        "objective": 0.668103,
+        "local_mae": 0.769639,
+        "smoothed_mae": 0.658091,
+        "power_huber": 0.753945
+      },
+      "valid": {
+        "objective": 0.805662,
+        "local_mae": 0.944052,
+        "smoothed_mae": 0.791199,
+        "power_huber": 1.225767
+      }
+    },
+    {
+      "step": 20,
+      "train": {
+        "objective": 0.635467,
+        "local_mae": 0.727173,
+        "smoothed_mae": 0.621543,
+        "power_huber": 0.691247
+      },
+      "valid": {
+        "objective": 0.769131,
+        "local_mae": 0.897502,
+        "smoothed_mae": 0.750068,
+        "power_huber": 1.154333
+      }
+    },
+    {
+      "step": 25,
+      "train": {
+        "objective": 0.609498,
+        "local_mae": 0.692778,
+        "smoothed_mae": 0.591732,
+        "power_huber": 0.646422
+      },
+      "valid": {
+        "objective": 0.731547,
+        "local_mae": 0.849508,
+        "smoothed_mae": 0.707781,
+        "power_huber": 1.079027
+      }
+    },
+    {
+      "step": 30,
+      "train": {
+        "objective": 0.58972,
+        "local_mae": 0.665716,
+        "smoothed_mae": 0.568605,
+        "power_huber": 0.617202
+      },
+      "valid": {
+        "objective": 0.704398,
+        "local_mae": 0.8145,
+        "smoothed_mae": 0.676127,
+        "power_huber": 1.029275
+      }
+    },
+    {
+      "step": 35,
+      "train": {
+        "objective": 0.57464,
+        "local_mae": 0.644579,
+        "smoothed_mae": 0.550614,
+        "power_huber": 0.597632
+      },
+      "valid": {
+        "objective": 0.68911,
+        "local_mae": 0.794901,
+        "smoothed_mae": 0.657852,
+        "power_huber": 0.997304
+      }
+    },
+    {
+      "step": 40,
+      "train": {
+        "objective": 0.56172,
+        "local_mae": 0.626768,
+        "smoothed_mae": 0.535024,
+        "power_huber": 0.57823
+      },
+      "valid": {
+        "objective": 0.681618,
+        "local_mae": 0.78516,
+        "smoothed_mae": 0.648583,
+        "power_huber": 0.978226
+      }
+    },
+    {
+      "step": 45,
+      "train": {
+        "objective": 0.550939,
+        "local_mae": 0.612093,
+        "smoothed_mae": 0.521753,
+        "power_huber": 0.560315
+      },
+      "valid": {
+        "objective": 0.679758,
+        "local_mae": 0.782398,
+        "smoothed_mae": 0.645593,
+        "power_huber": 0.970922
+      }
+    },
+    {
+      "step": 50,
+      "train": {
+        "objective": 0.542605,
+        "local_mae": 0.600517,
+        "smoothed_mae": 0.511294,
+        "power_huber": 0.54708
+      },
+      "valid": {
+        "objective": 0.680956,
+        "local_mae": 0.783251,
+        "smoothed_mae": 0.645601,
+        "power_huber": 0.974149
+      }
+    }
+  ]
+}
