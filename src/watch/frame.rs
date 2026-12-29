@@ -13,6 +13,8 @@ pub(crate) struct Hit {
     pub label: String,
     pub bounds: Bounds,
     pub score: f32,
+    // Assigned by the local route, never deserialized from the worker.
+    pub(super) transferred: bool,
 }
 impl Hit {
     pub fn center(&self) -> [f32; 2] {
@@ -373,6 +375,35 @@ impl Frame {
         }
         true
     }
+    // On a transfer, a single changed digit anywhere in the client can
+    // introduce a second copy of the requested label. Compare all rows
+    // exactly, still ignoring title-bar changes caused by focus.
+    pub(crate) fn unchanged_client(&self, other: &Self) -> bool {
+        if self.paint_pending
+            || other.paint_pending
+            || self.rgb.dimensions() != other.rgb.dimensions()
+            || self.client != other.client
+        {
+            return false;
+        }
+        let [l, t, r, b] = self.client;
+        let stride = self.rgb.width() as usize * 3;
+        let a = self.rgb.as_raw();
+        let z = other.rgb.as_raw();
+        (t..b).all(|row| {
+            let offset = row as usize * stride;
+            let range = offset + l as usize * 3..offset + r as usize * 3;
+            a[range.clone()] == z[range]
+        })
+    }
+    #[cfg(windows)]
+    pub(crate) fn matches_hit(&self, other: &Self, hit: &Hit) -> bool {
+        if hit.transferred {
+            self.unchanged_client(other)
+        } else {
+            self.same(other, Some(hit.bounds))
+        }
+    }
     pub fn same(&self, other: &Self, bounds: Option<Bounds>) -> bool {
         if self.rgb.dimensions() != other.rgb.dimensions() || self.client != other.client {
             return false;
@@ -483,6 +514,7 @@ impl Answer {
         };
         let hit = Hit {
             label: value["label"].as_str().unwrap_or_default().to_owned(),
+            transferred: false,
             bounds,
             score: value["confidence"].as_f64().unwrap_or_default() as f32,
         };

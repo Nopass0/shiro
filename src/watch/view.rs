@@ -52,7 +52,7 @@ impl Session {
         let hit = if self.clicked.is_some() {
             ui.label(text("Сверяю окно и проверяю результат нажатия…", 14., MINT));
             None
-        } else if self.hint && self.painting.is_some() {
+        } else if self.painting.is_some() {
             let status = if self.waiting_for_paint() {
                 "Жду, пока отрисуется список…"
             } else {
@@ -233,7 +233,7 @@ impl route::Route {
     fn editor(&mut self, ui: &mut Ui, note: &mut String, permit: &mut bool) {
         if self.len() == 0 {
             ui.label(title("Маршрут из 2–10 шагов", 16., INK));
-            ui.label(text("По одной точной подписи в строке. Варианты на разных языках раздели знаком «|». Выбери нужный язык до запуска.",14.,INK));
+            ui.label(text("По одной точной подписи в строке. Раздели варианты знаком «|» и выбери нужный до запуска.",14.,INK));
             if ui
                 .add(
                     TextEdit::multiline(&mut self.text)
@@ -246,6 +246,25 @@ impl route::Route {
                 .changed()
             {
                 note.clear();
+            }
+            let mut append = None;
+            let draft = self.text.trim();
+            if !draft.is_empty() && draft.lines().count() < route::MAX_STEPS {
+                ui.horizontal_wrapped(|ui| {
+                    ui.label(text("Искать ту же подпись в другом окне", 13., MUTE));
+                    for (i, line) in draft.lines().enumerate() {
+                        if !line.trim().is_empty() && !line.trim().starts_with('@') {
+                            let caption = format!("Из шага {}", i + 1);
+                            if ui.button(caption).on_hover_text(line).clicked() {
+                                append = Some(i);
+                            }
+                        }
+                    }
+                });
+            }
+            if let Some(i) = append {
+                *note = self.append_transfer(i).err().unwrap_or_default();
+                *permit = false;
             }
             if key(ui, "Проверить список", true) {
                 *note = self.plan().err().unwrap_or_default();
@@ -322,7 +341,17 @@ impl route::Route {
                     if i == self.done() { MINT } else { MUTE },
                 ));
                 let choices = self.options(i);
-                if choices.len() == 1 {
+                if let Some(source) = self.source(i) {
+                    ui.label(text(
+                        format!(
+                            "В другом окне найти «{}» из шага {}",
+                            self.label(i).unwrap_or_default(),
+                            source + 1
+                        ),
+                        14.,
+                        MINT,
+                    ));
+                } else if choices.len() == 1 {
                     ui.label(text(
                         &choices[0],
                         14.,
@@ -383,6 +412,8 @@ impl Watch {
                         ui.label(text("Только подсветка. Проверь выбранный документ и продолжи вручную.",13.,AMBER));
                     } else if s.selected.is_some() {
                         ui.label(text("Учебный TXT. Проверь имя файла в Блокноте перед отдельным F10.",13.,AMBER));
+                    } else if let Some(source) = r.source(r.done()) {
+                        ui.label(text(format!("Подпись из шага {}. Проверь новую рамку и нажми F10.", source + 1), 13., MUTE));
                     } else if s.rechecked {
                         ui.label(text("Кадр изменился, клика не было. Проверь новую рамку и нажми F10.",13.,AMBER));
                     } else {
@@ -404,7 +435,23 @@ impl Watch {
                 }
                 if let Some(r)=&mut self.route {
                     r.editor(ui,&mut self.note,&mut self.permit);
+                    if r.source(r.done()).is_none() { self.chosen_for_step = None; }
                     if r.goal().is_none()||r.needs_review||target.is_none() {return;}
+                    if r.source(r.done()).is_some() {
+                        let win = target.unwrap();
+                        if self.awaiting_selection(win) {
+                            self.permit = false;
+                            ui.label(text("Нажми F8 в нужном окне. Предыдущий доступ завершён.",14.,AMBER));
+                            return;
+                        }
+                        ui.label(text("Только выбранное окно, до следующего перехода или остановки. Клик требует F10.",13.,MUTE));
+                        if ui.add_enabled_ui(ready, |ui| primary(ui,"Разрешить кадры и найти подпись")).inner {
+                            self.permit = true;
+                            go = true;
+                        }
+                        if !ready {ui.label(text("Жду готовности локального движка.",13.,AMBER));}
+                        return;
+                    }
                 } else {
                     ui.horizontal_wrapped(|ui|{
                         let old=self.hint;
@@ -450,6 +497,7 @@ impl Watch {
             self.finish(worker, "Поток остановлен.");
         } else if switch {
             self.hint = false;
+            self.chosen_for_step = None;
             self.permit = false;
             self.query.clear();
             self.note.clear();

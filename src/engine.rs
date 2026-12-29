@@ -702,6 +702,7 @@ impl App {
                     self.state.demo = false;
                     self.navigate(Page::Desk);
                 }
+                self.feed.selected_after_f8(&t);
                 self.state.target = Some(t);
                 self.state.warning.clear();
                 self.state.status = if needle {

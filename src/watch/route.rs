@@ -7,17 +7,24 @@ pub(super) const MAX_STEPS: usize = 10;
 pub(super) const MAX_TEXT: usize = MAX_STEPS * 300;
 const MAX_OPTIONS: usize = 3;
 
+// A reference only reuses an exact caption supplied by the user. It
+// cannot carry pixels, OCR, window identity, a command, or a click grant.
+enum Step {
+    Literal(Vec<String>),
+    Transfer(usize),
+}
+
 #[derive(Default)]
 pub(super) struct Route {
     pub text: String,
-    steps: Vec<Vec<String>>,
+    steps: Vec<Step>,
     choices: [usize; MAX_STEPS],
     observed: usize,
     reviewed: usize,
     pub needs_review: bool,
 }
 
-fn parse(text: &str) -> Result<Vec<Vec<String>>, String> {
+fn parse(text: &str) -> Result<Vec<Step>, String> {
     if text.chars().count() > MAX_TEXT {
         return Err("Сократи список до десяти коротких строк.".into());
     }
@@ -27,10 +34,28 @@ fn parse(text: &str) -> Result<Vec<Vec<String>>, String> {
         if n > MAX_STEPS {
             return Err("В маршруте может быть до десяти шагов.".into());
         }
+        if let Some(token) = line.trim().strip_prefix('@') {
+            let source = token
+                .parse::<usize>()
+                .ok()
+                .filter(|n| n.to_string() == token)
+                .and_then(|n| n.checked_sub(1))
+                .filter(|&i| matches!(steps.get(i), Some(Step::Literal(_))));
+            match source {
+                Some(i) => steps.push(Step::Transfer(i)),
+                None => {
+                    return Err(format!(
+                        "Шаг {n}. Выбери более ранний шаг с самой подписью."
+                    ))
+                }
+            }
+            continue;
+        }
         let mut options = Vec::new();
         for option in line.split('|') {
             let label = option.trim();
-            if options.len() >= MAX_OPTIONS || !frame::valid_query(label) {
+            if options.len() >= MAX_OPTIONS || label.starts_with('@') || !frame::valid_query(label)
+            {
                 return Err(format!(
                     "Шаг {n}. Нужна полная подпись или до трёх вариантов через «|»."
                 ));
@@ -48,15 +73,18 @@ fn parse(text: &str) -> Result<Vec<Vec<String>>, String> {
             }
             options.push(label.to_owned());
         }
-        steps.push(options);
+        steps.push(Step::Literal(options));
     }
     if steps.len() < 2 {
         return Err("Введи от двух до десяти шагов. Каждый с новой строки.".into());
     }
     for (i, step) in steps.iter().enumerate() {
-        if step.iter().any(|label| practice::open(label))
+        let Step::Literal(choices) = step else {
+            continue;
+        };
+        if choices.iter().any(|label| practice::open(label))
             && (i + 1 != steps.len()
-                || !steps[i - 1].iter().all(|label| practice::plain_file(label)))
+                || !matches!(&steps[i - 1], Step::Literal(options) if options.iter().all(|label| practice::plain_file(label))))
         {
             return Err(
                 "Открытие допустимо только в конце после простого имени учебного TXT без пути."
@@ -94,7 +122,33 @@ impl Route {
         self.len() > 0 && self.done() == self.len()
     }
     pub fn options(&self, i: usize) -> &[String] {
-        self.steps.get(i).map_or(&[], Vec::as_slice)
+        match self.steps.get(i) {
+            Some(Step::Literal(choices)) => choices,
+            _ => &[],
+        }
+    }
+    pub fn source(&self, i: usize) -> Option<usize> {
+        match self.steps.get(i) {
+            Some(Step::Transfer(from)) => Some(*from),
+            _ => None,
+        }
+    }
+    pub fn label(&self, i: usize) -> Option<&str> {
+        let slot = self.source(i).unwrap_or(i);
+        self.options(slot)
+            .get(self.selection(slot))
+            .map(String::as_str)
+    }
+    // Append a reference in the draft. Validate the complete route before
+    // accepting it, including limits and the final practice-open restriction.
+    pub fn append_transfer(&mut self, source: usize) -> Result<(), String> {
+        if self.len() != 0 || source >= MAX_STEPS {
+            return Err("Сначала открой список для редактирования.".into());
+        }
+        let text = format!("{}\n@{}", self.text.trim_end(), source + 1);
+        parse(&text)?;
+        self.text = text;
+        Ok(())
     }
     pub fn selection(&self, i: usize) -> usize {
         self.choices.get(i).copied().unwrap_or(0)
@@ -108,8 +162,7 @@ impl Route {
         changed
     }
     pub fn goal(&self) -> Option<&str> {
-        let i = self.done();
-        self.options(i).get(self.selection(i)).map(String::as_str)
+        self.label(self.done())
     }
     pub fn receipt(&mut self, change: Change) {
         if !self.needs_review && self.goal().is_some() {

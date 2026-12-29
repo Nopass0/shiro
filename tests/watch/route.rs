@@ -143,3 +143,70 @@ fn open_is_a_final_label_only_after_a_plain_text_filename() {
         assert!(parse(&format!("PLAN.TXT\n{label}")).is_err());
     }
 }
+
+#[test]
+fn transfers_use_only_a_completed_user_choice_and_block_special_actions() {
+    let mut r = plan("Atlas 42 | Atlas 43\nИмя\n@1\n@1");
+    assert_eq!(r.label(2), Some("Atlas 42"));
+    assert!(r.select(0, 1));
+    assert_eq!(r.label(3), Some("Atlas 43"));
+    assert!(!r.select(2, 0));
+    r.receipt(Change::Stable);
+    assert!(!r.select(0, 0));
+    assert_eq!(r.goal(), Some("Имя"));
+    r.receipt(Change::Unclear);
+    assert!(r.needs_review && r.done() == 1);
+    r.review(true);
+    assert_eq!(r.source(r.done()), Some(0));
+    assert_eq!(r.goal(), Some("Atlas 43"));
+    r.receipt(Change::Stable);
+    assert_eq!(r.goal(), Some("Atlas 43"));
+    r.receipt(Change::Stable);
+    assert!(r.complete() && r.goal().is_none());
+    r.edit();
+    assert!(r.label(2).is_none());
+    r.plan().unwrap();
+    assert_eq!(r.label(2), Some("Atlas 42"));
+
+    for bad in [
+        "@1\nAtlas",
+        "Atlas\n@2",
+        "Atlas\n@3\nGold",
+        "Atlas\n@1\n@2",
+        "Atlas\n@0",
+        "Atlas\n@01",
+        "Atlas\n@+1",
+        "Atlas\n@１",
+        "Atlas\n@ 1",
+        "Atlas\n@1|Gold",
+        "Atlas\nGold|@1",
+        "Atlas\n@1 Delete",
+        "Atlas\n@1.exe",
+        "Atlas\n@18446744073709551616",
+        "Delete\n@1",
+        "Отправить\n@1",
+        "Atlas|Password\n@1",
+        "Atlas\nOpen\n@1",
+        "Item.txt\n@1\nOpen",
+    ] {
+        assert!(parse(bad).is_err(), "{bad}");
+    }
+}
+
+#[test]
+fn editor_appends_only_valid_direct_transfers_without_overwriting_the_draft() {
+    let mut r = Route::default();
+    r.text = "Atlas | Gold\n".into();
+    assert!(r.append_transfer(1).is_err());
+    assert_eq!(r.text, "Atlas | Gold\n");
+    r.append_transfer(0).unwrap();
+    assert_eq!(r.text, "Atlas | Gold\n@1");
+    assert!(r.append_transfer(1).is_err());
+    for _ in 0..8 {
+        r.append_transfer(0).unwrap();
+    }
+    assert!(r.append_transfer(0).is_err());
+    r.plan().unwrap();
+    assert_eq!(r.len(), 10);
+    assert!(r.append_transfer(0).is_err());
+}

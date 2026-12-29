@@ -78,6 +78,7 @@ struct Session {
     win: Target,
     goal: String,
     hint: bool,
+    transfer: bool,
     selected: Option<practice::Selection>,
     latest: Option<Arc<Frame>>,
     pending: Option<Request>,
@@ -100,6 +101,7 @@ impl Session {
             win,
             goal,
             hint: false,
+            transfer: false,
             selected: None,
             latest: None,
             pending: None,
@@ -119,9 +121,10 @@ impl Session {
     fn recheck(&mut self, fresh: Arc<Frame>) {
         // A preflight veto guarantees that no input was dispatched. Keep
         // only the selected window and label, not the old authorization.
-        let hint = self.hint;
+        let (hint, transfer) = (self.hint, self.transfer);
         *self = Self::new(self.win.clone(), self.goal.clone());
         self.hint = hint;
+        self.transfer = transfer;
         self.rechecked = true;
         self.next(fresh);
     }
@@ -145,7 +148,14 @@ impl Session {
                 }
             }
         }
-        if self.hint && image.paint_pending {
+        if self.transfer && !identical {
+            if let Some(query) = self.pending.as_mut() {
+                if !query.image.unchanged_client(&image) {
+                    query.invalidated = true;
+                }
+            }
+        }
+        if (self.hint || self.transfer) && image.paint_pending {
             self.painting.get_or_insert(image.at);
             self.evidence = None;
             // Even if a similar row reappears, require a new inference.
@@ -166,7 +176,8 @@ impl Session {
         if self.evidence.as_ref().is_some_and(|proof| {
             let bounds = proof.answer.bounds();
             let interval = if bounds.is_some() { VALID } else { NO_TARGET };
-            proof.returned.elapsed() > interval || (!identical && !proof.image.same(&image, bounds))
+            proof.returned.elapsed() > interval
+                || (!identical && !self.matches(&proof.image, &image, bounds))
         }) {
             self.evidence = None;
         }
@@ -181,14 +192,21 @@ impl Session {
         self.due = image.at + interval.max(budget);
         self.latest = Some(image);
     }
+    fn matches(&self, original: &Frame, current: &Frame, bounds: Option<frame::Bounds>) -> bool {
+        if self.transfer {
+            original.unchanged_client(current)
+        } else {
+            original.same(current, bounds)
+        }
+    }
     fn waiting_for_paint(&self) -> bool {
-        self.hint
+        (self.hint || self.transfer)
             && self
                 .painting
                 .is_some_and(|at| at.elapsed() < frame::PAINT_BUDGET)
     }
     fn request(&mut self, seq: u64, stream: u64) -> Option<Value> {
-        if self.hint && self.painting.is_some() {
+        if self.painting.is_some() {
             return None;
         }
         if self.pending.is_some() || self.evidence.is_some() || self.clicked.is_some() {
@@ -224,16 +242,19 @@ impl Session {
         if v["protected"] == true {
             return Err("Защищённые данные. Продолжи самостоятельно.".into());
         }
-        let answer = if self.hint {
+        let mut answer = if self.hint {
             Answer::hint(v, &request.image)
         } else {
             Answer::read(v, &self.goal, &request.image)
         };
+        if let Answer::Found(hit) = &mut answer {
+            hit.transferred = self.transfer;
+        }
         if request.invalidated
             || self
                 .latest
                 .as_ref()
-                .is_none_or(|latest| !request.image.same(latest, answer.bounds()))
+                .is_none_or(|latest| !self.matches(&request.image, latest, answer.bounds()))
         {
             self.stale = self.stale.saturating_add(1);
             return Ok(());
@@ -267,7 +288,7 @@ impl Session {
             || proof.returned.elapsed() > VALID
             || self.clicked.is_some()
             || self.pending.is_some()
-            || !proof.image.same(current, Some(hit.bounds))
+            || !self.matches(&proof.image, current, Some(hit.bounds))
         {
             return None;
         }
@@ -289,6 +310,9 @@ pub struct Watch {
     query: String,
     hint: bool,
     route: Option<route::Route>,
+    // F8 only identifies the intended window for this one transfer.
+    // Reading the window still requires the explicit start button.
+    chosen_for_step: Option<(usize, Target)>,
     halt: Halt,
     lane: Option<Lane<Reply>>,
     session: Option<Session>,
@@ -331,8 +355,27 @@ impl Watch {
             }
         }
     }
+    pub fn selected_after_f8(&mut self, win: &Target) {
+        self.chosen_for_step = self.route.as_ref().and_then(|r| {
+            (r.source(r.done()).is_some() && !r.needs_review && !self.active() && self.open)
+                .then(|| (r.done(), win.clone()))
+        });
+    }
+    fn awaiting_selection(&self, win: &Target) -> bool {
+        self.route.as_ref().is_some_and(|r| {
+            r.source(r.done()).is_some()
+                && self
+                    .chosen_for_step
+                    .as_ref()
+                    .is_none_or(|(step, choice)| *step != r.done() || choice != win)
+        })
+    }
     fn begin(&mut self, win: Target, ctx: &Context) {
         if !self.open || !self.permit || self.active() {
+            return;
+        }
+        if self.awaiting_selection(&win) {
+            self.permit = false;
             return;
         }
         let goal = match self.route.as_ref() {
@@ -349,6 +392,7 @@ impl Watch {
             self.finish(None, "Эту цель оставлю тебе. Кадры не запрашивались.");
             return;
         }
+        self.chosen_for_step = None;
         self.halt.renew();
         self.stream = self.stream.wrapping_add(1).max(1);
         self.note.clear();
@@ -358,10 +402,15 @@ impl Watch {
         });
         let mut session = Session::new(win, goal);
         session.hint = self.hint && self.route.is_none();
+        session.transfer = self
+            .route
+            .as_ref()
+            .is_some_and(|r| r.source(r.done()).is_some());
         self.session = Some(session);
     }
     fn finish(&mut self, worker: Option<&Worker>, reason: impl Into<String>) {
         self.permit = false;
+        self.chosen_for_step = None;
         self.halt.stop();
         if std::mem::take(&mut self.init.pending) {
             if let Some(w) = worker {
@@ -550,6 +599,14 @@ impl Watch {
                 "Не вижу устойчивого изменения. Проверь результат вручную.",
             ),
             route::Change::Stable => {
+                if r.source(r.done()).is_some() {
+                    self.finish(
+                        worker,
+                        "Подпись сохранена для следующего шага. Выбери окно по F8.",
+                    );
+                    self.detached = Some(String::new());
+                    return;
+                }
                 if let Some(goal) = r.goal() {
                     // Even consecutive equal captions need a new, visible
                     // proof and a new press. Never transfer OCR or a frame.
@@ -677,3 +734,7 @@ impl Drop for Watch {
 #[cfg(test)]
 #[path = "../tests/watch/client.rs"]
 mod tests;
+
+#[cfg(all(test, windows))]
+#[path = "../tests/watch/transfer_windows.rs"]
+mod transfer_windows;

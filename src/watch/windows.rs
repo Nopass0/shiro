@@ -330,7 +330,7 @@ pub(crate) fn watch_click(
     foreground_target(t, stop)?;
     live(t, stop)?;
     let before = watch_capture(t, stop)?;
-    if !proof.same(&before, Some(hit.bounds)) {
+    if !proof.matches_hit(&before, hit) {
         return Err(CHANGED.into());
     }
     let p = exposed(t, hit)?;
@@ -341,7 +341,7 @@ pub(crate) fn watch_click(
     std::thread::sleep(Duration::from_millis(45));
     live(t, stop)?;
     let fresh = watch_capture(t, stop)?;
-    if !proof.same(&fresh, Some(hit.bounds)) {
+    if !proof.matches_hit(&fresh, hit) {
         return Err(CHANGED.into());
     }
     live(t, stop)?;

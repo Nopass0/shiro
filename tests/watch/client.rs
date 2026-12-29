@@ -966,3 +966,126 @@ fn preview_never_reuses_a_late_answer_after_an_empty_frame() {
     assert!(s.evidence.is_none() && s.stale == 1);
     assert!(s.request(TAG + 1, 20).is_some());
 }
+
+#[test]
+fn transferring_a_caption_never_carries_a_grant_pixels_or_an_old_answer() {
+    let ctx = Context::default();
+    let mut w = routed();
+    let r = w.route.as_mut().unwrap();
+    r.text = "Сведения | Каталог\n@1\n@1".into();
+    r.plan().unwrap();
+    assert!(r.select(0, 1));
+    let old_stream = w.stream;
+    w.session = Some(start());
+    w.session.as_mut().unwrap().clicked = Some(Instant::now());
+    w.after_click(None, Receipt::Step(route::Change::Stable));
+    assert!(w.open && !w.active() && !w.permit && w.halt.stopped());
+    assert!(w.take_detach().is_some());
+    let mut next = window();
+    next.handle += 12;
+    next.title = "Другая форма".into();
+    // A stale target or a simulated button without a fresh F8 is insufficient.
+    w.permit = true;
+    w.begin(next.clone(), &ctx);
+    assert!(!w.active() && !w.permit);
+    w.reselect(None);
+    w.selected_after_f8(&next);
+    assert!(w.awaiting_selection(&window()));
+    let mut moved = next.clone();
+    moved.rect[0] += 1;
+    assert!(w.awaiting_selection(&moved));
+    w.permit = true;
+    w.begin(next.clone(), &ctx);
+    assert!(w.chosen_for_step.is_none());
+    assert!(w.active() && w.permit && w.stream > old_stream);
+    let s = w.session.as_mut().unwrap();
+    assert_eq!(s.goal, GOAL);
+    assert!(s.selected.is_none() && s.evidence.is_none() && s.latest.is_none() && !s.hint);
+    assert!(s.confirmation(Instant::now()).is_none());
+    let seq = TAG + 42;
+    w.seq = seq;
+    s.next(image(0, 17));
+    let fresh = s.request(seq, w.stream).unwrap();
+    assert_eq!(fresh["target"], GOAL);
+    assert!(!fresh.to_string().contains("Сведения"));
+    let mut old = answer(seq);
+    old["stream"] = json!(old_stream);
+    w.receive(&old, None);
+    assert!(w.session.as_ref().unwrap().evidence.is_none());
+    w.approve(Instant::now(), None);
+    assert!(w.session.as_ref().unwrap().clicked.is_none());
+    w.session.as_mut().unwrap().clicked = Some(Instant::now());
+    w.after_click(None, Receipt::Step(route::Change::Stable));
+    assert!(!w.active() && !w.permit && w.take_detach().is_some());
+    assert!(w.awaiting_selection(&next));
+    w.reselect(None);
+    w.selected_after_f8(&next);
+    w.close(None);
+    assert!(w.route.is_none() && w.chosen_for_step.is_none() && !w.open);
+}
+
+#[test]
+fn transfer_button_and_explicit_start_are_reachable_in_the_route_ui() {
+    use crate::pages::layout_tests::{click, draw, fixture, text_rect};
+    use crate::Page;
+    let size = egui::vec2(892., 832.);
+    let (ctx, mut app) = fixture(Page::Desk);
+    app.state.target = Some(window());
+    app.feed.open = true;
+    let r = app.feed.route.get_or_insert_with(route::Route::default);
+    r.text = "Atlas | Gold".into();
+    draw(&ctx, &mut app, size, vec![]);
+    let out = draw(&ctx, &mut app, size, vec![]);
+    click(&ctx, &mut app, size, text_rect(&out, "Из шага 1").center());
+    let r = app.feed.route.as_mut().unwrap();
+    assert_eq!(r.text, "Atlas | Gold\n@1");
+    r.plan().unwrap();
+    assert!(r.select(0, 1));
+    r.receipt(route::Change::Stable);
+    let out = draw(&ctx, &mut app, size, vec![]);
+    text_rect(&out, "В другом окне найти «Gold» из шага 1");
+    text_rect(&out, "Нажми F8 в нужном окне. Предыдущий доступ завершён.");
+    assert!(!app.feed.permit && !app.feed.active());
+    app.feed.reselect(None);
+    app.feed.selected_after_f8(&window());
+    let out = draw(&ctx, &mut app, size, vec![]);
+    text_rect(&out, "Разрешить кадры и найти подпись");
+    assert!(!app.feed.permit && !app.feed.active());
+    app.emergency_stop();
+    assert!(app.feed.route.is_none() && app.feed.chosen_for_step.is_none());
+}
+
+#[test]
+fn transferred_label_requires_fresh_client_pixels_even_after_a_transient_duplicate() {
+    let mut s = Session::new(window(), GOAL.to_owned());
+    s.transfer = true;
+    s.next(unpainted());
+    assert!(s.request(TAG, 20).is_none());
+    s.next(image(0, 0));
+    assert!(s.request(TAG + 1, 20).is_some());
+    let mut changed = image(0, 0);
+    Arc::get_mut(&mut changed)
+        .unwrap()
+        .rgb
+        .put_pixel(311, 170, Rgb([0, 0, 0]));
+    s.next(changed.clone());
+    s.next(image(0, 0));
+    s.receive(&answer(TAG + 1)).unwrap();
+    assert!(s.evidence.is_none() && s.stale == 1);
+    assert!(s.request(TAG + 2, 20).is_some());
+    s.receive(&answer(TAG + 2)).unwrap();
+    s.evidence.as_mut().unwrap().shown = Some(Instant::now());
+    assert!(s.confirmation(Instant::now()).unwrap().0.transferred);
+    let mut title = image(0, 0);
+    Arc::get_mut(&mut title)
+        .unwrap()
+        .rgb
+        .put_pixel(91, 1, Rgb([0, 0, 0]));
+    s.next(title);
+    assert!(s.confirmation(Instant::now()).is_some());
+    s.next(changed);
+    assert!(s.confirmation(Instant::now()).is_none());
+    assert!(s.evidence.is_none());
+    s.recheck(unpainted());
+    assert!(s.transfer && s.request(TAG + 3, 20).is_none());
+}
