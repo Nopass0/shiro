@@ -442,7 +442,7 @@ impl Camera {
                 .id(Id::new(super::SEARCH))
                 .char_limit(128)
                 .desired_width(w)
-                .hint_text("Что найти на экране?");
+                .hint_text("Какую подпись найти?");
             if ui.add_enabled(!pending && !s.repeat, edit).changed() {
                 s.scene = None;
             }
@@ -457,7 +457,9 @@ impl Camera {
                 possible && !pending || s.repeat,
                 Checkbox::new(&mut s.repeat, "Повтор"),
             )
-            .on_hover_text("Анализировать новые кадры, пока эта страница открыта и активна.");
+            .on_hover_text(
+                "С подписью ищу одно точное совпадение. Без неё читаю весь экран. При смене окна повтор остановится.",
+            );
             ComboBox::from_id_salt("cam-interval")
                 .width(78.)
                 .selected_text(format!("{} с", INTERVALS[self.period]))

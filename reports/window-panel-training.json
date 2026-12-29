@@ -1,0 +1,193 @@
+{
+  "seed": 907,
+  "epochs": 17,
+  "sources": {
+    "train_positive": 220,
+    "validation_positive": 44,
+    "train_absent": 51,
+    "validation_absent": 6
+  },
+  "parameters": 1681,
+  "train_candidates": 54549,
+  "train_frames": 2082,
+  "curve": [
+    [
+      1,
+      0.063699
+    ],
+    [
+      5,
+      0.040257
+    ],
+    [
+      11,
+      0.042249
+    ],
+    [
+      17,
+      0.046274
+    ]
+  ],
+  "base": {
+    "total": 408,
+    "visible": 220,
+    "accepted": 241,
+    "good_8": 133,
+    "good_16": 156,
+    "bad_24": 78,
+    "absent": 69
+  },
+  "thresholds": {
+    "0.3": {
+      "total": 408,
+      "visible": 220,
+      "accepted": 241,
+      "good_8": 163,
+      "good_16": 194,
+      "bad_24": 38,
+      "absent": 27
+    },
+    "0.5": {
+      "total": 408,
+      "visible": 220,
+      "accepted": 229,
+      "good_8": 162,
+      "good_16": 192,
+      "bad_24": 30,
+      "absent": 20
+    },
+    "0.6": {
+      "total": 408,
+      "visible": 220,
+      "accepted": 224,
+      "good_8": 160,
+      "good_16": 189,
+      "bad_24": 29,
+      "absent": 19
+    },
+    "0.7": {
+      "total": 408,
+      "visible": 220,
+      "accepted": 218,
+      "good_8": 159,
+      "good_16": 188,
+      "bad_24": 24,
+      "absent": 14
+    },
+    "0.8": {
+      "total": 408,
+      "visible": 220,
+      "accepted": 212,
+      "good_8": 158,
+      "good_16": 187,
+      "bad_24": 20,
+      "absent": 11
+    },
+    "0.9": {
+      "total": 408,
+      "visible": 220,
+      "accepted": 193,
+      "good_8": 151,
+      "good_16": 177,
+      "bad_24": 13,
+      "absent": 7
+    },
+    "0.95": {
+      "total": 408,
+      "visible": 220,
+      "accepted": 184,
+      "good_8": 145,
+      "good_16": 168,
+      "bad_24": 13,
+      "absent": 7
+    },
+    "0.97": {
+      "total": 408,
+      "visible": 220,
+      "accepted": 171,
+      "good_8": 137,
+      "good_16": 157,
+      "bad_24": 11,
+      "absent": 5
+    }
+  },
+  "threshold": 0.9,
+  "original": {
+    "total": 50,
+    "visible": 44,
+    "accepted": 41,
+    "good_8": 34,
+    "good_16": 37,
+    "bad_24": 3,
+    "absent": 2
+  },
+  "selection": {
+    "epochs": 17,
+    "threshold": 0.9,
+    "validation": "first pass only, before optional second scale",
+    "description": "Among six runs at 0.90, epoch 17 yielded the fewest accepted negatives and the smallest number of errors >=24 pixels on the 256x160 grid. Bad_24 includes accepted absent frames.",
+    "trials_at_0.90": [
+      {
+        "epochs": 5,
+        "total": 408,
+        "visible": 220,
+        "accepted": 180,
+        "good_8": 143,
+        "good_16": 162,
+        "bad_24": 16,
+        "absent": 10
+      },
+      {
+        "epochs": 8,
+        "total": 408,
+        "visible": 220,
+        "accepted": 190,
+        "good_8": 148,
+        "good_16": 170,
+        "bad_24": 15,
+        "absent": 10
+      },
+      {
+        "epochs": 11,
+        "total": 408,
+        "visible": 220,
+        "accepted": 202,
+        "good_8": 157,
+        "good_16": 182,
+        "bad_24": 17,
+        "absent": 12
+      },
+      {
+        "epochs": 17,
+        "total": 408,
+        "visible": 220,
+        "accepted": 193,
+        "good_8": 151,
+        "good_16": 177,
+        "bad_24": 13,
+        "absent": 7
+      },
+      {
+        "epochs": 21,
+        "total": 408,
+        "visible": 220,
+        "accepted": 197,
+        "good_8": 154,
+        "good_16": 177,
+        "bad_24": 17,
+        "absent": 11
+      },
+      {
+        "epochs": 26,
+        "total": 408,
+        "visible": 220,
+        "accepted": 193,
+        "good_8": 151,
+        "good_16": 173,
+        "bad_24": 17,
+        "absent": 9
+      }
+    ]
+  },
+  "model_sha256": "02d77a596083607c9d87963b4496e3ec751d42eaebefc247254475517aa70f18"
+}

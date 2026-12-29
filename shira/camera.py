@@ -42,11 +42,23 @@ def plain(s, limit):
     return " ".join("".join(c if c.isprintable() else " " for c in s).split())[:limit]
 
 
+class Readings(list):
+    """Filtered OCR lines and whether the detector reached its 220-box limit."""
+
+    __slots__ = ("complete",)
+
+    def __init__(self, boxes):
+        super().__init__()
+        self.complete = len(boxes) < 220
+
+
 class Camera:
     def __init__(self, base, models):
         self.base = base
         self.models = models
         self.panel = None
+        self.verifier = None
+        self.caption = None
         self.reader = None
         self.roles = None
         self.ranker = None
@@ -59,7 +71,7 @@ class Camera:
             self.reader = OCR(self.base, threads=2)
         h, w = screen.shape[:2]
         boxes = self.reader.detect(screen, min(w, 1440))
-        parts = []
+        parts = Readings(boxes)
         for i in range(0, len(boxes), 10):
             if cancel():
                 raise Cancelled()
@@ -132,6 +144,34 @@ class Camera:
             for role, confidence in self.roles.map(screen, elems)
         ]
 
+    @staticmethod
+    def _caption_result(quad, inv, checked):
+        from .panel import photo_box
+
+        # Only a mark on this still image. No command, typing or speculation.
+        item = checked.item
+        objects = []
+        if item is not None:
+            text = "Нашла подпись. Проверь рамку на снимке."
+            objects.append(
+                {
+                    "label": item[4][:90],
+                    "confidence": round(item[5], 4),
+                    "bbox": photo_box(inv, item[:4]),
+                }
+            )
+        elif checked.ambiguous:
+            text = "Вижу несколько похожих подписей. Уточни название."
+        else:
+            text = "Точного совпадения не вижу. Проверь фокус и размер букв."
+        return {
+            "text": text,
+            "quad": quad.tolist(),
+            "ocr": item[4] if item is not None else "",
+            "objects": objects,
+            "error": None,
+        }
+
     def inspect(self, packet, cancel=lambda: False):
         import cv2
 
@@ -203,7 +243,11 @@ class Camera:
             or type(packet.get("repeat", False)) is not bool
         ):
             raise ValueError("search")
-        target = normalized(plain(target, 128))
+        exact = plain(target, 128)
+        target = normalized(exact)
+        repeated = bool(packet.get("repeat") and exact)
+        if repeated and not target:
+            return {"error": "Введи подпись с буквами или цифрами."}
         photo = unpack(packet)
         if cancel():
             raise Cancelled()
@@ -225,7 +269,15 @@ class Camera:
         else:
             if self.panel is None:
                 self.panel = Panel(self.models / "panel.onnx")
-            quad = self.panel.find(photo)
+            if self.verifier is None and (self.models / "window_panel.npz").is_file():
+                from .window_panel import WindowPanel
+
+                self.verifier = WindowPanel(self.models, panel=self.panel)
+            quad = (
+                self.verifier.find(photo, cancel)
+                if self.verifier is not None
+                else self.panel.find(photo)
+            )
             if quad is None:
                 return {
                     "error": "Не могу уверенно определить границы экрана. Укажи четыре угла по часовой стрелке от верхнего левого."
@@ -250,6 +302,20 @@ class Camera:
                     "error": "Кажется, камера сдвинулась. Повтори калибровку.",
                     "moved": True,
                 }
+        if repeated:
+            from .window_caption import supported
+
+            if supported(exact) and (self.models / "window_read.onnx").is_file():
+                from .window_caption import WindowCaption
+
+                if self.caption is None:
+                    self.caption = WindowCaption(self.models)
+                view = self.caption.observe(
+                    photo, quad, cancel, aspect=aspect if calibrated else 1.64
+                )
+                checked = self.caption.search(view, [exact], self.confirm, cancel)[0]
+                if checked.ambiguous or checked.item is not None:
+                    return self._caption_result(quad, view[2], checked)
         screen, inv = rectify(photo, quad, width, aspect)
         del photo
         screen = cv2.addWeighted(
@@ -258,6 +324,10 @@ class Camera:
         parts = self.read(screen, cancel)
         if cancel():
             raise Cancelled()
+        if repeated:
+            from .window_caption import full_match
+
+            return self._caption_result(quad, inv, full_match(exact, parts))
         message = (
             "Экран откалиброван."
             if calibrated
