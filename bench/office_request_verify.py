@@ -57,9 +57,18 @@ def episode(folder, transcript):
     )
     request, proposal, _, grant, ticket = [event["detail"] for event in events[:5]]
     check(
-        request["mode"] in ({"transcript", "replay"} if transcript else {"typed"}),
+        request["mode"]
+        in ({"transcript", "replay", "stream"} if transcript else {"typed"}),
         "Способ ввода",
     )
+    voice = None
+    if request["mode"] == "stream":
+        from bench.office_request_stream import audit
+
+        packet = json.loads((folder / "voice.json").read_bytes())
+        voice = audit(packet, 0)
+        voice["stream_start_ms"] = packet["stream_start_ms"]
+        check(voice["text"] == request["text"], "План составлен по другой расшифровке")
     check(
         grant["label"] == CONFIRM and 0 < grant["x"] < 1120 and 0 < grant["y"] < 870,
         "Не подтверждено разрешение",
@@ -123,6 +132,14 @@ def episode(folder, transcript):
         )
     elapsed = [e["ms"] for e in events]
     check(elapsed == sorted(elapsed) and elapsed[0] >= 0, "Метки времени событий")
+    if voice is not None:
+        begin = voice["stream_start_ms"]
+        check(
+            begin >= voice["startup_ms"]
+            and begin + max(voice["plan_ms"], voice["sent_ms"]) <= elapsed[0] + 1,
+            "План не мог появиться до приёма аудио",
+        )
+        voice["stream_to_finish_ms"] = elapsed[-1] - begin
     route = []
     rendered = hashlib.sha256()
     obs = hashlib.sha256()
@@ -164,7 +181,10 @@ def episode(folder, transcript):
         "project": PROJECTS[proposal["project"]],
         "model_sha256": DIGEST,
         "elapsed_ms": elapsed[-1] - elapsed[0],
-        "parse_ui_ms": elapsed[1] - elapsed[0],
+        "parse_ui_ms": elapsed[1] - elapsed[0]
+        if voice is None
+        else voice["after_last_heard_ms"],
+        **({"audio": voice} if voice is not None else {}),
         "after_click_ms": elapsed[-1] - elapsed[3],
         "transport": full["transport"],
         "edge": edge,

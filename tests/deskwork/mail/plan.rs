@@ -3,6 +3,8 @@
 use super::*;
 use crate::bridge::Worker;
 use std::sync::atomic::Ordering;
+#[path = "plan/wave.rs"]
+mod wave;
 
 const TYPED:&str="Широ, учебная почта. Сверь заказы и сумму по проекту Линия. Покажи сводку. Подготовь записку и черновик, если сумма больше 700 000.";
 const TRANSCRIPT:&str="учебная почта проверь сумму по районам подготовь записку и черновик если сумма больше семисот тысяч";
@@ -109,7 +111,7 @@ fn check_edge(lab: &mut Lab, start: Instant) -> (PathBuf, Vec<u8>) {
     (receipt.path, message)
 }
 
-fn episode(scene: PathBuf, spoken: bool) {
+fn episode(scene: PathBuf, spoken: bool, streamed: bool) {
     fs::create_dir(&scene).unwrap();
     let mut lab = Lab::new(scene);
     lab.app.state.ready = false;
@@ -118,13 +120,18 @@ fn episode(scene: PathBuf, spoken: bool) {
     wait(&mut lab, |app| app.state.ready);
     let seed = if spoken { 419956091 } else { 576983278 };
     lab.app.work.edge.lab_seed(seed);
-    let utterance = if spoken {
+    assert!(!streamed || spoken);
+    let utterance = if streamed {
+        wave::run(&mut lab, 0)
+    } else if spoken {
         std::env::var("SHIRO_OFFICE_TRANSCRIPT").unwrap_or_else(|_| TRANSCRIPT.into())
     } else {
         TYPED.to_owned()
     };
     let mode = if !spoken {
         "typed"
+    } else if streamed {
+        "stream"
     } else if std::env::var_os("SHIRO_OFFICE_TRANSCRIPT").is_some() {
         "replay"
     } else {
@@ -132,9 +139,9 @@ fn episode(scene: PathBuf, spoken: bool) {
     };
     assert!(utterance.chars().count() <= 480);
     lab.log("request", json!({"mode":mode,"seed":seed,"text":utterance}));
-    if spoken {
+    if spoken && !streamed {
         transcript(&mut lab, &utterance);
-    } else {
+    } else if !spoken {
         lab.app.ask(&utterance, false);
     }
     wait(&mut lab, |app| app.work.proposed().is_some());
@@ -216,6 +223,27 @@ fn episode(scene: PathBuf, spoken: bool) {
     );
 }
 
+fn staging() -> PathBuf {
+    let base = if cfg!(windows) {
+        root().join("staging")
+    } else {
+        std::env::temp_dir()
+    };
+    fs::create_dir_all(&base).unwrap();
+    base
+}
+
+#[test]
+#[ignore = "Только учебный голос cl15 и разрешение SHIRO_OFFICE_VOICE=1"]
+fn office_streamed_full_route() {
+    if std::env::var("SHIRO_OFFICE_VOICE").as_deref() != Ok("1") {
+        return;
+    }
+    assert_eq!(std::env::var("SHIRO_OFFICE_PLAN").as_deref(), Ok("1"));
+    assert_eq!(std::env::var("SHIRO_LAB_PLAYBACK").as_deref(), Ok("1"));
+    episode(staging().join("office-spoken"), true, true);
+}
+
 #[test]
 #[ignore = "Только собственный стенд с SHIRO_OFFICE_PLAN=1 и SHIRO_LAB_PLAYBACK=1"]
 fn office_spoken_route() {
@@ -224,14 +252,8 @@ fn office_spoken_route() {
         return;
     }
     assert_eq!(std::env::var("SHIRO_LAB_PLAYBACK").as_deref(), Ok("1"));
-    let base = if cfg!(windows) {
-        root().join("staging")
-    } else {
-        std::env::temp_dir()
-    };
-    let dest = base.join("office-plan");
-    fs::create_dir_all(&base).unwrap();
+    let dest = staging().join("office-plan");
     fs::create_dir(&dest).unwrap();
-    episode(dest.join("typed"), false);
-    episode(dest.join("transcript"), true);
+    episode(dest.join("typed"), false, false);
+    episode(dest.join("transcript"), true, false);
 }

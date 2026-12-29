@@ -1,0 +1,125 @@
+{
+  "transport": "Rust IPC to local audio_worker and planner, recorded synthetic 16 kHz mono PCM, no mic.",
+  "cases": [
+    {
+      "wav": "task-01.wav",
+      "sha256": "d8a1f86a2995bccfeb8200e5d903f13c95168e871f78cabaa3917bd9abc73066",
+      "text": "учебная почта проверь сумму по районам подготовь записку и черновик если сумма больше семисот тысяч",
+      "voiced_segments": 1,
+      "partials": 22,
+      "pcm_duration_ms": 6997,
+      "startup_ms": 5601,
+      "sent_ms": 8386,
+      "skew_p95_ms": 26,
+      "skew_max_ms": 66,
+      "events_sound": 21,
+      "last_heard_ms": 8035,
+      "plan_ms": 8295,
+      "after_last_heard_ms": 260,
+      "after_pcm_ms": 1042,
+      "goal": {
+        "seed": 419956091,
+        "project": 3,
+        "sender": 2,
+        "group": 0,
+        "fields": 4,
+        "inspect": false,
+        "mail": true,
+        "document": true,
+        "condition": {
+          "field": 4,
+          "relation": "gt",
+          "value": 700000
+        }
+      }
+    },
+    {
+      "wav": "task-02.wav",
+      "sha256": "51aea695cbefacc4fdc2fdbddf839e894c9d8a9e461c939618140e4112e2a074",
+      "text": "учебная почта свесь заказы и сумму покажи сводку сделай записку и черновик если сумма больше ста тысяч",
+      "voiced_segments": 1,
+      "partials": 24,
+      "pcm_duration_ms": 7200,
+      "startup_ms": 4075,
+      "sent_ms": 8578,
+      "skew_p95_ms": 17,
+      "skew_max_ms": 56,
+      "events_sound": 22,
+      "last_heard_ms": 8103,
+      "plan_ms": 8279,
+      "after_last_heard_ms": 176,
+      "after_pcm_ms": 823,
+      "goal": {
+        "seed": 419956091,
+        "project": 3,
+        "sender": 2,
+        "group": 0,
+        "fields": 5,
+        "inspect": true,
+        "mail": true,
+        "document": true,
+        "condition": {
+          "field": 4,
+          "relation": "gt",
+          "value": 100000
+        }
+      }
+    },
+    {
+      "wav": "task-03.wav",
+      "sha256": "71a9f65305a74dfa65ce37ab726244be276cc6637ebec89103e5ffcdd34f8661",
+      "text": "учебная почта сверь объем и сумму составь справку бесчерновика",
+      "voiced_segments": 1,
+      "partials": 15,
+      "pcm_duration_ms": 4480,
+      "startup_ms": 3873,
+      "sent_ms": 5968,
+      "skew_p95_ms": 27,
+      "skew_max_ms": 144,
+      "events_sound": 13,
+      "last_heard_ms": 6976,
+      "plan_ms": 7163,
+      "after_last_heard_ms": 187,
+      "after_pcm_ms": 2427,
+      "goal": {
+        "seed": 419956091,
+        "project": 3,
+        "sender": 2,
+        "group": 0,
+        "fields": 6,
+        "inspect": false,
+        "mail": false,
+        "document": true,
+        "condition": null
+      }
+    },
+    {
+      "wav": "task-04.wav",
+      "sha256": "d97a2d8b339b02383e3ef531d2abdb5e028b6e8de33f48547b5b0e2afb3b4d65",
+      "text": "учебная почта пересчитай число заявок не пиши ответ",
+      "voiced_segments": 1,
+      "partials": 12,
+      "pcm_duration_ms": 3819,
+      "startup_ms": 5937,
+      "sent_ms": 5217,
+      "skew_p95_ms": 17,
+      "skew_max_ms": 25,
+      "events_sound": 11,
+      "last_heard_ms": 4705,
+      "plan_ms": 4863,
+      "after_last_heard_ms": 158,
+      "after_pcm_ms": 788,
+      "goal": {
+        "seed": 419956091,
+        "project": 3,
+        "sender": 2,
+        "group": 0,
+        "fields": 1,
+        "inspect": false,
+        "mail": false,
+        "document": false,
+        "condition": null
+      }
+    }
+  ]
+}

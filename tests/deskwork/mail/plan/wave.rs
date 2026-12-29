@@ -1,0 +1,256 @@
+//! Реальный путь PCM → VAD → T-One → Rust → локальный планировщик.
+//! Ни один аудиопроцесс не присваивается engine приложения. Никакой
+//! регистрации устройства, захвата микрофона или отправки чужих файлов.
+use super::*;
+use serde_json::Value;
+use sha2::{Digest, Sha256};
+use std::{io::Cursor, sync::mpsc::TryRecvError};
+
+const GEN: u64 = 3;
+const PCM_FRAMES: usize = 512;
+const BLOCK_MS: u64 = 32;
+const BEFORE: usize = 8;
+const AFTER: usize = 36;
+const SEED: u32 = 419956091;
+
+fn sample(index: usize) -> (Vec<i16>, Value) {
+    let records: Value =
+        serde_json::from_str(include_str!("../../../../reports/office-request-cl15.json")).unwrap();
+    let target = records["samples"][index].clone();
+    let dir = std::env::current_dir()
+        .unwrap()
+        .join("bench/fixtures/office");
+    let file = dir.join(format!("task-{:02}.wav", index + 1));
+    let input = crate::file_copy::read_document(&file).unwrap();
+    assert!((44..=655360).contains(&input.metadata().unwrap().len()));
+    let mut bytes = vec![];
+    input.take(655361).read_to_end(&mut bytes).unwrap();
+    let sha = crate::local::sha256_hex(Sha256::digest(&bytes).into());
+    assert!(
+        target["sha256"] == sha,
+        "Разрешён только известный акустический пример"
+    );
+    let mut wav = hound::WavReader::new(Cursor::new(bytes)).unwrap();
+    let spec = wav.spec();
+    assert_eq!(
+        (spec.sample_rate, spec.channels, spec.bits_per_sample),
+        (16_000, 1, 16)
+    );
+    assert_eq!(spec.sample_format, hound::SampleFormat::Int);
+    let pcm = wav.samples::<i16>().collect::<Result<Vec<_>, _>>().unwrap();
+    (pcm, target)
+}
+
+fn check(event: &Value) {
+    assert!(
+        !matches!(
+            event["event"].as_str(),
+            Some("error" | "overrun" | "fault" | "input_reset" | "offline")
+        ),
+        "Ошибка аудиопроцесса {:?} {:?}",
+        event["event"],
+        event["part"]
+    );
+}
+
+struct Stream {
+    worker: Worker,
+    time: Instant,
+    log: Vec<Value>,
+    phrases: Vec<String>,
+    scenes: u64,
+    partials: u64,
+    last_heard: u64,
+    starts: usize,
+    last_settled: Option<u64>,
+}
+
+impl Stream {
+    fn receive(&mut self, lab: &mut Lab) {
+        while let Ok(event) = match self.worker.rx.try_recv() {
+            Err(TryRecvError::Disconnected) => panic!("Аудиопроцесс закрыл канал"),
+            e => e,
+        } {
+            check(&event);
+            if event["generation"] != GEN {
+                continue;
+            }
+            let ms = self.time.elapsed().as_millis() as u64;
+            let kind = event["event"].as_str().unwrap_or_default();
+            match kind {
+                "sound" => {
+                    self.scenes += 1;
+                    continue;
+                }
+                "voicing" => {
+                    self.starts += 1;
+                }
+                "partial" => {
+                    self.partials += 1;
+                }
+                "heard" => {
+                    self.last_heard = ms;
+                    self.phrases
+                        .push(event["text"].as_str().unwrap().to_owned());
+                }
+                "stop" | "incomplete" | "ended" => panic!("Потеря высказывания {kind}"),
+                "keyword" => (),
+                _ => continue,
+            }
+            self.log
+                .push(json!({"ms":ms,"event":kind,"id":event["id"],"text":event["text"]}));
+            lab.app.audio_event(event);
+        }
+        lab.tick(vec![], None, None);
+        assert!(lab.app.engine.is_none());
+        assert!(
+            lab.app.state.warning.is_empty(),
+            "{}",
+            lab.app.state.warning
+        );
+        assert!(lab.app.work.edge.lab_observation().2.is_none() && !lab.app.work.edge.active());
+        if lab.app.work.proposed().is_some() {
+            if self.last_settled.is_none() {
+                self.last_settled = Some(self.time.elapsed().as_millis() as u64);
+            }
+        } else {
+            self.last_settled = None;
+        }
+    }
+    fn send(sender: &crate::bridge::Sender, samples: &[i16]) {
+        let mut row = [0u8; PCM_FRAMES * 2];
+        for (dst, sample) in row.chunks_exact_mut(2).zip(samples) {
+            dst.copy_from_slice(&sample.to_le_bytes());
+        }
+        assert!(
+            sender.send(
+                json!({"cmd":"frame","generation":GEN,"source":"mic","pcm":STANDARD.encode(row)})
+            ),
+            "Переполнение ввода аудиопроцесса"
+        );
+    }
+}
+
+pub(super) fn run(lab: &mut Lab, index: usize) -> String {
+    assert_eq!(std::env::var("SHIRO_LAB_PLAYBACK").as_deref(), Ok("1"));
+    assert!(lab.app.engine.is_none() && lab.app.worker.is_some());
+    let (samples, target) = sample(index);
+    let startup = Instant::now();
+    let worker = Worker::open(&lab.app.root, true, None, lab.ctx.clone()).unwrap();
+    assert!(worker.send(json!({"cmd":"setup","generation":GEN})));
+    loop {
+        assert!(startup.elapsed() < Duration::from_secs(80));
+        let packet = worker.rx.recv_timeout(Duration::from_secs(80)).unwrap();
+        check(&packet);
+        if packet["event"] == "ready" && packet["generation"] == GEN {
+            break;
+        }
+    }
+    let startup_ms = startup.elapsed().as_millis();
+    lab.app.state.mic = true;
+    lab.app.sound.generation.store(GEN, Ordering::Release);
+    let mut feeder = Stream {
+        worker,
+        time: Instant::now(),
+        log: vec![],
+        phrases: vec![],
+        scenes: 0,
+        partials: 0,
+        starts: 0,
+        last_heard: 0,
+        last_settled: None,
+    };
+    // Как у callback реального устройства, выдача блоков не должна
+    // зависеть от перерисовки окна или ожидания ответа планировщика.
+    let sender = feeder.worker.sender.clone();
+    let start = feeder.time;
+    let stream_start_ms = start.duration_since(lab.start).as_millis();
+    let count = samples.len();
+    let input = thread::spawn(move || {
+        let mut delays = vec![];
+        for (block, data) in std::iter::repeat_n(&[][..], BEFORE)
+            .chain(samples.chunks(PCM_FRAMES))
+            .chain(std::iter::repeat_n(&[][..], AFTER))
+            .enumerate()
+        {
+            let next = start + Duration::from_millis(block as u64 * BLOCK_MS);
+            if let Some(left) = next.checked_duration_since(Instant::now()) {
+                thread::sleep(left);
+            }
+            delays.push(next.elapsed().as_millis());
+            Stream::send(&sender, data);
+        }
+        assert!(sender.send(json!({"cmd":"flush"})));
+        (delays, start.elapsed().as_millis() as u64)
+    });
+    while !input.is_finished() {
+        feeder.receive(lab);
+        thread::sleep(Duration::from_millis(20));
+    }
+    let (mut delays, sent) = input.join().unwrap();
+    let timeout = Instant::now();
+    while timeout.elapsed() < Duration::from_secs(7) {
+        feeder.receive(lab);
+        if feeder.last_settled.is_some()
+            && feeder.starts > 0
+            && feeder.starts == feeder.phrases.len()
+            && timeout.elapsed() > Duration::from_millis(225)
+        {
+            break;
+        }
+        thread::sleep(Duration::from_millis(12));
+    }
+    lab.app.state.mic = false;
+    let mut observed = lab.app.work.proposed().unwrap_or(Value::Null);
+    if let Some(obj) = observed.as_object_mut() {
+        obj.remove("score");
+    }
+    let ok = observed == target["expected"]
+        && feeder.starts > 0
+        && feeder.starts == feeder.phrases.len();
+    delays.sort_unstable();
+    let proof = json!({
+        "sha256":target["sha256"],"pcm_samples":count,"block_size":PCM_FRAMES,
+        "prefix_blocks":BEFORE,"suffix_blocks":AFTER,"startup_ms":startup_ms,
+        "stream_start_ms":stream_start_ms,
+        "p95_delivery_skew_ms":delays[delays.len()*95/100],"max_delivery_skew_ms":delays.last(),
+        "sent_ms":sent,"partials":feeder.partials,"events":feeder.log,"sound_events":feeder.scenes,
+        "last_heard_ms":feeder.last_heard,"proposal_ms":feeder.last_settled,
+        "goal_matches":ok,"proposal":observed,"no_device":lab.app.engine.is_none(),
+    });
+    fs::File::create_new(lab.scene.join("voice.json"))
+        .unwrap()
+        .write_all(&serde_json::to_vec_pretty(&proof).unwrap())
+        .unwrap();
+    assert!(
+        ok,
+        "Получен неполный план. См. журнал голосовой лаборатории."
+    );
+    assert!(feeder.last_settled.is_some_and(|t| t >= feeder.last_heard));
+    feeder.phrases.join(" ")
+}
+
+#[test]
+#[ignore = "Только контролируемые WAV, SHIRO_OFFICE_VOICE и отдельный локальный процесс"]
+fn office_streamed_audio() {
+    if std::env::var("SHIRO_OFFICE_VOICE").as_deref() != Ok("1") {
+        return;
+    }
+    assert_eq!(std::env::var("SHIRO_LAB_PLAYBACK").as_deref(), Ok("1"));
+    let out = staging().join("voice-to-office");
+    fs::create_dir(&out).unwrap();
+    for i in 0..4 {
+        let scene = out.join(format!("{:02}", i + 1));
+        fs::create_dir(&scene).unwrap();
+        let mut lab = Lab::new(scene);
+        lab.app.state.ready = false;
+        lab.app.work.loaded = true;
+        lab.app.worker = Some(Worker::open(&lab.app.root, false, None, lab.ctx.clone()).unwrap());
+        wait(&mut lab, |app| app.state.ready);
+        lab.app.work.edge.lab_seed(SEED);
+        let text = run(&mut lab, i);
+        eprintln!("Фраза {}, символов {}", i + 1, text.chars().count());
+        lab.view("plan");
+        assert!(!lab.app.work.in_progress() && !lab.app.work.edge.active());
+    }
+}
