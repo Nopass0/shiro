@@ -48,10 +48,10 @@ def calendar_pieces(patch, reader):
 
 
 def thick_date(patch, reader, expected):
-    """Перепроверить нечитаемую дату на двух масштабах после утолщения.
+    """Перепроверить нечитаемую дату на трёх масштабах после утолщения.
 
     Масштабирование в одиночку может сохранить искажение тонкой единицы.
-    Нужны однозначные показания обеих версий, включая день и минуты.
+    Нужны два уверенных чтения без конфликта, включая день и минуты.
     """
     import cv2
 
@@ -60,13 +60,15 @@ def thick_date(patch, reader, expected):
         return None
     bold = cv2.erode(patch, np.ones((1, 2), np.uint8))
     scores = []
-    for scale in (1.5, 1.75):
+    for scale in (1.25, 1.5, 1.75):
         line = cv2.resize(bold, None, fx=scale, fy=1, interpolation=cv2.INTER_CUBIC)
         ((word, score),) = reader.read(line, [(0, 0, line.shape[1], h)])
-        if score < 0.9 or release(word) != expected:
+        actual = release(word)
+        if actual and actual != expected:
             return None
-        scores.append(score)
-    return min(scores)
+        if actual and score >= 0.9:
+            scores.append(score)
+    return min(scores) if len(scores) >= 2 else None
 
 
 def dates(gray, nodes, stage, primary, secondary):

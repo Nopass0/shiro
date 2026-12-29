@@ -473,15 +473,16 @@ def test_narrow_inbox_complete_shift(tmp_path):
 
 
 @pytest.mark.parametrize(
-    "again, accepted",
+    "small, again, accepted",
     [
-        (("27 мая 1842", 0.96), True),
-        (("27 мая 1843", 0.97), False),
-        (("27 мая 1842", 0.81), False),
-        (("27 мая 7842", 0.98), False),
+        (("2т мая 1842", 0.99), ("27 мая 1842", 0.96), True),
+        (("27 мая 1842", 0.98), ("2т мая 1842", 0.96), True),
+        (("27 мая 1842", 0.98), ("27 мая 1843", 0.97), False),
+        (("2т мая 1842", 0.99), ("27 мая 1842", 0.81), False),
+        (("2т мая 1842", 0.99), ("27 мая 7842", 0.98), False),
     ],
 )
-def test_ambiguous_thin_time_needs_two_complete_identical_readings(again, accepted):
+def test_ambiguous_thin_time_needs_two_complete_identical_readings(small, again, accepted):
     frame = np.full((48, 162), 255, np.uint8)
     frame[13:23, 31:91] = 93
     node = Mark(15, 10, 115, 28, "27 мая 7842", 0.97, (65, 19), False, False, (), "")
@@ -492,7 +493,7 @@ def test_ambiguous_thin_time_needs_two_complete_identical_readings(again, accept
         if width == 208:
             return [("27 мая 7842", 0.95)]
         assert boxes == [(0, 0, width, 18)]
-        return [{150: ("27 мая 1842", 0.94), 175: again}[width]]
+        return [{125: small, 150: ("27 мая 1842", 0.94), 175: again}[width]]
 
     check = SimpleNamespace(read=lambda _gray, _boxes: [("27 мая, 18:42", 0.99)])
     for stage in (6, 13):
