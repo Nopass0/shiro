@@ -1,0 +1,281 @@
+{
+  "platform": "linux",
+  "processor": "x86_64",
+  "core": 1,
+  "claim": "File warm from generation. Includes Rust query, at most five reads for highlights in cache mode for unquoted queries. No GUI, ASR, voice, GGUF or true cold-SSD measurement. Logged retained bytes are index vector capacities, not process RSS.",
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "weights": {
+    "models/reader.bin": "14abb5ba49437407e11f7923f09e10a66796c83282595bc857d21fe6493cbf8b",
+    "models/reader-focus.bin": "ed4d208331f1e3e3c5599deaaa57d8a254cb61084d08998457faf34856a6106d",
+    "models/reader-roles.bin": "6d0c422d7b2ead4ec9ac35df8bbb025d9cb18d808373235095e0e0aac497c5ee"
+  },
+  "disk_sha256": "ba28265d528f0844637134c2609faa2f512dc91d2f9acac45341c67e9a7c73cc",
+  "tydiqa_sha256": "c2082d93c6f72f7482f8297647a1cf104058b4b20fadec664e90a0c27c2a241a",
+  "cache": {
+    "index": {
+      "bytes": 6711777,
+      "lines": 6490,
+      "pages": 1328,
+      "retained_bytes": 34907320,
+      "build_ms": 568.25407,
+      "cached": true
+    },
+    "queries": 812,
+    "ms": {
+      "p50": 2.33065,
+      "p95": 93.00813,
+      "p99": 353.6819,
+      "max": 986.36529
+    },
+    "ge50": 54,
+    "bytes_read": {
+      "p50": 4612.5,
+      "p95": 9203.35,
+      "p99": 18214.01,
+      "max": 38629.0
+    },
+    "verified_full_ms": {
+      "p50": 287.7261,
+      "p95": 599.5481,
+      "p99": 784.93263,
+      "max": 1077.26436
+    },
+    "target_in_first": 543,
+    "target_in_first_five": 660,
+    "negative_cases": 0,
+    "correct_empty": 0
+  },
+  "pages": {
+    "index": {
+      "bytes": 6711777,
+      "lines": 6490,
+      "pages": 1328,
+      "retained_bytes": 1796152,
+      "build_ms": 360.43648,
+      "cached": false
+    },
+    "queries": 812,
+    "ms": {
+      "p50": 118.91631,
+      "p95": 442.36213,
+      "p99": 812.85844,
+      "max": 1366.51595
+    },
+    "ge50": 621,
+    "bytes_read": {
+      "p50": 2250627.5,
+      "p95": 6593428.05,
+      "p99": 6641131.9,
+      "max": 6691747.0
+    },
+    "verified_full_ms": {
+      "p50": 324.13472,
+      "p95": 750.92277,
+      "p99": 1043.76195,
+      "max": 1468.7863
+    },
+    "target_in_first": 543,
+    "target_in_first_five": 660,
+    "negative_cases": 0,
+    "correct_empty": 0
+  },
+  "disk": {
+    "index": {
+      "bytes": 47706493,
+      "lines": 256000,
+      "pages": 11464,
+      "retained_bytes": 9729536,
+      "build_ms": 4221.50338,
+      "cached": false
+    },
+    "queries": 14,
+    "ms": {
+      "p50": 1.97132,
+      "p95": 82.11066,
+      "p99": 141.20069,
+      "max": 155.9732
+    },
+    "ge50": 1,
+    "bytes_read": {
+      "p50": 4285.5,
+      "p95": 268841.25,
+      "p99": 323989.85,
+      "max": 337777.0
+    },
+    "verified_full_ms": {
+      "p50": 3487.04811,
+      "p95": 4619.84134,
+      "p99": 4696.94572,
+      "max": 4716.22181
+    },
+    "target_in_first": 10,
+    "target_in_first_five": 10,
+    "negative_cases": 4,
+    "correct_empty": 4
+  },
+  "selected": {
+    "correct_line_and_exact_substring_by_rank": [
+      413,
+      52,
+      14,
+      15,
+      3
+    ],
+    "first": 413,
+    "top_five": 497,
+    "high_softmax_first": 458,
+    "high_softmax_first_correct": 290
+  },
+  "disk_per_question": [
+    {
+      "target": 17,
+      "bytes": 4308,
+      "pages": 1,
+      "matches": 1,
+      "ms": 2.395345,
+      "scan": 3835.256868,
+      "top": [
+        17
+      ]
+    },
+    {
+      "target": 19692,
+      "bytes": 4346,
+      "pages": 1,
+      "matches": 1,
+      "ms": 0.459924,
+      "scan": 4491.331335,
+      "top": [
+        19692
+      ]
+    },
+    {
+      "target": 64000,
+      "bytes": 4284,
+      "pages": 1,
+      "matches": 1,
+      "ms": 0.499554,
+      "scan": 2521.402016,
+      "top": [
+        64000
+      ]
+    },
+    {
+      "target": 128007,
+      "bytes": 4354,
+      "pages": 1,
+      "matches": 1,
+      "ms": 6.083283,
+      "scan": 4716.221811,
+      "top": [
+        128007
+      ]
+    },
+    {
+      "target": 192000,
+      "bytes": 4287,
+      "pages": 1,
+      "matches": 1,
+      "ms": 0.541227,
+      "scan": 2528.108485,
+      "top": [
+        192000
+      ]
+    },
+    {
+      "target": 255919,
+      "bytes": 153839,
+      "pages": 37,
+      "matches": 1,
+      "ms": 9.406268,
+      "scan": 3498.234762,
+      "top": [
+        255919
+      ]
+    },
+    {
+      "target": 255997,
+      "bytes": 231722,
+      "pages": 56,
+      "matches": 1,
+      "ms": 11.728434,
+      "scan": 3475.861463,
+      "top": [
+        255997
+      ]
+    },
+    {
+      "target": 255999,
+      "bytes": 1463,
+      "pages": 1,
+      "matches": 1,
+      "ms": 1.632254,
+      "scan": 3072.027511,
+      "top": [
+        255999
+      ]
+    },
+    {
+      "target": -1,
+      "bytes": 337777,
+      "pages": 81,
+      "matches": 0,
+      "ms": 42.338528,
+      "scan": 3537.96263,
+      "top": []
+    },
+    {
+      "target": -1,
+      "bytes": 0,
+      "pages": 0,
+      "matches": 0,
+      "ms": 0.706787,
+      "scan": 3460.654882,
+      "top": []
+    },
+    {
+      "target": -1,
+      "bytes": 0,
+      "pages": 0,
+      "matches": 0,
+      "ms": 1.346022,
+      "scan": 3129.390983,
+      "top": []
+    },
+    {
+      "target": -1,
+      "bytes": 0,
+      "pages": 0,
+      "matches": 0,
+      "ms": 155.973195,
+      "scan": 3416.559382,
+      "top": []
+    },
+    {
+      "target": 255999,
+      "bytes": 1463,
+      "pages": 1,
+      "matches": 1,
+      "ms": 0.482939,
+      "scan": 3842.501762,
+      "top": [
+        255999
+      ]
+    },
+    {
+      "target": 255997,
+      "bytes": 926,
+      "pages": 0,
+      "matches": 255993,
+      "ms": 2.310387,
+      "scan": 4567.944168,
+      "top": [
+        255997,
+        8,
+        32,
+        56,
+        80
+      ]
+    }
+  ]
+}

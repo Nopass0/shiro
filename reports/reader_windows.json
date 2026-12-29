@@ -1,0 +1,107 @@
+{
+  "driver": [
+    {
+      "label": "Поиск в файле",
+      "x": 422.0,
+      "y": 42.0
+    },
+    {
+      "label": "Найти",
+      "x": 1019.0,
+      "y": 811.0
+    },
+    {
+      "label": "Найти",
+      "x": 1019.0,
+      "y": 811.0
+    },
+    {
+      "label": "Найти",
+      "x": 1019.0,
+      "y": 811.0
+    },
+    {
+      "label": "Найти",
+      "x": 1019.0,
+      "y": 811.0
+    },
+    {
+      "label": "Найти",
+      "x": 1019.0,
+      "y": 811.0
+    },
+    {
+      "label": "Освободить кэш",
+      "x": 614.0,
+      "y": 101.0
+    },
+    {
+      "label": "К диалогу",
+      "x": 419.0,
+      "y": 42.0
+    }
+  ],
+  "meta": {
+    "build_ms": 980.4699999999999,
+    "bytes": 4863902,
+    "groups": 10,
+    "index_bytes": 26008144,
+    "lines": 32000
+  },
+  "native": true,
+  "print_window": 0,
+  "queries": [
+    {
+      "frame": "02-spelling",
+      "line": 31993,
+      "matched_rows": 1,
+      "ms": 4.9632000000000005,
+      "q": "«желтый клен»",
+      "quote": "Жёлтый клён",
+      "read": 121
+    },
+    {
+      "frame": "03-delivery",
+      "line": 32000,
+      "matched_rows": 1,
+      "ms": 0.7004999999999999,
+      "q": "Когда привезут заказ 790421?",
+      "quote": "Заказ 790421 задержан до среды.",
+      "read": 92
+    },
+    {
+      "frame": "04-count",
+      "line": 17302,
+      "matched_rows": 1,
+      "ms": 0.6083,
+      "q": "Сколько коробок поступило на склад по заказу 614413?",
+      "quote": "На склад поступило 79 коробок.",
+      "read": 155
+    },
+    {
+      "frame": "05-time",
+      "line": 31998,
+      "matched_rows": 31997,
+      "ms": 2.3038999999999996,
+      "q": "Во сколько встреча по проекту Тихий меридиан?",
+      "quote": "Встречу перенесли с 09:45 на 11:20.",
+      "read": 794
+    },
+    {
+      "frame": "06-absent",
+      "line": 0,
+      "matched_rows": 0,
+      "ms": 0.18000000000000002,
+      "q": "«заказ 790420»",
+      "quote": "",
+      "read": 0
+    }
+  ],
+  "render": "egui mesh CPU",
+  "source": "synthetic",
+  "transport": "Win32 WM_PRINTCLIENT",
+  "wm_printclient": 7,
+  "job": "https://github.com/Nopass0/shiro/actions/runs/52550433124/job/162591039057",
+  "commit": "6b3f6a9",
+  "notes": "Windows Server 2025. Clicks by the controlled test driver. The Rust model returns the ranked lines and highlighted sentence. No audio or LLM."
+}

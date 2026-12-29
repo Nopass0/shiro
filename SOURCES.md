@@ -10,6 +10,10 @@
 
 Указанные лицензии относятся к соответствующим компонентам. Знаки и содержимое сторонних интерфейсов принадлежат их правообладателям.
 
+## Вопросы к документам
+
+[TyDi QA GoldP, Clark et al., 2020](https://github.com/google-research-datasets/tydiqa), [статья в TACL](https://aclanthology.org/2020.tacl-1.30/), [публичная версия данных](https://huggingface.co/datasets/google-research-datasets/tydiqa/tree/da78f23f9119363459acbaf46bf89426ff26c259/secondary_task). Для трёх небольших сетей поиска использована русская часть secondary_task с нормализацией пробелов и разделением по статьям. Разметка проекта под Apache 2.0. Тексты статей принадлежат [участникам Википедии](https://ru.wikipedia.org/), исходные тексты на условиях [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). Тексты, вопросы и ответы из коллекции не включены в репозиторий и приложение. Дополнительные строки, имена и деловые запросы созданы для этого проекта. [Разбиение, метрики и воспроизведение](docs/reader.md).
+
 ## Слух
 
 * [T‑Tech, T‑One](https://huggingface.co/t-tech/T-one), Apache‑2.0. Используется потоковая модель распознавания русской речи в ONNX. Дополнительные модели для определения активности речи и акустических сцен — [Silero VAD](https://huggingface.co/onnx-community/silero-vad) под MIT и [YAMNet, ONNX](https://huggingface.co/zeropointnine/yamnet-onnx) под Apache‑2.0. Веса получены с привязкой к ревизиям в `scripts/get_audio.py`.

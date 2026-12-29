@@ -198,7 +198,11 @@ def summary(root, core, dest):
         else "",
         "weights": {
             p: hashlib.sha256(Path(p).read_bytes()).hexdigest()
-            for p in ("models/reader.bin", "models/reader-focus.bin")
+            for p in (
+                "models/reader.bin",
+                "models/reader-focus.bin",
+                "models/reader-roles.bin",
+            )
         },
         "disk_sha256": hashlib.sha256(
             (sample / "dispatch.txt").read_bytes()
