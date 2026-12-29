@@ -36,6 +36,7 @@ KINDS = {
 FILES = (
     "models/display.onnx",
     "models/glyph_check.onnx",
+    "models/window_caption.onnx",
     "models/sight.npz",
     "models/dots.npz",
     "models/brief.npz",

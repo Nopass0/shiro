@@ -10,7 +10,7 @@ import numpy as np
 
 from shira.office_recovery import BADGES, BUTTONS, TRANSITIONS, AdaptiveShift
 from shira.office_scan import OfficeSight
-from shira.shift import confirms, key_cells, release
+from shira.shift import adjacent, center, confirms, key_cells, release, same_line
 from shira.sight import plain
 
 
@@ -71,7 +71,7 @@ def thick_date(patch, reader, expected):
     return min(scores) if len(scores) >= 2 else None
 
 
-def dates(gray, nodes, stage, primary, secondary):
+def dates(gray, nodes, stage, primary, secondary, caption=None):
     """Используются только пиксели, без исходного поручения и ожидаемой даты.
 
     В Windows на малом кегле вертикальные штрихи «1» тоньше, чем в обучении.
@@ -106,6 +106,7 @@ def dates(gray, nodes, stage, primary, secondary):
     ]
     reread = primary.read(scaled, boxes)
     fixed = {}
+    unresolved = []
     for (m, word, conf), (visual, score) in zip(uncertain, reread, strict=True):
         if score >= 0.9 and confirms(visual, release(word)):
             fixed[m] = replace(m, text=word, conf=min(score, conf))
@@ -120,6 +121,18 @@ def dates(gray, nodes, stage, primary, secondary):
             agreed = thick_date(field, primary, release(word))
             if agreed is not None:
                 fixed[m] = replace(m, text=word, conf=min(conf, agreed))
+            elif caption is not None and conf >= 0.95:
+                unresolved.append((m, word, conf))
+    if unresolved:
+        # Нечитаемая дата опаснее пустого результата. Пропуск нового
+        # письма незаметно подменяет его похожим старым. Дополнительный
+        # OCR с собственной моделью пунктуации читает исходные пиксели.
+        readings = caption.read_all(
+            gray, [(m.x, m.y, m.r, m.b) for m, _, _ in unresolved], lambda: False
+        )
+        for (m, word, conf), (raw, score) in zip(unresolved, readings, strict=True):
+            if score >= 0.95 and release(raw) == release(word):
+                fixed[m] = replace(m, text=word, conf=min(conf, score))
     return [fixed.get(m, m) for m in nodes]
 
 
@@ -165,8 +178,36 @@ class PortableShift(AdaptiveShift):
     """Изолированное расширение для платформенных шрифтов браузера."""
 
     def __init__(self, root=Path("models")):
+        from shira.window_units import CaptionReader
+
         super().__init__(root, sight=PortableSight(root))
         self.sight.secondary = self.reader
+        self.sight.caption = CaptionReader(Path(root) / "window_caption.onnx")
+
+    def find_letter(self, goal):
+        # Список отсортирован от новых к старым. Если первая подходящая
+        # строка видна, но дата не подтверждена, отказ безопаснее перехода
+        # к старой редакции. Здесь нет доступа к генератору задания.
+        people = self.labels(self.vars["sender"], 0.86)
+        topics = self.labels(self.vars["project"], 0.91)
+        for status in sorted(self.labels("Согласовано", 0.91), key=center):
+            if any(
+                same_line(person, status)
+                and same_line(topic, status)
+                and topic.r < status.x
+                and adjacent(person, topic, self.nodes)
+                for person in people
+                for topic in topics
+            ):
+                stamps = {
+                    release(m.text)
+                    for m in self.nodes
+                    if same_line(m, status) and status.r < m.x and release(m.text)
+                }
+                if len(stamps) != 1:
+                    return self.stop("uncertain latest release")
+                break
+        return super().find_letter(goal)
 
     def one(self, image):
         import cv2
@@ -222,5 +263,6 @@ class PortableSight(OfficeSight):
                 self.stage,
                 self.index.reader,
                 self.secondary,
+                self.caption,
             )
         return image

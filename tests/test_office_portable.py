@@ -499,3 +499,21 @@ def test_ambiguous_thin_time_needs_two_complete_identical_readings(small, again,
     for stage in (6, 13):
         (item,) = dates(frame, [node], stage, SimpleNamespace(read=read), check)
         assert item.text == ("27 мая, 18:42" if accepted else node.text)
+
+
+def test_unread_latest_release_cannot_be_replaced_by_older_mail():
+    agent = prepare()
+    agent.vars = {"sender": "Отдел закупок", "project": "Ирис"}
+    agent.stage = 6
+    agent.nodes = []
+
+    def label(x, y, s):
+        return Mark(x, y, x + 92, y + 16, s, 0.98, (x + 46, y + 8), False, False, (), "")
+
+    for y in [21, 58]:
+        agent.nodes.extend(
+            [label(11, y, "Отдел закупок"), label(122, y, "Ирис"), label(249, y, "Согласовано")]
+        )
+    agent.nodes.append(label(355, 58, "7 марта, 08:05"))
+    assert agent.find_letter("Прокрути письма") == {"action": "stop"}
+    assert "stamp" not in agent.vars and agent.reason == "uncertain latest release"
