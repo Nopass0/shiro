@@ -9,6 +9,7 @@ import secrets
 import shutil
 import subprocess
 import tempfile
+import threading
 import time
 import zipfile
 from contextlib import contextmanager
@@ -113,12 +114,64 @@ def find_probe(frame):
     return answers[0]
 
 
+class Deadline:
+    """Общий срок и срок отдельного вызова на случай блокировки ReadFile."""
+
+    def __init__(self, process, *, lifetime=900.0, grace=60.0):
+        self.process = process
+        self.start = time.monotonic()
+        self.total = self.start + lifetime
+        self.grace = grace
+        self.stopped = threading.Event()
+        self.thread = threading.Thread(target=self.watch, daemon=True)
+        self.step("запуск транспорта")
+
+    def step(self, label):
+        now = time.monotonic()
+        self.current = (label, min(self.total, now + self.grace))
+        print(f"[{now - self.start:6.2f} с] {label}", flush=True)
+
+    def watch(self):
+        while not self.stopped.wait(min(0.4, self.grace / 8)):
+            stage, end = self.current
+            if time.monotonic() >= end:
+                print(f"Превышен срок ожидания на этапе «{stage}».", flush=True)
+                if self.process.poll() is None:
+                    self.process.kill()
+                return
+
+    def __enter__(self):
+        self.thread.start()
+        return self
+
+    def __exit__(self, *error):
+        self.stopped.set()
+        self.thread.join(timeout=2)
+
+
 class Window(Calc):
+    deadline: Deadline
     token: str
     method: int = 0
     zoom: int = 125
     source: bytes
     path: Path
+
+    def send(self, text):
+        if text != "quit":
+            self.deadline.step(f"окно {self.episode} · {text.split()[0]}")
+        super().send(text)
+
+    def read(self, count):
+        # Отдельный двоичный канал с одним читателем. При зависании
+        # Deadline завершит рабочий процесс и тем самым прервёт os.read.
+        chunks = bytearray()
+        while len(chunks) < count:
+            part = os.read(self.process.stdout.fileno(), count - len(chunks))
+            if not part:
+                raise RuntimeError("Прервался двоичный канал окна Calc.")
+            chunks.extend(part)
+        return chunks
 
     def generated(self, document, scale):
         self.episode += 1
@@ -179,6 +232,7 @@ def isolated():
     compiler = shutil.which("x86_64-w64-mingw32-g++") or shutil.which("g++")
     if not compiler:
         raise RuntimeError("Требуется MinGW.")
+    print("Собираю мост окна Calc.", flush=True)
     with tempfile.TemporaryDirectory(
         prefix="calc-window-", dir=root_ci, ignore_cleanup_errors=True
     ) as directory:
@@ -203,6 +257,7 @@ def isolated():
             check=True,
             timeout=90,
         )
+        print("Мост готов. Запускаю процесс.", flush=True)
         token = secrets.token_hex(6)
         for place in ("Roaming", "Local"):
             (root / place).mkdir()
@@ -220,16 +275,20 @@ def isolated():
             "OMP_NUM_THREADS": "1",
             "SAL_DISABLESKIA": "1",
         }
-        with subprocess.Popen(
-            [str(exe), str(program), token],
-            creationflags=subprocess.CREATE_NO_WINDOW,
-            cwd=root,
-            env=env,
-            stdin=subprocess.PIPE,
-            stdout=subprocess.PIPE,
-            bufsize=0,
-        ) as process:
+        with (
+            subprocess.Popen(
+                [str(exe), str(program), token],
+                creationflags=subprocess.CREATE_NO_WINDOW,
+                cwd=root,
+                env=env,
+                stdin=subprocess.PIPE,
+                stdout=subprocess.PIPE,
+                bufsize=0,
+            ) as process,
+            Deadline(process) as deadline,
+        ):
             app = Window(root, process)
+            app.deadline = deadline
             app.token = token
             try:
                 if app.line() != "READY":
@@ -297,6 +356,7 @@ def probe(app, folder, log):
 
 def main():
     cv2.setNumThreads(1)
+    print("Проверяю отдельное окно и собираю 52 независимые книги.", flush=True)
     folder = Path("staging/calc/window")
     folder.mkdir(parents=True, exist_ok=False)
     log = {"opened": False, "saved": False, "ok": False}
@@ -310,7 +370,7 @@ def main():
         with isolated() as app:
             try:
                 probe(app, folder, log)
-            except (ValueError, RuntimeError, OSError, TimeoutError) as e:
+            except (ValueError, RuntimeError, OSError) as e:
                 log["error"] = str(e)
             report()
             if "method" in log and app.process.poll() is None:

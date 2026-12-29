@@ -1,0 +1,114 @@
+"""Сборка учебной книги и проверка геометрии автономно от Windows."""
+
+import io
+import os
+import zipfile
+from xml.etree import ElementTree as ET
+
+import numpy as np
+import pytest
+
+from bench.office_calc_window import PROFILE, Window, find_probe, isolated, layout
+from bench.office_web.artifacts import workbook
+from bench.office_web.verify import sheet_values
+
+
+def test_original_sheet_and_temporary_settings():
+    original = workbook("zone", [("Центр", 12, 40, 31600)])
+    raw = layout(original, 125)
+    assert original != raw
+    assert sheet_values(original) == sheet_values(raw)
+    with zipfile.ZipFile(io.BytesIO(raw)) as outer:
+        body = ET.fromstring(outer.read("xl/worksheets/sheet1.xml"))
+        view = body.find("./{*}sheetViews/{*}sheetView")
+        assert view.get("zoomScale") == "125"
+        assert view.find("./{*}pane") is None
+    with pytest.raises(ValueError):
+        layout(original, 42)
+    bindings = ET.fromstring(PROFILE).findall("./item/node/prop/value")
+    assert [v.text for v in bindings] == [".uno:Save"]
+
+
+@pytest.mark.skipif(os.name == "nt", reason="На Win32 нужен выделенный процесс.")
+def test_windows_only():
+    with pytest.raises(RuntimeError), isolated():
+        pass
+
+
+def test_rejects_window_chrome_and_text():
+    app = Window(None, None)
+    for p in ((0, 121), (13, 99), (True, 400), (-1, 0)):
+        with pytest.raises(ValueError):
+            app.click(*p)
+    for value in (True, "19", "меню", -2, 1_000_000_000):
+        with pytest.raises(ValueError):
+            app.type(value)
+
+
+@pytest.mark.parametrize("x,y,w,h", [(34, 149, 140, 18), (51, 188, 174, 23)])
+def test_probe_requires_empty_cell_below_the_source(x, y, w, h):
+    screen = np.full((730, 1030, 3), 255, np.uint8)
+    screen[y:690, x + w : x + 4 * w + 1 : w] = 210
+    screen[y:690:h, x:] = 210
+    for i in (0, 1, 2):
+        for j in range(4):
+            if i != 2 or j != 1:
+                xx, yy = x + (j + 1) * w - 40, y + i * h + 4
+                screen[yy : yy + 8, xx : xx + 34] = 25
+    assert find_probe(screen) == (x + w + w // 2, y + 2 * h + h // 2)
+    screen[y + 2 * h + 4 : y + 2 * h + 10, x + w + 6 : x + w + 11] = 28
+    with pytest.raises(ValueError):
+        find_probe(screen)
+    with pytest.raises(ValueError):
+        find_probe(np.zeros_like(screen))
+
+
+def test_stalled_worker_does_not_block_read():
+    import subprocess
+    import sys
+
+    from bench.office_calc_window import Deadline
+
+    with (
+        subprocess.Popen(
+            [sys.executable, "-I", "-B", "-S", "-c", "import time; time.sleep(10)"],
+            stdout=subprocess.PIPE,
+            bufsize=0,
+        ) as process,
+        Deadline(process, grace=0.2),
+    ):
+        with pytest.raises(RuntimeError, match="канал"):
+            Window(None, process).read(1)
+        assert process.wait(timeout=1) != 0
+
+
+def test_unbuffered_binary_frame_crosses_many_writes():
+    import subprocess
+    import sys
+
+    from bench.office_calc_window import Deadline
+
+    size = 2048 * 1080 * 4
+    program = """
+import os, sys
+if os.name == 'nt':
+    import msvcrt
+    msvcrt.setmode(sys.stdout.fileno(), os.O_BINARY)
+sys.stdout.buffer.write(b"FRAME 2048 1080 1\\n")
+for _ in range(2048 * 1080 * 4 // 1024):
+    sys.stdout.buffer.write(bytes(range(256)) * 4)
+sys.stdout.buffer.write(b"OK\\n")
+"""
+    with (
+        subprocess.Popen(
+            [sys.executable, "-I", "-B", "-S", "-c", program],
+            stdout=subprocess.PIPE,
+            bufsize=0,
+        ) as process,
+        Deadline(process, grace=10),
+    ):
+        transport = Window(None, process)
+        assert transport.line() == "FRAME 2048 1080 1"
+        assert transport.read(size) == bytes(range(256)) * (size // 256)
+        assert transport.line() == "OK"
+        assert process.wait(timeout=2) == 0
