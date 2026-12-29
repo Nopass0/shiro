@@ -1,0 +1,1150 @@
+{
+  "platform": "Linux x86-64. EPYC 9V74 shared, single simulation thread. Time includes contention.",
+  "hz": 20,
+  "unit": "One seed with two colour goals. Same seeds repeated at other delays.",
+  "fit": {
+    "queued": {
+      "train": [
+        140,
+        280,
+        59203
+      ],
+      "dev": [
+        45,
+        90,
+        19173
+      ],
+      "params": 17001,
+      "seed": 7128,
+      "mode": "pending",
+      "lr": 0.0034,
+      "epochs": 28,
+      "batch": 32,
+      "optimizer": "shira",
+      "initialized": true,
+      "from_transfer": true,
+      "files": [
+        "c82d5eb5a5b0ecd650dc02ac4464d446102721bca0eb78d3ae8f601b387ebffb",
+        "94bf93802d987ccf19d812f7620525525ac1e12c45bc1c2b3fc48e65be648004"
+      ],
+      "best": 28,
+      "binary": "963a89a8b3cd80cfbe87448c52b47deb086e2ab8ff89b0db50b89310766b949d",
+      "state_bytes": 37346,
+      "at_start": {
+        "val": 3.4542916,
+        "jump": [
+          0.202469,
+          41,
+          135,
+          270
+        ],
+        "steer_mae": 1.147019,
+        "tilt_mae": 0.134405,
+        "large_turn_same_sign": 0.990228,
+        "side": [
+          0.689328,
+          436,
+          812,
+          453
+        ],
+        "epoch": 0,
+        "seconds": 0.1,
+        "train": null
+      },
+      "selected": {
+        "val": 0.4596336,
+        "jump": [
+          0.824261,
+          265,
+          373,
+          270
+        ],
+        "steer_mae": 0.670974,
+        "tilt_mae": 0.10785,
+        "large_turn_same_sign": 1.0,
+        "side": [
+          0.856859,
+          431,
+          553,
+          453
+        ],
+        "epoch": 28,
+        "seconds": 2.351,
+        "train": 0.361688
+      }
+    },
+    "queued2": {
+      "train": [
+        290,
+        580,
+        122872
+      ],
+      "dev": [
+        45,
+        90,
+        19173
+      ],
+      "params": 17001,
+      "seed": 7128,
+      "mode": "pending",
+      "lr": 0.0025,
+      "epochs": 44,
+      "batch": 32,
+      "optimizer": "shira",
+      "initialized": true,
+      "from_transfer": false,
+      "files": [
+        "c82d5eb5a5b0ecd650dc02ac4464d446102721bca0eb78d3ae8f601b387ebffb",
+        "3cc9fe6b89159fe3a0c2950ab86bbeb4a36e515e329b6dd78cddf108feb5a2d1",
+        "94bf93802d987ccf19d812f7620525525ac1e12c45bc1c2b3fc48e65be648004"
+      ],
+      "best": 43,
+      "binary": "dd7e792f69ad4d61dca5fa1d3592a4504a5a048b9720ad1334fa13d27cc6b767",
+      "state_bytes": 37346,
+      "at_start": {
+        "val": 0.4596336,
+        "jump": [
+          0.824261,
+          265,
+          373,
+          270
+        ],
+        "steer_mae": 0.670974,
+        "tilt_mae": 0.10785,
+        "large_turn_same_sign": 1.0,
+        "side": [
+          0.856859,
+          431,
+          553,
+          453
+        ],
+        "epoch": 0,
+        "seconds": 0.061,
+        "train": null
+      },
+      "selected": {
+        "val": 0.3357272,
+        "jump": [
+          0.858065,
+          266,
+          350,
+          270
+        ],
+        "steer_mae": 0.516772,
+        "tilt_mae": 0.101703,
+        "large_turn_same_sign": 0.998914,
+        "side": [
+          0.881809,
+          429,
+          520,
+          453
+        ],
+        "epoch": 43,
+        "seconds": 1.874,
+        "train": 0.254808
+      }
+    }
+  },
+  "pilot_100ms": {
+    "no": {
+      "seeds": [
+        794100,
+        794129
+      ],
+      "episodes": 60,
+      "complete": 54,
+      "clean": 54,
+      "both_clean": 24,
+      "outcomes": {
+        "Complete": 54,
+        "Edge": 3,
+        "WrongGate": 3
+      },
+      "ticks": 11927,
+      "gates": 338,
+      "jumps": 169,
+      "bars": 169,
+      "faults": 1,
+      "extra": 0,
+      "knocks": 114,
+      "turn_and_w_frames": 7296,
+      "triple_frames": 480,
+      "triple_onsets": 169,
+      "timing": {
+        "decide": {
+          "p50_ms": 0.16559,
+          "p95_ms": 0.26258,
+          "p99_ms": 1.08772,
+          "max_ms": 64.33469,
+          "over_50_ms": 1
+        },
+        "render": {
+          "p50_ms": 2.45557,
+          "p95_ms": 4.90066,
+          "p99_ms": 18.98919,
+          "max_ms": 45.35028,
+          "over_50_ms": 0
+        },
+        "total": {
+          "p50_ms": 2.62919,
+          "p95_ms": 5.42721,
+          "p99_ms": 19.49558,
+          "max_ms": 66.40684,
+          "over_50_ms": 1
+        }
+      },
+      "misses": [
+        [
+          794116,
+          1,
+          2,
+          "Edge"
+        ],
+        [
+          794117,
+          1,
+          3,
+          "Edge"
+        ],
+        [
+          794122,
+          1,
+          4,
+          "WrongGate"
+        ],
+        [
+          794124,
+          0,
+          1,
+          "WrongGate"
+        ],
+        [
+          794125,
+          0,
+          1,
+          "WrongGate"
+        ]
+      ]
+    },
+    "corr": {
+      "seeds": [
+        794100,
+        794129
+      ],
+      "episodes": 60,
+      "complete": 43,
+      "clean": 43,
+      "both_clean": 14,
+      "outcomes": {
+        "Complete": 43,
+        "WrongGate": 12,
+        "Edge": 5
+      },
+      "ticks": 10962,
+      "gates": 302,
+      "jumps": 156,
+      "bars": 155,
+      "faults": 0,
+      "extra": 0,
+      "knocks": 102,
+      "turn_and_w_frames": 4324,
+      "triple_frames": 400,
+      "triple_onsets": 143,
+      "timing": {
+        "decide": {
+          "p50_ms": 0.15917,
+          "p95_ms": 0.30085,
+          "p99_ms": 1.73376,
+          "max_ms": 36.27076,
+          "over_50_ms": 0
+        },
+        "render": {
+          "p50_ms": 2.29939,
+          "p95_ms": 4.86365,
+          "p99_ms": 19.55788,
+          "max_ms": 180.82332,
+          "over_50_ms": 3
+        },
+        "total": {
+          "p50_ms": 2.46509,
+          "p95_ms": 5.34406,
+          "p99_ms": 20.44471,
+          "max_ms": 182.76704,
+          "over_50_ms": 5
+        }
+      },
+      "misses": [
+        [
+          794100,
+          1,
+          1,
+          "WrongGate"
+        ],
+        [
+          794104,
+          0,
+          2,
+          "WrongGate"
+        ],
+        [
+          794105,
+          1,
+          5,
+          "Edge"
+        ],
+        [
+          794107,
+          0,
+          3,
+          "Edge"
+        ],
+        [
+          794109,
+          0,
+          3,
+          "WrongGate"
+        ]
+      ]
+    },
+    "learn": {
+      "seeds": [
+        794100,
+        794129
+      ],
+      "episodes": 60,
+      "complete": 47,
+      "clean": 47,
+      "both_clean": 18,
+      "outcomes": {
+        "Complete": 47,
+        "WrongGate": 10,
+        "Edge": 3
+      },
+      "ticks": 11260,
+      "gates": 314,
+      "jumps": 160,
+      "bars": 159,
+      "faults": 0,
+      "extra": 0,
+      "knocks": 105,
+      "turn_and_w_frames": 4360,
+      "triple_frames": 414,
+      "triple_onsets": 149,
+      "timing": {
+        "decide": {
+          "p50_ms": 0.1679,
+          "p95_ms": 0.33257,
+          "p99_ms": 1.98357,
+          "max_ms": 25.40245,
+          "over_50_ms": 0
+        },
+        "render": {
+          "p50_ms": 2.47269,
+          "p95_ms": 6.81601,
+          "p99_ms": 19.3967,
+          "max_ms": 76.06793,
+          "over_50_ms": 3
+        },
+        "total": {
+          "p50_ms": 2.64601,
+          "p95_ms": 7.38721,
+          "p99_ms": 19.87512,
+          "max_ms": 99.74854,
+          "over_50_ms": 3
+        }
+      },
+      "misses": [
+        [
+          794100,
+          1,
+          1,
+          "WrongGate"
+        ],
+        [
+          794104,
+          0,
+          2,
+          "WrongGate"
+        ],
+        [
+          794105,
+          1,
+          5,
+          "Edge"
+        ],
+        [
+          794109,
+          0,
+          3,
+          "WrongGate"
+        ],
+        [
+          794109,
+          1,
+          0,
+          "WrongGate"
+        ]
+      ]
+    },
+    "f0": {
+      "seeds": [
+        794100,
+        794129
+      ],
+      "episodes": 60,
+      "complete": 50,
+      "clean": 50,
+      "both_clean": 20,
+      "outcomes": {
+        "Complete": 50,
+        "WrongGate": 7,
+        "Edge": 3
+      },
+      "ticks": 11563,
+      "gates": 324,
+      "jumps": 164,
+      "bars": 163,
+      "faults": 0,
+      "extra": 0,
+      "knocks": 109,
+      "turn_and_w_frames": 5457,
+      "triple_frames": 471,
+      "triple_onsets": 162,
+      "timing": {
+        "decide": {
+          "p50_ms": 0.17696,
+          "p95_ms": 0.32544,
+          "p99_ms": 0.90741,
+          "max_ms": 55.41942,
+          "over_50_ms": 1
+        },
+        "render": {
+          "p50_ms": 2.39941,
+          "p95_ms": 3.88495,
+          "p99_ms": 8.20542,
+          "max_ms": 85.93254,
+          "over_50_ms": 3
+        },
+        "total": {
+          "p50_ms": 2.58814,
+          "p95_ms": 4.16606,
+          "p99_ms": 8.7736,
+          "max_ms": 107.54486,
+          "over_50_ms": 11
+        }
+      },
+      "misses": [
+        [
+          794100,
+          1,
+          1,
+          "WrongGate"
+        ],
+        [
+          794105,
+          1,
+          5,
+          "Edge"
+        ],
+        [
+          794107,
+          0,
+          3,
+          "Edge"
+        ],
+        [
+          794109,
+          1,
+          0,
+          "WrongGate"
+        ],
+        [
+          794112,
+          0,
+          4,
+          "WrongGate"
+        ]
+      ]
+    },
+    "f1": {
+      "seeds": [
+        794100,
+        794129
+      ],
+      "episodes": 60,
+      "complete": 50,
+      "clean": 50,
+      "both_clean": 20,
+      "outcomes": {
+        "Complete": 50,
+        "WrongGate": 6,
+        "Edge": 4
+      },
+      "ticks": 11526,
+      "gates": 323,
+      "jumps": 163,
+      "bars": 162,
+      "faults": 0,
+      "extra": 0,
+      "knocks": 108,
+      "turn_and_w_frames": 5229,
+      "triple_frames": 457,
+      "triple_onsets": 159,
+      "timing": {
+        "decide": {
+          "p50_ms": 0.16771,
+          "p95_ms": 0.25373,
+          "p99_ms": 1.48801,
+          "max_ms": 44.20428,
+          "over_50_ms": 0
+        },
+        "render": {
+          "p50_ms": 2.42048,
+          "p95_ms": 3.11526,
+          "p99_ms": 8.81443,
+          "max_ms": 84.56111,
+          "over_50_ms": 3
+        },
+        "total": {
+          "p50_ms": 2.59518,
+          "p95_ms": 3.38945,
+          "p99_ms": 10.42599,
+          "max_ms": 128.76854,
+          "over_50_ms": 3
+        }
+      },
+      "misses": [
+        [
+          794100,
+          1,
+          1,
+          "WrongGate"
+        ],
+        [
+          794105,
+          1,
+          5,
+          "Edge"
+        ],
+        [
+          794107,
+          0,
+          3,
+          "Edge"
+        ],
+        [
+          794109,
+          1,
+          0,
+          "WrongGate"
+        ],
+        [
+          794112,
+          0,
+          4,
+          "WrongGate"
+        ]
+      ]
+    },
+    "f2": {
+      "seeds": [
+        794100,
+        794129
+      ],
+      "episodes": 60,
+      "complete": 47,
+      "clean": 47,
+      "both_clean": 18,
+      "outcomes": {
+        "Complete": 47,
+        "WrongGate": 9,
+        "Edge": 4
+      },
+      "ticks": 11376,
+      "gates": 313,
+      "jumps": 161,
+      "bars": 160,
+      "faults": 0,
+      "extra": 0,
+      "knocks": 106,
+      "turn_and_w_frames": 4739,
+      "triple_frames": 456,
+      "triple_onsets": 155,
+      "timing": {
+        "decide": {
+          "p50_ms": 0.1639,
+          "p95_ms": 0.23019,
+          "p99_ms": 0.69504,
+          "max_ms": 25.89581,
+          "over_50_ms": 0
+        },
+        "render": {
+          "p50_ms": 2.49206,
+          "p95_ms": 3.23315,
+          "p99_ms": 9.96251,
+          "max_ms": 63.57724,
+          "over_50_ms": 2
+        },
+        "total": {
+          "p50_ms": 2.6647,
+          "p95_ms": 3.48097,
+          "p99_ms": 10.94926,
+          "max_ms": 64.20225,
+          "over_50_ms": 2
+        }
+      },
+      "misses": [
+        [
+          794100,
+          1,
+          1,
+          "WrongGate"
+        ],
+        [
+          794104,
+          0,
+          2,
+          "WrongGate"
+        ],
+        [
+          794105,
+          1,
+          5,
+          "Edge"
+        ],
+        [
+          794107,
+          0,
+          3,
+          "Edge"
+        ],
+        [
+          794109,
+          0,
+          3,
+          "WrongGate"
+        ]
+      ]
+    },
+    "teacher": {
+      "seeds": [
+        794100,
+        794129
+      ],
+      "episodes": 60,
+      "complete": 60,
+      "clean": 60,
+      "both_clean": 30,
+      "outcomes": {
+        "Complete": 60
+      },
+      "ticks": 12417,
+      "gates": 360,
+      "jumps": 180,
+      "bars": 180,
+      "faults": 0,
+      "extra": 0,
+      "knocks": 120,
+      "turn_and_w_frames": 4969,
+      "triple_frames": 38,
+      "triple_onsets": 38,
+      "timing": {
+        "decide": {
+          "p50_ms": 0.00479,
+          "p95_ms": 0.00873,
+          "p99_ms": 0.03146,
+          "max_ms": 24.75361,
+          "over_50_ms": 0
+        },
+        "render": {
+          "p50_ms": 2.45101,
+          "p95_ms": 4.72695,
+          "p99_ms": 23.18784,
+          "max_ms": 73.59708,
+          "over_50_ms": 2
+        },
+        "total": {
+          "p50_ms": 2.45633,
+          "p95_ms": 4.74254,
+          "p99_ms": 23.22311,
+          "max_ms": 73.60449,
+          "over_50_ms": 2
+        }
+      },
+      "misses": []
+    },
+    "q0": {
+      "seeds": [
+        794100,
+        794129
+      ],
+      "episodes": 60,
+      "complete": 59,
+      "clean": 59,
+      "both_clean": 29,
+      "outcomes": {
+        "Complete": 59,
+        "WrongGate": 1
+      },
+      "ticks": 12333,
+      "gates": 358,
+      "jumps": 179,
+      "bars": 178,
+      "faults": 0,
+      "extra": 0,
+      "knocks": 120,
+      "turn_and_w_frames": 5380,
+      "triple_frames": 63,
+      "triple_onsets": 63,
+      "timing": {
+        "decide": {
+          "p50_ms": 0.17392,
+          "p95_ms": 0.37169,
+          "p99_ms": 2.19891,
+          "max_ms": 30.04142,
+          "over_50_ms": 0
+        },
+        "render": {
+          "p50_ms": 2.53336,
+          "p95_ms": 9.33127,
+          "p99_ms": 25.1504,
+          "max_ms": 81.06143,
+          "over_50_ms": 6
+        },
+        "total": {
+          "p50_ms": 2.72373,
+          "p95_ms": 10.7816,
+          "p99_ms": 26.12333,
+          "max_ms": 84.10491,
+          "over_50_ms": 8
+        }
+      },
+      "misses": [
+        [
+          794122,
+          0,
+          4,
+          "WrongGate"
+        ]
+      ]
+    },
+    "q1": {
+      "seeds": [
+        794100,
+        794129
+      ],
+      "episodes": 60,
+      "complete": 60,
+      "clean": 60,
+      "both_clean": 30,
+      "outcomes": {
+        "Complete": 60
+      },
+      "ticks": 12398,
+      "gates": 360,
+      "jumps": 180,
+      "bars": 180,
+      "faults": 0,
+      "extra": 0,
+      "knocks": 120,
+      "turn_and_w_frames": 5221,
+      "triple_frames": 52,
+      "triple_onsets": 52,
+      "timing": {
+        "decide": {
+          "p50_ms": 0.16272,
+          "p95_ms": 0.30567,
+          "p99_ms": 3.13564,
+          "max_ms": 30.69994,
+          "over_50_ms": 0
+        },
+        "render": {
+          "p50_ms": 2.43035,
+          "p95_ms": 4.55403,
+          "p99_ms": 20.26185,
+          "max_ms": 87.65172,
+          "over_50_ms": 5
+        },
+        "total": {
+          "p50_ms": 2.60217,
+          "p95_ms": 4.92867,
+          "p99_ms": 23.08524,
+          "max_ms": 107.39763,
+          "over_50_ms": 8
+        }
+      },
+      "misses": []
+    }
+  },
+  "independent_by_delay_ms": {
+    "0": {
+      "base": {
+        "seeds": [
+          796913,
+          797012
+        ],
+        "episodes": 200,
+        "complete": 199,
+        "clean": 199,
+        "both_clean": 99,
+        "outcomes": {
+          "Complete": 199,
+          "WrongGate": 1
+        },
+        "ticks": 40162,
+        "gates": 1195,
+        "jumps": 598,
+        "bars": 598,
+        "faults": 0,
+        "extra": 0,
+        "knocks": 398,
+        "turn_and_w_frames": 17763,
+        "triple_frames": 598,
+        "triple_onsets": 598,
+        "timing": {
+          "decide": {
+            "p50_ms": 0.1818,
+            "p95_ms": 0.40202,
+            "p99_ms": 2.86682,
+            "max_ms": 94.49512,
+            "over_50_ms": 5
+          },
+          "render": {
+            "p50_ms": 2.49489,
+            "p95_ms": 11.08343,
+            "p99_ms": 27.11099,
+            "max_ms": 392.65528,
+            "over_50_ms": 48
+          },
+          "total": {
+            "p50_ms": 2.6915,
+            "p95_ms": 13.28321,
+            "p99_ms": 27.59584,
+            "max_ms": 400.62641,
+            "over_50_ms": 72
+          }
+        },
+        "misses": [
+          [
+            796948,
+            0,
+            1,
+            "WrongGate"
+          ]
+        ]
+      },
+      "trained": {
+        "seeds": [
+          796913,
+          797012
+        ],
+        "episodes": 200,
+        "complete": 200,
+        "clean": 200,
+        "both_clean": 100,
+        "outcomes": {
+          "Complete": 200
+        },
+        "ticks": 40233,
+        "gates": 1200,
+        "jumps": 600,
+        "bars": 600,
+        "faults": 0,
+        "extra": 0,
+        "knocks": 400,
+        "turn_and_w_frames": 16958,
+        "triple_frames": 598,
+        "triple_onsets": 598,
+        "timing": {
+          "decide": {
+            "p50_ms": 0.20553,
+            "p95_ms": 1.38785,
+            "p99_ms": 7.28236,
+            "max_ms": 297.83177,
+            "over_50_ms": 24
+          },
+          "render": {
+            "p50_ms": 3.5154,
+            "p95_ms": 24.37754,
+            "p99_ms": 35.79476,
+            "max_ms": 614.64645,
+            "over_50_ms": 171
+          },
+          "total": {
+            "p50_ms": 3.84135,
+            "p95_ms": 25.61344,
+            "p99_ms": 38.592,
+            "max_ms": 622.56326,
+            "over_50_ms": 213
+          }
+        },
+        "misses": []
+      },
+      "paired": {
+        "units": 100,
+        "improved_courses": 1,
+        "lost_courses": 0,
+        "ties": 99,
+        "delta_completions": 1,
+        "sign_test_two_sided": 1.0
+      }
+    },
+    "50": {
+      "base": {
+        "seeds": [
+          796913,
+          797012
+        ],
+        "episodes": 200,
+        "complete": 199,
+        "clean": 199,
+        "both_clean": 99,
+        "outcomes": {
+          "Complete": 199,
+          "WrongGate": 1
+        },
+        "ticks": 40624,
+        "gates": 1195,
+        "jumps": 597,
+        "bars": 597,
+        "faults": 0,
+        "extra": 0,
+        "knocks": 399,
+        "turn_and_w_frames": 16868,
+        "triple_frames": 1188,
+        "triple_onsets": 595,
+        "timing": {
+          "decide": {
+            "p50_ms": 0.16455,
+            "p95_ms": 0.23256,
+            "p99_ms": 0.55944,
+            "max_ms": 33.53046,
+            "over_50_ms": 0
+          },
+          "render": {
+            "p50_ms": 2.34571,
+            "p95_ms": 3.46956,
+            "p99_ms": 15.00172,
+            "max_ms": 55.3922,
+            "over_50_ms": 1
+          },
+          "total": {
+            "p50_ms": 2.51697,
+            "p95_ms": 3.75328,
+            "p99_ms": 18.49266,
+            "max_ms": 55.59041,
+            "over_50_ms": 1
+          }
+        },
+        "misses": [
+          [
+            797001,
+            1,
+            1,
+            "WrongGate"
+          ]
+        ]
+      },
+      "trained": {
+        "seeds": [
+          796913,
+          797012
+        ],
+        "episodes": 200,
+        "complete": 200,
+        "clean": 200,
+        "both_clean": 100,
+        "outcomes": {
+          "Complete": 200
+        },
+        "ticks": 40697,
+        "gates": 1200,
+        "jumps": 600,
+        "bars": 600,
+        "faults": 0,
+        "extra": 0,
+        "knocks": 400,
+        "turn_and_w_frames": 17170,
+        "triple_frames": 433,
+        "triple_onsets": 433,
+        "timing": {
+          "decide": {
+            "p50_ms": 0.19482,
+            "p95_ms": 0.50477,
+            "p99_ms": 2.22463,
+            "max_ms": 70.28856,
+            "over_50_ms": 2
+          },
+          "render": {
+            "p50_ms": 2.81719,
+            "p95_ms": 7.43949,
+            "p99_ms": 25.42194,
+            "max_ms": 258.34959,
+            "over_50_ms": 40
+          },
+          "total": {
+            "p50_ms": 3.04167,
+            "p95_ms": 8.21603,
+            "p99_ms": 26.3455,
+            "max_ms": 273.28465,
+            "over_50_ms": 65
+          }
+        },
+        "misses": []
+      },
+      "paired": {
+        "units": 100,
+        "improved_courses": 1,
+        "lost_courses": 0,
+        "ties": 99,
+        "delta_completions": 1,
+        "sign_test_two_sided": 1.0
+      }
+    },
+    "100": {
+      "base": {
+        "seeds": [
+          796913,
+          797012
+        ],
+        "episodes": 200,
+        "complete": 183,
+        "clean": 183,
+        "both_clean": 83,
+        "outcomes": {
+          "Complete": 183,
+          "Edge": 15,
+          "WrongGate": 2
+        },
+        "ticks": 40744,
+        "gates": 1151,
+        "jumps": 581,
+        "bars": 581,
+        "faults": 0,
+        "extra": 0,
+        "knocks": 399,
+        "turn_and_w_frames": 24826,
+        "triple_frames": 1648,
+        "triple_onsets": 581,
+        "timing": {
+          "decide": {
+            "p50_ms": 0.16657,
+            "p95_ms": 0.3171,
+            "p99_ms": 6.12149,
+            "max_ms": 43.22857,
+            "over_50_ms": 0
+          },
+          "render": {
+            "p50_ms": 2.40414,
+            "p95_ms": 3.48452,
+            "p99_ms": 19.80481,
+            "max_ms": 99.89679,
+            "over_50_ms": 18
+          },
+          "total": {
+            "p50_ms": 2.57539,
+            "p95_ms": 3.79168,
+            "p99_ms": 24.20028,
+            "max_ms": 113.96759,
+            "over_50_ms": 47
+          }
+        },
+        "misses": [
+          [
+            796918,
+            1,
+            2,
+            "Edge"
+          ],
+          [
+            796924,
+            1,
+            3,
+            "Edge"
+          ],
+          [
+            796925,
+            1,
+            4,
+            "Edge"
+          ],
+          [
+            796927,
+            0,
+            2,
+            "Edge"
+          ],
+          [
+            796928,
+            1,
+            2,
+            "Edge"
+          ]
+        ]
+      },
+      "trained": {
+        "seeds": [
+          796913,
+          797012
+        ],
+        "episodes": 200,
+        "complete": 200,
+        "clean": 200,
+        "both_clean": 100,
+        "outcomes": {
+          "Complete": 200
+        },
+        "ticks": 41320,
+        "gates": 1200,
+        "jumps": 600,
+        "bars": 600,
+        "faults": 0,
+        "extra": 0,
+        "knocks": 400,
+        "turn_and_w_frames": 18383,
+        "triple_frames": 228,
+        "triple_onsets": 228,
+        "timing": {
+          "decide": {
+            "p50_ms": 0.17134,
+            "p95_ms": 0.40439,
+            "p99_ms": 2.61727,
+            "max_ms": 75.6697,
+            "over_50_ms": 7
+          },
+          "render": {
+            "p50_ms": 2.47916,
+            "p95_ms": 5.73588,
+            "p99_ms": 22.08896,
+            "max_ms": 138.70531,
+            "over_50_ms": 74
+          },
+          "total": {
+            "p50_ms": 2.66171,
+            "p95_ms": 6.10486,
+            "p99_ms": 24.95228,
+            "max_ms": 164.78492,
+            "over_50_ms": 157
+          }
+        },
+        "misses": []
+      },
+      "paired": {
+        "units": 100,
+        "improved_courses": 17,
+        "lost_courses": 0,
+        "ties": 83,
+        "delta_completions": 17,
+        "sign_test_two_sided": 1.52587890625e-05
+      }
+    }
+  },
+  "export_100ms": {
+    "episodes": 4,
+    "frames": 845,
+    "logits": 7605,
+    "max_abs_delta": 7.62939453125e-06,
+    "max_angle_degrees": 5.35040283189403e-06,
+    "key_differences": 0
+  }
+}
