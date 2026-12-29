@@ -30,7 +30,9 @@ static HWND owner, dialog;
 static FILE *layout, *events;
 static WCHAR folder[MAX_PATH], workdir[MAX_PATH], names[6][90];
 static FILE *facts;
-static unsigned wait_ticks;
+static unsigned wait_ticks, stable_ticks;
+static HANDLE pinned;
+static BY_HANDLE_FILE_INFORMATION folder_id;
 static UINT find_event;
 static int notices;
 static void fail(const char *stage) {
@@ -142,14 +144,59 @@ static BOOL CALLBACK list_search(HWND h, LPARAM p) {
   }
   return TRUE;
 }
+static HANDLE pin_directory(const WCHAR *path,
+                            BY_HANDLE_FILE_INFORMATION *info) {
+  if (path[0] != folder[0] || path[1] != L':' || path[2] != L'\\')
+    return INVALID_HANDLE_VALUE;
+  HANDLE opened = CreateFileW(
+      path, FILE_READ_ATTRIBUTES, FILE_SHARE_READ | FILE_SHARE_WRITE, NULL,
+      OPEN_EXISTING, FILE_FLAG_BACKUP_SEMANTICS | FILE_FLAG_OPEN_REPARSE_POINT,
+      NULL);
+  if (opened == INVALID_HANDLE_VALUE)
+    return opened;
+  if (!GetFileInformationByHandle(opened, info) ||
+      !(info->dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY) ||
+      (info->dwFileAttributes & FILE_ATTRIBUTE_REPARSE_POINT)) {
+    CloseHandle(opened);
+    return INVALID_HANDLE_VALUE;
+  }
+  return opened;
+}
+
+static int same_directory(WCHAR *current) {
+  if (current[0] == 0 || current[1] != L':' || current[2] != L'\\' ||
+      _wcsnicmp(current, folder, 3))
+    return 0;
+  current[0] = folder[0];
+  size_t n = wcslen(current);
+  while (n > 3 && current[n - 1] == L'\\')
+    current[--n] = 0;
+  WCHAR canonical[MAX_PATH] = {0};
+  DWORD got = GetLongPathNameW(current, canonical, MAX_PATH);
+  if (!got || got >= MAX_PATH || _wcsicmp(canonical, folder))
+    return 0;
+  BY_HANDLE_FILE_INFORMATION id = {0};
+  HANDLE h = pin_directory(canonical, &id);
+  if (h == INVALID_HANDLE_VALUE)
+    return 0;
+  CloseHandle(h);
+  return id.dwVolumeSerialNumber == folder_id.dwVolumeSerialNumber &&
+         id.nFileIndexLow == folder_id.nFileIndexLow &&
+         id.nFileIndexHigh == folder_id.nFileIndexHigh;
+}
+
 static int files_ready(void) {
   list_view = NULL;
   WCHAR current[MAX_PATH] = {0};
   LRESULT len =
       SendMessageW(dialog, CDM_GETFOLDERPATH, MAX_PATH, (LPARAM)current);
-  if (len <= 0 || len > MAX_PATH || _wcsicmp(current, folder)) {
+  if (len <= 0 || len > MAX_PATH || !same_directory(current)) {
     if (wait_ticks == 12)
-      fprintf(stderr, "fixture: expected isolated directory not selected\n");
+      fprintf(stderr,
+              "fixture: isolated directory pending, valid result=%d, "
+              "length=%lld, expected length=%llu\n",
+              len > 0 && len <= MAX_PATH, (long long)len,
+              (unsigned long long)wcslen(folder));
     return 0;
   }
   EnumChildWindows(dialog, list_search, 0);
@@ -378,9 +425,13 @@ static UINT_PTR CALLBACK files_hook(HWND child, UINT message, WPARAM w,
       fail("hook ownership");
     SetTimer(child, 31, 55, NULL);
   } else if (message == WM_TIMER && w == 31 && !busy && !done) {
-    if (wait_ticks++ > 130)
+    if (wait_ticks++ > 245)
       fail("isolated folder or list unavailable");
-    if (!files_ready())
+    if (!files_ready()) {
+      stable_ticks = 0;
+      return 0;
+    }
+    if (++stable_ticks < 3)
       return 0;
     KillTimer(child, 31);
     busy = 1;
@@ -405,6 +456,7 @@ static void create(int n) {
   done = 0;
   busy = 0;
   wait_ticks = 0;
+  stable_ticks = 0;
   if (page < 2) {
     WCHAR word[64] = L"Atlas", replacement[64] = L"";
     FINDREPLACEW probe = {0};
@@ -427,13 +479,17 @@ static void create(int n) {
     if (IsWindow(dialog))
       DestroyWindow(dialog);
   } else {
-    WCHAR name[256] = L"";
+    WCHAR name[MAX_PATH + 32] = L"";
+    if (!SetCurrentDirectoryW(folder))
+      fail("select local directory");
+    // Prefer this path over the shell's previous dialog directory.
+    swprintf(name, MAX_PATH + 32, L"%ls\\", folder);
     OPENFILENAMEW settings = {0};
     settings.lStructSize = sizeof(settings);
     settings.hwndOwner = owner;
     settings.lpstrInitialDir = folder;
     settings.lpstrFile = name;
-    settings.nMaxFile = 256;
+    settings.nMaxFile = MAX_PATH + 32;
     settings.lpstrFilter = ru ? L"Текстовые документы\0*.txt\0Все файлы\0*.*\0"
                               : L"Text files\0*.txt\0All files\0*.*\0";
     settings.Flags = OFN_ENABLEHOOK | OFN_EXPLORER | OFN_HIDEREADONLY |
@@ -444,6 +500,8 @@ static void create(int n) {
       fail("unexpected file commit");
     if (!done || CommDlgExtendedError())
       fail("file dialog");
+    if (!SetCurrentDirectoryW(workdir))
+      fail("restore working directory");
   }
 }
 int wmain(int argc, WCHAR **argv) {
@@ -461,9 +519,16 @@ int wmain(int argc, WCHAR **argv) {
   DWORD length = GetCurrentDirectoryW(MAX_PATH, workdir);
   if (!length || length >= MAX_PATH - 20)
     fail("working directory");
-  if (!GetFullPathNameW(L"fixture", MAX_PATH, folder, NULL) ||
-      GetFileAttributesW(folder) == INVALID_FILE_ATTRIBUTES)
-    fail("test directory");
+  WCHAR temporary[MAX_PATH] = {0};
+  DWORD required = GetFullPathNameW(L"fixture", MAX_PATH, temporary, NULL);
+  if (!required || required >= MAX_PATH)
+    fail("absolute directory");
+  DWORD actual = GetLongPathNameW(temporary, folder, MAX_PATH);
+  if (!actual || actual >= MAX_PATH)
+    fail("canonical directory");
+  pinned = pin_directory(folder, &folder_id);
+  if (pinned == INVALID_HANDLE_VALUE)
+    fail("pin isolated directory");
   const WCHAR *labels[6] = {L"Atlas 017", L"Atlas 071", L"Atlas 107",
                             L"Atlas 701", L"Atlas 170", L"Atlas 710"};
   const WCHAR *rus[6] = {L"Атлас 017", L"Атлас 071", L"Атлас 107",
@@ -516,6 +581,7 @@ int wmain(int argc, WCHAR **argv) {
   if (facts)
     fclose(facts);
   fclose(layout);
+  CloseHandle(pinned);
   OleUninitialize();
   return 0;
 }
