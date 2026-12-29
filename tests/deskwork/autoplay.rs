@@ -137,7 +137,7 @@ fn rehearsal_closed_goals() {
 #[test]
 #[ignore = "Нужен локальный CPU runtime и учебные веса."]
 fn rehearsal_rechecks_permission_before_write() {
-    for revoke in [0, 1, 2] {
+    for revoke in [0, 1, 2, 3] {
         let (_dir, task) = temporary(801956027, Goal::Book);
         let output = task
             .file
@@ -150,11 +150,17 @@ fn rehearsal_rechecks_permission_before_write() {
                 match revoke {
                     0 => task.global.interrupt(),
                     1 => task.cancel.stop(),
-                    _ => fs::write(&task.file.path, b"changed").unwrap(),
+                    2 => fs::write(&task.file.path, b"changed").unwrap(),
+                    _ => fs::create_dir(&output).unwrap(),
                 }
             }
             Ok(())
         });
-        assert!(revoked && result.is_err() && !output.exists());
+        assert!(revoked && result.is_err());
+        if revoke == 3 {
+            assert_eq!(fs::read_dir(&output).unwrap().count(), 0);
+        } else {
+            assert!(!output.exists());
+        }
     }
 }

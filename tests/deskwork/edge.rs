@@ -314,3 +314,71 @@ fn guided_followup_is_opt_in_and_consumed_before_access() {
     cancel.stop();
     assert!(!cancel.automatic && cancel.once.is_none() && cancel.follow_up(true).is_none());
 }
+
+#[test]
+fn automatic_practice_is_visible_opt_in_and_single_use_in_compact_window() {
+    use crate::pages::layout_tests::{click, draw, fixture, text_rect};
+    use crate::Page;
+    // Для проверки раскладки достаточно пустых файлов в отдельном каталоге.
+    // Даже ошибочное нажатие не запускает браузер и модель.
+    struct Package(PathBuf);
+    impl Drop for Package {
+        fn drop(&mut self) {
+            let _ = std::fs::remove_dir_all(&self.0);
+        }
+    }
+    let root = std::env::temp_dir().join(format!("shiro-pretend-office-{}", std::process::id()));
+    std::fs::create_dir(&root).unwrap();
+    let _package = Package(root.clone());
+    for name in [
+        "runtime/python.exe",
+        "integrations/office/desktop.py",
+        "integrations/office/decide.py",
+        "integrations/office/totals.py",
+        "models/office_decide.npz",
+    ] {
+        let path = root.join(name);
+        std::fs::create_dir_all(path.parent().unwrap()).unwrap();
+        std::fs::write(path, []).unwrap();
+    }
+    let agreement = "Разрешить Ши́ро самостоятельно сохранить учебные результаты";
+    let guided = "После загрузки открыть сводку и проверить заказы, объём и сумму по снимку";
+    for size in [vec2(892., 832.), vec2(1100., 780.)] {
+        let (ctx, mut app) = fixture(Page::Deskwork);
+        app.root = root.clone();
+        app.work.edge.expanded = true;
+        app.work.loaded = true;
+        // Пути runtime подключаются при обновлении после первой отрисовки.
+        let _ = draw(&ctx, &mut app, size, vec![]);
+        let first = draw(&ctx, &mut app, size, vec![]);
+        assert!(!app.work.edge.automatic && !app.work.edge.guided);
+        click(&ctx, &mut app, size, text_rect(&first, agreement).center());
+        assert!(app.work.edge.automatic && !app.work.edge.guided);
+        let visible = draw(&ctx, &mut app, size, vec![]);
+        for label in [agreement, Goal::Review.name(), "Запустить в Edge"] {
+            let r = text_rect(&visible, label);
+            assert!(
+                r.right() < size.x - 16. && r.bottom() < size.y - 16.,
+                "{r:?}"
+            );
+        }
+        click(&ctx, &mut app, size, text_rect(&visible, guided).center());
+        assert!(!app.work.edge.automatic && app.work.edge.guided);
+        let changed = draw(&ctx, &mut app, size, vec![]);
+        click(
+            &ctx,
+            &mut app,
+            size,
+            text_rect(&changed, agreement).center(),
+        );
+        assert!(app.work.edge.automatic && !app.work.edge.guided);
+        let confirmed = draw(&ctx, &mut app, size, vec![]);
+        click(
+            &ctx,
+            &mut app,
+            size,
+            text_rect(&confirmed, "К заданиям").center(),
+        );
+        assert!(!app.work.edge.expanded && !app.work.edge.automatic && !app.work.in_progress());
+    }
+}

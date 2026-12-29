@@ -112,6 +112,7 @@ pub(crate) struct Snapshot {
     output: PathBuf,
     stamp: Stamp,
     kind: &'static str,
+    new_folder_only: bool,
 }
 
 fn snapshot(path: &Path, halt: &Halt, limit: u64) -> Result<(File, Stamp, Vec<u8>), String> {
@@ -179,6 +180,7 @@ impl Snapshot {
                 output,
                 stamp,
                 kind,
+                new_folder_only: false,
             },
             data,
         ))
@@ -195,6 +197,11 @@ impl Snapshot {
 
     pub(crate) fn output(&self) -> PathBuf {
         self.output.clone()
+    }
+    // Разрешение учебного режима относится к ещё не созданной папке
+    // единственного сеанса. Обычный ручной режим допускает соседние копии.
+    pub(crate) fn require_new_folder(&mut self) {
+        self.new_folder_only = true;
     }
 
     pub(crate) fn read(&self, halt: &Halt) -> Result<Vec<u8>, String> {
@@ -227,7 +234,8 @@ impl Snapshot {
         global.check()?;
         match fs::create_dir(child) {
             Ok(()) => (),
-            Err(e) if e.kind() == std::io::ErrorKind::AlreadyExists => (),
+            Err(e) if e.kind() == std::io::ErrorKind::AlreadyExists && !self.new_folder_only => (),
+            Err(e) if e.kind() == std::io::ErrorKind::AlreadyExists => return Err(EXISTS.into()),
             Err(_) => return Err(FAILED.into()),
         }
         let _guard = guard_dirs(child)?;

@@ -176,11 +176,18 @@ impl Task {
         let mut canvas = canvas::Canvas::new(self);
         let policy = Policy::start(&self.root)?;
         canvas.settle()?;
-        let initial = canvas.sheet.preview.as_ref().ok_or(BLOCKED)?;
+        let initial = canvas.sheet.preview.as_mut().ok_or(BLOCKED)?;
         if initial.selected != [1, 2, 3] || initial.view.document.is_none() {
             return Err(BLOCKED.into());
         }
         let output = initial.source.output();
+        let folder = output.parent().ok_or(BLOCKED)?;
+        if !std::fs::symlink_metadata(folder)
+            .is_err_and(|e| e.kind() == std::io::ErrorKind::NotFound)
+        {
+            return Err(BLOCKED.into());
+        }
+        initial.source.require_new_folder();
         // Первая проверка уже завершена. Убираем анимированный ореол
         // флажков, чтобы в снимках следующей модели оставались сами знаки.
         canvas.sheet.vision.manual();

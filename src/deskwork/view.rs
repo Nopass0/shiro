@@ -426,6 +426,9 @@ impl Deskwork {
     }
 
     pub fn ui(&mut self, ui: &mut Ui, ready: bool) -> Option<Value> {
+        // Проверять отмену до отрисовки. В этом кадре может истечь время
+        // предпросмотра и уйти квитанция на исполнение показанного шага.
+        self.guard_rehearsal(ui.ctx());
         if let Some(panel) = self.rehearsal.as_mut() {
             if panel.ui(ui) {
                 self.rehearsal = None;
