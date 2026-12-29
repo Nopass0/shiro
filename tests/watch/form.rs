@@ -819,6 +819,47 @@ fn selection_receipt_needs_three_preserved_fields_and_two_stable_frames() {
             assert!(!visible(&changed, &changed));
         }
     }
+    let with_focus = |x, phase| {
+        let mut focused = row(true);
+        let image = &mut Arc::get_mut(&mut focused).unwrap().rgb;
+        for y in 96..116 {
+            image.put_pixel(
+                x,
+                y,
+                Rgb(if y % 2 == phase {
+                    marked
+                } else {
+                    marked.map(|v| !v)
+                }),
+            );
+        }
+        focused
+    };
+    for (x, phase) in [(32, 0), (128, 1), (287, 0)] {
+        let mut focused = with_focus(x, phase);
+        assert!(visible(&focused, &focused));
+        assert!(!visible(&selected, &focused));
+        Arc::get_mut(&mut focused)
+            .unwrap()
+            .rgb
+            .put_pixel(x, 101, Rgb(paper));
+        assert!(!visible(&focused, &focused));
+    }
+    for x in [33, 54, 57, 131] {
+        let focused = with_focus(x, 0);
+        assert!(!visible(&focused, &focused));
+    }
+    for x in [32, 33] {
+        let focused = with_focus(32, 0);
+        let mut original = row(false);
+        Arc::get_mut(&mut original)
+            .unwrap()
+            .rgb
+            .put_pixel(x, 100, Rgb([0; 3]));
+        assert!(!selection::visible(
+            &original, &focused, &focused, &hit, paper, marked
+        ));
+    }
     let mut foreign = row(true);
     Arc::get_mut(&mut foreign).unwrap().client[0] += 1;
     assert!(!visible(&foreign, &foreign));

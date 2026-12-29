@@ -22,6 +22,23 @@ fn cell(before: &Frame, after: &Frame, bounds: Bounds, paper: [u8; 3], highlight
     if (r - l) * (b - t) > 100_000 {
         return false;
     }
+    // A selected row may have a dotted focus border at either outer
+    // edge. Only trim a complete alternating XOR line on blank paper
+    // separated from the first stroke by an unchanged blank column.
+    let focus = |x: u32, inside: u32| {
+        let pair = [after.rgb.get_pixel(x, t).0, after.rgb.get_pixel(x, t + 1).0];
+        b - t >= 8
+            && pair.contains(&highlight)
+            && pair.contains(&highlight.map(|v| !v))
+            && (t..b).all(|y| {
+                before.rgb.get_pixel(x, y).0 == paper
+                    && before.rgb.get_pixel(inside, y).0 == paper
+                    && after.rgb.get_pixel(inside, y).0 == highlight
+                    && after.rgb.get_pixel(x, y).0 == pair[((y - t) % 2) as usize]
+            })
+    };
+    let l = l + u32::from(focus(l, l + 1));
+    let r = r - u32::from(focus(r - 1, r - 2));
     let mut map = [None; 256];
     let mut dark = 0;
     let mut background = 0;

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import base64
 from pathlib import Path
+from types import SimpleNamespace
 
 import cv2
 import pytest
@@ -293,9 +294,42 @@ def test_re_read_clipped_index_never_invents_text(monkeypatch):
             assert len(boxes) == 1
             return [(bad, p)]
 
-        monkeypatch.setattr(watcher.index.reader, "read", read)
+        watcher.id_reader = SimpleNamespace(read=read)
         verdict = watcher._choice(frame, target, clipped, lambda: False)
         assert not verdict["found"] and not verdict["safe"]
+
+
+def test_id_weights_only_affect_the_compact_label_reread(monkeypatch):
+    import hashlib
+    import json
+
+    report = json.loads((ROOT / "reports/window-id-training.json").read_text("utf8"))
+    for path, sha in [
+        ("models/window_id.onnx", report["sha256"]),
+        ("models/display.onnx", report["initial_sha256"]),
+        ("data/window-table/manifest.json", report["native"]["sha256"]),
+    ]:
+        assert hashlib.sha256((ROOT / path).read_bytes()).hexdigest() == sha
+    assert (
+        report["best_step"]
+        == max(report["validation"], key=lambda r: r["native"] + r["rendered"])["step"]
+    )
+    frame = data()
+    watcher = Watch(ROOT / "models", None)
+    index_reader = watcher.index.reader
+    watcher.index(frame)
+    assert watcher.id_reader is None
+    # A conflict or weak reading from the selected reader cannot be
+    # overridden by requesting a second opinion from the old reader.
+    monkeypatch.setattr(index_reader, "read", lambda *_: pytest.fail("extra reread"))
+    gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
+    box = (0, 83, 105, 103)
+    watcher._table_label(gray, box, "Пакет 69341", lambda: False)
+    assert watcher.index.reader is index_reader
+    assert watcher.id_reader is not None and watcher.id_reader is not index_reader
+    for bad in [("пакет 69347", 0.98), ("пакет 69341", 0.89)]:
+        monkeypatch.setattr(watcher.id_reader, "read", lambda *_, value=bad: [value])
+        assert watcher._table_label(gray, box, "Пакет 69341", lambda: False) is None
 
 
 def test_table_weights_come_from_fictional_development_forms():
@@ -342,14 +376,12 @@ def test_native_development_windows_with_large_gaps_serifs_or_dense_rows(i):
     assert not cam.watcher.table.cache and not cam.watcher.index.cache
 
 
-def test_fallback_needs_two_unchanged_literal_votes_and_no_wrong_suffix(monkeypatch):
-    from types import SimpleNamespace
-
+def test_fallback_needs_two_unchanged_literal_votes_and_no_wrong_suffix():
     frame = cv2.cvtColor(data(), cv2.COLOR_BGR2GRAY)
     box = (0, 83, 105, 103)
     watcher = Watch(ROOT / "models", None)
     first = [("пaкет 69341", 0.96)]
-    monkeypatch.setattr(watcher.index.reader, "read", lambda *args: first)
+    watcher.id_reader = SimpleNamespace(read=lambda *args: first)
     words = {
         19: ("пакет 69341", 0.93),
         22: ("", 0.0),
@@ -377,8 +409,6 @@ def test_fallback_needs_two_unchanged_literal_votes_and_no_wrong_suffix(monkeypa
 
 
 def test_weak_header_can_be_reread_but_may_not_compete_with_another(monkeypatch):
-    from types import SimpleNamespace
-
     from shira import window_compare as impl
 
     sites = [(0, 0, 95, 19), (98, 0, 204, 19), (207, 0, 306, 19)]
@@ -419,7 +449,9 @@ def test_fresh_and_replay_do_not_mix_seeds_or_shift_the_gate():
     new_ids = {i + OFFSET for i, *_ in old}
     assert not new_ids.intersection(i for i, *_ in old)
     assert not new_ids.intersection(i for i, *_ in examples())
-    assert max(new_ids) < 320 and OFFSET % 4 == 0
+    assert not new_ids.intersection(208 + i for i, *_ in old)
+    assert not new_ids.intersection(range(260, 276))
+    assert min(new_ids) >= 320 and max(new_ids) < 416 and OFFSET % 4 == 0
     # Tight boundaries, with fixed true-positive denominators.
     counts = {
         "n": 90,

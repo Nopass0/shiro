@@ -74,8 +74,9 @@ static void amount_string(WCHAR *amount, int cents, const WCHAR *unit,
 }
 
 static void begin(int split, int idx, int n, int kind, int stage, int demo) {
-  if (grid || split < 0 || split > 1 || idx < 0 || idx >= 320 || stage < 0 ||
-      stage > 2 || n < 16 || n > 1024 || kind < 0 || kind > MAX_KIND)
+  if (grid || split < 0 || split > 1 || idx < 0 || idx >= (split ? 416 : 320) ||
+      stage < 0 || stage > 2 || n < 16 || n > 1024 || kind < 0 ||
+      kind > MAX_KIND)
     fail("parameters");
   picked = -1;
   test_mode = kind;

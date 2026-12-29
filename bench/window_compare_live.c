@@ -98,7 +98,7 @@ int main(int argc, char **argv) {
       sizeof(ULONG_PTR) != 8)
     return 2;
   scenario = atoi(argv[1]);
-  if (scenario > 41)
+  if (scenario > 65)
     return 2;
   SetProcessDPIAware();
   instance = GetModuleHandleW(NULL);

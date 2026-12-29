@@ -11,7 +11,7 @@ const TRAINING: [&str; 3] = [
     "Parcel 78791 | 22.10.2031 | 12 982,61",
     RECORD,
 ];
-const FRESH: [&str; 8] = [
+const REPLAY: [&str; 8] = [
     "Пакет 42779 | 2021-01-14 | 62 027,72 $",
     "Parcel 14314 | 2027-11-07 | 25 368,59 €",
     "Смета 72123 | 2028-04-21 | 67 475,71 €",
@@ -21,10 +21,23 @@ const FRESH: [&str; 8] = [
     "Смета 76947 | 28.04.2025 | 29 865,90",
     "Invoice 60631 | 11.06.2022 | 34 289,22",
 ];
+// New list pages use a separate deterministic seed range. Only the
+// operator prompt is available to Watch. No expected position is fed in.
+const HOLDOUT: [&str; 8] = [
+    "Пакет 73594 | 2030-05-12 | 93 044,72",
+    "Parcel 41668 | 2027-10-25 | 70 667,82",
+    "Смета 65424 | 2025-06-05 | 80 558,07",
+    "Invoice 47625 | 2028-04-13 | 40 154,28",
+    "Пакет 26191 | 03.04.2024 | 53 499,47",
+    "Parcel 13260 | 24.01.2031 | 57 193,08 $",
+    "Смета 24190 | 11.05.2028 | 59 733,69 $",
+    "Invoice 41524 | 19.01.2032 | 52 781,39 $",
+];
 fn record_for(page: usize) -> &'static str {
     match page {
         5..=13 => TRAINING[(page - 5) / 3],
-        18..=41 => FRESH[(page - 18) / 3],
+        18..=41 => REPLAY[(page - 18) / 3],
+        42..=65 => HOLDOUT[(page - 42) / 3],
         _ => RECORD,
     }
 }
@@ -494,7 +507,7 @@ fn compare_chain_windows_win32() {
     let exe = build_fixture(&private);
     let mut feed = Watch::default();
     let mut pages = Vec::new();
-    for page in 5..=41 {
+    for page in 5..=65 {
         // One explicit operator query per document. The four interference
         // trials and each abstention revoke access and require a new grant.
         let entered = !feed.open || feed.query != record_for(page) || (14..=17).contains(&page);
@@ -515,8 +528,8 @@ fn compare_chain_windows_win32() {
         fs::write(
             out.join("chain.json"),
             serde_json::to_vec_pretty(&json!({
-                "synthetic":true,"pages":pages,"complete":page==41,
-                "development":[5,13],"after_input_interference":[14,17],"new_documents":[18,41],
+                "synthetic":true,"pages":pages,"complete":page==65,
+                "development":[5,13],"after_input_interference":[14,17],"replay":[18,41],"new_documents":[42,65],
                 "approval":"Test calls Watch::approve after rendering egui proof",
                 "input":"System cursor and SendInput, one pair per approved selection",
                 "events":"milliseconds since arming, kind (1 move, 2 down, 3 up), list x, list y"
@@ -534,9 +547,11 @@ fn compare_chain_windows_win32() {
         .iter()
         .filter(|p| p["result"] == "interrupted")
         .count();
-    let fresh = pages[13..].iter().filter(confirmed).count();
-    eprintln!("Known confirmations {dev}/9, interference caught {stopped}/4, new confirmations {fresh}/24");
+    let replay = pages[13..37].iter().filter(confirmed).count();
+    let fresh = pages[37..].iter().filter(confirmed).count();
+    eprintln!("Known confirmations {dev}/9, interference caught {stopped}/4, repeat {replay}/24, new confirmations {fresh}/24");
     assert_eq!(stopped, 4, "failed interference control");
     assert_eq!(dev, 9, "failed known sequence");
+    assert!(replay >= 6, "insufficient replay coverage");
     assert!(fresh >= 6, "insufficient coverage on new documents");
 }

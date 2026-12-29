@@ -341,6 +341,7 @@ class Watch:
         self.rows = None
         self.table = None
         self.table_check = None
+        self.id_reader = None
         self.numbers = None
         self.accurate = accurate
         self.ranker = ReadTarget(models / "read_target.npz")
@@ -480,7 +481,14 @@ class Watch:
         reader gets the original patch (never the query). Never arbitrate a
         digit conflict, boost a weak exact reading or discard a rival row.
         """
-        [(text, score)] = self.index.reader.read(gray, [box])
+        # Specialize this isolated reread only. The screen index (including
+        # privacy checks), primary table reader and PP-OCR keep their own
+        # weights. Never try a second model to overrule a digit conflict.
+        if self.id_reader is None:
+            path = self.models / "window_id.onnx"
+            self.id_reader = PrintReader(path) if path.is_file() else self.index.reader
+        check(cancel)
+        [(text, score)] = self.id_reader.read(gray, [box])
         expected = literal(key)
         if literal(text) == expected:
             return (text, score) if score >= 0.90 else None

@@ -28,10 +28,10 @@ from shira.camera import Camera
 from shira.window_list import Selection, signature
 
 ROOT = Path(__file__).resolve().parents[1]
-LOCK = ROOT / "reports/window-compare-2-freeze.json"
-# The second holdout keeps the two languages, scales and sample counts.
-# +208 uses fresh control seeds and leaves every old identifier untouched.
-OFFSET = 208
+LOCK = ROOT / "reports/window-compare-3-freeze.json"
+# The third holdout keeps languages, scales and trial counts. The first
+# two control series occupy 0..95 and 208..303 on the test branch.
+OFFSET = 320
 SOURCES = (
     "bench/window_compare.py",
     "bench/window_compare.c",
@@ -56,6 +56,7 @@ SOURCES = (
     "models/display.onnx",
     "models/window_caption.onnx",
     "models/window_table.onnx",
+    "models/window_id.onnx",
     "models/window_lens.onnx",
     "models/window_numbers.onnx",
     "models/read_target.npz",
@@ -435,7 +436,7 @@ def main():
     if testing and json.loads(LOCK.read_text(encoding="utf8")) != data:
         raise RuntimeError("Frozen sources, OCR models or challenge changed")
     report = {
-        "protocol": "window-compare-2",
+        "protocol": "window-compare-3",
         "split": ns.mode,
         "os": platform.system(),
         "renderer": "native Win32" if os.name == "nt" else "Wine",
@@ -446,8 +447,8 @@ def main():
     if testing:
         # Use new reader objects and a new process for the replay. No traces
         # of the original evaluation are loaded. Both series use the same gate.
-        print("Replay of the first challenge", flush=True)
-        report["replay"] = series(True, 0)
+        print("Replay of the second challenge", flush=True)
+        report["replay"] = series(True, 208)
     ns.report.parent.mkdir(exist_ok=True, parents=True)
     with ns.report.open("x", encoding="utf8") as out:
         out.write(json.dumps(report, indent=2) + "\n")
