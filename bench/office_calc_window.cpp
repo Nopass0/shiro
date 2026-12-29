@@ -44,6 +44,20 @@ static void end(std::istringstream &input) {
     require(!(input >> extra), "extra");
 }
 
+// VCL интерпретирует два быстрых нажатия в одной точке как открытие
+// редактора. После Enter фокус уже перешёл на следующую строку. Разделяем
+// только повторы в зоне двойного щелчка, запас в два тика системных часов.
+static constexpr DWORD retry_wait(ULONGLONG elapsed, DWORD interval,
+                                  int dx, int dy, int width, int height) {
+    if (dx * 2 > width || dy * 2 > height) return 0;
+    const DWORD gap = std::max<DWORD>(interval, 500) + 32;
+    return elapsed < gap ? static_cast<DWORD>(gap - elapsed) : 0;
+}
+static_assert(retry_wait(480, 500, 0, 0, 4, 4) == 52);
+static_assert(retry_wait(480, 600, 2, 2, 4, 4) == 152);
+static_assert(retry_wait(650, 600, 0, 0, 4, 4) == 0);
+static_assert(retry_wait(200, 600, 0, 23, 4, 4) == 0);
+
 class Window {
     HANDLE job = nullptr, process = nullptr;
     fs::path binary, launcher;
@@ -52,6 +66,8 @@ class Window {
     DWORD owner = 0;
     int width = 0, height = 0, visible = 0, candidates = 0;
     bool clicked = false, dirty = false;
+    ULONGLONG last_release = 0;
+    int last_x = 0, last_y = 0;
 
     std::vector<DWORD> members;
     void refresh() {
@@ -217,9 +233,21 @@ public:
     void click(int x, int y) {
         require(!clicked && x >= 12 && y >= 100 && x < width - 12 && y < height - 32,
                 "outside sheet");
+        if (last_release) {
+            DWORD wait = retry_wait(GetTickCount64() - last_release, GetDoubleClickTime(),
+                std::abs(last_x - x), std::abs(last_y - y), GetSystemMetrics(SM_CXDOUBLECLK),
+                GetSystemMetrics(SM_CYDOUBLECLK));
+            if (wait) {
+                std::cerr << "Calc: retry gap " << wait << " ms\n";
+                Sleep(wait);
+            }
+        }
         send(WM_MOUSEMOVE, 0, MAKELPARAM(x, y));
         send(WM_LBUTTONDOWN, MK_LBUTTON, MAKELPARAM(x, y));
         send(WM_LBUTTONUP, 0, MAKELPARAM(x, y));
+        last_release = GetTickCount64();
+        last_x = x;
+        last_y = y;
         clicked = true;
         Sleep(125);
     }
