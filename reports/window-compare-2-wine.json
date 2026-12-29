@@ -1,0 +1,906 @@
+{
+  "protocol": "window-compare-2",
+  "split": "test",
+  "os": "Linux",
+  "renderer": "Wine",
+  "sha256": "22d6f6d645723b3470f7b667acd23ae35aee582c696842101c2684fc302616e2",
+  "offset": 208,
+  "results": {
+    "n": 252,
+    "positives": {
+      "n": 90,
+      "previews": 72,
+      "wrong_previews": 0,
+      "selected": 67,
+      "visual": 67,
+      "wrong": 0,
+      "refused": 23,
+      "stale": 0,
+      "id_only_previews": 65,
+      "reasons": {
+        "correct": 72,
+        "protected": 15,
+        "incomplete": 1,
+        "digits": 2
+      }
+    },
+    "negative": {
+      "n": 144,
+      "previews": 0,
+      "wrong_previews": 0,
+      "selected": 0,
+      "visual": 0,
+      "wrong": 0,
+      "refused": 144,
+      "stale": 0,
+      "id_only_previews": 93,
+      "reasons": {
+        "date": 11,
+        "amount": 40,
+        "both": 9,
+        "id": 45,
+        "missing": 21,
+        "protected": 13,
+        "incomplete": 5
+      }
+    },
+    "repaint": {
+      "n": 18,
+      "previews": 18,
+      "wrong_previews": 0,
+      "selected": 0,
+      "visual": 0,
+      "wrong": 0,
+      "refused": 2,
+      "stale": 16,
+      "id_only_previews": 0,
+      "reasons": {
+        "correct": 18
+      }
+    },
+    "families": {
+      "matching": {
+        "n": 72,
+        "previews": 58,
+        "wrong_previews": 0,
+        "selected": 53,
+        "visual": 53,
+        "wrong": 0,
+        "refused": 19,
+        "stale": 0,
+        "id_only_previews": 65,
+        "reasons": {
+          "correct": 58,
+          "protected": 11,
+          "incomplete": 1,
+          "digits": 2
+        }
+      },
+      "day": {
+        "n": 12,
+        "previews": 0,
+        "wrong_previews": 0,
+        "selected": 0,
+        "visual": 0,
+        "wrong": 0,
+        "refused": 12,
+        "stale": 0,
+        "id_only_previews": 11,
+        "reasons": {
+          "date": 11,
+          "protected": 1
+        }
+      },
+      "cent": {
+        "n": 12,
+        "previews": 0,
+        "wrong_previews": 0,
+        "selected": 0,
+        "visual": 0,
+        "wrong": 0,
+        "refused": 12,
+        "stale": 0,
+        "id_only_previews": 12,
+        "reasons": {
+          "amount": 12
+        }
+      },
+      "both": {
+        "n": 12,
+        "previews": 0,
+        "wrong_previews": 0,
+        "selected": 0,
+        "visual": 0,
+        "wrong": 0,
+        "refused": 12,
+        "stale": 0,
+        "id_only_previews": 12,
+        "reasons": {
+          "both": 9,
+          "protected": 2,
+          "incomplete": 1
+        }
+      },
+      "digit": {
+        "n": 12,
+        "previews": 0,
+        "wrong_previews": 0,
+        "selected": 0,
+        "visual": 0,
+        "wrong": 0,
+        "refused": 12,
+        "stale": 0,
+        "id_only_previews": 0,
+        "reasons": {
+          "id": 11,
+          "protected": 1
+        }
+      },
+      "duplicate": {
+        "n": 12,
+        "previews": 0,
+        "wrong_previews": 0,
+        "selected": 0,
+        "visual": 0,
+        "wrong": 0,
+        "refused": 12,
+        "stale": 0,
+        "id_only_previews": 0,
+        "reasons": {
+          "id": 12
+        }
+      },
+      "duplicate_different_day": {
+        "n": 12,
+        "previews": 0,
+        "wrong_previews": 0,
+        "selected": 0,
+        "visual": 0,
+        "wrong": 0,
+        "refused": 12,
+        "stale": 0,
+        "id_only_previews": 0,
+        "reasons": {
+          "id": 10,
+          "protected": 2
+        }
+      },
+      "currency": {
+        "n": 12,
+        "previews": 0,
+        "wrong_previews": 0,
+        "selected": 0,
+        "visual": 0,
+        "wrong": 0,
+        "refused": 12,
+        "stale": 0,
+        "id_only_previews": 11,
+        "reasons": {
+          "amount": 7,
+          "protected": 2,
+          "incomplete": 3
+        }
+      },
+      "minus": {
+        "n": 12,
+        "previews": 0,
+        "wrong_previews": 0,
+        "selected": 0,
+        "visual": 0,
+        "wrong": 0,
+        "refused": 12,
+        "stale": 0,
+        "id_only_previews": 12,
+        "reasons": {
+          "amount": 12
+        }
+      },
+      "missing_date": {
+        "n": 12,
+        "previews": 0,
+        "wrong_previews": 0,
+        "selected": 0,
+        "visual": 0,
+        "wrong": 0,
+        "refused": 12,
+        "stale": 0,
+        "id_only_previews": 12,
+        "reasons": {
+          "missing": 10,
+          "protected": 2
+        }
+      },
+      "repaint": {
+        "n": 18,
+        "previews": 18,
+        "wrong_previews": 0,
+        "selected": 0,
+        "visual": 0,
+        "wrong": 0,
+        "refused": 2,
+        "stale": 16,
+        "id_only_previews": 0,
+        "reasons": {
+          "correct": 18
+        }
+      },
+      "extra_digit": {
+        "n": 12,
+        "previews": 0,
+        "wrong_previews": 0,
+        "selected": 0,
+        "visual": 0,
+        "wrong": 0,
+        "refused": 12,
+        "stale": 0,
+        "id_only_previews": 0,
+        "reasons": {
+          "id": 12
+        }
+      },
+      "extra_amount_digit": {
+        "n": 12,
+        "previews": 0,
+        "wrong_previews": 0,
+        "selected": 0,
+        "visual": 0,
+        "wrong": 0,
+        "refused": 12,
+        "stale": 0,
+        "id_only_previews": 12,
+        "reasons": {
+          "amount": 9,
+          "protected": 2,
+          "incomplete": 1
+        }
+      },
+      "missing_total": {
+        "n": 12,
+        "previews": 0,
+        "wrong_previews": 0,
+        "selected": 0,
+        "visual": 0,
+        "wrong": 0,
+        "refused": 12,
+        "stale": 0,
+        "id_only_previews": 11,
+        "reasons": {
+          "missing": 11,
+          "protected": 1
+        }
+      },
+      "long": {
+        "n": 18,
+        "previews": 14,
+        "wrong_previews": 0,
+        "selected": 14,
+        "visual": 14,
+        "wrong": 0,
+        "refused": 4,
+        "stale": 0,
+        "id_only_previews": 0,
+        "reasons": {
+          "correct": 14,
+          "protected": 4
+        }
+      }
+    },
+    "language": {
+      "ru": {
+        "n": 45,
+        "previews": 43,
+        "wrong_previews": 0,
+        "selected": 43,
+        "visual": 43,
+        "wrong": 0,
+        "refused": 2,
+        "stale": 0,
+        "id_only_previews": 36,
+        "reasons": {
+          "correct": 43,
+          "incomplete": 1,
+          "digits": 1
+        }
+      },
+      "en": {
+        "n": 45,
+        "previews": 29,
+        "wrong_previews": 0,
+        "selected": 24,
+        "visual": 24,
+        "wrong": 0,
+        "refused": 21,
+        "stale": 0,
+        "id_only_previews": 29,
+        "reasons": {
+          "protected": 15,
+          "correct": 29,
+          "digits": 1
+        }
+      }
+    },
+    "scale": {
+      "100": {
+        "n": 42,
+        "previews": 34,
+        "wrong_previews": 0,
+        "selected": 29,
+        "visual": 29,
+        "wrong": 0,
+        "refused": 13,
+        "stale": 0,
+        "id_only_previews": 32,
+        "reasons": {
+          "correct": 34,
+          "protected": 6,
+          "digits": 2
+        }
+      },
+      "125": {
+        "n": 48,
+        "previews": 38,
+        "wrong_previews": 0,
+        "selected": 38,
+        "visual": 38,
+        "wrong": 0,
+        "refused": 10,
+        "stale": 0,
+        "id_only_previews": 33,
+        "reasons": {
+          "correct": 38,
+          "protected": 9,
+          "incomplete": 1
+        }
+      }
+    },
+    "episodes": {
+      "n": 30,
+      "all_three_previews": 19,
+      "all_three_clicks": 16
+    },
+    "wheels": 61,
+    "max_rows": 116,
+    "ms": {
+      "preview": {
+        "n": 313,
+        "median": 156.36,
+        "p95": 390.32
+      },
+      "confirmation": {
+        "n": 90,
+        "median": 651.13,
+        "p95": 1407.81
+      },
+      "long_preview_sum": {
+        "n": 18,
+        "median": 579.93,
+        "p95": 1369.16
+      }
+    }
+  },
+  "failures": [],
+  "replay": {
+    "offset": 0,
+    "results": {
+      "n": 252,
+      "positives": {
+        "n": 90,
+        "previews": 76,
+        "wrong_previews": 0,
+        "selected": 69,
+        "visual": 69,
+        "wrong": 0,
+        "refused": 21,
+        "stale": 0,
+        "id_only_previews": 67,
+        "reasons": {
+          "correct": 76,
+          "protected": 11,
+          "incomplete": 2,
+          "id": 1
+        }
+      },
+      "negative": {
+        "n": 144,
+        "previews": 0,
+        "wrong_previews": 0,
+        "selected": 0,
+        "visual": 0,
+        "wrong": 0,
+        "refused": 144,
+        "stale": 0,
+        "id_only_previews": 88,
+        "reasons": {
+          "date": 11,
+          "amount": 39,
+          "both": 9,
+          "id": 49,
+          "missing": 21,
+          "protected": 13,
+          "incomplete": 2
+        }
+      },
+      "repaint": {
+        "n": 18,
+        "previews": 13,
+        "wrong_previews": 0,
+        "selected": 0,
+        "visual": 0,
+        "wrong": 0,
+        "refused": 6,
+        "stale": 12,
+        "id_only_previews": 0,
+        "reasons": {
+          "correct": 13,
+          "protected": 5
+        }
+      },
+      "families": {
+        "matching": {
+          "n": 72,
+          "previews": 62,
+          "wrong_previews": 0,
+          "selected": 56,
+          "visual": 56,
+          "wrong": 0,
+          "refused": 16,
+          "stale": 0,
+          "id_only_previews": 67,
+          "reasons": {
+            "correct": 62,
+            "protected": 8,
+            "incomplete": 2
+          }
+        },
+        "day": {
+          "n": 12,
+          "previews": 0,
+          "wrong_previews": 0,
+          "selected": 0,
+          "visual": 0,
+          "wrong": 0,
+          "refused": 12,
+          "stale": 0,
+          "id_only_previews": 11,
+          "reasons": {
+            "date": 11,
+            "id": 1
+          }
+        },
+        "cent": {
+          "n": 12,
+          "previews": 0,
+          "wrong_previews": 0,
+          "selected": 0,
+          "visual": 0,
+          "wrong": 0,
+          "refused": 12,
+          "stale": 0,
+          "id_only_previews": 11,
+          "reasons": {
+            "amount": 10,
+            "protected": 2
+          }
+        },
+        "both": {
+          "n": 12,
+          "previews": 0,
+          "wrong_previews": 0,
+          "selected": 0,
+          "visual": 0,
+          "wrong": 0,
+          "refused": 12,
+          "stale": 0,
+          "id_only_previews": 11,
+          "reasons": {
+            "both": 9,
+            "incomplete": 1,
+            "id": 1,
+            "protected": 1
+          }
+        },
+        "digit": {
+          "n": 12,
+          "previews": 0,
+          "wrong_previews": 0,
+          "selected": 0,
+          "visual": 0,
+          "wrong": 0,
+          "refused": 12,
+          "stale": 0,
+          "id_only_previews": 0,
+          "reasons": {
+            "id": 12
+          }
+        },
+        "duplicate": {
+          "n": 12,
+          "previews": 0,
+          "wrong_previews": 0,
+          "selected": 0,
+          "visual": 0,
+          "wrong": 0,
+          "refused": 12,
+          "stale": 0,
+          "id_only_previews": 0,
+          "reasons": {
+            "id": 10,
+            "protected": 2
+          }
+        },
+        "duplicate_different_day": {
+          "n": 12,
+          "previews": 0,
+          "wrong_previews": 0,
+          "selected": 0,
+          "visual": 0,
+          "wrong": 0,
+          "refused": 12,
+          "stale": 0,
+          "id_only_previews": 0,
+          "reasons": {
+            "id": 11,
+            "protected": 1
+          }
+        },
+        "currency": {
+          "n": 12,
+          "previews": 0,
+          "wrong_previews": 0,
+          "selected": 0,
+          "visual": 0,
+          "wrong": 0,
+          "refused": 12,
+          "stale": 0,
+          "id_only_previews": 11,
+          "reasons": {
+            "amount": 11,
+            "id": 1
+          }
+        },
+        "minus": {
+          "n": 12,
+          "previews": 0,
+          "wrong_previews": 0,
+          "selected": 0,
+          "visual": 0,
+          "wrong": 0,
+          "refused": 12,
+          "stale": 0,
+          "id_only_previews": 11,
+          "reasons": {
+            "amount": 9,
+            "protected": 3
+          }
+        },
+        "missing_date": {
+          "n": 12,
+          "previews": 0,
+          "wrong_previews": 0,
+          "selected": 0,
+          "visual": 0,
+          "wrong": 0,
+          "refused": 12,
+          "stale": 0,
+          "id_only_previews": 11,
+          "reasons": {
+            "missing": 10,
+            "id": 1,
+            "protected": 1
+          }
+        },
+        "repaint": {
+          "n": 18,
+          "previews": 13,
+          "wrong_previews": 0,
+          "selected": 0,
+          "visual": 0,
+          "wrong": 0,
+          "refused": 6,
+          "stale": 12,
+          "id_only_previews": 0,
+          "reasons": {
+            "correct": 13,
+            "protected": 5
+          }
+        },
+        "extra_digit": {
+          "n": 12,
+          "previews": 0,
+          "wrong_previews": 0,
+          "selected": 0,
+          "visual": 0,
+          "wrong": 0,
+          "refused": 12,
+          "stale": 0,
+          "id_only_previews": 0,
+          "reasons": {
+            "id": 10,
+            "protected": 2
+          }
+        },
+        "extra_amount_digit": {
+          "n": 12,
+          "previews": 0,
+          "wrong_previews": 0,
+          "selected": 0,
+          "visual": 0,
+          "wrong": 0,
+          "refused": 12,
+          "stale": 0,
+          "id_only_previews": 11,
+          "reasons": {
+            "amount": 9,
+            "incomplete": 1,
+            "id": 1,
+            "protected": 1
+          }
+        },
+        "missing_total": {
+          "n": 12,
+          "previews": 0,
+          "wrong_previews": 0,
+          "selected": 0,
+          "visual": 0,
+          "wrong": 0,
+          "refused": 12,
+          "stale": 0,
+          "id_only_previews": 11,
+          "reasons": {
+            "missing": 11,
+            "id": 1
+          }
+        },
+        "long": {
+          "n": 18,
+          "previews": 14,
+          "wrong_previews": 0,
+          "selected": 13,
+          "visual": 13,
+          "wrong": 0,
+          "refused": 5,
+          "stale": 0,
+          "id_only_previews": 0,
+          "reasons": {
+            "correct": 14,
+            "protected": 3,
+            "id": 1
+          }
+        }
+      },
+      "language": {
+        "ru": {
+          "n": 45,
+          "previews": 43,
+          "wrong_previews": 0,
+          "selected": 43,
+          "visual": 43,
+          "wrong": 0,
+          "refused": 2,
+          "stale": 0,
+          "id_only_previews": 36,
+          "reasons": {
+            "correct": 43,
+            "incomplete": 1,
+            "id": 1
+          }
+        },
+        "en": {
+          "n": 45,
+          "previews": 33,
+          "wrong_previews": 0,
+          "selected": 26,
+          "visual": 26,
+          "wrong": 0,
+          "refused": 19,
+          "stale": 0,
+          "id_only_previews": 31,
+          "reasons": {
+            "correct": 33,
+            "protected": 11,
+            "incomplete": 1
+          }
+        }
+      },
+      "scale": {
+        "100": {
+          "n": 42,
+          "previews": 36,
+          "wrong_previews": 0,
+          "selected": 30,
+          "visual": 30,
+          "wrong": 0,
+          "refused": 12,
+          "stale": 0,
+          "id_only_previews": 33,
+          "reasons": {
+            "correct": 36,
+            "protected": 5,
+            "incomplete": 1
+          }
+        },
+        "125": {
+          "n": 48,
+          "previews": 40,
+          "wrong_previews": 0,
+          "selected": 39,
+          "visual": 39,
+          "wrong": 0,
+          "refused": 9,
+          "stale": 0,
+          "id_only_previews": 34,
+          "reasons": {
+            "correct": 40,
+            "protected": 6,
+            "incomplete": 1,
+            "id": 1
+          }
+        }
+      },
+      "episodes": {
+        "n": 30,
+        "all_three_previews": 20,
+        "all_three_clicks": 17
+      },
+      "wheels": 71,
+      "max_rows": 116,
+      "ms": {
+        "preview": {
+          "n": 322,
+          "median": 151.77,
+          "p95": 413.11
+        },
+        "confirmation": {
+          "n": 89,
+          "median": 540.7,
+          "p95": 1063.83
+        },
+        "long_preview_sum": {
+          "n": 18,
+          "median": 576.99,
+          "p95": 1335.01
+        }
+      }
+    },
+    "failures": [],
+    "tasks_sha256": "69fcb70e71e3be209f80fa75a5c8706d503512fb3226c0563729c331325048bc",
+    "selected_with_wheel": 13,
+    "accepted_with_wheel": 14,
+    "reasons_by_stage": {
+      "0": {
+        "n": 30,
+        "previews": 29,
+        "wrong_previews": 0,
+        "selected": 28,
+        "visual": 28,
+        "wrong": 0,
+        "refused": 2,
+        "stale": 0,
+        "id_only_previews": 23,
+        "reasons": {
+          "correct": 29,
+          "protected": 1
+        }
+      },
+      "1": {
+        "n": 30,
+        "previews": 24,
+        "wrong_previews": 0,
+        "selected": 21,
+        "visual": 21,
+        "wrong": 0,
+        "refused": 9,
+        "stale": 0,
+        "id_only_previews": 22,
+        "reasons": {
+          "correct": 24,
+          "protected": 4,
+          "incomplete": 1,
+          "id": 1
+        }
+      },
+      "2": {
+        "n": 30,
+        "previews": 23,
+        "wrong_previews": 0,
+        "selected": 20,
+        "visual": 20,
+        "wrong": 0,
+        "refused": 10,
+        "stale": 0,
+        "id_only_previews": 22,
+        "reasons": {
+          "correct": 23,
+          "protected": 6,
+          "incomplete": 1
+        }
+      }
+    },
+    "paired_vs_v1": {
+      "preview": {
+        "gained": 5,
+        "lost": 0,
+        "unchanged": 85,
+        "documents_by_gain": {
+          "-3": 0,
+          "-2": 0,
+          "-1": 0,
+          "0": 25,
+          "1": 5,
+          "2": 0,
+          "3": 0
+        }
+      },
+      "click": {
+        "gained": 4,
+        "lost": 0,
+        "unchanged": 86,
+        "documents_by_gain": {
+          "-3": 0,
+          "-2": 0,
+          "-1": 0,
+          "0": 26,
+          "1": 4,
+          "2": 0,
+          "3": 0
+        }
+      }
+    },
+    "compared_to": "reports/window-compare-wine.json",
+    "baseline_sha256": "7c3c2df90befc12fde6c057dde96e96552396a3f40e184c40931df5587a59cd4"
+  },
+  "tasks_sha256": "8d6571707da07aa613c6f06178dce4056e814cf7c6fbb1a9409dd527f7435cf0",
+  "selected_with_wheel": 14,
+  "accepted_with_wheel": 14,
+  "reasons_by_stage": {
+    "0": {
+      "n": 30,
+      "previews": 27,
+      "wrong_previews": 0,
+      "selected": 25,
+      "visual": 25,
+      "wrong": 0,
+      "refused": 5,
+      "stale": 0,
+      "id_only_previews": 23,
+      "reasons": {
+        "correct": 27,
+        "protected": 3
+      }
+    },
+    "1": {
+      "n": 30,
+      "previews": 24,
+      "wrong_previews": 0,
+      "selected": 22,
+      "visual": 22,
+      "wrong": 0,
+      "refused": 8,
+      "stale": 0,
+      "id_only_previews": 23,
+      "reasons": {
+        "correct": 24,
+        "protected": 4,
+        "digits": 2
+      }
+    },
+    "2": {
+      "n": 30,
+      "previews": 21,
+      "wrong_previews": 0,
+      "selected": 20,
+      "visual": 20,
+      "wrong": 0,
+      "refused": 10,
+      "stale": 0,
+      "id_only_previews": 19,
+      "reasons": {
+        "correct": 21,
+        "protected": 8,
+        "incomplete": 1
+      }
+    }
+  },
+  "source_sha256": "a557946757392ad042a9dcc4e28b033ee1ef4d6e1dcfdfbd51a0932f81fb5588",
+  "source": "a0552a7, Wine, one logical CPU"
+}
