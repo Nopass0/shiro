@@ -184,12 +184,19 @@ class VisibleRow:
         target = label.lower()
         if not ROW.fullmatch(target):
             return None
+        from .watch import same
+
+        # A wider, more confident but non-exact reading can suppress an
+        # exact crop during overlap removal. Keep the original vetoes.
+        exact = [part for part in parts if part[4].lower() == target]
+        if any(not same(exact[0], part) for part in exact[1:]):
+            return None
         gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
         found = candidates(gray, parts, target)
         if not 1 <= len(found) <= MAX_PROPOSALS:
             return None
-        first = [i for i, entry in enumerate(found) if entry[4].lower() == target]
-        if len(first) > 1:
+        first = [i for i, entry in enumerate(found) if exact and same(exact[0], entry)]
+        if exact and len(first) != 1:
             return None
         pairs = [fields(gray, entry) for entry in found]
         if first and pairs[first[0]] is None:

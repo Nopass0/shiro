@@ -295,3 +295,21 @@ def test_small_print_in_editors(name, sha, label, y, stride):
     assert locate(camera, frame, label[:-2] + "99") is None
     word, suffix = label.split()
     assert locate(camera, frame, word[:-1] + "ы " + suffix) is None
+
+
+def test_a_wider_reading_does_not_hide_a_second_exact_caption():
+    image = pixels("case-06-start.png")
+    label = "Резерв 54527"
+    reader = VisibleRow(ROOT / "models")
+    one = reader.locate(image, [], label, lambda: False)
+    assert one
+    # A second, independent exact read overlapped by a wider, more
+    # confident but differently spelled OCR crop must retain its veto.
+    duplicate = (0.51, 0.01, 0.73, 0.052, label.lower(), 0.83)
+    longer = (0.50, 0.01, 0.80, 0.052, "резерв 54527)", 0.99)
+    primary = (*one[:4], label.lower(), 0.98)
+    assert reader.locate(image, [primary, primary], label, lambda: False)
+    assert (
+        reader.locate(image, [primary, duplicate, longer], label, lambda: False) is None
+    )
+    assert reader.locate(image, [duplicate, longer], label, lambda: False) is None
