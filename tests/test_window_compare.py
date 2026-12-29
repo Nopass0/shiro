@@ -247,3 +247,52 @@ def test_joined_digits_must_be_in_the_printed_order():
     ]:
         assert not ordered(value, pair)
     assert not ordered("3802632613022030", ["38 026,32", "13.02.2030"])
+
+
+def test_only_compare_may_check_twenty_four_rivals_and_every_one_is_read(monkeypatch):
+    image = data()
+    calls = []
+    watcher = Watch(ROOT / "models", None)
+    key = "Пакет 69341"
+
+    def reject(frame, checks, cancel):
+        calls.append(len(checks))
+        return []
+
+    monkeypatch.setattr(watcher, "accurate", reject)
+    parts = [
+        (0.02, 0.07 + 0.034 * i, 0.16, 0.101 + 0.034 * i, f"пакет {69341 + i}", 0.98)
+        for i in range(25)
+    ]
+    for table, n in [(False, 16), (False, 17), (True, 17), (True, 24), (True, 25)]:
+        result = watcher._exact(
+            image, key, key.lower(), parts[:n], lambda: False, table=table
+        )
+        assert not result["found"] and not result["safe"]
+    assert calls == [16, 17, 24]
+
+
+def test_re_read_clipped_index_never_invents_text(monkeypatch):
+    frame = data()
+    target = packet(frame, GOAL)["target"]
+    watcher = Watch(ROOT / "models", None)
+    parts = watcher.index(frame)
+    preview = watcher.form_hint(frame, target, lambda: False, parts)
+    assert preview["found"]
+    clipped = [(*p[:4], p[4].replace("69341", "6941"), p[5]) for p in parts]
+    # Keep the full row-localization check unchanged in this subtest.
+    monkeypatch.setattr(watcher, "form_hint", lambda *args: preview)
+    monkeypatch.setattr(
+        watcher,
+        "_exact",
+        lambda *args, **kwargs: pytest.fail("conflicting or weak compact crop"),
+    )
+    for bad, p in [("пакет 6941", 0.99), ("пакет 69341", 0.89), ("пакет 69347", 0.98)]:
+
+        def read(gray, boxes, bad=bad, p=p):
+            assert len(boxes) == 1
+            return [(bad, p)]
+
+        monkeypatch.setattr(watcher.index.reader, "read", read)
+        verdict = watcher._choice(frame, target, clipped, lambda: False)
+        assert not verdict["found"] and not verdict["safe"]

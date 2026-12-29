@@ -485,7 +485,27 @@ class Watch:
             return preview
         if not preview["found"] or preview.get("source") != "paper-compare":
             return absent
-        result = self._exact(frame, key, literal(key), parts, cancel)
+        # A regular index crop can clip the first digit of a narrow key.
+        # Re-read exactly the complete highlighted span with the independent
+        # compact model. Never fabricate a candidate or remove any rival.
+        if not any(
+            literal(p[4]) == literal(key) and p[5] >= 0.90 and same(p, preview["bbox"])
+            for p in parts
+        ):
+            import cv2
+
+            gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
+            h, w = gray.shape
+            box = tuple(
+                round(q * d) for q, d in zip(preview["bbox"], (w, h, w, h), strict=True)
+            )
+            [(text, score)] = self.index.reader.read(gray, [box])
+            if literal(text) != literal(key) or score < 0.90:
+                return absent
+            parts = [*parts, (*preview["bbox"], text, score)]
+        # Wide tables can show more than sixteen nearly identical keys.
+        # Inspect every competing row in at most four batches of six.
+        result = self._exact(frame, key, literal(key), parts, cancel, table=True)
         if result["protected"]:
             return result
         if not (
@@ -648,13 +668,13 @@ class Watch:
             self.last = digest, time.monotonic(), dict(result)
         return result
 
-    def _exact(self, frame, target, query, parts, cancel):
+    def _exact(self, frame, target, query, parts, cancel, *, table=False):
         folded = Word.parse(query).look
         close = [p for p in parts if Word.parse(p[4]).look == folded and p[5] >= 0.72]
         # The small model omits punctuation, has no ё, and can split compound
         # labels. Require independent full-line recognition before arming F10.
         checks = proposals(parts, target)
-        if not checks or len(checks) > 16:
+        if not checks or len(checks) > (24 if table else 16):
             self._confirmed = None
             return verdict("Не могу выделить одну подпись.")
         full, cache = self._verify(frame, checks, cancel)

@@ -8,7 +8,7 @@
 #include <io.h>
 
 static HWND grid;
-static int pos, picked, test_mode, value_col, filled;
+static int pos, picked, test_mode, value_col, filled, columns[3];
 static WCHAR substituted[40];
 static WNDPROC list_base;
 enum { STALE = 10, MAX_KIND = 13 };
@@ -130,6 +130,8 @@ static void begin(int split, int idx, int n, int kind, int stage, int demo) {
   int spans[] = {192, 155, 154, w - 529};
   for (int i = 0; i < 4; i++) {
     int j = order[i];
+    if (j < 3)
+      columns[j] = i;
     if (j == 2)
       value_col = i;
     LVCOLUMNW c = {.mask = LVCF_TEXT | LVCF_FMT | LVCF_WIDTH,
@@ -289,6 +291,29 @@ static void attempt(int x, int y) {
   finish();
 }
 
+/* Grade all three proposed coordinates only when the caller commits to a
+ * terminal decision. No index, text, or expected coordinate is returned. */
+static void resolve(int select_row, int *points) {
+  check_list();
+  int valid = (test_mode == 0 || test_mode == STALE);
+  for (int i = 0; i < 3; ++i) {
+    int x = points[2 * i], y = points[2 * i + 1];
+    if (x < 0 || y < 0 || x >= width || y >= height)
+      fail("point");
+    LVHITTESTINFO hit = {.pt = {x, y}};
+    int row = (int)SendMessageW(grid, LVM_SUBITEMHITTEST, 0, (LPARAM)&hit);
+    valid = valid && row == pos && hit.iSubItem == columns[i];
+  }
+  puts(valid ? "PROOF match" : "PROOF wrong");
+  if (select_row)
+    attempt(points[0], points[1]);
+  else {
+    puts("RESULT skip");
+    fflush(stdout);
+    finish();
+  }
+}
+
 int wmain(int argc, WCHAR **argv) {
   if (_setmode(_fileno(stdin), _O_BINARY) < 0 ||
       _setmode(_fileno(stdout), _O_BINARY) < 0)
@@ -319,7 +344,7 @@ int wmain(int argc, WCHAR **argv) {
     return 1;
   char line[100];
   while (fgets(line, sizeof(line), stdin)) {
-    int a, b, c, d, e = 0;
+    int a, b, c, d, e = 0, points[6];
     if (!strcmp(line, "Q\n"))
       break;
     if (!grid && sscanf(line, "N %d %d %d %d %d", &a, &b, &c, &d, &e) >= 4) {
@@ -349,7 +374,11 @@ int wmain(int argc, WCHAR **argv) {
       SendMessageW(grid, WM_MOUSEWHEEL, MAKEWPARAM(0, a * WHEEL_DELTA),
                    MAKELPARAM(p.x, p.y));
       image();
-    } else if (sscanf(line, "C %d %d", &a, &b) == 2)
+    } else if (sscanf(line, "V %d %d %d %d %d %d %d", &a, &points[0],
+                      &points[1], &points[2], &points[3], &points[4],
+                      &points[5]) == 7 && (a == 0 || a == 1))
+      resolve(a, points);
+    else if (sscanf(line, "C %d %d", &a, &b) == 2)
       attempt(a, b);
     else
       fail("instruction");
