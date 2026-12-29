@@ -82,7 +82,9 @@ def inspect(folder):
     return {
         "renderer": data["renderer"],
         "build": data["build"],
-        "set": "challenge"
+        "set": "contrast"
+        if data.get("contrast")
+        else "challenge"
         if data.get("challenge")
         else "fresh"
         if data.get("fresh")

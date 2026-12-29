@@ -553,11 +553,41 @@ class Policy:
         return {"hits": hits, "reason": "ok"}
 
 
+def shortlist(command, rows):
+    """Выбрать участки для дорогого OCR. Все строки остаются в классификации."""
+    if not command:
+        return set(range(len(rows)))
+    seq, _, groups = clauses(command)
+    if len(groups) > 10 or len(seq) > 48:
+        return set()
+    terms = [Word.parse(" ".join(seq[i] for i in group)).look for group in groups]
+    keys = [(term, bits(term)) for term in terms]
+    selected = set()
+    for index, row in enumerate(rows):
+        label = Word.parse(unit(row.label)).look
+        for term, indices in keys:
+            common = lcs(indices, label)
+            if not common:
+                continue
+            # Сохраняем похожие подписи и варианты с пропусками. Даже
+            # уверенно прочитанный номер рядом с ними остаётся конкурентом.
+            length = max(len(term), len(label))
+            if 2 * common >= length and (common != length or row.confidence < 0.90):
+                selected.add(index)
+                break
+    return selected
+
+
 class Choice:
     def __init__(self, root=Path("models")):
         self.root = Path(root)
         self.reader = None
         self.address = None
+        self.initial = None
+        if (self.root / "office_initial.npz").is_file():
+            from .initial import Initial
+
+            self.initial = Initial(self.root / "office_initial.npz")
         if all(
             (self.root / name).is_file()
             for name in ("window_caption.onnx", "window_box.npz")
@@ -587,27 +617,31 @@ class Choice:
             if entry.checked is not None
         ]
 
-    def reread(self, frame, options, cache=None):
+    def reread(self, frame, options, cache=None, *, command=None):
         """Вторая попытка по штрихам текста без изменения центров и состояния.
 
         Сглаживание, разные размеры и ширины помогают на шрифтах с засечками
-        при низком разрешении GDI. Цифры и единицы сохраняем строго, ждём
+        при низком разрешении GDI. Для каждого варианта основной сети ждём
         одинакового прочтения как минимум на двух проекциях. В кэше одной
         задачи остаётся только ключ участка и короткие результаты OCR.
         """
         from shira.window_address import _reading_box
         from shira.window_box import Box
 
-        if self.address is None or not 1 <= len(options) <= 16:
+        if self.address is None or not 1 <= len(options) <= 40:
+            return options
+        rows = shortlist(command, options)
+        if not 1 <= len(rows) <= 16:
             return options
         if cache is None:
             cache = {}
         gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
         pending = {}
         keys = []
-        for row in options:
+        patches = {}
+        for i, row in enumerate(options):
             key = None
-            if row.bounds:
+            if row.bounds and i in rows:
                 mark = Box(*row.bounds, "check", row.checked, row.confidence)
                 rect = _reading_box(gray, mark, frame)
                 if rect:
@@ -615,6 +649,7 @@ class Choice:
                     crop = gray[y:b, x:r]
                     if 4 <= r - x <= 430 and 6 <= b - y <= 64:
                         key = (crop.shape, hashlib.blake2s(crop.tobytes()).digest())
+                        patches[key] = crop
                         if key not in cache:
                             tone = int(np.median(crop[0]))
                             pending[key] = cv2.copyMakeBorder(
@@ -661,11 +696,9 @@ class Choice:
             for k, tally in readings.items():
                 votes = Counter(Word.parse(label).look for label, _ in tally)
                 cache[k] = tuple(
-                    dict.fromkeys(
-                        (label, score)
-                        for label, score in tally
-                        if votes[Word.parse(label).look] >= 2
-                    )
+                    (label, score)
+                    for label, score in tally
+                    if votes[Word.parse(label).look] >= 2
                 )
         enriched = []
         for row, key in zip(options, keys, strict=True):
@@ -674,10 +707,16 @@ class Choice:
                 return "".join(ch for ch in s if ch.isdigit() or ch in "₽$€%№")
 
             variants = tuple(
-                (word, prob)
-                for word, prob in cache.get(key, ())
-                if suffix(word) == suffix(row.label)
+                dict.fromkeys(
+                    (word, prob)
+                    for word, prob in cache.get(key, ())
+                    if suffix(word) == suffix(row.label)
+                )
             )
+            if self.initial is not None and key in patches:
+                variants += self.initial.variants(
+                    patches[key], row.label, cache.get(key, ())
+                )
             enriched.append(replace(row, variants=variants))
         return enriched
 
@@ -688,7 +727,9 @@ class Choice:
             if any(c.checked for c in candidates):
                 return {"reason": "query", "hits": []}
             if result["reason"] == "missing":
-                result = self.policy.choose(self.reread(frame, candidates), command)
+                result = self.policy.choose(
+                    self.reread(frame, candidates, command=command), command
+                )
             if result["reason"] not in ("missing", "empty"):
                 return result
         # Обратная совместимость со сборками без распознавания состояний

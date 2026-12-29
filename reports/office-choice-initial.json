@@ -1,0 +1,214 @@
+{
+  "seed": 912531,
+  "optimizer": "ShiraStep",
+  "lr": 0.003,
+  "n": 44650,
+  "fonts_train": [
+    "dejavu/DejaVuSans.ttf",
+    "dejavu/DejaVuSans-Bold.ttf",
+    "dejavu/DejaVuSerif.ttf",
+    "dejavu/DejaVuSerif-Bold.ttf",
+    "liberation/LiberationSans-Regular.ttf",
+    "liberation/LiberationSerif-Regular.ttf",
+    "liberation/LiberationSerif-Bold.ttf",
+    "open-sans/OpenSans-Regular.ttf",
+    "noto/NotoSans-Regular.ttf",
+    "noto/NotoSerif-Regular.ttf",
+    "noto/NotoSans-Bold.ttf",
+    "noto/NotoSerifDisplay-Regular.ttf",
+    "dejavu/DejaVuSansMono.ttf"
+  ],
+  "fonts_dev": [
+    "dejavu/DejaVuSerifCondensed.ttf",
+    "liberation/LiberationMono-Regular.ttf",
+    "noto/NotoSansDisplay-Regular.ttf",
+    "noto/NotoSerif-Bold.ttf"
+  ],
+  "parameters": 22223,
+  "torch": "2.8.0+cpu",
+  "initial": {
+    "n": 5170,
+    "correct": 121,
+    "confident": 0,
+    "wrong_confident": 0
+  },
+  "epochs": [
+    {
+      "n": 5170,
+      "correct": 4945,
+      "confident": 3001,
+      "wrong_confident": 3,
+      "epoch": 1
+    },
+    {
+      "n": 5170,
+      "correct": 4965,
+      "confident": 3829,
+      "wrong_confident": 12,
+      "epoch": 2
+    },
+    {
+      "n": 5170,
+      "correct": 5014,
+      "confident": 4065,
+      "wrong_confident": 7,
+      "epoch": 3
+    },
+    {
+      "n": 5170,
+      "correct": 4974,
+      "confident": 4225,
+      "wrong_confident": 7,
+      "epoch": 4
+    },
+    {
+      "n": 5170,
+      "correct": 4963,
+      "confident": 4258,
+      "wrong_confident": 8,
+      "epoch": 5
+    },
+    {
+      "n": 5170,
+      "correct": 4998,
+      "confident": 4345,
+      "wrong_confident": 12,
+      "epoch": 6
+    },
+    {
+      "n": 5170,
+      "correct": 4996,
+      "confident": 4352,
+      "wrong_confident": 10,
+      "epoch": 7
+    },
+    {
+      "n": 5170,
+      "correct": 5023,
+      "confident": 4377,
+      "wrong_confident": 13,
+      "epoch": 8
+    },
+    {
+      "n": 5170,
+      "correct": 4998,
+      "confident": 4422,
+      "wrong_confident": 9,
+      "epoch": 9
+    },
+    {
+      "n": 5170,
+      "correct": 5010,
+      "confident": 4409,
+      "wrong_confident": 10,
+      "epoch": 10
+    },
+    {
+      "n": 5170,
+      "correct": 4977,
+      "confident": 4507,
+      "wrong_confident": 13,
+      "epoch": 11
+    },
+    {
+      "n": 5170,
+      "correct": 5041,
+      "confident": 4473,
+      "wrong_confident": 8,
+      "epoch": 12
+    },
+    {
+      "n": 5170,
+      "correct": 5036,
+      "confident": 4515,
+      "wrong_confident": 9,
+      "epoch": 13
+    },
+    {
+      "n": 5170,
+      "correct": 4999,
+      "confident": 4550,
+      "wrong_confident": 11,
+      "epoch": 14
+    },
+    {
+      "n": 5170,
+      "correct": 5045,
+      "confident": 4551,
+      "wrong_confident": 16,
+      "epoch": 15
+    },
+    {
+      "n": 5170,
+      "correct": 5013,
+      "confident": 4563,
+      "wrong_confident": 17,
+      "epoch": 16
+    },
+    {
+      "n": 5170,
+      "correct": 4964,
+      "confident": 4566,
+      "wrong_confident": 17,
+      "epoch": 17
+    },
+    {
+      "n": 5170,
+      "correct": 4985,
+      "confident": 4584,
+      "wrong_confident": 18,
+      "epoch": 18
+    },
+    {
+      "n": 5170,
+      "correct": 5017,
+      "confident": 4552,
+      "wrong_confident": 16,
+      "epoch": 19
+    },
+    {
+      "n": 5170,
+      "correct": 5005,
+      "confident": 4621,
+      "wrong_confident": 20,
+      "epoch": 20
+    },
+    {
+      "n": 5170,
+      "correct": 5002,
+      "confident": 4627,
+      "wrong_confident": 24,
+      "epoch": 21
+    },
+    {
+      "n": 5170,
+      "correct": 5027,
+      "confident": 4622,
+      "wrong_confident": 14,
+      "epoch": 22
+    },
+    {
+      "n": 5170,
+      "correct": 5035,
+      "confident": 4622,
+      "wrong_confident": 21,
+      "epoch": 23
+    },
+    {
+      "n": 5170,
+      "correct": 5028,
+      "confident": 4603,
+      "wrong_confident": 19,
+      "epoch": 24
+    }
+  ],
+  "best_epoch": 12,
+  "export": {
+    "n": 5170,
+    "correct": 5041,
+    "confident": 4473,
+    "wrong_confident": 8
+  },
+  "seconds": 32.848,
+  "sha256": "db7ce82661a984221f673c1cc0a380dfa30e803dc2080d4a4e346cdace76e0c8"
+}

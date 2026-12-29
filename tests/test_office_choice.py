@@ -262,3 +262,53 @@ def test_repeated_press_is_a_failure_even_when_every_target_is_allowed(tmp_path)
     (tmp_path / "result.json").write_text(json.dumps(report))
     with pytest.raises(ValueError, match="расходится"):
         inspect(tmp_path)
+
+
+def test_local_letter_and_unit_reader_needs_both_networks(model, monkeypatch):
+    reader = model.initial
+    assert reader is not None
+    patch = np.full((16, 60), 239, np.uint8)
+    assert reader.classify(patch) == ("", 0.0)
+    words = (("ложки", 0.96), ("ложки", 0.95))
+    monkeypatch.setattr(reader, "classify", lambda *_a, **_kw: ("к", 0.996))
+    assert reader.variants(patch, "ложки", words) == (("кожки", 0.996),)
+    assert not reader.variants(patch, "ложки", words[:1])
+    assert not reader.variants(patch, "ложки 4", words)
+    monkeypatch.setattr(reader, "classify", lambda *_a, **_kw: ("5", 0.999))
+    index = (("ряд 5", 0.95), ("ряд 5", 0.96))
+    assert reader.variants(patch, "ряд $", index) == (("ряд 5", 0.999),)
+    assert not reader.variants(patch, "ряд $", index[:1])
+    assert not reader.variants(patch, "ряд 6", index)
+    assert not reader.variants(patch, "ряд 15", index)
+    assert not reader.variants(patch, "ряд $", (("ряд 6", 0.99),) * 2)
+    assert not reader.variants(patch, "ряд$ ", index)
+    monkeypatch.setattr(reader, "classify", lambda *_a, **_kw: ("5", 0.994))
+    assert not reader.variants(patch, "ряд $", index)
+
+
+def test_shortlist_only_limits_extra_readings_not_the_candidates(model):
+    from integrations.office.choices import shortlist
+
+    rows = [
+        box(label, 20 * j)
+        for j, label in enumerate(
+            ("Лежурства", "Склад", "Налог", "Участок", "Кредит", "Обеды")
+        )
+    ]
+    assert shortlist("Дежурства и налог", rows) == {0}
+    assert not shortlist("Налог", rows)
+    assert set(range(len(rows))) == shortlist(None, rows)
+    assert not model.policy.choose(rows + [box("Налог", 155)], "Налог")["hits"]
+
+
+def test_separate_character_recognition_uses_pixels_and_is_invertible(model):
+    face = ImageFont.truetype(str(ROOT / "assets/fonts/NotoSans-Regular.ttf"), 24)
+    for glyph in ("Б", "В", "К", "М", "Р", "С", "Т", "Ф"):
+        patch = Image.new("L", (90, 35), 255)
+        draw = ImageDraw.Draw(patch)
+        draw.text((4, 1), glyph, fill=0, font=face)
+        draw.text((45, 1), "8", fill=0, font=face)
+        image = np.array(patch)
+        for data in (image, 255 - image):
+            assert model.initial.classify(data)[0] == glyph.lower()
+            assert model.initial.classify(data, last=True)[0] == "8"

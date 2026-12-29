@@ -90,7 +90,9 @@ class Review:
         options = self.model.scan(frame)
         reply = self.model.policy.choose(options, self.command)
         if reply["reason"] == "missing" and hasattr(self.model, "reread"):
-            options = self.model.reread(frame, options, self.cache)
+            options = self.model.reread(
+                frame, options, self.cache, command=self.command
+            )
             reply = self.model.policy.choose(options, self.command)
         if reply["reason"] != "ok":
             return Step(reply["reason"])
