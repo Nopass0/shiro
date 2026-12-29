@@ -412,8 +412,72 @@ pub(crate) fn watch_click(
     if changed {
         return Ok(Click::PixelsChanged(fresh));
     }
+    let list = hit.compared.map(|_| unsafe { WindowFromPoint(p) });
     dispatch(&[mouse(MOUSEEVENTF_LEFTDOWN, 0), mouse(MOUSEEVENTF_LEFTUP, 0)])?;
-    Ok(Click::Sent)
+    Ok(match list {
+        Some(h) => Click::Selection(selected(t, hit, proof, h, stop)),
+        None => Click::Sent,
+    })
+}
+
+// No item index, text or rectangle is requested. The count alone can veto
+// a receipt, but never confer permission or choose an action.
+fn selected(t: &Target, hit: &Hit, proof: &Frame, list: HWND, stop: &Halt) -> bool {
+    use windows::Win32::UI::Controls::LVM_GETSELECTEDCOUNT;
+    let at = Instant::now();
+    let focused = || unsafe {
+        let mut count = 0;
+        live(t, stop).is_ok()
+            && native_focus(t) == Some(list)
+            && exposed(t, hit).is_ok_and(|p| WindowFromPoint(p) == list)
+            && SendMessageTimeoutW(
+                list,
+                LVM_GETSELECTEDCOUNT,
+                WPARAM(0),
+                LPARAM(0),
+                SMTO_ABORTIFHUNG | SMTO_BLOCK | SMTO_ERRORONEXIT,
+                50,
+                Some(&mut count),
+            )
+            .0 != 0
+            && count == 1
+    };
+    let color = |kind| {
+        let [r, g, b, _] = unsafe { GetSysColor(kind) }.to_le_bytes();
+        [r, g, b]
+    };
+    let mut prev = None;
+    for _ in 0..3 {
+        for _ in 0..8 {
+            if stop.stopped() || at.elapsed() > Duration::from_millis(800) {
+                return false;
+            }
+            std::thread::sleep(Duration::from_millis(10));
+        }
+        if !focused() {
+            return false;
+        }
+        let Ok(after) = watch_capture(t, stop) else {
+            return false;
+        };
+        if !focused() || at.elapsed() > Duration::from_millis(950) {
+            return false;
+        }
+        if let Some(first) = prev {
+            if crate::watch::selection::visible(
+                proof,
+                &first,
+                &after,
+                hit,
+                color(COLOR_WINDOW),
+                color(COLOR_HIGHLIGHT),
+            ) {
+                return true;
+            }
+        }
+        prev = Some(after);
+    }
+    false
 }
 
 #[cfg(test)]

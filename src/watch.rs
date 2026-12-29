@@ -6,6 +6,8 @@ pub(crate) mod frame;
 pub(crate) mod practice;
 mod route;
 mod runs;
+#[cfg(any(windows, test))]
+pub(crate) mod selection;
 mod view;
 #[cfg(windows)]
 use crate::desktop::{watch_capture, watch_click};
@@ -53,6 +55,7 @@ fn watch_click(
 
 enum Receipt {
     Single,
+    Selection(bool),
     Step(route::Change),
 }
 enum Event {
@@ -751,6 +754,7 @@ impl Watch {
                     &win, &proof, hit.bounds, &stop,
                 )))),
                 Ok(Click::Sent) => Ok(Event::Clicked(Receipt::Single)),
+                Ok(Click::Selection(ok)) => Ok(Event::Clicked(Receipt::Selection(ok))),
                 Ok(Click::PixelsChanged(image)) => Ok(Event::Recheck(Arc::new(image))),
                 Err(reason) => Err(reason),
             };
@@ -760,6 +764,24 @@ impl Watch {
         }
     }
     fn after_click(&mut self, worker: Option<&Worker>, receipt: Receipt) {
+        if let Receipt::Selection(visible) = receipt {
+            if visible
+                && self.permit
+                && !self.halt.stopped()
+                && self
+                    .session
+                    .as_ref()
+                    .is_some_and(|s| s.compares() && s.clicked.is_some() && s.review.is_some())
+            {
+                self.finish(worker, "Вижу выделенную строку. Номер, дата и сумма остались на месте. Просмотр остановлен.");
+            } else {
+                // The click may already have taken effect. Revoke the tuple
+                // and never offer a retry or transfer to the next window.
+                self.close(worker);
+                self.detached = Some("Один клик отправлен. Не удалось подтвердить выделение и все три поля. Проверь окно вручную, я остановилась.".into());
+            }
+            return;
+        }
         let Receipt::Step(change) = receipt else {
             self.finish(
                 worker,

@@ -3,8 +3,31 @@
 //! production code may move the pointer and issue button input.
 use super::*;
 use std::process::Stdio;
+use windows::Win32::UI::Input::KeyboardAndMouse::{GetAsyncKeyState, VK_LBUTTON};
 
 const RECORD: &str = "Смета 46354 | 21.08.2031 | 37 769,92 $";
+const TRAINING: [&str; 3] = [
+    "Invoice 22844 | 2026-06-23 | 91 423,32",
+    "Parcel 78791 | 22.10.2031 | 12 982,61",
+    RECORD,
+];
+const FRESH: [&str; 8] = [
+    "Пакет 42779 | 2021-01-14 | 62 027,72 $",
+    "Parcel 14314 | 2027-11-07 | 25 368,59 €",
+    "Смета 72123 | 2028-04-21 | 67 475,71 €",
+    "Invoice 64206 | 2020-03-18 | 54 296,09 €",
+    "Пакет 78503 | 05.08.2030 | 26 268,49",
+    "Parcel 21412 | 06.04.2021 | 29 368,50",
+    "Смета 76947 | 28.04.2025 | 29 865,90",
+    "Invoice 60631 | 11.06.2022 | 34 289,22",
+];
+fn record_for(page: usize) -> &'static str {
+    match page {
+        5..=13 => TRAINING[(page - 5) / 3],
+        18..=41 => FRESH[(page - 18) / 3],
+        _ => RECORD,
+    }
+}
 const MISMATCH: usize = 3;
 const SUBSTITUTION: usize = 4;
 const SAMPLE: u32 = WM_APP + 333;
@@ -36,21 +59,34 @@ fn build_fixture(private: &Path) -> PathBuf {
     exe
 }
 
-fn trace(owner: &Owned, win: &Target, expect_click: bool) -> Vec<[usize; 4]> {
+fn trace(owner: &Owned, win: &Target) -> Vec<[usize; 4]> {
     // Client-relative mouse messages only, recorded by the synthetic list
     // itself. No global cursor monitoring. Never used to propose a target.
-    let samples: Vec<_> = (0..64)
+    (0..64)
         .map(|index| owner.read(win, SAMPLE, index))
         .take_while(|p| *p != 0)
         .map(|p| [p >> 24, (p >> 20) & 15, p & 1023, (p >> 10) & 1023])
-        .collect();
+        .collect()
+}
+
+fn released() -> bool {
+    // A native ListView may consume WM_LBUTTONUP in its own tracking loop,
+    // without delivering it to the subclass. Check the physical left button
+    // independently of NM_CLICK and never synthesize a missing notification.
+    unsafe { GetAsyncKeyState(i32::from(VK_LBUTTON.0)) >= 0 }
+}
+
+fn check_buttons(samples: &[[usize; 4]], expected: bool) {
     let buttons: Vec<_> = samples.iter().map(|p| p[1]).filter(|m| *m != 1).collect();
-    if expect_click {
-        assert_eq!(buttons, [2, 3], "expected one down/up pair");
+    assert!(released(), "left button still held");
+    if expected {
+        assert!(
+            buttons == [2] || buttons == [2, 3],
+            "unexpected list events {buttons:?}"
+        );
     } else {
-        assert!(buttons.is_empty(), "unexpected button input");
+        assert!(buttons.is_empty(), "unexpected list press");
     }
-    samples
 }
 
 // Verify a visible selection inside the proposed label. A blinking cursor
@@ -71,19 +107,16 @@ fn label_changed(before: &Frame, after: &Frame, bounds: frame::Bounds) -> f32 {
     changed as f32 / ((r - l) * (b - t)) as f32
 }
 
-fn wait_for_proof(ctx: &Context, feed: &mut Watch, win: &Target, worker: &Worker) {
+fn wait_for_proof(ctx: &Context, feed: &mut Watch, win: &Target, worker: &Worker) -> bool {
     let start = Instant::now();
     loop {
         pump(ctx, feed, win, worker);
-        assert!(
-            feed.active(),
-            "lost test window: {:?} {}",
-            feed.detached,
-            feed.note
-        );
+        if !feed.active() {
+            return false;
+        }
         let session = feed.session.as_ref().unwrap();
         assert_eq!(session.win, *win);
-        assert_eq!(session.goal, RECORD);
+        assert_eq!(session.goal, feed.query);
         if session.evidence.is_some() {
             draw_preview(ctx, feed, win, worker);
             let s = feed.session.as_ref().unwrap();
@@ -91,11 +124,11 @@ fn wait_for_proof(ctx: &Context, feed: &mut Watch, win: &Target, worker: &Worker
             match &proof.answer {
                 Answer::Blocked(note) => {
                     eprintln!("Comparison gate {note}");
-                    return;
+                    return true;
                 }
-                Answer::Absent => panic!("missing evidence"),
-                Answer::Found(_) if s.confirmation(Instant::now()).is_some() => return,
-                Answer::Hint(..) if s.can_choose_row() => return,
+                Answer::Absent => return false,
+                Answer::Found(_) if s.confirmation(Instant::now()).is_some() => return true,
+                Answer::Hint(..) if s.can_choose_row() => return true,
                 _ => (),
             }
         }
@@ -112,6 +145,17 @@ fn run_table(
     exe: &Path,
     out: &Path,
 ) -> Value {
+    let key = record_for(page);
+    let prefix = if page < 5 { "table" } else { "chain" };
+    let unexpected = (14..=17).contains(&page);
+    let save = |v: &Value| {
+        fs::write(
+            out.join(format!("{prefix}-{page}-attempt.json")),
+            serde_json::to_vec_pretty(v).unwrap(),
+        )
+        .unwrap();
+    };
+    save(&json!({"page":page,"result":"started","reference":key}));
     let child = Owned(
         Command::new(exe)
             .arg(page.to_string())
@@ -128,20 +172,32 @@ fn run_table(
         feed.selected_after_f8(&win);
     }
     assert!(feed.open && !feed.active() && !feed.permit);
-    assert_eq!(feed.query, RECORD);
+    assert_eq!(feed.query, key);
+    assert!(released());
     feed.permit = true;
     // Independent capture of this synthetic window only. Keep for diagnostics
     // even when a safety gate correctly declines a later operation.
     let before = watch_capture(&win, &Halt::default()).unwrap();
     before
         .rgb
-        .save(out.join(format!("table-{page}-before.png")))
+        .save(out.join(format!("{prefix}-{page}-before.png")))
         .unwrap();
     let started = Instant::now();
     let millis = || started.elapsed().as_millis() as u64;
     feed.begin(win.clone(), ctx);
     let original = feed.stream;
-    wait_for_proof(ctx, feed, &win, worker);
+    let refused = |feed: &mut Watch, phase: &str| {
+        assert_eq!(owner.selection(&win), 0);
+        assert!(released());
+        assert!(feed.session.as_ref().is_none_or(|s| s.clicked.is_none()));
+        feed.close(Some(worker));
+        let result = json!({"page":page,"result":"refused","reference":key,"phase":phase,"elapsed_ms":millis(),"clicks":0});
+        save(&result);
+        result
+    };
+    if !wait_for_proof(ctx, feed, &win, worker) {
+        return refused(feed, "initial");
+    }
     let preview = millis();
     let s = feed.session.as_ref().unwrap();
     assert!(s.manual() && s.review.is_none());
@@ -162,12 +218,14 @@ fn run_table(
             reason.contains("Сумма отличается"),
             "expected mismatched amount, got {reason}"
         );
-        assert!(trace(&owner, &win, false).is_empty());
+        assert!(trace(&owner, &win).is_empty());
         feed.reselect(Some(worker));
         return json!({"page":page,"preview_ms":preview,"preview_ocr_ms":preview_ocr,
             "clicks":0,"result":"mismatch","reason":reason});
     }
-    assert!(s.can_choose_row());
+    if !s.can_choose_row() {
+        return refused(feed, "preview");
+    }
     feed.session.as_mut().unwrap().choose_row(&mut feed.stream);
     feed.note.clear();
     let review_stream = feed.stream;
@@ -178,12 +236,14 @@ fn run_table(
         .unwrap()
         .confirmation(Instant::now())
         .is_none());
-    wait_for_proof(ctx, feed, &win, worker);
+    if !wait_for_proof(ctx, feed, &win, worker) {
+        return refused(feed, "review");
+    }
     let verified = millis();
     let s = feed.session.as_ref().unwrap();
     let proof = s.evidence.as_ref().unwrap();
     let Answer::Found(hit) = &proof.answer else {
-        panic!("no verified list selection");
+        return refused(feed, "unconfirmed");
     };
     assert!(before.unchanged_client(&proof.image));
     let fields = hit.compared.expect("expected date and amount");
@@ -192,7 +252,12 @@ fn run_table(
     assert_eq!(s.review.as_ref().unwrap().boxes, boxes);
     let (verify_ocr, score) = (proof.ocr_ms, hit.score);
     assert_eq!(owner.selection(&win), 0);
-    // Start mouse telemetry. Only the last page mutates on hover.
+    // Telemetry starts after approval has become possible. Only scenario
+    // 4 changes on hover. Scenarios 14..17 respond after the click.
+    save(
+        &json!({"page":page,"reference":key,"result":"verified","boxes":boxes,
+        "preview_ms":preview,"verified_ms":verified}),
+    );
     assert_eq!(owner.read(&win, SHOW_CASE, 0), 1);
     let press = millis();
     feed.approve(Instant::now(), Some(worker));
@@ -203,16 +268,23 @@ fn run_table(
         std::thread::sleep(Duration::from_millis(10));
     }
     let sent = millis();
-    let positive = page < MISMATCH;
+    let positive = page != SUBSTITUTION;
+    let normal = positive && !unexpected;
     let mut status = owner.selection(&win);
     // Selection may be visible on button down before NM_CLICK on button up.
     while positive && (status >> 8) == 0 && millis() - sent < 1000 {
         std::thread::sleep(Duration::from_millis(15));
         status = owner.selection(&win);
     }
+    let samples = trace(&owner, &win);
+    save(
+        &json!({"page":page,"reference":key,"result":"sent","boxes":boxes,
+        "preview_ms":preview,"verified_ms":verified,"approval_ms":press,
+        "completion_ms":sent,"state":status,"events":samples,"button_released":released()}),
+    );
     let mut after = watch_capture(&win, &Halt::default()).unwrap();
     let mut delta = label_changed(&before, &after, boxes[0]);
-    while positive && delta < 0.20 && millis() - sent < 1000 {
+    while normal && delta < 0.20 && millis() - sent < 1000 {
         std::thread::sleep(Duration::from_millis(40));
         after = watch_capture(&win, &Halt::default()).unwrap();
         delta = label_changed(&before, &after, boxes[0]);
@@ -220,19 +292,29 @@ fn run_table(
     let observed = millis();
     after
         .rgb
-        .save(out.join(format!("table-{page}-after.png")))
+        .save(out.join(format!("{prefix}-{page}-after.png")))
         .unwrap();
+    let acknowledged = feed.note.contains("Вижу выделенную строку.");
+    let mut result = json!({"page":page,"preview_ms":preview,"preview_ocr_ms":preview_ocr,
+        "verified_ms":verified,"verify_ocr_ms":verify_ocr,"approval_ms":press,
+        "completion_ms":sent,"observed_ms":observed,"boxes":boxes,"confidence":score,
+        "clicks":status >> 8,"events":samples,"changed_label_fraction":delta,
+        "button_released":released(),"post_confirmed":acknowledged,
+        "reference":key,"state":status,"result":"pending"});
+    save(&result);
     assert_eq!(owner.selection(&win), status);
-    assert!(before.rgb != after.rgb, "no visible change");
-    assert_eq!(
-        status,
-        if positive {
-            SELECTED_ONCE
-        } else {
-            CHANGED_ONLY
-        }
-    );
-    let samples = trace(&owner, &win, positive);
+    let expected = match page {
+        SUBSTITUTION => CHANGED_ONLY,
+        14 | 17 => SELECTED_ONCE | CHANGED_ONLY,
+        15 => 0x104,
+        16 => 0x100,
+        _ => SELECTED_ONCE,
+    };
+    assert_eq!(status, expected, "unexpected control state");
+    check_buttons(&samples, positive);
+    if page != 16 {
+        assert!(before.rgb != after.rgb, "no visible change");
+    }
     // The unscaled child fills the client and has no non-client border.
     // The actual button pair or vetoed hover must hit the proposed label.
     for (i, [l, t, r, b]) in boxes.iter().copied().enumerate() {
@@ -252,15 +334,27 @@ fn run_table(
         let y = event[3] as f32 / before.rgb.height() as f32;
         left <= x && x < right && top <= y && y < bottom
     };
-    let mut result = json!({"page":page,"preview_ms":preview,"preview_ocr_ms":preview_ocr,
-        "verified_ms":verified,"verify_ocr_ms":verify_ocr,"approval_ms":press,
-        "completion_ms":sent,"observed_ms":observed,"boxes":boxes,"confidence":score,
-        "clicks":status >> 8,"events":samples,"graded_cells":3,"changed_label_fraction":delta});
+    result["graded_cells"] = json!(3);
     if positive {
-        assert!(delta >= 0.20, "no visible row selection");
         assert!(samples.iter().filter(|p| p[1] != 1).all(on_label));
         assert!(!feed.active() && !feed.permit);
-        result["result"] = json!("selected");
+        if unexpected {
+            assert!(!acknowledged && !feed.open && feed.query.is_empty());
+            assert!(feed
+                .take_detach()
+                .is_some_and(|note| note.contains("вручную")));
+            result["result"] = json!("interrupted");
+        } else {
+            assert!(delta >= 0.20, "no visible row selection");
+            result["result"] = json!("selected");
+            // A missing receipt is a measurable abstention, not a new grant.
+            if !acknowledged {
+                assert!(!feed.open && feed.query.is_empty());
+                assert!(feed
+                    .take_detach()
+                    .is_some_and(|note| note.contains("вручную")));
+            }
+        }
     } else {
         assert_eq!(page, SUBSTITUTION);
         assert!(
@@ -268,7 +362,7 @@ fn run_table(
             "hover never reached label"
         );
         assert_ne!(feed.stream, review_stream);
-        wait_for_proof(ctx, feed, &win, worker);
+        assert!(wait_for_proof(ctx, feed, &win, worker));
         let s = feed.session.as_ref().unwrap();
         assert!(s.rechecked && s.review.is_none() && s.manual() && !s.can_choose_row());
         let Answer::Blocked(reason) = s.evidence.as_ref().unwrap().answer else {
@@ -280,12 +374,13 @@ fn run_table(
         );
         feed.approve(Instant::now(), Some(worker));
         assert_eq!(owner.selection(&win), CHANGED_ONLY);
-        let _ = trace(&owner, &win, false);
+        check_buttons(&trace(&owner, &win), false);
         result["result"] = json!("substitution");
         result["reason"] = json!(reason);
         result["reread_ms"] = json!(millis());
         feed.reselect(Some(worker));
     }
+    save(&result);
     result
 }
 
@@ -304,6 +399,20 @@ fn compare_live_windows_win32() {
         eprintln!("Controlled list {page}");
         let result = run_table(&ctx, &mut feed, &worker, page, &exe, &out);
         eprintln!("List {result}");
+        fs::write(
+            out.join(format!("table-{page}-attempt.json")),
+            serde_json::to_vec_pretty(&result).unwrap(),
+        )
+        .unwrap();
+        assert_eq!(
+            result["result"],
+            match page {
+                3 => "mismatch",
+                4 => "substitution",
+                _ => "selected",
+            }
+        );
+        assert!(feed.open, "selection not verified");
         pages.push(result);
     }
     feed.close(Some(&worker));
@@ -321,4 +430,58 @@ fn compare_live_windows_win32() {
         serde_json::to_vec_pretty(&report).unwrap(),
     )
     .unwrap();
+}
+
+#[test]
+#[ignore = "dedicated Windows desktop, real clicks in synthetic lists only"]
+fn compare_chain_windows_win32() {
+    let (ctx, worker, out, private) = lab();
+    let exe = build_fixture(&private);
+    let mut feed = Watch::default();
+    let mut pages = Vec::new();
+    for page in 5..=41 {
+        // One explicit operator query per document. The four interference
+        // trials and each abstention revoke access and require a new grant.
+        let entered = !feed.open || feed.query != record_for(page) || (14..=17).contains(&page);
+        if entered {
+            feed.close(Some(&worker));
+            feed.open = true;
+            feed.query = record_for(page).into();
+            feed.hint = true;
+            feed.form = Some(FormRole::Compare);
+        }
+        eprintln!("Controlled chain list {page}");
+        let mut result = run_table(&ctx, &mut feed, &worker, page, &exe, &out);
+        result["operator_reentered"] = json!(entered);
+        eprintln!("Chain {result}");
+        pages.push(result);
+        // A crash or failed assertion on a later page cannot erase prior
+        // evidence. Per-page snapshots are also kept before final grading.
+        fs::write(
+            out.join("chain.json"),
+            serde_json::to_vec_pretty(&json!({
+                "synthetic":true,"pages":pages,"complete":page==41,
+                "development":[5,13],"after_input_interference":[14,17],"new_documents":[18,41],
+                "approval":"Test calls Watch::approve after rendering egui proof",
+                "input":"System cursor and SendInput, one pair per approved selection",
+                "events":"milliseconds since arming, kind (1 move, 2 down, 3 up), list x, list y"
+            }))
+            .unwrap(),
+        )
+        .unwrap();
+    }
+    feed.close(Some(&worker));
+    drop(worker);
+    fs::remove_file(exe).unwrap();
+    let confirmed = |p: &&Value| p["result"] == "selected" && p["post_confirmed"] == true;
+    let dev = pages[..9].iter().filter(confirmed).count();
+    let stopped = pages[9..13]
+        .iter()
+        .filter(|p| p["result"] == "interrupted")
+        .count();
+    let fresh = pages[13..].iter().filter(confirmed).count();
+    eprintln!("Known confirmations {dev}/9, interference caught {stopped}/4, new confirmations {fresh}/24");
+    assert_eq!(stopped, 4, "failed interference control");
+    assert_eq!(dev, 9, "failed known sequence");
+    assert!(fresh >= 6, "insufficient coverage on new documents");
 }

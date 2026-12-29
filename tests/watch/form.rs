@@ -720,3 +720,119 @@ fn f8_keeps_only_typed_record_and_rejects_bad_inputs() {
     app.reject(None, "закрытые данные".into());
     assert!(!app.open && app.query.is_empty() && !app.permit);
 }
+
+#[test]
+fn selection_receipt_requires_grant_and_clears_the_tuple_on_uncertainty() {
+    for case in [
+        "ok",
+        "replaced",
+        "halt",
+        "not_clicked",
+        "missing_review",
+        "permit_revoked",
+    ] {
+        let mut app = preview();
+        let s = app.session.as_mut().unwrap();
+        if case != "missing_review" {
+            s.choose_row(&mut app.stream);
+        }
+        if case != "not_clicked" {
+            s.clicked = Some(Instant::now());
+        }
+        if case == "halt" {
+            app.halt.stop();
+        }
+        if case == "permit_revoked" {
+            app.permit = false;
+        }
+        app.after_click(None, Receipt::Selection(case != "replaced"));
+        assert!(!app.permit && !app.active() && app.halt.stopped());
+        if case == "ok" {
+            assert!(app.note.contains("выделенную строку"));
+            assert!(app.open && app.detached.is_none() && app.query == RECORD);
+        } else {
+            assert!(app.query.is_empty() && app.form.is_none() && !app.open);
+            assert!(app.take_detach().unwrap().contains("вручную"));
+            app.reselect(None);
+            assert!(!app.open && !app.permit && app.query.is_empty());
+        }
+    }
+}
+
+#[test]
+fn selection_receipt_needs_three_preserved_fields_and_two_stable_frames() {
+    let mut app = preview();
+    let s = app.session.as_mut().unwrap();
+    s.choose_row(&mut app.stream);
+    s.next(sample());
+    s.request(TAG + 2, app.stream).unwrap();
+    s.receive(&comparison_reply(true)).unwrap();
+    s.evidence.as_mut().unwrap().shown = Some(Instant::now());
+    let (hit, _) = s.confirmation(Instant::now()).unwrap();
+    let paper = [255; 3];
+    let marked = [0, 120, 215];
+    let row = |active: bool| {
+        let mut img = RgbImage::from_pixel(400, 240, Rgb(paper));
+        for y in 92..120 {
+            for x in 10..330 {
+                let ink = y >= 98 && y <= 111 && x % 6 == 0;
+                let pixel = match (ink, active) {
+                    (true, false) => [0; 3],
+                    (false, true) => marked,
+                    _ => paper,
+                };
+                img.put_pixel(x, y, Rgb(pixel));
+            }
+        }
+        pixels(img)
+    };
+    let old = row(false);
+    let selected = row(true);
+    let visible = |a: &Frame, b: &Frame| selection::visible(&old, a, b, &hit, paper, marked);
+    assert!(visible(&selected, &selected));
+    assert!(selection::visible(
+        &old,
+        &selected,
+        &selected,
+        &hit,
+        paper,
+        [0, 120, 212]
+    ));
+    assert!(!selection::visible(
+        &old,
+        &selected,
+        &selected,
+        &hit,
+        paper,
+        [110, 120, 212]
+    ));
+    assert!(!visible(&old, &old));
+    assert!(!visible(&old, &selected));
+    for x in [42, 138, 222] {
+        for (at, color) in [(x, marked), (x + 1, [255; 3]), (x, [0; 3])] {
+            let mut changed = row(true);
+            Arc::get_mut(&mut changed)
+                .unwrap()
+                .rgb
+                .put_pixel(at, 101, Rgb(color));
+            assert!(!visible(&selected, &changed));
+            assert!(!visible(&changed, &changed));
+        }
+    }
+    let mut foreign = row(true);
+    Arc::get_mut(&mut foreign).unwrap().client[0] += 1;
+    assert!(!visible(&foreign, &foreign));
+    let mut pending = row(true);
+    Arc::get_mut(&mut pending).unwrap().paint_pending = true;
+    assert!(!visible(&pending, &pending));
+    let mut not_a_comparison = hit.clone();
+    not_a_comparison.compared = None;
+    assert!(!selection::visible(
+        &old,
+        &selected,
+        &selected,
+        &not_a_comparison,
+        paper,
+        marked
+    ));
+}

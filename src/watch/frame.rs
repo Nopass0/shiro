@@ -285,6 +285,7 @@ pub(crate) fn list_ink(rgb: &RgbImage, area: [u32; 4]) -> bool {
 #[cfg_attr(not(windows), allow(dead_code))]
 pub(crate) enum Click {
     Sent,
+    Selection(bool),
     PixelsChanged(Frame),
 }
 

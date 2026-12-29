@@ -534,6 +534,16 @@ jobs:
           if ((gcc -dumpmachine) -notlike "x86_64*-mingw*") { throw 'MinGW x64 is required' }
           cargo test --quiet --locked --bin shiro compare_live_windows_win32 -- --ignored --test-threads=1 --nocapture
           if ($LASTEXITCODE -ne 0 -or !(Test-Path staging/transfer/table.json)) { throw 'List comparison did not complete' }
+      - name: Check nine selections, post-click interference and new list records
+        if: always() && steps.python.outcome == 'success' && (inputs.suite == 'native' || inputs.suite == 'all')
+        env:
+          SHIRO_TRANSFER_LAB: '1'
+          SHIRO_TRANSFER_STAGE: '1'
+        run: |
+          if (!(Get-Command gcc -ErrorAction SilentlyContinue)) { $env:PATH += ";C:\mingw64\bin" }
+          if ((gcc -dumpmachine) -notlike "x86_64*-mingw*") { throw 'MinGW x64 is required' }
+          cargo test --quiet --locked --bin shiro compare_chain_windows_win32 -- --ignored --test-threads=1 --nocapture
+          if ($LASTEXITCODE -ne 0 -or !(Test-Path staging/transfer/chain.json)) { throw 'List chain did not complete' }
       - name: Track the visible numbered row and reject a nearby document identifier
         if: always() && steps.python.outcome == 'success'
         run: |
@@ -554,6 +564,11 @@ jobs:
           name: shiro-transfer
           path: |
             staging/transfer/route.json
+            staging/transfer/chain.json
+            staging/transfer/chain-*-before.png
+            staging/transfer/chain-*-after.png
+            staging/transfer/chain-*-attempt.json
+            staging/transfer/table-*-attempt.json
             staging/transfer/table.json
             staging/transfer/table-*-before.png
             staging/transfer/table-*-after.png
