@@ -233,7 +233,17 @@ class Synth:
             raise ValueError("bad speech controls")
         x = np.clip(ctrl, -2, 2)
         if getattr(self, "acting", False):
-            code = delivery_code(style, self.settings.get("acting_gain", 1.0))
+            code = self.settings.get("acting_code")
+            if code is None:
+                code = delivery_code(style, self.settings.get("acting_gain", 1.0))
+            else:
+                code = np.asarray(code, dtype="f")
+                if (
+                    code.shape != (6,)
+                    or not np.all((code >= 0) & (code <= 3))
+                    or code.sum() > 3.00001
+                ):
+                    raise ValueError("invalid acting control vector")
             x = np.concatenate((x, code[None]), axis=1)
         return x
 

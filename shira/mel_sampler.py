@@ -13,6 +13,7 @@ import numpy as np
 from .articulation import ArticulatedFront, split_intro
 from .mel import SPEECH, segment
 from .mel_dialogue import Dialogue
+from .mel_expression import Expression, blend
 from .mel_profile import VoiceProfile
 from .mel_reactions import Reactions, select
 from .mel_stream import StreamingSynth
@@ -107,6 +108,8 @@ class DesktopVoice:
         dialogue=True,
         breaths=False,
         reactions=True,
+        connected=True,
+        expressive=True,
     ):
         front = ArticulatedFront if articulation else RussianFront
         self.front = front(base / "accent.bin")
@@ -136,6 +139,12 @@ class DesktopVoice:
             else None
         )
         self.breaths = bool(breaths)
+        self.connected = bool(connected)
+        self.expression = (
+            Expression.load(base / "voice_expression.npz", self.identity)
+            if self.dialogue and expressive
+            else None
+        )
         self.reactions = (
             Reactions.load(base / "voice_reactions.npz", self.identity)
             if self.dialogue and reactions
@@ -160,9 +169,24 @@ class DesktopVoice:
             return
         kind, ctrl = interpretation(style, tone, expression, mode)
         profile = self.profile
+        acting_code = None
+        automatic = (
+            self.expression
+            if profile
+            and self.dialogue
+            and mode == "auto"
+            and isinstance(expression, dict)
+            and isinstance(expression.get("intent"), str)
+            and expression.get("nuance", True) is True
+            else None
+        )
         if profile:
             self.synth.settings.update(temperature=0.58, schedule=0.82)
             ctrl = profile.controls(kind, ctrl)
+            if automatic:
+                ctrl, acting_code = blend(
+                    profile, kind, ctrl, expression, tone, interpretation
+                )
             if self.dialogue:
                 ctrl[1] *= 0.78
         breaths = (
@@ -174,6 +198,9 @@ class DesktopVoice:
             profile=profile,
             dialogue=self.dialogue if profile else None,
             breaths=breaths is True,
+            connected=self.connected,
+            automatic=automatic,
+            acting_code=acting_code,
             explicit="+" in text or "\u0301" in text,
             controls=ctrl,
             gain=profile.level if profile else 1.0,

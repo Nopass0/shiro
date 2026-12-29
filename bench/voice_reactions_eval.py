@@ -162,7 +162,7 @@ def paired_marks(records):
 
 
 def run(args):
-    voice = DesktopVoice(args.base, threads=1, calibrated=False)
+    voice = DesktopVoice(args.base, threads=1, calibrated=False, connected=False)
     folder = args.models
     identity = voice.identity
     voice.profile = VoiceProfile.load(folder / "voice_profile.npz", identity)

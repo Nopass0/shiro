@@ -1,0 +1,55 @@
+{
+  "source": "44069a7bec1383d13f0e3549b41d104f5b9a0f48f3d1a4f0a5e70b922e5196a5",
+  "digest": "d9dc950bb59aff49796a7383803c795a5000beb7e71081eb33afeeb57745c822",
+  "version": "shiro-expression-1",
+  "size": 1660,
+  "parameters": 144,
+  "reference": "f9f87a540ad07e39571c13fb424c3adce4787fccac022077860ba7fa82f71b4f",
+  "profiles": {
+    "profile": "99ddccdc2873320a8400687f03bfaeccd8d0efe27e4f8ab5983bb366a1578ea3",
+    "dialogue": "40958c291a58fd3350094b070665f862fa9f77c8645f84ba9c316ba40eea7b9b"
+  },
+  "method": "Paired, oracle durations. Same four-step generator, seed and Vocos. Equal weight per utterance. Co-voiced samples only. Direct, generated and adapted F0 in (145,405) Hz. Dev split used for selecting the method, test split untouched during fitting. This probe omits new boundary timing and intent mixing so that direct and synthetic clocks match.",
+  "train": {
+    "rows": 128,
+    "frames": 12428,
+    "distribution": {
+      "neutral": 5615,
+      "calm": 2945,
+      "joy": 2890,
+      "playful": 978
+    }
+  },
+  "dev": {
+    "rows": 19,
+    "frames": 1713,
+    "before": {
+      "quantiles_st": 2.10327,
+      "median_st": 2.25978,
+      "frame_st": 3.00439,
+      "range_st": 2.63769
+    },
+    "after": {
+      "quantiles_st": 1.6547,
+      "median_st": 1.7556,
+      "frame_st": 2.7249,
+      "range_st": 2.41923
+    }
+  },
+  "test": {
+    "rows": 14,
+    "frames": 1151,
+    "before": {
+      "quantiles_st": 2.57851,
+      "median_st": 2.96414,
+      "frame_st": 3.39915,
+      "range_st": 1.83411
+    },
+    "after": {
+      "quantiles_st": 2.16892,
+      "median_st": 2.3712,
+      "frame_st": 3.1839,
+      "range_st": 1.94765
+    }
+  }
+}

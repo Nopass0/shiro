@@ -363,7 +363,7 @@ def run(args):
     dialogue, paragraphs = SUITES[args.suite]
     all_cases = dialogue + paragraphs
     count = verified_count(all_cases, args.source, args.reference)
-    agent = DesktopVoice(args.base, threads=1, calibrated=False)
+    agent = DesktopVoice(args.base, threads=1, calibrated=False, connected=False)
     agent.profile = VoiceProfile.load(args.profile, agent.identity)
     adapter = Dialogue.load(args.dialogue, agent.identity)
     if not adapter or not agent.profile:

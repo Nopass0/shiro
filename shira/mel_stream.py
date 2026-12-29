@@ -10,6 +10,7 @@ import numpy as np
 from .articulation import lead, margins
 from .mel import Synth, durations, letters, segment, stretch
 from .mel_dialogue import mix_pause, release
+from .mel_rhythm import connect, internal, name_duration, shorten, syllables
 from .vocos import BATCH, FIRST, HOP, RADIUS
 
 
@@ -128,6 +129,7 @@ class StreamingSynth(Synth):
         )
         profile = self.settings.get("profile")
         dialogue = self.settings.get("dialogue") if profile is not None else None
+        connected = dialogue is not None and self.settings.get("connected", False)
         if dialogue is not None:
             if stop():
                 return None
@@ -139,6 +141,11 @@ class StreamingSynth(Synth):
                 d,
                 explicit=self.settings.get("explicit", False),
             )
+        if connected:
+            if stop():
+                return None
+            x, d = connect(text, controls, self.enc, x, d)
+            x, d = internal(text, controls, self.enc, x, d)
         if profile is not None:
             d = profile.timing(hints, x, d)
         spans = durations(
@@ -153,7 +160,13 @@ class StreamingSynth(Synth):
         if dialogue is not None:
             plain = text.replace("+", "")
             following = self.settings.get("following", False)
+            if connected:
+                spans = name_duration(text, spans)
+                spans = syllables(text, spans, self.settings["rate"])
+            original = spans
             spans = release(plain, spans, self.settings["rate"], following=following)
+            if connected:
+                spans = shorten(plain, original, spans, self.settings["rate"])
         n = int(spans.sum())
         if n < 2 or n > 2048:
             raise ValueError("bad duration")
@@ -174,7 +187,13 @@ class StreamingSynth(Synth):
                 prior,
                 following=following,
                 entering=self.settings.get("entering", False),
+                connected=connected,
             )
+            automatic = self.settings.get("automatic")
+            if automatic:
+                cond, prior = automatic.adjust(
+                    plain, spans, cond, prior, dialogue, style
+                )
             pause = (
                 dialogue.pause(plain, spans, style)
                 if self.settings.get("breaths", False)

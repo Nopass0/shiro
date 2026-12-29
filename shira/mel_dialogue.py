@@ -14,6 +14,7 @@ from pathlib import Path
 import numpy as np
 
 from .mel import letters
+from .mel_rhythm import balance
 
 VERSION = "shiro-dialogue-1"
 WEIGHTS = {
@@ -206,11 +207,23 @@ class Dialogue:
         q = cond[0] @ self.readout[:-1] + self.readout[-1]
         return np.clip(q, -2.8, 2.8)
 
-    def adjust(self, plain, spans, cond, prior, *, following=False, entering=False):
+    def adjust(
+        self,
+        plain,
+        spans,
+        cond,
+        prior,
+        *,
+        following=False,
+        entering=False,
+        connected=False,
+    ):
         q = self.estimate(cond)
         gate = contour_gate(
             plain, spans, len(q), following=following, entering=entering
         )
+        if connected:
+            gate *= np.float32(0.64 / 0.46)
         if np.any(gate):
             target = q.copy()
             target[:, 0] *= 1 - gate
@@ -228,7 +241,13 @@ class Dialogue:
         gain = np.clip(tone, -2.7, 3.35) * np.float32(SIZE) * weight[:, None]
         prior = prior + (0.5 * np.repeat(gain, 2, axis=0)).reshape(prior.shape)
         delta = (harmonics(glide(q)) - harmonics(q)) @ self.response
-        return cond + delta[None, :, :256], prior + delta[None, :, 256:]
+        cond = cond + delta[None, :, :256]
+        prior = prior + delta[None, :, 256:]
+        if connected and BOUNDARY.search(plain):
+            gain = balance(plain, spans, self.estimate(cond))
+            level = np.float32(SIZE / 2) * gain.reshape(1, -1, 2, 1)
+            prior = (prior.reshape(1, -1, 2, 100) + level).reshape(prior.shape)
+        return cond, prior
 
     def air(self, n, rng):
         """Sample a low-rank, first-order process in log mel space."""
