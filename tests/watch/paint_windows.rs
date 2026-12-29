@@ -113,7 +113,6 @@ fn owned_delayed_dialog() {
             LPARAM::default(),
         )
         .unwrap();
-        SetWindowTextW(dialog, w!("Shiro synthetic list")).unwrap();
         let details = std::env::var("SHIRO_OWN_LIST_TEST").as_deref() == Ok("details");
         let list = CreateWindowExW(
             Default::default(),
@@ -155,6 +154,9 @@ fn owned_delayed_dialog() {
         let _ = ShowWindow(dialog, SW_SHOWNORMAL);
         let _ = SetForegroundWindow(dialog);
         let _ = UpdateWindow(dialog);
+        // Foreground may be assigned before ShowWindow returns on Windows.
+        // Signal readiness only after showing the child and painting its list.
+        SetWindowTextW(dialog, w!("Shiro synthetic list")).unwrap();
         assert_ne!(SetTimer(Some(dialog), 1, 18000, None), 0);
         let mut msg = MSG::default();
         while GetMessageW(&mut msg, None, 0, 0).0 > 0 {
@@ -180,14 +182,24 @@ fn owned_window(child: &Fixture) -> Target {
             let h = GetForegroundWindow();
             let mut pid = 0;
             GetWindowThreadProcessId(h, Some(&mut pid));
-            if pid == child.0.id() && class(h) == "#32770" {
-                let target = get(h).unwrap();
-                assert_eq!(target.pid, child.0.id());
-                return target;
+            if pid == child.0.id()
+                && class(h) == "#32770"
+                && IsWindowVisible(h).as_bool()
+                && !IsIconic(h).as_bool()
+                && GetDlgItem(Some(h), LIST_ID).is_ok_and(|list| IsWindowVisible(list).as_bool())
+            {
+                if let Ok(target) = get(h) {
+                    if target.pid == child.0.id()
+                        && target.title == "Shiro synthetic list"
+                        && h == GetForegroundWindow()
+                    {
+                        return target;
+                    }
+                }
             }
             assert!(
                 Instant::now() < until,
-                "fixture dialog never reached foreground"
+                "fixture not visible, ready and in foreground after 5 seconds"
             );
             std::thread::sleep(Duration::from_millis(15));
         }
