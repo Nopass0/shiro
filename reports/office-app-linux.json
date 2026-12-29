@@ -1,0 +1,72 @@
+{
+  "weights_sha256": "60d8ea3cc358584b588797ba6b5cda95e3818039afa20265af6dbace872e136e",
+  "browser": {
+    "system": "Linux",
+    "browser": "Chrome/156.0.8078.79",
+    "seed": 419956091,
+    "frames": 51,
+    "actions": {
+      "click": 35,
+      "type": 7,
+      "scroll": 7,
+      "key": 1
+    },
+    "checks": 10,
+    "corrected": 1,
+    "frames_sha256": "edb628ab4dc9d1afe1b2d5f55e909f54b964baf7448e5c8d42d94734bbcb8b86",
+    "elapsed_ms": 21040,
+    "handoff_ms": 90,
+    "local_requests": {
+      "GET /mail": 1,
+      "GET /ui.css": 13,
+      "GET /ui.js": 13,
+      "POST /apply": 11,
+      "GET /letter": 1,
+      "GET /files": 5,
+      "GET /table": 2,
+      "GET /report": 1,
+      "GET /draft": 2,
+      "GET /asset/draft": 1,
+      "GET /review": 1
+    }
+  },
+  "source": {
+    "eml_sha256": "b9870febc86b0f5716b86af480533ed8ddd36c67d79e71ccf3bc9fcda7a92569",
+    "book_sha256": "3863058823290b75db25fe2f23b0e2074730cfa4d4fcb7e8dc3e7e89d9d161ae",
+    "document_sha256": "40b3ae36b5c7a5a6de80240b883ad1382acde056def85c0e42cca6186bc3e9e5",
+    "group_by": "Район",
+    "data_rows": 6,
+    "columns": 4,
+    "orders": 62,
+    "volume": 1679,
+    "rubles": 695785
+  },
+  "actions": [
+    1,
+    2,
+    4,
+    6,
+    7,
+    8,
+    0
+  ],
+  "transport": "egui CPU",
+  "observations": 7,
+  "observations_sha256": "250e5d3e88f1138c15b7f65afad38c2657d13ba1e85d6b34c2f232043ae1b65e",
+  "visible_frames": 8,
+  "visible_frames_sha256": "cbf1b5047fc8599f7cc15b7fbd6c1799f670fb8cc0a31ffebfa876616fa3c295",
+  "result": {
+    "selected": [
+      "Заказов",
+      "Сумма, ₽"
+    ],
+    "book_sha256": "53285626bc425b251a0e7b7c578ed4472dc2a26b649cf28f6357540204cebfe6",
+    "eml_sha256": "38855a59537bee27b4d0eadc3765d6e38d0a02491fe76c71f49233575c890fd1",
+    "attachment_sha256": "94da850a89f92d19cbcec1aa869ed56f920d8a89a5be99cf949f11da95e45486",
+    "recipients": 0,
+    "attachment_sheets": 1,
+    "attachment_rows": 2
+  },
+  "desktop_ms": 9419,
+  "elapsed_ms": 30549
+}

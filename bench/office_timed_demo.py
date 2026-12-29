@@ -136,9 +136,19 @@ def playback(folder, prefix):
         or timing["mode"] != "rapid"
     ):
         raise ValueError("Нужна быстрая запись Edge в Windows")
-    end = timing["total_ms"]
+    render(
+        prefix,
+        timing["total_ms"],
+        story(folder, timing),
+        65,
+        {"web9", "web36", "suggested", "draft"},
+    )
+
+
+def render(prefix, end, stream, expected, pictures):
+    """Показать снимки по отметкам исходного журнала с точностью до кадра."""
     n = math.ceil(end * FPS / 1000)
-    src = iter(story(folder, timing))
+    src = iter(stream)
     current = next(src)
     future = next(src)
     cmd = [
@@ -188,16 +198,14 @@ def playback(folder, prefix):
             put(draw, (1135, 185), seconds(t), 39, MINT, True)
             draw.line((40, 829, 1560, 829), fill="#334664", width=4)
             draw.line((40, 829, 40 + round(1520 * t / end), 829), fill=MINT, width=4)
-            if key in {"web9", "web36", "suggested", "draft"} and (
-                point is None or marked
-            ):
+            if key in pictures and (point is None or marked):
                 p = prefix.with_name(prefix.name + "-" + key + ".png")
                 if not p.exists():
                     with p.open("xb") as f:
                         canvas.save(f, "PNG")
             proc.stdin.write(canvas.tobytes())
         proc.stdin.close()
-        if proc.wait(timeout=30) or total != 65:
+        if proc.wait(timeout=30) or total != expected:
             raise ValueError("Не удалось вывести всю запись")
     print(f"{total} снимков, {end} мс, {n} кадров")
 

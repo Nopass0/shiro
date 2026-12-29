@@ -1,0 +1,167 @@
+{
+  "weights_sha256": "60d8ea3cc358584b588797ba6b5cda95e3818039afa20265af6dbace872e136e",
+  "browser": {
+    "system": "Windows",
+    "browser": "Edg/159.0.4402.55",
+    "seed": 419956091,
+    "frames": 51,
+    "actions": {
+      "click": 35,
+      "type": 7,
+      "scroll": 7,
+      "key": 1
+    },
+    "checks": 10,
+    "corrected": 1,
+    "frames_sha256": "10e4d5885d710dc100195505884b7e4679ec40f4639c7b0f0e6be502413c87a3",
+    "elapsed_ms": 14958,
+    "handoff_ms": 83,
+    "local_requests": {
+      "GET /mail": 1,
+      "GET /ui.css": 13,
+      "GET /ui.js": 13,
+      "POST /apply": 11,
+      "GET /letter": 1,
+      "GET /files": 5,
+      "GET /table": 2,
+      "GET /report": 1,
+      "GET /draft": 2,
+      "GET /asset/draft": 1,
+      "GET /review": 1
+    }
+  },
+  "source": {
+    "eml_sha256": "3f87944f6620f81619b279f5241457c7889ed30ab2fd2eef89e1f186b4ce9e08",
+    "book_sha256": "1dd997c995880cabe043e3cba64890a393989932a0aa81271853200b139a66ed",
+    "document_sha256": "40b3ae36b5c7a5a6de80240b883ad1382acde056def85c0e42cca6186bc3e9e5",
+    "group_by": "Район",
+    "data_rows": 6,
+    "columns": 4,
+    "orders": 62,
+    "volume": 1679,
+    "rubles": 695785
+  },
+  "branches": {
+    "main": {
+      "goal": [
+        5,
+        true,
+        true
+      ],
+      "transport": "Win32 WM_PRINTCLIENT",
+      "screens": 9,
+      "screens_sha256": "572771bbbbcbda87ec9c07792105a1eac99d3cea1c8d97ac18ccdddba8e09af0",
+      "actions": [
+        1,
+        2,
+        4,
+        6,
+        7,
+        8,
+        0
+      ],
+      "pages": [
+        "table",
+        "report",
+        "table",
+        "table",
+        "book",
+        "letter",
+        "saved"
+      ],
+      "clicks": 6,
+      "median_vision_ms": 79.514,
+      "median_adapter_us": 140.9,
+      "elapsed_ms": 5058,
+      "result": {
+        "selected": [
+          "Заказов",
+          "Сумма, ₽"
+        ],
+        "book_sha256": "53285626bc425b251a0e7b7c578ed4472dc2a26b649cf28f6357540204cebfe6",
+        "eml_sha256": "38855a59537bee27b4d0eadc3765d6e38d0a02491fe76c71f49233575c890fd1",
+        "attachment_sha256": "94da850a89f92d19cbcec1aa869ed56f920d8a89a5be99cf949f11da95e45486",
+        "recipients": 0,
+        "attachment_sheets": 1,
+        "attachment_rows": 2
+      }
+    },
+    "book": {
+      "goal": [
+        3,
+        false,
+        false
+      ],
+      "transport": "Win32 WM_PRINTCLIENT",
+      "screens": 5,
+      "screens_sha256": "884fca922f48854bfd156326df176a74f9752a996458354d08ca65f16a716dfc",
+      "actions": [
+        5,
+        6,
+        0
+      ],
+      "pages": [
+        "table",
+        "table",
+        "book"
+      ],
+      "clicks": 2,
+      "median_vision_ms": 82.438,
+      "median_adapter_us": 147.9,
+      "elapsed_ms": 3100,
+      "result": {
+        "selected": [
+          "Заказов",
+          "Объём"
+        ],
+        "book_sha256": "622c265455c784a3d6f7d8f8ce066e4910abd844ee4788e7fa0423d31e735875"
+      }
+    },
+    "amount": {
+      "goal": [
+        4,
+        true,
+        true
+      ],
+      "transport": "Win32 WM_PRINTCLIENT",
+      "screens": 10,
+      "screens_sha256": "275c0179bbb810be6de4547200afd47c02f494c0f383c43c5a007ed8ec003633",
+      "actions": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        7,
+        8,
+        0
+      ],
+      "pages": [
+        "table",
+        "report",
+        "table",
+        "table",
+        "table",
+        "book",
+        "letter",
+        "saved"
+      ],
+      "clicks": 7,
+      "median_vision_ms": 78.137,
+      "median_adapter_us": 137.55,
+      "elapsed_ms": 5462,
+      "result": {
+        "selected": [
+          "Сумма, ₽"
+        ],
+        "book_sha256": "c04b3ded21cdb842feecdc3bcd436fbbabc8ca53408f1b52f0221b2704b0a62f",
+        "eml_sha256": "845c7a99a1ea17c11d03254cc88bea85b4af9b29fa8f83e670bea59f0fac00f0",
+        "attachment_sha256": "0bdff1092ab1747c91ef531e84fb1e9fd27a8032a3ec1b536a1633261c7b0da8",
+        "recipients": 0,
+        "attachment_sheets": 1,
+        "attachment_rows": 1
+      }
+    }
+  },
+  "main_ms": 20099
+}
