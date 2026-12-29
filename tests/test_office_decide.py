@@ -261,3 +261,35 @@ def test_goals_audit_limits_driver_and_attachments():
             valid_path(bad, (4, True, True))
     with pytest.raises(ValueError):
         valid_path([3, 4, 6, 7, 8, 0], (4, False, False))
+
+
+def test_one_explicit_retry_only_for_same_unmoved_checkbox(monkeypatch):
+    from integrations.office import decide as office_decide
+    from integrations.office.decide import ACTIONS
+
+    def page(img, _reader):
+        points = tuple((456, 325) if i else None for i in range(len(ACTIONS)))
+        return Observation("table", int(img[0, 0, 0]), points)
+
+    monkeypatch.setattr(office_decide, "see", page)
+
+    def frame(n):
+        return cv2.imencode(".png", np.full((870, 1120, 3), n, np.uint8))[1].tobytes()
+
+    goal = (5, False, False)
+    ctrl = Controller()
+    assert ctrl.decision(frame(7), goal)["action"] == 4
+    assert ctrl.decision(frame(7), goal, retry_check=True)["action"] == 4
+    with pytest.raises(ValueError, match="repeat"):
+        ctrl.decision(frame(7), goal, retry_check=True)
+    ctrl = Controller()
+    ctrl.decision(frame(7), goal)
+    with pytest.raises(ValueError, match="repeat"):
+        ctrl.decision(frame(5), goal, retry_check=True)
+    ctrl = Controller()
+    assert ctrl.decision(frame(5), goal)["action"] == 6
+    with pytest.raises(ValueError, match="repeat"):
+        ctrl.decision(frame(5), goal, retry_check=True)
+    ctrl = Controller()
+    with pytest.raises(ValueError, match="repeat"):
+        ctrl.decision(frame(7), goal, retry_check=True)

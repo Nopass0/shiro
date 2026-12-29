@@ -27,6 +27,8 @@ mod matched;
 mod paired;
 #[path = "mail/paint.rs"]
 mod paint;
+#[path = "mail/plan.rs"]
+mod plan;
 #[path = "mail/transfer.rs"]
 mod transfer;
 #[cfg(windows)]

@@ -252,6 +252,7 @@ enum Outcome {
 
 enum Engine {
     Totals,
+    Note,
     Compare,
     Choices,
     Decision,
@@ -262,9 +263,11 @@ fn command(engine: Engine, root: &Path) -> Result<Command, String> {
     let mut cmd = Command::new(python);
     cmd.current_dir(root).env_clear().arg("-I");
     let entry = match engine {
-        Engine::Totals | Engine::Compare => {
+        Engine::Totals | Engine::Note | Engine::Compare => {
             cmd.arg("-S");
-            if matches!(engine, Engine::Compare) {
+            if matches!(engine, Engine::Note) {
+                "integrations.office.note"
+            } else if matches!(engine, Engine::Compare) {
                 "integrations.office.reconcile"
             } else {
                 "integrations.office.totals"

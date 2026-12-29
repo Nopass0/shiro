@@ -5,6 +5,7 @@ use super::*;
 use crate::deskwork::edge::Download;
 use egui::{ColorImage, FullOutput, Pos2};
 use std::sync::mpsc::{self, Receiver, SyncSender};
+mod branch;
 mod canvas;
 mod paint;
 pub(super) mod policy;
@@ -37,6 +38,10 @@ fn receive<T>(rx: &Receiver<T>, check: impl Fn() -> Result<(), String>) -> Resul
 }
 
 struct Screen {
+    goal: Goal,
+    outcome: String,
+    save_note: bool,
+    retry: bool,
     image: ColorImage,
     #[cfg(test)]
     png: Vec<u8>,
@@ -65,6 +70,7 @@ impl Task {
         a: &Answer,
         read: bool,
         output: &Path,
+        goal: Goal,
     ) -> Result<Option<Pos2>, String> {
         self.check()?;
         if !sheet.training_only
@@ -115,7 +121,7 @@ impl Task {
         } else {
             return Err(BLOCKED.into());
         };
-        if page != a.page || a.selected != mask || !allowed(a, self.goal) {
+        if page != a.page || a.selected != mask || !allowed(a, goal) {
             return Err(BLOCKED.into());
         }
         if a.action == 0 {
@@ -148,7 +154,14 @@ impl Task {
         }
         Ok(Some(point))
     }
-    fn run(&self, mut before: impl FnMut(Screen) -> Result<(), String>) -> Result<PathBuf, String> {
+    fn run(&self, before: impl FnMut(Screen) -> Result<(), String>) -> Result<PathBuf, String> {
+        self.perform(before, |_| true)
+    }
+    fn perform(
+        &self,
+        mut before: impl FnMut(Screen) -> Result<(), String>,
+        mut delivered: impl FnMut(usize) -> bool,
+    ) -> Result<PathBuf, String> {
         self.check()?;
         let mut canvas = canvas::Canvas::new(self);
         let policy = Policy::start(&self.root)?;
@@ -165,19 +178,57 @@ impl Task {
             return Err(BLOCKED.into());
         }
         initial.source.require_new_folder();
+        let mut branch = self.prepare(&initial.view)?;
         // Первая проверка уже завершена. Убираем анимированный ореол
         // флажков, чтобы в снимках следующей модели оставались сами знаки.
         canvas.sheet.vision.manual();
         canvas.sheet.status.clear();
         canvas.settle()?;
         let mut read = false;
+        let mut prior: Option<(u8, usize)> = None;
+        let mut retried = false;
         for step in 1..=12 {
             self.check()?;
             let (image, png) = canvas.frame()?;
-            let answer = policy.decide(&png, self.goal.tokens(), || self.check())?;
+            let unchanged = prior.take().filter(|(previous, _)| {
+                canvas.sheet.preview.as_ref().is_some_and(|p| {
+                    p.selected.iter().fold(0u8, |m, i| m | (1 << (i - 1))) == *previous
+                })
+            });
+            let retry = unchanged.is_some();
+            if retry && retried {
+                return Err(BLOCKED.into());
+            }
+            let answer = if retry {
+                retried = true;
+                policy.retry_check(&png, branch.goal.tokens(), || self.check())?
+            } else {
+                policy.decide(&png, branch.goal.tokens(), || self.check())?
+            };
+            if unchanged
+                .is_some_and(|(mask, action)| mask != answer.selected || action != answer.action)
+            {
+                return Err(BLOCKED.into());
+            }
             read |= canvas.sheet.lesson.visible();
-            let point = self.permit(&canvas.sheet, &canvas.out, &answer, read, &output)?;
+            let point = self.permit(
+                &canvas.sheet,
+                &canvas.out,
+                &answer,
+                read,
+                &output,
+                branch.goal,
+            )?;
+            let save_note = branch.note.is_some() && answer.page == "book";
+            let action = answer.action;
+            if (3..=5).contains(&action) {
+                prior = Some((answer.selected, action));
+            }
             before(Screen {
+                goal: branch.goal,
+                outcome: branch.outcome.clone(),
+                save_note,
+                retry,
                 image,
                 #[cfg(test)]
                 png,
@@ -185,10 +236,29 @@ impl Task {
                 step,
             })?;
             self.check()?;
+            if save_note {
+                canvas
+                    .sheet
+                    .saved
+                    .as_ref()
+                    .ok_or(BLOCKED)?
+                    .book
+                    .save_training_note(
+                        &branch.note.take().ok_or(BLOCKED)?,
+                        &self.cancel,
+                        &self.global,
+                    )?;
+                self.check()?;
+            }
             if let Some(pos) = point {
-                canvas.click(pos)?;
+                if delivered(action) {
+                    canvas.click(pos)?;
+                }
                 canvas.settle()?;
             } else {
+                if branch.note.is_some() {
+                    return Err(BLOCKED.into());
+                }
                 return Ok(output);
             }
         }

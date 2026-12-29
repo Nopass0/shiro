@@ -181,6 +181,29 @@ jobs:
           path: staging/office-app/**
           if-no-files-found: error
           retention-days: 3
+      - name: Confirm a typed plan and a transcript, then verify both outcomes
+        if: success() || failure()
+        env:
+          SHIRO_OFFICE_PLAN: '1'
+          SHIRO_LAB_PLAYBACK: '1'
+        run: |
+          & .\.venv\Scripts\python.exe -m pip install --only-binary=:all: --no-deps tokenizers==0.22.2
+          if ($LASTEXITCODE -ne 0) { throw 'Local worker tokenizer missing' }
+          & .\.venv\Scripts\python.exe -B -m pytest -q tests/test_office_request.py
+          if ($LASTEXITCODE -ne 0) { throw 'Office request tests failed' }
+          cargo test --quiet --locked --bin shiro deskwork::plan:: -- --test-threads=1
+          if ($LASTEXITCODE -ne 0) { throw 'Plan cancellation or guard failed' }
+          cargo test --quiet --locked --bin shiro office_spoken_route -- --ignored --test-threads=1 --nocapture
+          if ($LASTEXITCODE -ne 0) { throw 'Confirmed task did not finish' }
+          & .\.venv\Scripts\python.exe -B -m bench.office_request_verify staging/office-plan
+      - name: Save test-page frames, the visible plan and its local output
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: office-plan
+          path: staging/office-plan/**
+          if-no-files-found: error
+          retention-days: 3
       - name: Choose 28 practice goals in the client and audit generated files
         if: success() || failure()
         env:

@@ -65,7 +65,7 @@ impl Deskwork {
         let mut reload = false;
         ScrollArea::vertical().id_salt("work-start").auto_shrink([false,false]).show(ui,|ui| {
             self.sheet.welcome(ui,self.picker.is_none());
-            self.edge.welcome(ui,free);
+            self.edge.welcome(ui,free, &mut self.outline.open);
             ui.label(text("Учебный сеанс объединяет таблицы, документы, почту и локальный сайт.",14.,INK));
             ui.add_space(4.);
             card(PANEL,14).show(ui,|ui| {
@@ -441,6 +441,9 @@ impl Deskwork {
         }
         let free = ready && self.pending.is_none() && self.picker.is_none();
         let Some(s) = &self.session else {
+            if self.outline.open {
+                return self.plan_ui(ui, free);
+            }
             if self.edge.expanded {
                 // Таблицы открываются собственным обработчиком даже при
                 // остановленной фоновой модели диалога.

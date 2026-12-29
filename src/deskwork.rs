@@ -3,6 +3,7 @@
 //! for the worker's receipt before considering another.
 mod edge;
 mod local;
+mod plan;
 mod sheet;
 mod view;
 
@@ -188,6 +189,7 @@ type Picker = JoinHandle<Result<Option<PathBuf>, String>>;
 
 pub struct Deskwork {
     edge: edge::Practice,
+    outline: plan::Outline,
     sheet: sheet::Sheet,
     rehearsal: Option<sheet::autoplay::Preview>,
     scenarios: Vec<Scenario>,
@@ -218,6 +220,7 @@ impl Default for Deskwork {
     fn default() -> Self {
         Self {
             edge: Default::default(),
+            outline: Default::default(),
             sheet: Default::default(),
             rehearsal: None,
             scenarios: vec![],
@@ -363,6 +366,7 @@ impl Deskwork {
         }
     }
     pub fn stop(&mut self) -> Option<Value> {
+        self.outline = Default::default();
         self.edge.stop();
         self.rehearsal = None;
         self.sheet.stop();
@@ -491,6 +495,7 @@ impl Deskwork {
 
     fn parse(&mut self, v: &Value, last: Pending) -> Result<(), &'static str> {
         match last.op {
+            "office_plan" => self.accept_outline(v)?,
             "scenarios" => {
                 self.loaded = true;
                 let list: Vec<Scenario> =
@@ -603,6 +608,9 @@ impl Deskwork {
         }
         if !ready {
             return None;
+        }
+        if self.outline.open {
+            return self.submit_outline();
         }
         if !self.loaded {
             self.loaded = true;

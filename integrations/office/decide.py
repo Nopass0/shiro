@@ -294,8 +294,10 @@ class Controller:
         self.read = False
         self.goal = None
         self.frames = set()
+        self.last_check = None
+        self.retried = False
 
-    def decision(self, png, goal):
+    def decision(self, png, goal, *, retry_check=False):
         start = perf_counter()
         if (
             not png.startswith(b"\x89PNG\r\n\x1a\n")
@@ -303,9 +305,15 @@ class Controller:
         ):
             raise ValueError("shape")
         digest = hashlib.sha256(png).hexdigest()
+        previous = self.last_check
+        self.last_check = None
+        if retry_check:
+            if self.retried or previous is None:
+                raise ValueError("repeat")
+            self.retried = True
         if (
             len(self.frames) >= 16
-            or (digest, self.read) in self.frames
+            or ((digest, self.read) in self.frames and not retry_check)
             or (self.goal is not None and self.goal != goal)
         ):
             raise ValueError("repeat")
@@ -322,6 +330,12 @@ class Controller:
         point = obs.points[move]
         if move == REFUSE or move != 0 and point is None:
             raise ValueError("refusal")
+        # Повторная оценка нового кадра. Один повтор допустим только для
+        # той же отметки, если наблюдаемое состояние не изменилось.
+        if 3 <= move <= 5 and obs.page == "table":
+            self.last_check = (move, obs.selected, read)
+        if retry_check and previous != self.last_check:
+            raise ValueError("repeat")
         self.read = read
         return {
             "frame": digest,
@@ -346,10 +360,16 @@ def pipe(src, dst):
             if not line.endswith(b"\n"):
                 raise ValueError("size")
             req = json.loads(line)
-            if set(req) != {"goal", "png"}:
+            if not isinstance(req, dict) or not (
+                set(req) == {"goal", "png"}
+                or set(req) == {"goal", "png", "retry_check"}
+                and req["retry_check"] is True
+            ):
                 raise ValueError("request")
             raw = base64.b64decode(req["png"], validate=True)
-            answer = controller.decision(raw, parse_goal(req["goal"]))
+            answer = controller.decision(
+                raw, parse_goal(req["goal"]), retry_check=req.get("retry_check", False)
+            )
         except (ValueError, TypeError, UnicodeError, cv2.error):
             print('{"error":"refused"}', file=dst, flush=True)
             return

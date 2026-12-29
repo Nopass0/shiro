@@ -1,0 +1,160 @@
+{
+  "asr_sha256": "707e4a282d5036304a0b8603ad83945840c3075f53c49911ef88c19bcc5a7d52",
+  "mode": "Offline synthetic 16 kHz PCM, DesktopVoice → T-One → office_request, no live microphone.",
+  "correct": 4,
+  "total": 4,
+  "samples": [
+    {
+      "wav": "task-01.wav",
+      "sha256": "fcaa23302f5990b3cd7ca9e5dca54079c1ca144f064508352027d50f9d0a77a1",
+      "text": "Учебная почта. Проверь сумму по районам. Подготовь записку и черновик, если сумма больше семисот тысяч.",
+      "transcript": "учебная почта проверь сумму по районам подготовь записку и черновик если сумма больше семисот тысяч",
+      "seed": 391,
+      "seconds": 7.381,
+      "asr_cpu_ms": 3251.69,
+      "asr_rtf": 0.4405,
+      "recognized_prefix": true,
+      "expected": {
+        "seed": 419956091,
+        "project": 3,
+        "sender": 2,
+        "group": 0,
+        "fields": 4,
+        "inspect": false,
+        "mail": true,
+        "document": true,
+        "condition": {
+          "field": 4,
+          "relation": "gt",
+          "value": 700000
+        }
+      },
+      "observed": {
+        "seed": 419956091,
+        "project": 3,
+        "sender": 2,
+        "group": 0,
+        "fields": 4,
+        "inspect": false,
+        "mail": true,
+        "document": true,
+        "condition": {
+          "field": 4,
+          "relation": "gt",
+          "value": 700000
+        }
+      },
+      "goal_matches": true
+    },
+    {
+      "wav": "task-02.wav",
+      "sha256": "e1e8372cab92d7bcd910b612920d33c8e280ca91448547da08521fed786bc9f8",
+      "text": "Учебная почта. Сверь заказы и сумму. Покажи сводку. Сделай записку и черновик, если сумма больше ста тысяч.",
+      "transcript": "учебная почта све заказа и сумму покажи сводку сделай записку и черновик если сумма больше ста тысяч",
+      "seed": 392,
+      "seconds": 7.616,
+      "asr_cpu_ms": 3093.22,
+      "asr_rtf": 0.4061,
+      "recognized_prefix": true,
+      "expected": {
+        "seed": 419956091,
+        "project": 3,
+        "sender": 2,
+        "group": 0,
+        "fields": 5,
+        "inspect": true,
+        "mail": true,
+        "document": true,
+        "condition": {
+          "field": 4,
+          "relation": "gt",
+          "value": 100000
+        }
+      },
+      "observed": {
+        "seed": 419956091,
+        "project": 3,
+        "sender": 2,
+        "group": 0,
+        "fields": 5,
+        "inspect": true,
+        "mail": true,
+        "document": true,
+        "condition": {
+          "field": 4,
+          "relation": "gt",
+          "value": 100000
+        }
+      },
+      "goal_matches": true
+    },
+    {
+      "wav": "task-03.wav",
+      "sha256": "12c44726b2598e05215eae007ff0b3f377f9bf084d1f4ec9342099ea23d800df",
+      "text": "Учебная почта. Сверь объём и сумму. Составь справку без черновика.",
+      "transcript": "учебная почта сверь объем и сумму составь справку без черновика",
+      "seed": 393,
+      "seconds": 4.8,
+      "asr_cpu_ms": 2587.22,
+      "asr_rtf": 0.539,
+      "recognized_prefix": true,
+      "expected": {
+        "seed": 419956091,
+        "project": 3,
+        "sender": 2,
+        "group": 0,
+        "fields": 6,
+        "inspect": false,
+        "mail": false,
+        "document": true,
+        "condition": null
+      },
+      "observed": {
+        "seed": 419956091,
+        "project": 3,
+        "sender": 2,
+        "group": 0,
+        "fields": 6,
+        "inspect": false,
+        "mail": false,
+        "document": true,
+        "condition": null
+      },
+      "goal_matches": true
+    },
+    {
+      "wav": "task-04.wav",
+      "sha256": "27cbc79a2d509dba612703d26736cdc7e8320d780d451b7dd8b7efb786e4f6b0",
+      "text": "Учебная почта. Пересчитай число заявок. Не пиши ответ.",
+      "transcript": "учебная почта пересчитай число заявок не пиши ответ",
+      "seed": 394,
+      "seconds": 4.149,
+      "asr_cpu_ms": 1765.6,
+      "asr_rtf": 0.4255,
+      "recognized_prefix": true,
+      "expected": {
+        "seed": 419956091,
+        "project": 3,
+        "sender": 2,
+        "group": 0,
+        "fields": 1,
+        "inspect": false,
+        "mail": false,
+        "document": false,
+        "condition": null
+      },
+      "observed": {
+        "seed": 419956091,
+        "project": 3,
+        "sender": 2,
+        "group": 0,
+        "fields": 1,
+        "inspect": false,
+        "mail": false,
+        "document": false,
+        "condition": null
+      },
+      "goal_matches": true
+    }
+  ]
+}

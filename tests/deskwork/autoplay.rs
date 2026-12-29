@@ -168,3 +168,116 @@ fn rehearsal_rechecks_permission_before_write() {
         }
     }
 }
+
+fn conditional(relation: &str, value: u64, topic: u8) -> Goal {
+    let p = serde_json::from_value(json!({
+        "seed":576983278,"project":topic,"sender":2,"group":1,"fields":5,"inspect":true,
+        "mail":true,"document":true,"condition":{"field":4,"relation":relation,"value":value},
+        "score":0.998
+    }))
+    .unwrap();
+    Goal::from_plan(p)
+}
+
+#[test]
+#[ignore = "Нужен локальный CPU runtime и учебные веса."]
+fn rehearsal_docx_and_condition_verified_from_received_values() {
+    for (relation, n, send) in [
+        ("eq", 707876, true),
+        ("lt", 707876, false),
+        ("gt", 707875, true),
+    ] {
+        let (_dir, task) = temporary(576983278, conditional(relation, n, 7));
+        let mut note = 0;
+        let mut first_toggle = true;
+        let mut retried = 0;
+        let original = fs::read(&task.file.path).unwrap();
+        let book = task
+            .perform(
+                |frame| {
+                    assert!(frame.outcome.contains("707 876"));
+                    assert_eq!(frame.goal.tokens(), (5, true, send));
+                    if frame.save_note {
+                        note += 1;
+                        assert_eq!(frame.answer.page, "book");
+                    }
+                    if frame.retry {
+                        retried += 1;
+                        assert_eq!(frame.answer.action, 4);
+                    }
+                    Ok(())
+                },
+                |action| {
+                    // Не доставляем первое нажатие. Дальше действовать можно
+                    // только после повторного чтения фактического состояния.
+                    if action == 4 && first_toggle {
+                        first_toggle = false;
+                        false
+                    } else {
+                        true
+                    }
+                },
+            )
+            .unwrap();
+        assert_eq!((note, retried), (1, 1));
+        let dir = book.parent().unwrap();
+        assert!(book.is_file());
+        let doc = fs::read(dir.join("Сводка по сверке.docx")).unwrap();
+        assert!(doc.starts_with(b"PK\x03\x04") && doc.len() <= 64 * 1024);
+        assert_eq!(dir.join("Черновик сверки 01.eml").is_file(), send);
+        assert_eq!(fs::read(&task.file.path).unwrap(), original);
+    }
+}
+
+#[test]
+#[ignore = "Нужен локальный CPU runtime и учебные веса."]
+fn rehearsal_stop_on_bad_request_missed_second_click_or_conflict() {
+    for variant in 0..5 {
+        let (_dir, task) = temporary(
+            576983278,
+            conditional("ge", 100000, if variant == 0 { 2 } else { 7 }),
+        );
+        let folder = task
+            .file
+            .path
+            .with_file_name(crate::file_copy::sheet::FOLDER);
+        let doc = folder.join("Сводка по сверке.docx");
+        let mut seen = vec![];
+        let result = task.perform(
+            |screen| {
+                let action = screen.answer.action;
+                seen.push(action);
+                if screen.save_note {
+                    if variant == 2 {
+                        task.cancel.stop();
+                    }
+                    if variant == 3 {
+                        fs::write(&doc, b"existing").unwrap();
+                    }
+                    if variant == 4 {
+                        fs::write(&task.file.path, b"changed after preview").unwrap();
+                    }
+                }
+                Ok(())
+            },
+            |action| variant != 1 || action != 4,
+        );
+        assert!(result.is_err(), "variant {variant}");
+        if variant == 0 {
+            assert!(seen.is_empty());
+        }
+        if variant == 1 {
+            assert_eq!(seen.iter().filter(|&&x| x == 4).count(), 2);
+        }
+        if variant < 2 {
+            assert!(!folder.exists());
+        }
+        if variant == 3 {
+            assert_eq!(fs::read(&doc).unwrap(), b"existing");
+        } else {
+            assert!(!doc.exists());
+        }
+        assert!(!folder.join("Черновик сверки 01.eml").exists());
+        assert!(!seen.contains(&8));
+    }
+}

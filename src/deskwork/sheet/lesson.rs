@@ -7,10 +7,10 @@ use egui::{Context, Grid, Id, Modal, Ui};
 #[derive(Deserialize, PartialEq, Debug)]
 #[serde(deny_unknown_fields)]
 pub(super) struct Document {
-    title: String,
+    pub(super) title: String,
     leader: String,
     total: u64,
-    rows: Vec<[String; 4]>,
+    pub(super) rows: Vec<[String; 4]>,
     sha256: String,
 }
 

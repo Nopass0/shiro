@@ -395,6 +395,9 @@ impl App {
             self.stop_camera();
             return;
         }
+        if !demo && self.page == Page::Deskwork && self.route_office(q, &key) {
+            return;
+        }
         if !demo && self.idea_phrase(&key) {
             return;
         }

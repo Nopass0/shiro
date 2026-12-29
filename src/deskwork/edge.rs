@@ -409,6 +409,38 @@ impl Default for Practice {
     }
 }
 impl Practice {
+    #[cfg(test)]
+    pub(super) fn lab_observation(&self) -> (u32, &str, Option<Download>) {
+        (self.steps, &self.status, self.download())
+    }
+    #[cfg(test)]
+    pub(super) fn lab_seed(&mut self, seed: u32) {
+        assert!(!self.active() && !self.expanded && self.folder.is_none());
+        self.seed = seed;
+    }
+    pub(super) fn seed(&self) -> u32 {
+        self.seed
+    }
+    pub(super) fn start_plan(&mut self, ctx: &Context, plan: super::plan::Plan) {
+        if self.active() || self.halt.stopped() || !self.available() {
+            return;
+        }
+        self.expanded = true;
+        self.seed = plan.seed;
+        self.typo = true;
+        self.rapid = true;
+        self.record = false;
+        #[cfg(test)]
+        if std::env::var("SHIRO_OFFICE_PLAN").as_deref() == Ok("1") {
+            self.record = true;
+        }
+        self.automatic = true;
+        self.guided = false;
+        self.target = Goal::from_plan(plan);
+        self.begin(ctx);
+        // Задача выдаётся ровно один раз и не попадает в настройки следующей.
+        self.target = Goal::default();
+    }
     pub(super) fn selected_goal(&self) -> Option<Goal> {
         (self.automatic && !self.guided).then_some(self.target)
     }
@@ -559,7 +591,7 @@ impl Practice {
         }
     }
 
-    pub(super) fn welcome(&mut self, ui: &mut Ui, free: bool) {
+    pub(super) fn welcome(&mut self, ui: &mut Ui, free: bool, outline: &mut bool) {
         if !self.available() {
             return;
         }
@@ -573,6 +605,12 @@ impl Practice {
                     .inner
                 {
                     self.expanded = true;
+                }
+                if ui
+                    .add_enabled_ui(free, |ui| key(ui, "Задать словами", false))
+                    .inner
+                {
+                    *outline = true;
                 }
             });
             ui.label(text(

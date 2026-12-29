@@ -1,5 +1,6 @@
 //! Цель задаётся тремя токенами. В интерфейсе видны только конкретные
 //! показатели и два необязательных действия. Пустая маска недопустима.
+use crate::deskwork::plan::{Plan, Request};
 use crate::theme::*;
 use egui::Ui;
 
@@ -8,6 +9,7 @@ pub(in crate::deskwork) struct Goal {
     fields: u8,
     inspect: bool,
     mail: bool,
+    pub(super) request: Option<Request>,
 }
 
 impl Default for Goal {
@@ -21,18 +23,21 @@ impl Goal {
         fields: 5,
         inspect: true,
         mail: true,
+        request: None,
     };
     #[cfg(test)]
     pub(in crate::deskwork) const BOOK: Self = Self {
         fields: 3,
         inspect: false,
         mail: false,
+        request: None,
     };
     #[cfg(test)]
     pub(in crate::deskwork) const AMOUNT: Self = Self {
         fields: 4,
         inspect: true,
         mail: true,
+        request: None,
     };
 
     pub(in crate::deskwork) const COLUMNS: [&'static str; 3] = ["Заказы", "Объём", "Сумма, ₽"];
@@ -41,6 +46,20 @@ impl Goal {
 
     pub(in crate::deskwork) fn tokens(self) -> (u8, bool, bool) {
         (self.fields, self.inspect, self.mail)
+    }
+
+    pub(in crate::deskwork) fn from_plan(plan: Plan) -> Self {
+        Self {
+            fields: plan.fields,
+            inspect: plan.inspect,
+            mail: plan.mail,
+            request: Some(plan.request()),
+        }
+    }
+
+    pub(super) fn resolved(mut self, mail: bool) -> Self {
+        self.mail = mail;
+        self
     }
 
     pub(in crate::deskwork) fn name(self) -> String {
@@ -54,10 +73,12 @@ impl Goal {
             7 => "Заказы, объём и сумма",
             _ => "Выбери показатели",
         };
-        let output = if self.mail {
-            "книга и черновик"
-        } else {
-            "только книга"
+        let note = self.request.is_some_and(|r| r.document);
+        let output = match (self.mail, note) {
+            (true, true) => "книга, записка и черновик",
+            (false, true) => "книга и записка",
+            (true, false) => "книга и черновик",
+            (false, false) => "только книга",
         };
         format!("{fields} · {output}")
     }

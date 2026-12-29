@@ -16,6 +16,7 @@ pub(in crate::deskwork) struct Preview {
     seen: Option<Instant>,
     step: u8,
     status: String,
+    outcome: String,
     folder: Option<PathBuf>,
 }
 
@@ -74,6 +75,7 @@ impl Preview {
             step: 0,
             seen: None,
             status,
+            outcome: String::new(),
             folder: None,
         }
     }
@@ -101,6 +103,10 @@ impl Preview {
         }
         if !self.cancel.stopped() {
             if let Ok(Screen {
+                goal,
+                outcome,
+                save_note,
+                retry,
                 image,
                 #[cfg(test)]
                 png,
@@ -119,11 +125,24 @@ impl Preview {
                         Some(ctx.load_texture("shiro-desk-preview", image, TextureOptions::LINEAR));
                 }
                 self.step = step;
+                self.goal = goal;
+                self.outcome = outcome;
                 #[cfg(test)]
                 {
                     self.png = png;
                 }
-                self.status = if (3..=5).contains(&answer.action) {
+                self.status = if save_note {
+                    if answer.action == 0 {
+                        "Сохранить записку DOCX и закончить сверку".into()
+                    } else {
+                        "Сохранить записку DOCX и подготовить письмо".into()
+                    }
+                } else if retry {
+                    format!(
+                        "Отметка не изменилась. Ещё одна попытка — «{}»",
+                        ACTIONS[answer.action]
+                    )
+                } else if (3..=5).contains(&answer.action) {
                     format!("Изменить отметку «{}»", ACTIONS[answer.action])
                 } else {
                     ACTIONS[answer.action].to_owned()
@@ -144,7 +163,13 @@ impl Preview {
             self.status = match done {
                 Ok(book) => {
                     self.folder = book.parent().map(Path::to_owned);
-                    if !self.goal.tokens().2 {
+                    if self.goal.request.is_some_and(|job| job.document) {
+                        if self.goal.tokens().2 {
+                            "Книга, записка и черновик проверены. Отправки нет."
+                        } else {
+                            "Книга и записка проверены. Дополнительного черновика нет."
+                        }
+                    } else if !self.goal.tokens().2 {
                         "Книга проверена. Дополнительный черновик не создавался."
                     } else {
                         "Книга и черновик проверены. В черновике только сводка, получателя нет."
@@ -193,11 +218,12 @@ impl Preview {
                 close = key(ui, "К заданию", false);
             }
         });
-        ui.label(text(
-            "Ши́ро нажимает кнопки только в учебной панели. Отправки нет.",
-            13.,
-            MUTE,
-        ));
+        let info = if self.outcome.is_empty() {
+            "Ши́ро нажимает кнопки только в учебной панели. Отправки нет."
+        } else {
+            &self.outcome
+        };
+        ui.label(text(info, 13., MUTE));
         ui.horizontal_wrapped(|ui| {
             if self.step > 0 {
                 badge(ui, &format!("Шаг {}", self.step), MINT, TURQ);

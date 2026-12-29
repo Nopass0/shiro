@@ -82,12 +82,33 @@ impl Policy {
         goal: (u8, bool, bool),
         check: impl Fn() -> Result<(), String>,
     ) -> Result<Answer, String> {
+        self.ask(png, goal, false, check)
+    }
+
+    pub(super) fn retry_check(
+        &self,
+        png: &[u8],
+        goal: (u8, bool, bool),
+        check: impl Fn() -> Result<(), String>,
+    ) -> Result<Answer, String> {
+        self.ask(png, goal, true, check)
+    }
+    fn ask(
+        &self,
+        png: &[u8],
+        goal: (u8, bool, bool),
+        retry: bool,
+        check: impl Fn() -> Result<(), String>,
+    ) -> Result<Answer, String> {
         check()?;
         if png.len() > 1_000_000 {
             return Err(BLOCKED.into());
         }
-        let mut line = serde_json::to_vec(&json!({"png":STANDARD.encode(png),"goal":goal}))
-            .map_err(|_| INVALID)?;
+        let mut packet = json!({"png":STANDARD.encode(png),"goal":goal});
+        if retry {
+            packet["retry_check"] = json!(true);
+        }
+        let mut line = serde_json::to_vec(&packet).map_err(|_| INVALID)?;
         line.push(b'\n');
         self.tx.try_send(line).map_err(|_| UNAVAILABLE)?;
         let response = receive(&self.rx, check)?;

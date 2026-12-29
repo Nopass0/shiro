@@ -17,6 +17,55 @@ pub(crate) struct Published {
 }
 
 impl Published {
+    pub(crate) fn save_training_note(
+        &self,
+        bytes: &[u8],
+        stop: &Halt,
+        global: &Halt,
+    ) -> Result<(), String> {
+        stop.check()?;
+        global.check()?;
+        if self.original.kind != "eml"
+            || !self.original.new_folder_only
+            || self.original.peer.is_some()
+            || bytes.len() > 64 * 1024
+            || !bytes.starts_with(b"PK\x03\x04")
+        {
+            return Err(INVALID.into());
+        }
+        let path = self.path();
+        let _guard = guard_dirs(parent(&path)?)?;
+        let destination = path.with_file_name("Сводка по сверке.docx");
+        let (mut original, stamp, _) = snapshot(&self.original.path, stop, INPUT_LIMIT)?;
+        let (mut book, book_stamp, _) = snapshot(&path, stop, OUTPUT_LIMIT as u64)?;
+        if stamp != self.original.stamp
+            || book_stamp != self.book
+            || stamp.file_id == book_stamp.file_id
+        {
+            return Err(CHANGED.into());
+        }
+        let expected: [u8; 32] = Sha256::digest(bytes).into();
+        write_exclusive(&destination, |file| {
+            stop.check()?;
+            global.check()?;
+            file.write_all(bytes).map_err(|_| FAILED)?;
+            file.sync_all().map_err(|_| FAILED)?;
+            let copy = stream(file, None, stop)?;
+            if copy.bytes != bytes.len() as u64
+                || copy.digest != expected
+                || [stamp.file_id, book_stamp.file_id].contains(&copy.file_id)
+                || stream(&mut original, None, stop)? != stamp
+                || stream(&mut book, None, stop)? != book_stamp
+                || identity(&source(&self.original.path)?)? != stamp.file_id
+                || identity(&source(&path)?)? != book_stamp.file_id
+            {
+                return Err(CHANGED.into());
+            }
+            global.check()?;
+            stop.check()
+        })
+    }
+
     pub(crate) fn path(&self) -> PathBuf {
         self.original.output()
     }
