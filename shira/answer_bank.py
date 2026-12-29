@@ -36,6 +36,12 @@ class Match:
     lesson_id: int = 0
 
 
+def table_digest(path):
+    # Git can convert checkout line endings on Windows. Keep all other bytes
+    # significant, including spaces, punctuation, accents, and example order.
+    return hashlib.sha256(Path(path).read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+
+
 def cards(path):
     found = set()
     for row in Path(path).read_text("utf8").splitlines():
@@ -288,7 +294,7 @@ class AnswerBank:
                 matrix.shape != (len(self.keys), WIDTH)
                 or matrix.dtype != np.float32
                 or not np.isfinite(matrix).all()
-                or d["digest"].item() != hashlib.sha256(table.read_bytes()).hexdigest()
+                or d["digest"].item() != table_digest(table)
             ):
                 raise ValueError("answer index does not match questions")
         self.verifier, self.embeddings = verifier, matrix

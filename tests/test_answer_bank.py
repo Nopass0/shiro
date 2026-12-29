@@ -136,6 +136,15 @@ def test_high_cosine_cannot_change_meeting_subject_or_time(memory):
     assert len(b.personal.list()) == 1
 
 
+@pytest.mark.parametrize("end", [b"\r\n", b"\n"])
+def test_windows_and_linux_have_the_same_index(end, tmp_path, memory):
+    for name in ("answers.tsv", "answer_evidence.tsv"):
+        raw = (Path("data") / name).read_bytes().replace(b"\r\n", b"\n")
+        (tmp_path / name).write_bytes(raw.replace(b"\n", end))
+    b = AnswerBank("models", None, memory, tmp_path / "answers.tsv")
+    assert b.find("Почему небо синее?").key == "sky.blue"
+
+
 def test_malformed_weights_and_unpaired_index_are_rejected(tmp_path, memory):
     full = Path("models/answer_match.npz")
     with np.load(full, allow_pickle=False) as f:

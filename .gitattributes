@@ -2,3 +2,4 @@
 *.npz binary
 *.bin binary
 *.safetensors binary
+data/answer*.tsv text eol=lf

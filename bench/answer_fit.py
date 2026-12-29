@@ -14,7 +14,7 @@ from pathlib import Path
 import numpy as np
 
 from bench.reply_match import encode_pairs
-from shira.answer_bank import AnswerBank, cards
+from shira.answer_bank import AnswerBank, cards, table_digest
 from shira.memory import Memory
 from shira.reply_match import HIDDEN, Verifier, matrix
 from shira.semantic import Meaning
@@ -248,7 +248,7 @@ def run(a):
     encoder = Meaning(a.base)
     data = list(cards(TABLE))
     path = a.models / "answer_match.npz"
-    digest = hashlib.sha256(TABLE.read_bytes()).hexdigest()
+    digest = table_digest(TABLE)
     report = {}
     if not a.score:
         pre = time.time()
