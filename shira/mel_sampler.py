@@ -14,6 +14,7 @@ from .articulation import ArticulatedFront, split_intro
 from .mel import SPEECH, segment
 from .mel_dialogue import Dialogue
 from .mel_expression import Expression, blend
+from .mel_gestures import Gestures
 from .mel_profile import VoiceProfile
 from .mel_reactions import Reactions, select
 from .mel_stream import StreamingSynth
@@ -150,6 +151,52 @@ class DesktopVoice:
             if self.dialogue and reactions
             else None
         )
+        self.gestures = (
+            Gestures.load(base / "voice_gestures.npz", self.identity)
+            if reactions
+            else None
+        )
+
+    def gesture(
+        self,
+        name,
+        style="neutral",
+        rate=1.0,
+        cancel=None,
+        *,
+        expression=None,
+        tone=0.0,
+        mode="auto",
+        variant=0,
+    ):
+        """Standalone command only. Never parse vocal commands out of speech."""
+        stop = cancel or (lambda: False)
+        if stop():
+            return
+        if self.gestures is None:
+            raise ValueError("no matching gesture profile")
+        _, controls = interpretation(style, tone, expression, mode)
+        frames = self.gestures.render(
+            name, controls, number(rate, 1.0, 0.82, 1.20), variant
+        )
+        if stop():
+            return
+        count = (len(frames) - 1) * 256
+        offset = 0
+        first = 32 if self.fast_cpu else 56
+        for chunk in self.synth.voc.stream(frames, cancel=stop, first=first, batch=72):
+            if stop():
+                return
+            if not np.isfinite(chunk).all():
+                raise ValueError("bad vocal gesture")
+            # The outer edges only. An envelope over absolute sample indices
+            # makes this independent of the delivery block size.
+            indices = offset + np.arange(len(chunk))
+            fade = np.minimum(indices / 160.0, (count - 1 - indices) / 440.0)
+            chunk *= np.minimum(fade, 1.0).astype("f")
+            offset += len(chunk)
+            soften_peaks(chunk)
+            yield np.rint(chunk * 32767).astype("<i2")
 
     def stream(
         self,

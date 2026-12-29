@@ -69,7 +69,18 @@ class Audio:
         if op == "warm":
             if (self.base / "mel").is_dir() and not self.current:
                 self.syn.put_nowait(
-                    (0, self.generation, None, "neutral", 1.0, True, 0.0, None, "auto")
+                    (
+                        0,
+                        self.generation,
+                        None,
+                        "neutral",
+                        1.0,
+                        True,
+                        0.0,
+                        None,
+                        "auto",
+                        None,
+                    )
                 )
         elif op == "setup":
             self.listen_id = int(obj.get("generation", 0))
@@ -117,6 +128,7 @@ class Audio:
                         obj.get("tone", 0.0),
                         obj.get("expression"),
                         str(obj.get("mode", "auto")),
+                        obj.get("gesture"),
                     )
                 )
         else:
@@ -194,11 +206,23 @@ class Audio:
         budget = cpu_budget()
         threads = min(2, budget)
         lead = Lead()
+        gesture_lead = Lead()
         while not self.closed:
             job = self.syn.get()
             if job is None:
                 break
-            token, generation, text, style, rate, last, tone, expression, mode = job
+            (
+                token,
+                generation,
+                text,
+                style,
+                rate,
+                last,
+                tone,
+                expression,
+                mode,
+                gesture,
+            ) = job
 
             def cancelled(generation=generation):
                 return self.closed or self.generation != generation
@@ -236,16 +260,32 @@ class Audio:
                 previous = None
                 longest = 0.0
                 hz = getattr(voice, "sample_rate", 16000)
-                for pcm in voice.stream(
-                    text, style=style, rate=rate, cancel=cancelled, **opts
-                ):
+                reserve = gesture_lead if gesture is not None else lead
+                if gesture is not None:
+                    if not isinstance(gesture, str) or not getattr(
+                        voice, "gestures", None
+                    ):
+                        raise ValueError("unavailable gesture")
+                    stream = voice.gesture(
+                        gesture,
+                        style=style,
+                        rate=rate,
+                        cancel=cancelled,
+                        variant=token % (1 << 64),
+                        **opts,
+                    )
+                else:
+                    stream = voice.stream(
+                        text, style=style, rate=rate, cancel=cancelled, **opts
+                    )
+                for pcm in stream:
                     if cancelled():
                         break
                     now = time.perf_counter()
                     wait = 0
                     if previous is None:
                         if hz == 24000:
-                            wait = lead.suggest(
+                            wait = reserve.suggest(
                                 (now - started) * 1000, len(pcm) * 1000 / hz
                             )
                     else:
@@ -262,7 +302,7 @@ class Audio:
                     )
                 if not cancelled():
                     if hz == 24000:
-                        lead.finish(longest)
+                        reserve.finish(longest)
                     if last:
                         self.emit({"event": "finished", "token": token})
             except Exception as e:  # noqa: BLE001 - allow a fresh request
