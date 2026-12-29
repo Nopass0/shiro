@@ -3,12 +3,13 @@
 from __future__ import annotations
 
 import base64
+import hashlib
 import json
 import re
 import struct
 import sys
 from collections import Counter
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 
 import cv2
@@ -26,6 +27,7 @@ class Caption:
     confidence: float
     variants: tuple = ()
     checked: bool = False
+    bounds: tuple = ()
 
 
 def squares(gray):
@@ -572,11 +574,112 @@ class Choice:
             )
         return [
             Caption(
-                *entry.point, entry.text, entry.confidence, checked=bool(entry.checked)
+                *entry.point,
+                entry.text,
+                entry.confidence,
+                checked=bool(entry.checked),
+                bounds=tuple(
+                    round(v * n)
+                    for v, n in zip(entry.box, frame.shape[:2][::-1] * 2, strict=True)
+                ),
             )
             for entry in self.address.scan(frame)
             if entry.checked is not None
         ]
+
+    def reread(self, frame, options, cache=None):
+        """Вторая попытка по штрихам текста без изменения центров и состояния.
+
+        Сглаживание, разные размеры и ширины помогают на шрифтах с засечками
+        при низком разрешении GDI. Цифры и единицы сохраняем строго, ждём
+        одинакового прочтения как минимум на двух проекциях. В кэше одной
+        задачи остаётся только ключ участка и короткие результаты OCR.
+        """
+        from shira.window_address import _reading_box
+        from shira.window_box import Box
+
+        if self.address is None or not 1 <= len(options) <= 16:
+            return options
+        if cache is None:
+            cache = {}
+        gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
+        pending = {}
+        keys = []
+        for row in options:
+            key = None
+            if row.bounds:
+                mark = Box(*row.bounds, "check", row.checked, row.confidence)
+                rect = _reading_box(gray, mark, frame)
+                if rect:
+                    x, y, r, b = rect
+                    crop = gray[y:b, x:r]
+                    if 4 <= r - x <= 430 and 6 <= b - y <= 64:
+                        key = (crop.shape, hashlib.blake2s(crop.tobytes()).digest())
+                        if key not in cache:
+                            tone = int(np.median(crop[0]))
+                            pending[key] = cv2.copyMakeBorder(
+                                crop, 3, 3, 3, 3, cv2.BORDER_CONSTANT, value=tone
+                            )
+            keys.append(key)
+        if pending:
+            readings = {k: [] for k in pending}
+            # Разные масштабы по горизонтали различают даже короткие
+            # примыкающие штрихи. Тот же CTC работает без словаря ответов.
+            views = (
+                (1.5, 27, 0.75),
+                (1.7, 23, 0.5),
+                (1.4, 19, 0),
+                (1.8, 19, 0.6),
+                (1.6, 27, 1),
+                (2, 22, 1),
+                (1.4, 25, 0.6),
+                (1.8, 19, 0),
+                (1.4, 19, 0.5),
+                (1.8, 25, 1),
+            )
+            for width, height, blur in views:
+                strips, boxes, left = [], [], 0
+                for crop in pending.values():
+                    sample = cv2.resize(crop, None, fx=width, fy=2)
+                    if blur:
+                        sample = cv2.GaussianBlur(sample, (5, 5), blur)
+                    strips.append(sample)
+                    h, w = sample.shape
+                    boxes.append((left, 0, left + w, h))
+                    left += w
+                canvas = np.zeros((max(im.shape[0] for im in strips), left), np.uint8)
+                for (x, _, r, b), patch in zip(boxes, strips, strict=True):
+                    canvas[:b, x:r] = patch
+                result = self.address.ocr._read(
+                    canvas, boxes, lambda: False, height=height
+                )
+                for k, (label, score) in zip(pending, result, strict=True):
+                    if label and score >= 0.82:
+                        readings[k].append((label, score))
+            if len(cache) + len(readings) > 40:
+                cache.clear()
+            for k, tally in readings.items():
+                votes = Counter(Word.parse(label).look for label, _ in tally)
+                cache[k] = tuple(
+                    dict.fromkeys(
+                        (label, score)
+                        for label, score in tally
+                        if votes[Word.parse(label).look] >= 2
+                    )
+                )
+        enriched = []
+        for row, key in zip(options, keys, strict=True):
+
+            def suffix(s):
+                return "".join(ch for ch in s if ch.isdigit() or ch in "₽$€%№")
+
+            variants = tuple(
+                (word, prob)
+                for word, prob in cache.get(key, ())
+                if suffix(word) == suffix(row.label)
+            )
+            enriched.append(replace(row, variants=variants))
+        return enriched
 
     def choose(self, frame, command):
         if self.address is not None:
@@ -584,6 +687,8 @@ class Choice:
             result = self.policy.choose(candidates, command)
             if any(c.checked for c in candidates):
                 return {"reason": "query", "hits": []}
+            if result["reason"] == "missing":
+                result = self.policy.choose(self.reread(frame, candidates), command)
             if result["reason"] not in ("missing", "empty"):
                 return result
         # Обратная совместимость со сборками без распознавания состояний

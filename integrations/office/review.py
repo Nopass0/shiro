@@ -83,17 +83,22 @@ class Review:
         self.command = command
         self.targets = None
         self.moves = {}
+        self.cache = {}
 
     def next(self, frame):
-        options = self.model.scan(without_focus(frame))
+        frame = without_focus(frame)
+        options = self.model.scan(frame)
         reply = self.model.policy.choose(options, self.command)
+        if reply["reason"] == "missing" and hasattr(self.model, "reread"):
+            options = self.model.reread(frame, options, self.cache)
+            reply = self.model.policy.choose(options, self.command)
         if reply["reason"] != "ok":
             return Step(reply["reason"])
         by_point = {(c.x, c.y): c for c in options}
         if len(by_point) != len(options):
             return Step("ambiguous")
         chosen = [by_point[h["x"], h["y"]] for h in reply["hits"]]
-        labels = tuple(Word.parse(unit(c.label)).look for c in chosen)
+        labels = tuple(Word.parse(unit(h["label"])).look for h in reply["hits"])
         if not labels or len(set(labels)) != len(labels):
             return Step("ambiguous")
         targets = frozenset(labels)
@@ -108,10 +113,10 @@ class Review:
         if any(c.checked and c not in chosen for c in options):
             return Step("unexpected")
         marks = sum(c.checked for c in chosen)
-        for label, c in zip(labels, chosen, strict=True):
+        for label, c, hit in zip(labels, chosen, reply["hits"], strict=True):
             if not c.checked:
                 self.moves[label] = self.moves.get(label, 0) + 1
                 if self.moves[label] > 2:
                     return Step("stalled")
-                return Step("click", c.x, c.y, c.label, marks)
+                return Step("click", c.x, c.y, hit["label"], marks)
         return Step("done", checked=marks)

@@ -119,3 +119,70 @@ def test_weights_not_an_empty_placeholder():
     assert len(policy.weights) == 8
     for array in policy.weights.values():
         assert array.shape and np.isfinite(array).all() and np.any(array)
+
+
+def test_accept_new_inflections_and_distinct_suffix_numbers(model):
+    rows = [
+        box("Фаза 1", 100),
+        box("Фаза 2", 140),
+        box("Фаза 3", 180),
+        box("Сумма", 220),
+    ]
+    assert targets(model.policy.choose(rows, "Нужна фаза 2, не фаза 3")) == {(42, 140)}
+    assert targets(model.policy.choose(rows, "Сумма не нужна, фаза 1 нужна")) == {
+        (42, 100)
+    }
+    assert targets(model.policy.choose(rows, "Хочу сумму, не фаза 1")) == {(42, 220)}
+    assert not targets(model.policy.choose(rows, "Мне нужна фаза 4"))
+
+
+def test_review_follows_reordering_retries_reset_and_does_not_undo_marks(model):
+    from types import SimpleNamespace
+
+    from integrations.office.review import Review
+
+    first = Caption(36, 40, "Ремонт", 0.98)
+    second = Caption(34, 60, "Касса", 0.98)
+    moved = Caption(18, 89, "Ремонт", 0.98)
+    checked = Caption(18, 89, "Ремонт", 0.98, checked=True)
+    complete = Caption(34, 60, "Касса", 0.98, checked=True)
+    view = [first, second]
+    vision = SimpleNamespace(scan=lambda _image: view, policy=model.policy)
+    frame = np.full((144, 240, 3), 228, np.uint8)
+    task = Review(vision, "Сверь ремонт и кассу")
+    assert task.next(frame).x == 36
+    view[:] = [second, moved]
+    assert task.next(frame).x == 18
+    view[:] = [second, checked]
+    assert task.next(frame).y == 60
+    view[:] = [complete, checked]
+    assert task.next(frame).state == "done"
+    assert Review(vision, "Сверь ремонт и кассу").next(frame).state == "already_set"
+    view[:] = [first, second]
+    repeated = Review(vision, "Сверь ремонт и кассу")
+    assert [repeated.next(frame).state for _ in range(3)] == [
+        "click",
+        "click",
+        "stalled",
+    ]
+    changed = Review(vision, "Сверь ремонт и кассу")
+    assert changed.next(frame).state == "click"
+    view.append(Caption(11, 71, "Премия", 0.99, checked=True))
+    assert changed.next(frame).state == "unexpected"
+
+
+@pytest.mark.parametrize("offset", [0, 1])
+def test_focus_xor_removes_only_alternating_pixels_and_preserves_ink(offset):
+    from integrations.office.review import without_focus
+
+    original = np.full((63, 132, 3), 243, np.uint8)
+    original[17:31, 44:47] = 22
+    image = original.copy()
+    yy, xx = np.indices(image.shape[:2])
+    border = (((xx == 20) | (xx == 96)) & (yy >= 8) & (yy <= 29)) | (
+        ((yy == 8) | (yy == 29)) & (xx >= 20) & (xx <= 96)
+    )
+    image[border & ((xx + yy) % 2 == offset)] ^= 255
+    assert np.array_equal(without_focus(image), original)
+    assert np.array_equal(without_focus(original), original)
+    assert not np.array_equal(original, image)
