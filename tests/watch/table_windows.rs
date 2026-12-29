@@ -137,6 +137,46 @@ fn wait_for_proof(ctx: &Context, feed: &mut Watch, win: &Target, worker: &Worker
     }
 }
 
+// This fixture converts a captioned window to a borderless one before
+// publishing the title. Windows may briefly composite the old non-client
+// offset into the new dimensions. A ready test window has its shaded list
+// header flush with the top from the first pixel row. Wait only during setup,
+// before creating a session. Never refresh a proof to excuse a later change.
+fn ready_table(win: &Target, out: &Path, id: &str) -> (Frame, u32) {
+    let start = Instant::now();
+    let mut skipped = 0;
+    loop {
+        let frame = watch_capture(win, &Halt::default()).unwrap();
+        let width = frame.rgb.width() as usize;
+        let shaded = frame
+            .rgb
+            .rows()
+            .next()
+            .unwrap()
+            .filter(|px| px.0.iter().all(|c| *c < 250))
+            .count();
+        if shaded * 2 > width {
+            std::thread::sleep(Duration::from_millis(45));
+            let settled = watch_capture(win, &Halt::default()).unwrap();
+            if frame.unchanged_client(&settled) {
+                return (settled, skipped);
+            }
+        }
+        if skipped == 0 {
+            frame
+                .rgb
+                .save(out.join(format!("{id}-initial-before.png")))
+                .unwrap();
+        }
+        skipped += 1;
+        assert!(
+            start.elapsed() < Duration::from_secs(2),
+            "fixture did not settle"
+        );
+        std::thread::sleep(Duration::from_millis(30));
+    }
+}
+
 fn run_table(
     ctx: &Context,
     feed: &mut Watch,
@@ -177,7 +217,8 @@ fn run_table(
     feed.permit = true;
     // Independent capture of this synthetic window only. Keep for diagnostics
     // even when a safety gate correctly declines a later operation.
-    let before = watch_capture(&win, &Halt::default()).unwrap();
+    let (before, skipped) = ready_table(&win, out, &format!("{prefix}-{page}"));
+    eprintln!("Fixture setup {page} skipped {skipped} unready frames");
     before
         .rgb
         .save(out.join(format!("{prefix}-{page}-before.png")))
@@ -202,7 +243,14 @@ fn run_table(
     let s = feed.session.as_ref().unwrap();
     assert!(s.manual() && s.review.is_none());
     let proof = s.evidence.as_ref().unwrap();
-    assert!(before.unchanged_client(&proof.image));
+    if !before.unchanged_client(&proof.image) {
+        proof
+            .image
+            .rgb
+            .save(out.join(format!("{prefix}-{page}-changed-before.png")))
+            .unwrap();
+        panic!("fixture changed after setup, cancelled before input");
+    }
     let preview_ocr = proof.ocr_ms;
     // F10 must be inert on both a hint and an initial mismatch.
     feed.approve(Instant::now(), Some(worker));
@@ -245,7 +293,14 @@ fn run_table(
     let Answer::Found(hit) = &proof.answer else {
         return refused(feed, "unconfirmed");
     };
-    assert!(before.unchanged_client(&proof.image));
+    if !before.unchanged_client(&proof.image) {
+        proof
+            .image
+            .rgb
+            .save(out.join(format!("{prefix}-{page}-changed-before.png")))
+            .unwrap();
+        panic!("fixture changed after setup, cancelled before input");
+    }
     let fields = hit.compared.expect("expected date and amount");
     assert_eq!(proof.fields, Some(fields));
     let boxes = [hit.bounds, fields[0], fields[1]];
@@ -295,7 +350,7 @@ fn run_table(
         .save(out.join(format!("{prefix}-{page}-after.png")))
         .unwrap();
     let acknowledged = feed.note.contains("Вижу выделенную строку.");
-    let mut result = json!({"page":page,"preview_ms":preview,"preview_ocr_ms":preview_ocr,
+    let mut result = json!({"page":page,"setup_skipped":skipped,"preview_ms":preview,"preview_ocr_ms":preview_ocr,
         "verified_ms":verified,"verify_ocr_ms":verify_ocr,"approval_ms":press,
         "completion_ms":sent,"observed_ms":observed,"boxes":boxes,"confidence":score,
         "clicks":status >> 8,"events":samples,"changed_label_fraction":delta,
