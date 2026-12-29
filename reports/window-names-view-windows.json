@@ -1,0 +1,76 @@
+{
+  "renderer": "Windows",
+  "split": "test",
+  "sha256": "366828a8a6c0d60333b4d24d51a4458c70432976adc3974fe3d50344c5f8ecff",
+  "results": {
+    "correct": 57,
+    "missed": 15,
+    "absent": 96,
+    "wrong": 0,
+    "n": 168,
+    "complete": 19,
+    "series": 24,
+    "protected": 0,
+    "monochrome": 168,
+    "p50_ms": 103.03,
+    "p95_ms": 175.67,
+    "by_step": {
+      "initial": {
+        "correct": 19,
+        "missed": 5,
+        "absent": 0,
+        "wrong": 0
+      },
+      "moved": {
+        "correct": 19,
+        "missed": 5,
+        "absent": 0,
+        "wrong": 0
+      },
+      "duplicate": {
+        "correct": 0,
+        "missed": 0,
+        "absent": 24,
+        "wrong": 0
+      },
+      "digit": {
+        "correct": 0,
+        "missed": 0,
+        "absent": 24,
+        "wrong": 0
+      },
+      "word": {
+        "correct": 0,
+        "missed": 0,
+        "absent": 24,
+        "wrong": 0
+      },
+      "restored": {
+        "correct": 19,
+        "missed": 5,
+        "absent": 0,
+        "wrong": 0
+      },
+      "away": {
+        "correct": 0,
+        "missed": 0,
+        "absent": 24,
+        "wrong": 0
+      }
+    },
+    "by_language": {
+      "ru": {
+        "correct": 30,
+        "missed": 6,
+        "absent": 48,
+        "wrong": 0
+      },
+      "en": {
+        "correct": 27,
+        "missed": 9,
+        "absent": 48,
+        "wrong": 0
+      }
+    }
+  }
+}
