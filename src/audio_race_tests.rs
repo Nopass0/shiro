@@ -29,6 +29,7 @@ fn stream(
     near: Vec<i16>,
     clock: Instant,
     echo_gain: f32,
+    followup: Option<Vec<i16>>,
 ) -> (Vec<[i16; 2]>, Value) {
     let mut rec = Recorder::new(48000, false, s.clone(), packets(&s, sender));
     let mut out = [0f32; TICK];
@@ -40,6 +41,7 @@ fn stream(
     let mut hold = false;
     let mut peak = Duration::ZERO;
     let mut start = vec![];
+    let mut trigger = None;
     let mut last = None;
     let mut late = 0;
     let mut tardy = Vec::with_capacity(near.len() / 128);
@@ -64,11 +66,26 @@ fn stream(
             }
             last = Some(tick);
         }
+        // The second *input* follows the client's first audible playback.
+        // Never reveal its transcript, or even its time, to either worker.
+        if followup.is_some() && trigger.is_none() && (!start.is_empty() || tick >= 1875) {
+            trigger = Some(tick + 48);
+        }
+        let start_at = trigger.map(|n| n * 128).unwrap_or(usize::MAX);
         for (i, &v) in out.iter().enumerate() {
             let t = tick * TICK + i;
             let read = |n| history[(t + 8192 - n) % 8192];
             let echo = echo_gain * (read(3120) + 0.29 * read(3432) - 0.125 * read(4416));
-            let x = near[t / 3];
+            let at = t / 3;
+            let x = if at < start_at {
+                near[at]
+            } else {
+                followup
+                    .as_deref()
+                    .and_then(|q| q.get(at - start_at))
+                    .copied()
+                    .unwrap_or_default()
+            };
             random = random.wrapping_mul(1664525).wrapping_add(1013904223);
             let noise = ((random >> 16) as i32 - 32768) as f32 * 2.6e-8;
             history[t % 8192] = v;
@@ -81,7 +98,7 @@ fn stream(
         mix,
         json!({"callback_late_ms":tardy,"callback_cost_ms":cost,"late_callbacks":late,"peak_late_ms":ms(peak),"held":held_at,
                 "active_audio_ms":start,"last_audio_ms":last.map(|t|(t+1)*8),
-                "echo_coefficient":echo_gain}),
+                "echo_coefficient":echo_gain,"second_packet_ms":trigger.map(|n|n*8)}),
     )
 }
 
@@ -188,7 +205,7 @@ fn race_voice_live() {
         }
     }
     let origin = Instant::now() + Duration::from_millis(30);
-    let io = thread::spawn(move || stream(sound, sender, near, origin, gain));
+    let io = thread::spawn(move || stream(sound, sender, near, origin, gain, None));
     let mut peak = Duration::ZERO;
     realtime(0, origin, &mut peak);
     app.ask("Ши́ро, запусти слалом", false);
@@ -298,4 +315,124 @@ fn race_voice_live() {
         assert!(!app.voxel.active() && app.voxel.brief()[0] < 6);
         assert_eq!(app.voxel.test_race_stats()[4], 0);
     }
+}
+
+/// Two real client workers, a timed microphone signal, and the regular chat tab.
+/// Capture textures on the UI thread and encode images *after* playout.
+#[test]
+#[ignore = "requires voice, hearing, GGUF, and benchmark/near-end fixtures"]
+fn conversation_live() {
+    assert_eq!(std::env::var("SHIRO_LAB_PLAYBACK").as_deref(), Ok("1"));
+    let root = std::env::var_os("SHIRO_AUDIO_LAB_ROOT")
+        .map(PathBuf::from)
+        .unwrap_or_else(|| std::env::current_dir().unwrap());
+    let case = std::env::var("SHIRO_MIC_DEMO").unwrap();
+    assert!(matches!(case.as_str(), "caption" | "interrupt"));
+    let dest = std::env::var_os("SHIRO_CHAT_OUTPUT")
+        .map(PathBuf::from)
+        .unwrap_or_else(|| Path::new("runs/race-audio").join(&case));
+    fs::create_dir_all(&dest).unwrap();
+    let mut near = microphone(Path::new("runs/race-audio"), &case);
+    let followup = if case == "interrupt" {
+        let metadata: Value =
+            serde_json::from_slice(&fs::read("runs/race-audio/interrupt.json").unwrap()).unwrap();
+        let time = metadata["items"][1]["t_ms"].as_u64().unwrap() as usize;
+        assert!((5200..=11000).contains(&time) && time * 16 < near.len());
+        let samples = near.split_off(time * 16);
+        near.resize(16 * 22000, 0);
+        Some(samples)
+    } else {
+        None
+    };
+    let total_ms = near.len() / 16;
+    let (ctx, mut app) = fixture(Page::Chat);
+    let sound = app.sound.clone();
+    let t_init = Instant::now();
+    let engine = Worker::open(&root, true, Some(sound.hook()), ctx.clone()).unwrap();
+    let worker = Worker::open(&root, false, None, ctx.clone()).unwrap();
+    assert!(engine.send(json!({"cmd":"warm"})));
+    let speaker = wait_for(&engine, "speaker");
+    assert_eq!(speaker["rate"], 24000);
+    setup(&engine, &sound, 1);
+    let ready = wait_for(&worker, "ready");
+    let cold = ms(t_init.elapsed());
+    app.root = root;
+    app.state.mood = ready["mood"].clone();
+    app.state.generation = 1;
+    app.state.token = 1;
+    app.state.mic = true;
+    app.state.input_ready = true;
+    app.state.talk = true;
+    app.state.lab_playout = true;
+    app.state.practice_speak = true;
+    let sender = engine.sender.clone();
+    app.engine = Some(engine);
+    app.worker = Some(worker);
+    assert!(app.post(json!({"cmd":"inputs","mic":true,"system":false})));
+
+    let viewport = egui::vec2(W as f32, H as f32);
+    let mut frames = vec![];
+    for _ in 0..2 {
+        frames.push((0, draw(&ctx, &mut app, viewport, vec![])));
+    }
+    let warm = Instant::now();
+    while warm.elapsed() < Duration::from_secs(5) {
+        app.tick();
+        thread::sleep(Duration::from_millis(16));
+    }
+    assert!(app.state.lines.is_empty());
+    let origin = Instant::now() + Duration::from_millis(30);
+    let io = thread::spawn(move || stream(sound, sender, near, origin, 0.09, followup));
+    let mut next = 100;
+    let mut log = vec![];
+    let mut seen = Value::Null;
+    let mut answered = 0;
+    let mut requests = 0;
+    let mut results = Vec::new();
+    let mut peak = Duration::ZERO;
+    realtime(0, origin, &mut peak);
+    while origin.elapsed().as_millis() < total_ms as u128 {
+        app.tick();
+        let t = origin.elapsed().as_millis() as usize;
+        let st = &app.state;
+        let state = json!({"partial":st.partial,"busy":st.busy,"status":st.status,
+            "spoken":st.spoken,"warning":st.warning,"prefill":st.prefill_turn,
+            "lines":st.lines.len(),"token":st.token});
+        if seen != state {
+            log.push(json!({"ms":t,"state":state}));
+            seen = state;
+        }
+        let users = st.lines.iter().filter(|line| line.user).count();
+        requests = requests.max(users);
+        if st.lines.len() - users > answered {
+            answered = st.lines.len() - users;
+            results.push(json!({"ms":t,"stats":st.result["stats"],"route":st.result["route"],"status":st.result["status"]}));
+        }
+        assert_ne!(st.result["status"], "confirm");
+        if t >= next {
+            frames.push((t, draw(&ctx, &mut app, viewport, vec![])));
+            next = t + 240;
+        }
+        thread::sleep(Duration::from_millis(4));
+    }
+    let (mix, callbacks) = io.join().unwrap();
+    save_recording(&dest, &mix);
+    let lines = app
+        .state
+        .lines
+        .iter()
+        .map(|line| json!({"user":line.user,"text":line.body,"info":line.info}))
+        .collect::<Vec<_>>();
+    let data = json!({"case":case,"total_ms":total_ms,"events":log,"cold_ms":cold,"warmup_ms":5000,"callbacks":callbacks,"answers":results,"lines":lines});
+    fs::write(dest.join("result.json"), serde_json::to_vec(&data).unwrap()).unwrap();
+    println!("{} {}", data["lines"], data["answers"]);
+    let warning = app.state.warning.clone();
+    drop(app);
+    if std::env::var("SHIRO_CHAT_IMAGES").as_deref() != Ok("0") {
+        screenshots(&ctx, frames, &dest);
+    }
+    assert!(warning.is_empty(), "{warning}");
+    assert!(requests >= if case == "interrupt" { 2 } else { 1 });
+    assert!(answered >= 1);
+    assert!(callbacks["last_audio_ms"].is_number());
 }

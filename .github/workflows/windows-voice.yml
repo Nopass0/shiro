@@ -133,6 +133,27 @@ jobs:
             }
           }
           if ($failures.Count) { throw "Unable to finish before timeout in $($failures -join ', ')" }
+      - name: Capture free chat and a mid-sentence change of task
+        if: inputs.conversation && !cancelled()
+        env:
+          SHIRO_LAB_PLAYBACK: '1'
+          CARGO_PROFILE_TEST_DEBUG: '0'
+          CARGO_INCREMENTAL: '0'
+        run: |
+          & .\.venv\Scripts\python.exe -B -m bench.race_demo --online --chat
+          if ($LASTEXITCODE -ne 0) { throw 'Unable to prepare free chat stimuli' }
+          $failures = @()
+          foreach ($key in @("caption", "interrupt")) {
+            $env:SHIRO_MIC_DEMO = $key
+            cargo --config 'profile.test.package.shiro.opt-level=2' test --quiet --locked --bin shiro conversation_live -- --ignored --nocapture --test-threads=1
+            if ($LASTEXITCODE -ne 0) { $failures += $key }
+            $out = New-Item -ItemType Directory "staging/voice/race/$key"
+            Copy-Item "runs/race-audio/$key.json" "$out/input.json"
+            if (Test-Path "runs/race-audio/$key/result.json") {
+              Copy-Item "runs/race-audio/$key/*" $out
+            }
+          }
+          if ($failures.Count) { throw "Chat failed in $($failures -join ', ')" }
       - name: Export timings and synthesised audio
         if: always()
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f

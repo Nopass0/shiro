@@ -13,6 +13,14 @@ import numpy as np
 from bench.race_speech import speaker, synth
 from bench.room import onset
 
+CHAT = {
+    "caption": [(544, "Как написать короткое поздравление для лучшего друга?")],
+    "interrupt": [
+        (544, "Расскажи мне забавную историю про двух котят и клубок."),
+        (7936, "Сколько будет тридцать семь плюс восемнадцать?"),
+    ],
+}
+
 CASES = {
     "sum": [
         (544, "Сколько будет тридцать семь плюс восемнадцать?"),
@@ -34,12 +42,12 @@ CASES = {
 }
 
 
-def run(folder, models, online=False, name="denis", rate=1.0):
+def run(folder, models, online=False, name="denis", rate=1.0, chat=False):
     from hashlib import sha256
 
     net = speaker(models, name, online)
     folder.mkdir(exist_ok=True, parents=True)
-    for key, items in CASES.items():
+    for key, items in (CHAT if chat else CASES).items():
         t_ms = 14336 if key != "stop" else 9152
         mic = np.zeros(16 * t_ms, "<i2")
         marks = []
@@ -91,7 +99,11 @@ if __name__ == "__main__":
     p.add_argument("--models", type=Path, default=Path("data/raw/piper"))
     p.add_argument("--dest", type=Path, default=Path("runs/race-audio"))
     p.add_argument("--online", action="store_true")
-    p.add_argument("--speaker", default="denis")
+    p.add_argument(
+        "--chat", action="store_true", help="Only prepare the two free chat probes"
+    )
+    p.add_argument("--speaker")
     p.add_argument("--rate", type=float, default=1.0)
     a = p.parse_args()
-    run(a.dest, a.models, a.online, a.speaker, a.rate)
+    voice = a.speaker or ("dmitri" if a.chat else "denis")
+    run(a.dest, a.models, a.online, voice, a.rate, a.chat)
