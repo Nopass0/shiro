@@ -108,6 +108,7 @@ def run(args):
     if {canonical(t) for t in supplements} & {canonical(p[3]) for p in prompts}:
         raise ValueError("supplement overlaps evaluation")
     v = active(args.base, args.models)
+    v.questions = False
     profile = InitialClusters.load(args.models / "voice_clusters.npz", v.identity)
     if profile is None:
         raise ValueError("missing cluster profile")

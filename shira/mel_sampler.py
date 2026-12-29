@@ -121,6 +121,7 @@ class DesktopVoice:
         diction=True,
         word_release=True,
         clusters=True,
+        questions=True,
     ):
         front = ArticulatedFront if articulation else RussianFront
         self.front = front(base / "accent.bin")
@@ -151,6 +152,7 @@ class DesktopVoice:
         )
         self.breaths = bool(breaths)
         self.connected = bool(connected)
+        self.questions = bool(questions)
         self.fluent = bool(fluent)
         self.diction = (
             Diction.load(base / "voice_diction.npz", self.identity)
@@ -290,6 +292,18 @@ class DesktopVoice:
             diction=self.diction,
             word_release=self.word_release,
             clusters=self.clusters,
+            questions=(
+                self.questions
+                and not marked
+                and self.clusters is not None
+                and self.expression is not None
+                and self.identity == mel_emphasis.SOURCE
+                and (
+                    mode != "auto"
+                    or not isinstance(expression, dict)
+                    or expression.get("nuance", True) is True
+                )
+            ),
             marked=marked,
             automatic=automatic,
             acting_code=acting_code,

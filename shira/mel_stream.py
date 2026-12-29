@@ -7,7 +7,7 @@ import operator
 
 import numpy as np
 
-from . import mel_emphasis
+from . import mel_emphasis, mel_questions
 from .articulation import lead, margins
 from .mel import Synth, durations, letters, segment, stretch
 from .mel_dialogue import mix_pause, release
@@ -179,6 +179,12 @@ class StreamingSynth(Synth):
             spans = margins(text, spans, gap=self.settings.get("onset_gap", 3))
         if dialogue is not None:
             plain = text.replace("+", "")
+            question = (
+                clusters is not None
+                and self.settings.get("questions", False)
+                and style in mel_questions.MODES
+                and "?" in plain
+            )
             following = self.settings.get("following", False)
             reactions = self.settings.get("reactions")
             cue = self.settings.get("cue")
@@ -204,6 +210,10 @@ class StreamingSynth(Synth):
             spans = release(plain, spans, self.settings["rate"], following=following)
             if connected:
                 spans = shorten(plain, original, spans, self.settings["rate"])
+            if question:
+                spans = mel_questions.cadence(
+                    plain, spans, self.settings["rate"], style
+                )
             if self.settings.get("marked"):
                 spans = mel_emphasis.timing(
                     style, plain, hints, spans, self.settings["rate"]
@@ -239,6 +249,10 @@ class StreamingSynth(Synth):
             elif automatic:
                 cond, prior = automatic.adjust(
                     plain, spans, cond, prior, dialogue, style
+                )
+            if question:
+                cond, prior = mel_questions.adjust(
+                    style, plain, hints, spans, cond, prior, dialogue
                 )
             pause = (
                 dialogue.pause(plain, spans, style)
