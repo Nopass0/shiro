@@ -20,7 +20,7 @@ import subprocess
 import tempfile
 import time
 from collections import defaultdict
-from dataclasses import dataclass
+from dataclasses import asdict, dataclass
 from pathlib import Path
 
 import cv2
@@ -131,7 +131,7 @@ def missing(ru, split):
     )
 
 
-def pages(root):
+def pages(root, diagnostics=None):
     grouped = defaultdict(list)
     for line in (root / "controls.tsv").read_text(encoding="utf-8").splitlines():
         k, j, kind, text, *rect = line.split("\t")
@@ -141,15 +141,39 @@ def pages(root):
         frame = cv2.imdecode(
             np.fromfile(root / f"frame{page:03d}.bmp", dtype=np.uint8), cv2.IMREAD_COLOR
         )
-        if frame is None or frame.std() < 3:
-            raise ValueError(
-                "No usable fixture pixels. Check window station or display."
-            )
-        h, w = frame.shape[:2]
+        h, w = frame.shape[:2] if frame is not None else (0, 0)
+        invalid = []
         for task in tasks:
             l, t, r, b = task.box
             if not (0 <= l < r <= w and 0 <= t < b <= h):
-                raise ValueError("Bad control bounds")
+                invalid.append(task.index)
+        error = ""
+        if frame is None or frame.std() < 3:
+            error = f"No usable fixture pixels on page {page} ({w}x{h})"
+        elif invalid:
+            details = ", ".join(
+                f"{t.kind}[{t.index}]={t.box}" for t in tasks if t.index in invalid
+            )
+            error = f"Bad control bounds on page {page} ({w}x{h}): {details}"
+        # Export only this fixture's own PrintWindow client, even when all
+        # geometry checks fail before either scorer has seen any screenshot.
+        if diagnostics is not None and (page == 0 or error):
+            filename = "invalid" if error else "sample"
+            if frame is not None:
+                cv2.imencode(".png", frame)[1].tofile(diagnostics / f"{filename}.png")
+            metadata = {
+                "page": page,
+                "width": w,
+                "height": h,
+                "error": error,
+                "invalid_indices": invalid,
+                "controls": [asdict(t) for t in tasks],
+            }
+            (diagnostics / f"{filename}.json").write_text(
+                json.dumps(metadata, indent=2) + "\n", encoding="utf-8"
+            )
+        if error:
+            raise ValueError(error)
         yield frame, tasks
 
 
@@ -254,7 +278,7 @@ def assess(exe, root, split, n, out, auxiliary, save_examples):
     clicks = []
     times = defaultdict(list)
     negatives = false_accept = 0
-    for frame, tasks in pages(root):
+    for frame, tasks in pages(root, out if save_examples and not auxiliary else None):
         engine.clear()
         pixel_id = hashlib.sha256(frame).hexdigest()
         seen = set()

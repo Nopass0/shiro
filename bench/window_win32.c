@@ -18,7 +18,7 @@
 enum { MAX_ITEMS = 96, MAX_REPLAYS = 1600 };
 typedef struct {
   HWND handle;
-  int id;
+  int id, tool;
   const char *role;
   const WCHAR *name;
   RECT rect;
@@ -123,6 +123,15 @@ static void pump(void) {
   GdiFlush();
 }
 static LRESULT CALLBACK handle(HWND hwnd, UINT type, WPARAM w, LPARAM l) {
+  if (type == WM_GETMINMAXINFO) {
+    /* PrintWindow also supports offscreen client pixels on a 1024x768
+     * Windows runner. Override the desktop-sized default tracking limit
+     * for this non-resizable test window only. */
+    MINMAXINFO *bounds = (MINMAXINFO *)l;
+    bounds->ptMaxTrackSize.x = 1600;
+    bounds->ptMaxTrackSize.y = 1100;
+    return 0;
+  }
   if (type == WM_COMMAND) {
     if (HIWORD(w) == BN_CLICKED)
       last_command = LOWORD(w);
@@ -162,14 +171,37 @@ static void mark(HWND child, int id, int tool, const char *role,
   item->id = id;
   item->role = role;
   item->name = name;
-  if (tool) {
-    if (!SendMessageW(child, TB_GETRECT, id, (LPARAM)&item->rect))
-      fail("toolbar rectangle");
-    MapWindowPoints(child, window, (POINT *)&item->rect, 2);
-  } else {
-    if (!GetWindowRect(child, &item->rect))
-      fail("control rectangle");
-    MapWindowPoints(NULL, window, (POINT *)&item->rect, 2);
+  item->tool = tool;
+}
+
+static void measure(int page) {
+  RECT client;
+  if (!GetClientRect(window, &client))
+    fail("client rectangle");
+  for (int j = 0; j < nitems; ++j) {
+    Item *item = &items[j];
+    HWND child = item->handle;
+    RECT box = {0};
+    if (item->tool) {
+      int pos = (int)SendMessageW(child, TB_COMMANDTOINDEX, item->id, 0);
+      if (pos < 0 || !SendMessageW(child, TB_GETITEMRECT, pos, (LPARAM)&box))
+        fail("toolbar item rectangle");
+      MapWindowPoints(child, window, (POINT *)&box, 2);
+    } else {
+      if (!GetWindowRect(child, &box))
+        fail("control rectangle");
+      MapWindowPoints(HWND_DESKTOP, window, (POINT *)&box, 2);
+    }
+    item->rect = box;
+    if (box.left < 0 || box.top < 0 || box.right > client.right ||
+        box.bottom > client.bottom || box.left >= box.right ||
+        box.top >= box.bottom) {
+      fprintf(stderr,
+              "fixture: page=%d, role=%s, id=%d, rect=(%ld,%ld,%ld,%ld), "
+              "client=%ldx%ld\n",
+              page, item->role, item->id, box.left, box.top, box.right,
+              box.bottom, client.right, client.bottom);
+    }
   }
 }
 static void button(const WCHAR *text, int x, int y, int w, int h, int id,
@@ -292,13 +324,29 @@ static void page(int split, int index) {
     fail("font");
   RECT rect = {0, 0, px(width), px(height)};
   DWORD style = WS_CAPTION | WS_SYSMENU | WS_CLIPCHILDREN;
-  AdjustWindowRectEx(&rect, style, 0, WS_EX_DLGMODALFRAME);
+  if (!AdjustWindowRectEx(&rect, style, 0, WS_EX_DLGMODALFRAME))
+    fail("adjust window");
   window = CreateWindowExW(WS_EX_DLGMODALFRAME, fixture_class,
                            L"Shiro Win32 fixture", style, 34, 30,
                            rect.right - rect.left, rect.bottom - rect.top, NULL,
                            NULL, instance, NULL);
   if (!window)
     fail("fixture");
+  /* A launcher can impose the initial position/size via STARTUPINFO. */
+  RECT client;
+  if (!GetClientRect(window, &client))
+    fail("first client rectangle");
+  if (client.right != px(width) || client.bottom != px(height)) {
+    RECT outer;
+    if (!GetWindowRect(window, &outer))
+      fail("parent rectangle");
+    if (!SetWindowPos(window, NULL, 0, 0,
+                      outer.right - outer.left + px(width) - client.right,
+                      outer.bottom - outer.top + px(height) - client.bottom,
+                      SWP_NOMOVE | SWP_NOZORDER | SWP_NOACTIVATE |
+                          SWP_NOSENDCHANGING))
+      fail("size window");
+  }
   nitems = 0;
   int ids[12];
   for (int j = 0; j < 12; j++)
@@ -339,6 +387,15 @@ static void page(int split, int index) {
   RedrawWindow(window, NULL, NULL,
                RDW_INVALIDATE | RDW_UPDATENOW | RDW_ALLCHILDREN | RDW_ERASE);
   pump();
+  if (!GetClientRect(window, &client))
+    fail("final client rectangle");
+  if (!index || client.right != px(width) || client.bottom != px(height))
+    fprintf(stderr,
+            "fixture: page=%d, display=%dx%d, expected=%dx%d, actual=%ldx%ld\n",
+            index, GetSystemMetrics(SM_CXSCREEN), GetSystemMetrics(SM_CYSCREEN),
+            px(width), px(height), client.right, client.bottom);
+  /* Native common controls can finalize sizes on the first WM_PAINT. */
+  measure(index);
 }
 
 static void capture(int index, int demo) {
