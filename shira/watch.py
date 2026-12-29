@@ -358,6 +358,32 @@ class Watch:
         self.index.clear()
         self.stream = None
         self.last = None
+        self._confirmed = None
+
+    def _verify(self, frame, checks, cancel):
+        """Reuse at most one exact OCR batch, never a click decision.
+
+        Recompute proposals, private-caption checks and ranking on every
+        changed frame. PP-OCR pads each crop and normalizes each batch to a
+        common width. Keep crop order, boundaries, inputs and context exact.
+        """
+        from .camera import confirmation_boxes
+
+        boxes = confirmation_boxes(frame, checks)
+        previous, self._confirmed = self._confirmed, None
+        # Avoid hashing arbitrarily large overlapping crops on noisy screens.
+        if sum((r - l) * (b - t) for l, t, r, b in boxes) > 512 * 1024:
+            return self.accurate(frame, checks, cancel), None
+        key = []
+        for part, box in zip(checks, boxes, strict=True):
+            check(cancel)
+            l, t, r, b = box
+            crop = np.ascontiguousarray(frame[t:b, l:r])
+            key.append((part, box, hashlib.blake2b(crop, digest_size=16).digest()))
+        if previous and previous[0] == key and time.monotonic() - previous[1] < 2.0:
+            return previous[2], previous
+        full = self.accurate(frame, checks, cancel)
+        return full, (key, time.monotonic(), full)
 
     def form_hint(self, frame, target, cancel, parts):
         result = verdict("На форме нет однозначного совпадения.")
@@ -523,14 +549,16 @@ class Watch:
         # labels. Require independent full-line recognition before arming F10.
         checks = proposals(parts, target)
         if not checks or len(checks) > 16:
+            self._confirmed = None
             return verdict("Не могу выделить одну подпись.")
-        full = self.accurate(frame, checks, cancel)
+        full, cache = self._verify(frame, checks, cancel)
         check(cancel)
         if private(full):
             self.reset()
             return verdict(
                 "Похоже на закрытые данные. Проверь окно вручную.", protected=True
             )
+        self._confirmed = cache
         full = captions(full)
         # Consider only independent boxes. Preserve the short box if the
         # second reader discards a leading non-text icon as decoration.

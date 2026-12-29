@@ -129,3 +129,99 @@ def test_same_name_twice_keeps_two_boxes_and_does_not_assume_uniqueness():
     short = sorted(boxes, key=lambda r: r[1])[:2]
     assert short[0][0] == short[1][0] and short[0][2] == short[1][2]
     assert short[0][3] < short[1][1]
+
+
+def test_second_reader_reuses_only_identical_padded_batch(monkeypatch):
+    from types import SimpleNamespace
+
+    from shira.watch import Watch
+
+    calls = []
+    clock = SimpleNamespace(now=0)
+    monkeypatch.setattr(
+        "shira.watch.time", SimpleNamespace(monotonic=lambda: clock.now)
+    )
+
+    def confirm(frame, checks, cancel):
+        calls.append(tuple(checks))
+        return [(*p[:4], p[4], 0.98) for p in checks]
+
+    watcher = Watch(Path("models"), confirm)
+    cam = np.full((100, 200, 3), 170, np.uint8)
+    line = (0.20, 0.20, 0.60, 0.32, "alpha", 0.96)
+    other = (0.20, 0.68, 0.60, 0.8, "alpha 7", 0.96)
+    parts = [line, other]
+
+    def check(count, changes=parts):
+        _, watcher._confirmed = watcher._verify(cam, changes, lambda: False)
+        assert len(calls) == count
+
+    check(1)
+    # Outside both crops. Preserve the batch but never extend its deadline.
+    cam[2, 198, 0] -= 25
+    clock.now = 1.99
+    check(1)
+    clock.now = 2.01
+    check(2)
+    # Adjacent pixels in the PP-OCR margin belong to the input.
+    cam[18, 58, 2] -= 1
+    check(3)
+    # Same pixels in a different order can change batch padding.
+    check(4, list(reversed(parts)))
+    check(5, parts[:1])
+    check(5, parts[:1])
+    check(6, [CompactSpan(line)])
+    watcher.reset()
+    assert watcher._confirmed is None
+    check(7, [CompactSpan(line)])
+    with pytest.raises(Cancelled):
+        watcher._verify(cam, [CompactSpan(line)], lambda: True)
+    assert watcher._confirmed is None
+
+
+def test_fresh_detections_veto_cached_exact_confirmations():
+    from types import SimpleNamespace
+
+    from shira.watch import Watch
+
+    frame = np.full((100, 200, 3), 174, np.uint8)
+    line = (0.20, 0.20, 0.60, 0.32, "alpha", 0.97)
+    second = (0.20, 0.50, 0.60, 0.62, "alpha", 0.96)
+    items, confirmations, ranks = [line], [], []
+
+    class IndexStub:
+        complete = True
+
+        def __call__(self, frame, cancel):
+            return list(items)
+
+        def clear(self):
+            pass
+
+    def full(frame, checks, cancel):
+        confirmations.append(len(checks))
+        return list(checks)
+
+    def rank(target, readings):
+        ranks.append(tuple(readings))
+        return [(1.0, item) for item in readings]
+
+    watcher = Watch(Path("models"), full)
+    watcher.index = IndexStub()
+    watcher.ranker = SimpleNamespace(rank=rank, threshold=0.8)
+
+    def verify(stream=3):
+        frame[4, 0, 1] += 1  # Changing background, unaffected candidate boxes.
+        return watcher.locate(frame, stream, "alpha")
+
+    assert verify()["safe"]
+    assert verify()["safe"]
+    assert confirmations == [1] and len(ranks) == 2
+    items.append(second)
+    assert not verify()["unique"] and confirmations == [1, 2]
+    items.pop()
+    assert verify()["safe"] and confirmations == [1, 2, 1]
+    assert verify(4)["safe"] and confirmations == [1, 2, 1, 1]
+    items.append((*second[:4], "Password", 0.96))
+    assert verify(4)["protected"]
+    assert watcher._confirmed is None and watcher.last is None

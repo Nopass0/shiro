@@ -1,0 +1,157 @@
+{
+  "purpose": "Check repeated exact-caption recognition with dynamic background and an appearing duplicate. Local synthetic data only. No generalization claim.",
+  "system": "One logical AMD EPYC 9V74 core, Linux x86-64. Repeated with Windows x64 embedded runtime in Wine. Win32 UI trials used software rendering.",
+  "client_before": "4ffe960",
+  "after": "Same client, changes restricted to shira/camera.py and shira/watch.py for the experiment.",
+  "portable_sha256sums": [
+    "1fe46a66521a39f190cfdedab26f271434dc1c2248e4743535988ad5ebc690dc",
+    "cf2da98c41d9aec63e8d05d8265e498bec2f7bccfeb5ce5f19b5379b2a7e9c42"
+  ],
+  "sha256": {
+    "shira/camera.py": "75dcaeb60c947e4fabedbc9cb3c36f83d88b0adea6fef578899b4c4f81513592",
+    "shira/watch.py": "73d417840d215f5d1ca4bbcf534001ead046adc59d88973fae19056a8a8dca78",
+    "data/window-row/blink-0.png": "3a0af383717b450343be17dc988b69d758413a3ec7050ebcd251e1b222b01a0b",
+    "data/window-row/blink-1.png": "17134d7cfc501847b6dcf67921a2e0d9f1ab6842efc9987bae99682558bbda2e",
+    "194-digit-cancel.mp4": "047a5c68f1fe067847986dfae94c5648e3713392db3c7ea3bad2eb8971968f23",
+    "194-digit-cancelled.png": "fe2a047c6ffaee43c89e62ec0f349085303a0025029b6ebc7168b1d69e114939",
+    "194-digit-clicked.png": "444ace0a6db4c4334dddd9c4aa10c1043699a8eaf3d45a598ea9ece6303f545d",
+    "194-digit-first.png": "32f98e313bf363444d62c32e363b80f1b4e43ca0e408a0b22b18b0a795828100",
+    "194-digit-stable.mp4": "7000ffa5c3fbea37c9db3d954995baa17994d5c0c4109bcb6cdcac069359fd7a"
+  },
+  "protocol": "bench.window_digit uses bench.window_wire.ephemeral. Compare a freshly spawned local process before and after. First request for Каталог is warm-up. Then alternate two captures of our bench/windows/watch.c in F1 mode, 40 changes. Each 440 by 496 client differs by 9 RGB pixels. Each query targets Каталог beside Каталог 171 and Каталог 117. The next 15 queries on a fresh stream alternate unique and duplicate numeric labels with a moving patch outside OCR. Returned box, unique and safe are compared to the earlier implementation for all 56 queries per platform. Afterward run the committed replay to verify containment too.",
+  "units": "Milliseconds. Reader and ms arrays give [p50,p95]. ms is wall time over the worker pipe from sending prepared RGB24 to receiving the answer. Reader is the internal reported duration, excluding the pipe. No native capture, desktop rendering or user confirmation here. First cold duration is informational only. Runs are sequential, host load varied.",
+  "pipe": {
+    "linux": {
+      "before_after": [
+        {
+          "calls": 41,
+          "first": 370.47,
+          "changed": 9,
+          "reader": [
+            79.0,
+            84.0
+          ],
+          "ms": [
+            85.455,
+            90.31
+          ],
+          "exact_alternating": 15
+        },
+        {
+          "calls": 41,
+          "first": 386.12,
+          "changed": 9,
+          "reader": [
+            12.0,
+            19.15
+          ],
+          "ms": [
+            17.835,
+            26.612
+          ],
+          "exact_alternating": 15
+        }
+      ],
+      "matched_pairs": 56,
+      "replay_after": {
+        "warmup_ms": 384.02,
+        "alternating_background": 40,
+        "timing_ms_p50_p95_by_pipe_reader": [
+          [
+            17.191,
+            12.0
+          ],
+          [
+            18.565,
+            13.0
+          ]
+        ],
+        "alternating_numeric_captions": 15
+      }
+    },
+    "wine": {
+      "before_after": [
+        {
+          "calls": 41,
+          "first": 1936.42,
+          "changed": 9,
+          "reader": [
+            88.5,
+            119.15
+          ],
+          "ms": [
+            103.995,
+            142.952
+          ],
+          "exact_alternating": 15
+        },
+        {
+          "calls": 41,
+          "first": 1159.76,
+          "changed": 9,
+          "reader": [
+            16.0,
+            18.7
+          ],
+          "ms": [
+            23.885,
+            28.555
+          ],
+          "exact_alternating": 15
+        }
+      ],
+      "matched_pairs": 56,
+      "replay_after": {
+        "warmup_ms": 1034.18,
+        "alternating_background": 40,
+        "timing_ms_p50_p95_by_pipe_reader": [
+          [
+            23.625,
+            17.0
+          ],
+          [
+            47.831,
+            40.15
+          ]
+        ],
+        "alternating_numeric_captions": 15
+      }
+    }
+  },
+  "watch_gui": {
+    "conditions": "Same private Wine desktop. One F10 after detecting a newly visible green indicator. Background changes every 520 ms. If preflight fails, reselect using F8 with new user consent.",
+    "before": {
+      "attempts": 2,
+      "right": 0,
+      "wrong": 0,
+      "preflight_vetoes": 2
+    },
+    "after": {
+      "attempts": 2,
+      "right": 1,
+      "wrong": 0,
+      "preflight_vetoes": 1
+    },
+    "limitation": "Timing-sensitive sample only. The accelerated second reading cannot guarantee that input will be possible. Strict checks are unchanged."
+  },
+  "numeric_gui": {
+    "conditions": "Manual screen mode in actual compact client. Two inert Win32 trials per build. F8, exact Russian text, consent, green preview, F10. In F2 the fixture repaints only the bottom digit after actual cursor hover. F1 leaves it unchanged. Client pixels were checked byte for byte against both source images.",
+    "video": "Two independent 6.1 second captures, 10 fps requested, software Wine, no time scaling. Final C source also adjusts DPI awareness and initial placement for manual use.",
+    "trial_receipts": [
+      [
+        "ready=replace",
+        "hover=(121,61) replaced",
+        "ready=stable",
+        "click=(121,61) good=1 bad=0"
+      ],
+      [
+        "ready=replace",
+        "hover=(121,61) replaced",
+        "ready=stable",
+        "click=(121,61) good=1 bad=0"
+      ]
+    ],
+    "note": "The Wine harness initially entered a Russian string in the wrong order via Unicode SendInput. We corrected and visually verified the query before initiating each measured F10 trial. No real user documents or user desktops."
+  },
+  "test_suite": "184 passed in tests/test_watch*.py and tests/test_window_*.py. watch_live_ipc and watch_prepared_ipc also passed their 24+3 samples each."
+}

@@ -97,6 +97,30 @@ class Readings(list):
         self.complete = len(boxes) < 220
 
 
+def confirmation_boxes(frame, candidates):
+    """All and only the pixels read by the independent full-line OCR."""
+    h, w = frame.shape[:2]
+    boxes = []
+    for candidate in candidates:
+        x, y, r, b, *_ = candidate
+        # Dense list captions already include a margin of background.
+        # Additional padding may turn an adjacent icon into a prefix.
+        pad = (
+            0
+            if getattr(candidate, "tight_crop", False)
+            else max(2, round(0.21 * (b - y) * h))
+        )
+        boxes.append(
+            (
+                max(0, round(x * w) - pad),
+                max(0, round(y * h) - pad),
+                min(w, round(r * w) + pad),
+                min(h, round(b * h) + pad),
+            )
+        )
+    return boxes
+
+
 class Camera:
     def __init__(self, base, models):
         self.base = base
@@ -138,25 +162,7 @@ class Camera:
 
         if self.reader is None:
             self.reader = OCR(self.base, threads=1)
-        h, w = frame.shape[:2]
-        boxes = []
-        for candidate in candidates:
-            x, y, r, b, *_ = candidate
-            # Dense list captions already include a margin of background.
-            # Additional padding may turn an adjacent icon into a prefix.
-            pad = (
-                0
-                if getattr(candidate, "tight_crop", False)
-                else max(2, round(0.21 * (b - y) * h))
-            )
-            boxes.append(
-                (
-                    max(0, round(x * w) - pad),
-                    max(0, round(y * h) - pad),
-                    min(w, round(r * w) + pad),
-                    min(h, round(b * h) + pad),
-                )
-            )
+        boxes = confirmation_boxes(frame, candidates)
         parts = []
         for i in range(0, len(boxes), 6):
             if cancel():
