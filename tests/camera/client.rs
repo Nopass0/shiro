@@ -1,4 +1,7 @@
 // Synthetic pixels and egui events only. No test enumerates a real camera.
+#[path = "captions.rs"]
+mod captions;
+
 use super::*;
 use crate::{
     pages::layout_tests::{click, draw, fixture, text_rect},

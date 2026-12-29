@@ -101,6 +101,14 @@ jobs:
           }
           cargo test --quiet --locked --bin shiro route_three_windows_win32 -- --ignored --test-threads=1 --nocapture
           if ($LASTEXITCODE -ne 0 -or !(Test-Path staging/transfer/route.json)) { throw 'Transfer test did not complete' }
+      - name: Find exact captions in five tilted synthetic frames without camera access
+        if: always() && steps.python.outcome == 'success'
+        run: |
+          if (!(Test-Path .local/models/det.onnx) -or !(Test-Path .local/models/rec.onnx)) { throw 'OCR weights unavailable' }
+          & .\.venv\Scripts\python.exe -B -m pytest -q tests/test_window_panel.py
+          if ($LASTEXITCODE -ne 0) { throw 'Caption verification failed' }
+          $env:LOCALAPPDATA = Join-Path ([System.IO.Path]::GetTempPath()) ("Shiro-Caption-" + [Guid]::NewGuid().ToString("N"))
+          cargo test --quiet --locked --bin shiro camera_captions_ipc -- --ignored --test-threads=1 --nocapture
       - name: Save only synthetic rows and click verification
         if: always()
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f

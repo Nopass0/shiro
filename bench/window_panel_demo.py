@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import base64
 import json
+import sys
 import time
 from pathlib import Path
 
@@ -141,19 +142,20 @@ def draw(result, frame, idx, query, filename):
         paper.save(filename)
 
 
+def cases():
+    for page, kind, image, items in fixtures():
+        if kind == "positive" or page == 3:
+            yield page, kind, screen_image(image), items
+
+
 def run(path):
     cv2.setNumThreads(1)
     camera = Camera(VISION, MODELS)
     camera.reader = OCR(VISION, threads=1)
-    samples = []
-    for page, kind, image, items in fixtures():
-        if kind == "positive" or page == 3:
-            samples.append((page, kind, image, items))
     if path:
         path.mkdir(parents=True, exist_ok=True)
     outcomes = []
-    for i, (page, kind, image, items) in enumerate(samples):
-        frame = screen_image(image)
+    for i, (page, kind, frame, items) in enumerate(cases()):
         query = "Сводная таблица" if page == 2 and kind == "positive" else TARGET
         ask = packet(frame, query)
         start = time.perf_counter()
@@ -198,5 +200,13 @@ def run(path):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
-    p.add_argument("--save", type=Path)
-    run(p.parse_args().save)
+    out = p.add_mutually_exclusive_group()
+    out.add_argument("--save", type=Path)
+    out.add_argument("--rgb", action="store_true")
+    a = p.parse_args()
+    if a.rgb:
+        cv2.setNumThreads(1)
+        for _, _, frame, _ in cases():
+            sys.stdout.buffer.write(cv2.cvtColor(frame, cv2.COLOR_BGR2RGB).tobytes())
+    else:
+        run(a.save)
