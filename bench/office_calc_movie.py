@@ -55,12 +55,22 @@ def check(folder, planner):
 
 
 def replay(folder, planner, task, result):
-    actor = Agent(planner, task.requested)
+    if result.get("transport") == "window":
+        from shira.calc_view import NativeAgent, NativePlanner
+
+        actor = NativeAgent(
+            planner if isinstance(planner, NativePlanner) else NativePlanner(),
+            task.requested,
+        )
+        expected_shape = (697, 1024, 3)
+    else:
+        actor = Agent(planner, task.requested)
+        expected_shape = (480, 1200, 3)
     injected = False
     frames = []
     for i, cmd in enumerate(result["commands"]):
         image = cv2.imread(str(folder / f"{i:02}.png"))
-        if image is None or image.shape != (480, 1200, 3):
+        if image is None or image.shape != expected_shape:
             raise ValueError("Проверь размер исходного кадра.")
         try:
             action = actor.next(image)
@@ -166,6 +176,10 @@ def font(size, bold=False):
 
 
 def draw_frame(result, frame, i, number, total):
+    if result.get("transport") == "window":
+        from bench.office_calc_native_movie import draw_native
+
+        return draw_native(result, frame, i, number, total)
     bgr, cmd, edit = frame
     label, message, color, hold = describe(result, result["commands"], i, edit)
     gray = cv2.cvtColor(bgr, cv2.COLOR_BGR2GRAY)

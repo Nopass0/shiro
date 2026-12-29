@@ -13,6 +13,7 @@ on:
           - window
           - native
           - holdout
+          - route
 
 permissions:
   contents: read
@@ -63,6 +64,10 @@ jobs:
         env:
           CALC_SUITE: ${{ inputs.suite }}
         run: python -B -u -m bench.office_calc_native --suite "$env:CALC_SUITE"
+      - name: Transfer a local training book from Edge to Calc and verify the downloaded draft
+        if: inputs.suite == 'route'
+        shell: pwsh
+        run: python -B -u -m bench.office_route --native --browser edge --seed 576983278 --delay 300 --out staging/calc/route
       - name: Check document loading and keyboard events in private Calc processes
         if: inputs.suite == 'pilot' || inputs.suite == 'full'
         shell: pwsh
@@ -90,6 +95,8 @@ jobs:
             staging/calc/**/*.png
             staging/calc/**/*.json
             staging/calc/**/*.xlsx
+            staging/calc/route/Браузер/actions.jsonl
+            staging/calc/route/Проверенный ответ.eml
           retention-days: 2
           if-no-files-found: warn
       - name: Require independent conversion check

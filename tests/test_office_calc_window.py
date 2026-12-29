@@ -112,3 +112,66 @@ sys.stdout.buffer.write(b"OK\\n")
         assert transport.read(size) == bytes(range(256)) * (size // 256)
         assert transport.line() == "OK"
         assert process.wait(timeout=2) == 0
+
+
+def test_visible_blue_frame_is_required_both_before_and_after_enter():
+    from shira.calc_read import Grid
+    from shira.calc_view import View
+
+    x, y = 35, 154
+    frame = np.full((697, 1024, 3), 255, np.uint8)
+    grid = Grid(
+        tuple(range(x, x + 4 * 170 + 1, 170)), tuple(range(y, y + 12 * 23 + 1, 23))
+    )
+    view = View(grid)
+    rect = (170, 46, 339, 68)
+    l, t, r, b = view.screen(rect)
+    assert (l, t, r, b) == grid.rect(2, 1)
+    assert not view.selected(frame, rect)
+    frame[t - 1 : b + 1, l - 1] = [212, 120, 0]
+    frame[t - 1, l:r] = [212, 120, 0]
+    assert not view.selected(frame, rect)
+    frame[b, l:r] = [212, 120, 0]
+    assert view.selected(frame, rect)
+    assert not view.selected(frame, rect, advance=True)
+    frame[b + 23, l:r] = [212, 120, 0]
+    assert view.selected(frame, rect, advance=True)
+    frame[b + 15, l:r] = [212, 120, 0]
+    assert not view.selected(frame, rect, advance=True)
+
+
+def test_window_training_and_lab_cases_are_separate():
+    import hashlib
+    import json
+    from pathlib import Path
+
+    from bench.office_calc_native import cases
+
+    training = json.loads(Path("reports/office-calc-window-training.json").read_bytes())
+    assert (
+        training["sha256"]
+        == hashlib.sha256(Path("models/calc_win.npz").read_bytes()).hexdigest()
+    )
+    assert training["initial_dev"]["incorrect_numbers"] > 0
+    assert training["reader_dev"] == {"rejected": 0, "incorrect": 0}
+    assert training["baseline_dev"]["incorrect_numbers"] > 0
+    native = cases("native")
+    holdout = cases("holdout")
+    seeds = {seed for seed, _ in native + holdout}
+    assert len(seeds) == len(native) + len(holdout)
+    assert seeds.isdisjoint(
+        {training["training"]["seed"], training["development"]["seed"]}
+    )
+
+
+def test_unchanged_xlsx_and_tamper_detection(tmp_path):
+    from bench.office_calc import imported
+
+    app = Window(tmp_path, None)
+    app.path = tmp_path / "new.xlsx"
+    app.source = layout(workbook("zone", [("Юг", 7, 8, 9)]), 125)
+    app.path.write_bytes(app.source)
+    assert imported(app.save())["D3"] == 9
+    app.path.write_bytes(app.source + b"tampered")
+    with pytest.raises(ValueError):
+        app.save()

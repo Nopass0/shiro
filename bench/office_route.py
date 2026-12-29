@@ -8,6 +8,7 @@ import json
 import platform
 import time
 from collections import Counter
+from contextlib import contextmanager
 from dataclasses import dataclass
 from email import policy
 from email.parser import BytesParser
@@ -25,7 +26,8 @@ from integrations.office.__main__ import output_path, serving
 from integrations.office.browser import window
 from integrations.office.pipe import Closed
 from integrations.office.pixels import PortableShift
-from shira.calc_plan import COLUMNS, Planner
+from shira.calc_plan import COLUMNS, Agent, Planner
+from shira.calc_view import NativeAgent, NativePlanner
 
 
 @dataclass(frozen=True)
@@ -115,9 +117,29 @@ class Relay(PortableShift):
         self.waiting = False
 
 
+@contextmanager
+def transport(args):
+    if getattr(args, "native", False):
+        from bench.office_calc_msi import DIGEST
+        from bench.office_calc_window import isolated as native_window
+
+        with native_window() as app:
+            yield (
+                app,
+                {
+                    "product": "LibreOffice Calc 26.8.4 Windows x86-64",
+                    "msi_sha256": DIGEST,
+                },
+            )
+    else:
+        with isolated(args.program, args.headers) as entry:
+            yield entry
+
+
 def calc_result(app, planner, handoff, folder):
+    native = isinstance(planner, NativePlanner)
     agent, commands, ticks, injected, reason, extra, elapsed, saved = interact(
-        app, planner, handoff, folder
+        app, planner, handoff, folder, actor=NativeAgent if native else Agent
     )
     trace = {
         "commands": commands,
@@ -131,6 +153,7 @@ def calc_result(app, planner, handoff, folder):
         "source_sha256": digest(handoff.source),
         "output_sha256": digest(saved),
         "scale": handoff.scale,
+        "transport": "window" if native else "kit",
     }
     log(folder / "Действия.json", trace)
     require(
@@ -197,7 +220,8 @@ def run(args):
         raise FileExistsError("Выбери новую учебную папку.")
     root = output_path(args.out)
     desk = LinkedSession(root, args.seed, defer_review=True)
-    actor, planner = Relay(), Planner()
+    native = getattr(args, "native", False)
+    actor, planner = Relay(), NativePlanner() if native else Planner()
     trace = Trace(root / "Браузер")
     report = {
         "scope": "Отдельная учебная вкладка и процесс LibreOfficeKit. Выбор процесса задан сценарием. Исправление через координаты и клавиши. Реального почтового аккаунта и отправки нет.",
@@ -208,14 +232,25 @@ def run(args):
         "delay_ms": args.delay,
         "ok": False,
     }
+    if native:
+        report.update(
+            scope="Отдельная локальная страница Edge и собственное окно LibreOffice Calc. Выбор процесса задан сценарием. Работа по снимкам окна и страницы. Щелчки и набор адресованы только этим приложениям. Реальных аккаунтов и отправки нет.",
+            transport="window",
+            model_sha256={
+                name: digest(Path("models", name).read_bytes())
+                for name in ("display.onnx", "calc_win.npz")
+            },
+        )
     actions = Counter()
     start = time.perf_counter_ns()
     current = None
     try:
         with (
-            isolated(args.program, args.headers) as (app, version),
+            transport(args) as (app, version),
             serving(desk) as url,
-            window(url, args.width, args.height, browser=args.browser) as page,
+            window(
+                url, args.width, args.height, browser=args.browser, show=native
+            ) as page,
         ):
             report.update(browser=page.version, calc=version)
             instruction = desk.case.brief + FINISH
@@ -230,7 +265,9 @@ def run(args):
                     with desk.lock:
                         book = desk.files.read("out", BOOK)
                     report.update(after_browser_step=i, book_sha256=digest(book))
-                    handoff = Handoff(interrupted_copy(book), args.scale)
+                    handoff = Handoff(
+                        interrupted_copy(book), app.zoom if native else args.scale
+                    )
                     current, saved, details = calc_result(
                         app, planner, handoff, root / "Calc"
                     )
@@ -282,8 +319,9 @@ def run(args):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--program", type=Path, required=True)
-    p.add_argument("--headers", type=Path, required=True)
+    p.add_argument("--program", type=Path)
+    p.add_argument("--native", action="store_true")
+    p.add_argument("--headers", type=Path)
     p.add_argument("--browser", choices=("auto", "edge", "chrome"), default="auto")
     p.add_argument("--seed", type=int, default=576983278)
     p.add_argument("--width", type=int, default=1280)
@@ -291,7 +329,12 @@ def main():
     p.add_argument("--scale", type=int, default=10)
     p.add_argument("--delay", type=int, default=220)
     p.add_argument("--out", type=Path, required=True)
-    raise SystemExit(run(p.parse_args()))
+    args = p.parse_args()
+    if not args.native and (not args.program or not args.headers):
+        p.error("Для LibreOfficeKit требуются --program и --headers.")
+    if args.native and args.browser != "edge":
+        p.error("В нативном опыте нужен --browser edge.")
+    raise SystemExit(run(args))
 
 
 if __name__ == "__main__":

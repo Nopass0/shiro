@@ -34,6 +34,7 @@ from bench.office_web.records import BOOK, REPORT
 from bench.office_web.session import Session
 from bench.office_web.verify import truth
 from shira.calc_plan import COLUMNS, Planner
+from shira.calc_view import NativePlanner
 
 
 def verified(root):
@@ -80,7 +81,7 @@ def verified(root):
         "Не та копия XLSX.",
     )
     handoff = Handoff(prepared, controls["scale"])
-    planner = Planner()
+    planner = NativePlanner() if controls.get("transport") == "window" else Planner()
     controls.update(
         seed=case.seed,
         requested=handoff.requested,
@@ -241,6 +242,12 @@ def render(root, video, save, archive):
         for i, (app, context, event, details) in enumerate(timeline, 1):
             if app == "web":
                 canvas, hold = render_web(status, context, event, details)
+            elif app == "reopen" and context.get("transport") == "window":
+                from bench.office_calc_native_movie import draw_native
+
+                canvas, hold = draw_native(
+                    context, event, details, 1, 1, reopened=status["observed"]
+                )
             else:
                 canvas, hold = draw_frame(context, event, details, 1, 1)
                 if app == "reopen":
