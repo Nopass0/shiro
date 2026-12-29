@@ -1,0 +1,176 @@
+{
+  "seed": 917629,
+  "held_goal_mask": 5,
+  "held_fields": [
+    "Заказов",
+    "Сумма, ₽"
+  ],
+  "train_goals": 24,
+  "held_goals": 4,
+  "comparisons": [
+    {
+      "optimizer": "shira",
+      "lr": 0.009,
+      "state_bytes": 1514,
+      "history": [
+        {
+          "step": 0,
+          "samples": 492,
+          "optimal": 35,
+          "confident_optimal": 0,
+          "controller_loss": 2.00461388,
+          "field_loss": 0.70580304
+        },
+        {
+          "step": 25,
+          "samples": 492,
+          "optimal": 354,
+          "confident_optimal": 0,
+          "controller_loss": 0.71400601,
+          "field_loss": 0.64177185
+        },
+        {
+          "step": 100,
+          "samples": 492,
+          "optimal": 480,
+          "confident_optimal": 37,
+          "controller_loss": 0.11794916,
+          "field_loss": 0.24372959
+        },
+        {
+          "step": 200,
+          "samples": 492,
+          "optimal": 492,
+          "confident_optimal": 278,
+          "controller_loss": 0.00600366,
+          "field_loss": 0.04341563
+        },
+        {
+          "step": 500,
+          "samples": 492,
+          "optimal": 492,
+          "confident_optimal": 492,
+          "controller_loss": 7.573e-05,
+          "field_loss": 0.00081504
+        }
+      ],
+      "held": {
+        "samples": 82,
+        "optimal": 82,
+        "confident_optimal": 82,
+        "controller_loss": 8.29e-05,
+        "field_loss": 0.00081693
+      }
+    },
+    {
+      "optimizer": "adamw",
+      "lr": 0.009,
+      "state_bytes": 4008,
+      "history": [
+        {
+          "step": 0,
+          "samples": 492,
+          "optimal": 35,
+          "confident_optimal": 0,
+          "controller_loss": 2.00461388,
+          "field_loss": 0.70580304
+        },
+        {
+          "step": 25,
+          "samples": 492,
+          "optimal": 294,
+          "confident_optimal": 0,
+          "controller_loss": 0.90951931,
+          "field_loss": 0.65196228
+        },
+        {
+          "step": 100,
+          "samples": 492,
+          "optimal": 460,
+          "confident_optimal": 20,
+          "controller_loss": 0.20112924,
+          "field_loss": 0.27540138
+        },
+        {
+          "step": 200,
+          "samples": 492,
+          "optimal": 492,
+          "confident_optimal": 63,
+          "controller_loss": 0.02067396,
+          "field_loss": 0.05025207
+        },
+        {
+          "step": 500,
+          "samples": 492,
+          "optimal": 492,
+          "confident_optimal": 491,
+          "controller_loss": 0.00277054,
+          "field_loss": 0.00794672
+        }
+      ],
+      "held": {
+        "samples": 82,
+        "optimal": 82,
+        "confident_optimal": 82,
+        "controller_loss": 0.00291761,
+        "field_loss": 0.0079192
+      }
+    },
+    {
+      "optimizer": "sgd",
+      "lr": 0.009,
+      "state_bytes": 1988,
+      "history": [
+        {
+          "step": 0,
+          "samples": 492,
+          "optimal": 35,
+          "confident_optimal": 0,
+          "controller_loss": 2.00461388,
+          "field_loss": 0.70580304
+        },
+        {
+          "step": 25,
+          "samples": 492,
+          "optimal": 150,
+          "confident_optimal": 0,
+          "controller_loss": 1.46003413,
+          "field_loss": 0.6972124
+        },
+        {
+          "step": 100,
+          "samples": 492,
+          "optimal": 132,
+          "confident_optimal": 0,
+          "controller_loss": 0.98674899,
+          "field_loss": 0.67169815
+        },
+        {
+          "step": 200,
+          "samples": 492,
+          "optimal": 306,
+          "confident_optimal": 0,
+          "controller_loss": 0.67833233,
+          "field_loss": 0.62476707
+        },
+        {
+          "step": 500,
+          "samples": 492,
+          "optimal": 456,
+          "confident_optimal": 0,
+          "controller_loss": 0.32442793,
+          "field_loss": 0.23512876
+        }
+      ],
+      "held": {
+        "samples": 82,
+        "optimal": 76,
+        "confident_optimal": 0,
+        "controller_loss": 0.32522705,
+        "field_loss": 0.23889296
+      }
+    }
+  ],
+  "weights": 497,
+  "sha256": "60d8ea3cc358584b588797ba6b5cda95e3818039afa20265af6dbace872e136e"
+}

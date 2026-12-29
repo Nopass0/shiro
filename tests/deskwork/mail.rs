@@ -1,5 +1,6 @@
 //! Изолированный тест рабочего экрана с вымышленной таблицей. Команды
-//! подтверждения задаёт драйвер. Выбор столбцов — штатный OCR клиента.
+//! подтверждения в обычном маршруте задаёт драйвер. Отдельная проверка
+//! решения по пикселям подаёт выбранную сетью точку в это же окно.
 use super::{tests::root, *};
 use crate::{
     pages::layout_tests::{fixture, text_rect},
@@ -14,15 +15,17 @@ use image::{
     ExtendedColorType, ImageEncoder,
 };
 use std::{fs, sync::Arc};
+#[path = "mail/decision.rs"]
+mod decision;
+#[path = "mail/envelope.rs"]
+mod envelope;
 #[path = "mail/paint.rs"]
 mod paint;
+#[path = "mail/transfer.rs"]
+mod transfer;
 #[cfg(windows)]
 #[path = "mail/window.rs"]
 mod window;
-#[path = "mail/envelope.rs"]
-mod envelope;
-#[path = "mail/transfer.rs"]
-mod transfer;
 pub(in crate::deskwork) use envelope::run_envelope;
 
 const W: usize = 1120;
@@ -229,6 +232,9 @@ impl Lab {
         let pos = Pos2::new(area.center().x.round(), area.center().y.round());
         assert!(pos.x > 0. && pos.x < W as f32 && pos.y > 0. && pos.y < H as f32);
         self.log("driver", json!({"label":name,"x":pos.x,"y":pos.y}));
+        self.press(pos);
+    }
+    fn press(&mut self, pos: Pos2) {
         for pressed in [true, false] {
             #[cfg(windows)]
             self.window.button(pos, pressed);

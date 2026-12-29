@@ -1,0 +1,24 @@
+{
+  "recordings": [
+    "1122577bc22d61f8e0897e06069c7c88933e1e9bc3a2f0fc465aba4af0418997",
+    "96233f50e7183a2d9acfa7a2d6017592d00f7a2db5eb7120c9c83937cbc3014e",
+    "d9dd4f3b03dc241e1ecfc672376f54180d84cdc4079725c09bcce35ce29fc070"
+  ],
+  "frames": 18,
+  "alternate_rounds": 2,
+  "full": {
+    "samples": 36,
+    "median_ms": 122.659,
+    "p95_ms": 163.131
+  },
+  "local": {
+    "samples": 36,
+    "median_ms": 74.648,
+    "p95_ms": 86.439
+  },
+  "decision": {
+    "samples": 72,
+    "median_ms": 0.212,
+    "p95_ms": 0.295
+  }
+}

@@ -90,7 +90,9 @@ impl Window {
                 lpszClassName: w!("ShiroLocalSheetTrial"),
                 ..Default::default()
             };
-            assert_ne!(RegisterClassW(&wc), 0);
+            // Несколько независимых сценариев создают по окну в одном процессе.
+            static REGISTER: std::sync::Once = std::sync::Once::new();
+            REGISTER.call_once(|| assert_ne!(RegisterClassW(&wc), 0));
             let handle = CreateWindowExW(
                 WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE,
                 wc.lpszClassName,

@@ -7,7 +7,7 @@ const QUERY: &str = "Сверь заказы и сумму без объёма";
 const FULL_QUERY: &str = "Сверь заказы, объём и сумму";
 const SOURCE: &str = "Загруженный черновик.eml";
 
-fn copy_checked(source: &Path, path: &Path, limit: u64) {
+pub(super) fn copy_checked(source: &Path, path: &Path, limit: u64) {
     let metadata = source.symlink_metadata().unwrap();
     assert!(metadata.is_file() && crate::local::ordinary(&metadata));
     assert!((1..=limit).contains(&metadata.len()));
@@ -27,10 +27,14 @@ pub(in crate::deskwork) fn run_envelope(
     guided: bool,
 ) {
     let handoff = Instant::now();
+    let decide = std::env::var("SHIRO_OFFICE_DECIDE_LAB").as_deref() == Ok("1");
+    assert!(!decide || guided);
     let root = std::env::current_dir().unwrap();
     let out = root
         .join(if cfg!(windows) { "staging" } else { "runs" })
-        .join(if guided && !cfg!(windows) {
+        .join(if decide {
+            "office-decision"
+        } else if guided && !cfg!(windows) {
             "office-guided"
         } else {
             "office-envelope"
@@ -88,6 +92,10 @@ pub(in crate::deskwork) fn run_envelope(
     assert_eq!(v.view.codec, "EML · XLSX · значения ячеек");
     assert_eq!(&v.view.headers[1..], &["Заказов", "Объём", "Сумма, ₽"]);
     assert!(!v.source.output().exists());
+    if decide {
+        super::decision::run(lab, receipt, message);
+        return;
+    }
     if guided {
         assert!(v.view.document.is_some());
         assert_eq!(v.selected, vec![1, 2, 3], "{}", sheet.status);

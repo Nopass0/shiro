@@ -1,0 +1,154 @@
+{
+  "weights_sha256": "60d8ea3cc358584b588797ba6b5cda95e3818039afa20265af6dbace872e136e",
+  "browser": {
+    "system": "Linux",
+    "browser": "Chrome/156.0.8078.79",
+    "seed": 1000974511,
+    "frames": 51,
+    "actions": {
+      "click": 35,
+      "type": 7,
+      "scroll": 7,
+      "key": 1
+    },
+    "checks": 10,
+    "corrected": 1,
+    "frames_sha256": "ddc5cb48be01a38834ef74c1a074cc7a10a4977ba32216b4335d8a5cea3d0094",
+    "elapsed_ms": 33876,
+    "handoff_ms": 109
+  },
+  "source": {
+    "eml_sha256": "2962d47150f6108241303cd8778a531cc54aeac0e2b9a4121d50f98d75de8045",
+    "book_sha256": "789841d9e1f4997607dba9647abf745c38a568fb09d7d022e251e9756d5edc71",
+    "document_sha256": "16608320ec951fbd2b1879af46257bf6d3669c332e0f7e8ed5caf4c666a9364b",
+    "group_by": "Бригада",
+    "data_rows": 6,
+    "columns": 4,
+    "orders": 55,
+    "volume": 1275,
+    "rubles": 534673
+  },
+  "branches": {
+    "main": {
+      "goal": [
+        5,
+        true,
+        true
+      ],
+      "transport": "egui CPU",
+      "screens": 9,
+      "screens_sha256": "96233f50e7183a2d9acfa7a2d6017592d00f7a2db5eb7120c9c83937cbc3014e",
+      "actions": [
+        1,
+        2,
+        4,
+        6,
+        7,
+        8,
+        0
+      ],
+      "pages": [
+        "table",
+        "report",
+        "table",
+        "table",
+        "book",
+        "letter",
+        "saved"
+      ],
+      "clicks": 6,
+      "median_vision_ms": 146.78,
+      "median_adapter_us": 158.169,
+      "elapsed_ms": 5532,
+      "result": {
+        "selected": [
+          "Заказов",
+          "Сумма, ₽"
+        ],
+        "book_sha256": "71141cc26573c233f5571b41e0c0c3e72c8ac960c2dc6f0afad097134a5a6401",
+        "eml_sha256": "f08cce38085939111dad32689b48500b97a2956e2f673e88b97f9fc38a5d7ebb",
+        "attachment_sha256": "0b0d70f281b5b3e80490af0858801e6483652cc6875423abf4c8b5c0f9956afe",
+        "recipients": 0,
+        "attachment_sheets": 1,
+        "attachment_rows": 2
+      }
+    },
+    "book": {
+      "goal": [
+        3,
+        false,
+        false
+      ],
+      "transport": "egui CPU",
+      "screens": 5,
+      "screens_sha256": "d9dd4f3b03dc241e1ecfc672376f54180d84cdc4079725c09bcce35ce29fc070",
+      "actions": [
+        5,
+        6,
+        0
+      ],
+      "pages": [
+        "table",
+        "table",
+        "book"
+      ],
+      "clicks": 2,
+      "median_vision_ms": 148.771,
+      "median_adapter_us": 209.125,
+      "elapsed_ms": 3218,
+      "result": {
+        "selected": [
+          "Заказов",
+          "Объём"
+        ],
+        "book_sha256": "30b0fd8e8b5ea10a26da722bc0587bd5450de0177b81e62fc5a4d5a0d4b30e62"
+      }
+    },
+    "amount": {
+      "goal": [
+        4,
+        true,
+        true
+      ],
+      "transport": "egui CPU",
+      "screens": 10,
+      "screens_sha256": "1122577bc22d61f8e0897e06069c7c88933e1e9bc3a2f0fc465aba4af0418997",
+      "actions": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        7,
+        8,
+        0
+      ],
+      "pages": [
+        "table",
+        "report",
+        "table",
+        "table",
+        "table",
+        "book",
+        "letter",
+        "saved"
+      ],
+      "clicks": 7,
+      "median_vision_ms": 173.824,
+      "median_adapter_us": 213.206,
+      "elapsed_ms": 6523,
+      "result": {
+        "selected": [
+          "Сумма, ₽"
+        ],
+        "book_sha256": "1e003d6876462424f8e7bec1b1b596e594983f989c2218a8f7305c264ade1d90",
+        "eml_sha256": "9051bc78270aed1352d36b7449a1feb57d6b07dac232fc56f7e3cf2b8f3f9eed",
+        "attachment_sha256": "b9b484cc12cde49ac0dd19121db20c936f477bbfac0d227ad7c7a02ee8fd21b6",
+        "recipients": 0,
+        "attachment_sheets": 1,
+        "attachment_rows": 1
+      }
+    }
+  },
+  "main_ms": 39517
+}
