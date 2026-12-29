@@ -348,10 +348,18 @@ impl App {
                 ui.add_space(2.);
                 let cols = if ui.available_width() < 630. { 3 } else { 4 };
                 let w = (ui.available_width() - (cols - 1) as f32 * 8.) / cols as f32;
-                for row in SETS[self.state.mode].1.chunks(cols) {
+                let palette = SETS[self.state.mode].1;
+                // Keep the same height budget as the original twelve buttons,
+                // including the gaps between rows, so feedback stays visible.
+                let rows = palette.len().div_ceil(cols);
+                let gap = ui.spacing().item_spacing.y;
+                let h = ((45. + gap) * (12 / cols) as f32 / rows as f32 - gap)
+                    .floor()
+                    .clamp(32., 45.);
+                for row in palette.chunks(cols) {
                     ui.horizontal(|ui| {
                         for &(file, label) in row {
-                            let (r, res) = ui.allocate_exact_size(vec2(w, 45.), Sense::click());
+                            let (r, res) = ui.allocate_exact_size(vec2(w, h), Sense::click());
                             let res = res.on_hover_cursor(CursorIcon::PointingHand);
                             let selected = self.state.playing == file
                                 && (self.state.emitting || self.sound.queued() > 0);
