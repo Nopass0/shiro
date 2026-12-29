@@ -2,6 +2,10 @@ name: Shiro Windows document lab
 on:
   workflow_dispatch:
     inputs:
+      names_view:
+        description: "Verify a changing private document list in preview only, with 42 synthetic sample frames"
+        type: boolean
+        default: false
       names_dev:
         description: "Generate at most 18 MiB of private synthetic Win32 spelling calibration PNGs"
         type: boolean
@@ -48,10 +52,10 @@ jobs:
           gcc --version
           (Get-Command gcc).Source | Split-Path | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
       - name: Render only the local synthetic dispatch board
-        if: inputs.render_boards && !inputs.exercise_list && !inputs.names && !inputs.names_dev
+        if: inputs.render_boards && !inputs.exercise_list && !inputs.names && !inputs.names_dev && !inputs.names_view
         run: python -B -u -m bench.window_lens_forms --out staging/boards
       - name: Save only PrintWindow client images and geometry
-        if: inputs.render_boards && !inputs.exercise_list && !inputs.names && !inputs.names_dev
+        if: inputs.render_boards && !inputs.exercise_list && !inputs.names && !inputs.names_dev && !inputs.names_view
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         with:
           name: window-boards
@@ -62,13 +66,13 @@ jobs:
           if-no-files-found: error
           retention-days: 2
       - name: Check frozen image recognition rules
-        if: ${{ !inputs.render_boards && !inputs.exercise_list && !inputs.names && !inputs.names_dev }}
+        if: ${{ !inputs.render_boards && !inputs.exercise_list && !inputs.names && !inputs.names_dev && !inputs.names_view }}
         run: python -B -m pytest -q tests/test_window_paper.py tests/test_window_address.py tests/test_window_lens.py tests/test_window_swift.py
       - name: Render local forms and verify messages inside the fixture
-        if: ${{ !inputs.render_boards && !inputs.exercise_list && !inputs.names && !inputs.names_dev }}
+        if: ${{ !inputs.render_boards && !inputs.exercise_list && !inputs.names && !inputs.names_dev && !inputs.names_view }}
         run: python -B -u -m bench.window_paper native --out staging/paper
       - name: Collect only annotated fixture samples and aggregate counts
-        if: always() && !inputs.render_boards && !inputs.exercise_list && !inputs.names && !inputs.names_dev
+        if: always() && !inputs.render_boards && !inputs.exercise_list && !inputs.names && !inputs.names_dev && !inputs.names_view
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         with:
           name: window-paper
@@ -82,13 +86,13 @@ jobs:
           retention-days: 2
 
       - name: Check row search, cancellation, stale images and camera preview
-        if: inputs.exercise_list && !inputs.names && !inputs.names_dev
+        if: inputs.exercise_list && !inputs.names && !inputs.names_dev && !inputs.names_view
         run: python -B -m pytest -q tests/test_window_list.py tests/test_window_lens.py tests/test_window_swift.py
       - name: Search by wheel and verify local row selection
-        if: inputs.exercise_list && !inputs.names && !inputs.names_dev
+        if: inputs.exercise_list && !inputs.names && !inputs.names_dev && !inputs.names_view
         run: python -B -u -m bench.window_list --split test --out staging/list
       - name: Save only synthetic ListView client pixels and trials
-        if: always() && inputs.exercise_list && !inputs.names && !inputs.names_dev
+        if: always() && inputs.exercise_list && !inputs.names && !inputs.names_dev && !inputs.names_view
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         with:
           name: window-list
@@ -101,16 +105,16 @@ jobs:
           retention-days: 2
 
       - name: Check spelling and folder ambiguity on local list rasters
-        if: inputs.names && !inputs.names_dev
+        if: inputs.names && !inputs.names_dev && !inputs.names_view
         run: python -B -m pytest -q tests/test_window_names.py tests/test_window_names_grid.py tests/test_window_list.py
       - name: Exercise independent spellings, folders and 1024 row lists
-        if: inputs.names && !inputs.names_dev
+        if: inputs.names && !inputs.names_dev && !inputs.names_view
         run: python -B -u -m bench.window_names test staging/names/fresh.json --grid --fresh --aggregate
       - name: Replay the earlier pairs with pixel-aligned row boundaries
-        if: always() && inputs.names && !inputs.names_dev && !cancelled()
+        if: always() && inputs.names && !inputs.names_dev && !inputs.names_view && !cancelled()
         run: python -B -u -m bench.window_names test staging/names/replay.json --grid --aggregate
       - name: Save only aggregate scores without prompts or frames
-        if: always() && inputs.names && !inputs.names_dev
+        if: always() && inputs.names && !inputs.names_dev && !inputs.names_view
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         with:
           name: window-names
@@ -121,10 +125,10 @@ jobs:
           retention-days: 2
 
       - name: Capture calibration images from synthetic child ListViews only
-        if: inputs.names_dev
+        if: inputs.names_dev && !inputs.names_view
         run: python -B -u -m bench.window_names_cases staging/lists
       - name: Save private calibration pages and fictional prompts
-        if: success() && inputs.names_dev
+        if: success() && inputs.names_dev && !inputs.names_view
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         with:
           name: window-names-dev
@@ -133,3 +137,17 @@ jobs:
             staging/lists/page-*.png
           if-no-files-found: error
           retention-days: 2
+
+      - name: Follow one document across seven private ListView states without clicking
+        if: inputs.names_view
+        run: python -B -u -m bench.window_names_view test staging/view --samples
+      - name: Save only the synthetic child controls and their verdicts
+        if: always() && inputs.names_view
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: window-names-view
+          path: |
+            staging/view/report.json
+            staging/view/view-*.png
+          retention-days: 2
+          if-no-files-found: error
