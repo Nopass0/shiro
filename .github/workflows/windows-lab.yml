@@ -12,6 +12,8 @@ on:
           - dialogs
           - examples
           - system
+          - select_examples
+          - select
           - browser
           - native
 
@@ -102,7 +104,7 @@ jobs:
           retention-days: 2
 
   dialogs:
-    if: inputs.suite == 'all' || inputs.suite == 'dialogs' || inputs.suite == 'examples' || inputs.suite == 'system'
+    if: inputs.suite == 'all' || inputs.suite == 'dialogs' || inputs.suite == 'examples' || inputs.suite == 'system' || inputs.suite == 'select' || inputs.suite == 'select_examples'
     name: Native control perception and input
     runs-on: windows-2025
     timeout-minutes: 12
@@ -129,6 +131,30 @@ jobs:
       - name: Exercise common file and text dialogs inside a private test process
         if: inputs.suite == 'all' || inputs.suite == 'system'
         run: python -B -u -m bench.window_system --out staging/system
+      - name: Generate labelled training scenes in a private list view
+        if: inputs.suite == 'select_examples'
+        run: python -B -u -m bench.window_select examples --out staging/select
+      - name: Verify the item selection inside a dedicated test process
+        if: inputs.suite == 'select'
+        run: python -B -u -m bench.window_select native --out staging/select
+      - name: Save labelled synthetic examples for list views
+        if: success() && inputs.suite == 'select_examples'
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: shiro-select-examples
+          path: |
+            staging/select/training.json
+            staging/select/*.png
+          if-no-files-found: error
+          retention-days: 2
+      - name: Save only aggregate selection statistics
+        if: always() && inputs.suite == 'select'
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: shiro-select
+          path: staging/select/report.json
+          if-no-files-found: warn
+          retention-days: 2
       - name: Save only aggregate common dialog statistics
         if: always() && (inputs.suite == 'system' || inputs.suite == 'all')
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
@@ -138,7 +164,7 @@ jobs:
           if-no-files-found: warn
           retention-days: 2
       - name: Save the generated dialogs and their measurements
-        if: always() && inputs.suite != 'system'
+        if: always() && (inputs.suite == 'examples' || inputs.suite == 'dialogs' || inputs.suite == 'all')
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         with:
           name: shiro-controls
