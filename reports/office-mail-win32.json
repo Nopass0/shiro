@@ -1,0 +1,333 @@
+{
+  "run": 52540340206,
+  "job": 162556225760,
+  "artifact": 18153361888,
+  "revision": "698f78b",
+  "system": "Windows Server 2025",
+  "intervals": "Метки от входа в тест до захвата кадра, без ожидания оператора. Присутствует запись PNG.",
+  "route": {
+    "captures": 6,
+    "events": [
+      {
+        "detail": {
+          "capture": false,
+          "file": "00-start.png",
+          "stage": "start"
+        },
+        "kind": "frame",
+        "ms": 139
+      },
+      {
+        "detail": "Партии.csv",
+        "kind": "drop",
+        "ms": 291
+      },
+      {
+        "detail": {
+          "capture": false,
+          "file": "02-separator.png",
+          "stage": "separator"
+        },
+        "kind": "frame",
+        "ms": 632
+      },
+      {
+        "detail": {
+          "label": "Авто",
+          "x": 362.0,
+          "y": 202.0
+        },
+        "kind": "driver",
+        "ms": 783
+      },
+      {
+        "detail": {
+          "capture": false,
+          "file": "04-options.png",
+          "stage": "options"
+        },
+        "kind": "frame",
+        "ms": 907
+      },
+      {
+        "detail": {
+          "label": "Точка с запятой",
+          "x": 408.0,
+          "y": 282.0
+        },
+        "kind": "driver",
+        "ms": 1062
+      },
+      {
+        "detail": {
+          "capture": false,
+          "file": "06-loaded.png",
+          "stage": "loaded"
+        },
+        "kind": "frame",
+        "ms": 1448
+      },
+      {
+        "detail": {
+          "label": "Сверь заказы и сумму без объёма",
+          "x": 351.0,
+          "y": 289.0
+        },
+        "kind": "driver",
+        "ms": 1604
+      },
+      {
+        "detail": "Только расхождения по поставкам, возвратам и выручке",
+        "kind": "prompt",
+        "ms": 1609
+      },
+      {
+        "detail": {
+          "capture": false,
+          "file": "09-prompt.png",
+          "stage": "prompt"
+        },
+        "kind": "frame",
+        "ms": 1737
+      },
+      {
+        "detail": {
+          "label": "Выбрать по окну",
+          "x": 775.0,
+          "y": 291.0
+        },
+        "kind": "driver",
+        "ms": 1894
+      },
+      {
+        "detail": {
+          "capture": true,
+          "file": "11-scan.png",
+          "stage": "scan"
+        },
+        "kind": "frame",
+        "ms": 2039
+      },
+      {
+        "detail": {
+          "capture": true,
+          "file": "12-scan.png",
+          "stage": "scan"
+        },
+        "kind": "frame",
+        "ms": 2373
+      },
+      {
+        "detail": {
+          "capture": true,
+          "file": "13-scan.png",
+          "stage": "scan"
+        },
+        "kind": "frame",
+        "ms": 2711
+      },
+      {
+        "detail": {
+          "capture": true,
+          "file": "14-scan.png",
+          "stage": "scan"
+        },
+        "kind": "frame",
+        "ms": 3534
+      },
+      {
+        "detail": {
+          "capture": true,
+          "file": "15-scan.png",
+          "stage": "scan"
+        },
+        "kind": "frame",
+        "ms": 3867
+      },
+      {
+        "detail": {
+          "capture": true,
+          "file": "16-scan.png",
+          "stage": "scan"
+        },
+        "kind": "frame",
+        "ms": 4203
+      },
+      {
+        "detail": {
+          "capture": false,
+          "file": "17-selected.png",
+          "stage": "selected"
+        },
+        "kind": "frame",
+        "ms": 4533
+      },
+      {
+        "detail": {
+          "label": "Следующий",
+          "x": 758.0,
+          "y": 163.0
+        },
+        "kind": "driver",
+        "ms": 4687
+      },
+      {
+        "detail": {
+          "capture": false,
+          "file": "19-middle.png",
+          "stage": "middle"
+        },
+        "kind": "frame",
+        "ms": 4819
+      },
+      {
+        "detail": {
+          "label": "Следующий",
+          "x": 758.0,
+          "y": 163.0
+        },
+        "kind": "driver",
+        "ms": 4973
+      },
+      {
+        "detail": {
+          "capture": false,
+          "file": "21-last.png",
+          "stage": "last"
+        },
+        "kind": "frame",
+        "ms": 5105
+      },
+      {
+        "detail": {
+          "label": "К сохранению",
+          "x": 883.0,
+          "y": 163.0
+        },
+        "kind": "driver",
+        "ms": 5259
+      },
+      {
+        "detail": {
+          "capture": false,
+          "file": "23-verify.png",
+          "stage": "verify"
+        },
+        "kind": "frame",
+        "ms": 5392
+      },
+      {
+        "detail": {
+          "label": "Сохранить новый XLSX",
+          "x": 339.0,
+          "y": 778.0
+        },
+        "kind": "driver",
+        "ms": 5546
+      },
+      {
+        "detail": {
+          "capture": false,
+          "file": "25-saved.png",
+          "stage": "saved"
+        },
+        "kind": "frame",
+        "ms": 5942
+      },
+      {
+        "detail": {
+          "label": "Подготовить письмо",
+          "x": 474.0,
+          "y": 230.0
+        },
+        "kind": "driver",
+        "ms": 6092
+      },
+      {
+        "detail": {
+          "capture": false,
+          "file": "27-draft.png",
+          "stage": "draft"
+        },
+        "kind": "frame",
+        "ms": 6219
+      },
+      {
+        "detail": {
+          "label": "Сохранить черновик EML",
+          "x": 348.0,
+          "y": 685.0
+        },
+        "kind": "driver",
+        "ms": 6372
+      },
+      {
+        "detail": {
+          "capture": false,
+          "file": "29-finished.png",
+          "stage": "finished"
+        },
+        "kind": "frame",
+        "ms": 6502
+      },
+      {
+        "detail": {
+          "differences": [
+            2,
+            33
+          ],
+          "selected": [
+            2,
+            17,
+            33
+          ],
+          "source_unchanged": true
+        },
+        "kind": "checked",
+        "ms": 6654
+      }
+    ],
+    "height": 870,
+    "render": "egui mesh CPU",
+    "transport": "Win32 PrintWindow",
+    "width": 1120
+  },
+  "verified": {
+    "transport": "Win32 PrintWindow",
+    "render": "egui mesh CPU",
+    "elapsed_ms": 6654,
+    "driver_clicks": 10,
+    "screenshots": 18,
+    "scan_captures": 6,
+    "rows": 128,
+    "numeric_columns": 33,
+    "selected": {
+      "Поставки": {
+        "old": "9 036,00",
+        "new": "9 024,00",
+        "delta": "−12,00"
+      },
+      "Возвраты": {
+        "old": "318,00",
+        "new": "318,00",
+        "delta": "0,00"
+      },
+      "Выручка, ₽": {
+        "old": "215 043,98",
+        "new": "215 062,72",
+        "delta": "18,74"
+      }
+    },
+    "attachment": [
+      "Поставки",
+      "Выручка, ₽"
+    ],
+    "recipient": false,
+    "sent": false,
+    "source_sha256": "bc86528b586a1e148d925a3bca76f82905dd53a947b6847eca332544c4f4e43d",
+    "book_sha256": "42a07eb3f4c0be3f2c03c36bf250bd4a21e85bc39fe9d19ab6b662e9fedecd73",
+    "draft_sha256": "395eb170fc56c9ca172f792fc37cd779df2403dd7eb2ccbb80711e28e5866403",
+    "attachment_sha256": "6c1cf433b50711aaf1924dba72d88741188c3378c923812f8ccd8d4e2f23d473",
+    "frames_sha256": "66546f43700fb6d5cf802a93422805816971e0040094ba5e7eb2ce4e32e30ddf"
+  }
+}
