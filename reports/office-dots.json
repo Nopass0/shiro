@@ -1,0 +1,200 @@
+{
+  "n_attempted": [
+    16000,
+    3200,
+    3200
+  ],
+  "seed": 530,
+  "split_seeds": [
+    7412,
+    7413,
+    7414
+  ],
+  "split_order": [
+    "train",
+    "dev",
+    "test"
+  ],
+  "splits": [
+    {
+      "normalized_words": 67,
+      "eligible_words": 61,
+      "fonts": 15,
+      "unique_font_files": 15,
+      "fonts_sha256": "e6d7ab46720f516bacd61816bffbd26cd8d3366902633a924efbf0eb9db3762f"
+    },
+    {
+      "normalized_words": 29,
+      "eligible_words": 27,
+      "fonts": 13,
+      "unique_font_files": 13,
+      "fonts_sha256": "116980baa36c85113ccd21b8bfdeb90b17d6bd340a4f01351b2b0c4ccd21008b"
+    },
+    {
+      "normalized_words": 27,
+      "eligible_words": 26,
+      "fonts": 2,
+      "unique_font_files": 2,
+      "fonts_sha256": "243fd8f40fadff7dd03a68e67ecd370434a6a18a3f021d8e36aca7468deeb7bc"
+    }
+  ],
+  "parameters": 26193,
+  "reader_sha256": "1be97afb267531b258070ab6f4b59a92f81069fdf99c5be7b28dc9c1625728f8",
+  "scope": "Synthetic letter classification only on examples where base CTC alignment matches. Dev selection minimizes missed dots plus three times extra dots.",
+  "threshold": 0.85,
+  "best": 17,
+  "scores": [
+    [
+      0,
+      1421,
+      0
+    ],
+    [
+      1,
+      168,
+      25
+    ],
+    [
+      2,
+      39,
+      37
+    ],
+    [
+      3,
+      46,
+      55
+    ],
+    [
+      4,
+      47,
+      20
+    ],
+    [
+      5,
+      99,
+      13
+    ],
+    [
+      6,
+      54,
+      16
+    ],
+    [
+      7,
+      20,
+      33
+    ],
+    [
+      8,
+      36,
+      23
+    ],
+    [
+      9,
+      17,
+      31
+    ],
+    [
+      10,
+      37,
+      23
+    ],
+    [
+      11,
+      27,
+      24
+    ],
+    [
+      12,
+      15,
+      39
+    ],
+    [
+      13,
+      29,
+      26
+    ],
+    [
+      14,
+      22,
+      57
+    ],
+    [
+      15,
+      20,
+      42
+    ],
+    [
+      16,
+      23,
+      32
+    ],
+    [
+      17,
+      32,
+      17
+    ],
+    [
+      18,
+      18,
+      44
+    ],
+    [
+      19,
+      23,
+      29
+    ],
+    [
+      20,
+      24,
+      31
+    ],
+    [
+      21,
+      14,
+      42
+    ],
+    [
+      22,
+      16,
+      61
+    ],
+    [
+      23,
+      24,
+      27
+    ],
+    [
+      24,
+      27,
+      50
+    ],
+    [
+      25,
+      43,
+      23
+    ]
+  ],
+  "train": {
+    "aligned_names": 13406,
+    "letters": 17031,
+    "contains_dots": 7595,
+    "missed": 8,
+    "extra": 0
+  },
+  "dev": {
+    "aligned_names": 2523,
+    "letters": 3262,
+    "contains_dots": 1421,
+    "missed": 32,
+    "extra": 17
+  },
+  "test": {
+    "aligned_names": 3052,
+    "letters": 4345,
+    "contains_dots": 1858,
+    "missed": 33,
+    "extra": 14
+  },
+  "sha256": "08acb257a30d76a12f775c970e5d97e8203c7877c61a8d44797c522fe142bc19"
+}

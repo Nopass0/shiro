@@ -1,0 +1,698 @@
+{
+  "scope": "One generated Russian request at the start, then only viewport PNGs. Isolated Chromium on the local exercise. A pass requires a verified download, all checks, review and explicit stop.",
+  "suite": "transfer",
+  "sha256": {
+    "models/display.onnx": "af41e4f71101b968d1b62162c94b860309cb5749c11fd03c1f65dba550642472",
+    "models/glyph_check.onnx": "1be97afb267531b258070ab6f4b59a92f81069fdf99c5be7b28dc9c1625728f8",
+    "models/dots.npz": "08acb257a30d76a12f775c970e5d97e8203c7877c61a8d44797c522fe142bc19",
+    "models/sight.npz": "92f0517f078e48c480515848e849311b2fef4de1d16c8c3835f9b5fbcb2fe623",
+    "models/brief.npz": "ea668ef1d55b4caebbd18eea34245d7ceabbcdc40477719fcf20c99911115f97",
+    "data/sight_route.json": "c94b7213a484f081ef3841bc97e5b566a33cf8cfa416a4a15fea672d134600de",
+    "shira/shift.py": "278ca98f20b5c161efea73bf8c412fa7c8eaf9fc0e04b2d93610b09780ec1d09",
+    "shira/dots.py": "0ffc3bab0f9122f0d7edb6249690823165dff455ed2a508baecec66d9047deed",
+    "shira/sight.py": "df2bc1367569a0505fbd257a85a1c70e10900bee4b99fcd5f1552dd4887c9779",
+    "shira/brief.py": "39a2fa58f750a16dc6cfa6282cd8dd338db821d6f3c10443b905f0d4217714f3",
+    "shira/brief_shift.py": "e98d65ba394be95d7b9f84d00c4f73130838d3d07f63e4481419a1873e4685e9",
+    "shira/brief_slots.py": "3932f3d397a725bbd754f6f918bfac52230d0209560deea0896453d5f1e28166",
+    "shira/brief_screen.py": "0b2720ad2838d4c5b67985dd109a99b6a0963c9c3ef12c6eaa139c7641ea9736",
+    "shira/brief_model.py": "b7e8eafd1640098cb45bb3ed69bb43c05224feef81b88d921bbe7b7a7a45f2a1",
+    "shira/watch.py": "27dd750a4b5d02356099e7e9eefd0cd8975a177b6ad34d2fcd9397fdb59428de",
+    "shira/quick_ocr.py": "5ea3541f06af4121a2312277bf19acebad7eab86f62e9ba76f3655849591961d",
+    "shira/printnet.py": "307cceb3183d923e611740ef1c69d4f5bfe177909269a6240dc030c2d500c63c",
+    "bench/office_web/loop.py": "b6fde18ea733ab30397b9608f8144bcbed3eb0dd49dc87a970929323f2a1db5e"
+  },
+  "episodes": 16,
+  "ok": 16,
+  "total_actions": 790,
+  "stop_reasons": {
+    "stop": 16
+  },
+  "policy_ms": {
+    "mean": 131.951,
+    "median": 114.879,
+    "p95": 255.2
+  },
+  "wall_ms": {
+    "mean": 21649.607,
+    "median": 21042.37,
+    "p95": 25577.005
+  },
+  "runs": [
+    {
+      "seed": 911768182,
+      "width": 986,
+      "height": 709,
+      "theme": "lagoon",
+      "layout": "left",
+      "ok": true,
+      "stage": 46,
+      "requested_end": 46,
+      "reason": "stop",
+      "policy_stop": "end of learned route",
+      "steps": 51,
+      "actions": {
+        "click": 37,
+        "type": 6,
+        "scroll": 8
+      },
+      "checks": {
+        "search": true,
+        "sort": true,
+        "edition": true,
+        "repair": true,
+        "sources": true,
+        "criteria": true,
+        "book": true,
+        "document": true,
+        "reply": true,
+        "attachments": true
+      },
+      "download_verified": true,
+      "reviewed": true,
+      "issues": 0,
+      "chromium": "156.0.8078.79",
+      "policy_ms": {
+        "mean": 93.068,
+        "median": 83.642,
+        "p95": 141.01
+      },
+      "interaction_ms": 14142.13,
+      "wall_ms": 19016.35
+    },
+    {
+      "seed": 1395969775,
+      "width": 1624,
+      "height": 903,
+      "theme": "indigo",
+      "layout": "left",
+      "ok": true,
+      "stage": 46,
+      "requested_end": 46,
+      "reason": "stop",
+      "policy_stop": "end of learned route",
+      "steps": 48,
+      "actions": {
+        "click": 37,
+        "type": 6,
+        "scroll": 5
+      },
+      "checks": {
+        "search": true,
+        "sort": true,
+        "edition": true,
+        "repair": true,
+        "sources": true,
+        "criteria": true,
+        "book": true,
+        "document": true,
+        "reply": true,
+        "attachments": true
+      },
+      "download_verified": true,
+      "reviewed": true,
+      "issues": 0,
+      "chromium": "156.0.8078.79",
+      "policy_ms": {
+        "mean": 159.322,
+        "median": 133.36,
+        "p95": 271.958
+      },
+      "interaction_ms": 20231.82,
+      "wall_ms": 24467.39
+    },
+    {
+      "seed": 2035914579,
+      "width": 1625,
+      "height": 827,
+      "theme": "lagoon",
+      "layout": "right",
+      "ok": true,
+      "stage": 46,
+      "requested_end": 46,
+      "reason": "stop",
+      "policy_stop": "end of learned route",
+      "steps": 51,
+      "actions": {
+        "click": 37,
+        "type": 6,
+        "scroll": 8
+      },
+      "checks": {
+        "search": true,
+        "sort": true,
+        "edition": true,
+        "repair": true,
+        "sources": true,
+        "criteria": true,
+        "book": true,
+        "document": true,
+        "reply": true,
+        "attachments": true
+      },
+      "download_verified": true,
+      "reviewed": true,
+      "issues": 0,
+      "chromium": "156.0.8078.79",
+      "policy_ms": {
+        "mean": 132.37,
+        "median": 115.635,
+        "p95": 233.913
+      },
+      "interaction_ms": 19120.82,
+      "wall_ms": 22993.91
+    },
+    {
+      "seed": 1104366851,
+      "width": 1502,
+      "height": 718,
+      "theme": "indigo",
+      "layout": "right",
+      "ok": true,
+      "stage": 46,
+      "requested_end": 46,
+      "reason": "stop",
+      "policy_stop": "end of learned route",
+      "steps": 49,
+      "actions": {
+        "click": 37,
+        "type": 6,
+        "scroll": 6
+      },
+      "checks": {
+        "search": true,
+        "sort": true,
+        "edition": true,
+        "repair": true,
+        "sources": true,
+        "criteria": true,
+        "book": true,
+        "document": true,
+        "reply": true,
+        "attachments": true
+      },
+      "download_verified": true,
+      "reviewed": true,
+      "issues": 0,
+      "chromium": "156.0.8078.79",
+      "policy_ms": {
+        "mean": 107.23,
+        "median": 92.619,
+        "p95": 182.938
+      },
+      "interaction_ms": 15704.95,
+      "wall_ms": 18793.92
+    },
+    {
+      "seed": 616240364,
+      "width": 1608,
+      "height": 998,
+      "theme": "lagoon",
+      "layout": "left",
+      "ok": true,
+      "stage": 46,
+      "requested_end": 46,
+      "reason": "stop",
+      "policy_stop": "end of learned route",
+      "steps": 50,
+      "actions": {
+        "click": 37,
+        "type": 6,
+        "scroll": 7
+      },
+      "checks": {
+        "search": true,
+        "sort": true,
+        "edition": true,
+        "repair": true,
+        "sources": true,
+        "criteria": true,
+        "book": true,
+        "document": true,
+        "reply": true,
+        "attachments": true
+      },
+      "download_verified": true,
+      "reviewed": true,
+      "issues": 0,
+      "chromium": "156.0.8078.79",
+      "policy_ms": {
+        "mean": 149.126,
+        "median": 136.43,
+        "p95": 223.903
+      },
+      "interaction_ms": 19660.63,
+      "wall_ms": 22799.89
+    },
+    {
+      "seed": 944708393,
+      "width": 1308,
+      "height": 859,
+      "theme": "indigo",
+      "layout": "left",
+      "ok": true,
+      "stage": 46,
+      "requested_end": 46,
+      "reason": "stop",
+      "policy_stop": "end of learned route",
+      "steps": 49,
+      "actions": {
+        "click": 37,
+        "type": 6,
+        "scroll": 6
+      },
+      "checks": {
+        "search": true,
+        "sort": true,
+        "edition": true,
+        "repair": true,
+        "sources": true,
+        "criteria": true,
+        "book": true,
+        "document": true,
+        "reply": true,
+        "attachments": true
+      },
+      "download_verified": true,
+      "reviewed": true,
+      "issues": 0,
+      "chromium": "156.0.8078.79",
+      "policy_ms": {
+        "mean": 138.192,
+        "median": 122.466,
+        "p95": 229.66
+      },
+      "interaction_ms": 17846.92,
+      "wall_ms": 21074.61
+    },
+    {
+      "seed": 1884442638,
+      "width": 1224,
+      "height": 769,
+      "theme": "lagoon",
+      "layout": "right",
+      "ok": true,
+      "stage": 46,
+      "requested_end": 46,
+      "reason": "stop",
+      "policy_stop": "end of learned route",
+      "steps": 49,
+      "actions": {
+        "click": 37,
+        "type": 6,
+        "scroll": 6
+      },
+      "checks": {
+        "search": true,
+        "sort": true,
+        "edition": true,
+        "repair": true,
+        "sources": true,
+        "criteria": true,
+        "book": true,
+        "document": true,
+        "reply": true,
+        "attachments": true
+      },
+      "download_verified": true,
+      "reviewed": true,
+      "issues": 0,
+      "chromium": "156.0.8078.79",
+      "policy_ms": {
+        "mean": 118.387,
+        "median": 98.063,
+        "p95": 195.256
+      },
+      "interaction_ms": 16152.01,
+      "wall_ms": 19429.4
+    },
+    {
+      "seed": 318782667,
+      "width": 1469,
+      "height": 890,
+      "theme": "indigo",
+      "layout": "right",
+      "ok": true,
+      "stage": 46,
+      "requested_end": 46,
+      "reason": "stop",
+      "policy_stop": "end of learned route",
+      "steps": 49,
+      "actions": {
+        "click": 37,
+        "type": 6,
+        "scroll": 6
+      },
+      "checks": {
+        "search": true,
+        "sort": true,
+        "edition": true,
+        "repair": true,
+        "sources": true,
+        "criteria": true,
+        "book": true,
+        "document": true,
+        "reply": true,
+        "attachments": true
+      },
+      "download_verified": true,
+      "reviewed": true,
+      "issues": 0,
+      "chromium": "156.0.8078.79",
+      "policy_ms": {
+        "mean": 150.435,
+        "median": 131.128,
+        "p95": 261.641
+      },
+      "interaction_ms": 19097.71,
+      "wall_ms": 22391.21
+    },
+    {
+      "seed": 2040700461,
+      "width": 1564,
+      "height": 960,
+      "theme": "lagoon",
+      "layout": "left",
+      "ok": true,
+      "stage": 46,
+      "requested_end": 46,
+      "reason": "stop",
+      "policy_stop": "end of learned route",
+      "steps": 49,
+      "actions": {
+        "click": 37,
+        "type": 6,
+        "scroll": 6
+      },
+      "checks": {
+        "search": true,
+        "sort": true,
+        "edition": true,
+        "repair": true,
+        "sources": true,
+        "criteria": true,
+        "book": true,
+        "document": true,
+        "reply": true,
+        "attachments": true
+      },
+      "download_verified": true,
+      "reviewed": true,
+      "issues": 0,
+      "chromium": "156.0.8078.79",
+      "policy_ms": {
+        "mean": 204.788,
+        "median": 194.776,
+        "p95": 361.497
+      },
+      "interaction_ms": 24176.91,
+      "wall_ms": 28905.85
+    },
+    {
+      "seed": 791220514,
+      "width": 1596,
+      "height": 821,
+      "theme": "indigo",
+      "layout": "left",
+      "ok": true,
+      "stage": 46,
+      "requested_end": 46,
+      "reason": "stop",
+      "policy_stop": "end of learned route",
+      "steps": 50,
+      "actions": {
+        "click": 37,
+        "type": 6,
+        "scroll": 7
+      },
+      "checks": {
+        "search": true,
+        "sort": true,
+        "edition": true,
+        "repair": true,
+        "sources": true,
+        "criteria": true,
+        "book": true,
+        "document": true,
+        "reply": true,
+        "attachments": true
+      },
+      "download_verified": true,
+      "reviewed": true,
+      "issues": 0,
+      "chromium": "156.0.8078.79",
+      "policy_ms": {
+        "mean": 138.577,
+        "median": 129.058,
+        "p95": 259.077
+      },
+      "interaction_ms": 18664.84,
+      "wall_ms": 22794.17
+    },
+    {
+      "seed": 215416678,
+      "width": 1323,
+      "height": 975,
+      "theme": "lagoon",
+      "layout": "right",
+      "ok": true,
+      "stage": 46,
+      "requested_end": 46,
+      "reason": "stop",
+      "policy_stop": "end of learned route",
+      "steps": 48,
+      "actions": {
+        "click": 37,
+        "type": 6,
+        "scroll": 5
+      },
+      "checks": {
+        "search": true,
+        "sort": true,
+        "edition": true,
+        "repair": true,
+        "sources": true,
+        "criteria": true,
+        "book": true,
+        "document": true,
+        "reply": true,
+        "attachments": true
+      },
+      "download_verified": true,
+      "reviewed": true,
+      "issues": 0,
+      "chromium": "156.0.8078.79",
+      "policy_ms": {
+        "mean": 137.988,
+        "median": 114.936,
+        "p95": 262.408
+      },
+      "interaction_ms": 19227.77,
+      "wall_ms": 22891.53
+    },
+    {
+      "seed": 1451789621,
+      "width": 1218,
+      "height": 990,
+      "theme": "indigo",
+      "layout": "right",
+      "ok": true,
+      "stage": 46,
+      "requested_end": 46,
+      "reason": "stop",
+      "policy_stop": "end of learned route",
+      "steps": 49,
+      "actions": {
+        "click": 37,
+        "type": 6,
+        "scroll": 6
+      },
+      "checks": {
+        "search": true,
+        "sort": true,
+        "edition": true,
+        "repair": true,
+        "sources": true,
+        "criteria": true,
+        "book": true,
+        "document": true,
+        "reply": true,
+        "attachments": true
+      },
+      "download_verified": true,
+      "reviewed": true,
+      "issues": 0,
+      "chromium": "156.0.8078.79",
+      "policy_ms": {
+        "mean": 129.417,
+        "median": 110.614,
+        "p95": 224.562
+      },
+      "interaction_ms": 17784.25,
+      "wall_ms": 21010.13
+    },
+    {
+      "seed": 412325136,
+      "width": 990,
+      "height": 770,
+      "theme": "lagoon",
+      "layout": "left",
+      "ok": true,
+      "stage": 46,
+      "requested_end": 46,
+      "reason": "stop",
+      "policy_stop": "end of learned route",
+      "steps": 49,
+      "actions": {
+        "click": 37,
+        "type": 6,
+        "scroll": 6
+      },
+      "checks": {
+        "search": true,
+        "sort": true,
+        "edition": true,
+        "repair": true,
+        "sources": true,
+        "criteria": true,
+        "book": true,
+        "document": true,
+        "reply": true,
+        "attachments": true
+      },
+      "download_verified": true,
+      "reviewed": true,
+      "issues": 0,
+      "chromium": "156.0.8078.79",
+      "policy_ms": {
+        "mean": 107.001,
+        "median": 95.529,
+        "p95": 200.838
+      },
+      "interaction_ms": 16105.77,
+      "wall_ms": 20051.72
+    },
+    {
+      "seed": 1540461371,
+      "width": 1165,
+      "height": 925,
+      "theme": "indigo",
+      "layout": "left",
+      "ok": true,
+      "stage": 46,
+      "requested_end": 46,
+      "reason": "stop",
+      "policy_stop": "end of learned route",
+      "steps": 50,
+      "actions": {
+        "click": 37,
+        "type": 6,
+        "scroll": 7
+      },
+      "checks": {
+        "search": true,
+        "sort": true,
+        "edition": true,
+        "repair": true,
+        "sources": true,
+        "criteria": true,
+        "book": true,
+        "document": true,
+        "reply": true,
+        "attachments": true
+      },
+      "download_verified": true,
+      "reviewed": true,
+      "issues": 0,
+      "chromium": "156.0.8078.79",
+      "policy_ms": {
+        "mean": 118.384,
+        "median": 101.779,
+        "p95": 226.395
+      },
+      "interaction_ms": 16914.23,
+      "wall_ms": 20519.04
+    },
+    {
+      "seed": 839186382,
+      "width": 1144,
+      "height": 936,
+      "theme": "lagoon",
+      "layout": "right",
+      "ok": true,
+      "stage": 46,
+      "requested_end": 46,
+      "reason": "stop",
+      "policy_stop": "end of learned route",
+      "steps": 50,
+      "actions": {
+        "click": 37,
+        "type": 6,
+        "scroll": 7
+      },
+      "checks": {
+        "search": true,
+        "sort": true,
+        "edition": true,
+        "repair": true,
+        "sources": true,
+        "criteria": true,
+        "book": true,
+        "document": true,
+        "reply": true,
+        "attachments": true
+      },
+      "download_verified": true,
+      "reviewed": true,
+      "issues": 0,
+      "chromium": "156.0.8078.79",
+      "policy_ms": {
+        "mean": 119.826,
+        "median": 104.671,
+        "p95": 192.149
+      },
+      "interaction_ms": 17176.46,
+      "wall_ms": 20399.34
+    },
+    {
+      "seed": 1620883596,
+      "width": 979,
+      "height": 988,
+      "theme": "indigo",
+      "layout": "right",
+      "ok": true,
+      "stage": 46,
+      "requested_end": 46,
+      "reason": "stop",
+      "policy_stop": "end of learned route",
+      "steps": 49,
+      "actions": {
+        "click": 37,
+        "type": 6,
+        "scroll": 6
+      },
+      "checks": {
+        "search": true,
+        "sort": true,
+        "edition": true,
+        "repair": true,
+        "sources": true,
+        "criteria": true,
+        "book": true,
+        "document": true,
+        "reply": true,
+        "attachments": true
+      },
+      "download_verified": true,
+      "reviewed": true,
+      "issues": 0,
+      "chromium": "156.0.8078.79",
+      "policy_ms": {
+        "mean": 109.347,
+        "median": 100.597,
+        "p95": 184.808
+      },
+      "interaction_ms": 15700.33,
+      "wall_ms": 18855.25
+    }
+  ]
+}

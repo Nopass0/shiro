@@ -19,6 +19,8 @@ from contextlib import nullcontext
 from pathlib import Path
 from time import perf_counter
 
+from shira.shift import FINISH
+
 from .isolated import isolated, viewport
 from .records import DRAFT, MAX_FILE
 from .session import Session
@@ -48,10 +50,6 @@ KEYS = {
     "Shift+ArrowLeft",
     "Shift+ArrowRight",
 }
-FINISH = (
-    " Сохрани черновик с коротким ответом на русском языке. "
-    "Скачай «Черновик.eml», нажми «Проверить итог» и заверши смену."
-)
 
 
 def integer(value, lo, hi):

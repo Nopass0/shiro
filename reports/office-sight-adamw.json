@@ -1,0 +1,171 @@
+{
+  "optimizer": "adamw",
+  "train": [
+    "train0",
+    "train1",
+    "train2",
+    "train3",
+    "train4",
+    "train5"
+  ],
+  "development": [
+    "probe1",
+    "probe2"
+  ],
+  "reader": "af41e4f71101b968d1b62162c94b860309cb5749c11fd03c1f65dba550642472",
+  "parameters": 3793,
+  "train_labels": 258,
+  "dev_labels": 86,
+  "reader_version": "9e742f4da50372556ee9af4757032d0f8d52066d57f9158521865b2343e002a9",
+  "scope": "Synthetic RGB demonstrations. Development split selected the epoch. Labels give click or scroll target regions, never a closed-loop success.",
+  "seed": 2689,
+  "lr": 0.009,
+  "epochs": 92,
+  "scores": [
+    [
+      0,
+      6,
+      3
+    ],
+    [
+      4,
+      255,
+      85
+    ],
+    [
+      8,
+      258,
+      86
+    ],
+    [
+      12,
+      258,
+      86
+    ],
+    [
+      16,
+      258,
+      86
+    ],
+    [
+      20,
+      258,
+      86
+    ],
+    [
+      24,
+      258,
+      86
+    ],
+    [
+      28,
+      258,
+      86
+    ],
+    [
+      32,
+      258,
+      86
+    ],
+    [
+      36,
+      258,
+      86
+    ],
+    [
+      40,
+      258,
+      86
+    ],
+    [
+      44,
+      258,
+      86
+    ],
+    [
+      48,
+      258,
+      86
+    ],
+    [
+      52,
+      258,
+      86
+    ],
+    [
+      56,
+      258,
+      86
+    ],
+    [
+      60,
+      258,
+      86
+    ],
+    [
+      64,
+      258,
+      86
+    ],
+    [
+      68,
+      258,
+      86
+    ],
+    [
+      72,
+      258,
+      86
+    ],
+    [
+      76,
+      258,
+      86
+    ],
+    [
+      80,
+      258,
+      86
+    ],
+    [
+      84,
+      258,
+      86
+    ],
+    [
+      88,
+      258,
+      86
+    ],
+    [
+      92,
+      258,
+      86
+    ]
+  ],
+  "best": 8,
+  "seen": {
+    "click": [
+      222,
+      222
+    ],
+    "scroll": [
+      36,
+      36
+    ],
+    "possible": 258
+  },
+  "dev": {
+    "click": [
+      74,
+      74
+    ],
+    "scroll": [
+      12,
+      12
+    ],
+    "possible": 86
+  },
+  "seconds": 22.345,
+  "sha256": "7b6e92b373777ff83882a564c19d9c11d96910476b10e08d24bd2e92669c0a78"
+}
