@@ -499,6 +499,7 @@ def inspect(request, alternatives=None):
         "separator",
         "audit",
         "differences",
+        "training_document",
     } != {
         "kind",
         "sheet",
@@ -513,12 +514,16 @@ def inspect(request, alternatives=None):
     separator = request.get("separator", "auto")
     add_audit = request.get("audit", False)
     differences = request.get("differences", False)
+    guided = request.get("training_document", False)
     if (
         kind not in ("csv", "xlsx", "eml")
         or encoding not in ("auto", "cp1251")
         or separator not in ("auto", ",", ";", "\t")
         or type(add_audit) is not bool
         or type(differences) is not bool
+        or type(guided) is not bool
+        or guided
+        and (kind != "eml" or sheet != 0 or encoding != "auto" or separator != "auto")
         or (differences and (not add_audit or not chosen))
         or type(sheet) is not int
         or not isinstance(chosen, list)
@@ -535,12 +540,18 @@ def inspect(request, alternatives=None):
         from integrations.office.envelope import Unsupported, attachment
 
         try:
-            actual, payload = attachment(raw)
+            reports = [] if guided else None
+            actual, payload = attachment(raw, reports=reports)
         except Unsupported as e:
             raise Invalid(str(e)) from None
     try:
         names, codec, headers, body, last = table(
-            payload, actual, sheet, encoding, separator, None if chosen else alternatives
+            payload,
+            actual,
+            sheet,
+            encoding,
+            separator,
+            None if chosen else alternatives,
         )
     except Invalid as e:
         if kind == "eml" and actual == "csv" and not chosen:
@@ -572,6 +583,17 @@ def inspect(request, alternatives=None):
         "sample": [[text(v)[:75] for v in row] for row in body[:4]],
         "columns": [item[0] for item in results.values()],
     }
+    if guided:
+        from integrations.office.envelope import training_report
+
+        try:
+            if actual != "xlsx" or names != ["Сводка"]:
+                raise Unsupported()
+            answer["document"] = training_report(reports[0], headers, body, last)
+        except Unsupported:
+            raise Invalid(
+                "Документ учебной смены не совпал с книгой. Новая сверка не начата."
+            ) from None
     if chosen:
         out, audit = build(headers, body, last, chosen, results)
         answer.update(

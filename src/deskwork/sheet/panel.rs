@@ -84,7 +84,7 @@ fn worth_summing(name: &str) -> bool {
 }
 
 impl Sheet {
-    fn available(&self) -> bool {
+    pub(in crate::deskwork) fn available(&self) -> bool {
         self.root.is_absolute()
             && self.root.join("integrations/office/totals.py").is_file()
             && super::super::edge::python(&self.root).is_some()
@@ -141,7 +141,10 @@ impl Sheet {
             return false;
         }
         let close = ctx.input_mut(|i| i.consume_key(Modifiers::NONE, Key::Escape));
-        let mut back = close;
+        let mut back = close && !self.lesson.visible();
+        if close {
+            self.lesson.close();
+        }
         let mut pick = false;
         let mut save = false;
         let mut draft = false;
@@ -271,7 +274,11 @@ impl Sheet {
             let v=&plan.view;
             card(PANEL,12).show(ui,|ui|{
                 ui.set_min_width(ui.available_width());
-                short(ui,plan.source.path().display().to_string(),LILAC);
+                if v.document.is_some(){
+                    self.lesson.link(ui,v,self.vision.busy());
+                }else{
+                    short(ui,plan.source.path().display().to_string(),LILAC);
+                }
                 let from_mail=plan.source.kind()=="eml";
                 let is_csv=plan.source.kind()=="csv" || from_mail && v.codec.starts_with("EML · CSV · ");
                 ui.horizontal_wrapped(|ui|{
@@ -287,7 +294,9 @@ impl Sheet {
                         change=Some((plan.source.clone(),v.sheet));
                     }
                 });
-                if from_mail {
+                if v.document.is_some(){
+                    ui.label(text("Вложение «Таблица.xlsx». Проверяю столбцы по снимку этого окна. Сохранение только по кнопке.",13.,MUTE));
+                }else if from_mail {
                     ui.label(text("Читаю только таблицу из письма. В новый черновик не перенесу адреса, тему и текст письма.",13.,MUTE));
                 }
                 ui.label(text(if v.has_total{"Разница = сумма строк − прежний итог. Пропущенные значения требуют сверки."}else{"Итоговая строка не найдена. Считаю все строки после заголовка."},13.,MUTE));
@@ -320,7 +329,7 @@ impl Sheet {
                         rows.record(ui,c.index,&box_response);
                         if navigation==vision::Navigate::Column(c.index){focus=Some(box_response.rect.center());}
                         if box_response.changed(){
-                            self.vision.cancel();
+                            self.vision.manual();
                             plan.selected.retain(|x|*x!=c.index);
                             if marked {plan.selected.push(c.index);plan.selected.sort_unstable();}
                             self.status.clear();
@@ -352,6 +361,7 @@ impl Sheet {
             if let Some(status)=self.vision.tick(ui,rows,request,&self.root,&self.global,plan){
                 self.status=status;
             }
+            let can_save=self.vision.feedback(ui,plan,&mut self.status);
             let differences=plan.diff_count();
             let v=&plan.view;
             ui.add_space(5.);
@@ -363,7 +373,11 @@ impl Sheet {
             }
             card(ROW,12).show(ui,|ui|{
                 ui.set_min_width(ui.available_width());
-                short(ui,plan.source.output().display().to_string(),LILAC);
+                if v.document.is_some(){
+                    short(ui,format!("Сверка Shiro   /   {}",plan.source.output().file_name().unwrap_or_default().to_string_lossy()),LILAC);
+                }else{
+                    short(ui,plan.source.output().display().to_string(),LILAC);
+                }
                 ui.label(text("В новую книгу войдут значения выбранного листа и отдельный лист сравнения. Оформление и формулы не переносятся. Существующие файлы останутся на месте.",13.,MUTE));
                 ui.horizontal_wrapped(|ui|{
                     if ui.checkbox(&mut plan.only_differences,text("В письмо только расхождения",14.,INK)).changed(){self.status.clear();}
@@ -374,7 +388,7 @@ impl Sheet {
                     }
                 });
                 ui.horizontal_wrapped(|ui|{
-                    save=ui.add_enabled_ui(!plan.selected.is_empty() && change.is_none(),|ui|primary(ui,"Сохранить новый XLSX")).inner;
+                    save=ui.add_enabled_ui(can_save && !plan.selected.is_empty() && change.is_none(),|ui|primary(ui,"Сохранить новый XLSX")).inner;
                     ui.label(text(format!("Выбрано столбцов — {}",plan.selected.len()),13.,INK));
                 });
             });
@@ -391,6 +405,9 @@ impl Sheet {
                 });
             });
         });
+        if let Some(plan)=self.preview.as_ref() {
+            self.lesson.show(&ctx,&plan.view);
+        }
         if pick {
             self.start(&ctx, Action::Pick);
         } else if let Some((source, tab)) = change {

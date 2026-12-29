@@ -57,13 +57,81 @@ def png_series(folder, record):
     )
     steps = [s["detail"] for s in data if s["kind"] == "frame"]
     drivers = [s["detail"]["label"] for s in data if s["kind"] == "driver"]
-    question = "Сверь заказы и сумму без объёма"
+    captures = record["captures"]
+    guided = data[1]["kind"] == "guided"
+    if guided:
+        question = "Сверь заказы, объём и сумму"
+        actions = [
+            "Открыть сводку",
+            "Вернуться к выбору",
+            "Объём",
+            "Обучить на правке",
+            "Снять отметки",
+            "Выбрать по окну",
+            "Применить правку",
+            "Забыть правку",
+        ]
+        stages = [
+            "scan",
+            "scan",
+            "initial",
+            "document",
+            "before",
+            "corrected",
+            "learned",
+            "cleared",
+            "scan",
+            "scan",
+            "suggested",
+            "selected",
+            "forgotten",
+        ]
+        check(captures == 4, "Нужны две полные пары снимков для повтора")
+        sequence = [
+            (s["kind"], s["detail"].get("stage", s["detail"].get("label")))
+            for s in data
+            if s["kind"] in ("frame", "driver")
+        ]
+        check(
+            sequence[:3] == [("frame", v) for v in stages[:3]]
+            and sequence[3:13]
+            == [
+                ("driver", actions[0]),
+                ("frame", "document"),
+                ("driver", actions[1]),
+                ("frame", "before"),
+                ("driver", "Объём"),
+                ("frame", "corrected"),
+                ("driver", "Обучить на правке"),
+                ("frame", "learned"),
+                ("driver", "Снять отметки"),
+                ("frame", "cleared"),
+            ]
+            and sequence[13:21]
+            == [
+                ("driver", "Выбрать по окну"),
+                ("frame", "scan"),
+                ("frame", "scan"),
+                ("frame", "suggested"),
+                ("driver", "Применить правку"),
+                ("frame", "selected"),
+                ("driver", "Забыть правку"),
+                ("frame", "forgotten"),
+            ],
+            "Нарушено чередование действий и кадров при обучении",
+        )
+    else:
+        question = "Сверь заказы и сумму без объёма"
+        actions = ["Сверить вложение", question, "Выбрать по окну"]
+        stages = ["edge", "loaded", "prompt", *(["scan"] * captures), "selected"]
+        check(
+            2 <= captures <= 8 and captures % 2 == 0,
+            "Ожидался контрольный просмотр после чтения",
+        )
     check(
         drivers
         == [
-            "Сверить вложение",
-            question,
-            "Выбрать по окну",
+            *actions,
             "Сохранить новый XLSX",
             "Подготовить письмо",
             "Сохранить черновик EML",
@@ -71,26 +139,12 @@ def png_series(folder, record):
         "Нарушен порядок подтверждений",
     )
     check(
-        [s["detail"] for s in data if s["kind"] == "prompt"] == [question],
+        [(s["kind"], s["detail"]) for s in data if s["kind"] in ("prompt", "guided")]
+        == [("guided" if guided else "prompt", question)],
         "Изменён запрос",
     )
-    captures = record["captures"]
     check(
-        2 <= captures <= 8 and captures % 2 == 0,
-        "Ожидался контрольный просмотр после чтения",
-    )
-    check(
-        [s["stage"] for s in steps]
-        == [
-            "edge",
-            "loaded",
-            "prompt",
-            *(["scan"] * captures),
-            "selected",
-            "saved",
-            "draft",
-            "finished",
-        ],
+        [s["stage"] for s in steps] == [*stages, "saved", "draft", "finished"],
         "Этапы визуальной проверки",
     )
     if record["transport"].startswith("Win32"):
@@ -106,6 +160,16 @@ def png_series(folder, record):
             check(step["capture"] == (step["stage"] == "scan"), "Признак снимка OCR")
             frame(folder / step["file"], (1120, 870), digest)
     return {
+        **(
+            {
+                "guided": True,
+                "learn_events": 1,
+                "confirmed_suggestions": 1,
+                "forget_events": 1,
+            }
+            if guided
+            else {}
+        ),
         "transport": record["transport"],
         "frames": len(steps),
         "ocr_captures": captures,

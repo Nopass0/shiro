@@ -2,6 +2,7 @@
 //! Геометрия egui служит для проверки уже полученной точки перед отметкой.
 use super::*;
 mod amount;
+mod correction;
 mod scroll;
 use crate::theme::{key, text, MINT, MUTE};
 use egui::{
@@ -375,6 +376,8 @@ fn frame(
 #[derive(Default)]
 pub(super) struct Selection {
     query: String,
+    guided: bool,
+    correction: correction::Adapt,
     request: Option<Request>,
     sweep: Option<scroll::Sweep>,
     current_target: usize,
@@ -444,6 +447,24 @@ pub(super) enum Navigate {
 }
 
 impl Selection {
+    pub(super) fn begin_lesson(&mut self) {
+        self.query = "Сверь заказы, объём и сумму".into();
+        self.guided = true;
+    }
+    pub(super) fn feedback(&mut self, ui: &mut Ui, plan: &mut Check, status: &mut String) -> bool {
+        if self.busy() {
+            return false;
+        }
+        let previous = plan.selected.clone();
+        let allowed = self.correction.ui(ui, &self.query, plan, status);
+        if plan.selected != previous {
+            self.current_target = 0;
+            self.highlight = Some(Instant::now());
+            ui.ctx().request_repaint();
+            return false;
+        }
+        allowed
+    }
     pub(super) fn navigate(&mut self, ui: &mut Ui, plan: &mut Check) -> Navigate {
         let mut target = Navigate::Idle;
         let n = plan.selected.len();
@@ -494,7 +515,7 @@ impl Selection {
         Id::new("shiro-sheet-pixel-query")
     }
     pub(super) fn busy(&self) -> bool {
-        self.request.is_some() || self.sweep.is_some()
+        self.guided || self.request.is_some() || self.sweep.is_some()
     }
     pub(super) fn sweeping(&self) -> bool {
         self.sweep.is_some()
@@ -514,15 +535,21 @@ impl Selection {
             });
         }
     }
-    pub(super) fn cancel(&mut self) {
+    pub(super) fn manual(&mut self) {
+        self.guided = false;
         self.stop.stop();
         self.request = None;
         self.sweep = None;
         self.current_target = 0;
         self.highlight = None;
     }
+    pub(super) fn cancel(&mut self) {
+        self.manual();
+        self.correction.invalidate();
+    }
     pub(super) fn clear(&mut self) {
         self.cancel();
+        self.correction = correction::Adapt::default();
         self.query.clear();
         if let Some(ctx) = self.ctx.take() {
             ctx.memory_mut(|m| m.surrender_focus(Self::id()));
@@ -530,6 +557,7 @@ impl Selection {
         }
     }
     pub(super) fn controls(&mut self, ui: &mut Ui, root: &Path, empty: bool) -> bool {
+        let auto = std::mem::take(&mut self.guided);
         if !root.join("models/office_choice.npz").is_file() {
             return false;
         }
@@ -547,6 +575,7 @@ impl Selection {
                     .hint_text("Сверь заказы и сумму без объёма"),
             );
             let enter = input.lost_focus() && ui.input(|i| i.key_pressed(egui::Key::Enter));
+            if input.changed(){self.correction.invalidate();}
             if busy {
                 if key(ui, "Отменить выбор", false) {
                     self.cancel();
@@ -556,7 +585,7 @@ impl Selection {
                 let valid = empty && !self.query.trim().is_empty();
                 let control = ui.add_enabled_ui(valid, |ui| key(ui, "Выбрать по окну", false));
                 control.response.on_hover_text(NOTE);
-                request = valid && (control.inner || enter);
+                request = valid && (control.inner || enter || auto && !input.changed());
                 if empty {
                     ui.label(text("По сумме", 13., MINT)).on_hover_text(
                         "Во всех числовых заголовках нужна одна единица — ₽, €, $ или шт.\nНапример, «Итоги ₽ не меньше 1200,50» или «Итоги шт наибольшие 3».\nПоддерживаются больше, меньше, ровно, не меньше, не больше, наибольшие и наименьшие."
@@ -596,6 +625,7 @@ impl Selection {
             }
         }
         if request && !global.stopped() && plan.selected.is_empty() {
+            self.correction.invalidate();
             let (command, only_differences) = match split_scope(&self.query) {
                 Ok(request) => request,
                 Err(msg) => return Some(msg.into()),
@@ -641,6 +671,7 @@ impl Selection {
                     return None;
                 }
                 Ok(true) => {
+                    self.correction.observe(&self.query, plan);
                     self.highlight = Some(Instant::now());
                     ctx.request_repaint();
                     let note = if plan.only_differences {
@@ -705,6 +736,7 @@ impl Selection {
                         Ok(ids) if !self.stop.stopped() && !global.stopped() => {
                             plan.selected = ids;
                             plan.only_differences |= current.only_differences;
+                            self.correction.observe(&self.query, plan);
                             self.highlight = Some(Instant::now());
                             ctx.request_repaint();
                             return Some(if plan.only_differences {

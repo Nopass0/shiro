@@ -133,7 +133,7 @@ def base64_payload(body):
     return payload
 
 
-def items(body, data, *, alternative=False):
+def items(body, data, *, alternative=False, reports=None):
     """До шести частей, максимум один уровень текстовых альтернатив."""
     for fields, piece in parts(body, data):
         media, attrs = params(fields.get(b"content-type", b""))
@@ -157,14 +157,19 @@ def items(body, data, *, alternative=False):
             require(filename(attrs, b"name") == label)
         require(encoding == b"base64")
         if media == b"text/html" and kind in ("html", "htm"):
-            # В учебном письме Edge также есть HTML. Его содержимое не читаем.
+            # При обычном открытии EML даже Base64 документа не декодируется.
+            if reports is not None:
+                require(label == "Сводка.html" and not reports and len(piece) <= 32768)
+                reports.append(base64_payload(piece))
             continue
         require(kind in MEDIA and media in MEDIA[kind])
         require(kind == "csv" or b"charset" not in attrs)
+        if reports is not None:
+            require(label == "Таблица.xlsx")
         yield kind, piece
 
 
-def attachment(raw):
+def attachment(raw, *, reports=None):
     """Вернуть тип и байты только единственного подтверждённого вложения."""
     require(0 < len(raw) <= 1 << 20 and b"\0" not in raw)
     if b"\r" in raw:
@@ -178,9 +183,55 @@ def attachment(raw):
     )
     media, data = params(headers.get(b"content-type", b""))
     require(media == b"multipart/mixed")
-    files = list(items(body, data))
+    files = list(items(body, data, reports=reports))
     require(len(files) == 1)
+    if reports is not None:
+        require(len(reports) == 1)
     kind, encoded = files[0]
     payload = base64_payload(encoded)
     require(payload.startswith(b"PK\x03\x04") == (kind == "xlsx"))
     return kind, payload
+
+
+def training_report(data, headers, body, last):
+    """Только локальная учебная смена. HTML никогда не передаётся в UI.
+
+    Собираем ожидаемый документ из значений книги и известных заголовков.
+    Любая правка, лишняя разметка, ссылка или иной документ не пройдут
+    побайтовое сравнение. Данные из разметки не парсятся и не исполняются.
+    """
+    from hashlib import sha256
+
+    from bench.office_web.artifacts import document
+    from bench.office_web.records import PROJECTS, TEAMS, ZONES
+
+    require(
+        headers[0] in ("Бригада", "Район")
+        and headers[1:] == ["Заказов", "Объём", "Сумма, ₽"]
+    )
+    group, labels = ("team", TEAMS) if headers[0] == "Бригада" else ("zone", ZONES)
+    require(1 <= len(body) <= len(labels))
+    require(
+        all(
+            len(row) == 4
+            and row[0] in labels
+            and all(type(v) is int and 0 < v <= 100_000_000 for v in row[1:])
+            for row in body
+        )
+    )
+    require(len({row[0] for row in body}) == len(body))
+    require(body == sorted(body, key=lambda row: (-row[3], row[0])))
+    totals = [sum(row[i] for row in body) for i in range(1, 4)]
+    require(last == ["Итого", *totals])
+    leader = body[0][0]
+    for project in PROJECTS:
+        title = f"Сводка по проекту «{project}»"
+        if document(group, body, (title, leader, totals[2], True, True)) == data:
+            return {
+                "title": title,
+                "leader": leader,
+                "rows": [[str(v) for v in row] for row in body],
+                "total": totals[2],
+                "sha256": sha256(data).hexdigest(),
+            }
+    raise Unsupported()

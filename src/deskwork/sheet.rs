@@ -17,6 +17,7 @@ use std::{
 };
 
 mod draft;
+mod lesson;
 mod panel;
 mod vision;
 use draft::Report;
@@ -56,6 +57,7 @@ struct Overview {
     headers: Vec<String>,
     sample: Vec<Vec<String>>,
     columns: Vec<Column>,
+    document: Option<lesson::Document>,
     output: Option<String>,
     output_sha256: Option<String>,
     audit: Option<String>,
@@ -129,6 +131,10 @@ impl Overview {
                 .all(|row| row.len() == n && row.iter().all(|s| plain(s, 75)))
             || reply.columns.is_empty()
             || reply.columns.len() > n
+            || reply
+                .document
+                .as_ref()
+                .is_some_and(|doc| data.kind() != "eml" || !doc.matches(&reply))
             || !reply
                 .columns
                 .windows(2)
@@ -229,6 +235,7 @@ enum Action {
     Pick,
     Dropped(PathBuf),
     Download(super::edge::Download),
+    Lesson(super::edge::Download),
     Recheck(Snapshot, usize),
     Save(Check),
     Draft(Report),
@@ -335,12 +342,14 @@ fn perform(
     stop.check()?;
     global.check()?;
     let only_differences = matches!(&action,Action::Save(plan) if plan.only_differences);
+    let training = matches!(&action, Action::Lesson(_))
+        || matches!(&action, Action::Save(plan) if plan.view.document.is_some());
     let (source, bytes, sheet, selected, prior) = match action {
         Action::Draft(report) => {
             let file = report.write(stop, global)?;
             return Ok(Outcome::Written(report.book.path(), file));
         }
-        Action::Download(receipt) => {
+        Action::Download(receipt) | Action::Lesson(receipt) => {
             let (source, raw) = Snapshot::load(receipt.path, stop)?;
             if source.kind() != "eml" || source.digest() != receipt.digest {
                 return Err("Скачанное письмо изменилось. Запусти учебный сеанс заново.".into());
@@ -381,6 +390,7 @@ fn perform(
     let input = serde_json::to_vec(&json!({
         "kind":source.kind(),"encoding":if csv.legacy {"cp1251"} else {"auto"},
         "separator": csv.separator.wire(), "audit": !selected.is_empty(),"differences":only_differences,
+        "training_document":training,
         "sheet":sheet,"selected":&selected,"data":STANDARD.encode(bytes)
     }))
     .map_err(|_| INVALID)?;
@@ -424,6 +434,9 @@ fn perform(
         }
     }
     let (view, book) = Overview::parse(&output, &source, sheet, &selected)?;
+    if view.document.is_some() != training {
+        return Err(INVALID.into());
+    }
     match (prior, book) {
         (None, None) => {
             source.read(stop)?;
@@ -477,6 +490,7 @@ pub(super) struct Sheet {
     retry: Option<Candidate>,
     preview: Option<Check>,
     vision: vision::Selection,
+    lesson: lesson::Panel,
     saved: Option<Report>,
     editor_ctx: Option<Context>,
     written: Option<(PathBuf, PathBuf)>,
@@ -487,6 +501,7 @@ pub(super) struct Sheet {
 impl Sheet {
     fn clear_editors(&mut self) {
         self.vision.clear();
+        self.lesson = lesson::Panel::default();
         if let Some(ctx) = self.editor_ctx.take() {
             draft::clear_editors(&ctx);
         }
@@ -516,7 +531,7 @@ impl Sheet {
         self.retry = None;
         if matches!(
             action,
-            Action::Pick | Action::Dropped(_) | Action::Download(_)
+            Action::Pick | Action::Dropped(_) | Action::Download(_) | Action::Lesson(_)
         ) {
             self.csv = Csv::default();
         }
@@ -547,10 +562,22 @@ impl Sheet {
         }
     }
 
-    pub(super) fn accept_download(&mut self, ctx: &Context, file: super::edge::Download) {
+    pub(super) fn accept_download(
+        &mut self,
+        ctx: &Context,
+        file: super::edge::Download,
+        guided: bool,
+    ) {
         if !self.active() {
             self.expanded = true;
-            self.start(ctx, Action::Download(file));
+            self.start(
+                ctx,
+                if guided {
+                    Action::Lesson(file)
+                } else {
+                    Action::Download(file)
+                },
+            );
         }
     }
 
@@ -590,7 +617,12 @@ impl Sheet {
             if !self.stop.stopped() && !self.global.stopped() && self.expanded {
                 match finished {
                     Ok(Ok(Outcome::Empty)) => (),
-                    Ok(Ok(Outcome::Ready(plan))) => self.preview = Some(plan),
+                    Ok(Ok(Outcome::Ready(plan))) => {
+                        if plan.view.document.is_some() {
+                            self.vision.begin_lesson();
+                        }
+                        self.preview = Some(plan);
+                    }
                     Ok(Ok(Outcome::Revisit(file, problem))) => {
                         self.retry = Some(file);
                         self.status = problem;

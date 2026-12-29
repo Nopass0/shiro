@@ -355,6 +355,8 @@ pub(super) struct Practice {
     seed: u32,
     typo: bool,
     record: bool,
+    guided: bool,
+    continue_once: bool,
     pub(super) expanded: bool,
     folder: Option<PathBuf>,
     digest: Option<String>,
@@ -374,6 +376,8 @@ impl Default for Practice {
             seed: 576983278,
             typo: true,
             record: false,
+            guided: false,
+            continue_once: false,
             expanded: false,
             folder: None,
             digest: None,
@@ -402,6 +406,7 @@ impl Practice {
         self.job.is_some()
     }
     pub(super) fn stop(&mut self) {
+        self.continue_once = false;
         if let Some(j) = self.job.as_mut() {
             j.stop();
             self.status = "Останавливаю учебный браузер…".into();
@@ -426,6 +431,8 @@ impl Practice {
             self.halt.clone(),
             ctx.clone(),
         );
+        self.continue_once = self.active() && self.guided;
+        self.guided = false;
         self.status = if self.active() {
             "Открываю отдельное окно Edge…"
         } else {
@@ -564,7 +571,28 @@ impl Practice {
         })
     }
 
-    pub(super) fn ui(&mut self, ui: &mut Ui, ready: bool, can_read: bool) -> Option<Download> {
+    fn follow_up(&mut self, can_read: bool) -> Option<Download> {
+        if self.active() || !std::mem::take(&mut self.continue_once) {
+            return None;
+        }
+        if !self.expanded || !can_read || self.halt.stopped() {
+            return None;
+        }
+        let receipt = self.download()?;
+        self.expanded = false;
+        self.frame = None;
+        Some(receipt)
+    }
+
+    pub(super) fn ui(
+        &mut self,
+        ui: &mut Ui,
+        ready: bool,
+        can_read: bool,
+    ) -> Option<(Download, bool)> {
+        if let Some(receipt) = self.follow_up(can_read) {
+            return Some((receipt, true));
+        }
         let active = self.active();
         let mut next = None;
         ScrollArea::vertical().id_salt("work-edge-details").auto_shrink([false,false]).show(ui,|ui|{
@@ -590,6 +618,8 @@ impl Practice {
                         ui.checkbox(&mut self.record,text("Сохранить кадры",13.,MUTE))
                             .on_hover_text("Только учебное окно и действия, до 100 шагов");
                     });
+                    ui.checkbox(&mut self.guided,text("После загрузки открыть сводку и проверить заказы, объём и сумму по снимку",13.,MUTE))
+                        .on_hover_text("Только для следующего учебного письма. Новую книгу и ответ сохраняешь ты.");
                 }
                 ui.horizontal_wrapped(|ui|{
                     if !active{
@@ -603,7 +633,7 @@ impl Practice {
                         }
                         if let Some(receipt)=self.download(){
                             if ui.add_enabled_ui(can_read,|ui|key(ui,"Сверить вложение",false)).inner{
-                                next=Some(receipt);
+                                next=Some((receipt,false));
                                 self.frame=None;
                                 self.expanded=false;
                             }

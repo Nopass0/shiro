@@ -261,3 +261,100 @@ def test_excessive_compression_and_external_links_rejected_after_extraction():
         ).as_bytes()
         reply = process(request(raw))
         assert not reply["ok"] and "retry_csv" not in reply
+
+
+def training_mail(rows, names, totals, *, damage=False, project="Клевер", group="team"):
+    from bench.office_web.artifacts import document
+
+    data = [
+        ["Бригада" if group == "team" else "Район", "Заказов", "Объём", "Сумма, ₽"],
+        *rows,
+        ["Итого", *totals],
+    ]
+    mail = email(
+        workbook({"Сводка": data}), filename="Таблица.xlsx", media=XLSX.decode()
+    )
+    assert names
+    html = document(
+        group, rows, (f"Сводка по проекту «{project}»", names[0], totals[2], True, True)
+    )
+    if damage:
+        html += b"<a href='https://example.invalid/skip'>test</a>"
+    mail.add_attachment(html, maintype="text", subtype="html", filename="Сводка.html")
+    return mail
+
+
+@pytest.mark.parametrize(
+    "group,names", [("team", ["Вектор", "Дозор"]), ("zone", ["Северный", "Лесной"])]
+)
+def test_document_only_in_checked_training_together_with_book(group, names):
+    rows = [[names[0], 8, 61, 50000], [names[1], 5, 52, 23500]]
+    msg = training_mail(rows, names, [13, 113, 73500], group=group)
+    raw = msg.as_bytes()
+    assert "document" not in process(request(raw))
+    for selected in [[], [1, 3]]:
+        answer = process(request(raw, selected, training_document=True))
+        assert answer["ok"] and answer["sha256"] == hashlib.sha256(raw).hexdigest()
+        report = answer["document"]
+        assert report["title"] == "Сводка по проекту «Клевер»"
+        assert report["total"] == 73500
+        assert report["rows"] == [[str(v) for v in row] for row in rows]
+        assert report["leader"] == names[0]
+        assert PRIVATE not in json.dumps(answer)
+        assert (
+            report["sha256"]
+            == hashlib.sha256(
+                list(msg.iter_attachments())[1].get_payload(decode=True)
+            ).hexdigest()
+        )
+        if selected:
+            for book in unpack(answer):
+                assert "Клевер" not in str(book)
+
+
+@pytest.mark.parametrize(
+    "case",
+    [
+        "total",
+        "leader",
+        "html",
+        "names",
+        "duplicate_name",
+        "out-of-order",
+        "wrong-project",
+        "extra",
+        "csv",
+        "mode",
+    ],
+)
+def test_untrusted_or_changed_document_cannot_be_shown(case):
+    names = ["Вектор", "Дозор"]
+    if case == "names":
+        names = ["Личный", "Вложение"]
+    if case == "duplicate_name":
+        names = ["Вектор", "Вектор"]
+    rows = [[names[0], 8, 61, 50000], [names[1], 5, 52, 23500]]
+    if case == "out-of-order":
+        rows.reverse()
+    msg = training_mail(
+        rows,
+        names[::-1] if case == "leader" else names,
+        [13, 113, 73501 if case == "total" else 73500],
+        damage=case == "html",
+        project=PRIVATE if case == "wrong-project" else "Клевер",
+    )
+    if case == "extra":
+        msg.add_attachment(
+            b"<html></html>", maintype="text", subtype="html", filename="Сводка.html"
+        )
+    if case == "csv":
+        msg = email(CSV.encode())
+    result = process(
+        request(msg.as_bytes(), training_document="1" if case == "mode" else True)
+    )
+    assert not result["ok"] and not {"output", "document", "columns"}.intersection(
+        result
+    )
+    assert PRIVATE not in str(result)
+    normal = process(request(msg.as_bytes()))
+    assert normal["ok"] and "document" not in normal

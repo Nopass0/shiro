@@ -4,6 +4,7 @@ use super::*;
 use crate::deskwork::edge::{Download, Practice};
 
 const QUERY: &str = "Сверь заказы и сумму без объёма";
+const FULL_QUERY: &str = "Сверь заказы, объём и сумму";
 const SOURCE: &str = "Загруженный черновик.eml";
 
 fn copy_checked(source: &Path, path: &Path, limit: u64) {
@@ -23,12 +24,17 @@ pub(in crate::deskwork) fn run_envelope(
     receipt: Download,
     times: Vec<u64>,
     edge_ms: u64,
+    guided: bool,
 ) {
     let handoff = Instant::now();
     let root = std::env::current_dir().unwrap();
     let out = root
         .join(if cfg!(windows) { "staging" } else { "runs" })
-        .join("office-envelope");
+        .join(if guided && !cfg!(windows) {
+            "office-guided"
+        } else {
+            "office-envelope"
+        });
     fs::create_dir_all(out.parent().unwrap()).unwrap();
     fs::create_dir(&out).unwrap();
     let folder = receipt.path.parent().unwrap();
@@ -55,30 +61,80 @@ pub(in crate::deskwork) fn run_envelope(
         copy_checked(&frames.join(&name), &target.join(name), 4 << 20);
     }
     let mut lab = Lab::new(out);
-    let handoff_ms = handoff.elapsed().as_millis() as u64;
     lab.app.work.loaded = true;
+    // Как в клиенте, первый вызов work_tick привязывает обе панели
+    // к runtime. До него автоматический переход не должен начаться.
+    lab.app
+        .work
+        .update_practice(&lab.app.root, &lab.app.state.halt, &lab.ctx);
     lab.app.work.edge = session;
+    let handoff_ms = handoff.elapsed().as_millis() as u64;
     lab.log(
         "edge",
         json!({"steps_ms":times,"elapsed_ms":edge_ms,"handoff_ms":handoff_ms,"sha256":receipt.digest}),
     );
-    lab.view("edge");
-    lab.click("Сверить вложение");
-    lab.settle("loaded");
+    if guided {
+        lab.log("guided", json!(FULL_QUERY));
+        lab.settle("initial");
+    } else {
+        lab.view("edge");
+        lab.click("Сверить вложение");
+        lab.settle("loaded");
+    }
     let sheet = &lab.app.work.sheet;
     let v = sheet.preview.as_ref().expect(&sheet.status);
     assert_eq!(v.source.path(), receipt.path);
     assert_eq!(v.source.digest(), receipt.digest);
     assert_eq!(v.view.codec, "EML · XLSX · значения ячеек");
     assert_eq!(&v.view.headers[1..], &["Заказов", "Объём", "Сумма, ₽"]);
-    assert!(v.selected.is_empty());
     assert!(!v.source.output().exists());
-    lab.click("Сверь заказы и сумму без объёма");
-    lab.log("prompt", json!(QUERY));
-    lab.tick(vec![Event::Text(QUERY.into())], None, None);
-    lab.view("prompt");
-    lab.click("Выбрать по окну");
-    lab.settle("selected");
+    if guided {
+        assert!(v.view.document.is_some());
+        assert_eq!(v.selected, vec![1, 2, 3], "{}", sheet.status);
+        assert!(lab.pages >= 2);
+        lab.click("Открыть сводку");
+        lab.view("document");
+        lab.click("Вернуться к выбору");
+        lab.view("before");
+        lab.click("Объём");
+        lab.view("corrected");
+        let plan = lab.app.work.sheet.preview.as_ref().unwrap();
+        assert_eq!(plan.selected, vec![1, 3]);
+        lab.click("Обучить на правке");
+        lab.view("learned");
+        text_rect(&lab.out, "Забыть правку");
+        lab.click("Снять отметки");
+        lab.view("cleared");
+        assert!(lab
+            .app
+            .work
+            .sheet
+            .preview
+            .as_ref()
+            .unwrap()
+            .selected
+            .is_empty());
+        lab.click("Выбрать по окну");
+        lab.settle("suggested");
+        assert!(lab.pages >= 4);
+        let plan = lab.app.work.sheet.preview.as_ref().unwrap();
+        assert_eq!(plan.selected, vec![1, 2, 3]);
+        text_rect(&lab.out, "По прошлой правке можно исключить «Объём».");
+        assert!(!plan.source.output().exists());
+        lab.click("Применить правку");
+        lab.view("selected");
+        lab.click("Забыть правку");
+        lab.view("forgotten");
+    } else {
+        assert!(v.view.document.is_none());
+        assert!(v.selected.is_empty());
+        lab.click("Сверь заказы и сумму без объёма");
+        lab.log("prompt", json!(QUERY));
+        lab.tick(vec![Event::Text(QUERY.into())], None, None);
+        lab.view("prompt");
+        lab.click("Выбрать по окну");
+        lab.settle("selected");
+    }
     let v = lab.app.work.sheet.preview.as_ref().unwrap();
     assert_eq!(v.selected, vec![1, 3], "{}", lab.app.work.sheet.status);
     assert!(lab.pages >= 2 && lab.pages % 2 == 0);

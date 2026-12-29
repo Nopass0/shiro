@@ -136,10 +136,14 @@ fn edge_desktop_full_and_cancel() {
     let root = std::env::current_dir().unwrap();
     assert_eq!(std::env::var("SHIRO_EDGE_LAB").as_deref(), Ok("1"));
     let transfer = std::env::var("SHIRO_ENVELOPE_LAB").as_deref() == Ok("1");
+    let guided = std::env::var("SHIRO_ENVELOPE_GUIDED").as_deref() == Ok("1");
+    assert!(!guided || transfer);
     let ctx = Context::default();
     for abort in [true, false] {
         let mut session = Practice::default();
         session.record = transfer && !abort;
+        session.guided = guided;
+        session.expanded = true;
         if let Ok(seed) = std::env::var("SHIRO_ENVELOPE_SEED") {
             session.seed = seed.parse().unwrap();
         }
@@ -187,6 +191,7 @@ fn edge_desktop_full_and_cancel() {
         assert_eq!(issued, session.steps as u64 - u64::from(abort));
         if abort {
             assert!(session.download().is_none());
+            assert!(session.follow_up(true).is_none());
             assert!(revoke > 0);
             assert_eq!(revoke, session.steps);
             assert!(result["actions"]["type"].is_null());
@@ -208,8 +213,39 @@ fn edge_desktop_full_and_cancel() {
                     file,
                     times,
                     t.elapsed().as_millis() as u64,
+                    guided,
                 );
             }
         }
     }
+}
+
+#[test]
+fn guided_followup_is_opt_in_and_consumed_before_access() {
+    let Some(root) = result_root() else {
+        panic!("Нужна локальная папка упражнения")
+    };
+    let fresh = || Practice {
+        done: true,
+        expanded: true,
+        continue_once: true,
+        folder: Some(root.join("office-web-7s91zz40")),
+        digest: Some("1".repeat(64)),
+        ..Practice::default()
+    };
+    let mut stopped = fresh();
+    stopped.stop();
+    assert!(stopped.follow_up(true).is_none());
+    let mut unavailable = fresh();
+    assert!(unavailable.follow_up(false).is_none());
+    assert!(unavailable.follow_up(true).is_none());
+    let mut no_permission = fresh();
+    no_permission.continue_once = false;
+    assert!(no_permission.follow_up(true).is_none());
+    let mut cancelled = fresh();
+    cancelled.halt.interrupt();
+    assert!(cancelled.follow_up(true).is_none());
+    let mut valid = fresh();
+    assert!(valid.follow_up(true).is_some());
+    assert!(!valid.expanded && valid.follow_up(true).is_none());
 }
