@@ -384,11 +384,16 @@ def context(codes, indices):
 
     def strip(seq):
         kept = []
-        for c in seq:
+        for index, c in enumerate(seq):
             if c in (5,):
                 continue
             if c == 7:  # точка, «а», «но» завершают смысловую часть
                 break
+            # Обучение кодирует название столбца одной ролью. В соседней
+            # группе могут быть несколько слов и номер, но у них один
+            # общий предикат. Не сдвигаем его за пределы окна контекста.
+            if c == 0 and index and seq[index - 1] == 0:
+                continue
             kept.append(c)
         return kept
 

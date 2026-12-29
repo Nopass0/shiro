@@ -312,3 +312,33 @@ def test_separate_character_recognition_uses_pixels_and_is_invertible(model):
         for data in (image, 255 - image):
             assert model.initial.classify(data)[0] == glyph.lower()
             assert model.initial.classify(data, last=True)[0] == "8"
+
+
+def test_role_window_is_invariant_to_caption_length(model):
+    from integrations.office.choices import clauses, context
+
+    for form in (
+        "{a} и {b} нужны",
+        "{a} и {b} не нужны",
+        "Выбери {a}, но не {b}",
+        "Пропусти {b}, учти {a}",
+        "Мне нужны {b}, {a} и фон, а заказы не бери",
+        "Только {b} и {a}. Пропусти заказ",
+        "Не бери {a} и {b}, выбери заявки",
+    ):
+        contexts = []
+        for a in ("версия", "номер версии", "номер версии 7"):
+            for b in ("код", "код 01", "товарный код 01", "код товара группы 12"):
+                _, codes, groups = clauses(form.format(a=a, b=b))
+                contexts.append(np.stack([context(codes, group) for group in groups]))
+        assert all(np.array_equal(before, contexts[0]) for before in contexts), form
+
+    rows = [box("Код 10", 45), box("Код 01", 82), box("Версия", 123)]
+    assert targets(model.policy.choose(rows, "Версия и код 01 нужны")) == {
+        (42, 82),
+        (42, 123),
+    }
+    assert not targets(model.policy.choose(rows, "Версия и код 01 не нужны"))
+    assert targets(
+        model.policy.choose(rows, "Версия и код 01 не нужны. Нужен код 10")
+    ) == {(42, 45)}
