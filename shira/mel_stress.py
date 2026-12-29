@@ -118,12 +118,140 @@ def restored(word, index):
     return word
 
 
-def lexical(words, i, index):
+# Use a little agreement, not a bag of words across the sentence. For
+# example "какого цвета" takes genitive singular, but "все цвета" does
+# not. Arbitrary -его endings also include ничего, чего, всего, него.
+AGREEMENT = {
+    **ENDING,
+    "стороны": "сторон+ы",
+    "реки": "рек+и",
+    "горы": "гор+ы",
+    "воды": "вод+ы",
+    "земли": "земл+и",
+    "головы": "голов+ы",
+}
+GENITIVE_M = _words(
+    "слова поля адреса берега края окна острова письма голоса года города "
+    "цвета числа дома дела утра вечера счета"
+)
+GENITIVE_F = _words("строки стороны реки горы воды земли головы игры")
+GENITIVE_SUFFIX = re.compile(r"[а-яё]{2,}(?:ого|его)")
+GENITIVE_PRONOUN = _words(
+    "моего твоего нашего вашего своего чьего какого этого того самого"
+)
+NOT_ADJECTIVE = _words(
+    "много немного недорого дорого строго всего ничего отчего нечего никого итого"
+)
+COUNT = _words("два две три четыре оба обе")
+COUNT_SUFFIX = re.compile(r"[а-яё]{2,}(?:ых|их|ые|ие)")
+POSSESSION = _words(
+    "номер номера нумерацию нумерации основание подножия подножие дно дне границы "
+    "поверхность поверхности верх вершина вершины склона склоне склон течение течения "
+    "уровень уровня берег берегу берега берегом течению берегов исток устье"
+)
+WATER = _words(
+    "мало много немного ведро стакан стакана глоток капля капли добудь нужно налей принеси набери зачерпни"
+)
+TOOL = {
+    "кирка": "кирк+а",
+    "кирку": "кирк+у",
+    "киркой": "кирк+ой",
+    "кирке": "кирк+е",
+    "кирками": "кирк+ами",
+}
+MINING = _words(
+    "взять возьми достань достать сделай сделать скрафти скрафтить добудь каменная "
+    "каменную деревянная деревянную железная железную золотая золотую алмазная "
+    "алмазную каменной деревянной железной золотой алмазной копай копать добыть "
+    "разбей сломай работай"
+)
+LOCK = {"замок": "зам+ок", "замка": "замк+а", "замке": "замк+е", "замки": "замк+и"}
+MECHANISM = _words(
+    "дверной дверного дверном дверные навесной навесного навесном навесные кодовый кодового "
+    "кодовом кодовые висячий висячего висячем висячие врезной врезного врезном врезные"
+)
+PLACE = _words(
+    "на у возле около рядом слева справа в за перед вдоль между посреди неподвижно прямо"
+)
+OBJECT = _words(
+    "сундук блок дверь рычаг стул стол дом шкаф стойка машина фигура пешка ферзь "
+    "ладья конь король слон игрок корабль камень факел вагонетка кнопка башня "
+    "фонарь тележка табличка замок человек"
+)
+
+
+def agreement(word, prev, left, following, after):
+    """Return only context-sensitive overrides, leaving the dictionary fallback."""
+    if word in TOOL and (
+        prev in MINING or following in {"сломалась", "сломана", "затупилась"}
+    ):
+        return TOOL[word]
+    if word in LOCK and (
+        prev in MECHANISM
+        or left in {"ключ", "ключи", "ключом"}
+        and prev in {"в", "от"}
+        or following == "на"
+        and after == "двери"
+        or following == "с"
+        and after == "кодом"
+    ):
+        return LOCK[word]
+    if (
+        word == "стоит"
+        and not (
+            {prev, left} & {"сколько", "почём", "почем", "дешево", "дёшево", "дорого"}
+        )
+        and (
+            following in OBJECT
+            or (prev == "где" or left == "где" or following in PLACE)
+            and (prev in OBJECT or prev in {"он", "она", "оно", "кто", "что"})
+        )
+    ):
+        return "сто+ит"
+    if word not in AGREEMENT:
+        return None
+    if word in GENITIVE_M and (
+        prev in GENITIVE_PRONOUN
+        or GENITIVE_SUFFIX.fullmatch(prev)
+        and prev not in NOT_ADJECTIVE
+    ):
+        return AGREEMENT[word]
+    adjective = ADJECTIVE.fullmatch(prev) and prev not in NOT_ADJECTIVE
+    head = left if adjective else prev
+    if word in GENITIVE_F and (
+        head in LEADING
+        or head in {"после", "внутри", "для", "кроме", "вокруг", "вместо"}
+        or word in {"строки", "стороны"}
+        and prev
+        in {
+            "какой",
+            "этой",
+            "первой",
+            "последней",
+            "одной",
+            "другой",
+            "правой",
+            "левой",
+        }
+    ):
+        return AGREEMENT[word]
+    if prev in POSSESSION or head in POSSESSION or word == "воды" and head in WATER:
+        return AGREEMENT[word]
+    if word in ENDING and left in COUNT and COUNT_SUFFIX.fullmatch(prev):
+        return "час+а" if word == "часа" else ENDING[word]
+    return None
+
+
+def lexical(words, i, index, *, contextual=True):
     word = words[i]
     prev = words[i - 1] if i else ""
     left = words[i - 2] if i >= 2 else ""
     following = words[i + 1] if i + 1 < len(words) else ""
     after = words[i + 2] if i + 2 < len(words) else ""
+    if contextual:
+        override = agreement(word, prev, left, following, after)
+        if override:
+            return override
     if word == "все" and (
         (following in ALL and prev not in {"мы", "вы", "они", "здесь", "тут", "люди"})
         or (
@@ -252,7 +380,7 @@ def lexical(words, i, index):
     return COMMON.get(word) or restored(word, index)
 
 
-def normalize(normalized, index):
+def normalize(normalized, index, *, contextual=True):
     """Read one punctuation-delimited clause without crossing its boundary."""
     if index is None:
         return normalized
@@ -261,7 +389,7 @@ def normalize(normalized, index):
         raw = m[0].split(" ")
         words = [w.replace("+", "") for w in raw]
         return " ".join(
-            w if "+" in w or not w else lexical(words, i, index)
+            w if "+" in w or not w else lexical(words, i, index, contextual=contextual)
             for i, w in enumerate(raw)
         )
 

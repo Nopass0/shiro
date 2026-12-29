@@ -161,6 +161,7 @@ def evaluate(args):
         args.source / "cl15/report.json",
     )
     v = active(args.base, args.models)
+    v.front.contextual = False  # Freeze readings for the original question study.
     v.clusters = Clusters.load(args.models / "voice_clusters.npz", v.identity)
     if v.clusters is None:
         raise ValueError("requires the cl15 cluster profile")

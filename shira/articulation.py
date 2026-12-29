@@ -66,6 +66,7 @@ class ArticulatedFront(RussianFront):
 
     def __init__(self, path=None):
         super().__init__(path)
+        self.contextual = True
         self.readings = mel_stress.lookup(
             Path(path).with_name("voice_stress.bin") if path else None
         )
@@ -79,7 +80,9 @@ class ArticulatedFront(RussianFront):
         if self.readings is not None:
             # Expand numbers and interface keys before contextual stress.
             # RussianFront.stress keeps all manual accents left in the result.
-            text = mel_stress.normalize(self.normalize(text), self.readings)
+            text = mel_stress.normalize(
+                self.normalize(text), self.readings, contextual=self.contextual
+            )
         return super().stress(text)
 
     def accent(self, w):

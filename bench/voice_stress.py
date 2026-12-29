@@ -120,6 +120,7 @@ def prompts():
 
 
 def compare(voice, table, items):
+    voice.front.contextual = False  # Freeze the pre-agreement experiment.
     record = {}
     for name, index in (("previous", None), ("revised", table)):
         voice.front.readings = index

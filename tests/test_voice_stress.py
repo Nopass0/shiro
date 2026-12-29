@@ -119,5 +119,55 @@ def test_authored_reading_targets_and_desired_non_changes():
         assert output.replace("+", "").replace("ё", "е") == base.stress(text).replace(
             "+", ""
         ).replace("ё", "е")
+    front.contextual = False  # Original restoration study excluded agreement.
     for text in CONTROL:
         assert front.stress(text) == base.stress(text)
+
+
+def test_agreement_scoped_to_ambiguous_readings():
+    from bench.voice_agreement import CHECK, CONTROLS, DEV, TOKEN, target
+
+    front = ArticulatedFront(".local/models/accent.bin")
+    front.readings = lookup(TABLE)
+    for ref in (line[-1] for line in (*DEV, *CHECK)):
+        i, expected = target(ref)
+        prompt = ref.replace("+", "").replace("ё", "е")
+        text = spelling(front.stress(prompt))
+        assert TOKEN.findall(text)[i] == expected, ref
+    # Some CI environments do not ship the optional broad accent dictionary.
+    # A safe rule must preserve the fallback in either case.
+    for ref in CONTROLS:
+        prompt = ref.replace("+", "")
+        front.contextual = False
+        previous = front.stress(prompt)
+        front.contextual = True
+        assert front.stress(prompt) == previous, ref
+
+
+def test_explicit_agreement_and_punctuation():
+    front = ArticulatedFront(".local/models/accent.bin")
+    front.readings = lookup(TABLE)
+    for raw, word in [
+        ("Какого цвета́ этот блок?", "цвет+а"),
+        ("С какой стр+оки начнём?", "стр+оки"),
+        ("С какой стро́ки начнём?", "стр+оки"),
+        ("Сто́ит пешка.", "ст+оит"),
+        ("Какого? Цвет+а.", "цвет+а."),
+        ("Сперва выбираем дверной за́мок.", "з+амок"),
+        ("Возьми к+ирку.", "к+ирку"),
+    ]:
+        assert word in front.stress(raw)
+    for raw in (
+        "С какой? Строки видны.",
+        "Числа. Какого?",
+        "Вставь ключ. Замок наверху.",
+        "Там стоит. Сундук под лестницей.",
+        "Слева видны реки и горы.",
+        "Сколько стоит эта кирка?",
+        "Сколько стоит сундук?",
+        "Сколько же стоит дом?",
+    ):
+        front.contextual = False
+        previous = front.stress(raw)
+        front.contextual = True
+        assert front.stress(raw) == previous, raw
