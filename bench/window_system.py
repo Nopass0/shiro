@@ -23,6 +23,7 @@ import cv2
 import numpy as np
 
 from bench.window_dialog import MODELS, ROOT, locked
+from bench.window_search import evaluate as search_evaluate
 from bench.window_select import require_freeze
 from shira.read_target import Word
 from shira.window_control import WindowControl
@@ -696,6 +697,12 @@ def evaluate(out):
             },
         }
         print(name, report[name]["all"])
+    report["search_forms"] = search_evaluate()
+    print(
+        "Search panels",
+        report["search_forms"]["locale"]["all"],
+        report["search_forms"]["locale"]["absent"],
+    )
     (out / "report.json").write_text(
         json.dumps(report, indent=2) + "\n", encoding="utf-8"
     )
