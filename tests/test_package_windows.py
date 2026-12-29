@@ -779,6 +779,8 @@ def _speech_fixture(monkeypatch):
     monkeypatch.setattr(pack, "VOICE_GESTURES", pack.digest(voice))
     gesture = put("models/voice_reactions.npz", b"reaction")
     monkeypatch.setattr(pack, "VOICE_REACTIONS", pack.digest(gesture))
+    clusters = put("models/voice_clusters.npz", b"joints")
+    monkeypatch.setattr(pack, "VOICE_CLUSTERS", pack.digest(clusters))
     release = put("models/voice_release.npz", b"release")
     monkeypatch.setattr(pack, "VOICE_RELEASE", pack.digest(release))
     stress = put("models/voice_stress.bin", b"stress")
@@ -803,6 +805,7 @@ def test_streaming_speech_graphs_and_profile_are_pinned(project, monkeypatch):
     assert Path("out/base/voice_reactions.npz").read_bytes() == b"reaction"
     assert Path("out/base/voice_expression.npz").read_bytes() == b"intonation"
     assert Path("out/base/voice_release.npz").read_bytes() == b"release"
+    assert Path("out/base/voice_clusters.npz").read_bytes() == b"joints"
     assert Path("out/base/voice_stress.bin").read_bytes() == b"stress"
     assert Path("out/base/voice_diction.npz").read_bytes() == b"diction"
     assert Path("out/base/voice_dialogue.npz").read_bytes() == b"link"

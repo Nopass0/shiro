@@ -20,6 +20,7 @@ LAYERS = {
     "voice_profile.npz": pkg.VOICE_PROFILE,
     "voice_dialogue.npz": pkg.VOICE_DIALOGUE,
     "voice_release.npz": pkg.VOICE_RELEASE,
+    "voice_clusters.npz": pkg.VOICE_CLUSTERS,
     "voice_diction.npz": pkg.VOICE_DICTION,
     "voice_stress.bin": pkg.VOICE_STRESS,
     "voice_reactions.npz": pkg.VOICE_REACTIONS,
