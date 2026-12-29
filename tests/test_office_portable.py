@@ -70,6 +70,50 @@ def screen(tmp_path):
     return s
 
 
+@pytest.mark.parametrize(
+    "frame,late,expected",
+    [("main", False, True), ("other", False, False), ("main", True, False)],
+)
+def test_cold_start_before_navigation_response(tmp_path, frame, late, expected):
+    class Early(LocalChannel):
+        def call(self, method, params=None, **kwargs):
+            if method in ("Browser.getVersion", "Page.navigate"):
+                assert kwargs["timeout"] == 30
+            if method == "Page.navigate":
+                emit = kwargs["on_event"]
+                emit(
+                    {
+                        "method": "Page.frameStartedLoading",
+                        "params": {"frameId": "main"},
+                    }
+                )
+                emit(
+                    {"method": "Page.frameStoppedLoading", "params": {"frameId": frame}}
+                )
+                if late:
+                    emit(
+                        {
+                            "method": "Page.frameStartedLoading",
+                            "params": {"frameId": "main"},
+                        }
+                    )
+            return super().call(method, params, **kwargs)
+
+    peer = Early()
+    s = Screen(peer, ROOT, tmp_path, 1280, 800)
+    assert s.check_target() is expected
+    assert s.loads["Page.frameStartedLoading"] == 1 + int(late)
+    assert s.loads["Page.frameStoppedLoading"] == 1
+    assert s.observation is None
+    with pytest.raises(Closed):
+        s.dispatch({"action": "click", "x": 64, "y": 64})
+    if expected:
+        peer.target["url"] = "https://example.invalid"
+        with pytest.raises(Closed):
+            s.check_target()
+    assert not any(name.startswith("Input.") for name, _ in peer.sent)
+
+
 def test_model_pack_has_no_teacher_or_recordings(tmp_path):
     pkg = Package(tmp_path)
     with pytest.raises(ValueError):
@@ -528,3 +572,48 @@ def test_unread_latest_release_cannot_be_replaced_by_older_mail():
     agent.nodes.append(label(355, 58, "7 марта, 08:05"))
     assert agent.find_letter("Прокрути письма") == {"action": "stop"}
     assert "stamp" not in agent.vars and agent.reason == "uncertain latest release"
+
+
+def test_first_frame_failure_diagnostic_without_actions(tmp_path, monkeypatch):
+    from contextlib import contextmanager
+
+    from integrations.office import __main__ as runner
+
+    class NeverPainted:
+        version = "test"
+        loads = (("Page.frameStartedLoading", 1),)
+        requests = 2
+
+        def capture(self, *_args, **_kwargs):
+            raise Closed("Не удалось дождаться отрисовки страницы.")
+
+    @contextmanager
+    def browser(*_args, **_kwargs):
+        yield NeverPainted()
+
+    monkeypatch.setattr(runner, "window", browser)
+    monkeypatch.setattr(
+        runner, "prepare", lambda: SimpleNamespace(reason="", observed={})
+    )
+    result = exercise(
+        SimpleNamespace(
+            seed=1,
+            width=1280,
+            height=800,
+            delay=50,
+            theme="lagoon",
+            layout="left",
+            out=tmp_path,
+            record=True,
+            browser="auto",
+            show=False,
+            typo=True,
+        )
+    )
+    assert not result["ok"] and not result["actions"]
+    assert result["failure_stage"] == "first_paint"
+    assert result["requests_before_stop"] == 2 and result["load_events"] == dict(
+        NeverPainted.loads
+    )
+    assert result["capture_ms"] == [] and result["gate_ms"] == []
+    assert "отрисовки" in result["failure"]

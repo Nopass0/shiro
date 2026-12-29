@@ -145,7 +145,7 @@ fn edge_desktop_full_and_cancel() {
     let ctx = Context::default();
     for abort in [true, false] {
         let mut session = Practice::default();
-        session.record = transfer && !abort;
+        session.record = transfer;
         session.rapid = rapid;
         session.guided = guided;
         session.automatic = rehearsal;
@@ -186,22 +186,22 @@ fn edge_desktop_full_and_cancel() {
         let path = session.folder.as_ref().unwrap();
         let result: serde_json::Value =
             serde_json::from_slice(&std::fs::read(path.join("Проверка.json")).unwrap()).unwrap();
-        if !abort
-            && result["ok"] != true
-            && transfer
-            && (rehearsal || std::env::var("SHIRO_OFFICE_DECIDE_LAB").as_deref() == Ok("1"))
-        {
+        if result["ok"] != !abort || (abort && (revoke == 0 || session.steps != revoke)) {
             eprintln!(
-                "edge failure={:?} policy={:?} observations={:?}",
-                result["failure"], result["policy_stop"], result["observed"]
+                "edge abort={abort} stage={} failure={} policy={} actions={} captures={} startup_ms={} load_events={} requests={} observations={}",
+                result["failure_stage"], result["failure"], result["policy_stop"],
+                result["actions"], result["capture_ms"].as_array().map_or(0,Vec::len),
+                result["startup_ms"], result["load_events"], result["requests_before_stop"], result["observed"]
             );
             // В диагностике только снимки и решение из этой сессии теста.
             let out = root
                 .join(if cfg!(windows) { "staging" } else { "runs" })
                 .join(if rehearsal {
                     "office-app"
-                } else {
+                } else if std::env::var("SHIRO_OFFICE_DECIDE_LAB").as_deref() == Ok("1") {
                     "office-decision"
+                } else {
+                    "office-envelope"
                 });
             let shots = out.join("Кадры");
             std::fs::create_dir_all(out.parent().unwrap()).unwrap();

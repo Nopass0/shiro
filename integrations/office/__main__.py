@@ -129,6 +129,8 @@ def exercise(args, *, gate=None):
     actions = Counter()
     started = time.monotonic()
     draft = None
+    stage = "browser_start"
+    client = None
     try:
         with (
             serving(session) as url,
@@ -137,16 +139,19 @@ def exercise(args, *, gate=None):
             ) as client,
         ):
             result["browser"] = client.version
+            result["startup_ms"] = round((time.monotonic() - started) * 1000, 1)
             deadline = started + 240 + args.delay * 0.1
             for n in range(100):
                 if time.monotonic() >= deadline:
                     raise Closed("Истекло время смены.")
                 start = time.perf_counter_ns()
+                stage = "first_paint" if n == 0 else "capture"
                 png = client.capture(args.delay / 1000, rapid=result["rapid"])
                 result["capture_ms"].append(
                     round((time.perf_counter_ns() - start) / 1e6, 3)
                 )
                 start = time.perf_counter_ns()
+                stage = "perception"
                 action = parse_action(
                     agent(png, text if n == 0 else None), args.width, args.height
                 )
@@ -186,12 +191,14 @@ def exercise(args, *, gate=None):
                         flush=True,
                     )
                 start = time.perf_counter_ns()
+                stage = "permission"
                 if gate is not None:
                     gate.propose(n + 1, action, png)
                 result["gate_ms"].append(
                     round((time.perf_counter_ns() - start) / 1e6, 3)
                 )
                 start = time.perf_counter_ns()
+                stage = "input"
                 client.dispatch(action)
                 result["dispatch_ms"].append(
                     round((time.perf_counter_ns() - start) / 1e6, 3)
@@ -200,12 +207,17 @@ def exercise(args, *, gate=None):
             result["requests"] = client.requests
             result["local_requests"] = dict(client.local_requests)
             result["repeat_captures"] = client.repeats
+            stage = "download"
             draft = client.downloaded()
     except (KeyboardInterrupt, Closed, OSError, ValueError) as error:
         result["reason"] = "interrupted"
         result["failure"] = (
             str(error) if isinstance(error, Closed) else type(error).__name__
         )
+        result["failure_stage"] = stage
+        if client is not None:
+            result["load_events"] = dict(client.loads)
+            result["requests_before_stop"] = client.requests
     # Сравнение выполняется один раз, после закрытия браузера и сервера.
     verified = check(session)
     reviewed = session.events[-1:] == ["review"]

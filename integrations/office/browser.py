@@ -36,6 +36,9 @@ class Screen:
         self.download_dir = folder
         self.ready = False
         self.navigation = 0
+        self.last_stop = None
+        self.first_ready = False
+        self.loads = Counter()
         self.observation = None
         self.last_frame = None
         self.repeats = 0
@@ -44,7 +47,9 @@ class Screen:
         self.completed = False
         self.requests = 0
         self.local_requests = Counter()
-        self.version = channel.call("Browser.getVersion")["product"]
+        # При первом старте на новом компьютере браузер создаёт профиль,
+        # ещё не управляющий вкладкой или какими-либо действиями.
+        self.version = channel.call("Browser.getVersion", timeout=30)["product"]
         pages = [
             t
             for t in channel.call("Target.getTargets")["targetInfos"]
@@ -83,9 +88,20 @@ class Screen:
         if navigation.get("errorText"):
             raise Closed("Учебная страница не открылась.")
         self.main_frame = navigation["frameId"]
+        # На быстрой локальной странице событие полной загрузки иногда
+        # приходит до ответа на Page.navigate. Принимаем его только для
+        # того же кадра и неизменившейся навигации. Адрес проверим отдельно.
+        if self.navigation and self.last_stop == (self.main_frame, self.navigation):
+            self.ready = True
 
     def command(self, name, params=None):
-        return self.pipe.call(name, params, session=self.session, on_event=self.event)
+        return self.pipe.call(
+            name,
+            params,
+            session=self.session,
+            on_event=self.event,
+            timeout=30 if name == "Page.navigate" else 10,
+        )
 
     def allowed(self, url, method):
         if method == "POST":
@@ -97,6 +113,12 @@ class Screen:
     def event(self, message):
         method = message.get("method")
         params = message.get("params", {})
+        if method in {
+            "Page.frameStartedLoading",
+            "Page.frameNavigated",
+            "Page.frameStoppedLoading",
+        }:
+            self.loads[method] += 1
         if method == "Fetch.requestPaused":
             req = params["request"]
             if not self.allowed(req["url"], req["method"]):
@@ -122,11 +144,11 @@ class Screen:
         elif method == "Page.frameStartedLoading":
             self.navigation += 1
             self.ready = False
-        elif (
-            method == "Page.frameStoppedLoading"
-            and params.get("frameId") == self.main_frame
-        ):
-            self.ready = True
+        elif method == "Page.frameStoppedLoading":
+            frame_id = params.get("frameId")
+            self.last_stop = (frame_id, self.navigation)
+            if frame_id and frame_id == self.main_frame:
+                self.ready = True
         elif method == "Browser.downloadWillBegin":
             if (
                 self.download is not None
@@ -168,7 +190,7 @@ class Screen:
 
     def capture(self, delay, *, rapid=False):
         self.observation = None
-        deadline = time.monotonic() + 12
+        deadline = time.monotonic() + (12 if self.first_ready else 30)
         retried = False
         params = {"format": "png", "fromSurface": True}
         if rapid:
@@ -202,6 +224,7 @@ class Screen:
                 else:
                     self.last_frame = None
                 self.observation = version
+                self.first_ready = True
                 return png
             time.sleep(0.015)
         raise Closed("Не удалось дождаться отрисовки страницы.")
