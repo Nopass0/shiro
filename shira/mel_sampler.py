@@ -14,6 +14,7 @@ from .articulation import ArticulatedFront, split_intro
 from .mel import SPEECH, segment
 from .mel_dialogue import Dialogue
 from .mel_profile import VoiceProfile
+from .mel_reactions import Reactions, select
 from .mel_stream import StreamingSynth
 from .ru_front import RussianFront
 
@@ -105,6 +106,7 @@ class DesktopVoice:
         calibrated=True,
         dialogue=True,
         breaths=False,
+        reactions=True,
     ):
         front = ArticulatedFront if articulation else RussianFront
         self.front = front(base / "accent.bin")
@@ -134,6 +136,11 @@ class DesktopVoice:
             else None
         )
         self.breaths = bool(breaths)
+        self.reactions = (
+            Reactions.load(base / "voice_reactions.npz", self.identity)
+            if self.dialogue and reactions
+            else None
+        )
 
     def stream(
         self,
@@ -175,6 +182,15 @@ class DesktopVoice:
             acting_gain=0.60 if kind == "playful" else 1.0,
         )
         value = self.front.stress(text)
+        enabled = (
+            expression.get("reactions", True) if isinstance(expression, dict) else True
+        )
+        cue = (
+            select(text, kind)
+            if self.profile and self.dialogue and self.reactions and enabled is True
+            else None
+        )
+        self.synth.settings["reactions"] = self.reactions
         parts = split_intro(value) if self.synth.settings["articulation"] else (value,)
         rng = np.random.default_rng(seed) if seed is not None else None
         for part in parts:
@@ -186,16 +202,19 @@ class DesktopVoice:
             if turn is None:
                 key = hashlib.blake2b((kind + "/" + part).encode(), digest_size=8)
                 turn = np.random.default_rng(int.from_bytes(key.digest(), "big"))
-            yield from self._speak(part, kind, turn, stop)
+            yield from self._speak(part, kind, turn, stop, cue)
+            cue = None
 
-    def _speak(self, value, kind, rng, stop):
+    def _speak(self, value, kind, rng, stop, cue=None):
         sentences = itertools.chain(segment(value), (None,))
         for index, (sentence, successor) in enumerate(itertools.pairwise(sentences)):
             if stop():
                 return
             begin = time.perf_counter()
             self.synth.settings.update(
-                entering=index > 0, following=successor is not None
+                entering=index > 0,
+                following=successor is not None,
+                cue=cue if index == 0 else None,
             )
             self.synth.first, self.synth.batch = acoustic_blocks(
                 self.fast_cpu, self.startup, self.slow_graph
@@ -210,7 +229,7 @@ class DesktopVoice:
             args = self.synth._condition(sentence, kind, stop)
             if args is None or stop():
                 return
-            n = args[0]
+            n = args[0] + (args[4].shift if len(args) > 4 else 0)
             offset = 0
             for frame in self.synth._emit(*args[:3], rng, stop, *args[3:]):
                 if stop():

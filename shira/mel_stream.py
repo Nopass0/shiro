@@ -175,13 +175,29 @@ class StreamingSynth(Synth):
                 following=following,
                 entering=self.settings.get("entering", False),
             )
-            if self.settings.get("breaths", False):
-                pause = dialogue.pause(plain, spans, style)
-                if pause is not None:
-                    return n, cond, prior, pause
+            pause = (
+                dialogue.pause(plain, spans, style)
+                if self.settings.get("breaths", False)
+                else None
+            )
+            reactions = self.settings.get("reactions")
+            cue = self.settings.get("cue")
+            if reactions is not None and cue is not None:
+                intro = reactions.plan(
+                    cue,
+                    plain,
+                    spans,
+                    dialogue.estimate(cond),
+                    prior,
+                    self.settings["rate"],
+                )
+                if intro is not None:
+                    return n, cond, prior, pause, intro
+            if pause is not None:
+                return n, cond, prior, pause
         return n, cond, prior
 
-    def _emit(self, n, cond, prior, rng, stop, pause=None):
+    def _emit(self, n, cond, prior, rng, stop, pause=None, intro=None):
         cfg = self.settings
         # Draw once for the complete sentence. A partial draw could change both
         # this sentence and the next one for the same random seed.
@@ -195,7 +211,15 @@ class StreamingSynth(Synth):
         start, size = 0, self.first
         batch = self.batch
         right = 0
+        # Keep the original flow coordinates and noise exactly as supplied by
+        # the full sentence. Only Vocos sees the replacement prefix. A long
+        # prefix can be streamed before the first flow solve is needed.
+        source_n = n
+        skip, shift = (intro.cut, intro.shift) if intro is not None else (0, 0)
+        n += shift
         mel = np.empty((n, 100), np.float32)
+        if intro is not None:
+            mel[: len(intro.mel)] = intro.mel
         filled = 0
         while start < n - 1:
             if stop():
@@ -216,21 +240,25 @@ class StreamingSynth(Synth):
                     tail = batch
                 if start and ((start > self.first and batch > 64) or n - right <= tail):
                     goal = n
-                if goal > filled:
-                    pairs = (goal + 1) // 2
+                if goal - shift > max(filled, skip):
+                    pairs = (goal - shift + 1) // 2
                     if not solve.advance(pairs, stop):
                         return
                     sl = slice(filled // 2, pairs)
                     value = spec[:, sl]
                     if self.residual:
                         value = prior[:, sl] + 0.5 * value
-                    last = min(n, 2 * pairs)
+                    last = min(source_n, 2 * pairs)
                     y = value.reshape(-1, 100)[: last - filled] * 2 - 2
                     if not np.isfinite(y).all():
                         raise ValueError("invalid mel prediction")
-                    mel[filled:last] = np.clip(y, -11.625, 5.375)
+                    first = max(filled, skip)
+                    dest = mel[first + shift : last + shift]
+                    dest[:] = np.clip(y[first - filled :], -11.625, 5.375)
                     if pause is not None:
-                        mix_pause(mel[filled:last], filled, pause)
+                        mix_pause(dest, first, pause)
+                    if intro is not None:
+                        intro.soften(dest, first)
                     filled = last
                 if stop():
                     return
