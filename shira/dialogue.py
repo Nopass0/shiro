@@ -25,12 +25,15 @@ class Dialogue:
         model=None,
         verify=True,
     ):
+        # None selects the application policy, with no rollback overhead on
+        # CPU. Explicit True preserves the original experiment on any device.
+        automatic = verify is None
         self.draft = (
             Draft(models / "draft.npz")
             if verify and (models / "draft.npz").is_file()
             else None
         )
-        snapshots = 4 if self.draft else 0
+        snapshots = None if automatic else 4 if self.draft else 0
         try:
             self.engine = Controller(
                 root, threads, backend=backend, model=model, snapshots=snapshots
@@ -41,20 +44,30 @@ class Dialogue:
             self.engine = Controller(
                 root, threads, backend="cpu", model=model, snapshots=snapshots
             )
+        if (
+            automatic
+            and self.engine.backend == "vulkan"
+            and self.engine.snapshots
+            and (models / "draft.npz").is_file()
+        ):
+            self.draft = Draft(models / "draft.npz")
         self.prefix = None
         self.public_tokens = None
         self.ids = []
         self.hints = ()
+        self.heard_prefix = None
         self.trace = {}
         self.last = time.monotonic()
 
     def close(self):
+        self.heard_prefix = None
         self.prefix = None
         self.ids.clear()
         self.hints = ()
         self.engine.close()
 
     def clear(self):
+        self.heard_prefix = None
         # Only the compiled-in system text and role markers can outlive this
         # reset. A prefix that even partially includes input must be discarded.
         self.ids.clear()
@@ -100,10 +113,86 @@ class Dialogue:
         finally:
             m.reset(clear=True)
 
+    def discard_heard(self):
+        if self.heard_prefix is not None:
+            self.heard_prefix = None
+            self.engine.reset(clear=True)
+
+    def hear(self, body, cancel):
+        """Precompute prompt tokens only. No sampling, decisions, or persistent state.
+
+        This is a spare-time job on the regular planner thread. It cannot
+        replace the retained conversational cache or run on a GPU backend.
+        """
+        if (
+            self.ids
+            or self.prefix is None
+            or self.heard_prefix is not None
+            or self.engine.backend != "cpu"
+            or cancel()
+        ):
+            return 0
+        from .grounding import retainable
+
+        if (
+            not isinstance(body, str)
+            or not 22 <= len(body) <= 160
+            or not retainable(body)
+            or not body.replace(" ", "").isalpha()
+        ):
+            return 0
+        m = self.engine
+        ids = m.tokenize(render(body, "", (), ()))
+        public = self._public()
+        if not public or ids[: len(public)] != public or self.prefix[0] != public:
+            return 0
+        try:
+            # Exclude the user terminator, all assistant tokens and the
+            # rightmost BPE unit, which may still grow as ASR continues.
+            stop = ids.index(END, len(public)) - 1
+        except ValueError:
+            return 0
+        gain = stop - len(public)
+        if gain < 4 or gain > 38 or stop >= m.context or cancel():
+            return 0
+        pending = ids[:stop]
+        hook = Interrupt(m, cancel)
+        committed = False
+        try:
+            with hook:
+                if (
+                    hook.install is None
+                    or not m.restore(self.prefix[1])
+                    or m.length != len(public)
+                ):
+                    return 0
+                if cancel():
+                    return 0
+                m.forward(pending[len(public) :])
+                if cancel() or m.length != stop:
+                    return 0
+            self.heard_prefix = pending
+            committed = True
+            return gain
+        except RuntimeError:
+            if not hook.aborted or hook.failure is not None:
+                raise
+            return 0
+        finally:
+            if not committed:
+                m.reset(clear=True)
+
     def _prefill(self, pre, cancel, chunk=96):
         m = self.engine
         pos = 0
-        if (
+        heard = self.heard_prefix
+        self.heard_prefix = None
+        exact_spoken = (
+            bool(heard)
+            and m.length == len(heard) < len(pre)
+            and pre[: len(heard)] == heard
+        )
+        if exact_spoken or (
             self.ids
             and len(self.ids) < len(pre)
             and self.ids == pre[: len(self.ids)]
@@ -111,7 +200,7 @@ class Dialogue:
         ):
             pos = m.length
         else:
-            m.reset()
+            m.reset(clear=heard is not None)
             if self.prefix and self.prefix[0] == pre[: len(self.prefix[0])]:
                 if m.restore(self.prefix[1]):
                     pos = m.length
@@ -158,6 +247,7 @@ class Dialogue:
         cancelled = cancel or (lambda: False)
         self.trace = {"stop": "cancel"}
         if cancelled():
+            self.discard_heard()
             return ""
         hook = Interrupt(self.engine, cancel)
         try:
@@ -179,6 +269,7 @@ class Dialogue:
             self.trace["stop"] = "cancel"
             return ""
         finally:
+            self.discard_heard()
             if hook.aborted:
                 self.ids = []
                 self.hints = ()
@@ -205,6 +296,7 @@ class Dialogue:
         policy = Response(m, query, visible, length)
         if cancelled():
             return ""
+        listened = len(self.heard_prefix or ())
         logits, cached = self._prefill(pre, cancelled, chunk)
         if logits is None:
             return ""
@@ -214,7 +306,12 @@ class Dialogue:
         sent = ""
         stats = {
             "prompt": len(pre),
+            "hardware": m.backend,
+            "verification": bool(self.draft and passes),
             "cached": cached,
+            "heard_prefix": max(0, cached - len(self.public_tokens or ()))
+            if cached == listened
+            else 0,
             "prefill_ms": round(1000 * (time.perf_counter() - t), 2),
             "proposed": 0,
             "accepted": 0,

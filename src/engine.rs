@@ -106,6 +106,7 @@ impl App {
         self.state.busy = false;
     }
     pub fn stop(&mut self) {
+        self.state.prefill_turn = 0;
         self.state.reader.stop();
         self.copies.stop();
         self.letters.stop();
@@ -129,7 +130,45 @@ impl App {
         }
         self.state.status = "Остановлено".into();
     }
+    pub(crate) fn drop_spoken(&mut self) {
+        if std::mem::take(&mut self.state.prefill_turn) != 0 {
+            if let Some(w) = &self.worker {
+                let _ = w.send(json!({"cmd":"drop_spoken"}));
+            }
+        }
+    }
+    fn precompute_spoken(&mut self, id: u64, body: &str) {
+        if self.page != Page::Chat
+            || self.state.demo
+            || self.state.reader.active()
+            || self.state.target.is_some()
+            || self.state.busy
+            || self.state.pending
+            || self.state.prefill_turn != 0
+            || self.state.emitting
+            || self.state.closed_turn >= id
+            || self.state.listening_turn != id
+            || !self.state.mic
+            || !self.state.lines.is_empty()
+            || !self.root.join("gguf/Qwen3.5-2B-Q4_K_M.gguf").is_file()
+                && !self
+                    .root
+                    .join(".local/gguf/Qwen3.5-2B-Q4_K_M.gguf")
+                    .is_file()
+            || !(26..=160).contains(&body.chars().count())
+            || body.split_whitespace().count() < 4
+            || !body.chars().all(|c| c.is_alphabetic() || c == ' ')
+        {
+            return;
+        }
+        if let Some(w) = &self.worker {
+            if w.send(json!({"cmd":"precompute_spoken", "text":body, "turn":id, "generation":self.state.generation})) {
+                self.state.prefill_turn=id;
+            }
+        }
+    }
     pub fn listening(&mut self) {
+        self.state.prefill_turn = 0;
         self.work.finish_dictation();
         self.devices.stop_input();
         self.state.generation += 1;
@@ -499,7 +538,21 @@ impl App {
             && !demo
             && self.state.target.is_none()
             && (matches!(source, voxel::RaceInput::Typed) || self.state.answers.spoken);
-        self.command(json!({"cmd":"ask","text":q,"personal":personal,"demo":demo,"provider":if self.state.gmail{"gmail"}else{"outlook"}}));
+        let mut msg = json!({"cmd":"ask","text":q,"personal":personal,"demo":demo,"provider":if self.state.gmail{"gmail"}else{"outlook"}});
+        if matches!(source, voxel::RaceInput::Speech(_))
+            && self.state.prefill_turn != 0
+            && self.state.closed_turn == self.state.prefill_turn
+            && self.page == Page::Chat
+            && self.state.target.is_none()
+            && !demo
+        {
+            msg["speech_generation"] = json!(self.state.generation);
+            msg["speech_turn"] = json!(self.state.prefill_turn);
+            self.state.prefill_turn = 0;
+        } else {
+            self.drop_spoken();
+        }
+        self.command(msg);
     }
     // Only the F10 edge can grant this series. Generic approval buttons
     // and continuation messages do not share this entry point.
@@ -901,6 +954,7 @@ impl App {
                 }
             }
             "voicing" => {
+                self.drop_spoken();
                 if self.state.pending {
                     self.stop();
                 }
@@ -975,6 +1029,7 @@ impl App {
                         }
                     }
                     self.state.partial = body.to_owned();
+                    self.precompute_spoken(id, body);
                 }
             }
             "heard" => {
@@ -1000,8 +1055,10 @@ impl App {
                 if !body.is_empty() {
                     self.ask_with_race(body, false, voxel::RaceInput::Speech(vote));
                 }
+                self.drop_spoken();
             }
             "ended" | "incomplete" => {
+                self.drop_spoken();
                 self.work.finish_dictation();
                 self.sound.release(id);
                 self.state.closed_turn = id;

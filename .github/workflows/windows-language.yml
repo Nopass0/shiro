@@ -35,11 +35,15 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw 'Language evaluation failed' }
           $report = Get-Content staging/report/paired.json -Raw -Encoding utf8 | ConvertFrom-Json
           if ($report.rows.Count -ne 96 -or !$report.results) { throw 'Incomplete trial' }
+      - name: Replay partial ASR hypotheses with the original event delays
+        run: |
+          python -B -u -m bench.spoken_prefix measure reports/spoken_prefix.json --realtime --threads 2 --output staging/report/prefix.json
+          if ($LASTEXITCODE -ne 0) { throw 'Prefix replay failed' }
       - name: Keep only the public prompts, replies and timings
         if: always()
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         with:
           name: shiro-paired-cpu
-          path: staging/report/paired.json
+          path: staging/report/*.json
           retention-days: 3
           if-no-files-found: warn

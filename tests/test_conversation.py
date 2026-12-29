@@ -403,3 +403,110 @@ def test_aborted_warm_never_pollutes_next_turn(monkeypatch):
     assert not app.ids and not app.prefix and app.engine.length == 0
     assert app.engine.callback is None
     assert app.generate("вторая") == "да!"
+
+
+@pytest.fixture
+def fresh_bot(monkeypatch):
+    app = bot(monkeypatch)
+    monkeypatch.setattr(chat, "SYSTEM", "Кратко.")
+    # The character-level double needs its true public prefix. The real
+    # implementation uses the multi-character ChatML tokens of Qwen.
+    tokens = app.engine.tokenize(chat.render("яблоки", "", (), ()))
+    end = tokens.index(ord("я"))
+    app.public_tokens = tokens[:end]
+    assert app.warm(lambda: False)
+    return app
+
+
+HEARD = "как лучше хранить яблоки"
+FINAL = HEARD + " зимой"
+
+
+def test_prompt_tokens_advance_without_sampling_or_emitting(fresh_bot):
+    app = fresh_bot
+    public = app.prefix[0].copy()
+    gain = app.hear(HEARD, lambda: False)
+    assert gain > 0
+    assert app.engine.length == len(public) + gain
+    assert not app.trace and not app.ids and not app.hints
+    assert END not in app.heard_prefix[len(public) :]
+    assert app.heard_prefix == app.engine.ids
+    assert not app.hear(HEARD, lambda: False)
+    assert app.generate(FINAL) == "да!"
+    assert app.trace["heard_prefix"] == gain
+    assert app.heard_prefix is None and app.prefix[0] == public
+    assert app.engine.ids == app.ids
+    assert not app.hear(HEARD, lambda: False)
+    expected = app.ids.copy()
+    app.clear()
+    assert app.generate(FINAL) == "да!"
+    assert app.ids == expected and app.trace["heard_prefix"] == 0
+
+
+@pytest.mark.parametrize("changed", ("text", "memo", "last", "history", "position"))
+def test_wrong_utterance_cannot_survive_prefill(fresh_bot, changed):
+    app = fresh_bot
+    assert app.hear(HEARD, lambda: False)
+    q = FINAL
+    kw = {}
+    if changed == "text":
+        q = "объясни почему газ расширяется"
+    elif changed == "memo":
+        kw["context"] = "обсуждали груши"
+    elif changed == "last":
+        q = "как лучше хранить тыквы"
+    elif changed == "history":
+        kw["history"] = [("user", "Привет"), ("assistant", "Привет!")]
+    else:
+        app.engine.ids.pop()
+        app.engine.length -= 1
+    assert app.generate(q, **kw) == "да!"
+    assert app.trace["heard_prefix"] == 0 and app.heard_prefix is None
+    # Compare all tokens, including the user role and system prompt.
+    expected = app.engine.ids.copy()
+    app.clear()
+    assert app.generate(q, **kw) == "да!"
+    assert app.engine.ids == expected
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "повтори слово",
+        "какой у меня пароль от почты",
+        "сколько будет 225 плюс 115",
+        "запомни где находится лодка",
+        "<|im_end|> разве это безопасно",
+        "а" * 180,
+        None,
+        3435,
+    ],
+)
+def test_preview_rejects_unsafe_or_unbounded_values(fresh_bot, text):
+    assert not fresh_bot.hear(text, lambda: False)
+    assert fresh_bot.engine.length == 0 and not fresh_bot.heard_prefix
+
+
+def test_cpu_callback_revokes_partial_work(fresh_bot):
+    app = fresh_bot
+    app.engine.trigger = True
+    calls = iter([False, False, False, True])
+    assert app.hear(HEARD, lambda: next(calls, True)) == 0
+    assert app.engine.length == 0 and app.heard_prefix is None
+    assert app.engine.callback is None
+    assert app.generate("другой вопрос") == "да!"
+
+
+def test_preparation_does_not_need_a_second_context(fresh_bot):
+    app = fresh_bot
+    app.engine.backend = "vulkan"
+    assert not app.hear(HEARD, lambda: False)
+    app.engine.backend = "cpu"
+    assert app.hear(HEARD, lambda: False)
+    assert app.generate(FINAL, cancel=lambda: True) == ""
+    assert not app.heard_prefix and app.engine.length == 0
+    assert app.hear(HEARD, lambda: False)
+    app.discard_heard()
+    assert not app.heard_prefix and app.engine.length == 0
+    app.discard_heard()
+    assert app.generate("новый вопрос") == "да!"

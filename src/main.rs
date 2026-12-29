@@ -94,6 +94,7 @@ struct State {
     warning: String,
     partial: String,
     listening_turn: u64,
+    prefill_turn: u64,
     closed_turn: u64,
     race_chat: race_chat::Lane,
     #[cfg(test)]
@@ -355,6 +356,9 @@ impl App {
     fn navigate(&mut self, page: Page) {
         if self.page == page {
             return;
+        }
+        if self.page == Page::Chat {
+            self.drop_spoken();
         }
         if self.state.reader.active() {
             self.close_reader();

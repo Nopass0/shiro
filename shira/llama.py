@@ -196,7 +196,9 @@ class Controller:
             args.n_ctx = context
             args.n_batch = args.n_ubatch = 128
             args.n_seq_max = 1
-            args.n_rs_seq = snapshots
+            args.n_rs_seq = (
+                (4 if mp.n_gpu_layers else 0) if snapshots is None else snapshots
+            )
             args.n_outputs_max = args.n_outputs_max_per_seq = 8
             args.offload_kqv = bool(mp.n_gpu_layers)
             args.op_offload = bool(mp.n_gpu_layers)

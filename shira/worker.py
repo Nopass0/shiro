@@ -22,6 +22,7 @@ from .boards import Boards, mode_for
 from .camera import CameraLink
 from .corpus import dialogue
 from .desk_link import DeskLink
+from .early_input import Hearing
 from .episodes import Episodes
 from .events import SPEECH, listen_for
 from .initiative_link import BUSY as INITIATIVE_BUSY
@@ -31,6 +32,12 @@ from .memory import Memory, sensitive
 from .needle_task import Search, request_for
 from .needle_task import attached as needle_attached
 from .vocal import read_aloud, vocal_request
+
+
+def dialogue_policy():
+    # Two-pass verification is optional on CPUs. No environment value is
+    # interpreted as a path, a model identifier or a command.
+    return {"draft": True, "single": False}.get(os.getenv("SHIRO_TEXT", ""))
 
 
 def answer(body, route="chat", **kw):
@@ -51,7 +58,7 @@ class _Preparation:
 
                 if self.abort.is_set() or cancel():
                     return
-                engine = Dialogue(root, models, threads=3, backend="auto")
+                engine = Dialogue(root, models, threads=3, backend="auto", verify=dialogue_policy())
                 # Only the fixed public prefix is used in this thread.
                 engine.warm(lambda: self.abort.is_set() or cancel())
                 self.engine = engine
@@ -327,7 +334,7 @@ class Local:
                 return
             from .dialogue import Dialogue
 
-            self.generator = Dialogue(self.gguf, self.models, threads=3, backend="auto")
+            self.generator = Dialogue(self.gguf, self.models, threads=3, backend="auto", verify=dialogue_policy())
         if cancel():
             return
         limit = {"long": 248, "short": 79}.get(state["length"], 142)
@@ -804,6 +811,8 @@ def run(base, models, gguf, folder, stdin, stdout):
     current = 0
     prepare = threading.Event()
     wake_planner = object()
+    hearing = Hearing()
+    prep_spoken = object()
 
     def submit():
         nonlocal current
@@ -821,6 +830,25 @@ def run(base, models, gguf, folder, stdin, stdout):
                 command = obj.get("cmd")
                 if command == "quit":
                     break
+                if command in {"inputs", "clear", "cancel", "drop_spoken"}:
+                    hearing.invalidate()
+                    if command == "drop_spoken":
+                        if jobs.empty():
+                            try:
+                                jobs.put_nowait(prep_spoken)
+                            except queue.Full:
+                                pass
+                        continue
+                if command == "precompute_spoken":
+                    if ("mic" in app.inputs and jobs.empty() and hearing.offer(
+                        obj.get("generation"), obj.get("turn"), obj.get("text")
+                    )):
+                        try:
+                            jobs.put_nowait(prep_spoken)
+                        except queue.Full:
+                            hearing.invalidate()
+                    obj = None
+                    continue
                 if command == "deskwork":
                     desk.submit(obj)
                     obj = None
@@ -888,9 +916,19 @@ def run(base, models, gguf, folder, stdin, stdout):
             try:
                 obj = jobs.get(timeout=0.8)
             except queue.Empty:
+                hearing.drop_old(app.generator)
                 app.tick()
                 continue
             if obj is wake_planner:
+                continue
+            if obj is prep_spoken:
+                app.collect_dialogue()
+                hearing.drop_old(app.generator)
+                hearing.run(
+                    app.generator,
+                    lambda: shutdown.is_set() or "mic" not in app.inputs
+                    or not jobs.empty() or bool(app.history)
+                )
                 continue
             tag = obj.get("id")
 
@@ -898,6 +936,7 @@ def run(base, models, gguf, folder, stdin, stdout):
                 return shutdown.is_set() or (tag is not None and tag != current)
 
             try:
+                hearing.begin(app.generator, obj)
                 if obj["cmd"] in {"cancel", "clear"} or not cancel():
                     app.command(obj, cancel)
             except Exception as e:  # noqa: BLE001 -- isolate worker requests
@@ -910,6 +949,8 @@ def run(base, models, gguf, folder, stdin, stdout):
                         "error", text="Ошибка локального модуля. " + type(e).__name__
                     )
             finally:
+                if app.generator is not None:
+                    app.generator.discard_heard()
                 # Do not retain a second raw screenshot while waiting on stdin.
                 obj.pop("screen", None)
                 if obj.get("cmd") == "excerpt":
