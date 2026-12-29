@@ -54,7 +54,7 @@ fn setup(w: &Worker, s: &Arc<Sound>, token: u64) {
     s.set_input(token);
     s.reset(token);
     // No active stream when setup is called. Drain previous echo history.
-    for _ in 0..2 {
+    for _ in 0..4 {
         s.reference.take(&mut [0; BLOCK]);
     }
     s.reference.active.store(false, Release);

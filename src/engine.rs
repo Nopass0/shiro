@@ -116,9 +116,15 @@ impl App {
         if !self.state.talk || body.trim().is_empty() || !self.enable() {
             return;
         }
+        self.queue_speech(body, last, None);
+    }
+    fn queue_speech(&mut self, body: &str, last: bool, cue: Option<&str>) {
         let rate = percent(&self.state.mood["rate"]).clamp(0.95, 1.05) * self.speed;
         let voice = string(&self.state.mood["style"]);
-        let msg = json!({"cmd":"speak","text":body,"style":voice,"rate":rate,"tone":self.tone,"mode":self.voice_mode,"expression":voice_expression(&self.state.mood, self.state.breaths),"token":self.state.token,"last":last});
+        let mut msg = json!({"cmd":"speak","text":body,"style":voice,"rate":rate,"tone":self.tone,"mode":self.voice_mode,"expression":voice_expression(&self.state.mood, self.state.breaths),"token":self.state.token,"last":last});
+        if let Some(cue) = cue {
+            msg["gesture"] = json!(cue);
+        }
         self.state.emitting = self.send_audio(msg);
     }
     pub fn play(&mut self, body: &str, recording: &str, explicit: bool) {
@@ -132,13 +138,34 @@ impl App {
         if !self.enable() {
             return;
         }
-        if explicit
-            && !recording.is_empty()
-            && self.sound.preset(&self.root, recording, self.state.token)
-        {
-            self.state.playing = recording.to_owned();
+        if explicit && !recording.is_empty() {
+            if studio::NEURAL_CUES.contains(&recording)
+                && studio::has_gestures(&self.root)
+                && self.engine.is_some()
+            {
+                self.queue_speech(
+                    if body.is_empty() { "Звук" } else { body },
+                    true,
+                    Some(recording),
+                );
+                if self.state.emitting {
+                    self.state.playing = recording.to_owned();
+                    return;
+                }
+            }
+            if self.studio_sample(recording) {
+                return;
+            }
+        }
+        self.speak_piece(body, true);
+    }
+    fn studio_sample(&mut self, cue: &str) -> bool {
+        let original = if cue == "woo" { "whistle_low" } else { cue };
+        if self.sound.preset(&self.root, original, self.state.token) {
+            self.state.playing = cue.to_owned();
+            true
         } else {
-            self.speak_piece(body, true);
+            false
         }
     }
     pub fn push(&mut self, line: Line) {
@@ -838,7 +865,20 @@ impl App {
                 self.state.warning = "Звуковой процесс остановлен.".into();
             }
             "error" => {
+                let cue = self.state.playing.clone();
+                let fallback = self.state.emitting
+                    && event["part"] == "speech"
+                    && event["token"].as_u64() == Some(self.state.token)
+                    && studio::NEURAL_CUES.contains(&cue.as_str());
                 self.state.emitting = false;
+                if fallback {
+                    self.silence();
+                    if self.studio_sample(&cue) {
+                        self.state.warning =
+                            "Синтез реакции недоступен. Включила студийную запись.".to_owned();
+                        return;
+                    }
+                }
                 self.state.warning = format!(
                     "Ошибка обработки звука. {} · {}",
                     string(&event["part"]),

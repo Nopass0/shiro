@@ -46,7 +46,7 @@ struct Player {
 impl Player {
     fn open() -> Self {
         Self {
-            reference: VecDeque::with_capacity(2 * BLOCK),
+            reference: VecDeque::with_capacity(ring::ECHO_WINDOW),
             ..Default::default()
         }
     }
@@ -121,7 +121,7 @@ impl Player {
                     self.echo_fill += take;
                     width -= take;
                     if self.echo_fill == hz {
-                        if self.reference.len() >= BLOCK * 2 {
+                        if self.reference.len() >= ring::ECHO_WINDOW {
                             self.reference.pop_front();
                         }
                         self.reference

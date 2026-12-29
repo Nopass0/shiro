@@ -744,6 +744,8 @@ def _speech_fixture(monkeypatch):
     profile = put("models/voice_profile.npz", b"timing")
     expression = put("models/voice_expression.npz", b"intonation")
     monkeypatch.setattr(pack, "VOICE_EXPRESSION", pack.digest(expression))
+    voice = put("models/voice_gestures.npz", b"gestures")
+    monkeypatch.setattr(pack, "VOICE_GESTURES", pack.digest(voice))
     gesture = put("models/voice_reactions.npz", b"reaction")
     monkeypatch.setattr(pack, "VOICE_REACTIONS", pack.digest(gesture))
     dialogue = put("models/voice_dialogue.npz", b"link")
@@ -759,6 +761,7 @@ def test_streaming_speech_graphs_and_profile_are_pinned(project, monkeypatch):
     folder = _speech_fixture(monkeypatch)
     pack.build(Path("out"), mel=folder, **project)
     assert sorted(x.name for x in Path("out/base/mel").iterdir()) == sorted(pack.MEL)
+    assert Path("out/base/voice_gestures.npz").read_bytes() == b"gestures"
     assert Path("out/base/voice_profile.npz").read_bytes() == b"timing"
     assert Path("out/base/voice_reactions.npz").read_bytes() == b"reaction"
     assert Path("out/base/voice_expression.npz").read_bytes() == b"intonation"
@@ -770,6 +773,11 @@ def test_streaming_speech_graphs_and_profile_are_pinned(project, monkeypatch):
         for p in Path("out").rglob("*")
     )
     assert pack.verify(Path("out"))
+    put("models/voice_gestures.npz", b"other")
+    with pytest.raises(ValueError, match="SHA-256"):
+        pack.build(Path("changed"), mel=folder, **project)
+    assert not Path("changed").exists()
+    put("models/voice_gestures.npz", b"gestures")
     put("models/voice_expression.npz", b"other")
     with pytest.raises(ValueError, match="SHA-256"):
         pack.build(Path("changed"), mel=folder, **project)

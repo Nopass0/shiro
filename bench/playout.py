@@ -156,10 +156,23 @@ def quantify(rows):
 
 
 def run(
-    root, out, wine=False, repeat=1, audio=False, local=False, affect=False, base="base"
+    root,
+    out,
+    wine=False,
+    repeat=1,
+    audio=False,
+    local=False,
+    affect=False,
+    base="base",
+    gestures=False,
 ):
     if not 1 <= repeat <= 10:
         raise ValueError("repeat count out of range")
+    cases = CASES
+    if gestures:
+        from shira.mel_gestures import COMMANDS
+
+        cases = [(cue, "neutral", "Звук") for cue in COMMANDS]
     controller = None
     if affect:
         from shira.affect import Affect
@@ -226,11 +239,20 @@ def run(
             load_ms = round((ready - t0) / 1e6, 2)
             print("voice", info["identity"], "load_ms", load_ms, flush=True)
             rows = []
-            for i, (name, style, line) in enumerate(CASES * repeat):
-                if controller is not None and i % len(CASES) == 0:
+            for i, (name, style, line) in enumerate(cases * repeat):
+                if controller is not None and i % len(cases) == 0:
                     controller.reset()
                 t = time.perf_counter_ns()
-                request = delivery(controller, name, style, i % len(CASES))
+                if gestures:
+                    state = ("greeting", "mistake", "race", "focus")[
+                        i // len(cases) % 4
+                    ]
+                    request = {
+                        "gesture": name,
+                        **delivery(controller, state, style, i % len(cases)),
+                    }
+                else:
+                    request = delivery(controller, name, style, i % len(cases))
                 token = i + 1
                 send(cmd="speak", text=line, **request, token=token)
                 data = bytearray()
@@ -264,7 +286,7 @@ def run(
                 print(
                     name, row["first_ms"], row["min_buffer_ms"], row["rtf"], flush=True
                 )
-                if audio and i < len(CASES):
+                if audio and i < len(cases):
                     with wave.open(str(out / (name + ".wav")), "wb") as w:
                         w.setparams((1, 2, 24000, 0, "NONE", "not compressed"))
                         w.writeframes(data)
@@ -324,6 +346,7 @@ if __name__ == "__main__":
     p.add_argument("--repeat", type=int, default=1)
     p.add_argument("--audio", action="store_true")
     p.add_argument("--affect", action="store_true")
+    p.add_argument("--gestures", action="store_true")
     mode = p.add_mutually_exclusive_group()
     mode.add_argument("--wine", action="store_true")
     mode.add_argument("--local", action="store_true")

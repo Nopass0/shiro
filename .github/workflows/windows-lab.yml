@@ -84,7 +84,7 @@ jobs:
       - name: Check CSV and XLSX processing through the private desktop bridge
         if: always() && steps.python.outcome == 'success'
         run: |
-          & .\.venv\Scripts\python.exe -B -m pytest -q tests/test_office_totals.py
+          & .\.venv\Scripts\python.exe -B -m pytest -q tests/test_office_totals.py tests/test_office_choice.py
           if ($LASTEXITCODE -ne 0) { throw 'Spreadsheet processor tests failed' }
           cargo test --quiet --locked --bin shiro sheet -- --include-ignored --test-threads=1
       - name: Transfer an exact caption across three dedicated Win32 windows

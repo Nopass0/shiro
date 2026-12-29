@@ -33,6 +33,11 @@ jobs:
         run: python -B -m pytest -q tests/test_playout.py
       - name: Synthesise authored replies using the local affect head
         run: python -B -u -m bench.playout --root . --base .local/models --local --out staging/voice --affect --audio --repeat 3
+      - name: Measure 19 neural reactions in four affect contexts
+        run: |
+          python -B -u -m bench.playout --root . --base .local/models --local --out staging/voice/gestures --affect --gestures --audio --repeat 4
+          if ($LASTEXITCODE -ne 0) { throw 'Gesture synthesis failed' }
+          python -B -m bench.playout_report staging/voice/gestures/playout.json --out staging/voice/gestures/comparison.json
       - name: Replay packet timestamps both ways
         run: python -B -m bench.playout_report staging/voice/playout.json --out staging/voice/comparison.json
       - name: Measure the same speech model under one-processor affinity
@@ -70,5 +75,7 @@ jobs:
             staging/voice/*.wav
             staging/voice/single/*.json
             staging/voice/callbacks/*.wav
+            staging/voice/gestures/*.json
+            staging/voice/gestures/*.wav
           retention-days: 2
           if-no-files-found: error

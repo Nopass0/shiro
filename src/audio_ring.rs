@@ -8,7 +8,8 @@ use std::sync::atomic::{AtomicI16, Ordering::Relaxed};
 
 const META: u32 = 16;
 const MASK: u64 = (1 << META) - 1;
-const ECHO: usize = 4 * BLOCK;
+pub(super) const ECHO_WINDOW: usize = 4 * BLOCK;
+const ECHO: usize = ECHO_WINDOW * 2;
 
 #[derive(Default)]
 pub(super) struct Writer {
@@ -166,11 +167,14 @@ impl Reference {
 
     pub fn take(&self, bytes: &mut [i16; BLOCK]) -> bool {
         let last = self.cursor.load(Acquire);
-        // Drop stale audio rather than building up a backlog if clocks drift.
+        // A 50 ms output burst publishes 800 source samples. The mic consumes
+        // 512 at a time. A correct clock can therefore have 1311 samples
+        // pending. Allow 128 ms, bound drift, and keep a second window so
+        // the next playback callback cannot overwrite unread samples.
         let first = self
             .read
             .load(Relaxed)
-            .max(last.saturating_sub((BLOCK + 160) as u64));
+            .max(last.saturating_sub(ECHO_WINDOW as u64));
         let count = (last.saturating_sub(first) as usize).min(BLOCK);
         for (i, x) in bytes.iter_mut().take(count).enumerate() {
             *x = self.pcm.0[(first as usize + i) % ECHO].load(Relaxed);

@@ -1,4 +1,39 @@
 use super::*;
+
+pub(super) const NEURAL_CUES: [&str; 19] = [
+    "whistle",
+    "woo",
+    "swoop",
+    "tut",
+    "clicks",
+    "trill",
+    "sigh",
+    "ahem",
+    "sniff",
+    "puff",
+    "effort",
+    "grunt",
+    "groan",
+    "chuckle",
+    "burst",
+    "gasp",
+    "ack",
+    "scream",
+    "whistle_low",
+];
+
+pub(super) fn voice_base(root: &std::path::Path) -> std::path::PathBuf {
+    root.join(if root.join("runtime/python.exe").is_file() {
+        "base"
+    } else {
+        ".local/models"
+    })
+}
+
+pub(super) fn has_gestures(root: &std::path::Path) -> bool {
+    let base = voice_base(root);
+    base.join("mel/flow.onnx").is_file() && base.join("voice_gestures.npz").is_file()
+}
 const SETS: [(&str, &[(&str, &str)]); 5] = [
     (
         "Интонации",
@@ -59,6 +94,7 @@ const SETS: [(&str, &[(&str, &str)]); 5] = [
             ("cliff", "Осторожно!"),
             ("cheer", "Победа!"),
             ("scream", "Вскрик"),
+            ("woo", "У-у-у"),
             ("delight", "Восторг"),
             ("count", "Отсчёт"),
             ("quiet", "Тише..."),
@@ -108,7 +144,9 @@ fn sample_editor(ui: &mut Ui, sample: &mut String) -> Response {
 
 impl App {
     pub fn studio(&mut self, ui: &mut Ui) {
-        let neural = self.root.join("base/mel/flow.onnx").is_file();
+        let base = voice_base(&self.root);
+        let neural = base.join("mel/flow.onnx").is_file();
+        let expressive = has_gestures(&self.root);
         // Reserve a gutter when scrolling. A floating bar covers right-aligned labels.
         ui.spacing_mut().scroll = egui::style::ScrollStyle::solid();
         ScrollArea::vertical()
@@ -267,7 +305,7 @@ impl App {
                     ui.add_space(5.);
                     ui.label(text("Тембр", 13., MUTE));
                     ui.add(Slider::new(&mut self.tone, -1.0..=1.0).fixed_decimals(1));
-                    if neural && self.root.join("base/voice_dialogue.npz").is_file() {
+                    if neural && base.join("voice_dialogue.npz").is_file() {
                         ui.checkbox(&mut self.state.breaths, text("Вдохи", 13., MUTE))
                             .on_hover_text("Иногда делать тихий вдох в паузе между фразами");
                     }
@@ -282,7 +320,15 @@ impl App {
                 ui.horizontal_wrapped(|ui| {
                     ui.label(title("Палитра голоса", 18., INK));
                     ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
-                        ui.label(text("Студийные записи", 12., MUTE));
+                        ui.label(text(
+                            if expressive {
+                                "• Синтез   /   Остальные из студии"
+                            } else {
+                                "Студийные записи"
+                            },
+                            12.,
+                            MUTE,
+                        ));
                     });
                 });
                 ui.horizontal_wrapped(|ui| {
@@ -300,7 +346,9 @@ impl App {
                         for &(file, label) in row {
                             let (r, res) = ui.allocate_exact_size(vec2(w, 45.), Sense::click());
                             let res = res.on_hover_cursor(CursorIcon::PointingHand);
-                            let selected = self.state.playing == file && self.sound.queued() > 0;
+                            let selected = self.state.playing == file
+                                && (self.state.emitting || self.sound.queued() > 0);
+                            let synthesise = expressive && NEURAL_CUES.contains(&file);
                             let color = if selected { MINT } else { LILAC };
                             ui.painter().rect_filled(
                                 r,
@@ -317,6 +365,13 @@ impl App {
                             ui.painter()
                                 .circle_filled(m, 11., if selected { ROW } else { PLUM });
                             play_icon(ui.painter(), m, color);
+                            if synthesise {
+                                ui.painter().circle_filled(
+                                    r.right_top() + vec2(-10., 9.),
+                                    2.5,
+                                    MINT,
+                                );
+                            }
                             ui.painter().text(
                                 m + vec2(21., -1.),
                                 Align2::LEFT_CENTER,

@@ -186,3 +186,31 @@ fn rollover_keeps_the_order_and_never_overwrites_unread_speech() {
         s.reset(0);
     }
 }
+
+#[test]
+fn wasapi_and_microphone_periods_do_not_drop_the_echo_prefix() {
+    for period_ms in [7, 8, 10, 16, 20, 32, 40, 50, 64, 80] {
+        let s = Sound::new();
+        let n = RATE * 3;
+        let marker = |i: usize| ((i * 541 + 19) % 32701) as i16;
+        s.enqueue(0, RATE, (0..n).map(marker));
+        let mut output = vec![0f32; period_ms * 48];
+        let mut player = Player::open();
+        for i in 0..n {
+            if i % (period_ms * 16) == 0 {
+                player.render(&s, &mut output, 1, 48000, false, |x| x);
+            }
+            if (i + 1) % BLOCK == 0 {
+                let mut echo = [0; BLOCK];
+                assert!(s.reference.take(&mut echo));
+                for (j, x) in echo.into_iter().enumerate() {
+                    assert_eq!(
+                        x,
+                        marker(i + 1 - BLOCK + j),
+                        "output period {period_ms} ms, index {i}, offset {j}"
+                    );
+                }
+            }
+        }
+    }
+}
