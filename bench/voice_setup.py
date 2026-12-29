@@ -16,6 +16,7 @@ from scripts.get_voice import ACCENTS
 MEL_SOURCE = "44069a7bec1383d13f0e3549b41d104f5b9a0f48f3d1a4f0a5e70b922e5196a5"
 DICTIONARY = "aa460ebba90de00fbbf3d41d121961f605b98667e45efb7920f127473b15515e"
 LAYERS = {
+    "voice_boundaries.npz": pkg.VOICE_BOUNDARIES,
     "voice_gestures.npz": pkg.VOICE_GESTURES,
     "voice_profile.npz": pkg.VOICE_PROFILE,
     "voice_dialogue.npz": pkg.VOICE_DIALOGUE,

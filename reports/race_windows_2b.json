@@ -1,0 +1,1177 @@
+{
+  "environment": "Windows Server 2025 x64, GitHub Actions 52607884189, local Qwen 3.5 2B and T-One",
+  "runs": [
+    {
+      "scenario": "name",
+      "trace": "252d3f37e7f56a081f5be23538a23aa7274a726a9fc849aa2529e3a0599531b8",
+      "input_pcm": "e6aea38d70e6817f231002cb982da64bcaa32359bb72c3b4ffda6fac611a4b1b",
+      "voice": "44069a7bec1383d13f0e3549b41d104f5b9a0f48f3d1a4f0a5e70b922e5196a5",
+      "cpus": 4,
+      "voice_threads": 2,
+      "asr_threads": 1,
+      "duration_ms": 14336,
+      "echo": 0.1899999976158142,
+      "init_ms": 3659.164,
+      "steps": 209,
+      "refresh": 89,
+      "moving_turns": 114,
+      "jumps_with_turn": 3,
+      "gates": 6,
+      "contacts": 0,
+      "final": "success",
+      "engine": {
+        "p50": 0.0226,
+        "p95": 0.2287,
+        "p99": 0.2558,
+        "max": 0.3313
+      },
+      "with_render": {
+        "p50": 0.0245,
+        "p95": 3.6509,
+        "p99": 4.0696,
+        "max": 4.887
+      },
+      "observed": {
+        "p50": 0.1477,
+        "p95": 0.2455,
+        "p99": 0.2895,
+        "max": 0.3313
+      },
+      "cached": {
+        "p50": 0.0188,
+        "p95": 0.0246,
+        "p99": 0.0736,
+        "max": 0.0907
+      },
+      "egui_ms": {
+        "p50": 0.865,
+        "p95": 7.1386,
+        "p99": 7.5337,
+        "max": 15.863
+      },
+      "egui_gap_ms": {
+        "p50": 25.0,
+        "p95": 26.0,
+        "p99": 26.0,
+        "max": 35.0
+      },
+      "move_update_gap_ms": {
+        "p50": 50.0,
+        "p95": 51.0,
+        "p99": 54.84,
+        "max": 75.0
+      },
+      "threaded": true,
+      "stalls_ms": [],
+      "step_interval_ms": {
+        "p50": 49.6043,
+        "p95": 62.9208,
+        "p99": 65.4579,
+        "max": 68.16
+      },
+      "step_gap_over_75ms": 0,
+      "step_gap_under_25ms": 0,
+      "step_backlog": 0,
+      "over_50ms": 0,
+      "over_100ms_gap": 0,
+      "callbacks": 1792,
+      "callbacks_late_8ms": 8,
+      "callback_elapsed": {
+        "p50": 0.016,
+        "p95": 0.041,
+        "p99": 0.8803,
+        "max": 3.134
+      },
+      "callback_delay": {
+        "p50": 0.346,
+        "p95": 0.702,
+        "p99": 3.7127,
+        "max": 20.057
+      },
+      "first_sound_ms": 168,
+      "mutes": [
+        {
+          "signal": "Придумай название для команды.",
+          "onset_ms": 788.0,
+          "mute_ms": 108.0,
+          "asr_ms": 2287.0,
+          "heard": "тридумай название для команды",
+          "vote": null,
+          "reply_from_asr_ms": 1765,
+          "before_stop_ms": null
+        },
+        {
+          "signal": "Сколько прыжков?",
+          "onset_ms": 9050.0,
+          "mute_ms": 102.0,
+          "asr_ms": 1376.0,
+          "heard": "сколько пэшков",
+          "vote": 2,
+          "reply_from_asr_ms": 118,
+          "before_stop_ms": null
+        }
+      ],
+      "events": [
+        [
+          0,
+          "с азартом",
+          0.26
+        ],
+        [
+          6150,
+          "терпеливо",
+          -0.14
+        ],
+        [
+          10500,
+          "ликуя",
+          0.8952
+        ]
+      ],
+      "warning": [],
+      "replies": [
+        "Бегу через бирюзовые ворота.",
+        "«Тридумай» — это звучит как команда для тех, кто любит нестандартные решения!",
+        "Прыжков за забег — 3."
+      ]
+    },
+    {
+      "scenario": "sum",
+      "trace": "75e56b3d5f1b7eaea3b4aaef74aeeffbba88899fbe224c71ce1a2594be5ae05d",
+      "input_pcm": "7e241093d2ea296d497fa73a6569376b97d7f8a01c52c498f627baad5fcf8c38",
+      "voice": "44069a7bec1383d13f0e3549b41d104f5b9a0f48f3d1a4f0a5e70b922e5196a5",
+      "cpus": 4,
+      "voice_threads": 2,
+      "asr_threads": 1,
+      "duration_ms": 14336,
+      "echo": 0.1899999976158142,
+      "init_ms": 3695.322,
+      "steps": 209,
+      "refresh": 89,
+      "moving_turns": 114,
+      "jumps_with_turn": 3,
+      "gates": 6,
+      "contacts": 0,
+      "final": "success",
+      "engine": {
+        "p50": 0.0213,
+        "p95": 0.2222,
+        "p99": 0.2326,
+        "max": 0.254
+      },
+      "with_render": {
+        "p50": 0.0227,
+        "p95": 3.5679,
+        "p99": 3.774,
+        "max": 4.0118
+      },
+      "observed": {
+        "p50": 0.1417,
+        "p95": 0.2293,
+        "p99": 0.2474,
+        "max": 0.254
+      },
+      "cached": {
+        "p50": 0.0168,
+        "p95": 0.0233,
+        "p99": 0.0561,
+        "max": 0.0604
+      },
+      "egui_ms": {
+        "p50": 0.855,
+        "p95": 4.7532,
+        "p99": 7.5237,
+        "max": 17.305
+      },
+      "egui_gap_ms": {
+        "p50": 25.0,
+        "p95": 26.0,
+        "p99": 26.27,
+        "max": 34.0
+      },
+      "move_update_gap_ms": {
+        "p50": 50.0,
+        "p95": 51.0,
+        "p99": 57.68,
+        "max": 75.0
+      },
+      "threaded": true,
+      "stalls_ms": [],
+      "step_interval_ms": {
+        "p50": 49.8728,
+        "p95": 61.353,
+        "p99": 63.0027,
+        "max": 65.0357
+      },
+      "step_gap_over_75ms": 0,
+      "step_gap_under_25ms": 0,
+      "step_backlog": 0,
+      "over_50ms": 0,
+      "over_100ms_gap": 0,
+      "callbacks": 1792,
+      "callbacks_late_8ms": 5,
+      "callback_elapsed": {
+        "p50": 0.012,
+        "p95": 0.0364,
+        "p99": 0.1633,
+        "max": 7.359
+      },
+      "callback_delay": {
+        "p50": 0.3365,
+        "p95": 0.6874,
+        "p99": 3.6089,
+        "max": 13.205
+      },
+      "first_sound_ms": 160,
+      "mutes": [
+        {
+          "signal": "Сколько будет тридцать семь плюс восемнадцать?",
+          "onset_ms": 774.0,
+          "mute_ms": 122.0,
+          "asr_ms": 2626.0,
+          "heard": "сколько будет тридцать семь плюс восемнадцать",
+          "vote": null,
+          "reply_from_asr_ms": 168,
+          "before_stop_ms": null
+        },
+        {
+          "signal": "Сколько осталось?",
+          "onset_ms": 9140.0,
+          "mute_ms": 76.0,
+          "asr_ms": 1335.0,
+          "heard": "сколько осталось",
+          "vote": null,
+          "reply_from_asr_ms": 101,
+          "before_stop_ms": null
+        }
+      ],
+      "events": [
+        [
+          0,
+          "ровно",
+          -0.0013
+        ],
+        [
+          25,
+          "с азартом",
+          0.26
+        ],
+        [
+          3276,
+          "терпеливо",
+          -0.14
+        ],
+        [
+          3425,
+          "с азартом",
+          0.265
+        ],
+        [
+          6700,
+          "терпеливо",
+          -0.14
+        ],
+        [
+          10501,
+          "ликуя",
+          0.8953
+        ]
+      ],
+      "warning": [],
+      "replies": [
+        "Бегу через бирюзовые ворота.",
+        "Получается 55.",
+        "Всё, финиш!"
+      ]
+    },
+    {
+      "scenario": "plan",
+      "trace": "2186666868fa3d95408aa6117ca9a6410b14a03dbdb84c123dc2d548635a3a95",
+      "input_pcm": "12ae157a30c0c4477ecc00120673ff627a01467f85578d862ad0930e5efb1a75",
+      "voice": "44069a7bec1383d13f0e3549b41d104f5b9a0f48f3d1a4f0a5e70b922e5196a5",
+      "cpus": 4,
+      "voice_threads": 2,
+      "asr_threads": 1,
+      "duration_ms": 14336,
+      "echo": 0.1899999976158142,
+      "init_ms": 3725.849,
+      "steps": 209,
+      "refresh": 89,
+      "moving_turns": 114,
+      "jumps_with_turn": 3,
+      "gates": 6,
+      "contacts": 0,
+      "final": "success",
+      "engine": {
+        "p50": 0.0225,
+        "p95": 0.2502,
+        "p99": 0.2687,
+        "max": 0.2804
+      },
+      "with_render": {
+        "p50": 0.0241,
+        "p95": 3.9272,
+        "p99": 4.1688,
+        "max": 5.3285
+      },
+      "observed": {
+        "p50": 0.2184,
+        "p95": 0.2631,
+        "p99": 0.2737,
+        "max": 0.2804
+      },
+      "cached": {
+        "p50": 0.0205,
+        "p95": 0.0379,
+        "p99": 0.0543,
+        "max": 0.1339
+      },
+      "egui_ms": {
+        "p50": 1.116,
+        "p95": 7.3726,
+        "p99": 7.6997,
+        "max": 9.078
+      },
+      "egui_gap_ms": {
+        "p50": 25.0,
+        "p95": 26.0,
+        "p99": 29.54,
+        "max": 43.0
+      },
+      "move_update_gap_ms": {
+        "p50": 50.0,
+        "p95": 51.6,
+        "p99": 62.0,
+        "max": 76.0
+      },
+      "threaded": true,
+      "stalls_ms": [],
+      "step_interval_ms": {
+        "p50": 49.3252,
+        "p95": 63.5188,
+        "p99": 64.9027,
+        "max": 67.2758
+      },
+      "step_gap_over_75ms": 0,
+      "step_gap_under_25ms": 0,
+      "step_backlog": 0,
+      "over_50ms": 0,
+      "over_100ms_gap": 0,
+      "callbacks": 1792,
+      "callbacks_late_8ms": 20,
+      "callback_elapsed": {
+        "p50": 0.018,
+        "p95": 0.049,
+        "p99": 1.592,
+        "max": 4.237
+      },
+      "callback_delay": {
+        "p50": 0.364,
+        "p95": 1.2584,
+        "p99": 8.3258,
+        "max": 21.635
+      },
+      "first_sound_ms": 160,
+      "mutes": [
+        {
+          "signal": "Как лучше проходить повороты?",
+          "onset_ms": 752.0,
+          "mute_ms": 112.0,
+          "asr_ms": 2098.0,
+          "heard": "как лучше проходить повороты",
+          "vote": null,
+          "reply_from_asr_ms": 1878,
+          "before_stop_ms": null
+        },
+        {
+          "signal": "Сколько прыжков?",
+          "onset_ms": 9002.0,
+          "mute_ms": 86.0,
+          "asr_ms": 1373.0,
+          "heard": "сколько пэшков",
+          "vote": 2,
+          "reply_from_asr_ms": 113,
+          "before_stop_ms": null
+        }
+      ],
+      "events": [
+        [
+          0,
+          "ровно",
+          -0.0013
+        ],
+        [
+          25,
+          "с азартом",
+          0.26
+        ],
+        [
+          6151,
+          "терпеливо",
+          -0.14
+        ],
+        [
+          7100,
+          "с азартом",
+          0.265
+        ],
+        [
+          7426,
+          "терпеливо",
+          -0.14
+        ],
+        [
+          10500,
+          "ликуя",
+          0.8952
+        ]
+      ],
+      "warning": [],
+      "replies": [
+        "Бегу через бирюзовые ворота.",
+        "«Вороты — это не про скорость, а про контроль. Лучше держаться прямо, смотреть впереди и плавно менять направление, не дергаясь. Если видишь препятствие — сразу меняй траекторию, а не тормози и разгоняйся».",
+        "Прыжков за забег — 3."
+      ]
+    },
+    {
+      "scenario": "thought",
+      "trace": "de974b6350ee2f10c237f1c8c1dc693f6876dfa4142ee271cd5c170e00a2528c",
+      "input_pcm": "f2d4c871c7fdeafdfdc9999e28118fd01b8242149bd9a10bfc7951b4a1a52d44",
+      "voice": "44069a7bec1383d13f0e3549b41d104f5b9a0f48f3d1a4f0a5e70b922e5196a5",
+      "cpus": 4,
+      "voice_threads": 2,
+      "asr_threads": 1,
+      "duration_ms": 14336,
+      "echo": 0.1899999976158142,
+      "init_ms": 3627.31,
+      "steps": 209,
+      "refresh": 89,
+      "moving_turns": 114,
+      "jumps_with_turn": 3,
+      "gates": 6,
+      "contacts": 0,
+      "final": "success",
+      "engine": {
+        "p50": 0.0213,
+        "p95": 0.2341,
+        "p99": 0.2615,
+        "max": 0.3236
+      },
+      "with_render": {
+        "p50": 0.0227,
+        "p95": 3.6843,
+        "p99": 3.988,
+        "max": 12.1522
+      },
+      "observed": {
+        "p50": 0.1469,
+        "p95": 0.2434,
+        "p99": 0.3082,
+        "max": 0.3236
+      },
+      "cached": {
+        "p50": 0.0187,
+        "p95": 0.0223,
+        "p99": 0.0426,
+        "max": 0.2117
+      },
+      "egui_ms": {
+        "p50": 0.876,
+        "p95": 6.8584,
+        "p99": 7.4659,
+        "max": 9.754
+      },
+      "egui_gap_ms": {
+        "p50": 25.0,
+        "p95": 26.0,
+        "p99": 28.0,
+        "max": 34.0
+      },
+      "move_update_gap_ms": {
+        "p50": 50.0,
+        "p95": 51.0,
+        "p99": 53.76,
+        "max": 82.0
+      },
+      "threaded": true,
+      "stalls_ms": [],
+      "step_interval_ms": {
+        "p50": 49.4811,
+        "p95": 61.6365,
+        "p99": 63.4886,
+        "max": 65.7188
+      },
+      "step_gap_over_75ms": 0,
+      "step_gap_under_25ms": 0,
+      "step_backlog": 0,
+      "over_50ms": 0,
+      "over_100ms_gap": 0,
+      "callbacks": 1792,
+      "callbacks_late_8ms": 7,
+      "callback_elapsed": {
+        "p50": 0.016,
+        "p95": 0.042,
+        "p99": 0.3631,
+        "max": 5.631
+      },
+      "callback_delay": {
+        "p50": 0.357,
+        "p95": 0.6924,
+        "p99": 3.7858,
+        "max": 10.394
+      },
+      "first_sound_ms": 152,
+      "mutes": [
+        {
+          "signal": "Почему небо голубое?",
+          "onset_ms": 772.0,
+          "mute_ms": 124.0,
+          "asr_ms": 1828.0,
+          "heard": "почему небо голубое",
+          "vote": null,
+          "reply_from_asr_ms": 1864,
+          "before_stop_ms": null
+        },
+        {
+          "signal": "Сколько осталось?",
+          "onset_ms": 9316.0,
+          "mute_ms": 92.0,
+          "asr_ms": 1334.0,
+          "heard": "сколько осталось",
+          "vote": null,
+          "reply_from_asr_ms": 102,
+          "before_stop_ms": null
+        }
+      ],
+      "events": [
+        [
+          0,
+          "ровно",
+          -0.001
+        ],
+        [
+          25,
+          "с азартом",
+          0.26
+        ],
+        [
+          5951,
+          "терпеливо",
+          -0.14
+        ],
+        [
+          10500,
+          "ликуя",
+          0.8952
+        ]
+      ],
+      "warning": [],
+      "replies": [
+        "Бегу через бирюзовые ворота.",
+        "«Небо голубое, потому что в нём много маленьких капель воды, которые отражают свет солнца!»",
+        "Всё, финиш!"
+      ]
+    },
+    {
+      "scenario": "stop",
+      "trace": "d3749e2fb18d2bcedc7c0552cd79f16e63fc17433d200b374871db790e97eb4c",
+      "input_pcm": "0f3d51e5786752cc707a8a9d7c1d619866cff218d6a4d0db680199cc11ce336f",
+      "voice": "44069a7bec1383d13f0e3549b41d104f5b9a0f48f3d1a4f0a5e70b922e5196a5",
+      "cpus": 4,
+      "voice_threads": 2,
+      "asr_threads": 1,
+      "duration_ms": 9152,
+      "echo": 0.1899999976158142,
+      "init_ms": 3686.387,
+      "steps": 137,
+      "refresh": 58,
+      "moving_turns": 59,
+      "jumps_with_turn": 2,
+      "gates": 3,
+      "contacts": 0,
+      "final": "paused",
+      "engine": {
+        "p50": 0.0194,
+        "p95": 0.1732,
+        "p99": 0.2363,
+        "max": 0.3088
+      },
+      "with_render": {
+        "p50": 0.0206,
+        "p95": 2.5954,
+        "p99": 3.4155,
+        "max": 3.8649
+      },
+      "observed": {
+        "p50": 0.1416,
+        "p95": 0.2198,
+        "p99": 0.268,
+        "max": 0.3088
+      },
+      "cached": {
+        "p50": 0.0165,
+        "p95": 0.0207,
+        "p99": 0.0411,
+        "max": 0.0618
+      },
+      "egui_ms": {
+        "p50": 0.834,
+        "p95": 4.5342,
+        "p99": 5.94,
+        "max": 7.488
+      },
+      "egui_gap_ms": {
+        "p50": 25.0,
+        "p95": 26.0,
+        "p99": 26.0,
+        "max": 26.0
+      },
+      "move_update_gap_ms": {
+        "p50": 50.0,
+        "p95": 51.0,
+        "p99": 51.0,
+        "max": 75.0
+      },
+      "threaded": true,
+      "stalls_ms": [],
+      "step_interval_ms": {
+        "p50": 49.6255,
+        "p95": 62.5945,
+        "p99": 63.5145,
+        "max": 64.0546
+      },
+      "step_gap_over_75ms": 0,
+      "step_gap_under_25ms": 0,
+      "step_backlog": 0,
+      "over_50ms": 0,
+      "over_100ms_gap": 0,
+      "callbacks": 1144,
+      "callbacks_late_8ms": 0,
+      "callback_elapsed": {
+        "p50": 0.011,
+        "p95": 0.034,
+        "p99": 0.048,
+        "max": 0.184
+      },
+      "callback_delay": {
+        "p50": 0.332,
+        "p95": 0.6085,
+        "p99": 0.7213,
+        "max": 0.824
+      },
+      "first_sound_ms": 136,
+      "mutes": [
+        {
+          "signal": "Смени цвет.",
+          "onset_ms": 1022.0,
+          "mute_ms": 98.0,
+          "asr_ms": 1228.0,
+          "heard": "смени цвет",
+          "vote": 9,
+          "reply_from_asr_ms": 142,
+          "before_stop_ms": null
+        },
+        {
+          "signal": "Сколько прыжков?",
+          "onset_ms": 4106.0,
+          "mute_ms": 86.0,
+          "asr_ms": 1369.0,
+          "heard": "сколько пэшков",
+          "vote": 2,
+          "reply_from_asr_ms": 109,
+          "before_stop_ms": null
+        },
+        {
+          "signal": "00.pcm",
+          "onset_ms": 6538.0,
+          "mute_ms": 118.0,
+          "asr_ms": null,
+          "heard": null,
+          "vote": null,
+          "reply_from_asr_ms": null,
+          "before_stop_ms": 337.0
+        }
+      ],
+      "events": [
+        [
+          0,
+          "ровно",
+          -0.001
+        ],
+        [
+          25,
+          "с азартом",
+          0.26
+        ],
+        [
+          3175,
+          "терпеливо",
+          -0.14
+        ],
+        [
+          6900,
+          "сдержанно",
+          -0.603
+        ]
+      ],
+      "warning": [],
+      "replies": [
+        "Бегу через бирюзовые ворота.",
+        "Не уверена, что расслышала. Повторишь?",
+        "Прыжков за забег — 2."
+      ]
+    },
+    {
+      "scenario": "race",
+      "trace": "98e35812182cb9896e4865e947ec6323d9ff6428bca124f0f04a24982641f716",
+      "input_pcm": "48c7f62ca5c3e75c22de46617b28622fa9baeecc31f66a272faeb9408d586112",
+      "voice": "44069a7bec1383d13f0e3549b41d104f5b9a0f48f3d1a4f0a5e70b922e5196a5",
+      "cpus": 4,
+      "voice_threads": 2,
+      "asr_threads": 1,
+      "duration_ms": 14336,
+      "echo": 0.1899999976158142,
+      "init_ms": 3609.174,
+      "steps": 204,
+      "refresh": 87,
+      "moving_turns": 97,
+      "jumps_with_turn": 4,
+      "gates": 6,
+      "contacts": 0,
+      "final": "success",
+      "engine": {
+        "p50": 0.0211,
+        "p95": 0.1665,
+        "p99": 0.2373,
+        "max": 0.328
+      },
+      "with_render": {
+        "p50": 0.0222,
+        "p95": 2.5507,
+        "p99": 3.4158,
+        "max": 3.8031
+      },
+      "observed": {
+        "p50": 0.1443,
+        "p95": 0.2244,
+        "p99": 0.2542,
+        "max": 0.328
+      },
+      "cached": {
+        "p50": 0.0168,
+        "p95": 0.0228,
+        "p99": 0.0473,
+        "max": 0.0882
+      },
+      "egui_ms": {
+        "p50": 0.833,
+        "p95": 4.6562,
+        "p99": 4.8526,
+        "max": 6.159
+      },
+      "egui_gap_ms": {
+        "p50": 25.0,
+        "p95": 26.0,
+        "p99": 26.0,
+        "max": 26.0
+      },
+      "move_update_gap_ms": {
+        "p50": 50.0,
+        "p95": 51.0,
+        "p99": 51.0,
+        "max": 75.0
+      },
+      "threaded": true,
+      "stalls_ms": [],
+      "step_interval_ms": {
+        "p50": 49.6328,
+        "p95": 61.5317,
+        "p99": 63.4212,
+        "max": 64.1249
+      },
+      "step_gap_over_75ms": 0,
+      "step_gap_under_25ms": 0,
+      "step_backlog": 0,
+      "over_50ms": 0,
+      "over_100ms_gap": 0,
+      "callbacks": 1792,
+      "callbacks_late_8ms": 0,
+      "callback_elapsed": {
+        "p50": 0.011,
+        "p95": 0.034,
+        "p99": 0.043,
+        "max": 0.092
+      },
+      "callback_delay": {
+        "p50": 0.331,
+        "p95": 0.5744,
+        "p99": 0.7314,
+        "max": 0.829
+      },
+      "first_sound_ms": 136,
+      "mutes": [
+        {
+          "signal": "Какой цвет?",
+          "onset_ms": 874.0,
+          "mute_ms": 174.0,
+          "asr_ms": 1202.0,
+          "heard": "какой цвет",
+          "vote": null,
+          "reply_from_asr_ms": 164,
+          "before_stop_ms": null
+        },
+        {
+          "signal": "По очереди.",
+          "onset_ms": 3492.0,
+          "mute_ms": 124.0,
+          "asr_ms": 1258.0,
+          "heard": "почереди",
+          "vote": 7,
+          "reply_from_asr_ms": 114,
+          "before_stop_ms": null
+        },
+        {
+          "signal": "Сколько осталось?",
+          "onset_ms": 6484.0,
+          "mute_ms": 108.0,
+          "asr_ms": 1292.0,
+          "heard": "сколько осталось",
+          "vote": null,
+          "reply_from_asr_ms": 104,
+          "before_stop_ms": null
+        }
+      ],
+      "events": [
+        [
+          0,
+          "ровно",
+          -0.0013
+        ],
+        [
+          25,
+          "с азартом",
+          0.26
+        ],
+        [
+          3175,
+          "терпеливо",
+          -0.14
+        ],
+        [
+          10250,
+          "ликуя",
+          0.8943
+        ]
+      ],
+      "warning": [],
+      "replies": [
+        "Бегу через бирюзовые ворота.",
+        "Сейчас бирюзовые ворота.",
+        "Хорошо, буду чередовать.",
+        "Ещё двое ворот.",
+        "Финиш! Я прошла все шесть ворот!"
+      ]
+    },
+    {
+      "scenario": "talk",
+      "trace": "ea3cbe40dee56db2590a96ffb1ba45acefcf77b8c67b3fd69ff78ea5c3ca0f5d",
+      "input_pcm": "2f99177470138fda54b62d49039971f84f564e4a4c354f065b3f56d6d3adfa36",
+      "voice": "44069a7bec1383d13f0e3549b41d104f5b9a0f48f3d1a4f0a5e70b922e5196a5",
+      "cpus": 4,
+      "voice_threads": 2,
+      "asr_threads": 1,
+      "duration_ms": 14336,
+      "echo": 0.1899999976158142,
+      "init_ms": 3686.179,
+      "steps": 209,
+      "refresh": 89,
+      "moving_turns": 114,
+      "jumps_with_turn": 3,
+      "gates": 6,
+      "contacts": 0,
+      "final": "success",
+      "engine": {
+        "p50": 0.0208,
+        "p95": 0.1785,
+        "p99": 0.2386,
+        "max": 0.2864
+      },
+      "with_render": {
+        "p50": 0.022,
+        "p95": 2.7401,
+        "p99": 3.6838,
+        "max": 3.9322
+      },
+      "observed": {
+        "p50": 0.1414,
+        "p95": 0.2286,
+        "p99": 0.2446,
+        "max": 0.2864
+      },
+      "cached": {
+        "p50": 0.0166,
+        "p95": 0.0229,
+        "p99": 0.0346,
+        "max": 0.0435
+      },
+      "egui_ms": {
+        "p50": 0.839,
+        "p95": 4.5515,
+        "p99": 6.2782,
+        "max": 7.552
+      },
+      "egui_gap_ms": {
+        "p50": 25.0,
+        "p95": 26.0,
+        "p99": 26.0,
+        "max": 26.0
+      },
+      "move_update_gap_ms": {
+        "p50": 50.0,
+        "p95": 51.0,
+        "p99": 51.0,
+        "max": 76.0
+      },
+      "threaded": true,
+      "stalls_ms": [],
+      "step_interval_ms": {
+        "p50": 49.7483,
+        "p95": 61.31,
+        "p99": 63.4754,
+        "max": 65.0315
+      },
+      "step_gap_over_75ms": 0,
+      "step_gap_under_25ms": 0,
+      "step_backlog": 0,
+      "over_50ms": 0,
+      "over_100ms_gap": 0,
+      "callbacks": 1792,
+      "callbacks_late_8ms": 0,
+      "callback_elapsed": {
+        "p50": 0.012,
+        "p95": 0.035,
+        "p99": 0.0462,
+        "max": 0.355
+      },
+      "callback_delay": {
+        "p50": 0.335,
+        "p95": 0.5923,
+        "p99": 0.7324,
+        "max": 0.823
+      },
+      "first_sound_ms": 136,
+      "mutes": [
+        {
+          "signal": "Что ты умеешь?",
+          "onset_ms": 1006.0,
+          "mute_ms": 114.0,
+          "asr_ms": 1269.0,
+          "heard": "что ты умеешь",
+          "vote": null,
+          "reply_from_asr_ms": 173,
+          "before_stop_ms": null
+        },
+        {
+          "signal": "Как успехи?",
+          "onset_ms": 3840.0,
+          "mute_ms": 96.0,
+          "asr_ms": 1211.0,
+          "heard": "как успехи",
+          "vote": null,
+          "reply_from_asr_ms": 149,
+          "before_stop_ms": null
+        },
+        {
+          "signal": "Сколько ещё ворот?",
+          "onset_ms": 7242.0,
+          "mute_ms": 86.0,
+          "asr_ms": 1459.0,
+          "heard": "сколько еще ворот",
+          "vote": null,
+          "reply_from_asr_ms": 107,
+          "before_stop_ms": null
+        }
+      ],
+      "events": [
+        [
+          0,
+          "ровно",
+          -0.0013
+        ],
+        [
+          25,
+          "с азартом",
+          0.26
+        ],
+        [
+          5600,
+          "терпеливо",
+          -0.14
+        ],
+        [
+          10500,
+          "ликуя",
+          0.8952
+        ]
+      ],
+      "warning": [],
+      "replies": [
+        "Бегу через бирюзовые ворота.",
+        "Могу найти кнопку, предложить следующий шаг, запомнить заметку или сыграть с тобой в шахматы.",
+        "Позади двое ворот из шести. Сейчас цель — бирюзовые ворота.",
+        "Ещё двое ворот.",
+        "Финиш! Я прошла все шесть ворот!"
+      ]
+    },
+    {
+      "scenario": "ears",
+      "trace": "eb4008df9f47782ede50483e2c9f8e17e9454b42726844ee173b3eb96376fa7a",
+      "input_pcm": "82d912068411dad60553ad3d37e24563f060a540717077db52d441e2562a8390",
+      "voice": "44069a7bec1383d13f0e3549b41d104f5b9a0f48f3d1a4f0a5e70b922e5196a5",
+      "cpus": 4,
+      "voice_threads": 2,
+      "asr_threads": 1,
+      "duration_ms": 14336,
+      "echo": 0.1899999976158142,
+      "init_ms": 3581.326,
+      "steps": 209,
+      "refresh": 89,
+      "moving_turns": 114,
+      "jumps_with_turn": 3,
+      "gates": 6,
+      "contacts": 0,
+      "final": "success",
+      "engine": {
+        "p50": 0.0208,
+        "p95": 0.156,
+        "p99": 0.2317,
+        "max": 0.2892
+      },
+      "with_render": {
+        "p50": 0.0222,
+        "p95": 2.5259,
+        "p99": 3.5923,
+        "max": 3.9354
+      },
+      "observed": {
+        "p50": 0.141,
+        "p95": 0.1712,
+        "p99": 0.2423,
+        "max": 0.2892
+      },
+      "cached": {
+        "p50": 0.0165,
+        "p95": 0.022,
+        "p99": 0.0364,
+        "max": 0.2321
+      },
+      "egui_ms": {
+        "p50": 0.824,
+        "p95": 4.4405,
+        "p99": 4.632,
+        "max": 6.353
+      },
+      "egui_gap_ms": {
+        "p50": 25.0,
+        "p95": 26.0,
+        "p99": 26.0,
+        "max": 26.0
+      },
+      "move_update_gap_ms": {
+        "p50": 50.0,
+        "p95": 51.0,
+        "p99": 51.0,
+        "max": 75.0
+      },
+      "threaded": true,
+      "stalls_ms": [],
+      "step_interval_ms": {
+        "p50": 49.654,
+        "p95": 61.841,
+        "p99": 63.2998,
+        "max": 64.503
+      },
+      "step_gap_over_75ms": 0,
+      "step_gap_under_25ms": 0,
+      "step_backlog": 0,
+      "over_50ms": 0,
+      "over_100ms_gap": 0,
+      "callbacks": 1792,
+      "callbacks_late_8ms": 0,
+      "callback_elapsed": {
+        "p50": 0.011,
+        "p95": 0.033,
+        "p99": 0.0421,
+        "max": 0.082
+      },
+      "callback_delay": {
+        "p50": 0.3335,
+        "p95": 0.6074,
+        "p99": 0.724,
+        "max": 0.891
+      },
+      "first_sound_ms": 136,
+      "mutes": [
+        {
+          "signal": "Что слышишь?",
+          "onset_ms": 3140.0,
+          "mute_ms": 92.0,
+          "asr_ms": 1110.0,
+          "heard": "что слышишь",
+          "vote": null,
+          "reply_from_asr_ms": 118,
+          "before_stop_ms": null
+        },
+        {
+          "signal": "Какие ворота?",
+          "onset_ms": 6692.0,
+          "mute_ms": 92.0,
+          "asr_ms": 1308.0,
+          "heard": "какие ворота",
+          "vote": null,
+          "reply_from_asr_ms": 176,
+          "before_stop_ms": null
+        }
+      ],
+      "events": [
+        [
+          0,
+          "ровно",
+          -0.001
+        ],
+        [
+          26,
+          "с азартом",
+          0.26
+        ],
+        [
+          3175,
+          "терпеливо",
+          -0.14
+        ],
+        [
+          4276,
+          "с азартом",
+          0.2633
+        ],
+        [
+          7425,
+          "терпеливо",
+          -0.14
+        ],
+        [
+          10501,
+          "ликуя",
+          0.8937
+        ]
+      ],
+      "warning": [],
+      "replies": [
+        "Бегу через бирюзовые ворота.",
+        "Собака лаяла.",
+        "Сейчас бирюзовые ворота.",
+        "Финиш! Я прошла все шесть ворот!"
+      ]
+    }
+  ]
+}

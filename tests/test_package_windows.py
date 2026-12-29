@@ -774,6 +774,8 @@ def _speech_fixture(monkeypatch):
     put(folder / "speaker.wav", b"private")
     put(folder / "personal.npz", b"private")
     put(folder / "training.json", b"private")
+    gaps = put("models/voice_boundaries.npz", b"gaps")
+    monkeypatch.setattr(pack, "VOICE_BOUNDARIES", pack.digest(gaps))
     profile = put("models/voice_profile.npz", b"timing")
     expression = put("models/voice_expression.npz", b"intonation")
     monkeypatch.setattr(pack, "VOICE_EXPRESSION", pack.digest(expression))
@@ -809,6 +811,7 @@ def test_streaming_speech_graphs_and_profile_are_pinned(project, monkeypatch):
     assert Path("out/base/voice_release.npz").read_bytes() == b"release"
     assert Path("out/base/voice_clusters.npz").read_bytes() == b"joints"
     assert Path("out/base/voice_stress.bin").read_bytes() == b"stress"
+    assert Path("out/base/voice_boundaries.npz").read_bytes() == b"gaps"
     assert Path("out/base/voice_diction.npz").read_bytes() == b"diction"
     assert Path("out/base/voice_dialogue.npz").read_bytes() == b"link"
     manifest = json.loads(Path("out", pack.INPUTS).read_text())

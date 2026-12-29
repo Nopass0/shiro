@@ -34,6 +34,8 @@ jobs:
           python -m pip install --only-binary=:all: --index-url https://download.pytorch.org/whl/cpu torch==2.8.0
       - name: Rebuild pinned graphs and verify weights
         run: python -B -u -m bench.voice_setup --base .local/models
+      - name: Compare trained phrase breaks with identical unpunctuated sentences
+        run: python -B -u -m bench.voice_join_check .local/models staging/voice/join
       - name: Test the reserve and interruptions
         run: python -B -m pytest -q tests/test_playout.py tests/test_race_chat.py tests/test_race_ear.py tests/test_race_query.py tests/test_grounding_math.py
       - name: Synthesise authored replies using the local affect head
