@@ -111,7 +111,11 @@ impl Report {
         }
     }
 
-    pub(super) fn write(&self, stop: &Halt, global: &Halt) -> Result<PathBuf, String> {
+    pub(super) fn write(
+        &self,
+        stop: &Halt,
+        global: &Halt,
+    ) -> Result<(PathBuf, Option<Undo>), String> {
         if self.only_differences && (self.details || self.labels.is_empty()) {
             return Err("Для письма нужны только отмеченные числовые расхождения.".into());
         }
@@ -119,7 +123,7 @@ impl Report {
             return Err("Открой предпросмотр письма и проверь вложение.".into());
         }
         self.book
-            .save_draft(&self.letter, &self.audit, self.details, stop, global)
+            .save_with_undo(&self.letter, &self.audit, self.details, stop, global)
     }
     pub(super) fn ui(&mut self, ui: &mut Ui, status: &mut String, training: bool) -> bool {
         let mut create = false;

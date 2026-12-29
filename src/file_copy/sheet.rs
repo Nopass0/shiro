@@ -1,6 +1,8 @@
 //! Один выбранный CSV, XLSX или EML. До повторной сверки записи нет.
 pub(crate) use super::letter::Letter;
 use super::*;
+pub(crate) mod folder;
+use folder::{Batch, Undo};
 
 const INPUT_LIMIT: u64 = 1024 * 1024;
 const OUTPUT_LIMIT: usize = 2 * 1024 * 1024;
@@ -14,9 +16,13 @@ pub(crate) struct Published {
     original: Snapshot,
     book: Stamp,
     message: Option<PathBuf>,
+    undo: Option<Undo>,
 }
 
 impl Published {
+    pub(crate) fn undo(&self) -> Option<Undo> {
+        self.undo.clone()
+    }
     pub(crate) fn save_training_note(
         &self,
         bytes: &[u8],
@@ -27,6 +33,7 @@ impl Published {
         global.check()?;
         if self.original.kind != "eml"
             || !self.original.new_folder_only
+            || self.original.batch.is_some()
             || self.original.peer.is_some()
             || bytes.len() > 64 * 1024
             || !bytes.starts_with(b"PK\x03\x04")
@@ -88,11 +95,24 @@ impl Published {
         stop: &Halt,
         global: &Halt,
     ) -> Result<PathBuf, String> {
+        Ok(self.save_with_undo(letter, audit, details, stop, global)?.0)
+    }
+    pub(crate) fn save_with_undo(
+        &self,
+        letter: &Letter,
+        audit: &[u8],
+        details: bool,
+        stop: &Halt,
+        global: &Halt,
+    ) -> Result<(PathBuf, Option<Undo>), String> {
         stop.check()?;
         global.check()?;
         let destination = self.destination().ok_or(EXISTS)?;
         let path = self.path();
         let _guard = guard_dirs(parent(&path)?)?;
+        if let Some(group) = &self.undo {
+            group.verify_destination(&_guard, stop, global)?;
+        }
         if parent(destination)? != parent(&path)?
             || (details && self.original.peer.is_some())
             || !letter.valid()
@@ -126,7 +146,7 @@ impl Published {
         verify(&data)?;
         stop.check()?;
         global.check()?;
-        write_exclusive(destination, |file| {
+        let written = write_exclusive(destination, |file| {
             for chunk in data.chunks(65536) {
                 stop.check()?;
                 global.check()?;
@@ -159,8 +179,14 @@ impl Published {
             }
             global.check()?;
             stop.check()?;
-            Ok(destination.to_owned())
-        })
+            stream(file, None, stop)
+        })?;
+        let undo = self
+            .undo
+            .as_ref()
+            .map(|item| item.with_letter(&_guard, destination, &written, stop))
+            .transpose()?;
+        Ok((destination.to_owned(), undo))
     }
 }
 
@@ -172,6 +198,7 @@ pub(crate) struct Snapshot {
     kind: &'static str,
     new_folder_only: bool,
     peer: Option<(PathBuf, Stamp)>,
+    batch: Option<Batch>,
 }
 
 // Для пары оставляем открытыми обе цепочки каталогов и оба файла.
@@ -221,6 +248,13 @@ fn snapshot(path: &Path, halt: &Halt, limit: u64) -> Result<(File, Stamp, Vec<u8
 
 impl Snapshot {
     pub(crate) fn load(path: PathBuf, halt: &Halt) -> Result<(Self, Vec<u8>), String> {
+        Self::load_inner(path, halt, None)
+    }
+    fn load_inner(
+        path: PathBuf,
+        halt: &Halt,
+        batch: Option<Batch>,
+    ) -> Result<(Self, Vec<u8>), String> {
         let _guard = guard_dirs(parent(&path)?)?;
         let ext = path.extension().and_then(|s| s.to_str()).ok_or(FORMAT)?;
         let kind = if ext.eq_ignore_ascii_case("csv") {
@@ -234,7 +268,9 @@ impl Snapshot {
         };
         let (_, stamp, data) = snapshot(&path, halt, INPUT_LIMIT)?;
         let child = path.with_file_name(FOLDER);
-        let output = if kind == "eml" {
+        let output = if let Some(b) = &batch {
+            b.output()
+        } else if kind == "eml" {
             // Для имён писем часто используют тему или адрес. В имя новой
             // книги не попадает ни эта строка, ни имя файла из заголовка MIME.
             let _child_guard = match fs::symlink_metadata(&child) {
@@ -258,8 +294,9 @@ impl Snapshot {
                 output,
                 stamp,
                 kind,
-                new_folder_only: false,
+                new_folder_only: batch.is_some(),
                 peer: None,
+                batch,
             },
             data,
         ))
@@ -276,6 +313,9 @@ impl Snapshot {
 
     pub(crate) fn output(&self) -> PathBuf {
         self.output.clone()
+    }
+    pub(crate) fn from_folder(&self) -> bool {
+        self.batch.is_some()
     }
     // Разрешение учебного режима относится к ещё не созданной папке
     // единственного сеанса. Обычный ручной режим допускает соседние копии.
@@ -359,6 +399,9 @@ impl Snapshot {
         let child = output.parent().ok_or(INVALID)?;
         stop.check()?;
         global.check()?;
+        if let Some(group) = &self.batch {
+            group.verify(&_source_folder, child)?;
+        }
         match fs::create_dir(child) {
             Ok(()) => (),
             Err(e) if e.kind() == std::io::ErrorKind::AlreadyExists && !self.new_folder_only => (),
@@ -407,7 +450,8 @@ impl Snapshot {
         })?;
         // Windows может обновить время изменения при закрытии последнего
         // дескриптора записи. Для письма запоминаем уже закрытую книгу.
-        let changed="Книга записана, но её не удалось открыть повторно. Проверь файл в папке «Сверка Shiro».";
+        let changed =
+            "Книга записана, но её не удалось открыть повторно. Проверь файл в папке результата.";
         let mut stored = source(&output).map_err(|_| changed)?;
         let book = stream(&mut stored, None, stop).map_err(|_| changed)?;
         if book.file_id != written.file_id
@@ -420,6 +464,7 @@ impl Snapshot {
         stop.check()?;
         Ok(Published {
             original: self.clone(),
+            undo: Undo::saved(self, book.clone(), &_guard)?,
             book,
             message,
         })

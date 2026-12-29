@@ -204,6 +204,26 @@ jobs:
           path: staging/office-plan/**
           if-no-files-found: error
           retention-days: 3
+      - name: Verify three reversible folder sessions in a private 892 by 832 client
+        if: success() || failure()
+        env:
+          SHIRO_FOLDER_LAB: '1'
+        run: |
+          cargo test --quiet --locked --bin shiro file_copy::sheet::folder:: -- --test-threads=1
+          if ($LASTEXITCODE -ne 0) { throw 'Folder selection or rollback check failed' }
+          & .\.venv\Scripts\python.exe -B -m bench.office_folder_verify staging/office-folder --prepare
+          if ($LASTEXITCODE -ne 0) { throw 'Unable to create synthetic files' }
+          cargo test --quiet --locked --bin shiro office_folder_run -- --ignored --test-threads=1 --nocapture
+          if ($LASTEXITCODE -ne 0) { throw 'Folder session failed' }
+          & .\.venv\Scripts\python.exe -B -m bench.office_folder_verify staging/office-folder
+      - name: Collect only generated catalog tests and their frames
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: office-folder
+          path: staging/office-folder/**
+          if-no-files-found: error
+          retention-days: 3
       - name: Choose 28 practice goals in the client and audit generated files
         if: success() || failure()
         env:

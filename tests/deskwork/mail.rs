@@ -19,14 +19,16 @@ use std::{fs, sync::Arc};
 mod decision;
 #[path = "mail/envelope.rs"]
 mod envelope;
+#[path = "mail/folder.rs"]
+mod folder_cases;
 #[path = "mail/goals.rs"]
 mod goals;
 #[path = "mail/matched.rs"]
 mod matched;
-#[path = "mail/paired.rs"]
-mod paired;
 #[path = "mail/paint.rs"]
 mod paint;
+#[path = "mail/paired.rs"]
+mod paired;
 #[path = "mail/plan.rs"]
 mod plan;
 #[path = "mail/transfer.rs"]
@@ -113,6 +115,7 @@ fn sample() -> String {
 }
 
 struct Lab {
+    size: [usize; 2],
     scene: PathBuf,
     ctx: Context,
     app: App,
@@ -131,6 +134,7 @@ impl Lab {
         let (ctx, mut app) = fixture(Page::Deskwork);
         app.root = root();
         Self {
+            size: [W, H],
             scene,
             ctx,
             app,
@@ -153,6 +157,14 @@ impl Lab {
         let image = self.raster.paint(&self.ctx, &self.out);
         #[cfg(windows)]
         let image = self.window.capture(image);
+        let image = if self.size == [W, H] {
+            image
+        } else {
+            image.region(
+                &Rect::from_min_size(Pos2::ZERO, vec2(self.size[0] as f32, self.size[1] as f32)),
+                None,
+            )
+        };
         let file = format!("{:02}-{stage}.png", self.events.len());
         let online = !markers.is_empty();
         self.log("frame", json!({"file":file,"stage":stage,"capture":online}));
@@ -163,7 +175,12 @@ impl Lab {
             .collect();
         let sink = fs::File::create_new(self.scene.join(&file)).unwrap();
         PngEncoder::new_with_quality(sink, CompressionType::Fast, FilterType::Sub)
-            .write_image(&bytes, W as u32, H as u32, ExtendedColorType::Rgb8)
+            .write_image(
+                &bytes,
+                self.size[0] as u32,
+                self.size[1] as u32,
+                ExtendedColorType::Rgb8,
+            )
             .unwrap();
         if online {
             let image = Arc::new(image);
@@ -182,7 +199,10 @@ impl Lab {
         self.raster.finish(&self.out.textures_delta);
         events.append(&mut self.captures);
         let mut input = RawInput {
-            screen_rect: Some(Rect::from_min_size(Pos2::ZERO, vec2(W as f32, H as f32))),
+            screen_rect: Some(Rect::from_min_size(
+                Pos2::ZERO,
+                vec2(self.size[0] as f32, self.size[1] as f32),
+            )),
             events,
             dropped_files: drop
                 .into_iter()
@@ -238,7 +258,9 @@ impl Lab {
     fn click(&mut self, name: &str) {
         let area = text_rect(&self.out, name);
         let pos = Pos2::new(area.center().x.round(), area.center().y.round());
-        assert!(pos.x > 0. && pos.x < W as f32 && pos.y > 0. && pos.y < H as f32);
+        assert!(
+            pos.x > 0. && pos.x < self.size[0] as f32 && pos.y > 0. && pos.y < self.size[1] as f32
+        );
         self.log("driver", json!({"label":name,"x":pos.x,"y":pos.y}));
         self.press(pos);
     }
@@ -330,7 +352,7 @@ impl Drop for Lab {
         let (transport, captures) = ("egui CPU", [0usize; 2]);
         let record = json!({
             "transport":transport,"print_window":captures[0],"wm_printclient":captures[1],
-            "render":"egui mesh CPU","width":W,"height":H,
+            "render":"egui mesh CPU","width":self.size[0],"height":self.size[1],
             "captures":self.pages,"events":self.events
         });
         let _ = fs::write(

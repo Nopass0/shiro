@@ -111,11 +111,20 @@ impl Sheet {
                     self.pair.open();
                 }
             });
-            ui.label(text(
-                "Перетащи CSV, XLSX или письмо EML с одной таблицей. Выбор файла — Ctrl+O.",
-                13.,
-                MUTE,
-            ));
+            ui.horizontal_wrapped(|ui| {
+                if ui
+                    .add_enabled_ui(free && !self.active(), |ui| key(ui, "Из папки", false))
+                    .inner
+                {
+                    self.expanded = true;
+                    self.start(ui.ctx(), Action::List(None));
+                }
+                ui.label(text(
+                    "Перетащи папку, CSV, XLSX или EML. Открыть файл — Ctrl+O.",
+                    13.,
+                    MUTE,
+                ));
+            });
         });
         ui.add_space(4.);
     }
@@ -166,6 +175,7 @@ impl Sheet {
         let mut save = false;
         let mut draft = false;
         let mut change = None;
+        let mut folder_action = None;
         let active = self.job.is_some();
         ui.horizontal_wrapped(|ui| {
             back |= key(ui, "Назад", false);
@@ -176,9 +186,20 @@ impl Sheet {
                     key(ui, "Выбрать файл    Ctrl+O", false)
                 })
                 .inner;
+            if free && !active && key(ui, "Из папки", false) {
+                folder_action = Some(Action::List(None));
+            }
         });
         if back {
             self.stop();
+            return true;
+        }
+        if let Some(browse) = folder_action.take() {
+            self.start(&ctx, browse);
+            return true;
+        }
+        if pick {
+            self.start(&ctx, Action::Pick);
             return true;
         }
         ui.add_space(5.);
@@ -201,7 +222,11 @@ impl Sheet {
             ui.horizontal_wrapped(|ui| {
                 ui.spinner();
                 ui.label(text(
-                    if self.drafting {
+                    if self.folder.listing {
+                        "Проверяю список файлов в выбранной папке…"
+                    } else if self.folder.moving {
+                        "Сверяю файлы и имя папки перед переносом…"
+                    } else if self.drafting {
                         "Проверяю источник, книгу и письмо с вложением…"
                     } else if self.writing {
                         "Проверяю данные повторно и сохраняю новую книгу…"
@@ -215,6 +240,15 @@ impl Sheet {
                     self.stop();
                 }
             });
+            return true;
+        }
+        if self.folder.has_catalog() {
+            if let Some(action) = self
+                .folder
+                .choose(ui, self.root.join("models/office_choice.npz").is_file())
+            {
+                self.start(&ctx, action);
+            }
             return true;
         }
         if hover {
@@ -242,6 +276,11 @@ impl Sheet {
                     ui.label(title("Отпусти один файл для новой сверки",16.,MINT));
                 });
                 return;
+            }
+            if self.folder.receipt.is_some() && !self.saved.as_ref().is_some_and(|report|report.preview) {
+                folder_action=self.folder.actions(ui,&mut self.status);
+                if self.folder.confirm || self.folder.moved || folder_action.is_some()
+                    || self.saved.is_none() && self.written.is_none(){return;}
             }
             if let Some((path,mail))=self.written.as_ref(){
                 card(TURQ,15).show(ui,|ui|{
@@ -407,6 +446,13 @@ impl Sheet {
                 }else{
                     short(ui,plan.source.output().display().to_string(),LILAC);
                 }
+                if plan.source.from_folder(){
+                    let selected=v.columns.iter().filter(|x|plan.selected.contains(&x.index))
+                        .map(|x|format!("{} — {}",x.name,x.total)).collect::<Vec<_>>();
+                    if !selected.is_empty(){
+                        ui.label(text(selected.join("    ·    "),14.,MINT));
+                    }
+                }
                 ui.label(text("В новую книгу войдут значения выбранного листа и отдельный лист сравнения. Оформление и формулы не переносятся. Существующие файлы останутся на месте.",13.,MUTE));
                 ui.horizontal_wrapped(|ui|{
                     if ui.checkbox(&mut plan.only_differences,text("В письмо только расхождения",14.,INK)).changed(){self.status.clear();}
@@ -437,8 +483,8 @@ impl Sheet {
         if let Some(plan) = self.preview.as_ref() {
             self.lesson.show(&ctx, &plan.view);
         }
-        if pick {
-            self.start(&ctx, Action::Pick);
+        if let Some(toggle) = folder_action {
+            self.start(&ctx, toggle);
         } else if let Some((source, tab)) = change {
             self.start(&ctx, Action::Recheck(source, tab));
         } else if draft {

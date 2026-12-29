@@ -1,5 +1,6 @@
 //! Сверка явно выбранных локальных копий. Подпроцесс
 //! получает байты по каналу. Путь и право записи остаются у клиента.
+use crate::file_copy::sheet::folder::{Catalog, Item, Undo};
 use crate::{
     desktop::Halt,
     file_copy::sheet::{Letter, Published, Snapshot, AUDIT_LIMIT},
@@ -19,6 +20,7 @@ use std::{
 pub(super) mod autoplay;
 mod compare;
 mod draft;
+mod folder;
 mod lesson;
 mod panel;
 mod vision;
@@ -235,6 +237,9 @@ struct Candidate {
 
 enum Action {
     Pick,
+    List(Option<PathBuf>),
+    Select(Item),
+    Toggle(Undo),
     Dropped(PathBuf),
     Download(super::edge::Download),
     Lesson(super::edge::Download),
@@ -244,6 +249,9 @@ enum Action {
 }
 enum Outcome {
     Empty,
+    Directory(Catalog),
+    Renamed(Undo),
+    Drafted(PathBuf, PathBuf, Undo),
     Revisit(Candidate, String),
     Ready(Check),
     Saved(Report),
@@ -364,9 +372,28 @@ fn perform(
     let training = matches!(&action, Action::Lesson(_))
         || matches!(&action, Action::Save(plan) if plan.view.document.is_some());
     let (source, bytes, sheet, selected, prior) = match action {
+        Action::List(path) => {
+            let path = match path {
+                Some(root) => root,
+                None => match crate::local::choose(true)? {
+                    Some(root) => root,
+                    None => return Ok(Outcome::Empty),
+                },
+            };
+            return Ok(Outcome::Directory(Catalog::list(path, stop, global)?));
+        }
+        Action::Select(entry) => {
+            let (source, raw) = entry.open(stop)?;
+            (source, raw, 0, vec![], None)
+        }
+        Action::Toggle(receipt) => return Ok(Outcome::Renamed(receipt.toggle(stop, global)?)),
         Action::Draft(report) => {
-            let file = report.write(stop, global)?;
-            return Ok(Outcome::Written(report.book.path(), file));
+            let (file, undo) = report.write(stop, global)?;
+            return Ok(if let Some(receipt) = undo {
+                Outcome::Drafted(report.book.path(), file, receipt)
+            } else {
+                Outcome::Written(report.book.path(), file)
+            });
         }
         Action::Download(receipt) | Action::Lesson(receipt) => {
             let (source, raw) = Snapshot::load(receipt.path, stop)?;
@@ -385,6 +412,9 @@ fn perform(
             };
             stop.check()?;
             global.check()?;
+            if crate::local::directory(&path) {
+                return Ok(Outcome::Directory(Catalog::list(path, stop, global)?));
+            }
             let (source, raw) = Snapshot::load(path, stop)?;
             (source, raw, 0, vec![], None)
         }
@@ -511,6 +541,7 @@ pub(super) struct Sheet {
     csv: Csv,
     retry: Option<Candidate>,
     pair: compare::Panel,
+    folder: folder::Panel,
     preview: Option<Check>,
     vision: vision::Selection,
     transfer: Option<vision::Ticket>,
@@ -549,6 +580,7 @@ impl Sheet {
     }
     pub(super) fn stop(&mut self) {
         self.stop.stop();
+        self.folder.clear();
         self.pair.clear();
         self.forget_transfer();
         self.clear_editors();
@@ -575,13 +607,18 @@ impl Sheet {
             self.stop();
             return;
         }
+        self.folder.step(&action);
         match &action {
             Action::Pick => self.collect_transfer(),
             Action::Save(plan) => {
                 self.transfer = self.vision.take_transfer(plan);
                 self.receiving = false;
             }
-            Action::Lesson(_) | Action::Download(_) => self.forget_transfer(),
+            Action::Lesson(_)
+            | Action::Download(_)
+            | Action::List(_)
+            | Action::Select(_)
+            | Action::Toggle(_) => self.forget_transfer(),
             Action::Recheck(_, _) if self.retry.is_none() => self.forget_transfer(),
             _ => (),
         }
@@ -590,7 +627,12 @@ impl Sheet {
         self.retry = None;
         if matches!(
             action,
-            Action::Pick | Action::Dropped(_) | Action::Download(_) | Action::Lesson(_)
+            Action::Pick
+                | Action::List(_)
+                | Action::Select(_)
+                | Action::Dropped(_)
+                | Action::Download(_)
+                | Action::Lesson(_)
         ) {
             self.csv = Csv::default();
         }
@@ -653,6 +695,7 @@ impl Sheet {
     }
 
     fn drop_input(&mut self, ctx: &Context, files: &[egui::DroppedFile]) {
+        self.folder.clear();
         if self.active() || !matches!(files, [one] if one.path.is_some()) {
             self.forget_transfer();
         } else {
@@ -702,9 +745,25 @@ impl Sheet {
             if !self.stop.stopped() && !self.global.stopped() && self.expanded {
                 match finished {
                     Ok(Ok(Outcome::Empty)) => self.forget_transfer(),
+                    Ok(Ok(Outcome::Directory(list))) => {
+                        self.forget_transfer();
+                        self.folder.show(list);
+                    }
+                    Ok(Ok(Outcome::Renamed(receipt))) => {
+                        self.folder.receipt = Some(receipt);
+                        self.folder.moved = true;
+                    }
+                    Ok(Ok(Outcome::Drafted(book, message, receipt))) => {
+                        self.written = Some((book, message));
+                        self.folder.receipt = Some(receipt);
+                    }
                     Ok(Ok(Outcome::Ready(plan))) => {
                         if plan.view.document.is_some() {
                             self.vision.begin_lesson();
+                        } else if plan.source.from_folder() {
+                            if let Some(command) = self.folder.take_command() {
+                                self.vision.begin_folder(command);
+                            }
                         } else if self.receiving {
                             if let Some(ticket) = self.transfer.take() {
                                 self.status=if self.vision.offer_transfer(&plan,ticket){
@@ -721,7 +780,10 @@ impl Sheet {
                         self.retry = Some(file);
                         self.status = problem;
                     }
-                    Ok(Ok(Outcome::Saved(report))) => self.saved = Some(report),
+                    Ok(Ok(Outcome::Saved(report))) => {
+                        self.folder.receipt = report.book.undo();
+                        self.saved = Some(report);
+                    }
                     Ok(Ok(Outcome::Written(book, message))) => self.written = Some((book, message)),
                     Ok(Err(err)) => {
                         self.forget_transfer();
@@ -735,10 +797,13 @@ impl Sheet {
             }
             self.writing = false;
             self.drafting = false;
+            self.folder.listing = false;
+            self.folder.moving = false;
         }
         self.global = halt.clone();
         if self.root != root {
             self.clear_editors();
+            self.folder.clear();
             self.root = root.to_owned();
             self.preview = None;
             self.retry = None;

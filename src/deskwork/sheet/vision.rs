@@ -468,6 +468,10 @@ impl Selection {
         self.query = "Сверь заказы, объём и сумму".into();
         self.guided = true;
     }
+    pub(super) fn begin_folder(&mut self, query: String) {
+        self.query = query;
+        self.guided = true;
+    }
     pub(super) fn feedback(&mut self, ui: &mut Ui, plan: &mut Check, status: &mut String) -> bool {
         if self.busy() {
             return false;
@@ -612,7 +616,7 @@ impl Selection {
                         "Во всех числовых заголовках нужна одна единица — ₽, €, $ или шт.\nНапример, «Итоги ₽ не меньше 1200,50» или «Итоги шт наибольшие 3».\nПоддерживаются больше, меньше, ровно, не меньше, не больше, наибольшие и наименьшие."
                     );
                 } else {
-                    ui.label(text("Для повтора сними отметки.", 12., MUTE));
+                    ui.label(text("Сними отметки.", 12., MUTE));
                 }
             }
         });
