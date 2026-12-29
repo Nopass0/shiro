@@ -598,5 +598,8 @@ impl Drop for Sheet {
     }
 }
 #[cfg(test)]
+#[path = "../../tests/deskwork/mail.rs"]
+mod mail;
+#[cfg(test)]
 #[path = "../../tests/deskwork/sheet.rs"]
 mod tests;
