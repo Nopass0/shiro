@@ -1,0 +1,74 @@
+name: Shiro Windows lab
+on:
+  workflow_dispatch:
+
+# Manually invoked on a disposable runner. No push, PR or timer trigger.
+permissions:
+  contents: read
+env:
+  CARGO_TERM_COLOR: never
+  SHIRO_MARKER_LAB: '1'
+  OMP_NUM_THREADS: '1'
+  MKL_NUM_THREADS: '1'
+  OPENBLAS_NUM_THREADS: '1'
+  PYTHONUTF8: '1'
+
+jobs:
+  native:
+    name: Win32 and Rust
+    runs-on: windows-2025
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Windows build and standard library
+        run: |
+          Get-CimInstance Win32_OperatingSystem | Select-Object Caption,Version,OSArchitecture
+          rustc --version
+          cargo --version
+      - name: Check the Windows desktop client
+        run: cargo test --quiet --locked --bin shiro -- --test-threads=1
+      - name: Replay both goal colours in the 3D client
+        if: always()
+        run: cargo test --quiet --locked --bin shiro complete_both_held_out_colours -- --include-ignored --test-threads=1
+      - name: Ink over a test window owned by a separate process
+        if: always()
+        run: cargo test --quiet --locked --bin shiro overlay_on_fixture -- --ignored --test-threads=1 --nocapture
+      - name: Render calibration marks using a synthetic feed
+        if: always()
+        run: cargo test --quiet --locked --bin shiro win32_marker_popup -- --ignored --test-threads=1 --nocapture
+
+  browser:
+    name: Edge and visual grounding
+    runs-on: windows-2025
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - name: Install the CPU runtime for the lab
+        run: |
+          Get-CimInstance Win32_OperatingSystem | Select-Object Caption,Version,OSArchitecture
+          python -m pip install --only-binary=:all: numpy==2.2.6 onnxruntime==1.24.4 opencv-python-headless==4.12.0.88 pillow==11.3.0 requests pytest
+      - name: Classify synthetic RGB, reject unsafe hints and test the local stream
+        run: python -m pytest -q tests/test_watch_hint.py tests/test_watch_route.py tests/test_window_point.py
+      - name: Drive one local, synthetic office exercise in a clean Edge profile
+        if: always()
+        run: python -B -u -m integrations.office --browser edge --typo --seed 576983278 --delay 220 --record --out staging/office
+      - name: Save generated evidence only
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: shiro-office-check
+          path: |
+            staging/office/**/*.png
+            staging/office/**/*.json
+            staging/office/**/*.jsonl
+            staging/office/**/*.xlsx
+            staging/office/**/*.eml
+          if-no-files-found: warn
+          retention-days: 2
