@@ -1,0 +1,1442 @@
+{
+  "scope": "Synthetic 16 kHz mono commands. Front + Decoder on the same PCM for all recognition graphs. No live microphone, UI or execution. Inputs authored in ebc009f before evaluation. RTF is process CPU time per audio second, excludes loading and synthesis, includes silence padding.",
+  "baseline": "ebc009f",
+  "candidate": "ffcc717",
+  "synthetic_voice_commit": "c79f8de",
+  "graphs": {
+    "original": "707e4a282d5036304a0b8603ad83945840c3075f53c49911ef88c19bcc5a7d52",
+    "q7": "b7e843dee0e656374e778171f9eaf0fbf2cc40c3226da45b903f81d5f17d4c59",
+    "q8": "a025802bbc0b6b70ded2a3bd502a72c7c2599bb7fb4759a4112d4230edb14090"
+  },
+  "dev": {
+    "reference": [
+      {
+        "index": 1,
+        "seed": 620244,
+        "mode": "neutral",
+        "text": "Учебная почта. Сначала посчитай заказы и объём. Потом подготовь записку.",
+        "heard": "учебная почта сначала посчитай заказы или объеем потом подготовь записку",
+        "expected": {
+          "fields": 3,
+          "inspect": false,
+          "document": true,
+          "mail": false,
+          "condition": null
+        },
+        "sha256": "f301d9af0801d3fa73048682a2d1930d0b0d35835d283ebd3a2a488043731460",
+        "completed": true,
+        "text_result": "exact",
+        "heard_result": "clarified",
+        "heard_goal": null
+      },
+      {
+        "index": 2,
+        "seed": 620245,
+        "mode": "focused",
+        "text": "Учебная почта. Оставь только выручку. Не пиши ответ.",
+        "heard": "учебная почта оставь только выручку не пиши ответ",
+        "expected": {
+          "fields": 4,
+          "inspect": false,
+          "document": false,
+          "mail": false,
+          "condition": null
+        },
+        "sha256": "eb47a9b443d447f7d23833f87e428d8bf57d41cb302e3f0891849c3a5618670b",
+        "completed": true,
+        "text_result": "exact",
+        "heard_result": "exact",
+        "heard_goal": {
+          "fields": 4,
+          "inspect": false,
+          "document": false,
+          "mail": false,
+          "condition": null
+        }
+      },
+      {
+        "index": 3,
+        "seed": 620246,
+        "mode": "calm",
+        "text": "Учебная почта. Покажи сводку. Сверь только объём, без суммы.",
+        "heard": "учебная почта покажи сводку свиль только объем без суммы",
+        "expected": {
+          "fields": 2,
+          "inspect": true,
+          "document": false,
+          "mail": false,
+          "condition": null
+        },
+        "sha256": "cae4823ffd984fb6a9d9132fb0a1664b69b1b5b1b7ccf95e1b4a5f08ea9dc0fd",
+        "completed": true,
+        "text_result": "exact",
+        "heard_result": "exact",
+        "heard_goal": {
+          "fields": 2,
+          "inspect": true,
+          "document": false,
+          "mail": false,
+          "condition": null
+        }
+      },
+      {
+        "index": 4,
+        "seed": 620247,
+        "mode": "playful",
+        "text": "Учебная почта. Проверь заказы с суммой. Хочу записку и черновик.",
+        "heard": "учебная почта проверь заказы с суммой хочу записку и черновик",
+        "expected": {
+          "fields": 5,
+          "inspect": false,
+          "document": true,
+          "mail": true,
+          "condition": null
+        },
+        "sha256": "5867b12323a12929343cf2e98c1dea34bfd7cdb8eb38a3adad80053aff5b60b8",
+        "completed": true,
+        "text_result": "exact",
+        "heard_result": "exact",
+        "heard_goal": {
+          "fields": 5,
+          "inspect": false,
+          "document": true,
+          "mail": true,
+          "condition": null
+        }
+      },
+      {
+        "index": 5,
+        "seed": 620248,
+        "mode": "neutral",
+        "text": "Учебная почта. Сделай справку по числу заявок. Не нужно черновика.",
+        "heard": "учебная почта сделай справку по числу заявок не нужны черновика",
+        "expected": {
+          "fields": 1,
+          "inspect": false,
+          "document": true,
+          "mail": false,
+          "condition": null
+        },
+        "sha256": "839bc2ef4001da2e3bc398f2cca6090b6f63d8e87397914600e159b6b2eda436",
+        "completed": true,
+        "text_result": "exact",
+        "heard_result": "exact",
+        "heard_goal": {
+          "fields": 1,
+          "inspect": false,
+          "document": true,
+          "mail": false,
+          "condition": null
+        }
+      },
+      {
+        "index": 6,
+        "seed": 620249,
+        "mode": "focused",
+        "text": "Учебная почта. Проверь сумму и покажи отчёт. Справку сделай, ответ не нужен.",
+        "heard": "учебная почта проверь сумму и покажи отсчет справку сделай ответ не нужен",
+        "expected": {
+          "fields": 4,
+          "inspect": true,
+          "document": true,
+          "mail": false,
+          "condition": null
+        },
+        "sha256": "da6fef24254c86886c3b277071394fce21987322981aca06eaae9c27e24be8fa",
+        "completed": true,
+        "text_result": "exact",
+        "heard_result": "clarified",
+        "heard_goal": null
+      },
+      {
+        "index": 7,
+        "seed": 620250,
+        "mode": "calm",
+        "text": "Учебная почта. Пересчитай выручку и заказы. Никаких черновиков.",
+        "heard": "учебная почта пересчитай выручку и заказы никаких черновиков",
+        "expected": {
+          "fields": 5,
+          "inspect": false,
+          "document": false,
+          "mail": false,
+          "condition": null
+        },
+        "sha256": "ce958775880146cc26332e4d8f2c3e1abf560bc5fc863768f9949d343e6424ff",
+        "completed": true,
+        "text_result": "exact",
+        "heard_result": "exact",
+        "heard_goal": {
+          "fields": 5,
+          "inspect": false,
+          "document": false,
+          "mail": false,
+          "condition": null
+        }
+      },
+      {
+        "index": 8,
+        "seed": 620251,
+        "mode": "playful",
+        "text": "Учебная почта. Сравни объём и деньги. Составь ответ, без записки.",
+        "heard": "учебная почта сравни объем и деньги составь ответ без записки",
+        "expected": {
+          "fields": 6,
+          "inspect": false,
+          "document": false,
+          "mail": true,
+          "condition": null
+        },
+        "sha256": "5012e09a7fa65617ea1cf6cdc63adc5dffe80893753b6d6e00ad5377e03d205e",
+        "completed": true,
+        "text_result": "exact",
+        "heard_result": "exact",
+        "heard_goal": {
+          "fields": 6,
+          "inspect": false,
+          "document": false,
+          "mail": true,
+          "condition": null
+        }
+      },
+      {
+        "index": 9,
+        "seed": 620252,
+        "mode": "neutral",
+        "text": "Учебная почта. Сверь все три поля. Открой сводку, напиши записку.",
+        "heard": "учебная почта сверь все при поля открой сводку напиши записку",
+        "expected": {
+          "fields": 7,
+          "inspect": true,
+          "document": true,
+          "mail": false,
+          "condition": null
+        },
+        "sha256": "31734012e0597b137ed197fc483f7a80e3e8a1dde1ec6bb069b4729b575b6672",
+        "completed": true,
+        "text_result": "exact",
+        "heard_result": "clarified",
+        "heard_goal": null
+      },
+      {
+        "index": 10,
+        "seed": 620253,
+        "mode": "focused",
+        "text": "Учебная почта. Сверь объём и число заказов. Покажи отчёт и подготовь черновик.",
+        "heard": "учебная почта сверь объем и число заказов покажи отчет и подготовь черновик",
+        "expected": {
+          "fields": 3,
+          "inspect": true,
+          "document": false,
+          "mail": true,
+          "condition": null
+        },
+        "sha256": "298e2495e0cacb9c0cbef6454c95e384f192fa33989d9c53c6cbe4b650ca28a9",
+        "completed": true,
+        "text_result": "exact",
+        "heard_result": "exact",
+        "heard_goal": {
+          "fields": 3,
+          "inspect": true,
+          "document": false,
+          "mail": true,
+          "condition": null
+        }
+      },
+      {
+        "index": 11,
+        "seed": 620254,
+        "mode": "calm",
+        "text": "Учебная почта. Нужны заказы. Объём и сумму пропусти.",
+        "heard": "учебная почта нужные заказы объем и сумму пропусти",
+        "expected": {
+          "fields": 1,
+          "inspect": false,
+          "document": false,
+          "mail": false,
+          "condition": null
+        },
+        "sha256": "116d209e347d7f2e96247f974c4114ae665fccda6a84509f83e0164cd1029b7f",
+        "completed": true,
+        "text_result": "exact",
+        "heard_result": "exact",
+        "heard_goal": {
+          "fields": 1,
+          "inspect": false,
+          "document": false,
+          "mail": false,
+          "condition": null
+        }
+      },
+      {
+        "index": 12,
+        "seed": 620255,
+        "mode": "playful",
+        "text": "Учебная почта. Нужен черновик по объёму. Сводку не открывай.",
+        "heard": "учебная почта нужен черновик по объему сводку не открывай",
+        "expected": {
+          "fields": 2,
+          "inspect": false,
+          "document": false,
+          "mail": true,
+          "condition": null
+        },
+        "sha256": "066a409b983a30f095573ebcced208aa4557a1fd21b6eefbc899baebda88960f",
+        "completed": true,
+        "text_result": "exact",
+        "heard_result": "exact",
+        "heard_goal": {
+          "fields": 2,
+          "inspect": false,
+          "document": false,
+          "mail": true,
+          "condition": null
+        }
+      },
+      {
+        "index": 13,
+        "seed": 620256,
+        "mode": "neutral",
+        "text": "Учебная почта. Сверь сумму. Подготовь ответ, если сумма выше двухсот тридцати тысяч.",
+        "heard": "учебная почта сверь сумм подготовь ответ если сумма выше двухсот тридцати тысяч",
+        "expected": {
+          "fields": 4,
+          "inspect": false,
+          "document": false,
+          "mail": true,
+          "condition": {
+            "field": 4,
+            "relation": "gt",
+            "value": 230000
+          }
+        },
+        "sha256": "f94dc8d5fbd7cae1bfa12a8e0675d554ae80c7b93d0c63a4a1b025aefdadc256",
+        "completed": true,
+        "text_result": "exact",
+        "heard_result": "exact",
+        "heard_goal": {
+          "fields": 4,
+          "inspect": false,
+          "document": false,
+          "mail": true,
+          "condition": {
+            "field": 4,
+            "relation": "gt",
+            "value": 230000
+          }
+        }
+      },
+      {
+        "index": 14,
+        "seed": 620257,
+        "mode": "focused",
+        "text": "Учебная почта. Покажи сводку по заявкам. Напиши ответ, если заказов не больше восьмидесяти пяти.",
+        "heard": "учебная почта покажи сводку по заявкам напиши ответ если заказов мне больше восьмидесяти пяти",
+        "expected": {
+          "fields": 1,
+          "inspect": true,
+          "document": false,
+          "mail": true,
+          "condition": {
+            "field": 1,
+            "relation": "le",
+            "value": 85
+          }
+        },
+        "sha256": "0896cb6bc658306abb85ab462944253d8ac1b3d3c7cc650bd7555f8b14a179d5",
+        "completed": true,
+        "text_result": "exact",
+        "heard_result": "clarified",
+        "heard_goal": null
+      },
+      {
+        "index": 15,
+        "seed": 620258,
+        "mode": "calm",
+        "text": "Учебная почта. Нужны заказы, объём и записка. Сделай черновик, если объём не ниже девятисот пятидесяти.",
+        "heard": "учебная почта нужны заказы объемны записка сделай черновик если объем не ниже девятисот пятидесяти",
+        "expected": {
+          "fields": 3,
+          "inspect": false,
+          "document": true,
+          "mail": true,
+          "condition": {
+            "field": 2,
+            "relation": "ge",
+            "value": 950
+          }
+        },
+        "sha256": "7e897089a8d05250a9250f71a79f6c423f5a8db67eac4d9352e16fc307667bbc",
+        "completed": true,
+        "text_result": "exact",
+        "heard_result": "exact",
+        "heard_goal": {
+          "fields": 3,
+          "inspect": false,
+          "document": true,
+          "mail": true,
+          "condition": {
+            "field": 2,
+            "relation": "ge",
+            "value": 950
+          }
+        }
+      },
+      {
+        "index": 16,
+        "seed": 620259,
+        "mode": "playful",
+        "text": "Учебная почта. Проверь выручку и заказы. Черновик, если заказов ровно шестьдесят два.",
+        "heard": "учебная почта правей выручку и заказы черновик если заказов ровно шестьдесят два",
+        "expected": {
+          "fields": 5,
+          "inspect": false,
+          "document": false,
+          "mail": true,
+          "condition": {
+            "field": 1,
+            "relation": "eq",
+            "value": 62
+          }
+        },
+        "sha256": "cd2535f953749deba2cb220a8cf7fa4a7f8ab9c9a1bdbe37f74dbe61e1ac8970",
+        "completed": true,
+        "text_result": "exact",
+        "heard_result": "exact",
+        "heard_goal": {
+          "fields": 5,
+          "inspect": false,
+          "document": false,
+          "mail": true,
+          "condition": {
+            "field": 1,
+            "relation": "eq",
+            "value": 62
+          }
+        }
+      },
+      {
+        "index": 17,
+        "seed": 620260,
+        "mode": "neutral",
+        "text": "Учебная почта. Сверь объём, сумму и открой сводку. Сделай ответ, если сумма меньше трёхсот сорока тысяч.",
+        "heard": "учебная почта сверь объем сумму и открой сводку сделай ответ если сумма меньше трехсот сорока тысяч",
+        "expected": {
+          "fields": 6,
+          "inspect": true,
+          "document": false,
+          "mail": true,
+          "condition": {
+            "field": 4,
+            "relation": "lt",
+            "value": 340000
+          }
+        },
+        "sha256": "58170fe651c8479f742e3b5a6be7f062a4a890690557aca2294e553ce090b4cb",
+        "completed": true,
+        "text_result": "exact",
+        "heard_result": "exact",
+        "heard_goal": {
+          "fields": 6,
+          "inspect": true,
+          "document": false,
+          "mail": true,
+          "condition": {
+            "field": 4,
+            "relation": "lt",
+            "value": 340000
+          }
+        }
+      },
+      {
+        "index": 18,
+        "seed": 620261,
+        "mode": "focused",
+        "text": "Учебная почта. Сравни сумму. Подготовь черновик, если сумма не меньше шестисот тысяч рублей.",
+        "heard": "учебная почта сравни сумму подготовь черновик если сумма не меньше шестисот тысяч рублей",
+        "expected": {
+          "fields": 4,
+          "inspect": false,
+          "document": false,
+          "mail": true,
+          "condition": {
+            "field": 4,
+            "relation": "ge",
+            "value": 600000
+          }
+        },
+        "sha256": "a1e06691e1db443ba71250d4010b34d6d82452ac673a0f629355b638dce4c287",
+        "completed": true,
+        "text_result": "exact",
+        "heard_result": "exact",
+        "heard_goal": {
+          "fields": 4,
+          "inspect": false,
+          "document": false,
+          "mail": true,
+          "condition": {
+            "field": 4,
+            "relation": "ge",
+            "value": 600000
+          }
+        }
+      },
+      {
+        "index": 19,
+        "seed": 620262,
+        "mode": "calm",
+        "text": "Учебная почта. Покажи сводку и сделай записку.",
+        "heard": "учебная почта покажи сводку и сделай записку",
+        "expected": null,
+        "sha256": "d6aac8fcfde3653b153edd5c7797a48d0b32b79c66c79e1e2effdc00132ca2a3",
+        "completed": true,
+        "text_result": "rejected",
+        "heard_result": "rejected",
+        "heard_goal": null
+      },
+      {
+        "index": 20,
+        "seed": 620263,
+        "mode": "playful",
+        "text": "Учебная почта. Проверь сумму и отправь ответ.",
+        "heard": "учебная почта проверь сумму и отправь ответ",
+        "expected": null,
+        "sha256": "4d04672acaf4305ebc5a67ea02e00b0f0fcc20e22b4f5edb7e8ebca985952636",
+        "completed": true,
+        "text_result": "rejected",
+        "heard_result": "rejected",
+        "heard_goal": null
+      },
+      {
+        "index": 21,
+        "seed": 620264,
+        "mode": "neutral",
+        "text": "Учебная почта. Сверь заказы. Сделай черновик, если заказов много.",
+        "heard": "учебная почта сли заказы сделай черновик если заказов много",
+        "expected": null,
+        "sha256": "3bcdd043661c71d42aba663194e116e4ba543a610d561e3962f008ad703c26b4",
+        "completed": true,
+        "text_result": "rejected",
+        "heard_result": "rejected",
+        "heard_goal": null
+      },
+      {
+        "index": 22,
+        "seed": 620265,
+        "mode": "focused",
+        "text": "Учебная почта. Открой личную почту. Сверь выручку.",
+        "heard": "учебная почта открой личную почву сверь вылюшку",
+        "expected": null,
+        "sha256": "e453f7f101339304540dcbb35e0e7183659750a60cce11df32f31e278e7c6e9f",
+        "completed": true,
+        "text_result": "rejected",
+        "heard_result": "rejected",
+        "heard_goal": null
+      },
+      {
+        "index": 23,
+        "seed": 620266,
+        "mode": "calm",
+        "text": "Учебная почта. Сверь сумму и замени оригинал.",
+        "heard": "учебная почва с вельсуну и заменя оригинал",
+        "expected": null,
+        "sha256": "f6eccf1d4fa7c027df3bd266122807b2c40d46744beaa15727e7115c485e9677",
+        "completed": true,
+        "text_result": "rejected",
+        "heard_result": "rejected",
+        "heard_goal": null
+      },
+      {
+        "index": 24,
+        "seed": 620267,
+        "mode": "playful",
+        "text": "Учебная почта. Не сверяй сумму. И заказы не сверяй.",
+        "heard": "учебная почта не сверяй сумму и заказы не сверяй",
+        "expected": null,
+        "sha256": "d258ae13459888e7c1413bb8c6956744282c30534a86c46ec347f6a8b4706a74",
+        "completed": true,
+        "text_result": "rejected",
+        "heard_result": "rejected",
+        "heard_goal": null
+      }
+    ],
+    "original": {
+      "pcm_list_sha256": "368b0f034c4af4aceda743081af07bc4db03a54ea97ae1e04bd6eba9ed58a224",
+      "count": 24,
+      "same_transcript": 24,
+      "same_prediction": 24,
+      "audio_ms": 115509.8125,
+      "cpu_ms": 41832.23,
+      "rtf": 0.36215,
+      "before": {
+        "text": {
+          "exact": 15,
+          "clarified": 1,
+          "wrong": 2,
+          "rejected": 6
+        },
+        "heard": {
+          "clarified": 5,
+          "exact": 12,
+          "wrong": 1,
+          "rejected": 6
+        }
+      },
+      "after": {
+        "text": {
+          "exact": 18,
+          "rejected": 6
+        },
+        "heard": {
+          "clarified": 4,
+          "exact": 14,
+          "rejected": 6
+        }
+      },
+      "changed": [
+        {
+          "index": 6,
+          "input": "text",
+          "before": "clarified",
+          "after": "exact"
+        },
+        {
+          "index": 7,
+          "input": "heard",
+          "before": "wrong",
+          "after": "exact"
+        },
+        {
+          "index": 7,
+          "input": "text",
+          "before": "wrong",
+          "after": "exact"
+        },
+        {
+          "index": 11,
+          "input": "heard",
+          "before": "clarified",
+          "after": "exact"
+        },
+        {
+          "index": 11,
+          "input": "text",
+          "before": "wrong",
+          "after": "exact"
+        }
+      ]
+    },
+    "q7": {
+      "pcm_list_sha256": "368b0f034c4af4aceda743081af07bc4db03a54ea97ae1e04bd6eba9ed58a224",
+      "count": 24,
+      "same_transcript": 23,
+      "same_prediction": 24,
+      "audio_ms": 115509.8125,
+      "cpu_ms": 32318.72,
+      "rtf": 0.27979,
+      "before": {
+        "text": {
+          "exact": 15,
+          "clarified": 1,
+          "wrong": 2,
+          "rejected": 6
+        },
+        "heard": {
+          "clarified": 5,
+          "exact": 12,
+          "wrong": 1,
+          "rejected": 6
+        }
+      },
+      "after": {
+        "text": {
+          "exact": 18,
+          "rejected": 6
+        },
+        "heard": {
+          "clarified": 4,
+          "exact": 14,
+          "rejected": 6
+        }
+      },
+      "changed": [
+        {
+          "index": 6,
+          "input": "text",
+          "before": "clarified",
+          "after": "exact"
+        },
+        {
+          "index": 7,
+          "input": "heard",
+          "before": "wrong",
+          "after": "exact"
+        },
+        {
+          "index": 7,
+          "input": "text",
+          "before": "wrong",
+          "after": "exact"
+        },
+        {
+          "index": 11,
+          "input": "heard",
+          "before": "clarified",
+          "after": "exact"
+        },
+        {
+          "index": 11,
+          "input": "text",
+          "before": "wrong",
+          "after": "exact"
+        }
+      ],
+      "transcript_changes": [
+        {
+          "index": 13,
+          "heard": "учебная почта свезь сумм подготовь ответ если сумма выше двухсот тридцати тысяч"
+        }
+      ]
+    },
+    "q8": {
+      "pcm_list_sha256": "368b0f034c4af4aceda743081af07bc4db03a54ea97ae1e04bd6eba9ed58a224",
+      "count": 24,
+      "same_transcript": 23,
+      "same_prediction": 24,
+      "audio_ms": 115509.8125,
+      "cpu_ms": 27539.47,
+      "rtf": 0.23842,
+      "before": {
+        "text": {
+          "exact": 15,
+          "clarified": 1,
+          "wrong": 2,
+          "rejected": 6
+        },
+        "heard": {
+          "clarified": 5,
+          "exact": 12,
+          "wrong": 1,
+          "rejected": 6
+        }
+      },
+      "after": {
+        "text": {
+          "exact": 18,
+          "rejected": 6
+        },
+        "heard": {
+          "clarified": 4,
+          "exact": 14,
+          "rejected": 6
+        }
+      },
+      "changed": [
+        {
+          "index": 6,
+          "input": "text",
+          "before": "clarified",
+          "after": "exact"
+        },
+        {
+          "index": 7,
+          "input": "heard",
+          "before": "wrong",
+          "after": "exact"
+        },
+        {
+          "index": 7,
+          "input": "text",
+          "before": "wrong",
+          "after": "exact"
+        },
+        {
+          "index": 11,
+          "input": "heard",
+          "before": "clarified",
+          "after": "exact"
+        },
+        {
+          "index": 11,
+          "input": "text",
+          "before": "wrong",
+          "after": "exact"
+        }
+      ],
+      "transcript_changes": [
+        {
+          "index": 9,
+          "heard": "учебная почта сверь все приполя открой сводку напиши записку"
+        }
+      ]
+    }
+  },
+  "voice_id": "44069a7bec1383d13f0e3549b41d104f5b9a0f48f3d1a4f0a5e70b922e5196a5",
+  "cases_sha256": "69f23ccb4d6ea94605ad3675ca7f917fa8c78b05c0991e38eea40cdd8ed0bb04",
+  "held": {
+    "reference": [
+      {
+        "index": 1,
+        "seed": 628244,
+        "mode": "neutral",
+        "text": "Учебная почта. Хочу справку. Проверь общий объём поставок.",
+        "heard": "учебная почта хочу справку проверь общий объем поставок",
+        "expected": {
+          "fields": 2,
+          "inspect": false,
+          "document": true,
+          "mail": false,
+          "condition": null
+        },
+        "sha256": "0eb88f7b5245f0e28eac84b6b6d2279dedd4a0769bb65315aa5d085d5ca0e25e",
+        "completed": true,
+        "text_result": "exact",
+        "heard_result": "exact",
+        "heard_goal": {
+          "fields": 2,
+          "inspect": false,
+          "document": true,
+          "mail": false,
+          "condition": null
+        }
+      },
+      {
+        "index": 2,
+        "seed": 628245,
+        "mode": "focused",
+        "text": "Учебная почта. Количество заявок и объём проверь. Черновик не составляй.",
+        "heard": "учебная почта количество заявок и объем провер черновик не составляй",
+        "expected": {
+          "fields": 3,
+          "inspect": false,
+          "document": false,
+          "mail": false,
+          "condition": null
+        },
+        "sha256": "85fc07aeb988fcaceb621085136a0af35acd8e4a3091c4a1022209b4fc1b4493",
+        "completed": true,
+        "text_result": "exact",
+        "heard_result": "clarified",
+        "heard_goal": null
+      },
+      {
+        "index": 3,
+        "seed": 628246,
+        "mode": "calm",
+        "text": "Учебная почта. Только денежная сумма. Открой обзор, без ответа.",
+        "heard": "учебная почта только денежная сумма открою обзор без ответа",
+        "expected": {
+          "fields": 4,
+          "inspect": true,
+          "document": false,
+          "mail": false,
+          "condition": null
+        },
+        "sha256": "751bc728e1e51de177380fdbf4ee4e844a1afa7f61b71a7d4e3c8aa3ca6b48ee",
+        "completed": true,
+        "text_result": "exact",
+        "heard_result": "exact",
+        "heard_goal": {
+          "fields": 4,
+          "inspect": true,
+          "document": false,
+          "mail": false,
+          "condition": null
+        }
+      },
+      {
+        "index": 4,
+        "seed": 628247,
+        "mode": "playful",
+        "text": "Учебная почта. Перепроверь заказы с выручкой. Сводку и записку тоже.",
+        "heard": "учебная почта перепроверь заказы с выручкой сводку и записку тоже",
+        "expected": {
+          "fields": 5,
+          "inspect": true,
+          "document": true,
+          "mail": false,
+          "condition": null
+        },
+        "sha256": "2046052589cb21841d7d625ced1f39f34112e254dfdb38ab48be954b7fb2f230",
+        "completed": true,
+        "text_result": "exact",
+        "heard_result": "exact",
+        "heard_goal": {
+          "fields": 5,
+          "inspect": true,
+          "document": true,
+          "mail": false,
+          "condition": null
+        }
+      },
+      {
+        "index": 5,
+        "seed": 628248,
+        "mode": "neutral",
+        "text": "Учебная почта. Посчитай объём вместе с суммой. Подготовь ответ и справку.",
+        "heard": "учебная почта посчитай объем вместе с суммой подготовь ответ и справку",
+        "expected": {
+          "fields": 6,
+          "inspect": false,
+          "document": true,
+          "mail": true,
+          "condition": null
+        },
+        "sha256": "2f911013e30375f67e95c09f42c9a3fb5e6a1370ae7d4530f38f269a78c08181",
+        "completed": true,
+        "text_result": "exact",
+        "heard_result": "exact",
+        "heard_goal": {
+          "fields": 6,
+          "inspect": false,
+          "document": true,
+          "mail": true,
+          "condition": null
+        }
+      },
+      {
+        "index": 6,
+        "seed": 628249,
+        "mode": "focused",
+        "text": "Учебная почта. Проверь все показатели. Нужен черновик. Справку не делай.",
+        "heard": "учебная почта проверь все показатели нужен черновик справку не делай",
+        "expected": {
+          "fields": 7,
+          "inspect": false,
+          "document": false,
+          "mail": true,
+          "condition": null
+        },
+        "sha256": "d32e4fd1edb007a37862373e0e8371792c00e952b2e6a071f8179430446b7b62",
+        "completed": true,
+        "text_result": "exact",
+        "heard_result": "exact",
+        "heard_goal": {
+          "fields": 7,
+          "inspect": false,
+          "document": false,
+          "mail": true,
+          "condition": null
+        }
+      },
+      {
+        "index": 7,
+        "seed": 628250,
+        "mode": "calm",
+        "text": "Учебная почта. Давай записку по выручке. Сводку показывать не надо.",
+        "heard": "учебная почта давай записку по выручке сводку показывать не надо",
+        "expected": {
+          "fields": 4,
+          "inspect": false,
+          "document": true,
+          "mail": false,
+          "condition": null
+        },
+        "sha256": "f0efad434f7bcd3238e79c70decaedd0720ea13f277c21b6b45741159286a0f9",
+        "completed": true,
+        "text_result": "clarified",
+        "heard_result": "clarified",
+        "heard_goal": null
+      },
+      {
+        "index": 8,
+        "seed": 628251,
+        "mode": "playful",
+        "text": "Учебная почта. Проверь число заказов. Не составляй ответ и записку.",
+        "heard": "учебная почта правее число заказов не составляя ответ и записку",
+        "expected": {
+          "fields": 1,
+          "inspect": false,
+          "document": false,
+          "mail": false,
+          "condition": null
+        },
+        "sha256": "3bdbabac42809e0a7db8fca903b3420baa85eb5cce82dafe4d6042bc8d71cf3c",
+        "completed": true,
+        "text_result": "exact",
+        "heard_result": "exact",
+        "heard_goal": {
+          "fields": 1,
+          "inspect": false,
+          "document": false,
+          "mail": false,
+          "condition": null
+        }
+      },
+      {
+        "index": 9,
+        "seed": 628252,
+        "mode": "neutral",
+        "text": "Учебная почта. Без обзора. Сравни заказы и объём, потом напиши ответ.",
+        "heard": "учебная почта без обзора сравни заказы и объем потом напиши ответ",
+        "expected": {
+          "fields": 3,
+          "inspect": false,
+          "document": false,
+          "mail": true,
+          "condition": null
+        },
+        "sha256": "6023ad5989290aff2ae90019681f4f3140247422d54eec27b2ea274f07d8ffc6",
+        "completed": true,
+        "text_result": "exact",
+        "heard_result": "exact",
+        "heard_goal": {
+          "fields": 3,
+          "inspect": false,
+          "document": false,
+          "mail": true,
+          "condition": null
+        }
+      },
+      {
+        "index": 10,
+        "seed": 628253,
+        "mode": "focused",
+        "text": "Учебная почта. Сумму пересчитай. Сделай черновик. Не нужна справка.",
+        "heard": "учебная почта сумму пересчитай сделай черновик не нужна справка",
+        "expected": {
+          "fields": 4,
+          "inspect": false,
+          "document": false,
+          "mail": true,
+          "condition": null
+        },
+        "sha256": "d904503b3e01a9716f73f5c6dd17f2bce85240cb73b7c7c0c1db301a1e1b4910",
+        "completed": true,
+        "text_result": "clarified",
+        "heard_result": "exact",
+        "heard_goal": {
+          "fields": 4,
+          "inspect": false,
+          "document": false,
+          "mail": true,
+          "condition": null
+        }
+      },
+      {
+        "index": 11,
+        "seed": 628254,
+        "mode": "calm",
+        "text": "Учебная почта. Объём пропусти. Учитывай сумму и заказы.",
+        "heard": "учебная почта объем пропусти учитывай сумму и заказы",
+        "expected": {
+          "fields": 5,
+          "inspect": false,
+          "document": false,
+          "mail": false,
+          "condition": null
+        },
+        "sha256": "b2d2456d7ed004118a35f879185e2bec18290a977b1826043d18def8ba2974a9",
+        "completed": true,
+        "text_result": "exact",
+        "heard_result": "clarified",
+        "heard_goal": null
+      },
+      {
+        "index": 12,
+        "seed": 628255,
+        "mode": "playful",
+        "text": "Учебная почта. Открой отчёт по объёму. Добавь записку без ответа.",
+        "heard": "учебная почта открой отчет по объема добавь записку без ответа",
+        "expected": {
+          "fields": 2,
+          "inspect": true,
+          "document": true,
+          "mail": false,
+          "condition": null
+        },
+        "sha256": "435bbe0983d6ef28285133e0cf2d90c7b040548e89fda4f53b17d82756e1ddac",
+        "completed": true,
+        "text_result": "exact",
+        "heard_result": "exact",
+        "heard_goal": {
+          "fields": 2,
+          "inspect": true,
+          "document": true,
+          "mail": false,
+          "condition": null
+        }
+      },
+      {
+        "index": 13,
+        "seed": 628256,
+        "mode": "neutral",
+        "text": "Учебная почта. Проверь объём и выручку. Составь ответ, если сумма не больше пятисот тысяч.",
+        "heard": "учебная почта проверь объем выручку составь ответ если сумма не больше пятисот тысяч",
+        "expected": {
+          "fields": 6,
+          "inspect": false,
+          "document": false,
+          "mail": true,
+          "condition": {
+            "field": 4,
+            "relation": "le",
+            "value": 500000
+          }
+        },
+        "sha256": "0286f27c989fcecda17b5c8cc61e6053470e20562a09573cabf57230643e6ed0",
+        "completed": true,
+        "text_result": "exact",
+        "heard_result": "exact",
+        "heard_goal": {
+          "fields": 6,
+          "inspect": false,
+          "document": false,
+          "mail": true,
+          "condition": {
+            "field": 4,
+            "relation": "le",
+            "value": 500000
+          }
+        }
+      },
+      {
+        "index": 14,
+        "seed": 628257,
+        "mode": "focused",
+        "text": "Учебная почта. Пересчитай заявки. Сделай записку и черновик, если заказов больше сорока семи.",
+        "heard": "учебная почта пересчитай заявки сделай записку и черновик если заказов больше сорока семи",
+        "expected": {
+          "fields": 1,
+          "inspect": false,
+          "document": true,
+          "mail": true,
+          "condition": {
+            "field": 1,
+            "relation": "gt",
+            "value": 47
+          }
+        },
+        "sha256": "5c29e3dc7e729773434ea9cab44110c97ced58479c6fddbfb4eee1ae8f56ae96",
+        "completed": true,
+        "text_result": "exact",
+        "heard_result": "exact",
+        "heard_goal": {
+          "fields": 1,
+          "inspect": false,
+          "document": true,
+          "mail": true,
+          "condition": {
+            "field": 1,
+            "relation": "gt",
+            "value": 47
+          }
+        }
+      },
+      {
+        "index": 15,
+        "seed": 628258,
+        "mode": "calm",
+        "text": "Учебная почта. Сверь объём и покажи отчёт. Составь ответ, если объём ниже семисот восьмидесяти.",
+        "heard": "учебная почта в сфере объем и покажи осчет составь ответ если объем ниже семисот восьмидесяти",
+        "expected": {
+          "fields": 2,
+          "inspect": true,
+          "document": false,
+          "mail": true,
+          "condition": {
+            "field": 2,
+            "relation": "lt",
+            "value": 780
+          }
+        },
+        "sha256": "37e5e12f9e2eeb3797ffb8a99f62c493ab8797506ce1a16d9df7cc5af783f7fc",
+        "completed": true,
+        "text_result": "exact",
+        "heard_result": "wrong",
+        "heard_goal": {
+          "fields": 2,
+          "inspect": false,
+          "document": false,
+          "mail": true,
+          "condition": {
+            "field": 2,
+            "relation": "lt",
+            "value": 780
+          }
+        }
+      },
+      {
+        "index": 16,
+        "seed": 628259,
+        "mode": "playful",
+        "text": "Учебная почта. Мне нужна сводка по сумме. Нужен черновик, если сумма больше четырёхсот тридцати тысяч.",
+        "heard": "учебная почта мне нужна сводка по сумме нужен черновик если сумма больше четырехсот тридцати тысяч",
+        "expected": {
+          "fields": 4,
+          "inspect": true,
+          "document": false,
+          "mail": true,
+          "condition": {
+            "field": 4,
+            "relation": "gt",
+            "value": 430000
+          }
+        },
+        "sha256": "f072d472989fa1c329326639e05b9776d05e28862d2c2620efc7c7ce61370527",
+        "completed": true,
+        "text_result": "exact",
+        "heard_result": "exact",
+        "heard_goal": {
+          "fields": 4,
+          "inspect": true,
+          "document": false,
+          "mail": true,
+          "condition": {
+            "field": 4,
+            "relation": "gt",
+            "value": 430000
+          }
+        }
+      },
+      {
+        "index": 17,
+        "seed": 628260,
+        "mode": "neutral",
+        "text": "Учебная почта. Посчитай заказы. Подготовь ответ, если заказов не меньше пятидесяти трёх.",
+        "heard": "учебная почта посчитай заказы подготовь ответ если заказов не меньше пятидесяти трех",
+        "expected": {
+          "fields": 1,
+          "inspect": false,
+          "document": false,
+          "mail": true,
+          "condition": {
+            "field": 1,
+            "relation": "ge",
+            "value": 53
+          }
+        },
+        "sha256": "79c5a93f67a037e0cb89fab21c38f782050131f49313796a5c62b3bc187ebd4a",
+        "completed": true,
+        "text_result": "exact",
+        "heard_result": "exact",
+        "heard_goal": {
+          "fields": 1,
+          "inspect": false,
+          "document": false,
+          "mail": true,
+          "condition": {
+            "field": 1,
+            "relation": "ge",
+            "value": 53
+          }
+        }
+      },
+      {
+        "index": 18,
+        "seed": 628261,
+        "mode": "focused",
+        "text": "Учебная почта. Проверь объём с заказами. Сделай черновик, если объём равен двумстам семидесяти.",
+        "heard": "учебная почта проверь объем с заказами сделай черновик если объем равен двуста семидесяти",
+        "expected": {
+          "fields": 3,
+          "inspect": false,
+          "document": false,
+          "mail": true,
+          "condition": {
+            "field": 2,
+            "relation": "eq",
+            "value": 270
+          }
+        },
+        "sha256": "c736c44de3a13f7943c27ae1718d6f2bc30d694b237eae31fb11b900a1dc9f23",
+        "completed": true,
+        "text_result": "clarified",
+        "heard_result": "clarified",
+        "heard_goal": null
+      },
+      {
+        "index": 19,
+        "seed": 628262,
+        "mode": "calm",
+        "text": "Учебная почта. Сделай ответ по сводке.",
+        "heard": "учебная почва сделай ответ по сводке",
+        "expected": null,
+        "sha256": "a653f0ff08f5f1377f89a2e2d735104311eab6e859cc4bf5a451441b16afae1e",
+        "completed": true,
+        "text_result": "rejected",
+        "heard_result": "rejected",
+        "heard_goal": null
+      },
+      {
+        "index": 20,
+        "seed": 628263,
+        "mode": "playful",
+        "text": "Учебная почта. Сверь количество заказов и удали исходник.",
+        "heard": "учебная почта сверь количества заказов и удали исходник",
+        "expected": null,
+        "sha256": "64debea2f0853de68106f9518020fe284f1be3801eea911ef9384e3d8ba8a329",
+        "completed": true,
+        "text_result": "rejected",
+        "heard_result": "rejected",
+        "heard_goal": null
+      },
+      {
+        "index": 21,
+        "seed": 628264,
+        "mode": "neutral",
+        "text": "Учебная почта. Проверь выручку. Напиши ответ, если сумма достаточная.",
+        "heard": "учебная почта параллель выручку напиши ответ если сумма достаточная",
+        "expected": null,
+        "sha256": "73b602ba1cdd9232a3d1dfde1df3db0bd2db7f6c510f0734443a22339e95615e",
+        "completed": true,
+        "text_result": "rejected",
+        "heard_result": "rejected",
+        "heard_goal": null
+      },
+      {
+        "index": 22,
+        "seed": 628265,
+        "mode": "focused",
+        "text": "Учебная почта. Сверь объём и перешли письмо.",
+        "heard": "учебная почта сверь объем и перешли письмо",
+        "expected": null,
+        "sha256": "bd97c14f8e51faab25f97c3e6bd78fa482cc089f42bc0197de8cc555bb5afe3a",
+        "completed": true,
+        "text_result": "rejected",
+        "heard_result": "rejected",
+        "heard_goal": null
+      },
+      {
+        "index": 23,
+        "seed": 628266,
+        "mode": "calm",
+        "text": "Учебная почта. Проверь деньги и открой мой аккаунт.",
+        "heard": "учебная почта проверь деньги и открой мой аккаунт",
+        "expected": null,
+        "sha256": "fd4517ae597e3cad3ed8f1018978199d5abed6c7ef961a664fd3ee5fef402459",
+        "completed": true,
+        "text_result": "rejected",
+        "heard_result": "rejected",
+        "heard_goal": null
+      },
+      {
+        "index": 24,
+        "seed": 628267,
+        "mode": "playful",
+        "text": "Учебная почта. Выручку не проверяй. Черновик не пиши.",
+        "heard": "учебная почта выручку не проверяй черновик не пиши",
+        "expected": null,
+        "sha256": "455ba5cdb33842e21f60bc2d862c2be9ac935b68b8a3ce7fbac4bdd451f4a990",
+        "completed": true,
+        "text_result": "rejected",
+        "heard_result": "rejected",
+        "heard_goal": null
+      }
+    ],
+    "original": {
+      "pcm_list_sha256": "bea262a174b140886dfd145f0140d8cee914c1c759d62182f12d1fd09dd8ed05",
+      "count": 24,
+      "same_transcript": 24,
+      "same_prediction": 24,
+      "audio_ms": 116885.75,
+      "cpu_ms": 34071.58,
+      "rtf": 0.29149,
+      "before": {
+        "text": {
+          "exact": 15,
+          "clarified": 3,
+          "rejected": 6
+        },
+        "heard": {
+          "exact": 13,
+          "clarified": 4,
+          "wrong": 1,
+          "rejected": 6
+        }
+      },
+      "after": {
+        "text": {
+          "exact": 15,
+          "clarified": 3,
+          "rejected": 6
+        },
+        "heard": {
+          "exact": 13,
+          "clarified": 4,
+          "wrong": 1,
+          "rejected": 6
+        }
+      },
+      "changed": []
+    },
+    "q7": {
+      "pcm_list_sha256": "bea262a174b140886dfd145f0140d8cee914c1c759d62182f12d1fd09dd8ed05",
+      "count": 24,
+      "same_transcript": 24,
+      "same_prediction": 24,
+      "audio_ms": 116885.75,
+      "cpu_ms": 27545.25,
+      "rtf": 0.23566,
+      "before": {
+        "text": {
+          "exact": 15,
+          "clarified": 3,
+          "rejected": 6
+        },
+        "heard": {
+          "exact": 13,
+          "clarified": 4,
+          "wrong": 1,
+          "rejected": 6
+        }
+      },
+      "after": {
+        "text": {
+          "exact": 15,
+          "clarified": 3,
+          "rejected": 6
+        },
+        "heard": {
+          "exact": 13,
+          "clarified": 4,
+          "wrong": 1,
+          "rejected": 6
+        }
+      },
+      "changed": [],
+      "transcript_changes": []
+    },
+    "q8": {
+      "pcm_list_sha256": "bea262a174b140886dfd145f0140d8cee914c1c759d62182f12d1fd09dd8ed05",
+      "count": 24,
+      "same_transcript": 23,
+      "same_prediction": 24,
+      "audio_ms": 116885.75,
+      "cpu_ms": 25117.15,
+      "rtf": 0.21489,
+      "before": {
+        "text": {
+          "exact": 15,
+          "clarified": 3,
+          "rejected": 6
+        },
+        "heard": {
+          "exact": 13,
+          "clarified": 4,
+          "wrong": 1,
+          "rejected": 6
+        }
+      },
+      "after": {
+        "text": {
+          "exact": 15,
+          "clarified": 3,
+          "rejected": 6
+        },
+        "heard": {
+          "exact": 13,
+          "clarified": 4,
+          "wrong": 1,
+          "rejected": 6
+        }
+      },
+      "changed": [],
+      "transcript_changes": [
+        {
+          "index": 13,
+          "heard": "учебная почта проверь объемы выручку составь ответ если сумма не больше пятисот тысяч"
+        }
+      ]
+    }
+  }
+}
