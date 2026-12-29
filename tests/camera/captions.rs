@@ -1,17 +1,60 @@
 // The same five synthetic frames as bench.window_panel_demo, sent through
 // the client's actual RGB24 bridge. No access to hardware or screen capture.
 use super::*;
-use std::{env, path::PathBuf, process::Command};
+use std::{
+    env, fs,
+    path::PathBuf,
+    process::Command,
+    time::{SystemTime, UNIX_EPOCH},
+};
 
 const W: usize = 966;
 const H: usize = 650;
 const STRIDE: usize = W * H * 3;
 
 #[test]
-#[ignore = "Needs a fresh LOCALAPPDATA under the temporary directory and local OCR weights"]
+#[ignore = "Requires local OCR weights, a development .venv and OpenCV"]
 fn camera_captions_ipc() {
-    let profile = PathBuf::from(env::var_os("LOCALAPPDATA").expect("use an isolated profile"));
-    assert!(profile.starts_with(env::temp_dir()) && !profile.exists());
+    // Keep the profile outside the calling user's application data and the
+    // Cargo process. Do not compare PowerShell, Win32 and Rust spellings of
+    // the temporary directory (e.g. 8.3 short names vs long names).
+    let stamp = SystemTime::now()
+        .duration_since(UNIX_EPOCH)
+        .unwrap()
+        .as_nanos();
+    let name = format!("Shiro-Caption-{}-{stamp}", std::process::id());
+    let root = env::temp_dir().join(name);
+    fs::create_dir(&root).expect("fresh private directory");
+    let status = Command::new(env::current_exe().unwrap())
+        .args([
+            "--exact",
+            "camera::tests::captions::caption_frame_child",
+            "--ignored",
+            "--test-threads=1",
+            "--nocapture",
+        ])
+        .env("LOCALAPPDATA", root.join("profile"))
+        .env("SHIRO_TEST_CAPTIONS", &root)
+        .status();
+    let passed = root.join("complete").is_file();
+    fs::remove_dir_all(root).expect("remove private test directory");
+    assert!(status.unwrap().success() && passed);
+}
+
+#[test]
+#[ignore = "Started only by camera_captions_ipc with a private profile"]
+fn caption_frame_child() {
+    let Some(raw) = env::var_os("SHIRO_TEST_CAPTIONS") else {
+        return;
+    };
+    let lab = PathBuf::from(raw);
+    assert!(lab
+        .file_name()
+        .unwrap()
+        .to_string_lossy()
+        .starts_with("Shiro-Caption-"));
+    let profile = PathBuf::from(env::var_os("LOCALAPPDATA").unwrap());
+    assert!(lab.is_dir() && profile == lab.join("profile") && !profile.exists());
     let root = env::current_dir().unwrap();
     let python = if cfg!(windows) {
         ".venv/Scripts/python.exe"
@@ -119,4 +162,6 @@ fn camera_captions_ipc() {
     cam.receive(&answer(seq));
     assert!(!cam.active() && cam.shot.scene.is_none() && cam.shot.displayed().is_none());
     assert!(cam.shot.target.is_empty() && !cam.shot.repeat);
+    drop(worker);
+    fs::write(lab.join("complete"), b"verified 5 cases").unwrap();
 }
