@@ -68,7 +68,7 @@ def subset(a, b):
                 yield i, j
 
 
-def agreement(left, right):
+def agreement(left, right, *, ceiling=False):
     """Доля точных совпадений за вычетом ожидаемых при случайной перестановке."""
     pairs = [
         (x, y)
@@ -84,10 +84,18 @@ def agreement(left, right):
     if common == n * n:
         return 0
     actual = sum(x == y for x, y in pairs)
+    if ceiling:
+        # Максимум совпадений по всем перестановкам фиксированных колонок.
+        # При почти постоянном ряде малого числа совпадений недостаточно.
+        limit = sum(min(a[k], b[k]) for k in a)
+        extra = actual * n - common
+        if limit * n <= common or extra < 8 * n:
+            return 0
+        return extra / (limit * n - common)
     return (actual * n - common) / (n * n - common)
 
 
-def suggest(left, right, weights=None, *, periods=False, adjusted=False):
+def suggest(left, right, weights=None, *, periods=False, adjusted=False, ceiling=False):
     weights = weights or read_weights()
     a, b = profile(left), profile(right)
     available = list(candidates(left, right, a, b))
@@ -137,8 +145,12 @@ def suggest(left, right, weights=None, *, periods=False, adjusted=False):
         x, y = a[key[0]], b[key[1]]
         if min(x.rates[3], y.rates[3]) < 0.8:
             return None
-    if adjusted:
+    if adjusted or ceiling:
         first, second = aligned(left, right, a[day[0]], b[day[1]])
-        if agreement(first[values[0]], second[values[1]]) < 0.6:
+        actual = first[values[0]]
+        measured = second[values[1]]
+        if agreement(actual, measured) < 0.6 and not (
+            ceiling and agreement(actual, measured, ceiling=True) >= 0.87
+        ):
             return None
     return [list(t) for t in zip(day, values, strict=True)]

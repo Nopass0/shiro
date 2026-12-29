@@ -40,21 +40,26 @@ HASH = {
 }
 
 
-def read(folder, code):
+def read(folder, code, start=2018, hashes=HASH):
     path = folder / (code + ".dly")
     if path.stat().st_size > 10_000_000:
         raise ValueError("Ожидалась копия NOAA Daily")
     relevant = [
         row
         for row in path.read_bytes().splitlines()
-        if b"2018" <= row[11:15] <= b"2021" and row[17:21].decode() in COLUMNS
+        if start <= int(row[11:15]) < start + 4 and row[17:21].decode() in COLUMNS
     ]
     if (
         hashlib.sha256(b"".join(row + b"\n" for row in relevant)).hexdigest()
-        != HASH[code]
+        != hashes[code]
     ):
         raise ValueError("Изменился набор наблюдений " + code)
-    data = {}
+    data = {
+        date(year, month, day).isoformat(): dict.fromkeys(COLUMNS)
+        for year in range(start, start + 4)
+        for month in range(1, 13)
+        for day in range(1, calendar.monthrange(year, month)[1] + 1)
+    }
     for row in relevant:
         year, month = int(row[11:15]), int(row[15:17])
         for i in range(calendar.monthrange(year, month)[1]):
@@ -75,22 +80,24 @@ def table(fields, rows):
     return Export("", [], 0, "", fields, rows, None)
 
 
-def run(folder):
+def run(folder, *, start=2018, hashes=HASH, groups_by_name=PAIRS, ceiling=False):
     if hashlib.sha256(WEIGHTS.read_bytes()).hexdigest() != SHA:
         raise ValueError("Изменились веса")
     methods = {
         "before": partial(suggest, periods=True),
         "adjusted": partial(suggest, periods=True, adjusted=True),
     }
+    if ceiling:
+        methods["bounded"] = partial(suggest, periods=True, adjusted=True, ceiling=True)
     counts = {name: Counter() for name in methods}
     locations = {}
-    for region, (first, second) in PAIRS.items():
-        original = read(folder, first)
-        nearby = read(folder, second)
+    for region, (first, second) in groups_by_name.items():
+        original = read(folder, first, start, hashes)
+        nearby = read(folder, second, start, hashes)
         available = list(COLUMNS)
         groups = {name: Counter() for name in methods}
         trouble = []
-        for year in range(2018, 2022):
+        for year in range(start, start + 4):
             days = sorted(day for day in original if int(day[:4]) == year)
             left = table(
                 ["Дата", "Максимум", "Минимум", "Осадки"],
@@ -130,8 +137,8 @@ def run(folder):
         }
     return {
         "sha256": SHA,
-        "inputs": HASH,
-        "cases": 216,
+        "inputs": hashes,
+        "cases": len(locations) * 36,
         "totals": counts,
         "locations": locations,
     }

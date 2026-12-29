@@ -1,0 +1,796 @@
+{
+  "previous": {
+    "sha256": "8210256cd4f43d07eea9c3b1fb9aab94ed6dbe624e4ec2762556c413fd60b1b5",
+    "inputs": {
+      "USW00014739": "684b3fa53e9d36e2aed1e203b4a227aea1636679ccb05f7215f83de70f194414",
+      "USW00014702": "6b07e8a4981afed16af4d284c966821f5a569568bb44b2a06f0d6bd75303b440",
+      "USW00023234": "43e5deeab91a81fd8c0ab16276012cf5ea37892e546f2fec9e1af80aaa00464c",
+      "USW00023230": "6c02eb760386479daf8b59d533878e11faec088a365e811fe5cdd2ccbe8ccfde",
+      "USW00014819": "0ef4e0392560ae802c830b0b7510ed10c7dd97dbea83f35150022e9474a61843",
+      "USW00094846": "8fdb7c99e24162cc56f36c03876875466a825d879156f0e150853e3710d4c155",
+      "USW00023183": "29bddbc3ccd1e808c81f0eeeba88d3ee23fcade6832060f38d42429e6e56c6d8",
+      "USW00003184": "22cd7c26eb9cced1bb96891956a10453d4132bfcbd28f40025f4c25074cabccc",
+      "USW00003131": "5032c0500f0aa5adb513d58e042e8817ce5892d766714cb060930be63df939b8",
+      "USW00003178": "770cad85d18d7b6ae89baff8d528a8aa618b460a8c62beebf68c26f912ed4dd6",
+      "USW00013874": "faac6329de5e62d465af1b3d603b794b968235cde187891bad755e78a44f6b5c",
+      "USW00003888": "b6bb330a9d17fc566e6ee5634655e499702e53d3ecbb67cafa6736e1652fa160"
+    },
+    "cases": 216,
+    "totals": {
+      "before": {
+        "accepted": 144,
+        "refused": 54,
+        "wrong": 18
+      },
+      "adjusted": {
+        "accepted": 138,
+        "refused": 72,
+        "missed": 6
+      },
+      "bounded": {
+        "accepted": 144,
+        "refused": 72
+      }
+    },
+    "locations": {
+      "Boston": {
+        "stations": [
+          "USW00014739",
+          "USW00014702"
+        ],
+        "totals": {
+          "before": {
+            "accepted": 24,
+            "refused": 11,
+            "wrong": 1
+          },
+          "adjusted": {
+            "accepted": 24,
+            "refused": 12
+          },
+          "bounded": {
+            "accepted": 24,
+            "refused": 12
+          }
+        },
+        "exceptions": [
+          [
+            "before",
+            2020,
+            "PRCP",
+            "nearby",
+            "wrong"
+          ]
+        ]
+      },
+      "Bay Area": {
+        "stations": [
+          "USW00023234",
+          "USW00023230"
+        ],
+        "totals": {
+          "before": {
+            "accepted": 24,
+            "refused": 8,
+            "wrong": 4
+          },
+          "adjusted": {
+            "accepted": 24,
+            "refused": 12
+          },
+          "bounded": {
+            "accepted": 24,
+            "refused": 12
+          }
+        },
+        "exceptions": [
+          [
+            "before",
+            2018,
+            "PRCP",
+            "nearby",
+            "wrong"
+          ],
+          [
+            "before",
+            2019,
+            "PRCP",
+            "nearby",
+            "wrong"
+          ],
+          [
+            "before",
+            2020,
+            "PRCP",
+            "nearby",
+            "wrong"
+          ],
+          [
+            "before",
+            2021,
+            "PRCP",
+            "nearby",
+            "wrong"
+          ]
+        ]
+      },
+      "Chicago": {
+        "stations": [
+          "USW00014819",
+          "USW00094846"
+        ],
+        "totals": {
+          "before": {
+            "accepted": 24,
+            "refused": 10,
+            "wrong": 2
+          },
+          "adjusted": {
+            "accepted": 24,
+            "refused": 12
+          },
+          "bounded": {
+            "accepted": 24,
+            "refused": 12
+          }
+        },
+        "exceptions": [
+          [
+            "before",
+            2020,
+            "PRCP",
+            "nearby",
+            "wrong"
+          ],
+          [
+            "before",
+            2021,
+            "PRCP",
+            "nearby",
+            "wrong"
+          ]
+        ]
+      },
+      "Phoenix": {
+        "stations": [
+          "USW00023183",
+          "USW00003184"
+        ],
+        "totals": {
+          "before": {
+            "accepted": 24,
+            "refused": 8,
+            "wrong": 4
+          },
+          "adjusted": {
+            "accepted": 20,
+            "refused": 12,
+            "missed": 4
+          },
+          "bounded": {
+            "accepted": 24,
+            "refused": 12
+          }
+        },
+        "exceptions": [
+          [
+            "adjusted",
+            2018,
+            "PRCP",
+            "controlled",
+            "missed"
+          ],
+          [
+            "before",
+            2018,
+            "PRCP",
+            "nearby",
+            "wrong"
+          ],
+          [
+            "adjusted",
+            2019,
+            "PRCP",
+            "controlled",
+            "missed"
+          ],
+          [
+            "before",
+            2019,
+            "PRCP",
+            "nearby",
+            "wrong"
+          ],
+          [
+            "adjusted",
+            2020,
+            "PRCP",
+            "controlled",
+            "missed"
+          ],
+          [
+            "before",
+            2020,
+            "PRCP",
+            "nearby",
+            "wrong"
+          ],
+          [
+            "adjusted",
+            2021,
+            "PRCP",
+            "controlled",
+            "missed"
+          ],
+          [
+            "before",
+            2021,
+            "PRCP",
+            "nearby",
+            "wrong"
+          ]
+        ]
+      },
+      "San Diego": {
+        "stations": [
+          "USW00003131",
+          "USW00003178"
+        ],
+        "totals": {
+          "before": {
+            "accepted": 24,
+            "refused": 8,
+            "wrong": 4
+          },
+          "adjusted": {
+            "accepted": 22,
+            "refused": 12,
+            "missed": 2
+          },
+          "bounded": {
+            "accepted": 24,
+            "refused": 12
+          }
+        },
+        "exceptions": [
+          [
+            "adjusted",
+            2018,
+            "PRCP",
+            "controlled",
+            "missed"
+          ],
+          [
+            "before",
+            2018,
+            "PRCP",
+            "nearby",
+            "wrong"
+          ],
+          [
+            "before",
+            2019,
+            "PRCP",
+            "nearby",
+            "wrong"
+          ],
+          [
+            "before",
+            2020,
+            "PRCP",
+            "nearby",
+            "wrong"
+          ],
+          [
+            "adjusted",
+            2021,
+            "PRCP",
+            "controlled",
+            "missed"
+          ],
+          [
+            "before",
+            2021,
+            "PRCP",
+            "nearby",
+            "wrong"
+          ]
+        ]
+      },
+      "Atlanta": {
+        "stations": [
+          "USW00013874",
+          "USW00003888"
+        ],
+        "totals": {
+          "before": {
+            "accepted": 24,
+            "refused": 9,
+            "wrong": 3
+          },
+          "adjusted": {
+            "accepted": 24,
+            "refused": 12
+          },
+          "bounded": {
+            "accepted": 24,
+            "refused": 12
+          }
+        },
+        "exceptions": [
+          [
+            "before",
+            2019,
+            "PRCP",
+            "nearby",
+            "wrong"
+          ],
+          [
+            "before",
+            2020,
+            "PRCP",
+            "nearby",
+            "wrong"
+          ],
+          [
+            "before",
+            2021,
+            "PRCP",
+            "nearby",
+            "wrong"
+          ]
+        ]
+      }
+    }
+  },
+  "fresh": {
+    "sha256": "8210256cd4f43d07eea9c3b1fb9aab94ed6dbe624e4ec2762556c413fd60b1b5",
+    "inputs": {
+      "USW00012839": "3c97b53acda70cf99722b520b4f9dccaf6185e0a3309aebaed28d90756c7dba3",
+      "USW00012882": "5b7c8d3a4c6bbbf392d2eef75339ef5925790bcb1df25e2e866d94791d2e83a0",
+      "USW00012960": "e703a9bd60e86d20539345b11d0355c4011ba4c0a12dd150b42969c3f9f1de00",
+      "USW00012918": "0a4bddb43cd33a462dde406ab63a1ef03fcd962fc5b539adc0334ed8c98d45c9",
+      "USW00013904": "f165693890c7ae88327285303b027661e80c630cd7e24972d0c750caa91af3d3",
+      "USW00013958": "89af0a04b325e55109c97726a4a453ec12fada6f06151199794b52116ae3d8e3",
+      "USW00024229": "5c3b02fbc57bc16384e228455f3802e623b348fb7b50b03d382392a3cac15b1a",
+      "USW00024242": "82540d24072399d1cabeb05a4af30c6148bf79ea3fa71cf7d8dd077458f4b740",
+      "USW00013960": "2baf55eded93b5b383741fd4e973bf46f8ad9c5a788b686d6039cbbb93f25ecc",
+      "USW00003971": "71c84af195561bbf26001605039caf1aa280939eb9542f3422172e693bfcd8ac",
+      "USW00053123": "fc64a6b4bd7fa513e11672f800aad16f170f92c6aa91a5c9555edc6875ded85e",
+      "USW00053127": "84863331efe95d09621ac816c38125b92bfd81bcd5a4feafd944a1cc4fb2a632",
+      "USW00013743": "9df978055d8ec9deb53b26988fb1632f297958baa09fa08105bdcd4c5dbd8993",
+      "USW00093738": "af1d98b722e7413aa8f997c580c7c3b3f7762288e41a5ab836929fb6f75e6878",
+      "USW00023174": "646f04512df4ac27be25295833c7ebf830eec0395f1f4243d8684bf81b2b84e3",
+      "USW00093134": "81947bd6ae40ce6bb21a2ba952814c968b901704694b221b90e414014d1166f0"
+    },
+    "cases": 288,
+    "totals": {
+      "before": {
+        "accepted": 192,
+        "refused": 69,
+        "wrong": 27
+      },
+      "adjusted": {
+        "accepted": 187,
+        "refused": 96,
+        "missed": 5
+      },
+      "bounded": {
+        "accepted": 192,
+        "refused": 96
+      }
+    },
+    "locations": {
+      "Miami": {
+        "stations": [
+          "USW00012839",
+          "USW00012882"
+        ],
+        "totals": {
+          "before": {
+            "accepted": 24,
+            "refused": 11,
+            "wrong": 1
+          },
+          "adjusted": {
+            "accepted": 24,
+            "refused": 12
+          },
+          "bounded": {
+            "accepted": 24,
+            "refused": 12
+          }
+        },
+        "exceptions": [
+          [
+            "before",
+            2025,
+            "PRCP",
+            "nearby",
+            "wrong"
+          ]
+        ]
+      },
+      "Houston": {
+        "stations": [
+          "USW00012960",
+          "USW00012918"
+        ],
+        "totals": {
+          "before": {
+            "accepted": 24,
+            "refused": 8,
+            "wrong": 4
+          },
+          "adjusted": {
+            "accepted": 24,
+            "refused": 12
+          },
+          "bounded": {
+            "accepted": 24,
+            "refused": 12
+          }
+        },
+        "exceptions": [
+          [
+            "before",
+            2022,
+            "PRCP",
+            "nearby",
+            "wrong"
+          ],
+          [
+            "before",
+            2023,
+            "PRCP",
+            "nearby",
+            "wrong"
+          ],
+          [
+            "before",
+            2024,
+            "PRCP",
+            "nearby",
+            "wrong"
+          ],
+          [
+            "before",
+            2025,
+            "PRCP",
+            "nearby",
+            "wrong"
+          ]
+        ]
+      },
+      "Austin": {
+        "stations": [
+          "USW00013904",
+          "USW00013958"
+        ],
+        "totals": {
+          "before": {
+            "accepted": 24,
+            "refused": 8,
+            "wrong": 4
+          },
+          "adjusted": {
+            "accepted": 24,
+            "refused": 12
+          },
+          "bounded": {
+            "accepted": 24,
+            "refused": 12
+          }
+        },
+        "exceptions": [
+          [
+            "before",
+            2022,
+            "PRCP",
+            "nearby",
+            "wrong"
+          ],
+          [
+            "before",
+            2023,
+            "PRCP",
+            "nearby",
+            "wrong"
+          ],
+          [
+            "before",
+            2024,
+            "PRCP",
+            "nearby",
+            "wrong"
+          ],
+          [
+            "before",
+            2025,
+            "PRCP",
+            "nearby",
+            "wrong"
+          ]
+        ]
+      },
+      "Portland": {
+        "stations": [
+          "USW00024229",
+          "USW00024242"
+        ],
+        "totals": {
+          "before": {
+            "accepted": 24,
+            "refused": 10,
+            "wrong": 2
+          },
+          "adjusted": {
+            "accepted": 24,
+            "refused": 12
+          },
+          "bounded": {
+            "accepted": 24,
+            "refused": 12
+          }
+        },
+        "exceptions": [
+          [
+            "before",
+            2023,
+            "PRCP",
+            "nearby",
+            "wrong"
+          ],
+          [
+            "before",
+            2025,
+            "PRCP",
+            "nearby",
+            "wrong"
+          ]
+        ]
+      },
+      "Dallas": {
+        "stations": [
+          "USW00013960",
+          "USW00003971"
+        ],
+        "totals": {
+          "before": {
+            "accepted": 24,
+            "refused": 8,
+            "wrong": 4
+          },
+          "adjusted": {
+            "accepted": 24,
+            "refused": 12
+          },
+          "bounded": {
+            "accepted": 24,
+            "refused": 12
+          }
+        },
+        "exceptions": [
+          [
+            "before",
+            2022,
+            "PRCP",
+            "nearby",
+            "wrong"
+          ],
+          [
+            "before",
+            2023,
+            "PRCP",
+            "nearby",
+            "wrong"
+          ],
+          [
+            "before",
+            2024,
+            "PRCP",
+            "nearby",
+            "wrong"
+          ],
+          [
+            "before",
+            2025,
+            "PRCP",
+            "nearby",
+            "wrong"
+          ]
+        ]
+      },
+      "Las Vegas": {
+        "stations": [
+          "USW00053123",
+          "USW00053127"
+        ],
+        "totals": {
+          "before": {
+            "accepted": 24,
+            "refused": 8,
+            "wrong": 4
+          },
+          "adjusted": {
+            "accepted": 21,
+            "refused": 12,
+            "missed": 3
+          },
+          "bounded": {
+            "accepted": 24,
+            "refused": 12
+          }
+        },
+        "exceptions": [
+          [
+            "adjusted",
+            2022,
+            "PRCP",
+            "controlled",
+            "missed"
+          ],
+          [
+            "before",
+            2022,
+            "PRCP",
+            "nearby",
+            "wrong"
+          ],
+          [
+            "adjusted",
+            2023,
+            "PRCP",
+            "controlled",
+            "missed"
+          ],
+          [
+            "before",
+            2023,
+            "PRCP",
+            "nearby",
+            "wrong"
+          ],
+          [
+            "before",
+            2024,
+            "PRCP",
+            "nearby",
+            "wrong"
+          ],
+          [
+            "adjusted",
+            2025,
+            "PRCP",
+            "controlled",
+            "missed"
+          ],
+          [
+            "before",
+            2025,
+            "PRCP",
+            "nearby",
+            "wrong"
+          ]
+        ]
+      },
+      "Washington": {
+        "stations": [
+          "USW00013743",
+          "USW00093738"
+        ],
+        "totals": {
+          "before": {
+            "accepted": 24,
+            "refused": 8,
+            "wrong": 4
+          },
+          "adjusted": {
+            "accepted": 24,
+            "refused": 12
+          },
+          "bounded": {
+            "accepted": 24,
+            "refused": 12
+          }
+        },
+        "exceptions": [
+          [
+            "before",
+            2022,
+            "PRCP",
+            "nearby",
+            "wrong"
+          ],
+          [
+            "before",
+            2023,
+            "PRCP",
+            "nearby",
+            "wrong"
+          ],
+          [
+            "before",
+            2024,
+            "PRCP",
+            "nearby",
+            "wrong"
+          ],
+          [
+            "before",
+            2025,
+            "PRCP",
+            "nearby",
+            "wrong"
+          ]
+        ]
+      },
+      "Los Angeles": {
+        "stations": [
+          "USW00023174",
+          "USW00093134"
+        ],
+        "totals": {
+          "before": {
+            "accepted": 24,
+            "refused": 8,
+            "wrong": 4
+          },
+          "adjusted": {
+            "accepted": 22,
+            "refused": 12,
+            "missed": 2
+          },
+          "bounded": {
+            "accepted": 24,
+            "refused": 12
+          }
+        },
+        "exceptions": [
+          [
+            "adjusted",
+            2022,
+            "PRCP",
+            "controlled",
+            "missed"
+          ],
+          [
+            "before",
+            2022,
+            "PRCP",
+            "nearby",
+            "wrong"
+          ],
+          [
+            "before",
+            2023,
+            "PRCP",
+            "nearby",
+            "wrong"
+          ],
+          [
+            "before",
+            2024,
+            "PRCP",
+            "nearby",
+            "wrong"
+          ],
+          [
+            "adjusted",
+            2025,
+            "PRCP",
+            "controlled",
+            "missed"
+          ],
+          [
+            "before",
+            2025,
+            "PRCP",
+            "nearby",
+            "wrong"
+          ]
+        ]
+      }
+    }
+  }
+}

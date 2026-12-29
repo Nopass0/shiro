@@ -79,3 +79,27 @@ def test_period_with_no_time_variation_does_not_explain_a_pair():
     dates, _ = readings()
     first = table(dates, [0] * len(dates))
     assert suggest(first, first, periods=True, adjusted=True) is None
+
+
+def test_histogram_upper_bound_is_exact():
+    from collections import Counter
+
+    x = [0, 1, 3, 2, 2, 3]
+    y = [4, 3, 2, 1, 5, 4]
+    upper = sum((Counter(x) & Counter(y)).values())
+    best = max(
+        sum(a == b for a, b in zip(x, order, strict=True))
+        for order in itertools.permutations(y)
+    )
+    assert upper == best == 3
+
+
+def test_ceiling_for_sparse_columns():
+    same_prefix = list(range(1, 15))
+    x = same_prefix + [0] * 150
+    y = same_prefix + [0] * 126 + [5] * 24
+    assert agreement(x, y) < 0.6
+    assert agreement(x, y, ceiling=True) == 1
+    assert agreement(y, x, ceiling=True) == 1
+    assert agreement([0] * 50, [1] * 40 + [0] * 10, ceiling=True) == 0
+    assert agreement([0] * 50 + [1], [0] * 50 + [1], ceiling=True) == 0
