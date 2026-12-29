@@ -20,6 +20,7 @@ from shira.mel_emphasis import (
     contour,
     controls,
     nearest,
+    soften_register,
     timing,
 )
 from shira.mel_sampler import interpretation
@@ -193,3 +194,33 @@ def test_live_modes_are_ephemeral_and_interruptible():
     assert v.identity == SOURCE
     v.identity = "0" * 64
     np.testing.assert_array_equal(joy, generate("elated"))
+
+
+def test_soft_register_tracks_phrase_and_preserves_fully_voiced_intervals():
+    q = np.array(
+        [
+            [0.64, 1.1, 0.7, 0.0],
+            [0.79, 1.1, 0.7, 0.0],
+            [0.72, 1.1, 0.7, 0.0],
+            [0.0, -0.28, 0.6, 0.0],
+        ],
+        dtype="f",
+    )
+    gate = np.array([1.0, 1.0, 1.0, 0.0], dtype="f")
+    high = q.copy()
+    high[:3, 0] += 0.33
+    before = high.copy()
+    y = soften_register(q, high, gate)
+    assert y.dtype == np.float32
+    np.testing.assert_array_equal(high, before)
+    np.testing.assert_allclose(y[:3, 0], high[:3, 0] - 0.28, atol=1e-6)
+    np.testing.assert_allclose(np.diff(y[:3, 0]), np.diff(high[:3, 0]), atol=1e-6)
+    np.testing.assert_array_equal(y[:, 1:], high[:, 1:])
+    np.testing.assert_array_equal(y[-1], high[-1])
+    low = high.copy()
+    low[:3, 0] -= 0.77
+    np.testing.assert_array_equal(soften_register(q, low, gate), low)
+    weak = q.copy()
+    weak[2, 2] = 0.29
+    np.testing.assert_array_equal(soften_register(weak, high, gate), high)
+    np.testing.assert_array_equal(soften_register(q[:2], high[:2], gate[:2]), high[:2])

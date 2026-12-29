@@ -143,6 +143,26 @@ def timing(kind, plain, hints, spans, rate):
     return out if out.sum() <= 2048 else spans
 
 
+def soften_register(q, target, gate):
+    """Limit median pitch on high, well-voiced elated phrases.
+
+    Estimate the likely register on the coarse mel grid, before flow. The
+    shift is uniform on fully voiced pairs so nearby differences survive.
+    Low phrases and those with too few voiced pairs are unaffected.
+    """
+    voiced = (gate > 0.65) & (q[:, 2] > 0.32)
+    if np.count_nonzero(voiced) < 3:
+        return target
+    mid = np.median(target[voiced, 0])
+    drop = np.clip((mid - 0.42) * 0.94, 0.0, 0.28)
+    if drop <= 0:
+        return target
+    out = target.copy()
+    out[:, 0] = np.clip(target[:, 0] - drop * gate, -2.8, 2.8)
+    out[:, 0] = q[:, 0] + np.clip(out[:, 0] - q[:, 0], -0.865, 0.85)
+    return out
+
+
 def contour(kind, q, phase, distance):
     """Steer the phrase toward the fitted profile without flattening syllables.
 
@@ -182,6 +202,8 @@ def contour(kind, q, phase, distance):
     target = q.copy()
     target[:, 0] += gate * shift
     target[:, 0] = np.clip(target[:, 0], -2.8, 2.8)
+    if joy:
+        target = soften_register(q, target, gate)
     return target, gain, gate
 
 
