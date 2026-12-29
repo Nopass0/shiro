@@ -522,18 +522,18 @@ pub(crate) fn watch_guide(
     }
     let x = (l + r) * 0.5;
     let y = (t + b) * 0.5;
-    let center = [x, y];
-    let from = [
-        x + if x > 0.5 { -0.16 } else { 0.16 },
-        y + if y > 0.5 { -0.15 } else { 0.15 },
-    ];
-    let line = (b + 0.008).min(0.995);
-    let mut marks = vec![
-        Mark::Pencil(vec![[l, line], [x, (line - 0.003).max(0.0)], [r, line]]),
-        Mark::Arrow(from, center),
-    ];
+    let wf = w as f32;
+    let hf = h as f32;
+    let line = if (1. - b) * hf >= 14. {
+        b + 11. / hf
+    } else if t * hf >= 14. {
+        t - 11. / hf
+    } else {
+        return Ok(false);
+    };
+    let mut marks = vec![Mark::Pencil(vec![[l, line], [x, line], [r, line]])];
     let pixels = if lens {
-        marks.push(Mark::Lens(center, 2.0));
+        marks.push(Mark::Detail(bounds));
         let m = w.max(h).max(1700);
         let dims = ((1700 * w / m).max(1) as u32, (1700 * h / m).max(1) as u32);
         let rgb = if fresh.rgb.dimensions() == dims {
@@ -548,7 +548,29 @@ pub(crate) fn watch_guide(
         };
         Some(png(rgb)?)
     } else {
-        marks.push(Mark::Ring(center));
+        let mut tail_y = y + if y > 0.5 { -0.12 } else { 0.12 };
+        tail_y = tail_y.clamp(0.05, 0.95);
+        if l * wf >= 69. && l >= 1. - r {
+            marks.push(Mark::Arrow(
+                [(l - 84. / wf).max(0.03), tail_y],
+                [l - 15. / wf, y],
+            ));
+        } else if (1. - r) * wf >= 69. {
+            marks.push(Mark::Arrow(
+                [(r + 84. / wf).min(0.97), tail_y],
+                [r + 15. / wf, y],
+            ));
+        } else if t * hf >= 69. {
+            marks.push(Mark::Arrow(
+                [x, (t - 76. / hf).max(0.03)],
+                [x, t - 16. / hf],
+            ));
+        } else if (1. - b) * hf >= 69. {
+            marks.push(Mark::Arrow(
+                [x, (b + 76. / hf).min(0.97)],
+                [x, b + 16. / hf],
+            ));
+        }
         None
     };
     let shot = Snapshot {

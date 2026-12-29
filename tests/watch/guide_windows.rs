@@ -101,6 +101,18 @@ fn stream_guide_win32() {
         assert_eq!(unsafe { GetForegroundWindow() }, HWND(win.handle as _));
         let (display, pixels) = composited(&src.rgb);
         assert!(pixels > 180);
+        let [l, t, r, b] = bounds;
+        let w = src.rgb.width() as f32;
+        let h = src.rgb.height() as f32;
+        // The overlay must not cover the characters it points to.
+        for y in (t * h).round() as u32..(b * h).round() as u32 {
+            for x in (l * w).round() as u32..(r * w).round() as u32 {
+                assert_eq!(display.get_pixel(x, y), src.rgb.get_pixel(x, y));
+            }
+        }
+        if name == "zoom" {
+            assert!(pixels > 14_500);
+        }
         src.rgb
             .save(out.join(format!("guide-{name}-before.png")))
             .unwrap();

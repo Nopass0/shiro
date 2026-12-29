@@ -199,7 +199,7 @@ impl Watch {
             ui.add_enabled_ui(ready,|ui|{
                 if key(ui,"Где цель",false){request=Some(Action::Say);}
                 if key(ui,"Стрелка на окне",false){request=Some(Action::Arrow);}
-                if key(ui,"Лупа 2×",false){request=Some(Action::Zoom);}
+                if key(ui,"Увеличить",false){request=Some(Action::Zoom);}
             }).response.on_hover_text("Стрелка и лупа откроют выбранное окно на переднем плане. Клика не будет. По голосу они работают в уже открытом окне.");
             ui.checkbox(&mut self.auto_say,"Озвучивать").on_hover_text("Один раз за просмотр при включённом голосе. Ши́ро скажет, где рамка. Содержимое окна останется на экране.");
         });

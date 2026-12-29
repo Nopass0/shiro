@@ -13,6 +13,8 @@ pub enum Mark {
     Arrow(Point, Point),
     Text(Point, String),
     Lens(Point, f32),
+    #[cfg(any(test, windows))]
+    Detail([f32; 4]),
 }
 
 // Only an explicit show can create a layer. A capture holds this gate until it
@@ -108,6 +110,69 @@ mod layout {
         Ok(rgb)
     }
 
+    #[derive(Debug, Clone, Copy)]
+    pub(super) struct Detail {
+        pub dst: [i32; 4],
+        pub src: [i32; 4],
+        pub zoom: f32,
+    }
+    // Try a full 2x inset, then trade magnification for the *entire*
+    // caption. Never place the inset over the rectangle it explains.
+    pub(super) fn detail(b: [f32; 4], w: i32, h: i32, dpi: f32) -> Option<Detail> {
+        if !(72..=16384).contains(&w)
+            || !(72..=16384).contains(&h)
+            || !(1.0..=2.5).contains(&dpi)
+            || !b.iter().all(|x| (0.0..=1.0).contains(x))
+            || b[0] >= b[2]
+            || b[1] >= b[3]
+        {
+            return None;
+        }
+        let px = |n: f32| (n * dpi).ceil() as i32;
+        let at = |p: f32, d: i32| (p * d as f32).round() as i32;
+        let gap = px(11.);
+        let [l, t, r, b] = [
+            (at(b[0], w) - px(6.)).max(0),
+            (at(b[1], h) - px(5.)).max(0),
+            (at(b[2], w) + px(6.)).min(w),
+            (at(b[3], h) + px(5.)).min(h),
+        ];
+        let src = [l, t, r, b];
+        let (sw, sh) = (r - l, b - t);
+        let (cx, cy) = ((l + r) / 2, (t + b) / 2);
+        if sw <= 0 || sh <= 0 {
+            return None;
+        }
+        for zoom in [2.0_f32, 1.8, 1.6, 1.4, 1.2] {
+            let (dw, dh) = (
+                (sw as f32 * zoom).ceil() as i32,
+                (sh as f32 * zoom).ceil() as i32,
+            );
+            if dw > px(640.) || dh > px(256.) || dw + 2 * gap > w || dh + 2 * gap > h {
+                continue;
+            }
+            let x = (cx - dw / 2).clamp(gap, w - gap - dw);
+            let y = (cy - dh / 2).clamp(gap, h - gap - dh);
+            let space = px(20.);
+            for (left, top) in [
+                (x, b + space),
+                (x, t - space - dh),
+                (r + space, y),
+                (l - space - dw, y),
+            ] {
+                let (right, bottom) = (left + dw, top + dh);
+                if left >= gap && top >= gap && right <= w - gap && bottom <= h - gap {
+                    return Some(Detail {
+                        dst: [left, top, right, bottom],
+                        src,
+                        zoom,
+                    });
+                }
+            }
+        }
+        None
+    }
+
     impl Frame {
         pub fn new(shot: &Snapshot, marks: &[Mark], ttl: u64) -> Result<Self, String> {
             let [l, t, r, b] = shot.win.rect;
@@ -142,6 +207,11 @@ mod layout {
                             && valid_text(text)
                             && w >= 60
                             && h >= 30
+                    }
+                    Mark::Detail(bounds) => {
+                        let ok = !lens && detail(*bounds, w, h, 1.).is_some();
+                        lens = true;
+                        ok
                     }
                     Mark::Lens(p, zoom) => {
                         let ok =
@@ -191,6 +261,22 @@ mod layout {
                     }
                     Mark::Text(p, _) => extend(*p, 332, 72),
                     Mark::Lens(p, _) => extend(*p, 176, 176),
+                    Mark::Detail(bounds) => {
+                        let Detail {
+                            dst: [x, y, u, v], ..
+                        } = detail(*bounds, self.width, self.height, dpi)
+                            .ok_or("Недостаточно места, чтобы показать надпись целиком.")?;
+                        for (i, j) in [(x, y), (u, v)] {
+                            extend(
+                                [
+                                    i as f32 / (self.width - 1) as f32,
+                                    j as f32 / (self.height - 1) as f32,
+                                ],
+                                8,
+                                8,
+                            );
+                        }
+                    }
                 }
             }
             if (r - l) * (b - t) > 10_000_000 {
@@ -727,6 +813,48 @@ mod native {
             Ok(())
         }
 
+        unsafe fn detail(
+            &mut self,
+            bounds: [f32; 4],
+            frame: &Frame,
+            left: i32,
+            top: i32,
+        ) -> Result<(), String> {
+            let image = frame.pixels.as_ref().ok_or(BUSY)?;
+            let zoom = super::layout::detail(
+                bounds,
+                frame.width,
+                frame.height,
+                self.unit / self.sample as f32,
+            )
+            .ok_or(BUSY)?;
+            let [l, t, r, b] = zoom.dst;
+            let [sx, sy, ex, ey] = zoom.src;
+            let x0 = (l - left) * self.sample;
+            let y0 = (t - top) * self.sample;
+            let x1 = (r - left) * self.sample;
+            let y1 = (b - top) * self.sample;
+            if x0 < 0 || y0 < 0 || x1 >= self.w || y1 >= self.h || !GdiFlush().as_bool() {
+                return Err(BUSY.into());
+            }
+            let step = 1. / (zoom.zoom * self.sample as f32);
+            let (iw, ih) = (image.width(), image.height());
+            let dst = std::slice::from_raw_parts_mut(self.bits, (self.w * self.h) as usize);
+            for y in y0..y1 {
+                let v = (sy as f32 + (y - y0) as f32 * step).min((ey - 1) as f32);
+                let v = ((v * ih as f32 / frame.height as f32) as u32).min(ih - 1);
+                for x in x0..x1 {
+                    let u = (sx as f32 + (x - x0) as f32 * step).min((ex - 1) as f32);
+                    let u = ((u * iw as f32 / frame.width as f32) as u32).min(iw - 1);
+                    let [red, green, blue] = image.get_pixel(u, v).0;
+                    dst[(y * self.w + x) as usize] = u32::from_le_bytes([blue, green, red, 255]);
+                }
+            }
+            let corners =
+                [(x0, y0), (x1, y0), (x1, y1), (x0, y1), (x0, y0)].map(|(x, y)| POINT { x, y });
+            self.path(&corners, MINT)
+        }
+
         unsafe fn lens(
             &mut self,
             p: POINT,
@@ -791,6 +919,7 @@ mod native {
                     Mark::Arrow(a, b) => self.arrow(point(*a), point(*b))?,
                     Mark::Text(p, s) => self.label(point(*p), s)?,
                     Mark::Lens(p, zoom) => self.lens(point(*p), *p, *zoom, frame)?,
+                    Mark::Detail(bounds) => self.detail(*bounds, frame, left, top)?,
                 }
             }
             if !GdiFlush().as_bool() {
@@ -869,6 +998,36 @@ mod tests {
     use base64::{engine::general_purpose::STANDARD, Engine};
     use image::{ImageFormat, Rgb, RgbImage};
     use std::{io::Cursor, time::Duration};
+
+    #[test]
+    fn label_detail_contains_both_edges_without_hiding_the_source() {
+        for dpi in [1., 1.25, 1.5, 2., 2.5] {
+            for l in [0., 0.08, 0.4, 0.66, 0.82] {
+                for t in [0., 0.06, 0.43, 0.84, 0.9] {
+                    let q = [l, t, l + 0.16, t + 0.072];
+                    let region = layout::detail(q, 690, 430, dpi).unwrap();
+                    let [x, y, u, v] = region.dst;
+                    let [a, b, c, d] = region.src;
+                    assert!(a <= (l * 690.).round() as i32 && c >= (q[2] * 690.).round() as i32);
+                    assert!(b <= (t * 430.).round() as i32 && d >= (q[3] * 430.).round() as i32);
+                    assert!(x > 0 && y > 0 && u < 690 && v < 430);
+                    assert!(u < a || x > c || y > d || v < b);
+                    assert!((u - x) as f32 >= (c - a) as f32 * region.zoom);
+                    assert!((v - y) as f32 >= (d - b) as f32 * region.zoom);
+                }
+            }
+        }
+        assert!(layout::detail([0., 0., 1., 1.], 690, 430, 1.).is_none());
+        assert!(layout::detail([0., 0., 0.2, f32::NAN], 690, 430, 1.).is_none());
+        let mut shot = shot();
+        shot.pixels = Some(picture(512, 320));
+        let mark = Mark::Detail([0.56, 0.3, 0.72, 0.37]);
+        assert!(Frame::new(&shot, std::slice::from_ref(&mark), 1400)
+            .unwrap()
+            .crop(1.5)
+            .is_ok());
+        assert!(Frame::new(&shot, &[mark, Mark::Lens([0.3, 0.4], 2.)], 1000).is_err());
+    }
 
     pub(super) fn shot() -> Snapshot {
         Snapshot {
