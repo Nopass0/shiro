@@ -24,7 +24,7 @@ import numpy as np
 from bench.window_list import ROOT, ListFixture, millis, selected
 from bench.window_names_search import Search
 
-LOCK = ROOT / "reports/window-names-replay-freeze.json"
+LOCK = ROOT / "reports/window-names-port-freeze.json"
 WEIGHT = ROOT / "models/window_names.onnx"
 FACES = ("Arial", "Tahoma", "Times New Roman", "Calibri", "Segoe UI", "Consolas")
 SCENARIOS = (
@@ -43,6 +43,7 @@ FILES = (
     "bench/window_names.py",
     "bench/window_names.c",
     "bench/window_names_read.py",
+    "shira/window_names_read.py",
     "bench/window_names_search.py",
     "bench/window_names_cases.py",
     "bench/window_names_grid.py",

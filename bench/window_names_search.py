@@ -6,14 +6,12 @@ frames and explicit wheel callbacks. It has no input or OS access.
 
 from __future__ import annotations
 
-import re
 from collections import Counter, defaultdict
 from dataclasses import dataclass
 from pathlib import Path
 
 import numpy as np
 
-from bench.window_names_read import Names
 from shira.quick_ocr import check
 from shira.window_compare import headings
 from shira.window_list import (
@@ -26,32 +24,9 @@ from shira.window_list import (
     signature,
     spans,
 )
+from shira.window_names_read import HEADERS, Names, confirm_number, mode, parse
 from shira.window_numbers import Numbers
 from shira.window_units import CaptionReader
-
-ASK = re.compile(r"([a-z]{3,16}|[а-яё]{3,16}) ([0-9]{3,8})(?: \| ([0-9]{2,8}))?")
-HEADERS = (("document", "number", "folder"), ("документ", "номер", "папка"))
-
-
-def parse(value):
-    match = (
-        ASK.fullmatch(value.strip().lower())
-        if isinstance(value, str) and len(value) < 48
-        else None
-    )
-    if not match:
-        raise Unclear("query")
-    return match.groups()
-
-
-def mode(readings, minimum=0.7):
-    if not readings:
-        return ""
-    counts = Counter(word for word, score in readings if word and score >= minimum)
-    if not counts:
-        return ""
-    token, n = counts.most_common(1)[0]
-    return token if n * 2 > len(readings) else ""
 
 
 def read_names(gray, boxes, caption, small, lang, cancel):
@@ -80,29 +55,6 @@ def read_names(gray, boxes, caption, small, lang, cancel):
         # decide the accent. Require agreement on the rest of the spelling.
         normalized = word.replace("ё", "е")
         yield word if word and normalized == old else ""
-
-
-def confirm_number(gray, box, target, caption, numbers, cancel):
-    # A blurred glyph near the decision boundary can be consistent at a
-    # nearby size. Collect two strong readings from the number verifier.
-    # Never hide a conflicting result by repeatedly resizing.
-    raw = caption._read(gray, [box], cancel, height=22)[0]
-    if raw[0] != target or not target.isdigit():
-        raise Unclear("numeric conflict")
-    if raw[1] < 0.90:
-        for height in (18, 26):
-            [(word, p)] = caption._read(gray, [box], cancel, height=height)
-            if word != target or p < 0.90:
-                raise Unclear("numeric review")
-    votes = 0
-    for heights in ((19, 22, 25), (18, 26)):
-        for word, p in numbers.read(gray, [box], cancel, heights)[0]:
-            if word and word != target:
-                raise Unclear("numeric conflict")
-            votes += int(word == target and p >= 0.70)
-        if votes >= 2:
-            return
-    raise Unclear("numeric review")
 
 
 @dataclass
