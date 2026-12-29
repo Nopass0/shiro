@@ -32,10 +32,42 @@ def replace_one(source, pattern, replacement):
     return source.replace(pattern, replacement)
 
 
-def source():
+def source(*, fresh=False):
     if lock() != json.loads(LOCK.read_bytes()):
-        raise ValueError("First spelling experiment changed")
+        raise ValueError("Frozen spelling control changed")
     s = (ROOT / "bench/window_names.c").read_text(encoding="utf8")
+    if fresh:
+        # These names are used only in the compiled evaluator, never in OCR.
+        names = (
+            ("Объём", "Объем"),
+            ("Request", "Reqest"),
+            ("Налог", "Налогг"),
+            ("Service", "Serivce"),
+            ("Договор", "Договр"),
+            ("Voucher", "Voucheu"),
+            ("Справка", "Справко"),
+            ("Summary", "Sumrnary"),
+            ("Платёж", "Платеж"),
+            ("Export", "Exprot"),
+            ("Взнос", "Взносс"),
+            ("Shipment", "Shipnent"),
+        )
+        offset = s.index('{{L"Реестр"')
+        end = s.index("};", offset)
+        words = "{" + ", ".join('{L"' + a + '", L"' + b + '"}' for a, b in names) + "}"
+        s = s[:offset] + words + s[end:]
+        s = replace_one(s, "0x38d419e1u", "0x35548f29u")
+        s = replace_one(
+            s,
+            "scale = index % 4 < 2 ? 100 : 125;",
+            "scale = (index + index / 12) % 2 ? 125 : 100;",
+        )
+        s = replace_one(
+            s,
+            "int w = 535 + pick(49), h = 474 + pick(40)",
+            "int w = 550 + pick(51), h = 502 + pick(39)",
+        )
+        return s
     s = replace_one(s, "0x2bac4185u", "0x8ded0503u")
     s = replace_one(
         s,
@@ -45,7 +77,7 @@ def source():
     return s
 
 
-def build(directory):
+def build(directory, *, fresh=False):
     cc = shutil.which("x86_64-w64-mingw32-gcc")
     if not cc and os.name == "nt":
         cc = shutil.which("gcc")
@@ -53,7 +85,7 @@ def build(directory):
         raise RuntimeError("MinGW x64 compiler required")
     exe = directory / "lists.exe"
     path = directory / "fixture.c"
-    path.write_text(source(), encoding="utf8", newline="\n")
+    path.write_text(source(fresh=fresh), encoding="utf8", newline="\n")
     subprocess.run(
         [
             cc,

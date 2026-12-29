@@ -276,11 +276,16 @@ class Search:
             self.stats.reason = str(ex)
             return None
 
+    read_names = staticmethod(read_names)
+
+    def layout(self, gray, length, cancel):
+        return Layout.detect(gray, self.caption, length, cancel)
+
     def search(self, initial, request, move, cancel):
         word, number, folder = request
         stats = self.stats
         gray = pixels(initial)
-        layout = Layout.detect(gray, self.caption, len(number), cancel)
+        layout = self.layout(gray, len(number), cancel)
         if word.isascii() != (layout.language == 0):
             raise Unclear("writing system")
         top = signature(gray[: layout.top])
@@ -380,7 +385,7 @@ class Search:
             sig = signature(row[1 : layout.pitch, : boxes[0][2]])
             if sig not in evidence:
                 evidence[sig] = next(
-                    read_names(
+                    self.read_names(
                         row,
                         boxes[:1],
                         self.caption,
@@ -417,7 +422,9 @@ class Search:
         gray = pixels(frame)
         box = layout.box(i, 0)
         fresh = next(
-            read_names(gray, [box], self.caption, self.names, layout.language, cancel)
+            self.read_names(
+                gray, [box], self.caption, self.names, layout.language, cancel
+            )
         )
         if fresh != word:
             raise Unclear("name changed")

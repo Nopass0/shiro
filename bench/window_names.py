@@ -24,7 +24,7 @@ import numpy as np
 from bench.window_list import ROOT, ListFixture, millis, selected
 from bench.window_names_search import Search
 
-LOCK = ROOT / "reports/window-names-freeze.json"
+LOCK = ROOT / "reports/window-names-replay-freeze.json"
 WEIGHT = ROOT / "models/window_names.onnx"
 FACES = ("Arial", "Tahoma", "Times New Roman", "Calibri", "Segoe UI", "Consolas")
 SCENARIOS = (
@@ -44,6 +44,9 @@ FILES = (
     "bench/window_names.c",
     "bench/window_names_read.py",
     "bench/window_names_search.py",
+    "bench/window_names_cases.py",
+    "bench/window_names_grid.py",
+    "tests/test_window_names_grid.py",
     "bench/window_list.py",
     "bench/window_list.c",
     "bench/window_win32.c",
@@ -60,6 +63,7 @@ FILES = (
     "models/window_caption.onnx",
     "models/window_numbers.onnx",
     "models/window_names.onnx",
+    "models/window_table.onnx",
 )
 
 
@@ -102,14 +106,20 @@ def build(folder):
     return exe
 
 
-def tasks(split):
+def tasks(split, *, fresh=False):
     # Both spellings are requested, so success cannot be achieved by always
     # preferring a dictionary spelling. The reader sees no condition number.
     for i in range(24):
         n = 115 if split == "dev" else 145 + i * 29 % 79
+        if fresh:
+            n = 173 + i * 37 % 93
         for kind in range(len(SCENARIOS)):
             if split == "test" or kind in (0, 3) or i % 4 == kind % 4:
                 yield i, n, kind
+    if fresh:
+        for i in range(6):
+            yield 24 + i, 1024, 3 if i % 2 else 0
+        return
     yield 24, 310 if split == "dev" else 1024, 0
     yield 25, 315 if split == "dev" else 1024, 3
 
@@ -259,17 +269,27 @@ def failures(report):
     return result
 
 
-def run(split):
+def run(split, *, grid=False, fresh=False):
     cv2.setNumThreads(1)
     rows = []
+    reader = Search
+    if grid:
+        from bench.window_names_grid import GridSearch
+
+        reader = GridSearch
     readers = {
-        "caption": Search(ROOT / "models"),
-        "dual": Search(ROOT / "models", token_model=WEIGHT),
+        "caption": reader(ROOT / "models"),
+        "dual": reader(ROOT / "models", token_model=WEIGHT),
     }
     with tempfile.TemporaryDirectory() as name:
-        fixture = ListFixture(build(Path(name)))
+        if fresh:
+            from bench.window_names_cases import build as new_fixture
+
+            fixture = ListFixture(new_fixture(Path(name), fresh=True))
+        else:
+            fixture = ListFixture(build(Path(name)))
         try:
-            for ordinal, case in enumerate(tasks(split)):
+            for ordinal, case in enumerate(tasks(split, fresh=fresh)):
                 for key in (
                     ("caption", "dual") if ordinal % 2 == 0 else ("dual", "caption")
                 ):
@@ -296,6 +316,8 @@ def run(split):
     return {
         "renderer": "native Win32" if os.name == "nt" else "Wine",
         "split": split,
+        "grid": grid,
+        "fresh": fresh,
         "font_mapping": fonts,
         "paired": paired(rows),
         **stats,
@@ -309,7 +331,17 @@ def main():
     p.add_argument("mode", choices=["dev", "freeze", "test"])
     p.add_argument("report", type=Path, nargs="?")
     p.add_argument("--aggregate", action="store_true")
+    p.add_argument(
+        "--grid",
+        action="store_true",
+        help="Use pixel-aligned rows and the table number reader",
+    )
+    p.add_argument(
+        "--fresh", action="store_true", help="Independent synthetic names and seeds"
+    )
     args = p.parse_args()
+    if args.fresh and args.mode != "test":
+        p.error("Fresh lists are held out for test")
     hashes = lock()
     if args.mode == "freeze":
         with LOCK.open("x", encoding="utf8", newline="\n") as f:
@@ -319,7 +351,7 @@ def main():
         raise RuntimeError("Frozen reader, weights or challenge changed")
     if not args.report or args.report.exists():
         p.error("Provide a new report path")
-    result = run(args.mode)
+    result = run(args.mode, grid=args.grid, fresh=args.fresh)
     result["sha256"] = sha256(
         json.dumps(hashes, sort_keys=True).encode("ascii")
     ).hexdigest()

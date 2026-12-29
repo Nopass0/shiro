@@ -102,16 +102,21 @@ jobs:
 
       - name: Check spelling and folder ambiguity on local list rasters
         if: inputs.names && !inputs.names_dev
-        run: python -B -m pytest -q tests/test_window_names.py
-      - name: Exercise paired search and selection inside the private control
+        run: python -B -m pytest -q tests/test_window_names.py tests/test_window_names_grid.py tests/test_window_list.py
+      - name: Exercise independent spellings, folders and 1024 row lists
         if: inputs.names && !inputs.names_dev
-        run: python -B -u -m bench.window_names test staging/names/report.json --aggregate
+        run: python -B -u -m bench.window_names test staging/names/fresh.json --grid --fresh --aggregate
+      - name: Replay the earlier pairs with pixel-aligned row boundaries
+        if: always() && inputs.names && !inputs.names_dev && !cancelled()
+        run: python -B -u -m bench.window_names test staging/names/replay.json --grid --aggregate
       - name: Save only aggregate scores without prompts or frames
         if: always() && inputs.names && !inputs.names_dev
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         with:
           name: window-names
-          path: staging/names/report.json
+          path: |
+            staging/names/fresh.json
+            staging/names/replay.json
           if-no-files-found: warn
           retention-days: 2
 
