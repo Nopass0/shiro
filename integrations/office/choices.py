@@ -7,6 +7,7 @@ import json
 import re
 import struct
 import sys
+from collections import Counter
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -24,6 +25,7 @@ class Caption:
     label: str
     confidence: float
     variants: tuple = ()
+    checked: bool = False
 
 
 def squares(gray):
@@ -157,11 +159,11 @@ class Reader:
                     start += sample.shape[1]
                 readings = self.a.read(combined, local) + self.b.read(combined, local)
                 full = [primary[i], secondary[i], *readings]
+                counts = Counter(
+                    Word.parse(word).look for word, score in full if score >= 0.77
+                )
                 for word, confidence in full:
-                    agreements = sum(
-                        Word.parse(v).look == Word.parse(word).look and score >= 0.77
-                        for v, score in full
-                    )
+                    agreements = counts[Word.parse(word).look]
                     if agreements >= 2 and confidence >= 0.83:
                         extras[i].append((word, confidence))
         output = []
@@ -192,8 +194,12 @@ POSITIVE = {
     "добавь",
     "включи",
     "покажи",
+    "выбираю",
+    "хочу",
     "дай",
     "нужны",
+    "нужен",
+    "нужна",
     "нужно",
     "требуется",
     "требуются",
@@ -246,9 +252,6 @@ ACTIONS = {
     "включать",
     "выбирать",
     "надо",
-    "нужна",
-    "нужен",
-    "берем",
     "рассматривай",
     "стоит",
     "оставляй",
@@ -382,6 +385,8 @@ def context(codes, indices):
         for c in seq:
             if c in (5,):
                 continue
+            if c == 7:  # точка, «а», «но» завершают смысловую часть
+                break
             kept.append(c)
         return kept
 
@@ -515,6 +520,11 @@ class Policy:
                         choices[i] = c.variants[k]
             if threshold > role > 1 - threshold:
                 return reject("uncertain")
+            # Две одинаковые подписи с разными номерами не конкурируют.
+            digits = Word.parse(query).digit
+            for i, (observed, _) in enumerate(choices):
+                if Word.parse(observed).digit != digits:
+                    row[i] = 0
             order = np.argsort(-row)
             j = int(order[0])
             if role <= 1 - threshold:
@@ -524,8 +534,6 @@ class Policy:
                 return reject("missing")
             if len(order) > 1 and row[order[1]] >= 0.50:
                 return reject("ambiguous")
-            if Word.parse(choices[j][0]).digit != Word.parse(query).digit:
-                return reject("missing")
             if j in used:
                 continue
             used.add(j)
@@ -545,8 +553,47 @@ class Policy:
 
 class Choice:
     def __init__(self, root=Path("models")):
-        self.reader = Reader(root)
-        self.policy = Policy(root / "office_choice.npz")
+        self.root = Path(root)
+        self.reader = None
+        self.address = None
+        if all(
+            (self.root / name).is_file()
+            for name in ("window_caption.onnx", "window_box.npz")
+        ):
+            from shira.window_address import WindowAddress
+
+            self.address = WindowAddress(self.root)
+        self.policy = Policy(self.root / "office_choice.npz")
+
+    def scan(self, frame):
+        if self.address is None:
+            raise RuntimeError(
+                "Для повторного чтения состояния нужны веса распознавания флажков."
+            )
+        return [
+            Caption(
+                *entry.point, entry.text, entry.confidence, checked=bool(entry.checked)
+            )
+            for entry in self.address.scan(frame)
+            if entry.checked is not None
+        ]
+
+    def choose(self, frame, command):
+        if self.address is not None:
+            candidates = self.scan(frame)
+            result = self.policy.choose(candidates, command)
+            if any(c.checked for c in candidates):
+                return {"reason": "query", "hits": []}
+            if result["reason"] not in ("missing", "empty"):
+                return result
+        # Обратная совместимость со сборками без распознавания состояний
+        # и резервное чтение области без отметок в окне сверки.
+        if self.reader is None:
+            self.reader = Reader(self.root)
+        result = self.policy.choose(self.reader.scan(frame), command)
+        if result["reason"] == "missing":
+            result = self.policy.choose(self.reader.scan(frame, recheck=True), command)
+        return result
 
     def __call__(self, png, command):
         if not (
@@ -565,10 +612,7 @@ class Choice:
         )
         if im is None:
             raise ValueError("image")
-        result = self.policy.choose(self.reader.scan(im), command)
-        if result["reason"] == "missing":
-            result = self.policy.choose(self.reader.scan(im, recheck=True), command)
-        return result
+        return self.choose(im, command)
 
 
 def main():

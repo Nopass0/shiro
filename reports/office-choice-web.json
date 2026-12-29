@@ -1,5 +1,5 @@
 {
-  "training_report": "office-choice-training.json",
+  "training_report": "office-choice-training-v1.json",
   "sha256": "114d181a3ebd5c7e75f06a5e403f86e127278b25555343afb5179aa352b36200",
   "clock": "Linux, taskset -c 3, один поток ONNX. PNG → решение, без запуска процесса, рендера и проверки DOM.",
   "runs": {

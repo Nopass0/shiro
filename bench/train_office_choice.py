@@ -123,6 +123,46 @@ TEMPLATES = (
     "P a, b и c, но не x",
     "P a J b J c",
     "P a и b, x не N",
+    "a P",
+    "a P, x не N",
+    "a P и b P",
+    "a и b P, но x не N",
+    "не N x, а a P",
+    "не N x, только a",
+    "x не N, a P",
+    "x не N, a и b P",
+    "x не N. a P",
+    "не N x, а a и b P",
+    "не N x и y. a P",
+    "x E. a P",
+    "x E. Только a",
+    "не N x и y",
+    "x и y не N",
+    "P a, без x и y",
+    "без x и y, только a",
+    "мне a, x E",
+    "не N x. a и b P",
+    "P a, но x и y не N",
+    "P a. x и y E",
+    "P a, не N x, b P",
+    "P a. Только b, E x",
+    "сначала E x, потом P a",
+    "сначала P a, потом b",
+    "a и b, x не N",
+    "a и b, x E",
+    "a и b, не N x",
+    "a и b, но E x",
+    "a и b, c P",
+    "a, b и c P",
+    "a, b и c без x",
+    "a J b",
+    "a J b, x не N",
+    "a, b и c, x E",
+    "a, b и c, x не N",
+    "a и b. E x",
+    "a и b P. E x",
+    "a и b P. E x и y",
+    "a и b P. x E",
 )
 DEV_TEMPLATES = (
     "мне нужны a J b",
@@ -135,6 +175,12 @@ DEV_TEMPLATES = (
     "P a J b, но не N x",
     "P a и b. x E",
     "P a, x не N, P b",
+    "a P, а x не N",
+    "x не N. Но a и b P",
+    "P a. x и y не N",
+    "не N x, а a P и b P",
+    "a и b P. x не N",
+    "без x и y, пожалуйста P a",
 )
 
 
@@ -190,7 +236,12 @@ def pair_data(seed, n, test):
         features.append(pair(a, b))
         labels.append(True)
         r = rng.random()
-        if r < 0.2 and not test:
+        if r < 0.075:
+            core, other_end = a.split()[0], b.split()[0]
+            left = rng.randrange(8)
+            right = (left + rng.randint(1, 9)) % 10
+            a, b = f"{core} {left}", f"{other_end} {right}"
+        elif r < 0.2 and not test:
             a, b = rng.choice(HARD)
         elif r < 0.45:
             b = rng.choice(other)
@@ -256,8 +307,9 @@ def main():
     result = {"seed": a.seed, "epochs": a.epochs, "optimizer": "ShiraStep", "lr": 0.005}
     weights = {}
     for tag, fn in [("role", role_data), ("pair", pair_data)]:
+        torch.manual_seed(a.seed + int(tag == "pair"))
         data, metrics = fit(
-            fn(a.seed, 4200, False), fn(a.seed + 1, 700, True), a.epochs, tag
+            fn(a.seed, 6400, False), fn(a.seed + 1, 700, True), a.epochs, tag
         )
         print(tag, metrics["progress"][-1], flush=True)
         weights.update(data)

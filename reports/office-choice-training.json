@@ -4,186 +4,186 @@
   "optimizer": "ShiraStep",
   "lr": 0.005,
   "role": {
-    "train": 10635,
+    "train": 16832,
     "progress": [
       {
         "epoch": 1,
-        "correct": 1887,
-        "confident": 1670,
-        "n": 1887,
+        "correct": 1938,
+        "confident": 1900,
+        "n": 1938,
         "fp": 0
       },
       {
         "epoch": 2,
-        "correct": 1887,
-        "confident": 1670,
-        "n": 1887,
+        "correct": 1938,
+        "confident": 1938,
+        "n": 1938,
         "fp": 0
       },
       {
         "epoch": 3,
-        "correct": 1887,
-        "confident": 1731,
-        "n": 1887,
+        "correct": 1938,
+        "confident": 1938,
+        "n": 1938,
         "fp": 0
       },
       {
         "epoch": 4,
-        "correct": 1887,
-        "confident": 1820,
-        "n": 1887,
+        "correct": 1938,
+        "confident": 1938,
+        "n": 1938,
         "fp": 0
       },
       {
         "epoch": 5,
-        "correct": 1887,
-        "confident": 1887,
-        "n": 1887,
+        "correct": 1938,
+        "confident": 1938,
+        "n": 1938,
         "fp": 0
       },
       {
         "epoch": 6,
-        "correct": 1887,
-        "confident": 1887,
-        "n": 1887,
+        "correct": 1938,
+        "confident": 1938,
+        "n": 1938,
         "fp": 0
       },
       {
         "epoch": 7,
-        "correct": 1887,
-        "confident": 1887,
-        "n": 1887,
+        "correct": 1938,
+        "confident": 1938,
+        "n": 1938,
         "fp": 0
       },
       {
         "epoch": 8,
-        "correct": 1887,
-        "confident": 1887,
-        "n": 1887,
+        "correct": 1938,
+        "confident": 1938,
+        "n": 1938,
         "fp": 0
       },
       {
         "epoch": 9,
-        "correct": 1887,
-        "confident": 1887,
-        "n": 1887,
+        "correct": 1938,
+        "confident": 1938,
+        "n": 1938,
         "fp": 0
       },
       {
         "epoch": 10,
-        "correct": 1887,
-        "confident": 1887,
-        "n": 1887,
+        "correct": 1938,
+        "confident": 1938,
+        "n": 1938,
         "fp": 0
       },
       {
         "epoch": 11,
-        "correct": 1887,
-        "confident": 1887,
-        "n": 1887,
+        "correct": 1938,
+        "confident": 1938,
+        "n": 1938,
         "fp": 0
       },
       {
         "epoch": 12,
-        "correct": 1887,
-        "confident": 1887,
-        "n": 1887,
+        "correct": 1938,
+        "confident": 1938,
+        "n": 1938,
         "fp": 0
       }
     ],
     "parameters": 5825
   },
   "pair": {
-    "train": 8400,
+    "train": 12800,
     "progress": [
       {
         "epoch": 1,
-        "correct": 1349,
-        "confident": 921,
+        "correct": 1348,
+        "confident": 1047,
         "n": 1400,
         "fp": 0
       },
       {
         "epoch": 2,
-        "correct": 1363,
-        "confident": 1244,
+        "correct": 1372,
+        "confident": 1243,
         "n": 1400,
         "fp": 0
       },
       {
         "epoch": 3,
-        "correct": 1363,
-        "confident": 1304,
+        "correct": 1354,
+        "confident": 1327,
         "n": 1400,
         "fp": 0
       },
       {
         "epoch": 4,
-        "correct": 1382,
-        "confident": 1317,
+        "correct": 1389,
+        "confident": 1321,
         "n": 1400,
         "fp": 0
       },
       {
         "epoch": 5,
-        "correct": 1368,
-        "confident": 1312,
+        "correct": 1370,
+        "confident": 1335,
         "n": 1400,
         "fp": 0
       },
       {
         "epoch": 6,
         "correct": 1392,
-        "confident": 1310,
+        "confident": 1328,
         "n": 1400,
         "fp": 0
       },
       {
         "epoch": 7,
-        "correct": 1374,
-        "confident": 1320,
+        "correct": 1394,
+        "confident": 1336,
         "n": 1400,
         "fp": 0
       },
       {
         "epoch": 8,
-        "correct": 1379,
-        "confident": 1323,
+        "correct": 1374,
+        "confident": 1336,
         "n": 1400,
         "fp": 0
       },
       {
         "epoch": 9,
-        "correct": 1378,
-        "confident": 1323,
+        "correct": 1393,
+        "confident": 1343,
         "n": 1400,
         "fp": 0
       },
       {
         "epoch": 10,
-        "correct": 1391,
+        "correct": 1374,
         "confident": 1340,
         "n": 1400,
-        "fp": 1
+        "fp": 0
       },
       {
         "epoch": 11,
-        "correct": 1380,
-        "confident": 1334,
+        "correct": 1393,
+        "confident": 1349,
         "n": 1400,
         "fp": 0
       },
       {
         "epoch": 12,
-        "correct": 1379,
-        "confident": 1334,
+        "correct": 1393,
+        "confident": 1345,
         "n": 1400,
-        "fp": 1
+        "fp": 0
       }
     ],
     "parameters": 641
   },
-  "sha256": "114d181a3ebd5c7e75f06a5e403f86e127278b25555343afb5179aa352b36200",
-  "seconds": 10.039,
+  "sha256": "f2f0c374229c2576c6d92e0bbc547cb898d70dc3a9081ff3c38760d252a720f9",
+  "seconds": 9.745,
   "torch": "2.8.0+cpu"
 }

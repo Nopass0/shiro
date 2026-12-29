@@ -26,6 +26,7 @@ RUNTIME = (
     "integrations/office/desktop.py",
     "integrations/office/totals.py",
     "integrations/office/choices.py",
+    "integrations/office/review.py",
     "models/office_choice.npz",
     "integrations/office/pipe.py",
     "integrations/office/pixels.py",
