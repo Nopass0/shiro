@@ -31,6 +31,7 @@ class DeskLink:
         self.emit = emit
         self.work = None
         self.policy = None
+        self.office_values = None
         self.gate = threading.Condition()
         self.jobs = deque()
         self.running = False
@@ -89,6 +90,25 @@ class DeskLink:
         from .work_policy import WorkPolicy
 
         op = obj["op"]
+        if op == "office_plan":
+            from .office_request import Clarify, load, plan
+
+            if (
+                self.work is not None
+                or cancel()
+                or set(obj) != {"cmd", "seq", "op", "seed", "text"}
+                or obj["cmd"] != "deskwork"
+            ):
+                raise ValueError("office_plan")
+            if self.office_values is None:
+                self.office_values = load(self.models)
+            try:
+                target = plan(obj["text"], obj["seed"], self.office_values)
+            except Clarify as question:
+                return {"error": str(question)}
+            if cancel():
+                raise ValueError("cancel")
+            return {"office_plan": target}
         if op == "scenarios":
             return {"scenarios": scenarios()}
         if op == "close":

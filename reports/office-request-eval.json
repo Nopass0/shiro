@@ -1,0 +1,29 @@
+{
+  "sha256": "47c788c6ed0ef6f317aa80ac980ddd8b694e4cb424e034cfe765f05afe0ac960",
+  "seed": 20963844,
+  "results": {
+    "typed": {
+      "total": 448,
+      "proposed_correct": 448,
+      "proposed_wrong": 0,
+      "abstained": 0
+    },
+    "transcript": {
+      "total": 448,
+      "proposed_correct": 448,
+      "proposed_wrong": 0,
+      "abstained": 0
+    },
+    "unsupported": {
+      "total": 192,
+      "proposed_correct": 0,
+      "proposed_wrong": 0,
+      "abstained": 192
+    }
+  },
+  "parse_ms": {
+    "median": 0.559,
+    "p95": 1.776
+  },
+  "scope": "Synthetic Russian requests and punctuation-free text, no microphone or file access."
+}
