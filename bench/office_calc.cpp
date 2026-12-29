@@ -7,6 +7,9 @@
 #endif
 #include <fcntl.h>
 #include <io.h>
+#include <windows.h>
+#include <ole2.h>
+#undef DELETE
 #endif
 #include <cassert>
 #define LOK_USE_UNSTABLE_API 1
@@ -62,9 +65,9 @@ static BOOL CALLBACK owned_windows(HWND handle, LPARAM ref) {
 }
 
 static void progress(int event, const char *, void *) {
-    static std::atomic<int> left{12};
+    static std::atomic<int> left{40};
     if (left.fetch_sub(1) > 0) {
-        std::fprintf(stderr, "calc: callback %d\n", event);
+        std::fprintf(stderr, "calc: callback %d on thread %lu\n", event, GetCurrentThreadId());
         std::fflush(stderr);
     }
 }
@@ -81,6 +84,24 @@ static void monitor() {
 }
 
 static std::function<bool()> receive;
+static bool has_command() {
+    DWORD available = 0;
+    if (!PeekNamedPipe(GetStdHandle(STD_INPUT_HANDLE), nullptr, 0, nullptr, &available, nullptr))
+        std::_Exit(2);
+    return available > 0;
+}
+
+static void pump() {
+    // Получаем только сообщения текущего потока служебного процесса.
+    for (int i = 0; i < 128; ++i) {
+        MSG msg{};
+        if (!PeekMessageW(&msg, nullptr, 0, 0, PM_REMOVE)) break;
+        if (msg.message == WM_QUIT) std::_Exit(2);
+        TranslateMessage(&msg);
+        DispatchMessageW(&msg);
+    }
+}
+
 static void CALLBACK tick(HWND, UINT, UINT_PTR, DWORD) {
     // Только сообщения текущего процесса. Из-за вложенных циклов диспетчер
     // может повторно вызвать таймер во время открытия документа.
@@ -88,10 +109,7 @@ static void CALLBACK tick(HWND, UINT, UINT_PTR, DWORD) {
     if (busy) return;
     busy = true;
     try {
-        DWORD available = 0;
-        if (!PeekNamedPipe(GetStdHandle(STD_INPUT_HANDLE), nullptr, 0, nullptr, &available, nullptr))
-            std::_Exit(2);
-        if (available && !receive()) std::_Exit(0);
+        if (has_command() && !receive()) std::_Exit(0);
     } catch (const std::exception &error) {
         std::fprintf(stderr, "calc: %s\n", error.what());
         std::_Exit(2);
@@ -258,13 +276,50 @@ static void run(const char *program) {
         return true;
     };
 #ifdef _WIN32
-    if (std::getenv("SAL_LOK_OPTIONS")) {
-        marker("start integrated loop");
+    std::string loop = std::getenv("SHIRO_CALC_LOOP") ? std::getenv("SHIRO_CALC_LOOP") : "";
+    if (loop == "direct") {
+        marker("start private message pump");
+        // InitVCL выполнен в текущем потоке. События обрабатываются тут же.
+        for (;;) {
+            pump();
+            if (has_command()) {
+                if (!command_once()) std::_Exit(0);
+            } else {
+                MsgWaitForMultipleObjects(0, nullptr, FALSE, 5, QS_ALLINPUT);
+            }
+        }
+    }
+    if (loop == "poll") {
+        marker("start callback loop");
         receive = command_once;
-        require(SetTimer(nullptr, 0, 10, tick) != 0);
+        HWND hwnd = CreateWindowExW(0, L"STATIC", L"", 0, 0, 0, 0, 0, HWND_MESSAGE,
+                                     nullptr, GetModuleHandleW(nullptr), nullptr);
+        require(hwnd && SetTimer(hwnd, 1, 10, tick));
         office->pClass->runLoop(office.get(),
-            [](void *, int) -> int { return 0; }, [](void *) {}, nullptr);
-        throw std::runtime_error("Calc loop ended.");
+            [](void *, int) -> int {
+                tick(nullptr, 0, 0, 0);
+                Sleep(2);
+                return 0;
+            }, [](void *) {}, nullptr);
+        marker("callback loop ended");
+        std::_Exit(2);
+    }
+    if (loop == "worker") {
+        marker("start command thread");
+        std::thread worker([&]() {
+            OleInitialize(nullptr);
+            try {
+                while (command_once()) {}
+                std::_Exit(0);
+            } catch (...) {
+                marker("command thread error");
+                std::_Exit(2);
+            }
+        });
+        for (;;) {
+            pump();
+            MsgWaitForMultipleObjects(0, nullptr, FALSE, 5, QS_ALLINPUT);
+        }
     }
 #endif
     marker("standard loop");
@@ -281,6 +336,7 @@ int main(int argc, char **argv) {
 #ifdef _WIN32
         require(_setmode(_fileno(stdin), _O_BINARY) != -1);
         require(_setmode(_fileno(stdout), _O_BINARY) != -1);
+        OleInitialize(nullptr);
         SetErrorMode(SEM_FAILCRITICALERRORS | SEM_NOGPFAULTERRORBOX | SEM_NOOPENFILEERRORBOX);
         require(SetDefaultDllDirectories(LOAD_LIBRARY_SEARCH_SYSTEM32 | LOAD_LIBRARY_SEARCH_USER_DIRS));
         require(AddDllDirectory(argv[1]) != nullptr);

@@ -1,4 +1,4 @@
-"""Изолированная проверка двух режимов цикла событий LibreOfficeKit Windows."""
+"""Изолированная проверка режимов цикла событий LibreOfficeKit Windows."""
 
 from __future__ import annotations
 
@@ -62,7 +62,7 @@ def main():
     root.mkdir(exist_ok=False, parents=True)
     results = {}
     os.environ["SHIRO_CALC_TRACE"] = "1"
-    for mode in ("standard", "integrated"):
+    for mode in ("direct", "worker", "poll"):
         print(f"Проверка диспетчера {mode}", flush=True)
         os.environ["SHIRO_CALC_LOOP"] = mode
         report = probe(
@@ -75,6 +75,8 @@ def main():
             json.dumps(results, indent=2) + "\n", encoding="utf8"
         )
         print(json.dumps(report, ensure_ascii=False), flush=True)
+        if report["typed"]:
+            break
     choice = max(
         results,
         key=lambda name: tuple(

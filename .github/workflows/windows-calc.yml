@@ -45,7 +45,12 @@ jobs:
       - name: Validate the official MSI and headers, extract to temporary storage
         shell: pwsh
         run: ./bench/office_calc_prepare.ps1
-      - name: Check document loading and keyboard events in two private Calc processes
+      - name: Verify a separate XLSX to CSV export through the installed converter
+        id: conversion
+        continue-on-error: true
+        shell: pwsh
+        run: python -B -u -m bench.office_calc_export --program "$env:CALC_PROGRAM" --out staging/calc/export.json
+      - name: Check document loading and keyboard events in private Calc processes
         shell: pwsh
         run: python -B -u -m bench.office_calc_probe
       - name: Collect labelled examples from separate training books
@@ -72,3 +77,7 @@ jobs:
             staging/calc/**/*.xlsx
           retention-days: 2
           if-no-files-found: warn
+      - name: Require independent conversion check
+        if: steps.conversion.outcome == 'failure'
+        shell: pwsh
+        run: throw 'The independent XLSX to CSV export did not match.'

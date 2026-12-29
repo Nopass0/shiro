@@ -62,7 +62,7 @@ def build(directory, headers):
             "-I",
             str(headers),
             str(source),
-            *(["-static", "-municode", "-luser32"] if windows else ["-ldl"]),
+            *(["-static", "-municode", "-luser32", "-lole32"] if windows else ["-ldl"]),
             "-o",
             str(dest),
         ],
@@ -104,7 +104,7 @@ class Calc:
         self.process.stdin.flush()
 
     def read(self, count):
-        stop = time.monotonic() + (35 if os.name == "nt" else 180)
+        stop = time.monotonic() + (55 if os.name == "nt" else 180)
         buffer = bytearray()
         stream = self.process.stdout.fileno()
         while len(buffer) < count:
@@ -205,7 +205,9 @@ def isolated(program, headers):
     )
     if not any((program / name).is_file() for name in names):
         raise ValueError("Укажи каталог program установленной LibreOffice.")
-    with tempfile.TemporaryDirectory(prefix="office-calc-") as directory:
+    with tempfile.TemporaryDirectory(
+        prefix="office-calc-", ignore_cleanup_errors=os.name == "nt"
+    ) as directory:
         root = Path(directory).resolve()
         exe = build(root, headers)
         env = {
@@ -237,8 +239,10 @@ def isolated(program, headers):
                 "OMP_NUM_THREADS": "1",
                 "SAL_DISABLESKIA": "1",
             }
-            if os.environ.get("SHIRO_CALC_LOOP") == "integrated":
+            mode = os.environ.get("SHIRO_CALC_LOOP", "standard")
+            if mode in ("direct", "poll"):
                 env["SAL_LOK_OPTIONS"] = "unipoll"
+            env["SHIRO_CALC_LOOP"] = mode
             if os.environ.get("SHIRO_CALC_TRACE") == "1":
                 env["SHIRO_CALC_TRACE"] = "1"
         with subprocess.Popen(
@@ -265,6 +269,19 @@ def isolated(program, headers):
                     except (OSError, subprocess.TimeoutExpired):
                         process.kill()
                         process.wait(timeout=10)
+                if os.name == "nt":
+                    print(
+                        f"Код выхода процесса Calc {process.wait(timeout=5)}.",
+                        flush=True,
+                    )
+                    # Небольшая задержка после освобождения образа Win32 или
+                    # проверки антивирусом. Ошибка удаления не скроет причину.
+                    for _ in range(20):
+                        try:
+                            exe.unlink(missing_ok=True)
+                            break
+                        except PermissionError:
+                            time.sleep(0.1)
 
 
 def patch(book, addresses, order=(0, 1, 2, 3), bold_from=None):
