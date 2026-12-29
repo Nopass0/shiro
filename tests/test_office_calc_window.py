@@ -203,3 +203,14 @@ def test_selection_only_normalizes_single_light_pixel_at_right_border():
     assert not np.array_equal(
         view.page(old, stabilize=True), view.page(clicked, stabilize=True)
     )
+
+
+def test_win32_frame_spread_is_total_bgr_standard_deviation():
+    from bench.office_calc_window import spread
+
+    assert spread(np.zeros((600, 900, 3), np.uint8)) == 0
+    for image in (
+        np.asarray([[[0, 255, 0]]], np.uint8),
+        np.arange(22200, dtype=np.uint8).reshape(74, 100, 3),
+    ):
+        assert np.isclose(spread(image), image.std(), atol=1e-8, rtol=0)

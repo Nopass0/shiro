@@ -106,6 +106,13 @@ def find_probe(frame):
     return answers[0]
 
 
+def spread(image):
+    # Общая дисперсия по BGR через дисперсии каналов. Не строим
+    # временный массив float64 размером со снимок.
+    means, sigmas = cv2.meanStdDev(image)
+    return float(np.sqrt(np.mean(sigmas**2) + np.var(means)))
+
+
 class Deadline:
     """Общий срок и срок отдельного вызова на случай блокировки ReadFile."""
 
@@ -195,7 +202,7 @@ class Window(Calc):
 
     def frame(self):
         image, ok = self.capture(self.method)
-        if not ok or image.std() < 3:
+        if not ok or spread(image) < 3:
             raise RuntimeError("Не удалось получить пиксели Calc.")
         return image
 
@@ -328,10 +335,11 @@ def probe(app, folder, log):
     for method in (0, 1):
         image, flag = app.capture(method)
         snapshot(folder, f"method-{method}.png", image)
+        std = spread(image)
         log["captures"].append(
-            {"flag": flag, "std": round(float(image.std()), 3), "shape": image.shape}
+            {"flag": flag, "std": round(std, 3), "shape": image.shape}
         )
-        if flag and image.std() >= 3:
+        if flag and std >= 3:
             candidates.append(method)
     if not candidates:
         raise RuntimeError("Клиентская область пуста в обоих режимах PrintWindow.")
