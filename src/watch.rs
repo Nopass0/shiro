@@ -1,6 +1,7 @@
 //! A private, explicitly started RGB feed from one selected window. One
 //! native capture at a time, one unresolved OCR request, one click per F10.
 //! The worker returns observations only. It has no access to input APIs.
+mod form;
 pub(crate) mod frame;
 pub(crate) mod practice;
 mod route;
@@ -13,6 +14,7 @@ use crate::{
 };
 use base64::{engine::general_purpose::STANDARD, Engine};
 use egui::{Context, TextureHandle};
+use form::FormRole;
 use frame::{Answer, Frame, Hit};
 use serde_json::{json, Value};
 use std::{
@@ -78,6 +80,7 @@ struct Session {
     win: Target,
     goal: String,
     hint: bool,
+    form: Option<FormRole>,
     transfer: bool,
     selected: Option<practice::Selection>,
     latest: Option<Arc<Frame>>,
@@ -101,6 +104,7 @@ impl Session {
             win,
             goal,
             hint: false,
+            form: None,
             transfer: false,
             selected: None,
             latest: None,
@@ -121,15 +125,16 @@ impl Session {
     fn recheck(&mut self, fresh: Arc<Frame>) {
         // A preflight veto guarantees that no input was dispatched. Keep
         // only the selected window and label, not the old authorization.
-        let (hint, transfer) = (self.hint, self.transfer);
+        let (hint, form, transfer) = (self.hint, self.form, self.transfer);
         *self = Self::new(self.win.clone(), self.goal.clone());
         self.hint = hint;
+        self.form = form;
         self.transfer = transfer;
         self.rechecked = true;
         self.next(fresh);
     }
     fn manual(&self) -> bool {
-        self.hint || (practice::open(&self.goal) && self.selected.is_none())
+        self.hint || self.form.is_some() || (practice::open(&self.goal) && self.selected.is_none())
     }
     fn next(&mut self, image: Arc<Frame>) {
         self.capture = None;
@@ -148,7 +153,7 @@ impl Session {
                 }
             }
         }
-        if self.transfer && !identical {
+        if (self.transfer || self.form.is_some()) && !identical {
             if let Some(query) = self.pending.as_mut() {
                 if !query.image.unchanged_client(&image) {
                     query.invalidated = true;
@@ -193,7 +198,7 @@ impl Session {
         self.latest = Some(image);
     }
     fn matches(&self, original: &Frame, current: &Frame, bounds: Option<frame::Bounds>) -> bool {
-        if self.transfer {
+        if self.transfer || self.form.is_some() {
             original.unchanged_client(current)
         } else {
             original.same(current, bounds)
@@ -220,6 +225,9 @@ impl Session {
             "target":self.goal,"repeat":true,"width":img.rgb.width(),"height":img.rgb.height()});
         if self.hint {
             packet["hint"] = Value::Bool(true);
+            if let Some(role) = self.form {
+                packet["target"] = Value::String(role.instruction(&self.goal));
+            }
         }
         packet["rgb"] = Value::String(STANDARD.encode(img.rgb.as_raw()));
         self.pending = Some(Request {
@@ -243,7 +251,14 @@ impl Session {
             return Err("Защищённые данные. Продолжи самостоятельно.".into());
         }
         let mut answer = if self.hint {
-            Answer::hint(v, &request.image)
+            if self.form.is_some_and(|role| {
+                v["label"].as_str() != Some(self.goal.as_str())
+                    || !v["source"].as_str().is_some_and(|name| role.accepts(name))
+            }) {
+                Answer::Absent
+            } else {
+                Answer::hint(v, &request.image)
+            }
         } else {
             Answer::read(v, &self.goal, &request.image)
         };
@@ -309,6 +324,7 @@ pub struct Watch {
     permit: bool,
     query: String,
     hint: bool,
+    form: Option<FormRole>,
     route: Option<route::Route>,
     // F8 only identifies the intended window for this one transfer.
     // Reading the window still requires the explicit start button.
@@ -374,7 +390,9 @@ impl Watch {
         if !self.open || !self.permit || self.active() {
             return;
         }
-        if self.awaiting_selection(&win) {
+        if self.awaiting_selection(&win)
+            || (self.form.is_some() && (!self.hint || self.route.is_some()))
+        {
             self.permit = false;
             return;
         }
@@ -387,8 +405,12 @@ impl Watch {
             self.permit = false;
             return;
         };
-        if (frame::forbidden(&goal) && !practice::open(&goal)) || frame::private_context(&win.title)
-        {
+        let form = self.form;
+        let forbidden = form.map_or_else(
+            || frame::forbidden(&goal) && !practice::open(&goal),
+            |role| !role.valid(&goal),
+        );
+        if forbidden || frame::private_context(&win.title) {
             self.finish(None, "Эту цель оставлю тебе. Кадры не запрашивались.");
             return;
         }
@@ -402,6 +424,7 @@ impl Watch {
         });
         let mut session = Session::new(win, goal);
         session.hint = self.hint && self.route.is_none();
+        session.form = form;
         session.transfer = self
             .route
             .as_ref()
@@ -433,6 +456,7 @@ impl Watch {
         self.open = false;
         self.query.clear();
         self.hint = false;
+        self.form = None;
         self.route = None;
         self.forget = true;
     }
@@ -738,3 +762,7 @@ mod tests;
 #[cfg(all(test, windows))]
 #[path = "../tests/watch/transfer_windows.rs"]
 mod transfer_windows;
+
+#[cfg(test)]
+#[path = "../tests/watch/form.rs"]
+mod form_tests;

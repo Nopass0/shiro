@@ -466,6 +466,15 @@ impl Answer {
             Some("control-select") => "Стрелка списка",
             Some("control-check") => "Флажок",
             Some("control-radio") => "Переключатель",
+            Some("paper-amount") => "Сумма",
+            Some("paper-text") => "Надпись",
+            Some("paper-edit") => "Поле ввода",
+            Some("paper-select") => "Стрелка списка",
+            Some("paper-button") => "Кнопка",
+            Some("paper-check-on") => "Флажок установлен",
+            Some("paper-check-off") => "Флажок снят",
+            Some("paper-radio-on") => "Выбрано",
+            Some("paper-radio-off") => "Не выбрано",
             _ => return Self::Absent,
         };
         let Some(score) = value["confidence"]
@@ -484,6 +493,9 @@ impl Answer {
     }
     pub fn read(value: &Value, goal: &str, frame: &Frame) -> Self {
         if value["hint"] == true
+            || value["source"]
+                .as_str()
+                .is_some_and(|s| s.starts_with("paper-"))
             || matches!(
                 value["source"].as_str(),
                 Some(

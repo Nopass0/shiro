@@ -24,6 +24,20 @@ from .skills import dangerous, printable
 FILE_END = re.compile(r"""\.[^\W\d_][\w]{0,9}["'»”’]?$""", re.UNICODE)
 
 
+FORM_ROLES = {
+    "сумма": "amount",
+    "надпись": "text",
+    "поле": "edit",
+    "список": "select",
+    "флажок": "check",
+    "переключатель": "radio",
+    "кнопка": "button",
+}
+# Rust supplies this prefix only in the dedicated read-only form mode.
+# A malformed form query must not fall through to fuzzy matching.
+FORM_HINT = re.compile(r'На форме ([а-я]+) «([^«»"]{1,96})»', re.IGNORECASE)
+
+
 def literal(text):
     """Do not fold punctuation or digits between two otherwise similar names."""
     return " ".join(text.casefold().split())
@@ -308,6 +322,7 @@ class Watch:
         self.controls = None
         self.choices = None
         self.localized = None
+        self.paper = None
         self.accurate = accurate
         self.ranker = ReadTarget(models / "read_target.npz")
         small = models / "display.onnx"
@@ -326,6 +341,50 @@ class Watch:
         self.index.clear()
         self.stream = None
         self.last = None
+
+    def form_hint(self, frame, target, cancel):
+        result = verdict("На форме нет однозначного совпадения.")
+        result["hint"] = True
+        match = FORM_HINT.fullmatch(target)
+        if not match or not self.index.complete:
+            return result
+        kind = FORM_ROLES.get(match[1].lower())
+        label = match[2]
+        if not kind or label != label.strip() or FILE_END.search(label):
+            return result
+        if dangerous(label) or LOGIN.search(normalized(label)):
+            self.reset()
+            return verdict("Эту операцию оставлю тебе.", protected=True)
+        if self.paper is None:
+            from .window_paper import WindowPaper
+
+            self.paper = WindowPaper(self.models)
+        found = self.paper.locate(frame, [(kind, label)], cancel=cancel)[0]
+        check(cancel)
+        if found is None:
+            return result
+        source = "paper-" + kind
+        if kind in ("check", "radio"):
+            if found.checked is None:
+                return result
+            source += "-on" if found.checked else "-off"
+        box = found.box
+        if kind == "select":
+            h, w = frame.shape[:2]
+            l, t, r, b = box
+            box = (
+                max(0.0, l - 2 / w),
+                max(0.0, t - 2 / h),
+                min(1.0, r + 2 / w),
+                min(1.0, b + 2 / h),
+            )
+        result = verdict(
+            "Подсказка на форме. Нажатие отключено.",
+            target=label,
+            item=(*box, label, found.confidence),
+        )
+        result.update(hint=True, source=source)
+        return result
 
     def locate(self, frame, stream, target, cancel=lambda: False, *, hint=False):
         if (
@@ -362,6 +421,11 @@ class Watch:
             return verdict(
                 "Похоже на закрытые данные. Проверь окно вручную.", protected=True
             )
+        if hint and query.startswith("на форме "):
+            result = self.form_hint(frame, target, cancel)
+            if not result["protected"]:
+                self.last = (digest, time.monotonic(), result)
+            return dict(result)
         if hint:
             if self.pointer is None:
                 from .window_point import WindowPoint

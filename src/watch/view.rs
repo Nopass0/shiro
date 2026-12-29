@@ -376,6 +376,82 @@ impl route::Route {
 }
 
 impl Watch {
+    fn single_query(&mut self, ui: &mut Ui) {
+        let previous = (self.hint, self.form);
+        ui.horizontal_wrapped(|ui| {
+            if ui.selectable_label(!self.hint, "Точная надпись").clicked() {
+                self.hint = false;
+                self.form = None;
+            }
+            if ui
+                .selectable_label(self.hint && self.form.is_none(), "По описанию")
+                .clicked()
+            {
+                self.hint = true;
+                self.form = None;
+            }
+            if ui
+                .selectable_label(self.form.is_some(), "На форме")
+                .clicked()
+            {
+                self.hint = true;
+                self.form.get_or_insert(FormRole::Amount);
+            }
+        });
+        let example = if let Some(mut role) = self.form {
+            ui.horizontal_wrapped(|ui| {
+                for option in FormRole::ALL {
+                    ui.selectable_value(&mut role, option, option.item());
+                }
+            });
+            self.form = Some(role);
+            ui.label(text(
+                if role == FormRole::Amount {
+                    "Введи сумму с копейками. Укажи валюту, если она видна рядом."
+                } else {
+                    "Введи полную надпись. Подсвечу совпадение выбранного типа."
+                },
+                14.,
+                INK,
+            ));
+            role.example()
+        } else if self.hint {
+            ui.label(text(
+                "Опиши поле, подпись или значок. Подсвечу вероятное место в окне.",
+                14.,
+                INK,
+            ));
+            "Например, поле поиска"
+        } else {
+            ui.label(text(
+                "Введи точную надпись на кнопке. Буду искать её на свежих кадрах выбранного окна.",
+                14.,
+                INK,
+            ));
+            "Например, Каталог"
+        };
+        if previous != (self.hint, self.form) {
+            self.permit = false;
+            self.note.clear();
+        }
+        if ui
+            .add(
+                TextEdit::singleline(&mut self.query)
+                    .id(Id::new(SEARCH))
+                    .char_limit(96)
+                    .desired_width(f32::INFINITY)
+                    .hint_text(example),
+            )
+            .changed()
+        {
+            self.permit = false;
+        }
+        if !self.query.trim().is_empty()
+            && self.form.is_some_and(|role| !role.valid(self.query.trim()))
+        {
+            ui.label(text(format!("Проверь запрос. {example}"), 13., AMBER));
+        }
+    }
     pub fn ui(
         &mut self,
         ui: &mut Ui,
@@ -453,25 +529,13 @@ impl Watch {
                         return;
                     }
                 } else {
-                    ui.horizontal_wrapped(|ui|{
-                        let old=self.hint;
-                        ui.selectable_value(&mut self.hint,false,"Точная надпись");
-                        ui.selectable_value(&mut self.hint,true,"По описанию");
-                        if self.hint!=old {self.permit=false; self.note.clear();}
-                    });
-                    ui.label(text(if self.hint {
-                        "Опиши поле, подпись или значок. Подсвечу вероятное место в окне."
-                    }else{"Введи точную надпись на кнопке. Буду искать её на свежих кадрах выбранного окна."},14.,INK));
-                    if ui.add(TextEdit::singleline(&mut self.query).id(Id::new(SEARCH))
-                        .char_limit(96).desired_width(f32::INFINITY).hint_text(if self.hint{"Например, поле поиска"}else{"Например, Каталог"})).changed() {
-                        self.permit=false;
-                    }
+                    self.single_query(ui);
                 }
                 ui.checkbox(&mut self.permit,if routed {
                     "Разрешить кадры этого окна до конца маршрута или остановки"
                 }else{"Разрешить кадры этого окна на один просмотр"});
                 ui.label(text("Кадры обрабатываются локально. Изображение не сохраняется. F9 остановит поток.",13.,MUTE));
-                ui.add_enabled_ui(ready && self.permit && (routed || frame::valid_query(self.query.trim())),|ui| {
+                ui.add_enabled_ui(ready && self.permit && (routed || self.form.map_or_else(||frame::valid_query(self.query.trim()), |role| role.valid(self.query.trim()))),|ui| {
                     go=primary(ui,"Начать просмотр");
                 });
                 if !ready {ui.label(text("Жду готовности локального движка.",13.,AMBER));}
@@ -497,6 +561,7 @@ impl Watch {
             self.finish(worker, "Поток остановлен.");
         } else if switch {
             self.hint = false;
+            self.form = None;
             self.chosen_for_step = None;
             self.permit = false;
             self.query.clear();

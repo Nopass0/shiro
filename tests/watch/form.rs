@@ -1,0 +1,357 @@
+//! Form-only hints are not candidates for an exact-label click.
+use super::*;
+use image::{Rgb, RgbImage};
+use std::{
+    env, fs,
+    path::PathBuf,
+    process::Command,
+    time::{SystemTime, UNIX_EPOCH},
+};
+
+fn selected() -> Target {
+    Target {
+        handle: 128,
+        pid: 1188,
+        title: "Тестовый документ".into(),
+        app: "paper.exe".into(),
+        class: "ShiroPaper".into(),
+        rect: [0, 0, 960, 540],
+    }
+}
+fn start(role: FormRole, label: &str) -> Watch {
+    let mut app = Watch::default();
+    app.open = true;
+    app.permit = true;
+    app.query = label.into();
+    app.hint = true;
+    app.form = Some(role);
+    app.begin(selected(), &Context::default());
+    app
+}
+fn pixels(rgb: RgbImage) -> Arc<Frame> {
+    let (w, h) = rgb.dimensions();
+    Arc::new(Frame::new(rgb, [0, 0, w, h], Instant::now()).unwrap())
+}
+fn sample() -> Arc<Frame> {
+    pixels(RgbImage::from_pixel(400, 240, Rgb([200, 210, 220])))
+}
+fn answer(source: &str) -> Value {
+    json!({"hint":true, "found":true, "safe":false, "protected":false, "unique":false,
+           "source":source, "label":"1 482,00", "bbox":[0.4,0.48,0.6,0.54], "confidence":0.998})
+}
+
+#[test]
+fn visible_amount_is_only_a_preview() {
+    for good in [
+        "1 482,00",
+        "1\u{00a0}482.00 ₽",
+        "1\u{202f}000\u{202f}221,10",
+        "72,01",
+        "-80.00 $",
+        "+12.20",
+        "1234.23€",
+    ] {
+        assert!(FormRole::Amount.valid(good), "{good}");
+        assert!(frame::forbidden(good));
+        let mut app = start(FormRole::Amount, good);
+        let s = app.session.as_mut().unwrap();
+        assert!(s.manual() && s.hint && !s.transfer);
+        s.next(sample());
+        let request = s.request(TAG + 1, app.stream).unwrap();
+        assert_eq!(request["target"], format!("На форме сумма «{good}»"));
+        assert_eq!(request["hint"], true);
+        let mut result = answer("paper-amount");
+        result["label"] = json!(good);
+        s.receive(&result).unwrap();
+        assert!(matches!(
+            s.evidence.as_ref().unwrap().answer,
+            Answer::Hint(_, "Сумма", _)
+        ));
+        assert!(s.confirmation(Instant::now()).is_none());
+        app.approve(Instant::now(), None);
+        assert!(app.session.as_ref().unwrap().clicked.is_none());
+        assert!(app.note.contains("F10 отключён"));
+        app.reselect(None);
+        assert!(
+            !app.active() && !app.hint && app.form.is_none() && !app.permit && app.query.is_empty()
+        );
+    }
+    for bad in [
+        "12",
+        "12.0",
+        "1.003",
+        "1 2,34",
+        "3 00 000,45",
+        "05.04.2025",
+        "$1.00",
+        "1,20\n",
+        "1.22/2",
+        "Оплатить 1,00",
+        "1.22 «3»",
+        "abc",
+        "1,23.45",
+    ] {
+        assert!(!FormRole::Amount.valid(bad), "{bad}");
+    }
+    for bad in [
+        "Удалить",
+        "Отправить",
+        "Sign in",
+        "Пароль",
+        "Путь\\x",
+        "«Опасно»",
+    ] {
+        let app = start(FormRole::Button, bad);
+        assert!(!app.active() && !app.permit && app.lane.is_none(), "{bad}");
+    }
+}
+
+#[test]
+fn wrong_role_label_or_stale_form_never_reuses_a_hint() {
+    for change in ["role", "label", "pixel", "return", "reauthorize"] {
+        let mut app = start(FormRole::Amount, "1 482,00");
+        let s = app.session.as_mut().unwrap();
+        s.next(sample());
+        s.request(TAG + 2, app.stream).unwrap();
+        let mut event = answer("paper-amount");
+        match change {
+            "role" => event["source"] = json!("paper-text"),
+            "label" => event["label"] = json!("482,00"),
+            "return" | "pixel" => {
+                let mut altered = sample();
+                Arc::get_mut(&mut altered)
+                    .unwrap()
+                    .rgb
+                    .put_pixel(23, 29, Rgb([201, 210, 220]));
+                s.next(altered);
+                if change == "return" {
+                    s.next(sample());
+                }
+            }
+            _ => {}
+        }
+        s.receive(&event).unwrap();
+        if change == "reauthorize" {
+            assert!(s.evidence.as_ref().unwrap().answer.bounds().is_some());
+            let mut other = selected();
+            other.handle += 1;
+            app.tick(&Context::default(), None, Some(&other));
+            assert!(!app.active() && !app.permit && app.form.is_none());
+        } else {
+            assert!(s
+                .evidence
+                .as_ref()
+                .and_then(|p| p.answer.bounds())
+                .is_none());
+            assert!(s.confirmation(Instant::now()).is_none());
+        }
+    }
+}
+
+#[test]
+fn paper_sources_cannot_supply_exact_clicks() {
+    for source in [
+        "paper-edit",
+        "paper-select",
+        "paper-check-on",
+        "paper-check-off",
+        "paper-radio-on",
+        "paper-radio-off",
+        "paper-text",
+        "paper-button",
+        "paper-amount",
+        "paper-future",
+    ] {
+        let mut result = answer(source);
+        result["hint"] = json!(false);
+        result["safe"] = json!(true);
+        result["unique"] = json!(true);
+        result["label"] = json!("Уточнить");
+        assert!(matches!(
+            Answer::read(&result, "Уточнить", &sample()),
+            Answer::Blocked(_)
+        ));
+    }
+    let mut app = Watch::default();
+    app.open = true;
+    app.query = "1 482,00".into();
+    app.permit = true;
+    app.form = Some(FormRole::Amount);
+    app.begin(selected(), &Context::default());
+    assert!(!app.active());
+}
+
+#[test]
+#[ignore = "Development .venv + local models, a generated RGB frame only, no capture or input"]
+fn paper_preview_ipc() {
+    let now = SystemTime::now()
+        .duration_since(UNIX_EPOCH)
+        .unwrap()
+        .as_nanos();
+    let root = env::temp_dir().join(format!("Shiro-Form-{}-{now}", std::process::id()));
+    fs::create_dir(&root).unwrap();
+    let result = Command::new(env::current_exe().unwrap())
+        .args([
+            "--exact",
+            "watch::form_tests::paper_worker_child",
+            "--ignored",
+            "--test-threads=1",
+            "--nocapture",
+        ])
+        .env("LOCALAPPDATA", root.join("profile"))
+        .env("SHIRO_FORM_TEST", &root)
+        .status();
+    let complete = root.join("complete").is_file();
+    fs::remove_dir_all(root).unwrap();
+    assert!(result.unwrap().success() && complete);
+}
+
+#[test]
+#[ignore = "Only through paper_preview_ipc using a fresh profile"]
+fn paper_worker_child() {
+    let Some(folder) = env::var_os("SHIRO_FORM_TEST") else {
+        return;
+    };
+    let dir = PathBuf::from(folder);
+    let path = dir.join("profile");
+    assert!(dir
+        .file_name()
+        .unwrap()
+        .to_string_lossy()
+        .starts_with("Shiro-Form-"));
+    assert!(
+        dir.is_dir()
+            && !path.exists()
+            && PathBuf::from(env::var_os("LOCALAPPDATA").unwrap()) == path
+    );
+    let worker = Worker::open(
+        &env::current_dir().unwrap(),
+        false,
+        None,
+        Context::default(),
+    )
+    .unwrap();
+    let reply = |group: &str| {
+        let start = Instant::now();
+        loop {
+            let e = worker.rx.recv_timeout(Duration::from_secs(30)).unwrap();
+            assert!(
+                e["event"] != "exit"
+                    && e["event"] != "error"
+                    && start.elapsed() < Duration::from_secs(45)
+            );
+            if e["event"] == group {
+                return e;
+            }
+        }
+    };
+    reply("ready");
+    let data = image::load_from_memory(include_bytes!("../../data/window-paper/dev0.png"))
+        .unwrap()
+        .to_rgb8();
+    let cases = [
+        (FormRole::Amount, "1 482,00", Some(("Сумма", 332, 257))),
+        (FormRole::Amount, "482,00", None),
+        (FormRole::Edit, "Редактор", Some(("Поле ввода", 764, 225))),
+        (
+            FormRole::Select,
+            "Версия",
+            Some(("Стрелка списка", 931, 127)),
+        ),
+        (
+            FormRole::Check,
+            "Показать смету",
+            Some(("Флажок установлен", 407, 303)),
+        ),
+        (
+            FormRole::Check,
+            "Оставить пометки",
+            Some(("Флажок снят", 407, 347)),
+        ),
+        (FormRole::Radio, "Буклет", Some(("Не выбрано", 677, 302))),
+        (FormRole::Radio, "Плакат", Some(("Выбрано", 677, 346))),
+        (FormRole::Button, "К эскизу", Some(("Кнопка", 530, 428))),
+        (FormRole::Text, "Дело 837-Б", Some(("Надпись", 79, 224))),
+        (FormRole::Text, "Локальная копия", None),
+    ];
+    for (i, (role, goal, site)) in cases.into_iter().enumerate() {
+        let mut app = start(role, goal);
+        app.seq = TAG + i as u64 + 1;
+        app.stream = 100 + i as u64;
+        let s = app.session.as_mut().unwrap();
+        s.next(pixels(data.clone()));
+        let request = s.request(app.seq, app.stream).unwrap();
+        let start = Instant::now();
+        assert!(worker.send(request));
+        let e = reply("camera");
+        assert_eq!(e["seq"], app.seq);
+        assert!(
+            e["safe"] == false
+                && e["hint"] == true
+                && e.get("action").is_none()
+                && e.get("error").is_none()
+        );
+        app.receive(&e, Some(&worker));
+        let s = app.session.as_mut().unwrap();
+        let proof = s.evidence.as_mut().unwrap();
+        match (&proof.answer, site) {
+            (Answer::Hint(bounds, caption, _), Some((required, x, y))) => {
+                assert_eq!(*caption, required);
+                let [l, t, r, b] = proof.image.region(*bounds).unwrap();
+                assert!(l <= x && x < r && t <= y && y < b, "{i} [{l},{t},{r},{b}]");
+            }
+            (Answer::Absent, None) => {}
+            _ => panic!("case {i} returned the wrong evidence"),
+        }
+        eprintln!(
+            "case={} worker_ms={} reply_ms={}",
+            i + 1,
+            proof.ocr_ms,
+            start.elapsed().as_millis()
+        );
+        assert!(s.confirmation(Instant::now()).is_none());
+    }
+    drop(worker);
+    fs::write(dir.join("complete"), b"ok").unwrap();
+}
+
+#[test]
+fn form_selector_is_reachable_and_never_reuses_access() {
+    use crate::pages::layout_tests::{click, draw, fixture, text_rect};
+    use crate::Page;
+    let size = egui::vec2(892., 832.);
+    let (ctx, mut app) = fixture(Page::Desk);
+    app.state.target = Some(selected());
+    app.feed.open = true;
+    draw(&ctx, &mut app, size, vec![]);
+    let out = draw(&ctx, &mut app, size, vec![]);
+    app.feed.permit = true;
+    click(&ctx, &mut app, size, text_rect(&out, "На форме").center());
+    assert_eq!(app.feed.form, Some(FormRole::Amount));
+    assert!(app.feed.hint && !app.feed.permit);
+    for role in FormRole::ALL {
+        let out = draw(&ctx, &mut app, size, vec![]);
+        if app.feed.form != Some(role) {
+            app.feed.permit = true;
+            click(&ctx, &mut app, size, text_rect(&out, role.item()).center());
+        }
+        let out = draw(&ctx, &mut app, size, vec![]);
+        assert_eq!(app.feed.form, Some(role));
+        assert!(app.feed.hint && !app.feed.permit);
+        text_rect(&out, role.example());
+    }
+    let out = draw(&ctx, &mut app, size, vec![]);
+    app.feed.permit = true;
+    click(
+        &ctx,
+        &mut app,
+        size,
+        text_rect(&out, "Точная надпись").center(),
+    );
+    assert!(!app.feed.hint && !app.feed.permit && app.feed.form.is_none());
+    app.feed.form = Some(FormRole::Button);
+    app.feed.query = "Каталог".into();
+    app.feed.permit = true;
+    app.feed.begin(selected(), &ctx);
+    assert!(!app.feed.active() && !app.feed.permit);
+}

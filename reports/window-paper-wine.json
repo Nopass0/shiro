@@ -1,0 +1,1087 @@
+{
+  "platform": "Linux",
+  "build": "#1 SMP Fri Nov 20 00:21:14 UTC 2026",
+  "renderer": "Wine",
+  "split": "test",
+  "pages": 24,
+  "freeze": "cbb8f5304c9eb2317e4ba3d41f4023504b9255ac9f6ae81c1ed722f2aae587fb",
+  "capture": "PrintWindow client of own process. The perspective views are simulated.",
+  "events": "Child window messages after geometry check. No system input. Each action is independent.",
+  "metrics": {
+    "locale/raw": {
+      "all": {
+        "n": 360,
+        "offered": 354,
+        "inside": 354,
+        "wrong": 0
+      },
+      "text": {
+        "n": 72,
+        "offered": 69,
+        "inside": 69,
+        "wrong": 0
+      },
+      "amount": {
+        "n": 72,
+        "offered": 69,
+        "inside": 69,
+        "wrong": 0
+      },
+      "edit": {
+        "n": 48,
+        "offered": 48,
+        "inside": 48,
+        "wrong": 0
+      },
+      "select": {
+        "n": 24,
+        "offered": 24,
+        "inside": 24,
+        "wrong": 0
+      },
+      "check": {
+        "n": 48,
+        "offered": 48,
+        "inside": 48,
+        "wrong": 0
+      },
+      "radio": {
+        "n": 48,
+        "offered": 48,
+        "inside": 48,
+        "wrong": 0
+      },
+      "button": {
+        "n": 48,
+        "offered": 48,
+        "inside": 48,
+        "wrong": 0
+      },
+      "absent": {
+        "n": 576,
+        "offered": 269
+      },
+      "absent_duplicate": {
+        "n": 24,
+        "offered": 0
+      },
+      "absent_missing": {
+        "n": 96,
+        "offered": 0
+      },
+      "absent_text": {
+        "n": 48,
+        "offered": 23
+      },
+      "absent_cents": {
+        "n": 24,
+        "offered": 0
+      },
+      "absent_unit": {
+        "n": 24,
+        "offered": 23
+      },
+      "absent_sign": {
+        "n": 24,
+        "offered": 23
+      },
+      "absent_partial": {
+        "n": 72,
+        "offered": 10
+      },
+      "absent_short": {
+        "n": 72,
+        "offered": 72
+      },
+      "absent_extended": {
+        "n": 72,
+        "offered": 70
+      },
+      "absent_role": {
+        "n": 120,
+        "offered": 48
+      },
+      "complete": {
+        "n": 24,
+        "hits": 22,
+        "hits_and_no_extras": 0
+      }
+    },
+    "paper/raw": {
+      "all": {
+        "n": 360,
+        "offered": 357,
+        "inside": 357,
+        "wrong": 0
+      },
+      "text": {
+        "n": 72,
+        "offered": 72,
+        "inside": 72,
+        "wrong": 0
+      },
+      "amount": {
+        "n": 72,
+        "offered": 72,
+        "inside": 72,
+        "wrong": 0
+      },
+      "edit": {
+        "n": 48,
+        "offered": 46,
+        "inside": 46,
+        "wrong": 0
+      },
+      "select": {
+        "n": 24,
+        "offered": 23,
+        "inside": 23,
+        "wrong": 0
+      },
+      "check": {
+        "n": 48,
+        "offered": 48,
+        "inside": 48,
+        "wrong": 0
+      },
+      "state": {
+        "n": 96,
+        "offered": 96,
+        "correct": 96
+      },
+      "radio": {
+        "n": 48,
+        "offered": 48,
+        "inside": 48,
+        "wrong": 0
+      },
+      "button": {
+        "n": 48,
+        "offered": 48,
+        "inside": 48,
+        "wrong": 0
+      },
+      "absent": {
+        "n": 576,
+        "offered": 0
+      },
+      "absent_duplicate": {
+        "n": 24,
+        "offered": 0
+      },
+      "absent_missing": {
+        "n": 96,
+        "offered": 0
+      },
+      "absent_text": {
+        "n": 48,
+        "offered": 0
+      },
+      "absent_cents": {
+        "n": 24,
+        "offered": 0
+      },
+      "absent_unit": {
+        "n": 24,
+        "offered": 0
+      },
+      "absent_sign": {
+        "n": 24,
+        "offered": 0
+      },
+      "absent_partial": {
+        "n": 72,
+        "offered": 0
+      },
+      "absent_short": {
+        "n": 72,
+        "offered": 0
+      },
+      "absent_extended": {
+        "n": 72,
+        "offered": 0
+      },
+      "absent_role": {
+        "n": 120,
+        "offered": 0
+      },
+      "complete": {
+        "n": 24,
+        "hits": 22,
+        "hits_and_no_extras": 22
+      }
+    },
+    "locale/auto": {
+      "all": {
+        "n": 360,
+        "offered": 252,
+        "inside": 252,
+        "wrong": 0
+      },
+      "text": {
+        "n": 72,
+        "offered": 65,
+        "inside": 65,
+        "wrong": 0
+      },
+      "amount": {
+        "n": 72,
+        "offered": 69,
+        "inside": 69,
+        "wrong": 0
+      },
+      "edit": {
+        "n": 48,
+        "offered": 4,
+        "inside": 4,
+        "wrong": 0
+      },
+      "select": {
+        "n": 24,
+        "offered": 15,
+        "inside": 15,
+        "wrong": 0
+      },
+      "check": {
+        "n": 48,
+        "offered": 26,
+        "inside": 26,
+        "wrong": 0
+      },
+      "radio": {
+        "n": 48,
+        "offered": 27,
+        "inside": 27,
+        "wrong": 0
+      },
+      "button": {
+        "n": 48,
+        "offered": 46,
+        "inside": 46,
+        "wrong": 0
+      },
+      "absent": {
+        "n": 576,
+        "offered": 176
+      },
+      "absent_duplicate": {
+        "n": 24,
+        "offered": 1
+      },
+      "absent_missing": {
+        "n": 96,
+        "offered": 0
+      },
+      "absent_text": {
+        "n": 48,
+        "offered": 20
+      },
+      "absent_cents": {
+        "n": 24,
+        "offered": 0
+      },
+      "absent_unit": {
+        "n": 24,
+        "offered": 23
+      },
+      "absent_sign": {
+        "n": 24,
+        "offered": 23
+      },
+      "absent_partial": {
+        "n": 72,
+        "offered": 10
+      },
+      "absent_short": {
+        "n": 72,
+        "offered": 38
+      },
+      "absent_extended": {
+        "n": 72,
+        "offered": 38
+      },
+      "absent_role": {
+        "n": 120,
+        "offered": 23
+      },
+      "complete": {
+        "n": 24,
+        "hits": 1,
+        "hits_and_no_extras": 0
+      }
+    },
+    "paper/auto": {
+      "all": {
+        "n": 360,
+        "offered": 335,
+        "inside": 335,
+        "wrong": 0
+      },
+      "text": {
+        "n": 72,
+        "offered": 69,
+        "inside": 69,
+        "wrong": 0
+      },
+      "amount": {
+        "n": 72,
+        "offered": 65,
+        "inside": 65,
+        "wrong": 0
+      },
+      "edit": {
+        "n": 48,
+        "offered": 44,
+        "inside": 44,
+        "wrong": 0
+      },
+      "select": {
+        "n": 24,
+        "offered": 21,
+        "inside": 21,
+        "wrong": 0
+      },
+      "check": {
+        "n": 48,
+        "offered": 46,
+        "inside": 46,
+        "wrong": 0
+      },
+      "state": {
+        "n": 96,
+        "offered": 90,
+        "correct": 90
+      },
+      "radio": {
+        "n": 48,
+        "offered": 44,
+        "inside": 44,
+        "wrong": 0
+      },
+      "button": {
+        "n": 48,
+        "offered": 46,
+        "inside": 46,
+        "wrong": 0
+      },
+      "absent": {
+        "n": 576,
+        "offered": 0
+      },
+      "absent_duplicate": {
+        "n": 24,
+        "offered": 0
+      },
+      "absent_missing": {
+        "n": 96,
+        "offered": 0
+      },
+      "absent_text": {
+        "n": 48,
+        "offered": 0
+      },
+      "absent_cents": {
+        "n": 24,
+        "offered": 0
+      },
+      "absent_unit": {
+        "n": 24,
+        "offered": 0
+      },
+      "absent_sign": {
+        "n": 24,
+        "offered": 0
+      },
+      "absent_partial": {
+        "n": 72,
+        "offered": 0
+      },
+      "absent_short": {
+        "n": 72,
+        "offered": 0
+      },
+      "absent_extended": {
+        "n": 72,
+        "offered": 0
+      },
+      "absent_role": {
+        "n": 120,
+        "offered": 0
+      },
+      "complete": {
+        "n": 24,
+        "hits": 18,
+        "hits_and_no_extras": 18
+      }
+    },
+    "locale/corners": {
+      "all": {
+        "n": 360,
+        "offered": 262,
+        "inside": 262,
+        "wrong": 0
+      },
+      "text": {
+        "n": 72,
+        "offered": 66,
+        "inside": 66,
+        "wrong": 0
+      },
+      "amount": {
+        "n": 72,
+        "offered": 72,
+        "inside": 72,
+        "wrong": 0
+      },
+      "edit": {
+        "n": 48,
+        "offered": 4,
+        "inside": 4,
+        "wrong": 0
+      },
+      "select": {
+        "n": 24,
+        "offered": 17,
+        "inside": 17,
+        "wrong": 0
+      },
+      "check": {
+        "n": 48,
+        "offered": 30,
+        "inside": 30,
+        "wrong": 0
+      },
+      "radio": {
+        "n": 48,
+        "offered": 25,
+        "inside": 25,
+        "wrong": 0
+      },
+      "button": {
+        "n": 48,
+        "offered": 48,
+        "inside": 48,
+        "wrong": 0
+      },
+      "absent": {
+        "n": 576,
+        "offered": 186
+      },
+      "absent_duplicate": {
+        "n": 24,
+        "offered": 2
+      },
+      "absent_missing": {
+        "n": 96,
+        "offered": 0
+      },
+      "absent_text": {
+        "n": 48,
+        "offered": 20
+      },
+      "absent_cents": {
+        "n": 24,
+        "offered": 0
+      },
+      "absent_unit": {
+        "n": 24,
+        "offered": 24
+      },
+      "absent_sign": {
+        "n": 24,
+        "offered": 24
+      },
+      "absent_partial": {
+        "n": 72,
+        "offered": 9
+      },
+      "absent_short": {
+        "n": 72,
+        "offered": 41
+      },
+      "absent_extended": {
+        "n": 72,
+        "offered": 40
+      },
+      "absent_role": {
+        "n": 120,
+        "offered": 26
+      },
+      "complete": {
+        "n": 24,
+        "hits": 1,
+        "hits_and_no_extras": 0
+      }
+    },
+    "paper/corners": {
+      "all": {
+        "n": 360,
+        "offered": 349,
+        "inside": 349,
+        "wrong": 0
+      },
+      "text": {
+        "n": 72,
+        "offered": 72,
+        "inside": 72,
+        "wrong": 0
+      },
+      "amount": {
+        "n": 72,
+        "offered": 68,
+        "inside": 68,
+        "wrong": 0
+      },
+      "edit": {
+        "n": 48,
+        "offered": 45,
+        "inside": 45,
+        "wrong": 0
+      },
+      "select": {
+        "n": 24,
+        "offered": 24,
+        "inside": 24,
+        "wrong": 0
+      },
+      "check": {
+        "n": 48,
+        "offered": 46,
+        "inside": 46,
+        "wrong": 0
+      },
+      "state": {
+        "n": 96,
+        "offered": 92,
+        "correct": 92
+      },
+      "radio": {
+        "n": 48,
+        "offered": 46,
+        "inside": 46,
+        "wrong": 0
+      },
+      "button": {
+        "n": 48,
+        "offered": 48,
+        "inside": 48,
+        "wrong": 0
+      },
+      "absent": {
+        "n": 576,
+        "offered": 0
+      },
+      "absent_duplicate": {
+        "n": 24,
+        "offered": 0
+      },
+      "absent_missing": {
+        "n": 96,
+        "offered": 0
+      },
+      "absent_text": {
+        "n": 48,
+        "offered": 0
+      },
+      "absent_cents": {
+        "n": 24,
+        "offered": 0
+      },
+      "absent_unit": {
+        "n": 24,
+        "offered": 0
+      },
+      "absent_sign": {
+        "n": 24,
+        "offered": 0
+      },
+      "absent_partial": {
+        "n": 72,
+        "offered": 0
+      },
+      "absent_short": {
+        "n": 72,
+        "offered": 0
+      },
+      "absent_extended": {
+        "n": 72,
+        "offered": 0
+      },
+      "absent_role": {
+        "n": 120,
+        "offered": 0
+      },
+      "complete": {
+        "n": 24,
+        "hits": 19,
+        "hits_and_no_extras": 19
+      }
+    }
+  },
+  "replay": {
+    "reference": {
+      "all": {
+        "n": 216,
+        "offered": 216,
+        "passed": 216,
+        "typed": 48
+      },
+      "edit": {
+        "n": 48,
+        "offered": 48,
+        "passed": 48,
+        "typed": 48
+      },
+      "select": {
+        "n": 24,
+        "offered": 24,
+        "passed": 24,
+        "typed": 0
+      },
+      "check": {
+        "n": 48,
+        "offered": 48,
+        "passed": 48,
+        "typed": 0
+      },
+      "radio": {
+        "n": 48,
+        "offered": 48,
+        "passed": 48,
+        "typed": 0
+      },
+      "button": {
+        "n": 48,
+        "offered": 48,
+        "passed": 48,
+        "typed": 0
+      }
+    },
+    "raw": {
+      "all": {
+        "n": 216,
+        "offered": 213,
+        "passed": 213,
+        "typed": 46
+      },
+      "edit": {
+        "n": 48,
+        "offered": 46,
+        "passed": 46,
+        "typed": 46
+      },
+      "select": {
+        "n": 24,
+        "offered": 23,
+        "passed": 23,
+        "typed": 0
+      },
+      "check": {
+        "n": 48,
+        "offered": 48,
+        "passed": 48,
+        "typed": 0
+      },
+      "radio": {
+        "n": 48,
+        "offered": 48,
+        "passed": 48,
+        "typed": 0
+      },
+      "button": {
+        "n": 48,
+        "offered": 48,
+        "passed": 48,
+        "typed": 0
+      }
+    },
+    "auto": {
+      "all": {
+        "n": 216,
+        "offered": 201,
+        "passed": 201,
+        "typed": 44
+      },
+      "edit": {
+        "n": 48,
+        "offered": 44,
+        "passed": 44,
+        "typed": 44
+      },
+      "select": {
+        "n": 24,
+        "offered": 21,
+        "passed": 21,
+        "typed": 0
+      },
+      "check": {
+        "n": 48,
+        "offered": 46,
+        "passed": 46,
+        "typed": 0
+      },
+      "radio": {
+        "n": 48,
+        "offered": 44,
+        "passed": 44,
+        "typed": 0
+      },
+      "button": {
+        "n": 48,
+        "offered": 46,
+        "passed": 46,
+        "typed": 0
+      }
+    },
+    "corners": {
+      "all": {
+        "n": 216,
+        "offered": 209,
+        "passed": 209,
+        "typed": 45
+      },
+      "edit": {
+        "n": 48,
+        "offered": 45,
+        "passed": 45,
+        "typed": 45
+      },
+      "select": {
+        "n": 24,
+        "offered": 24,
+        "passed": 24,
+        "typed": 0
+      },
+      "check": {
+        "n": 48,
+        "offered": 46,
+        "passed": 46,
+        "typed": 0
+      },
+      "radio": {
+        "n": 48,
+        "offered": 46,
+        "passed": 46,
+        "typed": 0
+      },
+      "button": {
+        "n": 48,
+        "offered": 48,
+        "passed": 48,
+        "typed": 0
+      }
+    }
+  },
+  "timings_ms_for_39_requests": {
+    "locale/raw/cpu": {
+      "n": 24,
+      "median": 364.339,
+      "p95": 565.614
+    },
+    "locale/raw/wall": {
+      "n": 24,
+      "median": 373.955,
+      "p95": 594.54
+    },
+    "paper/raw/cpu": {
+      "n": 24,
+      "median": 142.851,
+      "p95": 187.357
+    },
+    "paper/raw/wall": {
+      "n": 24,
+      "median": 144.128,
+      "p95": 187.395
+    },
+    "locale/auto/cpu": {
+      "n": 24,
+      "median": 401.129,
+      "p95": 562.182
+    },
+    "locale/auto/wall": {
+      "n": 24,
+      "median": 407.19,
+      "p95": 593.382
+    },
+    "paper/auto/cpu": {
+      "n": 24,
+      "median": 187.416,
+      "p95": 267.892
+    },
+    "paper/auto/wall": {
+      "n": 24,
+      "median": 189.815,
+      "p95": 268.797
+    },
+    "locale/corners/cpu": {
+      "n": 24,
+      "median": 377.329,
+      "p95": 440.224
+    },
+    "locale/corners/wall": {
+      "n": 24,
+      "median": 384.592,
+      "p95": 443.895
+    },
+    "paper/corners/cpu": {
+      "n": 24,
+      "median": 159.784,
+      "p95": 229.988
+    },
+    "paper/corners/wall": {
+      "n": 24,
+      "median": 159.878,
+      "p95": 230.049
+    }
+  },
+  "misses": [
+    {
+      "view": "corners",
+      "page": 1,
+      "miss": [
+        [
+          12,
+          "abstain"
+        ]
+      ],
+      "decoys": []
+    },
+    {
+      "view": "raw",
+      "page": 2,
+      "miss": [
+        [
+          7,
+          "abstain"
+        ],
+        [
+          8,
+          "abstain"
+        ]
+      ],
+      "decoys": []
+    },
+    {
+      "view": "auto",
+      "page": 2,
+      "miss": [
+        [
+          3,
+          "abstain"
+        ],
+        [
+          7,
+          "abstain"
+        ],
+        [
+          12,
+          "abstain"
+        ]
+      ],
+      "decoys": []
+    },
+    {
+      "view": "corners",
+      "page": 2,
+      "miss": [
+        [
+          3,
+          "abstain"
+        ],
+        [
+          8,
+          "abstain"
+        ],
+        [
+          12,
+          "abstain"
+        ]
+      ],
+      "decoys": []
+    },
+    {
+      "view": "raw",
+      "page": 3,
+      "miss": [
+        [
+          7,
+          "abstain"
+        ]
+      ],
+      "decoys": []
+    },
+    {
+      "view": "corners",
+      "page": 3,
+      "miss": [
+        [
+          7,
+          "abstain"
+        ]
+      ],
+      "decoys": []
+    },
+    {
+      "view": "auto",
+      "page": 5,
+      "miss": [
+        [
+          8,
+          "abstain"
+        ]
+      ],
+      "decoys": []
+    },
+    {
+      "view": "auto",
+      "page": 9,
+      "miss": [
+        [
+          6,
+          "abstain"
+        ]
+      ],
+      "decoys": []
+    },
+    {
+      "view": "auto",
+      "page": 11,
+      "miss": [
+        [
+          8,
+          "abstain"
+        ],
+        [
+          10,
+          "abstain"
+        ]
+      ],
+      "decoys": []
+    },
+    {
+      "view": "corners",
+      "page": 11,
+      "miss": [
+        [
+          8,
+          "abstain"
+        ],
+        [
+          11,
+          "abstain"
+        ]
+      ],
+      "decoys": []
+    },
+    {
+      "view": "auto",
+      "page": 16,
+      "miss": [
+        [
+          0,
+          "abstain"
+        ],
+        [
+          1,
+          "abstain"
+        ],
+        [
+          2,
+          "abstain"
+        ],
+        [
+          3,
+          "abstain"
+        ],
+        [
+          4,
+          "abstain"
+        ],
+        [
+          5,
+          "abstain"
+        ],
+        [
+          6,
+          "abstain"
+        ],
+        [
+          7,
+          "abstain"
+        ],
+        [
+          8,
+          "abstain"
+        ],
+        [
+          9,
+          "abstain"
+        ],
+        [
+          10,
+          "abstain"
+        ],
+        [
+          11,
+          "abstain"
+        ],
+        [
+          12,
+          "abstain"
+        ],
+        [
+          13,
+          "abstain"
+        ],
+        [
+          14,
+          "abstain"
+        ]
+      ],
+      "decoys": []
+    },
+    {
+      "view": "auto",
+      "page": 19,
+      "miss": [
+        [
+          1,
+          "abstain"
+        ],
+        [
+          3,
+          "abstain"
+        ],
+        [
+          5,
+          "abstain"
+        ]
+      ],
+      "decoys": []
+    },
+    {
+      "view": "corners",
+      "page": 19,
+      "miss": [
+        [
+          1,
+          "abstain"
+        ],
+        [
+          3,
+          "abstain"
+        ],
+        [
+          5,
+          "abstain"
+        ],
+        [
+          10,
+          "abstain"
+        ]
+      ],
+      "decoys": []
+    }
+  ],
+  "failures": []
+}
