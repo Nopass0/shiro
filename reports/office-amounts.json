@@ -1,0 +1,164 @@
+{
+  "mode": "CPU, проверка чисел на первых кадрах уже снятых задач в Windows, без ввода",
+  "tasks": [
+    "Итоги шт наибольшие 3",
+    "Итоги шт наименьшие 2",
+    "Итоги шт не меньше 4000"
+  ],
+  "weights": {
+    "window_caption.onnx": "8a68138dd75c537be6d65a016659e6d198c25b0e674bf94b56b28552fc8ab4f3",
+    "window_box.npz": "2fa13020a7714d293f0f8d0f8cd8fb5923822c719ce0e49c6d769c2b77c2e2de"
+  },
+  "development": {
+    "input_sha256": "b7c7d769f53161f65b1ec0136aa6f783e8e01a577654afad4d447b57907e20ef",
+    "counts": {
+      "wrong": 0,
+      "empty": 8,
+      "wrong_points": 0,
+      "wrong_selections": 0,
+      "missed_selections": 24,
+      "frames": 264,
+      "numbers": 1584,
+      "baseline_correct": 1510,
+      "correct": 1576,
+      "first_pass": 1519,
+      "retry": 57,
+      "complete_frames": 256,
+      "questions": 792,
+      "points": 2020,
+      "empty_target": 3,
+      "exact_selections": 768
+    },
+    "all_ms": {
+      "p50": 88.61,
+      "p95": 269.05
+    },
+    "digits_and_selection_ms": {
+      "p50": 24.73,
+      "p95": 90.94
+    },
+    "errors": [
+      {
+        "file": "office-choices/03-08-0.png",
+        "row": 3,
+        "target": "4908",
+        "observed": null
+      },
+      {
+        "file": "office-choice-holdout/04-01-0.png",
+        "row": 6,
+        "target": "6008",
+        "observed": null
+      },
+      {
+        "file": "office-choice-holdout/05-04-0.png",
+        "row": 6,
+        "target": "5822",
+        "observed": null
+      },
+      {
+        "file": "office-choice-contrast/02-02-0.png",
+        "row": 4,
+        "target": "5824",
+        "observed": null
+      },
+      {
+        "file": "office-choice-contrast/02-07-0.png",
+        "row": 3,
+        "target": "5853",
+        "observed": null
+      },
+      {
+        "file": "office-choice-contrast/02-15-0.png",
+        "row": 5,
+        "target": "2488",
+        "observed": null
+      },
+      {
+        "file": "office-choice-contrast/03-04-0.png",
+        "row": 5,
+        "target": "4581",
+        "observed": null
+      },
+      {
+        "file": "office-choice-contrast/03-14-0.png",
+        "row": 3,
+        "target": "4553",
+        "observed": null
+      }
+    ]
+  },
+  "new_values": {
+    "input_sha256": "9927730332e802602ef7e28c3d677ec4ae1c3dae01da0b6908d30db4e55e7148",
+    "counts": {
+      "wrong": 1,
+      "empty": 6,
+      "wrong_points": 0,
+      "wrong_selections": 0,
+      "missed_selections": 18,
+      "frames": 96,
+      "numbers": 864,
+      "baseline_correct": 823,
+      "correct": 857,
+      "first_pass": 821,
+      "complete_frames": 89,
+      "questions": 288,
+      "points": 834,
+      "empty_target": 0,
+      "exact_selections": 270,
+      "retry": 36
+    },
+    "all_ms": {
+      "p50": 67.08,
+      "p95": 233.04
+    },
+    "digits_and_selection_ms": {
+      "p50": 18.74,
+      "p95": 61.11
+    },
+    "errors": [
+      {
+        "file": "office-choice-scope/01-05-0.png",
+        "row": 7,
+        "target": "1455",
+        "observed": null
+      },
+      {
+        "file": "office-choice-scope/01-07-0.png",
+        "row": 3,
+        "target": "1551",
+        "observed": null
+      },
+      {
+        "file": "office-choice-scope/05-06-0.png",
+        "row": 5,
+        "target": "585",
+        "observed": null
+      },
+      {
+        "file": "office-choice-scope/05-07-0.png",
+        "row": 6,
+        "target": "5881",
+        "observed": null
+      },
+      {
+        "file": "office-choice-scope/05-09-0.png",
+        "row": 9,
+        "target": "7588",
+        "observed": null
+      },
+      {
+        "file": "office-choice-scope/05-10-0.png",
+        "row": 9,
+        "target": "358",
+        "observed": "353"
+      },
+      {
+        "file": "office-choice-scope/05-15-0.png",
+        "row": 1,
+        "target": "988",
+        "observed": null
+      }
+    ]
+  }
+}

@@ -298,6 +298,7 @@ impl Sheet {
             });
             let heading=ui.next_widget_position();
             let request=self.vision.controls(ui,&self.root,plan.selected.is_empty());
+            let by_amount=self.vision.with_amounts();
             let mut focus=match navigation{
                 vision::Navigate::Query=>Some(heading),
                 _=>None
@@ -307,7 +308,7 @@ impl Sheet {
                 card(PANEL,9).show(ui,|ui|{
                     ui.set_min_width(ui.available_width());
                     let mut marked=plan.selected.contains(&c.index);
-                    let color=match c.state.as_str(){"Расхождение"|"Нет итога"|"Итог не число"=>AMBER,"Совпало"=>MINT,_ if c.bad!=0=>CORAL,_=>LILAC};
+                    let color=match c.state.as_str(){"Расхождение"|"Нет итога"|"Итог не число"=>AMBER,"Совпало" if !by_amount=>MINT,_ if c.bad!=0=>CORAL,_=>LILAC};
                     ui.horizontal_wrapped(|ui|{
                         let box_response=ui.add_enabled(c.bad==0,Checkbox::new(&mut marked,text(&c.name,15.,INK)));
                         rows.record(ui,c.index,&box_response);
@@ -321,7 +322,11 @@ impl Sheet {
                         ui.add_space(7.);
                         ui.label(text(&c.state,13.,color));
                         if c.bad==0{
-                            ui.label(title(&c.total,16.,MINT));
+                            // U+2212 отсутствует в нашем жирном шрифте.
+                            let number=ui.label(title(c.total.replace('−',"-"),16.,MINT));
+                            if by_amount {
+                                rows.include_total(ui,&number);
+                            }
                             if v.has_total{
                                 ui.label(text(format!("Было {}    Разница {}",value(&c.before),value(&c.delta)),13.,MUTE));
                             }

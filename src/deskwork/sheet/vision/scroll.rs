@@ -321,7 +321,8 @@ impl Sweep {
             },
             Stage::Predict(job, geometry) if job.is_finished() => {
                 let (proof, hits) = job.join().map_err(|_| UNAVAILABLE)??;
-                self.accepted = proof.validate(&geometry, &plan.view.columns, &hits)?;
+                self.accepted =
+                    proof.verify(&self.command, &geometry, &plan.view.columns, &hits)?;
                 self.frozen = None;
                 self.verifying = Some(self.album.pages.len() - 1);
                 Stage::Go

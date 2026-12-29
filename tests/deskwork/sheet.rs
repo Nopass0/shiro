@@ -443,6 +443,7 @@ fn sheet_long_selection_can_be_reviewed_and_reset_without_writing() {
             plan.view.columns.push(Column {
                 index,
                 name,
+                amount_unit: String::new(),
                 present: 2,
                 bad: 0,
                 examples: vec![],

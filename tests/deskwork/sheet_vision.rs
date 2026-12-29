@@ -22,6 +22,8 @@ fn hit() -> Hit {
         label: "cумма".into(),
         unit: String::new(),
         score: 0.999,
+        value: None,
+        selected: None,
     }
 }
 fn example() -> (Proof, Rows) {

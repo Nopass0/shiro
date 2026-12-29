@@ -32,6 +32,8 @@ const SIZE: u64 = 3_200_000;
 struct Column {
     index: usize,
     name: String,
+    #[serde(default)]
+    amount_unit: String,
     present: usize,
     bad: usize,
     examples: Vec<usize>,
@@ -130,6 +132,7 @@ impl Overview {
             || !reply.columns.iter().all(|c| {
                 c.index < n
                     && c.name == reply.headers[c.index]
+                    && matches!(c.amount_unit.as_str(), "" | "₽" | "€" | "$" | "шт")
                     && c.present > 0
                     && c.present.checked_add(c.bad) == Some(count)
                     && c.examples.len() == c.bad.min(5)

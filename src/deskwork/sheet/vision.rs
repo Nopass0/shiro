@@ -1,6 +1,7 @@
 //! Выбор по кадру своего окна. Модели видны только пиксели и фраза.
 //! Геометрия egui служит для проверки уже полученной точки перед отметкой.
 use super::*;
+mod amount;
 mod scroll;
 use crate::theme::{key, text, MINT, MUTE};
 use egui::{
@@ -32,6 +33,14 @@ impl Rows {
         self.boxes.push((index, response.rect, icon));
         self.clipped |= !ui.clip_rect().contains_rect(response.rect);
     }
+    // Расширяем область снимка до отрисованного числа, оставляя
+    // пиксели самого флажка единственной разрешённой точкой выбора.
+    pub(super) fn include_total(&mut self, ui: &Ui, total: &Response) {
+        if let Some((_, row, _)) = self.boxes.last_mut() {
+            *row = row.union(total.rect);
+            self.clipped |= !ui.clip_rect().contains_rect(*row);
+        }
+    }
     fn bounds(&self) -> Result<Rect, &'static str> {
         if self.clipped || self.boxes.is_empty() {
             return Err(INCOMPLETE);
@@ -53,6 +62,10 @@ struct Hit {
     #[serde(default)]
     unit: String,
     score: f32,
+    #[serde(default)]
+    value: Option<i64>,
+    #[serde(default)]
+    selected: Option<bool>,
 }
 
 #[derive(Deserialize, Debug)]
@@ -208,6 +221,8 @@ impl Proof {
         for hit in hits {
             if hit.x >= self.width
                 || hit.y >= self.height
+                || hit.value.is_some()
+                || hit.selected.is_some()
                 || !(0.82..=1.).contains(&hit.score)
                 || !plain(&hit.label, 100)
             {
@@ -252,6 +267,19 @@ impl Proof {
         ids.sort_unstable();
         Ok(ids)
     }
+    fn verify(
+        &self,
+        command: &str,
+        rows: &Rows,
+        columns: &[Column],
+        hits: &[Hit],
+    ) -> Result<Vec<usize>, &'static str> {
+        if let Some(test) = amount::Filter::parse(command)? {
+            test.validate(self, rows, columns, hits)
+        } else {
+            self.validate(rows, columns, hits)
+        }
+    }
 }
 
 fn infer(
@@ -273,15 +301,21 @@ fn infer(
     if png.len() > 8 * 1024 * 1024 {
         return Err(INCOMPLETE.into());
     }
+    let by_amount = amount::Filter::parse(&query)?.is_some();
     let input = serde_json::to_vec(&json!({"query":query,"png":STANDARD.encode(png)}))
         .map_err(|_| UNAVAILABLE)?;
     let result = compute(Engine::Choices, &root, input, &stop, &global).map_err(|_| UNAVAILABLE)?;
-    if result.len() > 8192 {
+    if result.len() > if by_amount { 16384 } else { 8192 } {
         return Err(UNAVAILABLE.into());
     }
     let reply: Reply = serde_json::from_slice(&result).map_err(|_| UNAVAILABLE)?;
     match reply.reason.as_str() {
-        "ok" if !reply.hits.is_empty() => {
+        "amount_query" => Err(amount::SYNTAX.into()),
+        "amount_incomplete" => Err(amount::UNREADABLE.into()),
+        "amount_empty" => Err(amount::EMPTY.into()),
+        reason
+            if !reply.hits.is_empty() && reason == if by_amount { "amount_ok" } else { "ok" } =>
+        {
             // После работы модели повторно читаем именно выбранную копию.
             source.read(&stop)?;
             global.check()?;
@@ -465,6 +499,9 @@ impl Selection {
     pub(super) fn sweeping(&self) -> bool {
         self.sweep.is_some()
     }
+    pub(super) fn with_amounts(&self) -> bool {
+        split_scope(&self.query).is_ok_and(|(q, _)| q.starts_with("итоги "))
+    }
     pub(super) fn banner(&mut self, ui: &mut Ui) {
         if let Some(sweep) = &self.sweep {
             let msg = sweep.progress();
@@ -500,7 +537,7 @@ impl Selection {
         let busy = self.busy();
         let mut request = false;
         ui.horizontal_wrapped(|ui| {
-            let w = (ui.available_width() - 189.).clamp(145., 460.);
+            let w = (ui.available_width() - 267.).clamp(145., 460.);
             let input = ui.add_enabled(
                 !busy,
                 TextEdit::singleline(&mut self.query)
@@ -520,8 +557,12 @@ impl Selection {
                 let control = ui.add_enabled_ui(valid, |ui| key(ui, "Выбрать по окну", false));
                 control.response.on_hover_text(NOTE);
                 request = valid && (control.inner || enter);
-                if !empty {
-                    ui.label(text("Для повторного выбора сними отметки.", 12., MUTE));
+                if empty {
+                    ui.label(text("По сумме", 13., MINT)).on_hover_text(
+                        "Во всех числовых заголовках нужна одна единица — ₽, €, $ или шт.\nНапример, «Итоги ₽ не меньше 1200,50» или «Итоги шт наибольшие 3».\nПоддерживаются больше, меньше, ровно, не меньше, не больше, наибольшие и наименьшие."
+                    );
+                } else {
+                    ui.label(text("Для повтора сними отметки.", 12., MUTE));
                 }
             }
         });
@@ -559,6 +600,15 @@ impl Selection {
                 Ok(request) => request,
                 Err(msg) => return Some(msg.into()),
             };
+            match amount::Filter::parse(&command) {
+                Ok(None) => {}
+                Ok(Some(test)) => {
+                    if let Err(msg) = test.complete(&plan.view) {
+                        return Some(msg.into());
+                    }
+                }
+                Err(msg) => return Some(msg.into()),
+            }
             self.stop.renew();
             self.current_target = 0;
             self.highlight = None;
@@ -651,7 +701,7 @@ impl Selection {
                 Ok(None) => Ok(Step::Check(token, proof, hits)),
                 Err(msg) => Err(msg),
                 Ok(Some((latest, _))) if latest == proof => {
-                    match proof.validate(&rows, &plan.view.columns, &hits) {
+                    match proof.verify(&current.command, &rows, &plan.view.columns, &hits) {
                         Ok(ids) if !self.stop.stopped() && !global.stopped() => {
                             plan.selected = ids;
                             plan.only_differences |= current.only_differences;

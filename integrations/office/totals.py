@@ -34,6 +34,30 @@ LABELS = {"итого", "итог", "всего", "total", "grand total"}
 MISSING = "Не хватает исходных чисел"
 
 
+def amount_unit(label):
+    """Строгая явная единица. Смешанные и составные подписи не сравниваем."""
+    m = re.fullmatch(r"(.+?)[, ]+([₽€$]|шт\.?)", label.casefold().strip())
+    if not m or re.search(
+        r"[₽€$%£¥₴₸₹]|\b(?:шт|штук[аи]?|руб|рубл[ьяей]+|rub|евро|eur|usd|доллар[аыов]*)\b",
+        m[1],
+    ):
+        return ""
+    return m[2].rstrip(".")
+
+
+def safe_unit(label, cells, values):
+    unit = amount_unit(label)
+    if not unit or any(v is None for v in values):
+        return ""
+    if unit == "шт" and any(v % 100 for v in values):
+        return ""
+    if unit != "₽" and any(
+        isinstance(s, str) and re.search("₽|руб|rub", s, re.IGNORECASE) for s in cells
+    ):
+        return ""
+    return unit
+
+
 class Invalid(ValueError):
     pass
 
@@ -398,6 +422,7 @@ def check_column(body, last, j, name):
         "index": j,
         "name": name,
         "present": have,
+        "amount_unit": safe_unit(name, (row[j] for row in body), vals),
         "bad": len(errors),
         "examples": errors[:5],
         "total": money(checked),

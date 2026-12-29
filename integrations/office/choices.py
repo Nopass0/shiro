@@ -779,6 +779,10 @@ class Choice:
         return enriched
 
     def choose(self, frame, command):
+        if command.strip().casefold().startswith("итоги "):
+            from .amounts import choose
+
+            return choose(self, frame, command)
         if self.address is not None:
             candidates = self.scan(frame)
             result = self.policy.choose(candidates, command)
