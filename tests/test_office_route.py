@@ -99,3 +99,56 @@ def test_real_local_session(tmp_path):
     target.write_bytes(target.read_bytes() + b"test")
     with pytest.raises(ValueError):
         verified(location)
+
+
+def test_windows_real_route_inputs_and_checks():
+    data = json.loads(Path("reports/office-route-window.json").read_bytes())
+    assert data["ok"] and data["transport"] == "window"
+    assert len(data["base_checks"]) == 10 and all(data["base_checks"].values())
+    assert len(data["checks"]) == 6 and all(data["checks"].values())
+    log = data["calc_trace"]
+    assert log["output_sha256"] == data["calc_sha256"]
+    assert data["calc_steps"] == len(log["commands"]) == 9
+    assert data["browser_frames"] == sum(data["browser_actions"].values()) + 1 == 47
+    assert data["observed"] == [58, 1546, 707876]
+    assert log["readback"] == [707877, 707876, 1546, 58]
+    assert log["corrections"] == data["calc_corrections"] == 1
+
+
+def test_clock_from_original_zip_requires_matching_frames(tmp_path):
+    import zipfile
+
+    from bench.office_route_movie import zip_stamps
+
+    root = tmp_path / "route"
+    root.mkdir()
+    frames = [Path("a.png"), Path("b.png"), Path("c.png")]
+    z = tmp_path / "original.zip"
+    with zipfile.ZipFile(z, "x") as archive:
+        for path, sec in zip(frames, (10, 10, 12), strict=True):
+            (root / path).write_bytes(b"data")
+            archive.writestr(
+                zipfile.ZipInfo("route/" + path.name, (2026, 5, 12, 11, 21, sec)),
+                b"data",
+            )
+    assert zip_stamps(root, z, frames) == [0, 0, 2]
+    (root / frames[0]).write_bytes(b"fake")
+    with pytest.raises(ValueError):
+        zip_stamps(root, z, frames)
+
+
+def test_monotonic_frame_timing():
+    from bench.office_route_movie import journal
+
+    status = {
+        "frame_ms": [12, 24, 120, 140],
+        "browser_frames": 2,
+        "browser_decision_ms": [3.1, 1.5],
+        "wall_ms": 190,
+    }
+    assert journal(status, 4) == [0, 0.012, 0.108, 0.128]
+    with pytest.raises(ValueError):
+        journal(status, 3)
+    status["frame_ms"][2] = 11
+    with pytest.raises(ValueError):
+        journal(status, 4)
