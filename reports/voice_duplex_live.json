@@ -1,0 +1,877 @@
+{
+  "worker": {
+    "event": "speaker",
+    "identity": "44069a7bec1383d13f0e3549b41d104f5b9a0f48f3d1a4f0a5e70b922e5196a5",
+    "processor_limit": 4,
+    "rate": 24000,
+    "voice_threads": 2
+  },
+  "lab_seconds": 96.300301,
+  "scenes": [
+    {
+      "correct": true,
+      "events": 13,
+      "first_match_ms": 1000.371,
+      "id": "10",
+      "name": "dog",
+      "peak_scheduler_lag_ms": 0.796,
+      "strongest": "лай собаки",
+      "strongest_code": 69
+    },
+    {
+      "correct": true,
+      "events": 13,
+      "first_match_ms": 1000.508,
+      "id": "11",
+      "name": "clock_tick",
+      "peak_scheduler_lag_ms": 0.81,
+      "strongest": "тиканье часов",
+      "strongest_code": 400
+    },
+    {
+      "correct": true,
+      "events": 13,
+      "first_match_ms": 1000.425,
+      "id": "12",
+      "name": "rain",
+      "peak_scheduler_lag_ms": 0.814,
+      "strongest": "дождь",
+      "strongest_code": 283
+    },
+    {
+      "correct": false,
+      "events": 13,
+      "first_match_ms": null,
+      "id": "13",
+      "name": "helicopter",
+      "peak_scheduler_lag_ms": 0.797,
+      "strongest": "транспорт",
+      "strongest_code": 294
+    },
+    {
+      "correct": true,
+      "events": 8,
+      "first_match_ms": 1000.602,
+      "id": "14",
+      "name": "rooster",
+      "peak_scheduler_lag_ms": 0.825,
+      "strongest": "петух",
+      "strongest_code": 94
+    },
+    {
+      "correct": false,
+      "events": 4,
+      "first_match_ms": 1000.264,
+      "id": "15",
+      "name": "sneezing",
+      "peak_scheduler_lag_ms": 0.825,
+      "strongest": "кашель",
+      "strongest_code": 42
+    }
+  ],
+  "locked": {
+    "turns": {
+      "control_held": false,
+      "correct_words": 10,
+      "held_after_start": 10,
+      "early_holds": 0,
+      "quiet_median_ms": 125.16,
+      "quiet_max_ms": 292.4,
+      "first_median_ms": 107.88,
+      "stop_ms": [
+        390.11,
+        360.08,
+        580.16
+      ],
+      "empty_callbacks": 0,
+      "busy_callbacks": 15,
+      "render_callbacks": null
+    }
+  },
+  "short_history": {
+    "turns": {
+      "control_held": false,
+      "correct_words": 10,
+      "held_after_start": 10,
+      "early_holds": 0,
+      "quiet_median_ms": 99.88,
+      "quiet_max_ms": 292.02,
+      "first_median_ms": 120.62,
+      "stop_ms": [
+        389.63,
+        264.45,
+        483.83
+      ],
+      "empty_callbacks": 0,
+      "busy_callbacks": null,
+      "render_callbacks": 3740
+    },
+    "device50": {
+      "control_held": true,
+      "correct_words": 10,
+      "held_after_start": 0,
+      "early_holds": 10,
+      "quiet_median_ms": null,
+      "quiet_max_ms": null,
+      "first_median_ms": 145.3,
+      "stop_ms": [
+        421.69,
+        296.14,
+        516.3
+      ],
+      "empty_callbacks": 0,
+      "busy_callbacks": null,
+      "render_callbacks": 605
+    }
+  },
+  "current": {
+    "turns": {
+      "control_held": false,
+      "correct_words": 10,
+      "held_after_start": 10,
+      "early_holds": 0,
+      "quiet_median_ms": 102.73,
+      "quiet_max_ms": 292.1,
+      "first_median_ms": 122.81,
+      "stop_ms": [
+        389.59,
+        263.9,
+        484.35
+      ],
+      "empty_callbacks": 0,
+      "busy_callbacks": null,
+      "render_callbacks": 3740
+    },
+    "device50": {
+      "control_held": false,
+      "correct_words": 10,
+      "held_after_start": 10,
+      "early_holds": 0,
+      "quiet_median_ms": 122.26,
+      "quiet_max_ms": 323.78,
+      "first_median_ms": 121.56,
+      "stop_ms": [
+        390.28,
+        264.21,
+        483.94
+      ],
+      "empty_callbacks": 0,
+      "busy_callbacks": null,
+      "render_callbacks": 605
+    }
+  },
+  "replay": [
+    {
+      "id": null,
+      "device_ms": 8,
+      "expected": "",
+      "recognized": null,
+      "quiet_output_ms": null,
+      "word_after_onset_ms": null,
+      "stop_after_onset_ms": null,
+      "first_ms": 3072.969,
+      "held": false,
+      "starved_callbacks": 0,
+      "output_sha256": "4df18ed03e9c0dfba24d26061ac112b05332271938cc1de95bca47068fd7a457",
+      "onset_ms": 800.0
+    },
+    {
+      "id": "00",
+      "device_ms": 8,
+      "expected": "стой",
+      "recognized": "стой",
+      "quiet_output_ms": 101.548,
+      "word_after_onset_ms": 389.591,
+      "stop_after_onset_ms": 389.591,
+      "first_ms": 129.929,
+      "held": true,
+      "starved_callbacks": 0,
+      "output_sha256": "8a3be5f431ac9c43ef59a37b296e39354dde2161cb7df05fea3bc4107455372f",
+      "onset_ms": 1210.0,
+      "last_gt_minus60dB_ms": 102.0
+    },
+    {
+      "id": "01",
+      "device_ms": 8,
+      "expected": "стой",
+      "recognized": "стой",
+      "quiet_output_ms": 103.92100000000005,
+      "word_after_onset_ms": 263.89599999999996,
+      "stop_after_onset_ms": 263.89599999999996,
+      "first_ms": 120.677,
+      "held": true,
+      "starved_callbacks": 0,
+      "output_sha256": "25fe18598124bac2db08077d2821bf7290088dd57d545253a213b6df971628c0",
+      "onset_ms": 1240.0,
+      "last_gt_minus60dB_ms": 104.0
+    },
+    {
+      "id": "02",
+      "device_ms": 8,
+      "expected": "стой",
+      "recognized": "стой",
+      "quiet_output_ms": 292.09799999999996,
+      "word_after_onset_ms": 484.351,
+      "stop_after_onset_ms": 484.351,
+      "first_ms": 121.263,
+      "held": true,
+      "starved_callbacks": 0,
+      "output_sha256": "8a3be5f431ac9c43ef59a37b296e39354dde2161cb7df05fea3bc4107455372f",
+      "onset_ms": 1020.0,
+      "last_gt_minus60dB_ms": 292.0
+    },
+    {
+      "id": "03",
+      "device_ms": 8,
+      "expected": "нет",
+      "recognized": "нет",
+      "quiet_output_ms": 84.14100000000002,
+      "word_after_onset_ms": 932.066,
+      "stop_after_onset_ms": null,
+      "first_ms": 120.281,
+      "held": true,
+      "starved_callbacks": 0,
+      "output_sha256": "78dc785c344b28685d0f214903307836ca4dbe4c4c18f9bb2ab243b7af9e6d30",
+      "onset_ms": 1100.0,
+      "last_gt_minus60dB_ms": 84.0
+    },
+    {
+      "id": "04",
+      "device_ms": 8,
+      "expected": "вперед",
+      "recognized": "вперед",
+      "quiet_output_ms": 116.55600000000004,
+      "word_after_onset_ms": 764.771,
+      "stop_after_onset_ms": null,
+      "first_ms": 122.78,
+      "held": true,
+      "starved_callbacks": 0,
+      "output_sha256": "51f8818b85282279b86ff825e19a6502b812739fcf259ef5d06aaa1baa68aa3a",
+      "onset_ms": 1260.0,
+      "last_gt_minus60dB_ms": 116.0
+    },
+    {
+      "id": "05",
+      "device_ms": 8,
+      "expected": "налево",
+      "recognized": "налево",
+      "quiet_output_ms": 151.50900000000001,
+      "word_after_onset_ms": 1056.026,
+      "stop_after_onset_ms": null,
+      "first_ms": 120.854,
+      "held": true,
+      "starved_callbacks": 0,
+      "output_sha256": "e598623c3da7c05676572e2ddca02d62c11d62e4da16e866a9dd4c93a2b27c16",
+      "onset_ms": 1000.0,
+      "last_gt_minus60dB_ms": 152.0
+    },
+    {
+      "id": "06",
+      "device_ms": 8,
+      "expected": "направо",
+      "recognized": "направо",
+      "quiet_output_ms": 120.14999999999998,
+      "word_after_onset_ms": 1120.469,
+      "stop_after_onset_ms": null,
+      "first_ms": 140.3,
+      "held": true,
+      "starved_callbacks": 0,
+      "output_sha256": "e49ff25a28c96a329a70bb797e0595415f18c8a241029641551e6ce972479b41",
+      "onset_ms": 1000.0,
+      "last_gt_minus60dB_ms": 120.0
+    },
+    {
+      "id": "07",
+      "device_ms": 8,
+      "expected": "да",
+      "recognized": "да",
+      "quiet_output_ms": 94.28399999999999,
+      "word_after_onset_ms": 870.2080000000001,
+      "stop_after_onset_ms": null,
+      "first_ms": 122.924,
+      "held": true,
+      "starved_callbacks": 0,
+      "output_sha256": "78dc785c344b28685d0f214903307836ca4dbe4c4c18f9bb2ab243b7af9e6d30",
+      "onset_ms": 1090.0,
+      "last_gt_minus60dB_ms": 94.0
+    },
+    {
+      "id": "08",
+      "device_ms": 8,
+      "expected": "вниз",
+      "recognized": "вниз",
+      "quiet_output_ms": 98.344,
+      "word_after_onset_ms": 1065.814,
+      "stop_after_onset_ms": null,
+      "first_ms": 123.618,
+      "held": true,
+      "starved_callbacks": 0,
+      "output_sha256": "4a000673f01497a6cd0ca4b6199a87b203feb7c4c4c27286b8ebd4ad671b001c",
+      "onset_ms": 990.0,
+      "last_gt_minus60dB_ms": 97.979
+    },
+    {
+      "id": "09",
+      "device_ms": 8,
+      "expected": "вверх",
+      "recognized": "вверх",
+      "quiet_output_ms": 45.80199999999999,
+      "word_after_onset_ms": 1014.2850000000001,
+      "stop_after_onset_ms": null,
+      "first_ms": 122.811,
+      "held": true,
+      "starved_callbacks": 0,
+      "output_sha256": "fd86bfa7c3613149038158ca8a50751ec913a6ac21166268d4568176635ed7fc",
+      "onset_ms": 1010.0,
+      "last_gt_minus60dB_ms": 46.0
+    },
+    {
+      "id": null,
+      "device_ms": 50,
+      "expected": "",
+      "recognized": null,
+      "quiet_output_ms": null,
+      "word_after_onset_ms": null,
+      "stop_after_onset_ms": null,
+      "first_ms": 121.239,
+      "held": false,
+      "starved_callbacks": 0,
+      "output_sha256": "e64af90cd3418ed2fdd025c330c83f01ffd704dd501b3d68f8316ba8aa0149a7",
+      "onset_ms": 800.0
+    },
+    {
+      "id": "00",
+      "device_ms": 50,
+      "expected": "стой",
+      "recognized": "стой",
+      "quiet_output_ms": 134.19100000000003,
+      "word_after_onset_ms": 390.283,
+      "stop_after_onset_ms": 390.283,
+      "first_ms": 122.273,
+      "held": true,
+      "starved_callbacks": 0,
+      "output_sha256": "b4bb62319a6d117cfc7a0eb9fa358f541929b832d41e2b255f144fd7baa75f72",
+      "onset_ms": 1210.0,
+      "last_gt_minus60dB_ms": 140.0
+    },
+    {
+      "id": "01",
+      "device_ms": 50,
+      "expected": "стой",
+      "recognized": "стой",
+      "quiet_output_ms": 104.12199999999996,
+      "word_after_onset_ms": 264.21400000000006,
+      "stop_after_onset_ms": 264.21400000000006,
+      "first_ms": 137.958,
+      "held": true,
+      "starved_callbacks": 0,
+      "output_sha256": "b4bb62319a6d117cfc7a0eb9fa358f541929b832d41e2b255f144fd7baa75f72",
+      "onset_ms": 1240.0,
+      "last_gt_minus60dB_ms": 110.0
+    },
+    {
+      "id": "02",
+      "device_ms": 50,
+      "expected": "стой",
+      "recognized": "стой",
+      "quiet_output_ms": 323.784,
+      "word_after_onset_ms": 483.94000000000005,
+      "stop_after_onset_ms": 483.94000000000005,
+      "first_ms": 128.866,
+      "held": true,
+      "starved_callbacks": 0,
+      "output_sha256": "b4bb62319a6d117cfc7a0eb9fa358f541929b832d41e2b255f144fd7baa75f72",
+      "onset_ms": 1020.0,
+      "last_gt_minus60dB_ms": 330.0
+    },
+    {
+      "id": "03",
+      "device_ms": 50,
+      "expected": "нет",
+      "recognized": "нет",
+      "quiet_output_ms": 100.17899999999997,
+      "word_after_onset_ms": 915.9110000000001,
+      "stop_after_onset_ms": null,
+      "first_ms": 121.563,
+      "held": true,
+      "starved_callbacks": 0,
+      "output_sha256": "d0f0f0d7cd4abad9a1f75e51b8ba91d4095e5170752054d862b9b1486bb2158f",
+      "onset_ms": 1100.0,
+      "last_gt_minus60dB_ms": 100.0
+    },
+    {
+      "id": "04",
+      "device_ms": 50,
+      "expected": "вперед",
+      "recognized": "вперед",
+      "quiet_output_ms": 140.00400000000002,
+      "word_after_onset_ms": 771.9480000000001,
+      "stop_after_onset_ms": null,
+      "first_ms": 121.439,
+      "held": true,
+      "starved_callbacks": 0,
+      "output_sha256": "dfa3decbca9ec9994dd141c387ffc16c2b671bf7d509447577ff35a6b841def9",
+      "onset_ms": 1260.0,
+      "last_gt_minus60dB_ms": 140.0
+    },
+    {
+      "id": "05",
+      "device_ms": 50,
+      "expected": "налево",
+      "recognized": "налево",
+      "quiet_output_ms": 200.19299999999998,
+      "word_after_onset_ms": 1056.172,
+      "stop_after_onset_ms": null,
+      "first_ms": 121.765,
+      "held": true,
+      "starved_callbacks": 0,
+      "output_sha256": "d0f0f0d7cd4abad9a1f75e51b8ba91d4095e5170752054d862b9b1486bb2158f",
+      "onset_ms": 1000.0,
+      "last_gt_minus60dB_ms": 200.0
+    },
+    {
+      "id": "06",
+      "device_ms": 50,
+      "expected": "направо",
+      "recognized": "направо",
+      "quiet_output_ms": 143.981,
+      "word_after_onset_ms": 1120.34,
+      "stop_after_onset_ms": null,
+      "first_ms": 121.25,
+      "held": true,
+      "starved_callbacks": 0,
+      "output_sha256": "2dba2885091db054aeb4e211aee0e86a1a1db08eb137c80fabd7228aaa275703",
+      "onset_ms": 1000.0,
+      "last_gt_minus60dB_ms": 150.0
+    },
+    {
+      "id": "07",
+      "device_ms": 50,
+      "expected": "да",
+      "recognized": "да",
+      "quiet_output_ms": 110.33300000000003,
+      "word_after_onset_ms": 870.3199999999999,
+      "stop_after_onset_ms": null,
+      "first_ms": 120.727,
+      "held": true,
+      "starved_callbacks": 0,
+      "output_sha256": "d0f0f0d7cd4abad9a1f75e51b8ba91d4095e5170752054d862b9b1486bb2158f",
+      "onset_ms": 1090.0,
+      "last_gt_minus60dB_ms": 110.0
+    },
+    {
+      "id": "08",
+      "device_ms": 50,
+      "expected": "вниз",
+      "recognized": "вниз",
+      "quiet_output_ms": 106.13400000000001,
+      "word_after_onset_ms": 1066.186,
+      "stop_after_onset_ms": null,
+      "first_ms": 121.615,
+      "held": true,
+      "starved_callbacks": 0,
+      "output_sha256": "91051afee486ac5a15b73ac53bd0ca3462534cda1b49e5ea92acd3b7b5cb2374",
+      "onset_ms": 990.0,
+      "last_gt_minus60dB_ms": 110.0
+    },
+    {
+      "id": "09",
+      "device_ms": 50,
+      "expected": "вверх",
+      "recognized": "вверх",
+      "quiet_output_ms": 86.39299999999997,
+      "word_after_onset_ms": 1014.193,
+      "stop_after_onset_ms": null,
+      "first_ms": 120.477,
+      "held": true,
+      "starved_callbacks": 0,
+      "output_sha256": "91051afee486ac5a15b73ac53bd0ca3462534cda1b49e5ea92acd3b7b5cb2374",
+      "onset_ms": 1010.0,
+      "last_gt_minus60dB_ms": 90.0
+    }
+  ],
+  "voice": {
+    "voice": "44069a7bec1383d13f0e3549b41d104f5b9a0f48f3d1a4f0a5e70b922e5196a5",
+    "load_ms": 628.85,
+    "cancelled": {
+      "superseded_packets": 0,
+      "replacement_ms": 35.743
+    },
+    "raw": {
+      "count": 60,
+      "first_ms_p50": 68.626,
+      "first_ms_p95": 82.192,
+      "turns_with_gaps": 0,
+      "gaps_over_1ms": 0,
+      "total_deficit_ms": 0.0,
+      "mean_cost_ms": 0.0
+    },
+    "guarded": {
+      "count": 60,
+      "first_ms_p50": 68.626,
+      "first_ms_p95": 82.192,
+      "turns_with_gaps": 0,
+      "gaps_over_1ms": 0,
+      "total_deficit_ms": 0.0,
+      "mean_cost_ms": 0.0
+    },
+    "warm_raw": {
+      "count": 59,
+      "first_ms_p50": 68.626,
+      "first_ms_p95": 82.192,
+      "turns_with_gaps": 0,
+      "gaps_over_1ms": 0,
+      "total_deficit_ms": 0.0,
+      "mean_cost_ms": 0.0
+    },
+    "warm_guarded": {
+      "count": 59,
+      "first_ms_p50": 68.626,
+      "first_ms_p95": 82.192,
+      "turns_with_gaps": 0,
+      "gaps_over_1ms": 0,
+      "total_deficit_ms": 0.0,
+      "mean_cost_ms": 0.0
+    },
+    "warm_rtf": [
+      0.0579,
+      0.07301,
+      0.07594
+    ],
+    "warm": {
+      "rows": 59,
+      "first_ms": [
+        68.626,
+        82.192,
+        89.156
+      ],
+      "min_buffer_ms": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rtf": [
+        0.0579,
+        0.07301,
+        0.07594
+      ],
+      "gaps_over_1ms": 0
+    },
+    "threads": 2,
+    "affinity": 4
+  },
+  "single": {
+    "voice": "44069a7bec1383d13f0e3549b41d104f5b9a0f48f3d1a4f0a5e70b922e5196a5",
+    "load_ms": 637.05,
+    "cancelled": {
+      "superseded_packets": 0,
+      "replacement_ms": 40.738
+    },
+    "raw": {
+      "count": 40,
+      "first_ms_p50": 109.587,
+      "first_ms_p95": 127.641,
+      "turns_with_gaps": 0,
+      "gaps_over_1ms": 0,
+      "total_deficit_ms": 0.0,
+      "mean_cost_ms": 0.0
+    },
+    "guarded": {
+      "count": 40,
+      "first_ms_p50": 109.587,
+      "first_ms_p95": 127.641,
+      "turns_with_gaps": 0,
+      "gaps_over_1ms": 0,
+      "total_deficit_ms": 0.0,
+      "mean_cost_ms": 0.075
+    },
+    "warm_raw": {
+      "count": 39,
+      "first_ms_p50": 109.587,
+      "first_ms_p95": 135.343,
+      "turns_with_gaps": 0,
+      "gaps_over_1ms": 0,
+      "total_deficit_ms": 0.0,
+      "mean_cost_ms": 0.0
+    },
+    "warm_guarded": {
+      "count": 39,
+      "first_ms_p50": 109.587,
+      "first_ms_p95": 135.343,
+      "turns_with_gaps": 0,
+      "gaps_over_1ms": 0,
+      "total_deficit_ms": 0.0,
+      "mean_cost_ms": 0.077
+    },
+    "warm_rtf": [
+      0.0928,
+      0.10752,
+      0.10867
+    ],
+    "warm": {
+      "rows": 39,
+      "first_ms": [
+        109.587,
+        135.343,
+        135.382
+      ],
+      "min_buffer_ms": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rtf": [
+        0.0928,
+        0.10752,
+        0.10867
+      ],
+      "gaps_over_1ms": 0
+    },
+    "threads": 1,
+    "affinity": 1
+  },
+  "gestures": {
+    "voice": "44069a7bec1383d13f0e3549b41d104f5b9a0f48f3d1a4f0a5e70b922e5196a5",
+    "load_ms": 614.63,
+    "cancelled": {
+      "superseded_packets": 0,
+      "replacement_ms": 36.501
+    },
+    "raw": {
+      "count": 76,
+      "first_ms_p50": 15.861,
+      "first_ms_p95": 22.58,
+      "turns_with_gaps": 0,
+      "gaps_over_1ms": 0,
+      "total_deficit_ms": 0.0,
+      "mean_cost_ms": 0.0
+    },
+    "guarded": {
+      "count": 76,
+      "first_ms_p50": 15.861,
+      "first_ms_p95": 22.58,
+      "turns_with_gaps": 0,
+      "gaps_over_1ms": 0,
+      "total_deficit_ms": 0.0,
+      "mean_cost_ms": 0.0
+    },
+    "warm_raw": {
+      "count": 75,
+      "first_ms_p50": 15.861,
+      "first_ms_p95": 20.09,
+      "turns_with_gaps": 0,
+      "gaps_over_1ms": 0,
+      "total_deficit_ms": 0.0,
+      "mean_cost_ms": 0.0
+    },
+    "warm_guarded": {
+      "count": 75,
+      "first_ms_p50": 15.861,
+      "first_ms_p95": 20.09,
+      "turns_with_gaps": 0,
+      "gaps_over_1ms": 0,
+      "total_deficit_ms": 0.0,
+      "mean_cost_ms": 0.0
+    },
+    "warm_rtf": [
+      0.0376,
+      0.04531,
+      0.05216
+    ],
+    "warm": {
+      "rows": 75,
+      "first_ms": [
+        15.861,
+        20.09,
+        23.917
+      ],
+      "min_buffer_ms": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rtf": [
+        0.0376,
+        0.04531,
+        0.05216
+      ],
+      "gaps_over_1ms": 0
+    },
+    "threads": 2,
+    "affinity": 4
+  },
+  "echo": {
+    "old": {
+      "dry": {
+        "examples": 69,
+        "controls": 0,
+        "echo_triggers": 0,
+        "false_stop": 0,
+        "observed": 69,
+        "early": 0,
+        "missed": 0,
+        "delay": [
+          89.81,
+          304.45
+        ],
+        "packet_ms": [
+          0.9536,
+          7.3957,
+          27.306
+        ],
+        "exact": 47,
+        "stop": 6,
+        "stop_examples": 6
+      },
+      "single": {
+        "examples": 69,
+        "controls": 69,
+        "echo_triggers": 0,
+        "false_stop": 0,
+        "observed": 69,
+        "early": 0,
+        "missed": 0,
+        "delay": [
+          113.12,
+          287.84
+        ],
+        "packet_ms": [
+          1.3825,
+          11.5159,
+          31.4208
+        ],
+        "exact": 57,
+        "stop": 6,
+        "stop_examples": 6
+      },
+      "room": {
+        "examples": 69,
+        "controls": 69,
+        "echo_triggers": 69,
+        "false_stop": 0,
+        "observed": 1,
+        "early": 68,
+        "missed": 0,
+        "delay": [
+          28.25,
+          28.25
+        ],
+        "packet_ms": [
+          1.1801,
+          7.0855,
+          26.4705
+        ],
+        "exact": 12,
+        "stop": 1,
+        "stop_examples": 6
+      },
+      "drift": {
+        "examples": 69,
+        "controls": 69,
+        "echo_triggers": 69,
+        "false_stop": 0,
+        "observed": 2,
+        "early": 67,
+        "missed": 0,
+        "delay": [
+          26.91,
+          98.71
+        ],
+        "packet_ms": [
+          1.1191,
+          5.7841,
+          24.7226
+        ],
+        "exact": 8,
+        "stop": 1,
+        "stop_examples": 6
+      }
+    },
+    "new": {
+      "dry": {
+        "examples": 69,
+        "controls": 0,
+        "echo_triggers": 0,
+        "false_stop": 0,
+        "observed": 68,
+        "early": 1,
+        "missed": 0,
+        "delay": [
+          96.28,
+          250.45
+        ],
+        "packet_ms": [
+          0.9034,
+          6.653,
+          25.6661
+        ],
+        "exact": 59,
+        "stop": 5,
+        "stop_examples": 6
+      },
+      "single": {
+        "examples": 69,
+        "controls": 69,
+        "echo_triggers": 0,
+        "false_stop": 0,
+        "observed": 69,
+        "early": 0,
+        "missed": 0,
+        "delay": [
+          119.81,
+          320.5
+        ],
+        "packet_ms": [
+          0.6276,
+          2.7562,
+          21.9384
+        ],
+        "exact": 53,
+        "stop": 6,
+        "stop_examples": 6
+      },
+      "room": {
+        "examples": 69,
+        "controls": 69,
+        "echo_triggers": 1,
+        "false_stop": 0,
+        "observed": 68,
+        "early": 1,
+        "missed": 0,
+        "delay": [
+          118.25,
+          288.19
+        ],
+        "packet_ms": [
+          0.6871,
+          2.757,
+          19.5554
+        ],
+        "exact": 52,
+        "stop": 6,
+        "stop_examples": 6
+      },
+      "drift": {
+        "examples": 69,
+        "controls": 69,
+        "echo_triggers": 0,
+        "false_stop": 0,
+        "observed": 69,
+        "early": 0,
+        "missed": 0,
+        "delay": [
+          117.62,
+          316.96
+        ],
+        "packet_ms": [
+          1.1587,
+          5.8359,
+          26.097
+        ],
+        "exact": 46,
+        "stop": 4,
+        "stop_examples": 6
+      }
+    }
+  }
+}
