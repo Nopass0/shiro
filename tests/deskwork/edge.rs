@@ -182,6 +182,38 @@ fn edge_desktop_full_and_cancel() {
         let path = session.folder.as_ref().unwrap();
         let result: serde_json::Value =
             serde_json::from_slice(&std::fs::read(path.join("Проверка.json")).unwrap()).unwrap();
+        if !abort
+            && result["ok"] != true
+            && transfer
+            && std::env::var("SHIRO_OFFICE_DECIDE_LAB").as_deref() == Ok("1")
+        {
+            eprintln!(
+                "edge failure={:?} policy={:?} observations={:?}",
+                result["failure"], result["policy_stop"], result["observed"]
+            );
+            // В диагностике только снимки и решение из этой сессии теста.
+            let out = root
+                .join(if cfg!(windows) { "staging" } else { "runs" })
+                .join("office-decision");
+            let shots = out.join("Кадры");
+            std::fs::create_dir_all(out.parent().unwrap()).unwrap();
+            std::fs::create_dir(&out).unwrap();
+            std::fs::create_dir(&shots).unwrap();
+            std::fs::copy(path.join("Проверка.json"), out.join("Проверка.json")).unwrap();
+            for i in 0..=result["frames_saved"].as_u64().unwrap_or(0).min(101) {
+                let name = if i == 0 {
+                    "actions.jsonl".into()
+                } else {
+                    format!("{i:04}.png")
+                };
+                let source = path.join("Кадры").join(&name);
+                if std::fs::symlink_metadata(&source)
+                    .is_ok_and(|m| m.is_file() && crate::local::ordinary(&m) && m.len() < 4 << 20)
+                {
+                    std::fs::copy(source, shots.join(&name)).unwrap();
+                }
+            }
+        }
         assert_eq!(result["ok"], !abort);
         assert_eq!(result["rapid"], rapid);
         assert_eq!(result["delay_ms"], if rapid { 50 } else { 320 });

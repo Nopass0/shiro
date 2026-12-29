@@ -260,6 +260,9 @@ def main():
         "--delay", type=int, default=100, help="Пауза между кадрами в миллисекундах."
     )
     p.add_argument(
+        "--rapid", action="store_true", help="Быстрый захват PNG как в клиенте."
+    )
+    p.add_argument(
         "--show", action="store_true", help="Показать окно учебного браузера."
     )
     p.add_argument(

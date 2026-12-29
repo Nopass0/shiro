@@ -18,6 +18,8 @@ on:
           - native
           - pilot
           - native_pilot
+          - office_edge
+          - office_decision
 
 # Manually invoked on a disposable runner. No push, PR or timer trigger.
 permissions:
@@ -31,6 +33,69 @@ env:
   PYTHONUTF8: '1'
 
 jobs:
+  office_edge:
+    if: inputs.suite == 'office_edge'
+    runs-on: windows-2025
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - name: Replay one browser case on Edge without compiling the client
+        run: |
+          python -m pip install --only-binary=:all: numpy==2.2.6 onnxruntime==1.24.4 opencv-python-headless==4.12.0.88 pillow==11.3.0
+          if ($LASTEXITCODE -ne 0) { throw 'Browser dependencies missing' }
+          python -B -m integrations.office --seed 419956091 --browser edge --show --record --typo --delay 50 --rapid --out staging/office-edge
+      - name: Retain the browser trace even on an early stop
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: office-edge
+          path: |
+            staging/office-edge/*/Проверка.json
+            staging/office-edge/*/Кадры/**
+          if-no-files-found: error
+          retention-days: 3
+  office_decision:
+    if: inputs.suite == 'office_decision'
+    runs-on: windows-2025
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - name: Closed practice inbox with three goals and an independent audit
+        env:
+          SHIRO_EDGE_LAB: '1'
+          SHIRO_ENVELOPE_LAB: '1'
+          SHIRO_ENVELOPE_GUIDED: '1'
+          SHIRO_EDGE_RAPID: '1'
+          SHIRO_OFFICE_DECIDE_LAB: '1'
+          SHIRO_ENVELOPE_SEED: '419956091'
+        run: |
+          python -m venv .venv
+          if ($LASTEXITCODE -ne 0) { throw 'Runtime preparation failed' }
+          & .\.venv\Scripts\python.exe -m pip install --only-binary=:all: numpy==2.2.6 onnxruntime==1.24.4 opencv-python-headless==4.12.0.88 pillow==11.3.0 pytest
+          if ($LASTEXITCODE -ne 0) { throw 'Practice dependencies missing' }
+          & .\.venv\Scripts\python.exe -B -m pytest -q tests/test_office_decide.py
+          if ($LASTEXITCODE -ne 0) { throw 'Adapter or isolation checks failed' }
+          cargo test --quiet --locked --bin shiro edge_desktop_full_and_cancel -- --ignored --test-threads=1 --nocapture
+          if ($LASTEXITCODE -ne 0) { throw 'Autonomous branch failed' }
+          & .\.venv\Scripts\python.exe -B -m bench.office_decide_verify staging/office-decision --require-isolation
+      - name: Save decision traces from this isolated trial
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: office-decision
+          path: staging/office-decision/**
+          if-no-files-found: error
+          retention-days: 3
   pilot:
     if: inputs.suite == 'pilot' || inputs.suite == 'native_pilot'
     name: Full closed-loop test on Windows
