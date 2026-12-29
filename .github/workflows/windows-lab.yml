@@ -444,7 +444,7 @@ jobs:
       - name: Track the visible numbered row and reject a nearby document identifier
         if: always() && steps.python.outcome == 'success'
         run: |
-          & .\.venv\Scripts\python.exe -B -m pytest -q tests/test_window_row.py
+          & .\.venv\Scripts\python.exe -B -m pytest -q tests/test_window_row.py tests/test_window_numbers.py tests/test_window_compare.py
           if ($LASTEXITCODE -ne 0) { throw 'Window row verification failed' }
           cargo test --quiet --locked --bin shiro paper_preview_ipc -- --ignored --test-threads=1 --nocapture
       - name: Find exact captions in five tilted synthetic frames without camera access
