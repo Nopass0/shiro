@@ -15,8 +15,46 @@ from torch.nn import functional as F
 
 from bench.motion_eval import apply, dump, load, output, tune
 from bench.train_motion import batch_data, chunks, episodes, fit_step, metric
-from shira.motion import BINS, MOTOR, ROLL, decode
+from shira.motion import BINS, CENTERS, MOTOR, ROLL, decode
 from shira.optim import optimizer, state_bytes
+
+
+def overlap_loss(z, labels, temp=1.0, rest=0.0):
+    """Score the quantities used by runtime, before the discrete decisions.
+
+    The true class boundary falls inside a quantization bin. For example a
+    +0.76-degree target is a turn although its trained bin center is +0.6.
+    This term also respects cancellation between opposite yaw modes.
+    """
+    if temp <= 0 or rest < 0:
+        raise ValueError("positive temperature and nonnegative rest weight")
+    weights = z[..., 9 + BINS : MOTOR].softmax(-1)
+    yaw = (weights @ z.new_tensor(CENTERS)) * 0.9
+    # The scales are fixed from the original v2 development policy. The
+    # logits of W and Jump are centered on their own learned thresholds.
+    signs = z.new_tensor([-1.0, 1.0])
+    predicted = torch.sigmoid((yaw.unsqueeze(-1) * signs - 0.75) * (3.0 / temp))
+    actual = (labels[..., -1:] * signs >= 0.75).to(z.dtype)
+    margins = torch.logit(z.new_tensor([0.675, 0.475]))
+    keys = torch.sigmoid((z[..., [0, 4]] - margins) / (0.82 * temp))
+    human = labels[..., [0, 4]]
+    absent = (actual.sum(-1) + human.sum(-1)) == 0
+    value = z.new_zeros(())
+    for i, scale in enumerate((0.24, 0.26, 0.50)):
+        if i:
+            predicted = predicted * keys[..., i - 1 : i]
+            actual = actual * human[..., i - 1 : i]
+        # If the class is missing there is no positive ratio to improve.
+        # A bounded mass term still penalizes decisions made while idle.
+        numerator = 2 * (predicted * actual).sum()
+        value = value + scale * (1 - numerator / (predicted.sum() + actual.sum() + 1.0))
+    if rest:
+        strength = torch.cat(
+            (keys, torch.sigmoid((yaw.abs().unsqueeze(-1) - 0.75) * (3.0 / temp))), -1
+        )
+        union = 1 - (1 - strength).prod(-1)
+        value = value + rest * (absent * union).sum() / absent.sum().clamp_min(1)
+    return value
 
 
 @dataclass(frozen=True)
@@ -25,6 +63,12 @@ class Criterion:
     quiet: float = 0
     ahead: float = 0
     pair: float = 0
+    innovation: float = 0
+    carry: float = 0.65
+    delay: float = 0
+    overlap: float = 0
+    temperature: float = 1.0
+    rest: float = 0
 
     def __call__(self, z, labels):
         # Lateral look is an exclusive event with its own log-odds.
@@ -47,6 +91,8 @@ class Criterion:
         # Class weighting offsets the much lower frequency of keyboard changes.
         w = change.new_tensor([6.0, 6.0, 1.0, 1.0])
         loss = v.sum() * 0
+        if v.shape[1] < 2:
+            return loss
         if self.edge:
             y = truth[:, 1:]
             a = F.softplus((1 - 2 * y) * v[:, 1:] + 0.35)
@@ -63,6 +109,31 @@ class Criterion:
             loss = loss + self.ahead * (future * (1 + truth[:, 1:])).mean()
         if self.pair:
             loss = loss + self.pair * (w * change * F.softplus(1 - d * dv)).mean()
+        if self.innovation or self.delay:
+            # Use actual signed-angle boundaries. Past labels and future
+            # predictions are training targets only. The deployed causal GRU
+            # still consumes exactly the current image and recurrent state.
+            p = torch.sigmoid(v)
+            e = p - truth
+            if self.innovation:
+                # Match innovation in the target trajectory, preventing
+                # gradients through the reference used on the previous tick.
+                innovation = e[:, 1:] - self.carry * e[:, :-1].detach()
+                loss = loss + self.innovation * innovation.square().mean()
+            if self.delay and v.shape[1] >= 3:
+                # Feed a bounded fraction of tomorrow's residual reward
+                # back one tick on changes, with an unchanged class ceiling.
+                dv = p[:, 1:] - p[:, :-1]
+                delta = truth[:, 1:] - truth[:, :-1]
+                # Positive when the *human* changed at t+1 but the model
+                # followed only at t+2. Shift the derivative into tick t+1.
+                behind = (dv[:, 1:].detach() * delta[:, :-1]).clamp(0, 1)
+                correction = F.softplus((1 - 2 * truth[:, 1:-1]) * v[:, 1:-1])
+                loss = loss + self.delay * (w * correction * behind).mean()
+        if self.overlap:
+            loss = loss + self.overlap * overlap_loss(
+                z[:, 1:], labels[:, 1:], self.temperature, self.rest
+            )
         return loss
 
 
@@ -205,7 +276,18 @@ def fit(a):
     if not dev or set(ids).intersection(r[0]["episode"] for r in dev):
         raise ValueError("no validation data or leaked episode")
     opt = optimizer(a.optimizer, net.parameters(), a.lr)
-    cost = Criterion(a.edge, a.quiet, a.ahead, a.pair)
+    cost = Criterion(
+        a.edge,
+        a.quiet,
+        a.ahead,
+        a.pair,
+        a.innovation,
+        a.carry,
+        a.delay,
+        a.overlap,
+        a.temperature,
+        a.rest,
+    )
     out = a.out
     out.mkdir(parents=True, exist_ok=True)
     result = {
@@ -298,7 +380,18 @@ def parse():
         "--optimizer", choices=("shira", "adamw", "unprojected"), default="shira"
     )
     p.add_argument("--lr", type=float, default=0.00072)
-    for key in ("edge", "pair", "quiet", "ahead"):
+    p.add_argument("--carry", type=float, default=0.65)
+    p.add_argument("--temperature", type=float, default=1.0)
+    for key in (
+        "edge",
+        "pair",
+        "quiet",
+        "ahead",
+        "innovation",
+        "delay",
+        "overlap",
+        "rest",
+    ):
         p.add_argument("--" + key, type=float, default=0)
     return p.parse_args()
 

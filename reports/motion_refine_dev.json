@@ -1,0 +1,658 @@
+{
+  "matched": {
+    "lr": 0.00054,
+    "epochs": 4,
+    "frames": 1956360,
+    "init_sha256": "787da468f66182a7bdc5823ff3bdd2ba1113351d885e9bec1daf6887727c2d4c",
+    "batch": 96,
+    "optimizer": "shira",
+    "forecast": 0.65,
+    "coupled": 0.25
+  },
+  "train": 407,
+  "dev": 40,
+  "manifests": {
+    "original": "a0d2c81fdbd1e62eb22f24809e1a4ce851f4d91a7c9ca14b2e5c67d4c371a801",
+    "expanded": "791171dae3f524ea870df8678ec852dc53111fda035a61497f54fb5bebb5bb7d"
+  },
+  "seeds": [
+    27188,
+    18501,
+    19321,
+    368721
+  ],
+  "train_and_dev": "e0082a3515b97df5eab5b1d59ac0cee3d0636414f4dacd8cc10f8d4b27021a52",
+  "trial": {
+    "continue4": {
+      "seed": 27188,
+      "epoch": 3,
+      "weights": "d703c58b0b7eb92f7641b2a5e33258d85e08047d664554f177aea80ef94c7162",
+      "loss": {
+        "edge": 0,
+        "quiet": 0,
+        "ahead": 0,
+        "pair": 0,
+        "innovation": 0,
+        "carry": 0.65,
+        "delay": 0
+      },
+      "w": 0.83642,
+      "jump": 0.66711,
+      "yaw": 0.62927,
+      "double": 0.53538,
+      "triple": 0.4196,
+      "macro": 0.323206,
+      "idle": 0.165749,
+      "objective": 0.633914,
+      "rise_mean": [
+        0.043075,
+        0.414284,
+        0.548248
+      ],
+      "idle_counts": [
+        15089,
+        91035
+      ]
+    },
+    "controlb": {
+      "seed": 18501,
+      "epoch": 2,
+      "weights": "e14cc6d5833a2adfac1a5648e1785bd5b99ae28176006e15940ea3b55a36d020",
+      "loss": {
+        "edge": 0,
+        "quiet": 0,
+        "ahead": 0,
+        "pair": 0,
+        "innovation": 0,
+        "carry": 0.65,
+        "delay": 0
+      },
+      "w": 0.83527,
+      "jump": 0.67,
+      "yaw": 0.6287,
+      "double": 0.53447,
+      "triple": 0.4201,
+      "macro": 0.319585,
+      "idle": 0.161432,
+      "objective": 0.633715,
+      "rise_mean": [
+        0.043748,
+        0.412683,
+        0.545706
+      ],
+      "idle_counts": [
+        14696,
+        91035
+      ]
+    },
+    "controlc": {
+      "seed": 19321,
+      "epoch": 3,
+      "weights": "18724ba062fb0201b03224982afc36c152bfc61544f98aebff9aab02ac324474",
+      "loss": {
+        "edge": 0,
+        "quiet": 0,
+        "ahead": 0,
+        "pair": 0,
+        "innovation": 0,
+        "carry": 0.65,
+        "delay": 0
+      },
+      "w": 0.83533,
+      "jump": 0.66792,
+      "yaw": 0.62949,
+      "double": 0.53442,
+      "triple": 0.42228,
+      "macro": 0.323736,
+      "idle": 0.164453,
+      "objective": 0.634497,
+      "rise_mean": [
+        0.04301,
+        0.41553,
+        0.550308
+      ],
+      "idle_counts": [
+        14971,
+        91035
+      ]
+    },
+    "controld": {
+      "seed": 368721,
+      "epoch": 1,
+      "weights": "234bd3825b49877ba04273112c09a657aca7b0a2f850b02271ed518a276967e8",
+      "loss": {
+        "edge": 0,
+        "quiet": 0,
+        "ahead": 0,
+        "pair": 0,
+        "innovation": 0,
+        "carry": 0.65,
+        "delay": 0,
+        "overlap": 0,
+        "temperature": 1.0,
+        "rest": 0
+      },
+      "w": 0.83707,
+      "jump": 0.66604,
+      "yaw": 0.6288,
+      "double": 0.53589,
+      "triple": 0.41914,
+      "macro": 0.326362,
+      "idle": 0.160663,
+      "objective": 0.635019,
+      "rise_mean": [
+        0.042266,
+        0.410232,
+        0.54533
+      ],
+      "idle_counts": [
+        14626,
+        91035
+      ]
+    },
+    "shared48": {
+      "seed": 27188,
+      "epoch": 4,
+      "weights": "8227bbbf3cf2934ea725fdfad00a242492d041be4e82cd567d47528ed3f6e02c",
+      "loss": {
+        "edge": 0,
+        "quiet": 0,
+        "ahead": 0,
+        "pair": 0,
+        "innovation": 0,
+        "carry": 0.65,
+        "delay": 0,
+        "overlap": 0.48,
+        "temperature": 0.9,
+        "rest": 0.42
+      },
+      "w": 0.83473,
+      "jump": 0.66644,
+      "yaw": 0.6282,
+      "double": 0.53897,
+      "triple": 0.42403,
+      "macro": 0.328985,
+      "idle": 0.146175,
+      "objective": 0.638802,
+      "rise_mean": [
+        0.040068,
+        0.410767,
+        0.549931
+      ],
+      "idle_counts": [
+        13307,
+        91035
+      ]
+    },
+    "shared48b": {
+      "seed": 18501,
+      "epoch": 4,
+      "weights": "3790e4d1fd3e023049df663efaa958831c5813c5bb1f109cfb162aab2a9f36f8",
+      "loss": {
+        "edge": 0,
+        "quiet": 0,
+        "ahead": 0,
+        "pair": 0,
+        "innovation": 0,
+        "carry": 0.65,
+        "delay": 0,
+        "overlap": 0.48,
+        "temperature": 0.9,
+        "rest": 0.42
+      },
+      "w": 0.83481,
+      "jump": 0.6657,
+      "yaw": 0.62758,
+      "double": 0.53718,
+      "triple": 0.41743,
+      "macro": 0.327377,
+      "idle": 0.147789,
+      "objective": 0.63693,
+      "rise_mean": [
+        0.041481,
+        0.41087,
+        0.547835
+      ],
+      "idle_counts": [
+        13454,
+        91035
+      ]
+    },
+    "shared48c": {
+      "seed": 19321,
+      "epoch": 2,
+      "weights": "d487b9924ed142b52859fc43f5801f8eeb0194d905efdddc97b67b5e599ea514",
+      "loss": {
+        "edge": 0,
+        "quiet": 0,
+        "ahead": 0,
+        "pair": 0,
+        "innovation": 0,
+        "carry": 0.65,
+        "delay": 0,
+        "overlap": 0.48,
+        "temperature": 0.9,
+        "rest": 0.42
+      },
+      "w": 0.83427,
+      "jump": 0.66797,
+      "yaw": 0.62875,
+      "double": 0.53808,
+      "triple": 0.42203,
+      "macro": 0.328392,
+      "idle": 0.147317,
+      "objective": 0.638363,
+      "rise_mean": [
+        0.041052,
+        0.409964,
+        0.54647
+      ],
+      "idle_counts": [
+        13411,
+        91035
+      ]
+    },
+    "shared48d": {
+      "seed": 368721,
+      "epoch": 1,
+      "weights": "82a2d566e6da25dc01bc1d759b6db1324b352359a9808775a7099ed4ff13ceca",
+      "loss": {
+        "edge": 0,
+        "quiet": 0,
+        "ahead": 0,
+        "pair": 0,
+        "innovation": 0,
+        "carry": 0.65,
+        "delay": 0,
+        "overlap": 0.48,
+        "temperature": 0.9,
+        "rest": 0.42
+      },
+      "w": 0.83595,
+      "jump": 0.6662,
+      "yaw": 0.62751,
+      "double": 0.53683,
+      "triple": 0.4222,
+      "macro": 0.332784,
+      "idle": 0.147218,
+      "objective": 0.638211,
+      "rise_mean": [
+        0.040271,
+        0.406277,
+        0.546044
+      ],
+      "idle_counts": [
+        13402,
+        91035
+      ]
+    },
+    "innovation4": {
+      "seed": 27188,
+      "epoch": 1,
+      "weights": "867c1b1c421c2730060f56f5504fb2102f3be1e7a22b69e876c27f40b6380981",
+      "loss": {
+        "edge": 0,
+        "quiet": 0,
+        "ahead": 0,
+        "pair": 0,
+        "innovation": 1.4,
+        "carry": 0.6,
+        "delay": 0
+      },
+      "w": 0.83573,
+      "jump": 0.66516,
+      "yaw": 0.62763,
+      "double": 0.53532,
+      "triple": 0.41924,
+      "macro": 0.320249,
+      "idle": 0.160114,
+      "objective": 0.633019,
+      "rise_mean": [
+        0.040989,
+        0.407844,
+        0.545129
+      ],
+      "idle_counts": [
+        14576,
+        91035
+      ]
+    },
+    "delayed4": {
+      "seed": 27188,
+      "epoch": 4,
+      "weights": "d868b918cd3633bedf94ff61f0cc2ca2f87e35e6b5fd5fc0494181ae9966c7b4",
+      "loss": {
+        "edge": 0,
+        "quiet": 0,
+        "ahead": 0,
+        "pair": 0,
+        "innovation": 0,
+        "carry": 0.65,
+        "delay": 0.95
+      },
+      "w": 0.83542,
+      "jump": 0.66643,
+      "yaw": 0.62874,
+      "double": 0.53539,
+      "triple": 0.42122,
+      "macro": 0.319744,
+      "idle": 0.164508,
+      "objective": 0.633553,
+      "rise_mean": [
+        0.044139,
+        0.412832,
+        0.545957
+      ],
+      "idle_counts": [
+        14976,
+        91035
+      ]
+    },
+    "innovationB4": {
+      "seed": 27188,
+      "epoch": 4,
+      "weights": "7f8f7caf54c8c5a5a0e37ce2d64ee10222760f2cef7e7b22df691a5f2dea7b3a",
+      "loss": {
+        "edge": 0,
+        "quiet": 0,
+        "ahead": 0,
+        "pair": 0,
+        "innovation": 1.4,
+        "carry": -0.6,
+        "delay": 0
+      },
+      "w": 0.8374,
+      "jump": 0.6682,
+      "yaw": 0.63175,
+      "double": 0.53875,
+      "triple": 0.42308,
+      "macro": 0.323539,
+      "idle": 0.160169,
+      "objective": 0.637559,
+      "rise_mean": [
+        0.042348,
+        0.420164,
+        0.552685
+      ],
+      "idle_counts": [
+        14581,
+        91035
+      ]
+    },
+    "residualb": {
+      "seed": 18501,
+      "epoch": 4,
+      "weights": "095534969e04895aed1f00424600a5f7e5c42e4c049b58e2e7af9ed0c6a80eb7",
+      "loss": {
+        "edge": 0,
+        "quiet": 0,
+        "ahead": 0,
+        "pair": 0,
+        "innovation": 1.4,
+        "carry": -0.6,
+        "delay": 0
+      },
+      "w": 0.83695,
+      "jump": 0.6675,
+      "yaw": 0.63042,
+      "double": 0.53689,
+      "triple": 0.42204,
+      "macro": 0.32644,
+      "idle": 0.161597,
+      "objective": 0.636544,
+      "rise_mean": [
+        0.043216,
+        0.417677,
+        0.550758
+      ],
+      "idle_counts": [
+        14711,
+        91035
+      ]
+    },
+    "residualc": {
+      "seed": 19321,
+      "epoch": 2,
+      "weights": "1c0cad5dcd96d3547f66b5cdb1062a142f7ae66ea0ea1c6b05daccb596e1e4c0",
+      "loss": {
+        "edge": 0,
+        "quiet": 0,
+        "ahead": 0,
+        "pair": 0,
+        "innovation": 1.4,
+        "carry": -0.6,
+        "delay": 0
+      },
+      "w": 0.83595,
+      "jump": 0.67022,
+      "yaw": 0.63029,
+      "double": 0.5369,
+      "triple": 0.42147,
+      "macro": 0.323717,
+      "idle": 0.162333,
+      "objective": 0.636124,
+      "rise_mean": [
+        0.042951,
+        0.418914,
+        0.551241
+      ],
+      "idle_counts": [
+        14778,
+        91035
+      ]
+    },
+    "shared16": {
+      "seed": 27188,
+      "epoch": 1,
+      "weights": "849f92fad717cb6f7cb8c4446b3745930b0d3b8baef9f0cbe97104eeb06362d8",
+      "loss": {
+        "edge": 0,
+        "quiet": 0,
+        "ahead": 0,
+        "pair": 0,
+        "innovation": 0,
+        "carry": 0.65,
+        "delay": 0,
+        "overlap": 0.16,
+        "temperature": 0.9,
+        "rest": 0.3
+      },
+      "w": 0.8363,
+      "jump": 0.66542,
+      "yaw": 0.6284,
+      "double": 0.53763,
+      "triple": 0.42103,
+      "macro": 0.321197,
+      "idle": 0.152787,
+      "objective": 0.635971,
+      "rise_mean": [
+        0.040834,
+        0.408727,
+        0.545743
+      ],
+      "idle_counts": [
+        13909,
+        91035
+      ]
+    },
+    "shared45": {
+      "seed": 27188,
+      "epoch": 1,
+      "weights": "4f02b6e0e9fd1c2c98c61805040274b9c2fa30474b2fb9465ed6613558fae9c9",
+      "loss": {
+        "edge": 0,
+        "quiet": 0,
+        "ahead": 0,
+        "pair": 0,
+        "innovation": 0,
+        "carry": 0.65,
+        "delay": 0,
+        "overlap": 0.22,
+        "temperature": 0.45,
+        "rest": 0.3
+      },
+      "w": 0.8364,
+      "jump": 0.6676,
+      "yaw": 0.62925,
+      "double": 0.53776,
+      "triple": 0.42376,
+      "macro": 0.323157,
+      "idle": 0.15449,
+      "objective": 0.637153,
+      "rise_mean": [
+        0.041218,
+        0.411815,
+        0.547623
+      ],
+      "idle_counts": [
+        14064,
+        91035
+      ]
+    },
+    "sharedjoint": {
+      "seed": 27188,
+      "epoch": 1,
+      "weights": "2c16c2547bb5774b70edccd1b3acf7c0ff380ea9bc1d14062350ecfe4cd995b3",
+      "loss": {
+        "edge": 0,
+        "quiet": 0,
+        "ahead": 0,
+        "pair": 0,
+        "innovation": 1.4,
+        "carry": -0.6,
+        "delay": 0,
+        "overlap": 0.3,
+        "temperature": 1.15,
+        "rest": 0.38
+      },
+      "w": 0.83727,
+      "jump": 0.66614,
+      "yaw": 0.62926,
+      "double": 0.53782,
+      "triple": 0.42103,
+      "macro": 0.326611,
+      "idle": 0.156544,
+      "objective": 0.637494,
+      "rise_mean": [
+        0.042869,
+        0.416846,
+        0.548903
+      ],
+      "idle_counts": [
+        14251,
+        91035
+      ]
+    }
+  },
+  "average": {
+    "control": {
+      "w": 0.836022,
+      "jump": 0.667768,
+      "yaw": 0.629065,
+      "double": 0.53504,
+      "triple": 0.42028,
+      "macro": 0.323222,
+      "idle": 0.163074,
+      "objective": 0.634286
+    },
+    "joint": {
+      "w": 0.83494,
+      "jump": 0.666577,
+      "yaw": 0.62801,
+      "double": 0.537765,
+      "triple": 0.421423,
+      "macro": 0.329385,
+      "idle": 0.147125,
+      "objective": 0.638077
+    }
+  },
+  "clustered": {
+    "triple": {
+      "n_episodes": 40,
+      "paired_seed_effects": [
+        0.004427,
+        -0.002668,
+        -0.000251,
+        0.003065
+      ],
+      "mean_effect": 0.001143,
+      "episodes_95": [
+        -0.002002,
+        0.004768
+      ],
+      "episodes_and_seeds_95": [
+        -0.003177,
+        0.00593
+      ]
+    },
+    "double": {
+      "n_episodes": 40,
+      "paired_seed_effects": [
+        0.003593,
+        0.00271,
+        0.003662,
+        0.000938
+      ],
+      "mean_effect": 0.002726,
+      "episodes_95": [
+        0.00156,
+        0.003962
+      ],
+      "episodes_and_seeds_95": [
+        0.000984,
+        0.004492
+      ]
+    },
+    "yaw": {
+      "n_episodes": 40,
+      "paired_seed_effects": [
+        -0.001066,
+        -0.001121,
+        -0.000737,
+        -0.001294
+      ],
+      "mean_effect": -0.001054,
+      "episodes_95": [
+        -0.002404,
+        0.000137
+      ],
+      "episodes_and_seeds_95": [
+        -0.00249,
+        0.000272
+      ]
+    }
+  },
+  "selection": "maximum development objective separately in each matched group",
+  "control": "controld",
+  "joint": "shared48",
+  "base": {
+    "w": 0.8367,
+    "jump": 0.66442,
+    "yaw": 0.6276,
+    "double": 0.53395,
+    "triple": 0.41663,
+    "macro": 0.322347,
+    "idle": 0.166156,
+    "objective": 0.632394,
+    "rise_mean": [
+      0.042759,
+      0.416076,
+      0.548422
+    ],
+    "idle_counts": [
+      15126,
+      91035
+    ]
+  },
+  "first_24_optimizer": {
+    "n": 40,
+    "paired_effect": 0.007338,
+    "episode_bootstrap_95": [
+      -0.004174,
+      0.019948
+    ],
+    "improved_episodes": 26,
+    "worse_episodes": 13,
+    "unchanged": 1
+  }
+}

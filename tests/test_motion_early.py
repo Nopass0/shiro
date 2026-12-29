@@ -142,3 +142,70 @@ def test_reset_hysteresis_and_comparison_fail_closed():
     b["combined"]["episodes"][0]["frames"] += 1
     with pytest.raises(ValueError, match="misaligned"):
         compare(a, b)
+
+
+def test_previous_motor_error_is_a_fixed_training_target():
+    from shira.motion import MOTOR
+
+    # One previous value affects the residual but receives no gradient. This
+    # matters for an alternating error signal on two consecutive video frames.
+    for rho in (-0.60, 0, 0.60):
+        z = torch.zeros((1, 2, MOTOR), requires_grad=True)
+        y = torch.zeros((1, 2, AUX))
+        y[0, 1, 0] = 1.0
+        value = Criterion(innovation=1.4, carry=rho)(z, y)
+        (g,) = torch.autograd.grad(value, z)
+        assert torch.isfinite(value) and torch.isfinite(g).all()
+        assert torch.count_nonzero(g[0, 0]) == 0
+        assert g[0, 1, 0].item() == pytest.approx(
+            1.4 / 4 * 2 * (-0.5 - 0.5 * rho) * 0.25
+        )
+
+
+def test_delay_credit_uses_only_past_change_and_late_reaction():
+    from shira.motion import MOTOR
+
+    z = torch.zeros((1, 3, MOTOR), requires_grad=True)
+    y = torch.zeros((1, 3, AUX))
+    y[:, 1:, 0] = 1
+    with torch.no_grad():
+        z[0, 2, 0] = 2
+    value = Criterion(delay=0.95)(z, y)
+    g = torch.autograd.grad(value, z)[0]
+    assert value > 0 and torch.isfinite(value)
+    assert torch.count_nonzero(g) == 1 and g[0, 1, 0] < 0
+    assert Criterion(delay=0.95)(z, torch.zeros_like(y)).item() == 0
+    assert Criterion(delay=0.95)(-z, y).item() == 0
+    # An episode cut before a future response carries no delay information.
+    short = Criterion(delay=0.95)(z[:, :2], y[:, :2])
+    assert torch.isfinite(short) and short.item() == 0
+
+
+@pytest.mark.parametrize("sign", [-1, 1])
+def test_rotating_and_jumping_are_scored_in_the_same_frame(sign):
+    from bench.motion_early import overlap_loss
+    from shira.motion import BINS, MOTOR
+
+    y = torch.zeros(1, 10, AUX)
+    y[:, :4, [0, 4]] = 1
+    y[:, :4, -1] = 0.76 * sign  # Below quantization threshold but above 0.75 deg.
+    z = torch.zeros(1, 10, MOTOR + AUX)
+    z[..., [0, 4]] = -4
+    z[:, :4, [0, 4]] = 4
+    z[:, :4, 9 + BINS + 7 + 4 * sign] = 9
+    z[:, 4:, 9 + BINS + 7] = 9
+    good = overlap_loss(z, y, rest=0.08)
+    wrong = z.clone()
+    wrong[..., 9 + BINS : MOTOR] = torch.flip(wrong[..., 9 + BINS : MOTOR], [-1])
+    assert good < overlap_loss(wrong, y, rest=0.08)
+    assert good < overlap_loss(z.roll(2, dims=1), y, rest=0.08)
+    simultaneous = z.clone()
+    simultaneous[:, :4, 4] = -4
+    simultaneous[:, 4:8, 4] = 4
+    assert good < overlap_loss(simultaneous, y, rest=0.08)
+    z.requires_grad_()
+    overlap_loss(z, y, rest=0.08).backward()
+    assert z.grad.isfinite().all()
+    assert overlap_loss(z, torch.zeros_like(y), rest=0.08).isfinite()
+    with pytest.raises(ValueError):
+        overlap_loss(z, y, temp=0)
