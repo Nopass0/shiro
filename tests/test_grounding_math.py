@@ -124,3 +124,37 @@ def test_read_only_route(tmp_path):
             assert not app.actions.task and app.generator is None
     finally:
         app.close()
+
+
+@pytest.mark.parametrize(
+    "text,expected",
+    [
+        ("Сколько будет одна треть плюс две трети?", 1),
+        ("две пятых плюс одна пятая", Fraction(3, 5)),
+        ("три четверти умножить на двенадцать", 9),
+        ("три четвертых умножить на восемь", 6),
+        ("три целых пятнадцать сотых минус 0,15", 3),
+        ("ноль целых три десятых плюс семь десятых", 1),
+        ("одна сотая плюс девяносто девять сотых", 1),
+        ("минус четыре девятых разделить на две трети", Fraction(-2, 3)),
+        ("четверть плюс половина", Fraction(3, 4)),
+        ("1/2 - 1/8", Fraction(3, 8)),
+    ],
+)
+def test_spoken_fraction(text, expected):
+    assert calculate(text) == expected
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "одна целая пять пятых плюс три",
+        "ноль целых десять десятых минус восемь",
+        "одна четверть четверть плюс один",
+        "три четверти часа плюс четверть часа",
+        "Сколько будет 2026-10-12?",
+        "две целых плюс восемь",
+    ],
+)
+def test_broken_or_other(text):
+    assert answer(text) is None

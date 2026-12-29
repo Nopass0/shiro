@@ -37,6 +37,25 @@ LEXEME = re.compile(r"[0-9]+(?:[,.][0-9]+)?|[а-я]+|[()+*/-]")
 OPS = {"плюс": "+", "минус": "-", "умножить": "*", "разделить": "/", "поделить": "/"}
 SYMBOLS = str.maketrans("×·÷−", "**/-")
 LIMIT = 999_999
+DENOMINATORS = {
+    w: d
+    for d, forms in (
+        (2, ("половина", "половину", "вторая", "вторых")),
+        (3, ("треть", "трети", "третей", "третья", "третьих")),
+        (4, ("четверть", "четверти", "четвертей", "четвертая", "четвертых")),
+        (5, ("пятая", "пятых")),
+        (6, ("шестая", "шестых")),
+        (7, ("седьмая", "седьмых")),
+        (8, ("восьмая", "восьмых")),
+        (9, ("девятая", "девятых")),
+        (10, ("десятая", "десятых")),
+        (100, ("сотая", "сотых")),
+        (1000, ("тысячная", "тысячных")),
+    )
+    for w in forms
+}
+UNIT = {"половина", "половину", "треть", "четверть"}
+MIXED = {"целая", "целых", "целое"}
 
 
 def numeral(words):
@@ -65,7 +84,11 @@ def tokens(s):
     body = s[prefix.end() :]
     if not body:
         raise ValueError
-    # Do not capture an unqualified date, telephone number or ratio.
+    # Do not interpret a literal date or a long digit group as a subtraction.
+    if re.fullmatch(r"(?:[0-9]{1,4}[-/]){2}[0-9]{2,4}", body) and re.search(
+        r"[0-9]{4}", body
+    ):
+        raise ValueError
     if (
         not explicit
         and not prefix.end()
@@ -94,6 +117,22 @@ def tokens(s):
             ):
                 raise ValueError
             out.append(Fraction(name.replace(",", ".")))
+        elif name in UNIT:
+            out.append(Fraction(1, DENOMINATORS[name]))
+        elif name in MIXED:
+            if not out or not isinstance(out[-1], Fraction) or out[-1].denominator != 1:
+                raise ValueError
+            start = i
+            while i < len(matched) and matched[i] in VALUES:
+                i += 1
+            numerator = numeral(matched[start:i])
+            if i == len(matched) or matched[i] not in DENOMINATORS:
+                raise ValueError
+            denom = DENOMINATORS[matched[i]]
+            if denom < 10 or numerator >= denom:
+                raise ValueError
+            out[-1] += Fraction(numerator, denom)
+            i += 1
         elif name in OPS:
             op = OPS[name]
             if op in "*/" and i < len(matched) and matched[i] == "на":
@@ -108,6 +147,14 @@ def tokens(s):
             out.append(name)
         else:
             raise ValueError
+        if (
+            i < len(matched)
+            and matched[i] in DENOMINATORS
+            and (name in VALUES or name[0].isdecimal())
+            and out[-1].denominator == 1
+        ):
+            out[-1] /= DENOMINATORS[matched[i]]
+            i += 1
     if len(out) > 48:
         raise ValueError
     return out
@@ -185,6 +232,9 @@ def answer(request):
         return "Результат выходит за пределы голосового калькулятора."
     if d == 1:
         return f"Получается {sign}{n}."
+    if 1 < n <= 4 and d in (3, 4) and n < d:
+        part = {3: "две трети", 4: "три четверти"}[d]
+        return f"Получается {sign}{part}."
     if n == 1 and d in (2, 3, 4):
         part = {2: "половина", 3: "одна треть", 4: "одна четверть"}[d]
         return f"Получается {sign}{part}."
