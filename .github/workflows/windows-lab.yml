@@ -67,9 +67,12 @@ jobs:
         run: cargo test --quiet --locked --bin shiro preview_list_readiness_win32 -- --ignored --test-threads=1 --nocapture
 
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        id: python
+        if: ${{ !cancelled() }}
         with:
           python-version: '3.12'
       - name: Create a private Python runtime and run Edge through the Rust client
+        if: always() && steps.python.outcome == 'success'
         env:
           SHIRO_EDGE_LAB: '1'
         run: |
