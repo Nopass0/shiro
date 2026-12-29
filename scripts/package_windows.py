@@ -100,6 +100,7 @@ OPTIONAL_MODELS = (
     "glyphs.onnx",
     "glyph_check.onnx",
     "window_control.npz",
+    "window_panel.npz",
     "window_select.npz",
     "window_point.npz",
     "window_read.onnx",
