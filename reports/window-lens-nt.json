@@ -1,0 +1,148 @@
+{
+  "workflow": "https://github.com/Nopass0/shiro/actions/runs/52549202037/job/162586797064",
+  "artifact": 18156218554,
+  "purpose": "Windows smoke check of the four cropped board requests followed by a replay of the earlier native paper benchmark. No camera hardware, photographic holdout, or new pages in CI. The following aggregate metrics belong only to the paper benchmark.",
+  "smoke": "tests/test_window_lens.py::test_real_windows_form_through_the_entire_camera_route_without_ppocr",
+  "expected_and_verified": [
+    "hit",
+    "hit",
+    "reject",
+    "reject"
+  ],
+  "artifact_files": {
+    "form-0-auto.png": "8da43caad8cde0485d937abc1b8ea027cd1f58bf5701f2987da4726a9ffdab6d",
+    "form-0-raw.png": "8798d3f21fd4ba05486e1573705c261224c7373f5af9cb0c0af3c2c7c55d712c",
+    "form-1-auto.png": "252f1e3c6f75309c4748de5667c3309e71a9ed1fe3164a5c648776a9107c2632",
+    "form-1-raw.png": "6d40a567a1d9fa60aaa28b74028a62c074ae7517c5efa052a00321ed854e2bee",
+    "report.json": "91cf3a2b19e4db95f119ffd0b4b7f5545ca1dcc8f593706fa66d7dd90fe2360a"
+  },
+  "paper_original": "reports/window-paper-nt.json",
+  "same_fields_except": [
+    "timings_ms_for_39_requests"
+  ],
+  "same_png_as_first_run": true,
+  "platform": "Windows",
+  "build": "10.0.26100",
+  "renderer": "Windows",
+  "pages": 24,
+  "freeze": "cbb8f5304c9eb2317e4ba3d41f4023504b9255ac9f6ae81c1ed722f2aae587fb",
+  "timings_ms_for_39_requests": {
+    "locale/raw/cpu": {
+      "n": 24,
+      "median": 218.75,
+      "p95": 278.906
+    },
+    "locale/raw/wall": {
+      "n": 24,
+      "median": 223.733,
+      "p95": 274.231
+    },
+    "paper/raw/cpu": {
+      "n": 24,
+      "median": 101.562,
+      "p95": 138.281
+    },
+    "paper/raw/wall": {
+      "n": 24,
+      "median": 105.658,
+      "p95": 127.925
+    },
+    "locale/auto/cpu": {
+      "n": 24,
+      "median": 265.625,
+      "p95": 281.25
+    },
+    "locale/auto/wall": {
+      "n": 24,
+      "median": 258.202,
+      "p95": 282.634
+    },
+    "paper/auto/cpu": {
+      "n": 24,
+      "median": 156.25,
+      "p95": 185.156
+    },
+    "paper/auto/wall": {
+      "n": 24,
+      "median": 149.526,
+      "p95": 173.598
+    },
+    "locale/corners/cpu": {
+      "n": 24,
+      "median": 250.0,
+      "p95": 265.625
+    },
+    "locale/corners/wall": {
+      "n": 24,
+      "median": 247.144,
+      "p95": 266.639
+    },
+    "paper/corners/cpu": {
+      "n": 24,
+      "median": 140.625,
+      "p95": 156.25
+    },
+    "paper/corners/wall": {
+      "n": 24,
+      "median": 139.023,
+      "p95": 165.168
+    }
+  },
+  "failures": [],
+  "paper_replay": {
+    "paper/raw": {
+      "present": {
+        "n": 360,
+        "offered": 349,
+        "inside": 349,
+        "wrong": 0
+      },
+      "absent": {
+        "n": 576,
+        "offered": 0
+      },
+      "events": {
+        "n": 216,
+        "offered": 209,
+        "passed": 209,
+        "typed": 44
+      }
+    },
+    "paper/auto": {
+      "present": {
+        "n": 360,
+        "offered": 331,
+        "inside": 331,
+        "wrong": 0
+      },
+      "absent": {
+        "n": 576,
+        "offered": 1
+      },
+      "events": {
+        "n": 216,
+        "offered": 199,
+        "passed": 199,
+        "typed": 44
+      }
+    },
+    "paper/corners": {
+      "present": {
+        "n": 360,
+        "offered": 342,
+        "inside": 342,
+        "wrong": 0
+      },
+      "absent": {
+        "n": 576,
+        "offered": 2
+      },
+      "events": {
+        "n": 216,
+        "offered": 209,
+        "passed": 209,
+        "typed": 45
+      }
+    }
+  }
+}

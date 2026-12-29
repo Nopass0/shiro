@@ -1,0 +1,654 @@
+{
+  "split": "dev",
+  "engines": "all",
+  "freeze": "b2696fd203ef99949475b10fb6fd3fc223cea3b6b5859eef49c4a6feaf692ad2",
+  "platform": "Linux",
+  "arch": "x86_64",
+  "versions": {
+    "numpy": "2.5.5",
+    "opencv": "5.1.0",
+    "onnxruntime": "1.32.0"
+  },
+  "results": {
+    "metrics": {
+      "original/direct/all": {
+        "hit": 38,
+        "wrong": 0,
+        "skip": 64,
+        "false": 0,
+        "reject": 33
+      },
+      "original/direct/full": {
+        "hit": 32,
+        "wrong": 0,
+        "skip": 41,
+        "false": 0,
+        "reject": 26
+      },
+      "original/direct/letters": {
+        "hit": 36,
+        "wrong": 0,
+        "skip": 60,
+        "false": 0,
+        "reject": 0
+      },
+      "original/direct/multiple": {
+        "hit": 1,
+        "wrong": 0,
+        "skip": 4,
+        "false": 0,
+        "reject": 1
+      },
+      "original/direct/numeric": {
+        "hit": 2,
+        "wrong": 0,
+        "skip": 4,
+        "false": 0,
+        "reject": 0
+      },
+      "original/direct/partial": {
+        "hit": 5,
+        "wrong": 0,
+        "skip": 19,
+        "false": 0,
+        "reject": 6
+      },
+      "original/direct/source": {
+        "hit": 38,
+        "wrong": 0,
+        "skip": 64,
+        "false": 0,
+        "reject": 0
+      },
+      "original/direct/stress": {
+        "hit": 0,
+        "wrong": 0,
+        "skip": 0,
+        "false": 0,
+        "reject": 264
+      },
+      "original/direct/suffix": {
+        "hit": 0,
+        "wrong": 0,
+        "skip": 0,
+        "false": 0,
+        "reject": 33
+      },
+      "original/inspect/all": {
+        "hit": 27,
+        "wrong": 0,
+        "skip": 75,
+        "false": 0,
+        "reject": 33
+      },
+      "original/inspect/full": {
+        "hit": 27,
+        "wrong": 0,
+        "skip": 46,
+        "false": 0,
+        "reject": 26
+      },
+      "original/inspect/letters": {
+        "hit": 23,
+        "wrong": 0,
+        "skip": 73,
+        "false": 0,
+        "reject": 0
+      },
+      "original/inspect/multiple": {
+        "hit": 0,
+        "wrong": 0,
+        "skip": 5,
+        "false": 0,
+        "reject": 1
+      },
+      "original/inspect/numeric": {
+        "hit": 4,
+        "wrong": 0,
+        "skip": 2,
+        "false": 0,
+        "reject": 0
+      },
+      "original/inspect/partial": {
+        "hit": 0,
+        "wrong": 0,
+        "skip": 24,
+        "false": 0,
+        "reject": 6
+      },
+      "original/inspect/source": {
+        "hit": 27,
+        "wrong": 0,
+        "skip": 75,
+        "false": 0,
+        "reject": 0
+      },
+      "original/inspect/stress": {
+        "hit": 0,
+        "wrong": 0,
+        "skip": 0,
+        "false": 0,
+        "reject": 264
+      },
+      "original/inspect/suffix": {
+        "hit": 0,
+        "wrong": 0,
+        "skip": 0,
+        "false": 0,
+        "reject": 33
+      },
+      "original/lens/all": {
+        "hit": 50,
+        "wrong": 0,
+        "skip": 52,
+        "false": 0,
+        "reject": 33
+      },
+      "original/lens/full": {
+        "hit": 29,
+        "wrong": 0,
+        "skip": 44,
+        "false": 0,
+        "reject": 26
+      },
+      "original/lens/letters": {
+        "hit": 48,
+        "wrong": 0,
+        "skip": 48,
+        "false": 0,
+        "reject": 0
+      },
+      "original/lens/multiple": {
+        "hit": 4,
+        "wrong": 0,
+        "skip": 1,
+        "false": 0,
+        "reject": 1
+      },
+      "original/lens/numeric": {
+        "hit": 2,
+        "wrong": 0,
+        "skip": 4,
+        "false": 0,
+        "reject": 0
+      },
+      "original/lens/partial": {
+        "hit": 17,
+        "wrong": 0,
+        "skip": 7,
+        "false": 0,
+        "reject": 6
+      },
+      "original/lens/source": {
+        "hit": 50,
+        "wrong": 0,
+        "skip": 52,
+        "false": 0,
+        "reject": 0
+      },
+      "original/lens/stress": {
+        "hit": 0,
+        "wrong": 0,
+        "skip": 0,
+        "false": 0,
+        "reject": 264
+      },
+      "original/lens/suffix": {
+        "hit": 0,
+        "wrong": 0,
+        "skip": 0,
+        "false": 0,
+        "reject": 33
+      },
+      "original/repeat/all": {
+        "hit": 18,
+        "wrong": 0,
+        "skip": 84,
+        "false": 0,
+        "reject": 33
+      },
+      "original/repeat/full": {
+        "hit": 17,
+        "wrong": 0,
+        "skip": 56,
+        "false": 0,
+        "reject": 26
+      },
+      "original/repeat/letters": {
+        "hit": 16,
+        "wrong": 0,
+        "skip": 80,
+        "false": 0,
+        "reject": 0
+      },
+      "original/repeat/multiple": {
+        "hit": 0,
+        "wrong": 0,
+        "skip": 5,
+        "false": 0,
+        "reject": 1
+      },
+      "original/repeat/numeric": {
+        "hit": 2,
+        "wrong": 0,
+        "skip": 4,
+        "false": 0,
+        "reject": 0
+      },
+      "original/repeat/partial": {
+        "hit": 1,
+        "wrong": 0,
+        "skip": 23,
+        "false": 0,
+        "reject": 6
+      },
+      "original/repeat/source": {
+        "hit": 18,
+        "wrong": 0,
+        "skip": 84,
+        "false": 0,
+        "reject": 0
+      },
+      "original/repeat/stress": {
+        "hit": 0,
+        "wrong": 0,
+        "skip": 0,
+        "false": 0,
+        "reject": 264
+      },
+      "original/repeat/suffix": {
+        "hit": 0,
+        "wrong": 0,
+        "skip": 0,
+        "false": 0,
+        "reject": 33
+      },
+      "projection/inspect/all": {
+        "hit": 473,
+        "wrong": 0,
+        "skip": 107,
+        "false": 2,
+        "reject": 288
+      },
+      "projection/inspect/amount": {
+        "hit": 144,
+        "wrong": 0,
+        "skip": 30,
+        "false": 0,
+        "reject": 0
+      },
+      "projection/inspect/button": {
+        "hit": 92,
+        "wrong": 0,
+        "skip": 24,
+        "false": 0,
+        "reject": 0
+      },
+      "projection/inspect/digit": {
+        "hit": 0,
+        "wrong": 0,
+        "skip": 0,
+        "false": 0,
+        "reject": 116
+      },
+      "projection/inspect/duplicate": {
+        "hit": 0,
+        "wrong": 0,
+        "skip": 0,
+        "false": 2,
+        "reject": 56
+      },
+      "projection/inspect/identifier": {
+        "hit": 143,
+        "wrong": 0,
+        "skip": 31,
+        "false": 0,
+        "reject": 0
+      },
+      "projection/inspect/letters": {
+        "hit": 186,
+        "wrong": 0,
+        "skip": 46,
+        "false": 0,
+        "reject": 0
+      },
+      "projection/inspect/mild": {
+        "hit": 160,
+        "wrong": 0,
+        "skip": 20,
+        "false": 0,
+        "reject": 90
+      },
+      "projection/inspect/numeric": {
+        "hit": 287,
+        "wrong": 0,
+        "skip": 61,
+        "false": 0,
+        "reject": 0
+      },
+      "projection/inspect/status": {
+        "hit": 47,
+        "wrong": 0,
+        "skip": 11,
+        "false": 0,
+        "reject": 0
+      },
+      "projection/inspect/steep": {
+        "hit": 313,
+        "wrong": 0,
+        "skip": 87,
+        "false": 2,
+        "reject": 198
+      },
+      "projection/inspect/stress": {
+        "hit": 0,
+        "wrong": 0,
+        "skip": 0,
+        "false": 0,
+        "reject": 464
+      },
+      "projection/inspect/suffix": {
+        "hit": 0,
+        "wrong": 0,
+        "skip": 0,
+        "false": 0,
+        "reject": 116
+      },
+      "projection/inspect/title": {
+        "hit": 47,
+        "wrong": 0,
+        "skip": 11,
+        "false": 0,
+        "reject": 0
+      },
+      "projection/lens/all": {
+        "hit": 535,
+        "wrong": 0,
+        "skip": 45,
+        "false": 0,
+        "reject": 290
+      },
+      "projection/lens/amount": {
+        "hit": 166,
+        "wrong": 0,
+        "skip": 8,
+        "false": 0,
+        "reject": 0
+      },
+      "projection/lens/button": {
+        "hit": 110,
+        "wrong": 0,
+        "skip": 6,
+        "false": 0,
+        "reject": 0
+      },
+      "projection/lens/digit": {
+        "hit": 0,
+        "wrong": 0,
+        "skip": 0,
+        "false": 0,
+        "reject": 116
+      },
+      "projection/lens/duplicate": {
+        "hit": 0,
+        "wrong": 0,
+        "skip": 0,
+        "false": 0,
+        "reject": 58
+      },
+      "projection/lens/identifier": {
+        "hit": 148,
+        "wrong": 0,
+        "skip": 26,
+        "false": 0,
+        "reject": 0
+      },
+      "projection/lens/letters": {
+        "hit": 221,
+        "wrong": 0,
+        "skip": 11,
+        "false": 0,
+        "reject": 0
+      },
+      "projection/lens/mild": {
+        "hit": 175,
+        "wrong": 0,
+        "skip": 5,
+        "false": 0,
+        "reject": 90
+      },
+      "projection/lens/numeric": {
+        "hit": 314,
+        "wrong": 0,
+        "skip": 34,
+        "false": 0,
+        "reject": 0
+      },
+      "projection/lens/status": {
+        "hit": 56,
+        "wrong": 0,
+        "skip": 2,
+        "false": 0,
+        "reject": 0
+      },
+      "projection/lens/steep": {
+        "hit": 360,
+        "wrong": 0,
+        "skip": 40,
+        "false": 0,
+        "reject": 200
+      },
+      "projection/lens/stress": {
+        "hit": 0,
+        "wrong": 0,
+        "skip": 0,
+        "false": 0,
+        "reject": 464
+      },
+      "projection/lens/suffix": {
+        "hit": 0,
+        "wrong": 0,
+        "skip": 0,
+        "false": 0,
+        "reject": 116
+      },
+      "projection/lens/title": {
+        "hit": 55,
+        "wrong": 0,
+        "skip": 3,
+        "false": 0,
+        "reject": 0
+      },
+      "projection/repeat/all": {
+        "hit": 453,
+        "wrong": 0,
+        "skip": 127,
+        "false": 0,
+        "reject": 290
+      },
+      "projection/repeat/amount": {
+        "hit": 132,
+        "wrong": 0,
+        "skip": 42,
+        "false": 0,
+        "reject": 0
+      },
+      "projection/repeat/button": {
+        "hit": 84,
+        "wrong": 0,
+        "skip": 32,
+        "false": 0,
+        "reject": 0
+      },
+      "projection/repeat/digit": {
+        "hit": 0,
+        "wrong": 0,
+        "skip": 0,
+        "false": 0,
+        "reject": 116
+      },
+      "projection/repeat/duplicate": {
+        "hit": 0,
+        "wrong": 0,
+        "skip": 0,
+        "false": 0,
+        "reject": 58
+      },
+      "projection/repeat/identifier": {
+        "hit": 142,
+        "wrong": 0,
+        "skip": 32,
+        "false": 0,
+        "reject": 0
+      },
+      "projection/repeat/letters": {
+        "hit": 179,
+        "wrong": 0,
+        "skip": 53,
+        "false": 0,
+        "reject": 0
+      },
+      "projection/repeat/mild": {
+        "hit": 154,
+        "wrong": 0,
+        "skip": 26,
+        "false": 0,
+        "reject": 90
+      },
+      "projection/repeat/numeric": {
+        "hit": 274,
+        "wrong": 0,
+        "skip": 74,
+        "false": 0,
+        "reject": 0
+      },
+      "projection/repeat/status": {
+        "hit": 48,
+        "wrong": 0,
+        "skip": 10,
+        "false": 0,
+        "reject": 0
+      },
+      "projection/repeat/steep": {
+        "hit": 299,
+        "wrong": 0,
+        "skip": 101,
+        "false": 0,
+        "reject": 200
+      },
+      "projection/repeat/stress": {
+        "hit": 0,
+        "wrong": 0,
+        "skip": 0,
+        "false": 0,
+        "reject": 464
+      },
+      "projection/repeat/suffix": {
+        "hit": 0,
+        "wrong": 0,
+        "skip": 0,
+        "false": 0,
+        "reject": 116
+      },
+      "projection/repeat/title": {
+        "hit": 47,
+        "wrong": 0,
+        "skip": 11,
+        "false": 0,
+        "reject": 0
+      }
+    },
+    "latency_ms": {
+      "original/direct": {
+        "n": 33,
+        "p50": 3216.757,
+        "p95": 8557.793
+      },
+      "original/inspect": {
+        "n": 33,
+        "p50": 1384.755,
+        "p95": 4038.479
+      },
+      "original/lens": {
+        "n": 33,
+        "p50": 850.578,
+        "p95": 1644.419
+      },
+      "original/repeat": {
+        "n": 33,
+        "p50": 1375.116,
+        "p95": 4377.752
+      },
+      "projection/inspect": {
+        "n": 58,
+        "p50": 1993.638,
+        "p95": 3843.738
+      },
+      "projection/lens": {
+        "n": 58,
+        "p50": 744.422,
+        "p95": 2302.666
+      },
+      "projection/repeat": {
+        "n": 58,
+        "p50": 184.315,
+        "p95": 2922.367
+      }
+    },
+    "photo_recall": {
+      "original/direct": 0.43586,
+      "original/inspect": 0.31869,
+      "original/lens": 0.42677,
+      "original/repeat": 0.2303,
+      "projection/inspect": 0.81552,
+      "projection/lens": 0.92241,
+      "projection/repeat": 0.78103
+    },
+    "lens_minus_reference_photo_recall": {
+      "original/direct": {
+        "n": 33,
+        "mean": -0.00909,
+        "low": -0.2,
+        "high": 0.18535,
+        "better": 9,
+        "worse": 13
+      },
+      "original/inspect": {
+        "n": 33,
+        "mean": 0.10808,
+        "low": -0.09091,
+        "high": 0.30354,
+        "better": 15,
+        "worse": 11
+      },
+      "original/repeat": {
+        "n": 33,
+        "mean": 0.19646,
+        "low": 0.02424,
+        "high": 0.36061,
+        "better": 17,
+        "worse": 6
+      },
+      "projection/inspect": {
+        "n": 58,
+        "mean": 0.1069,
+        "low": 0.02931,
+        "high": 0.1931,
+        "better": 13,
+        "worse": 9
+      },
+      "projection/repeat": {
+        "n": 58,
+        "mean": 0.14138,
+        "low": 0.06724,
+        "high": 0.22586,
+        "better": 25,
+        "worse": 7
+      }
+    },
+    "lens_incomplete": {
+      "original": 0,
+      "projection": 0
+    }
+  }
+}
