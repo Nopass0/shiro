@@ -1,0 +1,64 @@
+{
+  "pages": {
+    "dev": 12,
+    "test": 24
+  },
+  "projection_seeds": {
+    "dev": 82479,
+    "test": 4226651
+  },
+  "views": [
+    "raw",
+    "auto",
+    "corners"
+  ],
+  "tasks_per_page": {
+    "text": 3,
+    "amount": 3,
+    "edit": 2,
+    "select": 1,
+    "button": 2,
+    "check": 2,
+    "radio": 2
+  },
+  "absent_per_page": 24,
+  "sha256": {
+    "bench/window_paper.c": "c52f8b1076bd3ce7b6f86fec1cd30c152d895f72c19030254ca6852c7fcf8f28",
+    "bench/window_paper.py": "0ec03874a16a0b2128bd1bfe8149f7cc5d8b8296c12b2032976a627c2c340eac",
+    "bench/window_win32.c": "9e058fb0b28970793e4ef868ccbaf44fceae25378fab6ddb21b11f348eeb7c5a",
+    "bench/window_dialog.py": "4631cf65826e528668d3e362f9ac01f1e66f40bb280d0ef69f8da22a8e150cdf",
+    "bench/window_select.py": "f1ce24e3582a8d1c00ddf898fb35adfb6d40ae36a8e5bf37704c139231c64c4c",
+    "scripts/angled_ocr.py": "34ffff9c9ce499b967f9ff8fe985f447a2019c6afe78a4390f6f8f5ec780988c",
+    "shira/panel.py": "e2261f7fe270a1ca78bb24f560ba78ed2a9abf38249f0fe5a47f6a3560d3a8a8",
+    "shira/glyphs.py": "3371a4e6cc26e3bdf3df580f7f111046442105907f5405de1c4c1d09418d0b4d",
+    "shira/glyph_dense.py": "43f38b104c62cd5b2d512734dbea424866a999ed469fd3a4f472bb26194f94a2",
+    "shira/glyph_contours.py": "4735e8a9b19ebe33e75798cfac577f15299823f096be35e3c737fe101f993090",
+    "shira/glyph_vocab.py": "527a2835512752e24c7709e3ae07b7cbe976103b98187410df2f10a6baf8a20d",
+    "shira/ocr.py": "d01c5498994f484745061083ff5e758c497c1c9bed82faa6ee53466b9421b2ca",
+    "shira/language.py": "c5e959465646c8df2227f4e5876bfe712659d10ec4b905b331b2c48d1d8b1924",
+    "shira/icons.py": "7e27693c528f26d829902f86bed456a29425a5a9e67a99ee1d182b87684955d1",
+    "shira/quick_ocr.py": "5ea3541f06af4121a2312277bf19acebad7eab86f62e9ba76f3655849591961d",
+    "shira/read_target.py": "0b91c41bc661aac61c42adb9f57895c8061ad56f2022919f72448c9de177769b",
+    "shira/printnet.py": "307cceb3183d923e611740ef1c69d4f5bfe177909269a6240dc030c2d500c63c",
+    "shira/window_address.py": "87db259b24f4f0396dcf4e45f1f2238c439c49abb0627d8b705e141ed543232c",
+    "shira/window_units.py": "660f507144be48539fc8e70d4480fb41b5c82022a74cfc1707858662f76fe074",
+    "shira/window_point.py": "1608d179910db513a45bed6d8de59b9ed7c7b09b00dbff528000c40f9562c777",
+    "shira/window_box.py": "926b047e13da9aa09f928155af32b522855ab0d35fd929252a318814702a0abf",
+    "shira/window_locale.py": "36bcc1b0daf22faa6e18b348997878526cd03b659bf1afd4a1f09e5ed65b6366",
+    "shira/window_control.py": "e5278261921bb6ab1758880a96c92a263304ebd382a46459d8a329010bbc2638",
+    "shira/window_features.py": "cdf13bd6d4cf8258112a52e9e116e0bcb1c34000e57c7605f5d2f52977a7e46e",
+    "shira/window_text.py": "a1b39a60a07e462f94ff82cd2646b87c3171d530cde30c01bd76a949e3e1b5b8",
+    "shira/window_select.py": "4f10d81af558c47ec8f59df794e1df9e8df44172fb2d076494501fe9bc6f71de",
+    "shira/window_panel.py": "dd6979ee3bebba053f7263a83839f4a8369424f98ab5b9bfbb9498c277960a96",
+    "shira/window_paper.py": "3a54a560f7ec95ab00bf4ba84f104318855c3d40d78e99f1fb5c24aeb869bde5",
+    "models/window_point.npz": "f08e5bc55364c4092d5e746d0bc2b6d4d3ab0524d5104dfb6b9d1880cf98b67c",
+    "models/window_panel.npz": "02d77a596083607c9d87963b4496e3ec751d42eaebefc247254475517aa70f18",
+    "models/window_select.npz": "f922627d7d219f74684f32a07959fe773e06cfd21eea8f91e6081afff6a6d0cf",
+    "models/window_box.npz": "2fa13020a7714d293f0f8d0f8cd8fb5923822c719ce0e49c6d769c2b77c2e2de",
+    "models/window_control.npz": "88da67f37cac5b52dbac12bfc8d1cfeae525e04ac56ba73d4cff68caee430750",
+    "models/window_caption.onnx": "8a68138dd75c537be6d65a016659e6d198c25b0e674bf94b56b28552fc8ab4f3",
+    "models/window_read.onnx": "73569c928cb464de5c50b69fd2dfcf68303eaef573810910466773c45c7d0ca0",
+    "models/glyphs.onnx": "b7a255b87de3b2bf5f1a92f899fd56ba77ba23b6862272f91eb77ebf6e5f5cef",
+    "models/panel.onnx": "4a445c386f8a597c7bb4ca766156f83b72d054ab1d78ec6c4c9e047bcea7ab87"
+  }
+}
