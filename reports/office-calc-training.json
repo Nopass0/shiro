@@ -1,0 +1,85 @@
+{
+  "scope": "Целые числа в положительном формате Calc, светлая тема, пять масштабов и два начертания. Учебный и отладочный наборы из разных синтетических книг одного вида. Разряды внутри листа зависимы.",
+  "training": {
+    "seed": 453001,
+    "sheets": 80,
+    "sha256": "85c92573dbca31bb9c5d132c2af903788135676dc825f3fa03199863cce1d070",
+    "cells": 2880,
+    "digits": 10744
+  },
+  "development": {
+    "seed": 632412,
+    "sheets": 25,
+    "sha256": "58a2ac46d2c4b09adfa0bfec78aa884b69a6c3014ec22e5da1f9d6ddc1c8460a",
+    "cells": 900,
+    "digits": 3341
+  },
+  "parameters": 12251,
+  "optimizer": "ShiraStep",
+  "epochs": 35,
+  "initial_dev": {
+    "incorrect_slots": 6856,
+    "incorrect_numbers": 900,
+    "uncertain_numbers": 900
+  },
+  "final_train": {
+    "incorrect_slots": 0,
+    "incorrect_numbers": 0,
+    "uncertain_numbers": 0
+  },
+  "validation": [
+    {
+      "epoch": 1,
+      "dev": {
+        "incorrect_slots": 47,
+        "incorrect_numbers": 40,
+        "uncertain_numbers": 900
+      }
+    },
+    {
+      "epoch": 5,
+      "dev": {
+        "incorrect_slots": 1,
+        "incorrect_numbers": 1,
+        "uncertain_numbers": 11
+      }
+    },
+    {
+      "epoch": 10,
+      "dev": {
+        "incorrect_slots": 0,
+        "incorrect_numbers": 0,
+        "uncertain_numbers": 3
+      }
+    },
+    {
+      "epoch": 15,
+      "dev": {
+        "incorrect_slots": 0,
+        "incorrect_numbers": 0,
+        "uncertain_numbers": 1
+      }
+    },
+    {
+      "epoch": 25,
+      "dev": {
+        "incorrect_slots": 0,
+        "incorrect_numbers": 0,
+        "uncertain_numbers": 0
+      }
+    },
+    {
+      "epoch": 35,
+      "dev": {
+        "incorrect_slots": 0,
+        "incorrect_numbers": 0,
+        "uncertain_numbers": 0
+      }
+    }
+  ],
+  "reader_dev": {
+    "rejected": 0,
+    "incorrect": 0
+  },
+  "sha256": "6c7e32c95cba7d928916d421c3378054ec2c29d19bdf15986de96927df17724b"
+}

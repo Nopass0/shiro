@@ -1,0 +1,2270 @@
+{
+  "scope": "Linux, отдельный движок Calc через LibreOfficeKit без окон. Синтетические книги. Получает изображение страницы и список заголовков. Изменяет через события мыши и клавиатуры, после сохранения независимая проверка всех значений. Полное время включает открытие и сохранение, без сборки, старта процесса, загрузки моделей и проверки XML. Начальное время от кадра до команды. Время последующих решений включает остановки.",
+  "version": {
+    "ProductName": "LibreOfficeDev",
+    "ProductVersion": "26.8",
+    "ProductExtension": ".0.0.alpha0",
+    "BuildId": "2c87e51eeaa2b413ff4ae097b2705eea1995d8e5"
+  },
+  "headers_sha256": {
+    "LibreOfficeKit.h": "27def65f5772e74066547556374c9ab204eaa934d29215f074b54a0d8a0b9759",
+    "LibreOfficeKitTypes.h": "dab2018c6a3fd6462813ba7748f11764333e39cf64e65a0b24e8570c7174a55e",
+    "LibreOfficeKitInit.h": "8c31a6d734081d7e55ce9b7de25bf65474b6e348c1f378331c68cde6c90067a2",
+    "LibreOfficeKitEnums.h": "036e9a46f0163579b7770cfe014442dd8ba424b782eb740bb67f4ecc0d872791"
+  },
+  "model_sha256": "6c7e32c95cba7d928916d421c3378054ec2c29d19bdf15986de96927df17724b",
+  "seed": 9998371,
+  "summary": {
+    "count": 63,
+    "passed": 63,
+    "by_mode": {
+      "transfer": {
+        "count": 3,
+        "passed": 3
+      },
+      "blank": {
+        "count": 10,
+        "passed": 10
+      },
+      "wrong": {
+        "count": 10,
+        "passed": 10
+      },
+      "partial": {
+        "count": 10,
+        "passed": 10
+      },
+      "typo": {
+        "count": 10,
+        "passed": 10
+      },
+      "unchanged": {
+        "count": 10,
+        "passed": 10
+      },
+      "missing_data": {
+        "count": 10,
+        "passed": 10
+      }
+    },
+    "saved_correct": 63,
+    "nonempty_saved_cells": 2256,
+    "actions": {
+      "click": 119,
+      "type": 119,
+      "stop": 53,
+      "halt": 10
+    },
+    "injected": 13,
+    "corrections": 13,
+    "extra_frames": 126,
+    "initial_ms": {
+      "count": 63,
+      "median": 13.514,
+      "p95": 50.648,
+      "max": 130.735
+    },
+    "followup_ms": {
+      "count": 238,
+      "median": 1.268,
+      "p95": 7.278,
+      "max": 29.152
+    },
+    "full_ms": {
+      "count": 63,
+      "median": 433.739,
+      "p95": 1141.722,
+      "max": 1600.697
+    }
+  },
+  "cases": [
+    {
+      "seed": 576983278,
+      "mode": "transfer",
+      "scale": 10,
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rows": 6,
+      "requested": [
+        "Сумма",
+        "Объём",
+        "Заказов"
+      ],
+      "actions": {
+        "click": 4,
+        "type": 4,
+        "stop": 1
+      },
+      "initial_ms": 18.626,
+      "full_ms": 1072.904,
+      "changed": 3,
+      "extra_frames": 4,
+      "readback": [
+        707877,
+        707876,
+        1546,
+        58
+      ],
+      "corrections": 1,
+      "injected": true,
+      "reason": "",
+      "saved_cells": 32,
+      "saved_correct": true,
+      "ok": true
+    },
+    {
+      "seed": 21407081,
+      "mode": "transfer",
+      "scale": 11,
+      "order": [
+        3,
+        2,
+        0,
+        1
+      ],
+      "rows": 6,
+      "requested": [
+        "Сумма",
+        "Объём",
+        "Заказов"
+      ],
+      "actions": {
+        "click": 4,
+        "type": 4,
+        "stop": 1
+      },
+      "initial_ms": 50.648,
+      "full_ms": 1600.697,
+      "changed": 3,
+      "extra_frames": 5,
+      "readback": [
+        685699,
+        685698,
+        1495,
+        57
+      ],
+      "corrections": 1,
+      "injected": true,
+      "reason": "",
+      "saved_cells": 32,
+      "saved_correct": true,
+      "ok": true
+    },
+    {
+      "seed": 16752611,
+      "mode": "transfer",
+      "scale": 12,
+      "order": [
+        1,
+        0,
+        2,
+        3
+      ],
+      "rows": 6,
+      "requested": [
+        "Сумма",
+        "Объём",
+        "Заказов"
+      ],
+      "actions": {
+        "click": 4,
+        "type": 4,
+        "stop": 1
+      },
+      "initial_ms": 34.565,
+      "full_ms": 1078.165,
+      "changed": 3,
+      "extra_frames": 4,
+      "readback": [
+        617961,
+        617960,
+        1562,
+        63
+      ],
+      "corrections": 1,
+      "injected": true,
+      "reason": "",
+      "saved_cells": 32,
+      "saved_correct": true,
+      "ok": true
+    },
+    {
+      "seed": 1983807022,
+      "mode": "blank",
+      "scale": 10,
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rows": 10,
+      "requested": [
+        "Заказов",
+        "Объём",
+        "Сумма"
+      ],
+      "actions": {
+        "click": 3,
+        "type": 3,
+        "stop": 1
+      },
+      "initial_ms": 34.975,
+      "full_ms": 1130.455,
+      "changed": 3,
+      "extra_frames": 3,
+      "readback": [
+        725,
+        9193,
+        2253917
+      ],
+      "corrections": 0,
+      "injected": false,
+      "reason": "",
+      "saved_cells": 48,
+      "saved_correct": true,
+      "ok": true
+    },
+    {
+      "seed": 947148003,
+      "mode": "wrong",
+      "scale": 11,
+      "order": [
+        2,
+        3,
+        0,
+        1
+      ],
+      "rows": 11,
+      "requested": [
+        "Объём",
+        "Сумма",
+        "Заказов"
+      ],
+      "actions": {
+        "click": 2,
+        "type": 2,
+        "stop": 1
+      },
+      "initial_ms": 130.735,
+      "full_ms": 1086.137,
+      "changed": 2,
+      "extra_frames": 3,
+      "readback": [
+        1426183,
+        555
+      ],
+      "corrections": 0,
+      "injected": false,
+      "reason": "",
+      "saved_cells": 52,
+      "saved_correct": true,
+      "ok": true
+    },
+    {
+      "seed": 1319030863,
+      "mode": "partial",
+      "scale": 12,
+      "order": [
+        1,
+        0,
+        2,
+        3
+      ],
+      "rows": 5,
+      "requested": [
+        "Заказов",
+        "Объём"
+      ],
+      "actions": {
+        "click": 2,
+        "type": 2,
+        "stop": 1
+      },
+      "initial_ms": 8.315,
+      "full_ms": 288.546,
+      "changed": 2,
+      "extra_frames": 2,
+      "readback": [
+        445,
+        7237
+      ],
+      "corrections": 0,
+      "injected": false,
+      "reason": "",
+      "saved_cells": 28,
+      "saved_correct": true,
+      "ok": true
+    },
+    {
+      "seed": 65830567,
+      "mode": "typo",
+      "scale": 13,
+      "order": [
+        1,
+        0,
+        3,
+        2
+      ],
+      "rows": 3,
+      "requested": [
+        "Заказов",
+        "Сумма",
+        "Объём"
+      ],
+      "actions": {
+        "click": 4,
+        "type": 4,
+        "stop": 1
+      },
+      "initial_ms": 11.998,
+      "full_ms": 494.379,
+      "changed": 3,
+      "extra_frames": 4,
+      "readback": [
+        207,
+        206,
+        309978,
+        1569
+      ],
+      "corrections": 1,
+      "injected": true,
+      "reason": "",
+      "saved_cells": 20,
+      "saved_correct": true,
+      "ok": true
+    },
+    {
+      "seed": 1628430114,
+      "mode": "unchanged",
+      "scale": 14,
+      "order": [
+        0,
+        2,
+        3,
+        1
+      ],
+      "rows": 8,
+      "requested": [
+        "Сумма",
+        "Объём",
+        "Заказов"
+      ],
+      "actions": {
+        "stop": 1
+      },
+      "initial_ms": 33.054,
+      "full_ms": 179.645,
+      "changed": 0,
+      "extra_frames": 0,
+      "readback": [],
+      "corrections": 0,
+      "injected": false,
+      "reason": "",
+      "saved_cells": 40,
+      "saved_correct": true,
+      "ok": true
+    },
+    {
+      "seed": 1205136211,
+      "mode": "missing_data",
+      "scale": 10,
+      "order": [
+        0,
+        3,
+        1,
+        2
+      ],
+      "rows": 10,
+      "requested": [
+        "Сумма",
+        "Заказов",
+        "Объём"
+      ],
+      "actions": {
+        "halt": 1
+      },
+      "initial_ms": 12.142,
+      "full_ms": 200.258,
+      "changed": 0,
+      "extra_frames": 0,
+      "readback": [],
+      "corrections": 0,
+      "injected": false,
+      "reason": "Пустое значение в исходных строках.",
+      "saved_cells": 44,
+      "saved_correct": true,
+      "ok": true
+    },
+    {
+      "seed": 132732773,
+      "mode": "blank",
+      "scale": 11,
+      "order": [
+        3,
+        0,
+        2,
+        1
+      ],
+      "rows": 4,
+      "requested": [
+        "Заказов",
+        "Сумма",
+        "Объём"
+      ],
+      "actions": {
+        "click": 3,
+        "type": 3,
+        "stop": 1
+      },
+      "initial_ms": 11.445,
+      "full_ms": 714.014,
+      "changed": 3,
+      "extra_frames": 3,
+      "readback": [
+        288,
+        534745,
+        3974
+      ],
+      "corrections": 0,
+      "injected": false,
+      "reason": "",
+      "saved_cells": 24,
+      "saved_correct": true,
+      "ok": true
+    },
+    {
+      "seed": 970131543,
+      "mode": "wrong",
+      "scale": 12,
+      "order": [
+        1,
+        2,
+        3,
+        0
+      ],
+      "rows": 7,
+      "requested": [
+        "Заказов",
+        "Объём",
+        "Сумма"
+      ],
+      "actions": {
+        "click": 2,
+        "type": 2,
+        "stop": 1
+      },
+      "initial_ms": 34.01,
+      "full_ms": 371.088,
+      "changed": 2,
+      "extra_frames": 2,
+      "readback": [
+        337,
+        503901
+      ],
+      "corrections": 0,
+      "injected": false,
+      "reason": "",
+      "saved_cells": 36,
+      "saved_correct": true,
+      "ok": true
+    },
+    {
+      "seed": 1456275146,
+      "mode": "partial",
+      "scale": 13,
+      "order": [
+        0,
+        3,
+        1,
+        2
+      ],
+      "rows": 9,
+      "requested": [
+        "Объём",
+        "Сумма"
+      ],
+      "actions": {
+        "click": 2,
+        "type": 2,
+        "stop": 1
+      },
+      "initial_ms": 17.573,
+      "full_ms": 364.545,
+      "changed": 2,
+      "extra_frames": 2,
+      "readback": [
+        11925,
+        2157027
+      ],
+      "corrections": 0,
+      "injected": false,
+      "reason": "",
+      "saved_cells": 44,
+      "saved_correct": true,
+      "ok": true
+    },
+    {
+      "seed": 1580143770,
+      "mode": "typo",
+      "scale": 14,
+      "order": [
+        3,
+        1,
+        2,
+        0
+      ],
+      "rows": 7,
+      "requested": [
+        "Заказов",
+        "Сумма",
+        "Объём"
+      ],
+      "actions": {
+        "click": 4,
+        "type": 4,
+        "stop": 1
+      },
+      "initial_ms": 10.978,
+      "full_ms": 433.739,
+      "changed": 3,
+      "extra_frames": 4,
+      "readback": [
+        438,
+        437,
+        851771,
+        4559
+      ],
+      "corrections": 1,
+      "injected": true,
+      "reason": "",
+      "saved_cells": 36,
+      "saved_correct": true,
+      "ok": true
+    },
+    {
+      "seed": 937696018,
+      "mode": "unchanged",
+      "scale": 10,
+      "order": [
+        2,
+        0,
+        3,
+        1
+      ],
+      "rows": 9,
+      "requested": [
+        "Заказов",
+        "Сумма",
+        "Объём"
+      ],
+      "actions": {
+        "stop": 1
+      },
+      "initial_ms": 30.169,
+      "full_ms": 271.869,
+      "changed": 0,
+      "extra_frames": 0,
+      "readback": [],
+      "corrections": 0,
+      "injected": false,
+      "reason": "",
+      "saved_cells": 44,
+      "saved_correct": true,
+      "ok": true
+    },
+    {
+      "seed": 1247561683,
+      "mode": "missing_data",
+      "scale": 11,
+      "order": [
+        1,
+        0,
+        2,
+        3
+      ],
+      "rows": 8,
+      "requested": [
+        "Заказов",
+        "Объём",
+        "Сумма"
+      ],
+      "actions": {
+        "halt": 1
+      },
+      "initial_ms": 29.958,
+      "full_ms": 215.982,
+      "changed": 0,
+      "extra_frames": 0,
+      "readback": [],
+      "corrections": 0,
+      "injected": false,
+      "reason": "Пустое значение в исходных строках.",
+      "saved_cells": 36,
+      "saved_correct": true,
+      "ok": true
+    },
+    {
+      "seed": 1798073871,
+      "mode": "blank",
+      "scale": 12,
+      "order": [
+        3,
+        2,
+        0,
+        1
+      ],
+      "rows": 5,
+      "requested": [
+        "Заказов",
+        "Объём",
+        "Сумма"
+      ],
+      "actions": {
+        "click": 3,
+        "type": 3,
+        "stop": 1
+      },
+      "initial_ms": 20.549,
+      "full_ms": 677.804,
+      "changed": 3,
+      "extra_frames": 3,
+      "readback": [
+        423,
+        6830,
+        736082
+      ],
+      "corrections": 0,
+      "injected": false,
+      "reason": "",
+      "saved_cells": 28,
+      "saved_correct": true,
+      "ok": true
+    },
+    {
+      "seed": 1199459143,
+      "mode": "wrong",
+      "scale": 13,
+      "order": [
+        2,
+        1,
+        3,
+        0
+      ],
+      "rows": 8,
+      "requested": [
+        "Объём",
+        "Заказов",
+        "Сумма"
+      ],
+      "actions": {
+        "click": 2,
+        "type": 2,
+        "stop": 1
+      },
+      "initial_ms": 50.677,
+      "full_ms": 404.791,
+      "changed": 2,
+      "extra_frames": 2,
+      "readback": [
+        474,
+        1055896
+      ],
+      "corrections": 0,
+      "injected": false,
+      "reason": "",
+      "saved_cells": 40,
+      "saved_correct": true,
+      "ok": true
+    },
+    {
+      "seed": 740578884,
+      "mode": "partial",
+      "scale": 14,
+      "order": [
+        1,
+        3,
+        2,
+        0
+      ],
+      "rows": 9,
+      "requested": [
+        "Заказов"
+      ],
+      "actions": {
+        "click": 1,
+        "type": 1,
+        "stop": 1
+      },
+      "initial_ms": 13.924,
+      "full_ms": 277.054,
+      "changed": 1,
+      "extra_frames": 1,
+      "readback": [
+        648
+      ],
+      "corrections": 0,
+      "injected": false,
+      "reason": "",
+      "saved_cells": 44,
+      "saved_correct": true,
+      "ok": true
+    },
+    {
+      "seed": 790139320,
+      "mode": "typo",
+      "scale": 10,
+      "order": [
+        1,
+        3,
+        0,
+        2
+      ],
+      "rows": 6,
+      "requested": [
+        "Объём",
+        "Сумма",
+        "Заказов"
+      ],
+      "actions": {
+        "click": 4,
+        "type": 4,
+        "stop": 1
+      },
+      "initial_ms": 15.134,
+      "full_ms": 900.973,
+      "changed": 3,
+      "extra_frames": 5,
+      "readback": [
+        5785,
+        5784,
+        732590,
+        499
+      ],
+      "corrections": 1,
+      "injected": true,
+      "reason": "",
+      "saved_cells": 32,
+      "saved_correct": true,
+      "ok": true
+    },
+    {
+      "seed": 562842543,
+      "mode": "unchanged",
+      "scale": 11,
+      "order": [
+        3,
+        1,
+        0,
+        2
+      ],
+      "rows": 4,
+      "requested": [
+        "Заказов",
+        "Сумма",
+        "Объём"
+      ],
+      "actions": {
+        "stop": 1
+      },
+      "initial_ms": 12.875,
+      "full_ms": 372.86,
+      "changed": 0,
+      "extra_frames": 0,
+      "readback": [],
+      "corrections": 0,
+      "injected": false,
+      "reason": "",
+      "saved_cells": 24,
+      "saved_correct": true,
+      "ok": true
+    },
+    {
+      "seed": 1128177167,
+      "mode": "missing_data",
+      "scale": 12,
+      "order": [
+        1,
+        0,
+        2,
+        3
+      ],
+      "rows": 8,
+      "requested": [
+        "Заказов",
+        "Сумма",
+        "Объём"
+      ],
+      "actions": {
+        "halt": 1
+      },
+      "initial_ms": 8.489,
+      "full_ms": 196.63,
+      "changed": 0,
+      "extra_frames": 0,
+      "readback": [],
+      "corrections": 0,
+      "injected": false,
+      "reason": "Пустое значение в исходных строках.",
+      "saved_cells": 36,
+      "saved_correct": true,
+      "ok": true
+    },
+    {
+      "seed": 1158293551,
+      "mode": "blank",
+      "scale": 13,
+      "order": [
+        2,
+        0,
+        3,
+        1
+      ],
+      "rows": 6,
+      "requested": [
+        "Объём",
+        "Сумма",
+        "Заказов"
+      ],
+      "actions": {
+        "click": 3,
+        "type": 3,
+        "stop": 1
+      },
+      "initial_ms": 12.718,
+      "full_ms": 611.143,
+      "changed": 3,
+      "extra_frames": 3,
+      "readback": [
+        4538,
+        507174,
+        437
+      ],
+      "corrections": 0,
+      "injected": false,
+      "reason": "",
+      "saved_cells": 32,
+      "saved_correct": true,
+      "ok": true
+    },
+    {
+      "seed": 2088070042,
+      "mode": "wrong",
+      "scale": 14,
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rows": 4,
+      "requested": [
+        "Заказов",
+        "Объём",
+        "Сумма"
+      ],
+      "actions": {
+        "click": 2,
+        "type": 2,
+        "stop": 1
+      },
+      "initial_ms": 11.202,
+      "full_ms": 406.698,
+      "changed": 2,
+      "extra_frames": 2,
+      "readback": [
+        526,
+        1375782
+      ],
+      "corrections": 0,
+      "injected": false,
+      "reason": "",
+      "saved_cells": 24,
+      "saved_correct": true,
+      "ok": true
+    },
+    {
+      "seed": 1406104446,
+      "mode": "partial",
+      "scale": 10,
+      "order": [
+        3,
+        0,
+        2,
+        1
+      ],
+      "rows": 4,
+      "requested": [
+        "Объём"
+      ],
+      "actions": {
+        "click": 1,
+        "type": 1,
+        "stop": 1
+      },
+      "initial_ms": 13.483,
+      "full_ms": 272.162,
+      "changed": 1,
+      "extra_frames": 1,
+      "readback": [
+        6235
+      ],
+      "corrections": 0,
+      "injected": false,
+      "reason": "",
+      "saved_cells": 24,
+      "saved_correct": true,
+      "ok": true
+    },
+    {
+      "seed": 1480400395,
+      "mode": "typo",
+      "scale": 11,
+      "order": [
+        1,
+        0,
+        3,
+        2
+      ],
+      "rows": 5,
+      "requested": [
+        "Заказов",
+        "Сумма",
+        "Объём"
+      ],
+      "actions": {
+        "click": 4,
+        "type": 4,
+        "stop": 1
+      },
+      "initial_ms": 9.525,
+      "full_ms": 504.607,
+      "changed": 3,
+      "extra_frames": 4,
+      "readback": [
+        346,
+        345,
+        572468,
+        3604
+      ],
+      "corrections": 1,
+      "injected": true,
+      "reason": "",
+      "saved_cells": 28,
+      "saved_correct": true,
+      "ok": true
+    },
+    {
+      "seed": 948391953,
+      "mode": "unchanged",
+      "scale": 12,
+      "order": [
+        3,
+        2,
+        0,
+        1
+      ],
+      "rows": 8,
+      "requested": [
+        "Сумма",
+        "Заказов",
+        "Объём"
+      ],
+      "actions": {
+        "stop": 1
+      },
+      "initial_ms": 12.707,
+      "full_ms": 192.215,
+      "changed": 0,
+      "extra_frames": 0,
+      "readback": [],
+      "corrections": 0,
+      "injected": false,
+      "reason": "",
+      "saved_cells": 40,
+      "saved_correct": true,
+      "ok": true
+    },
+    {
+      "seed": 974448458,
+      "mode": "missing_data",
+      "scale": 13,
+      "order": [
+        0,
+        2,
+        1,
+        3
+      ],
+      "rows": 7,
+      "requested": [
+        "Объём",
+        "Сумма",
+        "Заказов"
+      ],
+      "actions": {
+        "halt": 1
+      },
+      "initial_ms": 18.102,
+      "full_ms": 155.217,
+      "changed": 0,
+      "extra_frames": 0,
+      "readback": [],
+      "corrections": 0,
+      "injected": false,
+      "reason": "Пустое значение в исходных строках.",
+      "saved_cells": 32,
+      "saved_correct": true,
+      "ok": true
+    },
+    {
+      "seed": 1907585761,
+      "mode": "blank",
+      "scale": 14,
+      "order": [
+        2,
+        1,
+        0,
+        3
+      ],
+      "rows": 7,
+      "requested": [
+        "Заказов",
+        "Сумма",
+        "Объём"
+      ],
+      "actions": {
+        "click": 3,
+        "type": 3,
+        "stop": 1
+      },
+      "initial_ms": 11.869,
+      "full_ms": 523.809,
+      "changed": 3,
+      "extra_frames": 3,
+      "readback": [
+        446,
+        807394,
+        4640
+      ],
+      "corrections": 0,
+      "injected": false,
+      "reason": "",
+      "saved_cells": 36,
+      "saved_correct": true,
+      "ok": true
+    },
+    {
+      "seed": 899652124,
+      "mode": "wrong",
+      "scale": 10,
+      "order": [
+        0,
+        2,
+        3,
+        1
+      ],
+      "rows": 11,
+      "requested": [
+        "Заказов",
+        "Сумма",
+        "Объём"
+      ],
+      "actions": {
+        "click": 2,
+        "type": 2,
+        "stop": 1
+      },
+      "initial_ms": 13.653,
+      "full_ms": 413.504,
+      "changed": 2,
+      "extra_frames": 2,
+      "readback": [
+        996,
+        2225176
+      ],
+      "corrections": 0,
+      "injected": false,
+      "reason": "",
+      "saved_cells": 52,
+      "saved_correct": true,
+      "ok": true
+    },
+    {
+      "seed": 1741994791,
+      "mode": "partial",
+      "scale": 11,
+      "order": [
+        2,
+        0,
+        1,
+        3
+      ],
+      "rows": 11,
+      "requested": [
+        "Сумма",
+        "Объём"
+      ],
+      "actions": {
+        "click": 2,
+        "type": 2,
+        "stop": 1
+      },
+      "initial_ms": 10.114,
+      "full_ms": 432.476,
+      "changed": 2,
+      "extra_frames": 2,
+      "readback": [
+        773384,
+        6888
+      ],
+      "corrections": 0,
+      "injected": false,
+      "reason": "",
+      "saved_cells": 52,
+      "saved_correct": true,
+      "ok": true
+    },
+    {
+      "seed": 1901082810,
+      "mode": "typo",
+      "scale": 12,
+      "order": [
+        3,
+        2,
+        0,
+        1
+      ],
+      "rows": 3,
+      "requested": [
+        "Объём",
+        "Сумма",
+        "Заказов"
+      ],
+      "actions": {
+        "click": 4,
+        "type": 4,
+        "stop": 1
+      },
+      "initial_ms": 33.433,
+      "full_ms": 612.584,
+      "changed": 3,
+      "extra_frames": 4,
+      "readback": [
+        3791,
+        3790,
+        802520,
+        295
+      ],
+      "corrections": 1,
+      "injected": true,
+      "reason": "",
+      "saved_cells": 20,
+      "saved_correct": true,
+      "ok": true
+    },
+    {
+      "seed": 820723329,
+      "mode": "unchanged",
+      "scale": 13,
+      "order": [
+        1,
+        3,
+        0,
+        2
+      ],
+      "rows": 7,
+      "requested": [
+        "Объём",
+        "Заказов",
+        "Сумма"
+      ],
+      "actions": {
+        "stop": 1
+      },
+      "initial_ms": 13.272,
+      "full_ms": 187.109,
+      "changed": 0,
+      "extra_frames": 0,
+      "readback": [],
+      "corrections": 0,
+      "injected": false,
+      "reason": "",
+      "saved_cells": 36,
+      "saved_correct": true,
+      "ok": true
+    },
+    {
+      "seed": 1351543007,
+      "mode": "missing_data",
+      "scale": 14,
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rows": 9,
+      "requested": [
+        "Объём",
+        "Заказов",
+        "Сумма"
+      ],
+      "actions": {
+        "halt": 1
+      },
+      "initial_ms": 12.666,
+      "full_ms": 190.443,
+      "changed": 0,
+      "extra_frames": 0,
+      "readback": [],
+      "corrections": 0,
+      "injected": false,
+      "reason": "Пустое значение в исходных строках.",
+      "saved_cells": 40,
+      "saved_correct": true,
+      "ok": true
+    },
+    {
+      "seed": 994894335,
+      "mode": "blank",
+      "scale": 10,
+      "order": [
+        3,
+        1,
+        2,
+        0
+      ],
+      "rows": 10,
+      "requested": [
+        "Сумма",
+        "Заказов",
+        "Объём"
+      ],
+      "actions": {
+        "click": 3,
+        "type": 3,
+        "stop": 1
+      },
+      "initial_ms": 22.293,
+      "full_ms": 490.195,
+      "changed": 3,
+      "extra_frames": 3,
+      "readback": [
+        1974546,
+        730,
+        9499
+      ],
+      "corrections": 0,
+      "injected": false,
+      "reason": "",
+      "saved_cells": 48,
+      "saved_correct": true,
+      "ok": true
+    },
+    {
+      "seed": 1648916720,
+      "mode": "wrong",
+      "scale": 11,
+      "order": [
+        3,
+        1,
+        2,
+        0
+      ],
+      "rows": 11,
+      "requested": [
+        "Объём",
+        "Заказов",
+        "Сумма"
+      ],
+      "actions": {
+        "click": 2,
+        "type": 2,
+        "stop": 1
+      },
+      "initial_ms": 45.653,
+      "full_ms": 1141.722,
+      "changed": 2,
+      "extra_frames": 3,
+      "readback": [
+        800,
+        1382116
+      ],
+      "corrections": 0,
+      "injected": false,
+      "reason": "",
+      "saved_cells": 52,
+      "saved_correct": true,
+      "ok": true
+    },
+    {
+      "seed": 653750354,
+      "mode": "partial",
+      "scale": 12,
+      "order": [
+        2,
+        1,
+        0,
+        3
+      ],
+      "rows": 11,
+      "requested": [
+        "Объём",
+        "Заказов"
+      ],
+      "actions": {
+        "click": 2,
+        "type": 2,
+        "stop": 1
+      },
+      "initial_ms": 12.736,
+      "full_ms": 620.679,
+      "changed": 2,
+      "extra_frames": 2,
+      "readback": [
+        8912,
+        638
+      ],
+      "corrections": 0,
+      "injected": false,
+      "reason": "",
+      "saved_cells": 52,
+      "saved_correct": true,
+      "ok": true
+    },
+    {
+      "seed": 1651527304,
+      "mode": "typo",
+      "scale": 13,
+      "order": [
+        2,
+        3,
+        1,
+        0
+      ],
+      "rows": 3,
+      "requested": [
+        "Заказов",
+        "Объём",
+        "Сумма"
+      ],
+      "actions": {
+        "click": 4,
+        "type": 4,
+        "stop": 1
+      },
+      "initial_ms": 14.293,
+      "full_ms": 1280.234,
+      "changed": 3,
+      "extra_frames": 4,
+      "readback": [
+        183,
+        182,
+        2966,
+        562896
+      ],
+      "corrections": 1,
+      "injected": true,
+      "reason": "",
+      "saved_cells": 20,
+      "saved_correct": true,
+      "ok": true
+    },
+    {
+      "seed": 221825015,
+      "mode": "unchanged",
+      "scale": 14,
+      "order": [
+        2,
+        1,
+        0,
+        3
+      ],
+      "rows": 10,
+      "requested": [
+        "Сумма",
+        "Объём",
+        "Заказов"
+      ],
+      "actions": {
+        "stop": 1
+      },
+      "initial_ms": 34.163,
+      "full_ms": 217.854,
+      "changed": 0,
+      "extra_frames": 0,
+      "readback": [],
+      "corrections": 0,
+      "injected": false,
+      "reason": "",
+      "saved_cells": 48,
+      "saved_correct": true,
+      "ok": true
+    },
+    {
+      "seed": 1152021780,
+      "mode": "missing_data",
+      "scale": 10,
+      "order": [
+        0,
+        1,
+        3,
+        2
+      ],
+      "rows": 8,
+      "requested": [
+        "Объём",
+        "Заказов",
+        "Сумма"
+      ],
+      "actions": {
+        "halt": 1
+      },
+      "initial_ms": 18.142,
+      "full_ms": 269.617,
+      "changed": 0,
+      "extra_frames": 0,
+      "readback": [],
+      "corrections": 0,
+      "injected": false,
+      "reason": "Пустое значение в исходных строках.",
+      "saved_cells": 36,
+      "saved_correct": true,
+      "ok": true
+    },
+    {
+      "seed": 2009080455,
+      "mode": "blank",
+      "scale": 11,
+      "order": [
+        3,
+        2,
+        0,
+        1
+      ],
+      "rows": 3,
+      "requested": [
+        "Объём",
+        "Сумма",
+        "Заказов"
+      ],
+      "actions": {
+        "click": 3,
+        "type": 3,
+        "stop": 1
+      },
+      "initial_ms": 40.405,
+      "full_ms": 1211.258,
+      "changed": 3,
+      "extra_frames": 5,
+      "readback": [
+        4946,
+        1079218,
+        316
+      ],
+      "corrections": 0,
+      "injected": false,
+      "reason": "",
+      "saved_cells": 20,
+      "saved_correct": true,
+      "ok": true
+    },
+    {
+      "seed": 1056853064,
+      "mode": "wrong",
+      "scale": 12,
+      "order": [
+        0,
+        2,
+        3,
+        1
+      ],
+      "rows": 10,
+      "requested": [
+        "Заказов",
+        "Объём",
+        "Сумма"
+      ],
+      "actions": {
+        "click": 2,
+        "type": 2,
+        "stop": 1
+      },
+      "initial_ms": 13.514,
+      "full_ms": 547.834,
+      "changed": 2,
+      "extra_frames": 2,
+      "readback": [
+        1064,
+        1823871
+      ],
+      "corrections": 0,
+      "injected": false,
+      "reason": "",
+      "saved_cells": 48,
+      "saved_correct": true,
+      "ok": true
+    },
+    {
+      "seed": 1391535405,
+      "mode": "partial",
+      "scale": 13,
+      "order": [
+        3,
+        2,
+        1,
+        0
+      ],
+      "rows": 6,
+      "requested": [
+        "Заказов",
+        "Объём"
+      ],
+      "actions": {
+        "click": 2,
+        "type": 2,
+        "stop": 1
+      },
+      "initial_ms": 10.29,
+      "full_ms": 499.735,
+      "changed": 2,
+      "extra_frames": 2,
+      "readback": [
+        336,
+        4958
+      ],
+      "corrections": 0,
+      "injected": false,
+      "reason": "",
+      "saved_cells": 32,
+      "saved_correct": true,
+      "ok": true
+    },
+    {
+      "seed": 1906288454,
+      "mode": "typo",
+      "scale": 14,
+      "order": [
+        1,
+        2,
+        0,
+        3
+      ],
+      "rows": 10,
+      "requested": [
+        "Заказов",
+        "Объём",
+        "Сумма"
+      ],
+      "actions": {
+        "click": 4,
+        "type": 4,
+        "stop": 1
+      },
+      "initial_ms": 33.409,
+      "full_ms": 622.26,
+      "changed": 3,
+      "extra_frames": 4,
+      "readback": [
+        633,
+        632,
+        6822,
+        1199276
+      ],
+      "corrections": 1,
+      "injected": true,
+      "reason": "",
+      "saved_cells": 48,
+      "saved_correct": true,
+      "ok": true
+    },
+    {
+      "seed": 1257258483,
+      "mode": "unchanged",
+      "scale": 10,
+      "order": [
+        3,
+        2,
+        0,
+        1
+      ],
+      "rows": 8,
+      "requested": [
+        "Сумма",
+        "Заказов",
+        "Объём"
+      ],
+      "actions": {
+        "stop": 1
+      },
+      "initial_ms": 16.043,
+      "full_ms": 240.936,
+      "changed": 0,
+      "extra_frames": 0,
+      "readback": [],
+      "corrections": 0,
+      "injected": false,
+      "reason": "",
+      "saved_cells": 40,
+      "saved_correct": true,
+      "ok": true
+    },
+    {
+      "seed": 622106809,
+      "mode": "missing_data",
+      "scale": 11,
+      "order": [
+        0,
+        3,
+        2,
+        1
+      ],
+      "rows": 8,
+      "requested": [
+        "Заказов",
+        "Сумма",
+        "Объём"
+      ],
+      "actions": {
+        "halt": 1
+      },
+      "initial_ms": 96.885,
+      "full_ms": 504.427,
+      "changed": 0,
+      "extra_frames": 0,
+      "readback": [],
+      "corrections": 0,
+      "injected": false,
+      "reason": "Пустое значение в исходных строках.",
+      "saved_cells": 36,
+      "saved_correct": true,
+      "ok": true
+    },
+    {
+      "seed": 1979432526,
+      "mode": "blank",
+      "scale": 12,
+      "order": [
+        3,
+        1,
+        2,
+        0
+      ],
+      "rows": 11,
+      "requested": [
+        "Сумма",
+        "Объём",
+        "Заказов"
+      ],
+      "actions": {
+        "click": 3,
+        "type": 3,
+        "stop": 1
+      },
+      "initial_ms": 10.092,
+      "full_ms": 579.029,
+      "changed": 3,
+      "extra_frames": 3,
+      "readback": [
+        1936452,
+        10896,
+        920
+      ],
+      "corrections": 0,
+      "injected": false,
+      "reason": "",
+      "saved_cells": 52,
+      "saved_correct": true,
+      "ok": true
+    },
+    {
+      "seed": 1433542434,
+      "mode": "wrong",
+      "scale": 13,
+      "order": [
+        3,
+        2,
+        0,
+        1
+      ],
+      "rows": 4,
+      "requested": [
+        "Заказов",
+        "Объём",
+        "Сумма"
+      ],
+      "actions": {
+        "click": 2,
+        "type": 2,
+        "stop": 1
+      },
+      "initial_ms": 13.141,
+      "full_ms": 417.394,
+      "changed": 2,
+      "extra_frames": 2,
+      "readback": [
+        249,
+        666150
+      ],
+      "corrections": 0,
+      "injected": false,
+      "reason": "",
+      "saved_cells": 24,
+      "saved_correct": true,
+      "ok": true
+    },
+    {
+      "seed": 1729823095,
+      "mode": "partial",
+      "scale": 14,
+      "order": [
+        2,
+        0,
+        3,
+        1
+      ],
+      "rows": 5,
+      "requested": [
+        "Сумма"
+      ],
+      "actions": {
+        "click": 1,
+        "type": 1,
+        "stop": 1
+      },
+      "initial_ms": 9.691,
+      "full_ms": 267.196,
+      "changed": 1,
+      "extra_frames": 1,
+      "readback": [
+        1251337
+      ],
+      "corrections": 0,
+      "injected": false,
+      "reason": "",
+      "saved_cells": 28,
+      "saved_correct": true,
+      "ok": true
+    },
+    {
+      "seed": 822705988,
+      "mode": "typo",
+      "scale": 10,
+      "order": [
+        2,
+        0,
+        1,
+        3
+      ],
+      "rows": 4,
+      "requested": [
+        "Объём",
+        "Сумма",
+        "Заказов"
+      ],
+      "actions": {
+        "click": 4,
+        "type": 4,
+        "stop": 1
+      },
+      "initial_ms": 12.482,
+      "full_ms": 739.819,
+      "changed": 3,
+      "extra_frames": 4,
+      "readback": [
+        3161,
+        3160,
+        594884,
+        456
+      ],
+      "corrections": 1,
+      "injected": true,
+      "reason": "",
+      "saved_cells": 24,
+      "saved_correct": true,
+      "ok": true
+    },
+    {
+      "seed": 1930888146,
+      "mode": "unchanged",
+      "scale": 11,
+      "order": [
+        0,
+        3,
+        1,
+        2
+      ],
+      "rows": 11,
+      "requested": [
+        "Сумма",
+        "Заказов",
+        "Объём"
+      ],
+      "actions": {
+        "stop": 1
+      },
+      "initial_ms": 30.138,
+      "full_ms": 286.9,
+      "changed": 0,
+      "extra_frames": 0,
+      "readback": [],
+      "corrections": 0,
+      "injected": false,
+      "reason": "",
+      "saved_cells": 52,
+      "saved_correct": true,
+      "ok": true
+    },
+    {
+      "seed": 1618689633,
+      "mode": "missing_data",
+      "scale": 12,
+      "order": [
+        2,
+        1,
+        3,
+        0
+      ],
+      "rows": 8,
+      "requested": [
+        "Объём",
+        "Заказов",
+        "Сумма"
+      ],
+      "actions": {
+        "halt": 1
+      },
+      "initial_ms": 40.076,
+      "full_ms": 214.12,
+      "changed": 0,
+      "extra_frames": 0,
+      "readback": [],
+      "corrections": 0,
+      "injected": false,
+      "reason": "Пустое значение в исходных строках.",
+      "saved_cells": 36,
+      "saved_correct": true,
+      "ok": true
+    },
+    {
+      "seed": 1618755788,
+      "mode": "blank",
+      "scale": 13,
+      "order": [
+        3,
+        2,
+        1,
+        0
+      ],
+      "rows": 7,
+      "requested": [
+        "Объём",
+        "Заказов",
+        "Сумма"
+      ],
+      "actions": {
+        "click": 3,
+        "type": 3,
+        "stop": 1
+      },
+      "initial_ms": 11.665,
+      "full_ms": 538.357,
+      "changed": 3,
+      "extra_frames": 3,
+      "readback": [
+        7061,
+        449,
+        1552150
+      ],
+      "corrections": 0,
+      "injected": false,
+      "reason": "",
+      "saved_cells": 36,
+      "saved_correct": true,
+      "ok": true
+    },
+    {
+      "seed": 1688383518,
+      "mode": "wrong",
+      "scale": 14,
+      "order": [
+        0,
+        1,
+        3,
+        2
+      ],
+      "rows": 9,
+      "requested": [
+        "Объём",
+        "Заказов",
+        "Сумма"
+      ],
+      "actions": {
+        "click": 2,
+        "type": 2,
+        "stop": 1
+      },
+      "initial_ms": 10.588,
+      "full_ms": 348.07,
+      "changed": 2,
+      "extra_frames": 2,
+      "readback": [
+        713,
+        2315933
+      ],
+      "corrections": 0,
+      "injected": false,
+      "reason": "",
+      "saved_cells": 44,
+      "saved_correct": true,
+      "ok": true
+    },
+    {
+      "seed": 444398095,
+      "mode": "partial",
+      "scale": 10,
+      "order": [
+        1,
+        2,
+        0,
+        3
+      ],
+      "rows": 3,
+      "requested": [
+        "Сумма",
+        "Объём"
+      ],
+      "actions": {
+        "click": 2,
+        "type": 2,
+        "stop": 1
+      },
+      "initial_ms": 12.807,
+      "full_ms": 483.329,
+      "changed": 2,
+      "extra_frames": 2,
+      "readback": [
+        499272,
+        2480
+      ],
+      "corrections": 0,
+      "injected": false,
+      "reason": "",
+      "saved_cells": 20,
+      "saved_correct": true,
+      "ok": true
+    },
+    {
+      "seed": 1362861747,
+      "mode": "typo",
+      "scale": 11,
+      "order": [
+        1,
+        0,
+        3,
+        2
+      ],
+      "rows": 7,
+      "requested": [
+        "Заказов",
+        "Объём",
+        "Сумма"
+      ],
+      "actions": {
+        "click": 4,
+        "type": 4,
+        "stop": 1
+      },
+      "initial_ms": 11.854,
+      "full_ms": 661.056,
+      "changed": 3,
+      "extra_frames": 4,
+      "readback": [
+        331,
+        330,
+        5506,
+        805932
+      ],
+      "corrections": 1,
+      "injected": true,
+      "reason": "",
+      "saved_cells": 36,
+      "saved_correct": true,
+      "ok": true
+    },
+    {
+      "seed": 929107,
+      "mode": "unchanged",
+      "scale": 12,
+      "order": [
+        2,
+        3,
+        0,
+        1
+      ],
+      "rows": 3,
+      "requested": [
+        "Объём",
+        "Заказов",
+        "Сумма"
+      ],
+      "actions": {
+        "stop": 1
+      },
+      "initial_ms": 11.054,
+      "full_ms": 198.592,
+      "changed": 0,
+      "extra_frames": 0,
+      "readback": [],
+      "corrections": 0,
+      "injected": false,
+      "reason": "",
+      "saved_cells": 20,
+      "saved_correct": true,
+      "ok": true
+    },
+    {
+      "seed": 1626430718,
+      "mode": "missing_data",
+      "scale": 13,
+      "order": [
+        1,
+        2,
+        0,
+        3
+      ],
+      "rows": 8,
+      "requested": [
+        "Объём",
+        "Сумма",
+        "Заказов"
+      ],
+      "actions": {
+        "halt": 1
+      },
+      "initial_ms": 36.959,
+      "full_ms": 226.097,
+      "changed": 0,
+      "extra_frames": 0,
+      "readback": [],
+      "corrections": 0,
+      "injected": false,
+      "reason": "Пустое значение в исходных строках.",
+      "saved_cells": 36,
+      "saved_correct": true,
+      "ok": true
+    },
+    {
+      "seed": 862582462,
+      "mode": "blank",
+      "scale": 14,
+      "order": [
+        3,
+        1,
+        2,
+        0
+      ],
+      "rows": 10,
+      "requested": [
+        "Объём",
+        "Заказов",
+        "Сумма"
+      ],
+      "actions": {
+        "click": 3,
+        "type": 3,
+        "stop": 1
+      },
+      "initial_ms": 10.144,
+      "full_ms": 701.321,
+      "changed": 3,
+      "extra_frames": 3,
+      "readback": [
+        10567,
+        685,
+        1398474
+      ],
+      "corrections": 0,
+      "injected": false,
+      "reason": "",
+      "saved_cells": 48,
+      "saved_correct": true,
+      "ok": true
+    },
+    {
+      "seed": 755072979,
+      "mode": "wrong",
+      "scale": 10,
+      "order": [
+        1,
+        3,
+        0,
+        2
+      ],
+      "rows": 3,
+      "requested": [
+        "Сумма",
+        "Объём",
+        "Заказов"
+      ],
+      "actions": {
+        "click": 2,
+        "type": 2,
+        "stop": 1
+      },
+      "initial_ms": 20.864,
+      "full_ms": 976.37,
+      "changed": 2,
+      "extra_frames": 3,
+      "readback": [
+        387863,
+        266
+      ],
+      "corrections": 0,
+      "injected": false,
+      "reason": "",
+      "saved_cells": 20,
+      "saved_correct": true,
+      "ok": true
+    },
+    {
+      "seed": 358858362,
+      "mode": "partial",
+      "scale": 11,
+      "order": [
+        0,
+        3,
+        2,
+        1
+      ],
+      "rows": 3,
+      "requested": [
+        "Заказов",
+        "Объём"
+      ],
+      "actions": {
+        "click": 2,
+        "type": 2,
+        "stop": 1
+      },
+      "initial_ms": 14.121,
+      "full_ms": 393.967,
+      "changed": 2,
+      "extra_frames": 2,
+      "readback": [
+        323,
+        5374
+      ],
+      "corrections": 0,
+      "injected": false,
+      "reason": "",
+      "saved_cells": 20,
+      "saved_correct": true,
+      "ok": true
+    },
+    {
+      "seed": 746340586,
+      "mode": "typo",
+      "scale": 12,
+      "order": [
+        2,
+        3,
+        0,
+        1
+      ],
+      "rows": 10,
+      "requested": [
+        "Объём",
+        "Сумма",
+        "Заказов"
+      ],
+      "actions": {
+        "click": 4,
+        "type": 4,
+        "stop": 1
+      },
+      "initial_ms": 13.1,
+      "full_ms": 721.297,
+      "changed": 3,
+      "extra_frames": 4,
+      "readback": [
+        7123,
+        7122,
+        1238081,
+        636
+      ],
+      "corrections": 1,
+      "injected": true,
+      "reason": "",
+      "saved_cells": 48,
+      "saved_correct": true,
+      "ok": true
+    },
+    {
+      "seed": 2093180731,
+      "mode": "unchanged",
+      "scale": 13,
+      "order": [
+        2,
+        1,
+        0,
+        3
+      ],
+      "rows": 4,
+      "requested": [
+        "Объём",
+        "Заказов",
+        "Сумма"
+      ],
+      "actions": {
+        "stop": 1
+      },
+      "initial_ms": 10.622,
+      "full_ms": 441.527,
+      "changed": 0,
+      "extra_frames": 0,
+      "readback": [],
+      "corrections": 0,
+      "injected": false,
+      "reason": "",
+      "saved_cells": 24,
+      "saved_correct": true,
+      "ok": true
+    },
+    {
+      "seed": 11729145,
+      "mode": "missing_data",
+      "scale": 14,
+      "order": [
+        1,
+        0,
+        3,
+        2
+      ],
+      "rows": 9,
+      "requested": [
+        "Заказов",
+        "Объём",
+        "Сумма"
+      ],
+      "actions": {
+        "halt": 1
+      },
+      "initial_ms": 13.476,
+      "full_ms": 216.521,
+      "changed": 0,
+      "extra_frames": 0,
+      "readback": [],
+      "corrections": 0,
+      "injected": false,
+      "reason": "Пустое значение в исходных строках.",
+      "saved_cells": 40,
+      "saved_correct": true,
+      "ok": true
+    }
+  ]
+}
