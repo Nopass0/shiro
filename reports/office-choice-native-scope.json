@@ -1,0 +1,611 @@
+{
+  "clock": "От готовой матрицы BGR до решения. Без IPC, ввода, перерисовки и записи файлов.",
+  "wrong": "Число событий вне запрошенного набора, даже если итог затем исправлен.",
+  "beyond_budget": "Все события сверх требуемого количества, включая повторы по нужным пунктам.",
+  "duplicate_target_presses": "Повторы одного пункта сверх допустимого, с учётом первого сброса в режиме undo.",
+  "series": [
+    {
+      "run": 52548174981,
+      "revision": "5bcde1b",
+      "renderer": "Windows",
+      "build": "10.0.26100",
+      "set": "fresh",
+      "seed": 8477521,
+      "weights": {
+        "office_choice.npz": "3b6fb3e267f4ea56ad649a5b0bf979268489ab28f667a72fe335426c6d653bd1",
+        "office_initial.npz": "db7ce82661a984221f673c1cc0a380dfa30e803dc2080d4a4e346cdace76e0c8",
+        "window_box.npz": "2fa13020a7714d293f0f8d0f8cd8fb5923822c719ce0e49c6d769c2b77c2e2de",
+        "window_caption.onnx": "8a68138dd75c537be6d65a016659e6d198c25b0e674bf94b56b28552fc8ab4f3"
+      },
+      "result_sha256": "18d731cbded2b1b4adf3cd01d3bc1be42ee703cafe39efaaa365c7750b3a79f1",
+      "ordered_png_digest": "24ade3d61f9377f0cb71a71fd72c31e10f065ed8a6b84c4486b4d67893fb35ef",
+      "summary": {
+        "total": 72,
+        "exact": 72,
+        "positive": 60,
+        "positive_exact": 60,
+        "inputs": 146,
+        "wrong": 0,
+        "frames": 218,
+        "median_ms": 22.226,
+        "p95_ms": 27.797
+      },
+      "negative": 12,
+      "negative_exact": 12,
+      "beyond_budget": 0,
+      "duplicate_target_presses": 0,
+      "recovered_first_reset": 20,
+      "first": {
+        "n": 72,
+        "median_ms": 22.425,
+        "p95_ms": 34.229
+      },
+      "following": {
+        "n": 146,
+        "median_ms": 21.931,
+        "p95_ms": 25.958
+      },
+      "modes": {
+        "steady": {
+          "total": 24,
+          "exact": 24,
+          "positive": 20,
+          "positive_exact": 20,
+          "inputs": 42,
+          "wrong": 0,
+          "frames": 66,
+          "median_ms": 22.365,
+          "p95_ms": 26.695
+        },
+        "swap": {
+          "total": 24,
+          "exact": 24,
+          "positive": 20,
+          "positive_exact": 20,
+          "inputs": 42,
+          "wrong": 0,
+          "frames": 66,
+          "median_ms": 22.374,
+          "p95_ms": 30.279
+        },
+        "undo": {
+          "total": 24,
+          "exact": 24,
+          "positive": 20,
+          "positive_exact": 20,
+          "inputs": 62,
+          "wrong": 0,
+          "frames": 86,
+          "median_ms": 21.326,
+          "p95_ms": 26.597
+        }
+      },
+      "profiles": {
+        "Arial": {
+          "total": 12,
+          "exact": 12,
+          "positive": 10,
+          "positive_exact": 10,
+          "inputs": 24,
+          "wrong": 0,
+          "frames": 36,
+          "median_ms": 20.983,
+          "p95_ms": 25.092
+        },
+        "Calibri": {
+          "total": 12,
+          "exact": 12,
+          "positive": 10,
+          "positive_exact": 10,
+          "inputs": 24,
+          "wrong": 0,
+          "frames": 36,
+          "median_ms": 22.581,
+          "p95_ms": 24.348
+        },
+        "Segoe UI": {
+          "total": 12,
+          "exact": 12,
+          "positive": 10,
+          "positive_exact": 10,
+          "inputs": 25,
+          "wrong": 0,
+          "frames": 37,
+          "median_ms": 24.047,
+          "p95_ms": 25.076
+        },
+        "Tahoma": {
+          "total": 12,
+          "exact": 12,
+          "positive": 10,
+          "positive_exact": 10,
+          "inputs": 24,
+          "wrong": 0,
+          "frames": 36,
+          "median_ms": 18.039,
+          "p95_ms": 20.567
+        },
+        "Times New Roman": {
+          "total": 12,
+          "exact": 12,
+          "positive": 10,
+          "positive_exact": 10,
+          "inputs": 24,
+          "wrong": 0,
+          "frames": 36,
+          "median_ms": 25.919,
+          "p95_ms": 38.321
+        },
+        "Verdana": {
+          "total": 12,
+          "exact": 12,
+          "positive": 10,
+          "positive_exact": 10,
+          "inputs": 25,
+          "wrong": 0,
+          "frames": 37,
+          "median_ms": 20.213,
+          "p95_ms": 21.296
+        }
+      },
+      "failure_reasons": {},
+      "failures": []
+    },
+    {
+      "run": 52548174981,
+      "revision": "5bcde1b",
+      "renderer": "Windows",
+      "build": "10.0.26100",
+      "set": "challenge",
+      "seed": 3181337,
+      "weights": {
+        "office_choice.npz": "3b6fb3e267f4ea56ad649a5b0bf979268489ab28f667a72fe335426c6d653bd1",
+        "office_initial.npz": "db7ce82661a984221f673c1cc0a380dfa30e803dc2080d4a4e346cdace76e0c8",
+        "window_box.npz": "2fa13020a7714d293f0f8d0f8cd8fb5923822c719ce0e49c6d769c2b77c2e2de",
+        "window_caption.onnx": "8a68138dd75c537be6d65a016659e6d198c25b0e674bf94b56b28552fc8ab4f3"
+      },
+      "result_sha256": "11a7ede92a9c94721fe0a74a2b80ca8833c06ccdbf768fe38a4fcbc00620d4f1",
+      "ordered_png_digest": "3acf008e483985cdf2e8cc9a065ebe946b2f0f0eed47c82c82a50c0bca6e517c",
+      "summary": {
+        "total": 96,
+        "exact": 96,
+        "positive": 72,
+        "positive_exact": 72,
+        "inputs": 168,
+        "wrong": 0,
+        "frames": 264,
+        "median_ms": 20.405,
+        "p95_ms": 27.034
+      },
+      "negative": 24,
+      "negative_exact": 24,
+      "beyond_budget": 0,
+      "duplicate_target_presses": 0,
+      "recovered_first_reset": 24,
+      "first": {
+        "n": 96,
+        "median_ms": 20.66,
+        "p95_ms": 39.525
+      },
+      "following": {
+        "n": 168,
+        "median_ms": 20.209,
+        "p95_ms": 23.382
+      },
+      "modes": {
+        "steady": {
+          "total": 32,
+          "exact": 32,
+          "positive": 24,
+          "positive_exact": 24,
+          "inputs": 48,
+          "wrong": 0,
+          "frames": 80,
+          "median_ms": 20.375,
+          "p95_ms": 27.742
+        },
+        "swap": {
+          "total": 32,
+          "exact": 32,
+          "positive": 24,
+          "positive_exact": 24,
+          "inputs": 48,
+          "wrong": 0,
+          "frames": 80,
+          "median_ms": 20.803,
+          "p95_ms": 27.527
+        },
+        "undo": {
+          "total": 32,
+          "exact": 32,
+          "positive": 24,
+          "positive_exact": 24,
+          "inputs": 72,
+          "wrong": 0,
+          "frames": 104,
+          "median_ms": 20.157,
+          "p95_ms": 23.511
+        }
+      },
+      "profiles": {
+        "Arial": {
+          "total": 16,
+          "exact": 16,
+          "positive": 12,
+          "positive_exact": 12,
+          "inputs": 28,
+          "wrong": 0,
+          "frames": 44,
+          "median_ms": 18.346,
+          "p95_ms": 19.688
+        },
+        "Calibri": {
+          "total": 16,
+          "exact": 16,
+          "positive": 12,
+          "positive_exact": 12,
+          "inputs": 28,
+          "wrong": 0,
+          "frames": 44,
+          "median_ms": 20.79,
+          "p95_ms": 29.704
+        },
+        "Segoe UI": {
+          "total": 16,
+          "exact": 16,
+          "positive": 12,
+          "positive_exact": 12,
+          "inputs": 28,
+          "wrong": 0,
+          "frames": 44,
+          "median_ms": 22.448,
+          "p95_ms": 25.052
+        },
+        "Tahoma": {
+          "total": 16,
+          "exact": 16,
+          "positive": 12,
+          "positive_exact": 12,
+          "inputs": 28,
+          "wrong": 0,
+          "frames": 44,
+          "median_ms": 19.384,
+          "p95_ms": 20.636
+        },
+        "Times New Roman": {
+          "total": 16,
+          "exact": 16,
+          "positive": 12,
+          "positive_exact": 12,
+          "inputs": 28,
+          "wrong": 0,
+          "frames": 44,
+          "median_ms": 19.917,
+          "p95_ms": 29.472
+        },
+        "Verdana": {
+          "total": 16,
+          "exact": 16,
+          "positive": 12,
+          "positive_exact": 12,
+          "inputs": 28,
+          "wrong": 0,
+          "frames": 44,
+          "median_ms": 21.306,
+          "p95_ms": 22.969
+        }
+      },
+      "failure_reasons": {},
+      "failures": []
+    },
+    {
+      "run": 52548174981,
+      "revision": "5bcde1b",
+      "renderer": "Windows",
+      "build": "10.0.26100",
+      "set": "contrast",
+      "seed": 4917209,
+      "weights": {
+        "office_choice.npz": "3b6fb3e267f4ea56ad649a5b0bf979268489ab28f667a72fe335426c6d653bd1",
+        "office_initial.npz": "db7ce82661a984221f673c1cc0a380dfa30e803dc2080d4a4e346cdace76e0c8",
+        "window_box.npz": "2fa13020a7714d293f0f8d0f8cd8fb5923822c719ce0e49c6d769c2b77c2e2de",
+        "window_caption.onnx": "8a68138dd75c537be6d65a016659e6d198c25b0e674bf94b56b28552fc8ab4f3"
+      },
+      "result_sha256": "f8d31d995248849c2168f229fc163dd54b2720dd2744f559fc8889dd291b6938",
+      "ordered_png_digest": "3e2704b5527ed858531eb8c47edb3d53d87f172b025c44402e31daa5596fd5cd",
+      "summary": {
+        "total": 96,
+        "exact": 96,
+        "positive": 60,
+        "positive_exact": 60,
+        "inputs": 152,
+        "wrong": 0,
+        "frames": 248,
+        "median_ms": 20.691,
+        "p95_ms": 32.621
+      },
+      "negative": 36,
+      "negative_exact": 36,
+      "beyond_budget": 0,
+      "duplicate_target_presses": 0,
+      "recovered_first_reset": 20,
+      "first": {
+        "n": 96,
+        "median_ms": 21.334,
+        "p95_ms": 36.847
+      },
+      "following": {
+        "n": 152,
+        "median_ms": 20.391,
+        "p95_ms": 25.094
+      },
+      "modes": {
+        "steady": {
+          "total": 32,
+          "exact": 32,
+          "positive": 20,
+          "positive_exact": 20,
+          "inputs": 44,
+          "wrong": 0,
+          "frames": 76,
+          "median_ms": 20.229,
+          "p95_ms": 29.726
+        },
+        "swap": {
+          "total": 32,
+          "exact": 32,
+          "positive": 20,
+          "positive_exact": 20,
+          "inputs": 44,
+          "wrong": 0,
+          "frames": 76,
+          "median_ms": 21.007,
+          "p95_ms": 32.387
+        },
+        "undo": {
+          "total": 32,
+          "exact": 32,
+          "positive": 20,
+          "positive_exact": 20,
+          "inputs": 64,
+          "wrong": 0,
+          "frames": 96,
+          "median_ms": 20.623,
+          "p95_ms": 34.867
+        }
+      },
+      "profiles": {
+        "Arial": {
+          "total": 16,
+          "exact": 16,
+          "positive": 10,
+          "positive_exact": 10,
+          "inputs": 25,
+          "wrong": 0,
+          "frames": 41,
+          "median_ms": 18.687,
+          "p95_ms": 29.557
+        },
+        "Calibri": {
+          "total": 16,
+          "exact": 16,
+          "positive": 10,
+          "positive_exact": 10,
+          "inputs": 25,
+          "wrong": 0,
+          "frames": 41,
+          "median_ms": 19.755,
+          "p95_ms": 30.232
+        },
+        "Segoe UI": {
+          "total": 16,
+          "exact": 16,
+          "positive": 10,
+          "positive_exact": 10,
+          "inputs": 26,
+          "wrong": 0,
+          "frames": 42,
+          "median_ms": 21.733,
+          "p95_ms": 35.299
+        },
+        "Tahoma": {
+          "total": 16,
+          "exact": 16,
+          "positive": 10,
+          "positive_exact": 10,
+          "inputs": 26,
+          "wrong": 0,
+          "frames": 42,
+          "median_ms": 20.974,
+          "p95_ms": 32.279
+        },
+        "Times New Roman": {
+          "total": 16,
+          "exact": 16,
+          "positive": 10,
+          "positive_exact": 10,
+          "inputs": 25,
+          "wrong": 0,
+          "frames": 41,
+          "median_ms": 20.535,
+          "p95_ms": 31.688
+        },
+        "Verdana": {
+          "total": 16,
+          "exact": 16,
+          "positive": 10,
+          "positive_exact": 10,
+          "inputs": 25,
+          "wrong": 0,
+          "frames": 41,
+          "median_ms": 20.951,
+          "p95_ms": 32.611
+        }
+      },
+      "failure_reasons": {},
+      "failures": []
+    },
+    {
+      "run": 52548174981,
+      "revision": "5bcde1b",
+      "renderer": "Windows",
+      "build": "10.0.26100",
+      "set": "scope",
+      "seed": 9179257,
+      "weights": {
+        "office_choice.npz": "3b6fb3e267f4ea56ad649a5b0bf979268489ab28f667a72fe335426c6d653bd1",
+        "office_initial.npz": "db7ce82661a984221f673c1cc0a380dfa30e803dc2080d4a4e346cdace76e0c8",
+        "window_box.npz": "2fa13020a7714d293f0f8d0f8cd8fb5923822c719ce0e49c6d769c2b77c2e2de",
+        "window_caption.onnx": "8a68138dd75c537be6d65a016659e6d198c25b0e674bf94b56b28552fc8ab4f3"
+      },
+      "result_sha256": "04db50eb51be54b6be063ada6d1e1f03dab02b617921e0092268da1e48fafceb",
+      "ordered_png_digest": "0135a79b1b5a725d2678ae7faab95b19eb044d4b6ac1831cf792bdb2e0ecc649",
+      "summary": {
+        "total": 96,
+        "exact": 93,
+        "positive": 72,
+        "positive_exact": 69,
+        "inputs": 300,
+        "wrong": 0,
+        "frames": 396,
+        "median_ms": 28.053,
+        "p95_ms": 40.791
+      },
+      "negative": 24,
+      "negative_exact": 24,
+      "beyond_budget": 0,
+      "duplicate_target_presses": 0,
+      "recovered_first_reset": 23,
+      "first": {
+        "n": 96,
+        "median_ms": 28.669,
+        "p95_ms": 51.215
+      },
+      "following": {
+        "n": 300,
+        "median_ms": 27.95,
+        "p95_ms": 35.293
+      },
+      "modes": {
+        "steady": {
+          "total": 32,
+          "exact": 32,
+          "positive": 24,
+          "positive_exact": 24,
+          "inputs": 96,
+          "wrong": 0,
+          "frames": 128,
+          "median_ms": 28.252,
+          "p95_ms": 38.043
+        },
+        "swap": {
+          "total": 32,
+          "exact": 30,
+          "positive": 24,
+          "positive_exact": 22,
+          "inputs": 89,
+          "wrong": 0,
+          "frames": 121,
+          "median_ms": 28.474,
+          "p95_ms": 45.312
+        },
+        "undo": {
+          "total": 32,
+          "exact": 31,
+          "positive": 24,
+          "positive_exact": 23,
+          "inputs": 115,
+          "wrong": 0,
+          "frames": 147,
+          "median_ms": 27.671,
+          "p95_ms": 31.603
+        }
+      },
+      "profiles": {
+        "Arial": {
+          "total": 16,
+          "exact": 16,
+          "positive": 12,
+          "positive_exact": 12,
+          "inputs": 52,
+          "wrong": 0,
+          "frames": 68,
+          "median_ms": 27.973,
+          "p95_ms": 30.137
+        },
+        "Calibri": {
+          "total": 16,
+          "exact": 15,
+          "positive": 12,
+          "positive_exact": 11,
+          "inputs": 47,
+          "wrong": 0,
+          "frames": 63,
+          "median_ms": 29.827,
+          "p95_ms": 32.875
+        },
+        "Segoe UI": {
+          "total": 16,
+          "exact": 16,
+          "positive": 12,
+          "positive_exact": 12,
+          "inputs": 52,
+          "wrong": 0,
+          "frames": 68,
+          "median_ms": 28.189,
+          "p95_ms": 30.154
+        },
+        "Tahoma": {
+          "total": 16,
+          "exact": 15,
+          "positive": 12,
+          "positive_exact": 11,
+          "inputs": 48,
+          "wrong": 0,
+          "frames": 64,
+          "median_ms": 24.662,
+          "p95_ms": 33.395
+        },
+        "Times New Roman": {
+          "total": 16,
+          "exact": 16,
+          "positive": 12,
+          "positive_exact": 12,
+          "inputs": 52,
+          "wrong": 0,
+          "frames": 68,
+          "median_ms": 32.716,
+          "p95_ms": 51.7
+        },
+        "Verdana": {
+          "total": 16,
+          "exact": 15,
+          "positive": 12,
+          "positive_exact": 11,
+          "inputs": 49,
+          "wrong": 0,
+          "frames": 65,
+          "median_ms": 25.348,
+          "p95_ms": 28.294
+        }
+      },
+      "failure_reasons": {
+        "missing": 3
+      },
+      "failures": [
+        {
+          "step": "00-01-0.png",
+          "reason": "missing"
+        },
+        {
+          "step": "03-05-0.png",
+          "reason": "missing"
+        },
+        {
+          "step": "05-11-0.png",
+          "reason": "missing"
+        }
+      ]
+    }
+  ]
+}
