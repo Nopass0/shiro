@@ -20,6 +20,9 @@ pub struct Copies {
     message: String,
 }
 impl Copies {
+    pub fn in_progress(&self) -> bool {
+        self.job.is_some()
+    }
     pub fn emergency(&self) -> Halt {
         self.halt.clone()
     }

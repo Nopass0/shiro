@@ -855,3 +855,34 @@ fn control_hints_drop_after_frame_change_focus_loss_or_window_switch() {
         }
     }
 }
+
+#[test]
+fn f9_is_reserved_only_while_work_is_in_progress_and_discards_queued_confirmation() {
+    use crate::{pages::layout_tests::fixture, Page};
+    use std::sync::{atomic::Ordering::Acquire, mpsc};
+    let (ctx, mut app) = fixture(Page::Desk);
+    app.state.target = Some(window());
+    app.feed.open = true;
+    app.feed.query = GOAL.into();
+    app.refresh_stop_key();
+    assert!(!app.state.need_stop_key.load(Acquire));
+    app.feed.permit = true;
+    app.feed.begin(window(), &ctx);
+    app.refresh_stop_key();
+    assert!(app.state.need_stop_key.load(Acquire));
+    let (tx, rx) = mpsc::channel();
+    app.shortcuts = rx;
+    tx.send((2, Instant::now())).unwrap();
+    app.state.halt.interrupt();
+    app.tick();
+    app.refresh_stop_key();
+    assert!(app.shortcuts.try_recv().is_err());
+    assert!(!app.state.need_stop_key.load(Acquire));
+    assert!(!app.feed.active() && !app.feed.permit && app.feed.query.is_empty());
+    app.state.emitting = true;
+    app.refresh_stop_key();
+    assert!(app.state.need_stop_key.load(Acquire));
+    app.emergency_stop();
+    app.refresh_stop_key();
+    assert!(!app.state.need_stop_key.load(Acquire));
+}

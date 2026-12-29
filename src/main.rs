@@ -19,6 +19,7 @@ mod motor;
 mod needle;
 mod pages;
 mod reflex;
+mod stop_key;
 mod studio;
 mod theme;
 mod voxel;
@@ -82,6 +83,7 @@ struct Inspected {
 }
 #[derive(Default)]
 struct State {
+    need_stop_key: Arc<std::sync::atomic::AtomicBool>,
     ideas: initiative::Ideas,
     page_cmd: String,
     text: String,
@@ -200,13 +202,17 @@ impl App {
         let feed_stop = feed.emergency();
         let closing = Arc::new(std::sync::atomic::AtomicBool::new(false));
         let quit = closing.clone();
+        let need_stop_key = Arc::new(std::sync::atomic::AtomicBool::new(false));
+        let arm_key = need_stop_key.clone();
         let ctx = cc.egui_ctx.clone();
         std::thread::spawn(move || {
             let mut prev = [false; 3];
+            let mut stop_key = stop_key::Hotkey::default();
             while !quit.load(Acquire) {
+                let tapped = stop_key.poll(arm_key.load(Acquire));
                 for (i, held) in prev.iter_mut().enumerate() {
                     let key = desktop::down(0x77 + i as i32);
-                    if key && !*held {
+                    if (key && !*held) || (i == 1 && tapped) {
                         if i == 1 {
                             emergency.interrupt();
                             camera_stop.interrupt();
@@ -224,6 +230,7 @@ impl App {
         });
         let mut state = State {
             halt,
+            need_stop_key,
             talk: true,
             zoom: 1.7,
             practice_speak: true,
@@ -303,6 +310,23 @@ impl App {
             shortcuts,
             closing,
         }
+    }
+    fn refresh_stop_key(&self) {
+        let s = &self.state;
+        let active = self.feed.active()
+            || !self.camera.idle_for_window()
+            || self.copies.in_progress()
+            || self.letters.in_progress()
+            || self.voxel.active()
+            || self.work.in_progress()
+            || s.busy
+            || s.pending
+            || s.emitting
+            || s.series.is_some()
+            || s.search.is_some()
+            || self.sound.queued() > 0;
+        s.need_stop_key
+            .store(active, std::sync::atomic::Ordering::Release);
     }
     fn volume(&self) -> f32 {
         let v = self
@@ -469,6 +493,11 @@ impl Drop for App {
 }
 impl eframe::App for App {
     fn update(&mut self, ctx: &Context, _: &mut eframe::Frame) {
+        // Events from the focused window also work if another application
+        // has already reserved the global shortcut.
+        if ctx.input(|i| i.key_pressed(Key::F9)) {
+            self.state.halt.interrupt();
+        }
         self.idea_input(ctx);
         if self.feed.active() && ctx.input(|i| i.viewport().minimized == Some(true)) {
             self.feed.close(self.worker.as_ref());
@@ -642,6 +671,7 @@ impl eframe::App for App {
             });
         self.work_tick(ctx);
         self.idea_tick();
+        self.refresh_stop_key();
     }
 }
 fn main() -> eframe::Result<()> {

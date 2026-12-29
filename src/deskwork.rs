@@ -324,6 +324,9 @@ impl Deskwork {
         self.begin("preview", json!({"path":path}), path)
     }
 
+    pub fn in_progress(&self) -> bool {
+        self.series.is_some() || self.pending.is_some()
+    }
     pub fn stop(&mut self) -> Option<Value> {
         self.picker_live = false;
         self.series = None;
