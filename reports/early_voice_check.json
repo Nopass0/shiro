@@ -1,0 +1,194 @@
+{
+  "p": {
+    "cut": 0.9825415015220642,
+    "merit": 19.12381,
+    "advanced": 394,
+    "saved_ms": 22.362,
+    "early": 6,
+    "nuisance": 3,
+    "wasted": 17,
+    "user": 858,
+    "base": 840,
+    "misses": 11,
+    "early_base": 7,
+    "noise": 250,
+    "saves": [
+      446,
+      229,
+      137,
+      28
+    ],
+    "native_onset_ms": [
+      94.141,
+      111.438,
+      263.912
+    ],
+    "lead_onset_ms": [
+      68.688,
+      97.656,
+      236.831
+    ],
+    "spoken": {
+      "dry": [
+        170,
+        419
+      ],
+      "echo": [
+        224,
+        421
+      ],
+      "short": [
+        125,
+        275
+      ],
+      "sentences": [
+        21,
+        59
+      ],
+      "other": [
+        248,
+        506
+      ]
+    },
+    "noise_counts": {
+      "far": [
+        0,
+        0,
+        90
+      ],
+      "ambient": [
+        3,
+        58,
+        160
+      ]
+    }
+  },
+  "pair": {
+    "cut": 0.9368669390678406,
+    "merit": 14.28571,
+    "advanced": 375,
+    "saved_ms": 16.952,
+    "early": 5,
+    "nuisance": 3,
+    "wasted": 14,
+    "user": 858,
+    "base": 840,
+    "misses": 11,
+    "early_base": 7,
+    "noise": 250,
+    "saves": [
+      465,
+      305,
+      70,
+      0
+    ],
+    "native_onset_ms": [
+      94.141,
+      111.438,
+      263.912
+    ],
+    "lead_onset_ms": [
+      75.625,
+      96.812,
+      250.009
+    ],
+    "spoken": {
+      "dry": [
+        138,
+        419
+      ],
+      "echo": [
+        237,
+        421
+      ],
+      "short": [
+        136,
+        275
+      ],
+      "sentences": [
+        19,
+        59
+      ],
+      "other": [
+        220,
+        506
+      ]
+    },
+    "noise_counts": {
+      "far": [
+        0,
+        0,
+        90
+      ],
+      "ambient": [
+        3,
+        58,
+        160
+      ]
+    }
+  },
+  "learned": {
+    "cut": 3.5983169078826904,
+    "merit": 41.40952,
+    "advanced": 634,
+    "saved_ms": 44.076,
+    "early": 4,
+    "nuisance": 3,
+    "wasted": 14,
+    "user": 858,
+    "base": 840,
+    "misses": 11,
+    "early_base": 7,
+    "noise": 250,
+    "saves": [
+      206,
+      169,
+      407,
+      58
+    ],
+    "native_onset_ms": [
+      94.141,
+      111.438,
+      263.912
+    ],
+    "lead_onset_ms": [
+      35.047,
+      65.094,
+      233.278
+    ],
+    "spoken": {
+      "dry": [
+        318,
+        419
+      ],
+      "echo": [
+        316,
+        421
+      ],
+      "short": [
+        239,
+        275
+      ],
+      "sentences": [
+        35,
+        59
+      ],
+      "other": [
+        360,
+        506
+      ]
+    },
+    "noise_counts": {
+      "far": [
+        1,
+        0,
+        90
+      ],
+      "ambient": [
+        2,
+        58,
+        160
+      ]
+    }
+  }
+}

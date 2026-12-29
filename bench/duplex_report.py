@@ -52,6 +52,10 @@ def pcm(path):
         return np.frombuffer(raw, "<i2")
 
 
+def med(items):
+    return round(statistics.median(items), 2) if items else None
+
+
 def brief(frames):
     if not frames:
         raise ValueError("no control")
@@ -68,9 +72,6 @@ def brief(frames):
         for r in trials
         if r["quiet_output_ms"] is not None and r["quiet_output_ms"] >= 0
     ]
-
-    def med(items):
-        return round(statistics.median(items), 2) if items else None
 
     return {
         "control_held": control["held"],
@@ -136,6 +137,15 @@ def clips(base, report, output=None, inputs=None):
                     "starved_callbacks",
                 )
             }
+            for key in (
+                "prevoice_ms",
+                "dip_ms",
+                "keyword",
+                "keyword_ms",
+                "partial_after_onset_ms",
+            ):
+                if key in entry:
+                    data[key] = entry[key]
             data["output_sha256"] = hashlib.sha256(x.tobytes()).hexdigest()
             data["onset_ms"] = stamp
             if entry["held"]:
@@ -187,6 +197,43 @@ def clips(base, report, output=None, inputs=None):
     return records
 
 
+def gain_summary(rows):
+    valid = [r for r in rows if r["id"] is not None]
+    control = [r for r in rows if r["id"] is None]
+    dipped = [r for r in valid if r.get("dip_ms") is not None]
+    ordinary = [r for r in valid if r["expected"] != "стой"]
+    hint = [r for r in ordinary if r.get("keyword") is not None]
+    early = [r for r in dipped if r["dip_ms"] < 0]
+    advances = [
+        r["quiet_output_ms"] - r["dip_ms"]
+        for r in dipped
+        if r["quiet_output_ms"] is not None and 0 <= r["dip_ms"] < r["quiet_output_ms"]
+    ]
+    return {
+        "controls_dipped": sum(r.get("dip_ms") is not None for r in control),
+        "spoken": len(valid),
+        "dipped": len(dipped),
+        "premature": len(early),
+        "before_pause": len(advances),
+        "first_dip_ms": med([r["dip_ms"] for r in dipped if r["dip_ms"] >= 0]),
+        "max_dip_ms": round(max((r["dip_ms"] for r in dipped), default=0), 3)
+        if dipped
+        else None,
+        "advance_ms": med(advances),
+        "ordinary": len(ordinary),
+        "preview": len(hint),
+        "preview_exact": sum(r["keyword"] == r["expected"] for r in hint),
+        "preview_ms": med([r["keyword_ms"] for r in hint]),
+        "ordinary_ms": med(
+            [
+                r["word_after_onset_ms"]
+                for r in ordinary
+                if r["word_after_onset_ms"] is not None
+            ]
+        ),
+    }
+
+
 def collect(base, previous=None, first=None, room=None, output=None, inputs=None):
     j = read(base / "session.json")
     results = {
@@ -204,6 +251,10 @@ def collect(base, previous=None, first=None, room=None, output=None, inputs=None
         entry = read(path / "session.json")
         results[key] = {k: brief(entry[k]) for k in ("turns", "device50") if k in entry}
     results["replay"] = clips(base, j, output, inputs)
+    if any("dip_ms" in row for row in results["replay"]):
+        results["gain"] = {
+            name: gain_summary(j[name]) for name in ("turns", "device50") if name in j
+        }
     for name in ("voice", "single", "gestures"):
         p = base if name == "voice" else base / name
         if (p / "playout.json").is_file():

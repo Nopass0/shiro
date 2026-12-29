@@ -1,6 +1,7 @@
 """Audit the public fixture replay and ensure missed turns are visible."""
 
 import wave
+
 import numpy as np
 import pytest
 
@@ -63,3 +64,19 @@ def test_pcm_clock_and_strict_timing(tmp_path):
     for bad in ["../one.wav", r"..\one.wav", "a:b.wav", "file.pcm"]:
         with pytest.raises(ValueError):
             clips(tmp_path, {"turns": [dict(row, clip=bad)]})
+
+
+def test_brief_gain_is_separate_from_confirmation_and_control():
+    from bench.duplex_report import gain_summary
+
+    rows = [turn(i) for i in range(-1, 10)]
+    rows[0]["dip_ms"] = 1
+    rows[1]["dip_ms"] = -2
+    rows[2]["dip_ms"] = 45
+    rows[4].update(keyword="да", keyword_ms=312)
+    rows[5].update(keyword="нет", keyword_ms=270)
+    v = gain_summary(rows)
+    assert v["controls_dipped"] == 1 and v["premature"] == 1
+    assert v["before_pause"] == 1 and v["advance_ms"] == 45 and v["first_dip_ms"] == 45
+    assert v["ordinary"] == 7 and v["preview"] == 2 and v["preview_exact"] == 1
+    assert v["preview_ms"] == 291
