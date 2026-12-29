@@ -18,17 +18,24 @@ import numpy as np
 
 from integrations.office import amounts
 from integrations.office.choices import Choice
+from integrations.office.counts import read as read_digits
+from integrations.office.digits import Digits
 
 TASKS = ("Итоги шт наибольшие 3", "Итоги шт наименьшие 2", "Итоги шт не меньше 4000")
 
 
-def predict(model, frame):
+def predict(model, frame, classifier=None):
     start = time.perf_counter()
     rows = model.scan(frame)
     gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
     boxes = [amounts.bounds(gray, r) for r in rows]
     t = time.perf_counter()
-    results = amounts.read(model.address.ocr.net, gray, boxes)
+    net = model.address.ocr.net
+    results = (
+        amounts.read(net, gray, boxes)
+        if classifier is None
+        else read_digits(net, classifier, gray, boxes)
+    )
     points = {}
     if results and all(results):
         values = [100 * int(n.text) for n in results]
@@ -89,7 +96,7 @@ def metrics(ms):
     }
 
 
-def evaluate(model, folders):
+def evaluate(model, folders, classifier=None):
     serial = hashlib.sha256()
     counts = Counter(
         {
@@ -114,7 +121,9 @@ def evaluate(model, folders):
             raw = file.read_bytes()
             serial.update(raw)
             frame = cv2.imdecode(np.frombuffer(raw, np.uint8), cv2.IMREAD_COLOR)
-            rows, baseline, guesses, decisions, ms, predict_ms = predict(model, frame)
+            rows, baseline, guesses, decisions, ms, predict_ms = predict(
+                model, frame, classifier
+            )
             run.append(ms)
             net.append(predict_ms)
             slots, truth = key(task)
@@ -177,9 +186,11 @@ def main():
     cli.add_argument("--dev", type=Path, required=True)
     cli.add_argument("--hold", type=Path, required=True)
     cli.add_argument("--out", type=Path, required=True)
+    cli.add_argument("--digits", type=Path)
     args = cli.parse_args()
     cv2.setNumThreads(1)
     model = Choice()
+    classifier = Digits(args.digits) if args.digits else None
     report = {
         "mode": "CPU, проверка чисел на первых кадрах уже снятых задач в Windows, без ввода",
         "tasks": TASKS,
@@ -188,6 +199,11 @@ def main():
             for p in ("window_caption.onnx", "window_box.npz")
         },
     }
+    if args.digits:
+        report["weights"]["office_digits.npz"] = hashlib.sha256(
+            args.digits.read_bytes()
+        ).hexdigest()
+        report["mode"] += ". Повтор на известных примерах после доработки."
     for split, folders in [
         (
             "development",
@@ -200,9 +216,9 @@ def main():
                 )
             ],
         ),
-        ("new_values", [args.hold]),
+        ("repeat" if args.digits else "new_values", [args.hold]),
     ]:
-        report[split] = evaluate(model, folders)
+        report[split] = evaluate(model, folders, classifier)
         print(split, report[split]["counts"], report[split]["all_ms"], flush=True)
     args.out.write_text(
         json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"

@@ -1,0 +1,158 @@
+"""Сверка полей количества и отказ до команды ввода."""
+
+import random
+from dataclasses import replace
+
+import numpy as np
+import pytest
+
+from bench.office_counts_native import MODES_COUNTING, sample
+from integrations.office.counts import Guard, Inspect, Item, consensus, expected, name
+from integrations.office.digits import Digits, segment
+
+
+def test_synthetic_targets_are_independent_of_recognition():
+    rng = random.Random(272118)
+    for _ in range(16):
+        for n, kind in enumerate(MODES_COUNTING):
+            source, display, phrase, wanted = sample(rng, n)
+            selected = expected(dict(source), phrase)
+            if kind in ("modified", "missing", "conflict"):
+                assert [str(v) for _, v in source] != display
+                assert selected and not wanted
+            elif kind == "tie":
+                assert selected is None and not wanted
+            else:
+                assert sorted(selected) == sorted(wanted)
+                assert [str(v) for _, v in source] == display
+
+
+DATA = [("Продажи", 48), ("Покупки", 33), ("Задачи", 48), ("План", 355)]
+QUERY = "Итоги шт ровно 48"
+MATCH = tuple(
+    Item(label, value, value == 48, False, 42, 25 + i * 40, 0.99)
+    for i, (label, value) in enumerate(DATA)
+)
+
+
+def test_first_move_repeats_only_after_a_visible_reset_then_completes():
+    g = Guard(DATA, QUERY)
+    step = g.next(MATCH)
+    assert (step.state, step.x, step.y) == ("click", 42, 25)
+    # Переместим первую строку в конец, меняются и центр, и порядок.
+    changed = MATCH[1:] + (replace(MATCH[0], x=150, y=208),)
+    step = g.next(changed)
+    assert (step.state, step.x, step.y) == ("click", 150, 208)
+    changed = (*changed[:-1], replace(changed[-1], checked=True))
+    step = g.next(changed)
+    assert (step.state, step.label, step.checked) == ("click", "Задачи", 1)
+    step = g.next([replace(row, checked=row.selected) for row in changed])
+    assert (step.state, step.checked) == ("done", 2)
+    assert g.next(MATCH).state == "closed"
+
+
+@pytest.mark.parametrize(
+    "field",
+    [
+        {"number": 34},
+        {"label": "Продавцы"},
+        {"confidence": 0.5},
+        {"selected": True},
+        {"confidence": float("nan")},
+        {"checked": True},
+        {"x": 42, "y": 25},
+        {"number": True},
+        {"x": -1},
+        {"checked": None},
+    ],
+)
+def test_even_non_target_changes_must_block_all_input(field):
+    g = Guard(DATA, QUERY)
+    doubtful = list(MATCH)
+    doubtful[1] = replace(doubtful[1], **field)
+    assert g.next(doubtful).state not in ("click", "done")
+    assert g.next(MATCH).state == "closed"
+
+
+def test_conflicting_sources_and_blank_or_duplicate_labels():
+    assert name("План 1") == name("") == ""
+    assert name("День") == name("дeнь")
+    for rows in [
+        DATA[:2],
+        DATA + [DATA[0]],
+        DATA + [("Задачи", 23)],
+        DATA + [("Товары", None)],
+        DATA + [("Почта", -1)],
+        DATA + [("Почта", 1.5)],
+    ]:
+        assert Guard(rows, QUERY).next(MATCH).state != "click"
+    for question in [
+        "Итоги ₽ ровно 48",
+        "Итоги шт наибольшие 2",
+        "Итоги шт выше 400",
+        "Итоги шт больше 1.25",
+        "Итоги шт минимум 1",
+    ]:
+        assert Guard(DATA, question).next(MATCH).state != "click"
+    assert Guard(DATA, QUERY).next(MATCH[1:]).state == "incomplete"
+    assert Guard(DATA, QUERY).next(()).state == "uncertain"
+
+
+def test_two_failed_tries_stop_and_wrong_check_blocks_further_motion():
+    g = Guard(DATA, QUERY)
+    assert g.next(MATCH).state == "click"
+    assert g.next(MATCH).state == "click"
+    assert g.next(MATCH).state == "stalled"
+    g = Guard(DATA, QUERY)
+    assert g.next(MATCH).state == "click"
+    assert (
+        g.next([replace(row, checked=i == 1) for i, row in enumerate(MATCH)]).state
+        == "unexpected"
+    )
+
+
+def test_consensus_rejects_low_certainty_and_conflicting_words():
+    p = np.eye(10)[[3, 5, 8]]
+    assert consensus(p, [("358", 0.99)] * 3).text == "358"
+    assert consensus(p, [("353", 0.99)] * 3) is None
+    assert consensus(p * 0.8, [("358", 0.99)] * 3) is None
+    assert consensus(p, [("358", 0.99), ("353", 0.99), None]) is None
+    assert consensus(None, [("358", 0.99), ("358", 0.99), None]) is None
+    assert consensus(None, [("358", 0.99)] * 3).text == "358"
+    assert consensus(None, [("", 1)] * 3) is None
+
+
+def test_digits_are_real_finite_weights_and_dont_accept_missing_patches():
+    model = Digits()
+    assert model.w.size > 12000 and np.any(model.w)
+    blank = np.full((18, 52), 255, np.uint8)
+    assert not segment(blank, (1, 1, 51, 16))
+    assert model.read(blank, [(1, 1, 51, 16), None]) == [None, None]
+
+
+def test_number_cache_is_bound_to_exact_pixels(monkeypatch):
+    class Fake:
+        class address:
+            class ocr:
+                net = None
+
+    inspected = Inspect(Fake(), None)
+    called = []
+
+    def reader(_, __, gray, boxes):
+        called.append(len(boxes))
+        return [1] * len(boxes)
+
+    monkeypatch.setattr("integrations.office.counts.read", reader)
+    frame = np.zeros((40, 100), np.uint8)
+    boxes = [(0, 0, 80, 12), (0, 20, 80, 32)]
+    assert inspected.extract(frame, boxes) == [1, 1]
+    assert called == [1]
+    assert inspected.extract(frame, boxes) == [1, 1]
+    assert called == [1]
+    frame[3, 5] = 1
+    assert inspected.extract(frame, boxes) == [1, 1]
+    assert called == [1, 1]
+    inspected.clear()
+    assert inspected.extract(frame, boxes) == [1, 1]
+    assert called == [1, 1, 2]

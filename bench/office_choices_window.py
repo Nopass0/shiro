@@ -109,7 +109,7 @@ class Panel:
             delete(h)
         self.fonts.clear()
 
-    def start(self, names, mode, style, seed):
+    def start(self, names, mode, style, seed, counts=None):
         self.close()
         if (
             mode not in ("steady", "swap", "undo")
@@ -117,6 +117,18 @@ class Panel:
             or any(len(s) > 28 for s in names)
         ):
             raise ValueError("Некорректное задание стенда.")
+        if counts is not None and (
+            not isinstance(counts, list)
+            or len(counts) != len(names)
+            or any(
+                not isinstance(n, str)
+                or len(n) > 10
+                or n != ""
+                and not (n.isascii() and n.isdigit())
+                for n in counts
+            )
+        ):
+            raise ValueError("Неверное поле количества.")
         face, height, width, spacing = style
         if face not in (
             "Segoe UI",
@@ -138,6 +150,8 @@ class Panel:
         self.events = []
         self.width = width
         self.spacing = spacing
+        self.height = height
+        self.values = []
         self.slots = [
             (rng.randint(43, 132), 115 + i * spacing) for i in range(len(names))
         ]
@@ -185,7 +199,9 @@ class Panel:
 
         add("Показатели за период", 26, 16, width - 60, 35, f=1)
         add(
-            "Отметьте, что включить в сводку. Числа справа даны для примера.",
+            "Отметьте, что включить в сводку. Числа справа даны для примера."
+            if counts is None
+            else "Отметьте строки по числу записей в правой колонке.",
             28,
             59,
             width - 60,
@@ -195,17 +211,19 @@ class Panel:
         add("Раздел", 29, 89, 123, 22, f=2)
         add("Записей", width - 140, 89, 104, 22, f=2)
         self.tools = []
-        for label, (x, y) in zip(names, self.slots, strict=True):
+        for i, (label, (x, y)) in enumerate(zip(names, self.slots, strict=True)):
             # BS_AUTOCHECKBOX, стандартная семантика изменения флажка.
             self.tools.append(add(label, x, y, width - x - 170, spacing - 6, 3))
-            add(
-                str(rng.randint(4, 7673)),
+            value = add(
+                str(rng.randint(4, 7673)) if counts is None else counts[i],
                 width - 136,
                 y + (spacing - height) // 2 - 4,
                 98,
                 spacing - 10,
                 f=2,
             )
+            if counts is not None:
+                self.values.append(value)
         add(
             "Локальная проверка   •   Вымышленные данные",
             30,
@@ -280,6 +298,17 @@ class Panel:
                 require(
                     move(own(h), px, py, self.width - px - 170, self.spacing - 6, 1)
                 )
+                if self.values:
+                    require(
+                        move(
+                            own(self.values[i]),
+                            self.width - 136,
+                            py + (self.spacing - self.height) // 2 - 4,
+                            98,
+                            self.spacing - 10,
+                            1,
+                        )
+                    )
         return self.frame()
 
     def finish(self):
@@ -303,6 +332,8 @@ def main():
             command = item.pop("op")
             if command == "start":
                 reply = panel.start(**item)
+            elif command == "refresh" and panel.values:
+                reply = panel.frame()
             elif command == "click":
                 reply = panel.click(**item)
             elif command == "finish":

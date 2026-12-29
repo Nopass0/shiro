@@ -1,0 +1,239 @@
+{
+  "seed": 275801,
+  "optimizer": "ShiraStep",
+  "lr": 0.003,
+  "train_fonts": [
+    "dejavu/DejaVuSans.ttf",
+    "dejavu/DejaVuSans-Bold.ttf",
+    "dejavu/DejaVuSerif.ttf",
+    "dejavu/DejaVuSerif-Bold.ttf",
+    "liberation/LiberationSans-Regular.ttf",
+    "liberation/LiberationSerif-Regular.ttf",
+    "liberation/LiberationSerif-Bold.ttf",
+    "open-sans/OpenSans-Regular.ttf",
+    "noto/NotoSans-Regular.ttf",
+    "noto/NotoSerif-Regular.ttf",
+    "noto/NotoSans-Bold.ttf",
+    "noto/NotoSerifDisplay-Regular.ttf",
+    "dejavu/DejaVuSansMono.ttf",
+    "dejavu/DejaVuSansCondensed.ttf",
+    "noto/NotoSansDisplay-Bold.ttf",
+    "open-sans/OpenSans-Light.ttf",
+    "liberation/LiberationSans-Bold.ttf"
+  ],
+  "extra_train_fonts": {
+    "tahoma.ttf": "f1e0bfc7e7102145f2416fdc19e375fe61d0038910dcf4e8c07750aaaeb8e801",
+    "tahomabd.ttf": "287d63199b931de89a76ea80551df50f74dba9a9a800034f4eb584887684d272"
+  },
+  "per_class": 5000,
+  "validation_fonts": [
+    "dejavu/DejaVuSerifCondensed.ttf",
+    "liberation/LiberationMono-Regular.ttf",
+    "noto/NotoSansDisplay-Regular.ttf",
+    "noto/NotoSerif-Bold.ttf"
+  ],
+  "train": 50000,
+  "validation": 7200,
+  "parameters": 17538,
+  "torch": "2.8.0+cpu",
+  "epochs": [
+    {
+      "n": 7200,
+      "correct": 7093,
+      "confident": 6148,
+      "wrong_confident": 9,
+      "epoch": 1
+    },
+    {
+      "n": 7200,
+      "correct": 7110,
+      "confident": 6477,
+      "wrong_confident": 10,
+      "epoch": 2
+    },
+    {
+      "n": 7200,
+      "correct": 7105,
+      "confident": 6593,
+      "wrong_confident": 19,
+      "epoch": 3
+    },
+    {
+      "n": 7200,
+      "correct": 7131,
+      "confident": 6713,
+      "wrong_confident": 9,
+      "epoch": 4
+    },
+    {
+      "n": 7200,
+      "correct": 7128,
+      "confident": 6798,
+      "wrong_confident": 9,
+      "epoch": 5
+    },
+    {
+      "n": 7200,
+      "correct": 7135,
+      "confident": 6791,
+      "wrong_confident": 9,
+      "epoch": 6
+    },
+    {
+      "n": 7200,
+      "correct": 7106,
+      "confident": 6790,
+      "wrong_confident": 12,
+      "epoch": 7
+    },
+    {
+      "n": 7200,
+      "correct": 7123,
+      "confident": 6910,
+      "wrong_confident": 9,
+      "epoch": 8
+    },
+    {
+      "n": 7200,
+      "correct": 7119,
+      "confident": 6878,
+      "wrong_confident": 12,
+      "epoch": 9
+    },
+    {
+      "n": 7200,
+      "correct": 7114,
+      "confident": 6793,
+      "wrong_confident": 11,
+      "epoch": 10
+    },
+    {
+      "n": 7200,
+      "correct": 7118,
+      "confident": 6915,
+      "wrong_confident": 11,
+      "epoch": 11
+    },
+    {
+      "n": 7200,
+      "correct": 7140,
+      "confident": 6917,
+      "wrong_confident": 10,
+      "epoch": 12
+    },
+    {
+      "n": 7200,
+      "correct": 7128,
+      "confident": 6993,
+      "wrong_confident": 11,
+      "epoch": 13
+    },
+    {
+      "n": 7200,
+      "correct": 7132,
+      "confident": 6919,
+      "wrong_confident": 13,
+      "epoch": 14
+    },
+    {
+      "n": 7200,
+      "correct": 7141,
+      "confident": 6982,
+      "wrong_confident": 13,
+      "epoch": 15
+    },
+    {
+      "n": 7200,
+      "correct": 7122,
+      "confident": 6995,
+      "wrong_confident": 25,
+      "epoch": 16
+    },
+    {
+      "n": 7200,
+      "correct": 7130,
+      "confident": 7015,
+      "wrong_confident": 16,
+      "epoch": 17
+    },
+    {
+      "n": 7200,
+      "correct": 7118,
+      "confident": 6956,
+      "wrong_confident": 18,
+      "epoch": 18
+    },
+    {
+      "n": 7200,
+      "correct": 7136,
+      "confident": 7039,
+      "wrong_confident": 17,
+      "epoch": 19
+    },
+    {
+      "n": 7200,
+      "correct": 7146,
+      "confident": 7039,
+      "wrong_confident": 13,
+      "epoch": 20
+    },
+    {
+      "n": 7200,
+      "correct": 7124,
+      "confident": 7013,
+      "wrong_confident": 21,
+      "epoch": 21
+    },
+    {
+      "n": 7200,
+      "correct": 7109,
+      "confident": 7013,
+      "wrong_confident": 25,
+      "epoch": 22
+    },
+    {
+      "n": 7200,
+      "correct": 7126,
+      "confident": 7016,
+      "wrong_confident": 24,
+      "epoch": 23
+    },
+    {
+      "n": 7200,
+      "correct": 7131,
+      "confident": 7035,
+      "wrong_confident": 17,
+      "epoch": 24
+    },
+    {
+      "n": 7200,
+      "correct": 7132,
+      "confident": 7031,
+      "wrong_confident": 16,
+      "epoch": 25
+    },
+    {
+      "n": 7200,
+      "correct": 7137,
+      "confident": 7063,
+      "wrong_confident": 17,
+      "epoch": 26
+    },
+    {
+      "n": 7200,
+      "correct": 7126,
+      "confident": 7011,
+      "wrong_confident": 22,
+      "epoch": 27
+    }
+  ],
+  "best_epoch": 12,
+  "export": {
+    "n": 7200,
+    "correct": 7140,
+    "confident": 6917,
+    "wrong_confident": 10
+  },
+  "seconds": 101.875,
+  "sha256": "4edbb36ee1c5602f70f80eb784cacc47be79cee2b3574ea678b2f55b27ad6839"
+}
