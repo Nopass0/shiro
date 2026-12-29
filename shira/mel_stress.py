@@ -180,8 +180,43 @@ OBJECT = _words(
 )
 
 
+GATE_COUNT = _words(
+    "двое трое четверо пятеро шестеро семеро двоих троих четверых двух трёх трех "
+    "четырёх четырех пяти шести семи восьми девяти десяти пять шесть "
+    "семь восемь девять десять одиннадцать двенадцать тринадцать четырнадцать "
+    "пятнадцать шестнадцать семнадцать восемнадцать девятнадцать двадцать "
+    "тридцать сорок пятьдесят шестьдесят семьдесят восемьдесят девяносто сто "
+    "несколько сколько много пара пары часть половина половину ряд ряда "
+    "число количество пройдено осталось створка створки"
+)
+GATE_MODIFIER = re.compile(r"[а-яё]+(?:ых|их)")
+# Leave the second meaning of «во́рот» intact even when its owner has
+# a word ending in -их, as in «у них ворот рубашки».
+GARMENT = _words("платья рубашки пальто свитера куртки кофты халата плаща шубы")
+
+
+def counted(word, prev, following):
+    """Plural «воро́т» versus «во́рот рубашки». Mark stressed е after ш."""
+    if (
+        word == "ворот"
+        and following not in GARMENT
+        and (
+            prev in GATE_COUNT
+            or prev in LEADING
+            or prev in {"напротив", "после"}
+            or GATE_MODIFIER.fullmatch(prev)
+        )
+    ):
+        return "вор+от"
+    if word == "шесть" and following:
+        return "ш+есть"
+    return None
+
+
 def agreement(word, prev, left, following, after):
     """Return only context-sensitive overrides, leaving the dictionary fallback."""
+    if word in {"ворот", "шесть"}:
+        return counted(word, prev, following)
     if word in TOOL and (
         prev in MINING or following in {"сломалась", "сломана", "затупилась"}
     ):

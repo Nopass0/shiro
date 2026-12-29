@@ -171,3 +171,42 @@ def test_explicit_agreement_and_punctuation():
         previous = front.stress(raw)
         front.contextual = True
         assert front.stress(raw) == previous, raw
+
+
+def test_gate_or_collar_and_counted_nouns():
+    from bench.voice_count import CHECK, RACE
+
+    f = ArticulatedFront(".local/models/accent.bin")
+    f.readings = lookup(TABLE)
+    for _, _, t in (*RACE, *CHECK):
+        output = f.stress(t)
+        if "ворот" in t:
+            assert "вор+от" in output, t
+        if "шесть" in t:
+            assert "ш+есть" in output, t
+    for text in (
+        "Финиш! Я прошла все 6 ворот!",
+        "После этих ворот сверни направо.",
+        "Пять ворот подряд.",
+        "Половина ворот уже позади.",
+        "После двух ворот остановись.",
+        "Посмотри на петли широких ворот.",
+    ):
+        assert "вор+от" in f.stress(text), text
+    for text in (
+        "Подними ворот рубашки.",
+        "Куртка с высоким воротом.",
+        "За ворот пальто попал снег.",
+        "У них ворот рубашки загнулся.",
+        "Сколько? Ворот платья?",
+        "Она поправила во́рот.",
+        "У меня шесть.",
+        "Сейчас бирюзовые ворота.",
+        "А теперь янтарные ворота.",
+        "У в+орот.",
+        "У во́рот.",
+    ):
+        f.contextual = False
+        previous = f.stress(text)
+        f.contextual = True
+        assert f.stress(text) == previous, text
