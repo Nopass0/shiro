@@ -1,0 +1,379 @@
+{
+  "training": {
+    "method": "shira",
+    "epochs": 29,
+    "seed": 312,
+    "lr": 0.004,
+    "hidden": 32,
+    "alpha": 0.25,
+    "batch": 32,
+    "optimized_queries": 713,
+    "params": 4224,
+    "state_bytes": 9360,
+    "selected": {
+      "epoch": 29,
+      "train_loss": 0.44687,
+      "dev_hits": 123,
+      "dev_loss": 0.29318
+    },
+    "time_sec": 5.076,
+    "trace": [
+      {
+        "epoch": 0,
+        "train_loss": null,
+        "dev_hits": 1,
+        "dev_loss": 4.59773
+      },
+      {
+        "epoch": 1,
+        "train_loss": 2.83553,
+        "dev_hits": 102,
+        "dev_loss": 1.37025
+      },
+      {
+        "epoch": 2,
+        "train_loss": 1.31721,
+        "dev_hits": 109,
+        "dev_loss": 0.96911
+      },
+      {
+        "epoch": 3,
+        "train_loss": 1.03823,
+        "dev_hits": 110,
+        "dev_loss": 0.81467
+      },
+      {
+        "epoch": 4,
+        "train_loss": 0.84672,
+        "dev_hits": 111,
+        "dev_loss": 0.65367
+      },
+      {
+        "epoch": 5,
+        "train_loss": 0.74086,
+        "dev_hits": 116,
+        "dev_loss": 0.55794
+      },
+      {
+        "epoch": 6,
+        "train_loss": 0.69182,
+        "dev_hits": 116,
+        "dev_loss": 0.51794
+      },
+      {
+        "epoch": 7,
+        "train_loss": 0.65872,
+        "dev_hits": 118,
+        "dev_loss": 0.46032
+      },
+      {
+        "epoch": 8,
+        "train_loss": 0.63027,
+        "dev_hits": 119,
+        "dev_loss": 0.43139
+      },
+      {
+        "epoch": 9,
+        "train_loss": 0.6069,
+        "dev_hits": 119,
+        "dev_loss": 0.4201
+      },
+      {
+        "epoch": 10,
+        "train_loss": 0.58981,
+        "dev_hits": 119,
+        "dev_loss": 0.40318
+      },
+      {
+        "epoch": 11,
+        "train_loss": 0.5749,
+        "dev_hits": 119,
+        "dev_loss": 0.39257
+      },
+      {
+        "epoch": 12,
+        "train_loss": 0.56193,
+        "dev_hits": 120,
+        "dev_loss": 0.39564
+      },
+      {
+        "epoch": 13,
+        "train_loss": 0.55128,
+        "dev_hits": 119,
+        "dev_loss": 0.3714
+      },
+      {
+        "epoch": 14,
+        "train_loss": 0.54002,
+        "dev_hits": 118,
+        "dev_loss": 0.36621
+      },
+      {
+        "epoch": 15,
+        "train_loss": 0.53048,
+        "dev_hits": 118,
+        "dev_loss": 0.37788
+      },
+      {
+        "epoch": 16,
+        "train_loss": 0.52338,
+        "dev_hits": 118,
+        "dev_loss": 0.35474
+      },
+      {
+        "epoch": 17,
+        "train_loss": 0.51944,
+        "dev_hits": 118,
+        "dev_loss": 0.35424
+      },
+      {
+        "epoch": 18,
+        "train_loss": 0.50757,
+        "dev_hits": 117,
+        "dev_loss": 0.3596
+      },
+      {
+        "epoch": 19,
+        "train_loss": 0.50615,
+        "dev_hits": 119,
+        "dev_loss": 0.3415
+      },
+      {
+        "epoch": 20,
+        "train_loss": 0.49446,
+        "dev_hits": 118,
+        "dev_loss": 0.36333
+      },
+      {
+        "epoch": 21,
+        "train_loss": 0.4908,
+        "dev_hits": 118,
+        "dev_loss": 0.35164
+      },
+      {
+        "epoch": 22,
+        "train_loss": 0.48407,
+        "dev_hits": 117,
+        "dev_loss": 0.32011
+      },
+      {
+        "epoch": 23,
+        "train_loss": 0.47954,
+        "dev_hits": 120,
+        "dev_loss": 0.3189
+      },
+      {
+        "epoch": 24,
+        "train_loss": 0.47387,
+        "dev_hits": 119,
+        "dev_loss": 0.33048
+      },
+      {
+        "epoch": 25,
+        "train_loss": 0.46783,
+        "dev_hits": 119,
+        "dev_loss": 0.32864
+      },
+      {
+        "epoch": 26,
+        "train_loss": 0.46573,
+        "dev_hits": 119,
+        "dev_loss": 0.32771
+      },
+      {
+        "epoch": 27,
+        "train_loss": 0.45477,
+        "dev_hits": 119,
+        "dev_loss": 0.30807
+      },
+      {
+        "epoch": 28,
+        "train_loss": 0.45394,
+        "dev_hits": 119,
+        "dev_loss": 0.30813
+      },
+      {
+        "epoch": 29,
+        "train_loss": 0.44687,
+        "dev_hits": 123,
+        "dev_loss": 0.29318
+      }
+    ],
+    "dev_groups": {
+      "button": [
+        56,
+        59
+      ],
+      "check": [
+        3,
+        3
+      ],
+      "icon": [
+        20,
+        23
+      ],
+      "corner": [
+        9,
+        9
+      ],
+      "switch": [
+        10,
+        11
+      ],
+      "tab": [
+        13,
+        15
+      ],
+      "drop": [
+        6,
+        7
+      ],
+      "menu": [
+        13,
+        15
+      ],
+      "relative": [
+        8,
+        10
+      ],
+      "input": [
+        11,
+        12
+      ],
+      "toolbar": [
+        13,
+        14
+      ],
+      "link": [
+        2,
+        2
+      ]
+    }
+  },
+  "training_domain_crossfit": {
+    "Advanced_Tools": {
+      "n": 21,
+      "hits": 10
+    },
+    "Developer_Tools": {
+      "n": 108,
+      "hits": 81
+    },
+    "Gaming": {
+      "n": 73,
+      "hits": 56
+    },
+    "Media&Entertainment": {
+      "n": 118,
+      "hits": 81
+    },
+    "Productivity": {
+      "n": 255,
+      "hits": 221
+    },
+    "Utilities": {
+      "n": 50,
+      "hits": 49
+    },
+    "total": {
+      "n": 625,
+      "hits": 498
+    }
+  },
+  "threshold": 0.8,
+  "optimizer_compare": [
+    {
+      "method": "adamw",
+      "seed": 311,
+      "state_bytes": 33804,
+      "selected": {
+        "epoch": 28,
+        "train_loss": 0.45891,
+        "dev_hits": 121,
+        "dev_loss": 0.32665
+      },
+      "time_sec": 6.345
+    },
+    {
+      "method": "adamw",
+      "seed": 312,
+      "state_bytes": 33804,
+      "selected": {
+        "epoch": 29,
+        "train_loss": 0.45429,
+        "dev_hits": 121,
+        "dev_loss": 0.29977
+      },
+      "time_sec": 5.779
+    },
+    {
+      "method": "adamw",
+      "seed": 313,
+      "state_bytes": 33804,
+      "selected": {
+        "epoch": 30,
+        "train_loss": 0.45171,
+        "dev_hits": 121,
+        "dev_loss": 0.30564
+      },
+      "time_sec": 6.333
+    },
+    {
+      "method": "shira",
+      "seed": 311,
+      "state_bytes": 9360,
+      "selected": {
+        "epoch": 25,
+        "train_loss": 0.45713,
+        "dev_hits": 120,
+        "dev_loss": 0.30051
+      },
+      "time_sec": 6.106
+    },
+    {
+      "method": "shira",
+      "seed": 312,
+      "state_bytes": 9360,
+      "selected": {
+        "epoch": 29,
+        "train_loss": 0.44687,
+        "dev_hits": 123,
+        "dev_loss": 0.29318
+      },
+      "time_sec": 6.146
+    },
+    {
+      "method": "shira",
+      "seed": 313,
+      "state_bytes": 9360,
+      "selected": {
+        "epoch": 29,
+        "train_loss": 0.44713,
+        "dev_hits": 122,
+        "dev_loss": 0.31556
+      },
+      "time_sec": 6.165
+    }
+  ],
+  "inputs": {
+    "train_real": 625,
+    "train_procedural": 90,
+    "train_points": 182493,
+    "sources": [
+      "WinDeskGround_windows train",
+      "5 bilingual procedural screens"
+    ],
+    "dev_real": 132,
+    "epochs_compared": 30
+  },
+  "selection": "Lowest development mean negative log probability mass over all valid points, among the six runs in this table. Small differences on this sample are not evidence of a general optimizer advantage.",
+  "runtime": "Only the point ranker and 10 calibration coefficients trained here. Existing OCR and icon encoders frozen. Additional small-caption OCR applied only in evaluation and inference.",
+  "examples": {
+    "train_real": 625,
+    "train_procedural": 90,
+    "train_points": 182493,
+    "train_no_proposal": 2,
+    "dev_real": 132,
+    "dev_points": 32409
+  }
+}
