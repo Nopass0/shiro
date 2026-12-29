@@ -23,7 +23,7 @@ use draft::Report;
 
 const INVALID: &str =
     "Не удалось подтвердить расчёт. Проверь таблицу или распакуй приложение заново.";
-const TOO_MANY: &str = "Перетащи один локальный файл CSV или XLSX.";
+const TOO_MANY: &str = "Перетащи один локальный файл CSV, XLSX или EML.";
 const STALE: &str = "Файл или его содержимое изменилось. Открой таблицу заново.";
 const SIZE: u64 = 3_200_000;
 
@@ -110,6 +110,10 @@ impl Overview {
         let count = reply.row_count;
         if !reply.ok
             || reply.sha256 != data.digest()
+            || data.kind() == "eml"
+                && !["EML · CSV · ", "EML · XLSX · "]
+                    .iter()
+                    .any(|p| reply.codec.starts_with(p))
             || reply.sheet != tab
             || tab >= reply.sheets.len()
             || reply.sheets.len() > 5
@@ -224,6 +228,7 @@ struct Candidate {
 enum Action {
     Pick,
     Dropped(PathBuf),
+    Download(super::edge::Download),
     Recheck(Snapshot, usize),
     Save(Check),
     Draft(Report),
@@ -335,6 +340,13 @@ fn perform(
             let file = report.write(stop, global)?;
             return Ok(Outcome::Written(report.book.path(), file));
         }
+        Action::Download(receipt) => {
+            let (source, raw) = Snapshot::load(receipt.path, stop)?;
+            if source.kind() != "eml" || source.digest() != receipt.digest {
+                return Err("Скачанное письмо изменилось. Запусти учебный сеанс заново.".into());
+            }
+            (source, raw, 0, vec![], None)
+        }
         Action::Pick | Action::Dropped(_) => {
             let path = match action {
                 Action::Dropped(path) => path,
@@ -381,12 +393,16 @@ fn perform(
             error: String,
             #[serde(default)]
             sheets: Vec<String>,
+            #[serde(default)]
+            retry_csv: bool,
         }
         if let Ok(problem) = serde_json::from_slice::<Problem>(&output) {
             if !problem.ok
                 && plain(&problem.error, 240)
-                && (source.kind() == "csv" && problem.sheets.is_empty()
-                    || source.kind() == "xlsx"
+                && ((source.kind() == "csv" || source.kind() == "eml" && problem.retry_csv)
+                    && problem.sheets.is_empty()
+                    || matches!(source.kind(), "xlsx" | "eml")
+                        && !problem.retry_csv
                         && (2..=5).contains(&problem.sheets.len())
                         && sheet < problem.sheets.len()
                         && problem
@@ -498,7 +514,10 @@ impl Sheet {
         self.clear_editors();
         self.preview = None;
         self.retry = None;
-        if matches!(action, Action::Pick | Action::Dropped(_)) {
+        if matches!(
+            action,
+            Action::Pick | Action::Dropped(_) | Action::Download(_)
+        ) {
             self.csv = Csv::default();
         }
         self.saved = None;
@@ -525,6 +544,13 @@ impl Sheet {
         match run {
             Ok(job) => self.job = Some(job),
             Err(_) => self.status = INVALID.into(),
+        }
+    }
+
+    pub(super) fn accept_download(&mut self, ctx: &Context, file: super::edge::Download) {
+        if !self.active() {
+            self.expanded = true;
+            self.start(ctx, Action::Download(file));
         }
     }
 
@@ -603,6 +629,8 @@ impl Drop for Sheet {
 #[cfg(test)]
 #[path = "../../tests/deskwork/mail.rs"]
 mod mail;
+#[cfg(test)]
+pub(super) use mail::run_envelope;
 #[cfg(test)]
 #[path = "../../tests/deskwork/sheet.rs"]
 mod tests;

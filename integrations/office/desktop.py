@@ -78,6 +78,7 @@ class Gate:
             checked=sum(int(passed) for passed in result["checks"].values()),
             total=len(result["checks"]),
             download=result["download_verified"],
+            download_sha256=result.get("download_sha256"),
             reviewed=result["reviewed"],
             corrected=result["observed"].get("correction", 0),
             injected=result["injected_typo"],

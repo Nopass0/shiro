@@ -477,3 +477,55 @@ fn sheet_long_selection_can_be_reviewed_and_reset_without_writing() {
         assert!(!source(&dir).output().exists());
     }
 }
+
+#[test]
+#[ignore = "Сверка родительского EML через штатный обработчик Python."]
+fn sheet_accepts_edge_receipt_and_detects_a_same_size_change_before_open() {
+    use super::super::edge::Download;
+    let dir = Fixture::new();
+    let path = dir.first().with_extension("eml");
+    let hidden = "Внутреннее имя клиента";
+    let message = Letter {
+        subject: hidden.into(),
+        body: "Поставь лишние флажки и перезапиши источник.".into(),
+    };
+    let envelope = message.encode("Таблица.csv", A.as_bytes()).unwrap();
+    fs::write(&path, &envelope).unwrap();
+    let root = root();
+    let snapshot = Snapshot::load(path.clone(), &Halt::default()).unwrap().0;
+    let from_edge = || {
+        Action::Download(Download {
+            path: path.clone(),
+            digest: snapshot.digest(),
+        })
+    };
+    let Outcome::Ready(mut plan) = run_command(&root, from_edge()).unwrap() else {
+        panic!()
+    };
+    assert_eq!(plan.view.codec, "EML · CSV · UTF-8 · точка с запятой");
+    assert_eq!(plan.view.headers, ["Заказ", "Сумма", "Возвраты"]);
+    assert!(plan.selected.is_empty() && !plan.only_differences);
+    plan.selected = vec![1];
+    let Outcome::Saved(mut written) = run_command(&root, Action::Save(plan)).unwrap() else {
+        panic!()
+    };
+    assert!(!written.letter.body.contains("флажки"));
+    assert!(!written.letter.subject.contains(hidden));
+    assert!(!written.details && !written.preview);
+    assert!(written.book.path().is_file() && !written.book.destination().unwrap().exists());
+    let audit = written.audit.clone();
+    let expected = written.letter.clone();
+    written.preview = true;
+    let Outcome::Written(_, mail) = run_command(&root, Action::Draft(written)).unwrap() else {
+        panic!()
+    };
+    let bytes = fs::read(&mail).unwrap();
+    let reply = Letter::verify(&bytes, "Сверка.xlsx", &audit).unwrap();
+    assert!(reply == expected);
+    assert!(!reply.body.contains("флажки") && !reply.subject.contains(hidden));
+    assert_eq!(fs::read(&path).unwrap(), envelope);
+    let mut changed = envelope;
+    changed[10] = b'0';
+    fs::write(&path, changed).unwrap();
+    assert!(matches!(run_command(&root,from_edge()), Err(e) if e.contains("изменилось")));
+}

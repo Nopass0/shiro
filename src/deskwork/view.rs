@@ -432,7 +432,13 @@ impl Deskwork {
         let free = ready && self.pending.is_none() && self.picker.is_none();
         let Some(s) = &self.session else {
             if self.edge.expanded {
-                self.edge.ui(ui, free);
+                // Таблицы открываются собственным обработчиком даже при
+                // остановленной фоновой модели диалога.
+                let can_read =
+                    self.picker.is_none() && self.pending.is_none() && !self.sheet.active();
+                if let Some(file) = self.edge.ui(ui, free, can_read) {
+                    self.sheet.accept_download(ui.ctx(), file);
+                }
                 return None;
             }
             if self.sheet.ui(ui, self.picker.is_none()) {

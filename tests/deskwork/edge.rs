@@ -68,7 +68,7 @@ fn one_valid_image_per_step() {
 #[test]
 fn success_requires_all_checks_download_and_receipts() {
     let v = json!({"event":"finish","ok":true,"steps":48,"total":10,"checked":10,"corrected":1,
-              "download":true,"reviewed":true,"injected":true});
+              "download":true,"download_sha256":"a".repeat(64),"reviewed":true,"injected":true});
     assert!(matches!(
         parse(&line(&v), 49, true),
         Some(Event::Finish { ok: true, .. })
@@ -77,6 +77,9 @@ fn success_requires_all_checks_download_and_receipts() {
     assert!(parse(&line(&v), 49, false).is_none());
     for (k, x) in [
         ("download", json!(false)),
+        ("download_sha256", json!("c".repeat(63))),
+        ("download_sha256", json!("g".repeat(64))),
+        ("download_sha256", Value::Null),
         ("reviewed", json!(false)),
         ("injected", json!(false)),
         ("checked", json!(9)),
@@ -132,9 +135,14 @@ fn edge_layout_fits_compact_client_without_starting_browser() {
 fn edge_desktop_full_and_cancel() {
     let root = std::env::current_dir().unwrap();
     assert_eq!(std::env::var("SHIRO_EDGE_LAB").as_deref(), Ok("1"));
+    let transfer = std::env::var("SHIRO_ENVELOPE_LAB").as_deref() == Ok("1");
     let ctx = Context::default();
     for abort in [true, false] {
         let mut session = Practice::default();
+        session.record = transfer && !abort;
+        if let Ok(seed) = std::env::var("SHIRO_ENVELOPE_SEED") {
+            session.seed = seed.parse().unwrap();
+        }
         let halt = Halt::default();
         session.attach(&root, &halt);
         assert!(session.available());
@@ -143,12 +151,14 @@ fn edge_desktop_full_and_cancel() {
         let t = Instant::now();
         let mut revoke = 0;
         let mut proposed = Vec::new();
+        let mut times = Vec::new();
         while session.active() {
             session.poll(&ctx);
             assert!(t.elapsed() < Duration::from_secs(150), "{}", session.status);
             if session.steps != 0 && session.steps as usize > proposed.len() {
                 assert_eq!(session.steps as usize, proposed.len() + 1);
                 proposed.push(session.label.to_owned());
+                times.push(t.elapsed().as_millis() as u64);
                 if abort && session.label == "Ввод текста" && revoke == 0 {
                     revoke = session.steps;
                     halt.interrupt();
@@ -162,7 +172,7 @@ fn edge_desktop_full_and_cancel() {
             t.elapsed(),
             session.status
         );
-        let path = session.folder.unwrap();
+        let path = session.folder.as_ref().unwrap();
         let result: serde_json::Value =
             serde_json::from_slice(&std::fs::read(path.join("Проверка.json")).unwrap()).unwrap();
         assert_eq!(result["ok"], !abort);
@@ -176,6 +186,7 @@ fn edge_desktop_full_and_cancel() {
             .sum();
         assert_eq!(issued, session.steps as u64 - u64::from(abort));
         if abort {
+            assert!(session.download().is_none());
             assert!(revoke > 0);
             assert_eq!(revoke, session.steps);
             assert!(result["actions"]["type"].is_null());
@@ -184,6 +195,21 @@ fn edge_desktop_full_and_cancel() {
             assert_eq!(result["download_verified"], true);
             assert_eq!(result["observed"]["correction"], 1);
             assert!(session.steps > 35);
+            let file = session.download().unwrap();
+            assert_eq!(file.digest, result["download_sha256"]);
+            assert_eq!(file.path, path.join("Загруженный черновик.eml"));
+            if transfer {
+                // Клиент-стенд использует отдельный контекст egui. В нём
+                // нельзя повторно использовать текстуру предыдущего экрана.
+                session.frame = None;
+                session.expanded = true;
+                super::super::sheet::run_envelope(
+                    session,
+                    file,
+                    times,
+                    t.elapsed().as_millis() as u64,
+                );
+            }
         }
     }
 }

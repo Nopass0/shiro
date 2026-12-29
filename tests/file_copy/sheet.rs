@@ -171,3 +171,39 @@ fn sheet_draft_rejects_header_injection_and_unexpected_payload() {
         .is_err());
     assert!(!item.destination().unwrap().exists());
 }
+
+#[test]
+fn sheet_checks_entire_envelope_and_keeps_its_name_private() {
+    let dir = Fixture::new();
+    let path = dir.0.join("Клиент личная переписка.EML");
+    let stop = Halt::default();
+    fs::write(&path, b"To: person1\r\n\r\nbody").unwrap();
+    let (snapshot, _) = Snapshot::load(path.clone(), &stop).unwrap();
+    assert_eq!(snapshot.kind(), "eml");
+    assert_eq!(
+        snapshot.output().file_name().unwrap(),
+        "Вложение — сверка 01.xlsx"
+    );
+    fs::write(&path, b"To: person2\r\n\r\nbody").unwrap();
+    assert!(snapshot.read(&stop).is_err());
+    assert!(snapshot.save(b"PK\x03\x04sheet", &stop, &stop).is_err());
+    assert!(!snapshot.output().exists());
+    let (second, _) = Snapshot::load(path.clone(), &stop).unwrap();
+    let report = second.save(b"PK\x03\x04sheet", &stop, &stop).unwrap();
+    assert_eq!(report.path(), second.output());
+    let again = Snapshot::load(path.clone(), &stop).unwrap().0;
+    assert_eq!(
+        again.output().file_name().unwrap(),
+        "Вложение — сверка 02.xlsx"
+    );
+    fs::write(&path, b"To: person3\r\n\r\nbody").unwrap();
+    let doc = Letter {
+        subject: "Итог".into(),
+        body: "Итог 7.".into(),
+    };
+    assert!(report
+        .save_draft(&doc, b"PK\x03\x04sample", false, &stop, &stop)
+        .is_err());
+    assert!(!report.destination().unwrap().exists());
+    assert_eq!(fs::read(&path).unwrap(), b"To: person3\r\n\r\nbody");
+}

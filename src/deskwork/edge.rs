@@ -41,6 +41,7 @@ enum Packet {
         checked: u32,
         total: u32,
         download: bool,
+        download_sha256: Option<String>,
         reviewed: bool,
         corrected: u32,
         injected: bool,
@@ -60,7 +61,13 @@ enum Event {
         ok: bool,
         checked: u32,
         corrected: u32,
+        download_sha256: Option<String>,
     },
+}
+
+pub(super) struct Download {
+    pub(super) path: PathBuf,
+    pub(super) digest: String,
 }
 
 fn valid_folder(name: &str) -> bool {
@@ -137,6 +144,7 @@ fn parse(line: &[u8], expected: u32, typo: bool) -> Option<Event> {
             checked,
             total,
             download,
+            download_sha256,
             reviewed,
             corrected,
             injected,
@@ -146,6 +154,12 @@ fn parse(line: &[u8], expected: u32, typo: bool) -> Option<Event> {
             && total == 10
             && checked <= total
             && corrected <= steps
+            && download == download_sha256.is_some()
+            && download_sha256.as_ref().is_none_or(|s| {
+                s.len() == 64
+                    && s.bytes()
+                        .all(|c| c.is_ascii_digit() || (b'a'..=b'f').contains(&c))
+            })
             && (!injected || typo)
             && (!ok
                 || (steps > 0
@@ -158,6 +172,7 @@ fn parse(line: &[u8], expected: u32, typo: bool) -> Option<Event> {
                 ok,
                 checked,
                 corrected,
+                download_sha256,
             })
         }
         _ => None,
@@ -342,6 +357,7 @@ pub(super) struct Practice {
     record: bool,
     pub(super) expanded: bool,
     folder: Option<PathBuf>,
+    digest: Option<String>,
     steps: u32,
     label: &'static str,
     status: String,
@@ -360,6 +376,7 @@ impl Default for Practice {
             record: false,
             expanded: false,
             folder: None,
+            digest: None,
             steps: 0,
             label: "",
             status: String::new(),
@@ -395,6 +412,7 @@ impl Practice {
             return;
         }
         self.done = false;
+        self.digest = None;
         self.frame = None;
         self.xy = None;
         self.folder = None;
@@ -459,7 +477,9 @@ impl Practice {
                     ok,
                     checked,
                     corrected,
+                    download_sha256,
                 })) => {
+                    self.digest = download_sha256;
                     j.response = Some((ok, checked, corrected));
                     j.close();
                     self.status = "Проверяю сохранённые файлы…".into();
@@ -530,8 +550,23 @@ impl Practice {
         ui.add_space(4.);
     }
 
-    pub(super) fn ui(&mut self, ui: &mut Ui, ready: bool) {
+    fn download(&self) -> Option<Download> {
+        if self.active() || !self.done {
+            return None;
+        }
+        let folder = self.folder.as_ref()?;
+        if folder.parent()? != result_root()? || !valid_folder(folder.file_name()?.to_str()?) {
+            return None;
+        }
+        Some(Download {
+            path: folder.join("Загруженный черновик.eml"),
+            digest: self.digest.clone()?,
+        })
+    }
+
+    pub(super) fn ui(&mut self, ui: &mut Ui, ready: bool, can_read: bool) -> Option<Download> {
         let active = self.active();
+        let mut next = None;
         ScrollArea::vertical().id_salt("work-edge-details").auto_shrink([false,false]).show(ui,|ui|{
             ui.horizontal_wrapped(|ui|{
                 ui.label(title(TITLE,19.,INK));
@@ -566,6 +601,13 @@ impl Practice {
                                 if let Err(e)=local::folder(path){self.status=e;}
                             }
                         }
+                        if let Some(receipt)=self.download(){
+                            if ui.add_enabled_ui(can_read,|ui|key(ui,"Сверить вложение",false)).inner{
+                                next=Some(receipt);
+                                self.frame=None;
+                                self.expanded=false;
+                            }
+                        }
                     }else{
                         if key(ui,"Остановить    F9",false){self.stop();}
                         ui.label(text("При сворачивании Ши́ро останавливается.",12.,MUTE));
@@ -598,6 +640,7 @@ impl Practice {
                 });
             }
         });
+        next
     }
 }
 

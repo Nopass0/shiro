@@ -106,7 +106,7 @@ impl Sheet {
                 }
             });
             ui.label(text(
-                "Перетащи CSV или XLSX сюда или нажми Ctrl+O. Сверка пройдёт на компьютере.",
+                "Перетащи CSV, XLSX или письмо EML с одной таблицей. Выбор файла — Ctrl+O.",
                 13.,
                 MUTE,
             ));
@@ -254,8 +254,9 @@ impl Sheet {
             let Some(plan)=self.preview.as_mut() else {
                 card(PANEL,18).show(ui,|ui|{
                     ui.set_min_width(ui.available_width());
-                    ui.label(title("Перетащи сюда CSV или XLSX",18.,INK));
+                    ui.label(title("Перетащи сюда CSV, XLSX или EML",18.,INK));
                     ui.label(text("Выбери один файл до 1 МиБ с локального диска. Оригинал останется без изменений.",14.,MUTE));
+                    ui.label(text("В письме нужна одна таблица CSV или XLSX в Base64. Ши́ро извлечёт её в памяти. Текст письма, HTML и адреса в результаты не попадут.",13.,MUTE));
                     ui.add_space(9.);
                     ui.label(title("Что будет проверено",15.,MINT));
                     ui.label(text("Ши́ро покажет суммы по столбцам, пропущенные числа и отклонения от строки «Итого». Ты выберешь, какие столбцы включить в новую книгу.",14.,INK));
@@ -271,19 +272,24 @@ impl Sheet {
             card(PANEL,12).show(ui,|ui|{
                 ui.set_min_width(ui.available_width());
                 short(ui,plan.source.path().display().to_string(),LILAC);
+                let from_mail=plan.source.kind()=="eml";
+                let is_csv=plan.source.kind()=="csv" || from_mail && v.codec.starts_with("EML · CSV · ");
                 ui.horizontal_wrapped(|ui|{
                     ui.label(text(format!("{}   ·   Строк данных — {}",v.codec,v.row_count),13.,INK));
                     if v.sheets.len()>1 {
                         if let Some(tab) = sheet_controls(ui, &v.sheets, v.sheet) {
                             change=Some((plan.source.clone(),tab));
                         }
-                    }else if plan.source.kind()=="xlsx"{
+                    }else if !is_csv{
                         ui.label(text(format!("Лист «{}»",v.sheets[v.sheet]),13.,MUTE));
                     }
-                    if plan.source.kind()=="csv" && csv_controls(ui, &mut self.csv){
+                    if is_csv && csv_controls(ui, &mut self.csv){
                         change=Some((plan.source.clone(),v.sheet));
                     }
                 });
+                if from_mail {
+                    ui.label(text("Читаю только таблицу из письма. В новый черновик не перенесу адреса, тему и текст письма.",13.,MUTE));
+                }
                 ui.label(text(if v.has_total{"Разница = сумма строк − прежний итог. Пропущенные значения требуют сверки."}else{"Итоговая строка не найдена. Считаю все строки после заголовка."},13.,MUTE));
             });
             ui.add_space(3.);

@@ -62,6 +62,10 @@ class Invalid(ValueError):
     pass
 
 
+class CsvRetry(Invalid):
+    """Проверено, что внутри письма единственная таблица CSV."""
+
+
 def clean(v):
     if isinstance(v, str) and (len(v) > 4000 or CONTROL.search(v)):
         raise Invalid("В таблице слишком длинный текст или управляющие символы.")
@@ -510,7 +514,7 @@ def inspect(request, alternatives=None):
     add_audit = request.get("audit", False)
     differences = request.get("differences", False)
     if (
-        kind not in ("csv", "xlsx")
+        kind not in ("csv", "xlsx", "eml")
         or encoding not in ("auto", "cp1251")
         or separator not in ("auto", ",", ";", "\t")
         or type(add_audit) is not bool
@@ -526,18 +530,34 @@ def inspect(request, alternatives=None):
     raw = base64.b64decode(content, validate=True)
     if not 0 < len(raw) <= LIMIT:
         raise Invalid("Выбери файл размером до 1 МиБ.")
-    names, codec, headers, body, last = table(
-        raw, kind, sheet, encoding, separator, None if chosen else alternatives
-    )
+    actual, payload = kind, raw
+    if kind == "eml":
+        from integrations.office.envelope import Unsupported, attachment
+
+        try:
+            actual, payload = attachment(raw)
+        except Unsupported as e:
+            raise Invalid(str(e)) from None
+    try:
+        names, codec, headers, body, last = table(
+            payload, actual, sheet, encoding, separator, None if chosen else alternatives
+        )
+    except Invalid as e:
+        if kind == "eml" and actual == "csv" and not chosen:
+            raise CsvRetry(str(e)) from None
+        raise
+    if kind == "eml":
+        codec = "EML · " + codec
     results = {}
     for j, name in enumerate(headers):
         item = check_column(body, last, j, name)
         if item is not None:
             results[j] = item
     if not results:
-        raise Invalid(
-            "Не найдены числовые столбцы. Проверь разделитель и формат чисел."
-        )
+        error = "Не найдены числовые столбцы. Проверь разделитель и формат чисел."
+        if kind == "eml" and actual == "csv" and not chosen:
+            raise CsvRetry(error)
+        raise Invalid(error)
     if any(j not in results for j in chosen):
         raise Invalid("Повторно выбери числовые столбцы.")
     answer = {
@@ -588,6 +608,8 @@ def process(line):
         return inspect(json.loads(line), alternatives)
     except Invalid as e:
         reply = {"ok": False, "error": str(e)}
+        if isinstance(e, CsvRetry):
+            reply["retry_csv"] = True
         if alternatives:
             reply["sheets"] = alternatives
         return reply

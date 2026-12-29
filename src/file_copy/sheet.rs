@@ -1,10 +1,10 @@
-//! Копия ровно одного локального CSV или XLSX. До повторной сверки записи нет.
+//! Один выбранный CSV, XLSX или EML. До повторной сверки записи нет.
 pub(crate) use super::letter::Letter;
 use super::*;
 
 const INPUT_LIMIT: u64 = 1024 * 1024;
 const OUTPUT_LIMIT: usize = 2 * 1024 * 1024;
-const FORMAT: &str = "Выбери непустой CSV или XLSX до 1 МиБ.";
+const FORMAT: &str = "Выбери непустой CSV, XLSX или EML до 1 МиБ.";
 pub(crate) const FOLDER: &str = "Сверка Shiro";
 pub(crate) const AUDIT_LIMIT: usize = 64 * 1024;
 const DRAFT_LIMIT: usize = 3 * 1024 * 1024;
@@ -109,6 +109,7 @@ impl Published {
 #[derive(Clone)]
 pub(crate) struct Snapshot {
     path: PathBuf,
+    output: PathBuf,
     stamp: Stamp,
     kind: &'static str,
 }
@@ -147,11 +148,40 @@ impl Snapshot {
             "csv"
         } else if ext.eq_ignore_ascii_case("xlsx") {
             "xlsx"
+        } else if ext.eq_ignore_ascii_case("eml") {
+            "eml"
         } else {
             return Err(FORMAT.into());
         };
         let (_, stamp, data) = snapshot(&path, halt, INPUT_LIMIT)?;
-        Ok((Self { path, stamp, kind }, data))
+        let child = path.with_file_name(FOLDER);
+        let output = if kind == "eml" {
+            // Для имён писем часто используют тему или адрес. В имя новой
+            // книги не попадает ни эта строка, ни имя файла из заголовка MIME.
+            let _child_guard = match fs::symlink_metadata(&child) {
+                Err(e) if e.kind() == std::io::ErrorKind::NotFound => None,
+                Err(_) => return Err(INVALID.into()),
+                Ok(_) => Some(guard_dirs(&child)?),
+            };
+            (1..=100)
+                .map(|n| child.join(format!("Вложение — сверка {n:02}.xlsx")))
+                .find(|p| {
+                    fs::symlink_metadata(p).is_err_and(|e| e.kind() == std::io::ErrorKind::NotFound)
+                })
+                .ok_or(EXISTS)?
+        } else {
+            let stem = path.file_stem().unwrap_or_default().to_string_lossy();
+            child.join(format!("{stem} — сверка.xlsx"))
+        };
+        Ok((
+            Self {
+                path,
+                output,
+                stamp,
+                kind,
+            },
+            data,
+        ))
     }
     pub(crate) fn kind(&self) -> &'static str {
         self.kind
@@ -164,10 +194,7 @@ impl Snapshot {
     }
 
     pub(crate) fn output(&self) -> PathBuf {
-        let stem = self.path.file_stem().unwrap_or_default().to_string_lossy();
-        self.path
-            .with_file_name(FOLDER)
-            .join(format!("{stem} — сверка.xlsx"))
+        self.output.clone()
     }
 
     pub(crate) fn read(&self, halt: &Halt) -> Result<Vec<u8>, String> {

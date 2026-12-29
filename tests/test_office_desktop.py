@@ -96,6 +96,7 @@ def test_real_desktop_replay_or_interruption(tmp_path, interrupted):
             (tmp_path / packets[0]["folder"] / "Проверка.json").read_text("utf8")
         )
         assert report["ok"] == packet["ok"] == (not interrupted)
+        assert packet["download_sha256"] == report.get("download_sha256")
         assert sum(report["actions"].values()) == packet["steps"] == len(packets) - 1
         if interrupted:
             assert report["reason"] == "interrupted" and "type" not in report["actions"]

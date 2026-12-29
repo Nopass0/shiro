@@ -1,0 +1,52 @@
+{
+  "browser": {
+    "system": "Linux",
+    "browser": "Chrome/156.0.8078.79",
+    "seed": 576983278,
+    "frames": 49,
+    "actions": {
+      "click": 35,
+      "type": 7,
+      "scroll": 5,
+      "key": 1
+    },
+    "checks": 10,
+    "corrected": 1,
+    "frames_sha256": "e0d77fff0e4103864baf906fa4204c7679b13bf40f3d987c3a4945e46f05da71",
+    "elapsed_ms": 48678,
+    "handoff_ms": 122
+  },
+  "client": {
+    "transport": "egui CPU",
+    "frames": 9,
+    "ocr_captures": 2,
+    "driver_presses": 6,
+    "frames_sha256": "0029090218832ed78ec1a7daddc863651f586937f7538970cd1c80e424ceb4ad",
+    "prompt": "Сверь заказы и сумму без объёма",
+    "elapsed_ms": 4892
+  },
+  "source": {
+    "eml_sha256": "5fdd3c6d8d8cbba4ec8358e8d9be42fe09c309add2da2ba229aee1dcd66b816b",
+    "book_sha256": "12023f4d264b19da8d43d3363dc478ae29ac2c6e2efa10412005c28266026308",
+    "document_sha256": "1c1d00341d50a359b80852c8b517e7f97cde66abff7e993ca934d5fc474b9110",
+    "group_by": "Бригада",
+    "data_rows": 6,
+    "columns": 4,
+    "orders": 58,
+    "volume": 1546,
+    "rubles": 707876
+  },
+  "products": {
+    "selected": [
+      "Заказов",
+      "Сумма, ₽"
+    ],
+    "book_sha256": "d3c94eda74eef4e9c76c9c576f901491f1a170eaadd570502243f49a9f62c0f5",
+    "eml_sha256": "49a476ee865523c9557f2bebddae517c27ebb5ea46766951844e95aa8ce49393",
+    "attachment_sha256": "9781920e929af82d5d3970fa80a2f12d76aceebd5cf5e944320537154608234f",
+    "recipients": 0,
+    "attachment_sheets": 1,
+    "attachment_rows": 2
+  },
+  "elapsed_ms": 53692
+}

@@ -19,6 +19,9 @@ mod paint;
 #[cfg(windows)]
 #[path = "mail/window.rs"]
 mod window;
+#[path = "mail/envelope.rs"]
+mod envelope;
+pub(in crate::deskwork) use envelope::run_envelope;
 
 const W: usize = 1120;
 const H: usize = 870;
