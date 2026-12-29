@@ -36,6 +36,7 @@ jobs:
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        timeout-minutes: 5
         with:
           persist-credentials: false
       - name: Windows build and standard library
@@ -51,12 +52,19 @@ jobs:
       - name: Replay a difficult track at 100 ms with two frozen policies
         if: always()
         run: cargo test --quiet --locked --bin shiro complete_lagged_course -- --ignored --test-threads=1
+      - name: Keep the motor queue across irregular egui frames at 50 and 100 ms
+        if: always()
+        run: cargo test --quiet --locked --bin shiro repaint_lagged_courses -- --ignored --test-threads=1
       - name: Ink over a test window owned by a separate process
         if: always()
         run: cargo test --quiet --locked --bin shiro overlay_on_fixture -- --ignored --test-threads=1 --nocapture
       - name: Render calibration marks using a synthetic feed
         if: always()
         run: cargo test --quiet --locked --bin shiro win32_marker_popup -- --ignored --test-threads=1 --nocapture
+
+      - name: Refuse an empty list and cancel while its rows are being painted
+        if: always()
+        run: cargo test --quiet --locked --bin shiro preview_list_readiness_win32 -- --ignored --test-threads=1 --nocapture
 
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
         with:

@@ -87,18 +87,23 @@ impl Arena {
             began: false,
         }
     }
+    // Redraws can outnumber physics ticks. Only a stop, restart or switch
+    // of driver may invalidate the autopilot queue.
     fn clear_keys(&mut self) {
-        self.pending = Pending::default();
         self.keys.fill(false);
         self.jump = false;
         self.mouse = [0.; 2];
+    }
+    fn reset_inputs(&mut self) {
+        self.clear_keys();
+        self.pending = Pending::default();
+        self.latest = Decision::default();
     }
     pub fn pause(&mut self) {
         self.active = false;
         self.prev = None;
         self.rest = 0.;
-        self.clear_keys();
-        self.latest = Decision::default();
+        self.reset_inputs();
         self.flash_until = 0;
         self.event = None;
     }
@@ -361,6 +366,9 @@ impl Arena {
         }
     }
     fn update(&mut self, ui: &Ui) {
+        self.update_at(ui, Instant::now());
+    }
+    fn update_at(&mut self, ui: &Ui, now: Instant) {
         if !self.active {
             return;
         }
@@ -375,7 +383,6 @@ impl Arena {
         } else {
             self.clear_keys();
         }
-        let now = Instant::now();
         if let Some(before) = self.prev.replace(now) {
             let dt = now.duration_since(before).as_secs_f32();
             if dt <= 0.35 {
@@ -493,7 +500,7 @@ impl Arena {
                 ui.selectable_value(&mut ai,true,"Ведёт Ши́ро");
                 ui.selectable_value(&mut ai,false,"Веду я");
                 if ai!=self.auto{
-                    self.clear_keys();
+                    self.reset_inputs();
                     self.driver.reset();
                     self.auto=ai;
                 }

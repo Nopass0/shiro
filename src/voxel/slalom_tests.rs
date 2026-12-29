@@ -182,3 +182,81 @@ fn complete_lagged_course_and_reproduce_baseline_miss() {
         }
     }
 }
+
+fn paint_tick(a: &mut Arena, ctx: &egui::Context, now: Instant, focused: bool) {
+    let _ = ctx.run(
+        egui::RawInput {
+            focused,
+            ..Default::default()
+        },
+        |ctx| {
+            egui::CentralPanel::default().show(ctx, |ui| a.update_at(ui, now));
+        },
+    );
+}
+
+#[test]
+fn auto_drive_preserves_pending_commands_across_repaints() {
+    let ctx = egui::Context::default();
+    let start = Instant::now();
+    for delay in [1, 2] {
+        let mut a = Arena::new(777100);
+        a.delay = delay;
+        a.begin(true);
+        // Two redraws per physics tick, alternating active/inactive window.
+        // An autopilot must not discard its pending commands at either redraw.
+        for frame in 0..=2 * (delay + 1) {
+            paint_tick(
+                &mut a,
+                &ctx,
+                start + Duration::from_millis(26 * frame as u64),
+                frame % 2 == 0,
+            );
+            assert_eq!(a.course.ticks as usize, frame / 2);
+            if frame / 2 <= delay {
+                assert_eq!(a.latest.mask, 0);
+            }
+        }
+        assert_eq!(a.latest.mask & 1, 1, "no forward input after {delay} ticks");
+        a.pause();
+        assert!(a
+            .pending
+            .planned(delay)
+            .iter()
+            .all(|d| d.mask == 0 && d.yaw == 0.));
+    }
+}
+
+#[test]
+#[ignore = "four full courses driven through the egui update path"]
+fn repaint_lagged_courses() {
+    let ctx = egui::Context::default();
+    let start = Instant::now();
+    for delay in [1, 2] {
+        for goal in 0..2 {
+            let mut a = Arena::new(777100);
+            a.delay = delay;
+            a.restart(777100, goal);
+            a.begin(true);
+            let mut ms = 0u64;
+            for delta in [13, 8, 51, 17, 10, 36, 71, 4]
+                .into_iter()
+                .cycle()
+                .take(1200)
+            {
+                paint_tick(&mut a, &ctx, start + Duration::from_millis(ms), true);
+                ms += delta;
+                if !a.active {
+                    break;
+                }
+            }
+            assert_eq!(
+                a.course.state,
+                State::Complete,
+                "goal {goal}, delay {delay}"
+            );
+            assert_eq!(a.course.done, 6);
+            assert_eq!(a.course.bars, 3);
+        }
+    }
+}
