@@ -109,6 +109,10 @@ fn run_turn(
     let mut overlap = false;
     let mut heard = None;
     let mut word_at = None;
+    let mut hint = None;
+    let mut hint_at = None;
+    let mut prevoice = None;
+    let mut prevoice_callback = None;
     let mut stop = None;
     let mut first_sample = None;
     let mut partial = None;
@@ -140,6 +144,9 @@ fn run_turn(
                     gaps += 1;
                 }
                 player.render(s, &mut out, 1, 48000, held, |v| v);
+                if player.dip != 0 {
+                    prevoice_callback.get_or_insert(at);
+                }
                 intact += 1;
                 if held {
                     assert!(out.iter().all(|x| *x == 0.));
@@ -177,9 +184,16 @@ fn run_turn(
             let at = Instant::now();
             match msg["event"].as_str() {
                 Some("error" | "exit" | "overrun") => panic!("{msg}"),
+                Some("prevoice") => {
+                    prevoice.get_or_insert(at);
+                }
                 Some("voicing") => {
                     overlap |= msg["overlap"] == true;
                     mute.get_or_insert(at);
+                }
+                Some("keyword") => {
+                    hint.get_or_insert_with(|| msg["word"].clone());
+                    hint_at.get_or_insert(at);
                 }
                 Some("partial") => {
                     partial.get_or_insert(at);
@@ -242,6 +256,8 @@ fn run_turn(
         "hold_after_onset_ms":delta(mute),"quiet_output_ms":delta(mute_audio),
         "partial_after_onset_ms":delta(partial),"word_after_onset_ms":delta(word_at),
         "recognized":heard,"stop_after_onset_ms":delta(stop),
+        "keyword":hint,"keyword_ms":delta(hint_at),
+        "prevoice_ms":delta(prevoice),"dip_ms":delta(prevoice_callback),
         "peak_scheduler_lag_ms":ms(peak_late),"starved_callbacks":gaps,"rendered_callbacks":intact
     })
 }

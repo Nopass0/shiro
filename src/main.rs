@@ -91,6 +91,7 @@ struct State {
     text: String,
     warning: String,
     partial: String,
+    listening_turn: u64,
     spoken: String,
     current: String,
     id: u64,

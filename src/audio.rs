@@ -41,11 +41,17 @@ struct Player {
     echo_acc: f32,
     echo_fill: usize,
     flushing: usize,
+    // The output callback owns the recovery time. Even if Python dies after
+    // a speculative dip, the next 128 ms of device frames recover full gain.
+    dip: usize,
+    dip_generation: u64,
+    level: f32,
 }
 
 impl Player {
     fn open() -> Self {
         Self {
+            level: 1.,
             reference: VecDeque::with_capacity(ring::ECHO_WINDOW),
             ..Default::default()
         }
@@ -79,8 +85,30 @@ impl Player {
             self.original = s.hold;
             self.reservation_start = s.first;
         }
+        let generation = sound.generation.load(Acquire);
+        let request = sound.prevoice.swap(0, AcqRel);
+        if generation == 0 || paused || s.len() == 0 || generation != self.dip_generation {
+            self.dip = 0;
+            self.level = 1.;
+        }
+        if request != 0 && generation == request && !paused && s.len() != 0 {
+            self.dip = (rate * 128).div_ceil(1000);
+            self.dip_generation = request;
+        }
+        let attack = (1.0 - 0.2) / ((rate * 4).div_ceil(1000) as f32);
+        let release = (1.0 - 0.2) / ((rate * 16).div_ceil(1000) as f32);
         let mut next = s.first;
         for frame in out.chunks_mut(channels) {
+            if self.dip > 0 {
+                self.level = if self.dip > (rate * 16).div_ceil(1000) {
+                    (self.level - attack).max(0.2)
+                } else {
+                    (self.level + release).min(1.)
+                };
+                self.dip -= 1;
+            } else {
+                self.level = 1.;
+            }
             let (a, b) = if paused || self.reserve != 0 || next >= s.last {
                 (0., 0.)
             } else {
@@ -95,7 +123,7 @@ impl Player {
                 )
             };
             let sample = (a + (b - a) * self.fraction as f32 / rate as f32) / 32768.;
-            frame.fill(convert(sample));
+            frame.fill(convert(sample * self.level));
             self.fraction += hz;
             while self.fraction >= rate {
                 self.fraction -= rate;
@@ -117,7 +145,7 @@ impl Player {
                 let mut width = RATE;
                 while width != 0 {
                     let take = width.min(hz - self.echo_fill);
-                    self.echo_acc += (x as f32) * take as f32;
+                    self.echo_acc += (x as f32) * self.level * take as f32;
                     self.echo_fill += take;
                     width -= take;
                     if self.echo_fill == hz {
@@ -161,6 +189,7 @@ pub struct Sound {
     reference: Reference,
     pub generation: AtomicU64,
     held: AtomicU64,
+    prevoice: AtomicU64,
     pub overflow: AtomicBool,
     pub device_error: AtomicBool,
     pub mic_level: AtomicU32,
@@ -179,6 +208,7 @@ impl Sound {
     pub fn set_input(&self, generation: u64) {
         self.generation.store(generation, Release);
         self.held.store(0, Release);
+        self.prevoice.store(0, Release);
         self.mic_level.store(0, Release);
         self.desktop_level.store(0, Release);
     }
@@ -189,6 +219,7 @@ impl Sound {
         self.held.load(Acquire) != 0
     }
     pub fn reset(&self, token: u64) {
+        self.prevoice.store(0, Release);
         self.pcm.reset(token);
     }
     pub fn queued(&self) -> usize {
@@ -230,6 +261,13 @@ impl Sound {
         if let (Some(g), Some(id)) = (v["generation"].as_u64(), v["id"].as_u64()) {
             if g != self.generation.load(Acquire) || g == 0 {
                 return true;
+            }
+            if v["event"] == "prevoice" {
+                if id != 0 && !self.held() && self.queued() != 0 {
+                    self.prevoice.store(g, Release);
+                }
+                // Pass through for test timestamps. Engine ignores this.
+                return false;
             }
             if v["event"] == "voicing" || v["event"] == "stop" {
                 self.held.fetch_max(id, AcqRel);
@@ -581,6 +619,35 @@ mod tests {
             assert_eq!(out, vec![47; RATE]);
         }
     }
+    #[test]
+    fn prevoice_dips_then_recovers_without_consuming_extra_speech() {
+        for rate in [16000, 44100, 48000, 96000] {
+            let s = Sound::new();
+            s.set_input(5);
+            s.reset(3);
+            s.enqueue(3, 16000, std::iter::repeat_n(16384, 8000));
+            let mut p = Player::open();
+            let request = json!({"event":"prevoice","generation":5,"id":20});
+            s.accept(&request);
+            assert!(!s.held());
+            let mut out = vec![0.; rate / 5];
+            for chunk in out.chunks_mut(391) {
+                p.render(&s, chunk, 1, rate, s.held(), |v| v);
+            }
+            assert!(out[0] > 0.48);
+            assert!((out[rate / 100] - 0.1).abs() < 0.001);
+            assert!(out[(rate * 129) / 1000..].iter().all(|&v| v == 0.5));
+            assert_eq!(s.queued(), 4800);
+            s.accept(&request);
+            p.render(&s, &mut out[..rate / 50], 1, rate, false, |v| v);
+            assert!(out[rate / 50 - 1] < 0.11);
+            s.set_input(6);
+            s.accept(&request);
+            p.render(&s, &mut out, 1, rate, false, |v| v);
+            assert!(out.iter().all(|&v| v == 0.5));
+        }
+    }
+
     #[test]
     fn interruption_and_epochs() {
         let s = Sound::new();

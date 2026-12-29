@@ -12,6 +12,7 @@ from collections import deque
 import numpy as np
 
 from .acoustic import WORDS, Activity, Spotter
+from .anticipate import GainHint
 from .language import clean
 from .room import Paths
 
@@ -43,6 +44,8 @@ class Front:
         self.vad = Activity(base / "vad.onnx")
         self.spot = Spotter(models / "commands.onnx")
         self.echo = Paths()
+        hint = models / "anticipate.npz"
+        self.gain = GainHint(hint) if hint.is_file() else None
         self.notify = notify
         self.submit = submit
         self.ambient = ambient
@@ -56,6 +59,8 @@ class Front:
         self.vad.reset()
         self.spot.reset()
         self.echo.reset()
+        if self.gain is not None:
+            self.gain.reset()
         self.ring = {source: deque(maxlen=31) for source in ("mic", "desktop")}
         self.frames = {"mic": 0, "desktop": 0}
         self.active = False
@@ -127,6 +132,16 @@ class Front:
             self.positive = self.positive + 1 if p > 0.58 else 0
             need = 4 if self.echo_ttl else 3
             if self.positive < need:
+                if self.gain is not None and self.gain.push(
+                    x, p, echo, self.echo_ttl, _score, ref, playing
+                ):
+                    self.notify(
+                        {
+                            "event": "prevoice",
+                            "id": self.serial + 1,
+                            "frame": self.frames["mic"],
+                        }
+                    )
                 return
             self.serial += 1
             self.active = True
@@ -168,6 +183,8 @@ class Front:
         self.wave = np.empty(0, "<i2")
         self.fast = np.empty(0, "<i2")
         self.ring["mic"].clear()
+        if self.gain is not None:
+            self.gain.reset()
 
 
 class Decoder:

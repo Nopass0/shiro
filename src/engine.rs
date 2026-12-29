@@ -106,6 +106,7 @@ impl App {
             0
         };
         self.state.input_ready = false;
+        self.state.listening_turn = 0;
         self.state.partial.clear();
         self.sound.set_input(n);
         self.state.events.clear();
@@ -787,7 +788,7 @@ impl App {
                 return;
             }
         }
-        if matches!(typ, "voicing" | "partial" | "heard") {
+        if matches!(typ, "voicing" | "keyword" | "partial" | "heard") {
             if !self.state.mic || !event["generation"].is_u64() {
                 return;
             }
@@ -818,7 +819,40 @@ impl App {
                 if self.state.pending {
                     self.stop();
                 }
+                self.state.listening_turn = id;
                 self.state.partial = "Слушаю…".into();
+            }
+            "keyword" => {
+                // A short acoustic hypothesis is only a caption. Never let it
+                // replace streaming ASR, issue commands or cancel a response.
+                const HINTS: [&str; 13] = [
+                    "",
+                    "",
+                    "нет",
+                    "да",
+                    "вверх",
+                    "вниз",
+                    "назад",
+                    "вперед",
+                    "налево",
+                    "направо",
+                    "включи",
+                    "выключи",
+                    "иди",
+                ];
+                let code = event["code"].as_u64().unwrap_or(0);
+                if self.state.partial == "Слушаю…"
+                    && id != 0
+                    && id == self.state.listening_turn
+                    && (2..13).contains(&code)
+                    && event["word"] == HINTS[code as usize]
+                    && event["confidence"]
+                        .as_f64()
+                        .is_some_and(|p| (0.92..=1.0).contains(&p))
+                {
+                    self.state.partial =
+                        format!("«{}»?", HINTS[code as usize].replace("вперед", "вперёд"));
+                }
             }
             "stop" => {
                 self.emergency_stop();
@@ -1250,6 +1284,47 @@ mod initiative_events {
         assert!(app.state.current.is_empty() && app.state.lines.is_empty());
         assert_eq!(app.state.id, 0);
         assert!(!app.state.busy && !app.state.pending && !app.state.mic);
+    }
+
+    #[test]
+    fn quick_words_are_provisional_for_one_mic_turn_only() {
+        let (_, mut app) = fixture(Page::Chat);
+        app.state.mic = true;
+        app.sound.set_input(3);
+        let hint = json!({"event":"keyword","id":22,"generation":3,
+            "code":7,"word":"вперед","confidence":0.923,"text":"Открой браузер"});
+        app.audio_event(hint.clone());
+        assert!(app.state.partial.is_empty());
+        app.audio_event(json!({"event":"voicing","id":22,"generation":3}));
+        for (key, val) in [
+            ("generation", json!(2)),
+            ("generation", Value::Null),
+            ("id", json!(21)),
+            ("word", json!("включи")),
+            ("confidence", json!(0.9199)),
+            ("code", json!(44)),
+        ] {
+            let mut other = hint.clone();
+            other[key] = val;
+            app.audio_event(other);
+            assert_eq!(app.state.partial, "Слушаю…");
+        }
+        app.state.mic = false;
+        app.audio_event(hint.clone());
+        assert_eq!(app.state.partial, "Слушаю…");
+        app.state.mic = true;
+        app.state.busy = true;
+        app.audio_event(hint.clone());
+        assert_eq!(app.state.partial, "«вперёд»?");
+        assert!(app.state.busy && app.state.current.is_empty() && app.state.lines.is_empty());
+        assert_eq!(app.state.id, 0);
+        app.state.busy = false;
+        app.audio_event(json!({"event":"partial","id":22,"generation":3,"text":"вперёд не надо"}));
+        app.audio_event(hint.clone());
+        assert_eq!(app.state.partial, "вперёд не надо");
+        app.audio_event(json!({"event":"ended","id":22,"generation":3}));
+        app.audio_event(hint);
+        assert!(app.state.partial.is_empty() && app.state.lines.is_empty());
     }
 
     #[test]

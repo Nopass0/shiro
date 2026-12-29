@@ -1,0 +1,1072 @@
+{
+  "train": 3270,
+  "dev": 774,
+  "steps": 1500,
+  "selected": {
+    "cut": 3.5983169078826904,
+    "merit": 31.1301,
+    "advanced": 336,
+    "saved_ms": 35.48,
+    "early": 2,
+    "nuisance": 3,
+    "wasted": 14,
+    "user": 524,
+    "base": 515,
+    "misses": 9,
+    "early_base": 0,
+    "noise": 250,
+    "saves": [
+      179,
+      126,
+      185,
+      25
+    ],
+    "native_onset_ms": [
+      102.344,
+      129.312,
+      379.681
+    ],
+    "lead_onset_ms": [
+      52.094,
+      95.25,
+      365.475
+    ],
+    "spoken": {
+      "dry": [
+        172,
+        259
+      ],
+      "echo": [
+        164,
+        256
+      ],
+      "short": [
+        138,
+        185
+      ],
+      "sentences": [
+        31,
+        64
+      ],
+      "other": [
+        167,
+        266
+      ]
+    },
+    "noise_counts": {
+      "far": [
+        0,
+        1,
+        90
+      ],
+      "ambient": [
+        3,
+        69,
+        160
+      ]
+    },
+    "width": 8,
+    "seed": 12488,
+    "optimizer": "adamw",
+    "lr": 0.006,
+    "step": 750,
+    "ratio": 48,
+    "state_bytes": 3992,
+    "params": 497
+  },
+  "trials": [
+    {
+      "cut": 4.158171930978464,
+      "merit": 23.23883,
+      "advanced": 281,
+      "saved_ms": 25.103,
+      "early": 1,
+      "nuisance": 2,
+      "wasted": 6,
+      "user": 524,
+      "base": 515,
+      "misses": 9,
+      "early_base": 0,
+      "noise": 250,
+      "saves": [
+        234,
+        169,
+        101,
+        11
+      ],
+      "native_onset_ms": [
+        102.344,
+        129.312,
+        379.681
+      ],
+      "lead_onset_ms": [
+        65.906,
+        107.0,
+        370.094
+      ],
+      "spoken": {
+        "dry": [
+          141,
+          259
+        ],
+        "echo": [
+          140,
+          256
+        ],
+        "short": [
+          119,
+          185
+        ],
+        "sentences": [
+          31,
+          64
+        ],
+        "other": [
+          131,
+          266
+        ]
+      },
+      "noise_counts": {
+        "far": [
+          0,
+          1,
+          90
+        ],
+        "ambient": [
+          2,
+          69,
+          160
+        ]
+      },
+      "width": 8,
+      "seed": 12488,
+      "optimizer": "shira",
+      "lr": 0.006,
+      "step": 1250,
+      "ratio": 48,
+      "state_bytes": 1346,
+      "params": 497
+    },
+    {
+      "cut": 3.5983169078826904,
+      "merit": 31.1301,
+      "advanced": 336,
+      "saved_ms": 35.48,
+      "early": 2,
+      "nuisance": 3,
+      "wasted": 14,
+      "user": 524,
+      "base": 515,
+      "misses": 9,
+      "early_base": 0,
+      "noise": 250,
+      "saves": [
+        179,
+        126,
+        185,
+        25
+      ],
+      "native_onset_ms": [
+        102.344,
+        129.312,
+        379.681
+      ],
+      "lead_onset_ms": [
+        52.094,
+        95.25,
+        365.475
+      ],
+      "spoken": {
+        "dry": [
+          172,
+          259
+        ],
+        "echo": [
+          164,
+          256
+        ],
+        "short": [
+          138,
+          185
+        ],
+        "sentences": [
+          31,
+          64
+        ],
+        "other": [
+          167,
+          266
+        ]
+      },
+      "noise_counts": {
+        "far": [
+          0,
+          1,
+          90
+        ],
+        "ambient": [
+          3,
+          69,
+          160
+        ]
+      },
+      "width": 8,
+      "seed": 12488,
+      "optimizer": "adamw",
+      "lr": 0.006,
+      "step": 750,
+      "ratio": 48,
+      "state_bytes": 3992,
+      "params": 497
+    },
+    {
+      "cut": 4.132300166196601,
+      "merit": 23.86019,
+      "advanced": 256,
+      "saved_ms": 26.035,
+      "early": 2,
+      "nuisance": 2,
+      "wasted": 7,
+      "user": 524,
+      "base": 515,
+      "misses": 9,
+      "early_base": 0,
+      "noise": 250,
+      "saves": [
+        259,
+        102,
+        145,
+        9
+      ],
+      "native_onset_ms": [
+        102.344,
+        129.312,
+        379.681
+      ],
+      "lead_onset_ms": [
+        59.438,
+        113.75,
+        368.006
+      ],
+      "spoken": {
+        "dry": [
+          142,
+          259
+        ],
+        "echo": [
+          114,
+          256
+        ],
+        "short": [
+          107,
+          185
+        ],
+        "sentences": [
+          28,
+          64
+        ],
+        "other": [
+          121,
+          266
+        ]
+      },
+      "noise_counts": {
+        "far": [
+          0,
+          1,
+          90
+        ],
+        "ambient": [
+          2,
+          69,
+          160
+        ]
+      },
+      "width": 24,
+      "seed": 12488,
+      "optimizer": "shira",
+      "lr": 0.006,
+      "step": 750,
+      "ratio": 48,
+      "state_bytes": 3522,
+      "params": 1489
+    },
+    {
+      "cut": 4.491801435633223,
+      "merit": 21.43689,
+      "advanced": 244,
+      "saved_ms": 23.301,
+      "early": 0,
+      "nuisance": 2,
+      "wasted": 6,
+      "user": 524,
+      "base": 515,
+      "misses": 9,
+      "early_base": 0,
+      "noise": 250,
+      "saves": [
+        271,
+        118,
+        121,
+        5
+      ],
+      "native_onset_ms": [
+        102.344,
+        129.312,
+        379.681
+      ],
+      "lead_onset_ms": [
+        66.438,
+        113.062,
+        368.006
+      ],
+      "spoken": {
+        "dry": [
+          138,
+          259
+        ],
+        "echo": [
+          106,
+          256
+        ],
+        "short": [
+          101,
+          185
+        ],
+        "sentences": [
+          30,
+          64
+        ],
+        "other": [
+          113,
+          266
+        ]
+      },
+      "noise_counts": {
+        "far": [
+          0,
+          1,
+          90
+        ],
+        "ambient": [
+          2,
+          69,
+          160
+        ]
+      },
+      "width": 24,
+      "seed": 12488,
+      "optimizer": "adamw",
+      "lr": 0.006,
+      "step": 1250,
+      "ratio": 48,
+      "state_bytes": 11928,
+      "params": 1489
+    },
+    {
+      "cut": 3.676649753437486,
+      "merit": 23.1767,
+      "advanced": 270,
+      "saved_ms": 25.041,
+      "early": 1,
+      "nuisance": 3,
+      "wasted": 6,
+      "user": 524,
+      "base": 515,
+      "misses": 9,
+      "early_base": 0,
+      "noise": 250,
+      "saves": [
+        245,
+        143,
+        121,
+        6
+      ],
+      "native_onset_ms": [
+        102.344,
+        129.312,
+        379.681
+      ],
+      "lead_onset_ms": [
+        65.969,
+        109.688,
+        370.094
+      ],
+      "spoken": {
+        "dry": [
+          142,
+          259
+        ],
+        "echo": [
+          128,
+          256
+        ],
+        "short": [
+          112,
+          185
+        ],
+        "sentences": [
+          29,
+          64
+        ],
+        "other": [
+          129,
+          266
+        ]
+      },
+      "noise_counts": {
+        "far": [
+          0,
+          1,
+          90
+        ],
+        "ambient": [
+          3,
+          69,
+          160
+        ]
+      },
+      "width": 24,
+      "seed": 12488,
+      "optimizer": "shira",
+      "lr": 0.006,
+      "step": 1250,
+      "ratio": 144,
+      "state_bytes": 3522,
+      "params": 1489
+    },
+    {
+      "cut": 3.810368537902832,
+      "merit": 25.6,
+      "advanced": 284,
+      "saved_ms": 29.328,
+      "early": 3,
+      "nuisance": 3,
+      "wasted": 12,
+      "user": 524,
+      "base": 515,
+      "misses": 9,
+      "early_base": 0,
+      "noise": 250,
+      "saves": [
+        231,
+        108,
+        164,
+        12
+      ],
+      "native_onset_ms": [
+        102.344,
+        129.312,
+        379.681
+      ],
+      "lead_onset_ms": [
+        61.094,
+        101.688,
+        370.094
+      ],
+      "spoken": {
+        "dry": [
+          151,
+          259
+        ],
+        "echo": [
+          133,
+          256
+        ],
+        "short": [
+          119,
+          185
+        ],
+        "sentences": [
+          30,
+          64
+        ],
+        "other": [
+          135,
+          266
+        ]
+      },
+      "noise_counts": {
+        "far": [
+          0,
+          1,
+          90
+        ],
+        "ambient": [
+          3,
+          69,
+          160
+        ]
+      },
+      "width": 24,
+      "seed": 12488,
+      "optimizer": "adamw",
+      "lr": 0.006,
+      "step": 1500,
+      "ratio": 144,
+      "state_bytes": 11928,
+      "params": 1489
+    },
+    {
+      "cut": 3.7963602542877197,
+      "merit": 27.02913,
+      "advanced": 337,
+      "saved_ms": 32.621,
+      "early": 1,
+      "nuisance": 3,
+      "wasted": 18,
+      "user": 524,
+      "base": 515,
+      "misses": 9,
+      "early_base": 0,
+      "noise": 250,
+      "saves": [
+        178,
+        157,
+        172,
+        8
+      ],
+      "native_onset_ms": [
+        102.344,
+        129.312,
+        379.681
+      ],
+      "lead_onset_ms": [
+        59.969,
+        97.125,
+        368.006
+      ],
+      "spoken": {
+        "dry": [
+          176,
+          259
+        ],
+        "echo": [
+          161,
+          256
+        ],
+        "short": [
+          135,
+          185
+        ],
+        "sentences": [
+          35,
+          64
+        ],
+        "other": [
+          167,
+          266
+        ]
+      },
+      "noise_counts": {
+        "far": [
+          0,
+          1,
+          90
+        ],
+        "ambient": [
+          3,
+          69,
+          160
+        ]
+      },
+      "width": 8,
+      "seed": 10578,
+      "optimizer": "shira",
+      "lr": 0.006,
+      "step": 500,
+      "ratio": 48,
+      "state_bytes": 1346,
+      "params": 497
+    },
+    {
+      "cut": 4.037913799285889,
+      "merit": 22.80388,
+      "advanced": 281,
+      "saved_ms": 28.085,
+      "early": 2,
+      "nuisance": 3,
+      "wasted": 17,
+      "user": 524,
+      "base": 515,
+      "misses": 9,
+      "early_base": 0,
+      "noise": 250,
+      "saves": [
+        234,
+        123,
+        145,
+        13
+      ],
+      "native_onset_ms": [
+        102.344,
+        129.312,
+        379.681
+      ],
+      "lead_onset_ms": [
+        58.969,
+        105.875,
+        371.362
+      ],
+      "spoken": {
+        "dry": [
+          143,
+          259
+        ],
+        "echo": [
+          138,
+          256
+        ],
+        "short": [
+          118,
+          185
+        ],
+        "sentences": [
+          36,
+          64
+        ],
+        "other": [
+          127,
+          266
+        ]
+      },
+      "noise_counts": {
+        "far": [
+          0,
+          1,
+          90
+        ],
+        "ambient": [
+          3,
+          69,
+          160
+        ]
+      },
+      "width": 8,
+      "seed": 10578,
+      "optimizer": "adamw",
+      "lr": 0.006,
+      "step": 1000,
+      "ratio": 48,
+      "state_bytes": 3992,
+      "params": 497
+    },
+    {
+      "cut": 3.7441229820251465,
+      "merit": 25.84854,
+      "advanced": 281,
+      "saved_ms": 30.819,
+      "early": 2,
+      "nuisance": 3,
+      "wasted": 16,
+      "user": 524,
+      "base": 515,
+      "misses": 9,
+      "early_base": 0,
+      "noise": 250,
+      "saves": [
+        234,
+        92,
+        163,
+        26
+      ],
+      "native_onset_ms": [
+        102.344,
+        129.312,
+        379.681
+      ],
+      "lead_onset_ms": [
+        52.281,
+        107.25,
+        377.444
+      ],
+      "spoken": {
+        "dry": [
+          156,
+          259
+        ],
+        "echo": [
+          125,
+          256
+        ],
+        "short": [
+          122,
+          185
+        ],
+        "sentences": [
+          35,
+          64
+        ],
+        "other": [
+          124,
+          266
+        ]
+      },
+      "noise_counts": {
+        "far": [
+          0,
+          1,
+          90
+        ],
+        "ambient": [
+          3,
+          69,
+          160
+        ]
+      },
+      "width": 24,
+      "seed": 10578,
+      "optimizer": "shira",
+      "lr": 0.006,
+      "step": 1250,
+      "ratio": 48,
+      "state_bytes": 3522,
+      "params": 1489
+    },
+    {
+      "cut": 4.361141796259917,
+      "merit": 23.79806,
+      "advanced": 254,
+      "saved_ms": 26.283,
+      "early": 0,
+      "nuisance": 3,
+      "wasted": 8,
+      "user": 524,
+      "base": 515,
+      "misses": 9,
+      "early_base": 0,
+      "noise": 250,
+      "saves": [
+        261,
+        101,
+        137,
+        16
+      ],
+      "native_onset_ms": [
+        102.344,
+        129.312,
+        379.681
+      ],
+      "lead_onset_ms": [
+        60.969,
+        105.875,
+        375.0
+      ],
+      "spoken": {
+        "dry": [
+          123,
+          259
+        ],
+        "echo": [
+          131,
+          256
+        ],
+        "short": [
+          113,
+          185
+        ],
+        "sentences": [
+          27,
+          64
+        ],
+        "other": [
+          114,
+          266
+        ]
+      },
+      "noise_counts": {
+        "far": [
+          0,
+          1,
+          90
+        ],
+        "ambient": [
+          3,
+          69,
+          160
+        ]
+      },
+      "width": 24,
+      "seed": 10578,
+      "optimizer": "adamw",
+      "lr": 0.006,
+      "step": 1500,
+      "ratio": 48,
+      "state_bytes": 11928,
+      "params": 1489
+    },
+    {
+      "cut": 3.865281343460083,
+      "merit": 21.43689,
+      "advanced": 267,
+      "saved_ms": 25.786,
+      "early": 0,
+      "nuisance": 3,
+      "wasted": 14,
+      "user": 524,
+      "base": 515,
+      "misses": 9,
+      "early_base": 0,
+      "noise": 250,
+      "saves": [
+        248,
+        126,
+        134,
+        7
+      ],
+      "native_onset_ms": [
+        102.344,
+        129.312,
+        379.681
+      ],
+      "lead_onset_ms": [
+        65.75,
+        100.375,
+        377.444
+      ],
+      "spoken": {
+        "dry": [
+          130,
+          259
+        ],
+        "echo": [
+          137,
+          256
+        ],
+        "short": [
+          125,
+          185
+        ],
+        "sentences": [
+          27,
+          64
+        ],
+        "other": [
+          115,
+          266
+        ]
+      },
+      "noise_counts": {
+        "far": [
+          0,
+          1,
+          90
+        ],
+        "ambient": [
+          3,
+          69,
+          160
+        ]
+      },
+      "width": 24,
+      "seed": 10578,
+      "optimizer": "shira",
+      "lr": 0.006,
+      "step": 750,
+      "ratio": 144,
+      "state_bytes": 3522,
+      "params": 1489
+    },
+    {
+      "cut": 2.7555174827575684,
+      "merit": 24.48155,
+      "advanced": 272,
+      "saved_ms": 27.588,
+      "early": 1,
+      "nuisance": 3,
+      "wasted": 10,
+      "user": 524,
+      "base": 515,
+      "misses": 9,
+      "early_base": 0,
+      "noise": 250,
+      "saves": [
+        243,
+        114,
+        144,
+        14
+      ],
+      "native_onset_ms": [
+        102.344,
+        129.312,
+        379.681
+      ],
+      "lead_onset_ms": [
+        63.031,
+        110.0,
+        368.006
+      ],
+      "spoken": {
+        "dry": [
+          151,
+          259
+        ],
+        "echo": [
+          121,
+          256
+        ],
+        "short": [
+          111,
+          185
+        ],
+        "sentences": [
+          35,
+          64
+        ],
+        "other": [
+          126,
+          266
+        ]
+      },
+      "noise_counts": {
+        "far": [
+          0,
+          1,
+          90
+        ],
+        "ambient": [
+          3,
+          69,
+          160
+        ]
+      },
+      "width": 24,
+      "seed": 10578,
+      "optimizer": "adamw",
+      "lr": 0.006,
+      "step": 1250,
+      "ratio": 144,
+      "state_bytes": 11928,
+      "params": 1489
+    }
+  ],
+  "p": {
+    "cut": 0.9825415015220642,
+    "merit": 13.04854,
+    "advanced": 179,
+    "saved_ms": 16.466,
+    "early": 4,
+    "nuisance": 3,
+    "wasted": 11,
+    "user": 524,
+    "base": 515,
+    "misses": 9,
+    "early_base": 0,
+    "noise": 250,
+    "saves": [
+      336,
+      108,
+      56,
+      15
+    ],
+    "native_onset_ms": [
+      102.344,
+      129.312,
+      379.681
+    ],
+    "lead_onset_ms": [
+      85.906,
+      119.25,
+      375.0
+    ],
+    "spoken": {
+      "dry": [
+        84,
+        259
+      ],
+      "echo": [
+        95,
+        256
+      ],
+      "short": [
+        67,
+        185
+      ],
+      "sentences": [
+        25,
+        64
+      ],
+      "other": [
+        87,
+        266
+      ]
+    },
+    "noise_counts": {
+      "far": [
+        2,
+        1,
+        90
+      ],
+      "ambient": [
+        1,
+        69,
+        160
+      ]
+    }
+  },
+  "pair": {
+    "cut": 0.9368669390678406,
+    "merit": 9.87961,
+    "advanced": 175,
+    "saved_ms": 13.297,
+    "early": 2,
+    "nuisance": 3,
+    "wasted": 11,
+    "user": 524,
+    "base": 515,
+    "misses": 9,
+    "early_base": 0,
+    "noise": 250,
+    "saves": [
+      340,
+      136,
+      39,
+      0
+    ],
+    "native_onset_ms": [
+      102.344,
+      129.312,
+      379.681
+    ],
+    "lead_onset_ms": [
+      85.344,
+      119.438,
+      377.444
+    ],
+    "spoken": {
+      "dry": [
+        80,
+        259
+      ],
+      "echo": [
+        95,
+        256
+      ],
+      "short": [
+        63,
+        185
+      ],
+      "sentences": [
+        27,
+        64
+      ],
+      "other": [
+        85,
+        266
+      ]
+    },
+    "noise_counts": {
+      "far": [
+        0,
+        1,
+        90
+      ],
+      "ambient": [
+        3,
+        69,
+        160
+      ]
+    }
+  },
+  "weights": "cdf8237d4a29725ee9925455c60209afa31d1c63b26dd16cadbf62feec89a144"
+}
