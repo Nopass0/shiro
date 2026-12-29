@@ -212,6 +212,7 @@ scratch=$(mktemp -d /dev/shm/voice.XXXXXXXX)
 python -m bench.voice_reactions --out "$scratch/voice_reactions.npz" --report "$scratch/fit.json"
 cp models/voice_profile.npz models/voice_dialogue.npz "$scratch"
 python -m bench.voice_reactions_eval --models "$scratch" --listen "$scratch/wav" --report "$scratch/check.json"
+python -m bench.voice_reactions_chart --audio "$scratch/wav" --report "$scratch/check.json" --out "$scratch/chess.png"
 python -m pytest -q tests/test_voice_reactions.py
 ~~~
 
