@@ -1,0 +1,59 @@
+{
+  "record": {
+    "transport": "Win32 PrintWindow",
+    "captures": 8,
+    "frames": 32,
+    "driver_presses": 19,
+    "frames_sha256": "2e388b41c969c212d8a968fb5f84b2abaee52cae0f61e657b7f9e07c5fc382a1",
+    "elapsed_ms": 12002
+  },
+  "source_sha256": {
+    "А": "265012491cd0b0f6c83bdc6a549e627d04d4cba73536406de69605dc175aca8a",
+    "Б": "f4ddf7c583b5d1f163358b7cb3e9e2e5c828c2bd9e3fbe3dd0e118eb155758f6",
+    "В": "84e9f94c6a15fcb9745df8a9eac6795d0d5a52197f9113494353ec9b40532e97"
+  },
+  "books": [
+    {
+      "headers": [
+        "Филиал",
+        "Заказов",
+        "Объём",
+        "Сумма, ₽"
+      ],
+      "selected": [
+        "Заказов",
+        "Сумма, ₽"
+      ],
+      "totals": [
+        5,
+        121
+      ],
+      "sha256": "0aa4e315718e0d8e0f20fe8b7a6158c7cf3c95cb4de767e81457342762c36491"
+    },
+    {
+      "headers": [
+        "Филиал",
+        "Объём",
+        "Сумма, ₽",
+        "Заказов"
+      ],
+      "selected": [
+        "Сумма, ₽",
+        "Заказов"
+      ],
+      "totals": [
+        125,
+        31
+      ],
+      "sha256": "8f5156f2b59fd881c797530d1b8b4601a48d146995870f95538780da3ed5b708"
+    }
+  ],
+  "mail_sha256": "985bd4dfa8b95d7b7446aad78787fd0d0754c97467da5eb6082b576fdd635158",
+  "attachment_sha256": "237c6908cecc30668392fecd4561a11b403530c48d7a7e020d0fc67dfb982078",
+  "recipients": 0,
+  "blocked": {
+    "field": "Объём",
+    "difference": -5,
+    "written": false
+  }
+}

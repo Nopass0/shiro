@@ -23,3 +23,15 @@ $env:SHIRO_SHEET_TRANSFER_LAB = '1'
 cargo test --quiet --locked --bin shiro office_corrected_copy_route -- --ignored --test-threads=1 --nocapture
 & .\.venv\Scripts\python.exe -B -m bench.office_transfer_verify staging/office-transfer
 ~~~
+
+### Проверка Windows
+
+[Ручной запуск Windows Server 2025](https://github.com/Nopass0/shiro/actions/runs/52583373351/job/162705829309) на версии `494e3c8` завершил все три эпизода за 12,002 с. Учебное окно отрисовано на CPU, все 32 снимка получены через PrintWindow. События мыши адресованы только этому окну. Программа выбирает поля по снимкам своего интерфейса. Выбор файла, согласия и другие нажатия в этом тесте задаёт сценарий.
+
+[Повторная проверка](../reports/office-transfer-windows.json) подтвердила все значения, отказ при расхождении и совпадение SHA-256 обеих книг, письма и его вложения с локальной серией Linux. Одна удачная последовательность не позволяет судить о качестве на произвольных таблицах.
+
+Для создания замедленной записи по исходным снимкам и архива учебных файлов нужен ffmpeg. На кадрах указано время от старта проверки. Оранжевые кольца ставятся по журналу тестовых нажатий.
+
+~~~powershell
+python -B -m bench.office_transfer_demo staging/office-transfer example
+~~~
