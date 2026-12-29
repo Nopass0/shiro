@@ -307,6 +307,7 @@ class Watch:
         self.pointer = None
         self.controls = None
         self.choices = None
+        self.localized = None
         self.accurate = accurate
         self.ranker = ReadTarget(models / "read_target.npz")
         small = models / "display.onnx"
@@ -371,16 +372,18 @@ class Watch:
 
                     self.controls = WindowControl(self.models, base=point)
                     if (self.models / "window_select.npz").is_file():
+                        from .window_locale import WindowLocale
                         from .window_select import WindowSelect
 
                         self.choices = WindowSelect(self.models, control=self.controls)
+                        self.localized = WindowLocale(self.models, choices=self.choices)
                 self.pointer = point
             # Only the frame and a user-supplied instruction enter the local ranker.
             # A semantic guess cannot authorize clicks even on an exact label.
             advisor = (
                 self.pointer
                 if FILE_END.search(target.rstrip())
-                else self.choices or self.controls or self.pointer
+                else self.localized or self.choices or self.controls or self.pointer
             )
             candidate = advisor.suggest(frame, target, cancel=cancel)
             check(cancel)
