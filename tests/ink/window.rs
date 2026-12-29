@@ -134,7 +134,7 @@ unsafe fn belongs(h: HWND, id: u32) -> bool {
 
 // Read the exact same top-down RGB DIB as the native screen reader.
 // A freshly created popup can be in the foreground before its first paint.
-unsafe fn pixels(win: &crate::Target, child: u32) -> Vec<u8> {
+unsafe fn pixels(win: &crate::Target, child: u32, marked: bool) -> Vec<u8> {
     assert!(belongs(HWND(win.handle as _), child));
     let until = Instant::now() + Duration::from_secs(2);
     loop {
@@ -150,7 +150,10 @@ unsafe fn pixels(win: &crate::Target, child: u32) -> Vec<u8> {
                         .all(|(&x, y)| x.abs_diff(y) <= 4)
                 })
                 .count();
-            if count > 512 * 320 * 9 / 10 {
+            // PrintWindow can include the live foreground layer under Wine.
+            // Measure the difference in that case. The 90% swatch and the
+            // subsequent equality check both apply when the layer is hidden.
+            if marked || count > 512 * 320 * 9 / 10 {
                 return rgb.as_raw().clone();
             }
             if Instant::now() >= until {
@@ -188,7 +191,7 @@ fn overlay_on_fixture() {
         let win = desktop::foreground().unwrap();
         assert_eq!(win.pid, id);
         let h = HWND(win.handle as _);
-        let original = pixels(&win, id);
+        let original = pixels(&win, id, false);
         let mut shot = super::tests::shot();
         shot.win = win;
         shot.pixels = Some(super::tests::picture(512, 320));
@@ -238,12 +241,12 @@ fn overlay_on_fixture() {
                 .filter(|(a, b)| a != b)
                 .count()
         };
-        let during = difference(&pixels(&shot.win, id));
+        let during = difference(&pixels(&shot.win, id, true));
         eprintln!("Pixels changed before the capture barrier: {during}");
         with_hidden(|| {
             assert!(overlay().is_none());
             assert!(show(&shot, &marks, 500).is_err());
-            let after = difference(&pixels(&shot.win, id));
+            let after = difference(&pixels(&shot.win, id, false));
             eprintln!("Pixels changed after the capture barrier: {after}");
             assert_eq!(after, 0);
             Ok(())

@@ -76,3 +76,34 @@ jobs:
             staging/office/**/*.eml
           if-no-files-found: warn
           retention-days: 2
+
+  dialogs:
+    name: Native control perception and input
+    runs-on: windows-2025
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - name: Install CPU dependencies
+        run: |
+          Get-CimInstance Win32_OperatingSystem | Select-Object Caption,Version,OSArchitecture
+          python -m pip install --only-binary=:all: numpy==2.2.6 onnxruntime==1.24.4 opencv-python-headless==4.12.0.88
+          if (!(Get-Command gcc -ErrorAction SilentlyContinue)) { $env:PATH += ";C:\mingw64\bin" }
+          gcc --version
+          (Get-Command gcc).Source | Split-Path | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+      - name: Read pixels and dispatch local mouse and text messages to the test dialogs
+        run: python -B -u -m bench.window_dialog native --out staging/control --count 16
+      - name: Save the generated dialogs and their measurements
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: shiro-controls
+          path: |
+            staging/control/*.json
+            staging/control/*.png
+          if-no-files-found: warn
+          retention-days: 2
