@@ -1,8 +1,11 @@
-//! Только своё окно. Контрольные снимки PrintWindow должны побайтно
-//! совпадать с отрисованным RGB. Глобальных событий ввода нет.
+//! Только своё окно. Проверяем каждый пиксель из Win32 DIB и регистрируем
+//! способ захвата. Никаких событий для чужих окон или чтения экрана.
 use super::{H, W};
 use egui::{ColorImage, Pos2};
-use std::{cell::RefCell, mem::size_of};
+use std::{
+    cell::{Cell, RefCell},
+    mem::size_of,
+};
 use windows::{
     core::w,
     Win32::{
@@ -76,7 +79,7 @@ unsafe extern "system" fn procedure(h: HWND, msg: u32, w: WPARAM, l: LPARAM) -> 
     LRESULT(0)
 }
 
-pub(super) struct Window(HWND);
+pub(super) struct Window(HWND, Cell<usize>, Cell<usize>);
 impl Window {
     pub(super) fn new() -> Self {
         unsafe {
@@ -103,7 +106,7 @@ impl Window {
                 None,
             )
             .unwrap();
-            let window = Self(handle);
+            let window = Self(handle, Cell::new(0), Cell::new(0));
             window.check();
             let _ = ShowWindow(handle, SW_SHOWNOACTIVATE);
             window
@@ -137,8 +140,21 @@ impl Window {
         assert!(EXPECT.with(|e| e.take().is_none()));
     }
 
+    pub(super) fn transport(&self) -> &'static str {
+        match (self.1.get(), self.2.get()) {
+            (0, 0) => "Win32 failed",
+            (_, 0) => "Win32 PrintWindow",
+            (0, _) => "Win32 WM_PRINTCLIENT",
+            _ => "Win32 PrintWindow + WM_PRINTCLIENT",
+        }
+    }
+    pub(super) fn captures(&self) -> [usize; 2] {
+        [self.1.get(), self.2.get()]
+    }
     pub(super) fn capture(&self, rendered: ColorImage) -> ColorImage {
         self.check();
+        assert_eq!(rendered.size, [W, H]);
+        assert!(rendered.pixels.iter().all(|v| v.a() == 255));
         FRAME.with(|f| {
             let mut raw = f.borrow_mut();
             raw.clear();
@@ -158,31 +174,72 @@ impl Window {
             let bitmap =
                 CreateDIBSection(Some(mem), &header(), DIB_RGB_COLORS, &mut raw, None, 0).unwrap();
             let old = SelectObject(mem, bitmap.into());
-            let ok = !raw.is_null()
-                && !old.is_invalid()
-                && PrintWindow(self.0, mem, PRINT_WINDOW_FLAGS(1)).as_bool();
-            let _ = GdiFlush();
-            let image = if ok {
-                let bytes = std::slice::from_raw_parts(raw as *const u8, BYTES);
-                let pixels = bytes
-                    .chunks_exact(4)
-                    .map(|p| egui::Color32::from_rgb(p[2], p[1], p[0]))
-                    .collect();
-                Some(ColorImage {
-                    size: [W, H],
-                    pixels,
-                })
-            } else {
-                None
-            };
+            let mut image = None;
+            // A headless session can accept PrintWindow before the DWM surface
+            // is ready. Never use the reference image as the captured pixels.
+            // If that happens ask our own client window to paint directly into
+            // a cleared DIB. WM_PRINTCLIENT is synchronous on this same thread.
+            if !raw.is_null() && !old.is_invalid() {
+                for pass in 0..3 {
+                    let _ = GdiFlush();
+                    std::ptr::write_bytes(raw.cast::<u8>(), 0x7d, BYTES);
+                    let ok = if pass == 2 {
+                        SendMessageW(
+                            self.0,
+                            WM_PRINTCLIENT,
+                            Some(WPARAM(mem.0 as usize)),
+                            Some(LPARAM(PRF_CLIENT as isize)),
+                        );
+                        true
+                    } else {
+                        if pass == 1 {
+                            std::thread::sleep(std::time::Duration::from_millis(35));
+                            let _ = RedrawWindow(
+                                Some(self.0),
+                                None,
+                                None,
+                                RDW_UPDATENOW | RDW_INVALIDATE,
+                            );
+                        }
+                        PrintWindow(self.0, mem, PRINT_WINDOW_FLAGS(1)).as_bool()
+                    };
+                    if !ok || !GdiFlush().as_bool() {
+                        continue;
+                    }
+                    let bytes = std::slice::from_raw_parts(raw.cast::<u8>(), BYTES);
+                    let rgb = |p: &[u8]| egui::Color32::from_rgb(p[2], p[1], p[0]);
+                    let mut pixels = Vec::with_capacity(W * H);
+                    for (i, p) in bytes.chunks_exact(4).enumerate() {
+                        let color = rgb(p);
+                        if color != rendered.pixels[i] {
+                            eprintln!(
+                                "capture {} first mismatch ({}, {}) {:?} expected {:?}",
+                                pass,
+                                i % W,
+                                i / W,
+                                color,
+                                rendered.pixels[i]
+                            );
+                            break;
+                        }
+                        pixels.push(color);
+                    }
+                    if pixels.len() == W * H {
+                        let counter = if pass == 2 { &self.2 } else { &self.1 };
+                        counter.set(counter.get() + 1);
+                        image = Some(ColorImage {
+                            size: [W, H],
+                            pixels,
+                        });
+                        break;
+                    }
+                }
+            }
             let _ = SelectObject(mem, old);
             let _ = DeleteObject(bitmap.into());
             let _ = DeleteDC(mem);
-            let image = image.expect("PrintWindow не вернул снимок");
-            assert!(
-                image == rendered,
-                "Кадр Win32 не соответствует отрисованному"
-            );
+            let image = image.expect("Ни один способ захвата Win32 не дал точного RGB");
+            assert!(image == rendered);
             image
         }
     }

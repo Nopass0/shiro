@@ -202,7 +202,11 @@ fn reader_native_delivery_and_absence() {
     assert_eq!(d.app.state.reader.doc.as_ref().unwrap().index.groups(), 0);
     d.click("К диалогу");
     assert!(!d.app.state.reader.active());
-    let summary = json!({"native":cfg!(windows),"source":"synthetic","render":"egui mesh CPU","meta":meta,"queries":rows,"driver":d.clicks});
+    #[cfg(windows)]
+    let (transport, captures) = (d.hwnd.transport(), d.hwnd.captures());
+    #[cfg(not(windows))]
+    let (transport, captures) = ("egui CPU", [0usize; 2]);
+    let summary = json!({"native":cfg!(windows),"transport":transport,"print_window":captures[0],"wm_printclient":captures[1],"source":"synthetic","render":"egui mesh CPU","meta":meta,"queries":rows,"driver":d.clicks});
     let mut file = File::create_new(d.dir.join("reader.json")).unwrap();
     file.write_all(&serde_json::to_vec_pretty(&summary).unwrap())
         .unwrap();

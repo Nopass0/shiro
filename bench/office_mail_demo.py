@@ -163,7 +163,9 @@ def panel(path, stage, index, ms, checkpoints, driver):
 
 def save(folder, prefix):
     report = verify(folder)
-    assert report["transport"] == "Win32 PrintWindow"
+    assert report["transport"] in {
+        "Win32 PrintWindow", "Win32 WM_PRINTCLIENT", "Win32 PrintWindow + WM_PRINTCLIENT"
+    }
     events = json.loads((folder / "route.json").read_bytes())["events"]
     start = [i for i, e in enumerate(events) if e["kind"] == "frame"]
     frames = [

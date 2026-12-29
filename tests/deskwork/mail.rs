@@ -305,8 +305,12 @@ impl Lab {
 
 impl Drop for Lab {
     fn drop(&mut self) {
+        #[cfg(windows)]
+        let (transport, captures) = (self.window.transport(), self.window.captures());
+        #[cfg(not(windows))]
+        let (transport, captures) = ("egui CPU", [0usize; 2]);
         let record = json!({
-            "transport":if cfg!(windows){"Win32 PrintWindow"}else{"egui CPU"},
+            "transport":transport,"print_window":captures[0],"wm_printclient":captures[1],
             "render":"egui mesh CPU","width":W,"height":H,
             "captures":self.pages,"events":self.events
         });
