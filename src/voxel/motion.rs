@@ -216,14 +216,25 @@ impl Default for Motion {
 impl Motion {
     pub fn new() -> Self {
         static MODEL: OnceLock<Model> = OnceLock::new();
+        Self::load(&MODEL, BYTES)
+    }
+
+    fn load(cache: &'static OnceLock<Model>, weights: &[u8]) -> Self {
         Self {
-            model: MODEL.get_or_init(|| Model::parse(BYTES).expect("invalid bundled Shiro Motion")),
+            model: cache.get_or_init(|| Model::parse(weights).expect("invalid bundled Shiro Motion")),
             previous: [0; FRAME],
             valid: false,
             state: [0.; STATE],
             input: [0.; D],
             raw: [0.; MOTOR + PLAN],
         }
+    }
+
+    // Both slalom readouts were trained on the v1 hidden coordinates.
+    // A new imitation model has the same shape but a different latent basis.
+    pub fn for_slalom() -> Self {
+        static SLALOM: OnceLock<Model> = OnceLock::new();
+        Self::load(&SLALOM, include_bytes!("../../models/motion-slalom.bin"))
     }
 
     /// Reset on interrupted capture, manual takeover, or a new stream.

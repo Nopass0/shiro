@@ -106,7 +106,7 @@ impl Default for Retina {
     fn default() -> Self {
         Self {
             rgb: vec![0; SIZE].into_boxed_slice(),
-            core: Motion::new(),
+            core: Motion::for_slalom(),
             last: Decision::default(),
             base: Decision::default(),
             vector: [0.; OBS],
