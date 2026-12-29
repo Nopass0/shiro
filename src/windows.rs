@@ -29,7 +29,7 @@ use windows::{
 mod notepad;
 #[path = "watch/windows.rs"]
 mod stream;
-pub(crate) use stream::{watch_capture, watch_click};
+pub(crate) use stream::{watch_capture, watch_click, watch_guide};
 
 fn hwnd(t: &Target) -> HWND {
     HWND(t.handle as *mut _)

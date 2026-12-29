@@ -20,8 +20,8 @@ mod needle;
 mod pages;
 mod race_chat;
 mod reader;
-mod replies;
 mod reflex;
+mod replies;
 mod stop_key;
 mod studio;
 mod theme;
@@ -102,6 +102,7 @@ struct State {
     current: String,
     id: u64,
     token: u64,
+    guide_voice: Option<(u64, u64)>,
     generation: u64,
     mood: Value,
     result: Value,
@@ -538,6 +539,7 @@ impl eframe::App for App {
             None
         };
         self.feed.tick(ctx, self.worker.as_ref(), stream_window);
+        self.tick_guide();
         if let Some(reason) = self.feed.take_detach() {
             self.state.target = None;
             self.state.shot = None;

@@ -51,7 +51,34 @@ impl App {
     pub fn feedback(&mut self, key: &str) {
         self.post(json!({"cmd":"feedback","value":key}));
     }
+    pub(crate) fn tick_guide(&mut self) {
+        let stream = self.feed.guide_stream();
+        if let Some((voice, session)) = self.state.guide_voice {
+            if voice == self.state.token && stream != Some(session) {
+                self.silence();
+            }
+        }
+        let Some(stream) = stream else {
+            return;
+        };
+        if self.state.talk
+            && !self.state.emitting
+            && !self.sound.held()
+            && self.sound.queued() == 0
+            && self.state.partial.is_empty()
+            && self.state.series.is_none()
+            && self.state.search.is_none()
+        {
+            if let Some(line) = self.feed.take_guide_line() {
+                self.play(line, "", false);
+                if self.state.emitting {
+                    self.state.guide_voice = Some((self.state.token, stream));
+                }
+            }
+        }
+    }
     pub fn silence(&mut self) {
+        self.state.guide_voice = None;
         self.state.token += 1;
         self.state.emitting = false;
         self.state.playing.clear();
@@ -396,7 +423,11 @@ impl App {
             self.stop_camera();
             return;
         }
-        if !demo && self.page == Page::Deskwork
+        if !demo && self.page == Page::Desk && self.feed.guide_phrase(&key) {
+            return;
+        }
+        if !demo
+            && self.page == Page::Deskwork
             && self.route_office(q, &key, matches!(source, voxel::RaceInput::Speech(_)))
         {
             return;
@@ -464,7 +495,9 @@ impl App {
             return;
         }
         self.state.demo = demo;
-        let personal = self.page == Page::Chat && !demo && self.state.target.is_none()
+        let personal = self.page == Page::Chat
+            && !demo
+            && self.state.target.is_none()
             && (matches!(source, voxel::RaceInput::Typed) || self.state.answers.spoken);
         self.command(json!({"cmd":"ask","text":q,"personal":personal,"demo":demo,"provider":if self.state.gmail{"gmail"}else{"outlook"}}));
     }
@@ -923,6 +956,16 @@ impl App {
                         let race = self.isolated_run();
                         if race != 0 && self.state.race_chat.listening_session == race {
                             self.interrupt_race_voice();
+                        } else if !self.state.busy
+                            && !self.state.pending
+                            && self.state.guide_voice.is_some_and(|(voice, stream)| {
+                                voice == self.state.token
+                                    && self.feed.guide_stream() == Some(stream)
+                            })
+                        {
+                            // Interruption of a direction is local to this audio
+                            // turn. Preserve the consented read-only stream.
+                            self.silence();
                         } else {
                             // Interrupt an ordinary response while retaining the new mic turn.
                             let closed = self.state.closed_turn;

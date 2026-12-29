@@ -31,6 +31,7 @@ fn preview(image: &Frame) -> ColorImage {
 
 impl Session {
     fn paint(&mut self, ui: &mut Ui, h: f32) {
+        self.guide.visible = None;
         let manual = self.manual();
         let comparing = self.compares();
         ui.horizontal_wrapped(|ui| {
@@ -45,7 +46,15 @@ impl Session {
         let Some(img) = self.latest.as_ref() else {
             ui.horizontal(|ui| {
                 ui.spinner();
-                ui.label(text("Получаю первый кадр…", 14., MUTE));
+                ui.label(text(
+                    if self.guide.showing {
+                        "Показываю фрагмент. Клик отключён до нового чтения."
+                    } else {
+                        "Получаю первый кадр…"
+                    },
+                    14.,
+                    MUTE,
+                ));
             });
             return;
         };
@@ -247,6 +256,9 @@ impl Session {
                 BG,
             );
             if let Some(proof) = self.evidence.as_mut() {
+                if visible {
+                    self.guide.visible = Some(proof.returned);
+                }
                 if visible && (!manual || comparing) {
                     proof.shown.get_or_insert_with(Instant::now);
                 } else {
@@ -531,6 +543,7 @@ impl Watch {
                 }
             });
             if !self.note.is_empty() {ui.label(text(&self.note,14.,AMBER));}
+            if self.session.is_some(){self.guide_controls(ui);}
             if let Some(s)=&mut self.session {
                 if let Some(r)=&self.route {
                     ui.label(text(r.progress(),14.,MINT));
@@ -563,7 +576,7 @@ impl Watch {
                 } else if s.rechecked && s.clicked.is_none() {
                     ui.label(text("Кадр изменился. Клика не было. Проверь новую рамку перед F10.",13.,AMBER));
                 }
-                s.paint(ui,height-if routed||s.compares(){62.}else if s.rechecked{22.}else{0.});
+                s.paint(ui,height-38.-if routed||s.compares(){62.}else if s.rechecked{22.}else{0.});
                 return;
             }
             card(PANEL,12).show(ui,|ui| {

@@ -3,6 +3,7 @@
 //! The worker returns observations only. It has no access to input APIs.
 mod form;
 pub(crate) mod frame;
+pub(crate) mod guide;
 pub(crate) mod practice;
 mod route;
 mod runs;
@@ -27,7 +28,7 @@ use std::{
 
 const PERIOD: Duration = Duration::from_millis(125);
 const QUIET: Duration = Duration::from_millis(180);
-const FRESH: Duration = Duration::from_millis(650);
+pub(crate) const FRESH: Duration = Duration::from_millis(650);
 const TIMEOUT: Duration = Duration::from_secs(25);
 const VALID: Duration = Duration::from_secs(7);
 const NO_TARGET: Duration = Duration::from_secs(24);
@@ -61,6 +62,8 @@ enum Receipt {
 enum Event {
     Image(Arc<Frame>),
     Recheck(Arc<Frame>),
+    #[cfg(windows)]
+    Guided(bool),
     Clicked(Receipt),
 }
 struct Reply {
@@ -90,6 +93,7 @@ struct Review {
     started: Instant,
 }
 struct Session {
+    guide: guide::Overlay,
     win: Target,
     goal: String,
     hint: bool,
@@ -154,6 +158,7 @@ impl Session {
             stale: 0,
             rechecked: false,
             painting: None,
+            guide: Default::default(),
         }
     }
     fn recheck(&mut self, fresh: Arc<Frame>) {
@@ -475,6 +480,7 @@ struct Preparation {
 #[derive(Default)]
 pub struct Watch {
     pub open: bool,
+    auto_say: bool,
     permit: bool,
     query: String,
     hint: bool,
@@ -587,8 +593,12 @@ impl Watch {
     }
     fn finish(&mut self, worker: Option<&Worker>, reason: impl Into<String>) {
         self.permit = false;
+        self.auto_say = false;
         self.chosen_for_step = None;
         self.halt.stop();
+        if self.session.as_ref().is_some_and(|s| s.guide.showing) {
+            crate::ink::hide();
+        }
         if std::mem::take(&mut self.init.pending) {
             if let Some(w) = worker {
                 w.send(json!({"cmd":"camera","op":"cancel","seq":self.init.seq}));
@@ -857,7 +867,24 @@ impl Watch {
                 continue;
             }
             match reply.result? {
-                Event::Image(image) => s.next(image),
+                Event::Image(image) => {
+                    // A capture from immediately before the guide may still arrive.
+                    if !s.guide.showing {
+                        s.next(image);
+                    }
+                }
+                #[cfg(windows)]
+                Event::Guided(displayed) => {
+                    s.capture = None;
+                    s.guide.showing = displayed;
+                    s.due = Instant::now();
+                    if displayed {
+                        s.due += Duration::from_millis(guide::DURATION + 60);
+                    } else {
+                        self.note =
+                            "Кадр изменился или окно не на переднем плане. Ищу заново.".into();
+                    }
+                }
                 Event::Recheck(image) => s.after_veto(&mut self.stream, image)?,
                 Event::Clicked(receipt) => return Ok(Some(receipt)),
             }
@@ -880,6 +907,7 @@ impl Watch {
         }
         let now = Instant::now();
         if s.capture.is_none() && now >= s.due {
+            s.guide.showing = false;
             let win = s.win.clone();
             let stream = self.stream;
             lane.submit(self.halt.clone(), move |stop| {
@@ -943,6 +971,9 @@ impl Watch {
 impl Drop for Watch {
     fn drop(&mut self) {
         self.halt.stop();
+        if self.session.as_ref().is_some_and(|s| s.guide.showing) {
+            crate::ink::hide();
+        }
     }
 }
 

@@ -483,3 +483,93 @@ fn selected(t: &Target, hit: &Hit, proof: &Frame, list: HWND, stop: &Halt) -> bo
 #[cfg(test)]
 #[path = "../../tests/watch/paint_windows.rs"]
 mod paint_windows;
+
+/// Show a direction over this one window. A recognized spoken command is
+/// observational only. Only a button explicitly labelled "на окне" may
+/// activate the attached HWND from the Shiro process.
+pub(crate) fn watch_guide(
+    target: &Target,
+    proof: &Frame,
+    bounds: [f32; 4],
+    lens: bool,
+    may_activate: bool,
+    stop: &Halt,
+) -> Result<bool, String> {
+    use crate::ink::Mark;
+    let [l, t, r, b] = bounds;
+    if l >= r
+        || t >= b
+        || !bounds.iter().all(|v| (0.0..=1.0).contains(v))
+        || proof.at.elapsed() > crate::watch::FRESH
+        || proof.paint_pending
+    {
+        return Ok(false);
+    }
+    guard(target, stop)?;
+    if may_activate {
+        foreground_target(target, stop)?;
+    } else if unsafe { GetForegroundWindow() } != hwnd(target) {
+        return Ok(false);
+    }
+    let fresh = watch_capture(target, stop)?;
+    if !proof.unchanged_client(&fresh) || proof.at.elapsed() > crate::watch::FRESH {
+        return Ok(false);
+    }
+    let [x1, y1, x2, y2] = target.rect;
+    let (w, h) = (x2.saturating_sub(x1), y2.saturating_sub(y1));
+    if !(72..=16384).contains(&w) || !(72..=16384).contains(&h) {
+        return Ok(false);
+    }
+    let x = (l + r) * 0.5;
+    let y = (t + b) * 0.5;
+    let center = [x, y];
+    let from = [
+        x + if x > 0.5 { -0.16 } else { 0.16 },
+        y + if y > 0.5 { -0.15 } else { 0.15 },
+    ];
+    let line = (b + 0.008).min(0.995);
+    let mut marks = vec![
+        Mark::Pencil(vec![[l, line], [x, (line - 0.003).max(0.0)], [r, line]]),
+        Mark::Arrow(from, center),
+    ];
+    let pixels = if lens {
+        marks.push(Mark::Lens(center, 2.0));
+        let m = w.max(h).max(1700);
+        let dims = ((1700 * w / m).max(1) as u32, (1700 * h / m).max(1) as u32);
+        let rgb = if fresh.rgb.dimensions() == dims {
+            fresh.rgb
+        } else {
+            image::imageops::resize(
+                &fresh.rgb,
+                dims.0,
+                dims.1,
+                image::imageops::FilterType::Triangle,
+            )
+        };
+        Some(png(rgb)?)
+    } else {
+        marks.push(Mark::Ring(center));
+        None
+    };
+    let shot = Snapshot {
+        win: target.clone(),
+        editor: None,
+        nodes: Vec::new(),
+        focus: String::new(),
+        protected: false,
+        via: "stream".into(),
+        pixels,
+    };
+    guard(target, stop)?;
+    if fresh.at.elapsed() > crate::watch::FRESH || unsafe { GetForegroundWindow() } != hwnd(target)
+    {
+        return Ok(false);
+    }
+    stop.check()?;
+    crate::ink::show(&shot, &marks, crate::watch::guide::DURATION)?;
+    if let Err(reason) = stop.check() {
+        crate::ink::hide();
+        return Err(reason);
+    }
+    Ok(true)
+}

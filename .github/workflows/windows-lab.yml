@@ -547,6 +547,14 @@ jobs:
           }
           cargo test --quiet --locked --bin shiro route_three_windows_win32 -- --ignored --test-threads=1 --nocapture
           if ($LASTEXITCODE -ne 0 -or !(Test-Path staging/transfer/route.json)) { throw 'Transfer test did not complete' }
+      - name: Point and magnify in a live, owned Win32 window and revoke a stale approval
+        if: always() && steps.python.outcome == 'success'
+        env:
+          SHIRO_TRANSFER_LAB: '1'
+          SHIRO_TRANSFER_STAGE: '1'
+        run: |
+          cargo test --quiet --locked --bin shiro stream_guide_win32 -- --ignored --test-threads=1 --nocapture
+          if ($LASTEXITCODE -ne 0 -or !(Test-Path staging/transfer/guide.json)) { throw 'Guide test did not complete' }
       - name: Verify real list selections, a mismatched amount and a hover-time substitution
         if: always() && steps.python.outcome == 'success'
         env:
@@ -587,6 +595,8 @@ jobs:
           name: shiro-transfer
           path: |
             staging/transfer/route.json
+            staging/transfer/guide.json
+            staging/transfer/guide-*.png
             staging/transfer/chain.json
             staging/transfer/chain-*-before.png
             staging/transfer/chain-*-after.png

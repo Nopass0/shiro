@@ -201,6 +201,18 @@ mod layout {
     }
 }
 
+// Test-only access to the exact premultiplied pixels sent to
+// UpdateLayeredWindow, excluding the desktop and any unrelated windows.
+#[cfg(all(test, windows))]
+pub(crate) mod fixture {
+    use std::sync::Mutex;
+    pub struct Bitmap {
+        pub rect: [i32; 4],
+        pub argb: Vec<u32>,
+    }
+    pub static LAYER: Mutex<Option<Bitmap>> = Mutex::new(None);
+}
+
 #[cfg(windows)]
 mod native {
     use super::{layout::Frame, Mark, Point, BUSY};
@@ -479,6 +491,22 @@ mod native {
             .map_err(|_| BUSY)?;
             if !current() {
                 return Err(STALE.into());
+            }
+            #[cfg(test)]
+            if target.class == "ShiroTransferTest"
+                && target.title == "Shiro route test"
+                && std::env::var("SHIRO_TRANSFER_LAB").as_deref() == Ok("1")
+            {
+                let buf = std::slice::from_raw_parts(bitmap.bits, (bitmap.w * bitmap.h) as usize);
+                let argb = buf
+                    .chunks_exact(bitmap.w as usize)
+                    .take(size.cy as usize)
+                    .flat_map(|row| row[..size.cx as usize].iter().copied())
+                    .collect();
+                *super::fixture::LAYER.lock().unwrap() = Some(super::fixture::Bitmap {
+                    rect: [l, t, r, b],
+                    argb,
+                });
             }
             Ok(Visible {
                 window: layer,

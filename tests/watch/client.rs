@@ -1217,3 +1217,88 @@ fn transferred_label_requires_fresh_client_pixels_even_after_a_transient_duplica
     s.recheck(unpainted());
     assert!(s.transfer && s.request(TAG + 3, 20).is_none());
 }
+
+#[test]
+fn guide_requires_recent_visible_pixels_and_is_cancelled_on_revocation() {
+    let mut feed = Watch::default();
+    feed.open = true;
+    feed.permit = true;
+    feed.auto_say = true;
+    feed.session = Some(start());
+    assert_eq!(feed.take_guide_line(), None);
+    assert!(!feed.guide_phrase("покажи стрелкой и нажми"));
+    let s = feed.session.as_mut().unwrap();
+    let p = s.evidence.as_ref().unwrap().returned;
+    s.guide.visible = Some(p);
+    assert_eq!(feed.take_guide_line(), Some("Посмотри вверху слева."));
+    assert_eq!(feed.take_guide_line(), None);
+    assert!(feed.guide_phrase("где цель"));
+    assert_eq!(feed.take_guide_line(), Some("Посмотри вверху слева."));
+    assert!(feed.guide_phrase("где цель"));
+    let s = feed.session.as_mut().unwrap();
+    s.latest = Some(image(1, 0));
+    assert_eq!(feed.take_guide_line(), None);
+    let s = feed.session.as_mut().unwrap();
+    s.latest = Some(image(0, 0));
+    assert!(feed.guide_phrase("где цель"));
+    feed.emergency().interrupt();
+    assert_eq!(feed.take_guide_line(), None);
+    assert!(!feed.guide_phrase("приблизь"));
+}
+#[test]
+fn queued_guide_disarms_both_a_just_visible_hit_and_stale_f10() {
+    let mut s = start();
+    let p = s.evidence.as_mut().unwrap();
+    s.guide.visible = Some(p.returned);
+    p.shown = Some(Instant::now());
+    let pressed = Instant::now();
+    assert!(s.confirmation(pressed).is_some());
+    let mut feed = Watch::default();
+    feed.open = true;
+    feed.permit = true;
+    feed.session = Some(s);
+    feed.lane = Some(Lane::new(|| {}));
+    assert!(feed.guide_phrase("приблизь"));
+    let s = feed.session.as_mut().unwrap();
+    assert!(s.guide.showing);
+    assert!(s.confirmation(pressed).is_none());
+    assert!(s.confirmation(Instant::now()).is_none());
+    assert!(s.request(TAG + 2, 1).is_none());
+    assert!(s.latest.is_none() && s.evidence.is_none() && s.guide.visible.is_none());
+    feed.close(None);
+    assert!(!feed.active());
+}
+
+#[test]
+fn barge_in_interrupts_location_without_losing_approved_pixels() {
+    let (_, mut app) = crate::pages::layout_tests::fixture(crate::Page::Desk);
+    app.feed = Watch::default();
+    app.feed.open = true;
+    app.feed.permit = true;
+    app.feed.stream = 9;
+    app.feed.session = Some(start());
+    let s = app.feed.session.as_mut().unwrap();
+    s.guide.visible = Some(s.evidence.as_ref().unwrap().returned);
+    app.state.mic = true;
+    app.sound.set_input(7);
+    app.state.token = 12;
+    app.state.emitting = true;
+    app.state.guide_voice = Some((12, 9));
+    for (event, body) in [("voicing", ""), ("partial", "где"), ("heard", "Где цель?")] {
+        app.audio_event(json!({"event":event,"text":body,"id":114,"generation":7}));
+    }
+    assert_eq!(app.feed.guide_stream(), Some(9));
+    assert!(!app.state.emitting);
+    assert_eq!(app.state.guide_voice, None);
+    assert_eq!(app.feed.take_guide_line(), Some("Посмотри вверху слева."));
+    assert_eq!(app.state.token, 13);
+    assert!(app.state.lines.is_empty());
+    assert!(app.feed.session.as_ref().unwrap().clicked.is_none());
+    // No audio from an old stream should continue under another window.
+    app.state.guide_voice = Some((13, 9));
+    app.state.emitting = true;
+    app.feed.emergency().interrupt();
+    app.tick_guide();
+    assert!(!app.state.emitting);
+    assert_eq!(app.state.token, 14);
+}

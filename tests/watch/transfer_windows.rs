@@ -682,3 +682,6 @@ fn route_three_windows_win32() {
 
 #[path = "table_windows.rs"]
 mod table_windows;
+
+#[path = "guide_windows.rs"]
+mod guide_windows;
