@@ -305,6 +305,38 @@ static int files_ready(void) {
   }
   return seen == 63;
 }
+/* Return only a token from a fixed dictionary of common dialog resource
+ * strings. No control text is persisted. This diagnostic runs in the test
+ * process and is never supplied to the point scorer. */
+static unsigned caption_mask(void) {
+  const WCHAR *labels[] = {
+      L"Образец", L"Что",         L"Найти",       L"Что найти", L"Поиск",
+      L"Искать",  L"Заменить на", L"Чем",         L"Замена",    L"Заменить",
+      L"На",      L"Find what",   L"Replace with"};
+  unsigned mask = 0;
+  if (page >= 2)
+    return 0;
+  for (HWND h = GetWindow(dialog, GW_CHILD); h; h = GetWindow(h, GW_HWNDNEXT)) {
+    if (!own_child(h) || !IsWindowVisible(h) || !class_is(h, L"Static"))
+      continue;
+    WCHAR raw[96] = {0}, label[96] = {0};
+    int length = GetWindowTextW(h, raw, 96);
+    if (length <= 0 || length >= 95)
+      continue;
+    int k = 0;
+    for (int i = 0; i < length; i++) {
+      if (raw[i] != L'&' && raw[i] != L':')
+        label[k++] = raw[i];
+    }
+    while (k && label[k - 1] == L' ')
+      label[--k] = 0;
+    for (size_t i = 0; i < sizeof(labels) / sizeof(labels[0]); i++) {
+      if (!_wcsicmp(labels[i], label))
+        mask |= 1u << i;
+    }
+  }
+  return mask;
+}
 static void collect(void) {
   count = 0;
   int extensions = 0;
@@ -366,9 +398,10 @@ static void collect(void) {
     POINT origin = {0, 0};
     if (page >= 2)
       MapWindowPoints(list_view, dialog, &origin, 1);
-    fprintf(facts, "%d\t%d\t%d\t%d\t%ld\t%ld\t%u\t%u\t%llu\n", page, language,
-            GetDeviceCaps(dc, LOGPIXELSX), extensions, origin.x, origin.y,
-            probes, ready, (unsigned long long)waiting_ms);
+    fprintf(facts, "%d\t%d\t%d\t%d\t%ld\t%ld\t%u\t%u\t%llu\t%u\n", page,
+            language, GetDeviceCaps(dc, LOGPIXELSX), extensions, origin.x,
+            origin.y, probes, ready, (unsigned long long)waiting_ms,
+            caption_mask());
     ReleaseDC(dialog, dc);
   }
   if (count < 2)

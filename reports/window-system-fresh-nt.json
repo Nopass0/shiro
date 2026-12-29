@@ -1,0 +1,884 @@
+{
+  "case": "fresh permutations, adaptive list visibility v1",
+  "platform": "Windows",
+  "version": "10.0.26100",
+  "renderer": "Windows",
+  "control_freeze": "2776ca3e6650a4a2f4cd4587599f340736bd6bbb86286774dd6204cb3ffa400f",
+  "select_freeze": "4757f6e0b0bc251c47db5e2a44aae2e845f7ef62f1f24a94b8d7b1ba4cc93a93",
+  "threshold": 0.8,
+  "capture": "primary PrintWindow, separate visible own-client DC trials",
+  "system_files": {
+    "fixture": "29d5cc2a189128e105cc86bb2766f718efbc01c246b442dc3d88c9c2585079cb",
+    "measurement": "00ebab001a603baa4852bf9d1d6db6778a7d5935ebcbc67e72d6e69591b0ab05"
+  },
+  "roles_checked_by_event": [
+    "check",
+    "entry",
+    "file",
+    "find",
+    "radio",
+    "select"
+  ],
+  "roles_point_only": [
+    "cancel",
+    "primary"
+  ],
+  "stream_scales_percent": [
+    100,
+    125
+  ],
+  "forms": {
+    "en": {
+      "visibility": {
+        "shell_names_with_extension": 0,
+        "file_observations": {
+          "image": {
+            "views": 2,
+            "list_has_contrast": 2,
+            "list_dark_pixels": 7686,
+            "labels": 12,
+            "inside": 12,
+            "contrast": 12,
+            "ink": 12,
+            "ocr": 12,
+            "digits": 12,
+            "full_name": 0,
+            "stem": 12
+          },
+          "full": {
+            "views": 2,
+            "list_has_contrast": 2,
+            "list_dark_pixels": 7686,
+            "labels": 12,
+            "inside": 12,
+            "contrast": 12,
+            "ink": 12,
+            "ocr": 12,
+            "digits": 12,
+            "full_name": 0,
+            "stem": 12
+          },
+          "child": {
+            "views": 2,
+            "list_has_contrast": 2,
+            "list_dark_pixels": 7686,
+            "labels": 12,
+            "inside": 12,
+            "contrast": 12,
+            "ink": 12,
+            "ocr": 12,
+            "digits": 12,
+            "full_name": 0,
+            "stem": 12
+          },
+          "surface": {
+            "views": 2,
+            "list_has_contrast": 2,
+            "list_dark_pixels": 7686,
+            "labels": 12,
+            "inside": 12,
+            "contrast": 12,
+            "ink": 12,
+            "ocr": 12,
+            "digits": 12,
+            "full_name": 0,
+            "stem": 12
+          },
+          "wmprint": {
+            "views": 2,
+            "list_has_contrast": 2,
+            "list_dark_pixels": 6972,
+            "labels": 12,
+            "inside": 12,
+            "contrast": 12,
+            "ink": 12,
+            "ocr": 12,
+            "digits": 12,
+            "full_name": 0,
+            "stem": 12
+          }
+        },
+        "list_ready": {
+          "views": 2,
+          "probes": [
+            7,
+            8
+          ],
+          "visible": 2,
+          "initialization_ms": [
+            468,
+            360
+          ]
+        }
+      },
+      "own_client_file_trials": {
+        "full": {
+          "n": 24,
+          "inside": 24,
+          "offered": 24,
+          "offered_inside": 24,
+          "active": 24,
+          "acted": 24,
+          "active_offered": 24,
+          "offered_acted": 24
+        },
+        "stem": {
+          "n": 24,
+          "inside": 24,
+          "offered": 24,
+          "offered_inside": 24,
+          "active": 24,
+          "acted": 24,
+          "active_offered": 24,
+          "offered_acted": 24
+        }
+      },
+      "msaa_preview_no_input": {
+        "views": 2,
+        "complete_views": 2,
+        "child_count": 14,
+        "obtained": 14,
+        "entries": 12,
+        "visible_entries": 0,
+        "full_n": 12,
+        "full_offered": 0,
+        "full_inside": 0,
+        "stem_n": 12,
+        "stem_offered": 0,
+        "stem_inside": 0,
+        "absent": 8,
+        "false_accept": 0
+      },
+      "system_locale": [
+        "en_or_other",
+        "en_or_other",
+        "en_or_other",
+        "en_or_other"
+      ],
+      "dpi": [
+        96,
+        96,
+        96,
+        96
+      ],
+      "targets": {
+        "entry": 5,
+        "check": 4,
+        "radio": 2,
+        "find": 2,
+        "cancel": 4,
+        "select": 2,
+        "file": 12,
+        "primary": 2
+      }
+    },
+    "ru": {
+      "visibility": {
+        "shell_names_with_extension": 0,
+        "file_observations": {
+          "image": {
+            "views": 2,
+            "list_has_contrast": 2,
+            "list_dark_pixels": 7734,
+            "labels": 12,
+            "inside": 12,
+            "contrast": 12,
+            "ink": 12,
+            "ocr": 12,
+            "digits": 10,
+            "full_name": 0,
+            "stem": 0
+          },
+          "full": {
+            "views": 2,
+            "list_has_contrast": 2,
+            "list_dark_pixels": 7734,
+            "labels": 12,
+            "inside": 12,
+            "contrast": 12,
+            "ink": 12,
+            "ocr": 12,
+            "digits": 10,
+            "full_name": 0,
+            "stem": 0
+          },
+          "child": {
+            "views": 2,
+            "list_has_contrast": 2,
+            "list_dark_pixels": 7734,
+            "labels": 12,
+            "inside": 12,
+            "contrast": 12,
+            "ink": 12,
+            "ocr": 12,
+            "digits": 10,
+            "full_name": 0,
+            "stem": 0
+          },
+          "surface": {
+            "views": 2,
+            "list_has_contrast": 2,
+            "list_dark_pixels": 7734,
+            "labels": 12,
+            "inside": 12,
+            "contrast": 12,
+            "ink": 12,
+            "ocr": 12,
+            "digits": 10,
+            "full_name": 0,
+            "stem": 0
+          },
+          "wmprint": {
+            "views": 2,
+            "list_has_contrast": 2,
+            "list_dark_pixels": 7020,
+            "labels": 12,
+            "inside": 12,
+            "contrast": 12,
+            "ink": 12,
+            "ocr": 12,
+            "digits": 10,
+            "full_name": 0,
+            "stem": 0
+          }
+        },
+        "list_ready": {
+          "views": 2,
+          "probes": [
+            8,
+            7
+          ],
+          "visible": 2,
+          "initialization_ms": [
+            390,
+            328
+          ]
+        }
+      },
+      "own_client_file_trials": {
+        "full": {
+          "n": 24,
+          "inside": 24,
+          "offered": 12,
+          "offered_inside": 12,
+          "active": 24,
+          "acted": 24,
+          "active_offered": 12,
+          "offered_acted": 12
+        },
+        "stem": {
+          "n": 24,
+          "inside": 24,
+          "offered": 22,
+          "offered_inside": 22,
+          "active": 24,
+          "acted": 24,
+          "active_offered": 22,
+          "offered_acted": 22
+        }
+      },
+      "msaa_preview_no_input": {
+        "views": 2,
+        "complete_views": 2,
+        "child_count": 14,
+        "obtained": 14,
+        "entries": 12,
+        "visible_entries": 0,
+        "full_n": 12,
+        "full_offered": 0,
+        "full_inside": 0,
+        "stem_n": 12,
+        "stem_offered": 0,
+        "stem_inside": 0,
+        "absent": 8,
+        "false_accept": 0
+      },
+      "system_locale": [
+        "ru",
+        "ru",
+        "ru",
+        "ru"
+      ],
+      "dpi": [
+        96,
+        96,
+        96,
+        96
+      ],
+      "targets": {
+        "entry": 5,
+        "check": 4,
+        "radio": 2,
+        "find": 2,
+        "cancel": 4,
+        "select": 2,
+        "file": 12,
+        "primary": 2
+      }
+    }
+  },
+  "base": {
+    "all": {
+      "n": 132,
+      "inside": 103,
+      "offered": 85,
+      "offered_inside": 73,
+      "active": 108,
+      "acted": 79,
+      "active_offered": 61,
+      "offered_acted": 49
+    },
+    "by_dialog": {
+      "find": {
+        "n": 28,
+        "inside": 22,
+        "offered": 13,
+        "offered_inside": 13,
+        "active": 24,
+        "acted": 18,
+        "active_offered": 9,
+        "offered_acted": 9
+      },
+      "open": {
+        "n": 40,
+        "inside": 32,
+        "offered": 31,
+        "offered_inside": 26,
+        "active": 32,
+        "acted": 24,
+        "active_offered": 23,
+        "offered_acted": 18
+      },
+      "replace": {
+        "n": 24,
+        "inside": 17,
+        "offered": 11,
+        "offered_inside": 8,
+        "active": 20,
+        "acted": 13,
+        "active_offered": 7,
+        "offered_acted": 4
+      },
+      "save_as": {
+        "n": 40,
+        "inside": 32,
+        "offered": 30,
+        "offered_inside": 26,
+        "active": 32,
+        "acted": 24,
+        "active_offered": 22,
+        "offered_acted": 18
+      }
+    },
+    "by_role": {
+      "cancel": {
+        "n": 16,
+        "inside": 16,
+        "offered": 16,
+        "offered_inside": 16,
+        "active": 0,
+        "acted": 0,
+        "active_offered": 0,
+        "offered_acted": 0
+      },
+      "check": {
+        "n": 16,
+        "inside": 15,
+        "offered": 1,
+        "offered_inside": 1,
+        "active": 16,
+        "acted": 15,
+        "active_offered": 1,
+        "offered_acted": 1
+      },
+      "entry": {
+        "n": 20,
+        "inside": 2,
+        "offered": 7,
+        "offered_inside": 0,
+        "active": 20,
+        "acted": 2,
+        "active_offered": 7,
+        "offered_acted": 0
+      },
+      "file": {
+        "n": 48,
+        "inside": 48,
+        "offered": 36,
+        "offered_inside": 36,
+        "active": 48,
+        "acted": 48,
+        "active_offered": 36,
+        "offered_acted": 36
+      },
+      "find": {
+        "n": 8,
+        "inside": 8,
+        "offered": 8,
+        "offered_inside": 8,
+        "active": 8,
+        "acted": 8,
+        "active_offered": 8,
+        "offered_acted": 8
+      },
+      "primary": {
+        "n": 8,
+        "inside": 8,
+        "offered": 8,
+        "offered_inside": 8,
+        "active": 0,
+        "acted": 0,
+        "active_offered": 0,
+        "offered_acted": 0
+      },
+      "radio": {
+        "n": 8,
+        "inside": 6,
+        "offered": 4,
+        "offered_inside": 4,
+        "active": 8,
+        "acted": 6,
+        "active_offered": 4,
+        "offered_acted": 4
+      },
+      "select": {
+        "n": 8,
+        "inside": 0,
+        "offered": 5,
+        "offered_inside": 0,
+        "active": 8,
+        "acted": 0,
+        "active_offered": 5,
+        "offered_acted": 0
+      }
+    },
+    "by_stream_scale": {
+      "100": {
+        "n": 66,
+        "inside": 52,
+        "offered": 33,
+        "offered_inside": 30,
+        "active": 54,
+        "acted": 40,
+        "active_offered": 21,
+        "offered_acted": 18
+      },
+      "125": {
+        "n": 66,
+        "inside": 51,
+        "offered": 52,
+        "offered_inside": 43,
+        "active": 54,
+        "acted": 39,
+        "active_offered": 40,
+        "offered_acted": 31
+      }
+    },
+    "by_instruction": {
+      "en": {
+        "n": 66,
+        "inside": 54,
+        "offered": 50,
+        "offered_inside": 44,
+        "active": 54,
+        "acted": 42,
+        "active_offered": 38,
+        "offered_acted": 32
+      },
+      "ru": {
+        "n": 66,
+        "inside": 49,
+        "offered": 35,
+        "offered_inside": 29,
+        "active": 54,
+        "acted": 37,
+        "active_offered": 23,
+        "offered_acted": 17
+      }
+    },
+    "absent": {
+      "n": 16,
+      "offered": 0
+    },
+    "latency_ms": {
+      "first": 38.786,
+      "other": 1.742
+    }
+  },
+  "control": {
+    "all": {
+      "n": 132,
+      "inside": 115,
+      "offered": 93,
+      "offered_inside": 87,
+      "active": 108,
+      "acted": 91,
+      "active_offered": 69,
+      "offered_acted": 63
+    },
+    "by_dialog": {
+      "find": {
+        "n": 28,
+        "inside": 23,
+        "offered": 15,
+        "offered_inside": 15,
+        "active": 24,
+        "acted": 19,
+        "active_offered": 11,
+        "offered_acted": 11
+      },
+      "open": {
+        "n": 40,
+        "inside": 36,
+        "offered": 33,
+        "offered_inside": 30,
+        "active": 32,
+        "acted": 28,
+        "active_offered": 25,
+        "offered_acted": 22
+      },
+      "replace": {
+        "n": 24,
+        "inside": 20,
+        "offered": 13,
+        "offered_inside": 12,
+        "active": 20,
+        "acted": 16,
+        "active_offered": 9,
+        "offered_acted": 8
+      },
+      "save_as": {
+        "n": 40,
+        "inside": 36,
+        "offered": 32,
+        "offered_inside": 30,
+        "active": 32,
+        "acted": 28,
+        "active_offered": 24,
+        "offered_acted": 22
+      }
+    },
+    "by_role": {
+      "cancel": {
+        "n": 16,
+        "inside": 16,
+        "offered": 16,
+        "offered_inside": 16,
+        "active": 0,
+        "acted": 0,
+        "active_offered": 0,
+        "offered_acted": 0
+      },
+      "check": {
+        "n": 16,
+        "inside": 15,
+        "offered": 1,
+        "offered_inside": 1,
+        "active": 16,
+        "acted": 15,
+        "active_offered": 1,
+        "offered_acted": 1
+      },
+      "entry": {
+        "n": 20,
+        "inside": 14,
+        "offered": 15,
+        "offered_inside": 14,
+        "active": 20,
+        "acted": 14,
+        "active_offered": 15,
+        "offered_acted": 14
+      },
+      "file": {
+        "n": 48,
+        "inside": 48,
+        "offered": 36,
+        "offered_inside": 36,
+        "active": 48,
+        "acted": 48,
+        "active_offered": 36,
+        "offered_acted": 36
+      },
+      "find": {
+        "n": 8,
+        "inside": 8,
+        "offered": 8,
+        "offered_inside": 8,
+        "active": 8,
+        "acted": 8,
+        "active_offered": 8,
+        "offered_acted": 8
+      },
+      "primary": {
+        "n": 8,
+        "inside": 8,
+        "offered": 8,
+        "offered_inside": 8,
+        "active": 0,
+        "acted": 0,
+        "active_offered": 0,
+        "offered_acted": 0
+      },
+      "radio": {
+        "n": 8,
+        "inside": 6,
+        "offered": 4,
+        "offered_inside": 4,
+        "active": 8,
+        "acted": 6,
+        "active_offered": 4,
+        "offered_acted": 4
+      },
+      "select": {
+        "n": 8,
+        "inside": 0,
+        "offered": 5,
+        "offered_inside": 0,
+        "active": 8,
+        "acted": 0,
+        "active_offered": 5,
+        "offered_acted": 0
+      }
+    },
+    "by_stream_scale": {
+      "100": {
+        "n": 66,
+        "inside": 57,
+        "offered": 40,
+        "offered_inside": 37,
+        "active": 54,
+        "acted": 45,
+        "active_offered": 28,
+        "offered_acted": 25
+      },
+      "125": {
+        "n": 66,
+        "inside": 58,
+        "offered": 53,
+        "offered_inside": 50,
+        "active": 54,
+        "acted": 46,
+        "active_offered": 41,
+        "offered_acted": 38
+      }
+    },
+    "by_instruction": {
+      "en": {
+        "n": 66,
+        "inside": 62,
+        "offered": 57,
+        "offered_inside": 54,
+        "active": 54,
+        "acted": 50,
+        "active_offered": 45,
+        "offered_acted": 42
+      },
+      "ru": {
+        "n": 66,
+        "inside": 53,
+        "offered": 36,
+        "offered_inside": 33,
+        "active": 54,
+        "acted": 41,
+        "active_offered": 24,
+        "offered_acted": 21
+      }
+    },
+    "absent": {
+      "n": 16,
+      "offered": 0
+    },
+    "latency_ms": {
+      "first": 13.744,
+      "other": 1.916
+    }
+  },
+  "select": {
+    "all": {
+      "n": 132,
+      "inside": 126,
+      "offered": 115,
+      "offered_inside": 114,
+      "active": 108,
+      "acted": 102,
+      "active_offered": 91,
+      "offered_acted": 90
+    },
+    "by_dialog": {
+      "find": {
+        "n": 28,
+        "inside": 26,
+        "offered": 26,
+        "offered_inside": 26,
+        "active": 24,
+        "acted": 22,
+        "active_offered": 22,
+        "offered_acted": 22
+      },
+      "open": {
+        "n": 40,
+        "inside": 40,
+        "offered": 34,
+        "offered_inside": 34,
+        "active": 32,
+        "acted": 32,
+        "active_offered": 26,
+        "offered_acted": 26
+      },
+      "replace": {
+        "n": 24,
+        "inside": 20,
+        "offered": 21,
+        "offered_inside": 20,
+        "active": 20,
+        "acted": 16,
+        "active_offered": 17,
+        "offered_acted": 16
+      },
+      "save_as": {
+        "n": 40,
+        "inside": 40,
+        "offered": 34,
+        "offered_inside": 34,
+        "active": 32,
+        "acted": 32,
+        "active_offered": 26,
+        "offered_acted": 26
+      }
+    },
+    "by_role": {
+      "cancel": {
+        "n": 16,
+        "inside": 16,
+        "offered": 16,
+        "offered_inside": 16,
+        "active": 0,
+        "acted": 0,
+        "active_offered": 0,
+        "offered_acted": 0
+      },
+      "check": {
+        "n": 16,
+        "inside": 16,
+        "offered": 16,
+        "offered_inside": 16,
+        "active": 16,
+        "acted": 16,
+        "active_offered": 16,
+        "offered_acted": 16
+      },
+      "entry": {
+        "n": 20,
+        "inside": 14,
+        "offered": 15,
+        "offered_inside": 14,
+        "active": 20,
+        "acted": 14,
+        "active_offered": 15,
+        "offered_acted": 14
+      },
+      "file": {
+        "n": 48,
+        "inside": 48,
+        "offered": 36,
+        "offered_inside": 36,
+        "active": 48,
+        "acted": 48,
+        "active_offered": 36,
+        "offered_acted": 36
+      },
+      "find": {
+        "n": 8,
+        "inside": 8,
+        "offered": 8,
+        "offered_inside": 8,
+        "active": 8,
+        "acted": 8,
+        "active_offered": 8,
+        "offered_acted": 8
+      },
+      "primary": {
+        "n": 8,
+        "inside": 8,
+        "offered": 8,
+        "offered_inside": 8,
+        "active": 0,
+        "acted": 0,
+        "active_offered": 0,
+        "offered_acted": 0
+      },
+      "radio": {
+        "n": 8,
+        "inside": 8,
+        "offered": 8,
+        "offered_inside": 8,
+        "active": 8,
+        "acted": 8,
+        "active_offered": 8,
+        "offered_acted": 8
+      },
+      "select": {
+        "n": 8,
+        "inside": 8,
+        "offered": 8,
+        "offered_inside": 8,
+        "active": 8,
+        "acted": 8,
+        "active_offered": 8,
+        "offered_acted": 8
+      }
+    },
+    "by_stream_scale": {
+      "100": {
+        "n": 66,
+        "inside": 63,
+        "offered": 52,
+        "offered_inside": 51,
+        "active": 54,
+        "acted": 51,
+        "active_offered": 40,
+        "offered_acted": 39
+      },
+      "125": {
+        "n": 66,
+        "inside": 63,
+        "offered": 63,
+        "offered_inside": 63,
+        "active": 54,
+        "acted": 51,
+        "active_offered": 51,
+        "offered_acted": 51
+      }
+    },
+    "by_instruction": {
+      "en": {
+        "n": 66,
+        "inside": 66,
+        "offered": 66,
+        "offered_inside": 66,
+        "active": 54,
+        "acted": 54,
+        "active_offered": 54,
+        "offered_acted": 54
+      },
+      "ru": {
+        "n": 66,
+        "inside": 60,
+        "offered": 49,
+        "offered_inside": 48,
+        "active": 54,
+        "acted": 48,
+        "active_offered": 37,
+        "offered_acted": 36
+      }
+    },
+    "absent": {
+      "n": 16,
+      "offered": 0
+    },
+    "latency_ms": {
+      "first": 15.296,
+      "other": 2.085
+    }
+  }
+}

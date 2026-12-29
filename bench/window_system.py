@@ -326,6 +326,78 @@ def visibility(working, ru, tasks, facts):
     }
 
 
+CAPTIONS = (
+    "Образец",
+    "Что",
+    "Найти",
+    "Что найти",
+    "Поиск",
+    "Искать",
+    "Заменить на",
+    "Чем",
+    "Замена",
+    "Заменить",
+    "На",
+    "Find what",
+    "Replace with",
+)
+
+
+def label_diagnostics(working, tasks, facts, ru):
+    """After scoring, run a fixed matrix of explicit role descriptions.
+
+    No label is inferred from the expected coordinates. Never select the best
+    variant for primary scoring. Distinguish wrong-field from non-field errors.
+    """
+    engine = WindowControl(MODELS)
+    summary = {}
+    for page in (0, 1):
+        entries = [item for item in tasks[page] if item.kind == "entry"]
+        image = load_image(working, page)
+        for task in entries:
+            desc = "replace" if task.key else "find"
+            if ru:
+                labels = CAPTIONS[6:11] if task.key else CAPTIONS[:6]
+            else:
+                labels = (CAPTIONS[11 + task.key],)
+            results = summary.setdefault(desc, {})
+            for label in labels:
+                row = results.setdefault(label, Counter())
+                row["visible_forms"] += int(
+                    bool(facts[page][9] & (1 << CAPTIONS.index(label)))
+                )
+                for scale in SCALES:
+                    frame = rescale(image, scale)
+                    query = (
+                        f"Покажи поле «{label}»" if ru else f'Click the "{label}" field'
+                    )
+                    suggestion = engine.suggest(frame, query, threshold=0)
+                    point = (
+                        source_point(suggestion.point, image, frame)
+                        if suggestion
+                        else None
+                    )
+                    hit = task.inside(point)
+                    offered = bool(
+                        suggestion
+                        and suggestion.confidence >= engine.base.scorer.threshold
+                    )
+                    row["n"] += 1
+                    row["inside"] += int(hit)
+                    row["offered"] += int(offered)
+                    row["correct"] += int(offered and hit)
+                    row["wrong_field"] += int(
+                        offered and not hit and any(t.inside(point) for t in entries)
+                    )
+                    row["outside_fields"] += int(
+                        offered
+                        and not hit
+                        and not any(t.inside(point) for t in entries)
+                    )
+    engine.clear()
+    return summary
+
+
 def tree_hint(request, entries, complete):
     """Exact Unicode comparison only. Refuse clipped, hidden or ambiguous names.
 
@@ -489,6 +561,7 @@ def measure(exe, working, ru, engines):
             "visibility": visibility(working, ru, tasks, facts),
             "own_client_file_trials": group(local, "label"),
             "msaa_preview_no_input": tree_trials(working, tasks, ru),
+            "entry_variants_no_input": label_diagnostics(working, tasks, facts, ru),
             "system_locale": ["ru" if row[1] else "en_or_other" for row in facts],
             "dpi": [row[2] for row in facts],
             "targets": dict(Counter(t.kind for row in tasks.values() for t in row)),
