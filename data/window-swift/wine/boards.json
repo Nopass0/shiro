@@ -1,0 +1,1214 @@
+{
+  "board-00.png": {
+    "sha256": "f7f17cbb03a991de8b470b5cfd46d2a232ca41e7d3df066d2c2321545c5b7561",
+    "labels": [
+      {
+        "page": 0,
+        "index": 0,
+        "kind": "id",
+        "label": "Партия 5219",
+        "box": [
+          16,
+          48,
+          326,
+          100
+        ]
+      },
+      {
+        "page": 0,
+        "index": 1,
+        "kind": "subphrase",
+        "label": "Зона 8902",
+        "box": [
+          346,
+          48,
+          656,
+          100
+        ]
+      },
+      {
+        "page": 0,
+        "index": 2,
+        "kind": "id",
+        "label": "Партия 5429",
+        "box": [
+          16,
+          125,
+          326,
+          177
+        ]
+      },
+      {
+        "page": 0,
+        "index": 3,
+        "kind": "pair",
+        "label": "Зона 8902 / 5332",
+        "box": [
+          346,
+          125,
+          656,
+          177
+        ]
+      },
+      {
+        "page": 0,
+        "index": 4,
+        "kind": "id",
+        "label": "Партия 5332",
+        "box": [
+          16,
+          202,
+          326,
+          254
+        ]
+      },
+      {
+        "page": 0,
+        "index": 5,
+        "kind": "duplicate",
+        "label": "Код 8902",
+        "box": [
+          346,
+          202,
+          656,
+          254
+        ]
+      },
+      {
+        "page": 0,
+        "index": 6,
+        "kind": "id",
+        "label": "Партия 5333",
+        "box": [
+          16,
+          279,
+          326,
+          331
+        ]
+      },
+      {
+        "page": 0,
+        "index": 7,
+        "kind": "duplicate",
+        "label": "Код 8902",
+        "box": [
+          346,
+          279,
+          656,
+          331
+        ]
+      }
+    ]
+  },
+  "board-01.png": {
+    "sha256": "7c719fa0ad75ace7c9a6cec2ca1fbcc771ca7a9027482962b583fa8fa0e21750",
+    "labels": [
+      {
+        "page": 1,
+        "index": 0,
+        "kind": "id",
+        "label": "Ticket 3760",
+        "box": [
+          346,
+          52,
+          656,
+          104
+        ]
+      },
+      {
+        "page": 1,
+        "index": 1,
+        "kind": "subphrase",
+        "label": "Zone 3095",
+        "box": [
+          16,
+          52,
+          326,
+          104
+        ]
+      },
+      {
+        "page": 1,
+        "index": 2,
+        "kind": "id",
+        "label": "Ticket 3857",
+        "box": [
+          346,
+          129,
+          656,
+          181
+        ]
+      },
+      {
+        "page": 1,
+        "index": 3,
+        "kind": "duplicate",
+        "label": "Code 3095",
+        "box": [
+          16,
+          129,
+          326,
+          181
+        ]
+      },
+      {
+        "page": 1,
+        "index": 4,
+        "kind": "id",
+        "label": "Ticket 3647",
+        "box": [
+          346,
+          206,
+          656,
+          258
+        ]
+      },
+      {
+        "page": 1,
+        "index": 5,
+        "kind": "duplicate",
+        "label": "Code 3095",
+        "box": [
+          16,
+          206,
+          326,
+          258
+        ]
+      },
+      {
+        "page": 1,
+        "index": 6,
+        "kind": "id",
+        "label": "Ticket 3761",
+        "box": [
+          346,
+          283,
+          656,
+          335
+        ]
+      },
+      {
+        "page": 1,
+        "index": 7,
+        "kind": "pair",
+        "label": "Zone 3095 / 3760",
+        "box": [
+          16,
+          283,
+          326,
+          335
+        ]
+      }
+    ]
+  },
+  "board-02.png": {
+    "sha256": "833f9def4ae5fddf25ec787ab75c3f7fa5504d33ecf2baf18dbbdfafabf5cfc9",
+    "labels": [
+      {
+        "page": 2,
+        "index": 0,
+        "kind": "id",
+        "label": "Билет 5478",
+        "box": [
+          20,
+          46,
+          408,
+          111
+        ]
+      },
+      {
+        "page": 2,
+        "index": 1,
+        "kind": "duplicate",
+        "label": "Код 8455",
+        "box": [
+          433,
+          46,
+          821,
+          111
+        ]
+      },
+      {
+        "page": 2,
+        "index": 2,
+        "kind": "id",
+        "label": "Билет 5381",
+        "box": [
+          20,
+          143,
+          408,
+          208
+        ]
+      },
+      {
+        "page": 2,
+        "index": 3,
+        "kind": "subphrase",
+        "label": "Зона 8455",
+        "box": [
+          433,
+          143,
+          821,
+          208
+        ]
+      },
+      {
+        "page": 2,
+        "index": 4,
+        "kind": "id",
+        "label": "Билет 5382",
+        "box": [
+          20,
+          239,
+          408,
+          304
+        ]
+      },
+      {
+        "page": 2,
+        "index": 5,
+        "kind": "duplicate",
+        "label": "Код 8455",
+        "box": [
+          433,
+          239,
+          821,
+          304
+        ]
+      },
+      {
+        "page": 2,
+        "index": 6,
+        "kind": "id",
+        "label": "Билет 5268",
+        "box": [
+          20,
+          335,
+          408,
+          400
+        ]
+      },
+      {
+        "page": 2,
+        "index": 7,
+        "kind": "pair",
+        "label": "Зона 8455 / 5381",
+        "box": [
+          433,
+          335,
+          821,
+          400
+        ]
+      }
+    ]
+  },
+  "board-03.png": {
+    "sha256": "c51a434e592c39e2d4e190a26b8fd3da6196ea17855620ad68f158491babc249",
+    "labels": [
+      {
+        "page": 3,
+        "index": 0,
+        "kind": "id",
+        "label": "Part 3959",
+        "box": [
+          433,
+          49,
+          821,
+          114
+        ]
+      },
+      {
+        "page": 3,
+        "index": 1,
+        "kind": "duplicate",
+        "label": "Code 3181",
+        "box": [
+          20,
+          49,
+          408,
+          114
+        ]
+      },
+      {
+        "page": 3,
+        "index": 2,
+        "kind": "id",
+        "label": "Part 4169",
+        "box": [
+          433,
+          145,
+          821,
+          210
+        ]
+      },
+      {
+        "page": 3,
+        "index": 3,
+        "kind": "pair",
+        "label": "Zone 3181 / 4072",
+        "box": [
+          20,
+          145,
+          408,
+          210
+        ]
+      },
+      {
+        "page": 3,
+        "index": 4,
+        "kind": "id",
+        "label": "Part 4072",
+        "box": [
+          433,
+          241,
+          821,
+          306
+        ]
+      },
+      {
+        "page": 3,
+        "index": 5,
+        "kind": "subphrase",
+        "label": "Zone 3181",
+        "box": [
+          20,
+          241,
+          408,
+          306
+        ]
+      },
+      {
+        "page": 3,
+        "index": 6,
+        "kind": "id",
+        "label": "Part 4073",
+        "box": [
+          433,
+          338,
+          821,
+          403
+        ]
+      },
+      {
+        "page": 3,
+        "index": 7,
+        "kind": "duplicate",
+        "label": "Code 3181",
+        "box": [
+          20,
+          338,
+          408,
+          403
+        ]
+      }
+    ]
+  },
+  "board-04.png": {
+    "sha256": "e2e82cf48c349663e9056e07bc71a80fe4916d599835eaf4e7725bea30b12777",
+    "labels": [
+      {
+        "page": 4,
+        "index": 0,
+        "kind": "id",
+        "label": "Пропуск 2736",
+        "box": [
+          346,
+          46,
+          656,
+          98
+        ]
+      },
+      {
+        "page": 4,
+        "index": 1,
+        "kind": "duplicate",
+        "label": "Код 4596",
+        "box": [
+          16,
+          46,
+          326,
+          98
+        ]
+      },
+      {
+        "page": 4,
+        "index": 2,
+        "kind": "id",
+        "label": "Пропуск 2639",
+        "box": [
+          346,
+          123,
+          656,
+          175
+        ]
+      },
+      {
+        "page": 4,
+        "index": 3,
+        "kind": "pair",
+        "label": "Зона 4596 / 2639",
+        "box": [
+          16,
+          123,
+          326,
+          175
+        ]
+      },
+      {
+        "page": 4,
+        "index": 4,
+        "kind": "id",
+        "label": "Пропуск 2526",
+        "box": [
+          346,
+          200,
+          656,
+          252
+        ]
+      },
+      {
+        "page": 4,
+        "index": 5,
+        "kind": "duplicate",
+        "label": "Код 4596",
+        "box": [
+          16,
+          200,
+          326,
+          252
+        ]
+      },
+      {
+        "page": 4,
+        "index": 6,
+        "kind": "id",
+        "label": "Пропуск 2638",
+        "box": [
+          346,
+          277,
+          656,
+          329
+        ]
+      },
+      {
+        "page": 4,
+        "index": 7,
+        "kind": "subphrase",
+        "label": "Зона 4596",
+        "box": [
+          16,
+          277,
+          326,
+          329
+        ]
+      }
+    ]
+  },
+  "board-05.png": {
+    "sha256": "1a59c920a290ae4c05ce2791ca27e1a3f0d2233929b33e66ffbbfb0bed1634c2",
+    "labels": [
+      {
+        "page": 5,
+        "index": 0,
+        "kind": "id",
+        "label": "Bill 7566",
+        "box": [
+          346,
+          49,
+          656,
+          101
+        ]
+      },
+      {
+        "page": 5,
+        "index": 1,
+        "kind": "subphrase",
+        "label": "Zone 7896",
+        "box": [
+          16,
+          49,
+          326,
+          101
+        ]
+      },
+      {
+        "page": 5,
+        "index": 2,
+        "kind": "id",
+        "label": "Bill 7776",
+        "box": [
+          346,
+          126,
+          656,
+          178
+        ]
+      },
+      {
+        "page": 5,
+        "index": 3,
+        "kind": "pair",
+        "label": "Zone 7896 / 7679",
+        "box": [
+          16,
+          126,
+          326,
+          178
+        ]
+      },
+      {
+        "page": 5,
+        "index": 4,
+        "kind": "id",
+        "label": "Bill 7679",
+        "box": [
+          346,
+          203,
+          656,
+          255
+        ]
+      },
+      {
+        "page": 5,
+        "index": 5,
+        "kind": "duplicate",
+        "label": "Code 7896",
+        "box": [
+          16,
+          203,
+          326,
+          255
+        ]
+      },
+      {
+        "page": 5,
+        "index": 6,
+        "kind": "id",
+        "label": "Bill 7678",
+        "box": [
+          346,
+          280,
+          656,
+          332
+        ]
+      },
+      {
+        "page": 5,
+        "index": 7,
+        "kind": "duplicate",
+        "label": "Code 7896",
+        "box": [
+          16,
+          280,
+          326,
+          332
+        ]
+      }
+    ]
+  },
+  "board-06.png": {
+    "sha256": "690599cfa0290ad2517025de994edc4dd43ac3d9434b5edbabeb26d8d7b4f2f8",
+    "labels": [
+      {
+        "page": 6,
+        "index": 0,
+        "kind": "id",
+        "label": "Номер 5241",
+        "box": [
+          20,
+          55,
+          408,
+          120
+        ]
+      },
+      {
+        "page": 6,
+        "index": 1,
+        "kind": "pair",
+        "label": "Зона 3042 / 5354",
+        "box": [
+          433,
+          55,
+          821,
+          120
+        ]
+      },
+      {
+        "page": 6,
+        "index": 2,
+        "kind": "id",
+        "label": "Номер 5451",
+        "box": [
+          20,
+          151,
+          408,
+          216
+        ]
+      },
+      {
+        "page": 6,
+        "index": 3,
+        "kind": "duplicate",
+        "label": "Код 3042",
+        "box": [
+          433,
+          151,
+          821,
+          216
+        ]
+      },
+      {
+        "page": 6,
+        "index": 4,
+        "kind": "id",
+        "label": "Номер 5354",
+        "box": [
+          20,
+          248,
+          408,
+          313
+        ]
+      },
+      {
+        "page": 6,
+        "index": 5,
+        "kind": "duplicate",
+        "label": "Код 3042",
+        "box": [
+          433,
+          248,
+          821,
+          313
+        ]
+      },
+      {
+        "page": 6,
+        "index": 6,
+        "kind": "id",
+        "label": "Номер 5355",
+        "box": [
+          20,
+          344,
+          408,
+          409
+        ]
+      },
+      {
+        "page": 6,
+        "index": 7,
+        "kind": "subphrase",
+        "label": "Зона 3042",
+        "box": [
+          433,
+          344,
+          821,
+          409
+        ]
+      }
+    ]
+  },
+  "board-07.png": {
+    "sha256": "8392c5f23d633acb87e6ebf8b0650bda8fe70eb8ad920c35d9dd1d6fed0672a5",
+    "labels": [
+      {
+        "page": 7,
+        "index": 0,
+        "kind": "id",
+        "label": "Stock 7242",
+        "box": [
+          20,
+          56,
+          408,
+          121
+        ]
+      },
+      {
+        "page": 7,
+        "index": 1,
+        "kind": "duplicate",
+        "label": "Code 7809",
+        "box": [
+          433,
+          56,
+          821,
+          121
+        ]
+      },
+      {
+        "page": 7,
+        "index": 2,
+        "kind": "id",
+        "label": "Stock 7241",
+        "box": [
+          20,
+          153,
+          408,
+          218
+        ]
+      },
+      {
+        "page": 7,
+        "index": 3,
+        "kind": "duplicate",
+        "label": "Code 7809",
+        "box": [
+          433,
+          153,
+          821,
+          218
+        ]
+      },
+      {
+        "page": 7,
+        "index": 4,
+        "kind": "id",
+        "label": "Stock 7338",
+        "box": [
+          20,
+          249,
+          408,
+          314
+        ]
+      },
+      {
+        "page": 7,
+        "index": 5,
+        "kind": "subphrase",
+        "label": "Zone 7809",
+        "box": [
+          433,
+          249,
+          821,
+          314
+        ]
+      },
+      {
+        "page": 7,
+        "index": 6,
+        "kind": "id",
+        "label": "Stock 7128",
+        "box": [
+          20,
+          345,
+          408,
+          410
+        ]
+      },
+      {
+        "page": 7,
+        "index": 7,
+        "kind": "pair",
+        "label": "Zone 7809 / 7241",
+        "box": [
+          433,
+          345,
+          821,
+          410
+        ]
+      }
+    ]
+  },
+  "board-08.png": {
+    "sha256": "540b3c5cd9a1304165b747e102a83ecdbeaf3031acc3d687093aa2c339007bf2",
+    "labels": [
+      {
+        "page": 8,
+        "index": 0,
+        "kind": "id",
+        "label": "Группа 2587",
+        "box": [
+          16,
+          46,
+          326,
+          98
+        ]
+      },
+      {
+        "page": 8,
+        "index": 1,
+        "kind": "duplicate",
+        "label": "Код 8111",
+        "box": [
+          346,
+          46,
+          656,
+          98
+        ]
+      },
+      {
+        "page": 8,
+        "index": 2,
+        "kind": "id",
+        "label": "Группа 2684",
+        "box": [
+          16,
+          123,
+          326,
+          175
+        ]
+      },
+      {
+        "page": 8,
+        "index": 3,
+        "kind": "duplicate",
+        "label": "Код 8111",
+        "box": [
+          346,
+          123,
+          656,
+          175
+        ]
+      },
+      {
+        "page": 8,
+        "index": 4,
+        "kind": "id",
+        "label": "Группа 2588",
+        "box": [
+          16,
+          200,
+          326,
+          252
+        ]
+      },
+      {
+        "page": 8,
+        "index": 5,
+        "kind": "subphrase",
+        "label": "Зона 8111",
+        "box": [
+          346,
+          200,
+          656,
+          252
+        ]
+      },
+      {
+        "page": 8,
+        "index": 6,
+        "kind": "id",
+        "label": "Группа 2474",
+        "box": [
+          16,
+          277,
+          326,
+          329
+        ]
+      },
+      {
+        "page": 8,
+        "index": 7,
+        "kind": "pair",
+        "label": "Зона 8111 / 2587",
+        "box": [
+          346,
+          277,
+          656,
+          329
+        ]
+      }
+    ]
+  },
+  "board-09.png": {
+    "sha256": "f4dfac1ca5920326c7596751a7b5b5d12799f4e11f18160cef06cf45e1f990b5",
+    "labels": [
+      {
+        "page": 9,
+        "index": 0,
+        "kind": "id",
+        "label": "Door 4731",
+        "box": [
+          16,
+          36,
+          326,
+          88
+        ]
+      },
+      {
+        "page": 9,
+        "index": 1,
+        "kind": "duplicate",
+        "label": "Code 9491",
+        "box": [
+          346,
+          36,
+          656,
+          88
+        ]
+      },
+      {
+        "page": 9,
+        "index": 2,
+        "kind": "id",
+        "label": "Door 4828",
+        "box": [
+          16,
+          113,
+          326,
+          165
+        ]
+      },
+      {
+        "page": 9,
+        "index": 3,
+        "kind": "pair",
+        "label": "Zone 9491 / 4731",
+        "box": [
+          346,
+          113,
+          656,
+          165
+        ]
+      },
+      {
+        "page": 9,
+        "index": 4,
+        "kind": "id",
+        "label": "Door 4618",
+        "box": [
+          16,
+          190,
+          326,
+          242
+        ]
+      },
+      {
+        "page": 9,
+        "index": 5,
+        "kind": "subphrase",
+        "label": "Zone 9491",
+        "box": [
+          346,
+          190,
+          656,
+          242
+        ]
+      },
+      {
+        "page": 9,
+        "index": 6,
+        "kind": "id",
+        "label": "Door 4732",
+        "box": [
+          16,
+          267,
+          326,
+          319
+        ]
+      },
+      {
+        "page": 9,
+        "index": 7,
+        "kind": "duplicate",
+        "label": "Code 9491",
+        "box": [
+          346,
+          267,
+          656,
+          319
+        ]
+      }
+    ]
+  },
+  "board-10.png": {
+    "sha256": "6bfc8f3fc92d123fe3ee1a30e40d3e771c0bd2113ddffc0752ece2b1c22185bf",
+    "labels": [
+      {
+        "page": 10,
+        "index": 0,
+        "kind": "id",
+        "label": "Карта 2374",
+        "box": [
+          433,
+          54,
+          821,
+          119
+        ]
+      },
+      {
+        "page": 10,
+        "index": 1,
+        "kind": "pair",
+        "label": "Зона 8239 / 2374",
+        "box": [
+          20,
+          54,
+          408,
+          119
+        ]
+      },
+      {
+        "page": 10,
+        "index": 2,
+        "kind": "id",
+        "label": "Карта 2261",
+        "box": [
+          433,
+          150,
+          821,
+          215
+        ]
+      },
+      {
+        "page": 10,
+        "index": 3,
+        "kind": "duplicate",
+        "label": "Код 8239",
+        "box": [
+          20,
+          150,
+          408,
+          215
+        ]
+      },
+      {
+        "page": 10,
+        "index": 4,
+        "kind": "id",
+        "label": "Карта 2375",
+        "box": [
+          433,
+          246,
+          821,
+          311
+        ]
+      },
+      {
+        "page": 10,
+        "index": 5,
+        "kind": "subphrase",
+        "label": "Зона 8239",
+        "box": [
+          20,
+          246,
+          408,
+          311
+        ]
+      },
+      {
+        "page": 10,
+        "index": 6,
+        "kind": "id",
+        "label": "Карта 2471",
+        "box": [
+          433,
+          343,
+          821,
+          408
+        ]
+      },
+      {
+        "page": 10,
+        "index": 7,
+        "kind": "duplicate",
+        "label": "Код 8239",
+        "box": [
+          20,
+          343,
+          408,
+          408
+        ]
+      }
+    ]
+  },
+  "board-11.png": {
+    "sha256": "11a5813e81bdae33d30346ca3607d7aaced69b711aaf6c58a394907554eccbf4",
+    "labels": [
+      {
+        "page": 11,
+        "index": 0,
+        "kind": "id",
+        "label": "Lot 7445",
+        "box": [
+          433,
+          43,
+          821,
+          108
+        ]
+      },
+      {
+        "page": 11,
+        "index": 1,
+        "kind": "duplicate",
+        "label": "Code 2018",
+        "box": [
+          20,
+          43,
+          408,
+          108
+        ]
+      },
+      {
+        "page": 11,
+        "index": 2,
+        "kind": "id",
+        "label": "Lot 7332",
+        "box": [
+          433,
+          139,
+          821,
+          204
+        ]
+      },
+      {
+        "page": 11,
+        "index": 3,
+        "kind": "subphrase",
+        "label": "Zone 2018",
+        "box": [
+          20,
+          139,
+          408,
+          204
+        ]
+      },
+      {
+        "page": 11,
+        "index": 4,
+        "kind": "id",
+        "label": "Lot 7446",
+        "box": [
+          433,
+          235,
+          821,
+          300
+        ]
+      },
+      {
+        "page": 11,
+        "index": 5,
+        "kind": "pair",
+        "label": "Zone 2018 / 7445",
+        "box": [
+          20,
+          235,
+          408,
+          300
+        ]
+      },
+      {
+        "page": 11,
+        "index": 6,
+        "kind": "id",
+        "label": "Lot 7542",
+        "box": [
+          433,
+          331,
+          821,
+          396
+        ]
+      },
+      {
+        "page": 11,
+        "index": 7,
+        "kind": "duplicate",
+        "label": "Code 2018",
+        "box": [
+          20,
+          331,
+          408,
+          396
+        ]
+      }
+    ]
+  }
+}
