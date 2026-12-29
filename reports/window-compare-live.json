@@ -1,0 +1,288 @@
+{
+  "platform": "Windows Server 2025",
+  "synthetic": true,
+  "model": "models/window_table.onnx",
+  "approval": "test invokes Watch::approve on rendered proof, no injected hotkey",
+  "scope": "Only private disposable lists. The operator grants each window individually.",
+  "fixture_sha": "f487776f092e0bb13e562fcab9bcc578f0231ced",
+  "job": "https://github.com/Nopass0/shiro/actions/runs/52624702517/job/162847755183",
+  "hashes": {
+    "table.json": "995bd044b64e493adc9c3c1692ca838e503ff5a4a51f0bb44b71956a748882bd",
+    "chain.json": "5c1e26e3fe736b956352b8ffaf2973a4f31f06c653f86987afb5b1cdba40acc7"
+  },
+  "five_windows": {
+    "n": 5,
+    "results": {
+      "selected": 3,
+      "mismatch": 1,
+      "substitution": 1
+    },
+    "per_form": [
+      "selected",
+      "selected",
+      "selected",
+      "mismatch",
+      "substitution"
+    ],
+    "requests": 1,
+    "clicks": 3,
+    "confirmed": 3,
+    "refusal_stages": {},
+    "buttons": {
+      "physical_left_released_after_click": 3,
+      "wm_lbuttonup_seen": 0
+    },
+    "setup_frames_skipped_before_clicks": 0,
+    "duration_ms": {
+      "preview_ocr_ms": {
+        "n": 5,
+        "median": 156,
+        "max": 375
+      },
+      "preview_ms": {
+        "n": 5,
+        "median": 289,
+        "max": 517
+      },
+      "verify_ocr_ms": {
+        "n": 4,
+        "median": 711.0,
+        "max": 969
+      },
+      "verified_ms": {
+        "n": 4,
+        "median": 1207.0,
+        "max": 1710
+      },
+      "completion_ms": {
+        "n": 4,
+        "median": 1730.0,
+        "max": 2217
+      },
+      "action_ms": {
+        "n": 4,
+        "median": 498.0,
+        "max": 555
+      },
+      "reread_ms": {
+        "n": 1,
+        "median": 1499,
+        "max": 1499
+      }
+    }
+  },
+  "development": {
+    "n": 9,
+    "results": {
+      "selected": 9
+    },
+    "per_form": [
+      "selected",
+      "selected",
+      "selected",
+      "selected",
+      "selected",
+      "selected",
+      "selected",
+      "selected",
+      "selected"
+    ],
+    "requests": 3,
+    "clicks": 9,
+    "confirmed": 9,
+    "refusal_stages": {},
+    "buttons": {
+      "physical_left_released_after_click": 9,
+      "wm_lbuttonup_seen": 0
+    },
+    "setup_frames_skipped_before_clicks": 4,
+    "duration_ms": {
+      "preview_ocr_ms": {
+        "n": 9,
+        "median": 141,
+        "max": 359
+      },
+      "preview_ms": {
+        "n": 9,
+        "median": 274,
+        "max": 539
+      },
+      "verify_ocr_ms": {
+        "n": 9,
+        "median": 734,
+        "max": 953
+      },
+      "verified_ms": {
+        "n": 9,
+        "median": 1169,
+        "max": 1663
+      },
+      "completion_ms": {
+        "n": 9,
+        "median": 1738,
+        "max": 2197
+      },
+      "action_ms": {
+        "n": 9,
+        "median": 494,
+        "max": 595
+      }
+    }
+  },
+  "interference": {
+    "n": 4,
+    "results": {
+      "interrupted": 4
+    },
+    "per_form": [
+      "interrupted",
+      "interrupted",
+      "interrupted",
+      "interrupted"
+    ],
+    "requests": 4,
+    "clicks": 4,
+    "confirmed": 0,
+    "refusal_stages": {},
+    "buttons": {
+      "physical_left_released_after_click": 4,
+      "wm_lbuttonup_seen": 0
+    },
+    "setup_frames_skipped_before_clicks": 2,
+    "duration_ms": {
+      "preview_ocr_ms": {
+        "n": 4,
+        "median": 156.0,
+        "max": 157
+      },
+      "preview_ms": {
+        "n": 4,
+        "median": 288.0,
+        "max": 305
+      },
+      "verify_ocr_ms": {
+        "n": 4,
+        "median": 453.0,
+        "max": 454
+      },
+      "verified_ms": {
+        "n": 4,
+        "median": 967.0,
+        "max": 1019
+      },
+      "completion_ms": {
+        "n": 4,
+        "median": 1606.5,
+        "max": 1797
+      },
+      "action_ms": {
+        "n": 4,
+        "median": 688.5,
+        "max": 788
+      }
+    }
+  },
+  "new": {
+    "n": 24,
+    "results": {
+      "selected": 14,
+      "refused": 10
+    },
+    "per_form": [
+      "selected",
+      "selected",
+      "refused",
+      "selected",
+      "selected",
+      "refused",
+      "refused",
+      "selected",
+      "refused",
+      "selected",
+      "selected",
+      "refused",
+      "selected",
+      "selected",
+      "refused",
+      "clicked_without_visual_confirmation",
+      "refused",
+      "refused",
+      "selected",
+      "refused",
+      "selected",
+      "selected",
+      "refused",
+      "selected"
+    ],
+    "requests": 13,
+    "clicks": 14,
+    "confirmed": 13,
+    "refusal_stages": {
+      "review": 6,
+      "preview": 2,
+      "initial": 2
+    },
+    "buttons": {
+      "physical_left_released_after_click": 14,
+      "wm_lbuttonup_seen": 0
+    },
+    "setup_frames_skipped_before_clicks": 2,
+    "duration_ms": {
+      "preview_ocr_ms": {
+        "n": 14,
+        "median": 125.0,
+        "max": 172
+      },
+      "preview_ms": {
+        "n": 14,
+        "median": 247.0,
+        "max": 328
+      },
+      "verify_ocr_ms": {
+        "n": 14,
+        "median": 476.5,
+        "max": 641
+      },
+      "verified_ms": {
+        "n": 14,
+        "median": 919.5,
+        "max": 1207
+      },
+      "completion_ms": {
+        "n": 14,
+        "median": 1472.5,
+        "max": 1755
+      },
+      "action_ms": {
+        "n": 14,
+        "median": 550.0,
+        "max": 638
+      }
+    },
+    "complete_triples": 0,
+    "refusal_diagnostics_offline": {
+      "identifier_missing_in_preview": 2,
+      "merged_numeric_columns_privacy_veto": 2,
+      "compact_reread_veto": 6
+    },
+    "unconfirmed_visual_diagnostic": "Vertical dotted focus mark on white margin of the leftmost date. One correct selection could not be acknowledged by the client."
+  },
+  "setup_windows_with_early_frames": 10,
+  "first_attempts": [
+    {
+      "job": "https://github.com/Nopass0/shiro/actions/runs/52619578818/job/162830383125",
+      "five_windows_completed": 0,
+      "first_click_selected": true,
+      "physical_release_checked": false,
+      "failure": "No WM_LBUTTONUP observed in ListView subclass"
+    },
+    {
+      "job": "https://github.com/Nopass0/shiro/actions/runs/52622449126/job/162840146018",
+      "five_windows_completed": 2,
+      "chain_windows_completed": 3,
+      "confirmed": 5,
+      "physical_release_checked": true,
+      "failure": "First capture before window border transition completed, then pixels moved by (3,26). Aborted before another approval."
+    }
+  ]
+}
