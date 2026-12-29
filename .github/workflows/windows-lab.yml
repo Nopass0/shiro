@@ -59,6 +59,9 @@ jobs:
       - name: Drive one local, synthetic office exercise in a clean Edge profile
         if: always()
         run: python -B -u -m integrations.office --browser edge --typo --seed 576983278 --delay 220 --record --out staging/office
+      - name: Try a different case and window size in Edge
+        if: always()
+        run: python -B -u -m integrations.office --browser edge --theme indigo --layout right --width 1430 --height 834 --seed 21407081 --delay 240 --record --out staging/office
       - name: Save generated evidence only
         if: always()
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
@@ -68,6 +71,7 @@ jobs:
             staging/office/**/*.png
             staging/office/**/*.json
             staging/office/**/*.jsonl
+            staging/office/**/*.html
             staging/office/**/*.xlsx
             staging/office/**/*.eml
           if-no-files-found: warn

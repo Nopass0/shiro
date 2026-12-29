@@ -174,13 +174,19 @@ def compact_lines(screen, gray, regular, limit):
             & (widths <= heights * 2.75)
         )
         glyphs[0] = False
-        joined = cv2.dilate(glyphs.astype(np.uint8)[labels], np.ones((3, 9), np.uint8))
+        # Join adjacent rows of ink across a word space even when the last
+        # letter and the next digit only touch diagonally after dilation.
+        # A radius of four split the 8 px ALPHA / 117 gap in OpenCV 4.12.
+        radius = 5
+        joined = cv2.dilate(
+            glyphs.astype(np.uint8)[labels], np.ones((3, 2 * radius + 1), np.uint8)
+        )
         contours, _ = cv2.findContours(
             joined, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE
         )
         for contour in contours:
             x, y, width, height = cv2.boundingRect(contour)
-            l, r = x + 4, x + width - 4
+            l, r = x + radius, x + width - radius
             if not (8 <= height <= 19 and 13 <= r - l < height * 13):
                 continue
             if x == 0 or y == 0 or x + width >= w or y + height >= h:

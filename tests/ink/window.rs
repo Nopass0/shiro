@@ -12,7 +12,6 @@ use windows::{
     Win32::{
         Foundation::{COLORREF, HWND, LPARAM, LRESULT, POINT, RECT, WPARAM},
         Graphics::Gdi::*,
-        Storage::Xps::{PrintWindow, PRINT_WINDOW_FLAGS},
         System::{
             LibraryLoader::GetModuleHandleW,
             Threading::{GetCurrentProcess, GetGuiResources, GR_GDIOBJECTS},
@@ -102,6 +101,7 @@ fn fixture() {
         )
         .unwrap();
         let _ = SetForegroundWindow(h);
+        let _ = UpdateWindow(h);
         assert_ne!(SetTimer(Some(h), 1, 18000, None), 0);
         let mut m = MSG::default();
         while GetMessageW(&mut m, None, 0, 0).0 > 0 {
@@ -132,21 +132,38 @@ unsafe fn belongs(h: HWND, id: u32) -> bool {
     pid == id
 }
 
-// The only readback target is the child window created above.
-unsafe fn pixels(h: HWND, child: u32) -> Vec<u8> {
-    assert!(belongs(h, child));
-    let dc = CreateCompatibleDC(None);
-    let bitmap = CreateBitmap(512, 320, 1, 32, None);
-    let old = SelectObject(dc, bitmap.into());
-    let ok = PrintWindow(h, dc, PRINT_WINDOW_FLAGS(2));
-    let _ = GdiFlush();
-    let mut data = vec![0u8; 512 * 320 * 4];
-    let _ = SelectObject(dc, old);
-    let bytes = GetBitmapBits(bitmap, data.len() as i32, data.as_mut_ptr().cast());
-    let _ = DeleteObject(bitmap.into());
-    let _ = DeleteDC(dc);
-    assert!(ok.as_bool() && bytes == data.len() as i32 && data.contains(&0xec));
-    data
+// Read the exact same top-down RGB DIB as the native screen reader.
+// A freshly created popup can be in the foreground before its first paint.
+unsafe fn pixels(win: &crate::Target, child: u32) -> Vec<u8> {
+    assert!(belongs(HWND(win.handle as _), child));
+    let until = Instant::now() + Duration::from_secs(2);
+    loop {
+        let attempt = desktop::fixture_pixels(win);
+        if let Ok(ref rgb) = attempt {
+            assert_eq!(rgb.dimensions(), (512, 320));
+            // Check the entire swatch, not a single (possibly unrelated) byte.
+            let count = rgb
+                .pixels()
+                .filter(|p| {
+                    p.0.iter()
+                        .zip([0xac, 0xd6, 0xec])
+                        .all(|(&x, y)| x.abs_diff(y) <= 4)
+                })
+                .count();
+            if count > 512 * 320 * 9 / 10 {
+                return rgb.as_raw().clone();
+            }
+            if Instant::now() >= until {
+                panic!(
+                    "expected light blue in 90% of fixture. got {count} and sample {:?}",
+                    rgb.get_pixel(42, 42)
+                );
+            }
+        } else if Instant::now() >= until {
+            panic!("window capture failed: {:?}", attempt.err());
+        }
+        std::thread::sleep(Duration::from_millis(18));
+    }
 }
 
 #[test]
@@ -171,7 +188,7 @@ fn overlay_on_fixture() {
         let win = desktop::foreground().unwrap();
         assert_eq!(win.pid, id);
         let h = HWND(win.handle as _);
-        let original = pixels(h, id);
+        let original = pixels(&win, id);
         let mut shot = super::tests::shot();
         shot.win = win;
         shot.pixels = Some(super::tests::picture(512, 320));
@@ -216,17 +233,17 @@ fn overlay_on_fixture() {
         );
         let difference = |actual: &[u8]| {
             actual
-                .chunks_exact(4)
-                .zip(original.chunks_exact(4))
-                .filter(|(a, b)| a[..3] != b[..3])
+                .chunks_exact(3)
+                .zip(original.chunks_exact(3))
+                .filter(|(a, b)| a != b)
                 .count()
         };
-        let during = difference(&pixels(h, id));
+        let during = difference(&pixels(&shot.win, id));
         eprintln!("Pixels changed before the capture barrier: {during}");
         with_hidden(|| {
             assert!(overlay().is_none());
             assert!(show(&shot, &marks, 500).is_err());
-            let after = difference(&pixels(h, id));
+            let after = difference(&pixels(&shot.win, id));
             eprintln!("Pixels changed after the capture barrier: {after}");
             assert_eq!(after, 0);
             Ok(())

@@ -307,6 +307,11 @@ unsafe extern "system" fn child(h: HWND, l: LPARAM) -> BOOL {
 fn capture(t: &Target) -> Result<image::RgbImage, String> {
     crate::ink::with_hidden(|| capture_unmarked(t, false))
 }
+#[cfg(test)]
+pub(crate) fn fixture_pixels(t: &Target) -> Result<image::RgbImage, String> {
+    capture_unmarked(t, true)
+}
+
 fn capture_unmarked(t: &Target, feed: bool) -> Result<image::RgbImage, String> {
     // Print the selected HWND into a private DIB. Never take a desktop crop
     // containing unrelated windows. Blank images are treated as unavailable.
@@ -366,7 +371,9 @@ fn capture_unmarked(t: &Target, feed: bool) -> Result<image::RgbImage, String> {
         let m = w.max(h);
         if feed {
             // Constrain both portrait and landscape streams without upscaling.
-            let scale = (2_073_600. / f64::from(w * h)).sqrt().min(3840. / f64::from(m));
+            let scale = (2_073_600. / f64::from(w * h))
+                .sqrt()
+                .min(3840. / f64::from(m));
             return Ok(if scale < 1. {
                 image::imageops::resize(
                     &src,
