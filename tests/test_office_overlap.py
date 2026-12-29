@@ -5,6 +5,7 @@ from decimal import Decimal
 
 import pytest
 
+from bench import office_overlap_reference as baseline
 from bench.office_overlap import adaptive, naive, packed
 from bench.office_overlap_pipeline import (
     amount,
@@ -13,6 +14,7 @@ from bench.office_overlap_pipeline import (
     inputs,
     selective,
 )
+from integrations.office import matching
 from integrations.office.matching import read_weights, suggest
 from integrations.office.reconcile import quantity
 from integrations.office.totals import Invalid
@@ -44,6 +46,7 @@ def test_different_shapes_and_multiplicities(a, b):
     expected = naive(left, right)
     assert packed(left, right) == expected
     assert adaptive(left, right) == expected
+    assert matching.overlaps(left, right) == expected
     if left and right:
         assert [
             list(row) for row in zip(*adaptive(right, left), strict=True)
@@ -130,3 +133,47 @@ def test_amount_path_matches_original(value):
     except Invalid:
         reference = None
     assert amount(value) == reference
+    assert matching._amount(value, quantity) == reference
+
+
+@pytest.mark.parametrize("columns", [8, 9, 16, 40])
+def test_bounded_index_no_carry_or_missing_columns(columns):
+    size = 4094
+    source = {f"№{j:05d}": j for j in range(size)}
+    empty = {}
+    right = [source] * columns + [empty] * (40 - columns)
+    left = [source] * 40
+    blocks = list(matching._blocks(right))
+    assert all(0 < sum(map(len, b)) <= matching.INDEX_LIMIT for b in blocks)
+    result = [[size] * columns + [0] * (40 - columns)] * 40
+    assert matching.overlaps(left, right) == result
+    assert matching.overlaps(right, left) == [
+        list(c) for c in zip(*result, strict=True)
+    ]
+
+
+def test_application_reference_agreement_after_forcing_boundaries(monkeypatch):
+    # Одна или две колонки в блоке. Проверяем показатели, порядок и оба направления.
+    monkeypatch.setattr(matching, "INDEX_LIMIT", 250)
+    a, b = [table for table, _ in inputs(193, 11, "random", 121993)]
+    model = read_weights()
+    for left, right in ((a, b), (b, a)):
+        first = matching.profile(left)
+        second = matching.profile(right)
+        for keys in (None, (0, 0)):
+            call = (left, right, first, second, keys)
+            assert list(matching.candidates(*call)) == list(baseline.candidates(*call))
+        assert matching.aligned(left, right, first[0], second[0]) == baseline.aligned(
+            left, right, first[0], second[0]
+        )
+        assert suggest(left, right, model) == baseline.suggest(left, right, model)
+
+
+def test_oversize_single_dictionary_skips_packing(monkeypatch):
+    monkeypatch.setattr(matching, "INDEX_LIMIT", 120)
+    monkeypatch.setattr(
+        matching, "_count_block", lambda *_: pytest.fail("Вышли за предел")
+    )
+    a = [dict.fromkeys(range(121))] * 7
+    b = [dict.fromkeys(range(119))] * 6
+    assert matching.overlaps(a, b) == [[119] * 6] * 7

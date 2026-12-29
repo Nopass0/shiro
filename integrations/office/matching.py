@@ -20,6 +20,9 @@ WIDTH = 12
 VERSION = 1
 NFEATURES = 44
 MAX_EXAMPLES = 256
+# Сумма длин словарей в одном временном индексе, включая повторные ключи.
+# Индекс ссылается на готовые строки профиля и не хранится между запросами.
+INDEX_LIMIT = 32_768
 MISSING = "Не удалось однозначно подобрать поля. Выбери их вручную."
 
 
@@ -94,36 +97,86 @@ def profile(table):
     return result
 
 
-def aligned(left, right, a, b):
+def _amount(value, quantity):
+    # Подмножество AMOUNT из totals. Без единиц, знака, пробелов и округления.
+    if type(value) is str and len(value) <= 13 and value.isascii() and value.isdigit():
+        return int(value) * 100
+    try:
+        return quantity(value)[0]
+    except Invalid:
+        return None
+
+
+def aligned(left, right, a, b, *, fields=None):
     from .reconcile import quantity
 
     # Сопоставляем по тексту ключа с учётом регистра. Только однозначные пары.
-    shared = [
-        (a.unique[k], b.unique[k]) for k in sorted(a.unique.keys() & b.unique.keys())
-    ]
+    shared = sorted(a.unique.keys() & b.unique.keys())
     shared = [shared[i] for i in indices(len(shared))]
     rows = []
-    for table, side in [(left, 0), (right, 1)]:
-        target = []
-        for j in range(len(table.headers)):
-            values = []
-            for s in shared:
-                try:
-                    v = quantity(table.rows[s[side]][j])[0]
-                except Invalid:
-                    v = None
-                values.append(v)
-            target.append(values)
+    for side, (table, label) in enumerate(((left, a), (right, b))):
+        selected = [table.rows[label.unique[k]] for k in shared]
+        target = [[] for _ in table.headers]
+        for j in range(len(table.headers)) if fields is None else fields[side]:
+            target[j] = [_amount(row[j], quantity) for row in selected]
         rows.append(target)
     return rows
 
 
-def features(a, b, series=None):
+def _blocks(columns):
+    """Ни один индекс не содержит больше INDEX_LIMIT ссылок на ключи."""
+    start = total = 0
+    for j, values in enumerate(columns):
+        if total + len(values) > INDEX_LIMIT:
+            yield columns[start:j]
+            start = j
+            total = 0
+        total += len(values)
+    if start < len(columns):
+        yield columns[start:]
+
+
+def _count_block(result, left, block, step):
+    # Разряд j равен |left[i] ∩ block[j]|. Переноса нет, так как
+    # 2**step строго больше максимального размера левого множества.
+    code = {}
+    for j, values in enumerate(block):
+        bit = 1 << (step * j)
+        for key in values:
+            if key in code:
+                code[key] += bit
+            else:
+                code[key] = bit
+    mask = (1 << step) - 1
+    for source, out in zip(left, result, strict=True):
+        number = sum(filter(None, map(code.get, source)))
+        out.extend((number >> (step * j)) & mask for j in range(len(block)))
+
+
+def overlaps(left, right):
+    """Число общих значений для каждой пары столбцов с готовыми профилями."""
+    if not left or not right:
+        return [[] for _ in left]
+    a, b = max(map(len, left)), max(map(len, right))
+    if min(len(left), len(right)) < 6 or min(a, b) < 96 or max(a, b) > INDEX_LIMIT:
+        return [[len(x.keys() & y.keys()) for y in right] for x in left]
+    transpose = sum(map(len, left)) < sum(map(len, right))
+    if transpose:
+        left, right, a = right, left, b
+    result = [[] for _ in left]
+    for block in _blocks(right):
+        _count_block(result, left, block, a.bit_length())
+    if transpose:
+        return [list(row) for row in zip(*result, strict=True)]
+    return result
+
+
+def features(a, b, series=None, *, overlap=None):
     """Признаки не меняются при перестановке входных файлов."""
-    joint = a.unique.keys() & b.unique.keys()
     largest = max(len(a.unique), len(b.unique))
     smallest = min(len(a.unique), len(b.unique))
-    overlap = len(joint)
+    if overlap is None:
+        overlap = len(a.unique.keys() & b.unique.keys())
     rates = tuple(min(x, y) for x, y in zip(a.rates, b.rates, strict=True))
     ends = tuple(max(x, y) for x, y in zip(a.rates, b.rates, strict=True))
     match = 0
@@ -154,28 +207,36 @@ def features(a, b, series=None):
 
 
 def candidates(left, right, a, b, keys=None):
-    series = aligned(left, right, a[keys[0]], b[keys[1]]) if keys else None
+    def include(side, i, x):
+        if keys is None:
+            return x.rates[0] >= 0.5
+        return i != keys[side] and x.unit is not None and x.rates[3] >= 0.8
+
+    fields = [
+        [i for i, x in enumerate(group) if include(side, i, x)]
+        for side, group in enumerate((a, b))
+    ]
+    if not all(fields):
+        return
+    counts = overlaps(
+        [a[i].unique for i in fields[0]], [b[j].unique for j in fields[1]]
+    )
+    series = (
+        aligned(left, right, a[keys[0]], b[keys[1]], fields=fields) if keys else None
+    )
     options = []
-    for i, x in enumerate(a):
-        for j, y in enumerate(b):
+    for i, row in zip(fields[0], counts, strict=True):
+        x = a[i]
+        for j, n in zip(fields[1], row, strict=True):
+            y = b[j]
             if keys:
-                if i == keys[0] or j == keys[1] or x.unit is None or y.unit is None:
-                    continue
                 if x.unit and y.unit and x.unit != y.unit:
                     continue
-                if min(x.rates[3], y.rates[3]) < 0.8:
-                    continue
-            else:
-                if (
-                    min(x.rates[0], y.rates[0]) < 0.5
-                    or not x.unique.keys() & y.unique.keys()
-                ):
-                    continue
-            data = None if series is None else (series[0][i], series[1][j])
-            vector = features(x, y, data)
-            if keys and (vector[-2] < 0.375 or vector[-1] < 0.7):
+            elif n < 3 or n / max(len(x.unique), len(y.unique), 1) < 0.35:
                 continue
-            if not keys and (vector[-8] < 0.375 or vector[-10] < 0.35):
+            data = None if series is None else (series[0][i], series[1][j])
+            vector = features(x, y, data, overlap=n)
+            if keys and (vector[-2] < 0.375 or vector[-1] < 0.7):
                 continue
             options.append(((i, j), vector))
     if not options:

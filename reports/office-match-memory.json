@@ -1,0 +1,559 @@
+{
+  "seed": 993024,
+  "reference": "0426c04",
+  "python": "3.12.14",
+  "weights": "8210256cd4f43d07eea9c3b1fb9aab94ed6dbe624e4ec2762556c413fd60b1b5",
+  "index_entries": 32768,
+  "timings": [
+    {
+      "rows": 20,
+      "columns": 4,
+      "shape": "random",
+      "bytes": [
+        510,
+        510
+      ],
+      "vectors": 11,
+      "choice": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "cpu_ms": {
+        "baseline": [
+          2.906,
+          2.756,
+          2.748,
+          2.858,
+          2.942,
+          2.99
+        ],
+        "current": [
+          2.248,
+          2.173,
+          2.167,
+          2.306,
+          2.312,
+          2.405
+        ]
+      },
+      "median_cpu_ms": {
+        "baseline": 2.882,
+        "current": 2.277
+      },
+      "factor": 1.266
+    },
+    {
+      "rows": 20,
+      "columns": 4,
+      "shape": "copies",
+      "bytes": [
+        510,
+        510
+      ],
+      "vectors": 11,
+      "choice": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "cpu_ms": {
+        "baseline": [
+          2.618,
+          2.506,
+          2.532,
+          2.6,
+          2.382,
+          2.413
+        ],
+        "current": [
+          1.875,
+          1.896,
+          1.956,
+          1.925,
+          1.783,
+          1.969
+        ]
+      },
+      "median_cpu_ms": {
+        "baseline": 2.519,
+        "current": 1.91
+      },
+      "factor": 1.319
+    },
+    {
+      "rows": 20,
+      "columns": 4,
+      "shape": "none",
+      "bytes": [
+        590,
+        590
+      ],
+      "vectors": 11,
+      "choice": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "cpu_ms": {
+        "baseline": [
+          2.746,
+          2.708,
+          2.75,
+          2.823,
+          2.715,
+          3.003
+        ],
+        "current": [
+          2.196,
+          2.048,
+          2.137,
+          2.189,
+          2.383,
+          2.303
+        ]
+      },
+      "median_cpu_ms": {
+        "baseline": 2.748,
+        "current": 2.192
+      },
+      "factor": 1.254
+    },
+    {
+      "rows": 20,
+      "columns": 4,
+      "shape": "dates",
+      "bytes": [
+        710,
+        710
+      ],
+      "vectors": 7,
+      "choice": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "cpu_ms": {
+        "baseline": [
+          2.697,
+          2.518,
+          2.589,
+          2.557,
+          2.57,
+          2.589
+        ],
+        "current": [
+          2.031,
+          1.818,
+          1.859,
+          1.853,
+          1.879,
+          1.869
+        ]
+      },
+      "median_cpu_ms": {
+        "baseline": 2.579,
+        "current": 1.864
+      },
+      "factor": 1.384
+    },
+    {
+      "rows": 500,
+      "columns": 12,
+      "shape": "random",
+      "bytes": [
+        36119,
+        36119
+      ],
+      "vectors": 123,
+      "choice": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "cpu_ms": {
+        "baseline": [
+          102.729,
+          99.059,
+          101.535,
+          100.931,
+          100.761,
+          99.335
+        ],
+        "current": [
+          69.259,
+          67.802,
+          69.299,
+          68.766,
+          69.255,
+          69.405
+        ]
+      },
+      "median_cpu_ms": {
+        "baseline": 100.846,
+        "current": 69.257
+      },
+      "factor": 1.456
+    },
+    {
+      "rows": 500,
+      "columns": 12,
+      "shape": "copies",
+      "bytes": [
+        36119,
+        36119
+      ],
+      "vectors": 123,
+      "choice": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "cpu_ms": {
+        "baseline": [
+          56.424,
+          68.105,
+          68.874,
+          67.945,
+          66.337,
+          68.68
+        ],
+        "current": [
+          43.364,
+          43.23,
+          43.468,
+          43.304,
+          41.474,
+          41.965
+        ]
+      },
+      "median_cpu_ms": {
+        "baseline": 68.025,
+        "current": 43.267
+      },
+      "factor": 1.572
+    },
+    {
+      "rows": 500,
+      "columns": 12,
+      "shape": "none",
+      "bytes": [
+        46119,
+        46119
+      ],
+      "vectors": 123,
+      "choice": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "cpu_ms": {
+        "baseline": [
+          106.574,
+          94.408,
+          94.929,
+          104.379,
+          104.169,
+          103.0
+        ],
+        "current": [
+          72.344,
+          72.447,
+          72.523,
+          73.239,
+          71.509,
+          71.666
+        ]
+      },
+      "median_cpu_ms": {
+        "baseline": 103.584,
+        "current": 72.395
+      },
+      "factor": 1.431
+    },
+    {
+      "rows": 500,
+      "columns": 12,
+      "shape": "dates",
+      "bytes": [
+        61119,
+        61119
+      ],
+      "vectors": 3,
+      "choice": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "cpu_ms": {
+        "baseline": [
+          69.178,
+          70.793,
+          76.224,
+          76.474,
+          76.806,
+          76.467
+        ],
+        "current": [
+          47.654,
+          45.761,
+          45.171,
+          45.163,
+          42.756,
+          44.45
+        ]
+      },
+      "median_cpu_ms": {
+        "baseline": 76.346,
+        "current": 45.167
+      },
+      "factor": 1.69
+    },
+    {
+      "rows": 2300,
+      "columns": 40,
+      "shape": "random",
+      "bytes": [
+        554354,
+        554354
+      ],
+      "vectors": 1523,
+      "choice": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "cpu_ms": {
+        "baseline": [
+          1173.246,
+          1706.014,
+          1808.829,
+          1894.438,
+          1423.989,
+          1757.538
+        ],
+        "current": [
+          592.521,
+          1026.181,
+          970.314,
+          617.1,
+          919.062,
+          616.153
+        ]
+      },
+      "median_cpu_ms": {
+        "baseline": 1731.776,
+        "current": 768.081
+      },
+      "factor": 2.255
+    },
+    {
+      "rows": 2300,
+      "columns": 40,
+      "shape": "copies",
+      "bytes": [
+        554354,
+        554354
+      ],
+      "vectors": 1523,
+      "choice": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "cpu_ms": {
+        "baseline": [
+          1246.823,
+          1268.403,
+          964.88,
+          1454.395,
+          1117.202,
+          1062.079
+        ],
+        "current": [
+          312.162,
+          405.61,
+          328.344,
+          320.571,
+          553.231,
+          334.564
+        ]
+      },
+      "median_cpu_ms": {
+        "baseline": 1182.013,
+        "current": 331.454
+      },
+      "factor": 3.566
+    },
+    {
+      "rows": 2300,
+      "columns": 40,
+      "shape": "none",
+      "bytes": [
+        729154,
+        729154
+      ],
+      "vectors": 1523,
+      "choice": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "cpu_ms": {
+        "baseline": [
+          1425.001,
+          1259.28,
+          1000.286,
+          980.334,
+          1922.565,
+          1905.206
+        ],
+        "current": [
+          1022.376,
+          680.27,
+          879.34,
+          535.637,
+          597.74,
+          564.38
+        ]
+      },
+      "median_cpu_ms": {
+        "baseline": 1342.14,
+        "current": 639.005
+      },
+      "factor": 2.1
+    },
+    {
+      "rows": 2300,
+      "columns": 40,
+      "shape": "dates",
+      "bytes": [
+        991354,
+        991354
+      ],
+      "vectors": 3,
+      "choice": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "cpu_ms": {
+        "baseline": [
+          326.566,
+          338.221,
+          340.902,
+          336.06,
+          446.986,
+          359.332
+        ],
+        "current": [
+          1060.356,
+          203.525,
+          214.034,
+          222.38,
+          1156.832,
+          207.489
+        ]
+      },
+      "median_cpu_ms": {
+        "baseline": 339.562,
+        "current": 218.207
+      },
+      "factor": 1.556
+    }
+  ],
+  "memory": [
+    {
+      "shape": "disjoint",
+      "rows": 4094,
+      "columns": 40,
+      "peak_bytes": 1393340,
+      "reference_peak_bytes": 15936
+    },
+    {
+      "shape": "mixed",
+      "rows": 4094,
+      "columns": 40,
+      "peak_bytes": 1543964,
+      "reference_peak_bytes": 183892
+    },
+    {
+      "shape": "copies",
+      "rows": 4094,
+      "columns": 40,
+      "peak_bytes": 331364,
+      "reference_peak_bytes": 224548
+    },
+    {
+      "shape": "unique",
+      "rows": 4094,
+      "columns": 40,
+      "peak_bytes": 1474868,
+      "reference_peak_bytes": 26176
+    }
+  ],
+  "checked_pairs": 1600,
+  "vectors": 15632,
+  "choices": 1100,
+  "abstentions": 500
+}

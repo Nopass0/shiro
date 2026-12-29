@@ -36,13 +36,23 @@ def plot(report, output):
     if [t["shape"] for t in cases] != list(NAMES):
         raise ValueError("Требуются все четыре контрольных замера")
     tests = data["checked_pairs"]
-    vectors = data["matching_key_vectors"] + data["matching_value_vectors"]
+    integrated = "index_entries" in data
+    if integrated:
+        vectors = data["vectors"]
+        before, after = "baseline", "current"
+        repeats = len(cases[0]["cpu_ms"]["current"])
+    else:
+        vectors = data["matching_key_vectors"] + data["matching_value_vectors"]
+        before, after = "suggest", "selective"
+        repeats = data["repeats"]
     im = Image.new("RGB", (WIDTH, HEIGHT), NIGHT)
     d = ImageDraw.Draw(im)
     put(
         d,
         (55, 45),
-        "SHIRO     /     ЛАБОРАТОРИЯ     /     ПОДБОР ПОЛЕЙ",
+        "SHIRO     /     ПРОВЕРКА КЛИЕНТА     /     ПОДБОР ПОЛЕЙ"
+        if integrated
+        else "SHIRO     /     ЛАБОРАТОРИЯ     /     ПОДБОР ПОЛЕЙ",
         20,
         MINT,
         True,
@@ -56,27 +66,31 @@ def plot(report, output):
         MUTE,
     )
     for x, text, color in [
-        (410, "Текущий алгоритм", LILAC),
-        (730, "Упаковка счётчиков и выборочное чтение", MINT),
+        (410, "Версия 0426c04" if integrated else "Текущий алгоритм", LILAC),
+        (
+            730,
+            "Новый алгоритм с лимитом памяти"
+            if integrated
+            else "Упаковка счётчиков и выборочное чтение",
+            MINT,
+        ),
     ]:
         d.rounded_rectangle((x, 242, x + 27, 254), 5, color)
         put(d, (x + 44, 236), text, 21, color, True)
     put(d, (55, 236), "ДОПОЛНИТЕЛЬНЫЕ ПОЛЯ", 18, MUTE, True)
     put(d, (1370, 236), "УСКОРЕНИЕ", 18, MUTE, True)
-    longest = max(
-        max(t["median_cpu_ms"][k] for k in ("suggest", "selective")) for t in cases
-    )
+    longest = max(max(t["median_cpu_ms"][k] for k in (before, after)) for t in cases)
     for idx, t in enumerate(cases):
         y = 292 + idx * 100
         d.line((55, y - 15, 1545, y - 15), fill="#26334a", width=2)
         put(d, (55, y + 15), NAMES[t["shape"]], 26, WHITE, True)
-        for j, (kind, color) in enumerate((("suggest", LILAC), ("selective", MINT))):
+        for j, (kind, color) in enumerate(((before, LILAC), (after, MINT))):
             ms = t["median_cpu_ms"][kind]
             x2 = 410 + round(790 * ms / longest)
             yr = y + 6 + 30 * j
             d.rounded_rectangle((410, yr, x2, yr + 16), 4, color)
             put(d, (x2 + 16, yr - 2), count(round(ms)) + " мс", 20, color, True)
-        ratio = t["selective_factor"]
+        ratio = t["factor" if integrated else "selective_factor"]
         put(
             d,
             (1370, y + 10),
@@ -89,7 +103,7 @@ def plot(report, output):
     put(
         d,
         (82, 717),
-        f"Совпали {count(vectors)} векторов признаков и решения на {count(tests)} парах таблиц.",
+        f"Совпали все значения признаков ({count(vectors)} наборов) и решения на {count(tests)} парах таблиц.",
         27,
         WHITE,
         True,
@@ -97,14 +111,16 @@ def plot(report, output):
     put(
         d,
         (55, 806),
-        f"Linux  •  одно ядро AMD EPYC 9V74  •  медиана из {data['repeats']} замеров времени CPU  •  синтетические таблицы",
+        f"Linux  •  одно ядро AMD EPYC 9V74  •  медиана из {repeats} замеров времени CPU  •  синтетические таблицы",
         20,
         MUTE,
     )
     put(
         d,
         (55, 845),
-        "Время чтения файлов, запуска Python и отрисовки не включено. Оптимизация проверена отдельно от сборки.",
+        "Профили, пересечения, обе сети и проверка результата. Чтение файлов, запуск Python и отрисовка не включены."
+        if integrated
+        else "Время чтения файлов, запуска Python и отрисовки не включено. Оптимизация проверена отдельно от сборки.",
         20,
         MUTE,
     )

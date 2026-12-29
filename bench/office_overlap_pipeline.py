@@ -13,16 +13,14 @@ from dataclasses import replace
 from pathlib import Path
 
 from bench.office_overlap import adaptive
+from bench.office_overlap_reference import aligned, candidates, suggest
 from integrations.office.matching import (
     WEIGHTS,
-    aligned,
-    candidates,
     choose,
     features,
     indices,
     profile,
     read_weights,
-    suggest,
 )
 from integrations.office.reconcile import load, quantity
 from integrations.office.totals import Invalid
