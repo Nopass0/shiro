@@ -111,7 +111,7 @@ jobs:
           name: office-numbers
           path: |
             staging/office-numbers/*.png
-            staging/office-numbers/checked.json
+            staging/office-numbers/*checked.json
           if-no-files-found: error
           retention-days: 5
       - name: Scroll the desktop client's 33-column form and compare the draft to the workbook
@@ -148,6 +148,21 @@ jobs:
             staging/office-counts/*.png
             staging/office-counts/result.json
             staging/office-counts/worker.txt
+          if-no-files-found: error
+          retention-days: 5
+      - name: Compare quantities on independently sampled Win32 forms
+        if: always() && steps.python.outcome == 'success'
+        run: |
+          & .\.venv\Scripts\python.exe -B -m bench.office_counts_native --out staging/office-counts-fresh --seed 581293747
+      - name: Save the independent quantity challenge
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: office-counts-fresh
+          path: |
+            staging/office-counts-fresh/*.png
+            staging/office-counts-fresh/result.json
+            staging/office-counts-fresh/worker.txt
           if-no-files-found: error
           retention-days: 5
       - name: Select checkboxes in moving Win32 forms and recheck after a reset
