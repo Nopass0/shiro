@@ -212,8 +212,10 @@ class Front:
 
 
 class Decoder:
-    def __init__(self, listener, notify):
+    def __init__(self, listener, notify, ear=None):
         self.net = listener
+        self.race = 0
+        self.ear = ear
         self.notify = notify
         self.serial = None
         self.prev = ""
@@ -224,6 +226,9 @@ class Decoder:
             self.serial = serial
             self.prev = ""
             self.net.reset()
+            self.race = x if mode == "start" and type(x) is int and x > 0 else 0
+            if self.race and self.ear is not None:
+                self.net.turn_scores = []
             return
         if serial != self.serial:
             return
@@ -284,14 +289,23 @@ class Decoder:
         elif overlong:
             self.notify({"event": "incomplete", "id": serial, "text": text[:512]})
         elif text and len(text) > 1 and any(len(w) >= 2 for w in text.split()):
-            self.notify(
-                {
-                    "event": "heard",
-                    "id": serial,
-                    "text": text[:1300],
-                    "code": key if key and clean(text) == WORDS[key] else 0,
-                }
-            )
+            result = {
+                "event": "heard",
+                "id": serial,
+                "text": text[:1300],
+                "code": key if key and clean(text) == WORDS[key] else 0,
+            }
+            if self.race:
+                result["race"] = self.race
+                if self.ear is not None and self.net.turn_scores and not key:
+                    from .race_gate import verify
+
+                    vote = verify(
+                        self.ear, clean(text), np.concatenate(self.net.turn_scores)
+                    )
+                    if vote is not None:
+                        result["race_vote"] = vote
+            self.notify(result)
         else:
             self.notify({"event": "ended", "id": serial})
         self.serial = None

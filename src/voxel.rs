@@ -141,6 +141,37 @@ impl Voxel {
         self.flight
             .get_or_insert_with(|| Box::new(Flight::new(START)))
     }
+    pub fn active_race(&self) -> u64 {
+        if !self.race {
+            return 0;
+        }
+        self.track.as_ref().map_or(0, |t| t.active_session())
+    }
+    pub fn race_context(&self) -> Option<[u32; 6]> {
+        (self.active_race() != 0).then(|| self.track.as_ref().unwrap().context())
+    }
+    pub fn race_assessment(&self) -> Option<&'static str> {
+        if !self.race {
+            return None;
+        }
+        self.track.as_ref()?.assessment()
+    }
+    #[cfg(test)]
+    pub fn test_race_options(&mut self, delay: usize, economy: bool) {
+        self.select_race();
+        self.arena().test_options(delay, economy);
+    }
+    #[cfg(test)]
+    pub fn test_race_sampler(&mut self, enable: bool) -> Option<Vec<[f32; 3]>> {
+        std::mem::replace(
+            &mut self.arena().clock_samples,
+            enable.then(|| Vec::with_capacity(500)),
+        )
+    }
+    #[cfg(test)]
+    pub fn test_race_stats(&self) -> [u32; 6] {
+        self.track.as_ref().unwrap().diagnostics()
+    }
     pub fn active(&self) -> bool {
         if self.race {
             return self.track.as_ref().is_some_and(|t| t.active);
@@ -205,6 +236,69 @@ impl Voxel {
             "{state} Фонари — {points} из {LAMPS}. Попыток — {attempts}. Время — {:.1} с.",
             f.run.time
         )
+    }
+    // The speech verifier only votes for an enumerated, local race intent.
+    // Do not run its text through the generic request or desktop dispatcher.
+    pub fn answer_while_running(&mut self, words: &str, vote: Option<u64>) -> Option<String> {
+        if self.active_race() == 0 {
+            return None;
+        }
+        if pause_requested(words) || words.split_whitespace().any(|w| w == "не") {
+            return Some(self.arena().command(words));
+        }
+        if let Some(code) = vote {
+            let phrase = match code {
+                0 => "какой цвет",
+                1 => "сколько осталось",
+                2 => "сколько прыжков",
+                3 => "как успехи",
+                4 => "смени цвет",
+                5 => "теперь бирюзовые",
+                6 => "теперь янтарные",
+                7 => "чередуй цвета",
+                8 => "оставь цвет",
+                _ => return Some("Не уверена, что расслышала. Повторишь?".into()),
+            };
+            return Some(self.arena().command(phrase));
+        }
+        if let Some(reply) = self.arena().live_reply(words) {
+            return Some(reply);
+        }
+        if matches!(
+            words,
+            "как успехи"
+                | "статус"
+                | "результат"
+                | "счет"
+                | "что происходит"
+                | "что ты делаешь"
+                | "как дела на трассе"
+                | "продолжай"
+                | "продолжи"
+                | "дай управление"
+                | "веду я"
+                | "повтори"
+                | "заново"
+                | "сначала"
+                | "новая трасса"
+                | "новый маршрут"
+                | "играй сама"
+                | "построй мост"
+                | "вернись к полету"
+                | "запусти полет"
+        ) || Self::slalom_request(words)
+            || Self::bridge_request(words)
+        {
+            if matches!(words, "продолжай" | "продолжи" | "играй сама") {
+                return Some("Я уже бегу.".into());
+            }
+            return Some(self.command(if words == "сначала" {
+                "заново"
+            } else {
+                words
+            }));
+        }
+        None
     }
     pub fn command(&mut self, text: &str) -> String {
         let normalized = text.to_lowercase().replace('ё', "е").replace('\u{301}', "");
@@ -276,7 +370,12 @@ impl Voxel {
             f.pause();
         }
     }
+    #[cfg(test)]
     pub fn ui(&mut self, ui: &mut Ui) -> Option<String> {
+        self.ui_with_caption(ui, "")
+    }
+
+    pub fn ui_with_caption(&mut self, ui: &mut Ui, caption: &str) -> Option<String> {
         let mut choice = if self.race {
             2
         } else {
@@ -286,6 +385,10 @@ impl Voxel {
             ui.selectable_value(&mut choice, 0, "Полёт");
             ui.selectable_value(&mut choice, 1, "Мост к маяку");
             ui.selectable_value(&mut choice, 2, "Слалом");
+            if !caption.is_empty() && choice == 2 && ui.available_width() > 100. {
+                ui.add(egui::Label::new(RichText::new(caption).color(MINT).size(14.)).truncate())
+                    .on_hover_text(caption);
+            }
         });
         if choice == 2 {
             self.select_race();

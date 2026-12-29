@@ -18,6 +18,7 @@ mod local;
 mod motor;
 mod needle;
 mod pages;
+mod race_chat;
 mod reader;
 mod reflex;
 mod stop_key;
@@ -92,6 +93,10 @@ struct State {
     warning: String,
     partial: String,
     listening_turn: u64,
+    closed_turn: u64,
+    race_chat: race_chat::Lane,
+    #[cfg(test)]
+    lab_playout: bool,
     spoken: String,
     current: String,
     id: u64,
@@ -375,6 +380,7 @@ impl App {
         }
         if self.page == Page::Islands {
             self.voxel.stop();
+            self.leave_race_chat();
         }
         if self.state.series.is_some() || self.state.search.is_some() {
             self.stop();
@@ -666,16 +672,7 @@ impl eframe::App for App {
                                     if self.page == Page::Chess {
                                         self.chess.ui(ui)
                                     } else if self.page == Page::Islands {
-                                        let reply = self.voxel.ui(ui);
-                                        let event = self.voxel.take_event();
-                                        reply.or_else(|| {
-                                            event.filter(|_| {
-                                                self.state.practice_speak
-                                                    && !self.state.busy
-                                                    && !self.state.emitting
-                                                    && self.sound.queued() == 0
-                                            })
-                                        })
+                                        self.island_frame(ui)
                                     } else {
                                         self.reflex.ui(ui)
                                     }
@@ -690,6 +687,7 @@ impl eframe::App for App {
                 }
             });
         self.work_tick(ctx);
+        self.sync_race();
         self.idea_tick();
         self.refresh_stop_key();
     }

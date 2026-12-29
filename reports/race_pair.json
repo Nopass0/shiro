@@ -1,0 +1,119 @@
+{
+  "weights": "f47548fc00a451e2d0889a0866866431a8978b45b158b478c8490dff17d09c49",
+  "timing_percentiles": [
+    50,
+    95,
+    99,
+    100
+  ],
+  "sets": [
+    {
+      "source": "denis",
+      "tape": "5da0020865183b14e958b0ddf5933b8784461fec497e45c41f916acc115aa243",
+      "total": 300,
+      "eligible": 241,
+      "scored": 222,
+      "baseline_ms": [
+        14.2881,
+        44.6373,
+        74.5898,
+        137.857
+      ],
+      "trie_ms": [
+        0.9456,
+        2.894,
+        13.5884,
+        88.3507
+      ],
+      "median_speedup": 15.111,
+      "different_top": 0,
+      "feature_linf": 9.155e-05,
+      "different_votes": [],
+      "votes": [
+        "2a6dd2791ad923921542213219fe98bd381b21a1d57510794126fe0583d35849",
+        "2a6dd2791ad923921542213219fe98bd381b21a1d57510794126fe0583d35849"
+      ]
+    },
+    {
+      "source": "dmitri",
+      "tape": "6815ca96356b6a961e85950bd462ccd1e3b3218357c0e0f4680d505fcf5f9cd3",
+      "total": 300,
+      "eligible": 240,
+      "scored": 222,
+      "baseline_ms": [
+        13.3816,
+        39.4455,
+        102.3605,
+        255.5854
+      ],
+      "trie_ms": [
+        0.969,
+        2.9652,
+        21.7926,
+        24.7022
+      ],
+      "median_speedup": 13.81,
+      "different_top": 0,
+      "feature_linf": 4.578e-05,
+      "different_votes": [],
+      "votes": [
+        "455a61607dab7d473338b09189719305cd69753822a96f1ec7fff88d7f56b2ed",
+        "455a61607dab7d473338b09189719305cd69753822a96f1ec7fff88d7f56b2ed"
+      ]
+    },
+    {
+      "source": "natasha",
+      "tape": "1c99146b3c6b33b7fefdc11a9f4acb42c9fc397776e54b6d54267e883699aa1d",
+      "total": 300,
+      "eligible": 231,
+      "scored": 214,
+      "baseline_ms": [
+        13.3379,
+        44.7541,
+        67.4188,
+        90.2497
+      ],
+      "trie_ms": [
+        0.9528,
+        3.887,
+        9.4161,
+        37.4796
+      ],
+      "median_speedup": 13.999,
+      "different_top": 0,
+      "feature_linf": 0.00010681,
+      "different_votes": [],
+      "votes": [
+        "c0aced2443028096a9d2f0d7d5316699638ab29ecc79c00a51390f459b1d1d14",
+        "c0aced2443028096a9d2f0d7d5316699638ab29ecc79c00a51390f459b1d1d14"
+      ]
+    },
+    {
+      "source": "fleurs",
+      "tape": "a10e757ecc34f58329fd76f03bfec0376b29f602ec09eea1afd243b39b14c4f6",
+      "total": 300,
+      "eligible": 276,
+      "scored": 191,
+      "baseline_ms": [
+        17.113,
+        29.908,
+        74.9851,
+        131.7587
+      ],
+      "trie_ms": [
+        1.2428,
+        2.3612,
+        6.4085,
+        36.2619
+      ],
+      "median_speedup": 13.77,
+      "different_top": 0,
+      "feature_linf": 0.00010681,
+      "different_votes": [],
+      "votes": [
+        "5263250339d3961c91f0bb1150e95ff862f8cd6a4ca873bc8d274dbe86fd6ce7",
+        "5263250339d3961c91f0bb1150e95ff862f8cd6a4ca873bc8d274dbe86fd6ce7"
+      ]
+    }
+  ]
+}

@@ -27,6 +27,9 @@ class Listener:
         self.buffer = ""
         self.quiet = 0
         self.frames = 0
+        # Retain no waveform. At most twelve 300 ms blocks of log posterior
+        # rows (16.8 KB), only when the slalom requests this explicitly.
+        self.turn_scores = None
 
     def recognize(self, pcm):
         if len(pcm) != 4800:
@@ -42,6 +45,11 @@ class Listener:
             None,
             {"signal": x.astype(np.int32).reshape(1, 2400, 1), "state": self.state},
         )
+        if self.turn_scores is not None:
+            if self.frames < 12 and pred.shape == (1, 10, 35):
+                self.turn_scores.append(pred[0].copy())
+            else:
+                self.turn_scores = None
         for i in pred[0].argmax(-1).tolist():
             if i != self.prev and i != 34:
                 self.buffer += self.symbols[i]

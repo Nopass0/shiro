@@ -265,7 +265,7 @@ fn repaint_lagged_courses() {
 fn live_orders_use_the_next_gate_and_stop_discards_the_queue() {
     let mut v = Voxel::default();
     v.command("Ши́ро, запусти слалом");
-    assert_eq!(v.command("Ши́ро! Какой цвет?"), "Сейчас бирюзовые.");
+    assert_eq!(v.command("Ши́ро! Какой цвет?"), "Сейчас бирюзовые ворота.");
     assert!(v.command("Сколько ещё ворот?").contains("шесть"));
     let a = v.arena();
     a.step();

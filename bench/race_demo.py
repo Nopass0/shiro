@@ -1,0 +1,88 @@
+"""Build synthetic near-end speaker fixtures and an optional real CC BY stop signal.
+
+This does not script a single player decision, caption or reply. The only
+scheduled signals are what the user would say to an open microphone.
+"""
+
+import argparse
+import json
+from pathlib import Path
+
+import numpy as np
+
+from bench.race_speech import speaker, synth
+from bench.room import onset
+
+CASES = {
+    "race": [(624, "Какой цвет?"), (3232, "По очереди."), (6224, "Сколько осталось?")],
+    "stop": [(752, "Смени цвет."), (3856, "Сколько прыжков?"), (6128, "00.pcm")],
+    "talk": [
+        (736, "Что ты умеешь?"),
+        (3600, "Как успехи?"),
+        (6992, "Сколько ещё ворот?"),
+    ],
+    "ears": [(888, "10.pcm"), (2880, "Что слышишь?"), (6432, "Какие ворота?")],
+}
+
+
+def run(folder, models, online=False, name="denis", rate=1.0):
+    from hashlib import sha256
+
+    net = speaker(models, name, online)
+    folder.mkdir(exist_ok=True, parents=True)
+    for key, items in CASES.items():
+        t_ms = 14336 if key != "stop" else 9152
+        mic = np.zeros(16 * t_ms, "<i2")
+        marks = []
+        for ms, text in items:
+            if text.endswith(".pcm"):
+                x = np.fromfile(Path("runs/listening") / text, dtype="<i2")
+                if text == "10.pcm":
+                    from scipy.signal import resample_poly
+
+                    assert len(x) == 44100 * 5
+                    x = (
+                        resample_poly(x[:44100].astype(np.float32), 160, 441)
+                        .round()
+                        .astype("<i2")
+                    )
+                assert len(x) == 16000
+            else:
+                x = synth(net, text, rate)
+            level = max(int(np.abs(x.astype(np.int32)).max()), 1)
+            a = x.astype(np.float32) * 15100 / level
+            if mic[16 * ms : 16 * ms + len(x)].any():
+                raise ValueError("overlapping prompts")
+            mic[16 * ms : 16 * ms + len(x)] = a.round().astype("<i2")
+            marks.append(
+                {
+                    "text": text,
+                    "t_ms": ms,
+                    "onset_ms": ms + onset(x) / 16,
+                    "len_ms": len(x) / 16,
+                }
+            )
+        path = folder / (key + ".pcm")
+        mic.tofile(path)
+        record = {
+            "scenario": key,
+            "speaker": name,
+            "rate": rate,
+            "items": marks,
+            "hash": sha256(path.read_bytes()).hexdigest(),
+        }
+        path.with_suffix(".json").write_text(
+            json.dumps(record, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+        )
+        print(key, marks)
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser()
+    p.add_argument("--models", type=Path, default=Path("data/raw/piper"))
+    p.add_argument("--dest", type=Path, default=Path("runs/race-audio"))
+    p.add_argument("--online", action="store_true")
+    p.add_argument("--speaker", default="denis")
+    p.add_argument("--rate", type=float, default=1.0)
+    a = p.parse_args()
+    run(a.dest, a.models, a.online, a.speaker, a.rate)

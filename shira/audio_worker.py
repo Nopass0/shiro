@@ -41,6 +41,7 @@ class Audio:
         self.current = 0
         self.generation = 0
         self.listen_id = 0
+        self.race = 0
         self.front = None
         self.min_id = 0
         self.last_code = {}
@@ -82,7 +83,17 @@ class Audio:
                         None,
                     )
                 )
+        elif op == "race":
+            serial = obj.get("serial")
+            if (
+                self.listen_id
+                and self.listen_id == obj.get("generation")
+                and type(serial) is int
+                and 0 <= serial < 2**63
+            ):
+                self.race = serial
         elif op == "setup":
+            self.race = 0
             self.listen_id = int(obj.get("generation", 0))
             if self.listen_id and self.front is None:
                 self.front = Front(
@@ -93,7 +104,12 @@ class Audio:
                     self.queue_event,
                 )
             self.cancel_input()
-            self.emit({"event": "ready", "generation": self.listen_id})
+            if self.listen_id:
+                # Do not open a device before the recognizer can consume its first
+                # frames. Loading the graph can outlast a complete short question.
+                self.queue_asr(("prime", self.front.serial, self.listen_id))
+            else:
+                self.emit({"event": "ready", "generation": 0})
         elif op == "frame":
             if not self.listen_id or self.listen_id != int(obj.get("generation", 0)):
                 return
@@ -151,6 +167,8 @@ class Audio:
         self.queue_event("reset", None)
 
     def queue_asr(self, item):
+        if item[0] == "start" and self.race:
+            item = (item[0], item[1], self.race)
         try:
             self.asr.put_nowait(item)
         except queue.Full:
@@ -179,9 +197,22 @@ class Audio:
             if dec is None:
                 if job[0] == "reset" and not self.listen_id:
                     continue
+                ear = None
+                path = self.models / "race_ear.npz"
+                if path.is_file():
+                    from .race_ear import RaceEar
+
+                    try:
+                        ear = RaceEar(path)
+                    except (ValueError, KeyError, OSError):
+                        pass
                 dec = Decoder(
-                    Listener(self.base, threads=2, with_events=False), self.report
+                    Listener(self.base, threads=2, with_events=False), self.report, ear
                 )
+            if job[0] == "prime":
+                if job[2] == self.listen_id and job[1] >= self.min_id:
+                    self.emit({"event": "ready", "generation": job[2]})
+                continue
             dec.consume(job)
 
     def classify(self):

@@ -8,6 +8,8 @@ from functools import lru_cache
 
 import numpy as np
 
+from .race_prefix import marginal
+
 ALPHABET = "абвгдеёжзийклмнопрстуфхцчшщъыьэюя "
 BLANK = 34
 # Literal phrases accepted by the fast Rust parser. Position names intent,
@@ -122,9 +124,14 @@ def edits(x, y):
     return last[-1]
 
 
-def evidence(raw, logp):
+def evidence(raw, logp, *, shared=True):
     """Rank by likelihood and expose evidence for calibration, never execute."""
-    if not (4 <= len(raw) <= 32 and 10 <= len(logp) <= 125 and logp.shape[1:] == (35,)):
+    if not (
+        4 <= len(raw) <= 32
+        and raw.strip()
+        and 10 <= len(logp) <= 125
+        and logp.shape[1:] == (35,)
+    ):
         return None
     if not np.isfinite(logp).all() or any(
         w in {"не", "нет", "стой", "стоп", "пауза", "нельзя", "отмена"}
@@ -141,7 +148,11 @@ def evidence(raw, logp):
     for part in (y[: letters[0]], y[letters[-1] + 1 :]):
         part[:, 34] = np.logaddexp(part[:, 34], part[:, 33])
         part[:, 33] = -np.inf
-    scores = ctc(y)
+    all_scores = marginal(y, NAMES + OTHER, ALPHABET) if shared else None
+    if all_scores is None:
+        scores, rivals = ctc(y), ctc(y, OTHER)
+    else:
+        scores, rivals = all_scores[: len(NAMES)], all_scores[len(NAMES) :]
     best = int(scores.argmax())
     score = float(scores[best])
     if not np.isfinite(score):
@@ -157,7 +168,7 @@ def evidence(raw, logp):
     error = edits(x, z)
     lead = edits(raw.split()[0], text.split()[0])
     last = edits(raw.split()[-1], text.split()[-1])
-    alt = float(ctc(y, OTHER).max())
+    alt = float(rivals.max())
     margin = np.clip(score - alt, -40.0, 40.0)
     return (
         category,

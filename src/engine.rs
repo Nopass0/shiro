@@ -75,6 +75,7 @@ impl App {
         self.state.result = Value::Null;
         self.state.spoken.clear();
         self.state.partial.clear();
+        self.state.race_chat.comment = None;
         self.state.busy = false;
     }
     pub fn stop(&mut self) {
@@ -91,6 +92,10 @@ impl App {
         self.chess.stop();
         self.reflex.stop();
         self.voxel.stop();
+        self.state.closed_turn = self.state.closed_turn.max(self.state.listening_turn);
+        self.sound.release(self.state.listening_turn);
+        self.state.listening_turn = 0;
+        self.state.race_chat.caption.clear();
         self.arc.stop();
         if self.worker.is_some() {
             self.post(json!({"cmd":"cancel","id":self.state.id}));
@@ -107,6 +112,9 @@ impl App {
         };
         self.state.input_ready = false;
         self.state.listening_turn = 0;
+        self.state.closed_turn = 0;
+        self.state.race_chat.listening_session = 0;
+        self.state.race_chat.session_sent = 0;
         self.state.partial.clear();
         self.sound.set_input(n);
         self.state.events.clear();
@@ -119,6 +127,10 @@ impl App {
         }
     }
     fn enable(&mut self) -> bool {
+        #[cfg(test)]
+        if self.state.lab_playout {
+            return true;
+        }
         if let Err(e) = self.devices.enable(&self.sound) {
             self.state.warning = format!("Звуковое устройство недоступно. {e}");
             self.state.talk = false;
@@ -185,6 +197,10 @@ impl App {
         }
     }
     pub fn push(&mut self, line: Line) {
+        if self.page == Page::Islands {
+            let who = if line.user { "Ты" } else { "Ши́ро" };
+            self.state.race_chat.caption = format!("{who}   ·   {}", line.body);
+        }
         let q = &mut self.state.lines;
         if q.len() >= 100 {
             q.pop_front();
@@ -336,6 +352,9 @@ impl App {
         }
     }
     pub fn ask(&mut self, q: &str, demo: bool) {
+        self.ask_with_race(q, demo, None)
+    }
+    fn ask_with_race(&mut self, q: &str, demo: bool, vote: Option<u64>) {
         let q = q.trim();
         if q.is_empty() {
             return;
@@ -354,6 +373,7 @@ impl App {
             .trim_end_matches(['.', '!', '?'])
             .to_lowercase()
             .replace('ё', "е")
+            .replace('\u{301}', "")
             .replace([',', '—'], " ");
         let key = words
             .split_whitespace()
@@ -421,6 +441,9 @@ impl App {
                 self.navigate(Page::Chat);
                 return;
             }
+            if self.page == Page::Islands && self.race_dialogue(q, &key, vote) {
+                return;
+            }
             let r = if self.page == Page::Chess {
                 self.chess.command(q)
             } else if self.page == Page::Islands {
@@ -429,6 +452,9 @@ impl App {
                 self.reflex.command(q)
             };
             self.respond(&r, "", "");
+            if self.page == Page::Islands {
+                self.sync_race();
+            }
             return;
         }
         self.state.demo = demo;
@@ -776,7 +802,7 @@ impl App {
             }
         }
     }
-    fn audio_event(&mut self, event: Value) {
+    pub(crate) fn audio_event(&mut self, event: Value) {
         let typ = string(&event["event"]);
         if let Some(n) = event["generation"].as_u64() {
             if n == 0 || n != self.sound.generation.load(Acquire) {
@@ -796,6 +822,24 @@ impl App {
         }
         let id = event["id"].as_u64().unwrap_or(0);
         let body = string(&event["text"]);
+        if matches!(
+            typ,
+            "voicing" | "partial" | "heard" | "ended" | "incomplete" | "keyword"
+        ) {
+            let missed = id == 0
+                || id <= self.state.closed_turn
+                || (if typ == "voicing" {
+                    id <= self.state.listening_turn
+                } else {
+                    id != self.state.listening_turn
+                });
+            if missed {
+                if id != self.state.listening_turn || id <= self.state.closed_turn {
+                    self.sound.release(id);
+                }
+                return;
+            }
+        }
         match typ {
             "ready" => {
                 if let Some(w) = self.engine.as_ref() {
@@ -820,6 +864,7 @@ impl App {
                     self.stop();
                 }
                 self.state.listening_turn = id;
+                self.state.race_chat.listening_session = self.isolated_run();
                 self.state.partial = "Слушаю…".into();
             }
             "keyword" => {
@@ -860,21 +905,47 @@ impl App {
             }
             "partial" => {
                 if !body.is_empty() {
+                    if self.state.race_chat.listening_session != self.isolated_run() {
+                        return;
+                    }
                     if self.state.busy || self.state.emitting || self.sound.queued() > 0 {
-                        self.stop();
+                        let race = self.isolated_run();
+                        if race != 0 && self.state.race_chat.listening_session == race {
+                            self.interrupt_race_voice();
+                        } else {
+                            // Interrupt an ordinary response while retaining the new mic turn.
+                            let closed = self.state.closed_turn;
+                            self.stop();
+                            self.state.listening_turn = id;
+                            self.state.closed_turn = closed;
+                        }
                     }
                     self.state.partial = body.to_owned();
                 }
             }
             "heard" => {
                 self.sound.release(id);
+                self.state.closed_turn = id;
                 self.state.partial.clear();
+                let here = self.isolated_run();
+                let origin = self.state.race_chat.listening_session;
+                if origin != here || event["race"].as_u64().is_some_and(|r| r != here || r == 0) {
+                    return;
+                }
+                let vote = if here != 0 && event["race"] == here {
+                    event["race_vote"].as_u64()
+                } else {
+                    None
+                };
+                #[cfg(test)]
+                self.state.race_chat.heard.push((body.to_owned(), vote));
                 if !body.is_empty() {
-                    self.ask(body, false);
+                    self.ask_with_race(body, false, vote);
                 }
             }
             "ended" | "incomplete" => {
                 self.sound.release(id);
+                self.state.closed_turn = id;
                 self.state.partial.clear();
             }
             "finished" => self.state.emitting = false,
@@ -910,6 +981,9 @@ impl App {
             "overrun" => {
                 self.state.warning = "Перегрузка записи. Пропущен фрагмент.".into();
                 self.sound.release(id);
+                self.sound.release(self.state.listening_turn);
+                self.state.closed_turn = self.state.closed_turn.max(self.state.listening_turn);
+                self.state.partial.clear();
             }
             "exit" => {
                 self.engine = None;
@@ -945,7 +1019,7 @@ impl App {
         }
     }
 
-    fn message(&mut self, v: Value) {
+    pub(crate) fn message(&mut self, v: Value) {
         if v["event"] == "deskwork" {
             self.work.receive(&v);
             return;
@@ -966,6 +1040,11 @@ impl App {
             return;
         }
         if v["mood"].is_object() {
+            if let Some(serial) = v["feedback_id"].as_u64() {
+                if !self.note_feedback(serial) {
+                    return;
+                }
+            }
             self.state.mood = v["mood"].clone();
         }
         let body = string(&v["text"]);
@@ -1041,6 +1120,17 @@ impl App {
                 self.respond(body, "Звук", "");
             }
             "answer" => {
+                if self.state.race_chat.comment == Some(self.state.id) {
+                    self.state.race_chat.comment = None;
+                    if !matches!(string(&v["route"]), "chat" | "sound")
+                        || v.get("action").is_some()
+                        || self.page != Page::Islands
+                    {
+                        self.state.busy = false;
+                        self.silence();
+                        return;
+                    }
+                }
                 self.state.busy = false;
                 self.state.status.clear();
                 let info = string(&v["info"]);

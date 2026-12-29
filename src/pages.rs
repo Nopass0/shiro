@@ -27,6 +27,8 @@ impl App {
         let reading = self.page == Page::Chat && self.state.reader.active();
         let hint = if reading {
             "Вопрос по файлу или «точная фраза»"
+        } else if self.page == Page::Islands && self.voxel.active_race() != 0 {
+            "Вопрос или команда на ходу"
         } else if active {
             "Команда для игры"
         } else if self.page == Page::Desk && self.state.demo {

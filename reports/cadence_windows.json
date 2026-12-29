@@ -1,0 +1,1188 @@
+{
+  "first": 900701,
+  "trials": 192,
+  "lock": "389d12d2ef73be9408582de6e828d78355b5a247305de7aa3d117eec9830a23b",
+  "model": "682f28a70b55dc5b9816c2f15f1e87d2db27b1df241640f7ffe3a2701d7bb25e",
+  "baseline": "dd7e792f69ad4d61dca5fa1d3592a4504a5a048b9720ad1334fa13d27cc6b767",
+  "bootstrap": {
+    "samples": 10000,
+    "seed": 1786,
+    "unit": "seed, two starts"
+  },
+  "environment": "Shiro slalom, hard, late gust, 384x216 software RGB, 20 ticks/s",
+  "modes": {
+    "repeat10": {
+      "trials": 192,
+      "completed": 192,
+      "collision_free": 192,
+      "terminal": {
+        "Complete": 192
+      },
+      "finish_by_start": [
+        96,
+        96
+      ],
+      "gates": 1152,
+      "seconds_simulated": 1929.4,
+      "mean_seconds_completed": 10.049,
+      "ticks": 38588,
+      "rendered": 38588,
+      "rgb_hz": 20.0,
+      "late_colour_ticks": 0,
+      "gusts": 1152,
+      "contacts": 0,
+      "cleared": 576,
+      "jumps": 576,
+      "forward_turn": 16108,
+      "forward_turn_jump": 570,
+      "ms": {
+        "render": {
+          "p50": 1.3956,
+          "p95": 1.493,
+          "p99": 1.837525,
+          "max": 2.7771
+        },
+        "control_rgb": {
+          "p50": 0.0984,
+          "p95": 0.1157,
+          "p99": 0.152639,
+          "max": 0.6438
+        },
+        "control_gap": null,
+        "total": {
+          "p50": 1.496,
+          "p95": 1.5954,
+          "p99": 1.979812,
+          "max": 2.905
+        },
+        "over_50ms": 0
+      },
+      "outcomes": "111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111"
+    },
+    "repeat12": {
+      "trials": 192,
+      "completed": 190,
+      "collision_free": 190,
+      "terminal": {
+        "Complete": 190,
+        "Edge": 2
+      },
+      "finish_by_start": [
+        96,
+        94
+      ],
+      "gates": 1146,
+      "seconds_simulated": 1971.95,
+      "mean_seconds_completed": 10.3082,
+      "ticks": 39439,
+      "rendered": 39439,
+      "rgb_hz": 20.0,
+      "late_colour_ticks": 0,
+      "gusts": 1146,
+      "contacts": 0,
+      "cleared": 574,
+      "jumps": 574,
+      "forward_turn": 17236,
+      "forward_turn_jump": 208,
+      "ms": {
+        "render": {
+          "p50": 1.3941,
+          "p95": 1.4914,
+          "p99": 1.664696,
+          "max": 2.6341
+        },
+        "control_rgb": {
+          "p50": 0.098,
+          "p95": 0.1138,
+          "p99": 0.1439,
+          "max": 0.3146
+        },
+        "control_gap": null,
+        "total": {
+          "p50": 1.4939,
+          "p95": 1.593,
+          "p99": 1.775444,
+          "max": 2.7553
+        },
+        "over_50ms": 0
+      },
+      "outcomes": "111111111111111111111111111111111111111111111111111111111111111111111110111111111111111111111111111111111111111111111111111111111110111111111111111111111111111111111111111111111111111111111111"
+    },
+    "repeat20": {
+      "trials": 192,
+      "completed": 173,
+      "collision_free": 172,
+      "terminal": {
+        "Complete": 173,
+        "WrongGate": 13,
+        "Edge": 6
+      },
+      "finish_by_start": [
+        90,
+        83
+      ],
+      "gates": 1081,
+      "seconds_simulated": 1855.9,
+      "mean_seconds_completed": 10.1147,
+      "ticks": 37118,
+      "rendered": 18598,
+      "rgb_hz": 10.021,
+      "late_colour_ticks": 452,
+      "gusts": 1094,
+      "contacts": 23,
+      "cleared": 540,
+      "jumps": 544,
+      "forward_turn": 14972,
+      "forward_turn_jump": 488,
+      "ms": {
+        "render": {
+          "p50": 1.4306,
+          "p95": 1.5179,
+          "p99": 1.731422,
+          "max": 2.4995
+        },
+        "control_rgb": {
+          "p50": 0.0983,
+          "p95": 0.1137,
+          "p99": 0.139518,
+          "max": 0.3099
+        },
+        "control_gap": {
+          "p50": 0.0884,
+          "p95": 0.1032,
+          "p99": 0.125881,
+          "max": 0.3542
+        },
+        "total": {
+          "p50": 1.2844,
+          "p95": 1.5977,
+          "p99": 1.671664,
+          "max": 2.728
+        },
+        "over_50ms": 0
+      },
+      "outcomes": "111011011111101100111111111111110011101011111111111111111111101110111110111011111111111111111110111101111111111111111111111111111111111111111111101111111111110111111111111011111111111111011111"
+    },
+    "repeat22": {
+      "trials": 192,
+      "completed": 182,
+      "collision_free": 182,
+      "terminal": {
+        "Complete": 182,
+        "WrongGate": 3,
+        "Edge": 7
+      },
+      "finish_by_start": [
+        89,
+        93
+      ],
+      "gates": 1125,
+      "seconds_simulated": 1956.65,
+      "mean_seconds_completed": 10.3698,
+      "ticks": 39133,
+      "rendered": 19612,
+      "rgb_hz": 10.0233,
+      "late_colour_ticks": 468,
+      "gusts": 1128,
+      "contacts": 0,
+      "cleared": 562,
+      "jumps": 565,
+      "forward_turn": 18516,
+      "forward_turn_jump": 412,
+      "ms": {
+        "render": {
+          "p50": 1.4284,
+          "p95": 1.5209,
+          "p99": 1.739889,
+          "max": 2.7053
+        },
+        "control_rgb": {
+          "p50": 0.0976,
+          "p95": 0.1144,
+          "p99": 0.141756,
+          "max": 0.3467
+        },
+        "control_gap": {
+          "p50": 0.0873,
+          "p95": 0.1028,
+          "p99": 0.1296,
+          "max": 0.2787
+        },
+        "total": {
+          "p50": 1.2565,
+          "p95": 1.5992,
+          "p99": 1.675268,
+          "max": 2.8834
+        },
+        "over_50ms": 0
+      },
+      "outcomes": "110101111111111111111111111111011111111111111111111111111011111111111111111011111111111111111111111111111111111111011111111111111110111111111111011111111111111111011111111111111111011111111111"
+    },
+    "repeat30": {
+      "trials": 192,
+      "completed": 120,
+      "collision_free": 108,
+      "terminal": {
+        "Complete": 120,
+        "WrongGate": 57,
+        "Edge": 15
+      },
+      "finish_by_start": [
+        60,
+        60
+      ],
+      "gates": 844,
+      "seconds_simulated": 1627.95,
+      "mean_seconds_completed": 10.4263,
+      "ticks": 32559,
+      "rendered": 10915,
+      "rgb_hz": 6.7048,
+      "late_colour_ticks": 721,
+      "gusts": 909,
+      "contacts": 266,
+      "cleared": 400,
+      "jumps": 408,
+      "forward_turn": 14302,
+      "forward_turn_jump": 378,
+      "ms": {
+        "render": {
+          "p50": 1.4357,
+          "p95": 1.5352,
+          "p99": 1.735086,
+          "max": 3.2065
+        },
+        "control_rgb": {
+          "p50": 0.0976,
+          "p95": 0.1132,
+          "p99": 0.140386,
+          "max": 0.3394
+        },
+        "control_gap": {
+          "p50": 0.0855,
+          "p95": 0.1007,
+          "p99": 0.127771,
+          "max": 0.2927
+        },
+        "total": {
+          "p50": 0.0888,
+          "p95": 1.5946,
+          "p99": 1.669384,
+          "max": 3.319
+        },
+        "over_50ms": 0
+      },
+      "outcomes": "100001011101001010101111111111110010111111000100101111100010011111100011100011110100110111010001011111110100101101100111111010101110111101110101110100110110110011001011011011111101111011001100"
+    },
+    "repeat32": {
+      "trials": 192,
+      "completed": 144,
+      "collision_free": 144,
+      "terminal": {
+        "Complete": 144,
+        "WrongGate": 13,
+        "Edge": 35
+      },
+      "finish_by_start": [
+        71,
+        73
+      ],
+      "gates": 993,
+      "seconds_simulated": 1782.2,
+      "mean_seconds_completed": 10.4233,
+      "ticks": 35644,
+      "rendered": 11934,
+      "rgb_hz": 6.6962,
+      "late_colour_ticks": 860,
+      "gusts": 1009,
+      "contacts": 0,
+      "cleared": 493,
+      "jumps": 503,
+      "forward_turn": 21016,
+      "forward_turn_jump": 519,
+      "ms": {
+        "render": {
+          "p50": 1.4393,
+          "p95": 1.529035,
+          "p99": 1.619169,
+          "max": 2.4437
+        },
+        "control_rgb": {
+          "p50": 0.0975,
+          "p95": 0.112135,
+          "p99": 0.133867,
+          "max": 0.3564
+        },
+        "control_gap": {
+          "p50": 0.0853,
+          "p95": 0.1001,
+          "p99": 0.1205,
+          "max": 0.2906
+        },
+        "total": {
+          "p50": 0.0886,
+          "p95": 1.5958,
+          "p99": 1.6468,
+          "max": 2.659
+        },
+        "over_50ms": 0
+      },
+      "outcomes": "111101111111101110011110111100101111101100101111111111100011111101110100011010000111111111011110100110111110111111011111111110011110110101111111011111111110010111111011111111010011010111011111"
+    },
+    "full20": {
+      "trials": 192,
+      "completed": 191,
+      "collision_free": 191,
+      "terminal": {
+        "Complete": 191,
+        "WrongGate": 1
+      },
+      "finish_by_start": [
+        95,
+        96
+      ],
+      "gates": 1148,
+      "seconds_simulated": 1926.0,
+      "mean_seconds_completed": 10.0576,
+      "ticks": 38520,
+      "rendered": 19308,
+      "rgb_hz": 10.0249,
+      "late_colour_ticks": 462,
+      "gusts": 1149,
+      "contacts": 0,
+      "cleared": 575,
+      "jumps": 575,
+      "forward_turn": 15826,
+      "forward_turn_jump": 512,
+      "ms": {
+        "render": {
+          "p50": 1.4101,
+          "p95": 1.97639,
+          "p99": 2.614415,
+          "max": 23.2664
+        },
+        "control_rgb": {
+          "p50": 0.0994,
+          "p95": 0.147465,
+          "p99": 0.199986,
+          "max": 7.6223
+        },
+        "control_gap": {
+          "p50": 0.0081,
+          "p95": 0.0097,
+          "p99": 0.0119,
+          "max": 0.7105
+        },
+        "total": {
+          "p50": 1.2351,
+          "p95": 1.710215,
+          "p99": 2.43881,
+          "max": 23.5557
+        },
+        "over_50ms": 0
+      },
+      "outcomes": "111111111111111111111111111111111111111111011111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111"
+    },
+    "full22": {
+      "trials": 192,
+      "completed": 182,
+      "collision_free": 182,
+      "terminal": {
+        "Complete": 182,
+        "Edge": 2,
+        "WrongGate": 8
+      },
+      "finish_by_start": [
+        88,
+        94
+      ],
+      "gates": 1110,
+      "seconds_simulated": 1934.4,
+      "mean_seconds_completed": 10.3376,
+      "ticks": 38688,
+      "rendered": 19389,
+      "rgb_hz": 10.0233,
+      "late_colour_ticks": 438,
+      "gusts": 1120,
+      "contacts": 0,
+      "cleared": 555,
+      "jumps": 557,
+      "forward_turn": 18628,
+      "forward_turn_jump": 293,
+      "ms": {
+        "render": {
+          "p50": 1.3878,
+          "p95": 1.4913,
+          "p99": 1.825312,
+          "max": 2.5237
+        },
+        "control_rgb": {
+          "p50": 0.0985,
+          "p95": 0.1146,
+          "p99": 0.1521,
+          "max": 0.343
+        },
+        "control_gap": {
+          "p50": 0.008,
+          "p95": 0.0084,
+          "p99": 0.011,
+          "max": 0.0696
+        },
+        "total": {
+          "p50": 1.20785,
+          "p95": 1.568,
+          "p99": 1.6528,
+          "max": 2.7969
+        },
+        "over_50ms": 0
+      },
+      "outcomes": "111111111111110111111111111111111111111111111111111111110111111101110111110111111111111111111111111111111111011111001111111111111111111111111111110111111111111111111111111111111011111111111111"
+    },
+    "full30": {
+      "trials": 192,
+      "completed": 171,
+      "collision_free": 171,
+      "terminal": {
+        "Complete": 171,
+        "WrongGate": 21
+      },
+      "finish_by_start": [
+        85,
+        86
+      ],
+      "gates": 1070,
+      "seconds_simulated": 1837.1,
+      "mean_seconds_completed": 10.0906,
+      "ticks": 36742,
+      "rendered": 12314,
+      "rgb_hz": 6.703,
+      "late_colour_ticks": 915,
+      "gusts": 1091,
+      "contacts": 0,
+      "cleared": 535,
+      "jumps": 547,
+      "forward_turn": 15172,
+      "forward_turn_jump": 435,
+      "ms": {
+        "render": {
+          "p50": 1.4047,
+          "p95": 1.4998,
+          "p99": 1.894831,
+          "max": 2.4802
+        },
+        "control_rgb": {
+          "p50": 0.0984,
+          "p95": 0.1154,
+          "p99": 0.156487,
+          "max": 0.4168
+        },
+        "control_gap": {
+          "p50": 0.008,
+          "p95": 0.0084,
+          "p99": 0.0108,
+          "max": 0.0871
+        },
+        "total": {
+          "p50": 0.0083,
+          "p95": 1.5645,
+          "p99": 1.629459,
+          "max": 2.7237
+        },
+        "over_50ms": 0
+      },
+      "outcomes": "111100111111111111111001101101111111111111011101111111110011111111001011110111111111111111011111111111111111111111111111111110111111111111111110111101111111111011111111111111110011111111111111"
+    },
+    "full32": {
+      "trials": 192,
+      "completed": 150,
+      "collision_free": 150,
+      "terminal": {
+        "WrongGate": 38,
+        "Complete": 150,
+        "Edge": 4
+      },
+      "finish_by_start": [
+        68,
+        82
+      ],
+      "gates": 1011,
+      "seconds_simulated": 1821.05,
+      "mean_seconds_completed": 10.3567,
+      "ticks": 36421,
+      "rendered": 12201,
+      "rgb_hz": 6.7,
+      "late_colour_ticks": 823,
+      "gusts": 1052,
+      "contacts": 1,
+      "cleared": 501,
+      "jumps": 530,
+      "forward_turn": 18309,
+      "forward_turn_jump": 280,
+      "ms": {
+        "render": {
+          "p50": 1.3984,
+          "p95": 1.4932,
+          "p99": 1.5838,
+          "max": 2.3873
+        },
+        "control_rgb": {
+          "p50": 0.0984,
+          "p95": 0.113,
+          "p99": 0.1307,
+          "max": 0.2147
+        },
+        "control_gap": {
+          "p50": 0.008,
+          "p95": 0.0084,
+          "p99": 0.0108,
+          "max": 0.0618
+        },
+        "total": {
+          "p50": 0.0083,
+          "p95": 1.5585,
+          "p99": 1.6111,
+          "max": 2.5569
+        },
+        "over_50ms": 0
+      },
+      "outcomes": "011011101111110011111101111111011111011101111101111101110101111111011011111111111101101101110111110111111111111111101110000111101111110111111101110101111000111111111100111111001110010101111101"
+    },
+    "full60": {
+      "trials": 192,
+      "completed": 191,
+      "collision_free": 191,
+      "terminal": {
+        "Complete": 191,
+        "WrongGate": 1
+      },
+      "finish_by_start": [
+        95,
+        96
+      ],
+      "gates": 1150,
+      "seconds_simulated": 1927.05,
+      "mean_seconds_completed": 10.0466,
+      "ticks": 38541,
+      "rendered": 17019,
+      "rgb_hz": 8.8316,
+      "late_colour_ticks": 30,
+      "gusts": 1151,
+      "contacts": 0,
+      "cleared": 576,
+      "jumps": 576,
+      "forward_turn": 16486,
+      "forward_turn_jump": 561,
+      "ms": {
+        "render": {
+          "p50": 1.3998,
+          "p95": 1.5052,
+          "p99": 1.740186,
+          "max": 2.8682
+        },
+        "control_rgb": {
+          "p50": 0.0974,
+          "p95": 0.1137,
+          "p99": 0.14441,
+          "max": 0.331
+        },
+        "control_gap": {
+          "p50": 0.0079,
+          "p95": 0.0083,
+          "p99": 0.0107,
+          "max": 0.1055
+        },
+        "total": {
+          "p50": 0.0083,
+          "p95": 1.5784,
+          "p99": 1.6474,
+          "max": 3.0309
+        },
+        "over_50ms": 0
+      },
+      "outcomes": "111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111110111111111111111111111111111111111111111111111111111"
+    },
+    "full62": {
+      "trials": 192,
+      "completed": 184,
+      "collision_free": 184,
+      "terminal": {
+        "Complete": 184,
+        "Edge": 5,
+        "WrongGate": 3
+      },
+      "finish_by_start": [
+        92,
+        92
+      ],
+      "gates": 1125,
+      "seconds_simulated": 1949.3,
+      "mean_seconds_completed": 10.3109,
+      "ticks": 38986,
+      "rendered": 18777,
+      "rgb_hz": 9.6327,
+      "late_colour_ticks": 33,
+      "gusts": 1131,
+      "contacts": 1,
+      "cleared": 564,
+      "jumps": 567,
+      "forward_turn": 20044,
+      "forward_turn_jump": 347,
+      "ms": {
+        "render": {
+          "p50": 1.3826,
+          "p95": 1.4937,
+          "p99": 1.77802,
+          "max": 2.3893
+        },
+        "control_rgb": {
+          "p50": 0.0975,
+          "p95": 0.1147,
+          "p99": 0.152924,
+          "max": 0.7245
+        },
+        "control_gap": {
+          "p50": 0.008,
+          "p95": 0.0084,
+          "p99": 0.0107,
+          "max": 0.1443
+        },
+        "total": {
+          "p50": 0.0086,
+          "p95": 1.5683,
+          "p99": 1.6382,
+          "max": 2.5766
+        },
+        "over_50ms": 0
+      },
+      "outcomes": "111111101111110111111111111101111111111111111111111111100111111111111011111011111111111111111111111111111111111111111111111111111111111111111111110111111111111111111111111111111111111111111111"
+    },
+    "full60k": {
+      "trials": 192,
+      "completed": 191,
+      "collision_free": 191,
+      "terminal": {
+        "Complete": 191,
+        "WrongGate": 1
+      },
+      "finish_by_start": [
+        96,
+        95
+      ],
+      "gates": 1150,
+      "seconds_simulated": 1925.25,
+      "mean_seconds_completed": 10.0369,
+      "ticks": 38505,
+      "rendered": 17009,
+      "rgb_hz": 8.8347,
+      "late_colour_ticks": 0,
+      "gusts": 1151,
+      "contacts": 0,
+      "cleared": 575,
+      "jumps": 575,
+      "forward_turn": 16491,
+      "forward_turn_jump": 566,
+      "ms": {
+        "render": {
+          "p50": 1.3955,
+          "p95": 1.49896,
+          "p99": 1.656316,
+          "max": 2.4113
+        },
+        "control_rgb": {
+          "p50": 0.0973,
+          "p95": 0.1128,
+          "p99": 0.137184,
+          "max": 0.2988
+        },
+        "control_gap": {
+          "p50": 0.0079,
+          "p95": 0.0083,
+          "p99": 0.0106,
+          "max": 0.0653
+        },
+        "total": {
+          "p50": 0.0083,
+          "p95": 1.5738,
+          "p99": 1.632692,
+          "max": 2.5796
+        },
+        "over_50ms": 0
+      },
+      "outcomes": "111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111110111111111111111111111111111111111111111111111111111111"
+    },
+    "full62k": {
+      "trials": 192,
+      "completed": 187,
+      "collision_free": 187,
+      "terminal": {
+        "Complete": 187,
+        "WrongGate": 3,
+        "Edge": 2
+      },
+      "finish_by_start": [
+        94,
+        93
+      ],
+      "gates": 1140,
+      "seconds_simulated": 1967.3,
+      "mean_seconds_completed": 10.3174,
+      "ticks": 39346,
+      "rendered": 18933,
+      "rgb_hz": 9.6238,
+      "late_colour_ticks": 0,
+      "gusts": 1143,
+      "contacts": 0,
+      "cleared": 570,
+      "jumps": 572,
+      "forward_turn": 20468,
+      "forward_turn_jump": 349,
+      "ms": {
+        "render": {
+          "p50": 1.3969,
+          "p95": 1.97086,
+          "p99": 2.228468,
+          "max": 25.1887
+        },
+        "control_rgb": {
+          "p50": 0.0983,
+          "p95": 0.15094,
+          "p99": 0.172368,
+          "max": 2.6021
+        },
+        "control_gap": {
+          "p50": 0.0079,
+          "p95": 0.0097,
+          "p99": 0.0111,
+          "max": 0.1824
+        },
+        "total": {
+          "p50": 0.0101,
+          "p95": 1.6633,
+          "p99": 2.2862,
+          "max": 25.358
+        },
+        "over_50ms": 0
+      },
+      "outcomes": "111111111111111011111111111111111111111111111111111111111011111111111111111111111111111101111111111111111111111111001111111111111111111111111111111111111111111111111111111111111111111111111111"
+    },
+    "hold32": {
+      "trials": 192,
+      "completed": 62,
+      "collision_free": 58,
+      "terminal": {
+        "Edge": 73,
+        "WrongGate": 57,
+        "Complete": 62
+      },
+      "finish_by_start": [
+        28,
+        34
+      ],
+      "gates": 681,
+      "seconds_simulated": 1369.95,
+      "mean_seconds_completed": 10.2847,
+      "ticks": 27399,
+      "rendered": 9193,
+      "rgb_hz": 6.7105,
+      "late_colour_ticks": 598,
+      "gusts": 742,
+      "contacts": 184,
+      "cleared": 329,
+      "jumps": 343,
+      "forward_turn": 15392,
+      "forward_turn_jump": 960,
+      "ms": {
+        "render": {
+          "p50": 1.4261,
+          "p95": 1.5491,
+          "p99": 1.9664,
+          "max": 4.917
+        },
+        "control_rgb": {
+          "p50": 0.0982,
+          "p95": 0.117,
+          "p99": 0.158916,
+          "max": 0.3941
+        },
+        "control_gap": {
+          "p50": 0.0,
+          "p95": 0.0001,
+          "p99": 0.0001,
+          "max": 0.0022
+        },
+        "total": {
+          "p50": 0.0002,
+          "p95": 1.6008,
+          "p99": 1.682402,
+          "max": 5.1533
+        },
+        "over_50ms": 0
+      },
+      "outcomes": "000000000110100100000101000111010001100000000101100011100011111000000000110010010110001110000010101000000000110000010100111100000000000100110101000101111000000000001001001000010000010010011001"
+    },
+    "zero32": {
+      "trials": 192,
+      "completed": 159,
+      "collision_free": 159,
+      "terminal": {
+        "Complete": 159,
+        "WrongGate": 27,
+        "Edge": 6
+      },
+      "finish_by_start": [
+        76,
+        83
+      ],
+      "gates": 1044,
+      "seconds_simulated": 1867.65,
+      "mean_seconds_completed": 10.3616,
+      "ticks": 37353,
+      "rendered": 12518,
+      "rgb_hz": 6.7025,
+      "late_colour_ticks": 931,
+      "gusts": 1075,
+      "contacts": 0,
+      "cleared": 522,
+      "jumps": 544,
+      "forward_turn": 22067,
+      "forward_turn_jump": 500,
+      "ms": {
+        "render": {
+          "p50": 1.4023,
+          "p95": 1.502215,
+          "p99": 1.765628,
+          "max": 2.457
+        },
+        "control_rgb": {
+          "p50": 0.0982,
+          "p95": 0.1146,
+          "p99": 0.1468,
+          "max": 0.2315
+        },
+        "control_gap": {
+          "p50": 0.0079,
+          "p95": 0.0084,
+          "p99": 0.0108,
+          "max": 0.1338
+        },
+        "total": {
+          "p50": 0.0083,
+          "p95": 1.5654,
+          "p99": 1.624248,
+          "max": 2.609
+        },
+        "over_50ms": 0
+      },
+      "outcomes": "110111111111111111111111111111011111011111111110111111110001110001101011111111111111111101111111110011011110111111001111111100101101110110111001111111111111111111111101111111110111111101001101"
+    },
+    "repeat60": {
+      "trials": 192,
+      "completed": 18,
+      "collision_free": 10,
+      "terminal": {
+        "WrongGate": 161,
+        "Complete": 18,
+        "Edge": 13
+      },
+      "finish_by_start": [
+        9,
+        9
+      ],
+      "gates": 378,
+      "seconds_simulated": 1143.45,
+      "mean_seconds_completed": 11.6722,
+      "ticks": 22869,
+      "rendered": 8396,
+      "rgb_hz": 7.3427,
+      "late_colour_ticks": 8,
+      "gusts": 550,
+      "contacts": 757,
+      "cleared": 123,
+      "jumps": 130,
+      "forward_turn": 13881,
+      "forward_turn_jump": 115,
+      "ms": {
+        "render": {
+          "p50": 1.44055,
+          "p95": 1.56215,
+          "p99": 1.890285,
+          "max": 2.9498
+        },
+        "control_rgb": {
+          "p50": 0.0965,
+          "p95": 0.1127,
+          "p99": 0.149525,
+          "max": 0.2946
+        },
+        "control_gap": {
+          "p50": 0.0839,
+          "p95": 0.1001,
+          "p99": 0.136656,
+          "max": 1.0545
+        },
+        "total": {
+          "p50": 0.0886,
+          "p95": 1.6055,
+          "p99": 1.704964,
+          "max": 3.1024
+        },
+        "over_50ms": 0
+      },
+      "outcomes": "000000000010000000000010011000010000000000001000100000000000000000000000000000000100000000100000000000000000000000000000010001001000001000010000000001000000010000000100000000000000000000100000"
+    },
+    "repeat62": {
+      "trials": 192,
+      "completed": 176,
+      "collision_free": 175,
+      "terminal": {
+        "Complete": 176,
+        "WrongGate": 11,
+        "Edge": 5
+      },
+      "finish_by_start": [
+        92,
+        84
+      ],
+      "gates": 1101,
+      "seconds_simulated": 1912.3,
+      "mean_seconds_completed": 10.2872,
+      "ticks": 38246,
+      "rendered": 16888,
+      "rgb_hz": 8.8313,
+      "late_colour_ticks": 0,
+      "gusts": 1112,
+      "contacts": 1,
+      "cleared": 546,
+      "jumps": 554,
+      "forward_turn": 22878,
+      "forward_turn_jump": 513,
+      "ms": {
+        "render": {
+          "p50": 1.4287,
+          "p95": 1.546925,
+          "p99": 2.086199,
+          "max": 3.3428
+        },
+        "control_rgb": {
+          "p50": 0.0971,
+          "p95": 0.1173,
+          "p99": 0.160026,
+          "max": 0.3843
+        },
+        "control_gap": {
+          "p50": 0.0841,
+          "p95": 0.103,
+          "p99": 0.1407,
+          "max": 0.592
+        },
+        "total": {
+          "p50": 0.0927,
+          "p95": 1.6061,
+          "p99": 1.84312,
+          "max": 3.5352
+        },
+        "over_50ms": 0
+      },
+      "outcomes": "111101101111110111111110111101111111101111111111101111101011101111111111111011111111111111111111111111111111111111111111111110111110111111111111111101111110111111111111111111111111111110111111"
+    }
+  },
+  "paired": {
+    "full62-repeat12": {
+      "pp": -3.125,
+      "ci95_pp": [
+        -6.25,
+        0.0
+      ],
+      "tracks_better": 2,
+      "tracks_worse": 8,
+      "tracks_tied": 86,
+      "sign_p_two_sided": 0.109375
+    },
+    "full62-repeat22": {
+      "pp": 1.042,
+      "ci95_pp": [
+        -3.125,
+        4.688
+      ],
+      "tracks_better": 8,
+      "tracks_worse": 6,
+      "tracks_tied": 82,
+      "sign_p_two_sided": 0.79052734375
+    },
+    "full62-repeat32": {
+      "pp": 20.833,
+      "ci95_pp": [
+        14.583,
+        27.083
+      ],
+      "tracks_better": 39,
+      "tracks_worse": 3,
+      "tracks_tied": 54,
+      "sign_p_two_sided": 5.631591193377972e-09
+    },
+    "full62-repeat62": {
+      "pp": 4.167,
+      "ci95_pp": [
+        1.042,
+        7.812
+      ],
+      "tracks_better": 10,
+      "tracks_worse": 2,
+      "tracks_tied": 84,
+      "sign_p_two_sided": 0.03857421875
+    },
+    "full62-full22": {
+      "pp": 1.042,
+      "ci95_pp": [
+        -2.083,
+        4.688
+      ],
+      "tracks_better": 4,
+      "tracks_worse": 3,
+      "tracks_tied": 89,
+      "sign_p_two_sided": 1.0
+    },
+    "full62-full32": {
+      "pp": 17.708,
+      "ci95_pp": [
+        11.458,
+        23.958
+      ],
+      "tracks_better": 33,
+      "tracks_worse": 3,
+      "tracks_tied": 60,
+      "sign_p_two_sided": 2.2721360437572002e-07
+    },
+    "full60-repeat10": {
+      "pp": -0.521,
+      "ci95_pp": [
+        -1.562,
+        0.0
+      ],
+      "tracks_better": 0,
+      "tracks_worse": 1,
+      "tracks_tied": 95,
+      "sign_p_two_sided": 1.0
+    },
+    "full60-repeat20": {
+      "pp": 9.375,
+      "ci95_pp": [
+        5.208,
+        14.583
+      ],
+      "tracks_better": 17,
+      "tracks_worse": 1,
+      "tracks_tied": 78,
+      "sign_p_two_sided": 0.00014495849609375
+    },
+    "full60-repeat30": {
+      "pp": 36.979,
+      "ci95_pp": [
+        29.688,
+        44.271
+      ],
+      "tracks_better": 55,
+      "tracks_worse": 0,
+      "tracks_tied": 41,
+      "sign_p_two_sided": 5.551115123125783e-17
+    },
+    "full60-repeat60": {
+      "pp": 90.104,
+      "ci95_pp": [
+        85.938,
+        93.75
+      ],
+      "tracks_better": 96,
+      "tracks_worse": 0,
+      "tracks_tied": 0,
+      "sign_p_two_sided": 2.524354896707238e-29
+    },
+    "full60-full20": {
+      "pp": 0.0,
+      "ci95_pp": [
+        -1.562,
+        1.562
+      ],
+      "tracks_better": 1,
+      "tracks_worse": 1,
+      "tracks_tied": 94,
+      "sign_p_two_sided": 1.0
+    },
+    "full60-full30": {
+      "pp": 10.417,
+      "ci95_pp": [
+        5.729,
+        15.625
+      ],
+      "tracks_better": 17,
+      "tracks_worse": 1,
+      "tracks_tied": 78,
+      "sign_p_two_sided": 0.00014495849609375
+    },
+    "full32-repeat32": {
+      "pp": 3.125,
+      "ci95_pp": [
+        -5.729,
+        11.979
+      ],
+      "tracks_better": 30,
+      "tracks_worse": 25,
+      "tracks_tied": 41,
+      "sign_p_two_sided": 0.5900533317766357
+    },
+    "full32-hold32": {
+      "pp": 45.833,
+      "ci95_pp": [
+        35.938,
+        55.208
+      ],
+      "tracks_better": 65,
+      "tracks_worse": 7,
+      "tracks_tied": 24,
+      "sign_p_two_sided": 6.9644370929921e-13
+    },
+    "full32-zero32": {
+      "pp": -4.688,
+      "ci95_pp": [
+        -11.979,
+        3.125
+      ],
+      "tracks_better": 13,
+      "tracks_worse": 21,
+      "tracks_tied": 62,
+      "sign_p_two_sided": 0.22948101302608848
+    },
+    "full30-repeat30": {
+      "pp": 26.562,
+      "ci95_pp": [
+        18.75,
+        34.375
+      ],
+      "tracks_better": 50,
+      "tracks_worse": 7,
+      "tracks_tied": 39,
+      "sign_p_two_sided": 4.236709844063213e-09
+    },
+    "full22-repeat22": {
+      "pp": 0.0,
+      "ci95_pp": [
+        -3.646,
+        3.646
+      ],
+      "tracks_better": 7,
+      "tracks_worse": 7,
+      "tracks_tied": 82,
+      "sign_p_two_sided": 1.0
+    },
+    "full20-repeat20": {
+      "pp": 9.375,
+      "ci95_pp": [
+        5.208,
+        14.062
+      ],
+      "tracks_better": 17,
+      "tracks_worse": 1,
+      "tracks_tied": 78,
+      "sign_p_two_sided": 0.00014495849609375
+    }
+  }
+}

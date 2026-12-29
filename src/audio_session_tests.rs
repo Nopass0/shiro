@@ -361,3 +361,6 @@ fn voice_session_in_realtime() {
     assert!(rows.iter().skip(1).any(|r| r["held"] == true));
     assert!(scenes.iter().any(|r| r["events"].as_u64().unwrap_or(0) > 0));
 }
+
+#[path = "audio_race_tests.rs"]
+mod race;

@@ -25,6 +25,7 @@ const CLOCK_POLICY: u32 = 6;
 
 pub(super) struct Arena {
     pub active: bool,
+    epoch: u64,
     pub event: Option<String>,
     course: Track,
     hard: bool,
@@ -56,6 +57,8 @@ pub(super) struct Arena {
     together: u32,
     turns: u32,
     latency: f32,
+    #[cfg(test)]
+    pub clock_samples: Option<Vec<[f32; 3]>>,
     peak: f32,
     flash_until: u32,
     cue_until: u32,
@@ -70,6 +73,7 @@ impl Arena {
         track.paint(&mut frame);
         Self {
             active: false,
+            epoch: 0,
             event: None,
             course: track,
             hard: true,
@@ -101,6 +105,8 @@ impl Arena {
             together: 0,
             turns: 0,
             latency: 0.,
+            #[cfg(test)]
+            clock_samples: None,
             peak: 0.,
             flash_until: 0,
             cue_until: 0,
@@ -157,6 +163,7 @@ impl Arena {
             self.driver.reset();
         }
         self.began = true;
+        self.epoch = self.epoch.saturating_add(1);
         self.auto = auto;
         self.active = true;
     }
@@ -179,6 +186,55 @@ impl Arena {
             u32::from(self.active),
         ]
     }
+    pub fn active_session(&self) -> u64 {
+        if self.active && self.auto {
+            self.epoch
+        } else {
+            0
+        }
+    }
+
+    pub fn context(&self) -> [u32; 6] {
+        [
+            self.course.done as u32,
+            self.course.jumps,
+            self.course.faults,
+            self.course.goal as u32,
+            self.alternate as u32,
+            self.course.ticks,
+        ]
+    }
+
+    #[cfg(test)]
+    pub fn diagnostics(&self) -> [u32; 6] {
+        [
+            self.course.ticks,
+            self.seen,
+            self.turns,
+            self.together,
+            self.latest.mask as u32,
+            self.course.state as u32,
+        ]
+    }
+
+    #[cfg(test)]
+    pub fn test_options(&mut self, delay: usize, economy: bool) {
+        self.delay = delay;
+        self.economy = economy;
+    }
+
+    pub fn assessment(&self) -> Option<&'static str> {
+        if !self.began {
+            return None;
+        }
+        match self.course.state {
+            State::Complete => Some("success"),
+            State::Running if self.active => Some("running"),
+            State::Running => Some("paused"),
+            _ => Some("failure"),
+        }
+    }
+
     fn label(&self) -> &'static str {
         match self.course.state {
             State::Complete => "Финиш",
@@ -225,7 +281,7 @@ impl Arena {
             _ => "Впереди шесть ворот.",
         }
     }
-    fn live_reply(&mut self, text: &str) -> Option<String> {
+    pub fn live_reply(&mut self, text: &str) -> Option<String> {
         match text {
             "какой цвет"
             | "какой сейчас цвет"
@@ -236,7 +292,7 @@ impl Arena {
             | "какие сейчас ворота"
                 if self.course.state == State::Running =>
             {
-                Some(format!("Сейчас {}.", self.goal()))
+                Some(format!("Сейчас {} ворота.", self.goal()))
             }
             "сколько осталось"
             | "сколько еще"
@@ -425,6 +481,8 @@ impl Arena {
         if !self.active {
             return;
         }
+        #[cfg(test)]
+        let tick_start = Instant::now();
         let sparse = self.auto && self.economy;
         let fresh = !sparse || self.clock.next(self.driver.out[7], CLOCK_POLICY);
         if self.auto && fresh {
@@ -504,10 +562,18 @@ impl Arena {
             self.course.paint(&mut self.frame);
             self.dirty = true;
         }
+        #[cfg(test)]
+        if let Some(samples) = &mut self.clock_samples {
+            samples.push([
+                if fresh { 1. } else { 0. },
+                cost,
+                tick_start.elapsed().as_secs_f32() * 1000.,
+            ]);
+        }
         if self.course.state != State::Running {
             self.pause();
             self.event = Some(match self.course.state {
-                State::Complete => "Финиш! Все шесть ворот пройдены.".to_string(),
+                State::Complete => "Финиш! Я прошла все шесть ворот!".to_string(),
                 State::WrongGate => "Промах. Можно повторить ту же трассу.".into(),
                 _ => self.status(),
             });
@@ -653,6 +719,7 @@ impl Arena {
                     self.reset_inputs();
                     self.driver.reset();
                     self.auto=ai;
+                    self.epoch=self.epoch.saturating_add(1);
                 }
             });
             ui.horizontal_wrapped(|ui|{

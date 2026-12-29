@@ -99,6 +99,10 @@ impl Worker {
             .stderr(Stdio::inherit());
         if !audio {
             cmd.args(["--gguf", if local { "gguf" } else { ".local/gguf" }]);
+            #[cfg(test)]
+            if std::env::var_os("SHIRO_LAB_PLAYBACK").is_some() {
+                cmd.arg("--ephemeral");
+            }
         }
         #[cfg(windows)]
         {

@@ -23,7 +23,7 @@ from .camera import CameraLink
 from .corpus import dialogue
 from .desk_link import DeskLink
 from .episodes import Episodes
-from .events import listen_for
+from .events import SPEECH, listen_for
 from .initiative_link import BUSY as INITIATIVE_BUSY
 from .initiative_link import InitiativeLink
 from .language import clean
@@ -96,6 +96,13 @@ class Local:
         self.send("mood", mood=self.affect.ingest(sound=e))
         if e.get("silent") or e.get("confidence", 0) < 0.20:
             return
+        # Repeated speech windows must not evict the sound the user is
+        # asking about. Keep the newest instance per source and label.
+        key = (e.get("source"), e.get("label"))
+        for entry in tuple(self.observations):
+            row = entry[1]
+            if (row.get("source"), row.get("label")) == key:
+                self.observations.remove(entry)
         self.observations.append((time.monotonic(), e))
         if self.watch and e["code"] in self.watch and e["confidence"] >= 0.38:
             self.watch = None
@@ -113,19 +120,28 @@ class Local:
                     "Включи микрофон или звук Windows, чтобы я могла послушать.",
                     "sound",
                 )
-            recent = list(
-                dict.fromkeys(
-                    e["label"]
-                    for t, e in reversed(self.observations)
-                    if time.monotonic() - t < 12
-                )
-            )[:4]
-            return answer(
-                "За последние секунды я различила " + ", ".join(recent) + "."
-                if recent
-                else "Знакомых звуков пока не различаю.",
-                "sound",
-            )
+            # The question itself is usually the latest, loudest sound.
+            # Put other recent events first so the answer survives a barge-in.
+            now = time.monotonic()
+            recent = [
+                e for t, e in reversed(tuple(self.observations)) if now - t < 12
+            ]
+            if not recent:
+                return answer("Знакомых звуков пока не различаю.", "sound")
+            sounds = list(dict.fromkeys(
+                e["label"] for e in recent if e.get("code") not in SPEECH
+            ))[:3]
+            if not sounds:
+                return answer("Слышу речь.", "sound")
+            if len(sounds) == 1:
+                if sounds[0] == "лай собаки":
+                    return answer("Собака лаяла.", "sound")
+                return answer("Похоже на " + sounds[0] + ".", "sound") if sounds[0] in {
+                    "смех", "гром", "стук", "свист", "шум", "тиканье часов",
+                    "дверной звонок", "телефонный звонок", "хлопок двери"
+                } else answer(sounds[0][:1].upper() + sounds[0][1:] + ".", "sound")
+            labels = ", ".join(sounds[:-1]) + " и " + sounds[-1]
+            return answer(labels[:1].upper() + labels[1:] + ".", "sound")
         if q in {"хватит слушать звуки", "отмени ожидание звука"}:
             self.watch = None
             self.send("watch", text="")
@@ -347,6 +363,20 @@ class Local:
     def command(self, obj, cancel=lambda: False):
         start = time.perf_counter()
         op = obj["cmd"]
+        if op == "practice":
+            result = obj.get("result")
+            if result not in {"running", "paused", "success", "failure"}:
+                raise ValueError("invalid practice")
+            outcome = {"paused": "cancelled", "running": None}.get(result, result)
+            serial = obj.get("feedback_id", 0)
+            if type(serial) is not int or not 0 <= serial < 2**64:
+                raise ValueError("invalid feedback id")
+            self.send(
+                "mood",
+                mood=self.affect.ingest(activity="game", outcome=outcome),
+                feedback_id=serial,
+            )
+            return
         if op == "initiative":
             reply = self.ideas.request(obj, self.affect.snapshot)
             if reply is not None:
@@ -414,7 +444,7 @@ class Local:
         if cancel():
             return
         serial = obj["id"]
-        q = obj.get("text", "") if op == "ask" else ""
+        q = obj.get("text", "") if op in {"ask", "comment"} else ""
         if op == "ask":
             if "idea_seq" in obj and not obj.get("demo"):
                 reply = self.ideas.request(
@@ -425,6 +455,16 @@ class Local:
                 if reply is not None:
                     self.send("initiative", **reply)
             r = self.ask(obj, cancel)
+        elif op == "comment":
+            from .race_comment import counters, sound_question
+
+            if not isinstance(q, str) or not 0 < len(q) <= 4096:
+                raise ValueError("invalid question")
+            context = counters(obj.get("race"))
+            self.actions.cancel()
+            self.boards.reset()
+            prompt = sound_question(q)
+            r = self.observation(prompt) if prompt else answer("", context=context)
         elif op == "needle_next":
             r = self.search.advance(obj.get("screen"), cancel)
         elif op == "board_next":
@@ -497,10 +537,12 @@ class Local:
             else self.affect.ingest(
                 q,
                 self.actions.last_intent
-                if q and r["route"] not in {"board", "needle"}
+                if q and op != "comment" and r["route"] not in {"board", "needle"}
                 else None,
                 outcome=outcome,
-                activity="puzzle" if r["route"] in {"board", "needle"} else None,
+                activity="game" if op == "comment" else (
+                    "puzzle" if r["route"] in {"board", "needle"} else None
+                ),
             )
         )
         self.send("mood", id=serial, mood=mood)
@@ -663,7 +705,7 @@ def run(base, models, gguf, folder, stdin, stdout):
                                 }
                             )
                     continue
-                if command in {"inputs", "ambient", "feedback"}:
+                if command in {"inputs", "ambient", "feedback", "practice"}:
                     app.command(obj)
                     continue
                 if "id" in obj:

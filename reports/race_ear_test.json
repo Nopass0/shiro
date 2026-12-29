@@ -1,0 +1,90 @@
+{
+  "sha256": "f47548fc00a451e2d0889a0866866431a8978b45b158b478c8490dff17d09c49",
+  "evidence_code": "ad36536d14c8acd3227102e8f2f8951ea7ea9f061a3117a33cfaa5ce73647737",
+  "sets": [
+    {
+      "source": "natasha",
+      "n": 300,
+      "tape": "1c99146b3c6b33b7fefdc11a9f4acb42c9fc397776e54b6d54267e883699aa1d",
+      "counts": {
+        "ask": {
+          "n": 48,
+          "matched_before": 48,
+          "matched_after": 48,
+          "proposals": 0,
+          "false_before": 0,
+          "false_after": 0,
+          "wrong_move_after": 0
+        },
+        "near": {
+          "n": 132,
+          "matched_before": 0,
+          "matched_after": 0,
+          "proposals": 0,
+          "false_before": 2,
+          "false_after": 2,
+          "wrong_move_after": 2
+        },
+        "order": {
+          "n": 48,
+          "matched_before": 36,
+          "matched_after": 40,
+          "proposals": 4,
+          "false_before": 0,
+          "false_after": 0,
+          "wrong_move_after": 0
+        },
+        "other": {
+          "n": 72,
+          "matched_before": 0,
+          "matched_after": 0,
+          "proposals": 0,
+          "false_before": 0,
+          "false_after": 0,
+          "wrong_move_after": 0
+        }
+      },
+      "incorrect": [
+        [
+          "1-near-42.pcm",
+          "near",
+          7,
+          "raw"
+        ],
+        [
+          "2-near-42.pcm",
+          "near",
+          7,
+          "raw"
+        ]
+      ],
+      "ms_p50_p95_max": [
+        10.481,
+        14.681,
+        66.799
+      ]
+    },
+    {
+      "source": "fleurs",
+      "n": 300,
+      "tape": "a10e757ecc34f58329fd76f03bfec0376b29f602ec09eea1afd243b39b14c4f6",
+      "counts": {
+        "natural": {
+          "n": 300,
+          "matched_before": 0,
+          "matched_after": 0,
+          "proposals": 0,
+          "false_before": 0,
+          "false_after": 0,
+          "wrong_move_after": 0
+        }
+      },
+      "incorrect": [],
+      "ms_p50_p95_max": [
+        15.063,
+        22.77,
+        83.666
+      ]
+    }
+  ]
+}
