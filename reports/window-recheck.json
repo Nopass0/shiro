@@ -1,0 +1,36 @@
+{
+  "date_utc": "2026-12-29",
+  "commit": "c72ccb7210af9b762e2df858e2ea1f2a134ef02a",
+  "scope": "F10 revalidation on a synthetic Win32 surface, packaged release under Wine, one logical CPU. No native Windows or general OCR accuracy claim.",
+  "target": "x86_64-pc-windows-gnullvm",
+  "exe_sha256": "28f4daaac83376640d9f511db4ed95f0d57b4fe51def79891148adcf82622f27",
+  "package_manifest_sha256": "5a0422de84ba6dd2ffa871969c66981f162dd4eca9794100adac1156849890e7",
+  "fixture_sha256": "d1e409d4be186781db7641a8bf260f551fb7f37198e9a837a0c77a267bee6469",
+  "fixture_build": "python -m bench.window_digit --build digit-confirmed.exe",
+  "script": [
+    "F2 in fixture. F8 to select once. Exact label Отчёт 54523. Allow one stream and begin.",
+    "Press F10 with one match. On hover, second label changes from Отчёт 54525 to Отчёт 54523.",
+    "Press F10 with both labels identical. Verify no left click.",
+    "Refocus fixture on blank area. F1 restores unique label. Keep original stream open without F8.",
+    "Verify no queued click after fresh green highlight. Press a new F10. Verify a single correct left click."
+  ],
+  "attempts": 2,
+  "veto_on_hover": 2,
+  "veto_on_duplicate": 2,
+  "automatic_left_clicks_on_recovery": 0,
+  "correct_left_clicks_after_new_F10": 2,
+  "wrong_left_clicks": 0,
+  "fixture_stdout_lines": [
+    "ready=replace", "hover=(121,61) replaced", "ready=stable", "click=(121,61) good=1 bad=0",
+    "ready=replace", "hover=(121,61) replaced", "ready=stable", "click=(121,61) good=1 bad=0"
+  ],
+  "video": {
+    "run": 2,
+    "h264_frames": 123,
+    "duration_seconds": 13.3,
+    "size": [1544, 884],
+    "sha256": "d45a27c114b8d2b6ebbd3a460948813500a59f07f174ced6f652120a8a72fe28",
+    "distributed_with_source": false
+  },
+  "other_regressions": {"rust_watch_passed": 47, "paper_preview_ipc_cases": 17}
+}
