@@ -25,6 +25,7 @@ import numpy as np
 from bench.window_dialog import MODELS, ROOT, locked
 from shira.window_control import WindowControl
 from shira.window_point import WindowPoint
+from shira.read_target import Word
 
 DIGITS = ("017", "071", "107", "701", "170", "710")
 SCALES = (100, 125)
@@ -246,6 +247,57 @@ def group(rows, key):
     }
 
 
+def visibility(working, ru, tasks, facts):
+    """Inspect capture and recognition *after* replay. Keep only counters.
+
+    The optional samples use different PrintWindow calls to diagnose blank
+    shell views. They are never used for any reported suggestion or action.
+    No image, text, path, OCR transcript or control bounds are exported.
+    """
+    diagnostic = WindowControl(MODELS)
+    visible = {}
+    for stem in ("image", "full", "child"):
+        stats = Counter()
+        for page in [2, 3]:
+            path = working / f"{stem}{page}.bmp"
+            if not path.is_file():
+                continue
+            im = cv2.imdecode(np.fromfile(path, dtype=np.uint8), cv2.IMREAD_COLOR)
+            if im is None:
+                continue
+            stats["views"] += 1
+            dx, dy = facts[page][4:] if stem == "child" else (0, 0)
+            rows = [t for t in tasks[page] if t.kind == "file"]
+            labels = diagnostic._edits(im, lambda: False)
+            for item in rows:
+                l, t, r, b = item.box
+                l, r = l - dx, r - dx
+                t, b = t - dy, b - dy
+                stats["labels"] += 1
+                if not (0 <= l < r <= im.shape[1] and 0 <= t < b <= im.shape[0]):
+                    continue
+                patch = cv2.cvtColor(im[t:b, l:r], cv2.COLOR_BGR2GRAY)
+                stats["inside"] += 1
+                stats["contrast"] += int(np.ptp(patch) >= 55)
+                stats["ink"] += int(np.count_nonzero(patch < 145) >= 20)
+                words = [
+                    word
+                    for (word, _), (x, y) in zip(labels.words, labels.points)
+                    if l <= x < r and t <= y < b
+                ]
+                expected = Word.parse(name(ru, item.key))
+                stats["ocr"] += int(bool(words))
+                stats["digits"] += int(any(w.digit == expected.digit for w in words))
+                stats["full_name"] += int(any(w.look == expected.look for w in words))
+                stats["stem"] += int(any(w.look == expected.look[:-3] for w in words))
+        visible[stem] = dict(stats)
+    diagnostic.clear()
+    return {
+        "shell_names_with_extension": sum(f[3] for f in facts),
+        "file_observations": visible,
+    }
+
+
 def measure(exe, working, ru, engines):
     tasks, facts = prepare(exe, working, ru)
     rows = []
@@ -304,6 +356,7 @@ def measure(exe, working, ru, engines):
         rows,
         negatives,
         {
+            "visibility": visibility(working, ru, tasks, facts),
             "system_locale": ["ru" if row[1] else "en_or_other" for row in facts],
             "dpi": [row[2] for row in facts],
             "targets": dict(Counter(t.kind for row in tasks.values() for t in row)),

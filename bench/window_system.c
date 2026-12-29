@@ -26,7 +26,7 @@ typedef struct {
 static Target targets[MAX_TARGETS];
 static Point attempts[MAX_CLICKS];
 static int page, count, tries, replay, ru, done, busy;
-static HWND owner, dialog;
+static HWND owner, dialog, list_view;
 static FILE *layout, *events;
 static WCHAR folder[MAX_PATH], workdir[MAX_PATH], names[6][90];
 static FILE *facts;
@@ -60,9 +60,11 @@ static void pump(void) {
   }
   GdiFlush();
 }
-static void snapshot(void) {
+static void snapshot(HWND subject, UINT flags, const WCHAR *stem) {
   RECT r;
-  if (!ours(dialog) || !GetClientRect(dialog, &r))
+  if (!ours(dialog) || !ours(subject) ||
+      (subject != dialog && (!own_child(subject) || subject != list_view)) ||
+      !GetClientRect(subject, &r))
     fail("client");
   int w = r.right, h = r.bottom;
   if (w < 100 || h < 60 || w > 2600 || h > 1500)
@@ -82,16 +84,21 @@ static void snapshot(void) {
     fail("memory image");
   HGDIOBJ previous = SelectObject(memory, native);
   PatBlt(memory, 0, 0, w, h, WHITENESS);
-  if (!PrintWindow(dialog, memory, PW_CLIENTONLY))
-    fail("dialog print");
+  if (!PrintWindow(subject, memory, PW_CLIENTONLY | flags)) {
+    if (flags == 0 && subject == dialog)
+      fail("dialog print");
+    SelectObject(memory, previous);
+    DeleteObject(native);
+    DeleteDC(memory);
+    return;
+  }
   GdiFlush();
   BITMAPFILEHEADER file = {0};
   file.bfType = 0x4d42;
   file.bfOffBits = sizeof(file) + sizeof(info.bmiHeader);
   file.bfSize = file.bfOffBits + size;
   WCHAR path[MAX_PATH + 30];
-  swprintf(path, MAX_PATH + 30,
-           replay ? L"%ls\\again%d.bmp" : L"%ls\\image%d.bmp", workdir, page);
+  swprintf(path, MAX_PATH + 30, L"%ls\\%ls%d.bmp", workdir, stem, page);
   FILE *fp = _wfopen(path, L"wb");
   if (!fp || fwrite(&file, sizeof(file), 1, fp) != 1 ||
       fwrite(&info.bmiHeader, sizeof(info.bmiHeader), 1, fp) != 1 ||
@@ -133,7 +140,6 @@ static int name_index(const WCHAR *item) {
   }
   return -1;
 }
-static HWND list_view;
 static BOOL CALLBACK list_search(HWND h, LPARAM p) {
   (void)p;
   if (own_child(h) && class_is(h, WC_LISTVIEWW) && IsWindowVisible(h)) {
@@ -227,6 +233,7 @@ static int files_ready(void) {
 }
 static void collect(void) {
   count = 0;
+  int extensions = 0;
   if (page < 2) {
     mark(GetDlgItem(dialog, edt1), "entry", 0, 0, NULL);
     if (page == 1)
@@ -265,6 +272,7 @@ static void collect(void) {
       int token = name_index(value);
       if (token < 0)
         fail("foreign list entry");
+      extensions += wcscmp(value, names[token]) == 0;
       RECT box = {0};
       if (ListView_GetItemRect(list_view, i, &box, LVIR_LABEL)) {
         RECT inside, clip;
@@ -281,8 +289,11 @@ static void collect(void) {
     GetDlgItemTextW(dialog, IDCANCEL, caption, 64);
     int language = wcschr(caption, L'О') || wcschr(caption, L'о') ? 1 : 0;
     HDC dc = GetDC(dialog);
-    fprintf(facts, "%d\t%d\t%d\n", page, language,
-            GetDeviceCaps(dc, LOGPIXELSX));
+    POINT origin = {0, 0};
+    if (page >= 2)
+      MapWindowPoints(list_view, dialog, &origin, 1);
+    fprintf(facts, "%d\t%d\t%d\t%d\t%ld\t%ld\n", page, language,
+            GetDeviceCaps(dc, LOGPIXELSX), extensions, origin.x, origin.y);
     ReleaseDC(dialog, dc);
   }
   if (count < 2)
@@ -402,7 +413,13 @@ static void examine(void) {
                RDW_INVALIDATE | RDW_UPDATENOW | RDW_ALLCHILDREN | RDW_ERASE);
   pump();
   collect();
-  snapshot();
+  snapshot(dialog, 0, replay ? L"again" : L"image");
+  if (!replay && page >= 2) {
+    /* Capture diagnostics for blank surfaces. Both are transient. No
+     * alternate view or measured region reaches the action model. */
+    snapshot(dialog, 2 /* PW_RENDERFULLCONTENT */, L"full");
+    snapshot(list_view, 0, L"child");
+  }
   for (int j = 0; j < tries; j++)
     if (attempts[j].page == page) {
       Point a = attempts[j];
