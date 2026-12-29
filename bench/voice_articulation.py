@@ -162,7 +162,7 @@ def frication(wave):
 
 
 def make(base, *, patched=False, gap=True):
-    net = DesktopVoice(Path(base), threads=1, articulation=patched)
+    net = DesktopVoice(Path(base), threads=1, articulation=patched, calibrated=False)
     if not gap:
         net.synth.settings["onset_gap"] = 0
     return net

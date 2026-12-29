@@ -1,0 +1,309 @@
+{
+  "scope": "One CPU thread. Compare fixed first/second/later hop counts, identical prompts, graph, seed and controls, rotated order. Peak PCM difference vs 24-64-64 is measured in int16 units. Negative slack simulates the next block arriving late after the first one. It scales CPU time only. Not a measurement of old hardware.",
+  "checkpoint": "44069a7bec1383d13f0e3549b41d104f5b9a0f48f3d1a4f0a5e70b922e5196a5",
+  "profile": "99ddccdc2873320a8400687f03bfaeccd8d0efe27e4f8ab5983bb366a1578ea3",
+  "cases": [
+    [
+      "playful",
+      "Смотри, я придумала, как собрать эту картинку ещё быстрее!"
+    ],
+    [
+      "focused",
+      "Сначала открою таблицу, потом сверю номера и даты."
+    ],
+    [
+      "neutral",
+      "Старая лодка тихо покачивалась у берега, пока мы собирали вещи."
+    ],
+    [
+      "neutral",
+      "За большим столом у окна сидели двое и рисовали карту острова."
+    ],
+    [
+      "serious",
+      "В этой папке есть рабочие документы. Я оставлю их на месте."
+    ],
+    [
+      "neutral",
+      "На третьем этаже открылась новая библиотека с уютным залом для чтения."
+    ],
+    [
+      "neutral",
+      "В конце октября по утрам бывает прохладно, а днём ещё можно гулять без куртки."
+    ],
+    [
+      "serious",
+      "Перед отправкой лучше уточнить адрес и проверить вложение."
+    ],
+    [
+      "neutral",
+      "Завтра после обеда я напомню тебе про звонок и встречу."
+    ],
+    [
+      "playful",
+      "Ага, нашла тебя! Спрятался за самой большой кнопкой."
+    ],
+    [
+      "neutral",
+      "Открою папку и выберу нужный файл."
+    ],
+    [
+      "playful",
+      "А где наш последний кусочек?"
+    ]
+  ],
+  "repeats": 2,
+  "cpu_time_multipliers": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "summary": {
+    "24-64-64": {
+      "trials": 24,
+      "p50_p95": {
+        "first_ms": [
+          91.185,
+          110.2237
+        ],
+        "cpu_first_ms": [
+          91.1745,
+          110.217
+        ],
+        "cpu_rtf": [
+          0.10972,
+          0.18119
+        ],
+        "rtf": [
+          0.10972,
+          0.17633
+        ]
+      },
+      "max_pcm_difference": 0,
+      "worst_rms_lsb": 0.0,
+      "worst_slack_ms": [
+        152.86,
+        49.71,
+        -53.43,
+        -502.09
+      ],
+      "negative_slack_count": [
+        0,
+        0,
+        13,
+        23
+      ]
+    },
+    "24-96-96": {
+      "trials": 24,
+      "p50_p95": {
+        "first_ms": [
+          92.4515,
+          105.4519
+        ],
+        "cpu_first_ms": [
+          92.4435,
+          105.38415
+        ],
+        "cpu_rtf": [
+          0.0859,
+          0.16512
+        ],
+        "rtf": [
+          0.08591,
+          0.16596
+        ]
+      },
+      "max_pcm_difference": 0,
+      "worst_rms_lsb": 0.0,
+      "worst_slack_ms": [
+        -182.5,
+        -621.0,
+        -1086.97,
+        -1875.95
+      ],
+      "negative_slack_count": [
+        1,
+        4,
+        21,
+        24
+      ]
+    },
+    "24-64-112": {
+      "trials": 24,
+      "p50_p95": {
+        "first_ms": [
+          89.117,
+          97.6173
+        ],
+        "cpu_first_ms": [
+          89.0555,
+          97.61285
+        ],
+        "cpu_rtf": [
+          0.09136,
+          0.16231
+        ],
+        "rtf": [
+          0.09144,
+          0.16233
+        ]
+      },
+      "max_pcm_difference": 0,
+      "worst_rms_lsb": 0.0,
+      "worst_slack_ms": [
+        149.03,
+        42.07,
+        -314.94,
+        -1131.03
+      ],
+      "negative_slack_count": [
+        0,
+        0,
+        15,
+        22
+      ]
+    },
+    "40-56-56": {
+      "trials": 24,
+      "p50_p95": {
+        "first_ms": [
+          100.853,
+          121.7924
+        ],
+        "cpu_first_ms": [
+          100.8425,
+          121.78325
+        ],
+        "cpu_rtf": [
+          0.11416,
+          0.15319
+        ],
+        "rtf": [
+          0.11418,
+          0.15487
+        ]
+      },
+      "max_pcm_difference": 1,
+      "worst_rms_lsb": 0.05315,
+      "worst_slack_ms": [
+        146.78,
+        -133.11,
+        -413.0,
+        -692.89
+      ],
+      "negative_slack_count": [
+        0,
+        2,
+        2,
+        3
+      ]
+    },
+    "40-56-96": {
+      "trials": 24,
+      "p50_p95": {
+        "first_ms": [
+          103.964,
+          128.568
+        ],
+        "cpu_first_ms": [
+          103.6435,
+          128.55915
+        ],
+        "cpu_rtf": [
+          0.09223,
+          0.10784
+        ],
+        "rtf": [
+          0.09225,
+          0.10785
+        ]
+      },
+      "max_pcm_difference": 1,
+      "worst_rms_lsb": 0.04211,
+      "worst_slack_ms": [
+        326.83,
+        227.0,
+        127.17,
+        27.33
+      ],
+      "negative_slack_count": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "64-64-64": {
+      "trials": 24,
+      "p50_p95": {
+        "first_ms": [
+          107.655,
+          125.2732
+        ],
+        "cpu_first_ms": [
+          107.644,
+          125.23615
+        ],
+        "cpu_rtf": [
+          0.09958,
+          0.15034
+        ],
+        "rtf": [
+          0.0996,
+          0.15997
+        ]
+      },
+      "max_pcm_difference": 1,
+      "worst_rms_lsb": 0.03559,
+      "worst_slack_ms": [
+        314.73,
+        -53.21,
+        -537.14,
+        -1171.3
+      ],
+      "negative_slack_count": [
+        0,
+        1,
+        1,
+        1
+      ]
+    },
+    "64-64-96": {
+      "trials": 24,
+      "p50_p95": {
+        "first_ms": [
+          109.244,
+          125.8657
+        ],
+        "cpu_first_ms": [
+          109.2385,
+          125.75265
+        ],
+        "cpu_rtf": [
+          0.0871,
+          0.09837
+        ],
+        "rtf": [
+          0.08771,
+          0.0985
+        ]
+      },
+      "max_pcm_difference": 1,
+      "worst_rms_lsb": 0.03559,
+      "worst_slack_ms": [
+        584.79,
+        486.92,
+        389.04,
+        291.17
+      ],
+      "negative_slack_count": [
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  }
+}

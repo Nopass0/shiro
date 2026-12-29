@@ -124,6 +124,9 @@ class StreamingSynth(Synth):
             None,
             {"ids": ids[None], "hints": hints[None], "style": self.controls(style)},
         )
+        profile = self.settings.get("profile")
+        if profile is not None:
+            d = profile.timing(hints, x, d)
         spans = durations(
             d,
             hints,
@@ -159,6 +162,7 @@ class StreamingSynth(Synth):
         )
         solve = _Prefix(self.flow, cond, spec, ts, self.radius, self.lookahead)
         start, size = 0, self.first
+        batch = self.batch
         right = 0
         mel = np.empty((n, 100), np.float32)
         filled = 0
@@ -171,21 +175,15 @@ class StreamingSynth(Synth):
                 right = min(n, end + 2 + RADIUS)
                 # With a full block queued, absorb one short final Vocos
                 # rerun and keep yielding exactly the same PCM block sizes.
-                if start > self.first and n - right <= self.batch:
+                if start > self.first and n - right <= batch:
                     right = n
                 # Pay for a second flow boundary only on long sentences. Once
                 # the second PCM block is available, finish the entire tail.
                 goal = right
-                tail = (
-                    3 * self.batch
-                    if self.first >= 32 or cfg["steps"] <= 4
-                    else self.batch
-                )
-                if self.batch <= 64:
-                    tail = self.batch
-                if start and (
-                    (start > self.first and self.batch > 64) or n - right <= tail
-                ):
+                tail = 3 * batch if self.first >= 32 or cfg["steps"] <= 4 else batch
+                if batch <= 64:
+                    tail = batch
+                if start and ((start > self.first and batch > 64) or n - right <= tail):
                     goal = n
                 if goal > filled:
                     pairs = (goal + 1) // 2
@@ -209,7 +207,9 @@ class StreamingSynth(Synth):
             yield pcm[(start - left) * HOP : (end - left) * HOP] * np.float32(
                 cfg["gain"]
             )
-            start, size = end, self.batch
+            if start >= self.first:
+                batch = cfg.get("tail_batch", self.batch)
+            start, size = end, batch
 
     def stream(self, text, style="neutral", seed=None, cancel=None):
         stop = cancel or (lambda: False)

@@ -18,8 +18,10 @@ from .ru_front import RussianFront
 _OPEN = re.compile(r"(приот|от|за|при|вс|у)крою(сь)?")
 _COMMON = {
     "времени": "вр+емени",
+    "готов": "гот+ов",
     "звонок": "звон+ок",
     "после": "п+осле",
+    "потом": "пот+ом",
     "перетащите": "перетащ+ите",
 }
 # Handle hyphenation before it disappears in RussianFront.normalize().
@@ -31,10 +33,29 @@ _GREAT = re.compile(
     r"|\bздорово(?=,?\s+что\b)",
     re.IGNORECASE,
 )
+_SWEAT = re.compile(
+    r"\b((?:покрыл(?:ся|ась|ось|ись)|покрыт[аыо]?|залит[аыо]?|облит[аыо]?|"
+    r"пахнет|пахло|пропитан[аыо]?|обливаясь|солью\s+и|кровью\s+и)\s+)потом\b(?!\u0301)",
+    re.IGNORECASE,
+)
+_CASE = re.compile(
+    r"\b((?:у|вблизи|внутри|снаружи|возле|мимо|от|около|из|до|открытие|"
+    r"закрытие|заголовок|заголовке|содержимое|содержание|содержании|тема|темы|тему|"
+    r"тексте|текст|границы|границе|края|размер|углу|центре|центра|карта|"
+    r"карту|карте|край)\s+)(окна|письма|берега|острова)\b(?!\u0301)",
+    re.IGNORECASE,
+)
+_NOUN = {
+    "окна": "окн+а",
+    "письма": "письм+а",
+    "берега": "б+ерега",
+    "острова": "+острова",
+}
 
 # Only an unmarked, stand-alone first-person pronoun before an obstruent in a
 # two-word reply. A sonorant, another vowel, or a longer clause is out of scope.
 _SHORT = re.compile(r"я [бвгджзкпстфхцчшщ][а-яё+]{1,10}[.!?]?")
+_EXCLAMATION = re.compile(r"(?:(?:ур|аг)\+?а|ог\+?о)[,!?] ")
 _VOWELS = frozenset("аеёиоуыэюя")
 
 
@@ -42,8 +63,11 @@ class ArticulatedFront(RussianFront):
     """Use instead of RussianFront at inference. Explicit accents bypass this."""
 
     def stress(self, text):
+        text = re.sub(r"\bsh(?:í|i\u0301)ro\b", "ш+иро", text, flags=re.IGNORECASE)
         text = _ADVERB.sub(r"по-\1+\2", text)
         text = _GREAT.sub(lambda m: (m[1] or "") + "зд+орово", text)
+        text = _SWEAT.sub(r"\1п+отом", text)
+        text = _CASE.sub(lambda m: m[1] + _NOUN[m[2].lower()], text)
         return super().stress(text)
 
     def accent(self, w):
@@ -83,13 +107,14 @@ def split_intro(text: str) -> tuple[str, ...]:
 
 
 def margins(text: str, spans: np.ndarray, *, gap: int = 3) -> np.ndarray:
-    """Adjust only the boundary slots introduced by lead(), before stretch().
+    """Adjust pause slots at the start of a segment, before stretch().
 
     The cue itself has zero duration. Four frames of release before the first
     word and at least three at the word boundary protect its vowel transition.
     The model still predicts every letter duration and synthesizes the signal.
     """
-    if not text.startswith(", я ") or not _initial(text[2:]):
+    exclamation = _EXCLAMATION.match(text)
+    if not exclamation and not (text.startswith(", я ") and _initial(text[2:])):
         return spans
     if (
         not isinstance(spans, np.ndarray)
@@ -99,6 +124,12 @@ def margins(text: str, spans: np.ndarray, *, gap: int = 3) -> np.ndarray:
     ):
         raise ValueError("expected nonnegative integer spans per letter")
     result = spans.copy()
+    if exclamation:
+        # A long introductory exclamation can absorb both the comma and
+        # the next short word. Let its vowel release before that word.
+        result[3] = max(7, result[3])
+        result[4] = max(2, result[4])
+        return result
     result[0] = 0
     result[1] = 4
     result[3] = max(gap, result[3])

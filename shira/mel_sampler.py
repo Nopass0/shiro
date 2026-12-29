@@ -11,6 +11,7 @@ import numpy as np
 
 from .articulation import ArticulatedFront, split_intro
 from .mel import SPEECH, segment
+from .mel_profile import VoiceProfile
 from .mel_stream import StreamingSynth
 from .ru_front import RussianFront
 
@@ -84,7 +85,7 @@ def vector_cpu():
 class DesktopVoice:
     sample_rate = 24000
 
-    def __init__(self, base: Path, threads=2, *, articulation=True):
+    def __init__(self, base: Path, threads=2, *, articulation=True, calibrated=True):
         front = ArticulatedFront if articulation else RussianFront
         self.front = front(base / "accent.bin")
         self.synth = StreamingSynth(
@@ -102,6 +103,11 @@ class DesktopVoice:
         self.identity = self.synth.flow.get_modelmeta().custom_metadata_map[
             "source_sha256"
         ]
+        self.profile = (
+            VoiceProfile.load(base / "voice_profile.npz", self.identity)
+            if articulation and calibrated
+            else None
+        )
 
     def stream(
         self,
@@ -120,8 +126,13 @@ class DesktopVoice:
         if stop():
             return
         kind, ctrl = interpretation(style, tone, expression, mode)
+        profile = self.profile
+        if profile:
+            self.synth.settings.update(temperature=0.58, schedule=0.82)
         self.synth.settings.update(
-            controls=ctrl,
+            profile=profile,
+            controls=profile.controls(kind, ctrl) if profile else ctrl,
+            gain=profile.level if profile else 1.0,
             rate=1.09 / number(rate, 1.0, 0.82, 1.20),
             phrasing=0.65,
             acting_gain=0.60 if kind == "playful" else 1.0,
@@ -147,6 +158,13 @@ class DesktopVoice:
             begin = time.perf_counter()
             self.synth.first, self.synth.batch = acoustic_blocks(
                 self.fast_cpu, self.startup, self.slow_graph
+            )
+            # Keep the second block small enough to avoid starting a long
+            # solve with only 256 ms of buffered speech.
+            self.synth.settings["tail_batch"] = (
+                (112 if self.synth.first == 24 else 96)
+                if self.profile
+                else self.synth.batch
             )
             args = self.synth._condition(sentence, kind, stop)
             if args is None or stop():

@@ -1,0 +1,127 @@
+{
+  "scope": "Frozen cl15 text graph. Fit direct supervision only. Development timing and delivery variants chosen before the final voice challenge. No audio in the profile.",
+  "timing": "Continuous per-symbol frame counts at default speed, before cumulative rounding and punctuation compression. A frame is 256 samples at 24 kHz. Fewer than 14 symbols bypass the correction.",
+  "regularizer": 40,
+  "iterations": 5,
+  "blend": [
+    0.22,
+    0.58,
+    0.42,
+    0.2
+  ],
+  "strength": 0.5,
+  "level": 0.69,
+  "features": 289,
+  "direct_reference": "f9f87a540ad07e39571c13fb424c3adce4787fccac022077860ba7fa82f71b4f",
+  "direct_source": "2d800eedab8736af50ea9c0be0f3a074c55a3b74c1d20b5b014963d42cfc1e93",
+  "checkpoint": "44069a7bec1383d13f0e3549b41d104f5b9a0f48f3d1a4f0a5e70b922e5196a5",
+  "text_sha256": "292359a2ff97cfb4c30d30d97bfd5755167b146b7c83fd8f939377dff78fa228",
+  "weights_sha256": "99ddccdc2873320a8400687f03bfaeccd8d0efe27e4f8ab5983bb366a1578ea3",
+  "weights_bytes": 3744,
+  "cached_shards": 110,
+  "cached_examples": 18313,
+  "cached_symbols": 928046,
+  "anchors": {
+    "neutral": [
+      0.3897700011730194,
+      1.9812699556350708,
+      2.010420083999634,
+      0.2310200035572052
+    ],
+    "joy": [
+      0.9556699991226196,
+      1.803380012512207,
+      2.5,
+      2.5
+    ],
+    "calm": [
+      0.1463399976491928,
+      1.4963799715042114,
+      2.5,
+      1.7057600021362305
+    ],
+    "playful": [
+      1.6292200088500977,
+      2.4846301078796387,
+      2.4412899017333984,
+      1.17631995677948
+    ]
+  },
+  "partitions": {
+    "fit": {
+      "rows": 128,
+      "symbols": 6856,
+      "original": {
+        "mae_frame": 2.0361,
+        "letters": 1.8677,
+        "spaces_and_punctuation": 2.7521,
+        "word_sum": 6.4666,
+        "utterance_sum": 49.9056
+      },
+      "adapted": {
+        "mae_frame": 1.9469,
+        "letters": 1.7765,
+        "spaces_and_punctuation": 2.6717,
+        "word_sum": 5.9889,
+        "utterance_sum": 43.7816
+      },
+      "full": {
+        "mae_frame": 1.9022,
+        "letters": 1.7311,
+        "spaces_and_punctuation": 2.6299,
+        "word_sum": 5.7065,
+        "utterance_sum": 38.8865
+      }
+    },
+    "dev": {
+      "rows": 19,
+      "symbols": 1048,
+      "original": {
+        "mae_frame": 1.9272,
+        "letters": 1.8118,
+        "spaces_and_punctuation": 2.3991,
+        "word_sum": 5.4283,
+        "utterance_sum": 35.9441
+      },
+      "adapted": {
+        "mae_frame": 1.8679,
+        "letters": 1.7436,
+        "spaces_and_punctuation": 2.3759,
+        "word_sum": 5.233,
+        "utterance_sum": 31.3806
+      },
+      "full": {
+        "mae_frame": 1.8545,
+        "letters": 1.721,
+        "spaces_and_punctuation": 2.4003,
+        "word_sum": 5.1204,
+        "utterance_sum": 28.5723
+      }
+    },
+    "valid": {
+      "rows": 14,
+      "symbols": 703,
+      "original": {
+        "mae_frame": 2.6968,
+        "letters": 2.203,
+        "spaces_and_punctuation": 4.8733,
+        "word_sum": 8.4791,
+        "utterance_sum": 50.7887
+      },
+      "adapted": {
+        "mae_frame": 2.6168,
+        "letters": 2.1438,
+        "spaces_and_punctuation": 4.7015,
+        "word_sum": 7.9088,
+        "utterance_sum": 45.7841
+      },
+      "full": {
+        "mae_frame": 2.568,
+        "letters": 2.1182,
+        "spaces_and_punctuation": 4.5508,
+        "word_sum": 7.5603,
+        "utterance_sum": 40.9574
+      }
+    }
+  }
+}

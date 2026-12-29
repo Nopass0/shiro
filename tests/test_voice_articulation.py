@@ -311,3 +311,43 @@ def test_bad_phrasing():
         durations(np.zeros(2), h, text="шш.", phrasing=0.65)
     with pytest.raises(ValueError):
         durations(np.zeros(2), h, text="ш.", phrasing=1.01)
+
+
+@pytest.mark.parametrize("name", ("Shiro", "ShIro", "Shíro", "Shíro", "Ши́ро", "ШИРО"))
+def test_name(name):
+    assert ArticulatedFront().stress(name) == "ш+иро."
+
+
+@pytest.mark.parametrize(
+    "text, words",
+    (
+        ("Отчёт готов", ["гот+ов"]),
+        ("А потом я закрыла окно.", ["пот+ом"]),
+        ("Потом он покрылся потом.", ["пот+ом", "п+отом"]),
+        ("У окна.", ["окн+а"]),
+        ("В содержании письма.", ["письм+а"]),
+        ("Из окна видны дома у берега.", ["окн+а", "б+ерега"]),
+        ("Около острова.", ["+острова"]),
+        ("В тексте письма.", ["письм+а"]),
+        ("У о́кна.", ["+окна"]),
+        ("У окн+а.", ["окн+а"]),
+        ("Файл го́тов.", ["г+отов"]),
+        ("На карте острова́.", ["остров+а"]),
+    ),
+)
+def test_contextual_readings(text, words):
+    result = ArticulatedFront().stress(text)
+    for word in words:
+        assert word in result
+
+
+@pytest.mark.parametrize("text", ("ур+а, нашл+а!", "аг+а! нашл+а.", "ог+о? +это ты?"))
+def test_exclamation_retains_release(text):
+    frames = np.zeros(len(letters(text)[0]), np.int64)
+    frames[:3] = [8, 9, 10]
+    altered = margins(text, frames)
+    assert altered[:5].tolist() == [8, 9, 10, 7, 2]
+    assert not frames[3:].any()
+    np.testing.assert_array_equal(margins(text, altered), altered)
+    with pytest.raises(ValueError):
+        margins(text, frames[:-1])
