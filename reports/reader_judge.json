@@ -1,0 +1,177 @@
+{
+  "weights": "37fa35848bd7aa72a7da4a13f7e3cca0b2fb23d9af2ec3889c9f9ab4d2ab618c",
+  "source": "https://huggingface.co/datasets/google/xquad/resolve/51adfef1c1287aab1d2d91b5bead9bcfb9c68583/xquad.ru/validation-00000-of-00001.parquet",
+  "xquad_sha256": "90034e23fcdf29dbfc589951a160240cbf8e82afcb10995cfaf7e4ea98d10232",
+  "tydi": {
+    "before": {
+      "rows": 6490,
+      "top_document_correct": 543,
+      "time_ms": {
+        "p50": 4.34192,
+        "p95": 9.03618,
+        "p99": 11.76099,
+        "max": 20.56871
+      },
+      "wrong_row": 30,
+      "first": {
+        "n": 812,
+        "answered": 126,
+        "exact": 82,
+        "incorrect": 44,
+        "abstained": 686,
+        "precision": 0.65079,
+        "recall_over_all": 0.10099
+      }
+    },
+    "after": {
+      "rows": 6490,
+      "top_document_correct": 543,
+      "time_ms": {
+        "p50": 2.15357,
+        "p95": 6.55664,
+        "p99": 10.87682,
+        "max": 290.21672
+      },
+      "wrong_row": 0,
+      "first": {
+        "n": 812,
+        "answered": 35,
+        "exact": 31,
+        "incorrect": 4,
+        "abstained": 777,
+        "precision": 0.88571,
+        "recall_over_all": 0.03818
+      }
+    },
+    "identical_quotations": true
+  },
+  "tydi_without_source": {
+    "before": {
+      "rows": 5712,
+      "top_document_correct": 0,
+      "time_ms": {
+        "p50": 4.2585,
+        "p95": 9.36847,
+        "p99": 17.59428,
+        "max": 252.86366
+      },
+      "wrong_row": 111,
+      "first": {
+        "n": 812,
+        "answered": 111,
+        "exact": 0,
+        "incorrect": 111,
+        "abstained": 701,
+        "precision": 0.0,
+        "recall_over_all": 0.0
+      }
+    },
+    "after": {
+      "rows": 5712,
+      "top_document_correct": 0,
+      "time_ms": {
+        "p50": 2.05774,
+        "p95": 6.25657,
+        "p99": 9.535,
+        "max": 360.37743
+      },
+      "wrong_row": 1,
+      "first": {
+        "n": 812,
+        "answered": 1,
+        "exact": 0,
+        "incorrect": 1,
+        "abstained": 811,
+        "precision": 0.0,
+        "recall_over_all": 0.0
+      }
+    },
+    "identical_quotations": true
+  },
+  "xquad": {
+    "before": {
+      "rows": 6730,
+      "top_document_correct": 1051,
+      "time_ms": {
+        "p50": 5.38716,
+        "p95": 11.80692,
+        "p99": 19.45781,
+        "max": 487.65573
+      },
+      "wrong_row": 7,
+      "first": {
+        "n": 1190,
+        "answered": 107,
+        "exact": 42,
+        "incorrect": 65,
+        "abstained": 1083,
+        "precision": 0.39252,
+        "recall_over_all": 0.03529
+      }
+    },
+    "after": {
+      "rows": 6730,
+      "top_document_correct": 1051,
+      "time_ms": {
+        "p50": 3.45537,
+        "p95": 12.24332,
+        "p99": 28.55594,
+        "max": 305.30771
+      },
+      "wrong_row": 0,
+      "first": {
+        "n": 1190,
+        "answered": 21,
+        "exact": 9,
+        "incorrect": 12,
+        "abstained": 1169,
+        "precision": 0.42857,
+        "recall_over_all": 0.00756
+      }
+    },
+    "identical_quotations": true
+  },
+  "xquad_without_source": {
+    "before": {
+      "rows": 6490,
+      "top_document_correct": 0,
+      "time_ms": {
+        "p50": 4.82633,
+        "p95": 8.59503,
+        "p99": 20.18396,
+        "max": 340.87555
+      },
+      "wrong_row": 67,
+      "first": {
+        "n": 1190,
+        "answered": 67,
+        "exact": 0,
+        "incorrect": 67,
+        "abstained": 1123,
+        "precision": 0.0,
+        "recall_over_all": 0.0
+      }
+    },
+    "after": {
+      "rows": 6490,
+      "top_document_correct": 0,
+      "time_ms": {
+        "p50": 2.68778,
+        "p95": 7.52324,
+        "p99": 17.19932,
+        "max": 346.48007
+      },
+      "wrong_row": 0,
+      "first": {
+        "n": 1190,
+        "answered": 0,
+        "exact": 0,
+        "incorrect": 0,
+        "abstained": 1190,
+        "precision": null,
+        "recall_over_all": 0.0
+      }
+    },
+    "identical_quotations": true
+  }
+}
