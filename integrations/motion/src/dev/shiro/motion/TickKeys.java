@@ -51,6 +51,28 @@ final class TickKeys {
         return Trial.Status.READY;
     }
 
+    // Called only during an explicit, focused demonstration in a private
+    // creative session. Read the game's own movement controls, never OS keys.
+    static Trial.Status teaching(class_315 o, class_304 trial, class_304 coach) {
+        if (coach==null || coach==trial || coach.method_1435(trial) || trial.method_1435(coach) ||
+                !Boolean.FALSE.equals(o.method_42449().method_41753()) ||
+                !Boolean.FALSE.equals(o.method_42450().method_41753())) return Trial.Status.KEYS;
+        for (class_304 k : o.field_1839) {
+            if (k==coach || k==trial) continue;
+            if (k.method_1435(coach) || k.method_1435(trial)) return Trial.Status.KEYS;
+            if (k!=o.field_1894 && k!=o.field_1881 && k!=o.field_1913 && k!=o.field_1849 &&
+                    k!=o.field_1903 && k!=o.field_1867 && k!=o.field_1832 &&
+                    k.method_1434()) return Trial.Status.MANUAL;
+        }
+        return Trial.Status.READY;
+    }
+    static int sample(class_315 o) {
+        return (o.field_1894.method_1434()?1:0) | (o.field_1881.method_1434()?2:0)
+             | (o.field_1913.method_1434()?4:0) | (o.field_1849.method_1434()?8:0)
+             | (o.field_1903.method_1434()?16:0) | (o.field_1867.method_1434()?32:0)
+             | (o.field_1832.method_1434()?64:0);
+    }
+
     boolean pending() { return count > 0; }
 
     Trial.Status apply(class_310 client, class_304 toggle, int mask) {

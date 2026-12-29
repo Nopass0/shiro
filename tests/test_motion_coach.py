@@ -61,3 +61,11 @@ def test_no_label_or_look_leakage_and_one_neutral_tick():
     check = evaluate(source, CONFIG, return_arrays=True)
     np.testing.assert_array_equal(check[0][:, :50], correct[0][:, :50])
     np.testing.assert_array_equal(check[0][1:], correct[0][1:])
+
+
+def test_clustered_zero_has_zero_difference():
+    from bench.motion_coach import paired
+
+    r = paired(data(), ZERO)
+    assert set(r) == {"yaw", "double", "triple", "idle", "keys"}
+    assert all(interval == [0, 0, 0] for interval in r.values())

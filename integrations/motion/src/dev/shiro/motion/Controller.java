@@ -33,6 +33,54 @@ public final class Controller {
     private boolean valid;
     private final float pitchGain, yawGain;
     private final int[] held=new int[7];
+    private final float[] offset=new float[7];
+
+    /**
+     * Exactly one deliberately demonstrated sequence. Separate from the
+     * recurrent network. No pixels, poses or sequence of keys are retained.
+     * The player's inputs may teach only the seven movement biases.
+     */
+    static final class Lesson {
+        static final int FRAMES=160;
+        private final float[] residual=new float[7], information=new float[7];
+        private int frames;
+        void observe(float[] raw, int keys) {
+            if (frames>=FRAMES || (keys&~127)!=0 || raw.length<7)
+                throw new IllegalArgumentException("Invalid demonstration");
+            for(int i=0;i<7;i++) {
+                if (!Float.isFinite(raw[i])) throw new IllegalArgumentException("Invalid output");
+            }
+            if (++frames==1) return;
+            for(int i=0;i<7;i++) {
+                float p=sigmoid(raw[i]);
+                residual[i]+=((keys>>i)&1)-p;
+                information[i]+=p*(1f-p);
+            }
+        }
+        boolean ready() { return frames==FRAMES; }
+        float bias(int i) {
+            if (!ready()) throw new IllegalStateException("Incomplete demonstration");
+            float v=0.65f*residual[i]/(8f+information[i]);
+            return Math.max(-1.25f,Math.min(1.25f,v));
+        }
+        void erase() {
+            frames=0;
+            Arrays.fill(residual,0f);
+            Arrays.fill(information,0f);
+        }
+    }
+
+    void teach(Lesson demo,int keys) {
+        if (!valid) throw new IllegalStateException("Expected current image");
+        demo.observe(logits,keys);
+    }
+
+    void useLesson(Lesson demo) {
+        if (valid || !demo.ready()) throw new IllegalStateException("Wrong trial state");
+        for(int i=0;i<7;i++) offset[i]=demo.bias(i);
+    }
+
+    float adjustment(int i) { return offset[i]; }
 
     public static Controller load() {
         try (InputStream raw=Controller.class.getResourceAsStream("/shiro/motion.bin")) {
@@ -78,6 +126,7 @@ public final class Controller {
 
     /** Call before switching streams, after a skipped capture, or on user input. */
     public void reset() {
+        Arrays.fill(offset,0f);
         Arrays.fill(state,0f);
         Arrays.fill(held,0);
         Arrays.fill(previous,(byte)0); Arrays.fill(current,(byte)0);
@@ -233,9 +282,9 @@ public final class Controller {
         if(hasPlan)for(int i=0;i<AUX;i++)intermediate[h+e+i]=(float)Math.tanh(prediction[i]);
         linear(intermediate,logits,mw,mb);
         // Never bind attack/use or invent a click. Motion and camera only.
-        for(int i=0;i<7;i++)held[i]=sigmoid(logits[i])>=cut[i]?1:0;
-        if(held[0]+held[1]==2)held[logits[0]>=logits[1]?1:0]=0;
-        if(held[2]+held[3]==2)held[logits[2]>=logits[3]?3:2]=0;
+        for(int i=0;i<7;i++)held[i]=sigmoid(logits[i]+offset[i])>=cut[i]?1:0;
+        if(held[0]+held[1]==2)held[logits[0]+offset[0]>=logits[1]+offset[1]?1:0]=0;
+        if(held[2]+held[3]==2)held[logits[2]+offset[2]>=logits[3]+offset[3]?3:2]=0;
         boolean sprint=held[5]!=0&&held[0]!=0&&held[6]==0;
         return new Decision(held[0]!=0,held[1]!=0,held[2]!=0,held[3]!=0,held[4]!=0,
             sprint,held[6]!=0,angle(logits,KEYS,9f,pitchGain),angle(logits,KEYS+BINS,14f,yawGain));

@@ -20,6 +20,8 @@ public final class ShiroMotion implements ClientModInitializer {
         void initialize();
         // null cancels this trial when a frame is missing or unstable.
         Controller.Decision next(class_310 client);
+        void observe(Controller.Lesson demo, int mask);
+        void useLesson(Controller.Lesson demo);
         void clear();
     }
 
@@ -62,6 +64,10 @@ public final class ShiroMotion implements ClientModInitializer {
             }
         }
 
+        @Override public void observe(Controller.Lesson demo, int mask) { model.teach(demo,mask); }
+
+        @Override public void useLesson(Controller.Lesson demo) { model.useLesson(demo); }
+
         @Override public void clear() {
             if (model != null) model.reset();
             if (pixels != null) {
@@ -77,8 +83,15 @@ public final class ShiroMotion implements ClientModInitializer {
     private final Source source;
     private final TickKeys keys;
     private final LongSupplier clock;
-    private class_304 toggle;
+    private class_304 toggle, coach;
     private boolean disabled, awaitingEnd;
+    private final Trial.Button teacherButton = new Trial.Button();
+    private final Controller.Lesson lesson = new Controller.Lesson();
+    private View showing;
+    private long started, sampled;
+    private boolean teaching;
+    boolean watching() { return teaching; }
+    boolean learned() { return !teaching && lesson.ready(); }
 
     public ShiroMotion() {
         this(new Local(), TickKeys::physical, System::nanoTime);
@@ -100,7 +113,9 @@ public final class ShiroMotion implements ClientModInitializer {
         }
         toggle = KeyBindingHelper.registerKeyBinding(
             new class_304("key.shiro_motion.trial", 74, "category.shiro_motion")); // J
-        ClientTickEvents.START_CLIENT_TICK.register(c -> start(c, toggle));
+        coach = KeyBindingHelper.registerKeyBinding(
+            new class_304("key.shiro_motion.show", -1, "category.shiro_motion")); // unbound
+        ClientTickEvents.START_CLIENT_TICK.register(c -> start(c, toggle, coach));
         ClientTickEvents.END_CLIENT_TICK.register(c -> end(c, toggle));
     }
 
@@ -109,6 +124,10 @@ public final class ShiroMotion implements ClientModInitializer {
     }
 
     static View view(class_310 c, class_304 toggle) {
+        return inspect(c,toggle,null);
+    }
+
+    private static View inspect(class_310 c, class_304 toggle, class_304 show) {
         if (!c.method_1542() || c.method_1558() != null) return blocked(Status.PRIVATE);
         var server = c.method_1576();
         if (server == null || server.method_3860() || server.method_3756() != -1 ||
@@ -124,28 +143,115 @@ public final class ShiroMotion implements ClientModInitializer {
                 player.method_5771() || !c.field_1690.method_31044().method_31034())
             return blocked(Status.PLAYER);
 
-        return new View(server, c.field_1687, player, TickKeys.guard(c.field_1690, toggle),
+        Status permission = show==null ? TickKeys.guard(c.field_1690, toggle)
+            : TickKeys.teaching(c.field_1690,toggle,show);
+        return new View(server, c.field_1687, player, permission,
             player.method_24828(), player.method_36455(), player.method_36454(),
             c.field_1729.method_1603(), c.field_1729.method_1604());
     }
 
     boolean active() { return trial.running(); }
 
-    void start(class_310 c, class_304 key) {
+    private void erase() {
+        lesson.erase();
+        showing=null;
+        teaching=false;
+        started=sampled=0;
+    }
+
+    private static boolean finite(View v) {
+        return Float.isFinite(v.pitch()) && Float.isFinite(v.yaw()) && Math.abs(v.pitch())<=90 &&
+                Double.isFinite(v.mouseX()) && Double.isFinite(v.mouseY());
+    }
+
+    private Status verify(View v, long now) {
+        if (v.guard()!=Status.READY) return v.guard();
+        if (!finite(v)) return Status.MANUAL;
+        if (v.server()!=showing.server() || v.world()!=showing.world() ||
+                v.player()!=showing.player()) return Status.CHANGED;
+        if (now<sampled) return Status.SLOW;
+        if (!teaching) return now-sampled>=60*Trial.SECOND ? Status.FORGOT : Status.READY;
+        if (now-sampled>350_000_000L || now-started>10*Trial.SECOND) return Status.SLOW;
+        return Status.READY;
+    }
+
+    private void demonstrate(class_310 c, class_304 key, class_304 show) {
+        long now=clock.getAsLong();
+        View before=inspect(c,key,show);
+        Status status=verify(before,now);
+        if (status!=Status.READY) { stop(c,status); return; }
+        if (now-sampled<20_000_000L) return;
+        int labels=TickKeys.sample(c.field_1690);
+        // The predicted command is deliberately discarded. No trial is armed.
+        if (source.next(c)==null) { stop(c,Status.FRAME); return; }
+        View after=inspect(c,key,show);
+        now=clock.getAsLong();
+        status=verify(after,now);
+        if (status!=Status.READY || labels!=TickKeys.sample(c.field_1690)) {
+            stop(c,status==Status.READY?Status.MANUAL:status);
+            return;
+        }
+        source.observe(lesson,labels);
+        sampled=now;
+        if (lesson.ready()) {
+            teaching=false;
+            source.clear();
+            post(c,Status.LEARNED);
+        }
+    }
+
+    // Kept for the original one-button bridge tests.
+    void start(class_310 c, class_304 key) { start(c,key,null); }
+
+    void start(class_310 c, class_304 key, class_304 show) {
         if (disabled) return;
         try {
             boolean event = false;
             while (key.method_1436()) event = true;
-            boolean request = button.edge(key.method_1434(), event, active());
-            if (awaitingEnd || keys.pending() || (request && active())) {
+            boolean request = button.edge(key.method_1434(), event, active() || watching());
+            boolean present=false;
+            if (show!=null) {
+                boolean hit=false;
+                while (show.method_1436()) hit=true;
+                present=teacherButton.edge(show.method_1434(),hit,active() || showing!=null);
+            }
+            if (awaitingEnd || keys.pending() || (request && (active() || watching())) ||
+                    (present && (active() || showing!=null || request))) {
                 stop(c, Status.STOP);
                 return;
+            }
+            if (present) {
+                View v=inspect(c,key,show);
+                Status status=v.guard();
+                if (status==Status.READY && !finite(v)) status=Status.MANUAL;
+                if (status==Status.READY && !v.grounded()) status=Status.PLAYER;
+                if (status!=Status.READY) { post(c,status); return; }
+                erase();
+                showing=v;
+                teaching=true;
+                started=sampled=clock.getAsLong();
+                post(c,Status.TEACH);
+                return;
+            }
+            if (watching()) {
+                demonstrate(c,key,show);
+                return;
+            }
+            if (showing!=null) {
+                Status status=verify(inspect(c,key,show),clock.getAsLong());
+                if (status!=Status.READY) { stop(c,status); return; }
             }
             if (!active()) {
                 if (!request) return;
                 // No capture on the arming edge. A subsequent tick must
                 // independently see the same private world and view.
-                post(c, trial.arm(view(c, key), clock.getAsLong()));
+                Status armed=trial.arm(view(c, key), clock.getAsLong());
+                if (active() && learned()) {
+                    source.useLesson(lesson);
+                    erase();
+                    armed=Status.ADAPTED;
+                }
+                post(c, armed);
                 awaitingEnd = active();
                 return;
             }
@@ -198,6 +304,7 @@ public final class ShiroMotion implements ClientModInitializer {
     private void stop(class_310 c, Status status) {
         awaitingEnd = false;
         trial.clear();
+        erase();
         try {
             keys.release(c);
         } finally {

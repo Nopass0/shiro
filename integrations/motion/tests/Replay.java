@@ -123,8 +123,43 @@ public final class Replay {
         require(!key.edge(false, true, false), "stale activation");
     }
 
+    private static void train() {
+        var model=Controller.load();
+        var demo=new Controller.Lesson();
+        var rgb=new byte[128*72*3];
+        try {
+            model.teach(demo,0);
+            throw new AssertionError("no frame");
+        } catch (IllegalStateException expected) { /* a new frame is required */ }
+        try {
+            demo.observe(new float[7],128);
+            throw new AssertionError("invalid mask");
+        } catch (IllegalArgumentException expected) { /* only seven actions */ }
+        float[] invalid=new float[7];
+        invalid[3]=Float.NaN;
+        try {
+            demo.observe(invalid,0);
+            throw new AssertionError("invalid logit");
+        } catch (IllegalArgumentException expected) { /* cannot poison a demo */ }
+        for(int i=0;i<160;i++) {
+            sample(rgb,i);
+            model.tick(rgb);
+            model.teach(demo,1);
+            require(demo.ready()==(i==159),"timing");
+        }
+        model.reset();
+        model.useLesson(demo);
+        demo.erase();
+        require(model.adjustment(0)>0 && model.adjustment(1)<0 && !demo.ready(),"adaptation");
+        for(int i=0;i<7;i++) require(Math.abs(model.adjustment(i))<=1.25f,"unbounded");
+        require(model.tick(rgb).equals(IDLE),"cold playback");
+        model.reset();
+        for(int i=0;i<7;i++) require(model.adjustment(i)==0,"reset");
+    }
+
     public static void main(String[] args) {
         model();
+        train();
         decisions();
         time();
         System.out.println("All 128 motion combinations, jump guard, camera and time limits passed");

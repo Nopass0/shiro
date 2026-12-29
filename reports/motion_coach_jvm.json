@@ -1,0 +1,43 @@
+{
+  "episode": "c07/00478",
+  "rgb": "55c1f08884cc040f080394a17f3ec43332ac819f82786b20f06a250e8102be92",
+  "jar": "cccaaa2b088ecc4bd44f157ffa5f8ed22d5a6280b094914418d4f10d4629e815",
+  "weights": "14bde2d153526033d1f44d02596ef49b88ba900c2c793f226cb7d208f44a1a95",
+  "kernel": "688ed91f3b2a4a",
+  "source": "fad2a44edc2d5ae910b861a0efacca72d2e5d53f753bec83319b5129f75ba9ad",
+  "windows": 17,
+  "flags": [
+    "-XX:ActiveProcessorCount=1",
+    "-XX:-UseSuperWord",
+    "-XX:UseAVX=0",
+    "-XX:+UseSerialGC",
+    "-Xms14m",
+    "-Xmx24m"
+  ],
+  "taught": 2720,
+  "predicted": 2720,
+  "masks_different": 0,
+  "bias_max_abs": 1.1324882507324219e-06,
+  "angles_max_deg": 1.1444091796875e-05,
+  "timed_each": 2400,
+  "ns_p50_p95_p99_max": {
+    "with_update": [
+      238860,
+      820830,
+      4488927,
+      13316025
+    ],
+    "application": [
+      235105,
+      766818,
+      5241024,
+      50154947
+    ],
+    "update_only": [
+      601,
+      2223,
+      6710,
+      6629860
+    ]
+  }
+}

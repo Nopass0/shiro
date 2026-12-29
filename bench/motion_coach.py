@@ -249,8 +249,10 @@ def paired(data, config):
     comparison = []
     for params in (ZERO, config):
         k, angle, y, _ = evaluate(data, params, return_arrays=True)
-        pred = events(k, angle)
-        true = events(y, y[:, :, -2:])
+        pred = events(k.reshape(-1, 9), angle.reshape(-1, 2)).reshape(-1, SCORE, 4)
+        true = events(y.reshape(-1, 11), y[:, :, -2:].reshape(-1, 2)).reshape(
+            -1, SCORE, 4
+        )
         part = []
         for name in groups:
             pick = labels == name

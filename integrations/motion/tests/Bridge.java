@@ -78,15 +78,16 @@ public final class Bridge {
         @Override public Object method_41753() { return toggled; }
     }
     private static final class Options extends class_315 {
-        final Key hotkey = new Key(), other = new Key();
+        final Key hotkey = new Key(), other = new Key(), demo = new Key();
         final Key[] move = new Key[7];
         final Option sneak = new Option(), sprint = new Option();
         boolean first = true;
         Options() {
-            field_1839 = new class_304[9];
+            field_1839 = new class_304[10];
             for (int i = 0; i < move.length; i++) field_1839[i] = move[i] = new Key();
             field_1839[7] = hotkey;
             field_1839[8] = other;
+            field_1839[9] = demo;
             field_1894 = move[0];
             field_1881 = move[1];
             field_1913 = move[2];
@@ -119,7 +120,7 @@ public final class Bridge {
         class_642 remote;
         class_4071 overlay;
         class_1297 camera = player;
-        int reads, resets;
+        int reads, resets, observations, lessons;
         long now = 1;
         Runnable onRead = () -> {};
         final ShiroMotion mod = new ShiroMotion(this, (c,k) -> ((Key) k).physical, () -> now);
@@ -142,12 +143,29 @@ public final class Bridge {
 
         @Override public void initialize() {}
         @Override public Controller.Decision next(class_310 c) {
-            require(mod.active() && c == this, "capture without arm");
+            require((mod.active() ^ mod.watching()) && c == this, "capture without arm");
             reads++;
             onRead.run();
             return next;
         }
+        @Override public void observe(Controller.Lesson lesson, int mask) {
+            require(mod.watching() && !mod.active(), "teaching during control");
+            observations++;
+            lesson.observe(new float[7],mask);
+        }
+        @Override public void useLesson(Controller.Lesson lesson) {
+            require(lesson.ready() && mod.active(), "premature use");
+            require(lesson.bias(0)>0 && lesson.bias(1)<0, "unexpected movement adjustment");
+            lessons++;
+        }
         @Override public void clear() { resets++; }
+
+        void teachStep() { now += 50_000_000; mod.start(this,toggle,options.demo); finish(); }
+        void show() {
+            options.demo.push();
+            teachStep();
+            options.demo.down=false;
+        }
 
         void start() { now += 50_000_000; mod.start(this, toggle); }
         void finish() { mod.end(this, toggle); }
@@ -328,6 +346,78 @@ public final class Bridge {
                 "stale command");
     }
 
+    private static Game demonstrated() {
+        var g = new Game();
+        g.show();
+        require(g.mod.watching() && !g.mod.active() && g.reads==0,"premature capture");
+        g.options.move[0].down=true;
+        for(int i=0;i<160;i++) {
+            g.options.move[4].down=i%12==1;
+            g.mouse.x+=1;
+            g.player.yaw+=.1f;
+            g.teachStep();
+            require(!g.mod.active() && g.player.turns==0 && g.options.move[0].down,
+                    "demonstration changed input");
+            for(Key key:g.options.move)
+                require(key.sets==0 && key.unsets==0,"demonstration pressed or released");
+        }
+        g.options.move[0].down=false;
+        g.options.move[4].down=false;
+        require(!g.mod.watching() && g.mod.learned() && g.lessons==0 &&
+                g.reads==160 && g.observations==160,"demo didn't commit");
+        for(int i=0;i<20;i++) g.teachStep();
+        require(g.reads==160 && g.mod.learned() && !g.mod.active(),"captured while idle");
+        return g;
+    }
+
+    private static void teaching() {
+        Game g=demonstrated();
+        g.toggle.push();
+        g.teachStep();
+        g.toggle.down=false;
+        require(g.mod.active() && !g.mod.learned() && g.lessons==1,"demo not consumed");
+        g.teachStep();
+        g.mouse.x++;
+        g.teachStep();
+        require(!g.mod.active() && g.options.down()==0 && g.reads==161,"manual override");
+        g.arm();
+        require(g.lessons==1,"lesson must be single-use");
+        g=demonstrated();
+        g.show();
+        require(!g.mod.learned() && !g.mod.watching(),"explicit discard");
+        g=demonstrated();
+        g.server=new Server();
+        g.toggle.push();
+        g.teachStep();
+        require(!g.mod.learned() && !g.mod.active() && g.lessons==0,"crossed worlds");
+        g=demonstrated();
+        g.now+=61*SECOND;
+        g.teachStep();
+        require(!g.mod.learned(),"stale lesson");
+        g=new Game();
+        g.show();
+        g.toggle.push();
+        g.teachStep();
+        require(!g.mod.watching() && !g.mod.active() && g.reads==0,"trial key must cancel");
+        g=new Game();
+        g.toggle.push();
+        g.show();
+        require(!g.mod.watching() && !g.mod.active(),"conflicting commands");
+        for (Consumer<Game> invalid : guards()) {
+            Game blocked=new Game();
+            invalid.accept(blocked);
+            blocked.show();
+            require(!blocked.mod.watching() && blocked.reads==0,"invalid lesson started");
+            Game late=new Game();
+            late.show();
+            late.onRead=()->invalid.accept(late);
+            late.teachStep();
+            require(!late.mod.watching() && !late.mod.active() &&
+                    late.observations==0 && late.player.turns==0,"late guard bypass");
+        }
+        System.out.println("Demo, one-use, expiry, cancellation and all late guards passed");
+    }
+
     public static void main(String[] args) throws Exception {
         Class.forName("dev.shiro.motion.ShiroMotion", true, Bridge.class.getClassLoader());
         if (args.length == 1 && args[0].equals("bad-weights")) {
@@ -348,6 +438,7 @@ public final class Bridge {
         guardsAndRaces();
         normal();
         interrupts();
+        teaching();
         System.out.println("Bridge passed " + guards().size() +
             " blockers at arm, before read and between observation and application");
         System.out.println("Simultaneous keys, manual takeover, failure cleanup and timing checks passed");

@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "id": "shiro_motion",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "name": "Shiro Motion",
-  "description": "Opt-in, short, first-person movement and look trials in a private creative world. Local inference only.",
+  "description": "Opt-in, short, first-person movement and look trials in a private creative world. Optional in-memory demo for one trial. All processing is local.",
   "environment": "client",
   "entrypoints": { "client": ["dev.shiro.motion.ShiroMotion"] },
   "depends": {
