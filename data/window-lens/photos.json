@@ -1,0 +1,5227 @@
+{
+  "license": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "Open Images 2018-04 train. Original photos omitted. Author-disjoint benchmark with manually labelled visible screen corners and selected public UI text in source coordinates. Text may omit accents and punctuation.",
+  "photos": {
+    "ce8fcfe380fe3a74": {
+      "author": "Syed Ikhwan",
+      "url": "https://www.flickr.com/photos/syedikhwan/15042376242",
+      "split": "test",
+      "sha256": "e4c28ef20669dbfa0b9414fe9a62ce22b0f8e54b6041177afba59340e9fc8de5",
+      "size": [
+        1024,
+        1024
+      ],
+      "kind": "partial",
+      "text": [
+        [
+          "Bookmarks",
+          152,
+          24,
+          240,
+          52
+        ],
+        [
+          "Users",
+          314,
+          26,
+          363,
+          55
+        ],
+        [
+          "Recently viewed",
+          465,
+          147,
+          562,
+          168
+        ],
+        [
+          "Bonus questions",
+          3,
+          223,
+          203,
+          258
+        ],
+        [
+          "Countryside",
+          448,
+          397,
+          551,
+          433
+        ],
+        [
+          "Romance / Honeymoon",
+          397,
+          430,
+          568,
+          465
+        ]
+      ]
+    },
+    "ac741c41005b6589": {
+      "author": "Fiona Henderson",
+      "url": "https://www.flickr.com/photos/fifikins/20835733991",
+      "split": "test",
+      "sha256": "498067932d35fbdb78a5a7327e4fd0d91f07ede462de0e344873024727a4d91c",
+      "size": [
+        1024,
+        1024
+      ],
+      "kind": "partial",
+      "text": [
+        [
+          "Identify",
+          92,
+          11,
+          188,
+          49
+        ],
+        [
+          "Situation",
+          102,
+          56,
+          210,
+          90
+        ],
+        [
+          "APPS",
+          760,
+          317,
+          794,
+          337
+        ],
+        [
+          "echo",
+          828,
+          308,
+          893,
+          342
+        ]
+      ]
+    },
+    "5b56822b7fa4b42f": {
+      "author": "Al Pavangkanan",
+      "url": "https://www.flickr.com/photos/drtran/4579632767",
+      "split": "test",
+      "sha256": "ed75be389a3164397ad1829cbb74c66c1f7d029af347cb2722f0d47a49b4bb58",
+      "size": [
+        1024,
+        768
+      ],
+      "kind": "other"
+    },
+    "f5fb14fc5548b458": {
+      "author": "Chunghyo Bak",
+      "url": "https://www.flickr.com/photos/ronanpark/5181056464",
+      "split": "dev",
+      "sha256": "c4e5ab1518952f58e6711a9077dff9e3f08100dbde795379c5af30ad7cbeb127",
+      "size": [
+        1024,
+        683
+      ],
+      "kind": "other"
+    },
+    "36555b710c77879f": {
+      "author": "陈 少举",
+      "url": "https://www.flickr.com/photos/chenshaoju/4645939605",
+      "split": "dev",
+      "sha256": "ad9a0e875036ab60631b9e940f076abbd1ca05b518b4d081b2a9fe4eefd1edbf",
+      "size": [
+        1024,
+        768
+      ],
+      "kind": "other"
+    },
+    "285023ab558dd26a": {
+      "author": "Priscilla Jordão",
+      "url": "https://www.flickr.com/photos/prijordao/3119440914",
+      "split": "dev",
+      "sha256": "807fec1619ba641fd4b5cb40ea04f1aa1d4805a15444d00412c09ba0c75451e7",
+      "size": [
+        1024,
+        768
+      ],
+      "kind": "partial"
+    },
+    "00613c113f75a36b": {
+      "author": "Dan Taylor-Watt",
+      "url": "https://www.flickr.com/photos/dantaylor/2657755225",
+      "split": "dev",
+      "sha256": "0ca0851c8e9f721d1c0e9089e5089e4589b99bc3e9adf01fddd68effa239a3ae",
+      "size": [
+        1024,
+        768
+      ],
+      "kind": "multiple"
+    },
+    "64ce9b86223902c0": {
+      "author": "John Blyberg",
+      "url": "https://www.flickr.com/photos/jblyberg/5489400669",
+      "split": "dev",
+      "sha256": "e0343e3d3185f1d63fed118f5e687ec792a895a06217bde4f47d27d0030c4aeb",
+      "size": [
+        1024,
+        768
+      ],
+      "kind": "other"
+    },
+    "a9977b2697ebea2f": {
+      "author": "OiMax",
+      "url": "https://www.flickr.com/photos/oimax/754664420",
+      "split": "test",
+      "sha256": "998665ce5c343305efd71277478b4a4f1e145a8de241c13222ca051afec34b62",
+      "size": [
+        1024,
+        683
+      ],
+      "kind": "multiple"
+    },
+    "cd8b97d4671060e1": {
+      "author": "lpiepiora",
+      "url": "https://www.flickr.com/photos/lpiepiora/447664870",
+      "split": "test",
+      "sha256": "0163f201ce25b133919d973705e4e813336d4fa71f87bfbae01eb77482719eaf",
+      "size": [
+        1024,
+        675
+      ],
+      "kind": "other"
+    },
+    "00f2af4541b25cba": {
+      "author": "darrenleno",
+      "url": "https://www.flickr.com/photos/38767031@N00/6903199386",
+      "split": "dev",
+      "sha256": "3faac60199d63a1075de05b76b3f5ae5774bbf898f9a524a5f61d04d4fc42cf1",
+      "size": [
+        1024,
+        680
+      ],
+      "kind": "other"
+    },
+    "09797e4ab3d32866": {
+      "author": "uka0310",
+      "url": "https://www.flickr.com/photos/uka0310/7031986679",
+      "split": "test",
+      "sha256": "3ed39bfa61401f95cf1e3c000d8dfcb232f4a1e0e769f263a5d5500b65ba9a90",
+      "size": [
+        1024,
+        684
+      ],
+      "kind": "partial",
+      "text": [
+        [
+          "ubuntu",
+          528,
+          195,
+          659,
+          271
+        ]
+      ]
+    },
+    "59427ab795732bab": {
+      "author": "Staffan Hjalmarsson",
+      "url": "https://www.flickr.com/photos/gullspangsmodellen/3673101570",
+      "split": "dev",
+      "sha256": "69da9c36eecad1769d359cb23c2fa1d09dbdc17b8590c54c070136df0c2d0446",
+      "size": [
+        1024,
+        683
+      ],
+      "kind": "other"
+    },
+    "447cbbafb2405e60": {
+      "author": "Jack_Herrick",
+      "url": "https://www.flickr.com/photos/63434563@N00/17165574987",
+      "split": "dev",
+      "sha256": "336cfa2598ccae808b347e9ae42d9497e8842144f7382a1c2e9a182187ce3404",
+      "size": [
+        1024,
+        768
+      ],
+      "kind": "partial",
+      "text": [
+        [
+          "Search",
+          487,
+          0,
+          531,
+          25
+        ],
+        [
+          "Make Pie Crust",
+          227,
+          241,
+          374,
+          267
+        ],
+        [
+          "Random Article",
+          640,
+          317,
+          704,
+          340
+        ],
+        [
+          "Write An Article",
+          705,
+          317,
+          770,
+          340
+        ]
+      ]
+    },
+    "0a627665f5dec4ad": {
+      "author": "Tim Walker",
+      "url": "https://www.flickr.com/photos/timjoyfamily/7273529166",
+      "split": "dev",
+      "sha256": "6843b342f74dce713c14c8e04255de7d39e9b05616369233d34255b830b4b9cd",
+      "size": [
+        1024,
+        768
+      ],
+      "kind": "other"
+    },
+    "aeace4f88c975564": {
+      "author": "Dana Moos",
+      "url": "https://www.flickr.com/photos/dana_moos/16025493524",
+      "split": "dev",
+      "sha256": "166f178776c68bd0f03e3c7bb1425edf59d960b04f9da9f3492fe3e6b6282c2c",
+      "size": [
+        1024,
+        1024
+      ],
+      "kind": "other"
+    },
+    "0105018670354e7b": {
+      "author": "Darla Mack",
+      "url": "https://www.flickr.com/photos/darla/15535707986/",
+      "split": "test",
+      "sha256": "3c7be31ceee636e2714bdf6be9f4bf784260039381935377d3a9a8256402a639",
+      "size": [
+        1024,
+        1024
+      ],
+      "kind": "partial",
+      "text": [
+        [
+          "File",
+          87,
+          89,
+          117,
+          115
+        ],
+        [
+          "Edit",
+          124,
+          89,
+          163,
+          115
+        ],
+        [
+          "Window",
+          168,
+          89,
+          226,
+          114
+        ],
+        [
+          "OS X Yosemite",
+          414,
+          365,
+          673,
+          409
+        ],
+        [
+          "Ready to install",
+          489,
+          412,
+          597,
+          441
+        ]
+      ]
+    },
+    "5af92012cc0e42ee": {
+      "author": "Sassy Gardener",
+      "url": "https://www.flickr.com/photos/64776479@N00/21562515",
+      "split": "dev",
+      "sha256": "92862ec14560cdab7de17cdcc1fc1690b93dd657268a47d05d614a5409347677",
+      "size": [
+        1024,
+        838
+      ],
+      "kind": "other"
+    },
+    "c55b011556588a82": {
+      "author": "PJ Davis",
+      "url": "https://www.flickr.com/photos/pjdavis/2470952777",
+      "split": "test",
+      "sha256": "7cb58f3be45529dd0c457141c151a40e4e31c8c873fc3954e21400f1aca3e0b6",
+      "size": [
+        1024,
+        819
+      ],
+      "kind": "other"
+    },
+    "8d746058feccc8ee": {
+      "author": "Eduardo Quagliato",
+      "url": "https://www.flickr.com/photos/duhhquagliato/4156171649",
+      "split": "test",
+      "sha256": "9d903bbda82c128d1b076bd88932cedf683cddbc7378df40a663c55b0c6b08d2",
+      "size": [
+        1024,
+        768
+      ],
+      "kind": "other"
+    },
+    "c48b992969316588": {
+      "author": "MarLeah Cole",
+      "url": "https://www.flickr.com/photos/marleahjoy/12764474904",
+      "split": "test",
+      "sha256": "7bfe5e46a0f73fc060b8dcc23825d0f45e4a40d79d76be0c76a1713489014ec7",
+      "size": [
+        1024,
+        683
+      ],
+      "kind": "other"
+    },
+    "7df1016f518566ea": {
+      "author": "RO ___Garcia",
+      "url": "https://www.flickr.com/photos/rld/1204516152",
+      "split": "dev",
+      "sha256": "7a8223670d6a8275eb47055ca972bedd5e62d14cdcfa1fe6a8fcdec3d79aefd2",
+      "size": [
+        1024,
+        768
+      ],
+      "kind": "partial",
+      "text": [
+        [
+          "Aplicaciones",
+          133,
+          223,
+          233,
+          272
+        ],
+        [
+          "Lugares",
+          232,
+          243,
+          294,
+          284
+        ],
+        [
+          "Refactor",
+          249,
+          300,
+          313,
+          330
+        ],
+        [
+          "Navigate",
+          316,
+          313,
+          389,
+          348
+        ],
+        [
+          "Package Explorer",
+          129,
+          347,
+          263,
+          393
+        ],
+        [
+          "Hierarchy",
+          302,
+          370,
+          374,
+          408
+        ]
+      ]
+    },
+    "656d1419e8a43c7e": {
+      "author": "Tomás J. Sepúlveda",
+      "url": "https://www.flickr.com/photos/tuguriodetom/215521936",
+      "split": "test",
+      "sha256": "9163a5ff3ce4c7c9a3de3a31d5a7922034b39af8e71b861a05da68dbb8987226",
+      "size": [
+        1024,
+        768
+      ],
+      "kind": "partial",
+      "text": [
+        [
+          "Install",
+          104,
+          57,
+          149,
+          79
+        ],
+        [
+          "25%",
+          437,
+          196,
+          472,
+          219
+        ],
+        [
+          "Copiando archivos",
+          297,
+          218,
+          399,
+          246
+        ]
+      ]
+    },
+    "0cc3ca45ff090d06": {
+      "author": "Patrick",
+      "url": "https://www.flickr.com/photos/-heinecke-/5161468303",
+      "split": "dev",
+      "sha256": "e4fac3863b6e6bac7a18fc4e20d94e339035b217851f88bf0165131e55339680",
+      "size": [
+        1024,
+        755
+      ],
+      "kind": "other"
+    },
+    "4399a041ced4f7e8": {
+      "author": "James Cridland",
+      "url": "https://www.flickr.com/photos/jamescridland/8522579284",
+      "split": "test",
+      "sha256": "d71ff8af676f6f0d1940e1f581533adbb63f2cfdaaee1b0d82314a8524c5586e",
+      "size": [
+        1024,
+        768
+      ],
+      "kind": "partial",
+      "text": [
+        [
+          "Home",
+          233,
+          13,
+          292,
+          41
+        ],
+        [
+          "Playing Now",
+          221,
+          85,
+          352,
+          117
+        ],
+        [
+          "Chat Box",
+          822,
+          101,
+          940,
+          135
+        ],
+        [
+          "Rate this song now",
+          320,
+          205,
+          508,
+          242
+        ],
+        [
+          "Share",
+          518,
+          214,
+          558,
+          238
+        ],
+        [
+          "Playing Next",
+          213,
+          267,
+          344,
+          307
+        ]
+      ]
+    },
+    "9c4d0c619622846a": {
+      "author": "George Parrilla",
+      "url": "https://www.flickr.com/photos/georgeparrilla/3257638786",
+      "split": "dev",
+      "sha256": "7f437134b60503977f468114d8757e2619a48f27cd8a9ae73b7a6f5cd6ce4129",
+      "size": [
+        1024,
+        681
+      ],
+      "kind": "partial"
+    },
+    "c7d99fa570f536e7": {
+      "author": "Luca Hammer",
+      "url": "https://www.flickr.com/photos/8573146@N04/14476664477",
+      "split": "test",
+      "sha256": "3651d9987d31ce0b101684f5b6777817387131ecf2e900858584ada7395eb7e0",
+      "size": [
+        1024,
+        578
+      ],
+      "kind": "other"
+    },
+    "786bf1fb5e8e1089": {
+      "author": "Ferdinand Svehla",
+      "url": "https://www.flickr.com/photos/fsvehla/3347596426",
+      "split": "test",
+      "sha256": "b98b9425cf41bf249e022658d1493be40f158a1ccb5be267d7cc1987ac8f0d52",
+      "size": [
+        1024,
+        681
+      ],
+      "kind": "other"
+    },
+    "7a445cd9380d4586": {
+      "author": "Marty McGuire",
+      "url": "https://www.flickr.com/photos/schmarty/4051460460",
+      "split": "dev",
+      "sha256": "c7953e9378927a545970a1847e939d25cb98ace19f1ec81afb39e07f9651e06a",
+      "size": [
+        1024,
+        768
+      ],
+      "kind": "other"
+    },
+    "7af3dbf3c5b5e36e": {
+      "author": "Social Innovation Camp",
+      "url": "https://www.flickr.com/photos/sicamp/7356908692",
+      "split": "dev",
+      "sha256": "acaa906b17648f424b164d5880b727b376bce16caa4c4fa6c46967d991d59adb",
+      "size": [
+        1024,
+        681
+      ],
+      "kind": "partial"
+    },
+    "3c088912095ef600": {
+      "author": "Tatsuo Yamashita",
+      "url": "https://www.flickr.com/photos/yto/7981735088",
+      "split": "dev",
+      "sha256": "33a2351a6edcee36e060d27a57857baa6f22076b2a21e47e99b2366e2b1ded47",
+      "size": [
+        1024,
+        768
+      ],
+      "kind": "partial"
+    },
+    "1760ed86530e0454": {
+      "author": "David Wallace",
+      "url": "https://www.flickr.com/photos/dnwallace/3348995886",
+      "split": "dev",
+      "sha256": "aaf03ecb76796daf80d590f611c0c53f229b0ca99105b015109e8641df34eefe",
+      "size": [
+        1024,
+        768
+      ],
+      "kind": "other"
+    },
+    "0c72e3c1793eb8cc": {
+      "author": "Yortw",
+      "url": "https://www.flickr.com/photos/yortw/5384119774",
+      "split": "dev",
+      "sha256": "18063304d0239ab826a376279c741d3493f365d03484e3f627353fe22adcbbe7",
+      "size": [
+        1024,
+        768
+      ],
+      "kind": "partial"
+    },
+    "25177d06e1fbb86a": {
+      "author": "Laurie Sullivan",
+      "url": "https://www.flickr.com/photos/projectdiscovery/7142853061",
+      "split": "dev",
+      "sha256": "9839f5349dafb8c2b95faf68b6864886d11a90b83c4329950f7a875ba7835b9f",
+      "size": [
+        1024,
+        768
+      ],
+      "kind": "partial"
+    },
+    "cf8e0f826581755a": {
+      "author": "Prem Sichanugrist",
+      "url": "https://www.flickr.com/photos/sikachu/5963161796",
+      "split": "dev",
+      "sha256": "dfb281ba3bc79c33954cc614fdc84176477b3cc342544daa0f2277b1a4b51966",
+      "size": [
+        1024,
+        765
+      ],
+      "kind": "other"
+    },
+    "5493d36a425d32b8": {
+      "author": "TINT",
+      "url": "https://www.flickr.com/photos/39731220@N02/6260658725",
+      "split": "dev",
+      "sha256": "2d52f60779e73d4262292c329b71a9baf945e055cfc733c7d3e0c0fde55cee51",
+      "size": [
+        1024,
+        683
+      ],
+      "kind": "partial"
+    },
+    "00f7ecdaa0f46d0d": {
+      "author": "Mike Lee",
+      "url": "https://www.flickr.com/photos/curiouslee/4762774786",
+      "split": "test",
+      "sha256": "eeaa7cbde307cf70fc17347865c7da542cc5bd174e60038ffcfdf7644e700b7f",
+      "size": [
+        1024,
+        768
+      ],
+      "kind": "partial",
+      "text": [
+        [
+          "Firefox",
+          283,
+          0,
+          341,
+          22
+        ],
+        [
+          "Google Chrome",
+          286,
+          97,
+          353,
+          142
+        ],
+        [
+          "Kindle for PC",
+          358,
+          98,
+          450,
+          127
+        ],
+        [
+          "Safari",
+          384,
+          207,
+          434,
+          235
+        ],
+        [
+          "Scratch",
+          298,
+          311,
+          362,
+          342
+        ],
+        [
+          "Elements of Diffusion",
+          539,
+          66,
+          870,
+          114
+        ]
+      ]
+    },
+    "c4fa6d6a4cf866a8": {
+      "author": "Alexander Andrade",
+      "url": "https://www.flickr.com/photos/ambigel/8016231128",
+      "split": "dev",
+      "sha256": "9aab2bac46e76e697db70a70918207eb4c6c2f1937fff06b47e22ba0b4b48b48",
+      "size": [
+        1024,
+        1024
+      ],
+      "kind": "other"
+    },
+    "5194f2554e4ebb7d": {
+      "author": "Stephen Weber",
+      "url": "https://www.flickr.com/photos/singpolyma/3083653294",
+      "split": "dev",
+      "sha256": "b7d927eb32b432735d137335bd1f67caca8c3cfb2424dc2a7d8b0f23e6473188",
+      "size": [
+        1024,
+        768
+      ],
+      "kind": "full",
+      "corners": [
+        392,
+        49,
+        853,
+        36,
+        795,
+        404,
+        339,
+        326
+      ]
+    },
+    "63585285b1b9bef0": {
+      "author": "Lisa Williams",
+      "url": "https://www.flickr.com/photos/lisawilliams/3294642435",
+      "split": "test",
+      "sha256": "74b80d159081175e6dd86e600a4030b9b89d521a5a3c42d547f22e53f03fefea",
+      "size": [
+        1024,
+        768
+      ],
+      "kind": "other"
+    },
+    "4a49a7146cfd1a95": {
+      "author": "Denis Kortunov",
+      "url": "https://www.flickr.com/photos/kortunov/8263004439",
+      "split": "dev",
+      "sha256": "844dca553e3210749ed59c0f5fa0e818820eb219246ed8f41d657a6f7715bab7",
+      "size": [
+        1024,
+        1024
+      ],
+      "kind": "full",
+      "corners": [
+        241,
+        190,
+        799,
+        190,
+        814,
+        539,
+        232,
+        539
+      ]
+    },
+    "fbc604db7a980eff": {
+      "author": "Nathan Borror",
+      "url": "https://www.flickr.com/photos/sketch22/4330686092",
+      "split": "dev",
+      "sha256": "f5134f8e74937b4f93dcf0417264c18433704107993446b3327d9ab7e8dbfa7f",
+      "size": [
+        1024,
+        768
+      ],
+      "kind": "other"
+    },
+    "0ec7456f8362ac1f": {
+      "author": "r0bz",
+      "url": "https://www.flickr.com/photos/acci0n/4989357",
+      "split": "dev",
+      "sha256": "ea79ce54a599bd91bc8731fbd5912941ad22cc229598f7741b9bd42a0bef4388",
+      "size": [
+        1024,
+        768
+      ],
+      "kind": "other"
+    },
+    "1ed3b1d16e09d8f1": {
+      "author": "FabCafe",
+      "url": "https://www.flickr.com/photos/fabcafe/6984322389",
+      "split": "dev",
+      "sha256": "2d2594bb5f3d82d32b5552d9b9c328ff882216bc4c33aa8de8e5f0b87a2908db",
+      "size": [
+        1024,
+        768
+      ],
+      "kind": "partial"
+    },
+    "5217f2792a83aae6": {
+      "author": "Joey Mink",
+      "url": "https://www.flickr.com/photos/inajamaica/14272846720",
+      "split": "test",
+      "sha256": "b315482100ebea58e8fa02aa52df3cf34846111c009f2de434314e2890de2734",
+      "size": [
+        1024,
+        768
+      ],
+      "kind": "partial",
+      "text": [
+        [
+          "Create a Recipe",
+          798,
+          137,
+          989,
+          208
+        ],
+        [
+          "then",
+          496,
+          224,
+          624,
+          315
+        ],
+        [
+          "15 minutes",
+          693,
+          379,
+          791,
+          431
+        ],
+        [
+          "Privacy",
+          653,
+          514,
+          698,
+          547
+        ]
+      ]
+    },
+    "85853c4d7a64f649": {
+      "author": "EveryDamnNameIsInUse",
+      "url": "https://www.flickr.com/photos/bearmann/4809603909",
+      "split": "test",
+      "sha256": "02ff685550bd23402726c53ce779fa6d52b8f4ab812370859a35b1476b9b122e",
+      "size": [
+        1024,
+        578
+      ],
+      "kind": "partial"
+    },
+    "11f46f43fd26b2bd": {
+      "author": "André Natta",
+      "url": "https://www.flickr.com/photos/acnatta/4047059918",
+      "split": "test",
+      "sha256": "79c6cd7389f20e09923c65ee721fdc0e0b0a31b235ea78809be8836e5fbba2e0",
+      "size": [
+        1024,
+        768
+      ],
+      "kind": "full",
+      "corners": [
+        297,
+        111,
+        846,
+        99,
+        853,
+        405,
+        304,
+        417
+      ],
+      "text": [
+        [
+          "Computer",
+          301,
+          172,
+          325,
+          183
+        ],
+        [
+          "Network",
+          300,
+          214,
+          325,
+          222
+        ],
+        [
+          "Recycle Bin",
+          301,
+          255,
+          328,
+          265
+        ]
+      ]
+    },
+    "0fece86e758ce4fc": {
+      "author": "Vincent Teeuwen",
+      "url": "https://www.flickr.com/photos/vincentteeuwen/13240240313",
+      "split": "dev",
+      "sha256": "32c5ffd67073976f89d1f4d333bedb6555cd3fb900d7055550e7866f8de19aa8",
+      "size": [
+        1024,
+        1024
+      ],
+      "kind": "full",
+      "corners": [
+        155,
+        179,
+        705,
+        66,
+        724,
+        443,
+        232,
+        609
+      ],
+      "text": [
+        [
+          "Eneco",
+          274,
+          210,
+          334,
+          237
+        ],
+        [
+          "Kies ook voor",
+          470,
+          204,
+          597,
+          247
+        ],
+        [
+          "Toon",
+          470,
+          235,
+          538,
+          269
+        ],
+        [
+          "Kies uw energie",
+          410,
+          362,
+          552,
+          414
+        ]
+      ]
+    },
+    "2d36e81a9bf43214": {
+      "author": "Andrew Mason",
+      "url": "https://www.flickr.com/photos/a_mason/3523527212",
+      "split": "test",
+      "sha256": "1f2db8f81b2f59a49ee44921e72390437fc057275fbd118a41c291fd380bb695",
+      "size": [
+        1024,
+        768
+      ],
+      "kind": "full",
+      "corners": [
+        100,
+        103,
+        544,
+        35,
+        604,
+        284,
+        174,
+        402
+      ],
+      "text": [
+        [
+          "Options",
+          178,
+          365,
+          229,
+          398
+        ]
+      ]
+    },
+    "e4c728b016f70c6c": {
+      "author": "Daniel Ng",
+      "url": "https://www.flickr.com/photos/galaygobi/199819013",
+      "split": "dev",
+      "sha256": "bb7bfcdc2f85e78115963b07b19b771891ea64577958d9ea4db70a17d87ec089",
+      "size": [
+        1024,
+        681
+      ],
+      "kind": "full",
+      "corners": [
+        504,
+        157,
+        917,
+        107,
+        836,
+        476,
+        430,
+        420
+      ],
+      "text": [
+        [
+          "Software Update",
+          652,
+          141,
+          698,
+          159
+        ]
+      ]
+    },
+    "d951555951659f85": {
+      "author": "Kevin Boey",
+      "url": "https://www.flickr.com/photos/kboey/4363852729",
+      "split": "dev",
+      "sha256": "3c379403ef6df4f49fd91f3b7a34eb436a1f018c1e5fffaf1c6bb37ced4e93b9",
+      "size": [
+        1024,
+        826
+      ],
+      "kind": "other"
+    },
+    "036533c9f58ab970": {
+      "author": "Serge Kij",
+      "url": "https://www.flickr.com/photos/zergev/10874001974",
+      "split": "test",
+      "sha256": "2a49119f8c3e93dbd0794afb2dbe3c0102e3daf0a35aa2650aafc97094e0e551",
+      "size": [
+        1024,
+        768
+      ],
+      "kind": "full",
+      "corners": [
+        442,
+        184,
+        846,
+        184,
+        784,
+        517,
+        384,
+        464
+      ],
+      "text": [
+        [
+          "LYNX",
+          449,
+          188,
+          486,
+          204
+        ],
+        [
+          "Hey This is Lynx",
+          444,
+          215,
+          506,
+          230
+        ],
+        [
+          "Two Joyful Girls",
+          511,
+          345,
+          561,
+          359
+        ],
+        [
+          "Happy Big Family",
+          600,
+          352,
+          652,
+          368
+        ],
+        [
+          "Woman With Daughter",
+          697,
+          358,
+          771,
+          378
+        ]
+      ]
+    },
+    "6c3a9a81d3cfdfa8": {
+      "author": "Benjamin Kerensa",
+      "url": "https://www.flickr.com/photos/bkerensa/6170147403",
+      "split": "dev",
+      "sha256": "738aca2e328b31b5a001b588b91e660b30a608363a622dccc748338d257b08a9",
+      "size": [
+        1024,
+        768
+      ],
+      "kind": "other"
+    },
+    "1c6d3da0629ce39f": {
+      "author": "Miks Latvis",
+      "url": "https://www.flickr.com/photos/mikabildes/3329232592",
+      "split": "dev",
+      "sha256": "51386d46b7668b7f453636d28aa1895afe885124073f6537bcc5ab514b95ec76",
+      "size": [
+        1024,
+        679
+      ],
+      "kind": "partial"
+    },
+    "3748a4377f526b11": {
+      "author": "Nathaniel Homier",
+      "url": "https://www.flickr.com/photos/purple_mecha/15009013827",
+      "split": "dev",
+      "sha256": "98009ec20d116ce79e4dcf596cfd3d3b3716f5fe0067cf3019e22e41f60b339e",
+      "size": [
+        1024,
+        768
+      ],
+      "kind": "other"
+    },
+    "f14096144080aa27": {
+      "author": "Windell Oskay",
+      "url": "https://www.flickr.com/photos/oskay/8760316717",
+      "split": "dev",
+      "sha256": "04d9c26e45c990de4b010add581c6a02a6c0965ab01a8d0daf7e880d3d1e64cb",
+      "size": [
+        1024,
+        683
+      ],
+      "kind": "partial",
+      "text": [
+        [
+          "Select layout",
+          313,
+          133,
+          354,
+          154
+        ],
+        [
+          "Select locomotive",
+          356,
+          141,
+          404,
+          166
+        ],
+        [
+          "Manage cars",
+          796,
+          222,
+          853,
+          253
+        ],
+        [
+          "Settings",
+          849,
+          239,
+          892,
+          259
+        ],
+        [
+          "Diagnostics",
+          263,
+          195,
+          303,
+          224
+        ],
+        [
+          "Power",
+          804,
+          284,
+          848,
+          310
+        ]
+      ]
+    },
+    "456b58e634707466": {
+      "author": "Wapster",
+      "url": "https://www.flickr.com/photos/wapster/8295865595",
+      "split": "dev",
+      "sha256": "25fe0f459d58827c8f21c37c7399a5ded442cd0678781f737283653ef09538ee",
+      "size": [
+        1024,
+        1024
+      ],
+      "kind": "other"
+    },
+    "59a0640c9021db8b": {
+      "author": "Microsoft Sweden",
+      "url": "https://www.flickr.com/photos/microsoftsweden/8122140697",
+      "split": "test",
+      "sha256": "c5c86e93545ec14a5b37b4c3bf7a36a60fea2e333702729abdb0a7992837b7ac",
+      "size": [
+        1024,
+        683
+      ],
+      "kind": "partial",
+      "text": [
+        [
+          "skype",
+          671,
+          44,
+          776,
+          175
+        ],
+        [
+          "Netflix",
+          609,
+          283,
+          710,
+          407
+        ],
+        [
+          "kindle",
+          717,
+          376,
+          804,
+          474
+        ]
+      ]
+    },
+    "d4b2cdeaf257f3d6": {
+      "author": "Revenu de base",
+      "url": "https://www.flickr.com/photos/revenudebase/14887778019",
+      "split": "dev",
+      "sha256": "47b9bd346fc370fa6e3dde10e2fc0a288d20cd7b32c449df641dd4b5318f44ca",
+      "size": [
+        1024,
+        683
+      ],
+      "kind": "full",
+      "corners": [
+        140,
+        123,
+        643,
+        129,
+        709,
+        411,
+        162,
+        421
+      ],
+      "text": [
+        [
+          "PROGRAMME",
+          342,
+          176,
+          399,
+          193
+        ],
+        [
+          "Du 21 au 23 Aout 2014",
+          291,
+          275,
+          570,
+          306
+        ],
+        [
+          "Revenu de base",
+          272,
+          344,
+          611,
+          390
+        ]
+      ]
+    },
+    "9e13f7403054b4e4": {
+      "author": "Luca Conti",
+      "url": "https://www.flickr.com/photos/pandemia/1384390",
+      "split": "dev",
+      "sha256": "82fdf0b22853e511139f3b49f2c2961d6c620348969ebe1e44c86d2833c917cc",
+      "size": [
+        1024,
+        768
+      ],
+      "kind": "other"
+    },
+    "02a1642322984086": {
+      "author": "Luca Terzaroli",
+      "url": "https://www.flickr.com/photos/lucac4/4025708147",
+      "split": "test",
+      "sha256": "8ab6224aabc3b64206cc0a2ebbfdbba3eba01444e49f915e8deb631ba588f9c0",
+      "size": [
+        1024,
+        768
+      ],
+      "kind": "other"
+    },
+    "b9f7ad5e2af1cc66": {
+      "author": "Collin Anderson",
+      "url": "https://www.flickr.com/photos/collinanderson/3101072134",
+      "split": "dev",
+      "sha256": "3d3eddce253802cf44e81e68f2cc83be94d8ee8cfbb7835fe2338a3a04d85b9d",
+      "size": [
+        1024,
+        768
+      ],
+      "kind": "partial"
+    },
+    "04ddae52b8da7a90": {
+      "author": "European People&#x27;s Party",
+      "url": "https://www.flickr.com/photos/eppofficial/5430312797",
+      "split": "test",
+      "sha256": "febcead267336bff167e64eb416760962422e879871e8936e71c383ba489f202",
+      "size": [
+        1024,
+        680
+      ],
+      "kind": "full",
+      "corners": [
+        207,
+        88,
+        669,
+        17,
+        773,
+        345,
+        328,
+        489
+      ],
+      "text": [
+        [
+          "facebook",
+          292,
+          146,
+          333,
+          166
+        ],
+        [
+          "Information",
+          351,
+          330,
+          423,
+          358
+        ]
+      ]
+    },
+    "5c1c86e24a662a41": {
+      "author": "Plusea",
+      "url": "https://www.flickr.com/photos/plusea/19187043800",
+      "split": "test",
+      "sha256": "2ac1c64644a14c348ce9fb4e67085a020c7be68c2b1458672969ee6f70defb8d",
+      "size": [
+        1024,
+        768
+      ],
+      "kind": "other"
+    },
+    "5aba5282e66492b5": {
+      "author": "webandrank.com",
+      "url": "https://www.flickr.com/photos/webandrank/5359128221",
+      "split": "dev",
+      "sha256": "559dc4d644034705bca1bb20cdec139df07bcb55fbf5c26537a55685e0f7b317",
+      "size": [
+        1024,
+        768
+      ],
+      "kind": "other"
+    },
+    "a08b8a01a70e06cd": {
+      "author": "Ben Abdallah Abdel Karim",
+      "url": "https://www.flickr.com/photos/karim2k/12587739034",
+      "split": "test",
+      "sha256": "153163a7880cb358d23a483d3b6cd73de03bf7cf7c6bc19b65f39da7c29e02cc",
+      "size": [
+        1024,
+        768
+      ],
+      "kind": "partial",
+      "text": [
+        [
+          "Grille horaire",
+          291,
+          311,
+          401,
+          337
+        ],
+        [
+          "Mercredi",
+          379,
+          326,
+          440,
+          349
+        ],
+        [
+          "Vendredi",
+          483,
+          317,
+          553,
+          344
+        ],
+        [
+          "Dimanche",
+          611,
+          307,
+          699,
+          332
+        ]
+      ]
+    },
+    "ebf5dbb62f74e9d9": {
+      "author": "David Weekly",
+      "url": "https://www.flickr.com/photos/dweekly/64221368",
+      "split": "dev",
+      "sha256": "08836776c9836f8533a17854bcfb965bb44228f9177ea621b59af8e1aa73b787",
+      "size": [
+        1024,
+        768
+      ],
+      "kind": "full",
+      "corners": [
+        447,
+        64,
+        722,
+        119,
+        681,
+        388,
+        440,
+        295
+      ]
+    },
+    "7df826ade1d4064e": {
+      "author": "Antonio Tajuelo",
+      "url": "https://www.flickr.com/photos/antoniotajuelo/12874098463",
+      "split": "test",
+      "sha256": "2a1836961ccc3efdae512e3518abf52653648b76577e1f392505cc176f3d37f8",
+      "size": [
+        1024,
+        575
+      ],
+      "kind": "partial",
+      "text": [
+        [
+          "Home",
+          445,
+          68,
+          478,
+          88
+        ],
+        [
+          "Download",
+          500,
+          68,
+          558,
+          88
+        ],
+        [
+          "Blog",
+          636,
+          70,
+          673,
+          90
+        ],
+        [
+          "Forum",
+          699,
+          70,
+          746,
+          92
+        ],
+        [
+          "Support",
+          768,
+          72,
+          830,
+          95
+        ],
+        [
+          "Demonstration",
+          581,
+          184,
+          668,
+          202
+        ]
+      ]
+    },
+    "1b29ee575dbabfa4": {
+      "author": "Travis Isaacs",
+      "url": "https://www.flickr.com/photos/tbisaacs/3604979351",
+      "split": "dev",
+      "sha256": "f60c977d42084e3db520cf7a8b43581721535ffb50bc808c974b7a06b4b5b7ff",
+      "size": [
+        1024,
+        683
+      ],
+      "kind": "full",
+      "corners": [
+        338,
+        145,
+        763,
+        175,
+        742,
+        470,
+        324,
+        413
+      ]
+    },
+    "05df1d7b1abf2c82": {
+      "author": "David Murray",
+      "url": "https://www.flickr.com/photos/davemurr/8747290625",
+      "split": "test",
+      "sha256": "d7b02f54942d64088645be3172fc5f9f982801870c355dbeed943e0cda83baea",
+      "size": [
+        1024,
+        1024
+      ],
+      "kind": "other"
+    },
+    "64defd2a4edec67a": {
+      "author": "srslyguys",
+      "url": "https://www.flickr.com/photos/srslyguys/3320537068",
+      "split": "dev",
+      "sha256": "8c5bb976e11e5ed2e2930dd8f9053dfe6ad55a939275dd229b3f135a61e5d23b",
+      "size": [
+        1024,
+        681
+      ],
+      "kind": "partial"
+    },
+    "ce65571a120b3858": {
+      "author": "Ben Grey",
+      "url": "https://www.flickr.com/photos/ben_grey/4283725988",
+      "split": "test",
+      "sha256": "176c1c61343c92efbcd6b23032553e6532e260f6a4d75b118adafacc0314e957",
+      "size": [
+        1024,
+        680
+      ],
+      "kind": "other"
+    },
+    "0914f46b26016e68": {
+      "author": "mileusna",
+      "url": "https://www.flickr.com/photos/mileusna/1798975528",
+      "split": "test",
+      "sha256": "3a3fb92cd1f33a95441d5c831db98995fa67be8aebd3bfd19c6448a05ad6caa1",
+      "size": [
+        1024,
+        768
+      ],
+      "kind": "full",
+      "corners": [
+        649,
+        43,
+        941,
+        270,
+        720,
+        565,
+        519,
+        277
+      ]
+    },
+    "4fd030b13361a60e": {
+      "author": "MªLourdes Ponz",
+      "url": "https://www.flickr.com/photos/mariaponz/5194923328",
+      "split": "dev",
+      "sha256": "8645b0fcd688492fe63132814d1def1251079a6beb3b5a85de5967404ae1b336",
+      "size": [
+        1024,
+        768
+      ],
+      "kind": "full",
+      "corners": [
+        245,
+        91,
+        770,
+        98,
+        723,
+        374,
+        288,
+        360
+      ]
+    },
+    "035376e6bd1d2258": {
+      "author": "William Brawley",
+      "url": "https://www.flickr.com/photos/williambrawley/4542086413",
+      "split": "test",
+      "sha256": "5da0b5591545d7cc360bd71038156e0431d71ecd2436f75caf834d6d268f27d0",
+      "size": [
+        1024,
+        685
+      ],
+      "kind": "full",
+      "corners": [
+        161,
+        103,
+        608,
+        35,
+        652,
+        354,
+        220,
+        464
+      ]
+    },
+    "99ddbc0ded0bb7dd": {
+      "author": "Simon Schoeters",
+      "url": "https://www.flickr.com/photos/schoeters/1361395913",
+      "split": "dev",
+      "sha256": "9ad287611c36df4a160f74a91d0a35511e919448ac5f77380d058e5483102607",
+      "size": [
+        1024,
+        683
+      ],
+      "kind": "multiple"
+    },
+    "99e1189fb9150f80": {
+      "author": "Piki768",
+      "url": "https://www.flickr.com/photos/piki768/3744769153",
+      "split": "dev",
+      "sha256": "0c7cad30cfc30c358ab9b4d124daaaddeb7646ff923f5438deb0494b12383b05",
+      "size": [
+        1024,
+        768
+      ],
+      "kind": "partial"
+    },
+    "881764c4226cec05": {
+      "author": "Amy Kellogg",
+      "url": "https://www.flickr.com/photos/akellogg/5189260393",
+      "split": "dev",
+      "sha256": "5b35ab46eb4439fd8c09c8f3f2c1ca7dfd2049d0f6ff6c7e035793c93e72eb8c",
+      "size": [
+        1024,
+        765
+      ],
+      "kind": "multiple"
+    },
+    "4a1e8a34a86811de": {
+      "author": "Du Truong",
+      "url": "https://www.flickr.com/photos/130448072@N02/16963179465",
+      "split": "test",
+      "sha256": "785bdc7eb8d9c39c8c1c665752271f7e577af8a08863b62827635fac588a37d5",
+      "size": [
+        1024,
+        678
+      ],
+      "kind": "other"
+    },
+    "b82be44ccc646dd7": {
+      "author": "Jorge Franganillo",
+      "url": "https://www.flickr.com/photos/franganillo/4458502219",
+      "split": "test",
+      "sha256": "323738bc3026a8b87b5a05b299dfd55b864a307a23ec6eadf91dd3769ece5124",
+      "size": [
+        1024,
+        683
+      ],
+      "kind": "other"
+    },
+    "cec8e22810091297": {
+      "author": "Ben W",
+      "url": "https://www.flickr.com/photos/benwerd/3230015344",
+      "split": "dev",
+      "sha256": "430396cdb7d6796012efc75073557e33b0a8bb81279628556604c79004fba168",
+      "size": [
+        1024,
+        544
+      ],
+      "kind": "other"
+    },
+    "b817e04fe62654ad": {
+      "author": "shunkoh",
+      "url": "https://www.flickr.com/photos/shunkoh/2448779111",
+      "split": "test",
+      "sha256": "2a8836e9af138f17f87050cc3fc8437f9bc2516b2828a3323668244e3248b23b",
+      "size": [
+        768,
+        1024
+      ],
+      "kind": "partial",
+      "text": [
+        [
+          "Device updates",
+          602,
+          5,
+          702,
+          29
+        ],
+        [
+          "Stats",
+          598,
+          84,
+          638,
+          110
+        ],
+        [
+          "Direct Messages",
+          594,
+          161,
+          694,
+          192
+        ]
+      ]
+    },
+    "034e77dde8dfd7ef": {
+      "author": "Thomas van de Weerd",
+      "url": "https://www.flickr.com/photos/thms/134073588",
+      "split": "test",
+      "sha256": "c64aeb88ac93a436dcec93ee280b9c80d4a4fab9054d0b1764741ad94b935e19",
+      "size": [
+        768,
+        1024
+      ],
+      "kind": "other"
+    },
+    "0d512b42812137e8": {
+      "author": "irina slutsky",
+      "url": "https://www.flickr.com/photos/irinaslutsky/5247962314",
+      "split": "test",
+      "sha256": "bbf574a5ed6f11adc95d9a27fa1274076b4193328d91f47562b97654ce7130be",
+      "size": [
+        768,
+        1024
+      ],
+      "kind": "partial",
+      "text": [
+        [
+          "On the go",
+          94,
+          267,
+          164,
+          302
+        ],
+        [
+          "Touchpad",
+          107,
+          317,
+          161,
+          342
+        ],
+        [
+          "Keyboard",
+          109,
+          343,
+          162,
+          365
+        ]
+      ]
+    },
+    "8d9a01431633a581": {
+      "author": "2013to2089",
+      "url": "https://www.flickr.com/photos/2013to2089/10246451244",
+      "split": "test",
+      "sha256": "ae95937a212fb0d15880ee6cc0af34a35829ae8b0c9b0c07dcdfceaeb8cd169e",
+      "size": [
+        768,
+        1024
+      ],
+      "kind": "partial"
+    },
+    "e4dad6bda6ca2462": {
+      "author": "inUse Experience",
+      "url": "https://www.flickr.com/photos/inusebilder/5825209765",
+      "split": "dev",
+      "sha256": "6519595064c9ecfdf96e721b2342dca322dd54f9bb5568a94973e25384cde50c",
+      "size": [
+        1024,
+        682
+      ],
+      "kind": "partial"
+    },
+    "6336e2febad77b5e": {
+      "author": "Julie Jordan Scott",
+      "url": "https://www.flickr.com/photos/juliejordanscott/5680746928",
+      "split": "dev",
+      "sha256": "b2968c32dfce7b543f37eaf65d4b3a0fc409f57d997aa67b52006dc64822656f",
+      "size": [
+        1024,
+        765
+      ],
+      "kind": "partial"
+    },
+    "183f0b763e4f1e90": {
+      "author": "Toujours Passages",
+      "url": "https://www.flickr.com/photos/toujourspassages/8657812187",
+      "split": "dev",
+      "sha256": "d484a8c98e58bd15479fed68ba3b5d223a0fe6eaa57c5fa6ee0eee8f1c0133c5",
+      "size": [
+        1024,
+        765
+      ],
+      "kind": "partial"
+    },
+    "4244047939afcb57": {
+      "author": "Lukas Martini",
+      "url": "https://www.flickr.com/photos/lukasmartini/8279001352",
+      "split": "dev",
+      "sha256": "4524d59bd3eaa20d1aa39097de41adee12716d3861d0bb272fbb2331d0f7974e",
+      "size": [
+        1024,
+        683
+      ],
+      "kind": "full",
+      "corners": [
+        168,
+        128,
+        633,
+        61,
+        674,
+        333,
+        231,
+        449
+      ]
+    },
+    "746aac5c398a74e8": {
+      "author": "Elpidoforos Papanikolopoulos",
+      "url": "https://www.flickr.com/photos/elpidoforos/5309464905",
+      "split": "test",
+      "sha256": "7895c811ba8e93542096e985d7db7a7044bbfc6ea1500190b1cee900a97286fd",
+      "size": [
+        1024,
+        683
+      ],
+      "kind": "full",
+      "corners": [
+        307,
+        263,
+        653,
+        139,
+        731,
+        410,
+        403,
+        596
+      ]
+    },
+    "0f147118008114a5": {
+      "author": "Jere Keys",
+      "url": "https://www.flickr.com/photos/tyreseus/17097979751",
+      "split": "dev",
+      "sha256": "a64cb51a38b16f7d543520b8e35e8e6a82f89dfd9bd52efd05533ba9e9e96031",
+      "size": [
+        1024,
+        1024
+      ],
+      "kind": "other"
+    },
+    "d7bd5914c2e289e8": {
+      "author": "Phil Campbell",
+      "url": "https://www.flickr.com/photos/clanlife/5120208503",
+      "split": "test",
+      "sha256": "d96f9b490cf5150b0cbfb21f2853bbc125b941925854d1b3c1ea0670d4e6a3ba",
+      "size": [
+        1024,
+        768
+      ],
+      "kind": "full",
+      "corners": [
+        239,
+        94,
+        684,
+        68,
+        703,
+        303,
+        294,
+        375
+      ],
+      "text": [
+        [
+          "Mac OS X",
+          473,
+          151,
+          520,
+          178
+        ]
+      ]
+    },
+    "f9ae553bae637856": {
+      "author": "ChrisDag",
+      "url": "https://www.flickr.com/photos/chrisdag/4179699572",
+      "split": "dev",
+      "sha256": "ac7c41582091d43935f4d3f9889418588b45a5ec3c03c913827ba28d66b83e8a",
+      "size": [
+        1024,
+        768
+      ],
+      "kind": "full",
+      "corners": [
+        305,
+        39,
+        773,
+        35,
+        760,
+        323,
+        327,
+        334
+      ],
+      "text": [
+        [
+          "Search the web",
+          662,
+          40,
+          725,
+          58
+        ],
+        [
+          "Weather",
+          443,
+          90,
+          480,
+          104
+        ],
+        [
+          "Family and Friends",
+          449,
+          245,
+          501,
+          260
+        ]
+      ]
+    },
+    "6b60862d81e2e8d3": {
+      "author": "Ian Lamont",
+      "url": "https://www.flickr.com/photos/ilamont/14138416141",
+      "split": "dev",
+      "sha256": "e46a9c2a551370909eee241ff4c8696726a2494c0e0b9176a208ec3177dc1428",
+      "size": [
+        1024,
+        768
+      ],
+      "kind": "full",
+      "corners": [
+        149,
+        98,
+        609,
+        71,
+        645,
+        355,
+        204,
+        436
+      ],
+      "text": [
+        [
+          "flickr",
+          194,
+          154,
+          228,
+          172
+        ]
+      ]
+    },
+    "b2b9b28b1103fd76": {
+      "author": "Ian",
+      "url": "https://www.flickr.com/photos/54145418@N00/4738357670",
+      "split": "test",
+      "sha256": "46a8439999c2df433f716a7817b2a1c2d845b65584cbc3adab1f950a68be7bba",
+      "size": [
+        1024,
+        768
+      ],
+      "kind": "partial"
+    },
+    "19d3f4c740274417": {
+      "author": "AaltoFablab",
+      "url": "https://www.flickr.com/photos/aaltofablab/10704535995",
+      "split": "dev",
+      "sha256": "f4c4bf7b6d288bc269bf9f27cd7bc8b2f5447ee217178872b05aed6281a974d9",
+      "size": [
+        1024,
+        683
+      ],
+      "kind": "other"
+    },
+    "7a95b5a4ec6bfe8b": {
+      "author": "Grant Wickes",
+      "url": "https://www.flickr.com/photos/grantwickes/8529822592",
+      "split": "dev",
+      "sha256": "b80e3998cd70f9596822d0d397adf94db50da8bc27a8afa8e943eea5c94c1c27",
+      "size": [
+        1024,
+        768
+      ],
+      "kind": "full",
+      "corners": [
+        210,
+        82,
+        606,
+        80,
+        630,
+        362,
+        263,
+        478
+      ]
+    },
+    "960dbe03b4cb71b1": {
+      "author": "Sean MacEntee",
+      "url": "https://www.flickr.com/photos/smemon/3179360055",
+      "split": "dev",
+      "sha256": "a88324b440cbee77dec92732b770593ae58b038deabeec5408569b81b14a6b00",
+      "size": [
+        1024,
+        768
+      ],
+      "kind": "other"
+    },
+    "e15ca93e56ca29ef": {
+      "author": "Victor",
+      "url": "https://www.flickr.com/photos/v1ctor/16711802923",
+      "split": "dev",
+      "sha256": "d0eb983ce5ef29552e1283a24334417c9ae1557f93df907c9f93bf5431297cd7",
+      "size": [
+        1024,
+        1024
+      ],
+      "kind": "other"
+    },
+    "3d483c5cffe29b2d": {
+      "author": "Lachlan Tsang",
+      "url": "https://www.flickr.com/photos/lachlantsang/14181019022",
+      "split": "dev",
+      "sha256": "53639f7d6502bce4fd018625d4dd7444aa0de5d75e39c04da4530a6f7abb984f",
+      "size": [
+        1024,
+        683
+      ],
+      "kind": "full",
+      "corners": [
+        427,
+        79,
+        814,
+        121,
+        756,
+        354,
+        364,
+        280
+      ]
+    },
+    "e45db6d448185908": {
+      "author": "鷗",
+      "url": "https://www.flickr.com/photos/66824821@N02/6082653353",
+      "split": "dev",
+      "sha256": "ab38a1ad15e2b52b83bffc4acb4f4f231bfbb6442eb189c6aa35ed48f7941a0b",
+      "size": [
+        1024,
+        768
+      ],
+      "kind": "full",
+      "corners": [
+        361,
+        194,
+        789,
+        261,
+        743,
+        529,
+        325,
+        437
+      ],
+      "text": [
+        [
+          "WEKA",
+          388,
+          226,
+          426,
+          249
+        ]
+      ]
+    },
+    "b3f92a9b0c5c8f85": {
+      "author": "Javier Aroche",
+      "url": "https://www.flickr.com/photos/j_aroche/3503327741",
+      "split": "test",
+      "sha256": "abc57a95af4aa344ef409f4789a4e6a935fb4a02b197cb363b17abab7add5c47",
+      "size": [
+        1024,
+        768
+      ],
+      "kind": "full",
+      "corners": [
+        202,
+        81,
+        822,
+        81,
+        767,
+        339,
+        258,
+        339
+      ]
+    },
+    "7d930e70cd3b11a7": {
+      "author": "the Italian voice",
+      "url": "https://www.flickr.com/photos/desiitaly/2321115942",
+      "split": "dev",
+      "sha256": "405d7c0320c113919a1cf66b21cbe3c169a3c567983a0805c5d5a62ef9df517d",
+      "size": [
+        1024,
+        768
+      ],
+      "kind": "partial"
+    },
+    "5a98c396c65a5bf1": {
+      "author": "Nikolay Bachiyski",
+      "url": "https://www.flickr.com/photos/nbachiyski/5202675260",
+      "split": "test",
+      "sha256": "c02fdc085657be14d74f569b64398e3f91351adbd52a5221f0dcd4ba436efd3a",
+      "size": [
+        1024,
+        681
+      ],
+      "kind": "other"
+    },
+    "1592714bff52d48e": {
+      "author": "Mike Tigas",
+      "url": "https://www.flickr.com/photos/madmannova/252830544",
+      "split": "test",
+      "sha256": "a8cf3e23c2f8ba702fdfb7aa3f8a7f07843f5fa43c80cfacb25773ad97df65d5",
+      "size": [
+        1024,
+        683
+      ],
+      "kind": "full",
+      "corners": [
+        249,
+        83,
+        742,
+        90,
+        740,
+        394,
+        251,
+        401
+      ],
+      "text": [
+        [
+          "Finder",
+          275,
+          81,
+          303,
+          95
+        ],
+        [
+          "QuickTime Player",
+          564,
+          178,
+          628,
+          193
+        ],
+        [
+          "System Preferences",
+          388,
+          251,
+          452,
+          267
+        ],
+        [
+          "Sherlock",
+          492,
+          213,
+          524,
+          229
+        ],
+        [
+          "TextEdit",
+          490,
+          250,
+          525,
+          267
+        ]
+      ]
+    },
+    "449e95a3cc5c9713": {
+      "author": "Jon Ashcroft",
+      "url": "https://www.flickr.com/photos/theilluminated/5182516748",
+      "split": "dev",
+      "sha256": "9e547c0c4a7dcc01222a0a2b39c39e1a9df6c7812d0b967bffd2b5d2319b07ec",
+      "size": [
+        1024,
+        461
+      ],
+      "kind": "multiple"
+    },
+    "1455bbe455355b1b": {
+      "author": "Sakai Yuya",
+      "url": "https://www.flickr.com/photos/9198466@N05/5977348654",
+      "split": "dev",
+      "sha256": "51ba40d0a3e633030d80802d50a26e3ed893568ab9bc8ed128b41b9040673168",
+      "size": [
+        1024,
+        614
+      ],
+      "kind": "full",
+      "corners": [
+        329,
+        131,
+        746,
+        130,
+        761,
+        353,
+        319,
+        353
+      ],
+      "text": [
+        [
+          "Welkom",
+          610,
+          211,
+          668,
+          235
+        ],
+        [
+          "пожаловать",
+          409,
+          203,
+          513,
+          228
+        ]
+      ]
+    },
+    "68457703fe0ebb6f": {
+      "author": "Kai Hendry",
+      "url": "https://www.flickr.com/photos/hendry/173711659",
+      "split": "dev",
+      "sha256": "c4d743b7681d8e7575d1ae25a4a812d07f4fbc5d3ad07b338c1bc37d305ba7f3",
+      "size": [
+        1024,
+        768
+      ],
+      "kind": "full",
+      "corners": [
+        251,
+        113,
+        707,
+        30,
+        718,
+        289,
+        310,
+        392
+      ],
+      "text": [
+        [
+          "THINKPAD Z60",
+          442,
+          255,
+          582,
+          313
+        ]
+      ]
+    },
+    "995378c6dcc410c4": {
+      "author": "Masaru Kamikura",
+      "url": "https://www.flickr.com/photos/kamikura/3976320866/",
+      "split": "test",
+      "sha256": "7893d3fc9bca9abdbf9aa77c5d95b09b41cf1b0ca0c1bd682a808725f1269428",
+      "size": [
+        1024,
+        683
+      ],
+      "kind": "other"
+    },
+    "2ac4fc849f07bc50": {
+      "author": "Steve Fishman",
+      "url": "https://www.flickr.com/photos/onefish2/2921830474",
+      "split": "dev",
+      "sha256": "0bd504c9e6d5b764d64d214967b050de15309ae0ebf748a67635669e304771e5",
+      "size": [
+        1024,
+        768
+      ],
+      "kind": "multiple"
+    },
+    "ff3ead2112f2f3f7": {
+      "author": "Alonso Romero",
+      "url": "https://www.flickr.com/photos/blooey/8384630554",
+      "split": "test",
+      "sha256": "223d5bbc38dac58baef657c4f383faf24845d02aa7573bccf2259a99991ef67c",
+      "size": [
+        1024,
+        768
+      ],
+      "kind": "other"
+    },
+    "c2f0e8ce32d7ceff": {
+      "author": "Cambodia4kids.org Beth Kanter",
+      "url": "https://www.flickr.com/photos/cambodia4kidsorg/20313102592",
+      "split": "dev",
+      "sha256": "6fb50b7db330e18bf2590dc09e3f1f869c9f368e27199faba83950e4b1c39c6f",
+      "size": [
+        768,
+        1024
+      ],
+      "kind": "partial",
+      "text": [
+        [
+          "Exercise: Our Network Map",
+          196,
+          383,
+          413,
+          434
+        ],
+        [
+          "Networks consist of",
+          331,
+          457,
+          445,
+          482
+        ],
+        [
+          "shared purpose",
+          325,
+          511,
+          434,
+          531
+        ],
+        [
+          "Bookmarks",
+          52,
+          252,
+          100,
+          270
+        ]
+      ]
+    },
+    "788ec4b9c2ebdd55": {
+      "author": "OpenExpo Eventos OpenSource y Software Libre",
+      "url": "https://www.flickr.com/photos/125762925@N04/14554772424",
+      "split": "dev",
+      "sha256": "cb4f07a788f6c63fe430f2707eca2130c348b5d8b26895d791043c955b0ce49d",
+      "size": [
+        1024,
+        683
+      ],
+      "kind": "full",
+      "corners": [
+        647,
+        131,
+        878,
+        282,
+        612,
+        517,
+        437,
+        322
+      ]
+    },
+    "14290ce832061592": {
+      "author": "Eric Wahlforss",
+      "url": "https://www.flickr.com/photos/ericwahlforss/14300423",
+      "split": "dev",
+      "sha256": "f0edaf88e0675f061e7f48ba17b4f72d0124bd4bbe57f2f6b842db77bdfaaaf0",
+      "size": [
+        1024,
+        768
+      ],
+      "kind": "full",
+      "corners": [
+        324,
+        174,
+        762,
+        173,
+        778,
+        466,
+        310,
+        464
+      ]
+    },
+    "37496b598b2261cc": {
+      "author": "Thomas Bonte",
+      "url": "https://www.flickr.com/photos/thomasbonte/11274511263",
+      "split": "dev",
+      "sha256": "960eaffc763d8d3657751b5fe9e5814218601d87d0fe8033cd461b2952c0074f",
+      "size": [
+        1024,
+        680
+      ],
+      "kind": "multiple",
+      "text": [
+        [
+          "Bookmarks",
+          62,
+          251,
+          126,
+          282
+        ],
+        [
+          "Tools",
+          119,
+          238,
+          155,
+          275
+        ],
+        [
+          "SPACEBAR",
+          280,
+          352,
+          346,
+          393
+        ],
+        [
+          "NEXT - X",
+          293,
+          421,
+          351,
+          460
+        ],
+        [
+          "SAMPLES",
+          303,
+          457,
+          357,
+          492
+        ]
+      ]
+    },
+    "f582d2efb1aeb8a3": {
+      "author": "CaptMikey9",
+      "url": "https://www.flickr.com/photos/mjsciald/15449014883",
+      "split": "dev",
+      "sha256": "bc3d86d397b496625f4029729656642bf0fe3fb5170dc8f520cf768140f5b206",
+      "size": [
+        1024,
+        1024
+      ],
+      "kind": "partial"
+    },
+    "9ba89564a7ac7c7f": {
+      "author": "Orin Zebest",
+      "url": "https://www.flickr.com/photos/orinrobertjohn/2635575121",
+      "split": "dev",
+      "sha256": "ef24d4e8101ca3d729b9a6e5072528562492aeb0998733bc135f9e11cb6a4c50",
+      "size": [
+        1024,
+        683
+      ],
+      "kind": "partial"
+    },
+    "f4368637fb230c72": {
+      "author": "Sinchen.Lin",
+      "url": "https://www.flickr.com/photos/linsinchen/6995431680",
+      "split": "test",
+      "sha256": "43c22d0756266db984dfc7edca0808fa35fda340cf2ce826bc461d6ed775ed4e",
+      "size": [
+        1024,
+        680
+      ],
+      "kind": "full",
+      "corners": [
+        245,
+        63,
+        663,
+        71,
+        690,
+        284,
+        274,
+        331
+      ],
+      "text": [
+        [
+          "ASUS",
+          632,
+          248,
+          683,
+          281
+        ]
+      ]
+    },
+    "9018413fd6a2f486": {
+      "author": "Michael Verdi",
+      "url": "https://www.flickr.com/photos/verdi/4188115662",
+      "split": "test",
+      "sha256": "c94772352daf7dc7a8b47e1d9874ee6ea3f15d9b793dbc5ff268b3cd4336a311",
+      "size": [
+        768,
+        1024
+      ],
+      "kind": "other"
+    },
+    "9a25ba83b4b99b00": {
+      "author": "SEOPlanter",
+      "url": "https://www.flickr.com/photos/seoplanter/7460434010",
+      "split": "test",
+      "sha256": "56f4105208baa746f9ad819d4108e753e0eff2f0f3ed9a4ea41d22436f10163c",
+      "size": [
+        1024,
+        827
+      ],
+      "kind": "partial"
+    },
+    "29c9e99abd2bd117": {
+      "author": "Mads Bødker",
+      "url": "https://www.flickr.com/photos/boedker/2564152332",
+      "split": "dev",
+      "sha256": "705c765adc768d7f473840048f1d29bb6cd6f02234fb641952445d85064d22c0",
+      "size": [
+        1024,
+        768
+      ],
+      "kind": "other"
+    },
+    "d2ae30eff1f27204": {
+      "author": "Kazuho Okui",
+      "url": "https://www.flickr.com/photos/naan/2947202139",
+      "split": "dev",
+      "sha256": "64bb2f71e57e535631b060c0bb0b83e8404d13889a16d90ad8dedb0af7c2971e",
+      "size": [
+        681,
+        1024
+      ],
+      "kind": "partial"
+    },
+    "e985e3e086243ff3": {
+      "author": "Modesto del Río",
+      "url": "https://www.flickr.com/photos/modesto/3460271432",
+      "split": "test",
+      "sha256": "b46b2df102f714ae5316af5dadf7b9986559852d04c9776fbdec727cd1838707",
+      "size": [
+        1024,
+        569
+      ],
+      "kind": "other"
+    },
+    "234197501c88149c": {
+      "author": "jhderojas",
+      "url": "https://www.flickr.com/photos/jhderojas/261411454",
+      "split": "dev",
+      "sha256": "af3c2562ee758dbc41c08b90abe3bbc3ae592f452b613ae5c9d300b70ffa3fd2",
+      "size": [
+        681,
+        1024
+      ],
+      "kind": "other"
+    },
+    "36ab0ae0998bfd7b": {
+      "author": "Mark Guim",
+      "url": "https://www.flickr.com/photos/mackarus/5221152339",
+      "split": "dev",
+      "sha256": "2f910b8a825d7a5c932d40373e768a1d216164b9ba4d2a94b037994f37ac3bc6",
+      "size": [
+        1024,
+        683
+      ],
+      "kind": "full",
+      "corners": [
+        406,
+        50,
+        769,
+        75,
+        718,
+        321,
+        374,
+        256
+      ]
+    },
+    "6fa2275669da57c9": {
+      "author": "Voiding Warranties",
+      "url": "https://www.flickr.com/photos/36306782@N03/6338948311",
+      "split": "dev",
+      "sha256": "b8e2b1d8427510bc125ab43edf2a6dcf965133604936e6a5cacd5cd748ce3614",
+      "size": [
+        1024,
+        685
+      ],
+      "kind": "full",
+      "corners": [
+        273,
+        133,
+        785,
+        137,
+        781,
+        451,
+        273,
+        448
+      ],
+      "text": [
+        [
+          "Voiding Warranties",
+          468,
+          173,
+          584,
+          190
+        ],
+        [
+          "Rocket Cam",
+          423,
+          212,
+          502,
+          229
+        ],
+        [
+          "Contact",
+          520,
+          197,
+          547,
+          211
+        ]
+      ]
+    },
+    "075ef9fdf1f882e4": {
+      "author": "Mert Nuhoglu",
+      "url": "https://www.flickr.com/photos/mert-nuhoglu/11799535676",
+      "split": "dev",
+      "sha256": "2c37486d721a6aef036003802e2140e508c5b10b21860f91bc1f60920d3528ff",
+      "size": [
+        1024,
+        1024
+      ],
+      "kind": "other"
+    },
+    "50bfeaf8464330b1": {
+      "author": "Jadi",
+      "url": "https://www.flickr.com/photos/jadijadi/5217120557",
+      "split": "dev",
+      "sha256": "ffb5372f696fb1e8a45d5f4656de576f56a50f03c2b9ff5098abb7145faa1e4c",
+      "size": [
+        1024,
+        768
+      ],
+      "kind": "full",
+      "corners": [
+        230,
+        145,
+        641,
+        159,
+        644,
+        459,
+        229,
+        461
+      ],
+      "text": [
+        [
+          "debian",
+          265,
+          148,
+          367,
+          190
+        ],
+        [
+          "GNU/Linux",
+          372,
+          151,
+          505,
+          192
+        ],
+        [
+          "Screenshot",
+          235,
+          439,
+          285,
+          458
+        ],
+        [
+          "Continue",
+          595,
+          440,
+          638,
+          457
+        ]
+      ]
+    },
+    "24cbf2ef8ad6b75c": {
+      "author": "JP Wenzel",
+      "url": "https://www.flickr.com/photos/jollyjake/381682477",
+      "split": "test",
+      "sha256": "c311af431a1c2541a0a220d379c3bbc263f883d4df1729867f04ecb038442eb5",
+      "size": [
+        1024,
+        683
+      ],
+      "kind": "other"
+    },
+    "4a54998bd71d9bf8": {
+      "author": "Gabriele Barni",
+      "url": "https://www.flickr.com/photos/scruch/2578298577/",
+      "split": "dev",
+      "sha256": "60b32d25f9e3a1859e7b4d610de575a6f8b45fe8a7de047ae370be2665d4eef0",
+      "size": [
+        1024,
+        768
+      ],
+      "kind": "other"
+    },
+    "7d0f1dc5e499817e": {
+      "author": "Samsung Belgium",
+      "url": "https://www.flickr.com/photos/samsungbelgium/9102154532",
+      "split": "test",
+      "sha256": "129075996ba622e3e0afee915d9d13c408074401a4f476cc1707bc3f21bff53b",
+      "size": [
+        1024,
+        683
+      ],
+      "kind": "partial"
+    },
+    "4b6b43b26b3510a6": {
+      "author": "Jared",
+      "url": "https://www.flickr.com/photos/jared422/17219288195",
+      "split": "dev",
+      "sha256": "714a431867ae1bf98501046bd3ac7c13c3c8c189168a277d9284e24b3914b29f",
+      "size": [
+        958,
+        1024
+      ],
+      "kind": "full",
+      "corners": [
+        287,
+        166,
+        693,
+        166,
+        695,
+        464,
+        286,
+        464
+      ],
+      "text": [
+        [
+          "ENTERTAINMENT",
+          388,
+          256,
+          476,
+          270
+        ],
+        [
+          "abc NEWS.com",
+          348,
+          228,
+          417,
+          245
+        ]
+      ]
+    },
+    "0595978606bf9837": {
+      "author": "Henrik Moltke",
+      "url": "https://www.flickr.com/photos/henrikmoltke/3524435819",
+      "split": "test",
+      "sha256": "c21eb80e9380423c6ad6b03b8f2a11f3998c84f256a549dcfe906bf3c6235d55",
+      "size": [
+        1024,
+        768
+      ],
+      "kind": "other"
+    },
+    "da90d6023f3799eb": {
+      "author": "jon crel",
+      "url": "https://www.flickr.com/photos/joncrel/2085944619",
+      "split": "dev",
+      "sha256": "5b5f44098c43b64ae9dcee3ba2de4fb77a6f44272f60693661acc5c3b077004b",
+      "size": [
+        1024,
+        763
+      ],
+      "kind": "full",
+      "corners": [
+        425,
+        63,
+        685,
+        150,
+        618,
+        318,
+        362,
+        219
+      ],
+      "text": [
+        [
+          "SECOND LIFE",
+          435,
+          93,
+          506,
+          146
+        ]
+      ]
+    },
+    "c50f6cc044789c48": {
+      "author": "Jesse757",
+      "url": "https://www.flickr.com/photos/jesse757/3094868007",
+      "split": "test",
+      "sha256": "77356eb196826ff9f2f04c99cc72ca5aa58b3211ace3b2b00281d469007e1d67",
+      "size": [
+        685,
+        1024
+      ],
+      "kind": "other"
+    },
+    "1cedfd844ecf7f44": {
+      "author": "Nathaniel Robertson",
+      "url": "https://www.flickr.com/photos/40813744@N06/4865020270",
+      "split": "dev",
+      "sha256": "9fa1bc9d9260e2598c8942c3c5dfad7ca49db20cb9d39d066ec1b504a6dc8db8",
+      "size": [
+        1024,
+        683
+      ],
+      "kind": "full",
+      "corners": [
+        491,
+        91,
+        969,
+        105,
+        960,
+        404,
+        477,
+        384
+      ],
+      "text": [
+        [
+          "Grooveshark",
+          687,
+          126,
+          736,
+          143
+        ],
+        [
+          "Search for Music",
+          630,
+          195,
+          721,
+          218
+        ]
+      ]
+    },
+    "2e81173ec244e2b5": {
+      "author": "Nicolas Toper",
+      "url": "https://www.flickr.com/photos/ntoper/3480612064",
+      "split": "dev",
+      "sha256": "ddcdd110f23362312891d760ff0b76aa73f3c51ac143eda655201fd4dbfe50da",
+      "size": [
+        1024,
+        768
+      ],
+      "kind": "partial"
+    },
+    "6d71354d2c0ca026": {
+      "author": "Justin Baeder",
+      "url": "https://www.flickr.com/photos/justinbaeder/17530187",
+      "split": "test",
+      "sha256": "0f8c42544b847a9c9ab66376b137591d53ff0a0c28a23765f3959511010e63b3",
+      "size": [
+        1024,
+        768
+      ],
+      "kind": "other"
+    },
+    "e28a1c865c3586e5": {
+      "author": "Red de Investigación Educativa",
+      "url": "https://www.flickr.com/photos/iered/16434481969",
+      "split": "test",
+      "sha256": "3012fe296e2aedcb77b19603b3d8e8235385988712dcd7c61fd3d743fe33618b",
+      "size": [
+        1024,
+        768
+      ],
+      "kind": "multiple"
+    },
+    "2ee2c1cbacfbb78c": {
+      "author": "Bas vanden Beld",
+      "url": "https://www.flickr.com/photos/basvandenbeld/3859228207",
+      "split": "dev",
+      "sha256": "22ab94f67fa67d59ad92cd10dfc5e6f8d9f52102aa5357bee924d1d73ee9c371",
+      "size": [
+        1024,
+        768
+      ],
+      "kind": "full",
+      "corners": [
+        266,
+        17,
+        762,
+        37,
+        760,
+        342,
+        290,
+        391
+      ],
+      "text": [
+        [
+          "Prullenbak",
+          276,
+          43,
+          311,
+          55
+        ],
+        [
+          "CCleaner",
+          331,
+          45,
+          363,
+          58
+        ],
+        [
+          "Gmail",
+          289,
+          149,
+          313,
+          162
+        ],
+        [
+          "Safari",
+          386,
+          99,
+          414,
+          111
+        ],
+        [
+          "QuickTime Player",
+          344,
+          346,
+          390,
+          358
+        ]
+      ]
+    },
+    "074794555b8045a1": {
+      "author": "Leigh Blackall",
+      "url": "https://www.flickr.com/photos/leighblackall/7532086160",
+      "split": "dev",
+      "sha256": "8bff6d845ab6171f1844e08738cf61f758f78e6d36741bbd060e3476bb3d8daa",
+      "size": [
+        768,
+        1024
+      ],
+      "kind": "partial",
+      "text": [
+        [
+          "Examples",
+          301,
+          90,
+          364,
+          121
+        ],
+        [
+          "Install Ubuntu 11.10",
+          278,
+          174,
+          390,
+          209
+        ]
+      ]
+    },
+    "c37206b5871a1924": {
+      "author": "Nicole Beauchamp",
+      "url": "https://www.flickr.com/photos/nicole_beauchamp/14028477313",
+      "split": "test",
+      "sha256": "b06d636a2e815c094398ee33362eb353b89d63d6ced8f77fe775487bc53949ef",
+      "size": [
+        1024,
+        1024
+      ],
+      "kind": "full",
+      "corners": [
+        455,
+        251,
+        956,
+        241,
+        1017,
+        522,
+        497,
+        558
+      ]
+    },
+    "66e0d143159a4941": {
+      "author": "On A1A",
+      "url": "https://www.flickr.com/photos/ona1a/4399732596/",
+      "split": "dev",
+      "sha256": "a2a2074624e9321d9d5789dfd942bccd2f3edf23de75d97950f14dbed93f5ff7",
+      "size": [
+        1024,
+        768
+      ],
+      "kind": "partial",
+      "text": [
+        [
+          "debian",
+          403,
+          184,
+          529,
+          234
+        ],
+        [
+          "GNU/Linux",
+          548,
+          190,
+          719,
+          232
+        ]
+      ]
+    },
+    "0a77e2a68b7995ca": {
+      "author": "Ministerio TIC Colombia",
+      "url": "https://www.flickr.com/photos/ministerio_tic/6812406601",
+      "split": "test",
+      "sha256": "981842642eecc2698fa4e8c35d0bc64d9fd1fb7a05c012769e47645cc3f96a51",
+      "size": [
+        1024,
+        592
+      ],
+      "kind": "partial"
+    },
+    "497a1fa589068cf8": {
+      "author": "goblinbox_(queen_of_ad_hoc_bento)",
+      "url": "https://www.flickr.com/photos/goblinbox/21945561585",
+      "split": "dev",
+      "sha256": "b90359d6183c2d29ccfcc78ea3699d53c292afff5a7a4d4a32403115e07d22ca",
+      "size": [
+        1024,
+        614
+      ],
+      "kind": "full",
+      "corners": [
+        284,
+        55,
+        628,
+        76,
+        603,
+        279,
+        274,
+        292
+      ]
+    },
+    "ff2d67e279e2286c": {
+      "author": "Sharaf",
+      "url": "https://www.flickr.com/photos/shabdaly/3981496754",
+      "split": "test",
+      "sha256": "23ebc78af95c81ce9b9e741a04c2a4ef1802343d12ccef75cffc659214eb61c5",
+      "size": [
+        1024,
+        685
+      ],
+      "kind": "full",
+      "corners": [
+        395,
+        129,
+        689,
+        129,
+        687,
+        310,
+        394,
+        306
+      ]
+    },
+    "488c91516bcd4a07": {
+      "author": "William Donovan",
+      "url": "https://www.flickr.com/photos/willdonovan/6293847248",
+      "split": "test",
+      "sha256": "5cb074001ae03f23f73a15abb147db908b96667954f931d8aecb329563b0fe2c",
+      "size": [
+        1024,
+        683
+      ],
+      "kind": "full",
+      "corners": [
+        305,
+        157,
+        592,
+        138,
+        627,
+        440,
+        350,
+        536
+      ],
+      "text": [
+        [
+          "Conversations",
+          437,
+          146,
+          480,
+          162
+        ],
+        [
+          "Window",
+          481,
+          144,
+          504,
+          159
+        ],
+        [
+          "Search",
+          533,
+          165,
+          558,
+          187
+        ]
+      ]
+    },
+    "9a5739c197286f15": {
+      "author": "@felixtriller",
+      "url": "https://www.flickr.com/photos/triller/2583591073",
+      "split": "dev",
+      "sha256": "5f6797b6988f1887847e4f9ff1c3e4feeca6a334f05c1053f71c83433a771019",
+      "size": [
+        1024,
+        683
+      ],
+      "kind": "other"
+    },
+    "6bb5fead15d0d093": {
+      "author": "mary jane watson",
+      "url": "https://www.flickr.com/photos/avigon/8526904628",
+      "split": "test",
+      "sha256": "0d1d3000d9f5a7244d66f0d2e663552b8ece1f46f27788f2bc6c78561aca1d72",
+      "size": [
+        1024,
+        768
+      ],
+      "kind": "full",
+      "corners": [
+        620,
+        282,
+        974,
+        347,
+        902,
+        586,
+        586,
+        482
+      ]
+    },
+    "00f3f3943537bd0b": {
+      "author": "AJ LEON",
+      "url": "https://www.flickr.com/photos/ajleon/5467403025",
+      "split": "dev",
+      "sha256": "e159053924fd5f4a336921079580bba4158efd49cfb500ca84151f87f9a89a1c",
+      "size": [
+        1024,
+        768
+      ],
+      "kind": "multiple"
+    },
+    "0d436d188a2244fb": {
+      "author": "Eduardo Aigner",
+      "url": "https://www.flickr.com/photos/bauhausler/188843238",
+      "split": "dev",
+      "sha256": "e4f7f4ea4bec40a93470f19f641ac1f3f789fe294dcc8c883d5a53bb12f4d9d6",
+      "size": [
+        1024,
+        682
+      ],
+      "kind": "full",
+      "corners": [
+        235,
+        155,
+        591,
+        72,
+        615,
+        319,
+        271,
+        420
+      ]
+    },
+    "6675bcc79f421ca6": {
+      "author": "MC4 Army",
+      "url": "https://www.flickr.com/photos/mc4army/5283348336",
+      "split": "test",
+      "sha256": "1409d8338f936c3dc291cff41a149ad54babb668bad5d01659d9543c8ae87538",
+      "size": [
+        1024,
+        784
+      ],
+      "kind": "other"
+    },
+    "eaca18ce09d9ecc8": {
+      "author": "Jonas Bengtsson",
+      "url": "https://www.flickr.com/photos/jonasb/8109977464",
+      "split": "dev",
+      "sha256": "00ccc44aa193f3884a26accfbb89c453f7d69e0cc557632606f0491b57af404b",
+      "size": [
+        1024,
+        768
+      ],
+      "kind": "partial"
+    },
+    "5acc3094180b5f7c": {
+      "author": "Justin Evans",
+      "url": "https://www.flickr.com/photos/linuxpunk81/5846778865",
+      "split": "dev",
+      "sha256": "4aefded9cb7bc23329cac8c0a1517b2561471f9fc8a1da583180aa129e14955c",
+      "size": [
+        1024,
+        577
+      ],
+      "kind": "full",
+      "corners": [
+        259,
+        13,
+        758,
+        14,
+        751,
+        323,
+        272,
+        326
+      ],
+      "text": [
+        [
+          "Edit",
+          317,
+          15,
+          337,
+          25
+        ],
+        [
+          "Window",
+          349,
+          15,
+          378,
+          25
+        ],
+        [
+          "All Friends",
+          265,
+          119,
+          299,
+          131
+        ],
+        [
+          "Send",
+          365,
+          102,
+          386,
+          112
+        ]
+      ]
+    },
+    "8b18730da2ae509d": {
+      "author": "Andrés Galeotti",
+      "url": "https://www.flickr.com/photos/andresgaleotti/21524230121",
+      "split": "test",
+      "sha256": "4c3f3e1f99b65a7d3048da9625f36d4404bf6f7a8d755da6fff5dddcfdee216d",
+      "size": [
+        1024,
+        1024
+      ],
+      "kind": "other"
+    },
+    "7fd33ed26534d945": {
+      "author": "Jason Weaver",
+      "url": "https://www.flickr.com/photos/indyplanets/9153633770",
+      "split": "dev",
+      "sha256": "4f67ccc024747ba1f09452e310a48dc946f06512c4447c640c56ed2925efde60",
+      "size": [
+        1024,
+        683
+      ],
+      "kind": "multiple"
+    },
+    "83266bfcb50b13cc": {
+      "author": "Jan Michellardi",
+      "url": "https://www.flickr.com/photos/michellardi/6169063382",
+      "split": "test",
+      "sha256": "dd5af47a7ffcc98ac58f3ad031db588fc135d8c8bcccd487911d0ddc32c0f240",
+      "size": [
+        1024,
+        764
+      ],
+      "kind": "full",
+      "corners": [
+        458,
+        115,
+        796,
+        143,
+        764,
+        395,
+        438,
+        365
+      ]
+    },
+    "25b6690b45725c64": {
+      "author": "Joel Bez",
+      "url": "https://www.flickr.com/photos/lejoe/4379391321",
+      "split": "test",
+      "sha256": "e7456d732e216774e7f5a8dd45ea385947d41929c189208c547f420f5d9f456d",
+      "size": [
+        768,
+        1024
+      ],
+      "kind": "other"
+    },
+    "16e43649e0b42033": {
+      "author": "kcxd",
+      "url": "https://www.flickr.com/photos/26786061@N00/5216231489",
+      "split": "test",
+      "sha256": "2cbd4ebd80de250876bc1944d6c776e4d708800845b9a6e79a39aaeaba6521ef",
+      "size": [
+        1024,
+        743
+      ],
+      "kind": "multiple"
+    },
+    "bd8ea5af1d7c16a9": {
+      "author": "Jerry Luo",
+      "url": "https://www.flickr.com/photos/jerryluo0520/3770853192",
+      "split": "test",
+      "sha256": "c491bbce7d2ef8c8323a8977223ce8375d407a2eb226490984e95e71a526fd89",
+      "size": [
+        1024,
+        669
+      ],
+      "kind": "other"
+    },
+    "527730ced4deb15a": {
+      "author": "CristianAllendesPhotos",
+      "url": "https://www.flickr.com/photos/cristianallendesphotos/9026907971",
+      "split": "dev",
+      "sha256": "64fafdb9f95acdbfdaaca26720483e793bde1ab45e56c8d7b1206a3fef3a36c9",
+      "size": [
+        1024,
+        768
+      ],
+      "kind": "full",
+      "corners": [
+        472,
+        52,
+        978,
+        62,
+        947,
+        336,
+        473,
+        312
+      ]
+    },
+    "008230603abe6ff1": {
+      "author": "Sina Farhat",
+      "url": "https://www.flickr.com/photos/sf_webcoast/5551703424",
+      "split": "dev",
+      "sha256": "76ac2c2961f49049d9f3d2e7525decce4fe2ff04d2acfb5f176fdb8eabaf8ff9",
+      "size": [
+        1024,
+        683
+      ],
+      "kind": "full",
+      "corners": [
+        499,
+        29,
+        785,
+        36,
+        785,
+        304,
+        504,
+        263
+      ]
+    },
+    "037efe756326725a": {
+      "author": "makototakeuchi",
+      "url": "https://www.flickr.com/photos/makototakeuchi/8461701312",
+      "split": "dev",
+      "sha256": "e9c633e74832e2aa1d3f88d4c9c48dd42a436a141f55c5993dc49bcd783d065b",
+      "size": [
+        1024,
+        681
+      ],
+      "kind": "full",
+      "corners": [
+        258,
+        29,
+        634,
+        58,
+        616,
+        325,
+        263,
+        339
+      ],
+      "text": [
+        [
+          "BIOS",
+          317,
+          105,
+          344,
+          118
+        ],
+        [
+          "available memory",
+          382,
+          106,
+          444,
+          121
+        ],
+        [
+          "Reboot",
+          331,
+          184,
+          359,
+          193
+        ],
+        [
+          "Countdown halted by space",
+          317,
+          238,
+          410,
+          250
+        ]
+      ]
+    },
+    "13ca4579389bdde2": {
+      "author": "mac morrison",
+      "url": "https://www.flickr.com/photos/cmmorrison/10435973685",
+      "split": "dev",
+      "sha256": "0f5c61f812f95fe8fae037247ad9953d214abec7764257a8e33391d4aeeed631",
+      "size": [
+        1024,
+        576
+      ],
+      "kind": "other"
+    },
+    "4ee8b5b510144a85": {
+      "author": "Nick Blume-Zander",
+      "url": "https://www.flickr.com/photos/nblume/98796337",
+      "split": "test",
+      "sha256": "bf29b0d837fd80e70eca686b636526fa337692ba720328ed18a156f961859236",
+      "size": [
+        1024,
+        768
+      ],
+      "kind": "other"
+    },
+    "fc64d2a3a89f187d": {
+      "author": "Naval History &amp; Heritage Command",
+      "url": "https://www.flickr.com/photos/navalhistory/5891422370",
+      "split": "test",
+      "sha256": "72d0d4dff02a3faabcf57bbdadeda1a9bfc15227c44e8a7d46b188ee60adbd7c",
+      "size": [
+        768,
+        1024
+      ],
+      "kind": "full",
+      "corners": [
+        215,
+        227,
+        636,
+        226,
+        633,
+        537,
+        220,
+        541
+      ]
+    },
+    "b6bdca18e3ea66f7": {
+      "author": "archie4oz",
+      "url": "https://www.flickr.com/photos/halfaloafoftofu/148969997",
+      "split": "dev",
+      "sha256": "4cf12cbb478671bee749a950faf6db9e1115e0d9d3395cd04e178372e0eaba00",
+      "size": [
+        1024,
+        768
+      ],
+      "kind": "partial"
+    },
+    "fa05f74193f43651": {
+      "author": "nabuhunso",
+      "url": "https://www.flickr.com/photos/nabuhunso/7029450953",
+      "split": "dev",
+      "sha256": "0f67ff0af0a2abd3c4d0cb015b3f6775d2e2c641a67caca23069ccbe611301cf",
+      "size": [
+        1024,
+        768
+      ],
+      "kind": "other"
+    },
+    "af4f64c28ce434e9": {
+      "author": "Brandon Nguyen",
+      "url": "https://www.flickr.com/photos/btnphoto/13596348875",
+      "split": "test",
+      "sha256": "7221a5c452f0d4ffabd5dafa136219818e84950def8e488e0cae44635d268eff",
+      "size": [
+        1024,
+        683
+      ],
+      "kind": "full",
+      "corners": [
+        413,
+        99,
+        863,
+        112,
+        839,
+        414,
+        398,
+        374
+      ]
+    },
+    "0a3d7d685823b180": {
+      "author": "Leonid Mamchenkov",
+      "url": "https://www.flickr.com/photos/mamchenkov/2354109657",
+      "split": "dev",
+      "sha256": "c414414aa339c9a7e512770a185c636b0e44db6fe0b4ab3fe519bd3142d45337",
+      "size": [
+        1024,
+        683
+      ],
+      "kind": "multiple"
+    },
+    "6f5913134c852455": {
+      "author": "VIA Gallery",
+      "url": "https://www.flickr.com/photos/viagallery/3595093924",
+      "split": "dev",
+      "sha256": "1c0d0c65f3187a83e742fa9e86bada6499ab951ede9237f34a674dbd11f33dfc",
+      "size": [
+        1024,
+        768
+      ],
+      "kind": "full",
+      "corners": [
+        306,
+        95,
+        695,
+        93,
+        694,
+        316,
+        314,
+        314
+      ],
+      "text": [
+        [
+          "VIA Nano",
+          458,
+          234,
+          562,
+          259
+        ],
+        [
+          "Processor",
+          470,
+          257,
+          539,
+          276
+        ]
+      ]
+    },
+    "0ce3caebf0dedd35": {
+      "author": "mLab Southern Africa",
+      "url": "https://www.flickr.com/photos/mlabsa/7439397034",
+      "split": "dev",
+      "sha256": "92703ea095fafbe2a11e10da88818dbac6fcb308847173789c5f21599334d3c7",
+      "size": [
+        1024,
+        680
+      ],
+      "kind": "other"
+    },
+    "dfa5bc396c1cd489": {
+      "author": "Jeff Gunn",
+      "url": "https://www.flickr.com/photos/jeffgunn/4334082913",
+      "split": "dev",
+      "sha256": "ff89a00767bff9c3c7b3b35989eafdebab5adb31b7889e3a54e5fa1b94951364",
+      "size": [
+        768,
+        1024
+      ],
+      "kind": "other"
+    },
+    "23df978137366d84": {
+      "author": "Alexander Rakoczy",
+      "url": "https://www.flickr.com/photos/toothrot/10268950726",
+      "split": "dev",
+      "sha256": "a42d107fd18feac27d3fedcf7d7d580c5aad16820b522f74b0d6a08723f96011",
+      "size": [
+        1024,
+        579
+      ],
+      "kind": "full",
+      "corners": [
+        316,
+        366,
+        563,
+        382,
+        620,
+        518,
+        343,
+        544
+      ]
+    },
+    "0e0877cea293f60f": {
+      "author": "Dennis Yang",
+      "url": "https://www.flickr.com/photos/dennis/39374150",
+      "split": "dev",
+      "sha256": "1c01d88c34bd2587131dfd5e9fb1fa97b8c167e476002a85ea9e42daca11c616",
+      "size": [
+        1024,
+        768
+      ],
+      "kind": "multiple"
+    },
+    "b2dfbc57014046f6": {
+      "author": "Jon Phillips",
+      "url": "https://www.flickr.com/photos/jonphillips/3558368105",
+      "split": "test",
+      "sha256": "16c6d01bd4015a5bb57abbd8d748eb5456459488114b07de8b3cd977722a2e79",
+      "size": [
+        1024,
+        768
+      ],
+      "kind": "full",
+      "corners": [
+        327,
+        119,
+        728,
+        116,
+        728,
+        357,
+        330,
+        360
+      ],
+      "text": [
+        [
+          "Internet Explorer",
+          326,
+          225,
+          356,
+          241
+        ]
+      ]
+    },
+    "254da747d8381b64": {
+      "author": "tec_estromberg",
+      "url": "https://www.flickr.com/photos/92334668@N07/11368403136",
+      "split": "dev",
+      "sha256": "db9f257cef4a572385e76f2b540ae410da4d8c408820e4e6bee3c15ed6f68feb",
+      "size": [
+        1024,
+        682
+      ],
+      "kind": "full",
+      "corners": [
+        795,
+        40,
+        999,
+        172,
+        895,
+        392,
+        719,
+        220
+      ]
+    },
+    "490d6ea486f02ff4": {
+      "author": "candyschwartz",
+      "url": "https://www.flickr.com/photos/candy-s/6120738579",
+      "split": "dev",
+      "sha256": "efdec23ede5928f71cbcb63ad47ac1391f83929522b5b4c5a900195dd2b02d0c",
+      "size": [
+        1024,
+        768
+      ],
+      "kind": "other"
+    },
+    "87d0505a95383045": {
+      "author": "masatoshi_",
+      "url": "https://www.flickr.com/photos/15032014@N06/5075323190",
+      "split": "dev",
+      "sha256": "5428241e65e91b5f56bff8cc8cf51eab23182baa2f25e6286abc6c2b1c33c8ef",
+      "size": [
+        1024,
+        718
+      ],
+      "kind": "multiple"
+    },
+    "293ee52435cf9093": {
+      "author": "Rex Roof",
+      "url": "https://www.flickr.com/photos/rexroof/5743103957/",
+      "split": "test",
+      "sha256": "0cd84132bc686739a04485d1a84c1ef157673c54c0c76870fdf2ccec5f944947",
+      "size": [
+        1024,
+        768
+      ],
+      "kind": "multiple"
+    },
+    "80ddd07bfa80066c": {
+      "author": "Sam Churchill",
+      "url": "https://www.flickr.com/photos/samchurchill/8471434098",
+      "split": "dev",
+      "sha256": "4b6e9c8b7595260577fdc61b013f5787b82330349e3462f2e7721454baca3ffc",
+      "size": [
+        961,
+        1024
+      ],
+      "kind": "partial"
+    },
+    "71ff822d44012489": {
+      "author": "Giulia Forsythe",
+      "url": "https://www.flickr.com/photos/gforsythe/20601015214",
+      "split": "test",
+      "sha256": "7b9b7dda11c8e2c4dff02a239d418bb6b8acaeca309723e627002928f863a529",
+      "size": [
+        576,
+        1024
+      ],
+      "kind": "partial",
+      "text": [
+        [
+          "Edit",
+          1,
+          169,
+          24,
+          190
+        ],
+        [
+          "Window",
+          24,
+          168,
+          68,
+          189
+        ],
+        [
+          "VideoScribe",
+          274,
+          169,
+          332,
+          192
+        ]
+      ]
+    },
+    "01f4d6b8f7d48bc7": {
+      "author": "Tony Webster",
+      "url": "https://www.flickr.com/photos/diversey/17217924248",
+      "split": "dev",
+      "sha256": "f765ebb66b6c1c114a2b92bb2792d25a1879380a8464b49345b00532af2a4d12",
+      "size": [
+        768,
+        1024
+      ],
+      "kind": "partial"
+    },
+    "384924f3803d619e": {
+      "author": "premine2006",
+      "url": "https://www.flickr.com/photos/10546260@N00/311881567",
+      "split": "dev",
+      "sha256": "c377a924733c1c437487eaf5457c9bc79bef380c1959b594f17eba5e742b88dc",
+      "size": [
+        1024,
+        768
+      ],
+      "kind": "full",
+      "corners": [
+        330,
+        206,
+        702,
+        211,
+        703,
+        488,
+        331,
+        492
+      ],
+      "text": [
+        [
+          "Saregune",
+          351,
+          255,
+          405,
+          275
+        ],
+        [
+          "social y comunitario de la tecnologia",
+          442,
+          255,
+          584,
+          275
+        ],
+        [
+          "Objetivos",
+          463,
+          278,
+          490,
+          290
+        ],
+        [
+          "Contacto",
+          560,
+          278,
+          590,
+          290
+        ]
+      ]
+    },
+    "017b5d08fb76f688": {
+      "author": "spiritquest",
+      "url": "https://www.flickr.com/photos/spiritquest/6268473109",
+      "split": "test",
+      "sha256": "9ec2e11a747fb3d2d132b4cfa93565c9e6b6676fb251d693b0091d8b6579a5c1",
+      "size": [
+        1024,
+        752
+      ],
+      "kind": "other"
+    },
+    "113b47aed92fa29c": {
+      "author": "Ricardo Castro Santos",
+      "url": "https://www.flickr.com/photos/ricastro/4937773507",
+      "split": "test",
+      "sha256": "0986c40ae7ed82eade554b603a75546ba79ab8cee9e56805f0c5e7a2dacc6f3f",
+      "size": [
+        1024,
+        768
+      ],
+      "kind": "full",
+      "corners": [
+        360,
+        109,
+        755,
+        113,
+        747,
+        356,
+        362,
+        348
+      ]
+    },
+    "f17e284bc2f27105": {
+      "author": "buyalex",
+      "url": "https://www.flickr.com/photos/buyalex/11230531904",
+      "split": "test",
+      "sha256": "9f2e16c0ab0ff6b36cc4b9e5d86c42af85569cd4fa2f2c1039bea6c87d16a4c2",
+      "size": [
+        1024,
+        1024
+      ],
+      "kind": "full",
+      "corners": [
+        339,
+        391,
+        731,
+        393,
+        723,
+        629,
+        339,
+        625
+      ]
+    },
+    "0f3df75f9595a345": {
+      "author": "GiftedGuy",
+      "url": "https://www.flickr.com/photos/gifted/3958402571",
+      "split": "dev",
+      "sha256": "78210dc2f0e89b5f1b18a454a73695c856f7505f699183d404db3154817bc0aa",
+      "size": [
+        1024,
+        712
+      ],
+      "kind": "multiple"
+    },
+    "38e52125d5a2d3e4": {
+      "author": "tim",
+      "url": "https://www.flickr.com/photos/frumbert/2482782106",
+      "split": "test",
+      "sha256": "905a97455a54de77d07d34fc9b7f0f82e5da5c6af771cedd6f0dd3449764abbb",
+      "size": [
+        768,
+        1024
+      ],
+      "kind": "other"
+    },
+    "758cd52621352f9e": {
+      "author": "FAndrey",
+      "url": "https://www.flickr.com/photos/f-andrey/8223710261",
+      "split": "dev",
+      "sha256": "24c8c2e2d1f3fa13a53e3e9e4ae4810fe03ca746a7ab071ea480251921f6acf9",
+      "size": [
+        682,
+        1024
+      ],
+      "kind": "partial"
+    },
+    "38fc831e9e604af8": {
+      "author": "Creative Tools",
+      "url": "https://www.flickr.com/photos/creative_tools/14964238510",
+      "split": "test",
+      "sha256": "a0324f49b4550bb82aa9beefc9082506da9245eb1678b0fce007c1aae2229807",
+      "size": [
+        1024,
+        768
+      ],
+      "kind": "other"
+    },
+    "14babe8059ae1b02": {
+      "author": "Lea Latumahina",
+      "url": "https://www.flickr.com/photos/63089963@N02/15519952426",
+      "split": "dev",
+      "sha256": "c51375c75c7ccd1b40faa0b6c7338de0a1ef875399b12239d0513143a4dd6459",
+      "size": [
+        1024,
+        685
+      ],
+      "kind": "full",
+      "corners": [
+        357,
+        150,
+        758,
+        51,
+        736,
+        269,
+        384,
+        365
+      ]
+    },
+    "042da1b5353e2fb3": {
+      "author": "jack_a_daniel",
+      "url": "https://www.flickr.com/photos/jack_daniel/5515857854",
+      "split": "dev",
+      "sha256": "66d39c1767dabc3522114673b96f9fe730759feda56de799876ccd15b10cbcd4",
+      "size": [
+        1024,
+        768
+      ],
+      "kind": "full",
+      "corners": [
+        207,
+        149,
+        515,
+        173,
+        498,
+        410,
+        187,
+        349
+      ],
+      "text": [
+        [
+          "Astaro Security Gateway",
+          286,
+          204,
+          439,
+          239
+        ],
+        [
+          "Powerful security",
+          286,
+          244,
+          361,
+          267
+        ],
+        [
+          "Modular licensing",
+          286,
+          255,
+          361,
+          279
+        ],
+        [
+          "Admin friendly",
+          286,
+          268,
+          349,
+          291
+        ]
+      ]
+    },
+    "00ce5b1c6bf73481": {
+      "author": "Jan-Willem Reusink",
+      "url": "https://www.flickr.com/photos/jimmybenson/5836912364",
+      "split": "dev",
+      "sha256": "d01ae4c27537753d8991e29e834cf6e20d96897b03928c26a91cb40793df11bc",
+      "size": [
+        1024,
+        765
+      ],
+      "kind": "other"
+    },
+    "002c05a9d1b74604": {
+      "author": "TechCrunch",
+      "url": "https://www.flickr.com/photos/techcrunch/15397442778/",
+      "split": "test",
+      "sha256": "cf91a09a64f2733d9b92026c89b7ae8240b09c384153ec15d1ac338c3a0e5e6a",
+      "size": [
+        683,
+        1024
+      ],
+      "kind": "other"
+    },
+    "a33ccc8dea8382db": {
+      "author": "mark adrian bell",
+      "url": "https://www.flickr.com/photos/m487396/4797742563",
+      "split": "dev",
+      "sha256": "3b8a6226b897ea0ec1a9fca4a35132e4ddd4005e915316f8d8360d08b932a208",
+      "size": [
+        1024,
+        768
+      ],
+      "kind": "full",
+      "corners": [
+        604,
+        122,
+        875,
+        158,
+        834,
+        388,
+        569,
+        338
+      ],
+      "text": [
+        [
+          "Central",
+          699,
+          232,
+          737,
+          249
+        ]
+      ]
+    },
+    "70651ef404f91633": {
+      "author": "san francisco community colo",
+      "url": "https://www.flickr.com/photos/sfccp/1064175771",
+      "split": "dev",
+      "sha256": "a69fb260c29123618259ed5170b30422d7d2f6d60069f9c26135c2539d0b39b2",
+      "size": [
+        1024,
+        768
+      ],
+      "kind": "full",
+      "corners": [
+        296,
+        140,
+        602,
+        139,
+        595,
+        356,
+        309,
+        361
+      ]
+    },
+    "21309ca75ce07251": {
+      "author": "Gabriel Porras",
+      "url": "https://www.flickr.com/photos/gabrielizalo/20021511558",
+      "split": "test",
+      "sha256": "e924633bb69df1595203f3e19fa743c57d01a551868c4cd8e379d4a6a7f45c53",
+      "size": [
+        1024,
+        768
+      ],
+      "kind": "full",
+      "corners": [
+        365,
+        266,
+        617,
+        155,
+        674,
+        315,
+        443,
+        434
+      ]
+    },
+    "00b1a3014b6d62a1": {
+      "author": "Richard Schwier",
+      "url": "https://www.flickr.com/photos/richardschwier/7505983798/",
+      "split": "dev",
+      "sha256": "0b69e12e2cb14228d106f3e21be3dbddc35975e571cd16ef57e39d9dd8b2bec9",
+      "size": [
+        1024,
+        768
+      ],
+      "kind": "full",
+      "corners": [
+        647,
+        211,
+        976,
+        252,
+        931,
+        461,
+        599,
+        390
+      ]
+    },
+    "13b8bd2bfac2da4d": {
+      "author": "Rich",
+      "url": "https://www.flickr.com/photos/rakh1/6678425203",
+      "split": "dev",
+      "sha256": "ba984bf3f30fd8cb37036738b7f5be455c0f6e177e31ecd63631fef741fe1a8d",
+      "size": [
+        1024,
+        682
+      ],
+      "kind": "full",
+      "corners": [
+        267,
+        72,
+        719,
+        73,
+        690,
+        297,
+        269,
+        298
+      ]
+    },
+    "0cd2df8f20370a71": {
+      "author": "othree",
+      "url": "https://www.flickr.com/photos/othree/8257276599",
+      "split": "test",
+      "sha256": "3becb9fa3b43e49be649a1caba18c3d3ad10dd1043f9d2acebcd7c527fe49705",
+      "size": [
+        1024,
+        683
+      ],
+      "kind": "full",
+      "corners": [
+        503,
+        306,
+        858,
+        222,
+        885,
+        460,
+        537,
+        556
+      ],
+      "text": [
+        [
+          "00:08:20",
+          542,
+          483,
+          611,
+          522
+        ],
+        [
+          "02:03:05",
+          548,
+          509,
+          610,
+          552
+        ]
+      ]
+    },
+    "f65c29d22f4b4b71": {
+      "author": "Robert",
+      "url": "https://www.flickr.com/photos/jemimus/5184599148",
+      "split": "dev",
+      "sha256": "6fd266b34a078d156e5fe90871d26057263fe1d2e99fde209e92f64afdd6c09a",
+      "size": [
+        1024,
+        613
+      ],
+      "kind": "other"
+    },
+    "406565e29bd8e30c": {
+      "author": "Jay Adan",
+      "url": "https://www.flickr.com/photos/dullspork/2886021220",
+      "split": "test",
+      "sha256": "965d293761b9dee68a7daffe15b9862582eab220244972c3fa43ba7356cc7ebe",
+      "size": [
+        1024,
+        680
+      ],
+      "kind": "partial"
+    },
+    "83800c60f8c26ed3": {
+      "author": "Daniel Morrison",
+      "url": "https://www.flickr.com/photos/danielmorrison/332441303",
+      "split": "dev",
+      "sha256": "2651d4acbe5f34f8fe82bea6e91e761438c1d9add573d6663a10ef9bab849ebf",
+      "size": [
+        768,
+        1024
+      ],
+      "kind": "other"
+    },
+    "291cd800e646fb1c": {
+      "author": "Taiyo FUJII",
+      "url": "https://www.flickr.com/photos/t_trace/456545667",
+      "split": "dev",
+      "sha256": "a0d24db335de043529825e0d19fc97beac4baea1338d61c947498230678a1ab1",
+      "size": [
+        768,
+        1024
+      ],
+      "kind": "other"
+    },
+    "213662a3e964e60b": {
+      "author": "Sam Greenhalgh",
+      "url": "https://www.flickr.com/photos/zapthedingbat/2512806068",
+      "split": "dev",
+      "sha256": "60189aaa46d7f504796bc5193c5f571ee27e4fe4a3518375b5f409074fdce471",
+      "size": [
+        684,
+        1024
+      ],
+      "kind": "full",
+      "corners": [
+        335,
+        249,
+        622,
+        240,
+        596,
+        464,
+        267,
+        439
+      ]
+    },
+    "05afba87c7f0d967": {
+      "author": "Ernie &amp; Katy Newton Lawley",
+      "url": "https://www.flickr.com/photos/lawley/7124436",
+      "split": "dev",
+      "sha256": "f7d5e692dccd5199149d641c2614b9fc75d10064e638c0161cad2494ee7db0a0",
+      "size": [
+        1024,
+        768
+      ],
+      "kind": "full",
+      "corners": [
+        260,
+        153,
+        549,
+        83,
+        582,
+        300,
+        312,
+        383
+      ]
+    },
+    "0e8675cd65d36fac": {
+      "author": "stuart.childs",
+      "url": "https://www.flickr.com/photos/stuartchilds/3589977952",
+      "split": "dev",
+      "sha256": "fcd75e43d032febe6633a20095cea4ddeddef7c29b2bb87fa9cc5f121e3eda47",
+      "size": [
+        1024,
+        768
+      ],
+      "kind": "full",
+      "corners": [
+        326,
+        104,
+        619,
+        103,
+        618,
+        323,
+        333,
+        327
+      ]
+    },
+    "1c2c9515a41e6443": {
+      "author": "David J",
+      "url": "https://www.flickr.com/photos/sebilden/8492588108",
+      "split": "dev",
+      "sha256": "aa5e17541421a6f31c713247f3267502c41b462044998a4965db027a26b54dff",
+      "size": [
+        768,
+        1024
+      ],
+      "kind": "full",
+      "corners": [
+        197,
+        88,
+        579,
+        73,
+        579,
+        277,
+        220,
+        295
+      ],
+      "text": [
+        [
+          "St.Colin",
+          345,
+          172,
+          450,
+          220
+        ],
+        [
+          "Monster House Radio",
+          330,
+          215,
+          418,
+          230
+        ],
+        [
+          "Saturdays",
+          339,
+          226,
+          401,
+          242
+        ],
+        [
+          "News",
+          445,
+          84,
+          461,
+          97
+        ],
+        [
+          "Sign in",
+          480,
+          81,
+          498,
+          96
+        ]
+      ]
+    },
+    "177ebb4997bcf4a7": {
+      "author": "Charlie",
+      "url": "https://www.flickr.com/photos/bakaotaku/3052787361",
+      "split": "test",
+      "sha256": "c6bc2c5dfb1dd7620141d9bff6fe48224badaa70204cc1bbbd6ec5356146b4e3",
+      "size": [
+        1024,
+        768
+      ],
+      "kind": "multiple"
+    },
+    "96e0e923f6dbfd0b": {
+      "author": "Adam Foster",
+      "url": "https://www.flickr.com/photos/twosevenoneonenineeightthreesevenatenzerosix/8383000814",
+      "split": "test",
+      "sha256": "e673b3452e6aafffbeec782e08ecb264002ae0e26775df0c608c5ecbeefdd32f",
+      "size": [
+        1024,
+        683
+      ],
+      "kind": "partial"
+    },
+    "8fc435b8a6bd349b": {
+      "author": "stk_ulm",
+      "url": "https://www.flickr.com/photos/87533127@N00/7235923380",
+      "split": "dev",
+      "sha256": "a714336c4aadc8a98153581a76874c32f095a22152644fe6978fe7a2bcf00fc5",
+      "size": [
+        1024,
+        683
+      ],
+      "kind": "full",
+      "corners": [
+        55,
+        177,
+        383,
+        95,
+        428,
+        264,
+        121,
+        349
+      ]
+    },
+    "d52eb4bd9ad3d739": {
+      "author": "mxmstryo",
+      "url": "https://www.flickr.com/photos/mxmstryo/4377721931",
+      "split": "test",
+      "sha256": "67dfefc6dd865fbe854b5b4c718701b06c13e6d7f5cfe332a5b907d7a5e24f1d",
+      "size": [
+        1024,
+        768
+      ],
+      "kind": "partial"
+    },
+    "c99830c4c9220358": {
+      "author": "chia ying Yang",
+      "url": "https://www.flickr.com/photos/enixii/382792666",
+      "split": "dev",
+      "sha256": "dc5417619693835a2d5f38e77fc1d64fe55b2bba124ff45ee90ee4811ffc8aca",
+      "size": [
+        1024,
+        686
+      ],
+      "kind": "partial"
+    },
+    "2b43512e4bd6bfa6": {
+      "author": "Roger Schultz",
+      "url": "https://www.flickr.com/photos/elaws/3075562523",
+      "split": "dev",
+      "sha256": "cbdb1cacab1539db3dba0fa1c619ecc5470987854d2344e1637bf9cc1b4f09c9",
+      "size": [
+        1024,
+        768
+      ],
+      "kind": "full",
+      "corners": [
+        224,
+        217,
+        563,
+        176,
+        571,
+        413,
+        257,
+        458
+      ],
+      "text": [
+        [
+          "E-LAWS.COM",
+          342,
+          276,
+          451,
+          313
+        ],
+        [
+          "EL BLOG",
+          462,
+          264,
+          530,
+          296
+        ]
+      ]
+    },
+    "6bccd484d022f80d": {
+      "author": "zhenghu feng",
+      "url": "https://www.flickr.com/photos/fzhenghu/4218977502",
+      "split": "dev",
+      "sha256": "bef883e60d6981feabcb0eb8abb667f07fb4de5d9a1dc28c67233bef2888d089",
+      "size": [
+        1024,
+        768
+      ],
+      "kind": "full",
+      "corners": [
+        516,
+        156,
+        804,
+        158,
+        804,
+        323,
+        515,
+        325
+      ],
+      "text": [
+        [
+          "ESET",
+          611,
+          201,
+          636,
+          213
+        ],
+        [
+          "NOD32",
+          611,
+          210,
+          648,
+          224
+        ],
+        [
+          "Antivirus 4",
+          611,
+          217,
+          661,
+          232
+        ]
+      ]
+    },
+    "1943cb1cf88fbc28": {
+      "author": "Joakim Jardenberg",
+      "url": "https://www.flickr.com/photos/jocke66/11521342274/",
+      "split": "test",
+      "sha256": "d378f8b09235f47a54bdc2dea9037815408af6a4b41f17d88cb4d5f2e4edc115",
+      "size": [
+        1024,
+        1024
+      ],
+      "kind": "other"
+    },
+    "63f726eec92aeec0": {
+      "author": "Marcin Wichary",
+      "url": "https://www.flickr.com/photos/mwichary/2253667227",
+      "split": "dev",
+      "sha256": "c67c0f0997d61b5d22a279f9eccce7b169b84c7443aea392ce9ccd7c0177b75d",
+      "size": [
+        1024,
+        682
+      ],
+      "kind": "full",
+      "corners": [
+        420,
+        239,
+        570,
+        156,
+        655,
+        360,
+        515,
+        479
+      ]
+    },
+    "5e071ddc12be6b71": {
+      "author": "Fred Benenson",
+      "url": "https://www.flickr.com/photos/fcb/518686940",
+      "split": "test",
+      "sha256": "e29012d1a46d28dd771993b078a04a078f2b6ee973405189c17896edaf12b7d7",
+      "size": [
+        1024,
+        683
+      ],
+      "kind": "full",
+      "corners": [
+        338,
+        265,
+        500,
+        141,
+        557,
+        316,
+        414,
+        453
+      ]
+    },
+    "0fba2847087e9179": {
+      "author": "CCKorea",
+      "url": "https://www.flickr.com/photos/wowcckorea/15691405026",
+      "split": "dev",
+      "sha256": "c7391319050d16c4c4f90c9debaacdd5dae50c88e40930bbc5191dd79e033907",
+      "size": [
+        1024,
+        768
+      ],
+      "kind": "multiple"
+    },
+    "05a40edf53dc066c": {
+      "author": "OAS DHDE",
+      "url": "https://www.flickr.com/photos/oasdhdee/15480643629",
+      "split": "dev",
+      "sha256": "22cee4d2a2db934a4736145ca65ec8d1dbcdae930c9d5b677355ce326e462d54",
+      "size": [
+        1024,
+        681
+      ],
+      "kind": "full",
+      "corners": [
+        513,
+        258,
+        775,
+        270,
+        689,
+        519,
+        429,
+        479
+      ],
+      "text": [
+        [
+          "PROGRAMA",
+          500,
+          336,
+          565,
+          360
+        ],
+        [
+          "CAPACITACAO PAEC-OEA-GCUB 2014",
+          519,
+          351,
+          680,
+          385
+        ],
+        [
+          "Reunioes da Comissao Assessora de Avaliacao",
+          472,
+          393,
+          697,
+          436
+        ],
+        [
+          "Washington",
+          512,
+          417,
+          562,
+          438
+        ]
+      ]
+    },
+    "b6ace694c345ab6f": {
+      "author": "Fimb",
+      "url": "https://www.flickr.com/photos/fimbrethil/2496746585",
+      "split": "dev",
+      "sha256": "900f2dd59260425154a8e2ca92740033adc6984bb6dc5dc9b028106470edad38",
+      "size": [
+        1024,
+        663
+      ],
+      "kind": "other"
+    },
+    "a75fca3bcace8c85": {
+      "author": "Sonya Green",
+      "url": "https://www.flickr.com/photos/sundaykofax/3351139271",
+      "split": "test",
+      "sha256": "a58c44b2c1f4c6b5839de8baa9500a82a7aad2e070bc21a2cf2977b032034e6b",
+      "size": [
+        768,
+        1024
+      ],
+      "kind": "multiple"
+    },
+    "0ea3d91170653a36": {
+      "author": "Renato Targa",
+      "url": "https://www.flickr.com/photos/rtarga/209765872",
+      "split": "dev",
+      "sha256": "a9ce18069f502b21ee7ec776e89c1e0d973f74d176edf4ee829cc776720bda39",
+      "size": [
+        1024,
+        768
+      ],
+      "kind": "full",
+      "corners": [
+        391,
+        187,
+        759,
+        195,
+        764,
+        425,
+        390,
+        426
+      ],
+      "text": [
+        [
+          "Konqueror",
+          588,
+          234,
+          635,
+          250
+        ],
+        [
+          "Windows",
+          636,
+          363,
+          670,
+          378
+        ]
+      ]
+    },
+    "77f9bc0fef524fb6": {
+      "author": "Ash Kyd",
+      "url": "https://www.flickr.com/photos/ashkyd/3999955841/",
+      "split": "test",
+      "sha256": "fa4b8437438d9e7523357830e61bf29668c605ffe052ce8223a8ad2fe27421a4",
+      "size": [
+        1024,
+        768
+      ],
+      "kind": "full",
+      "corners": [
+        103,
+        257,
+        441,
+        238,
+        474,
+        437,
+        138,
+        485
+      ]
+    },
+    "00f8a09bc36213ac": {
+      "author": "Dirk Haun",
+      "url": "https://www.flickr.com/photos/dhaun/2791620915",
+      "split": "dev",
+      "sha256": "bf7cdba7f7cba13df3396e49605ea647c34f73d0bb0678dab8037fd285d5cd37",
+      "size": [
+        1024,
+        768
+      ],
+      "kind": "full",
+      "corners": [
+        410,
+        149,
+        627,
+        235,
+        562,
+        411,
+        360,
+        313
+      ]
+    },
+    "f01b8e3df2cd4ce1": {
+      "author": "Mike",
+      "url": "https://www.flickr.com/photos/mccaffry/1073709489",
+      "split": "test",
+      "sha256": "e11be8f8c34e12c3865aa98c4e9e2bbda005df21d8a275c33ed0cee2b26801be",
+      "size": [
+        1024,
+        1024
+      ],
+      "kind": "partial"
+    },
+    "3a2cbe0099ff3730": {
+      "author": "N i c o l a",
+      "url": "https://www.flickr.com/photos/15216811@N06/5128993656",
+      "split": "test",
+      "sha256": "d6de4441274de579c37edf1ab0bc4a210b29393848cac8ff391697ca7a874168",
+      "size": [
+        1024,
+        576
+      ],
+      "kind": "other"
+    },
+    "3ceb84f0d1b7ca82": {
+      "author": "Chris Samuel",
+      "url": "https://www.flickr.com/photos/chrissamuel/2232701114",
+      "split": "test",
+      "sha256": "9c33458bbe17b47db70c4e430ca0109e6086cd169c0daec512dad4308406845b",
+      "size": [
+        1024,
+        768
+      ],
+      "kind": "full",
+      "corners": [
+        361,
+        255,
+        618,
+        231,
+        636,
+        419,
+        373,
+        441
+      ],
+      "text": [
+        [
+          "0.00",
+          427,
+          355,
+          582,
+          421
+        ]
+      ]
+    },
+    "e76a1eac0a633d41": {
+      "author": "Jennifer 8. Lee",
+      "url": "https://www.flickr.com/photos/jenny8lee/5152854505",
+      "split": "dev",
+      "sha256": "8913ab2f27640d82bcae8e867c1d812c836e630605722483000b2a4dc4c412d6",
+      "size": [
+        1024,
+        768
+      ],
+      "kind": "multiple"
+    },
+    "7ae9179e7f66c134": {
+      "author": "Compudemano",
+      "url": "https://www.flickr.com/photos/compudemano/8640587117",
+      "split": "test",
+      "sha256": "89085e174ee0776095d90f5f2fc9b5c0e7e327beefbbc7a17e20efe701d7394d",
+      "size": [
+        1024,
+        1024
+      ],
+      "kind": "other"
+    },
+    "3e082125a0a90038": {
+      "author": "Digital Strategy",
+      "url": "https://www.flickr.com/photos/134479578@N05/20554853765",
+      "split": "test",
+      "sha256": "2cc4e44abc0daf4f6ed914c4c05c713991a2dfffa7d6045e69153b10d0280da4",
+      "size": [
+        1024,
+        768
+      ],
+      "kind": "partial",
+      "text": [
+        [
+          "Vol. 3",
+          775,
+          44,
+          831,
+          69
+        ],
+        [
+          "Border Gateway Patrol",
+          778,
+          155,
+          958,
+          181
+        ],
+        [
+          "obtained results",
+          780,
+          238,
+          933,
+          268
+        ],
+        [
+          "snapshot",
+          790,
+          316,
+          870,
+          346
+        ]
+      ]
+    },
+    "350358911f3842de": {
+      "author": "MartialArtsNomad.com",
+      "url": "https://www.flickr.com/photos/superwebdeveloper/4077402538",
+      "split": "test",
+      "sha256": "405a19c7d417687e5453c1d55f814493e61c90cdc2f628ede4b3fc09ee92e1d2",
+      "size": [
+        1024,
+        768
+      ],
+      "kind": "multiple"
+    },
+    "eba2fc246e3804e9": {
+      "author": "Stephanie McCratic",
+      "url": "https://www.flickr.com/photos/evolvedmommy/8235172774",
+      "split": "dev",
+      "sha256": "ee183110ebcc02151b7a2fd6bcb4d3d7bbc47db1823870eb67fb15abe84a4c57",
+      "size": [
+        1024,
+        1024
+      ],
+      "kind": "other"
+    },
+    "c4730c783276c2ec": {
+      "author": "Kana Natsuno",
+      "url": "https://www.flickr.com/photos/whileimautomaton/2574462129/",
+      "split": "test",
+      "sha256": "db712c134487072f06606c37b2f3d70614b499ed433a1c2d01d68a1791034cd4",
+      "size": [
+        1024,
+        768
+      ],
+      "kind": "multiple"
+    },
+    "e7d638146417e7f7": {
+      "author": "Netlife Research",
+      "url": "https://www.flickr.com/photos/netliferesearch/4276281740",
+      "split": "test",
+      "sha256": "97d64c5eea5eb7626d4c836654cbc68d108c0b4e3620e970b07b534766c6053d",
+      "size": [
+        1024,
+        710
+      ],
+      "kind": "other"
+    },
+    "1e668d5d0706c355": {
+      "author": "Maurizio Pesce",
+      "url": "https://www.flickr.com/photos/pestoverde/17182410539",
+      "split": "test",
+      "sha256": "0deba1161d5c7ebb0fd216b0ec24bb8533836481e560e1aa0859c4852780943a",
+      "size": [
+        1024,
+        683
+      ],
+      "kind": "full",
+      "corners": [
+        320,
+        97,
+        705,
+        95,
+        696,
+        318,
+        332,
+        318
+      ]
+    },
+    "29be9e57a3c29809": {
+      "author": "imanka",
+      "url": "https://www.flickr.com/photos/31331191@N07/6774046260",
+      "split": "test",
+      "sha256": "d9b62cea40e452311a463573ee293359fdf6727cabbdb1c803acdde60903f4f7",
+      "size": [
+        1024,
+        683
+      ],
+      "kind": "partial"
+    },
+    "e0864f6f7d7b312a": {
+      "author": "Asim Bijarani",
+      "url": "https://www.flickr.com/photos/asimzb/1463243601",
+      "split": "dev",
+      "sha256": "3e817ab1e766d6f9d3149798a756749c7901ec298250dc7ddbfcd36a8842f74d",
+      "size": [
+        1024,
+        768
+      ],
+      "kind": "multiple"
+    },
+    "b06d9d67d9f62f20": {
+      "author": "tcmthebesth2o",
+      "url": "https://www.flickr.com/photos/31588032@N07/4965398492",
+      "split": "test",
+      "sha256": "f7f452fe4d8881448c481fa9fa17ff92b9e241c95764d4cda9896284e10bd95a",
+      "size": [
+        1024,
+        292
+      ],
+      "kind": "other"
+    },
+    "00da3e22fc2d6c89": {
+      "author": "Wikilogia",
+      "url": "https://www.flickr.com/photos/wikilogia/9762120314",
+      "split": "test",
+      "sha256": "8f906784b3c637c1351a5ac7ec71430cca15d78ce2b8e7c3b9b2c2f42f870b7d",
+      "size": [
+        1024,
+        768
+      ],
+      "kind": "other"
+    },
+    "aefa530267138c65": {
+      "author": "Kate Ter Haar",
+      "url": "https://www.flickr.com/photos/katerha/6478366281",
+      "split": "test",
+      "sha256": "cae743247ecdbe7044d9f8c320ab794dc8a0375760cd81fb2dedbad34b54e3e0",
+      "size": [
+        471,
+        1024
+      ],
+      "kind": "other"
+    },
+    "77b98420450c9e1a": {
+      "author": "EvelynGiggles",
+      "url": "https://www.flickr.com/photos/evelynishere/5300373785",
+      "split": "test",
+      "sha256": "5043d3bc6ca43f95e99b5ee2f9f66bdc9616752c9122d3b581c89ceb19a547b6",
+      "size": [
+        1024,
+        768
+      ],
+      "kind": "other"
+    },
+    "11b28ddca196b165": {
+      "author": "Megan Smith",
+      "url": "https://www.flickr.com/photos/meganleighsmith/4074187859",
+      "split": "dev",
+      "sha256": "0e726fa13d7f502574efc360ad2b589e4f1a74bb13695e223942d2376e0d885f",
+      "size": [
+        768,
+        1024
+      ],
+      "kind": "full",
+      "corners": [
+        289,
+        84,
+        615,
+        129,
+        579,
+        352,
+        279,
+        297
+      ]
+    },
+    "650d47c8b4856213": {
+      "author": "Andy Arthur",
+      "url": "https://www.flickr.com/photos/andyarthur/18862326708",
+      "split": "test",
+      "sha256": "5188d8ed38e645bd10e70f0059dcca8d8f026ce209b9e0fca0568d20f9d3f459",
+      "size": [
+        1024,
+        1024
+      ],
+      "kind": "other"
+    },
+    "4aca7cb588decde1": {
+      "author": "chunkysalsa",
+      "url": "https://www.flickr.com/photos/chunkysalsa/8714502505",
+      "split": "test",
+      "sha256": "db08127093a978ac44fcc07ba5c9b40a37f3658bda4a641aea074916060b25d6",
+      "size": [
+        1024,
+        1024
+      ],
+      "kind": "other"
+    },
+    "61dfb825d4529250": {
+      "author": "nathan williams",
+      "url": "https://www.flickr.com/photos/simiant/13704945",
+      "split": "test",
+      "sha256": "f2b351793d130e6fbde3d43fab27bba5d8c0adb01ed31cb97ab078e0df1341b8",
+      "size": [
+        1024,
+        768
+      ],
+      "kind": "partial"
+    },
+    "041d58f5eef07ece": {
+      "author": "TechCrunch",
+      "url": "https://www.flickr.com/photos/tcdisrupt/4632521088",
+      "split": "dev",
+      "sha256": "1ed0838332d1beda4123e87feec7b7ba390e2f189deacae1d9cf429f83699634",
+      "size": [
+        1024,
+        684
+      ],
+      "kind": "other"
+    },
+    "cb419c1a0dde724b": {
+      "author": "hirosh",
+      "url": "https://www.flickr.com/photos/hirosh/7506431650",
+      "split": "dev",
+      "sha256": "736ca7a174cbbcdae59762aa8a08e059fa28ea2c498629f6294a2f46af6fe0db",
+      "size": [
+        1024,
+        1024
+      ],
+      "kind": "full",
+      "corners": [
+        370,
+        435,
+        610,
+        433,
+        631,
+        633,
+        349,
+        631
+      ]
+    },
+    "1619754decdb9c50": {
+      "author": "Christopher Schmidt",
+      "url": "https://www.flickr.com/photos/crschmidt/2224975112/",
+      "split": "test",
+      "sha256": "d24b59a12773e6793e017815acdfa732dbacd426689d40bd786ac3d9ff776b4a",
+      "size": [
+        1024,
+        768
+      ],
+      "kind": "multiple"
+    },
+    "003185aacd1c0be9": {
+      "author": "Medialab Katowice",
+      "url": "https://www.flickr.com/photos/medialabkatowice/9165685732",
+      "split": "dev",
+      "sha256": "af000814fda513938035308032a03b1d2b7013f0548dcf753677e89a1132a2b3",
+      "size": [
+        1024,
+        683
+      ],
+      "kind": "other"
+    },
+    "06350cec9de44bea": {
+      "author": "petrr",
+      "url": "https://www.flickr.com/photos/gustavthree/14964053578",
+      "split": "dev",
+      "sha256": "d9d15dc2449daf9d81c0eef26a5e353c412cd422ef34236377484b72669d0f84",
+      "size": [
+        1024,
+        1024
+      ],
+      "kind": "full",
+      "corners": [
+        382,
+        340,
+        684,
+        341,
+        686,
+        506,
+        365,
+        504
+      ]
+    },
+    "f05dfd95355e490f": {
+      "author": "your friend le",
+      "url": "https://www.flickr.com/photos/peem/6877798793",
+      "split": "dev",
+      "sha256": "4bfbd30f4384884ad0c1732958fd8c608d00704e6c2ccc8fcc0ce8c4e74178fa",
+      "size": [
+        1024,
+        768
+      ],
+      "kind": "full",
+      "corners": [
+        652,
+        385,
+        947,
+        317,
+        883,
+        460,
+        637,
+        545
+      ]
+    },
+    "f94de13411fe6a6e": {
+      "author": "jodelli",
+      "url": "https://www.flickr.com/photos/23056733@N05/8295849499",
+      "split": "dev",
+      "sha256": "83f6881e179e91e308b99f13fa8ecf5d76995848424bc3d955e4fae6f11a6afa",
+      "size": [
+        1024,
+        768
+      ],
+      "kind": "other"
+    },
+    "43ac020e0e29e1e2": {
+      "author": "See-ming Lee",
+      "url": "https://www.flickr.com/photos/seeminglee/8248644599",
+      "split": "test",
+      "sha256": "86c07aae22d1f1c42e840c9f80676959a789d22578dd59389679557f74f8a8a9",
+      "size": [
+        1024,
+        1024
+      ],
+      "kind": "other"
+    },
+    "1076401695d0df6a": {
+      "author": "Jeffrey Schwartz",
+      "url": "https://www.flickr.com/photos/jeffschwartz/3309356957",
+      "split": "dev",
+      "sha256": "8398c6a32ee1dfab58b2588f390f8d63aec080de96a6f5552a51b4ea9add51a0",
+      "size": [
+        768,
+        1024
+      ],
+      "kind": "full",
+      "corners": [
+        243,
+        66,
+        548,
+        69,
+        549,
+        248,
+        226,
+        246
+      ]
+    },
+    "af12c9879c88c076": {
+      "author": "Mark Hillary",
+      "url": "https://www.flickr.com/photos/markhillary/4793993458",
+      "split": "dev",
+      "sha256": "4e72dd593190ab0f72e245ff60daedb9f1dc309bd8202eeffd9730e08a888ea4",
+      "size": [
+        1024,
+        768
+      ],
+      "kind": "full",
+      "corners": [
+        326,
+        40,
+        790,
+        43,
+        768,
+        389,
+        337,
+        380
+      ],
+      "text": [
+        [
+          "Doing even more with",
+          492,
+          223,
+          720,
+          254
+        ],
+        [
+          "even less",
+          491,
+          254,
+          596,
+          281
+        ],
+        [
+          "CIO and Head of BA Services",
+          491,
+          299,
+          651,
+          319
+        ],
+        [
+          "Twitter",
+          491,
+          348,
+          540,
+          365
+        ],
+        [
+          "Blog",
+          491,
+          363,
+          521,
+          380
+        ]
+      ]
+    },
+    "619e31c8ad27f447": {
+      "author": "Patrick",
+      "url": "https://www.flickr.com/photos/gepat/173246020",
+      "split": "dev",
+      "sha256": "f938c769cbd90675f54f0a25c54298e861302228d344778e02f25ace5c336fe9",
+      "size": [
+        1024,
+        683
+      ],
+      "kind": "multiple"
+    },
+    "936a6d462e9d4873": {
+      "author": "Katjusa Cisar",
+      "url": "https://www.flickr.com/photos/katjusac/6163446554",
+      "split": "test",
+      "sha256": "c42badcd2443da8948b49088519069b9065042946af9e1bd3db4b1fee1f1c305",
+      "size": [
+        1024,
+        768
+      ],
+      "kind": "other"
+    },
+    "61ff92e1559c21d2": {
+      "author": "Jesus Sanchez",
+      "url": "https://www.flickr.com/photos/jesusbet/524026265",
+      "split": "dev",
+      "sha256": "3cfcd1248b353df5e8237463a4355c50a7b69629b2fa46f3acbf3705ee3765c3",
+      "size": [
+        1024,
+        768
+      ],
+      "kind": "multiple"
+    },
+    "2ce393f639aafea7": {
+      "author": "Banalities",
+      "url": "https://www.flickr.com/photos/richardsummers/379640515",
+      "split": "dev",
+      "sha256": "812479dd1bec94a579a2a6da2542075d1572d85c50949ee1e7ccb25217b00b7b",
+      "size": [
+        1024,
+        768
+      ],
+      "kind": "other"
+    },
+    "38c948bae9e7a15c": {
+      "author": "Stephen Cummings",
+      "url": "https://www.flickr.com/photos/spcummings/352149943",
+      "split": "dev",
+      "sha256": "adf0b703f25493a1609c27356848a71c4f34bce1130dc0a392c4295ddbeed94a",
+      "size": [
+        1024,
+        683
+      ],
+      "kind": "other"
+    },
+    "43895799a88cb1c9": {
+      "author": "Rudolf Schuba",
+      "url": "https://www.flickr.com/photos/rudolf_schuba/299325844",
+      "split": "dev",
+      "sha256": "f5da6ee919adc7083149a37918a5cf44b9e6aef3bb73ea6184fde4eb9d0773b0",
+      "size": [
+        1024,
+        768
+      ],
+      "kind": "other"
+    },
+    "29fd4eed473ea3aa": {
+      "author": "Tammy Strobel",
+      "url": "https://www.flickr.com/photos/rowdykittens/9217415317",
+      "split": "dev",
+      "sha256": "936cc32b1015c32d97fc6466e97b3ea0d6e245fa01f17705b258a29700c21a36",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "other"
+    },
+    "4950fc00d5ca8f25": {
+      "author": "Richard Jones",
+      "url": "https://www.flickr.com/photos/richard_jones/14822562444",
+      "split": "dev",
+      "sha256": "41e3b07d06596e84cf7038dda21fa30e9f83ee5d760037fba7ac95a9ef7451d6",
+      "size": [
+        681,
+        1024
+      ],
+      "kind": "other"
+    },
+    "df068b1cb7d903f6": {
+      "author": "Edward Lund",
+      "url": "https://www.flickr.com/photos/the_hookups/808501049",
+      "split": "dev",
+      "sha256": "37068d7cef539f52b5fc8d3373a6fc2781fe4af70f3037a03c70009569f2b9ba",
+      "size": [
+        768,
+        1024
+      ],
+      "kind": "partial"
+    },
+    "7bb4d47e03372061": {
+      "author": "Andréia Bohner",
+      "url": "https://www.flickr.com/photos/deia/2976209688",
+      "split": "test",
+      "sha256": "b9884dbf07a452c001fbe6bcbf276b84f057af049caad148e23939c27bc7e396",
+      "size": [
+        768,
+        1024
+      ],
+      "kind": "multiple"
+    }
+  }
+}
