@@ -23,11 +23,13 @@ import cv2
 import numpy as np
 
 from bench.window_dialog import MODELS, ROOT, locked
+from bench.window_select import require_freeze
 from shira.read_target import Word
 from shira.window_control import WindowControl
 from shira.window_point import WindowPoint
+from shira.window_select import WindowSelect
 
-DIGITS = ("017", "071", "107", "701", "170", "710")
+DIGITS = ("248", "284", "428", "824", "482", "842")
 SCALES = (100, 125)
 ROLES = ("entry", "check", "radio", "find", "cancel", "file", "select", "primary")
 DIALOGS = ("find", "replace", "open", "save_as")
@@ -36,7 +38,7 @@ ACTIVE = frozenset(("entry", "check", "radio", "find", "file", "select"))
 
 
 def name(ru, k):
-    return ("Атлас" if ru else "Atlas") + " " + DIGITS[k] + ".txt"
+    return ("Лотос" if ru else "Pivot") + " " + DIGITS[k] + ".txt"
 
 
 @dataclass(frozen=True)
@@ -273,7 +275,7 @@ def visibility(working, ru, tasks, facts):
                 stats["list_has_contrast"] += int(np.ptp(im) >= 55)
                 stats["list_dark_pixels"] += int(np.count_nonzero(im[:, :, 1] < 145))
             else:
-                x, y = facts[page][4:]
+                x, y = facts[page][4:6]
                 bounds = working / f"child{page}.bmp"
                 if bounds.is_file():
                     child = cv2.imdecode(
@@ -286,7 +288,7 @@ def visibility(working, ru, tasks, facts):
                             stats["list_dark_pixels"] += int(
                                 np.count_nonzero(crop[:, :, 1] < 145)
                             )
-            dx, dy = facts[page][4:] if stem in {"child", "wmprint"} else (0, 0)
+            dx, dy = facts[page][4:6] if stem in {"child", "wmprint"} else (0, 0)
             rows = [t for t in tasks[page] if t.kind == "file"]
             labels = diagnostic._edits(im, lambda: False)
             for item in rows:
@@ -315,6 +317,12 @@ def visibility(working, ru, tasks, facts):
     return {
         "shell_names_with_extension": sum(f[3] for f in facts),
         "file_observations": visible,
+        "list_ready": {
+            "views": len(facts[2:]),
+            "probes": [row[6] for row in facts[2:]],
+            "visible": sum(row[7] for row in facts[2:]),
+            "initialization_ms": [row[8] for row in facts[2:]],
+        },
     }
 
 
@@ -367,7 +375,7 @@ def tree_trials(working, tasks, ru):
                 result[kind + "_n"] += 1
                 result[kind + "_offered"] += int(point is not None)
                 result[kind + "_inside"] += int(task.inside(point))
-        for absent in ("Atlas 175", "Атлас 175", "Atlas 70.txt", "Атлас 70.txt"):
+        for absent in ("Pivot 285", "Лотос 285", "Pivot 82.txt", "Лотос 82.txt"):
             result["absent"] += 1
             result["false_accept"] += int(
                 tree_hint(absent, entries, complete) is not None
@@ -443,9 +451,7 @@ def measure(exe, working, ru, engines):
                     stamp = time.perf_counter_ns()
                     hint = engine.suggest(frame, query, threshold=0)
                     ms = (time.perf_counter_ns() - stamp) * 1e-6
-                    threshold = (
-                        engine.base if model == "control" else engine
-                    ).scorer.threshold
+                    threshold = getattr(engine, "base", engine).scorer.threshold
                     point = source_point(hint.point, original, frame) if hint else None
                     record = {
                         "model": model,
@@ -467,9 +473,9 @@ def measure(exe, working, ru, engines):
                 )
                 if page >= 2:
                     missing = (
-                        "Выбери файл «Атлас 110.txt»"
+                        "Выбери файл «Лотос 882.txt»"
                         if ru
-                        else 'Select the file "Atlas 110.txt"'
+                        else 'Select the file "Pivot 882.txt"'
                     )
                 negatives[model] += int(engine.suggest(frame, missing) is not None)
         local.extend(
@@ -497,10 +503,12 @@ def evaluate(out):
         raise ValueError("Output directory must be empty")
     cv2.setNumThreads(1)
     report = {
+        "case": "fresh permutations, adaptive list visibility v1",
         "platform": platform.system(),
         "version": platform.version(),
         "renderer": "Windows" if os.name == "nt" else "Wine",
         "control_freeze": locked(),
+        "select_freeze": require_freeze(),
         "threshold": 0.8,
         "capture": "primary PrintWindow, separate visible own-client DC trials",
         "system_files": {
@@ -518,7 +526,11 @@ def evaluate(out):
     }
     rows = []
     negatives = Counter()
-    engines = {"base": WindowPoint(MODELS), "control": WindowControl(MODELS)}
+    engines = {
+        "base": WindowPoint(MODELS),
+        "control": WindowControl(MODELS),
+        "select": WindowSelect(MODELS),
+    }
     with tempfile.TemporaryDirectory(
         dir=temporary_parent(), prefix="ShiroFixture-"
     ) as tmp:

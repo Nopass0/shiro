@@ -32,7 +32,8 @@ static HWND owner, dialog, list_view;
 static FILE *layout, *events;
 static WCHAR folder[MAX_PATH], workdir[MAX_PATH], names[6][90];
 static FILE *facts;
-static unsigned wait_ticks, stable_ticks, initialized;
+static unsigned wait_ticks, stable_ticks, initialized, probes, ready;
+static ULONGLONG opened, waiting_ms;
 static HANDLE pinned;
 static BY_HANDLE_FILE_INFORMATION folder_id;
 static UINT find_event;
@@ -365,8 +366,9 @@ static void collect(void) {
     POINT origin = {0, 0};
     if (page >= 2)
       MapWindowPoints(list_view, dialog, &origin, 1);
-    fprintf(facts, "%d\t%d\t%d\t%d\t%ld\t%ld\n", page, language,
-            GetDeviceCaps(dc, LOGPIXELSX), extensions, origin.x, origin.y);
+    fprintf(facts, "%d\t%d\t%d\t%d\t%ld\t%ld\t%u\t%u\t%llu\n", page, language,
+            GetDeviceCaps(dc, LOGPIXELSX), extensions, origin.x, origin.y,
+            probes, ready, (unsigned long long)waiting_ms);
     ReleaseDC(dialog, dc);
   }
   if (count < 2)
@@ -593,8 +595,8 @@ static void examine(void) {
   }
   snapshot(dialog, 0, replay ? L"again" : L"image");
   if (!replay && page >= 2) {
-    /* Capture diagnostics for blank surfaces. Both are transient. No
-     * alternate view or measured region reaches the action model. */
+    /* Capture diagnostics for blank surfaces. Measured regions and
+     * accessibility data never reach the action model. */
     snapshot(dialog, 2 /* PW_RENDERFULLCONTENT */, L"full");
     snapshot(list_view, 0, L"child");
     snapshot(list_view, PRINT_CLIENT, L"wmprint");
@@ -612,6 +614,52 @@ static void examine(void) {
   PostMessageW(dialog, WM_COMMAND, MAKEWPARAM(IDCANCEL, BN_CLICKED),
                (LPARAM)GetDlgItem(dialog, IDCANCEL));
 }
+/* A shell list can have all its items before the renderer supplies any
+ * label ink. Use the full list region, never item rectangles or strings.
+ * Check for eight high-contrast horizontal transitions on two scan lines.
+ * This tolerates empty margins and ignores uniform fills and borders. */
+static int list_rendered(void) {
+  if (!ours(dialog) || !own_child(list_view))
+    return 0;
+  RECT frame, list;
+  if (!GetClientRect(dialog, &frame) || !GetClientRect(list_view, &list))
+    return 0;
+  int w = frame.right, h = frame.bottom;
+  MapWindowPoints(list_view, dialog, (POINT *)&list, 2);
+  if (w < 100 || h < 60 || w > 2600 || h > 1500 || list.left < 0 ||
+      list.top < 0 || list.right > w || list.bottom > h)
+    return 0;
+  BITMAPINFO info = {0};
+  info.bmiHeader.biSize = sizeof(BITMAPINFOHEADER);
+  info.bmiHeader.biWidth = w;
+  info.bmiHeader.biHeight = -h;
+  info.bmiHeader.biPlanes = 1;
+  info.bmiHeader.biBitCount = 32;
+  HDC dc = CreateCompatibleDC(NULL);
+  void *pixels = NULL;
+  HBITMAP bmp = CreateDIBSection(dc, &info, DIB_RGB_COLORS, &pixels, NULL, 0);
+  if (!dc || !bmp || !pixels)
+    fail("list visibility probe");
+  HGDIOBJ old = SelectObject(dc, bmp);
+  PatBlt(dc, 0, 0, w, h, WHITENESS);
+  BOOL valid = PrintWindow(dialog, dc, PW_CLIENTONLY | 2);
+  GdiFlush();
+  int rows = 0;
+  if (valid)
+    for (int y = list.top + 3; y < list.bottom - 3 && rows < 2; y++) {
+      int edges = 0;
+      const BYTE *line = (BYTE *)pixels + y * w * 4;
+      for (int x = list.left + 4; x < list.right - 3; x++)
+        if (abs((int)line[x * 4 + 1] - line[x * 4 - 3]) >= 48 && ++edges >= 8) {
+          ++rows;
+          break;
+        }
+    }
+  SelectObject(dc, old);
+  DeleteObject(bmp);
+  DeleteDC(dc);
+  return rows >= 2;
+}
 static UINT_PTR CALLBACK files_hook(HWND child, UINT message, WPARAM w,
                                     LPARAM l) {
   (void)w;
@@ -621,23 +669,29 @@ static UINT_PTR CALLBACK files_hook(HWND child, UINT message, WPARAM w,
     if (!ours(dialog))
       fail("hook ownership");
     initialized = 1;
-    if (!SetTimer(child, 31, 55, NULL))
+    opened = GetTickCount64();
+    if (!SetTimer(child, 31, 30, NULL))
       fail("file watchdog");
   } else if (message == WM_TIMER && w == 31 && !busy && !done) {
-    if (wait_ticks++ > 245)
+    if (wait_ticks++ > 450)
       fail("isolated folder or list unavailable");
     if (!files_ready()) {
       stable_ticks = 0;
       return 0;
     }
-    if (++stable_ticks == 3) {
+    if (++stable_ticks < 2)
+      return 0;
+    ++probes;
+    ready = list_rendered();
+    if (!ready && probes == 1) {
       ListView_RedrawItems(list_view, 0, 5);
       RedrawWindow(list_view, NULL, NULL,
                    RDW_INVALIDATE | RDW_UPDATENOW | RDW_ALLCHILDREN |
                        RDW_ERASE | RDW_FRAME);
       GdiFlush();
     }
-    if (stable_ticks < 18)
+    waiting_ms = GetTickCount64() - opened;
+    if (!ready && probes < 40 && waiting_ms < 1400)
       return 0;
     KillTimer(child, 31);
     busy = 1;
@@ -664,8 +718,11 @@ static void create(int n) {
   wait_ticks = 0;
   stable_ticks = 0;
   initialized = 0;
+  probes = 0;
+  waiting_ms = 0;
+  ready = 0;
   if (page < 2) {
-    WCHAR word[64] = L"Atlas", replacement[64] = L"";
+    WCHAR word[64] = L"Orbit", replacement[64] = L"";
     FINDREPLACEW probe = {0};
     probe.lStructSize = sizeof(probe);
     probe.hwndOwner = owner;
@@ -674,7 +731,7 @@ static void create(int n) {
     probe.lpstrReplaceWith = replacement;
     probe.wReplaceWithLen = 64;
     if (ru)
-      wcscpy(word, L"Карта");
+      wcscpy(word, L"Маяк");
     probe.Flags = FR_DOWN;
     dialog = page == 0 ? FindTextW(&probe) : ReplaceTextW(&probe);
     if (!ours(dialog))
@@ -745,10 +802,10 @@ int wmain(int argc, WCHAR **argv) {
   pinned = pin_directory(folder, &folder_id);
   if (pinned == INVALID_HANDLE_VALUE)
     fail("pin isolated directory");
-  const WCHAR *labels[6] = {L"Atlas 017", L"Atlas 071", L"Atlas 107",
-                            L"Atlas 701", L"Atlas 170", L"Atlas 710"};
-  const WCHAR *rus[6] = {L"Атлас 017", L"Атлас 071", L"Атлас 107",
-                         L"Атлас 701", L"Атлас 170", L"Атлас 710"};
+  const WCHAR *labels[6] = {L"Pivot 248", L"Pivot 284", L"Pivot 428",
+                            L"Pivot 824", L"Pivot 482", L"Pivot 842"};
+  const WCHAR *rus[6] = {L"Лотос 248", L"Лотос 284", L"Лотос 428",
+                         L"Лотос 824", L"Лотос 482", L"Лотос 842"};
   for (int i = 0; i < 6; i++)
     swprintf(names[i], 90, L"%ls.txt", ru ? rus[i] : labels[i]);
   if (replay) {
