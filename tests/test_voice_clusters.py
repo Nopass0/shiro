@@ -10,12 +10,13 @@ import pytest
 
 from bench.voice_challenge import canonical
 from bench.voice_clock import BASE, digest
-from bench.voice_clusters import CHECK, cases
+from bench.voice_clusters import CHECK, InitialClusters, cases
 from bench.voice_clusters_data import DATA
 from bench.voice_clusters_fit import short_onset
 from bench.voice_diction_data import PROMPTS
 from bench.voice_emphasis import active
 from bench.voice_release_data import CUES
+from bench.voice_terminal import SENTENCES
 from shira.mel_clusters import VERSION, WORDS, Clusters, locate
 from shira.mel_emphasis import SOURCE
 from shira.mel_release import Release
@@ -98,6 +99,38 @@ def test_silence_adjustment_preserves_next_phone_and_word():
     assert short_onset({**row, "stress": "н+ина "})["dur"] is d
     mel[:] = 211
     assert short_onset(row) is row
+
+
+@pytest.mark.parametrize("mark", (".", "!", "?", ""))
+def test_opened_only_changes_the_vowel_junction_before_a_full_stop(mark):
+    final = Clusters.load(FILE, SOURCE)
+    original = InitialClusters.load(FILE, SOURCE)
+    text = "вот что я откр+ыла" + mark
+    width = len(text.replace("+", ""))
+    x = np.zeros((1, width, 256), "f")
+    d = np.full(width, 3, "i8")
+    assert final.encode(text, x) is x
+    assert original.encode(text, x) is not x
+    changed = final.timing(text, d, 1.09)
+    start = text.index("я ")
+    assert changed[start : start + 5].tolist() == [10, 2, 7, 8, 7]
+    assert np.all(changed[:start] == 3)
+    assert np.all(changed[start + 5 :] == 3)
+    assert np.all(d == 3)
+
+
+def test_nonterminal_readings_keep_the_learned_word_profile():
+    final = Clusters.load(FILE, SOURCE)
+    original = InitialClusters.load(FILE, SOURCE)
+    text = "я откр+ыла п+апку."
+    n = len(text.replace("+", ""))
+    x = np.zeros((1, n, 256), "f")
+    d = np.full(n, 4, "i8")
+    np.testing.assert_array_equal(final.encode(text, x), original.encode(text, x))
+    np.testing.assert_array_equal(
+        final.timing(text, d, 1.09), original.timing(text, d, 1.09)
+    )
+    assert len({canonical(t) for _, t in SENTENCES}) == len(SENTENCES) == 24
 
 
 @pytest.mark.skipif(

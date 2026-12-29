@@ -31,10 +31,15 @@ def locate(text):
 class Clusters(WordResidual):
     words = WORDS
     version = VERSION
+    # «Я открыла …» was recorded only before a following word. At the end
+    # of a segment its final consonant and vowel need the base release.
+    protect_end = True
 
     def encode(self, text, x):
         out = x
         for key, pos, block in locate(text):
+            if self.protect_end and key == "открыла" and pos.stop + 1 >= x.shape[1]:
+                continue
             if out is x:
                 out = x.copy()
             v = out[:, pos]
@@ -61,6 +66,13 @@ class Clusters(WordResidual):
                     out[4] = max(out[4], round(5 * scale))
                 continue
             if key == "открыла":
+                if self.protect_end and pos.stop + 1 >= len(spans):
+                    # Keep the duration of «рыла» and the punctuation as
+                    # predicted. Limit the correction to «я отк».
+                    out[pos.start - 2 : pos.start + 3] = np.rint(
+                        np.array([10, 2, 7, 8, 7]) * scale
+                    )
+                    continue
                 # The adjacent unstressed vowel belongs to the same gesture.
                 out[pos.start - 2 : pos.start] = np.rint(np.array([9, 2]) * scale)
                 length = np.array([10, 5, 8, 6, 9, 4, 8])
