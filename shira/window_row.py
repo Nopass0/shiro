@@ -147,11 +147,31 @@ def fields(gray, span):
     return (l, t, r, b), (l + first - 1, t, r, b)
 
 
+def _complete_edges(gray, entry):
+    """A Sobel crop can miss the serif of a glyph next to a window border.
+
+    Only absorb adjacent ink connected to an existing edge pixel. The complete
+    word and the enlarged margin must still pass fields(), then all OCR gates.
+    """
+    h, w = gray.shape
+    l, t, r, b = (round(q * n) for q, n in zip(entry[:4], (w, h, w, h), strict=True))
+    if not (0 < t < b < h and 2 <= l < r <= w - 2):
+        return entry
+    body = gray[t:b]
+    if l >= 4 and np.any((body[:, l] < 196) & (body[:, l - 1] < 196)):
+        l -= 2
+    if r <= w - 4 and np.any((body[:, r - 1] < 196) & (body[:, r] < 196)):
+        r += 2
+    return (l / w, entry[1], r / w, *entry[3:])
+
+
 class VisibleRow:
     """Use independent full-line and digit-only readings on a bounded shortlist."""
 
-    def __init__(self, models):
-        self.reader = CaptionReader(Path(models) / "window_caption.onnx")
+    def __init__(self, models, *, table=False):
+        self.table = table
+        name = "window_table.onnx" if table else "window_caption.onnx"
+        self.reader = CaptionReader(Path(models) / name)
         self.clear()
 
     def clear(self):
@@ -193,8 +213,12 @@ class VisibleRow:
             return None
         gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
         found = candidates(gray, parts, target)
-        if not 1 <= len(found) <= MAX_PROPOSALS:
+        # A table includes multiple separated digit columns per row. Keep
+        # *all* their candidates, including every duplicate position.
+        if not 1 <= len(found) <= MAX_PROPOSALS * (2 if self.table else 1):
             return None
+        if self.table:
+            found = [_complete_edges(gray, entry) for entry in found]
         first = [i for i, entry in enumerate(found) if exact and same(exact[0], entry)]
         if exact and len(first) != 1:
             return None

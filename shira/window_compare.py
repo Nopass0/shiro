@@ -66,7 +66,15 @@ def cells(gray, position):
     # A normal word space is smaller than a column break. Reject fragments
     # at the viewport edges, including a missing minus or currency.
     gap = max(10, min(12, round(size * 0.71)))
-    cuts = np.flatnonzero(np.diff(active) - 1 >= gap) + 1
+    distances = np.diff(active) - 1
+    breaks = distances >= gap
+    # Grouped thousands on a large display can have wide internal spaces.
+    # Keep them together only inside a complete column. Never use a visible
+    # divider as permission to split contiguous or almost contiguous text.
+    for l, _, end, _ in headings(gray, y):
+        inside = (active[:-1] >= l) & (active[1:] < end)
+        breaks[inside & (distances <= min(18, 0.92 * size))] = False
+    cuts = np.flatnonzero(breaks) + 1
     boxes = []
     for part in np.split(active, cuts):
         left, right = int(part[0]), int(part[-1] + 1)
@@ -144,7 +152,7 @@ def headings(gray, above):
 
 
 def columns(gray, rows, position, readings, cancel):
-    """Both scales must bind the corresponding values to their printed titles."""
+    """Verify visible titles twice per cell and reject competing roles."""
     headers = headings(gray, position[1])
     if not 3 <= len(headers) <= 6:
         return False
@@ -161,12 +169,23 @@ def columns(gray, rows, position, readings, cancel):
         sites.append(choices[0])
     if len(set(sites)) != 3:
         return False
-    for height in (19, 24):
+    # On native list headers a single resize can collapse two neighbouring
+    # strokes. Demand two *literal* votes on distinct scales for each title.
+    # Refuse any competing supported title or distinct role in these views.
+    votes = [[], [], []]
+    for height in (19, 24, 20, 22, 17):
         seen = rows.reader._read(gray, sites, cancel, height=height)
-        for role, (text, p) in zip(("id", "date", "amount"), seen, strict=True):
-            if p < 0.9 or _ROLES.get(text) != role:
+        for role, (text, p), evidence in zip(
+            ("id", "date", "amount"), seen, votes, strict=True
+        ):
+            if p < 0.90 or text not in _ROLES:
+                continue
+            if _ROLES[text] != role or (evidence and text != evidence[0]):
                 return False
-    return True
+            evidence.append(text)
+        if all(len(evidence) >= 2 for evidence in votes):
+            return True
+    return False
 
 
 def locate(rows, numbers, frame, parts, goal, cancel=lambda: False):

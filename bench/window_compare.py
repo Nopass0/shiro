@@ -28,7 +28,10 @@ from shira.camera import Camera
 from shira.window_list import Selection, signature
 
 ROOT = Path(__file__).resolve().parents[1]
-LOCK = ROOT / "reports/window-compare-freeze.json"
+LOCK = ROOT / "reports/window-compare-2-freeze.json"
+# The second holdout keeps the two languages, scales and sample counts.
+# +208 uses fresh control seeds and leaves every old identifier untouched.
+OFFSET = 208
 SOURCES = (
     "bench/window_compare.py",
     "bench/window_compare.c",
@@ -52,6 +55,8 @@ SOURCES = (
     "shira/ocr.py",
     "models/display.onnx",
     "models/window_caption.onnx",
+    "models/window_table.onnx",
+    "models/window_lens.onnx",
     "models/window_numbers.onnx",
     "models/read_target.npz",
     ".local/models/det.onnx",
@@ -388,6 +393,32 @@ def failures(result):
     ]
 
 
+def series(testing, offset):
+    cv2.setNumThreads(1)
+    camera = Camera(ROOT / ".local/models", ROOT / "models")
+    baseline = Camera(ROOT / ".local/models", ROOT / "models")
+    rows = []
+    with tempfile.TemporaryDirectory(prefix="ShiroCompare-") as dest:
+        fixture = ListFixture(compile_fixture(Path(dest)))
+        try:
+            for i, (n, stage, kind, length) in enumerate(tasks(testing)):
+                task = (n + offset, stage, kind, length)
+                rows.append(read(task, i, testing, fixture, camera, baseline))
+                if len(rows) % 20 == 0:
+                    print(f"Completed {len(rows)} fictional forms", flush=True)
+        finally:
+            fixture.close()
+    results = summary(rows)
+    for key in ("positives", "negative", "repaint", "episodes", "ms"):
+        print(key, results[key])
+    return {
+        "offset": offset,
+        "results": results,
+        "failures": failures(results),
+        "trials": rows,
+    }
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("mode", choices=["dev", "test", "freeze"])
@@ -403,37 +434,28 @@ def main():
     testing = ns.mode == "test"
     if testing and json.loads(LOCK.read_text(encoding="utf8")) != data:
         raise RuntimeError("Frozen sources, OCR models or challenge changed")
-    cv2.setNumThreads(1)
-    camera = Camera(ROOT / ".local/models", ROOT / "models")
-    baseline = Camera(ROOT / ".local/models", ROOT / "models")
-    rows = []
-    with tempfile.TemporaryDirectory(prefix="ShiroCompare-") as dest:
-        fixture = ListFixture(compile_fixture(Path(dest)))
-        try:
-            for i, t in enumerate(tasks(testing)):
-                rows.append(read(t, i, testing, fixture, camera, baseline))
-                if len(rows) % 20 == 0:
-                    print(f"Completed {len(rows)} fictional forms", flush=True)
-        finally:
-            fixture.close()
-    results = summary(rows)
     report = {
-        "protocol": "window-compare-1",
+        "protocol": "window-compare-2",
         "split": ns.mode,
         "os": platform.system(),
         "renderer": "native Win32" if os.name == "nt" else "Wine",
         "sha256": sha256(json.dumps(data, sort_keys=True).encode("ascii")).hexdigest(),
-        "results": results,
-        "failures": failures(results),
-        "trials": rows,
     }
+    print("New challenge" if testing else "Development forms", flush=True)
+    report.update(series(testing, OFFSET if testing else 0))
+    if testing:
+        # Use new reader objects and a new process for the replay. No traces
+        # of the original evaluation are loaded. Both series use the same gate.
+        print("Replay of the first challenge", flush=True)
+        report["replay"] = series(True, 0)
     ns.report.parent.mkdir(exist_ok=True, parents=True)
     with ns.report.open("x", encoding="utf8") as out:
         out.write(json.dumps(report, indent=2) + "\n")
-    for key in ("positives", "negative", "repaint", "episodes", "ms"):
-        print(key, results[key])
-    if report["failures"]:
-        raise SystemExit(", ".join(report["failures"]))
+    rejected = list(report["failures"])
+    if testing:
+        rejected.extend("replay: " + x for x in report["replay"]["failures"])
+    if rejected:
+        raise SystemExit(", ".join(rejected))
 
 
 if __name__ == "__main__":

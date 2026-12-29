@@ -296,3 +296,151 @@ def test_re_read_clipped_index_never_invents_text(monkeypatch):
         monkeypatch.setattr(watcher.index.reader, "read", read)
         verdict = watcher._choice(frame, target, clipped, lambda: False)
         assert not verdict["found"] and not verdict["safe"]
+
+
+def test_table_weights_come_from_fictional_development_forms():
+    import hashlib
+    import json
+
+    report = json.loads((ROOT / "reports/window-table-training.json").read_text("utf8"))
+    assert report["parameters"] == 200184
+    for path, sha in [
+        ("models/window_table.onnx", report["sha256"]),
+        ("models/window_caption.onnx", report["initial_sha256"]),
+        ("data/window-table/manifest.json", report["native"]["sha256"]),
+    ]:
+        assert hashlib.sha256((ROOT / path).read_bytes()).hexdigest() == sha
+    assert (
+        report["best_step"]
+        == max(report["validation"], key=lambda r: r["native"] + r["generated"])["step"]
+    )
+
+
+@pytest.mark.parametrize("i", [5, 9, 28, 43])
+def test_native_development_windows_with_large_gaps_serifs_or_dense_rows(i):
+    import json
+
+    # The worker only receives pixels and the prompt. Metadata is used
+    # afterwards to verify every nominated cell, not only the record number.
+    folder = ROOT / "data/window-table"
+    sample = json.loads((folder / "manifest.json").read_text("utf8"))["samples"][i]
+    image = cv2.imread(str(folder / sample["name"]))
+    cam = Camera(None, ROOT / "models")
+    result = cam.inspect(packet(image, sample["goal"]))
+    assert result["found"] and result["hint"] and not result["safe"]
+    assert cam.reader is None and cam.watcher.table_check is None
+    assert cam.watcher.table.cache and cam.watcher.rows is None
+    h, w = image.shape[:2]
+    for box, col in zip(
+        [result["bbox"], *result["fields"]], sample["columns"], strict=True
+    ):
+        x, y, r, b = box
+        l, t, right, bottom, _ = sample["cells"][sample["row"]][col]
+        assert l <= (x + r) * w / 2 < right
+        assert t <= (y + b) * h / 2 < bottom
+    cam.watcher.reset()
+    assert not cam.watcher.table.cache and not cam.watcher.index.cache
+
+
+def test_fallback_needs_two_unchanged_literal_votes_and_no_wrong_suffix(monkeypatch):
+    from types import SimpleNamespace
+
+    frame = cv2.cvtColor(data(), cv2.COLOR_BGR2GRAY)
+    box = (0, 83, 105, 103)
+    watcher = Watch(ROOT / "models", None)
+    first = [("пaкет 69341", 0.96)]
+    monkeypatch.setattr(watcher.index.reader, "read", lambda *args: first)
+    words = {
+        19: ("пакет 69341", 0.93),
+        22: ("", 0.0),
+        25: ("пакет 69341", 0.92),
+        17: ("", 0.0),
+    }
+    watcher.table_check = SimpleNamespace(_read=lambda *args, height: [words[height]])
+
+    def run():
+        return watcher._table_label(frame, box, "Пакет 69341", lambda: False)
+
+    assert run() == ("пакет 69341", 0.92)
+    for wrong in ("пакет 69342", "отчет 69341"):
+        words[17] = (wrong, 0.97)
+        assert run() is None
+    words[17] = ("", 0.0)
+    words[25] = ("пакет 69341", 0.89)
+    assert run() is None
+    words[25] = ("пакет 69341", 0.94)
+    for bad in ("пaкет 69342", "номер 69341", "password 69341", "пaкет 693410"):
+        first[0] = (bad, 0.98)
+        assert run() is None
+    first[0] = ("пaкет 69341", 0.89)
+    assert run() is None
+
+
+def test_weak_header_can_be_reread_but_may_not_compete_with_another(monkeypatch):
+    from types import SimpleNamespace
+
+    from shira import window_compare as impl
+
+    sites = [(0, 0, 95, 19), (98, 0, 204, 19), (207, 0, 306, 19)]
+    monkeypatch.setattr(impl, "headings", lambda *_: sites)
+    position = (3, 88, 89, 105)
+    readings = {
+        "date": (None, (104, 90, 200, 104)),
+        "amount": (None, (210, 90, 304, 104)),
+    }
+    names = {19: ("", 0.1), 24: ("номер", 0.96), 20: ("номер", 0.96)}
+
+    def read(gray, boxes, cancel, *, height):
+        return [names.get(height, ("", 0.0)), ("дата", 0.99), ("сумма", 0.99)]
+
+    rows = SimpleNamespace(reader=SimpleNamespace(_read=read))
+
+    def run():
+        return impl.columns(None, rows, position, readings, lambda: False)
+
+    assert run()
+    for wrong in ("дата", "сумма", "документ"):
+        names[19] = (wrong, 0.96)
+        assert not run()
+    names[19] = ("номер", 0.87)
+    names[24] = ("номер", 0.88)
+    assert not run()
+    names[24] = ("номер", 0.96)
+    readings["amount"] = (None, (200, 91, 304, 104))
+    assert not run()
+
+
+def test_fresh_and_replay_do_not_mix_seeds_or_shift_the_gate():
+    from bench.window_compare import OFFSET, failures, tasks
+    from bench.window_compare_collect import examples
+
+    old = list(tasks(True))
+    assert len(old) == 252
+    new_ids = {i + OFFSET for i, *_ in old}
+    assert not new_ids.intersection(i for i, *_ in old)
+    assert not new_ids.intersection(i for i, *_ in examples())
+    assert max(new_ids) < 320 and OFFSET % 4 == 0
+    # Tight boundaries, with fixed true-positive denominators.
+    counts = {
+        "n": 90,
+        "previews": 45,
+        "selected": 23,
+        "visual": 23,
+        "wrong": 0,
+        "wrong_previews": 0,
+    }
+    result = {
+        "positives": counts,
+        "negative": dict(counts, n=144, selected=0, refused=144),
+        "repaint": dict(counts, n=18, selected=0, refused=10, stale=8),
+        "episodes": {"all_three_clicks": 1},
+        "families": {"long": {"selected": 1}},
+        "wheels": 1,
+    }
+    assert failures(result) == []
+    for n, clicks in [(44, 23), (45, 22)]:
+        counts.update(previews=n, selected=clicks, visual=clicks)
+        assert failures(result) == ["insufficient coverage"]
+    counts.update(previews=45, selected=23, visual=23)
+    result["negative"]["wrong_previews"] = 1
+    assert failures(result) == ["incorrect evidence"]

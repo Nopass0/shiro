@@ -339,6 +339,8 @@ class Watch:
         self.localized = None
         self.paper = None
         self.rows = None
+        self.table = None
+        self.table_check = None
         self.numbers = None
         self.accurate = accurate
         self.ranker = ReadTarget(models / "read_target.npz")
@@ -357,6 +359,8 @@ class Watch:
             self.pointer.clear()
         if self.rows is not None:
             self.rows.clear()
+        if self.table is not None:
+            self.table.clear()
         self.index.clear()
         self.stream = None
         self.last = None
@@ -388,15 +392,15 @@ class Watch:
         return full, (key, time.monotonic(), full)
 
     def _compare_readers(self):
-        if self.rows is None:
+        if self.table is None:
             from .window_row import VisibleRow
 
-            self.rows = VisibleRow(self.models)
+            self.table = VisibleRow(self.models, table=True)
         if self.numbers is None:
             from .window_numbers import Numbers
 
             self.numbers = Numbers(self.models / "window_numbers.onnx")
-        return self.rows, self.numbers
+        return self.table, self.numbers
 
     def form_hint(self, frame, target, cancel, parts):
         result = verdict("На форме нет однозначного совпадения.")
@@ -469,6 +473,43 @@ class Watch:
         result.update(hint=True, source=source)
         return result
 
+    def _table_label(self, gray, box, key, cancel):
+        """Three-field mode only. Read the entire spelling before PP-OCR.
+
+        The ordinary reader can mix scripts in a word. A different compact
+        reader gets the original patch (never the query). Never arbitrate a
+        digit conflict, boost a weak exact reading or discard a rival row.
+        """
+        [(text, score)] = self.index.reader.read(gray, [box])
+        expected = literal(key)
+        if literal(text) == expected:
+            return (text, score) if score >= 0.90 else None
+        name, number = expected.split(" ")
+        if (
+            score < 0.90
+            or not text.endswith(" " + number)
+            or len(text.split()) != 2
+            or private([(*box, text, score)])
+        ):
+            return None
+        a, b = Word.parse(name).alt, Word.parse(text.split()[0]).alt
+        if len(a) < 4 or 2 * lcs(bits(a), b) < max(len(a), len(b)):
+            return None
+        if self.table_check is None:
+            from .window_units import CaptionReader
+
+            self.table_check = CaptionReader(self.models / "window_lens.onnx")
+        exact = []
+        for height in (19, 22, 25, 17):
+            [(word, p)] = self.table_check._read(gray, [box], cancel, height=height)
+            if p < 0.90:
+                continue
+            if literal(word) == expected:
+                exact.append((word, p))
+            elif word and word.split()[-1].isdigit():
+                return None
+        return min(exact, key=lambda item: item[1]) if len(exact) >= 2 else None
+
     def _choice(self, frame, target, parts, cancel):
         # A request to select a row must pass both the ordinary exact-label
         # path (including PP-OCR) and the independent three-field comparison.
@@ -499,10 +540,10 @@ class Watch:
             box = tuple(
                 round(q * d) for q, d in zip(preview["bbox"], (w, h, w, h), strict=True)
             )
-            [(text, score)] = self.index.reader.read(gray, [box])
-            if literal(text) != literal(key) or score < 0.90:
+            extra = self._table_label(gray, box, key, cancel)
+            if extra is None:
                 return absent
-            parts = [*parts, (*preview["bbox"], text, score)]
+            parts = [*parts, (*preview["bbox"], *extra)]
         # Wide tables can show more than sixteen nearly identical keys.
         # Inspect every competing row in at most four batches of six.
         result = self._exact(frame, key, literal(key), parts, cancel, table=True)
@@ -576,8 +617,10 @@ class Watch:
             and query.startswith("на форме строка ")
         ):
             parts = self.index(frame, cancel, repeated=True)
-            if not self.index.complete and self.rows is not None:
-                self.rows.clear()
+            if not self.index.complete:
+                for engine in (self.rows, self.table):
+                    if engine is not None:
+                        engine.clear()
         else:
             parts = self.index(frame, cancel)
         check(cancel)
