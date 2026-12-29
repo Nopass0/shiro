@@ -27,3 +27,7 @@
 [XQuAD, Artetxe, Ruder и Yogatama, 2020](https://github.com/google-deepmind/xquad), [русская часть](https://huggingface.co/datasets/google/xquad/tree/51adfef1c1287aab1d2d91b5bead9bcfb9c68583/xquad.ru), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Только итоговая оценка поиска. Для измерения нормализованы пробелы, равнозначные варианты сопоставляются по токенам. В репозитории хранятся хеш входного файла и обезличенные итоговые числа.
 
 [Демонстрации VPT Contractor](https://huggingface.co/datasets/jxiong60/vpt-contractor/tree/692256058b478411a09adba112d8d2ada1dc6227) использованы в исследовании моторных действий. Условия получения и ограничения описаны в [карточке модели движения](docs/motion-v2.md). Репозиторий не распространяет исходные видеозаписи или игровые ресурсы.
+
+## Голосовые запросы на стенде слалома
+
+[Русские голоса Piper](https://huggingface.co/rhasspy/piper-voices/tree/b35e8d70c72a6e090b48d2886a80bce91d8a9593/ru/ru_RU) генерируют фразы собеседника. Наборы Denis и Dmitri указаны как CC0. Наташа основана на [SOVA-TTS](https://github.com/sovaai/sova-tts), CC BY 4.0. Текст фраз составлен для стенда. Вариации включают изменение темпа, нормализацию, передискретизацию, добавление отражения и шума. Стенд использует отдельную установку piper-tts 1.5.0. Веса Piper и его код не включены в клиент. Для независимых проверок используются также упомянутые выше русские VITS и FLEURS. [Методика и результаты](docs/race-chat.md).

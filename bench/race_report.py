@@ -92,6 +92,7 @@ def summary(path, spec, with_words=True):
         "input_pcm": prompts["hash"],
         "voice": voice["identity"],
         "cpus": voice.get("processor_limit"),
+        "voice_threads": voice.get("voice_threads"),
         "duration_ms": rec["length_ms"],
         "echo": audio["echo_coefficient"],
         "init_ms": rec["cold_ms"],

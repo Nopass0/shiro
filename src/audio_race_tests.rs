@@ -130,7 +130,10 @@ fn race_voice_live() {
         .map(PathBuf::from)
         .unwrap_or_else(|| std::env::current_dir().unwrap());
     let case = std::env::var("SHIRO_RACE_CASE").unwrap_or_else(|_| "race".into());
-    assert!(matches!(case.as_str(), "race" | "stop" | "talk" | "ears"));
+    assert!(matches!(
+        case.as_str(),
+        "race" | "stop" | "talk" | "ears" | "thought" | "plan"
+    ));
     let dest = std::env::var_os("SHIRO_RACE_OUTPUT")
         .map(PathBuf::from)
         .unwrap_or_else(|| Path::new("runs/race-audio").join(&case));

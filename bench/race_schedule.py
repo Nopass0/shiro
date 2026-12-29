@@ -7,14 +7,17 @@ from pathlib import Path
 from bench.race_report import stats, summary
 
 
-def assess(root, inputs, prefix, order):
+def assess(root, inputs, prefix, order, pools=False):
     rows = []
     for case in ("race", "stop", "ears", "talk"):
         spec = inputs / (case + ".json")
         for i, kind in enumerate(order):
             p = root / f"{prefix}-{i}-{case}" / "result.json"
             row = summary(p, spec, False)
-            assert int(row["threaded"]) == int(kind)
+            if pools:
+                assert row["threaded"] and row["voice_threads"] == 2 - int(kind)
+            else:
+                assert int(row["threaded"]) == int(kind)
             assert len(row["stalls_ms"]) == 3
             assert all(end - start >= 215 for start, end in row["stalls_ms"])
             assert not row["warning"]
@@ -23,14 +26,23 @@ def assess(root, inputs, prefix, order):
             assert len({r[key] for _, r, _ in rows[-len(order) :]}) == 1
     totals = {}
     for kind in (0, 1):
-        group = [(r, p) for _, r, p in rows if int(r["threaded"]) == kind]
+        group = [(r, p) for i, r, p in rows if int(order[i]) == kind]
+        events = [e for r, _ in group for e in r["mutes"]]
+        fields = ("mute_ms", "asr_ms", "reply_from_asr_ms", "before_stop_ms")
         steps, delivery, late = [], [], []
         for r, p in group:
             body = json.loads(p.read_bytes())
             steps.extend(x[3] for x in body["moves"][1:])
             delivery.extend(x[2] for x in body["moves"])
             late.extend(body["audio"]["callback_late_ms"])
-        totals[("serial", "parallel")[kind]] = {
+        labels = ("2+2", "1+1") if pools else ("serial", "parallel")
+        totals[labels[kind]] = {
+            "speech": {
+                k: {"count": len(vals), "latency": stats(vals)}
+                for k in fields
+                for vals in [[e[k] for e in events if e[k] is not None]]
+            },
+            "clarifications": sum(e["vote"] == 9 for e in events),
             "traces": len(group),
             "race_success": sum(r["final"] == "success" for r, _ in group),
             "pause": sum(r["final"] == "paused" for r, _ in group),
@@ -55,8 +67,9 @@ if __name__ == "__main__":
     ap.add_argument("--prefix", default="ab1")
     ap.add_argument("--order", choices=("0110", "1001"), default="0110")
     ap.add_argument("--env", required=True)
+    ap.add_argument("--pools", action="store_true")
     a = ap.parse_args()
-    metrics = assess(a.root, a.inputs, a.prefix, a.order)
+    metrics = assess(a.root, a.inputs, a.prefix, a.order, a.pools)
     print(json.dumps(metrics["totals"], indent=2))
     a.out.write_text(
         json.dumps(

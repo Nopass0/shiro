@@ -298,6 +298,7 @@ class Decoder:
             if self.race:
                 result["race"] = self.race
                 if self.ear is not None:
+                    from .race_ear import intent
                     from .race_gate import verify
 
                     vote = verify(
@@ -307,6 +308,11 @@ class Decoder:
                         if self.net.turn_scores and not key
                         else None,
                     )
+                    # After a successful check, pass the class even when the
+                    # literal transcript required no acoustic repair. Absence
+                    # of a vote must never authorize a target change.
+                    if vote is None and intent(clean(text)) >= 4:
+                        vote = intent(clean(text))
                     if vote is not None:
                         result["race_vote"] = vote
             self.notify(result)

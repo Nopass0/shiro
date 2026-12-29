@@ -162,14 +162,14 @@ impl App {
         lane.end_note.take().map(|v| v.0)
     }
 
-    pub(crate) fn race_dialogue(&mut self, q: &str, key: &str, vote: Option<u64>) -> bool {
+    pub(crate) fn race_dialogue(&mut self, q: &str, key: &str, source: voxel::RaceInput) -> bool {
         if self.isolated_run() == 0 {
             return false;
         }
         if self.state.race_chat.comment.is_some() {
             self.interrupt_race_voice();
         }
-        if let Some(r) = self.voxel.answer_while_running(key, vote) {
+        if let Some(r) = self.voxel.answer_while_running(key, source) {
             self.respond(&r, "", "");
             self.sync_race();
             return true;

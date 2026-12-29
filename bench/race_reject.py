@@ -127,7 +127,7 @@ def run(folder, weights, dest):
         f["split"] += int(n > 1)
         heard = [event for event in dec.events if event["event"] == "heard"]
         raw = [intent(clean(r["text"])) for r in heard]
-        voted = [r.get("race_vote", a) for r, a in zip(heard, raw, strict=True)]
+        voted = [r.get("race_vote", -1) for r in heard]
         f["repeat"] += int(9 in voted)
         for label, array in (("_raw", raw), ("", voted)):
             moves = [a for a in array if 4 <= a < 9]

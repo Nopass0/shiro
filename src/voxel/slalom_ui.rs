@@ -26,6 +26,13 @@ const CLOCK_POLICY: u32 = 6;
 #[path = "slalom_thread.rs"]
 mod runner;
 
+enum TargetRequest {
+    Switch,
+    Colour(usize),
+    Alternate,
+    Keep,
+}
+
 pub(super) struct Arena {
     lane: Option<runner::Lane>,
     pub parallel: bool,
@@ -296,7 +303,7 @@ impl Arena {
             _ => "Впереди шесть ворот.",
         }
     }
-    pub fn live_reply(&mut self, text: &str) -> Option<String> {
+    pub fn live_reply(&mut self, text: &str, typed_or_scored: bool) -> Option<String> {
         self.receive();
         match text {
             "какой цвет"
@@ -320,43 +327,58 @@ impl Arena {
                 Some(format!("Прыжков за забег — {}.", self.course.jumps))
             }
             _ if !self.active => None,
-            "смени цвет"
-            | "поменяй цвет"
-            | "другой цвет"
-            | "смени ворота"
-            | "другие ворота"
-            | "поменяй ворота" => Some(self.queue_goal(self.course.goal ^ 1)),
-            "теперь бирюзовые"
-            | "дальше бирюзовые"
-            | "теперь бирюзовые ворота"
-            | "дальше бирюзовые ворота"
-            | "выбери бирюзовые" => Some(self.queue_goal(0)),
-            "теперь янтарные"
-            | "дальше янтарные"
-            | "теперь янтарные ворота"
-            | "дальше янтарные ворота"
-            | "выбери янтарные" => Some(self.queue_goal(1)),
-            "чередуй цвета"
-            | "чередуй"
-            | "по очереди"
-            | "чередуй ворота"
-            | "меняй цвета"
-            | "чередуй цвет" => {
-                if self.course.done + 1 >= GATES {
-                    return Some("Уже последние ворота.".into());
+            _ => {
+                let request = match text {
+                    "смени цвет"
+                    | "поменяй цвет"
+                    | "другой цвет"
+                    | "смени ворота"
+                    | "другие ворота"
+                    | "поменяй ворота" => TargetRequest::Switch,
+                    "теперь бирюзовые"
+                    | "дальше бирюзовые"
+                    | "теперь бирюзовые ворота"
+                    | "дальше бирюзовые ворота"
+                    | "выбери бирюзовые" => TargetRequest::Colour(0),
+                    "теперь янтарные"
+                    | "дальше янтарные"
+                    | "теперь янтарные ворота"
+                    | "дальше янтарные ворота"
+                    | "выбери янтарные" => TargetRequest::Colour(1),
+                    "чередуй цвета"
+                    | "чередуй"
+                    | "по очереди"
+                    | "чередуй ворота"
+                    | "меняй цвета"
+                    | "чередуй цвет" => TargetRequest::Alternate,
+                    "оставь этот цвет" | "оставь цвет" | "один цвет" => {
+                        TargetRequest::Keep
+                    }
+                    _ => return None,
+                };
+                if !typed_or_scored {
+                    return Some("Не уверена, что расслышала. Повторишь?".into());
                 }
-                self.next_goal = None;
-                self.alternate = true;
-                self.send_goal();
-                Some("Хорошо, буду чередовать.".into())
+                match request {
+                    TargetRequest::Switch => Some(self.queue_goal(self.course.goal ^ 1)),
+                    TargetRequest::Colour(c) => Some(self.queue_goal(c)),
+                    TargetRequest::Alternate => {
+                        if self.course.done + 1 >= GATES {
+                            return Some("Уже последние ворота.".into());
+                        }
+                        self.next_goal = None;
+                        self.alternate = true;
+                        self.send_goal();
+                        Some("Хорошо, буду чередовать.".into())
+                    }
+                    TargetRequest::Keep => {
+                        self.alternate = false;
+                        self.next_goal = None;
+                        self.send_goal();
+                        Some(format!("Оставляю {}.", self.goal()))
+                    }
+                }
             }
-            "оставь этот цвет" | "оставь цвет" | "один цвет" => {
-                self.alternate = false;
-                self.next_goal = None;
-                self.send_goal();
-                Some(format!("Оставляю {}.", self.goal()))
-            }
-            _ => None,
         }
     }
     pub fn command(&mut self, text: &str) -> String {
@@ -365,7 +387,7 @@ impl Arena {
             self.pause();
             return "Ставлю забег на паузу.".into();
         }
-        if let Some(s) = self.live_reply(text) {
+        if let Some(s) = self.live_reply(text, true) {
             return s;
         }
         if text.split_whitespace().any(Self::question_or_note) {

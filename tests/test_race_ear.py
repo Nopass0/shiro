@@ -260,3 +260,30 @@ def test_first_frame_waits_for_decoder_and_superseded_setup_is_dropped(
     finally:
         resume.set()
         worker.close()
+
+
+def test_only_scored_literals_get_motor_authority():
+    class Fake:
+        def reset(self):
+            self.buffer = ""
+            self.frames = 0
+            self.quiet = 50
+            self.turn_scores = None
+
+        def recognize(self, pcm):
+            if self.turn_scores is not None:
+                self.turn_scores.append(
+                    np.array_split(near("чередуй цвета"), 3)[self.frames]
+                )
+            self.frames += 1
+            self.buffer = "чередуй цвета"
+            return self.buffer
+
+    for ear, expected in [(object(), 7), (None, None)]:
+        events = []
+        d = Decoder(Fake(), events.append, ear)
+        d.consume(("start", 1, 66))
+        d.consume(("finish", 1, (0, False)))
+        heard = next(e for e in events if e["event"] == "heard")
+        assert heard["race"] == 66
+        assert heard.get("race_vote") == expected

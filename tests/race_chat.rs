@@ -30,7 +30,7 @@ fn playing_and_listening_are_independent_until_an_explicit_stop() {
     assert!(!a.state.emitting);
     assert!(a.state.token > token);
     assert_eq!(a.voxel.race_context().unwrap()[4], 0);
-    event(&mut a, "heard", 3, "чередуй цвета", None);
+    event(&mut a, "heard", 3, "чередуй цвета", Some(7));
     assert_eq!(a.isolated_run(), epoch);
     assert_eq!(a.voxel.race_context().unwrap()[4], 1);
     event(&mut a, "voicing", 4, "", None);
@@ -128,4 +128,26 @@ fn input_caption_lives_only_on_the_game_page() {
     assert!(a.state.race_chat.caption.is_empty());
     event(&mut a, "heard", 9, "запусти слалом", Some(5));
     assert!(!a.voxel.active() && a.page == Page::Chat);
+}
+
+#[test]
+fn unscored_transcripts_do_not_inherit_typed_permissions() {
+    let (_, mut a) = race();
+    for (id, phrase) in [
+        "чередуй",
+        "Широ, пожалуйста, чередуй цвета.",
+        "дальше бирюзовые ворота",
+        "смени цвет",
+    ]
+    .into_iter()
+    .enumerate()
+    {
+        let id = 42 + id as u64;
+        event(&mut a, "voicing", id, "", None);
+        event(&mut a, "heard", id, phrase, None);
+        assert!(a.state.race_chat.caption.contains("Повторишь"));
+        assert_eq!(a.voxel.race_context().unwrap()[4], 0);
+    }
+    a.ask("Широ, пожалуйста, чередуй цвета.", false);
+    assert_eq!(a.voxel.race_context().unwrap()[4], 1);
 }

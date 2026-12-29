@@ -352,9 +352,9 @@ impl App {
         }
     }
     pub fn ask(&mut self, q: &str, demo: bool) {
-        self.ask_with_race(q, demo, None)
+        self.ask_with_race(q, demo, voxel::RaceInput::Typed)
     }
-    fn ask_with_race(&mut self, q: &str, demo: bool, vote: Option<u64>) {
+    fn ask_with_race(&mut self, q: &str, demo: bool, source: voxel::RaceInput) {
         let q = q.trim();
         if q.is_empty() {
             return;
@@ -441,7 +441,7 @@ impl App {
                 self.navigate(Page::Chat);
                 return;
             }
-            if self.page == Page::Islands && self.race_dialogue(q, &key, vote) {
+            if self.page == Page::Islands && self.race_dialogue(q, &key, source) {
                 return;
             }
             let r = if self.page == Page::Chess {
@@ -940,7 +940,7 @@ impl App {
                 #[cfg(test)]
                 self.state.race_chat.heard.push((body.to_owned(), vote));
                 if !body.is_empty() {
-                    self.ask_with_race(body, false, vote);
+                    self.ask_with_race(body, false, voxel::RaceInput::Speech(vote));
                 }
             }
             "ended" | "incomplete" => {

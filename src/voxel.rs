@@ -40,6 +40,14 @@ const MUTED: Color32 = Color32::from_rgb(167, 184, 209);
 const PANEL: Color32 = Color32::from_rgb(25, 33, 52);
 const UNDER: Color32 = Color32::from_rgb(24, 32, 53);
 
+/// A transcript on its own can query the simulator. Changing its target by
+/// voice requires an acoustic decision for this utterance and this race.
+#[derive(Clone, Copy)]
+pub(crate) enum RaceInput {
+    Typed,
+    Speech(Option<u64>),
+}
+
 /// Instantiate only when the player opens the page. Other Shiro features pay
 /// neither the renderer's initialization cost nor its per-frame memory cost.
 #[derive(Default)]
@@ -249,14 +257,14 @@ impl Voxel {
     }
     // The speech verifier only votes for an enumerated, local race intent.
     // Do not run its text through the generic request or desktop dispatcher.
-    pub fn answer_while_running(&mut self, words: &str, vote: Option<u64>) -> Option<String> {
+    pub fn answer_while_running(&mut self, words: &str, source: RaceInput) -> Option<String> {
         if self.active_race() == 0 {
             return None;
         }
         if pause_requested(words) || words.split_whitespace().any(|w| w == "не") {
             return Some(self.arena().command(words));
         }
-        if let Some(code) = vote {
+        if let RaceInput::Speech(Some(code)) = source {
             let phrase = match code {
                 0 => "какой цвет",
                 1 => "сколько осталось",
@@ -271,7 +279,10 @@ impl Voxel {
             };
             return Some(self.arena().command(phrase));
         }
-        if let Some(reply) = self.arena().live_reply(words) {
+        if let Some(reply) = self
+            .arena()
+            .live_reply(words, matches!(source, RaceInput::Typed))
+        {
             return Some(reply);
         }
         if matches!(
