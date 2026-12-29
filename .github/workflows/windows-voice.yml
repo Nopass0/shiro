@@ -13,7 +13,7 @@ jobs:
   playout:
     name: CPU speech and cancellation on Windows
     runs-on: windows-2025
-    timeout-minutes: 16
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
@@ -28,19 +28,43 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw 'Speech dependency installation failed' }
           python -m pip install --only-binary=:all: --index-url https://download.pytorch.org/whl/cpu torch==2.8.0
       - name: Rebuild pinned graphs and verify weights
-        run: python -B -u -m bench.voice_setup --base base
+        run: python -B -u -m bench.voice_setup --base .local/models
       - name: Test the reserve and interruptions
         run: python -B -m pytest -q tests/test_playout.py
       - name: Synthesise authored replies using the local affect head
-        run: python -B -u -m bench.playout --root . --local --out staging/voice --affect --audio --repeat 3
+        run: python -B -u -m bench.playout --root . --base .local/models --local --out staging/voice --affect --audio --repeat 3
       - name: Replay packet timestamps both ways
         run: python -B -m bench.playout_report staging/voice/playout.json --out staging/voice/comparison.json
+      - name: Measure the same speech model under one-processor affinity
+        run: |
+          $affinity = [Diagnostics.Process]::GetCurrentProcess().ProcessorAffinity.ToInt64()
+          [Diagnostics.Process]::GetCurrentProcess().ProcessorAffinity = [IntPtr]($affinity -band (-$affinity))
+          python -B -u -m bench.playout --root . --base .local/models --local --out staging/voice/single --affect --repeat 2
+          if ($LASTEXITCODE -ne 0) { throw 'Single CPU speech run failed' }
+          python -B -m bench.playout_report staging/voice/single/playout.json --out staging/voice/single/comparison.json
+          if ($LASTEXITCODE -ne 0) { throw 'Single CPU speech replay failed' }
+          if ((Get-Content staging/voice/single/playout.json -Raw | ConvertFrom-Json).processor_limit -ne 1) { throw 'Affinity not inherited' }
+      - name: Prepare the private Rust worker and the test recordings
+        run: |
+          python -m venv --system-site-packages .venv
+          if ($LASTEXITCODE -ne 0) { throw 'No private runtime' }
+          & .\.venv\Scripts\python.exe -B -m bench.audio_lab --online
+      - name: Replay speech interruptions and separate desktop events through the Rust client
+        env:
+          CARGO_PROFILE_TEST_DEBUG: '0'
+          CARGO_INCREMENTAL: '0'
+        run: |
+          cargo test --quiet --locked --bin shiro voice_session_in_realtime -- --ignored --nocapture --test-threads=1
+          if ($LASTEXITCODE -ne 0) { throw 'Audio loop failed' }
+          Copy-Item runs/listening/result.json staging/voice/session.json
       - name: Export timings and synthesised audio
+        if: always()
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         with:
           name: shiro-voice-cpu
           path: |
             staging/voice/*.json
             staging/voice/*.wav
+            staging/voice/single/*.json
           retention-days: 2
           if-no-files-found: error

@@ -13,6 +13,7 @@ import numpy as np
 
 from .acoustic import WORDS, Activity, Spotter
 from .language import clean
+from .room import Paths
 
 BLOCK = 512
 RATE = 16000
@@ -35,90 +36,13 @@ STOP = {
 }
 
 
-class Echo:
-    """Estimate playback delay and one reflected copy. No microphone history on disk.
-
-    An arbitrary room impulse response needs a full acoustic echo canceller.
-    Input and reference are packets timestamped on the same 16 kHz clock.
-    """
-
-    def __init__(self):
-        self.reset()
-
-    def reset(self):
-        self.history = np.zeros(8192, np.float32)
-        self.evidence = 0
-        self.last_delay = None
-        self.gain = 0.0
-        self.age = 1000
-
-    def filter(self, mic, ref):
-        x = np.asarray(mic, dtype=np.float32)
-        n = len(x)
-        self.history[:-n] = self.history[n:]
-        self.history[-n:] = ref
-        energy = float(x @ x)
-        self.age += 1
-        if self.history.max() < 100 and self.history.min() > -100:
-            self.evidence = 0
-            return np.asarray(mic, "<i2"), False, 0.0
-        if energy < n * 75**2:
-            return SILENCE, False, 0.0
-        buf = self.history
-        a = np.correlate(buf, x, mode="valid")
-        squares = np.empty(len(buf) + 1, dtype=np.float64)
-        squares[0] = 0
-        np.cumsum(buf**2, dtype=np.float64, out=squares[1:])
-        den = squares[n:] - squares[:-n]
-        corr = a / np.sqrt(energy * np.maximum(den, n * 48**2))
-        pos = int(np.argmax(np.abs(corr)))
-        score = abs(float(corr[pos]))
-        gain = float(a[pos] / max(1.0, den[pos]))
-        delay = len(buf) - pos - n
-        known = self.age < 28 and self.last_delay is not None and self.evidence >= 2
-        if score > 0.9 and den[pos] > n * 75**2 and abs(gain) < 3.5:
-            same = self.last_delay is not None and abs(self.last_delay - delay) <= 3
-            if same:
-                self.evidence = min(12, self.evidence + 1)
-                self.gain = 0.77 * self.gain + 0.23 * gain
-            elif not known or score > 0.98:
-                self.gain = gain
-                self.evidence = 1
-            if same or self.evidence == 1:
-                self.last_delay = delay
-                self.age = 0
-        if known:
-            center = len(buf) - n - self.last_delay
-            # Use the previously identified acoustic path when two voices mix.
-            # Fitting the gain on the mixture would suppress the near-end voice.
-            p = center
-            if abs(pos - center) <= 5 and score > 0.67:
-                p = pos
-            g = self.gain
-            if score > 0.90 and abs(pos - center) < 4:
-                g = gain
-            residual = x - g * buf[p : p + n]
-            diff = float(residual @ residual)
-            if diff > 1.35 * energy:
-                residual = x
-            elif diff < max(n * 92**2, energy * 0.006):
-                return SILENCE, True, score
-        elif score > 0.52 and den[pos] > n * 60**2:
-            residual = x - gain * buf[pos : pos + n]
-            if residual @ residual < max(n * 94**2, energy * 0.012):
-                return SILENCE, True, score
-        else:
-            return np.asarray(mic, "<i2"), False, score
-        return np.clip(residual, -32768, 32767).astype("<i2"), False, score
-
-
 class Front:
     """Maintain pre-roll, segment hands-free speech and route acoustic signals."""
 
     def __init__(self, base, models, notify, submit, ambient):
         self.vad = Activity(base / "vad.onnx")
         self.spot = Spotter(models / "commands.onnx")
-        self.echo = Echo()
+        self.echo = Paths()
         self.notify = notify
         self.submit = submit
         self.ambient = ambient
@@ -156,7 +80,7 @@ class Front:
         if len(ref) != BLOCK:
             raise ValueError("reference length")
         if source == "mic":
-            x, echo, score = self.echo.filter(pcm, ref)
+            x, echo, _score = self.echo.filter(pcm, ref)
             self.play_ttl = 14 if playing else max(0, self.play_ttl - 1)
             self.echo_ttl = 4 if echo else max(0, self.echo_ttl - 1)
         else:
@@ -173,7 +97,7 @@ class Front:
                 self.ambient(source, clip)
         if source == "desktop":
             return
-        p = self.vad.probability(x)
+        p = self.vad.probability(SILENCE if echo else x)
         self.last_prob = p
         if echo:
             p = 0.0
@@ -183,29 +107,17 @@ class Front:
             self.fast = self.fast[1600:]
             if conf < 0.92:
                 k = 0
-            if k == self.last_word and k and self.active:
-                if self.trigger == 0:
-                    self.trigger = k
-                    if k == 1:
-                        self.notify(
-                            dict(
-                                event="stop",
-                                id=self.serial,
-                                word=WORDS[k],
-                                code=k,
-                                confidence=round(conf, 4),
-                            )
-                        )
-                    else:
-                        self.notify(
-                            dict(
-                                event="keyword",
-                                id=self.serial,
-                                word=WORDS[k],
-                                code=k,
-                                confidence=round(conf, 4),
-                            )
-                        )
+            if k == self.last_word and k and self.active and self.trigger == 0:
+                self.trigger = k
+                self.notify(
+                    {
+                        "event": "stop" if k == 1 else "keyword",
+                        "id": self.serial,
+                        "word": WORDS[k],
+                        "code": k,
+                        "confidence": round(conf, 4),
+                    }
+                )
             self.last_word = k
         if not self.active:
             self.positive = self.positive + 1 if p > 0.58 else 0
@@ -218,12 +130,12 @@ class Front:
             self.quiet = 0
             self.trigger = 0
             self.notify(
-                dict(
-                    event="voicing",
-                    id=self.serial,
-                    frame=self.frames["mic"],
-                    overlap=bool(self.play_ttl),
-                )
+                {
+                    "event": "voicing",
+                    "id": self.serial,
+                    "frame": self.frames["mic"],
+                    "overlap": bool(self.play_ttl),
+                }
             )
             self.wave = np.concatenate(list(samples)[-14:])
             self.submit(("start", self.serial, None))
@@ -273,9 +185,11 @@ class Decoder:
         if mode == "part":
             text = self.net.recognize(x)
             if text and text != self.prev:
-                self.notify(dict(event="partial", id=serial, text=text[:512]))
+                self.notify({"event": "partial", "id": serial, "text": text[:512]})
                 if clean(text) in STOP:
-                    self.notify(dict(event="stop", id=serial, word=text, code=1))
+                    self.notify(
+                        {"event": "stop", "id": serial, "word": text, "code": 1}
+                    )
                 self.prev = text
             return
         if mode != "finish":
@@ -292,43 +206,48 @@ class Decoder:
             and not overlong
             and self.net.frames <= 9
             and len(text.split()) <= 2
+            and (
+                not text
+                or clean(text).replace(" ", "")
+                in {
+                    "вниз",
+                    "вверх",
+                    "вперед",
+                    "назад",
+                    "ввер",
+                    "бниз",
+                    "внизь",
+                    "низ",
+                    "вер",
+                    "верх",
+                    "направо",
+                    "налево",
+                    "вперет",
+                    "азад",
+                    "наза",
+                    "нис",
+                }
+            )
         ):
-            # Short directional phrases can be rescued by the acoustic classifier.
             # No affirmative or state-changing command is promoted here.
-            if not text or clean(text).replace(" ", "") in {
-                "вниз",
-                "вверх",
-                "вперед",
-                "назад",
-                "ввер",
-                "бниз",
-                "внизь",
-                "низ",
-                "вер",
-                "верх",
-                "направо",
-                "налево",
-                "вперет",
-                "азад",
-                "наза",
-                "нис",
-            }:
-                text = WORDS[key]
+            text = WORDS[key]
         if key == 1 or clean(text) in STOP:
-            self.notify(dict(event="stop", id=serial, word=text or "стой", code=1))
-            self.notify(dict(event="ended", id=serial))
+            self.notify(
+                {"event": "stop", "id": serial, "word": text or "стой", "code": 1}
+            )
+            self.notify({"event": "ended", "id": serial})
         elif overlong:
-            self.notify(dict(event="incomplete", id=serial, text=text[:512]))
+            self.notify({"event": "incomplete", "id": serial, "text": text[:512]})
         elif text and len(text) > 1 and any(len(w) >= 2 for w in text.split()):
             self.notify(
-                dict(
-                    event="heard",
-                    id=serial,
-                    text=text[:1300],
-                    code=key if key and clean(text) == WORDS[key] else 0,
-                )
+                {
+                    "event": "heard",
+                    "id": serial,
+                    "text": text[:1300],
+                    "code": key if key and clean(text) == WORDS[key] else 0,
+                }
             )
         else:
-            self.notify(dict(event="ended", id=serial))
+            self.notify({"event": "ended", "id": serial})
         self.serial = None
         self.net.reset()

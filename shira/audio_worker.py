@@ -191,7 +191,8 @@ class Audio:
 
     def produce(self):
         voice = None
-        threads = min(2, cpu_budget())
+        budget = cpu_budget()
+        threads = min(2, budget)
         lead = Lead()
         while not self.closed:
             job = self.syn.get()
@@ -215,10 +216,12 @@ class Audio:
                                 "event": "speaker",
                                 "identity": voice.identity,
                                 "rate": voice.sample_rate,
+                                "processor_limit": budget,
+                                "voice_threads": threads,
                             }
                         )
                     else:
-                        voice = Voice(self.base, threads=2)
+                        voice = Voice(self.base, threads=threads)
                         self.emit(
                             {"event": "speaker", "identity": "vits", "rate": 16000}
                         )

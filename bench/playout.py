@@ -155,7 +155,9 @@ def quantify(rows):
     }
 
 
-def run(root, out, wine=False, repeat=1, audio=False, local=False, affect=False):
+def run(
+    root, out, wine=False, repeat=1, audio=False, local=False, affect=False, base="base"
+):
     if not 1 <= repeat <= 10:
         raise ValueError("repeat count out of range")
     controller = None
@@ -174,7 +176,7 @@ def run(root, out, wine=False, repeat=1, audio=False, local=False, affect=False)
         "-m",
         "shira.audio_worker",
         "--base",
-        "base",
+        str(base),
         "--models",
         "models",
     ]
@@ -186,7 +188,7 @@ def run(root, out, wine=False, repeat=1, audio=False, local=False, affect=False)
     }
     env.update(OMP_NUM_THREADS="1", MKL_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1")
     delivered = queue.SimpleQueue()
-    t0 = time.monotonic_ns()
+    t0 = time.perf_counter_ns()
     with subprocess.Popen(
         cmd, cwd=root, env=env, stdin=subprocess.PIPE, stdout=subprocess.PIPE
     ) as child:
@@ -197,7 +199,7 @@ def run(root, out, wine=False, repeat=1, audio=False, local=False, affect=False)
                     obj = json.loads(line)
                     if obj.get("event") == "pcm":
                         obj["data"] = base64.b64decode(obj.pop("pcm"), validate=True)
-                    delivered.put((time.monotonic_ns(), obj))
+                    delivered.put((time.perf_counter_ns(), obj))
             finally:
                 delivered.put(None)
 
@@ -227,7 +229,7 @@ def run(root, out, wine=False, repeat=1, audio=False, local=False, affect=False)
             for i, (name, style, line) in enumerate(CASES * repeat):
                 if controller is not None and i % len(CASES) == 0:
                     controller.reset()
-                t = time.monotonic_ns()
+                t = time.perf_counter_ns()
                 request = delivery(controller, name, style, i % len(CASES))
                 token = i + 1
                 send(cmd="speak", text=line, **request, token=token)
@@ -272,7 +274,7 @@ def run(root, out, wine=False, repeat=1, audio=False, local=False, affect=False)
             first = receive()[1]
             if first.get("event") != "pcm" or first["token"] != token + 1:
                 raise RuntimeError("expected first chunk before interruption")
-            at = time.monotonic_ns()
+            at = time.perf_counter_ns()
             send(cmd="cancel", token=token + 2)
             send(cmd="speak", token=token + 2, text="Слушаю.")
             replacement_ms = None
@@ -290,6 +292,9 @@ def run(root, out, wine=False, repeat=1, audio=False, local=False, affect=False)
                 raise RuntimeError("no replacement")
             report = {
                 "identity": info["identity"],
+                "clock": vars(time.get_clock_info("perf_counter")),
+                "processor_limit": info.get("processor_limit"),
+                "voice_threads": info.get("voice_threads"),
                 "load_ms": load_ms,
                 "warm": quantify(rows[1:]),
                 "rows": rows,
@@ -315,6 +320,7 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--root", type=Path, required=True)
     p.add_argument("--out", type=Path, required=True)
+    p.add_argument("--base", default="base")
     p.add_argument("--repeat", type=int, default=1)
     p.add_argument("--audio", action="store_true")
     p.add_argument("--affect", action="store_true")

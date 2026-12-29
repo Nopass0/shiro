@@ -1,0 +1,108 @@
+[
+  {
+    "filename": "2023-06-26-11-25-30.wav",
+    "sha256": "45d3544992a660c467fcf2a1a564aacc1a78c13a5a5daa72491742694b05045e",
+    "kind": "voice",
+    "category": "stop",
+    "expected": "стой"
+  },
+  {
+    "filename": "2023-06-26-11-31-59.wav",
+    "sha256": "dd4357f43d1090b7ba8ce5d91bdbd35fb834315a9e1716be80cbc80130243483",
+    "kind": "voice",
+    "category": "stop",
+    "expected": "стой"
+  },
+  {
+    "filename": "2023-06-26-12-22-48.wav",
+    "sha256": "f0459ec54ccf4a11c28b689c91c02f3473baab25e6a2a78b54e0d386aea40973",
+    "kind": "voice",
+    "category": "stop",
+    "expected": "стой"
+  },
+  {
+    "filename": "2023-06-26-11-25-57.wav",
+    "sha256": "e56d3f0bfa7a1152c236de5f0e0719161c9e48693b168046b6e1a5806340dd60",
+    "kind": "voice",
+    "category": "no",
+    "expected": "нет"
+  },
+  {
+    "filename": "2023-06-26-11-24-20.wav",
+    "sha256": "72fca21264eda78e3cd903c7b00e0a2e12593cb424e39a7a2017837faf968496",
+    "kind": "voice",
+    "category": "forward",
+    "expected": "вперед"
+  },
+  {
+    "filename": "2023-06-26-11-24-54.wav",
+    "sha256": "964ec6c8fbb392bbb5caf33808ddc51c1fe1fb40559bf86533f8e1cb675fdcda",
+    "kind": "voice",
+    "category": "left",
+    "expected": "налево"
+  },
+  {
+    "filename": "2023-06-26-11-24-46.wav",
+    "sha256": "56d378c3b63028562324ab66dbab16b5393d231e4942cd14aafdbb035298d8d2",
+    "kind": "voice",
+    "category": "right",
+    "expected": "направо"
+  },
+  {
+    "filename": "2023-06-23-14-14-00.wav",
+    "sha256": "4502d365f52150bc68c8aeeee326d35e9c9e8ff19eee54d60d8b144145a5c88b",
+    "kind": "voice",
+    "category": "yes",
+    "expected": "да"
+  },
+  {
+    "filename": "2023-06-23-14-13-14.wav",
+    "sha256": "ed9185041747c2622d1f959996cb825375849b703a869f4cb6389840b9b74726",
+    "kind": "voice",
+    "category": "down",
+    "expected": "вниз"
+  },
+  {
+    "filename": "2023-06-23-14-13-20.wav",
+    "sha256": "bf77a1f4c391c5ee39ab837020ee91cc132df530a7dc00833a69dd70bb4624e1",
+    "kind": "voice",
+    "category": "up",
+    "expected": "вверх"
+  },
+  {
+    "filename": "5-203128-A-0.wav",
+    "sha256": "435e476d5d429aa1cc51c23c9b5e5f8f472faf022846996ade18a457621d0552",
+    "kind": "scene",
+    "category": "dog"
+  },
+  {
+    "filename": "5-201194-A-38.wav",
+    "sha256": "61599b9d388e887b0318d4b008ca3f545b28f327ba3ecb12afdff7a128162c28",
+    "kind": "scene",
+    "category": "clock_tick"
+  },
+  {
+    "filename": "5-181766-A-10.wav",
+    "sha256": "608fcc0bef32512e2a984c7d3d2cac8ea161f6337ec0056850a6d34f07f8db35",
+    "kind": "scene",
+    "category": "rain"
+  },
+  {
+    "filename": "5-177957-A-40.wav",
+    "sha256": "923786a6b83adcee780dc8afa78e3c4c1329ab6c679543bb08a0f56821f21f60",
+    "kind": "scene",
+    "category": "helicopter"
+  },
+  {
+    "filename": "5-194930-A-1.wav",
+    "sha256": "785615790c00a2ac8d5f4d579873a8b1bd1f5a77fc990eafbd05725974d63659",
+    "kind": "scene",
+    "category": "rooster"
+  },
+  {
+    "filename": "5-187979-A-21.wav",
+    "sha256": "f9b1c8dcaebec0e9d7bba56142e831a6530ee06bd969e0b80c91bf7cd57e4b4f",
+    "kind": "scene",
+    "category": "sneezing"
+  }
+]

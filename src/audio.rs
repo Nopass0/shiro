@@ -677,3 +677,7 @@ mod tests {
 #[cfg(test)]
 #[path = "audio_buffer_tests.rs"]
 mod buffer_tests;
+
+#[cfg(test)]
+#[path = "audio_session_tests.rs"]
+mod session_tests;
