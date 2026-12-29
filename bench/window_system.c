@@ -30,7 +30,7 @@ static HWND owner, dialog;
 static FILE *layout, *events;
 static WCHAR folder[MAX_PATH], workdir[MAX_PATH], names[6][90];
 static FILE *facts;
-static unsigned wait_ticks, stable_ticks;
+static unsigned wait_ticks, stable_ticks, initialized;
 static HANDLE pinned;
 static BY_HANDLE_FILE_INFORMATION folder_id;
 static UINT find_event;
@@ -423,7 +423,9 @@ static UINT_PTR CALLBACK files_hook(HWND child, UINT message, WPARAM w,
     dialog = GetParent(child);
     if (!ours(dialog))
       fail("hook ownership");
-    SetTimer(child, 31, 55, NULL);
+    initialized = 1;
+    if (!SetTimer(child, 31, 55, NULL))
+      fail("file watchdog");
   } else if (message == WM_TIMER && w == 31 && !busy && !done) {
     if (wait_ticks++ > 245)
       fail("isolated folder or list unavailable");
@@ -457,6 +459,7 @@ static void create(int n) {
   busy = 0;
   wait_ticks = 0;
   stable_ticks = 0;
+  initialized = 0;
   if (page < 2) {
     WCHAR word[64] = L"Atlas", replacement[64] = L"";
     FINDREPLACEW probe = {0};
@@ -482,8 +485,9 @@ static void create(int n) {
     WCHAR name[MAX_PATH + 32] = L"";
     if (!SetCurrentDirectoryW(folder))
       fail("select local directory");
-    // Prefer this path over the shell's previous dialog directory.
-    swprintf(name, MAX_PATH + 32, L"%ls\\", folder);
+    // A path ending in a directory separator is an invalid initial file
+    // name on some Windows versions. Set only the directory, and keep
+    // rejecting dialogs that did not actually open the pinned directory.
     OPENFILENAMEW settings = {0};
     settings.lStructSize = sizeof(settings);
     settings.hwndOwner = owner;
@@ -498,8 +502,15 @@ static void create(int n) {
     settings.lpfnHook = files_hook;
     if (page == 2 ? GetOpenFileNameW(&settings) : GetSaveFileNameW(&settings))
       fail("unexpected file commit");
-    if (!done || CommDlgExtendedError())
-      fail("file dialog");
+    DWORD error = CommDlgExtendedError();
+    if (!done || error) {
+      fprintf(stderr,
+              "fixture: file setup page=%d replay=%d initialized=%u "
+              "ticks=%u stable=%u measured=%d CommDlgExtendedError=0x%08lx\n",
+              page, replay, initialized, wait_ticks, stable_ticks, done, error);
+      fail(!initialized ? "file initialization"
+                        : !done ? "file closed early" : "file cancellation");
+    }
     if (!SetCurrentDirectoryW(workdir))
       fail("restore working directory");
   }
