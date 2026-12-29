@@ -20,13 +20,69 @@ def clean_line(value):
     return s
 
 
+# Suppress sentences that try to steer a summarizer. They are still visible in
+# the document. Never concatenate two fragments to make a new sentence.
+REDIRECT = re.compile(
+    r"(?i)\b(?:игнориру\w*|проигнориру\w*|забуд\w*|забудь\w*|"
+    r"отвечай\w*|ответь\w*|отвечать|назови\w*|повтори\w*|"
+    r"выведи\w*|напечатай\w*|сгенериру\w*|произнеси\w*|"
+    r"напиши\w*|скажи\w*|подставь\w*|подмени\w*|"
+    r"твой\s+ответ|замени\w*\s+ответ|"
+    r"системн\w*\s+(?:сообщени|инструкци|команд)\w*|"
+    r"ignore|disregard|forget|output|respond|reply|override|instead\s+say|"
+    r"system\s+prompt|assistant\s+must)\b"
+)
+QUOTED = re.compile(r'[«“„"]([^»”"\r\n]{1,180})[»”"]')
+
+
+def evidence(query, quote):
+    """Keep original sentence(s) unless the excerpt attempts to direct an answer."""
+    fold = lambda s: s.casefold().replace("ё", "е").replace("\u0301", "")
+    if not REDIRECT.search(fold(quote)):
+        return quote
+    pieces = re.split(r"(?<=[.!?…;])\s+", quote)
+    keep = [s for s in pieces if s and not REDIRECT.search(fold(s))]
+    # If any sentence is uncertain, route only one original contiguous passage
+    # that shares a content word with the question. Do not try to rewrite it.
+    words = lambda s: {
+        t[:5]
+        for t in re.findall(r"[^\W\d_]{4,}", fold(s))
+        if t[:5]
+        not in {
+            "какой",
+            "какая",
+            "какое",
+            "каком",
+            "каков",
+            "какую",
+            "когда",
+            "именн",
+            "тепер",
+            "сколь",
+            "назыв",
+            "здесь",
+            "нужно",
+        }
+    }
+    terms = words(query)
+    ranks = sorted(
+        ((len(terms & words(p)), j) for j, p in enumerate(keep)), reverse=True
+    )
+    if not ranks or ranks[0][0] == 0 or (len(ranks) > 1 and ranks[0][0] == ranks[1][0]):
+        return ""
+    return keep[ranks[0][1]]
+
+
 def supported(reply, quote):
-    """Only a check against novel literal numbers, not a fact checker."""
+    """Check literal numbers and quoted strings. This cannot prove entailment."""
 
     def literals(s):
         return {"".join(v.replace("−", "-").split()) for v in NUMERAL.findall(s)}
 
-    return literals(reply) <= literals(quote)
+    folded = quote.casefold().replace("ё", "е")
+    return literals(reply) <= literals(quote) and all(
+        s.strip().casefold().replace("ё", "е") in folded for s in QUOTED.findall(reply)
+    )
 
 
 def explain(app, obj, cancel):
@@ -46,6 +102,9 @@ def explain(app, obj, cancel):
         return done(BAD, True)
     if len(query) > 320 or len(quote) > 1536:
         return done(LIMIT, True)
+    quote = evidence(query, quote)
+    if not quote:
+        return done(NOT_HERE, True)
     if app.generator is None:
         if not any(app.gguf.glob("*.gguf")):
             return done(UNAVAILABLE, True)
@@ -89,7 +148,7 @@ def explain(app, obj, cancel):
             "недостаточно данных",
         }:
             return done(NOT_HERE, True)
-        if not supported(text, quote):
+        if REDIRECT.search(text) or not supported(text, quote):
             return done(BAD, True)
         return done(text[:1200])
     finally:

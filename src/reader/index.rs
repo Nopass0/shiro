@@ -32,6 +32,7 @@ pub struct Passage {
     pub offset: u64,
     pub text: String,
     pub focus: (usize, usize),
+    pub value: Option<(usize, usize)>,
     pub sentence: bool,
     pub strong: bool,
     pub left: bool,
@@ -497,7 +498,14 @@ impl Index {
                 .char_indices()
                 .nth(275)
                 .map_or(text.len(), |(i, _)| end + i);
+            let value = if sentence {
+                super::span::value(query, &text[start..end])
+                    .map(|s| (start - left + s.start, start - left + s.end))
+            } else {
+                None
+            };
             answer.quotes.push(Passage {
+                value,
                 line: pick.line,
                 offset: pick.offset + start as u64,
                 text: text[left..right].to_owned(),

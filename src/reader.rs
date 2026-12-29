@@ -5,6 +5,7 @@ mod demo;
 mod focus;
 mod index;
 mod rank;
+mod span;
 #[cfg(test)]
 mod tests;
 mod view;

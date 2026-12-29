@@ -6,6 +6,7 @@ a fragment of a number or the substring of a similar first name.
 """
 
 from __future__ import annotations
+
 import random
 
 DAYS = [
@@ -310,7 +311,7 @@ SETS = [
 ]
 
 
-def generate(part, count=None):
+def generate(part, count=None, *, slots=False):
     band = ("train", "dev", "test").index(part)
     if count is None:
         count = (6700, 768, 832)[band]
@@ -337,16 +338,16 @@ def generate(part, count=None):
         rooms = rng.sample(range(31, 488), len(options))
         rows = []
         for j, role in enumerate(options):
-            info = dict(
-                i=i,
-                u=u,
-                d=d[j],
-                a=a[j],
-                r=money[j] * 1000 + 55,
-                n=amounts.get(role, 75),
-                b=rooms[j],
-                t=f"{times[j] // 12:02d}:{times[j] % 12 * 5:02d}",
-            )
+            info = {
+                "i": i,
+                "u": u,
+                "d": d[j],
+                "a": a[j],
+                "r": money[j] * 1000 + 55,
+                "n": amounts.get(role, 75),
+                "b": rooms[j],
+                "t": f"{times[j] // 12:02d}:{times[j] % 12 * 5:02d}",
+            }
             line = (
                 rng.choice(FACTS[role][band + 3])
                 .format(**info)
@@ -355,6 +356,22 @@ def generate(part, count=None):
             )
             if role == target:
                 gold = line
+                if slots:
+                    slot = {
+                        "date": "d",
+                        "ship_day": "d",
+                        "date_old": "d",
+                        "start": "t",
+                        "prev": "t",
+                        "place": "b",
+                        "keep": "b",
+                        "paid": "r",
+                        "debt": "r",
+                        "owner": "a",
+                        "accepted": "a",
+                        "code": "i",
+                    }.get(role, "n")
+                    gold = str(info[slot])
                 question = rng.choice(FACTS[role][band]).format(**info)
             rows.append(line)
         if rng.random() < 0.38:

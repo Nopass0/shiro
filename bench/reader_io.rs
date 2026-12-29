@@ -6,6 +6,8 @@ mod focus;
 mod index;
 #[path = "../src/reader/rank.rs"]
 mod rank;
+#[path = "../src/reader/span.rs"]
+mod span;
 use index::*;
 use std::{
     fs::File,
@@ -36,6 +38,7 @@ fn main() -> io::Result<()> {
     );
     let mut n = 0;
     let mut spans = std::env::args_os().nth(5).map(|p| File::create(p).unwrap());
+    let mut facts = std::env::args_os().nth(6).map(|p| File::create(p).unwrap());
     use std::io::Write;
     while let Some(entry) = input.next().transpose()? {
         if n >= max {
@@ -57,6 +60,20 @@ fn main() -> io::Result<()> {
                 )?;
             }
         }
+        if let Some(f) = &mut facts {
+            for (i, p) in out.quotes.iter().enumerate() {
+                if let Some((a, b)) = p.value {
+                    writeln!(
+                        f,
+                        "{n}\t{i}\t{}\t{}\t{}\t{}",
+                        p.line - 1,
+                        p.offset + (a - p.focus.0) as u64,
+                        p.strong,
+                        p.text[a..b].replace('\t', " ")
+                    )?;
+                }
+            }
+        }
         let mut scan = 0.;
         if check {
             let control = idx.query(&mut file, q, &|| false, false).unwrap();
@@ -64,8 +81,11 @@ fn main() -> io::Result<()> {
             assert!(out
                 .quotes
                 .iter()
-                .map(|a| (&a.text, a.offset, a.line))
-                .eq(control.quotes.iter().map(|a| (&a.text, a.offset, a.line))));
+                .map(|a| (&a.text, a.offset, a.line, a.value))
+                .eq(control
+                    .quotes
+                    .iter()
+                    .map(|a| (&a.text, a.offset, a.line, a.value))));
             scan = control.ms;
         }
         let rows = out

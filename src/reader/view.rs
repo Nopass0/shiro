@@ -28,7 +28,19 @@ fn quoted(p: &Passage) -> LayoutJob {
         job.append("…", 0., plain.clone());
     }
     job.append(&p.text[..p.focus.0], 0., plain.clone());
-    job.append(&p.text[p.focus.0..p.focus.1], 0., focus);
+    if let Some((a, b)) = p.value {
+        let key = TextFormat {
+            font_id: font(15., true),
+            color: Color32::from_rgb(9, 35, 38),
+            background: MINT,
+            ..Default::default()
+        };
+        job.append(&p.text[p.focus.0..a], 0., focus.clone());
+        job.append(&p.text[a..b], 0., key);
+        job.append(&p.text[b..p.focus.1], 0., focus);
+    } else {
+        job.append(&p.text[p.focus.0..p.focus.1], 0., focus);
+    }
     job.append(&p.text[p.focus.1..], 0., plain.clone());
     if p.right {
         job.append("…", 0., plain);
@@ -136,6 +148,16 @@ impl Reader {
                         ui.add_space(2.);
                         if p.sentence && !p.strong {
                             ui.label(text("Подходят разные фразы. Сверь с контекстом.",12.,AMBER));
+                        }
+                        if let Some((a,b))=p.value {
+                            let v=&p.text[a..b];
+                            ui.horizontal_wrapped(|ui|{
+                                ui.label(text("Возможный ответ",13.,MUTE));
+                                ui.add(Label::new(title(v,17.,MINT)).wrap().selectable(true));
+                                if ui.small_button("Слушать ответ").clicked(){
+                                    intent=Some(Intent::Play(v.to_owned()));
+                                }
+                            });
                         }
                         ui.add(Label::new(quoted(p)).wrap().selectable(true));
                         if self.pending==Some(n){
