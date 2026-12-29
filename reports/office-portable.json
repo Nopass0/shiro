@@ -1,0 +1,425 @@
+{
+  "scope": "Учебная страница без DOM в отдельном процессе Edge в Windows Server 2025. Повторная проверка после исправлений на тех же заданиях. Решение включает разбор PNG и действия, исключает получение кадра, паузу, команду браузеру и финальную остановку. p95 по ближайшему рангу. Повтор выполнен в Linux на записях из Windows.",
+  "history": [
+    {
+      "series": "edge1",
+      "passed": 0,
+      "count": 1,
+      "cases": [
+        {
+          "seed": 576983278,
+          "width": 1280,
+          "height": 800,
+          "visible": false,
+          "delay_ms": 220,
+          "ok": false,
+          "policy_stop": "scroll exhausted",
+          "first_different_observation": 9,
+          "original": "scroll",
+          "replay": {
+            "action": "click",
+            "x": 1178,
+            "y": 728
+          }
+        }
+      ]
+    },
+    {
+      "series": "edge2",
+      "passed": 0,
+      "count": 2,
+      "cases": [
+        {
+          "seed": 21407081,
+          "width": 1430,
+          "height": 834,
+          "visible": false,
+          "delay_ms": 240,
+          "ok": false,
+          "policy_stop": "no further movement",
+          "first_different_observation": 11,
+          "original": "scroll",
+          "replay": {
+            "action": "click",
+            "x": 1133,
+            "y": 678
+          }
+        },
+        {
+          "seed": 576983278,
+          "width": 1280,
+          "height": 800,
+          "visible": false,
+          "delay_ms": 220,
+          "ok": false,
+          "policy_stop": "ambiguous storage screen",
+          "first_different_observation": 21,
+          "original": "stop",
+          "replay": {
+            "action": "click",
+            "x": 1145,
+            "y": 509
+          }
+        }
+      ]
+    },
+    {
+      "series": "edge3",
+      "ci": "https://github.com/Nopass0/shiro/actions/runs/52490822115/job/162388245515",
+      "passed": 2,
+      "count": 2,
+      "cases": [
+        {
+          "seed": 21407081,
+          "width": 1430,
+          "height": 834,
+          "visible": false,
+          "delay_ms": 240,
+          "ok": true,
+          "system": "Windows",
+          "browser": "Edg/159.0.4402.55",
+          "theme": "indigo",
+          "layout": "right",
+          "wall_ms": 22281.0,
+          "injected_typo": false,
+          "actions": {
+            "click": 35,
+            "type": 6,
+            "scroll": 8
+          },
+          "observed": {
+            "focus": 6,
+            "read_back": 4,
+            "input_changed": 6,
+            "inspect": 1,
+            "damaged": 1,
+            "busy": 1,
+            "restored": 1,
+            "ready": 1
+          },
+          "download_verified": true,
+          "download_sha256": "e8540f418d137fb6f2cd1ca98d275662a0ed67b6a85464540bb5277f01ca46e5",
+          "decision_median_ms": 63.35,
+          "decision_p95_ms": 118.217,
+          "replay": {
+            "observations": 50,
+            "same_actions": 50,
+            "same_container_bytes": false,
+            "artifacts": {
+              "Таблица.xlsx": "0cdf0fd6d6ca7f4d8e189e8e893c8765531dcb02652e65d4ce439e805ad7d148",
+              "Сводка.html": "24ac71fe4c396388e32bca6ed57d9b77220b9f8b219ceda87b42adaeed8294a3"
+            },
+            "passed_checks": 10,
+            "frames_sha256": "dbcb188c47fbcd099db9980550b0f0b6f061d67dc51e857cecf0b8253948702a",
+            "actions_sha256": "ec5852dd7745b13e347925883c331838cbd21f4dd39f16d340db0eddd84d392b",
+            "libreoffice": {
+              "version": "LibreOfficeDev 26.8.0.0.alpha0 2c87e51eeaa2b413ff4ae097b2705eea1995d8e5",
+              "calc_cells": 32,
+              "writer_lines": 3,
+              "writer_cells": 32,
+              "calc_export_sha256": "9b6799d2692b4c3b91fb4c6237cb7115ebe7c792f7bb1a1dac2a34557ac3c5a6",
+              "writer_export_sha256": "623e432739306f0175cc6297376a243c3a3ce29e9980c092d8dcec9483c5a38f"
+            }
+          }
+        },
+        {
+          "seed": 576983278,
+          "width": 1280,
+          "height": 800,
+          "visible": false,
+          "delay_ms": 220,
+          "ok": true,
+          "system": "Windows",
+          "browser": "Edg/159.0.4402.55",
+          "theme": "lagoon",
+          "layout": "left",
+          "wall_ms": 20781.0,
+          "injected_typo": true,
+          "actions": {
+            "click": 35,
+            "type": 7,
+            "scroll": 5,
+            "key": 1
+          },
+          "observed": {
+            "focus": 6,
+            "read_back": 4,
+            "input_changed": 6,
+            "inspect": 1,
+            "damaged": 1,
+            "busy": 1,
+            "restored": 1,
+            "ready": 1,
+            "wrong_amount": 1,
+            "correction": 1
+          },
+          "download_verified": true,
+          "download_sha256": "93ce9485a64fba00cb9d7fc010c934d69f051f4359f86b130b835b0ba3f9802b",
+          "decision_median_ms": 54.975,
+          "decision_p95_ms": 114.532,
+          "replay": {
+            "observations": 49,
+            "same_actions": 49,
+            "same_container_bytes": false,
+            "artifacts": {
+              "Таблица.xlsx": "b1c29452a318c74cc953553870f17bf24dc2ed0ba95385713f91dda155422029",
+              "Сводка.html": "1c1d00341d50a359b80852c8b517e7f97cde66abff7e993ca934d5fc474b9110"
+            },
+            "passed_checks": 10,
+            "frames_sha256": "d80df4d27c11495a2cad27761664ffd6d02f353789e411a6bd35249ad7cc31b7",
+            "actions_sha256": "2864fa699a583e98a40f885c6d807307ceb1ee951774dbf22efd2ed8c6f38ee3",
+            "libreoffice": {
+              "version": "LibreOfficeDev 26.8.0.0.alpha0 2c87e51eeaa2b413ff4ae097b2705eea1995d8e5",
+              "calc_cells": 32,
+              "writer_lines": 3,
+              "writer_cells": 32,
+              "calc_export_sha256": "47fe8b850d2e9a4e268e2d07f70c5cbfe2166026add6ffec62540440ddc9f8cd",
+              "writer_export_sha256": "1981e665d58a17b13885ec1eeebb86ad2830c3221c81191f58591455c1e4cad3"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "series": "edge4",
+      "passed": 3,
+      "count": 4,
+      "cases": [
+        {
+          "seed": 576983278,
+          "width": 1280,
+          "height": 800,
+          "visible": true,
+          "delay_ms": 300,
+          "ok": true
+        },
+        {
+          "seed": 16752611,
+          "width": 1150,
+          "height": 744,
+          "visible": true,
+          "delay_ms": 260,
+          "ok": false,
+          "policy_stop": "no further movement",
+          "first_different_observation": 11,
+          "original": "scroll",
+          "replay": {
+            "action": "click",
+            "x": 841,
+            "y": 591
+          }
+        },
+        {
+          "seed": 576983278,
+          "width": 1280,
+          "height": 800,
+          "visible": false,
+          "delay_ms": 220,
+          "ok": true
+        },
+        {
+          "seed": 21407081,
+          "width": 1430,
+          "height": 834,
+          "visible": false,
+          "delay_ms": 240,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "series": "edge6",
+      "ci": "https://github.com/Nopass0/shiro/actions/runs/52492694135/job/162394551196",
+      "passed": 4,
+      "count": 4,
+      "cases": [
+        {
+          "seed": 16752611,
+          "width": 1150,
+          "height": 744,
+          "visible": true,
+          "delay_ms": 260,
+          "ok": true,
+          "system": "Windows",
+          "browser": "Edg/159.0.4402.55",
+          "theme": "indigo",
+          "layout": "right",
+          "wall_ms": 20984.0,
+          "injected_typo": false,
+          "actions": {
+            "click": 35,
+            "type": 6,
+            "scroll": 8
+          },
+          "observed": {
+            "focus": 6,
+            "read_back": 4,
+            "input_changed": 6,
+            "inspect": 1,
+            "damaged": 1,
+            "busy": 1,
+            "restored": 1,
+            "ready": 1
+          },
+          "download_verified": true,
+          "download_sha256": "6f984183079233b71cbefbbf63a53ac8875421a09522a48dc8cb9c9b271298af",
+          "decision_median_ms": 42.986,
+          "decision_p95_ms": 95.373,
+          "replay": {
+            "observations": 50,
+            "same_actions": 50,
+            "same_container_bytes": false,
+            "artifacts": {
+              "Таблица.xlsx": "ebb4d9a666c0033890cba21b8369ad979495449fa5483d9dd9c75d748288191c",
+              "Сводка.html": "8e176a3cd202756b76599c91aa60fe9dd600f2588e595703a1ceb3d1d3feb94d"
+            },
+            "passed_checks": 10,
+            "frames_sha256": "5ee9b9d0f344a09e7c7f56947dbf64fcae7e83bd1f9b2cb06c5f3487d82458d0",
+            "actions_sha256": "1c694a02b3dedf3e3208d2bb940b8696dc7b6f344eb9568913324cad36df10e3"
+          }
+        },
+        {
+          "seed": 576983278,
+          "width": 1280,
+          "height": 800,
+          "visible": false,
+          "delay_ms": 220,
+          "ok": true,
+          "system": "Windows",
+          "browser": "Edg/159.0.4402.55",
+          "theme": "lagoon",
+          "layout": "left",
+          "wall_ms": 20016.0,
+          "injected_typo": true,
+          "actions": {
+            "click": 35,
+            "type": 7,
+            "scroll": 5,
+            "key": 1
+          },
+          "observed": {
+            "focus": 6,
+            "read_back": 4,
+            "input_changed": 6,
+            "inspect": 1,
+            "damaged": 1,
+            "busy": 1,
+            "restored": 1,
+            "ready": 1,
+            "wrong_amount": 1,
+            "correction": 1
+          },
+          "download_verified": true,
+          "download_sha256": "93ce9485a64fba00cb9d7fc010c934d69f051f4359f86b130b835b0ba3f9802b",
+          "decision_median_ms": 42.657,
+          "decision_p95_ms": 90.803,
+          "replay": {
+            "observations": 49,
+            "same_actions": 49,
+            "same_container_bytes": false,
+            "artifacts": {
+              "Таблица.xlsx": "b1c29452a318c74cc953553870f17bf24dc2ed0ba95385713f91dda155422029",
+              "Сводка.html": "1c1d00341d50a359b80852c8b517e7f97cde66abff7e993ca934d5fc474b9110"
+            },
+            "passed_checks": 10,
+            "frames_sha256": "317f2706684db445315ada6c817254d7559bd28a08ab0c732117f3689358ae6d",
+            "actions_sha256": "2864fa699a583e98a40f885c6d807307ceb1ee951774dbf22efd2ed8c6f38ee3"
+          }
+        },
+        {
+          "seed": 21407081,
+          "width": 1430,
+          "height": 834,
+          "visible": false,
+          "delay_ms": 240,
+          "ok": true,
+          "system": "Windows",
+          "browser": "Edg/159.0.4402.55",
+          "theme": "indigo",
+          "layout": "right",
+          "wall_ms": 21187.0,
+          "injected_typo": false,
+          "actions": {
+            "click": 35,
+            "type": 6,
+            "scroll": 8
+          },
+          "observed": {
+            "focus": 6,
+            "read_back": 4,
+            "input_changed": 6,
+            "inspect": 1,
+            "damaged": 1,
+            "busy": 1,
+            "restored": 1,
+            "ready": 1
+          },
+          "download_verified": true,
+          "download_sha256": "e8540f418d137fb6f2cd1ca98d275662a0ed67b6a85464540bb5277f01ca46e5",
+          "decision_median_ms": 52.14,
+          "decision_p95_ms": 100.079,
+          "replay": {
+            "observations": 50,
+            "same_actions": 50,
+            "same_container_bytes": false,
+            "artifacts": {
+              "Таблица.xlsx": "0cdf0fd6d6ca7f4d8e189e8e893c8765531dcb02652e65d4ce439e805ad7d148",
+              "Сводка.html": "24ac71fe4c396388e32bca6ed57d9b77220b9f8b219ceda87b42adaeed8294a3"
+            },
+            "passed_checks": 10,
+            "frames_sha256": "c4a6f6a71b68fc5306456bd32d3278a556e2a61abf9ee5eed2c5cad05896c607",
+            "actions_sha256": "ec5852dd7745b13e347925883c331838cbd21f4dd39f16d340db0eddd84d392b"
+          }
+        },
+        {
+          "seed": 576983278,
+          "width": 1280,
+          "height": 800,
+          "visible": true,
+          "delay_ms": 300,
+          "ok": true,
+          "system": "Windows",
+          "browser": "Edg/159.0.4402.55",
+          "theme": "lagoon",
+          "layout": "left",
+          "wall_ms": 22797.0,
+          "injected_typo": true,
+          "actions": {
+            "click": 35,
+            "type": 7,
+            "scroll": 5,
+            "key": 1
+          },
+          "observed": {
+            "focus": 6,
+            "read_back": 4,
+            "input_changed": 6,
+            "inspect": 1,
+            "damaged": 1,
+            "busy": 1,
+            "restored": 1,
+            "ready": 1,
+            "wrong_amount": 1,
+            "correction": 1
+          },
+          "download_verified": true,
+          "download_sha256": "93ce9485a64fba00cb9d7fc010c934d69f051f4359f86b130b835b0ba3f9802b",
+          "decision_median_ms": 43.626,
+          "decision_p95_ms": 93.169,
+          "replay": {
+            "observations": 49,
+            "same_actions": 49,
+            "same_container_bytes": false,
+            "artifacts": {
+              "Таблица.xlsx": "b1c29452a318c74cc953553870f17bf24dc2ed0ba95385713f91dda155422029",
+              "Сводка.html": "1c1d00341d50a359b80852c8b517e7f97cde66abff7e993ca934d5fc474b9110"
+            },
+            "passed_checks": 10,
+            "frames_sha256": "d80df4d27c11495a2cad27761664ffd6d02f353789e411a6bd35249ad7cc31b7",
+            "actions_sha256": "2864fa699a583e98a40f885c6d807307ceb1ee951774dbf22efd2ed8c6f38ee3"
+          }
+        }
+      ]
+    }
+  ]
+}
