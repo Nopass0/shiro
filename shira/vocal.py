@@ -44,6 +44,33 @@ TONES = {
 CUES = {clean(q): v for k, v in GESTURES.items() for q in k.split("|")}
 STYLES = {clean(q): v for k, v in TONES.items() for q in k.split("|")}
 
+# Keep the body verbatim, including punctuation, ё and explicit accents.
+# A quoted command is always speech. It never enters tool / desktop routing.
+_PERFORM = re.compile(
+    r"^\s*(?:(?:пожалуйста|ши\u0301?ро|shiro|а теперь|теперь|можешь)[,\s]+){0,4}"
+    r"(?:скажи|произнеси|прочти|прочитай|повтори|озвучь)[,\s]+"
+    r"(?:(?:очень|прямо|по-настоящему)\s+)?"
+    r"(?:(?P<joy>с восторгом|восторженно|с радостью|радостно|ликуя)"
+    r"|сердито|со злостью|сердитым голосом|зло|гневно)"
+    r"(?:[,:\s—–-]+|(?=[«„“\"]))(?P<body>.+)$",
+    re.IGNORECASE | re.DOTALL,
+)
+
+
+def read_aloud(text):
+    m = _PERFORM.match(text)
+    if not m:
+        return None
+    body = m["body"].strip()
+    if body[:1] in ("«", "„", "“", '"'):
+        pair = {"«": "»", "„": "“", "“": "”", '"': '"'}[body[0]]
+        quoted = body.removesuffix(".")
+        if len(quoted) > 1 and quoted.endswith(pair):
+            body = quoted[1:-1].strip()
+    if not any(c.isalpha() or c.isdigit() for c in body):
+        return None
+    return ("elated" if m["joy"] else "angry"), body
+
 
 def vocal_request(text):
     key = re.sub(

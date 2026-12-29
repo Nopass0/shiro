@@ -10,6 +10,7 @@ from pathlib import Path
 
 import numpy as np
 
+from . import mel_emphasis
 from .articulation import ArticulatedFront, split_intro
 from .mel import SPEECH, segment
 from .mel_dialogue import Dialogue
@@ -49,7 +50,9 @@ def interpretation(style, tone, expression, mode="auto"):
     expr = expression if isinstance(expression, dict) else {}
     kind = INTENTS.get(expr.get("intent"))
     target = expr.get("delivery", style)
-    if mode in SPEECH:
+    if mode in mel_emphasis.MODES:
+        kind = mel_emphasis.MODES[mode]
+    elif mode in SPEECH:
         kind = mode
     elif kind is None or target in ("playful", "calm"):
         kind = {"bright": "joy"}.get(target, target)
@@ -233,10 +236,22 @@ class DesktopVoice:
         kind, ctrl = interpretation(style, tone, expression, mode)
         profile = self.profile
         acting_code = None
+        marked = (
+            mel_emphasis.automatic_mode(mode, expression)
+            if profile
+            and self.dialogue
+            and self.expression
+            and self.identity == mel_emphasis.SOURCE
+            else None
+        )
+        if marked:
+            # Explicit and affect-driven performances share the same range.
+            kind, ctrl = interpretation(style, tone, expression, marked)
         automatic = (
             self.expression
             if profile
             and self.dialogue
+            and not marked
             and mode == "auto"
             and isinstance(expression, dict)
             and isinstance(expression.get("intent"), str)
@@ -246,7 +261,9 @@ class DesktopVoice:
         if profile:
             self.synth.settings.update(temperature=0.58, schedule=0.82)
             ctrl = profile.controls(kind, ctrl)
-            if automatic:
+            if marked:
+                ctrl, acting_code = mel_emphasis.controls(kind, ctrl)
+            elif automatic:
                 ctrl, acting_code = blend(
                     profile, kind, ctrl, expression, tone, interpretation
                 )
@@ -265,6 +282,7 @@ class DesktopVoice:
             fluent=self.fluent,
             diction=self.diction,
             word_release=self.word_release,
+            marked=marked,
             automatic=automatic,
             acting_code=acting_code,
             explicit="+" in text or "\u0301" in text,

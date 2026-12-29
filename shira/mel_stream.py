@@ -7,6 +7,7 @@ import operator
 
 import numpy as np
 
+from . import mel_emphasis
 from .articulation import lead, margins
 from .mel import Synth, durations, letters, segment, stretch
 from .mel_dialogue import mix_pause, release
@@ -198,6 +199,10 @@ class StreamingSynth(Synth):
             spans = release(plain, spans, self.settings["rate"], following=following)
             if connected:
                 spans = shorten(plain, original, spans, self.settings["rate"])
+            if self.settings.get("marked"):
+                spans = mel_emphasis.timing(
+                    style, plain, hints, spans, self.settings["rate"]
+                )
         n = int(spans.sum())
         if n < 2 or n > 2048:
             raise ValueError("bad duration")
@@ -222,7 +227,11 @@ class StreamingSynth(Synth):
                 spoken_cue=spoken_cue,
             )
             automatic = self.settings.get("automatic")
-            if automatic:
+            if self.settings.get("marked"):
+                cond, prior = mel_emphasis.adjust(
+                    style, plain, hints, spans, cond, prior, dialogue
+                )
+            elif automatic:
                 cond, prior = automatic.adjust(
                     plain, spans, cond, prior, dialogue, style
                 )

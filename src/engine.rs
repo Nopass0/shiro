@@ -1,6 +1,16 @@
 //! Resolve one request at a time. Only UI-created receipts reach the desktop.
 use super::*;
 
+// This override is valid only for the direct, one-turn read-aloud command.
+fn read_aloud_mode(reply: &Value) -> Option<&str> {
+    if reply["route"] == "voice" && reply["voice_only"] == true {
+        return reply["read_aloud"]
+            .as_str()
+            .filter(|m| matches!(*m, "elated" | "angry"));
+    }
+    None
+}
+
 fn voice_expression(mood: &Value, breaths: bool) -> Value {
     // Only the listener may enable breath sounds. Keep the rest of the
     // expression intact and never let this setting leak into motor timing.
@@ -82,7 +92,9 @@ impl App {
         self.reflex.stop();
         self.voxel.stop();
         self.arc.stop();
-        self.post(json!({"cmd":"cancel","id":self.state.id}));
+        if self.worker.is_some() {
+            self.post(json!({"cmd":"cancel","id":self.state.id}));
+        }
         self.state.status = "Остановлено".into();
     }
     pub fn listening(&mut self) {
@@ -117,12 +129,13 @@ impl App {
         if !self.state.talk || body.trim().is_empty() || !self.enable() {
             return;
         }
-        self.queue_speech(body, last, None);
+        self.queue_speech(body, last, None, None);
     }
-    fn queue_speech(&mut self, body: &str, last: bool, cue: Option<&str>) {
+    fn queue_speech(&mut self, body: &str, last: bool, cue: Option<&str>, once: Option<&str>) {
         let rate = percent(&self.state.mood["rate"]).clamp(0.95, 1.05) * self.speed;
         let voice = string(&self.state.mood["style"]);
-        let mut msg = json!({"cmd":"speak","text":body,"style":voice,"rate":rate,"tone":self.tone,"mode":self.voice_mode,"expression":voice_expression(&self.state.mood, self.state.breaths),"token":self.state.token,"last":last});
+        let mode = once.unwrap_or(&self.voice_mode);
+        let mut msg = json!({"cmd":"speak","text":body,"style":voice,"rate":rate,"tone":self.tone,"mode":mode,"expression":voice_expression(&self.state.mood, self.state.breaths),"token":self.state.token,"last":last});
         if let Some(cue) = cue {
             msg["gesture"] = json!(cue);
         }
@@ -148,6 +161,7 @@ impl App {
                     if body.is_empty() { "Звук" } else { body },
                     true,
                     Some(recording),
+                    None,
                 );
                 if self.state.emitting {
                     self.state.playing = recording.to_owned();
@@ -1048,6 +1062,13 @@ impl App {
                                             self.speak_piece(body, true);
                                         }
                                     }
+                                } else if let Some(mode) = read_aloud_mode(&v) {
+                                    // Neither the studio selection nor the preference to
+                                    // speak subsequent replies changes with this request.
+                                    self.silence();
+                                    if self.enable() {
+                                        self.queue_speech(body, true, None, Some(mode));
+                                    }
                                 } else if v["voice_only"] == true {
                                     self.play(body, cue, true);
                                 } else {
@@ -1174,6 +1195,23 @@ fn board_transition(
         step.action.gesture_ms = motor.predict(&step.kind, step.distance, state.practice_fast);
     }
     Ok(result)
+}
+
+#[test]
+fn explicit_read_aloud_is_one_turn_only() {
+    for mode in ["angry", "elated"] {
+        let v = json!({"route":"voice", "voice_only":true, "read_aloud":mode});
+        assert_eq!(read_aloud_mode(&v), Some(mode));
+    }
+    for v in [
+        json!({"route":"chat","voice_only":true,"read_aloud":"angry"}),
+        json!({"route":"voice","read_aloud":"angry"}),
+        json!({"route":"voice","voice_only":true,"read_aloud":"other"}),
+        json!({"route":"voice","voice_only":true,"recording":"tut"}),
+        Value::Null,
+    ] {
+        assert_eq!(read_aloud_mode(&v), None);
+    }
 }
 
 #[test]

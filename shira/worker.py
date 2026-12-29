@@ -30,7 +30,7 @@ from .language import clean
 from .memory import Memory, sensitive
 from .needle_task import Search, request_for
 from .needle_task import attached as needle_attached
-from .vocal import vocal_request
+from .vocal import read_aloud, vocal_request
 
 
 def answer(body, route="chat", **kw):
@@ -281,6 +281,15 @@ class Local:
             raise ValueError("request length")
         self.search.reset()
         self.boards.reset()
+        request = read_aloud(q)
+        if request is not None:
+            self.actions.cancel()
+            tone, body = request
+            if sensitive(body):
+                return answer("Пароли и коды вводи самостоятельно в приложении.", "voice")
+            if len(body) > 1500:
+                return answer("Раздели текст на части до 1500 знаков.", "voice")
+            return answer(body, "voice", voice_only=True, read_aloud=tone)
         if not obj.get("demo"):
             screen = obj.get("screen")
             selected = needle_attached(screen)
@@ -516,7 +525,7 @@ class Local:
         self.touched = time.monotonic()
         elapsed = round(1000 * (time.perf_counter() - start), 2)
         r.pop("context", None)
-        if not r.get("recording"):
+        if not r.get("recording") and not r.get("read_aloud"):
             r["recording"] = self.recordings.get(clean(r["text"]), "")
         source = {
             "board": "Зрение",

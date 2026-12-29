@@ -277,14 +277,19 @@ impl App {
                     });
                 if neural {
                     ui.horizontal_wrapped(|ui| {
+                        // Preserve the playback footer on compact laptop displays.
+                        ui.spacing_mut().item_spacing.x = 4.;
+                        ui.spacing_mut().button_padding.x = 5.;
                         for (mode, label) in [
                             ("auto", "По настроению"),
                             ("playful", "Игриво"),
                             ("joy", "Радостно"),
+                            ("elated", "В восторге"),
                             ("curious", "С интересом"),
                             ("serious", "Серьёзно"),
                             ("calm", "Мягко"),
                             ("annoyed", "С досадой"),
+                            ("angry", "Сердито"),
                             ("sad", "Грустно"),
                         ] {
                             if key(ui, label, self.voice_mode == mode) {
