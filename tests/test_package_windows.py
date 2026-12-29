@@ -299,6 +299,8 @@ def test_runtime_projection_and_reachable_imports(tmp_path, monkeypatch):
         "duplex",
         "window_lens",
         "window_ribbon",
+        "window_ink",
+        "window_stripe",
         "mel_release",
         "mel_stress",
         "mel",
@@ -560,6 +562,7 @@ def test_optional_people_uses_runtime_sources_only(project, monkeypatch):
     put("models/drag_seams.onnx", b"seams")
     put("models/arc.npz", b"arc")
     put("models/window_lens.onnx", b"lens")
+    put("models/window_ink.onnx", b"ink")
     put("models/window_ribbon.onnx", b"ribbon")
     out = Path("Shiro")
     pack.build(out, **project)
@@ -568,6 +571,7 @@ def test_optional_people_uses_runtime_sources_only(project, monkeypatch):
     assert (out / "models/drag_seams.onnx").read_bytes() == b"seams"
     assert (out / "models/arc.npz").read_bytes() == b"arc"
     assert (out / "models/window_lens.onnx").read_bytes() == b"lens"
+    assert (out / "models/window_ink.onnx").read_bytes() == b"ink"
     assert (out / "models/window_ribbon.onnx").read_bytes() == b"ribbon"
     assert "models/people/NOTICE.txt" in (out / "NOTICE.txt").read_text("utf8")
     put(pack.PEOPLE_DIR / "camp.onnx", b"bad")
