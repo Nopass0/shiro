@@ -1,0 +1,41 @@
+{
+  "weights_sha256": "8210256cd4f43d07eea9c3b1fb9aab94ed6dbe624e4ec2762556c413fd60b1b5",
+  "reordered": {
+    "ms": 4214,
+    "suggestion_to_frame_ms": 400,
+    "transport": "Win32 WM_PRINTCLIENT",
+    "presses": 7,
+    "frames": 10,
+    "images": "5d9272481013d6ebde1b400d64a11d70850349c706724b45867e11053de645b3",
+    "csv": "8c06c42bcb5feaed0fa31a240b5364d586de34ffb1376f2f4e64039b8ff35fb9",
+    "xlsx": "2c8a56864e49602bed5bea6c952187f8ee2c0c86288fc7c39b570ad557103ad6",
+    "mapping": [
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        0
+      ]
+    ],
+    "records": 10,
+    "review": 1,
+    "gap": -18,
+    "recipients": 0,
+    "book": "6670902c755466289a70d18de80a752cc407f42b895a844c1baeb94304d80b19",
+    "letter": "05f118061be2420d4928af4e64c0dd1244fe6313325b1cc2bd098190df1cc376",
+    "summary": "1b1952a30c90f724fbda793f44dbea96d5dca5b2486e93621f171d1b2feb2357"
+  },
+  "ambiguous": {
+    "ms": 2316,
+    "suggestion_to_frame_ms": 412,
+    "transport": "Win32 WM_PRINTCLIENT",
+    "presses": 2,
+    "frames": 5,
+    "images": "106bfd69095f66e2b2ba32c7b223d04527e6d8f3109897fa51384f7ed1953cc9",
+    "csv": "b345e2c06af918ebd80e3d1bd869b8327d8c4ac31d6ca2afcab5cc4b10e92ecd",
+    "xlsx": "9266172d2d90d61be1b56b3b0be1815b385de9e86c2a3c14aca1618bca8351d5",
+    "declined": true
+  }
+}
