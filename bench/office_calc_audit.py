@@ -63,6 +63,7 @@ def audit(folder):
             or task.edits != result["changed"]
             or task.edits + int(should_inject(task)) != commands["type"]
             or commands["type"] != commands["click"]
+            or commands["cancel"] != commands["refocus"]
             or dict(commands) != result["actions"]
             or commands["halt"] != int(task.mode == "missing_data")
             or commands["stop"] != int(task.mode != "missing_data")
@@ -110,6 +111,11 @@ def diagnose(root):
             return {"frame": i, "original": previous, "halt": str(err)}
         if (
             cmd.kind != previous["action"]
+            or (
+                cmd.kind in ("click", "refocus")
+                and result.get("retry_geometry") == "quarter"
+                and agent.click_point(cmd) != (previous["x"], previous["y"])
+            )
             or (cmd.edit and list(cmd.edit.rect) != previous.get("rect"))
             or (cmd.kind == "type" and cmd.edit.value != previous.get("value"))
         ):

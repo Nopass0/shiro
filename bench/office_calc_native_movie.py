@@ -97,7 +97,7 @@ def draw_native(result, frame, i, series, total, *, reopened=None):
         raise ValueError("Подпись вышла за отведённую область.")
     if cmd.get("rect"):
         l, t, r, b = cmd["rect"]
-        if cmd["action"] == "click":
+        if cmd["action"] in ("click", "refocus"):
             x, y = x0 + cmd["x"], y0 + cmd["y"]
             draw.rectangle(
                 (x0 + l - 2, y0 + t - 2, x0 + r + 1, y0 + b + 1), outline=color, width=2
@@ -118,6 +118,8 @@ def draw_native(result, frame, i, series, total, *, reopened=None):
             sub = "Фокус подтверждён"
     elif cmd["action"] == "stop":
         sub = f"Совпало ячеек — {result['saved_cells']}"
+    elif cmd["action"] == "cancel":
+        sub = "Нажимаю Escape"
     else:
         sub = "Файл без изменений"
     draw.text((left, 706), sub, fill=color, font=font(20, True))

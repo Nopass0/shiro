@@ -165,12 +165,18 @@ def interact(app, planner, task, dest=None, *, actor=Agent, captured=None):
         commands.append(action)
         if decision.kind == "stop":
             break
-        if decision.kind == "click":
-            x, y = decision.edit.center()
+        if decision.kind in ("click", "refocus"):
+            x, y = (
+                agent.click_point(decision)
+                if actor is not Agent
+                else decision.edit.center()
+            )
             action.update(
                 x=x, y=y, header=decision.edit.header, rect=decision.edit.rect
             )
             app.click(x, y)
+        elif decision.kind == "cancel":
+            app.cancel()
         elif decision.kind == "type":
             value = decision.edit.value
             typed = value
@@ -220,6 +226,9 @@ def evaluate(app, planner, task, dest=None, *, actor=Agent):
             and agent.corrections == int(injected)
         )
     success &= actual == task.expected and actions["click"] == actions["type"] == edits
+    success &= (
+        actions["cancel"] == actions["refocus"] == getattr(agent, "recoveries", 0)
+    )
     stats = {
         "seed": task.seed,
         "os": platform.system(),
@@ -242,6 +251,8 @@ def evaluate(app, planner, task, dest=None, *, actor=Agent):
         "saved_correct": actual == task.expected,
         "ok": success,
     }
+    if actor is not Agent:
+        stats["retry_geometry"] = "quarter"
     if dest is not None:
         trace = dict(
             stats,

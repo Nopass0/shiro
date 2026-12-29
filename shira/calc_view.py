@@ -149,6 +149,44 @@ class View:
         bands = (blue != 0).mean(1) > 0.9
         return bool(bands[:3].any() and bands[-3:].any() and not bands[3:-3].any())
 
+    def editor_below(self, image, rect, previous):
+        """После Enter редактор ошибочно открылся в пустой строке ниже.
+
+        Требуем одновременно пару значков отмены и подтверждения в строке
+        формул и единственное изменение листа в виде каретки в нужном месте.
+        """
+        y0 = self.grid.ys[0]
+        bar = image[y0 - 58 : y0 - 21, : min(self.grid.xs[1] + 90, 350)]
+        red = cv2.findNonZero(cv2.inRange(bar, (0, 0, 200), (120, 115, 255)))
+        green = cv2.findNonZero(cv2.inRange(bar, (0, 140, 0), (140, 225, 110)))
+        if red is None or green is None:
+            return False
+        x1, y1, w1, h1 = cv2.boundingRect(red)
+        x2, y2, w2, h2 = cv2.boundingRect(green)
+        if (
+            not 15 <= x2 - x1 <= 36
+            or abs(y1 - y2) > 3
+            or not all(9 <= n <= 20 for n in (w1, h1, w2, h2))
+            or min(len(red), len(green)) < 16
+        ):
+            return False
+        area = self.page(image, stabilize=True)
+        if area.shape != previous.shape:
+            return False
+        l, _, r, b = rect
+        row = self.grid.ys.index(self.screen(rect)[3])
+        if row + 1 >= len(self.grid.ys):
+            return False
+        h = self.grid.ys[row + 1] - self.grid.ys[row]
+        changed = np.any(area != previous, axis=2)
+        # Одна вертикальная чёрная черта в начале пустой ячейки.
+        return (
+            bool((previous[b + 1 : b + h, l:r] == 255).all())
+            and np.count_nonzero(changed) == h - 2
+            and bool(changed[b + 1 : b + h - 1, l + 1].all())
+            and bool((area[b + 1 : b + h - 1, l + 1] == 0).all())
+        )
+
 
 class NativePlanner:
     """Распознавание видимых ячеек. Вход — кадр клиентской области окна."""
@@ -176,6 +214,16 @@ class NativeAgent:
 
         self.core = Agent(planner.model, requested)
         self.view = None
+        self.cancelled = False
+        self.recoveries = 0
+
+    def click_point(self, event):
+        """Повторяем внутри той же ячейки, вне зоны двойного щелчка."""
+        x, y = event.edit.center()
+        if self.core.retried:
+            l, _, r, _ = event.edit.rect
+            x = l + (r - l) * (1 if event.kind == "click" else 3) // 4
+        return x, y
 
     @property
     def phase(self):
@@ -190,6 +238,8 @@ class NativeAgent:
         return self.core.readback
 
     def next(self, image):
+        from .calc_plan import Command
+
         if self.core.phase in ("done", "halted"):
             raise RuntimeError("Сеанс завершён.")
         try:
@@ -199,8 +249,29 @@ class NativeAgent:
             elif view != self.view:
                 raise Unreadable("Изменилось положение ячеек.")
             if self.core.phase in ("clicked", "typed"):
-                rect = self.core.plan.edits[self.core.index].rect
+                edit = self.core.plan.edits[self.core.index]
+                rect = edit.rect
+                if self.cancelled:
+                    if not view.selected(
+                        image, rect, advance=True
+                    ) or not np.array_equal(
+                        view.page(image, stabilize=True), self.core.previous
+                    ):
+                        raise Unreadable(
+                            "После отмены редактора лист или фокус изменился."
+                        )
+                    self.cancelled = False
+                    self.recoveries += 1
+                    return Command("refocus", replace(edit, rect=view.screen(rect)))
                 if not view.selected(image, rect, advance=self.core.phase == "typed"):
+                    if (
+                        self.core.phase == "clicked"
+                        and self.core.retried
+                        and not self.recoveries
+                        and view.editor_below(image, rect, self.core.previous)
+                    ):
+                        self.cancelled = True
+                        return Command("cancel")
                     raise Unreadable("Не видна рамка выбранной ячейки.")
             event = self.core.next(view.page(image, stabilize=True))
         except Unreadable:

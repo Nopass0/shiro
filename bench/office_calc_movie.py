@@ -87,8 +87,12 @@ def replay(folder, planner, task, result):
         if action.edit is not None:
             edit = action.edit
             decision.update(header=edit.header, rect=list(edit.rect))
-            if action.kind == "click":
-                x, y = edit.center()
+            if action.kind in ("click", "refocus"):
+                x, y = (
+                    actor.click_point(action)
+                    if result.get("retry_geometry") == "quarter"
+                    else edit.center()
+                )
                 decision.update(x=x, y=y)
             elif action.kind == "type":
                 number = edit.value
@@ -116,6 +120,20 @@ def describe(result, commands, i, edit):
     cmd = commands[i]
     kind = cmd["action"]
     previous = commands[i - 1] if i else {}
+    if kind == "cancel":
+        return (
+            "Отмена ввода",
+            "Вижу каретку в пустой строке ниже. Нажимаю Escape и проверяю лист.",
+            CORAL,
+            31,
+        )
+    if kind == "refocus":
+        return (
+            "Возврат к итогу",
+            "После отмены лист не изменился. Выбираю другую точку в ячейке итога.",
+            CORAL,
+            29,
+        )
     if kind == "click":
         if previous.get("typed") != previous.get("value"):
             return (

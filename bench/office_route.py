@@ -160,6 +160,8 @@ def calc_result(app, planner, handoff, folder, captured):
         "scale": handoff.scale,
         "transport": "window" if native else "kit",
     }
+    if native:
+        trace["retry_geometry"] = "quarter"
     log(folder / "Действия.json", trace)
     require(
         agent.phase == "done" and agent.corrections == 1 and injected,

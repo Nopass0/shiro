@@ -215,6 +215,11 @@ class Window(Calc):
         super().type(number)
         self.dirty = True
 
+    def cancel(self):
+        if not self.dirty:
+            raise ValueError("Нет предыдущего ввода.")
+        self.accept("cancel")
+
     def settled(self, previous, *, timeout=2.0, interval=0.012):
         return super().settled(previous, timeout=timeout, interval=interval)
 

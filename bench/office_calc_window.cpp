@@ -260,6 +260,16 @@ public:
         dirty = true;
         Sleep(170);
     }
+    void cancel() {
+        // Только после неверного входа в режим редактирования. Повторный
+        // выбор возможен, только если кадр после Escape совпал с исходным.
+        require(clicked && dirty, "cancel outside retry");
+        const LPARAM code = 1 | (MapVirtualKeyW(VK_ESCAPE, MAPVK_VK_TO_VSC) << 16);
+        send(WM_KEYDOWN, VK_ESCAPE, code);
+        send(WM_KEYUP, VK_ESCAPE, code | 0xc0000000UL);
+        clicked = false;
+        Sleep(120);
+    }
     void save() {
         require(dirty && !clicked, "unchanged");
         // F3 назначена команде «Сохранить» только во временном профиле.
@@ -315,6 +325,9 @@ int wmain(int argc, wchar_t **argv) {
                     require(bool(input >> digits), "type");
                     end(input);
                     window->type(digits);
+                } else if (command == "cancel") {
+                    end(input);
+                    window->cancel();
                 } else if (command == "save") {
                     end(input);
                     window->save();
