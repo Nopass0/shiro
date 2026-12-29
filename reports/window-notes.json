@@ -1,0 +1,290 @@
+{
+  "scope": "Window row preview on three unedited Wine 12.0-rc2 client captures for each of Notepad and WordPad. The same 64 synthetic keys across both editors, four family words absent in editor development data. No UI tree, no direct OS actions, per-query reset. All six frames remain in data/window-row.",
+  "scored_call": "shira.watch.Watch.locate(frame, 1, command, hint=True) from bench.window_notes. Frame already decoded. Query passes actual privacy scan. CPU pinned to one shared EPYC 9V74 thread.",
+  "metrics": "Hit if returned box contains x=54 and the known line center. Decline if a modified word, modified number, absent or cropped line gets no answer. No active click allowed. Repeated layouts, terms and two views per editor are dependent.",
+  "baseline_revision": "24168376381397235597b29fa21918a39a03ec3b",
+  "candidate_revision": "bb2d8f2dd22916d4e3e1af4a38e70310d9b29f54",
+  "baseline_module_sha256": "09da10a1518976f22178749b2a8aefa17aaa32808663dd4313660b4deab52aa5",
+  "candidate_module_sha256": "d8361102ac3d5d0c4913813049a21e8dc09d37a2360f4d58e91d53f9df22e764",
+  "development": {
+    "source": "Two different synthetic documents in both editors, per-query row reader with common first pass on each image. Used in choosing additional verification scales. Excluded from final test.",
+    "baseline": {
+      "hit": 133,
+      "present": 256,
+      "wrong_absent": 0,
+      "absent": 512
+    },
+    "candidate": {
+      "hit": 247,
+      "present": 256,
+      "wrong_absent": 0,
+      "absent": 512
+    }
+  },
+  "check_original_two_views": {
+    "note": "Initially scored all 64 records as visible although the 64th was offscreen in Notepad and cropped in WordPad. Both methods declined it. Retained this run separately, then captured both applications one wheel step further. No OCR or code changes.",
+    "baseline": {
+      "document_sha256": "4972c69e038be016333ed180cf6eef15c888663125ce4726fb72839d34a7a5fc",
+      "frames": {
+        "notepad-fresh.png": "335ba8478b9ffdb44bb81f973a4faff14c267cd339fb5870b7696606eaa19d18",
+        "notepad-fresh-1.png": "1ea90f341034d74590fe83ca9c7b60bb5141a887e1a27e60f58629afca1c0ce2",
+        "wordpad-fresh.png": "6b9e274803aa550e4f6c3514d5a8279ffd0c675d1c125ed303762ff6ecc6b2c5",
+        "wordpad-fresh-1.png": "12796c7b5716b2c320104fef46eb198b8b778b5f9240d014de06d91bce3db63b"
+      },
+      "notepad": {
+        "present": {
+          "hit": 63,
+          "miss": 1
+        },
+        "digit": {
+          "decline": 64
+        },
+        "letter": {
+          "decline": 64
+        },
+        "wall_ms_p50_p95": [
+          114.26,
+          274.65
+        ]
+      },
+      "wordpad": {
+        "present": {
+          "hit": 44,
+          "miss": 20
+        },
+        "digit": {
+          "decline": 64
+        },
+        "letter": {
+          "decline": 64
+        },
+        "wall_ms_p50_p95": [
+          438.28,
+          863.42
+        ]
+      }
+    },
+    "candidate": {
+      "document_sha256": "4972c69e038be016333ed180cf6eef15c888663125ce4726fb72839d34a7a5fc",
+      "frames": {
+        "notepad-fresh.png": "335ba8478b9ffdb44bb81f973a4faff14c267cd339fb5870b7696606eaa19d18",
+        "notepad-fresh-1.png": "1ea90f341034d74590fe83ca9c7b60bb5141a887e1a27e60f58629afca1c0ce2",
+        "wordpad-fresh.png": "6b9e274803aa550e4f6c3514d5a8279ffd0c675d1c125ed303762ff6ecc6b2c5",
+        "wordpad-fresh-1.png": "12796c7b5716b2c320104fef46eb198b8b778b5f9240d014de06d91bce3db63b"
+      },
+      "notepad": {
+        "present": {
+          "hit": 63,
+          "miss": 1
+        },
+        "digit": {
+          "decline": 64
+        },
+        "letter": {
+          "decline": 64
+        },
+        "wall_ms_p50_p95": [
+          133.51,
+          203.51
+        ]
+      },
+      "wordpad": {
+        "present": {
+          "hit": 62,
+          "miss": 2
+        },
+        "digit": {
+          "decline": 64
+        },
+        "letter": {
+          "decline": 64
+        },
+        "wall_ms_p50_p95": [
+          173.11,
+          241.02
+        ]
+      }
+    }
+  },
+  "three_views": {
+    "baseline": {
+      "document_sha256": "4972c69e038be016333ed180cf6eef15c888663125ce4726fb72839d34a7a5fc",
+      "frames": {
+        "notepad-fresh.png": "335ba8478b9ffdb44bb81f973a4faff14c267cd339fb5870b7696606eaa19d18",
+        "notepad-fresh-1.png": "1ea90f341034d74590fe83ca9c7b60bb5141a887e1a27e60f58629afca1c0ce2",
+        "notepad-fresh-2.png": "f697cf4f631ea3e4ca115bc7290c32adc5a133de001baaad44055cffbcef796c",
+        "wordpad-fresh.png": "6b9e274803aa550e4f6c3514d5a8279ffd0c675d1c125ed303762ff6ecc6b2c5",
+        "wordpad-fresh-1.png": "12796c7b5716b2c320104fef46eb198b8b778b5f9240d014de06d91bce3db63b",
+        "wordpad-fresh-2.png": "d3e45d863530f0f2387ba9b3f6df82e6c431ecbb68fbe92b4ea75e27a2f00c7c"
+      },
+      "notepad": {
+        "present": {
+          "hit": 64
+        },
+        "digit": {
+          "decline": 64
+        },
+        "letter": {
+          "decline": 64
+        },
+        "edge": {
+          "decline": 1
+        },
+        "wall_ms_p50_p95": [
+          111.82,
+          308.91
+        ]
+      },
+      "wordpad": {
+        "present": {
+          "hit": 44,
+          "miss": 20
+        },
+        "digit": {
+          "decline": 64
+        },
+        "letter": {
+          "decline": 64
+        },
+        "edge": {
+          "decline": 1
+        },
+        "wall_ms_p50_p95": [
+          163.19,
+          248.15
+        ]
+      }
+    },
+    "candidate": {
+      "document_sha256": "4972c69e038be016333ed180cf6eef15c888663125ce4726fb72839d34a7a5fc",
+      "frames": {
+        "notepad-fresh.png": "335ba8478b9ffdb44bb81f973a4faff14c267cd339fb5870b7696606eaa19d18",
+        "notepad-fresh-1.png": "1ea90f341034d74590fe83ca9c7b60bb5141a887e1a27e60f58629afca1c0ce2",
+        "notepad-fresh-2.png": "f697cf4f631ea3e4ca115bc7290c32adc5a133de001baaad44055cffbcef796c",
+        "wordpad-fresh.png": "6b9e274803aa550e4f6c3514d5a8279ffd0c675d1c125ed303762ff6ecc6b2c5",
+        "wordpad-fresh-1.png": "12796c7b5716b2c320104fef46eb198b8b778b5f9240d014de06d91bce3db63b",
+        "wordpad-fresh-2.png": "d3e45d863530f0f2387ba9b3f6df82e6c431ecbb68fbe92b4ea75e27a2f00c7c"
+      },
+      "notepad": {
+        "present": {
+          "hit": 64
+        },
+        "digit": {
+          "decline": 64
+        },
+        "letter": {
+          "decline": 64
+        },
+        "edge": {
+          "decline": 1
+        },
+        "wall_ms_p50_p95": [
+          130.84,
+          348.02
+        ]
+      },
+      "wordpad": {
+        "present": {
+          "hit": 63,
+          "miss": 1
+        },
+        "digit": {
+          "decline": 64
+        },
+        "letter": {
+          "decline": 64
+        },
+        "edge": {
+          "decline": 1
+        },
+        "wall_ms_p50_p95": [
+          168.1,
+          534.59
+        ]
+      }
+    }
+  },
+  "same_dense_regression": {
+    "scope": "Same 369 pairs as reports/window-row.json. Watch.locate.",
+    "hit": 70,
+    "present": 70,
+    "wrong_absent": 0,
+    "absent": 299
+  },
+  "gui_demo": {
+    "mode": "Wine, Shiro.exe, WordPad, ephemeral synthetic document. External test driver supplies wheel and key events. Row preview only. Capture and rendering included on observed frames. No microphone or speech. Video is uncut.",
+    "executable_sha256": "51fee11474f9ba97c36140b98b11880ad92fcff044c76fe445d119cf9b890ebd",
+    "baseline_inventory_sha256": "2101ac898c344ba194825184b2e7334379b7cb57cfdd3167ac005b624b5762cc",
+    "candidate_inventory_sha256": "bf3daed2c380de742d9607198165c9517afdd28671750ab5753b832f3401c8f6",
+    "observations": [
+      "187 shows same target client pixels before and after. No hint before, correct hint after at Invoice 67056.",
+      "188 shows refusal on clipped line then hint after one wheel step and F10 veto. 156 frames, 19.75 s, 2000x896, F9 stops the feed.",
+      "189 shows missed target Номер 7469 while it is readable."
+    ],
+    "local_demo_sha256": {
+      "187-wordpad-before.png": "1370f1d9928bc56bc765f0c8cd0a463523573c6e78a710cb7433b52d66230e3a",
+      "187-wordpad-found.png": "29700b8945ec5cd9ffc9782cd9faf4d162888d8d0a3e885a41e24248aa3949e4",
+      "188-wordpad-clipped.png": "b738fd77abf0f2d248653e44ddf94ab815fd6a3039170b855e235d892d6d0962",
+      "188-wordpad-preview.png": "af8affaf799b1d87d795e922a6c7b1134d53a895e3c94261892478db044fa395",
+      "188-wordpad-scroll.mp4": "839538726ab96c7a471f5052fd9590fd6c75d95a1dc31305514ad089d71d82f1",
+      "189-wordpad-miss.png": "bd75ca632cf3f3ce9c01d222bc4647296a843d57383cbb0cb07062fd4718f995"
+    }
+  },
+  "duplicate_regression": {
+    "revision": "926b16a9bc5b422159c721286435fc02893eabcf",
+    "tiny_text": {
+      "document_sha256": "4972c69e038be016333ed180cf6eef15c888663125ce4726fb72839d34a7a5fc",
+      "frames": {
+        "notepad-fresh.png": "335ba8478b9ffdb44bb81f973a4faff14c267cd339fb5870b7696606eaa19d18",
+        "notepad-fresh-1.png": "1ea90f341034d74590fe83ca9c7b60bb5141a887e1a27e60f58629afca1c0ce2",
+        "notepad-fresh-2.png": "f697cf4f631ea3e4ca115bc7290c32adc5a133de001baaad44055cffbcef796c",
+        "wordpad-fresh.png": "6b9e274803aa550e4f6c3514d5a8279ffd0c675d1c125ed303762ff6ecc6b2c5",
+        "wordpad-fresh-1.png": "12796c7b5716b2c320104fef46eb198b8b778b5f9240d014de06d91bce3db63b",
+        "wordpad-fresh-2.png": "d3e45d863530f0f2387ba9b3f6df82e6c431ecbb68fbe92b4ea75e27a2f00c7c"
+      },
+      "notepad": {
+        "present": {
+          "hit": 64
+        },
+        "digit": {
+          "decline": 64
+        },
+        "letter": {
+          "decline": 64
+        },
+        "edge": {
+          "decline": 1
+        },
+        "wall_ms_p50_p95": [
+          125.77,
+          347.74
+        ]
+      },
+      "wordpad": {
+        "present": {
+          "hit": 63,
+          "miss": 1
+        },
+        "digit": {
+          "decline": 64
+        },
+        "letter": {
+          "decline": 64
+        },
+        "edge": {
+          "decline": 1
+        },
+        "wall_ms_p50_p95": [
+          175.63,
+          1046.54
+        ]
+      }
+    },
+    "dense": {
+      "hit": 70,
+      "present": 70,
+      "wrong_absent": 0,
+      "absent": 299
+    }
+  }
+}

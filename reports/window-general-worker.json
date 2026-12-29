@@ -1,0 +1,391 @@
+{
+  "scope": "Replay of previously evaluated Windows screenshots, English prompts. Packaged read-only Python worker, offline. No OS clicks, focus, title, capture, rendering, or desktop access required.",
+  "protocol": "One stream per instruction. RGB24. Advisory center, half-open reference. Geometry assumes entire frame is the client. Invalid requests and protected targets are abstentions. Time starts immediately before packet write and ends on response. No image encoding.",
+  "mode": {
+    "op": "watch",
+    "hint": true,
+    "repeat": true,
+    "stream": "new",
+    "persistent": false,
+    "transport": "rgb"
+  },
+  "environment": {
+    "host": "Linux x86_64, Wine 12.0-rc2, AMD EPYC 9V74, one logical CPU shared, timings illustrative",
+    "worker_revision": "24168376381397235597b29fa21918a39a03ec3b",
+    "package_inventory_sha256": "2101ac898c344ba194825184b2e7334379b7cb57cfdd3167ac005b624b5762cc",
+    "window_point_sha256": "f08e5bc55364c4092d5e746d0bc2b6d4d3ab0524d5104dfb6b9d1880cf98b67c"
+  },
+  "source": {
+    "screenspot": "https://huggingface.co/datasets/OS-Copilot/ScreenSpot-v2/tree/5efbb1f1b5463a575f2eb7bc30fe29e49c15f93c",
+    "windesk": "https://huggingface.co/datasets/Zbao/WinDeskGround_windows/tree/06f0991d1be2fca852d1be6e390a8688ac7d176d"
+  },
+  "screenspot": {
+    "frames": 131,
+    "all": {
+      "n": 159,
+      "hit": 43,
+      "wrong": 3,
+      "abstain": 113,
+      "abstain_reason": {
+        "no_match": 105,
+        "protected": 8
+      },
+      "coverage": 0.28931,
+      "conditional_accuracy": 0.93478,
+      "all_hit_ratio": 0.27044,
+      "roundtrip_ms_p50_p95": [
+        373.59,
+        847.7
+      ],
+      "worker_ms_p50_p95": [
+        339.0,
+        796.2
+      ]
+    },
+    "by_group": {
+      "icon": {
+        "n": 63,
+        "hit": 10,
+        "wrong": 2,
+        "abstain": 51,
+        "abstain_reason": {
+          "no_match": 48,
+          "protected": 3
+        },
+        "coverage": 0.19048,
+        "conditional_accuracy": 0.83333,
+        "all_hit_ratio": 0.15873,
+        "roundtrip_ms_p50_p95": [
+          308.22,
+          784.78
+        ],
+        "worker_ms_p50_p95": [
+          289.0,
+          729.3
+        ]
+      },
+      "text": {
+        "n": 96,
+        "hit": 33,
+        "wrong": 1,
+        "abstain": 62,
+        "abstain_reason": {
+          "no_match": 57,
+          "protected": 5
+        },
+        "coverage": 0.35417,
+        "conditional_accuracy": 0.97059,
+        "all_hit_ratio": 0.34375,
+        "roundtrip_ms_p50_p95": [
+          474.52,
+          977.94
+        ],
+        "worker_ms_p50_p95": [
+          439.5,
+          892.5
+        ]
+      }
+    },
+    "monochrome_frames": 0
+  },
+  "windesk": {
+    "frames": 216,
+    "all": {
+      "n": 599,
+      "hit": 317,
+      "wrong": 14,
+      "abstain": 268,
+      "abstain_reason": {
+        "no_match": 220,
+        "invalid": 9,
+        "protected": 39
+      },
+      "coverage": 0.55259,
+      "conditional_accuracy": 0.9577,
+      "all_hit_ratio": 0.52922,
+      "roundtrip_ms_p50_p95": [
+        766.76,
+        2237.42
+      ],
+      "worker_ms_p50_p95": [
+        712.5,
+        2197.6
+      ]
+    },
+    "by_group": {
+      "Communication": {
+        "n": 218,
+        "hit": 121,
+        "wrong": 4,
+        "abstain": 93,
+        "abstain_reason": {
+          "no_match": 82,
+          "invalid": 3,
+          "protected": 8
+        },
+        "coverage": 0.57339,
+        "conditional_accuracy": 0.968,
+        "all_hit_ratio": 0.55505,
+        "roundtrip_ms_p50_p95": [
+          818.6,
+          2588.95
+        ],
+        "worker_ms_p50_p95": [
+          788.0,
+          2378.1
+        ]
+      },
+      "File&System_Utilitiess": {
+        "n": 381,
+        "hit": 196,
+        "wrong": 10,
+        "abstain": 175,
+        "abstain_reason": {
+          "no_match": 138,
+          "protected": 31,
+          "invalid": 6
+        },
+        "coverage": 0.54068,
+        "conditional_accuracy": 0.95146,
+        "all_hit_ratio": 0.51444,
+        "roundtrip_ms_p50_p95": [
+          685.99,
+          2058.2
+        ],
+        "worker_ms_p50_p95": [
+          636.0,
+          1956.3
+        ]
+      }
+    },
+    "monochrome_frames": 0
+  },
+  "screenspot_repeat": {
+    "frames": 131,
+    "all": {
+      "n": 159,
+      "hit": 43,
+      "wrong": 3,
+      "abstain": 113,
+      "abstain_reason": {
+        "no_match": 105,
+        "protected": 8
+      },
+      "coverage": 0.28931,
+      "conditional_accuracy": 0.93478,
+      "all_hit_ratio": 0.27044,
+      "roundtrip_ms_p50_p95": [
+        368.73,
+        2138.96
+      ],
+      "worker_ms_p50_p95": [
+        340.0,
+        2065.4
+      ]
+    },
+    "by_group": {
+      "icon": {
+        "n": 63,
+        "hit": 10,
+        "wrong": 2,
+        "abstain": 51,
+        "abstain_reason": {
+          "no_match": 48,
+          "protected": 3
+        },
+        "coverage": 0.19048,
+        "conditional_accuracy": 0.83333,
+        "all_hit_ratio": 0.15873,
+        "roundtrip_ms_p50_p95": [
+          310.66,
+          1571.21
+        ],
+        "worker_ms_p50_p95": [
+          290.0,
+          1533.7
+        ]
+      },
+      "text": {
+        "n": 96,
+        "hit": 33,
+        "wrong": 1,
+        "abstain": 62,
+        "abstain_reason": {
+          "no_match": 57,
+          "protected": 5
+        },
+        "coverage": 0.35417,
+        "conditional_accuracy": 0.97059,
+        "all_hit_ratio": 0.34375,
+        "roundtrip_ms_p50_p95": [
+          430.51,
+          2212.97
+        ],
+        "worker_ms_p50_p95": [
+          407.0,
+          2118.25
+        ]
+      }
+    },
+    "monochrome_frames": 0,
+    "second_pass": {
+      "text_no_match": {
+        "other_first": 25,
+        "correct_first": 32
+      },
+      "icon_no_match": {
+        "other_first": 28,
+        "correct_first": 19,
+        "no_center": 1
+      },
+      "text_wrong": {
+        "other_first": 1
+      },
+      "icon_wrong": {
+        "other_first": 2
+      }
+    }
+  },
+  "diagnostic": "The second pass uses local WindowPoint on nonprotected wrong or no-match cases only. It checks whether the base candidate set has a point in the annotated area and whether its highest-ranking unfiltered point would have been correct. The packaged advisor can use additional controls or vetoes. This is an error taxonomy, not a deployment alternative.",
+  "atlas_rows": {
+    "source": "https://huggingface.co/datasets/OS-Copilot/OS-Atlas-data/tree/e3a4c90c5f6129c25efdaa0671b08a11f7cb8f3f",
+    "scope": "2024-08-27 Windows split. Control names matching the word-plus-number row grammar. Names need not be visible. 43 labels on 41 frames, 8 distinct requests, two pairs of duplicate overlapping boxes. These images are unrelated to the general query evaluation above. Data retained only in private cache.",
+    "protocol": "21 frames resized via INTER_AREA inside a 2,073,600-pixel budget. Per-frame stream with explicit row hint. The initial pass kept the final label per frame. Overlap of both labels is required on the repeat. One of the two repeated names got a proposal, its center met both labels under both versions.",
+    "initial_revision": "bb2d8f2dd22916d4e3e1af4a38e70310d9b29f54",
+    "initial_inventory_sha256": "bf3daed2c380de742d9607198165c9517afdd28671750ab5753b832f3401c8f6",
+    "initial_wine": {
+      "frames": 41,
+      "all": {
+        "n": 41,
+        "hit": 3,
+        "wrong": 1,
+        "abstain": 37,
+        "abstain_reason": {
+          "no_match": 37
+        },
+        "coverage": 0.09756,
+        "conditional_accuracy": 0.75,
+        "all_hit_ratio": 0.07317,
+        "roundtrip_ms_p50_p95": [
+          476.54,
+          1141.19
+        ],
+        "worker_ms_p50_p95": [
+          423.0,
+          997.0
+        ]
+      },
+      "by_group": {
+        "other": {
+          "n": 19,
+          "hit": 3,
+          "wrong": 1,
+          "abstain": 15,
+          "abstain_reason": {
+            "no_match": 15
+          },
+          "coverage": 0.21053,
+          "conditional_accuracy": 0.75,
+          "all_hit_ratio": 0.15789,
+          "roundtrip_ms_p50_p95": [
+            468.79,
+            1290.89
+          ],
+          "worker_ms_p50_p95": [
+            399.0,
+            1086.3
+          ]
+        },
+        "square": {
+          "n": 22,
+          "hit": 0,
+          "wrong": 0,
+          "abstain": 22,
+          "abstain_reason": {
+            "no_match": 22
+          },
+          "coverage": 0.0,
+          "conditional_accuracy": null,
+          "all_hit_ratio": 0.0,
+          "roundtrip_ms_p50_p95": [
+            512.56,
+            1067.83
+          ],
+          "worker_ms_p50_p95": [
+            449.0,
+            919.35
+          ]
+        }
+      },
+      "monochrome_frames": 0
+    },
+    "repeat_revision": "926b16a9bc5b422159c721286435fc02893eabcf",
+    "repeat_linux": {
+      "frames": 41,
+      "all": {
+        "n": 41,
+        "hit": 3,
+        "wrong": 0,
+        "abstain": 38,
+        "abstain_reason": {
+          "no_match": 38
+        },
+        "coverage": 0.07317,
+        "conditional_accuracy": 1.0,
+        "all_hit_ratio": 0.07317,
+        "roundtrip_ms_p50_p95": [
+          286.86,
+          1288.62
+        ],
+        "worker_ms_p50_p95": [
+          226.0,
+          904.0
+        ]
+      },
+      "by_group": {
+        "other": {
+          "n": 19,
+          "hit": 3,
+          "wrong": 0,
+          "abstain": 16,
+          "abstain_reason": {
+            "no_match": 16
+          },
+          "coverage": 0.15789,
+          "conditional_accuracy": 1.0,
+          "all_hit_ratio": 0.15789,
+          "roundtrip_ms_p50_p95": [
+            289.14,
+            1038.95
+          ],
+          "worker_ms_p50_p95": [
+            240.0,
+            700.6
+          ]
+        },
+        "square": {
+          "n": 22,
+          "hit": 0,
+          "wrong": 0,
+          "abstain": 22,
+          "abstain_reason": {
+            "no_match": 22
+          },
+          "coverage": 0.0,
+          "conditional_accuracy": null,
+          "all_hit_ratio": 0.0,
+          "roundtrip_ms_p50_p95": [
+            266.7,
+            1261.08
+          ],
+          "worker_ms_p50_p95": [
+            211.5,
+            1165.25
+          ]
+        }
+      },
+      "monochrome_frames": 0
+    },
+    "observation": "Two separated exact readings became one after a higher-scoring non-exact crop suppressed the other. The original hit was 266.56 px outside the wanted range horizontally. With duplicate checks before overlap removal the response changes to abstain. Verified in a paired local Linux pass at 3/1/37 and 3/0/38. Diagnostic correction on the same data, no new held-out claim."
+  }
+}
