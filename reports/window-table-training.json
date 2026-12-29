@@ -1,0 +1,161 @@
+{
+  "model": "table-ctc-1",
+  "seed": 108536,
+  "batch": 32,
+  "steps": 1400,
+  "lr": 9e-05,
+  "optimizer": "ShiraStep",
+  "native": {
+    "train": 8388,
+    "validation": 2972,
+    "sha256": "3508b1e437acca287068ce951902ff51163855f4f49322d73324ffaeaef990fe"
+  },
+  "qa_sha256": "e70126804df63e2b1aa14160c2f599eedae4ce060def7328e155ac95ce2293ad",
+  "fonts": {
+    "liberation/LiberationSerif-Regular.ttf": "9caef765d2e891c10dd73658894f01e660fe0c1c83e0bda7d6edf561d8f623d4",
+    "liberation/LiberationSans-Regular.ttf": "bade59d822652f76e6941aa87b40a87c13d1cc70db98ededb5011127efafd1d3",
+    "liberation/LiberationMono-Regular.ttf": "5883330d94debd992952cd8f0571b225f478c2d797d3f36c7521b0a5c9bde0f2",
+    "liberation/LiberationSerif-Bold.ttf": "443a4dbd694b6e4689925947b456e0532e10b19c90fa32eb39ea6c2cd9db9ebd",
+    "liberation/LiberationSans-Bold.ttf": "1b5f2da6f4cadce4c05b9ecebe3a6fcd374eb95ae443605e799f4c3287978939",
+    "dejavu/DejaVuSans.ttf": "57f73e11f51999432bf7ab22ce55b6f945d5eca1bf824404cfa9ec2e3718c84e",
+    "dejavu/DejaVuSerif.ttf": "8cb29f7db250ebb2551a6ce2c1e0bfd5a0eb520e9e233370db0493e82e1f36f7",
+    "dejavu/DejaVuSans-Bold.ttf": "a4c5bc453ca281d90ea079e596da7ae0dfeb5777497c29ec254e76d97ff6f890",
+    "open-sans/OpenSans-Regular.ttf": "e64e508b2aa2880f907e470c4550980ec4c0694d103a43f36150ac3f93189bee",
+    "open-sans/OpenSans-Bold.ttf": "5894a3649b213cf5b2d673b6e7a871815fd1d120fa68a463592f27db14eae323"
+  },
+  "initial_sha256": "8a68138dd75c537be6d65a016659e6d198c25b0e674bf94b56b28552fc8ab4f3",
+  "parameters": 200184,
+  "transfer_error": 3.4332275390625e-05,
+  "validation": [
+    {
+      "step": 0,
+      "native": 637,
+      "n": 768,
+      "generated": 668,
+      "m": 768
+    },
+    {
+      "step": 50,
+      "native": 687,
+      "n": 768,
+      "generated": 726,
+      "m": 768,
+      "batch_loss": 0.014341
+    },
+    {
+      "step": 100,
+      "native": 707,
+      "n": 768,
+      "generated": 731,
+      "m": 768,
+      "batch_loss": 0.020239
+    },
+    {
+      "step": 200,
+      "native": 726,
+      "n": 768,
+      "generated": 734,
+      "m": 768,
+      "batch_loss": 0.017665
+    },
+    {
+      "step": 300,
+      "native": 736,
+      "n": 768,
+      "generated": 731,
+      "m": 768,
+      "batch_loss": 0.011867
+    },
+    {
+      "step": 400,
+      "native": 737,
+      "n": 768,
+      "generated": 736,
+      "m": 768,
+      "batch_loss": 0.005323
+    },
+    {
+      "step": 500,
+      "native": 747,
+      "n": 768,
+      "generated": 740,
+      "m": 768,
+      "batch_loss": 0.004225
+    },
+    {
+      "step": 600,
+      "native": 745,
+      "n": 768,
+      "generated": 732,
+      "m": 768,
+      "batch_loss": 0.003376
+    },
+    {
+      "step": 700,
+      "native": 750,
+      "n": 768,
+      "generated": 740,
+      "m": 768,
+      "batch_loss": 0.009072
+    },
+    {
+      "step": 800,
+      "native": 747,
+      "n": 768,
+      "generated": 740,
+      "m": 768,
+      "batch_loss": 0.00836
+    },
+    {
+      "step": 900,
+      "native": 752,
+      "n": 768,
+      "generated": 740,
+      "m": 768,
+      "batch_loss": 0.080319
+    },
+    {
+      "step": 1000,
+      "native": 750,
+      "n": 768,
+      "generated": 742,
+      "m": 768,
+      "batch_loss": 0.008199
+    },
+    {
+      "step": 1100,
+      "native": 753,
+      "n": 768,
+      "generated": 740,
+      "m": 768,
+      "batch_loss": 0.313112
+    },
+    {
+      "step": 1200,
+      "native": 752,
+      "n": 768,
+      "generated": 740,
+      "m": 768,
+      "batch_loss": 0.033898
+    },
+    {
+      "step": 1300,
+      "native": 750,
+      "n": 768,
+      "generated": 744,
+      "m": 768,
+      "batch_loss": 0.007097
+    },
+    {
+      "step": 1400,
+      "native": 755,
+      "n": 768,
+      "generated": 737,
+      "m": 768,
+      "batch_loss": 0.006972
+    }
+  ],
+  "best_step": 1300,
+  "max_export_error": 6.198883056640625e-05,
+  "sha256": "052b249a5e437c92342d868149fa6eb997cdb008281c6f128f7b25a05131128b"
+}
