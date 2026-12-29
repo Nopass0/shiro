@@ -230,9 +230,11 @@ impl App {
             ..State::default()
         };
         let mut page = Page::Chat;
+        let mut slalom = false;
 
         for arg in std::env::args().skip(1) {
             if let Some(v) = arg.strip_prefix("--page=") {
+                slalom = v == "slalom";
                 page = match v {
                     "voice" => Page::Voice,
                     "desk" => Page::Desk,
@@ -243,7 +245,7 @@ impl App {
                     "camera" => Page::Camera,
                     "reflex" => Page::Reflex,
                     "arc" => Page::Arc,
-                    "islands" => Page::Islands,
+                    "islands" | "slalom" => Page::Islands,
                     _ => Page::Chat,
                 };
             }
@@ -276,7 +278,11 @@ impl App {
             chess: Default::default(),
             reflex: Default::default(),
             arc: Default::default(),
-            voxel: Default::default(),
+            voxel: if slalom {
+                voxel::Voxel::at_slalom()
+            } else {
+                Default::default()
+            },
             root,
             worker,
             engine,

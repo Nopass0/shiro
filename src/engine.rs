@@ -320,6 +320,7 @@ impl App {
         });
         if !demo
             && (voxel::Voxel::bridge_request(q)
+                || voxel::Voxel::slalom_request(q)
                 || matches!(
                     key.as_str(),
                     "световые острова"

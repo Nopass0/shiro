@@ -12,12 +12,18 @@ mod crossing;
 #[cfg(test)]
 #[path = "voxel/experience.rs"]
 mod experience;
+#[path = "voxel/motion.rs"]
+mod motion;
 #[path = "voxel/pilot.rs"]
 mod pilot;
 #[path = "voxel/render.rs"]
 mod render;
 #[path = "voxel/scene.rs"]
 mod scene;
+#[path = "voxel/slalom.rs"]
+mod slalom;
+#[path = "voxel/slalom_ui.rs"]
+mod slalom_ui;
 #[path = "voxel/vision.rs"]
 mod vision;
 
@@ -41,9 +47,32 @@ pub struct Voxel {
     flight: Option<Box<Flight>>,
     crossing: Option<Box<crossing::Challenge>>,
     bridge: bool,
+    track: Option<Box<slalom_ui::Arena>>,
+    race: bool,
 }
 
 impl Voxel {
+    pub fn at_slalom() -> Self {
+        Self {
+            race: true,
+            ..Self::default()
+        }
+    }
+    pub fn slalom_request(text: &str) -> bool {
+        slalom_ui::Arena::requested(text)
+    }
+    fn arena(&mut self) -> &mut slalom_ui::Arena {
+        self.track
+            .get_or_insert_with(|| Box::new(slalom_ui::Arena::new(777100)))
+    }
+    fn select_race(&mut self) {
+        if !self.race {
+            self.stop();
+            self.bridge = false;
+            self.race = true;
+        }
+    }
+
     /// Accept positive game commands only. A mention in chat should not switch modes.
     pub fn bridge_request(text: &str) -> bool {
         let normalized = text.to_lowercase().replace('ё', "е");
@@ -102,8 +131,9 @@ impl Voxel {
             .get_or_insert_with(|| Box::new(crossing::Challenge::new(START)))
     }
     fn select_bridge(&mut self, bridge: bool) {
-        if bridge != self.bridge {
+        if self.race || bridge != self.bridge {
             self.stop();
+            self.race = false;
             self.bridge = bridge;
         }
     }
@@ -112,12 +142,18 @@ impl Voxel {
             .get_or_insert_with(|| Box::new(Flight::new(START)))
     }
     pub fn active(&self) -> bool {
+        if self.race {
+            return self.track.as_ref().is_some_and(|t| t.active);
+        }
         if self.bridge {
             return self.crossing.as_ref().is_some_and(|c| c.running);
         }
         self.flight.as_ref().is_some_and(|f| f.running)
     }
     pub fn brief(&self) -> [u32; 4] {
+        if self.race {
+            return self.track.as_ref().map_or([0; 4], |t| t.brief());
+        }
         if self.bridge {
             return self.crossing.as_ref().map_or([0; 4], |c| c.brief());
         }
@@ -131,12 +167,21 @@ impl Voxel {
         })
     }
     pub fn take_event(&mut self) -> Option<String> {
+        if self.race {
+            return self.track.as_mut()?.event.take();
+        }
         if self.bridge {
             return self.crossing.as_mut()?.event.take();
         }
         self.flight.as_mut()?.event.take()
     }
     pub fn status(&self) -> String {
+        if self.race {
+            return self
+                .track
+                .as_ref()
+                .map_or_else(|| "Слалом. Забег ещё не начался.".into(), |t| t.status());
+        }
         if self.bridge {
             return self.crossing.as_ref().map_or_else(
                 || "Мост к маяку. Игра ещё не началась.".into(),
@@ -184,7 +229,9 @@ impl Voxel {
         let request = Self::bridge_request(&words);
         if request {
             self.select_bridge(true);
-        } else if self.bridge
+        } else if Self::slalom_request(&words) {
+            self.select_race();
+        } else if (self.bridge || self.race)
             && !pause_requested(&words)
             && !words.split_whitespace().any(|w| w == "не")
             && [
@@ -201,12 +248,21 @@ impl Voxel {
         {
             self.select_bridge(false);
         }
+        if self.race {
+            return self.arena().command(&words);
+        }
         if self.bridge {
             return self.challenge().command(&words, request);
         }
         self.flight().command(&words)
     }
     pub fn stop(&mut self) {
+        if self.race {
+            if let Some(t) = self.track.as_mut() {
+                t.pause();
+            }
+            return;
+        }
         if self.bridge {
             if let Some(c) = self.crossing.as_mut() {
                 c.pause();
@@ -218,12 +274,21 @@ impl Voxel {
         }
     }
     pub fn ui(&mut self, ui: &mut Ui) -> Option<String> {
-        let mut choice = self.bridge;
+        let mut choice = if self.race {
+            2
+        } else {
+            usize::from(self.bridge)
+        };
         ui.horizontal_wrapped(|ui| {
-            ui.selectable_value(&mut choice, false, "Полёт");
-            ui.selectable_value(&mut choice, true, "Мост к маяку");
+            ui.selectable_value(&mut choice, 0, "Полёт");
+            ui.selectable_value(&mut choice, 1, "Мост к маяку");
+            ui.selectable_value(&mut choice, 2, "Слалом");
         });
-        self.select_bridge(choice);
+        if choice == 2 {
+            self.select_race();
+            return self.arena().page(ui);
+        }
+        self.select_bridge(choice == 1);
         if self.bridge {
             self.challenge().page(ui)
         } else {
