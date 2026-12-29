@@ -22,7 +22,7 @@ NARRATION = (
 )
 
 
-def commentary(folder, base, seed):
+def commentary(folder, base, seed, lines=NARRATION):
     from scipy.signal import resample_poly
 
     from shira.hearing import Listener
@@ -32,7 +32,7 @@ def commentary(folder, base, seed):
     voice = DesktopVoice(base, threads=1)
     listener = Listener(base, threads=1, with_events=False)
     log = []
-    for i, (mood, words) in enumerate(NARRATION):
+    for i, (mood, words) in enumerate(lines):
         signal = np.concatenate(list(voice.stream(words, mode=mood, seed=seed + i)))
         clip = folder / f"{i:02}.wav"
         with wave.open(str(clip), "wb") as audio:

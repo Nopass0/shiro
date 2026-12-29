@@ -330,18 +330,18 @@ def draw(episodes, i, pct):
     return base
 
 
-def wav(narration, path):
+def wav(narration, path, lines=NARRATION, scenes=SCENES, sizes=SIZES):
     meta = json.loads((narration / "manifest.json").read_bytes())
     mask = meta["clips"]
-    if len(mask) != len(NARRATION) or meta.get("purpose") != "narration":
+    if len(mask) != len(lines) or meta.get("purpose") != "narration":
         raise ValueError("Нужна запись закадрового голоса")
-    track = np.zeros(sum(SIZES) * RATE // FPS, np.float32)
-    for scene, (*_, i) in enumerate(SCENES):
+    track = np.zeros(sum(sizes) * RATE // FPS, np.float32)
+    for scene, (*_, i) in enumerate(scenes):
         if i is None:
             continue
         entry = mask[i]
         f = narration / f"{i:02}.wav"
-        if (entry["mode"], entry["text"]) != NARRATION[i] or hashlib.sha256(
+        if (entry["mode"], entry["text"]) != lines[i] or hashlib.sha256(
             f.read_bytes()
         ).hexdigest() != entry["sha256"]:
             raise ValueError("Реплика не соответствует исходному тексту")
@@ -355,14 +355,14 @@ def wav(narration, path):
             data = np.frombuffer(source.readframes(source.getnframes()), "<i2").astype(
                 np.float32
             )
-        frames = SIZES[scene] * RATE // FPS
+        frames = sizes[scene] * RATE // FPS
         if len(data) + RATE // 4 > frames:
             raise ValueError("Слишком длинная реплика")
         # Убирать щелчки на стыке с паузами, не менять высоту и скорость.
         fade = np.linspace(0, 1, RATE // 200)
         data[: len(fade)] *= fade
         data[-len(fade) :] *= fade[::-1]
-        start = sum(SIZES[:scene]) * RATE // FPS + min(
+        start = sum(sizes[:scene]) * RATE // FPS + min(
             RATE // 3, (frames - len(data)) // 2
         )
         track[start : start + len(data)] = data
@@ -372,10 +372,10 @@ def wav(narration, path):
         f.writeframes(track.round().astype("<i2").tobytes())
 
 
-def save_video(episodes, narration, prefix):
+def save_video(episodes, narration, prefix, *, audio=wav, sizes=SIZES, render=draw):
     with tempfile.TemporaryDirectory() as tmp:
         voice = Path(tmp) / "voice.wav"
-        wav(narration, voice)
+        audio(narration, voice)
         cmd = [
             "ffmpeg",
             "-nostdin",
@@ -413,9 +413,9 @@ def save_video(episodes, narration, prefix):
             str(prefix.with_suffix(".mp4")),
         ]
         with subprocess.Popen(cmd, stdin=subprocess.PIPE) as proc:
-            for i, n in enumerate(SIZES):
+            for i, n in enumerate(sizes):
                 for j in range(n):
-                    frame = draw(episodes, i, j / n)
+                    frame = render(episodes, i, j / n)
                     proc.stdin.write(frame.tobytes())
             proc.stdin.close()
             if proc.wait() != 0:

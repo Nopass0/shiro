@@ -1,0 +1,94 @@
+{
+  "run": "https://github.com/Nopass0/shiro/actions/runs/52633347696/job/162876957185",
+  "commit": "a75c440",
+  "system": "Windows Server 2025",
+  "independent_replay": "bench.office_folder_verify.inspect vs verified.json, full equality",
+  "cases": {
+    "csv": {
+      "transport": "Win32 WM_PRINTCLIENT",
+      "viewport": [
+        892,
+        832
+      ],
+      "elapsed_ms": 6531,
+      "frames": 17,
+      "reads": 2,
+      "confirmations_and_fields": 13,
+      "frames_sha256": "f7457a2bd89071306ba97cb272a7a408b06c902f287180fe04d407daff48fbac",
+      "source_sha256": "dac9a23fc0af5b3022f9f0460c426c118f0e3b9f4811372565bb040c272c35e5",
+      "book_sha256": "9b6a8db48ded4f7d841e31babdd1cd36dd213d2620753e6f95a35e5b269aac92",
+      "selected": [
+        "Поставки",
+        "Выручка"
+      ],
+      "totals": [
+        "56,00",
+        "1 550,00"
+      ],
+      "differences": [
+        "0,00",
+        "−5,00"
+      ],
+      "input_unchanged": true,
+      "restored": true,
+      "refused_extra_file": false,
+      "draft_sha256": "ced8f1f7d1ba3acb3fa214cb2b0c44ee9549647584d91884bc6e0f042cfb8559",
+      "recipients": 0
+    },
+    "xlsx": {
+      "transport": "Win32 WM_PRINTCLIENT",
+      "viewport": [
+        892,
+        832
+      ],
+      "elapsed_ms": 5995,
+      "frames": 15,
+      "reads": 2,
+      "confirmations_and_fields": 11,
+      "frames_sha256": "9c2c13ca2aa508e16d773002b39712f8c7d881b96109e1d3cf475a4260497c88",
+      "source_sha256": "e981ef60f8401a93e93655b7f09c38c8da76d07add51e65b5b48b89a9c1d8765",
+      "book_sha256": "2c332dbefb9f8783b90e1a7a25d84d00002a6f164719db72f04c7c0c21590038",
+      "selected": [
+        "Доход, ₽",
+        "Возврат, ₽"
+      ],
+      "totals": [
+        "750,50",
+        "900,00"
+      ],
+      "differences": [
+        "0,50",
+        "−1,00"
+      ],
+      "input_unchanged": true,
+      "restored": true,
+      "refused_extra_file": false
+    },
+    "eml": {
+      "transport": "Win32 WM_PRINTCLIENT",
+      "viewport": [
+        892,
+        832
+      ],
+      "elapsed_ms": 5205,
+      "frames": 13,
+      "reads": 2,
+      "confirmations_and_fields": 9,
+      "frames_sha256": "faf4e7520eac43996ec9637991359f93418bbde01d2c47be26de506dd54e40ef",
+      "source_sha256": "d62355fa46c604ade305dc84b06bce59e3c73e715a2213527ba7f854e1c80663",
+      "book_sha256": "3eb0cc8f0a77ce7fe6ef1575034c3dc05c7552afd68869713ee95de3a9329b5f",
+      "selected": [
+        "Возвраты"
+      ],
+      "totals": [
+        "−10,00"
+      ],
+      "differences": [
+        "1,00"
+      ],
+      "input_unchanged": true,
+      "restored": false,
+      "refused_extra_file": true
+    }
+  }
+}
