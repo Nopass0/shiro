@@ -13,6 +13,7 @@ import numpy as np
 from . import mel_emphasis
 from .articulation import ArticulatedFront, split_intro
 from .mel import SPEECH, segment
+from .mel_boundaries import Boundaries
 from .mel_clusters import Clusters
 from .mel_dialogue import Dialogue
 from .mel_diction import Diction
@@ -122,6 +123,7 @@ class DesktopVoice:
         word_release=True,
         clusters=True,
         questions=True,
+        boundaries=True,
     ):
         front = ArticulatedFront if articulation else RussianFront
         self.front = front(base / "accent.bin")
@@ -167,6 +169,11 @@ class DesktopVoice:
         self.clusters = (
             Clusters.load(base / "voice_clusters.npz", self.identity)
             if self.word_release and clusters
+            else None
+        )
+        self.boundaries = (
+            Boundaries.load(base / "voice_boundaries.npz", self.identity)
+            if boundaries and self.clusters and self.identity == mel_emphasis.SOURCE
             else None
         )
         self.expression = (
@@ -339,7 +346,12 @@ class DesktopVoice:
             cue = None
 
     def _speak(self, value, kind, rng, stop, cue=None):
-        sentences = itertools.chain(segment(value), (None,))
+        split = (
+            self.boundaries.segment
+            if self.boundaries and self.clusters and self.connected
+            else segment
+        )
+        sentences = itertools.chain(split(value), (None,))
         for index, (sentence, successor) in enumerate(itertools.pairwise(sentences)):
             if stop():
                 return

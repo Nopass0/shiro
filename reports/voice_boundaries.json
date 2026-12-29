@@ -1,0 +1,877 @@
+{
+  "scope": "24 authored long single sentences. Internal punctuation omitted. Single Linux CPU thread, competing load, warm process. No listening score. T-One text error at 0 and 220 ms, paired bootstrap over utterances.",
+  "units": "Milliseconds for first packet and startup buffer (required), RTF=synthesis time / duration. cpu uses process time. Others use wall clock. Distribution keys are percentiles. Join locations are raw sample offsets at 24 kHz. Levels relative to utterance RMS.",
+  "profile": "56cc46d2c337e49b738c60ae4717b6084cd2844feb4c179fdf942e4ad46255ef",
+  "cl15_prompts_checked": 18316,
+  "baseline": {
+    "seconds": 238.155,
+    "joins": 24,
+    "zero_tail": 22,
+    "last_20ms_above_minus23db": 23,
+    "joins_ms": {
+      "5": 55.0,
+      "50": 60.0,
+      "95": 192.75
+    },
+    "last_20ms_rms_db": {
+      "5": -21.25,
+      "50": -11.0,
+      "95": -6.15
+    },
+    "words": 532,
+    "errors": [
+      34,
+      26
+    ],
+    "word_error_rate": [
+      0.06391,
+      0.04887
+    ],
+    "timing": {
+      "first": {
+        "5": 241.2616,
+        "50": 297.4872,
+        "95": 571.2841
+      },
+      "cpu_first": {
+        "5": 120.487,
+        "50": 146.0707,
+        "95": 272.507
+      },
+      "required": {
+        "5": 241.2616,
+        "50": 297.4872,
+        "95": 787.4474
+      },
+      "cpu_required": {
+        "5": 120.487,
+        "50": 146.0707,
+        "95": 272.507
+      },
+      "rtf": {
+        "5": 0.18,
+        "50": 0.2209,
+        "95": 0.3729
+      },
+      "cpu_rtf": {
+        "5": 0.0876,
+        "50": 0.1079,
+        "95": 0.1828
+      }
+    },
+    "prompts": {
+      "held-mail": {
+        "joins": [
+          {
+            "at": 148224,
+            "last_rms_db": -12,
+            "tail": 5,
+            "lead": 55,
+            "gap": 60
+          }
+        ],
+        "words": 21,
+        "errors": [
+          2,
+          0
+        ]
+      },
+      "held-mail2": {
+        "joins": [
+          {
+            "at": 141824,
+            "last_rms_db": -16,
+            "tail": 0,
+            "lead": 65,
+            "gap": 65
+          }
+        ],
+        "words": 25,
+        "errors": [
+          0,
+          0
+        ]
+      },
+      "held-grid": {
+        "joins": [
+          {
+            "at": 155136,
+            "last_rms_db": -14,
+            "tail": 0,
+            "lead": 55,
+            "gap": 55
+          }
+        ],
+        "words": 22,
+        "errors": [
+          1,
+          0
+        ]
+      },
+      "held-grid2": {
+        "joins": [
+          {
+            "at": 158976,
+            "last_rms_db": -10,
+            "tail": 0,
+            "lead": 60,
+            "gap": 60
+          }
+        ],
+        "words": 24,
+        "errors": [
+          5,
+          4
+        ]
+      },
+      "held-document": {
+        "joins": [
+          {
+            "at": 164864,
+            "last_rms_db": -11,
+            "tail": 0,
+            "lead": 75,
+            "gap": 75
+          }
+        ],
+        "words": 17,
+        "errors": [
+          1,
+          0
+        ]
+      },
+      "held-network": {
+        "joins": [
+          {
+            "at": 156672,
+            "last_rms_db": -9,
+            "tail": 0,
+            "lead": 70,
+            "gap": 70
+          }
+        ],
+        "words": 19,
+        "errors": [
+          1,
+          1
+        ]
+      },
+      "held-break": {
+        "joins": [
+          {
+            "at": 158976,
+            "last_rms_db": -15,
+            "tail": 0,
+            "lead": 60,
+            "gap": 60
+          }
+        ],
+        "words": 22,
+        "errors": [
+          0,
+          0
+        ]
+      },
+      "held-game": {
+        "joins": [
+          {
+            "at": 160256,
+            "last_rms_db": -17,
+            "tail": 0,
+            "lead": 60,
+            "gap": 60
+          }
+        ],
+        "words": 22,
+        "errors": [
+          2,
+          2
+        ]
+      },
+      "held-hear": {
+        "joins": [
+          {
+            "at": 137216,
+            "last_rms_db": -8,
+            "tail": 0,
+            "lead": 60,
+            "gap": 60
+          }
+        ],
+        "words": 21,
+        "errors": [
+          3,
+          0
+        ]
+      },
+      "held-camera": {
+        "joins": [
+          {
+            "at": 152064,
+            "last_rms_db": -11,
+            "tail": 0,
+            "lead": 55,
+            "gap": 55
+          }
+        ],
+        "words": 21,
+        "errors": [
+          1,
+          1
+        ]
+      },
+      "held-mark": {
+        "joins": [
+          {
+            "at": 150784,
+            "last_rms_db": -2,
+            "tail": 0,
+            "lead": 55,
+            "gap": 55
+          }
+        ],
+        "words": 24,
+        "errors": [
+          0,
+          0
+        ]
+      },
+      "held-memory": {
+        "joins": [
+          {
+            "at": 158720,
+            "last_rms_db": -7,
+            "tail": 0,
+            "lead": 55,
+            "gap": 55
+          }
+        ],
+        "words": 22,
+        "errors": [
+          0,
+          0
+        ]
+      },
+      "held-late": {
+        "joins": [
+          {
+            "at": 165888,
+            "last_rms_db": -7,
+            "tail": 0,
+            "lead": 180,
+            "gap": 180
+          }
+        ],
+        "words": 22,
+        "errors": [
+          0,
+          1
+        ]
+      },
+      "held-tease": {
+        "joins": [
+          {
+            "at": 148480,
+            "last_rms_db": -23,
+            "tail": 10,
+            "lead": 130,
+            "gap": 140
+          }
+        ],
+        "words": 21,
+        "errors": [
+          1,
+          1
+        ]
+      },
+      "held-error": {
+        "joins": [
+          {
+            "at": 149504,
+            "last_rms_db": -22,
+            "tail": 0,
+            "lead": 65,
+            "gap": 65
+          }
+        ],
+        "words": 23,
+        "errors": [
+          2,
+          2
+        ]
+      },
+      "held-voice": {
+        "joins": [
+          {
+            "at": 155904,
+            "last_rms_db": -7,
+            "tail": 0,
+            "lead": 65,
+            "gap": 65
+          }
+        ],
+        "words": 22,
+        "errors": [
+          0,
+          0
+        ]
+      },
+      "held-pair": {
+        "joins": [
+          {
+            "at": 157952,
+            "last_rms_db": -11,
+            "tail": 0,
+            "lead": 60,
+            "gap": 60
+          }
+        ],
+        "words": 25,
+        "errors": [
+          1,
+          0
+        ]
+      },
+      "held-music": {
+        "joins": [
+          {
+            "at": 162816,
+            "last_rms_db": -11,
+            "tail": 0,
+            "lead": 95,
+            "gap": 95
+          }
+        ],
+        "words": 26,
+        "errors": [
+          1,
+          1
+        ]
+      },
+      "held-lane": {
+        "joins": [
+          {
+            "at": 150016,
+            "last_rms_db": -12,
+            "tail": 0,
+            "lead": 55,
+            "gap": 55
+          }
+        ],
+        "words": 22,
+        "errors": [
+          3,
+          2
+        ]
+      },
+      "held-friends": {
+        "joins": [
+          {
+            "at": 154368,
+            "last_rms_db": -10,
+            "tail": 0,
+            "lead": 195,
+            "gap": 195
+          }
+        ],
+        "words": 21,
+        "errors": [
+          3,
+          2
+        ]
+      },
+      "held-privacy": {
+        "joins": [
+          {
+            "at": 145408,
+            "last_rms_db": -17,
+            "tail": 0,
+            "lead": 210,
+            "gap": 210
+          }
+        ],
+        "words": 21,
+        "errors": [
+          2,
+          2
+        ]
+      },
+      "held-token": {
+        "joins": [
+          {
+            "at": 161792,
+            "last_rms_db": -13,
+            "tail": 0,
+            "lead": 70,
+            "gap": 70
+          }
+        ],
+        "words": 21,
+        "errors": [
+          0,
+          0
+        ]
+      },
+      "held-help": {
+        "joins": [
+          {
+            "at": 143616,
+            "last_rms_db": -6,
+            "tail": 0,
+            "lead": 60,
+            "gap": 60
+          }
+        ],
+        "words": 22,
+        "errors": [
+          2,
+          2
+        ]
+      },
+      "held-story": {
+        "joins": [
+          {
+            "at": 188416,
+            "last_rms_db": -12,
+            "tail": 0,
+            "lead": 60,
+            "gap": 60
+          }
+        ],
+        "words": 26,
+        "errors": [
+          3,
+          5
+        ]
+      }
+    }
+  },
+  "candidate": {
+    "seconds": 239.115,
+    "joins": 21,
+    "zero_tail": 2,
+    "last_20ms_above_minus23db": 0,
+    "joins_ms": {
+      "5": 60.0,
+      "50": 155.0,
+      "95": 315.0
+    },
+    "last_20ms_rms_db": {
+      "5": -44.0,
+      "50": -34.0,
+      "95": -25.0
+    },
+    "words": 532,
+    "errors": [
+      34,
+      24
+    ],
+    "word_error_rate": [
+      0.06391,
+      0.04511
+    ],
+    "timing": {
+      "first": {
+        "5": 233.9609,
+        "50": 497.3385,
+        "95": 993.8771
+      },
+      "cpu_first": {
+        "5": 115.5055,
+        "50": 133.8598,
+        "95": 233.4481
+      },
+      "required": {
+        "5": 233.9609,
+        "50": 497.3385,
+        "95": 993.8771
+      },
+      "cpu_required": {
+        "5": 115.5055,
+        "50": 133.8598,
+        "95": 233.4481
+      },
+      "rtf": {
+        "5": 0.197,
+        "50": 0.3966,
+        "95": 0.5357
+      },
+      "cpu_rtf": {
+        "5": 0.0916,
+        "50": 0.106,
+        "95": 0.1268
+      }
+    },
+    "prompts": {
+      "held-mail": {
+        "joins": [
+          {
+            "at": 149248,
+            "last_rms_db": -49,
+            "tail": 90,
+            "lead": 55,
+            "gap": 145
+          }
+        ],
+        "words": 21,
+        "errors": [
+          3,
+          0
+        ]
+      },
+      "held-mail2": {
+        "joins": [
+          {
+            "at": 141312,
+            "last_rms_db": -30,
+            "tail": 85,
+            "lead": 65,
+            "gap": 150
+          }
+        ],
+        "words": 25,
+        "errors": [
+          0,
+          0
+        ]
+      },
+      "held-grid": {
+        "joins": [
+          {
+            "at": 125184,
+            "last_rms_db": -32,
+            "tail": 260,
+            "lead": 55,
+            "gap": 315
+          }
+        ],
+        "words": 22,
+        "errors": [
+          1,
+          0
+        ]
+      },
+      "held-grid2": {
+        "joins": [
+          {
+            "at": 151296,
+            "last_rms_db": -44,
+            "tail": 105,
+            "lead": 50,
+            "gap": 155
+          }
+        ],
+        "words": 24,
+        "errors": [
+          3,
+          2
+        ]
+      },
+      "held-document": {
+        "joins": [
+          {
+            "at": 136448,
+            "last_rms_db": -25,
+            "tail": 0,
+            "lead": 60,
+            "gap": 60
+          }
+        ],
+        "words": 17,
+        "errors": [
+          1,
+          1
+        ]
+      },
+      "held-network": {
+        "joins": [
+          {
+            "at": 158208,
+            "last_rms_db": -31,
+            "tail": 215,
+            "lead": 55,
+            "gap": 270
+          }
+        ],
+        "words": 19,
+        "errors": [
+          2,
+          1
+        ]
+      },
+      "held-break": {
+        "joins": [
+          {
+            "at": 125696,
+            "last_rms_db": -32,
+            "tail": 155,
+            "lead": 75,
+            "gap": 230
+          }
+        ],
+        "words": 22,
+        "errors": [
+          3,
+          0
+        ]
+      },
+      "held-game": {
+        "joins": [
+          {
+            "at": 157696,
+            "last_rms_db": -34,
+            "tail": 140,
+            "lead": 70,
+            "gap": 210
+          }
+        ],
+        "words": 22,
+        "errors": [
+          3,
+          2
+        ]
+      },
+      "held-hear": {
+        "joins": [],
+        "words": 21,
+        "errors": [
+          0,
+          1
+        ]
+      },
+      "held-camera": {
+        "joins": [],
+        "words": 21,
+        "errors": [
+          1,
+          1
+        ]
+      },
+      "held-mark": {
+        "joins": [
+          {
+            "at": 118528,
+            "last_rms_db": -42,
+            "tail": 90,
+            "lead": 60,
+            "gap": 150
+          }
+        ],
+        "words": 24,
+        "errors": [
+          0,
+          0
+        ]
+      },
+      "held-memory": {
+        "joins": [
+          {
+            "at": 139264,
+            "last_rms_db": -44,
+            "tail": 85,
+            "lead": 60,
+            "gap": 145
+          }
+        ],
+        "words": 22,
+        "errors": [
+          0,
+          0
+        ]
+      },
+      "held-late": {
+        "joins": [
+          {
+            "at": 124928,
+            "last_rms_db": -36,
+            "tail": 185,
+            "lead": 100,
+            "gap": 285
+          }
+        ],
+        "words": 22,
+        "errors": [
+          0,
+          0
+        ]
+      },
+      "held-tease": {
+        "joins": [
+          {
+            "at": 125696,
+            "last_rms_db": -37,
+            "tail": 85,
+            "lead": 55,
+            "gap": 140
+          }
+        ],
+        "words": 21,
+        "errors": [
+          2,
+          1
+        ]
+      },
+      "held-error": {
+        "joins": [
+          {
+            "at": 103936,
+            "last_rms_db": -35,
+            "tail": 90,
+            "lead": 60,
+            "gap": 150
+          }
+        ],
+        "words": 23,
+        "errors": [
+          1,
+          1
+        ]
+      },
+      "held-voice": {
+        "joins": [
+          {
+            "at": 139776,
+            "last_rms_db": -40,
+            "tail": 230,
+            "lead": 60,
+            "gap": 290
+          }
+        ],
+        "words": 22,
+        "errors": [
+          0,
+          0
+        ]
+      },
+      "held-pair": {
+        "joins": [
+          {
+            "at": 154368,
+            "last_rms_db": -29,
+            "tail": 120,
+            "lead": 55,
+            "gap": 175
+          }
+        ],
+        "words": 25,
+        "errors": [
+          2,
+          1
+        ]
+      },
+      "held-music": {
+        "joins": [
+          {
+            "at": 145664,
+            "last_rms_db": -29,
+            "tail": 180,
+            "lead": 60,
+            "gap": 240
+          }
+        ],
+        "words": 26,
+        "errors": [
+          2,
+          3
+        ]
+      },
+      "held-lane": {
+        "joins": [
+          {
+            "at": 107264,
+            "last_rms_db": -24,
+            "tail": 0,
+            "lead": 55,
+            "gap": 55
+          }
+        ],
+        "words": 22,
+        "errors": [
+          2,
+          1
+        ]
+      },
+      "held-friends": {
+        "joins": [],
+        "words": 21,
+        "errors": [
+          3,
+          2
+        ]
+      },
+      "held-privacy": {
+        "joins": [
+          {
+            "at": 144896,
+            "last_rms_db": -32,
+            "tail": 90,
+            "lead": 55,
+            "gap": 145
+          }
+        ],
+        "words": 21,
+        "errors": [
+          2,
+          2
+        ]
+      },
+      "held-token": {
+        "joins": [
+          {
+            "at": 165888,
+            "last_rms_db": -35,
+            "tail": 215,
+            "lead": 100,
+            "gap": 315
+          }
+        ],
+        "words": 21,
+        "errors": [
+          0,
+          0
+        ]
+      },
+      "held-help": {
+        "joins": [
+          {
+            "at": 145152,
+            "last_rms_db": -39,
+            "tail": 85,
+            "lead": 60,
+            "gap": 145
+          }
+        ],
+        "words": 22,
+        "errors": [
+          1,
+          2
+        ]
+      },
+      "held-story": {
+        "joins": [
+          {
+            "at": 142336,
+            "last_rms_db": -31,
+            "tail": 215,
+            "lead": 55,
+            "gap": 270
+          }
+        ],
+        "words": 26,
+        "errors": [
+          2,
+          3
+        ]
+      }
+    }
+  },
+  "candidate_minus_baseline": {
+    "mean_error_rate_change": -0.00188,
+    "bootstrap_95": [
+      -0.01685,
+      0.01313
+    ],
+    "better": 7,
+    "worse": 8
+  }
+}

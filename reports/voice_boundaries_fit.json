@@ -1,0 +1,71 @@
+{
+  "scope": "Russian TyDi and private cl15 timings for fit. Russian TyDi validation and cl15 validation were used for selection. XQuAD and FLEURS are separate checks. No words or recordings from the sources are in the profile.",
+  "source": "44069a7bec1383d13f0e3549b41d104f5b9a0f48f3d1a4f0a5e70b922e5196a5",
+  "voice_report": "f9f87a540ad07e39571c13fb424c3adce4787fccac022077860ba7fa82f71b4f",
+  "profile": "56cc46d2c337e49b738c60ae4717b6084cd2844feb4c179fdf942e4ad46255ef",
+  "bytes": 72779,
+  "training": {
+    "speech_texts": 15208,
+    "speech_gaps": 104101,
+    "tydi_texts": 6297,
+    "tydi_gaps": 68909,
+    "tydi_validation_texts": 873,
+    "speech_validation_texts": 703
+  },
+  "history": {
+    "steps": 240,
+    "status": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+    "initial": 0.36991562605208916,
+    "final": 0.1919399565869363,
+    "features": 25950
+  },
+  "retained": 7887,
+  "tydi_validation": {
+    "cases": 150,
+    "last": 24,
+    "first": 28,
+    "groups": 58,
+    "ranker": 114,
+    "combined": 98
+  },
+  "xquad": {
+    "digest": "90034e23fcdf29dbfc589951a160240cbf8e82afcb10995cfaf7e4ea98d10232",
+    "texts": 515,
+    "window": {
+      "cases": 183,
+      "last": 31,
+      "first": 28,
+      "groups": 87,
+      "ranker": 151,
+      "combined": 134
+    },
+    "all": {
+      "cases": 338,
+      "last": 4,
+      "first": 29,
+      "groups": 125,
+      "ranker": 280,
+      "combined": 214
+    }
+  },
+  "fleurs": {
+    "digest": "25d9dc88a7533fc0f303354a8e6d3c8186c557229c9a0024487090a11226171e",
+    "texts": 104,
+    "window": {
+      "cases": 32,
+      "last": 3,
+      "first": 4,
+      "groups": 14,
+      "ranker": 27,
+      "combined": 25
+    },
+    "all": {
+      "cases": 70,
+      "last": 0,
+      "first": 3,
+      "groups": 26,
+      "ranker": 54,
+      "combined": 47
+    }
+  }
+}
