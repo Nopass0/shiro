@@ -65,7 +65,55 @@ def consensus(glyphs, views):
     return amounts.Amount(text, score, votes, len(views))
 
 
-def wide(net, gray, box, probs):
+def split_check(net, patch, parts, probs, views):
+    """Проверить неуверенную строку по каждому символу и строке целиком.
+
+    Узкие цифры после небольшого расширения читаются отдельно. У каждой
+    требуется четыре совпадения с уже обученным классификатором. Противоречие
+    с уверенным исходным чтением не заменяем новым результатом.
+    """
+    p = float(probs.max(1).min())
+    text = "".join(map(str, probs.argmax(1)))
+    if (
+        not 2 <= len(parts) == len(probs) <= 12
+        or p < 0.99
+        or not amounts.WHOLE.fullmatch(text)
+        or not any(v and v[0] == text and v[1] >= 0.95 for v in views)
+        or any(v and v[0] != text and v[1] >= 0.90 for v in views)
+    ):
+        return None
+    bg = int(np.median(patch[0]))
+    pieces = [patch[:, part[0] : part[-1] + 1] for part in parts]
+    if any(q.shape[1] < 2 or q.shape[1] != len(s) for q, s in zip(pieces, parts)):
+        return None
+    strip, boxes, x = [], [], 0
+    for q in pieces:
+        pad = cv2.copyMakeBorder(q, 0, 0, 2, 2, cv2.BORDER_CONSTANT, value=bg)
+        im = cv2.resize(pad, None, fx=1.2, fy=1)
+        strip.append(im)
+        boxes.append((x, 0, x + im.shape[1], im.shape[0]))
+        x += im.shape[1]
+    digits = np.hstack(strip)
+    whole = cv2.resize(patch, None, fx=1.2, fy=1)
+    line = [(0, 0, whole.shape[1], whole.shape[0])]
+    heights = (17, 18, 21, 22)
+    for h in heights:
+        full = amounts.read_batch(net, whole, line, h)[0]
+        if not full or full[0] != text or full[1] < 0.95:
+            return None
+        p = min(p, full[1])
+        for c, vote in zip(
+            text, amounts.read_batch(net, digits, boxes, h), strict=True
+        ):
+            if not vote or vote[0] != c or vote[1] < 0.98:
+                return None
+            p = min(p, vote[1])
+    return amounts.Amount(
+        text, p, len(heights), len(views) + len(WIDE) + 4 + len(heights)
+    )
+
+
+def wide(net, gray, box, probs, views=()):
     """Проверяем целое число после растяжения по горизонтали.
 
     Строковый OCR бывает смещён на первой цифре узкого поля. Повтор
@@ -124,7 +172,8 @@ def wide(net, gray, box, probs):
         if result and result[0] == text and result[1] >= 0.90:
             votes.append(result[1])
     if len(votes) < 3 or not amounts.WHOLE.fullmatch(text):
-        return None
+        parts = [s - 3 for s in parts]
+        return split_check(net, gray[t:b, l:r], parts, probs, views)
     return amounts.Amount(
         text,
         min(float(probs.max(1).min()), float(np.median(votes))),
@@ -153,7 +202,7 @@ def read(net, classifier, gray, boxes):
         if not active:
             break
     for i in active:
-        result[i] = wide(net, gray, boxes[i], cuts[i])
+        result[i] = wide(net, gray, boxes[i], cuts[i], views[i])
     return result
 
 

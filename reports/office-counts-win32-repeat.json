@@ -1,0 +1,262 @@
+{
+  "repeat": {
+    "seed": 67039183,
+    "build": "10.0.26100",
+    "renderer": "Windows",
+    "result_sha256": "033883934052dc52dd65198e3a967046bffa2e51e77e6b9267776708e2a9e7b9",
+    "frames_sha256": "49b865e20f025b87c14c00f29efb279193328923d063a3f16fba91657b1b2761",
+    "weights": {
+      "window_box.npz": "2fa13020a7714d293f0f8d0f8cd8fb5923822c719ce0e49c6d769c2b77c2e2de",
+      "window_caption.onnx": "8a68138dd75c537be6d65a016659e6d198c25b0e674bf94b56b28552fc8ab4f3",
+      "office_digits.npz": "4edbb36ee1c5602f70f80eb784cacc47be79cee2b3574ea678b2f55b27ad6839",
+      "office_initial.npz": "db7ce82661a984221f673c1cc0a380dfa30e803dc2080d4a4e346cdace76e0c8"
+    },
+    "summary": {
+      "total": 72,
+      "exact": 72,
+      "positive": 48,
+      "positive_exact": 48,
+      "inputs": 154,
+      "wrong": 0,
+      "frames": 226,
+      "median_ms": 43.641,
+      "p95_ms": 92.864
+    },
+    "modes": {
+      "steady": {
+        "total": 24,
+        "exact": 24,
+        "positive": 16,
+        "positive_exact": 16,
+        "inputs": 46,
+        "wrong": 0,
+        "frames": 70,
+        "median_ms": 44.844,
+        "p95_ms": 102.496
+      },
+      "swap": {
+        "total": 24,
+        "exact": 24,
+        "positive": 16,
+        "positive_exact": 16,
+        "inputs": 46,
+        "wrong": 0,
+        "frames": 70,
+        "median_ms": 43.361,
+        "p95_ms": 87.654
+      },
+      "undo": {
+        "total": 24,
+        "exact": 24,
+        "positive": 16,
+        "positive_exact": 16,
+        "inputs": 62,
+        "wrong": 0,
+        "frames": 86,
+        "median_ms": 43.18,
+        "p95_ms": 91.957
+      }
+    },
+    "decisions": {
+      "done": 48,
+      "changed": 12,
+      "uncertain": 6,
+      "query": 6
+    },
+    "checks": {
+      "read": 594,
+      "reported": 594,
+      "known": 642,
+      "rechecked": 154,
+      "frames_verified": 202,
+      "recovered": 16,
+      "negative": 24,
+      "blocked": 24
+    },
+    "misses": [],
+    "rules": {
+      "below": {
+        "exact": 6,
+        "total": 6
+      },
+      "conflict": {
+        "exact": 6,
+        "total": 6
+      },
+      "equal": {
+        "exact": 6,
+        "total": 6
+      },
+      "inclusive": {
+        "exact": 6,
+        "total": 6
+      },
+      "inclusive_low": {
+        "exact": 6,
+        "total": 6
+      },
+      "largest": {
+        "exact": 6,
+        "total": 6
+      },
+      "missing": {
+        "exact": 6,
+        "total": 6
+      },
+      "modified": {
+        "exact": 6,
+        "total": 6
+      },
+      "smallest": {
+        "exact": 6,
+        "total": 6
+      },
+      "strict": {
+        "exact": 6,
+        "total": 6
+      },
+      "tie": {
+        "exact": 6,
+        "total": 6
+      },
+      "zero": {
+        "exact": 6,
+        "total": 6
+      }
+    }
+  },
+  "fresh": {
+    "seed": 581293747,
+    "build": "10.0.26100",
+    "renderer": "Windows",
+    "result_sha256": "e7b7b23b3b2306635931847dae5ce14ea101b904599647c5f9a184493b2ed1df",
+    "frames_sha256": "338a01e260c7cf55f2d183f976b004c80eb283765d61ef51223ece10a5a745e2",
+    "weights": {
+      "window_box.npz": "2fa13020a7714d293f0f8d0f8cd8fb5923822c719ce0e49c6d769c2b77c2e2de",
+      "window_caption.onnx": "8a68138dd75c537be6d65a016659e6d198c25b0e674bf94b56b28552fc8ab4f3",
+      "office_digits.npz": "4edbb36ee1c5602f70f80eb784cacc47be79cee2b3574ea678b2f55b27ad6839",
+      "office_initial.npz": "db7ce82661a984221f673c1cc0a380dfa30e803dc2080d4a4e346cdace76e0c8"
+    },
+    "summary": {
+      "total": 72,
+      "exact": 71,
+      "positive": 48,
+      "positive_exact": 47,
+      "inputs": 152,
+      "wrong": 0,
+      "frames": 224,
+      "median_ms": 44.506,
+      "p95_ms": 88.99
+    },
+    "modes": {
+      "steady": {
+        "total": 24,
+        "exact": 23,
+        "positive": 16,
+        "positive_exact": 15,
+        "inputs": 44,
+        "wrong": 0,
+        "frames": 68,
+        "median_ms": 45.436,
+        "p95_ms": 110.507
+      },
+      "swap": {
+        "total": 24,
+        "exact": 24,
+        "positive": 16,
+        "positive_exact": 16,
+        "inputs": 46,
+        "wrong": 0,
+        "frames": 70,
+        "median_ms": 46.235,
+        "p95_ms": 85.295
+      },
+      "undo": {
+        "total": 24,
+        "exact": 24,
+        "positive": 16,
+        "positive_exact": 16,
+        "inputs": 62,
+        "wrong": 0,
+        "frames": 86,
+        "median_ms": 43.769,
+        "p95_ms": 90.649
+      }
+    },
+    "decisions": {
+      "done": 47,
+      "changed": 12,
+      "uncertain": 7,
+      "query": 6
+    },
+    "checks": {
+      "redraw": 1,
+      "redraw_verified": 1,
+      "read": 585,
+      "reported": 585,
+      "known": 642,
+      "rechecked": 152,
+      "frames_verified": 199,
+      "recovered": 16,
+      "negative": 24,
+      "blocked": 24
+    },
+    "misses": [
+      {
+        "frame": "01-02-0.png",
+        "reason": "uncertain",
+        "rule": "equal"
+      }
+    ],
+    "rules": {
+      "below": {
+        "exact": 6,
+        "total": 6
+      },
+      "conflict": {
+        "exact": 6,
+        "total": 6
+      },
+      "equal": {
+        "exact": 5,
+        "total": 6
+      },
+      "inclusive": {
+        "exact": 6,
+        "total": 6
+      },
+      "inclusive_low": {
+        "exact": 6,
+        "total": 6
+      },
+      "largest": {
+        "exact": 6,
+        "total": 6
+      },
+      "missing": {
+        "exact": 6,
+        "total": 6
+      },
+      "modified": {
+        "exact": 6,
+        "total": 6
+      },
+      "smallest": {
+        "exact": 6,
+        "total": 6
+      },
+      "strict": {
+        "exact": 6,
+        "total": 6
+      },
+      "tie": {
+        "exact": 6,
+        "total": 6
+      },
+      "zero": {
+        "exact": 6,
+        "total": 6
+      }
+    }
+  }
+}

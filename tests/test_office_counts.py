@@ -217,3 +217,40 @@ def test_caption_cache_moves_only_photometrically_identical_text():
     cache.clear()
     cache.labels(frame, boxes, None)
     assert cache.ocr.calls == 3
+
+
+@pytest.mark.parametrize(
+    ("probs", "views", "bad", "ok"),
+    [
+        (0.999, [("8048", 0.98), ("6048", 0.82)], "", True),
+        (0.999, [("8048", 0.98), ("6048", 0.90)], "", False),
+        (0.999, [("8048", 0.94)], "", False),
+        (0.999, [("8048", 0.98)], "glyph", False),
+        (0.999, [("8048", 0.98)], "word", False),
+        (0.999, [("8048", 0.98)], "confidence", False),
+        (0.93, [("8048", 0.98)], "", False),
+    ],
+)
+def test_recheck_requires_whole_and_all_glyphs(monkeypatch, probs, views, bad, ok):
+    from integrations.office.counts import split_check
+
+    def read(net, gray, boxes, h):
+        if len(boxes) == 1:
+            return [("6048" if bad == "word" and h == 18 else "8048", 0.99)]
+        return [
+            (
+                "6" if bad == "glyph" and h == 21 and ch == "8" else ch,
+                0.86 if bad == "confidence" and h == 17 else 0.99,
+            )
+            for ch in "8048"
+        ]
+
+    monkeypatch.setattr("integrations.office.amounts.read_batch", read)
+    patch = np.full((14, 34), 255, np.uint8)
+    parts = [np.arange(i, i + 6) for i in range(2, 30, 8)]
+    glyphs = np.eye(10)[[8, 0, 4, 8]] * probs
+    value = split_check(None, patch, parts, glyphs, views)
+    if ok:
+        assert value and value.text == "8048" and value.votes == 4
+    else:
+        assert value is None

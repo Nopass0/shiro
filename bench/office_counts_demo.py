@@ -120,7 +120,11 @@ def details(row, step, i):
             return "Проверочный кадр изменился. Второго щелчка не было."
         if step["state"] == "changed":
             return "Ши́ро прочла «Оттрузки» вместо «Отгрузки». Сверка с таблицей остановила выбор до первого щелчка."
+        if step["state"] == "uncertain" and ["Наряды", 8048] in row["source"]:
+            return "Строку «Наряды» с числом 8048 не удалось уверенно прочесть. Даже если нужные строки видны, Ши́ро пропускает всё задание."
         return "В этой попытке Ши́ро не смогла прочесть форму целиком."
+    if step.get("redraw", {}) and step["redraw"]["stable"]:
+        return "После перерисовки Ши́ро получила два одинаковых кадра. Числа, подписи и решение совпали с первым чтением."
     if unseen == "modified":
         changed = [
             (label, n, int(v))
@@ -136,6 +140,8 @@ def details(row, step, i):
         if numbers[1] != numbers[2]:
             raise ValueError("В этом задании нет ничьей")
         return f"Лидер набрал {numbers[0]}. На втором месте сразу две строки по {numbers[1]}. Выбрать одну без уточнения нельзя."
+    if row["mode"] == "steady":
+        return "Окно не переставляет элементы. Ши́ро заново проверяет отметки по снимку после каждого щелчка."
     if i == 0:
         return (
             "После первого щелчка стенд сбросит флажок и переставит строки."
@@ -258,6 +264,21 @@ def summary(data):
 def pages(folder, numbers, data):
     rows = json.loads((folder / "result.json").read_bytes())["scenarios"]
     yield from sheet(numbers, "шт-" if (numbers / "шт-checked.json").exists() else "")
+    if data["seed"] == 581293747:
+        redraw = next(
+            (
+                row
+                for row in rows
+                if row["ok"]
+                and row["mode"] == "steady"
+                and row["steps"][0].get("redraw")
+            ),
+            None,
+        )
+        if redraw:
+            yield from win32(
+                folder, redraw, "Проверить форму после перерисовки", "redraw"
+            )
     for fn, title, tag in [
         ("02-03-0.png", "Найти все значения от порога и восстановить выбор", "undo"),
         ("01-11-0.png", "Два значения поменялись местами", "modified"),
@@ -273,6 +294,22 @@ def pages(folder, numbers, data):
         if tag != "error" and not row["ok"]:
             continue
         yield from win32(folder, row, title, tag)
+    if data["seed"] == 581293747:
+        failed = next(
+            (
+                row
+                for row in rows
+                if not row["ok"] and row["steps"][0]["state"] == "uncertain"
+            ),
+            None,
+        )
+        if failed:
+            yield from win32(
+                folder,
+                failed,
+                "Одно из девяти чисел осталось под вопросом",
+                "uncertain",
+            )
     yield summary(data)
 
 
@@ -320,6 +357,8 @@ def save(folder, numbers, prefix):
                     "modified-0",
                     "tie-0",
                     "error-0",
+                    "uncertain-0",
+                    "redraw-0",
                     "summary",
                 }:
                     saved = mark(frame, point, 24) if point else frame

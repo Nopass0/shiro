@@ -1,0 +1,111 @@
+{
+  "weights": {
+    "window_box.npz": "2fa13020a7714d293f0f8d0f8cd8fb5923822c719ce0e49c6d769c2b77c2e2de",
+    "window_caption.onnx": "8a68138dd75c537be6d65a016659e6d198c25b0e674bf94b56b28552fc8ab4f3",
+    "office_digits.npz": "4edbb36ee1c5602f70f80eb784cacc47be79cee2b3574ea678b2f55b27ad6839",
+    "office_initial.npz": "db7ce82661a984221f673c1cc0a380dfa30e803dc2080d4a4e346cdace76e0c8"
+  },
+  "counts1": {
+    "renderer": "Windows",
+    "seed": 67039183,
+    "frames_sha256": "4e7d0a6a3c347b4444f7ec3da05b372ece6b0f76bfb54b85ab92a08a20135c46",
+    "totals": {
+      "first": 72,
+      "missing": 6,
+      "visible": 642,
+      "label": 594,
+      "number": 594,
+      "known": 594,
+      "first_exact": 66,
+      "new_proposal": 9,
+      "frames": 199,
+      "exact": 199,
+      "repeat_click": 128,
+      "repeat_done": 38,
+      "blocked": 24
+    },
+    "issues": []
+  },
+  "counts2": {
+    "renderer": "Windows",
+    "seed": 67039183,
+    "frames_sha256": "49b865e20f025b87c14c00f29efb279193328923d063a3f16fba91657b1b2761",
+    "totals": {
+      "first": 72,
+      "missing": 6,
+      "visible": 642,
+      "label": 594,
+      "number": 594,
+      "known": 594,
+      "first_exact": 66,
+      "repeat_click": 154,
+      "frames": 226,
+      "exact": 226,
+      "repeat_done": 48,
+      "blocked": 24
+    },
+    "issues": []
+  },
+  "countsfresh1": {
+    "renderer": "Windows",
+    "seed": 581293747,
+    "frames_sha256": "338a01e260c7cf55f2d183f976b004c80eb283765d61ef51223ece10a5a745e2",
+    "totals": {
+      "first": 72,
+      "missing": 6,
+      "visible": 642,
+      "label": 594,
+      "number": 594,
+      "known": 594,
+      "first_exact": 66,
+      "repeat_click": 152,
+      "frames": 224,
+      "exact": 224,
+      "repeat_done": 47,
+      "blocked": 24,
+      "new_proposal": 1
+    },
+    "issues": []
+  },
+  "number-pilot3": {
+    "renderer": "Wine",
+    "seed": 6524891,
+    "frames_sha256": "a0b346ea7da849301d506209151bb7919a12417432363ef6e1802541ef9936f7",
+    "totals": {
+      "first": 72,
+      "missing": 6,
+      "visible": 642,
+      "label": 585,
+      "number": 585,
+      "known": 585,
+      "first_exact": 65,
+      "repeat_click": 154,
+      "frames": 226,
+      "exact": 226,
+      "repeat_done": 48,
+      "blocked": 24
+    },
+    "issues": []
+  },
+  "number-pilot4": {
+    "renderer": "Wine",
+    "seed": 115756539,
+    "frames_sha256": "4f486188c70778ab471357b3a5dfa14af4673c2237c9b10a1210f4a5ed05858f",
+    "totals": {
+      "first": 72,
+      "missing": 6,
+      "visible": 642,
+      "label": 594,
+      "number": 594,
+      "known": 594,
+      "first_exact": 66,
+      "repeat_click": 152,
+      "frames": 224,
+      "exact": 224,
+      "repeat_done": 47,
+      "new_proposal": 1,
+      "blocked": 24
+    },
+    "issues": []
+  }
+}
