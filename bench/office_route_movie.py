@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import csv
 import io
+import itertools
 import json
 import subprocess
 import tempfile
@@ -22,6 +23,7 @@ from bench.office_calc import imported
 from bench.office_calc_movie import (
     INK,
     LIGHT,
+    RATE,
     SEA,
     H,
     W,
@@ -181,7 +183,7 @@ def journal(status, length):
         len(times) == length
         and len(decisions) == status["browser_frames"]
         and all(0 < t <= status["wall_ms"] for t in times + decisions)
-        and all(b > a for a, b in zip(times, times[1:])),
+        and all(b > a for a, b in itertools.pairwise(times)),
         "Нарушена временная последовательность.",
     )
     return [(t - times[0]) / 1000 for t in times]
@@ -240,6 +242,61 @@ def mark(canvas, stamp, precise=False):
         font=font(21, True),
         anchor="ra",
     )
+
+
+def source_intervals(status):
+    """Округляем абсолютные границы, без накопления ошибки отрезков."""
+    first = status["frame_ms"][0]
+    periods = [
+        round((v - first) * RATE / 1000)
+        for v in (*status["frame_ms"], status["wall_ms"])
+    ]
+    lengths = [b - a for a, b in itertools.pairwise(periods)]
+    require(min(lengths) > 0, "Для точного повтора требуется большая частота кадров.")
+    return lengths
+
+
+def clock_frame(canvas, status, i, app, context, details, hold, stream):
+    t = status["frame_ms"][i - 1]
+    if app == "web":
+        ms = status["browser_decision_ms"][details[2] - 1]
+        message = f"Снимок Edge  ·  Решение за {ms:.1f} мс".replace(".", ",")
+    elif app == "calc":
+        ms = context["decision_ms"][details]
+        message = f"Снимок Calc  ·  Решение за {ms:.1f} мс".replace(".", ",")
+    else:
+        message = "Прочитан повторно открытый файл"
+    if hold > 2 * RATE:
+        if app == "web" and i == status["after_browser_step"]:
+            message = "Ожидание снимка Calc  ·  Открытие рабочей копии"
+        elif app == "calc" and details + 1 == status["calc_steps"]:
+            message = "Ожидание снимка Calc  ·  Сохранение и повторное открытие"
+    total = status["wall_ms"]
+    last = status["frame_ms"][i] if i < len(status["frame_ms"]) else total
+    draw = ImageDraw.Draw(canvas)
+    label = font(18)
+    title = font(19, True)
+    for n in range(hold):
+        observed = t + (last - t) * n / hold
+        draw.rectangle((0, 829, W, H), fill=INK)
+        draw.text((38, 836), message, font=title, fill="white")
+        draw.text(
+            (38, 862),
+            "Повтор по времени снимков  ·  Метки добавлены. До первого снимка "
+            + f"{status['frame_ms'][0] / 1000:.2f} с.".replace(".", ",", 1),
+            font=label,
+            fill="#B4CEDF",
+        )
+        timing = f"Кадр {i}/{len(status['frame_ms'])}   ·   {observed / 1000:05.2f} / {total / 1000:05.2f} с"
+        draw.text(
+            (W - 35, 844),
+            timing.replace(".", ","),
+            font=font(23, True),
+            anchor="ra",
+            fill="#ADDFD8",
+        )
+        draw.rectangle((0, H - 6, round(W * observed / total), H), fill="#50D7C7")
+        stream.write(canvas.tobytes())
 
 
 def bundle(root, status, z, paths, stamps, precise):
@@ -383,13 +440,16 @@ def render_web(status, path, event, data):
     return canvas, hold
 
 
-def render(root, video, save, archive, source=None):
+def render(root, video, save, archive, source=None, source_clock=False):
     status, timeline = verified(root)
     paths = list(frame_paths(root, timeline))
     stamps = zip_stamps(root, source, paths) if source else None
     precise = "frame_ms" in status
     if precise:
         stamps = journal(status, len(timeline))
+    if source_clock:
+        require(precise, "Нужны монотонные отметки из журнала этого опыта.")
+        durations = source_intervals(status)
     print(f"Подтверждено кадров {len(timeline)}", flush=True)
     if video is None:
         return
@@ -426,14 +486,26 @@ def render(root, video, save, archive, source=None):
                         fill=INK,
                     )
                     hold = 29
-            if stamps is not None:
+            if source_clock:
+                clock_frame(
+                    canvas,
+                    status,
+                    i,
+                    app,
+                    context,
+                    details,
+                    durations[i - 1],
+                    proc.stdin,
+                )
+            elif stamps is not None:
                 mark(canvas, stamps[i - 1], precise)
             if i in save:
                 with video.with_name(f"{video.stem}-{i:02}.png").open("xb") as f:
                     canvas.save(f, format="PNG")
-            raw = canvas.tobytes()
-            for _ in range(hold):
-                proc.stdin.write(raw)
+            if not source_clock:
+                raw = canvas.tobytes()
+                for _ in range(hold):
+                    proc.stdin.write(raw)
         proc.stdin.close()
         require(proc.wait(timeout=60) == 0, "Ошибка кодирования повтора.")
     if archive is not None:
@@ -460,10 +532,22 @@ def main():
     p.add_argument("--save", nargs="*", type=int, default=[])
     p.add_argument("--archive", type=Path)
     p.add_argument(
+        "--source-clock",
+        action="store_true",
+        help="Показывать в темпе исходных снимков с первого кадра",
+    )
+    p.add_argument(
         "--timestamps", type=Path, help="Исходный ZIP с временем записи снимков"
     )
     args = p.parse_args()
-    render(args.root, args.video, args.save, args.archive, args.timestamps)
+    render(
+        args.root,
+        args.video,
+        args.save,
+        args.archive,
+        args.timestamps,
+        args.source_clock,
+    )
 
 
 if __name__ == "__main__":

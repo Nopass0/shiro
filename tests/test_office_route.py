@@ -152,3 +152,20 @@ def test_monotonic_frame_timing():
     status["frame_ms"][2] = 11
     with pytest.raises(ValueError):
         journal(status, 4)
+
+
+def test_recorded_windows_route_clock_does_not_accumulate_rounding_errors():
+    from bench.office_route_movie import RATE, journal, source_intervals
+
+    data = json.loads(Path("reports/office-route-window-timed.json").read_bytes())
+    times = journal(data, 57)
+    intervals = source_intervals(data)
+    assert times[0] == 0 and len(intervals) == 57
+    assert data["ok"] and data["observed"] == [58, 1546, 707876]
+    assert data["calc_trace"]["commands"][2]["x"] == 588
+    played = 0
+    for i, ticks in enumerate(intervals):
+        assert abs(played - times[i] * RATE) <= 0.5
+        played += ticks
+    assert abs(played - (data["wall_ms"] - data["frame_ms"][0]) * RATE / 1000) <= 0.5
+    assert played == 476
