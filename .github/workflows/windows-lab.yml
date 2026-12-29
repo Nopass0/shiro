@@ -46,6 +46,21 @@ jobs:
           cargo --version
       - name: Check the Windows desktop client
         run: cargo test --quiet --locked --bin shiro -- --test-threads=1
+      - name: Read a generated log via the question field and check the highlighted sentence
+        if: always()
+        env:
+          SHIRO_READER_LAB: '1'
+        run: cargo test --quiet --locked --bin shiro reader_native_delivery_and_absence -- --ignored --test-threads=1 --nocapture
+      - name: Save controlled document frames and answers
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: reader-demo
+          path: |
+            staging/reader-demo/*.png
+            staging/reader-demo/reader.json
+          if-no-files-found: warn
+          retention-days: 5
       - name: Replay both goal colours in the 3D client
         if: always()
         run: cargo test --quiet --locked --bin shiro complete_both_held_out_colours -- --include-ignored --test-threads=1
@@ -120,6 +135,10 @@ jobs:
         if: always() && steps.python.outcome == 'success'
         run: |
           & .\.venv\Scripts\python.exe -B -m bench.office_choices_native --out staging/office-choice-contrast --seed 4917209 --contrast
+      - name: Handle up to five targets across nine rows with exclusions
+        if: always() && steps.python.outcome == 'success'
+        run: |
+          & .\.venv\Scripts\python.exe -B -m bench.office_choices_native --out staging/office-choice-scope --seed 9179257 --scope
       - name: Save only the synthetic native form evidence
         if: always()
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
@@ -135,6 +154,9 @@ jobs:
             staging/office-choice-contrast/*.json
             staging/office-choice-contrast/*.png
             staging/office-choice-contrast/worker.txt
+            staging/office-choice-scope/*.json
+            staging/office-choice-scope/*.png
+            staging/office-choice-scope/worker.txt
           if-no-files-found: warn
           retention-days: 5
       - name: Transfer an exact caption across three dedicated Win32 windows

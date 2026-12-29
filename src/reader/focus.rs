@@ -1,5 +1,7 @@
 //! Question-conditioned sentence selection. A highlight must always be an
 //! actual contiguous source span. Its score never authorizes an action.
+#[path = "roles.rs"]
+mod roles;
 use super::rank::{tokenize, Freq, Question, Word, DIM};
 use std::ops::Range;
 pub const FEATURES: usize = DIM + 32;
@@ -189,7 +191,7 @@ fn shape(question: &Query, row: &str, words: &[Word], index: usize, n: usize) ->
 
 pub fn features(query: &str, text: &str) -> Vec<(Range<usize>, Vector)> {
     let pieces = split(text);
-    if pieces.is_empty() {
+    if pieces.is_empty() || pieces.len() > 512 {
         return vec![];
     }
     let mut words = vec![];
@@ -244,7 +246,17 @@ pub fn choose(query: &str, text: &str) -> Option<(Range<usize>, f32)> {
     if rows.is_empty() {
         return None;
     }
-    let logits: Vec<_> = rows.iter().map(|(_, x)| infer(x, w)).collect();
+    if rows.len() == 1 {
+        return Some((rows[0].0.clone(), 1.));
+    }
+    let q = roles::Summary::read(query, true);
+    let logits: Vec<_> = rows
+        .iter()
+        .map(|(span, x)| {
+            let z = infer(x, w);
+            z + roles::adjust(&roles::features(&q, &text[span.clone()], x, z, rows.len()))
+        })
+        .collect();
     let mut best = 0;
     for (i, v) in logits.iter().enumerate() {
         if *v > logits[best] {

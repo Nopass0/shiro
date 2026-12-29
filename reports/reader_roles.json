@@ -1,0 +1,640 @@
+{
+  "init": "ed4d208331f1e3e3c5599deaaa57d8a254cb61084d08998457faf34856a6106d",
+  "role_sha256": "6d0c422d7b2ead4ec9ac35df8bbb025d9cb18d808373235095e0e0aac497c5ee",
+  "n": 553,
+  "state_bytes": 1442,
+  "seed": 791021,
+  "optimizer": "shiro",
+  "lr": 0.007,
+  "limit": 3.2,
+  "penalty": 0.25,
+  "epochs": 28,
+  "selected": 9,
+  "batch": 96,
+  "criterion": "NLL on general questions + 0.32 NLL on office questions with at least two candidates and one valid answer.",
+  "training_rows": {
+    "reading": 4855,
+    "office": 6700
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.468752,
+      "general": 483,
+      "office": 749,
+      "nll": [
+        0.748075,
+        0.071809
+      ]
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.347373,
+      "general": 480,
+      "office": 765,
+      "nll": [
+        0.750604,
+        0.04322
+      ]
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.336721,
+      "general": 480,
+      "office": 765,
+      "nll": [
+        0.750265,
+        0.039309
+      ]
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.329066,
+      "general": 480,
+      "office": 754,
+      "nll": [
+        0.751554,
+        0.052331
+      ]
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.325169,
+      "general": 480,
+      "office": 759,
+      "nll": [
+        0.748821,
+        0.043104
+      ]
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.322449,
+      "general": 480,
+      "office": 754,
+      "nll": [
+        0.748889,
+        0.053135
+      ]
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.321009,
+      "general": 480,
+      "office": 756,
+      "nll": [
+        0.749257,
+        0.050816
+      ]
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.319485,
+      "general": 480,
+      "office": 767,
+      "nll": [
+        0.749273,
+        0.037778
+      ]
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.318788,
+      "general": 480,
+      "office": 768,
+      "nll": [
+        0.749082,
+        0.037398
+      ]
+    },
+    {
+      "epoch": 10,
+      "train_loss": 0.318002,
+      "general": 480,
+      "office": 766,
+      "nll": [
+        0.749613,
+        0.03963
+      ]
+    },
+    {
+      "epoch": 11,
+      "train_loss": 0.316804,
+      "general": 479,
+      "office": 760,
+      "nll": [
+        0.751357,
+        0.03814
+      ]
+    },
+    {
+      "epoch": 12,
+      "train_loss": 0.31689,
+      "general": 480,
+      "office": 759,
+      "nll": [
+        0.749615,
+        0.046446
+      ]
+    },
+    {
+      "epoch": 13,
+      "train_loss": 0.316335,
+      "general": 479,
+      "office": 759,
+      "nll": [
+        0.750649,
+        0.034968
+      ]
+    },
+    {
+      "epoch": 14,
+      "train_loss": 0.315647,
+      "general": 479,
+      "office": 754,
+      "nll": [
+        0.751612,
+        0.039057
+      ]
+    },
+    {
+      "epoch": 15,
+      "train_loss": 0.315387,
+      "general": 480,
+      "office": 755,
+      "nll": [
+        0.749573,
+        0.045862
+      ]
+    },
+    {
+      "epoch": 16,
+      "train_loss": 0.31504,
+      "general": 479,
+      "office": 758,
+      "nll": [
+        0.750975,
+        0.052866
+      ]
+    },
+    {
+      "epoch": 17,
+      "train_loss": 0.314916,
+      "general": 479,
+      "office": 758,
+      "nll": [
+        0.751103,
+        0.042887
+      ]
+    },
+    {
+      "epoch": 18,
+      "train_loss": 0.314461,
+      "general": 480,
+      "office": 753,
+      "nll": [
+        0.749734,
+        0.049879
+      ]
+    },
+    {
+      "epoch": 19,
+      "train_loss": 0.314172,
+      "general": 479,
+      "office": 755,
+      "nll": [
+        0.751439,
+        0.057743
+      ]
+    },
+    {
+      "epoch": 20,
+      "train_loss": 0.31393,
+      "general": 480,
+      "office": 746,
+      "nll": [
+        0.74916,
+        0.060746
+      ]
+    },
+    {
+      "epoch": 21,
+      "train_loss": 0.313726,
+      "general": 479,
+      "office": 748,
+      "nll": [
+        0.751631,
+        0.054943
+      ]
+    },
+    {
+      "epoch": 22,
+      "train_loss": 0.313667,
+      "general": 480,
+      "office": 755,
+      "nll": [
+        0.749785,
+        0.056699
+      ]
+    },
+    {
+      "epoch": 23,
+      "train_loss": 0.313469,
+      "general": 479,
+      "office": 749,
+      "nll": [
+        0.750396,
+        0.05389
+      ]
+    },
+    {
+      "epoch": 24,
+      "train_loss": 0.313545,
+      "general": 479,
+      "office": 749,
+      "nll": [
+        0.750814,
+        0.056136
+      ]
+    },
+    {
+      "epoch": 25,
+      "train_loss": 0.313176,
+      "general": 479,
+      "office": 753,
+      "nll": [
+        0.750461,
+        0.067153
+      ]
+    },
+    {
+      "epoch": 26,
+      "train_loss": 0.312776,
+      "general": 480,
+      "office": 747,
+      "nll": [
+        0.749536,
+        0.067328
+      ]
+    },
+    {
+      "epoch": 27,
+      "train_loss": 0.313131,
+      "general": 479,
+      "office": 748,
+      "nll": [
+        0.752078,
+        0.068627
+      ]
+    },
+    {
+      "epoch": 28,
+      "train_loss": 0.31275,
+      "general": 480,
+      "office": 753,
+      "nll": [
+        0.750018,
+        0.065919
+      ]
+    }
+  ],
+  "dev": {
+    "office": {
+      "questions": 768,
+      "baseline": 444,
+      "residual": 768,
+      "possible": 768,
+      "nll_base": 1.005591,
+      "nll": 0.037398,
+      "paired_by_group": {
+        "gain": 324,
+        "loss": 0,
+        "difference": 0.421875,
+        "interval95": [
+          0.243516,
+          0.60571
+        ],
+        "groups": 16
+      },
+      "breakdown": {
+        "owner": [
+          57,
+          144,
+          144
+        ],
+        "accepted": [
+          68,
+          68,
+          68
+        ],
+        "keep": [
+          22,
+          61,
+          61
+        ],
+        "date": [
+          10,
+          52,
+          52
+        ],
+        "code": [
+          127,
+          127,
+          127
+        ],
+        "paid": [
+          12,
+          29,
+          29
+        ],
+        "place": [
+          36,
+          51,
+          51
+        ],
+        "start": [
+          37,
+          58,
+          58
+        ],
+        "prev": [
+          7,
+          29,
+          29
+        ],
+        "sent": [
+          11,
+          19,
+          19
+        ],
+        "left": [
+          10,
+          22,
+          22
+        ],
+        "ask": [
+          7,
+          18,
+          18
+        ],
+        "debt": [
+          13,
+          27,
+          27
+        ],
+        "date_old": [
+          1,
+          20,
+          20
+        ],
+        "ship_day": [
+          8,
+          22,
+          22
+        ],
+        "got": [
+          18,
+          21,
+          21
+        ]
+      },
+      "evaluated_group_count": 16
+    },
+    "reading": {
+      "questions": 664,
+      "baseline": 480,
+      "residual": 480,
+      "possible": 653,
+      "nll_base": 0.74991,
+      "nll": 0.749082,
+      "paired_by_group": {
+        "gain": 0,
+        "loss": 0,
+        "difference": 0.0,
+        "interval95": [
+          0.0,
+          0.0
+        ],
+        "groups": 422
+      },
+      "evaluated_group_count": 422
+    }
+  },
+  "test": {
+    "office": {
+      "questions": 832,
+      "baseline": 392,
+      "residual": 805,
+      "possible": 832,
+      "nll_base": 1.218113,
+      "nll": 0.104223,
+      "paired_by_group": {
+        "gain": 413,
+        "loss": 0,
+        "difference": 0.496394,
+        "interval95": [
+          0.411994,
+          0.579416
+        ],
+        "groups": 16
+      },
+      "breakdown": {
+        "start": [
+          33,
+          53,
+          58
+        ],
+        "code": [
+          71,
+          152,
+          152
+        ],
+        "owner": [
+          80,
+          148,
+          148
+        ],
+        "debt": [
+          21,
+          48,
+          48
+        ],
+        "date_old": [
+          2,
+          25,
+          25
+        ],
+        "place": [
+          11,
+          44,
+          44
+        ],
+        "paid": [
+          30,
+          47,
+          47
+        ],
+        "date": [
+          9,
+          50,
+          54
+        ],
+        "ship_day": [
+          5,
+          27,
+          27
+        ],
+        "accepted": [
+          44,
+          57,
+          57
+        ],
+        "prev": [
+          9,
+          10,
+          22
+        ],
+        "sent": [
+          14,
+          26,
+          26
+        ],
+        "keep": [
+          26,
+          58,
+          58
+        ],
+        "got": [
+          7,
+          17,
+          19
+        ],
+        "ask": [
+          13,
+          26,
+          30
+        ],
+        "left": [
+          17,
+          17,
+          17
+        ]
+      },
+      "evaluated_group_count": 16
+    },
+    "reading": {
+      "questions": 812,
+      "baseline": 612,
+      "residual": 612,
+      "possible": 796,
+      "nll_base": 0.723101,
+      "nll": 0.721045,
+      "paired_by_group": {
+        "gain": 1,
+        "loss": 1,
+        "difference": 0.0,
+        "interval95": [
+          -0.00369,
+          0.003686
+        ],
+        "groups": 672
+      },
+      "evaluated_group_count": 672
+    }
+  },
+  "domains": {
+    "office": "Authored synthetic data. Distinct question and correct-answer template families per split. Reused semantic classes. Not an estimate for natural documents.",
+    "reading": "Repeated evaluation on Russian TyDiQA secondary validation. Only sentence localization given the known true paragraph. Paired resampling groups by article.",
+    "comparison": "Office group resampling units are the 16 semantic roles. Labels require entire relevant fact, including punctuation."
+  },
+  "fixed_comparison_on_dev": [
+    {
+      "role_sha256": "7160558ac4302ab5bea65e65fdb1addf156247f2ed40b8123ac0458c7a5283d9",
+      "selected": 9,
+      "lr": 0.007,
+      "seed": 791021,
+      "epochs": 28,
+      "optimizer": "shiro",
+      "state_bytes": 1442,
+      "penalty": 0.025,
+      "office": {
+        "questions": 768,
+        "baseline": 444,
+        "residual": 766,
+        "nll": 0.038183
+      },
+      "reading": {
+        "questions": 664,
+        "baseline": 480,
+        "residual": 479,
+        "nll": 0.750212
+      }
+    },
+    {
+      "role_sha256": "67a35a96c3cd70f43e161961a505e475e2f4f7f99a3b65b458d3de9fecf2125c",
+      "selected": 9,
+      "lr": 0.007,
+      "seed": 791021,
+      "epochs": 28,
+      "optimizer": "shiro",
+      "state_bytes": 1442,
+      "penalty": 0.08,
+      "office": {
+        "questions": 768,
+        "baseline": 444,
+        "residual": 767,
+        "nll": 0.038692
+      },
+      "reading": {
+        "questions": 664,
+        "baseline": 480,
+        "residual": 479,
+        "nll": 0.749693
+      }
+    },
+    {
+      "role_sha256": "6d0c422d7b2ead4ec9ac35df8bbb025d9cb18d808373235095e0e0aac497c5ee",
+      "selected": 9,
+      "lr": 0.007,
+      "seed": 791021,
+      "epochs": 28,
+      "optimizer": "shiro",
+      "state_bytes": 1442,
+      "penalty": 0.25,
+      "office": {
+        "questions": 768,
+        "baseline": 444,
+        "residual": 768,
+        "nll": 0.037398
+      },
+      "reading": {
+        "questions": 664,
+        "baseline": 480,
+        "residual": 480,
+        "nll": 0.749082
+      }
+    },
+    {
+      "role_sha256": "2417ad439df7a80e15f85d491cc83496e85b56ad0a795a0b361faccf3fcb6a9e",
+      "selected": 13,
+      "lr": 0.007,
+      "seed": 791021,
+      "epochs": 28,
+      "optimizer": "adamw",
+      "state_bytes": 4440,
+      "penalty": 0.25,
+      "office": {
+        "questions": 768,
+        "baseline": 444,
+        "residual": 759,
+        "nll": 0.030762
+      },
+      "reading": {
+        "questions": 664,
+        "baseline": 480,
+        "residual": 480,
+        "nll": 0.749683
+      }
+    }
+  ]
+}

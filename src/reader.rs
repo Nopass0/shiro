@@ -1,5 +1,7 @@
 //! A separate local document scope within Chat. No action proposal, planning,
 //! archive, contact or screen traffic is originated by this mode.
+#[cfg(test)]
+mod demo;
 mod focus;
 mod index;
 mod rank;
