@@ -1,0 +1,45 @@
+name: Shiro Windows dialogue measurements
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+env:
+  OMP_NUM_THREADS: '1'
+  MKL_NUM_THREADS: '1'
+  OPENBLAS_NUM_THREADS: '1'
+  PYTHONUTF8: '1'
+jobs:
+  paired:
+    name: Measure four generation policies in a counterbalanced order
+    runs-on: windows-2025
+    timeout-minutes: 23
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - name: Pin the generating model
+        run: |
+          Get-CimInstance Win32_Processor | Select-Object Name,NumberOfLogicalProcessors
+          python -m pip install --only-binary=:all: numpy==2.2.6 requests
+          if ($LASTEXITCODE -ne 0) { throw 'Dependency installation failed' }
+          python -B -m scripts.get_dialogue
+          if ($LASTEXITCODE -ne 0) { throw 'Dialogue model failed validation' }
+      - name: Compare all 24 orders with the same prefill
+        run: |
+          New-Item -Type Directory staging/report -Force
+          python -B -u -m bench.draft_pair staging/report/paired.json --limit 44 --threads 2
+          if ($LASTEXITCODE -ne 0) { throw 'Language evaluation failed' }
+          $report = Get-Content staging/report/paired.json -Raw -Encoding utf8 | ConvertFrom-Json
+          if ($report.rows.Count -ne 96 -or !$report.results) { throw 'Incomplete trial' }
+      - name: Keep only the public prompts, replies and timings
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: shiro-paired-cpu
+          path: staging/report/paired.json
+          retention-days: 3
+          if-no-files-found: warn

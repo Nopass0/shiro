@@ -1,0 +1,73 @@
+{
+ "lock": "1ee393dc81fd6f5b58e8b1d8974a5f99bf6052dad4edfae36e43bb220a2d1bfa",
+ "weights": "085386d73706646063e9faff426c9a013436a5e1273717f8c71f1b11d76e6bfa",
+ "cases": 80,
+ "selected": {
+  "tokens": 2104,
+  "calls": 1989,
+  "accepted": 115,
+  "proposed": 125,
+  "passed_gate": 279,
+  "by_proposed_length": [
+   1882,
+   92,
+   12,
+   3
+  ],
+  "precision": 0.92,
+  "estimated_ms": 208556.92,
+  "difference_pct": -0.251,
+  "estimated_against": 209081.84
+ },
+ "two": {
+  "tokens": 2104,
+  "calls": 1805,
+  "accepted": 299,
+  "proposed": 461,
+  "passed_gate": 1797,
+  "by_proposed_length": [
+   1436,
+   286,
+   74,
+   9
+  ],
+  "precision": 0.6486,
+  "estimated_ms": 220998.69,
+  "difference_pct": 5.7,
+  "estimated_against": 209081.84
+ },
+ "one": {
+  "tokens": 2104,
+  "calls": 1822,
+  "accepted": 282,
+  "proposed": 400,
+  "passed_gate": 1814,
+  "by_proposed_length": [
+   1472,
+   305,
+   40,
+   5
+  ],
+  "precision": 0.705,
+  "estimated_ms": 215795.64,
+  "difference_pct": 3.211,
+  "estimated_against": 209081.84
+ },
+ "one_cautious": {
+  "tokens": 2104,
+  "calls": 1949,
+  "accepted": 155,
+  "proposed": 178,
+  "passed_gate": 1941,
+  "by_proposed_length": [
+   1787,
+   149,
+   10,
+   3
+  ],
+  "precision": 0.8708,
+  "estimated_ms": 211109.12,
+  "difference_pct": 0.97,
+  "estimated_against": 209081.84
+ }
+}
