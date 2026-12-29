@@ -1,0 +1,546 @@
+{
+ "mlp": "f102bde1437284e8d907d2d2272c2787d34abba4dbbc3c7afbd23364dedac9af",
+ "width": 5,
+ "cutoff": 7.0,
+ "split": "prompts",
+ "n": 59,
+ "greedy": {
+  "words": 230,
+  "errors": 23,
+  "wer": 0.1,
+  "cer": 0.023224,
+  "better": 0,
+  "worse": 0,
+  "changed": 0,
+  "improved_edits": 0,
+  "extra_edits": 0,
+  "exact": 42
+ },
+ "beam": {
+  "words": 230,
+  "errors": 22,
+  "wer": 0.09565,
+  "cer": 0.021858,
+  "better": 1,
+  "worse": 0,
+  "changed": 1,
+  "improved_edits": 1,
+  "extra_edits": 0,
+  "exact": 43
+ },
+ "oracle": {
+  "words": 230,
+  "errors": 9,
+  "wer": 0.03913,
+  "cer": 0.011612,
+  "better": 12,
+  "worse": 0,
+  "changed": 12,
+  "improved_edits": 14,
+  "extra_edits": 0,
+  "exact": 50
+ },
+ "ms": {
+  "search": [
+   0.6,
+   4.812
+  ],
+  "total": [
+   0.982,
+   5.288
+  ]
+ },
+ "selected": [
+  0.32,
+  0.75,
+  -0.45,
+  0.0,
+  0.25
+ ],
+ "result": {
+  "words": 230,
+  "errors": 21,
+  "wer": 0.0913,
+  "cer": 0.021175,
+  "better": 3,
+  "worse": 1,
+  "changed": 6,
+  "improved_edits": 3,
+  "extra_edits": 1,
+  "exact": 42
+ },
+ "clips": [
+  {
+   "file": "denis-01",
+   "ref_words": 1,
+   "old": 1,
+   "new": 1,
+   "greedy": 1,
+   "cer_edits": 1
+  },
+  {
+   "file": "denis-04",
+   "ref_words": 1,
+   "old": 1,
+   "new": 1,
+   "greedy": 2,
+   "cer_edits": 1
+  },
+  {
+   "file": "denis-05",
+   "ref_words": 5,
+   "old": 0,
+   "new": 0,
+   "greedy": 0,
+   "cer_edits": 0
+  },
+  {
+   "file": "denis-06",
+   "ref_words": 3,
+   "old": 0,
+   "new": 0,
+   "greedy": 0,
+   "cer_edits": 0
+  },
+  {
+   "file": "denis-07",
+   "ref_words": 4,
+   "old": 0,
+   "new": 0,
+   "greedy": 0,
+   "cer_edits": 0
+  },
+  {
+   "file": "denis-08",
+   "ref_words": 3,
+   "old": 0,
+   "new": 0,
+   "greedy": 0,
+   "cer_edits": 0
+  },
+  {
+   "file": "denis-09",
+   "ref_words": 7,
+   "old": 1,
+   "new": 1,
+   "greedy": 2,
+   "cer_edits": 2
+  },
+  {
+   "file": "denis-10",
+   "ref_words": 7,
+   "old": 1,
+   "new": 1,
+   "greedy": 1,
+   "cer_edits": 1
+  },
+  {
+   "file": "denis-11",
+   "ref_words": 4,
+   "old": 2,
+   "new": 2,
+   "greedy": 2,
+   "cer_edits": 2
+  },
+  {
+   "file": "denis-12",
+   "ref_words": 6,
+   "old": 0,
+   "new": 0,
+   "greedy": 0,
+   "cer_edits": 0
+  },
+  {
+   "file": "denis-13",
+   "ref_words": 3,
+   "old": 0,
+   "new": 0,
+   "greedy": 0,
+   "cer_edits": 0
+  },
+  {
+   "file": "denis-14",
+   "ref_words": 4,
+   "old": 0,
+   "new": 0,
+   "greedy": 0,
+   "cer_edits": 0
+  },
+  {
+   "file": "denis-15",
+   "ref_words": 7,
+   "old": 2,
+   "new": 1,
+   "greedy": 3,
+   "cer_edits": 2
+  },
+  {
+   "file": "denis-16",
+   "ref_words": 2,
+   "old": 0,
+   "new": 0,
+   "greedy": 0,
+   "cer_edits": 0
+  },
+  {
+   "file": "denis-17",
+   "ref_words": 2,
+   "old": 0,
+   "new": 0,
+   "greedy": 0,
+   "cer_edits": 0
+  },
+  {
+   "file": "denis-18",
+   "ref_words": 1,
+   "old": 0,
+   "new": 0,
+   "greedy": 0,
+   "cer_edits": 0
+  },
+  {
+   "file": "denis-19",
+   "ref_words": 2,
+   "old": 0,
+   "new": 0,
+   "greedy": 0,
+   "cer_edits": 0
+  },
+  {
+   "file": "denis-20",
+   "ref_words": 6,
+   "old": 1,
+   "new": 1,
+   "greedy": 2,
+   "cer_edits": 2
+  },
+  {
+   "file": "denis-21",
+   "ref_words": 2,
+   "old": 2,
+   "new": 2,
+   "greedy": 5,
+   "cer_edits": 5
+  },
+  {
+   "file": "denis-22",
+   "ref_words": 3,
+   "old": 0,
+   "new": 0,
+   "greedy": 0,
+   "cer_edits": 0
+  },
+  {
+   "file": "denis-23",
+   "ref_words": 5,
+   "old": 1,
+   "new": 1,
+   "greedy": 1,
+   "cer_edits": 1
+  },
+  {
+   "file": "dmitri-05",
+   "ref_words": 5,
+   "old": 0,
+   "new": 0,
+   "greedy": 0,
+   "cer_edits": 0
+  },
+  {
+   "file": "dmitri-06",
+   "ref_words": 3,
+   "old": 0,
+   "new": 0,
+   "greedy": 0,
+   "cer_edits": 0
+  },
+  {
+   "file": "dmitri-07",
+   "ref_words": 4,
+   "old": 0,
+   "new": 0,
+   "greedy": 0,
+   "cer_edits": 0
+  },
+  {
+   "file": "dmitri-08",
+   "ref_words": 3,
+   "old": 0,
+   "new": 0,
+   "greedy": 0,
+   "cer_edits": 0
+  },
+  {
+   "file": "dmitri-09",
+   "ref_words": 7,
+   "old": 0,
+   "new": 0,
+   "greedy": 0,
+   "cer_edits": 0
+  },
+  {
+   "file": "dmitri-10",
+   "ref_words": 7,
+   "old": 1,
+   "new": 1,
+   "greedy": 1,
+   "cer_edits": 1
+  },
+  {
+   "file": "dmitri-11",
+   "ref_words": 4,
+   "old": 3,
+   "new": 3,
+   "greedy": 3,
+   "cer_edits": 3
+  },
+  {
+   "file": "dmitri-12",
+   "ref_words": 6,
+   "old": 0,
+   "new": 0,
+   "greedy": 0,
+   "cer_edits": 0
+  },
+  {
+   "file": "dmitri-13",
+   "ref_words": 3,
+   "old": 0,
+   "new": 0,
+   "greedy": 0,
+   "cer_edits": 0
+  },
+  {
+   "file": "dmitri-14",
+   "ref_words": 4,
+   "old": 0,
+   "new": 0,
+   "greedy": 0,
+   "cer_edits": 0
+  },
+  {
+   "file": "dmitri-15",
+   "ref_words": 7,
+   "old": 2,
+   "new": 1,
+   "greedy": 3,
+   "cer_edits": 2
+  },
+  {
+   "file": "dmitri-16",
+   "ref_words": 2,
+   "old": 0,
+   "new": 0,
+   "greedy": 0,
+   "cer_edits": 0
+  },
+  {
+   "file": "dmitri-17",
+   "ref_words": 2,
+   "old": 0,
+   "new": 0,
+   "greedy": 0,
+   "cer_edits": 0
+  },
+  {
+   "file": "dmitri-18",
+   "ref_words": 1,
+   "old": 0,
+   "new": 0,
+   "greedy": 0,
+   "cer_edits": 0
+  },
+  {
+   "file": "dmitri-19",
+   "ref_words": 2,
+   "old": 0,
+   "new": 0,
+   "greedy": 0,
+   "cer_edits": 0
+  },
+  {
+   "file": "dmitri-20",
+   "ref_words": 6,
+   "old": 1,
+   "new": 1,
+   "greedy": 2,
+   "cer_edits": 2
+  },
+  {
+   "file": "dmitri-21",
+   "ref_words": 2,
+   "old": 0,
+   "new": 0,
+   "greedy": 0,
+   "cer_edits": 0
+  },
+  {
+   "file": "dmitri-22",
+   "ref_words": 3,
+   "old": 0,
+   "new": 0,
+   "greedy": 0,
+   "cer_edits": 0
+  },
+  {
+   "file": "dmitri-23",
+   "ref_words": 5,
+   "old": 0,
+   "new": 0,
+   "greedy": 0,
+   "cer_edits": 0
+  },
+  {
+   "file": "natasha-05",
+   "ref_words": 5,
+   "old": 1,
+   "new": 0,
+   "greedy": 1,
+   "cer_edits": 0
+  },
+  {
+   "file": "natasha-06",
+   "ref_words": 3,
+   "old": 0,
+   "new": 0,
+   "greedy": 0,
+   "cer_edits": 0
+  },
+  {
+   "file": "natasha-07",
+   "ref_words": 4,
+   "old": 0,
+   "new": 0,
+   "greedy": 0,
+   "cer_edits": 0
+  },
+  {
+   "file": "natasha-08",
+   "ref_words": 3,
+   "old": 0,
+   "new": 0,
+   "greedy": 0,
+   "cer_edits": 0
+  },
+  {
+   "file": "natasha-09",
+   "ref_words": 7,
+   "old": 1,
+   "new": 1,
+   "greedy": 2,
+   "cer_edits": 2
+  },
+  {
+   "file": "natasha-10",
+   "ref_words": 7,
+   "old": 0,
+   "new": 0,
+   "greedy": 0,
+   "cer_edits": 0
+  },
+  {
+   "file": "natasha-11",
+   "ref_words": 4,
+   "old": 1,
+   "new": 1,
+   "greedy": 1,
+   "cer_edits": 1
+  },
+  {
+   "file": "natasha-12",
+   "ref_words": 6,
+   "old": 0,
+   "new": 0,
+   "greedy": 0,
+   "cer_edits": 0
+  },
+  {
+   "file": "natasha-13",
+   "ref_words": 3,
+   "old": 0,
+   "new": 0,
+   "greedy": 0,
+   "cer_edits": 0
+  },
+  {
+   "file": "natasha-14",
+   "ref_words": 4,
+   "old": 0,
+   "new": 0,
+   "greedy": 0,
+   "cer_edits": 0
+  },
+  {
+   "file": "natasha-15",
+   "ref_words": 7,
+   "old": 1,
+   "new": 1,
+   "greedy": 2,
+   "cer_edits": 2
+  },
+  {
+   "file": "natasha-16",
+   "ref_words": 2,
+   "old": 0,
+   "new": 0,
+   "greedy": 0,
+   "cer_edits": 0
+  },
+  {
+   "file": "natasha-17",
+   "ref_words": 2,
+   "old": 0,
+   "new": 0,
+   "greedy": 0,
+   "cer_edits": 0
+  },
+  {
+   "file": "natasha-18",
+   "ref_words": 1,
+   "old": 0,
+   "new": 1,
+   "greedy": 0,
+   "cer_edits": 1
+  },
+  {
+   "file": "natasha-19",
+   "ref_words": 2,
+   "old": 0,
+   "new": 0,
+   "greedy": 0,
+   "cer_edits": 0
+  },
+  {
+   "file": "natasha-20",
+   "ref_words": 6,
+   "old": 0,
+   "new": 0,
+   "greedy": 0,
+   "cer_edits": 0
+  },
+  {
+   "file": "natasha-21",
+   "ref_words": 2,
+   "old": 0,
+   "new": 0,
+   "greedy": 0,
+   "cer_edits": 0
+  },
+  {
+   "file": "natasha-22",
+   "ref_words": 3,
+   "old": 0,
+   "new": 0,
+   "greedy": 0,
+   "cer_edits": 0
+  },
+  {
+   "file": "natasha-23",
+   "ref_words": 5,
+   "old": 0,
+   "new": 0,
+   "greedy": 0,
+   "cer_edits": 0
+  }
+ ]
+}

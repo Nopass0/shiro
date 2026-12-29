@@ -1,0 +1,61 @@
+name: Shiro Windows ASR and older CPU compatibility
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+env:
+  OMP_NUM_THREADS: '1'
+  MKL_NUM_THREADS: '1'
+  OPENBLAS_NUM_THREADS: '1'
+  PYTHONUTF8: '1'
+jobs:
+  compact:
+    name: Windows speech accuracy and process memory on recorded voices
+    runs-on: windows-2025
+    timeout-minutes: 28
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - name: Download and check the fixed data and model hashes
+        run: |
+          Get-CimInstance Win32_Processor | Select-Object Name,NumberOfLogicalProcessors
+          python -m pip install --only-binary=:all: numpy==2.2.6 onnxruntime==1.24.4 onnx==1.24.0 rapidfuzz soundfile requests
+          if ($LASTEXITCODE -ne 0) { throw 'Speech dependencies unavailable' }
+          python -B -m scripts.get_audio
+          if ($LASTEXITCODE -ne 0) { throw 'T-One could not be verified' }
+          python -B -c "from scripts.sound_data import fleurs; fleurs()"
+          if ($LASTEXITCODE -ne 0) { throw 'FLEURS could not be verified' }
+      - name: Compare three numerical variants on the same 96 clips
+        run: |
+          New-Item -Type Directory -Force staging/asr
+          foreach ($bits in @("7", "8", "original")) {
+            $extra = @()
+            if ($bits -ne "original") {
+              python -B -m scripts.tone_cpu "runs/asr/$bits.onnx" --bits $bits
+              if ($LASTEXITCODE -ne 0) { throw 'Conversion failed' }
+              $extra = @('--model', "runs/asr/$bits.onnx")
+            }
+            python -B -m bench.tone_paired "staging/asr/test-$bits.json" --count 96 @extra
+            if ($LASTEXITCODE -ne 0) { throw 'Failed to recognize speech' }
+          }
+      - name: Verify recorded far-field speech without exporting audio or transcripts
+        run: |
+          python -m pip install --only-binary=:all: pyarrow==27.0.0
+          if ($LASTEXITCODE -ne 0) { throw 'Audio reader not installed' }
+          python -B -m bench.far_audio staging/asr/room-7.json --online --model runs/asr/7.onnx --count 200
+          if ($LASTEXITCODE -ne 0) { throw 'Unable to verify recordings' }
+          python -B -m bench.far_audio staging/asr/room-original.json --count 200
+          if ($LASTEXITCODE -ne 0) { throw 'Baseline failed' }
+      - name: Save only numerical scores with sample indices
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: shiro-asr-windows
+          path: staging/asr/*.json
+          retention-days: 3
+          if-no-files-found: warn

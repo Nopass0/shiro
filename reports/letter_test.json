@@ -1,0 +1,1610 @@
+{
+ "mlp": "f102bde1437284e8d907d2d2272c2787d34abba4dbbc3c7afbd23364dedac9af",
+ "width": 5,
+ "cutoff": 7.0,
+ "split": "test",
+ "n": 192,
+ "greedy": {
+  "words": 3500,
+  "errors": 358,
+  "wer": 0.10229,
+  "cer": 0.033633,
+  "better": 0,
+  "worse": 0,
+  "changed": 0,
+  "improved_edits": 0,
+  "extra_edits": 0,
+  "exact": 57
+ },
+ "beam": {
+  "words": 3500,
+  "errors": 355,
+  "wer": 0.10143,
+  "cer": 0.033389,
+  "better": 8,
+  "worse": 3,
+  "changed": 16,
+  "improved_edits": 9,
+  "extra_edits": 6,
+  "exact": 58
+ },
+ "oracle": {
+  "words": 3500,
+  "errors": 277,
+  "wer": 0.07914,
+  "cer": 0.030294,
+  "better": 72,
+  "worse": 3,
+  "changed": 79,
+  "improved_edits": 85,
+  "extra_edits": 4,
+  "exact": 82
+ },
+ "ms": {
+  "search": [
+   6.724,
+   18.914
+  ],
+  "total": [
+   8.139,
+   23.707
+  ]
+ },
+ "selected": [
+  0.32,
+  0.75,
+  -0.45,
+  0.0,
+  0.25
+ ],
+ "result": {
+  "words": 3500,
+  "errors": 361,
+  "wer": 0.10314,
+  "cer": 0.033796,
+  "better": 13,
+  "worse": 12,
+  "changed": 34,
+  "improved_edits": 14,
+  "extra_edits": 17,
+  "exact": 54
+ },
+ "clips": [
+  {
+   "file": "10042203520901241191.wav",
+   "ref_words": 9,
+   "old": 2,
+   "new": 2,
+   "greedy": 7,
+   "cer_edits": 7
+  },
+  {
+   "file": "10121434821159649865.wav",
+   "ref_words": 14,
+   "old": 1,
+   "new": 1,
+   "greedy": 1,
+   "cer_edits": 1
+  },
+  {
+   "file": "10189896593749349276.wav",
+   "ref_words": 20,
+   "old": 7,
+   "new": 6,
+   "greedy": 35,
+   "cer_edits": 35
+  },
+  {
+   "file": "10215205936009281840.wav",
+   "ref_words": 18,
+   "old": 2,
+   "new": 2,
+   "greedy": 4,
+   "cer_edits": 4
+  },
+  {
+   "file": "10221250944584729444.wav",
+   "ref_words": 11,
+   "old": 0,
+   "new": 0,
+   "greedy": 0,
+   "cer_edits": 0
+  },
+  {
+   "file": "10267351211453560920.wav",
+   "ref_words": 16,
+   "old": 0,
+   "new": 0,
+   "greedy": 0,
+   "cer_edits": 0
+  },
+  {
+   "file": "10419862324962592525.wav",
+   "ref_words": 20,
+   "old": 5,
+   "new": 4,
+   "greedy": 6,
+   "cer_edits": 5
+  },
+  {
+   "file": "10479463149729837036.wav",
+   "ref_words": 20,
+   "old": 3,
+   "new": 3,
+   "greedy": 2,
+   "cer_edits": 2
+  },
+  {
+   "file": "1050167374088424092.wav",
+   "ref_words": 16,
+   "old": 2,
+   "new": 2,
+   "greedy": 2,
+   "cer_edits": 2
+  },
+  {
+   "file": "10506159478104812570.wav",
+   "ref_words": 35,
+   "old": 4,
+   "new": 4,
+   "greedy": 17,
+   "cer_edits": 17
+  },
+  {
+   "file": "10581557906207480822.wav",
+   "ref_words": 21,
+   "old": 2,
+   "new": 3,
+   "greedy": 3,
+   "cer_edits": 4
+  },
+  {
+   "file": "1058855104882293960.wav",
+   "ref_words": 12,
+   "old": 2,
+   "new": 2,
+   "greedy": 2,
+   "cer_edits": 2
+  },
+  {
+   "file": "1065971833196980048.wav",
+   "ref_words": 22,
+   "old": 0,
+   "new": 0,
+   "greedy": 0,
+   "cer_edits": 0
+  },
+  {
+   "file": "10711322117471784138.wav",
+   "ref_words": 19,
+   "old": 0,
+   "new": 2,
+   "greedy": 0,
+   "cer_edits": 1
+  },
+  {
+   "file": "10808105774950368408.wav",
+   "ref_words": 7,
+   "old": 0,
+   "new": 0,
+   "greedy": 0,
+   "cer_edits": 0
+  },
+  {
+   "file": "10948790688582597154.wav",
+   "ref_words": 19,
+   "old": 5,
+   "new": 5,
+   "greedy": 5,
+   "cer_edits": 5
+  },
+  {
+   "file": "11059399375379591775.wav",
+   "ref_words": 16,
+   "old": 1,
+   "new": 1,
+   "greedy": 2,
+   "cer_edits": 2
+  },
+  {
+   "file": "11390460149275538909.wav",
+   "ref_words": 12,
+   "old": 2,
+   "new": 2,
+   "greedy": 1,
+   "cer_edits": 1
+  },
+  {
+   "file": "11408842935408464737.wav",
+   "ref_words": 13,
+   "old": 1,
+   "new": 1,
+   "greedy": 1,
+   "cer_edits": 1
+  },
+  {
+   "file": "11496004405959155537.wav",
+   "ref_words": 14,
+   "old": 3,
+   "new": 2,
+   "greedy": 4,
+   "cer_edits": 3
+  },
+  {
+   "file": "11516705399449231913.wav",
+   "ref_words": 22,
+   "old": 0,
+   "new": 0,
+   "greedy": 0,
+   "cer_edits": 0
+  },
+  {
+   "file": "11538209856871971835.wav",
+   "ref_words": 13,
+   "old": 1,
+   "new": 1,
+   "greedy": 1,
+   "cer_edits": 1
+  },
+  {
+   "file": "11650213950805746980.wav",
+   "ref_words": 17,
+   "old": 1,
+   "new": 1,
+   "greedy": 1,
+   "cer_edits": 1
+  },
+  {
+   "file": "11755387280235189787.wav",
+   "ref_words": 21,
+   "old": 0,
+   "new": 0,
+   "greedy": 0,
+   "cer_edits": 0
+  },
+  {
+   "file": "12089526146093470370.wav",
+   "ref_words": 9,
+   "old": 0,
+   "new": 0,
+   "greedy": 0,
+   "cer_edits": 0
+  },
+  {
+   "file": "12368734240311629257.wav",
+   "ref_words": 24,
+   "old": 2,
+   "new": 2,
+   "greedy": 2,
+   "cer_edits": 2
+  },
+  {
+   "file": "12522313282742242546.wav",
+   "ref_words": 14,
+   "old": 0,
+   "new": 0,
+   "greedy": 0,
+   "cer_edits": 0
+  },
+  {
+   "file": "12682213204980623644.wav",
+   "ref_words": 16,
+   "old": 1,
+   "new": 1,
+   "greedy": 1,
+   "cer_edits": 1
+  },
+  {
+   "file": "12707319084832383490.wav",
+   "ref_words": 22,
+   "old": 3,
+   "new": 3,
+   "greedy": 5,
+   "cer_edits": 5
+  },
+  {
+   "file": "12754413816260450766.wav",
+   "ref_words": 16,
+   "old": 1,
+   "new": 1,
+   "greedy": 1,
+   "cer_edits": 1
+  },
+  {
+   "file": "1277872989383182246.wav",
+   "ref_words": 25,
+   "old": 1,
+   "new": 1,
+   "greedy": 6,
+   "cer_edits": 6
+  },
+  {
+   "file": "1286226851030608920.wav",
+   "ref_words": 23,
+   "old": 0,
+   "new": 0,
+   "greedy": 0,
+   "cer_edits": 0
+  },
+  {
+   "file": "12948496565456579682.wav",
+   "ref_words": 12,
+   "old": 0,
+   "new": 0,
+   "greedy": 0,
+   "cer_edits": 0
+  },
+  {
+   "file": "13032453514519630749.wav",
+   "ref_words": 23,
+   "old": 2,
+   "new": 2,
+   "greedy": 3,
+   "cer_edits": 3
+  },
+  {
+   "file": "13035932981123973585.wav",
+   "ref_words": 17,
+   "old": 0,
+   "new": 1,
+   "greedy": 0,
+   "cer_edits": 1
+  },
+  {
+   "file": "13064540794409324048.wav",
+   "ref_words": 37,
+   "old": 4,
+   "new": 3,
+   "greedy": 4,
+   "cer_edits": 5
+  },
+  {
+   "file": "13181303627914742171.wav",
+   "ref_words": 11,
+   "old": 0,
+   "new": 0,
+   "greedy": 0,
+   "cer_edits": 0
+  },
+  {
+   "file": "13384858818997306171.wav",
+   "ref_words": 9,
+   "old": 1,
+   "new": 1,
+   "greedy": 3,
+   "cer_edits": 3
+  },
+  {
+   "file": "13428902129030500496.wav",
+   "ref_words": 15,
+   "old": 0,
+   "new": 0,
+   "greedy": 0,
+   "cer_edits": 0
+  },
+  {
+   "file": "13441608534573947650.wav",
+   "ref_words": 10,
+   "old": 0,
+   "new": 0,
+   "greedy": 0,
+   "cer_edits": 0
+  },
+  {
+   "file": "13514983647512731177.wav",
+   "ref_words": 17,
+   "old": 1,
+   "new": 1,
+   "greedy": 1,
+   "cer_edits": 1
+  },
+  {
+   "file": "13597230403460168888.wav",
+   "ref_words": 25,
+   "old": 5,
+   "new": 4,
+   "greedy": 30,
+   "cer_edits": 29
+  },
+  {
+   "file": "13624814710514403064.wav",
+   "ref_words": 10,
+   "old": 1,
+   "new": 1,
+   "greedy": 1,
+   "cer_edits": 1
+  },
+  {
+   "file": "1377254906648533454.wav",
+   "ref_words": 14,
+   "old": 0,
+   "new": 0,
+   "greedy": 0,
+   "cer_edits": 0
+  },
+  {
+   "file": "13804023402848575702.wav",
+   "ref_words": 12,
+   "old": 0,
+   "new": 1,
+   "greedy": 0,
+   "cer_edits": 1
+  },
+  {
+   "file": "13997389095829116085.wav",
+   "ref_words": 12,
+   "old": 0,
+   "new": 0,
+   "greedy": 0,
+   "cer_edits": 0
+  },
+  {
+   "file": "14054007327019565321.wav",
+   "ref_words": 15,
+   "old": 0,
+   "new": 1,
+   "greedy": 0,
+   "cer_edits": 2
+  },
+  {
+   "file": "14068569887412964398.wav",
+   "ref_words": 10,
+   "old": 0,
+   "new": 0,
+   "greedy": 0,
+   "cer_edits": 0
+  },
+  {
+   "file": "14160035423126532654.wav",
+   "ref_words": 11,
+   "old": 0,
+   "new": 0,
+   "greedy": 0,
+   "cer_edits": 0
+  },
+  {
+   "file": "14170276214706038432.wav",
+   "ref_words": 20,
+   "old": 2,
+   "new": 2,
+   "greedy": 2,
+   "cer_edits": 2
+  },
+  {
+   "file": "14210988561188787203.wav",
+   "ref_words": 22,
+   "old": 1,
+   "new": 1,
+   "greedy": 2,
+   "cer_edits": 2
+  },
+  {
+   "file": "14621715680589510628.wav",
+   "ref_words": 17,
+   "old": 2,
+   "new": 2,
+   "greedy": 3,
+   "cer_edits": 3
+  },
+  {
+   "file": "14724834230290438483.wav",
+   "ref_words": 19,
+   "old": 1,
+   "new": 1,
+   "greedy": 1,
+   "cer_edits": 1
+  },
+  {
+   "file": "14887150788095903696.wav",
+   "ref_words": 18,
+   "old": 4,
+   "new": 4,
+   "greedy": 4,
+   "cer_edits": 4
+  },
+  {
+   "file": "15017094196757629353.wav",
+   "ref_words": 16,
+   "old": 0,
+   "new": 0,
+   "greedy": 0,
+   "cer_edits": 0
+  },
+  {
+   "file": "15069537867704390147.wav",
+   "ref_words": 16,
+   "old": 2,
+   "new": 2,
+   "greedy": 3,
+   "cer_edits": 3
+  },
+  {
+   "file": "15148266892267581241.wav",
+   "ref_words": 10,
+   "old": 2,
+   "new": 2,
+   "greedy": 8,
+   "cer_edits": 8
+  },
+  {
+   "file": "15164724693126216771.wav",
+   "ref_words": 23,
+   "old": 1,
+   "new": 1,
+   "greedy": 1,
+   "cer_edits": 1
+  },
+  {
+   "file": "15171374791724408002.wav",
+   "ref_words": 17,
+   "old": 2,
+   "new": 2,
+   "greedy": 4,
+   "cer_edits": 4
+  },
+  {
+   "file": "15252986718200704764.wav",
+   "ref_words": 7,
+   "old": 0,
+   "new": 0,
+   "greedy": 0,
+   "cer_edits": 0
+  },
+  {
+   "file": "15303013974169755884.wav",
+   "ref_words": 19,
+   "old": 0,
+   "new": 0,
+   "greedy": 0,
+   "cer_edits": 0
+  },
+  {
+   "file": "15303984925433418748.wav",
+   "ref_words": 14,
+   "old": 0,
+   "new": 0,
+   "greedy": 0,
+   "cer_edits": 0
+  },
+  {
+   "file": "15318292836784319983.wav",
+   "ref_words": 14,
+   "old": 0,
+   "new": 0,
+   "greedy": 0,
+   "cer_edits": 0
+  },
+  {
+   "file": "15443112433434816718.wav",
+   "ref_words": 7,
+   "old": 2,
+   "new": 2,
+   "greedy": 6,
+   "cer_edits": 6
+  },
+  {
+   "file": "15453886980411113928.wav",
+   "ref_words": 18,
+   "old": 4,
+   "new": 4,
+   "greedy": 8,
+   "cer_edits": 8
+  },
+  {
+   "file": "1563593177665907982.wav",
+   "ref_words": 9,
+   "old": 3,
+   "new": 3,
+   "greedy": 8,
+   "cer_edits": 9
+  },
+  {
+   "file": "15678348075250041721.wav",
+   "ref_words": 35,
+   "old": 3,
+   "new": 3,
+   "greedy": 15,
+   "cer_edits": 15
+  },
+  {
+   "file": "15711130908114000477.wav",
+   "ref_words": 14,
+   "old": 2,
+   "new": 2,
+   "greedy": 3,
+   "cer_edits": 3
+  },
+  {
+   "file": "15815435699609580069.wav",
+   "ref_words": 26,
+   "old": 2,
+   "new": 2,
+   "greedy": 3,
+   "cer_edits": 3
+  },
+  {
+   "file": "15825714963268274725.wav",
+   "ref_words": 7,
+   "old": 2,
+   "new": 2,
+   "greedy": 4,
+   "cer_edits": 4
+  },
+  {
+   "file": "15831057629221328872.wav",
+   "ref_words": 20,
+   "old": 4,
+   "new": 4,
+   "greedy": 6,
+   "cer_edits": 6
+  },
+  {
+   "file": "15868028326454185432.wav",
+   "ref_words": 24,
+   "old": 1,
+   "new": 1,
+   "greedy": 2,
+   "cer_edits": 2
+  },
+  {
+   "file": "16156057294939832912.wav",
+   "ref_words": 12,
+   "old": 2,
+   "new": 2,
+   "greedy": 2,
+   "cer_edits": 2
+  },
+  {
+   "file": "16278216103792530879.wav",
+   "ref_words": 37,
+   "old": 7,
+   "new": 8,
+   "greedy": 7,
+   "cer_edits": 8
+  },
+  {
+   "file": "16401100064950446126.wav",
+   "ref_words": 24,
+   "old": 4,
+   "new": 4,
+   "greedy": 4,
+   "cer_edits": 4
+  },
+  {
+   "file": "16661458800909881803.wav",
+   "ref_words": 16,
+   "old": 1,
+   "new": 1,
+   "greedy": 2,
+   "cer_edits": 2
+  },
+  {
+   "file": "16812627364597243454.wav",
+   "ref_words": 25,
+   "old": 7,
+   "new": 7,
+   "greedy": 33,
+   "cer_edits": 33
+  },
+  {
+   "file": "16967283169639703204.wav",
+   "ref_words": 18,
+   "old": 1,
+   "new": 1,
+   "greedy": 2,
+   "cer_edits": 2
+  },
+  {
+   "file": "16982623720014193926.wav",
+   "ref_words": 34,
+   "old": 5,
+   "new": 5,
+   "greedy": 6,
+   "cer_edits": 6
+  },
+  {
+   "file": "17031664160494123638.wav",
+   "ref_words": 24,
+   "old": 3,
+   "new": 3,
+   "greedy": 3,
+   "cer_edits": 3
+  },
+  {
+   "file": "17032878144153686257.wav",
+   "ref_words": 28,
+   "old": 2,
+   "new": 2,
+   "greedy": 3,
+   "cer_edits": 4
+  },
+  {
+   "file": "17036589354589725457.wav",
+   "ref_words": 24,
+   "old": 3,
+   "new": 3,
+   "greedy": 6,
+   "cer_edits": 6
+  },
+  {
+   "file": "171590987913602004.wav",
+   "ref_words": 28,
+   "old": 3,
+   "new": 3,
+   "greedy": 4,
+   "cer_edits": 4
+  },
+  {
+   "file": "17250778999812730751.wav",
+   "ref_words": 18,
+   "old": 0,
+   "new": 0,
+   "greedy": 0,
+   "cer_edits": 0
+  },
+  {
+   "file": "17328283931145121684.wav",
+   "ref_words": 18,
+   "old": 0,
+   "new": 0,
+   "greedy": 0,
+   "cer_edits": 0
+  },
+  {
+   "file": "17370299765881971684.wav",
+   "ref_words": 22,
+   "old": 2,
+   "new": 1,
+   "greedy": 2,
+   "cer_edits": 1
+  },
+  {
+   "file": "17553996289576040758.wav",
+   "ref_words": 30,
+   "old": 0,
+   "new": 0,
+   "greedy": 0,
+   "cer_edits": 0
+  },
+  {
+   "file": "17628405218537201126.wav",
+   "ref_words": 16,
+   "old": 0,
+   "new": 0,
+   "greedy": 0,
+   "cer_edits": 0
+  },
+  {
+   "file": "1764845503646246383.wav",
+   "ref_words": 12,
+   "old": 3,
+   "new": 3,
+   "greedy": 3,
+   "cer_edits": 3
+  },
+  {
+   "file": "17691028389070569432.wav",
+   "ref_words": 49,
+   "old": 26,
+   "new": 26,
+   "greedy": 145,
+   "cer_edits": 145
+  },
+  {
+   "file": "17702210831373629397.wav",
+   "ref_words": 16,
+   "old": 1,
+   "new": 1,
+   "greedy": 2,
+   "cer_edits": 2
+  },
+  {
+   "file": "17759731324642522129.wav",
+   "ref_words": 22,
+   "old": 4,
+   "new": 3,
+   "greedy": 7,
+   "cer_edits": 6
+  },
+  {
+   "file": "17790968494629878441.wav",
+   "ref_words": 17,
+   "old": 1,
+   "new": 1,
+   "greedy": 1,
+   "cer_edits": 1
+  },
+  {
+   "file": "17844937092446687918.wav",
+   "ref_words": 20,
+   "old": 4,
+   "new": 4,
+   "greedy": 4,
+   "cer_edits": 4
+  },
+  {
+   "file": "1784751876615572887.wav",
+   "ref_words": 17,
+   "old": 0,
+   "new": 0,
+   "greedy": 0,
+   "cer_edits": 0
+  },
+  {
+   "file": "17918258357230101616.wav",
+   "ref_words": 23,
+   "old": 3,
+   "new": 3,
+   "greedy": 3,
+   "cer_edits": 3
+  },
+  {
+   "file": "17944866264813815490.wav",
+   "ref_words": 13,
+   "old": 0,
+   "new": 0,
+   "greedy": 0,
+   "cer_edits": 0
+  },
+  {
+   "file": "18002544317706156101.wav",
+   "ref_words": 17,
+   "old": 1,
+   "new": 1,
+   "greedy": 3,
+   "cer_edits": 2
+  },
+  {
+   "file": "18053557184820105744.wav",
+   "ref_words": 24,
+   "old": 1,
+   "new": 1,
+   "greedy": 2,
+   "cer_edits": 2
+  },
+  {
+   "file": "18217050715341430821.wav",
+   "ref_words": 23,
+   "old": 0,
+   "new": 0,
+   "greedy": 0,
+   "cer_edits": 0
+  },
+  {
+   "file": "18366600122109610780.wav",
+   "ref_words": 21,
+   "old": 0,
+   "new": 0,
+   "greedy": 0,
+   "cer_edits": 0
+  },
+  {
+   "file": "18380473692645993159.wav",
+   "ref_words": 19,
+   "old": 0,
+   "new": 1,
+   "greedy": 0,
+   "cer_edits": 1
+  },
+  {
+   "file": "18402449285202103401.wav",
+   "ref_words": 16,
+   "old": 0,
+   "new": 0,
+   "greedy": 0,
+   "cer_edits": 0
+  },
+  {
+   "file": "2004543909062129286.wav",
+   "ref_words": 16,
+   "old": 2,
+   "new": 2,
+   "greedy": 2,
+   "cer_edits": 2
+  },
+  {
+   "file": "2037710569312656592.wav",
+   "ref_words": 14,
+   "old": 0,
+   "new": 0,
+   "greedy": 0,
+   "cer_edits": 0
+  },
+  {
+   "file": "2072451163826866964.wav",
+   "ref_words": 25,
+   "old": 6,
+   "new": 8,
+   "greedy": 11,
+   "cer_edits": 12
+  },
+  {
+   "file": "219243987049617448.wav",
+   "ref_words": 23,
+   "old": 2,
+   "new": 2,
+   "greedy": 2,
+   "cer_edits": 2
+  },
+  {
+   "file": "2467366991399890479.wav",
+   "ref_words": 16,
+   "old": 0,
+   "new": 0,
+   "greedy": 0,
+   "cer_edits": 0
+  },
+  {
+   "file": "2511562069463775158.wav",
+   "ref_words": 25,
+   "old": 0,
+   "new": 0,
+   "greedy": 0,
+   "cer_edits": 0
+  },
+  {
+   "file": "2653568755678748277.wav",
+   "ref_words": 25,
+   "old": 7,
+   "new": 7,
+   "greedy": 33,
+   "cer_edits": 33
+  },
+  {
+   "file": "2696806464082451388.wav",
+   "ref_words": 22,
+   "old": 1,
+   "new": 1,
+   "greedy": 1,
+   "cer_edits": 1
+  },
+  {
+   "file": "2711491185545234386.wav",
+   "ref_words": 22,
+   "old": 2,
+   "new": 2,
+   "greedy": 2,
+   "cer_edits": 2
+  },
+  {
+   "file": "2799797947177572218.wav",
+   "ref_words": 18,
+   "old": 1,
+   "new": 1,
+   "greedy": 1,
+   "cer_edits": 1
+  },
+  {
+   "file": "3012575076165312120.wav",
+   "ref_words": 17,
+   "old": 0,
+   "new": 0,
+   "greedy": 0,
+   "cer_edits": 0
+  },
+  {
+   "file": "3247088092324256031.wav",
+   "ref_words": 35,
+   "old": 4,
+   "new": 4,
+   "greedy": 16,
+   "cer_edits": 16
+  },
+  {
+   "file": "3380367937054309282.wav",
+   "ref_words": 19,
+   "old": 3,
+   "new": 3,
+   "greedy": 8,
+   "cer_edits": 8
+  },
+  {
+   "file": "3410596540009529173.wav",
+   "ref_words": 17,
+   "old": 1,
+   "new": 1,
+   "greedy": 2,
+   "cer_edits": 2
+  },
+  {
+   "file": "3535671949711584204.wav",
+   "ref_words": 16,
+   "old": 0,
+   "new": 0,
+   "greedy": 0,
+   "cer_edits": 0
+  },
+  {
+   "file": "357783834796390089.wav",
+   "ref_words": 14,
+   "old": 2,
+   "new": 2,
+   "greedy": 3,
+   "cer_edits": 3
+  },
+  {
+   "file": "3832089573134621088.wav",
+   "ref_words": 18,
+   "old": 1,
+   "new": 1,
+   "greedy": 1,
+   "cer_edits": 1
+  },
+  {
+   "file": "3877638269221715880.wav",
+   "ref_words": 14,
+   "old": 5,
+   "new": 5,
+   "greedy": 8,
+   "cer_edits": 8
+  },
+  {
+   "file": "3915777069219360536.wav",
+   "ref_words": 9,
+   "old": 5,
+   "new": 5,
+   "greedy": 7,
+   "cer_edits": 7
+  },
+  {
+   "file": "3990167718683479817.wav",
+   "ref_words": 14,
+   "old": 2,
+   "new": 2,
+   "greedy": 2,
+   "cer_edits": 2
+  },
+  {
+   "file": "4212250271455185496.wav",
+   "ref_words": 23,
+   "old": 1,
+   "new": 3,
+   "greedy": 2,
+   "cer_edits": 4
+  },
+  {
+   "file": "4434215297058368305.wav",
+   "ref_words": 19,
+   "old": 3,
+   "new": 3,
+   "greedy": 3,
+   "cer_edits": 3
+  },
+  {
+   "file": "4461590319967837790.wav",
+   "ref_words": 10,
+   "old": 1,
+   "new": 1,
+   "greedy": 7,
+   "cer_edits": 7
+  },
+  {
+   "file": "4523812289885446588.wav",
+   "ref_words": 25,
+   "old": 2,
+   "new": 1,
+   "greedy": 2,
+   "cer_edits": 1
+  },
+  {
+   "file": "4534929749468861942.wav",
+   "ref_words": 20,
+   "old": 7,
+   "new": 9,
+   "greedy": 36,
+   "cer_edits": 37
+  },
+  {
+   "file": "4742160061512262204.wav",
+   "ref_words": 23,
+   "old": 5,
+   "new": 5,
+   "greedy": 10,
+   "cer_edits": 10
+  },
+  {
+   "file": "4777896045482224388.wav",
+   "ref_words": 12,
+   "old": 2,
+   "new": 2,
+   "greedy": 5,
+   "cer_edits": 5
+  },
+  {
+   "file": "4787394399577302793.wav",
+   "ref_words": 17,
+   "old": 1,
+   "new": 1,
+   "greedy": 1,
+   "cer_edits": 1
+  },
+  {
+   "file": "4849049418684077712.wav",
+   "ref_words": 20,
+   "old": 0,
+   "new": 0,
+   "greedy": 0,
+   "cer_edits": 0
+  },
+  {
+   "file": "4886081900191903188.wav",
+   "ref_words": 19,
+   "old": 1,
+   "new": 1,
+   "greedy": 1,
+   "cer_edits": 1
+  },
+  {
+   "file": "5181908301946070905.wav",
+   "ref_words": 25,
+   "old": 2,
+   "new": 3,
+   "greedy": 2,
+   "cer_edits": 3
+  },
+  {
+   "file": "5278037647674298147.wav",
+   "ref_words": 7,
+   "old": 1,
+   "new": 1,
+   "greedy": 1,
+   "cer_edits": 1
+  },
+  {
+   "file": "5314320187103278966.wav",
+   "ref_words": 20,
+   "old": 1,
+   "new": 1,
+   "greedy": 2,
+   "cer_edits": 2
+  },
+  {
+   "file": "5462996566050810266.wav",
+   "ref_words": 29,
+   "old": 2,
+   "new": 2,
+   "greedy": 2,
+   "cer_edits": 2
+  },
+  {
+   "file": "5678210253410067157.wav",
+   "ref_words": 14,
+   "old": 3,
+   "new": 3,
+   "greedy": 3,
+   "cer_edits": 3
+  },
+  {
+   "file": "5910486895547002809.wav",
+   "ref_words": 16,
+   "old": 2,
+   "new": 2,
+   "greedy": 2,
+   "cer_edits": 2
+  },
+  {
+   "file": "5980615044719106244.wav",
+   "ref_words": 22,
+   "old": 4,
+   "new": 4,
+   "greedy": 13,
+   "cer_edits": 13
+  },
+  {
+   "file": "6339237829246576103.wav",
+   "ref_words": 14,
+   "old": 0,
+   "new": 0,
+   "greedy": 0,
+   "cer_edits": 0
+  },
+  {
+   "file": "6359768328787110987.wav",
+   "ref_words": 20,
+   "old": 2,
+   "new": 2,
+   "greedy": 2,
+   "cer_edits": 2
+  },
+  {
+   "file": "6399001730638392127.wav",
+   "ref_words": 20,
+   "old": 2,
+   "new": 2,
+   "greedy": 3,
+   "cer_edits": 3
+  },
+  {
+   "file": "6468953326887344690.wav",
+   "ref_words": 15,
+   "old": 3,
+   "new": 3,
+   "greedy": 3,
+   "cer_edits": 2
+  },
+  {
+   "file": "6481893313994563196.wav",
+   "ref_words": 25,
+   "old": 5,
+   "new": 4,
+   "greedy": 6,
+   "cer_edits": 5
+  },
+  {
+   "file": "6507906531538592053.wav",
+   "ref_words": 20,
+   "old": 4,
+   "new": 4,
+   "greedy": 5,
+   "cer_edits": 4
+  },
+  {
+   "file": "6697640621774645004.wav",
+   "ref_words": 19,
+   "old": 1,
+   "new": 1,
+   "greedy": 2,
+   "cer_edits": 2
+  },
+  {
+   "file": "6830791263842976560.wav",
+   "ref_words": 21,
+   "old": 2,
+   "new": 2,
+   "greedy": 2,
+   "cer_edits": 2
+  },
+  {
+   "file": "6859101083662614704.wav",
+   "ref_words": 10,
+   "old": 0,
+   "new": 0,
+   "greedy": 0,
+   "cer_edits": 0
+  },
+  {
+   "file": "6951674704431741698.wav",
+   "ref_words": 22,
+   "old": 2,
+   "new": 2,
+   "greedy": 3,
+   "cer_edits": 3
+  },
+  {
+   "file": "6968383399830904375.wav",
+   "ref_words": 9,
+   "old": 4,
+   "new": 2,
+   "greedy": 5,
+   "cer_edits": 4
+  },
+  {
+   "file": "7080423876317299432.wav",
+   "ref_words": 11,
+   "old": 0,
+   "new": 0,
+   "greedy": 0,
+   "cer_edits": 0
+  },
+  {
+   "file": "7159664386984025681.wav",
+   "ref_words": 15,
+   "old": 1,
+   "new": 1,
+   "greedy": 2,
+   "cer_edits": 2
+  },
+  {
+   "file": "7174685157982006261.wav",
+   "ref_words": 19,
+   "old": 2,
+   "new": 2,
+   "greedy": 3,
+   "cer_edits": 3
+  },
+  {
+   "file": "7200961572234514281.wav",
+   "ref_words": 23,
+   "old": 4,
+   "new": 4,
+   "greedy": 13,
+   "cer_edits": 13
+  },
+  {
+   "file": "7496146680278003194.wav",
+   "ref_words": 20,
+   "old": 3,
+   "new": 3,
+   "greedy": 2,
+   "cer_edits": 2
+  },
+  {
+   "file": "7518341577891979210.wav",
+   "ref_words": 16,
+   "old": 0,
+   "new": 0,
+   "greedy": 0,
+   "cer_edits": 0
+  },
+  {
+   "file": "7775687297396308565.wav",
+   "ref_words": 23,
+   "old": 3,
+   "new": 3,
+   "greedy": 10,
+   "cer_edits": 10
+  },
+  {
+   "file": "7856258512050419015.wav",
+   "ref_words": 14,
+   "old": 0,
+   "new": 0,
+   "greedy": 0,
+   "cer_edits": 0
+  },
+  {
+   "file": "8060931468897331584.wav",
+   "ref_words": 24,
+   "old": 2,
+   "new": 2,
+   "greedy": 1,
+   "cer_edits": 1
+  },
+  {
+   "file": "8090558351475711545.wav",
+   "ref_words": 22,
+   "old": 1,
+   "new": 1,
+   "greedy": 4,
+   "cer_edits": 4
+  },
+  {
+   "file": "8118373567052804837.wav",
+   "ref_words": 17,
+   "old": 2,
+   "new": 2,
+   "greedy": 4,
+   "cer_edits": 4
+  },
+  {
+   "file": "8225142484712001942.wav",
+   "ref_words": 22,
+   "old": 1,
+   "new": 0,
+   "greedy": 1,
+   "cer_edits": 0
+  },
+  {
+   "file": "8245914876578398784.wav",
+   "ref_words": 11,
+   "old": 2,
+   "new": 2,
+   "greedy": 2,
+   "cer_edits": 2
+  },
+  {
+   "file": "8292209001184880742.wav",
+   "ref_words": 10,
+   "old": 1,
+   "new": 1,
+   "greedy": 1,
+   "cer_edits": 1
+  },
+  {
+   "file": "8380956168768968771.wav",
+   "ref_words": 10,
+   "old": 0,
+   "new": 0,
+   "greedy": 0,
+   "cer_edits": 0
+  },
+  {
+   "file": "8416441379706842559.wav",
+   "ref_words": 26,
+   "old": 0,
+   "new": 0,
+   "greedy": 0,
+   "cer_edits": 0
+  },
+  {
+   "file": "8546790106490485194.wav",
+   "ref_words": 22,
+   "old": 3,
+   "new": 3,
+   "greedy": 3,
+   "cer_edits": 3
+  },
+  {
+   "file": "8561424697517659947.wav",
+   "ref_words": 14,
+   "old": 2,
+   "new": 2,
+   "greedy": 3,
+   "cer_edits": 4
+  },
+  {
+   "file": "8607836439926395395.wav",
+   "ref_words": 22,
+   "old": 1,
+   "new": 1,
+   "greedy": 1,
+   "cer_edits": 1
+  },
+  {
+   "file": "8615352657490921896.wav",
+   "ref_words": 25,
+   "old": 5,
+   "new": 5,
+   "greedy": 8,
+   "cer_edits": 8
+  },
+  {
+   "file": "8689892029826394680.wav",
+   "ref_words": 10,
+   "old": 1,
+   "new": 0,
+   "greedy": 1,
+   "cer_edits": 0
+  },
+  {
+   "file": "8700050546353627124.wav",
+   "ref_words": 9,
+   "old": 0,
+   "new": 0,
+   "greedy": 0,
+   "cer_edits": 0
+  },
+  {
+   "file": "878258027262061685.wav",
+   "ref_words": 17,
+   "old": 2,
+   "new": 2,
+   "greedy": 5,
+   "cer_edits": 5
+  },
+  {
+   "file": "8837902350998586269.wav",
+   "ref_words": 16,
+   "old": 0,
+   "new": 0,
+   "greedy": 0,
+   "cer_edits": 0
+  },
+  {
+   "file": "8858545612375448719.wav",
+   "ref_words": 20,
+   "old": 3,
+   "new": 3,
+   "greedy": 4,
+   "cer_edits": 4
+  },
+  {
+   "file": "8924428049839419313.wav",
+   "ref_words": 14,
+   "old": 0,
+   "new": 0,
+   "greedy": 0,
+   "cer_edits": 0
+  },
+  {
+   "file": "8947939212515872531.wav",
+   "ref_words": 18,
+   "old": 1,
+   "new": 1,
+   "greedy": 1,
+   "cer_edits": 1
+  },
+  {
+   "file": "8975942316022161593.wav",
+   "ref_words": 16,
+   "old": 2,
+   "new": 2,
+   "greedy": 2,
+   "cer_edits": 2
+  },
+  {
+   "file": "9007807144594340757.wav",
+   "ref_words": 20,
+   "old": 8,
+   "new": 8,
+   "greedy": 37,
+   "cer_edits": 37
+  },
+  {
+   "file": "9157017611598615817.wav",
+   "ref_words": 9,
+   "old": 0,
+   "new": 2,
+   "greedy": 0,
+   "cer_edits": 1
+  },
+  {
+   "file": "9243315335891988030.wav",
+   "ref_words": 13,
+   "old": 1,
+   "new": 1,
+   "greedy": 3,
+   "cer_edits": 3
+  },
+  {
+   "file": "9428644053298779663.wav",
+   "ref_words": 19,
+   "old": 1,
+   "new": 0,
+   "greedy": 1,
+   "cer_edits": 0
+  },
+  {
+   "file": "9495494405397180778.wav",
+   "ref_words": 28,
+   "old": 2,
+   "new": 2,
+   "greedy": 2,
+   "cer_edits": 2
+  },
+  {
+   "file": "9536204787403417523.wav",
+   "ref_words": 24,
+   "old": 1,
+   "new": 1,
+   "greedy": 1,
+   "cer_edits": 1
+  },
+  {
+   "file": "9605860571407883917.wav",
+   "ref_words": 12,
+   "old": 0,
+   "new": 0,
+   "greedy": 0,
+   "cer_edits": 0
+  },
+  {
+   "file": "9646399407901987194.wav",
+   "ref_words": 12,
+   "old": 0,
+   "new": 0,
+   "greedy": 0,
+   "cer_edits": 0
+  },
+  {
+   "file": "9696120993099924748.wav",
+   "ref_words": 21,
+   "old": 1,
+   "new": 1,
+   "greedy": 1,
+   "cer_edits": 1
+  },
+  {
+   "file": "9739883290588938942.wav",
+   "ref_words": 19,
+   "old": 0,
+   "new": 0,
+   "greedy": 0,
+   "cer_edits": 0
+  },
+  {
+   "file": "9751033223519110809.wav",
+   "ref_words": 19,
+   "old": 2,
+   "new": 2,
+   "greedy": 4,
+   "cer_edits": 4
+  },
+  {
+   "file": "9896981646044801397.wav",
+   "ref_words": 14,
+   "old": 0,
+   "new": 0,
+   "greedy": 0,
+   "cer_edits": 0
+  },
+  {
+   "file": "9945998967616795899.wav",
+   "ref_words": 18,
+   "old": 3,
+   "new": 3,
+   "greedy": 6,
+   "cer_edits": 6
+  }
+ ]
+}
