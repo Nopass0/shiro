@@ -5,7 +5,7 @@ from __future__ import annotations
 import time
 from pathlib import Path
 
-from .conversation import Interrupt, Response, prompt, winner
+from .conversation import Interrupt, Response, prompt, render, winner
 from .draft import Draft, verified_prefix
 from .draft_data import END
 from .llama import Controller
@@ -42,6 +42,7 @@ class Dialogue:
                 root, threads, backend="cpu", model=model, snapshots=snapshots
             )
         self.prefix = None
+        self.public_tokens = None
         self.ids = []
         self.hints = ()
         self.trace = {}
@@ -54,10 +55,50 @@ class Dialogue:
         self.engine.close()
 
     def clear(self):
+        # Only the compiled-in system text and role markers can outlive this
+        # reset. A prefix that even partially includes input must be discarded.
         self.ids.clear()
-        self.prefix = None
+        if self.prefix and self.prefix[0] != self.public_tokens:
+            self.prefix = None
         self.hints = ()
         self.engine.reset(clear=True)
+
+    def _public(self):
+        if self.public_tokens is None:
+            ids = self.engine.tokenize(render("", "", (), ()))
+            end = ids.index(END) + 5
+            self.public_tokens = ids[:end] if end <= 128 else []
+        return self.public_tokens
+
+    def warm(self, cancel):
+        """Prepare a fixed public prefix without reading user data or sampling."""
+        if self.ids or self.prefix or cancel():
+            return False
+        tokens = self._public()
+        if not tokens:
+            return False
+        m = self.engine
+        hook = Interrupt(m, cancel)
+        m.reset()
+        try:
+            with hook:
+                chunk = 96 if hook.install is not None else 32
+                for pos in range(0, len(tokens), chunk):
+                    if cancel():
+                        return False
+                    m.forward(tokens[pos : pos + chunk])
+                if cancel():
+                    return False
+                state = m.snapshot()
+                if state:
+                    self.prefix = (tokens, state)
+            return bool(self.prefix)
+        except RuntimeError:
+            if not hook.aborted or hook.failure is not None:
+                raise
+            return False
+        finally:
+            m.reset(clear=True)
 
     def _prefill(self, pre, cancel, chunk=96):
         m = self.engine
@@ -81,8 +122,9 @@ class Dialogue:
         cached = pos
         if pos == 0 and self.prefix is None:
             # Save the invariant system segment and the beginning of the user message.
-            end = pre.index(END) + 5
-            if 0 < end < len(pre) and end <= 128:
+            prefix = self._public()
+            end = len(prefix)
+            if 0 < end < len(pre) and prefix == pre[:end]:
                 while pos < end:
                     if cancel():
                         return None, 0

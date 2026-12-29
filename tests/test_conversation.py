@@ -368,3 +368,38 @@ def test_native_error_does_not_look_like_regular_interruption(monkeypatch):
         app.generate("Вопрос", cancel=cancel)
     assert Engine.callback is None
     assert app.engine.length == 0
+
+
+def test_public_warm_start_caches_only_the_role_header(monkeypatch):
+    app = bot(monkeypatch)
+    # The toy engine uses one character per token. Shorten the public header
+    # to fit the real 128-token cap while keeping the usual ChatML markers.
+    monkeypatch.setattr(chat, "SYSTEM", "Кратко.")
+    assert app.warm(lambda: False)
+    cached = app.prefix[0].copy()
+    assert cached and not app.ids and app.engine.length == 0
+    assert cached == app._public()
+    assert not app.warm(lambda: False)
+    first = app.generate("секретно", context="личная заметка")
+    assert app.trace["cached"] == len(cached)
+    app.clear()
+    assert app.engine.length == 0 and not app.ids
+    assert app.prefix[0] == cached
+    assert "секретно" not in "".join(map(chr, app.prefix[1]))
+    assert app.generate("другая тема") == first
+    assert "личная заметка" not in "".join(map(chr, app.ids))
+    app.prefix = ([323], [])
+    app.clear()
+    assert app.prefix is None
+
+
+def test_aborted_warm_never_pollutes_next_turn(monkeypatch):
+    app = bot(monkeypatch)
+    monkeypatch.setattr(chat, "SYSTEM", "Кратко.")
+    app.engine.trigger = True
+    assert not app.warm(lambda: True)
+    i = iter([False, False, True])
+    assert not app.warm(lambda: next(i, True))
+    assert not app.ids and not app.prefix and app.engine.length == 0
+    assert app.engine.callback is None
+    assert app.generate("вторая") == "да!"

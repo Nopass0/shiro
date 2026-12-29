@@ -1,0 +1,2661 @@
+{
+  "env": "Linux EPYC 4 CPUs affinity 0,1,3,4 shared quota 4; separate process per capture; live worker and Mel90; same UI stalls, parallel; A=1+2 B=1+1; stereo simulated loop 19%",
+  "order": "1001",
+  "totals": {
+    "1+2": {
+      "speech": {
+        "mute_ms": {
+          "count": 22,
+          "latency": {
+            "p50": 114.0,
+            "p95": 566.7,
+            "p99": 718.94,
+            "max": 758.0
+          }
+        },
+        "asr_ms": {
+          "count": 20,
+          "latency": {
+            "p50": 1435.5,
+            "p95": 1955.95,
+            "p99": 2897.59,
+            "max": 3133.0
+          }
+        },
+        "reply_from_asr_ms": {
+          "count": 20,
+          "latency": {
+            "p50": 219.0,
+            "p95": 368.15,
+            "p99": 446.43,
+            "max": 466.0
+          }
+        },
+        "before_stop_ms": {
+          "count": 2,
+          "latency": {
+            "p50": 349.5,
+            "p95": 360.75,
+            "p99": 361.75,
+            "max": 362.0
+          }
+        }
+      },
+      "clarifications": 2,
+      "traces": 8,
+      "race_success": 6,
+      "pause": 2,
+      "gaps": 1498,
+      "spacing_ms": {
+        "p50": 50.0019,
+        "p95": 53.9942,
+        "p99": 140.3436,
+        "max": 311.7487
+      },
+      "over_75": 44,
+      "over_150": 13,
+      "under_25": 5,
+      "tick_cost_ms": {
+        "p50": 0.0903,
+        "p95": 16.0379,
+        "p99": 68.7456,
+        "max": 258.2897
+      },
+      "callbacks": 13040,
+      "audio_late_ms": {
+        "p50": 0.111,
+        "p95": 3.2091,
+        "p99": 15.4976,
+        "max": 93.929
+      },
+      "audio_late_over_8ms": 275
+    },
+    "1+1": {
+      "speech": {
+        "mute_ms": {
+          "count": 21,
+          "latency": {
+            "p50": 108.0,
+            "p95": 510.0,
+            "p99": 1386.8,
+            "max": 1606.0
+          }
+        },
+        "asr_ms": {
+          "count": 19,
+          "latency": {
+            "p50": 1444.0,
+            "p95": 2362.7,
+            "p99": 2986.94,
+            "max": 3143.0
+          }
+        },
+        "reply_from_asr_ms": {
+          "count": 19,
+          "latency": {
+            "p50": 233.0,
+            "p95": 303.8,
+            "p99": 345.56,
+            "max": 356.0
+          }
+        },
+        "before_stop_ms": {
+          "count": 2,
+          "latency": {
+            "p50": 687.5,
+            "p95": 912.95,
+            "p99": 932.99,
+            "max": 938.0
+          }
+        }
+      },
+      "clarifications": 2,
+      "traces": 8,
+      "race_success": 6,
+      "pause": 2,
+      "gaps": 1515,
+      "spacing_ms": {
+        "p50": 50.0019,
+        "p95": 53.1445,
+        "p99": 162.3654,
+        "max": 536.9771
+      },
+      "over_75": 31,
+      "over_150": 17,
+      "under_25": 3,
+      "tick_cost_ms": {
+        "p50": 0.0752,
+        "p95": 13.4029,
+        "p99": 94.294,
+        "max": 441.8497
+      },
+      "callbacks": 13040,
+      "audio_late_ms": {
+        "p50": 0.112,
+        "p95": 3.7112,
+        "p99": 18.2122,
+        "max": 123.91
+      },
+      "audio_late_over_8ms": 347
+    }
+  },
+  "runs": [
+    {
+      "scenario": "race",
+      "trace": "32fe52378ff9328846964c384e57a11dbbcc4623025d357857702818212930a2",
+      "input_pcm": "6aa218d8a8835cec7e27e01da1ebce803cd0ff2366c6e62c37b2e2a71d068318",
+      "voice": "44069a7bec1383d13f0e3549b41d104f5b9a0f48f3d1a4f0a5e70b922e5196a5",
+      "cpus": 4,
+      "voice_threads": 1,
+      "duration_ms": 14336,
+      "echo": 0.1899999976158142,
+      "init_ms": 3829.267,
+      "steps": 204,
+      "refresh": 87,
+      "moving_turns": 97,
+      "jumps_with_turn": 4,
+      "gates": 6,
+      "contacts": 0,
+      "final": "success",
+      "engine": {
+        "p50": 0.1032,
+        "p95": 0.6558,
+        "p99": 4.0952,
+        "max": 18.3527
+      },
+      "with_render": {
+        "p50": 0.1519,
+        "p95": 11.0219,
+        "p99": 22.1984,
+        "max": 31.497
+      },
+      "observed": {
+        "p50": 0.2053,
+        "p95": 1.3405,
+        "p99": 8.4802,
+        "max": 18.3527
+      },
+      "cached": {
+        "p50": 0.0193,
+        "p95": 0.3061,
+        "p99": 0.6477,
+        "max": 2.9197
+      },
+      "egui_ms": {
+        "p50": 0.355,
+        "p95": 3.8654,
+        "p99": 44.222,
+        "max": 220.265
+      },
+      "egui_gap_ms": {
+        "p50": 25.0,
+        "p95": 27.0,
+        "p99": 61.9,
+        "max": 241.0
+      },
+      "move_update_gap_ms": {
+        "p50": 50.0,
+        "p95": 75.0,
+        "p99": 225.38,
+        "max": 266.0
+      },
+      "threaded": true,
+      "stalls_ms": [
+        [
+          2026,
+          2241
+        ],
+        [
+          5100,
+          5315
+        ],
+        [
+          8830,
+          9045
+        ]
+      ],
+      "step_interval_ms": {
+        "p50": 50.0036,
+        "p95": 56.2939,
+        "p99": 67.1844,
+        "max": 110.6898
+      },
+      "step_gap_over_75ms": 1,
+      "step_gap_under_25ms": 1,
+      "step_backlog": 17,
+      "over_50ms": 0,
+      "over_100ms_gap": 5,
+      "callbacks": 1792,
+      "callbacks_late_8ms": 45,
+      "callback_elapsed": {
+        "p50": 0.023,
+        "p95": 0.3728,
+        "p99": 3.0733,
+        "max": 48.91
+      },
+      "callback_delay": {
+        "p50": 0.104,
+        "p95": 3.1815,
+        "p99": 17.0349,
+        "max": 44.836
+      },
+      "first_sound_ms": 176,
+      "mutes": [
+        {
+          "signal": "Какой цвет?",
+          "onset_ms": 874.0,
+          "mute_ms": 510.0,
+          "asr_ms": 1367.0,
+          "heard": "какой цвет",
+          "vote": null,
+          "reply_from_asr_ms": 191,
+          "before_stop_ms": null
+        },
+        {
+          "signal": "По очереди.",
+          "onset_ms": 3492.0,
+          "mute_ms": 268.0,
+          "asr_ms": 1308.0,
+          "heard": "почереди",
+          "vote": 7,
+          "reply_from_asr_ms": 168,
+          "before_stop_ms": null
+        },
+        {
+          "signal": "Сколько осталось?",
+          "onset_ms": 6484.0,
+          "mute_ms": 108.0,
+          "asr_ms": 2016.0,
+          "heard": "сколько осталось",
+          "vote": null,
+          "reply_from_asr_ms": 260,
+          "before_stop_ms": null
+        }
+      ],
+      "events": [
+        [
+          0,
+          "ровно",
+          -0.001
+        ],
+        [
+          25,
+          "с азартом",
+          0.2601
+        ],
+        [
+          3653,
+          "терпеливо",
+          -0.14
+        ],
+        [
+          10300,
+          "ликуя",
+          0.8943
+        ]
+      ],
+      "warning": [],
+      "replies": null
+    },
+    {
+      "scenario": "race",
+      "trace": "bda2e72cfda9f16ebc205bb205723714e832effbe47f65c6011af6f08b30dc06",
+      "input_pcm": "6aa218d8a8835cec7e27e01da1ebce803cd0ff2366c6e62c37b2e2a71d068318",
+      "voice": "44069a7bec1383d13f0e3549b41d104f5b9a0f48f3d1a4f0a5e70b922e5196a5",
+      "cpus": 4,
+      "voice_threads": 2,
+      "duration_ms": 14336,
+      "echo": 0.1899999976158142,
+      "init_ms": 4412.507,
+      "steps": 204,
+      "refresh": 87,
+      "moving_turns": 97,
+      "jumps_with_turn": 4,
+      "gates": 6,
+      "contacts": 0,
+      "final": "success",
+      "engine": {
+        "p50": 0.1283,
+        "p95": 4.6168,
+        "p99": 11.9717,
+        "max": 30.3631
+      },
+      "with_render": {
+        "p50": 0.526,
+        "p95": 18.8284,
+        "p99": 41.1097,
+        "max": 98.0495
+      },
+      "observed": {
+        "p50": 0.2424,
+        "p95": 6.8909,
+        "p99": 14.5838,
+        "max": 30.3631
+      },
+      "cached": {
+        "p50": 0.0191,
+        "p95": 0.795,
+        "p99": 4.1927,
+        "max": 13.2642
+      },
+      "egui_ms": {
+        "p50": 0.412,
+        "p95": 31.5091,
+        "p99": 82.9569,
+        "max": 152.805
+      },
+      "egui_gap_ms": {
+        "p50": 25.0,
+        "p95": 37.0,
+        "p99": 134.84,
+        "max": 240.0
+      },
+      "move_update_gap_ms": {
+        "p50": 50.0,
+        "p95": 96.8,
+        "p99": 242.04,
+        "max": 283.0
+      },
+      "threaded": true,
+      "stalls_ms": [
+        [
+          2022,
+          2237
+        ],
+        [
+          5100,
+          5316
+        ],
+        [
+          8830,
+          9057
+        ]
+      ],
+      "step_interval_ms": {
+        "p50": 50.0008,
+        "p95": 54.009,
+        "p99": 103.9518,
+        "max": 152.2068
+      },
+      "step_gap_over_75ms": 4,
+      "step_gap_under_25ms": 0,
+      "step_backlog": 15,
+      "over_50ms": 2,
+      "over_100ms_gap": 8,
+      "callbacks": 1792,
+      "callbacks_late_8ms": 59,
+      "callback_elapsed": {
+        "p50": 0.027,
+        "p95": 1.36,
+        "p99": 7.0628,
+        "max": 55.287
+      },
+      "callback_delay": {
+        "p50": 0.105,
+        "p95": 4.5877,
+        "p99": 21.9557,
+        "max": 93.929
+      },
+      "first_sound_ms": 2440,
+      "mutes": [
+        {
+          "signal": "Какой цвет?",
+          "onset_ms": 874.0,
+          "mute_ms": 86.0,
+          "asr_ms": 1363.0,
+          "heard": "какой цвет",
+          "vote": null,
+          "reply_from_asr_ms": 203,
+          "before_stop_ms": null
+        },
+        {
+          "signal": "По очереди.",
+          "onset_ms": 3492.0,
+          "mute_ms": 324.0,
+          "asr_ms": 1408.0,
+          "heard": "почереди",
+          "vote": 7,
+          "reply_from_asr_ms": 308,
+          "before_stop_ms": null
+        },
+        {
+          "signal": "Сколько осталось?",
+          "onset_ms": 6484.0,
+          "mute_ms": 108.0,
+          "asr_ms": 1516.0,
+          "heard": "сколько осталось",
+          "vote": null,
+          "reply_from_asr_ms": 144,
+          "before_stop_ms": null
+        }
+      ],
+      "events": [
+        [
+          24,
+          "ровно",
+          -0.0013
+        ],
+        [
+          300,
+          "с азартом",
+          0.2597
+        ],
+        [
+          3550,
+          "терпеливо",
+          -0.14
+        ],
+        [
+          10625,
+          "ликуя",
+          0.8942
+        ]
+      ],
+      "warning": [],
+      "replies": null
+    },
+    {
+      "scenario": "race",
+      "trace": "d114a49061ce9e65a98d01c5680d6f25b321bcbe5ed6166fa29badb6e6542caa",
+      "input_pcm": "6aa218d8a8835cec7e27e01da1ebce803cd0ff2366c6e62c37b2e2a71d068318",
+      "voice": "44069a7bec1383d13f0e3549b41d104f5b9a0f48f3d1a4f0a5e70b922e5196a5",
+      "cpus": 4,
+      "voice_threads": 2,
+      "duration_ms": 14336,
+      "echo": 0.1899999976158142,
+      "init_ms": 4527.248,
+      "steps": 204,
+      "refresh": 87,
+      "moving_turns": 97,
+      "jumps_with_turn": 4,
+      "gates": 6,
+      "contacts": 0,
+      "final": "success",
+      "engine": {
+        "p50": 0.1359,
+        "p95": 10.0902,
+        "p99": 17.625,
+        "max": 35.5235
+      },
+      "with_render": {
+        "p50": 1.0607,
+        "p95": 33.3607,
+        "p99": 70.0747,
+        "max": 150.2309
+      },
+      "observed": {
+        "p50": 0.2262,
+        "p95": 12.9508,
+        "p99": 20.1495,
+        "max": 35.5235
+      },
+      "cached": {
+        "p50": 0.0195,
+        "p95": 3.6539,
+        "p99": 9.9107,
+        "max": 26.8503
+      },
+      "egui_ms": {
+        "p50": 0.423,
+        "p95": 34.3923,
+        "p99": 101.1569,
+        "max": 299.898
+      },
+      "egui_gap_ms": {
+        "p50": 25.0,
+        "p95": 44.1,
+        "p99": 185.32,
+        "max": 302.0
+      },
+      "move_update_gap_ms": {
+        "p50": 50.0,
+        "p95": 109.8,
+        "p99": 238.9,
+        "max": 302.0
+      },
+      "threaded": true,
+      "stalls_ms": [
+        [
+          2021,
+          2238
+        ],
+        [
+          5102,
+          5318
+        ],
+        [
+          8831,
+          9046
+        ]
+      ],
+      "step_interval_ms": {
+        "p50": 49.9996,
+        "p95": 64.6047,
+        "p99": 162.1549,
+        "max": 214.2697
+      },
+      "step_gap_over_75ms": 9,
+      "step_gap_under_25ms": 0,
+      "step_backlog": 21,
+      "over_50ms": 6,
+      "over_100ms_gap": 14,
+      "callbacks": 1792,
+      "callbacks_late_8ms": 45,
+      "callback_elapsed": {
+        "p50": 0.028,
+        "p95": 1.4784,
+        "p99": 7.0613,
+        "max": 31.416
+      },
+      "callback_delay": {
+        "p50": 0.115,
+        "p95": 3.3755,
+        "p99": 15.2577,
+        "max": 42.627
+      },
+      "first_sound_ms": 168,
+      "mutes": [
+        {
+          "signal": "Какой цвет?",
+          "onset_ms": 874.0,
+          "mute_ms": 758.0,
+          "asr_ms": 1426.0,
+          "heard": "какой цвет",
+          "vote": null,
+          "reply_from_asr_ms": 252,
+          "before_stop_ms": null
+        },
+        {
+          "signal": "По очереди.",
+          "onset_ms": 3492.0,
+          "mute_ms": 572.0,
+          "asr_ms": 1333.0,
+          "heard": "почереди",
+          "vote": 7,
+          "reply_from_asr_ms": 191,
+          "before_stop_ms": null
+        },
+        {
+          "signal": "Сколько осталось?",
+          "onset_ms": 6484.0,
+          "mute_ms": 284.0,
+          "asr_ms": 1516.0,
+          "heard": "сколько осталось",
+          "vote": null,
+          "reply_from_asr_ms": 128,
+          "before_stop_ms": null
+        }
+      ],
+      "events": [
+        [
+          0,
+          "ровно",
+          -0.0013
+        ],
+        [
+          25,
+          "с азартом",
+          0.2598
+        ],
+        [
+          3275,
+          "терпеливо",
+          -0.14
+        ],
+        [
+          11076,
+          "ликуя",
+          0.8942
+        ]
+      ],
+      "warning": [],
+      "replies": null
+    },
+    {
+      "scenario": "race",
+      "trace": "fae8429fe651c2a9e16dc52ba07c733edd66272320cc742a158a0cfaaa909d8d",
+      "input_pcm": "6aa218d8a8835cec7e27e01da1ebce803cd0ff2366c6e62c37b2e2a71d068318",
+      "voice": "44069a7bec1383d13f0e3549b41d104f5b9a0f48f3d1a4f0a5e70b922e5196a5",
+      "cpus": 4,
+      "voice_threads": 1,
+      "duration_ms": 14336,
+      "echo": 0.1899999976158142,
+      "init_ms": 4245.813,
+      "steps": 209,
+      "refresh": 89,
+      "moving_turns": 114,
+      "jumps_with_turn": 3,
+      "gates": 6,
+      "contacts": 0,
+      "final": "success",
+      "engine": {
+        "p50": 0.1474,
+        "p95": 16.4166,
+        "p99": 45.6606,
+        "max": 134.846
+      },
+      "with_render": {
+        "p50": 1.479,
+        "p95": 102.0019,
+        "p99": 239.6235,
+        "max": 441.8497
+      },
+      "observed": {
+        "p50": 0.2831,
+        "p95": 30.8048,
+        "p99": 102.1303,
+        "max": 134.846
+      },
+      "cached": {
+        "p50": 0.0207,
+        "p95": 4.5622,
+        "p99": 14.5892,
+        "max": 16.5098
+      },
+      "egui_ms": {
+        "p50": 0.498,
+        "p95": 43.8959,
+        "p99": 205.1886,
+        "max": 307.883
+      },
+      "egui_gap_ms": {
+        "p50": 25.0,
+        "p95": 49.75,
+        "p99": 232.1,
+        "max": 347.0
+      },
+      "move_update_gap_ms": {
+        "p50": 50.0,
+        "p95": 197.3,
+        "p99": 443.36,
+        "max": 475.0
+      },
+      "threaded": true,
+      "stalls_ms": [
+        [
+          2025,
+          2241
+        ],
+        [
+          5101,
+          5338
+        ],
+        [
+          8838,
+          9054
+        ]
+      ],
+      "step_interval_ms": {
+        "p50": 50.0115,
+        "p95": 166.2887,
+        "p99": 324.1526,
+        "max": 536.9771
+      },
+      "step_gap_over_75ms": 18,
+      "step_gap_under_25ms": 1,
+      "step_backlog": 10,
+      "over_50ms": 15,
+      "over_100ms_gap": 17,
+      "callbacks": 1792,
+      "callbacks_late_8ms": 154,
+      "callback_elapsed": {
+        "p50": 0.029,
+        "p95": 3.5451,
+        "p99": 13.4374,
+        "max": 29.954
+      },
+      "callback_delay": {
+        "p50": 0.171,
+        "p95": 12.7226,
+        "p99": 24.2266,
+        "max": 49.6
+      },
+      "first_sound_ms": 184,
+      "mutes": [
+        {
+          "signal": "Какой цвет?",
+          "onset_ms": 874.0,
+          "mute_ms": 1606.0,
+          "asr_ms": 2276.0,
+          "heard": "какой цвет",
+          "vote": null,
+          "reply_from_asr_ms": 298,
+          "before_stop_ms": null
+        },
+        {
+          "signal": "По очереди.",
+          "onset_ms": 3492.0,
+          "mute_ms": 92.0,
+          "asr_ms": null,
+          "heard": null,
+          "vote": null,
+          "reply_from_asr_ms": null,
+          "before_stop_ms": null
+        },
+        {
+          "signal": "Сколько осталось?",
+          "onset_ms": 6484.0,
+          "mute_ms": null,
+          "asr_ms": 3143.0,
+          "heard": "сколько осталось",
+          "vote": null,
+          "reply_from_asr_ms": 165,
+          "before_stop_ms": null
+        }
+      ],
+      "events": [
+        [
+          0,
+          "ровно",
+          -0.0013
+        ],
+        [
+          25,
+          "с азартом",
+          0.2597
+        ],
+        [
+          3527,
+          "терпеливо",
+          -0.14
+        ],
+        [
+          13600,
+          "ликуя",
+          0.8941
+        ]
+      ],
+      "warning": [],
+      "replies": null
+    },
+    {
+      "scenario": "stop",
+      "trace": "5e5a2ff5ef7c4d29abb1cb7d09954d0de2226b5066d57290167e9c38f18aee67",
+      "input_pcm": "e94aa54b05e28bf36565e40aa1b8676274ddf96a13ac1a526478b38b278f1bcd",
+      "voice": "44069a7bec1383d13f0e3549b41d104f5b9a0f48f3d1a4f0a5e70b922e5196a5",
+      "cpus": 4,
+      "voice_threads": 1,
+      "duration_ms": 9152,
+      "echo": 0.1899999976158142,
+      "init_ms": 3306.561,
+      "steps": 138,
+      "refresh": 59,
+      "moving_turns": 58,
+      "jumps_with_turn": 2,
+      "gates": 3,
+      "contacts": 0,
+      "final": "paused",
+      "engine": {
+        "p50": 0.1356,
+        "p95": 7.7153,
+        "p99": 13.4975,
+        "max": 27.8881
+      },
+      "with_render": {
+        "p50": 0.165,
+        "p95": 27.1906,
+        "p99": 101.9134,
+        "max": 111.3433
+      },
+      "observed": {
+        "p50": 0.2055,
+        "p95": 10.5444,
+        "p99": 19.9961,
+        "max": 27.8881
+      },
+      "cached": {
+        "p50": 0.018,
+        "p95": 1.7098,
+        "p99": 8.1114,
+        "max": 9.6569
+      },
+      "egui_ms": {
+        "p50": 0.3835,
+        "p95": 29.6062,
+        "p99": 92.6869,
+        "max": 195.481
+      },
+      "egui_gap_ms": {
+        "p50": 25.0,
+        "p95": 40.2,
+        "p99": 188.22,
+        "max": 354.0
+      },
+      "move_update_gap_ms": {
+        "p50": 50.0,
+        "p95": 76.6,
+        "p99": 229.24,
+        "max": 403.0
+      },
+      "threaded": true,
+      "stalls_ms": [
+        [
+          2038,
+          2254
+        ],
+        [
+          5101,
+          5316
+        ],
+        [
+          8833,
+          9049
+        ]
+      ],
+      "step_interval_ms": {
+        "p50": 50.0003,
+        "p95": 54.5329,
+        "p99": 167.5659,
+        "max": 177.5178
+      },
+      "step_gap_over_75ms": 4,
+      "step_gap_under_25ms": 0,
+      "step_backlog": 9,
+      "over_50ms": 5,
+      "over_100ms_gap": 6,
+      "callbacks": 1144,
+      "callbacks_late_8ms": 54,
+      "callback_elapsed": {
+        "p50": 0.0285,
+        "p95": 1.7246,
+        "p99": 11.7891,
+        "max": 39.816
+      },
+      "callback_delay": {
+        "p50": 0.1035,
+        "p95": 7.3304,
+        "p99": 25.515,
+        "max": 50.351
+      },
+      "first_sound_ms": 184,
+      "mutes": [
+        {
+          "signal": "Смени цвет.",
+          "onset_ms": 1022.0,
+          "mute_ms": 98.0,
+          "asr_ms": 1653.0,
+          "heard": "смени цвет",
+          "vote": 9,
+          "reply_from_asr_ms": 205,
+          "before_stop_ms": null
+        },
+        {
+          "signal": "Сколько прыжков?",
+          "onset_ms": 4106.0,
+          "mute_ms": 94.0,
+          "asr_ms": 1469.0,
+          "heard": "сколько пэшков",
+          "vote": null,
+          "reply_from_asr_ms": 273,
+          "before_stop_ms": null
+        },
+        {
+          "signal": "00.pcm",
+          "onset_ms": 6538.0,
+          "mute_ms": 118.0,
+          "asr_ms": null,
+          "heard": null,
+          "vote": null,
+          "reply_from_asr_ms": null,
+          "before_stop_ms": 938.0
+        }
+      ],
+      "events": [
+        [
+          0,
+          "ровно",
+          -0.0009
+        ],
+        [
+          25,
+          "с азартом",
+          0.2602
+        ],
+        [
+          3275,
+          "терпеливо",
+          -0.14
+        ],
+        [
+          5600,
+          "с азартом",
+          0.2648
+        ],
+        [
+          7525,
+          "сдержанно",
+          -0.6028
+        ]
+      ],
+      "warning": [],
+      "replies": null
+    },
+    {
+      "scenario": "stop",
+      "trace": "184b720746216a36b37fef9017078854847c6582dfb59e4feb29d19b155aac58",
+      "input_pcm": "e94aa54b05e28bf36565e40aa1b8676274ddf96a13ac1a526478b38b278f1bcd",
+      "voice": "44069a7bec1383d13f0e3549b41d104f5b9a0f48f3d1a4f0a5e70b922e5196a5",
+      "cpus": 4,
+      "voice_threads": 2,
+      "duration_ms": 9152,
+      "echo": 0.1899999976158142,
+      "init_ms": 4872.017,
+      "steps": 125,
+      "refresh": 50,
+      "moving_turns": 50,
+      "jumps_with_turn": 2,
+      "gates": 3,
+      "contacts": 0,
+      "final": "paused",
+      "engine": {
+        "p50": 0.0388,
+        "p95": 2.0543,
+        "p99": 24.0707,
+        "max": 25.4438
+      },
+      "with_render": {
+        "p50": 0.0407,
+        "p95": 14.4752,
+        "p99": 162.146,
+        "max": 258.2897
+      },
+      "observed": {
+        "p50": 0.2247,
+        "p95": 5.0679,
+        "p99": 23.0439,
+        "max": 25.0564
+      },
+      "cached": {
+        "p50": 0.0209,
+        "p95": 0.3809,
+        "p99": 7.8868,
+        "max": 25.4438
+      },
+      "egui_ms": {
+        "p50": 0.357,
+        "p95": 2.9065,
+        "p99": 40.3067,
+        "max": 219.43
+      },
+      "egui_gap_ms": {
+        "p50": 25.0,
+        "p95": 27.0,
+        "p99": 208.25,
+        "max": 240.0
+      },
+      "move_update_gap_ms": {
+        "p50": 50.0,
+        "p95": 76.3,
+        "p99": 293.38,
+        "max": 367.0
+      },
+      "threaded": true,
+      "stalls_ms": [
+        [
+          2020,
+          2235
+        ],
+        [
+          5100,
+          5315
+        ],
+        [
+          8832,
+          9047
+        ]
+      ],
+      "step_interval_ms": {
+        "p50": 50.0075,
+        "p95": 56.3496,
+        "p99": 220.5234,
+        "max": 311.7487
+      },
+      "step_gap_over_75ms": 5,
+      "step_gap_under_25ms": 0,
+      "step_backlog": 10,
+      "over_50ms": 2,
+      "over_100ms_gap": 4,
+      "callbacks": 1144,
+      "callbacks_late_8ms": 15,
+      "callback_elapsed": {
+        "p50": 0.027,
+        "p95": 0.3685,
+        "p99": 2.0763,
+        "max": 24.996
+      },
+      "callback_delay": {
+        "p50": 0.103,
+        "p95": 2.0227,
+        "p99": 9.7757,
+        "max": 19.245
+      },
+      "first_sound_ms": 192,
+      "mutes": [
+        {
+          "signal": "Смени цвет.",
+          "onset_ms": 1022.0,
+          "mute_ms": 466.0,
+          "asr_ms": 1329.0,
+          "heard": "смени цвет",
+          "vote": 9,
+          "reply_from_asr_ms": 217,
+          "before_stop_ms": null
+        },
+        {
+          "signal": "Сколько прыжков?",
+          "onset_ms": 4106.0,
+          "mute_ms": 94.0,
+          "asr_ms": 1619.0,
+          "heard": "сколько пэшков",
+          "vote": null,
+          "reply_from_asr_ms": 363,
+          "before_stop_ms": null
+        },
+        {
+          "signal": "00.pcm",
+          "onset_ms": 6538.0,
+          "mute_ms": 118.0,
+          "asr_ms": null,
+          "heard": null,
+          "vote": null,
+          "reply_from_asr_ms": null,
+          "before_stop_ms": 362.0
+        }
+      ],
+      "events": [
+        [
+          0,
+          "ровно",
+          -0.0016
+        ],
+        [
+          25,
+          "с азартом",
+          0.2596
+        ],
+        [
+          3275,
+          "терпеливо",
+          -0.14
+        ],
+        [
+          5750,
+          "с азартом",
+          0.2645
+        ],
+        [
+          6926,
+          "сдержанно",
+          -0.6028
+        ]
+      ],
+      "warning": [],
+      "replies": null
+    },
+    {
+      "scenario": "stop",
+      "trace": "ede6044d849306bb3cfdd75a30c9e10d26769303ca2e02dca18ac8106c00e2d9",
+      "input_pcm": "e94aa54b05e28bf36565e40aa1b8676274ddf96a13ac1a526478b38b278f1bcd",
+      "voice": "44069a7bec1383d13f0e3549b41d104f5b9a0f48f3d1a4f0a5e70b922e5196a5",
+      "cpus": 4,
+      "voice_threads": 2,
+      "duration_ms": 9152,
+      "echo": 0.1899999976158142,
+      "init_ms": 5631.247,
+      "steps": 137,
+      "refresh": 58,
+      "moving_turns": 57,
+      "jumps_with_turn": 2,
+      "gates": 3,
+      "contacts": 0,
+      "final": "paused",
+      "engine": {
+        "p50": 0.0231,
+        "p95": 0.3792,
+        "p99": 0.9701,
+        "max": 1.5767
+      },
+      "with_render": {
+        "p50": 0.0264,
+        "p95": 5.144,
+        "p99": 8.1592,
+        "max": 9.0722
+      },
+      "observed": {
+        "p50": 0.2029,
+        "p95": 0.8721,
+        "p99": 1.2501,
+        "max": 1.5767
+      },
+      "cached": {
+        "p50": 0.0174,
+        "p95": 0.0436,
+        "p99": 0.1772,
+        "max": 0.3366
+      },
+      "egui_ms": {
+        "p50": 0.3425,
+        "p95": 1.4019,
+        "p99": 4.4442,
+        "max": 12.178
+      },
+      "egui_gap_ms": {
+        "p50": 25.0,
+        "p95": 26.0,
+        "p99": 43.9,
+        "max": 241.0
+      },
+      "move_update_gap_ms": {
+        "p50": 50.0,
+        "p95": 73.6,
+        "p99": 194.52,
+        "max": 261.0
+      },
+      "threaded": true,
+      "stalls_ms": [
+        [
+          2021,
+          2236
+        ],
+        [
+          5101,
+          5316
+        ],
+        [
+          8830,
+          9045
+        ]
+      ],
+      "step_interval_ms": {
+        "p50": 50.002,
+        "p95": 52.3826,
+        "p99": 73.2239,
+        "max": 79.082
+      },
+      "step_gap_over_75ms": 2,
+      "step_gap_under_25ms": 2,
+      "step_backlog": 8,
+      "over_50ms": 0,
+      "over_100ms_gap": 2,
+      "callbacks": 1144,
+      "callbacks_late_8ms": 14,
+      "callback_elapsed": {
+        "p50": 0.025,
+        "p95": 0.3627,
+        "p99": 2.3942,
+        "max": 4.918
+      },
+      "callback_delay": {
+        "p50": 0.1105,
+        "p95": 1.5486,
+        "p99": 9.0998,
+        "max": 35.072
+      },
+      "first_sound_ms": 224,
+      "mutes": [
+        {
+          "signal": "Смени цвет.",
+          "onset_ms": 1022.0,
+          "mute_ms": 98.0,
+          "asr_ms": 1328.0,
+          "heard": "смени цвет",
+          "vote": 9,
+          "reply_from_asr_ms": 266,
+          "before_stop_ms": null
+        },
+        {
+          "signal": "Сколько прыжков?",
+          "onset_ms": 4106.0,
+          "mute_ms": 86.0,
+          "asr_ms": 1445.0,
+          "heard": "сколько пэшков",
+          "vote": 2,
+          "reply_from_asr_ms": 161,
+          "before_stop_ms": null
+        },
+        {
+          "signal": "00.pcm",
+          "onset_ms": 6538.0,
+          "mute_ms": 118.0,
+          "asr_ms": null,
+          "heard": null,
+          "vote": null,
+          "reply_from_asr_ms": null,
+          "before_stop_ms": 337.0
+        }
+      ],
+      "events": [
+        [
+          0,
+          "ровно",
+          -0.0019
+        ],
+        [
+          25,
+          "с азартом",
+          0.2593
+        ],
+        [
+          3750,
+          "терпеливо",
+          -0.14
+        ],
+        [
+          6900,
+          "сдержанно",
+          -0.5921
+        ]
+      ],
+      "warning": [],
+      "replies": null
+    },
+    {
+      "scenario": "stop",
+      "trace": "f39bf987a746c117cfcd8aa14568c7e026ef0a0fb84f20678764afd41e0c6db3",
+      "input_pcm": "e94aa54b05e28bf36565e40aa1b8676274ddf96a13ac1a526478b38b278f1bcd",
+      "voice": "44069a7bec1383d13f0e3549b41d104f5b9a0f48f3d1a4f0a5e70b922e5196a5",
+      "cpus": 4,
+      "voice_threads": 1,
+      "duration_ms": 9152,
+      "echo": 0.1899999976158142,
+      "init_ms": 6026.229,
+      "steps": 136,
+      "refresh": 57,
+      "moving_turns": 56,
+      "jumps_with_turn": 2,
+      "gates": 3,
+      "contacts": 0,
+      "final": "paused",
+      "engine": {
+        "p50": 0.0257,
+        "p95": 0.7947,
+        "p99": 9.8731,
+        "max": 24.5111
+      },
+      "with_render": {
+        "p50": 0.028,
+        "p95": 8.7255,
+        "p99": 20.3678,
+        "max": 44.2084
+      },
+      "observed": {
+        "p50": 0.2425,
+        "p95": 1.0634,
+        "p99": 11.6297,
+        "max": 24.5111
+      },
+      "cached": {
+        "p50": 0.0183,
+        "p95": 0.089,
+        "p99": 3.2767,
+        "max": 14.3771
+      },
+      "egui_ms": {
+        "p50": 0.42,
+        "p95": 2.5957,
+        "p99": 17.4477,
+        "max": 94.834
+      },
+      "egui_gap_ms": {
+        "p50": 25.0,
+        "p95": 27.15,
+        "p99": 87.53,
+        "max": 239.0
+      },
+      "move_update_gap_ms": {
+        "p50": 50.0,
+        "p95": 74.75,
+        "p99": 227.0,
+        "max": 263.0
+      },
+      "threaded": true,
+      "stalls_ms": [
+        [
+          2021,
+          2236
+        ],
+        [
+          5100,
+          5315
+        ],
+        [
+          8830,
+          9046
+        ]
+      ],
+      "step_interval_ms": {
+        "p50": 50.0012,
+        "p95": 52.4778,
+        "p99": 93.1537,
+        "max": 107.7655
+      },
+      "step_gap_over_75ms": 2,
+      "step_gap_under_25ms": 0,
+      "step_backlog": 10,
+      "over_50ms": 0,
+      "over_100ms_gap": 4,
+      "callbacks": 1144,
+      "callbacks_late_8ms": 17,
+      "callback_elapsed": {
+        "p50": 0.029,
+        "p95": 0.6496,
+        "p99": 3.8552,
+        "max": 8.423
+      },
+      "callback_delay": {
+        "p50": 0.127,
+        "p95": 2.5224,
+        "p99": 11.8948,
+        "max": 37.92
+      },
+      "first_sound_ms": 320,
+      "mutes": [
+        {
+          "signal": "Смени цвет.",
+          "onset_ms": 1022.0,
+          "mute_ms": 106.0,
+          "asr_ms": 1303.0,
+          "heard": "смени цвет",
+          "vote": 9,
+          "reply_from_asr_ms": 259,
+          "before_stop_ms": null
+        },
+        {
+          "signal": "Сколько прыжков?",
+          "onset_ms": 4106.0,
+          "mute_ms": 166.0,
+          "asr_ms": 1444.0,
+          "heard": "сколько пэшков",
+          "vote": 2,
+          "reply_from_asr_ms": 210,
+          "before_stop_ms": null
+        },
+        {
+          "signal": "00.pcm",
+          "onset_ms": 6538.0,
+          "mute_ms": 86.0,
+          "asr_ms": null,
+          "heard": null,
+          "vote": null,
+          "reply_from_asr_ms": null,
+          "before_stop_ms": 437.0
+        }
+      ],
+      "events": [
+        [
+          0,
+          "ровно",
+          -0.0016
+        ],
+        [
+          25,
+          "с азартом",
+          0.2596
+        ],
+        [
+          3775,
+          "терпеливо",
+          -0.14
+        ],
+        [
+          7000,
+          "сдержанно",
+          -0.603
+        ]
+      ],
+      "warning": [],
+      "replies": null
+    },
+    {
+      "scenario": "ears",
+      "trace": "23d9e7723a20bc6cf7968cf1587b6cf185148322d775065cd96c69f2ecc64891",
+      "input_pcm": "c96b7fe737b2624f282eef7881be77803b73f3725ed8f052a4f5ff097445f375",
+      "voice": "44069a7bec1383d13f0e3549b41d104f5b9a0f48f3d1a4f0a5e70b922e5196a5",
+      "cpus": 4,
+      "voice_threads": 1,
+      "duration_ms": 14336,
+      "echo": 0.1899999976158142,
+      "init_ms": 4123.665,
+      "steps": 209,
+      "refresh": 89,
+      "moving_turns": 114,
+      "jumps_with_turn": 3,
+      "gates": 6,
+      "contacts": 0,
+      "final": "success",
+      "engine": {
+        "p50": 0.0828,
+        "p95": 2.0096,
+        "p99": 8.1314,
+        "max": 20.371
+      },
+      "with_render": {
+        "p50": 0.0856,
+        "p95": 7.7229,
+        "p99": 32.1471,
+        "max": 57.9785
+      },
+      "observed": {
+        "p50": 0.1794,
+        "p95": 1.8787,
+        "p99": 9.0965,
+        "max": 20.371
+      },
+      "cached": {
+        "p50": 0.019,
+        "p95": 1.8819,
+        "p99": 7.684,
+        "max": 10.9124
+      },
+      "egui_ms": {
+        "p50": 0.365,
+        "p95": 2.0937,
+        "p99": 35.7173,
+        "max": 91.594
+      },
+      "egui_gap_ms": {
+        "p50": 25.0,
+        "p95": 26.0,
+        "p99": 64.95,
+        "max": 240.0
+      },
+      "move_update_gap_ms": {
+        "p50": 50.0,
+        "p95": 74.0,
+        "p99": 221.57,
+        "max": 256.0
+      },
+      "threaded": true,
+      "stalls_ms": [
+        [
+          2020,
+          2235
+        ],
+        [
+          5100,
+          5315
+        ],
+        [
+          8831,
+          9046
+        ]
+      ],
+      "step_interval_ms": {
+        "p50": 50.0004,
+        "p95": 51.5333,
+        "p99": 53.0196,
+        "max": 127.4454
+      },
+      "step_gap_over_75ms": 2,
+      "step_gap_under_25ms": 0,
+      "step_backlog": 11,
+      "over_50ms": 2,
+      "over_100ms_gap": 5,
+      "callbacks": 1792,
+      "callbacks_late_8ms": 19,
+      "callback_elapsed": {
+        "p50": 0.029,
+        "p95": 0.2163,
+        "p99": 1.8325,
+        "max": 29.173
+      },
+      "callback_delay": {
+        "p50": 0.111,
+        "p95": 1.3672,
+        "p99": 8.4603,
+        "max": 80.385
+      },
+      "first_sound_ms": 1624,
+      "mutes": [
+        {
+          "signal": "Что слышишь?",
+          "onset_ms": 3140.0,
+          "mute_ms": 124.0,
+          "asr_ms": 1210.0,
+          "heard": "что слышишь",
+          "vote": null,
+          "reply_from_asr_ms": 154,
+          "before_stop_ms": null
+        },
+        {
+          "signal": "Какие ворота?",
+          "onset_ms": 6692.0,
+          "mute_ms": 92.0,
+          "asr_ms": 1383.0,
+          "heard": "какие ворота",
+          "vote": null,
+          "reply_from_asr_ms": 269,
+          "before_stop_ms": null
+        }
+      ],
+      "events": [
+        [
+          1,
+          "ровно",
+          -0.0013
+        ],
+        [
+          25,
+          "с азартом",
+          0.2598
+        ],
+        [
+          3275,
+          "терпеливо",
+          -0.14
+        ],
+        [
+          4375,
+          "с азартом",
+          0.2632
+        ],
+        [
+          7425,
+          "терпеливо",
+          -0.14
+        ],
+        [
+          10651,
+          "ликуя",
+          0.8937
+        ]
+      ],
+      "warning": [],
+      "replies": null
+    },
+    {
+      "scenario": "ears",
+      "trace": "70330d5aa30fe4b39f556e37171fc1dfc874d375892a42f62945fb7bb3deb070",
+      "input_pcm": "c96b7fe737b2624f282eef7881be77803b73f3725ed8f052a4f5ff097445f375",
+      "voice": "44069a7bec1383d13f0e3549b41d104f5b9a0f48f3d1a4f0a5e70b922e5196a5",
+      "cpus": 4,
+      "voice_threads": 2,
+      "duration_ms": 14336,
+      "echo": 0.1899999976158142,
+      "init_ms": 3572.069,
+      "steps": 209,
+      "refresh": 89,
+      "moving_turns": 114,
+      "jumps_with_turn": 3,
+      "gates": 6,
+      "contacts": 0,
+      "final": "success",
+      "engine": {
+        "p50": 0.0371,
+        "p95": 0.351,
+        "p99": 0.8577,
+        "max": 9.4379
+      },
+      "with_render": {
+        "p50": 0.0389,
+        "p95": 4.7375,
+        "p99": 9.3151,
+        "max": 11.3298
+      },
+      "observed": {
+        "p50": 0.2035,
+        "p95": 0.4215,
+        "p99": 0.8698,
+        "max": 0.8985
+      },
+      "cached": {
+        "p50": 0.0177,
+        "p95": 0.1507,
+        "p99": 0.4343,
+        "max": 9.4379
+      },
+      "egui_ms": {
+        "p50": 0.342,
+        "p95": 1.1174,
+        "p99": 2.2471,
+        "max": 31.274
+      },
+      "egui_gap_ms": {
+        "p50": 25.0,
+        "p95": 26.0,
+        "p99": 29.0,
+        "max": 239.0
+      },
+      "move_update_gap_ms": {
+        "p50": 50.0,
+        "p95": 53.0,
+        "p99": 239.24,
+        "max": 262.0
+      },
+      "threaded": true,
+      "stalls_ms": [
+        [
+          2022,
+          2237
+        ],
+        [
+          5100,
+          5315
+        ],
+        [
+          8830,
+          9045
+        ]
+      ],
+      "step_interval_ms": {
+        "p50": 50.0016,
+        "p95": 50.6915,
+        "p99": 58.0757,
+        "max": 126.2468
+      },
+      "step_gap_over_75ms": 2,
+      "step_gap_under_25ms": 1,
+      "step_backlog": 12,
+      "over_50ms": 0,
+      "over_100ms_gap": 4,
+      "callbacks": 1792,
+      "callbacks_late_8ms": 14,
+      "callback_elapsed": {
+        "p50": 0.027,
+        "p95": 1.9963,
+        "p99": 3.4368,
+        "max": 9.441
+      },
+      "callback_delay": {
+        "p50": 0.111,
+        "p95": 0.5323,
+        "p99": 3.6008,
+        "max": 47.526
+      },
+      "first_sound_ms": 160,
+      "mutes": [
+        {
+          "signal": "Что слышишь?",
+          "onset_ms": 3140.0,
+          "mute_ms": 92.0,
+          "asr_ms": 1210.0,
+          "heard": "что слышишь",
+          "vote": null,
+          "reply_from_asr_ms": 138,
+          "before_stop_ms": null
+        },
+        {
+          "signal": "Какие ворота?",
+          "onset_ms": 6692.0,
+          "mute_ms": 92.0,
+          "asr_ms": 1383.0,
+          "heard": "какие ворота",
+          "vote": null,
+          "reply_from_asr_ms": 221,
+          "before_stop_ms": null
+        }
+      ],
+      "events": [
+        [
+          0,
+          "ровно",
+          -0.001
+        ],
+        [
+          25,
+          "с азартом",
+          0.26
+        ],
+        [
+          3276,
+          "терпеливо",
+          -0.14
+        ],
+        [
+          4375,
+          "с азартом",
+          0.2634
+        ],
+        [
+          7426,
+          "терпеливо",
+          -0.14
+        ],
+        [
+          10575,
+          "ликуя",
+          0.8938
+        ]
+      ],
+      "warning": [],
+      "replies": null
+    },
+    {
+      "scenario": "ears",
+      "trace": "afed36c0774ce4b26a7cb2df3cde386d2aa78884a8e6ceca3317fb5c310ee3e2",
+      "input_pcm": "c96b7fe737b2624f282eef7881be77803b73f3725ed8f052a4f5ff097445f375",
+      "voice": "44069a7bec1383d13f0e3549b41d104f5b9a0f48f3d1a4f0a5e70b922e5196a5",
+      "cpus": 4,
+      "voice_threads": 2,
+      "duration_ms": 14336,
+      "echo": 0.1899999976158142,
+      "init_ms": 4124.273,
+      "steps": 209,
+      "refresh": 89,
+      "moving_turns": 114,
+      "jumps_with_turn": 3,
+      "gates": 6,
+      "contacts": 0,
+      "final": "success",
+      "engine": {
+        "p50": 0.1424,
+        "p95": 11.098,
+        "p99": 27.8563,
+        "max": 158.9861
+      },
+      "with_render": {
+        "p50": 1.7579,
+        "p95": 50.851,
+        "p99": 114.6289,
+        "max": 211.1771
+      },
+      "observed": {
+        "p50": 0.2294,
+        "p95": 19.9315,
+        "p99": 47.3556,
+        "max": 158.9861
+      },
+      "cached": {
+        "p50": 0.0201,
+        "p95": 2.8041,
+        "p99": 9.1906,
+        "max": 11.8031
+      },
+      "egui_ms": {
+        "p50": 0.428,
+        "p95": 31.2602,
+        "p99": 106.8892,
+        "max": 344.075
+      },
+      "egui_gap_ms": {
+        "p50": 25.0,
+        "p95": 35.3,
+        "p99": 188.6,
+        "max": 364.0
+      },
+      "move_update_gap_ms": {
+        "p50": 50.0,
+        "p95": 132.8,
+        "p99": 287.36,
+        "max": 364.0
+      },
+      "threaded": true,
+      "stalls_ms": [
+        [
+          2036,
+          2251
+        ],
+        [
+          5146,
+          5364
+        ],
+        [
+          8864,
+          9083
+        ]
+      ],
+      "step_interval_ms": {
+        "p50": 50.0058,
+        "p95": 113.8157,
+        "p99": 213.4545,
+        "max": 306.8354
+      },
+      "step_gap_over_75ms": 17,
+      "step_gap_under_25ms": 0,
+      "step_backlog": 16,
+      "over_50ms": 11,
+      "over_100ms_gap": 14,
+      "callbacks": 1792,
+      "callbacks_late_8ms": 63,
+      "callback_elapsed": {
+        "p50": 0.031,
+        "p95": 1.7278,
+        "p99": 10.0864,
+        "max": 51.136
+      },
+      "callback_delay": {
+        "p50": 0.109,
+        "p95": 5.0379,
+        "p99": 23.1571,
+        "max": 73.351
+      },
+      "first_sound_ms": 168,
+      "mutes": [
+        {
+          "signal": "Что слышишь?",
+          "onset_ms": 3140.0,
+          "mute_ms": 92.0,
+          "asr_ms": 1210.0,
+          "heard": "что слышишь",
+          "vote": null,
+          "reply_from_asr_ms": 154,
+          "before_stop_ms": null
+        },
+        {
+          "signal": "Какие ворота?",
+          "onset_ms": 6692.0,
+          "mute_ms": 124.0,
+          "asr_ms": 3133.0,
+          "heard": "какие ворота",
+          "vote": null,
+          "reply_from_asr_ms": 223,
+          "before_stop_ms": null
+        }
+      ],
+      "events": [
+        [
+          0,
+          "ровно",
+          -0.001
+        ],
+        [
+          25,
+          "с азартом",
+          0.26
+        ],
+        [
+          3275,
+          "терпеливо",
+          -0.14
+        ],
+        [
+          4375,
+          "с азартом",
+          0.2632
+        ],
+        [
+          7425,
+          "терпеливо",
+          -0.14
+        ],
+        [
+          12200,
+          "ликуя",
+          0.8939
+        ]
+      ],
+      "warning": [],
+      "replies": null
+    },
+    {
+      "scenario": "ears",
+      "trace": "c913606c0dfc3fe129ce9a9bd543ecd771cb53b13349fad99b6b20b6cb2f56e2",
+      "input_pcm": "c96b7fe737b2624f282eef7881be77803b73f3725ed8f052a4f5ff097445f375",
+      "voice": "44069a7bec1383d13f0e3549b41d104f5b9a0f48f3d1a4f0a5e70b922e5196a5",
+      "cpus": 4,
+      "voice_threads": 1,
+      "duration_ms": 14336,
+      "echo": 0.1899999976158142,
+      "init_ms": 4379.938,
+      "steps": 209,
+      "refresh": 89,
+      "moving_turns": 114,
+      "jumps_with_turn": 3,
+      "gates": 6,
+      "contacts": 0,
+      "final": "success",
+      "engine": {
+        "p50": 0.0249,
+        "p95": 0.7601,
+        "p99": 7.7027,
+        "max": 13.6572
+      },
+      "with_render": {
+        "p50": 0.0269,
+        "p95": 8.3733,
+        "p99": 28.4324,
+        "max": 33.5224
+      },
+      "observed": {
+        "p50": 0.1934,
+        "p95": 2.463,
+        "p99": 9.0521,
+        "max": 13.6572
+      },
+      "cached": {
+        "p50": 0.0171,
+        "p95": 0.0965,
+        "p99": 0.4288,
+        "max": 0.7075
+      },
+      "egui_ms": {
+        "p50": 0.363,
+        "p95": 2.4025,
+        "p99": 20.6956,
+        "max": 53.295
+      },
+      "egui_gap_ms": {
+        "p50": 25.0,
+        "p95": 26.0,
+        "p99": 34.72,
+        "max": 245.0
+      },
+      "move_update_gap_ms": {
+        "p50": 50.0,
+        "p95": 56.0,
+        "p99": 239.92,
+        "max": 269.0
+      },
+      "threaded": true,
+      "stalls_ms": [
+        [
+          2021,
+          2237
+        ],
+        [
+          5100,
+          5315
+        ],
+        [
+          8830,
+          9045
+        ]
+      ],
+      "step_interval_ms": {
+        "p50": 50.0019,
+        "p95": 51.6457,
+        "p99": 54.2977,
+        "max": 56.6547
+      },
+      "step_gap_over_75ms": 0,
+      "step_gap_under_25ms": 0,
+      "step_backlog": 12,
+      "over_50ms": 0,
+      "over_100ms_gap": 3,
+      "callbacks": 1792,
+      "callbacks_late_8ms": 10,
+      "callback_elapsed": {
+        "p50": 0.027,
+        "p95": 0.2574,
+        "p99": 1.4036,
+        "max": 23.646
+      },
+      "callback_delay": {
+        "p50": 0.101,
+        "p95": 0.9583,
+        "p99": 4.7205,
+        "max": 18.2
+      },
+      "first_sound_ms": 216,
+      "mutes": [
+        {
+          "signal": "Что слышишь?",
+          "onset_ms": 3140.0,
+          "mute_ms": 92.0,
+          "asr_ms": 1261.0,
+          "heard": "что слышишь",
+          "vote": null,
+          "reply_from_asr_ms": 191,
+          "before_stop_ms": null
+        },
+        {
+          "signal": "Какие ворота?",
+          "onset_ms": 6692.0,
+          "mute_ms": 92.0,
+          "asr_ms": 1383.0,
+          "heard": "какие ворота",
+          "vote": null,
+          "reply_from_asr_ms": 237,
+          "before_stop_ms": null
+        }
+      ],
+      "events": [
+        [
+          0,
+          "ровно",
+          -0.0013
+        ],
+        [
+          25,
+          "с азартом",
+          0.2597
+        ],
+        [
+          3275,
+          "терпеливо",
+          -0.14
+        ],
+        [
+          4426,
+          "с азартом",
+          0.2633
+        ],
+        [
+          7625,
+          "терпеливо",
+          -0.14
+        ],
+        [
+          10500,
+          "ликуя",
+          0.8938
+        ]
+      ],
+      "warning": [],
+      "replies": null
+    },
+    {
+      "scenario": "talk",
+      "trace": "c4c8bd3b6c90b1c47d4b8ce09d86c7b55bbb7238766c74c3153d8fc0244fa6f4",
+      "input_pcm": "0e22d1c1a217e9dd81bdb0c46e1ad2f18e4eaaedfd424f93162d0a73f09f7d45",
+      "voice": "44069a7bec1383d13f0e3549b41d104f5b9a0f48f3d1a4f0a5e70b922e5196a5",
+      "cpus": 4,
+      "voice_threads": 1,
+      "duration_ms": 14336,
+      "echo": 0.1899999976158142,
+      "init_ms": 5163.836,
+      "steps": 209,
+      "refresh": 89,
+      "moving_turns": 114,
+      "jumps_with_turn": 3,
+      "gates": 6,
+      "contacts": 0,
+      "final": "success",
+      "engine": {
+        "p50": 0.0367,
+        "p95": 0.4431,
+        "p99": 1.1276,
+        "max": 6.2651
+      },
+      "with_render": {
+        "p50": 0.0423,
+        "p95": 12.5718,
+        "p99": 33.1247,
+        "max": 90.843
+      },
+      "observed": {
+        "p50": 0.2358,
+        "p95": 0.688,
+        "p99": 5.9323,
+        "max": 6.2651
+      },
+      "cached": {
+        "p50": 0.02,
+        "p95": 0.0859,
+        "p99": 0.2386,
+        "max": 0.3434
+      },
+      "egui_ms": {
+        "p50": 0.4375,
+        "p95": 3.5326,
+        "p99": 9.7689,
+        "max": 32.865
+      },
+      "egui_gap_ms": {
+        "p50": 25.0,
+        "p95": 28.0,
+        "p99": 42.52,
+        "max": 238.0
+      },
+      "move_update_gap_ms": {
+        "p50": 50.0,
+        "p95": 75.0,
+        "p99": 224.9,
+        "max": 282.0
+      },
+      "threaded": true,
+      "stalls_ms": [
+        [
+          2021,
+          2238
+        ],
+        [
+          5100,
+          5315
+        ],
+        [
+          8836,
+          9052
+        ]
+      ],
+      "step_interval_ms": {
+        "p50": 50.0027,
+        "p95": 52.133,
+        "p99": 74.5233,
+        "max": 141.296
+      },
+      "step_gap_over_75ms": 3,
+      "step_gap_under_25ms": 1,
+      "step_backlog": 13,
+      "over_50ms": 2,
+      "over_100ms_gap": 5,
+      "callbacks": 1792,
+      "callbacks_late_8ms": 45,
+      "callback_elapsed": {
+        "p50": 0.028,
+        "p95": 0.3021,
+        "p99": 3.182,
+        "max": 9.727
+      },
+      "callback_delay": {
+        "p50": 0.138,
+        "p95": 3.2314,
+        "p99": 29.8864,
+        "max": 123.91
+      },
+      "first_sound_ms": 232,
+      "mutes": [
+        {
+          "signal": "Что ты умеешь?",
+          "onset_ms": 1006.0,
+          "mute_ms": 122.0,
+          "asr_ms": 1344.0,
+          "heard": "что ты умеешь",
+          "vote": null,
+          "reply_from_asr_ms": 250,
+          "before_stop_ms": null
+        },
+        {
+          "signal": "Как успехи?",
+          "onset_ms": 3840.0,
+          "mute_ms": 128.0,
+          "asr_ms": 1475.0,
+          "heard": "как успехи",
+          "vote": null,
+          "reply_from_asr_ms": 213,
+          "before_stop_ms": null
+        },
+        {
+          "signal": "Сколько ещё ворот?",
+          "onset_ms": 7242.0,
+          "mute_ms": 94.0,
+          "asr_ms": 1810.0,
+          "heard": "сколько еще ворот",
+          "vote": null,
+          "reply_from_asr_ms": 356,
+          "before_stop_ms": null
+        }
+      ],
+      "events": [
+        [
+          2,
+          "с азартом",
+          0.2594
+        ],
+        [
+          5601,
+          "терпеливо",
+          -0.14
+        ],
+        [
+          10675,
+          "ликуя",
+          0.8952
+        ]
+      ],
+      "warning": [],
+      "replies": null
+    },
+    {
+      "scenario": "talk",
+      "trace": "2f0f8a17399b6fa247ca1e55a37a5f900cd365ba2110d59c48d7ed4bedf00a5c",
+      "input_pcm": "0e22d1c1a217e9dd81bdb0c46e1ad2f18e4eaaedfd424f93162d0a73f09f7d45",
+      "voice": "44069a7bec1383d13f0e3549b41d104f5b9a0f48f3d1a4f0a5e70b922e5196a5",
+      "cpus": 4,
+      "voice_threads": 2,
+      "duration_ms": 14336,
+      "echo": 0.1899999976158142,
+      "init_ms": 3733.52,
+      "steps": 209,
+      "refresh": 89,
+      "moving_turns": 114,
+      "jumps_with_turn": 3,
+      "gates": 6,
+      "contacts": 0,
+      "final": "success",
+      "engine": {
+        "p50": 0.0237,
+        "p95": 1.6878,
+        "p99": 10.1062,
+        "max": 55.3839
+      },
+      "with_render": {
+        "p50": 0.0261,
+        "p95": 19.0839,
+        "p99": 40.7859,
+        "max": 96.5713
+      },
+      "observed": {
+        "p50": 0.2127,
+        "p95": 4.8381,
+        "p99": 15.6491,
+        "max": 55.3839
+      },
+      "cached": {
+        "p50": 0.0193,
+        "p95": 0.2094,
+        "p99": 0.7309,
+        "max": 10.4384
+      },
+      "egui_ms": {
+        "p50": 0.401,
+        "p95": 6.2638,
+        "p99": 47.5163,
+        "max": 153.876
+      },
+      "egui_gap_ms": {
+        "p50": 25.0,
+        "p95": 29.0,
+        "p99": 56.89,
+        "max": 241.0
+      },
+      "move_update_gap_ms": {
+        "p50": 50.0,
+        "p95": 83.1,
+        "p99": 221.26,
+        "max": 263.0
+      },
+      "threaded": true,
+      "stalls_ms": [
+        [
+          2022,
+          2238
+        ],
+        [
+          5100,
+          5317
+        ],
+        [
+          8832,
+          9047
+        ]
+      ],
+      "step_interval_ms": {
+        "p50": 50.0009,
+        "p95": 53.0907,
+        "p99": 75.2175,
+        "max": 210.599
+      },
+      "step_gap_over_75ms": 3,
+      "step_gap_under_25ms": 1,
+      "step_backlog": 14,
+      "over_50ms": 2,
+      "over_100ms_gap": 6,
+      "callbacks": 1792,
+      "callbacks_late_8ms": 59,
+      "callback_elapsed": {
+        "p50": 0.027,
+        "p95": 0.5366,
+        "p99": 4.5567,
+        "max": 46.514
+      },
+      "callback_delay": {
+        "p50": 0.1455,
+        "p95": 5.4933,
+        "p99": 20.0358,
+        "max": 43.076
+      },
+      "first_sound_ms": 160,
+      "mutes": [
+        {
+          "signal": "Что ты умеешь?",
+          "onset_ms": 1006.0,
+          "mute_ms": 114.0,
+          "asr_ms": 1344.0,
+          "heard": "что ты умеешь",
+          "vote": null,
+          "reply_from_asr_ms": 234,
+          "before_stop_ms": null
+        },
+        {
+          "signal": "Как успехи?",
+          "onset_ms": 3840.0,
+          "mute_ms": 136.0,
+          "asr_ms": 1894.0,
+          "heard": "как успехи",
+          "vote": null,
+          "reply_from_asr_ms": 466,
+          "before_stop_ms": null
+        },
+        {
+          "signal": "Сколько ещё ворот?",
+          "onset_ms": 7242.0,
+          "mute_ms": 94.0,
+          "asr_ms": 1558.0,
+          "heard": "сколько еще ворот",
+          "vote": null,
+          "reply_from_asr_ms": 192,
+          "before_stop_ms": null
+        }
+      ],
+      "events": [
+        [
+          0,
+          "ровно",
+          -0.0013
+        ],
+        [
+          25,
+          "с азартом",
+          0.26
+        ],
+        [
+          5629,
+          "терпеливо",
+          -0.14
+        ],
+        [
+          10775,
+          "ликуя",
+          0.8952
+        ]
+      ],
+      "warning": [],
+      "replies": null
+    },
+    {
+      "scenario": "talk",
+      "trace": "019d1a4cb14ce30e435aa45fd1f6be6206e7817740afce6287153e26e2a7453d",
+      "input_pcm": "0e22d1c1a217e9dd81bdb0c46e1ad2f18e4eaaedfd424f93162d0a73f09f7d45",
+      "voice": "44069a7bec1383d13f0e3549b41d104f5b9a0f48f3d1a4f0a5e70b922e5196a5",
+      "cpus": 4,
+      "voice_threads": 2,
+      "duration_ms": 14336,
+      "echo": 0.1899999976158142,
+      "init_ms": 5768.965,
+      "steps": 209,
+      "refresh": 89,
+      "moving_turns": 114,
+      "jumps_with_turn": 3,
+      "gates": 6,
+      "contacts": 0,
+      "final": "success",
+      "engine": {
+        "p50": 0.0252,
+        "p95": 0.6207,
+        "p99": 2.0191,
+        "max": 25.6512
+      },
+      "with_render": {
+        "p50": 0.0273,
+        "p95": 7.4847,
+        "p99": 11.8859,
+        "max": 25.7145
+      },
+      "observed": {
+        "p50": 0.2196,
+        "p95": 1.5648,
+        "p99": 11.5923,
+        "max": 25.6512
+      },
+      "cached": {
+        "p50": 0.0191,
+        "p95": 0.1058,
+        "p99": 0.4085,
+        "max": 0.5746
+      },
+      "egui_ms": {
+        "p50": 0.3625,
+        "p95": 1.736,
+        "p99": 6.2969,
+        "max": 76.382
+      },
+      "egui_gap_ms": {
+        "p50": 25.0,
+        "p95": 26.0,
+        "p99": 52.24,
+        "max": 240.0
+      },
+      "move_update_gap_ms": {
+        "p50": 50.0,
+        "p95": 71.0,
+        "p99": 240.25,
+        "max": 265.0
+      },
+      "threaded": true,
+      "stalls_ms": [
+        [
+          2023,
+          2239
+        ],
+        [
+          5100,
+          5315
+        ],
+        [
+          8833,
+          9051
+        ]
+      ],
+      "step_interval_ms": {
+        "p50": 50.0031,
+        "p95": 50.7185,
+        "p99": 52.6862,
+        "max": 113.5372
+      },
+      "step_gap_over_75ms": 2,
+      "step_gap_under_25ms": 1,
+      "step_backlog": 13,
+      "over_50ms": 0,
+      "over_100ms_gap": 5,
+      "callbacks": 1792,
+      "callbacks_late_8ms": 6,
+      "callback_elapsed": {
+        "p50": 0.037,
+        "p95": 0.3212,
+        "p99": 3.5342,
+        "max": 22.838
+      },
+      "callback_delay": {
+        "p50": 0.104,
+        "p95": 1.7611,
+        "p99": 4.2061,
+        "max": 22.687
+      },
+      "first_sound_ms": 680,
+      "mutes": [
+        {
+          "signal": "Что ты умеешь?",
+          "onset_ms": 1006.0,
+          "mute_ms": 114.0,
+          "asr_ms": 1594.0,
+          "heard": "что ты умеешь",
+          "vote": null,
+          "reply_from_asr_ms": 360,
+          "before_stop_ms": null
+        },
+        {
+          "signal": "Как успехи?",
+          "onset_ms": 3840.0,
+          "mute_ms": 128.0,
+          "asr_ms": 1475.0,
+          "heard": "как успехи",
+          "vote": null,
+          "reply_from_asr_ms": 205,
+          "before_stop_ms": null
+        },
+        {
+          "signal": "Сколько ещё ворот?",
+          "onset_ms": 7242.0,
+          "mute_ms": 86.0,
+          "asr_ms": 1585.0,
+          "heard": "сколько еще ворот",
+          "vote": null,
+          "reply_from_asr_ms": 229,
+          "before_stop_ms": null
+        }
+      ],
+      "events": [
+        [
+          3,
+          "ровно",
+          -0.0019
+        ],
+        [
+          33,
+          "с азартом",
+          0.2593
+        ],
+        [
+          5950,
+          "терпеливо",
+          -0.14
+        ],
+        [
+          10575,
+          "ликуя",
+          0.8952
+        ]
+      ],
+      "warning": [],
+      "replies": null
+    },
+    {
+      "scenario": "talk",
+      "trace": "7ce4d73f29bd80d995b0753b5b5cbc734424dac7b7b8bbedf77a09c3dc004ec5",
+      "input_pcm": "0e22d1c1a217e9dd81bdb0c46e1ad2f18e4eaaedfd424f93162d0a73f09f7d45",
+      "voice": "44069a7bec1383d13f0e3549b41d104f5b9a0f48f3d1a4f0a5e70b922e5196a5",
+      "cpus": 4,
+      "voice_threads": 1,
+      "duration_ms": 14336,
+      "echo": 0.1899999976158142,
+      "init_ms": 3089.529,
+      "steps": 209,
+      "refresh": 89,
+      "moving_turns": 114,
+      "jumps_with_turn": 3,
+      "gates": 6,
+      "contacts": 0,
+      "final": "success",
+      "engine": {
+        "p50": 0.0251,
+        "p95": 0.5468,
+        "p99": 6.3076,
+        "max": 22.0006
+      },
+      "with_render": {
+        "p50": 0.0276,
+        "p95": 6.3466,
+        "p99": 27.3089,
+        "max": 134.2316
+      },
+      "observed": {
+        "p50": 0.2149,
+        "p95": 1.1909,
+        "p99": 9.2372,
+        "max": 22.0006
+      },
+      "cached": {
+        "p50": 0.018,
+        "p95": 0.0873,
+        "p99": 1.1258,
+        "max": 1.6567
+      },
+      "egui_ms": {
+        "p50": 0.365,
+        "p95": 1.54,
+        "p99": 7.5706,
+        "max": 88.282
+      },
+      "egui_gap_ms": {
+        "p50": 25.0,
+        "p95": 26.0,
+        "p99": 31.6,
+        "max": 240.0
+      },
+      "move_update_gap_ms": {
+        "p50": 50.0,
+        "p95": 75.0,
+        "p99": 240.2,
+        "max": 263.0
+      },
+      "threaded": true,
+      "stalls_ms": [
+        [
+          2023,
+          2238
+        ],
+        [
+          5100,
+          5316
+        ],
+        [
+          8830,
+          9045
+        ]
+      ],
+      "step_interval_ms": {
+        "p50": 49.9982,
+        "p95": 50.7875,
+        "p99": 52.4088,
+        "max": 193.8225
+      },
+      "step_gap_over_75ms": 1,
+      "step_gap_under_25ms": 0,
+      "step_backlog": 12,
+      "over_50ms": 1,
+      "over_100ms_gap": 4,
+      "callbacks": 1792,
+      "callbacks_late_8ms": 3,
+      "callback_elapsed": {
+        "p50": 0.028,
+        "p95": 0.2182,
+        "p99": 2.7365,
+        "max": 10.124
+      },
+      "callback_delay": {
+        "p50": 0.106,
+        "p95": 0.7736,
+        "p99": 2.5446,
+        "max": 11.922
+      },
+      "first_sound_ms": 240,
+      "mutes": [
+        {
+          "signal": "Что ты умеешь?",
+          "onset_ms": 1006.0,
+          "mute_ms": 114.0,
+          "asr_ms": 1369.0,
+          "heard": "что ты умеешь",
+          "vote": null,
+          "reply_from_asr_ms": 233,
+          "before_stop_ms": null
+        },
+        {
+          "signal": "Как успехи?",
+          "onset_ms": 3840.0,
+          "mute_ms": 128.0,
+          "asr_ms": 1476.0,
+          "heard": "как успехи",
+          "vote": null,
+          "reply_from_asr_ms": 236,
+          "before_stop_ms": null
+        },
+        {
+          "signal": "Сколько ещё ворот?",
+          "onset_ms": 7242.0,
+          "mute_ms": 86.0,
+          "asr_ms": 1533.0,
+          "heard": "сколько еще ворот",
+          "vote": null,
+          "reply_from_asr_ms": 169,
+          "before_stop_ms": null
+        }
+      ],
+      "events": [
+        [
+          0,
+          "ровно",
+          -0.0009
+        ],
+        [
+          25,
+          "с азартом",
+          0.2602
+        ],
+        [
+          5625,
+          "терпеливо",
+          -0.14
+        ],
+        [
+          10651,
+          "ликуя",
+          0.8952
+        ]
+      ],
+      "warning": [],
+      "replies": null
+    }
+  ]
+}

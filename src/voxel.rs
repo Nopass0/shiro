@@ -160,6 +160,17 @@ impl Voxel {
             self.arena().set_guard(guard);
         }
     }
+    pub fn race_recap(&self, epoch: u64, key: &str, vote: Option<u64>) -> Option<String> {
+        if !self.race {
+            return None;
+        }
+        self.track.as_ref()?.recap(epoch, key, vote)
+    }
+    #[cfg(test)]
+    pub fn finish_race_for_test(&mut self) {
+        self.arena().finish_for_test();
+    }
+
     pub fn race_context(&self) -> Option<[u32; 6]> {
         (self.active_race() != 0).then(|| self.track.as_ref().unwrap().context())
     }

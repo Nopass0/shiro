@@ -33,6 +33,11 @@ def cpu_budget():
     return os.cpu_count() or 1
 
 
+def voice_pools(budget):
+    """ASR and TTS widths. Leave room for the device and simulator."""
+    return (1 if budget <= 4 else 2, 1 if budget <= 2 else 2)
+
+
 class Lead:
     """Adjust a short initial reserve using only previous completed turns.
 

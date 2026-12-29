@@ -129,3 +129,17 @@ def test_scene_phrase_first_and_independent_gaps(client):
     assert heard() == "Слышу речь."
     app.command({"cmd": "inputs", "mic": False, "system": True})
     assert not app.observations and "не различаю" in heard()
+
+
+def test_associate_only_relevant_counters():
+    from shira.race_comment import relevant
+
+    state = [3, 4, 1, 0, 1, 147]
+    assert not relevant("Почему земля круглая?", state)
+    assert not relevant("Что почитать в воскресенье?", state)
+    assert "бег" in relevant("Как пройти этот поворот?", state)
+    text = relevant("Зачем мы чередуем эти цвета?", state)
+    assert "бирюзовые" in text and "чередовать" in text and "касаний" not in text
+    assert "Прыжков 4" in relevant("Как прыжки?", state)
+    with pytest.raises(ValueError):
+        relevant("Сколько будет два плюс два?", state[:-1])

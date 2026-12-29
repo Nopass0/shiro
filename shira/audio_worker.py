@@ -16,7 +16,7 @@ import numpy as np
 from .duplex import BLOCK, Decoder, Front
 from .events import SoundScene
 from .hearing import Listener
-from .playout import Lead, cpu_budget
+from .playout import Lead, cpu_budget, voice_pools
 from .speech import Voice
 
 
@@ -207,7 +207,13 @@ class Audio:
                     except (ValueError, KeyError, OSError):
                         pass
                 dec = Decoder(
-                    Listener(self.base, threads=2, with_events=False), self.report, ear
+                    Listener(
+                        self.base,
+                        threads=voice_pools(cpu_budget())[0],
+                        with_events=False,
+                    ),
+                    self.report,
+                    ear,
                 )
             if job[0] == "prime":
                 if job[2] == self.listen_id and job[1] >= self.min_id:
@@ -248,7 +254,7 @@ class Audio:
     def produce(self):
         voice = None
         budget = cpu_budget()
-        threads = min(2, budget)
+        asr_threads, threads = voice_pools(budget)
         lead = Lead()
         gesture_lead = Lead()
         while not self.closed:
@@ -286,6 +292,7 @@ class Audio:
                                 "rate": voice.sample_rate,
                                 "processor_limit": budget,
                                 "voice_threads": threads,
+                                "asr_threads": asr_threads,
                             }
                         )
                     else:

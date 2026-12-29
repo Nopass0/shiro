@@ -929,6 +929,10 @@ impl App {
                 self.state.partial.clear();
                 let here = self.isolated_run();
                 let origin = self.state.race_chat.listening_session;
+                if origin != 0 && here == 0 && event["race"] == origin {
+                    self.race_after_finish(origin, body, event["race_vote"].as_u64());
+                    return;
+                }
                 if origin != here || event["race"].as_u64().is_some_and(|r| r != here || r == 0) {
                     return;
                 }

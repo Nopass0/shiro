@@ -7,15 +7,17 @@ from pathlib import Path
 from bench.race_report import stats, summary
 
 
-def assess(root, inputs, prefix, order, pools=False):
+def assess(root, inputs, prefix, order, pools=False, mixed=False):
     rows = []
     for case in ("race", "stop", "ears", "talk"):
         spec = inputs / (case + ".json")
         for i, kind in enumerate(order):
             p = root / f"{prefix}-{i}-{case}" / "result.json"
             row = summary(p, spec, False)
-            if pools:
+            if pools or mixed:
                 assert row["threaded"] and row["voice_threads"] == 2 - int(kind)
+                expected = 1 if mixed else row["voice_threads"]
+                assert row["asr_threads"] in (None, expected)
             else:
                 assert int(row["threaded"]) == int(kind)
             assert len(row["stalls_ms"]) == 3
@@ -36,6 +38,8 @@ def assess(root, inputs, prefix, order, pools=False):
             delivery.extend(x[2] for x in body["moves"])
             late.extend(body["audio"]["callback_late_ms"])
         labels = ("2+2", "1+1") if pools else ("serial", "parallel")
+        if mixed:
+            labels = ("1+2", "1+1")
         totals[labels[kind]] = {
             "speech": {
                 k: {"count": len(vals), "latency": stats(vals)}
@@ -67,9 +71,11 @@ if __name__ == "__main__":
     ap.add_argument("--prefix", default="ab1")
     ap.add_argument("--order", choices=("0110", "1001"), default="0110")
     ap.add_argument("--env", required=True)
-    ap.add_argument("--pools", action="store_true")
+    group = ap.add_mutually_exclusive_group()
+    group.add_argument("--pools", action="store_true")
+    group.add_argument("--mixed", action="store_true")
     a = ap.parse_args()
-    metrics = assess(a.root, a.inputs, a.prefix, a.order, a.pools)
+    metrics = assess(a.root, a.inputs, a.prefix, a.order, a.pools, a.mixed)
     print(json.dumps(metrics["totals"], indent=2))
     a.out.write_text(
         json.dumps(

@@ -215,6 +215,63 @@ impl Arena {
         }
     }
 
+    /// A turn that began during this race may finish after the last
+    /// gate. Only immutable counters remain accessible through this route.
+    pub fn recap(&self, session: u64, words: &str, vote: Option<u64>) -> Option<String> {
+        if !self.began
+            || !self.auto
+            || self.active
+            || self.epoch != session
+            || session == 0
+            || self.course.state == State::Running
+        {
+            return None;
+        }
+        let request = match vote {
+            Some(0) => "какой цвет",
+            Some(1) => "сколько осталось",
+            Some(2) => "сколько прыжков",
+            Some(3) => "как успехи",
+            Some(_) => return None,
+            None => words,
+        };
+        match request {
+            "сколько прыжков" | "сколько раз прыгнула" => {
+                Some(format!("Прыжков за забег — {}.", self.course.jumps))
+            }
+            "сколько осталось"
+            | "сколько еще"
+            | "сколько еще ворот"
+            | "сколько ворот осталось"
+            | "далеко еще"
+            | "сколько осталось ворот" => {
+                Some(if self.course.state == State::Complete {
+                    self.left().into()
+                } else {
+                    self.status()
+                })
+            }
+            "какой цвет"
+            | "какой сейчас цвет"
+            | "какого цвета ворота"
+            | "какие ворота"
+            | "какие сейчас ворота" => {
+                Some(format!("В конце цель была — {} ворота.", self.goal()))
+            }
+            "как успехи" | "статус" | "результат" | "счет" => {
+                Some(self.status())
+            }
+            _ => None,
+        }
+    }
+
+    #[cfg(test)]
+    pub fn finish_for_test(&mut self) {
+        self.pause();
+        self.course.done = GATES;
+        self.course.state = State::Complete;
+    }
+
     pub fn context(&self) -> [u32; 6] {
         [
             self.course.done as u32,

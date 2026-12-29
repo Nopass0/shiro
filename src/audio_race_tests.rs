@@ -132,7 +132,7 @@ fn race_voice_live() {
     let case = std::env::var("SHIRO_RACE_CASE").unwrap_or_else(|_| "race".into());
     assert!(matches!(
         case.as_str(),
-        "race" | "stop" | "talk" | "ears" | "thought" | "plan"
+        "race" | "stop" | "talk" | "ears" | "thought" | "plan" | "sum" | "name" | "story" | "turn"
     ));
     let dest = std::env::var_os("SHIRO_RACE_OUTPUT")
         .map(PathBuf::from)
@@ -222,6 +222,10 @@ fn race_voice_live() {
             let c = app.voxel.race_context();
             let caption = if !app.state.partial.is_empty() {
                 format!("Ты   ·   {}", app.state.partial)
+            } else if app.state.race_chat.comment == Some(app.state.id)
+                && !app.state.status.is_empty()
+            {
+                format!("Ши́ро   ·   {}", app.state.status)
             } else {
                 app.state.race_chat.caption.clone()
             };

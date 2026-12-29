@@ -19,9 +19,9 @@ pub(crate) struct Lane {
 }
 
 impl App {
-    pub(crate) fn isolated_run(&self) -> u64 {
+    fn isolated_simulation(&self) -> bool {
         let s = &self.state;
-        if self.page != Page::Islands
+        !(self.page != Page::Islands
             || s.pending
             || s.search.is_some()
             || s.series.is_some()
@@ -33,12 +33,40 @@ impl App {
             || !self.camera.idle_for_window()
             || matches!(string(&s.result["status"]), "choose" | "confirm")
             || s.halt.stopped()
-            || (s.busy && s.race_chat.comment != Some(s.id))
-        {
-            0
-        } else {
+            || (s.busy && s.race_chat.comment != Some(s.id)))
+    }
+
+    pub(crate) fn isolated_run(&self) -> u64 {
+        if self.isolated_simulation() {
             self.voxel.active_race()
+        } else {
+            0
         }
+    }
+
+    pub(crate) fn race_after_finish(&mut self, epoch: u64, body: &str, vote: Option<u64>) {
+        if !self.isolated_simulation() || body.trim().is_empty() {
+            return;
+        }
+        let key = body.to_lowercase().replace('ё', "е");
+        let Some(reply) =
+            self.voxel
+                .race_recap(epoch, key.trim_end_matches(['.', '!', '?']).trim(), vote)
+        else {
+            return;
+        };
+        if self.state.race_chat.comment.is_some() {
+            self.interrupt_race_voice();
+        }
+        #[cfg(test)]
+        self.state.race_chat.heard.push((body.to_owned(), vote));
+        self.state.race_chat.end_note = None;
+        self.push(Line {
+            body: body.chars().take(4096).collect(),
+            user: true,
+            ..Default::default()
+        });
+        self.respond(&reply, "", "");
     }
 
     fn cancel_comment(&mut self) {

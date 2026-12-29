@@ -86,6 +86,30 @@ class Local:
             self.memory.shrink()
         self.send("mood", mood=self.affect.tick())
 
+    def prepare_dialogue(self, cancel):
+        """Low priority, called only on the planner lane after mic activation."""
+        if self.generator is not None or "mic" not in self.inputs or cancel():
+            return
+        if not (self.gguf / "Qwen3.5-2B-Q4_K_M.gguf").is_file():
+            return
+        from .dialogue import Dialogue
+
+        engine = None
+        try:
+            engine = Dialogue(self.gguf, self.models, threads=3, backend="auto")
+            if "mic" not in self.inputs:
+                engine.close()
+                return
+            engine.warm(cancel)
+        except (RuntimeError, OSError, ValueError, MemoryError):
+            if engine is not None:
+                engine.close()
+            # A normal request can retry, reporting initialization errors
+            # there. Preparation must never disable the listener or controls.
+            return
+        self.generator = engine
+        self.touched = time.monotonic()
+
     def feedback(self, name):
         state = self.affect.feedback(name)
         self.send("mood", mood=state)
@@ -167,6 +191,7 @@ class Local:
         from .grounding_status import unsupported_action
 
         context = r.pop("context", "")
+        racing = r.pop("racing", False)
         idx = r.pop("faq", 0)
         confidence = r.pop("faq_conf", 0.0)
         if cancel():
@@ -183,7 +208,7 @@ class Local:
             return
         original = request
         history = visible(self.history)
-        keep = retainable(original)
+        keep = not racing and retainable(original)
 
         def record(reply, external=False):
             # Never relay content from notes, archive or an unsafe turn via
@@ -253,13 +278,13 @@ class Local:
             if len(s) > prev:
                 self.send("stream", id=serial, text=s)
                 prev = len(s)
-            for p in re.finditer(r"[.!?…](?:\s|$)", s[spoken:]):
-                end = spoken + p.end()
-                if end - spoken >= 29 and end < len(s):
-                    piece = s[spoken:end]
-                    self.send("speech", id=serial, text=piece, last=False)
-                    spoken = end
-                    break
+            from .speakable import boundary
+
+            cut = boundary(s[spoken:], initial=not spoken)
+            if cut and not cancel():
+                end = spoken + cut
+                self.send("speech", id=serial, text=s[spoken:end], last=False)
+                spoken = end
 
         style_hint = state.get("expression", {}).get("instruction", "")
         if style_hint:
@@ -456,15 +481,15 @@ class Local:
                     self.send("initiative", **reply)
             r = self.ask(obj, cancel)
         elif op == "comment":
-            from .race_comment import counters, sound_question
+            from .race_comment import relevant, sound_question
 
             if not isinstance(q, str) or not 0 < len(q) <= 4096:
                 raise ValueError("invalid question")
-            context = counters(obj.get("race"))
+            context = relevant(q, obj.get("race"))
             self.actions.cancel()
             self.boards.reset()
             prompt = sound_question(q)
-            r = self.observation(prompt) if prompt else answer("", context=context)
+            r = self.observation(prompt) if prompt else answer("", context=context, racing=True)
         elif op == "needle_next":
             r = self.search.advance(obj.get("screen"), cancel)
         elif op == "board_next":
@@ -662,6 +687,7 @@ def run(base, models, gguf, folder, stdin, stdout):
     jobs = queue.Queue(24)
     shutdown = threading.Event()
     current = 0
+    prepare = threading.Event()
 
     def submit():
         nonlocal current
@@ -706,7 +732,10 @@ def run(base, models, gguf, folder, stdin, stdout):
                             )
                     continue
                 if command in {"inputs", "ambient", "feedback", "practice"}:
+                    mic = "mic" in app.inputs
                     app.command(obj)
+                    if command == "inputs" and not mic and "mic" in app.inputs:
+                        prepare.set()
                     continue
                 if "id" in obj:
                     current = int(obj["id"])
@@ -727,6 +756,12 @@ def run(base, models, gguf, folder, stdin, stdout):
     reader.start()
     try:
         while not shutdown.is_set():
+            if prepare.is_set() and jobs.empty():
+                prepare.clear()
+                app.prepare_dialogue(
+                    lambda: shutdown.is_set() or "mic" not in app.inputs or not jobs.empty()
+                )
+                continue
             try:
                 obj = jobs.get(timeout=0.8)
             except queue.Empty:

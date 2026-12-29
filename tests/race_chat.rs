@@ -151,3 +151,57 @@ fn unscored_transcripts_do_not_inherit_typed_permissions() {
     a.ask("Широ, пожалуйста, чередуй цвета.", false);
     assert_eq!(a.voxel.race_context().unwrap()[4], 1);
 }
+
+#[test]
+fn final_question_survives_a_natural_finish_but_commands_do_not() {
+    for (body, vote, ok) in [
+        ("сколько осталось", None, true),
+        ("сколько пэшков", Some(2), true),
+        ("сначала", None, false),
+        ("чередуй цвета", Some(7), false),
+        ("сколько осталось", Some(9), false),
+        ("открой камеру", None, false),
+    ] {
+        let (_, mut a) = race();
+        let epoch = a.isolated_run();
+        event(&mut a, "voicing", 44, "", None);
+        a.voxel.finish_race_for_test();
+        a.sync_race();
+        let n = a.state.lines.len();
+        a.audio_event(json!({"event":"heard", "id":44, "generation":7,
+            "text":body, "race":epoch, "race_vote":vote}));
+        assert_eq!(a.state.lines.len(), n + if ok { 2 } else { 0 }, "{body}");
+        assert!(!a.voxel.active() && a.page == Page::Islands);
+        assert_eq!(a.voxel.race_assessment(), Some("success"));
+        if ok {
+            let s = &a.state.race_chat.caption;
+            assert!(s.contains("финиш") || s.contains("Прыжков"));
+        }
+    }
+}
+
+#[test]
+fn late_read_cannot_survive_a_pause_a_restart_or_f9() {
+    for action in 0..3 {
+        let (_, mut a) = race();
+        let epoch = a.isolated_run();
+        event(&mut a, "voicing", 8, "", None);
+        match action {
+            0 => {
+                a.voxel.command("пауза");
+            }
+            1 => {
+                a.voxel.command("заново");
+                a.voxel.finish_race_for_test();
+            }
+            _ => {
+                a.voxel.finish_race_for_test();
+                a.emergency_stop();
+            }
+        }
+        let n = a.state.lines.len();
+        a.audio_event(json!({"event":"heard", "id":8, "generation":7,
+            "text":"сколько осталось", "race":epoch}));
+        assert_eq!(a.state.lines.len(), n);
+    }
+}
