@@ -82,6 +82,19 @@ class View:
         area = image[y : self.grid.ys[-1] + 1, x : self.grid.xs[4] + 18].copy()
         focus = cv2.inRange(area, (212, 120, 0), (212, 120, 0))
         cv2.bitwise_or(area, (255, 255, 255), dst=area, mask=focus)
+        if stabilize:
+            # Маркер заполнения в правом нижнем углу может на несколько
+            # пикселей закрыть красную волну правописания в начале
+            # соседней ячейки. Фильтруем только такие пиксели у границ.
+            for left in self.grid.xs[1:4]:
+                band = area[:, left - x + 1 : left - x + 5]
+                wave = cv2.inRange(band, (0, 0, 255), (254, 254, 255))
+                rows, cols = np.where(wave)
+                if len(rows):
+                    limits = np.asarray(self.grid.ys[1:]) - y
+                    near = np.abs(rows[:, None] - limits).min(1) <= 4
+                    same = band[rows, cols, 0] == band[rows, cols, 1]
+                    band[rows[near & same], cols[near & same]] = 255
         for col in self.grid.xs[1:]:
             # Синяя граница прикрывает правый край сглаженного глифа
             # соседней ячейки. Нормализуем только светлую кайму шириной

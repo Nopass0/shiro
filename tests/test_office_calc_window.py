@@ -214,3 +214,32 @@ def test_win32_frame_spread_is_total_bgr_standard_deviation():
         np.arange(22200, dtype=np.uint8).reshape(74, 100, 3),
     ):
         assert np.isclose(spread(image), image.std(), atol=1e-8, rtol=0)
+
+
+def test_autofill_handle_over_spellcheck_underlining():
+    from shira.calc_read import Grid
+    from shira.calc_view import View
+
+    view = View(
+        Grid(
+            (35, 205, 375, 545, 715), (154, 177, 200, 223, 246, 269, 292, 315, 338, 359)
+        )
+    )
+    blank = np.full((697, 1024, 3), 255, np.uint8)
+    old = blank.copy()
+    old[335, 378] = [175, 175, 255]
+    clicked = blank.copy()
+    clicked[335, 378] = [212, 120, 0]
+    assert np.array_equal(
+        view.page(old, stabilize=True), view.page(clicked, stabilize=True)
+    )
+    for y, x, bgr in [
+        (335, 378, [175, 150, 255]),
+        (335, 383, [175, 175, 255]),
+        (330, 378, [175, 175, 255]),
+    ]:
+        temp = old.copy()
+        temp[y, x] = bgr
+        assert not np.array_equal(
+            view.page(temp, stabilize=True), view.page(clicked, stabilize=True)
+        )
