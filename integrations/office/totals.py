@@ -1,0 +1,486 @@
+"""Локальная сверка переданных байтов CSV/XLSX. Нет путей, запуска Office и сети."""
+
+from __future__ import annotations
+
+import base64
+import csv
+import hashlib
+import io
+import json
+import re
+import sys
+import zipfile
+import zlib
+from decimal import Decimal
+from xml.etree.ElementTree import ParseError
+
+from shira.deskwork.office import NS, REL, Formula, _xml, column, read_book, workbook
+
+LIMIT = 1 << 20
+MAX_OUT = 2 << 20
+MAX_ROWS = 4094
+MAX_COLS = 40
+MAX_CENTS = 999_999_999_999_999
+CONTROL = re.compile(
+    r"[\x00-\x08\x0b-\x0c\x0e-\x1f\x7f-\x9f\u061c\u200b-\u200f\u202a-\u202e\u2066-\u2069\ufeff]"
+)
+AMOUNT = re.compile(
+    r"([+-]?)([0-9]{1,13}|[0-9]{1,3}(?: [0-9]{3}){1,4})(?:([.,])([0-9]{1,2}))?(?: *(?:₽|руб\.?|RUB))?",
+    re.IGNORECASE,
+)
+LABELS = {"итого", "итог", "всего", "total", "grand total"}
+MISSING = "Не хватает исходных чисел"
+
+
+class Invalid(ValueError):
+    pass
+
+
+def clean(v):
+    if isinstance(v, str) and (len(v) > 4000 or CONTROL.search(v)):
+        raise Invalid("В таблице слишком длинный текст или управляющие символы.")
+    if isinstance(v, Decimal) and (
+        not v.is_finite() or abs(v * 100) > MAX_CENTS or v * 100 != int(v * 100)
+    ):
+        raise Invalid(
+            "В книге есть числа с лишними знаками после запятой или слишком большой суммой."
+        )
+    return v
+
+
+def cents(value):
+    if isinstance(value, Formula):
+        value = value.value
+    if type(value) is int or isinstance(value, Decimal):
+        number = value * 100
+    elif isinstance(value, str):
+        value = (
+            value.strip()
+            .replace("\u00a0", " ")
+            .replace("\u202f", " ")
+            .replace("−", "-")
+        )
+        negative = value.startswith("(") and value.endswith(")")
+        if negative:
+            value = value[1:-1].strip()
+        m = AMOUNT.fullmatch(value)
+        if not m or negative and m[1]:
+            return None
+        number = int(m[2].replace(" ", "")) * 100 + int((m[4] or "").ljust(2, "0"))
+        if negative or m[1] == "-":
+            number = -number
+    else:
+        return None
+    return int(number) if abs(number) <= MAX_CENTS and int(number) == number else None
+
+
+def money(n):
+    if n is None:
+        return ""
+    return (
+        ("−" if n < 0 else "")
+        + f"{abs(n) // 100:,}".replace(",", " ")
+        + f",{abs(n) % 100:02d}"
+    )
+
+
+def numeric(n):
+    return None if n is None else Decimal(n).scaleb(-2)
+
+
+def text(v):
+    if isinstance(v, Formula):
+        return str(v.value)
+    return "" if v is None else str(v)
+
+
+def key(v):
+    return " ".join(text(v).split()).casefold().rstrip(":").strip()
+
+
+def decode(raw, encoding):
+    if encoding == "cp1251":
+        return raw.decode("cp1251"), "Windows-1251"
+    if raw.startswith((b"\xff\xfe", b"\xfe\xff")):
+        return raw.decode("utf-16"), "UTF-16"
+    try:
+        return raw.decode("utf-8-sig"), "UTF-8"
+    except UnicodeDecodeError as err:
+        raise Invalid(
+            "CSV не похож на UTF-8. Для старых выгрузок выбери Windows-1251."
+        ) from err
+
+
+def csv_data(raw, encoding):
+    source, codec = decode(raw, encoding)
+    choices = []
+    for sep, name in ((";", "точка с запятой"), ("\t", "табуляция"), (",", "запятая")):
+        rows = []
+        try:
+            for row in csv.reader(
+                io.StringIO(source, newline=""), delimiter=sep, strict=True
+            ):
+                if not row and not rows:
+                    continue
+                if (
+                    not 2 <= len(row) <= MAX_COLS
+                    or rows
+                    and len(row) != len(rows[0])
+                    or len(rows) > MAX_ROWS
+                ):
+                    break
+                rows.append(
+                    [v.replace("\r\n", "\n").replace("\r", "\n") or None for v in row]
+                )
+            else:
+                if len(rows) >= 2:
+                    choices.append((rows, name))
+        except csv.Error:
+            continue
+    if len(choices) != 1:
+        raise Invalid(
+            "У CSV должны быть заголовки и строки одинаковой ширины. Поддерживаются точка с запятой, запятая и табуляция."
+        )
+    rows, sep = choices[0]
+    return {"Таблица": rows}, f"CSV · {codec} · {sep}"
+
+
+def guarded_book(raw):
+    """Только обычные листы. Пустой объект рисования Calc можно отбросить."""
+    with zipfile.ZipFile(io.BytesIO(raw)) as z:
+        entries = z.infolist()
+        if (
+            len(entries) > 80
+            or len({f.filename.casefold() for f in entries}) != len(entries)
+            or sum(f.file_size for f in entries) > 8 * LIMIT
+        ):
+            raise Invalid("Слишком сложная книга. Сохрани нужную таблицу в CSV.")
+        ignored = set()
+        ratios = set()
+        used = set()
+        for f in entries:
+            name = f.filename
+            if (
+                name.startswith(("xl/externalLinks/", "xl/embeddings/"))
+                or f.flag_bits & 1
+                or f.file_size > 4 * LIMIT
+                or name != f.orig_filename
+            ):
+                raise Invalid("В книге обнаружена неподдерживаемая часть.")
+            if not name.endswith((".xml", ".rels")) or f.compress_type not in (
+                zipfile.ZIP_DEFLATED,
+                zipfile.ZIP_STORED,
+            ):
+                raise Invalid(
+                    "Поддерживаются книги без макросов, вложений и изображений."
+                )
+            if re.fullmatch(r"xl/worksheets/_rels/sheet[0-9]+\.xml\.rels", name):
+                children = list(_xml(z.read(f)))
+                if all(
+                    node.get("Type") == REL + "/drawing"
+                    and node.get("TargetMode", "Internal") == "Internal"
+                    and re.fullmatch(
+                        r"\.\./drawings/drawing[0-9]+\.xml", node.get("Target", "")
+                    )
+                    and not len(_xml(z.read("xl/" + node.get("Target")[3:])))
+                    for node in children
+                ):
+                    ignored.add(name)
+                else:
+                    raise Invalid(
+                        "Связи листа не поддерживаются. Экспортируй значения в CSV."
+                    )
+            if re.fullmatch(r"xl/worksheets/sheet[0-9]+\.xml", name):
+                root = _xml(z.read(f))
+                used.update(c.get("s", "0") for c in root.iter(NS + "c"))
+                if (
+                    any(
+                        c.get("hidden", "0") not in ("0", "false")
+                        for c in root.iter(NS + "col")
+                    )
+                    or root.find(NS + "mergeCells") is not None
+                ):
+                    raise Invalid(
+                        "В книге есть скрытые столбцы или объединённые ячейки."
+                    )
+                for elem in root.iter(NS + "f"):
+                    if elem.attrib:
+                        raise Invalid("Составные формулы не поддерживаются.")
+            if name == "xl/styles.xml":
+                root = _xml(z.read(f))
+                percent_ids = {"9", "10"} | {
+                    m.get("numFmtId")
+                    for m in root.iter(NS + "numFmt")
+                    if "%" in m.get("formatCode", "")
+                }
+                ratios.update(
+                    str(i)
+                    for i, m in enumerate(root.findall(NS + "cellXfs/" + NS + "xf"))
+                    if m.get("numFmtId") in percent_ids
+                )
+        if ratios & used:
+            raise Invalid(
+                "В книге есть процентные ячейки. Перенеси нужные значения в CSV."
+            )
+        if ignored:
+            buf = io.BytesIO()
+            with zipfile.ZipFile(buf, "w", compression=zipfile.ZIP_DEFLATED) as out:
+                for item in entries:
+                    if item.filename not in ignored:
+                        out.writestr(item.filename, z.read(item))
+            raw = buf.getvalue()
+    books = read_book(raw)
+    if (
+        sum(sum(len(r) for r in rows) for rows in books.values()) > 100000
+        or sum(
+            len(c)
+            for rows in books.values()
+            for row in rows
+            for c in row
+            if isinstance(c, str)
+        )
+        > 1_500_000
+    ):
+        raise Invalid("Слишком много ячеек. Раздели файл на части.")
+    return books, "XLSX · значения ячеек"
+
+
+def table(raw, kind, sheet, encoding):
+    if kind == "csv":
+        books, codec = csv_data(raw, encoding)
+    else:
+        books, codec = guarded_book(raw)
+    names = list(books)
+    if not 0 <= sheet < len(names) or any(
+        len(n) > 31 or not clean(n).strip() for n in names
+    ):
+        raise Invalid("Не найден выбранный лист.")
+    rows = books[names[sheet]]
+    if not 2 <= len(rows) <= MAX_ROWS + 1 or not 2 <= len(rows[0]) <= MAX_COLS:
+        raise Invalid("Нужны заголовки, от 1 до 4 094 строк и от 2 до 40 столбцов.")
+    for row in rows:
+        for value in row:
+            clean(value)
+    headers = rows[0]
+    if any(
+        not isinstance(v, str)
+        or not 1 <= len(v.strip()) <= 80
+        or "\n" in v
+        or "\t" in v
+        for v in headers
+    ) or len({key(v) for v in headers}) != len(headers):
+        raise Invalid("В первой строке нужны короткие, разные, непустые заголовки.")
+    labels = [
+        (i, j)
+        for i, row in enumerate(rows[1:], 1)
+        for j, v in enumerate(row)
+        if key(v) in LABELS
+    ]
+    if labels and (len(labels) != 1 or labels[0][0] != len(rows) - 1):
+        raise Invalid(
+            "Есть промежуточные итоги. Оставь один итог в конце или только исходные строки."
+        )
+    last = rows[-1] if labels else None
+    body = rows[1:-1] if labels else rows[1:]
+    if not body or any(not any(key(v) for v in row) for row in body):
+        raise Invalid("Есть пустые строки или нет исходных данных.")
+    for i, row in enumerate(rows):
+        for j, v in enumerate(row):
+            if isinstance(v, Formula):
+                col = column(j + 1)
+                if row is not last or v.expression != f"SUM({col}2:{col}{i})":
+                    raise Invalid(
+                        "Поддерживается только SUM по полному столбцу в строке итогов."
+                    )
+                clean(v.value)
+    return names, codec, headers, body, last
+
+
+def check_column(body, last, j, name):
+    if last is not None and key(last[j]) in LABELS:
+        return None
+    vals = [cents(row[j]) for row in body]
+    have = sum(v is not None for v in vals)
+    if have == 0:
+        return None
+    errors = [i for i, v in enumerate(vals, 2) if v is None]
+    checked = None if errors else sum(vals)
+    old = None if last is None else cents(last[j])
+    delta = None if checked is None or old is None else checked - old
+    if any(v is not None and abs(v) > MAX_CENTS for v in (checked, old, delta)):
+        raise Invalid("Расчёт превышает разрядность XLSX.")
+    if errors:
+        state = MISSING
+    elif last is None:
+        state = "Посчитано"
+    elif old is None:
+        state = "Нет итога" if not key(last[j]) else "Итог не число"
+    elif delta:
+        state = "Расхождение"
+    else:
+        state = "Совпало"
+    record = {
+        "index": j,
+        "name": name,
+        "present": have,
+        "bad": len(errors),
+        "examples": errors[:5],
+        "total": money(checked),
+        "before": money(old),
+        "delta": money(delta),
+        "state": state,
+    }
+    report = [
+        name,
+        state,
+        numeric(old),
+        numeric(checked),
+        numeric(delta),
+        have,
+        len(errors),
+        ", ".join(map(str, errors[:5])) or None,
+    ]
+    return record, report, vals
+
+
+def build(headers, body, last, chosen, results):
+    audit = [
+        [
+            "Столбец",
+            "Проверка",
+            "Было",
+            "По строкам",
+            "Разница",
+            "Чисел",
+            "Пропуски и ошибки",
+            "Первые строки с ошибкой",
+        ]
+    ]
+    rows = [headers.copy()] + [[v for v in row] for row in body]
+    footer = [None] * len(headers)
+    for j in chosen:
+        record, report, values = results[j]
+        if record["bad"]:
+            raise Invalid(
+                "Есть пропуски или ошибки в выбранных столбцах. Сними отметку или исправь исходные данные."
+            )
+        audit.append(report)
+        for row, val in zip(rows[1:], values, strict=True):
+            row[j] = numeric(val)
+        footer[j] = report[3]
+    if last is not None:
+        for j, v in enumerate(last):
+            if j not in chosen:
+                footer[j] = v.value if isinstance(v, Formula) else v
+    else:
+        free = next((j for j in range(len(headers)) if j not in results), None)
+        if free is not None:
+            footer[free] = "Итого"
+    if not any(key(v) in LABELS for v in footer):
+        # Все столбцы числовые, нет места для метки. Не дописываем
+        # неотличимую от исходных данных строку итогов.
+        if last is not None:
+            raise Invalid("Для подписи итога нужен отдельный столбец.")
+    else:
+        rows.append(footer)
+    sheets = {"Данные": rows, "Сверка": audit}
+    raw = workbook(sheets)
+    if len(raw) > MAX_OUT or read_book(raw) != sheets:
+        raise Invalid("Не удалось подтвердить созданную книгу.")
+    return raw
+
+
+def inspect(request):
+    if not isinstance(request, dict) or set(request) != {
+        "kind",
+        "sheet",
+        "encoding",
+        "selected",
+        "data",
+    }:
+        raise Invalid("Неверный запрос.")
+    kind, sheet, encoding, chosen, content = (
+        request[k] for k in ("kind", "sheet", "encoding", "selected", "data")
+    )
+    if (
+        kind not in ("csv", "xlsx")
+        or encoding not in ("auto", "cp1251")
+        or type(sheet) is not int
+        or not isinstance(chosen, list)
+        or any(type(j) is not int for j in chosen)
+        or len(set(chosen)) != len(chosen)
+        or not isinstance(content, str)
+    ):
+        raise Invalid("Неизвестный формат запроса.")
+    raw = base64.b64decode(content, validate=True)
+    if not 0 < len(raw) <= LIMIT:
+        raise Invalid("Выбери файл размером до 1 МиБ.")
+    names, codec, headers, body, last = table(raw, kind, sheet, encoding)
+    results = {}
+    for j, name in enumerate(headers):
+        item = check_column(body, last, j, name)
+        if item is not None:
+            results[j] = item
+    if not results:
+        raise Invalid(
+            "Не найдены числовые столбцы. Проверь разделитель и формат чисел."
+        )
+    if any(j not in results for j in chosen):
+        raise Invalid("Повторно выбери числовые столбцы.")
+    answer = {
+        "ok": True,
+        "sha256": hashlib.sha256(raw).hexdigest(),
+        "sheets": names,
+        "sheet": sheet,
+        "codec": codec,
+        "row_count": len(body),
+        "has_total": last is not None,
+        "headers": headers,
+        "sample": [[text(v)[:75] for v in row] for row in body[:4]],
+        "columns": [item[0] for item in results.values()],
+    }
+    if chosen:
+        out = build(headers, body, last, chosen, results)
+        answer.update(
+            output=base64.b64encode(out).decode("ascii"),
+            output_sha256=hashlib.sha256(out).hexdigest(),
+        )
+    return answer
+
+
+def process(line):
+    try:
+        if len(line) > 1_500_000:
+            raise Invalid("Слишком большой файл.")
+        return inspect(json.loads(line))
+    except Invalid as e:
+        return {"ok": False, "error": str(e)}
+    except (
+        ValueError,
+        TypeError,
+        KeyError,
+        IndexError,
+        OverflowError,
+        RecursionError,
+        UnicodeError,
+        csv.Error,
+        zipfile.BadZipFile,
+        ParseError,
+        zlib.error,
+        RuntimeError,
+        OSError,
+        EOFError,
+    ):
+        return {
+            "ok": False,
+            "error": "Не удалось прочитать таблицу. Выбери простой CSV или XLSX без макросов и внешних связей.",
+        }
+
+
+if __name__ == "__main__":
+    result = process(sys.stdin.buffer.readline(1_500_001))
+    sys.stdout.buffer.write(
+        (json.dumps(result, ensure_ascii=False, separators=(",", ":")) + "\n").encode(
+            "utf8"
+        )
+    )

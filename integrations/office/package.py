@@ -3,6 +3,7 @@
 from pathlib import Path
 
 REQUIRED = (
+    "shira/deskwork/office.py",
     "shira/shift.py",
     "shira/sight.py",
     "shira/dots.py",
@@ -23,6 +24,7 @@ RUNTIME = (
     "integrations/office/__main__.py",
     "integrations/office/browser.py",
     "integrations/office/desktop.py",
+    "integrations/office/totals.py",
     "integrations/office/pipe.py",
     "integrations/office/pixels.py",
     "integrations/office/README.md",

@@ -1,0 +1,209 @@
+"""Сверка выбранных копий. Все документы генерируются тестом в памяти."""
+
+import base64
+import hashlib
+import io
+import json
+import subprocess
+import sys
+import zipfile
+from decimal import Decimal
+
+import pytest
+
+from integrations.office.totals import LIMIT, cents, inspect, money, process
+from shira.deskwork.office import Formula, read_book, workbook
+
+SOURCE = (
+    "Партия;Сумма;Возвраты\n001;1\u202f204,44 ₽;12\n002;(30,50);8\nИтого;1 173,93;\n"
+)
+
+
+SAMPLE = SOURCE.encode()
+
+
+def request(data=SAMPLE, selected=(), kind="csv", sheet=0, encoding="auto"):
+    return {
+        "data": base64.b64encode(data).decode(),
+        "encoding": encoding,
+        "kind": kind,
+        "selected": list(selected),
+        "sheet": sheet,
+    }
+
+
+def output(result):
+    blob = base64.b64decode(result["output"], validate=True)
+    assert hashlib.sha256(blob).hexdigest() == result["output_sha256"]
+    return read_book(blob)
+
+
+@pytest.mark.parametrize(
+    "arg,answer",
+    [
+        ("1 004,89", 100489),
+        ("−3200.5", -320050),
+        ("(2 350,70)", -235070),
+        ("-24 руб.", -2400),
+        ("9\u00a0876,00 ₽", 987600),
+        ("1,000", None),
+        ("1,234.56", None),
+        ("0", 0),
+        ("--1", None),
+        ("(-20)", None),
+        ("12%", None),
+        ("1e4", None),
+        ("3,333", None),
+        (Decimal("0.0001"), None),
+        ("=5+6", None),
+        (False, None),
+        ("5 USD", None),
+    ],
+)
+def test_russian_units_are_exact(arg, answer):
+    assert cents(arg) == answer
+
+
+def test_reconcile_selected_values_and_keep_original_text():
+    analysis = inspect(request())
+    assert analysis["codec"] == "CSV · UTF-8 · точка с запятой"
+    assert "output" not in analysis and "output_sha256" not in analysis
+    assert analysis["sha256"] == hashlib.sha256(SOURCE.encode()).hexdigest()
+    assert analysis["sample"] == [
+        ["001", "1\u202f204,44 ₽", "12"],
+        ["002", "(30,50)", "8"],
+    ]
+    assert [c["state"] for c in analysis["columns"]] == ["Расхождение", "Нет итога"]
+    assert analysis["columns"][0]["delta"] == "0,01"
+    assert money(-1) == "−0,01"
+    reply = inspect(request(selected=[1]))
+    assert reply["columns"] == analysis["columns"]
+    changed = output(reply)
+    assert changed["Данные"][1] == ["001", Decimal("1204.44"), "12"]
+    assert changed["Данные"][-1] == ["Итого", Decimal("1173.94"), None]
+    assert changed["Сверка"][1][2:5] == [
+        Decimal("1173.93"),
+        Decimal("1173.94"),
+        Decimal("0.01"),
+    ]
+
+
+@pytest.mark.parametrize(
+    "sep,encoding", [(",", "utf-8-sig"), ("\t", "utf-16"), (";", "cp1251")]
+)
+def test_encoding_and_separator(sep, encoding):
+    body = f'Группа{sep}Число\n"Север{sep}А"{sep}"3,50"\nЮг{sep}1\n'
+    data = body.encode(encoding)
+    req = request(data, [1], encoding="cp1251" if encoding == "cp1251" else "auto")
+    out = output(inspect(req))
+    assert out["Данные"][1][0] == f"Север{sep}А"
+    assert out["Данные"][-1] == ["Итого", Decimal("4.50")]
+
+
+def test_blank_or_bad_numbers_are_never_zero():
+    data = "Код;План;Факт\nА;2;\nБ;2;?\nВ;3;7\nИтого;7;7\n".encode()
+    r = inspect(request(data))
+    assert r["columns"][1]["examples"] == [2, 3]
+    assert r["columns"][1]["total"] == ""
+    assert process(json.dumps(request(data, [2])))["ok"] is False
+    assert output(inspect(request(data, [1])))["Данные"][1][2] is None
+
+
+def test_sum_without_footer_or_label_column_stays_in_audit():
+    d = output(inspect(request("Март;Апрель\n2;3\n4;4\n".encode(), [0, 1])))
+    assert len(d["Данные"]) == 3
+    assert d["Сверка"][1][3] == 6 and d["Сверка"][2][3] == 7
+
+
+def test_csv_looks_like_formula_but_becomes_plain_text():
+    d = 'Проект;Кол-во\n"=2+7";12\n"@CALL";8\n'.encode()
+    out = output(inspect(request(d, [1])))
+    assert out["Данные"][1][0] == "=2+7" and out["Данные"][2][0] == "@CALL"
+
+
+def test_sheet_selection_and_formula_cache():
+    book = workbook(
+        {
+            "Справка": [["Описание", "Счёт"], ["Прочее", 9]],
+            "Отчёт": [
+                ["Ответственный", "Рубли"],
+                ["Юля", 105],
+                ["Ян", 20],
+                ["Итого", Formula("SUM(B2:B3)", Decimal("99.98"))],
+            ],
+        }
+    )
+    validated = inspect(request(book, [1], "xlsx", sheet=1))
+    assert validated["sheets"] == ["Справка", "Отчёт"]
+    assert validated["columns"][0]["delta"] == "25,02"
+    assert output(validated)["Данные"][-1][1] == 125
+    assert not process(json.dumps(request(book, [1], "xlsx", sheet=9)))["ok"]
+
+
+def test_reject_non_total_formula_and_links():
+    rows = [
+        ["Товар", "Цена"],
+        ["Кофе", 8],
+        ["Итого", Formula("SUM(B2:B4)", Decimal(8))],
+    ]
+    src = workbook({"Лист": rows})
+    assert not process(json.dumps(request(src, [1], "xlsx")))["ok"]
+    for name, body in [
+        ("xl/vbaProject.bin", b"0"),
+        (
+            "xl/worksheets/_rels/sheet1.xml.rels",
+            b'<Relationships><Relationship TargetMode="External"/></Relationships>',
+        ),
+        ("xl/externalLinks/foo.xml", b"<x/>"),
+    ]:
+        buf = io.BytesIO(workbook({"Лист": rows[:-1]}))
+        with zipfile.ZipFile(buf, "a") as z:
+            z.writestr(name, body)
+        assert not process(json.dumps(request(buf.getvalue(), [1], "xlsx")))["ok"]
+
+
+@pytest.mark.parametrize(
+    "rows",
+    [
+        "a;a\nb;1\n",
+        "a;b\nx;1\nИтого;1\nz;2\n",
+        "X;Y\n1\n",
+        "a;b\nИтого;5\n",
+        "a;b\nn;no\n",
+        "a;\n1;2",
+        "a;b\n\u202e;1",
+    ],
+)
+def test_bad_tables_stop(rows):
+    answer = process(json.dumps(request(rows.encode(), [1])))
+    assert answer["ok"] is False and set(answer) == {"ok", "error"}
+
+
+def test_limits_and_no_implicit_filename():
+    for r in [
+        request(b"0" * (LIMIT + 1)),
+        request(selected=[1, 1]),
+        request(selected=[True]),
+        request(selected=[-1]),
+        request(selected=[0]),
+        request() | {"path": "C:/sample.csv"},
+    ]:
+        assert not process(json.dumps(r))["ok"]
+    assert process(b"not json")["ok"] is False
+
+
+def test_standard_library_process_round_trip():
+    line = json.dumps(request(selected=[1, 2])).encode() + b"\n"
+    reply = subprocess.run(
+        [sys.executable, "-B", "-S", "-m", "integrations.office.totals"],
+        input=line,
+        capture_output=True,
+        check=True,
+        timeout=20,
+    )
+    assert reply.stderr == b"" and reply.stdout.count(b"\n") == 1
+    assert output(json.loads(reply.stdout))["Данные"][-1] == [
+        "Итого",
+        Decimal("1173.94"),
+        20,
+    ]
