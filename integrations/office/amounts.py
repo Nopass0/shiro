@@ -20,7 +20,7 @@ ALLOWED = "0123456789"
 FREE = tuple(1 + i for i, ch in enumerate(SYMBOLS) if ch not in ALLOWED)
 FAST = (18, 20, 22)
 EXTRA = (15, 17, 19, 21, 23, 24)
-WHOLE = re.compile(r"(?:0|[1-9][0-9]{0,9})")
+WHOLE = re.compile(r"(?:0|[1-9][0-9]{0,12})")
 
 
 @dataclass(frozen=True)
@@ -205,7 +205,7 @@ def parse(text):
     return Query(unit, match[2], value)
 
 
-def total_bounds(frame, row):
+def total_bounds(frame, row, *, whole=False):
     """Цвет заголовка и числа различается. Координат столбцов у модели нет."""
     if not row.bounds:
         return None
@@ -219,7 +219,7 @@ def total_bounds(frame, row):
     green = strip[:, :, 1].astype("i2") - strip[:, :, 2]
     mask = (green > 57) & (strip[:, :, 1] >= 131) & (strip[:, :, 0] > strip[:, :, 2])
     columns = np.flatnonzero(mask.any(0))
-    if len(columns) < 8:
+    if len(columns) < (3 if whole else 8):
         return None
     # Пробел тысяч и знак минуса нельзя отделять от числа. Если разрыв
     # между статусом и цифрами слишком мал, возвращаем отказ по OCR.
@@ -227,7 +227,7 @@ def total_bounds(frame, row):
     segment = columns[(gaps[-1] + 1 if len(gaps) else 0) :]
     a, r = int(segment[0]), int(segment[-1]) + 1
     yy = np.flatnonzero(mask[:, a:r].any(1))
-    if len(yy) < 6 or not 12 <= r - a <= 280:
+    if len(yy) < 6 or not (3 if whole else 12) <= r - a <= 280:
         return None
     # Нормируем освещённость в переданном фрагменте. Попадающие по краям
     # буквы другой колонки не добавляют разрядов.
@@ -255,7 +255,8 @@ def signed_box(plane, box):
     модуль, чтобы потеря одного знака нейросетью не меняла выбор строки.
     """
     x0, y0, x1, y1 = box
-    patch = plane[y0:y1, x0:x1] > 110
+    ink = plane[y0:y1, x0:x1]
+    patch = ink > 110
     if np.count_nonzero(patch) < 8:
         return None
     _, _, stats, _ = cv2.connectedComponentsWithStats(
@@ -264,7 +265,48 @@ def signed_box(plane, box):
     x, y, width, height, _ = min(stats[1:], key=lambda s: s[0])
     h = len(np.flatnonzero(patch.any(1)))
     if height >= h * 0.64:
-        return 1, box
+        # В плотном жирном шрифте полутон может соединить минус с 4,
+        # 6 или 8. Проверяем первую черту на исходном и сильном пороге.
+        # Горизонталь внутри цифры не должна отрезать её левую часть.
+        side = max(3, round(h * 0.29))
+        first = patch[:, x : x + side]
+        yy = np.flatnonzero(first.any(1))
+        if (
+            len(yy) == 0
+            or yy[-1] - yy[0] + 1 > max(3, h * 0.3)
+            or not 0.39 <= ((yy[0] + yy[-1] + 1) / 2) / patch.shape[0] <= 0.70
+            or not first.all(1).any()
+        ):
+            return 1, box
+        for level in (148, 174, 202, 222, 234):
+            _, _, strong, _ = cv2.connectedComponentsWithStats(
+                (ink > level).astype("uint8"), connectivity=4
+            )
+            if len(strong) <= 1:
+                break
+            l, t, w, ht, _ = min(strong[1:], key=lambda s: s[0])
+            if (
+                abs(l - x) <= 1
+                and ht <= h * 0.3
+                and side - 1 <= w <= 0.55 * h
+                and yy[0] <= t
+                and t + ht - 1 <= yy[-1]
+            ):
+                break
+        else:
+            return None
+        if len(strong) <= 1:
+            return None
+        # Восстанавливаем исходный край без тонкой перемычки с цифрой.
+        cut = l + w
+        while (
+            cut < ink.shape[1]
+            and cut - x < h * 0.5
+            and patch[:, cut].any()
+            and patch[:, cut].sum() == patch[yy[0] : yy[-1] + 1, cut].sum()
+        ):
+            cut += 1
+        return -1, (int(x0 + cut), y0, x1, y1)
     if (
         width < max(3, h * 0.23)
         or width > h
@@ -276,7 +318,7 @@ def signed_box(plane, box):
     return -1, (int(x0 + x + width), y0, x1, y1)
 
 
-def read_totals(reader, frame, boxes):
+def read_totals(reader, frame, boxes, *, whole=None):
     if not 1 <= len(boxes) <= 40 or any(b is None for b in boxes):
         return []
     green = cv2.subtract(frame[:, :, 1], frame[:, :, 2])
@@ -285,6 +327,15 @@ def read_totals(reader, frame, boxes):
     if None in signed:
         return []
     signs, digits = zip(*signed, strict=True)
+    if whole is not None:
+        from .counts import read as quantities
+
+        data = quantities(reader.net, whole, plane, digits)
+        if not data or any(n is None for n in data):
+            return []
+        return [
+            (int(n.text) * s * 100, n.score) for s, n in zip(signs, data, strict=True)
+        ]
     estimates = [[] for _ in boxes]
     for height in (20, 22, 24):
         data = reader._read(plane, digits, lambda: False, height=height)
@@ -302,9 +353,9 @@ def read_totals(reader, frame, boxes):
 
 
 def resolve_symbol(model, frame, candidates):
-    """Повторное чтение возможного знака рубля. Не заменяем «р» вслепую.
+    """Подтверждение знака рубля или отделённого пробелом «шт».
 
-    Подтверждаем тот же текст с конечным «₽» на трёх проекциях штрихов.
+    Подтверждаем тот же текст с конечной единицей на трёх проекциях штрихов.
     Сравниваем с распознанной подписью, без словаря и названий из файла.
     """
     from shira.window_address import _reading_box
@@ -313,7 +364,7 @@ def resolve_symbol(model, frame, candidates):
     pending = [
         i
         for i, c in enumerate(candidates)
-        if c.bounds and re.search(r"[ ,][рp]$", c.label)
+        if c.bounds and re.search(r"(?:[ ,][рp]|[а-я]шт\.?)$", c.label)
     ]
     if not pending:
         return candidates
@@ -328,13 +379,17 @@ def resolve_symbol(model, frame, candidates):
         boxes.append(box)
     values = [
         model.address.ocr._read(gray, boxes, lambda: False, height=h)
-        for h in (21, 23, 24, 25, 26)
+        for h in (21, 23, 24, 25, 26, 27, 28)
     ]
     resolved = list(candidates)
     for i, views in zip(pending, zip(*values, strict=True), strict=True):
         row = candidates[i]
-        label = row.label[:-1] + "₽"
-        votes = [p for word, p in views if word == label and p >= 0.82]
+        if row.label.rstrip(".").endswith("шт"):
+            label = row.label.rstrip(".")[:-2] + " шт"
+            votes = [p for word, p in views if word.rstrip(".") == label and p >= 0.82]
+        else:
+            label = row.label[:-1] + "₽"
+            votes = [p for word, p in views[:5] if word == label and p >= 0.82]
         if len(votes) >= 3:
             resolved[i] = replace(
                 row, label=label, confidence=min(row.confidence, *votes)
@@ -357,8 +412,15 @@ def choose(model, frame, command):
         for c in candidates
     ):
         return {"reason": "amount_incomplete", "hits": []}
-    boxes = [total_bounds(frame, c) for c in candidates]
-    data = read_totals(model.address.ocr, frame, boxes)
+    whole = None
+    if query.unit == "шт":
+        from .digits import Digits
+
+        if getattr(model, "digits", None) is None:
+            model.digits = Digits(model.root / "office_digits.npz")
+        whole = model.digits
+    boxes = [total_bounds(frame, c, whole=whole is not None) for c in candidates]
+    data = read_totals(model.address.ocr, frame, boxes, whole=whole)
     if not data or query.unit == "шт" and any(v % 100 for v, _ in data):
         return {"reason": "amount_incomplete", "hits": []}
     chosen = query.select([v for v, _ in data])

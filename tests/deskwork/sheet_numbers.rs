@@ -8,6 +8,8 @@ use crate::{
 };
 use egui::{vec2, DroppedFile, Modifiers, PointerButton, Pos2, RawInput};
 use std::{fs, sync::Arc};
+#[path = "sheet_digits.rs"]
+mod digits;
 #[cfg(windows)]
 #[path = "mail/window.rs"]
 mod native;
@@ -20,16 +22,43 @@ const H: usize = 870;
 #[test]
 #[ignore = "Рендер egui и два запуска локального Python с весами OCR."]
 fn sheet_runtime_compares_negative_totals_from_egui() {
-    let dir = Fixture::new();
-    let input = "Отдел;Заказы ₽;Налог ₽;Аванс ₽;Скидки ₽;Выручка ₽\nСевер;5;7,25;-1010,50;-11;1250\nЮг;7;-16,25;-224,06;2;125\nИтого;13;-9;-1200;-8;1375\n";
-    const QUESTION: &str = "Итоги ₽ ровно -9, в письмо только расхождения";
-    fs::write(dir.first(), input).unwrap();
     let scene = std::env::var_os("SHIRO_NUMBER_FRAMES").map(PathBuf::from);
     if let Some(d) = &scene {
         fs::create_dir(d).unwrap();
     }
     #[cfg(windows)]
     let native = scene.as_ref().map(|_| native::Window::new());
+    let run = |prefix, input, question, selected| {
+        compare_form(
+            prefix,
+            input,
+            question,
+            selected,
+            scene.as_deref(),
+            #[cfg(windows)]
+            native.as_ref(),
+        )
+    };
+    run("",
+        "Отдел;Заказы ₽;Налог ₽;Аванс ₽;Скидки ₽;Выручка ₽\nСевер;5;7,25;-1010,50;-11;1250\nЮг;7;-16,25;-224,06;2;125\nИтого;13;-9;-1200;-8;1375\n",
+        "Итоги ₽ ровно -9, в письмо только расхождения", vec![2,4]);
+    run("шт-",
+        "Отдел;Заказы шт;Продажи шт;Пакеты шт;Планы шт;Остатки шт\nСевер;6000;-8000;7;0;1572\nЮг;618;-888;0;0;-10000\nИтого;6618;-8888;7;0;-8420\n",
+        "Итоги шт наименьшие 2, в письмо только расхождения", vec![2,5]);
+}
+
+fn compare_form(
+    prefix: &str,
+    input: &str,
+    question: &str,
+    selected: Vec<usize>,
+    scene: Option<&std::path::Path>,
+    #[cfg(windows)] native: Option<&native::Window>,
+) {
+    #[cfg(windows)]
+    let initial = native.map(|w| w.captures()).unwrap_or_default();
+    let dir = Fixture::new();
+    fs::write(dir.first(), input).unwrap();
     let (ctx, mut app) = fixture(Page::Deskwork);
     app.root = root();
     let mut out = egui::FullOutput::default();
@@ -103,7 +132,8 @@ fn sheet_runtime_compares_negative_totals_from_egui() {
                     .iter()
                     .flat_map(|p| [p.r(), p.g(), p.b()])
                     .collect();
-                let file = fs::File::create_new(dest.join(format!("кадр-{count}.png"))).unwrap();
+                let file =
+                    fs::File::create_new(dest.join(format!("{prefix}кадр-{count}.png"))).unwrap();
                 PngEncoder::new_with_quality(file, CompressionType::Fast, FilterType::Sub)
                     .write_image(&rgb, W as u32, H as u32, ExtendedColorType::Rgb8)
                     .unwrap();
@@ -119,7 +149,7 @@ fn sheet_runtime_compares_negative_totals_from_egui() {
         }
         if finished {
             let plan = work.preview.as_ref().unwrap();
-            assert_eq!(plan.selected, vec![2, 4], "{}", work.status);
+            assert_eq!(plan.selected, selected, "{}", work.status);
             assert!(plan.only_differences && plan.diff_count() == 1);
             assert!(count >= 2);
             assert!(!plan.source.output().exists());
@@ -128,18 +158,26 @@ fn sheet_runtime_compares_negative_totals_from_egui() {
                 #[cfg(windows)]
                 let (transport, captures) = {
                     let win = native.as_ref().unwrap();
-                    (win.transport(), win.captures())
+                    let [a, b] = win.captures();
+                    let counts = [a - initial[0], b - initial[1]];
+                    let method = match counts {
+                        [0, 0] => panic!("Пропущен захват"),
+                        [0, _] => "Win32 WM_PRINTCLIENT",
+                        [_, 0] => "Win32 PrintWindow",
+                        _ => win.transport(),
+                    };
+                    (method, counts)
                 };
                 #[cfg(not(windows))]
                 let (transport, captures) = ("egui CPU", [0usize; 2]);
                 let report = json!({
                     "transport":transport,"print_window":captures[0],"wm_printclient":captures[1],
-                    "source":input,"question":QUESTION,
+                    "source":input,"question":question,
                     "selected":plan.selected,"differences":plan.diff_count(),"render":"egui mesh CPU",
                     "captures":count,"elapsed_ms":start.elapsed().as_millis() as u64,
                 });
                 fs::write(
-                    dest.join("checked.json"),
+                    dest.join(format!("{prefix}checked.json")),
                     serde_json::to_vec_pretty(&report).unwrap(),
                 )
                 .unwrap();
@@ -154,7 +192,7 @@ fn sheet_runtime_compares_negative_totals_from_egui() {
             match task {
                 0 => {} // дождаться закрепления области ввода
                 1 => click = press("Сверь заказы и сумму без объёма"),
-                2 => next.push(Event::Text(QUESTION.into())),
+                2 => next.push(Event::Text(question.into())),
                 3 => click = press("Выбрать по окну"),
                 _ => panic!("Не удалось выбрать. {}", work.status),
             }

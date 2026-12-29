@@ -7,7 +7,7 @@ import numpy as np
 
 from shira.read_target import Word
 
-from .choices import signature, unit
+from .choices import CaptionCache, signature, unit
 
 
 def without_focus(frame):
@@ -84,10 +84,11 @@ class Review:
         self.targets = None
         self.moves = {}
         self.cache = {}
+        self.captions = CaptionCache(model)
 
     def next(self, frame):
         frame = without_focus(frame)
-        options = self.model.scan(frame)
+        options = self.captions.scan(frame)
         reply = self.model.policy.choose(options, self.command)
         if reply["reason"] == "missing" and hasattr(self.model, "reread"):
             options = self.model.reread(

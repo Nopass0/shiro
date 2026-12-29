@@ -143,6 +143,34 @@ def sample(rng, j):
     )
 
 
+def confirm_current(frame, proposal, model, send, command):
+    """Перед вводом сравнить два снимка. Допускается одна перерисовка.
+
+    При изменении кадра не повторяем команду по старой точке. Для новой
+    пары независимых снимков повторяем чтение и сравниваем всё решение.
+    Изменение даже одной координаты, оценки или метки означает отказ.
+    """
+    fresh = send("refresh")
+    if np.array_equal(frame, fresh):
+        return True, frame, None
+    start = time.perf_counter()
+    second = model.inspect(fresh, command)
+    elapsed = round(1000 * (time.perf_counter() - start), 3)
+    same = bool(proposal and second == proposal)
+    stable = bool(same and np.array_equal(fresh, send("refresh")))
+    return (
+        stable,
+        fresh if stable else frame,
+        {
+            "old": hashlib.sha256(frame.tobytes()).hexdigest(),
+            "new": hashlib.sha256(fresh.tobytes()).hexdigest(),
+            "same_proposal": same,
+            "stable": stable,
+            "read_ms": elapsed,
+        },
+    )
+
+
 def run_one(model, send, out, key, profile, n, style, rng):
     source, shown, query, wanted = sample(rng, n)
     names = [s[0] for s in source]
@@ -154,21 +182,27 @@ def run_one(model, send, out, key, profile, n, style, rng):
     steps = []
     for j in range(9):
         name = f"{key}-{j}.png"
-        cv2.imencode(".png", frame)[1].tofile(out / name)
         start = time.perf_counter()
         proposal = model.inspect(frame, query)
         action = guard.next(proposal)
         elapsed = (time.perf_counter() - start) * 1000
         unchanged = None
+        changed = None
         if action.state == "click":
             # Запрос обновления возвращает только свежий кадр своего окна.
-            unchanged = bool(np.array_equal(frame, send("refresh")))
+            unchanged, frame, changed = confirm_current(
+                frame, proposal, model, send, query
+            )
+            if changed:
+                elapsed += changed["read_ms"]
+        cv2.imencode(".png", frame)[1].tofile(out / name)
         steps.append(
             {
                 **asdict(action),
                 "ms": round(elapsed, 3),
                 "frame": name,
                 "confirmed": unchanged,
+                "redraw": changed,
                 "proposal": [asdict(p) for p in proposal],
             }
         )
@@ -206,7 +240,12 @@ def run(args):
         "seed": args.seed,
         "weights": {
             p: hashlib.sha256((ROOT / "models" / p).read_bytes()).hexdigest()
-            for p in ("window_box.npz", "window_caption.onnx", "office_digits.npz")
+            for p in (
+                "window_box.npz",
+                "window_caption.onnx",
+                "office_digits.npz",
+                "office_initial.npz",
+            )
         },
         "scenarios": rows,
     }

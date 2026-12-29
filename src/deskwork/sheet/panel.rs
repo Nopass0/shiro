@@ -322,8 +322,13 @@ impl Sheet {
                         ui.add_space(7.);
                         ui.label(text(&c.state,13.,color));
                         if c.bad==0{
+                            // Сотые не нужны для проверенных целых количеств.
                             // U+2212 отсутствует в нашем жирном шрифте.
-                            let number=ui.label(title(c.total.replace('−',"-"),16.,MINT));
+                            let shown=c.total.replace('−',"-");
+                            let shown=if by_amount && c.amount_unit=="шт" {
+                                shown.strip_suffix(",00").unwrap_or(&shown).replace(' ',"")
+                            } else { shown };
+                            let number=ui.label(title(shown,16.,MINT));
                             if by_amount {
                                 rows.include_total(ui,&number);
                             }

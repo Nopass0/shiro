@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import base64
+import copy
 import hashlib
 import json
 import re
@@ -29,6 +30,75 @@ class Caption:
     variants: tuple = ()
     checked: bool = False
     bounds: tuple = ()
+
+
+class CaptionCache:
+    """Кэш одного набора надписей в пределах короткой задачи.
+
+    Детектор флажков, границ подписей и состояний запускается на каждом
+    кадре. Изменение любого участка требует нового пакетного чтения всех
+    подписей. Состав пакета влияет на ширину отступов CTC, поэтому ключ
+    учитывает все фрагменты с повторами, даже если их переместили.
+    """
+
+    def __init__(self, model):
+        self.model = model
+        self.reader = getattr(model, "address", None)
+        if self.reader is not None and hasattr(self.reader, "scan"):
+            self.reader = copy.copy(self.reader)
+            self.ocr = self.reader.ocr
+            self.reader.ocr = self
+        else:
+            self.reader = None
+        self.clear()
+
+    def clear(self):
+        self.previous = None
+        self.values = {}
+
+    def labels(self, gray, boxes, cancel):
+        if not 1 <= len(boxes) <= 40:
+            self.clear()
+            return self.ocr.labels(gray, boxes, cancel)
+        keys = []
+        for x, y, right, bottom in boxes:
+            patch = gray[y:bottom, x:right]
+            keys.append((patch.shape, hashlib.blake2s(patch.tobytes()).digest()))
+        # Более десяти подписей разбиваются по ширине на части. Порядок
+        # фрагментов одинаковой ширины на границе пакетов значим.
+        batch = tuple(sorted(keys)) if len(keys) <= 10 else tuple(keys)
+        if batch == self.previous:
+            return [self.values[k] for k in keys]
+        result = self.ocr.labels(gray, boxes, cancel)
+        self.values = dict(zip(keys, result, strict=True))
+        self.previous = (
+            batch
+            if all(v == self.values[k] for k, v in zip(keys, result, strict=True))
+            else None
+        )
+        return result
+
+    def scan(self, frame):
+        if self.reader is None:
+            return self.model.scan(frame)
+        return captions(self.reader.scan(frame), frame.shape)
+
+
+def captions(entries, shape):
+    return [
+        Caption(
+            *entry.point,
+            entry.text,
+            entry.confidence,
+            checked=bool(entry.checked),
+            bounds=tuple(
+                round(v * n)
+                for v, n in zip(entry.box, shape[:2][::-1] * 2, strict=True)
+            ),
+        )
+        for entry in entries
+        if entry.checked is not None
+    ]
 
 
 def squares(gray):
@@ -664,20 +734,7 @@ class Choice:
             raise RuntimeError(
                 "Для повторного чтения состояния нужны веса распознавания флажков."
             )
-        return [
-            Caption(
-                *entry.point,
-                entry.text,
-                entry.confidence,
-                checked=bool(entry.checked),
-                bounds=tuple(
-                    round(v * n)
-                    for v, n in zip(entry.box, frame.shape[:2][::-1] * 2, strict=True)
-                ),
-            )
-            for entry in self.address.scan(frame)
-            if entry.checked is not None
-        ]
+        return captions(self.address.scan(frame), frame.shape)
 
     def reread(self, frame, options, cache=None, *, command=None):
         """Вторая попытка по штрихам текста без изменения центров и состояния.

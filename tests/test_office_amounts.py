@@ -161,3 +161,19 @@ def test_whole_number_requires_distinct_column_and_valid_input(model):
     assert not bounds(gray[:, :110], rows[0])
     assert read(None, gray, [None]) == [None]
     assert read(None, gray, [None] * 41) == []
+
+
+@pytest.mark.parametrize("n", [-8888, -8428, -469, -1, 0, 111190])
+def test_signed_compact_quantity_and_full_decision(model, n):
+    frame = example([("Заказы шт", "6"), ("Планы шт", str(n)), ("Остатки шт", "4")])
+    r = model.choose(frame, "Итоги шт наименьшие 1")
+    assert r["reason"] == "amount_ok"
+    assert [h["value"] for h in r["hits"]] == [600, n * 100, 400]
+    assert [h["selected"] for h in r["hits"]] == [False, n < 4, n > 4]
+    assert all(h["unit"] == "шт" for h in r["hits"])
+
+
+@pytest.mark.parametrize("invalid", ["8,50", "8.04", "5 000", ""])
+def test_compact_quantity_abstains_even_if_invalid_row_not_wanted(model, invalid):
+    frame = example([("Заказы шт", "6"), ("Планы шт", invalid), ("Остатки шт", "-4")])
+    assert not model.choose(frame, "Итоги шт ниже 0")["hits"]

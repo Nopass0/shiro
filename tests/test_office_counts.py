@@ -156,3 +156,64 @@ def test_number_cache_is_bound_to_exact_pixels(monkeypatch):
     inspected.clear()
     assert inspected.extract(frame, boxes) == [1, 1]
     assert called == [1, 1, 2]
+
+
+def test_stable_pair_required_after_redraw():
+    from bench.office_counts_native import confirm_current
+
+    class InspectFresh:
+        calls = 0
+
+        def inspect(self, image, command):
+            self.calls += 1
+            assert command == QUERY
+            return MATCH if image[0, 0, 0] == 1 else ()
+
+    src = np.zeros((4, 4, 3), np.uint8)
+    other = src.copy()
+    other[0, 0, 0] = 1
+    reader = InspectFresh()
+
+    def run(*images):
+        frames = iter(images)
+
+        def send(op):
+            assert op == "refresh"
+            return next(frames)
+
+        return confirm_current(src, MATCH, reader, send, QUERY)
+
+    ok, image, change = run(src)
+    assert ok and image is src and change is None and reader.calls == 0
+    ok, image, change = run(other, other.copy())
+    assert ok and image is other and change["stable"] and reader.calls == 1
+    ok, image, change = run(other, src)
+    assert not ok and image is src and change["same_proposal"] and reader.calls == 2
+    ok, image, change = run(other * 2)
+    assert not ok and image is src and not change["same_proposal"] and reader.calls == 3
+
+
+def test_caption_cache_moves_only_photometrically_identical_text():
+    from integrations.office.choices import CaptionCache
+
+    class OCR:
+        calls = 0
+
+        def labels(self, image, boxes, cancel):
+            self.calls += 1
+            return [(str(image[y, x]), 0.99) for x, y, r, b in boxes]
+
+    cache = CaptionCache(None)
+    cache.ocr = OCR()
+    frame = np.zeros((30, 60), np.uint8)
+    frame[10:] = 1
+    boxes = [(0, 0, 15, 10), (0, 10, 15, 20)]
+    a = cache.labels(frame, boxes, None)
+    assert cache.labels(frame, boxes[::-1], None) == a[::-1] and cache.ocr.calls == 1
+    frame[22, 7] = 99
+    assert cache.labels(frame, boxes, None) == a and cache.ocr.calls == 1
+    frame[10, 0] = 0
+    assert cache.labels(frame, boxes, None) != a and cache.ocr.calls == 2
+    cache.clear()
+    cache.labels(frame, boxes, None)
+    assert cache.ocr.calls == 3

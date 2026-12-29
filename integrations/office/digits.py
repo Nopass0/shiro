@@ -1,5 +1,6 @@
 """Проверка отдельных цифр на печатном поле с количеством записей."""
 
+from itertools import pairwise
 from pathlib import Path
 
 import cv2
@@ -77,7 +78,19 @@ def segment(gray, box):
     ink = cv2.convertScaleAbs(delta, alpha=255 / int(delta.max()))
     x = np.flatnonzero((ink >= 100).any(axis=0))
     groups = np.split(x, np.flatnonzero(np.diff(x) > 1) + 1)
-    if not 1 <= len(groups) <= 10 or any(len(g) < 2 for g in groups):
+    # Прямоугольники соседних цифр иногда касаются, хотя их штрихи
+    # разделены. Разрешаем разрез только между целыми связными символами.
+    _, _, stats, _ = cv2.connectedComponentsWithStats(
+        (ink >= 100).astype("uint8"), connectivity=8
+    )
+    if len(groups) < len(stats) - 1 <= 13:
+        chars = sorted((int(x), int(x + w), int(h)) for x, _, w, h, _ in stats[1:])
+        height = max(p[2] for p in chars)
+        if all(h >= 0.75 * height and r - l >= 2 for l, r, h in chars) and all(
+            prev[1] <= curr[0] for prev, curr in pairwise(chars)
+        ):
+            groups = [np.arange(l, r) for l, r, _ in chars]
+    if not 1 <= len(groups) <= 13 or any(len(g) < 2 for g in groups):
         return []
     out = []
     for g in groups:

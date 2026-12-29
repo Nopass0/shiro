@@ -70,6 +70,21 @@ def audit(folder):
             confirm(blob[:8] == b"\x89PNG\r\n\x1a\n")
             serial.update(blob)
             proposal = entry.get("proposal", [])
+            redraw = entry.get("redraw")
+            if redraw:
+                import cv2
+                import numpy as np
+
+                img = cv2.imdecode(np.frombuffer(blob, np.uint8), cv2.IMREAD_COLOR)
+                stable = bool(redraw["stable"])
+                confirm(redraw["new"] != redraw["old"] and stable == entry["confirmed"])
+                confirm(not stable or bool(redraw["same_proposal"]))
+                confirm(
+                    hashlib.sha256(img.tobytes()).hexdigest()
+                    == redraw["new" if stable else "old"]
+                )
+                totals["redraw"] += 1
+                totals["redraw_verified"] += int(stable)
             if i == 0:
                 if len(proposal) == len(task["visible"]):
                     for item, label, value in zip(

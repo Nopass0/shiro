@@ -3,7 +3,7 @@
 import hashlib
 import re
 from collections import Counter
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 import cv2
 import numpy as np
@@ -11,6 +11,7 @@ import numpy as np
 from shira.read_target import Word
 
 from . import amounts
+from .choices import CaptionCache
 from .review import Step, without_focus
 
 FAST = (17, 19, 21)
@@ -77,6 +78,41 @@ def wide(net, gray, box, probs):
         return None
     text = "".join(map(str, probs.argmax(1)))
     patch = cv2.copyMakeBorder(gray[t:b, l:r], 3, 3, 3, 3, cv2.BORDER_REPLICATE)
+    # Между цифрами мелкого шрифта порой остаётся ровно один пиксель.
+    # Сначала проверим строку с одинаковыми зазорами между цельными глифами.
+    background = int(np.median(patch[0]))
+    ink = cv2.absdiff(patch, background)
+    cols = np.flatnonzero((ink > (100 / 255) * int(ink.max())).any(0))
+    parts = np.split(cols, np.flatnonzero(np.diff(cols) > 1) + 1)
+    if 2 <= len(parts) == len(probs) and all(len(part) >= 2 for part in parts):
+        line = np.hstack(
+            [
+                cv2.copyMakeBorder(
+                    patch[:, part[0] : part[-1] + 1],
+                    0,
+                    0,
+                    2,
+                    2,
+                    cv2.BORDER_CONSTANT,
+                    value=background,
+                )
+                for part in parts
+            ]
+        )
+        votes = []
+        for height in (16, 17, 19, 20):
+            vote = amounts.read_batch(
+                net, line, [(0, 0, line.shape[1], line.shape[0])], height
+            )[0]
+            if vote and vote[0] == text and vote[1] >= 0.92:
+                votes.append(vote[1])
+        if len(votes) == 4 and amounts.WHOLE.fullmatch(text):
+            return amounts.Amount(
+                text,
+                min(float(probs.max(1).min()), min(votes)),
+                len(votes),
+                len(FAST + EXTRA) + 4,
+            )
     votes = []
     for fx, sigma, h in WIDE:
         stretch = cv2.resize(patch, None, fx=fx, fy=2)
@@ -87,13 +123,13 @@ def wide(net, gray, box, probs):
         )[0]
         if result and result[0] == text and result[1] >= 0.90:
             votes.append(result[1])
-    if len(votes) < 3:
+    if len(votes) < 3 or not amounts.WHOLE.fullmatch(text):
         return None
     return amounts.Amount(
         text,
         min(float(probs.max(1).min()), float(np.median(votes))),
         len(votes),
-        len(FAST + EXTRA) + len(WIDE),
+        len(FAST + EXTRA) + len(WIDE) + (4 if 2 <= len(parts) == len(probs) else 0),
     )
 
 
@@ -139,6 +175,127 @@ class Item:
     confidence: float
 
 
+def joined_pair(initial, ink):
+    """Проверить горизонтальную перемычку над двумя вертикальными штрихами.
+
+    Для глифов со слитой верхней перекладиной оценим границу по положению
+    оси левой буквы. Принимаем обе половины только с очень высоким согласием
+    отдельного классификатора. Итоговое слово ещё раз читает CTC.
+    """
+    from .initial import LETTERS, SYMBOLS, features
+
+    cols = np.flatnonzero((ink >= 110).any(0))
+    if len(cols) < 9 or initial is None:
+        return None
+    candidates = []
+    for g in np.split(cols, np.flatnonzero(np.diff(cols) > 1) + 1):
+        if not 9 <= len(g) <= 54:
+            continue
+        raw = ink[:, g[0] : g[-1] + 1]
+        mask = raw > 140
+        used = np.flatnonzero(mask.any(1))
+        if len(used) < 7 or not 1.1 <= len(g) / len(used) <= 2.2:
+            continue
+        part = mask[used[0] : used[-1] + 1]
+        if (
+            not part[: max(1, len(used) // 4)].all(1).any()
+            or part[len(used) // 2 :].any(1).sum() < 3
+        ):
+            continue
+        stems = np.flatnonzero(part.sum(0) >= 0.7 * len(part))
+        strokes = np.split(stems, np.flatnonzero(np.diff(stems) > 1) + 1)
+        if len(strokes) != 2:
+            continue
+        first, second = strokes
+        cut = round(2 * first.mean() + 1)
+        if (
+            cut < 4
+            or len(g) - cut < 4
+            or second[0] not in (cut, cut + 1)
+            or first[-1] >= cut - 1
+            or not 0.35 <= cut / len(g) <= 0.68
+        ):
+            continue
+        items = [features(raw[:, :cut]), features(raw[:, cut:])]
+        if any(v is None for v in items):
+            continue
+        p = initial.scores(np.stack(items))
+        pair = "".join(SYMBOLS[j] for j in p.argmax(1))
+        if (
+            pair[0] != pair[1]
+            and all(c in LETTERS for c in pair)
+            and p.max(1).min() >= 0.99
+        ):
+            candidates.append((int(g[0]) + cut, pair))
+    return candidates[0] if len(candidates) == 1 else None
+
+
+def recheck(model, patch, row):
+    """Уточнить подпись по глифам, не имея словаря или ведомости."""
+    label = row.label
+    repeated = bool(re.search(r"([а-я])\1", label))
+    if (
+        not label.isalpha()
+        or len(label) < 4
+        or (not repeated and row.confidence >= 0.96)
+    ):
+        return row
+    ink = cv2.absdiff(patch, int(np.median(patch[0])))
+    if ink.max() < 65:
+        return row
+    ink = cv2.convertScaleAbs(ink, alpha=255 / int(ink.max()))
+    joined = joined_pair(model.initial, ink) if repeated else None
+    if joined:
+        x, pair = joined
+        prior = pair[0] * 2
+        if label.count(prior) != 1:
+            return row
+        fixed = label.replace(prior, pair)
+        sample = np.insert(ink, [x, x], 0, axis=1)
+        heights = (18, 20, 22, 24)
+    elif row.confidence < 0.96:
+        # Усиление слабых диагоналей у шрифтов с засечками.
+        sample = cv2.convertScaleAbs(np.power(ink.astype("f") / 255, 0.35), alpha=255)
+        fixed = None
+        heights = (18, 20, 22, 24, 26, 27)
+    else:
+        return row
+    box = (0, 0, sample.shape[1], sample.shape[0])
+    words = []
+    for height in heights:
+        word, p = model.address.ocr._read(sample, [box], lambda: False, height=height)[
+            0
+        ]
+        if p >= 0.90 and word.isalpha() and name(word):
+            words.append((word, p))
+    if not words:
+        return row
+    target, n = Counter(name(word) for word, p in words).most_common(1)[0]
+    if (
+        n < len(heights) - 1
+        or (fixed and name(fixed) != target)
+        or target == name(label)
+    ):
+        return row
+    # Максимум одна вставка или замена. Никакая цифра не исправляется.
+    w, p = max(
+        ((word, p) for word, p in words if name(word) == target), key=lambda t: t[1]
+    )
+    if abs(len(label) - len(w)) > 1:
+        return row
+    before, after = name(label), name(w)
+    left = next(
+        (i for i, (a, b) in enumerate(zip(before, after)) if a != b),
+        min(len(before), len(after)),
+    )
+    if (
+        len(after) < len(before)
+        or before[left + (len(after) == len(before)) :] != after[left + 1 :]
+    ):
+        return row
+    return replace(row, label=w, confidence=min(row.confidence, p))
+
+
 class Inspect:
     """План на каждом шаге строится из пикселей текущей формы и запроса."""
 
@@ -146,9 +303,41 @@ class Inspect:
         self.model = model
         self.classifier = classifier
         self.cache = {}
+        self.captions = CaptionCache(model)
+        self.adjusted = {}
 
     def clear(self):
         self.cache.clear()
+        self.captions.clear()
+        self.adjusted.clear()
+
+    def resolve(self, gray, frame, row):
+        from shira.window_address import _reading_box
+        from shira.window_box import Box
+
+        if not row.bounds or (
+            row.confidence >= 0.96 and not re.search(r"([а-я])\1", row.label)
+        ):
+            return row
+        mark = Box(*row.bounds, "check", row.checked, row.confidence)
+        rect = _reading_box(gray, mark, frame)
+        if not rect:
+            return row
+        x, y, r, b = rect
+        patch = gray[y:b, x:r]
+        key = (
+            row.label,
+            row.confidence,
+            patch.shape,
+            hashlib.blake2s(patch.tobytes()).digest(),
+        )
+        if key not in self.adjusted:
+            item = recheck(self.model, patch, row)
+            if len(self.adjusted) >= MAX_ROWS:
+                self.adjusted.clear()
+            self.adjusted[key] = (item.label, item.confidence)
+        label, p = self.adjusted[key]
+        return replace(row, label=label, confidence=p)
 
     def extract(self, gray, boxes):
         # При перестановке сверяем хеш пикселей каждой надписи с числом.
@@ -185,7 +374,10 @@ class Inspect:
         if not q or q.unit != "шт" or self.model.address is None:
             return ()
         image = without_focus(frame)
-        rows = self.model.scan(image)
+        rows = self.captions.scan(image)
+        gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
+        if 1 <= len(rows) <= MAX_ROWS:
+            rows = [self.resolve(gray, image, row) for row in rows]
         labels = [name(row.label) for row in rows]
         if (
             not 1 <= len(rows) <= MAX_ROWS
@@ -194,7 +386,6 @@ class Inspect:
             or any(not 0.82 <= r.confidence <= 1 for r in rows)
         ):
             return ()
-        gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
         boxes = [amounts.bounds(gray, row) for row in rows]
         numbers = self.extract(gray, boxes)
         if len(numbers) != len(rows):
