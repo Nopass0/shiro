@@ -64,6 +64,7 @@ MEL = {
     "flow.onnx": "1d13e5883964a3a68cea7303fa77899d6ea9de1eb67628945a961ec3c1736674",
     "vocos.onnx": "66d25a15c1f3d659f7dcd7b9ddaeec034adcc58aadd37c34f9805517bbdb5d84",
 }
+VOICE_REACTIONS = "4f532db2e7edb9306c3924a7fd05442922eab3ae5829d807129422574192153b"
 VOICE_DIALOGUE = "40958c291a58fd3350094b070665f862fa9f77c8645f84ba9c316ba40eea7b9b"
 VOICE_PROFILE = "99ddccdc2873320a8400687f03bfaeccd8d0efe27e4f8ab5983bb366a1578ea3"
 VOCOS_MIT = "23adeb0496b0d2143f59ce26a7fe414b9eae11907cfe7102a3959479c2c33d5c"
@@ -510,6 +511,12 @@ def live_voice(pkg, folder):
         Path("models/voice_dialogue.npz"),
         "base/voice_dialogue.npz",
         expected=VOICE_DIALOGUE,
+        weight=True,
+    )
+    pkg.copy(
+        Path("models/voice_reactions.npz"),
+        "base/voice_reactions.npz",
+        expected=VOICE_REACTIONS,
         weight=True,
     )
     pkg.copy(

@@ -742,6 +742,8 @@ def _speech_fixture(monkeypatch):
     put(folder / "personal.npz", b"private")
     put(folder / "training.json", b"private")
     profile = put("models/voice_profile.npz", b"timing")
+    gesture = put("models/voice_reactions.npz", b"reaction")
+    monkeypatch.setattr(pack, "VOICE_REACTIONS", pack.digest(gesture))
     dialogue = put("models/voice_dialogue.npz", b"link")
     monkeypatch.setattr(pack, "VOICE_DIALOGUE", pack.digest(dialogue))
     notice = put("models/licenses/Vocos-MIT.txt", b"published license")
@@ -756,6 +758,7 @@ def test_streaming_speech_graphs_and_profile_are_pinned(project, monkeypatch):
     pack.build(Path("out"), mel=folder, **project)
     assert sorted(x.name for x in Path("out/base/mel").iterdir()) == sorted(pack.MEL)
     assert Path("out/base/voice_profile.npz").read_bytes() == b"timing"
+    assert Path("out/base/voice_reactions.npz").read_bytes() == b"reaction"
     assert Path("out/base/voice_dialogue.npz").read_bytes() == b"link"
     manifest = json.loads(Path("out", pack.INPUTS).read_text())
     assert manifest["mel"] and not manifest["office"]
@@ -764,6 +767,11 @@ def test_streaming_speech_graphs_and_profile_are_pinned(project, monkeypatch):
         for p in Path("out").rglob("*")
     )
     assert pack.verify(Path("out"))
+    put("models/voice_reactions.npz", b"other")
+    with pytest.raises(ValueError, match="SHA-256"):
+        pack.build(Path("changed"), mel=folder, **project)
+    assert not Path("changed").exists()
+    put("models/voice_reactions.npz", b"reaction")
     put("models/voice_dialogue.npz", b"incompatible")
     with pytest.raises(ValueError, match="SHA-256"):
         pack.build(Path("changed"), mel=folder, **project)
