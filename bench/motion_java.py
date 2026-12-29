@@ -236,8 +236,8 @@ def run(a, folder):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
-    p.add_argument("--weights", type=Path, default=Path("models/motion.npz"))
-    p.add_argument("--dev", type=Path, default=Path("reports/motion_dev.json"))
+    p.add_argument("--weights", type=Path, default=Path("models/motion-v2.npz"))
+    p.add_argument("--dev", type=Path, default=Path("reports/motion_v2_dev.json"))
     p.add_argument("--clip", type=Path, default=Path("data/cache/vpt/c07-00478.npz"))
     p.add_argument(
         "--rgb",

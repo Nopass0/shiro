@@ -37,7 +37,7 @@ from shira.motion import decode
 SOURCE = Path("src/voxel/motion.rs")
 DRIVER = Path("bench/MotionRust.rs")
 BINARY = Path("integrations/motion/resources/shiro/motion.bin")
-NPZ = Path("models/motion.npz")
+NPZ = Path("models/motion-v2.npz")
 CLIP = "c07/00478"
 SHAPE = (72, 128, 3)
 RGB = 128 * 72 * 3
@@ -300,7 +300,7 @@ def run(args, folder):
         raise ValueError("warmup or repeat outside limits")
     torch.set_num_threads(1)
     model = load(NPZ)
-    dev = json.loads(Path("reports/motion_dev.json").read_text())
+    dev = json.loads(Path("reports/motion_v2_dev.json").read_text())
     binary = BINARY.read_bytes()
     if not (
         dev["part"] == "dev"

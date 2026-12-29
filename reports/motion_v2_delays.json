@@ -1,0 +1,160 @@
+{
+  "notes": "Positive delay compares later proposals to earlier human actions. One tick is 50 ms of retained video. Episode-level bootstrap with replacement is descriptive only. Episodes may be correlated. Oracle copies previous ground truth, which a live controller does not see.",
+  "dataset": "jxiong60/vpt-contractor \u00b7 692256058b478411a09adba112d8d2ada1dc6227",
+  "dev": {
+    "episodes": 40,
+    "forward_jump_turn_micro": 0.41663,
+    "forward_jump_turn_mean_episode": 0.32235,
+    "forward_jump_turn_without_largest_positive_episode": 0.39922,
+    "fraction_targets_in_largest_episode": 0.10668,
+    "exploratory_episode_bootstrap_interval": [
+      0.35818,
+      0.46406
+    ],
+    "privileged_previous_human_action_f1": 0.68228,
+    "delay_ticks_f1_W_jump_turn_triple": {
+      "-4": [
+        0.76257,
+        0.55513,
+        0.32484,
+        0.17015
+      ],
+      "-3": [
+        0.77587,
+        0.56919,
+        0.35836,
+        0.19674
+      ],
+      "-2": [
+        0.79284,
+        0.59416,
+        0.41479,
+        0.24308
+      ],
+      "-1": [
+        0.81374,
+        0.62788,
+        0.50227,
+        0.31377
+      ],
+      "0": [
+        0.8367,
+        0.66442,
+        0.6276,
+        0.41663
+      ],
+      "1": [
+        0.85989,
+        0.70051,
+        0.7594,
+        0.54055
+      ],
+      "2": [
+        0.87067,
+        0.70899,
+        0.61296,
+        0.44888
+      ],
+      "3": [
+        0.86597,
+        0.69635,
+        0.49177,
+        0.35212
+      ],
+      "4": [
+        0.8522,
+        0.67556,
+        0.41147,
+        0.28116
+      ]
+    },
+    "rising_edge_exact_f1_W_jump_left_look_right_look": [
+      0.02834,
+      0.01909,
+      0.06444,
+      0.05916
+    ],
+    "any_W_jump_or_turn_without_those_human_actions_counts": [
+      15126,
+      91035
+    ]
+  },
+  "test": {
+    "episodes": 22,
+    "forward_jump_turn_micro": 0.49996,
+    "forward_jump_turn_mean_episode": 0.38103,
+    "forward_jump_turn_without_largest_positive_episode": 0.4513,
+    "fraction_targets_in_largest_episode": 0.26511,
+    "exploratory_episode_bootstrap_interval": [
+      0.40575,
+      0.56566
+    ],
+    "privileged_previous_human_action_f1": 0.69706,
+    "delay_ticks_f1_W_jump_turn_triple": {
+      "-4": [
+        0.80998,
+        0.69889,
+        0.32912,
+        0.20539
+      ],
+      "-3": [
+        0.82216,
+        0.7085,
+        0.36971,
+        0.23889
+      ],
+      "-2": [
+        0.83693,
+        0.72663,
+        0.43284,
+        0.29779
+      ],
+      "-1": [
+        0.85383,
+        0.75027,
+        0.52612,
+        0.3809
+      ],
+      "0": [
+        0.87177,
+        0.77723,
+        0.65344,
+        0.49996
+      ],
+      "1": [
+        0.88924,
+        0.80287,
+        0.77177,
+        0.63289
+      ],
+      "2": [
+        0.89778,
+        0.81053,
+        0.62899,
+        0.51336
+      ],
+      "3": [
+        0.89517,
+        0.80308,
+        0.50643,
+        0.40272
+      ],
+      "4": [
+        0.88586,
+        0.78975,
+        0.4208,
+        0.32
+      ]
+    },
+    "rising_edge_exact_f1_W_jump_left_look_right_look": [
+      0.03449,
+      0.02985,
+      0.08605,
+      0.06766
+    ],
+    "any_W_jump_or_turn_without_those_human_actions_counts": [
+      7326,
+      45476
+    ]
+  }
+}

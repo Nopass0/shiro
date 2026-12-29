@@ -156,15 +156,30 @@ def test_test_requires_dev_calibration(tmp_path):
 
 
 def test_export_is_exact_and_split_is_disjoint():
-    path = Path("models/motion.npz")
+    path = Path("models/motion-v2.npz")
     export = Path("integrations/motion/resources/shiro/motion.bin")
-    a = json.loads(Path("reports/motion_dev.json").read_text())
-    b = json.loads(Path("reports/motion_test.json").read_text())
+    a = json.loads(Path("reports/motion_v2_dev.json").read_text())
+    b = json.loads(Path("reports/motion_v2_test.json").read_text())
     assert a["decision"] == b["decision"]
+    assert (
+        b["calibration"]
+        == hashlib.sha256(Path("reports/motion_v2_dev.json").read_bytes()).hexdigest()
+    )
+    assert b["manifests"] == {
+        key: hashlib.sha256(Path("data", filename).read_bytes()).hexdigest()
+        for key, filename in (
+            ("original", "vpt_manifest.json"),
+            ("expanded", "vpt_expanded.json"),
+            ("unseen", "vpt_expanded_test.json"),
+        )
+    }
+    assert b["combined"]["frames"] == 114813
+    assert len(b["extra"]["episodes"]) == 10
+    assert a["combined"]["frames"] == 220734
     assert a["weights"] == b["weights"] == hashlib.sha256(path.read_bytes()).hexdigest()
     assert a["export"] == b["export"] == hashlib.sha256(export.read_bytes()).hexdigest()
-    assert not {p["episode"] for p in a["episodes"]} & {
-        p["episode"] for p in b["episodes"]
+    assert not {p["episode"] for p in a["combined"]["episodes"]} & {
+        p["episode"] for p in b["combined"]["episodes"]
     }
     assert dump(load(path), a["decision"]) == export.read_bytes()
 
@@ -195,8 +210,8 @@ def test_java_replay(tmp_path):
         or "x86" not in __import__("platform").machine().lower()
     ):
         pytest.skip("benchmark JVM requires x86-64 JDK 21")
-    d = json.loads(Path("reports/motion_dev.json").read_text())["decision"]
-    net = load(Path("models/motion.npz"))
+    d = json.loads(Path("reports/motion_v2_dev.json").read_text())["decision"]
+    net = load(Path("models/motion-v2.npz"))
     compile_java(tmp_path, dump(net, d))
     frames = np.random.default_rng(22).integers(
         16, 236, size=(108, 3456), dtype=np.uint8
