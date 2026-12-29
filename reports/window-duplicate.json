@@ -1,0 +1,204 @@
+{
+  "purpose": "Regression for stale exact-caption evidence, no native input or screen capture.",
+  "source_before": "adeccdd9a50c93cb63f68e43f8b54d80aff6e8b3",
+  "frame_after_git_blob": "1964498dc4e2b8f9d898799a51058f40b20e3843",
+  "case": {
+    "font": "assets/fonts/NotoSans-Regular.ttf",
+    "font_px": 16,
+    "image": "Pillow RGB white 520x330; ImageDraw.text((72,y), label, fill=\"#223446\", anchor=\"lm\", font=font), y=60,141.",
+    "original": [
+      "Отчёт 54523",
+      "Отчёт 54525"
+    ],
+    "fresh": [
+      "Отчёт 54523",
+      "Отчёт 54523"
+    ],
+    "pixels_changed_gt17": 32,
+    "sampled_gt17": 3,
+    "sampled_allowance": 5,
+    "selection": "Chosen after probing sizes and numeric suffixes. Fixed regression, no holdout claim.",
+    "before_rust": "A prior valid exact caption remained eligible for F10 with both row images. Test failed before fix.",
+    "after_rust": "Old evidence retired at next capture and preflight. A late reply cannot restore it, even after the duplicate disappears.",
+    "channel_tolerance_inclusive": 17,
+    "transfer_and_form_tolerance": 0,
+    "sha256": {
+      "data/window-row/unique-number.png": "9fa2c5cfe6e801c49e4eb34635f0c45fdbdb8ebbea0f2b098ded09ceccdcf69e",
+      "data/window-row/duplicate-number.png": "8df5dd7d972b7ea5b686dd9d84a9f736f9d6c3f3c568b7e773803272a90d86c4",
+      "assets/fonts/NotoSans-Regular.ttf": "89c3c497f618fdaa0b2d1e98fef93582f28c71debd2c4a8cdf41f190ced2909d",
+      "models/display.onnx": "af41e4f71101b968d1b62162c94b860309cb5749c11fd03c1f65dba550642472",
+      "models/read_target.npz": "a21effb7069d7056bcecd805e411593eaf7e4e3a438b8222beb29c37681af902",
+      ".local/models/rec.onnx": "dc6bf0e855247decce214ba6dae5bc135fa0ad725a5918a7fcfb59fad6c9cdee"
+    }
+  },
+  "checks": {
+    "rust": "cargo test --locked --offline --bin shiro watch:: -- --test-threads=1",
+    "tests_passed": 45,
+    "ignored": 4,
+    "paper_preview_ipc_cases_passed": 17,
+    "extra_after_synthetic_charts": "Each IPC test reads unique-number, duplicate-number and unique-number in one fresh stream. safe and Rust Answer::Found must both follow true, false, true.",
+    "watch_live_ipc": {
+      "positives": 16,
+      "correct_rejections": 8,
+      "digit_frames": 3
+    },
+    "watch_prepared_ipc": {
+      "positives": 16,
+      "correct_rejections": 8,
+      "digit_frames": 3
+    },
+    "system": "Linux x86-64, one logical CPU. These tests dispatch no mouse input. No claim about Windows timing."
+  },
+  "comparison": {
+    "environment": "AMD EPYC 9V74, taskset -c 4, Linux, rustc -O -C target-cpu=x86-64, rustc 1.101.0 (4fe83d837 2026-12-22)",
+    "protocol": "Each entry compares Frame::same(original, other, Some([0.13,0.15,0.33,0.21])) with the full client. 1 warmup then 101 alternated before/after pairs with black_box input references. Sorted indices 50 and 95. Arrays in [before,after] order. Times cover comparison only.",
+    "sizes": {
+      "520": [
+        520,
+        330
+      ],
+      "1200": [
+        1200,
+        780
+      ],
+      "1920": [
+        1920,
+        1080
+      ]
+    },
+    "cases": "duplicate uses the two fixtures. equal uses uniform RGB(130,130,130). one-pixel sets blue to 149 at (width-2,height-2). small-noise increases red by 3 everywhere.",
+    "samples": [
+      {
+        "case": "duplicate",
+        "accepted_before": true,
+        "accepted_after": false,
+        "p50_ns": [
+          65900,
+          6811
+        ],
+        "p95_ns": [
+          87412,
+          7652
+        ]
+      },
+      {
+        "case": "equal-520",
+        "accepted_before": true,
+        "accepted_after": true,
+        "p50_ns": [
+          60191,
+          16845
+        ],
+        "p95_ns": [
+          79651,
+          18448
+        ]
+      },
+      {
+        "case": "one-pixel-520",
+        "accepted_before": true,
+        "accepted_after": false,
+        "p50_ns": [
+          65549,
+          16985
+        ],
+        "p95_ns": [
+          86261,
+          18127
+        ]
+      },
+      {
+        "case": "small-noise-520",
+        "accepted_before": true,
+        "accepted_after": true,
+        "p50_ns": [
+          65308,
+          46420
+        ],
+        "p95_ns": [
+          86681,
+          66040
+        ]
+      },
+      {
+        "case": "equal-1200",
+        "accepted_before": true,
+        "accepted_after": true,
+        "p50_ns": [
+          354005,
+          97708
+        ],
+        "p95_ns": [
+          409148,
+          180222
+        ]
+      },
+      {
+        "case": "one-pixel-1200",
+        "accepted_before": true,
+        "accepted_after": false,
+        "p50_ns": [
+          355577,
+          109425
+        ],
+        "p95_ns": [
+          424942,
+          203357
+        ]
+      },
+      {
+        "case": "small-noise-1200",
+        "accepted_before": true,
+        "accepted_after": true,
+        "p50_ns": [
+          368727,
+          230869
+        ],
+        "p95_ns": [
+          503581,
+          303940
+        ]
+      },
+      {
+        "case": "equal-1920",
+        "accepted_before": true,
+        "accepted_after": true,
+        "p50_ns": [
+          1080762,
+          625475
+        ],
+        "p95_ns": [
+          1249898,
+          846909
+        ]
+      },
+      {
+        "case": "one-pixel-1920",
+        "accepted_before": true,
+        "accepted_after": false,
+        "p50_ns": [
+          1036927,
+          578604
+        ],
+        "p95_ns": [
+          4990240,
+          758866
+        ]
+      },
+      {
+        "case": "small-noise-1920",
+        "accepted_before": true,
+        "accepted_after": true,
+        "p50_ns": [
+          1110808,
+          783954
+        ],
+        "p95_ns": [
+          5211053,
+          1067983
+        ]
+      }
+    ]
+  },
+  "limitations": "This checks only captured RGB after possible downsampling. A duplicate can still be missed by OCR, between captures or below the noise tolerance. Dynamic windows can force extra reads."
+}

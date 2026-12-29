@@ -164,6 +164,56 @@ fn title_colour_and_small_noise_are_allowed_but_shift_or_added_label_revoke() {
     assert!(s.evidence.is_none());
 }
 #[test]
+fn one_changed_digit_outside_the_hit_revokes_even_an_inflight_result() {
+    let read = |png: &[u8]| {
+        let rgb = image::load_from_memory(png).unwrap().to_rgb8();
+        Arc::new(Frame::new(rgb, [0, 0, 520, 330], Instant::now()).unwrap())
+    };
+    // Only the second row changes, from Отчёт 54525 to Отчёт 54523.
+    let first = read(include_bytes!("../../data/window-row/unique-number.png"));
+    let later = read(include_bytes!("../../data/window-row/duplicate-number.png"));
+    let goal = "Отчёт 54523";
+    let mut v = answer(TAG + 1);
+    v["label"] = json!(goal);
+    v["bbox"] = json!([71. / 520., 52. / 330., 172. / 520., 70. / 330.]);
+    let start = || {
+        let mut w = window();
+        w.rect = [4, 70, 524, 400];
+        let mut s = Session::new(w, goal.into());
+        s.next(first.clone());
+        s.request(TAG + 1, 1).unwrap();
+        s
+    };
+    let mut s = start();
+    s.receive(&v).unwrap();
+    s.evidence.as_mut().unwrap().shown = Some(Instant::now());
+    let (hit, proof) = s.confirmation(Instant::now()).unwrap();
+    assert!(proof.matches_hit(&first, &hit));
+    assert!(!proof.matches_hit(&later, &hit));
+    s.next(later.clone());
+    assert!(s.evidence.is_none() && s.confirmation(Instant::now()).is_none());
+    // A change and immediate restoration before a reply must cause a new read.
+    let mut s = start();
+    s.next(later);
+    s.next(first.clone());
+    s.receive(&v).unwrap();
+    assert!(s.evidence.is_none() && s.stale == 1);
+    assert!(s.request(TAG + 2, 1).is_some());
+}
+#[test]
+fn every_channel_is_checked_against_the_original_even_after_gradual_drift() {
+    for channel in 0..3 {
+        let mut s = start();
+        for delta in [8, 17, 18] {
+            let mut changed = image(0, 0);
+            let rgb = &mut Arc::get_mut(&mut changed).unwrap().rgb;
+            rgb.get_pixel_mut(399, 279).0[channel] -= delta;
+            s.next(changed);
+            assert_eq!(s.evidence.is_some(), delta <= 17);
+        }
+    }
+}
+#[test]
 fn stream_gate_and_frame_size_are_bounded() {
     let ctx = Context::default();
     let mut w = Watch::default();
@@ -396,6 +446,27 @@ fn exercise_worker(prepare: bool) {
     println!("approvable={good}/16 held={misses:?} negatives={correct_rejects}/8 first_ms={first} median_ms={} p95_ms={}",samples[12],samples[22]);
     assert_eq!(correct_rejects, 8);
     assert_eq!(good, 16, "lost a known positive");
+    // Drive both sides of the single-digit regression through the real
+    // local OCR worker too. This test never sends native input.
+    let goal = "Отчёт 54523";
+    let mut s = Session::new(window(), goal.into());
+    let unique = include_bytes!("../../data/window-row/unique-number.png").as_slice();
+    let duplicate = include_bytes!("../../data/window-row/duplicate-number.png").as_slice();
+    for (i, png) in [unique, duplicate, unique].into_iter().enumerate() {
+        let rgb = image::load_from_memory(png).unwrap().to_rgb8();
+        s.next(Arc::new(
+            Frame::new(rgb, [0, 0, 520, 330], Instant::now()).unwrap(),
+        ));
+        assert!(s.evidence.is_none());
+        let seq = TAG + 50 + i as u64;
+        assert!(worker.send(s.request(seq, 10).unwrap()));
+        let event = receive("camera");
+        assert_eq!(event["seq"], seq);
+        assert_eq!(event["safe"], i != 1);
+        s.receive(&event).unwrap();
+        let proof = s.evidence.as_ref().unwrap();
+        assert_eq!(matches!(proof.answer, Answer::Found(_)), i != 1);
+    }
 }
 
 #[test]

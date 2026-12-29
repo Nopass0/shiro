@@ -173,11 +173,15 @@ impl Session {
                 }
             }
         }
-        if (self.transfer || self.form.is_some()) && !identical {
-            if let Some(query) = self.pending.as_mut() {
-                if !query.image.unchanged_client(&image) {
-                    query.invalidated = true;
-                }
+        // A transient duplicate must invalidate pending OCR even if the
+        // original image returns before the reply is received.
+        if !identical {
+            if let Some(query) = self.pending.as_mut().filter(|q| !q.invalidated) {
+                query.invalidated = if self.transfer || self.form.is_some() {
+                    !query.image.unchanged_client(&image)
+                } else {
+                    !query.image.same(&image, None)
+                };
             }
         }
         if (self.hint || self.transfer) && image.paint_pending {

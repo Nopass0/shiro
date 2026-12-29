@@ -351,52 +351,36 @@ impl Frame {
         }
         Ok(())
     }
-    // Compare colour deltas in the client area, excluding the non-client
-    // title bar whose colour changes when Shiro gains or loses focus.
-    fn close(&self, other: &Self, rect: [u32; 4], step: usize, tolerance: usize) -> bool {
-        let [l, t, r, b] = rect;
-        let a = self.rgb.as_raw();
-        let z = other.rgb.as_raw();
-        let row = self.rgb.width() as usize * 3;
-        let mut diff = 0;
-        for y in (t..b).step_by(step) {
-            let base = y as usize * row;
-            for i in (base + l as usize * 3..base + r as usize * 3).step_by(step * 3) {
-                if a[i].abs_diff(z[i]) > 17
-                    || a[i + 1].abs_diff(z[i + 1]) > 17
-                    || a[i + 2].abs_diff(z[i + 2]) > 17
-                {
-                    diff += 1;
-                    if diff > tolerance {
-                        return false;
-                    }
-                }
-            }
-        }
-        true
-    }
-    // On a transfer, a single changed digit anywhere in the client can
-    // introduce a second copy of the requested label. Compare all rows
-    // exactly, still ignoring title-bar changes caused by focus.
-    pub(crate) fn unchanged_client(&self, other: &Self) -> bool {
-        if self.paint_pending
-            || other.paint_pending
-            || self.rgb.dimensions() != other.rgb.dimensions()
-            || self.client != other.client
-        {
+    // Even one changed digit far from a hit can introduce a second matching
+    // label. Inspect every client pixel. Exclude the title bar, which can
+    // change colour on focus. Equal rows take the fast slice comparison.
+    fn matches_client(&self, other: &Self, tolerance: u8) -> bool {
+        if self.rgb.dimensions() != other.rgb.dimensions() || self.client != other.client {
             return false;
         }
         let [l, t, r, b] = self.client;
         let stride = self.rgb.width() as usize * 3;
-        let a = self.rgb.as_raw();
-        let z = other.rgb.as_raw();
         (t..b).all(|row| {
             let offset = row as usize * stride;
             let range = offset + l as usize * 3..offset + r as usize * 3;
-            a[range.clone()] == z[range]
+            let a = &self.rgb.as_raw()[range.clone()];
+            let z = &other.rgb.as_raw()[range];
+            if a == z {
+                return true;
+            }
+            // The maximum channel delta can be vectorized on baseline x86-64.
+            // A row with a single outlier must still retire the whole proof.
+            tolerance != 0
+                && a.iter()
+                    .zip(z)
+                    .fold(0_u8, |d, (&x, &y)| d.max(x.abs_diff(y)))
+                    <= tolerance
         })
     }
-    #[cfg(windows)]
+    pub(crate) fn unchanged_client(&self, other: &Self) -> bool {
+        !self.paint_pending && !other.paint_pending && self.matches_client(other, 0)
+    }
+    #[cfg(any(windows, test))]
     pub(crate) fn matches_hit(&self, other: &Self, hit: &Hit) -> bool {
         if hit.transferred {
             self.unchanged_client(other)
@@ -405,39 +389,7 @@ impl Frame {
         }
     }
     pub fn same(&self, other: &Self, bounds: Option<Bounds>) -> bool {
-        if self.rgb.dimensions() != other.rgb.dimensions() || self.client != other.client {
-            return false;
-        }
-        let [l, t, r, b] = self.client;
-        let n = (r - l) as usize * (b - t) as usize;
-        if let Some(boxed) = bounds {
-            let Some([x, y, a, z]) = self.region(boxed) else {
-                return false;
-            };
-            let pad = (z - y).clamp(6, 36) / 2;
-            let area = [
-                x.saturating_sub(pad).max(l),
-                y.saturating_sub(pad).max(t),
-                (a + pad).min(r),
-                (z + pad).min(b),
-            ];
-            let tolerance = (((a - x) * (z - y)) as usize / 400).clamp(1, 24);
-            if !self.close(other, area, 1, tolerance) {
-                return false;
-            }
-        }
-        // Tiny changes anywhere should retrigger a failed search. A slight
-        // animation outside an already located label does not move the target.
-        self.close(
-            other,
-            self.client,
-            3,
-            if bounds.is_some() {
-                (n / 125_000).clamp(5, 10)
-            } else {
-                4
-            },
-        )
+        bounds.is_none_or(|rect| self.region(rect).is_some()) && self.matches_client(other, 17)
     }
 }
 
