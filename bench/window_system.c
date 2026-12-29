@@ -60,6 +60,67 @@ static void pump(void) {
   }
   GdiFlush();
 }
+enum { SURFACE = 8, PRINT_CLIENT = 16 };
+/* Never ask for a screen DC. A window-local source DC must be unobscured,
+ * entirely on one monitor and unchanged across the copy. Fail closed for a
+ * minimized, clipped, transparent or covered dialog. */
+static BOOL CALLBACK owned_child(HWND h, LPARAM context) {
+  if (!IsWindowVisible(h))
+    return TRUE;
+  if (!own_child(h)) {
+    *(int *)context = 0;
+    return FALSE;
+  }
+  return TRUE;
+}
+static int visible_client(RECT *client, RECT *frame) {
+  int exclusive = 1;
+  EnumChildWindows(dialog, owned_child, (LPARAM)&exclusive);
+  if (!exclusive)
+    return 0;
+  if (!ours(dialog) || GetAncestor(dialog, GA_ROOT) != dialog ||
+      !IsWindowVisible(dialog) || IsIconic(dialog) ||
+      (GetWindowLongW(dialog, GWL_EXSTYLE) &
+       (WS_EX_LAYERED | WS_EX_TRANSPARENT)) ||
+      !GetWindowRect(dialog, frame) || !GetClientRect(dialog, client))
+    return 0;
+  MapWindowPoints(dialog, HWND_DESKTOP, (POINT *)client, 2);
+  HMONITOR monitor = MonitorFromRect(client, MONITOR_DEFAULTTONULL);
+  MONITORINFO info = {0};
+  RECT clip;
+  info.cbSize = sizeof(info);
+  if (!monitor || !GetMonitorInfoW(monitor, &info) ||
+      !IntersectRect(&clip, &info.rcMonitor, client) ||
+      !EqualRect(&clip, client))
+    return 0;
+  int limit = 4096;
+  for (HWND other = GetWindow(dialog, GW_HWNDPREV); other;
+       other = GetWindow(other, GW_HWNDPREV)) {
+    if (--limit <= 0)
+      return 0;
+    if (!IsWindowVisible(other) || IsIconic(other))
+      continue;
+    RECT bounds;
+    if (!GetWindowRect(other, &bounds) || IntersectRect(&clip, &bounds, client))
+      return 0;
+  }
+  return 1;
+}
+static BOOL copy_surface(HDC dest, int width, int height) {
+  RECT a, b, wa, wb;
+  if (!visible_client(&a, &wa) || width != a.right - a.left ||
+      height != a.bottom - a.top)
+    return FALSE;
+  HDC source = GetDCEx(dialog, NULL, DCX_WINDOW | DCX_CACHE | DCX_CLIPSIBLINGS);
+  if (!source)
+    return FALSE;
+  BOOL ok = BitBlt(dest, 0, 0, width, height, source, a.left - wa.left,
+                   a.top - wa.top, SRCCOPY);
+  GdiFlush();
+  ReleaseDC(dialog, source);
+  return ok && visible_client(&b, &wb) && EqualRect(&a, &b) &&
+         EqualRect(&wa, &wb);
+}
 static void snapshot(HWND subject, UINT flags, const WCHAR *stem) {
   RECT r;
   if (!ours(dialog) || !ours(subject) ||
@@ -84,7 +145,17 @@ static void snapshot(HWND subject, UINT flags, const WCHAR *stem) {
     fail("memory image");
   HGDIOBJ previous = SelectObject(memory, native);
   PatBlt(memory, 0, 0, w, h, WHITENESS);
-  if (!PrintWindow(subject, memory, PW_CLIENTONLY | flags)) {
+  BOOL ok;
+  if (flags == SURFACE) {
+    ok = subject == dialog && copy_surface(memory, w, h);
+  } else if (flags == PRINT_CLIENT) {
+    SendMessageW(subject, WM_PRINTCLIENT, (WPARAM)memory,
+                 PRF_CLIENT | PRF_ERASEBKGND | PRF_CHILDREN);
+    ok = TRUE;
+  } else {
+    ok = PrintWindow(subject, memory, PW_CLIENTONLY | flags);
+  }
+  if (!ok) {
     if (flags == 0 && subject == dialog)
       fail("dialog print");
     SelectObject(memory, previous);
@@ -413,12 +484,16 @@ static void examine(void) {
                RDW_INVALIDATE | RDW_UPDATENOW | RDW_ALLCHILDREN | RDW_ERASE);
   pump();
   collect();
+  if (!replay && page >= 2) {
+    snapshot(dialog, SURFACE, L"surface");
+  }
   snapshot(dialog, 0, replay ? L"again" : L"image");
   if (!replay && page >= 2) {
     /* Capture diagnostics for blank surfaces. Both are transient. No
      * alternate view or measured region reaches the action model. */
     snapshot(dialog, 2 /* PW_RENDERFULLCONTENT */, L"full");
     snapshot(list_view, 0, L"child");
+    snapshot(list_view, PRINT_CLIENT, L"wmprint");
   }
   for (int j = 0; j < tries; j++)
     if (attempts[j].page == page) {
@@ -526,7 +601,8 @@ static void create(int n) {
               "ticks=%u stable=%u measured=%d CommDlgExtendedError=0x%08lx\n",
               page, replay, initialized, wait_ticks, stable_ticks, done, error);
       fail(!initialized ? "file initialization"
-                        : !done ? "file closed early" : "file cancellation");
+           : !done      ? "file closed early"
+                        : "file cancellation");
     }
     if (!SetCurrentDirectoryW(workdir))
       fail("restore working directory");

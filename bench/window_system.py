@@ -7,25 +7,25 @@ with Cancel. Successful point tests never invoke Open, Save or Replace.
 from __future__ import annotations
 
 import argparse
-from collections import Counter, defaultdict
-from dataclasses import dataclass
 import hashlib
 import json
 import os
-from pathlib import Path
 import platform
 import shutil
 import subprocess
 import tempfile
 import time
+from collections import Counter, defaultdict
+from dataclasses import dataclass
+from pathlib import Path
 
 import cv2
 import numpy as np
 
 from bench.window_dialog import MODELS, ROOT, locked
+from shira.read_target import Word
 from shira.window_control import WindowControl
 from shira.window_point import WindowPoint
-from shira.read_target import Word
 
 DIGITS = ("017", "071", "107", "701", "170", "710")
 SCALES = (100, 125)
@@ -250,13 +250,13 @@ def group(rows, key):
 def visibility(working, ru, tasks, facts):
     """Inspect capture and recognition *after* replay. Keep only counters.
 
-    The optional samples use different PrintWindow calls to diagnose blank
-    shell views. They are never used for any reported suggestion or action.
+    The primary scores always use PrintWindow. Only the separate own-client
+    trials use a window-local DC and never see these measured bounds.
     No image, text, path, OCR transcript or control bounds are exported.
     """
     diagnostic = WindowControl(MODELS)
     visible = {}
-    for stem in ("image", "full", "child"):
+    for stem in ("image", "full", "child", "surface", "wmprint"):
         stats = Counter()
         for page in [2, 3]:
             path = working / f"{stem}{page}.bmp"
@@ -266,7 +266,7 @@ def visibility(working, ru, tasks, facts):
             if im is None:
                 continue
             stats["views"] += 1
-            dx, dy = facts[page][4:] if stem == "child" else (0, 0)
+            dx, dy = facts[page][4:] if stem in {"child", "wmprint"} else (0, 0)
             rows = [t for t in tasks[page] if t.kind == "file"]
             labels = diagnostic._edits(im, lambda: False)
             for item in rows:
@@ -298,11 +298,55 @@ def visibility(working, ru, tasks, facts):
     }
 
 
+def screen_trials(working, page, items, ru, engine, attempts):
+    """Separate, unobscured own-client capture. Never backfill primary scores.
+
+    Try both the full file name and the stem, even when extensions are visible.
+    Use the same model for both. Only client pixels and queries reach it.
+    """
+    if page < 2:
+        return []
+    path = working / f"surface{page}.bmp"
+    if not path.is_file():
+        return []
+    im = cv2.imdecode(np.fromfile(path, dtype=np.uint8), cv2.IMREAD_COLOR)
+    if im is None or im.std() < 3:
+        return []
+    rows = []
+    for scale in SCALES:
+        frame = rescale(im, scale)
+        engine.clear()
+        for t in items:
+            if t.kind != "file":
+                continue
+            for label in ("stem", "full"):
+                query = t.query(ru, ru)
+                if label == "stem":
+                    query = query.replace(".txt", "")
+                hint = engine.suggest(frame, query, threshold=0.0)
+                pt = source_point(hint.point, im, frame) if hint else None
+                row = {
+                    "kind": t.kind,
+                    "label": label,
+                    "lang": "ru" if ru else "en",
+                    "inside": t.inside(pt),
+                    "offered": bool(
+                        hint and hint.confidence >= engine.base.scorer.threshold
+                    ),
+                    "action": False,
+                }
+                rows.append(row)
+                if row["inside"]:
+                    attempts.append((t, pt, row))
+    return rows
+
+
 def measure(exe, working, ru, engines):
     tasks, facts = prepare(exe, working, ru)
     rows = []
     attempts = []
     negatives = Counter()
+    local = []
     for page, items in sorted(tasks.items()):
         system_ru = bool(facts[page][1])
         original = load_image(working, page)
@@ -351,12 +395,16 @@ def measure(exe, working, ru, engines):
                         else 'Select the file "Atlas 110.txt"'
                     )
                 negatives[model] += int(engine.suggest(frame, missing) is not None)
+        local.extend(
+            screen_trials(working, page, items, ru, engines["control"], attempts)
+        )
     replay_points(exe, working, ru, attempts)
     return (
         rows,
         negatives,
         {
             "visibility": visibility(working, ru, tasks, facts),
+            "own_client_file_trials": group(local, "label"),
             "system_locale": ["ru" if row[1] else "en_or_other" for row in facts],
             "dpi": [row[2] for row in facts],
             "targets": dict(Counter(t.kind for row in tasks.values() for t in row)),
@@ -376,7 +424,7 @@ def evaluate(out):
         "renderer": "Windows" if os.name == "nt" else "Wine",
         "control_freeze": locked(),
         "threshold": 0.8,
-        "capture": "own PrintWindow clients only, stock comdlg32",
+        "capture": "primary PrintWindow, separate visible own-client DC trials",
         "system_files": {
             "fixture": hashlib.sha256(
                 (ROOT / "bench/window_system.c").read_bytes().replace(b"\r\n", b"\n")
