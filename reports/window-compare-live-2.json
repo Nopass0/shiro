@@ -1,0 +1,362 @@
+{
+  "platform": "Windows Server 2025",
+  "synthetic": true,
+  "models": [
+    "models/window_table.onnx",
+    "models/window_id.onnx"
+  ],
+  "approval": "test invokes Watch::approve on rendered proof, no injected hotkey",
+  "scope": "Only private disposable lists. The operator grants each window individually.",
+  "fixture_sha": "9321e5660f3ce926dd43958fab621ff87dcc07fb",
+  "job": "https://github.com/Nopass0/shiro/actions/runs/52629513558/job/162864011280",
+  "hashes": {
+    "table.json": "479e577e39502fe31cdddfb3c99e47d2042ea4396e379100e56d61c0d5abd854",
+    "chain.json": "8bd175b4e7c0b118768318a217721ee4eb9f2e15e9f11be5dddc5d827ad4d9ce"
+  },
+  "five_windows": {
+    "n": 5,
+    "results": {
+      "selected": 3,
+      "mismatch": 1,
+      "substitution": 1
+    },
+    "per_form": [
+      "selected",
+      "selected",
+      "selected",
+      "mismatch",
+      "substitution"
+    ],
+    "requests": 1,
+    "clicks": 3,
+    "confirmed": 3,
+    "refusal_stages": {},
+    "buttons": {
+      "physical_left_released_after_click": 3,
+      "wm_lbuttonup_seen": 0
+    },
+    "setup_frames_skipped_before_clicks": 1,
+    "duration_ms": {
+      "preview_ocr_ms": {
+        "n": 5,
+        "median": 156,
+        "max": 391
+      },
+      "preview_ms": {
+        "n": 5,
+        "median": 306,
+        "max": 550
+      },
+      "verify_ocr_ms": {
+        "n": 4,
+        "median": 726.0,
+        "max": 984
+      },
+      "verified_ms": {
+        "n": 4,
+        "median": 1254.5,
+        "max": 1746
+      },
+      "completion_ms": {
+        "n": 4,
+        "median": 1865.5,
+        "max": 2280
+      },
+      "action_ms": {
+        "n": 4,
+        "median": 568.5,
+        "max": 616
+      },
+      "reread_ms": {
+        "n": 1,
+        "median": 1525,
+        "max": 1525
+      }
+    }
+  },
+  "development": {
+    "n": 9,
+    "results": {
+      "selected": 9
+    },
+    "per_form": [
+      "selected",
+      "selected",
+      "selected",
+      "selected",
+      "selected",
+      "selected",
+      "selected",
+      "selected",
+      "selected"
+    ],
+    "requests": 3,
+    "clicks": 9,
+    "confirmed": 9,
+    "refusal_stages": {},
+    "buttons": {
+      "physical_left_released_after_click": 9,
+      "wm_lbuttonup_seen": 0
+    },
+    "setup_frames_skipped_before_clicks": 1,
+    "duration_ms": {
+      "preview_ocr_ms": {
+        "n": 9,
+        "median": 140,
+        "max": 375
+      },
+      "preview_ms": {
+        "n": 9,
+        "median": 285,
+        "max": 531
+      },
+      "verify_ocr_ms": {
+        "n": 9,
+        "median": 735,
+        "max": 984
+      },
+      "verified_ms": {
+        "n": 9,
+        "median": 1178,
+        "max": 1724
+      },
+      "completion_ms": {
+        "n": 9,
+        "median": 1764,
+        "max": 2292
+      },
+      "action_ms": {
+        "n": 9,
+        "median": 516,
+        "max": 595
+      }
+    }
+  },
+  "interference": {
+    "n": 4,
+    "results": {
+      "interrupted": 4
+    },
+    "per_form": [
+      "interrupted",
+      "interrupted",
+      "interrupted",
+      "interrupted"
+    ],
+    "requests": 4,
+    "clicks": 4,
+    "confirmed": 0,
+    "refusal_stages": {},
+    "buttons": {
+      "physical_left_released_after_click": 4,
+      "wm_lbuttonup_seen": 0
+    },
+    "setup_frames_skipped_before_clicks": 2,
+    "duration_ms": {
+      "preview_ocr_ms": {
+        "n": 4,
+        "median": 148.5,
+        "max": 156
+      },
+      "preview_ms": {
+        "n": 4,
+        "median": 306.5,
+        "max": 319
+      },
+      "verify_ocr_ms": {
+        "n": 4,
+        "median": 453.0,
+        "max": 468
+      },
+      "verified_ms": {
+        "n": 4,
+        "median": 984.0,
+        "max": 1003
+      },
+      "completion_ms": {
+        "n": 4,
+        "median": 1634.5,
+        "max": 1703
+      },
+      "action_ms": {
+        "n": 4,
+        "median": 636.5,
+        "max": 760
+      }
+    }
+  },
+  "replay": {
+    "n": 24,
+    "results": {
+      "selected": 19,
+      "refused": 5
+    },
+    "per_form": [
+      "selected",
+      "selected",
+      "refused",
+      "selected",
+      "selected",
+      "refused",
+      "selected",
+      "selected",
+      "selected",
+      "selected",
+      "selected",
+      "selected",
+      "selected",
+      "selected",
+      "selected",
+      "selected",
+      "refused",
+      "refused",
+      "selected",
+      "selected",
+      "selected",
+      "selected",
+      "refused",
+      "selected"
+    ],
+    "requests": 10,
+    "clicks": 19,
+    "confirmed": 19,
+    "refusal_stages": {
+      "review": 1,
+      "preview": 2,
+      "initial": 2
+    },
+    "buttons": {
+      "physical_left_released_after_click": 19,
+      "wm_lbuttonup_seen": 0
+    },
+    "setup_frames_skipped_before_clicks": 5,
+    "duration_ms": {
+      "preview_ocr_ms": {
+        "n": 19,
+        "median": 125,
+        "max": 172
+      },
+      "preview_ms": {
+        "n": 19,
+        "median": 270,
+        "max": 338
+      },
+      "verify_ocr_ms": {
+        "n": 19,
+        "median": 469,
+        "max": 641
+      },
+      "verified_ms": {
+        "n": 19,
+        "median": 948,
+        "max": 1105
+      },
+      "completion_ms": {
+        "n": 19,
+        "median": 1419,
+        "max": 1654
+      },
+      "action_ms": {
+        "n": 19,
+        "median": 497,
+        "max": 613
+      }
+    },
+    "complete_triples": 4,
+    "triples_by_confirmations": {
+      "2": 3,
+      "3": 4,
+      "1": 1
+    },
+    "changes_vs_first": {
+      "selected => selected": 13,
+      "refused => refused": 5,
+      "refused => selected": 5,
+      "clicked_without_visual_confirmation => selected": 1
+    }
+  },
+  "new": {
+    "n": 24,
+    "results": {
+      "refused": 6,
+      "selected": 18
+    },
+    "per_form": [
+      "refused",
+      "refused",
+      "selected",
+      "refused",
+      "selected",
+      "selected",
+      "selected",
+      "selected",
+      "selected",
+      "selected",
+      "refused",
+      "refused",
+      "selected",
+      "selected",
+      "selected",
+      "selected",
+      "selected",
+      "selected",
+      "selected",
+      "selected",
+      "selected",
+      "refused",
+      "selected",
+      "selected"
+    ],
+    "requests": 13,
+    "clicks": 18,
+    "confirmed": 18,
+    "refusal_stages": {
+      "preview": 1,
+      "review": 2,
+      "initial": 3
+    },
+    "buttons": {
+      "physical_left_released_after_click": 18,
+      "wm_lbuttonup_seen": 0
+    },
+    "setup_frames_skipped_before_clicks": 7,
+    "duration_ms": {
+      "preview_ocr_ms": {
+        "n": 18,
+        "median": 132.5,
+        "max": 203
+      },
+      "preview_ms": {
+        "n": 18,
+        "median": 257.5,
+        "max": 337
+      },
+      "verify_ocr_ms": {
+        "n": 18,
+        "median": 437.5,
+        "max": 765
+      },
+      "verified_ms": {
+        "n": 18,
+        "median": 857.5,
+        "max": 1297
+      },
+      "completion_ms": {
+        "n": 18,
+        "median": 1367.0,
+        "max": 1779
+      },
+      "action_ms": {
+        "n": 18,
+        "median": 509.0,
+        "max": 687
+      }
+    },
+    "complete_triples": 4,
+    "triples_by_confirmations": {
+      "1": 2,
+      "2": 2,
+      "3": 4
+    }
+  }
+}
