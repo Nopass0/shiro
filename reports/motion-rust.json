@@ -1,0 +1,275 @@
+{
+  "platform": {
+    "system": "Linux x86_64",
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "rustc": "rustc 1.101.0 (4fe83d837 2026-12-22)",
+    "jvm": "openjdk version \"21.0.13\" 2026-10-20",
+    "torch": "2.8.0+cpu",
+    "numpy": "2.5.5"
+  },
+  "affinity": 2,
+  "weights": "cda124eff08e0064d65eaf8dd36114faa3d2277ba07d3c9b2b3794bca3510787",
+  "model_bytes": 415668,
+  "hashes": {
+    "src/voxel/motion.rs": "8c14f1bf61589c5e282392660d061f278ae82355589eea9f6fdf0f7a2366795a",
+    "bench/MotionRust.rs": "5078f17197bdcf9963af53571963f29b07cca5b768b6ae65ee1d2b3a2cd013b7",
+    "bench/MotionCheck.java": "c3c61717bde2f4d504a23c579b431525bfefdc2207c57fa193fb7ef21f17148e",
+    "integrations/motion/src/dev/shiro/motion/Controller.java": "0ba86d45126eca10241779b8b37afa400baf22285662857b8212e39129e7433f",
+    "bench/motion_features.cpp": "688ed91f3b2a4ade286d80abc01acfed383fa16ff022275a6ae8b02c83bddb3c",
+    "bench/motion_java.py": "35d5c504ecf97f933823b8a009a6f75ba4d59ef51f75af19d150f8e1497dda52",
+    "shira/motion.py": "42f7c21db1e46abe2cf5c08f241a62fee12543ce150e318d8bfc671cd2da1030",
+    "bench/motion_rust.py": "60d3d7afc3a6cb12d83b6b36cfc325a09efe31741ba504e40544c23be46c8c4a"
+  },
+  "settings": "rustc -O -C target-cpu=x86-64, SSE2. JVM flags from bench.motion_java (AVX and SuperWord disabled). Single-threaded offline replay of packed 128x72 RGB. Timings cover conversion through simultaneous control outputs, excluding rendering, capture, control dispatch, disk, model load and process startup. Trace diagnostics collected separately.",
+  "synthetic": {
+    "frames": 126,
+    "raw_sha256": "761da205e66ecd05ea7ea6bf8dc7af50cf05c7dc59f76173ea1b889333a1ae44",
+    "predictions_sha256": "783ff1b571d8eb9a2a6fa6dc9f7ab678003f19006738ada3da425634d25bef33",
+    "cpp_kernel": "688ed91f3b2a4a",
+    "features_cpp_abs_max": 0.0,
+    "hidden_torch_abs_max": 2.652406692504883e-06,
+    "torch": {
+      "frames_different_keys": 0,
+      "logits_abs_max": 7.62939453125e-06,
+      "pitch_yaw_abs_max_deg": 2.47955322265625e-05,
+      "f32_values_different_bits": 5908
+    },
+    "held_keys_and_look": {
+      "forward": 6,
+      "jump": 0,
+      "horizontal_turn": 57,
+      "forward_and_turn": 6,
+      "forward_jump_and_turn": 0,
+      "turn_threshold_deg": 0.75
+    },
+    "rust_replay": [
+      {
+        "warmup": 0,
+        "frames": 126,
+        "stream_bytes": 5096,
+        "load_ms": 0.641348,
+        "first_ms": 0.051849,
+        "wall_ms": {
+          "p50": 0.056335,
+          "p95": 0.213632,
+          "p99": 5.775808,
+          "p99.9": 8.766358,
+          "max": 11.717091,
+          "ticks_ge_50ms": 0
+        }
+      }
+    ],
+    "java_replay": [
+      {
+        "warmup": 0,
+        "load_ms": 67.843016,
+        "first_ms": 10.847163,
+        "wall_ms": {
+          "p50": 0.425893,
+          "p95": 2.469819,
+          "p99": 4.952736,
+          "p99.9": 9.718399,
+          "max": 10.847163,
+          "ticks_ge_50ms": 0
+        },
+        "frames": 126,
+        "cpu_ms": {
+          "p50": 0.428505,
+          "p95": 1.411821,
+          "p99": 1.910241,
+          "p99.9": 2.348109,
+          "max": 5.111084,
+          "ticks_ge_50ms": 0
+        }
+      }
+    ],
+    "java": {
+      "frames_different_keys": 0,
+      "logits_abs_max": 0.0,
+      "pitch_yaw_abs_max_deg": 0.0,
+      "f32_values_different_bits": 0
+    }
+  },
+  "validation": {
+    "episode": "c07/00478",
+    "video_sha256": "3ab5a302efc9687a5e1a6c25758beddf8a17f5dca36a0e2ddbe8ad6150249f1c",
+    "frames": 5882,
+    "raw_sha256": "55c1f08884cc040f080394a17f3ec43332ac819f82786b20f06a250e8102be92",
+    "predictions_sha256": "4306fdfc5edb83fdd5dada691a76b8d2c0f1181ad7eb6473202050ac798cfee6",
+    "cpp_kernel": "688ed91f3b2a4a",
+    "features_cpp_abs_max": 0.0,
+    "hidden_torch_abs_max": 3.3229589462280273e-06,
+    "torch": {
+      "frames_different_keys": 0,
+      "logits_abs_max": 9.5367431640625e-06,
+      "pitch_yaw_abs_max_deg": 1.0967254638671875e-05,
+      "f32_values_different_bits": 274078
+    },
+    "held_keys_and_look": {
+      "forward": 2576,
+      "jump": 1186,
+      "horizontal_turn": 2310,
+      "forward_and_turn": 1225,
+      "forward_jump_and_turn": 415,
+      "turn_threshold_deg": 0.75
+    },
+    "rust_replay": [
+      {
+        "warmup": 0,
+        "frames": 5882,
+        "stream_bytes": 5096,
+        "load_ms": 0.883042,
+        "first_ms": 0.060041,
+        "wall_ms": {
+          "p50": 0.042144,
+          "p95": 0.062684,
+          "p99": 0.075634,
+          "p99.9": 0.21212,
+          "max": 1.115854,
+          "ticks_ge_50ms": 0
+        }
+      },
+      {
+        "warmup": 2200,
+        "frames": 5882,
+        "stream_bytes": 5096,
+        "load_ms": 0.99333,
+        "first_ms": 0.036455,
+        "wall_ms": {
+          "p50": 0.042293,
+          "p95": 0.061823,
+          "p99": 0.07331,
+          "p99.9": 0.152971,
+          "max": 0.73524,
+          "ticks_ge_50ms": 0
+        }
+      },
+      {
+        "warmup": 2200,
+        "frames": 5882,
+        "stream_bytes": 5096,
+        "load_ms": 0.391981,
+        "first_ms": 0.058428,
+        "wall_ms": {
+          "p50": 0.037837,
+          "p95": 0.06667,
+          "p99": 0.100182,
+          "p99.9": 0.300904,
+          "max": 0.62288,
+          "ticks_ge_50ms": 0
+        }
+      },
+      {
+        "warmup": 2200,
+        "frames": 5882,
+        "stream_bytes": 5096,
+        "load_ms": 0.627858,
+        "first_ms": 0.030376,
+        "wall_ms": {
+          "p50": 0.037076,
+          "p95": 0.063536,
+          "p99": 0.078318,
+          "p99.9": 0.282026,
+          "max": 4.119979,
+          "ticks_ge_50ms": 0
+        }
+      }
+    ],
+    "java_replay": [
+      {
+        "warmup": 0,
+        "load_ms": 50.944279,
+        "first_ms": 10.073064,
+        "wall_ms": {
+          "p50": 0.245431,
+          "p95": 0.37742,
+          "p99": 0.812096,
+          "p99.9": 7.090162,
+          "max": 16.587879,
+          "ticks_ge_50ms": 0
+        },
+        "frames": 5882,
+        "cpu_ms": {
+          "p50": 0.246205,
+          "p95": 0.3715,
+          "p99": 0.592628,
+          "p99.9": 3.644741,
+          "max": 6.335449,
+          "ticks_ge_50ms": 0
+        }
+      },
+      {
+        "warmup": 2200,
+        "load_ms": 57.791074,
+        "first_ms": 0.428867,
+        "wall_ms": {
+          "p50": 0.241835,
+          "p95": 0.307865,
+          "p99": 0.519905,
+          "p99.9": 4.304788,
+          "max": 14.329811,
+          "ticks_ge_50ms": 0
+        },
+        "frames": 5882,
+        "cpu_ms": {
+          "p50": 0.242519,
+          "p95": 0.306604,
+          "p99": 0.471088,
+          "p99.9": 2.382601,
+          "max": 7.030499,
+          "ticks_ge_50ms": 0
+        }
+      },
+      {
+        "warmup": 2200,
+        "load_ms": 53.62863,
+        "first_ms": 0.25816,
+        "wall_ms": {
+          "p50": 0.225941,
+          "p95": 0.313824,
+          "p99": 0.697032,
+          "p99.9": 4.377187,
+          "max": 23.180541,
+          "ticks_ge_50ms": 0
+        },
+        "frames": 5882,
+        "cpu_ms": {
+          "p50": 0.227007,
+          "p95": 0.312704,
+          "p99": 0.41841,
+          "p99.9": 2.904634,
+          "max": 10.863448,
+          "ticks_ge_50ms": 0
+        }
+      },
+      {
+        "warmup": 2200,
+        "load_ms": 58.602238,
+        "first_ms": 0.278751,
+        "wall_ms": {
+          "p50": 0.226532,
+          "p95": 0.339463,
+          "p99": 0.611884,
+          "p99.9": 3.710901,
+          "max": 4.598942,
+          "ticks_ge_50ms": 0
+        },
+        "frames": 5882,
+        "cpu_ms": {
+          "p50": 0.227888,
+          "p95": 0.33714,
+          "p99": 0.575032,
+          "p99.9": 2.306939,
+          "max": 4.514971,
+          "ticks_ge_50ms": 0
+        }
+      }
+    ],
+    "java": {
+      "frames_different_keys": 0,
+      "logits_abs_max": 0.0,
+      "pitch_yaw_abs_max_deg": 0.0,
+      "f32_values_different_bits": 0
+    }
+  }
+}
