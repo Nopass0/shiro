@@ -21,10 +21,14 @@ use std::{
 const RATE: usize = 16_000;
 const BLOCK: usize = 512;
 const MAX_AUDIO: usize = 24_000 * 90;
+const MAX_RESERVE_MS: usize = 300;
 #[derive(Default)]
 struct Player {
     token: u64,
     samples: VecDeque<i16>,
+    // Number of source samples left to wait. Counts down on the audio
+    // callback's clock, independent of the UI and the synthesis thread.
+    reserve: usize,
     reference: VecDeque<i16>,
     fraction: usize,
     source_rate: usize,
@@ -44,7 +48,7 @@ impl Player {
     ) {
         let hz = self.source_rate.max(RATE);
         for frame in out.chunks_mut(channels) {
-            let (a, b) = if paused {
+            let (a, b) = if paused || self.reserve != 0 {
                 (0., 0.)
             } else {
                 let a = self.samples.front().copied().unwrap_or(0) as f32;
@@ -55,7 +59,10 @@ impl Player {
             self.fraction += hz;
             while self.fraction >= rate {
                 self.fraction -= rate;
-                let x = if paused {
+                let x = if self.reserve != 0 {
+                    self.reserve -= 1;
+                    0
+                } else if paused {
                     0
                 } else {
                     self.samples.pop_front().unwrap_or_default()
@@ -135,12 +142,21 @@ impl Sound {
     pub fn reset(&self, token: u64) {
         let mut p = self.player.lock().unwrap();
         p.token = token;
+        p.reserve = 0;
         p.samples.clear();
     }
     pub fn queued(&self) -> usize {
         self.player.lock().unwrap().samples.len()
     }
     fn accept(&self, v: &Value) -> bool {
+        if v["event"] == "finished" || v["event"] == "error" {
+            if let Some(token) = v["token"].as_u64() {
+                let mut p = self.player.lock().unwrap();
+                if p.token == token {
+                    p.reserve = 0;
+                }
+            }
+        }
         if v["event"] == "pcm" {
             if let (Some(token), Some(pcm)) = (v["token"].as_u64(), v["pcm"].as_str()) {
                 if let Ok(data) = STANDARD.decode(pcm) {
@@ -152,9 +168,14 @@ impl Sound {
                             }
                             _ => return true,
                         };
-                        self.enqueue(
+                        let wait = v["reserve_ms"]
+                            .as_u64()
+                            .unwrap_or(0)
+                            .min(MAX_RESERVE_MS as u64);
+                        self.stream(
                             token,
                             rate,
+                            wait as usize,
                             data.chunks_exact(2)
                                 .map(|b| i16::from_le_bytes([b[0], b[1]])),
                         );
@@ -174,8 +195,17 @@ impl Sound {
         false
     }
     fn enqueue(&self, token: u64, rate: usize, samples: impl ExactSizeIterator<Item = i16>) {
+        self.stream(token, rate, 0, samples);
+    }
+    fn stream(
+        &self,
+        token: u64,
+        rate: usize,
+        reserve_ms: usize,
+        samples: impl ExactSizeIterator<Item = i16>,
+    ) {
         let mut p = self.player.lock().unwrap();
-        if p.token != token {
+        if p.token != token || samples.len() == 0 {
             return;
         }
         if p.source_rate != rate {
@@ -193,6 +223,13 @@ impl Sound {
         {
             self.overflow.store(true, Release);
             return;
+        }
+        // Never delay speech already playing. Packet two gives additional
+        // headroom immediately, even if the original hold has not expired.
+        if p.samples.is_empty() {
+            p.reserve = reserve_ms.min(MAX_RESERVE_MS) * rate / 1000;
+        } else {
+            p.reserve = p.reserve.saturating_sub(samples.len());
         }
         p.samples.extend(samples);
     }
@@ -636,3 +673,7 @@ mod tests {
         assert!(p.playing);
     }
 }
+
+#[cfg(test)]
+#[path = "audio_buffer_tests.rs"]
+mod buffer_tests;

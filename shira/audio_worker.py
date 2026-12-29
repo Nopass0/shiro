@@ -8,6 +8,7 @@ import json
 import queue
 import sys
 import threading
+import time
 from pathlib import Path
 
 import numpy as np
@@ -15,6 +16,7 @@ import numpy as np
 from .duplex import BLOCK, Decoder, Front
 from .events import SoundScene
 from .hearing import Listener
+from .playout import Lead, cpu_budget
 from .speech import Voice
 
 
@@ -189,6 +191,8 @@ class Audio:
 
     def produce(self):
         voice = None
+        threads = min(2, cpu_budget())
+        lead = Lead()
         while not self.closed:
             job = self.syn.get()
             if job is None:
@@ -205,7 +209,7 @@ class Audio:
                     if (self.base / "mel").is_dir():
                         from .mel_sampler import DesktopVoice
 
-                        voice = DesktopVoice(self.base, threads=2)
+                        voice = DesktopVoice(self.base, threads=threads)
                         self.emit(
                             {
                                 "event": "speaker",
@@ -225,21 +229,39 @@ class Audio:
                     if isinstance(voice, Voice)
                     else {"tone": tone, "expression": expression, "mode": mode}
                 )
+                started = time.perf_counter()
+                previous = None
+                longest = 0.0
+                hz = getattr(voice, "sample_rate", 16000)
                 for pcm in voice.stream(
                     text, style=style, rate=rate, cancel=cancelled, **opts
                 ):
                     if cancelled():
                         break
+                    now = time.perf_counter()
+                    wait = 0
+                    if previous is None:
+                        if hz == 24000:
+                            wait = lead.suggest(
+                                (now - started) * 1000, len(pcm) * 1000 / hz
+                            )
+                    else:
+                        longest = max(longest, (now - previous) * 1000)
+                    previous = now
                     self.emit(
                         {
                             "event": "pcm",
                             "token": token,
-                            "rate": getattr(voice, "sample_rate", 16000),
+                            "rate": hz,
+                            "reserve_ms": wait,
                             "pcm": base64.b64encode(pcm).decode("ascii"),
                         }
                     )
-                if last and not cancelled():
-                    self.emit({"event": "finished", "token": token})
+                if not cancelled():
+                    if hz == 24000:
+                        lead.finish(longest)
+                    if last:
+                        self.emit({"event": "finished", "token": token})
             except Exception as e:  # noqa: BLE001 - allow a fresh request
                 self.emit(
                     {
