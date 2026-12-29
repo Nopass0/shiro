@@ -1,0 +1,85 @@
+{
+  "seed": 147,
+  "optimizer": "shira",
+  "epochs": 120,
+  "field_examples": 820,
+  "field_absent": 256,
+  "field_curve": [
+    {
+      "epoch": 1,
+      "field_loss": 0.458617,
+      "correct": 802
+    },
+    {
+      "epoch": 61,
+      "field_loss": 0.006183,
+      "correct": 817
+    },
+    {
+      "epoch": 120,
+      "field_loss": 2.1e-05,
+      "correct": 820
+    }
+  ],
+  "arrow_epochs": 72,
+  "arrow_components": 1271,
+  "arrow_augmented": 641,
+  "arrows": 384,
+  "classes": [
+    160,
+    160,
+    128,
+    823
+  ],
+  "arrow_correct": 1912,
+  "missed_proposals": 0,
+  "parameters": 3344,
+  "dev": {
+    "Wine": {
+      "arrow": {
+        "n": 60,
+        "hits": 60,
+        "offered": 59,
+        "correct": 59
+      },
+      "input": {
+        "n": 92,
+        "hits": 92,
+        "offered": 92,
+        "correct": 92
+      },
+      "button": {
+        "n": 40,
+        "hits": 40,
+        "offered": 40,
+        "correct": 40
+      },
+      "absent_offered": 0
+    },
+    "Windows": {
+      "arrow": {
+        "n": 60,
+        "hits": 60,
+        "offered": 60,
+        "correct": 60
+      },
+      "input": {
+        "n": 92,
+        "hits": 92,
+        "offered": 92,
+        "correct": 92
+      },
+      "button": {
+        "n": 40,
+        "hits": 40,
+        "offered": 40,
+        "correct": 40
+      },
+      "absent_offered": 0
+    }
+  },
+  "source": {
+    "Wine": "9d4b9dd8bf68de98fce48cc21fcd4d320d4fc4507fd8685b9f736b75e8e3da07",
+    "Windows": "66618aa35127e3cfa94c62490cceaa1ef089504f88e0ae5b0cdeeb7ffef58286"
+  }
+}

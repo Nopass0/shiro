@@ -113,6 +113,47 @@ def field_features(frame, gray, cue):
     return features
 
 
+def edit_boxes(bgr):
+    """Pair clipped three-dimensional Edit borders with a flat blank interior.
+
+    In the classic Windows theme the bottom and right edges may have almost
+    no contrast. Require both dark top and left rules before adding a second
+    proposal. Deduplicate against the ordinary four-sided detector.
+    """
+    boxes = field_boxes(bgr)
+    height, width = bgr.shape[:2]
+    if len(boxes) >= 96 or min(height, width) < 13:
+        return boxes
+    gray = cv2.cvtColor(bgr, cv2.COLOR_BGR2GRAY)
+    white = cv2.compare(gray, 248, cv2.CMP_GE)
+    white = cv2.morphologyEx(white, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
+    contours = cv2.findContours(white, cv2.RETR_LIST, cv2.CHAIN_APPROX_SIMPLE)[0]
+    for c in contours:
+        x, y, w, h = cv2.boundingRect(c)
+        if (
+            x < 2
+            or y < 2
+            or not 11 <= h <= 60
+            or w < max(48, 2 * h)
+            or cv2.contourArea(c) < 0.91 * (w - 1) * (h - 1)
+        ):
+            continue
+        if not (
+            np.mean(gray[y - 2 : y, x : x + w].min(axis=0) < 190) > 0.8
+            and np.mean(gray[y : y + h, x - 2 : x].min(axis=1) < 190) > 0.8
+        ):
+            continue
+        cx, cy = (x + w / 2) / width, (y + h / 2) / height
+        if any(l <= cx < r and t <= cy < b for l, t, r, b in boxes):
+            continue
+        boxes.append(
+            ((x - 2) / width, (y - 2) / height, (x + w) / width, (y + h) / height)
+        )
+        if len(boxes) >= 96:
+            break
+    return boxes
+
+
 def symbols(bgr):
     """Compact silhouettes of isolated toolbar-sized foreground components."""
     gray = cv2.cvtColor(bgr, cv2.COLOR_BGR2GRAY)
@@ -208,7 +249,13 @@ class ControlScorer:
         i = int(p.argmax())
         h, w = bgr.shape[:2]
         l, t, r, b = map(int, boxes[i])
-        confidence = float(p[i]) if np.sum(p >= 0.70) <= 1 else 0.0
+        # A cyan interior and its black outline can yield two contours of
+        # the same arrow. Only a spatially distinct one creates ambiguity.
+        centers = (boxes[:, :2] + boxes[:, 2:]) * 0.5
+        same = (np.abs(centers - centers[i]) < np.array([r - l, b - t]) * 0.52).all(
+            axis=1
+        )
+        confidence = float(p[i]) if not np.any((p >= 0.70) & ~same) else 0.0
         return Hint(
             ((l + r) // 2, (t + b) // 2),
             (l / w, t / h, r / w, b / h),
@@ -239,7 +286,7 @@ class WindowControl:
         check(cancel)
         labels += small_captions(self.base.reader.reader, bgr, labels, cancel)
         check(cancel)
-        index = Frame(size, labels, [], field_boxes(bgr))
+        index = Frame(size, labels, [], edit_boxes(bgr))
         if self.base.ttl:
             self._cache = (time.monotonic(), sig, index)
         return index

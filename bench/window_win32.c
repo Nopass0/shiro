@@ -1,7 +1,7 @@
 /* Native test fixture. Render only our own windows, never the desktop.
  * Build: x86_64-w64-mingw32-gcc -std=c11 -O2 -Wall -Wextra -municode
  *        bench/window_win32.c -lcomctl32 -lgdi32 -o fixture.exe
- * Run in an empty output directory: fixture.exe train|dev|test count
+ * Run in an empty output directory: fixture.exe train|dev|test|fresh count
  * [replay.tsv] Click replay uses window-local messages only. No global input
  * hooks.
  */
@@ -42,7 +42,7 @@ typedef struct {
   const WCHAR *en, *ru;
 } Label;
 /* Control texts and layout families are distinct between partitions. */
-static const Label captions[3][12] = {{{L"Address", L"Адрес"},
+static const Label captions[4][12] = {{{L"Address", L"Адрес"},
                                        {L"Server", L"Сервер"},
                                        {L"Account", L"Профиль"},
                                        {L"Archive", L"Архив"},
@@ -77,8 +77,20 @@ static const Label captions[3][12] = {{{L"Address", L"Адрес"},
                                        {L"City", L"Город"},
                                        {L"Product", L"Товар"},
                                        {L"Route", L"Маршрут"},
-                                       {L"Color", L"Цвет"}}};
-static const Label actions[3][5] = {{{L"Accept", L"Принять"},
+                                       {L"Color", L"Цвет"}},
+                                      {{L"Package", L"Посылка"},
+                                       {L"Warehouse", L"Склад"},
+                                       {L"Floor", L"Этаж"},
+                                       {L"Note", L"Примечание"},
+                                       {L"Season", L"Сезон"},
+                                       {L"Customer", L"Клиент"},
+                                       {L"Category", L"Категория"},
+                                       {L"Brand", L"Марка"},
+                                       {L"Period", L"Период"},
+                                       {L"Weight", L"Масса"},
+                                       {L"Schedule", L"График"},
+                                       {L"Price", L"Цена"}}};
+static const Label actions[4][5] = {{{L"Accept", L"Принять"},
                                      {L"Cancel", L"Отмена"},
                                      {L"Check", L"Проверка"},
                                      {L"Choose", L"Выбрать"},
@@ -92,7 +104,12 @@ static const Label actions[3][5] = {{{L"Accept", L"Принять"},
                                      {L"Close", L"Закрыть"},
                                      {L"Find", L"Найти"},
                                      {L"Print", L"Печать"},
-                                     {L"Read", L"Читать"}}};
+                                     {L"Read", L"Читать"}},
+                                    {{L"Preview", L"Образец"},
+                                     {L"Details", L"Подробно"},
+                                     {L"Select", L"Выбор"},
+                                     {L"Edit", L"Изменить"},
+                                     {L"List", L"Список"}}};
 static const WCHAR *arrows[3] = {L"Back", L"Forward", L"Up"};
 
 static void fail(const char *stage) {
@@ -240,7 +257,7 @@ static void bar(int x, int y, int wide, int split, int page) {
                    vi + VIEW_LIST,         vi + VIEW_DETAILS,
                    hi + HIST_FAVORITES,    vi + VIEW_LARGEICONS};
   int order[8] = {0, 1, 2, 3, 4, 5, 6, 7};
-  int count = (split == 2 ? 8 : 6);
+  int count = (split >= 2 ? 8 : 6);
   shuffle(order, count);
   TBBUTTON buttons[8] = {0};
   for (int j = 0; j < count; j++) {
@@ -293,33 +310,33 @@ static void edit_row(const WCHAR *name, int x, int y, int width,
 static void page(int split, int index) {
   state = 2166136261u ^ (0x1d725831u * (uint32_t)(index + 5 + split * 701));
   scale = (int[]){100, 100, 110, 120, 125}[pick(5)];
-  if (split == 2 && index % 3 == 2)
+  if (split >= 2 && index % 3 == 2)
     scale = 115;
   lang = ((index / 4 + index) % 2);
-  int layout = index % 4;
-  int two_columns = (split == 2 && layout % 2 == 0);
+  int layout = split == 3 ? (index + 1) % 4 : index % 4;
+  int two_columns = (split >= 2 && layout % 2 == 0);
   int rows = two_columns ? 3 : (3 + pick(4));
   int width = two_columns ? 860 : 550 + pick(205);
   int top = (split == 1 ? 116 : 82) + pick(18);
   int x = 16 + pick(19);
-  int show_bar_below = (split == 2 && layout >= 2);
+  int show_bar_below = (split >= 2 && layout >= 2);
   if (show_bar_below)
     top -= 34;
-  int orientation = split == 2 ? ((layout == 1 || layout == 2) ? 2 : 1)
+  int orientation = split >= 2 ? ((layout == 1 || layout == 2) ? 2 : 1)
                                : (layout >= 2 ? 2 : layout % 2);
   int step = (orientation == 2 ? 54 : 34) + pick(10);
   int height = top + rows * step + 106 + (show_bar_below ? 40 : 0);
   if (px(width) > 1290 || px(height) > 930)
     fail("client bounds");
   int font = 11 + pick(4);
-  if (split == 2 && index % 4 == 1)
+  if (split >= 2 && index % 4 == 1)
     font = 15;
   normal = CreateFontW(-px(font), 0, 0, 0, FW_NORMAL, FALSE, FALSE, FALSE,
                        DEFAULT_CHARSET, OUT_DEFAULT_PRECIS, CLIP_DEFAULT_PRECIS,
                        (index % 3 == 1) ? NONANTIALIASED_QUALITY
                                         : ANTIALIASED_QUALITY,
                        DEFAULT_PITCH | FF_DONTCARE,
-                       (split == 2 && index % 3 == 1) ? L"Arial" : L"Tahoma");
+                       (split >= 2 && index % 3 == 1) ? L"Arial" : L"Tahoma");
   if (!normal)
     fail("font");
   RECT rect = {0, 0, px(width), px(height)};
@@ -353,11 +370,14 @@ static void page(int split, int index) {
     ids[j] = j;
   shuffle(ids, 12);
   int tab = show_bar_below ? height - 47 : (split == 1 ? 41 : 7);
-  int bar_x = split == 2 ? width - 335 - pick(30) : x;
+  int bar_x = split >= 2 ? width - 335 - pick(30) : x;
+  if (split == 3)
+    bar_x = x + pick(width - 329 - 2 * x);
   bar(bar_x, tab, 329, split, index);
   int heading = show_bar_below ? 10 : top - 36;
-  text_at(split == 2 ? (lang ? L"Заполните форму" : L"Complete details")
-                     : (lang ? L"Данные" : L"Information"),
+  text_at(split == 3   ? (lang ? L"Описание" : L"Description")
+          : split == 2 ? (lang ? L"Заполните форму" : L"Complete details")
+                       : (lang ? L"Данные" : L"Information"),
           x, heading, width - 2 * x, 22, FALSE);
   if (split == 1)
     text_at(lang ? L"Быстрый доступ" : L"Shortcuts", x, 7, width - 2 * x, 20,
@@ -509,10 +529,11 @@ static void replay(FILE *out, int index) {
 int wmain(int argc, WCHAR **argv) {
   if (argc < 3 || argc > 4)
     return 1;
-  int split = !wcscmp(argv[1], L"train")  ? 0
-              : !wcscmp(argv[1], L"dev")  ? 1
-              : !wcscmp(argv[1], L"test") ? 2
-                                          : -1;
+  int split = !wcscmp(argv[1], L"train")   ? 0
+              : !wcscmp(argv[1], L"dev")   ? 1
+              : !wcscmp(argv[1], L"test")  ? 2
+              : !wcscmp(argv[1], L"fresh") ? 3
+                                           : -1;
   int count = _wtoi(argv[2]);
   if (split < 0 || count <= 0 || count > 120)
     return 1;

@@ -167,3 +167,52 @@ def test_fixture_invalid_bounds_keep_diagnostics_without_clamping(tmp_path):
     assert np.array_equal(
         cv2.imdecode(np.fromfile(tmp_path / "invalid.png", dtype=np.uint8), 1), im
     )
+
+
+def test_controls_windows_vs_wine_and_clipped_border():
+    # The independent calibration pages use fictional controls and names.
+    import json
+    from shira.window_control import edit_boxes
+
+    control = WindowControl(MODELS)
+    for renderer in ("nt", "wine"):
+        p = MODELS.parent / "data" / "window-control" / renderer
+        meta = json.loads((p / "training.json").read_text(encoding="utf-8"))
+        assert set(meta["splits"]) == {"train", "dev"}
+        for i in (0, 2):
+            image = cv2.imdecode(np.fromfile(p / f"dev{i:03d}.png", dtype=np.uint8), 1)
+            for gt in meta["splits"]["dev"][i]["controls"]:
+                if gt["kind"] != "arrow":
+                    continue
+                hit = control.suggest(image, "Click the " + gt["label"] + " arrow")
+                assert hit and hit.source == "control-arrow"
+                l, t, r, b = gt["box"]
+                assert l <= hit.point[0] < r and t <= hit.point[1] < b
+    # No right or bottom dark edge. White on light grey is below the
+    # contrast required by the general two-line candidate detector.
+    screen = np.full((180, 280, 3), 240, np.uint8)
+    screen[55:74, 51:237] = 255
+    screen[55:57, 51:237] = 105
+    screen[55:74, 51:53] = 105
+    assert any(
+        l < 130 / 280 < r and t < 60 / 180 < b for l, t, r, b in edit_boxes(screen)
+    )
+    assert edit_boxes(np.full_like(screen, 255)) == []
+
+
+def test_role_specific_failure_is_visible_even_if_overall_accuracy_is_high():
+    import copy
+    import json
+    from bench.window_dialog import check_results
+
+    report = json.loads(
+        (MODELS.parent / "reports/window-controls-test.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    check_results(report)
+    for role in ("input", "arrow", "button"):
+        damaged = copy.deepcopy(report)
+        damaged["control"]["results"][role]["offered_passed"] = 0
+        with pytest.raises(SystemExit, match=role):
+            check_results(damaged)

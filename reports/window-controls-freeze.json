@@ -1,30 +1,41 @@
 {
   "sha256": {
-    "bench/window_win32.c": "dcf99e3ca75b69ebacb64789c9cc4b53cbd9a8ec264f36573a777bcfefb5f0fe",
-    "bench/window_dialog.py": "cf88bb863aff5c2b28df9818c44d70a340fe5510d32f71d62ed7ea4f240ae71a",
-    "bench/window_dialog_train.py": "b9d91ae717dfdac277792980339a616d336649d1287a7263d3cab89b72afdca3",
-    "shira/window_control.py": "1f213c3a66ef1a8502cd00c8200ee7794f49ac0bff90d5903f0f18f7cef188a4",
-    "models/window_control.npz": "ecde396d893241d059e64a6bcdf4f9eeace10fbf4522fb1cf929dfcdde97a96f",
+    "bench/window_win32.c": "9e058fb0b28970793e4ef868ccbaf44fceae25378fab6ddb21b11f348eeb7c5a",
+    "bench/window_dialog.py": "4631cf65826e528668d3e362f9ac01f1e66f40bb280d0ef69f8da22a8e150cdf",
+    "bench/window_dialog_train.py": "445bb485434489a7d88f2dab8d8f6e8e6320282f45046ead12011f6e011852d8",
+    "shira/window_control.py": "e5278261921bb6ab1758880a96c92a263304ebd382a46459d8a329010bbc2638",
+    "models/window_control.npz": "88da67f37cac5b52dbac12bfc8d1cfeae525e04ac56ba73d4cff68caee430750",
     "reports/window-freeze.json": "a7fecdb650f236b62faeb65eedef9fae3eef615d05377a548fe2013e7b68d02e",
     "shira/window_point.py": "1608d179910db513a45bed6d8de59b9ed7c7b09b00dbff528000c40f9562c777",
     "shira/window_features.py": "cdf13bd6d4cf8258112a52e9e116e0bcb1c34000e57c7605f5d2f52977a7e46e",
     "shira/window_text.py": "a1b39a60a07e462f94ff82cd2646b87c3171d530cde30c01bd76a949e3e1b5b8",
     "models/window_point.npz": "f08e5bc55364c4092d5e746d0bc2b6d4d3ab0524d5104dfb6b9d1880cf98b67c",
     "models/window_read.onnx": "73569c928cb464de5c50b69fd2dfcf68303eaef573810910466773c45c7d0ca0",
-    "models/glyphs.onnx": "b7a255b87de3b2bf5f1a92f899fd56ba77ba23b6862272f91eb77ebf6e5f5cef"
+    "models/glyphs.onnx": "b7a255b87de3b2bf5f1a92f899fd56ba77ba23b6862272f91eb77ebf6e5f5cef",
+    "data/window-control/nt/training.json": "66618aa35127e3cfa94c62490cceaa1ef089504f88e0ae5b0cdeeb7ffef58286",
+    "data/window-control/wine/training.json": "9d4b9dd8bf68de98fce48cc21fcd4d320d4fc4507fd8685b9f736b75e8e3da07"
   },
   "threshold": 0.8,
+  "previous_id": "780d6389988f21313b6b2ab5cf6ceb7de802661e795b7c73c42c35b58f636e72",
+  "previous_model": "ecde396d893241d059e64a6bcdf4f9eeace10fbf4522fb1cf929dfcdde97a96f",
   "seed": 147,
-  "development_pages": 20,
-  "wine_test_pages": 32,
-  "native_pages_default": 16,
-  "original_id": "8d956d64656c1a256cd01bc211d33fb35ef4d07018f647857300af8440b9c2bb",
-  "original_fixture_sha256": "0822e4e4fa7886e6afa9beb77acbe8c861cc03796fc20f7987fc63f17c11f3f0",
-  "change": "Win32 common controls initialization and diagnostics only",
-  "previous_id": "e1b5f3887acfc40052c3cfdc31a7c138c89848bd4977d87cd688a324d867a09c",
-  "previous_fixture_sha256": "aeccf2dfa1562be4c2916ec1dc0f9eacd650c98210081369d89da164524b0c2a",
-  "original_evaluator_sha256": "631a87b0be4d888888b10f0e31296a0d06e48553636daeffbba64f67f09829a0",
-  "geometry": "Measure after first paint, size own window independently of display bounds, export diagnostic frame before scoring",
-  "before_export_id": "fd7a5cdd58400671bcdadafaebb980e5bf8c46af592ed3068dd33d8110be62e6",
-  "evaluation_only": "3f7395e97a4ca2bbe116db2d22d9eaebb10df6782304bf351290835ca81c04c2"
+  "holdout": {
+    "split": "fresh",
+    "pages": 24,
+    "seed_partition": 3,
+    "labels": "disjoint",
+    "renderer": [
+      "Windows",
+      "Wine"
+    ]
+  },
+  "training": {
+    "Wine": "64 training, 20 development",
+    "Windows": "64 training, 20 development",
+    "native_source": "https://github.com/Nopass0/shiro/actions/runs/52492688578/job/162394531236"
+  },
+  "gate": {
+    "per_role_minimum_correctly_offered_over_total": 0.5,
+    "per_role_minimum_precision": 0.9
+  }
 }

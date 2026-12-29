@@ -47,6 +47,8 @@ SEED_FILES = (
     "models/window_point.npz",
     "models/window_read.onnx",
     "models/glyphs.onnx",
+    "data/window-control/nt/training.json",
+    "data/window-control/wine/training.json",
 )
 
 
@@ -112,6 +114,12 @@ class Target:
 
 
 def missing(ru, split):
+    if split == "fresh":
+        return (
+            ("Покажи поле «Картотека»", "Покажи поле «Номер заказа»")
+            if ru
+            else ('Click the "Countryside" field', 'Focus the "Surname" input')
+        )
     if split == "test":
         return (
             ("Покажи поле «Ошибка»", "Покажи поле «Год выпуска»")
@@ -361,7 +369,7 @@ def assess(exe, root, split, n, out, auxiliary, save_examples):
 
 def evaluate(out, split, n, *, save_examples=True):
     cv2.setNumThreads(1)
-    freeze = locked() if split == "test" else None
+    freeze = locked() if split in ("test", "fresh") else None
     out = out.resolve()
     out.mkdir(parents=True, exist_ok=True)
     if any(out.iterdir()):
@@ -458,7 +466,12 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("mode", choices=("native", "wine", "dev", "examples"))
     p.add_argument("--out", type=Path, required=True)
-    p.add_argument("--count", type=int, default=16)
+    p.add_argument("--count", type=int)
+    p.add_argument(
+        "--fresh",
+        action="store_true",
+        help="Run the independent fourth-generation holdout",
+    )
     p.add_argument("--no-examples", action="store_true")
     a = p.parse_args()
     if a.mode == "native" and os.name != "nt":
@@ -466,10 +479,13 @@ if __name__ == "__main__":
     if a.mode == "examples":
         export_training(a.out)
         raise SystemExit(0)
+    if a.fresh and a.mode == "dev":
+        p.error("--fresh selects a separate test split")
+    count = (24 if a.fresh else 16) if a.count is None else a.count
     report = evaluate(
         a.out,
-        "dev" if a.mode == "dev" else "test",
-        a.count,
+        "dev" if a.mode == "dev" else "fresh" if a.fresh else "test",
+        count,
         save_examples=not a.no_examples,
     )
     check_results(report)
