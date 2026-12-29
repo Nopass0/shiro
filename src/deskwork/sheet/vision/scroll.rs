@@ -154,7 +154,7 @@ enum Stage {
 pub(super) struct Sweep {
     command: String,
     differences: bool,
-    root: PathBuf,
+    worker: session::Reader,
     source: Snapshot,
     sheet: usize,
     started: Instant,
@@ -166,11 +166,16 @@ pub(super) struct Sweep {
     frozen: Option<Rows>,
 }
 impl Sweep {
-    pub(super) fn new(root: &Path, command: String, differences: bool, plan: &Check) -> Self {
+    pub(super) fn new(
+        worker: session::Reader,
+        command: String,
+        differences: bool,
+        plan: &Check,
+    ) -> Self {
         Self {
             command,
             differences,
-            root: root.to_owned(),
+            worker,
             source: plan.source.clone(),
             sheet: plan.view.sheet,
             started: Instant::now(),
@@ -298,7 +303,7 @@ impl Sweep {
                             self.frozen = Some(rows);
                             let (geometry, proof, rgb) = self.album.join()?;
                             let source = self.source.clone();
-                            let root = self.root.clone();
+                            let worker = self.worker.clone();
                             let query = self.command.clone();
                             let stop = stop.clone();
                             let global = global.clone();
@@ -308,7 +313,7 @@ impl Sweep {
                                     .name("shiro-list-pixels".into())
                                     .spawn(move || {
                                         let result =
-                                            infer(root, query, proof, rgb, source, stop, global);
+                                            infer(worker, query, proof, rgb, source, stop, global);
                                         repaint.request_repaint();
                                         result
                                     })

@@ -880,13 +880,12 @@ class Choice:
         return self.choose(im, command)
 
 
-def main():
+def evaluate(model, line):
     try:
-        line = sys.stdin.buffer.readline(12 * 1024**2)
         packet = json.loads(line)
-        if set(packet) != {"png", "query"}:
+        if not isinstance(packet, dict) or set(packet) != {"png", "query"}:
             raise ValueError("packet")
-        result = Choice()(
+        return (model or Choice())(
             base64.b64decode(packet["png"], validate=True), packet["query"]
         )
     except (
@@ -898,7 +897,40 @@ def main():
         OSError,
         cv2.error,
     ):
-        result = {"hits": [], "reason": "invalid"}
+        return {"hits": [], "reason": "invalid"}
+
+
+def session(source, sink):
+    """Одна таблица. Между чтениями остаются только модели.
+
+    Клиент закрывает процесс при смене документа, отмене или простое.
+    Префикс ответа связывает его с точными байтами запроса до перевода строки.
+    """
+    cv2.setNumThreads(1)
+    weights = Choice()
+    for _ in range(32):
+        line = source.readline(12 * 1024**2)
+        if not line.endswith(b"\n"):
+            return
+        seq = hashlib.sha256(line[:-1]).hexdigest().encode("ascii")
+        result = evaluate(weights, line)
+        answer = json.dumps(result, ensure_ascii=False, separators=(",", ":")).encode(
+            "utf8"
+        )
+        sink.write(seq + b" " + answer + b"\n")
+        sink.flush()
+        if result["reason"] == "invalid":
+            return
+        if weights.address is not None:
+            weights.address.clear()
+        del line, result, answer, seq
+
+
+def main():
+    if sys.argv[1:] == ["--session"]:
+        return session(sys.stdin.buffer, sys.stdout.buffer)
+    line = sys.stdin.buffer.readline(12 * 1024**2)
+    result = evaluate(None, line)
     sys.stdout.buffer.write(
         json.dumps(result, ensure_ascii=False).encode("utf8") + b"\n"
     )

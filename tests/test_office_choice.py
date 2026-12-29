@@ -480,3 +480,62 @@ def test_batched_secondary_reading_preserves_candidates(model):
         model.policy.choose(rows + [box("Баланс", 133)], "Блок и баланс")
     )
     assert not targets(model.policy.choose(rows, "Сверь баланс и отмечай неизвестное"))
+
+
+def test_bounded_session_reads_fresh_pixels_and_joins_replies_to_requests():
+    import base64
+    import hashlib
+    import io
+
+    from integrations.office.choices import session
+
+    a = painted([("Сумма", 34, 35), ("Возвраты", 71, 103)])
+    b = painted([("Возвраты", 34, 35), ("Сумма", 71, 103)])
+
+    def packet(image, query="Сверь сумму"):
+        return json.dumps(
+            {"png": base64.b64encode(image).decode(), "query": query}
+        ).encode("ascii")
+
+    sent = [
+        packet(a),
+        packet(b),
+        packet(a, "Сверь возвраты"),
+        packet(a),
+        b'{"extra":true}',
+    ]
+    dest = io.BytesIO()
+    session(io.BytesIO(b"\n".join([*sent, packet(b), b""])), dest)
+    answers = dest.getvalue().splitlines()
+    assert len(answers) == len(sent)
+    result = []
+    for data, line in zip(sent, answers, strict=True):
+        key, _, reply = line.partition(b" ")
+        assert key.decode("ascii") == hashlib.sha256(data).hexdigest()
+        result.append(json.loads(reply))
+    assert result[-1] == {"hits": [], "reason": "invalid"}
+    assert all(x["reason"] == "ok" for x in result[:-1])
+    assert result[0] == result[3]
+    assert targets(result[0]) != targets(result[1])
+    assert targets(result[1]) == targets(result[2])
+    dest = io.BytesIO()
+    session(io.BytesIO(packet(a)), dest)
+    assert dest.getvalue() == b""
+
+
+def test_session_releases_weights_at_message_cap(monkeypatch):
+    import io
+
+    import integrations.office.choices as module
+
+    class Stub:
+        address = None
+
+        def __call__(self, payload, query):
+            return {"reason": "missing", "hits": []}
+
+    monkeypatch.setattr(module, "Choice", Stub)
+    dest = io.BytesIO()
+    packet = b'{"png":"YQ==","query":"test"}\n'
+    module.session(io.BytesIO(packet * 34), dest)
+    assert len(dest.getvalue().splitlines()) == 32

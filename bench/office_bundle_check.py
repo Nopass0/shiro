@@ -70,17 +70,22 @@ def replay(folder):
     return {"seed": original["seed"], "actions": counts, "frames": len(actions)}
 
 
-def launch(module, data, isolated):
+def command(module, isolated):
     args = [sys.executable, "-I", "-X", "utf8", "-B", "-u"]
     if isolated:
         args.append("-S")
     args.extend(
         [
             "-c",
-            "import sys,runpy; sys.path.insert(0,'.'); runpy.run_module(sys.argv[1],run_name='__main__')",
+            "import sys,runpy; sys.path.insert(0,'.'); runpy.run_module(sys.argv.pop(1),run_name='__main__')",
             "integrations.office." + module,
         ]
     )
+    return args
+
+
+def launch(module, data, isolated):
+    args = command(module, isolated)
     text = json.dumps(data, ensure_ascii=True).encode() + b"\n"
     got = subprocess.run(args, input=text, capture_output=True, check=True, timeout=60)
     return json.loads(got.stdout)
@@ -124,6 +129,8 @@ def visual(folder, numbers):
     import cv2
     import numpy as np
 
+    packets, outputs = [], []
+
     def choose(image, box, phrase):
         # В тестах зависимости используем уже обрезанное поле виджета.
         # Осуществимость самого выбора измеряется полным опытом клиента.
@@ -132,11 +139,11 @@ def visual(folder, numbers):
         x, y, r, b = box
         ok, png = cv2.imencode(".png", f[y:b, x:r])
         require(ok, "Не удалось прочитать снимок")
-        return launch(
-            "choices",
-            {"png": base64.b64encode(png).decode("ascii"), "query": phrase},
-            False,
-        )
+        data = {"png": base64.b64encode(png).decode("ascii"), "query": phrase}
+        result = launch("choices", data, False)
+        packets.append(json.dumps(data, ensure_ascii=False).encode("utf8"))
+        outputs.append(result)
+        return result
 
     transfer = choose(
         folder / "08-scan.png", (230, 330, 362, 488), "Сверь заказы и сумму без объёма"
@@ -160,7 +167,31 @@ def visual(folder, numbers):
             [q["value"] for q in report["hits"] if q["selected"]] == wanted,
             "Выбор итогов",
         )
-    return {"labels": len(transfer["hits"]), "currency_rows": 5, "count_rows": 5}
+    batch = subprocess.run(
+        [*command("choices", False), "--session"],
+        input=b"\n".join(packets) + b"\n",
+        capture_output=True,
+        timeout=60,
+        check=True,
+    ).stdout
+    require(
+        batch.endswith(b"\n") and b"\r" not in batch,
+        "Двоичный канал распознавания",
+    )
+    for request, row, expected in zip(
+        packets, batch[:-1].split(b"\n"), outputs, strict=True
+    ):
+        key, _, value = row.partition(b" ")
+        require(
+            key == digest(request).encode("ascii") and json.loads(value) == expected,
+            "Ответ OCR не совпал с однократным запуском",
+        )
+    return {
+        "labels": len(transfer["hits"]),
+        "currency_rows": 5,
+        "count_rows": 5,
+        "session_equivalent": len(packets),
+    }
 
 
 def main():

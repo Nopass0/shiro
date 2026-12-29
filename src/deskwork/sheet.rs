@@ -253,15 +253,7 @@ enum Engine {
     Choices,
 }
 
-fn compute(
-    engine: Engine,
-    root: &Path,
-    mut input: Vec<u8>,
-    stop: &Halt,
-    global: &Halt,
-) -> Result<Vec<u8>, String> {
-    stop.check()?;
-    global.check()?;
+fn command(engine: Engine, root: &Path) -> Result<Command, String> {
     let python = super::edge::python(root).ok_or(INVALID)?;
     let mut cmd = Command::new(python);
     cmd.current_dir(root).env_clear().arg("-I");
@@ -278,7 +270,7 @@ fn compute(
         }
     };
     cmd.args(["-X","utf8","-B","-u","-c",
-            "import sys, runpy; sys.path.insert(0, '.'); runpy.run_module(sys.argv[1],run_name='__main__')",entry])
+            "import sys, runpy; sys.path.insert(0, '.'); runpy.run_module(sys.argv.pop(1),run_name='__main__')",entry])
         .stdin(Stdio::piped()).stdout(Stdio::piped()).stderr(Stdio::null());
     #[cfg(windows)]
     {
@@ -290,7 +282,19 @@ fn compute(
         }
         cmd.creation_flags(0x0800_0000);
     }
-    let mut child = cmd.spawn().map_err(|_| INVALID)?;
+    Ok(cmd)
+}
+
+fn compute(
+    engine: Engine,
+    root: &Path,
+    mut input: Vec<u8>,
+    stop: &Halt,
+    global: &Halt,
+) -> Result<Vec<u8>, String> {
+    stop.check()?;
+    global.check()?;
+    let mut child = command(engine, root)?.spawn().map_err(|_| INVALID)?;
     input.push(b'\n');
     let result = (|| -> Result<Vec<u8>, String> {
         let mut stdin = child.stdin.take().ok_or(INVALID)?;

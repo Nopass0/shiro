@@ -101,7 +101,12 @@ fn exercise(fault: Fault) {
     let mut plan = mock(&dir);
     let local = Halt::default();
     let global = Halt::default();
-    let mut job = Sweep::new(&root(), "Сверь сумму и возвраты".to_owned(), true, &plan);
+    let mut job = Sweep::new(
+        session::Reader::new(&root()),
+        "Сверь сумму и возвраты".to_owned(),
+        true,
+        &plan,
+    );
     let original = sample_window(["Сумма", "Возвраты"]);
     let mut page = 0;
     let mut sequence = vec![];

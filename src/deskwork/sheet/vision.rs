@@ -4,6 +4,7 @@ use super::*;
 mod amount;
 mod correction;
 mod scroll;
+mod session;
 use crate::theme::{key, text, MINT, MUTE};
 use egui::{
     pos2, ColorImage, Event, Id, Rect, Response, TextEdit, Ui, UserData, ViewportCommand,
@@ -284,7 +285,7 @@ impl Proof {
 }
 
 fn infer(
-    root: PathBuf,
+    worker: session::Reader,
     query: String,
     proof: Proof,
     rgb: Vec<u8>,
@@ -305,7 +306,9 @@ fn infer(
     let by_amount = amount::Filter::parse(&query)?.is_some();
     let input = serde_json::to_vec(&json!({"query":query,"png":STANDARD.encode(png)}))
         .map_err(|_| UNAVAILABLE)?;
-    let result = compute(Engine::Choices, &root, input, &stop, &global).map_err(|_| UNAVAILABLE)?;
+    let result = worker
+        .read(input, &stop, &global)
+        .map_err(|_| UNAVAILABLE)?;
     if result.len() > if by_amount { 16384 } else { 8192 } {
         return Err(UNAVAILABLE.into());
     }
@@ -378,6 +381,7 @@ pub(super) struct Selection {
     query: String,
     guided: bool,
     correction: correction::Adapt,
+    worker: Option<session::Reader>,
     request: Option<Request>,
     sweep: Option<scroll::Sweep>,
     current_target: usize,
@@ -544,11 +548,15 @@ impl Selection {
         self.highlight = None;
     }
     pub(super) fn cancel(&mut self) {
+        if self.busy() {
+            self.worker = None;
+        }
         self.manual();
         self.correction.invalidate();
     }
     pub(super) fn clear(&mut self) {
         self.cancel();
+        self.worker = None;
         self.correction = correction::Adapt::default();
         self.query.clear();
         if let Some(ctx) = self.ctx.take() {
@@ -642,8 +650,16 @@ impl Selection {
             self.stop.renew();
             self.current_target = 0;
             self.highlight = None;
+            let worker = self
+                .worker
+                .get_or_insert_with(|| session::Reader::new(root));
             if rows.clipped {
-                self.sweep = Some(scroll::Sweep::new(root, command, only_differences, plan));
+                self.sweep = Some(scroll::Sweep::new(
+                    worker.clone(),
+                    command,
+                    only_differences,
+                    plan,
+                ));
                 ctx.request_repaint();
                 return None;
             }
@@ -705,7 +721,10 @@ impl Selection {
                 Ok(None) => Ok(Step::Read(token)),
                 Err(msg) => Err(msg),
                 Ok(Some((proof, rgb))) => {
-                    let root = root.to_owned();
+                    let worker = self
+                        .worker
+                        .clone()
+                        .unwrap_or_else(|| session::Reader::new(root));
                     let source = plan.source.clone();
                     let query = current.command.clone();
                     let stop = self.stop.clone();
@@ -714,7 +733,7 @@ impl Selection {
                     thread::Builder::new()
                         .name("shiro-pixel-choice".to_owned())
                         .spawn(move || {
-                            let result = infer(root, query, proof, rgb, source, stop, global);
+                            let result = infer(worker, query, proof, rgb, source, stop, global);
                             repaint.request_repaint();
                             result
                         })

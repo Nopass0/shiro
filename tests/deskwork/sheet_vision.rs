@@ -207,6 +207,7 @@ pub(super) fn sample_window(labels: [&str; 2]) -> ColorImage {
 fn sheet_runtime_pixel_prediction_follows_text_after_swap() {
     let dir = Fixture::new();
     let plan = mock(&dir);
+    let reader = session::Reader::new(&root());
     for (labels, x, y) in [
         (["Сумма", "Возвраты"], 104., 35.),
         (["Возвраты", "Сумма"], 31., 111.),
@@ -219,7 +220,7 @@ fn sheet_runtime_pixel_prediction_follows_text_after_swap() {
         )
         .unwrap();
         let (_, hits) = infer(
-            root(),
+            reader.clone(),
             "Сверь сумму, но пропусти возвраты".into(),
             proof,
             pixels,
