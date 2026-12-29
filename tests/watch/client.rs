@@ -795,3 +795,63 @@ fn semantic_result_is_visible_but_never_authorizes_f10() {
         assert!(Answer::hint(&badhint, &image(0, 0)).bounds().is_none());
     }
 }
+
+#[test]
+fn control_hints_drop_after_frame_change_focus_loss_or_window_switch() {
+    for (source, caption) in [
+        ("control-field", "Поле ввода"),
+        ("control-arrow", "Стрелка"),
+    ] {
+        for cause in ["frame", "focus", "window"] {
+            let ctx = Context::default();
+            let mut watch = Watch::default();
+            watch.open = true;
+            watch.permit = true;
+            watch.hint = true;
+            watch.query = "Поле «Город»".into();
+            watch.begin(window(), &ctx);
+            let s = watch.session.as_mut().unwrap();
+            s.next(image(0, 0));
+            let reply = json!({
+                "hint":true,"found":true,"safe":false,"unique":false,"protected":false,
+                "source":source,"bbox":[0.20,0.28,0.36,0.38],"confidence":0.99
+            });
+            s.request(TAG + 1, watch.stream).unwrap();
+            s.receive(&reply).unwrap();
+            let proof = s.evidence.as_mut().unwrap();
+            assert!(matches!(proof.answer, Answer::Hint(_, label, _) if label == caption));
+            proof.shown = Some(Instant::now());
+            assert!(s.confirmation(Instant::now()).is_none());
+            assert!(!matches!(
+                Answer::read(&reply, GOAL, &image(0, 0)),
+                Answer::Found(_)
+            ));
+            let mut disguised = answer(TAG + 1);
+            disguised["source"] = json!(source);
+            assert!(matches!(
+                Answer::read(&disguised, GOAL, &image(0, 0)),
+                Answer::Blocked(_)
+            ));
+            if cause == "frame" {
+                s.next(image(0, 52));
+                assert!(s.evidence.is_none());
+                s.request(TAG + 2, watch.stream).unwrap();
+                s.next(image(0, 0));
+                s.receive(&reply).unwrap();
+                assert!(s.evidence.is_none() && s.stale == 1);
+                assert!(s.confirmation(Instant::now()).is_none());
+                continue;
+            }
+            if cause == "focus" {
+                // The native lane reports an unavailable foreground window.
+                watch.reject(None, "Окно потеряло фокус.".into());
+            } else {
+                let mut alternate = window();
+                alternate.handle += 1;
+                watch.tick(&ctx, None, Some(&alternate));
+            }
+            assert!(!watch.active() && !watch.permit && !watch.open);
+            assert!(!watch.hint && watch.query.is_empty());
+        }
+    }
+}

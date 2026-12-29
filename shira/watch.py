@@ -19,6 +19,10 @@ from .printnet import PrintReader, lines
 from .read_target import ReadTarget, Word, bits, lcs, normalized
 from .skills import dangerous, printable
 
+# A visible filename may itself contain "input" or "поле". Retain the
+# established OCR path for these captions, including quoted names.
+FILE_END = re.compile(r"""\.[^\W\d_][\w]{0,9}["'»”’]?$""", re.UNICODE)
+
 
 def literal(text):
     """Do not fold punctuation or digits between two otherwise similar names."""
@@ -301,6 +305,7 @@ class Watch:
     def __init__(self, models, accurate):
         self.models = models
         self.pointer = None
+        self.controls = None
         self.accurate = accurate
         self.ranker = ReadTarget(models / "read_target.npz")
         small = models / "display.onnx"
@@ -310,7 +315,9 @@ class Watch:
         self.reset()
 
     def reset(self):
-        if self.pointer is not None:
+        if self.controls is not None:
+            self.controls.clear()  # Also clears its shared WindowPoint reader.
+        elif self.pointer is not None:
             self.pointer.clear()
         self.index.clear()
         self.stream = None
@@ -355,13 +362,29 @@ class Watch:
             if self.pointer is None:
                 from .window_point import WindowPoint
 
-                self.pointer = WindowPoint(self.models, ttl=2.0)
+                point = WindowPoint(self.models, ttl=2.0)
+                if (self.models / "window_control.npz").is_file():
+                    from .window_control import WindowControl
+
+                    self.controls = WindowControl(self.models, base=point)
+                self.pointer = point
             # Only the frame and a user-supplied instruction enter the local ranker.
             # A semantic guess cannot authorize clicks even on an exact label.
-            candidate = self.pointer.suggest(frame, target, cancel=cancel)
+            advisor = (
+                self.pointer
+                if FILE_END.search(target.rstrip())
+                else self.controls or self.pointer
+            )
+            candidate = advisor.suggest(frame, target, cancel=cancel)
             check(cancel)
             result = verdict("Подходящего элемента пока не вижу.")
-            if candidate is not None and candidate.source in ("ocr", "field", "glyph"):
+            if candidate is not None and candidate.source in (
+                "ocr",
+                "field",
+                "glyph",
+                "control-field",
+                "control-arrow",
+            ):
                 result = verdict(
                     "Подсказка. Нажатие отключено.",
                     target=target,

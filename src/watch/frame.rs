@@ -390,6 +390,8 @@ impl Answer {
             Some("ocr") => "Подпись",
             Some("glyph") => "Значок",
             Some("field") => "Поле",
+            Some("control-field") => "Поле ввода",
+            Some("control-arrow") => "Стрелка",
             _ => return Self::Absent,
         };
         let Some(score) = value["confidence"]
@@ -407,7 +409,12 @@ impl Answer {
         Self::Hint(bounds, kind, score as f32)
     }
     pub fn read(value: &Value, goal: &str, frame: &Frame) -> Self {
-        if value["hint"] == true {
+        if value["hint"] == true
+            || matches!(
+                value["source"].as_str(),
+                Some("control-field" | "control-arrow")
+            )
+        {
             return Self::Blocked("Подсказки доступны только для просмотра.");
         }
         if value.get("error").is_some_and(|v| !v.is_null() && v != "") {
