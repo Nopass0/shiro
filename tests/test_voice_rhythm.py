@@ -11,6 +11,7 @@ from shira.mel import letters
 from shira.mel_rhythm import (
     connect,
     genitive,
+    initial_fricative,
     internal,
     name_duration,
     round_name,
@@ -192,3 +193,27 @@ def test_energy_compensation_bounded_and_silent_on_unvoiced(n):
     if n == 10:
         assert np.max(v) > 0 and np.min(v) < 0
         assert not balance(text.replace(".", "?"), spans, q).any()
+
+
+@pytest.mark.parametrize("rate", [1.09 / 1.2, 1.09, 1.09 / 0.82])
+def test_starting_fricative_preserves_the_remaining_clock(rate):
+    for t in ("ф+иниш!", "финиш уж+е близко.", "ф+иниш"):
+        d = np.arange(3, len(t.replace("+", "")) + 3, dtype=np.int64)
+        out = initial_fricative(t, d, rate)
+        assert out.dtype == d.dtype and d[0] == 3
+        assert out[0] == round(12 * rate / 1.09)
+        np.testing.assert_array_equal(out[1:], d[1:])
+        assert initial_fricative(t, out, rate) is out
+    for t in (
+        "фотогр+афия",
+        "ф+инишная прям+ая",
+        "ф+иниширует",
+        "финиш+а",
+        "ф+иниши",
+        "уже ф+иниш",
+        "фин+иш!",
+        "ф+ерзь",
+        "ф+айлы",
+    ):
+        d = np.full(len(t.replace("+", "")), 5, dtype=np.int64)
+        assert initial_fricative(t, d, rate) is d

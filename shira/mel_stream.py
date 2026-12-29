@@ -13,7 +13,14 @@ from .mel import Synth, durations, letters, segment, stretch
 from .mel_dialogue import mix_pause, release
 from .mel_diction import spelling
 from .mel_reactions import surprise_clock
-from .mel_rhythm import connect, internal, name_duration, shorten, syllables
+from .mel_rhythm import (
+    connect,
+    initial_fricative,
+    internal,
+    name_duration,
+    shorten,
+    syllables,
+)
 from .vocos import BATCH, FIRST, HOP, RADIUS
 
 
@@ -210,6 +217,8 @@ class StreamingSynth(Synth):
             spans = release(plain, spans, self.settings["rate"], following=following)
             if connected:
                 spans = shorten(plain, original, spans, self.settings["rate"])
+                if clusters is not None and clusters.source == mel_emphasis.SOURCE:
+                    spans = initial_fricative(text, spans, self.settings["rate"])
             if question:
                 spans = mel_questions.cadence(
                     plain, spans, self.settings["rate"], style

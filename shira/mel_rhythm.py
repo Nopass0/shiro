@@ -110,6 +110,23 @@ def name_duration(text, spans):
     return result
 
 
+def initial_fricative(text, spans, rate):
+    """Keep the leading /fʲ/ audible in an isolated «финиш» on cl15.
+
+    Limit the intervention to this word at the start of the segment. An
+    extended /f/ before another vowel or in «финишная» can sound like /x/.
+    The acoustic model still predicts the complete consonant and its pitch.
+    """
+    if not re.match(r"^ф\+?иниш(?=[ .,!?:]|$)", text):
+        return spans
+    floor = round(12 * rate / 1.09)
+    if spans[0] >= floor:
+        return spans
+    out = spans.copy()
+    out[0] = floor
+    return out
+
+
 def shorten(plain, spans, adjusted, rate):
     """Respect learned left/right proportions in each non-question break."""
     previous = 0
