@@ -166,7 +166,9 @@ class Audio:
                 self.scene.get_nowait()
             except queue.Empty:
                 pass
-        self.scene.put_nowait((self.listen_id, source, clip))
+        ordinal = self.front.frames[source] if source != "reset" and self.front else 0
+        serial = self.front.scene_epoch if self.front else 0
+        self.scene.put_nowait((self.listen_id, serial, source, ordinal, clip))
 
     def transcribe(self):
         dec = None
@@ -184,21 +186,32 @@ class Audio:
 
     def classify(self):
         scene = None
+        last = {}
         while not self.closed:
             job = self.scene.get()
             if job is None:
                 break
-            generation, source, x = job
-            if generation != self.listen_id:
+            generation, serial, source, ordinal, x = job
+            if generation != self.listen_id or (
+                self.front and serial != self.front.scene_epoch
+            ):
                 continue
             if source == "reset":
+                last.clear()
                 if scene:
                     scene.reset()
                 continue
             if scene is None:
                 scene = SoundScene(self.base, self.models)
+            # Queue overflow, a long silence or a restart break the causal
+            # history for this one input, even if a reset job was evicted.
+            if last.get(source) != (generation, serial, ordinal - 10):
+                scene.history[source].clear()
+            last[source] = generation, serial, ordinal
             event = scene.analyze(x, source)
-            if generation == self.listen_id:
+            if generation == self.listen_id and (
+                not self.front or serial == self.front.scene_epoch
+            ):
                 self.emit(dict(event="sound", generation=generation, **event))
 
     def produce(self):

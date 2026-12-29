@@ -290,6 +290,7 @@ def test_runtime_projection_and_reachable_imports(tmp_path, monkeypatch):
     modules = {f.stem for f in (out / "shira").glob("*.py")}
     assert {
         "audio_worker",
+        "sound_tags",
         "worker",
         "acoustic",
         "dialogue",
@@ -576,6 +577,24 @@ def test_optional_people_uses_runtime_sources_only(project, monkeypatch):
     assert "models/people/NOTICE.txt" in (out / "NOTICE.txt").read_text("utf8")
     put(pack.PEOPLE_DIR / "camp.onnx", b"bad")
     with pytest.raises(ValueError, match="SHA-256 mismatch"):
+        pack.build(Path("bad"), **project)
+
+
+def test_sound_head_checks_both_licence_and_weights(project, monkeypatch):
+    weights = put("models/vocal-events.npz", b"head")
+    license_path = put("models/licenses/VocalSound-CC-BY-SA-4.0.txt", b"terms")
+    monkeypatch.setattr(pack, "VOCAL_EVENTS", pack.digest(weights))
+    monkeypatch.setattr(pack, "VOCAL_TERMS", pack.digest(license_path))
+    out = Path("sound")
+    pack.build(out, **project)
+    assert (out / weights).read_bytes() == b"head"
+    assert (out / "licenses" / license_path.name).read_bytes() == b"terms"
+    assert "VocalSound" in (out / "NOTICE.txt").read_text("utf8")
+    license_path.write_bytes(b"modified")
+    with pytest.raises(ValueError, match="SHA-256 mismatch"):
+        pack.build(Path("changed"), **project)
+    weights.write_bytes(b"bad")
+    with pytest.raises(ValueError, match="vocal-events"):
         pack.build(Path("bad"), **project)
 
 

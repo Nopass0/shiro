@@ -90,6 +90,8 @@ MODELS = [
     "router.npz",
     "stepper.npz",
 ]
+VOCAL_EVENTS = "fbad24e2e1af46b8d4f4e7221326221d612627ed4bc5de126d444fd33585f9a5"
+VOCAL_TERMS = "7abe19ec9bb73b36141b999b861d24ad855e808bafe0f81e84cce28556f6c297"
 OPTIONAL_MODELS = (
     "drag.onnx",
     "drag_seams.onnx",
@@ -573,6 +575,11 @@ def live_voice(pkg, folder):
 
 def optional_files(pkg):
     """Allow published models and ARC grids, never a user's profiles or logs."""
+    specialist = Path("models/vocal-events.npz")
+    if specialist.exists():
+        pkg.copy(specialist, expected=VOCAL_EVENTS, weight=True)
+        pkg.copy(Path("models/licenses/VocalSound-CC-BY-SA-4.0.txt"),
+                 "licenses/VocalSound-CC-BY-SA-4.0.txt", expected=VOCAL_TERMS)
     for name in OPTIONAL_MODELS:
         src = Path("models", name)
         if src.exists():
@@ -989,6 +996,15 @@ Data and models
         text += (
             "* No license for the original Shiro code was supplied. Third-party\n"
             "  licenses apply only to their respective components.\n"
+        )
+    if "models/vocal-events.npz" in pkg.paths:
+        text += (
+            "* Shiro's vocal-events.npz sound classifier is distributed under CC BY-SA 4.0.\n"
+            "  It uses features of VocalSound, Yuan Gong, Jin Yu and James Glass, 2022,\n"
+            "  https://github.com/YuanGongND/vocalsound , CC BY-SA 4.0. See\n"
+            "  licenses/VocalSound-CC-BY-SA-4.0.txt. Additional feature sources include\n"
+            "  ESC-10 (K. Piczak and credited contributors), Google FLEURS and DEMAND\n"
+            "  (J. Thiemann, N. Ito and E. Vincent). See licenses/SOURCES.md for credits and changes.\n"
         )
     if "base/mel/vocos.onnx" in pkg.paths:
         text += (

@@ -47,9 +47,11 @@ class Front:
         self.submit = submit
         self.ambient = ambient
         self.serial = 0
+        self.scene_epoch = 0
         self.reset()
 
     def reset(self):
+        self.scene_epoch += 1
         self.serial += 1
         self.vad.reset()
         self.spot.reset()
@@ -86,7 +88,9 @@ class Front:
         else:
             x, echo = pcm, False
         samples = self.ring[source]
-        samples.append(x)
+        # Mask the rendered desktop speech in the ring as well as at the
+        # inference hop. A future window otherwise still contains our voice.
+        samples.append(SILENCE if source == "desktop" and playing else x)
         if (
             len(samples) == 31
             and self.frames[source] % 10 == 1

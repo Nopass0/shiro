@@ -1,0 +1,594 @@
+{
+  "revision": 2,
+  "split": "test",
+  "sources": {
+    "VocalSound": "1930a8aecbf9904ce303e5ff79d9f253b56cb46ba3f499a75d0090500f844d49",
+    "YAMNet": "1510041dce24a2e9e84ec546807ac408ae496da6d1ed41bc3ccba649623f8e19",
+    "speakers": {
+      "0": 2488,
+      "1": 300,
+      "2": 574
+    },
+    "audio": {
+      "0": 15531,
+      "1": 1855,
+      "2": 3591
+    },
+    "duplicate_records_removed": 52,
+    "rates": {
+      "48000": 16637,
+      "44100": 3975,
+      "16000": 211,
+      "96000": 48,
+      "192000": 18,
+      "8000": 88
+    },
+    "before": "1af2c4fcaf9dfc30e13214f8aca56bd938e80525a61eca8cd24fc8968a84190d"
+  },
+  "gate_selection": {
+    "vocal": {
+      "sweep": 336,
+      "counts": {
+        "0": 1827,
+        "3": 9836,
+        "5": 2805,
+        "6": 886
+      },
+      "before": [
+        0.23919,
+        0.2012
+      ],
+      "winner": {
+        "gate": [
+          0.68,
+          0.006,
+          0.2,
+          0.95
+        ],
+        "score": 0.3450993,
+        "pool": 0.434045,
+        "windows": 0.345466,
+        "speech_promoted": 0,
+        "unlabelled_room_promoted": 2,
+        "incorrect_activated_frames": 284,
+        "activated_frames": 1876
+      }
+    },
+    "environment": {
+      "sweep": 96,
+      "counts": {
+        "1": 80,
+        "4": 925,
+        "5": 2805,
+        "6": 886
+      },
+      "before": [
+        0.775,
+        0.64973
+      ],
+      "winner": {
+        "gate": [
+          0.84,
+          0.018,
+          0.3,
+          0.38
+        ],
+        "score": 0.7490262,
+        "pool": 0.8375,
+        "windows": 0.705946,
+        "speech_promoted": 0,
+        "unlabelled_room_promoted": 3,
+        "incorrect_activated_frames": 4,
+        "activated_frames": 57
+      }
+    },
+    "run": "mixed-adamw-48-0.004-41051",
+    "sha256": "fbad24e2e1af46b8d4f4e7221326221d612627ed4bc5de126d444fd33585f9a5"
+  },
+  "tagging_weights_sha256": "fbad24e2e1af46b8d4f4e7221326221d612627ed4bc5de126d444fd33585f9a5",
+  "weight_count": 75041,
+  "weight_bytes_including_gate_and_container": 301458,
+  "training_choice": "mixed-adamw-48-0.004-41051",
+  "closed_specialist": {
+    "vocal": {
+      "n": 3589,
+      "correct": 2670
+    },
+    "esc10": {
+      "n": 80,
+      "correct": 75
+    },
+    "speech": {
+      "n": 70,
+      "correct": 70
+    },
+    "background": {
+      "n": 564,
+      "correct": 482
+    }
+  },
+  "before": {
+    "whole_clip": {
+      "vocal": {
+        "total": 3589,
+        "correct": 888,
+        "specialty": 1936
+      },
+      "esc10": {
+        "total": 80,
+        "correct": 58,
+        "specialty": 62
+      },
+      "speech": {
+        "total": 70,
+        "correct": 70,
+        "specialty": 0
+      },
+      "per_vocal_class": {
+        "laughter": [
+          37,
+          599
+        ],
+        "sigh": [
+          125,
+          597
+        ],
+        "cough": [
+          416,
+          597
+        ],
+        "throatclearing": [
+          0,
+          599
+        ],
+        "sneeze": [
+          310,
+          598
+        ],
+        "sniff": [
+          0,
+          599
+        ]
+      }
+    },
+    "vocal_480ms": {
+      "clips": 3589,
+      "score_highest_including_general": 426,
+      "highest_specialty_above_watch_threshold": 1030,
+      "any_matching_watch": 1348,
+      "wrong_watch_possible": 2121,
+      "first_matching_window_ms_p50": 1935.0,
+      "frames": 29175,
+      "frames_right": 4485,
+      "watch_threshold_right": 4049,
+      "watch_threshold_wrong": 5884,
+      "watch_threshold_all": 9933,
+      "watch_threshold_by_new_head": 0
+    },
+    "vocal_by_label": {
+      "laughter": {
+        "clips": 599,
+        "score_highest_including_general": 6,
+        "highest_specialty_above_watch_threshold": 85,
+        "any_matching_watch": 173,
+        "wrong_watch_possible": 288,
+        "first_matching_window_ms_p50": 1935.0,
+        "frames": 4941,
+        "frames_right": 598,
+        "watch_threshold_right": 319,
+        "watch_threshold_wrong": 660,
+        "watch_threshold_all": 979,
+        "watch_threshold_by_new_head": 0
+      },
+      "sigh": {
+        "clips": 597,
+        "score_highest_including_general": 19,
+        "highest_specialty_above_watch_threshold": 106,
+        "any_matching_watch": 233,
+        "wrong_watch_possible": 363,
+        "first_matching_window_ms_p50": 2415.0,
+        "frames": 5273,
+        "frames_right": 545,
+        "watch_threshold_right": 472,
+        "watch_threshold_wrong": 956,
+        "watch_threshold_all": 1428,
+        "watch_threshold_by_new_head": 0
+      },
+      "cough": {
+        "clips": 597,
+        "score_highest_including_general": 263,
+        "highest_specialty_above_watch_threshold": 437,
+        "any_matching_watch": 523,
+        "wrong_watch_possible": 339,
+        "first_matching_window_ms_p50": 1455.0,
+        "frames": 5250,
+        "frames_right": 2256,
+        "watch_threshold_right": 2181,
+        "watch_threshold_wrong": 684,
+        "watch_threshold_all": 2865,
+        "watch_threshold_by_new_head": 0
+      },
+      "throatclearing": {
+        "clips": 599,
+        "score_highest_including_general": 0,
+        "highest_specialty_above_watch_threshold": 0,
+        "any_matching_watch": 0,
+        "wrong_watch_possible": 434,
+        "first_matching_window_ms_p50": null,
+        "frames": 4460,
+        "frames_right": 0,
+        "watch_threshold_right": 0,
+        "watch_threshold_wrong": 1151,
+        "watch_threshold_all": 1151,
+        "watch_threshold_by_new_head": 0
+      },
+      "sneeze": {
+        "clips": 598,
+        "score_highest_including_general": 138,
+        "highest_specialty_above_watch_threshold": 402,
+        "any_matching_watch": 417,
+        "wrong_watch_possible": 196,
+        "first_matching_window_ms_p50": 1935.0,
+        "frames": 4482,
+        "frames_right": 1084,
+        "watch_threshold_right": 1075,
+        "watch_threshold_wrong": 304,
+        "watch_threshold_all": 1379,
+        "watch_threshold_by_new_head": 0
+      },
+      "sniff": {
+        "clips": 599,
+        "score_highest_including_general": 0,
+        "highest_specialty_above_watch_threshold": 0,
+        "any_matching_watch": 2,
+        "wrong_watch_possible": 501,
+        "first_matching_window_ms_p50": 975.0,
+        "frames": 4769,
+        "frames_right": 2,
+        "watch_threshold_right": 2,
+        "watch_threshold_wrong": 2129,
+        "watch_threshold_all": 2131,
+        "watch_threshold_by_new_head": 0
+      }
+    },
+    "esc10_320ms": {
+      "clips": 80,
+      "score_highest_including_general": 66,
+      "highest_specialty_above_watch_threshold": 66,
+      "any_matching_watch": 68,
+      "wrong_watch_possible": 15,
+      "first_matching_window_ms_p50": 992.0,
+      "frames": 955,
+      "frames_right": 608,
+      "watch_threshold_right": 606,
+      "watch_threshold_wrong": 47,
+      "watch_threshold_all": 653,
+      "watch_threshold_by_new_head": 0
+    },
+    "speech_320ms": {
+      "clips": 70,
+      "score_highest_including_general": 65,
+      "highest_specialty_above_watch_threshold": 0,
+      "any_matching_watch": 70,
+      "wrong_watch_possible": 0,
+      "first_matching_window_ms_p50": 992.0,
+      "frames": 891,
+      "frames_right": 834,
+      "watch_threshold_right": 829,
+      "watch_threshold_wrong": 0,
+      "watch_threshold_all": 0,
+      "watch_threshold_by_new_head": 0
+    },
+    "esc10_peak_by_class": [
+      8,
+      7,
+      8,
+      8,
+      8,
+      7,
+      5,
+      2,
+      5,
+      8
+    ],
+    "DEMAND_320ms": [
+      {
+        "scene": "OOFFICE",
+        "frames": 935,
+        "watch_threshold_all": 0,
+        "by_new_head": 0
+      },
+      {
+        "scene": "OMEETING",
+        "frames": 935,
+        "watch_threshold_all": 0,
+        "by_new_head": 0
+      },
+      {
+        "scene": "DKITCHEN",
+        "frames": 935,
+        "watch_threshold_all": 11,
+        "by_new_head": 0
+      },
+      {
+        "scene": "TBUS",
+        "frames": 935,
+        "watch_threshold_all": 10,
+        "by_new_head": 0
+      },
+      {
+        "scene": "TCAR",
+        "frames": 935,
+        "watch_threshold_all": 44,
+        "by_new_head": 0
+      },
+      {
+        "scene": "NPARK",
+        "frames": 935,
+        "watch_threshold_all": 8,
+        "by_new_head": 0
+      }
+    ],
+    "room_watch_threshold": 73,
+    "room_watch_threshold_by_new_head": 0
+  },
+  "after": {
+    "whole_clip": {
+      "vocal": {
+        "total": 3589,
+        "correct": 1583,
+        "specialty": 2443
+      },
+      "esc10": {
+        "total": 80,
+        "correct": 62,
+        "specialty": 66
+      },
+      "speech": {
+        "total": 70,
+        "correct": 70,
+        "specialty": 0
+      },
+      "per_vocal_class": {
+        "laughter": [
+          276,
+          599
+        ],
+        "sigh": [
+          251,
+          597
+        ],
+        "cough": [
+          436,
+          597
+        ],
+        "throatclearing": [
+          108,
+          599
+        ],
+        "sneeze": [
+          321,
+          598
+        ],
+        "sniff": [
+          191,
+          599
+        ]
+      }
+    },
+    "vocal_480ms": {
+      "clips": 3589,
+      "score_highest_including_general": 875,
+      "highest_specialty_above_watch_threshold": 2124,
+      "any_matching_watch": 2430,
+      "wrong_watch_possible": 1281,
+      "first_matching_window_ms_p50": 1935.0,
+      "frames": 29175,
+      "frames_right": 8296,
+      "watch_threshold_right": 7504,
+      "watch_threshold_wrong": 2372,
+      "watch_threshold_all": 9876,
+      "watch_threshold_by_new_head": 5654
+    },
+    "vocal_by_label": {
+      "laughter": {
+        "clips": 599,
+        "score_highest_including_general": 156,
+        "highest_specialty_above_watch_threshold": 398,
+        "any_matching_watch": 466,
+        "wrong_watch_possible": 204,
+        "first_matching_window_ms_p50": 1455.0,
+        "frames": 4941,
+        "frames_right": 1717,
+        "watch_threshold_right": 1639,
+        "watch_threshold_wrong": 341,
+        "watch_threshold_all": 1980,
+        "watch_threshold_by_new_head": 1708
+      },
+      "sigh": {
+        "clips": 597,
+        "score_highest_including_general": 81,
+        "highest_specialty_above_watch_threshold": 333,
+        "any_matching_watch": 407,
+        "wrong_watch_possible": 225,
+        "first_matching_window_ms_p50": 1935.0,
+        "frames": 5273,
+        "frames_right": 1303,
+        "watch_threshold_right": 1212,
+        "watch_threshold_wrong": 431,
+        "watch_threshold_all": 1643,
+        "watch_threshold_by_new_head": 1208
+      },
+      "cough": {
+        "clips": 597,
+        "score_highest_including_general": 279,
+        "highest_specialty_above_watch_threshold": 467,
+        "any_matching_watch": 498,
+        "wrong_watch_possible": 182,
+        "first_matching_window_ms_p50": 1455.0,
+        "frames": 5250,
+        "frames_right": 2385,
+        "watch_threshold_right": 2156,
+        "watch_threshold_wrong": 300,
+        "watch_threshold_all": 2456,
+        "watch_threshold_by_new_head": 425
+      },
+      "throatclearing": {
+        "clips": 599,
+        "score_highest_including_general": 43,
+        "highest_specialty_above_watch_threshold": 198,
+        "any_matching_watch": 270,
+        "wrong_watch_possible": 293,
+        "first_matching_window_ms_p50": 1935.0,
+        "frames": 4460,
+        "frames_right": 647,
+        "watch_threshold_right": 602,
+        "watch_threshold_wrong": 600,
+        "watch_threshold_all": 1202,
+        "watch_threshold_by_new_head": 749
+      },
+      "sneeze": {
+        "clips": 598,
+        "score_highest_including_general": 104,
+        "highest_specialty_above_watch_threshold": 336,
+        "any_matching_watch": 350,
+        "wrong_watch_possible": 250,
+        "first_matching_window_ms_p50": 1935.0,
+        "frames": 4482,
+        "frames_right": 1054,
+        "watch_threshold_right": 722,
+        "watch_threshold_wrong": 434,
+        "watch_threshold_all": 1156,
+        "watch_threshold_by_new_head": 325
+      },
+      "sniff": {
+        "clips": 599,
+        "score_highest_including_general": 212,
+        "highest_specialty_above_watch_threshold": 392,
+        "any_matching_watch": 439,
+        "wrong_watch_possible": 127,
+        "first_matching_window_ms_p50": 1455.0,
+        "frames": 4769,
+        "frames_right": 1190,
+        "watch_threshold_right": 1173,
+        "watch_threshold_wrong": 266,
+        "watch_threshold_all": 1439,
+        "watch_threshold_by_new_head": 1239
+      }
+    },
+    "esc10_320ms": {
+      "clips": 80,
+      "score_highest_including_general": 70,
+      "highest_specialty_above_watch_threshold": 70,
+      "any_matching_watch": 74,
+      "wrong_watch_possible": 14,
+      "first_matching_window_ms_p50": 992.0,
+      "frames": 955,
+      "frames_right": 658,
+      "watch_threshold_right": 655,
+      "watch_threshold_wrong": 40,
+      "watch_threshold_all": 695,
+      "watch_threshold_by_new_head": 173
+    },
+    "speech_320ms": {
+      "clips": 70,
+      "score_highest_including_general": 65,
+      "highest_specialty_above_watch_threshold": 0,
+      "any_matching_watch": 70,
+      "wrong_watch_possible": 1,
+      "first_matching_window_ms_p50": 992.0,
+      "frames": 891,
+      "frames_right": 834,
+      "watch_threshold_right": 829,
+      "watch_threshold_wrong": 2,
+      "watch_threshold_all": 2,
+      "watch_threshold_by_new_head": 2
+    },
+    "esc10_peak_by_class": [
+      8,
+      7,
+      8,
+      7,
+      8,
+      7,
+      7,
+      6,
+      4,
+      8
+    ],
+    "DEMAND_320ms": [
+      {
+        "scene": "OOFFICE",
+        "frames": 935,
+        "watch_threshold_all": 0,
+        "by_new_head": 0
+      },
+      {
+        "scene": "OMEETING",
+        "frames": 935,
+        "watch_threshold_all": 4,
+        "by_new_head": 4
+      },
+      {
+        "scene": "DKITCHEN",
+        "frames": 935,
+        "watch_threshold_all": 19,
+        "by_new_head": 8
+      },
+      {
+        "scene": "TBUS",
+        "frames": 935,
+        "watch_threshold_all": 22,
+        "by_new_head": 14
+      },
+      {
+        "scene": "TCAR",
+        "frames": 935,
+        "watch_threshold_all": 44,
+        "by_new_head": 1
+      },
+      {
+        "scene": "NPARK",
+        "frames": 935,
+        "watch_threshold_all": 10,
+        "by_new_head": 2
+      }
+    ],
+    "room_watch_threshold": 99,
+    "room_watch_threshold_by_new_head": 29
+  },
+  "paired_vocal_clip_difference": {
+    "whole": {
+      "speakers": 574,
+      "mean": 0.193647,
+      "interval_95": [
+        0.180451,
+        0.207229
+      ]
+    },
+    "peak": {
+      "speakers": 574,
+      "mean": 0.125104,
+      "interval_95": [
+        0.113197,
+        0.137193
+      ]
+    },
+    "any_watch": {
+      "speakers": 574,
+      "mean": 0.301477,
+      "interval_95": [
+        0.286956,
+        0.316076
+      ]
+    }
+  },
+  "limits": [
+    "Clip labels are weak. Frame labels refer to the original clip, not a hand-timed event.",
+    "VocalSound cached windows are 975 ms long at a 480 ms hop including end padding.",
+    "ESC-10 and FLEURS use the desktop 320 ms schedule and the sample gate, with no microphone, VAD, device delay or missed callbacks.",
+    "DEMAND 5 minute scenes have no timestamped target annotations. Count activations as a background stress test, not labelled false positives.",
+    "A watch threshold counts a potential notification. A real one-shot subscription is cancelled on first hit.",
+    "General vocabulary includes sounds outside the specialist target set. This is not a detector for emergency or medical use."
+  ]
+}

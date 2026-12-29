@@ -1,0 +1,1341 @@
+{
+  "top": "mixed-adamw-48-0.004-41051",
+  "runs": [
+    {
+      "run": "mixed-adamw-0-0.021-41051",
+      "hidden": 0,
+      "batch": 128,
+      "steps": 2250,
+      "lr": 0.021,
+      "seed": 41051,
+      "opt": "adamw",
+      "blocks": 0,
+      "mode": "mixed",
+      "state_bytes": 210264,
+      "parameters": 26282,
+      "selected": {
+        "step": 2000,
+        "score": 0.7102989,
+        "time_s": 28.11,
+        "whole": {
+          "vocal": {
+            "n": 1827,
+            "rate": 0.722496,
+            "loss": 0.872353,
+            "accepted": 742,
+            "accepted_correct": 682
+          },
+          "esc": {
+            "n": 80,
+            "rate": 0.9625,
+            "loss": 0.246024,
+            "accepted": 69,
+            "accepted_correct": 69
+          },
+          "speech": {
+            "n": 69,
+            "rate": 1.0,
+            "loss": 0.022742,
+            "accepted": 0,
+            "accepted_correct": 0
+          },
+          "noise": {
+            "n": 282,
+            "rate": 0.914894,
+            "loss": 0.334505,
+            "accepted": 1,
+            "accepted_correct": 0
+          }
+        },
+        "frames": {
+          "vocal": {
+            "n": 9836,
+            "rate": 0.623627,
+            "loss": 1.119378,
+            "accepted": 4959,
+            "accepted_correct": 4026
+          },
+          "esc": {
+            "n": 800,
+            "rate": 0.74,
+            "loss": 0.885808,
+            "accepted": 567,
+            "accepted_correct": 539
+          },
+          "speech": {
+            "n": 690,
+            "rate": 0.944928,
+            "loss": 0.19954,
+            "accepted": 4,
+            "accepted_correct": 0
+          },
+          "noise": {
+            "n": 2805,
+            "rate": 0.846346,
+            "loss": 0.616974,
+            "accepted": 68,
+            "accepted_correct": 0
+          }
+        }
+      }
+    },
+    {
+      "run": "mixed-shira-0-0.021-41051",
+      "hidden": 0,
+      "batch": 128,
+      "steps": 2250,
+      "lr": 0.021,
+      "seed": 41051,
+      "opt": "shira",
+      "blocks": 0,
+      "mode": "mixed",
+      "state_bytes": 58884,
+      "parameters": 26282,
+      "selected": {
+        "step": 1500,
+        "score": 0.7084576,
+        "time_s": 16.87,
+        "whole": {
+          "vocal": {
+            "n": 1827,
+            "rate": 0.721401,
+            "loss": 0.857675,
+            "accepted": 814,
+            "accepted_correct": 730
+          },
+          "esc": {
+            "n": 80,
+            "rate": 0.9375,
+            "loss": 0.247068,
+            "accepted": 70,
+            "accepted_correct": 70
+          },
+          "speech": {
+            "n": 69,
+            "rate": 1.0,
+            "loss": 0.028662,
+            "accepted": 0,
+            "accepted_correct": 0
+          },
+          "noise": {
+            "n": 282,
+            "rate": 0.822695,
+            "loss": 0.724591,
+            "accepted": 1,
+            "accepted_correct": 0
+          }
+        },
+        "frames": {
+          "vocal": {
+            "n": 9836,
+            "rate": 0.625966,
+            "loss": 1.098793,
+            "accepted": 5202,
+            "accepted_correct": 4178
+          },
+          "esc": {
+            "n": 800,
+            "rate": 0.7525,
+            "loss": 0.86369,
+            "accepted": 565,
+            "accepted_correct": 539
+          },
+          "speech": {
+            "n": 690,
+            "rate": 0.956522,
+            "loss": 0.187064,
+            "accepted": 3,
+            "accepted_correct": 0
+          },
+          "noise": {
+            "n": 2805,
+            "rate": 0.787879,
+            "loss": 0.975897,
+            "accepted": 65,
+            "accepted_correct": 0
+          }
+        }
+      }
+    },
+    {
+      "run": "mixed-adamw-48-0.004-41051",
+      "hidden": 48,
+      "batch": 128,
+      "steps": 2250,
+      "lr": 0.004,
+      "seed": 41051,
+      "opt": "adamw",
+      "blocks": 0,
+      "mode": "mixed",
+      "state_bytes": 600344,
+      "parameters": 75041,
+      "selected": {
+        "step": 2000,
+        "score": 0.7304503,
+        "time_s": 27.47,
+        "whole": {
+          "vocal": {
+            "n": 1827,
+            "rate": 0.750411,
+            "loss": 0.801696,
+            "accepted": 819,
+            "accepted_correct": 755
+          },
+          "esc": {
+            "n": 80,
+            "rate": 0.9875,
+            "loss": 0.192446,
+            "accepted": 69,
+            "accepted_correct": 69
+          },
+          "speech": {
+            "n": 69,
+            "rate": 1.0,
+            "loss": 0.015055,
+            "accepted": 0,
+            "accepted_correct": 0
+          },
+          "noise": {
+            "n": 282,
+            "rate": 0.904255,
+            "loss": 0.434121,
+            "accepted": 0,
+            "accepted_correct": 0
+          }
+        },
+        "frames": {
+          "vocal": {
+            "n": 9836,
+            "rate": 0.631456,
+            "loss": 1.090041,
+            "accepted": 5117,
+            "accepted_correct": 4165
+          },
+          "esc": {
+            "n": 800,
+            "rate": 0.7375,
+            "loss": 0.941214,
+            "accepted": 580,
+            "accepted_correct": 548
+          },
+          "speech": {
+            "n": 690,
+            "rate": 0.963768,
+            "loss": 0.175436,
+            "accepted": 3,
+            "accepted_correct": 0
+          },
+          "noise": {
+            "n": 2805,
+            "rate": 0.826381,
+            "loss": 0.6763,
+            "accepted": 71,
+            "accepted_correct": 0
+          }
+        }
+      }
+    },
+    {
+      "run": "mixed-shira-48-0.004-41051",
+      "hidden": 48,
+      "batch": 128,
+      "steps": 2250,
+      "lr": 0.004,
+      "seed": 41051,
+      "opt": "shira",
+      "blocks": 0,
+      "mode": "mixed",
+      "state_bytes": 156982,
+      "parameters": 75041,
+      "selected": {
+        "step": 1500,
+        "score": 0.72836,
+        "time_s": 23.86,
+        "whole": {
+          "vocal": {
+            "n": 1827,
+            "rate": 0.754789,
+            "loss": 0.786801,
+            "accepted": 864,
+            "accepted_correct": 800
+          },
+          "esc": {
+            "n": 80,
+            "rate": 0.9625,
+            "loss": 0.212048,
+            "accepted": 66,
+            "accepted_correct": 66
+          },
+          "speech": {
+            "n": 69,
+            "rate": 1.0,
+            "loss": 0.032761,
+            "accepted": 0,
+            "accepted_correct": 0
+          },
+          "noise": {
+            "n": 282,
+            "rate": 0.851064,
+            "loss": 0.721876,
+            "accepted": 0,
+            "accepted_correct": 0
+          }
+        },
+        "frames": {
+          "vocal": {
+            "n": 9836,
+            "rate": 0.631456,
+            "loss": 1.073108,
+            "accepted": 5263,
+            "accepted_correct": 4242
+          },
+          "esc": {
+            "n": 800,
+            "rate": 0.74625,
+            "loss": 0.892827,
+            "accepted": 576,
+            "accepted_correct": 547
+          },
+          "speech": {
+            "n": 690,
+            "rate": 0.950725,
+            "loss": 0.210815,
+            "accepted": 3,
+            "accepted_correct": 0
+          },
+          "noise": {
+            "n": 2805,
+            "rate": 0.789305,
+            "loss": 0.938169,
+            "accepted": 66,
+            "accepted_correct": 0
+          }
+        }
+      }
+    },
+    {
+      "run": "energy-adamw-0-0.021-41051",
+      "hidden": 0,
+      "batch": 128,
+      "steps": 2250,
+      "lr": 0.021,
+      "seed": 41051,
+      "opt": "adamw",
+      "blocks": 0,
+      "mode": "energy",
+      "state_bytes": 210264,
+      "parameters": 26282,
+      "selected": {
+        "step": 1500,
+        "score": 0.6350765,
+        "time_s": 16.38,
+        "whole": {
+          "vocal": {
+            "n": 1827,
+            "rate": 0.594417,
+            "loss": 1.325049,
+            "accepted": 668,
+            "accepted_correct": 600
+          },
+          "esc": {
+            "n": 80,
+            "rate": 0.8875,
+            "loss": 0.494378,
+            "accepted": 65,
+            "accepted_correct": 65
+          },
+          "speech": {
+            "n": 69,
+            "rate": 1.0,
+            "loss": 0.026898,
+            "accepted": 0,
+            "accepted_correct": 0
+          },
+          "noise": {
+            "n": 282,
+            "rate": 0.893617,
+            "loss": 0.429286,
+            "accepted": 0,
+            "accepted_correct": 0
+          }
+        },
+        "frames": {
+          "vocal": {
+            "n": 9836,
+            "rate": 0.628101,
+            "loss": 1.098213,
+            "accepted": 4691,
+            "accepted_correct": 3910
+          },
+          "esc": {
+            "n": 800,
+            "rate": 0.74,
+            "loss": 1.131423,
+            "accepted": 557,
+            "accepted_correct": 533
+          },
+          "speech": {
+            "n": 690,
+            "rate": 0.952174,
+            "loss": 0.202715,
+            "accepted": 2,
+            "accepted_correct": 0
+          },
+          "noise": {
+            "n": 2805,
+            "rate": 0.833155,
+            "loss": 0.696375,
+            "accepted": 73,
+            "accepted_correct": 0
+          }
+        }
+      }
+    },
+    {
+      "run": "energy-shira-0-0.021-41051",
+      "hidden": 0,
+      "batch": 128,
+      "steps": 2250,
+      "lr": 0.021,
+      "seed": 41051,
+      "opt": "shira",
+      "blocks": 0,
+      "mode": "energy",
+      "state_bytes": 58884,
+      "parameters": 26282,
+      "selected": {
+        "step": 1500,
+        "score": 0.6656974,
+        "time_s": 12.5,
+        "whole": {
+          "vocal": {
+            "n": 1827,
+            "rate": 0.627805,
+            "loss": 1.160229,
+            "accepted": 662,
+            "accepted_correct": 607
+          },
+          "esc": {
+            "n": 80,
+            "rate": 0.9125,
+            "loss": 0.412489,
+            "accepted": 66,
+            "accepted_correct": 66
+          },
+          "speech": {
+            "n": 69,
+            "rate": 1.0,
+            "loss": 0.024422,
+            "accepted": 0,
+            "accepted_correct": 0
+          },
+          "noise": {
+            "n": 282,
+            "rate": 0.904255,
+            "loss": 0.413493,
+            "accepted": 0,
+            "accepted_correct": 0
+          }
+        },
+        "frames": {
+          "vocal": {
+            "n": 9836,
+            "rate": 0.629118,
+            "loss": 1.091829,
+            "accepted": 4741,
+            "accepted_correct": 3932
+          },
+          "esc": {
+            "n": 800,
+            "rate": 0.7325,
+            "loss": 1.045195,
+            "accepted": 550,
+            "accepted_correct": 525
+          },
+          "speech": {
+            "n": 690,
+            "rate": 0.953623,
+            "loss": 0.208167,
+            "accepted": 1,
+            "accepted_correct": 0
+          },
+          "noise": {
+            "n": 2805,
+            "rate": 0.834938,
+            "loss": 0.691365,
+            "accepted": 61,
+            "accepted_correct": 0
+          }
+        }
+      }
+    },
+    {
+      "run": "energy-adamw-48-0.004-41051",
+      "hidden": 48,
+      "batch": 128,
+      "steps": 2250,
+      "lr": 0.004,
+      "seed": 41051,
+      "opt": "adamw",
+      "blocks": 0,
+      "mode": "energy",
+      "state_bytes": 600344,
+      "parameters": 75041,
+      "selected": {
+        "step": 1500,
+        "score": 0.656151,
+        "time_s": 11.53,
+        "whole": {
+          "vocal": {
+            "n": 1827,
+            "rate": 0.609743,
+            "loss": 1.183386,
+            "accepted": 636,
+            "accepted_correct": 585
+          },
+          "esc": {
+            "n": 80,
+            "rate": 0.9,
+            "loss": 0.414735,
+            "accepted": 62,
+            "accepted_correct": 62
+          },
+          "speech": {
+            "n": 69,
+            "rate": 1.0,
+            "loss": 0.030189,
+            "accepted": 0,
+            "accepted_correct": 0
+          },
+          "noise": {
+            "n": 282,
+            "rate": 0.875887,
+            "loss": 0.474612,
+            "accepted": 0,
+            "accepted_correct": 0
+          }
+        },
+        "frames": {
+          "vocal": {
+            "n": 9836,
+            "rate": 0.634201,
+            "loss": 1.070291,
+            "accepted": 4797,
+            "accepted_correct": 3985
+          },
+          "esc": {
+            "n": 800,
+            "rate": 0.73125,
+            "loss": 1.090875,
+            "accepted": 560,
+            "accepted_correct": 531
+          },
+          "speech": {
+            "n": 690,
+            "rate": 0.952174,
+            "loss": 0.222366,
+            "accepted": 1,
+            "accepted_correct": 0
+          },
+          "noise": {
+            "n": 2805,
+            "rate": 0.826025,
+            "loss": 0.677012,
+            "accepted": 60,
+            "accepted_correct": 0
+          }
+        }
+      }
+    },
+    {
+      "run": "energy-shira-48-0.004-41051",
+      "hidden": 48,
+      "batch": 128,
+      "steps": 2250,
+      "lr": 0.004,
+      "seed": 41051,
+      "opt": "shira",
+      "blocks": 0,
+      "mode": "energy",
+      "state_bytes": 156982,
+      "parameters": 75041,
+      "selected": {
+        "step": 1500,
+        "score": 0.663654,
+        "time_s": 13.01,
+        "whole": {
+          "vocal": {
+            "n": 1827,
+            "rate": 0.615764,
+            "loss": 1.151189,
+            "accepted": 652,
+            "accepted_correct": 603
+          },
+          "esc": {
+            "n": 80,
+            "rate": 0.9,
+            "loss": 0.370591,
+            "accepted": 66,
+            "accepted_correct": 66
+          },
+          "speech": {
+            "n": 69,
+            "rate": 1.0,
+            "loss": 0.035932,
+            "accepted": 0,
+            "accepted_correct": 0
+          },
+          "noise": {
+            "n": 282,
+            "rate": 0.886525,
+            "loss": 0.462707,
+            "accepted": 0,
+            "accepted_correct": 0
+          }
+        },
+        "frames": {
+          "vocal": {
+            "n": 9836,
+            "rate": 0.634608,
+            "loss": 1.064531,
+            "accepted": 4832,
+            "accepted_correct": 3997
+          },
+          "esc": {
+            "n": 800,
+            "rate": 0.73625,
+            "loss": 1.044024,
+            "accepted": 569,
+            "accepted_correct": 537
+          },
+          "speech": {
+            "n": 690,
+            "rate": 0.944928,
+            "loss": 0.23539,
+            "accepted": 1,
+            "accepted_correct": 0
+          },
+          "noise": {
+            "n": 2805,
+            "rate": 0.82246,
+            "loss": 0.710674,
+            "accepted": 54,
+            "accepted_correct": 0
+          }
+        }
+      }
+    },
+    {
+      "run": "flat-adamw-0-0.021-41051",
+      "hidden": 0,
+      "batch": 128,
+      "steps": 2250,
+      "lr": 0.021,
+      "seed": 41051,
+      "opt": "adamw",
+      "blocks": 0,
+      "mode": "flat",
+      "state_bytes": 210264,
+      "parameters": 26282,
+      "selected": {
+        "step": 1000,
+        "score": 0.7136435,
+        "time_s": 13.62,
+        "whole": {
+          "vocal": {
+            "n": 1827,
+            "rate": 0.71538,
+            "loss": 0.854661,
+            "accepted": 697,
+            "accepted_correct": 647
+          },
+          "esc": {
+            "n": 80,
+            "rate": 0.95,
+            "loss": 0.250183,
+            "accepted": 69,
+            "accepted_correct": 69
+          },
+          "speech": {
+            "n": 69,
+            "rate": 1.0,
+            "loss": 0.022305,
+            "accepted": 0,
+            "accepted_correct": 0
+          },
+          "noise": {
+            "n": 282,
+            "rate": 0.705674,
+            "loss": 1.610602,
+            "accepted": 0,
+            "accepted_correct": 0
+          }
+        },
+        "frames": {
+          "vocal": {
+            "n": 9836,
+            "rate": 0.611021,
+            "loss": 1.123569,
+            "accepted": 4609,
+            "accepted_correct": 3749
+          },
+          "esc": {
+            "n": 800,
+            "rate": 0.7525,
+            "loss": 1.078261,
+            "accepted": 558,
+            "accepted_correct": 536
+          },
+          "speech": {
+            "n": 690,
+            "rate": 0.947826,
+            "loss": 0.224494,
+            "accepted": 1,
+            "accepted_correct": 0
+          },
+          "noise": {
+            "n": 2805,
+            "rate": 0.695544,
+            "loss": 1.780053,
+            "accepted": 58,
+            "accepted_correct": 0
+          }
+        }
+      }
+    },
+    {
+      "run": "flat-shira-0-0.021-41051",
+      "hidden": 0,
+      "batch": 128,
+      "steps": 2250,
+      "lr": 0.021,
+      "seed": 41051,
+      "opt": "shira",
+      "blocks": 0,
+      "mode": "flat",
+      "state_bytes": 58884,
+      "parameters": 26282,
+      "selected": {
+        "step": 1000,
+        "score": 0.7158413,
+        "time_s": 14.76,
+        "whole": {
+          "vocal": {
+            "n": 1827,
+            "rate": 0.73399,
+            "loss": 0.841052,
+            "accepted": 698,
+            "accepted_correct": 649
+          },
+          "esc": {
+            "n": 80,
+            "rate": 0.95,
+            "loss": 0.222022,
+            "accepted": 69,
+            "accepted_correct": 69
+          },
+          "speech": {
+            "n": 69,
+            "rate": 1.0,
+            "loss": 0.018951,
+            "accepted": 0,
+            "accepted_correct": 0
+          },
+          "noise": {
+            "n": 282,
+            "rate": 0.712766,
+            "loss": 1.565458,
+            "accepted": 1,
+            "accepted_correct": 0
+          }
+        },
+        "frames": {
+          "vocal": {
+            "n": 9836,
+            "rate": 0.613257,
+            "loss": 1.124367,
+            "accepted": 4652,
+            "accepted_correct": 3765
+          },
+          "esc": {
+            "n": 800,
+            "rate": 0.75,
+            "loss": 1.036798,
+            "accepted": 570,
+            "accepted_correct": 540
+          },
+          "speech": {
+            "n": 690,
+            "rate": 0.943478,
+            "loss": 0.233138,
+            "accepted": 2,
+            "accepted_correct": 0
+          },
+          "noise": {
+            "n": 2805,
+            "rate": 0.702317,
+            "loss": 1.740756,
+            "accepted": 63,
+            "accepted_correct": 0
+          }
+        }
+      }
+    },
+    {
+      "run": "flat-adamw-48-0.004-41051",
+      "hidden": 48,
+      "batch": 128,
+      "steps": 2250,
+      "lr": 0.004,
+      "seed": 41051,
+      "opt": "adamw",
+      "blocks": 0,
+      "mode": "flat",
+      "state_bytes": 600344,
+      "parameters": 75041,
+      "selected": {
+        "step": 1500,
+        "score": 0.7148664,
+        "time_s": 11.65,
+        "whole": {
+          "vocal": {
+            "n": 1827,
+            "rate": 0.754789,
+            "loss": 0.807413,
+            "accepted": 737,
+            "accepted_correct": 690
+          },
+          "esc": {
+            "n": 80,
+            "rate": 0.975,
+            "loss": 0.216135,
+            "accepted": 66,
+            "accepted_correct": 66
+          },
+          "speech": {
+            "n": 69,
+            "rate": 1.0,
+            "loss": 0.034085,
+            "accepted": 0,
+            "accepted_correct": 0
+          },
+          "noise": {
+            "n": 282,
+            "rate": 0.684397,
+            "loss": 1.599609,
+            "accepted": 6,
+            "accepted_correct": 0
+          }
+        },
+        "frames": {
+          "vocal": {
+            "n": 9836,
+            "rate": 0.624746,
+            "loss": 1.088992,
+            "accepted": 4553,
+            "accepted_correct": 3779
+          },
+          "esc": {
+            "n": 800,
+            "rate": 0.72875,
+            "loss": 1.081555,
+            "accepted": 557,
+            "accepted_correct": 531
+          },
+          "speech": {
+            "n": 690,
+            "rate": 0.953623,
+            "loss": 0.213509,
+            "accepted": 1,
+            "accepted_correct": 0
+          },
+          "noise": {
+            "n": 2805,
+            "rate": 0.702674,
+            "loss": 1.676418,
+            "accepted": 95,
+            "accepted_correct": 0
+          }
+        }
+      }
+    },
+    {
+      "run": "flat-shira-48-0.004-41051",
+      "hidden": 48,
+      "batch": 128,
+      "steps": 2250,
+      "lr": 0.004,
+      "seed": 41051,
+      "opt": "shira",
+      "blocks": 0,
+      "mode": "flat",
+      "state_bytes": 156982,
+      "parameters": 75041,
+      "selected": {
+        "step": 1000,
+        "score": 0.722151,
+        "time_s": 17.41,
+        "whole": {
+          "vocal": {
+            "n": 1827,
+            "rate": 0.740011,
+            "loss": 0.82649,
+            "accepted": 751,
+            "accepted_correct": 702
+          },
+          "esc": {
+            "n": 80,
+            "rate": 0.9625,
+            "loss": 0.21148,
+            "accepted": 69,
+            "accepted_correct": 69
+          },
+          "speech": {
+            "n": 69,
+            "rate": 1.0,
+            "loss": 0.021115,
+            "accepted": 0,
+            "accepted_correct": 0
+          },
+          "noise": {
+            "n": 282,
+            "rate": 0.70922,
+            "loss": 1.526593,
+            "accepted": 1,
+            "accepted_correct": 0
+          }
+        },
+        "frames": {
+          "vocal": {
+            "n": 9836,
+            "rate": 0.617629,
+            "loss": 1.109198,
+            "accepted": 4657,
+            "accepted_correct": 3793
+          },
+          "esc": {
+            "n": 800,
+            "rate": 0.7475,
+            "loss": 1.046932,
+            "accepted": 580,
+            "accepted_correct": 552
+          },
+          "speech": {
+            "n": 690,
+            "rate": 0.943478,
+            "loss": 0.24232,
+            "accepted": 1,
+            "accepted_correct": 0
+          },
+          "noise": {
+            "n": 2805,
+            "rate": 0.703387,
+            "loss": 1.663897,
+            "accepted": 68,
+            "accepted_correct": 0
+          }
+        }
+      }
+    }
+  ],
+  "pilot": {
+    "top": "mixed-shira-0-0.021-41051",
+    "runs": [
+      {
+        "run": "mixed-adamw-0-0.021-41051",
+        "hidden": 0,
+        "batch": 128,
+        "steps": 1000,
+        "lr": 0.021,
+        "seed": 41051,
+        "opt": "adamw",
+        "blocks": 80,
+        "mode": "mixed",
+        "state_bytes": 210264,
+        "parameters": 26282,
+        "selected": {
+          "step": 800,
+          "score": 0.6983956,
+          "time_s": 8.33,
+          "whole": {
+            "vocal": {
+              "n": 652,
+              "rate": 0.673313,
+              "loss": 0.922288,
+              "accepted": 260,
+              "accepted_correct": 233
+            },
+            "esc": {
+              "n": 80,
+              "rate": 0.975,
+              "loss": 0.164446,
+              "accepted": 71,
+              "accepted_correct": 71
+            },
+            "speech": {
+              "n": 69,
+              "rate": 1.0,
+              "loss": 0.043019,
+              "accepted": 0,
+              "accepted_correct": 0
+            },
+            "noise": {
+              "n": 282,
+              "rate": 0.847518,
+              "loss": 0.601508,
+              "accepted": 1,
+              "accepted_correct": 0
+            }
+          },
+          "frames": {
+            "vocal": {
+              "n": 3418,
+              "rate": 0.600936,
+              "loss": 1.186249,
+              "accepted": 1695,
+              "accepted_correct": 1329
+            },
+            "esc": {
+              "n": 800,
+              "rate": 0.7725,
+              "loss": 0.730244,
+              "accepted": 580,
+              "accepted_correct": 551
+            },
+            "speech": {
+              "n": 690,
+              "rate": 0.953623,
+              "loss": 0.194495,
+              "accepted": 2,
+              "accepted_correct": 0
+            },
+            "noise": {
+              "n": 2805,
+              "rate": 0.793939,
+              "loss": 0.899251,
+              "accepted": 81,
+              "accepted_correct": 0
+            }
+          }
+        }
+      },
+      {
+        "run": "mixed-shira-0-0.021-41051",
+        "hidden": 0,
+        "batch": 128,
+        "steps": 1000,
+        "lr": 0.021,
+        "seed": 41051,
+        "opt": "shira",
+        "blocks": 80,
+        "mode": "mixed",
+        "state_bytes": 58884,
+        "parameters": 26282,
+        "selected": {
+          "step": 800,
+          "score": 0.7197223,
+          "time_s": 10.74,
+          "whole": {
+            "vocal": {
+              "n": 652,
+              "rate": 0.723926,
+              "loss": 0.880644,
+              "accepted": 259,
+              "accepted_correct": 234
+            },
+            "esc": {
+              "n": 80,
+              "rate": 0.9875,
+              "loss": 0.198106,
+              "accepted": 71,
+              "accepted_correct": 71
+            },
+            "speech": {
+              "n": 69,
+              "rate": 1.0,
+              "loss": 0.033284,
+              "accepted": 0,
+              "accepted_correct": 0
+            },
+            "noise": {
+              "n": 282,
+              "rate": 0.890071,
+              "loss": 0.467304,
+              "accepted": 0,
+              "accepted_correct": 0
+            }
+          },
+          "frames": {
+            "vocal": {
+              "n": 3418,
+              "rate": 0.604447,
+              "loss": 1.191908,
+              "accepted": 1702,
+              "accepted_correct": 1338
+            },
+            "esc": {
+              "n": 800,
+              "rate": 0.76125,
+              "loss": 0.778191,
+              "accepted": 574,
+              "accepted_correct": 540
+            },
+            "speech": {
+              "n": 690,
+              "rate": 0.956522,
+              "loss": 0.216913,
+              "accepted": 4,
+              "accepted_correct": 0
+            },
+            "noise": {
+              "n": 2805,
+              "rate": 0.82246,
+              "loss": 0.765303,
+              "accepted": 69,
+              "accepted_correct": 0
+            }
+          }
+        }
+      },
+      {
+        "run": "mixed-adamw-48-0.004-41051",
+        "hidden": 48,
+        "batch": 128,
+        "steps": 1000,
+        "lr": 0.004,
+        "seed": 41051,
+        "opt": "adamw",
+        "blocks": 80,
+        "mode": "mixed",
+        "state_bytes": 600344,
+        "parameters": 75041,
+        "selected": {
+          "step": 800,
+          "score": 0.7058485,
+          "time_s": 8.0,
+          "whole": {
+            "vocal": {
+              "n": 652,
+              "rate": 0.717791,
+              "loss": 0.849426,
+              "accepted": 270,
+              "accepted_correct": 242
+            },
+            "esc": {
+              "n": 80,
+              "rate": 0.9875,
+              "loss": 0.181447,
+              "accepted": 68,
+              "accepted_correct": 67
+            },
+            "speech": {
+              "n": 69,
+              "rate": 1.0,
+              "loss": 0.049725,
+              "accepted": 0,
+              "accepted_correct": 0
+            },
+            "noise": {
+              "n": 282,
+              "rate": 0.829787,
+              "loss": 0.641263,
+              "accepted": 0,
+              "accepted_correct": 0
+            }
+          },
+          "frames": {
+            "vocal": {
+              "n": 3418,
+              "rate": 0.602692,
+              "loss": 1.183368,
+              "accepted": 1778,
+              "accepted_correct": 1385
+            },
+            "esc": {
+              "n": 800,
+              "rate": 0.75875,
+              "loss": 0.781093,
+              "accepted": 584,
+              "accepted_correct": 551
+            },
+            "speech": {
+              "n": 690,
+              "rate": 0.944928,
+              "loss": 0.225197,
+              "accepted": 2,
+              "accepted_correct": 0
+            },
+            "noise": {
+              "n": 2805,
+              "rate": 0.788235,
+              "loss": 0.893207,
+              "accepted": 99,
+              "accepted_correct": 0
+            }
+          }
+        }
+      },
+      {
+        "run": "mixed-shira-48-0.004-41051",
+        "hidden": 48,
+        "batch": 128,
+        "steps": 1000,
+        "lr": 0.004,
+        "seed": 41051,
+        "opt": "shira",
+        "blocks": 80,
+        "mode": "mixed",
+        "state_bytes": 156982,
+        "parameters": 75041,
+        "selected": {
+          "step": 800,
+          "score": 0.7039638,
+          "time_s": 43.1,
+          "whole": {
+            "vocal": {
+              "n": 652,
+              "rate": 0.726994,
+              "loss": 0.839755,
+              "accepted": 280,
+              "accepted_correct": 251
+            },
+            "esc": {
+              "n": 80,
+              "rate": 0.975,
+              "loss": 0.174565,
+              "accepted": 68,
+              "accepted_correct": 67
+            },
+            "speech": {
+              "n": 69,
+              "rate": 1.0,
+              "loss": 0.036741,
+              "accepted": 0,
+              "accepted_correct": 0
+            },
+            "noise": {
+              "n": 282,
+              "rate": 0.85461,
+              "loss": 0.573518,
+              "accepted": 0,
+              "accepted_correct": 0
+            }
+          },
+          "frames": {
+            "vocal": {
+              "n": 3418,
+              "rate": 0.605325,
+              "loss": 1.175025,
+              "accepted": 1782,
+              "accepted_correct": 1384
+            },
+            "esc": {
+              "n": 800,
+              "rate": 0.7575,
+              "loss": 0.797782,
+              "accepted": 588,
+              "accepted_correct": 556
+            },
+            "speech": {
+              "n": 690,
+              "rate": 0.943478,
+              "loss": 0.225334,
+              "accepted": 3,
+              "accepted_correct": 0
+            },
+            "noise": {
+              "n": 2805,
+              "rate": 0.795722,
+              "loss": 0.843073,
+              "accepted": 97,
+              "accepted_correct": 0
+            }
+          }
+        }
+      }
+    ]
+  },
+  "causal_dev_search": {
+    "simulated_only": true,
+    "details": "The vectorised sweep ranks settings on dev frames only. The final reported metrics use the actual client decision path with additional source and silence guards.",
+    "variants": 96,
+    "selected": {
+      "config": [
+        0.25,
+        1.01,
+        0.68,
+        true
+      ],
+      "counts": [
+        [
+          1062,
+          1235,
+          644,
+          3683,
+          1158
+        ],
+        [
+          73,
+          74,
+          16,
+          680,
+          35
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          2,
+          0,
+          19
+        ]
+      ],
+      "score": 1.033224
+    },
+    "baseline": {
+      "config": [
+        0,
+        0.6,
+        0,
+        false
+      ],
+      "counts": [
+        [
+          866,
+          1328,
+          1113,
+          3939,
+          2758
+        ],
+        [
+          76,
+          77,
+          18,
+          691,
+          39
+        ],
+        [
+          0,
+          0,
+          2,
+          0,
+          2
+        ],
+        [
+          0,
+          0,
+          2,
+          0,
+          21
+        ]
+      ],
+      "score": 0.694436
+    }
+  }
+}

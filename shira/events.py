@@ -10,6 +10,7 @@ import numpy as np
 from .language import clean
 from .ocr import session
 from .policy import softmax
+from .sound_tags import NEVER, VOCAL, Tags, combine
 
 # AudioSet identifiers in the pinned YAMNet vocabulary.
 NAMES = {
@@ -25,16 +26,34 @@ NAMES = {
     12: "шёпот",
     13: "смех",
     14: "детский смех",
+    15: "хихиканье",
+    16: "смешок",
+    17: "хохот",
+    18: "смешок",
     19: "плач",
     20: "плач ребёнка",
+    21: "всхлип",
+    22: "стон",
     23: "вздох",
     24: "пение",
+    32: "напев",
+    33: "стон",
+    34: "кряхтение",
+    35: "свист",
+    36: "дыхание",
+    37: "хрип",
     38: "храп",
+    39: "резкий вдох",
+    40: "тяжёлое дыхание",
+    41: "фырканье",
     42: "кашель",
     43: "покашливание",
     44: "чихание",
     45: "шмыганье носом",
     46: "бег",
+    50: "звук укуса",
+    51: "полоскание горла",
+    54: "икота",
     48: "шаги",
     57: "щелчок пальцами",
     58: "хлопки",
@@ -166,7 +185,21 @@ ALIASES = [
     (("двер", "домофон"), {349, 350, 353, 352, 348}),
     (("звон", "колокол"), {195, 196, 349, 350, 384, 385, 477}),
     (("лая", "лай", "собак", "зала"), {69, 70, 71, 73}),
-    (("кашл",), {42, 43}),
+    (
+        ("смеет", "смеют", "засме", "смех", "смешок", "хихик", "хохо"),
+        set(range(13, 19)),
+    ),
+    (("вздох", "вздых"), {23}),
+    (("шмыг", "сопени"), {45}),
+    (("прочист", "прокаш", "откаш", "покашл"), {43}),
+    (("кашл", "кашел"), {42, 43}),
+    (("свист", "свищ"), {35, 396}),
+    (("всхлип", "рыдан"), {19, 21}),
+    (("фырк",), {41}),
+    (("храп",), {38}),
+    (("вдох", "дыш", "дыхан"), {36, 39, 40}),
+    (("икот", "икнул"), {54}),
+    (("вскрик", "крик", "крич"), {6, 9, 11}),
     (("чих",), {44}),
     (("кот", "кошк", "мяу"), {76, 77, 78}),
     (("дожд",), {283, 284, 285}),
@@ -212,8 +245,14 @@ def specialized(w, x):
     return softmax(x @ w["matrix"].T + w["offset"])
 
 
-def choose(y, h, w):
-    probability = specialized(w, features(y, h))
+def choose(y, h, w, tags=None):
+    x = features(y, h)
+    result = primary(y, x, w)
+    return tags.resolve(y, x, result) if tags is not None else result
+
+
+def primary(y, x, w):
+    probability = specialized(w, x)
     c = int(probability.argmax())
     evidence = (
         max((float(y[i]) for i in GROUPS[c]), default=0.0) if c < len(CUSTOM) else 0.0
@@ -242,6 +281,7 @@ class SoundScene:
             self.names = [r["display_name"] for r in csv.DictReader(f)]
         with np.load(models / "events.npz", allow_pickle=False) as z:
             self.w = dict(z)
+        self.tags = Tags.optional(models)
         self.history = {"mic": deque(maxlen=4), "desktop": deque(maxlen=4)}
 
     def reset(self):
@@ -258,21 +298,49 @@ class SoundScene:
         )
         y = y.mean(0)
         h = h.mean(0)
+        return self.observe(y, h, source)
+
+    def detail(self, y, h):
+        x = features(y, h)
+        old = primary(y, x, self.w)
+        prob = self.tags.posterior(x)
+        candidate = self.tags.proposal(y, prob, old)
+        return self.tags.refine(old, candidate), prob, candidate, old
+
+    def classify(self, y, h, recent):
+        if self.tags is None:
+            result = choose(y, h, self.w)
+            if result[0] not in SPEECH and result[1] < 0.35 and len(recent) >= 2:
+                avg = [np.mean(a, 0) for a in zip(*recent)]
+                pooled = choose(*avg, self.w)
+                if pooled[1] > result[1] and pooled[0] not in SPEECH:
+                    result = pooled
+            return result
+        view = self.detail(y, h)
+        k, p, _ = view[0]
+        if k in NEVER or k in SPEECH:
+            return view[0]
+        # No reason to pool a strong, unrelated, non-vocal observation.
+        if k not in VOCAL and p >= 0.35 and (view[2] is None or view[2][0] >= 6):
+            return view[0]
+        avg = (
+            self.detail(*(np.mean(a, 0) for a in zip(*recent)))
+            if len(recent) > 1
+            else view
+        )
+        return combine(view, avg, SPEECH, self.tags.rule)
+
+    def observe(self, y, h, source):
         recent = self.history[source]
         recent.append((y, h))
-        k, p, origin = choose(y, h, self.w)
-        if k not in SPEECH and p < 0.35 and len(recent) >= 2:
-            ym, hm = [np.mean(a, 0) for a in zip(*recent)]
-            k2, p2, o2 = choose(ym, hm, self.w)
-            if p2 > p and k2 not in SPEECH:
-                k, p, origin = k2, p2, o2
-        return dict(
-            code=k,
-            label=NAMES.get(k, self.names[k]),
-            confidence=round(p, 4),
-            speech=round(float(y[:4].max()), 4),
-            source=source,
-            basis=origin,
-            alarm=k in WARN,
-            silent=k in AMBIENT,
-        )
+        k, p, origin = self.classify(y, h, recent)
+        return {
+            "code": k,
+            "label": NAMES.get(k, self.names[k]),
+            "confidence": round(p, 4),
+            "speech": round(float(y[:4].max()), 4),
+            "source": source,
+            "basis": origin,
+            "alarm": k in WARN,
+            "silent": k in AMBIENT or origin == "uncertain",
+        }
