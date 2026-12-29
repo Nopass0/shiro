@@ -47,6 +47,28 @@ def calendar_pieces(patch, reader):
     return value, min(score for _, score in parts)
 
 
+def thick_date(patch, reader, expected):
+    """Перепроверить нечитаемую дату на двух масштабах после утолщения.
+
+    Масштабирование в одиночку может сохранить искажение тонкой единицы.
+    Нужны однозначные показания обеих версий, включая день и минуты.
+    """
+    import cv2
+
+    h, w = patch.shape
+    if h < 7 or w < 36 or np.ptp(patch) < 48:
+        return None
+    bold = cv2.erode(patch, np.ones((1, 2), np.uint8))
+    scores = []
+    for scale in (1.5, 1.75):
+        line = cv2.resize(bold, None, fx=scale, fy=1, interpolation=cv2.INTER_CUBIC)
+        ((word, score),) = reader.read(line, [(0, 0, line.shape[1], h)])
+        if score < 0.9 or release(word) != expected:
+            return None
+        scores.append(score)
+    return min(scores)
+
+
 def dates(gray, nodes, stage, primary, secondary):
     """Используются только пиксели, без исходного поручения и ожидаемой даты.
 
@@ -86,9 +108,16 @@ def dates(gray, nodes, stage, primary, secondary):
         if score >= 0.9 and confirms(visual, release(word)):
             fixed[m] = replace(m, text=word, conf=min(score, conf))
             continue
-        pieces = calendar_pieces(gray[m.y : m.b, m.x : m.r], primary)
+        field = gray[m.y : m.b, m.x : m.r]
+        pieces = calendar_pieces(field, primary)
         if pieces is not None and release(pieces[0]) == release(word):
             fixed[m] = replace(m, text=word, conf=min(conf, pieces[1]))
+        elif pieces is None and not release(m.text) and not release(visual):
+            # Не заменяем одну возможную дату другой. Нужна полная
+            # календарная дата из второго чтения на исходном снимке.
+            agreed = thick_date(field, primary, release(word))
+            if agreed is not None:
+                fixed[m] = replace(m, text=word, conf=min(conf, agreed))
     return [fixed.get(m, m) for m in nodes]
 
 
