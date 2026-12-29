@@ -3,12 +3,48 @@
 from __future__ import annotations
 
 from dataclasses import replace
+from itertools import pairwise
 from pathlib import Path
+
+import numpy as np
 
 from shira.office_recovery import BADGES, BUTTONS, TRANSITIONS, AdaptiveShift
 from shira.office_scan import OfficeSight
 from shira.shift import confirms, key_cells, release
 from shira.sight import plain
+
+
+def calendar_pieces(patch, reader):
+    """Разделить дату по видимым пробелам, затем прочесть три поля независимо.
+
+    В длинных строках CTC может перепутать цифру около пробела или двоеточия.
+    Режем по двум широким промежуткам в проекции чернил и утолщаем тонкие
+    штрихи на один пиксель. Ожидаемые день, месяц и время сюда не поступают.
+    """
+    import cv2
+
+    h, w = patch.shape
+    if h < 7 or w < 36:
+        return None
+    ink = np.flatnonzero(patch.min(axis=0) < 185)
+    gaps = [(int(j - i), int((j + i) // 2)) for i, j in pairwise(ink) if j - i >= 5]
+    if len(gaps) < 2:
+        return None
+    x, y = sorted(pos for _, pos in sorted(gaps, reverse=True)[:2])
+    if not (4 <= x <= w * 0.32 and 0.42 * w <= y <= w * 0.82):
+        return None
+    boxes = [(0, 0, x, h), (x, 0, y, h), (y, 0, w, h)]
+    bold = cv2.erode(patch, np.ones((1, 2), np.uint8))
+    parts = reader.read(bold, boxes)
+    if len(parts) != 3 or min(score for _, score in parts) < 0.9:
+        return None
+    day, month, clock = (word for word, _ in parts)
+    if not day.isdecimal() or not month.isalpha():
+        return None
+    value = f"{day} {month} {clock}"
+    if not release(value):
+        return None
+    return value, min(score for _, score in parts)
 
 
 def dates(gray, nodes, stage, primary, secondary):
@@ -49,6 +85,10 @@ def dates(gray, nodes, stage, primary, secondary):
     for (m, word, conf), (visual, score) in zip(uncertain, reread, strict=True):
         if score >= 0.9 and confirms(visual, release(word)):
             fixed[m] = replace(m, text=word, conf=min(score, conf))
+            continue
+        pieces = calendar_pieces(gray[m.y : m.b, m.x : m.r], primary)
+        if pieces is not None and release(pieces[0]) == release(word):
+            fixed[m] = replace(m, text=word, conf=min(conf, pieces[1]))
     return [fixed.get(m, m) for m in nodes]
 
 
