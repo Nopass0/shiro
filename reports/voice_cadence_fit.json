@@ -1,0 +1,308 @@
+{
+  "source": "44069a7bec1383d13f0e3549b41d104f5b9a0f48f3d1a4f0a5e70b922e5196a5",
+  "manifest": "f9f87a540ad07e39571c13fb424c3adce4787fccac022077860ba7fa82f71b4f",
+  "readout_tracks": "c0db47617d306e67b83c030c830418d580387bd8c7c198937dad91d19726e6d8",
+  "reference_tracks": "d44d165baae7416549af4733ce0e34ac2a1fc76498179b9eaf52dd44758cddca",
+  "seed": 948823,
+  "source_utterances": {
+    "direct": 161,
+    "train": 6102,
+    "valid": 764
+  },
+  "columns": [
+    "relative pitch in semitones",
+    "relative level in dB"
+  ],
+  "aligned_step_ms": 21.333333333333332,
+  "iterations": 8,
+  "huber": [
+    1.6,
+    2.5
+  ],
+  "ridge": 600,
+  "matrix_shape": [
+    30,
+    2
+  ],
+  "max_abs_difference_installed": 0.0,
+  "splits": {
+    "train": {
+      "all": {
+        "samples": 27838,
+        "phrases": 3394,
+        "original_mae": [
+          2.24906,
+          3.08016
+        ],
+        "linear_mae": [
+          2.05279,
+          2.57771
+        ],
+        "limited_mae": [
+          2.15766,
+          3.01525
+        ]
+      },
+      "low": {
+        "samples": 10707,
+        "phrases": 2583,
+        "original_mae": [
+          2.13193,
+          3.46707
+        ],
+        "linear_mae": [
+          1.88004,
+          2.59439
+        ],
+        "limited_mae": [
+          1.98072,
+          3.32869
+        ]
+      },
+      "high": {
+        "samples": 5204,
+        "phrases": 1418,
+        "original_mae": [
+          2.1254,
+          2.53705
+        ],
+        "linear_mae": [
+          2.08594,
+          2.43715
+        ],
+        "limited_mae": [
+          2.11985,
+          2.5331
+        ]
+      },
+      "last_10": {
+        "samples": 3464,
+        "phrases": 1321,
+        "original_mae": [
+          2.23903,
+          3.9937
+        ],
+        "linear_mae": [
+          2.1816,
+          2.76611
+        ],
+        "limited_mae": [
+          2.26205,
+          3.88513
+        ]
+      },
+      "gated": {
+        "samples": 16187,
+        "phrases": 1950,
+        "original_mae": [
+          2.17764,
+          3.15602
+        ],
+        "linear_mae": [
+          1.91974,
+          2.549
+        ],
+        "limited_mae": [
+          2.02046,
+          3.0444
+        ]
+      }
+    },
+    "valid": {
+      "all": {
+        "samples": 3618,
+        "phrases": 438,
+        "original_mae": [
+          2.43398,
+          3.36365
+        ],
+        "linear_mae": [
+          2.28305,
+          2.73898
+        ],
+        "limited_mae": [
+          2.33341,
+          3.29224
+        ]
+      },
+      "low": {
+        "samples": 1370,
+        "phrases": 333,
+        "original_mae": [
+          2.39113,
+          3.98346
+        ],
+        "linear_mae": [
+          2.19062,
+          2.81412
+        ],
+        "limited_mae": [
+          2.24821,
+          3.83062
+        ]
+      },
+      "high": {
+        "samples": 728,
+        "phrases": 200,
+        "original_mae": [
+          2.24048,
+          2.57293
+        ],
+        "linear_mae": [
+          2.23717,
+          2.38523
+        ],
+        "limited_mae": [
+          2.23755,
+          2.57032
+        ]
+      },
+      "last_10": {
+        "samples": 500,
+        "phrases": 177,
+        "original_mae": [
+          2.56519,
+          4.50326
+        ],
+        "linear_mae": [
+          2.55627,
+          3.16998
+        ],
+        "limited_mae": [
+          2.64573,
+          4.40652
+        ]
+      },
+      "gated": {
+        "samples": 2020,
+        "phrases": 235,
+        "original_mae": [
+          2.49882,
+          3.50402
+        ],
+        "linear_mae": [
+          2.25184,
+          2.71044
+        ],
+        "limited_mae": [
+          2.31868,
+          3.37612
+        ]
+      },
+      "unseen_by_base": {
+        "samples": 3618,
+        "phrases": 438,
+        "original_mae": [
+          2.43398,
+          3.36365
+        ],
+        "linear_mae": [
+          2.28305,
+          2.73898
+        ],
+        "limited_mae": [
+          2.33341,
+          3.29224
+        ]
+      }
+    },
+    "direct": {
+      "all": {
+        "samples": 1057,
+        "phrases": 122,
+        "original_mae": [
+          2.53621,
+          2.99037
+        ],
+        "linear_mae": [
+          2.07095,
+          2.45572
+        ],
+        "limited_mae": [
+          2.15318,
+          2.90003
+        ]
+      },
+      "low": {
+        "samples": 499,
+        "phrases": 101,
+        "original_mae": [
+          2.35256,
+          3.35432
+        ],
+        "linear_mae": [
+          1.73046,
+          2.40233
+        ],
+        "limited_mae": [
+          1.73983,
+          3.19714
+        ]
+      },
+      "high": {
+        "samples": 118,
+        "phrases": 32,
+        "original_mae": [
+          3.86878,
+          2.14386
+        ],
+        "linear_mae": [
+          3.64498,
+          2.22029
+        ],
+        "limited_mae": [
+          3.86718,
+          2.14066
+        ]
+      },
+      "last_10": {
+        "samples": 111,
+        "phrases": 53,
+        "original_mae": [
+          2.7337,
+          4.29277
+        ],
+        "linear_mae": [
+          2.34845,
+          2.59175
+        ],
+        "limited_mae": [
+          2.2685,
+          4.12238
+        ]
+      },
+      "gated": {
+        "samples": 786,
+        "phrases": 89,
+        "original_mae": [
+          2.32892,
+          3.11925
+        ],
+        "linear_mae": [
+          1.77613,
+          2.47978
+        ],
+        "limited_mae": [
+          1.81383,
+          2.99777
+        ]
+      },
+      "unseen_by_base": {
+        "samples": 74,
+        "phrases": 10,
+        "original_mae": [
+          4.17669,
+          3.74408
+        ],
+        "linear_mae": [
+          3.47848,
+          3.22181
+        ],
+        "limited_mae": [
+          3.59173,
+          3.67557
+        ]
+      }
+    }
+  }
+}

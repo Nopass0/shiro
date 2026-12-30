@@ -8,6 +8,7 @@ import operator
 import numpy as np
 
 from . import (
+    mel_cadence,
     mel_coda,
     mel_emphasis,
     mel_final,
@@ -279,6 +280,22 @@ class StreamingSynth(Synth):
             reactions = self.settings.get("reactions")
             cue = self.settings.get("cue")
             spoken_cue = False
+            cadence = (
+                self.settings.get("cadence")
+                if clusters is not None
+                and clusters.source == mel_emphasis.SOURCE
+                and not self.settings.get("marked")
+                and not self.settings.get("entering")
+                and not self.settings.get("final_clock")
+                and not self.settings.get("breaths")
+                and not following
+                and links is None
+                and cue is None
+                and number is None
+                and "?" not in plain
+                and plain.endswith((".", "!"))
+                else None
+            )
             if connected:
                 spans = name_duration(text, spans)
                 spans = syllables(text, spans, self.settings["rate"])
@@ -320,6 +337,8 @@ class StreamingSynth(Synth):
                 spans = mel_emphasis.timing(
                     style, plain, hints, spans, self.settings["rate"]
                 )
+            if cadence == "speech" and form is None and coda is None:
+                spans = mel_cadence.timing(plain, hints, spans, self.settings["rate"])
         n = int(spans.sum())
         if n < 2 or n > 2048:
             raise ValueError("bad duration")
@@ -377,6 +396,19 @@ class StreamingSynth(Synth):
                     prior,
                     incoming=self.settings.get("link_incoming", False),
                     outgoing=self.settings.get("link_outgoing", False),
+                )
+            if cadence:
+                if stop():
+                    return None
+                cond, prior = mel_cadence.adjust(
+                    cadence,
+                    dialogue,
+                    plain,
+                    hints,
+                    spans,
+                    cond,
+                    prior,
+                    protect_end=form is not None or coda is not None,
                 )
             pause = (
                 dialogue.pause(plain, spans, style)

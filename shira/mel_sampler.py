@@ -129,6 +129,7 @@ class DesktopVoice:
         numbers=True,
         pacing=False,
         final_clock=False,
+        cadence=False,
     ):
         front = ArticulatedFront if articulation else RussianFront
         self.front = front(base / "accent.bin")
@@ -160,9 +161,12 @@ class DesktopVoice:
         self.breaths = bool(breaths)
         self.connected = bool(connected)
         self.links = bool(links)
-        if pacing not in (False, True, "joins"):
-            raise ValueError("expected pacing=False, True or 'joins'")
+        if pacing not in (False, True, "joins", "phrase"):
+            raise ValueError("expected pacing=False, True, 'joins' or 'phrase'")
         self.pacing = pacing
+        if cadence not in (False, "attack", "contour", "speech"):
+            raise ValueError("expected cadence=False, 'attack', 'contour' or 'speech'")
+        self.cadence = cadence
         if final_clock not in (False, True, "compressed"):
             raise ValueError("expected final_clock=False, True or 'compressed'")
         self.final_clock = final_clock
@@ -320,7 +324,8 @@ class DesktopVoice:
             word_release=self.word_release,
             clusters=self.clusters,
             pacing=self.boundaries if self.pacing else None,
-            joins=self.pacing == "joins",
+            joins="phrase" if self.pacing == "phrase" else self.pacing == "joins",
+            cadence=self.cadence,
             final_clock=self.final_clock,
             questions=(
                 self.questions

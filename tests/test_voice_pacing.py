@@ -59,6 +59,30 @@ def test_retain_a_brief_rest_during_narrow_prepositional_join():
     np.testing.assert_array_equal(rows, np.r_[0 : start + 2, start + 12 : n])
 
 
+def test_deep_nonpreposition_pause_with_supported_left_context():
+    t = "вижу|такое предложение."
+    rows, n, start = candidate(t, 4, joins="phrase", width=12, quiet=10)
+    assert len(rows) == n - 8
+    np.testing.assert_array_equal(rows, np.r_[0 : start + 2, start + 10 : n])
+    assert candidate(t, 4, joins=True, width=12, quiet=10)[0] is None
+
+
+@pytest.mark.parametrize(
+    "text,options",
+    [
+        ("вижу|интересное слово.", {}),
+        ("вижу|если хочу.", {}),
+        ("вижу,|такое бывает.", {}),
+        ("вижу|новый ключ.", {"level": -39}),
+        ("вижу|новый ключ.", {"logit": -0.5}),
+        ("вижу|свою ладью.", {"quiet": 9}),
+        ("короткий|промежуток.", {}),
+    ],
+)
+def test_phrase_join_requires_a_deep_sustained_lull(text, options):
+    assert candidate(text, text.index("|"), joins="phrase", **options)[0] is None
+
+
 @pytest.mark.parametrize(
     "text, options",
     [
@@ -149,7 +173,7 @@ def test_identical_noise_and_stream_across_odd_skip_at_block_boundary(
     not Path("runs/mel90-base/mel/flow.onnx").is_file(),
     reason="optional local speech graphs",
 )
-@pytest.mark.parametrize("pacing", [True, "joins"])
+@pytest.mark.parametrize("pacing", [True, "joins", "phrase"])
 def test_client_never_keeps_timeline_after_cancellation(tmp_path, pacing):
     from shira.mel_sampler import DesktopVoice
 

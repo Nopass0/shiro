@@ -134,10 +134,19 @@ class Intro:
     cut: int
     mel: np.ndarray
     attack: int
+    # For a spoken «ой» the decoder contributes a short breath only.
+    # The word and its pause still live on the original flow timeline.
+    spoken_edge: int | None = None
 
     @property
     def shift(self):
         return len(self.mel) - self.cut
+
+    @property
+    def speech_boundary(self):
+        if self.spoken_edge is not None:
+            return self.spoken_edge + self.shift
+        return len(self.mel)
 
     def soften(self, mel, pos):
         """Short attack trim on speech, independent of the render block size."""
@@ -249,7 +258,7 @@ class Reactions:
             size = max(4, round(0.25 * length))
             breath = y[2:size].copy() - np.float32(4 * SIZE)
             breath[-1] = np.minimum(breath[-1], p[2])
-            return Intro(2, np.clip(breath, -11.625, 5.375), 12)
+            return Intro(2, np.clip(breath, -11.625, 5.375), 12, mid)
         gap = max(0, (2 if match[2] == "," else 5) - (body - cut) // 3)
         if gap:
             bridge = np.linspace(y[-1], p[cut], gap + 2)[1:-1]

@@ -82,6 +82,8 @@ def test_spoken_opening_interruption_and_small_chunks():
     c, old = test_case(initial=0, fluent=False)
     assert np.max(np.abs(a - b)) <= 2
     assert brief.cut == 2 < old.cut
+    assert len(brief.mel) < brief.speech_boundary
+    assert old.speech_boundary == len(old.mel)
     assert 4 <= len(brief.mel) < len(old.mel)
     assert np.max(np.abs(a)) < 32000 and np.max(np.abs(c)) < 32000
     d, none = test_case(initial=0, fluent=False, cue=False)

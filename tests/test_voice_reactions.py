@@ -98,6 +98,9 @@ def test_decoder_clock_and_warp_bounds():
 
 def test_intro_length_and_attack_independent_of_chunks():
     i = Intro(20, np.zeros((24, 100), "f"), 52)
+    assert i.speech_boundary == 24
+    spoken = Intro(2, np.zeros((9, 100), "f"), 12, 31)
+    assert spoken.speech_boundary == 38
     assert i.shift == 4
     x = np.full((90, 100), -2, "f")
     y = x.copy()
