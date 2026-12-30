@@ -1,0 +1,78 @@
+{
+  "os": "Windows Server 2025",
+  "source": "af2efa7a2744847a49b6cf294fa2aac586eadb69",
+  "run": 52670469170,
+  "job": 163000267209,
+  "artifact": 18207362857,
+  "archive_sha256": "25348bcb0a588d0cf4c3f3add474e6c743ac83a81d159fa0fcd47ccdc5dded67",
+  "scope": "Два воспроизведения одного WAV dev, тестовая папка, шесть кнопок нажимает стенд. Записи человека и отправки нет.",
+  "transport": "Win32 WM_PRINTCLIENT",
+  "duration_ms": 17798,
+  "frames": 13,
+  "frame_digest": "38150c32e4ea7c57a48059c3c1b5122f0a8168cb85257275a827f4d14d63050f",
+  "clicks": 6,
+  "captures": 2,
+  "recognized": "письмо база свель оплату и сумму",
+  "offer": {
+    "name": "База.eml",
+    "query": "Сверь оплату и сумму",
+    "heard": "свель",
+    "proposed": "сверь",
+    "confirmed": false
+  },
+  "audio": [
+    {
+      "wav": "fix-57.wav",
+      "sha256": "3ec0e913ff45990b0467d14ff4c2c4da38868fcf1e6daabcddd67bc228a0774c",
+      "text": "письмо база свель оплату и сумму",
+      "voiced_segments": 1,
+      "partials": 8,
+      "pcm_duration_ms": 2347,
+      "startup_ms": 3243,
+      "sent_ms": 3744,
+      "skew_p95_ms": 0,
+      "skew_max_ms": 0,
+      "events_sound": 6,
+      "last_heard_ms": 2955,
+      "plan_ms": 2958,
+      "after_last_heard_ms": 3,
+      "after_pcm_ms": 355
+    },
+    {
+      "wav": "fix-57.wav",
+      "sha256": "3ec0e913ff45990b0467d14ff4c2c4da38868fcf1e6daabcddd67bc228a0774c",
+      "text": "письмо база свель оплату и сумму",
+      "voiced_segments": 1,
+      "partials": 7,
+      "pcm_duration_ms": 2347,
+      "startup_ms": 0,
+      "sent_ms": 3744,
+      "skew_p95_ms": 0,
+      "skew_max_ms": 0,
+      "events_sound": 8,
+      "last_heard_ms": 2963,
+      "plan_ms": 2965,
+      "after_last_heard_ms": 2,
+      "after_pcm_ms": 362
+    }
+  ],
+  "product": {
+    "columns": [
+      [
+        "Оплата, ₽",
+        "1 208,10",
+        "1 208,10",
+        "0,00"
+      ],
+      [
+        "Сумма, ₽",
+        "3 000,00",
+        "2 890,00",
+        "−110,00"
+      ]
+    ],
+    "file": "Сверка.xlsx",
+    "sha256": "6c8dcad3263fc8ee55017b92cedfec9bcf67b19db5b6e3a42ff896fcaf092e1d",
+    "originals_unchanged": 5
+  }
+}
