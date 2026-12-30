@@ -140,11 +140,7 @@ impl Dictation {
                 if key(ui, "Отменить диктовку", false) {
                     self.cancel();
                 }
-                ui.label(text(
-                    "Скажи «Выбери таблицу Смена и сверь выручку»",
-                    13.,
-                    MINT,
-                ));
+                ui.label(text("Скажи «Таблица Смена, проверь выручку»", 13., MINT));
                 ui.ctx().request_repaint_after(Duration::from_millis(400));
             } else if selected.is_some() || !filter.is_empty() || !query.is_empty() {
                 if key(ui, "Очистить выбор", false) {
@@ -177,7 +173,7 @@ impl Dictation {
                 } else if self.generation.is_none() {
                     "Для диктовки включи микрофон. Можно выбрать вручную."
                 } else {
-                    "Одна команда. Скажи «Выбери письмо Отчёт и сверь возвраты»."
+                    "Скажи «Письмо Отчёт, проверь возвраты»."
                 };
                 ui.label(text(
                     description,
@@ -189,100 +185,8 @@ impl Dictation {
     }
 }
 
-fn normal(s: &str) -> String {
-    s.to_lowercase().replace('ё', "е")
-}
-
-fn suggestion<'a>(
-    body: &str,
-    names: impl Iterator<Item = &'a str>,
-) -> Result<(usize, String), &'static str> {
-    if body.len() > 512
-        || !body.chars().all(|c| {
-            c == ' '
-                || c.is_ascii_digit()
-                || c.is_ascii_alphabetic()
-                || matches!(c,'а'..='я'|'А'..='Я'|'ё'|'Ё')
-        })
-    {
-        return Err(AGAIN);
-    }
-    let line = normal(body);
-    let words = line.split_whitespace().collect::<Vec<_>>();
-    let ["выбери", kind @ ("таблицу" | "письмо"), rest @ ..] = words.as_slice()
-    else {
-        return Err(AGAIN);
-    };
-    let Some(end) = rest
-        .iter()
-        .position(|w| matches!(*w, "сверь" | "проверь" | "пересчитай"))
-    else {
-        return Err(AGAIN);
-    };
-    let title = rest[..end]
-        .strip_suffix(&["и"])
-        .unwrap_or(&rest[..end])
-        .join(" ");
-    let full_title = rest[..end].join(" ");
-    if title.is_empty() || title.chars().count() > 80 {
-        return Err(AGAIN);
-    }
-    // Отдельные названия показателей. Остальные условия и единицы
-    // можно набрать вручную. Никаких правок «похожего» слова.
-    let fields = &rest[end + 1..];
-    if fields.is_empty()
-        || fields.len() > 9
-        || fields.len() % 2 == 0
-        || fields.iter().enumerate().any(|(i, w)| {
-            if i % 2 == 1 {
-                *w != "и"
-            } else {
-                !matches!(
-                    *w,
-                    "поставки"
-                        | "заказы"
-                        | "выручку"
-                        | "возвраты"
-                        | "расход"
-                        | "расходы"
-                        | "приход"
-                        | "доход"
-                        | "доходы"
-                        | "итоги"
-                        | "объем"
-                        | "счета"
-                        | "оплату"
-                        | "сумму"
-                        | "количество"
-                        | "остатки"
-                        | "продажи"
-                        | "платежи"
-                        | "скидки"
-                        | "заявки"
-                        | "доставку"
-                ) || fields[..i].contains(w)
-            }
-        })
-    {
-        return Err(AGAIN);
-    }
-    let mut hits = names.enumerate().filter_map(|(i, name)| {
-        let (stem, ext) = name.rsplit_once('.')?;
-        let extension = ext.to_ascii_lowercase();
-        let allowed = match *kind {
-            "таблицу" => matches!(extension.as_str(), "csv" | "xlsx"),
-            "письмо" => extension == "eml",
-            _ => false,
-        };
-        let spoken = normal(stem);
-        (allowed && (spoken == title || spoken == full_title)).then_some(i)
-    });
-    let index = hits.next().ok_or(AMBIGUOUS)?;
-    if hits.next().is_some() {
-        return Err(AMBIGUOUS);
-    }
-    Ok((index, format!("Сверь {}", fields.join(" "))))
-}
+mod parse;
+use parse::suggestion;
 
 #[cfg(test)]
 #[path = "../../../../tests/deskwork/folder_voice.rs"]

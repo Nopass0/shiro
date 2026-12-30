@@ -1,0 +1,509 @@
+{
+  "fixture": "796424b",
+  "asr": "T-One",
+  "source": "cl15 synthetic speech, single CPU core, T-One local VAD+ASR. No recording or file actions.",
+  "concatenated_pcm_digests_sha256": "997a5a91ae0b545a6be410d5f9a376420e6b4ee7b441118b5b18ba19d91705e1",
+  "pairs": 64,
+  "comparison": {
+    "full": {
+      "control_baseline": {
+        "correct": 32,
+        "wrong": 0,
+        "clarified": 0,
+        "blocked": 32,
+        "false_proposal": 0
+      },
+      "control_extended": {
+        "correct": 32,
+        "wrong": 0,
+        "clarified": 0,
+        "blocked": 32,
+        "false_proposal": 0
+      },
+      "sound_baseline": {
+        "correct": 14,
+        "wrong": 1,
+        "clarified": 17,
+        "blocked": 32,
+        "false_proposal": 0
+      },
+      "sound_extended": {
+        "correct": 14,
+        "wrong": 1,
+        "clarified": 17,
+        "blocked": 32,
+        "false_proposal": 0
+      },
+      "admitted_turns": 64,
+      "exact_transcripts": 27,
+      "median_duration_ms": 3104.0,
+      "median_asr_cpu_ms": 1280.4,
+      "voice_modes": {
+        "calm": 16,
+        "neutral": 16,
+        "playful": 16,
+        "focused": 16
+      }
+    },
+    "short": {
+      "control_baseline": {
+        "correct": 0,
+        "wrong": 0,
+        "clarified": 32,
+        "blocked": 32,
+        "false_proposal": 0
+      },
+      "control_extended": {
+        "correct": 32,
+        "wrong": 0,
+        "clarified": 0,
+        "blocked": 32,
+        "false_proposal": 0
+      },
+      "sound_baseline": {
+        "correct": 0,
+        "wrong": 0,
+        "clarified": 32,
+        "blocked": 32,
+        "false_proposal": 0
+      },
+      "sound_extended": {
+        "correct": 19,
+        "wrong": 0,
+        "clarified": 13,
+        "blocked": 32,
+        "false_proposal": 0
+      },
+      "admitted_turns": 64,
+      "exact_transcripts": 41,
+      "median_duration_ms": 2490.5,
+      "median_asr_cpu_ms": 986.97,
+      "voice_modes": {
+        "calm": 16,
+        "neutral": 16,
+        "playful": 16,
+        "focused": 16
+      }
+    }
+  },
+  "paired_valid": {
+    "both": 11,
+    "full_only": 3,
+    "short_only": 8,
+    "neither": 10
+  },
+  "paired_sign_two_sided": 0.226562,
+  "median_speech_saved_ms": 587.0,
+  "changed_proposals_for_identical_transcripts": [
+    [
+      0,
+      "short",
+      "correct"
+    ],
+    [
+      1,
+      "short",
+      "correct"
+    ],
+    [
+      2,
+      "short",
+      "correct"
+    ],
+    [
+      3,
+      "short",
+      "correct"
+    ],
+    [
+      4,
+      "short",
+      "correct"
+    ],
+    [
+      5,
+      "short",
+      "correct"
+    ],
+    [
+      7,
+      "short",
+      "correct"
+    ],
+    [
+      13,
+      "short",
+      "correct"
+    ],
+    [
+      15,
+      "short",
+      "correct"
+    ],
+    [
+      16,
+      "short",
+      "correct"
+    ],
+    [
+      17,
+      "short",
+      "correct"
+    ],
+    [
+      18,
+      "short",
+      "correct"
+    ],
+    [
+      19,
+      "short",
+      "correct"
+    ],
+    [
+      20,
+      "short",
+      "correct"
+    ],
+    [
+      21,
+      "short",
+      "correct"
+    ],
+    [
+      22,
+      "short",
+      "correct"
+    ],
+    [
+      28,
+      "short",
+      "correct"
+    ],
+    [
+      30,
+      "short",
+      "correct"
+    ],
+    [
+      31,
+      "short",
+      "correct"
+    ]
+  ],
+  "extended_misses": [
+    {
+      "index": 0,
+      "variant": "full",
+      "source": "Выбери таблицу Восток и проверь доход.",
+      "heard": [
+        "выбери таблицу восток и проверь доходы"
+      ],
+      "proposal": [
+        "Восток.csv",
+        "Сверь доходы"
+      ],
+      "outcome": "wrong"
+    },
+    {
+      "index": 1,
+      "variant": "full",
+      "source": "Выбери письмо Утро и проверь возвраты.",
+      "heard": [
+        "выбили письмо утро и проверь возвраты"
+      ],
+      "proposal": null,
+      "outcome": "clarified"
+    },
+    {
+      "index": 4,
+      "variant": "full",
+      "source": "Выбери таблицу Парус и пересчитай платежи.",
+      "heard": [
+        "выбели таблицу парус и пересчитай платежи"
+      ],
+      "proposal": null,
+      "outcome": "clarified"
+    },
+    {
+      "index": 6,
+      "variant": "full",
+      "source": "Выбери письмо Река и пересчитай количество.",
+      "heard": [
+        "выбери письмо лик и пересчитай количество"
+      ],
+      "proposal": null,
+      "outcome": "clarified"
+    },
+    {
+      "index": 7,
+      "variant": "full",
+      "source": "Выбери письмо Море и пересчитай скидки.",
+      "heard": [
+        "выбери письмо морри и пересчитай скидки"
+      ],
+      "proposal": null,
+      "outcome": "clarified"
+    },
+    {
+      "index": 8,
+      "variant": "full",
+      "source": "Выбери письмо Поле и сверь объём.",
+      "heard": [
+        "выбили письмо поле и свей аблео"
+      ],
+      "proposal": null,
+      "outcome": "clarified"
+    },
+    {
+      "index": 10,
+      "variant": "full",
+      "source": "Выбери письмо Мост и сверь расходы.",
+      "heard": [
+        "выбери письмо масс и свель расходов"
+      ],
+      "proposal": null,
+      "outcome": "clarified"
+    },
+    {
+      "index": 11,
+      "variant": "full",
+      "source": "Выбери таблицу Берег и сверь оплату.",
+      "heard": [
+        "выбери таблицу берег и свель оплату"
+      ],
+      "proposal": null,
+      "outcome": "clarified"
+    },
+    {
+      "index": 12,
+      "variant": "full",
+      "source": "Выбери таблицу Маяк и проверь заказы и выручку.",
+      "heard": [
+        "выбили таблицу маяк и проверь заказы и выружку"
+      ],
+      "proposal": null,
+      "outcome": "clarified"
+    },
+    {
+      "index": 14,
+      "variant": "full",
+      "source": "Выбери таблицу Контур и проверь поставки и остатки.",
+      "heard": [
+        "выбери таблицу контур и проверь поставки и оставьте"
+      ],
+      "proposal": null,
+      "outcome": "clarified"
+    },
+    {
+      "index": 15,
+      "variant": "full",
+      "source": "Выбери письмо Росток и проверь платежи и счета.",
+      "heard": [
+        "выбили письмо росток и проверь платежи и счета"
+      ],
+      "proposal": null,
+      "outcome": "clarified"
+    },
+    {
+      "index": 17,
+      "variant": "full",
+      "source": "Выбери таблицу Пятый отдел и проверь итоги.",
+      "heard": [
+        "выбили таблицу пятый отдел и проверьь итоги"
+      ],
+      "proposal": null,
+      "outcome": "clarified"
+    },
+    {
+      "index": 24,
+      "variant": "full",
+      "source": "Выбери таблицу Июнь и сверь сумму.",
+      "heard": [
+        "выбери таблицу июнь и сверьсумому"
+      ],
+      "proposal": null,
+      "outcome": "clarified"
+    },
+    {
+      "index": 25,
+      "variant": "full",
+      "source": "Выбери письмо Сосна и сверь доходы.",
+      "heard": [
+        "выбери письмо со сна и с вильдоходы"
+      ],
+      "proposal": null,
+      "outcome": "clarified"
+    },
+    {
+      "index": 26,
+      "variant": "full",
+      "source": "Выбери таблицу Свет и сверь заявки.",
+      "heard": [
+        "выбери таблицу свет и свиль заявки"
+      ],
+      "proposal": null,
+      "outcome": "clarified"
+    },
+    {
+      "index": 27,
+      "variant": "full",
+      "source": "Выбери письмо Мир и сверь продажи.",
+      "heard": [
+        "выбили письмо мир и сверь продажи"
+      ],
+      "proposal": null,
+      "outcome": "clarified"
+    },
+    {
+      "index": 28,
+      "variant": "full",
+      "source": "Выбери письмо План и проверь счета.",
+      "heard": [
+        "выбили письмо план и проверь счета"
+      ],
+      "proposal": null,
+      "outcome": "clarified"
+    },
+    {
+      "index": 30,
+      "variant": "full",
+      "source": "Выбери письмо Грузы и проверь остатки.",
+      "heard": [
+        "выбили письмо грузы и проверь остатки"
+      ],
+      "proposal": null,
+      "outcome": "clarified"
+    },
+    {
+      "index": 6,
+      "variant": "short",
+      "source": "Письмо Река, пересчитай количество.",
+      "heard": [
+        "письмо рика пересчитай количество"
+      ],
+      "proposal": null,
+      "outcome": "clarified"
+    },
+    {
+      "index": 8,
+      "variant": "short",
+      "source": "Письмо Поле, сверь объём.",
+      "heard": [
+        "письмо поле свели объем"
+      ],
+      "proposal": null,
+      "outcome": "clarified"
+    },
+    {
+      "index": 9,
+      "variant": "short",
+      "source": "Таблица Город, сверь поставки.",
+      "heard": [
+        "таблица город свейпоставки"
+      ],
+      "proposal": null,
+      "outcome": "clarified"
+    },
+    {
+      "index": 10,
+      "variant": "short",
+      "source": "Письмо Мост, сверь расходы.",
+      "heard": [
+        "письмо све расходы"
+      ],
+      "proposal": null,
+      "outcome": "clarified"
+    },
+    {
+      "index": 11,
+      "variant": "short",
+      "source": "Таблица Берег, сверь оплату.",
+      "heard": [
+        "таблица берег свей оплату"
+      ],
+      "proposal": null,
+      "outcome": "clarified"
+    },
+    {
+      "index": 12,
+      "variant": "short",
+      "source": "Таблица Маяк, проверь заказы и выручку.",
+      "heard": [
+        "таблица моя как проверь заказы и выружку"
+      ],
+      "proposal": null,
+      "outcome": "clarified"
+    },
+    {
+      "index": 14,
+      "variant": "short",
+      "source": "Таблица Контур, проверь поставки и остатки.",
+      "heard": [
+        "таблица контур проверь поставки и оставьте"
+      ],
+      "proposal": null,
+      "outcome": "clarified"
+    },
+    {
+      "index": 23,
+      "variant": "short",
+      "source": "Таблица Белая ночь, пересчитай остатки.",
+      "heard": [
+        "таблица белая ночь пересчитай к остатке"
+      ],
+      "proposal": null,
+      "outcome": "clarified"
+    },
+    {
+      "index": 24,
+      "variant": "short",
+      "source": "Таблица Июнь, сверь сумму.",
+      "heard": [
+        "таблица июнь с вей сумму"
+      ],
+      "proposal": null,
+      "outcome": "clarified"
+    },
+    {
+      "index": 25,
+      "variant": "short",
+      "source": "Письмо Сосна, сверь доходы.",
+      "heard": [
+        "письмо сосна с весь доходы"
+      ],
+      "proposal": null,
+      "outcome": "clarified"
+    },
+    {
+      "index": 26,
+      "variant": "short",
+      "source": "Таблица Свет, сверь заявки.",
+      "heard": [
+        "таблица свет сризеэвки"
+      ],
+      "proposal": null,
+      "outcome": "clarified"
+    },
+    {
+      "index": 27,
+      "variant": "short",
+      "source": "Письмо Мир, сверь продажи.",
+      "heard": [
+        "письмо мир свель продажи"
+      ],
+      "proposal": null,
+      "outcome": "clarified"
+    },
+    {
+      "index": 29,
+      "variant": "short",
+      "source": "Таблица Сводка, проверь выручку.",
+      "heard": [
+        "таблица сводка проверь вырючку"
+      ],
+      "proposal": null,
+      "outcome": "clarified"
+    }
+  ]
+}

@@ -200,3 +200,55 @@ fn folder_voice_clears_suggested_fields_on_file_change() {
     panel.dictation.changed_source(&mut panel.query);
     assert!(panel.query.is_empty());
 }
+
+#[test]
+fn folder_voice_short_form_is_scoped_by_type_title_and_fields() {
+    let list = ["Восток.csv", "Восток.eml", "Весна.xlsx", "Мир.eml"];
+    for (phrase, file, filter) in [
+        ("Таблица Восток проверь доход", 0, "Сверь доход"),
+        ("Письмо Восток пересчитай доход", 1, "Сверь доход"),
+        (
+            "Таблица Весна сверь доход и расход",
+            2,
+            "Сверь доход и расход",
+        ),
+        ("письмо мир проверь заказы", 3, "Сверь заказы"),
+    ] {
+        assert_eq!(parse::classify(phrase, list.into_iter(), false), Err(AGAIN));
+        assert_eq!(
+            suggestion(phrase, list.into_iter()),
+            Ok((file, filter.into()))
+        );
+        assert_eq!(
+            parse::classify(phrase, list.into_iter(), true),
+            Ok((file, filter.into()))
+        );
+    }
+    for phrase in [
+        "Таблица Восток",
+        "Письмо Восток и",
+        "Таблицу Восток проверь доход",
+        "Таблица Восток не проверь доход",
+        "Таблица Востоков проверь доход",
+        "таблица весна проверь расходы и отправь письмо",
+        "письмо мир проверь заказы условно",
+        "письмо мир проверь заказы и",
+        "письмо мир свесь заказы",
+        "таблица мир проверь заказы",
+        "письмо весна проверь доход",
+        "открой письмо мир проверь заказы",
+        "выбили письмо мир проверь заказы",
+        "таблица весна проверь доход и доход",
+    ] {
+        assert!(
+            parse::classify(phrase, list.into_iter(), true).is_err(),
+            "{phrase}"
+        );
+    }
+    assert!(parse::classify(
+        "Таблица Восток проверь доход",
+        ["Восток.csv", "Восток.xlsx"].into_iter(),
+        true,
+    )
+    .is_err());
+}

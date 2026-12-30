@@ -1,0 +1,189 @@
+{
+  "scope": "Known synthetic cl15 prompts, upper bound with reference. No live command correction.",
+  "width": 48,
+  "cutoff": 10,
+  "exact_asr": 8,
+  "oracle_present": 15,
+  "samples": [
+    {
+      "sample": 1,
+      "source": "выбери таблицу смена сверь поставки и выручку",
+      "heard": "выбери таблицу смена сверь поставки и выружку",
+      "edits": 1,
+      "cl15_sha256_pcm": "04d673f52c364dfe644b8458bd11ab159f243e3f3e345ba8ced86039e2439256",
+      "oracle_rank_in_48": 25,
+      "oracle_minus_greedy": -4.489
+    },
+    {
+      "sample": 2,
+      "source": "выбери письмо отчет сверь возвраты",
+      "heard": "выбели письмо отчет свель возвраты",
+      "edits": 2,
+      "cl15_sha256_pcm": "cb4043027173f2a0f9d2eeb58dd005b693b268661313c316c6a073b03df17ff8",
+      "oracle_rank_in_48": null,
+      "oracle_minus_greedy": -8.342
+    },
+    {
+      "sample": 3,
+      "source": "выбери таблицу склад сверь доход",
+      "heard": "выбери таблицу склад весь доход",
+      "edits": 2,
+      "cl15_sha256_pcm": "75d958522d804f2aafd9e91af7471d9d3cee75ee0bdacc7904fd284f8ad332e0",
+      "oracle_rank_in_48": null,
+      "oracle_minus_greedy": -11.744
+    },
+    {
+      "sample": 4,
+      "source": "выбери таблицу заря сверь поставки",
+      "heard": "выбери таблицу заря сверь поставки",
+      "edits": 0,
+      "cl15_sha256_pcm": "22a36b9d4ecc962ecb2d5e9320fe9dfeb020cf163b1c01a7791124c45850f38f",
+      "oracle_rank_in_48": 1,
+      "oracle_minus_greedy": 0.0
+    },
+    {
+      "sample": 5,
+      "source": "выбери таблицу смена и сверь выручку",
+      "heard": "выбери таблицу смена и сверь выручку",
+      "edits": 0,
+      "cl15_sha256_pcm": "95998be89ac26d38fc88e0ae686373012b24cda779bc560f4bf7e22c744cc540",
+      "oracle_rank_in_48": 1,
+      "oracle_minus_greedy": 0.0
+    },
+    {
+      "sample": 6,
+      "source": "выбери письмо отчет и сверь возвраты",
+      "heard": "выбери письмо отчет и сверь возврата",
+      "edits": 1,
+      "cl15_sha256_pcm": "b297f266ed552f247706d4a7b62201b8175cc9e6153e3e7a2fefc8ff406c5a6b",
+      "oracle_rank_in_48": 2,
+      "oracle_minus_greedy": -2.914
+    },
+    {
+      "sample": 7,
+      "source": "выбери таблицу склад и сверь доход",
+      "heard": "выбели таблицу склад и свельдоход",
+      "edits": 3,
+      "cl15_sha256_pcm": "1f0d618a39f71300f5a75636b466b0f141c83b51c291051c423bad5adbcaeab4",
+      "oracle_rank_in_48": null,
+      "oracle_minus_greedy": -9.226
+    },
+    {
+      "sample": 8,
+      "source": "выбери таблицу заря и сверь поставки",
+      "heard": "выбери таблицу заря и сверь поставки",
+      "edits": 0,
+      "cl15_sha256_pcm": "57e27174200f5999fbe17f40756c257a17bb7f0cb9c6dd048ad13eb6025f1b7d",
+      "oracle_rank_in_48": 1,
+      "oracle_minus_greedy": 0.0
+    },
+    {
+      "sample": 9,
+      "source": "выбери письмо отчет и проверь возвраты",
+      "heard": "выбери письмо отчеп и проверь возвраты",
+      "edits": 1,
+      "cl15_sha256_pcm": "ef3a1c8b711a3cb6d3c7f8553aab576c882028dcc6e86a0f84264d99990b0faf",
+      "oracle_rank_in_48": 3,
+      "oracle_minus_greedy": -1.34
+    },
+    {
+      "sample": 10,
+      "source": "выбери письмо отчет и пересчитай возвраты",
+      "heard": "выбили письмо отчет и пересчитай возвраты",
+      "edits": 2,
+      "cl15_sha256_pcm": "e983e0649317b3d819e0b5e7e8d7e580b94243d4e7b27346015c9a9c7abeaf52",
+      "oracle_rank_in_48": 10,
+      "oracle_minus_greedy": -6.623
+    },
+    {
+      "sample": 11,
+      "source": "выбери письмо отчет проверь возвраты",
+      "heard": "выбили письмо отчет проверь возвраты",
+      "edits": 2,
+      "cl15_sha256_pcm": "6f774d1950bb1fdb7be09ebb50b31b16702356fc34adf0901774a38cbd67e9e2",
+      "oracle_rank_in_48": null,
+      "oracle_minus_greedy": -7.488
+    },
+    {
+      "sample": 12,
+      "source": "выбери таблицу склад проверь доход",
+      "heard": "выбери таблицу склад проверь доход",
+      "edits": 0,
+      "cl15_sha256_pcm": "a39bd836ef2b1e41171381d6d23264060822576e406f63d855f27ebe30adf1cc",
+      "oracle_rank_in_48": 1,
+      "oracle_minus_greedy": 0.0
+    },
+    {
+      "sample": 13,
+      "source": "выбери таблицу склад и пересчитай доход",
+      "heard": "выбери таблицу склад и пересчитай доход",
+      "edits": 0,
+      "cl15_sha256_pcm": "fa49d7b19e83ef34e2e96aaeb805357e41fa6470fb6228bfba954003e3bf0626",
+      "oracle_rank_in_48": 1,
+      "oracle_minus_greedy": 0.0
+    },
+    {
+      "sample": 14,
+      "source": "выбери таблицу смена проверь поставки и выручку",
+      "heard": "выбери таблицу смена проверь поставки и выружку",
+      "edits": 1,
+      "cl15_sha256_pcm": "ae7847eb539c540ba0af8451e2a7a0a1a82088fad4267e4fb032aaf25a481650",
+      "oracle_rank_in_48": 3,
+      "oracle_minus_greedy": -1.649
+    },
+    {
+      "sample": 15,
+      "source": "выбери письмо смена и проверь возвраты",
+      "heard": "выбери письмо смена и проверь возвраты",
+      "edits": 0,
+      "cl15_sha256_pcm": "6e4998059be43c84bd5d287789429c26efa21da8907049f781dc20793172bd78",
+      "oracle_rank_in_48": 1,
+      "oracle_minus_greedy": 0.0
+    },
+    {
+      "sample": 16,
+      "source": "выбери письмо смена и проверь счета",
+      "heard": "выбери письмо смена и проверь счета",
+      "edits": 0,
+      "cl15_sha256_pcm": "1fb5caa1d50e1cf6ef3e05627cac914e3a194d6a9d27b41e4588acb8d993778c",
+      "oracle_rank_in_48": 1,
+      "oracle_minus_greedy": 0.0
+    },
+    {
+      "sample": 17,
+      "source": "выбери письмо смена и сверь счета",
+      "heard": "выбели письмо смена и свесь счета",
+      "edits": 2,
+      "cl15_sha256_pcm": "2343d4df76cf42123218600bf457818257fa42968a594f945ad973ec8a612a69",
+      "oracle_rank_in_48": 10,
+      "oracle_minus_greedy": -1.693
+    },
+    {
+      "sample": 18,
+      "source": "выбери письмо смена и сверь оплату",
+      "heard": "выбили письмо смена и сверь оплату",
+      "edits": 2,
+      "cl15_sha256_pcm": "2bf7b136e3a7c080542a53e2623f8b1e9cc643cdf60f761da27f34532bcf7539",
+      "oracle_rank_in_48": null,
+      "oracle_minus_greedy": -9.552
+    },
+    {
+      "sample": 19,
+      "source": "выбери письмо смена проверь оплату",
+      "heard": "выбили письмо смена проверь оплату",
+      "edits": 2,
+      "cl15_sha256_pcm": "5cfa4d795705ab122b58b3ce205d1556434d023ab99a41b8a5947928a770aed2",
+      "oracle_rank_in_48": 4,
+      "oracle_minus_greedy": -1.802
+    },
+    {
+      "sample": 20,
+      "source": "выбери письмо смена и пересчитай возвраты",
+      "heard": "выбери письмо смена и пересчитай возвраты",
+      "edits": 0,
+      "cl15_sha256_pcm": "95d9321cd22a3fbc9132e19f104aefb36990f097fe52f454e4e9efa872e5f872",
+      "oracle_rank_in_48": 1,
+      "oracle_minus_greedy": 0.0
+    }
+  ]
+}
