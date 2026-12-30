@@ -1,0 +1,165 @@
+{
+  "phrase_route.npz": {
+    "start_n": 20,
+    "start_correct": 14,
+    "edit_n": 43,
+    "edit_correct": 29,
+    "other_n": 30,
+    "other_correct": 30,
+    "block_n": 10,
+    "block_correct": 10,
+    "chains": 13,
+    "chains_n": 20,
+    "all_cases": 103,
+    "p50_p95_ms": [
+      0.039,
+      0.737
+    ],
+    "errors": [
+      {
+        "session": 3,
+        "request": "Как мне предложить созвониться завтра в 13:15?",
+        "answer": "?"
+      },
+      {
+        "session": 3,
+        "request": "Исправь завтра на послезавтра",
+        "answer": "-"
+      },
+      {
+        "session": 3,
+        "request": "И время замени на 16:25",
+        "answer": "-"
+      },
+      {
+        "session": 3,
+        "request": "Мы друзья, давай неформально",
+        "answer": "-"
+      },
+      {
+        "session": 3,
+        "request": "Только время убери",
+        "answer": "-"
+      },
+      {
+        "session": 6,
+        "request": "Как бы вежливо написать, что завтра не получится прийти на занятие",
+        "answer": "?"
+      },
+      {
+        "session": 6,
+        "request": "Можешь извиниться за это?",
+        "answer": "-"
+      },
+      {
+        "session": 6,
+        "request": "А можно ещё спасибо за понимание?",
+        "answer": "-"
+      },
+      {
+        "session": 6,
+        "request": "Сократи и сделай по-дружески",
+        "answer": "-"
+      },
+      {
+        "session": 9,
+        "request": "Дай вариант ответа, подтверждаю консультацию в понедельник в 10:10",
+        "answer": "?"
+      },
+      {
+        "session": 9,
+        "request": "По времени давай в 13:35",
+        "answer": "-"
+      },
+      {
+        "session": 9,
+        "request": "Не упоминай день",
+        "answer": "-"
+      },
+      {
+        "session": 14,
+        "request": "Придумай текст напоминания о завтрашней встрече в 14 часов",
+        "answer": "?"
+      },
+      {
+        "session": 14,
+        "request": "Замени день на пятницу",
+        "answer": "-"
+      },
+      {
+        "session": 15,
+        "request": "Составь неформальный ответ в духе хорошо договорились",
+        "answer": "?"
+      },
+      {
+        "session": 15,
+        "request": "С благодарностью",
+        "answer": "-"
+      },
+      {
+        "session": 16,
+        "request": "Я уже близко, давай на пять минут",
+        "answer": "-"
+      },
+      {
+        "session": 19,
+        "request": "Составь ответ с просьбой перенести созвон на пятницу",
+        "answer": "?"
+      },
+      {
+        "session": 19,
+        "request": "Добавь время, в десять утра",
+        "answer": "-"
+      },
+      {
+        "session": 19,
+        "request": "Ладно, давай завтра",
+        "answer": "-"
+      }
+    ]
+  },
+  "phrase_context.npz": {
+    "start_n": 20,
+    "start_correct": 19,
+    "edit_n": 43,
+    "edit_correct": 39,
+    "other_n": 30,
+    "other_correct": 30,
+    "block_n": 10,
+    "block_correct": 10,
+    "chains": 18,
+    "chains_n": 20,
+    "all_cases": 103,
+    "p50_p95_ms": [
+      0.208,
+      2.809
+    ],
+    "errors": [
+      {
+        "session": 6,
+        "request": "Как бы вежливо написать, что завтра не получится прийти на занятие",
+        "answer": "?"
+      },
+      {
+        "session": 6,
+        "request": "Можешь извиниться за это?",
+        "answer": "-"
+      },
+      {
+        "session": 6,
+        "request": "А можно ещё спасибо за понимание?",
+        "answer": "-"
+      },
+      {
+        "session": 6,
+        "request": "Сократи и сделай по-дружески",
+        "answer": "-"
+      },
+      {
+        "session": 16,
+        "request": "Я уже близко, давай на пять минут",
+        "answer": "-"
+      }
+    ]
+  }
+}

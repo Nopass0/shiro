@@ -1044,6 +1044,9 @@ fn needle_progress(ui: &mut Ui, p: &Value, running: bool) {
 #[cfg(test)]
 #[path = "../tests/layout/egui.rs"]
 pub(crate) mod layout_tests;
+#[cfg(test)]
+#[path = "../tests/layout/phrases.rs"]
+mod phrase_panel;
 
 impl App {
     pub fn stop_camera(&mut self) {

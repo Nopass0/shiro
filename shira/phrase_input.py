@@ -7,6 +7,7 @@ import re
 import unicodedata
 import numpy as np
 from .grounding_time import normalize
+from .phrase_clock import spoken, absolute
 from .phrasing import ACTS, SUBJECTS, Message, Writer, WEIGHTS, checked, surface
 
 # Deliberately separate this from the computer-use action space.
@@ -18,16 +19,16 @@ EXTERNAL = re.compile(
 )
 ENVELOPE = re.compile(
     r"^(?:(?:широ|ты|а|пожалуйста|ну|можешь|можно|помоги|помогите|подскажи|мне|давай|бы|попробуй|можно ли) ){0,6}"
-    r"(?:(?:напиши|придумай|составь|набросай|подготовь|сформулируй|сочини|предложи|напишем|составить|написать|"
-    r"сформулировать|нужен|нужно|нужна|хочу|дай|покажи|набросок|сделай) "
-    r"(?:(?:мне|бы|как|коротк\w*|лаконичн\w*|вежлив\w*|небольш\w*|прост\w*|кратк\w*|"
+    r"(?:(?:напиши|придумай|придумать|составь|набросай|подготовь|сформулируй|сочини|предложи|напишем|составить|написать|"
+    r"сформулировать|помоги с|нужен|нужно|нужна|хочу|дай|покажи|набросок|сделай) "
+    r"(?:(?:мне|бы|как|одно|для меня|для чата|здесь|набросок|заготовку|коротк\w*|лаконичн\w*|вежлив\w*|небольш\w*|прост\w*|кратк\w*|"
     r"неформальн\w*|официальн\w*|дружеск\w*|делов\w*|текст|пример|вариант|черновик|"
     r"примерный|коллеге|начальнику|другу|заказчику|клиенту) ){0,5}"
     r"(?:ответ\w*|сообщени\w*|письм\w*|переписк\w*|уведомлени\w*|просьб\w*|приглашени\w*|"
-    r"напоминани\w*|отказ\w*|текст|как (?:написать|ответить)|вежливо отказать|об опоздании)"
-    r"|как (?:(?:мне|бы|лучше|вежливо|кратко|красиво|неформально|коротко|ему|ей|в письме|правильно) ){0,5}"
+    r"напоминани\w*|отказ\w*|текст|как (?:написать|ответить|известить|сообщить|попросить|поблагодарить)|вежливо отказать|об опоздании)"
+    r"|как (?:(?:мне|бы|лучше|мягко|помягче|деликатно|вежливо|кратко|красиво|неформально|коротко|ему|ей|в письме|правильно) ){0,5}"
     r"(?:написать|ответить|сказать|сформулировать|попросить|предложить|сообщить|отказаться|предупредить|объяснить)"
-    r"|ответить|ответим|черновик (?:сообщения|ответа|письма)|текст (?:письма|ответа|сообщения))\b"
+    r"|с текстом (?:ответа|сообщения|письма|напоминания)|ответить|ответим|черновик (?:сообщения|ответа|письма)|текст (?:письма|ответа|сообщения))\b"
 )
 EVIDENCE = re.compile(
     r"\b(?:встреч\w*|встрет\w*|созв\w*|позвон\w*|звон\w*|набер\w*|перезвон\w*|"
@@ -89,7 +90,7 @@ def plain(q):
     if (
         not isinstance(q, str)
         or not 1 < len(q) <= 236
-        or not re.fullmatch(r"[а-яёА-ЯЁ0-9 \t\u0301.,!?:—–-]+", q)
+        or not re.fullmatch(r"[а-яёА-ЯЁ0-9 \t\u0301.,!?:«»„“”\"—–-]+", q)
     ):
         return ""
     s = (
@@ -99,12 +100,54 @@ def plain(q):
         .replace("\u0301", "")
     )
     s = re.sub(r"(?<!\d)[:.]|[!?,—–]|[.](?!\d)", " ", s)
+    if any(c in s for c in '«»„“”"'):
+        # Quoted text should stay literal unless it's a greeting, a noun or
+        # a fixed acknowledgment being discussed rather than dictation.
+        def quoted(m):
+            v = " ".join(m[1].split())
+            return (
+                " " + v + " "
+                if (
+                    TOPIC.fullmatch(v)
+                    or v
+                    in {
+                        "здравствуйте",
+                        "привет",
+                        "ты",
+                        "вы",
+                        "спасибо",
+                        "хорошо",
+                        "договорились",
+                        "хорошо договорились",
+                    }
+                )
+                else m[0]
+            )
+
+        s = re.sub(r'[«„“"]([^«»„“”"]{1,36})[»”"]', quoted, s)
+        if any(c in s for c in '«»„“”"'):
+            return ""
     return " ".join(s.split())
 
 
 def can_start(q):
+    if not TOPIC.search(q) and not re.search(
+        r"\b(?:опозд\w*|задерж\w*|опазд\w*|запазд\w*|связи|недоступ\w*|доступен|свяж\w*|ответить позже|договорились|соглас\w*|устраива\w*|не возражаю|не против|позже|перезвон\w*|наберу|позвон\w*|автоответ|не смогу ответить)\b",
+        q,
+    ):
+        return False
     return bool(
-        q and not EXTERNAL.search(q) and ENVELOPE.match(q) and EVIDENCE.search(q)
+        q
+        and not EXTERNAL.search(q)
+        and ENVELOPE.match(q)
+        and EVIDENCE.search(q)
+        and not re.search(
+            r"\b(?:где|файлов\w*|программ\w*|сочинени\w*|происход\w*|объясн\w*|глав\w*|инструкц\w*|написан\w*|андроид\w*|мобильн\w*|компьютер\w*|вайбер\w*|польз\w*|истори\w*|социальн\w*|профил\w*|описани\w*|изображени\w*|приложен\w*|о том как|сайта|рассказывая|английск\w*|на обед|поездк\w*|длин\w*|переведи)\b",
+            q,
+        )
+        and not re.search(
+            r"\b(?:как (?:мне )?ответить на звонок|написать текст о том)\b", q
+        )
     )
 
 
@@ -160,6 +203,13 @@ def pick(candidates, text, old, *, edit, kind):
     if len(candidates) != 2 or not edit:
         raise Ambiguous(kind)
     (s1, e1, before), (s2, e2, after) = candidates
+    if after == old and before != after:
+        # "Tomorrow, not today" and "Use X, I don't need Y".
+        gap = text[e1:s2].strip()
+        if re.fullmatch(r"(?:а )?не(?: в| во| на| к)?", gap) or re.match(
+            r"\s+не (?:нуж\w*|надо|подходит)\b", text[e2:]
+        ):
+            return before
     if before != old or before == after:
         raise Ambiguous(kind)
     left, gap = text[:s1], text[e1:s2]
@@ -169,16 +219,23 @@ def pick(candidates, text, old, *, edit, kind):
     replace_from = re.search(
         r"\b(?:поменяй|замени|исправь|сдвинь|перенеси|перенесем|переделай)\b", left
     ) and re.fullmatch(r"\s*на\s*", gap)
+    if re.search(
+        r"\b(?:обобщим|вместо|теперь|напиши|переделай|выбери|лучше|замени)\b", gap
+    ) and not re.search(r"\b(?:или|и|либо)\b", gap):
+        return after
     if not (transition or replace_from):
         raise Ambiguous(kind)
     return after
 
 
 def times(text, prior, act):
-    value = normalize(text)
+    try:
+        value = spoken(text, act == LATE)
+    except ValueError as e:
+        raise Ambiguous("time") from e
     edit = prior is not None
     if re.search(
-        r"\b(?:или|либо|между|по очереди|разных|через день|следующ\w*|следом|пару|недел\w*|вчера\w*|месяц\w*|числ\w*|ближайш\w*|примерно|около|раньше|позже на|минус|плюс|полвторого|половин\w*|утром|вечером|ночью|днем|недостает)\b",
+        r"\b(?:или|либо|между|по очереди|разных|через день|следующ\w*|следом|пару (?!слов)|недел\w*|вчера\w*|месяц\w*|числ\w*|ближайш\w*|примерно|около|раньше|позже на|минус|плюс|полвторого|половин\w*|утром|вечером|ночью|днем|недостает)\b",
         value,
     ):
         raise Ambiguous("options")
@@ -248,9 +305,10 @@ def times(text, prior, act):
             ):
                 raise Ambiguous("number")
             if period:
-                if not 1 <= hh <= 12 or period == "ночи" and 5 <= hh <= 11:
-                    raise Ambiguous("time of day")
-                hh = hh % 12 + (12 if period in ("дня", "вечера") else 0)
+                try:
+                    hh = absolute(hh, period)
+                except ValueError as e:
+                    raise Ambiguous("time of day") from e
             if hh >= 24 or mm >= 60:
                 raise Ambiguous("time")
             hours.append((*h.span(), hh * 60 + mm))
@@ -301,12 +359,12 @@ def style(q, *, edit=False):
     setif(
         "brief",
         r"не сокращай|подробнее|развернут\w*|подлиннее|полный (?:текст|ответ|вариант)",
-        r"сократи\w*|коротк\w*|короче|покороче|лаконич\w*|кратк\w*|пократче|в одну строк\w*|в одну строчку",
+        r"сократи\w*|коротк\w*|короче|покороче|лаконич\w*|кратк\w*|пократче|в одну строк\w*|в одну строчку|в пару слов|ужми|ужать|сократим|в двух словах|сжато|вкратце|сокращенно|одной фразой",
     )
     setif(
         "hello",
-        r"без (?:приветстви\w*|здравствуйте|привета)|не здоровайся|убери (?:приветствие|привет|здравствуйте)|приветствие (?:не надо|убери)",
-        r"с приветствием|добав\w* приветстви\w*|поздоровайся|начни с (?:привета|здравствуйте)",
+        r"без (?:приветстви\w*|здравствуйте|привета)|не здоровайся|убери (?:приветствие|привет|здравствуйте)|приветствие (?:не надо|убери|не вставляй|лишнее|не нужно)|не нужно здороваться|не надо здороваться",
+        r"с приветствием|добав\w* приветстви\w*|поздоровайся|поздороваться|здороваться|в начало (?:здравствуйте|привет)|начни с(?:о)? (?:привета|здравствуйте|привет)|верни приветствие",
     )
     setif(
         "sorry",
@@ -316,7 +374,7 @@ def style(q, *, edit=False):
     setif(
         "thanks",
         r"(?:убери|без|не нужно) (?:спасибо|благодарност\w*)|не благодар\w*|(?:спасибо|благодарность) (?:не надо|убери)",
-        r"поблагодар\w*|(?:добав\w*|еще|плюс|и|конце) спасибо|с благодарностью|спасибо за понимание",
+        r"поблагодар\w*|(?:добав\w*|еще|плюс|и|скажи|со|конце) спасибо|с благодарностью|спасибо за понимание",
     )
     setif(
         "check",
@@ -330,6 +388,10 @@ def style(q, *, edit=False):
     ):
         raise Ambiguous("tone")
     if "не на ты а на вы" in q or "вместо на ты а на вы" in q:
+        marks["formal"] = True
+    if re.search(r"\b(?:на ты|тыкай|не надо выкать)\b", q) and "на вы" not in q:
+        marks["formal"] = False
+    if re.search(r"\b(?:на вы|выка[ейт]\w*)\b", q) and "на ты" not in q:
         marks["formal"] = True
     if not edit and "формально" in q and "неформально" in q:
         marks["formal"] = False
@@ -372,11 +434,11 @@ CUES = (
     r"задерж\w*|оп[ао]зд\w*|опозда\w*|запазд\w*|опазд\w*|буду позже|приеду позже",
     r"предл\w*|приглас\w*|приглаш\w*|позвать|устро\w*|назнач\w*|давай\w*|встретимся|созвонимся",
     r"перенест\w*|перенесем|сдвинуть|перенос(?:е|а)?|отложить",
-    r"переносит\w*|переносим|перенес(?:ли|ен\w*)|передвину\w*|откладыва\w*|сдвига\w*",
+    r"переносит\w*|переносим|перенес(?:ли|ен\w*)|передвину\w*|откладыва\w*|сдвига\w*|теперь",
     r"подтверж\w*|подтвер\w*|приду|буду на|подходит|в силе|соглас\w*",
     r"не (?:смогу|приду|получ\w*|будет|могу|подход\w*)|отказ\w*|откаж\w*|нет возможности|пропуст\w*",
     r"отмен\w*|не состоится",
-    r"пришл\w*|предостав\w*|присла\w*|отправить|скин\w*|получить|запрос\w*|выслать|попроси\w*|нужен|жду",
+    r"чтобы (?:\w+ ){0,3}прислали|пришл\w*|предостав\w*|присла\w*|отправить|скин\w*|получить|запрос\w*|выслать|попроси\w*|нужен|жду",
     r"готов\w*|подготови\w*|сделали|закончи\w*|заверш\w*",
     r"получ(?:ил\w*|ен\w*)|дош\w*|приш\w*|прислали",
     r"напом\w*|забы\w*|забуд\w*|помнить",
@@ -437,9 +499,27 @@ def clarify(kind, prior):
 
 
 def edit(q, prior):
+    # Restrict "say" in a follow-up to one noun or thanks, never an
+    # instruction aimed at somebody, an application, or a quoted value.
+    if re.fullmatch(
+        r"(?:и |просто |заранее |только |ну ){0,3}скажи (?:спасибо|[а-я]+)(?: без уточнения)?",
+        q,
+    ):
+        q = q.replace("скажи", "добавь")
+    q = re.sub(r"\b(?:напиши|укажи) что (?=на |в |во |к |через )", "исправь ", q)
+    q = re.sub(r"\b(?:уложи|умести) (?:все )?в пару слов\b", "сократи", q)
+    q = re.sub(r"\bдо одной фразы\b", "", q).strip()
     if (
         not q
         or len(q) > 106
+        or re.fullmatch(
+            r"(?:широ )?(?:привет|здравствуйте|добрый день|прощай|пока|до свидания|извини|простите|прости|спасибо|не надо|стоп|погоди|согласен)",
+            q,
+        )
+        or re.search(
+            r"\b(?:погода|солнце|гулять|домой|дождь|снег|на улице|состояние|слушай|переведи|рассказать|песн\w*|праздник\w*|фильм\w*|напоминание|сообщения|план\w*|сложно|тяжело|настроение|нравится|игра\w*|письмо|хочу|пойдем|фотографир\w*|устал\w*|отдыха\w*|напоминани\w*|таймер|напоминай|вспомин\w*|случилось)\b",
+            q,
+        )
         or EXTERNAL.search(q)
         or EDIT_IGNORE.search(q)
         or re.search(
@@ -453,6 +533,13 @@ def edit(q, prior):
         n = normalize(q)
         related = bool(
             EDIT_HEAD.match(q)
+            or (
+                len(q.split()) <= 10
+                and re.search(
+                    r"\b(?:передумал\w*|погоди|попробуем|все|лучше|сейчас будет|кстати|назначено|оно|она|ошиб\w*|перепутал\w*|неточно|уже|начало|попроси|поменяем|давай|поставить|обобщим|точнее|на самом деле|поменять|уточн\w*|поблагодари|назов\w*|ой|позже)\b",
+                    q,
+                )
+            )
             or re.search(
                 r"\b(?:время|день|дату|замени|исправь|вместо|поменяй|переделай|поправь|давай на|давай в|давай во)\b",
                 q,
@@ -463,7 +550,14 @@ def edit(q, prior):
             ident = topics(q, prior)
             if ident is not None and ident != prior.topic:
                 patch["topic"] = ident
-            patch.update(times(q, prior, prior.act))
+            if not (
+                re.search(
+                    r"\b(?:напиши|напомни|составь|покажи|скажи|установи|поставь|сообщи)\b",
+                    q,
+                )
+                and not re.search(r"\b(?:исправь|напиши (?:в|на|во|к))\b", q)
+            ):
+                patch.update(times(q, prior, prior.act))
         if not patch:
             return None
         plan = replace(prior, **patch)
@@ -496,13 +590,56 @@ class Composer:
             return None
 
     def start(self, q):
+        if not any(p.search(q) for p in CUES[1:]):
+            return None
         if DENY.search(q):
             return clarify("negative", None)
         try:
             subject = topics(q, None) or 0
             act, conf = self.classifier.predict(q)
-            if not act or conf < self.threshold or not CUES[act].search(q):
+            reliable = bool(act and CUES[act].search(q))
+            # "Чтобы прислали" is an unrealised request. Never render the
+            # bare-past interpretation "получено" in this construction.
+            purpose = bool(
+                re.search(
+                    r"\b(?:чтоб|чтобы|пусть|пускай) (?:\w+ ){0,4}(?:прислали|выслали|скинули|отправили)\b",
+                    q,
+                )
+            )
+            if purpose and ACTS[act] == "received":
                 return clarify("meaning", None)
+            if not reliable or conf < self.threshold:
+                # Some inputs are long forms of short requests. If the model
+                # already identified a plausible intent, re-encode its core.
+                if not act or conf < 0.36 or not reliable:
+                    if not any(p.search(q) for p in CUES[1:]):
+                        return None
+                    return clarify("meaning", None)
+                # Preserve the actionable portion, including role nouns and negative forms.
+                shorter = re.sub(
+                    r"^(?:широ |помоги |пожалуйста |мне |ты |можешь |подскажи |ну |а ){1,4}",
+                    "",
+                    q,
+                )
+                shorter = re.sub(
+                    r"^(?:с текстом|как написать|сделай заготовку сообщения|как мне написать|дай вариант ответа)\b",
+                    "составь сообщение",
+                    shorter,
+                )
+                shorter = re.sub(
+                    r"\b(?:на ты|дружески|по-дружески|на вы|с ним|с ней|обращение|пожалуйста|вежливо|для чата)\b",
+                    " ",
+                    shorter,
+                )
+                reduced = " ".join(shorter.split())
+                vote, prob = self.classifier.predict(reduced)
+                single = sum(bool(alt.search(q)) for alt in CUES[1:]) == 1 or (
+                    ACTS[act] == "request" and purpose
+                )
+                if (act != vote or max(prob, conf) < 0.55) and not (
+                    conf >= 0.55 and single
+                ):
+                    return clarify("meaning", None)
             name = ACTS[act]
             if name in ("late", "away", "callback", "acknowledge") and subject:
                 if (

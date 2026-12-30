@@ -1,0 +1,158 @@
+{
+  "training": 19022,
+  "development": 1549,
+  "external_available": {
+    "alpaca": 4807,
+    "held_start": 30,
+    "saiga": 590,
+    "ruqa": 8229
+  },
+  "seed": 320,
+  "method": "shira",
+  "lr": 0.004,
+  "batch": 88,
+  "weights": 23536,
+  "dev": [
+    {
+      "step": 1,
+      "loss": 2.776112,
+      "exact": 78,
+      "right": 0,
+      "wrong": 0,
+      "other": 382,
+      "n": 1549,
+      "macro": 0.0625
+    },
+    {
+      "step": 40,
+      "loss": 2.353833,
+      "exact": 382,
+      "right": 0,
+      "wrong": 0,
+      "other": 382,
+      "n": 1549,
+      "macro": 0.0625
+    },
+    {
+      "step": 80,
+      "loss": 1.836158,
+      "exact": 461,
+      "right": 0,
+      "wrong": 0,
+      "other": 382,
+      "n": 1549,
+      "macro": 0.19008
+    },
+    {
+      "step": 120,
+      "loss": 1.169576,
+      "exact": 636,
+      "right": 77,
+      "wrong": 0,
+      "other": 382,
+      "n": 1549,
+      "macro": 0.3479
+    },
+    {
+      "step": 240,
+      "loss": 0.39952,
+      "exact": 1051,
+      "right": 239,
+      "wrong": 0,
+      "other": 382,
+      "n": 1549,
+      "macro": 0.73946
+    },
+    {
+      "step": 360,
+      "loss": 0.06402,
+      "exact": 1031,
+      "right": 686,
+      "wrong": 272,
+      "other": 382,
+      "n": 1549,
+      "macro": 0.72999
+    },
+    {
+      "step": 480,
+      "loss": 0.028021,
+      "exact": 1081,
+      "right": 744,
+      "wrong": 224,
+      "other": 382,
+      "n": 1549,
+      "macro": 0.76684
+    },
+    {
+      "step": 600,
+      "loss": 0.027827,
+      "exact": 1020,
+      "right": 706,
+      "wrong": 198,
+      "other": 382,
+      "n": 1549,
+      "macro": 0.71684
+    },
+    {
+      "step": 720,
+      "loss": 0.044503,
+      "exact": 1018,
+      "right": 739,
+      "wrong": 249,
+      "other": 382,
+      "n": 1549,
+      "macro": 0.70527
+    },
+    {
+      "step": 840,
+      "loss": 0.004297,
+      "exact": 947,
+      "right": 713,
+      "wrong": 233,
+      "other": 382,
+      "n": 1549,
+      "macro": 0.64994
+    },
+    {
+      "step": 960,
+      "loss": 0.002691,
+      "exact": 1025,
+      "right": 728,
+      "wrong": 244,
+      "other": 382,
+      "n": 1549,
+      "macro": 0.72416
+    },
+    {
+      "step": 1080,
+      "loss": 0.000899,
+      "exact": 959,
+      "right": 739,
+      "wrong": 239,
+      "other": 382,
+      "n": 1549,
+      "macro": 0.66412
+    },
+    {
+      "step": 1200,
+      "loss": 0.000756,
+      "exact": 966,
+      "right": 742,
+      "wrong": 179,
+      "other": 382,
+      "n": 1549,
+      "macro": 0.67158
+    },
+    {
+      "step": 1280,
+      "loss": 0.004215,
+      "exact": 998,
+      "right": 735,
+      "wrong": 241,
+      "other": 382,
+      "n": 1549,
+      "macro": 0.69805
+    }
+  ],
+  "best": 240
+}
