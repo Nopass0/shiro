@@ -88,3 +88,29 @@ def test_clock_only_keeps_original_pairs_and_gates():
     (pair,) = compare(rows, clock_only=True)
     assert pair["p95_wins"] == 4 and not pair["safe_pairs"]
     assert not pair["meets_gate"]
+
+
+def test_mirrored_endpoint_order_and_gate():
+    from bench.beacons_pair import ENDPOINT, endpoints
+
+    rows = []
+    for block, (case, plan) in enumerate(ENDPOINT):
+        for endpoint in plan:
+            row = group()[3 * block]
+            row.update(
+                case=case,
+                mode="plain",
+                endpoint=endpoint,
+                early_stops=int(endpoint == "on"),
+                stop_ms=400 if endpoint == "on" else 700,
+            )
+            rows.append(row)
+    assert "".join(r["endpoint"][1] for r in rows) == "fnnffnnf"
+    assert endpoints(rows)["meets_gate"]
+    rows[1]["early_stops"] = 0
+    assert endpoints(rows)["meets_gate"]
+    rows[2]["stop_ms"] = 664
+    assert not endpoints(rows)["meets_gate"]
+    rows[2]["stop_ms"] = 400
+    rows[-1]["ok"] = False
+    assert not endpoints(rows)["meets_gate"]

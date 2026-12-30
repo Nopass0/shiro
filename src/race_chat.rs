@@ -15,6 +15,8 @@ pub(crate) struct Lane {
     feedback_seen: u64,
     end_note: Option<(String, Instant, u64)>,
     #[cfg(test)]
+    pub early_stop_count: u32,
+    #[cfg(test)]
     pub heard: Vec<(String, Option<u64>)>,
 }
 
@@ -116,8 +118,12 @@ impl App {
         let selected = if self.state.mic { serial } else { 0 };
         if self.state.race_chat.session_sent != selected {
             if let Some(audio) = self.engine.as_ref() {
+                let early = selected & (1 << 52) != 0;
+                #[cfg(test)]
+                let early = early && std::env::var("SHIRO_BEACON_ENDPOINT").as_deref() != Ok("off");
                 if audio.send(
-                    json!({"cmd":"race","serial":selected,"generation":self.state.generation}),
+                    json!({"cmd":"race","serial":selected,"generation":self.state.generation,
+                        "early_stop":early}),
                 ) {
                     self.state.race_chat.session_sent = selected;
                 }

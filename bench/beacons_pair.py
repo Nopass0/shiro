@@ -27,6 +27,10 @@ CLOCK = tuple(
     (mode, ("plain", "clock") if styles[0] == "plain" else ("clock", "plain"))
     for mode, styles in ORDER
 )
+ENDPOINT = tuple(
+    (mode, ("off", "on") if styles[0] == "plain" else ("on", "off"))
+    for mode, styles in ORDER
+)
 EXPECTED = {
     "mixed": [108, 103, 109, 104],
     "slow": [None, 104, 110],
@@ -76,6 +80,8 @@ def measure(folder, style):
         ],
         "reply_ms": [t.get("reply_from_offset_ms") for t in firsts],
         "stop_ms": report.get("stop_from_onset_ms"),
+        "stop_end_ms": report.get("stop_from_offset_ms"),
+        "early_stops": raw.get("summary", {}).get("early_stop_count", 0),
     }
     for name in (
         "callback_late_ms",
@@ -142,7 +148,44 @@ def compare(rows, clock_only=False):
     return pairs
 
 
-def run(exe, base, out, clock_only=False):
+def endpoints(rows):
+    """Same baseline timer + input. Allow fewer points after an earlier halt."""
+    checks = []
+    for block, (case, _) in enumerate(ENDPOINT):
+        pair = {r["endpoint"]: r for r in rows if r["block"] == block}
+        a, b = pair["off"], pair["on"]
+        assert a["case"] == b["case"] == case and a["mode"] == b["mode"] == "plain"
+        diff = None
+        if a["stop_ms"] is not None and b["stop_ms"] is not None:
+            diff = round(a["stop_ms"] - b["stop_ms"], 1)
+        stable = bool(
+            a["ok"]
+            and b["ok"]
+            and not a["early_stops"]
+            and b["early_stops"] <= 1
+            and diff is not None
+            and diff >= -50
+            and b["last_errors"] <= a["last_errors"]
+            and b["callback_late_ms"]["95"] <= max(3, a["callback_late_ms"]["95"] + 1)
+            and b["load_windows"] >= 0.94 * a["load_windows"]
+        )
+        checks.append(
+            {
+                "block": block,
+                "case": case,
+                "stable": stable,
+                "saved_ms": diff,
+                "win": bool(diff is not None and diff >= 100 and b["early_stops"] == 1),
+            }
+        )
+    return {
+        "checks": checks,
+        "meets_gate": all(c["stable"] for c in checks)
+        and sum(c["win"] for c in checks) >= 3,
+    }
+
+
+def run(exe, base, out, clock_only=False, endpoint=False):
     assert os.name == "nt" and exe.is_file() and not out.exists()
     out.parent.mkdir(exist_ok=True, parents=True)
     run_info = {"binary": digest(exe), "mic": {}, "rows": []}
@@ -151,8 +194,10 @@ def run(exe, base, out, clock_only=False):
         pin = json.loads((base / f"{mode}.json").read_text(encoding="utf8"))["hash"]
         assert pin == digest(base / f"{mode}.pcm")
         run_info["mic"][mode] = pin
-    for block, (mode, styles) in enumerate(CLOCK if clock_only else ORDER):
-        for style in styles:
+    order = ENDPOINT if endpoint else CLOCK if clock_only else ORDER
+    for block, (mode, styles) in enumerate(order):
+        for keycode in styles:
+            style = "plain" if endpoint else keycode
             path = base / mode
             # The reference run is already in staging. Never count stale data.
             for key in ("result.json", "session.wav"):
@@ -165,6 +210,8 @@ def run(exe, base, out, clock_only=False):
                 "SHIRO_BEACON_IMAGES": "0",
                 "SHIRO_BEACON_PROBE": style,
             }
+            if endpoint:
+                config["SHIRO_BEACON_ENDPOINT"] = keycode
             result = subprocess.run(
                 [
                     str(exe),
@@ -178,6 +225,8 @@ def run(exe, base, out, clock_only=False):
                 check=False,
             )
             row = measure(path, style)
+            if endpoint:
+                row["endpoint"] = keycode
             row["block"] = block
             row["ok"] = bool(
                 result.returncode == 0
@@ -201,7 +250,7 @@ def run(exe, base, out, clock_only=False):
             rows.append(row)
             out.write_text(json.dumps(run_info, indent=2) + "\n", encoding="utf8")
             print("beacons", block, mode, style, "pass", row["ok"], flush=True)
-    run_info["comparison"] = compare(rows, clock_only)
+    run_info["comparison"] = endpoints(rows) if endpoint else compare(rows, clock_only)
     out.write_text(json.dumps(run_info, indent=2) + "\n", encoding="utf8")
     if not all(r["ok"] for r in rows):
         raise RuntimeError("voice or movement checks failed under load")
@@ -211,6 +260,8 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("exe", type=Path)
     p.add_argument("out", type=Path)
-    p.add_argument("--clock-only", action="store_true")
+    group = p.add_mutually_exclusive_group()
+    group.add_argument("--clock-only", action="store_true")
+    group.add_argument("--endpoint", action="store_true")
     args = p.parse_args()
-    run(args.exe, Path("runs/beacon-audio"), args.out, args.clock_only)
+    run(args.exe, Path("runs/beacon-audio"), args.out, args.clock_only, args.endpoint)

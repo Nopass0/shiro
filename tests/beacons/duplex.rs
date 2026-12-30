@@ -183,6 +183,7 @@ fn beacon_voice_live() {
         ]));
     }
     let summary = json!({"voice_forward_turn":voice_move,"voice_takeoff_turn":voice_jump,
+        "early_stop_count":app.state.race_chat.early_stop_count,
         "stale_action":stale,"post_stop":later,"ticks":trace.len(),"halted_ms":halted,
         "lost_capture":app.sound.lost_capture.load(Acquire),
         "lost_transport":app.sound.lost_transport.load(Acquire),
@@ -221,4 +222,51 @@ fn beacon_voice_live() {
     } else {
         assert_eq!(ids, vec![108, 103, 109, 104]);
     }
+}
+
+#[test]
+fn early_stop_is_bound_to_an_open_turn_and_to_one_simulation() {
+    let (_ctx, mut app) = fixture(Page::Islands);
+    app.state.generation = 17;
+    app.sound.set_input(17);
+    app.state.mic = true;
+    app.voxel.set_race_guard(&app.sound.simulation_stop);
+    app.voxel.test_beacon_run(Rate::Slow);
+    let race = app.isolated_run();
+    assert_ne!(race & (1 << 52), 0);
+    app.state.race_chat.session_sent = race;
+    let msg = json!({"event":"race_brake","generation":17,"id":7,"race":race});
+    let guard = app.sound.simulation_stop.load(Acquire);
+    app.audio_event(msg.clone());
+    app.audio_event(json!({"event":"voicing","generation":17,"id":7}));
+    assert_eq!(app.state.race_chat.listening_session, race);
+    for (field, value) in [("generation", 16), ("id", 6), ("id", 8), ("race", 4), ("race",race+1)] {
+        let mut other = msg.clone();
+        other[field] = value.into();
+        app.audio_event(other);
+        let mut omitted = msg.clone();
+        omitted[field] = Value::Null;
+        app.audio_event(omitted);
+    }
+    app.state.pending = true;
+    app.audio_event(msg.clone());
+    app.state.pending = false;
+    app.state.mic = false;
+    app.audio_event(msg.clone());
+    app.state.mic = true;
+    app.state.closed_turn = 7;
+    app.audio_event(msg.clone());
+    app.state.closed_turn = 6;
+    app.state.race_chat.session_sent = 0;
+    app.audio_event(msg.clone());
+    app.state.race_chat.session_sent = race;
+    assert_eq!(app.sound.simulation_stop.load(Acquire), guard);
+    app.audio_event(msg.clone());
+    assert_eq!(app.voxel.active_race(), 0);
+    app.audio_event(msg);
+    assert_eq!(app.sound.simulation_stop.load(Acquire), guard+1);
+    assert_eq!(app.state.race_chat.early_stop_count, 1);
+    assert_eq!(app.state.listening_turn, 7);
+    assert_eq!(app.state.closed_turn, 6);
+    assert!(!app.state.halt.stopped());
 }

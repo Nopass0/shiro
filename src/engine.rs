@@ -981,6 +981,28 @@ impl App {
                 return;
             }
         }
+        if typ == "race_brake" {
+            // A speculative endpoint can only stop one current Beacon run.
+            // No global stop, playback cancellation, input injection or text.
+            let race = event["race"].as_u64().unwrap_or(0);
+            let turn = event["id"].as_u64().unwrap_or(0);
+            if self.state.mic
+                && event["generation"].as_u64() == Some(self.state.generation)
+                && turn > self.state.closed_turn
+                && turn == self.state.listening_turn
+                && race & (1 << 52) != 0
+                && race == self.state.race_chat.listening_session
+                && race == self.state.race_chat.session_sent
+                && race == self.isolated_run()
+            {
+                self.sound.simulation_stop.fetch_add(1, std::sync::atomic::Ordering::AcqRel);
+                #[cfg(test)]
+                {
+                    self.state.race_chat.early_stop_count += 1;
+                }
+            }
+            return;
+        }
         if let Some(token) = event["token"].as_u64() {
             if token != self.state.token {
                 return;

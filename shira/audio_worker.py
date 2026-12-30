@@ -19,6 +19,7 @@ from .events import SoundScene
 from .hearing import Listener
 from .playout import Lead, cpu_budget, voice_pools
 from .speech import Voice
+from .turn_end import BEACONS, Endpoint, quick_stop
 
 
 def decode(encoded):
@@ -45,6 +46,8 @@ class Audio:
         self.speech_sequence = 0
         self.listen_id = 0
         self.race = 0
+        self.endpoint = Endpoint()
+        self.early_stop = False
         self.support = False
         self.document = False
         self.row = False
@@ -131,7 +134,10 @@ class Audio:
                 with self.pause_lock:
                     if serial != self.race:
                         self.pause.clear()
+                        if getattr(self, "endpoint", None):
+                            self.endpoint.clear()
                     self.race = serial
+                    self.early_stop = bool(serial & BEACONS) and obj.get("early_stop") is True
                     self.pointer = 0
                     self.form = None
                     self.row = False
@@ -213,6 +219,8 @@ class Audio:
                 else:
                     lane.interrupt()
             if obj.get("source", "mic") == "mic":
+                if getattr(self, "early_stop", False) and self.race & BEACONS:
+                    self.try_endpoint()
                 self.advance_pause()
                 # Audio thread progress only. The main window never sees
                 # these packets and receives neither PCM nor user text.
@@ -307,6 +315,40 @@ class Audio:
                 self.asr.put_nowait(("reset", self.min_id, None))
             self.emit({"event": "overrun", "part": "listening"})
 
+    def try_endpoint(self):
+        job = self.endpoint.capture(self.front, self.race, self.listen_id)
+        if job is not None and self.asr.qsize() <= 1:
+            # Never evict real speech or block the capture thread.
+            try:
+                self.asr.put_nowait(job)
+            except queue.Full:
+                pass
+
+    def speculative_stop(self, dec, job):
+        _, serial, (race, generation, blocks, tail) = job
+
+        def current():
+            return (
+                generation != 0 and self.listen_id == generation
+                and self.early_stop and race & BEACONS and self.race == race == dec.race
+                and serial >= self.min_id and serial == dec.serial
+                and self.front is not None and self.front.serial == serial
+                and self.front.active and not self.front.trigger
+                and dec.net.frames == blocks and blocks in (2, 3)
+            )
+
+        with self.pause_lock:
+            if not current():
+                return
+        try:
+            stop = quick_stop(dec.net, tail)
+        except Exception:  # noqa: BLE001 - a failed optional probe must not kill the decoder
+            return
+        if stop:
+            with self.pause_lock:
+                if current():
+                    self.report({"event": "race_brake", "id": serial, "race": race})
+
     def queue_event(self, source, clip):
         if self.scene.full():
             try:
@@ -396,6 +438,9 @@ class Audio:
             if job[0] == "prime":
                 if job[2] == self.listen_id and job[1] >= self.min_id:
                     self.emit({"event": "ready", "generation": job[2]})
+                continue
+            if job[0] == "peek":
+                self.speculative_stop(dec, job)
                 continue
             dec.consume(job)
 
