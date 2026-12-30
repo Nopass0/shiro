@@ -148,12 +148,26 @@ jobs:
           python -B -u -m bench.office_unseen staging/office-unseen --visible --seed 47381927
           if ($LASTEXITCODE -ne 0) { throw 'At least one exercise failed' }
           python -B -m bench.office_unseen staging/office-unseen --verify
+          if ($LASTEXITCODE -ne 0) { throw 'Visual replay failed' }
+      - name: Repeat on an independent set of layouts and data
+        run: |
+          python -B -u -m bench.office_unseen staging/office-unseen-fresh --visible --seed 92315416
+          if ($LASTEXITCODE -ne 0) { throw 'New layouts failed' }
+          python -B -m bench.office_unseen staging/office-unseen-fresh --verify
       - name: Save synthetic material and the per-action trace
         if: always()
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         with:
           name: office-unseen
           path: staging/office-unseen/**
+          if-no-files-found: warn
+          retention-days: 5
+      - name: Save fresh layouts separately
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: office-unseen-fresh
+          path: staging/office-unseen-fresh/**
           if-no-files-found: warn
           retention-days: 5
   office_catalog:

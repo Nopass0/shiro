@@ -20,6 +20,7 @@ from integrations.office.counts import Inspect, name
 from integrations.office.digits import Digits
 from integrations.office.review import Review
 
+from .readings import RasterReader
 from .transport import digest, require
 
 FIELDS = ("Заказы", "Объём", "Сумма")
@@ -33,6 +34,7 @@ def wants(mask):
 class Form:
     def __init__(self):
         self.reader = Choice(Path("models"))
+        self.reader.address.ocr = RasterReader(self.reader.address.ocr)
         self.chars = Inspect(self.reader, Digits())
 
     def start(self, mask):
@@ -41,6 +43,7 @@ class Form:
             f for i, f in enumerate(SPOKEN) if mask & (1 << i)
         )
         self.review = Review(self.reader, command)
+        self.chars.captions = self.review.captions
 
     def see(self, frame):
         step = self.review.next(frame)

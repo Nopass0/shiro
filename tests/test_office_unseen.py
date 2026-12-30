@@ -15,6 +15,7 @@ from bench.office_unseen.products import (
     verify_products,
     write_outputs,
 )
+from bench.office_unseen.readings import vote
 from bench.office_unseen.tasks import SPEECH, TYPED
 from bench.office_unseen.transport import ORIGIN, Closed, Desk, FrameChanged, digest
 from integrations.office.counts import Item as Field
@@ -55,6 +56,8 @@ def test_retry_once_after_a_new_observation():
     "items, reason",
     [
         (["Вложения", "вложения"], "ambiguous"),
+        (["Вложения", "Впожения"], "ambiguous"),
+        (["Вложения", "Вложния"], "ambiguous"),
         (["Согласовано", "Вложения"], "ambiguous"),
         (["Не согласовано"], "missing"),
         (["История", "Отозвано"], "missing"),
@@ -89,6 +92,18 @@ def test_guard_requires_exact_digits_checks_state_and_point():
         gate = Gate({"Заказы": 6}, 1)
         assert gate.decide(request, [wrong]) == error
         assert gate.decide(request, [value]) == "closed"
+
+
+def test_optical_vote_without_names_or_digits():
+    for old, new in [("зап ас", "запас"), ("сунна", "сумма"), ("возераты", "возвраты")]:
+        first = (old, 0.996)
+        second = (new, 0.97)
+        assert vote(first, [second] * 5 + [first] * 2) == second
+        assert vote(first, [second] * 4 + [first] * 3) == first
+        assert vote(first, [(new, 0.72)] * 7) == first
+    for old, new in [("15", "16"), ("Сумма 8", "Сумма 3"), ("Заказ", "Доход")]:
+        first = (old, 0.99)
+        assert vote(first, [(new, 0.99)] * 7) == first
 
 
 def test_fresh_frame_required_for_every_press():

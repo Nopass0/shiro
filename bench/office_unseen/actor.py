@@ -13,7 +13,7 @@ import cv2
 import numpy as np
 
 from shira.office_request import PROJECTS, SENDERS
-from shira.read_target import Word
+from shira.read_target import Word, bits, lcs
 from shira.window_units import CaptionReader
 
 
@@ -137,6 +137,19 @@ class Actor:
         if any(not entry.text or entry.score < 0.77 for entry in items):
             return Action("stop", reason="unreadable")
         kind, spot = choices[0]
+        # Одна копия подписи может распознаться с небольшим искажением.
+        # Близкое совпадение способно только запретить ввод.
+        candidate = key(spot.text)
+        mask = bits(candidate)
+        for other in items:
+            if other is spot:
+                continue
+            alt = key(other.text)
+            if (
+                max(len(candidate), len(alt)) - lcs(mask, alt) <= 1
+                and min(len(candidate), len(alt)) >= 3
+            ):
+                return Action("stop", reason="ambiguous")
         if spot.score < 0.9:
             return Action("stop", reason="uncertain")
         if kind in self.done or self.last == "download":
