@@ -8,7 +8,7 @@ use std::thread::sleep;
 const W: usize = 1100;
 const H: usize = 928;
 const SIZE: Vec2 = vec2(W as f32, H as f32);
-#[path = "../src/deskwork/sheet/autoplay/paint.rs"]
+#[path = "../../src/deskwork/sheet/autoplay/paint.rs"]
 mod paint;
 
 struct Panel {

@@ -260,5 +260,5 @@ impl App {
 }
 
 #[cfg(test)]
-#[path = "../tests/familiar.rs"]
+#[path = "../tests/signals/familiar.rs"]
 mod testing;
