@@ -1,0 +1,28 @@
+{
+  "seed": 22045,
+  "updates": 1400,
+  "count": 19716,
+  "parameters": 8528,
+  "torch": "2.8.0+cpu",
+  "examples": "d4ba0e5585a23223b3761a1ade9d44ddc6ce15408deed399469e5d82dec05217",
+  "model": "aa9275affbb38a50e1189164607d9f3ecf025d95d16ecd7d4c6f5a7a4d83a947",
+  "bytes": 34116,
+  "reference_regret": 0.057083796709775925,
+  "training": [
+    {
+      "step": 1,
+      "loss": 0.7246459126472473,
+      "regret": 0.04212407395243645
+    },
+    {
+      "step": 701,
+      "loss": 0.5880072116851807,
+      "regret": 0.01636371947824955
+    },
+    {
+      "step": 1400,
+      "loss": 0.5925458073616028,
+      "regret": 0.014121574349701405
+    }
+  ]
+}

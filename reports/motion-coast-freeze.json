@@ -1,0 +1,38 @@
+{
+  "sources": {
+    "bench/prism/coast_report.py": "9cd8c0ba1dcab28854b129dee29d089d25fcd1d426eddad3a53d6ad9d79074ee",
+    "bench/prism/rehearsal.rs": "07c36140b8d9c4a400690ac5d3ffad519959111b305fd00232e1e6a571cac10d",
+    "bench/prism/steer.py": "1f60ccda92bf092a93c5b9128dd2494a5fe1c1c417bff62dfda180a259dc64b2",
+    "bench/prism/coast.rs": "144c073500ce96292017c34fb3620690546f38e2ebd6e283e501c596dd55969d",
+    "integrations/prism/src/body.rs": "680d4d09dae4165cb66799e0a4ec832a99b8bbbef28a1362c5acd7e17d577be8",
+    "integrations/prism/src/trial.rs": "13b086fb7ae5153a0c22d9e9533b36a3666224b2f9e57c1be17a16a31b03a6fc",
+    "integrations/prism/src/render.rs": "934c48e5729e7cfaae8ee0546094fa65dd714af493f20f18a2a3e4930db801ea",
+    "integrations/prism/src/control.rs": "65e751057b003c8c8e59d752134e8a25d099b7653adb8599aa4f68989683c81e",
+    "integrations/prism/src/steer.rs": "60bfc0e3b19bbb0bbcf32e34ad115b2933a64a500147fdf40a5b7cb500f093c9",
+    "integrations/prism/src/coast.rs": "a29b6c58c12cb1f453885b68c6868f237aea79890e01d9bd79161f4562df855f",
+    "integrations/course/src/brain.rs": "d25386979a1ff26539a394505527c5ed16662f172b94199171558ea8466851f6",
+    "integrations/course/src/world.rs": "176a95b7d5fc9730bbc4621477cf373118361dd0f76496a2934a2b48d95ea205",
+    "models/motion/course.bin": "44c212dd12b7c38d6f662c4ac871bdedea135cb57762591d76cc385b857f0f26",
+    "models/motion/stride.bin": "e7a35547bf911dc3b7829c1d223a0cbfe6a9c7f5e71d614f86cd34678b04ab22",
+    "models/motion/prism.bin": "9611c5b4db8e6a1f9a9828bb7d9589f9190fe4b0f3bc5002e7fc94afce6f1f72",
+    "models/motion/coast.bin": "aa9275affbb38a50e1189164607d9f3ecf025d95d16ecd7d4c6f5a7a4d83a947",
+    "reports/motion-coast-training.json": "03f950d4e17c24130309b2f6edb0a7b450a6f7ac85b08917a8e651e161557a50",
+    "shira/optim.py": "8911b9edd5f586aad6017bbbc7a600fd376e86fc17eb57f48c4f7a16a8095393"
+  },
+  "splits": {
+    "dev": [
+      941281,
+      80
+    ],
+    "held": [
+      3571771,
+      96
+    ]
+  },
+  "held_rows": 3072,
+  "bootstrap": {
+    "seed": 689803,
+    "maps": 20000
+  },
+  "approval": "All flags in compare. No reruns or tuning on the first held pass."
+}

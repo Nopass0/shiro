@@ -1,0 +1,452 @@
+{
+  "part": "dev",
+  "attempts": 2560,
+  "input_sha256": "186cab7323dfbe247a0e189cc084c9be5d4c7431298d14ed6f6bfc8aeae62c2b",
+  "csv_sha256": "83edcafe402c77d649d97e8efbc07ef411c019fb630c9344e17f7b59f92ad128",
+  "summary": {
+    "5": {
+      "original": {
+        "ticks": 24424,
+        "gates": 428,
+        "hits": 342,
+        "blocked": 363,
+        "leaps": 1869,
+        "together": 1129,
+        "proposed": 0,
+        "skipped": 0,
+        "side": 2148,
+        "stale": 18265,
+        "late": 0,
+        "distance": 0.975459,
+        "angle": 127.302346,
+        "n": 160,
+        "finish": 108,
+        "mean_step_us": 329.889,
+        "max_step_us": 57702.134,
+        "stopped": 52
+      },
+      "straight": {
+        "ticks": 23551,
+        "gates": 451,
+        "hits": 404,
+        "blocked": 439,
+        "leaps": 1800,
+        "together": 1446,
+        "proposed": 2375,
+        "skipped": 2375,
+        "side": 246,
+        "stale": 17591,
+        "late": 0,
+        "distance": 0.984381,
+        "angle": 142.231749,
+        "n": 160,
+        "finish": 132,
+        "mean_step_us": 360.385,
+        "max_step_us": 85254.388,
+        "stopped": 28
+      },
+      "joint": {
+        "ticks": 23652,
+        "gates": 428,
+        "hits": 546,
+        "blocked": 571,
+        "leaps": 1816,
+        "together": 682,
+        "proposed": 2657,
+        "skipped": 1867,
+        "side": 1036,
+        "stale": 17680,
+        "late": 0,
+        "distance": 0.961387,
+        "angle": 107.739304,
+        "n": 160,
+        "finish": 117,
+        "mean_step_us": 354.486,
+        "max_step_us": 128855.018,
+        "stopped": 43
+      },
+      "coast": {
+        "ticks": 23547,
+        "gates": 452,
+        "hits": 296,
+        "blocked": 318,
+        "leaps": 1806,
+        "together": 1382,
+        "proposed": 2295,
+        "skipped": 1483,
+        "side": 1058,
+        "stale": 17593,
+        "late": 0,
+        "distance": 0.987881,
+        "angle": 137.783291,
+        "n": 160,
+        "finish": 132,
+        "mean_step_us": 360.906,
+        "max_step_us": 81860.277,
+        "stopped": 28
+      }
+    },
+    "20": {
+      "original": {
+        "ticks": 14937,
+        "gates": 474,
+        "hits": 255,
+        "blocked": 928,
+        "leaps": 549,
+        "together": 126,
+        "proposed": 0,
+        "skipped": 0,
+        "side": 5268,
+        "stale": 2,
+        "late": 0,
+        "distance": 0.991223,
+        "angle": 111.136037,
+        "n": 160,
+        "finish": 158,
+        "mean_step_us": 1635.659,
+        "max_step_us": 140226.537,
+        "stopped": 2
+      },
+      "coast": {
+        "ticks": 14937,
+        "gates": 474,
+        "hits": 255,
+        "blocked": 928,
+        "leaps": 549,
+        "together": 126,
+        "proposed": 0,
+        "skipped": 0,
+        "side": 5268,
+        "stale": 2,
+        "late": 0,
+        "distance": 0.991223,
+        "angle": 111.136037,
+        "n": 160,
+        "finish": 158,
+        "mean_step_us": 1644.789,
+        "max_step_us": 203197.457,
+        "stopped": 2
+      }
+    },
+    "10": {
+      "original": {
+        "ticks": 21124,
+        "gates": 468,
+        "hits": 284,
+        "blocked": 323,
+        "leaps": 1083,
+        "together": 652,
+        "proposed": 0,
+        "skipped": 0,
+        "side": 2183,
+        "stale": 10529,
+        "late": 0,
+        "distance": 0.991999,
+        "angle": 111.253789,
+        "n": 160,
+        "finish": 147,
+        "mean_step_us": 719.513,
+        "max_step_us": 80555.051,
+        "stopped": 13
+      },
+      "coast": {
+        "ticks": 21124,
+        "gates": 468,
+        "hits": 284,
+        "blocked": 323,
+        "leaps": 1083,
+        "together": 652,
+        "proposed": 0,
+        "skipped": 0,
+        "side": 2183,
+        "stale": 10529,
+        "late": 0,
+        "distance": 0.991999,
+        "angle": 111.253789,
+        "n": 160,
+        "finish": 147,
+        "mean_step_us": 767.658,
+        "max_step_us": 132847.597,
+        "stopped": 13
+      }
+    },
+    "mixed": {
+      "original": {
+        "ticks": 21049,
+        "gates": 470,
+        "hits": 236,
+        "blocked": 386,
+        "leaps": 1062,
+        "together": 613,
+        "proposed": 0,
+        "skipped": 0,
+        "side": 2250,
+        "stale": 10119,
+        "late": 0,
+        "distance": 0.991488,
+        "angle": 112.598583,
+        "n": 160,
+        "finish": 152,
+        "mean_step_us": 514.274,
+        "max_step_us": 46161.023,
+        "stopped": 8
+      },
+      "coast": {
+        "ticks": 21049,
+        "gates": 470,
+        "hits": 236,
+        "blocked": 386,
+        "leaps": 1062,
+        "together": 613,
+        "proposed": 0,
+        "skipped": 0,
+        "side": 2250,
+        "stale": 10119,
+        "late": 0,
+        "distance": 0.991488,
+        "angle": 112.598583,
+        "n": 160,
+        "finish": 152,
+        "mean_step_us": 524.496,
+        "max_step_us": 69170.553,
+        "stopped": 8
+      }
+    },
+    "fault": {
+      "original": {
+        "ticks": 12160,
+        "gates": 244,
+        "hits": 133,
+        "blocked": 404,
+        "leaps": 278,
+        "together": 60,
+        "proposed": 0,
+        "skipped": 0,
+        "side": 3602,
+        "stale": 3200,
+        "late": 0,
+        "distance": 0.650529,
+        "angle": 73.551084,
+        "n": 160,
+        "finish": 0,
+        "mean_step_us": 798.526,
+        "max_step_us": 31348.763,
+        "stopped": 160
+      },
+      "coast": {
+        "ticks": 12160,
+        "gates": 244,
+        "hits": 133,
+        "blocked": 404,
+        "leaps": 278,
+        "together": 60,
+        "proposed": 0,
+        "skipped": 0,
+        "side": 3602,
+        "stale": 3200,
+        "late": 0,
+        "distance": 0.650529,
+        "angle": 73.551084,
+        "n": 160,
+        "finish": 0,
+        "mean_step_us": 818.914,
+        "max_step_us": 24188.323,
+        "stopped": 160
+      }
+    },
+    "cut": {
+      "original": {
+        "ticks": 7840,
+        "gates": 53,
+        "hits": 111,
+        "blocked": 116,
+        "leaps": 640,
+        "together": 364,
+        "proposed": 0,
+        "skipped": 0,
+        "side": 504,
+        "stale": 5920,
+        "late": 0,
+        "distance": 0.34711,
+        "angle": 30.890466,
+        "n": 160,
+        "finish": 0,
+        "mean_step_us": 230.442,
+        "max_step_us": 73363.943,
+        "stopped": 160
+      },
+      "coast": {
+        "ticks": 7840,
+        "gates": 88,
+        "hits": 115,
+        "blocked": 121,
+        "leaps": 640,
+        "together": 450,
+        "proposed": 364,
+        "skipped": 308,
+        "side": 302,
+        "stale": 5920,
+        "late": 0,
+        "distance": 0.357085,
+        "angle": 34.050542,
+        "n": 160,
+        "finish": 0,
+        "mean_step_us": 221.96,
+        "max_step_us": 22424.329,
+        "stopped": 160
+      }
+    },
+    "esc": {
+      "original": {
+        "ticks": 7840,
+        "gates": 55,
+        "hits": 111,
+        "blocked": 116,
+        "leaps": 640,
+        "together": 364,
+        "proposed": 0,
+        "skipped": 0,
+        "side": 585,
+        "stale": 5760,
+        "late": 0,
+        "distance": 0.34799,
+        "angle": 35.193668,
+        "n": 160,
+        "finish": 0,
+        "mean_step_us": 230.292,
+        "max_step_us": 10009.691,
+        "stopped": 160
+      },
+      "coast": {
+        "ticks": 7840,
+        "gates": 89,
+        "hits": 115,
+        "blocked": 121,
+        "leaps": 640,
+        "together": 450,
+        "proposed": 451,
+        "skipped": 353,
+        "side": 344,
+        "stale": 5760,
+        "late": 0,
+        "distance": 0.358097,
+        "angle": 38.900639,
+        "n": 160,
+        "finish": 0,
+        "mean_step_us": 232.236,
+        "max_step_us": 15608.531,
+        "stopped": 160
+      }
+    }
+  },
+  "paired": {
+    "original": {
+      "finish": {
+        "delta": 0.15,
+        "interval": [
+          0.075,
+          0.225
+        ]
+      },
+      "hits": {
+        "delta": -0.2875,
+        "interval": [
+          -0.56875,
+          -0.0125
+        ]
+      },
+      "blocked": {
+        "delta": -0.28125,
+        "interval": [
+          -0.56875,
+          0.00625
+        ]
+      },
+      "distance": {
+        "delta": 0.0124219,
+        "interval": [
+          0.0052047,
+          0.0198083
+        ]
+      },
+      "wins": 27,
+      "losses": 3
+    },
+    "straight": {
+      "finish": {
+        "delta": 0.0,
+        "interval": [
+          -0.04375,
+          0.05
+        ]
+      },
+      "hits": {
+        "delta": -0.675,
+        "interval": [
+          -1.01875,
+          -0.38125
+        ]
+      },
+      "blocked": {
+        "delta": -0.75625,
+        "interval": [
+          -1.1,
+          -0.44375
+        ]
+      },
+      "distance": {
+        "delta": 0.0034993,
+        "interval": [
+          -0.0019493,
+          0.0108636
+        ]
+      },
+      "wins": 6,
+      "losses": 6
+    },
+    "joint": {
+      "finish": {
+        "delta": 0.09375,
+        "interval": [
+          0.0375,
+          0.15625
+        ]
+      },
+      "hits": {
+        "delta": -1.5625,
+        "interval": [
+          -2.34375,
+          -0.86875
+        ]
+      },
+      "blocked": {
+        "delta": -1.58125,
+        "interval": [
+          -2.36875,
+          -0.8875
+        ]
+      },
+      "distance": {
+        "delta": 0.0264937,
+        "interval": [
+          0.0119712,
+          0.0432396
+        ]
+      },
+      "wins": 19,
+      "losses": 4
+    }
+  },
+  "checks": {
+    "finish_gain_at_least_8pp": true,
+    "positive_lower_limit": true,
+    "distance_no_regression": true,
+    "no_more_contacts": true,
+    "at_least_10pct_fewer_than_straight": true,
+    "at_most_4pp_lost_vs_straight": true,
+    "no_loss_of_joint_actions": true,
+    "other_schedules_exact": true,
+    "all_stops": true
+  },
+  "approved": true
+}
