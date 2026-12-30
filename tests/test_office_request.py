@@ -367,6 +367,26 @@ def test_unknown_office_object_blocks_entire_request(instruction):
     assert allowed["seq"] == 2 and bridge.work is None
 
 
+@pytest.mark.parametrize(
+    "command",
+    [
+        "Посчитай литры отчетнее открывай справку составь",
+        "Сверь объем ответне создавай",
+        "Сверь заявки суммуни показывай",
+        "Заявки и выружку покажи сводку",
+        "Сверь сумму и маршруты сделай записку",
+        "Проверь заказы и страховку подготовь ответ",
+        "Сравни объем создай черновик и весточку сверь эту сумму",
+    ],
+)
+def test_missing_negation_or_last_item_never_creates_a_plan(weights, command):
+    from shira.office_unbound import QUESTION
+
+    with pytest.raises(Clarify) as answer:
+        plan("Учебная почта " + command, SEED, weights)
+    assert str(answer.value) == QUESTION
+
+
 def test_missing_or_modified_completeness_weights(tmp_path):
     from shira.office_request import GUARD
 

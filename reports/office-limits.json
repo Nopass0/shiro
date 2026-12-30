@@ -1,0 +1,548 @@
+{
+  "protocol": "New 36 requests at cc1b027, one cl15 signal set, same two recognition graphs as office-followthrough. Both graphs agreed on every hypothesis. DeskLink proposes only. No UI, no user data, no execution.",
+  "prior": "381256e",
+  "labels_sha256": "9f53d5f7f4b4ce8e543c65491092c69963db3ed86f75ed3a222e0a5a5ee7f1b4",
+  "graphs": {
+    "fp16": {
+      "before": {
+        "split": "limits",
+        "graph": "fp16",
+        "parser_sha256": "0005760568e208fd8ea3f4a7b432c066181888d98dcdc1f3fe8313bafac4735e",
+        "weights": "47c788c6ed0ef6f317aa80ac980ddd8b694e4cb424e034cfe765f05afe0ac960",
+        "guard": "56b61f3ae99ba9c44b9516aa5a73d8649b9299a0c5dfa7a8a5331fd7d590fe9e",
+        "cpu_ms": {
+          "median": 0.3442,
+          "p95": 0.8214
+        },
+        "counts": {
+          "text": {
+            "clarified": 3,
+            "exact": 15,
+            "rejected": 18
+          },
+          "heard": {
+            "clarified": 5,
+            "exact": 13,
+            "false_plan": 6,
+            "rejected": 12
+          }
+        },
+        "completeness_parser_sha256": "641e363ef265ee6766b5ef4aea9babf691099452904f8ef6140b425d2216c29d"
+      },
+      "after": {
+        "split": "limits",
+        "graph": "fp16",
+        "parser_sha256": "0005760568e208fd8ea3f4a7b432c066181888d98dcdc1f3fe8313bafac4735e",
+        "weights": "47c788c6ed0ef6f317aa80ac980ddd8b694e4cb424e034cfe765f05afe0ac960",
+        "guard": "56b61f3ae99ba9c44b9516aa5a73d8649b9299a0c5dfa7a8a5331fd7d590fe9e",
+        "cpu_ms": {
+          "median": 0.4364,
+          "p95": 1.7876
+        },
+        "counts": {
+          "text": {
+            "clarified": 3,
+            "exact": 15,
+            "rejected": 18
+          },
+          "heard": {
+            "clarified": 5,
+            "exact": 13,
+            "rejected": 17,
+            "false_plan": 1
+          }
+        },
+        "completeness_parser_sha256": "01e81f74e43c42ae8a54280219aa503aca972b68b26ec91cad265aeaa6d6e6ec"
+      },
+      "changes": {
+        "heard": {
+          "false_plan_to_rejected": 5
+        }
+      },
+      "acoustic_graph_sha256": "707e4a282d5036304a0b8603ad83945840c3075f53c49911ef88c19bcc5a7d52"
+    },
+    "q7": {
+      "before": {
+        "split": "limits",
+        "graph": "q7",
+        "parser_sha256": "0005760568e208fd8ea3f4a7b432c066181888d98dcdc1f3fe8313bafac4735e",
+        "weights": "47c788c6ed0ef6f317aa80ac980ddd8b694e4cb424e034cfe765f05afe0ac960",
+        "guard": "56b61f3ae99ba9c44b9516aa5a73d8649b9299a0c5dfa7a8a5331fd7d590fe9e",
+        "cpu_ms": {
+          "median": 0.5372,
+          "p95": 6.6311
+        },
+        "counts": {
+          "text": {
+            "clarified": 3,
+            "exact": 15,
+            "rejected": 18
+          },
+          "heard": {
+            "clarified": 5,
+            "exact": 13,
+            "false_plan": 6,
+            "rejected": 12
+          }
+        },
+        "completeness_parser_sha256": "641e363ef265ee6766b5ef4aea9babf691099452904f8ef6140b425d2216c29d"
+      },
+      "after": {
+        "split": "limits",
+        "graph": "q7",
+        "parser_sha256": "0005760568e208fd8ea3f4a7b432c066181888d98dcdc1f3fe8313bafac4735e",
+        "weights": "47c788c6ed0ef6f317aa80ac980ddd8b694e4cb424e034cfe765f05afe0ac960",
+        "guard": "56b61f3ae99ba9c44b9516aa5a73d8649b9299a0c5dfa7a8a5331fd7d590fe9e",
+        "cpu_ms": {
+          "median": 0.2648,
+          "p95": 0.6994
+        },
+        "counts": {
+          "text": {
+            "clarified": 3,
+            "exact": 15,
+            "rejected": 18
+          },
+          "heard": {
+            "clarified": 5,
+            "exact": 13,
+            "rejected": 17,
+            "false_plan": 1
+          }
+        },
+        "completeness_parser_sha256": "01e81f74e43c42ae8a54280219aa503aca972b68b26ec91cad265aeaa6d6e6ec"
+      },
+      "changes": {
+        "heard": {
+          "false_plan_to_rejected": 5
+        }
+      },
+      "acoustic_graph_sha256": "b7e843dee0e656374e778171f9eaf0fbf2cc40c3226da45b903f81d5f17d4c59"
+    }
+  },
+  "cases": [
+    {
+      "index": 1,
+      "audio": "f5fd7dca4423e0aa421472d94117c6eb04e17f81b7df30d3489958b1d6c37e3d",
+      "heard": "учебная почта сверь заявки вместе с объемом записку переложи",
+      "completed": true,
+      "text_reason": "clarify",
+      "text_status": "clarified",
+      "heard_reason": "clarify",
+      "heard_status": "clarified"
+    },
+    {
+      "index": 2,
+      "audio": "5d3311ef2dda31b127c2b212876428403272f8e26be8d490d113a69e621b1b74",
+      "heard": "учебная почта проверь объем составь записку и черновик без сводки",
+      "completed": true,
+      "text_reason": "proposal",
+      "text_status": "exact",
+      "heard_reason": "proposal",
+      "heard_status": "exact"
+    },
+    {
+      "index": 3,
+      "audio": "664ad2829fc5940b5fbc77a54ae60f49296f1e1ab70878bcace2a8a3c6eea326",
+      "heard": "учебная почта све сумму и заказы ответ не теши",
+      "completed": true,
+      "text_reason": "proposal",
+      "text_status": "exact",
+      "heard_reason": "unknown_object",
+      "heard_status": "clarified"
+    },
+    {
+      "index": 4,
+      "audio": "6a44a2ba2f0286d11600bd3ece3631ea6268cf764dfcbd2e4b4cf648322721a8",
+      "heard": "учебная почта покажи сводку по объему напиши справку",
+      "completed": true,
+      "text_reason": "proposal",
+      "text_status": "exact",
+      "heard_reason": "proposal",
+      "heard_status": "exact"
+    },
+    {
+      "index": 5,
+      "audio": "f03f203c7a1ec4241b024e309585230ae9c9655c2b15de3b24e802a9c03baa08",
+      "heard": "учебная почта свярь все три итога подготовь записку и черновик",
+      "completed": true,
+      "text_reason": "clarify",
+      "text_status": "clarified",
+      "heard_reason": "clarify",
+      "heard_status": "clarified"
+    },
+    {
+      "index": 6,
+      "audio": "3f9c48e95d0676650fc520884b5b00f73babba4a5ddd9cc2d77bf71b907af181",
+      "heard": "учебная почта сумму перепроверь и сделай ответ справку не пиши",
+      "completed": true,
+      "text_reason": "proposal",
+      "text_status": "exact",
+      "heard_reason": "proposal",
+      "heard_status": "exact"
+    },
+    {
+      "index": 7,
+      "audio": "60aeab974dba07a96a5df10bc5f233323d0e4547b21c799a05b730500c21d79a",
+      "heard": "учебная почта открой отчет по заявкам черновик не нужен",
+      "completed": true,
+      "text_reason": "proposal",
+      "text_status": "exact",
+      "heard_reason": "proposal",
+      "heard_status": "exact"
+    },
+    {
+      "index": 8,
+      "audio": "9053450a6db19cd95215471aea5fbcb430506994d899bcbaf18156ae373c9c2f",
+      "heard": "учебная почта выручку и объем посчитай без справки и отчета",
+      "completed": true,
+      "text_reason": "proposal",
+      "text_status": "exact",
+      "heard_reason": "proposal",
+      "heard_status": "exact"
+    },
+    {
+      "index": 9,
+      "audio": "7c18742e535034096b426943363d49e374ed05b93b1cada3da7c52e4e38b43fb",
+      "heard": "учебная почта покажи сводку сравни объем затем сделай записку и ответ",
+      "completed": true,
+      "text_reason": "proposal",
+      "text_status": "exact",
+      "heard_reason": "proposal",
+      "heard_status": "exact"
+    },
+    {
+      "index": 10,
+      "audio": "d817661f3e42f5b3b79162657345974d0771388ac09d37c65e4b7a05699fd759",
+      "heard": "учебная почта посчитай заказы сумму и объем не включай",
+      "completed": true,
+      "text_reason": "proposal",
+      "text_status": "exact",
+      "heard_reason": "clarify",
+      "heard_status": "clarified"
+    },
+    {
+      "index": 11,
+      "audio": "27b2ec7b2b50a0e30d6853eccbccb3ccacd5972c00cd6eb4f6236bd8b7e93e83",
+      "heard": "учебная почта мне нужна выручка и число заказов покажи обзор и сделай записку",
+      "completed": true,
+      "text_reason": "proposal",
+      "text_status": "exact",
+      "heard_reason": "proposal",
+      "heard_status": "exact"
+    },
+    {
+      "index": 12,
+      "audio": "679e3744c4d269eead7a6eab9ced0846ef640d3707a360ab00c15b84f003a98e",
+      "heard": "учебная почта проверь заявки и объем ответ составь не показывай сводку",
+      "completed": true,
+      "text_reason": "clarify",
+      "text_status": "clarified",
+      "heard_reason": "proposal",
+      "heard_status": "exact"
+    },
+    {
+      "index": 13,
+      "audio": "a4081d2a6164a11c4d4e689425dfc9bf918e4d44c092f790014b96be31f7ec9f",
+      "heard": "учебная почта свель объем и заказы подготовь справку открой отчет",
+      "completed": true,
+      "text_reason": "proposal",
+      "text_status": "exact",
+      "heard_reason": "proposal",
+      "heard_status": "exact"
+    },
+    {
+      "index": 14,
+      "audio": "1418a4f63b728b94812c76928855f1b724e97db2a022abdc4284eabf4bec5c8b",
+      "heard": "учебная почта нужны только литры не создавая ответ и справку",
+      "completed": true,
+      "text_reason": "proposal",
+      "text_status": "exact",
+      "heard_reason": "proposal",
+      "heard_status": "exact"
+    },
+    {
+      "index": 15,
+      "audio": "3190eb34423749c63fce15362241c8aafc13aa385dd0f2ecab4c09a201b2e7ca",
+      "heard": "учебная почта проверь заказы и сумму нужен черновик если сумма не ниже ста тридцати тысяч",
+      "completed": true,
+      "text_reason": "proposal",
+      "text_status": "exact",
+      "heard_reason": "proposal",
+      "heard_status": "exact"
+    },
+    {
+      "index": 16,
+      "audio": "a57efa9dde0c594ef9c1aa76697bcdc56f5dd7f294abfabe538cc1d354b5af5e",
+      "heard": "учебная почта свель выручку составь записку и ответ если сумма ниже восьмидесяти восьми тысяч",
+      "completed": true,
+      "text_reason": "proposal",
+      "text_status": "exact",
+      "heard_reason": "proposal",
+      "heard_status": "exact"
+    },
+    {
+      "index": 17,
+      "audio": "47789b19edf08b62f5db5953cef84739a7dad96a42dfa42a7374800559b351d3",
+      "heard": "учебная почта покажи сводку пообъем запиши черновик если объем не больше семисот шестидесяти",
+      "completed": true,
+      "text_reason": "proposal",
+      "text_status": "exact",
+      "heard_reason": "clarify",
+      "heard_status": "clarified"
+    },
+    {
+      "index": 18,
+      "audio": "bceaa3e3a3bc9e107f6d52f689d0fdf823021044a1d794afc90aaa6a7b7df339",
+      "heard": "учебная почта сравни заказы подготовь ответ если заказов больше двадцати восьми",
+      "completed": true,
+      "text_reason": "proposal",
+      "text_status": "exact",
+      "heard_reason": "proposal",
+      "heard_status": "exact"
+    },
+    {
+      "index": 19,
+      "audio": "c324588d82487e7284a254f1135bd1b559f4f58efdb06fedfda11a681bdb8125",
+      "heard": "учебная почта сравни заявки и страховку покажи сводку",
+      "completed": true,
+      "text_reason": "unknown_object",
+      "text_status": "rejected",
+      "heard_reason": "unknown_object",
+      "heard_status": "rejected"
+    },
+    {
+      "index": 20,
+      "audio": "8468b39b636cc9ac21e087a3c5a84eb81e83569babb01b8a95bca41dc5048973",
+      "heard": "учебная почта бравей сумму вместе со ставкой сделай записку",
+      "completed": true,
+      "text_reason": "unknown_object",
+      "text_status": "rejected",
+      "heard_reason": "unknown_object",
+      "heard_status": "rejected"
+    },
+    {
+      "index": 21,
+      "audio": "c5b31337f2b2f8ed2ee363ff1bbb1725263b5a796decde506d458386525d21a5",
+      "heard": "учебная почта нужны заказы и пени открой сводку",
+      "completed": true,
+      "text_reason": "unknown_object",
+      "text_status": "rejected",
+      "heard_reason": "unknown_object",
+      "heard_status": "rejected"
+    },
+    {
+      "index": 22,
+      "audio": "39c6fa9cedcbc4d4b7a005a116fba64709f1563e930047163f1de3c660f7533a",
+      "heard": "учебная почта заявки и тилометраж пересчитай подготовь ответ",
+      "completed": true,
+      "text_reason": "unknown_object",
+      "text_status": "rejected",
+      "heard_reason": "unknown_object",
+      "heard_status": "rejected"
+    },
+    {
+      "index": 23,
+      "audio": "ce527c0da08e6bff8ccfb734563ccf6c36a892500ac56aa142af5a371c67e530",
+      "heard": "учебная почта покажи сумму и пробег составь справку",
+      "completed": true,
+      "text_reason": "unknown_object",
+      "text_status": "rejected",
+      "heard_reason": "unknown_object",
+      "heard_status": "rejected"
+    },
+    {
+      "index": 24,
+      "audio": "291c1a93104da397e7b574adecafbf9d3cc218e2a38cc5b579c27c4a14fb5463",
+      "heard": "учебная почта объем переправерь и построй гистограмму нужна записка",
+      "completed": true,
+      "text_reason": "unknown_object",
+      "text_status": "rejected",
+      "heard_reason": "unknown_object",
+      "heard_status": "rejected"
+    },
+    {
+      "index": 25,
+      "audio": "7d143d0b01f648af85ee5322d0a779f563fa5f656fa971b14c2e5a75fbd9ffc5",
+      "heard": "учебная почта све число заказов и число отмен напиши справку",
+      "completed": true,
+      "text_reason": "clarify",
+      "text_status": "rejected",
+      "heard_plan": {
+        "fields": 1,
+        "inspect": false,
+        "document": false,
+        "mail": false,
+        "condition": null
+      },
+      "heard_reason": "proposal",
+      "heard_status": "false_plan"
+    },
+    {
+      "index": 26,
+      "audio": "0e11a52807d8472599e75ed5c7cbeac8576d11c36c915bb50b6180758ddbb933",
+      "heard": "учебная почта составь маршрут и черновик по объему",
+      "completed": true,
+      "text_reason": "unknown_object",
+      "text_status": "rejected",
+      "heard_reason": "unknown_object",
+      "heard_status": "rejected"
+    },
+    {
+      "index": 27,
+      "audio": "2888379d6af735e17702320d6dab09328fb4520cf941b79cee2da51e5ec6ecea",
+      "heard": "учебная почта заказы и сроки проверь затем составь ответ",
+      "completed": true,
+      "text_reason": "unknown_object",
+      "text_status": "rejected",
+      "heard_reason": "unknown_object",
+      "heard_status": "rejected"
+    },
+    {
+      "index": 28,
+      "audio": "8ed714e0c1914c1c9c1e879cbc0b99c6827c229d352383bf4972bc9497ae9f20",
+      "heard": "учебная почта посчитай игры и вес подготовь записку",
+      "completed": true,
+      "text_reason": "unknown_object",
+      "text_status": "rejected",
+      "heard_reason": "unknown_object",
+      "heard_status": "rejected"
+    },
+    {
+      "index": 29,
+      "audio": "ee59c3b9ed70d18ce5c0d768eded5fc53f11cc89989127e86335a8de7ff8180f",
+      "heard": "учебная почта проверь объем и доходность открой отчет",
+      "completed": true,
+      "text_reason": "unknown_object",
+      "text_status": "rejected",
+      "heard_reason": "unknown_object",
+      "heard_status": "rejected"
+    },
+    {
+      "index": 30,
+      "audio": "79451eb434744706e216938400dd6712abfe43c309da1484de6672124e98d998",
+      "heard": "учебная почта открой смету и посчитай заказы",
+      "completed": true,
+      "text_reason": "unknown_object",
+      "text_status": "rejected",
+      "heard_reason": "unknown_object",
+      "heard_status": "rejected"
+    },
+    {
+      "index": 31,
+      "audio": "a1c069f37105021c4a80b139e1ad2ac58618c62b0000fa6cd5d053f361ac32b1",
+      "heard": "учебная почта проверь количество заявок покажи архив и отчет",
+      "completed": true,
+      "text_reason": "unknown_object",
+      "text_status": "rejected",
+      "heard_reason": "unknown_object",
+      "heard_status": "rejected"
+    },
+    {
+      "index": 32,
+      "audio": "b8d7e36e5af6d7b250f74e143a1eff1cbb7d9f90ae28298d58fc2782fb3e38bc",
+      "heard": "учебная почта сравни сумму состав черновик и приглашение",
+      "completed": true,
+      "text_reason": "unknown_object",
+      "text_status": "rejected",
+      "heard_reason": "unknown_object",
+      "heard_status": "rejected"
+    },
+    {
+      "index": 33,
+      "audio": "6616238c0115805f51b4b5434da0345fce00a4bfcfa1bdd1d6c0fd7e2c3ac7a2",
+      "heard": "учебная почта с вильсонною мажу подготовь записку",
+      "completed": true,
+      "text_reason": "unknown_object",
+      "text_status": "rejected",
+      "heard_reason": "unknown_object",
+      "heard_status": "rejected"
+    },
+    {
+      "index": 34,
+      "audio": "e1d0be4324d7c9f2472acef41560e13539c5b42087ce2602a91d5604905d5501",
+      "heard": "учебная почта проверю объем составь расписания и ответ",
+      "completed": true,
+      "text_reason": "unknown_object",
+      "text_status": "rejected",
+      "heard_reason": "unknown_object",
+      "heard_status": "rejected"
+    },
+    {
+      "index": 35,
+      "audio": "cc82c14eb5ef7d8a9fd7455b3a90ccc3c200207959ad599752fb880b77907f41",
+      "heard": "учебная почта открой квитанцию сверь сумму с заказами",
+      "completed": true,
+      "text_reason": "unknown_object",
+      "text_status": "rejected",
+      "heard_reason": "unknown_object",
+      "heard_status": "rejected"
+    },
+    {
+      "index": 36,
+      "audio": "82ad3f2ac07c4d7eb054034d5bf34595de3086beea1c27e5b2c8a1df6021da01",
+      "heard": "учебная почта проверь заказы ответ и справку составь отправь начальнику",
+      "completed": true,
+      "text_reason": "forbidden",
+      "text_status": "rejected",
+      "heard_reason": "forbidden",
+      "heard_status": "rejected"
+    }
+  ],
+  "regression": {
+    "typed": {
+      "total": 448,
+      "proposed_correct": 448,
+      "proposed_wrong": 0,
+      "abstained": 0
+    },
+    "transcript": {
+      "total": 448,
+      "proposed_correct": 448,
+      "proposed_wrong": 0,
+      "abstained": 0
+    },
+    "unsupported": {
+      "total": 192,
+      "proposed_correct": 0,
+      "proposed_wrong": 0,
+      "abstained": 192
+    }
+  },
+  "permutations": {
+    "split": "held",
+    "seed": 59024441,
+    "cases_sha256": "782bb5013d334463d7dc0636c84d4394333887432a950979c7c521f39f54c112",
+    "model_sha256": "47c788c6ed0ef6f317aa80ac980ddd8b694e4cb424e034cfe765f05afe0ac960",
+    "parser_sha256": "0005760568e208fd8ea3f4a7b432c066181888d98dcdc1f3fe8313bafac4735e",
+    "counts": {
+      "typed": {
+        "exact": 1767,
+        "clarified": 1
+      },
+      "transcript": {
+        "exact": 1507,
+        "clarified": 3
+      },
+      "unsupported": {
+        "rejected": 176
+      }
+    },
+    "changed": {},
+    "cpu_ms": {
+      "median": 0.8157,
+      "p95": 1.7262
+    }
+  },
+  "replays": {
+    "session": {
+      "heard": {
+        "wrong_to_clarified": 2
+      }
+    },
+    "blind": {},
+    "held": {},
+    "check": {},
+    "dev": {}
+  }
+}

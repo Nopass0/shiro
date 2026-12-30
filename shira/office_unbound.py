@@ -166,9 +166,28 @@ def complete(text, net):
     Не угадываем пункт между двумя соединительными словами, в том числе
     потерянное в слитной речи название одного из показателей.
     """
-    tokens = [category(w) for w in p._words(text)]
+    words = p._words(text)
+    # Если граница перед «не» исчезла, корневое совпадение с названием
+    # поля может развернуть запрет в положительную команду. Обратное
+    # разбиение неоднозначно. Повторяем запрос без догадки о намерении.
+    if any(
+        w.endswith(suffix) and 1 <= p.classify(w[: -len(suffix)]) <= 6
+        for w in words
+        for suffix in ("не", "ни", "нее")
+    ):
+        raise p.Clarify(QUESTION)
+    tokens = [category(w) for w in words]
     if UNKNOWN not in tokens:
         return
+    # В перечислении нельзя потерять и последний пункт. «Почта с ...»
+    # не является списком целей, а «заказы и ...» уже является.
+    if any(
+        tokens[i] == AND
+        and 1 <= p.classify(words[i - 1]) <= 6
+        and tokens[i + 1] == UNKNOWN
+        for i in range(1, len(tokens) - 1)
+    ):
+        raise p.Clarify(QUESTION)
     if (
         not predicate(tokens)
         or any(
