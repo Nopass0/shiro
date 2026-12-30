@@ -1,0 +1,1315 @@
+{
+  "sha256": "1416911bcaae9e2679cdf73411213b4d2fa101bbba258f991268fe2ff317bd03",
+  "train_frames": 4880,
+  "train_rows": 442451,
+  "calibration_frames": 841,
+  "winner": {
+    "rule": {
+      "merit": 104,
+      "confirmed": 13,
+      "hints": 72,
+      "wrong_hints": 1,
+      "direct": -0.307758092880249,
+      "floor": 2.511629343032837,
+      "gap": 0.0
+    },
+    "step": 350,
+    "method": "adamw",
+    "width": 8,
+    "paired": true,
+    "seed": 13012,
+    "lr": 0.007,
+    "steps": 1400,
+    "parameters": 305,
+    "memory": 2456,
+    "history": [
+      [
+        350,
+        104
+      ],
+      [
+        700,
+        51
+      ],
+      [
+        1050,
+        55
+      ],
+      [
+        1400,
+        49
+      ]
+    ],
+    "seconds": 3.4045
+  },
+  "attempts": [
+    {
+      "rule": {
+        "merit": 81,
+        "confirmed": 10,
+        "hints": 58,
+        "wrong_hints": 1,
+        "direct": -0.5265892744064331,
+        "floor": 1.0760103464126587,
+        "gap": 0.0
+      },
+      "step": 1050,
+      "method": "shira",
+      "width": 24,
+      "paired": true,
+      "seed": 13028,
+      "lr": 0.0023,
+      "steps": 1400,
+      "parameters": 913,
+      "memory": 2274,
+      "history": [
+        [
+          350,
+          54
+        ],
+        [
+          700,
+          28
+        ],
+        [
+          1050,
+          81
+        ],
+        [
+          1400,
+          56
+        ]
+      ],
+      "seconds": 7.6026
+    },
+    {
+      "rule": {
+        "merit": 72,
+        "confirmed": 12,
+        "hints": 36,
+        "wrong_hints": 0,
+        "direct": 0.0,
+        "floor": 0.0,
+        "gap": 4.94810676574707
+      },
+      "step": 350,
+      "method": "adamw",
+      "width": 24,
+      "paired": true,
+      "seed": 13028,
+      "lr": 0.0048,
+      "steps": 1400,
+      "parameters": 913,
+      "memory": 7320,
+      "history": [
+        [
+          350,
+          72
+        ],
+        [
+          700,
+          65
+        ],
+        [
+          1050,
+          69
+        ],
+        [
+          1400,
+          53
+        ]
+      ],
+      "seconds": 5.0095
+    },
+    {
+      "rule": {
+        "merit": 55,
+        "confirmed": 4,
+        "hints": 50,
+        "wrong_hints": 1,
+        "direct": -0.4241757094860077,
+        "floor": 1.7621246576309204,
+        "gap": 2.3671207427978516
+      },
+      "step": 1050,
+      "method": "shira",
+      "width": 8,
+      "paired": true,
+      "seed": 13012,
+      "lr": 0.003,
+      "steps": 1400,
+      "parameters": 305,
+      "memory": 866,
+      "history": [
+        [
+          350,
+          46
+        ],
+        [
+          700,
+          54
+        ],
+        [
+          1050,
+          55
+        ],
+        [
+          1400,
+          39
+        ]
+      ],
+      "seconds": 5.7094
+    },
+    {
+      "rule": {
+        "merit": 104,
+        "confirmed": 13,
+        "hints": 72,
+        "wrong_hints": 1,
+        "direct": -0.307758092880249,
+        "floor": 2.511629343032837,
+        "gap": 0.0
+      },
+      "step": 350,
+      "method": "adamw",
+      "width": 8,
+      "paired": true,
+      "seed": 13012,
+      "lr": 0.007,
+      "steps": 1400,
+      "parameters": 305,
+      "memory": 2456,
+      "history": [
+        [
+          350,
+          104
+        ],
+        [
+          700,
+          51
+        ],
+        [
+          1050,
+          55
+        ],
+        [
+          1400,
+          49
+        ]
+      ],
+      "seconds": 3.4045
+    },
+    {
+      "rule": {
+        "merit": 88,
+        "confirmed": 12,
+        "hints": 59,
+        "wrong_hints": 1,
+        "direct": -0.10951441526412964,
+        "floor": 0.0,
+        "gap": 3.664149045944214
+      },
+      "step": 350,
+      "method": "shira",
+      "width": 48,
+      "paired": true,
+      "seed": 13052,
+      "lr": 0.002,
+      "steps": 1400,
+      "parameters": 1825,
+      "memory": 4386,
+      "history": [
+        [
+          350,
+          88
+        ],
+        [
+          700,
+          63
+        ],
+        [
+          1050,
+          60
+        ],
+        [
+          1400,
+          65
+        ]
+      ],
+      "seconds": 7.0933
+    },
+    {
+      "rule": {
+        "merit": 89,
+        "confirmed": 17,
+        "hints": 38,
+        "wrong_hints": 0,
+        "direct": 8.750425338745117,
+        "floor": 7.431623935699463,
+        "gap": 4.747686862945557
+      },
+      "step": 1400,
+      "method": "adamw",
+      "width": 48,
+      "paired": true,
+      "seed": 13052,
+      "lr": 0.003,
+      "steps": 1400,
+      "parameters": 1825,
+      "memory": 14616,
+      "history": [
+        [
+          350,
+          57
+        ],
+        [
+          700,
+          32
+        ],
+        [
+          1050,
+          56
+        ],
+        [
+          1400,
+          89
+        ]
+      ],
+      "seconds": 6.3152
+    },
+    {
+      "rule": {
+        "merit": 72,
+        "confirmed": 12,
+        "hints": 36,
+        "wrong_hints": 0,
+        "direct": 0.2405473291873932,
+        "floor": 0.0,
+        "gap": 3.9227540493011475
+      },
+      "step": 1400,
+      "method": "shira",
+      "width": 24,
+      "paired": false,
+      "seed": 13028,
+      "lr": 0.0023,
+      "steps": 1400,
+      "parameters": 913,
+      "memory": 2274,
+      "history": [
+        [
+          350,
+          34
+        ],
+        [
+          700,
+          52
+        ],
+        [
+          1050,
+          58
+        ],
+        [
+          1400,
+          72
+        ]
+      ],
+      "seconds": 3.8795
+    },
+    {
+      "rule": {
+        "merit": 91,
+        "confirmed": 18,
+        "hints": 37,
+        "wrong_hints": 0,
+        "direct": 5.17744255065918,
+        "floor": 4.005382537841797,
+        "gap": 3.3755338191986084
+      },
+      "step": 1400,
+      "method": "adamw",
+      "width": 24,
+      "paired": false,
+      "seed": 13028,
+      "lr": 0.0048,
+      "steps": 1400,
+      "parameters": 913,
+      "memory": 7320,
+      "history": [
+        [
+          350,
+          24
+        ],
+        [
+          700,
+          43
+        ],
+        [
+          1050,
+          60
+        ],
+        [
+          1400,
+          91
+        ]
+      ],
+      "seconds": 2.9045
+    }
+  ],
+  "census": {
+    "all": {
+      "count": 841,
+      "targets": 581,
+      "unusable": 38,
+      "bounded": 0,
+      "first_correct": 438,
+      "edge_exact": 93,
+      "edge_false": 60,
+      "confirmed": 13,
+      "wrong": 0,
+      "hints": 72,
+      "wrong_hints": 1,
+      "withheld": 755,
+      "scan_ms": {
+        "pixels": [
+          0.5911,
+          4.6184
+        ],
+        "proposals": [
+          7.3872,
+          16.5919
+        ],
+        "sum": [
+          8.0856,
+          20.3571
+        ]
+      }
+    },
+    "desktop.duplicated": {
+      "count": 20,
+      "targets": 0,
+      "unusable": 3,
+      "bounded": 0,
+      "first_correct": 0,
+      "edge_exact": 0,
+      "edge_false": 0,
+      "confirmed": 0,
+      "wrong": 0,
+      "hints": 0,
+      "wrong_hints": 0,
+      "withheld": 20,
+      "scan_ms": {
+        "pixels": [
+          1.005,
+          6.465
+        ],
+        "proposals": [
+          14.8671,
+          21.2825
+        ],
+        "sum": [
+          16.4322,
+          24.3137
+        ]
+      }
+    },
+    "desktop.encoded": {
+      "count": 20,
+      "targets": 20,
+      "unusable": 6,
+      "bounded": 0,
+      "first_correct": 8,
+      "edge_exact": 0,
+      "edge_false": 0,
+      "confirmed": 0,
+      "wrong": 0,
+      "hints": 1,
+      "wrong_hints": 0,
+      "withheld": 19,
+      "scan_ms": {
+        "pixels": [
+          2.5998,
+          6.752
+        ],
+        "proposals": [
+          17.6652,
+          25.9081
+        ],
+        "sum": [
+          20.3933,
+          28.7508
+        ]
+      }
+    },
+    "desktop.moved": {
+      "count": 41,
+      "targets": 41,
+      "unusable": 12,
+      "bounded": 0,
+      "first_correct": 21,
+      "edge_exact": 25,
+      "edge_false": 0,
+      "confirmed": 1,
+      "wrong": 0,
+      "hints": 0,
+      "wrong_hints": 0,
+      "withheld": 40,
+      "scan_ms": {
+        "pixels": [
+          2.7034,
+          6.7742
+        ],
+        "proposals": [
+          16.528,
+          21.1411
+        ],
+        "sum": [
+          21.0809,
+          25.5743
+        ]
+      }
+    },
+    "desktop.scaled": {
+      "count": 20,
+      "targets": 20,
+      "unusable": 6,
+      "bounded": 0,
+      "first_correct": 8,
+      "edge_exact": 0,
+      "edge_false": 0,
+      "confirmed": 0,
+      "wrong": 0,
+      "hints": 0,
+      "wrong_hints": 0,
+      "withheld": 20,
+      "scan_ms": {
+        "pixels": [
+          2.4655,
+          4.2533
+        ],
+        "proposals": [
+          16.8956,
+          25.052
+        ],
+        "sum": [
+          19.422,
+          27.194
+        ]
+      }
+    },
+    "grid.absent": {
+      "count": 60,
+      "targets": 0,
+      "unusable": 2,
+      "bounded": 0,
+      "first_correct": 0,
+      "edge_exact": 0,
+      "edge_false": 0,
+      "confirmed": 0,
+      "wrong": 0,
+      "hints": 0,
+      "wrong_hints": 1,
+      "withheld": 59,
+      "scan_ms": {
+        "pixels": [
+          0.5662,
+          4.4863
+        ],
+        "proposals": [
+          4.7748,
+          10.9219
+        ],
+        "sum": [
+          7.7509,
+          11.3919
+        ]
+      }
+    },
+    "grid.codec": {
+      "count": 60,
+      "targets": 60,
+      "unusable": 1,
+      "bounded": 0,
+      "first_correct": 55,
+      "edge_exact": 0,
+      "edge_false": 0,
+      "confirmed": 0,
+      "wrong": 0,
+      "hints": 18,
+      "wrong_hints": 0,
+      "withheld": 42,
+      "scan_ms": {
+        "pixels": [
+          0.5822,
+          4.5868
+        ],
+        "proposals": [
+          7.7869,
+          11.469
+        ],
+        "sum": [
+          8.9401,
+          11.9913
+        ]
+      }
+    },
+    "grid.conflict": {
+      "count": 60,
+      "targets": 0,
+      "unusable": 0,
+      "bounded": 0,
+      "first_correct": 0,
+      "edge_exact": 0,
+      "edge_false": 60,
+      "confirmed": 0,
+      "wrong": 0,
+      "hints": 0,
+      "wrong_hints": 0,
+      "withheld": 60,
+      "scan_ms": {
+        "pixels": [
+          0.6407,
+          4.5981
+        ],
+        "proposals": [
+          4.507,
+          10.2126
+        ],
+        "sum": [
+          7.6181,
+          10.9394
+        ]
+      }
+    },
+    "grid.identical": {
+      "count": 60,
+      "targets": 60,
+      "unusable": 2,
+      "bounded": 0,
+      "first_correct": 57,
+      "edge_exact": 58,
+      "edge_false": 0,
+      "confirmed": 11,
+      "wrong": 0,
+      "hints": 0,
+      "wrong_hints": 0,
+      "withheld": 49,
+      "scan_ms": {
+        "pixels": [
+          0.6119,
+          0.779
+        ],
+        "proposals": [
+          5.6614,
+          9.7477
+        ],
+        "sum": [
+          6.4178,
+          11.5167
+        ]
+      }
+    },
+    "grid.missing": {
+      "count": 60,
+      "targets": 0,
+      "unusable": 0,
+      "bounded": 0,
+      "first_correct": 0,
+      "edge_exact": 0,
+      "edge_false": 0,
+      "confirmed": 0,
+      "wrong": 0,
+      "hints": 0,
+      "wrong_hints": 0,
+      "withheld": 60,
+      "scan_ms": {
+        "pixels": [
+          0.5722,
+          4.5669
+        ],
+        "proposals": [
+          6.1996,
+          10.6935
+        ],
+        "sum": [
+          7.9643,
+          11.2903
+        ]
+      }
+    },
+    "grid.palette": {
+      "count": 60,
+      "targets": 60,
+      "unusable": 0,
+      "bounded": 0,
+      "first_correct": 60,
+      "edge_exact": 0,
+      "edge_false": 0,
+      "confirmed": 0,
+      "wrong": 0,
+      "hints": 26,
+      "wrong_hints": 0,
+      "withheld": 34,
+      "scan_ms": {
+        "pixels": [
+          0.5897,
+          4.5082
+        ],
+        "proposals": [
+          6.08,
+          9.3368
+        ],
+        "sum": [
+          7.6375,
+          10.2414
+        ]
+      }
+    },
+    "grid.redraw": {
+      "count": 60,
+      "targets": 60,
+      "unusable": 0,
+      "bounded": 0,
+      "first_correct": 46,
+      "edge_exact": 0,
+      "edge_false": 0,
+      "confirmed": 0,
+      "wrong": 0,
+      "hints": 5,
+      "wrong_hints": 0,
+      "withheld": 55,
+      "scan_ms": {
+        "pixels": [
+          0.5834,
+          0.7051
+        ],
+        "proposals": [
+          6.1727,
+          9.8386
+        ],
+        "sum": [
+          7.2703,
+          10.2321
+        ]
+      }
+    },
+    "grid.scale": {
+      "count": 120,
+      "targets": 120,
+      "unusable": 1,
+      "bounded": 0,
+      "first_correct": 104,
+      "edge_exact": 0,
+      "edge_false": 0,
+      "confirmed": 0,
+      "wrong": 0,
+      "hints": 16,
+      "wrong_hints": 0,
+      "withheld": 104,
+      "scan_ms": {
+        "pixels": [
+          0.5731,
+          4.6026
+        ],
+        "proposals": [
+          6.6214,
+          11.4335
+        ],
+        "sum": [
+          7.8735,
+          12.5188
+        ]
+      }
+    },
+    "grid.shadow": {
+      "count": 60,
+      "targets": 60,
+      "unusable": 0,
+      "bounded": 0,
+      "first_correct": 48,
+      "edge_exact": 0,
+      "edge_false": 0,
+      "confirmed": 0,
+      "wrong": 0,
+      "hints": 6,
+      "wrong_hints": 0,
+      "withheld": 54,
+      "scan_ms": {
+        "pixels": [
+          0.5988,
+          4.6123
+        ],
+        "proposals": [
+          4.4523,
+          9.4575
+        ],
+        "sum": [
+          5.2826,
+          10.3021
+        ]
+      }
+    },
+    "grid.twins": {
+      "count": 60,
+      "targets": 0,
+      "unusable": 1,
+      "bounded": 0,
+      "first_correct": 0,
+      "edge_exact": 0,
+      "edge_false": 0,
+      "confirmed": 0,
+      "wrong": 0,
+      "hints": 0,
+      "wrong_hints": 0,
+      "withheld": 60,
+      "scan_ms": {
+        "pixels": [
+          0.4085,
+          0.6528
+        ],
+        "proposals": [
+          7.01,
+          9.8971
+        ],
+        "sum": [
+          7.568,
+          10.4681
+        ]
+      }
+    },
+    "grid.weight": {
+      "count": 60,
+      "targets": 60,
+      "unusable": 0,
+      "bounded": 0,
+      "first_correct": 20,
+      "edge_exact": 0,
+      "edge_false": 0,
+      "confirmed": 0,
+      "wrong": 0,
+      "hints": 0,
+      "wrong_hints": 0,
+      "withheld": 60,
+      "scan_ms": {
+        "pixels": [
+          0.5857,
+          4.6058
+        ],
+        "proposals": [
+          7.3034,
+          9.7406
+        ],
+        "sum": [
+          8.0802,
+          10.3107
+        ]
+      }
+    },
+    "pair.real": {
+      "count": 20,
+      "targets": 20,
+      "unusable": 4,
+      "bounded": 0,
+      "first_correct": 11,
+      "edge_exact": 10,
+      "edge_false": 0,
+      "confirmed": 1,
+      "wrong": 0,
+      "hints": 0,
+      "wrong_hints": 0,
+      "withheld": 19,
+      "scan_ms": {
+        "pixels": [
+          2.7533,
+          6.8499
+        ],
+        "proposals": [
+          16.648,
+          22.2498
+        ],
+        "sum": [
+          19.8395,
+          26.6441
+        ]
+      }
+    }
+  },
+  "correlation": {
+    "all": {
+      "count": 841,
+      "targets": 581,
+      "unusable": 38,
+      "bounded": 0,
+      "first_correct": 460,
+      "edge_exact": 93,
+      "edge_false": 60,
+      "confirmed": 24,
+      "wrong": 0,
+      "hints": 90,
+      "wrong_hints": 0,
+      "withheld": 727,
+      "scan_ms": {
+        "pixels": [
+          0.5911,
+          4.6184
+        ],
+        "proposals": [
+          7.3872,
+          16.5919
+        ],
+        "sum": [
+          8.0856,
+          20.3571
+        ]
+      }
+    },
+    "desktop.duplicated": {
+      "count": 20,
+      "targets": 0,
+      "unusable": 3,
+      "bounded": 0,
+      "first_correct": 0,
+      "edge_exact": 0,
+      "edge_false": 0,
+      "confirmed": 0,
+      "wrong": 0,
+      "hints": 0,
+      "wrong_hints": 0,
+      "withheld": 20,
+      "scan_ms": {
+        "pixels": [
+          1.005,
+          6.465
+        ],
+        "proposals": [
+          14.8671,
+          21.2825
+        ],
+        "sum": [
+          16.4322,
+          24.3137
+        ]
+      }
+    },
+    "desktop.encoded": {
+      "count": 20,
+      "targets": 20,
+      "unusable": 6,
+      "bounded": 0,
+      "first_correct": 8,
+      "edge_exact": 0,
+      "edge_false": 0,
+      "confirmed": 0,
+      "wrong": 0,
+      "hints": 2,
+      "wrong_hints": 0,
+      "withheld": 18,
+      "scan_ms": {
+        "pixels": [
+          2.5998,
+          6.752
+        ],
+        "proposals": [
+          17.6652,
+          25.9081
+        ],
+        "sum": [
+          20.3933,
+          28.7508
+        ]
+      }
+    },
+    "desktop.moved": {
+      "count": 41,
+      "targets": 41,
+      "unusable": 12,
+      "bounded": 0,
+      "first_correct": 21,
+      "edge_exact": 25,
+      "edge_false": 0,
+      "confirmed": 6,
+      "wrong": 0,
+      "hints": 0,
+      "wrong_hints": 0,
+      "withheld": 35,
+      "scan_ms": {
+        "pixels": [
+          2.7034,
+          6.7742
+        ],
+        "proposals": [
+          16.528,
+          21.1411
+        ],
+        "sum": [
+          21.0809,
+          25.5743
+        ]
+      }
+    },
+    "desktop.scaled": {
+      "count": 20,
+      "targets": 20,
+      "unusable": 6,
+      "bounded": 0,
+      "first_correct": 9,
+      "edge_exact": 0,
+      "edge_false": 0,
+      "confirmed": 0,
+      "wrong": 0,
+      "hints": 4,
+      "wrong_hints": 0,
+      "withheld": 16,
+      "scan_ms": {
+        "pixels": [
+          2.4655,
+          4.2533
+        ],
+        "proposals": [
+          16.8956,
+          25.052
+        ],
+        "sum": [
+          19.422,
+          27.194
+        ]
+      }
+    },
+    "grid.absent": {
+      "count": 60,
+      "targets": 0,
+      "unusable": 2,
+      "bounded": 0,
+      "first_correct": 0,
+      "edge_exact": 0,
+      "edge_false": 0,
+      "confirmed": 0,
+      "wrong": 0,
+      "hints": 0,
+      "wrong_hints": 0,
+      "withheld": 60,
+      "scan_ms": {
+        "pixels": [
+          0.5662,
+          4.4863
+        ],
+        "proposals": [
+          4.7748,
+          10.9219
+        ],
+        "sum": [
+          7.7509,
+          11.3919
+        ]
+      }
+    },
+    "grid.codec": {
+      "count": 60,
+      "targets": 60,
+      "unusable": 1,
+      "bounded": 0,
+      "first_correct": 56,
+      "edge_exact": 0,
+      "edge_false": 0,
+      "confirmed": 0,
+      "wrong": 0,
+      "hints": 9,
+      "wrong_hints": 0,
+      "withheld": 51,
+      "scan_ms": {
+        "pixels": [
+          0.5822,
+          4.5868
+        ],
+        "proposals": [
+          7.7869,
+          11.469
+        ],
+        "sum": [
+          8.9401,
+          11.9913
+        ]
+      }
+    },
+    "grid.conflict": {
+      "count": 60,
+      "targets": 0,
+      "unusable": 0,
+      "bounded": 0,
+      "first_correct": 0,
+      "edge_exact": 0,
+      "edge_false": 60,
+      "confirmed": 0,
+      "wrong": 0,
+      "hints": 0,
+      "wrong_hints": 0,
+      "withheld": 60,
+      "scan_ms": {
+        "pixels": [
+          0.6407,
+          4.5981
+        ],
+        "proposals": [
+          4.507,
+          10.2126
+        ],
+        "sum": [
+          7.6181,
+          10.9394
+        ]
+      }
+    },
+    "grid.identical": {
+      "count": 60,
+      "targets": 60,
+      "unusable": 2,
+      "bounded": 0,
+      "first_correct": 57,
+      "edge_exact": 58,
+      "edge_false": 0,
+      "confirmed": 17,
+      "wrong": 0,
+      "hints": 0,
+      "wrong_hints": 0,
+      "withheld": 43,
+      "scan_ms": {
+        "pixels": [
+          0.6119,
+          0.779
+        ],
+        "proposals": [
+          5.6614,
+          9.7477
+        ],
+        "sum": [
+          6.4178,
+          11.5167
+        ]
+      }
+    },
+    "grid.missing": {
+      "count": 60,
+      "targets": 0,
+      "unusable": 0,
+      "bounded": 0,
+      "first_correct": 0,
+      "edge_exact": 0,
+      "edge_false": 0,
+      "confirmed": 0,
+      "wrong": 0,
+      "hints": 0,
+      "wrong_hints": 0,
+      "withheld": 60,
+      "scan_ms": {
+        "pixels": [
+          0.5722,
+          4.5669
+        ],
+        "proposals": [
+          6.1996,
+          10.6935
+        ],
+        "sum": [
+          7.9643,
+          11.2903
+        ]
+      }
+    },
+    "grid.palette": {
+      "count": 60,
+      "targets": 60,
+      "unusable": 0,
+      "bounded": 0,
+      "first_correct": 60,
+      "edge_exact": 0,
+      "edge_false": 0,
+      "confirmed": 0,
+      "wrong": 0,
+      "hints": 14,
+      "wrong_hints": 0,
+      "withheld": 46,
+      "scan_ms": {
+        "pixels": [
+          0.5897,
+          4.5082
+        ],
+        "proposals": [
+          6.08,
+          9.3368
+        ],
+        "sum": [
+          7.6375,
+          10.2414
+        ]
+      }
+    },
+    "grid.redraw": {
+      "count": 60,
+      "targets": 60,
+      "unusable": 0,
+      "bounded": 0,
+      "first_correct": 53,
+      "edge_exact": 0,
+      "edge_false": 0,
+      "confirmed": 0,
+      "wrong": 0,
+      "hints": 12,
+      "wrong_hints": 0,
+      "withheld": 48,
+      "scan_ms": {
+        "pixels": [
+          0.5834,
+          0.7051
+        ],
+        "proposals": [
+          6.1727,
+          9.8386
+        ],
+        "sum": [
+          7.2703,
+          10.2321
+        ]
+      }
+    },
+    "grid.scale": {
+      "count": 120,
+      "targets": 120,
+      "unusable": 1,
+      "bounded": 0,
+      "first_correct": 114,
+      "edge_exact": 0,
+      "edge_false": 0,
+      "confirmed": 0,
+      "wrong": 0,
+      "hints": 30,
+      "wrong_hints": 0,
+      "withheld": 90,
+      "scan_ms": {
+        "pixels": [
+          0.5731,
+          4.6026
+        ],
+        "proposals": [
+          6.6214,
+          11.4335
+        ],
+        "sum": [
+          7.8735,
+          12.5188
+        ]
+      }
+    },
+    "grid.shadow": {
+      "count": 60,
+      "targets": 60,
+      "unusable": 0,
+      "bounded": 0,
+      "first_correct": 50,
+      "edge_exact": 0,
+      "edge_false": 0,
+      "confirmed": 0,
+      "wrong": 0,
+      "hints": 14,
+      "wrong_hints": 0,
+      "withheld": 46,
+      "scan_ms": {
+        "pixels": [
+          0.5988,
+          4.6123
+        ],
+        "proposals": [
+          4.4523,
+          9.4575
+        ],
+        "sum": [
+          5.2826,
+          10.3021
+        ]
+      }
+    },
+    "grid.twins": {
+      "count": 60,
+      "targets": 0,
+      "unusable": 1,
+      "bounded": 0,
+      "first_correct": 0,
+      "edge_exact": 0,
+      "edge_false": 0,
+      "confirmed": 0,
+      "wrong": 0,
+      "hints": 0,
+      "wrong_hints": 0,
+      "withheld": 60,
+      "scan_ms": {
+        "pixels": [
+          0.4085,
+          0.6528
+        ],
+        "proposals": [
+          7.01,
+          9.8971
+        ],
+        "sum": [
+          7.568,
+          10.4681
+        ]
+      }
+    },
+    "grid.weight": {
+      "count": 60,
+      "targets": 60,
+      "unusable": 0,
+      "bounded": 0,
+      "first_correct": 19,
+      "edge_exact": 0,
+      "edge_false": 0,
+      "confirmed": 0,
+      "wrong": 0,
+      "hints": 4,
+      "wrong_hints": 0,
+      "withheld": 56,
+      "scan_ms": {
+        "pixels": [
+          0.5857,
+          4.6058
+        ],
+        "proposals": [
+          7.3034,
+          9.7406
+        ],
+        "sum": [
+          8.0802,
+          10.3107
+        ]
+      }
+    },
+    "pair.real": {
+      "count": 20,
+      "targets": 20,
+      "unusable": 4,
+      "bounded": 0,
+      "first_correct": 13,
+      "edge_exact": 10,
+      "edge_false": 0,
+      "confirmed": 1,
+      "wrong": 0,
+      "hints": 1,
+      "wrong_hints": 0,
+      "withheld": 18,
+      "scan_ms": {
+        "pixels": [
+          2.7533,
+          6.8499
+        ],
+        "proposals": [
+          16.648,
+          22.2498
+        ],
+        "sum": [
+          19.8395,
+          26.6441
+        ]
+      }
+    }
+  }
+}
