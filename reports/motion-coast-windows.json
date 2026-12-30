@@ -1,0 +1,199 @@
+{
+  "workflow_run": 52848366119,
+  "artifact": 18281950031,
+  "artifact_sha256": "e147a5f7f1dc6692a8e84c109b8bcc91c6ea020430308ec64a58a208722dc374",
+  "runner": {
+    "commit": "88fb0cf9aea3c3cb4f90cdf65473d88bf0cb48a1",
+    "coast": true,
+    "rust": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+    "target": "x86_64-pc-windows-msvc",
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "logical_processors": 4,
+    "os": "Microsoft Windows Server 2025 Datacenter",
+    "version": "10.0.26100",
+    "arch": "64-bit"
+  },
+  "win32": {
+    "steps": 396,
+    "late": 0,
+    "timer": "waitable_high",
+    "mean_pair_us": 311,
+    "max_pair_us": 982,
+    "p50_interval_us": 49960,
+    "p95_interval_us": 50294,
+    "max_interval_us": 50471,
+    "halt_tick": 60,
+    "restart_on_return": false
+  },
+  "release": {
+    "sha256": "95fe1d8b1c5d702d751911ff9d9c294e8a01786f9ee92f72bb93039d6d56b27e",
+    "exe_sha256": "b34ac358246e6379743ddcc35cdd7dd56fecd3d8810319383bc64e5ac2f70ddc",
+    "target": "x86_64-pc-windows-gnullvm",
+    "wine": {
+      "steps": 396,
+      "late": 51,
+      "timer": "waitable_high",
+      "mean_pair_us": 1528,
+      "max_pair_us": 42658,
+      "p50_interval_us": 50071,
+      "p95_interval_us": 88814,
+      "max_interval_us": 532466,
+      "halt_tick": 60,
+      "restart_on_return": false
+    }
+  },
+  "sample_centres": {
+    "source_crop": [
+      0,
+      11,
+      128,
+      72
+    ],
+    "samples": 93696,
+    "rgb_differences": 0
+  },
+  "scaled_crop_per_lane": [
+    576,
+    278
+  ],
+  "canvases": {
+    "prism-suppressed.png": {
+      "msvc_sha256": "8bec13616f47ecc8e12bb8b41250e50c7b5f9385f3d9e9920d6aa2fbe8388e91",
+      "scaled_pixel_mismatches": [
+        9667,
+        9667
+      ]
+    },
+    "prism-jump.png": {
+      "msvc_sha256": "107afe9a3d43504894244071d15a1b5a7a42e0c9207e0fefa10590761830f40e",
+      "scaled_pixel_mismatches": [
+        7517,
+        7509
+      ]
+    },
+    "prism-0.png": {
+      "msvc_sha256": "5a024f4ca46c4103aa8ef357913ec7eb96fd0421ca2a09f165655c1d1e1e1fde",
+      "scaled_pixel_mismatches": [
+        12931,
+        14114
+      ]
+    },
+    "prism-1.png": {
+      "msvc_sha256": "68866c7728c097f309859d2bf9644174fd1d000491c24abfbbe9a4f2f02172a9",
+      "scaled_pixel_mismatches": [
+        14156,
+        13615
+      ]
+    },
+    "prism-halt.png": {
+      "msvc_sha256": "323baf2c4afa36af9b570731be220621638ce38e909d268bd407d6eca4406332",
+      "scaled_pixel_mismatches": [
+        6541,
+        6541
+      ]
+    },
+    "prism-2.png": {
+      "msvc_sha256": "d73ea4fcb1dead5bbecd352b0216d99fadd4a0824f9720d436de9d63b4f0b455",
+      "scaled_pixel_mismatches": [
+        6541,
+        6541
+      ]
+    }
+  },
+  "replay_under_wine": {
+    "fps": 20,
+    "input_frames": 492,
+    "output_frames": 703,
+    "events": [
+      {
+        "scene": 1,
+        "step": 0,
+        "start": 0.0,
+        "duration": 0.6,
+        "canvas": null,
+        "canvas_rgb_sha256": "e8bba77e5083bd6f737e50bbd2972c60e945d2693a59800b0e28bed2c86ca47c"
+      },
+      {
+        "scene": 1,
+        "step": 9,
+        "start": 1.0,
+        "duration": 2.25,
+        "canvas": "suppressed",
+        "canvas_rgb_sha256": "38f4855782f2b74432f161bfb5776c56bcfefe83c0d295e5128b02cecd5bacf7"
+      },
+      {
+        "scene": 1,
+        "step": 33,
+        "start": 4.4,
+        "duration": 2.25,
+        "canvas": "jump",
+        "canvas_rgb_sha256": "b607013341612f08fcb588933cbff0cecbb2ce1bd6d1566a7d746e602d47cd38"
+      },
+      {
+        "scene": 1,
+        "step": 160,
+        "start": 12.95,
+        "duration": 1.85,
+        "canvas": "0",
+        "canvas_rgb_sha256": "3e6e995e5496d6d80fbbded637553d46a9ce8eac31b5a25c8656c0556ec27a15"
+      },
+      {
+        "scene": 2,
+        "step": 0,
+        "start": 14.8,
+        "duration": 0.6,
+        "canvas": null,
+        "canvas_rgb_sha256": "786ab6b64fcd3a76089001214b0bd6658342a66794d5301e389d40cb86d782a9"
+      },
+      {
+        "scene": 2,
+        "step": 160,
+        "start": 23.35,
+        "duration": 2.2,
+        "canvas": "1",
+        "canvas_rgb_sha256": "af4ca0fc6119237121c23fdfe536b51bdd24eb5683e83d26037e8f0672dc6d9a"
+      },
+      {
+        "scene": 3,
+        "step": 0,
+        "start": 25.55,
+        "duration": 0.6,
+        "canvas": null,
+        "canvas_rgb_sha256": "8af709eda3481a3748b6c8022021feac452e550aa16ade35fac416cf9e0adba6"
+      },
+      {
+        "scene": 3,
+        "step": 57,
+        "start": 28.95,
+        "duration": 1.55,
+        "canvas": null,
+        "canvas_rgb_sha256": "0e7eb5fdfd5ca5a8319dfbbf4c1e59a20e1a04cbebbaf24222d1f154e3395b1e"
+      },
+      {
+        "scene": 3,
+        "step": 60,
+        "start": 30.6,
+        "duration": 1.35,
+        "canvas": null,
+        "canvas_rgb_sha256": "c1f94ec88432b34f1fa9c52511aaea5755a3b9cfadeed396c38b60e4081584ba"
+      },
+      {
+        "scene": 3,
+        "step": 70,
+        "start": 32.4,
+        "duration": 1.45,
+        "canvas": "halt",
+        "canvas_rgb_sha256": "0aa9fb74f71e4123d3fde16c4bbb3eec47cefe372442c23fcfff110ff57d0027"
+      },
+      {
+        "scene": 3,
+        "step": 76,
+        "start": 34.1,
+        "duration": 1.05,
+        "canvas": "2",
+        "canvas_rgb_sha256": "30a8e6903c9c2f535c8dd85124cf09a2ae2c539c8bf92886b47eb3dfca09fe2d"
+      }
+    ],
+    "video_sha256": "4462b2cdedbba63ab1e4e38949b02566f5e3613449d0ba61a72fc396e4831674"
+  }
+}
