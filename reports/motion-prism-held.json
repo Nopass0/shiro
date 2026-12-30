@@ -1,0 +1,728 @@
+{
+  "stage": "test",
+  "attempts": 1760,
+  "totals": {
+    "frames": 188263,
+    "edges": 63962,
+    "bytes": 6656790
+  },
+  "inputs": {
+    "jars": {
+      "drift": "457590e111084fed5788296fee148c7a390021c45bd677da7dcfb86ca40a3bd5",
+      "fresh": "e50a3322f4b535987f3bb0d57a48d7acecf0aaa2b035bcf83e165fa705af7261"
+    },
+    "sources": {
+      "MotionCourse.java": "eaaeacc6aaa9f0571c9be94fa9107c0f655ba0169a9214eb9f375780cbe0eb86",
+      "CourseBrain.java": "6fb499c516f0705b1e8e604e574e411d93b3342134fa0fe1b58360a4083bd58e",
+      "CoursePace.java": "e2dd38b82243ae4f1a20bd9df7c39127c052f95c62cd280815b497c49bab4f99",
+      "PrismMotor.java": "0ec3e6c7ac100b43b4727ab019fb5866e2aa087d1387a21ab5ad1b60456f1338",
+      "PrismLearn.java": "8153acf3d05a4b4558018e45a1f5b90862538e05478ea118e10ce9892d476781",
+      "PrismCourse.java": "80b75240b86c0cb348031d4ea5f5b5901d2c38a500c7e3145cedfd6f4f376d1f",
+      "course.bin": "44c212dd12b7c38d6f662c4ac871bdedea135cb57762591d76cc385b857f0f26",
+      "package-lock.json": "37134f25960bde273f15d65e8e0d5ab5d5f1a28138ed0fef6cd032ae48a4397b",
+      "world.cjs": "a14786dab54500cc189085f81431d970134cb36d47565fb0ed71d4bb5a9cf093"
+    },
+    "node": "24.22.3",
+    "npm": {
+      "minecraft-protocol": "1.68.0",
+      "prismarine-physics": "1.11.1",
+      "minecraft-data": "3.120.0"
+    },
+    "adapter": "9611c5b4db8e6a1f9a9828bb7d9589f9190fe4b0f3bc5002e7fc94afce6f1f72",
+    "cases": 1760
+  },
+  "evidence": {
+    "runs.csv": "845f9142ea645987b5a1bdc2c3b049a2f3ec2960613c1e9f8c83f155e8c7cd9d",
+    "trace.csv": "095b5f4b0ea251238f166002b5fbd32de56498954d5c6a798751f318133e0cca",
+    "audit.csv": "9ec6aa04273430fa74100533743ca9ce0a626c89823acedd28bbb139030b059f",
+    "jobs.txt": "dfc4927ec21749aafda9b5d031afb517e62381317cf6adb6c889614110d35670"
+  },
+  "motion": {
+    "10/drift": {
+      "runs": 64,
+      "completed": 0,
+      "gates": 1,
+      "contacts": 110,
+      "blocked": 125,
+      "progress": 0.083189,
+      "jumps": 6,
+      "move_and_turn_at_takeoff": 2,
+      "ticks": 3469,
+      "active": 1591,
+      "duplicates": 1803,
+      "duplicate_actions": 0,
+      "expired_early": 37
+    },
+    "10/gates": {
+      "runs": 64,
+      "completed": 33,
+      "gates": 168,
+      "contacts": 34,
+      "blocked": 38,
+      "progress": 0.965052,
+      "jumps": 185,
+      "move_and_turn_at_takeoff": 51,
+      "ticks": 9965,
+      "active": 4991,
+      "duplicates": 4940,
+      "duplicate_actions": 0,
+      "expired_early": 0
+    },
+    "10/learn": {
+      "runs": 64,
+      "completed": 56,
+      "gates": 185,
+      "contacts": 167,
+      "blocked": 184,
+      "progress": 0.988545,
+      "jumps": 440,
+      "move_and_turn_at_takeoff": 275,
+      "ticks": 8510,
+      "active": 4268,
+      "duplicates": 4234,
+      "duplicate_actions": 0,
+      "expired_early": 0
+    },
+    "10/pace": {
+      "runs": 64,
+      "completed": 56,
+      "gates": 185,
+      "contacts": 167,
+      "blocked": 184,
+      "progress": 0.988545,
+      "jumps": 440,
+      "move_and_turn_at_takeoff": 275,
+      "ticks": 8510,
+      "active": 4268,
+      "duplicates": 4234,
+      "duplicate_actions": 0,
+      "expired_early": 0
+    },
+    "20/drift": {
+      "runs": 64,
+      "completed": 0,
+      "gates": 0,
+      "contacts": 23,
+      "blocked": 186,
+      "progress": 0.007741,
+      "jumps": 1,
+      "move_and_turn_at_takeoff": 1,
+      "ticks": 3379,
+      "active": 3101,
+      "duplicates": 200,
+      "duplicate_actions": 0,
+      "expired_early": 44
+    },
+    "20/gates": {
+      "runs": 64,
+      "completed": 64,
+      "gates": 192,
+      "contacts": 79,
+      "blocked": 206,
+      "progress": 1.0,
+      "jumps": 213,
+      "move_and_turn_at_takeoff": 64,
+      "ticks": 5892,
+      "active": 5892,
+      "duplicates": 0,
+      "duplicate_actions": 0,
+      "expired_early": 0
+    },
+    "20/learn": {
+      "runs": 64,
+      "completed": 64,
+      "gates": 192,
+      "contacts": 79,
+      "blocked": 206,
+      "progress": 1.0,
+      "jumps": 213,
+      "move_and_turn_at_takeoff": 64,
+      "ticks": 5892,
+      "active": 5892,
+      "duplicates": 0,
+      "duplicate_actions": 0,
+      "expired_early": 0
+    },
+    "20/pace": {
+      "runs": 64,
+      "completed": 64,
+      "gates": 192,
+      "contacts": 79,
+      "blocked": 206,
+      "progress": 1.0,
+      "jumps": 213,
+      "move_and_turn_at_takeoff": 64,
+      "ticks": 5892,
+      "active": 5892,
+      "duplicates": 0,
+      "duplicate_actions": 0,
+      "expired_early": 0
+    },
+    "20/periodic": {
+      "runs": 64,
+      "completed": 8,
+      "gates": 50,
+      "contacts": 108,
+      "blocked": 7380,
+      "progress": 0.504713,
+      "jumps": 764,
+      "move_and_turn_at_takeoff": 0,
+      "ticks": 9904,
+      "active": 9848,
+      "duplicates": 228,
+      "duplicate_actions": 228,
+      "expired_early": 0
+    },
+    "20/run": {
+      "runs": 64,
+      "completed": 0,
+      "gates": 0,
+      "contacts": 64,
+      "blocked": 8759,
+      "progress": 0.2922,
+      "jumps": 0,
+      "move_and_turn_at_takeoff": 0,
+      "ticks": 10240,
+      "active": 10176,
+      "duplicates": 145,
+      "duplicate_actions": 145,
+      "expired_early": 0
+    },
+    "20/teacher": {
+      "runs": 64,
+      "completed": 64,
+      "gates": 192,
+      "contacts": 192,
+      "blocked": 324,
+      "progress": 1.0,
+      "jumps": 384,
+      "move_and_turn_at_takeoff": 90,
+      "ticks": 6596,
+      "active": 6596,
+      "duplicates": 0,
+      "duplicate_actions": 0,
+      "expired_early": 0
+    },
+    "5/drift": {
+      "runs": 64,
+      "completed": 0,
+      "gates": 0,
+      "contacts": 36,
+      "blocked": 38,
+      "progress": 0.090514,
+      "jumps": 4,
+      "move_and_turn_at_takeoff": 1,
+      "ticks": 4008,
+      "active": 925,
+      "duplicates": 3007,
+      "duplicate_actions": 0,
+      "expired_early": 39
+    },
+    "5/gates": {
+      "runs": 64,
+      "completed": 0,
+      "gates": 64,
+      "contacts": 55,
+      "blocked": 58,
+      "progress": 0.499637,
+      "jumps": 73,
+      "move_and_turn_at_takeoff": 18,
+      "ticks": 10240,
+      "active": 2560,
+      "duplicates": 7616,
+      "duplicate_actions": 0,
+      "expired_early": 0
+    },
+    "5/learn": {
+      "runs": 64,
+      "completed": 35,
+      "gates": 163,
+      "contacts": 131,
+      "blocked": 140,
+      "progress": 0.96481,
+      "jumps": 747,
+      "move_and_turn_at_takeoff": 444,
+      "ticks": 9817,
+      "active": 2475,
+      "duplicates": 7313,
+      "duplicate_actions": 0,
+      "expired_early": 0
+    },
+    "5/pace": {
+      "runs": 64,
+      "completed": 11,
+      "gates": 127,
+      "contacts": 395,
+      "blocked": 410,
+      "progress": 0.865007,
+      "jumps": 680,
+      "move_and_turn_at_takeoff": 420,
+      "ticks": 9842,
+      "active": 2464,
+      "duplicates": 7324,
+      "duplicate_actions": 0,
+      "expired_early": 0
+    },
+    "5/press": {
+      "runs": 64,
+      "completed": 23,
+      "gates": 137,
+      "contacts": 456,
+      "blocked": 483,
+      "progress": 0.872242,
+      "jumps": 724,
+      "move_and_turn_at_takeoff": 500,
+      "ticks": 9444,
+      "active": 2369,
+      "duplicates": 7034,
+      "duplicate_actions": 0,
+      "expired_early": 0
+    },
+    "mixed/drift": {
+      "runs": 64,
+      "completed": 0,
+      "gates": 0,
+      "contacts": 96,
+      "blocked": 163,
+      "progress": 0.051656,
+      "jumps": 8,
+      "move_and_turn_at_takeoff": 1,
+      "ticks": 3297,
+      "active": 1553,
+      "duplicates": 1670,
+      "duplicate_actions": 0,
+      "expired_early": 37
+    },
+    "mixed/gates": {
+      "runs": 64,
+      "completed": 44,
+      "gates": 174,
+      "contacts": 76,
+      "blocked": 113,
+      "progress": 0.966888,
+      "jumps": 185,
+      "move_and_turn_at_takeoff": 45,
+      "ticks": 9805,
+      "active": 5085,
+      "duplicates": 4698,
+      "duplicate_actions": 0,
+      "expired_early": 0
+    },
+    "mixed/learn": {
+      "runs": 64,
+      "completed": 61,
+      "gates": 189,
+      "contacts": 86,
+      "blocked": 135,
+      "progress": 0.996048,
+      "jumps": 423,
+      "move_and_turn_at_takeoff": 258,
+      "ticks": 8552,
+      "active": 4445,
+      "duplicates": 4104,
+      "duplicate_actions": 0,
+      "expired_early": 0
+    },
+    "mixed/pace": {
+      "runs": 64,
+      "completed": 60,
+      "gates": 188,
+      "contacts": 89,
+      "blocked": 141,
+      "progress": 0.994572,
+      "jumps": 418,
+      "move_and_turn_at_takeoff": 248,
+      "ticks": 8529,
+      "active": 4433,
+      "duplicates": 4092,
+      "duplicate_actions": 0,
+      "expired_early": 0
+    }
+  },
+  "comparison": {
+    "20": {
+      "identical_wire_sequences": 64,
+      "wins_to_finish": 0,
+      "lost_finishes": 0,
+      "ahead": 0,
+      "behind": 0,
+      "equal": 64
+    },
+    "10": {
+      "identical_wire_sequences": 64,
+      "wins_to_finish": 0,
+      "lost_finishes": 0,
+      "ahead": 0,
+      "behind": 0,
+      "equal": 64
+    },
+    "mixed": {
+      "identical_wire_sequences": 56,
+      "wins_to_finish": 1,
+      "lost_finishes": 0,
+      "ahead": 1,
+      "behind": 0,
+      "equal": 63
+    },
+    "5": {
+      "identical_wire_sequences": 0,
+      "wins_to_finish": 26,
+      "lost_finishes": 2,
+      "ahead": 53,
+      "behind": 2,
+      "equal": 9
+    }
+  },
+  "interrupt": {
+    "blank/drift": {
+      "runs": 32,
+      "completed": 0,
+      "gates": 0,
+      "contacts": 7,
+      "blocked": 22,
+      "progress": 0.075524,
+      "jumps": 0,
+      "move_and_turn_at_takeoff": 0,
+      "ticks": 2432,
+      "active": 687,
+      "duplicates": 96,
+      "duplicate_actions": 0,
+      "expired_early": 24
+    },
+    "blank/learn": {
+      "runs": 32,
+      "completed": 0,
+      "gates": 49,
+      "contacts": 24,
+      "blocked": 61,
+      "progress": 0.649447,
+      "jumps": 54,
+      "move_and_turn_at_takeoff": 14,
+      "ticks": 2432,
+      "active": 1792,
+      "duplicates": 0,
+      "duplicate_actions": 0,
+      "expired_early": 0
+    },
+    "blank/pace": {
+      "runs": 32,
+      "completed": 0,
+      "gates": 49,
+      "contacts": 24,
+      "blocked": 61,
+      "progress": 0.649447,
+      "jumps": 54,
+      "move_and_turn_at_takeoff": 14,
+      "ticks": 2432,
+      "active": 1792,
+      "duplicates": 0,
+      "duplicate_actions": 0,
+      "expired_early": 0
+    },
+    "clock/drift": {
+      "runs": 32,
+      "completed": 0,
+      "gates": 0,
+      "contacts": 7,
+      "blocked": 22,
+      "progress": 0.075524,
+      "jumps": 0,
+      "move_and_turn_at_takeoff": 0,
+      "ticks": 2432,
+      "active": 687,
+      "duplicates": 97,
+      "duplicate_actions": 0,
+      "expired_early": 24
+    },
+    "clock/learn": {
+      "runs": 32,
+      "completed": 0,
+      "gates": 49,
+      "contacts": 24,
+      "blocked": 61,
+      "progress": 0.649447,
+      "jumps": 54,
+      "move_and_turn_at_takeoff": 14,
+      "ticks": 2432,
+      "active": 1792,
+      "duplicates": 0,
+      "duplicate_actions": 0,
+      "expired_early": 0
+    },
+    "clock/pace": {
+      "runs": 32,
+      "completed": 0,
+      "gates": 49,
+      "contacts": 24,
+      "blocked": 61,
+      "progress": 0.649447,
+      "jumps": 54,
+      "move_and_turn_at_takeoff": 14,
+      "ticks": 2432,
+      "active": 1792,
+      "duplicates": 0,
+      "duplicate_actions": 0,
+      "expired_early": 0
+    },
+    "focus/drift": {
+      "runs": 32,
+      "completed": 0,
+      "gates": 0,
+      "contacts": 7,
+      "blocked": 22,
+      "progress": 0.075524,
+      "jumps": 0,
+      "move_and_turn_at_takeoff": 0,
+      "ticks": 2432,
+      "active": 687,
+      "duplicates": 97,
+      "duplicate_actions": 0,
+      "expired_early": 24
+    },
+    "focus/learn": {
+      "runs": 32,
+      "completed": 0,
+      "gates": 49,
+      "contacts": 24,
+      "blocked": 61,
+      "progress": 0.649447,
+      "jumps": 54,
+      "move_and_turn_at_takeoff": 14,
+      "ticks": 2432,
+      "active": 1792,
+      "duplicates": 0,
+      "duplicate_actions": 0,
+      "expired_early": 0
+    },
+    "focus/pace": {
+      "runs": 32,
+      "completed": 0,
+      "gates": 49,
+      "contacts": 24,
+      "blocked": 61,
+      "progress": 0.649447,
+      "jumps": 54,
+      "move_and_turn_at_takeoff": 14,
+      "ticks": 2432,
+      "active": 1792,
+      "duplicates": 0,
+      "duplicate_actions": 0,
+      "expired_early": 0
+    },
+    "frozen/drift": {
+      "runs": 32,
+      "completed": 0,
+      "gates": 0,
+      "contacts": 7,
+      "blocked": 22,
+      "progress": 0.075524,
+      "jumps": 0,
+      "move_and_turn_at_takeoff": 0,
+      "ticks": 2432,
+      "active": 687,
+      "duplicates": 128,
+      "duplicate_actions": 0,
+      "expired_early": 24
+    },
+    "frozen/learn": {
+      "runs": 32,
+      "completed": 0,
+      "gates": 49,
+      "contacts": 24,
+      "blocked": 61,
+      "progress": 0.649447,
+      "jumps": 54,
+      "move_and_turn_at_takeoff": 14,
+      "ticks": 2432,
+      "active": 1792,
+      "duplicates": 128,
+      "duplicate_actions": 0,
+      "expired_early": 0
+    },
+    "frozen/pace": {
+      "runs": 32,
+      "completed": 0,
+      "gates": 49,
+      "contacts": 24,
+      "blocked": 61,
+      "progress": 0.649447,
+      "jumps": 54,
+      "move_and_turn_at_takeoff": 14,
+      "ticks": 2432,
+      "active": 1792,
+      "duplicates": 128,
+      "duplicate_actions": 0,
+      "expired_early": 0
+    },
+    "mouse/drift": {
+      "runs": 32,
+      "completed": 0,
+      "gates": 0,
+      "contacts": 7,
+      "blocked": 22,
+      "progress": 0.075524,
+      "jumps": 0,
+      "move_and_turn_at_takeoff": 0,
+      "ticks": 2432,
+      "active": 687,
+      "duplicates": 97,
+      "duplicate_actions": 0,
+      "expired_early": 24
+    },
+    "mouse/learn": {
+      "runs": 32,
+      "completed": 0,
+      "gates": 49,
+      "contacts": 24,
+      "blocked": 61,
+      "progress": 0.649447,
+      "jumps": 54,
+      "move_and_turn_at_takeoff": 14,
+      "ticks": 2432,
+      "active": 1792,
+      "duplicates": 0,
+      "duplicate_actions": 0,
+      "expired_early": 0
+    },
+    "mouse/pace": {
+      "runs": 32,
+      "completed": 0,
+      "gates": 49,
+      "contacts": 24,
+      "blocked": 61,
+      "progress": 0.649447,
+      "jumps": 54,
+      "move_and_turn_at_takeoff": 14,
+      "ticks": 2432,
+      "active": 1792,
+      "duplicates": 0,
+      "duplicate_actions": 0,
+      "expired_early": 0
+    }
+  },
+  "paired_5hz": {
+    "pace": {
+      "finish": {
+        "delta": 0.375,
+        "interval_95_by_map": [
+          0.203125,
+          0.546875
+        ],
+        "starts": {
+          "still": 0.40625,
+          "rolling": 0.34375
+        }
+      },
+      "gates": {
+        "delta": 0.5625,
+        "interval_95_by_map": [
+          0.359375,
+          0.78125
+        ],
+        "starts": {
+          "still": 0.5625,
+          "rolling": 0.5625
+        }
+      },
+      "progress": {
+        "delta": 0.099803,
+        "interval_95_by_map": [
+          0.061996,
+          0.14241
+        ],
+        "starts": {
+          "still": 0.093767,
+          "rolling": 0.105839
+        }
+      }
+    },
+    "press": {
+      "finish": {
+        "delta": 0.1875,
+        "interval_95_by_map": [
+          0.03125,
+          0.34375
+        ],
+        "starts": {
+          "still": 0.21875,
+          "rolling": 0.15625
+        }
+      },
+      "gates": {
+        "delta": 0.40625,
+        "interval_95_by_map": [
+          0.203125,
+          0.640625
+        ],
+        "starts": {
+          "still": 0.40625,
+          "rolling": 0.40625
+        }
+      },
+      "progress": {
+        "delta": 0.092568,
+        "interval_95_by_map": [
+          0.049689,
+          0.14229
+        ],
+        "starts": {
+          "still": 0.085674,
+          "rolling": 0.099462
+        }
+      }
+    },
+    "gates": {
+      "finish": {
+        "delta": 0.546875,
+        "interval_95_by_map": [
+          0.390625,
+          0.703125
+        ],
+        "starts": {
+          "still": 0.53125,
+          "rolling": 0.5625
+        }
+      },
+      "gates": {
+        "delta": 1.546875,
+        "interval_95_by_map": [
+          1.390625,
+          1.703125
+        ],
+        "starts": {
+          "still": 1.53125,
+          "rolling": 1.5625
+        }
+      },
+      "progress": {
+        "delta": 0.465173,
+        "interval_95_by_map": [
+          0.448557,
+          0.481305
+        ],
+        "starts": {
+          "still": 0.472996,
+          "rolling": 0.45735
+        }
+      }
+    }
+  },
+  "acceptance": {
+    "criteria": {
+      "5hz_finish_10pp": true,
+      "5hz_progress_5pp": true,
+      "5hz_beats_jump_only": true,
+      "20hz_exact_wire": true,
+      "10hz_exact_wire": true,
+      "mixed_within_two": true,
+      "faults_checked": true,
+      "no_late_input": true
+    },
+    "passed": true
+  },
+  "pairing": {
+    "seed": 799231,
+    "unit": "layout with both its starts",
+    "draws": 16384
+  }
+}

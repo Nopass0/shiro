@@ -103,3 +103,23 @@ def test_input_and_packet_audit():
             check_tick(case, result, wire, [frame, {**repeat, **patch}])
     with pytest.raises(AssertionError):
         check_tick(case, result, dict(wire, bytes=72), [frame, repeat])
+
+
+def test_locked_report():
+    report = json.loads(Path("reports/motion-prism-held.json").read_text())
+    assert report["stage"] == "test"
+    assert report["attempts"] == len(list(jobs("test")))
+    assert report["acceptance"]["passed"]
+    assert all(report["acceptance"]["criteria"].values())
+    checks = [*report["motion"].values(), *report["interrupt"].values()]
+    assert sum(el["ticks"] for el in checks) == report["totals"]["frames"]
+    assert sum(el["runs"] for el in checks) == report["attempts"]
+    assert report["paired_5hz"]["pace"]["finish"]["interval_95_by_map"][0] > 0
+    assert report["inputs"]["adapter"] == sha(MOTOR)
+    for file, digest in report["inputs"]["sources"].items():
+        if file == "MotionCourse.java":
+            assert digest == DERIVED
+            continue
+        roots = (Path("bench"), Path("bench/prism"), Path("models/motion"))
+        (candidate,) = [root / file for root in roots if (root / file).is_file()]
+        assert sha(candidate) == digest
