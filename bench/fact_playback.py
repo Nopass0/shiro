@@ -162,7 +162,20 @@ def summarize(folder: Path, source=None):
         "late_callbacks": cb["late_callbacks"],
         "peak_late_ms": cb["peak_late_ms"],
         "process": memory,
+        "lost": result.get("lost"),
+        "warning": result.get("warning"),
         "verified_answer": correct,
+        "verified_session": bool(
+            correct
+            and memory
+            and memory.get("returncode") == 0
+            and not result.get("warning")
+            and not any((result.get("lost") or {}).values())
+            and overlap
+            and mute
+            and free
+            and during is None
+        ),
     }
 
 

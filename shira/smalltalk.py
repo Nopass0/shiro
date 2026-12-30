@@ -151,7 +151,7 @@ class Turn:
 
 
 def read_table(path):
-    data = path.read_bytes()
+    data = path.read_bytes().replace(b"\r\n", b"\n")
     if len(data) > 100000:
         raise ValueError("reply table is too large")
     rows = []

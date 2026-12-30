@@ -494,7 +494,12 @@ fn conversation_live() {
         .iter()
         .map(|line| json!({"user":line.user,"text":line.body,"info":line.info}))
         .collect::<Vec<_>>();
-    let data = json!({"case":case,"total_ms":total_ms,"events":log,"cold_ms":cold,"warmup_ms":5000,"callbacks":callbacks,"answers":results,"lines":lines});
+    let lost = json!({"capture":app.sound.lost_capture.load(Acquire),
+                      "transport":app.sound.lost_transport.load(Acquire),
+                      "output":app.sound.lost_output.load(Acquire)});
+    let data = json!({"case":case,"total_ms":total_ms,"events":log,"cold_ms":cold,"warmup_ms":5000,
+                     "callbacks":callbacks,"answers":results,"lines":lines,"lost":lost,
+                     "warning":app.state.warning});
     fs::write(dest.join("result.json"), serde_json::to_vec(&data).unwrap()).unwrap();
     println!("{} {}", data["lines"], data["answers"]);
     let warning = app.state.warning.clone();
@@ -503,6 +508,7 @@ fn conversation_live() {
         screenshots(&ctx, frames, &dest);
     }
     assert!(warning.is_empty(), "{warning}");
+    assert_eq!(lost, json!({"capture":0,"transport":0,"output":0}));
     if guide {
         let key = match case.as_str() {
             "lockhelp" => "help.lock",

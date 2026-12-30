@@ -194,6 +194,12 @@ pub struct Sound {
     held: AtomicU64,
     prevoice: AtomicU64,
     pub overflow: AtomicBool,
+    #[cfg(test)]
+    lost_output: AtomicU32,
+    #[cfg(test)]
+    lost_transport: AtomicU32,
+    #[cfg(test)]
+    lost_capture: AtomicU32,
     pub device_error: AtomicBool,
     pub mic_level: AtomicU32,
     pub desktop_level: AtomicU32,
@@ -292,6 +298,8 @@ impl Sound {
         samples: impl ExactSizeIterator<Item = i16>,
     ) {
         if !self.pcm.write(token, rate, reserve_ms, samples) {
+            #[cfg(test)]
+            self.lost_output.fetch_add(1, AcqRel);
             self.overflow.store(true, Release);
         }
     }
@@ -365,6 +373,8 @@ fn packets(s: &Arc<Sound>, pipe: Sender) -> SyncSender<Packet> {
                 msg["ref"] = b64(&p.reference).into();
             }
             if !pipe.send(msg) {
+                #[cfg(test)]
+                s.lost_transport.fetch_add(1, AcqRel);
                 s.overflow.store(true, Release);
             }
         }
@@ -436,6 +446,8 @@ impl Recorder {
                     sound.reference.take(&mut p.reference)
                 };
                 if tx.try_send(p).is_err() {
+                    #[cfg(test)]
+                    sound.lost_capture.fetch_add(1, AcqRel);
                     sound.overflow.store(true, Release);
                 }
             }

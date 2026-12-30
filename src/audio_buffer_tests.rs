@@ -214,3 +214,21 @@ fn wasapi_and_microphone_periods_do_not_drop_the_echo_prefix() {
         }
     }
 }
+
+#[test]
+fn distinguish_full_capture_queue_from_playout_and_transport() {
+    let s = Sound::new();
+    s.set_input(1);
+    let (tx, _rx) = mpsc::sync_channel(1);
+    let mut mic = Recorder::new(RATE as u32, false, s.clone(), tx);
+    for _ in 0..BLOCK * 3 {
+        mic.push(0.05);
+    }
+    assert!(s.overflow.swap(false, AcqRel));
+    assert_eq!(s.lost_capture.load(Acquire), 2);
+    assert_eq!(s.lost_transport.load(Acquire), 0);
+    assert_eq!(s.lost_output.load(Acquire), 0);
+    s.enqueue(0, 12000, std::iter::repeat_n(0, 10));
+    assert!(s.overflow.load(Acquire));
+    assert_eq!(s.lost_output.load(Acquire), 1);
+}

@@ -190,3 +190,12 @@ def test_actual_integration_keeps_only_numeric_context(tmp_path):
         assert len(local.history) <= 8
     finally:
         local.close()
+
+
+def test_reply_table_allows_windows_line_endings_but_rejects_new_content(tmp_path):
+    table = tmp_path / "words.tsv"
+    data = Path("data/smalltalk_lines.tsv").read_bytes().replace(b"\r\n", b"\n")
+    table.write_bytes(data.replace(b"\n", b"\r\n"))
+    assert Speaker.open(MODELS, True, table) is not None
+    table.write_bytes(data.replace("Рада".encode(), "Ура".encode()) + b"# altered\r\n")
+    assert Speaker.open(MODELS, True, table) is None
