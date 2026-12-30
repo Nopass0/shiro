@@ -1,0 +1,21 @@
+{
+  "sha256": "54e03c9cd57a30c64585aff353b8e736520907a6c81b900b8f58728aca3735f6",
+  "bytes": 82188,
+  "distinct_input_vectors": 5568,
+  "distinct_texts": 17712,
+  "n": 19264,
+  "exact": 19264,
+  "template_holdout": 2742,
+  "legacy_group_including_train": 2944,
+  "intersection": [
+    420,
+    420
+  ],
+  "errors": [],
+  "p_min": 0.980205,
+  "latency_us_p50_p95_p99": [
+    89.26,
+    280.52,
+    1261.88
+  ]
+}

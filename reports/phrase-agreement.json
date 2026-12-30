@@ -1,0 +1,513 @@
+{
+  "dataset": "phrase_pairs_v1",
+  "protocol": "Grouped cases held from training. One CPU thread. p50 and p95 in microseconds.",
+  "runs": {
+    "agreement-shira": {
+      "config": {
+        "torch": 1,
+        "seed": 128,
+        "steps": 1300,
+        "batch": 112,
+        "lr": 0.012,
+        "plain": false,
+        "algorithm": "shira",
+        "share": true,
+        "blocked": true,
+        "single": false,
+        "final": false
+      },
+      "weights": 21431,
+      "vocab": 71,
+      "optimizer_bytes": 46554,
+      "best": 1000,
+      "dev": [
+        {
+          "step": 1,
+          "exact": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "step": 25,
+          "exact": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "step": 50,
+          "exact": [
+            0,
+            0,
+            12
+          ]
+        },
+        {
+          "step": 100,
+          "exact": [
+            814,
+            805,
+            837
+          ]
+        },
+        {
+          "step": 150,
+          "exact": [
+            910,
+            913,
+            923
+          ]
+        },
+        {
+          "step": 200,
+          "exact": [
+            960,
+            962,
+            960
+          ]
+        },
+        {
+          "step": 250,
+          "exact": [
+            961,
+            960,
+            961
+          ]
+        },
+        {
+          "step": 400,
+          "exact": [
+            960,
+            961,
+            961
+          ]
+        },
+        {
+          "step": 600,
+          "exact": [
+            963,
+            963,
+            963
+          ]
+        },
+        {
+          "step": 800,
+          "exact": [
+            968,
+            968,
+            968
+          ]
+        },
+        {
+          "step": 1000,
+          "exact": [
+            969,
+            969,
+            969
+          ]
+        },
+        {
+          "step": 1200,
+          "exact": [
+            969,
+            969,
+            969
+          ]
+        },
+        {
+          "step": 1300,
+          "exact": [
+            969,
+            969,
+            969
+          ]
+        }
+      ],
+      "held": {
+        "1": {
+          "n": 2742,
+          "exact_slots": 2742,
+          "exact": 2742,
+          "n_diff": 0,
+          "rejected": 0,
+          "wrong_pass": 0,
+          "errors": {},
+          "examples": [],
+          "latency_us": [
+            107.99,
+            225.48
+          ]
+        },
+        "2": {
+          "n": 2742,
+          "exact_slots": 2742,
+          "exact": 2742,
+          "n_diff": 0,
+          "rejected": 0,
+          "wrong_pass": 0,
+          "errors": {},
+          "examples": [],
+          "latency_us": [
+            207.59,
+            576.07
+          ]
+        },
+        "3": {
+          "n": 2742,
+          "exact_slots": 2742,
+          "exact": 2742,
+          "n_diff": 0,
+          "rejected": 0,
+          "wrong_pass": 0,
+          "errors": {},
+          "examples": [],
+          "latency_us": [
+            273.22,
+            677.88
+          ]
+        }
+      }
+    },
+    "agreement-adam": {
+      "config": {
+        "torch": 1,
+        "seed": 128,
+        "steps": 1300,
+        "batch": 112,
+        "lr": 0.012,
+        "plain": false,
+        "algorithm": "adam",
+        "share": true,
+        "blocked": true,
+        "single": false,
+        "final": false
+      },
+      "weights": 21431,
+      "vocab": 71,
+      "optimizer_bytes": 171484,
+      "best": 1200,
+      "dev": [
+        {
+          "step": 1,
+          "exact": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "step": 25,
+          "exact": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "step": 50,
+          "exact": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "step": 100,
+          "exact": [
+            426,
+            431,
+            531
+          ]
+        },
+        {
+          "step": 150,
+          "exact": [
+            850,
+            854,
+            852
+          ]
+        },
+        {
+          "step": 200,
+          "exact": [
+            958,
+            958,
+            955
+          ]
+        },
+        {
+          "step": 250,
+          "exact": [
+            959,
+            959,
+            958
+          ]
+        },
+        {
+          "step": 400,
+          "exact": [
+            963,
+            963,
+            963
+          ]
+        },
+        {
+          "step": 600,
+          "exact": [
+            963,
+            963,
+            963
+          ]
+        },
+        {
+          "step": 800,
+          "exact": [
+            961,
+            963,
+            965
+          ]
+        },
+        {
+          "step": 1000,
+          "exact": [
+            969,
+            969,
+            969
+          ]
+        },
+        {
+          "step": 1200,
+          "exact": [
+            969,
+            969,
+            969
+          ]
+        },
+        {
+          "step": 1300,
+          "exact": [
+            969,
+            969,
+            969
+          ]
+        }
+      ],
+      "held": {
+        "1": {
+          "n": 2742,
+          "exact_slots": 2742,
+          "exact": 2742,
+          "n_diff": 0,
+          "rejected": 2,
+          "wrong_pass": 0,
+          "errors": {},
+          "examples": [],
+          "latency_us": [
+            111.4,
+            450.53
+          ]
+        },
+        "2": {
+          "n": 2742,
+          "exact_slots": 2742,
+          "exact": 2742,
+          "n_diff": 0,
+          "rejected": 3,
+          "wrong_pass": 0,
+          "errors": {},
+          "examples": [],
+          "latency_us": [
+            211.07,
+            3262.07
+          ]
+        },
+        "3": {
+          "n": 2742,
+          "exact_slots": 2742,
+          "exact": 2742,
+          "n_diff": 0,
+          "rejected": 3,
+          "wrong_pass": 0,
+          "errors": {},
+          "examples": [],
+          "latency_us": [
+            296.35,
+            834.68
+          ]
+        }
+      }
+    },
+    "nocopy": {
+      "config": {
+        "torch": 1,
+        "seed": 128,
+        "steps": 1300,
+        "batch": 112,
+        "lr": 0.012,
+        "plain": false,
+        "algorithm": "shira",
+        "share": false,
+        "blocked": true,
+        "single": false,
+        "final": false
+      },
+      "weights": 21755,
+      "vocab": 75,
+      "optimizer_bytes": 47250,
+      "best": 1200,
+      "dev": [
+        {
+          "step": 1,
+          "exact": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "step": 25,
+          "exact": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "step": 50,
+          "exact": [
+            6,
+            8,
+            13
+          ]
+        },
+        {
+          "step": 100,
+          "exact": [
+            749,
+            747,
+            750
+          ]
+        },
+        {
+          "step": 150,
+          "exact": [
+            934,
+            932,
+            934
+          ]
+        },
+        {
+          "step": 200,
+          "exact": [
+            954,
+            954,
+            956
+          ]
+        },
+        {
+          "step": 250,
+          "exact": [
+            952,
+            954,
+            954
+          ]
+        },
+        {
+          "step": 400,
+          "exact": [
+            961,
+            962,
+            963
+          ]
+        },
+        {
+          "step": 600,
+          "exact": [
+            966,
+            966,
+            966
+          ]
+        },
+        {
+          "step": 800,
+          "exact": [
+            962,
+            963,
+            964
+          ]
+        },
+        {
+          "step": 1000,
+          "exact": [
+            969,
+            969,
+            969
+          ]
+        },
+        {
+          "step": 1200,
+          "exact": [
+            969,
+            969,
+            969
+          ]
+        },
+        {
+          "step": 1300,
+          "exact": [
+            969,
+            969,
+            969
+          ]
+        }
+      ],
+      "held": {
+        "1": {
+          "n": 2742,
+          "exact_slots": 2742,
+          "exact": 2742,
+          "n_diff": 0,
+          "rejected": 0,
+          "wrong_pass": 0,
+          "errors": {},
+          "examples": [],
+          "latency_us": [
+            107.58,
+            337.25
+          ]
+        },
+        "2": {
+          "n": 2742,
+          "exact_slots": 2742,
+          "exact": 2742,
+          "n_diff": 0,
+          "rejected": 0,
+          "wrong_pass": 0,
+          "errors": {},
+          "examples": [],
+          "latency_us": [
+            199.52,
+            767.0
+          ]
+        },
+        "3": {
+          "n": 2742,
+          "exact_slots": 2742,
+          "exact": 2742,
+          "n_diff": 0,
+          "rejected": 0,
+          "wrong_pass": 0,
+          "errors": {},
+          "examples": [],
+          "latency_us": [
+            282.86,
+            4444.1
+          ]
+        }
+      }
+    }
+  }
+}

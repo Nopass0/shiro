@@ -18,7 +18,7 @@ from shira.phrasing import (
 )
 
 
-def parallel(m, inflect=True):
+def parallel(m, inflect=True, share=False):
     """One supervised alignment of words. This function is never shipped."""
     if not m.valid():
         raise ValueError(m)
@@ -114,6 +114,8 @@ def parallel(m, inflect=True):
         main = "хорошо" if b else "хорошо, договорились"
     if m.delay and a != "late":
         main += " через"
+    if share and a in ("moved", "ready", "received"):
+        main = main.rsplit(" ", 1)[0] + " $" + a
     assert main
     place(6, 18, main)
     if m.delay:
@@ -154,20 +156,20 @@ def frames():
             yield Message(a, s, d, t, n, *bits)
 
 
-def examples(inflect=True):
+def examples(inflect=True, share=False):
     plans = list(frames())
-    pairs = [parallel(q, inflect) for q in plans]
+    pairs = [parallel(q, inflect, share) for q in plans]
     vocab = (PAD, MASK, *sorted(set(w for words in pairs for w in words) - {PAD, MASK}))
     index = {v: i for i, v in enumerate(vocab)}
     return (
         plans,
-        np.array([q.vector() for q in plans], np.int32),
+        np.array([q.vector(share) for q in plans], np.int32),
         np.array([[index[w] for w in words] for words in pairs], np.int16),
         vocab,
     )
 
 
-def split(plans):
+def split(plans, blocked=False):
     """Group all styles for each semantic pattern and noun before splitting.
 
     Withhold entire event/act combinations, except where the surface action
@@ -186,6 +188,24 @@ def split(plans):
         "received": "photo",
         "thank": "invoice",
     }
+    if blocked:
+        # Hide every identity and parameter value for a combination of
+        # sentence type, information density and explicit style requests.
+        def bucket(m):
+            code = (
+                m.act * 3721
+                + int(bool(m.day)) * 147
+                + int(m.day >= 4) * 113
+                + int(m.clock >= 0) * 337
+                + int(m.delay > 0) * 17
+                + sum(getattr(m, n) << i for i, n in enumerate(STYLE)) * 251
+            )
+            # A small integer permutation. Identical semantic inputs stay together.
+            return ((code * 196613 + 325007) ^ (code * 3323)) % 19
+
+        return np.array(
+            [2 if bucket(m) < 3 else 1 if bucket(m) == 3 else 0 for m in plans]
+        )
     # Shift individual style combinations to development. For unsupported noun cases
     # the token that would be needed must still appear in train.
     return np.array(

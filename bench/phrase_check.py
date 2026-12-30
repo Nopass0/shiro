@@ -13,8 +13,8 @@ from shira.phrasing import ACTS, SUBJECTS, Writer, surface
 
 def check(folder, report):
     plans = list(frames())
-    bins = split(plans)
     trace = json.loads((folder / "log.json").read_text())
+    bins = split(plans, trace["config"].get("blocked", False))
     plain = trace["config"]["plain"]
     with np.load(folder / "phrasing.npz", allow_pickle=False) as z:
         net = Writer(z)
@@ -38,7 +38,7 @@ def check(folder, report):
         for i, m in enumerate(plans):
             if bins[i] != 2:
                 continue
-            gold = parallel(m, not plain)
+            gold = parallel(m, not plain, net.shared)
             expected = surface(m, gold)
             start = time.perf_counter_ns()
             words, score = net.decode(m, steps)
@@ -82,7 +82,7 @@ def main():
     args = p.parse_args()
     out = dict(
         dataset="phrase_pairs_v1",
-        protocol="2,944 grouped cases held from training. One CPU thread. p50 and p95 in microseconds.",
+        protocol="Grouped cases held from training. One CPU thread. p50 and p95 in microseconds.",
         runs={},
     )
     for folder in args.folders:

@@ -74,7 +74,12 @@ MASK = "*"
 LENGTH = 37
 WIDTH = 64
 CASES = ("$nom", "$acc", "$prep")
-VARIABLES = ("$delay", "$day", "$time", *CASES)
+AGREEMENT = {
+    "$moved": ("перенесён", "перенесена", "перенесено"),
+    "$ready": ("готов", "готова", "готово"),
+    "$received": ("получен", "получена", "получено"),
+}
+VARIABLES = ("$delay", "$day", "$time", *CASES, *AGREEMENT)
 # Form and presentation do not affect semantic identity.
 SIZES = (len(ACTS), len(SUBJECTS), 3, 2, 2, 4, 4) + (2,) * len(STYLE)
 FIELDS = sum(SIZES)
@@ -155,8 +160,15 @@ class Message:
             out["$time"] = f"{self.clock // 60:02d}:{self.clock % 60:02d}"
         return out
 
-    def vector(self):
-        return tuple(np.cumsum((0,) + SIZES[:-1]) + np.asarray(self.codes()))
+    def vector(self, share=False):
+        bits = list(self.codes())
+        if share:
+            # Copy heads carry the exact name and articles. Expose only
+            # distinctions which change the surrounding syntax.
+            bits[1] = bits[5] = 0
+            if ACTS[self.act] not in ("propose", "decline"):
+                bits[6] = 0
+        return tuple(np.cumsum((0,) + SIZES[:-1]) + np.asarray(bits))
 
 
 def surface(plan, words):
@@ -172,6 +184,12 @@ def surface(plan, words):
             return None
         nom, _, _, acc, prep, _ = NOUNS[topic].split()
         values[cases[0]] = {CASES[0]: nom, CASES[1]: acc, CASES[2]: prep}[cases[0]]
+    agree = [w for w in tokens if w in AGREEMENT]
+    if agree:
+        if len(agree) != 1 or not cases or agree[0] != "$" + ACTS[plan.act]:
+            return None
+        gender = "mfn".index(NOUNS[topic][-1])
+        values[agree[0]] = AGREEMENT[agree[0]][gender]
     if sorted(w for w in tokens if w.startswith("$")) != sorted(values):
         return None
     cap = True
@@ -219,6 +237,7 @@ class Writer:
             )
         ):
             raise ValueError("unsupported output words")
+        self.shared = "$moved" in words
         self.words = words
         for name, shape in dict(
             base=(FIELDS, WIDTH),
@@ -247,7 +266,7 @@ class Writer:
     def decode(self, plan, steps=1):
         if not plan.valid() or steps not in (1, 2, 3):
             raise ValueError("unsupported message")
-        h = self.gain * self.base[list(plan.vector())].sum(0) + self.bias
+        h = self.gain * self.base[list(plan.vector(self.shared))].sum(0) + self.bias
         latent = self.initial
         for k in range(1, steps + 1):
             z = h + latent
