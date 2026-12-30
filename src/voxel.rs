@@ -14,6 +14,8 @@ mod crossing;
 mod experience;
 #[path = "voxel/motion.rs"]
 mod motion;
+#[path = "voxel/optical.rs"]
+mod optical;
 #[path = "voxel/pilot.rs"]
 mod pilot;
 #[path = "voxel/render.rs"]

@@ -22,6 +22,7 @@ struct Snapshot {
     course: Track,
     driver: Driver,
     latest: Decision,
+    estimate: Option<f32>,
     seen: u32,
     together: u32,
     turns: u32,
@@ -85,6 +86,9 @@ impl Arena {
             delayed: self.delayed.clone(),
             sparse: self.sparse.clone(),
             economy: self.economy,
+            optics: self.optics,
+            calibration: self.calibration.clone(),
+            estimate: self.estimate,
             cadence: self.cadence.clone(),
             clock: self.clock.clone(),
             seen: self.seen,
@@ -124,6 +128,7 @@ impl Arena {
             course: self.course.clone(),
             driver: self.driver.clone(),
             latest: self.latest,
+            estimate: self.estimate,
             seen: self.seen,
             together: self.together,
             turns: self.turns,
@@ -171,6 +176,7 @@ impl Arena {
             self.course = p.course;
             self.driver = p.driver;
             self.latest = p.latest;
+            self.estimate = p.estimate;
             self.seen = p.seen;
             self.together = p.together;
             self.turns = p.turns;
@@ -333,6 +339,35 @@ mod tests {
         worker.publish(&channel, 2);
         a.receive();
         assert_eq!(a.course.ticks, 2);
+    }
+
+    #[test]
+    fn calibration_survives_publication_without_sharing_mutable_history() {
+        let mut a = Arena::new(1371911);
+        a.economy = true;
+        a.delay = 2;
+        a.optics.adapt = true;
+        a.begin(true);
+        a.step();
+        let mut w = a.worker_copy();
+        assert!(w.optics.adapt && w.calibration.is_some());
+        w.step();
+        assert_ne!(a.context(), w.context());
+        let captured = w.estimate;
+        assert!(captured.is_some());
+        a.estimate = None;
+        a.lane = Some(fake_lane(&a));
+        let channel = a.lane.as_ref().unwrap().mailbox.clone();
+        w.publish(&channel, 0);
+        a.receive();
+        assert_eq!(a.estimate, captured);
+        assert_eq!(a.context(), w.context());
+        assert_eq!(a.latest, w.latest);
+        a.pause();
+        assert!(a.calibration.is_none() && a.lane.is_none());
+        assert!(w.calibration.is_some());
+        a.begin(true);
+        assert_eq!(a.estimate, None);
     }
 
     #[test]

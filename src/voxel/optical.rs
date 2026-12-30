@@ -1,7 +1,7 @@
 //! Horizontal camera motion from a pair of RGB frames. Only calibrated image
 //! dimensions and the actions actually sent to the actuator are available.
-use crate::motion::Decision;
-use crate::render::{F, H, W};
+use super::motion::Decision;
+use super::render::{F, H, W};
 
 const N: usize = 400;
 const STEP: f32 = 0.2;

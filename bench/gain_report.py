@@ -16,11 +16,11 @@ from pathlib import Path
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
-LOCK = ROOT / "reports/gain-freeze.json"
+LOCK = ROOT / "reports/gain-shared-freeze.json"
 PARTS = {"dev": (1371909, 10), "test": (1582049, 96)}
 FILES = (
     "bench/gain.rs",
-    "bench/gain_sensor.rs",
+    "src/voxel/optical.rs",
     "bench/gain_report.py",
     "src/voxel/scene.rs",
     "src/voxel/render.rs",

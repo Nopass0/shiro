@@ -1,5 +1,6 @@
 //! Single-threaded closed-loop sensitivity changes on our own 3D tracks.
 #![allow(dead_code)]
+#[path = "../src/voxel/optical.rs"]
 mod gain_sensor;
 #[path = "../src/voxel/motion.rs"]
 mod motion;

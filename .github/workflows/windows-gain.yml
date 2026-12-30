@@ -27,8 +27,8 @@ jobs:
           python-version: '3.12'
       - name: Identify the CPU and verify the telemetry reader
         run: |
-          Get-CimInstance Win32_OperatingSystem | Select-Object Caption,Version,OSArchitecture
-          Get-CimInstance Win32_Processor | Select-Object Name,NumberOfLogicalProcessors
+          Get-CimInstance Win32_OperatingSystem | Select-Object Caption,Version,OSArchitecture | Format-List
+          Get-CimInstance Win32_Processor | Select-Object Name,NumberOfLogicalProcessors | Format-List
           rustc --version --verbose
           python -m pip install --only-binary=:all: numpy==2.2.6 pytest
           if ($LASTEXITCODE -ne 0) { throw 'Missing CPU test dependencies' }

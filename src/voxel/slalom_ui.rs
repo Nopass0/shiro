@@ -2,6 +2,7 @@
 use super::{
     canvas, keyboard_input,
     motion::Decision,
+    optical::Sensor,
     pause_requested,
     render::Frame,
     reticle,
@@ -22,6 +23,9 @@ const LAG_MODEL: &[u8] = include_bytes!("../../models/slalom_lag.bin");
 
 const CADENCE_MODEL: &[u8] = include_bytes!("../../models/slalom_cadence.bin");
 const CLOCK_POLICY: u32 = 6;
+
+#[path = "slalom_optics.rs"]
+mod optics;
 
 #[path = "slalom_thread.rs"]
 mod runner;
@@ -50,6 +54,9 @@ pub(super) struct Arena {
     delayed: Head,
     sparse: Head,
     economy: bool,
+    optics: optics::Settings,
+    calibration: Option<Box<Sensor>>,
+    estimate: Option<f32>,
     cadence: Cadence,
     clock: VisualClock,
     seen: u32,
@@ -103,6 +110,9 @@ impl Arena {
             delayed: Head::read(LAG_MODEL).expect("delayed slalom weights"),
             sparse: Head::read(CADENCE_MODEL).expect("two-rate slalom weights"),
             economy: false,
+            optics: optics::Settings::default(),
+            calibration: None,
+            estimate: None,
             cadence: Cadence::default(),
             clock: VisualClock::default(),
             first: 0,
@@ -145,6 +155,7 @@ impl Arena {
         self.pending = Pending::default();
         self.clock.reset();
         self.cadence.reset();
+        self.calibration = None;
         self.next_goal = None;
         self.latest = Decision::default();
     }
@@ -161,6 +172,7 @@ impl Arena {
         self.pause();
         self.first = goal;
         self.seen = 0;
+        self.estimate = None;
         self.course = Track::new(seed, goal, self.hard);
         self.course.late = self.wind;
         self.driver.reset();
@@ -184,6 +196,7 @@ impl Arena {
             self.driver.reset();
         }
         self.began = true;
+        self.estimate = None;
         self.epoch = self.epoch.saturating_add(1);
         self.auto = auto;
         self.active = true;
@@ -590,6 +603,13 @@ impl Arena {
             }
         }
         let t = Instant::now();
+        if sparse && self.optics.adapt && fresh {
+            let sensor = self
+                .calibration
+                .get_or_insert_with(|| Box::new(Sensor::new()));
+            let _ = sensor.observe(&self.frame.rgb);
+            self.estimate = Some(sensor.scale());
+        }
         let a = if sparse {
             self.cadence.decide(
                 &mut self.driver,
@@ -622,6 +642,11 @@ impl Arena {
         } else {
             self.manual()
         };
+        // Adjust at the actuator, never on a pending action or manual input.
+        let a = match &mut self.calibration {
+            Some(sensor) if sparse && self.optics.adapt => sensor.apply(a),
+            _ => a,
+        };
         let cost = t.elapsed().as_secs_f32() * 1000.;
         self.latency = if self.latency == 0. {
             cost
@@ -632,7 +657,14 @@ impl Arena {
         let jumping = self.course.jumps;
         let knocks = self.course.gusts + self.course.knocks;
         let passed = self.course.done;
+        // Only the private simulator applies the disturbance. The estimator
+        // cannot inspect the selected factor, tick, seed or true sensitivity.
+        let base = self.course.scale;
+        if sparse {
+            self.course.scale *= self.optics.factor(self.course.seed, self.course.ticks);
+        }
         self.course.step(a);
+        self.course.scale = base;
         if self.course.jumps != jumping {
             self.flash_until = self.course.ticks + 5;
         }
@@ -878,13 +910,19 @@ impl Arena {
                             .on_hover_text("Вторая сеть видит ещё не исполненные команды. Выключи для сравнения с первой на том же маршруте.");
                     }
                     if before != (self.delay, self.compensate, self.economy) {
+                        if !self.economy {
+                            self.optics = optics::Settings::default();
+                        }
                         self.restart(self.course.seed, self.first);
                     }
                 });
+                if self.economy {
+                    self.optical_controls(ui);
+                }
             }
             ui.add_space(6.);
             let w=ui.available_width();
-            let reserve=(if w<560.{264.}else{205.})+if !self.auto {0.}else if w<610.{70.}else{35.};
+            let reserve=(if w<560.{264.}else{205.})+if !self.auto {0.}else if w<610.{70.}else{35.}+if self.auto && self.economy {32.}else{0.};
             let width=w.min((h-reserve).max(158.)*16./9.).clamp(16.,1152.);
             ui.vertical_centered(|ui|self.show(ui,width));
             ui.add_space(6.);

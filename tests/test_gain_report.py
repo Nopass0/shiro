@@ -92,3 +92,37 @@ def test_paired_outcomes_are_resampled_by_route():
     assert out["delta_pp"] == 50 and out["gained"] == 12 and out["same"] == 12
     assert out["paired_ci95_pp"] == [0.0, 100.0]
     assert saved == records
+
+
+def test_shared_client_uses_the_frozen_sensor_and_benchmark():
+    """Recreate the three pre-move source files and verify their original hashes."""
+    import hashlib
+    import json
+
+    from bench.gain_report import LOCK, ROOT, signature
+
+    stamp = signature()
+    assert stamp == json.loads(LOCK.read_bytes())
+    previous = json.loads((ROOT / "reports/gain-freeze.json").read_bytes())
+    optical = "src/voxel/optical.rs"
+    old = "bench/gain_sensor.rs"
+    latest = stamp["sources"]
+    del latest[optical]
+    for name, text in (
+        (old, (ROOT / optical).read_text().replace("use super::", "use crate::", 2)),
+        (
+            "bench/gain.rs",
+            (ROOT / "bench/gain.rs")
+            .read_text()
+            .replace('#[path = "../src/voxel/optical.rs"]\n', ""),
+        ),
+        (
+            "bench/gain_report.py",
+            (ROOT / "bench/gain_report.py")
+            .read_text()
+            .replace(optical, old)
+            .replace("gain-shared-freeze.json", "gain-freeze.json"),
+        ),
+    ):
+        latest[name] = hashlib.sha256(text.encode()).hexdigest()
+    assert previous == stamp

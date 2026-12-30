@@ -1,0 +1,26 @@
+{
+  "sources": {
+    "bench/gain.rs": "bd0b5a650b1d5b9d8617cca226074ce40534a38ec13acdc7ac6a1ab360ecc456",
+    "src/voxel/optical.rs": "3d1c94ad35b872b2e91babd8f88539b5d8c1348cd99fda919cc236de6909af73",
+    "bench/gain_report.py": "ab35c074f2e26deb35e6607c86cbaed22c6e2b1cbfadef3590d6f74e4a42c9b4",
+    "src/voxel/scene.rs": "ac694b48a1f8d9f5da2db835b733aa30fc1378276679c13731bee52ece7fce03",
+    "src/voxel/render.rs": "5c08599be70133ca30337d09f7247d50bf916b52cebaf9cb14f7d9881a01758e",
+    "src/voxel/motion.rs": "5e96e3ace00d700affbc2c2a6544aa3bf2559ff6168856dd4f75258961b52b23",
+    "src/voxel/slalom.rs": "c5ef31d4345c0b6f5847e4e8096d322d617623929e00fd7ed4f2be09c0ec7bd2",
+    "src/voxel/slalom/track.rs": "61946b3507d5287dfb1d86746a957110fbb66c5f833b2f6361ac4a1d95b61179",
+    "src/voxel/slalom/brain.rs": "cac73420d20d9946a722400969d0272c61df03a046238fb545e6cefd3e43c978",
+    "src/voxel/slalom/lag.rs": "7fc923645b478c359e1e450bef3ba6486ff260093819b1e599419c4b362b6eef",
+    "src/voxel/slalom/cadence.rs": "f34c3609c1afa87067aa36530c66341d3f8207086f32301974965b50f39a28b2",
+    "src/voxel/slalom/retina.rs": "589b6e810030744abf6e24699a8825d93cfcfc747c59445c24053c1d43117ee3",
+    "models/motion-slalom.bin": "cda124eff08e0064d65eaf8dd36114faa3d2277ba07d3c9b2b3794bca3510787",
+    "models/slalom_cadence.bin": "682f28a70b55dc5b9816c2f15f1e87d2db27b1df241640f7ffe3a2701d7bb25e"
+  },
+  "test": [
+    1582049,
+    96
+  ],
+  "dev": [
+    1371909,
+    10
+  ]
+}
