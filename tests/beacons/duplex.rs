@@ -6,6 +6,8 @@ use shiro_chase::{
     scene::{Action, FWD},
     trial::Rate,
 };
+#[path = "scheduling.rs"]
+mod scheduling;
 
 fn audible_at(samples: &[[i16; 2]], at: usize) -> bool {
     // A 16 ms window centred on the tick, with exactly the callback's
@@ -24,6 +26,7 @@ fn audible_at(samples: &[[i16; 2]], at: usize) -> bool {
 #[ignore = "needs local voice weights, synthetic microphone and CPU callback lab"]
 fn beacon_voice_live() {
     assert_eq!(std::env::var("SHIRO_LAB_PLAYBACK").as_deref(), Ok("1"));
+    let machine = scheduling::Machine::restrict();
     let root = std::env::var_os("SHIRO_AUDIO_LAB_ROOT")
         .map(PathBuf::from)
         .unwrap_or_else(|| std::env::current_dir().unwrap());
@@ -42,12 +45,19 @@ fn beacon_voice_live() {
     let total_ms = near.len() / 16;
     let (ctx, mut app) = fixture(Page::Islands);
     let sound = app.sound.clone();
+    if machine.is_some() {
+        sound.packet_trace.rows.lock().unwrap().reserve(600);
+        sound.packet_trace.enabled.store(true, Release);
+    }
     let t0 = Instant::now();
     let engine = Worker::open(&root, true, Some(sound.hook()), ctx.clone()).unwrap();
     let worker = Worker::open(&root, false, None, ctx.clone()).unwrap();
     assert!(engine.send(json!({"cmd":"warm"})));
     let speaker = wait_for(&engine, "speaker");
     assert_eq!(speaker["rate"], 24000);
+    if machine.is_some() {
+        assert_eq!(speaker["processor_limit"], 2);
+    }
     setup(&engine, &sound, 1);
     let ready = wait_for(&worker, "ready");
     let cold = ms(t0.elapsed());
@@ -73,6 +83,9 @@ fn beacon_voice_live() {
         }
     }
     let origin = Instant::now() + Duration::from_millis(36);
+    let load = machine
+        .as_ref()
+        .map(|_| scheduling::load(origin, Duration::from_millis(total_ms as u64)));
     let io = thread::spawn(move || stream(sound, sender, near, origin, 0.19, None));
     let mut peak = Duration::ZERO;
     realtime(0, origin, &mut peak);
@@ -131,6 +144,7 @@ fn beacon_voice_live() {
         next = (t / 50 + 1) * 50;
     }
     let (mix, callbacks) = io.join().unwrap();
+    let applied_load = load.map(|l| l.join().unwrap());
     app.tick();
     let trace = app.voxel.test_beacon_samples();
     let mut voice_move = 0;
@@ -176,6 +190,10 @@ fn beacon_voice_live() {
         "cancel_seen_ms":cancelled,"last":app.voxel.brief(),"worked":app.voxel.race_assessment()});
     let data = json!({"scenario":case,"cold_ms":cold,"speaker":speaker,"length_ms":total_ms,
         "audio":callbacks,"summary":summary,"heard":observed,"warning":warning,
+        "probe":std::env::var("SHIRO_BEACON_PROBE").ok(),
+        "load":applied_load,
+        "packet_priority":app.sound.packet_trace.priority.load(Acquire),
+        "packet_delay_us":&*app.sound.packet_trace.rows.lock().unwrap(),
         "columns":["ready_ms","tick","round","goal","fresh","revision","applied","keys","yaw",
           "pitch","reply_audio","hits","jumps","mistakes","goal_changes","last_choice_us","cycle_us"],
         "motion":rows,"screen":timeline,
@@ -186,6 +204,10 @@ fn beacon_voice_live() {
     println!("{} {} {} {}", case, summary, data["heard"], data["warning"]);
     if record {
         screenshots(&ctx, frames, &dest);
+    }
+    if machine.is_some() {
+        assert!(data["packet_delay_us"].as_array().unwrap().len() > 200);
+        assert_eq!(data["packet_priority"], i32::from(data["probe"] != "plain"));
     }
     assert_eq!((stale, later), (0, 0));
     assert!(halted.is_some() && cancelled.is_some() && app.voxel.active_race() == 0);

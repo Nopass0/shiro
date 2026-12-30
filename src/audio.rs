@@ -222,6 +222,8 @@ pub struct Sound {
     lost_transport: AtomicU32,
     #[cfg(test)]
     lost_capture: AtomicU32,
+    #[cfg(test)]
+    packet_trace: packet_probe::Trace,
     pub device_error: AtomicBool,
     pub mic_level: AtomicU32,
     pub desktop_level: AtomicU32,
@@ -402,6 +404,8 @@ use resample::Resample;
 
 struct Packet {
     generation: u64,
+    #[cfg(test)]
+    sent: Option<std::time::Instant>,
     sequence: u64,
     desktop: bool,
     samples: [i16; BLOCK],
@@ -415,15 +419,22 @@ fn b64(x: &[i16]) -> String {
     }
     STANDARD.encode(&data[..x.len().min(BLOCK) * 2])
 }
+#[cfg(test)]
+mod packet_probe;
+
 fn packets(s: &Arc<Sound>, pipe: Sender) -> SyncSender<Packet> {
     let (tx, rx) = mpsc::sync_channel::<Packet>(10);
     let s = s.clone();
     thread::spawn(move || {
+        #[cfg(test)]
+        s.packet_trace.begin();
         let mut contact = contact::Backoff::default();
         for p in rx {
             if p.generation != s.generation.load(Acquire) {
                 continue;
             }
+            #[cfg(test)]
+            let received = p.sent.map(|_| std::time::Instant::now());
             let mut msg = json!({"cmd":"frame","generation":p.generation,"source":if p.desktop{"desktop"}else{"mic"},"pcm":b64(&p.samples),"playing":p.playing});
             if !p.desktop {
                 msg["ref"] = b64(&p.reference).into();
@@ -453,6 +464,10 @@ fn packets(s: &Arc<Sound>, pipe: Sender) -> SyncSender<Packet> {
                 #[cfg(test)]
                 s.lost_transport.fetch_add(1, AcqRel);
                 s.overflow.store(true, Release);
+            }
+            #[cfg(test)]
+            if let (Some(queued), Some(read)) = (p.sent, received) {
+                s.packet_trace.save(p.sequence, queued, read);
             }
         }
     });
@@ -512,6 +527,8 @@ impl Recorder {
                 }
                 let mut p = Packet {
                     generation: *generation,
+                    #[cfg(test)]
+                    sent: sound.packet_trace.stamp(*desktop),
                     sequence: if *desktop {
                         0
                     } else {

@@ -6,6 +6,10 @@ on:
         description: Include software-rendered images of the two synthetic exercises
         type: boolean
         default: true
+      compare:
+        description: Compare packet delivery and motor timing on two CPUs
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -57,7 +61,7 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw 'Near-end inputs' }
       - name: Verify isolated input and fresh frames
         run: |
-          python -B -m pytest -q tests/test_beacons_ear.py tests/test_race_ear.py tests/test_beacons_report.py
+          python -B -m pytest -q tests/test_beacons_ear.py tests/test_race_ear.py tests/test_beacons_report.py tests/test_beacons_pair.py
           if ($LASTEXITCODE -ne 0) { throw 'Voice decision tests' }
           cargo test --locked -p shiro-chase --lib -- --test-threads=1
           if ($LASTEXITCODE -ne 0) { throw 'Motion core' }
@@ -89,6 +93,16 @@ jobs:
           python -B -m bench.beacons_report staging/beacons staging/beacons/replay.json
           if ($LASTEXITCODE -ne 0) { throw 'No readable traces' }
           if ($failures.Count) { throw "Failed in $($failures -join ', ')" }
+      - name: Repeat on two CPUs under the same load
+        if: inputs.compare
+        run: |
+          $records = cargo --config 'profile.test.package.shiro.opt-level=2' --config 'profile.test.package.shiro-chase.opt-level=2' test --locked --bin shiro --no-run --message-format=json
+          if ($LASTEXITCODE -ne 0) { throw 'Compiled binary unavailable' }
+          $tests = @($records | ForEach-Object { $_ | ConvertFrom-Json } | Where-Object { $_.reason -eq 'compiler-artifact' -and $_.target.name -eq 'shiro' -and $_.profile.test -and $_.executable })
+          if ($tests.Count -ne 1) { throw 'Expected one client test executable' }
+          $binary = $tests[0].executable
+          python -B -u -m bench.beacons_pair $binary staging/beacons/comparison.json
+          if ($LASTEXITCODE -ne 0) { throw 'Load comparison failed' }
       - name: Export synthetic exercise only
         if: always()
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
@@ -97,6 +111,7 @@ jobs:
           path: |
             staging/beacons/acoustic-inputs.json
             staging/beacons/replay.json
+            staging/beacons/comparison.json
             staging/beacons/*/input.json
             staging/beacons/*/result.json
             staging/beacons/*/session.wav

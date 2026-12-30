@@ -62,6 +62,9 @@ impl Runner {
         let handle = thread::Builder::new()
             .name("shiro-beacons".into())
             .spawn(move || {
+                #[cfg(all(windows, test))]
+                let compare_sleep = std::env::var("SHIRO_LAB_PLAYBACK").as_deref() == Ok("1")
+                    && std::env::var("SHIRO_BEACON_PROBE").as_deref() == Ok("both");
                 let cancelled = || quitting.load(Acquire) || stop.load(Acquire) != generation;
                 let (sight, motor) = shiro_chase::weights();
                 let mut due = Instant::now();
@@ -71,6 +74,13 @@ impl Runner {
                     }
                     let now = Instant::now();
                     if now < due {
+                        // Only the scheduled CPU comparison uses a non-park
+                        // wait. Cancellation is rechecked before every step.
+                        #[cfg(all(windows, test))]
+                        if compare_sleep {
+                            thread::sleep(due - now);
+                            continue;
+                        }
                         thread::park_timeout(due - now);
                         continue;
                     }
