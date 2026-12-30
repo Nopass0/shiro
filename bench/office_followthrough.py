@@ -158,7 +158,7 @@ def main():
     args.add_argument(
         "--split",
         default="session",
-        choices=["session", "dev", "held", "check", "blind"],
+        choices=["session", "dev", "held", "check", "blind", "limits"],
     )
     args.add_argument("--compare", type=Path)
     args.add_argument("--graph", choices=["fp16", "q7", "q8"], required=True)

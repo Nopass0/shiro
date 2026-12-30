@@ -45,13 +45,16 @@ def record(index, row):
 
 
 def requests(split):
-    if split == "session":
+    if split in ("session", "limits"):
         from bench.office_followthrough_cases import SESSIONS
+        from bench.office_limit_cases import LIMITS
+
+        values, start = (SESSIONS, 52000) if split == "session" else (LIMITS, 61000)
 
         rows = []
-        for i, (bits, condition, text) in enumerate(SESSIONS):
+        for i, (bits, condition, text) in enumerate(values):
             flags = "".join("1" if bits & n else "0" for n in (8, 32, 16))
-            rows.append(record(52000 + i, (bits & 7, flags, condition, text)))
+            rows.append(record(start + i, (bits & 7, flags, condition, text)))
         return rows
     if split in ("check", "blind"):
         from bench.office_unbound_cases import BLIND, CHECK
@@ -171,6 +174,8 @@ def evaluate(path, split):
         listing = listing.with_name("office_unbound_cases.py")
     elif split == "session":
         listing = listing.with_name("office_followthrough_cases.py")
+    elif split == "limits":
+        listing = listing.with_name("office_limit_cases.py")
     return {
         "split": split,
         "acoustic": ID,
@@ -183,7 +188,9 @@ def evaluate(path, split):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("split", choices=["dev", "held", "check", "blind", "session"])
+    p.add_argument(
+        "split", choices=["dev", "held", "check", "blind", "session", "limits"]
+    )
     p.add_argument("source", type=Path)
     p.add_argument("--base", type=Path)
     p.add_argument("--cache", type=Path)
