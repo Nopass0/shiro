@@ -23,6 +23,7 @@ mod draft;
 mod folder;
 mod lesson;
 mod panel;
+mod statement;
 mod vision;
 use draft::Report;
 
@@ -246,6 +247,7 @@ enum Action {
     Recheck(Snapshot, usize),
     Save(Check),
     Draft(Report),
+    Statement(Report, statement::Step),
 }
 enum Outcome {
     Empty,
@@ -255,11 +257,14 @@ enum Outcome {
     Revisit(Candidate, String),
     Ready(Check),
     Saved(Report),
+    Reviewed(Report, Result<(), String>),
     Written(PathBuf, PathBuf),
 }
 
 enum Engine {
     Totals,
+    Statement,
+    Browser,
     Note,
     Compare,
     Choices,
@@ -271,6 +276,15 @@ fn command(engine: Engine, root: &Path) -> Result<Command, String> {
     let mut cmd = Command::new(python);
     cmd.current_dir(root).env_clear().arg("-I");
     let entry = match engine {
+        Engine::Statement => {
+            cmd.arg("-S");
+            "integrations.office.statement"
+        }
+        Engine::Browser => {
+            cmd.arg("-S");
+            statement::browser_env(&mut cmd);
+            "integrations.office.statement_browser"
+        }
         Engine::Totals | Engine::Note | Engine::Compare => {
             cmd.arg("-S");
             if matches!(engine, Engine::Note) {
@@ -387,6 +401,10 @@ fn perform(
             (source, raw, 0, vec![], None)
         }
         Action::Toggle(receipt) => return Ok(Outcome::Renamed(receipt.toggle(stop, global)?)),
+        Action::Statement(mut report, step) => {
+            let checked = statement::advance(root, &mut report, step, stop, global);
+            return Ok(Outcome::Reviewed(report, checked));
+        }
         Action::Draft(report) => {
             let (file, undo) = report.write(stop, global)?;
             return Ok(if let Some(receipt) = undo {
@@ -538,6 +556,7 @@ pub(super) struct Sheet {
     job: Option<JoinHandle<Result<Outcome, String>>>,
     writing: bool,
     drafting: bool,
+    reporting: Option<statement::Step>,
     csv: Csv,
     retry: Option<Candidate>,
     pair: compare::Panel,
@@ -646,6 +665,10 @@ impl Sheet {
         self.next = None;
         self.writing = matches!(action, Action::Save(_));
         self.drafting = matches!(action, Action::Draft(_));
+        self.reporting = match &action {
+            Action::Statement(_, step) => Some(step.clone()),
+            _ => None,
+        };
         if self.training_only {
             // Все записи связаны с тем же отзывным разрешением. У нового
             // этапа нет права возобновить остановленное задание.
@@ -793,6 +816,11 @@ impl Sheet {
                         self.folder.receipt = report.book.undo();
                         self.saved = Some(report);
                     }
+                    Ok(Ok(Outcome::Reviewed(report, result))) => {
+                        self.folder.receipt = report.book.undo();
+                        self.status = result.err().unwrap_or_default();
+                        self.saved = Some(report);
+                    }
                     Ok(Ok(Outcome::Written(book, message))) => self.written = Some((book, message)),
                     Ok(Err(err)) => {
                         self.forget_transfer();
@@ -806,6 +834,7 @@ impl Sheet {
             }
             self.writing = false;
             self.drafting = false;
+            self.reporting = None;
             self.folder.listing = false;
             self.folder.moving = false;
         }

@@ -35,8 +35,9 @@ pub(super) struct Report {
     pub(super) details: bool,
     pub(super) only_differences: bool,
     pub(super) preview: bool,
+    pub(super) statement: statement::Review,
     headers: Vec<String>,
-    rows: usize,
+    pub(super) rows: usize,
     labels: Vec<String>,
 }
 
@@ -75,6 +76,7 @@ impl Report {
             .iter()
             .filter(|c| selected.contains(&c.index))
             .collect();
+        let statement = statement::Review::new(&columns, selected);
         columns.sort_by_key(|c| match c.state.as_str() {
             "Расхождение" => 0,
             "Итог не число" | "Нет итога" => 1,
@@ -116,6 +118,7 @@ impl Report {
             details: false,
             only_differences,
             preview: false,
+            statement,
             headers: view.headers.clone(),
             rows: view.row_count,
             labels,
@@ -136,7 +139,17 @@ impl Report {
         self.book
             .save_with_undo(&self.letter, &self.audit, self.details, stop, global)
     }
-    pub(super) fn ui(&mut self, ui: &mut Ui, status: &mut String, training: bool) -> bool {
+    pub(super) fn ui(
+        &mut self,
+        ui: &mut Ui,
+        status: &mut String,
+        training: bool,
+        request: &mut Option<statement::Step>,
+    ) -> bool {
+        if self.statement.visible() && !training {
+            *request = statement::panel(self, ui);
+            return false;
+        }
         let mut create = false;
         card(TURQ, 13).show(ui, |ui| {
             ui.set_min_width(ui.available_width());
@@ -160,10 +173,23 @@ impl Report {
                 {
                     self.preview = true;
                 }
+                if !training && !self.labels.is_empty() {
+                    if let Some(receipt) = self.book.undo() {
+                        let button = if receipt.has_statement() {
+                            "Показать отчёт Word"
+                        } else {
+                            "Проверить отчёт Word"
+                        };
+                        if key(ui, button, false) {
+                            *request = self.statement.open();
+                            clear_editors(ui.ctx());
+                        }
+                    }
+                }
             });
         });
         if self.only_differences && self.labels.is_empty() {
-            ui.label(text("В выбранных столбцах нет числовых расхождений с прежними итогами. Пропуски не сравнивались. Письмо не подготовлено.",14.,MINT));
+            ui.label(text("В выбранных столбцах нет числовых расхождений с прежними итогами. Пропуски не сравнивались. Письмо и отчёт не подготовлены.",14.,MINT));
             return false;
         }
         let Some(out) = self.book.destination() else {

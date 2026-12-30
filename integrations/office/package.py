@@ -37,6 +37,8 @@ RUNTIME = (
     "integrations/office/browser.py",
     "integrations/office/desktop.py",
     "integrations/office/totals.py",
+    "integrations/office/statement.py",
+    "integrations/office/statement_browser.py",
     "integrations/office/note.py",
     "integrations/office/reconcile.py",
     "integrations/office/matching.py",

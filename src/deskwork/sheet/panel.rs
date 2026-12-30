@@ -174,6 +174,7 @@ impl Sheet {
         let mut pick = false;
         let mut save = false;
         let mut draft = false;
+        let mut document = None;
         let mut change = None;
         let mut folder_action = None;
         let active = self.job.is_some();
@@ -228,6 +229,8 @@ impl Sheet {
                         "Сверяю файлы и имя папки перед переносом…"
                     } else if self.drafting {
                         "Проверяю источник, книгу и письмо с вложением…"
+                    } else if let Some(request) = self.reporting.as_ref() {
+                        request.status()
                     } else if self.writing {
                         "Проверяю данные повторно и сохраняю новую книгу…"
                     } else {
@@ -236,6 +239,11 @@ impl Sheet {
                     14.,
                     MINT,
                 ));
+                if let Some(statement::Step::View(close)) = self.reporting.as_ref() {
+                    if key(ui, "Закрыть просмотр", false) {
+                        close.stop();
+                    }
+                }
                 if key(ui, "Остановить    F9", false) {
                     self.stop();
                 }
@@ -269,7 +277,13 @@ impl Sheet {
             .preview
             .as_ref()
             .map(|p| (p.source.digest(), p.view.sheet));
-        ScrollArea::vertical().id_salt(("sheet-view",version)).animated(false).enable_scrolling(!reviewing).auto_shrink([false,false]).show(ui,|ui|{
+        let statement = self.saved.as_ref().is_some_and(|r| r.statement.visible());
+        let screen_id = if statement {
+            "sheet-statement"
+        } else {
+            "sheet-view"
+        };
+        ScrollArea::vertical().id_salt((screen_id,version)).animated(false).enable_scrolling(!reviewing).auto_shrink([false,false]).show(ui,|ui|{
             if hover {
                 card(TURQ,14).show(ui,|ui|{
                     ui.set_min_width(ui.available_width());
@@ -277,7 +291,7 @@ impl Sheet {
                 });
                 return;
             }
-            if self.folder.receipt.is_some() && !self.saved.as_ref().is_some_and(|report|report.preview) {
+            if self.folder.receipt.is_some() && !statement && !self.saved.as_ref().is_some_and(|report|report.preview) {
                 folder_action=self.folder.actions(ui,&mut self.status);
                 if self.folder.confirm || self.folder.moved || folder_action.is_some()
                     || self.saved.is_none() && self.written.is_none(){return;}
@@ -287,6 +301,9 @@ impl Sheet {
                     ui.set_min_width(ui.available_width());
                     ui.label(title("Книга и черновик проверены",17.,MINT));
                     ui.label(text(draft::shown(path,self.training_only),14.,INK));
+                    if self.folder.receipt.as_ref().is_some_and(|r|r.has_statement()) {
+                        ui.label(text("Отчёт Word сохранён рядом. В письмо он не вложен.",14.,MINT));
+                    }
                     ui.label(text(draft::shown(mail,self.training_only),14.,INK));
                     ui.label(text("Отправки не было. Адресат не задан. Исходный файл не изменён.",13.,INK));
                     if key(ui,"Показать папку",false) && !self.training_only {
@@ -298,8 +315,8 @@ impl Sheet {
                 return;
             }
             if let Some(report)=self.saved.as_mut(){
-                draft=report.ui(ui,&mut self.status,self.training_only);
-                self.editor_ctx=report.preview.then(||ctx.clone());
+                draft=report.ui(ui,&mut self.status,self.training_only,&mut document);
+                self.editor_ctx=(report.preview && !report.statement.visible()).then(||ctx.clone());
                 return;
             }
             if let Some(file) = self.retry.as_ref() {
@@ -501,6 +518,10 @@ impl Sheet {
             self.start(&ctx, toggle);
         } else if let Some((source, tab)) = change {
             self.start(&ctx, Action::Recheck(source, tab));
+        } else if let Some(step) = document {
+            if let Some(report) = self.saved.take() {
+                self.start(&ctx, Action::Statement(report, step));
+            }
         } else if draft {
             if let Some(report) = self.saved.take() {
                 self.start(&ctx, Action::Draft(report));

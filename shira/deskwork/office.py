@@ -391,7 +391,7 @@ def _wp(text, style="Normal", right=False):
     return f'<w:p><w:pPr><w:pStyle w:val="{style}"/>{alignment}</w:pPr>{lines}</w:p>'
 
 
-def _wt(rows):
+def _wt(rows, ledger=False):
     if (
         not rows
         or not 1 <= len(rows[0]) <= 7
@@ -402,30 +402,48 @@ def _wt(rows):
     high = [max(min(24, len(str(row[j]))) for row in rows) for j in range(len(rows[0]))]
     ratios = [max(7, a) for a in high]
     widths = [round(9600 * v / sum(ratios)) for v in ratios]
+    if ledger:
+        if len(widths) != 4:
+            raise ValueError("Нужны название и три столбца сумм.")
+        # Оставляем место для отрицательного значения с 13 цифрами.
+        # Короткие числа отдают лишнюю ширину названию столбца.
+        amounts = [min(2330, max(1450, 230 + 102 * v)) for v in high[1:]]
+        widths = [9600 - sum(amounts), *amounts]
     grid = "".join(f'<w:gridCol w:w="{v}"/>' for v in widths)
     margins = "".join(
         f'<w:{k} w:w="80" w:type="dxa"/>' for k in ("top", "left", "bottom", "right")
     )
+    borders = ""
+    align = ""
+    if ledger:
+        lines = "".join(
+            f'<w:{side} w:val="single" w:sz="5" w:color="D9D9D9"/>'
+            for side in ("top", "left", "bottom", "right", "insideH", "insideV")
+        )
+        borders = f"<w:tblBorders>{lines}</w:tblBorders>"
+        align = '<w:vAlign w:val="center"/>'
     body = []
     for i, row in enumerate(rows):
         head = "<w:tblHeader/>" if i == 0 else ""
         bg = "17485D" if not i else "EDF5F7" if i % 2 else "F8FBFC"
+        if ledger and i % 2:
+            bg = "FFFFFF"
         cells = []
         for j, cell in enumerate(row):
             inner = _wp(str(cell), "TableHead" if i == 0 else "TableText", j > 0)
             cells.append(
-                f'<w:tc><w:tcPr><w:tcW w:w="{widths[j]}" w:type="dxa"/><w:shd w:val="clear" w:fill="{bg}"/></w:tcPr>{inner}</w:tc>'
+                f'<w:tc><w:tcPr><w:tcW w:w="{widths[j]}" w:type="dxa"/><w:shd w:val="clear" w:fill="{bg}"/>{align}</w:tcPr>{inner}</w:tc>'
             )
         body.append(
             f"<w:tr><w:trPr><w:cantSplit/>{head}</w:trPr>{''.join(cells)}</w:tr>"
         )
     return (
-        f'<w:tbl><w:tblPr><w:tblW w:w="9600" w:type="dxa"/><w:tblLayout w:type="fixed"/>'
+        f'<w:tbl><w:tblPr><w:tblW w:w="9600" w:type="dxa"/>{borders}<w:tblLayout w:type="fixed"/>'
         f"<w:tblCellMar>{margins}</w:tblCellMar></w:tblPr><w:tblGrid>{grid}</w:tblGrid>{''.join(body)}</w:tbl>"
     )
 
 
-def _word_styles():
+def _word_styles(ledger=False):
     parts = []
     for style, size, color, bold, before, after in (
         ("Normal", 22, "203A49", False, 0, 100),
@@ -434,6 +452,8 @@ def _word_styles():
         ("TableHead", 19, "FFFFFF", True, 0, 0),
         ("TableText", 19, "254052", False, 0, 0),
     ):
+        if ledger and style in {"Title", "Heading1"}:
+            color = "000000"
         default = ' w:default="1"' if style == "Normal" else ""
         extra = "<w:b/>" if bold else ""
         keep = "<w:keepNext/>" if style in {"Title", "Heading1"} else ""
@@ -448,20 +468,21 @@ def _word_styles():
     return f'<w:styles xmlns:w="{WORD}">{"".join(parts)}</w:styles>'
 
 
-def document(title, paragraphs, tables):
+def document(title, paragraphs, tables, *, ledger=False):
     main = "word/document.xml"
     body = [_wp(title, "Title"), *(_wp(t) for t in paragraphs)]
     for caption, table in tables:
-        body.extend([_wp(caption, "Heading1"), _wt(table)])
+        body.extend([_wp(caption, "Heading1"), _wt(table, ledger)])
+    size = 'w:w="12240" w:h="15840"' if ledger else 'w:w="11906" w:h="16838"'
     page = (
-        '<w:sectPr><w:pgSz w:w="11906" w:h="16838"/>'
+        f'<w:sectPr><w:pgSz {size}/>'
         '<w:pgMar w:top="1100" w:bottom="1100" w:left="1150" w:right="1150" w:header="560" w:footer="560" w:gutter="0"/>'
         "</w:sectPr>"
     )
     files = {
         main: f'<w:document xmlns:w="{WORD}"><w:body>{"".join(body)}{page}</w:body></w:document>',
         "word/_rels/document.xml.rels": _relationships([("styles", "styles.xml")]),
-        "word/styles.xml": _word_styles(),
+        "word/styles.xml": _word_styles(ledger),
     }
     return _container(
         main,

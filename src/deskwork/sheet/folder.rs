@@ -68,7 +68,10 @@ impl Panel {
                 self.moving = true;
                 self.confirm = false;
             }
-            Action::Save(_) | Action::Draft(_) | Action::Recheck(_, _) => self.confirm = false,
+            Action::Save(_)
+            | Action::Draft(_)
+            | Action::Statement(_, _)
+            | Action::Recheck(_, _) => self.confirm = false,
             _ => self.clear(),
         }
     }
@@ -203,7 +206,12 @@ impl Panel {
                 }
             });
             path_label(ui,item.current());
-            let what=if item.has_draft(){"книга и черновик"}else{"книга"};
+            let what=match (item.has_statement(),item.has_draft()){
+                (true,true)=>"книга, отчёт и черновик",
+                (false,true)=>"книга и черновик",
+                (true,false)=>"книга и отчёт",
+                (false,false)=>"книга",
+            };
             if self.confirm{
                 ui.label(text(format!(
                     "Содержимое папки — {what}. Переименовать «{}» в «{}»?",label(item.current()), label(item.destination())),14.,INK));
