@@ -210,6 +210,12 @@ impl Panel {
         if self.active() || !self.expanded || self.global.stopped() {
             return;
         }
+        // Даже если при импорте автоматически заполнились ровно эти четыре
+        // поля, предложение из двух примеров требует отдельного решения.
+        if self.example.mixed().is_some() && matches!(task, Task::Compare(..)) {
+            self.message = "Подтверди общую задачу или измени выбор вручную.".into();
+            return;
+        }
         if matches!(task, Task::Choose(_) | Task::Copies(_) | Task::Reload(..)) {
             self.reset();
         } else if matches!(task, Task::Suggest(_)) {

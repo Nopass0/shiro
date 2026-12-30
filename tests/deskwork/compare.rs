@@ -877,6 +877,15 @@ fn office_profiles_session_adopts_second_only_after_review() {
     refresh(&mut panel, ["Заказ;Выручка ₽", "Касса;Сдано в банк ₽"]);
     assert_eq!(panel.example.mixed(), Some([[0, 1]; 2]));
     assert!(panel.example.proposal().is_none());
+    for s in &mut panel.slots {
+        s.as_mut().unwrap().loaded.as_mut().unwrap().chosen = [Some(0), Some(1)];
+    }
+    let defaults = panel
+        .slots
+        .each_ref()
+        .map(|s| s.as_ref().unwrap().loaded.as_ref().unwrap().clone());
+    panel.start(&ctx, Task::Compare(Box::new(defaults), false, None));
+    assert!(!panel.active() && panel.preview.is_none());
     panel.accept_example();
     assert!(!panel.example.applied());
     panel.apply_example(true);

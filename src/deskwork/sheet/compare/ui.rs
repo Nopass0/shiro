@@ -462,7 +462,7 @@ impl Panel {
                         ui.label(text(format!("{}   Ключ «{}»   ·   Показатель «{}»",i+1,pick.view.headers[k],pick.view.headers[v]),14.,INK));
                     }
                     let matches=[a,b].into_iter().zip(proposed).all(|(p,x)|p.fields()==Some(x));
-                    if matches{
+                    if matches && !different {
                         ui.label(text("Эти поля уже выбраны. Проверь их на примерах выше.",13.,MUTE));
                         false
                     }else{
@@ -530,8 +530,9 @@ impl Panel {
                 ));
             } else if self.preview.is_none() && task.is_none() {
                 ui.horizontal_wrapped(|ui| {
-                    let enabled =
-                        request.is_ok() && (!(a.implicit() || b.implicit()) || self.confirmed);
+                    let enabled = self.example.mixed().is_none()
+                        && request.is_ok()
+                        && (!(a.implicit() || b.implicit()) || self.confirmed);
                     if ui
                         .add_enabled_ui(enabled, |ui| primary(ui, "Сравнить строки"))
                         .inner
