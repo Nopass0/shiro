@@ -155,3 +155,18 @@ def test_portable_controller_matches_java_and_releases_on_freeze():
     assert corrected["obstacle_hits"] == corrected["actions_on_repeat"] == 0
     assert corrected["repeated_frames"] == 64
     assert stop["disabled_tick"] == 60 and stop["actions_on_repeat"] == 0
+
+
+def test_recorded_msvc_trials_match_the_portable_build():
+    from scripts import course_stride
+
+    report = json.loads(Path("reports/motion-stride-win32.json").read_bytes())
+    portable = json.loads(Path("reports/motion-stride-portable.json").read_bytes())
+    summary = report["summary"]
+    assert summary["trials"] == portable["window"]["trials"]
+    assert summary["idle"]["timer_polls"] == 0
+    assert summary["active"]["timer_polls"] == 596
+    assert summary["ms"]["successive_timer_steps_within_trial"]["n"] == 591
+    assert len(report["canvas_sha256"]) == 8
+    for name, digest in course_stride.SIGNED.items():
+        assert report["stride-parity"][name]["canonical_sha256"] == digest

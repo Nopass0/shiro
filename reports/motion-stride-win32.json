@@ -1,0 +1,192 @@
+{
+  "run": 52710602088,
+  "job": 163131623926,
+  "artifact": 18223233810,
+  "sha256": "eee3c4cc79801c482057a535100adf2fcc446205b568f317ca39fae42826c34c",
+  "url": "https://github.com/Nopass0/shiro/actions/runs/52710602088/job/163131623926",
+  "runner": {
+    "commit": "78230960d3911de5e69839a4ac83db019525fd78",
+    "rust": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+    "target": "x86_64-pc-windows-msvc",
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "logical_processors": 4,
+    "os": "Microsoft Windows Server 2025 Datacenter",
+    "version": "10.0.26100",
+    "arch": "64-bit"
+  },
+  "summary": {
+    "fixture": "Shiro Gates / isolated Win32 event loop",
+    "scheduler": "waitable_high",
+    "idle": {
+      "timer_polls": 0,
+      "process_cpu_ms": 0.0,
+      "wall_ms": 1527.818
+    },
+    "active": {
+      "timer_polls": 596,
+      "process_cpu_ms": 9359.375
+    },
+    "input": "WM_KEYDOWN, WM_LBUTTONDOWN and WM_LBUTTONUP posted to own HWND",
+    "capture": "own 1280x824 DIB before scaling",
+    "seed": 48332,
+    "joint_turn_at_51_deg": -0.998345,
+    "elapsed_ms": 29893.517,
+    "ms": {
+      "successive_timer_steps_within_trial": {
+        "n": 591,
+        "p50": 49.9921,
+        "p95": 50.3311,
+        "max": 50.7563,
+        "gt50": 264
+      },
+      "absolute_deviation_from_50ms": {
+        "n": 591,
+        "p50": 0.1792,
+        "p95": 0.4393,
+        "max": 0.7563,
+        "gt50": 0
+      },
+      "rgb_action_only_on_changed_input": {
+        "n": 376,
+        "p50": 0.0382,
+        "p95": 0.0468,
+        "max": 0.0816,
+        "gt50": 0
+      },
+      "simulation_step": {
+        "n": 596,
+        "p50": 0.3756,
+        "p95": 0.4345,
+        "max": 0.6886,
+        "gt50": 0
+      },
+      "step_and_dib_no_present_or_file_io": {
+        "n": 596,
+        "p50": 7.0032,
+        "p95": 7.6,
+        "max": 10.4145,
+        "gt50": 0
+      }
+    },
+    "trials": [
+      {
+        "driver": "Stride",
+        "rate": "Full",
+        "result": "Finished",
+        "tick": 87,
+        "gates": 3,
+        "finish_tick": 87,
+        "obstacle_hits": 0,
+        "jumps": 3,
+        "jump_while_turning_and_forward": 1,
+        "actions": 87,
+        "refined": 0,
+        "repeated_frames": 0,
+        "actions_on_repeat": 0,
+        "disabled_tick": 0
+      },
+      {
+        "driver": "Gates",
+        "rate": "Mixed",
+        "result": "Timeout",
+        "tick": 160,
+        "gates": 3,
+        "finish_tick": 0,
+        "obstacle_hits": 0,
+        "jumps": 3,
+        "jump_while_turning_and_forward": 1,
+        "actions": 83,
+        "refined": 0,
+        "repeated_frames": 76,
+        "actions_on_repeat": 0,
+        "disabled_tick": 160
+      },
+      {
+        "driver": "Pace",
+        "rate": "Mixed",
+        "result": "Finished",
+        "tick": 156,
+        "gates": 3,
+        "finish_tick": 156,
+        "obstacle_hits": 1,
+        "jumps": 10,
+        "jump_while_turning_and_forward": 9,
+        "actions": 81,
+        "refined": 0,
+        "repeated_frames": 75,
+        "actions_on_repeat": 0,
+        "disabled_tick": 0
+      },
+      {
+        "driver": "Stride",
+        "rate": "Mixed",
+        "result": "Finished",
+        "tick": 133,
+        "gates": 3,
+        "finish_tick": 133,
+        "obstacle_hits": 0,
+        "jumps": 10,
+        "jump_while_turning_and_forward": 2,
+        "actions": 69,
+        "refined": 67,
+        "repeated_frames": 64,
+        "actions_on_repeat": 0,
+        "disabled_tick": 0
+      },
+      {
+        "driver": "Stride",
+        "rate": "Full",
+        "result": "Interrupted",
+        "tick": 60,
+        "gates": 2,
+        "finish_tick": 0,
+        "obstacle_hits": 0,
+        "jumps": 2,
+        "jump_while_turning_and_forward": 1,
+        "actions": 56,
+        "refined": 0,
+        "repeated_frames": 4,
+        "actions_on_repeat": 0,
+        "disabled_tick": 60
+      }
+    ]
+  },
+  "stride-parity": {
+    "stride": "e7a35547bf911dc3b7829c1d223a0cbfe6a9c7f5e71d614f86cd34678b04ab22",
+    "lock": "e258e6b13313982a22e52728338cd217e827ff80724ee50c19d369afbd703f31",
+    "ordinary": {
+      "trials": 1440,
+      "canonical_sha256": "ce12e747428d77bce50f6105f74ca460b95d56baef69e69e2d927f229770ecd8",
+      "source_csv": "365ce74128913c0b532210937975896d7b3600564f36f8e2ff6871ec04254987"
+    },
+    "perspective": {
+      "trials": 1440,
+      "canonical_sha256": "c8464a4563b097fcd8d20b5e004490a5fef8e115bacf3dfc9214c92d3057e9dc",
+      "source_csv": "ee4d5819fa2e886051c03df8a52f9e933223b639ea859fa84c39de9be838cdfc"
+    }
+  },
+  "parity": {
+    "java_baseline": "df842cc73937e33a82eaecb29e0fa282d48f725ccc824ea7c8e959dbf187ba87",
+    "model": "44c212dd12b7c38d6f662c4ac871bdedea135cb57762591d76cc385b857f0f26",
+    "ordinary": {
+      "trials": 1440,
+      "sha256_sorted_progress_10_decimals": "da5a14e146552443834050f8494635f1c794fd1edc0fc06ce535af65f6d30307",
+      "java_original_csv": "137ad310ac526cb6020a28e3d4a89caf22e5947f0b199e2e5aa7deecb71af765"
+    },
+    "perspective": {
+      "trials": 1440,
+      "sha256_sorted_progress_10_decimals": "f2ade3d7566f5026bd6ce5b45e64ab131b1a0348e6fad9e8f3c44ff460c9ac2e",
+      "java_original_csv": "147803c86bb43744a13a435f853156517ac0e0fbb6e2e70018800027f662a73c"
+    }
+  },
+  "canvas_sha256": {
+    "correction.png": "0c4bff791bda06a7c8772449012445da79caa35ca569f7deda7736d1c45e0a17",
+    "finish.png": "4f54c058dc26920dc780fa80bbdee7c27fc888bcdc9f70e06532d8f64eb051b1",
+    "pace.png": "8a848afe1e4ce05b098409e88fd16e4565d57b60eb9a7f5ab4b379e2e4789105",
+    "ready.png": "e932648c8d359a740992d3b8b198db0e52f5f2ce224b76a497e1d5f9fb657911",
+    "stopped.png": "21def7215516265bf1d88201c3234134f4fafe2daf35dd2235365d70b876a0d8",
+    "stride.png": "e50f8cf2ed17498e1da6915a4177b13ea3758926ad510b5c81431ee26b3bbc45",
+    "timeout.png": "e4c01aaa193272174515755ef5b588cac9f89a7a8eaef2fbf666781715366d14",
+    "turn.png": "241709f93388ce5157fae67336ad5284eac1b863dd2b7eeb466aaddc218c525f"
+  }
+}
