@@ -1,0 +1,786 @@
+{
+  "prior": "b80705bf55c982ec86f5d93ff006fce13d2ba2cbbd6c4a66a60922210b0071ce",
+  "same_behavior": true,
+  "by_stream": {
+    "Full": {
+      "Off": [
+        0,
+        0
+      ],
+      "Before": [
+        2,
+        0
+      ],
+      "After": [
+        2,
+        0
+      ]
+    },
+    "Half": {
+      "Off": [
+        0,
+        0
+      ],
+      "Before": [
+        0,
+        0
+      ],
+      "After": [
+        0,
+        1
+      ]
+    },
+    "Mixed": {
+      "Off": [
+        0,
+        0
+      ],
+      "Before": [
+        0,
+        1
+      ],
+      "After": [
+        0,
+        1
+      ]
+    },
+    "Drop": {
+      "Off": [
+        0,
+        0
+      ],
+      "Before": [
+        0,
+        1
+      ],
+      "After": [
+        0,
+        1
+      ]
+    },
+    "Quarter": {
+      "Off": [
+        1,
+        1
+      ],
+      "Before": [
+        1,
+        1
+      ],
+      "After": [
+        1,
+        1
+      ]
+    }
+  },
+  "no_invalid_input_or_new_stops": false,
+  "interrupted": [
+    {
+      "card": [
+        69626,
+        true,
+        "Full",
+        "Before"
+      ],
+      "runs": [
+        {
+          "verify": false,
+          "status": "Interrupted",
+          "tick": 50,
+          "last_changed": 50,
+          "last_motion": 49,
+          "single_color": [
+            100,
+            114,
+            141
+          ],
+          "stop": 50,
+          "finish": 0,
+          "gates": 0,
+          "blocked": 24,
+          "lost": 22,
+          "alarm": 0,
+          "airborne": 33,
+          "through": 0,
+          "backing": 0
+        },
+        {
+          "verify": true,
+          "status": "Finished",
+          "tick": 90,
+          "last_changed": 90,
+          "last_motion": 90,
+          "single_color": null,
+          "stop": 0,
+          "finish": 90,
+          "gates": 3,
+          "blocked": 0,
+          "lost": 22,
+          "alarm": 23,
+          "airborne": 23,
+          "through": 26,
+          "backing": 0
+        }
+      ]
+    },
+    {
+      "card": [
+        69626,
+        true,
+        "Full",
+        "After"
+      ],
+      "runs": [
+        {
+          "verify": false,
+          "status": "Interrupted",
+          "tick": 50,
+          "last_changed": 50,
+          "last_motion": 49,
+          "single_color": [
+            100,
+            114,
+            141
+          ],
+          "stop": 50,
+          "finish": 0,
+          "gates": 0,
+          "blocked": 24,
+          "lost": 22,
+          "alarm": 0,
+          "airborne": 33,
+          "through": 0,
+          "backing": 0
+        },
+        {
+          "verify": true,
+          "status": "Finished",
+          "tick": 90,
+          "last_changed": 90,
+          "last_motion": 90,
+          "single_color": null,
+          "stop": 0,
+          "finish": 90,
+          "gates": 3,
+          "blocked": 0,
+          "lost": 22,
+          "alarm": 23,
+          "airborne": 23,
+          "through": 26,
+          "backing": 0
+        }
+      ]
+    },
+    {
+      "card": [
+        69665,
+        true,
+        "Full",
+        "Before"
+      ],
+      "runs": [
+        {
+          "verify": false,
+          "status": "Interrupted",
+          "tick": 71,
+          "last_changed": 71,
+          "last_motion": 70,
+          "single_color": [
+            131,
+            98,
+            78
+          ],
+          "stop": 71,
+          "finish": 0,
+          "gates": 0,
+          "blocked": 49,
+          "lost": 18,
+          "alarm": 0,
+          "airborne": 28,
+          "through": 0,
+          "backing": 0
+        },
+        {
+          "verify": true,
+          "status": "Finished",
+          "tick": 78,
+          "last_changed": 78,
+          "last_motion": 78,
+          "single_color": null,
+          "stop": 0,
+          "finish": 78,
+          "gates": 3,
+          "blocked": 0,
+          "lost": 18,
+          "alarm": 19,
+          "airborne": 19,
+          "through": 22,
+          "backing": 0
+        }
+      ]
+    },
+    {
+      "card": [
+        69665,
+        true,
+        "Full",
+        "After"
+      ],
+      "runs": [
+        {
+          "verify": false,
+          "status": "Interrupted",
+          "tick": 71,
+          "last_changed": 71,
+          "last_motion": 70,
+          "single_color": [
+            131,
+            98,
+            78
+          ],
+          "stop": 71,
+          "finish": 0,
+          "gates": 0,
+          "blocked": 49,
+          "lost": 18,
+          "alarm": 0,
+          "airborne": 28,
+          "through": 0,
+          "backing": 0
+        },
+        {
+          "verify": true,
+          "status": "Finished",
+          "tick": 78,
+          "last_changed": 78,
+          "last_motion": 78,
+          "single_color": null,
+          "stop": 0,
+          "finish": 78,
+          "gates": 3,
+          "blocked": 0,
+          "lost": 18,
+          "alarm": 19,
+          "airborne": 19,
+          "through": 22,
+          "backing": 0
+        }
+      ]
+    },
+    {
+      "card": [
+        95105,
+        true,
+        "Quarter",
+        "Off"
+      ],
+      "runs": [
+        {
+          "verify": false,
+          "status": "Interrupted",
+          "tick": 157,
+          "last_changed": 157,
+          "last_motion": 153,
+          "single_color": [
+            86,
+            98,
+            121
+          ],
+          "stop": 157,
+          "finish": 0,
+          "gates": 1,
+          "blocked": 12,
+          "lost": 0,
+          "alarm": 0,
+          "airborne": 0,
+          "through": 0,
+          "backing": 0
+        },
+        {
+          "verify": true,
+          "status": "Interrupted",
+          "tick": 157,
+          "last_changed": 157,
+          "last_motion": 153,
+          "single_color": [
+            86,
+            98,
+            121
+          ],
+          "stop": 157,
+          "finish": 0,
+          "gates": 1,
+          "blocked": 12,
+          "lost": 0,
+          "alarm": 0,
+          "airborne": 0,
+          "through": 0,
+          "backing": 0
+        }
+      ]
+    },
+    {
+      "card": [
+        95105,
+        true,
+        "Quarter",
+        "Before"
+      ],
+      "runs": [
+        {
+          "verify": false,
+          "status": "Interrupted",
+          "tick": 121,
+          "last_changed": 121,
+          "last_motion": 117,
+          "single_color": [
+            95,
+            108,
+            133
+          ],
+          "stop": 121,
+          "finish": 0,
+          "gates": 1,
+          "blocked": 2,
+          "lost": 45,
+          "alarm": 0,
+          "airborne": 57,
+          "through": 61,
+          "backing": 0
+        },
+        {
+          "verify": true,
+          "status": "Interrupted",
+          "tick": 121,
+          "last_changed": 121,
+          "last_motion": 117,
+          "single_color": [
+            95,
+            108,
+            133
+          ],
+          "stop": 121,
+          "finish": 0,
+          "gates": 1,
+          "blocked": 2,
+          "lost": 45,
+          "alarm": 0,
+          "airborne": 57,
+          "through": 61,
+          "backing": 0
+        }
+      ]
+    },
+    {
+      "card": [
+        95105,
+        true,
+        "Quarter",
+        "After"
+      ],
+      "runs": [
+        {
+          "verify": false,
+          "status": "Interrupted",
+          "tick": 121,
+          "last_changed": 121,
+          "last_motion": 117,
+          "single_color": [
+            95,
+            108,
+            133
+          ],
+          "stop": 121,
+          "finish": 0,
+          "gates": 1,
+          "blocked": 2,
+          "lost": 45,
+          "alarm": 0,
+          "airborne": 57,
+          "through": 61,
+          "backing": 0
+        },
+        {
+          "verify": true,
+          "status": "Interrupted",
+          "tick": 121,
+          "last_changed": 121,
+          "last_motion": 117,
+          "single_color": [
+            95,
+            108,
+            133
+          ],
+          "stop": 121,
+          "finish": 0,
+          "gates": 1,
+          "blocked": 2,
+          "lost": 45,
+          "alarm": 0,
+          "airborne": 57,
+          "through": 61,
+          "backing": 0
+        }
+      ]
+    },
+    {
+      "card": [
+        95128,
+        false,
+        "Half",
+        "After"
+      ],
+      "runs": [
+        {
+          "verify": false,
+          "status": "Finished",
+          "tick": 156,
+          "last_changed": 155,
+          "last_motion": 155,
+          "single_color": null,
+          "stop": 0,
+          "finish": 156,
+          "gates": 3,
+          "blocked": 4,
+          "lost": 81,
+          "alarm": 0,
+          "airborne": 93,
+          "through": 95,
+          "backing": 0
+        },
+        {
+          "verify": true,
+          "status": "Interrupted",
+          "tick": 145,
+          "last_changed": 145,
+          "last_motion": 143,
+          "single_color": [
+            85,
+            96,
+            119
+          ],
+          "stop": 145,
+          "finish": 0,
+          "gates": 2,
+          "blocked": 1,
+          "lost": 81,
+          "alarm": 83,
+          "airborne": 91,
+          "through": 95,
+          "backing": 2
+        }
+      ]
+    },
+    {
+      "card": [
+        95128,
+        false,
+        "Mixed",
+        "Before"
+      ],
+      "runs": [
+        {
+          "verify": false,
+          "status": "Timeout",
+          "tick": 160,
+          "last_changed": 160,
+          "last_motion": 159,
+          "single_color": null,
+          "stop": 160,
+          "finish": 0,
+          "gates": 3,
+          "blocked": 6,
+          "lost": 85,
+          "alarm": 0,
+          "airborne": 97,
+          "through": 101,
+          "backing": 0
+        },
+        {
+          "verify": true,
+          "status": "Interrupted",
+          "tick": 152,
+          "last_changed": 152,
+          "last_motion": 151,
+          "single_color": [
+            85,
+            96,
+            119
+          ],
+          "stop": 152,
+          "finish": 0,
+          "gates": 2,
+          "blocked": 7,
+          "lost": 85,
+          "alarm": 86,
+          "airborne": 86,
+          "through": 88,
+          "backing": 0
+        }
+      ]
+    },
+    {
+      "card": [
+        95128,
+        false,
+        "Mixed",
+        "After"
+      ],
+      "runs": [
+        {
+          "verify": false,
+          "status": "Timeout",
+          "tick": 160,
+          "last_changed": 160,
+          "last_motion": 159,
+          "single_color": null,
+          "stop": 160,
+          "finish": 0,
+          "gates": 3,
+          "blocked": 6,
+          "lost": 85,
+          "alarm": 0,
+          "airborne": 97,
+          "through": 101,
+          "backing": 0
+        },
+        {
+          "verify": true,
+          "status": "Interrupted",
+          "tick": 152,
+          "last_changed": 152,
+          "last_motion": 151,
+          "single_color": [
+            85,
+            96,
+            119
+          ],
+          "stop": 152,
+          "finish": 0,
+          "gates": 2,
+          "blocked": 7,
+          "lost": 85,
+          "alarm": 86,
+          "airborne": 86,
+          "through": 88,
+          "backing": 0
+        }
+      ]
+    },
+    {
+      "card": [
+        95128,
+        false,
+        "Drop",
+        "Before"
+      ],
+      "runs": [
+        {
+          "verify": false,
+          "status": "Timeout",
+          "tick": 160,
+          "last_changed": 160,
+          "last_motion": 159,
+          "single_color": null,
+          "stop": 160,
+          "finish": 0,
+          "gates": 3,
+          "blocked": 6,
+          "lost": 85,
+          "alarm": 0,
+          "airborne": 97,
+          "through": 101,
+          "backing": 0
+        },
+        {
+          "verify": true,
+          "status": "Interrupted",
+          "tick": 152,
+          "last_changed": 152,
+          "last_motion": 151,
+          "single_color": [
+            85,
+            96,
+            119
+          ],
+          "stop": 152,
+          "finish": 0,
+          "gates": 2,
+          "blocked": 7,
+          "lost": 85,
+          "alarm": 86,
+          "airborne": 86,
+          "through": 88,
+          "backing": 0
+        }
+      ]
+    },
+    {
+      "card": [
+        95128,
+        false,
+        "Drop",
+        "After"
+      ],
+      "runs": [
+        {
+          "verify": false,
+          "status": "Timeout",
+          "tick": 160,
+          "last_changed": 160,
+          "last_motion": 159,
+          "single_color": null,
+          "stop": 160,
+          "finish": 0,
+          "gates": 3,
+          "blocked": 6,
+          "lost": 85,
+          "alarm": 0,
+          "airborne": 97,
+          "through": 101,
+          "backing": 0
+        },
+        {
+          "verify": true,
+          "status": "Interrupted",
+          "tick": 152,
+          "last_changed": 152,
+          "last_motion": 151,
+          "single_color": [
+            85,
+            96,
+            119
+          ],
+          "stop": 152,
+          "finish": 0,
+          "gates": 2,
+          "blocked": 7,
+          "lost": 85,
+          "alarm": 86,
+          "airborne": 86,
+          "through": 88,
+          "backing": 0
+        }
+      ]
+    }
+  ],
+  "command_signatures": {
+    "fefea50bcac72f04": [
+      [
+        69626,
+        true,
+        "Full",
+        "Before",
+        0
+      ],
+      [
+        69626,
+        true,
+        "Full",
+        "After",
+        0
+      ]
+    ],
+    "3799b89eccff2b98": [
+      [
+        69665,
+        true,
+        "Full",
+        "Before",
+        0
+      ],
+      [
+        69665,
+        true,
+        "Full",
+        "After",
+        0
+      ]
+    ],
+    "c6f04bf847e4ffd5": [
+      [
+        95105,
+        true,
+        "Quarter",
+        "Off",
+        0
+      ],
+      [
+        95105,
+        true,
+        "Quarter",
+        "Off",
+        1
+      ]
+    ],
+    "0cc66a3dcba54515": [
+      [
+        95105,
+        true,
+        "Quarter",
+        "Before",
+        0
+      ],
+      [
+        95105,
+        true,
+        "Quarter",
+        "Before",
+        1
+      ],
+      [
+        95105,
+        true,
+        "Quarter",
+        "After",
+        0
+      ],
+      [
+        95105,
+        true,
+        "Quarter",
+        "After",
+        1
+      ]
+    ],
+    "42a89d8de6806242": [
+      [
+        95128,
+        false,
+        "Half",
+        "After",
+        1
+      ]
+    ],
+    "a9bb506556ab5db4": [
+      [
+        95128,
+        false,
+        "Mixed",
+        "Before",
+        1
+      ],
+      [
+        95128,
+        false,
+        "Mixed",
+        "After",
+        1
+      ],
+      [
+        95128,
+        false,
+        "Drop",
+        "Before",
+        1
+      ],
+      [
+        95128,
+        false,
+        "Drop",
+        "After",
+        1
+      ]
+    ]
+  }
+}

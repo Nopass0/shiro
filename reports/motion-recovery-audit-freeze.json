@@ -1,0 +1,22 @@
+{
+  "files": {
+    "integrations/course/recovery_audit.rs": "0d67a5bb1d9d0efd65f036cb88f78b000a62bbbe94376d636d55bd5ee9413ced",
+    "bench/motion_recovery_audit.py": "719f7b83cead9d4e2a4d633cf53c7c56df4b6b719024f04168cbdac6e76f7d03",
+    "reports/motion-recovery-freeze.json": "20d82befdb02177b0c633fdfcf216c6969c14990282a59943e2e1b95afdcc869",
+    "reports/motion-recovery-held.json": "b80705bf55c982ec86f5d93ff006fce13d2ba2cbbd6c4a66a60922210b0071ce",
+    "reports/motion-recovery-stops.json": "50e6ffa934e2f5ca3a9878c9edcf408d89d9239938960b5f403d85e6eff883b4"
+  },
+  "scenes": {
+    "ordinary": [
+      73110,
+      73157
+    ],
+    "wide": [
+      99390,
+      99437
+    ]
+  },
+  "unchanged": "Same controller, thresholds, renderer, trial rules, order counterbalancing, timing, estimator, primary and secondary gates as in the first recovery trial. Recompute and retain the strict completion gate even if a protection trips. Report guard compliance separately.",
+  "protection": "An independent guard audit passes only if every earlier criterion except completion passes. Count any interrupted run as a failed finish, require zero commands on or after the first invalid frame, a demonstrably invalid terminal image for every interruption, and no increase in interruptions at any rate. The verifier must not newly interrupt any pair. Allow no training on previous interrupted or completed test trials.",
+  "stress": "One rolling parity per card and 8 additional scenarios. Freeze only after a real first alarm at Half, Mixed and Drop, report any not exposed and require at least 75% exposure per rate. Stop within four ticks without any input or second retry. On Full, force Frozen/blank/camera/focus/timing interruptions at tick 57 and require all controls released on first invalid tick. No event samples are mixed into primary scores."
+}
