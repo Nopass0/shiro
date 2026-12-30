@@ -9,6 +9,8 @@ use image::{
     ExtendedColorType, ImageEncoder,
 };
 
+mod row_voice;
+
 const LIMIT: usize = 8 * 1024 * 1024;
 const BAD_IMAGE: &str = "Нужен обычный PNG или JPEG до 8 МБ и 16 Мп без прозрачности.";
 const BAD_READ: &str = "Не удалось сверить кадр. Подбери более чёткий снимок.";
@@ -79,6 +81,7 @@ pub(super) struct Review {
     label: String,
     code: String,
     mode: Mode,
+    dictation: row_voice::State,
     visible: bool,
     camera: bool,
     cameras: Vec<document::Choice>,
@@ -102,6 +105,7 @@ impl crate::deskwork::Deskwork {
         r.ensure_current_window(t);
         if r.visible && !self.sheet.training_only {
             if t != r.target.as_ref() {
+                r.dictation.cancel();
                 r.target = t.cloned();
             }
             r.camera = camera;
@@ -181,6 +185,7 @@ impl Review {
     }
     pub(super) fn leave(&mut self) {
         self.visible = false;
+        self.dictation = Default::default();
         self.target = None;
         self.camera = false;
         self.cameras.clear();
@@ -204,8 +209,10 @@ impl Review {
     }
     fn ready(&self) -> bool {
         let query = self.query();
-        self.row_code()
-            .is_none_or(|s| (4..=9).contains(&s.len()) && s.bytes().all(|b| b.is_ascii_digit()))
+        !self.dictation.wait_for_input()
+            && self
+                .row_code()
+                .is_none_or(|s| (4..=9).contains(&s.len()) && s.bytes().all(|b| b.is_ascii_digit()))
             && (2..=48).contains(&query.chars().count())
             && query.split([' ', '-']).all(|s| {
                 !s.is_empty()
@@ -225,6 +232,7 @@ impl Review {
     fn edited(&mut self, feedback: &mut spoken::Spoken) {
         // Номер меняется во время реплики. Даже подтверждённая пользователем
         // старая строка больше не подтверждает новую.
+        self.dictation.clear();
         if self.attempted {
             feedback.invalidate();
         }
@@ -497,6 +505,9 @@ pub(super) fn run(
         return Err(VERIFY.into());
     }
     let r = &mut report.statement.receipt;
+    if r.dictation.wait_for_input() {
+        return Err(BAD_READ.into());
+    }
     if matches!(action, Action::Devices) {
         if !r.camera {
             return Err("Останови прежний сеанс камеры.".into());
@@ -761,7 +772,10 @@ pub(super) fn panel(
         if changed || old != (r.selected, r.mode) {
             r.edited(feedback);
         }
-        if !r.ready() {
+        if !r.mode.cashier() {
+            r.voice_panel(ui, feedback);
+        }
+        if !r.ready() && !r.dictation.wait_for_input() {
             ui.label(text(
                 if r.mode.cashier() {
                     "Для чека нужен показатель в рублях."
@@ -787,6 +801,7 @@ pub(super) fn panel(
                 request = Some(Action::File);
             }
             if r.camera
+                && !r.dictation.wait_for_input()
                 && key(
                     ui,
                     if r.cameras.is_empty() {

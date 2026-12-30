@@ -357,17 +357,20 @@ jobs:
           & .\.venv\Scripts\python.exe -B -u -m bench.office_receipt.grid_browser staging/office-grid/browser --seed 9016703 --count 24 --visible --require-client
           if ($LASTEXITCODE -ne 0) { throw 'No verified export from Edge' }
           & .\.venv\Scripts\python.exe -B -m bench.office_receipt.grid_client staging/office-grid --prepare --seed 9016703
-      - name: Recalculate the actual CSV download, check the separate Win32 register and verify the unsent draft
+      - name: Recalculate the download, dictate the row, check a separate Win32 register and verify the unsent draft
         if: always() && !cancelled() && steps.grid.outcome == 'success'
         env:
           SHIRO_OFFICE_RECEIPT: '1'
           SHIRO_RECEIPT_SEED: '9016703'
           SHIRO_OFFICE_SPEECH: '1'
           SHIRO_OFFICE_GRID: '1'
+          SHIRO_GRID_SPEAK: '1'
+          SHIRO_LAB_PLAYBACK: '1'
+          SHIRO_OFFICE_VOICE: '1'
         run: |
           cargo test --quiet --locked --bin shiro office_grid_runtime -- --ignored --nocapture --test-threads=1
           if ($LASTEXITCODE -ne 0) { throw 'Unverified content or action' }
-          & .\.venv\Scripts\python.exe -B -u -m bench.office_receipt.grid_client staging/office-grid --verify --seed 9016703 --count 24
+          & .\.venv\Scripts\python.exe -B -u -m bench.office_receipt.grid_client staging/office-grid --verify --require-dictation --seed 9016703 --count 24
       - name: Compare intersections on independently shuffled sheets and angled monitor renderings
         if: always() && !cancelled() && steps.grid.outcome == 'success'
         run: |

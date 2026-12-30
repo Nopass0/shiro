@@ -49,6 +49,28 @@ pub(super) fn listen_to_order(lab: &mut Lab) {
     text_rect(&lab.out, "Файл «Восток.eml»");
 }
 
+pub(super) fn listen_to_row(lab: &mut Lab) {
+    assert_eq!(std::env::var("SHIRO_LAB_PLAYBACK").as_deref(), Ok("1"));
+    assert_eq!(std::env::var("SHIRO_OFFICE_VOICE").as_deref(), Ok("1"));
+    // Реплика о готовности книги уже закончена. На вход подаётся только
+    // учебный WAV, ни микрофон, ни динамики у стенда не открыты.
+    let speaker = lab.app.engine.take();
+    assert!(!lab.app.state.emitting && lab.app.sound.queued() == 0);
+    lab.app.state.ready = false;
+    lab.app.work.loaded = true;
+    lab.app.worker = Some(Worker::open(&lab.app.root, false, None, lab.ctx.clone()).unwrap());
+    wait(lab, |a| a.state.ready);
+    let (heard, _audio) = wave::listen(lab, 12, None, "address.json");
+    assert_eq!(heard, "номер ноль ноль три два девять один столбец итого");
+    lab.view("suggested");
+    assert!(lab.app.work.sheet.row_review().is_some());
+    lab.click("Подставить поля");
+    assert!(!lab.app.work.sheet.awaiting_title());
+    lab.app.state.mic = false;
+    lab.app.state.input_ready = false;
+    lab.app.engine = speaker;
+}
+
 fn transcript(lab: &mut Lab, text: &str) {
     // Не открывать микрофон. У приложения нет аудиопроцесса.
     assert!(lab.app.engine.is_none());

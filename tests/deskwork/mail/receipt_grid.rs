@@ -11,8 +11,12 @@ fn fingerprint(input: &[u8]) -> String {
 }
 
 fn set_key(lab: &mut Lab) {
-    lab.click("необязательно");
-    lab.tick(vec![Event::Text(KEY.into())], None, None);
+    if std::env::var("SHIRO_GRID_SPEAK").as_deref() == Ok("1") {
+        plan::listen_to_row(lab);
+    } else {
+        lab.click("необязательно");
+        lab.tick(vec![Event::Text(KEY.into())], None, None);
+    }
     lab.view("lookup");
     text_rect(&lab.out, KEY);
     text_rect(&lab.out, CAPTION);

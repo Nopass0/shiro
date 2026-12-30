@@ -17,7 +17,7 @@ import struct
 import time
 from contextlib import contextmanager
 
-from integrations.office.pipe import Closed, connection, installed
+from integrations.office.pipe import Closed, NoReply, connection, installed
 from integrations.office.statement_browser import private_profile
 
 ORIGIN = "http://127.0.0.1"
@@ -41,6 +41,10 @@ def digest(raw):
 
 class FrameChanged(Closed):
     """Видимые элементы изменились. Нажатия не было."""
+
+
+class InitialTimeout(Closed):
+    """Нет ответа на первую навигацию. Управление ещё не передавалось."""
 
 
 class Desk:
@@ -102,7 +106,18 @@ class Desk:
             },
             on_event=self.event,
         )
-        result = self.call("Page.navigate", {"url": ORIGIN + START})
+        try:
+            result = self.call("Page.navigate", {"url": ORIGIN + START})
+        except NoReply as error:
+            if (
+                self.count <= 1
+                and self.steps == self.sent == 0
+                and self.file_id is None
+            ):
+                raise InitialTimeout(
+                    "Нет ответа на открытие учебного реестра."
+                ) from error
+            raise
         require(not result.get("errorText"), "Стартовая страница недоступна")
         if visible:
             self.call("Page.bringToFront")
@@ -129,7 +144,7 @@ class Desk:
             params,
             session=self.session,
             on_event=self.event,
-            timeout=20 if method == "Page.captureScreenshot" else 10,
+            timeout=20 if method in ("Page.captureScreenshot", "Page.navigate") else 10,
         )
 
     def serve(self, request):

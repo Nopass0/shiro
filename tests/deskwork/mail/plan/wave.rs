@@ -16,7 +16,9 @@ const SEED: u32 = 419956091;
 fn sample(index: usize) -> (Vec<i16>, Value) {
     let records: Value =
         serde_json::from_str(include_str!("../../../../reports/office-request-cl15.json")).unwrap();
-    let target = if index == 11 {
+    let target = if index == 12 {
+        serde_json::from_str(include_str!("../../../../reports/office-grid-cl15.json")).unwrap()
+    } else if index == 11 {
         serde_json::from_str(include_str!("../../../../reports/office-repair-cl15.json")).unwrap()
     } else if index == 10 {
         serde_json::from_str(include_str!("../../../../reports/office-report-cl15.json")).unwrap()
@@ -38,7 +40,9 @@ fn sample(index: usize) -> (Vec<i16>, Value) {
     let dir = std::env::current_dir()
         .unwrap()
         .join("bench/fixtures/office");
-    let file = if index == 11 {
+    let file = if index == 12 {
+        dir.join("grid-08.wav")
+    } else if index == 11 {
         dir.join("fix-57.wav")
     } else if index == 10 {
         dir.join("statement-06.wav")
@@ -94,6 +98,7 @@ struct Stream {
     last_settled: Option<u64>,
     allow_question: bool,
     folder: bool,
+    grid: bool,
 }
 
 impl Stream {
@@ -141,6 +146,21 @@ impl Stream {
         );
         assert!(lab.app.work.edge.lab_observation().2.is_none() && !lab.app.work.edge.active());
         let proposed = lab.app.work.proposed().is_some();
+        if self.grid {
+            let sheet = &lab.app.work.sheet;
+            assert!(!proposed && !sheet.active() && sheet.preview.is_none());
+            let saved = sheet.saved.as_ref().expect("Потеряна сводка");
+            assert_eq!(saved.statement.observed(), (None, false));
+            assert!(
+                !saved.preview
+                    && lab.app.state.lines.is_empty()
+                    && lab.app.state.current.is_empty()
+            );
+            if sheet.row_review().is_some() && self.last_settled.is_none() {
+                self.last_settled = Some(self.time.elapsed().as_millis() as u64);
+            }
+            return;
+        }
         if self.folder {
             assert!(!proposed && !lab.app.work.sheet.active());
             assert!(lab.app.work.sheet.preview.is_none() && lab.app.work.sheet.saved.is_none());
@@ -212,7 +232,11 @@ pub(super) fn listen(
     if index >= 5 {
         lab.app.state.input_ready = true;
         lab.view("listed");
-        lab.click("Продиктовать");
+        lab.click(if index == 12 {
+            "Продиктовать строку"
+        } else {
+            "Продиктовать"
+        });
         lab.view("armed");
         assert!(lab.app.work.sheet.awaiting_title());
     }
@@ -227,7 +251,8 @@ pub(super) fn listen(
         last_heard: 0,
         last_settled: None,
         allow_question: index == 4,
-        folder: index >= 5,
+        folder: (5..12).contains(&index),
+        grid: index == 12,
     };
     // Как у callback реального устройства, выдача блоков не должна
     // зависеть от перерисовки окна или ожидания ответа планировщика.
@@ -271,8 +296,10 @@ pub(super) fn listen(
     }
     // В опыте с исправлением микрофон (виртуальный источник) остаётся
     // включён до отказа или принятия, иначе клиент обязан снять подсказку.
-    lab.app.state.mic = index == 11;
-    let mut observed = if index >= 5 {
+    lab.app.state.mic = matches!(index, 11 | 12);
+    let mut observed = if index == 12 {
+        lab.app.work.sheet.row_review().unwrap_or(Value::Null)
+    } else if index >= 5 {
         lab.app.state.input_ready = index == 11;
         lab.app
             .work

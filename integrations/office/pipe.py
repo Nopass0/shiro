@@ -17,6 +17,10 @@ class Closed(RuntimeError):
     """Сеанс прерван до следующей команды браузера."""
 
 
+class NoReply(Closed):
+    """На отправленную команду не пришло ответа за отведённое время."""
+
+
 def start(command, read_end, write_end):
     """Передать дочернему процессу только его концы двух анонимных каналов."""
     options = {
@@ -169,7 +173,7 @@ class Pipe:
                 continue
             if message["id"] == token:
                 return message["result"]
-        raise Closed(f"Истекло время ответа на {method}.")
+        raise NoReply(f"Истекло время ответа на {method}.")
 
 
 def installed(kind):

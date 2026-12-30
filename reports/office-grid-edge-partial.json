@@ -1,0 +1,57 @@
+{
+  "workflow": 52738479500,
+  "job": 163225463189,
+  "commit": "2c88b4e383333197feaf43f3c8bd7d3f4898ac8f",
+  "artifact": 18237120029,
+  "archive_sha256": "04b4e2dc72119e1007abf327ab74df6bdc4e5d9f3125bc90847b1a8378d81eb3",
+  "seed": 9016703,
+  "planned": 24,
+  "status": "failed",
+  "last_error": "initial Page.navigate timeout at index 22",
+  "desktop_session": false,
+  "completed_trials": {
+    "browser": [
+      "Edg/159.0.4402.55"
+    ],
+    "series": 22,
+    "outcomes": {
+      "complete": 6,
+      "refused": 1,
+      "blocked": 15
+    },
+    "observed": {
+      "open": 22,
+      "back": 8,
+      "export": 6
+    },
+    "stops": {
+      "absent": 1,
+      "persistent": 3,
+      "key_twice": 1,
+      "unknown_card": 2,
+      "layout": 1,
+      "key": 1,
+      "unsafe_button": 2,
+      "cancel": 1,
+      "number": 1,
+      "label": 1,
+      "changed_sheet": 1,
+      "wrong_heading": 1
+    },
+    "frames_replayed": 52,
+    "sha256": "5315edc7ae6f9bd7adbd1ab569d63af08fd94a2568139aa92509de18ad2c7b8f",
+    "elapsed_ms": [
+      2903.515,
+      4120.174
+    ],
+    "vision_ms": [
+      86.662,
+      110.345
+    ],
+    "capture_ms": [
+      45.495,
+      89.278
+    ]
+  },
+  "limits": "The first 22 browser.json files came from Windows. Missing series.json was reconstructed from these files in a temporary directory to rerun the frozen reader on the captured frames. No desktop test, no completed export after retry for index 2."
+}

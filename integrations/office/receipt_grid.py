@@ -337,6 +337,27 @@ class Proposal:
         return Site.make([*cols, *s.row], cols[i], s.key)
 
 
+def repeated_title(gray, reader, box, original):
+    """Исправление одиночной буквы по пикселям. Не получает текст запроса."""
+    value, score = original
+    if not (0.88 <= score < 0.97 and 5 <= len(value) <= 24 and value.isalpha()):
+        return original
+    votes = [
+        model._read(gray, [box], lambda: False, height=h)[0]
+        for model in (reader.caption, reader.table)
+        for h in (18, 22, 24)
+    ]
+    text = votes[0][0]
+    if (
+        len(text) == len(value)
+        and text.isalpha()
+        and sum(a != b for a, b in zip(text, value, strict=True)) == 1
+        and all(s == text and p >= 0.99 for s, p in votes)
+    ):
+        return text, min(p for _, p in votes)
+    return original
+
+
 def anchors(reader, gray, query, code):
     from .receipt_scan import components, lexical
 
@@ -356,6 +377,11 @@ def anchors(reader, gray, query, code):
     if not match_key(gray, key, code, reader, texts[key]):
         return denied("key")
     label = lexical(query)
+    # Повтор на двух моделях до выбора столбца. Нельзя снять дубликат,
+    # исключить уже прочитанную подпись или стереть единицы и знаки.
+    for box, first in texts.items():
+        if cy(box) < cy(key) and lexical(first[0]) != label:
+            texts[box] = repeated_title(gray, reader, box, first)
     labels = [b for b, (txt, _) in texts.items() if lexical(txt) == label]
     if len(labels) != 1:
         return denied("duplicate" if labels else "absent")

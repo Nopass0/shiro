@@ -270,3 +270,100 @@ def test_browser_file_must_match_download_and_first_case(tmp_path):
     (child / "table.csv").write_bytes(payload(75051))
     with pytest.raises(ValueError):
         browser_source(tmp_path, 9014)
+
+
+def test_caption_retry_needs_both_readers_and_all_three_scales():
+    from types import SimpleNamespace
+
+    from integrations.office.receipt_grid import repeated_title
+
+    box = (1, 2, 14, 5)
+
+    class OCR:
+        def __init__(self, fail=False):
+            self.fail = fail
+            self.calls = []
+
+        def _read(self, image, boxes, cancel, *, height):
+            assert image is None and boxes == [box]
+            self.calls.append(height)
+            return [("продажи" if height != 18 or not self.fail else "продаки", 0.996)]
+
+    r = SimpleNamespace(caption=OCR(), table=OCR())
+    original = ("продахи", 0.95)
+    assert repeated_title(None, r, box, original) == ("продажи", 0.996)
+    assert r.caption.calls == r.table.calls == [18, 22, 24]
+    for other in (
+        ("прода ха", 0.93),
+        ("продажи₽", 0.91),
+        ("прдахи", 0.95),
+        ("продахи", 0.99),
+        ("продахи", 0.8),
+        ("прдахаи", 0.95),
+    ):
+        assert repeated_title(None, r, box, other) == other
+    r.table = OCR(True)
+    assert repeated_title(None, r, box, original) == original
+
+
+@pytest.mark.parametrize("stage", ["entry", "timeout", "blocked", "later", "clicked"])
+def test_only_retry_a_blank_profile_once(monkeypatch, stage):
+    from contextlib import contextmanager
+
+    from bench.office_receipt import grid_browser as b
+    from bench.office_unseen.transport import START, Closed, InitialTimeout
+
+    starts = []
+
+    @contextmanager
+    def attempt(respond, *_):
+        source = respond.__self__
+        starts.append(source)
+        assert not source.clicked
+        respond(START)
+        if stage == "blocked":
+            raise Closed("Отклонён адрес")
+        if stage == "entry" and len(starts) == 1 or stage == "timeout":
+            raise InitialTimeout("Нет ответа на первый запрос")
+        if stage == "clicked":
+            source.clicked.append("open")
+            raise InitialTimeout("Слишком поздно")
+        yield source
+
+    monkeypatch.setattr(b, "window", attempt)
+    if stage == "entry":
+        with b.session(12345, "client", True) as (desk, scene, number):
+            assert number == 2 and starts[0] is not starts[1] and desk is scene
+            assert starts[0].request == starts[1].request
+    else:
+        with pytest.raises(Closed), b.session(12345, "client", True):
+            assert stage == "later"
+            raise InitialTimeout("Ввод уже доступен")
+    assert len(starts) == (2 if stage in ("entry", "timeout") else 1)
+
+
+def test_only_initial_navigation_timeout_is_retryable():
+    from bench.office_unseen.transport import Closed, Desk, InitialTimeout
+    from integrations.office.pipe import NoReply
+
+    class Mock:
+        def call(self, method, *args, **kwargs):
+            if method == "Browser.getVersion":
+                return {"product": "Test"}
+            if method == "Target.getTargets":
+                return {
+                    "targetInfos": [
+                        {"type": "page", "url": "about:blank", "targetId": 1}
+                    ]
+                }
+            if method == "Target.attachToTarget":
+                return {"sessionId": 1}
+            if method == "Page.navigate":
+                raise self.failure("Сбой")
+
+    m = Mock()
+    for problem, expected in [(Closed, Closed), (NoReply, InitialTimeout)]:
+        m.failure = problem
+        with pytest.raises(Closed) as result:
+            Desk(m, None, None, (1000, 740))
+        assert type(result.value) is expected

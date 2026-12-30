@@ -50,10 +50,11 @@ impl Sheet {
     }
 
     pub(in crate::deskwork) fn awaiting_title(&self) -> bool {
-        self.folder.dictation.busy()
+        self.folder.dictation.busy() || self.awaiting_row()
     }
 
     pub(in crate::deskwork) fn folder_audio(&mut self, generation: Option<u64>, idle: bool) {
+        self.row_audio(generation, idle);
         let voice = &mut self.folder.dictation;
         if voice.generation != generation || voice.expired() {
             voice.cancel();
@@ -63,10 +64,15 @@ impl Sheet {
     }
 
     pub(in crate::deskwork) fn disarm_title(&mut self) {
+        self.cancel_row();
         self.folder.dictation.cancel();
     }
 
     pub(in crate::deskwork) fn start_title(&mut self, turn: u64, generation: u64) -> bool {
+        if self.start_row(turn, generation) {
+            self.folder.dictation.cancel();
+            return true;
+        }
         let voice = &mut self.folder.dictation;
         if !voice.busy() {
             if voice.offer.is_some() {
@@ -85,6 +91,10 @@ impl Sheet {
     }
 
     pub(in crate::deskwork) fn finish_title(&mut self, turn: u64, generation: u64, body: &str) {
+        if self.finish_row(turn, generation, body) {
+            self.folder.dictation.cancel();
+            return;
+        }
         let panel = &mut self.folder;
         if !self.expanded
             || self.training_only

@@ -248,6 +248,74 @@ def audit_files(folder, seed):
     }
 
 
+def verify_dictation(folder, route):
+    from bench.office_request_stream import delivery
+
+    ref = json.loads(Path("reports/office-grid-cl15.json").read_bytes())
+    raw = bundle.read(Path("bench/fixtures/office/grid-08.wav"), 160000)
+    header = struct.pack(
+        "<4sI4s4sIHHIIHH4sI",
+        b"RIFF",
+        len(raw) - 8,
+        b"WAVE",
+        b"fmt ",
+        16,
+        1,
+        1,
+        16000,
+        32000,
+        2,
+        16,
+        b"data",
+        len(raw) - 44,
+    )
+    require(
+        raw[:44] == header
+        and ref["identity"] == IDENTITY
+        and ref["sha256"] == digest(raw)
+        and ref["sha256_pcm"] == digest(raw[44:])
+        and len(raw) % 2 == 0
+        and ref["wav"] == "grid-08.wav"
+        and ref["seed"] == 482224
+        and ref["text"] == "Номер ноль ноль три два девять один, столбец итого.",
+        "Изменилась контрольная запись",
+    )
+    packet = json.loads(bundle.read(folder / "address.json"))
+    report = delivery(packet, ref)
+    require(
+        report["voiced_segments"] == 1
+        and report["text"] == "номер ноль ноль три два девять один столбец итого"
+        and packet["goal_matches"]
+        and packet["proposal"]
+        == ref["expected"]
+        == {"code": CODE, "label": CAPTION, "confirmed": False}
+        and packet["pcm_samples"] == (len(raw) - 44) // 2,
+        "Нарушен путь голосового адреса",
+    )
+    events = route["events"]
+
+    def when(kind, key, value):
+        (time,) = [
+            x["ms"] for x in events if x["kind"] == kind and x["detail"][key] == value
+        ]
+        return time
+
+    start = packet["stream_start_ms"]
+    require(
+        when("driver", "label", "Продиктовать строку")
+        <= when("frame", "stage", "armed")
+        <= start
+        <= start + packet["last_heard_ms"]
+        <= start + packet["proposal_ms"]
+        <= when("frame", "stage", "suggested")
+        <= when("driver", "label", "Подставить поля")
+        <= when("frame", "stage", "lookup")
+        <= next(x["ms"] for x in events if x["kind"] == "provide"),
+        "Ввод или снимок до отдельного подтверждения",
+    )
+    return report
+
+
 def route_check(folder, route, files):
     win = route["transport"].startswith("Win32")
     events = route["events"]
@@ -284,9 +352,11 @@ def route_check(folder, route, files):
         )
         frames.append(digest(shot))
         stages.append(d["stage"])
+    dictated = (folder / "address.json").is_file()
     expected = [
         "book",
         "choice",
+        *(["listed", "armed", "suggested"] if dictated else []),
         "lookup",
         "duplicate",
         "difference",
@@ -313,7 +383,10 @@ def route_check(folder, route, files):
     labels = [e["label"] for e in taps]
     require(
         all(0 <= e["x"] < 892 and 0 <= e["y"] < 832 for e in taps)
-        and labels.count("необязательно") == 1
+        and labels.count("необязательно") == int(not dictated)
+        and labels.count("Продиктовать строку")
+        == labels.count("Подставить поля")
+        == int(dictated)
         and labels.count(CODE) == 1
         and labels.count("Подготовить письмо") == 2
         and labels.count("Сохранить черновик EML") == 1
@@ -370,6 +443,7 @@ def route_check(folder, route, files):
     )
     return {
         "screen": route["transport"],
+        **({"address": verify_dictation(folder, route)} if dictated else {}),
         "ms": ms[-1],
         "frames": len(frames),
         "driver_clicks": len(taps),
@@ -531,6 +605,7 @@ if __name__ == "__main__":
     parser.add_argument("folder", type=Path)
     parser.add_argument("--seed", type=int, required=True)
     parser.add_argument("--count", type=int, default=len(KINDS))
+    parser.add_argument("--require-dictation", action="store_true")
     cmd = parser.add_mutually_exclusive_group(required=True)
     cmd.add_argument("--prepare", action="store_true")
     cmd.add_argument("--verify", action="store_true")
@@ -544,6 +619,10 @@ if __name__ == "__main__":
         prepare(home, options.seed)
     else:
         result = verify(home, options.seed, options.count)
+        require(
+            not options.require_dictation or "address" in result["session"],
+            "Нет диктовки",
+        )
         summary = home / "verified.json"
         if summary.exists():
             require(
