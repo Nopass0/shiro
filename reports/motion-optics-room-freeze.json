@@ -1,0 +1,46 @@
+{
+  "start": 7203938,
+  "count": 24,
+  "steps": 140,
+  "methods": [
+    "off",
+    "pd",
+    "smooth",
+    "measure",
+    "fused"
+  ],
+  "gains": [
+    0.78,
+    1.0,
+    1.24
+  ],
+  "swaps": [
+    36,
+    78,
+    110
+  ],
+  "hidden": [
+    19,
+    65,
+    99
+  ],
+  "duplicate": [
+    23,
+    72
+  ],
+  "stop": 135,
+  "weights": {
+    "periphery-readout.bin": "bdbbe2b8e3fe25dec133d07ecb5d4bd93969a28152062a33811066df31537529",
+    "periphery-forecast.bin": "c311ec6ec3829a0e69ad6e07edad6d92d847ecb7a95ab17dbc1eb0e4860c31c5",
+    "optics.json": "dcc69b9cdfa667b6005c10a869501436c160e529c43675f4d64fccd7d7f2ec31"
+  },
+  "runtime": "9e3ef9f1ae8ff5aead0c55f265059387a03d219b70bd18eb3f5786e1136e3ae7",
+  "sources": {
+    "motion_periphery_room.py": "10034210808db1dc72bed5d6bfa5db67af81c047b49e43813c632d339c8c9a60",
+    "stage.py": "1d97ffbba823afcf14f58756d22f800997eb79f2f447048adc066bc8323cd661",
+    "sensor.py": "f4ebe54d7e0cbc7de2c4173f4913604fc18e906e2fc8d386c76a5c06476e5891",
+    "motion_periphery_zip.py": "464317cd126e1e6cac0fb8f8ab2005c89855f4014845b6f8f734bd7e270f1d73",
+    "motion-periphery-freeze.json": "48a1bf059c87def87b978962725468223f14ba33f14a662bb36ff69871d5cd26"
+  },
+  "conditions": "No action when occluded, on ordered stop or duplicate. Fused and simple PD tested separately on a shifted palette and field of view. Comparator and camera are confined to the room. World 20 Hz."
+}

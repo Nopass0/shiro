@@ -1,0 +1,181 @@
+{
+  "pilot": true,
+  "stats": {
+    "off": {
+      "steps": 520,
+      "tracked": 520,
+      "mean_error": 14.109623,
+      "median_error": 12.99837,
+      "p95_error": 29.745182,
+      "inside_2": 10,
+      "inside_active": 10,
+      "mean_speed": 0.322459,
+      "stopped_commands": 0,
+      "bad_commands": 0,
+      "duplicate_commands": 0,
+      "issued": 0,
+      "late_or_unreached": 14,
+      "target_count": 16,
+      "median_first_ms": 225.0,
+      "return_one_frame": 12,
+      "return_one_count": 12,
+      "max_error": 39.2232,
+      "step_us": {
+        "n": 560,
+        "p50": 4631.274,
+        "p95": 12129.653,
+        "p99": 24028.127,
+        "max": 55895.746
+      },
+      "dropped_over_50ms": 2
+    },
+    "pd": {
+      "steps": 520,
+      "tracked": 520,
+      "mean_error": 2.898252,
+      "median_error": 0.698542,
+      "p95_error": 17.115895,
+      "inside_2": 419,
+      "inside_active": 419,
+      "mean_speed": 1.094718,
+      "stopped_commands": 0,
+      "bad_commands": 0,
+      "duplicate_commands": 0,
+      "issued": 509,
+      "late_or_unreached": 0,
+      "target_count": 16,
+      "median_first_ms": 275.0,
+      "return_one_frame": 12,
+      "return_one_count": 12,
+      "max_error": 41.1666,
+      "step_us": {
+        "n": 560,
+        "p50": 4222.69,
+        "p95": 11383.143,
+        "p99": 23959.165,
+        "max": 155271.266
+      },
+      "dropped_over_50ms": 2
+    },
+    "smooth": {
+      "steps": 520,
+      "tracked": 520,
+      "mean_error": 2.779038,
+      "median_error": 0.518967,
+      "p95_error": 17.324496,
+      "inside_2": 428,
+      "inside_active": 428,
+      "mean_speed": 1.133505,
+      "stopped_commands": 0,
+      "bad_commands": 0,
+      "duplicate_commands": 0,
+      "issued": 513,
+      "late_or_unreached": 0,
+      "target_count": 16,
+      "median_first_ms": 250.0,
+      "return_one_frame": 12,
+      "return_one_count": 12,
+      "max_error": 41.193,
+      "step_us": {
+        "n": 560,
+        "p50": 4283.16,
+        "p95": 12722.51,
+        "p99": 31204.116,
+        "max": 65208.717
+      },
+      "dropped_over_50ms": 2
+    },
+    "measure": {
+      "steps": 520,
+      "tracked": 520,
+      "mean_error": 3.119192,
+      "median_error": 0.821315,
+      "p95_error": 17.170961,
+      "inside_2": 398,
+      "inside_active": 398,
+      "mean_speed": 1.119454,
+      "stopped_commands": 0,
+      "bad_commands": 0,
+      "duplicate_commands": 0,
+      "issued": 510,
+      "late_or_unreached": 0,
+      "target_count": 16,
+      "median_first_ms": 350.0,
+      "return_one_frame": 12,
+      "return_one_count": 12,
+      "max_error": 41.0102,
+      "step_us": {
+        "n": 560,
+        "p50": 5000.033,
+        "p95": 13382.43,
+        "p99": 22403.718,
+        "max": 64871.489
+      },
+      "dropped_over_50ms": 1
+    },
+    "fused": {
+      "steps": 520,
+      "tracked": 520,
+      "mean_error": 2.797103,
+      "median_error": 0.533725,
+      "p95_error": 17.260041,
+      "inside_2": 428,
+      "inside_active": 428,
+      "mean_speed": 1.127211,
+      "stopped_commands": 0,
+      "bad_commands": 0,
+      "duplicate_commands": 0,
+      "issued": 515,
+      "late_or_unreached": 0,
+      "target_count": 16,
+      "median_first_ms": 250.0,
+      "return_one_frame": 12,
+      "return_one_count": 12,
+      "max_error": 40.3785,
+      "step_us": {
+        "n": 560,
+        "p50": 4571.655,
+        "p95": 10889.68,
+        "p99": 19671.81,
+        "max": 42356.957
+      },
+      "dropped_over_50ms": 0
+    }
+  },
+  "gates": {
+    "pd": {
+      "no_bad": true,
+      "closed": true,
+      "inside": true,
+      "return": true,
+      "seconds": true
+    },
+    "smooth": {
+      "no_bad": true,
+      "closed": true,
+      "inside": true,
+      "return": true,
+      "seconds": true
+    },
+    "measure": {
+      "no_bad": true,
+      "closed": true,
+      "inside": true,
+      "return": true,
+      "seconds": true
+    },
+    "fused": {
+      "no_bad": true,
+      "closed": true,
+      "inside": true,
+      "return": true,
+      "seconds": true
+    },
+    "benefit": {
+      "matched_gain_error": false,
+      "matched_gain_inside": true,
+      "matched_gain_speed": true
+    }
+  },
+  "per_gain": {}
+}
