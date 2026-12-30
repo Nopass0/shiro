@@ -12,7 +12,7 @@ use std::cell::RefCell;
 use std::io;
 use std::ptr::null;
 use std::time::{Duration, Instant};
-const TITLE: &str = "Ши́ро  ·  Ворота 3";
+const TITLE: &str = "Ши́ро  ·  Ворота 3.1";
 const TICK: Duration = Duration::from_millis(50);
 #[path = "clock.rs"]
 mod clock;
@@ -156,6 +156,7 @@ fn time(t: u16) -> String {
 struct Window {
     paint: Canvas,
     trial: Trial,
+    deadline: crate::deadline::Deadline,
     buttons: Vec<Button>,
     over: Option<Command>,
     pressed: Option<Command>,
@@ -185,6 +186,7 @@ impl Window {
         Ok(Self {
             paint: Canvas::new()?,
             trial,
+            deadline: Default::default(),
             buttons: controls(),
             over: None,
             pressed: None,
@@ -215,6 +217,7 @@ impl Window {
         }
         self.trial.cancel();
         self.trial = Trial::new(cfg);
+        self.deadline = Default::default();
         self.trial.configure(self.exercise);
         self.rolling = cfg.rolling;
         self.entry = None;
@@ -227,7 +230,7 @@ impl Window {
             self.running = false;
             return;
         }
-        self.trial.step();
+        self.deadline.advance(&mut self.trial);
         self.path.push((self.trial.world.x, self.trial.world.z));
         if self.trial.status != Status::Running {
             self.running = false;
@@ -500,7 +503,7 @@ impl Window {
         let r = &self.trial;
         let p = &mut self.paint;
         p.rect(0, 0, W, H, DARK, 0);
-        p.text(25, 45, 301, 29, true, WHITE, 0, "Ши́ро  /  Ворота 3");
+        p.text(25, 45, 301, 29, true, WHITE, 0, "Ши́ро  /  Ворота 3.1");
         p.text(
             337,
             45,
@@ -972,7 +975,7 @@ pub fn run() -> io::Result<()> {
     unsafe {
         SetProcessDPIAware();
         let instance = GetModuleHandleW(null());
-        let class = wide("Shiro.Gates.Course.V3");
+        let class = wide("Shiro.Gates.Course.V31");
         let icon = LoadIconW(instance, 1 as *const u16);
         let spec = Class {
             style: 3,

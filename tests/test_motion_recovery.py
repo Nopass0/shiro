@@ -77,3 +77,48 @@ def test_extra_command_or_changed_injection_can_never_pass(sample):
     assert not result["passed"]
     for name in ("Full_passive", "Mixed_exposures", "stale"):
         assert not result["checks"][name]
+
+
+def test_prospective_interruption_and_deadline_accounting():
+    from bench import motion_recovery_audit as audit
+    from bench import motion_recovery_deadline as deadline
+
+    first = json.loads(report.REPORT.read_bytes())
+    second = json.loads(audit.REPORT.read_bytes())
+    assert first["lock"] == report.sha(report.LOCK.read_bytes())
+    assert second["lock"] == report.sha(audit.LOCK.read_bytes())
+    assert not first["passed"] and not second["passed"]
+    assert first["attempts"] == second["attempts"] == 5760
+    assert not second["guard_audit_passed"]
+    assert second["injected"]["Drop"]["interrupted_in_time"] == 66
+    assert second["injected"]["Drop"]["exposed"] == 93
+    assert audit.protocol() == json.loads(audit.LOCK.read_bytes())
+    assert deadline.protocol() == json.loads(deadline.LOCK.read_bytes())
+    portable = json.loads(
+        (report.REPORT.parent / "motion-deadline-portable.json").read_bytes()
+    )
+    old = json.loads((report.REPORT.parent / "motion-recovery-win32.json").read_bytes())
+    assert old["recovery"]["trials"] == portable["summary"]["trials"][:7]
+    expired = portable["summary"]["trials"][7]
+    assert expired["rate"] == "Drop" and expired["stop"] == 44
+    assert not expired["stale"] and not expired["retry"] and not expired["airborne"]
+
+
+def test_exposed_alarm_deadlines_and_healthy_controls():
+    from bench import motion_recovery_deadline as deadline
+
+    result = json.loads(deadline.REPORT.read_bytes())
+    assert result["lock"] == report.sha(deadline.LOCK.read_bytes())
+    for name in ["new", "replay"]:
+        assert result[name]["paired_attempts"] == 1248
+        for sections in result[name]["rates"].values():
+            assert sections["healthy"]["pre_trigger_divergence"] == 0
+            assert sections["rolling"]["after"] == {"4": 96}
+            for values in sections.values():
+                assert values["passed"] and not values["unexpected_input"]
+    assert result["new"]["rates"]["Drop"]["alarm"]["before"] == {
+        "4": 63,
+        "5": 25,
+        "7": 8,
+    }
+    assert result["new"]["rates"]["Drop"]["alarm"]["after"] == {"4": 96}

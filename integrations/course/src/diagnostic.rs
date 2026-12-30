@@ -319,6 +319,7 @@ impl Diagnostics {
             5 => (Rate::Half, Loss::After, 0, true, 35, 45, 49, 145, 0),
             6 => (Rate::Half, Loss::After, 0, true, 35, 0, 0, 0, 0),
             7 => (Rate::Drop, Loss::Before, 1, true, 77, 78, 81, 136, 0),
+            8 => (Rate::Drop, Loss::After, 0, true, 36, 0, 0, 0, 0),
             _ => return Err(io::Error::other("unknown recovery trial")),
         };
         require(
@@ -362,14 +363,14 @@ impl Diagnostics {
                 )?;
                 self.capture(ui, "retry")?;
             }
-            (6, 39) => {
+            (6, 39) | (8, 40) => {
                 require(
                     r.action.keys & BACK != 0,
                     "interrupt test requires pending retry",
                 )?;
                 click(wnd, ui, Command::Freeze)?;
             }
-            (6, 40..=43) => require(
+            (6, 40..=43) | (8, 41..=44) => require(
                 r.frozen() && !r.changed && m.retry == 0,
                 "retry on frozen image",
             )?,
@@ -389,6 +390,12 @@ impl Diagnostics {
                 "freeze deadline",
             )?;
             self.capture(ui, "cancelled")?;
+        } else if self.phase == 8 {
+            require(
+                r.dropped && r.stop == 44 && r.tick == 44 && r.status == Status::Interrupted,
+                "missed deadline on omitted callback",
+            )?;
+            self.capture(ui, "deadline")?;
         } else {
             require(
                 r.status == Status::Finished && r.world.gate == 3,
@@ -427,6 +434,11 @@ impl Diagnostics {
                     "missing callback trial",
                 )?;
                 self.capture(ui, "omitted")?;
+                click(wnd, ui, Command::Gate)?;
+                click(wnd, ui, Command::Gate)?;
+                click(wnd, ui, Command::Loss)?;
+            }
+            9 => {
                 self.report()?;
                 return Ok(true);
             }
@@ -436,7 +448,7 @@ impl Diagnostics {
         Ok(false)
     }
     fn report(&mut self) -> io::Result<()> {
-        let (samples, trials) = if self.recovery { (908, 7) } else { (596, 5) };
+        let (samples, trials) = if self.recovery { (952, 8) } else { (596, 5) };
         require(
             self.cpu.len() == samples
                 && self.gap.len() == samples - trials

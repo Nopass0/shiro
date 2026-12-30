@@ -129,7 +129,7 @@ jobs:
             throw 'Visual verifier test timed out'
           }
           Add-Type -AssemblyName System.Drawing
-          foreach ($label in 'barrier','lost','caught','plain','recovered','late','back','retry','cleared','cancelled','omitted') {
+          foreach ($label in 'barrier','lost','caught','plain','recovered','late','back','retry','cleared','cancelled','omitted','deadline') {
             $source = "$trial\course-check\$label.bmp"
             if (!(Test-Path -LiteralPath $source -PathType Leaf)) {
               if ($proc.ExitCode -eq 0) { throw "Missing verifier canvas $label" }
@@ -148,21 +148,24 @@ jobs:
           Copy-Item -LiteralPath "$trial\course-check\summary.json" -Destination "$root\course\recovery.json"
           $report = Get-Content -LiteralPath "$root\course\recovery.json" -Raw | ConvertFrom-Json
           Get-Content -LiteralPath "$root\course\recovery.json"
-          if ($report.seed -ne 48332 -or $report.trials.Count -ne 7 -or $report.ms.simulation_step.n -ne 908) {
+          if ($report.seed -ne 48332 -or $report.trials.Count -ne 8 -or $report.ms.simulation_step.n -ne 952) {
             throw 'Missing visual verification trials'
           }
-          if ($report.idle.timer_polls -ne 0 -or $report.active.timer_polls -ne 908 -or $report.scheduler -notmatch '^waitable_') {
+          if ($report.idle.timer_polls -ne 0 -or $report.active.timer_polls -ne 952 -or $report.scheduler -notmatch '^waitable_') {
             throw 'Unexpected activity during visual verification'
           }
           foreach ($t in $report.trials) {
             if ($t.driver -ne 'Stride' -or $t.stale -ne 0 -or $t.lost -lt 1) { throw 'Invalid visual correction trial' }
           }
-          $before, $fixed, $late, $half, $back, $stop, $drop = $report.trials
+          $before, $fixed, $late, $half, $back, $stop, $drop, $deadline = $report.trials
           if ($before.airborne -ne 48 -or $before.finish -ne 147 -or $fixed.airborne -ne 39 -or $fixed.finish -ne 137 -or $fixed.hits -ne 0) {
             throw 'Early loss recovery mismatch'
           }
           if ($late.finish -ne 154 -or $half.hits -ne 3 -or $back.hits -ne 0 -or $back.back_steps -ne 2 -or $back.airborne -ne 45) {
             throw 'Late loss recovery mismatch'
+          }
+          if ($deadline.rate -ne 'Drop' -or $deadline.stop -ne 44 -or $deadline.retry -ne 0 -or $deadline.result -ne 'Interrupted') {
+            throw 'Missed deadline during skipped callback'
           }
           if ($stop.stop -ne 43 -or $stop.retry -ne 0 -or $stop.airborne -ne 0 -or $drop.rate -ne 'Drop' -or $drop.finish -ne 136) {
             throw 'Missing-image guard mismatch'
@@ -221,6 +224,7 @@ jobs:
             staging/course/cleared.png
             staging/course/cancelled.png
             staging/course/omitted.png
+            staging/course/deadline.png
             staging/course/parity.json
             staging/course/stride-parity.json
             staging/course/ready.png

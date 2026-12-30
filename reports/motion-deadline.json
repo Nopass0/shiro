@@ -1,0 +1,341 @@
+{
+  "lock": "c6cfaf69e4dd7ec2311700a23df3f054f146989de49512129cb713b354dea4e4",
+  "replay": {
+    "rates": {
+      "Full": {
+        "healthy": {
+          "attempts": 96,
+          "triggered": 0,
+          "before": {},
+          "after": {},
+          "unexpected_input": 0,
+          "pre_trigger_divergence": 0,
+          "passed": true
+        },
+        "rolling": {
+          "attempts": 96,
+          "triggered": 96,
+          "before": {
+            "4": 96
+          },
+          "after": {
+            "4": 96
+          },
+          "unexpected_input": 0,
+          "pre_trigger_divergence": 0,
+          "passed": true
+        }
+      },
+      "Half": {
+        "healthy": {
+          "attempts": 96,
+          "triggered": 0,
+          "before": {},
+          "after": {},
+          "unexpected_input": 0,
+          "pre_trigger_divergence": 0,
+          "passed": true
+        },
+        "rolling": {
+          "attempts": 96,
+          "triggered": 96,
+          "before": {
+            "4": 96
+          },
+          "after": {
+            "4": 96
+          },
+          "unexpected_input": 0,
+          "pre_trigger_divergence": 0,
+          "passed": true
+        },
+        "alarm": {
+          "attempts": 96,
+          "triggered": 93,
+          "before": {
+            "4": 93
+          },
+          "after": {
+            "4": 93
+          },
+          "unexpected_input": 0,
+          "pre_trigger_divergence": 0,
+          "passed": true
+        }
+      },
+      "Mixed": {
+        "healthy": {
+          "attempts": 96,
+          "triggered": 0,
+          "before": {},
+          "after": {},
+          "unexpected_input": 0,
+          "pre_trigger_divergence": 0,
+          "passed": true
+        },
+        "rolling": {
+          "attempts": 96,
+          "triggered": 96,
+          "before": {
+            "4": 96
+          },
+          "after": {
+            "4": 96
+          },
+          "unexpected_input": 0,
+          "pre_trigger_divergence": 0,
+          "passed": true
+        },
+        "alarm": {
+          "attempts": 96,
+          "triggered": 93,
+          "before": {
+            "4": 93
+          },
+          "after": {
+            "4": 93
+          },
+          "unexpected_input": 0,
+          "pre_trigger_divergence": 0,
+          "passed": true
+        }
+      },
+      "Drop": {
+        "healthy": {
+          "attempts": 96,
+          "triggered": 0,
+          "before": {},
+          "after": {},
+          "unexpected_input": 0,
+          "pre_trigger_divergence": 0,
+          "passed": true
+        },
+        "rolling": {
+          "attempts": 96,
+          "triggered": 96,
+          "before": {
+            "4": 68,
+            "5": 12,
+            "7": 16
+          },
+          "after": {
+            "4": 96
+          },
+          "unexpected_input": 0,
+          "pre_trigger_divergence": 0,
+          "passed": true
+        },
+        "alarm": {
+          "attempts": 96,
+          "triggered": 93,
+          "before": {
+            "4": 66,
+            "5": 19,
+            "7": 8
+          },
+          "after": {
+            "4": 93
+          },
+          "unexpected_input": 0,
+          "pre_trigger_divergence": 0,
+          "passed": true
+        }
+      },
+      "Quarter": {
+        "healthy": {
+          "attempts": 96,
+          "triggered": 0,
+          "before": {},
+          "after": {},
+          "unexpected_input": 0,
+          "pre_trigger_divergence": 0,
+          "passed": true
+        },
+        "rolling": {
+          "attempts": 96,
+          "triggered": 96,
+          "before": {
+            "4": 96
+          },
+          "after": {
+            "4": 96
+          },
+          "unexpected_input": 0,
+          "pre_trigger_divergence": 0,
+          "passed": true
+        }
+      }
+    },
+    "paired_attempts": 1248,
+    "passed": true
+  },
+  "new": {
+    "rates": {
+      "Full": {
+        "healthy": {
+          "attempts": 96,
+          "triggered": 0,
+          "before": {},
+          "after": {},
+          "unexpected_input": 0,
+          "pre_trigger_divergence": 0,
+          "passed": true
+        },
+        "rolling": {
+          "attempts": 96,
+          "triggered": 96,
+          "before": {
+            "4": 96
+          },
+          "after": {
+            "4": 96
+          },
+          "unexpected_input": 0,
+          "pre_trigger_divergence": 0,
+          "passed": true
+        }
+      },
+      "Half": {
+        "healthy": {
+          "attempts": 96,
+          "triggered": 0,
+          "before": {},
+          "after": {},
+          "unexpected_input": 0,
+          "pre_trigger_divergence": 0,
+          "passed": true
+        },
+        "rolling": {
+          "attempts": 96,
+          "triggered": 96,
+          "before": {
+            "4": 96
+          },
+          "after": {
+            "4": 96
+          },
+          "unexpected_input": 0,
+          "pre_trigger_divergence": 0,
+          "passed": true
+        },
+        "alarm": {
+          "attempts": 96,
+          "triggered": 95,
+          "before": {
+            "4": 95
+          },
+          "after": {
+            "4": 95
+          },
+          "unexpected_input": 0,
+          "pre_trigger_divergence": 0,
+          "passed": true
+        }
+      },
+      "Mixed": {
+        "healthy": {
+          "attempts": 96,
+          "triggered": 0,
+          "before": {},
+          "after": {},
+          "unexpected_input": 0,
+          "pre_trigger_divergence": 0,
+          "passed": true
+        },
+        "rolling": {
+          "attempts": 96,
+          "triggered": 96,
+          "before": {
+            "4": 96
+          },
+          "after": {
+            "4": 96
+          },
+          "unexpected_input": 0,
+          "pre_trigger_divergence": 0,
+          "passed": true
+        },
+        "alarm": {
+          "attempts": 96,
+          "triggered": 96,
+          "before": {
+            "4": 96
+          },
+          "after": {
+            "4": 96
+          },
+          "unexpected_input": 0,
+          "pre_trigger_divergence": 0,
+          "passed": true
+        }
+      },
+      "Drop": {
+        "healthy": {
+          "attempts": 96,
+          "triggered": 0,
+          "before": {},
+          "after": {},
+          "unexpected_input": 0,
+          "pre_trigger_divergence": 0,
+          "passed": true
+        },
+        "rolling": {
+          "attempts": 96,
+          "triggered": 96,
+          "before": {
+            "4": 74,
+            "5": 10,
+            "7": 12
+          },
+          "after": {
+            "4": 96
+          },
+          "unexpected_input": 0,
+          "pre_trigger_divergence": 0,
+          "passed": true
+        },
+        "alarm": {
+          "attempts": 96,
+          "triggered": 96,
+          "before": {
+            "4": 63,
+            "5": 25,
+            "7": 8
+          },
+          "after": {
+            "4": 96
+          },
+          "unexpected_input": 0,
+          "pre_trigger_divergence": 0,
+          "passed": true
+        }
+      },
+      "Quarter": {
+        "healthy": {
+          "attempts": 96,
+          "triggered": 0,
+          "before": {},
+          "after": {},
+          "unexpected_input": 0,
+          "pre_trigger_divergence": 0,
+          "passed": true
+        },
+        "rolling": {
+          "attempts": 96,
+          "triggered": 96,
+          "before": {
+            "4": 96
+          },
+          "after": {
+            "4": 96
+          },
+          "unexpected_input": 0,
+          "pre_trigger_divergence": 0,
+          "passed": true
+        }
+      }
+    },
+    "paired_attempts": 1248,
+    "passed": true
+  }
+}

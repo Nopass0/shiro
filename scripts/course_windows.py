@@ -13,7 +13,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "integrations/course"
-BINARY = "ShiroGates3.exe"
+BINARY = "ShiroGates31.exe"
 TARGET = "x86_64-pc-windows-gnullvm"
 RECOVERY = "475427c7d9bba122565299b6981ccac5e073ecab4f4c833ba67c2a6b087ef2f1"
 STRIDE = "e7a35547bf911dc3b7829c1d223a0cbfe6a9c7f5e71d614f86cd34678b04ab22"
@@ -59,8 +59,8 @@ def resource(tmp: Path) -> Path:
     (tmp / "gates.ico").write_bytes(icon + data)
     (tmp / "app.rc").write_text(r'''1 ICON "gates.ico"
 1 VERSIONINFO
- FILEVERSION 3,0,0,0
- PRODUCTVERSION 3,0,0,0
+ FILEVERSION 3,1,0,0
+ PRODUCTVERSION 3,1,0,0
  FILEOS 0x40004
  FILETYPE 1
 BEGIN
@@ -69,10 +69,10 @@ BEGIN
   BLOCK "040904b0"
   BEGIN
    VALUE "FileDescription", "Shiro Gates - local 3D training course"
-   VALUE "FileVersion", "3.0.0"
+   VALUE "FileVersion", "3.1.0"
    VALUE "ProductName", "Shiro Gates"
-   VALUE "ProductVersion", "3.0.0"
-   VALUE "OriginalFilename", "ShiroGates3.exe"
+   VALUE "ProductVersion", "3.1.0"
+   VALUE "OriginalFilename", "ShiroGates31.exe"
   END
  END
  BLOCK "VarFileInfo"
@@ -145,13 +145,13 @@ def build(dest: Path) -> None:
         files = payload(Path(d))
     with zipfile.ZipFile(dest, "x") as archive:
         for name, data in sorted(files.items()):
-            item = zipfile.ZipInfo("ShiroGates3/" + name, (2026, 12, 30, 0, 0, 0))
+            item = zipfile.ZipInfo("ShiroGates31/" + name, (2026, 12, 30, 0, 0, 0))
             item.external_attr = 0o100644 << 16
             archive.writestr(item, data, zipfile.ZIP_DEFLATED, compresslevel=9)
     with zipfile.ZipFile(dest) as archive:
         if archive.testzip() or len(archive.namelist()) != len(files):
             raise ValueError("Archive failed validation")
-        if any(archive.read("ShiroGates3/" + k) != v for k, v in files.items()):
+        if any(archive.read("ShiroGates31/" + k) != v for k, v in files.items()):
             raise ValueError("Archive payload mismatch")
     line = f"{sha(dest.read_bytes())}  {dest.name}\n"
     with checksum.open("x", encoding="ascii") as out:
