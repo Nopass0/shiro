@@ -1,0 +1,257 @@
+//! Fixture for the live WM_TIMER path. It posts only to this process's own window.
+//! No OS input events are generated. BMPs contain only our private logical canvas.
+use super::*;
+use std::fs::File;
+use std::io::Write;
+use std::path::PathBuf;
+use std::time::Instant;
+
+pub(super) struct Diagnostics {
+    folder: PathBuf,
+    phase: u8,
+    started: Instant,
+    prior: Option<Instant>,
+    cpu: Vec<u64>,
+    net: Vec<u64>,
+    render: Vec<u64>,
+    gap: Vec<u64>,
+    rows: Vec<String>,
+    turn: f32,
+}
+fn require(ok: bool, detail: &str) -> io::Result<()> {
+    if ok {
+        Ok(())
+    } else {
+        Err(io::Error::other(detail.to_owned()))
+    }
+}
+fn send(wnd: Handle, message: u32, key: usize, param: isize) -> io::Result<()> {
+    if unsafe { PostMessageW(wnd, message, key, param) } == 0 {
+        Err(io::Error::last_os_error())
+    } else {
+        Ok(())
+    }
+}
+fn click(wnd: Handle, ui: &Window, cmd: Command) -> io::Result<()> {
+    let b = ui
+        .buttons
+        .iter()
+        .find(|b| b.cmd == cmd)
+        .ok_or_else(|| io::Error::other("missing button"))?;
+    let r = target(wnd);
+    let x = r.left + (b.at.0 + b.size.0 / 2) * (r.right - r.left) / W;
+    let y = r.top + (b.at.1 + b.size.1 / 2) * (r.bottom - r.top) / H;
+    let pos = (y as isize) << 16 | x as isize;
+    send(wnd, WM_LBUTTONDOWN, 1, pos)?;
+    send(wnd, WM_LBUTTONUP, 0, pos)
+}
+fn ms(us: u64) -> f64 {
+    us as f64 / 1e6
+}
+fn stats(v: &mut [u64]) -> String {
+    v.sort_unstable();
+    let n = v.len();
+    let get = |p: usize| ms(v[(p * n).div_ceil(100).max(1) - 1]);
+    format!(
+        r#"{{"n":{n},"p50":{:.6},"p95":{:.6},"max":{:.6},"gt50":{}}}"#,
+        get(50),
+        get(95),
+        get(100),
+        v.iter().filter(|&&t| t > 50_000_000).count()
+    )
+}
+
+impl Diagnostics {
+    pub(super) fn new() -> io::Result<Self> {
+        let folder = PathBuf::from("course-check");
+        // Never merge runs or overwrite a previous capture.
+        std::fs::create_dir(&folder)?;
+        Ok(Self {
+            folder,
+            phase: 0,
+            started: Instant::now(),
+            prior: None,
+            cpu: vec![],
+            net: vec![],
+            render: vec![],
+            gap: vec![],
+            rows: vec![],
+            turn: 0.,
+        })
+    }
+    pub(super) fn error(&self, e: &io::Error) {
+        if let Ok(mut f) = File::create_new(self.folder.join("error.txt")) {
+            let _ = writeln!(f, "stage {}: {e}", self.phase);
+        }
+    }
+    pub(super) fn expired(&self) -> bool {
+        self.started.elapsed().as_secs() > 120
+    }
+    fn capture(&self, ui: &Window, name: &str) -> io::Result<()> {
+        ui.paint.save(&self.folder.join(format!("{name}.bmp")))
+    }
+    fn store(&mut self, r: &Trial) {
+        self.rows.push(format!(
+            r#"{{"driver":"{:?}","rate":"{:?}","result":"{:?}","tick":{},"gates":{},"finish_tick":{},"obstacle_hits":{},"jumps":{},"jump_while_turning_and_forward":{},"actions":{},"repeated_frames":{},"actions_on_repeat":{},"disabled_tick":{}}}"#,
+            r.cfg.mode,r.cfg.rate,r.status,r.tick,r.world.gate,r.finish,r.world.hits,
+            r.world.leaps,r.triples,r.actions,r.equal,r.equal_actions,r.stop));
+        self.prior = None;
+    }
+    pub(super) fn observe(
+        &mut self,
+        wnd: Handle,
+        ui: &Window,
+        stamp: Instant,
+        begin: bool,
+    ) -> io::Result<bool> {
+        let r = &ui.trial;
+        require(!self.expired(), "overall timeout")?;
+        require(r.cfg.seed == 48332 && !r.cfg.rolling, "wrong course")?;
+        if begin {
+            require(self.phase == 0 && r.tick == 0 && !ui.running, "bad start")?;
+            self.capture(ui, "ready")?;
+            self.phase = 1;
+            send(wnd, WM_KEYDOWN, 32, 0)?;
+            return Ok(false);
+        }
+        unsafe {
+            GdiFlush();
+        }
+        self.render.push(stamp.elapsed().as_nanos() as u64);
+        self.cpu.push(r.frame_ns);
+        if r.changed && r.tick < TICKS && r.stop == 0 {
+            self.net.push(r.inference_ns);
+        }
+        if let Some(t) = self.prior {
+            self.gap.push((stamp - t).as_nanos() as u64);
+        }
+        self.prior = Some(stamp);
+        #[cfg(feature = "reel")]
+        ui.paint.emit(&mut std::io::stdout().lock())?;
+        require(r.equal_actions == 0, "stale input")?;
+        let ended = r.status != Status::Running;
+        match self.phase {
+            1 => {
+                require(
+                    r.cfg.mode == Driver::Pace && r.cfg.rate == Rate::Full,
+                    "initial mode",
+                )?;
+                if r.tick == 51 {
+                    self.capture(ui, "turn")?;
+                    let keys = FWD | RUN | JUMP;
+                    require(
+                        r.action.keys & keys == keys && r.action.yaw.abs() >= 0.75,
+                        "no joint command",
+                    )?;
+                    self.turn = r.action.yaw;
+                }
+                if ended {
+                    self.capture(ui, "finish")?;
+                    require(
+                        r.finish == 87 && r.world.gate == 3 && r.world.hits == 0 && r.triples > 0,
+                        "full-rate trial",
+                    )?;
+                    self.store(r);
+                    self.phase = 2;
+                    click(wnd, ui, Command::Motion(Driver::Gates))?;
+                    click(wnd, ui, Command::Stream(Rate::Mixed))?;
+                    click(wnd, ui, Command::Run)?;
+                }
+            }
+            2 => {
+                require(
+                    r.cfg.mode == Driver::Gates && r.cfg.rate == Rate::Mixed,
+                    "click path",
+                )?;
+                if ended {
+                    self.capture(ui, "timeout")?;
+                    require(
+                        r.status == Status::Timeout && r.tick == 160 && r.world.gate == 3,
+                        "mixed trial",
+                    )?;
+                    self.store(r);
+                    self.phase = 3;
+                    send(wnd, WM_KEYDOWN, 65, 0)?;
+                    send(wnd, WM_KEYDOWN, 32, 0)?;
+                }
+            }
+            3 => {
+                require(
+                    r.cfg.mode == Driver::Pace && r.cfg.rate == Rate::Mixed,
+                    "mode key",
+                )?;
+                if ended {
+                    self.capture(ui, "pace")?;
+                    require(r.finish == 156 && r.world.gate == 3, "pace trial")?;
+                    self.store(r);
+                    self.phase = 4;
+                    send(wnd, WM_KEYDOWN, 49, 0)?;
+                    click(wnd, ui, Command::Run)?;
+                }
+            }
+            4 => {
+                require(
+                    r.cfg.mode == Driver::Pace && r.cfg.rate == Rate::Full,
+                    "rate key",
+                )?;
+                if r.tick == 56 {
+                    send(wnd, WM_KEYDOWN, 70, 0)?;
+                }
+                if r.tick >= 57 {
+                    require(
+                        r.frozen() && !r.changed && r.action == Default::default(),
+                        "input during freeze",
+                    )?;
+                }
+                if ended {
+                    self.capture(ui, "stopped")?;
+                    require(
+                        r.tick == 60
+                            && r.status == Status::Interrupted
+                            && r.stop == 60
+                            && r.equal == 4,
+                        "frozen frame",
+                    )?;
+                    self.store(r);
+                    self.report()?;
+                    return Ok(true);
+                }
+            }
+            _ => return Err(io::Error::other("unknown phase")),
+        }
+        Ok(false)
+    }
+    fn report(&mut self) -> io::Result<()> {
+        require(
+            self.cpu.len() == 463 && self.gap.len() == 459 && !self.net.is_empty(),
+            "insufficient samples",
+        )?;
+        let mut f = File::create_new(self.folder.join("summary.json"))?;
+        writeln!(
+            f,
+            r#"{{
+ "fixture":"Shiro Gates / isolated Win32 WM_TIMER",
+ "input":"WM_KEYDOWN, WM_LBUTTONDOWN and WM_LBUTTONUP posted to own HWND",
+ "capture":"own 1280x824 DIB before scaling",
+ "seed":48332,"joint_turn_at_51_deg":{:.6},
+ "elapsed_ms":{:.3},
+ "ms":{{
+   "successive_timer_steps_within_trial":{},
+   "rgb_action_only_on_changed_input":{},
+   "simulation_step":{},
+   "step_and_dib_no_present_or_file_io":{}
+ }},
+ "trials":[
+   {}
+ ]
+}}"#,
+            self.turn,
+            self.started.elapsed().as_secs_f64() * 1e3,
+            stats(&mut self.gap),
+            stats(&mut self.net),
+            stats(&mut self.cpu),
+            stats(&mut self.render),
+            self.rows.join(",\n   ")
+        )
+    }
+}

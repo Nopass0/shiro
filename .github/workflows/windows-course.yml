@@ -1,0 +1,127 @@
+name: Shiro Gates on Windows
+
+on:
+  workflow_dispatch:
+    inputs:
+      compiler:
+        description: Rust toolchain for the native Windows MSVC build
+        type: choice
+        options:
+          - stable
+          - '1.100.1'
+        default: stable
+      replay:
+        description: Also verify all 2,880 trajectories against the locked Java reference
+        type: boolean
+        default: true
+
+# Manually invoked, simulated movement only, local messages to one owned HWND.
+permissions:
+  contents: read
+
+jobs:
+  gates:
+    name: Closed-loop Win32 course
+    runs-on: windows-2025
+    timeout-minutes: 25
+    env:
+      CHANNEL: ${{ inputs.compiler }}
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Identify Windows and compile the unchanged Rust sources
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ($env:CHANNEL -notin @('stable','1.100.1')) { throw 'Unexpected toolchain' }
+          if ($env:CHANNEL -ne 'stable') {
+            rustup toolchain install $env:CHANNEL --profile minimal --no-self-update
+            if ($LASTEXITCODE -ne 0) { throw 'Missing Rust compiler' }
+          }
+          $cc = "+$env:CHANNEL"
+          $version = rustc $cc --version
+          if ($LASTEXITCODE -ne 0) { throw 'Compiler version unavailable' }
+          $hostInfo = rustc $cc --version --verbose | Select-String '^host:'
+          if ($hostInfo -notmatch 'x86_64-pc-windows-msvc') { throw 'MSVC x64 required' }
+          New-Item -Type Directory -Path staging/course | Out-Null
+          $os = Get-CimInstance Win32_OperatingSystem
+          $cpu = Get-CimInstance Win32_Processor | Select-Object -First 1
+          $meta = [ordered]@{
+            commit = $env:GITHUB_SHA
+            rust = $version
+            target = 'x86_64-pc-windows-msvc'
+            cpu = $cpu.Name
+            logical_processors = $cpu.NumberOfLogicalProcessors
+            os = $os.Caption
+            version = $os.Version
+            arch = $os.OSArchitecture
+          }
+          $meta | Format-List
+          $meta | ConvertTo-Json | Set-Content -Encoding utf8 staging/course/runner.json
+          $flags = @('--edition=2021','-Ctarget-cpu=x86-64','-Copt-level=3','-Ccodegen-units=1')
+          rustc $cc @flags --test integrations/course/src/main.rs -o staging/tests.exe
+          if ($LASTEXITCODE -ne 0) { throw 'Test compilation failed' }
+          .\staging\tests.exe --test-threads=1
+          if ($LASTEXITCODE -ne 0) { throw 'Unit tests failed' }
+          rustc $cc @flags -Cpanic=abort integrations/course/src/main.rs -o staging/ShiroGates.exe
+          if ($LASTEXITCODE -ne 0) { throw 'Application compilation failed' }
+      - name: Run four attempts using the window timer and verify the private canvas
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $root = (Resolve-Path staging).Path
+          $proc = Start-Process -FilePath "$root\ShiroGates.exe" -ArgumentList '--self-test' -WorkingDirectory $root -PassThru
+          if (!$proc.WaitForExit(150000)) {
+            $proc.Kill()
+            throw 'Window test did not terminate'
+          }
+          Add-Type -AssemblyName System.Drawing
+          foreach ($label in 'ready','turn','finish','timeout','pace','stopped') {
+            $source = "$root\course-check\$label.bmp"
+            if (!(Test-Path -LiteralPath $source -PathType Leaf)) {
+              if ($proc.ExitCode -eq 0) { throw "Missing canvas $label" }
+              continue
+            }
+            $bitmap = [System.Drawing.Bitmap]::new($source)
+            try {
+              if ($bitmap.Width -ne 1280 -or $bitmap.Height -ne 824) { throw "Invalid canvas $label" }
+              $bitmap.Save("$root\course\$label.png", [System.Drawing.Imaging.ImageFormat]::Png)
+            } finally { $bitmap.Dispose() }
+          }
+          if ($proc.ExitCode -ne 0) {
+            if (Test-Path -LiteralPath "$root\course-check\error.txt") { Get-Content -LiteralPath "$root\course-check\error.txt" }
+            throw "Win32 check returned $($proc.ExitCode)"
+          }
+          $report = Get-Content -LiteralPath "$root\course-check\summary.json" -Raw | ConvertFrom-Json
+          if ($report.seed -ne 48332 -or $report.trials.Count -ne 4 -or $report.ms.simulation_step.n -ne 463) {
+            throw 'Missing live trajectory checks'
+          }
+          Copy-Item -LiteralPath "$root\course-check\summary.json" -Destination "$root\course\summary.json"
+          Get-Content -LiteralPath "$root\course\summary.json"
+      - name: Verify every trajectory signature
+        if: ${{ inputs.replay }}
+        shell: pwsh
+        run: |
+          rustc "+$env:CHANNEL" --edition=2021 -Ctarget-cpu=x86-64 -Copt-level=3 -Ccodegen-units=1 -Cpanic=abort integrations/course/compare.rs -o staging/compare.exe
+          if ($LASTEXITCODE -ne 0) { throw 'Parity runner compilation failed' }
+          python -B scripts/course_parity.py staging/compare.exe --output staging/course/parity.json
+          if ($LASTEXITCODE -ne 0) { throw 'Replay failed against the reference trajectories' }
+      - name: Export only authored canvas frames and aggregate results
+        if: ${{ always() }}
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: shiro-gates
+          path: |
+            staging/course/runner.json
+            staging/course/summary.json
+            staging/course/parity.json
+            staging/course/ready.png
+            staging/course/turn.png
+            staging/course/finish.png
+            staging/course/timeout.png
+            staging/course/pace.png
+            staging/course/stopped.png
+          retention-days: 3
+          if-no-files-found: error
