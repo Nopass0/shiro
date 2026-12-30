@@ -1,0 +1,88 @@
+{
+  "protocol": "5 Hz perception, 20 Hz physics, no labels for dev or test",
+  "stages": [
+    {
+      "torch": "2.8.0+cpu",
+      "examples": 6431,
+      "seed": 831041,
+      "updates": 1600,
+      "inputs": [
+        "d5847f8debca1c9b84d40f6d9197205d267c77a34976532addf219a9dd6a8a61"
+      ],
+      "weights": "14fcb092266869a38476713215d7eebe519587de59b937e7e36f62b3e288904b",
+      "parameters": 9338,
+      "bytes": 37356,
+      "training": [
+        {
+          "update": 1,
+          "mae_deg": 4.445023,
+          "side_error": 0.42886
+        },
+        {
+          "update": 801,
+          "mae_deg": 1.219892,
+          "side_error": 0.060799
+        },
+        {
+          "update": 1600,
+          "mae_deg": 1.063076,
+          "side_error": 0.049292
+        }
+      ],
+      "part": "first",
+      "cases": 170,
+      "seed_range": [
+        801013,
+        801182
+      ],
+      "files": {
+        "runs.csv": "ab21c867cdb1de31367e6cd7b9b7b5ead187472e7b89f68b9e44edc4427561d5",
+        "trace.csv": "16d23fd8f9b7a7571060a002ff67db069c424fd28163a1bfbda096a8167b6c09",
+        "audit.csv": "88de3d04a2c901f2e911eeff1741bc501c3ed2c0f18255f4fb537e7d02138a81",
+        "jobs.txt": "d670f7ca3a93e98a3b14e98892977c848871001c93a91a6fe4dc7a83345ae0d5"
+      }
+    },
+    {
+      "torch": "2.8.0+cpu",
+      "examples": 12817,
+      "seed": 831041,
+      "updates": 1600,
+      "inputs": [
+        "d5847f8debca1c9b84d40f6d9197205d267c77a34976532addf219a9dd6a8a61",
+        "666489ab5d79cd13e7ea360a4e2046cbaf4c2550c968df54d0fe81c374a8a47b"
+      ],
+      "weights": "9611c5b4db8e6a1f9a9828bb7d9589f9190fe4b0f3bc5002e7fc94afce6f1f72",
+      "parameters": 9338,
+      "bytes": 37356,
+      "training": [
+        {
+          "update": 1,
+          "mae_deg": 4.143076,
+          "side_error": 0.381837
+        },
+        {
+          "update": 801,
+          "mae_deg": 1.334242,
+          "side_error": 0.060389
+        },
+        {
+          "update": 1600,
+          "mae_deg": 1.215681,
+          "side_error": 0.054147
+        }
+      ],
+      "part": "second",
+      "cases": 170,
+      "seed_range": [
+        801287,
+        801456
+      ],
+      "files": {
+        "runs.csv": "db9f1d31a37ef033d8d34fcbe67696dbb05f5795dc6b722e6ce61fc8253b2122",
+        "trace.csv": "15df1f1e4edc10a0a705c340dea5257c12b91e2e360ab9f689537a46040a440d",
+        "audit.csv": "54fc68f0093eba60beedffe10f761fc6c80f956a81854fd32c7df3cdee9bbd48",
+        "jobs.txt": "74f8927970c145d453be74f82028ad9c4c66e60d99b3c8549ab83865568f13e4"
+      }
+    }
+  ]
+}
