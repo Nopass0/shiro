@@ -11,6 +11,7 @@ pub(crate) mod practice;
 mod route;
 mod runs;
 mod sample;
+mod spoken;
 #[cfg(any(windows, test))]
 pub(crate) mod selection;
 #[cfg(any(windows, test))]
@@ -102,6 +103,7 @@ struct Review {
     started: Instant,
 }
 struct Session {
+    voice: Option<spoken::Vocal>,
     sample: Option<sample::Demonstration>,
     guide: guide::Overlay,
     win: Target,
@@ -152,6 +154,7 @@ impl Session {
             goal,
             hint: false,
             sample: None,
+            voice: None,
             form: None,
             transfer: false,
             review: None,
@@ -207,7 +210,7 @@ impl Session {
             && form::comparison(&self.goal).is_some()
     }
     fn manual(&self) -> bool {
-        if self.sample.is_some() {
+        if self.voice.is_some() || self.sample.is_some() {
             return true;
         }
         if self.compares() && self.review.is_some() {
@@ -286,7 +289,7 @@ impl Session {
         // original image returns before the reply is received.
         if !identical {
             if let Some(query) = self.pending.as_mut().filter(|q| !q.invalidated) {
-                query.invalidated = if self.transfer || self.form.is_some() {
+                query.invalidated = if self.voice.is_some() || self.transfer || self.form.is_some() {
                     !query.image.unchanged_client(&image)
                 } else {
                     !query.image.same(&image, None)
@@ -331,7 +334,7 @@ impl Session {
         self.latest = Some(image);
     }
     fn matches(&self, original: &Frame, current: &Frame, bounds: Option<frame::Bounds>) -> bool {
-        if self.transfer || self.form.is_some() || self.sample.is_some() {
+        if self.voice.is_some() || self.transfer || self.form.is_some() || self.sample.is_some() {
             original.unchanged_client(current)
         } else {
             original.same(current, bounds)
@@ -361,6 +364,12 @@ impl Session {
             if let Some(role) = self.form {
                 packet["target"] = Value::String(role.instruction(&self.goal));
             }
+        }
+        if let Some(v) = &mut self.voice {
+            if !self.hint || self.form.is_some() || self.transfer || self.goal != spoken::GOAL {
+                return None;
+            }
+            packet["spoken"] = v.for_image(img)?;
         }
         if self.compares() && self.review.is_some() {
             packet["choose_row"] = Value::Bool(true);
@@ -411,8 +420,14 @@ impl Session {
             } else {
                 (answer, fields)
             }
+        } else if self.voice.is_some() {
+            if v["source"] == "spoken-label" && v["label"] == spoken::GOAL && self.hint {
+                (Answer::hint(v, &request.image), None)
+            } else {
+                (Answer::Absent, None)
+            }
         } else if self.hint {
-            if self.form.is_some_and(|role| {
+            if v["source"] == "spoken-label" || self.form.is_some_and(|role| {
                 v["label"].as_str() != Some(self.goal.as_str())
                     || !v["source"].as_str().is_some_and(|name| role.accepts(name))
             }) {
@@ -498,6 +513,8 @@ pub struct Watch {
     permit: bool,
     query: String,
     by_sample: bool,
+    by_voice: bool,
+    mic_ready: bool,
     hint: bool,
     form: Option<FormRole>,
     route: Option<route::Route>,
@@ -565,7 +582,9 @@ impl Watch {
         if !self.open || !self.permit || self.active() {
             return;
         }
-        if (self.by_sample && (!self.hint || self.route.is_some() || self.form.is_some()))
+        if (self.by_voice && (!self.mic_ready || !self.hint || self.route.is_some()
+            || self.form.is_some() || self.by_sample))
+            || (self.by_sample && (!self.hint || self.route.is_some() || self.form.is_some()))
             || self.awaiting_selection(&win)
             || (self.form.is_some() && (!self.hint || self.route.is_some()))
         {
@@ -575,6 +594,7 @@ impl Watch {
         let goal = match self.route.as_ref() {
             Some(r) if r.needs_review => None,
             Some(r) => r.goal(),
+            None if self.by_voice => Some(spoken::GOAL),
             None if self.by_sample => Some(sample::NAME),
             None => Some(self.query.trim()),
         };
@@ -602,6 +622,9 @@ impl Watch {
         let mut session = Session::new(win, goal);
         session.hint = self.hint && self.route.is_none();
         session.form = form;
+        if self.by_voice {
+            session.voice = Some(Default::default());
+        }
         if self.by_sample {
             session.sample = Some(Default::default());
         }
@@ -639,6 +662,7 @@ impl Watch {
         self.detached = None;
         self.open = false;
         self.by_sample = false;
+        self.by_voice = false;
         self.query.clear();
         self.hint = false;
         self.form = None;
@@ -1025,3 +1049,7 @@ mod transfer_windows;
 #[cfg(test)]
 #[path = "../tests/watch/form.rs"]
 mod form_tests;
+
+#[cfg(all(test, windows))]
+#[path = "../tests/watch/spoken_windows.rs"]
+mod spoken_windows;

@@ -334,6 +334,7 @@ class Watch:
     def __init__(self, models, accurate):
         self.models = models
         self.pointer = None
+        self.spoken = None
         self.controls = None
         self.choices = None
         self.localized = None

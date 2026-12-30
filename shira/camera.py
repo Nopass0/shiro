@@ -329,6 +329,10 @@ class Camera:
                 raise Cancelled()
             if self.watcher is None:
                 self.watcher = Watch(self.models, self.confirm)
+            if "spoken" in packet:
+                from .spoken_screen import search
+
+                return search(self.watcher, photo, packet, cancel)
             return self.watcher.locate(
                 photo,
                 packet.get("stream"),

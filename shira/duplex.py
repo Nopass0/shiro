@@ -237,12 +237,12 @@ class Decoder:
             self.in_chat = mode == "start" and x == "chat" and self.support is not None
             self.in_file = mode == "start" and x == "document"
             self.in_row = mode == "start" and x == "row"
-            self.form = x if mode == "start" and isinstance(x, tuple) and len(x)==3 and x[0] in ("form","single") else None
+            self.form = x if mode == "start" and isinstance(x, tuple) and len(x)==3 and x[0] in ("form","single","point") else None
             if self.race and self.ear is not None:
                 self.net.turn_scores = []
             elif self.in_row or self.form:
                 # Не более 27 х 10 х 35 float32 для одной приватной диктовки.
-                self.net.score_limit = 27
+                self.net.score_limit = 18 if self.form and self.form[0] == "point" else 27
                 self.net.turn_scores = []
             elif self.in_chat or self.in_file:
                 self.net.score_limit = 18
@@ -305,6 +305,10 @@ class Decoder:
                 {"event": "stop", "id": serial, "word": text or "стой", "code": 1}
             )
             self.notify({"event": "ended", "id": serial})
+        elif self.form is not None and self.form[0] == "point":
+            from .point_speech import reply
+
+            self.notify(reply(serial, self.form[1], text, self.net.turn_scores, overlong))
         elif self.form is not None:
             # Form turns have their own event type. They can never reach the
             # question or action router, including on rejection or a late result.

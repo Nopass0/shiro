@@ -422,6 +422,7 @@ impl Answer {
         }
         let kind = match value["source"].as_str() {
             Some("ocr") => "Подпись",
+            Some("spoken-label") => "По голосу",
             Some("glyph") => "Значок",
             Some("field") => "Поле",
             Some("control-field") => "Поле ввода",

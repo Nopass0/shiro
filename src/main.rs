@@ -105,6 +105,8 @@ struct State {
     id: u64,
     token: u64,
     guide_voice: Option<(u64, u64)>,
+    pointer_bridge: Option<(u64, u64)>,
+    pointer_turn: Option<(u64, u64, u64)>,
     generation: u64,
     mood: Value,
     result: Value,
@@ -404,6 +406,7 @@ impl App {
             self.stop();
         }
         self.page = page;
+        self.state.pointer_bridge = None;
         if self.state.mic {
             self.send_audio(
                 json!({"cmd":"support","generation":self.state.generation,"chat":page==Page::Chat}),
@@ -553,6 +556,7 @@ impl eframe::App for App {
             None
         };
         self.feed.tick(ctx, self.worker.as_ref(), stream_window);
+        self.tick_spoken_screen();
         self.tick_guide();
         if let Some(reason) = self.feed.take_detach() {
             self.state.target = None;

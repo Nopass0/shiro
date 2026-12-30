@@ -99,6 +99,7 @@ MODELS = [
     "request_long.npz",
     "slot_ear.npz",
     "one_value.npz",
+    "point_speech.npz",
     "slot_words.tsv",
     "stepper.npz",
 ]

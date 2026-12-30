@@ -115,7 +115,9 @@ impl Session {
                 }
                 Answer::Absent => {
                     ui.label(text(
-                        if self.review.is_some() {
+                        if self.voice.is_some() {
+                            "Подпись не найдена однозначно. Повтори или уточни название."
+                        } else if self.review.is_some() {
                             "Повторная проверка не пройдена. Выдели строку вручную."
                         } else if self.form == Some(FormRole::Compare) {
                             "Не вижу всех полей в одной строке. Прокрути список вручную."
@@ -132,7 +134,9 @@ impl Session {
             }
         } else {
             ui.label(text(
-                if let Some(current) = &self.sample {
+                if let Some(v) = &self.voice {
+                    v.status(self.pending.is_some())
+                } else if let Some(current) = &self.sample {
                     current.note.unwrap_or(if current.learned() {
                         "Сравниваю значки…"
                     } else {
@@ -457,22 +461,24 @@ impl route::Route {
 
 impl Watch {
     fn single_query(&mut self, ui: &mut Ui) {
-        let previous = (self.hint, self.form, self.by_sample);
+        let previous = (self.hint, self.form, self.by_sample, self.by_voice);
         ui.horizontal_wrapped(|ui| {
             if ui.selectable_label(!self.hint, "Точная надпись").clicked() {
                 self.by_sample = false;
+                self.by_voice = false;
                 self.hint = false;
                 self.form = None;
             }
             if ui
                 .selectable_label(
-                    self.hint && self.form.is_none() && !self.by_sample,
+                    self.hint && self.form.is_none() && !self.by_sample && !self.by_voice,
                     "По описанию",
                 )
                 .clicked()
             {
                 self.hint = true;
                 self.by_sample = false;
+                self.by_voice = false;
                 self.form = None;
             }
             if ui
@@ -481,14 +487,36 @@ impl Watch {
             {
                 self.hint = true;
                 self.by_sample = false;
+                self.by_voice = false;
                 self.form.get_or_insert(FormRole::Amount);
             }
             if ui.selectable_label(self.by_sample, sample::NAME).clicked() {
                 self.hint = true;
                 self.form = None;
                 self.by_sample = true;
+                self.by_voice = false;
+            }
+            if ui.selectable_label(self.by_voice, "Голосом").clicked() {
+                self.hint = true;
+                self.form = None;
+                self.by_sample = false;
+                self.by_voice = true;
             }
         });
+        if self.by_voice {
+            if !previous.3 {
+                self.query.clear();
+                self.permit = false;
+                self.note.clear();
+                self.forget = true;
+            }
+            ui.label(text("Скажи «покажи» и надпись на русском. Например, «покажи настройки». Затем можно сказать «приблизь». Клики отключены.", 14., INK));
+            if !self.mic_ready {
+                ui.label(text("Включи микрофон и выключи захват звука Windows.", 14., AMBER));
+                self.permit = false;
+            }
+            return;
+        }
         if self.by_sample {
             if !previous.2 {
                 self.query.clear();
@@ -535,7 +563,7 @@ impl Watch {
             ));
             "Например, Каталог"
         };
-        if previous != (self.hint, self.form, self.by_sample) {
+        if previous != (self.hint, self.form, self.by_sample, self.by_voice) {
             if previous.1 == Some(FormRole::Compare) {
                 self.query.clear();
                 self.forget = true;
@@ -670,8 +698,8 @@ impl Watch {
                     "Разрешить кадры этого окна до конца маршрута или остановки"
                 }else{"Разрешить кадры этого окна на один просмотр"});
                 ui.label(text("Кадры обрабатываются локально. Изображение не сохраняется. F9 остановит поток.",13.,MUTE));
-                ui.add_enabled_ui((ready || self.by_sample) && self.permit && (routed || self.by_sample || self.form.map_or_else(||frame::valid_query(self.query.trim()), |role| role.valid(self.query.trim()))),|ui| {
-                    go=primary(ui,"Начать просмотр");
+                ui.add_enabled_ui((ready || self.by_sample) && self.permit && (routed || self.by_sample || (self.by_voice && self.mic_ready) || (!self.by_voice && self.form.map_or_else(||frame::valid_query(self.query.trim()), |role| role.valid(self.query.trim())))),|ui| {
+                    go=primary(ui,if self.by_voice {"Начать голосовой поиск"} else {"Начать просмотр"});
                 });
                 if !ready && !self.by_sample {ui.label(text("Жду готовности локального движка.",13.,AMBER));}
                 else if self.init.pending && !self.by_sample {ui.label(text("Готовлю модели. Кадры окна пока не нужны.",13.,MUTE));}
@@ -703,6 +731,7 @@ impl Watch {
             self.finish(worker, "Поток остановлен.");
         } else if switch {
             self.by_sample = false;
+            self.by_voice = false;
             self.hint = false;
             self.form = None;
             self.chosen_for_step = None;

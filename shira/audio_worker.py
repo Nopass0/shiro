@@ -48,6 +48,7 @@ class Audio:
         self.document = False
         self.row = False
         self.form = None
+        self.pointer = 0
         self.pause = ChatPause()
         self.pause_lock = threading.RLock()
         self.front = None
@@ -74,7 +75,7 @@ class Audio:
             if item.get("id", self.min_id) < self.min_id or not self.listen_id:
                 return
             events = (item,)
-            if (item.get("event") != "dictated" and self.front is not None and self.support
+            if (item.get("event") not in ("dictated", "pointed") and self.front is not None and self.support
                     and not self.race and not getattr(self, "document", False)):
                 events = self.pause.route(item, self.front.frames["mic"])
             for event in events:
@@ -125,6 +126,7 @@ class Audio:
                     if serial != self.race:
                         self.pause.clear()
                     self.race = serial
+                    self.pointer = 0
                     self.form = None
                     self.row = False
         elif op == "form":
@@ -137,7 +139,7 @@ class Audio:
                     labels = fields(obj.get("fields"))
                     if (
                         type(nonce) is int and 0 < nonce < 2**63 and labels
-                        and not self.race and not self.support and not self.row
+                        and not self.race and not self.support and not self.row and not getattr(self, "pointer", 0)
                         and self.front is not None and not self.front.active
                     ):
                         single = obj.get("single", False)
@@ -155,6 +157,11 @@ class Audio:
                     self.document = doc
                     self.form = None
                     self.row = obj.get("row") is True and not (self.support or self.race)
+                    nonce = obj.get("pointer")
+                    self.pointer = (
+                        nonce if type(nonce) is int and 0 < nonce < 2**64
+                        and not (self.support or self.race or self.row) else 0
+                    )
         elif op == "setup":
             with self.pause_lock:
                 self.pause.clear()
@@ -250,6 +257,7 @@ class Audio:
             self.pause.clear()
             self.row = False
             self.form = None
+            self.pointer = 0
             if self.front:
                 self.front.cancel()
                 self.min_id = self.front.serial
@@ -263,6 +271,8 @@ class Audio:
                 item = (item[0], item[1], "document" if getattr(self,"document", False) else "chat")
             elif getattr(self, "row", False):
                 item = (item[0], item[1], "row")
+            elif getattr(self, "pointer", 0):
+                item = (item[0], item[1], ("point", self.pointer, ()))
             elif getattr(self, "form", None) is not None:
                 item = (item[0], item[1], self.form)
             self.form = None

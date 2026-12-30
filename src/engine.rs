@@ -66,6 +66,27 @@ impl App {
     pub fn feedback(&mut self, key: &str) {
         self.post(json!({"cmd":"feedback","value":key}));
     }
+    pub(crate) fn tick_spoken_screen(&mut self) {
+        let ready = self.page == Page::Desk && self.state.mic && self.state.input_ready
+            && !self.state.system && !self.state.halt.stopped();
+        self.feed.spoken_ready(ready, self.worker.as_ref());
+        let generation = self.state.generation;
+        let stream = self.feed.spoken_stream();
+        let next = stream.map(|s| (generation, s));
+        if next == self.state.pointer_bridge {
+            return;
+        }
+        self.state.pointer_bridge = None;
+        if self.page == Page::Desk && self.state.mic {
+            let msg = json!({"cmd":"support","generation":generation,"chat":false,
+                "pointer":stream.unwrap_or_default()});
+            if self.send_audio(msg) {
+                self.state.pointer_bridge = next;
+            } else if stream.is_some() {
+                self.feed.close(self.worker.as_ref());
+            }
+        }
+    }
     pub(crate) fn tick_guide(&mut self) {
         let stream = self.feed.guide_stream();
         if let Some((voice, session)) = self.state.guide_voice {
@@ -952,7 +973,7 @@ impl App {
                 return;
             }
         }
-        if matches!(typ, "voicing" | "keyword" | "partial" | "heard" | "dictated") {
+        if matches!(typ, "voicing" | "keyword" | "partial" | "heard" | "dictated" | "pointed") {
             if !self.state.mic || !event["generation"].is_u64() {
                 return;
             }
@@ -962,7 +983,7 @@ impl App {
         let body = string(&event["text"]);
         if matches!(
             typ,
-            "voicing" | "partial" | "heard" | "ended" | "incomplete" | "keyword" | "dictated"
+            "voicing" | "partial" | "heard" | "ended" | "incomplete" | "keyword" | "dictated" | "pointed"
         ) {
             let missed = id == 0
                 || id <= self.state.closed_turn
@@ -986,6 +1007,39 @@ impl App {
                     self.sound.release(id);
                 }
                 return;
+            }
+        }
+        // Retain ownership across a window switch or a delayed ASR result.
+        // A pointed result can never populate a general text or action event.
+        let pointer = self.state.pointer_turn.filter(|(g, serial, _)|
+            *g == self.state.generation && *serial == id);
+        if typ == "pointed" {
+            self.sound.release(id);
+            self.state.closed_turn = id;
+            self.state.partial.clear();
+            self.drop_spoken();
+            if self.page == Page::Desk && self.state.input_ready && !self.state.system
+                && !self.state.pending && !self.state.busy && !self.state.halt.stopped()
+            {
+                if let Some((g, _, stream)) = pointer {
+                    if self.state.pointer_bridge == Some((g, stream)) {
+                        self.feed.end_spoken(stream, &event);
+                    }
+                }
+            }
+            return;
+        }
+        if pointer.is_some() || self.feed.spoken_stream().is_some() {
+            match typ {
+                "keyword" | "partial" => return,
+                "heard" | "ended" | "incomplete" | "dictated" => {
+                    self.sound.release(id);
+                    self.state.closed_turn = id;
+                    self.state.partial.clear();
+                    self.drop_spoken();
+                    return;
+                }
+                _ => {}
             }
         }
         // Private forms own a turn even when the editor was closed between VAD
@@ -1040,6 +1094,8 @@ impl App {
                     self.stop();
                 }
                 self.state.listening_turn = id;
+                self.state.pointer_turn = self.feed.start_spoken()
+                    .map(|stream| (self.state.generation, id, stream));
                 if self.page==Page::Notes {self.state.lessons.start_voice(self.state.generation,id);}
                 self.state.race_chat.listening_session = self.isolated_run();
                 if self.page == Page::Deskwork {
@@ -1554,6 +1610,7 @@ impl App {
             .swap(false, std::sync::atomic::Ordering::AcqRel)
         {
             self.silence();
+            self.state.pointer_bridge = None;
             self.send_audio(json!({"cmd":"input_reset"}));
             self.state.warning = "Звуковой буфер переполнен. Прервала воспроизведение.".into();
         }
