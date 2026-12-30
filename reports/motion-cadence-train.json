@@ -1,0 +1,41 @@
+{
+  "episodes": 407,
+  "windows": 12029,
+  "samples": 1876524,
+  "feature_digest": "27a6bc8f07b588ab04cd5dd6e4a2468e3e4b901bf929b1dd7df9e22ce5c3ce16",
+  "torch": "2.8.0+cpu",
+  "seed": 225180,
+  "encoder": "8227bbbf3cf2934ea725fdfad00a242492d041be4e82cd567d47528ed3f6e02c",
+  "steps": 1100,
+  "batch": 4096,
+  "parameters": 1068,
+  "bytes": 4276,
+  "optimizer": "ShiraStep",
+  "training_minibatch_loss": [
+    [
+      0,
+      0.6972654
+    ],
+    [
+      49,
+      0.3446359
+    ],
+    [
+      149,
+      0.3137001
+    ],
+    [
+      349,
+      0.3072504
+    ],
+    [
+      699,
+      0.3101015
+    ],
+    [
+      1099,
+      0.3044311
+    ]
+  ],
+  "sha256": "f1a74ff165ec15f9814c43f6c6d4ff94d8d2e5378f5d5a33797f449882d2d053"
+}

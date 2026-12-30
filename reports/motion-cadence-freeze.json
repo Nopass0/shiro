@@ -1,0 +1,84 @@
+{
+  "timing_jar": "20d31079874a2beae46bd46571abfbf41852692f2fa2c71865edfa45de2a39be",
+  "files": {
+    "bench/Cadence.java": "03bce64a21f6f53b96bffdc040f1a82a904db01cf195bf04c24a71fa848f2225",
+    "models/motion/cadence.bin": "f1a74ff165ec15f9814c43f6c6d4ff94d8d2e5378f5d5a33797f449882d2d053",
+    "models/motion/quiet.npz": "8227bbbf3cf2934ea725fdfad00a242492d041be4e82cd567d47528ed3f6e02c",
+    "reports/motion-cadence-train.json": "aed89c29ce984adffe6e06f417e28a3e09557abd09f894a73ee9144a9a17ef05",
+    "reports/motion-cadence-dev.json": "194e465e298de9627b42323a17094d4ba306e03c69e18e0941f1ebf8f165391a",
+    "data/vpt_manifest.json": "a0d2c81fdbd1e62eb22f24809e1a4ce851f4d91a7c9ca14b2e5c67d4c371a801",
+    "data/vpt_expanded.json": "791171dae3f524ea870df8678ec852dc53111fda035a61497f54fb5bebb5bb7d",
+    "data/vpt_expanded_test.json": "97172267bb1fa295c19125bcd27d4508026ed19550f612a9a70c85377fd3dcfc",
+    "data/vpt_followup.json": "8880afd9860c5c1a7c59d61bd3789d94b81d2ddf6a477f41c5fece0d8003ffea",
+    "data/vpt_reaction.json": "cd4728ce546a02fd1111923a9bb6a9f2bbb47f244886fe84b290b5c8d8d8a94d",
+    "models/motion/timing.bin": "c47e7792e2053c942db389f318181ada76ba8cc5adf481eeba5f6c10ddbec5c9",
+    "integrations/motion/src/dev/shiro/motion/Controller.java": "f817db4efaced097d68e28b4c62f0df19ee77bc2a5ec3c30bbd647e3b30b8e90",
+    "integrations/motion/check/ShiroMotionCheck.py": "3595420b3147cdad8a43a11b80283bf66f77df9a8fdb173d657d148ac8064aa4",
+    "bench/motion_cadence_fit.py": "e7492d94b6376e413c65bed68aaf1ea29255e4a67be610c85de197ea4e48e877",
+    "bench/motion_cadence.py": "c821367a8fc723fea80cce8506ea651d4a02256fd006276a74b409550ba3a04f",
+    "bench/personal_timing.py": "668074518940677861d6b30e42840514df2c121b32d51f55832272f4411de284",
+    "bench/personal_timing_java.py": "63bb8a4616047a5d5e9acf7fbbd78cf5e2296e4af40fe95cfc9e5f5338ee5290",
+    "bench/personal_timing_report.py": "9cf92c0d6f525cec4837ebb7433f2953cb4a4c060a8f442376c6377a749cdfc3",
+    "bench/motion_eval.py": "fb9f33188b924ae2134f3827237367a1beba99dd2442a954cdc1a3d147f0d96a",
+    "bench/motion_study.py": "0c8e68d1c93f6cf8b668ca6c180eb20f70f67c9b543b53c1bdfeb50afb07c244",
+    "bench/motion_coach.py": "f64ceff076069c3823533e0bdc4baae2168b4f67e20843f2db1983533444ac76",
+    "bench/motion_early.py": "f9659e5aa6fcb7b9b1783b584fa5558a1920084f45c3186b8c89c9df01431e22",
+    "bench/react_cache.py": "3f7fe5dd5632210fddc27513954af0c1f37e1c0cc6ca84182e6aa35b5212d1c6",
+    "bench/train_motion.py": "7d49c0621f0d9a5e47b6462ad13195271fa5c804f4c1e76a7738524b111bc36e",
+    "shira/motion.py": "42f7c21db1e46abe2cf5c08f241a62fee12543ce150e318d8bfc671cd2da1030",
+    "shira/optim.py": "8911b9edd5f586aad6017bbbc7a600fd376e86fc17eb57f48c4f7a16a8095393",
+    "scripts/vpt_stream.py": "85fcc274ccc03419c6df11c7bbaa32b056892a42f5e126183d11f6678e890f53",
+    "scripts/minecraft.py": "73f41876720016b6456e7c8d97d08da45dabb5bbcc265f67b26e69f53c0992fb"
+  },
+  "publisher_revision": "692256058b478411a09adba112d8d2ada1dc6227",
+  "dev": [
+    "c07/00478",
+    "c07/14858",
+    "c06/19002"
+  ],
+  "test": [
+    "c08/00802",
+    "c08/01861",
+    "c09/02860",
+    "c09/05049",
+    "c10/00001",
+    "c10/03921"
+  ],
+  "rates_hz": [
+    "20",
+    "10",
+    "5",
+    "mixed"
+  ],
+  "mixed_intervals": [
+    1,
+    2,
+    1,
+    4,
+    1,
+    3,
+    1,
+    1,
+    2,
+    2,
+    3,
+    1,
+    2,
+    1,
+    4
+  ],
+  "window": 160,
+  "paired_resamples": 4096,
+  "seed": 226716,
+  "thresholds": [
+    0.5,
+    0.3,
+    0.4
+  ],
+  "guarded_thresholds": [
+    0.6,
+    0.35,
+    0.4
+  ],
+  "guarded_acceptance": "On each of 10, 5 and mixed: joint F1 > repeat, idle rate <= repeat, utility >= straight; no stale rotation and no fresh change."
+}
