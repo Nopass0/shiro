@@ -1,0 +1,107 @@
+{
+  "run": 52830623602,
+  "job": 163539159757,
+  "commit": "161a895823ba7280fdbaedbf573b844b3eb20942",
+  "artifact": 18272968461,
+  "artifact_sha256": "6215da165b3783daf5446923a7ef242cc179a8b1400c3b27a194c775ca7e4898",
+  "seed": 756998028,
+  "weights": "8210256cd4f43d07eea9c3b1fb9aab94ed6dbe624e4ec2762556c413fd60b1b5",
+  "source": "Учебный синтез cl15. Поток T-One по 32 мс, без аудиоустройства.",
+  "baseline_refused": true,
+  "cases": [
+    {
+      "fields": [
+        0,
+        2
+      ],
+      "matched": 10,
+      "differences": 6,
+      "delta": "0.00",
+      "selected": 0
+    },
+    {
+      "fields": [
+        2,
+        0
+      ],
+      "matched": 10,
+      "differences": 6,
+      "delta": "0.00",
+      "selected": 2
+    }
+  ],
+  "transport": "Win32 WM_PRINTCLIENT",
+  "frames": 19,
+  "confirmations": 11,
+  "spoken": {
+    "price": {
+      "source": "Сравни цену и тариф. В письмо разницы больше ста рублей.",
+      "result": {
+        "confirmed": false,
+        "draft": true,
+        "fields": [
+          0,
+          2
+        ],
+        "query": "Модуль разницы больше 100,00 ₽"
+      },
+      "wav": "spoken-19.wav",
+      "sha256": "2f1ca397e61ae436b99140b190a22c89c6d5a331410e558f742cc115064fbde4",
+      "text": "сравни цену и тариф в письмо разницы больше ста рублей",
+      "voiced_segments": 1,
+      "partials": 11,
+      "pcm_duration_ms": 3829,
+      "startup_ms": 2714,
+      "sent_ms": 5216,
+      "skew_p95_ms": 0,
+      "skew_max_ms": 0,
+      "events_sound": 11,
+      "last_heard_ms": 4479,
+      "plan_ms": 4481,
+      "after_last_heard_ms": 2,
+      "after_pcm_ms": 396
+    },
+    "amount": {
+      "source": "Сравни выручку с поступлениями. В письмо разницы больше ста рублей.",
+      "result": {
+        "confirmed": false,
+        "draft": true,
+        "fields": [
+          2,
+          0
+        ],
+        "query": "Модуль разницы больше 100,00 ₽"
+      },
+      "wav": "spoken-20.wav",
+      "sha256": "53cd17d8f2cce0164c249920c7723a283bff390777dca2abc40df9d72c812797",
+      "text": "сравни выручку с поступлениями в письмо разницы больше ста рублей",
+      "voiced_segments": 1,
+      "partials": 14,
+      "pcm_duration_ms": 4491,
+      "startup_ms": 0,
+      "sent_ms": 5888,
+      "skew_p95_ms": 0,
+      "skew_max_ms": 0,
+      "events_sound": 15,
+      "last_heard_ms": 5166,
+      "plan_ms": 5168,
+      "after_last_heard_ms": 2,
+      "after_pcm_ms": 421
+    }
+  },
+  "total_ms": 22063,
+  "selection_ms": 445,
+  "book": "5fc16b7e313a849be010201d0bc67b52a13b2634ba976f5e14a766393f16b421",
+  "draft": "e1610025eb6067def61328f567c459a1ec751ff79d7a2d0a1676c89da15bd00c",
+  "attachment": "40d98258b176bbe11b697e9902936cf8313acb089a8c815398aaceca9de6f964",
+  "recipients": 0,
+  "all_rows": 16,
+  "unmatched": 6,
+  "selected": 2,
+  "equal_totals": true,
+  "total": "22644.53",
+  "delta": [
+    "100.01",
+    "-100.01"
+  ]
+}

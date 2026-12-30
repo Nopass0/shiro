@@ -42,10 +42,16 @@ def narrate(voice, base):
 class PairConditions(Columns):
     lines = LINES
     narration = (0, None, 1, None, 2, 3)
+    title = "ШИРО     /     УСЛОВИЯ СВЕРКИ"
+    specs = SPEC
+    tags = ("fields", "voice", "absent", "threshold", "rows", "mail")
+    reader = staticmethod(verify)
+    first = "chosen"
 
     def __init__(self, folder, *, windows):
         self.folder = folder
-        values = verify(folder, windows=windows)
+        values = self.reader(folder, windows=windows)
+        self.values = values
         require(
             values == json.loads((folder / "verified.json").read_bytes()),
             "Автоматическая проверка не воспроизводится",
@@ -106,7 +112,7 @@ class PairConditions(Columns):
                 (0.18, names("open"), begin),
                 (0.32, names("first"), begin),
                 (0.50, names("second"), (201, 142, 890, 695)),
-                (0.73, names("chosen"), (201, 142, 890, 695)),
+                (0.73, names(self.first), (201, 142, 890, 695)),
             ],
             [],
             [(0, names("none"), detail), (0.84, names("cleared"), detail)],
@@ -123,7 +129,7 @@ class PairConditions(Columns):
         ]
         durations = [6.7, 8.0, 5.9, 8.0, 7.8, 8.25]
         self.audio = {}
-        for i, spec in zip((1, 3), SPEC, strict=True):
+        for i, spec in zip((1, 3), self.specs, strict=True):
             index, *_, name = spec
             order = 0 if i == 1 else 1
             listed, arm = (
@@ -159,7 +165,7 @@ class PairConditions(Columns):
     def render(self, i, f):
         canvas = Image.new("RGB", (W, H), BASE)
         d = ImageDraw.Draw(canvas)
-        write(d, 40, 37, "ШИРО     /     УСЛОВИЯ СВЕРКИ", 23, MINT)
+        write(d, 40, 37, self.title, 23, MINT)
         caption = "Windows Server 2025" if self.windows else "Linux   ·   egui CPU"
         write(d, 565, 37, caption + "    /    Учебные копии", 22, SOFT, False)
         if i in self.audio:
@@ -224,9 +230,7 @@ class PairConditions(Columns):
         return canvas
 
     def publish(self, out, voice, *, images=False):
-        for i, tag in enumerate(
-            ("fields", "voice", "absent", "threshold", "rows", "mail")
-        ):
+        for i, tag in enumerate(self.tags):
             for k, (t, _, _) in enumerate(self.cues[i]):
                 end = self.cues[i][k + 1][0] if k + 1 < len(self.cues[i]) else 1.0
                 frame = self.render(i, t + (end - t) * 0.88)
@@ -255,8 +259,7 @@ class PairConditions(Columns):
                 OUT + "/" + MESSAGE,
                 "verified.json",
                 "route.json",
-                "spoken-17.wav",
-                "spoken-18.wav",
+                *(f"spoken-{spec[0]}.wav" for spec in self.specs),
             ]:
                 dst.write(self.folder / filename, filename)
             dst.writestr(
