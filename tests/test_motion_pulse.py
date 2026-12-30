@@ -140,3 +140,27 @@ def test_no_extra_controls():
     z["guard"][0, 1, 2, 2] = 5
     with pytest.raises(ValueError, match="unrelated"):
         replay.verify(z)
+
+
+def test_held_results_include_degradation_after_jump_guard():
+    summary = json.loads(replay.RESULT.read_bytes())
+    assert replay.sha(replay.FREEZE) == summary["freeze"]
+    assert summary["primary_pass"] and summary["windows"] == 185
+    assert summary["ticks"] == 29600
+    assert [r["episode"] for r in summary["rows"]] == [
+        r["episode"] for r in replay.targets()
+    ]
+    rates = summary["rates"]
+    assert rates["20"]["changes"] == 0
+    assert rates["4"]["pulse"]["cancelled"] == 185
+    assert rates["4"]["cancel_pass"]
+    for rate in fit.BASE:
+        r = rates[rate]
+        assert r["pass"] and r["paired"]["idle_rate"][-1] < 0
+        a, b = r["pulse"], r["fresh"]
+        assert a["idle_w"] < b["idle_w"] and a["idle_jump"] < b["idle_jump"]
+        assert a["ticks"] == b["ticks"] == 29600
+        assert a["triple"][0] > b["triple"][0]
+        ga = a["grounded_guard"]["triple"][0]
+        gb = b["grounded_guard"]["triple"][0]
+        assert (ga > gb) if rate == "5" else (ga < gb)
