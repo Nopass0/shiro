@@ -4,8 +4,11 @@ use super::*;
 use crate::theme::*;
 use egui::*;
 
+mod voice;
+
 #[derive(Default)]
 pub(super) struct Panel {
+    dictation: voice::Dictation,
     catalog: Option<Catalog>,
     selected: Option<usize>,
     filter: String,
@@ -41,6 +44,7 @@ impl Panel {
     }
 
     fn finish(&mut self) {
+        self.dictation = Default::default();
         if let Some(ctx) = self.editing.take() {
             for tag in ["filter", "command"] {
                 ctx.memory_mut(|m| m.surrender_focus(id(tag)));
@@ -97,6 +101,7 @@ impl Panel {
                 let filter=ui.add(TextEdit::singleline(&mut self.filter).id(id("filter")).desired_width(f32::INFINITY)
                     .char_limit(100).hint_text("Поиск по имени или расширению"));
                 if filter.changed(){
+                    self.dictation.changed_source(&mut self.query);
                     self.selected=None;
                 }
                 let needle=self.filter.trim().to_lowercase();
@@ -115,7 +120,12 @@ impl Panel {
                                 let width=(ui.available_width()-105.).max(110.);
                                 let row=ui.add_sized([width,28.],Button::new(text(name,14.,if chosen{MINT}else{INK}))
                                     .fill(if chosen{TURQ}else{ROW}).truncate());
-                                if row.clicked(){self.selected=Some(n);}
+                                if row.clicked(){
+                                    if self.selected != Some(n) {
+                                        self.dictation.changed_source(&mut self.query);
+                                    }
+                                    self.selected=Some(n);
+                                }
                                 row.on_hover_text(name);
                                 ui.label(text(format!("{} Б",entry.bytes()),12.,MUTE));
                             });
@@ -126,6 +136,9 @@ impl Panel {
             ui.add_space(5.);
             card(ROW,12).show(ui,|ui|{
                 ui.set_min_width(ui.available_width());
+                if vision {
+                    self.dictation.controls(ui, &mut self.filter, &mut self.query, &mut self.selected);
+                }
                 let item=self.selected.and_then(|i|set.items.get(i));
                 if let Some(one)=item{
                     ui.label(text(format!("Файл «{}»",one.name()),14.,MINT));
@@ -134,13 +147,15 @@ impl Panel {
                 }
                 if vision{
                     ui.label(title("Что сверить по снимку окна",15.,INK));
-                    ui.add(TextEdit::singleline(&mut self.query).id(id("command")).desired_width(f32::INFINITY)
-                        .char_limit(220).hint_text("Например, «Сверь выручку и возвраты»"));
+                    if ui.add(TextEdit::singleline(&mut self.query).id(id("command")).desired_width(f32::INFINITY)
+                        .char_limit(220).hint_text("Например, «Сверь выручку и возвраты»")).changed(){
+                        self.dictation.reset();
+                    }
                     ui.label(text("Оставь поле пустым для ручного выбора столбцов.",13.,MUTE));
                 }
                 ui.label(text("Результат попадёт в новую папку только после нажатия «Сохранить новый XLSX». Исходник останется на месте.",13.,MUTE));
                 let button=if self.query.trim().is_empty(){"Открыть выбранный файл"}else{"Открыть и сверить по окну"};
-                if ui.add_enabled_ui(item.is_some(),|ui|primary(ui,button)).inner {
+                if ui.add_enabled_ui(item.is_some() && !self.dictation.busy(),|ui|primary(ui,button)).inner {
                     next=item.cloned().map(Action::Select);
                 }
             });

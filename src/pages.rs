@@ -1056,6 +1056,11 @@ impl App {
         self.send_work(msg);
     }
     pub fn work_page(&mut self, ui: &mut Ui) {
+        let audio = (self.state.mic && self.state.input_ready && self.local_ready())
+            .then(|| self.sound.generation.load(Acquire))
+            .filter(|g| *g != 0);
+        self.work
+            .folder_audio(audio, self.state.closed_turn >= self.state.listening_turn);
         let packet = self.work.ui(ui, self.local_ready());
         self.send_work(packet);
     }

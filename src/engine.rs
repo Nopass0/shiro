@@ -1025,6 +1025,14 @@ impl App {
             }
             "partial" => {
                 if !body.is_empty() {
+                    if self
+                        .work
+                        .private_folder_turn(id, self.sound.generation.load(Acquire))
+                    {
+                        // Пока ожидается итог, название не требуется чату, истории
+                        // или спекулятивному ответу даже после закрытия панели.
+                        return;
+                    }
                     if self.state.race_chat.listening_session != self.isolated_run() {
                         return;
                     }
@@ -1061,6 +1069,15 @@ impl App {
                 self.sound.release(id);
                 self.state.closed_turn = id;
                 self.state.partial.clear();
+                if self.work.finish_folder_input(
+                    id,
+                    self.sound.generation.load(Acquire),
+                    body,
+                    self.page == Page::Deskwork && self.state.mic && self.state.input_ready,
+                ) {
+                    self.drop_spoken();
+                    return;
+                }
                 let here = self.isolated_run();
                 let origin = self.state.race_chat.listening_session;
                 if origin != 0 && here == 0 && event["race"] == origin {

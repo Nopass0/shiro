@@ -191,6 +191,9 @@ pub struct Deskwork {
     edge: edge::Practice,
     outline: plan::Outline,
     sheet: sheet::Sheet,
+    // Текст зарезервированной для каталога реплики не попадает в чат,
+    // даже если окно закрыли до прихода последнего ответа распознавания.
+    folder_turn: Option<(u64, u64)>,
     rehearsal: Option<sheet::autoplay::Preview>,
     scenarios: Vec<Scenario>,
     loaded: bool,
@@ -222,6 +225,7 @@ impl Default for Deskwork {
             edge: Default::default(),
             outline: Default::default(),
             sheet: Default::default(),
+            folder_turn: None,
             rehearsal: None,
             scenarios: vec![],
             loaded: false,
@@ -349,6 +353,7 @@ impl Deskwork {
     pub fn in_progress(&self) -> bool {
         self.edge.active()
             || self.sheet.active()
+            || self.sheet.awaiting_title()
             || self.rehearsal.as_ref().is_some_and(|p| p.active())
             || self.series.is_some()
             || self.pending.is_some()

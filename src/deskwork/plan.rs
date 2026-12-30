@@ -437,7 +437,32 @@ impl crate::App {
     }
 }
 impl Deskwork {
+    pub(crate) fn folder_audio(&mut self, generation: Option<u64>, idle: bool) {
+        self.sheet.folder_audio(generation, idle);
+    }
+    pub(crate) fn private_folder_turn(&self, turn: u64, generation: u64) -> bool {
+        self.folder_turn == Some((turn, generation))
+    }
+    pub(crate) fn finish_folder_input(
+        &mut self,
+        turn: u64,
+        generation: u64,
+        body: &str,
+        on_page: bool,
+    ) -> bool {
+        if !self.private_folder_turn(turn, generation) {
+            return false;
+        }
+        self.folder_turn = None;
+        if on_page && self.picker.is_none() && self.pending.is_none() {
+            self.sheet.finish_title(turn, generation, body);
+        } else {
+            self.sheet.disarm_title();
+        }
+        true
+    }
     pub(crate) fn finish_dictation(&mut self) {
+        self.sheet.disarm_title();
         self.outline.voice = None;
         if self
             .outline
@@ -499,6 +524,10 @@ impl Deskwork {
         }
     }
     pub(crate) fn office_voice_start(&mut self, turn: u64, generation: u64) {
+        if self.sheet.start_title(turn, generation) {
+            self.folder_turn = Some((turn, generation));
+            return;
+        }
         let previous = self.outline.voice.take();
         if !self.outline.open && self.plan_idle() {
             let prefix = previous
