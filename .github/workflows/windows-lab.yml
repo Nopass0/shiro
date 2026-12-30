@@ -21,6 +21,7 @@ on:
           - office_edge
           - office_decision
           - office_catalog
+          - office_unseen
           - compare
           - compare_examples
 
@@ -123,6 +124,38 @@ jobs:
             staging/office-edge/*/Кадры/**
           if-no-files-found: error
           retention-days: 3
+  office_unseen:
+    if: inputs.suite == 'office_unseen'
+    name: Follow spoken and typed goals across Edge and an owned Win32 window
+    runs-on: windows-2025
+    timeout-minutes: 16
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - name: Test refusal, input confinement and file integrity
+        run: |
+          python -m pip install --only-binary=:all: numpy==2.2.6 onnxruntime==1.24.4 opencv-python-headless==4.12.0.88 pillow==11.3.0 requests==2.32.5 pytest
+          if ($LASTEXITCODE -ne 0) { throw 'Runtime dependencies unavailable' }
+          python -B -m pytest -q tests/test_office_unseen.py
+          if ($LASTEXITCODE -ne 0) { throw 'Safety or file checks failed' }
+          python -B -m scripts.get_audio
+      - name: Read only pixels, recover a lost click and check the resulting files
+        run: |
+          python -B -u -m bench.office_unseen staging/office-unseen --visible --seed 47381927
+          if ($LASTEXITCODE -ne 0) { throw 'At least one exercise failed' }
+          python -B -m bench.office_unseen staging/office-unseen --verify
+      - name: Save synthetic material and the per-action trace
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: office-unseen
+          path: staging/office-unseen/**
+          if-no-files-found: warn
+          retention-days: 5
   office_catalog:
     if: inputs.suite == 'office_catalog'
     name: Spoken file selection in a private Windows catalog

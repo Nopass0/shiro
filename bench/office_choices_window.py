@@ -109,10 +109,13 @@ class Panel:
             delete(h)
         self.fonts.clear()
 
-    def start(self, names, mode, style, seed, counts=None):
+    def start(self, names, mode, style, seed, counts=None, ledger=False):
         self.close()
         if (
-            mode not in ("steady", "swap", "undo")
+            type(ledger) is not bool
+            or ledger
+            and counts is None
+            or mode not in ("steady", "swap", "undo")
             or len(names) not in (6, 9)
             or any(len(s) > 28 for s in names)
         ):
@@ -197,9 +200,18 @@ class Panel:
             send(handle, 0x30, self.fonts[f], 1)
             return handle
 
-        add("Показатели за период", 26, 16, width - 60, 35, f=1)
         add(
-            "Отметьте, что включить в сводку. Числа справа даны для примера."
+            "Сверка вложения" if ledger else "Показатели за период",
+            26,
+            16,
+            width - 60,
+            35,
+            f=1,
+        )
+        add(
+            "Выберите показатели для сверки. Справа число заполненных строк."
+            if ledger
+            else "Отметьте, что включить в сводку. Числа справа даны для примера."
             if counts is None
             else "Отметьте строки по числу записей в правой колонке.",
             28,
@@ -208,7 +220,7 @@ class Panel:
             32,
             f=2,
         )
-        add("Раздел", 29, 89, 123, 22, f=2)
+        add("Столбец" if ledger else "Раздел", 29, 89, 123, 22, f=2)
         add("Записей", width - 140, 89, 104, 22, f=2)
         self.tools = []
         for i, (label, (x, y)) in enumerate(zip(names, self.slots, strict=True)):
