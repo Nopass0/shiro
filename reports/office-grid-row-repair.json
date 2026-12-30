@@ -1,0 +1,420 @@
+{
+  "run": 52754275727,
+  "job": 163278739864,
+  "commit": "06c85cf610d06c382fa0a5d9a7bec9278bfe1dff",
+  "artifacts": [
+    {
+      "name": "office-row-repair",
+      "id": 18243710144,
+      "digest": "sha256:4124c83ac4772545d7809d2426a0f20be715ab936b1ec85f6d727f678281a43d"
+    },
+    {
+      "name": "office-grid",
+      "id": 18243267880,
+      "digest": "sha256:0e669b14b8f63d14a6b3f56a1c101052604b2b616c0c6f636f3e3b602459b59a"
+    }
+  ],
+  "capture": "Windows Server 2025. Две синтетические сессии, WAV вместо микрофона. Подтверждения и ручные исправления выполняет тест.",
+  "row_repair": {
+    "transport": "Win32 WM_PRINTCLIENT",
+    "wav": {
+      "seed": 943572,
+      "mode": "calm",
+      "text": "Заявка н+оль н+оль три один семь н+оль, столбец долг.",
+      "identity": "44069a7bec1383d13f0e3549b41d104f5b9a0f48f3d1a4f0a5e70b922e5196a5",
+      "expected": {
+        "code": "003170",
+        "label": "Долг",
+        "confirmed": false
+      },
+      "seconds": 3.6266875,
+      "wav": "grid-repair.wav",
+      "sha256": "27132ebd807ff63ac8cad1cb24c043d003457ac701262943651c0870d0915023",
+      "sha256_pcm": "1cea7a0967a02fee2fb0741e4e0eb039c5b354456483c8def896706d8365bfb9",
+      "source": "Вымышленный номер. Синтез cl15 в этом опыте, без микрофона."
+    },
+    "replays": [
+      {
+        "wav": "grid-repair.wav",
+        "sha256": "27132ebd807ff63ac8cad1cb24c043d003457ac701262943651c0870d0915023",
+        "text": "звявка ноль ноль три один семь ноль столбец долг",
+        "voiced_segments": 1,
+        "partials": 10,
+        "pcm_duration_ms": 3627,
+        "startup_ms": 3173,
+        "sent_ms": 5024,
+        "skew_p95_ms": 0,
+        "skew_max_ms": 0,
+        "events_sound": 11,
+        "last_heard_ms": 4284,
+        "plan_ms": 4286,
+        "after_last_heard_ms": 2,
+        "after_pcm_ms": 403,
+        "corrected": true
+      },
+      {
+        "wav": "grid-repair.wav",
+        "sha256": "27132ebd807ff63ac8cad1cb24c043d003457ac701262943651c0870d0915023",
+        "text": "заявка ноль ноль три один семь ноль столбец долг",
+        "voiced_segments": 1,
+        "partials": 10,
+        "pcm_duration_ms": 3627,
+        "startup_ms": 0,
+        "sent_ms": 5024,
+        "skew_p95_ms": 0,
+        "skew_max_ms": 0,
+        "events_sound": 12,
+        "last_heard_ms": 4281,
+        "plan_ms": 4282,
+        "after_last_heard_ms": 1,
+        "after_pcm_ms": 399,
+        "corrected": false
+      }
+    ],
+    "voice": [
+      {
+        "stage": "book",
+        "first_packet_ms": 74.72,
+        "first_callback_ms": 83.2,
+        "samples": 23552,
+        "callback_late_max_ms": 0.8,
+        "extra_ms_upper": 8.67,
+        "empty_callbacks": 0,
+        "hash": "1df3a26da6ceb969930fecb488850a648cbdd2e89def62dab2968352bfeda7a5"
+      },
+      {
+        "stage": "difference",
+        "first_packet_ms": 51.47,
+        "first_callback_ms": 55.34,
+        "samples": 23296,
+        "callback_late_max_ms": 0.82,
+        "extra_ms_upper": 9.33,
+        "empty_callbacks": 0,
+        "hash": "efdb626d4a19df207a8df298d8d233582e7ddf4d303f4aee915caf3549313dd4"
+      },
+      {
+        "stage": "unrelated",
+        "first_packet_ms": 65.07,
+        "first_callback_ms": 67.97,
+        "samples": 48384,
+        "callback_late_max_ms": 0.75,
+        "extra_ms_upper": 4.0,
+        "empty_callbacks": 0,
+        "hash": "cc82dc388eb67c09a50a0559eeedb23070110da8cfedd38cb2c255762b5f1009"
+      },
+      {
+        "stage": "matched",
+        "first_packet_ms": 55.39,
+        "first_callback_ms": 62.59,
+        "samples": 26880,
+        "callback_late_max_ms": 0.7,
+        "extra_ms_upper": 0.0,
+        "empty_callbacks": 0,
+        "hash": "f7e8aeab457ffb7efe749309138b97b4a000ac40333cac70b4065589549fc90d"
+      }
+    ],
+    "frames_sha256": "f64b8a4ea9b0a5b1452040c48f312d1d1f3f422e8668b7340e9bda2bf953c5f7",
+    "positions": [
+      [
+        343,
+        309,
+        446,
+        336
+      ],
+      [
+        343,
+        309,
+        446,
+        336
+      ],
+      [
+        652,
+        309,
+        755,
+        336
+      ]
+    ],
+    "clicks": 14,
+    "checks": [
+      {
+        "amount": 75051,
+        "blocked": true,
+        "confirmed": false,
+        "stage": "difference"
+      },
+      {
+        "amount": 75050,
+        "blocked": true,
+        "confirmed": false,
+        "stage": "unrelated"
+      },
+      {
+        "amount": 75050,
+        "blocked": false,
+        "confirmed": true,
+        "stage": "matched"
+      }
+    ],
+    "frames": 25,
+    "ms": 31800,
+    "final": {
+      "book": "3959320ba9ee09b7f61537e88d4e02f75fab5f0deec9b07b0b792bfa722c7978",
+      "draft": false,
+      "sent": false,
+      "source": "db3989be08a9443658a3ffe5ad1b526492049be04fc32b92e30bb2064072b712"
+    }
+  },
+  "reference_session": {
+    "seed": 9016703,
+    "browser": {
+      "browser": [
+        "Edg/159.0.4402.55"
+      ],
+      "series": 24,
+      "outcomes": {
+        "complete": 9,
+        "blocked": 15
+      },
+      "observed": {
+        "open": 26,
+        "back": 9,
+        "export": 9
+      },
+      "stops": {
+        "persistent": 3,
+        "key_twice": 1,
+        "unknown_card": 2,
+        "layout": 1,
+        "key": 1,
+        "unsafe_button": 2,
+        "cancel": 1,
+        "number": 1,
+        "label": 1,
+        "changed_sheet": 1,
+        "wrong_heading": 1
+      },
+      "frames_replayed": 59,
+      "sha256": "b64491108f96b52a18dbdae933a8c123b41f0b3e9d06927d78952977a3081117",
+      "elapsed_ms": [
+        3300.594,
+        13250.745
+      ],
+      "vision_ms": [
+        89.955,
+        113.607
+      ],
+      "capture_ms": [
+        45.488,
+        86.685
+      ]
+    },
+    "files": {
+      "source": "db3989be08a9443658a3ffe5ad1b526492049be04fc32b92e30bb2064072b712",
+      "book": "3959320ba9ee09b7f61537e88d4e02f75fab5f0deec9b07b0b792bfa722c7978",
+      "letter": "2532a3fe19b764763321ded648219c9ef55bec93480b619363aea436f98f2521",
+      "summary": "805bdf7ec82d3ebc0fbb222bf64b7f45c54acf64895c43d856ab651f10b2a1e3",
+      "recipients": 0
+    },
+    "screen": {
+      "duplicate.png": null,
+      "changed.png": 75051,
+      "window.png": 75050
+    },
+    "session": {
+      "screen": "Win32 WM_PRINTCLIENT",
+      "address": {
+        "wav": "grid-08.wav",
+        "sha256": "a62ea355976d63b7e7f536755ff4c971d578517e1ce69667bb1e808f21e48ea6",
+        "text": "номер ноль ноль три два девять один столбец итого",
+        "voiced_segments": 1,
+        "partials": 11,
+        "pcm_duration_ms": 3893,
+        "startup_ms": 3177,
+        "sent_ms": 5280,
+        "skew_p95_ms": 0,
+        "skew_max_ms": 0,
+        "events_sound": 11,
+        "last_heard_ms": 4541,
+        "plan_ms": 4543,
+        "after_last_heard_ms": 2,
+        "after_pcm_ms": 394
+      },
+      "ms": 28096,
+      "frames": 26,
+      "driver_clicks": 16,
+      "sha256": "b46361f5befb0972815f57991f155371bca2e21f7b19ec329ea852a3cc9e5cc8",
+      "win32": true,
+      "sent": false
+    },
+    "voice": [
+      {
+        "stage": "book",
+        "first_packet_ms": 71.87,
+        "first_callback_ms": 75.99,
+        "samples": 23552,
+        "callback_late_max_ms": 0.82,
+        "extra_ms_upper": 8.67,
+        "empty_callbacks": 0,
+        "hash": "1df3a26da6ceb969930fecb488850a648cbdd2e89def62dab2968352bfeda7a5"
+      },
+      {
+        "stage": "duplicate",
+        "first_packet_ms": 65.21,
+        "first_callback_ms": 68.89,
+        "samples": 44288,
+        "callback_late_max_ms": 0.74,
+        "extra_ms_upper": 4.67,
+        "empty_callbacks": 0,
+        "hash": "d4a0475ecee9e112221997b5a3e2c5f0ea5430e56a0b9168f08ed668b8825c6c"
+      },
+      {
+        "stage": "difference",
+        "first_packet_ms": 49.07,
+        "first_callback_ms": 58.43,
+        "samples": 23296,
+        "callback_late_max_ms": 1.01,
+        "extra_ms_upper": 9.33,
+        "empty_callbacks": 0,
+        "hash": "097b0dacc513e73c9f770719b53f01d7a89d91833a2c13f8d97030cddec2a614"
+      },
+      {
+        "stage": "matched",
+        "first_packet_ms": 56.43,
+        "first_callback_ms": 65.29,
+        "samples": 26624,
+        "callback_late_max_ms": 0.76,
+        "extra_ms_upper": 0.67,
+        "empty_callbacks": 0,
+        "hash": "ba196428fe125f819758ddf5e35a404a4bbf90e8fb29f157ba4dba5bfeea12b8"
+      },
+      {
+        "stage": "saved",
+        "first_packet_ms": 55.67,
+        "first_callback_ms": 64.21,
+        "samples": 31488,
+        "callback_late_max_ms": 0.72,
+        "extra_ms_upper": 8.0,
+        "empty_callbacks": 0,
+        "hash": "d16f3a689939c5fb0466187317286394ab21487c41757d71d1a959a519250ebc"
+      }
+    ]
+  },
+  "stress_tests": {
+    "screen": {
+      "seed": 5148173,
+      "count": 144,
+      "fresh": true,
+      "photo": false,
+      "os": "Windows",
+      "models": {
+        "receipt_words.onnx": "a16d0a421ab0580e07125c736f5151c443aebb6c1eb9704def6ed0829086f7a6",
+        "window_caption.onnx": "8a68138dd75c537be6d65a016659e6d198c25b0e674bf94b56b28552fc8ab4f3",
+        "window_table.onnx": "052b249a5e437c92342d868149fa6eb997cdb008281c6f128f7b25a05131128b",
+        "window_numbers.onnx": "12809ec57be342a0ab8d940dac2602701161d678a468972d4e8bb4e00ac0dc44",
+        "window_panel.npz": "02d77a596083607c9d87963b4496e3ec751d42eaebefc247254475517aa70f18",
+        "panel.onnx": "4a445c386f8a597c7bb4ca766156f83b72d054ab1d78ec6c4c9e047bcea7ab87",
+        "grid": "77f8fa55ce76e1ca04eb94622c9f08f344a7b1e089e69aa0ab624218a0b8d656"
+      },
+      "population": {
+        "required": 66,
+        "negative": 78
+      },
+      "results": {
+        "shipping": {
+          "correct": 54
+        },
+        "center": {
+          "correct": 54,
+          "wrong_cell": 3,
+          "moved_on_missing": 18
+        },
+        "ranked": {
+          "correct": 47,
+          "moved_on_missing": 6
+        },
+        "center+guard": {
+          "correct": 51
+        },
+        "ranked+guard": {
+          "correct": 45
+        },
+        "learned": {
+          "correct": 43,
+          "moved_on_missing": 9
+        },
+        "learned+guard": {
+          "correct": 40
+        },
+        "aligned+guard": {
+          "correct": 54
+        },
+        "projected+guard": {
+          "correct": 54
+        }
+      },
+      "time_ms": [
+        60.858,
+        106.052,
+        114.81
+      ]
+    },
+    "angled": {
+      "seed": 6017413,
+      "count": 96,
+      "fresh": true,
+      "photo": true,
+      "os": "Windows",
+      "models": {
+        "receipt_words.onnx": "a16d0a421ab0580e07125c736f5151c443aebb6c1eb9704def6ed0829086f7a6",
+        "window_caption.onnx": "8a68138dd75c537be6d65a016659e6d198c25b0e674bf94b56b28552fc8ab4f3",
+        "window_table.onnx": "052b249a5e437c92342d868149fa6eb997cdb008281c6f128f7b25a05131128b",
+        "window_numbers.onnx": "12809ec57be342a0ab8d940dac2602701161d678a468972d4e8bb4e00ac0dc44",
+        "window_panel.npz": "02d77a596083607c9d87963b4496e3ec751d42eaebefc247254475517aa70f18",
+        "panel.onnx": "4a445c386f8a597c7bb4ca766156f83b72d054ab1d78ec6c4c9e047bcea7ab87",
+        "grid": "77f8fa55ce76e1ca04eb94622c9f08f344a7b1e089e69aa0ab624218a0b8d656"
+      },
+      "population": {
+        "required": 44,
+        "negative": 52
+      },
+      "results": {
+        "shipping": {
+          "correct": 23
+        },
+        "center": {
+          "correct": 28,
+          "moved_on_missing": 8,
+          "wrong_cell": 1
+        },
+        "ranked": {
+          "correct": 21,
+          "moved_on_missing": 1
+        },
+        "center+guard": {
+          "correct": 24
+        },
+        "ranked+guard": {
+          "correct": 19
+        },
+        "learned": {
+          "correct": 21,
+          "moved_on_missing": 3
+        },
+        "learned+guard": {
+          "correct": 18
+        },
+        "aligned+guard": {
+          "correct": 23
+        },
+        "projected+guard": {
+          "correct": 23
+        }
+      },
+      "time_ms": [
+        126.849,
+        163.951,
+        175.818
+      ]
+    }
+  }
+}

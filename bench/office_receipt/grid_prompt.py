@@ -163,11 +163,11 @@ def evidence(root, route):
     return digest("".join(chain).encode("ascii"))
 
 
-def verify(root, seed):
+def verify(root, seed, *, browser=None):
     from integrations.office.receipt import decode
     from integrations.office.receipt_scan import Reader
 
-    raw = browser_source(root.parent / "office-grid", seed)
+    raw = browser_source(browser or root.parent / "office-grid", seed)
     ref = manifest(bundle.read(root / WAV, 160000))
     require(
         bundle.read(root / "fixture") == MARK
