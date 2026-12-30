@@ -97,10 +97,15 @@ def band(stage, tick, count):
 
 
 def render(binary, proofs, output):
+    return render_canvas(binary, proofs, output, timeline(), LABELS, band, "--movie")
+
+
+def render_canvas(binary, proofs, output, sequence, labels, caption, option):
+    """Consume the application's BGRX canvas, preserving every source step."""
     if output.exists():
         raise FileExistsError(output)
     meta = {"fps": FPS, "input_frames": 0, "output_frames": 0, "events": []}
-    cmd = [str(binary.resolve()), "--movie"]
+    cmd = [str(binary.resolve()), option]
     if os.name != "nt":
         cmd.insert(0, "wine")
     encode = [
@@ -141,7 +146,7 @@ def render(binary, proofs, output):
         ) as ui,
         subprocess.Popen(encode, stdin=subprocess.PIPE) as movie,
     ):
-        for stage, tick, source, count in timeline():
+        for stage, tick, source, count in sequence:
             raw = ui.stdout.read(N)
             if len(raw) != N:
                 raise ValueError(f"Short canvas at stage {stage}, step {tick}")
@@ -150,7 +155,7 @@ def render(binary, proofs, output):
                     raise ValueError("Hold was not stationary")
             meta["input_frames"] += source
             rgb = Image.frombytes("RGB", (W, H), raw, "raw", "BGRX").tobytes()
-            file = LABELS.get((stage, tick))
+            file = labels.get((stage, tick))
             if file is not None:
                 bmp = proofs / f"prism-{file}.bmp"
                 proof = bmp if bmp.is_file() else proofs / f"prism-{file}.png"
@@ -173,7 +178,7 @@ def render(binary, proofs, output):
                         "canvas_rgb_sha256": hashlib.sha256(rgb).hexdigest(),
                     }
                 )
-            strip = band(stage, tick, count)
+            strip = caption(stage, tick, count)
             for _ in range(count):
                 movie.stdin.write(rgb)
                 movie.stdin.write(strip)

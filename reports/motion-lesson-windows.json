@@ -1,0 +1,309 @@
+{
+  "workflow_run": 52856268799,
+  "job": 163626219193,
+  "artifact": 18283818286,
+  "artifact_sha256": "6ff42ea7f76915ea0014c4b433a1e29de227aa008e5d91043e3628c27ff49cbd",
+  "runner": {
+    "commit": "5fccb13043f3868469200a4f271a3769f50e42a2",
+    "coast": true,
+    "lesson": true,
+    "rust": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+    "target": "x86_64-pc-windows-msvc",
+    "cpu": "Intel(R) Xeon(R) 6973P-C",
+    "logical_processors": 4,
+    "os": "Microsoft Windows Server 2025 Datacenter",
+    "version": "10.0.26100",
+    "arch": "64-bit"
+  },
+  "win32": {
+    "paced": {
+      "steps": 396,
+      "late": 0,
+      "timer": "waitable_high",
+      "mean_pair_us": 352,
+      "max_pair_us": 1087,
+      "p50_interval_us": 50007,
+      "p95_interval_us": 50371,
+      "max_interval_us": 50583,
+      "halt_tick": 60,
+      "restart_on_return": false
+    },
+    "lesson": {
+      "ticks": 640,
+      "render_included": true,
+      "mean_pair_us": 2371,
+      "peak_pair_us": 12354,
+      "wall_ms": 1532,
+      "aborts_ms": 217,
+      "cancelled": true,
+      "cleared_on_map": true,
+      "frozen_input_discarded": true,
+      "steps": [
+        {
+          "attempts": 0,
+          "finish": 0,
+          "hits": 3,
+          "removed_side": 0,
+          "delayed_jump": 0,
+          "joint": 11
+        },
+        {
+          "attempts": 1,
+          "finish": 0,
+          "hits": 4,
+          "removed_side": 10,
+          "delayed_jump": 0,
+          "joint": 10
+        },
+        {
+          "attempts": 2,
+          "finish": 148,
+          "hits": 0,
+          "removed_side": 0,
+          "delayed_jump": 2,
+          "joint": 9
+        },
+        {
+          "attempts": 2,
+          "finish": 148,
+          "hits": 0,
+          "removed_side": 0,
+          "delayed_jump": 2,
+          "joint": 9
+        }
+      ]
+    }
+  },
+  "release": {
+    "sha256": "f391a037d3ae52d5217074d57e2d88ef735a65e18ac7e1466a3d03821ac53f66",
+    "exe_sha256": "c209815c455e84354f2eb5df76c8b8b96cdd1f77071329274600b68e82bcf6c3",
+    "target": "x86_64-pc-windows-gnullvm",
+    "wine": {
+      "paced": {
+        "steps": 396,
+        "late": 11,
+        "timer": "waitable_high",
+        "mean_pair_us": 969,
+        "max_pair_us": 27366,
+        "p50_interval_us": 50037,
+        "p95_interval_us": 51684,
+        "max_interval_us": 255852,
+        "halt_tick": 60,
+        "restart_on_return": false
+      },
+      "lesson": {
+        "ticks": 640,
+        "render_included": true,
+        "mean_pair_us": 4270,
+        "peak_pair_us": 35395,
+        "wall_ms": 2848,
+        "aborts_ms": 414,
+        "cancelled": true,
+        "cleared_on_map": true,
+        "frozen_input_discarded": true,
+        "steps": [
+          {
+            "attempts": 0,
+            "finish": 0,
+            "hits": 3,
+            "removed_side": 0,
+            "delayed_jump": 0,
+            "joint": 11
+          },
+          {
+            "attempts": 1,
+            "finish": 0,
+            "hits": 4,
+            "removed_side": 10,
+            "delayed_jump": 0,
+            "joint": 10
+          },
+          {
+            "attempts": 2,
+            "finish": 148,
+            "hits": 0,
+            "removed_side": 0,
+            "delayed_jump": 2,
+            "joint": 9
+          },
+          {
+            "attempts": 2,
+            "finish": 148,
+            "hits": 0,
+            "removed_side": 0,
+            "delayed_jump": 2,
+            "joint": 9
+          }
+        ]
+      }
+    }
+  },
+  "sample_centres": {
+    "source_crop": [
+      0,
+      11,
+      128,
+      72
+    ],
+    "samples": 187392,
+    "rgb_differences": 0
+  },
+  "scaled_crop_per_lane": [
+    576,
+    278
+  ],
+  "canvases": {
+    "prism-suppressed.png": {
+      "msvc_sha256": "8de2599c158f6f5379d69135d424cc98c36cdd3922a555919129f48223483b24",
+      "wine_rgb_sha256": "4bf34afd404be99b1724c08503b541e16080b05f06b96e86b92a0360532a33fd",
+      "scaled_pixel_mismatches": [
+        9667,
+        9667
+      ]
+    },
+    "prism-jump.png": {
+      "msvc_sha256": "12827945864c52ac86be1ffff95c8293117bfc125bb8013e776f9b577f810b33",
+      "wine_rgb_sha256": "6ce55026d38502b999edfadc7035b5de3d851138fc803af06d21c5f03975f130",
+      "scaled_pixel_mismatches": [
+        7517,
+        7509
+      ]
+    },
+    "prism-0.png": {
+      "msvc_sha256": "9a047726bd2f7a7b43a479973a0b6fbba50d0eb1df4e8ec1e89713d60b87d9ab",
+      "wine_rgb_sha256": "04a4dcbd8e94de646758a1ad537c18ea7baf65819de484eacfdf605ed05ca357",
+      "scaled_pixel_mismatches": [
+        12931,
+        14114
+      ]
+    },
+    "prism-1.png": {
+      "msvc_sha256": "34ddc5ef51f217b0d2a91a4a76901f74637af16cfaa94c8d2a8e00c7af277ec1",
+      "wine_rgb_sha256": "9af86ddede5423a25f891ec8ddf99f4362da0acb9dfe03746de9f0da434a0b75",
+      "scaled_pixel_mismatches": [
+        14156,
+        13615
+      ]
+    },
+    "prism-halt.png": {
+      "msvc_sha256": "9fb48bd8817440a66f95ee62480b445bf8cf315847c1cd7857862ac891be0c5d",
+      "wine_rgb_sha256": "d6f67ad5431c902e1703616a6a7ae2c17ade5e58293bee5698ab7d645bb7ca4e",
+      "scaled_pixel_mismatches": [
+        6541,
+        6541
+      ]
+    },
+    "prism-2.png": {
+      "msvc_sha256": "0c8f71ca6bfff0f63596bfe9e5ef3346c0b13531e598be3b5309869c81f00be2",
+      "wine_rgb_sha256": "510d8ed89a08aebabf97fad06354afdb767c6d673825475b38c5b5d9291fb09e",
+      "scaled_pixel_mismatches": [
+        6541,
+        6541
+      ]
+    },
+    "prism-lesson0.png": {
+      "msvc_sha256": "0912592d6f38086604ba71680cb93f3ea6731ff001ab23580e4a723457794fc2",
+      "wine_rgb_sha256": "5ade5430e2eada06871f2d93ed9414a3457ce9d477661cfd91bf786f2454c878",
+      "scaled_pixel_mismatches": [
+        13685,
+        13685
+      ]
+    },
+    "prism-lesson1.png": {
+      "msvc_sha256": "c401ede9afd24a79631afeefcd7cfc8f3d0fbd907caa00d97d58cf22a66dec67",
+      "wine_rgb_sha256": "c0eb48d2ec719b7d9bff1ddb5afd3fdd48569f553496ba4cc78dd609c8739c8f",
+      "scaled_pixel_mismatches": [
+        13685,
+        13550
+      ]
+    },
+    "prism-lesson2.png": {
+      "msvc_sha256": "88bb6acccf9f744546e78c7cbdd74a6e32517bcef13cbccd2319cc5fd63d3d44",
+      "wine_rgb_sha256": "7ea09ace24cc5108a5f7ed3a39ac38c218d60815aa8d2f2280c6d86415c84720",
+      "scaled_pixel_mismatches": [
+        13685,
+        13727
+      ]
+    },
+    "prism-lesson3.png": {
+      "msvc_sha256": "271fcf6f74d8e3cc76992ba34fb2a17e89d05248f78ed5c32f7c54770c986f30",
+      "wine_rgb_sha256": "bce476eff61c7d725f7f0ec7861b30031ed70d63a96ad9f6f9e16594f9543330",
+      "scaled_pixel_mismatches": [
+        13685,
+        13727
+      ]
+    },
+    "prism-delay.png": {
+      "msvc_sha256": "a25e24226cc95ea3c0dc2d4bc6c5eab8e4e6f2fb70ceff7b98b2a3265c4a8190",
+      "wine_rgb_sha256": "d5ce5ae58ba1f60d59116779d3ecd630b3c27dccc667678e248b260963160dbd",
+      "scaled_pixel_mismatches": [
+        8656,
+        8545
+      ]
+    },
+    "prism-cancel.png": {
+      "msvc_sha256": "872ed7940f4fbf29825a32f2fe4b9031f59942049b2536fbdc92679107199fb9",
+      "wine_rgb_sha256": "00b0de7fffcbe54b1f96d14419607bfe6fcf11a166a0ce58f1845a752cf10167",
+      "scaled_pixel_mismatches": [
+        7768,
+        7768
+      ]
+    }
+  },
+  "replay_under_wine": {
+    "fps": 20,
+    "input_frames": 640,
+    "output_frames": 853,
+    "events": [
+      {
+        "scene": 1,
+        "step": 160,
+        "start": 7.95,
+        "duration": 1.7,
+        "canvas": "lesson0",
+        "canvas_rgb_sha256": "5ade5430e2eada06871f2d93ed9414a3457ce9d477661cfd91bf786f2454c878"
+      },
+      {
+        "scene": 2,
+        "step": 160,
+        "start": 17.6,
+        "duration": 1.9,
+        "canvas": "lesson1",
+        "canvas_rgb_sha256": "c0eb48d2ec719b7d9bff1ddb5afd3fdd48569f553496ba4cc78dd609c8739c8f"
+      },
+      {
+        "scene": 3,
+        "step": 13,
+        "start": 20.1,
+        "duration": 1.45,
+        "canvas": "delay",
+        "canvas_rgb_sha256": "d5ce5ae58ba1f60d59116779d3ecd630b3c27dccc667678e248b260963160dbd"
+      },
+      {
+        "scene": 3,
+        "step": 53,
+        "start": 23.5,
+        "duration": 2.25,
+        "canvas": null,
+        "canvas_rgb_sha256": "0374f2227c85c4922455cedc2bd217920e512830b6be84a72600c00f2bd4ad7b"
+      },
+      {
+        "scene": 3,
+        "step": 160,
+        "start": 31.05,
+        "duration": 1.25,
+        "canvas": "lesson2",
+        "canvas_rgb_sha256": "7ea09ace24cc5108a5f7ed3a39ac38c218d60815aa8d2f2280c6d86415c84720"
+      },
+      {
+        "scene": 4,
+        "step": 160,
+        "start": 40.25,
+        "duration": 2.4,
+        "canvas": "lesson3",
+        "canvas_rgb_sha256": "bce476eff61c7d725f7f0ec7861b30031ed70d63a96ad9f6f9e16594f9543330"
+      }
+    ],
+    "video_sha256": "9e0ef3fa6064c2cdfae7cf887ed66fc9089a56512be23ed43fb4bc9f89031741"
+  }
+}
