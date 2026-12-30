@@ -64,7 +64,7 @@ def series(path):
     return report
 
 
-def audio(folder):
+def audio(folder, *, overlaps=None):
     data = json.loads((folder / "result.json").read_text(encoding="utf-8"))
     inp = folder / "input.json"
     if not inp.exists():
@@ -101,6 +101,8 @@ def audio(folder):
     )
     played = [r for r in frames if sample_clock(r["ready_ms"])]
     moving = [r for r in played if r["keys"] & 1 and abs(r["yaw"]) >= 0.6]
+    if overlaps is not None:
+        overlaps.extend((r["ready_ms"], bool(r["keys"] & 16)) for r in moving)
     summary = {
         **data["summary"],
         "audio_warning": bool(data.get("warning")),

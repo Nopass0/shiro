@@ -58,7 +58,9 @@ def test_reply_must_overlap_despite_late_callbacks(tmp_path):
     data = fixture(folder)
     result = folder / "result.json"
     result.write_text(json.dumps(data))
-    first = audio(folder)
+    verified = []
+    first = audio(folder, overlaps=verified)
+    assert verified == [(8, True)]
     assert first["confirmed_forward_turn"] == first["confirmed_takeoff_turn"] == 1
     data["audio"]["callback_late_ms"][1] = 26
     result.write_text(json.dumps(data))

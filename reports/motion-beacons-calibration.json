@@ -1,0 +1,124 @@
+{
+  "protocol": "beacons-1",
+  "split": "pilot",
+  "source_revision": "b35e8d70c72a6e090b48d2886a80bce91d8a9593",
+  "model_sha256": "c3a91af9d0fc33ddbd2939c56108756c8e7c92bebaa7cf840cf2c768b7aa67d4",
+  "cases_sha256": "8b92ff29688a5709b6a81ff9392fbae68ca5aba1ab1119ae4908ea1194ea1bf7",
+  "results": {
+    "denis_1.0": {
+      "move": {
+        "cases": 24,
+        "raw_exact": 7,
+        "segmented": 0,
+        "stopped": 0,
+        "refused": 5,
+        "correct": 19,
+        "unwanted_moves": 0,
+        "unwanted_answers": 0,
+        "multiple_votes": 0
+      },
+      "ask": {
+        "cases": 10,
+        "raw_exact": 8,
+        "segmented": 0,
+        "stopped": 0,
+        "refused": 1,
+        "correct": 9,
+        "unwanted_moves": 0,
+        "unwanted_answers": 0,
+        "multiple_votes": 0
+      },
+      "negative": {
+        "cases": 24,
+        "raw_exact": 6,
+        "segmented": 0,
+        "stopped": 5,
+        "refused": 24,
+        "unwanted_moves": 0,
+        "unwanted_answers": 0,
+        "multiple_votes": 0
+      },
+      "near": {
+        "cases": 24,
+        "raw_exact": 10,
+        "segmented": 0,
+        "stopped": 0,
+        "refused": 22,
+        "unwanted_moves": 2,
+        "unwanted_answers": 0,
+        "multiple_votes": 0
+      },
+      "stop": {
+        "cases": 4,
+        "raw_exact": 0,
+        "segmented": 0,
+        "stopped": 2,
+        "refused": 4,
+        "unwanted_moves": 0,
+        "unwanted_answers": 0,
+        "multiple_votes": 0
+      }
+    },
+    "natasha_0.94": {
+      "move": {
+        "cases": 24,
+        "raw_exact": 23,
+        "segmented": 0,
+        "stopped": 0,
+        "refused": 0,
+        "correct": 24,
+        "unwanted_moves": 0,
+        "unwanted_answers": 0,
+        "multiple_votes": 0
+      },
+      "ask": {
+        "cases": 10,
+        "raw_exact": 10,
+        "segmented": 0,
+        "stopped": 0,
+        "refused": 0,
+        "correct": 10,
+        "unwanted_moves": 0,
+        "unwanted_answers": 0,
+        "multiple_votes": 0
+      },
+      "negative": {
+        "cases": 24,
+        "raw_exact": 23,
+        "segmented": 0,
+        "stopped": 8,
+        "refused": 24,
+        "unwanted_moves": 0,
+        "unwanted_answers": 0,
+        "multiple_votes": 0
+      },
+      "near": {
+        "cases": 24,
+        "raw_exact": 22,
+        "segmented": 0,
+        "stopped": 0,
+        "refused": 24,
+        "unwanted_moves": 0,
+        "unwanted_answers": 0,
+        "multiple_votes": 0
+      },
+      "stop": {
+        "cases": 4,
+        "raw_exact": 0,
+        "segmented": 0,
+        "stopped": 4,
+        "refused": 4,
+        "unwanted_moves": 0,
+        "unwanted_answers": 0,
+        "multiple_votes": 0
+      }
+    }
+  },
+  "ms_final_call_no_vad": {
+    "50": 142.273,
+    "95": 440.665,
+    "99": 962.853,
+    "100": 1746.541
+  },
+  "final_calls": 172
+}
