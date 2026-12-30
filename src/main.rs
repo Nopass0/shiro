@@ -714,6 +714,11 @@ impl eframe::App for App {
     }
 }
 fn main() -> eframe::Result<()> {
+    #[cfg(windows)]
+    if std::env::args().any(|x| x == "--practice-visual") {
+        watch::trail_window::run();
+        return Ok(());
+    }
     #[allow(unused_mut)]
     let mut size = [1156., 806.];
 

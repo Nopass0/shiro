@@ -11,6 +11,10 @@ mod runs;
 mod sample;
 #[cfg(any(windows, test))]
 pub(crate) mod selection;
+#[cfg(any(windows, test))]
+mod trail;
+#[cfg(windows)]
+pub(crate) mod trail_window;
 mod view;
 #[cfg(windows)]
 use crate::desktop::{watch_capture, watch_click};

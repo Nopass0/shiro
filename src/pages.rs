@@ -707,6 +707,24 @@ impl App {
     }
 
     fn practice_launchers(&mut self, ui: &mut Ui) {
+        #[cfg(windows)]
+        if key(ui, "Зрительная память", false) {
+            self.stop();
+            self.state.target = None;
+            self.state.pix = false;
+            self.state.warning.clear();
+            match std::env::current_exe().and_then(|exe| {
+                std::process::Command::new(exe)
+                    .arg("--practice-visual")
+                    .spawn()
+            }) {
+                Ok(_) => {
+                    self.state.status =
+                        "В тренажёре нажми Enter для одного прохода. F9 остановит поиск.".into()
+                }
+                Err(e) => self.state.warning = format!("Тренажёр не открылся. {e}"),
+            }
+        }
         if self.root.join("ShiroBlocks.exe").is_file() {
             ui.horizontal_wrapped(|ui| {
                 if key(ui, "Фотомозаика", false) {

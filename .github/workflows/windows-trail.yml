@@ -1,0 +1,32 @@
+name: Shiro visual memory on Windows
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exercise:
+    runs-on: windows-2025
+    timeout-minutes: 18
+    env:
+      CARGO_INCREMENTAL: '0'
+      CARGO_PROFILE_TEST_DEBUG: '0'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Verify Rust appearance and reference guards
+        shell: pwsh
+        run: |
+          Get-CimInstance Win32_Processor | Select-Object Name,NumberOfLogicalProcessors
+          cargo --config 'profile.test.package.shiro.opt-level=2' test --locked --bin shiro watch:: -- --test-threads=1
+      - name: Send real wheel and mouse events into the practice window
+        shell: pwsh
+        run: |
+          cargo --config 'profile.test.package.shiro.opt-level=2' test --locked --bin shiro watch::trail_window::tests:: -- --ignored --nocapture --test-threads=1
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: visual-trail
+          path: staging/trail
+          if-no-files-found: error
+          retention-days: 7

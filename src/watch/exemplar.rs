@@ -84,7 +84,11 @@ pub struct Mark {
 impl Mark {
     // Integrate each pixel over a 12 by 12 lattice. A one-pixel stem that
     // straddles two cells contributes a proportionate amount to each.
-    fn describe(v: &View, b: BoxPx) -> Option<Self> {
+    pub(super) fn describe(v: &View, b: BoxPx) -> Option<Self> {
+        if !v.contains(b) || min(width(b), height(b)) < 4 || max(width(b), height(b)) > MAX_CROP + 8
+        {
+            return None;
+        }
         let bg = background(v, b);
         let mut contrast = 0;
         let mut ink = bg;
