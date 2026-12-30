@@ -109,6 +109,10 @@ fn office_receipt_runtime() {
     // У кассового оттиска нет знака валюты. Даже если число верно,
     // согласие на черновик автоматически не даётся.
     check(&mut lab, "paper", Some(75050), false);
+    text_rect(
+        &lab.out,
+        "Предварительное чтение. Сверь каждую цифру с чеком.",
+    );
     assert!(!draft.exists());
     if fiscal {
         lab.click("Чек с QR");

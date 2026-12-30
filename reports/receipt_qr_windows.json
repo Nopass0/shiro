@@ -1,0 +1,552 @@
+{
+  "platform": "GitHub hosted windows-2025",
+  "run": 52711139887,
+  "job": 163133403018,
+  "artifact": 18225170193,
+  "artifact_sha256": "25e46dcc97295ae4b283523f680cdca2e982ee80091f08c84a9a9bb8fb4be8a8",
+  "commit": "509848dda92e4a091ff6915fc3ddec67289b739a",
+  "target": "Win32 GDI in second process",
+  "input": "Test harness, fictional documents",
+  "native_camera": false,
+  "private_data": false,
+  "verified": {
+    "seed": 9144503,
+    "viewport": [
+      892,
+      832
+    ],
+    "transport": "Win32 WM_PRINTCLIENT",
+    "frames": 30,
+    "frames_sha256": "24a8c7b7d0ec9a0edc6418bd36cde27b7f368fa21807f74878bc66671ee0e4fe",
+    "elapsed_ms": 16023,
+    "steps": [
+      [
+        "photo",
+        75050,
+        true,
+        false
+      ],
+      [
+        "ambiguous",
+        null,
+        false,
+        true
+      ],
+      [
+        "paper",
+        75050,
+        false,
+        true
+      ],
+      [
+        "code_shift",
+        null,
+        false,
+        true
+      ],
+      [
+        "code_prices",
+        null,
+        false,
+        true
+      ],
+      [
+        "code_transfer",
+        75050,
+        false,
+        true
+      ],
+      [
+        "code_matched",
+        75050,
+        false,
+        true
+      ],
+      [
+        "difference",
+        75051,
+        false,
+        true
+      ],
+      [
+        "window",
+        75050,
+        true,
+        false
+      ]
+    ],
+    "original": true,
+    "book": true,
+    "draft": true,
+    "sent": false,
+    "direct": true,
+    "synthetic_camera": true
+  },
+  "timeline": [
+    [
+      174,
+      "start"
+    ],
+    [
+      404,
+      "listing"
+    ],
+    [
+      627,
+      "picked"
+    ],
+    [
+      851,
+      "request"
+    ],
+    [
+      1305,
+      "scan"
+    ],
+    [
+      1992,
+      "scan"
+    ],
+    [
+      2238,
+      "selected"
+    ],
+    [
+      2670,
+      "book"
+    ],
+    [
+      3097,
+      "choice"
+    ],
+    [
+      3317,
+      "photo_mode"
+    ],
+    [
+      4072,
+      "photo"
+    ],
+    [
+      4346,
+      "reset"
+    ],
+    [
+      5017,
+      "ambiguous"
+    ],
+    [
+      5239,
+      "paper_mode"
+    ],
+    [
+      6697,
+      "paper"
+    ],
+    [
+      6917,
+      "qr_mode"
+    ],
+    [
+      8097,
+      "code_shift"
+    ],
+    [
+      9603,
+      "code_prices"
+    ],
+    [
+      11253,
+      "code_transfer"
+    ],
+    [
+      12451,
+      "code_matched"
+    ],
+    [
+      12672,
+      "reset_again"
+    ],
+    [
+      13349,
+      "difference"
+    ],
+    [
+      13572,
+      "refused"
+    ],
+    [
+      13794,
+      "guard"
+    ],
+    [
+      14016,
+      "again"
+    ],
+    [
+      14323,
+      "attached"
+    ],
+    [
+      15200,
+      "window"
+    ],
+    [
+      15490,
+      "back"
+    ],
+    [
+      15716,
+      "letter"
+    ],
+    [
+      15956,
+      "saved"
+    ]
+  ],
+  "replay": {
+    "models": {
+      "receipt_words.onnx": "a16d0a421ab0580e07125c736f5151c443aebb6c1eb9704def6ed0829086f7a6",
+      "window_caption.onnx": "8a68138dd75c537be6d65a016659e6d198c25b0e674bf94b56b28552fc8ab4f3",
+      "window_table.onnx": "052b249a5e437c92342d868149fa6eb997cdb008281c6f128f7b25a05131128b",
+      "window_numbers.onnx": "12809ec57be342a0ab8d940dac2602701161d678a468972d4e8bb4e00ac0dc44",
+      "window_panel.npz": "02d77a596083607c9d87963b4496e3ec751d42eaebefc247254475517aa70f18",
+      "panel.onnx": "4a445c386f8a597c7bb4ca766156f83b72d054ab1d78ec6c4c9e047bcea7ab87"
+    },
+    "platform": "Windows",
+    "fonts": {
+      "seguisb.ttf": "2d9b22d71f72de2823fee5d9c8bc1b0fc32b2577c4c27b9ec6abdbb8df0e1731",
+      "calibrib.ttf": "0a8296747536ead27d5f48f67e911cc3b207742b3f704e66995251d12fd422e5",
+      "times.ttf": "fbb57cdb0079137adc0e478913ca134dfee02aa2ef443738ec5e839bf97a1f7f",
+      "verdana.ttf": "6a8481fe107ee547893c018b13dba291c2020bec3de5da6525d9ac09f6bc2105"
+    },
+    "runs": [
+      {
+        "seed": 73128431,
+        "n": 96,
+        "camera": false,
+        "fresh_fonts": true,
+        "displayed": 61,
+        "correct": 58,
+        "ambiguous": 35,
+        "rejected": 35,
+        "wrong": 0,
+        "miss_reason": {
+          "number": 3
+        },
+        "failure_info": [
+          [
+            73128437,
+            "regular",
+            "number"
+          ],
+          [
+            73128455,
+            "regular",
+            "number"
+          ],
+          [
+            73128482,
+            "regular",
+            "number"
+          ]
+        ],
+        "latency_ms": {
+          "median": 28.24,
+          "p95": 36.21,
+          "max": 47.44
+        },
+        "label_classifier": true,
+        "selective": true
+      },
+      {
+        "seed": 73128431,
+        "n": 96,
+        "camera": true,
+        "fresh_fonts": true,
+        "displayed": 61,
+        "correct": 55,
+        "ambiguous": 35,
+        "rejected": 35,
+        "wrong": 0,
+        "miss_reason": {
+          "number": 6
+        },
+        "failure_info": [
+          [
+            73128435,
+            "regular",
+            "number"
+          ],
+          [
+            73128455,
+            "regular",
+            "number"
+          ],
+          [
+            73128482,
+            "regular",
+            "number"
+          ],
+          [
+            73128500,
+            "regular",
+            "number"
+          ],
+          [
+            73128511,
+            "regular",
+            "number"
+          ],
+          [
+            73128522,
+            "regular",
+            "number"
+          ]
+        ],
+        "latency_ms": {
+          "median": 62.77,
+          "p95": 70.1,
+          "max": 231.03
+        },
+        "label_classifier": true,
+        "selective": true
+      }
+    ]
+  },
+  "paper": {
+    "seed": 59147212,
+    "cases": 8,
+    "model_sha256": "9233958dd46f54b725fb70ec1a16e8a04413837d19cca84c51be240998c2089d",
+    "runs": {
+      "clear": {
+        "cases": 8,
+        "correct": 8
+      },
+      "thin": {
+        "cases": 8,
+        "correct": 8
+      },
+      "similar": {
+        "cases": 8,
+        "correct": 8
+      },
+      "duplicate": {
+        "cases": 8,
+        "refused": 8,
+        "duplicate": 8
+      },
+      "wrong_label": {
+        "cases": 8,
+        "refused": 8,
+        "absent": 8
+      },
+      "discount": {
+        "cases": 8,
+        "refused": 8,
+        "number": 8
+      },
+      "decimal": {
+        "cases": 8,
+        "refused": 8,
+        "number": 8
+      },
+      "missing": {
+        "cases": 8,
+        "refused": 8,
+        "several_numbers": 8
+      }
+    },
+    "median_ms": 186.6
+  },
+  "fiscal": {
+    "seed": 51803734,
+    "cases": 4,
+    "model_sha256": "9233958dd46f54b725fb70ec1a16e8a04413837d19cca84c51be240998c2089d",
+    "roles_sha256": "04c554acc7ad1e7ca37d9a7494d96a7f7389695c9116729725617c378304b8fa",
+    "runs": {
+      "normal": {
+        "n": 4,
+        "correct": 4
+      },
+      "side": {
+        "n": 4,
+        "correct": 4
+      },
+      "angled": {
+        "n": 4,
+        "correct": 4
+      },
+      "faint": {
+        "n": 4,
+        "correct": 4
+      },
+      "payment": {
+        "n": 4,
+        "correct": 3,
+        "refused": 1,
+        "absent": 1
+      },
+      "perspective": {
+        "n": 4,
+        "correct": 4
+      },
+      "no_code": {
+        "n": 4,
+        "refused": 4,
+        "code_missing": 4
+      },
+      "duplicate_code": {
+        "n": 4,
+        "refused": 4,
+        "code_many": 4
+      },
+      "broken_stamp": {
+        "n": 4,
+        "refused": 4,
+        "code_invalid": 4
+      },
+      "code_off": {
+        "n": 4,
+        "refused": 4,
+        "code_conflict": 4
+      },
+      "op": {
+        "n": 4,
+        "refused": 4,
+        "code_invalid": 4
+      },
+      "link": {
+        "n": 4,
+        "refused": 4,
+        "code_invalid": 4
+      },
+      "duplicate_label": {
+        "n": 4,
+        "refused": 4,
+        "duplicate": 4
+      },
+      "minus": {
+        "n": 4,
+        "refused": 4,
+        "number": 4
+      },
+      "bad_decimal": {
+        "n": 4,
+        "refused": 4,
+        "number": 4
+      },
+      "empty": {
+        "n": 4,
+        "refused": 4,
+        "several_numbers": 4
+      },
+      "wrong_label": {
+        "n": 4,
+        "refused": 4,
+        "absent": 4
+      },
+      "subtotal": {
+        "n": 4,
+        "refused": 4,
+        "code_conflict": 4
+      },
+      "item": {
+        "n": 4,
+        "refused": 4,
+        "code_conflict": 4
+      },
+      "payment_mismatch": {
+        "n": 4,
+        "refused": 4,
+        "code_conflict": 4
+      },
+      "two_items": {
+        "n": 4,
+        "refused": 4,
+        "code_conflict": 4
+      },
+      "hidden_total": {
+        "n": 4,
+        "refused": 4,
+        "absent": 4
+      },
+      "low_prices": {
+        "n": 4,
+        "refused": 4,
+        "absent": 4
+      },
+      "prepaid": {
+        "n": 4,
+        "refused": 4,
+        "absent": 4
+      },
+      "two_payments": {
+        "n": 4,
+        "refused": 4,
+        "absent": 4
+      },
+      "double_stamp": {
+        "n": 4,
+        "refused": 4,
+        "code_many": 4
+      },
+      "other_code": {
+        "n": 4,
+        "refused": 4,
+        "code_many": 4
+      },
+      "subtotal_only": {
+        "n": 4,
+        "refused": 4,
+        "absent": 4
+      },
+      "before_discount": {
+        "n": 4,
+        "refused": 4,
+        "absent": 4
+      },
+      "card_debt": {
+        "n": 4,
+        "refused": 4,
+        "absent": 4
+      },
+      "prepayment": {
+        "n": 4,
+        "refused": 4,
+        "absent": 4
+      },
+      "split_tender": {
+        "n": 4,
+        "refused": 4,
+        "absent": 4
+      },
+      "near_totals": {
+        "n": 4,
+        "refused": 4,
+        "absent": 4
+      },
+      "tax_row": {
+        "n": 4,
+        "refused": 4,
+        "absent": 4
+      },
+      "balance_only": {
+        "n": 4,
+        "refused": 4,
+        "absent": 4
+      },
+      "coupon": {
+        "n": 4,
+        "refused": 4,
+        "absent": 4
+      },
+      "bad_decimal_paid": {
+        "n": 4,
+        "refused": 4,
+        "number": 4
+      }
+    },
+    "median_ms": 205.97
+  }
+}

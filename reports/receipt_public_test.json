@@ -1,0 +1,40 @@
+{
+  "dataset": "cdek-ocr/receipt-ocr-ru",
+  "revision": "50a7383534b3fe498c49eff9e7bb35b20f300eba",
+  "annotations_sha256": "b5f31ef107714234ad3c7f2d2ebf9201ae2341e8d66e58969f3297fc472dca0f",
+  "images_sha256": "b3a298273800de62d32b872db5315e240cef0766bc3f026f86d498ca5e1b1649",
+  "distinct_downloaded": 121,
+  "split": "test",
+  "first": 0,
+  "limit": 0,
+  "shared_detection": false,
+  "trials": [
+    {
+      "thermal_sha256": "9233958dd46f54b725fb70ec1a16e8a04413837d19cca84c51be240998c2089d",
+      "aggregate": {
+        "labeled": 121,
+        "images": 121,
+        "read": 8,
+        "correct": 4,
+        "rejected": 113,
+        "disagree": 4,
+        "missing": 0,
+        "unsupported": 0
+      },
+      "reasons": {
+        "absent": 23,
+        "number": 23,
+        "several_numbers": 31,
+        "label": 36
+      },
+      "median_ms": 559.8,
+      "slowest_ms": 2164.4
+    }
+  ],
+  "paired": {
+    "0": 113,
+    "1": 4,
+    "-1": 4
+  },
+  "raw_saved": false
+}

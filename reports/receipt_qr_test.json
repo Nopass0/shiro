@@ -1,0 +1,97 @@
+{
+  "dataset": "cdek-ocr/receipt-ocr-ru",
+  "revision": "50a7383534b3fe498c49eff9e7bb35b20f300eba",
+  "annotations_sha256": "b5f31ef107714234ad3c7f2d2ebf9201ae2341e8d66e58969f3297fc472dca0f",
+  "images_sha256": "b3a298273800de62d32b872db5315e240cef0766bc3f026f86d498ca5e1b1649",
+  "split": "test",
+  "first": 0,
+  "limit": 0,
+  "distinct_downloaded": 121,
+  "zxing_cpp": "3.2.3",
+  "letters_only": false,
+  "roles_sha256": "04c554acc7ad1e7ca37d9a7494d96a7f7389695c9116729725617c378304b8fa",
+  "code_only_not_client": {
+    "thermal_sha256": "9233958dd46f54b725fb70ec1a16e8a04413837d19cca84c51be240998c2089d",
+    "aggregate": {
+      "labeled": 121,
+      "images": 121,
+      "read": 85,
+      "correct": 85,
+      "rejected": 36,
+      "disagree": 0,
+      "missing": 0,
+      "unsupported": 0
+    },
+    "reasons": {
+      "code_missing": 34,
+      "code_many": 2
+    },
+    "median_ms": 42.8,
+    "slowest_ms": 238.6
+  },
+  "cross_check": {
+    "thermal_sha256": "9233958dd46f54b725fb70ec1a16e8a04413837d19cca84c51be240998c2089d",
+    "aggregate": {
+      "labeled": 121,
+      "images": 121,
+      "read": 22,
+      "correct": 22,
+      "rejected": 99,
+      "disagree": 0,
+      "missing": 0,
+      "unsupported": 0
+    },
+    "reasons": {
+      "label": 19,
+      "absent": 5,
+      "code_missing": 34,
+      "number": 18,
+      "code_many": 2,
+      "several_numbers": 14,
+      "code_conflict": 6,
+      "duplicate": 1
+    },
+    "median_ms": 634.7,
+    "slowest_ms": 2572.3
+  },
+  "median_when_code_present_ms": 784.38,
+  "paired": {
+    "1,0": 63,
+    "1,1": 22,
+    "0,0": 36
+  },
+  "sources": {
+    "label -> label": 19,
+    "read -> read": 7,
+    "absent -> absent": 5,
+    "found -> found": 15,
+    "number -> number": 18,
+    "several_numbers -> several_numbers": 14,
+    "found -> code_conflict": 5,
+    "read -> code_conflict": 1,
+    "duplicate -> duplicate": 1
+  },
+  "timings": {
+    "detect_ms": {
+      "n": 85,
+      "median": 407.98,
+      "p95": 840.19
+    },
+    "total_ms": {
+      "n": 85,
+      "median": 124.4,
+      "p95": 575.07
+    },
+    "extra_ms": {
+      "n": 76,
+      "median": 159.31,
+      "p95": 931.84
+    },
+    "crop_ms": {
+      "n": 22,
+      "median": 1.7,
+      "p95": 3.98
+    }
+  },
+  "raw_saved": false
+}

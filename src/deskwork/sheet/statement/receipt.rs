@@ -504,6 +504,12 @@ impl Review {
             } else {
                 ui.label(text("Итог в печати совпал с суммой из QR.", 14., INK));
             }
+        } else if self.mode == Mode::Paper {
+            ui.label(text(
+                "Предварительное чтение. Сверь каждую цифру с чеком.",
+                14.,
+                AMBER,
+            ));
         } else {
             ui.label(text("Фрагменты одного кадра на момент проверки", 13., MUTE));
         }
@@ -632,9 +638,9 @@ pub(super) fn panel(report: &mut Report, ui: &mut Ui) -> Option<Step> {
             ));
         } else if r.mode == Mode::Paper {
             ui.label(text(
-                "Покажи «Итог» или «Итого» на одном чеке. Валюту проверь вручную.",
+                "Нужен «Итог» или «Итого». Возможны ошибки в цифрах. Проверь сумму и валюту.",
                 13.,
-                MUTE,
+                AMBER,
             ));
         } else {
             if r.mode == Mode::Monitor {
