@@ -1,0 +1,165 @@
+{
+  "purpose": "Portability, timing and movie decoding with the same local input. These are not additional held accuracy tests.",
+  "commit": "9c88862",
+  "runtime": "CPython 3.12.10 embedded x64, numpy 2.2.6, opencv-python-headless 4.12.0.88 without FFmpeg plugin. No torch or network in viewer.",
+  "wine": "wine-12.0-rc2",
+  "host": "Linux x86_64",
+  "assembly": "359f946385ade6301f85fce3da7217541a30cdf029faa302f3997b175b4a4b30",
+  "wine_live_loop": {
+    "python": "3.12.10",
+    "opencv": "4.12.0",
+    "numpy": "2.2.6",
+    "cpu": null,
+    "room": {
+      "smooth": {
+        "frames": 140,
+        "elapsed_ms": 9189.42,
+        "frame_hz": 15.23,
+        "predict_and_render_ms": {
+          "p50": 14.54,
+          "p95": 47.688,
+          "p100": 99.831
+        },
+        "gdi_ms": {
+          "p50": 8.27,
+          "p95": 36.278,
+          "p100": 171.304
+        },
+        "over_50ms": 7,
+        "invalid_commands": 0,
+        "mean_error": 2.6802,
+        "inside": 108
+      },
+      "fused": {
+        "frames": 140,
+        "elapsed_ms": 7311.6,
+        "frame_hz": 19.15,
+        "predict_and_render_ms": {
+          "p50": 13.581,
+          "p95": 36.046,
+          "p100": 90.457
+        },
+        "gdi_ms": {
+          "p50": 7.211,
+          "p95": 20.62,
+          "p100": 62.573
+        },
+        "over_50ms": 3,
+        "invalid_commands": 0,
+        "mean_error": 2.7509,
+        "inside": 105
+      },
+      "off": {
+        "frames": 140,
+        "elapsed_ms": 7206.93,
+        "frame_hz": 19.43,
+        "predict_and_render_ms": {
+          "p50": 12.797,
+          "p95": 42.086,
+          "p100": 75.315
+        },
+        "gdi_ms": {
+          "p50": 8.041,
+          "p95": 22.976,
+          "p100": 30.801
+        },
+        "over_50ms": 5,
+        "invalid_commands": 0,
+        "mean_error": 14.0914,
+        "inside": 0
+      }
+    },
+    "movie": {
+      "movie": {
+        "frames": 64,
+        "elapsed_ms": 3338.96,
+        "frame_hz": 19.17,
+        "predict_and_render_ms": {
+          "p50": 6.125,
+          "p95": 15.2,
+          "p100": 19.17
+        },
+        "gdi_ms": {
+          "p50": 4.064,
+          "p95": 13.901,
+          "p100": 39.104
+        },
+        "over_50ms": 0,
+        "valid": 63,
+        "decoder": "CV_MJPEG"
+      },
+      "unicode": {
+        "frames": 64,
+        "elapsed_ms": 4357.61,
+        "frame_hz": 14.69,
+        "predict_and_render_ms": {
+          "p50": 7.292,
+          "p95": 23.165,
+          "p100": 130.371
+        },
+        "gdi_ms": {
+          "p50": 5.271,
+          "p95": 25.231,
+          "p100": 59.78
+        },
+        "over_50ms": 2,
+        "valid": 63,
+        "decoder": "MJPEG"
+      }
+    }
+  },
+  "movie": {
+    "source": {
+      "source": "c07/14094",
+      "fold": "train",
+      "source_sha256": "2131d1ab09291d2b23f2e73cdde2669901f52091ff5071d4198c765713fe8098",
+      "decoded_limit": 180,
+      "mjpeg_sha256": "66e2a0b0465d216c585be0843b6c8015d4a68e4855e80f995ef097b85f589202",
+      "bytes": 10925060
+    },
+    "format": "640x360 20 FPS, OpenCV MJPG AVI. First 180 training frames. Raw copies removed after evaluation.",
+    "linux": {
+      "backend": "CV_MJPEG",
+      "frames": 180,
+      "valid": 175,
+      "measured_turn": 31,
+      "forecast_turn": 31,
+      "measured_keys": 36,
+      "forecast_keys": 126,
+      "read_and_predict_ms": {
+        "p50": 3.761,
+        "p95": 7.883,
+        "p100": 32.667
+      }
+    },
+    "wine_ascii": {
+      "backend": "CV_MJPEG",
+      "frames": 180,
+      "valid": 175,
+      "measured_turn": 31,
+      "forecast_turn": 31,
+      "measured_keys": 36,
+      "forecast_keys": 126,
+      "read_and_predict_ms": {
+        "p50": 4.966,
+        "p95": 6.04,
+        "p100": 20.04
+      }
+    },
+    "wine_unicode_before": "CV_MJPEG could not open the Unicode path under this Wine environment",
+    "wine_unicode": {
+      "backend": "MJPEG",
+      "frames": 180,
+      "valid": 175,
+      "measured_turn": 31,
+      "forecast_turn": 31,
+      "measured_keys": 36,
+      "forecast_keys": 126,
+      "read_and_predict_ms": {
+        "p50": 5.889,
+        "p95": 9.199,
+        "p100": 20.763
+      }
+    }
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "python": "3.12.10",
+  "opencv": "4.12.0",
+  "numpy": "2.2.6",
+  "cpu": "AMD EPYC 9V45 96-Core Processor",
+  "room": {
+    "smooth": {
+      "frames": 140,
+      "elapsed_ms": 7017.5,
+      "frame_hz": 19.95,
+      "predict_and_render_ms": {
+        "p50": 1.508,
+        "p95": 1.813,
+        "p100": 4.019
+      },
+      "gdi_ms": {
+        "p50": 1.17,
+        "p95": 1.488,
+        "p100": 84.489
+      },
+      "over_50ms": 0,
+      "invalid_commands": 0,
+      "mean_error": 2.6802,
+      "inside": 108
+    },
+    "fused": {
+      "frames": 140,
+      "elapsed_ms": 6953.19,
+      "frame_hz": 20.13,
+      "predict_and_render_ms": {
+        "p50": 1.548,
+        "p95": 1.829,
+        "p100": 3.494
+      },
+      "gdi_ms": {
+        "p50": 1.167,
+        "p95": 1.356,
+        "p100": 2.364
+      },
+      "over_50ms": 0,
+      "invalid_commands": 0,
+      "mean_error": 2.7282,
+      "inside": 106
+    },
+    "off": {
+      "frames": 140,
+      "elapsed_ms": 6936.24,
+      "frame_hz": 20.18,
+      "predict_and_render_ms": {
+        "p50": 1.665,
+        "p95": 2.008,
+        "p100": 3.514
+      },
+      "gdi_ms": {
+        "p50": 1.254,
+        "p95": 1.516,
+        "p100": 2.987
+      },
+      "over_50ms": 0,
+      "invalid_commands": 0,
+      "mean_error": 14.0914,
+      "inside": 0
+    }
+  },
+  "movie": {
+    "movie": {
+      "frames": 64,
+      "elapsed_ms": 3185.16,
+      "frame_hz": 20.09,
+      "predict_and_render_ms": {
+        "p50": 1.45,
+        "p95": 1.536,
+        "p100": 3.185
+      },
+      "gdi_ms": {
+        "p50": 1.639,
+        "p95": 1.768,
+        "p100": 3.264
+      },
+      "over_50ms": 0,
+      "valid": 63,
+      "decoder": "CV_MJPEG"
+    },
+    "unicode": {
+      "frames": 64,
+      "elapsed_ms": 3189.77,
+      "frame_hz": 20.06,
+      "predict_and_render_ms": {
+        "p50": 1.459,
+        "p95": 1.743,
+        "p100": 1.91
+      },
+      "gdi_ms": {
+        "p50": 1.655,
+        "p95": 1.924,
+        "p100": 2.629
+      },
+      "over_50ms": 0,
+      "valid": 63,
+      "decoder": "MJPEG"
+    }
+  }
+}
