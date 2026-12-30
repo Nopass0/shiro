@@ -158,11 +158,19 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw 'At least one session failed' }
           python -B -u -m bench.office_dispatch staging/office-dispatch --verify
       - name: Transfer to held-out layouts and longer queues
+        id: variation
         if: success() || (failure() && steps.ordinary.outcome == 'failure')
         run: |
           python -B -u -m bench.office_dispatch staging/office-dispatch-fresh --exe staging/dispatch.exe --visible --fresh --seed 85421973
           if ($LASTEXITCODE -ne 0) { throw 'At least one additional layout failed' }
           python -B -u -m bench.office_dispatch staging/office-dispatch-fresh --verify
+      - name: Repeat longer cases with layouts determined by the new run number
+        if: success() || (failure() && steps.variation.outcome != 'skipped')
+        run: |
+          $seed = 284172 + [int]$env:GITHUB_RUN_NUMBER
+          python -B -u -m bench.office_dispatch staging/office-dispatch-random --exe staging/dispatch.exe --visible --fresh --seed $seed
+          if ($LASTEXITCODE -ne 0) { throw 'One or more new cases failed' }
+          python -B -u -m bench.office_dispatch staging/office-dispatch-random --verify
       - name: Preserve synthetic material, frames and action times
         if: always()
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
@@ -177,6 +185,14 @@ jobs:
         with:
           name: office-dispatch-fresh
           path: staging/office-dispatch-fresh/**
+          if-no-files-found: warn
+          retention-days: 4
+      - name: Save the additional layout set without local program files
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: office-dispatch-random
+          path: staging/office-dispatch-random/**
           if-no-files-found: warn
           retention-days: 4
   office_unseen:

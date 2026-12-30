@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from collections import Counter
 from dataclasses import dataclass
 
@@ -66,6 +67,41 @@ def patch(gray, shape):
     )
 
 
+def notation(raw):
+    # На карточке всегда ровно две копейки после десятичного знака.
+    # Никакого восстановления отсутствующей точки или подмены цифр.
+    if re.fullmatch(r"[1-9][0-9]{0,4}[.,][0-9]{2}", raw):
+        return raw.replace(",", ".")
+    return raw
+
+
+def choose_number(values, caption):
+    """Вернуть (прочитанное, уверенность, требуется уточнение)."""
+    votes = [(notation(t), p) for t, p in values]
+    options = Counter(t for t, s in votes if s >= 0.75 and t and "#" not in t)
+    if not options:
+        return "", 0.0, False
+    best, n = options.most_common(1)[0]
+    peak = max(p for t, p in votes if t == best)
+    if len(options) == 1 and n >= 2 and peak >= 0.91:
+        return best, peak, False
+    if not any(c.isdigit() for c in best) or sum(t == best for t, p in votes) < 3:
+        return "", 0.0, False
+    if len(options) > 1:
+        # Короткая гипотеза из одной цифры при трёх чтениях двузначного
+        # номера. Требуется согласие отдельной сети и всех четырёх новых
+        # масштабов. При другом допустимом номере не голосуем.
+        label, score = caption
+        if (
+            score < 0.90
+            or label != best
+            or not re.fullmatch("[2-9][0-9]", best)
+            or any(len(t) != 1 or t not in best for t in options if t != best)
+        ):
+            return "", 0.0, False
+    return best, peak, True
+
+
 class Reader:
     def __init__(self):
         self.reader = CaptionReader("models/window_caption.onnx")
@@ -109,20 +145,10 @@ class Reader:
                 gray, [boxes[j] for j in chunk], heights=(17, 21, 23, 25)
             )
             for j, values in zip(chunk, results, strict=True):
-                options = Counter(
-                    t for t, s in values if s >= 0.75 and t and "#" not in t
-                )
-                if len(options) == 1 and sum(options.values()) == 1:
-                    name = next(iter(options))
-                    if sum(t == name for t, s in values) >= 3 and any(
-                        c.isdigit() for c in name
-                    ):
-                        unsure[j] = name
-                if len(options) != 1 or max(options.values()) < 2:
-                    continue
-                candidate = options.most_common(1)[0][0]
-                p = max(s for t, s in values if t == candidate)
-                if p >= 0.91:
+                candidate, p, recheck = choose_number(values, labels[j])
+                if recheck:
+                    unsure[j] = candidate
+                elif candidate:
                     numbers[j] = (candidate, round(p, 4))
         # При слабой цифре на трёх совпадающих вариантах уточняем на
         # промежуточных высотах. Противоречивые варианты не принимаем.
@@ -134,7 +160,7 @@ class Reader:
             for j, values in zip(chunk, results, strict=True):
                 name = unsure[j]
                 if (
-                    all(t == name for t, p in values)
+                    all(notation(t) == name for t, p in values)
                     and sum(p >= 0.91 for t, p in values) >= 2
                 ):
                     numbers[j] = (name, round(max(p for t, p in values), 4))

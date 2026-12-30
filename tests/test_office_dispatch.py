@@ -19,7 +19,7 @@ from bench.office_dispatch.portal import Search, scroll
 from bench.office_dispatch.replay import audio
 from bench.office_dispatch.session import FRESH, SCENES, VOCAL, A, stamp
 from bench.office_dispatch.transport import PrivateWindow
-from bench.office_dispatch.vision import Cell
+from bench.office_dispatch.vision import Cell, choose_number
 from bench.office_dispatch.voice import SAMPLES, samples
 from bench.office_dispatch.web import DATA, START, Queue
 from bench.office_unseen.transport import FrameChanged
@@ -52,6 +52,31 @@ def test_model():
             for k in ("cancelled", "ambiguous", "conflict", "attempts"):
                 stop = replace(q, **{k: 2 if k == "attempts" else True})
                 assert policy.predict(stop)[0] == "stop"
+
+
+def test_decimal_consensus_keeps_conflicting_numbers_blocked():
+    def read(tokens, caption="80"):
+        return choose_number([(x, 0.97) for x in tokens], (caption, 0.99))
+
+    assert read(["20,31", "20,31", "20.31", "20.31"]) == ("20.31", 0.97, False)
+    assert read(["20,31", "20,31", "20.32", "20.31"])[0] == ""
+    assert read(["20,31", "20,31", "2031", "20.31"])[0] == ""
+    assert read(["80", "80", "80", "8"]) == ("80", 0.97, True)
+    assert read(["80", "80", "80", "8"], "88")[0] == ""
+    assert read(["80", "80", "80", "81"])[0] == ""
+    assert read(["1003", "1003", "1003", "1008"])[0] == ""
+    assert choose_number(
+        [("1003", s) for s in (0.90, 0.66, 0.88, 0.80)], ("1003", 0.999)
+    )[2]
+    assert choose_number(
+        [("9", 0.99), ("96", 0.97), ("96", 0.99), ("96", 0.99)], ("96", 0.93)
+    )[2]
+    assert (
+        choose_number(
+            [("9", 0.99), ("96", 0.97), ("96", 0.99), ("96", 0.99)], ("96", 0.41)
+        )[0]
+        == ""
+    )
 
 
 def test_goals():
