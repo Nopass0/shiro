@@ -48,6 +48,10 @@ _CASE = re.compile(
     r"карту|карте|край)\s+)(окна|письма|берега|острова)\b(?!\u0301)",
     re.IGNORECASE,
 )
+_HAND = re.compile(
+    r"\b((?:от|из|возле|касание|кисть|пальцы|правой|левой)\s+)руки\b(?!\u0301)",
+    re.IGNORECASE,
+)
 _NOUN = {
     "окна": "окн+а",
     "письма": "письм+а",
@@ -77,6 +81,7 @@ class ArticulatedFront(RussianFront):
         text = _ADVERB.sub(r"по-\1+\2", text)
         text = _GREAT.sub(lambda m: (m[1] or "") + "зд+орово", text)
         text = _SWEAT.sub(r"\1п+отом", text)
+        text = _HAND.sub(r"\1рук+и", text)
         text = _CASE.sub(lambda m: m[1] + _NOUN[m[2].lower()], text)
         if self.readings is not None:
             # Expand numbers and interface keys before contextual stress.
