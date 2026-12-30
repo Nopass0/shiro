@@ -1,0 +1,117 @@
+{
+  "base": "20d31079874a2beae46bd46571abfbf41852692f2fa2c71865edfa45de2a39be",
+  "fresh": "e50a3322f4b535987f3bb0d57a48d7acecf0aaa2b035bcf83e165fa705af7261",
+  "publisher_revision": "692256058b478411a09adba112d8d2ada1dc6227",
+  "split": "a5197a16f3c2b602d40e07a5fa82b9dd1c4a7d63d804028d14c77a16012c97d7",
+  "files": {
+    "bench/FreshReplay.java": "4cffd6a05f23bc42e94e457205b66798c22a74c3b73a6fd68435cbf66e1ce4a9",
+    "bench/motion_fresh.py": "275b85a5f185d8dade0899ea65307c6174a4d1788d0335a165d8d16c334dd6a6",
+    "scripts/motion_fresh.py": "c8c94819c68996263a43e7cad12642f7fb2b209159f30553e621d1a199a4bb55",
+    "bench/motion_lease.py": "b852739616db14ff0d6428fe0fc5bbd50ab27e64e2421b21cab9ab4ff9b28809",
+    "bench/motion_coach.py": "f64ceff076069c3823533e0bdc4baae2168b4f67e20843f2db1983533444ac76",
+    "bench/motion_early.py": "f9659e5aa6fcb7b9b1783b584fa5558a1920084f45c3186b8c89c9df01431e22",
+    "bench/personal_timing_report.py": "9cf92c0d6f525cec4837ebb7433f2953cb4a4c060a8f442376c6377a749cdfc3",
+    "bench/train_motion.py": "7d49c0621f0d9a5e47b6462ad13195271fa5c804f4c1e76a7738524b111bc36e",
+    "scripts/vpt_stream.py": "85fcc274ccc03419c6df11c7bbaa32b056892a42f5e126183d11f6678e890f53",
+    "scripts/motion.py": "cc48702bc24f4c153e4221a47803c2908ce2331db154bb54b96d3f5901258fb8",
+    "scripts/minecraft.py": "73f41876720016b6456e7c8d97d08da45dabb5bbcc265f67b26e69f53c0992fb",
+    "integrations/motion/fresh/FreshMotion.java": "c039a3b1878cb22f69daf42b9a93f732f260176e077944bc2cab7d3289ecf5f7",
+    "reports/motion-lease.json": "044c25421c4aabdc5667941aae851d41d4c2a980bcc78b2524825fe20945c648",
+    "data/vpt_manifest.json": "a0d2c81fdbd1e62eb22f24809e1a4ce851f4d91a7c9ca14b2e5c67d4c371a801",
+    "data/vpt_expanded.json": "791171dae3f524ea870df8678ec852dc53111fda035a61497f54fb5bebb5bb7d",
+    "data/vpt_expanded_test.json": "97172267bb1fa295c19125bcd27d4508026ed19550f612a9a70c85377fd3dcfc",
+    "data/vpt_followup.json": "8880afd9860c5c1a7c59d61bd3789d94b81d2ddf6a477f41c5fece0d8003ffea",
+    "data/vpt_reaction.json": "cd4728ce546a02fd1111923a9bb6a9f2bbb47f244886fe84b290b5c8d8d8a94d",
+    "integrations/motion/tests/Offscreen.java": "7be665d42e6261b7ad27beaf18ec4d6683aa03c5bc404f068d61433277c98af4",
+    "integrations/motion/tests/Bridge.java": "52144e02513147fe26fe5cecce7e944d67ed1c148a1bf7d6dce26ae3ce092bee",
+    "integrations/motion/tests/FreshPixels.java": "b72351afd84130b5150746fc21d340a82adc7952301e1d316be16091c49b02fa"
+  },
+  "targets": {
+    "c07/11272": {
+      "episode": "c07/11272",
+      "group": "c07",
+      "fold": "test",
+      "shard": 171,
+      "offset": 658369024,
+      "start": 659189760,
+      "bytes": 100426254
+    },
+    "c08/00917": {
+      "episode": "c08/00917",
+      "group": "c08",
+      "fold": "test",
+      "shard": 16,
+      "offset": 786639360,
+      "start": 787276800,
+      "bytes": 82551155
+    },
+    "c08/02958": {
+      "episode": "c08/02958",
+      "group": "c08",
+      "fold": "test",
+      "shard": 41,
+      "offset": 255946240,
+      "start": 256778240,
+      "bytes": 38039128
+    },
+    "c10/00807": {
+      "episode": "c10/00807",
+      "group": "c10",
+      "fold": "test",
+      "shard": 8,
+      "offset": 582601728,
+      "start": 582777344,
+      "bytes": 12312129
+    }
+  },
+  "intervals": {
+    "20": [
+      1
+    ],
+    "16": [
+      1,
+      1,
+      1,
+      2
+    ],
+    "13.33": [
+      1,
+      2
+    ],
+    "10": [
+      2
+    ],
+    "8": [
+      2,
+      3
+    ],
+    "6.67": [
+      3
+    ],
+    "5": [
+      4
+    ],
+    "4": [
+      5
+    ],
+    "mixed": [
+      1,
+      2,
+      1,
+      4,
+      1,
+      3,
+      1,
+      1,
+      2,
+      2,
+      3,
+      1,
+      2,
+      1,
+      4
+    ]
+  },
+  "rule": "Rate passes when Fresh improves key F1, triple F1 and utility, without additional idle errors. Primary endpoints: 10, 5 and mixed. At 4 Hz the fourth repeat must cancel every attempt.",
+  "scope": "Proposals through the JAR capture code including GL readback, before Trial or actual input. No outcomes of game play."
+}

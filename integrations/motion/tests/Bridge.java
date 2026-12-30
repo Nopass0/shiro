@@ -14,7 +14,7 @@ public final class Bridge {
         if (!ok) throw new AssertionError(reason);
     }
 
-    private static final class Key extends class_304 {
+    static final class Key extends class_304 {
         boolean down, press, conflict, pressFailure, releaseFailure;
         TickKeys.State physical = TickKeys.State.UP;
         int sets, unsets;
@@ -30,7 +30,7 @@ public final class Bridge {
             if (value ? pressFailure : releaseFailure) throw new IllegalStateException("key");
         }
     }
-    private static final class Player extends class_746 {
+    static final class Player extends class_746 {
         final class_1656 abilities = new class_1656();
         boolean creative = true, alive = true, ground = true;
         boolean vehicle, elytra, sleep, use, water, lava;
@@ -55,7 +55,7 @@ public final class Bridge {
             notices++;
         }
     }
-    private static final class Server extends class_1132 {
+    static final class Server extends class_1132 {
         boolean lan;
         int port = -1, players = 1;
         @Override public boolean method_3860() { return lan; }
@@ -66,18 +66,18 @@ public final class Bridge {
             };
         }
     }
-    private static final class Cursor extends class_312 {
+    static final class Cursor extends class_312 {
         double x = 10, y = 20;
         boolean locked = true;
         @Override public boolean method_1613() { return locked; }
         @Override public double method_1603() { return x; }
         @Override public double method_1604() { return y; }
     }
-    private static final class Option extends class_7172 {
+    static final class Option extends class_7172 {
         boolean toggled;
         @Override public Object method_41753() { return toggled; }
     }
-    private static final class Options extends class_315 {
+    static final class Options extends class_315 {
         final Key hotkey = new Key(), other = new Key(), demo = new Key();
         final Key[] move = new Key[7];
         final Option sneak = new Option(), sprint = new Option();
@@ -110,7 +110,7 @@ public final class Bridge {
         }
     }
 
-    private static final class Game extends class_310 implements ShiroMotion.Source {
+    static class Game extends class_310 implements ShiroMotion.Source {
         final Player player = new Player();
         final Cursor mouse = new Cursor();
         final Options options = new Options();
@@ -179,7 +179,7 @@ public final class Bridge {
         }
     }
 
-    private static List<Consumer<Game>> guards() {
+    static List<Consumer<Game>> guards() {
         return List.of(g -> g.single = false, g -> g.remote = new class_642(),
             g -> g.server = null, g -> g.server.lan = true, g -> g.server.port = 0,
             g -> g.server.port = 25565, g -> g.server.players = 0, g -> g.server.players = 2,

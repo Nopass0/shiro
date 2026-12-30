@@ -12,7 +12,7 @@ import static org.lwjgl.opengl.GL30.*;
 
 /** Linux/Mesa test only. No window, desktop or game. */
 public final class Offscreen {
-    private static final class Client extends class_310 {
+    static final class Client extends class_310 {
         final class_276 game;
         final class_1041 window;
         Client(int source, int texture, int width, int height) {
@@ -38,7 +38,9 @@ public final class Offscreen {
         if (!value) throw new AssertionError(message);
     }
 
-    public static void main(String[] args) {
+    public static void main(String[] args) { exercise(() -> {}); }
+
+    static void exercise(Runnable extra) {
         require("surfaceless".equals(System.getenv("EGL_PLATFORM")) &&
             System.getenv("DISPLAY") == null && System.getenv("WAYLAND_DISPLAY") == null,
             "A headless EGL environment is required");
@@ -77,6 +79,7 @@ public final class Offscreen {
                 capture.dispose();
                 local.clear();
             }
+            extra.run();
             require(glGetError() == GL_NO_ERROR, "OpenGL error at disposal");
             System.out.println("Offscreen orientation, channels, scaling, isolation and GL restoration passed");
             System.out.println("Real GL-to-Controller decisions matched the CPU RGB reference");
