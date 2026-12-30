@@ -46,12 +46,16 @@ struct Player {
     dip: usize,
     dip_generation: u64,
     level: f32,
+    // The user's setting is independent of temporary interruption ducking.
+    volume: f32,
+    playing: bool,
 }
 
 impl Player {
     fn open() -> Self {
         Self {
             level: 1.,
+            volume: 1.,
             reference: VecDeque::with_capacity(ring::ECHO_WINDOW),
             ..Default::default()
         }
@@ -97,6 +101,15 @@ impl Player {
         }
         let attack = (1.0 - 0.2) / ((rate * 4).div_ceil(1000) as f32);
         let release = (1.0 - 0.2) / ((rate * 16).div_ceil(1000) as f32);
+        // One atomic read per callback, also used for the microphone echo
+        // reference. While speaking, slew over up to 12 ms to avoid clicks.
+        // At rest, apply the setting immediately so mute never leaks an onset.
+        let target = sound.output_percent() as f32 / 100.;
+        if !self.playing || paused || s.len() == 0 {
+            self.volume = target;
+        }
+        self.playing = !paused && s.len() != 0;
+        let step = 1. / (rate * 12).div_ceil(1000) as f32;
         let mut next = s.first;
         for frame in out.chunks_mut(channels) {
             if self.dip > 0 {
@@ -109,6 +122,8 @@ impl Player {
             } else {
                 self.level = 1.;
             }
+            self.volume += (target - self.volume).clamp(-step, step);
+            let gain = self.level * self.volume;
             let (a, b) = if paused || self.reserve != 0 || next >= s.last {
                 (0., 0.)
             } else {
@@ -123,7 +138,7 @@ impl Player {
                 )
             };
             let sample = (a + (b - a) * self.fraction as f32 / rate as f32) / 32768.;
-            frame.fill(convert(sample * self.level));
+            frame.fill(convert(sample * gain));
             self.fraction += hz;
             while self.fraction >= rate {
                 self.fraction -= rate;
@@ -137,7 +152,7 @@ impl Player {
                     next += 1;
                     x
                 };
-                self.flushing = if x != 0 {
+                self.flushing = if x != 0 && gain > 0. {
                     hz / 6
                 } else {
                     self.flushing.saturating_sub(1)
@@ -145,7 +160,7 @@ impl Player {
                 let mut width = RATE;
                 while width != 0 {
                     let take = width.min(hz - self.echo_fill);
-                    self.echo_acc += (x as f32) * self.level * take as f32;
+                    self.echo_acc += (x as f32) * gain * take as f32;
                     self.echo_fill += take;
                     width -= take;
                     if self.echo_fill == hz {
@@ -168,6 +183,7 @@ impl Player {
             self.echo_fill = 0;
             self.fraction = 0;
             self.flushing = 0;
+            self.playing = false;
         }
         let peak = self
             .reference
@@ -210,10 +226,21 @@ pub struct Sound {
     pub mic_level: AtomicU32,
     pub desktop_level: AtomicU32,
     pub out_level: AtomicU32,
+    // Default zero attenuation is bit-identical to the original player.
+    attenuation_percent: AtomicU32,
 }
 impl Sound {
     pub fn new() -> Arc<Self> {
         Arc::new(Self::default())
+    }
+
+    pub fn output_percent(&self) -> u32 {
+        100 - self.attenuation_percent.load(Acquire)
+    }
+
+    pub fn set_output_percent(&self, percent: u32) {
+        self.attenuation_percent
+            .store(100u32.saturating_sub(percent), Release);
     }
 
     pub fn hook(self: &Arc<Self>) -> Hook {
@@ -691,6 +718,68 @@ mod tests {
             }
             assert_eq!(out, vec![47; RATE]);
         }
+    }
+    #[test]
+    fn output_percent_reaches_reference_and_survives_interruption() {
+        for rate in [16_000, 24_000, 44_100, 48_000, 96_000] {
+            let s = Sound::new();
+            s.set_input(4);
+            s.reset(3);
+            s.set_output_percent(51);
+            s.enqueue(3, 24000, std::iter::repeat_n(10000, 24000));
+            let mut p = Player::open();
+            let mut out = vec![0f32; rate / 20];
+            p.render(&s, &mut out, 1, rate, false, |v| v);
+            assert!(out.iter().all(|&x| (x * 32768. - 5100.).abs() < 0.01));
+            let mut echo = [0; BLOCK];
+            assert!(s.reference.take(&mut echo));
+            assert!(echo.iter().all(|&v| v == 5100));
+            assert_eq!(s.out_level.load(Acquire), 5100);
+            let before = s.queued();
+            p.render(&s, &mut out, 1, rate, true, |v| v);
+            assert!(out.iter().all(|&x| x == 0.));
+            assert_eq!(s.queued(), before);
+            s.reset(4);
+            s.enqueue(4, 16000, std::iter::repeat_n(10000, 8000));
+            p.render(&s, &mut out, 1, rate, false, |v| v);
+            assert!(out.iter().all(|&x| (x * 32768. - 5100.).abs() < 0.01));
+            s.set_output_percent(u32::MAX);
+            assert_eq!(s.output_percent(), 100);
+        }
+    }
+    #[test]
+    fn live_output_change_is_smooth_and_never_unmutes_the_microphone_reference() {
+        let s = Sound::new();
+        s.reset(1);
+        s.enqueue(1, 24000, std::iter::repeat_n(16384, 48000));
+        let mut p = Player::open();
+        let mut out = [0f32; 1024];
+        p.render(&s, &mut out, 1, 48000, false, |x| x);
+        assert!(out.iter().all(|&x| x == 0.5));
+        s.set_output_percent(0);
+        for block in out.chunks_mut(31) {
+            p.render(&s, block, 1, 48000, false, |x| x);
+        }
+        assert!(out[0] > 0.49 && out[0] < 0.5);
+        assert!(out
+            .windows(2)
+            .all(|p| (0.0..=0.001).contains(&(p[0] - p[1]))));
+        assert!(out[580..].iter().all(|&x| x == 0.));
+        for _ in 0..12 {
+            p.render(&s, &mut out, 1, 48000, false, |x| x);
+        }
+        assert_eq!(s.out_level.load(Acquire), 0);
+        let mut echo = [1; BLOCK];
+        assert!(!s.reference.take(&mut echo));
+        assert_eq!(echo, [0; BLOCK]);
+        assert_eq!(s.queued(), 48000 - 14 * 512);
+        s.set_output_percent(70);
+        p.render(&s, &mut out, 1, 48000, false, |x| x);
+        assert!(out[0] < 0.001);
+        assert!(out
+            .windows(2)
+            .all(|p| (0.0..=0.001).contains(&(p[1] - p[0]))));
+        assert!(out[580..].iter().all(|&x| x == 0.35));
     }
     #[test]
     fn prevoice_dips_then_recovers_without_consuming_extra_speech() {

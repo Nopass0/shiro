@@ -239,6 +239,25 @@ impl App {
                 ui.add_space(7.);
                 ui.horizontal(|ui| {
                     ui.label(title("Своя фраза", 18., INK));
+                    ui.add_space(5.);
+                    ui.spacing_mut().item_spacing.x = 5.;
+                    ui.spacing_mut().slider_width = (ui.available_width() - 380.).clamp(64., 138.);
+                    let mut volume = self.sound.output_percent();
+                    ui.label(text("Громкость", 13., MUTE));
+                    if ui
+                        .add(Slider::new(&mut volume, 0..=100).suffix("%"))
+                        .on_hover_text("Голос и звуки Ши́ро во всех режимах. Микрофон не меняется.")
+                        .changed()
+                    {
+                        self.sound.set_output_percent(volume);
+                    }
+                    if ui
+                        .small_button("−6 дБ")
+                        .on_hover_text("Установить 51% громкости, примерно −6 дБ")
+                        .clicked()
+                    {
+                        self.sound.set_output_percent(51);
+                    }
                     ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
                         ui.label(text(
                             if neural {
@@ -331,6 +350,7 @@ impl App {
                         self.tone = 0.;
                         self.voice_mode = "auto".into();
                         self.speed = 1.;
+                        self.sound.set_output_percent(100);
                     }
                 });
                 ui.add_space(4.);
@@ -432,5 +452,27 @@ impl App {
                     }
                 });
             });
+    }
+}
+
+#[cfg(test)]
+mod volume_tests {
+    use super::*;
+    use crate::pages::layout_tests::{click, draw, fixture, text_rect};
+
+    #[test]
+    fn studio_output_percent_fits_and_changes_the_sound_bus() {
+        for size in [vec2(892., 832.), vec2(1100., 780.)] {
+            let (ctx, mut app) = fixture(Page::Voice);
+            let out = draw(&ctx, &mut app, size, vec![]);
+            let label = text_rect(&out, "Громкость");
+            let preset = text_rect(&out, "−6 дБ");
+            assert!(text_rect(&out, "Своя фраза").right() < label.left());
+            assert!(label.right() < preset.left());
+            assert!(preset.right() < size.x - 20.);
+            assert_eq!(app.sound.output_percent(), 100);
+            click(&ctx, &mut app, size, preset.center());
+            assert_eq!(app.sound.output_percent(), 51);
+        }
     }
 }
