@@ -51,9 +51,12 @@ def test_both_profiles_include_invoice_ocr(project, lite):  # noqa: F811
         "integrations/office/pair_win.py",
         "integrations/office/pair_pixels.py",
         "integrations/office/pair_check.py",
+        "integrations/office/subset.py",
+        "integrations/office/reconcile.py",
     ):
         assert pack.digest(out / s) == pack.digest(ROOT / s)
     assert not (out / "bench/office_receipt/train_invoice.py").exists()
     assert not (out / "bench/office_native_client.py").exists()
     assert not (out / "bench/train_office_pair_pixels.py").exists()
     assert not (out / "bench/train_office_pair_fonts.py").exists()
+    assert not (out / "bench/office_subset_workflow.py").exists()

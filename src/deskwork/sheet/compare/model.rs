@@ -1,6 +1,6 @@
 use super::*;
 
-const STATES: [&str; 7] = [
+pub(super) const STATES: [&str; 7] = [
     "Совпало",
     "Разные значения",
     "Только в первой",
@@ -9,7 +9,7 @@ const STATES: [&str; 7] = [
     "Нет ключа",
     "Нет числа",
 ];
-const MAX: i64 = 999_999_999_999_999;
+use super::condition::MAX;
 
 pub(super) fn money(value: Option<i64>) -> String {
     let Some(value) = value else {
@@ -101,11 +101,26 @@ pub(super) struct Summary {
     pub(super) prior: [Option<i64>; 2],
     pub(super) sample: Vec<[String; 7]>,
     pub(super) review: usize,
+    pub(super) subset: Option<Selection>,
     output: Blob,
     audit: Option<Blob>,
 }
 impl Summary {
     pub(super) fn body(&self, footer: [bool; 2]) -> Letter {
+        if let Some(s) = &self.subset {
+            let reason = if s.query.category() == 1 {
+                "Разницы по условию"
+            } else {
+                STATES[s.query.category()]
+            };
+            return Letter {
+                subject: "Просьба проверить отобранные записи".into(),
+                body: format!(
+                    "Здравствуйте!\n\nПрошу сверить записи из двух выгрузок. Условие отбора — {}.\n{} — {}.\n\nВо вложении указано только количество. Исходные строки остаются у меня.",
+                    s.query.label(), reason, s.count,
+                ),
+            };
+        }
         let mut lines = vec![
             "Здравствуйте!\n".to_owned(),
             "Прошу проверить расхождения между двумя выгрузками.".to_owned(),
@@ -136,7 +151,7 @@ impl Summary {
             body: lines.join("\n"),
         }
     }
-    fn valid(&self, files: &[Metadata], confirmed: bool) -> bool {
+    fn valid(&self, files: &[Metadata], confirmed: bool, query: Option<&Query>) -> bool {
         if files.len() != 2
             || !unit(&self.unit)
             || self.unit_confirmed && !confirmed
@@ -169,8 +184,15 @@ impl Summary {
                 .all(|(i, f)| f.footer || self.prior[i].is_none())
             && delta == a.zip(b).map(|(x, y)| y - x)
             && self.review == count - self.counts[0] + missing
-            && (self.review > 0) == self.audit.is_some()
-            && self.sample.len() == count.min(10)
+            && match (&self.subset, query) {
+                (Some(s), Some(q)) => {
+                    (s.count > 0 && q.draft) == self.audit.is_some() && s.validate(q, self)
+                }
+                (None, None) => {
+                    (self.review > 0) == self.audit.is_some() && self.sample.len() == count.min(10)
+                }
+                _ => false,
+            }
             && self
                 .sample
                 .iter()
@@ -351,6 +373,7 @@ pub(super) fn compare(
     root: &Path,
     picks: [Pick; 2],
     confirmed: bool,
+    query: Option<Query>,
     stop: &Halt,
     global: &Halt,
 ) -> Result<Preview, String> {
@@ -364,13 +387,16 @@ pub(super) fn compare(
         a.layout.wire(&a.source, a.source.read(stop)?),
         b.layout.wire(&b.source, b.source.read(stop)?),
     ];
-    let reply = invoke(
-        root,
-        json!({"files":files,"mapping":mapping,"confirm_unit":confirmed}),
-        stop,
-        global,
-        None,
-    )?;
+    let mut packet = json!({"files":files,"mapping":mapping,"confirm_unit":confirmed});
+    if let Some(q) = query.as_ref() {
+        if !q.units_match(&a.view.units[mapping[0][1]], &b.view.units[mapping[1][1]]) {
+            return Err(
+                "Для числового условия укажи ту же единицу в обоих заголовках и в запросе.".into(),
+            );
+        }
+        packet["condition"] = json!(q);
+    }
+    let reply = invoke(root, packet, stop, global, None)?;
     let data = reply.comparison.ok_or(INVALID)?;
     let footer = [a.view.footer, b.view.footer];
     if reply.suggestion.is_some()
@@ -380,7 +406,7 @@ pub(super) fn compare(
                 .as_ref()
                 .is_none_or(|u| !u.is_empty() && u != &data.unit)
         })
-        || !data.valid(&reply.files, confirmed)
+        || !data.valid(&reply.files, confirmed, query.as_ref())
         || reply.files != [a.view, b.view]
     {
         return Err(INVALID.into());
@@ -399,6 +425,7 @@ pub(super) struct Saved {
     pub(super) draft: Option<(Letter, Vec<u8>)>,
     pub(super) preview: bool,
     pub(super) message: Option<PathBuf>,
+    pub(super) selection: Option<(bool, usize)>,
 }
 
 impl Preview {
@@ -416,11 +443,17 @@ impl Preview {
             None
         };
         let book = self.destination.save(&file, stop, global)?;
+        let selection = self.data.subset.as_ref().map(|s| (s.query.draft, s.count));
         Ok(Saved {
             book,
             draft,
-            preview: false,
+            preview: selection.is_some()
+                && self
+                    .data
+                    .subset
+                    .is_some_and(|s| s.query.draft && s.count > 0),
             message: None,
+            selection,
         })
     }
 }

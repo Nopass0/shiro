@@ -1,0 +1,81 @@
+{
+  "seed": 54678953,
+  "weights": "8210256cd4f43d07eea9c3b1fb9aab94ed6dbe624e4ec2762556c413fd60b1b5",
+  "columns": [
+    [
+      1,
+      2
+    ],
+    [
+      1,
+      0
+    ]
+  ],
+  "source": "Учебный синтез cl15. Штатный поток T-One, без аудиоустройства.",
+  "transport": "egui CPU",
+  "frames": 17,
+  "confirmations": 9,
+  "spoken": {
+    "duplicate": {
+      "source": "Сравни две таблицы. В письмо только дубли.",
+      "result": {
+        "confirmed": false,
+        "draft": true,
+        "query": "Повторяющиеся ключи"
+      },
+      "wav": "spoken-17.wav",
+      "sha256": "5e24ab65a5a29f5ccb455bb29c1baea597398f8959b775bab8b38033be7c20b8",
+      "text": "сравни две таблицы в письмо только дубли",
+      "voiced_segments": 1,
+      "partials": 9,
+      "pcm_duration_ms": 2955,
+      "startup_ms": 3777,
+      "sent_ms": 4354,
+      "skew_p95_ms": 68,
+      "skew_max_ms": 168,
+      "events_sound": 8,
+      "last_heard_ms": 4276,
+      "plan_ms": 4280,
+      "after_last_heard_ms": 4,
+      "after_pcm_ms": 1069
+    },
+    "amount": {
+      "source": "В черновик только разницы свыше ста рублей.",
+      "result": {
+        "confirmed": false,
+        "draft": true,
+        "query": "Модуль разницы больше 100,00 ₽"
+      },
+      "wav": "spoken-18.wav",
+      "sha256": "3c5402d361c13213f630a4d75d8a393698a4bc806bec353b57ec130c6d9440fa",
+      "text": "в черновик только разницы свыше ста рублей",
+      "voiced_segments": 1,
+      "partials": 9,
+      "pcm_duration_ms": 2923,
+      "startup_ms": 0,
+      "sent_ms": 4324,
+      "skew_p95_ms": 7,
+      "skew_max_ms": 56,
+      "events_sound": 10,
+      "last_heard_ms": 4331,
+      "plan_ms": 4336,
+      "after_last_heard_ms": 5,
+      "after_pcm_ms": 1157
+    }
+  },
+  "total_ms": 25826,
+  "selection_ms": 382,
+  "book": "498455605d885f15260936429fa1097b3365b7797843c2f25cbe880a300d7570",
+  "draft": "e1610025eb6067def61328f567c459a1ec751ff79d7a2d0a1676c89da15bd00c",
+  "attachment": "40d98258b176bbe11b697e9902936cf8313acb089a8c815398aaceca9de6f964",
+  "recipients": 0,
+  "all_rows": 16,
+  "unmatched": 6,
+  "selected": 2,
+  "equal_totals": true,
+  "total": "25511.23",
+  "delta": [
+    "-100.01",
+    "100.01"
+  ]
+}

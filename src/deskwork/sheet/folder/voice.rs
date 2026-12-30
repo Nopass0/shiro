@@ -50,10 +50,14 @@ impl Sheet {
     }
 
     pub(in crate::deskwork) fn awaiting_title(&self) -> bool {
-        self.folder.dictation.busy() || self.awaiting_row() || self.vision.awaiting_columns()
+        self.folder.dictation.busy()
+            || self.awaiting_row()
+            || self.vision.awaiting_columns()
+            || self.pair.awaiting()
     }
 
     pub(in crate::deskwork) fn folder_audio(&mut self, generation: Option<u64>, idle: bool) {
+        self.pair.audio(generation, idle);
         self.row_audio(generation, idle);
         self.vision.columns_audio(generation, idle);
         let voice = &mut self.folder.dictation;
@@ -65,12 +69,19 @@ impl Sheet {
     }
 
     pub(in crate::deskwork) fn disarm_title(&mut self) {
+        self.pair.cancel_voice();
         self.cancel_row();
         self.vision.cancel_columns();
         self.folder.dictation.cancel();
     }
 
     pub(in crate::deskwork) fn start_title(&mut self, turn: u64, generation: u64) -> bool {
+        if self.pair.start_voice(turn, generation) {
+            self.folder.dictation.cancel();
+            self.vision.cancel_columns();
+            self.cancel_row();
+            return true;
+        }
         if self.start_row(turn, generation) || self.vision.start_columns(turn, generation) {
             self.folder.dictation.cancel();
             return true;
@@ -99,6 +110,14 @@ impl Sheet {
         body: &str,
         row_vote: &serde_json::Value,
     ) {
+        if self.pair.awaiting() {
+            if !self.training_only && self.job.is_none() && !self.global.stopped() {
+                self.pair.finish_voice(turn, generation, body);
+            } else {
+                self.pair.cancel_voice();
+            }
+            return;
+        }
         if self.finish_row(turn, generation, body, row_vote) {
             self.folder.dictation.cancel();
             return;

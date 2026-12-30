@@ -71,6 +71,7 @@ RUNTIME = (
     "models/receipt_payment.onnx",
     "integrations/office/note.py",
     "integrations/office/reconcile.py",
+    "integrations/office/subset.py",
     "integrations/office/matching.py",
     "models/office_pair.json",
     "models/office_request.npz",

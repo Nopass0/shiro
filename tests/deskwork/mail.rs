@@ -37,6 +37,8 @@ mod plan;
 mod proof;
 #[path = "mail/receipt.rs"]
 mod receipt;
+#[path = "mail/subset.rs"]
+mod subset;
 #[path = "mail/transfer.rs"]
 mod transfer;
 #[cfg(windows)]

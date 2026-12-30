@@ -2,8 +2,11 @@
 //! Выбор столбцов, расчёт, запись книги и запись письма — отдельные действия.
 
 use super::*;
+mod condition;
+mod dictate;
 mod model;
 mod ui;
+use condition::{Query, Selection};
 use model::{Layout, Pick, Preview, Saved};
 
 const BAD_DROP: &str = "Перетащи одну или две локальные копии CSV или XLSX.";
@@ -43,7 +46,7 @@ enum Task {
     Copies(Vec<(usize, PathBuf)>),
     Reload(usize, Snapshot, Layout, Vec<String>),
     Suggest(Box<[Pick; 2]>),
-    Compare(Box<[Pick; 2]>, bool),
+    Compare(Box<[Pick; 2]>, bool, Option<Query>),
     Save(Box<Preview>),
     Write(Box<Saved>),
 }
@@ -96,8 +99,8 @@ fn run(root: &Path, task: Task, stop: &Halt, global: &Halt) -> Result<ResultView
             Slot::read(root, source, layout, tabs, stop, global),
         )]),
         Task::Suggest(picks) => ResultView::Suggested(model::suggest(root, *picks, stop, global)?),
-        Task::Compare(picks, confirmed) => ResultView::Preview(Box::new(model::compare(
-            root, *picks, confirmed, stop, global,
+        Task::Compare(picks, confirmed, query) => ResultView::Preview(Box::new(model::compare(
+            root, *picks, confirmed, query, stop, global,
         )?)),
         Task::Save(preview) => ResultView::Saved(Box::new(preview.save(stop, global)?)),
         Task::Write(saved) => ResultView::Saved(Box::new(saved.write(stop, global)?)),
@@ -116,6 +119,9 @@ pub(super) struct Panel {
     slots: [Option<Slot>; 2],
     confirmed: bool,
     suggested: bool,
+    request: String,
+    voice: dictate::Voice,
+    editor: Option<Context>,
     preview: Option<Box<Preview>>,
     saved: Option<Box<Saved>>,
     message: String,
@@ -131,12 +137,27 @@ impl Panel {
     pub(super) fn open(&mut self) {
         self.expanded = true;
     }
+    fn forget_editor(&mut self) {
+        if let Some(ctx) = self.editor.take() {
+            let id = egui::Id::new("shiro-pair-condition");
+            ctx.memory_mut(|mem| mem.surrender_focus(id));
+            ctx.data_mut(|data| data.remove::<egui::text_edit::TextEditState>(id));
+        }
+    }
     fn reset(&mut self) {
+        self.forget_editor();
+        self.voice.clear();
         self.confirmed = false;
         self.suggested = false;
+        self.request.clear();
         self.preview = None;
         self.saved = None;
         self.message.clear();
+    }
+    fn changed_columns(&mut self) {
+        let keep = std::mem::take(&mut self.request);
+        self.reset();
+        self.request = keep;
     }
     pub(super) fn clear(&mut self) {
         self.cancel.stop();
@@ -182,12 +203,12 @@ impl Panel {
         if self.active() || !self.expanded || self.global.stopped() {
             return;
         }
-        if matches!(
-            task,
-            Task::Choose(_) | Task::Copies(_) | Task::Reload(..) | Task::Suggest(_)
-        ) {
+        if matches!(task, Task::Choose(_) | Task::Copies(_) | Task::Reload(..)) {
             self.reset();
+        } else if matches!(task, Task::Suggest(_)) {
+            self.changed_columns();
         }
+        self.voice.clear();
         if let Task::Choose(i) | Task::Reload(i, ..) = &task {
             // Пока диалог или повторное чтение не подтвердили новую копию,
             // прежние строки не участвуют в расчёте.
@@ -263,6 +284,7 @@ impl Panel {
 impl Drop for Panel {
     fn drop(&mut self) {
         self.cancel.stop();
+        self.forget_editor();
     }
 }
 

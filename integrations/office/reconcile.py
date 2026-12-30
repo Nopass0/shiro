@@ -299,7 +299,7 @@ def make(sheets, limit):
     return {"sha256": sha(raw), "data": base64.b64encode(raw).decode("ascii")}
 
 
-def join(left, right, mapping, confirm_unit):
+def join(left, right, mapping, confirm_unit, *, condition=None):
     if (
         not isinstance(mapping, list)
         or len(mapping) != 2
@@ -320,6 +320,10 @@ def join(left, right, mapping, confirm_unit):
     if not known and not confirm_unit:
         raise Invalid("Подтверди, что оба показателя измерены в одинаковых единицах.")
     unit = next(iter(a | b), "")
+    if condition is not None:
+        from .subset import Query
+
+        query = Query.parse(condition, unit, known)
     if unit == "шт" and any(v is not None and v % 100 for v in [old1, old2]):
         raise Invalid("Штуки сравниваются только целыми числами.")
     counts = [0] * len(STATES)
@@ -397,7 +401,16 @@ def join(left, right, mapping, confirm_unit):
         ["Отклонение первой", money_cell(previous[0])],
         ["Отклонение второй", money_cell(previous[1])],
     ]
+    selection = rows
+    subset = None
+    if condition is not None:
+        selection, description, subset, short = query.select(rows, STATES)
+        summary.extend([["Отбор", description], ["Подходит строк", len(selection)]])
     pages = {"Итоги": summary}
+    if condition is not None:
+        for i in range(0, len(selection), 4095):
+            name = "Отбор" if i == 0 else "Отбор 2"
+            pages[name] = [HEAD, *selection[i : i + 4095]]
     for i in range(0, len(rows), 4095):
         name = "Сверка" if i == 0 else "Сверка 2"
         pages[name] = [HEAD, *rows[i : i + 4095]]
@@ -408,7 +421,10 @@ def join(left, right, mapping, confirm_unit):
         if src.last is not None and delta != 0
     )
     audit = None
-    if review:
+    if condition is not None:
+        if short:
+            audit = make({"Сверка": short}, MAX_AUDIT)
+    elif review:
         aggregates = [["Что проверить", "Число записей"]]
         aggregates.extend(
             [label, count]
@@ -421,7 +437,7 @@ def join(left, right, mapping, confirm_unit):
         audit = make({"Сверка": aggregates}, MAX_AUDIT)
     sample = [
         [text(v) if n < 4 else money(cents(v)) for n, v in enumerate(r)]
-        for r in rows[:10]
+        for r in selection[:10]
     ]
     return {
         "counts": counts,
@@ -433,13 +449,19 @@ def join(left, right, mapping, confirm_unit):
         "review": review,
         "output": output,
         "audit": audit,
+        **({"subset": subset} if subset else {}),
     }
 
 
 def inspect(req):
     if (
         not isinstance(req, dict)
-        or set(req) != {"files", "mapping", "confirm_unit"}
+        or set(req) - {"condition"} != {"files", "mapping", "confirm_unit"}
+        or "condition" in req
+        and (
+            not isinstance(req["condition"], dict)
+            or not isinstance(req["mapping"], list)
+        )
         or not isinstance(req["files"], list)
         or type(req["confirm_unit"]) is not bool
         or len(req["files"]) != (1 if req["mapping"] is None else 2)
@@ -470,7 +492,11 @@ def inspect(req):
         result["suggestion"] = suggestion
     elif len(files) == 2:
         result["comparison"] = join(
-            files[0], files[1], req["mapping"], req["confirm_unit"]
+            files[0],
+            files[1],
+            req["mapping"],
+            req["confirm_unit"],
+            condition=req.get("condition"),
         )
     return result
 

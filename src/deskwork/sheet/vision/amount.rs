@@ -34,7 +34,7 @@ fn digits(s: &str) -> bool {
 }
 
 /// Значение хранится в сотых долях единицы. До 13 целых разрядов.
-pub(super) fn cents(input: &str) -> Option<i64> {
+pub(in crate::deskwork::sheet) fn cents(input: &str) -> Option<i64> {
     let sign = if input.starts_with(['-', '−']) {
         -1
     } else {

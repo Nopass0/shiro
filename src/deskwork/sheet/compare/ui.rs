@@ -146,10 +146,23 @@ fn comparison(ui: &mut Ui, preview: &Preview) -> bool {
     card(PANEL,13).show(ui,|ui|{
         ui.set_min_width(ui.available_width());
         let summary=&preview.data;
+        if let Some(s)=summary.subset.as_ref(){
+            ui.horizontal_wrapped(|ui|{
+                ui.label(title(format!("По условию — {}",s.count),16.,MINT));
+                ui.label(text(s.query.label(),14.,INK));
+            });
+            if s.count==0 {
+                ui.label(text("Для выбранного условия совпадений нет. Письмо не требуется. Полная сверка доступна ниже.",13.,AMBER));
+            } else if s.query.draft {
+                ui.label(text("После сохранения книги покажу черновик. В письме будут условие и число строк. Отправки нет.",13.,MINT));
+            } else {
+                ui.label(text("Подходящие строки — на листе «Отбор». Полная сверка остаётся в той же книге.",13.,MUTE));
+            }
+        }
         ui.horizontal_wrapped(|ui|{
-            ui.label(title("Итоги по строкам",16.,INK));
+            ui.label(title(if summary.subset.is_some(){"Все строки"}else{"Итоги по строкам"},16.,INK));
             badge(ui,if summary.unit.is_empty(){"Одинаковые единицы"}else{&summary.unit},MINT,TURQ);
-            if summary.review>0 {ui.label(title(format!("Проверить ещё — {}",summary.review),15.,AMBER));}
+            if summary.review>0 {ui.label(title(format!("Всего замечаний — {}",summary.review),15.,AMBER));}
             else{ui.label(title("Расхождений нет",15.,MINT));}
         });
         ui.horizontal_wrapped(|ui|{
@@ -176,6 +189,7 @@ fn comparison(ui: &mut Ui, preview: &Preview) -> bool {
             ui.add(Label::new(text(format!("В папке «Сверка Shiro»   ·   {name}"),13.,MUTE)).truncate()).on_hover_text(out.to_string_lossy());
         });
         ui.label(text("Новая книга содержит ключи, номера строк, оба значения и разницы. Повторные ключи показаны отдельно.",13.,MUTE));
+        if summary.sample.is_empty(){return}
         ui.add_space(3.);
         let width=ui.available_width();
         let units=[0.21,0.25,0.18,0.18,0.18];
@@ -196,7 +210,7 @@ fn comparison(ui: &mut Ui, preview: &Preview) -> bool {
                 });
             }
         });
-        ui.label(text("Показаны первые десять результатов или меньше. Сначала идут расхождения.",12.,MUTE));
+        ui.label(text(if summary.subset.is_some(){"Показано до десяти строк, подходящих под условие."}else{"Показаны первые десять результатов или меньше. Сначала идут расхождения."},12.,MUTE));
     });
     save
 }
@@ -254,7 +268,13 @@ fn finished(ui: &mut Ui, saved: &mut Saved, message: &mut String) -> (bool, bool
         });
         if saved.draft.is_none() {
             ui.label(text(
-                "Расхождений нет. Письмо с итогами проверки не требуется.",
+                match saved.selection {
+                    Some((_, 0)) => {
+                        "Условию не подошла ни одна строка. Сохранена полная сверка, письма нет."
+                    }
+                    Some(_) => "В книгу добавлен лист «Отбор». В запросе нет просьбы о письме.",
+                    None => "Расхождений нет. Письмо с итогами проверки не требуется.",
+                },
                 14.,
                 INK,
             ));
@@ -273,7 +293,7 @@ fn finished(ui: &mut Ui, saved: &mut Saved, message: &mut String) -> (bool, bool
                 });
                 ui.label(title(&letter.subject,15.,INK));
                 ui.label(text(&letter.body,14.,INK));
-                ui.label(text("Вложение «Сверка.xlsx» содержит только причины и число записей. В нём нет кодов, сумм, имён файлов и исходных строк.",14.,MINT));
+                ui.label(text(if saved.selection.is_some(){"Во вложении «Сверка.xlsx» — только категория и число строк. Условие отбора есть в тексте письма."}else{"Вложение «Сверка.xlsx» содержит только причины и число записей. В нём нет кодов, сумм, имён файлов и исходных строк."},14.,MINT));
                 ui.horizontal_wrapped(|ui|{
                     write=primary(ui,"Сохранить черновик EML");
                     if key(ui,"Свернуть",false){saved.preview=false;}
@@ -289,6 +309,21 @@ impl Panel {
         if !self.expanded {
             return false;
         }
+        // На узких окнах строка отбора и весь лист проверки должны быть
+        // достижимы. При переходе к книге и письму начинаем с заголовка.
+        egui::ScrollArea::vertical()
+            .id_salt((
+                "pair-screen",
+                self.saved.is_some(),
+                self.preview.is_some(),
+                self.active(),
+            ))
+            .min_scrolled_height(0.)
+            .auto_shrink([false, false])
+            .show(ui, |ui| self.contents(ui, free))
+            .inner
+    }
+    fn contents(&mut self, ui: &mut Ui, free: bool) -> bool {
         let ctx = ui.ctx().clone();
         let mut close = ctx.input_mut(|i| i.consume_key(Modifiers::NONE, Key::Escape));
         let open = ctx.input_mut(|i| i.consume_key(Modifiers::CTRL, Key::O));
@@ -349,8 +384,10 @@ impl Panel {
             task = change.or(task);
             ui.add_space(3.);
         }
-        if edit || task.is_some() {
+        if task.is_some() {
             self.reset();
+        } else if edit {
+            self.changed_columns();
         }
         let [Some(a), Some(b)] = self
             .slots
@@ -363,6 +400,35 @@ impl Panel {
             ui.label(text("Сопоставление идёт по точному ключу. Для кодов с нулями в начале выбирай текстовый столбец. Регистр и пробелы важны.",13.,MUTE));
             return true;
         };
+        if self.voice.pending() {
+            ctx.request_repaint_after(Duration::from_millis(200));
+            ui.horizontal_wrapped(|ui| {
+                ui.label(text(
+                    "Слушаю условие. Например, «В письмо только дубли».",
+                    14.,
+                    MINT,
+                ));
+                if key(ui, "Прервать диктовку", false) {
+                    self.cancel_voice()
+                }
+            });
+            return true;
+        }
+        self.editor = Some(ctx.clone());
+        let request = filter(
+            ui,
+            &mut self.request,
+            a,
+            b,
+            &mut self.preview,
+            &mut self.message,
+            &mut self.voice,
+        );
+        if self.voice.pending() {
+            self.forget_editor();
+            ctx.request_repaint();
+            return true;
+        }
         if self.preview.is_none()
             && task.is_none()
             && self.root.join("models/office_pair.json").is_file()
@@ -400,7 +466,8 @@ impl Panel {
                 ));
             } else if self.preview.is_none() && task.is_none() {
                 ui.horizontal_wrapped(|ui| {
-                    let enabled = !(a.implicit() || b.implicit()) || self.confirmed;
+                    let enabled =
+                        request.is_ok() && (!(a.implicit() || b.implicit()) || self.confirmed);
                     if ui
                         .add_enabled_ui(enabled, |ui| primary(ui, "Сравнить строки"))
                         .inner
@@ -408,6 +475,7 @@ impl Panel {
                         task = Some(Task::Compare(
                             Box::new([a.clone(), b.clone()]),
                             self.confirmed,
+                            request.unwrap_or_default(),
                         ));
                     }
                     ui.label(text(
@@ -428,4 +496,93 @@ impl Panel {
         }
         true
     }
+}
+
+fn filter(
+    ui: &mut Ui,
+    field: &mut String,
+    a: &Pick,
+    b: &Pick,
+    preview: &mut Option<Box<Preview>>,
+    message: &mut String,
+    voice: &mut dictate::Voice,
+) -> Result<Option<Query>, &'static str> {
+    let mut changed = false;
+    ui.horizontal_wrapped(|ui| {
+        let width = ui.available_width();
+        let speak = field.is_empty() && voice.visible() && preview.is_none();
+        let id = egui::Id::new("shiro-pair-condition");
+        let input = ui.add(
+            egui::TextEdit::singleline(field)
+                .char_limit(512)
+                .id(id)
+                .hint_text("Условие · например, «В письмо только разницы больше 100 ₽»")
+                .desired_width((width - if speak { 183. } else { 117. }).max(220.)),
+        );
+        changed |= input.changed();
+        if input.clicked() {
+            input.request_focus();
+        }
+        if !field.is_empty() && key(ui, "Очистить", false) {
+            field.clear();
+            ui.ctx().memory_mut(|m| m.surrender_focus(id));
+            ui.ctx()
+                .data_mut(|data| data.remove::<egui::text_edit::TextEditState>(id));
+            changed = true;
+        } else if speak
+            && field.is_empty()
+            && !changed
+            && ui
+                .add_enabled_ui(voice.ready(), |ui| key(ui, "Сказать условие", false))
+                .inner
+        {
+            voice.arm(a, b);
+            message.clear();
+        }
+    });
+    let fields = a.fields().zip(b.fields());
+    let query = Query::parse(field).and_then(|query| {
+        if let (Some(q), Some(([_, i], [_, j]))) = (&query, fields) {
+            if !q.units_match(&a.view.units[i], &b.view.units[j]) {
+                return Err("Для порога нужна та же явная единица в обоих заголовках.");
+            }
+        }
+        Ok(query)
+    });
+    match query.as_ref() {
+        Ok(Some(q)) => {
+            let mode = if q.draft {
+                "Если есть строки, покажу черновик."
+            } else {
+                "Только книга."
+            };
+            ui.label(text(format!("{}   ·   {mode}", q.label()), 13., MINT));
+        }
+        Err(error) => {
+            ui.label(text(*error, 13., AMBER));
+        }
+        Ok(None) if preview.is_none() => {
+            ui.horizontal_wrapped(|ui| {
+                ui.label(text("Примеры", 12., MUTE));
+                for (label, example) in [
+                    ("Порог", "В письмо только разницы больше 100 ₽"),
+                    ("Нет во второй", "Покажи, чего нет во второй таблице"),
+                    ("Дубли", "В письмо только дубли"),
+                ] {
+                    if ui.link(label).clicked() {
+                        *field = example.to_owned();
+                        changed = true;
+                    }
+                }
+            });
+        }
+        _ => (),
+    }
+    if changed {
+        *preview = None;
+        message.clear();
+        ui.ctx().request_repaint();
+        return Err(condition::HELP);
+    }
+    query
 }

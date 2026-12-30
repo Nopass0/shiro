@@ -1,7 +1,7 @@
 //! Выбор по кадру своего окна. Модели видны только пиксели и фраза.
 //! Геометрия egui служит для проверки уже полученной точки перед отметкой.
 use super::*;
-mod amount;
+pub(super) mod amount;
 mod dictate;
 mod follow;
 pub(super) use follow::Next;

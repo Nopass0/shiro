@@ -16,7 +16,9 @@ const SEED: u32 = 419956091;
 fn sample(index: usize, scene: &std::path::Path) -> (Vec<i16>, Value) {
     let records: Value =
         serde_json::from_str(include_str!("../../../../reports/office-request-cl15.json")).unwrap();
-    let target = if (14..=16).contains(&index) {
+    let target = if (17..=18).contains(&index) {
+        super::super::subset::target(index, scene)
+    } else if (14..=16).contains(&index) {
         super::super::outbox::speech::target(index, scene)
     } else if index == 13 {
         assert_eq!(scene.file_name().unwrap(), "office-row-repair");
@@ -68,7 +70,7 @@ fn sample(index: usize, scene: &std::path::Path) -> (Vec<i16>, Value) {
     let dir = std::env::current_dir()
         .unwrap()
         .join("bench/fixtures/office");
-    let file = if (14..=16).contains(&index) {
+    let file = if (14..=18).contains(&index) {
         scene.join(format!("spoken-{index}.wav"))
     } else if index == 13 {
         scene.join("grid-repair.wav")
@@ -132,6 +134,7 @@ struct Stream {
     folder: bool,
     grid: bool,
     columns: bool,
+    condition: bool,
 }
 
 impl Stream {
@@ -179,6 +182,22 @@ impl Stream {
         );
         assert!(lab.app.work.edge.lab_observation().2.is_none() && !lab.app.work.edge.active());
         let proposed = lab.app.work.proposed().is_some();
+        if self.condition {
+            let sheet = &lab.app.work.sheet;
+            assert!(
+                !proposed && !sheet.active() && sheet.saved.is_none() && sheet.preview.is_none()
+            );
+            assert!(
+                lab.app.state.lines.is_empty()
+                    && lab.app.state.current.is_empty()
+                    && matches!(lab.app.state.partial.as_str(), "" | "Слушаю…")
+            );
+            assert!(lab.pages == 0 && !lab.scene.join("Сверка Shiro").exists());
+            if sheet.condition_review().is_some() && self.last_settled.is_none() {
+                self.last_settled = Some(self.time.elapsed().as_millis() as u64);
+            }
+            return;
+        }
         if self.columns {
             let sheet = &lab.app.work.sheet;
             assert!(!proposed && !sheet.active() && sheet.saved.is_none());
@@ -280,7 +299,12 @@ pub(in crate::deskwork::sheet) fn listen(
     if index >= 5 {
         lab.app.state.input_ready = true;
         lab.view("listed");
-        lab.click(if index >= 14 {
+        if index >= 17 {
+            lab.lower("Сказать условие");
+        }
+        lab.click(if index >= 17 {
+            "Сказать условие"
+        } else if index >= 14 {
             "Назвать столбцы"
         } else if index >= 12 {
             "Продиктовать строку"
@@ -308,7 +332,8 @@ pub(in crate::deskwork::sheet) fn listen(
         allow_question: index == 4,
         folder: (5..12).contains(&index),
         grid: (12..=13).contains(&index),
-        columns: index >= 14,
+        columns: (14..=16).contains(&index),
+        condition: index >= 17,
     };
     // Как у callback реального устройства, выдача блоков не должна
     // зависеть от перерисовки окна или ожидания ответа планировщика.
@@ -352,8 +377,10 @@ pub(in crate::deskwork::sheet) fn listen(
     }
     // В опыте с исправлением микрофон (виртуальный источник) остаётся
     // включён до отказа или принятия, иначе клиент обязан снять подсказку.
-    lab.app.state.mic = matches!(index, 11..=16);
-    let mut observed = if index >= 14 {
+    lab.app.state.mic = matches!(index, 11..=18);
+    let mut observed = if index >= 17 {
+        lab.app.work.sheet.condition_review().unwrap_or(Value::Null)
+    } else if index >= 14 {
         lab.app
             .work
             .sheet
