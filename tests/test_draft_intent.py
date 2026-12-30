@@ -154,3 +154,36 @@ def test_real_worker_route(model, s, tag):
         d.consume(("finish", serial, (0, False)))
         assert events[-1]["text"] == s
         assert events[-1].get("draft_cue") == (tag if mode == "document" else None)
+
+
+@pytest.mark.parametrize(
+    "raw",
+    [
+        "озвучили текст черновика",
+        "озвучил черновик",
+        "озвучу черновик",
+        "озвучить черновик",
+        "прочитала черновик",
+        "я прочитаю черновик",
+    ],
+)
+def test_tense_cannot_use_shortcut(model, raw):
+    from shira.draft_intent import ending_ok
+
+    f = trace(raw)
+    assert not ending_ok(raw, np.concatenate(f)) or raw.startswith("я ")
+    assert suggest(raw, f, model) in ("repeat", None)
+
+
+def test_acoustic_ending_veto(model):
+    raw = "прочитай черновик"
+    f = trace(raw)
+    assert suggest(raw, f, model) == "read"
+    # Leave the greedy transcript and >5-nat command margin unchanged.
+    # The next most plausible consonant/vowel at the end is ю.
+    x = np.concatenate(f)
+    p = x[raw.index("й") * 2 + 1]
+    p[ALPHABET.index("ю")] = -5.3
+    p -= np.log(np.exp(p).sum())
+    assert suggest(raw, list(x.reshape(-1, 10, 35)), model) == "repeat"
+    assert suggest(raw, list(x.reshape(-1, 10, 35))) == "repeat"

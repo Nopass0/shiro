@@ -1,0 +1,277 @@
+{
+  "original": "72c6d94d07ea0955448375efd95733631c0564053fa3c9d0fb59512e25c4858f",
+  "traces": [
+    {
+      "speaker": "denis",
+      "baseline": {
+        "read": 18,
+        "expected": 40,
+        "false_read": 3,
+        "controls": 100,
+        "wrong_edit": 0,
+        "all_four": 3
+      },
+      "new": {
+        "read": 19,
+        "expected": 40,
+        "false_read": 0,
+        "controls": 100,
+        "wrong_edit": 0,
+        "all_four": 4
+      },
+      "changes": [
+        {
+          "i": 1,
+          "before": "repeat",
+          "after": "read",
+          "label": "read",
+          "phrase": "Озвучь этот черновик",
+          "ms": 8,
+          "raw": "озвучь этот черновик"
+        },
+        {
+          "i": 80,
+          "before": "read",
+          "after": "repeat",
+          "label": "reject",
+          "phrase": "Озвучили текст черновика",
+          "ms": 0,
+          "raw": "озвучили текст черновика"
+        },
+        {
+          "i": 81,
+          "before": "read",
+          "after": "repeat",
+          "label": "reject",
+          "phrase": "Озвучили текст черновика",
+          "ms": 8,
+          "raw": "озвучили текст черновика"
+        },
+        {
+          "i": 82,
+          "before": "read",
+          "after": "repeat",
+          "label": "reject",
+          "phrase": "Озвучили текст черновика",
+          "ms": 16,
+          "raw": "озвучили текст черновика"
+        }
+      ]
+    },
+    {
+      "speaker": "dmitri",
+      "baseline": {
+        "read": 24,
+        "expected": 40,
+        "false_read": 3,
+        "controls": 100,
+        "wrong_edit": 0,
+        "all_four": 6
+      },
+      "new": {
+        "read": 24,
+        "expected": 40,
+        "false_read": 0,
+        "controls": 100,
+        "wrong_edit": 0,
+        "all_four": 6
+      },
+      "changes": [
+        {
+          "i": 57,
+          "before": "read",
+          "after": "repeat",
+          "label": "reject",
+          "phrase": "Прочитаю черновик",
+          "ms": 8,
+          "raw": "прочитай черновик"
+        },
+        {
+          "i": 58,
+          "before": "read",
+          "after": "repeat",
+          "label": "reject",
+          "phrase": "Прочитаю черновик",
+          "ms": 16,
+          "raw": "прочитай черновик"
+        },
+        {
+          "i": 59,
+          "before": "read",
+          "after": "repeat",
+          "label": "reject",
+          "phrase": "Прочитаю черновик",
+          "ms": 24,
+          "raw": "прочитай ченовик"
+        }
+      ]
+    },
+    {
+      "speaker": "natasha",
+      "baseline": {
+        "read": 28,
+        "expected": 40,
+        "false_read": 0,
+        "controls": 100,
+        "wrong_edit": 0,
+        "all_four": 5
+      },
+      "new": {
+        "read": 28,
+        "expected": 40,
+        "false_read": 0,
+        "controls": 100,
+        "wrong_edit": 0,
+        "all_four": 5
+      },
+      "changes": []
+    }
+  ],
+  "speech": {
+    "new": {
+      "all": {
+        "bank": {
+          "targets": 111,
+          "controls": 33,
+          "ok": 8,
+          "wrong": 0,
+          "spurious": 0,
+          "false_read": 0
+        },
+        "text": {
+          "targets": 111,
+          "controls": 33,
+          "ok": 64,
+          "wrong": 0,
+          "spurious": 0,
+          "false_read": 0
+        },
+        "guard": {
+          "targets": 111,
+          "controls": 33,
+          "ok": 59,
+          "wrong": 0,
+          "spurious": 0,
+          "false_read": 0
+        },
+        "joint": {
+          "targets": 111,
+          "controls": 33,
+          "ok": 53,
+          "wrong": 0,
+          "spurious": 0,
+          "false_read": 0
+        }
+      }
+    },
+    "dev": {
+      "all": {
+        "bank": {
+          "targets": 100,
+          "controls": 192,
+          "ok": 86,
+          "wrong": 0,
+          "spurious": 0,
+          "false_read": 0
+        },
+        "text": {
+          "targets": 100,
+          "controls": 192,
+          "ok": 82,
+          "wrong": 0,
+          "spurious": 2,
+          "false_read": 1
+        },
+        "guard": {
+          "targets": 100,
+          "controls": 192,
+          "ok": 87,
+          "wrong": 0,
+          "spurious": 0,
+          "false_read": 0
+        },
+        "joint": {
+          "targets": 100,
+          "controls": 192,
+          "ok": 87,
+          "wrong": 0,
+          "spurious": 0,
+          "false_read": 0
+        }
+      }
+    },
+    "test": {
+      "all": {
+        "bank": {
+          "targets": 50,
+          "controls": 96,
+          "ok": 47,
+          "wrong": 0,
+          "spurious": 0,
+          "false_read": 0
+        },
+        "text": {
+          "targets": 50,
+          "controls": 96,
+          "ok": 47,
+          "wrong": 0,
+          "spurious": 0,
+          "false_read": 0
+        },
+        "guard": {
+          "targets": 50,
+          "controls": 96,
+          "ok": 47,
+          "wrong": 0,
+          "spurious": 0,
+          "false_read": 0
+        },
+        "joint": {
+          "targets": 50,
+          "controls": 96,
+          "ok": 47,
+          "wrong": 0,
+          "spurious": 0,
+          "false_read": 0
+        }
+      }
+    },
+    "transfer": {
+      "all": {
+        "bank": {
+          "targets": 87,
+          "controls": 144,
+          "ok": 9,
+          "wrong": 0,
+          "spurious": 0,
+          "false_read": 0
+        },
+        "text": {
+          "targets": 87,
+          "controls": 144,
+          "ok": 77,
+          "wrong": 0,
+          "spurious": 4,
+          "false_read": 1
+        },
+        "guard": {
+          "targets": 87,
+          "controls": 144,
+          "ok": 71,
+          "wrong": 0,
+          "spurious": 0,
+          "false_read": 0
+        },
+        "joint": {
+          "targets": 87,
+          "controls": 144,
+          "ok": 69,
+          "wrong": 0,
+          "spurious": 0,
+          "false_read": 0
+        }
+      }
+    }
+  },
+  "model": "77fc91df7ed59697c234c796add4e83926e88357e80b3b0817bd91c02c8ebb35"
+}

@@ -220,6 +220,19 @@ def suggest(raw, frames, net=None, *, beam=True):
         return None
     e = evidence(raw, y) if short else None
     tag = choose(raw, e)
+    if tag == "read":
+        from .draft_intent import READ_FORM, ending_ok
+
+        # Adjacent Russian words can collapse into a single CTC word.
+        # Accept a complete imperative glued to a short draft determiner
+        # or the object itself. Never guess over a verb suffix.
+        word = raw.split()[0]
+        verb = READ_FORM.fullmatch(word) or any(
+            word.endswith(suffix) and READ_FORM.fullmatch(word[: -len(suffix)])
+            for suffix in ("этот", "это", "мне", "текст", "черновик")
+        )
+        if not verb or not ending_ok(raw, y):
+            return "repeat"
     if tag:
         return tag
     if net is not None and not NO.search(raw):

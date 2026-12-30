@@ -107,7 +107,35 @@ READ_FORM = re.compile(
     r"(?:прочитай(?:те)?|прочти(?:те)?|озвучь(?:те)?|зачитай(?:те)?|прочтите|почитай|читай(?:те)?)"
 )
 AFFIX = frozenset(
-    ["сейчас", "тогда", "ладно", "широ", "шеро", "шира", "пожалуйста", "мне", "весь", "полностью", "тут", "целиком", "можешь", "мой", "этот", "наш", "текст", "черновика", "вариант", "сначала", "вслух", "еще", "раз", "здесь", "готовый", "давай", "теперь"]
+    [
+        "сейчас",
+        "тогда",
+        "ладно",
+        "широ",
+        "шеро",
+        "шира",
+        "пожалуйста",
+        "мне",
+        "весь",
+        "полностью",
+        "тут",
+        "целиком",
+        "можешь",
+        "мой",
+        "этот",
+        "наш",
+        "текст",
+        "черновика",
+        "вариант",
+        "сначала",
+        "вслух",
+        "еще",
+        "раз",
+        "здесь",
+        "готовый",
+        "давай",
+        "теперь",
+    ]
 )
 CORES = tuple(
     re.compile(r"\b(?:" + pattern + r")\b")
@@ -221,7 +249,63 @@ def read_margin(raw, y):
 
 
 def read_evidence(raw, y):
-    return read_margin(raw, y) >= 4.5
+    if not ending_ok(raw, y):
+        return False
+    margin = read_margin(raw, y)
+    if margin >= 4.5:
+        return True
+    # For a clearly scoped command like «озвучь этот черновик», allow a
+    # borderline verb ending only if a competing imperative beats the
+    # indicative. Keep the *original* transcript and the independent vote.
+    if (
+        margin < 3.25
+        or "озвучь" not in raw.split()
+        or not ({"этот", "мой", "наш"} & set(raw.split()))
+    ):
+        return False
+    from .one_value import score_ctc
+    from .race_ear import trim_outer_spaces
+
+    x = trim_outer_spaces(y)
+    if x is None:
+        return False
+    a, b, c, d = score_ctc(
+        x,
+        [
+            raw.replace("озвучь", w, 1)
+            for w in ("озвучи", "озвучу", "озвучил", "не озвучь")
+        ],
+    )
+    return bool(a > b + 0.5 and a > c + 1.5 and a > d + 1.5)
+
+
+def ending_ok(raw, y):
+    """Veto a statement even when CTC has deleted the final vowel."""
+    from .slot_ear import ALPHABET, lattice
+
+    split = raw.split()
+    if not split:
+        return False
+    if re.search(
+        r"\b(?:озвуч(?:и\w*|у\w*|ат)|прочита(?:л\w*|ю\w*|ем|ть|ет|в)|чита(?:л\w*|ю\w*|ем|ть|ет)|зачита(?:л\w*|ю\w*|ем|ть|ет))\b",
+        raw,
+    ):
+        return False
+    for m in re.finditer(
+        r"\b(?:про|за|по)?читай(?=\b|этот|это|мне|текст|черновик)", raw
+    ):
+        pair = lattice(raw, y)
+        if pair is None:
+            return False
+        x, points = pair
+        end = x[points[m.end() - 1]]
+        # If ю is the next letter after й, and their log ratio is small,
+        # «прочитаю» cannot be distinguished confidently from «прочитай».
+        rival = ALPHABET.index("ю")
+        last = ALPHABET.index("й")
+        if end[last] - end[rival] < 7 and np.sum(end > end[rival]) == 1:
+            return False
+    return True
 
 
 def learned(net, raw, y, *, beam=True):
