@@ -1,0 +1,345 @@
+{
+  "excluded": [
+    6,
+    15,
+    17,
+    54,
+    64
+  ],
+  "winner": {
+    "ratio": 0.0,
+    "hold": 1,
+    "cut": 0.93516
+  },
+  "actual": {
+    "cut": 0.93516,
+    "hold": 1,
+    "hits": 31,
+    "pos": 127,
+    "false": 0,
+    "neg": 1998,
+    "p50": 354.0,
+    "p95": 461.0,
+    "too_early": 0,
+    "groups": {
+      "call_stop": {
+        "hits": 0,
+        "pos": 16,
+        "false": 0,
+        "neg": 0,
+        "p50": null,
+        "p95": null,
+        "too_early": 0
+      },
+      "call_stoy": {
+        "hits": 0,
+        "pos": 16,
+        "false": 0,
+        "neg": 0,
+        "p50": null,
+        "p95": null,
+        "too_early": 0
+      },
+      "mic_ambient": {
+        "hits": 0,
+        "pos": 0,
+        "false": 0,
+        "neg": 320,
+        "p50": null,
+        "p95": null,
+        "too_early": 0
+      },
+      "mic_command": {
+        "hits": 0,
+        "pos": 0,
+        "false": 0,
+        "neg": 680,
+        "p50": null,
+        "p95": null,
+        "too_early": 0
+      },
+      "mic_far": {
+        "hits": 0,
+        "pos": 0,
+        "false": 0,
+        "neg": 180,
+        "p50": null,
+        "p95": null,
+        "too_early": 0
+      },
+      "mic_sentence": {
+        "hits": 0,
+        "pos": 0,
+        "false": 0,
+        "neg": 140,
+        "p50": null,
+        "p95": null,
+        "too_early": 0
+      },
+      "mic_stoy_drift": {
+        "hits": 0,
+        "pos": 16,
+        "false": 0,
+        "neg": 0,
+        "p50": null,
+        "p95": null,
+        "too_early": 0
+      },
+      "mic_stoy_dry": {
+        "hits": 0,
+        "pos": 16,
+        "false": 0,
+        "neg": 0,
+        "p50": null,
+        "p95": null,
+        "too_early": 0
+      },
+      "mic_stoy_room": {
+        "hits": 0,
+        "pos": 16,
+        "false": 0,
+        "neg": 0,
+        "p50": null,
+        "p95": null,
+        "too_early": 0
+      },
+      "mic_stoy_single": {
+        "hits": 0,
+        "pos": 16,
+        "false": 0,
+        "neg": 0,
+        "p50": null,
+        "p95": null,
+        "too_early": 0
+      },
+      "mic_word": {
+        "hits": 0,
+        "pos": 0,
+        "false": 0,
+        "neg": 536,
+        "p50": null,
+        "p95": null,
+        "too_early": 0
+      },
+      "other": {
+        "hits": 0,
+        "pos": 0,
+        "false": 0,
+        "neg": 80,
+        "p50": null,
+        "p95": null,
+        "too_early": 0
+      },
+      "tts_other": {
+        "hits": 0,
+        "pos": 0,
+        "false": 0,
+        "neg": 62,
+        "p50": null,
+        "p95": null,
+        "too_early": 0
+      },
+      "tts_stop": {
+        "hits": 16,
+        "pos": 16,
+        "false": 0,
+        "neg": 0,
+        "p50": 321.0,
+        "p95": 394.5,
+        "too_early": 0
+      },
+      "tts_stoy": {
+        "hits": 15,
+        "pos": 15,
+        "false": 0,
+        "neg": 0,
+        "p50": 392.0,
+        "p95": 476.2,
+        "too_early": 0
+      }
+    },
+    "ratio": 0.0
+  },
+  "trials": [
+    {
+      "cut": 0.93516,
+      "hold": 1,
+      "hits": 31,
+      "pos": 127,
+      "false": 0,
+      "neg": 1998,
+      "p50": 354.0,
+      "p95": 461.0,
+      "too_early": 0,
+      "ratio": 0.0
+    },
+    {
+      "cut": 0.92829,
+      "hold": 2,
+      "hits": 28,
+      "pos": 127,
+      "false": 0,
+      "neg": 1998,
+      "p50": 383.0,
+      "p95": 486.8,
+      "too_early": 0,
+      "ratio": 0.0
+    },
+    {
+      "cut": 0.83898,
+      "hold": 2,
+      "hits": 27,
+      "pos": 127,
+      "false": 0,
+      "neg": 1998,
+      "p50": 385.0,
+      "p95": 490.0,
+      "too_early": 0,
+      "ratio": 0.25
+    },
+    {
+      "cut": 0.86745,
+      "hold": 1,
+      "hits": 23,
+      "pos": 127,
+      "false": 0,
+      "neg": 1998,
+      "p50": 368.0,
+      "p95": 465.0,
+      "too_early": 0,
+      "ratio": 0.25
+    },
+    {
+      "cut": 0.82136,
+      "hold": 3,
+      "hits": 22,
+      "pos": 127,
+      "false": 0,
+      "neg": 1998,
+      "p50": 385.0,
+      "p95": 486.9,
+      "too_early": 0,
+      "ratio": 0.25
+    },
+    {
+      "cut": 0.9071,
+      "hold": 3,
+      "hits": 20,
+      "pos": 127,
+      "false": 0,
+      "neg": 1998,
+      "p50": 385.0,
+      "p95": 499.7,
+      "too_early": 0,
+      "ratio": 0.0
+    },
+    {
+      "cut": 0.8058,
+      "hold": 2,
+      "hits": 6,
+      "pos": 127,
+      "false": 0,
+      "neg": 1998,
+      "p50": 377.0,
+      "p95": 424.0,
+      "too_early": 0,
+      "ratio": 0.5
+    },
+    {
+      "cut": 0.78346,
+      "hold": 3,
+      "hits": 4,
+      "pos": 127,
+      "false": 0,
+      "neg": 1998,
+      "p50": 421.0,
+      "p95": 430.8,
+      "too_early": 0,
+      "ratio": 0.5
+    },
+    {
+      "cut": 0.8655,
+      "hold": 1,
+      "hits": 0,
+      "pos": 127,
+      "false": 0,
+      "neg": 1998,
+      "p50": null,
+      "p95": null,
+      "too_early": 0,
+      "ratio": 0.5
+    },
+    {
+      "cut": 0.8655,
+      "hold": 1,
+      "hits": 0,
+      "pos": 127,
+      "false": 0,
+      "neg": 1998,
+      "p50": null,
+      "p95": null,
+      "too_early": 0,
+      "ratio": 0.75
+    },
+    {
+      "cut": 0.78612,
+      "hold": 2,
+      "hits": 0,
+      "pos": 127,
+      "false": 0,
+      "neg": 1998,
+      "p50": null,
+      "p95": null,
+      "too_early": 0,
+      "ratio": 0.75
+    },
+    {
+      "cut": 0.76228,
+      "hold": 3,
+      "hits": 0,
+      "pos": 127,
+      "false": 0,
+      "neg": 1998,
+      "p50": null,
+      "p95": null,
+      "too_early": 0,
+      "ratio": 0.75
+    },
+    {
+      "cut": 0.8655,
+      "hold": 1,
+      "hits": 0,
+      "pos": 127,
+      "false": 0,
+      "neg": 1998,
+      "p50": null,
+      "p95": null,
+      "too_early": 0,
+      "ratio": 1.0
+    },
+    {
+      "cut": 0.76644,
+      "hold": 2,
+      "hits": 0,
+      "pos": 127,
+      "false": 0,
+      "neg": 1998,
+      "p50": null,
+      "p95": null,
+      "too_early": 0,
+      "ratio": 1.0
+    },
+    {
+      "cut": 0.74109,
+      "hold": 3,
+      "hits": 0,
+      "pos": 127,
+      "false": 0,
+      "neg": 1998,
+      "p50": null,
+      "p95": null,
+      "too_early": 0,
+      "ratio": 1.0
+    }
+  ]
+}

@@ -1,0 +1,157 @@
+{
+  "selection": "f0292df4fa3ae30f0834845d19bc1db782593590cab8c481d3e03469d51a4a5e",
+  "winner": {
+    "ratio": 0.0,
+    "hold": 1,
+    "cut": 0.93516
+  },
+  "excluded": [],
+  "actual": {
+    "cut": 0.93516,
+    "hold": 1,
+    "hits": 46,
+    "pos": 108,
+    "false": 3,
+    "neg": 1469,
+    "p50": 221.0,
+    "p95": 298.5,
+    "too_early": 0,
+    "groups": {
+      "call_stop": {
+        "hits": 0,
+        "pos": 8,
+        "false": 0,
+        "neg": 0,
+        "p50": null,
+        "p95": null,
+        "too_early": 0
+      },
+      "call_stoy": {
+        "hits": 0,
+        "pos": 8,
+        "false": 0,
+        "neg": 0,
+        "p50": null,
+        "p95": null,
+        "too_early": 0
+      },
+      "mic_ambient": {
+        "hits": 0,
+        "pos": 0,
+        "false": 0,
+        "neg": 160,
+        "p50": null,
+        "p95": null,
+        "too_early": 0
+      },
+      "mic_command": {
+        "hits": 0,
+        "pos": 0,
+        "false": 0,
+        "neg": 512,
+        "p50": null,
+        "p95": null,
+        "too_early": 0
+      },
+      "mic_far": {
+        "hits": 0,
+        "pos": 0,
+        "false": 0,
+        "neg": 90,
+        "p50": null,
+        "p95": null,
+        "too_early": 0
+      },
+      "mic_sentence": {
+        "hits": 0,
+        "pos": 0,
+        "false": 0,
+        "neg": 70,
+        "p50": null,
+        "p95": null,
+        "too_early": 0
+      },
+      "mic_stoy_drift": {
+        "hits": 0,
+        "pos": 11,
+        "false": 0,
+        "neg": 0,
+        "p50": null,
+        "p95": null,
+        "too_early": 0
+      },
+      "mic_stoy_dry": {
+        "hits": 0,
+        "pos": 11,
+        "false": 0,
+        "neg": 0,
+        "p50": null,
+        "p95": null,
+        "too_early": 0
+      },
+      "mic_stoy_room": {
+        "hits": 0,
+        "pos": 11,
+        "false": 0,
+        "neg": 0,
+        "p50": null,
+        "p95": null,
+        "too_early": 0
+      },
+      "mic_stoy_single": {
+        "hits": 0,
+        "pos": 11,
+        "false": 0,
+        "neg": 0,
+        "p50": null,
+        "p95": null,
+        "too_early": 0
+      },
+      "mic_word": {
+        "hits": 0,
+        "pos": 0,
+        "false": 0,
+        "neg": 510,
+        "p50": null,
+        "p95": null,
+        "too_early": 0
+      },
+      "other": {
+        "hits": 0,
+        "pos": 0,
+        "false": 2,
+        "neg": 40,
+        "p50": null,
+        "p95": null,
+        "too_early": 0
+      },
+      "tts_other": {
+        "hits": 0,
+        "pos": 0,
+        "false": 1,
+        "neg": 87,
+        "p50": null,
+        "p95": null,
+        "too_early": 0
+      },
+      "tts_stop": {
+        "hits": 22,
+        "pos": 24,
+        "false": 0,
+        "neg": 0,
+        "p50": 168.0,
+        "p95": 263.9,
+        "too_early": 0
+      },
+      "tts_stoy": {
+        "hits": 24,
+        "pos": 24,
+        "false": 0,
+        "neg": 0,
+        "p50": 246.0,
+        "p95": 311.0,
+        "too_early": 0
+      }
+    }
+  }
+}

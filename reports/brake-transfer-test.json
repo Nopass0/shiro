@@ -1,0 +1,2743 @@
+{
+  "hashes": {
+    "ru-frames-adam-1173": "07ef7d0321b830f8a48f01105d1ffc1ad5cdc49bb84d7a140e4c34204dd3c49c",
+    "ru-peak-adam-1173": "7c51058180c7d58a0a85900e311449832bc0b815d67553f9d7574ecf55634578",
+    "ru-frames-row-1173": "4e78a3fecb19852b09db63e9d3ba3f3ab3bdb29f1ecbf9be2d157a02e160e330",
+    "ru-peak-row-1173": "ac750d6e30817e9e939e0f714aaa968640633b118ef382f0223d472f9e46e35c",
+    "mixed-frames-adam-1173": "129eeeeba62d2e6f0c9f722a3277698714f4f87947eba739f6e6c984e7afa9fa",
+    "mixed-peak-adam-1173": "ec07abfc208e097512ea9399fd49dec6794f7e44cdd2ce719dc7044474b6bb1b",
+    "mixed-frames-row-1173": "785a3ee658980b2837f75f9a33bbaaf4b546ad36207b3b5008b81b0c154f4e7f",
+    "mixed-peak-row-1173": "9940f56f767be018fc271d7c929a14c0c6e995016252e0b9fd423bc65806fb93"
+  },
+  "selection_hash": "7cec44423423b718ac881cb737fb5d2d2d29106810e9affd0e3ecea5d7544373",
+  "test": {
+    "single": {
+      "targets": 92,
+      "rest": 1429,
+      "correct": 23,
+      "false": 5,
+      "p50": 383.0,
+      "p95": 495.59,
+      "early": 21,
+      "detail": {
+        "mic_ambient": {
+          "targets": 0,
+          "rest": 160,
+          "correct": 0,
+          "false": 0,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        },
+        "mic_command": {
+          "targets": 0,
+          "rest": 512,
+          "correct": 0,
+          "false": 1,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        },
+        "mic_far": {
+          "targets": 0,
+          "rest": 90,
+          "correct": 0,
+          "false": 0,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        },
+        "mic_sentence": {
+          "targets": 0,
+          "rest": 70,
+          "correct": 0,
+          "false": 0,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        },
+        "mic_stoy_drift": {
+          "targets": 11,
+          "rest": 0,
+          "correct": 4,
+          "false": 0,
+          "p50": 380.47,
+          "p95": 499.61,
+          "early": 3
+        },
+        "mic_stoy_dry": {
+          "targets": 11,
+          "rest": 0,
+          "correct": 6,
+          "false": 0,
+          "p50": 382.97,
+          "p95": 430.61,
+          "early": 6
+        },
+        "mic_stoy_room": {
+          "targets": 11,
+          "rest": 0,
+          "correct": 3,
+          "false": 0,
+          "p50": 385.5,
+          "p95": 437.31,
+          "early": 3
+        },
+        "mic_stoy_single": {
+          "targets": 11,
+          "rest": 0,
+          "correct": 6,
+          "false": 0,
+          "p50": 404.97,
+          "p95": 487.09,
+          "early": 5
+        },
+        "mic_word": {
+          "targets": 0,
+          "rest": 510,
+          "correct": 0,
+          "false": 0,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        },
+        "tts_other": {
+          "targets": 0,
+          "rest": 87,
+          "correct": 0,
+          "false": 4,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        },
+        "tts_stop": {
+          "targets": 24,
+          "rest": 0,
+          "correct": 0,
+          "false": 0,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        },
+        "tts_stoy": {
+          "targets": 24,
+          "rest": 0,
+          "correct": 4,
+          "false": 0,
+          "p50": 360.0,
+          "p95": 406.2,
+          "early": 4
+        }
+      },
+      "cut": 3.1273,
+      "hold": 2
+    },
+    "pair": {
+      "targets": 92,
+      "rest": 1429,
+      "correct": 36,
+      "false": 2,
+      "p50": 384.22,
+      "p95": 558.31,
+      "early": 29,
+      "detail": {
+        "mic_ambient": {
+          "targets": 0,
+          "rest": 160,
+          "correct": 0,
+          "false": 0,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        },
+        "mic_command": {
+          "targets": 0,
+          "rest": 512,
+          "correct": 0,
+          "false": 1,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        },
+        "mic_far": {
+          "targets": 0,
+          "rest": 90,
+          "correct": 0,
+          "false": 0,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        },
+        "mic_sentence": {
+          "targets": 0,
+          "rest": 70,
+          "correct": 0,
+          "false": 0,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        },
+        "mic_stoy_drift": {
+          "targets": 11,
+          "rest": 0,
+          "correct": 5,
+          "false": 0,
+          "p50": 409.94,
+          "p95": 542.69,
+          "early": 3
+        },
+        "mic_stoy_dry": {
+          "targets": 11,
+          "rest": 0,
+          "correct": 9,
+          "false": 0,
+          "p50": 415.94,
+          "p95": 554.57,
+          "early": 6
+        },
+        "mic_stoy_room": {
+          "targets": 11,
+          "rest": 0,
+          "correct": 6,
+          "false": 0,
+          "p50": 392.47,
+          "p95": 543.28,
+          "early": 5
+        },
+        "mic_stoy_single": {
+          "targets": 11,
+          "rest": 0,
+          "correct": 8,
+          "false": 0,
+          "p50": 363.34,
+          "p95": 481.43,
+          "early": 7
+        },
+        "mic_word": {
+          "targets": 0,
+          "rest": 510,
+          "correct": 0,
+          "false": 0,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        },
+        "tts_other": {
+          "targets": 0,
+          "rest": 87,
+          "correct": 0,
+          "false": 1,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        },
+        "tts_stop": {
+          "targets": 24,
+          "rest": 0,
+          "correct": 0,
+          "false": 0,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        },
+        "tts_stoy": {
+          "targets": 24,
+          "rest": 0,
+          "correct": 8,
+          "false": 0,
+          "p50": 346.0,
+          "p95": 411.9,
+          "early": 8
+        }
+      },
+      "cut": 2.6,
+      "hold": 2
+    },
+    "ru-frames-adam-1173": {
+      "targets": 92,
+      "rest": 1429,
+      "correct": 23,
+      "false": 5,
+      "p50": 383.0,
+      "p95": 495.59,
+      "early": 21,
+      "detail": {
+        "mic_ambient": {
+          "targets": 0,
+          "rest": 160,
+          "correct": 0,
+          "false": 0,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        },
+        "mic_command": {
+          "targets": 0,
+          "rest": 512,
+          "correct": 0,
+          "false": 1,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        },
+        "mic_far": {
+          "targets": 0,
+          "rest": 90,
+          "correct": 0,
+          "false": 0,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        },
+        "mic_sentence": {
+          "targets": 0,
+          "rest": 70,
+          "correct": 0,
+          "false": 0,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        },
+        "mic_stoy_drift": {
+          "targets": 11,
+          "rest": 0,
+          "correct": 4,
+          "false": 0,
+          "p50": 380.47,
+          "p95": 499.61,
+          "early": 3
+        },
+        "mic_stoy_dry": {
+          "targets": 11,
+          "rest": 0,
+          "correct": 6,
+          "false": 0,
+          "p50": 382.97,
+          "p95": 430.61,
+          "early": 6
+        },
+        "mic_stoy_room": {
+          "targets": 11,
+          "rest": 0,
+          "correct": 3,
+          "false": 0,
+          "p50": 385.5,
+          "p95": 437.31,
+          "early": 3
+        },
+        "mic_stoy_single": {
+          "targets": 11,
+          "rest": 0,
+          "correct": 6,
+          "false": 0,
+          "p50": 404.97,
+          "p95": 487.09,
+          "early": 5
+        },
+        "mic_word": {
+          "targets": 0,
+          "rest": 510,
+          "correct": 0,
+          "false": 0,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        },
+        "tts_other": {
+          "targets": 0,
+          "rest": 87,
+          "correct": 0,
+          "false": 4,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        },
+        "tts_stop": {
+          "targets": 24,
+          "rest": 0,
+          "correct": 0,
+          "false": 0,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        },
+        "tts_stoy": {
+          "targets": 24,
+          "rest": 0,
+          "correct": 4,
+          "false": 0,
+          "p50": 360.0,
+          "p95": 406.2,
+          "early": 4
+        }
+      },
+      "cut": 3.1273,
+      "hold": 2
+    },
+    "ru-peak-adam-1173": {
+      "targets": 92,
+      "rest": 1429,
+      "correct": 28,
+      "false": 3,
+      "p50": 332.91,
+      "p95": 468.64,
+      "early": 24,
+      "detail": {
+        "mic_ambient": {
+          "targets": 0,
+          "rest": 160,
+          "correct": 0,
+          "false": 0,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        },
+        "mic_command": {
+          "targets": 0,
+          "rest": 512,
+          "correct": 0,
+          "false": 1,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        },
+        "mic_far": {
+          "targets": 0,
+          "rest": 90,
+          "correct": 0,
+          "false": 0,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        },
+        "mic_sentence": {
+          "targets": 0,
+          "rest": 70,
+          "correct": 0,
+          "false": 0,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        },
+        "mic_stoy_drift": {
+          "targets": 11,
+          "rest": 0,
+          "correct": 4,
+          "false": 0,
+          "p50": 331.59,
+          "p95": 430.0,
+          "early": 4
+        },
+        "mic_stoy_dry": {
+          "targets": 11,
+          "rest": 0,
+          "correct": 7,
+          "false": 0,
+          "p50": 339.38,
+          "p95": 464.82,
+          "early": 5
+        },
+        "mic_stoy_room": {
+          "targets": 11,
+          "rest": 0,
+          "correct": 6,
+          "false": 0,
+          "p50": 340.81,
+          "p95": 428.67,
+          "early": 6
+        },
+        "mic_stoy_single": {
+          "targets": 11,
+          "rest": 0,
+          "correct": 6,
+          "false": 0,
+          "p50": 330.28,
+          "p95": 498.78,
+          "early": 4
+        },
+        "mic_word": {
+          "targets": 0,
+          "rest": 510,
+          "correct": 0,
+          "false": 1,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        },
+        "tts_other": {
+          "targets": 0,
+          "rest": 87,
+          "correct": 0,
+          "false": 1,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        },
+        "tts_stop": {
+          "targets": 24,
+          "rest": 0,
+          "correct": 0,
+          "false": 0,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        },
+        "tts_stoy": {
+          "targets": 24,
+          "rest": 0,
+          "correct": 5,
+          "false": 0,
+          "p50": 318.0,
+          "p95": 377.6,
+          "early": 5
+        }
+      },
+      "cut": 4.0582,
+      "hold": 1
+    },
+    "ru-frames-row-1173": {
+      "targets": 92,
+      "rest": 1429,
+      "correct": 12,
+      "false": 2,
+      "p50": 374.5,
+      "p95": 486.92,
+      "early": 9,
+      "detail": {
+        "mic_ambient": {
+          "targets": 0,
+          "rest": 160,
+          "correct": 0,
+          "false": 0,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        },
+        "mic_command": {
+          "targets": 0,
+          "rest": 512,
+          "correct": 0,
+          "false": 1,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        },
+        "mic_far": {
+          "targets": 0,
+          "rest": 90,
+          "correct": 0,
+          "false": 0,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        },
+        "mic_sentence": {
+          "targets": 0,
+          "rest": 70,
+          "correct": 0,
+          "false": 0,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        },
+        "mic_stoy_drift": {
+          "targets": 11,
+          "rest": 0,
+          "correct": 2,
+          "false": 0,
+          "p50": 363.59,
+          "p95": 381.06,
+          "early": 2
+        },
+        "mic_stoy_dry": {
+          "targets": 11,
+          "rest": 0,
+          "correct": 3,
+          "false": 0,
+          "p50": 403.38,
+          "p95": 489.89,
+          "early": 2
+        },
+        "mic_stoy_room": {
+          "targets": 11,
+          "rest": 0,
+          "correct": 1,
+          "false": 0,
+          "p50": 475.06,
+          "p95": 475.06,
+          "early": 0
+        },
+        "mic_stoy_single": {
+          "targets": 11,
+          "rest": 0,
+          "correct": 3,
+          "false": 0,
+          "p50": 385.44,
+          "p95": 467.51,
+          "early": 2
+        },
+        "mic_word": {
+          "targets": 0,
+          "rest": 510,
+          "correct": 0,
+          "false": 0,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        },
+        "tts_other": {
+          "targets": 0,
+          "rest": 87,
+          "correct": 0,
+          "false": 1,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        },
+        "tts_stop": {
+          "targets": 24,
+          "rest": 0,
+          "correct": 0,
+          "false": 0,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        },
+        "tts_stoy": {
+          "targets": 24,
+          "rest": 0,
+          "correct": 3,
+          "false": 0,
+          "p50": 362.0,
+          "p95": 365.6,
+          "early": 3
+        }
+      },
+      "cut": 4.4956,
+      "hold": 2
+    },
+    "ru-peak-row-1173": {
+      "targets": 92,
+      "rest": 1429,
+      "correct": 44,
+      "false": 3,
+      "p50": 337.0,
+      "p95": 502.72,
+      "early": 39,
+      "detail": {
+        "mic_ambient": {
+          "targets": 0,
+          "rest": 160,
+          "correct": 0,
+          "false": 0,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        },
+        "mic_command": {
+          "targets": 0,
+          "rest": 512,
+          "correct": 0,
+          "false": 1,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        },
+        "mic_far": {
+          "targets": 0,
+          "rest": 90,
+          "correct": 0,
+          "false": 0,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        },
+        "mic_sentence": {
+          "targets": 0,
+          "rest": 70,
+          "correct": 0,
+          "false": 0,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        },
+        "mic_stoy_drift": {
+          "targets": 11,
+          "rest": 0,
+          "correct": 6,
+          "false": 0,
+          "p50": 359.78,
+          "p95": 435.44,
+          "early": 6
+        },
+        "mic_stoy_dry": {
+          "targets": 11,
+          "rest": 0,
+          "correct": 8,
+          "false": 0,
+          "p50": 377.66,
+          "p95": 521.33,
+          "early": 6
+        },
+        "mic_stoy_room": {
+          "targets": 11,
+          "rest": 0,
+          "correct": 6,
+          "false": 0,
+          "p50": 340.81,
+          "p95": 428.67,
+          "early": 6
+        },
+        "mic_stoy_single": {
+          "targets": 11,
+          "rest": 0,
+          "correct": 9,
+          "false": 0,
+          "p50": 353.44,
+          "p95": 553.55,
+          "early": 6
+        },
+        "mic_word": {
+          "targets": 0,
+          "rest": 510,
+          "correct": 0,
+          "false": 1,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        },
+        "tts_other": {
+          "targets": 0,
+          "rest": 87,
+          "correct": 0,
+          "false": 1,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        },
+        "tts_stop": {
+          "targets": 24,
+          "rest": 0,
+          "correct": 0,
+          "false": 0,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        },
+        "tts_stoy": {
+          "targets": 24,
+          "rest": 0,
+          "correct": 15,
+          "false": 0,
+          "p50": 330.0,
+          "p95": 356.0,
+          "early": 15
+        }
+      },
+      "cut": 3.8798,
+      "hold": 1
+    },
+    "mixed-frames-adam-1173": {
+      "targets": 92,
+      "rest": 1429,
+      "correct": 30,
+      "false": 2,
+      "p50": 391.0,
+      "p95": 550.42,
+      "early": 24,
+      "detail": {
+        "mic_ambient": {
+          "targets": 0,
+          "rest": 160,
+          "correct": 0,
+          "false": 0,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        },
+        "mic_command": {
+          "targets": 0,
+          "rest": 512,
+          "correct": 0,
+          "false": 0,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        },
+        "mic_far": {
+          "targets": 0,
+          "rest": 90,
+          "correct": 0,
+          "false": 0,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        },
+        "mic_sentence": {
+          "targets": 0,
+          "rest": 70,
+          "correct": 0,
+          "false": 0,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        },
+        "mic_stoy_drift": {
+          "targets": 11,
+          "rest": 0,
+          "correct": 2,
+          "false": 0,
+          "p50": 292.38,
+          "p95": 332.14,
+          "early": 2
+        },
+        "mic_stoy_dry": {
+          "targets": 11,
+          "rest": 0,
+          "correct": 8,
+          "false": 0,
+          "p50": 409.66,
+          "p95": 557.6,
+          "early": 5
+        },
+        "mic_stoy_room": {
+          "targets": 11,
+          "rest": 0,
+          "correct": 5,
+          "false": 0,
+          "p50": 417.5,
+          "p95": 556.36,
+          "early": 3
+        },
+        "mic_stoy_single": {
+          "targets": 11,
+          "rest": 0,
+          "correct": 5,
+          "false": 0,
+          "p50": 287.44,
+          "p95": 449.55,
+          "early": 4
+        },
+        "mic_word": {
+          "targets": 0,
+          "rest": 510,
+          "correct": 0,
+          "false": 1,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        },
+        "tts_other": {
+          "targets": 0,
+          "rest": 87,
+          "correct": 0,
+          "false": 1,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        },
+        "tts_stop": {
+          "targets": 24,
+          "rest": 0,
+          "correct": 4,
+          "false": 0,
+          "p50": 390.0,
+          "p95": 405.1,
+          "early": 4
+        },
+        "tts_stoy": {
+          "targets": 24,
+          "rest": 0,
+          "correct": 6,
+          "false": 0,
+          "p50": 401.0,
+          "p95": 413.0,
+          "early": 6
+        }
+      },
+      "cut": 3.0966,
+      "hold": 2
+    },
+    "mixed-peak-adam-1173": {
+      "targets": 92,
+      "rest": 1429,
+      "correct": 34,
+      "false": 2,
+      "p50": 371.0,
+      "p95": 532.27,
+      "early": 29,
+      "detail": {
+        "mic_ambient": {
+          "targets": 0,
+          "rest": 160,
+          "correct": 0,
+          "false": 0,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        },
+        "mic_command": {
+          "targets": 0,
+          "rest": 512,
+          "correct": 0,
+          "false": 1,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        },
+        "mic_far": {
+          "targets": 0,
+          "rest": 90,
+          "correct": 0,
+          "false": 0,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        },
+        "mic_sentence": {
+          "targets": 0,
+          "rest": 70,
+          "correct": 0,
+          "false": 0,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        },
+        "mic_stoy_drift": {
+          "targets": 11,
+          "rest": 0,
+          "correct": 2,
+          "false": 0,
+          "p50": 393.06,
+          "p95": 437.05,
+          "early": 2
+        },
+        "mic_stoy_dry": {
+          "targets": 11,
+          "rest": 0,
+          "correct": 8,
+          "false": 0,
+          "p50": 425.66,
+          "p95": 540.6,
+          "early": 5
+        },
+        "mic_stoy_room": {
+          "targets": 11,
+          "rest": 0,
+          "correct": 2,
+          "false": 0,
+          "p50": 437.25,
+          "p95": 500.08,
+          "early": 1
+        },
+        "mic_stoy_single": {
+          "targets": 11,
+          "rest": 0,
+          "correct": 3,
+          "false": 0,
+          "p50": 307.12,
+          "p95": 527.06,
+          "early": 2
+        },
+        "mic_word": {
+          "targets": 0,
+          "rest": 510,
+          "correct": 0,
+          "false": 0,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        },
+        "tts_other": {
+          "targets": 0,
+          "rest": 87,
+          "correct": 0,
+          "false": 1,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        },
+        "tts_stop": {
+          "targets": 24,
+          "rest": 0,
+          "correct": 14,
+          "false": 0,
+          "p50": 376.0,
+          "p95": 384.7,
+          "early": 14
+        },
+        "tts_stoy": {
+          "targets": 24,
+          "rest": 0,
+          "correct": 5,
+          "false": 0,
+          "p50": 360.0,
+          "p95": 373.2,
+          "early": 5
+        }
+      },
+      "cut": 2.6,
+      "hold": 3
+    },
+    "mixed-frames-row-1173": {
+      "targets": 92,
+      "rest": 1429,
+      "correct": 11,
+      "false": 0,
+      "p50": 378.0,
+      "p95": 539.12,
+      "early": 8,
+      "detail": {
+        "mic_ambient": {
+          "targets": 0,
+          "rest": 160,
+          "correct": 0,
+          "false": 0,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        },
+        "mic_command": {
+          "targets": 0,
+          "rest": 512,
+          "correct": 0,
+          "false": 0,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        },
+        "mic_far": {
+          "targets": 0,
+          "rest": 90,
+          "correct": 0,
+          "false": 0,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        },
+        "mic_sentence": {
+          "targets": 0,
+          "rest": 70,
+          "correct": 0,
+          "false": 0,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        },
+        "mic_stoy_drift": {
+          "targets": 11,
+          "rest": 0,
+          "correct": 1,
+          "false": 0,
+          "p50": 344.19,
+          "p95": 344.19,
+          "early": 1
+        },
+        "mic_stoy_dry": {
+          "targets": 11,
+          "rest": 0,
+          "correct": 4,
+          "false": 0,
+          "p50": 489.72,
+          "p95": 544.46,
+          "early": 2
+        },
+        "mic_stoy_room": {
+          "targets": 11,
+          "rest": 0,
+          "correct": 1,
+          "false": 0,
+          "p50": 475.06,
+          "p95": 475.06,
+          "early": 0
+        },
+        "mic_stoy_single": {
+          "targets": 11,
+          "rest": 0,
+          "correct": 1,
+          "false": 0,
+          "p50": 330.25,
+          "p95": 330.25,
+          "early": 1
+        },
+        "mic_word": {
+          "targets": 0,
+          "rest": 510,
+          "correct": 0,
+          "false": 0,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        },
+        "tts_other": {
+          "targets": 0,
+          "rest": 87,
+          "correct": 0,
+          "false": 0,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        },
+        "tts_stop": {
+          "targets": 24,
+          "rest": 0,
+          "correct": 4,
+          "false": 0,
+          "p50": 364.0,
+          "p95": 377.4,
+          "early": 4
+        },
+        "tts_stoy": {
+          "targets": 24,
+          "rest": 0,
+          "correct": 0,
+          "false": 0,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        }
+      },
+      "cut": 3.7877,
+      "hold": 2
+    },
+    "mixed-peak-row-1173": {
+      "targets": 92,
+      "rest": 1429,
+      "correct": 15,
+      "false": 2,
+      "p50": 380.0,
+      "p95": 579.82,
+      "early": 10,
+      "detail": {
+        "mic_ambient": {
+          "targets": 0,
+          "rest": 160,
+          "correct": 0,
+          "false": 0,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        },
+        "mic_command": {
+          "targets": 0,
+          "rest": 512,
+          "correct": 0,
+          "false": 1,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        },
+        "mic_far": {
+          "targets": 0,
+          "rest": 90,
+          "correct": 0,
+          "false": 0,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        },
+        "mic_sentence": {
+          "targets": 0,
+          "rest": 70,
+          "correct": 0,
+          "false": 0,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        },
+        "mic_stoy_drift": {
+          "targets": 11,
+          "rest": 0,
+          "correct": 1,
+          "false": 0,
+          "p50": 376.19,
+          "p95": 376.19,
+          "early": 1
+        },
+        "mic_stoy_dry": {
+          "targets": 11,
+          "rest": 0,
+          "correct": 5,
+          "false": 0,
+          "p50": 531.5,
+          "p95": 581.6,
+          "early": 1
+        },
+        "mic_stoy_room": {
+          "targets": 11,
+          "rest": 0,
+          "correct": 1,
+          "false": 0,
+          "p50": 507.06,
+          "p95": 507.06,
+          "early": 0
+        },
+        "mic_stoy_single": {
+          "targets": 11,
+          "rest": 0,
+          "correct": 1,
+          "false": 0,
+          "p50": 362.25,
+          "p95": 362.25,
+          "early": 1
+        },
+        "mic_word": {
+          "targets": 0,
+          "rest": 510,
+          "correct": 0,
+          "false": 0,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        },
+        "tts_other": {
+          "targets": 0,
+          "rest": 87,
+          "correct": 0,
+          "false": 1,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        },
+        "tts_stop": {
+          "targets": 24,
+          "rest": 0,
+          "correct": 7,
+          "false": 0,
+          "p50": 368.0,
+          "p95": 382.8,
+          "early": 7
+        },
+        "tts_stoy": {
+          "targets": 24,
+          "rest": 0,
+          "correct": 0,
+          "false": 0,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        }
+      },
+      "cut": 2.6,
+      "hold": 3
+    }
+  },
+  "golos": {
+    "single": {
+      "targets": 20,
+      "rest": 1896,
+      "correct": 1,
+      "false": 4,
+      "p50": null,
+      "p95": null,
+      "early": 0,
+      "detail": {
+        "background": {
+          "targets": 0,
+          "rest": 1862,
+          "correct": 0,
+          "false": 4,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        },
+        "other_cancel": {
+          "targets": 0,
+          "rest": 34,
+          "correct": 0,
+          "false": 0,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        },
+        "target": {
+          "targets": 20,
+          "rest": 0,
+          "correct": 1,
+          "false": 0,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        }
+      },
+      "cut": 3.1273,
+      "hold": 2
+    },
+    "pair": {
+      "targets": 20,
+      "rest": 1896,
+      "correct": 0,
+      "false": 1,
+      "p50": null,
+      "p95": null,
+      "early": 0,
+      "detail": {
+        "background": {
+          "targets": 0,
+          "rest": 1862,
+          "correct": 0,
+          "false": 1,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        },
+        "other_cancel": {
+          "targets": 0,
+          "rest": 34,
+          "correct": 0,
+          "false": 0,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        },
+        "target": {
+          "targets": 20,
+          "rest": 0,
+          "correct": 0,
+          "false": 0,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        }
+      },
+      "cut": 2.6,
+      "hold": 2
+    },
+    "ru-frames-adam-1173": {
+      "targets": 20,
+      "rest": 1896,
+      "correct": 1,
+      "false": 4,
+      "p50": null,
+      "p95": null,
+      "early": 0,
+      "detail": {
+        "background": {
+          "targets": 0,
+          "rest": 1862,
+          "correct": 0,
+          "false": 4,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        },
+        "other_cancel": {
+          "targets": 0,
+          "rest": 34,
+          "correct": 0,
+          "false": 0,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        },
+        "target": {
+          "targets": 20,
+          "rest": 0,
+          "correct": 1,
+          "false": 0,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        }
+      },
+      "cut": 3.1273,
+      "hold": 2
+    },
+    "ru-peak-adam-1173": {
+      "targets": 20,
+      "rest": 1896,
+      "correct": 0,
+      "false": 7,
+      "p50": null,
+      "p95": null,
+      "early": 0,
+      "detail": {
+        "background": {
+          "targets": 0,
+          "rest": 1862,
+          "correct": 0,
+          "false": 7,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        },
+        "other_cancel": {
+          "targets": 0,
+          "rest": 34,
+          "correct": 0,
+          "false": 0,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        },
+        "target": {
+          "targets": 20,
+          "rest": 0,
+          "correct": 0,
+          "false": 0,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        }
+      },
+      "cut": 4.0582,
+      "hold": 1
+    },
+    "ru-frames-row-1173": {
+      "targets": 20,
+      "rest": 1896,
+      "correct": 0,
+      "false": 1,
+      "p50": null,
+      "p95": null,
+      "early": 0,
+      "detail": {
+        "background": {
+          "targets": 0,
+          "rest": 1862,
+          "correct": 0,
+          "false": 1,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        },
+        "other_cancel": {
+          "targets": 0,
+          "rest": 34,
+          "correct": 0,
+          "false": 0,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        },
+        "target": {
+          "targets": 20,
+          "rest": 0,
+          "correct": 0,
+          "false": 0,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        }
+      },
+      "cut": 4.4956,
+      "hold": 2
+    },
+    "ru-peak-row-1173": {
+      "targets": 20,
+      "rest": 1896,
+      "correct": 2,
+      "false": 11,
+      "p50": null,
+      "p95": null,
+      "early": 0,
+      "detail": {
+        "background": {
+          "targets": 0,
+          "rest": 1862,
+          "correct": 0,
+          "false": 11,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        },
+        "other_cancel": {
+          "targets": 0,
+          "rest": 34,
+          "correct": 0,
+          "false": 0,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        },
+        "target": {
+          "targets": 20,
+          "rest": 0,
+          "correct": 2,
+          "false": 0,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        }
+      },
+      "cut": 3.8798,
+      "hold": 1
+    },
+    "mixed-frames-adam-1173": {
+      "targets": 20,
+      "rest": 1896,
+      "correct": 4,
+      "false": 2,
+      "p50": null,
+      "p95": null,
+      "early": 0,
+      "detail": {
+        "background": {
+          "targets": 0,
+          "rest": 1862,
+          "correct": 0,
+          "false": 2,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        },
+        "other_cancel": {
+          "targets": 0,
+          "rest": 34,
+          "correct": 0,
+          "false": 0,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        },
+        "target": {
+          "targets": 20,
+          "rest": 0,
+          "correct": 4,
+          "false": 0,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        }
+      },
+      "cut": 3.0966,
+      "hold": 2
+    },
+    "mixed-peak-adam-1173": {
+      "targets": 20,
+      "rest": 1896,
+      "correct": 2,
+      "false": 2,
+      "p50": null,
+      "p95": null,
+      "early": 0,
+      "detail": {
+        "background": {
+          "targets": 0,
+          "rest": 1862,
+          "correct": 0,
+          "false": 2,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        },
+        "other_cancel": {
+          "targets": 0,
+          "rest": 34,
+          "correct": 0,
+          "false": 0,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        },
+        "target": {
+          "targets": 20,
+          "rest": 0,
+          "correct": 2,
+          "false": 0,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        }
+      },
+      "cut": 2.6,
+      "hold": 3
+    },
+    "mixed-frames-row-1173": {
+      "targets": 20,
+      "rest": 1896,
+      "correct": 2,
+      "false": 3,
+      "p50": null,
+      "p95": null,
+      "early": 0,
+      "detail": {
+        "background": {
+          "targets": 0,
+          "rest": 1862,
+          "correct": 0,
+          "false": 3,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        },
+        "other_cancel": {
+          "targets": 0,
+          "rest": 34,
+          "correct": 0,
+          "false": 0,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        },
+        "target": {
+          "targets": 20,
+          "rest": 0,
+          "correct": 2,
+          "false": 0,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        }
+      },
+      "cut": 3.7877,
+      "hold": 2
+    },
+    "mixed-peak-row-1173": {
+      "targets": 20,
+      "rest": 1896,
+      "correct": 0,
+      "false": 1,
+      "p50": null,
+      "p95": null,
+      "early": 0,
+      "detail": {
+        "background": {
+          "targets": 0,
+          "rest": 1862,
+          "correct": 0,
+          "false": 1,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        },
+        "other_cancel": {
+          "targets": 0,
+          "rest": 34,
+          "correct": 0,
+          "false": 0,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        },
+        "target": {
+          "targets": 20,
+          "rest": 0,
+          "correct": 0,
+          "false": 0,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        }
+      },
+      "cut": 2.6,
+      "hold": 3
+    }
+  },
+  "gtts": {
+    "single": {
+      "targets": 10,
+      "rest": 40,
+      "correct": 1,
+      "false": 0,
+      "p50": 314.0,
+      "p95": 314.0,
+      "early": 1,
+      "detail": {
+        "gtts_\u0432\u043a\u043b\u044e\u0447\u0438": {
+          "targets": 0,
+          "rest": 10,
+          "correct": 0,
+          "false": 0,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        },
+        "gtts_\u0434\u0430\u043b\u0435\u0435": {
+          "targets": 0,
+          "rest": 10,
+          "correct": 0,
+          "false": 0,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        },
+        "gtts_\u043d\u0430\u0437\u0430\u0434": {
+          "targets": 0,
+          "rest": 10,
+          "correct": 0,
+          "false": 0,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        },
+        "gtts_\u043f\u0430\u0443\u0437\u0430": {
+          "targets": 0,
+          "rest": 10,
+          "correct": 0,
+          "false": 0,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        },
+        "gtts_\u0441\u0442\u043e\u043f": {
+          "targets": 10,
+          "rest": 0,
+          "correct": 1,
+          "false": 0,
+          "p50": 314.0,
+          "p95": 314.0,
+          "early": 1
+        }
+      },
+      "cut": 3.1273,
+      "hold": 2
+    },
+    "pair": {
+      "targets": 10,
+      "rest": 40,
+      "correct": 1,
+      "false": 0,
+      "p50": 282.0,
+      "p95": 282.0,
+      "early": 1,
+      "detail": {
+        "gtts_\u0432\u043a\u043b\u044e\u0447\u0438": {
+          "targets": 0,
+          "rest": 10,
+          "correct": 0,
+          "false": 0,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        },
+        "gtts_\u0434\u0430\u043b\u0435\u0435": {
+          "targets": 0,
+          "rest": 10,
+          "correct": 0,
+          "false": 0,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        },
+        "gtts_\u043d\u0430\u0437\u0430\u0434": {
+          "targets": 0,
+          "rest": 10,
+          "correct": 0,
+          "false": 0,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        },
+        "gtts_\u043f\u0430\u0443\u0437\u0430": {
+          "targets": 0,
+          "rest": 10,
+          "correct": 0,
+          "false": 0,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        },
+        "gtts_\u0441\u0442\u043e\u043f": {
+          "targets": 10,
+          "rest": 0,
+          "correct": 1,
+          "false": 0,
+          "p50": 282.0,
+          "p95": 282.0,
+          "early": 1
+        }
+      },
+      "cut": 2.6,
+      "hold": 2
+    },
+    "ru-frames-adam-1173": {
+      "targets": 10,
+      "rest": 40,
+      "correct": 1,
+      "false": 0,
+      "p50": 314.0,
+      "p95": 314.0,
+      "early": 1,
+      "detail": {
+        "gtts_\u0432\u043a\u043b\u044e\u0447\u0438": {
+          "targets": 0,
+          "rest": 10,
+          "correct": 0,
+          "false": 0,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        },
+        "gtts_\u0434\u0430\u043b\u0435\u0435": {
+          "targets": 0,
+          "rest": 10,
+          "correct": 0,
+          "false": 0,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        },
+        "gtts_\u043d\u0430\u0437\u0430\u0434": {
+          "targets": 0,
+          "rest": 10,
+          "correct": 0,
+          "false": 0,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        },
+        "gtts_\u043f\u0430\u0443\u0437\u0430": {
+          "targets": 0,
+          "rest": 10,
+          "correct": 0,
+          "false": 0,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        },
+        "gtts_\u0441\u0442\u043e\u043f": {
+          "targets": 10,
+          "rest": 0,
+          "correct": 1,
+          "false": 0,
+          "p50": 314.0,
+          "p95": 314.0,
+          "early": 1
+        }
+      },
+      "cut": 3.1273,
+      "hold": 2
+    },
+    "ru-peak-adam-1173": {
+      "targets": 10,
+      "rest": 40,
+      "correct": 1,
+      "false": 0,
+      "p50": 314.0,
+      "p95": 314.0,
+      "early": 1,
+      "detail": {
+        "gtts_\u0432\u043a\u043b\u044e\u0447\u0438": {
+          "targets": 0,
+          "rest": 10,
+          "correct": 0,
+          "false": 0,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        },
+        "gtts_\u0434\u0430\u043b\u0435\u0435": {
+          "targets": 0,
+          "rest": 10,
+          "correct": 0,
+          "false": 0,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        },
+        "gtts_\u043d\u0430\u0437\u0430\u0434": {
+          "targets": 0,
+          "rest": 10,
+          "correct": 0,
+          "false": 0,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        },
+        "gtts_\u043f\u0430\u0443\u0437\u0430": {
+          "targets": 0,
+          "rest": 10,
+          "correct": 0,
+          "false": 0,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        },
+        "gtts_\u0441\u0442\u043e\u043f": {
+          "targets": 10,
+          "rest": 0,
+          "correct": 1,
+          "false": 0,
+          "p50": 314.0,
+          "p95": 314.0,
+          "early": 1
+        }
+      },
+      "cut": 4.0582,
+      "hold": 1
+    },
+    "ru-frames-row-1173": {
+      "targets": 10,
+      "rest": 40,
+      "correct": 0,
+      "false": 0,
+      "p50": null,
+      "p95": null,
+      "early": 0,
+      "detail": {
+        "gtts_\u0432\u043a\u043b\u044e\u0447\u0438": {
+          "targets": 0,
+          "rest": 10,
+          "correct": 0,
+          "false": 0,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        },
+        "gtts_\u0434\u0430\u043b\u0435\u0435": {
+          "targets": 0,
+          "rest": 10,
+          "correct": 0,
+          "false": 0,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        },
+        "gtts_\u043d\u0430\u0437\u0430\u0434": {
+          "targets": 0,
+          "rest": 10,
+          "correct": 0,
+          "false": 0,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        },
+        "gtts_\u043f\u0430\u0443\u0437\u0430": {
+          "targets": 0,
+          "rest": 10,
+          "correct": 0,
+          "false": 0,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        },
+        "gtts_\u0441\u0442\u043e\u043f": {
+          "targets": 10,
+          "rest": 0,
+          "correct": 0,
+          "false": 0,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        }
+      },
+      "cut": 4.4956,
+      "hold": 2
+    },
+    "ru-peak-row-1173": {
+      "targets": 10,
+      "rest": 40,
+      "correct": 6,
+      "false": 0,
+      "p50": 302.0,
+      "p95": 314.0,
+      "early": 6,
+      "detail": {
+        "gtts_\u0432\u043a\u043b\u044e\u0447\u0438": {
+          "targets": 0,
+          "rest": 10,
+          "correct": 0,
+          "false": 0,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        },
+        "gtts_\u0434\u0430\u043b\u0435\u0435": {
+          "targets": 0,
+          "rest": 10,
+          "correct": 0,
+          "false": 0,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        },
+        "gtts_\u043d\u0430\u0437\u0430\u0434": {
+          "targets": 0,
+          "rest": 10,
+          "correct": 0,
+          "false": 0,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        },
+        "gtts_\u043f\u0430\u0443\u0437\u0430": {
+          "targets": 0,
+          "rest": 10,
+          "correct": 0,
+          "false": 0,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        },
+        "gtts_\u0441\u0442\u043e\u043f": {
+          "targets": 10,
+          "rest": 0,
+          "correct": 6,
+          "false": 0,
+          "p50": 302.0,
+          "p95": 314.0,
+          "early": 6
+        }
+      },
+      "cut": 3.8798,
+      "hold": 1
+    },
+    "mixed-frames-adam-1173": {
+      "targets": 10,
+      "rest": 40,
+      "correct": 1,
+      "false": 0,
+      "p50": 314.0,
+      "p95": 314.0,
+      "early": 1,
+      "detail": {
+        "gtts_\u0432\u043a\u043b\u044e\u0447\u0438": {
+          "targets": 0,
+          "rest": 10,
+          "correct": 0,
+          "false": 0,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        },
+        "gtts_\u0434\u0430\u043b\u0435\u0435": {
+          "targets": 0,
+          "rest": 10,
+          "correct": 0,
+          "false": 0,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        },
+        "gtts_\u043d\u0430\u0437\u0430\u0434": {
+          "targets": 0,
+          "rest": 10,
+          "correct": 0,
+          "false": 0,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        },
+        "gtts_\u043f\u0430\u0443\u0437\u0430": {
+          "targets": 0,
+          "rest": 10,
+          "correct": 0,
+          "false": 0,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        },
+        "gtts_\u0441\u0442\u043e\u043f": {
+          "targets": 10,
+          "rest": 0,
+          "correct": 1,
+          "false": 0,
+          "p50": 314.0,
+          "p95": 314.0,
+          "early": 1
+        }
+      },
+      "cut": 3.0966,
+      "hold": 2
+    },
+    "mixed-peak-adam-1173": {
+      "targets": 10,
+      "rest": 40,
+      "correct": 3,
+      "false": 0,
+      "p50": 334.0,
+      "p95": 344.8,
+      "early": 3,
+      "detail": {
+        "gtts_\u0432\u043a\u043b\u044e\u0447\u0438": {
+          "targets": 0,
+          "rest": 10,
+          "correct": 0,
+          "false": 0,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        },
+        "gtts_\u0434\u0430\u043b\u0435\u0435": {
+          "targets": 0,
+          "rest": 10,
+          "correct": 0,
+          "false": 0,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        },
+        "gtts_\u043d\u0430\u0437\u0430\u0434": {
+          "targets": 0,
+          "rest": 10,
+          "correct": 0,
+          "false": 0,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        },
+        "gtts_\u043f\u0430\u0443\u0437\u0430": {
+          "targets": 0,
+          "rest": 10,
+          "correct": 0,
+          "false": 0,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        },
+        "gtts_\u0441\u0442\u043e\u043f": {
+          "targets": 10,
+          "rest": 0,
+          "correct": 3,
+          "false": 0,
+          "p50": 334.0,
+          "p95": 344.8,
+          "early": 3
+        }
+      },
+      "cut": 2.6,
+      "hold": 3
+    },
+    "mixed-frames-row-1173": {
+      "targets": 10,
+      "rest": 40,
+      "correct": 0,
+      "false": 0,
+      "p50": null,
+      "p95": null,
+      "early": 0,
+      "detail": {
+        "gtts_\u0432\u043a\u043b\u044e\u0447\u0438": {
+          "targets": 0,
+          "rest": 10,
+          "correct": 0,
+          "false": 0,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        },
+        "gtts_\u0434\u0430\u043b\u0435\u0435": {
+          "targets": 0,
+          "rest": 10,
+          "correct": 0,
+          "false": 0,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        },
+        "gtts_\u043d\u0430\u0437\u0430\u0434": {
+          "targets": 0,
+          "rest": 10,
+          "correct": 0,
+          "false": 0,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        },
+        "gtts_\u043f\u0430\u0443\u0437\u0430": {
+          "targets": 0,
+          "rest": 10,
+          "correct": 0,
+          "false": 0,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        },
+        "gtts_\u0441\u0442\u043e\u043f": {
+          "targets": 10,
+          "rest": 0,
+          "correct": 0,
+          "false": 0,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        }
+      },
+      "cut": 3.7877,
+      "hold": 2
+    },
+    "mixed-peak-row-1173": {
+      "targets": 10,
+      "rest": 40,
+      "correct": 5,
+      "false": 0,
+      "p50": 346.0,
+      "p95": 362.0,
+      "early": 5,
+      "detail": {
+        "gtts_\u0432\u043a\u043b\u044e\u0447\u0438": {
+          "targets": 0,
+          "rest": 10,
+          "correct": 0,
+          "false": 0,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        },
+        "gtts_\u0434\u0430\u043b\u0435\u0435": {
+          "targets": 0,
+          "rest": 10,
+          "correct": 0,
+          "false": 0,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        },
+        "gtts_\u043d\u0430\u0437\u0430\u0434": {
+          "targets": 0,
+          "rest": 10,
+          "correct": 0,
+          "false": 0,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        },
+        "gtts_\u043f\u0430\u0443\u0437\u0430": {
+          "targets": 0,
+          "rest": 10,
+          "correct": 0,
+          "false": 0,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        },
+        "gtts_\u0441\u0442\u043e\u043f": {
+          "targets": 10,
+          "rest": 0,
+          "correct": 5,
+          "false": 0,
+          "p50": 346.0,
+          "p95": 362.0,
+          "early": 5
+        }
+      },
+      "cut": 2.6,
+      "hold": 3
+    }
+  },
+  "validation": {
+    "single": {
+      "targets": 0,
+      "rest": 933,
+      "correct": 0,
+      "false": 4,
+      "p50": null,
+      "p95": null,
+      "early": 0,
+      "detail": {
+        "background": {
+          "targets": 0,
+          "rest": 933,
+          "correct": 0,
+          "false": 4,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        }
+      },
+      "cut": 3.1273,
+      "hold": 2
+    },
+    "pair": {
+      "targets": 0,
+      "rest": 933,
+      "correct": 0,
+      "false": 2,
+      "p50": null,
+      "p95": null,
+      "early": 0,
+      "detail": {
+        "background": {
+          "targets": 0,
+          "rest": 933,
+          "correct": 0,
+          "false": 2,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        }
+      },
+      "cut": 2.6,
+      "hold": 2
+    },
+    "ru-frames-adam-1173": {
+      "targets": 0,
+      "rest": 933,
+      "correct": 0,
+      "false": 4,
+      "p50": null,
+      "p95": null,
+      "early": 0,
+      "detail": {
+        "background": {
+          "targets": 0,
+          "rest": 933,
+          "correct": 0,
+          "false": 4,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        }
+      },
+      "cut": 3.1273,
+      "hold": 2
+    },
+    "ru-peak-adam-1173": {
+      "targets": 0,
+      "rest": 933,
+      "correct": 0,
+      "false": 6,
+      "p50": null,
+      "p95": null,
+      "early": 0,
+      "detail": {
+        "background": {
+          "targets": 0,
+          "rest": 933,
+          "correct": 0,
+          "false": 6,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        }
+      },
+      "cut": 4.0582,
+      "hold": 1
+    },
+    "ru-frames-row-1173": {
+      "targets": 0,
+      "rest": 933,
+      "correct": 0,
+      "false": 1,
+      "p50": null,
+      "p95": null,
+      "early": 0,
+      "detail": {
+        "background": {
+          "targets": 0,
+          "rest": 933,
+          "correct": 0,
+          "false": 1,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        }
+      },
+      "cut": 4.4956,
+      "hold": 2
+    },
+    "ru-peak-row-1173": {
+      "targets": 0,
+      "rest": 933,
+      "correct": 0,
+      "false": 14,
+      "p50": null,
+      "p95": null,
+      "early": 0,
+      "detail": {
+        "background": {
+          "targets": 0,
+          "rest": 933,
+          "correct": 0,
+          "false": 14,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        }
+      },
+      "cut": 3.8798,
+      "hold": 1
+    },
+    "mixed-frames-adam-1173": {
+      "targets": 0,
+      "rest": 933,
+      "correct": 0,
+      "false": 2,
+      "p50": null,
+      "p95": null,
+      "early": 0,
+      "detail": {
+        "background": {
+          "targets": 0,
+          "rest": 933,
+          "correct": 0,
+          "false": 2,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        }
+      },
+      "cut": 3.0966,
+      "hold": 2
+    },
+    "mixed-peak-adam-1173": {
+      "targets": 0,
+      "rest": 933,
+      "correct": 0,
+      "false": 4,
+      "p50": null,
+      "p95": null,
+      "early": 0,
+      "detail": {
+        "background": {
+          "targets": 0,
+          "rest": 933,
+          "correct": 0,
+          "false": 4,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        }
+      },
+      "cut": 2.6,
+      "hold": 3
+    },
+    "mixed-frames-row-1173": {
+      "targets": 0,
+      "rest": 933,
+      "correct": 0,
+      "false": 2,
+      "p50": null,
+      "p95": null,
+      "early": 0,
+      "detail": {
+        "background": {
+          "targets": 0,
+          "rest": 933,
+          "correct": 0,
+          "false": 2,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        }
+      },
+      "cut": 3.7877,
+      "hold": 2
+    },
+    "mixed-peak-row-1173": {
+      "targets": 0,
+      "rest": 933,
+      "correct": 0,
+      "false": 2,
+      "p50": null,
+      "p95": null,
+      "early": 0,
+      "detail": {
+        "background": {
+          "targets": 0,
+          "rest": 933,
+          "correct": 0,
+          "false": 2,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        }
+      },
+      "cut": 2.6,
+      "hold": 3
+    }
+  },
+  "english": {
+    "single": {
+      "targets": 411,
+      "rest": 431,
+      "correct": 31,
+      "false": 5,
+      "p50": 390.0,
+      "p95": 571.0,
+      "early": 23,
+      "detail": {
+        "english_other": {
+          "targets": 0,
+          "rest": 431,
+          "correct": 0,
+          "false": 5,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        },
+        "english_stop": {
+          "targets": 411,
+          "rest": 0,
+          "correct": 31,
+          "false": 0,
+          "p50": 390.0,
+          "p95": 571.0,
+          "early": 23
+        }
+      },
+      "cut": 3.1273,
+      "hold": 2
+    },
+    "pair": {
+      "targets": 411,
+      "rest": 431,
+      "correct": 70,
+      "false": 1,
+      "p50": 406.0,
+      "p95": 677.2,
+      "early": 45,
+      "detail": {
+        "english_other": {
+          "targets": 0,
+          "rest": 431,
+          "correct": 0,
+          "false": 1,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        },
+        "english_stop": {
+          "targets": 411,
+          "rest": 0,
+          "correct": 70,
+          "false": 0,
+          "p50": 406.0,
+          "p95": 677.2,
+          "early": 45
+        }
+      },
+      "cut": 2.6,
+      "hold": 2
+    },
+    "ru-frames-adam-1173": {
+      "targets": 411,
+      "rest": 431,
+      "correct": 31,
+      "false": 5,
+      "p50": 390.0,
+      "p95": 571.0,
+      "early": 23,
+      "detail": {
+        "english_other": {
+          "targets": 0,
+          "rest": 431,
+          "correct": 0,
+          "false": 5,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        },
+        "english_stop": {
+          "targets": 411,
+          "rest": 0,
+          "correct": 31,
+          "false": 0,
+          "p50": 390.0,
+          "p95": 571.0,
+          "early": 23
+        }
+      },
+      "cut": 3.1273,
+      "hold": 2
+    },
+    "ru-peak-adam-1173": {
+      "targets": 411,
+      "rest": 431,
+      "correct": 34,
+      "false": 4,
+      "p50": 441.0,
+      "p95": 533.6,
+      "early": 18,
+      "detail": {
+        "english_other": {
+          "targets": 0,
+          "rest": 431,
+          "correct": 0,
+          "false": 4,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        },
+        "english_stop": {
+          "targets": 411,
+          "rest": 0,
+          "correct": 34,
+          "false": 0,
+          "p50": 441.0,
+          "p95": 533.6,
+          "early": 18
+        }
+      },
+      "cut": 4.0582,
+      "hold": 1
+    },
+    "ru-frames-row-1173": {
+      "targets": 411,
+      "rest": 431,
+      "correct": 36,
+      "false": 2,
+      "p50": 415.0,
+      "p95": 543.5,
+      "early": 23,
+      "detail": {
+        "english_other": {
+          "targets": 0,
+          "rest": 431,
+          "correct": 0,
+          "false": 2,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        },
+        "english_stop": {
+          "targets": 411,
+          "rest": 0,
+          "correct": 36,
+          "false": 0,
+          "p50": 415.0,
+          "p95": 543.5,
+          "early": 23
+        }
+      },
+      "cut": 4.4956,
+      "hold": 2
+    },
+    "ru-peak-row-1173": {
+      "targets": 411,
+      "rest": 431,
+      "correct": 69,
+      "false": 5,
+      "p50": 390.0,
+      "p95": 535.6,
+      "early": 53,
+      "detail": {
+        "english_other": {
+          "targets": 0,
+          "rest": 431,
+          "correct": 0,
+          "false": 5,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        },
+        "english_stop": {
+          "targets": 411,
+          "rest": 0,
+          "correct": 69,
+          "false": 0,
+          "p50": 390.0,
+          "p95": 535.6,
+          "early": 53
+        }
+      },
+      "cut": 3.8798,
+      "hold": 1
+    },
+    "mixed-frames-adam-1173": {
+      "targets": 411,
+      "rest": 431,
+      "correct": 230,
+      "false": 1,
+      "p50": 430.0,
+      "p95": 960.0,
+      "early": 136,
+      "detail": {
+        "english_other": {
+          "targets": 0,
+          "rest": 431,
+          "correct": 0,
+          "false": 1,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        },
+        "english_stop": {
+          "targets": 411,
+          "rest": 0,
+          "correct": 230,
+          "false": 0,
+          "p50": 430.0,
+          "p95": 960.0,
+          "early": 136
+        }
+      },
+      "cut": 3.0966,
+      "hold": 2
+    },
+    "mixed-peak-adam-1173": {
+      "targets": 411,
+      "rest": 431,
+      "correct": 326,
+      "false": 1,
+      "p50": 454.0,
+      "p95": 960.0,
+      "early": 160,
+      "detail": {
+        "english_other": {
+          "targets": 0,
+          "rest": 431,
+          "correct": 0,
+          "false": 1,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        },
+        "english_stop": {
+          "targets": 411,
+          "rest": 0,
+          "correct": 326,
+          "false": 0,
+          "p50": 454.0,
+          "p95": 960.0,
+          "early": 160
+        }
+      },
+      "cut": 2.6,
+      "hold": 3
+    },
+    "mixed-frames-row-1173": {
+      "targets": 411,
+      "rest": 431,
+      "correct": 162,
+      "false": 0,
+      "p50": 463.0,
+      "p95": 1023.0,
+      "early": 78,
+      "detail": {
+        "english_other": {
+          "targets": 0,
+          "rest": 431,
+          "correct": 0,
+          "false": 0,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        },
+        "english_stop": {
+          "targets": 411,
+          "rest": 0,
+          "correct": 162,
+          "false": 0,
+          "p50": 463.0,
+          "p95": 1023.0,
+          "early": 78
+        }
+      },
+      "cut": 3.7877,
+      "hold": 2
+    },
+    "mixed-peak-row-1173": {
+      "targets": 411,
+      "rest": 431,
+      "correct": 332,
+      "false": 1,
+      "p50": 441.0,
+      "p95": 945.4,
+      "early": 180,
+      "detail": {
+        "english_other": {
+          "targets": 0,
+          "rest": 431,
+          "correct": 0,
+          "false": 1,
+          "p50": null,
+          "p95": null,
+          "early": 0
+        },
+        "english_stop": {
+          "targets": 411,
+          "rest": 0,
+          "correct": 332,
+          "false": 0,
+          "p50": 441.0,
+          "p95": 945.4,
+          "early": 180
+        }
+      },
+      "cut": 2.6,
+      "hold": 3
+    }
+  }
+}

@@ -1,0 +1,372 @@
+{
+  "split": "test",
+  "speech": "T-One",
+  "short": false,
+  "timing": "packet clock at delivery, no CPU/wall delay, finish flush only at stream end",
+  "files": {
+    "commands.onnx": "20fb967d345e0deeff6ad137744acfb13abeb821d5f5f5e59e8f451d884ec2c0",
+    "tone.onnx": "b7e843dee0e656374e778171f9eaf0fbf2cc40c3226da45b903f81d5f17d4c59",
+    "vad.onnx": "a4a068cd6cf1ea8355b84327595838ca748ec29a25bc91fc82e6c299ccdc5808"
+  },
+  "synthetic_others_fired": {
+    "other": 3
+  },
+  "groups": {
+    "tts_stop": {
+      "n": 24,
+      "voices": 24,
+      "kws": {
+        "fires": 0
+      },
+      "decoder": {
+        "fires": 16,
+        "packet_ms_p10_p50_p90": [
+          597.0,
+          641.0,
+          682.0
+        ],
+        "before_450ms": 0
+      },
+      "either": {
+        "fires": 16,
+        "packet_ms_p10_p50_p90": [
+          597.0,
+          641.0,
+          682.0
+        ],
+        "before_450ms": 0
+      }
+    },
+    "targets": {
+      "n": 92,
+      "voices": 92,
+      "kws": {
+        "fires": 49,
+        "packet_ms_p10_p50_p90": [
+          318.1,
+          430.0,
+          524.35
+        ],
+        "before_450ms": 27
+      },
+      "decoder": {
+        "fires": 71,
+        "packet_ms_p10_p50_p90": [
+          614.56,
+          693.25,
+          860.62
+        ],
+        "before_450ms": 0
+      },
+      "either": {
+        "fires": 71,
+        "packet_ms_p10_p50_p90": [
+          334.0,
+          479.94,
+          678.0
+        ],
+        "before_450ms": 27
+      }
+    },
+    "tts_stoy": {
+      "n": 24,
+      "voices": 24,
+      "kws": {
+        "fires": 16,
+        "packet_ms_p10_p50_p90": [
+          382.0,
+          439.0,
+          513.0
+        ],
+        "before_450ms": 9
+      },
+      "decoder": {
+        "fires": 16,
+        "packet_ms_p10_p50_p90": [
+          642.0,
+          685.0,
+          741.0
+        ],
+        "before_450ms": 0
+      },
+      "either": {
+        "fires": 16,
+        "packet_ms_p10_p50_p90": [
+          382.0,
+          439.0,
+          513.0
+        ],
+        "before_450ms": 9
+      }
+    },
+    "tts_other": {
+      "n": 87,
+      "voices": 87,
+      "kws": {
+        "fires": 2,
+        "packet_ms_p10_p50_p90": [
+          318.0,
+          334.0,
+          350.0
+        ],
+        "before_450ms": 2
+      },
+      "decoder": {
+        "fires": 3,
+        "packet_ms_p10_p50_p90": [
+          626.0,
+          802.0,
+          1486.8
+        ],
+        "before_450ms": 0
+      },
+      "either": {
+        "fires": 3,
+        "packet_ms_p10_p50_p90": [
+          322.0,
+          354.0,
+          536.4
+        ],
+        "before_450ms": 2
+      }
+    },
+    "others": {
+      "n": 1429,
+      "voices": 1192,
+      "kws": {
+        "fires": 4,
+        "packet_ms_p10_p50_p90": [
+          326.0,
+          356.91,
+          400.98
+        ],
+        "before_450ms": 4
+      },
+      "decoder": {
+        "fires": 5,
+        "packet_ms_p10_p50_p90": [
+          659.52,
+          802.0,
+          1315.85
+        ],
+        "before_450ms": 0
+      },
+      "either": {
+        "fires": 5,
+        "packet_ms_p10_p50_p90": [
+          330.0,
+          359.81,
+          516.65
+        ],
+        "before_450ms": 4
+      }
+    },
+    "mic_sentence": {
+      "n": 70,
+      "voices": 49,
+      "kws": {
+        "fires": 0
+      },
+      "decoder": {
+        "fires": 0
+      },
+      "either": {
+        "fires": 0
+      }
+    },
+    "mic_command": {
+      "n": 512,
+      "voices": 512,
+      "kws": {
+        "fires": 0
+      },
+      "decoder": {
+        "fires": 0
+      },
+      "either": {
+        "fires": 0
+      }
+    },
+    "mic_word": {
+      "n": 510,
+      "voices": 509,
+      "kws": {
+        "fires": 2,
+        "packet_ms_p10_p50_p90": [
+          365.69,
+          389.22,
+          412.74
+        ],
+        "before_450ms": 2
+      },
+      "decoder": {
+        "fires": 2,
+        "packet_ms_p10_p50_p90": [
+          778.49,
+          789.22,
+          799.94
+        ],
+        "before_450ms": 0
+      },
+      "either": {
+        "fires": 2,
+        "packet_ms_p10_p50_p90": [
+          365.69,
+          389.22,
+          412.74
+        ],
+        "before_450ms": 2
+      }
+    },
+    "mic_stoy_dry": {
+      "n": 11,
+      "voices": 11,
+      "kws": {
+        "fires": 9,
+        "packet_ms_p10_p50_p90": [
+          318.1,
+          467.38,
+          548.06
+        ],
+        "before_450ms": 4
+      },
+      "decoder": {
+        "fires": 10,
+        "packet_ms_p10_p50_p90": [
+          697.51,
+          798.97,
+          904.58
+        ],
+        "before_450ms": 0
+      },
+      "either": {
+        "fires": 10,
+        "packet_ms_p10_p50_p90": [
+          318.74,
+          473.66,
+          636.36
+        ],
+        "before_450ms": 4
+      }
+    },
+    "mic_stoy_single": {
+      "n": 11,
+      "voices": 11,
+      "kws": {
+        "fires": 10,
+        "packet_ms_p10_p50_p90": [
+          301.96,
+          397.75,
+          516.33
+        ],
+        "before_450ms": 6
+      },
+      "decoder": {
+        "fires": 10,
+        "packet_ms_p10_p50_p90": [
+          601.37,
+          733.38,
+          884.11
+        ],
+        "before_450ms": 0
+      },
+      "either": {
+        "fires": 10,
+        "packet_ms_p10_p50_p90": [
+          301.96,
+          397.75,
+          516.33
+        ],
+        "before_450ms": 6
+      }
+    },
+    "mic_stoy_room": {
+      "n": 11,
+      "voices": 11,
+      "kws": {
+        "fires": 7,
+        "packet_ms_p10_p50_p90": [
+          315.29,
+          358.44,
+          477.64
+        ],
+        "before_450ms": 4
+      },
+      "decoder": {
+        "fires": 10,
+        "packet_ms_p10_p50_p90": [
+          659.56,
+          738.69,
+          913.75
+        ],
+        "before_450ms": 0
+      },
+      "either": {
+        "fires": 10,
+        "packet_ms_p10_p50_p90": [
+          321.21,
+          464.81,
+          890.01
+        ],
+        "before_450ms": 4
+      }
+    },
+    "mic_stoy_drift": {
+      "n": 11,
+      "voices": 11,
+      "kws": {
+        "fires": 7,
+        "packet_ms_p10_p50_p90": [
+          326.81,
+          415.0,
+          536.21
+        ],
+        "before_450ms": 4
+      },
+      "decoder": {
+        "fires": 9,
+        "packet_ms_p10_p50_p90": [
+          608.34,
+          735.0,
+          858.68
+        ],
+        "before_450ms": 0
+      },
+      "either": {
+        "fires": 9,
+        "packet_ms_p10_p50_p90": [
+          331.69,
+          505.94,
+          660.69
+        ],
+        "before_450ms": 4
+      }
+    },
+    "mic_ambient": {
+      "n": 160,
+      "voices": 35,
+      "kws": {
+        "fires": 0
+      },
+      "decoder": {
+        "fires": 0
+      },
+      "either": {
+        "fires": 0
+      }
+    },
+    "mic_far": {
+      "n": 90,
+      "voices": 0,
+      "kws": {
+        "fires": 0
+      },
+      "decoder": {
+        "fires": 0
+      },
+      "either": {
+        "fires": 0
+      }
+    }
+  }
+}

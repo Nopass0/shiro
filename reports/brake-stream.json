@@ -1,0 +1,348 @@
+{
+  "set": "test",
+  "shadow": true,
+  "asr": false,
+  "first_active_packets": 32,
+  "sha256": "5b8d09508b73b973f19b35291df122fb4da677a8782e76ab41d21d64bb058db2",
+  "cut": 5.730999946594238,
+  "hold": 1,
+  "groups": {
+    "mic_ambient": {
+      "clips": 160,
+      "active": 35,
+      "audio_sec": 389.12,
+      "extra_cpu_ms_per_second": 27.053,
+      "legacy": {
+        "fires": 0
+      },
+      "brake": {
+        "fires": 0
+      },
+      "union": {
+        "fires": 0
+      }
+    },
+    "mic_command": {
+      "clips": 512,
+      "active": 512,
+      "audio_sec": 1245.184,
+      "extra_cpu_ms_per_second": 17.777,
+      "legacy": {
+        "fires": 0
+      },
+      "brake": {
+        "fires": 0
+      },
+      "union": {
+        "fires": 0
+      }
+    },
+    "mic_far": {
+      "clips": 90,
+      "active": 0,
+      "audio_sec": 218.88,
+      "extra_cpu_ms_per_second": 16.759,
+      "legacy": {
+        "fires": 0
+      },
+      "brake": {
+        "fires": 0
+      },
+      "union": {
+        "fires": 0
+      }
+    },
+    "mic_sentence": {
+      "clips": 70,
+      "active": 49,
+      "audio_sec": 170.24,
+      "extra_cpu_ms_per_second": 13.741,
+      "legacy": {
+        "fires": 0
+      },
+      "brake": {
+        "fires": 0
+      },
+      "union": {
+        "fires": 0
+      }
+    },
+    "mic_stoy_drift": {
+      "clips": 11,
+      "active": 11,
+      "audio_sec": 26.752,
+      "extra_cpu_ms_per_second": 12.815,
+      "legacy": {
+        "fires": 7,
+        "ms_from_first_sound_p10_p50_p90": [
+          326.81,
+          415.0,
+          536.21
+        ],
+        "before_sound": 0
+      },
+      "brake": {
+        "fires": 5,
+        "ms_from_first_sound_p10_p50_p90": [
+          256.41,
+          351.0,
+          495.29
+        ],
+        "before_sound": 0
+      },
+      "union": {
+        "fires": 8,
+        "ms_from_first_sound_p10_p50_p90": [
+          268.3,
+          390.44,
+          560.12
+        ],
+        "before_sound": 0
+      },
+      "common": {
+        "n": 4,
+        "brake_faster": 4,
+        "median_gain_ms": 80.0
+      }
+    },
+    "mic_stoy_dry": {
+      "clips": 11,
+      "active": 11,
+      "audio_sec": 26.752,
+      "extra_cpu_ms_per_second": 9.978,
+      "legacy": {
+        "fires": 9,
+        "ms_from_first_sound_p10_p50_p90": [
+          318.1,
+          467.38,
+          548.06
+        ],
+        "before_sound": 0
+      },
+      "brake": {
+        "fires": 8,
+        "ms_from_first_sound_p10_p50_p90": [
+          295.0,
+          377.66,
+          517.09
+        ],
+        "before_sound": 0
+      },
+      "union": {
+        "fires": 10,
+        "ms_from_first_sound_p10_p50_p90": [
+          307.0,
+          377.66,
+          531.74
+        ],
+        "before_sound": 0
+      },
+      "common": {
+        "n": 7,
+        "brake_faster": 5,
+        "median_gain_ms": 64.0
+      }
+    },
+    "mic_stoy_room": {
+      "clips": 11,
+      "active": 11,
+      "audio_sec": 26.752,
+      "extra_cpu_ms_per_second": 11.511,
+      "legacy": {
+        "fires": 7,
+        "ms_from_first_sound_p10_p50_p90": [
+          315.29,
+          358.44,
+          477.64
+        ],
+        "before_sound": 0
+      },
+      "brake": {
+        "fires": 5,
+        "ms_from_first_sound_p10_p50_p90": [
+          266.91,
+          355.19,
+          432.01
+        ],
+        "before_sound": 0
+      },
+      "union": {
+        "fires": 7,
+        "ms_from_first_sound_p10_p50_p90": [
+          276.09,
+          323.19,
+          477.64
+        ],
+        "before_sound": 0
+      },
+      "common": {
+        "n": 5,
+        "brake_faster": 2,
+        "median_gain_ms": 0.0
+      }
+    },
+    "mic_stoy_single": {
+      "clips": 11,
+      "active": 11,
+      "audio_sec": 26.752,
+      "extra_cpu_ms_per_second": 10.529,
+      "legacy": {
+        "fires": 10,
+        "ms_from_first_sound_p10_p50_p90": [
+          301.96,
+          397.75,
+          516.33
+        ],
+        "before_sound": 0
+      },
+      "brake": {
+        "fires": 6,
+        "ms_from_first_sound_p10_p50_p90": [
+          260.84,
+          314.28,
+          488.94
+        ],
+        "before_sound": 0
+      },
+      "union": {
+        "fires": 11,
+        "ms_from_first_sound_p10_p50_p90": [
+          266.25,
+          378.06,
+          505.31
+        ],
+        "before_sound": 0
+      },
+      "common": {
+        "n": 5,
+        "brake_faster": 3,
+        "median_gain_ms": 32.0
+      }
+    },
+    "mic_word": {
+      "clips": 510,
+      "active": 509,
+      "audio_sec": 1240.32,
+      "extra_cpu_ms_per_second": 20.899,
+      "legacy": {
+        "fires": 2
+      },
+      "brake": {
+        "fires": 1
+      },
+      "union": {
+        "fires": 3
+      }
+    },
+    "tts_other": {
+      "clips": 87,
+      "active": 87,
+      "audio_sec": 186.24,
+      "extra_cpu_ms_per_second": 16.74,
+      "legacy": {
+        "fires": 2
+      },
+      "brake": {
+        "fires": 0
+      },
+      "union": {
+        "fires": 2
+      }
+    },
+    "tts_stop": {
+      "clips": 24,
+      "active": 24,
+      "audio_sec": 40.704,
+      "extra_cpu_ms_per_second": 28.587,
+      "legacy": {
+        "fires": 0
+      },
+      "brake": {
+        "fires": 0
+      },
+      "union": {
+        "fires": 0
+      }
+    },
+    "tts_stoy": {
+      "clips": 24,
+      "active": 24,
+      "audio_sec": 41.92,
+      "extra_cpu_ms_per_second": 21.139,
+      "legacy": {
+        "fires": 16,
+        "ms_from_first_sound_p10_p50_p90": [
+          382.0,
+          439.0,
+          513.0
+        ],
+        "before_sound": 0
+      },
+      "brake": {
+        "fires": 0
+      },
+      "union": {
+        "fires": 16,
+        "ms_from_first_sound_p10_p50_p90": [
+          382.0,
+          439.0,
+          513.0
+        ],
+        "before_sound": 0
+      }
+    }
+  },
+  "rest": {
+    "clips": 1429,
+    "active": 1192,
+    "audio_sec": 3449.984,
+    "extra_cpu_ms_per_second": 19.626,
+    "legacy": {
+      "fires": 4
+    },
+    "brake": {
+      "fires": 1
+    },
+    "union": {
+      "fires": 5
+    }
+  },
+  "positives": {
+    "clips": 92,
+    "active": 92,
+    "audio_sec": 189.632,
+    "extra_cpu_ms_per_second": 17.134,
+    "legacy": {
+      "fires": 49,
+      "ms_from_first_sound_p10_p50_p90": [
+        318.1,
+        430.0,
+        524.35
+      ],
+      "before_sound": 0
+    },
+    "brake": {
+      "fires": 24,
+      "ms_from_first_sound_p10_p50_p90": [
+        253.73,
+        352.22,
+        512.91
+      ],
+      "before_sound": 0
+    },
+    "union": {
+      "fires": 52,
+      "ms_from_first_sound_p10_p50_p90": [
+        275.63,
+        417.97,
+        522.31
+      ],
+      "before_sound": 0
+    },
+    "common": {
+      "n": 21,
+      "brake_faster": 14,
+      "median_gain_ms": 64.0
+    }
+  }
+}

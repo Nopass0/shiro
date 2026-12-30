@@ -1,0 +1,98 @@
+{
+  "set": [
+    "test"
+  ],
+  "shadow": true,
+  "asr": false,
+  "first_active_packets": 32,
+  "sha256": "5b8d09508b73b973f19b35291df122fb4da677a8782e76ab41d21d64bb058db2",
+  "cut": 5.730999946594238,
+  "hold": 1,
+  "groups": {
+    "background": {
+      "clips": 1862,
+      "active": 1651,
+      "audio_sec": 6570.816,
+      "extra_cpu_ms_per_second": 12.311,
+      "legacy": {
+        "fires": 1
+      },
+      "brake": {
+        "fires": 7
+      },
+      "union": {
+        "fires": 7
+      },
+      "common": {
+        "n": 1,
+        "brake_faster": 1,
+        "median_gain_ms": 128.0
+      }
+    },
+    "other_cancel": {
+      "clips": 34,
+      "active": 33,
+      "audio_sec": 78.496,
+      "extra_cpu_ms_per_second": 14.695,
+      "legacy": {
+        "fires": 0
+      },
+      "brake": {
+        "fires": 0
+      },
+      "union": {
+        "fires": 0
+      }
+    },
+    "target": {
+      "clips": 20,
+      "active": 19,
+      "audio_sec": 44.224,
+      "extra_cpu_ms_per_second": 14.208,
+      "legacy": {
+        "fires": 0
+      },
+      "brake": {
+        "fires": 0
+      },
+      "union": {
+        "fires": 0
+      }
+    }
+  },
+  "rest": {
+    "clips": 1896,
+    "active": 1684,
+    "audio_sec": 6649.312,
+    "extra_cpu_ms_per_second": 12.339,
+    "legacy": {
+      "fires": 1
+    },
+    "brake": {
+      "fires": 7
+    },
+    "union": {
+      "fires": 7
+    },
+    "common": {
+      "n": 1,
+      "brake_faster": 1,
+      "median_gain_ms": 128.0
+    }
+  },
+  "positives": {
+    "clips": 20,
+    "active": 19,
+    "audio_sec": 44.224,
+    "extra_cpu_ms_per_second": 14.208,
+    "legacy": {
+      "fires": 0
+    },
+    "brake": {
+      "fires": 0
+    },
+    "union": {
+      "fires": 0
+    }
+  }
+}

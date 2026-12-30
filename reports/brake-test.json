@@ -1,0 +1,260 @@
+{
+  "winner": {
+    "names": [
+      "late-adam-341"
+    ],
+    "op": "mean",
+    "peak_negative": 5.231,
+    "dev": {
+      "cut": 5.731,
+      "hold": 1,
+      "correct": 47,
+      "wrong": 0,
+      "targets": 68,
+      "controls": 990,
+      "median": 364.9,
+      "p95": 559.6,
+      "miss": 21,
+      "rank": 523
+    }
+  },
+  "selection_sha": "6d142f15e0f33e7a6478663a1ef1880a06f50830b21620ea3a534aa723598014",
+  "scores": {
+    "early-adam-341": {
+      "cut": 5.293305,
+      "hold": 2,
+      "correct": 17,
+      "wrong": 0,
+      "targets": 92,
+      "controls": 1429,
+      "median": 323.2,
+      "p95": 420.2,
+      "miss": 75,
+      "rank": 1665
+    },
+    "late-adam-341": {
+      "cut": 5.293305,
+      "hold": 1,
+      "correct": 32,
+      "wrong": 6,
+      "targets": 92,
+      "controls": 1429,
+      "median": 362.8,
+      "p95": 518.3,
+      "miss": 60,
+      "rank": 7362
+    },
+    "early-row-341": {
+      "cut": 4.59512,
+      "hold": 3,
+      "correct": 17,
+      "wrong": 0,
+      "targets": 92,
+      "controls": 1429,
+      "median": 358.6,
+      "p95": 452.2,
+      "miss": 75,
+      "rank": 1669
+    },
+    "late-row-341": {
+      "cut": 2.442347,
+      "hold": 3,
+      "correct": 19,
+      "wrong": 0,
+      "targets": 92,
+      "controls": 1429,
+      "median": 390.4,
+      "p95": 511.8,
+      "miss": 73,
+      "rank": 1637
+    },
+    "selected": {
+      "cut": 5.731,
+      "hold": 1,
+      "correct": 31,
+      "wrong": 2,
+      "targets": 92,
+      "controls": 1429,
+      "median": 358.2,
+      "p95": 534.7,
+      "miss": 61,
+      "rank": 3383
+    }
+  },
+  "paired": [
+    {
+      "a": "early-adam-341",
+      "b": "late-adam-341",
+      "common": 17,
+      "p50_ms": [
+        323.2,
+        313.0
+      ],
+      "a_faster": 11,
+      "b_faster": 5,
+      "tie": 1,
+      "a_minus_b_ms": -32.0
+    },
+    {
+      "a": "early-adam-341",
+      "b": "early-row-341",
+      "common": 12,
+      "p50_ms": [
+        322.3,
+        354.3
+      ],
+      "a_faster": 8,
+      "b_faster": 1,
+      "tie": 3,
+      "a_minus_b_ms": -32.0
+    },
+    {
+      "a": "early-adam-341",
+      "b": "late-row-341",
+      "common": 12,
+      "p50_ms": [
+        322.3,
+        386.3
+      ],
+      "a_faster": 11,
+      "b_faster": 1,
+      "tie": 0,
+      "a_minus_b_ms": -80.0
+    },
+    {
+      "a": "early-adam-341",
+      "b": "selected",
+      "common": 17,
+      "p50_ms": [
+        323.2,
+        313.6
+      ],
+      "a_faster": 11,
+      "b_faster": 5,
+      "tie": 1,
+      "a_minus_b_ms": -32.0
+    },
+    {
+      "a": "late-adam-341",
+      "b": "early-row-341",
+      "common": 17,
+      "p50_ms": [
+        353.4,
+        358.6
+      ],
+      "a_faster": 3,
+      "b_faster": 9,
+      "tie": 5,
+      "a_minus_b_ms": 32.0
+    },
+    {
+      "a": "late-adam-341",
+      "b": "late-row-341",
+      "common": 19,
+      "p50_ms": [
+        353.4,
+        390.4
+      ],
+      "a_faster": 17,
+      "b_faster": 1,
+      "tie": 1,
+      "a_minus_b_ms": -64.0
+    },
+    {
+      "a": "late-adam-341",
+      "b": "selected",
+      "common": 31,
+      "p50_ms": [
+        358.2,
+        358.2
+      ],
+      "a_faster": 4,
+      "b_faster": 0,
+      "tie": 27,
+      "a_minus_b_ms": 0.0
+    },
+    {
+      "a": "early-row-341",
+      "b": "late-row-341",
+      "common": 15,
+      "p50_ms": [
+        358.6,
+        390.4
+      ],
+      "a_faster": 13,
+      "b_faster": 0,
+      "tie": 2,
+      "a_minus_b_ms": -64.0
+    },
+    {
+      "a": "early-row-341",
+      "b": "selected",
+      "common": 16,
+      "p50_ms": [
+        358.5,
+        352.2
+      ],
+      "a_faster": 8,
+      "b_faster": 3,
+      "tie": 5,
+      "a_minus_b_ms": -16.0
+    },
+    {
+      "a": "late-row-341",
+      "b": "selected",
+      "common": 18,
+      "p50_ms": [
+        388.8,
+        352.2
+      ],
+      "a_faster": 1,
+      "b_faster": 16,
+      "tie": 1,
+      "a_minus_b_ms": 32.0
+    }
+  ],
+  "detail": {
+    "ambient": {
+      "correct": 0,
+      "expected": 0,
+      "controls": 160,
+      "false": 0,
+      "p50": null
+    },
+    "command": {
+      "correct": 31,
+      "expected": 44,
+      "controls": 512,
+      "false": 0,
+      "p50": 358.2
+    },
+    "denis": {
+      "correct": 0,
+      "expected": 48,
+      "controls": 87,
+      "false": 0,
+      "p50": null
+    },
+    "far": {
+      "correct": 0,
+      "expected": 0,
+      "controls": 90,
+      "false": 0,
+      "p50": null
+    },
+    "sentence": {
+      "correct": 0,
+      "expected": 0,
+      "controls": 70,
+      "false": 0,
+      "p50": null
+    },
+    "word": {
+      "correct": 0,
+      "expected": 0,
+      "controls": 510,
+      "false": 2,
+      "p50": null
+    }
+  }
+}
