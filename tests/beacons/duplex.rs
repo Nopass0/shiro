@@ -207,7 +207,8 @@ fn beacon_voice_live() {
     }
     if machine.is_some() {
         assert!(data["packet_delay_us"].as_array().unwrap().len() > 200);
-        assert_eq!(data["packet_priority"], i32::from(data["probe"] != "plain"));
+        let raised = matches!(data["probe"].as_str(), Some("priority" | "both"));
+        assert_eq!(data["packet_priority"], i32::from(raised));
     }
     assert_eq!((stale, later), (0, 0));
     assert!(halted.is_some() && cancelled.is_some() && app.voxel.active_race() == 0);

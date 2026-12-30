@@ -3,7 +3,7 @@
 import json
 import shutil
 
-from bench.beacons_pair import ORDER, compare, measure
+from bench.beacons_pair import CLOCK, ORDER, compare, measure
 from tests.test_beacons_report import fixture
 
 
@@ -73,3 +73,18 @@ def test_loss_is_visible_in_packet_rows(tmp_path):
     assert not row["speech_correct"]
     assert row["packet_queue_us"]["95"] == 100
     assert row["motor_deviation_ms"]["95"] == 0
+
+
+def test_clock_only_keeps_original_pairs_and_gates():
+    rows = [r for r in group() if r["mode"] != "priority"]
+    for row in rows:
+        if row["mode"] == "both":
+            row["mode"] = "clock"
+    assert [(r["case"], r["mode"]) for r in rows] == [
+        (case, mode) for case, styles in CLOCK for mode in styles
+    ]
+    assert compare(rows, clock_only=True)[0]["meets_gate"]
+    rows[1]["callback_late_ms"]["95"] = 2.01
+    (pair,) = compare(rows, clock_only=True)
+    assert pair["p95_wins"] == 4 and not pair["safe_pairs"]
+    assert not pair["meets_gate"]

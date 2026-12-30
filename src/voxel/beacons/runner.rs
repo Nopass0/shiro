@@ -64,7 +64,10 @@ impl Runner {
             .spawn(move || {
                 #[cfg(all(windows, test))]
                 let compare_sleep = std::env::var("SHIRO_LAB_PLAYBACK").as_deref() == Ok("1")
-                    && std::env::var("SHIRO_BEACON_PROBE").as_deref() == Ok("both");
+                    && matches!(
+                        std::env::var("SHIRO_BEACON_PROBE").as_deref(),
+                        Ok("both" | "clock")
+                    );
                 let cancelled = || quitting.load(Acquire) || stop.load(Acquire) != generation;
                 let (sight, motor) = shiro_chase::weights();
                 let mut due = Instant::now();

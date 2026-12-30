@@ -23,6 +23,10 @@ ORDER = (
     ("slow", STYLES),
     ("mixed", STYLES[::-1]),
 )
+CLOCK = tuple(
+    (mode, ("plain", "clock") if styles[0] == "plain" else ("clock", "plain"))
+    for mode, styles in ORDER
+)
 EXPECTED = {
     "mixed": [108, 103, 109, 104],
     "slow": [None, 104, 110],
@@ -38,7 +42,7 @@ def measure(folder, style):
     rate = folder.name
     assert raw["probe"] == style and rate in EXPECTED
     assert raw["speaker"]["processor_limit"] == 2
-    assert raw["packet_priority"] == int(style != "plain")
+    assert raw["packet_priority"] == int(style in {"priority", "both"})
     ticks = np.asarray(raw["packet_delay_us"])
     assert ticks.ndim == 2 and ticks.shape[1] == 3 and 200 < len(ticks) <= 600
     assert np.all(ticks >= 0) and np.all(np.diff(ticks[:, 0]) > 0)
@@ -90,14 +94,17 @@ def measure(folder, style):
     return row
 
 
-def compare(rows):
+def compare(rows, clock_only=False):
     # For a production change require at least a 15% p95 gain in three
     # of four matched pairs, and no appreciable safety or speech regression.
     pairs = []
-    for old, new, metric in (
+    checks = (
         ("plain", "priority", "packet_queue_us"),
         ("priority", "both", "motor_deviation_ms"),
-    ):
+    )
+    if clock_only:
+        checks = (("plain", "clock", "motor_deviation_ms"),)
+    for old, new, metric in checks:
         wins = 0
         guarded = True
         audit = []
@@ -135,7 +142,7 @@ def compare(rows):
     return pairs
 
 
-def run(exe, base, out):
+def run(exe, base, out, clock_only=False):
     assert os.name == "nt" and exe.is_file() and not out.exists()
     out.parent.mkdir(exist_ok=True, parents=True)
     run_info = {"binary": digest(exe), "mic": {}, "rows": []}
@@ -144,7 +151,7 @@ def run(exe, base, out):
         pin = json.loads((base / f"{mode}.json").read_text(encoding="utf8"))["hash"]
         assert pin == digest(base / f"{mode}.pcm")
         run_info["mic"][mode] = pin
-    for block, (mode, styles) in enumerate(ORDER):
+    for block, (mode, styles) in enumerate(CLOCK if clock_only else ORDER):
         for style in styles:
             path = base / mode
             # The reference run is already in staging. Never count stale data.
@@ -194,7 +201,7 @@ def run(exe, base, out):
             rows.append(row)
             out.write_text(json.dumps(run_info, indent=2) + "\n", encoding="utf8")
             print("beacons", block, mode, style, "pass", row["ok"], flush=True)
-    run_info["comparison"] = compare(rows)
+    run_info["comparison"] = compare(rows, clock_only)
     out.write_text(json.dumps(run_info, indent=2) + "\n", encoding="utf8")
     if not all(r["ok"] for r in rows):
         raise RuntimeError("voice or movement checks failed under load")
@@ -204,5 +211,6 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("exe", type=Path)
     p.add_argument("out", type=Path)
+    p.add_argument("--clock-only", action="store_true")
     args = p.parse_args()
-    run(args.exe, Path("runs/beacon-audio"), args.out)
+    run(args.exe, Path("runs/beacon-audio"), args.out, args.clock_only)

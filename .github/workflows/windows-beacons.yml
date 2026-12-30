@@ -10,6 +10,10 @@ on:
         description: Compare packet delivery and motor timing on two CPUs
         type: boolean
         default: false
+      clock_only:
+        description: Compare only normal-priority waits (runs a comparison, supersedes compare)
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -94,14 +98,18 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw 'No readable traces' }
           if ($failures.Count) { throw "Failed in $($failures -join ', ')" }
       - name: Repeat on two CPUs under the same load
-        if: inputs.compare
+        if: inputs.compare || inputs.clock_only
+        env:
+          CLOCK_ONLY: ${{ inputs.clock_only }}
         run: |
           $records = cargo --config 'profile.test.package.shiro.opt-level=2' --config 'profile.test.package.shiro-chase.opt-level=2' test --locked --bin shiro --no-run --message-format=json
           if ($LASTEXITCODE -ne 0) { throw 'Compiled binary unavailable' }
           $tests = @($records | ForEach-Object { $_ | ConvertFrom-Json } | Where-Object { $_.reason -eq 'compiler-artifact' -and $_.target.name -eq 'shiro' -and $_.profile.test -and $_.executable })
           if ($tests.Count -ne 1) { throw 'Expected one client test executable' }
           $binary = $tests[0].executable
-          python -B -u -m bench.beacons_pair $binary staging/beacons/comparison.json
+          $flags = @()
+          if ($env:CLOCK_ONLY -eq 'true') { $flags += '--clock-only' }
+          python -B -u -m bench.beacons_pair $binary staging/beacons/comparison.json @flags
           if ($LASTEXITCODE -ne 0) { throw 'Load comparison failed' }
       - name: Export synthetic exercise only
         if: always()

@@ -10,7 +10,10 @@ pub(super) struct Machine {
 impl Machine {
     pub(super) fn restrict() -> Option<Self> {
         let probe = std::env::var("SHIRO_BEACON_PROBE").ok()?;
-        assert!(matches!(probe.as_str(), "plain" | "priority" | "both"));
+        assert!(matches!(
+            probe.as_str(),
+            "plain" | "priority" | "both" | "clock"
+        ));
         assert_eq!(std::env::var("SHIRO_LAB_PLAYBACK").as_deref(), Ok("1"));
         #[cfg(windows)]
         {
