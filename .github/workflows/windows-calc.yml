@@ -196,6 +196,8 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw 'Window route did not finish' }
           & .\.venv\Scripts\python.exe -B -m bench.office_pair_transfer staging/office-transfer --verify --windows
           if ($LASTEXITCODE -ne 0) { throw 'File, frame, voice or privacy mismatch' }
+          & .\.venv\Scripts\python.exe -I -B bench/office_transfer_audit.py staging/office-transfer
+          if ($LASTEXITCODE -ne 0) { throw 'Separate check of both drafts and source rows failed' }
       - name: Preserve synthetic transfer evidence
         if: always() && inputs.suite == 'pair_transfer'
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f

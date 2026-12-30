@@ -5,15 +5,17 @@ import json
 import random
 from decimal import Decimal as D
 from email import policy
+from email.message import EmailMessage
 from email.parser import BytesParser
 
 import pytest
 
 from bench import office_pair_transfer as linked
 from bench import office_subset_workflow as route
+from bench import office_transfer_audit as external
 from integrations.office.reconcile import process
 from integrations.office.statement import reopen
-from tests.test_office_reconcile import item, request
+from tests.test_office_reconcile import blob, item, request
 from tests.test_office_subset import filtered, rule
 
 
@@ -79,6 +81,63 @@ def test_invalid_program_is_not_run_before_scope_check(tmp_path):
     with pytest.raises(FileExistsError):
         linked.sources(target, 48109521, tmp_path)
     assert not list(target.iterdir())
+
+
+def test_independent_pair_check_works_without_route_or_reference(tmp_path):
+    seed = 728410362
+    raw, book = linked.with_footer(seed)
+    rows = item(book)
+    (tmp_path / route.FIRST).write_bytes(raw)
+    (tmp_path / route.SECOND).write_bytes(base64.b64decode(rows["data"]))
+    pair = tmp_path / "Сверка Shiro"
+    pair.mkdir()
+    result, _ = filtered(
+        item(raw), rows, rule("abs_gt", 10000, "₽"), mapping=route.CHOICE
+    )
+    (pair / "Сопоставление 01.xlsx").write_bytes(blob(result["output"]))
+
+    def eml(folder, body, parts):
+        msg = EmailMessage()
+        msg["Subject"] = "Учебная проверка"
+        msg["X-Unsent"] = "1"
+        msg.set_content(body)
+        for part in parts:
+            msg.add_attachment(part, maintype="application", subtype="octet-stream")
+        (folder / "Черновик сверки 01.eml").write_bytes(msg.as_bytes())
+
+    eml(pair, "Разницы по условию — 2.", [blob(result["audit"])])
+    work = tmp_path / "Сверка Shiro 01"
+    work.mkdir()
+    doc = linked.document
+    reply = doc.inspect({"sheet": 0, "selected": [0, 2], "audit": True, **rows})
+    xls, word = [
+        base64.b64decode(part)
+        for part in doc.generate(linked.summary(seed), linked.CHOSEN)
+    ]
+    lines = [
+        f"{key} — {now} (было {old}, разница {delta})."
+        for key, old, now, delta in external.report(word)
+    ]
+    eml(work, "\n".join(lines), [xls, word])
+    (work / "Сверка.xlsx").write_bytes(base64.b64decode(reply["output"]))
+    (work / "Отчёт по сверке.docx").write_bytes(word)
+    (tmp_path / doc.BAD).write_bytes(doc.invalid(seed, linked.summary, linked.CHOSEN))
+    result = external.verify(tmp_path)
+    assert result["cost_included_cents"] == [-10001, 10001]
+    assert result["cost_excluded_nonzero_cents"] == [-10000, -1, 1, 10000]
+    assert result["modified_total_cents"] == result["totals_cents"][1][1] + 1
+    path = work / "Черновик сверки 01.eml"
+    original = path.read_bytes()
+    path.write_bytes(b"Bcc: nobody@example.invalid\r\n" + original)
+    with pytest.raises(ValueError, match="адресатов"):
+        external.verify(tmp_path)
+    eml(work, "\n".join(lines).replace("0,51", "0,52"), [xls, word])
+    with pytest.raises(ValueError, match="тексте"):
+        external.verify(tmp_path)
+    path.write_bytes(original)
+    (tmp_path / doc.BAD).write_bytes(original)
+    with pytest.raises(ValueError, match="подмена"):
+        external.verify(tmp_path)
 
 
 def test_request_and_consent_are_separate():

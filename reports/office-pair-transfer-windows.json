@@ -1,0 +1,378 @@
+{
+  "run": "https://github.com/Nopass0/shiro/actions/runs/52853229651/job/163615922832",
+  "sha": "6525c187476e527ad1afdfda5b521dec4b7c153b",
+  "office_transfer_artifact": 18283368654,
+  "artifact_sha256": "a1dab37ebddd45d39ad64a00ebe99be1eb9f47bc4db13a6e3256af484d151faf",
+  "test": "windows-calc.yml pair_transfer",
+  "platform": "Windows Server 2025 x64",
+  "limits": [
+    "Учебные данные и подтверждения тестового драйвера",
+    "Три локальных WAV cl15, T-One с подачей PCM, без микрофона",
+    "Проверка на одном runner, перенос по версиям Windows и внешним макетам не измерен",
+    "Внешних адресатов и почтового сервера нет"
+  ],
+  "verified": {
+    "seed": 150661702,
+    "direct": "transfer",
+    "native": {
+      "windows": [
+        {
+          "app": "Calc",
+          "shown_ms": 9614,
+          "take": 3,
+          "takes": 4,
+          "sha256": "7219bca7a0ecbcdfde83c2dc7fd3c185248c099933cd448fd0ae18ec7456be7f"
+        },
+        {
+          "app": "Writer",
+          "shown_ms": 9803,
+          "take": 1,
+          "takes": 2,
+          "sha256": "2ee805c660799043f84ba0c4de9be4f581bd83de603b6115e7b22e05d7ee10ee"
+        }
+      ],
+      "elapsed_ms": 10071,
+      "removed": true,
+      "stop_ms": 547
+    },
+    "files": {
+      "selected": [
+        0,
+        2
+      ],
+      "rows": 16,
+      "totals": [
+        [
+          "Расходы новые ₽",
+          "400,16",
+          "400,67",
+          "0,51"
+        ],
+        [
+          "Доход валовый ₽",
+          "927,09",
+          "926,77",
+          "−0,32"
+        ]
+      ],
+      "source": "6fd3df4733030226587a9c43ed705041ce698515beb587a050243b6d7638c316",
+      "workbook": "b277185bd461506046852d902661559e0ad4efd143980f84314e43fd389abc54",
+      "summary": "39ded84e4e36c7b85537083dd96ed785fd1231b2625dfb6208b4a6e8ffea9819",
+      "document": "f219abdd366c38745593f2e68ed69567bfe9b619b38ad4660ea6a36deff90781",
+      "message": "06a6ec0129defafec4469c5a1e2cfbc576db6462799ccfe47fe01dc66db2da04",
+      "recipients": 0
+    },
+    "ms": 71495,
+    "transport": "Win32 WM_PRINTCLIENT",
+    "frames": 50,
+    "clicks": 34,
+    "ocr": 2,
+    "browser": [
+      {
+        "different": 0,
+        "matched": 6,
+        "takes": 1,
+        "unclear": 0
+      },
+      {
+        "version": "Edg/159.0.4402.55"
+      }
+    ],
+    "reopened": true,
+    "tamper_blocked": true,
+    "browser_recheck": {
+      "cells": 6,
+      "image": "3d6f9e4a6cad41200844acc2cf1b96025331362c4e3806e61525ee433ab30c47"
+    },
+    "pair": {
+      "book": "6175cac263e84515c0ca2cd61b6c19367152a976162da2ca9c689bb93ab9ea0b",
+      "draft": "e1610025eb6067def61328f567c459a1ec751ff79d7a2d0a1676c89da15bd00c",
+      "attachment": "40d98258b176bbe11b697e9902936cf8313acb089a8c815398aaceca9de6f964",
+      "recipients": 0,
+      "all_rows": 16,
+      "unmatched": 6,
+      "selected": 2,
+      "equal_totals": true,
+      "total": "400.67",
+      "delta": [
+        "-100.01",
+        "100.01"
+      ]
+    },
+    "speech": {
+      "income": {
+        "source": "Сравни валовый доход и чистый доход. В письмо разницы больше ста рублей.",
+        "decision": {
+          "confirmed": false,
+          "draft": true,
+          "fields": [
+            0,
+            2
+          ],
+          "forms": true,
+          "query": "Модуль разницы больше 100,00 ₽"
+        },
+        "start_ms": 7515,
+        "wav": "spoken-23.wav",
+        "sha256": "6c4a573bfa54e60f7e753ccb497d6185d17a59a94165077eea7b723f4bbae4ab",
+        "text": "сравни валовый доход и чистый доход в письмо разницы больше ста рублей",
+        "voiced_segments": 1,
+        "partials": 14,
+        "pcm_duration_ms": 4811,
+        "startup_ms": 3258,
+        "sent_ms": 6208,
+        "skew_p95_ms": 0,
+        "skew_max_ms": 0,
+        "events_sound": 14,
+        "last_heard_ms": 5464,
+        "plan_ms": 5470,
+        "after_last_heard_ms": 6,
+        "after_pcm_ms": 403
+      },
+      "cost": {
+        "source": "Сравни новые расходы и старые расходы, в письмо разницы больше ста рублей.",
+        "decision": {
+          "confirmed": false,
+          "draft": true,
+          "fields": [
+            2,
+            0
+          ],
+          "forms": true,
+          "query": "Модуль разницы больше 100,00 ₽"
+        },
+        "start_ms": 17274,
+        "wav": "spoken-24.wav",
+        "sha256": "ec6666c07842cc0ecc8f105e622d91e42f1f58065d64871d8923fed11b2a0db5",
+        "text": "сравни новые расходы и старые расходы в письмо разницы больше ста рублей",
+        "voiced_segments": 1,
+        "partials": 15,
+        "pcm_duration_ms": 4928,
+        "startup_ms": 0,
+        "sent_ms": 6304,
+        "skew_p95_ms": 0,
+        "skew_max_ms": 0,
+        "events_sound": 16,
+        "last_heard_ms": 5541,
+        "plan_ms": 5548,
+        "after_last_heard_ms": 7,
+        "after_pcm_ms": 364
+      },
+      "column": {
+        "source": "Проверь расходы новые и доход валовый.",
+        "decision": {
+          "confirmed": false,
+          "query": "Сверь расходы новые и доход валовый"
+        },
+        "start_ms": 28164,
+        "wav": "spoken-25.wav",
+        "sha256": "dc7811f7bf6984ccff8f3b64d51ed4dd92f52f3b7fe13fd0b34c27b3ea211685",
+        "text": "проверь расходы новые и доход валовый",
+        "voiced_segments": 1,
+        "partials": 9,
+        "pcm_duration_ms": 2912,
+        "startup_ms": 0,
+        "sent_ms": 4288,
+        "skew_p95_ms": 0,
+        "skew_max_ms": 0,
+        "events_sound": 10,
+        "last_heard_ms": 3565,
+        "plan_ms": 3567,
+        "after_last_heard_ms": 2,
+        "after_pcm_ms": 399
+      }
+    },
+    "visible": {
+      "scan": [
+        {
+          "label": "Расходы новые ₽",
+          "xy": [
+            234,
+            332
+          ],
+          "checked": false
+        },
+        {
+          "label": "Доход валовый ₽",
+          "xy": [
+            234,
+            385
+          ],
+          "checked": false
+        }
+      ],
+      "selection": [
+        {
+          "label": "Расходы новые ₽",
+          "xy": [
+            234,
+            358
+          ],
+          "checked": true
+        },
+        {
+          "label": "Доход валовый ₽",
+          "xy": [
+            234,
+            411
+          ],
+          "checked": true
+        }
+      ]
+    }
+  },
+  "apps_pixels": {
+    "calc": [
+      [
+        {
+          "kind": "amount",
+          "cents": 40016
+        },
+        {
+          "kind": "amount",
+          "cents": 40067
+        },
+        {
+          "kind": "amount",
+          "cents": 51
+        }
+      ],
+      [
+        {
+          "kind": "amount",
+          "cents": 92709
+        },
+        {
+          "kind": "amount",
+          "cents": 92677
+        },
+        {
+          "kind": "amount",
+          "cents": -32
+        }
+      ]
+    ],
+    "writer": [
+      [
+        {
+          "kind": "amount",
+          "cents": 40016
+        },
+        {
+          "kind": "amount",
+          "cents": 40067
+        },
+        {
+          "kind": "amount",
+          "cents": 51
+        }
+      ],
+      [
+        {
+          "kind": "amount",
+          "cents": 92709
+        },
+        {
+          "kind": "amount",
+          "cents": 92677
+        },
+        {
+          "kind": "amount",
+          "cents": -32
+        }
+      ]
+    ]
+  },
+  "independent_files": {
+    "rows": 16,
+    "differences": 6,
+    "income_included": 0,
+    "cost_included_cents": [
+      -10001,
+      10001
+    ],
+    "cost_excluded_nonzero_cents": [
+      -10000,
+      -1,
+      1,
+      10000
+    ],
+    "totals_cents": [
+      [
+        40016,
+        40067,
+        51
+      ],
+      [
+        92709,
+        92677,
+        -32
+      ]
+    ],
+    "modified_total_cents": 92678,
+    "recipients": 0,
+    "drafts": 2
+  },
+  "local_development": {
+    "os": "Linux, taskset 3 nice 12",
+    "seed": 593444140,
+    "complete_attempts": 1,
+    "input_buffer_failures": 2,
+    "last_complete": {
+      "ms": 61339,
+      "transport": "egui CPU",
+      "frames": 46,
+      "clicks": 31,
+      "ocr": 2,
+      "browser": [
+        {
+          "different": 0,
+          "matched": 6,
+          "takes": 1,
+          "unclear": 0
+        },
+        {
+          "version": "Chrome/156.0.8078.79"
+        }
+      ],
+      "reopened": true,
+      "tamper_blocked": true
+    },
+    "after_pcm_ms": [
+      457,
+      1228,
+      659
+    ],
+    "independent_files": {
+      "rows": 16,
+      "differences": 6,
+      "income_included": 0,
+      "cost_included_cents": [
+        -10001,
+        10001
+      ],
+      "cost_excluded_nonzero_cents": [
+        -10000,
+        -1,
+        1,
+        10000
+      ],
+      "totals_cents": [
+        [
+          64560,
+          64611,
+          51
+        ],
+        [
+          83044,
+          83012,
+          -32
+        ]
+      ],
+      "modified_total_cents": 83013,
+      "recipients": 0,
+      "drafts": 2
+    }
+  },
+  "later_gap_guard": "2ae47c9"
+}
