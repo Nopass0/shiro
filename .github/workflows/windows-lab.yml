@@ -397,6 +397,31 @@ jobs:
           path: staging/office-row-repair/**
           if-no-files-found: warn
           retention-days: 5
+      - name: Reconcile a separate bill embedded in the offline letter and test stale sources
+        if: always() && !cancelled() && steps.grid.outcome == 'success'
+        env:
+          SHIRO_OFFICE_RECEIPT: '1'
+          SHIRO_OFFICE_INVOICE: '1'
+          SHIRO_RECEIPT_SEED: '9016703'
+          SHIRO_OFFICE_SPEECH: '1'
+          SHIRO_LAB_PLAYBACK: '1'
+          SHIRO_OFFICE_VOICE: '1'
+        run: |
+          & .\.venv\Scripts\python.exe -B -m pytest -q tests/test_office_invoice.py tests/test_office_envelope.py
+          if ($LASTEXITCODE -ne 0) { throw 'Invalid image selection or letter isolation' }
+          & .\.venv\Scripts\python.exe -B -m bench.office_receipt.invoice_client staging/office-invoice --prepare --seed 9016703
+          if ($LASTEXITCODE -ne 0) { throw 'Unverified local CSV or receipt' }
+          cargo test --quiet --locked --bin shiro office_invoice_runtime -- --ignored --nocapture --test-threads=1
+          if ($LASTEXITCODE -ne 0) { throw 'Incorrect bill, stale file guard or restore' }
+          & .\.venv\Scripts\python.exe -B -m bench.office_receipt.invoice_client staging/office-invoice --verify --seed 9016703
+      - name: Save only the fictional PNG letter trial and its screen and speech evidence
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: office-invoice
+          path: staging/office-invoice/**
+          if-no-files-found: warn
+          retention-days: 5
       - name: Compare intersections on independently shuffled sheets and angled monitor renderings
         if: always() && !cancelled() && steps.grid.outcome == 'success'
         run: |

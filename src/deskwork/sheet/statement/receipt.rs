@@ -10,6 +10,7 @@ use image::{
 };
 
 mod row_voice;
+mod rows;
 
 const LIMIT: usize = 8 * 1024 * 1024;
 const BAD_IMAGE: &str = "Нужен обычный PNG или JPEG до 8 МБ и 16 Мп без прозрачности.";
@@ -43,6 +44,7 @@ impl Mode {
 pub(in crate::deskwork::sheet) enum Action {
     File,
     Message,
+    Rows,
     Window(Target),
     Devices,
     Camera(usize),
@@ -56,6 +58,7 @@ impl Action {
             Self::Camera(_) => "Один кадр с выбранной камеры и проверка видимой суммы…",
             Self::Window(_) => "Проверяю сумму на кадре выбранного окна…",
             Self::Message => "Сверяю один PNG из выбранного письма…",
+            Self::Rows => "Ищу строки с суммами в одном PNG из письма…",
             _ => "Проверяю сумму на выбранном снимке…",
         }
     }
@@ -81,6 +84,8 @@ pub(super) struct Review {
     fields: Vec<ColumnRef>,
     pub(super) picture: bool,
     used_picture: bool,
+    menu: rows::Menu,
+    pick: Option<rows::Selection>,
     selected: usize,
     label: String,
     code: String,
@@ -191,6 +196,8 @@ impl Review {
     }
     pub(super) fn leave(&mut self) {
         self.visible = false;
+        self.menu = Default::default();
+        self.pick = None;
         self.dictation = Default::default();
         self.target = None;
         self.camera = false;
@@ -232,11 +239,13 @@ impl Review {
     }
     fn reset(&mut self) {
         self.used_picture = false;
+        self.menu = Default::default();
         self.result = None;
         self.checked_by_user = false;
         self.reason.clear();
     }
     fn edited(&mut self, feedback: &mut spoken::Spoken) {
+        self.pick = None;
         // Номер меняется во время реплики. Даже подтверждённая пользователем
         // старая строка больше не подтверждает новую.
         self.dictation.clear();
@@ -559,9 +568,9 @@ fn read_frame(
     Ok(result)
 }
 
-fn message(root: &Path, report: &Report, stop: &Halt, global: &Halt) -> Result<ResultView, String> {
+fn attachment(root: &Path, report: &Report, stop: &Halt, global: &Halt) -> Result<Vec<u8>, String> {
     let r = &report.statement.receipt;
-    if !r.picture || !r.ready() || r.mode != Mode::Document {
+    if !r.picture || r.mode != Mode::Document {
         return Err(BAD_READ.into());
     }
     let raw = report.book.read_mail(stop, global)?;
@@ -570,7 +579,21 @@ fn message(root: &Path, report: &Report, stop: &Halt, global: &Halt) -> Result<R
     if !(48..=1 << 20).contains(&frame.len()) || !frame.starts_with(b"\x89PNG\r\n\x1a\n") {
         return Err(BAD_IMAGE.into());
     }
-    read_frame(root, r, frame, None, stop, global)
+    Ok(frame)
+}
+
+fn message(root: &Path, report: &Report, stop: &Halt, global: &Halt) -> Result<ResultView, String> {
+    let r = &report.statement.receipt;
+    if !r.ready() {
+        return Err(BAD_READ.into());
+    }
+    let frame = attachment(root, report, stop, global)?;
+    let hash = digest(&frame);
+    let result = read_frame(root, r, frame, None, stop, global)?;
+    if let Some(pin) = &r.pick {
+        pin.check(&hash, r.query(), &result.preview)?;
+    }
+    Ok(result)
 }
 
 fn check_files(report: &Report, stop: &Halt, global: &Halt) -> Result<(), String> {
@@ -617,6 +640,12 @@ pub(super) fn run(
     }
     r.attempted = true;
     r.reset();
+    if !matches!(action, Action::Message) {
+        r.pick = None;
+    }
+    if matches!(action, Action::Rows) {
+        return rows::load(root, report, stop, global);
+    }
     if !r.ready() {
         return Err(BAD_READ.into());
     }
@@ -917,6 +946,14 @@ pub(super) fn panel(
             {
                 request = Some(Action::Message);
             }
+            if r.picture
+                && r.mode == Mode::Document
+                && r.row_code().is_none()
+                && !r.dictation.wait_for_input()
+                && key(ui, "Строки из PNG", !r.menu.is_empty())
+            {
+                request = Some(Action::Rows);
+            }
             if ui
                 .add_enabled_ui(r.ready(), |ui| {
                     if r.picture {
@@ -996,6 +1033,16 @@ pub(super) fn panel(
             });
         }
         ui.add_space(6.);
+        if let Some(pick) = r.menu.show(ui) {
+            r.select(pick, feedback);
+        }
+        if r.pick.is_some() && !r.used_picture {
+            ui.label(text(
+                "Подпись выбрана. Перепроверь сумму через «Прочитать PNG из письма».",
+                13.,
+                LILAC,
+            ));
+        }
         if r.picture && r.used_picture {
             ui.label(text(
                 "Источник — PNG из выбранного письма. Сверь строку по фрагментам.",

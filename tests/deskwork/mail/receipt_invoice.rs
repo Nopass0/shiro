@@ -124,8 +124,17 @@ fn office_invoice_runtime() {
     lab.lower(PROBE);
     lab.click(PROBE);
     lab.settle("again");
-    lab.click("Итого");
-    grid::replace_number(&mut lab, "К оплате", "edited");
+    lab.click("Строки из PNG");
+    lab.settle("rows");
+    same(&lab, None, false);
+    for shown in ["Услуги", "Скидка", "К оплате"] {
+        text_rect(&lab.out, shown);
+    }
+    lab.lower("К оплате");
+    lab.click("К оплате");
+    lab.view("edited");
+    text_rect(&lab.out, "К оплате");
+    same(&lab, None, false);
     lab.click(READ);
     check(&mut lab, "matched", Some(75050), true);
     voice.collect(&mut lab, "matched");

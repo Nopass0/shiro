@@ -31,7 +31,7 @@ MARK = b"shiro-office-invoice-01"
 PHRASES = {k: bundle.PHRASES[k] for k in ("book", "difference", "matched", "saved")}
 
 
-def bill():
+def render_bill():
     image = Image.new("RGB", (1160, 660), "#f3f6fd")
     d = ImageDraw.Draw(image)
     ink = "#192d48"
@@ -58,6 +58,16 @@ def bill():
     buf = io.BytesIO()
     image.save(buf, format="PNG", optimize=False)
     return buf.getvalue()
+
+
+def bill():
+    # Один PNG на обеих ОС. Версии FreeType и libpng влияют на результат
+    # генератора, но не должны влиять на побайтовую проверку входов.
+    from bench.office_start import PNG_SHA
+
+    data = read(Path("bench/fixtures/office/statement.png"), 50_000)
+    require(digest(data) == PNG_SHA, "Контрольная картинка изменилась")
+    return data
 
 
 def inputs(raw):
@@ -266,7 +276,8 @@ def history(folder, route, files):
             "К книге и письму",
             "Подготовить письмо",
             "Сверить PNG из письма",
-            "Итого",
+            "Строки из PNG",
+            "К оплате",
             "Прочитать PNG из письма",
             "К книге и письму",
             "Подготовить письмо",
@@ -313,7 +324,9 @@ def history(folder, route, files):
                 "frame.blocked",
                 "state.blocked",
                 "frame.again",
-                "click.Итого",
+                "click.Строки из PNG",
+                "frame.rows",
+                "click.К оплате",
                 "frame.edited",
                 "frame.matched",
                 "read.matched",

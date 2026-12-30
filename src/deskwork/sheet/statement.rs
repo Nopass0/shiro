@@ -90,7 +90,9 @@ impl Review {
                     Cue::ReadAgain
                 }
             }),
-            Step::Receipt(action) if !matches!(action, receipt::Action::Devices) => {
+            Step::Receipt(action)
+                if !matches!(action, receipt::Action::Devices | receipt::Action::Rows) =>
+            {
                 self.receipt.cue()
             }
             _ => None,
