@@ -137,7 +137,33 @@ def run(a):
     torch.manual_seed(a.seed)
     train, val, test, (hx, hy, nt), (tx, ty, ne) = prepare(a.device)
     net = PlanNetwork().to(a.device)
-    opt = optimizer(a.optimizer, net.parameters(), a.lr)
+    init_scale = getattr(a, "query_scale", 1.0)
+    if not 0.0 <= init_scale <= 2.0:
+        raise ValueError("invalid query scale")
+    if init_scale != 1.0:
+        with torch.no_grad():
+            net.query.weight.mul_(init_scale)
+    if a.optimizer == "clock":
+        from .row_clock import RowClock, clip_rows
+
+        net.query.sparse = True
+        method = RowClock
+        extra = {}
+        if getattr(a, "clock_library", None):
+            from bench.clock_native import NativeClock
+
+            method = NativeClock
+            extra["library"] = a.clock_library
+        opt = method(
+            net.parameters(),
+            **extra,
+            lr=a.lr,
+            packing=a.pack,
+            response=a.response,
+            align=a.align,
+        )
+    else:
+        opt = optimizer(a.optimizer, net.parameters(), a.lr)
     a.out.mkdir(exist_ok=True, parents=True)
     best = -1
     rep = dict(
@@ -155,6 +181,11 @@ def run(a):
             p.numel() for n, p in net.named_parameters() if not n.startswith("web.")
         ),
     )
+    rep.update(query_scale=init_scale, threads=a.threads, batch=a.batch)
+    if a.optimizer == "clock":
+        rep.update(
+            response=a.response, packing=a.pack, align=a.align, native=bool(extra)
+        )
     path = a.out / "planner.npz"
     start = time.perf_counter()
     for step in range(a.steps + 1):
@@ -192,7 +223,12 @@ def run(a):
             loss = loss + a.aux * F.cross_entropy(net.forecast(hx[j]), hy[j])
         opt.zero_grad(set_to_none=True)
         loss.backward()
-        torch.nn.utils.clip_grad_norm_(net.parameters(), 1.0, error_if_nonfinite=True)
+        if a.optimizer == "clock":
+            clip_rows(net.parameters(), 1.0)
+        else:
+            torch.nn.utils.clip_grad_norm_(
+                net.parameters(), 1.0, error_if_nonfinite=True
+            )
         opt.step()
     runtime = Planner(path)
     net.load_state_dict(
@@ -224,6 +260,11 @@ if __name__ == "__main__":
     p.add_argument("--batch", type=int, default=192)
     p.add_argument("--seed", type=int, default=313)
     p.add_argument("--optimizer", default="adamw")
+    p.add_argument("--pack", choices=["bf16", "int8", "float"], default="int8")
+    p.add_argument("--query-scale", type=float, default=1.0)
+    p.add_argument("--clock-library", type=Path)
+    p.add_argument("--response", type=float, default=0.12)
+    p.add_argument("--align", type=float, default=0.0)
     p.add_argument("--lr", type=float, default=0.0035)
     p.add_argument("--device", default="cpu")
     p.add_argument("--steps", type=int, default=5200)

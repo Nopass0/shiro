@@ -1,0 +1,375 @@
+{
+  "arch": "x86_64",
+  "pytorch": "2.8.0+cpu",
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "warmup": 5,
+  "threads": 1,
+  "scope": "Shuffled optimizer step only. Prebuilt dense or coalesced COO gradients. Times are per call. Not a quality comparison.",
+  "seed": 19491,
+  "cases": [
+    {
+      "shape": [
+        8192,
+        64
+      ],
+      "active": 8,
+      "repeats": 101,
+      "adamw": {
+        "thread": {
+          "median_us": 8471.57,
+          "p95_us": 22532.81
+        },
+        "wall": {
+          "median_us": 9553.63,
+          "p95_us": 37791.96
+        },
+        "state_bytes": 4194308
+      },
+      "sparse_adam": {
+        "thread": {
+          "median_us": 680.81,
+          "p95_us": 4452.2
+        },
+        "wall": {
+          "median_us": 702.26,
+          "p95_us": 7187.45
+        },
+        "state_bytes": 4194304
+      },
+      "row_torch": {
+        "thread": {
+          "median_us": 1272.87,
+          "p95_us": 5849.46
+        },
+        "wall": {
+          "median_us": 1274.93,
+          "p95_us": 8552.66
+        },
+        "state_bytes": 655360
+      },
+      "row_rust": {
+        "thread": {
+          "median_us": 341.65,
+          "p95_us": 2520.83
+        },
+        "wall": {
+          "median_us": 345.08,
+          "p95_us": 3395.95
+        },
+        "state_bytes": 655360
+      }
+    },
+    {
+      "shape": [
+        8192,
+        64
+      ],
+      "active": 32,
+      "repeats": 101,
+      "adamw": {
+        "thread": {
+          "median_us": 7674.75,
+          "p95_us": 30871.87
+        },
+        "wall": {
+          "median_us": 8151.12,
+          "p95_us": 50133.41
+        },
+        "state_bytes": 4194308
+      },
+      "sparse_adam": {
+        "thread": {
+          "median_us": 814.56,
+          "p95_us": 6440.44
+        },
+        "wall": {
+          "median_us": 818.42,
+          "p95_us": 6443.82
+        },
+        "state_bytes": 4194304
+      },
+      "row_torch": {
+        "thread": {
+          "median_us": 1162.73,
+          "p95_us": 6304.47
+        },
+        "wall": {
+          "median_us": 1165.53,
+          "p95_us": 6308.43
+        },
+        "state_bytes": 655360
+      },
+      "row_rust": {
+        "thread": {
+          "median_us": 362.95,
+          "p95_us": 1991.07
+        },
+        "wall": {
+          "median_us": 364.53,
+          "p95_us": 2005.36
+        },
+        "state_bytes": 655360
+      }
+    },
+    {
+      "shape": [
+        8192,
+        64
+      ],
+      "active": 256,
+      "repeats": 101,
+      "adamw": {
+        "thread": {
+          "median_us": 5471.87,
+          "p95_us": 11075.71
+        },
+        "wall": {
+          "median_us": 5703.81,
+          "p95_us": 26831.07
+        },
+        "state_bytes": 4194308
+      },
+      "sparse_adam": {
+        "thread": {
+          "median_us": 1298.21,
+          "p95_us": 4184.1
+        },
+        "wall": {
+          "median_us": 1311.75,
+          "p95_us": 4579.09
+        },
+        "state_bytes": 4194304
+      },
+      "row_torch": {
+        "thread": {
+          "median_us": 1549.46,
+          "p95_us": 5122.67
+        },
+        "wall": {
+          "median_us": 1559.57,
+          "p95_us": 5438.31
+        },
+        "state_bytes": 655360
+      },
+      "row_rust": {
+        "thread": {
+          "median_us": 528.0,
+          "p95_us": 1822.13
+        },
+        "wall": {
+          "median_us": 533.38,
+          "p95_us": 1962.14
+        },
+        "state_bytes": 655360
+      }
+    },
+    {
+      "shape": [
+        8192,
+        64
+      ],
+      "active": 1700,
+      "repeats": 101,
+      "adamw": {
+        "thread": {
+          "median_us": 4380.0,
+          "p95_us": 16025.14
+        },
+        "wall": {
+          "median_us": 4469.76,
+          "p95_us": 29832.12
+        },
+        "state_bytes": 4194308
+      },
+      "sparse_adam": {
+        "thread": {
+          "median_us": 4673.03,
+          "p95_us": 16871.41
+        },
+        "wall": {
+          "median_us": 5077.88,
+          "p95_us": 31795.92
+        },
+        "state_bytes": 4194304
+      },
+      "row_torch": {
+        "thread": {
+          "median_us": 4415.64,
+          "p95_us": 14089.39
+        },
+        "wall": {
+          "median_us": 4756.24,
+          "p95_us": 27908.81
+        },
+        "state_bytes": 655360
+      },
+      "row_rust": {
+        "thread": {
+          "median_us": 1424.22,
+          "p95_us": 4816.21
+        },
+        "wall": {
+          "median_us": 1502.07,
+          "p95_us": 21074.25
+        },
+        "state_bytes": 655360
+      }
+    },
+    {
+      "shape": [
+        8192,
+        64
+      ],
+      "active": 8192,
+      "repeats": 101,
+      "adamw": {
+        "thread": {
+          "median_us": 5202.09,
+          "p95_us": 20285.76
+        },
+        "wall": {
+          "median_us": 5641.92,
+          "p95_us": 31259.66
+        },
+        "state_bytes": 4194308
+      },
+      "sparse_adam": {
+        "thread": {
+          "median_us": 18619.35,
+          "p95_us": 49765.55
+        },
+        "wall": {
+          "median_us": 22546.96,
+          "p95_us": 64899.93
+        },
+        "state_bytes": 4194304
+      },
+      "row_torch": {
+        "thread": {
+          "median_us": 19384.47,
+          "p95_us": 73244.9
+        },
+        "wall": {
+          "median_us": 20985.26,
+          "p95_us": 88472.88
+        },
+        "state_bytes": 655360
+      },
+      "row_rust": {
+        "thread": {
+          "median_us": 2571.55,
+          "p95_us": 12195.61
+        },
+        "wall": {
+          "median_us": 2598.82,
+          "p95_us": 14629.53
+        },
+        "state_bytes": 655360
+      }
+    },
+    {
+      "shape": [
+        262144,
+        64
+      ],
+      "active": 32,
+      "repeats": 101,
+      "adamw": {
+        "thread": {
+          "median_us": 253047.33,
+          "p95_us": 708486.05
+        },
+        "wall": {
+          "median_us": 371644.22,
+          "p95_us": 998795.87
+        },
+        "state_bytes": 134217732
+      },
+      "sparse_adam": {
+        "thread": {
+          "median_us": 891.91,
+          "p95_us": 4147.65
+        },
+        "wall": {
+          "median_us": 983.64,
+          "p95_us": 17791.12
+        },
+        "state_bytes": 134217728
+      },
+      "row_torch": {
+        "thread": {
+          "median_us": 1302.46,
+          "p95_us": 5864.85
+        },
+        "wall": {
+          "median_us": 1376.19,
+          "p95_us": 11057.62
+        },
+        "state_bytes": 20971520
+      },
+      "row_rust": {
+        "thread": {
+          "median_us": 544.03,
+          "p95_us": 2636.56
+        },
+        "wall": {
+          "median_us": 559.47,
+          "p95_us": 5574.9
+        },
+        "state_bytes": 20971520
+      }
+    },
+    {
+      "shape": [
+        262144,
+        64
+      ],
+      "active": 1700,
+      "repeats": 101,
+      "adamw": {
+        "thread": {
+          "median_us": 177944.67,
+          "p95_us": 396942.78
+        },
+        "wall": {
+          "median_us": 235494.54,
+          "p95_us": 511829.62
+        },
+        "state_bytes": 134217732
+      },
+      "sparse_adam": {
+        "thread": {
+          "median_us": 5253.78,
+          "p95_us": 18758.08
+        },
+        "wall": {
+          "median_us": 8683.94,
+          "p95_us": 27477.08
+        },
+        "state_bytes": 134217728
+      },
+      "row_torch": {
+        "thread": {
+          "median_us": 3996.79,
+          "p95_us": 16352.83
+        },
+        "wall": {
+          "median_us": 6413.39,
+          "p95_us": 20539.89
+        },
+        "state_bytes": 20971520
+      },
+      "row_rust": {
+        "thread": {
+          "median_us": 2089.87,
+          "p95_us": 6057.7
+        },
+        "wall": {
+          "median_us": 2347.34,
+          "p95_us": 8799.12
+        },
+        "state_bytes": 20971520
+      }
+    }
+  ]
+}
