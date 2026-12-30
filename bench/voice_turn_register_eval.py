@@ -114,7 +114,7 @@ def run(a):
         "modes": [*audit.MODES, *MODES],
         "scope": "Development comparisons after inspecting the 88-item dialogue set. Reference and turn arms from the earlier matched audit. Clock changes pause timing only. Soft and tone use the same clock plus learned rank transport. No speech used in the synthesizer. CPU times across separate runs are not comparable.",
     }
-    voice = DesktopVoice(a.base, threads=1)
+    voice = DesktopVoice(a.base, turn_pauses=False, threads=1)
     if voice.identity != SOURCE or not voice.boundaries or not voice.tint:
         raise ValueError("matching cl15 required")
     voice.fast_cpu = False

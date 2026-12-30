@@ -22,6 +22,7 @@ from . import (
     mel_packet,
     mel_questions,
     mel_request,
+    mel_turn,
 )
 from .articulation import lead, margins
 from .mel import Synth, durations, letters, segment, stretch
@@ -440,6 +441,18 @@ class StreamingSynth(Synth):
                 and any(g.kind in ("send", "win") for g in groups)
             ):
                 self._noise_order = mel_links.noise_order(original, spans)
+            if (
+                self.settings.get("turn_pauses")
+                and clusters is not None
+                and mel_turn.eligible(self.settings)
+            ):
+                selected = tuple(mel_turn.regions(plain, following=following))
+                changed = mel_turn.on_clock(
+                    plain, spans, selected, self.settings["rate"]
+                )
+                if changed is not spans:
+                    self._noise_order = mel_links.noise_order(spans, changed)
+                    spans = changed
         n = int(spans.sum())
         if n < 2 or n > 2048:
             raise ValueError("bad duration")

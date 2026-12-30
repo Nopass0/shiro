@@ -150,7 +150,9 @@ def listen(listener, camp, raw, transcript):
 def run(a):
     a.work.mkdir(parents=True, exist_ok=True)
     corpus = overlaps(a.root)
-    voice = DesktopVoice(a.base, threads=1, reactions=False, breaths=False)
+    voice = DesktopVoice(
+        a.base, turn_pauses=False, threads=1, reactions=False, breaths=False
+    )
     if (
         voice.identity != SOURCE
         or not voice.tint

@@ -159,7 +159,9 @@ def rows(root, voice):
 
 
 def collect(a):
-    voice = DesktopVoice(a.base, threads=1, reactions=False, request_joins=False)
+    voice = DesktopVoice(
+        a.base, turn_pauses=False, threads=1, reactions=False, request_joins=False
+    )
     voice.fast_cpu = False
     if voice.identity != SOURCE or not voice.boundaries or not voice.tint:
         raise ValueError("requires cl15 with all calibrated voice profiles")

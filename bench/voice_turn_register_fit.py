@@ -19,10 +19,10 @@ from bench import voice_turn_register as reg
 from bench.voice_cadence_fit import verify
 from bench.voice_clock import ROOT, digest
 from bench.voice_links import save
-from bench.voice_turn import regions
 from bench.voice_turn_fit import DIRECT
 from shira.mel import letters
 from shira.mel_emphasis import SOURCE
+from shira.mel_turn import regions
 
 PROBES = np.linspace(0.03, 0.97, 25)
 

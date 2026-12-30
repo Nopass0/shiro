@@ -302,6 +302,7 @@ def run(
     )
     voice = DesktopVoice(
         a.base,
+        turn_pauses=False,
         threads=1,
         pacing=False,
         final_clock=False,

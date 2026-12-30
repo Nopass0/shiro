@@ -47,7 +47,7 @@ def run(a):
     if signature(rows) != SIGNATURE:
         raise ValueError("changed board")
     cache = json.loads((a.work / "scores.json").read_text(encoding="utf8"))["records"]
-    voice = DesktopVoice(a.base, threads=1)
+    voice = DesktopVoice(a.base, turn_pauses=False, threads=1)
     if (
         voice.identity != SOURCE
         or not voice.request_joins

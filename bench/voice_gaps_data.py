@@ -74,7 +74,9 @@ def track(voice, text, style):
 def rows(base, root):
     from scripts.speech_shards import restore
 
-    voice = DesktopVoice(base, threads=1, reactions=False, lift=False)
+    voice = DesktopVoice(
+        base, turn_pauses=False, threads=1, reactions=False, lift=False
+    )
     if voice.identity != SOURCE or not voice.boundaries or not voice.tint:
         raise ValueError("requires a calibrated cl15 voice")
     for i, (split, _, style, row) in enumerate(selected(root)):

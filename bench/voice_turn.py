@@ -7,81 +7,16 @@ Use only explicit internal punctuation. Never extend an unmarked end.
 
 from __future__ import annotations
 
-import re
-from typing import NamedTuple
-
 import numpy as np
 
 from shira.mel_cadence import confidence
 from shira.mel_dialogue import SIZE
 from shira.mel_links import F, curve, project, ramp
 from shira.mel_questions import QUERY
+from shira.mel_turn import ENDING
 
-BREAK = re.compile(r"[.!?](?= [а-яё])")
-ENDING = re.compile(r"[.!?]")
 REFERENCE = (370, 455, 533)
 GAIN_DB = -5.85
-
-
-class Region(NamedTuple):
-    left: int
-    right: int
-    short: bool
-    question: bool
-    final: bool
-
-
-def regions(t, *, following=False):
-    """Only acoustic sentence joins, not a connective, comma or a new packet."""
-    start = 0
-    for m in ENDING.finditer(t):
-        j = m.start()
-        a = start
-        start = j + 2
-        if j <= a or not t[j - 1].isalpha():
-            continue
-        final = j + 1 == len(t)
-        if final and not following:
-            continue
-        if not final and BREAK.match(t, j) is None:
-            continue
-        yield Region(a, j, len(t[a:j].split()) <= 2, t[j] == "?", final)
-
-
-def on_clock(t, d, selected, rate):
-    """Restore a pause towards 370–455 ms, preserving the left/right split.
-
-    Forty-three cl15 frames at the default rate approximate 455 ms. Blend
-    with the predicted clock to leave smaller openings and varied phrasing.
-    """
-    if not selected or len(t) != len(d) or not 0.87 <= rate <= 1.33:
-        return d
-    factor = (rate / 1.09) ** 0.65
-    x = d.copy()
-    for r in selected:
-        j = r.right
-        if r.final:
-            # The next independent window will supply its own entry silence.
-            x[j] = max(x[j], round(29 * factor))
-            continue
-        a, b = x[j : j + 2]
-        if a + b > 52 * factor:
-            continue
-        base = 41 if r.question else 38 if t[j] == "!" else 35
-        target = round(base * factor + 0.34 * (a + b - 16 * factor))
-        count = int(max(a + b, min(51 * factor, target)))
-        if count <= a + b:
-            continue
-        # Assign the extra frames to punctuation and space, never a phone.
-        left = round(count * (a / (a + b) if a + b >= 4 else 0.64))
-        x[j : j + 2] = left, count - left
-    n = int(x.sum())
-    if n >= 2048 or np.array_equal(x, d):
-        return d
-    # Retain the original paired shape parity even in the probe harness.
-    if (n - int(d.sum())) % 2:
-        x[selected[0].right] += 1
-    return x
 
 
 def short_questions(t, h, d, tick, w):

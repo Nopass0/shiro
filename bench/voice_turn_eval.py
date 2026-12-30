@@ -27,31 +27,10 @@ from bench.voice_turn_fit import HOP, near_silence
 from shira import mel_links, mel_stream
 from shira.mel_emphasis import SOURCE
 from shira.mel_sampler import DesktopVoice
+from shira.mel_turn import eligible, on_clock, regions
 
 MODES = ("stock", "level", "turn")
 PAIRS = (("stock", "level"), ("level", "turn"), ("stock", "turn"))
-
-
-def eligible(cfg):
-    return (
-        cfg.get("tint") is not None
-        and cfg.get("connected")
-        and cfg.get("clusters") is not None
-        and cfg["clusters"].source == SOURCE
-        and not any(
-            cfg.get(k)
-            for k in (
-                "explicit",
-                "marked",
-                "pacing",
-                "final_clock",
-                "cadence",
-                "cue",
-                "packet",
-                "breaths",
-            )
-        )
-    )
 
 
 @contextmanager
@@ -75,10 +54,11 @@ def probe(voice, mode, marks):
     def span(d):
         t = context["plain"]
         cfg = synth.settings
-        selected = tuple(turn.regions(t, following=cfg.get("following")))
+        selected = tuple(regions(t, following=cfg.get("following")))
         use = active and eligible(cfg) and bool(selected)
         if use:
-            changed = turn.on_clock(t, d, selected, cfg["rate"])
+            # Freeze the exploratory 41-frame question target for this study.
+            changed = on_clock(t, d, selected, cfg["rate"], question_base=41)
             if changed is not d:
                 synth._noise_order = mel_links.noise_order(d, changed)
                 d[:] = changed
@@ -217,7 +197,7 @@ def run(a):
     checked = verified_count(
         [(style, t) for _, style, t, _ in prompts], ROOT, ROOT / "cl15/report.json"
     )
-    voice = DesktopVoice(a.base, threads=1)
+    voice = DesktopVoice(a.base, turn_pauses=False, threads=1)
     if voice.identity != SOURCE or not voice.boundaries or not voice.tint:
         raise ValueError("missing active cl15")
     voice.fast_cpu = False
