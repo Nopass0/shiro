@@ -31,6 +31,8 @@ mod paint;
 mod paired;
 #[path = "mail/plan.rs"]
 mod plan;
+#[path = "mail/proof.rs"]
+mod proof;
 #[path = "mail/transfer.rs"]
 mod transfer;
 #[cfg(windows)]

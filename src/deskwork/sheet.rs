@@ -265,6 +265,7 @@ enum Engine {
     Totals,
     Statement,
     Browser,
+    Proof,
     Note,
     Compare,
     Choices,
@@ -280,8 +281,14 @@ fn command(engine: Engine, root: &Path) -> Result<Command, String> {
             cmd.arg("-S");
             "integrations.office.statement"
         }
-        Engine::Browser => {
-            cmd.arg("-S");
+        Engine::Browser | Engine::Proof => {
+            if matches!(engine, Engine::Browser) {
+                cmd.arg("-S");
+            } else {
+                for key in ["OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"] {
+                    cmd.env(key, "1");
+                }
+            }
             statement::browser_env(&mut cmd);
             "integrations.office.statement_browser"
         }

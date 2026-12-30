@@ -308,18 +308,87 @@ def view(docx, *, capture=False, visible=False):
             yield Preview(channel, docx, capture)
 
 
+def image_for_review(page, *, zoom=False):
+    """Только пиксели собственной локальной страницы. DOM недоступен.
+
+    Полный размер ограничиваем до формирования снимка. Ширина 1024 CSS
+    задаётся при подготовке однократного режима просмотра. Высоту берём
+    от поверхности страницы, чтобы проверить таблицу ниже видимой области.
+    """
+    page.check()
+    size = page.call("Page.getLayoutMetrics")["cssContentSize"]
+    if zoom:
+        if size["height"] > 4100:
+            return None
+        page.call(
+            "Emulation.setDeviceMetricsOverride",
+            {"width": 1024, "height": 700, "deviceScaleFactor": 1.5, "mobile": False},
+        )
+        size = page.call("Page.getLayoutMetrics")["cssContentSize"]
+    w, h = size["width"], size["height"]
+    require(
+        type(w) in (int, float)
+        and type(h) in (int, float)
+        and 705 <= w <= 1150
+        and 330 <= h <= 8000
+    )
+    raw = page.call(
+        "Page.captureScreenshot",
+        {
+            "format": "png",
+            "fromSurface": True,
+            "captureBeyondViewport": True,
+            "clip": {"x": 0, "y": 0, "width": w, "height": h, "scale": 1},
+        },
+    )["data"]
+    page.check()
+    return raw
+
+
 def serve(request, close):
     require(
         type(request) is dict
-        and set(request) in ({"body", "capture"}, {"body", "capture", "visible"})
+        and set(request)
+        in (
+            {"body", "capture"},
+            {"body", "capture", "visible"},
+            {"body", "visible", "capture", "proof"},
+        )
     )
     capture = request["capture"]
     visible = request.get("visible", False)
-    require(type(capture) is bool and type(visible) is bool)
+    proof = request.get("proof", False)
+    require(
+        type(capture) is bool
+        and type(visible) is bool
+        and type(proof) is bool
+        and (not proof or visible and not capture)
+    )
     docx = decoded(request["body"], MAX_DOC)
     require(not close.is_set())
-    with view(docx, capture=capture, visible=visible) as page:
+    with view(docx, capture=capture or proof, visible=visible) as page:
         image = None
+        if proof:
+            from .proof import inspect
+
+            page.call("Page.bringToFront")
+            page.check_window()
+            require(not close.is_set())
+            cells, attempts = inspect(
+                image_for_review(page),
+                close.is_set,
+                retake=lambda: image_for_review(page, zoom=True),
+            )
+            require(not close.is_set())
+            page.check()
+            page.check_window()
+            return {
+                "sha256": hashlib.sha256(docx).hexdigest(),
+                "version": page.version,
+                "visible": True,
+                "cells": cells,
+                "attempts": attempts,
+            }
         if capture:
             if visible:
                 page.call("Page.bringToFront")
@@ -366,6 +435,7 @@ def main():
         stage("closed")
     except (
         TypeError,
+        ImportError,
         ValueError,
         RuntimeError,
         LookupError,

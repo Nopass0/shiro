@@ -146,6 +146,9 @@ impl Report {
         if self.only_differences && (self.details || self.labels.is_empty()) {
             return Err("Для письма нужны только отмеченные числовые расхождения.".into());
         }
+        if self.statement.blocked() {
+            return Err("Перед подготовкой письма сверь цифры отчёта.".into());
+        }
         if !self.preview {
             return Err("Открой предпросмотр письма и проверь вложение.".into());
         }
@@ -173,6 +176,7 @@ impl Report {
                 13.,
                 INK,
             ));
+            self.statement.acknowledge(ui);
             ui.horizontal_wrapped(|ui| {
                 if key(ui, "Показать папку", false) && !training {
                     if let Some(folder) = self.book.path().parent() {
@@ -182,7 +186,11 @@ impl Report {
                 if !self.preview
                     && !self.labels.is_empty()
                     && self.book.destination().is_some()
-                    && primary(ui, "Подготовить письмо")
+                    && ui
+                        .add_enabled_ui(!self.statement.blocked(), |ui| {
+                            primary(ui, "Подготовить письмо")
+                        })
+                        .inner
                 {
                     self.preview = true;
                 }
@@ -261,7 +269,7 @@ impl Report {
                 ui.label(text("Введи тему и текст без управляющих символов.",13.,AMBER));
             }
             ui.horizontal_wrapped(|ui| {
-                create=ui.add_enabled_ui(valid,|ui|primary(ui,"Сохранить черновик EML")).inner;
+                create=ui.add_enabled_ui(valid && !self.statement.blocked(),|ui|primary(ui,"Сохранить черновик EML")).inner;
                 if key(ui,"Свернуть",false) {
                     clear_editors(ui.ctx());
                     self.preview=false;

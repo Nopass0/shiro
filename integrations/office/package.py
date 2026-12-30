@@ -20,6 +20,7 @@ REQUIRED = (
     "shira/window_address.py",
     "shira/window_box.py",
     "shira/window_units.py",
+    "shira/window_numbers.py",
     "data/sight_route.json",
     "models/brief.npz",
     "models/dots.npz",
@@ -29,6 +30,7 @@ REQUIRED = (
     "models/display.onnx",
     "models/window_box.npz",
     "models/window_caption.onnx",
+    "models/window_numbers.onnx",
 )
 
 RUNTIME = (
@@ -39,6 +41,7 @@ RUNTIME = (
     "integrations/office/totals.py",
     "integrations/office/statement.py",
     "integrations/office/statement_browser.py",
+    "integrations/office/proof.py",
     "integrations/office/note.py",
     "integrations/office/reconcile.py",
     "integrations/office/matching.py",

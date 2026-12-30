@@ -22,6 +22,7 @@ on:
           - office_decision
           - office_catalog
           - office_unseen
+          - office_proof
           - compare
           - compare_examples
 
@@ -168,6 +169,51 @@ jobs:
         with:
           name: office-unseen-fresh
           path: staging/office-unseen-fresh/**
+          if-no-files-found: warn
+          retention-days: 5
+  office_proof:
+    if: inputs.suite == 'office_proof'
+    name: Check saved report values in an isolated Edge window
+    runs-on: windows-2025
+    timeout-minutes: 18
+    env:
+      CARGO_PROFILE_TEST_DEBUG: '0'
+      CARGO_INCREMENTAL: '0'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - name: Prepare a private runtime and synthetic workbooks
+        run: |
+          python -m venv .venv
+          if ($LASTEXITCODE -ne 0) { throw 'No private Python runtime' }
+          & .\.venv\Scripts\python.exe -m pip install --only-binary=:all: numpy==2.2.6 onnxruntime==1.24.4 opencv-python-headless==4.12.0.88 pillow==11.3.0 pytest
+          if ($LASTEXITCODE -ne 0) { throw 'Missing recognition libraries' }
+          & .\.venv\Scripts\python.exe -B -m pytest -q tests/test_office_proof.py
+          if ($LASTEXITCODE -ne 0) { throw 'Numeric checks failed' }
+          & .\.venv\Scripts\python.exe -B -m bench.office_proof staging/office-proof --prepare --seed 42936104
+      - name: Render unseen values across four scales and six number formats
+        run: |
+          & .\.venv\Scripts\python.exe -B -u -m bench.office_proof staging/office-proof --layouts --seed 42936104
+      - name: Verify consent, cancellation, independent arithmetic and changed report detection
+        env:
+          SHIRO_OFFICE_PROOF: '1'
+          SHIRO_OFFICE_REPORT: '1'
+        run: |
+          cargo test --quiet --locked --bin shiro sheet::statement -- --test-threads=1
+          if ($LASTEXITCODE -ne 0) { throw 'Rust ledger validation failed' }
+          cargo test --quiet --locked --bin shiro office_proof_runtime -- --ignored --nocapture --test-threads=1
+          if ($LASTEXITCODE -ne 0) { throw 'Unexpected result in the desktop client' }
+          & .\.venv\Scripts\python.exe -B -m bench.office_proof staging/office-proof --verify --seed 42936104
+      - name: Retain only synthetic files and the controlled replay
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: office-proof
+          path: staging/office-proof/**
           if-no-files-found: warn
           retention-days: 5
   office_catalog:

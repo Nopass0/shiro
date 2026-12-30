@@ -6,14 +6,18 @@ use crate::theme::*;
 use egui::{Grid, ScrollArea, Ui};
 use sha2::{Digest, Sha256};
 
+mod proof;
+
 const VERIFY: &str = "Числа или названия столбцов не подтверждены. Новый отчёт не записан.";
 const VIEW:&str="Не удалось открыть локальный просмотр. Проверь установку Edge или Chrome. Отчёт остался в папке.";
+const UNCLEAR: &str = "Не удалось проверить цифры в окне. Сверь их вручную или попробуй снова.";
 
 #[derive(Clone)]
 pub(super) enum Step {
     Prepare,
     Save,
     View(Halt),
+    Proof(Halt),
 }
 impl Step {
     pub(super) fn status(&self) -> &'static str {
@@ -21,6 +25,7 @@ impl Step {
             Self::Prepare => "Сверяю суммы по сохранённой книге…",
             Self::Save => "Проверяю и сохраняю отчёт Word…",
             Self::View(_) => "Локальный просмотр в отдельном окне браузера",
+            Self::Proof(_) => "Перепроверяю видимые числа сводки с книгой…",
         }
     }
 }
@@ -30,6 +35,9 @@ pub(super) struct Review {
     expected: Vec<[String; 4]>,
     showing: bool,
     ready: Option<Word>,
+    check: Option<proof::Check>,
+    manual: bool,
+    invalid: bool,
     #[cfg(test)]
     pub(super) capture: Option<(String, Vec<u8>)>,
 }
@@ -70,6 +78,36 @@ impl Review {
     pub(super) fn open(&mut self) -> Option<Step> {
         self.showing = true;
         self.ready.is_none().then_some(Step::Prepare)
+    }
+    pub(super) fn blocked(&self) -> bool {
+        self.invalid || !self.manual && self.check.as_ref().is_some_and(|v| !v.confirmed())
+    }
+    #[cfg(test)]
+    pub(super) fn reviewed(&self) -> Option<[usize; 4]> {
+        self.check
+            .as_ref()
+            .map(|c| [c.matched, c.unclear, c.different, c.attempts.into()])
+    }
+    pub(super) fn acknowledge(&mut self, ui: &mut Ui) {
+        if self.invalid {
+            ui.label(text(
+                "Файлы не подтверждены. Выбери исходник заново или повтори сверку.",
+                14.,
+                AMBER,
+            ));
+            return;
+        }
+        if let Some(check) = self.check.as_ref().filter(|v| !v.confirmed()) {
+            check.show(ui);
+            ui.checkbox(
+                &mut self.manual,
+                text(
+                    "Цифры проверены вручную. Можно подготовить письмо.",
+                    14.,
+                    INK,
+                ),
+            );
+        }
     }
 }
 
@@ -157,10 +195,48 @@ pub(super) fn advance(
             }
             report.book.save_statement(&word.data, stop, global)?;
         }
+        Step::Proof(close) => {
+            // При новой попытке прежнее подтверждение сразу теряет силу.
+            report.statement.check = Some(proof::Check::empty(report.statement.expected.len()));
+            report.statement.manual = false;
+            report.statement.invalid = true;
+            let word = report.statement.ready.as_ref().ok_or(VERIFY)?;
+            let current = prepare(root, report, stop, global)?;
+            if current.data != word.data || current.lines != word.lines {
+                return Err(VERIFY.into());
+            }
+            let data = report.book.read_statement(&word.data, stop, global)?;
+            if close.stopped() {
+                report.statement.invalid = false;
+                return close.check();
+            }
+            let result = display(root, &data, stop, global, &close, true);
+            // Файл мог измениться, пока браузер показывал его снимок.
+            report.book.read_statement(&word.data, stop, global)?;
+            report.statement.invalid = false;
+            close.check()?;
+            let (_, proof) = result.map_err(|_| UNCLEAR)?;
+            let (rows, attempts) = proof.ok_or(UNCLEAR)?;
+            let mut checked = proof::compare(&report.statement.expected, &rows)?;
+            checked.attempts = attempts;
+            close.check()?;
+            report.statement.check = Some(checked);
+        }
         Step::View(close) => {
             let word = report.statement.ready.as_ref().ok_or(VIEW)?;
-            let data = report.book.read_statement(&word.data, stop, global)?;
-            let result = display(root, &data, stop, global, &close)?;
+            let verify = || report.book.read_statement(&word.data, stop, global);
+            let viewed = (|| {
+                let data = verify()?;
+                let result = display(root, &data, stop, global, &close, false);
+                verify()?;
+                Ok::<_, String>(result)
+            })();
+            if viewed.is_err() {
+                report.statement.invalid = true;
+                report.statement.check = None;
+                report.statement.manual = false;
+            }
+            let (result, _) = viewed??;
             #[cfg(test)]
             {
                 report.statement.capture = result;
@@ -199,6 +275,7 @@ pub(super) fn browser_env(cmd: &mut Command) {
 }
 
 type Capture = Option<(String, Vec<u8>)>;
+type Seen = Option<(Vec<[proof::Cell; 3]>, u8)>;
 
 fn display(
     root: &Path,
@@ -206,23 +283,31 @@ fn display(
     stop: &Halt,
     global: &Halt,
     close: &Halt,
-) -> Result<Capture, String> {
+    proof: bool,
+) -> Result<(Capture, Seen), String> {
     stop.check()?;
     global.check()?;
     close.check()?;
-    // Снимок нужен только при проверке из cargo test на вымышленных данных.
-    let capture = cfg!(test);
-    // У обычного клиента всегда открывается видимое окно и нет снимков.
+    // Байты снимка разрешены только тестам на вымышленных данных.
+    // В рабочем режиме из браузера передаются либо числа, либо квитанция.
+    let capture = cfg!(test) && !proof;
     #[cfg(test)]
-    let visible = std::env::var("SHIRO_OFFICE_REPORT").as_deref() == Ok("1");
+    let visible = proof || std::env::var("SHIRO_OFFICE_REPORT").as_deref() == Ok("1");
     #[cfg(not(test))]
     let visible = true;
     let mut wire = serde_json::to_vec(
-        &json!({"body":STANDARD.encode(data),"capture":capture,"visible":visible}),
+        &json!({"body":STANDARD.encode(data),"capture":capture,"visible":visible,"proof":proof}),
     )
     .map_err(|_| VIEW)?;
     wire.push(b'\n');
-    let mut browser = command(Engine::Browser, root)?;
+    let mut browser = command(
+        if proof {
+            Engine::Proof
+        } else {
+            Engine::Browser
+        },
+        root,
+    )?;
     #[cfg(test)]
     browser
         .env("SHIRO_REPORT_STAGES", "1")
@@ -231,11 +316,12 @@ fn display(
     let run = (|| {
         let mut stdin = child.stdin.take().ok_or(VIEW)?;
         let stdout = child.stdout.take().ok_or(VIEW)?;
+        let limit = if capture { SIZE } else { 16384 };
         let output = thread::Builder::new()
             .name("shiro-local-report".into())
             .spawn(move || -> std::io::Result<Vec<u8>> {
                 let mut bytes = vec![];
-                stdout.take(SIZE + 1).read_to_end(&mut bytes)?;
+                stdout.take(limit + 1).read_to_end(&mut bytes)?;
                 Ok(bytes)
             })
             .map_err(|_| VIEW)?;
@@ -248,7 +334,7 @@ fn display(
         let mut signal = Some(stdin);
         let start = Instant::now();
         let mut closing = None;
-        let deadline = Duration::from_secs(if capture { 48 } else { 240 });
+        let deadline = Duration::from_secs(if capture || proof { 48 } else { 240 });
         loop {
             if stop.stopped() || global.stopped() || close.stopped() || start.elapsed() > deadline {
                 signal.take();
@@ -263,9 +349,9 @@ fn display(
                 stop.check()?;
                 global.check()?;
                 if close.stopped() {
-                    return Ok(None);
+                    return Ok((None, None));
                 }
-                if !result.success() || raw.len() as u64 > SIZE {
+                if !result.success() || raw.len() as u64 > limit || proof && closing.is_some() {
                     return Err(VIEW.into());
                 }
                 #[derive(Deserialize)]
@@ -275,23 +361,29 @@ fn display(
                     version: String,
                     image: Option<String>,
                     visible: bool,
+                    cells: Option<Vec<[proof::Cell; 3]>>,
+                    attempts: Option<u8>,
                 }
                 let reply: Opened = serde_json::from_slice(&raw).map_err(|_| VIEW)?;
                 if reply.sha256 != digest(data)
                     || !plain(&reply.version, 96)
                     || reply.image.is_some() != capture
+                    || reply.cells.is_some() != proof
+                    || reply.attempts.is_some() != proof
+                    || reply.attempts.is_some_and(|n| !(1..=2).contains(&n))
+                    || reply.cells.as_ref().is_some_and(|v| v.len() > 40)
                     || reply.visible != visible
                 {
                     return Err(VIEW.into());
                 }
                 return match reply.image {
-                    None => Ok(None),
+                    None => Ok((None, reply.cells.zip(reply.attempts))),
                     Some(encoded) => {
                         let png = STANDARD.decode(encoded).map_err(|_| VIEW)?;
                         if !png.starts_with(b"\x89PNG\r\n\x1a\n") || png.len() > 2 << 20 {
                             return Err(VIEW.into());
                         }
-                        Ok(Some((reply.version, png)))
+                        Ok((Some((reply.version, png)), None))
                     }
                 };
             }
@@ -319,6 +411,12 @@ pub(super) fn panel(report: &mut Report, ui: &mut Ui) -> Option<Step> {
         ui.add_space(6.);
         ui.label(text(&word.lines[0],14.,INK));
         ui.label(text(&word.lines[1],13.,MUTE));
+        if report.statement.invalid {
+            ui.label(text("Не удалось подтвердить файлы. Повтори сверку или выбери исходник заново.",14.,AMBER));
+        } else if let Some(check)=&report.statement.check {
+            ui.add_space(6.);
+            check.show(ui);
+        }
         ui.add_space(9.);
         ui.label(title(if report.only_differences{"Только расхождения"}else{"Все выбранные показатели"},15.,MINT));
         ScrollArea::both().auto_shrink([false,true]).id_salt("word-totals")
@@ -342,8 +440,12 @@ pub(super) fn panel(report: &mut Report, ui: &mut Ui) -> Option<Step> {
         ui.label(text(report.book.path().with_file_name(STATEMENT).display().to_string(),13.,LILAC));
         ui.add_space(6.);
         if written{
-            ui.label(text("Отдельное окно Edge или Chrome покажет содержание отчёта без доступа страницы к сети. Профиль временный. Просмотр закроется через три минуты.",13.,INK));
-            if primary(ui,"Открыть в браузере"){request=Some(Step::View(Halt::default()));}
+            ui.label(text("Edge или Chrome откроет отчёт в отдельном временном профиле без доступа страницы к сети. Просмотр длится до трёх минут.",13.,INK));
+            ui.label(text("Только при проверке я прочитаю цифры со снимка этой страницы. Снимок не сохранится. Окно закроется после сверки.",13.,MUTE));
+            ui.horizontal_wrapped(|ui|{
+                if primary(ui,"Открыть в браузере"){request=Some(Step::View(Halt::default()));}
+                if key(ui,"Проверить цифры в браузере",false){request=Some(Step::Proof(Halt::default()));}
+            });
         }else if primary(ui,"Сохранить отчёт DOCX"){request=Some(Step::Save);}
         ui.label(text("Документ не вкладывается в письмо. Отправки нет.",13.,MINT));
     });

@@ -239,7 +239,9 @@ impl Sheet {
                     14.,
                     MINT,
                 ));
-                if let Some(statement::Step::View(close)) = self.reporting.as_ref() {
+                if let Some(statement::Step::View(close) | statement::Step::Proof(close)) =
+                    self.reporting.as_ref()
+                {
                     if key(ui, "Закрыть просмотр", false) {
                         close.stop();
                     }
