@@ -131,9 +131,12 @@ impl Panel {
         if [a, b].map(Target::bind) != wait.files {
             return;
         }
-        if !matches!(Query::parse(body), Ok(Some(_))) {
-            self.message = condition::HELP.into();
-            return;
+        match intent::interpret(body, [a, b]) {
+            Ok(goal) if goal.fields.is_some() || goal.query.is_some() => {}
+            other => {
+                self.message = other.err().unwrap_or(intent::HELP).into();
+                return;
+            }
         }
         self.forget_editor();
         self.request = body.trim().to_owned();
@@ -154,7 +157,20 @@ impl Sheet {
         {
             return None;
         }
-        let query = Query::parse(&panel.request).ok()??;
+        let [Some(a), Some(b)] = panel
+            .slots
+            .each_ref()
+            .map(|s| s.as_ref().and_then(|s| s.loaded.as_ref().ok()))
+        else {
+            return None;
+        };
+        let goal = intent::interpret(&panel.request, [a, b]).ok()?;
+        if let Some(fields) = goal.fields {
+            return Some(
+                json!({"fields":fields,"query":goal.query.as_ref().map(Query::label),"draft":goal.query.is_some_and(|q|q.draft),"confirmed":false}),
+            );
+        }
+        let query = goal.query?;
         Some(json!({"query":query.label(),"draft":query.draft,"confirmed":false}))
     }
 }

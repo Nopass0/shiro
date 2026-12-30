@@ -117,14 +117,8 @@ fn spoken(s: &str) -> Option<i64> {
     (n > 0 || thousands.is_some()).then_some((thousands.unwrap_or_default() * 1000 + n) * 100)
 }
 
-fn parse_cutoff(s: &str) -> Option<(i64, &'static str)> {
-    let (amount, label) =
-        if let Some(sign) = s.chars().last().filter(|c| matches!(c, '₽' | '$' | '€')) {
-            s.split_at(s.len() - sign.len_utf8())
-        } else {
-            s.rsplit_once(' ')?
-        };
-    let unit = match label {
+pub(super) fn unit_word(label: &str) -> Option<&'static str> {
+    Some(match label {
         "₽" | "руб" | "рубль" | "рубля" | "рублей" | "rub" => "₽",
         "€" | "евро" | "eur" => "€",
         "$" | "доллар" | "доллара" | "долларов" | "usd" => "$",
@@ -133,7 +127,17 @@ fn parse_cutoff(s: &str) -> Option<(i64, &'static str)> {
         "кг" | "килограмм" | "килограмма" | "килограммов" => "кг",
         "ч" | "час" | "часа" | "часов" => "ч",
         _ => return None,
-    };
+    })
+}
+
+fn parse_cutoff(s: &str) -> Option<(i64, &'static str)> {
+    let (amount, label) =
+        if let Some(sign) = s.chars().last().filter(|c| matches!(c, '₽' | '$' | '€')) {
+            s.split_at(s.len() - sign.len_utf8())
+        } else {
+            s.rsplit_once(' ')?
+        };
+    let unit = unit_word(label)?;
     let number = amount.trim();
     if number.starts_with(['-', '+', '−']) {
         return None;

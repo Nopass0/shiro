@@ -12,7 +12,7 @@ pub(super) struct Example {
     before: Option<[[Option<usize>; 2]; 2]>,
 }
 
-fn columns(value: &Pick) -> Columns<'_> {
+pub(super) fn columns(value: &Pick) -> Columns<'_> {
     Columns {
         headers: &value.view.headers,
         units: &value.view.units,

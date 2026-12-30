@@ -503,7 +503,9 @@ fn sheet_pair_choice_in_memory_is_explicit_private_and_revocable() {
     assert!(
         !panel.active() && !panel.confirmed && panel.preview.is_none() && panel.saved.is_none()
     );
-    panel.start(&ctx, Task::Compare(Box::new(get(&panel)), false, None));
+    // Точно тот же фильтр, который виден на форме, должен уйти в расчёт.
+    let query = Query::parse(&panel.request).unwrap();
+    panel.start(&ctx, Task::Compare(Box::new(get(&panel)), false, query));
     settle(&mut panel);
     assert_eq!(
         panel.preview.as_ref().unwrap().data.totals,
@@ -895,3 +897,6 @@ fn office_profiles_session_adopts_second_only_after_review() {
     assert!(!panel.example.applied() && !panel.example.present());
     assert!(!files[0].parent().unwrap().join("Сверка Shiro").exists());
 }
+
+#[path = "intent.rs"]
+mod named;

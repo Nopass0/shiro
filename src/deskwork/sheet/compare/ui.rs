@@ -416,7 +416,7 @@ impl Panel {
             ctx.request_repaint_after(Duration::from_millis(200));
             ui.horizontal_wrapped(|ui| {
                 ui.label(text(
-                    "Слушаю условие. Например, «В письмо только дубли».",
+                    "Слушаю. Назови показатели или условие, например «В письмо только дубли».",
                     14.,
                     MINT,
                 ));
@@ -440,6 +440,39 @@ impl Panel {
             self.forget_editor();
             ctx.request_repaint();
             return true;
+        }
+        if let Ok(goal) = &request {
+            if let Some([i, j]) = goal.fields {
+                let apply = card(TURQ, 10)
+                    .show(ui, |ui| {
+                        ui.set_min_width(ui.available_width());
+                        ui.label(title("Показатели по запросу", 15., MINT));
+                        ui.label(text(
+                            format!(
+                                "1   {}     ·     2   {}",
+                                a.view.headers[i], b.view.headers[j]
+                            ),
+                            14.,
+                            INK,
+                        ));
+                        ui.horizontal_wrapped(|ui| {
+                            let apply = key(ui, "Выбрать показатели", false);
+                            ui.label(text(
+                                "Ключи останутся прежними. Сравнение запускается отдельно.",
+                                13.,
+                                MUTE,
+                            ));
+                            apply
+                        })
+                        .inner
+                    })
+                    .inner;
+                if apply {
+                    self.apply_intent(goal);
+                    ctx.request_repaint();
+                }
+                return true;
+            }
         }
         if self.preview.is_none() && task.is_none() && self.example.present() {
             if self.example.applied() {
@@ -540,7 +573,7 @@ impl Panel {
                         task = Some(Task::Compare(
                             Box::new([a.clone(), b.clone()]),
                             self.confirmed,
-                            request.unwrap_or_default(),
+                            request.ok().and_then(|goal| goal.query),
                         ));
                     }
                     ui.label(text(
@@ -592,7 +625,7 @@ fn filter(
     preview: &mut Option<Box<Preview>>,
     message: &mut String,
     voice: &mut dictate::Voice,
-) -> Result<Option<Query>, &'static str> {
+) -> Result<intent::Intent, &'static str> {
     let mut changed = false;
     ui.horizontal_wrapped(|ui| {
         let width = ui.available_width();
@@ -602,7 +635,7 @@ fn filter(
             egui::TextEdit::singleline(field)
                 .char_limit(512)
                 .id(id)
-                .hint_text("Условие · например, «В письмо только разницы больше 100 ₽»")
+                .hint_text("Сравни цену и тариф. В письмо только разницы больше 100 ₽")
                 .desired_width((width - if speak { 183. } else { 117. }).max(220.)),
         );
         changed |= input.changed();
@@ -627,16 +660,16 @@ fn filter(
         }
     });
     let fields = a.fields().zip(b.fields());
-    let query = Query::parse(field).and_then(|query| {
-        if let (Some(q), Some(([_, i], [_, j]))) = (&query, fields) {
+    let query = intent::interpret(field, [a, b]).and_then(|goal| {
+        if let (None, Some(q), Some(([_, i], [_, j]))) = (goal.fields, &goal.query, fields) {
             if !q.units_match(&a.view.units[i], &b.view.units[j]) {
                 return Err("Для порога нужна та же явная единица в обоих заголовках.");
             }
         }
-        Ok(query)
+        Ok(goal)
     });
     match query.as_ref() {
-        Ok(Some(q)) => {
+        Ok(intent::Intent { query: Some(q), .. }) => {
             let mode = if q.draft {
                 "Если есть строки, покажу черновик."
             } else {
@@ -647,7 +680,11 @@ fn filter(
         Err(error) => {
             ui.label(text(*error, 13., AMBER));
         }
-        Ok(None) if preview.is_none() => {
+        Ok(intent::Intent {
+            query: None,
+            fields: None,
+            ..
+        }) if preview.is_none() => {
             ui.horizontal_wrapped(|ui| {
                 ui.label(text("Примеры", 12., MUTE));
                 for (label, example) in [

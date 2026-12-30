@@ -5,6 +5,7 @@ use super::*;
 mod condition;
 mod dictate;
 mod example;
+mod intent;
 mod memory;
 mod model;
 mod ui;
@@ -209,6 +210,12 @@ impl Panel {
     fn start(&mut self, ctx: &Context, task: Task) {
         if self.active() || !self.expanded || self.global.stopped() {
             return;
+        }
+        if let Task::Compare(_, _, query) = &task {
+            if self.awaiting() || Query::parse(&self.request).as_ref() != Ok(query) {
+                self.message = "Проверь запрос и подтверди выбор показателей.".into();
+                return;
+            }
         }
         // Даже если при импорте автоматически заполнились ровно эти четыре
         // поля, предложение из двух примеров требует отдельного решения.
