@@ -1,0 +1,63 @@
+{
+  "manifest": "f9f87a540ad07e39571c13fb424c3adce4787fccac022077860ba7fa82f71b4f",
+  "examples": {
+    "other": 2303,
+    "sibilant": 197
+  },
+  "time_knots": [
+    4,
+    9,
+    12,
+    16,
+    20
+  ],
+  "mel_knots": [
+    1,
+    9,
+    16,
+    22,
+    28,
+    35,
+    43,
+    51,
+    58,
+    64,
+    73,
+    83,
+    94
+  ],
+  "sibilant_weight": 0.62,
+  "other_weight": 0.171,
+  "metrics": {
+    "other": {
+      "train": {
+        "positive": 983,
+        "negative": 1224,
+        "ordering": 0.968792,
+        "mean_difference": 2.677972
+      },
+      "valid": {
+        "positive": 38,
+        "negative": 58,
+        "ordering": 0.994555,
+        "mean_difference": 3.040817
+      }
+    },
+    "sibilant": {
+      "train": {
+        "positive": 111,
+        "negative": 77,
+        "ordering": 0.602902,
+        "mean_difference": 0.618996
+      },
+      "valid": {
+        "positive": 5,
+        "negative": 4,
+        "ordering": 0.4,
+        "mean_difference": -0.519207
+      }
+    }
+  },
+  "max_abs_difference_installed": 0.0,
+  "parameters": 65
+}

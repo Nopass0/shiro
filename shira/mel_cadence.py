@@ -221,6 +221,8 @@ def adjust(mode, dialogue, plain, hints, spans, cond, prior, *, protect_end=Fals
     q = dialogue.estimate(cond)
     change = attack(q, hints, spans)
     if change is not None:
+        if mode == "restrained":
+            change = change[0] * 0.56, change[1] * 0.56
         cond, prior = project(dialogue, q, *change, cond, prior)
     if mode == "attack" or protect_end:
         return cond, prior
@@ -229,4 +231,6 @@ def adjust(mode, dialogue, plain, hints, spans, cond, prior, *, protect_end=Fals
     change = landing(q, plain)
     if change is None:
         return cond, prior
+    if mode == "restrained":
+        change = change[0] * 0.48, change[1] * 0.48
     return project(dialogue, q, *change, cond, prior)

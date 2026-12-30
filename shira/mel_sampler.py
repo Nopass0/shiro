@@ -130,6 +130,7 @@ class DesktopVoice:
         pacing=False,
         final_clock=False,
         cadence=False,
+        groups=False,
     ):
         front = ArticulatedFront if articulation else RussianFront
         self.front = front(base / "accent.bin")
@@ -164,9 +165,10 @@ class DesktopVoice:
         if pacing not in (False, True, "joins", "phrase"):
             raise ValueError("expected pacing=False, True, 'joins' or 'phrase'")
         self.pacing = pacing
-        if cadence not in (False, "attack", "contour", "speech"):
-            raise ValueError("expected cadence=False, 'attack', 'contour' or 'speech'")
+        if cadence not in (False, "attack", "contour", "speech", "restrained"):
+            raise ValueError("invalid cadence control")
         self.cadence = cadence
+        self.groups = bool(groups)
         if final_clock not in (False, True, "compressed"):
             raise ValueError("expected final_clock=False, True or 'compressed'")
         self.final_clock = final_clock
@@ -326,6 +328,7 @@ class DesktopVoice:
             pacing=self.boundaries if self.pacing else None,
             joins="phrase" if self.pacing == "phrase" else self.pacing == "joins",
             cadence=self.cadence,
+            groups=self.groups,
             final_clock=self.final_clock,
             questions=(
                 self.questions

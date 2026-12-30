@@ -12,6 +12,7 @@ from . import (
     mel_coda,
     mel_emphasis,
     mel_final,
+    mel_groups,
     mel_links,
     mel_numbers,
     mel_pacing,
@@ -188,6 +189,20 @@ class StreamingSynth(Synth):
             if number is None:
                 number = mel_numbers.vowels(text)
         ids, hints = letters(text)
+        groups = ()
+        if (
+            self.settings.get("groups")
+            and clusters is not None
+            and clusters.source == mel_emphasis.SOURCE
+            and not self.settings.get("marked")
+            and not self.settings.get("cue")
+            and not self.settings.get("final_clock")
+            and not self.settings.get("entering")
+            and not self.settings.get("following")
+            and links is None
+            and number is None
+        ):
+            groups = tuple(mel_groups.locate(text.replace("+", ""), hints))
         # Short requests retain the ordinary period clock, even when the
         # caller has verified a following connective. The alternate reading
         # only affects a narrow window of the final syllables.
@@ -224,6 +239,8 @@ class StreamingSynth(Synth):
             x, d = internal(text, controls, self.enc, x, d)
             if diction is not None:
                 x = diction.encode(text, controls, self.enc, x)
+                if groups:
+                    x = mel_groups.encode(text, groups, controls, self.enc, x)
                 if form is not None:
                     x = mel_coda.word_features(
                         text, form, controls, self.enc, x, diction
@@ -337,7 +354,9 @@ class StreamingSynth(Synth):
                 spans = mel_emphasis.timing(
                     style, plain, hints, spans, self.settings["rate"]
                 )
-            if cadence == "speech" and form is None and coda is None:
+            if groups:
+                spans = mel_groups.timing(plain, groups, spans, self.settings["rate"])
+            if cadence in ("speech", "restrained") and form is None and coda is None:
                 spans = mel_cadence.timing(plain, hints, spans, self.settings["rate"])
         n = int(spans.sum())
         if n < 2 or n > 2048:
@@ -410,6 +429,8 @@ class StreamingSynth(Synth):
                     prior,
                     protect_end=form is not None or coda is not None,
                 )
+            if groups:
+                prior = mel_groups.vowel(plain, groups, spans, prior)
             pause = (
                 dialogue.pause(plain, spans, style)
                 if self.settings.get("breaths", False)
