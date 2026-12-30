@@ -135,3 +135,22 @@ def test_early_cancel_source_and_truncated_window():
     z["age"][1, 0, 5] = 3
     with pytest.raises(ValueError, match="source"):
         replay.verify(z)
+
+
+def test_first_held_results_expose_two_bar_failure():
+    result = json.loads(report.FINAL.read_bytes())
+    assert result["freeze_sha256"] == report.sha(report.LOCK)
+    assert result["weights"] == report.protocol()["sha256"]
+    assert (
+        result["per_arm_ticks"]
+        == result["unique_input_windows"] * len(replay.panel(True)) * replay.TICKS
+    )
+    assert result["assessment"] == report.assess(result["conditions"])
+    assert not result["assessment"]["pass_all"]
+    assert result["conditions"]["20_two_bars_stop"]["learned"]["cancel4"] == 0
+    assert result["assessment"]["clean"]["excess_live_loss"] == 0
+    assert result["assessment"]["known"]["learned"]["nonzero_while_frozen"] == 1
+    assert result["assessment"]["novel"]["learned"]["nonzero_while_frozen"] == 790
+    report.check_distinct(result["rows"])
+    for r, expected in zip(result["rows"], report.targets(), strict=True):
+        assert all(r[k] == v for k, v in expected.items())
