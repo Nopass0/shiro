@@ -122,6 +122,9 @@ def run(args):
         "table": digest(TABLE),
         "sha": {f.stem: digest(f) for f in files},
     }
+    graph = models / "situations.onnx"
+    if graph.is_file():
+        report["scene_graph"] = digest(graph)
     log = []
     with TemporaryDirectory() as tmp:
         app = Local(base, models, Path(tmp), Path(tmp), log.append)

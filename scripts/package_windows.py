@@ -84,6 +84,7 @@ TIMBRE = {
 MODELS = [
     "affect.npz",
     "smalltalk.npz",
+    "situations.onnx",
     "commands.onnx",
     "detector.onnx",
     "draft.npz",

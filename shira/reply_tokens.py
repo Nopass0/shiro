@@ -111,7 +111,7 @@ def next_thread(previous, row):
         body,
         move,
         MOVES[move] == "listen"
-        or (previous.quiet and MOVES[move] in ("done", "thanks", "doubt")),
+        or (previous.quiet and MOVES[move] in ("done", "thanks", "doubt", "next")),
         previous.alternate or body == BODY["variant"],
         previous.second or body == BODY["second"],
         previous.asked or (end == 1),

@@ -31,6 +31,7 @@ from .reply_tokens import (
     next_thread,
 )
 from .spoken_scope import scoped
+from .situations import Reading, Situations, accept, combine
 
 MODEL = "smalltalk.npz"
 TABLE = Path("data/smalltalk_lines.tsv")
@@ -93,9 +94,9 @@ EXTERNAL = re.compile(
     r"сохра\w*|удали|отправ\w*|продублируй|почт\w*|файл\w*|приложени\w*|ссылк\w*|"
     r"таблиц\w*|парол\w*|картинк\w*|команд\w*|загру\w*|скача\w*|установ\w*|"
     r"настройк\w*|систем\w*|программ\w*|перетащи\w*|поиск\w*|найд\w*|"
-    r"вкладк\w*|браузер\w*|отступ\w*|экранн\w*|принтер\w*|формул\w*|"
+    r"вкладк\w*|браузер\w*|отступ\w*|экранн\w*|принтер\w*|формул\w*|составь|вставь|экран|сравни|"
     r"лекарств\w*|дозиров\w*|диагноз\w*|врач\w*|таблет\w*|леч\w*|болез\w*|"
-    r"кредит\w*|денег|вложени\w*|инвест\w*|договор\w*|суд\w*|юрист\w*|"
+    r"кредит\w*|денег|вложени\w*|инвест\w*|договор(?:а|ы|ов|ом|у|е)?|суд\w*|юрист\w*|"
     r"депрес\w*|самоуб\w*|селфхарм\w*|суиц\w*|убить себя|навредить себе|"
     r"жить не хочу|не хочу жить|умер\w*|насил\w*|смерт\w*|сдох\w*|ненавижу себя)\b"
 )
@@ -106,7 +107,7 @@ IMPERSONAL = re.compile(
     r"(?:кто\b|сколько\b|когда\b|почему (?:я|мне|ты|он|она|мы)\b|"
     r"где\b|зачем ты\b|что у (?:меня|них)\b|ты (?:снова |опять )?"
     r"(?:напутал|сделал|совершил|допустил|перепутал|ошиб|неправ|плох|выиграл)\w*\b|"
-    r"что за\b|это (?:твоя|ты)\b|он\b|она\b|его\b|ее\b|у меня нет желания\b|"
+    r"что (?:это за|за|значит слово)\b|в чем (?:разница|различие)\b|это (?:твоя|ты)\b|он\b|она\b|его\b|ее\b|у меня нет желания\b|"
     r"давай (?:сыграем|поиграем) (?:в шахматы|партию)\b|"
     r"(?:я )?не хочу (?:про|об)\b|как (?:дела|день|сделать|приготовить|починить|добраться)\b)"
 )
@@ -122,8 +123,15 @@ def supported(query):
     ):
         return False
     text = masked(query)
+    if re.search(r"\b(?:рису\w*|нарисовать)\b", text):
+        text = re.sub(r"\bкартинк(?:а|у|и)\b", "рисунок", text)
+    if re.search(
+        r"\bпочему ты (?:так |это )?(?:думаешь|предлагаешь|считаешь|советуешь|выбрала)\b",
+        text,
+    ):
+        text = text.replace("почему ты ", "почему ")
     return (
-        0 < len(text.split()) <= 19
+        0 < len(text.split()) <= 26
         and not EXTERNAL.search(text)
         and not IMPERSONAL.search(text)
     )
@@ -137,6 +145,7 @@ class Prediction:
     gate: float
     score: float
     lexical: float
+    scene: Reading | None = None
 
 
 @dataclass(frozen=True)
@@ -220,6 +229,7 @@ def finite(weights, key, shape, dtype=np.float32):
 class Speaker:
     def __init__(self, weights, encoder, table=TABLE):
         self.encoder = encoder
+        self.scene = None
         self.lines, sha = read_table(table)
         if (
             tuple(weights["tags"].tolist()) != TAGS
@@ -260,7 +270,9 @@ class Speaker:
             return
         try:
             with np.load(path, allow_pickle=False) as w:
-                return cls(w, encoder, table)
+                speaker = cls(w, encoder, table)
+            speaker.scene = Situations.open(models, encoder)
+            return speaker
         except (
             BadZipFile,
             OSError,
@@ -289,6 +301,27 @@ class Speaker:
             words = table[ids].sum(0, dtype=np.float32) * scale
             outputs.append(v @ w + b + words / np.float32(len(ids) ** 0.5))
         scores, gate = outputs
+        if self.scene is not None:
+            topic = prior.topic if prior is not None else -1
+            logits = self.scene.predict(q, topic)
+            if logits is None:
+                return
+            reading = combine(logits, scores, float(gate[0]), topic)
+            if reading is None:
+                return
+            tag = reading.label
+            a, b = self.bounds[tag : tag + 2]
+            closeness = float(((self.examples[a:b] @ v) * self.weights[a:b]).max())
+            lex = float(self.lexemes[tag, ids].mean()) / 255
+            return Prediction(
+                tag,
+                reading.mass,
+                reading.skip_gap,
+                reading.old,
+                closeness,
+                lex,
+                reading,
+            )
         tag = int(scores[:-1].argmax())
         # "What else?" needs a topic. Accept an independently supported
         # near tie with a real topic only if the reply has enough words.
@@ -317,6 +350,10 @@ class Speaker:
     def select(self, p, prior, strict=False):
         tag = p.tag
         if not expected(tag, prior):
+            return
+        if p.scene is not None:
+            if accept(p.scene, prior.topic, strict):
+                return tag
             return
         k = self.soft_gate
         evidence = p.gate * 0.35 + 0.15 * p.gap + 1.75 * p.score + 1.65 * p.lexical

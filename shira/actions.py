@@ -373,6 +373,16 @@ class Actions:
             parts = split_requests(text)
             if not 1 <= len(parts) <= 8:
                 raise ValueError("Раздели задачу на группы до восьми команд.")
+            if len(parts) > 1 and not demo and not state.active and first.goal == G.CHAT:
+                # A past-tense narrative also contains "then". Only fold it
+                # back to chat if *every* independent clause is chat. A stop
+                # or a genuine action must still take the original path.
+                clauses = []
+                for part in parts:
+                    clauses.append(self.router.interpret(part, state).goal)
+                    checkpoint(cancel)
+                if all(goal == G.CHAT for goal in clauses):
+                    return self._local(first, text, cancel)
             for part in parts:
                 intent = (
                     first if len(parts) == 1 else self.router.interpret(part, state)

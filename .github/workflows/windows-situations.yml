@@ -54,7 +54,7 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw 'Second speaker unavailable' }
       - name: Check turn structure and interruption state
         run: |
-          python -B -m pytest -q tests/test_smalltalk.py tests/test_answer_bank.py tests/test_windows_help.py
+          python -B -m pytest -q tests/test_smalltalk.py tests/test_dialogue_thread.py tests/test_answer_bank.py tests/test_windows_help.py
           if ($LASTEXITCODE -ne 0) { throw 'Turn tests failed' }
           cargo --config 'profile.test.package.shiro.opt-level=2' test --locked --bin shiro
           if ($LASTEXITCODE -ne 0) { throw 'Rust tests failed' }
@@ -73,6 +73,9 @@ jobs:
                 Copy-Item "$root/$case.json" "$dir/input.json"
                 python -B -m bench.fact_playback $dir --out "$dir/measure.json"
                 if ($LASTEXITCODE -ne 0) { $failures += "$voice/$case/measure" }
+                elseif (-not (Get-Content -Raw "$dir/measure.json" | ConvertFrom-Json).verified_session) {
+                  $failures += "$voice/$case/overlap"
+                }
               } else { $failures += "$voice/$case/recording" }
             }
           }
