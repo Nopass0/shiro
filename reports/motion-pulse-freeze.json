@@ -1,0 +1,164 @@
+{
+  "base": "20d31079874a2beae46bd46571abfbf41852692f2fa2c71865edfa45de2a39be",
+  "fresh": "e50a3322f4b535987f3bb0d57a48d7acecf0aaa2b035bcf83e165fa705af7261",
+  "pulse": "6f40ac7d768f920221f089be56a867cf46f64c976d3850beb68b69af71d0b724",
+  "weights": "59a0599b288039ca96af1f2b7498775686fb273a936b65a482c3938a9f4859e4",
+  "files": {
+    "bench/FreshReplay.java": "4cffd6a05f23bc42e94e457205b66798c22a74c3b73a6fd68435cbf66e1ce4a9",
+    "bench/motion_fresh.py": "275b85a5f185d8dade0899ea65307c6174a4d1788d0335a165d8d16c334dd6a6",
+    "scripts/motion_fresh.py": "c8c94819c68996263a43e7cad12642f7fb2b209159f30553e621d1a199a4bb55",
+    "bench/motion_lease.py": "b852739616db14ff0d6428fe0fc5bbd50ab27e64e2421b21cab9ab4ff9b28809",
+    "bench/motion_coach.py": "f64ceff076069c3823533e0bdc4baae2168b4f67e20843f2db1983533444ac76",
+    "bench/motion_early.py": "f9659e5aa6fcb7b9b1783b584fa5558a1920084f45c3186b8c89c9df01431e22",
+    "bench/personal_timing_report.py": "9cf92c0d6f525cec4837ebb7433f2953cb4a4c060a8f442376c6377a749cdfc3",
+    "bench/train_motion.py": "7d49c0621f0d9a5e47b6462ad13195271fa5c804f4c1e76a7738524b111bc36e",
+    "scripts/vpt_stream.py": "85fcc274ccc03419c6df11c7bbaa32b056892a42f5e126183d11f6678e890f53",
+    "scripts/motion.py": "cc48702bc24f4c153e4221a47803c2908ce2331db154bb54b96d3f5901258fb8",
+    "scripts/minecraft.py": "73f41876720016b6456e7c8d97d08da45dabb5bbcc265f67b26e69f53c0992fb",
+    "integrations/motion/fresh/FreshMotion.java": "c039a3b1878cb22f69daf42b9a93f732f260176e077944bc2cab7d3289ecf5f7",
+    "reports/motion-lease.json": "044c25421c4aabdc5667941aae851d41d4c2a980bcc78b2524825fe20945c648",
+    "data/vpt_manifest.json": "a0d2c81fdbd1e62eb22f24809e1a4ce851f4d91a7c9ca14b2e5c67d4c371a801",
+    "data/vpt_expanded.json": "791171dae3f524ea870df8678ec852dc53111fda035a61497f54fb5bebb5bb7d",
+    "data/vpt_expanded_test.json": "97172267bb1fa295c19125bcd27d4508026ed19550f612a9a70c85377fd3dcfc",
+    "data/vpt_followup.json": "8880afd9860c5c1a7c59d61bd3789d94b81d2ddf6a477f41c5fece0d8003ffea",
+    "data/vpt_reaction.json": "cd4728ce546a02fd1111923a9bb6a9f2bbb47f244886fe84b290b5c8d8d8a94d",
+    "integrations/motion/tests/Offscreen.java": "7be665d42e6261b7ad27beaf18ec4d6683aa03c5bc404f068d61433277c98af4",
+    "integrations/motion/tests/Bridge.java": "52144e02513147fe26fe5cecce7e944d67ed1c148a1bf7d6dce26ae3ce092bee",
+    "integrations/motion/tests/FreshPixels.java": "b72351afd84130b5150746fc21d340a82adc7952301e1d316be16091c49b02fa",
+    "bench/motion_pulse_cache.py": "76c268c1440325ca4e2aaad873ccd5afb4319e05ed320bd568108ee2941afdd9",
+    "bench/motion_pulse_fit.py": "9fb5c2b3d6f064d516bc7049e4a6cb5437a3902cea88c020890ad6ee4def175c",
+    "bench/motion_pulse_eval.py": "b68a1586c0ebbb62fd66c1deb08f882438113ba9095f4a0b8157ab8488104dcf",
+    "scripts/motion_pulse.py": "d53c938c0899edec0bbbf37689efd800f968b2f2079e60dfad1600430f511580",
+    "bench/motion_cadence.py": "c821367a8fc723fea80cce8506ea651d4a02256fd006276a74b409550ba3a04f",
+    "shira/optim.py": "8911b9edd5f586aad6017bbbc7a600fd376e86fc17eb57f48c4f7a16a8095393",
+    "reports/motion-pulse-dev.json": "f65b7c7dc1fb6006ea045dfefb5d131fea4820686552ee0f7e4dd62d53ca0408",
+    "reports/motion-pulse-parity.json": "59545d8605f0447b3991c1865fed04130234ce39e4a347d946fc1df92d968fa2",
+    "reports/motion-fresh.json": "dcc63755f9a3271f2c94810e62486a0910e603c5ea15f3e4e31711ba330051ec",
+    "bench/PulseCheck.java": "22f8dcf6cfb7d7067ea15fdffe0f6ce0b1da00f23afe36c9920d062232b4a7da",
+    "bench/PulseReplay.java": "31357c56432d224177a71c340e339e0fff4dec52cda8932ad8f11477134b97ad",
+    "integrations/motion/pulse/Pulse.java": "1966af1b17ece048c07dc3ec08a13fbd2b00b4f15a8695ef0e593e72aa758082",
+    "integrations/motion/pulse/PulseMotion.java": "19c029a49eed19e60f5de40084087fb492ea2ad41326b2a223769d76cfc81536"
+  },
+  "split": "a5197a16f3c2b602d40e07a5fa82b9dd1c4a7d63d804028d14c77a16012c97d7",
+  "publisher_revision": "692256058b478411a09adba112d8d2ada1dc6227",
+  "train": [
+    "c06/03261",
+    "c06/02369",
+    "c07/00237",
+    "c07/13663",
+    "c08/01608",
+    "c08/03025",
+    "c09/06984",
+    "c09/07530",
+    "c10/01311",
+    "c10/01745",
+    "c06/10442",
+    "c07/15989",
+    "c08/02374",
+    "c09/08106",
+    "c10/04760",
+    "c07/15718",
+    "c07/01738",
+    "c07/16904",
+    "c06/31371",
+    "c08/01723",
+    "c10/02953"
+  ],
+  "development": [
+    "c06/19002",
+    "c07/11679",
+    "c08/00122",
+    "c10/02662",
+    "c07/14858",
+    "c10/00210"
+  ],
+  "targets": [
+    {
+      "episode": "c07/03384",
+      "group": "c07",
+      "fold": "test",
+      "shard": 58,
+      "offset": 730578432,
+      "start": 731400704,
+      "bytes": 75730979
+    },
+    {
+      "episode": "c07/11274",
+      "group": "c07",
+      "fold": "test",
+      "shard": 171,
+      "offset": 908471808,
+      "start": 909263360,
+      "bytes": 83062504
+    },
+    {
+      "episode": "c08/02000",
+      "group": "c08",
+      "fold": "test",
+      "shard": 30,
+      "offset": 899329536,
+      "start": 899579904,
+      "bytes": 33353429
+    },
+    {
+      "episode": "c08/03475",
+      "group": "c08",
+      "fold": "test",
+      "shard": 48,
+      "offset": 365101056,
+      "start": 365897216,
+      "bytes": 87418008
+    },
+    {
+      "episode": "c09/02284",
+      "group": "c09",
+      "fold": "test",
+      "shard": 48,
+      "offset": 359333888,
+      "start": 360061440,
+      "bytes": 88986944
+    },
+    {
+      "episode": "c10/01527",
+      "group": "c10",
+      "fold": "test",
+      "shard": 14,
+      "offset": 81375744,
+      "start": 82152960,
+      "bytes": 25599520
+    }
+  ],
+  "intervals": {
+    "20": [
+      1
+    ],
+    "10": [
+      2
+    ],
+    "5": [
+      4
+    ],
+    "mixed": [
+      1,
+      2,
+      1,
+      4,
+      1,
+      3,
+      1,
+      1,
+      2,
+      2,
+      3,
+      1,
+      2,
+      1,
+      4
+    ],
+    "4": [
+      5
+    ]
+  },
+  "rule": "At 10, 5 and mixed Hz separately, require higher utility, W+turn F1 and W+jump+turn F1 than Fresh. No rate may add idle events, idle W or idle jump in the aggregate. A 4 Hz feed must cancel within four duplicates. Compare an unconditional W-on-existing-turn rule and Timing as secondary controls.",
+  "scope": "Before Trial. Secondary mask through the shipped creative-mode jump guard assumes uninterrupted ground contact, with 20 Hz virtual emissions. Latencies cover GL through proposal. No game or outcome simulation."
+}
