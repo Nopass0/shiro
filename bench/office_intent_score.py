@@ -14,7 +14,7 @@ from pathlib import Path
 FORMAT = {"11", "12", "21", "22", "-"}
 
 
-def execute(binary: Path, records):
+def execute(binary: Path, records, mode="full"):
     """Проба исполняет обработчик формы Rust, не собственную реализацию."""
     with tempfile.TemporaryDirectory() as root:
         data = Path(root) / "inputs.tsv"
@@ -32,7 +32,11 @@ def execute(binary: Path, records):
                 "--nocapture",
                 "--test-threads=1",
             ],
-            env={**os.environ, "SHIRO_PAIR_INTENT_BENCH": str(data)},
+            env={
+                **os.environ,
+                "SHIRO_PAIR_INTENT_BENCH": str(data),
+                "SHIRO_PAIR_INTENT_MODE": mode,
+            },
             timeout=60,
             capture_output=True,
             check=True,
@@ -49,10 +53,10 @@ def execute(binary: Path, records):
     return values
 
 
-def measure(binary, rows):
+def measure(binary, rows, mode="full"):
     if not rows or any(len(r) != 4 or r[2] not in FORMAT for r in rows):
         raise ValueError("Для каждой пары нужны заголовки, индекс или отказ и команда.")
-    results = execute(binary, rows)
+    results = execute(binary, rows, mode)
     positive = correct = refused = wrong = 0
     details = []
     for idx, (row, result) in enumerate(zip(rows, results, strict=True), 1):
@@ -80,12 +84,12 @@ def measure(binary, rows):
     }
 
 
-def report(binary, dataset):
+def report(binary, dataset, mode="full"):
     raw = dataset.read_bytes().replace(b"\r\n", b"\n")
     rows = [s.split("\t") for s in raw.decode("utf8").splitlines()]
     return {
         "dataset_sha256_lf": hashlib.sha256(raw).hexdigest(),
-        **measure(binary, rows),
+        **measure(binary, rows, mode),
     }
 
 
@@ -93,5 +97,10 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("binary", type=Path)
     p.add_argument("dataset", type=Path)
+    p.add_argument("--mode", choices=["direct", "forms", "full"], default="full")
     args = p.parse_args()
-    print(json.dumps(report(args.binary, args.dataset), indent=2, ensure_ascii=False))
+    print(
+        json.dumps(
+            report(args.binary, args.dataset, args.mode), indent=2, ensure_ascii=False
+        )
+    )

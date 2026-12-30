@@ -9,11 +9,23 @@ pub(super) const HELP: &str =
 const UNIT: &str = "Для этой команды нужны одинаковые явные единицы в обоих заголовках.";
 const DUPLICATE: &str = "Есть несколько подходящих столбцов. Уточни название или выбери вручную.";
 const KEY: &str = "Показатель уже выбран как ключ. Сначала поменяй ключ.";
+const ORDER: &str = "Для сверки по заказам выбери номер или код заказа как ключ в обеих таблицах.";
+
+#[derive(Clone, Copy, PartialEq, Eq)]
+pub(super) enum Mode {
+    #[cfg(test)]
+    Direct,
+    #[cfg(test)]
+    Forms,
+    Full,
+}
 
 #[derive(PartialEq, Eq, Debug)]
 pub(super) struct Intent {
     pub(super) fields: Option<[usize; 2]>,
     pub(super) query: Option<Query>,
+    pub(super) approximate: bool,
+    by_order: bool,
     // Хранится только текст оставшегося условия для проверки и правки в форме.
     condition: String,
 }
@@ -28,6 +40,7 @@ fn same(head: &str, word: &str) -> bool {
         return false;
     }
     for (ending, variants) in [
+        ("ов", &["ами"][..]),
         ("ая", &["ую", "ой"][..]),
         ("яя", &["юю", "ей"]),
         ("ое", &["ым"]),
@@ -62,12 +75,19 @@ fn clean(s: &str) -> String {
     // Кавычки и скобки в заголовках служат границами слов.
     // Сохраняем знаки, цифры, отрицания, даты и уточнения.
     let mut out = String::with_capacity(s.len());
-    for c in s.chars() {
+    let mut chars = s.chars().peekable();
+    while let Some(c) = chars.next() {
         match c {
             '₽' | '€' | '$' => {
                 out.push(' ');
                 out.push(c);
                 out.push(' ');
+            }
+            ',' | ':'
+                if out.ends_with(|c: char| c.is_ascii_digit())
+                    && chars.peek().is_some_and(char::is_ascii_digit) =>
+            {
+                out.push(c)
             }
             '«' | '»' | '“' | '”' | '„' | '"' | ',' | ':' | ';' | '(' | ')' => {
                 out.push(' ')
@@ -112,11 +132,15 @@ fn trim<'a>(mut words: &'a [&'a str], right: bool) -> &'a [&'a str] {
         for part in [
             &[loc][..],
             &["из", folder, "файла"],
+            &["из", folder],
             &["из", adj, "таблицы"],
             &["из", adj, "выгрузки"],
+            &["из", adj, "книги"],
             &[prep, adj, "таблице"],
             &[prep, adj, "выгрузке"],
+            &[prep, adj, "книге"],
             &[prep, nom, "файле"],
+            &[prep, nom],
             &["из", adj],
             &[prep, adj],
             &["для", adj, "таблицы"],
@@ -141,6 +165,8 @@ fn trim<'a>(mut words: &'a [&'a str], right: bool) -> &'a [&'a str] {
                 | "показателем"
                 | "поле"
                 | "полем"
+                | "графу"
+                | "графой"
         ) {
             words = tail;
         }
@@ -166,22 +192,117 @@ impl Name {
     }
 }
 
-fn resolve(side: &[Name], raw: &[&str], right: bool) -> Result<Option<usize>, &'static str> {
+// Разрешаем разные падежи, сохраняя каждое уточнение. Не применяем
+// расстояние редактирования и не меняем числа, отрицания или предлоги.
+fn compatible(head: &str, word: &str, mode: Mode) -> Option<bool> {
+    if same(head, word) {
+        return Some(false);
+    }
+    #[cfg(test)]
+    if mode == Mode::Direct {
+        return None;
+    }
+    let russian = |s: &str| s.chars().count() >= 3 && s.chars().all(|c| ('а'..='я').contains(&c));
+    if !russian(head) || !russian(word) {
+        return None;
+    }
+    let protected = |s: &str| {
+        matches!(
+            s,
+            "после"
+                | "перед"
+                | "через"
+                | "без"
+                | "под"
+                | "над"
+                | "вне"
+                | "или"
+                | "нет"
+                | "при"
+                | "для"
+                | "вчера"
+                | "сегодня"
+                | "завтра"
+                | "итого"
+                | "всего"
+        )
+    };
+    if protected(head) || protected(word) {
+        return None;
+    }
+    let logit = inflect::score(head, word).unwrap_or(f32::NEG_INFINITY);
+    if logit >= 7.0 {
+        return Some(true);
+    }
+    // Для перехода от названия к действию («зачислено» → «зачислили»)
+    // нужно отдельное согласие классификатора роли и явные признаки
+    // связанной формы. Общей категории «получено» недостаточно.
+    if mode != Mode::Full || head.chars().count() < 5 || word.chars().count() < 5 {
+        return None;
+    }
+    let prefix = head
+        .chars()
+        .zip(word.chars())
+        .take_while(|(a, b)| a == b)
+        .count();
+    let endings = |s: &str| s.ends_with("но") || s.ends_with("то");
+    let operation = |a: &str, b: &str| {
+        endings(a) && (b.ends_with("ли") || b.ends_with("ние") || b.ends_with("ния"))
+    };
+    let action = operation(head, word) || operation(word, head);
+    let related = (prefix >= 5
+        && [head, word]
+            .iter()
+            .all(|s| s.chars().count().saturating_sub(prefix) <= 5))
+        || (head.starts_with("возвр") && word.starts_with("верну"))
+        || (word.starts_with("возвр") && head.starts_with("верну"));
+    if action && related && memory::action_agrees(head, word) {
+        return Some(true);
+    }
+    None
+}
+
+fn resolve(
+    side: &[Name],
+    raw: &[&str],
+    right: bool,
+    mode: Mode,
+) -> Result<Option<(usize, bool)>, &'static str> {
     let mut sought = trim(raw, right);
-    let unit = take_unit(&mut sought);
+    let mut unit = take_unit(&mut sought);
+    let spoken = sought
+        .strip_prefix(&["тем", "сколько"])
+        .or_else(|| sought.strip_prefix(&["сколько"]));
+    if let Some(phrase) = spoken {
+        sought = phrase;
+        if let Some(u) = phrase.first().and_then(|word| condition::unit_word(word)) {
+            if unit.replace(u).is_some() {
+                return Err(UNIT);
+            }
+            sought = &phrase[1..];
+        }
+    }
     if sought.is_empty() {
         return Ok(None);
     }
     let mut result = None;
     for (index, head) in side.iter().enumerate() {
-        if head.words.len() == sought.len()
-            && unit.is_none_or(|u| head.unit.as_deref() == Some(u))
-            && head.words.iter().zip(sought).all(|(h, g)| same(h, g))
+        if head.words.len() != sought.len() || unit.is_some_and(|u| head.unit.as_deref() != Some(u))
         {
+            continue;
+        }
+        let matched = head
+            .words
+            .iter()
+            .zip(sought)
+            .try_fold(false, |prior, (a, b)| {
+                compatible(a, b, mode).map(|approx| approx || prior)
+            });
+        if let Some(approximate) = matched {
             if result.is_some() {
                 return Err(DUPLICATE);
             }
-            result = Some(index);
+            result = Some((index, approximate));
         }
     }
     Ok(result)
@@ -191,10 +312,11 @@ fn pair(
     sides: &[Vec<Name>; 2],
     left: &[&str],
     right: &[&str],
-) -> Result<Option<[usize; 2]>, &'static str> {
-    let (Some(x), Some(y)) = (
-        resolve(&sides[0], left, false)?,
-        resolve(&sides[1], right, true)?,
+    mode: Mode,
+) -> Result<Option<([usize; 2], bool)>, &'static str> {
+    let (Some((x, a)), Some((y, b))) = (
+        resolve(&sides[0], left, false, mode)?,
+        resolve(&sides[1], right, true, mode)?,
     ) else {
         return Ok(None);
     };
@@ -202,34 +324,87 @@ fn pair(
     if unit.is_none_or(str::is_empty) || unit != sides[1][y].unit.as_deref() {
         return Err(UNIT);
     }
-    Ok(Some([x, y]))
+    Ok(Some(([x, y], a || b)))
 }
 
-fn addressing(line: &str) -> Option<&str> {
-    let s = line.trim_start_matches([' ', ',']);
-    let s = s
-        .strip_prefix("пожалуйста")
-        .or_else(|| s.strip_prefix("давай"))
-        .unwrap_or(s)
-        .trim_start_matches([' ', ',']);
-    let (action, rest) = s.split_once([' ', ',', ':'])?;
-    if !matches!(
-        action,
-        "сверь"
-            | "сравни"
-            | "сопоставь"
-            | "сверить"
-            | "сравнить"
-            | "сопоставить"
-            | "проверь"
-            | "сравним"
-            | "сверим"
-            | "сопоставим"
-    ) {
-        return None;
+fn order_scope<'a>(mut s: &'a str, order: &mut bool) -> &'a str {
+    for hint in [
+        "по номерам заказов",
+        "по номеру заказа",
+        "по коду заказа",
+        "по кодам заказов",
+        "по заказам",
+        "для каждого заказа",
+    ] {
+        if let Some(body) = s
+            .strip_prefix(hint)
+            .filter(|t| t.starts_with([' ', ',', ':']))
+        {
+            *order = true;
+            s = body.trim_start_matches([' ', ',', ':']);
+        } else if let Some(body) = s
+            .strip_suffix(hint)
+            .filter(|t| t.ends_with([' ', ',', ':']))
+        {
+            *order = true;
+            s = body.trim_end_matches([' ', ',', ':']);
+        }
     }
-    let mut rest = rest.trim_start_matches([' ', ',', ':']);
-    for part in [
+    s
+}
+
+fn addressing(line: &str) -> Option<(&str, bool)> {
+    const ACTIONS: [&str; 15] = [
+        "сверь",
+        "сравни",
+        "сопоставь",
+        "сверить",
+        "сравнить",
+        "сопоставить",
+        "проверь",
+        "проверить",
+        "сравним",
+        "сверим",
+        "сопоставим",
+        "проверим",
+        "посмотрим",
+        "сходится ли",
+        "совпадает ли",
+    ];
+    let mut order = false;
+    let trim = |s: &str, prefix: &str| {
+        s.starts_with(prefix)
+            && s.as_bytes()
+                .get(prefix.len())
+                .is_some_and(|c| matches!(*c, b' ' | b',' | b':'))
+    };
+    let mut body = line.trim_matches([' ', ',']);
+    for s in [
+        "пожалуйста",
+        "можешь",
+        "можно",
+        "давай",
+        "надо",
+        "нужно",
+        "хочу",
+        "помоги",
+        "попробуй",
+    ] {
+        if trim(body, s) {
+            body = body[s.len()..].trim_start_matches([' ', ',', ':']);
+        }
+    }
+    body = order_scope(body, &mut order);
+    if let Some(action) = ACTIONS.iter().find(|s| trim(body, s)) {
+        body = body[action.len()..].trim_start_matches([' ', ',', ':']);
+    } else {
+        let pos = ACTIONS.iter().find_map(|s| {
+            body.strip_suffix(s)
+                .filter(|part| part.ends_with([' ', ',']))
+        })?;
+        body = pos.trim_end_matches([' ', ',']);
+    }
+    for s in [
         "пожалуйста",
         "в двух файлах",
         "в двух таблицах",
@@ -239,22 +414,32 @@ fn addressing(line: &str) -> Option<&str> {
         "колонки",
         "поля",
         "показатели",
+        "совпадают ли",
+        "совпадает ли",
+        "сходятся ли",
+        "сходится ли",
+        "одинаковы ли",
+        "есть ли разница между",
+        "разницу между",
     ] {
-        if let Some(tail) = rest
-            .strip_prefix(part)
-            .filter(|s| s.starts_with([' ', ':', ',']))
-        {
-            rest = tail.trim_start_matches([' ', ',', ':']);
+        if trim(body, s) {
+            body = body[s.len()..].trim_start_matches([' ', ',', ':']);
         }
     }
-    Some(rest)
+    Some((order_scope(body, &mut order), order))
 }
 
-pub(super) fn parse(command: &str, cols: [Columns<'_>; 2]) -> Result<Intent, &'static str> {
+pub(super) fn parse(
+    command: &str,
+    cols: [Columns<'_>; 2],
+    mode: Mode,
+) -> Result<Intent, &'static str> {
     let error = match Query::parse(command) {
         Ok(query) => {
             return Ok(Intent {
                 fields: None,
+                approximate: false,
+                by_order: false,
                 query,
                 condition: String::new(),
             })
@@ -270,7 +455,7 @@ pub(super) fn parse(command: &str, cols: [Columns<'_>; 2]) -> Result<Intent, &'s
         .split_whitespace()
         .collect::<Vec<_>>()
         .join(" ");
-    let body = addressing(normalized.trim_end_matches(['.', '!'])).ok_or(error)?;
+    let (body, by_order) = addressing(normalized.trim_end_matches(['.', '!', '?'])).ok_or(error)?;
     let sides = cols.map(|c| {
         c.headers
             .iter()
@@ -298,7 +483,12 @@ pub(super) fn parse(command: &str, cols: [Columns<'_>; 2]) -> Result<Intent, &'s
         } else {
             continue;
         };
-        let clean = clean(body[..split].trim_end_matches([' ', '.', ',', ':', ';']));
+        let mut by_order = by_order;
+        let clause = order_scope(
+            body[..split].trim_end_matches([' ', '.', ',', ':', ';']),
+            &mut by_order,
+        );
+        let clean = clean(clause);
         let all: Vec<_> = clean.split_whitespace().collect();
         if all.is_empty()
             || all.iter().any(|w| {
@@ -318,7 +508,7 @@ pub(super) fn parse(command: &str, cols: [Columns<'_>; 2]) -> Result<Intent, &'s
         {
             continue;
         }
-        let mut record = |[i, j]: [usize; 2]| -> Result<(), &'static str> {
+        let mut record = |([i, j], approximate): ([usize; 2], bool)| -> Result<(), &'static str> {
             if query
                 .as_ref()
                 .is_some_and(|q| !q.units_match(&sides[0][i].unit, &sides[1][j].unit))
@@ -327,11 +517,15 @@ pub(super) fn parse(command: &str, cols: [Columns<'_>; 2]) -> Result<Intent, &'s
             }
             let value = Intent {
                 fields: Some([i, j]),
+                approximate,
+                by_order,
                 query: query.clone(),
                 condition: rest.to_string(),
             };
             if hit.as_ref().is_some_and(|prev: &Intent| {
-                prev.fields != value.fields || prev.query != value.query
+                prev.fields != value.fields
+                    || prev.query != value.query
+                    || prev.by_order != value.by_order
             }) {
                 return Err(DUPLICATE);
             }
@@ -340,7 +534,7 @@ pub(super) fn parse(command: &str, cols: [Columns<'_>; 2]) -> Result<Intent, &'s
         };
         for (at, word) in all.iter().enumerate() {
             if matches!(*word, "и" | "с" | "со" | "против" | "а") {
-                if let Some(pair) = pair(&sides, &all[..at], &all[at + 1..])? {
+                if let Some(pair) = pair(&sides, &all[..at], &all[at + 1..], mode)? {
                     record(pair)?;
                 }
             }
@@ -352,7 +546,7 @@ pub(super) fn parse(command: &str, cols: [Columns<'_>; 2]) -> Result<Intent, &'s
             ["в", "обеих", "выгрузках"],
         ] {
             if let Some(name) = all.strip_suffix(&part).or_else(|| all.strip_prefix(&part)) {
-                if let Some(pair) = pair(&sides, name, name)? {
+                if let Some(pair) = pair(&sides, name, name, mode)? {
                     record(pair)?;
                 }
             }
@@ -362,7 +556,26 @@ pub(super) fn parse(command: &str, cols: [Columns<'_>; 2]) -> Result<Intent, &'s
 }
 
 pub(super) fn interpret(line: &str, picks: [&Pick; 2]) -> Result<Intent, &'static str> {
-    let goal = parse(line, picks.map(example::columns))?;
+    let goal = parse(line, picks.map(example::columns), Mode::Full)?;
+    if goal.by_order
+        && !picks.iter().all(|pick| {
+            pick.chosen[0]
+                .and_then(|i| pick.view.headers.get(i))
+                .is_some_and(|h| {
+                    matches!(
+                        h.trim().to_lowercase().as_str(),
+                        "номер заказа"
+                            | "№ заказа"
+                            | "код заказа"
+                            | "заказ"
+                            | "id заказа"
+                            | "идентификатор заказа"
+                    )
+                })
+        })
+    {
+        return Err(ORDER);
+    }
     if let Some(ids) = goal.fields {
         if picks.iter().zip(ids).any(|(p, i)| p.chosen[0] == Some(i)) {
             return Err(KEY);

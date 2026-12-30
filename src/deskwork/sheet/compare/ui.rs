@@ -446,7 +446,15 @@ impl Panel {
                 let apply = card(TURQ, 10)
                     .show(ui, |ui| {
                         ui.set_min_width(ui.available_width());
-                        ui.label(title("Показатели по запросу", 15., MINT));
+                        if goal.approximate {
+                            ui.label(title(
+                                "Похожие названия. Проверь оба показателя",
+                                15.,
+                                AMBER,
+                            ));
+                        } else {
+                            ui.label(title("Показатели по запросу", 15., MINT));
+                        }
                         ui.label(text(
                             format!(
                                 "1   {}     ·     2   {}",

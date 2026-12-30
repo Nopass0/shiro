@@ -5,6 +5,7 @@ use super::*;
 mod condition;
 mod dictate;
 mod example;
+mod inflect;
 mod intent;
 mod memory;
 mod model;

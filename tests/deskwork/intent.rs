@@ -3,6 +3,14 @@
 use super::*;
 
 fn checked(sides: [&str; 2], ask: &str) -> Result<intent::Intent, &'static str> {
+    checked_mode(sides, ask, intent::Mode::Full)
+}
+
+fn checked_mode(
+    sides: [&str; 2],
+    ask: &str,
+    mode: intent::Mode,
+) -> Result<intent::Intent, &'static str> {
     let h = sides.map(|s| {
         s.split('|')
             .map(|h| h.trim().to_string())
@@ -25,7 +33,7 @@ fn checked(sides: [&str; 2], ask: &str) -> Result<intent::Intent, &'static str> 
         headers: &h[i],
         units: &u[i],
     });
-    intent::parse(ask, cols)
+    intent::parse(ask, cols, mode)
 }
 
 #[test]
@@ -97,13 +105,18 @@ fn named_pair_holdout() {
         return;
     };
     let requests = fs::read_to_string(file).unwrap();
+    let mode = match std::env::var("SHIRO_PAIR_INTENT_MODE").as_deref() {
+        Ok("direct") => intent::Mode::Direct,
+        Ok("forms") => intent::Mode::Forms,
+        _ => intent::Mode::Full,
+    };
     for (idx, row) in requests.lines().enumerate() {
         let parts = row.split('\t').collect::<Vec<_>>();
         let [left, right, _unused, ask] = parts.as_slice() else {
             panic!("Строка {}", idx + 1);
         };
         let now = std::time::Instant::now();
-        let goal = checked([left, right], ask);
+        let goal = checked_mode([left, right], ask, mode);
         let us = now.elapsed().as_micros();
         let choice = goal
             .as_ref()
@@ -154,6 +167,14 @@ fn named_pair_requires_separate_confirmation_and_live_condition() {
     panel.voice.arm(&picks[0], &picks[1]);
     assert!(panel.start_voice(8, 2));
     let command = "Сравни ставку и тариф, в письмо только разницы свыше ста рублей";
+    let by_order = "По заказам сравни ставку и тариф";
+    assert!(intent::interpret(by_order, picks.each_ref()).is_ok());
+    let mut no_key = picks.clone();
+    no_key[0].chosen[0] = None;
+    assert!(intent::interpret(by_order, no_key.each_ref()).is_err());
+    no_key[0].chosen[0] = Some(0);
+    no_key[1].view.headers[0] = "Номер заявки".into();
+    assert!(intent::interpret(by_order, no_key.each_ref()).is_err());
     panel.finish_voice(8, 2, command);
     assert_eq!(panel.request, command);
     assert_eq!(fields(&panel), before);
@@ -174,4 +195,72 @@ fn named_pair_requires_separate_confirmation_and_live_condition() {
     panel.start(&ctx, Task::Compare(Box::new(picks), false, None));
     assert!(!panel.active());
     assert!(!left.parent().unwrap().join("Сверка Shiro").exists());
+}
+
+#[test]
+fn named_pair_declined_before_forms_can_be_reviewed() {
+    let left = [
+        "Выплачено дивидендов ₽|Оклад ₽",
+        "Длительность перевозки ч|Срок доставки ч",
+    ];
+    let cases = [
+        (
+            ["Начисленные дивиденды ₽|Выдано ₽", left[0]],
+            "Сравни начисленные дивиденды с выплаченными дивидендами",
+        ),
+        (
+            ["Часы в пути ч|Длина пути кг", left[1]],
+            "Проверь часы в пути против длительности перевозки",
+        ),
+        (
+            ["Скидка ₽|Цена по акции ₽", "Скидка ₽|Фактическая цена ₽"],
+            "Сумму и скидку сравни",
+        ),
+    ];
+    for (idx, (pair, command)) in cases.into_iter().enumerate() {
+        if idx == 2 {
+            assert!(checked(pair, command).is_err());
+            continue;
+        }
+        assert!(checked_mode(pair, command, intent::Mode::Direct).is_err());
+        let answer = checked(pair, command).unwrap_or_else(|e| panic!("{command}: {e}"));
+        assert!(answer.approximate);
+        assert_eq!(answer.fields, Some([0, 0]));
+    }
+}
+
+#[test]
+fn named_pair_keeps_protected_words_and_digits() {
+    let pair = [
+        "Цена до скидки ₽|Выручка 2 ₽",
+        "Тариф за доставку ₽|Выручка 3 ₽",
+    ];
+    for cmd in [
+        "Сравни цену после скидки с тарифом за доставку",
+        "Сопоставь выручку 3 и выручку 3",
+        "Подмени цену до скидки тарифом за доставку",
+        "Сравни цену до скидки с выручкой 2",
+        "Сверь выручку 2 с выручкой 3 или тарифом за доставку",
+        "Не сравнивай цену до скидки с тарифом за доставку",
+        "Сопоставь выручку 2 с выручкой 3 по фамилии поставщика",
+        "Сравни цену до скидки и выручку 3 и отправь в банк",
+    ] {
+        assert!(checked(pair, cmd).is_err(), "{cmd}");
+    }
+    assert!(checked(["За смену 1,2 ₽", "Доход ₽"], "Сравни за смену 1 2 и доход").is_err());
+    assert!(checked(["Оплата ₽", "Снято ₽"], "Сравни перечисление и снято").is_err());
+}
+
+#[test]
+fn named_pair_explicit_order_condition_cannot_disappear() {
+    let title = ["Цена ₽|Вес кг", "Тариф ₽|Масса кг"];
+    for command in [
+        "Сравни цену с тарифом по номеру заказа, в письмо дубли",
+        "По заказам сравни цену и тариф. В письмо дубли",
+        "Проверь, совпадает ли цена в первом файле с тарифом во втором файле. В письмо дубли",
+    ] {
+        let goal = checked(title, command).unwrap_or_else(|e| panic!("{command}: {e}"));
+        assert_eq!(goal.fields, Some([0, 0]));
+        assert!(goal.query.unwrap().draft);
+    }
 }

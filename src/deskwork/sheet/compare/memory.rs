@@ -7,6 +7,15 @@ use std::hash::{Hash, Hasher};
 #[path = "roles.rs"]
 mod roles;
 
+// Класс отдельного слова нужен только как дополнительное подтверждение.
+// Даже близкие по роли «вклад» и «платёж» нельзя заменять друг другом.
+pub(super) fn action_agrees(a: &str, b: &str) -> bool {
+    let (Some(x), Some(y)) = (roles::predict(&[a], true), roles::predict(&[b], true)) else {
+        return false;
+    };
+    x.id == y.id && x.score.min(y.score) >= 0.98 && matches!(x.id, 38..=43 | 53..=54)
+}
+
 type Vector = Vec<(u64, f32)>;
 pub(super) type Mapping = [[usize; 2]; 2];
 #[derive(Clone, Copy)]
