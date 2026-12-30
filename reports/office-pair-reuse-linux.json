@@ -1,0 +1,50 @@
+{
+  "seed": 9377432,
+  "client": "egui CPU",
+  "frames": 29,
+  "presses": 18,
+  "total_ms": 60306,
+  "learn1_ms": 134,
+  "learn2_ms": 165,
+  "reload_ms": 2988,
+  "apply_ms": 296,
+  "compare_ms": 1135,
+  "save_ms": 121,
+  "source_sha256": {
+    "Кассы.csv": "8c10187dac897fc411f6385d88d2b5f3e4646f98c326ea6d33f03e49ae3361f6",
+    "Банк.xlsx": "679b16a7ef5a24bb95241bc6605ce3b6a57fe0428dbadd9f268a1fadf80c35d3",
+    "Терминалы.csv": "04bcead3d9b370e02f0f82e746e6d92953c9c5f908e0b0a7e50f48a9c8e591c6",
+    "Ведомость.xlsx": "01230a43a28a9869926aafe25d32fd585be0c05f3220c614a0dda0cd4bd5381c",
+    "Смена.csv": "53ba1960adfb014d024656f62481caa05c16fba958011f06c2d83493a612185d",
+    "Проверено.xlsx": "117a33fd60fb143cf49a4231525f720579a6cc312e5af7cb0df54fa4969a4068",
+    "Валюта.xlsx": "a3a04740ea3d27c8b4fd0a182d2f2b88e64f83168efdf12b78c18134c7c23873",
+    "Сводный.csv": "a0e62395941c4192ca95f3b904db391f7f53036f314c23ec532da5b35f57241a",
+    "Два счёта.xlsx": "15955b5b6603059345671b710c2af03d4c807c11b8830616cba325abb814f451"
+  },
+  "images_sha256": "d6e34c7842fcf75ca30f8644772bf9577ca7942c5874adfa43c33575b6e45f5c",
+  "book_sha256": "c089fa6475c1244025080dbeeb59249f02bd37ac400fc795f22bbc1a5451120b",
+  "first": {
+    "sum_a": 36534,
+    "sum_b": 36610,
+    "delta": 76,
+    "changed": 2,
+    "returns": 2929
+  },
+  "second": {
+    "sum_a": 28857,
+    "sum_b": 28902,
+    "delta": 45,
+    "changed": 2,
+    "returns": 3957
+  },
+  "third": {
+    "sum_a": 36907,
+    "sum_b": 36952,
+    "delta": 45,
+    "changed": 2,
+    "returns": 4208
+  },
+  "rows": 13,
+  "files_written": 1,
+  "mails_sent": 0
+}

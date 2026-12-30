@@ -1,0 +1,558 @@
+{
+  "seed": 19370512,
+  "inputs": {
+    "office-pair-aliases.tsv": "a2434c87858688e73a22746e8a2d9531c7a55b44ff74c01834f9567346a36eb9",
+    "office-pair-aliases-b.tsv": "755f1d142824c3e416c7acc7abf001dc373f60cf835526f42f4922becab722ed"
+  },
+  "model_sha256": "d58305770a8d22189ac6c95f8a23b7050d9b92660fb20e8b7842e7c859b18eb1",
+  "tasks": 1464,
+  "profiles_added": 20,
+  "masks_before": {
+    "0": 4,
+    "3": 2,
+    "4": 1,
+    "9": 1,
+    "1": 1,
+    "2": 2,
+    "8": 1,
+    "11": 3,
+    "15": 4,
+    "7": 3,
+    "10": 2
+  },
+  "damaged_fields": 1344,
+  "new_mixed": {
+    "first": {
+      "exact": 0,
+      "wrong": 0,
+      "miss": 0,
+      "refused": 672
+    },
+    "last": {
+      "exact": 0,
+      "wrong": 0,
+      "miss": 0,
+      "refused": 672
+    },
+    "combined": {
+      "exact": 0,
+      "wrong": 0,
+      "miss": 0,
+      "refused": 672
+    },
+    "same_task": {
+      "exact": 0,
+      "wrong": 0,
+      "miss": 0,
+      "refused": 672
+    }
+  },
+  "found_issue": 1342,
+  "exact_issue": 1072,
+  "by_mode": {
+    "вторая": {
+      "first": {
+        "exact": 4,
+        "wrong": 0,
+        "miss": 20,
+        "refused": 0
+      },
+      "last": {
+        "exact": 24,
+        "wrong": 0,
+        "miss": 0,
+        "refused": 0
+      },
+      "combined": {
+        "exact": 24,
+        "wrong": 0,
+        "miss": 0,
+        "refused": 0
+      },
+      "same_task": {
+        "exact": 24,
+        "wrong": 0,
+        "miss": 0,
+        "refused": 0
+      }
+    },
+    "двойник": {
+      "first": {
+        "exact": 0,
+        "wrong": 0,
+        "miss": 0,
+        "refused": 96
+      },
+      "last": {
+        "exact": 0,
+        "wrong": 0,
+        "miss": 0,
+        "refused": 96
+      },
+      "combined": {
+        "exact": 0,
+        "wrong": 0,
+        "miss": 0,
+        "refused": 96
+      },
+      "same_task": {
+        "exact": 0,
+        "wrong": 0,
+        "miss": 0,
+        "refused": 96
+      }
+    },
+    "другое поле": {
+      "first": {
+        "exact": 0,
+        "wrong": 0,
+        "miss": 0,
+        "refused": 96
+      },
+      "last": {
+        "exact": 0,
+        "wrong": 0,
+        "miss": 0,
+        "refused": 96
+      },
+      "combined": {
+        "exact": 0,
+        "wrong": 0,
+        "miss": 0,
+        "refused": 96
+      },
+      "same_task": {
+        "exact": 0,
+        "wrong": 0,
+        "miss": 0,
+        "refused": 96
+      }
+    },
+    "единица отсутствует": {
+      "first": {
+        "exact": 0,
+        "wrong": 0,
+        "miss": 0,
+        "refused": 96
+      },
+      "last": {
+        "exact": 0,
+        "wrong": 0,
+        "miss": 0,
+        "refused": 96
+      },
+      "combined": {
+        "exact": 0,
+        "wrong": 0,
+        "miss": 0,
+        "refused": 96
+      },
+      "same_task": {
+        "exact": 0,
+        "wrong": 0,
+        "miss": 0,
+        "refused": 96
+      }
+    },
+    "новая пара, двойник": {
+      "first": {
+        "exact": 0,
+        "wrong": 0,
+        "miss": 0,
+        "refused": 96
+      },
+      "last": {
+        "exact": 0,
+        "wrong": 0,
+        "miss": 0,
+        "refused": 96
+      },
+      "combined": {
+        "exact": 0,
+        "wrong": 0,
+        "miss": 0,
+        "refused": 96
+      },
+      "same_task": {
+        "exact": 0,
+        "wrong": 0,
+        "miss": 0,
+        "refused": 96
+      }
+    },
+    "новая пара, другое поле": {
+      "first": {
+        "exact": 0,
+        "wrong": 0,
+        "miss": 0,
+        "refused": 96
+      },
+      "last": {
+        "exact": 0,
+        "wrong": 0,
+        "miss": 0,
+        "refused": 96
+      },
+      "combined": {
+        "exact": 0,
+        "wrong": 0,
+        "miss": 0,
+        "refused": 96
+      },
+      "same_task": {
+        "exact": 0,
+        "wrong": 0,
+        "miss": 0,
+        "refused": 96
+      }
+    },
+    "новая пара, единица отсутствует": {
+      "first": {
+        "exact": 0,
+        "wrong": 0,
+        "miss": 0,
+        "refused": 96
+      },
+      "last": {
+        "exact": 0,
+        "wrong": 0,
+        "miss": 0,
+        "refused": 96
+      },
+      "combined": {
+        "exact": 0,
+        "wrong": 0,
+        "miss": 0,
+        "refused": 96
+      },
+      "same_task": {
+        "exact": 0,
+        "wrong": 0,
+        "miss": 0,
+        "refused": 96
+      }
+    },
+    "новая пара, отрицание": {
+      "first": {
+        "exact": 0,
+        "wrong": 0,
+        "miss": 0,
+        "refused": 96
+      },
+      "last": {
+        "exact": 0,
+        "wrong": 0,
+        "miss": 0,
+        "refused": 96
+      },
+      "combined": {
+        "exact": 0,
+        "wrong": 0,
+        "miss": 0,
+        "refused": 96
+      },
+      "same_task": {
+        "exact": 0,
+        "wrong": 0,
+        "miss": 0,
+        "refused": 96
+      }
+    },
+    "новая пара, похожее поле": {
+      "first": {
+        "exact": 0,
+        "wrong": 0,
+        "miss": 0,
+        "refused": 96
+      },
+      "last": {
+        "exact": 0,
+        "wrong": 0,
+        "miss": 0,
+        "refused": 96
+      },
+      "combined": {
+        "exact": 0,
+        "wrong": 0,
+        "miss": 0,
+        "refused": 96
+      },
+      "same_task": {
+        "exact": 0,
+        "wrong": 0,
+        "miss": 0,
+        "refused": 96
+      }
+    },
+    "новая пара, смена единицы": {
+      "first": {
+        "exact": 0,
+        "wrong": 0,
+        "miss": 0,
+        "refused": 96
+      },
+      "last": {
+        "exact": 0,
+        "wrong": 0,
+        "miss": 0,
+        "refused": 96
+      },
+      "combined": {
+        "exact": 0,
+        "wrong": 0,
+        "miss": 0,
+        "refused": 96
+      },
+      "same_task": {
+        "exact": 0,
+        "wrong": 0,
+        "miss": 0,
+        "refused": 96
+      }
+    },
+    "новая пара, суффикс": {
+      "first": {
+        "exact": 0,
+        "wrong": 0,
+        "miss": 0,
+        "refused": 96
+      },
+      "last": {
+        "exact": 0,
+        "wrong": 0,
+        "miss": 0,
+        "refused": 96
+      },
+      "combined": {
+        "exact": 0,
+        "wrong": 0,
+        "miss": 0,
+        "refused": 96
+      },
+      "same_task": {
+        "exact": 0,
+        "wrong": 0,
+        "miss": 0,
+        "refused": 96
+      }
+    },
+    "обе схемы": {
+      "first": {
+        "exact": 0,
+        "wrong": 4,
+        "miss": 0,
+        "refused": 20
+      },
+      "last": {
+        "exact": 0,
+        "wrong": 4,
+        "miss": 0,
+        "refused": 20
+      },
+      "combined": {
+        "exact": 0,
+        "wrong": 0,
+        "miss": 0,
+        "refused": 24
+      },
+      "same_task": {
+        "exact": 0,
+        "wrong": 0,
+        "miss": 0,
+        "refused": 24
+      }
+    },
+    "отрицание": {
+      "first": {
+        "exact": 0,
+        "wrong": 0,
+        "miss": 0,
+        "refused": 96
+      },
+      "last": {
+        "exact": 0,
+        "wrong": 0,
+        "miss": 0,
+        "refused": 96
+      },
+      "combined": {
+        "exact": 0,
+        "wrong": 0,
+        "miss": 0,
+        "refused": 96
+      },
+      "same_task": {
+        "exact": 0,
+        "wrong": 0,
+        "miss": 0,
+        "refused": 96
+      }
+    },
+    "первая": {
+      "first": {
+        "exact": 24,
+        "wrong": 0,
+        "miss": 0,
+        "refused": 0
+      },
+      "last": {
+        "exact": 4,
+        "wrong": 0,
+        "miss": 20,
+        "refused": 0
+      },
+      "combined": {
+        "exact": 24,
+        "wrong": 0,
+        "miss": 0,
+        "refused": 0
+      },
+      "same_task": {
+        "exact": 24,
+        "wrong": 0,
+        "miss": 0,
+        "refused": 0
+      }
+    },
+    "похожее поле": {
+      "first": {
+        "exact": 0,
+        "wrong": 0,
+        "miss": 0,
+        "refused": 96
+      },
+      "last": {
+        "exact": 0,
+        "wrong": 0,
+        "miss": 0,
+        "refused": 96
+      },
+      "combined": {
+        "exact": 0,
+        "wrong": 0,
+        "miss": 0,
+        "refused": 96
+      },
+      "same_task": {
+        "exact": 0,
+        "wrong": 0,
+        "miss": 0,
+        "refused": 96
+      }
+    },
+    "разные стороны": {
+      "first": {
+        "exact": 15,
+        "wrong": 0,
+        "miss": 33,
+        "refused": 0
+      },
+      "last": {
+        "exact": 15,
+        "wrong": 0,
+        "miss": 33,
+        "refused": 0
+      },
+      "combined": {
+        "exact": 22,
+        "wrong": 0,
+        "miss": 26,
+        "refused": 0
+      },
+      "same_task": {
+        "exact": 48,
+        "wrong": 0,
+        "miss": 0,
+        "refused": 0
+      }
+    },
+    "смена единицы": {
+      "first": {
+        "exact": 0,
+        "wrong": 0,
+        "miss": 0,
+        "refused": 96
+      },
+      "last": {
+        "exact": 0,
+        "wrong": 0,
+        "miss": 0,
+        "refused": 96
+      },
+      "combined": {
+        "exact": 0,
+        "wrong": 0,
+        "miss": 0,
+        "refused": 96
+      },
+      "same_task": {
+        "exact": 0,
+        "wrong": 0,
+        "miss": 0,
+        "refused": 96
+      }
+    },
+    "суффикс": {
+      "first": {
+        "exact": 0,
+        "wrong": 0,
+        "miss": 0,
+        "refused": 96
+      },
+      "last": {
+        "exact": 0,
+        "wrong": 0,
+        "miss": 0,
+        "refused": 96
+      },
+      "combined": {
+        "exact": 0,
+        "wrong": 0,
+        "miss": 0,
+        "refused": 96
+      },
+      "same_task": {
+        "exact": 0,
+        "wrong": 0,
+        "miss": 0,
+        "refused": 96
+      }
+    }
+  },
+  "score": {
+    "first": {
+      "exact": 43,
+      "wrong": 4,
+      "miss": 53,
+      "refused": 1364
+    },
+    "last": {
+      "exact": 43,
+      "wrong": 4,
+      "miss": 53,
+      "refused": 1364
+    },
+    "combined": {
+      "exact": 70,
+      "wrong": 0,
+      "miss": 26,
+      "refused": 1368
+    },
+    "same_task": {
+      "exact": 96,
+      "wrong": 0,
+      "miss": 0,
+      "refused": 1368
+    }
+  },
+  "us": {
+    "add": {
+      "p50": 226.4,
+      "p95": 1328.6
+    },
+    "predict": {
+      "p50": 47.4,
+      "p95": 204.7
+    }
+  }
+}

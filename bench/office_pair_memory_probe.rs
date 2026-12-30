@@ -68,12 +68,12 @@ fn two_profiles(mut input: impl Iterator<Item = String>) {
         let predict = start.elapsed().as_nanos();
         let why = |v: Transfer| match v {
             Transfer::Ready(_) => 0,
-            Transfer::Uncertain(mask) => mask,
+            Transfer::Uncertain(mask) | Transfer::SameTaskOnly(_, mask) => mask,
             Transfer::Conflict => 16,
             Transfer::Empty => 17,
         };
         println!(
-            "{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}",
+            "{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}",
             added,
             profiles.count(),
             record(baseline),
@@ -82,7 +82,8 @@ fn two_profiles(mut input: impl Iterator<Item = String>) {
             why(initial),
             why(answer),
             fit,
-            predict
+            predict,
+            record(answer.after_confirmation())
         );
     }
 }

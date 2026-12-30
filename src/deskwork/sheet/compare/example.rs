@@ -40,6 +40,12 @@ impl Example {
     pub(super) fn proposal(&self) -> Option<Mapping> {
         self.proposal.mapping()
     }
+    pub(super) fn mixed(&self) -> Option<Mapping> {
+        if let Transfer::SameTaskOnly(pair, _) = self.proposal {
+            return Some(pair);
+        }
+        None
+    }
     pub(super) fn status(&self) -> Option<String> {
         match self.proposal {
             Transfer::Uncertain(mask) if mask != 15 => {
@@ -142,7 +148,7 @@ impl Panel {
     }
     // Вычислять повторно только при получении других заголовков, не на каждом кадре.
     pub(super) fn propose(&mut self) {
-        self.example.proposal = Transfer::Empty;
+        self.example.reset();
         let Some([a, b]) = self.live() else {
             return;
         };
@@ -151,7 +157,14 @@ impl Panel {
     }
 
     pub(super) fn accept_example(&mut self) {
-        let Some(offer) = self.example.proposal() else {
+        self.apply_example(false);
+    }
+
+    pub(super) fn apply_example(&mut self, confirmed_same_task: bool) {
+        if confirmed_same_task != self.example.mixed().is_some() {
+            return;
+        }
+        let Some(offer) = self.example.proposal.after_confirmation() else {
             return;
         };
         if self.preview.is_some() || self.example.applied() {
@@ -160,8 +173,8 @@ impl Panel {
         let Some([a, b]) = self.live() else {
             return;
         };
-        if self.example.weights.inspect([columns(a), columns(b)]) != Transfer::Ready(offer) {
-            self.example.proposal = Transfer::Empty;
+        if self.example.weights.inspect([columns(a), columns(b)]) != self.example.proposal {
+            self.example.reset();
             return;
         }
         let before = [a.chosen, b.chosen];

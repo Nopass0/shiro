@@ -448,10 +448,15 @@ impl Panel {
                     13.,
                     MINT,
                 ));
-            } else if let Some(proposed) = self.example.proposal() {
-                let apply=card(TURQ,10).show(ui,|ui|{
+            } else if let Some(proposed) = self.example.proposal().or(self.example.mixed()) {
+                let different = self.example.mixed().is_some();
+                let apply=card(if different {PANEL} else {TURQ},10).show(ui,|ui|{
                     ui.set_min_width(ui.available_width());
-                    ui.label(title("По прошлому выбору",15.,MINT));
+                    if different {
+                        ui.label(title("Поля из двух примеров. Это одна и та же сверка?",15.,AMBER));
+                    } else {
+                        ui.label(title("По прошлому выбору",15.,MINT));
+                    }
                     for (i,pick) in [a,b].into_iter().enumerate(){
                         let [k,v]=proposed[i];
                         ui.label(text(format!("{}   Ключ «{}»   ·   Показатель «{}»",i+1,pick.view.headers[k],pick.view.headers[v]),14.,INK));
@@ -462,14 +467,18 @@ impl Panel {
                         false
                     }else{
                         ui.horizontal_wrapped(|ui|{
-                            let apply=key(ui,"Применить выбор",false);
+                            let apply=key(ui,if different {"Да, выбрать эти поля"} else {"Применить выбор"},false);
                             ui.label(text("Изменю четыре поля. Сравнение и сохранение запускаются отдельно.",13.,MUTE));
                             apply
                         }).inner
                     }
                 }).inner;
                 if apply {
-                    self.accept_example();
+                    if different {
+                        self.apply_example(true);
+                    } else {
+                        self.accept_example();
+                    }
                     ctx.request_repaint();
                     return true;
                 }

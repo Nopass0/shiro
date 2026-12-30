@@ -114,19 +114,23 @@ def check(test, label):
         raise ValueError(label)
 
 
-def verify(directory, windows=False):
+def restore(directory, names, factory):
     info = json.loads((directory / "source.json").read_bytes())
     seed = info["seed"]
     check(type(seed) is int and 1_000_000 <= seed < 990_000_000, "Начальное значение")
-    files, days = sample(seed)
+    files, days = factory(seed)
     check(days == info["days"], "Источник чисел")
-    for name, blob in zip(FILES, files, strict=True):
+    for name, blob in zip(names, files, strict=True):
         raw = (directory / name).read_bytes()
         check(digest(raw) == info["inputs"][name], "Изменён исходный файл")
         if name.endswith(".csv"):
             check(blob == raw, "Изменено содержание CSV")
         else:
             check(read_book(blob) == read_book(raw), "Изменено содержание XLSX")
+    return info, files, days
+
+
+def check_book(directory, day, other):
     result = directory / "Сверка Shiro"
     check(
         [f.name for f in result.iterdir()] == ["Сопоставление 01.xlsx"],
@@ -135,7 +139,7 @@ def verify(directory, windows=False):
     book = (result / "Сопоставление 01.xlsx").read_bytes()
     data = read_book(book)
     check(list(data) == ["Итоги", "Сверка"], "Проверено число и порядок листов")
-    totals = expected(days[1])
+    totals = expected(day)
     check(
         data["Итоги"]
         == [
@@ -160,7 +164,7 @@ def verify(directory, windows=False):
         ],
         "Неверный лист итогов",
     )
-    source = read_book(files[3])["Копия"]
+    source = read_book(other)["Копия"]
     positions = {r[0]: i for i, r in enumerate(source[1:], start=2)}
     matching = [
         [
@@ -174,7 +178,7 @@ def verify(directory, windows=False):
         ]
     ]
     expected_rows = []
-    for index, (code, _, v, w) in enumerate(days[1], start=2):
+    for index, (code, _, v, w) in enumerate(day, start=2):
         expected_rows.append(
             [
                 code,
@@ -189,11 +193,56 @@ def verify(directory, windows=False):
     expected_rows.sort(key=lambda row: row[1] == "Совпало")
     matching.extend(expected_rows)
     check(data["Сверка"] == matching, "Неверная или отсутствующая строка")
+    return totals, len(expected_rows), digest(book)
+
+
+def read_trace(directory, windows):
     route = json.loads((directory / "route.json").read_bytes())
     check([route["width"], route["height"]] == [892, 832], "Размер окна")
     events = route["events"]
     actions = [e["detail"] for e in events if e["kind"] == "driver"]
     stages = [e["detail"]["stage"] for e in events if e["kind"] == "frame"]
+    check(
+        events[-1]["kind"] == "verified"
+        and events[-1]["detail"]
+        == {"originals_unchanged": True, "folder_files": 1, "sent": False},
+        "Не подтверждены неизменность источников и отсутствие отправки",
+    )
+    if windows:
+        check(
+            route["transport"].startswith("Win32")
+            and route["wm_printclient"] + route["print_window"] == len(stages),
+            "Нужны снимки настоящего окна",
+        )
+    last = 0
+    frames_hash = hashlib.sha256()
+    times = {}
+    allowed = {"frame", "driver", "drop", "pair", "scroll", "verified"}
+    for i, e in enumerate(events):
+        check(
+            e["kind"] in allowed and e["ms"] >= last,
+            "Невозможно восстановить хронологию",
+        )
+        last = e["ms"]
+        if e["kind"] == "frame":
+            name = f"{i:02}-{e['detail']['stage']}.png"
+            check(name == e["detail"]["file"], "Не совпал номер снимка")
+            with Image.open(directory / name) as image:
+                check(image.size == (892, 832), "Размер кадра")
+                image.verify()
+            frames_hash.update((directory / name).read_bytes())
+            times[e["detail"]["stage"]] = last
+        elif e["kind"] == "driver":
+            times[e["detail"]["label"]] = last
+        elif e["kind"] == "pair":
+            times[e["detail"][1]] = last
+    return route, events, actions, stages, times, frames_hash.hexdigest()
+
+
+def verify(directory, windows=False):
+    info, files, days = restore(directory, FILES, sample)
+    totals, rows, book_sha256 = check_book(directory, days[1], files[3])
+    route, events, actions, stages, times, images = read_trace(directory, windows)
     check(
         [e["label"] for e in actions]
         == [
@@ -251,57 +300,23 @@ def verify(directory, windows=False):
         ],
         "Маршрут оказался другим",
     )
-    check(
-        events[-1]["kind"] == "verified"
-        and events[-1]["detail"]
-        == {"originals_unchanged": True, "folder_files": 1, "sent": False},
-        "Не подтверждены неизменность источников и отсутствие отправки",
-    )
-    if windows:
-        check(
-            route["transport"].startswith("Win32")
-            and route["wm_printclient"] + route["print_window"] == len(stages),
-            "Нужны снимки настоящего окна",
-        )
-    last = 0
-    frames_hash = hashlib.sha256()
-    times = {}
-    allowed = {"frame", "driver", "drop", "pair", "scroll", "verified"}
-    for i, e in enumerate(events):
-        check(
-            e["kind"] in allowed and e["ms"] >= last,
-            "Невозможно восстановить хронологию",
-        )
-        last = e["ms"]
-        if e["kind"] == "frame":
-            name = f"{i:02}-{e['detail']['stage']}.png"
-            check(name == e["detail"]["file"], "Не совпал номер снимка")
-            with Image.open(directory / name) as image:
-                check(image.size == (892, 832), "Размер кадра")
-                image.verify()
-            frames_hash.update((directory / name).read_bytes())
-            times[e["detail"]["stage"]] = last
-        elif e["kind"] == "driver":
-            times[e["detail"]["label"]] = last
-        elif e["kind"] == "pair":
-            times[e["detail"][1]] = last
     return {
-        "seed": seed,
+        "seed": info["seed"],
         "client": route["transport"],
         "frames": len(stages),
         "presses": len(actions),
-        "total_ms": last,
+        "total_ms": events[-1]["ms"],
         "learn_to_frame_ms": times["learned"] - times["Запомнить выбор"],
         "reload_to_frame_ms": times["proposed"] - times[FILES[3]],
         "apply_to_frame_ms": times["applied"] - times["Применить выбор"],
         "compare_to_frame_ms": times["compared"] - times["Сравнить строки"],
         "save_to_frame_ms": times["saved"] - times["Сохранить сопоставление"],
         "source_sha256": info["inputs"],
-        "images_sha256": frames_hash.hexdigest(),
-        "book_sha256": digest(book),
+        "images_sha256": images,
+        "book_sha256": book_sha256,
         "first": expected(days[0]),
         "second": totals,
-        "rows": len(expected_rows),
+        "rows": rows,
         "files_written": 1,
         "mails_sent": 0,
     }

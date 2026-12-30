@@ -270,3 +270,24 @@ jobs:
           path: staging/office-preference/**
           retention-days: 5
           if-no-files-found: warn
+      - name: Reuse two explicitly corrected examples on a third synthetic shift
+        if: inputs.suite == 'pair_preference'
+        env:
+          SHIRO_PAIR_VARIANTS: '1'
+        run: |
+          $seed = Get-Random -Minimum 1000000 -Maximum 990000000
+          Write-Host "Synthetic third shift seed $seed"
+          & .\.venv\Scripts\python.exe -B -m bench.office_pair_reuse staging/office-variants --prepare --seed $seed
+          if ($LASTEXITCODE -ne 0) { throw 'Invalid examples' }
+          cargo test --quiet --locked --bin shiro office_pair_variants_runtime -- --ignored --nocapture --test-threads=1
+          if ($LASTEXITCODE -ne 0) { throw 'Examples were mixed without a separate decision' }
+          & .\.venv\Scripts\python.exe -B -m bench.office_pair_reuse staging/office-variants --windows
+          if ($LASTEXITCODE -ne 0) { throw 'Book, confirmations or route mismatch' }
+      - name: Keep the synthetic shifts and action captures
+        if: always() && inputs.suite == 'pair_preference'
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: office-variants
+          path: staging/office-variants/**
+          retention-days: 5
+          if-no-files-found: warn

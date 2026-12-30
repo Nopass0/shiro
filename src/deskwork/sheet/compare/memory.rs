@@ -431,11 +431,13 @@ impl Memory {
     }
 }
 
-// Не складываем прогнозы разных примеров. Для подсказки нужен полный,
-// согласованный ответ хотя бы одного и отсутствие конфликтующих ответов.
+// Для переноса по умолчанию нужен полный ответ одного образца.
+// Отдельное разрешение на ту же задачу допускает целую сторону
+// из другого примера. Ключ и показатель не разбиваются.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub(super) enum Transfer {
     Ready(Mapping),
+    SameTaskOnly(Mapping, u8),
     Uncertain(u8),
     Conflict,
     #[default]
@@ -448,6 +450,13 @@ impl Transfer {
             Some(m)
         } else {
             None
+        }
+    }
+
+    pub(super) fn after_confirmation(self) -> Option<Mapping> {
+        match self {
+            Self::SameTaskOnly(m, _) => Some(m),
+            _ => self.mapping(),
         }
     }
 }
@@ -489,12 +498,29 @@ impl Profiles {
         let mut answer = None;
         let mut unresolved = 15_u8;
         let mut seen = [None; 4];
+        let mut sides = [None; 2];
         for memory in &self.0 {
             let mut mask = 0_u8;
             let fields = [
                 memory.sides[0].inspect(a, &left, &memory.unit),
                 memory.sides[1].inspect(b, &right, &memory.unit),
             ];
+            // Сочетать можно лишь явно узнанную пару полей с одной и той же
+            // единицей. Неточное смысловое сходство не переносим между примерами.
+            for (index, encoded) in [&left, &right].into_iter().enumerate() {
+                if let [Some(k), Some(v)] = fields[index] {
+                    let side = &memory.sides[index];
+                    if encoded[k]
+                        .as_ref()
+                        .is_some_and(|f| f.terms == side.key.support.terms)
+                        && encoded[v]
+                            .as_ref()
+                            .is_some_and(|f| f.terms == side.amount.support.terms)
+                    {
+                        sides[index] = Some([k, v]);
+                    }
+                }
+            }
             for (i, &candidate) in fields.iter().flatten().enumerate() {
                 if let Some(index) = candidate {
                     if seen[i].is_some_and(|other| index != other) {
@@ -514,7 +540,15 @@ impl Profiles {
                 answer = Some([[k, v], [l, w]]);
             }
         }
-        answer.map_or(Transfer::Uncertain(unresolved), Transfer::Ready)
+        if let Some(proposal) = answer {
+            return Transfer::Ready(proposal);
+        }
+        if let [Some(left), Some(right)] = sides {
+            if self.0.len() == 2 && self.0[0].unit == self.0[1].unit {
+                return Transfer::SameTaskOnly([left, right], unresolved);
+            }
+        }
+        Transfer::Uncertain(unresolved)
     }
 }
 

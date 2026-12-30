@@ -765,6 +765,18 @@ fn office_profiles_dont_cross_roles_or_approve_different_units() {
     assert_eq!(list.inspect(examples), Transfer::Ready(choice));
     assert_eq!(list.inspect([alternate; 2]), Transfer::Ready(choice));
     assert!(list.inspect([alternate, source]).mapping().is_none());
+    assert_eq!(
+        list.inspect([alternate, source]).after_confirmation(),
+        Some(choice)
+    );
+    assert_eq!(
+        list.inspect([source, alternate]).after_confirmation(),
+        Some(choice)
+    );
+    assert!(list
+        .inspect([alternate, bad])
+        .after_confirmation()
+        .is_none());
     assert!(list.inspect([alternate, bad]).mapping().is_none());
     assert!(!list.add([alternate; 2], choice));
 
@@ -775,13 +787,14 @@ fn office_profiles_dont_cross_roles_or_approve_different_units() {
         units: &measured,
     };
     assert_eq!(list.inspect([combined; 2]), Transfer::Conflict);
+    assert!(list.inspect([combined; 2]).after_confirmation().is_none());
     assert_eq!(list.inspect([source, combined]), Transfer::Conflict);
     let combined = ["Заказ", "Сдано в банк ₽", "Цена ₽"].map(str::to_owned);
     let split = Columns {
         headers: &combined,
         units: &units,
     };
-    assert!(list.inspect([split; 2]).mapping().is_none());
+    assert!(list.inspect([split; 2]).after_confirmation().is_none());
 }
 
 #[test]
@@ -809,9 +822,9 @@ fn office_profiles_session_adopts_second_only_after_review() {
     let mut panel = Panel::default();
     panel.poll(&ctx, &root(), &halt);
     panel.open();
-    let refresh = |view: &mut Panel, label: &str| {
+    let refresh = |view: &mut Panel, labels: [&str; 2]| {
         view.reset();
-        for (slot, path) in view.slots.iter_mut().zip(files.iter()) {
+        for ((slot, path), label) in view.slots.iter_mut().zip(files.iter()).zip(labels) {
             let csv = format!("{label};Цена ₽\nA;150;10\nB;300;20\n");
             fs::write(path, csv).unwrap();
             let source = Snapshot::load(path.to_owned(), &halt).unwrap().0;
@@ -839,10 +852,10 @@ fn office_profiles_session_adopts_second_only_after_review() {
             model::compare(&root(), selected, false, None, &halt, &halt).unwrap(),
         ));
     };
-    refresh(&mut panel, "Заказ;Выручка ₽");
+    refresh(&mut panel, ["Заказ;Выручка ₽"; 2]);
     preview(&mut panel);
     panel.learn();
-    refresh(&mut panel, "Касса;Сдано в банк ₽");
+    refresh(&mut panel, ["Касса;Сдано в банк ₽"; 2]);
     assert!(panel.example.may_extend());
     panel.learn_example(true);
     assert_eq!(panel.example.count(), 1);
@@ -854,11 +867,20 @@ fn office_profiles_session_adopts_second_only_after_review() {
     assert_eq!(panel.example.count(), 2);
     assert!(!panel.example.may_extend());
     for label in ["Заказ;Выручка ₽", "Касса;Сдано в банк ₽"] {
-        refresh(&mut panel, label);
+        refresh(&mut panel, [label; 2]);
         assert_eq!(panel.example.proposal(), Some([[0, 1]; 2]));
+        assert!(panel.example.mixed().is_none());
+        panel.apply_example(true);
+        assert!(!panel.example.applied());
         assert!(panel.saved.is_none() && panel.preview.is_none());
     }
+    refresh(&mut panel, ["Заказ;Выручка ₽", "Касса;Сдано в банк ₽"]);
+    assert_eq!(panel.example.mixed(), Some([[0, 1]; 2]));
+    assert!(panel.example.proposal().is_none());
     panel.accept_example();
+    assert!(!panel.example.applied());
+    panel.apply_example(true);
+    assert!(panel.preview.is_none() && panel.saved.is_none());
     assert!(panel.example.applied());
     panel.forget();
     assert!(!panel.example.applied() && !panel.example.present());

@@ -70,6 +70,24 @@ def variants(rng, schema, unit):
         combined[k] += [(i + 5, s) for i, s in extra[k] if i < 2]
         rng.shuffle(combined[k])
     yield x, y, combined, "обе схемы", None
+    # Непоказанные сочетания. Слева остался старый макет, справа уже новый
+    # либо наоборот. В каждой такой паре портим ровно одну сторону.
+    for left, right in [(a, b), (b, a)]:
+        for kind in BAD:
+            if kind == "урезанное название":
+                continue
+            for k in (0, 1):
+                broken = [
+                    table_parts(rng, base, unit, kind, k)[i]
+                    for i, base in enumerate((left, right))
+                ]
+                yield (
+                    x,
+                    y,
+                    broken,
+                    "новая пара, " + kind,
+                    k * 2 + int(kind != "другое поле"),
+                )
 
 
 def index(value):
@@ -110,16 +128,22 @@ def exercise(executable, seed):
     )
     lat_fit, lat_predict = [], []
     for j, s in zip(jobs, bench.stdout.splitlines(), strict=True):
-        add, n, old, new, both, before, reason, fit, test = s.split("\t")
+        add, n, old, new, both, before, reason, fit, test, mixed = s.split("\t")
         j["n"] = int(n)
         assert j["n"] == 1 + int(add == "true")
         j["mask_before"] = int(before)
         j["mask_after"] = int(reason)
-        j["out"] = {"first": index(old), "last": index(new), "combined": index(both)}
+        j["out"] = {
+            "first": index(old),
+            "last": index(new),
+            "combined": index(both),
+            "same_task": index(mixed),
+        }
         lat_fit.append(int(fit) / 1000)
         lat_predict.append(int(test) / 1000)
     masks = Counter(j["mask_before"] for j in jobs if j["kind"] == "первая")
     negatives = [j for j in jobs if j["field"] is not None]
+    newly_mixed = [j for j in negatives if j["kind"].startswith("новая пара, ")]
 
     def stats(numbers):
         return {
@@ -137,6 +161,7 @@ def exercise(executable, seed):
         "profiles_added": sum(1 for j in jobs if j["kind"] == "первая" and j["n"] == 2),
         "masks_before": dict(masks),
         "damaged_fields": len(negatives),
+        "new_mixed": summarize(newly_mixed),
         "found_issue": sum(
             1
             for j in negatives
