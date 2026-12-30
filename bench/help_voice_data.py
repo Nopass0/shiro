@@ -186,6 +186,7 @@ if __name__ == "__main__":
             "traps",
             "varied",
             "audio_hold",
+            "blind",
         ],
     )
     p.add_argument("speaker", choices=["denis", "dmitri", "natasha"])
