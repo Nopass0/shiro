@@ -1,0 +1,1536 @@
+{
+  "version": 1,
+  "source": "44069a7bec1383d13f0e3549b41d104f5b9a0f48f3d1a4f0a5e70b922e5196a5",
+  "direct": "2d800eedab8736af50ea9c0be0f3a074c55a3b74c1d20b5b014963d42cfc1e93",
+  "seed": 816162,
+  "arms": [
+    "raw",
+    "copy",
+    "timed",
+    "live"
+  ],
+  "parts": {
+    "dev": 23,
+    "train": 105
+  },
+  "style": {
+    "neutral": 67,
+    "joy": 30,
+    "calm": 27,
+    "playful": 4
+  },
+  "stats": {
+    "seconds": {
+      "arms": {
+        "raw": {
+          "n": 128,
+          "median": 3.9147
+        },
+        "copy": {
+          "n": 128,
+          "median": 3.9147
+        },
+        "timed": {
+          "n": 128,
+          "median": 3.9147
+        },
+        "live": {
+          "n": 128,
+          "median": 3.6267
+        }
+      },
+      "shifts": {
+        "raw_copy": {
+          "pairs": 128,
+          "median": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "copy_timed": {
+          "pairs": 128,
+          "median": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "timed_live": {
+          "pairs": 128,
+          "median": -0.29865,
+          "ci95": [
+            -0.4,
+            -0.0853
+          ]
+        },
+        "raw_live": {
+          "pairs": 128,
+          "median": -0.29865,
+          "ci95": [
+            -0.40535,
+            -0.0854
+          ]
+        }
+      }
+    },
+    "active_s": {
+      "arms": {
+        "raw": {
+          "n": 128,
+          "median": 3.07
+        },
+        "copy": {
+          "n": 128,
+          "median": 3.06
+        },
+        "timed": {
+          "n": 128,
+          "median": 3.08
+        },
+        "live": {
+          "n": 128,
+          "median": 2.92
+        }
+      },
+      "shifts": {
+        "raw_copy": {
+          "pairs": 128,
+          "median": 0.0,
+          "ci95": [
+            -0.01,
+            0.0
+          ]
+        },
+        "copy_timed": {
+          "pairs": 128,
+          "median": 0.01,
+          "ci95": [
+            0.0,
+            0.03
+          ]
+        },
+        "timed_live": {
+          "pairs": 128,
+          "median": -0.065,
+          "ci95": [
+            -0.19,
+            0.055
+          ]
+        },
+        "raw_live": {
+          "pairs": 128,
+          "median": -0.06,
+          "ci95": [
+            -0.17,
+            0.05
+          ]
+        }
+      }
+    },
+    "core_s": {
+      "arms": {
+        "raw": {
+          "n": 128,
+          "median": 2.15
+        },
+        "copy": {
+          "n": 128,
+          "median": 2.14
+        },
+        "timed": {
+          "n": 128,
+          "median": 2.255
+        },
+        "live": {
+          "n": 128,
+          "median": 2.155
+        }
+      },
+      "shifts": {
+        "raw_copy": {
+          "pairs": 128,
+          "median": -0.01,
+          "ci95": [
+            -0.01,
+            -0.01
+          ]
+        },
+        "copy_timed": {
+          "pairs": 128,
+          "median": 0.12,
+          "ci95": [
+            0.09,
+            0.15
+          ]
+        },
+        "timed_live": {
+          "pairs": 128,
+          "median": -0.04,
+          "ci95": [
+            -0.145,
+            0.05
+          ]
+        },
+        "raw_live": {
+          "pairs": 128,
+          "median": 0.08,
+          "ci95": [
+            -0.02,
+            0.14
+          ]
+        }
+      }
+    },
+    "hnr_db": {
+      "arms": {
+        "raw": {
+          "n": 128,
+          "median": 9.895
+        },
+        "copy": {
+          "n": 128,
+          "median": 9.8725
+        },
+        "timed": {
+          "n": 128,
+          "median": 12.162
+        },
+        "live": {
+          "n": 128,
+          "median": 12.0175
+        }
+      },
+      "shifts": {
+        "raw_copy": {
+          "pairs": 128,
+          "median": 0.082,
+          "ci95": [
+            0.03174,
+            0.126
+          ]
+        },
+        "copy_timed": {
+          "pairs": 128,
+          "median": 2.2255,
+          "ci95": [
+            1.989,
+            2.669
+          ]
+        },
+        "timed_live": {
+          "pairs": 128,
+          "median": -0.2055,
+          "ci95": [
+            -0.2965,
+            -0.067
+          ]
+        },
+        "raw_live": {
+          "pairs": 128,
+          "median": 2.1745,
+          "ci95": [
+            1.79498,
+            2.4405
+          ]
+        }
+      }
+    },
+    "hnr_p10_db": {
+      "arms": {
+        "raw": {
+          "n": 128,
+          "median": 3.024
+        },
+        "copy": {
+          "n": 128,
+          "median": 2.942
+        },
+        "timed": {
+          "n": 128,
+          "median": 7.3555
+        },
+        "live": {
+          "n": 128,
+          "median": 7.144
+        }
+      },
+      "shifts": {
+        "raw_copy": {
+          "pairs": 128,
+          "median": 0.09,
+          "ci95": [
+            0.01471,
+            0.17
+          ]
+        },
+        "copy_timed": {
+          "pairs": 128,
+          "median": 4.519,
+          "ci95": [
+            4.07,
+            4.8085
+          ]
+        },
+        "timed_live": {
+          "pairs": 128,
+          "median": -0.197,
+          "ci95": [
+            -0.362,
+            -0.0715
+          ]
+        },
+        "raw_live": {
+          "pairs": 128,
+          "median": 4.2665,
+          "ci95": [
+            3.675,
+            4.738
+          ]
+        }
+      }
+    },
+    "f0_hz": {
+      "arms": {
+        "raw": {
+          "n": 128,
+          "median": 225.2135
+        },
+        "copy": {
+          "n": 128,
+          "median": 225.33
+        },
+        "timed": {
+          "n": 128,
+          "median": 249.0105
+        },
+        "live": {
+          "n": 128,
+          "median": 246.2885
+        }
+      },
+      "shifts": {
+        "raw_copy": {
+          "pairs": 128,
+          "median": -0.1,
+          "ci95": [
+            -0.233,
+            0.081
+          ]
+        },
+        "copy_timed": {
+          "pairs": 128,
+          "median": 24.224,
+          "ci95": [
+            18.236,
+            28.99528
+          ]
+        },
+        "timed_live": {
+          "pairs": 128,
+          "median": -2.3125,
+          "ci95": [
+            -3.3205,
+            -0.67
+          ]
+        },
+        "raw_live": {
+          "pairs": 128,
+          "median": 23.0225,
+          "ci95": [
+            15.30056,
+            28.9475
+          ]
+        }
+      }
+    },
+    "span_st": {
+      "arms": {
+        "raw": {
+          "n": 128,
+          "median": 9.608
+        },
+        "copy": {
+          "n": 128,
+          "median": 9.6985
+        },
+        "timed": {
+          "n": 128,
+          "median": 7.562
+        },
+        "live": {
+          "n": 128,
+          "median": 7.5305
+        }
+      },
+      "shifts": {
+        "raw_copy": {
+          "pairs": 128,
+          "median": 0.006,
+          "ci95": [
+            -0.0205,
+            0.0565
+          ]
+        },
+        "copy_timed": {
+          "pairs": 128,
+          "median": -2.002,
+          "ci95": [
+            -2.482,
+            -1.529
+          ]
+        },
+        "timed_live": {
+          "pairs": 128,
+          "median": 0.022,
+          "ci95": [
+            -0.173,
+            0.271
+          ]
+        },
+        "raw_live": {
+          "pairs": 128,
+          "median": -1.7615,
+          "ci95": [
+            -2.283,
+            -1.411
+          ]
+        }
+      }
+    },
+    "step_p95_st": {
+      "arms": {
+        "raw": {
+          "n": 128,
+          "median": 0.704
+        },
+        "copy": {
+          "n": 128,
+          "median": 0.6955
+        },
+        "timed": {
+          "n": 128,
+          "median": 0.591
+        },
+        "live": {
+          "n": 128,
+          "median": 0.627
+        }
+      },
+      "shifts": {
+        "raw_copy": {
+          "pairs": 128,
+          "median": -0.002,
+          "ci95": [
+            -0.01926,
+            0.008
+          ]
+        },
+        "copy_timed": {
+          "pairs": 128,
+          "median": -0.1345,
+          "ci95": [
+            -0.169,
+            -0.09524
+          ]
+        },
+        "timed_live": {
+          "pairs": 128,
+          "median": 0.0265,
+          "ci95": [
+            -0.003,
+            0.045
+          ]
+        },
+        "raw_live": {
+          "pairs": 128,
+          "median": -0.11,
+          "ci95": [
+            -0.147,
+            -0.069
+          ]
+        }
+      }
+    },
+    "wobble_p90_cents": {
+      "arms": {
+        "raw": {
+          "n": 128,
+          "median": 13.0525
+        },
+        "copy": {
+          "n": 128,
+          "median": 12.911
+        },
+        "timed": {
+          "n": 128,
+          "median": 11.291
+        },
+        "live": {
+          "n": 128,
+          "median": 12.2375
+        }
+      },
+      "shifts": {
+        "raw_copy": {
+          "pairs": 128,
+          "median": -0.0455,
+          "ci95": [
+            -0.294,
+            0.1955
+          ]
+        },
+        "copy_timed": {
+          "pairs": 128,
+          "median": -2.1235,
+          "ci95": [
+            -2.793,
+            -1.214
+          ]
+        },
+        "timed_live": {
+          "pairs": 128,
+          "median": 0.85,
+          "ci95": [
+            0.3765,
+            1.2925
+          ]
+        },
+        "raw_live": {
+          "pairs": 128,
+          "median": -1.043,
+          "ci95": [
+            -2.006,
+            0.074
+          ]
+        }
+      }
+    },
+    "large_steps": {
+      "arms": {
+        "raw": {
+          "n": 128,
+          "median": 0.0
+        },
+        "copy": {
+          "n": 128,
+          "median": 0.0
+        },
+        "timed": {
+          "n": 128,
+          "median": 0.0
+        },
+        "live": {
+          "n": 128,
+          "median": 0.0
+        }
+      },
+      "shifts": {
+        "raw_copy": {
+          "pairs": 128,
+          "median": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "copy_timed": {
+          "pairs": 128,
+          "median": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "timed_live": {
+          "pairs": 128,
+          "median": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "raw_live": {
+          "pairs": 128,
+          "median": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "break_count": {
+      "arms": {
+        "raw": {
+          "n": 128,
+          "median": 1.0
+        },
+        "copy": {
+          "n": 128,
+          "median": 1.0
+        },
+        "timed": {
+          "n": 128,
+          "median": 0.0
+        },
+        "live": {
+          "n": 128,
+          "median": 0.0
+        }
+      },
+      "shifts": {
+        "raw_copy": {
+          "pairs": 128,
+          "median": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "copy_timed": {
+          "pairs": 128,
+          "median": 0.0,
+          "ci95": [
+            -1.0,
+            0.0
+          ]
+        },
+        "timed_live": {
+          "pairs": 128,
+          "median": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "raw_live": {
+          "pairs": 128,
+          "median": -1.0,
+          "ci95": [
+            -1.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "weak_core_pct": {
+      "arms": {
+        "raw": {
+          "n": 128,
+          "median": 6.948
+        },
+        "copy": {
+          "n": 128,
+          "median": 6.7495
+        },
+        "timed": {
+          "n": 128,
+          "median": 0.144
+        },
+        "live": {
+          "n": 128,
+          "median": 0.0
+        }
+      },
+      "shifts": {
+        "raw_copy": {
+          "pairs": 128,
+          "median": -0.228,
+          "ci95": [
+            -0.494,
+            -0.005
+          ]
+        },
+        "copy_timed": {
+          "pairs": 128,
+          "median": -6.0765,
+          "ci95": [
+            -7.1795,
+            -5.039
+          ]
+        },
+        "timed_live": {
+          "pairs": 128,
+          "median": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "raw_live": {
+          "pairs": 128,
+          "median": -5.9705,
+          "ci95": [
+            -7.636,
+            -5.4055
+          ]
+        }
+      }
+    },
+    "interharmonic_db": {
+      "arms": {
+        "raw": {
+          "n": 128,
+          "median": -15.986
+        },
+        "copy": {
+          "n": 128,
+          "median": -16.0915
+        },
+        "timed": {
+          "n": 128,
+          "median": -16.3
+        },
+        "live": {
+          "n": 128,
+          "median": -16.2155
+        }
+      },
+      "shifts": {
+        "raw_copy": {
+          "pairs": 128,
+          "median": -0.1565,
+          "ci95": [
+            -0.2475,
+            -0.053
+          ]
+        },
+        "copy_timed": {
+          "pairs": 128,
+          "median": -0.092,
+          "ci95": [
+            -0.494,
+            0.245
+          ]
+        },
+        "timed_live": {
+          "pairs": 128,
+          "median": 0.032,
+          "ci95": [
+            -0.116,
+            0.252
+          ]
+        },
+        "raw_live": {
+          "pairs": 128,
+          "median": -0.336,
+          "ci95": [
+            -0.859,
+            0.293
+          ]
+        }
+      }
+    },
+    "interharmonic_hi_db": {
+      "arms": {
+        "raw": {
+          "n": 128,
+          "median": -1.595
+        },
+        "copy": {
+          "n": 128,
+          "median": -1.155
+        },
+        "timed": {
+          "n": 128,
+          "median": -1.745
+        },
+        "live": {
+          "n": 128,
+          "median": -1.727
+        }
+      },
+      "shifts": {
+        "raw_copy": {
+          "pairs": 128,
+          "median": 0.3475,
+          "ci95": [
+            0.252,
+            0.426
+          ]
+        },
+        "copy_timed": {
+          "pairs": 128,
+          "median": -0.5095,
+          "ci95": [
+            -0.56763,
+            -0.316
+          ]
+        },
+        "timed_live": {
+          "pairs": 128,
+          "median": 0.002,
+          "ci95": [
+            -0.109,
+            0.1355
+          ]
+        },
+        "raw_live": {
+          "pairs": 128,
+          "median": -0.1915,
+          "ci95": [
+            -0.454,
+            -0.065
+          ]
+        }
+      }
+    },
+    "vowel_hf_db": {
+      "arms": {
+        "raw": {
+          "n": 128,
+          "median": -30.308
+        },
+        "copy": {
+          "n": 128,
+          "median": -30.236
+        },
+        "timed": {
+          "n": 128,
+          "median": -31.394
+        },
+        "live": {
+          "n": 128,
+          "median": -31.4235
+        }
+      },
+      "shifts": {
+        "raw_copy": {
+          "pairs": 128,
+          "median": -0.0345,
+          "ci95": [
+            -0.0945,
+            0.033
+          ]
+        },
+        "copy_timed": {
+          "pairs": 128,
+          "median": -0.803,
+          "ci95": [
+            -1.4695,
+            -0.0915
+          ]
+        },
+        "timed_live": {
+          "pairs": 128,
+          "median": -0.004,
+          "ci95": [
+            -0.117,
+            0.1545
+          ]
+        },
+        "raw_live": {
+          "pairs": 128,
+          "median": -0.6825,
+          "ci95": [
+            -1.3995,
+            0.359
+          ]
+        }
+      }
+    },
+    "vowel_hf_floor_db": {
+      "arms": {
+        "raw": {
+          "n": 128,
+          "median": -41.068
+        },
+        "copy": {
+          "n": 128,
+          "median": -40.9315
+        },
+        "timed": {
+          "n": 128,
+          "median": -40.62
+        },
+        "live": {
+          "n": 128,
+          "median": -40.6865
+        }
+      },
+      "shifts": {
+        "raw_copy": {
+          "pairs": 128,
+          "median": 0.1595,
+          "ci95": [
+            0.1235,
+            0.246
+          ]
+        },
+        "copy_timed": {
+          "pairs": 128,
+          "median": 0.247,
+          "ci95": [
+            -0.492,
+            0.597
+          ]
+        },
+        "timed_live": {
+          "pairs": 128,
+          "median": -0.1605,
+          "ci95": [
+            -0.33126,
+            -0.02909
+          ]
+        },
+        "raw_live": {
+          "pairs": 128,
+          "median": 0.054,
+          "ci95": [
+            -0.291,
+            0.6925
+          ]
+        }
+      }
+    },
+    "vowel_2_4k_db": {
+      "arms": {
+        "raw": {
+          "n": 128,
+          "median": -20.4505
+        },
+        "copy": {
+          "n": 128,
+          "median": -20.386
+        },
+        "timed": {
+          "n": 128,
+          "median": -21.309
+        },
+        "live": {
+          "n": 128,
+          "median": -21.734
+        }
+      },
+      "shifts": {
+        "raw_copy": {
+          "pairs": 128,
+          "median": -0.05,
+          "ci95": [
+            -0.1325,
+            0.0055
+          ]
+        },
+        "copy_timed": {
+          "pairs": 128,
+          "median": -0.5365,
+          "ci95": [
+            -1.36,
+            0.116
+          ]
+        },
+        "timed_live": {
+          "pairs": 128,
+          "median": -0.043,
+          "ci95": [
+            -0.2145,
+            0.242
+          ]
+        },
+        "raw_live": {
+          "pairs": 128,
+          "median": -0.509,
+          "ci95": [
+            -1.5015,
+            0.205
+          ]
+        }
+      }
+    },
+    "vowel_8_12k_db": {
+      "arms": {
+        "raw": {
+          "n": 128,
+          "median": -40.662
+        },
+        "copy": {
+          "n": 128,
+          "median": -40.6535
+        },
+        "timed": {
+          "n": 128,
+          "median": -41.8355
+        },
+        "live": {
+          "n": 128,
+          "median": -42.17
+        }
+      },
+      "shifts": {
+        "raw_copy": {
+          "pairs": 128,
+          "median": 0.135,
+          "ci95": [
+            0.071,
+            0.199
+          ]
+        },
+        "copy_timed": {
+          "pairs": 128,
+          "median": -0.736,
+          "ci95": [
+            -1.815,
+            -0.0565
+          ]
+        },
+        "timed_live": {
+          "pairs": 128,
+          "median": -0.074,
+          "ci95": [
+            -0.1935,
+            0.113
+          ]
+        },
+        "raw_live": {
+          "pairs": 128,
+          "median": -0.7655,
+          "ci95": [
+            -1.76883,
+            -0.15
+          ]
+        }
+      }
+    },
+    "cepstral_peak_db": {
+      "arms": {
+        "raw": {
+          "n": 128,
+          "median": 10.685
+        },
+        "copy": {
+          "n": 128,
+          "median": 10.0085
+        },
+        "timed": {
+          "n": 128,
+          "median": 10.5125
+        },
+        "live": {
+          "n": 128,
+          "median": 10.546
+        }
+      },
+      "shifts": {
+        "raw_copy": {
+          "pairs": 128,
+          "median": -0.575,
+          "ci95": [
+            -0.6955,
+            -0.513
+          ]
+        },
+        "copy_timed": {
+          "pairs": 128,
+          "median": 0.4845,
+          "ci95": [
+            0.35345,
+            0.589
+          ]
+        },
+        "timed_live": {
+          "pairs": 128,
+          "median": 0.027,
+          "ci95": [
+            -0.054,
+            0.07152
+          ]
+        },
+        "raw_live": {
+          "pairs": 128,
+          "median": -0.0815,
+          "ci95": [
+            -0.142,
+            0.034
+          ]
+        }
+      }
+    },
+    "sibilant_hf_p90_db": {
+      "arms": {
+        "raw": {
+          "n": 128,
+          "median": -13.2965
+        },
+        "copy": {
+          "n": 128,
+          "median": -13.063
+        },
+        "timed": {
+          "n": 128,
+          "median": -20.316
+        },
+        "live": {
+          "n": 128,
+          "median": -19.5555
+        }
+      },
+      "shifts": {
+        "raw_copy": {
+          "pairs": 128,
+          "median": 0.0805,
+          "ci95": [
+            -0.004,
+            0.218
+          ]
+        },
+        "copy_timed": {
+          "pairs": 128,
+          "median": -4.968,
+          "ci95": [
+            -6.2471,
+            -2.9679
+          ]
+        },
+        "timed_live": {
+          "pairs": 128,
+          "median": 0.0645,
+          "ci95": [
+            -0.217,
+            0.4345
+          ]
+        },
+        "raw_live": {
+          "pairs": 128,
+          "median": -3.7895,
+          "ci95": [
+            -4.7075,
+            -2.712
+          ]
+        }
+      }
+    },
+    "longest_pause_ms": {
+      "arms": {
+        "raw": {
+          "n": 128,
+          "median": 380.0
+        },
+        "copy": {
+          "n": 128,
+          "median": 380.0
+        },
+        "timed": {
+          "n": 128,
+          "median": 380.0
+        },
+        "live": {
+          "n": 128,
+          "median": 270.0
+        }
+      },
+      "shifts": {
+        "raw_copy": {
+          "pairs": 128,
+          "median": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "copy_timed": {
+          "pairs": 128,
+          "median": 0.0,
+          "ci95": [
+            -10.0,
+            0.0
+          ]
+        },
+        "timed_live": {
+          "pairs": 128,
+          "median": -95.0,
+          "ci95": [
+            -120.0,
+            -80.0
+          ]
+        },
+        "raw_live": {
+          "pairs": 128,
+          "median": -100.0,
+          "ci95": [
+            -110.0,
+            -70.0
+          ]
+        }
+      }
+    },
+    "leading_ms": {
+      "arms": {
+        "raw": {
+          "n": 128,
+          "median": 50.0
+        },
+        "copy": {
+          "n": 128,
+          "median": 50.0
+        },
+        "timed": {
+          "n": 128,
+          "median": 60.0
+        },
+        "live": {
+          "n": 128,
+          "median": 60.0
+        }
+      },
+      "shifts": {
+        "raw_copy": {
+          "pairs": 128,
+          "median": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "copy_timed": {
+          "pairs": 128,
+          "median": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "timed_live": {
+          "pairs": 128,
+          "median": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "raw_live": {
+          "pairs": 128,
+          "median": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "trailing_ms": {
+      "arms": {
+        "raw": {
+          "n": 128,
+          "median": 80.0
+        },
+        "copy": {
+          "n": 128,
+          "median": 80.0
+        },
+        "timed": {
+          "n": 128,
+          "median": 80.0
+        },
+        "live": {
+          "n": 128,
+          "median": 90.0
+        }
+      },
+      "shifts": {
+        "raw_copy": {
+          "pairs": 128,
+          "median": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "copy_timed": {
+          "pairs": 128,
+          "median": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "timed_live": {
+          "pairs": 128,
+          "median": 0.0,
+          "ci95": [
+            0.0,
+            10.0
+          ]
+        },
+        "raw_live": {
+          "pairs": 128,
+          "median": 10.0,
+          "ci95": [
+            0.0,
+            10.0
+          ]
+        }
+      }
+    },
+    "cam": {
+      "arms": {
+        "raw": {
+          "n": 128,
+          "median": 0.6812
+        },
+        "copy": {
+          "n": 128,
+          "median": 0.67635
+        },
+        "timed": {
+          "n": 128,
+          "median": 0.6494
+        },
+        "live": {
+          "n": 128,
+          "median": 0.64995
+        }
+      },
+      "shifts": {
+        "raw_copy": {
+          "pairs": 128,
+          "median": -0.00215,
+          "ci95": [
+            -0.00421,
+            0.00113
+          ]
+        },
+        "copy_timed": {
+          "pairs": 128,
+          "median": -0.0253,
+          "ci95": [
+            -0.04785,
+            -0.00545
+          ]
+        },
+        "timed_live": {
+          "pairs": 128,
+          "median": -0.00365,
+          "ci95": [
+            -0.0106,
+            0.0055
+          ]
+        },
+        "raw_live": {
+          "pairs": 128,
+          "median": -0.03625,
+          "ci95": [
+            -0.0492,
+            -0.0203
+          ]
+        }
+      }
+    },
+    "within": {
+      "arms": {
+        "raw": {
+          "n": 126,
+          "median": 0.56955
+        },
+        "copy": {
+          "n": 126,
+          "median": 0.55765
+        },
+        "timed": {
+          "n": 126,
+          "median": 0.6331
+        },
+        "live": {
+          "n": 122,
+          "median": 0.6365
+        }
+      },
+      "shifts": {
+        "raw_copy": {
+          "pairs": 126,
+          "median": -0.01315,
+          "ci95": [
+            -0.02129,
+            -0.0058
+          ]
+        },
+        "copy_timed": {
+          "pairs": 126,
+          "median": 0.0818,
+          "ci95": [
+            0.0694,
+            0.10311
+          ]
+        },
+        "timed_live": {
+          "pairs": 122,
+          "median": -0.00555,
+          "ci95": [
+            -0.01987,
+            0.0055
+          ]
+        },
+        "raw_live": {
+          "pairs": 122,
+          "median": 0.05425,
+          "ci95": [
+            0.03811,
+            0.0706
+          ]
+        }
+      }
+    },
+    "short": {
+      "arms": {
+        "raw": {
+          "n": 128,
+          "median": 1.0
+        },
+        "copy": {
+          "n": 128,
+          "median": 1.0
+        },
+        "timed": {
+          "n": 128,
+          "median": 1.0
+        },
+        "live": {
+          "n": 128,
+          "median": 1.0
+        }
+      },
+      "shifts": {
+        "raw_copy": {
+          "pairs": 128,
+          "median": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "copy_timed": {
+          "pairs": 128,
+          "median": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "timed_live": {
+          "pairs": 128,
+          "median": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "raw_live": {
+          "pairs": 128,
+          "median": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "long": {
+      "arms": {
+        "raw": {
+          "n": 128,
+          "median": 1.0
+        },
+        "copy": {
+          "n": 128,
+          "median": 1.0
+        },
+        "timed": {
+          "n": 128,
+          "median": 1.0
+        },
+        "live": {
+          "n": 128,
+          "median": 1.0
+        }
+      },
+      "shifts": {
+        "raw_copy": {
+          "pairs": 128,
+          "median": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "copy_timed": {
+          "pairs": 128,
+          "median": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "timed_live": {
+          "pairs": 128,
+          "median": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "raw_live": {
+          "pairs": 128,
+          "median": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "frac_pause": {
+      "arms": {
+        "raw": {
+          "n": 128,
+          "median": 12.59766
+        },
+        "copy": {
+          "n": 128,
+          "median": 12.71235
+        },
+        "timed": {
+          "n": 128,
+          "median": 12.34517
+        },
+        "live": {
+          "n": 128,
+          "median": 9.63705
+        }
+      },
+      "shifts": {
+        "raw_copy": {
+          "pairs": 128,
+          "median": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "copy_timed": {
+          "pairs": 128,
+          "median": 0.0,
+          "ci95": [
+            -0.24671,
+            0.24593
+          ]
+        },
+        "timed_live": {
+          "pairs": 128,
+          "median": -3.17584,
+          "ci95": [
+            -3.83935,
+            -2.62089
+          ]
+        },
+        "raw_live": {
+          "pairs": 128,
+          "median": -2.74046,
+          "ci95": [
+            -3.74825,
+            -1.84375
+          ]
+        }
+      }
+    }
+  }
+}
