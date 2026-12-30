@@ -151,11 +151,11 @@ def printed(gray, rect):
         if xx.max() - xx.min() >= 8 and glyph[:, xx.min() : xx.max() + 1].all(1).any():
             return 0, None
         return None
-    # Знак определяем на двух уровнях контраста по проекции на ось X.
-    # Контур внутри первой цифры (например, тройки) нельзя принять
-    # за минус. Для отрицательной записи обязательна пустая колонка.
+    # Жирная 4 и минус могут касаться полупрозрачным пикселем. На двух
+    # верхних порогах нужны одинаковые знаки и пустая колонка справа
+    # от минуса. Слабый контур слева тоже проверяем отдельно.
     found = []
-    for level in (58, 92):
+    for level in (58, 92, 120):
         occupied = ink >= level
         filled = np.flatnonzero(occupied.any(0))
         groups = np.split(filled, np.flatnonzero(np.diff(filled) > 1) + 1)
@@ -171,6 +171,7 @@ def printed(gray, rect):
             continue
         if (
             len(lead) < 4
+            or len(lead) > (b - y - 6) * 0.92
             or len(groups) == 1
             or h > (b - y - 6) * 0.30
             or not 0.30 < (top + bottom + 1) / (2 * (b - y)) < 0.67
@@ -181,9 +182,48 @@ def printed(gray, rect):
         found.append(int(lead[-1] + 1))
     if all(k == 0 for k in found):
         return 1, rect
-    if min(found) == 0 or abs(found[0] - found[1]) > 1:
+    if min(found[1:]) == 0 or max(found) - min(k for k in found if k) > 1:
         return None
+    if not found[0]:
+        prefix = ink[:, : min(found[1:]) + 1] >= 58
+        weak = np.flatnonzero(prefix.any(1))
+        if not len(weak) or weak[-1] - weak[0] + 1 > (b - y - 6) * 0.30:
+            return None
     return -1, (x + max(found), y, r, b)
+
+
+def punctuation_space(gray, box):
+    """Отбрасывать двойной знак и видимый пробел перед точкой или после неё.
+
+    CTC иногда схлопывает две одинаковые точки в одну. Кроме расстояния
+    до штрихов, проверяем, что слева и справа находятся высокие цифры.
+    Внутренний пробел между разрядами без точки и запятой допустим.
+    """
+    x, y, r, b = box
+    tile = gray[y:b, x:r]
+    ink = cv2.absdiff(tile, int(np.median(tile[0])))
+    for level in (86, 102):
+        _, _, stats, _ = cv2.connectedComponentsWithStats(
+            (ink >= level).astype(np.uint8), 8
+        )
+        glyphs = sorted((l, t, w, h) for l, t, w, h, _ in stats[1:])
+        if not 4 <= len(glyphs) <= 22:
+            return False
+        typical = float(np.median([h for _, _, _, h in glyphs]))
+        if typical < 8:
+            return False
+        for k, (left, _, w, h) in enumerate(glyphs):
+            if h < 0.56 * typical:
+                if not 0 < k < len(glyphs) - 1:
+                    return False
+                a, _, u, v = glyphs[k - 1]
+                c, _, _, z = glyphs[k + 1]
+                if (
+                    min(v, z) <= 0.74 * typical
+                    or max(left - a - u, c - left - w) > 0.46 * typical
+                ):
+                    return False
+    return True
 
 
 def absolute(readings):
@@ -205,7 +245,7 @@ def absolute(readings):
     return value
 
 
-def marks(gray, box):
+def marks(gray, box, *, narrow=False):
     """Видимые позиции цифр, точки и запятой без распознавания значений.
 
     В шрифте сводки запятая имеет хвост ниже общей линии цифр, точка
@@ -216,7 +256,10 @@ def marks(gray, box):
     roi = gray[y:b, x:r]
     ink = cv2.absdiff(roi, int(np.median(roi[0])))
     scales = []
-    for level in (64, 86):
+    # На малой высоте два соседних штриха цифр могут слиться при
+    # слабом контрасте. Для независимой проверки пунктуации используем
+    # центральную часть штрихов и оба раза проверяем точный пробел.
+    for level in (86, 102) if narrow else (64, 86):
         _, _, stats, _ = cv2.connectedComponentsWithStats(
             (ink >= level).astype(np.uint8), 8
         )
@@ -233,14 +276,27 @@ def marks(gray, box):
             return None
         baseline = int(np.median(ends))
         tokens = []
-        for _, t, w, h in glyphs:
+        previous_center = None
+        for left, t, w, h in glyphs:
             if h > 0.74 * typical:
+                # В этом макете у 1 и 8 разная ширина чернил, но общий
+                # табличный шаг. Для проверки пробела важны центры,
+                # иначе у узкой единицы возникает ложный отступ.
+                center = left + w / 2
+                if narrow and previous_center is not None:
+                    gap = (center - previous_center) / typical
+                    if 1.00 <= gap <= 1.43:
+                        tokens.append(" ")
+                    elif not 0.58 <= gap <= 0.91:
+                        return None
                 tokens.append("#")
+                previous_center = center
             elif (
                 h < 0.56 * typical
                 and w < 0.43 * typical
                 and t > baseline - 0.4 * typical
             ):
+                previous_center = None
                 if t + h >= baseline + max(2, round(typical * 0.13)):
                     tokens.append(",")
                 elif t + h == baseline and h <= 0.29 * typical:
@@ -280,6 +336,56 @@ def group_check(gray, box, views):
     return cents(canonical)
 
 
+def agrees_with_digits(text, canonical):
+    """Все цифры на месте. Разночтения допустимы только в местах знаков."""
+    if not re.fullmatch(r"[0-9]+(?:[.,: ] ?[0-9]+)*", text):
+        return False
+    if re.sub(r"\D", "", canonical) != re.sub(r"\D", "", text):
+        return False
+
+    def positions(value):
+        count = 0
+        offsets = set()
+        for ch in value:
+            if ch.isdigit():
+                count += 1
+            else:
+                offsets.add(count)
+        return offsets
+
+    return positions(text) <= positions(canonical)
+
+
+def verify_punctuation(gray, box, nums, views):
+    """Отдельно проверить точку и запятую, даже если OCR пропустил знак.
+
+    Никакого восстановления суммы по догадке. Требуем полное одинаковое
+    чтение обеими сетями, все семь версий цифр и различимый знак на двух
+    уровнях контраста. Лишние цифры, знаки не на своих местах и хотя бы
+    один другой возможный числовой разбор запрещают подтверждение.
+    """
+    if len(nums) != 4 or len(views) != 3:
+        return None
+    confident = Counter(t for t, p in nums if p >= 0.88 and cents(t) is not None)
+    if len(confident) != 1:
+        return None
+    canonical, n = next(iter(confident.items()))
+    if n < 2 or not any(t == canonical and p >= 0.88 for t, p in views):
+        return None
+    shape = re.sub("[0-9]", "#", canonical)
+    if not re.fullmatch(r"#{1,3}(?:[., ]#{3})+[.,]##", shape):
+        return None
+    value = cents(canonical)
+    for text, p in (*nums, *views):
+        if (
+            p < 0.40
+            or not agrees_with_digits(text, canonical)
+            or cents(text) not in (None, value)
+        ):
+            return None
+    return value if marks(gray, box, narrow=True) == shape else None
+
+
 def cell(value=None):
     if value is None:
         return {"kind": "uncertain"}
@@ -317,6 +423,8 @@ class Reader:
                 results[i] = cell("blank")
                 clues[i].add("blank")
                 continue
+            if not punctuation_space(gray, box):
+                continue
             queue.append((i, sign, box))
         if queue:
             index, signs, local = zip(*queue, strict=True)
@@ -332,6 +440,10 @@ class Reader:
                 check = absolute(views)
                 if value is not None and check is None:
                     check = group_check(gray, box, views)
+                if value is None or check is None:
+                    reread = verify_punctuation(gray, box, nums, views)
+                    if reread is not None:
+                        value = check = reread
                 clues[i] = {
                     sign * v
                     for text, p in (*nums, *views)

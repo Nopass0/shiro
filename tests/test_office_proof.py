@@ -9,7 +9,7 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from bench.office_proof import client, layouts
+from bench.office_proof import ambiguous, client, layouts
 from integrations.office import proof as p
 from integrations.office import statement_browser as browser
 from integrations.office.package import REQUIRED, RUNTIME
@@ -125,6 +125,20 @@ def test_visible_minus_distinguishes_blank_and_faint_marks():
     assert p.printed(dash, (0, 0, 24, 8)) == (0, None)
 
 
+def test_connected_at_one_level_still_requires_minus_stroke_twice():
+    glyph = np.full((24, 64), 255, np.uint8)
+    glyph[11:13, 3:12] = 0
+    glyph[4:20, 13:24] = 0
+    glyph[12, 12] = 180
+    rect = (0, 0, 64, 24)
+    assert p.printed(glyph, rect) == (-1, (12, 0, 64, 24))
+    glyph[12, 12] = 0
+    assert p.printed(glyph, rect) != (-1, (12, 0, 64, 24))
+    glyph[12, 12] = 180
+    glyph[5:19, 8] = 180
+    assert p.printed(glyph, rect) is None
+
+
 def test_cropped_or_incomplete_grid_not_accepted():
     gray = np.full((710, 1024), 255, np.uint8)
     xs = [47, 355, 550, 746, 977]
@@ -138,6 +152,81 @@ def test_cropped_or_incomplete_grid_not_accepted():
     gray[300:396, xs[1]] = 255
     with pytest.raises(p.Uncertain):
         p.grid(gray)
+
+
+def test_pixel_vote_requires_exact_digits_and_evidence_from_both_models(monkeypatch):
+    nums = [("47,970.20", 0.97)] * 4
+    other = [("47,970,20", 0.99), ("47,97020", 0.95), ("47,970.20", 0.90)]
+    marks = "##,###.##"
+    monkeypatch.setattr(p, "marks", lambda *_, **kw: marks if kw.get("narrow") else "")
+    assert p.verify_punctuation(None, None, nums, other) == 4_797_020
+    for error in (
+        "47,970.21",
+        "47,97021",
+        "47,970.2",
+        "47,970.200",
+        "4,7970.20",
+        "4a7,970.20",
+        "−47,970.20",
+        "+47,970.20",
+        "47,970..20",
+    ):
+        assert (
+            p.verify_punctuation(None, None, nums, [(error, 0.95), *other[1:]]) is None
+        )
+        assert (
+            p.verify_punctuation(None, None, [*nums[:3], (error, 0.95)], other) is None
+        )
+    assert p.verify_punctuation(None, None, nums, [other[0]] * 3) is None
+    assert (
+        p.verify_punctuation(None, None, [nums[0], *[(nums[0][0], 0.65)] * 3], other)
+        is None
+    )
+    marks = "##.###,##"
+    assert p.verify_punctuation(None, None, nums, other) is None
+
+
+def test_punctuation_spacing_and_em_dash_with_digits():
+    def draw(offsets):
+        gray = np.full((24, 96), 255, np.uint8)
+        for x, s in offsets:
+            gray[4 if s else 17 : 20, x : x + (9 if s else 3)] = 0
+        return gray
+
+    box = (0, 0, 96, 24)
+    pair = [(4, 1), (17, 1)]
+    assert p.punctuation_space(draw([*pair, (29, 0), (35, 1), (48, 1)]), box)
+    for illegal in [
+        [(29, 0), (34, 0), (39, 1), (52, 1)],
+        [(29, 0), (42, 1), (55, 1)],
+        [(38, 0), (43, 1), (56, 1)],
+    ]:
+        assert not p.punctuation_space(draw([*pair, *illegal]), box)
+    long = draw([(31, 1), (45, 1)])
+    long[11:13, 3:23] = 0
+    assert p.printed(long, box) is None
+
+
+def test_broken_amount_lab_rejects_a_guessed_sum_and_always_checks_controls():
+    doc, answers = ambiguous.samples(552286)
+    _, tables = read_document(doc)
+    rows = tables[0][1:]
+    assert len(answers) == len(rows) == 40
+    assert all(p.cents(row[1]) is None for row in rows)
+    assert all(
+        tuple(map(p.cents, row[2:])) == pair
+        for row, pair in zip(rows, answers, strict=True)
+    )
+    cells = [[p.cell(), p.cell(left), p.cell(right)] for left, right in answers]
+    cells[4][0] = p.cell(answers[4][0])
+    cells[2][2] = p.cell(answers[2][1] + 1)
+    cells[9][1] = p.cell()
+    result = ambiguous.evaluate(cells, answers)
+    assert result["accepted_rows"] == [4]
+    assert result["wrong_controls"] == [[2, 2]]
+    assert result["unclear_controls"] == 1
+    with pytest.raises(ValueError):
+        ambiguous.evaluate([], answers)
 
 
 def test_too_large_untrusted_input_and_cancel_do_not_reach_network(monkeypatch):

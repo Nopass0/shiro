@@ -194,10 +194,10 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw 'Missing recognition libraries' }
           & .\.venv\Scripts\python.exe -B -m pytest -q tests/test_office_proof.py
           if ($LASTEXITCODE -ne 0) { throw 'Numeric checks failed' }
-          & .\.venv\Scripts\python.exe -B -m bench.office_proof staging/office-proof --prepare --seed 18921507
+          & .\.venv\Scripts\python.exe -B -m bench.office_proof staging/office-proof --prepare --seed 57106037
       - name: Render unseen values across four scales and six number formats
         run: |
-          & .\.venv\Scripts\python.exe -B -u -m bench.office_proof staging/office-proof --layouts --seed 18921507
+          & .\.venv\Scripts\python.exe -B -u -m bench.office_proof staging/office-proof --layouts --seed 57106037
       - name: Verify consent, cancellation, independent arithmetic and changed report detection
         env:
           SHIRO_OFFICE_PROOF: '1'
@@ -207,7 +207,12 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw 'Rust ledger validation failed' }
           cargo test --quiet --locked --bin shiro office_proof_runtime -- --ignored --nocapture --test-threads=1
           if ($LASTEXITCODE -ne 0) { throw 'Unexpected result in the desktop client' }
-          & .\.venv\Scripts\python.exe -B -m bench.office_proof staging/office-proof --verify --seed 18921507
+          & .\.venv\Scripts\python.exe -B -m bench.office_proof staging/office-proof --verify --seed 57106037
+      - name: Refuse malformed amounts at three scales without using the adjacent values
+        run: |
+          & .\.venv\Scripts\python.exe -B -u -m bench.office_proof.ambiguous staging/office-proof --seed 57106037
+          if ($LASTEXITCODE -ne 0) { throw 'Incorrect decisions on malformed entries' }
+          & .\.venv\Scripts\python.exe -B -u -m bench.office_proof.ambiguous staging/office-proof --seed 57106037 --verify
       - name: Retain only synthetic files and the controlled replay
         if: always()
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
