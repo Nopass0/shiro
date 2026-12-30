@@ -4,6 +4,8 @@ Office Inflect · office-endings.bin
 SHA-256 f22fd51dc9e923e5a6744a95e3f3540ddee222087d92a5fa6ea0de77ea3896f1
 Office Inflect · office-declension.bin
 SHA-256 b40ff2ff054418bfd66c595797a71fc57ba8a22c1277c408023d04442f67ad04
+Office Inflect · office-short-roots.bin
+SHA-256 53356a359a2077df602e7b5a2180bccdc97df318c3c3e54eb7e5aee1b34c825c
 
 Эти отдельные веса распространяются по CC BY-SA 3.0.
 Лицензия https://creativecommons.org/licenses/by-sa/3.0/legalcode
@@ -20,6 +22,8 @@ pymorphy3-dicts-ru 2.4.417150.4580142, pymorphy3 2.0.6
 Третья таблица производная. После отбора слов соединены одинаковые
 парадигмы и применено префиксное сжатие. Оставлены четыре обобщённых
 грамматических признака для проверки связи слов в просьбе о сравнении.
+В дополнительной таблице общее начало всех форм слова в пределах
+части речи перенесено из окончаний в основу для коротких основ.
 Функция сравнения таблиц использует эти веса внутри исполняемого файла.
 https://github.com/Nopass0/shiro
 
@@ -27,6 +31,6 @@ This separate set of weights is distributed under CC BY-SA 3.0.
 Source: OpenCorpora morphology dictionary contributors, revision 417150.
 Changes by the Shiro project include selecting and normalizing word forms,
 splitting by stem, generating pairs, training and quantizing the network.
-The two lookup tables contain common endings and prefix-compressed
+The lookup tables contain common endings and prefix-compressed
 stems linked to selected noun, adjective, participle and past verb forms.
 The complete original dictionary is not distributed with this model.

@@ -3,6 +3,7 @@
 //! Команда ничего не запускает. Для полей и расчёта нужны разные нажатия.
 
 use super::{memory::Columns, *};
+mod phrasing;
 
 pub(super) const HELP: &str =
     "Назови два полных заголовка по порядку, например «Сравни цену и тариф». Либо укажи только условие.";
@@ -29,6 +30,8 @@ pub(super) enum Mode {
     Suffix,
     #[cfg(test)]
     Control,
+    #[cfg(test)]
+    Ordered,
     Full,
 }
 
@@ -59,6 +62,8 @@ impl Mode {
         let mode = match self {
             Self::Full => Method::Joint,
             #[cfg(test)]
+            Self::Ordered => Method::Joint,
+            #[cfg(test)]
             Self::Strict => Method::Strict,
             #[cfg(test)]
             Self::Suffix => Method::Suffix,
@@ -76,6 +81,7 @@ pub(super) struct Intent {
     pub(super) fields: Option<[usize; 2]>,
     pub(super) query: Option<Query>,
     pub(super) approximate: bool,
+    pub(super) inverted: bool,
     by_order: bool,
     // Хранится только текст оставшегося условия для проверки и правки в форме.
     condition: String,
@@ -292,6 +298,9 @@ fn compatible(head: &str, word: &str, mode: Mode) -> Option<bool> {
     if mode.dictionary() && declension::pair(head, word).is_some() {
         return Some(true);
     }
+    if mode == Mode::Full && declension::short(head, word).is_some() {
+        return Some(true);
+    }
     // Для перехода от названия к действию («зачислено» → «зачислили»)
     // нужно отдельное согласие классификатора роли и явные признаки
     // связанной формы. Общей категории «получено» недостаточно.
@@ -355,11 +364,36 @@ fn reversed(header: &[String], sought: &[&str], mode: Mode) -> bool {
     if compatible(a, y, mode).is_none() || compatible(b, x, mode).is_none() {
         return false;
     }
+    let paired = |modifier: &str, word: &str, flag: u8| {
+        if mode != Mode::Full {
+            return false;
+        }
+        let adj = declension::ADJ | declension::PART;
+        let supports =
+            |forms: Option<(u8, u8)>| forms.is_some_and(|(m, n)| m & adj != 0 && n & adj != 0);
+        if !supports(declension::short(modifier, word))
+            && !supports(declension::pair(modifier, word))
+        {
+            return false;
+        }
+        // При омонимии уточняем категорию по общей парадигме двух форм.
+        // Запрашиваем подтверждение направления для обеих пар слов.
+        if word == modifier && declension::short(modifier, word).is_none() {
+            return false;
+        }
+        let confirm = |a: &str, b: &str, expect: u8| {
+            let k = mode.order(a, b);
+            k == expect || (k == 0 && word_order::raw(a, b, word_order::MODEL) == expect)
+        };
+        confirm(x, y, flag) && confirm(a, b, 3 - flag)
+    };
     let (object, noun) = match mode.order(x, y) {
         1 if mode.order(a, b) == 2 => (a, y),
         2 if mode.order(a, b) == 1 => (b, x),
         3 if kind(b, VERB | PART) => (a, y),
         4 if kind(a, VERB | PART) => (b, x),
+        _ if paired(a, y, 2) => (b, x),
+        _ if paired(b, x, 1) => (a, y),
         _ => return false,
     };
     kind(object, NOUN) && declension::pair(object, noun) == Some((NOUN, NOUN))
@@ -402,6 +436,10 @@ fn resolve(
                     compatible(a, b, mode).map(|approx| approx || prior)
                 })
                 .or_else(|| reversed(&head.words, sought, mode).then_some(true))
+                .or_else(|| {
+                    (mode == Mode::Full && phrasing::agreement(&head.words, sought, mode))
+                        .then_some(true)
+                })
         } else if let ([name], ["стоимость", operation]) = (head.words.as_slice(), sought)
         {
             // Без явной валюты «стоимость» не подразумевается. Если кроме
@@ -647,6 +685,7 @@ pub(super) fn parse(
             return Ok(Intent {
                 fields: None,
                 approximate: false,
+                inverted: false,
                 by_order: false,
                 query,
                 condition: String::new(),
@@ -663,8 +702,33 @@ pub(super) fn parse(
         .split_whitespace()
         .collect::<Vec<_>>()
         .join(" ");
+    let line = normalized.trim_end_matches(['.', '!', '?']);
+    let mut scoped = false;
+    let text = if mode == Mode::Full {
+        phrasing::scoped(line, &mut scoped)
+    } else {
+        line
+    };
+    let terminal = if mode == Mode::Full {
+        text.strip_prefix("а ").unwrap_or(text)
+    } else {
+        text
+    };
+    let use_infix = mode == Mode::Full
+        && ["сравнить", "сверить", "сопоставить"]
+            .iter()
+            .any(|word| terminal.ends_with(&format!(" сможешь {word}")));
+    let changed;
     let (body, by_order, both) =
-        addressing(normalized.trim_end_matches(['.', '!', '?']), mode).ok_or(error)?;
+        if let Some(regular) = addressing(terminal, mode).filter(|_| !use_infix) {
+            regular
+        } else if mode == Mode::Full {
+            changed = phrasing::rewrite(text).ok_or(error)?;
+            (changed.0.as_str(), changed.1, false)
+        } else {
+            return Err(error);
+        };
+    let by_order = by_order || scoped;
     let sides = cols.map(|c| {
         c.headers
             .iter()
@@ -697,6 +761,11 @@ pub(super) fn parse(
             body[..split].trim_end_matches([' ', '.', ',', ':', ';']),
             &mut by_order,
         );
+        let clause = if mode == Mode::Full {
+            phrasing::scoped(clause, &mut by_order)
+        } else {
+            clause
+        };
         let clean = clean(clause);
         let all: Vec<_> = clean.split_whitespace().collect();
         if all.is_empty()
@@ -717,7 +786,9 @@ pub(super) fn parse(
         {
             continue;
         }
-        let mut record = |([i, j], approximate): ([usize; 2], bool)| -> Result<(), &'static str> {
+        let mut record = |([i, j], approximate): ([usize; 2], bool),
+                          inverted: bool|
+         -> Result<(), &'static str> {
             if query
                 .as_ref()
                 .is_some_and(|q| !q.units_match(&sides[0][i].unit, &sides[1][j].unit))
@@ -726,7 +797,8 @@ pub(super) fn parse(
             }
             let value = Intent {
                 fields: Some([i, j]),
-                approximate,
+                approximate: approximate || inverted,
+                inverted,
                 by_order,
                 query: query.clone(),
                 condition: rest.to_string(),
@@ -741,22 +813,53 @@ pub(super) fn parse(
             hit = Some(value);
             Ok(())
         };
+        let mut directed =
+            |left: &[&str], right: &[&str], shared: bool| -> Result<(), &'static str> {
+                let regular = pair(&sides, left, right, mode, false)?;
+                let extra = if shared && mode == Mode::Full {
+                    phrasing::shared(&sides, left, right, mode, false)?
+                } else {
+                    None
+                };
+                if let Some(found) = regular {
+                    record(found, false)?;
+                }
+                if let Some(found) = extra {
+                    record(found, false)?;
+                }
+                if mode == Mode::Full && left != right {
+                    let mut reverse = |rev: ([usize; 2], bool)| -> Result<(), &'static str> {
+                        if regular.or(extra).is_none_or(|r| r.0 != rev.0) {
+                            if phrasing::protected_direction(query.as_ref()) {
+                                return Err(phrasing::DIRECTION);
+                            }
+                            record(rev, true)?;
+                        }
+                        Ok(())
+                    };
+                    if let Some(rev) = pair(&sides, right, left, mode, false)? {
+                        reverse(rev)?;
+                    }
+                    if shared {
+                        if let Some(found) = phrasing::shared(&sides, left, right, mode, true)? {
+                            reverse(found)?;
+                        }
+                    }
+                }
+                Ok(())
+            };
         for (at, word) in all.iter().enumerate() {
             if matches!(*word, "и" | "с" | "со" | "против" | "а" | "по") {
-                if let Some(pair) = pair(&sides, &all[..at], &all[at + 1..], mode, false)? {
-                    record(pair)?;
-                }
+                directed(&all[..at], &all[at + 1..], *word == "и")?;
             }
             if *word == "по" && all[at + 1..].starts_with(&["сравнению", "с"]) {
-                if let Some(pair) = pair(&sides, &all[..at], &all[at + 3..], mode, false)? {
-                    record(pair)?;
-                }
+                directed(&all[..at], &all[at + 3..], false)?;
             }
         }
         // Одно имя допустимо лишь при явном указании обеих таблиц.
         if both {
             if let Some(found) = pair(&sides, &all, &all, mode, true)? {
-                record(found)?;
+                record(found, false)?;
             }
         }
         for part in [
@@ -766,7 +869,7 @@ pub(super) fn parse(
         ] {
             if let Some(name) = all.strip_suffix(&part).or_else(|| all.strip_prefix(&part)) {
                 if let Some(pair) = pair(&sides, name, name, mode, true)? {
-                    record(pair)?;
+                    record(pair, false)?;
                 }
             }
         }

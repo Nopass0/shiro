@@ -5,6 +5,7 @@
 use std::cmp::Ordering;
 
 const DATA: &[u8; 942633] = include_bytes!("../../../../models/office-declension.bin");
+const EXTRA: &[u8; 2042] = include_bytes!("../../../../models/office-short-roots.bin");
 const N: usize = 20;
 const ROOT_LIMIT: usize = 20;
 const END_LIMIT: usize = 8;
@@ -36,13 +37,17 @@ fn at<'a>(index: &[u8], store: &'a [u8], i: usize) -> Option<&'a [u8]> {
 
 impl<'a> Table<'a> {
     fn unpack(d: &'a [u8]) -> Option<Self> {
-        if d.len() != DATA.len()
-            || d.get(..4)? != b"SOD1"
-            || val(d, 4)? != 726
+        let (forms, roots, records, endings) = match d.len() {
+            n if n == DATA.len() => (726, 107222, 130901, 9299),
+            n if n == EXTRA.len() => (26, 101, 104, 315),
+            _ => return None,
+        };
+        if d.get(..4)? != b"SOD1"
+            || val(d, 4)? != forms
             || val(d, 6)? != 16
-            || wide(d, 8)? != 107222
-            || wide(d, 12)? != 130901
-            || wide(d, 16)? != 9299
+            || wide(d, 8)? != roots
+            || wide(d, 12)? != records
+            || wide(d, 16)? != endings
         {
             return None;
         }
@@ -145,6 +150,14 @@ fn word(s: &str) -> Option<([u8; WORD_LIMIT], usize)> {
 }
 
 pub(super) fn pair(x: &str, y: &str) -> Option<(u8, u8)> {
+    lookup(DATA, x, y)
+}
+
+pub(super) fn short(x: &str, y: &str) -> Option<(u8, u8)> {
+    lookup(EXTRA, x, y)
+}
+
+fn lookup(data: &[u8], x: &str, y: &str) -> Option<(u8, u8)> {
     let (a, n) = word(x)?;
     let (b, m) = word(y)?;
     let common = (0..n.min(m))
@@ -155,7 +168,7 @@ pub(super) fn pair(x: &str, y: &str) -> Option<(u8, u8)> {
     if common < start {
         return None;
     }
-    let table = Table::unpack(DATA)?;
+    let table = Table::unpack(data)?;
     let (mut first, mut second) = (0, 0);
     for i in (start..=common).rev() {
         let Some(ids) = table.find(&a[..i]) else {
@@ -179,6 +192,11 @@ mod tests {
         let table = Table::unpack(DATA).unwrap();
         assert!(Table::unpack(&DATA[..DATA.len() - 1]).is_none());
         assert!(at(table.starts, table.roots, 0).is_some());
+        assert!(Table::unpack(&EXTRA[..EXTRA.len() - 1]).is_none());
+        assert_eq!(short("маленькая", "маленькие"), Some((ADJ, ADJ)));
+        assert_eq!(short("чистые", "чистого"), Some((ADJ, ADJ)));
+        assert_eq!(short("сухая", "сухими"), Some((ADJ, ADJ)));
+        assert_eq!(short("желтые", "черные"), None);
         for n in [0, 4, 6, 8, 12, 16, 20, 20 + 4 * 726, 20 + 4 * 727] {
             let mut changed = DATA.to_vec();
             changed[n] ^= 255;

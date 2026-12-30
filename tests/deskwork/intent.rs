@@ -114,6 +114,7 @@ fn named_pair_holdout() {
         Ok("strict") => intent::Mode::Strict,
         Ok("suffix") => intent::Mode::Suffix,
         Ok("control") => intent::Mode::Control,
+        Ok("ordered") => intent::Mode::Ordered,
         Err(_) | Ok("full") => intent::Mode::Full,
         _ => panic!("Неизвестный режим проверки"),
     };
@@ -437,4 +438,106 @@ fn named_pair_explicit_currency_only_with_both() {
     assert!(checked(["Упаковка шт", "Упаковка шт"], phrase).is_err());
     assert!(checked(["Упаковка ₽|Стоимость упаковки ₽", "Упаковка ₽"], phrase).is_err());
     assert!(checked(["Упаковка ₽", "Упаковка ₽"], "Сравни стоимость упаковки").is_err());
+}
+
+#[test]
+fn named_pair_inversion_preserves_files_and_condition_direction() {
+    let rows = [
+        "Стоимость выгрузки ₽|Стоимость погрузки ₽",
+        "Итог погрузки ₽|Сумма выгрузки ₽",
+    ];
+    for text in [
+        "Пожалуйста, с суммой выгрузки сверь стоимость выгрузки по каждому заказу",
+        "В каждом заказе сумму выгрузки надо сравнить со стоимостью выгрузки",
+        "Сверь сумму выгрузки из второй таблицы со стоимостью выгрузки из первой таблицы",
+        "Сравни сумму выгрузки и стоимость выгрузки. В письмо разницы больше ста рублей",
+        "А сумму выгрузки со стоимостью выгрузки сможешь сравнить?",
+    ] {
+        let r = checked(rows, text).unwrap_or_else(|e| panic!("{text}: {e}"));
+        assert_eq!(r.fields, Some([0, 1]));
+        assert!(r.approximate && r.inverted);
+    }
+    for text in [
+        "Сверь сумму выгрузки из первой таблицы со стоимостью выгрузки из второй",
+        "Сравни сумму выгрузки и стоимость выгрузки. В письмо рост больше ста рублей",
+        "Сравни сумму выгрузки и стоимость выгрузки. Только во второй",
+        "Сравни сумму выгрузки и стоимость выгрузки. Снижение больше 100 ₽",
+        "Сверь сумму и стоимость выгрузки по всем заказам",
+    ] {
+        assert!(checked(rows, text).is_err(), "{text}");
+    }
+    let colliding = ["Сумма выгрузки ₽|Стоимость выгрузки ₽"; 2];
+    assert!(checked(colliding, "Проверь сумму выгрузки и стоимость выгрузки").is_err());
+    let chosen = checked(
+        colliding,
+        "Проверь сумму выгрузки слева и стоимость выгрузки справа",
+    )
+    .unwrap();
+    assert_eq!(chosen.fields, Some([0, 1]));
+    assert!(!chosen.inverted);
+    let regular = checked(
+        rows,
+        "Сверь стоимость выгрузки и сумму выгрузки. Рост больше 100 ₽",
+    )
+    .unwrap();
+    assert!(!regular.inverted);
+    assert_eq!(regular.query.unwrap().test, condition::Test::RiseGt);
+}
+
+#[test]
+fn named_pair_reconstructs_only_a_fully_supported_shared_head() {
+    let q = "По номеру заказа сравни расходы ткани и шнура";
+    let left = "Расход ткани м|Выдано ткани м";
+    let goal = checked([left, "Резерв шнура м|Расход шнура м"], q).unwrap();
+    assert_eq!(goal.fields, Some([0, 1]));
+    assert!(goal.approximate);
+    let reverse = checked(["Резерв шнура м|Расход шнура м", left], q).unwrap();
+    assert_eq!(reverse.fields, Some([1, 0]));
+    assert!(reverse.inverted);
+    let ambiguous = "Расход ткани м|Расход шнура м";
+    assert!(checked([ambiguous, ambiguous], q).is_err());
+    for right in [
+        "Остаток шнура м",
+        "Расход шнура кг",
+        "Расход шнура м|Шнур м",
+        "Расход шнура м|Расходы шнура м",
+        "Расход шнура до раскроя м",
+    ] {
+        assert!(checked([left, right], q).is_err(), "{right}");
+    }
+    assert!(checked([left, "Расход шнура м"], "Сравни расходы и шнура").is_err());
+    assert!(checked(
+        [left, "Расход шнура м"],
+        "Сравни расходы ткани и шнура без остатка"
+    )
+    .is_err());
+    assert!(checked([left, "Расход шнура м"], "Сравни расходы ткани или шнура").is_err());
+}
+
+#[test]
+fn named_pair_guards_prepositions_in_spoken_comparison() {
+    let rows = ["Доставлено на юг шт", "Принято на юг шт"];
+    let yes = "Давай сравним по каждому заказу, сколько доставлено на юг и сколько на юг принято";
+    assert_eq!(checked(rows, yes).unwrap().fields, Some([0, 0]));
+    for bad in [
+        "из юга принято",
+        "на север принято",
+        "на юг не принято",
+        "на юг принято в июне",
+        "юг на принято",
+    ] {
+        assert!(
+            checked(rows, &yes.replace("на юг принято", bad)).is_err(),
+            "{bad}"
+        );
+    }
+    let left = "Число годных плит шт";
+    let right = "Принято плит шт";
+    assert_eq!(
+        checked([left, right], "Сравни число плит годных и принятые плиты")
+            .unwrap()
+            .fields,
+        Some([0, 0])
+    );
+    assert!(checked([left, right], "Сравни число плит и принятые плиты").is_err());
 }

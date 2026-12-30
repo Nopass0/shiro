@@ -446,7 +446,13 @@ impl Panel {
                 let apply = card(TURQ, 10)
                     .show(ui, |ui| {
                         ui.set_min_width(ui.available_width());
-                        if goal.approximate {
+                        if goal.inverted {
+                            ui.label(title(
+                                "Сначала назван второй файл. Проверь порядок ниже",
+                                15.,
+                                AMBER,
+                            ));
+                        } else if goal.approximate {
                             ui.label(title(
                                 "Похожие названия. Проверь оба показателя",
                                 15.,

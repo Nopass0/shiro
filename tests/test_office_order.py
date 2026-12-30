@@ -151,3 +151,39 @@ def test_first_new_requests_preserve_all_answers_and_release_hashes():
     assert [d["id"] for d in actual if d["answer"] != "-"] == [5, 13, 15]
     assert all(d["answer"] in (d["target"], "-") for d in actual)
     assert sample["wrong_choice"] == 0 and sample["abstained_on_positive"] == 12
+
+
+def test_short_roots_and_direction_checks():
+    from bench.office_direction_cases import cases
+    from bench.office_short_roots import SHA
+
+    current = report("short-roots")
+    m = Path("models/office-short-roots.bin").read_bytes()
+    assert len(m) == current["bytes"] == 2042
+    assert current["sha256"] == hashlib.sha256(m).hexdigest()
+    assert current["sha256"] in Path(
+        "models/licenses/Office-Inflect-CC-BY-SA-3.0.txt"
+    ).read_text("utf8")
+    assert current["source_sha256"] == SHA
+    assert current["records"] == 104 and current["roots"] == 101
+    comparisons = report("directions")
+    unique = list(dict.fromkeys(cases()))
+    before, after = (comparisons["direction"][mode] for mode in ("ordered", "full"))
+    assert before["cases"] == after["cases"] == len(unique) == 1440
+    assert sum(x[2] == "-" for x in unique) == 960
+    assert (before["matched"], before["wrong_choice"]) == (160, 80)
+    for name, pos, neg in [
+        ("direction", 480, 960),
+        ("regression", 120, 400),
+        ("order", 256, 1152),
+    ]:
+        block = comparisons[name]["full"]
+        assert block["positive"] == block["matched"] == pos
+        assert block["needed_refusal"] == block["refused_correctly"] == neg
+        assert block["wrong_choice"] == 0
+    for letter in "abcd":
+        metrics = comparisons["direction"][letter]
+        assert metrics["dataset_sha256_lf"] == hashlib.sha256(
+            Path(f"data/office-intent-{letter}.tsv").read_bytes()
+        ).hexdigest()
+        assert all(x["answer"] == x["target"] for x in metrics["details"])

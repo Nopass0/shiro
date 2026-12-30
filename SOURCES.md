@@ -87,8 +87,9 @@ GoldP (источник выше). Тексты этих двух внешних
 ### Формы слов в заголовках столбцов
 
 Весовые данные [office-inflect.bin](models/office-inflect.bin) и таблицы
-[office-endings.bin](models/office-endings.bin) и
-[office-declension.bin](models/office-declension.bin) отдельно
+[office-endings.bin](models/office-endings.bin),
+[office-declension.bin](models/office-declension.bin) и
+[office-short-roots.bin](models/office-short-roots.bin) отдельно
 распространяются по [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
 Источник парадигм и грамматических признаков — коллектив участников
 [OpenCorpora](https://opencorpora.org/dict.php), редакция 417150,
@@ -104,6 +105,8 @@ GoldP (источник выше). Тексты этих двух внешних
 Дополнительный справочник [выделяет](bench/office_paradigms.py) четыре
 грамматические категории, группирует основы с одинаковым набором форм,
 хранит [сжатые префиксы](bench/office_declension.py) блоками по 16 записей.
+[Таблица коротких основ](bench/office_short_roots.py) переносит общую
+часть окончаний в основу в пределах одной грамматической категории.
 Файлы входят в двоичный клиент с [атрибуцией и условиями](models/licenses/Office-Inflect-CC-BY-SA-3.0.txt).
 
 ### Порядок слов в названиях столбцов

@@ -108,6 +108,7 @@ if __name__ == "__main__":
             "strict",
             "suffix",
             "control",
+            "ordered",
             "full",
         ],
         default="full",

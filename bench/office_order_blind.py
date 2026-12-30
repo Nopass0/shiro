@@ -24,15 +24,21 @@ def record(binary: Path, dataset: Path, expected: str, output: Path):
         raise ValueError("Набор не совпадает с предварительной контрольной суммой.")
     paths = [
         "src/deskwork/sheet/compare/intent.rs",
+        "src/deskwork/sheet/compare/intent/phrasing.rs",
+        "src/deskwork/sheet/compare/condition.rs",
+        "src/deskwork/sheet/compare/memory.rs",
+        "src/deskwork/sheet/compare/roles.rs",
         "src/deskwork/sheet/compare/word_order.rs",
         "src/deskwork/sheet/compare/declension.rs",
         "src/deskwork/sheet/compare/inflect.rs",
         "tests/deskwork/intent.rs",
         "bench/office_order_blind.py",
         "bench/office_intent_score.py",
+        "models/office-fields.bin",
         "models/office-inflect.bin",
         "models/office-endings.bin",
         "models/office-declension.bin",
+        "models/office-short-roots.bin",
         "models/office-order.bin",
     ]
     repo = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
