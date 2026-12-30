@@ -1,0 +1,64 @@
+{
+  "scenario": "Synthetic dolly GL replay, NOT a game session. Actual JAR writes to mock controls. Camera trajectory is prescribed independent of outputs. Demo trajectory selected to illustrate a joint action. No evaluation data.",
+  "jar_sha256": "e50a3322f4b535987f3bb0d57a48d7acecf0aaa2b035bcf83e165fa705af7261",
+  "rgb_sha256": "3268b8c5dcb5e2b27d58577ffabb672b8cb9e8e669216298afe6cdfafa4ec146",
+  "commands_sha256": "781be5150bed4bc0e9ec6a1f01dd1a8331a2dbc48646ccd5239cb78072aac8f9",
+  "charts_input_sha256": "dcc63755f9a3271f2c94810e62486a0910e603c5ea15f3e4e31711ba330051ec",
+  "count": {
+    "ticks": 240,
+    "new_frames": 193,
+    "armed": 177,
+    "motion": 140,
+    "forward": 140,
+    "jump": 9,
+    "forward_jump_turn": 5,
+    "stale_input": 0,
+    "input_while_disarmed": 0,
+    "unreleased": 0
+  },
+  "zero_based": {
+    "armed": [
+      0,
+      146
+    ],
+    "frozen": [
+      109,
+      125
+    ],
+    "cancel": 112,
+    "mouse": 211,
+    "stills": {
+      "351-motion-keys.png": 52,
+      "352-motion-stop.png": 112,
+      "353-motion-takeover.png": 211
+    }
+  },
+  "coincident_example": {
+    "n": 52,
+    "src": 52,
+    "event": "-",
+    "active": true,
+    "bits": 49,
+    "pitch": 0.33962345,
+    "yaw": -2.2220554,
+    "released": 0
+  },
+  "video": {
+    "codec_name": "h264",
+    "codec_type": "video",
+    "width": 1536,
+    "height": 864,
+    "pix_fmt": "yuv420p",
+    "avg_frame_rate": "20/1",
+    "duration": "12.000000",
+    "nb_read_frames": "240"
+  },
+  "sha256": {
+    "350-motion-fresh.mp4": "0a0fb6595816028eb2000aa5d58ebfaf8df27ddb481690baead5c2a70866640f",
+    "351-motion-keys.png": "0ed32e1625f63188a34bc141c48858bb80c080a78b66143db3c1323641128001",
+    "352-motion-stop.png": "e0a909ce0532a0dcd7eb63a1252f0eecad12fc12046402e46801c9381a598375",
+    "353-motion-takeover.png": "9b5668fee004451ada24bd1d0d05b13cfd41fd8466d9d4220632682e22ae4a3a",
+    "354-motion-rates.png": "12752c628268c7e69ed3efa1fce8012e8616a079bbc4d9d2d2346d1ce5949101",
+    "355-motion-speed.png": "4440593d4113ff6efeb27bf49adc788afbdad89731218bdecbb127b640d35447"
+  }
+}
