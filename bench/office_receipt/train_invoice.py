@@ -221,22 +221,48 @@ class Printed(Batches):
         )
 
 
-def train(out, steps, seed=4920781, n=24, lr=0.000095):
+class Thin(Printed):
+    """Меняем контраст тонких штрихов. Тексты и шрифты как в исходном опыте."""
+
+    def image(self, phrase):
+        view = super().image(phrase)
+        if view is None:
+            return None
+        if self.valid or self.rng.random() < 0.68:
+            # Переключение между серым текстом и неоднородной толщиной чернил.
+            # В выборку для подбора весов не входят страницы из invoice_scale.
+            gamma = self.rng.uniform(1.2, 2.9)
+            view = np.uint8(np.rint(255 * (view.astype(np.float32) / 255) ** gamma))
+            if self.rng.random() < 0.74:
+                erosion = cv2.erode(view, np.ones((3, 1), np.uint8))
+                p = self.rng.uniform(0.20, 0.65)
+                view = cv2.addWeighted(view, 1 - p, erosion, p, 0)
+        return view
+
+
+def train(out, steps, seed=4920781, n=24, lr=0.000095, *, thin=False):
     out.mkdir()
-    if digest(BASE) != FINGERPRINT:
+    base = Path("models/receipt_invoice.onnx") if thin else BASE
+    fp = (
+        "5645b44e2eb56ff8a4e3d73211434aecef45936fbd373b1c84a35c3efd839cbe"
+        if thin
+        else FINGERPRINT
+    )
+    if digest(base) != fp:
         raise ValueError("Изменена исходная модель")
     torch.set_num_threads(1)
     cv2.setNumThreads(1)
     torch.manual_seed(seed)
-    stream = Printed(False, seed)
-    dev = Printed(True, seed + 1)
+    samples = Thin if thin else Printed
+    stream = samples(False, seed)
+    dev = samples(True, seed + 1)
     trials = [dev.batch(n) for _ in range(32)]
     first = trials[0][0][:6]
-    graph = onnx.load(BASE)
+    graph = onnx.load(base)
     net = load_net(graph)
     report = {
         "source": "Синтетические шрифты и произвольные числа. Выбор по точному чтению всей строки.",
-        "base": FINGERPRINT,
+        "base": fp,
         "optimizer": "ShiraStep",
         "lr": lr,
         "seed": seed,
@@ -246,9 +272,13 @@ def train(out, steps, seed=4920781, n=24, lr=0.000095):
         "parameters": sum(p.numel() for p in net.parameters()),
         "fonts": {p: digest(ROOT / p) for p in (*FONTS, *CHECK)},
         "held": CHECK,
-        "parity": parity(net, BASE, first),
+        "parity": parity(net, base, first),
         "validation": [],
     }
+    if thin:
+        report["source"] = (
+            "Повышение контраста и имитация тонкой засечки только на исходном наборе шрифтов."
+        )
     opt = optimizer("shira", net.parameters(), lr)
     loss = torch.nn.CTCLoss(blank=0, zero_infinity=True)
     lengths = torch.full((n,), 48, dtype=torch.long)
@@ -296,5 +326,9 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("folder", type=Path)
     p.add_argument("--steps", type=int, default=1550)
+    p.add_argument("--thin", action="store_true")
     args = p.parse_args()
-    train(args.folder, args.steps)
+    if args.thin:
+        train(args.folder, args.steps, seed=7359460, lr=0.000075, thin=True)
+    else:
+        train(args.folder, args.steps)

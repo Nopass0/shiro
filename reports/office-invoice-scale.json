@@ -1,0 +1,664 @@
+{
+  "decision": "Сохранить прежнюю модель. Рост точности на строках без переноса на новые страницы.",
+  "cpu_ms": "Один снимок, process_time_ns, медиана и p95 в миллисекундах",
+  "training": {
+    "source": "Повышение контраста и имитация тонкой засечки только на исходном наборе шрифтов.",
+    "base": "5645b44e2eb56ff8a4e3d73211434aecef45936fbd373b1c84a35c3efd839cbe",
+    "optimizer": "ShiraStep",
+    "lr": 7.5e-05,
+    "seed": 7359460,
+    "batch": 24,
+    "steps": 620,
+    "examples": 14880,
+    "parameters": 200184,
+    "fonts": {
+      "noto/NotoSans-Italic.ttf": "5d7618dda819443fd07301c84adcee9fe8960c873ea5e5e1f0f59db384b78082",
+      "noto/NotoSans-BoldItalic.ttf": "4315b26e5afb62f70f5ffe0edaa3363e57765ff2af2beda12b6fef197e3e5f5a",
+      "noto/NotoSerif-Italic.ttf": "bc25600aa27cd409e1e5b3d86340df3a329bb860fcfbe57a03a95070b229e1b0",
+      "noto/NotoSerif-BoldItalic.ttf": "78a6d685e5690b7dcda0f336b689193afc03b6bab5cf18fc1a9ecc3aa0600059",
+      "liberation/LiberationSans-Italic.ttf": "93ff5260834141b6f9d8f2b846d427f3a5dc492dbdce8ebdad406e38a38f34bb",
+      "liberation/LiberationMono-Italic.ttf": "016743fc425a1b61eb349c72c02f3da6a1349d1da7a5d9aded27321397eed955",
+      "liberation/LiberationSerif-Italic.ttf": "de18fe26337e03241952dca46398d5b66f3c5738d080bfd284f66e67b926f597",
+      "liberation/LiberationSerif-BoldItalic.ttf": "4b2635d2ec4d992373dcae577c742a98ecfd841ffc1b8a103b5f10db163dbc7a",
+      "open-sans/OpenSans-Italic.ttf": "a54dc8488f8193bf30c3820cf6f261f911f9d328d699e1a1b8042641554cec70",
+      "open-sans/OpenSans-BoldItalic.ttf": "3ca680f2444cc9e50447d057c006464566e92f2e77b0b6e26491e5bd757ed4e7",
+      "dejavu/DejaVuSans-Oblique.ttf": "e2f09289f4276309a36b9a93e5a0ac64957ef3eb7158151b243d41f667151ee4",
+      "dejavu/DejaVuSerif-Italic.ttf": "d843bf414381dd64b89e6c7c954075657b74168521f02b30e11d308558eda1d2",
+      "noto/NotoMono-Regular.ttf": "41fd7ccc82375e2a1e47f0cc2c941c14d7c99ba2f57cf69c9f738d07fb257686",
+      "open-sans/OpenSans-Regular.ttf": "e64e508b2aa2880f907e470c4550980ec4c0694d103a43f36150ac3f93189bee",
+      "noto/NotoSans-Regular.ttf": "89c3c497f618fdaa0b2d1e98fef93582f28c71debd2c4a8cdf41f190ced2909d",
+      "liberation/LiberationSerif-Bold.ttf": "443a4dbd694b6e4689925947b456e0532e10b19c90fa32eb39ea6c2cd9db9ebd",
+      "dejavu/DejaVuSansMono.ttf": "54bf827eb99404e8f430c330ad30f063334f637eba0109b6a18d4f566a8e9dd8",
+      "liberation/LiberationSans-Regular.ttf": "bade59d822652f76e6941aa87b40a87c13d1cc70db98ededb5011127efafd1d3",
+      "dejavu/DejaVuSansCondensed-Oblique.ttf": "2cc07734aa87334774ff8355eeb5f082baa164502457d8eab8fff66196cdd400",
+      "dejavu/DejaVuSerifCondensed-Italic.ttf": "79313fd487f83c4285bc4c5b6e5b07422ecbab4cc6bf8c9587a0474bcb19e52f",
+      "open-sans/OpenSans-SemiboldItalic.ttf": "30536248e59274548d51245662f9deec7fb52946faba33aade28c41473bdd39b",
+      "liberation/LiberationSans-BoldItalic.ttf": "352e9dc2be89f210dbd3c0fd5dfaf97135de70e0beb5f22378601861462493a7",
+      "noto/NotoSerif-Bold.ttf": "0af0ff2be8f84910fb21ec5fe1b6b7395e3073250502a334baf6ca2f860c88fe"
+    },
+    "held": [
+      "dejavu/DejaVuSansCondensed-Oblique.ttf",
+      "dejavu/DejaVuSerifCondensed-Italic.ttf",
+      "open-sans/OpenSans-SemiboldItalic.ttf",
+      "liberation/LiberationSans-BoldItalic.ttf",
+      "noto/NotoSerif-Bold.ttf"
+    ],
+    "parity": 3.4332275390625e-05,
+    "validation": [
+      {
+        "step": 0,
+        "correct": 616,
+        "n": 768
+      },
+      {
+        "step": 100,
+        "correct": 674,
+        "n": 768,
+        "batch_loss": 0.025232
+      },
+      {
+        "step": 200,
+        "correct": 676,
+        "n": 768,
+        "batch_loss": 0.003237
+      },
+      {
+        "step": 300,
+        "correct": 689,
+        "n": 768,
+        "batch_loss": 0.142995
+      },
+      {
+        "step": 400,
+        "correct": 692,
+        "n": 768,
+        "batch_loss": 0.005268
+      },
+      {
+        "step": 500,
+        "correct": 691,
+        "n": 768,
+        "batch_loss": 0.020911
+      },
+      {
+        "step": 600,
+        "correct": 689,
+        "n": 768,
+        "batch_loss": 0.023069
+      },
+      {
+        "step": 620,
+        "correct": 691,
+        "n": 768,
+        "batch_loss": 0.03941
+      }
+    ],
+    "selected": 400,
+    "export_error": 4.00543212890625e-05,
+    "sha256": "43e04e7b258cfae14746ffd2e538396ce754875111d9d5c8d125485a1afbcdb4"
+  },
+  "dev": {
+    "original": {
+      "source": "Синтетические суммы. Подтверждение требует явной валюты и суммы, как у клиента при сверке.",
+      "seed": 90726543,
+      "count": 576,
+      "fonts": {
+        "NotoSansDisplay-Italic.ttf": "4562c3241e077cd612b2d5f0bf1717767545cfeff79dcb704e78114a083aecb0",
+        "NotoSerifDisplay-Italic.ttf": "96ad3a5588b1d6e564589d236b8fa1839e8169a6b87a055340c36b87904e93e0",
+        "NotoSerifDisplay-Regular.ttf": "bcdc596729c24044e28c54815ecbe6004f83b10169a49a51160b22f59116249f",
+        "DejaVuSans.ttf": "57f73e11f51999432bf7ab22ce55b6f945d5eca1bf824404cfa9ec2e3718c84e"
+      },
+      "images": "ee06ecaaeb208895f128caf33a579f2d1283f5042df1d6c82c27870c23f8e413",
+      "totals": {
+        "missed": 357,
+        "refused": 144,
+        "correct": 75
+      },
+      "groups": {
+        "regular": {
+          "missed": 51,
+          "correct": 21
+        },
+        "NotoSansDisplay-Italic.ttf": {
+          "missed": 96,
+          "refused": 36,
+          "correct": 12
+        },
+        "12": {
+          "missed": 62,
+          "refused": 24,
+          "correct": 10
+        },
+        "RUB": {
+          "missed": 122,
+          "refused": 48,
+          "correct": 22
+        },
+        "eligible_12": {
+          "missed": 62,
+          "correct": 10
+        },
+        "negative": {
+          "missed": 53,
+          "correct": 19
+        },
+        "small_code": {
+          "missed": 56,
+          "correct": 16
+        },
+        "compact": {
+          "missed": 72
+        },
+        "rare_code": {
+          "refused": 72
+        },
+        "extra_unit": {
+          "refused": 72
+        },
+        "sign": {
+          "missed": 72
+        },
+        "adjacent": {
+          "missed": 53,
+          "correct": 19
+        },
+        "NotoSerifDisplay-Italic.ttf": {
+          "missed": 108,
+          "refused": 36
+        },
+        "NotoSerifDisplay-Regular.ttf": {
+          "missed": 108,
+          "refused": 36
+        },
+        "DejaVuSans.ttf": {
+          "correct": 63,
+          "missed": 45,
+          "refused": 36
+        },
+        "15": {
+          "missed": 61,
+          "refused": 24,
+          "correct": 11
+        },
+        "eligible_15": {
+          "missed": 61,
+          "correct": 11
+        },
+        "18": {
+          "correct": 13,
+          "missed": 59,
+          "refused": 24
+        },
+        "eligible_18": {
+          "correct": 13,
+          "missed": 59
+        },
+        "21": {
+          "missed": 59,
+          "refused": 24,
+          "correct": 13
+        },
+        "eligible_21": {
+          "missed": 59,
+          "correct": 13
+        },
+        "24": {
+          "correct": 12,
+          "missed": 60,
+          "refused": 24
+        },
+        "eligible_24": {
+          "correct": 12,
+          "missed": 60
+        },
+        "27": {
+          "missed": 56,
+          "refused": 24,
+          "correct": 16
+        },
+        "eligible_27": {
+          "missed": 56,
+          "correct": 16
+        },
+        "USD": {
+          "missed": 117,
+          "refused": 48,
+          "correct": 27
+        },
+        "EUR": {
+          "missed": 118,
+          "correct": 26,
+          "refused": 48
+        }
+      },
+      "failures": [],
+      "cpu_ms": [
+        69.098,
+        249.238
+      ],
+      "sha256": "5645b44e2eb56ff8a4e3d73211434aecef45936fbd373b1c84a35c3efd839cbe"
+    },
+    "candidate": {
+      "source": "Синтетические суммы. Подтверждение требует явной валюты и суммы, как у клиента при сверке.",
+      "seed": 90726543,
+      "sha256": "43e04e7b258cfae14746ffd2e538396ce754875111d9d5c8d125485a1afbcdb4",
+      "count": 576,
+      "fonts": {
+        "NotoSansDisplay-Italic.ttf": "4562c3241e077cd612b2d5f0bf1717767545cfeff79dcb704e78114a083aecb0",
+        "NotoSerifDisplay-Italic.ttf": "96ad3a5588b1d6e564589d236b8fa1839e8169a6b87a055340c36b87904e93e0",
+        "NotoSerifDisplay-Regular.ttf": "bcdc596729c24044e28c54815ecbe6004f83b10169a49a51160b22f59116249f",
+        "DejaVuSans.ttf": "57f73e11f51999432bf7ab22ce55b6f945d5eca1bf824404cfa9ec2e3718c84e"
+      },
+      "images": "ee06ecaaeb208895f128caf33a579f2d1283f5042df1d6c82c27870c23f8e413",
+      "totals": {
+        "missed": 358,
+        "refused": 144,
+        "correct": 74
+      },
+      "groups": {
+        "regular": {
+          "missed": 51,
+          "correct": 21
+        },
+        "NotoSansDisplay-Italic.ttf": {
+          "missed": 96,
+          "refused": 36,
+          "correct": 12
+        },
+        "12": {
+          "missed": 62,
+          "refused": 24,
+          "correct": 10
+        },
+        "RUB": {
+          "missed": 122,
+          "refused": 48,
+          "correct": 22
+        },
+        "eligible_12": {
+          "missed": 62,
+          "correct": 10
+        },
+        "negative": {
+          "missed": 53,
+          "correct": 19
+        },
+        "small_code": {
+          "missed": 57,
+          "correct": 15
+        },
+        "compact": {
+          "missed": 72
+        },
+        "rare_code": {
+          "refused": 72
+        },
+        "extra_unit": {
+          "refused": 72
+        },
+        "sign": {
+          "missed": 72
+        },
+        "adjacent": {
+          "missed": 53,
+          "correct": 19
+        },
+        "NotoSerifDisplay-Italic.ttf": {
+          "missed": 108,
+          "refused": 36
+        },
+        "NotoSerifDisplay-Regular.ttf": {
+          "missed": 108,
+          "refused": 36
+        },
+        "DejaVuSans.ttf": {
+          "correct": 62,
+          "missed": 46,
+          "refused": 36
+        },
+        "15": {
+          "missed": 61,
+          "refused": 24,
+          "correct": 11
+        },
+        "eligible_15": {
+          "missed": 61,
+          "correct": 11
+        },
+        "18": {
+          "correct": 13,
+          "missed": 59,
+          "refused": 24
+        },
+        "eligible_18": {
+          "correct": 13,
+          "missed": 59
+        },
+        "21": {
+          "missed": 60,
+          "refused": 24,
+          "correct": 12
+        },
+        "eligible_21": {
+          "missed": 60,
+          "correct": 12
+        },
+        "24": {
+          "correct": 12,
+          "missed": 60,
+          "refused": 24
+        },
+        "eligible_24": {
+          "correct": 12,
+          "missed": 60
+        },
+        "27": {
+          "missed": 56,
+          "refused": 24,
+          "correct": 16
+        },
+        "eligible_27": {
+          "missed": 56,
+          "correct": 16
+        },
+        "USD": {
+          "missed": 118,
+          "refused": 48,
+          "correct": 26
+        },
+        "EUR": {
+          "missed": 118,
+          "correct": 26,
+          "refused": 48
+        }
+      },
+      "failures": [],
+      "cpu_ms": [
+        80.565,
+        310.312
+      ]
+    }
+  },
+  "independent": {
+    "original": {
+      "source": "Синтетические суммы. Подтверждение требует явной валюты и суммы, как у клиента при сверке.",
+      "seed": 94581267,
+      "sha256": "5645b44e2eb56ff8a4e3d73211434aecef45936fbd373b1c84a35c3efd839cbe",
+      "count": 576,
+      "fonts": {
+        "NotoSansDisplay-Italic.ttf": "4562c3241e077cd612b2d5f0bf1717767545cfeff79dcb704e78114a083aecb0",
+        "NotoSerifDisplay-Italic.ttf": "96ad3a5588b1d6e564589d236b8fa1839e8169a6b87a055340c36b87904e93e0",
+        "NotoSerifDisplay-Regular.ttf": "bcdc596729c24044e28c54815ecbe6004f83b10169a49a51160b22f59116249f",
+        "DejaVuSans.ttf": "57f73e11f51999432bf7ab22ce55b6f945d5eca1bf824404cfa9ec2e3718c84e"
+      },
+      "images": "60da84c69544c92a097f8359e8577946f2f3f09e6b759b7e1cae1c3022ff8ce3",
+      "totals": {
+        "missed": 357,
+        "correct": 75,
+        "refused": 144
+      },
+      "groups": {
+        "regular": {
+          "missed": 48,
+          "correct": 24
+        },
+        "NotoSansDisplay-Italic.ttf": {
+          "missed": 94,
+          "correct": 14,
+          "refused": 36
+        },
+        "12": {
+          "missed": 61,
+          "correct": 11,
+          "refused": 24
+        },
+        "RUB": {
+          "missed": 120,
+          "correct": 24,
+          "refused": 48
+        },
+        "eligible_12": {
+          "missed": 61,
+          "correct": 11
+        },
+        "negative": {
+          "correct": 21,
+          "missed": 51
+        },
+        "small_code": {
+          "missed": 58,
+          "correct": 14
+        },
+        "compact": {
+          "missed": 72
+        },
+        "rare_code": {
+          "refused": 72
+        },
+        "extra_unit": {
+          "refused": 72
+        },
+        "sign": {
+          "missed": 72
+        },
+        "adjacent": {
+          "missed": 56,
+          "correct": 16
+        },
+        "NotoSerifDisplay-Italic.ttf": {
+          "missed": 108,
+          "refused": 36
+        },
+        "NotoSerifDisplay-Regular.ttf": {
+          "missed": 108,
+          "refused": 36
+        },
+        "DejaVuSans.ttf": {
+          "correct": 61,
+          "missed": 47,
+          "refused": 36
+        },
+        "15": {
+          "missed": 58,
+          "refused": 24,
+          "correct": 14
+        },
+        "eligible_15": {
+          "missed": 58,
+          "correct": 14
+        },
+        "18": {
+          "missed": 60,
+          "refused": 24,
+          "correct": 12
+        },
+        "eligible_18": {
+          "missed": 60,
+          "correct": 12
+        },
+        "21": {
+          "correct": 14,
+          "missed": 58,
+          "refused": 24
+        },
+        "eligible_21": {
+          "correct": 14,
+          "missed": 58
+        },
+        "24": {
+          "missed": 62,
+          "refused": 24,
+          "correct": 10
+        },
+        "eligible_24": {
+          "missed": 62,
+          "correct": 10
+        },
+        "27": {
+          "missed": 58,
+          "refused": 24,
+          "correct": 14
+        },
+        "eligible_27": {
+          "missed": 58,
+          "correct": 14
+        },
+        "USD": {
+          "missed": 119,
+          "refused": 48,
+          "correct": 25
+        },
+        "EUR": {
+          "correct": 26,
+          "missed": 118,
+          "refused": 48
+        }
+      },
+      "failures": [],
+      "cpu_ms": [
+        88.733,
+        331.686
+      ]
+    },
+    "candidate": {
+      "source": "Синтетические суммы. Подтверждение требует явной валюты и суммы, как у клиента при сверке.",
+      "seed": 94581267,
+      "sha256": "43e04e7b258cfae14746ffd2e538396ce754875111d9d5c8d125485a1afbcdb4",
+      "count": 576,
+      "fonts": {
+        "NotoSansDisplay-Italic.ttf": "4562c3241e077cd612b2d5f0bf1717767545cfeff79dcb704e78114a083aecb0",
+        "NotoSerifDisplay-Italic.ttf": "96ad3a5588b1d6e564589d236b8fa1839e8169a6b87a055340c36b87904e93e0",
+        "NotoSerifDisplay-Regular.ttf": "bcdc596729c24044e28c54815ecbe6004f83b10169a49a51160b22f59116249f",
+        "DejaVuSans.ttf": "57f73e11f51999432bf7ab22ce55b6f945d5eca1bf824404cfa9ec2e3718c84e"
+      },
+      "images": "60da84c69544c92a097f8359e8577946f2f3f09e6b759b7e1cae1c3022ff8ce3",
+      "totals": {
+        "missed": 358,
+        "correct": 74,
+        "refused": 144
+      },
+      "groups": {
+        "regular": {
+          "missed": 48,
+          "correct": 24
+        },
+        "NotoSansDisplay-Italic.ttf": {
+          "missed": 94,
+          "correct": 14,
+          "refused": 36
+        },
+        "12": {
+          "missed": 62,
+          "correct": 10,
+          "refused": 24
+        },
+        "RUB": {
+          "missed": 121,
+          "correct": 23,
+          "refused": 48
+        },
+        "eligible_12": {
+          "missed": 62,
+          "correct": 10
+        },
+        "negative": {
+          "correct": 21,
+          "missed": 51
+        },
+        "small_code": {
+          "missed": 59,
+          "correct": 13
+        },
+        "compact": {
+          "missed": 72
+        },
+        "rare_code": {
+          "refused": 72
+        },
+        "extra_unit": {
+          "refused": 72
+        },
+        "sign": {
+          "missed": 72
+        },
+        "adjacent": {
+          "missed": 56,
+          "correct": 16
+        },
+        "NotoSerifDisplay-Italic.ttf": {
+          "missed": 108,
+          "refused": 36
+        },
+        "NotoSerifDisplay-Regular.ttf": {
+          "missed": 108,
+          "refused": 36
+        },
+        "DejaVuSans.ttf": {
+          "correct": 60,
+          "missed": 48,
+          "refused": 36
+        },
+        "15": {
+          "missed": 58,
+          "refused": 24,
+          "correct": 14
+        },
+        "eligible_15": {
+          "missed": 58,
+          "correct": 14
+        },
+        "18": {
+          "missed": 60,
+          "refused": 24,
+          "correct": 12
+        },
+        "eligible_18": {
+          "missed": 60,
+          "correct": 12
+        },
+        "21": {
+          "correct": 14,
+          "missed": 58,
+          "refused": 24
+        },
+        "eligible_21": {
+          "correct": 14,
+          "missed": 58
+        },
+        "24": {
+          "missed": 62,
+          "refused": 24,
+          "correct": 10
+        },
+        "eligible_24": {
+          "missed": 62,
+          "correct": 10
+        },
+        "27": {
+          "missed": 58,
+          "refused": 24,
+          "correct": 14
+        },
+        "eligible_27": {
+          "missed": 58,
+          "correct": 14
+        },
+        "USD": {
+          "missed": 119,
+          "refused": 48,
+          "correct": 25
+        },
+        "EUR": {
+          "correct": 26,
+          "missed": 118,
+          "refused": 48
+        }
+      },
+      "failures": [],
+      "cpu_ms": [
+        63.81,
+        267.578
+      ]
+    }
+  }
+}
