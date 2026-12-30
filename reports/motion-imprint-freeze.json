@@ -1,0 +1,89 @@
+{
+  "revision": "692256058b478411a09adba112d8d2ada1dc6227",
+  "split": "a5197a16f3c2b602d40e07a5fa82b9dd1c4a7d63d804028d14c77a16012c97d7",
+  "test": [
+    [
+      "c09/01325",
+      32,
+      0,
+      845312,
+      158728089
+    ],
+    [
+      "c09/06033",
+      118,
+      2551983616,
+      2552873984,
+      150303544
+    ],
+    [
+      "c07/17297",
+      260,
+      1448865792,
+      1449684992,
+      95332132
+    ],
+    [
+      "c09/03197",
+      62,
+      2978264576,
+      2979078144,
+      144434161
+    ],
+    [
+      "c07/05797",
+      98,
+      1871589888,
+      1872342016,
+      62232040
+    ],
+    [
+      "c07/15281",
+      227,
+      2788352512,
+      2789114368,
+      58067288
+    ],
+    [
+      "c07/03657",
+      62,
+      3233366016,
+      3234173952,
+      101039495
+    ],
+    [
+      "c07/11145",
+      168,
+      3699043328,
+      3699854336,
+      96581384
+    ]
+  ],
+  "sha256": {
+    "motion_imprint_report.py": "9124ffb181d1c3ea067e1efd2a6c9b56be4f6ff625b1fc7608642d78697631eb",
+    "motion_imprint.py": "5eaaaaee35bd9ab6ac12bc094090e8356445dcf46918e980cfaae0b78c2a1628",
+    "motion_imprint_fit.py": "de11f0bdb4e222889b9424aa92a66623075862bcb94be8e4a0d0662738299127",
+    "motion_imprint_pairs.py": "80977955af8db3e297a71f690d7adfa136e7f34184b2b0dedc97ed9aabf00dac",
+    "ImprintPairs.java": "1423d28d06e6cea2ca4fe98494c02f216eeb9a6384cfd6b6896292f6aa6527ef",
+    "vpt_stream.py": "85fcc274ccc03419c6df11c7bbaa32b056892a42f5e126183d11f6678e890f53",
+    "motion_pulse_cache.py": "76c268c1440325ca4e2aaad873ccd5afb4319e05ed320bd568108ee2941afdd9",
+    "motion-imprint-dev.json": "d0b6183b681327a36fed1d20cfbcbc1afcdb037ea955d244fc0dde3a9dc8bd35"
+  },
+  "demonstration": 160,
+  "gap": 20,
+  "query": 160,
+  "bootstrap": {
+    "seed": 921435,
+    "replicates": 4096,
+    "unit": "recording"
+  },
+  "criteria": [
+    "20 Hz held vs v3.1 lesson: positive exact seven keys, exact seven keys plus both camera signs, exact active movement with turn.",
+    "Do not decrease exact multiple-key turns or forward-jump turns. No additional idle commands, stale changes or lateral press edges.",
+    "Directional lateral F1 no more than 0.005 lower; remove at least twice as many invalid lateral ticks as valid ones.",
+    "Lower 2.5% paired episode bootstrap for full matches vs current lesson strictly above zero.",
+    "Exact keys with angles higher than with the fixed model on the lesson, crossed support features, and fixed filter without lesson.",
+    "10, 5, mixed: no more than 0.001 reduction in overall full rate and 0.005 directional lateral F1.",
+    "4 Hz: no nonzero commands following age-out. All gates required for promotion."
+  ]
+}
