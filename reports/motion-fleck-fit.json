@@ -1,0 +1,3085 @@
+{
+  "earlier": [
+    {
+      "false_pass": 6,
+      "held": 16059,
+      "lost_clean": 8,
+      "clean": 16021,
+      "lost_changed": 111,
+      "changed": 16048,
+      "by_family_false_pass": [
+        5,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "by_family_lost": [
+        0,
+        0,
+        3,
+        13,
+        68,
+        27
+      ]
+    },
+    {
+      "false_pass": 12183,
+      "held": 16059,
+      "lost_clean": 2,
+      "clean": 16050,
+      "lost_changed": 1,
+      "changed": 16050,
+      "by_family_false_pass": [
+        2695,
+        1323,
+        513,
+        2342,
+        2713,
+        2597
+      ],
+      "by_family_lost": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "results": [
+    {
+      "hidden": 16,
+      "penalty": 1.0,
+      "threshold": 0.025,
+      "loss": [
+        0.6917743,
+        0.0273006,
+        0.0173407,
+        0.0184616
+      ],
+      "stats": [
+        {
+          "false_pass": 1671,
+          "held": 16059,
+          "lost_clean": 0,
+          "clean": 16021,
+          "lost_changed": 36,
+          "changed": 16048,
+          "by_family_false_pass": [
+            0,
+            0,
+            0,
+            0,
+            1451,
+            220
+          ],
+          "by_family_lost": [
+            0,
+            0,
+            0,
+            5,
+            5,
+            26
+          ]
+        },
+        {
+          "false_pass": 2506,
+          "held": 16059,
+          "lost_clean": 0,
+          "clean": 16050,
+          "lost_changed": 10,
+          "changed": 16050,
+          "by_family_false_pass": [
+            12,
+            44,
+            19,
+            113,
+            502,
+            1816
+          ],
+          "by_family_lost": [
+            2,
+            0,
+            0,
+            4,
+            2,
+            2
+          ]
+        }
+      ],
+      "eligible": false,
+      "cost": 1.0432797984587285
+    },
+    {
+      "hidden": 16,
+      "penalty": 1.0,
+      "threshold": 0.05,
+      "loss": [
+        0.6917743,
+        0.0273006,
+        0.0173407,
+        0.0184616
+      ],
+      "stats": [
+        {
+          "false_pass": 666,
+          "held": 16059,
+          "lost_clean": 0,
+          "clean": 16021,
+          "lost_changed": 63,
+          "changed": 16048,
+          "by_family_false_pass": [
+            0,
+            0,
+            0,
+            0,
+            657,
+            9
+          ],
+          "by_family_lost": [
+            0,
+            0,
+            4,
+            8,
+            24,
+            27
+          ]
+        },
+        {
+          "false_pass": 1522,
+          "held": 16059,
+          "lost_clean": 0,
+          "clean": 16050,
+          "lost_changed": 23,
+          "changed": 16050,
+          "by_family_false_pass": [
+            1,
+            30,
+            12,
+            39,
+            169,
+            1271
+          ],
+          "by_family_lost": [
+            2,
+            0,
+            0,
+            4,
+            7,
+            10
+          ]
+        }
+      ],
+      "eligible": false,
+      "cost": 0.550349092729772
+    },
+    {
+      "hidden": 16,
+      "penalty": 1.0,
+      "threshold": 0.1,
+      "loss": [
+        0.6917743,
+        0.0273006,
+        0.0173407,
+        0.0184616
+      ],
+      "stats": [
+        {
+          "false_pass": 54,
+          "held": 16059,
+          "lost_clean": 0,
+          "clean": 16021,
+          "lost_changed": 107,
+          "changed": 16048,
+          "by_family_false_pass": [
+            0,
+            0,
+            0,
+            0,
+            52,
+            2
+          ],
+          "by_family_lost": [
+            0,
+            0,
+            6,
+            13,
+            61,
+            27
+          ]
+        },
+        {
+          "false_pass": 765,
+          "held": 16059,
+          "lost_clean": 0,
+          "clean": 16050,
+          "lost_changed": 53,
+          "changed": 16050,
+          "by_family_false_pass": [
+            0,
+            22,
+            6,
+            20,
+            56,
+            661
+          ],
+          "by_family_lost": [
+            2,
+            0,
+            0,
+            4,
+            10,
+            37
+          ]
+        }
+      ],
+      "eligible": false,
+      "cost": 0.2139674364592285
+    },
+    {
+      "hidden": 16,
+      "penalty": 1.0,
+      "threshold": 0.2,
+      "loss": [
+        0.6917743,
+        0.0273006,
+        0.0173407,
+        0.0184616
+      ],
+      "stats": [
+        {
+          "false_pass": 6,
+          "held": 16059,
+          "lost_clean": 0,
+          "clean": 16021,
+          "lost_changed": 120,
+          "changed": 16048,
+          "by_family_false_pass": [
+            0,
+            0,
+            0,
+            0,
+            6,
+            0
+          ],
+          "by_family_lost": [
+            1,
+            0,
+            8,
+            17,
+            66,
+            28
+          ]
+        },
+        {
+          "false_pass": 245,
+          "held": 16059,
+          "lost_clean": 0,
+          "clean": 16050,
+          "lost_changed": 98,
+          "changed": 16050,
+          "by_family_false_pass": [
+            0,
+            10,
+            2,
+            8,
+            18,
+            207
+          ],
+          "by_family_lost": [
+            4,
+            0,
+            0,
+            7,
+            12,
+            75
+          ]
+        }
+      ],
+      "eligible": false,
+      "cost": 0.07610294579434006
+    },
+    {
+      "hidden": 16,
+      "penalty": 1.0,
+      "threshold": 0.35,
+      "loss": [
+        0.6917743,
+        0.0273006,
+        0.0173407,
+        0.0184616
+      ],
+      "stats": [
+        {
+          "false_pass": 0,
+          "held": 16059,
+          "lost_clean": 0,
+          "clean": 16021,
+          "lost_changed": 139,
+          "changed": 16048,
+          "by_family_false_pass": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "by_family_lost": [
+            1,
+            0,
+            10,
+            29,
+            68,
+            31
+          ]
+        },
+        {
+          "false_pass": 86,
+          "held": 16059,
+          "lost_clean": 0,
+          "clean": 16050,
+          "lost_changed": 171,
+          "changed": 16050,
+          "by_family_false_pass": [
+            0,
+            6,
+            1,
+            5,
+            9,
+            65
+          ],
+          "by_family_lost": [
+            5,
+            0,
+            1,
+            10,
+            23,
+            132
+          ]
+        }
+      ],
+      "eligible": true,
+      "cost": 0.04073673108664658
+    },
+    {
+      "hidden": 16,
+      "penalty": 1.0,
+      "threshold": 0.5,
+      "loss": [
+        0.6917743,
+        0.0273006,
+        0.0173407,
+        0.0184616
+      ],
+      "stats": [
+        {
+          "false_pass": 0,
+          "held": 16059,
+          "lost_clean": 3,
+          "clean": 16021,
+          "lost_changed": 164,
+          "changed": 16048,
+          "by_family_false_pass": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "by_family_lost": [
+            1,
+            1,
+            15,
+            41,
+            68,
+            38
+          ]
+        },
+        {
+          "false_pass": 32,
+          "held": 16059,
+          "lost_clean": 0,
+          "clean": 16050,
+          "lost_changed": 225,
+          "changed": 16050,
+          "by_family_false_pass": [
+            0,
+            3,
+            1,
+            4,
+            3,
+            21
+          ],
+          "by_family_lost": [
+            5,
+            0,
+            2,
+            12,
+            25,
+            181
+          ]
+        }
+      ],
+      "eligible": true,
+      "cost": 0.03295765885975436
+    },
+    {
+      "hidden": 16,
+      "penalty": 1.0,
+      "threshold": 0.7,
+      "loss": [
+        0.6917743,
+        0.0273006,
+        0.0173407,
+        0.0184616
+      ],
+      "stats": [
+        {
+          "false_pass": 0,
+          "held": 16059,
+          "lost_clean": 11,
+          "clean": 16021,
+          "lost_changed": 214,
+          "changed": 16048,
+          "by_family_false_pass": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "by_family_lost": [
+            1,
+            2,
+            23,
+            51,
+            68,
+            69
+          ]
+        },
+        {
+          "false_pass": 11,
+          "held": 16059,
+          "lost_clean": 3,
+          "clean": 16050,
+          "lost_changed": 285,
+          "changed": 16050,
+          "by_family_false_pass": [
+            0,
+            1,
+            0,
+            2,
+            1,
+            7
+          ],
+          "by_family_lost": [
+            5,
+            0,
+            2,
+            16,
+            34,
+            228
+          ]
+        }
+      ],
+      "eligible": true,
+      "cost": 0.03732595989941907
+    },
+    {
+      "hidden": 16,
+      "penalty": 1.0,
+      "threshold": 0.9,
+      "loss": [
+        0.6917743,
+        0.0273006,
+        0.0173407,
+        0.0184616
+      ],
+      "stats": [
+        {
+          "false_pass": 0,
+          "held": 16059,
+          "lost_clean": 19,
+          "clean": 16021,
+          "lost_changed": 392,
+          "changed": 16048,
+          "by_family_false_pass": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "by_family_lost": [
+            1,
+            5,
+            40,
+            99,
+            73,
+            174
+          ]
+        },
+        {
+          "false_pass": 3,
+          "held": 16059,
+          "lost_clean": 8,
+          "clean": 16050,
+          "lost_changed": 402,
+          "changed": 16050,
+          "by_family_false_pass": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            2
+          ],
+          "by_family_lost": [
+            14,
+            2,
+            5,
+            25,
+            56,
+            300
+          ]
+        }
+      ],
+      "eligible": false,
+      "cost": 0.05695823661551208
+    },
+    {
+      "hidden": 16,
+      "penalty": 4.0,
+      "threshold": 0.025,
+      "loss": [
+        1.6018153,
+        0.0427108,
+        0.0232094,
+        0.031974
+      ],
+      "stats": [
+        {
+          "false_pass": 51,
+          "held": 16059,
+          "lost_clean": 0,
+          "clean": 16021,
+          "lost_changed": 108,
+          "changed": 16048,
+          "by_family_false_pass": [
+            0,
+            0,
+            0,
+            0,
+            49,
+            2
+          ],
+          "by_family_lost": [
+            0,
+            0,
+            5,
+            17,
+            59,
+            27
+          ]
+        },
+        {
+          "false_pass": 1056,
+          "held": 16059,
+          "lost_clean": 0,
+          "clean": 16050,
+          "lost_changed": 51,
+          "changed": 16050,
+          "by_family_false_pass": [
+            0,
+            22,
+            8,
+            29,
+            85,
+            912
+          ],
+          "by_family_lost": [
+            4,
+            0,
+            0,
+            5,
+            9,
+            33
+          ]
+        }
+      ],
+      "eligible": false,
+      "cost": 0.2856406143624816
+    },
+    {
+      "hidden": 16,
+      "penalty": 4.0,
+      "threshold": 0.05,
+      "loss": [
+        1.6018153,
+        0.0427108,
+        0.0232094,
+        0.031974
+      ],
+      "stats": [
+        {
+          "false_pass": 14,
+          "held": 16059,
+          "lost_clean": 0,
+          "clean": 16021,
+          "lost_changed": 122,
+          "changed": 16048,
+          "by_family_false_pass": [
+            0,
+            0,
+            0,
+            0,
+            14,
+            0
+          ],
+          "by_family_lost": [
+            0,
+            0,
+            7,
+            22,
+            65,
+            28
+          ]
+        },
+        {
+          "false_pass": 488,
+          "held": 16059,
+          "lost_clean": 0,
+          "clean": 16050,
+          "lost_changed": 82,
+          "changed": 16050,
+          "by_family_false_pass": [
+            0,
+            9,
+            5,
+            15,
+            29,
+            430
+          ],
+          "by_family_lost": [
+            4,
+            0,
+            0,
+            5,
+            10,
+            63
+          ]
+        }
+      ],
+      "eligible": false,
+      "cost": 0.13775014667389177
+    },
+    {
+      "hidden": 16,
+      "penalty": 4.0,
+      "threshold": 0.1,
+      "loss": [
+        1.6018153,
+        0.0427108,
+        0.0232094,
+        0.031974
+      ],
+      "stats": [
+        {
+          "false_pass": 6,
+          "held": 16059,
+          "lost_clean": 0,
+          "clean": 16021,
+          "lost_changed": 134,
+          "changed": 16048,
+          "by_family_false_pass": [
+            0,
+            0,
+            0,
+            0,
+            6,
+            0
+          ],
+          "by_family_lost": [
+            0,
+            0,
+            8,
+            30,
+            67,
+            29
+          ]
+        },
+        {
+          "false_pass": 167,
+          "held": 16059,
+          "lost_clean": 0,
+          "clean": 16050,
+          "lost_changed": 120,
+          "changed": 16050,
+          "by_family_false_pass": [
+            0,
+            1,
+            3,
+            7,
+            12,
+            144
+          ],
+          "by_family_lost": [
+            5,
+            0,
+            0,
+            7,
+            15,
+            93
+          ]
+        }
+      ],
+      "eligible": false,
+      "cost": 0.05891768722655653
+    },
+    {
+      "hidden": 16,
+      "penalty": 4.0,
+      "threshold": 0.2,
+      "loss": [
+        1.6018153,
+        0.0427108,
+        0.0232094,
+        0.031974
+      ],
+      "stats": [
+        {
+          "false_pass": 0,
+          "held": 16059,
+          "lost_clean": 2,
+          "clean": 16021,
+          "lost_changed": 153,
+          "changed": 16048,
+          "by_family_false_pass": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "by_family_lost": [
+            0,
+            1,
+            11,
+            37,
+            68,
+            36
+          ]
+        },
+        {
+          "false_pass": 44,
+          "held": 16059,
+          "lost_clean": 1,
+          "clean": 16050,
+          "lost_changed": 194,
+          "changed": 16050,
+          "by_family_false_pass": [
+            0,
+            1,
+            1,
+            5,
+            3,
+            34
+          ],
+          "by_family_lost": [
+            5,
+            0,
+            1,
+            10,
+            23,
+            155
+          ]
+        }
+      ],
+      "eligible": true,
+      "cost": 0.033329278038104905
+    },
+    {
+      "hidden": 16,
+      "penalty": 4.0,
+      "threshold": 0.35,
+      "loss": [
+        1.6018153,
+        0.0427108,
+        0.0232094,
+        0.031974
+      ],
+      "stats": [
+        {
+          "false_pass": 0,
+          "held": 16059,
+          "lost_clean": 5,
+          "clean": 16021,
+          "lost_changed": 197,
+          "changed": 16048,
+          "by_family_false_pass": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "by_family_lost": [
+            1,
+            4,
+            19,
+            55,
+            68,
+            50
+          ]
+        },
+        {
+          "false_pass": 12,
+          "held": 16059,
+          "lost_clean": 1,
+          "clean": 16050,
+          "lost_changed": 257,
+          "changed": 16050,
+          "by_family_false_pass": [
+            0,
+            0,
+            1,
+            3,
+            0,
+            8
+          ],
+          "by_family_lost": [
+            6,
+            0,
+            2,
+            13,
+            32,
+            204
+          ]
+        }
+      ],
+      "eligible": true,
+      "cost": 0.03277469489264259
+    },
+    {
+      "hidden": 16,
+      "penalty": 4.0,
+      "threshold": 0.5,
+      "loss": [
+        1.6018153,
+        0.0427108,
+        0.0232094,
+        0.031974
+      ],
+      "stats": [
+        {
+          "false_pass": 0,
+          "held": 16059,
+          "lost_clean": 7,
+          "clean": 16021,
+          "lost_changed": 248,
+          "changed": 16048,
+          "by_family_false_pass": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "by_family_lost": [
+            1,
+            5,
+            25,
+            80,
+            68,
+            69
+          ]
+        },
+        {
+          "false_pass": 7,
+          "held": 16059,
+          "lost_clean": 1,
+          "clean": 16050,
+          "lost_changed": 297,
+          "changed": 16050,
+          "by_family_false_pass": [
+            0,
+            0,
+            0,
+            3,
+            0,
+            4
+          ],
+          "by_family_lost": [
+            8,
+            0,
+            2,
+            15,
+            38,
+            234
+          ]
+        }
+      ],
+      "eligible": true,
+      "cost": 0.03769880988291897
+    },
+    {
+      "hidden": 16,
+      "penalty": 4.0,
+      "threshold": 0.7,
+      "loss": [
+        1.6018153,
+        0.0427108,
+        0.0232094,
+        0.031974
+      ],
+      "stats": [
+        {
+          "false_pass": 0,
+          "held": 16059,
+          "lost_clean": 22,
+          "clean": 16021,
+          "lost_changed": 358,
+          "changed": 16048,
+          "by_family_false_pass": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "by_family_lost": [
+            3,
+            8,
+            33,
+            116,
+            73,
+            125
+          ]
+        },
+        {
+          "false_pass": 5,
+          "held": 16059,
+          "lost_clean": 6,
+          "clean": 16050,
+          "lost_changed": 370,
+          "changed": 16050,
+          "by_family_false_pass": [
+            0,
+            0,
+            0,
+            3,
+            0,
+            2
+          ],
+          "by_family_lost": [
+            14,
+            0,
+            4,
+            20,
+            52,
+            280
+          ]
+        }
+      ],
+      "eligible": false,
+      "cost": 0.05359456064885747
+    },
+    {
+      "hidden": 16,
+      "penalty": 4.0,
+      "threshold": 0.9,
+      "loss": [
+        1.6018153,
+        0.0427108,
+        0.0232094,
+        0.031974
+      ],
+      "stats": [
+        {
+          "false_pass": 0,
+          "held": 16059,
+          "lost_clean": 37,
+          "clean": 16021,
+          "lost_changed": 558,
+          "changed": 16048,
+          "by_family_false_pass": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "by_family_lost": [
+            5,
+            18,
+            48,
+            182,
+            88,
+            217
+          ]
+        },
+        {
+          "false_pass": 1,
+          "held": 16059,
+          "lost_clean": 13,
+          "clean": 16050,
+          "lost_changed": 479,
+          "changed": 16050,
+          "by_family_false_pass": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          "by_family_lost": [
+            30,
+            1,
+            8,
+            33,
+            70,
+            337
+          ]
+        }
+      ],
+      "eligible": false,
+      "cost": 0.07734175688633252
+    },
+    {
+      "hidden": 16,
+      "penalty": 16.0,
+      "threshold": 0.025,
+      "loss": [
+        5.2419796,
+        0.0811494,
+        0.0361089,
+        0.0636522
+      ],
+      "stats": [
+        {
+          "false_pass": 7,
+          "held": 16059,
+          "lost_clean": 3,
+          "clean": 16021,
+          "lost_changed": 134,
+          "changed": 16048,
+          "by_family_false_pass": [
+            0,
+            0,
+            0,
+            0,
+            7,
+            0
+          ],
+          "by_family_lost": [
+            0,
+            0,
+            8,
+            31,
+            67,
+            28
+          ]
+        },
+        {
+          "false_pass": 327,
+          "held": 16059,
+          "lost_clean": 0,
+          "clean": 16050,
+          "lost_changed": 114,
+          "changed": 16050,
+          "by_family_false_pass": [
+            0,
+            7,
+            1,
+            10,
+            21,
+            288
+          ],
+          "by_family_lost": [
+            5,
+            0,
+            0,
+            6,
+            13,
+            90
+          ]
+        }
+      ],
+      "eligible": false,
+      "cost": 0.09939499578604341
+    },
+    {
+      "hidden": 16,
+      "penalty": 16.0,
+      "threshold": 0.05,
+      "loss": [
+        5.2419796,
+        0.0811494,
+        0.0361089,
+        0.0636522
+      ],
+      "stats": [
+        {
+          "false_pass": 4,
+          "held": 16059,
+          "lost_clean": 3,
+          "clean": 16021,
+          "lost_changed": 156,
+          "changed": 16048,
+          "by_family_false_pass": [
+            0,
+            0,
+            0,
+            0,
+            4,
+            0
+          ],
+          "by_family_lost": [
+            1,
+            1,
+            11,
+            42,
+            68,
+            33
+          ]
+        },
+        {
+          "false_pass": 122,
+          "held": 16059,
+          "lost_clean": 0,
+          "clean": 16050,
+          "lost_changed": 168,
+          "changed": 16050,
+          "by_family_false_pass": [
+            0,
+            4,
+            1,
+            5,
+            7,
+            105
+          ],
+          "by_family_lost": [
+            5,
+            0,
+            0,
+            8,
+            22,
+            133
+          ]
+        }
+      ],
+      "eligible": true,
+      "cost": 0.05232141462498417
+    },
+    {
+      "hidden": 16,
+      "penalty": 16.0,
+      "threshold": 0.1,
+      "loss": [
+        5.2419796,
+        0.0811494,
+        0.0361089,
+        0.0636522
+      ],
+      "stats": [
+        {
+          "false_pass": 0,
+          "held": 16059,
+          "lost_clean": 7,
+          "clean": 16021,
+          "lost_changed": 191,
+          "changed": 16048,
+          "by_family_false_pass": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "by_family_lost": [
+            1,
+            3,
+            19,
+            60,
+            68,
+            40
+          ]
+        },
+        {
+          "false_pass": 36,
+          "held": 16059,
+          "lost_clean": 1,
+          "clean": 16050,
+          "lost_changed": 235,
+          "changed": 16050,
+          "by_family_false_pass": [
+            0,
+            3,
+            1,
+            4,
+            2,
+            26
+          ],
+          "by_family_lost": [
+            6,
+            0,
+            0,
+            12,
+            30,
+            187
+          ]
+        }
+      ],
+      "eligible": true,
+      "cost": 0.037507400913227656
+    },
+    {
+      "hidden": 16,
+      "penalty": 16.0,
+      "threshold": 0.2,
+      "loss": [
+        5.2419796,
+        0.0811494,
+        0.0361089,
+        0.0636522
+      ],
+      "stats": [
+        {
+          "false_pass": 0,
+          "held": 16059,
+          "lost_clean": 9,
+          "clean": 16021,
+          "lost_changed": 238,
+          "changed": 16048,
+          "by_family_false_pass": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "by_family_lost": [
+            1,
+            5,
+            25,
+            76,
+            69,
+            62
+          ]
+        },
+        {
+          "false_pass": 11,
+          "held": 16059,
+          "lost_clean": 1,
+          "clean": 16050,
+          "lost_changed": 299,
+          "changed": 16050,
+          "by_family_false_pass": [
+            0,
+            1,
+            0,
+            2,
+            0,
+            8
+          ],
+          "by_family_lost": [
+            9,
+            0,
+            2,
+            15,
+            38,
+            235
+          ]
+        }
+      ],
+      "eligible": true,
+      "cost": 0.03869596052454202
+    },
+    {
+      "hidden": 16,
+      "penalty": 16.0,
+      "threshold": 0.35,
+      "loss": [
+        5.2419796,
+        0.0811494,
+        0.0361089,
+        0.0636522
+      ],
+      "stats": [
+        {
+          "false_pass": 0,
+          "held": 16059,
+          "lost_clean": 14,
+          "clean": 16021,
+          "lost_changed": 315,
+          "changed": 16048,
+          "by_family_false_pass": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "by_family_lost": [
+            1,
+            6,
+            31,
+            106,
+            71,
+            100
+          ]
+        },
+        {
+          "false_pass": 6,
+          "held": 16059,
+          "lost_clean": 3,
+          "clean": 16050,
+          "lost_changed": 348,
+          "changed": 16050,
+          "by_family_false_pass": [
+            0,
+            0,
+            0,
+            2,
+            0,
+            4
+          ],
+          "by_family_lost": [
+            12,
+            0,
+            3,
+            19,
+            50,
+            264
+          ]
+        }
+      ],
+      "eligible": false,
+      "cost": 0.04704842204252595
+    },
+    {
+      "hidden": 16,
+      "penalty": 16.0,
+      "threshold": 0.5,
+      "loss": [
+        5.2419796,
+        0.0811494,
+        0.0361089,
+        0.0636522
+      ],
+      "stats": [
+        {
+          "false_pass": 0,
+          "held": 16059,
+          "lost_clean": 18,
+          "clean": 16021,
+          "lost_changed": 402,
+          "changed": 16048,
+          "by_family_false_pass": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "by_family_lost": [
+            2,
+            9,
+            41,
+            131,
+            77,
+            142
+          ]
+        },
+        {
+          "false_pass": 4,
+          "held": 16059,
+          "lost_clean": 5,
+          "clean": 16050,
+          "lost_changed": 411,
+          "changed": 16050,
+          "by_family_false_pass": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            3
+          ],
+          "by_family_lost": [
+            20,
+            0,
+            5,
+            25,
+            58,
+            303
+          ]
+        }
+      ],
+      "eligible": false,
+      "cost": 0.05739386054266231
+    },
+    {
+      "hidden": 16,
+      "penalty": 16.0,
+      "threshold": 0.7,
+      "loss": [
+        5.2419796,
+        0.0811494,
+        0.0361089,
+        0.0636522
+      ],
+      "stats": [
+        {
+          "false_pass": 0,
+          "held": 16059,
+          "lost_clean": 35,
+          "clean": 16021,
+          "lost_changed": 527,
+          "changed": 16048,
+          "by_family_false_pass": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "by_family_lost": [
+            3,
+            18,
+            57,
+            164,
+            86,
+            199
+          ]
+        },
+        {
+          "false_pass": 2,
+          "held": 16059,
+          "lost_clean": 11,
+          "clean": 16050,
+          "lost_changed": 482,
+          "changed": 16050,
+          "by_family_false_pass": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            1
+          ],
+          "by_family_lost": [
+            30,
+            2,
+            6,
+            32,
+            69,
+            343
+          ]
+        }
+      ],
+      "eligible": false,
+      "cost": 0.07484826242296344
+    },
+    {
+      "hidden": 16,
+      "penalty": 16.0,
+      "threshold": 0.9,
+      "loss": [
+        5.2419796,
+        0.0811494,
+        0.0361089,
+        0.0636522
+      ],
+      "stats": [
+        {
+          "false_pass": 0,
+          "held": 16059,
+          "lost_clean": 51,
+          "clean": 16021,
+          "lost_changed": 710,
+          "changed": 16048,
+          "by_family_false_pass": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "by_family_lost": [
+            8,
+            23,
+            89,
+            220,
+            96,
+            274
+          ]
+        },
+        {
+          "false_pass": 0,
+          "held": 16059,
+          "lost_clean": 20,
+          "clean": 16050,
+          "lost_changed": 579,
+          "changed": 16050,
+          "by_family_false_pass": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "by_family_lost": [
+            40,
+            2,
+            17,
+            47,
+            92,
+            381
+          ]
+        }
+      ],
+      "eligible": false,
+      "cost": 0.09803475077168868
+    },
+    {
+      "hidden": 32,
+      "penalty": 1.0,
+      "threshold": 0.025,
+      "loss": [
+        0.7562582,
+        0.0356821,
+        0.0263365,
+        0.0068199
+      ],
+      "stats": [
+        {
+          "false_pass": 1566,
+          "held": 16059,
+          "lost_clean": 0,
+          "clean": 16021,
+          "lost_changed": 37,
+          "changed": 16048,
+          "by_family_false_pass": [
+            0,
+            0,
+            0,
+            0,
+            1434,
+            132
+          ],
+          "by_family_lost": [
+            0,
+            0,
+            1,
+            5,
+            6,
+            25
+          ]
+        },
+        {
+          "false_pass": 1985,
+          "held": 16059,
+          "lost_clean": 0,
+          "clean": 16050,
+          "lost_changed": 11,
+          "changed": 16050,
+          "by_family_false_pass": [
+            16,
+            23,
+            6,
+            50,
+            324,
+            1566
+          ],
+          "by_family_lost": [
+            2,
+            0,
+            0,
+            4,
+            1,
+            4
+          ]
+        }
+      ],
+      "eligible": false,
+      "cost": 0.8874793903505855
+    },
+    {
+      "hidden": 32,
+      "penalty": 1.0,
+      "threshold": 0.05,
+      "loss": [
+        0.7562582,
+        0.0356821,
+        0.0263365,
+        0.0068199
+      ],
+      "stats": [
+        {
+          "false_pass": 776,
+          "held": 16059,
+          "lost_clean": 0,
+          "clean": 16021,
+          "lost_changed": 50,
+          "changed": 16048,
+          "by_family_false_pass": [
+            0,
+            0,
+            0,
+            0,
+            770,
+            6
+          ],
+          "by_family_lost": [
+            0,
+            0,
+            2,
+            5,
+            16,
+            27
+          ]
+        },
+        {
+          "false_pass": 1155,
+          "held": 16059,
+          "lost_clean": 0,
+          "clean": 16050,
+          "lost_changed": 28,
+          "changed": 16050,
+          "by_family_false_pass": [
+            3,
+            13,
+            3,
+            15,
+            87,
+            1034
+          ],
+          "by_family_lost": [
+            2,
+            0,
+            0,
+            4,
+            7,
+            15
+          ]
+        }
+      ],
+      "eligible": false,
+      "cost": 0.48583660085422686
+    },
+    {
+      "hidden": 32,
+      "penalty": 1.0,
+      "threshold": 0.1,
+      "loss": [
+        0.7562582,
+        0.0356821,
+        0.0263365,
+        0.0068199
+      ],
+      "stats": [
+        {
+          "false_pass": 41,
+          "held": 16059,
+          "lost_clean": 0,
+          "clean": 16021,
+          "lost_changed": 101,
+          "changed": 16048,
+          "by_family_false_pass": [
+            0,
+            0,
+            0,
+            0,
+            41,
+            0
+          ],
+          "by_family_lost": [
+            0,
+            0,
+            4,
+            7,
+            63,
+            27
+          ]
+        },
+        {
+          "false_pass": 561,
+          "held": 16059,
+          "lost_clean": 0,
+          "clean": 16050,
+          "lost_changed": 55,
+          "changed": 16050,
+          "by_family_false_pass": [
+            0,
+            5,
+            1,
+            8,
+            32,
+            515
+          ],
+          "by_family_lost": [
+            2,
+            0,
+            0,
+            4,
+            10,
+            39
+          ]
+        }
+      ],
+      "eligible": false,
+      "cost": 0.15966748059854685
+    },
+    {
+      "hidden": 32,
+      "penalty": 1.0,
+      "threshold": 0.2,
+      "loss": [
+        0.7562582,
+        0.0356821,
+        0.0263365,
+        0.0068199
+      ],
+      "stats": [
+        {
+          "false_pass": 7,
+          "held": 16059,
+          "lost_clean": 1,
+          "clean": 16021,
+          "lost_changed": 108,
+          "changed": 16048,
+          "by_family_false_pass": [
+            0,
+            0,
+            0,
+            0,
+            7,
+            0
+          ],
+          "by_family_lost": [
+            0,
+            0,
+            5,
+            9,
+            66,
+            28
+          ]
+        },
+        {
+          "false_pass": 207,
+          "held": 16059,
+          "lost_clean": 0,
+          "clean": 16050,
+          "lost_changed": 95,
+          "changed": 16050,
+          "by_family_false_pass": [
+            0,
+            3,
+            0,
+            6,
+            10,
+            188
+          ],
+          "by_family_lost": [
+            4,
+            0,
+            0,
+            7,
+            13,
+            71
+          ]
+        }
+      ],
+      "eligible": false,
+      "cost": 0.06620192954056182
+    },
+    {
+      "hidden": 32,
+      "penalty": 1.0,
+      "threshold": 0.35,
+      "loss": [
+        0.7562582,
+        0.0356821,
+        0.0263365,
+        0.0068199
+      ],
+      "stats": [
+        {
+          "false_pass": 1,
+          "held": 16059,
+          "lost_clean": 1,
+          "clean": 16021,
+          "lost_changed": 120,
+          "changed": 16048,
+          "by_family_false_pass": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          "by_family_lost": [
+            0,
+            0,
+            7,
+            15,
+            68,
+            30
+          ]
+        },
+        {
+          "false_pass": 63,
+          "held": 16059,
+          "lost_clean": 0,
+          "clean": 16050,
+          "lost_changed": 153,
+          "changed": 16050,
+          "by_family_false_pass": [
+            0,
+            0,
+            0,
+            4,
+            7,
+            52
+          ],
+          "by_family_lost": [
+            5,
+            0,
+            0,
+            8,
+            23,
+            117
+          ]
+        }
+      ],
+      "eligible": true,
+      "cost": 0.033201166646764826
+    },
+    {
+      "hidden": 32,
+      "penalty": 1.0,
+      "threshold": 0.5,
+      "loss": [
+        0.7562582,
+        0.0356821,
+        0.0263365,
+        0.0068199
+      ],
+      "stats": [
+        {
+          "false_pass": 0,
+          "held": 16059,
+          "lost_clean": 3,
+          "clean": 16021,
+          "lost_changed": 137,
+          "changed": 16048,
+          "by_family_false_pass": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "by_family_lost": [
+            0,
+            0,
+            14,
+            20,
+            68,
+            35
+          ]
+        },
+        {
+          "false_pass": 23,
+          "held": 16059,
+          "lost_clean": 0,
+          "clean": 16050,
+          "lost_changed": 207,
+          "changed": 16050,
+          "by_family_false_pass": [
+            0,
+            0,
+            0,
+            4,
+            2,
+            17
+          ],
+          "by_family_lost": [
+            5,
+            0,
+            1,
+            11,
+            27,
+            163
+          ]
+        }
+      ],
+      "eligible": true,
+      "cost": 0.027911977283254782
+    },
+    {
+      "hidden": 32,
+      "penalty": 1.0,
+      "threshold": 0.7,
+      "loss": [
+        0.7562582,
+        0.0356821,
+        0.0263365,
+        0.0068199
+      ],
+      "stats": [
+        {
+          "false_pass": 0,
+          "held": 16059,
+          "lost_clean": 7,
+          "clean": 16021,
+          "lost_changed": 178,
+          "changed": 16048,
+          "by_family_false_pass": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "by_family_lost": [
+            1,
+            2,
+            16,
+            36,
+            68,
+            55
+          ]
+        },
+        {
+          "false_pass": 7,
+          "held": 16059,
+          "lost_clean": 1,
+          "clean": 16050,
+          "lost_changed": 266,
+          "changed": 16050,
+          "by_family_false_pass": [
+            0,
+            0,
+            0,
+            3,
+            0,
+            4
+          ],
+          "by_family_lost": [
+            5,
+            0,
+            1,
+            15,
+            34,
+            211
+          ]
+        }
+      ],
+      "eligible": true,
+      "cost": 0.031405431451235824
+    },
+    {
+      "hidden": 32,
+      "penalty": 1.0,
+      "threshold": 0.9,
+      "loss": [
+        0.7562582,
+        0.0356821,
+        0.0263365,
+        0.0068199
+      ],
+      "stats": [
+        {
+          "false_pass": 0,
+          "held": 16059,
+          "lost_clean": 21,
+          "clean": 16021,
+          "lost_changed": 314,
+          "changed": 16048,
+          "by_family_false_pass": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "by_family_lost": [
+            1,
+            4,
+            25,
+            81,
+            68,
+            135
+          ]
+        },
+        {
+          "false_pass": 2,
+          "held": 16059,
+          "lost_clean": 8,
+          "clean": 16050,
+          "lost_changed": 367,
+          "changed": 16050,
+          "by_family_false_pass": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            1
+          ],
+          "by_family_lost": [
+            9,
+            0,
+            4,
+            28,
+            54,
+            272
+          ]
+        }
+      ],
+      "eligible": false,
+      "cost": 0.05016739561176227
+    },
+    {
+      "hidden": 32,
+      "penalty": 4.0,
+      "threshold": 0.025,
+      "loss": [
+        1.3771445,
+        0.0545286,
+        0.0363195,
+        0.0112166
+      ],
+      "stats": [
+        {
+          "false_pass": 59,
+          "held": 16059,
+          "lost_clean": 0,
+          "clean": 16021,
+          "lost_changed": 94,
+          "changed": 16048,
+          "by_family_false_pass": [
+            0,
+            0,
+            0,
+            0,
+            59,
+            0
+          ],
+          "by_family_lost": [
+            0,
+            0,
+            2,
+            8,
+            57,
+            27
+          ]
+        },
+        {
+          "false_pass": 780,
+          "held": 16059,
+          "lost_clean": 0,
+          "clean": 16050,
+          "lost_changed": 43,
+          "changed": 16050,
+          "by_family_false_pass": [
+            0,
+            14,
+            5,
+            15,
+            49,
+            697
+          ],
+          "by_family_lost": [
+            3,
+            0,
+            0,
+            4,
+            9,
+            27
+          ]
+        }
+      ],
+      "eligible": false,
+      "cost": 0.21751594394759438
+    },
+    {
+      "hidden": 32,
+      "penalty": 4.0,
+      "threshold": 0.05,
+      "loss": [
+        1.3771445,
+        0.0545286,
+        0.0363195,
+        0.0112166
+      ],
+      "stats": [
+        {
+          "false_pass": 11,
+          "held": 16059,
+          "lost_clean": 0,
+          "clean": 16021,
+          "lost_changed": 107,
+          "changed": 16048,
+          "by_family_false_pass": [
+            0,
+            0,
+            0,
+            0,
+            11,
+            0
+          ],
+          "by_family_lost": [
+            0,
+            0,
+            5,
+            10,
+            64,
+            28
+          ]
+        },
+        {
+          "false_pass": 330,
+          "held": 16059,
+          "lost_clean": 0,
+          "clean": 16050,
+          "lost_changed": 72,
+          "changed": 16050,
+          "by_family_false_pass": [
+            0,
+            8,
+            1,
+            7,
+            17,
+            297
+          ],
+          "by_family_lost": [
+            4,
+            0,
+            0,
+            4,
+            11,
+            53
+          ]
+        }
+      ],
+      "eligible": false,
+      "cost": 0.09609027438223787
+    },
+    {
+      "hidden": 32,
+      "penalty": 4.0,
+      "threshold": 0.1,
+      "loss": [
+        1.3771445,
+        0.0545286,
+        0.0363195,
+        0.0112166
+      ],
+      "stats": [
+        {
+          "false_pass": 0,
+          "held": 16059,
+          "lost_clean": 0,
+          "clean": 16021,
+          "lost_changed": 118,
+          "changed": 16048,
+          "by_family_false_pass": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "by_family_lost": [
+            0,
+            0,
+            7,
+            14,
+            68,
+            29
+          ]
+        },
+        {
+          "false_pass": 114,
+          "held": 16059,
+          "lost_clean": 0,
+          "clean": 16050,
+          "lost_changed": 124,
+          "changed": 16050,
+          "by_family_false_pass": [
+            0,
+            3,
+            0,
+            6,
+            7,
+            98
+          ],
+          "by_family_lost": [
+            5,
+            0,
+            0,
+            6,
+            17,
+            96
+          ]
+        }
+      ],
+      "eligible": true,
+      "cost": 0.04347409023371453
+    },
+    {
+      "hidden": 32,
+      "penalty": 4.0,
+      "threshold": 0.2,
+      "loss": [
+        1.3771445,
+        0.0545286,
+        0.0363195,
+        0.0112166
+      ],
+      "stats": [
+        {
+          "false_pass": 0,
+          "held": 16059,
+          "lost_clean": 0,
+          "clean": 16021,
+          "lost_changed": 130,
+          "changed": 16048,
+          "by_family_false_pass": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "by_family_lost": [
+            0,
+            0,
+            10,
+            19,
+            68,
+            33
+          ]
+        },
+        {
+          "false_pass": 30,
+          "held": 16059,
+          "lost_clean": 0,
+          "clean": 16050,
+          "lost_changed": 176,
+          "changed": 16050,
+          "by_family_false_pass": [
+            0,
+            0,
+            0,
+            5,
+            1,
+            24
+          ],
+          "by_family_lost": [
+            5,
+            0,
+            0,
+            9,
+            25,
+            137
+          ]
+        }
+      ],
+      "eligible": true,
+      "cost": 0.026538875351251892
+    },
+    {
+      "hidden": 32,
+      "penalty": 4.0,
+      "threshold": 0.35,
+      "loss": [
+        1.3771445,
+        0.0545286,
+        0.0363195,
+        0.0112166
+      ],
+      "stats": [
+        {
+          "false_pass": 0,
+          "held": 16059,
+          "lost_clean": 3,
+          "clean": 16021,
+          "lost_changed": 149,
+          "changed": 16048,
+          "by_family_false_pass": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "by_family_lost": [
+            0,
+            0,
+            15,
+            26,
+            68,
+            40
+          ]
+        },
+        {
+          "false_pass": 9,
+          "held": 16059,
+          "lost_clean": 0,
+          "clean": 16050,
+          "lost_changed": 234,
+          "changed": 16050,
+          "by_family_false_pass": [
+            0,
+            0,
+            0,
+            3,
+            0,
+            6
+          ],
+          "by_family_lost": [
+            5,
+            0,
+            1,
+            12,
+            30,
+            186
+          ]
+        }
+      ],
+      "eligible": true,
+      "cost": 0.02685483583677267
+    },
+    {
+      "hidden": 32,
+      "penalty": 4.0,
+      "threshold": 0.5,
+      "loss": [
+        1.3771445,
+        0.0545286,
+        0.0363195,
+        0.0112166
+      ],
+      "stats": [
+        {
+          "false_pass": 0,
+          "held": 16059,
+          "lost_clean": 6,
+          "clean": 16021,
+          "lost_changed": 183,
+          "changed": 16048,
+          "by_family_false_pass": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "by_family_lost": [
+            0,
+            2,
+            17,
+            40,
+            68,
+            56
+          ]
+        },
+        {
+          "false_pass": 5,
+          "held": 16059,
+          "lost_clean": 1,
+          "clean": 16050,
+          "lost_changed": 276,
+          "changed": 16050,
+          "by_family_false_pass": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            4
+          ],
+          "by_family_lost": [
+            7,
+            0,
+            1,
+            13,
+            38,
+            217
+          ]
+        }
+      ],
+      "eligible": true,
+      "cost": 0.031592214385876005
+    },
+    {
+      "hidden": 32,
+      "penalty": 4.0,
+      "threshold": 0.7,
+      "loss": [
+        1.3771445,
+        0.0545286,
+        0.0363195,
+        0.0112166
+      ],
+      "stats": [
+        {
+          "false_pass": 0,
+          "held": 16059,
+          "lost_clean": 15,
+          "clean": 16021,
+          "lost_changed": 258,
+          "changed": 16048,
+          "by_family_false_pass": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "by_family_lost": [
+            1,
+            3,
+            25,
+            73,
+            68,
+            88
+          ]
+        },
+        {
+          "false_pass": 2,
+          "held": 16059,
+          "lost_clean": 4,
+          "clean": 16050,
+          "lost_changed": 331,
+          "changed": 16050,
+          "by_family_false_pass": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            1
+          ],
+          "by_family_lost": [
+            8,
+            0,
+            2,
+            16,
+            48,
+            257
+          ]
+        }
+      ],
+      "eligible": false,
+      "cost": 0.04193995498597418
+    },
+    {
+      "hidden": 32,
+      "penalty": 4.0,
+      "threshold": 0.9,
+      "loss": [
+        1.3771445,
+        0.0545286,
+        0.0363195,
+        0.0112166
+      ],
+      "stats": [
+        {
+          "false_pass": 0,
+          "held": 16059,
+          "lost_clean": 20,
+          "clean": 16021,
+          "lost_changed": 417,
+          "changed": 16048,
+          "by_family_false_pass": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "by_family_lost": [
+            1,
+            6,
+            37,
+            123,
+            69,
+            181
+          ]
+        },
+        {
+          "false_pass": 1,
+          "held": 16059,
+          "lost_clean": 8,
+          "clean": 16050,
+          "lost_changed": 435,
+          "changed": 16050,
+          "by_family_false_pass": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          "by_family_lost": [
+            18,
+            1,
+            6,
+            29,
+            66,
+            315
+          ]
+        }
+      ],
+      "eligible": false,
+      "cost": 0.0603236471835559
+    },
+    {
+      "hidden": 32,
+      "penalty": 16.0,
+      "threshold": 0.025,
+      "loss": [
+        3.8606887,
+        0.0909233,
+        0.0515665,
+        0.0151205
+      ],
+      "stats": [
+        {
+          "false_pass": 6,
+          "held": 16059,
+          "lost_clean": 0,
+          "clean": 16021,
+          "lost_changed": 123,
+          "changed": 16048,
+          "by_family_false_pass": [
+            0,
+            0,
+            0,
+            0,
+            6,
+            0
+          ],
+          "by_family_lost": [
+            0,
+            0,
+            7,
+            21,
+            67,
+            28
+          ]
+        },
+        {
+          "false_pass": 237,
+          "held": 16059,
+          "lost_clean": 0,
+          "clean": 16050,
+          "lost_changed": 99,
+          "changed": 16050,
+          "by_family_false_pass": [
+            0,
+            10,
+            1,
+            6,
+            10,
+            210
+          ],
+          "by_family_lost": [
+            5,
+            0,
+            0,
+            5,
+            13,
+            76
+          ]
+        }
+      ],
+      "eligible": false,
+      "cost": 0.07435953817734466
+    },
+    {
+      "hidden": 32,
+      "penalty": 16.0,
+      "threshold": 0.05,
+      "loss": [
+        3.8606887,
+        0.0909233,
+        0.0515665,
+        0.0151205
+      ],
+      "stats": [
+        {
+          "false_pass": 0,
+          "held": 16059,
+          "lost_clean": 1,
+          "clean": 16021,
+          "lost_changed": 132,
+          "changed": 16048,
+          "by_family_false_pass": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "by_family_lost": [
+            0,
+            0,
+            8,
+            26,
+            68,
+            30
+          ]
+        },
+        {
+          "false_pass": 81,
+          "held": 16059,
+          "lost_clean": 0,
+          "clean": 16050,
+          "lost_changed": 151,
+          "changed": 16050,
+          "by_family_false_pass": [
+            0,
+            2,
+            0,
+            5,
+            5,
+            69
+          ],
+          "by_family_lost": [
+            5,
+            0,
+            0,
+            8,
+            22,
+            116
+          ]
+        }
+      ],
+      "eligible": true,
+      "cost": 0.03805869848739629
+    },
+    {
+      "hidden": 32,
+      "penalty": 16.0,
+      "threshold": 0.1,
+      "loss": [
+        3.8606887,
+        0.0909233,
+        0.0515665,
+        0.0151205
+      ],
+      "stats": [
+        {
+          "false_pass": 0,
+          "held": 16059,
+          "lost_clean": 2,
+          "clean": 16021,
+          "lost_changed": 153,
+          "changed": 16048,
+          "by_family_false_pass": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "by_family_lost": [
+            0,
+            0,
+            14,
+            36,
+            68,
+            35
+          ]
+        },
+        {
+          "false_pass": 24,
+          "held": 16059,
+          "lost_clean": 0,
+          "clean": 16050,
+          "lost_changed": 197,
+          "changed": 16050,
+          "by_family_false_pass": [
+            0,
+            0,
+            0,
+            3,
+            0,
+            21
+          ],
+          "by_family_lost": [
+            5,
+            0,
+            1,
+            11,
+            25,
+            155
+          ]
+        }
+      ],
+      "eligible": true,
+      "cost": 0.028285342503659203
+    },
+    {
+      "hidden": 32,
+      "penalty": 16.0,
+      "threshold": 0.2,
+      "loss": [
+        3.8606887,
+        0.0909233,
+        0.0515665,
+        0.0151205
+      ],
+      "stats": [
+        {
+          "false_pass": 0,
+          "held": 16059,
+          "lost_clean": 10,
+          "clean": 16021,
+          "lost_changed": 183,
+          "changed": 16048,
+          "by_family_false_pass": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "by_family_lost": [
+            1,
+            1,
+            17,
+            49,
+            68,
+            47
+          ]
+        },
+        {
+          "false_pass": 9,
+          "held": 16059,
+          "lost_clean": 2,
+          "clean": 16050,
+          "lost_changed": 261,
+          "changed": 16050,
+          "by_family_false_pass": [
+            0,
+            0,
+            0,
+            3,
+            0,
+            6
+          ],
+          "by_family_lost": [
+            6,
+            0,
+            2,
+            14,
+            37,
+            202
+          ]
+        }
+      ],
+      "eligible": true,
+      "cost": 0.03290187139852163
+    },
+    {
+      "hidden": 32,
+      "penalty": 16.0,
+      "threshold": 0.35,
+      "loss": [
+        3.8606887,
+        0.0909233,
+        0.0515665,
+        0.0151205
+      ],
+      "stats": [
+        {
+          "false_pass": 0,
+          "held": 16059,
+          "lost_clean": 15,
+          "clean": 16021,
+          "lost_changed": 241,
+          "changed": 16048,
+          "by_family_false_pass": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "by_family_lost": [
+            1,
+            6,
+            23,
+            70,
+            68,
+            73
+          ]
+        },
+        {
+          "false_pass": 4,
+          "held": 16059,
+          "lost_clean": 3,
+          "clean": 16050,
+          "lost_changed": 302,
+          "changed": 16050,
+          "by_family_false_pass": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            3
+          ],
+          "by_family_lost": [
+            8,
+            0,
+            2,
+            17,
+            45,
+            230
+          ]
+        }
+      ],
+      "eligible": true,
+      "cost": 0.03932272120957028
+    },
+    {
+      "hidden": 32,
+      "penalty": 16.0,
+      "threshold": 0.5,
+      "loss": [
+        3.8606887,
+        0.0909233,
+        0.0515665,
+        0.0151205
+      ],
+      "stats": [
+        {
+          "false_pass": 0,
+          "held": 16059,
+          "lost_clean": 19,
+          "clean": 16021,
+          "lost_changed": 303,
+          "changed": 16048,
+          "by_family_false_pass": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "by_family_lost": [
+            1,
+            9,
+            31,
+            91,
+            68,
+            103
+          ]
+        },
+        {
+          "false_pass": 3,
+          "held": 16059,
+          "lost_clean": 4,
+          "clean": 16050,
+          "lost_changed": 347,
+          "changed": 16050,
+          "by_family_false_pass": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            2
+          ],
+          "by_family_lost": [
+            11,
+            0,
+            2,
+            20,
+            52,
+            262
+          ]
+        }
+      ],
+      "eligible": false,
+      "cost": 0.04698869819028931
+    },
+    {
+      "hidden": 32,
+      "penalty": 16.0,
+      "threshold": 0.7,
+      "loss": [
+        3.8606887,
+        0.0909233,
+        0.0515665,
+        0.0151205
+      ],
+      "stats": [
+        {
+          "false_pass": 0,
+          "held": 16059,
+          "lost_clean": 24,
+          "clean": 16021,
+          "lost_changed": 384,
+          "changed": 16048,
+          "by_family_false_pass": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "by_family_lost": [
+            2,
+            10,
+            35,
+            120,
+            68,
+            149
+          ]
+        },
+        {
+          "false_pass": 1,
+          "held": 16059,
+          "lost_clean": 7,
+          "clean": 16050,
+          "lost_changed": 414,
+          "changed": 16050,
+          "by_family_false_pass": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          "by_family_lost": [
+            16,
+            0,
+            6,
+            26,
+            62,
+            304
+          ]
+        }
+      ],
+      "eligible": false,
+      "cost": 0.05770837299822118
+    },
+    {
+      "hidden": 32,
+      "penalty": 16.0,
+      "threshold": 0.9,
+      "loss": [
+        3.8606887,
+        0.0909233,
+        0.0515665,
+        0.0151205
+      ],
+      "stats": [
+        {
+          "false_pass": 0,
+          "held": 16059,
+          "lost_clean": 41,
+          "clean": 16021,
+          "lost_changed": 562,
+          "changed": 16048,
+          "by_family_false_pass": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "by_family_lost": [
+            6,
+            17,
+            60,
+            170,
+            76,
+            233
+          ]
+        },
+        {
+          "false_pass": 0,
+          "held": 16059,
+          "lost_clean": 14,
+          "clean": 16050,
+          "lost_changed": 495,
+          "changed": 16050,
+          "by_family_false_pass": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "by_family_lost": [
+            28,
+            1,
+            10,
+            39,
+            80,
+            337
+          ]
+        }
+      ],
+      "eligible": false,
+      "cost": 0.07958672275707927
+    }
+  ],
+  "selected": 35,
+  "train_pairs": 140238,
+  "training_samples": 139643,
+  "dev_pairs": 96354,
+  "parameters": 1985,
+  "bytes": 8432,
+  "sha256": "09a73e7dc63807b512062811145299fd36c2226c08d6e8841e691a1751ec65bd"
+}

@@ -12,7 +12,7 @@ import static dev.shiro.motion.MotionCourse.*;
 public final class StillCourse {
     static final String[] SKINS={"clear","clock","dial","wind","together"};
     static final String[] MODES={"20","10","5","mixed","frozen","focus","mouse"};
-    static final String[] METHODS={"exact","still"};
+    static final String[] METHODS={"exact","still","fleck"};
     static final int[] GLYPHS={
         0b111_101_101_101_111,0b010_110_010_010_111,0b111_001_111_100_111,
         0b111_001_111_001_111,0b101_101_111_001_001,0b111_100_111_001_111,
@@ -62,9 +62,15 @@ public final class StillCourse {
     static final class Adapter implements ShiroMotion.Source {
         final CoursePace drive;
         final Still veto;
-        Adapter(CourseBrain.Net weights,Surface surface,boolean learned) {
+        Adapter(CourseBrain.Net weights,Surface surface,int mode) {
             drive=new CoursePace(weights,()->surface.now,3);
-            veto=learned?Still.load():null;
+            if(mode==0)veto=null;
+            else if(mode==1)veto=Still.load();
+            else if(mode==2)try(var source=StillCourse.class.getResourceAsStream("/shiro/fleck.bin")) {
+                if(source==null)throw new IOException("missing test model");
+                veto=new Still(new DataInputStream(new BufferedInputStream(source)));
+            } catch(IOException e) { throw new UncheckedIOException(e); }
+            else throw new IllegalArgumentException("controller mode");
         }
         @Override public void initialize() { drive.initialize(); }
         @Override public void clear() {
@@ -148,7 +154,7 @@ public final class StillCourse {
                        int method,BufferedWriter rows,DataOutputStream tape)throws IOException {
         World w=new World(new Layout(seed),true);
         Layers visual=new Layers(surface,seed,skin,tape);
-        Adapter brain=new Adapter(weights,surface,method==1);
+        Adapter brain=new Adapter(weights,surface,method);
         brain.initialize();
         Result result=drive(surface,w,brain,stream,seed,visual,null);
         brain.clear();
@@ -168,7 +174,7 @@ public final class StillCourse {
             if(args.length==4){
                 for(int s=start;s<start+count;s++) {
                     for(int k=0;k<SKINS.length;k++)for(String stream:MODES)
-                        for(int i=0;i<METHODS.length;i++)single(scene,model,s,k,stream,(i+s+k)%2,out,null);
+                        for(int i=0;i<METHODS.length;i++)single(scene,model,s,k,stream,(i+s+k)%METHODS.length,out,null);
                     out.flush();
                 }
             } else {

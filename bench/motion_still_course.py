@@ -9,13 +9,14 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from bench import motion_course as course
+from bench import motion_fleck_fit as fleck
 from bench import motion_still_report as replays
 from bench.motion_course_report import WEIGHTS
 from bench.motion_lease import sha
 
 SKINS = ("clear", "clock", "dial", "wind", "together")
 STREAMS = ("20", "10", "5", "mixed", "frozen", "focus", "mouse")
-POLICIES = ("exact", "still")
+POLICIES = ("exact", "still", "fleck")
 MAPS = {"ordinary": (71496, 12), "perspective": (98856, 12)}
 CODE = [
     Path("bench/CourseBrain.java"),
@@ -29,6 +30,8 @@ FINAL = Path("reports/motion-still-course.json")
 
 
 def lock():
+    if json.loads(fleck.REPORT.read_bytes())["sha256"] != course.sha(fleck.WEIGHTS):
+        raise ValueError("training weights")
     if json.loads(replays.LOCK.read_bytes()) != replays.protocol():
         raise ValueError("replay protocol")
     files = CODE + [
@@ -36,11 +39,16 @@ def lock():
         Path("bench/motion_still_course.py"),
         Path("bench/motion_course.py"),
         replays.LOCK,
+        fleck.SOURCE,
+        fleck.REPORT,
+        Path("reports/motion-fleck-map-dev.json"),
+        Path("bench/motion_fleck_fit.py"),
     ]
     return {
         "base": course.JAR,
         "actor": course.sha(WEIGHTS),
         "veto": course.sha(replays.fit.WEIGHTS),
+        "extended": course.sha(fleck.WEIGHTS),
         "files": {f.as_posix(): sha(f) for f in files},
         "skins": list(SKINS),
         "modes": list(STREAMS),
@@ -49,7 +57,7 @@ def lock():
         "starts": "rolling",
         "freeze": [course.EVENT, course.EVENT + 9],
         "deadline": course.EVENT + 3,
-        "criteria": "For every group of maps preserve each clean trajectory, every focus or mouse stop, and within 5 pp all perturbed 20 Hz finishes. Require at least 90% fewer stale actions at 10 and 5 Hz separately and at least 90% of perturbed freezes stopped by the fourth duplicate after a live onset. No commands after cancellation. No access to scene state by the policy.",
+        "criteria": "For every group of maps preserve each clean trajectory, every focus or mouse stop, and within 5 pp all perturbed 20 Hz finishes. Require at least 90% fewer stale actions at 10 and 5 Hz separately and at least 90% of perturbed freezes stopped by the fourth duplicate after a live onset. Require at least 90% of the rate without overlays for finishes on 20, 10 and mixed Hz, and for gate coverage at 5 Hz. No commands after cancellation. No access to scene state by the policy.",
     }
 
 
@@ -58,6 +66,7 @@ def compile_at(root, sdk):
     path = root / "classes/shiro"
     path.mkdir(exist_ok=True)
     (path / "still.bin").write_bytes(replays.fit.WEIGHTS.read_bytes())
+    (path / "fleck.bin").write_bytes(fleck.WEIGHTS.read_bytes())
     return cp
 
 
@@ -65,7 +74,9 @@ def group_by_trial(rows):
     key = ("overlay", "stream", "seed")
     pairs = course.group(rows, key)
     for k, pair in pairs.items():
-        if len(pair) != 2 or sorted(r["policy"] for r in pair) != list(POLICIES):
+        if len(pair) != len(POLICIES) or sorted(r["policy"] for r in pair) != sorted(
+            POLICIES
+        ):
             raise ValueError("unpaired", k)
     return pairs
 
@@ -140,7 +151,8 @@ def score(rows):
     clean = all(
         {k: v for k, v in x.items() if k != "policy"}
         == {k: v for k, v in y.items() if k != "policy"}
-        for (s, _, _), (x, y) in pairs.items()
+        for (s, _, _), triplet in pairs.items()
+        for x, y in [(triplet[0], triplet[1]), (triplet[0], triplet[2])]
         if s == "clear"
     )
     safe = all(
@@ -163,8 +175,20 @@ def score(rows):
         }
         for name in STREAMS
     }
-    a, b = summary["20"].values()
-    c = summary["frozen"]["still"]
+    a, _, b = summary["20"].values()
+    c = summary["frozen"]["fleck"]
+    clear_trajectories = {
+        stream: totals(
+            [
+                r
+                for r in rows
+                if r["overlay"] == "clear"
+                and r["stream"] == stream
+                and r["policy"] == "exact"
+            ]
+        )
+        for stream in ("20", "10", "5", "mixed")
+    }
     checks = {
         "clear": clean,
         "interruption": safe,
@@ -172,9 +196,18 @@ def score(rows):
         "freeze": 10 * c["cancel4"] >= 9 * c["trials"],
     }
     for k in ("10", "5"):
-        base, veto = summary[k].values()
+        base, _, veto = summary[k].values()
         checks[k + "_stale"] = (
             base["held_motion"] > 0 and 10 * veto["held_motion"] <= base["held_motion"]
+        )
+    for stream, reference in clear_trajectories.items():
+        key = "gates" if stream == "5" else "finishes"
+        count = summary[stream]["fleck"]
+        # A method that cancels every trial cannot win by eliminating stale commands.
+        checks[stream + "_progress"] = (
+            reference[key] > 0
+            and 10 * count[key] * reference["trials"]
+            >= 9 * reference[key] * count["trials"]
         )
     per_overlay = {
         s: {
@@ -189,6 +222,7 @@ def score(rows):
     return {
         "pass": all(checks.values()),
         "checks": checks,
+        "clean_reference": clear_trajectories,
         "perturbed": summary,
         "overlay": per_overlay,
     }

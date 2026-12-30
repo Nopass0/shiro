@@ -1,0 +1,59 @@
+{
+  "base": "e50a3322f4b535987f3bb0d57a48d7acecf0aaa2b035bcf83e165fa705af7261",
+  "actor": "44c212dd12b7c38d6f662c4ac871bdedea135cb57762591d76cc385b857f0f26",
+  "veto": "44ad6cbb07c6f21a3204c9fcf79a5ad6e57816e54026aea529a2167fad60ed20",
+  "extended": "09a73e7dc63807b512062811145299fd36c2226c08d6e8841e691a1751ec65bd",
+  "files": {
+    "bench/CourseBrain.java": "6fb499c516f0705b1e8e604e574e411d93b3342134fa0fe1b58360a4083bd58e",
+    "bench/CoursePace.java": "e2dd38b82243ae4f1a20bd9df7c39127c052f95c62cd280815b497c49bab4f99",
+    "integrations/motion/still/Delta.java": "29f24d29e24540a804429d369058aa4e383453579670199a4edf0239ed1a669d",
+    "integrations/motion/still/Still.java": "f5fcff3afa405299324e0f3b39d0ececc2b7a9e4901bf6f3f48d25090a766680",
+    "bench/StillCourse.java": "b37b4e6d5b25c7454d724ea0eb309a8cfc01e50341e97e9dc65ef652819f1126",
+    "bench/MotionCourse.java": "1d7aaa881123adf8f6517c6823ba562a67ebf9f001825919dfba0ce467077723",
+    "bench/motion_still_course.py": "df829feea6363f5e2ac075307640e618227a273f119dbf5c5a69f2069d9b35ff",
+    "bench/motion_course.py": "440c90c27cf25457a1e96620a8a622672728f6f5b3fd6b2f25265ca909e71762",
+    "reports/motion-still-freeze.json": "ce8668aaa5c2ea76ce5b6bb92e2016a3fd4e7bd17e5f4a25aa9e5adb435edb1b",
+    "bench/FleckPairs.java": "e640ce8c907d3ef4d9525859cf3f3eff86dfd3e309dd5a4dbbbef3cb012493fd",
+    "reports/motion-fleck-fit.json": "81f2b2a2174f01bef03a8da44dd13574079873e293c21092de47a57031df751f",
+    "reports/motion-fleck-map-dev.json": "c95e9f7b1cb5dcd7b2492ce99fc52f0320bbe89316b4b551159fe46bad480a19",
+    "bench/motion_fleck_fit.py": "3c83a003e772a1ff55fbb1a8fc19c4c9fc01fbf5a7005fc8396ae62339cf8678"
+  },
+  "skins": [
+    "clear",
+    "clock",
+    "dial",
+    "wind",
+    "together"
+  ],
+  "modes": [
+    "20",
+    "10",
+    "5",
+    "mixed",
+    "frozen",
+    "focus",
+    "mouse"
+  ],
+  "policies": [
+    "exact",
+    "still",
+    "fleck"
+  ],
+  "maps": {
+    "ordinary": [
+      71496,
+      71507
+    ],
+    "perspective": [
+      98856,
+      98867
+    ]
+  },
+  "starts": "rolling",
+  "freeze": [
+    57,
+    66
+  ],
+  "deadline": 60,
+  "criteria": "For every group of maps preserve each clean trajectory, every focus or mouse stop, and within 5 pp all perturbed 20 Hz finishes. Require at least 90% fewer stale actions at 10 and 5 Hz separately and at least 90% of perturbed freezes stopped by the fourth duplicate after a live onset. Require at least 90% of the rate without overlays for finishes on 20, 10 and mixed Hz, and for gate coverage at 5 Hz. No commands after cancellation. No access to scene state by the policy."
+}
