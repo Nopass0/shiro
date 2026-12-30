@@ -9,18 +9,21 @@ from __future__ import annotations
 
 import argparse
 import hashlib
-from contextlib import contextmanager
+import json
+import re
+from contextlib import contextmanager, nullcontext
 from pathlib import Path
 from unittest.mock import patch
 
 import numpy as np
 
 from bench import voice_groups as audit
-from bench.voice_lift_fit import anchor, bell, features, registers
+from bench.voice_challenge import canonical
 from bench.voice_quality import HOP as ANALYSIS_HOP
 from bench.voice_quality import WIN, _level, _tracks
 from bench.voice_rise_board import SIGNATURE, board
-from shira import mel_questions
+from shira import mel_lift, mel_questions
+from shira.mel_lift import anchor, bell, features, registers
 from shira.mel_links import F, curve, project, ramp
 from shira.mel_questions import segments
 from shira.vocos import HOP
@@ -140,9 +143,50 @@ def measurements(y, centres):
     return out
 
 
+def live_board():
+    """Check each question against individual clauses from all cl15 takes."""
+    from bench.voice_flow_questions_board import SIGNATURE as expected
+    from bench.voice_flow_questions_board import board as fresh
+
+    prompts = list(fresh())
+
+    def questions(text):
+        return {canonical(s) for s in re.findall(r"[^.!?]+\?", text)}
+
+    pending = set().union(*(questions(t) for _, _, t, _ in prompts))
+    if any(pending.intersection(questions(t)) for _, _, t, _ in board()):
+        raise ValueError("reused exploratory question")
+    root = audit.ROOT
+    hashes = json.loads((root / "cl15/report.json").read_text(encoding="utf8"))[
+        "shards"
+    ]
+    seen = set()
+    for name in hashes:
+        # audit.run verifies each digest even when resuming a run.
+        with np.load(root / name, allow_pickle=False) as f:
+            meta = json.loads(f["manifest"].tobytes())
+        for item in meta["examples"]:
+            seen.update(questions(item["stress"]))
+    if not pending.isdisjoint(seen):
+        raise ValueError("reused cl15 question clause")
+    return (
+        prompts,
+        expected,
+        {"question_clauses": len(pending), "checked_clauses": len(seen)},
+    )
+
+
 def run(a):
-    with np.load(a.weights, allow_pickle=False) as f:
-        weights = f["biased"]
+    if a.live:
+        prompts, expected, metadata = live_board()
+        modes = dict.fromkeys(("plain", "colour", "live"), MODES["plain"])
+        pairs = (("plain", "colour"), ("plain", "live"), ("colour", "live"))
+        weights = mel_lift.WEIGHTS
+    else:
+        with np.load(a.weights, allow_pickle=False) as f:
+            weights = f["biased"]
+        prompts, expected, metadata = list(board()), SIGNATURE, {}
+        modes, pairs = MODES, PAIRS
     if (
         weights.shape != (64, 2)
         or weights.dtype != np.float32
@@ -150,7 +194,6 @@ def run(a):
     ):
         raise ValueError("invalid question profile")
     digest = hashlib.sha256(weights.tobytes()).hexdigest()
-    prompts = list(board())
     render = audit.render
     report = audit.report
     mode = "plain"
@@ -158,17 +201,28 @@ def run(a):
     @contextmanager
     def scope(voice, trial_mode):
         nonlocal mode
+
+        def identity(dialogue, q, shift, level, cond, prior, **kwargs):
+            return cond, prior
+
+        colour = trial_mode == "colour"
+        control = (
+            patch.object(mel_lift, "project", identity) if colour else nullcontext()
+        )
+        voice.lift = a.live
         mode = trial_mode
         try:
-            yield
+            with control:
+                yield
         finally:
+            voice.lift = False
             mode = "plain"
 
     def traced(voice, group, style, text, rate):
         centres = []
 
         def apply(*args):
-            return trial(*args, mode, weights, centres)
+            return trial(*args, "plain" if a.live else mode, weights, centres)
 
         with patch.object(mel_questions, "adjust", apply):
             y, info = render(voice, group, style, text, rate)
@@ -182,6 +236,8 @@ def run(a):
                 base = rows["plain"][i]
                 if group == "other" and row["hash"] != base["hash"]:
                     raise ValueError("negative control changed")
+                if a.live and group == "wh" and row["hash"] != base["hash"]:
+                    raise ValueError("non-polar question changed")
                 if (
                     row["centres"] != base["centres"]
                     or row["duration"] != base["duration"]
@@ -225,13 +281,15 @@ def run(a):
                         "high_95",
                     ],
                     **{
-                        right: audit.interval(
+                        right
+                        if left == "plain"
+                        else left + "_to_" + right: audit.interval(
                             *(
                                 [rows[m][i]["heard"][key] for i in valid]
                                 for m in (left, right)
                             )
                         )
-                        for left, right in PAIRS
+                        for left, right in pairs
                     },
                 }
             result["focus"][k] = scores
@@ -241,13 +299,13 @@ def run(a):
         audit.run(
             a,
             prompts=prompts,
-            expected=SIGNATURE,
-            modes=MODES,
-            pairs=PAIRS,
+            expected=expected,
+            modes=modes,
+            pairs=pairs,
             scope=scope,
             tint=True,
             contacts=True,
-            fingerprint={"lift": list(MODES), "weights": digest},
+            fingerprint={"lift": list(modes), "weights": digest, **metadata},
         )
 
 
@@ -256,11 +314,18 @@ def main():
     p.add_argument("--base", type=Path, default=Path(".local/models"))
     p.add_argument("--asr", type=Path, default=Path(".local/models"))
     p.add_argument("--work", type=Path, required=True)
-    p.add_argument("--weights", type=Path, required=True)
-    p.add_argument("--out", type=Path, default=Path("reports/voice_lift.json"))
+    mode = p.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--weights", type=Path)
+    mode.add_argument("--live", action="store_true")
+    p.add_argument("--out", type=Path)
     p.add_argument("--resume", type=int, default=0)
     p.add_argument("--audio", action="store_true")
-    run(p.parse_args())
+    a = p.parse_args()
+    if a.out is None:
+        a.out = Path(
+            "reports/voice_lift_live.json" if a.live else "reports/voice_lift.json"
+        )
+    run(a)
 
 
 if __name__ == "__main__":

@@ -8,6 +8,7 @@ all features before denoising, without waiting for the next audio buffer.
 from __future__ import annotations
 
 import re
+from functools import lru_cache
 
 import numpy as np
 
@@ -225,12 +226,29 @@ def ramp(t):
     return x * x * (3.0 - 2.0 * x)
 
 
+@lru_cache(maxsize=24)
+def _kernel(half):
+    points = np.arange(-half, half + 1, dtype="f") / half
+    shape = (1 - points * points) ** 2
+    shape.setflags(write=False)
+    return shape
+
+
+def _extend(x, half):
+    # 1-D edge replication. Avoid two generic np.pad calls per prosody
+    # feature. The buffer belongs to this request alone.
+    out = np.empty(len(x) + 2 * half, dtype=x.dtype)
+    out[:half] = x[0]
+    out[-half:] = x[-1]
+    out[half:-half] = x
+    return out
+
+
 def curve(values, w, half):
     """Compact support biweight mean. Empty regions cannot emit sound."""
-    points = np.arange(-half, half + 1, dtype="f") / half
-    kernel = (1 - points * points) ** 2
-    z = np.convolve(np.pad(w, half, mode="edge"), kernel, "valid")
-    y = np.convolve(np.pad(values * w, half, mode="edge"), kernel, "valid")
+    kernel = _kernel(half)
+    z = np.convolve(_extend(w, half), kernel, "valid")
+    y = np.convolve(_extend(values * w, half), kernel, "valid")
     return y / np.maximum(0.01, z)
 
 

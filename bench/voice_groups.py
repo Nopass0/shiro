@@ -308,6 +308,7 @@ def run(
         cadence=False,
         tint=tint,
         contacts=contacts,
+        lift=False,
         groups=False,
         entry=False,
         bridge=False,

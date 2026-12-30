@@ -15,6 +15,7 @@ from . import (
     mel_emphasis,
     mel_final,
     mel_groups,
+    mel_lift,
     mel_links,
     mel_numbers,
     mel_pacing,
@@ -477,6 +478,21 @@ class StreamingSynth(Synth):
                 cond, prior = mel_questions.adjust(
                     style, plain, hints, spans, cond, prior, dialogue
                 )
+                if (
+                    self.settings.get("lift")
+                    and tint is not None
+                    and cue is None
+                    and number is None
+                    and links is None
+                    and not following
+                    and not self.settings.get("entering")
+                    and not self.settings.get("final_clock")
+                ):
+                    if stop():
+                        return None
+                    cond, prior = mel_lift.adjust(
+                        style, plain, hints, spans, cond, prior, dialogue, tint
+                    )
             if packet:
                 cond, prior = mel_packet.apply(
                     dialogue,

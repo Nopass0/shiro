@@ -1,0 +1,41 @@
+{
+  "signature": "2e52c68c4675645875761daec91b8315f580d0de163e63974b25c65d4ba02d26",
+  "weights": "5bd6760138954050d2919172eaf830050a35dd4eeca8dd0301a18f6317b6f54e",
+  "source": "44069a7bec1383d13f0e3549b41d104f5b9a0f48f3d1a4f0a5e70b922e5196a5",
+  "repeats": 5,
+  "threads": 1,
+  "clock": "process_time_ns",
+  "unit": "ms",
+  "warmup": 120,
+  "active": 77,
+  "operation": "mel_lift.adjust, including the conditional resonance correction",
+  "conditions": {
+    "changed": {
+      "n": 385,
+      "p25": 3.3117,
+      "p50": 3.8265,
+      "p75": 6.2805,
+      "p95": 15.9558,
+      "p99": 33.5019,
+      "mean": 6.5132
+    },
+    "unchanged": {
+      "n": 95,
+      "p25": 0.2748,
+      "p50": 0.3187,
+      "p75": 0.3673,
+      "p95": 1.0039,
+      "p99": 3.0147,
+      "mean": 0.4663
+    },
+    "all_called": {
+      "n": 480,
+      "p25": 3.0199,
+      "p50": 3.5002,
+      "p75": 5.2812,
+      "p95": 15.007,
+      "p99": 32.0416,
+      "mean": 5.3164
+    }
+  }
+}
