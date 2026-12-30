@@ -1,0 +1,461 @@
+{
+  "cache": "56d00e7d9bc7869921a2701eefd03ab91e79ec888e1c939fffb234d2f42807c0",
+  "solved": null,
+  "weights": "318856fb784e74e9e10733e358e590bc2ee848bb80692fa2774ece7afa12d8c1",
+  "coefficients": 952,
+  "shape": [
+    34,
+    4,
+    7
+  ],
+  "source": "44069a7bec1383d13f0e3549b41d104f5b9a0f48f3d1a4f0a5e70b922e5196a5",
+  "band_centres": [
+    70.0,
+    280.0,
+    750.0,
+    1480.0,
+    2560.0,
+    4510.0,
+    8200.0
+  ],
+  "available": {
+    "train": 4400,
+    "valid": 736
+  },
+  "window_frames": 60,
+  "scope": "Separate cl15 splits, free duration, aligned acoustic release in synthetic training sources. Gain is scored analytically before interpolation to 100 bands. Neither PCM nor an ASR score.",
+  "validation": {
+    "train": {
+      "items": 1555,
+      "original": {
+        "band_mae_db": 5.9575,
+        "bias_db": [
+          -1.6114,
+          0.6402,
+          1.7215,
+          2.0616,
+          3.2152,
+          4.6214,
+          3.823
+        ],
+        "average_signed_db": 1.7619,
+        "per_band_mae_db": [
+          4.8103,
+          5.1438,
+          6.9805,
+          5.8617,
+          6.0757,
+          6.9693,
+          5.8612
+        ],
+        "per_utterance_gain_pct": 0.0
+      },
+      "soft": {
+        "band_mae_db": 5.3218,
+        "bias_db": [
+          -1.2621,
+          0.4582,
+          0.8302,
+          0.9591,
+          1.5798,
+          2.3105,
+          1.7792
+        ],
+        "average_signed_db": 0.7426,
+        "per_band_mae_db": [
+          4.7048,
+          4.9785,
+          6.4783,
+          5.3349,
+          5.2172,
+          5.7112,
+          4.8279
+        ],
+        "per_utterance_gain_pct": 84.44
+      },
+      "full": {
+        "band_mae_db": 5.1879,
+        "bias_db": [
+          -1.2577,
+          0.3118,
+          0.4165,
+          0.3491,
+          0.7083,
+          1.3252,
+          1.0053
+        ],
+        "average_signed_db": 0.2493,
+        "per_band_mae_db": [
+          4.7062,
+          4.9401,
+          6.362,
+          5.2086,
+          4.9948,
+          5.4464,
+          4.6569
+        ],
+        "per_utterance_gain_pct": 80.58
+      }
+    },
+    "valid": {
+      "items": 259,
+      "original": {
+        "band_mae_db": 6.2592,
+        "bias_db": [
+          -2.0889,
+          0.9504,
+          2.0872,
+          1.9773,
+          2.9885,
+          4.8954,
+          4.118
+        ],
+        "average_signed_db": 2.0893,
+        "per_band_mae_db": [
+          5.2861,
+          5.5561,
+          7.2384,
+          5.7817,
+          6.2906,
+          7.3499,
+          6.3115
+        ],
+        "per_utterance_gain_pct": 0.0
+      },
+      "soft": {
+        "band_mae_db": 5.686,
+        "bias_db": [
+          -1.8401,
+          0.631,
+          1.357,
+          1.0331,
+          1.6522,
+          2.8255,
+          2.156
+        ],
+        "average_signed_db": 1.1339,
+        "per_band_mae_db": [
+          5.1602,
+          5.3652,
+          6.7969,
+          5.367,
+          5.5952,
+          6.1863,
+          5.3313
+        ],
+        "per_utterance_gain_pct": 82.24
+      },
+      "full": {
+        "band_mae_db": 5.5582,
+        "bias_db": [
+          -1.8327,
+          0.4475,
+          1.0098,
+          0.5746,
+          0.982,
+          1.9039,
+          1.367
+        ],
+        "average_signed_db": 0.6693,
+        "per_band_mae_db": [
+          5.1602,
+          5.3075,
+          6.6677,
+          5.2554,
+          5.4198,
+          5.9451,
+          5.1516
+        ],
+        "per_utterance_gain_pct": 77.61
+      }
+    },
+    "new_ending": {
+      "items": 92,
+      "original": {
+        "band_mae_db": 6.0621,
+        "bias_db": [
+          -1.5392,
+          -0.2891,
+          1.5701,
+          1.9212,
+          2.4958,
+          4.1004,
+          3.3241
+        ],
+        "average_signed_db": 1.4888,
+        "per_band_mae_db": [
+          5.0035,
+          5.2332,
+          7.0475,
+          5.4244,
+          6.1131,
+          7.2953,
+          6.3177
+        ],
+        "per_utterance_gain_pct": 0.0
+      },
+      "soft": {
+        "band_mae_db": 5.5474,
+        "bias_db": [
+          -1.0596,
+          -0.2628,
+          1.1529,
+          0.9985,
+          1.4232,
+          1.9891,
+          1.6752
+        ],
+        "average_signed_db": 0.6352,
+        "per_band_mae_db": [
+          4.881,
+          5.0957,
+          6.5473,
+          4.9649,
+          5.5149,
+          6.2575,
+          5.5703
+        ],
+        "per_utterance_gain_pct": 78.26
+      },
+      "full": {
+        "band_mae_db": 5.4183,
+        "bias_db": [
+          -1.0633,
+          -0.3963,
+          0.7687,
+          0.4932,
+          0.7487,
+          1.0213,
+          0.9024
+        ],
+        "average_signed_db": 0.1787,
+        "per_band_mae_db": [
+          4.8764,
+          5.0684,
+          6.397,
+          4.8183,
+          5.3389,
+          6.0196,
+          5.4094
+        ],
+        "per_utterance_gain_pct": 72.83
+      }
+    },
+    "pair": {
+      "items": 51,
+      "original": {
+        "band_mae_db": 6.1397,
+        "bias_db": [
+          -2.5423,
+          1.1652,
+          3.8822,
+          2.4552,
+          3.415,
+          5.5826,
+          5.441
+        ],
+        "average_signed_db": 3.1894,
+        "per_band_mae_db": [
+          5.5709,
+          3.9855,
+          7.0746,
+          5.7187,
+          6.375,
+          7.499,
+          6.754
+        ],
+        "per_utterance_gain_pct": 0.0
+      },
+      "soft": {
+        "band_mae_db": 5.309,
+        "bias_db": [
+          -2.2669,
+          0.5259,
+          2.417,
+          1.0973,
+          1.662,
+          3.3139,
+          2.7117
+        ],
+        "average_signed_db": 1.8509,
+        "per_band_mae_db": [
+          5.4344,
+          3.6727,
+          6.2954,
+          5.2818,
+          5.4707,
+          5.9175,
+          5.0903
+        ],
+        "per_utterance_gain_pct": 82.35
+      },
+      "full": {
+        "band_mae_db": 5.1349,
+        "bias_db": [
+          -2.2495,
+          0.1745,
+          1.8682,
+          0.5725,
+          0.8891,
+          2.2044,
+          2.0632
+        ],
+        "average_signed_db": 1.2465,
+        "per_band_mae_db": [
+          5.4391,
+          3.58,
+          6.0799,
+          5.188,
+          5.228,
+          5.5978,
+          4.8319
+        ],
+        "per_utterance_gain_pct": 76.47
+      }
+    },
+    "vowel": {
+      "items": 198,
+      "original": {
+        "band_mae_db": 6.3201,
+        "bias_db": [
+          -1.7819,
+          0.9554,
+          1.6554,
+          1.9091,
+          2.9673,
+          4.8091,
+          3.891
+        ],
+        "average_signed_db": 1.8745,
+        "per_band_mae_db": [
+          5.1431,
+          6.0053,
+          7.3524,
+          5.8068,
+          6.2631,
+          7.398,
+          6.2717
+        ],
+        "per_utterance_gain_pct": 0.0
+      },
+      "soft": {
+        "band_mae_db": 5.8018,
+        "bias_db": [
+          -1.5755,
+          0.7355,
+          1.1045,
+          1.0534,
+          1.6901,
+          2.7964,
+          2.08
+        ],
+        "average_signed_db": 1.0052,
+        "per_band_mae_db": [
+          5.0291,
+          5.8429,
+          6.9885,
+          5.3947,
+          5.6125,
+          6.3119,
+          5.4332
+        ],
+        "per_utterance_gain_pct": 82.32
+      },
+      "full": {
+        "band_mae_db": 5.6826,
+        "bias_db": [
+          -1.5713,
+          0.6189,
+          0.7414,
+          0.6107,
+          1.0324,
+          1.8663,
+          1.307
+        ],
+        "average_signed_db": 0.5738,
+        "per_band_mae_db": [
+          5.0278,
+          5.791,
+          6.8805,
+          5.2785,
+          5.4501,
+          6.0845,
+          5.2654
+        ],
+        "per_utterance_gain_pct": 77.78
+      }
+    },
+    "stop": {
+      "items": 10,
+      "original": {
+        "band_mae_db": 5.664,
+        "bias_db": [
+          -5.056,
+          -0.7157,
+          -0.0643,
+          0.7457,
+          1.6402,
+          2.4979,
+          1.8028
+        ],
+        "average_signed_db": 0.732,
+        "per_band_mae_db": [
+          6.665,
+          4.6724,
+          5.8187,
+          5.6072,
+          6.406,
+          5.6374,
+          4.8416
+        ],
+        "per_utterance_gain_pct": 0.0
+      },
+      "soft": {
+        "band_mae_db": 5.3158,
+        "bias_db": [
+          -4.4935,
+          -0.8025,
+          0.0223,
+          0.0606,
+          0.2953,
+          1.347,
+          0.7712
+        ],
+        "average_signed_db": 0.0238,
+        "per_band_mae_db": [
+          6.3579,
+          4.5383,
+          5.5617,
+          5.2524,
+          5.8861,
+          5.0706,
+          4.5439
+        ],
+        "per_utterance_gain_pct": 80.0
+      },
+      "full": {
+        "band_mae_db": 5.254,
+        "bias_db": [
+          -4.4935,
+          -1.0254,
+          -0.1714,
+          -0.1518,
+          -0.4194,
+          0.4511,
+          0.5585
+        ],
+        "average_signed_db": -0.3829,
+        "per_band_mae_db": [
+          6.3583,
+          4.5454,
+          5.4517,
+          5.1408,
+          5.7963,
+          4.9577,
+          4.528
+        ],
+        "per_utterance_gain_pct": 80.0
+      }
+    }
+  }
+}

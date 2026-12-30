@@ -2444,3 +2444,45 @@ python -m bench.voice_same --base "$BASE" --asr "$ASR" --origin "$STUDIO" --work
 python -m bench.voice_req_eval --base "$BASE" --asr "$ASR" --work "$WORK/request" --audio
 python -m bench.voice_req_live --base "$BASE" --work "$WORK/request"
 ~~~
+## Спектральная коррекция без увеличения времени
+
+В ещё одном опыте на окончаниях обучены две матрицы по 952 коэффициента.
+Одна предсказывает ошибку энергии в семи полосах до денойзинга,
+вторая учитывает ещё и изменение спектра за четыре шага генерации.
+Оба прогноза встраиваются в мел-спектр до этих шагов. Расчёт использует
+34 признака слова и звучания, четыре временных узла и пять шагов
+взвешенной регрессии с квадратичной регуляризацией. Граница для смены
+веса ошибки составляет 3,5 дБ.
+
+Из 5136 реплик с доступным окном в 60 кадров отобраны устойчивые
+озвученные окончания. Энергетические границы эталона и прогноза
+должны лежать не дальше семи кадров друг от друга. Для варианта
+с денойзингом дополнительно проверяется отклонение на четыре кадра
+между двумя расчётами. Число прошедших проверку реплик отличается,
+поэтому напрямую сравнивать две строки по ошибке нельзя.
+
+| Цель | Обучение | Проверка | Средняя абсолютная ошибка по полосам, дБ | Ошибка на новых последних словах, дБ |
+|---|---:|---:|---:|---:|
+| [До денойзинга](../reports/voice_sustain_prior.json) | 1555 | 259 | 6,26 → 5,56 | 6,06 → 5,42 на 92 примерах |
+| [После денойзинга](../reports/voice_sustain_fit.json) | 1502 | 246 | 6,27 → 5,63 | 6,27 → 5,65 на 87 примерах |
+
+Оценка выше сделана до интерполяции полос на 100 частот. В готовом
+звуке проверяли уменьшенную коррекцию и вариант с небольшим
+растяжением до 1,3 кадра внутри того же окна, с плавным спадом уровня.
+На тех же 112 фразах, что в предыдущих опытах с окончаниями,
+поменялись 59 записей. Во всех вариантах число отсчётов осталось тем же.
+T-One в двух позициях на 636 словах дал 84 ошибки для исходного
+звучания, [81 и 82](../reports/voice_sustain_prior_eval.json) для
+первой матрицы, [84 и 83](../reports/voice_sustain_eval.json) для второй.
+У каждого сравнения парный 95%-й интервал разницы содержит ноль.
+Улучшение по спектру пока не подтверждает более ясную дикцию.
+Пользовательская сборка работает без обеих матриц.
+
+~~~sh
+python -m bench.voice_sustain_data --base "$BASE" --cache "$WORK/sustain.npz"
+python -m bench.voice_sustain_data --base "$BASE" --cache "$WORK/sustain.npz" --flow "$WORK/sustain-solved.npz"
+python -m bench.voice_sustain_fit --cache "$WORK/sustain.npz" --weights "$WORK/sustain-p.npz" --out reports/voice_sustain_prior.json
+python -m bench.voice_sustain_eval --base "$BASE" --asr "$ASR" --fit reports/voice_sustain_prior.json --weights "$WORK/sustain-p.npz" --out reports/voice_sustain_prior_eval.json --work "$WORK/sustain-p-audit"
+python -m bench.voice_sustain_fit --cache "$WORK/sustain.npz" --flow "$WORK/sustain-solved.npz" --weights "$WORK/sustain-d.npz" --out reports/voice_sustain_fit.json
+python -m bench.voice_sustain_eval --base "$BASE" --asr "$ASR" --fit reports/voice_sustain_fit.json --weights "$WORK/sustain-d.npz" --out reports/voice_sustain_eval.json --work "$WORK/sustain-d-audit"
+~~~
