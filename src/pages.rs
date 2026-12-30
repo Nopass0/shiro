@@ -764,6 +764,20 @@ impl App {
                 }
             });
         }
+        if self.root.join(cues::PRISM).is_file() {
+            card(PANEL, 14).show(ui, |ui| {
+                ui.set_min_width(ui.available_width());
+                ui.label(title("Призма", 16., INK));
+                ui.label(text(
+                    "Сравни два заезда Ши́ро при 5 кадрах в секунду. F2 покажет удачный маршрут, F3 — пропуск ворот, F4 — сбой камеры. Пробел запускает заезд.",
+                    13.,
+                    MUTE,
+                ));
+                if key(ui, "Сравнить заезды", false) {
+                    self.prism_app();
+                }
+            });
+        }
         if self.root.join("ShiroNeedle.exe").is_file() {
             card(PANEL, 14).show(ui, |ui| {
                 ui.set_min_width(ui.available_width());

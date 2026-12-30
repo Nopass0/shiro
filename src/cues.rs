@@ -113,24 +113,35 @@ pub fn display(
 }
 
 pub(super) const CHASE: &str = "practice/ShiroChase/ShiroChase.exe";
-const CHASE_SHA: &str = "c2135cdfecd63c26407393f8e74813263d04db473ca19ed2a2efe8ce040c5be9";
+const CHASE_SHA: &str = "0e59d1905f3e8a76daeeecba522c1b93f7b165d6378446392f43886da19dd429";
 
-fn chase_command(root: &std::path::Path) -> std::io::Result<std::process::Command> {
+pub(super) const PRISM: &str = "practice/ShiroPrism/ShiroPrism.exe";
+const PRISM_SHA: &str = "84357383c35e8aabe674931f0e13f88e1b7e5376152464670deca1e1df7ae366";
+
+fn course_command(root: &std::path::Path, course: &str) -> std::io::Result<std::process::Command> {
     use sha2::{Digest, Sha256};
     use std::io::Read;
 
-    // Only the bundled binary can be started. Do not pass a seed, a practice
-    // mode, a user string or diagnostics flags to this independent window.
-    let path = root.join(CHASE);
+    // Both programs have an application-only canvas test. Never forward a
+    // diagnostic flag, user label or seed from the main Shiro window.
+    let digest = match course {
+        CHASE => CHASE_SHA,
+        PRISM => PRISM_SHA,
+        _ => return Err(std::io::Error::other("unknown exercise")),
+    };
+    let path = root.join(course);
+    if !path.symlink_metadata()?.is_file() {
+        return Err(std::io::Error::other("expected a regular exercise file"));
+    }
     let mut data = Vec::new();
     std::fs::File::open(&path)?
-        .take(1 << 20)
+        .take((1 << 20) + 1)
         .read_to_end(&mut data)?;
-    if crate::local::sha256_hex(Sha256::digest(data).into()) != CHASE_SHA {
-        return Err(std::io::Error::other("unexpected ShiroChase.exe"));
+    if data.len() > 1 << 20 || crate::local::sha256_hex(Sha256::digest(data).into()) != digest {
+        return Err(std::io::Error::other("unexpected exercise binary"));
     }
     let mut cmd = std::process::Command::new(&path);
-    cmd.current_dir(root.join("practice/ShiroChase"));
+    cmd.current_dir(path.parent().unwrap());
     Ok(cmd)
 }
 
@@ -210,7 +221,7 @@ impl App {
     }
 
     pub fn chase_app(&mut self) {
-        let Ok(cmd) = chase_command(&self.root) else {
+        let Ok(cmd) = course_command(&self.root, CHASE) else {
             self.state.warning =
                 "Не удалось проверить «Маяки». Распакуй исходный архив заново.".into();
             return;
@@ -220,6 +231,22 @@ impl App {
         self.state.pix = false;
         self.state.warning.clear();
         self.open_practice(cmd, "В окне «Маяки» нажми пробел и выбери цель цифрой 1–6.");
+    }
+
+    pub fn prism_app(&mut self) {
+        let Ok(cmd) = course_command(&self.root, PRISM) else {
+            self.state.warning =
+                "Не удалось проверить «Призму». Распакуй исходный архив заново.".into();
+            return;
+        };
+        self.stop();
+        self.state.target = None;
+        self.state.pix = false;
+        self.state.warning.clear();
+        self.open_practice(
+            cmd,
+            "В окне «Призма» нажми пробел. Enter покажет один шаг, Esc остановит заезд.",
+        );
     }
 
     fn open_practice(&mut self, mut cmd: std::process::Command, status: &str) {
@@ -248,11 +275,19 @@ mod tests {
     fn chase_requires_the_reviewed_binary() {
         let root = std::env::temp_dir().join(format!("shiro-chase-{}", std::process::id()));
         std::fs::create_dir(&root).unwrap();
+        assert!(course_command(&root, "unknown.exe").is_err());
+        let prism = root.join(PRISM);
+        std::fs::create_dir_all(prism.parent().unwrap()).unwrap();
+        assert!(course_command(&root, PRISM).is_err());
+        std::fs::write(&prism, b"MZ replacement").unwrap();
+        assert!(course_command(&root, PRISM).is_err());
+        std::fs::remove_file(&prism).unwrap();
+        std::fs::remove_dir(prism.parent().unwrap()).unwrap();
         let exe = root.join(CHASE);
         std::fs::create_dir_all(exe.parent().unwrap()).unwrap();
-        assert!(chase_command(&root).is_err());
+        assert!(course_command(&root, CHASE).is_err());
         std::fs::write(&exe, b"MZ replacement").unwrap();
-        assert!(chase_command(&root).is_err());
+        assert!(course_command(&root, CHASE).is_err());
         std::fs::remove_file(exe).unwrap();
         std::fs::remove_dir(root.join("practice/ShiroChase")).unwrap();
         std::fs::remove_dir(root.join("practice")).unwrap();
@@ -263,12 +298,25 @@ mod tests {
     #[ignore = "requires the extracted Shiro Chase payload under practice/"]
     fn bundled_chase_opens_without_diagnostic_arguments() {
         let root = PathBuf::from(std::env::var_os("SHIRO_TEST_ROOT").unwrap());
-        let cmd = chase_command(&root).unwrap();
+        let cmd = course_command(&root, CHASE).unwrap();
         assert_eq!(cmd.get_program(), root.join(CHASE));
         assert_eq!(cmd.get_args().count(), 0);
         assert_eq!(
             cmd.get_current_dir().unwrap(),
             root.join("practice/ShiroChase")
+        );
+    }
+
+    #[test]
+    #[ignore = "requires the extracted Shiro Prism payload under practice/"]
+    fn bundled_prism_opens_without_diagnostic_arguments() {
+        let root = PathBuf::from(std::env::var_os("SHIRO_TEST_ROOT").unwrap());
+        let cmd = course_command(&root, PRISM).unwrap();
+        assert_eq!(cmd.get_program(), root.join(PRISM));
+        assert_eq!(cmd.get_args().count(), 0);
+        assert_eq!(
+            cmd.get_current_dir().unwrap(),
+            root.join("practice/ShiroPrism")
         );
     }
 

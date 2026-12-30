@@ -1,0 +1,90 @@
+{
+  "workflow_run": 52838373035,
+  "job": 163565406467,
+  "artifact": 18276734748,
+  "runner": {
+    "commit": "1dcc6a1139e62716b7560d0f741f16fa8a873c25",
+    "rust": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+    "target": "x86_64-pc-windows-msvc",
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "logical_processors": 4,
+    "os": "Microsoft Windows Server 2025 Datacenter",
+    "version": "10.0.26100",
+    "arch": "64-bit"
+  },
+  "win32": {
+    "steps": 380,
+    "late": 0,
+    "timer": "waitable_high",
+    "mean_pair_us": 316,
+    "max_pair_us": 3109,
+    "p50_interval_us": 49963,
+    "p95_interval_us": 50368,
+    "max_interval_us": 54970,
+    "halt_tick": 60,
+    "restart_on_return": false
+  },
+  "win32_png_sha256": {
+    "prism-0.png": "a5bd12e5b7c95e254fda52f93e3897203b3fecc4b5d989a6bd39ad0d15b30b3c",
+    "prism-1.png": "c819770e219a3411454adb6187c0a2b2d13dc883c3942c0f7758f05724624270",
+    "prism-2.png": "bf654fac1637ec9e2cc14952cab85868769f08aaaefcc326169febd826ca18ff",
+    "prism-jump.png": "261ffb882426f6a5cd98a6fcddef4c2bf6002288b386bd52e868f4a2e7293e55",
+    "prism-halt.png": "c587ba5137aa659a1e6354a04cd9f1bd99eb968e79ff1ee3d4f84698512a9756"
+  },
+  "release": {
+    "sha256": "49199528cb88eabccc585cc89504884bc0b4fbbecec30c1d85f3f3adb5ca961f",
+    "exe_sha256": "84357383c35e8aabe674931f0e13f88e1b7e5376152464670deca1e1df7ae366",
+    "host": "Linux + Wine, AMD64 GNU-LLVM. Concurrent workload, self-test only.",
+    "wine": {
+      "steps": 380,
+      "late": 13,
+      "timer": "waitable_high",
+      "mean_pair_us": 1201,
+      "max_pair_us": 24072,
+      "p50_interval_us": 49995,
+      "p95_interval_us": 53282,
+      "max_interval_us": 703691,
+      "halt_tick": 60,
+      "restart_on_return": false
+    }
+  },
+  "difference_against_wine": {
+    "unobstructed_region_per_view": [
+      576,
+      278
+    ],
+    "left_right_different_pixels": {
+      "0": [
+        0,
+        14237
+      ],
+      "1": [
+        14728,
+        13791
+      ],
+      "2": [
+        8275,
+        8275
+      ],
+      "jump": [
+        5160,
+        8417
+      ],
+      "halt": [
+        8486,
+        8486
+      ]
+    },
+    "sample_centres": {
+      "source_crop": [
+        0,
+        11,
+        128,
+        72
+      ],
+      "method": "Image origin (38,199) or (665,199), plus floor(4.5 * source coordinate + 2). Avoid caption.",
+      "samples": 78080,
+      "rgb_differences": 0
+    }
+  }
+}

@@ -759,25 +759,29 @@ def test_needle_and_runtime_plugins_are_limited_to_reviewed_inputs(project):
         pack.build(Path("bad"), **project)
 
 
-def test_chase_optional_locked_archive(project, monkeypatch):
+@pytest.mark.parametrize("key", ["chase", "prism"])
+def test_practice_optional_locked_archive(project, monkeypatch, key):
+    stem = "Shiro" + key.title()
+    pin = key.upper() + "_SHA"
+    flag = "--" + key
     ordinary = Path("ordinary")
     pack.build(ordinary, lite=True, **project)
-    assert not (ordinary / "practice/ShiroChase").exists()
-    assert not json.loads((ordinary / pack.INPUTS).read_text())["chase"]
-    assert "ShiroChase" not in (ordinary / "NOTICE.txt").read_text("utf8")
+    assert not (ordinary / "practice" / stem).exists()
+    assert not json.loads((ordinary / pack.INPUTS).read_text())[key]
+    assert stem not in (ordinary / "NOTICE.txt").read_text("utf8")
 
     sources = {
-        "ShiroChase/ShiroChase.exe": Path("gui.exe").read_bytes(),
-        "ShiroChase/START.txt": b"checked instructions",
-        "ShiroChase/CHECKSUMS.txt": b"inner checksums",
-        "ShiroChase/notices/LLVM-LICENSE.txt": b"license",
+        f"{stem}/{stem}.exe": Path("gui.exe").read_bytes(),
+        f"{stem}/START.txt": b"checked instructions",
+        f"{stem}/CHECKSUMS.txt": b"inner checksums",
+        f"{stem}/notices/LLVM-LICENSE.txt": b"license",
         "other.exe": b"private",
     }
     arc = bundle("runs/sample.zip", sources)
     put("runs/private.txt", b"private")
     with pytest.raises(ValueError, match="SHA-256 mismatch"):
-        pack.build(Path("bad"), chase=arc, **project)
-    monkeypatch.setattr(pack, "CHASE_SHA", pack.digest(arc))
+        pack.build(Path("bad"), **{key: arc}, **project)
+    monkeypatch.setattr(pack, pin, pack.digest(arc))
     out = Path("demo")
     pack.main(
         [
@@ -787,28 +791,30 @@ def test_chase_optional_locked_archive(project, monkeypatch):
             "wheels",
             "--exe",
             "gui.exe",
-            "--chase",
+            flag,
             str(arc),
             "--lite",
         ]
     )
     assert pack.verify(out)
     for name, data in sources.items():
-        if name.startswith("ShiroChase/"):
+        if name.startswith(f"{stem}/"):
             assert (out / "practice" / name).read_bytes() == data
     assert all((out / n).read_bytes() != b"private" for n in pack.inventory(out))
-    assert "ShiroChase.exe" in (out / "NOTICE.txt").read_text("utf8")
+    assert stem + ".exe" in (out / "NOTICE.txt").read_text("utf8")
+    if key == "prism":
+        assert "PrismarineJS" in (out / "NOTICE.txt").read_text("utf8")
     meta = json.loads((out / pack.INPUTS).read_text())
-    assert meta["chase"] and not meta["needle"] and not meta["blocks"]
-    assert meta["inputs_sha256"]["ShiroChase.zip"] == pack.digest(arc)
+    assert meta[key] and not meta["needle"] and not meta["blocks"]
+    assert meta["inputs_sha256"][stem + ".zip"] == pack.digest(arc)
     with pytest.raises(SystemExit):
-        pack.main(["--verify", str(out), "--chase", str(arc)])
+        pack.main(["--verify", str(out), flag, str(arc)])
     with pytest.raises(SystemExit):
-        pack.main(["--add-nano", str(out), "--nano", "nano", "--chase", str(arc)])
-    bad = bundle("runs/bad.zip", {"ShiroChase/ShiroChase.exe": b"bad"})
-    monkeypatch.setattr(pack, "CHASE_SHA", pack.digest(bad))
+        pack.main(["--add-nano", str(out), "--nano", "nano", flag, str(arc)])
+    bad = bundle("runs/bad.zip", {f"{stem}/{stem}.exe": b"bad"})
+    monkeypatch.setattr(pack, pin, pack.digest(bad))
     with pytest.raises(ValueError, match="PE32"):
-        pack.build(Path("bad"), chase=bad, **project)
+        pack.build(Path("bad"), **{key: bad}, **project)
 
 
 def test_arc_runtime_and_verified_notice_only(project, monkeypatch):

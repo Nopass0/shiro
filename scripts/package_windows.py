@@ -207,6 +207,7 @@ NANO_TABLES = {
     "suffix.npy",
     "ref.npy",
 }
+PRISM_SHA = "49199528cb88eabccc585cc89504884bc0b4fbbecec30c1d85f3f3adb5ca961f"
 CHASE_SHA = "196ff09b9af645393ce31c7cfe784e453e5c9651cde802ebe69b341bc6424794"
 NANO_SUMS = "NANO-SHA256SUMS"
 NANO_INPUTS = "NANO-SOURCES.json"
@@ -1161,6 +1162,14 @@ Data and models
             "the main Shiro client under Islands, Beacons. "
             "See practice/ShiroChase/START.txt and practice/ShiroChase/notices/.\n"
         )
+    if "practice/shiroprism/shiroprism.exe" in pkg.paths:
+        text += (
+            "* ShiroPrism.exe 1.0 compares two local RGB controllers. "
+            "Dry corridor movement adapted from prismarine-physics 1.11.1, "
+            "MIT, Copyright (c) 2020 PrismarineJS. "
+            "See practice/ShiroPrism/START.txt and "
+            "practice/ShiroPrism/notices/Prismarine-Physics-MIT.txt.\n"
+        )
     if "practice/credits.txt" in pkg.paths:
         text += "* Practice images and attribution: see practice/CREDITS.txt.\n"
     if "vc-runtime/msvcp140.dll" in pkg.sources:
@@ -1412,18 +1421,22 @@ def vc_runtime(pkg, folder):
         pkg.copy(matches[0], "runtime/" + name, key="vc-runtime/" + name)
 
 
-def practice(pkg, blocks, assets, needle=None, chase=None):
-    if chase:
-        # Only the reviewed portable archive. Preserve its own notices, checksums
-        # and relative paths. No scanning of the directory next to the ZIP.
-        pkg.archive(
-            chase,
-            "ShiroChase.zip",
-            CHASE_SHA,
-            "practice/",
-            lambda name: name.startswith("ShiroChase/"),
-        )
-        check_exe(pkg.root / "practice/ShiroChase/ShiroChase.exe")
+def practice(pkg, blocks, assets, needle=None, chase=None, prism=None):
+    # Each ZIP is pinned independently. Preserve notices and extract only
+    # members under the application folder. Never scan neighbouring paths.
+    for source, stem, checksum in (
+        (chase, "ShiroChase", CHASE_SHA),
+        (prism, "ShiroPrism", PRISM_SHA),
+    ):
+        if source:
+            pkg.archive(
+                source,
+                stem + ".zip",
+                checksum,
+                "practice/",
+                lambda name, prefix=stem + "/": name.startswith(prefix),
+            )
+            check_exe(pkg.root / "practice" / stem / (stem + ".exe"))
     for path, name in ((blocks, "ShiroBlocks.exe"), (needle, "ShiroNeedle.exe")):
         if path:
             check_exe(path)
@@ -1500,11 +1513,12 @@ def assemble(
     office=False,
     compact_asr=None,
     chase=None,
+    prism=None,
 ):
     check_exe(exe)
     pkg.source(Path(__file__), "scripts/package_windows.py")
     pkg.copy(exe, "Shiro.exe", key="Shiro.exe")
-    practice(pkg, blocks, assets, needle, chase)
+    practice(pkg, blocks, assets, needle, chase, prism)
     modules(pkg, nano)
     pkg.copy(Path("data/dialogue.tsv"))
     gestures(pkg)
@@ -1549,6 +1563,7 @@ def assemble(
             "blocks_assets": bool(assets),
             "needle": bool(needle),
             "chase": bool(chase),
+            "prism": bool(prism),
             "inputs_sha256": pkg.sources,
             "optional_gguf": {"path": "gguf/" + GGUF, "sha256": GGUF_SHA}
             if lite
@@ -1572,6 +1587,7 @@ def build(
     blocks_assets=None,
     needle=None,
     chase=None,
+    prism=None,
     test_links=False,
     locked=None,
     archive=None,
@@ -1601,6 +1617,7 @@ def build(
             office,
             compact_asr,
             chase=chase,
+            prism=prism,
         )
         if locked and locked.read_bytes() != manifest:
             raise ValueError("source lock differs from these inputs or build options")
@@ -1639,7 +1656,14 @@ def main(argv=None):
     p.add_argument("--blocks", type=Path, help="include the optional ShiroBlocks.exe")
     p.add_argument("--needle", type=Path, help="include the optional ShiroNeedle.exe")
     p.add_argument(
-        "--chase", type=Path, help="include the reviewed Shiro-Chase-1.1-Windows-x64.zip"
+        "--chase",
+        type=Path,
+        help="include the reviewed Shiro-Chase-1.1-Windows-x64.zip",
+    )
+    p.add_argument(
+        "--prism",
+        type=Path,
+        help="include the reviewed Shiro-Prism-1.0-Windows-x64.zip",
     )
     p.add_argument(
         "--blocks-assets",
@@ -1687,6 +1711,7 @@ def main(argv=None):
                 or a.blocks_assets
                 or a.needle
                 or a.chase
+                or a.prism
                 or a.vc_runtime
                 or a.test_links
                 or a.lite
@@ -1705,6 +1730,7 @@ def main(argv=None):
                 or a.blocks_assets
                 or a.needle
                 or a.chase
+                or a.prism
                 or a.vc_runtime
                 or a.test_links
                 or a.lite
@@ -1747,6 +1773,7 @@ def main(argv=None):
             blocks_assets=a.blocks_assets,
             needle=a.needle,
             chase=a.chase,
+            prism=a.prism,
             test_links=a.test_links,
             locked=a.locked,
             archive=a.zip,
