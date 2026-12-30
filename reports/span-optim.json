@@ -1,0 +1,181 @@
+{
+  "dataset": "Russian TyDi QA GoldP train, held out by original article title",
+  "common": {
+    "train": 5851,
+    "windows": 6720,
+    "dev": 639,
+    "steps": 2100,
+    "params": 2363330,
+    "threads": 1,
+    "batch": 16,
+    "lr": 0.0001,
+    "epochs": 5,
+    "seed": 719,
+    "limit": null,
+    "office": 0,
+    "online": false
+  },
+  "notes": [
+    "Unfiltered source-span EM and normalized token F1. Every sample counts, including abstentions. No use of validation to choose a checkpoint.",
+    "Elapsed seconds include concurrent jobs. Do not compare speed across runs.",
+    "Size covers persistent optimizer tensors only, excluding parameters, gradients, transient workspaces and Python objects."
+  ],
+  "runs": {
+    "shira": {
+      "chosen_epoch": 5,
+      "optimizer_bytes": 4819048,
+      "best_sha256": "cd82021ca89c59c4ff36d333a6670eb1c0ff3cab37f4790981bdf19ce16b6fbc",
+      "epochs": [
+        {
+          "epoch": 1,
+          "steps": 420,
+          "elapsed": 684.246,
+          "loss": 2.981956,
+          "exact": 0.28951,
+          "f1": 0.42293,
+          "answered": 0.64789
+        },
+        {
+          "epoch": 2,
+          "steps": 840,
+          "elapsed": 1155.242,
+          "loss": 2.194383,
+          "exact": 0.34429,
+          "f1": 0.48097,
+          "answered": 0.74178
+        },
+        {
+          "epoch": 3,
+          "steps": 1260,
+          "elapsed": 1604.503,
+          "loss": 1.876246,
+          "exact": 0.35055,
+          "f1": 0.49883,
+          "answered": 0.92175
+        },
+        {
+          "epoch": 4,
+          "steps": 1680,
+          "elapsed": 2021.907,
+          "loss": 1.629894,
+          "exact": 0.35055,
+          "f1": 0.50582,
+          "answered": 0.94836
+        },
+        {
+          "epoch": 5,
+          "steps": 2100,
+          "elapsed": 2455.135,
+          "loss": 1.460028,
+          "exact": 0.35368,
+          "f1": 0.50748,
+          "answered": 0.94053
+        }
+      ]
+    },
+    "adam": {
+      "chosen_epoch": 5,
+      "optimizer_bytes": 18906808,
+      "best_sha256": "e71972064869b80c3bb59d79a5a32c4dad6abc5f87b5f0d6042ebfa508f6bae3",
+      "epochs": [
+        {
+          "epoch": 1,
+          "steps": 420,
+          "elapsed": 885.266,
+          "loss": 2.99505,
+          "exact": 0.28951,
+          "f1": 0.42356,
+          "answered": 0.6338
+        },
+        {
+          "epoch": 2,
+          "steps": 840,
+          "elapsed": 1331.485,
+          "loss": 2.181891,
+          "exact": 0.3349,
+          "f1": 0.47783,
+          "answered": 0.75587
+        },
+        {
+          "epoch": 3,
+          "steps": 1260,
+          "elapsed": 2058.219,
+          "loss": 1.853114,
+          "exact": 0.35211,
+          "f1": 0.50099,
+          "answered": 0.90297
+        },
+        {
+          "epoch": 4,
+          "steps": 1680,
+          "elapsed": 2646.94,
+          "loss": 1.605754,
+          "exact": 0.36307,
+          "f1": 0.51266,
+          "answered": 0.94523
+        },
+        {
+          "epoch": 5,
+          "steps": 2100,
+          "elapsed": 3333.746,
+          "loss": 1.428203,
+          "exact": 0.3615,
+          "f1": 0.51325,
+          "answered": 0.94523
+        }
+      ]
+    },
+    "packed": {
+      "chosen_epoch": 5,
+      "optimizer_bytes": 1579941,
+      "best_sha256": "5d5b7ea04d9c8bbc84152eea00f4e25da18e3e6fef5cd270ce95568d5862bda1",
+      "epochs": [
+        {
+          "epoch": 1,
+          "steps": 420,
+          "elapsed": 1151.622,
+          "loss": 2.999761,
+          "exact": 0.28326,
+          "f1": 0.41644,
+          "answered": 0.6385
+        },
+        {
+          "epoch": 2,
+          "steps": 840,
+          "elapsed": 2110.753,
+          "loss": 2.213627,
+          "exact": 0.34116,
+          "f1": 0.47526,
+          "answered": 0.73709
+        },
+        {
+          "epoch": 3,
+          "steps": 1260,
+          "elapsed": 3181.962,
+          "loss": 1.906164,
+          "exact": 0.34429,
+          "f1": 0.48999,
+          "answered": 0.92019
+        },
+        {
+          "epoch": 4,
+          "steps": 1680,
+          "elapsed": 4440.286,
+          "loss": 1.668412,
+          "exact": 0.33959,
+          "f1": 0.49474,
+          "answered": 0.94679
+        },
+        {
+          "epoch": 5,
+          "steps": 2100,
+          "elapsed": 5598.764,
+          "loss": 1.501995,
+          "exact": 0.34272,
+          "f1": 0.50191,
+          "answered": 0.94523
+        }
+      ]
+    }
+  }
+}
