@@ -430,7 +430,11 @@ def load_model(path):
     return params
 
 
-def decision(params, s, label):
+ORIGINAL = (CUT, DIRECT, OTHER)
+STROKES = (0.77, 0.70, 0.65)
+
+
+def decision(params, s, label, limits=ORIGINAL):
     """Return a provisional point, calibrated score, and reason to skip it."""
     if s is None or label not in INDEX or label == "other":
         return None, 0.0, "missing"
@@ -438,11 +442,26 @@ def decision(params, s, label):
     i, _, sig, backup = values(params, x, s.pts[ix])
     conf = float(1 / (1 + np.exp(-np.clip(params["calib"] @ sig, -30, 30))))
     reason = None
-    if backup > OTHER:
+    threshold, direct, second = limits
+    if backup > second:
         reason = "competing"
-    elif x[i, 0] <= DIRECT or conf < CUT:
+    elif x[i, 0] <= direct or conf < threshold:
         reason = "weak"
     return s.items[ix[i]], conf, reason
+
+
+class StrokeEncoder:
+    """Dedicated encoder. The general OCR pointer keeps its original weights."""
+
+    def __init__(self, path):
+        import json
+
+        from .ocr import session
+
+        self.net = session(path, threads=1)
+        meta = self.net.get_modelmeta().custom_metadata_map
+        if tuple(json.loads(meta.get("labels", "[]"))) != NAMES:
+            raise ValueError("Incompatible icon vocabulary")
 
 
 class SymbolPoint:
@@ -450,7 +469,9 @@ class SymbolPoint:
     features for unchanged pixels from the same stream, expiring after ttl.
     """
 
-    def __init__(self, path, encoder, ttl=2.0):
+    def __init__(self, path, encoder, ttl=2.0, *, strokes=None):
+        self.limits = STROKES if strokes is not None else ORIGINAL
+        self.strokes = strokes
         self.params = load_model(path)
         self.encoder = encoder
         self.ttl = ttl
@@ -486,6 +507,9 @@ class SymbolPoint:
                 or (size, sig) != self.cached[1]
             ):
                 self.clear()
+                if self.strokes is not None:
+                    self.encoder = StrokeEncoder(self.strokes)
+                    self.strokes = None
                 items = dense_candidates(self.encoder, bgr, 180)
                 check(cancel)
                 info = geometry(items, size) if items else None
@@ -493,7 +517,9 @@ class SymbolPoint:
                     self.cached = (time.monotonic(), (size, sig), info)
             else:
                 info = self.cached[2]
-            result, confidence, decline = decision(self.params, info, label)
+            result, confidence, decline = decision(
+                self.params, info, label, self.limits
+            )
             check(cancel)
             return (
                 None if decline else Hint(result.point, result.box, confidence, "glyph")

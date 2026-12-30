@@ -1,0 +1,45 @@
+{
+  "inputs": {
+    "models/glyphs.onnx": "b7a255b87de3b2bf5f1a92f899fd56ba77ba23b6862272f91eb77ebf6e5f5cef",
+    "models/window_strokes.onnx": "43d55acb1c527fbeccad12be4fce3d004efca044bb7317cc5eaeadc496bd918a",
+    "models/window_symbol.npz": "62230d3bf215bcce05183e6078ec88bd1eabceafbb395a38b4b126db49e267c0",
+    "reports/stroke-development.json": "d005f2abeb01a7b1f00654e4995a850a3c453b3383355687aea1764f61aa7474",
+    "bench/stroke_archive.py": "64e93f239cce31d263cd3c976ae997c65173f42ce36a9d22a56a04b31fa83075",
+    "bench/stroke_data.py": "ff4a875780a162245989ac404b20dc9b8d7d18a39abff2e732cb7db99b470a22",
+    "bench/stroke_exam.py": "3ac15727d9fc02d0b4b2ba841b3711f768908ff557fccb29f9fba90b516c5cc3",
+    "bench/stroke_fit.py": "5bfeac98010f7f2fc1f0bb2af27cd08bbfd91a3ca68d812cdb87c141d344db37",
+    "bench/stroke_matrix.py": "bf69aefbd51134c47f1a5c0c0c5a39c39feb55e6ac744e276c0ca7ce85160164",
+    "bench/stroke_rank.py": "eac68f89c8ce198b34a713c6d884c0b020183fe12e500a2522facfd962c3749b",
+    "bench/stroke_select.py": "a4c4e725cf995d6ac6de6f0e2dc11f3c541c3d365153dbc069097521a20a903f",
+    "bench/stroke_vocab.py": "b2dde12d5c883152e3a77b629dfaf2b3e35eae7fac2d22d68252d6b283e490fa",
+    "shira/glyphs.py": "3371a4e6cc26e3bdf3df580f7f111046442105907f5405de1c4c1d09418d0b4d",
+    "shira/glyph_dense.py": "43f38b104c62cd5b2d512734dbea424866a999ed469fd3a4f472bb26194f94a2",
+    "shira/glyph_contours.py": "4735e8a9b19ebe33e75798cfac577f15299823f096be35e3c737fe101f993090",
+    "shira/glyph_vocab.py": "527a2835512752e24c7709e3ae07b7cbe976103b98187410df2f10a6baf8a20d",
+    "shira/symbol.py": "a9ccbf4a82aad93cba878e300682fde9a8b2b5a3b9b12827997f1fb2f2e2b8ae",
+    "shira/language.py": "c5e959465646c8df2227f4e5876bfe712659d10ec4b905b331b2c48d1d8b1924",
+    "shira/ocr.py": "d01c5498994f484745061083ff5e758c497c1c9bed82faa6ee53466b9421b2ca",
+    "bench/symbol_cache.py": "5f7c06e94f11c5800fa6db7c20c31620aded3e649686ea50c1955bf3784c9952",
+    "bench/symbol_lessons.py": "437546b22471dcf1b6531d7b74c064a851552011a79a34fd9235dac2715b3c57",
+    "bench/glyph_scenes.py": "288e0714094099849a5eb779eeb687f32da13208adae1644c0e839a14176c09c",
+    "bench/symbol_fit.py": "d412ef39d13efe761c6cf2bc554cecc700651c9f488852cc20dd6888d36db775",
+    "bench/symbol_eval.py": "c8f8f74ab1b110258f05e7ffda65183d678550c6b9955f66155cbcf21a3ecfc7",
+    "bench/symbol_set.py": "ad653a8d7e4e54c7efa7d8057f6f001610bb6d22326becfa8a2292230edc74e1",
+    "bench/window_archive_set.py": "741064e8df8dfc7ebc09c1d564a56f89edb4b34cd3a126b98b1ef42f8300aead"
+  },
+  "previous": [
+    0.86,
+    0.5,
+    0.55
+  ],
+  "chosen": [
+    0.77,
+    0.7,
+    0.65
+  ],
+  "fresh": "596be40148854651dcc63aade2ccbac0749ba736e8fd30dadf4696c44369fb65",
+  "bootstrap": {
+    "draws": 3000,
+    "seed": 291204
+  }
+}
