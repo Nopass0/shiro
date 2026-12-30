@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import re
 import struct
 from decimal import Decimal
 from email import policy
@@ -15,7 +16,7 @@ from pathlib import Path
 from bench.office_conditional_audio import ID, OPTIONS, SEED
 from bench.office_mail_verify import check, ru, sha
 from bench.office_request_stream import delivery
-from shira.deskwork.office import read_book, workbook
+from shira.deskwork.office import read_book, read_document, workbook
 
 TAG = b"shiro-conditional-01"
 GOAL = ["Восток.eml", "Сверь доход. При разнице покажи черновик"]
@@ -113,7 +114,7 @@ def prepare(root):
     (root / "fixture").write_bytes(TAG)
 
 
-def contents(root, i):
+def contents(root, i, *, statement=False):
     source = original(i)
     before = source[-1][1]
     computed = sum(row[1] for row in source[1:-1])
@@ -147,6 +148,8 @@ def contents(root, i):
         "Неожиданный путь",
     )
     expected_files = {"Сверка.xlsx"} | ({"Черновик сверки 01.eml"} if needed else set())
+    if needed and statement:
+        expected_files.add("Отчёт по сверке.docx")
     check(
         {p.name for p in out.iterdir()} == expected_files
         and all(
@@ -174,6 +177,36 @@ def contents(root, i):
     }
     if not needed:
         return summary
+    if statement:
+        doc = (out / "Отчёт по сверке.docx").read_bytes()
+        check(len(doc) <= 64 << 10, "Слишком большой отчёт")
+        paragraphs, tables = read_document(doc)
+        check(
+            paragraphs[0] == "Сверка итогов таблицы"
+            and paragraphs[-1] == "Только расхождения"
+            and len(paragraphs) == 4
+            and tables
+            == [
+                [
+                    ["Показатель", "Было", "По строкам", "Разница"],
+                    [HEADER[1], ru(before), ru(computed), ru(delta)],
+                ]
+            ]
+            and not any(
+                token in " ".join(paragraphs)
+                for token in (
+                    PRIVATE,
+                    "Восток",
+                    "Сосна",
+                    "Озеро",
+                    "Мост",
+                    "Расход",
+                    "Возвраты",
+                )
+            ),
+            "Неверный состав отчёта",
+        )
+        summary["docx_sha256"] = sha(doc)
     wire = (out / "Черновик сверки 01.eml").read_bytes()
     mail = BytesParser(policy=policy.default).parsebytes(wire)
     check(
@@ -203,7 +236,7 @@ def contents(root, i):
     return summary | {"draft_sha256": sha(wire), "recipients": 0}
 
 
-def inspect(root):
+def inspect(root, *, statement=False):
     ref = recording()
     check((root / "fixture").read_bytes() == TAG, "Другая папка")
     route = json.loads((root / "route.json").read_bytes())
@@ -268,7 +301,7 @@ def inspect(root):
     cases = []
     last_id = 0
     for i, title in enumerate(FOLDERS):
-        product = contents(root, i)
+        product = contents(root, i, statement=statement)
         differs = product["delta"] != "0,00"
         check(next_event("drop") == {"fixture": title}, "Другая подборка")
         frame("listing")
@@ -318,8 +351,50 @@ def inspect(root):
             "Лишнее письмо до согласия",
         )
         if differs:
+            if statement:
+                click("Проверить отчёт Word")
+                frame("word")
+                click("Сохранить отчёт DOCX")
+                frame("docx")
+                click("Открыть в браузере")
+                started = previous
+                frame("viewed")
+                opened = next_event("browser")
+                image = root / "browser.png"
+                check(
+                    opened["offline"] is True
+                    and opened["file"] == image.name
+                    and re.fullmatch(
+                        r"(?:Edg|Chrome|HeadlessChrome)/[0-9.]+", opened["version"]
+                    )
+                    and not image.is_symlink()
+                    and image.stat().st_size <= 2 << 20,
+                    "Непроверенная версия или кадр браузера",
+                )
+                raw = image.read_bytes()
+                check(
+                    raw.startswith(b"\x89PNG\r\n\x1a\n")
+                    and struct.unpack(">II", raw[16:24]) == (1024, 700),
+                    "Размер кадра браузера",
+                )
+                product["browser"] = {
+                    **opened,
+                    "elapsed_ms": previous - started,
+                    "sha256": sha(raw),
+                }
+                click("К письму и книге")
+                frame("back")
             click("Сохранить черновик EML")
             frame("draft")
+            if statement:
+                for label, stage in (
+                    ("Отменить сохранение", "archived"),
+                    ("Вернуть результат", "restored"),
+                ):
+                    click(label)
+                    frame("ask")
+                    click("Подтвердить перенос")
+                    frame(stage)
         check(
             next_event("complete") == {"index": i, "draft": differs},
             "Расхождение с решением на диске",
@@ -355,11 +430,12 @@ if __name__ == "__main__":
     arg = argparse.ArgumentParser(description=__doc__)
     arg.add_argument("root", type=Path)
     arg.add_argument("--prepare", action="store_true")
+    arg.add_argument("--statement", action="store_true")
     a = arg.parse_args()
     if a.prepare:
         prepare(a.root)
     else:
-        data = inspect(a.root)
+        data = inspect(a.root, statement=a.statement)
         with (a.root / "verified.json").open("x", encoding="utf8") as f:
             print(json.dumps(data, ensure_ascii=False, indent=2), file=f)
         print(

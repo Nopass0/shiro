@@ -146,12 +146,14 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw 'Runtime dependencies unavailable' }
           & .\.venv\Scripts\python.exe -m pip install --only-binary=:all: --no-deps tokenizers==0.22.2
           if ($LASTEXITCODE -ne 0) { throw 'Local tokenizer missing' }
-          & .\.venv\Scripts\python.exe -B -m pytest -q tests/test_office_catalog.py tests/test_office_catalog_pairs.py tests/test_office_conditional.py
+          & .\.venv\Scripts\python.exe -B -m pytest -q tests/test_office_catalog.py tests/test_office_catalog_pairs.py tests/test_office_conditional.py tests/test_office_statement.py
           if ($LASTEXITCODE -ne 0) { throw 'Catalog verification failed' }
           & .\.venv\Scripts\python.exe -B -m bench.office_catalog staging/office-catalog --prepare
           if ($LASTEXITCODE -ne 0) { throw 'Cannot create fictional folder samples' }
           & .\.venv\Scripts\python.exe -B -m bench.office_conditional staging/office-conditional --prepare
           if ($LASTEXITCODE -ne 0) { throw 'Cannot create synthetic conditional data' }
+          & .\.venv\Scripts\python.exe -B -m bench.office_conditional staging/office-statement --prepare
+          if ($LASTEXITCODE -ne 0) { throw 'Cannot create separate Word and Edge fixtures' }
           & .\.venv\Scripts\python.exe -B -m scripts.get_audio
       - name: Check the folder input boundary, privacy and cancellation
         run: |
@@ -180,6 +182,23 @@ jobs:
           cargo test --quiet --locked --bin shiro office_conditional_review -- --ignored --test-threads=1 --nocapture
           if ($LASTEXITCODE -ne 0) { throw 'Unexpected action or missing review' }
           & .\.venv\Scripts\python.exe -B -m bench.office_conditional staging/office-conditional
+      - name: Check a local Word report in offline Edge and restore three files
+        env:
+          SHIRO_OFFICE_STATEMENT: '1'
+          SHIRO_OFFICE_VOICE: '1'
+          SHIRO_LAB_PLAYBACK: '1'
+        run: |
+          cargo test --quiet --locked --bin shiro office_statement_runtime -- --ignored --test-threads=1 --nocapture
+          if ($LASTEXITCODE -ne 0) { throw 'Report, offline viewing or restore failed' }
+          & .\.venv\Scripts\python.exe -B -m bench.office_conditional staging/office-statement --statement
+      - name: Keep the two synthetic branches and isolated browser frame
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: office-statement
+          path: staging/office-statement/**
+          if-no-files-found: error
+          retention-days: 3
       - name: Keep both branches with their measured choices
         if: always()
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
