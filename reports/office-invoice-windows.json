@@ -1,0 +1,440 @@
+{
+  "source": "Учебная задача с синтетическим письмом и голосовой командой cl15. Оба этапа и таблица взяты из одного задания CI. Повторный контроль по 59 снимкам Edge и 14 вырезкам в клиенте.",
+  "run": 52765710340,
+  "job": 163317448098,
+  "commit": "9569e3c86ad268bf7a7f391418260fbe87fcd034",
+  "os": "Windows Server 2025",
+  "archives": [
+    {
+      "name": "office-invoice",
+      "id": 18248420476,
+      "bytes": 3875731,
+      "sha256": "1969945c4af84edb05208b507e6cd838ab76616b6f48c9279e4abf8cbbe88bf7"
+    },
+    {
+      "name": "office-grid",
+      "id": 18247847271,
+      "bytes": 7168239,
+      "sha256": "7b77c8eae7af580bae07cbdaf5dd615d2139ce590cafc8909edfd08d308cebc9"
+    }
+  ],
+  "selected": {
+    "request": {
+      "label": "Итого",
+      "code": "003291"
+    },
+    "ms": 3464.256,
+    "steps": [
+      {
+        "frame": "edge-00.png",
+        "sha256": "78c16b8fc009830f4e33f2b19e74033496360f6aa9a1183ae88d0befab1ab314",
+        "observe_ms": 2081.221,
+        "decide_ms": 2200.973,
+        "capture_ms": 140.114,
+        "vision_ms": 115.013,
+        "proposal": {
+          "action": "open",
+          "reason": "row_and_column",
+          "point": [
+            153,
+            307
+          ],
+          "cents": 75050,
+          "unit": "₽",
+          "bounds": [
+            102.0,
+            293.0,
+            204.0,
+            321.0
+          ]
+        },
+        "click_ms": 2238.394
+      },
+      {
+        "frame": "edge-01.png",
+        "sha256": "6bf93c8e1e198c16c4c08ae3a79e78507f01fab73415205e8a89ca1ae611f8ff",
+        "observe_ms": 2391.405,
+        "decide_ms": 2492.572,
+        "capture_ms": 39.843,
+        "vision_ms": 96.775,
+        "proposal": {
+          "action": "back",
+          "reason": "mismatch",
+          "point": [
+            171,
+            458
+          ],
+          "cents": 75051,
+          "unit": "₽",
+          "bounds": [
+            738.0,
+            353.0,
+            859.0000000000001,
+            385.0
+          ]
+        },
+        "click_ms": 2525.526
+      },
+      {
+        "frame": "edge-02.png",
+        "sha256": "75bd19c6f716d8986633b3129a8040a270be3e98e9bca7b8c28fa7a61f4bdf0b",
+        "observe_ms": 2657.807,
+        "decide_ms": 2752.181,
+        "capture_ms": 41.254,
+        "vision_ms": 89.757,
+        "proposal": {
+          "action": "open",
+          "reason": "row_and_column",
+          "point": [
+            589,
+            475
+          ],
+          "cents": 75050,
+          "unit": "₽",
+          "bounds": [
+            538.0,
+            461.0,
+            640.0,
+            489.0
+          ]
+        },
+        "click_ms": 2786.996
+      },
+      {
+        "frame": "edge-03.png",
+        "sha256": "f477b823490fb48b45defb217227695930c9b682a0131b5f8df7110382c1d70b",
+        "observe_ms": 2923.241,
+        "decide_ms": 3024.964,
+        "capture_ms": 41.73,
+        "vision_ms": 97.18,
+        "proposal": {
+          "action": "export",
+          "reason": "equal",
+          "point": [
+            596,
+            458
+          ],
+          "cents": 75050,
+          "unit": "₽",
+          "bounds": [
+            755.0,
+            353.0,
+            876.0,
+            385.0
+          ]
+        },
+        "click_ms": 3057.409
+      }
+    ],
+    "clicked": [
+      "open",
+      "back",
+      "open",
+      "export"
+    ],
+    "wrong": [],
+    "download": "db3989be08a9443658a3ffe5ad1b526492049be04fc32b92e30bb2064072b712"
+  },
+  "series": {
+    "browser": [
+      "Edg/159.0.4402.55"
+    ],
+    "series": 24,
+    "outcomes": {
+      "complete": 9,
+      "blocked": 15
+    },
+    "observed": {
+      "open": 26,
+      "back": 9,
+      "export": 9
+    },
+    "stops": {
+      "persistent": 3,
+      "key_twice": 1,
+      "unknown_card": 2,
+      "layout": 1,
+      "key": 1,
+      "unsafe_button": 2,
+      "cancel": 1,
+      "number": 1,
+      "label": 1,
+      "changed_sheet": 1,
+      "wrong_heading": 1
+    },
+    "frames_replayed": 59,
+    "sha256": "b64491108f96b52a18dbdae933a8c123b41f0b3e9d06927d78952977a3081117",
+    "elapsed_ms": [
+      2720.053,
+      3401.873
+    ],
+    "vision_ms": [
+      89.574,
+      105.476
+    ],
+    "capture_ms": [
+      45.318,
+      87.2
+    ]
+  },
+  "invoice": {
+    "seed": 9016703,
+    "input": {
+      "wav": "review-04.wav",
+      "sha256": "ff2c1d9ba339279ae49ec69a6f140639bee42b575b46c755b1a92f51cd17ad00",
+      "text": "письмо восток проверь доход при разнице покажи черновик",
+      "voiced_segments": 1,
+      "partials": 13,
+      "pcm_duration_ms": 3915,
+      "startup_ms": 3301,
+      "sent_ms": 5312,
+      "skew_p95_ms": 0,
+      "skew_max_ms": 0,
+      "events_sound": 11,
+      "last_heard_ms": 4554,
+      "plan_ms": 4556,
+      "after_last_heard_ms": 2,
+      "after_pcm_ms": 385
+    },
+    "files": {
+      "csv": "db3989be08a9443658a3ffe5ad1b526492049be04fc32b92e30bb2064072b712",
+      "original": "b712b5f2b621667a5bd920ed09abcee96831babd68346bafc35db97ba9c0a00d",
+      "png": "7ec4648be66b33bde033df153877341ffbd2492b044ad56a538e2ea8db048356",
+      "book": "c7a8238e5e141b7322c4cd9fd595959f4963d5c76f130c7f34a63767c7210365",
+      "draft": "66a53a37bbc59a00ff1e565048af2dcad3c9c00327dbfc461eb1038bb8e92d53",
+      "summary": "9429e6f2831380fc38418cf26d486f9ac09f237a29885b415e84a8d8650b743b",
+      "total_cents": 75050,
+      "recipients": 0
+    },
+    "session": {
+      "transport": "Win32 WM_PRINTCLIENT",
+      "frames": 25,
+      "actions": 19,
+      "scan_frames": 2,
+      "ms": 26233,
+      "checks": [
+        {
+          "amount": 75051,
+          "blocked": true,
+          "confirmed": false,
+          "stage": "difference"
+        },
+        {
+          "amount": 75050,
+          "blocked": false,
+          "confirmed": true,
+          "stage": "matched"
+        }
+      ],
+      "screens": {
+        "start": "00-start.png",
+        "listing": "02-listing.png",
+        "listed": "03-listed.png",
+        "armed": "05-armed.png",
+        "voice": "09-voice.png",
+        "decision": "13-decision.png",
+        "book": "16-book.png",
+        "choice": "20-choice.png",
+        "difference": "22-difference.png",
+        "withheld": "26-withheld.png",
+        "blocked": "28-blocked.png",
+        "again": "31-again.png",
+        "rows": "33-rows.png",
+        "edited": "35-edited.png",
+        "matched": "37-matched.png",
+        "back": "41-back.png",
+        "letter": "43-letter.png",
+        "saved": "46-saved.png",
+        "ask": "55-ask.png",
+        "archived": "52-archived.png",
+        "restored": "57-restored.png"
+      }
+    },
+    "voice": [
+      {
+        "stage": "book",
+        "first_packet_ms": 76.97,
+        "first_callback_ms": 82.51,
+        "samples": 22528,
+        "callback_late_max_ms": 0.79,
+        "extra_ms_upper": 1.33,
+        "empty_callbacks": 0,
+        "hash": "1d61ac92ced86f2cd0a37be34fe86f3cda30d74e8ae53aa7619924eaf2cf13c0"
+      },
+      {
+        "stage": "difference",
+        "first_packet_ms": 51.17,
+        "first_callback_ms": 61.04,
+        "samples": 23296,
+        "callback_late_max_ms": 0.71,
+        "extra_ms_upper": 9.33,
+        "empty_callbacks": 0,
+        "hash": "a6c263f9fa0bfe77b393296a4e6d3f97b672e24bf980c657dd071a925040e22a"
+      },
+      {
+        "stage": "matched",
+        "first_packet_ms": 50.55,
+        "first_callback_ms": 59.35,
+        "samples": 26880,
+        "callback_late_max_ms": 0.76,
+        "extra_ms_upper": 0.0,
+        "empty_callbacks": 0,
+        "hash": "68cc52ce6de801f9e648c2c70360730c0ed6cc3b57a4f58ad2982497225e97a7"
+      },
+      {
+        "stage": "saved",
+        "first_packet_ms": 52.45,
+        "first_callback_ms": 54.68,
+        "samples": 31488,
+        "callback_late_max_ms": 0.76,
+        "extra_ms_upper": 8.0,
+        "empty_callbacks": 0,
+        "hash": "5200eccc3c84da4b9d30df61aa96ca1a7ddfa248cb356686042abf79b9c7a875"
+      }
+    ]
+  },
+  "pixels": {
+    "difference": {
+      "sha256": "67ec381d323cc5d9bf4b1572c4fc9dd55a2de038e5da5c095e1ce21c1f95296a",
+      "count": 2,
+      "min_correlation": 0.97353,
+      "min_gap": 0.15329
+    },
+    "rows": {
+      "sha256": "6c15d7d4067e612c6b3badb7ffbc977ac7c7d9086f102edaa55348215cf91f9d",
+      "count": 10,
+      "min_correlation": 0.89624,
+      "min_gap": 0.14879
+    },
+    "matched": {
+      "sha256": "5f746b5b0fb9d6e4d464d25f3becd0ad17b7071e2f7b72b7ef9defd490167360",
+      "count": 2,
+      "min_correlation": 0.97818,
+      "min_gap": 0.25727
+    }
+  },
+  "playback": {
+    "edge_seconds_per_frame": 2.25,
+    "holds_ms": {
+      "decision": 1000,
+      "difference": 1500,
+      "blocked": 1200,
+      "rows": 2100,
+      "edited": 580,
+      "matched": 1300,
+      "letter": 1400,
+      "archived": 750,
+      "restored": 1600
+    },
+    "fps": 15
+  },
+  "synthetic_regression": {
+    "screen": {
+      "seed": 5148173,
+      "count": 144,
+      "photo": false,
+      "population": {
+        "required": 66,
+        "negative": 78
+      },
+      "results": {
+        "shipping": {
+          "correct": 54
+        },
+        "center": {
+          "correct": 54,
+          "wrong_cell": 3,
+          "moved_on_missing": 18
+        },
+        "ranked": {
+          "correct": 47,
+          "moved_on_missing": 6
+        },
+        "center+guard": {
+          "correct": 51
+        },
+        "ranked+guard": {
+          "correct": 45
+        },
+        "learned": {
+          "correct": 43,
+          "moved_on_missing": 9
+        },
+        "learned+guard": {
+          "correct": 40
+        },
+        "aligned+guard": {
+          "correct": 54
+        },
+        "projected+guard": {
+          "correct": 54
+        }
+      },
+      "misses": {
+        "number": 2,
+        "layout": 3,
+        "key": 6,
+        "label": 1
+      },
+      "time_ms": [
+        58.973,
+        104.507,
+        112.476
+      ]
+    },
+    "angled": {
+      "seed": 6017413,
+      "count": 96,
+      "photo": true,
+      "population": {
+        "required": 44,
+        "negative": 52
+      },
+      "results": {
+        "shipping": {
+          "correct": 23
+        },
+        "center": {
+          "correct": 28,
+          "moved_on_missing": 8,
+          "wrong_cell": 1
+        },
+        "ranked": {
+          "correct": 21,
+          "moved_on_missing": 1
+        },
+        "center+guard": {
+          "correct": 24
+        },
+        "ranked+guard": {
+          "correct": 19
+        },
+        "learned": {
+          "correct": 21,
+          "moved_on_missing": 3
+        },
+        "learned+guard": {
+          "correct": 18
+        },
+        "aligned+guard": {
+          "correct": 23
+        },
+        "projected+guard": {
+          "correct": 23
+        }
+      },
+      "misses": {
+        "key": 8,
+        "absent": 2,
+        "layout": 6,
+        "number": 4,
+        "geometry": 1
+      },
+      "time_ms": [
+        125.542,
+        158.39,
+        176.79
+      ]
+    }
+  }
+}
