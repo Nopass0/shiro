@@ -1,0 +1,21 @@
+Office Inflect · office-inflect.bin
+SHA-256 bf6de7322df7e8dd02595d62adb39ec710bad44e1a23a4ae3c555e88d2b8624c
+
+Эти отдельные веса распространяются по CC BY-SA 3.0.
+Лицензия https://creativecommons.org/licenses/by-sa/3.0/legalcode
+Источник — коллектив авторов морфологического словаря OpenCorpora.
+https://opencorpora.org/dict.php, редакция 417150
+pymorphy3-dicts-ru 2.4.417150.4580142, pymorphy3 2.0.6
+
+Словарь применялся локально при подготовке данных для обучения и проверки.
+Изменения в проекте Shiro — отбор и нормализация словоформ, разбиение по
+основам, генерация пар, обучение нейросети отличать формы одного слова,
+восьмибитное квантование параметров таблицы признаков.
+Функция сравнения таблиц использует эти веса внутри исполняемого файла.
+https://github.com/Nopass0/shiro
+
+This separate set of weights is distributed under CC BY-SA 3.0.
+Source: OpenCorpora morphology dictionary contributors, revision 417150.
+Changes by the Shiro project include selecting and normalizing word forms,
+splitting by stem, generating pairs, training and quantizing the network.
+The dictionary itself is not included in this model.
