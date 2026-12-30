@@ -290,6 +290,7 @@ def run(
     delivery=None,
     scope=None,
     fingerprint=None,
+    tint=False,
 ):
     if prompts is None:
         prompts = list(board())
@@ -304,13 +305,15 @@ def run(
         pacing=False,
         final_clock=False,
         cadence=False,
-        tint=False,
+        tint=tint,
         groups=False,
         entry=False,
         bridge=False,
     )
     if voice.identity != SOURCE or not voice.clusters or not voice.boundaries:
         raise ValueError("need calibrated cl15 with boundaries")
+    if tint and voice.tint is None:
+        raise ValueError("need active timbre profile")
     if delivery is not None:
         if delivery not in ("auto", "elated", "angry"):
             raise ValueError("unknown expressive mode")
@@ -334,6 +337,10 @@ def run(
         header.update(
             delivery=delivery, controls={k: list(v) for k, v in modes.items()}
         )
+    if tint:
+        from shira.mel_tint import profile_path
+
+        header["tint"] = digest(profile_path(a.base))
     if fingerprint is not None:
         if set(header).intersection(fingerprint):
             raise ValueError("experiment fingerprint shadows required metadata")
