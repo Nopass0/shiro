@@ -1,6 +1,8 @@
 //! Light Islands — original flight and footbridge exercises inside the Shiro UI.
 //! There is no native mouse/keyboard output, audio access or file-backed replay.
 
+#[path = "voxel/beacons.rs"]
+mod beacons;
 #[cfg(test)]
 #[path = "voxel/bench.rs"]
 mod bench;
@@ -59,6 +61,9 @@ pub struct Voxel {
     bridge: bool,
     track: Option<Box<slalom_ui::Arena>>,
     race: bool,
+    show_beacons: bool,
+    beacons: Option<Box<beacons::Arena>>,
+    guard: Option<std::sync::Arc<std::sync::atomic::AtomicU64>>,
 }
 
 impl Voxel {
@@ -79,8 +84,32 @@ impl Voxel {
         if !self.race {
             self.stop();
             self.bridge = false;
+            self.show_beacons = false;
             self.race = true;
         }
+    }
+
+    fn choose_beacons(&mut self) -> &mut beacons::Arena {
+        if !self.show_beacons {
+            self.stop();
+            self.race = false;
+            self.bridge = false;
+            self.show_beacons = true;
+        }
+        let arena = self.beacons.get_or_insert_with(|| Box::new(beacons::Arena::new()));
+        if let Some(guard) = &self.guard {
+            arena.set_guard(guard);
+        }
+        arena
+    }
+    #[cfg(test)]
+    pub(crate) fn test_beacon_run(&mut self, rate: shiro_chase::trial::Rate) {
+        let arena = self.choose_beacons();
+        arena.test_start(rate);
+    }
+    #[cfg(test)]
+    pub(crate) fn test_beacon_samples(&mut self) -> Vec<(Instant, shiro_chase::relay::Status, f64)> {
+        self.beacons.as_mut().unwrap().trace()
     }
 
     /// Accept positive game commands only. A mention in chat should not switch modes.
@@ -141,9 +170,10 @@ impl Voxel {
             .get_or_insert_with(|| Box::new(crossing::Challenge::new(START)))
     }
     fn select_bridge(&mut self, bridge: bool) {
-        if self.race || bridge != self.bridge {
+        if self.show_beacons || self.race || bridge != self.bridge {
             self.stop();
             self.race = false;
+            self.show_beacons = false;
             self.bridge = bridge;
         }
     }
@@ -152,17 +182,26 @@ impl Voxel {
             .get_or_insert_with(|| Box::new(Flight::new(START)))
     }
     pub fn active_race(&self) -> u64 {
+        if self.show_beacons {
+            return self.beacons.as_ref().map_or(0, |a| a.active_session());
+        }
         if !self.race {
             return 0;
         }
         self.track.as_ref().map_or(0, |t| t.active_session())
     }
     pub fn set_race_guard(&mut self, guard: &std::sync::Arc<std::sync::atomic::AtomicU64>) {
-        if self.race {
+        self.guard = Some(guard.clone());
+        if self.show_beacons {
+            self.beacons.as_mut().unwrap().set_guard(guard);
+        } else if self.race {
             self.arena().set_guard(guard);
         }
     }
     pub fn race_recap(&self, epoch: u64, key: &str, vote: Option<u64>) -> Option<String> {
+        if self.show_beacons {
+            return self.beacons.as_ref()?.recap(epoch, key, vote);
+        }
         if !self.race {
             return None;
         }
@@ -174,9 +213,12 @@ impl Voxel {
     }
 
     pub fn race_context(&self) -> Option<[u32; 6]> {
-        (self.active_race() != 0).then(|| self.track.as_ref().unwrap().context())
+        (self.race && self.active_race() != 0).then(|| self.track.as_ref().unwrap().context())
     }
     pub fn race_assessment(&self) -> Option<&'static str> {
+        if self.show_beacons {
+            return self.beacons.as_ref()?.assessment();
+        }
         if !self.race {
             return None;
         }
@@ -212,6 +254,9 @@ impl Voxel {
         self.track.as_ref().unwrap().diagnostics()
     }
     pub fn active(&self) -> bool {
+        if self.show_beacons {
+            return self.active_race() != 0;
+        }
         if self.race {
             return self.track.as_ref().is_some_and(|t| t.active);
         }
@@ -221,6 +266,9 @@ impl Voxel {
         self.flight.as_ref().is_some_and(|f| f.running)
     }
     pub fn brief(&self) -> [u32; 4] {
+        if self.show_beacons {
+            return self.beacons.as_ref().map_or([0; 4], |a| a.brief());
+        }
         if self.race {
             return self.track.as_ref().map_or([0; 4], |t| t.brief());
         }
@@ -237,6 +285,9 @@ impl Voxel {
         })
     }
     pub fn take_event(&mut self) -> Option<String> {
+        if self.show_beacons {
+            return self.beacons.as_mut()?.event.take();
+        }
         if self.race {
             return self.track.as_mut()?.event.take();
         }
@@ -246,6 +297,9 @@ impl Voxel {
         self.flight.as_mut()?.event.take()
     }
     pub fn status(&self) -> String {
+        if self.show_beacons {
+            return self.beacons.as_ref().unwrap().status();
+        }
         if self.race {
             return self
                 .track
@@ -281,6 +335,9 @@ impl Voxel {
     pub fn answer_while_running(&mut self, words: &str, source: RaceInput) -> Option<String> {
         if self.active_race() == 0 {
             return None;
+        }
+        if self.show_beacons {
+            return Some(self.choose_beacons().answer(words, source));
         }
         if pause_requested(words) || words.split_whitespace().any(|w| w == "не") {
             return Some(self.arena().command(words));
@@ -353,6 +410,12 @@ impl Voxel {
             .split_whitespace()
             .any(|w| matches!(w, "статус" | "результат" | "сколько" | "счет"))
             || words.contains("как успехи");
+        if self.show_beacons && (query || pause_requested(&words)) {
+            if pause_requested(&words) {
+                self.stop();
+            }
+            return self.status();
+        }
         if query && self.race && !pause_requested(&words) {
             return self.arena().command(&words);
         }
@@ -370,7 +433,7 @@ impl Voxel {
             self.select_bridge(true);
         } else if Self::slalom_request(&words) {
             self.select_race();
-        } else if (self.bridge || self.race)
+        } else if (self.bridge || self.race || self.show_beacons)
             && !pause_requested(&words)
             && !words.split_whitespace().any(|w| w == "не")
             && [
@@ -387,6 +450,10 @@ impl Voxel {
         {
             self.select_bridge(false);
         }
+        if self.show_beacons {
+            // Only a scoped, live request or a local button may change a target.
+            return self.status();
+        }
         if self.race {
             return self.arena().command(&words);
         }
@@ -396,6 +463,12 @@ impl Voxel {
         self.flight().command(&words)
     }
     pub fn stop(&mut self) {
+        if self.show_beacons {
+            if let Some(a) = self.beacons.as_mut() {
+                a.stop();
+            }
+            return;
+        }
         if self.race {
             if let Some(t) = self.track.as_mut() {
                 t.pause();
@@ -418,7 +491,9 @@ impl Voxel {
     }
 
     pub fn ui_with_caption(&mut self, ui: &mut Ui, caption: &str) -> Option<String> {
-        let mut choice = if self.race {
+        let mut choice = if self.show_beacons {
+            3
+        } else if self.race {
             2
         } else {
             usize::from(self.bridge)
@@ -427,11 +502,15 @@ impl Voxel {
             ui.selectable_value(&mut choice, 0, "Полёт");
             ui.selectable_value(&mut choice, 1, "Мост к маяку");
             ui.selectable_value(&mut choice, 2, "Слалом");
-            if !caption.is_empty() && choice == 2 && ui.available_width() > 100. {
+            ui.selectable_value(&mut choice, 3, "Маяки");
+            if !caption.is_empty() && choice >= 2 && ui.available_width() > 100. {
                 ui.add(egui::Label::new(RichText::new(caption).color(MINT).size(14.)).truncate())
                     .on_hover_text(caption);
             }
         });
+        if choice == 3 {
+            return self.choose_beacons().page(ui);
+        }
         if choice == 2 {
             self.select_race();
             return self.arena().page(ui);
