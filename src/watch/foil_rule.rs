@@ -128,3 +128,59 @@ pub fn search(ex: &Example, v: &View, client: BoxPx) -> Decision {
         logit(&extended(&ex.mark, &src, &options[j]))
     })
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn an_identical_frame_still_needs_a_unique_visual_winner() {
+        let a = [3, 10, 23, 30];
+        let b = [59, 10, 79, 30];
+        let shifted = [5, 10, 25, 30];
+        let candidates = [(a, 0.), (b, -0.41), (shifted, -0.001)];
+        assert_eq!(
+            rerank(Exact::One(a), &candidates, |_| 0.),
+            Decision::Ambiguous
+        );
+        assert_eq!(
+            rerank(Exact::One(a), &candidates, |i| if i == 1 {
+                -8.
+            } else {
+                0.
+            }),
+            Decision::Precise(a)
+        );
+        assert_eq!(
+            rerank(Exact::Multiple, &candidates, |_| panic!()),
+            Decision::Ambiguous
+        );
+        assert_eq!(
+            rerank(Exact::Incomplete, &candidates, |_| panic!()),
+            Decision::Limit
+        );
+        assert_eq!(
+            rerank(Exact::One(a), &candidates, |_| f32::NAN),
+            Decision::Ambiguous
+        );
+    }
+    #[test]
+    fn keep_the_twelve_best_rivals_in_any_order() {
+        let mut rows = vec![([3, 2, 7, 6], -0.001)];
+        for i in 1..101 {
+            rows.push(([i * 10, 2, i * 10 + 4, 6], -20. + i as f32 * 0.1));
+        }
+        for _ in 0..2 {
+            let choice = rerank(Exact::No, &rows, |i| {
+                if rows[i].0[0] == 3 || rows[i].0[0] == 960 {
+                    2.
+                } else {
+                    -12.
+                }
+            });
+            assert_eq!(choice, Decision::Ambiguous);
+            let weak = rerank(Exact::No, &rows, |_| -15.);
+            assert_eq!(weak, Decision::Unknown);
+            rows.reverse();
+        }
+    }
+}

@@ -46,9 +46,8 @@ impl Job {
             return None;
         }
         let now = Instant::now();
-        let decision = self
-            .mark
-            .search(&view(frame)?, frame.client.map(|z| z as usize));
+        let decision =
+            super::foil_rule::search(&self.mark, &view(frame)?, frame.client.map(|z| z as usize));
         Some(Observation {
             decision,
             revision: self.revision,

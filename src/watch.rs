@@ -2,6 +2,8 @@
 //! native capture at a time, one unresolved OCR request, one click per F10.
 //! The worker returns observations only. It has no access to input APIs.
 mod exemplar;
+mod foil;
+mod foil_rule;
 mod form;
 pub(crate) mod frame;
 pub(crate) mod guide;
