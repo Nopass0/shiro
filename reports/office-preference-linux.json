@@ -1,0 +1,38 @@
+{
+  "seed": 7698574,
+  "client": "egui CPU",
+  "frames": 20,
+  "presses": 13,
+  "total_ms": 16995,
+  "learn_to_frame_ms": 108,
+  "reload_to_frame_ms": 1796,
+  "apply_to_frame_ms": 104,
+  "compare_to_frame_ms": 507,
+  "save_to_frame_ms": 458,
+  "source_sha256": {
+    "Учёт.csv": "9f8e090dd1e06e3155fe31d8ff4f15b949480ad15cf5c3cd835badb997cf34e7",
+    "Подтверждение.xlsx": "f4f330eab4e7a030ed97a5406becbce8f82b63ff4060b5ae9bb7a4a6d17fa864",
+    "Второй день.csv": "b60e82ce52749df2ea1edc516c7f7e49e2e14de226b1c41cce5366a9a247aea1",
+    "Зачисления.xlsx": "427d51c7680dd69fb54daa46091c0cd14584f19a13a873d6f941f9f1f774d16d",
+    "В другой валюте.xlsx": "cad7f49f91a41ccfa0b19bebe22381a4c3f4ef04c4733d941a3fa15cf281fcde"
+  },
+  "images_sha256": "fdbb06d489851d97c5dd2a4fe7d6cff5b0a23047171a1e3e7c64622b28866d6a",
+  "book_sha256": "f45ae05505f41c45930a507b299fc500af10babef0f67678adbc7d8a8f5dc23d",
+  "first": {
+    "sum_a": 68225,
+    "sum_b": 68285,
+    "delta": 60,
+    "prices": 9412,
+    "changed": 2
+  },
+  "second": {
+    "sum_a": 50820,
+    "sum_b": 50871,
+    "delta": 51,
+    "prices": 8681,
+    "changed": 2
+  },
+  "rows": 13,
+  "files_written": 1,
+  "mails_sent": 0
+}

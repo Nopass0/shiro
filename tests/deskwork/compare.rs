@@ -410,3 +410,323 @@ fn sheet_pair_condition_discards_cancelled_stale_overlapping_or_reordered_voice(
     panel.clear();
     assert!(panel.request.is_empty() && !panel.awaiting());
 }
+
+#[test]
+#[ignore = "Настоящий локальный обработчик должен получить учебные файлы."]
+fn sheet_pair_choice_in_memory_is_explicit_private_and_revocable() {
+    let dir = Fixture::new();
+    let a = dir.first();
+    let b = a.with_file_name("Филиал.csv");
+    let c = a.with_file_name("План.csv");
+    let d = a.with_file_name("Факт.csv");
+    fs::write(
+        &a,
+        "Заказ;Выручка магазина ₽;Выручка склада ₽\nA;250;300\nB;450;275\n",
+    )
+    .unwrap();
+    fs::write(
+        &b,
+        "Заказ отдела;Получено всего ₽;Оплата поставщика ₽\nB;450;274\nA;250;301\n",
+    )
+    .unwrap();
+    fs::write(
+        &c,
+        "Выручка склада руб.;Выручка магазина руб.;Заказ\n710;1040;D\n805;1170;C\n",
+    )
+    .unwrap();
+    fs::write(
+        &d,
+        "Оплата поставщика руб.;Заказ отдела;Получено всего руб.\n804;C;1170\n715;D;1040\n",
+    )
+    .unwrap();
+    let originals = [&a, &b, &c, &d].map(|name| fs::read(name).unwrap());
+    let halt = Halt::default();
+    let ctx = Context::default();
+    let mut panel = Panel::default();
+    panel.poll(&ctx, &root(), &halt);
+    panel.open();
+    let settle = |panel: &mut Panel| {
+        let before = Instant::now();
+        while panel.active() {
+            panel.poll(&ctx, &root(), &halt);
+            assert!(before.elapsed() < Duration::from_secs(45));
+            thread::sleep(Duration::from_millis(10));
+        }
+    };
+    let drop_pair = |panel: &mut Panel, a: &Path, b: &Path| {
+        panel.load_drop(
+            &ctx,
+            &[a, b].map(|name| egui::DroppedFile {
+                path: Some(name.to_owned()),
+                ..Default::default()
+            }),
+        );
+        settle(panel);
+        assert!(panel.preview.is_none());
+    };
+    let get = |panel: &Panel| {
+        panel
+            .slots
+            .each_ref()
+            .map(|s| s.as_ref().unwrap().loaded.as_ref().unwrap().clone())
+    };
+    drop_pair(&mut panel, &a, &b);
+    assert!(!panel.example.present());
+    for slot in &mut panel.slots {
+        slot.as_mut().unwrap().loaded.as_mut().unwrap().chosen = [Some(0), Some(2)];
+    }
+    panel.learn();
+    assert!(!panel.example.present());
+    panel.start(&ctx, Task::Compare(Box::new(get(&panel)), false, None));
+    settle(&mut panel);
+    assert_eq!(
+        panel.preview.as_ref().unwrap().data.totals,
+        [Some(57500), Some(57500), Some(0)]
+    );
+    assert!(!panel.example.present());
+    panel.learn();
+    assert!(panel.example.present());
+    assert!(panel.example.proposal().is_none());
+    drop_pair(&mut panel, &c, &d);
+    assert_eq!(panel.example.proposal(), Some([[2, 0], [1, 0]]));
+    assert!(!panel.example.applied());
+    let before = get(&panel).map(|pick| pick.chosen);
+    assert!(before.iter().any(|p| p[1].is_none()));
+    panel.request = "В письмо только дубли".into();
+    panel.accept_example();
+    assert_eq!(panel.request, "В письмо только дубли");
+    assert!(panel.example.applied());
+    assert_eq!(
+        get(&panel).map(|p| p.fields()),
+        [Some([2, 0]), Some([1, 0])]
+    );
+    assert!(
+        !panel.active() && !panel.confirmed && panel.preview.is_none() && panel.saved.is_none()
+    );
+    panel.start(&ctx, Task::Compare(Box::new(get(&panel)), false, None));
+    settle(&mut panel);
+    assert_eq!(
+        panel.preview.as_ref().unwrap().data.totals,
+        [Some(151500), Some(151900), Some(400)]
+    );
+    panel.forget();
+    assert!(panel.preview.is_none());
+    assert!(!panel.example.present());
+    assert_eq!(get(&panel).map(|p| p.chosen), before);
+    assert_eq!(
+        [&a, &b, &c, &d].map(|name| fs::read(name).unwrap()),
+        originals
+    );
+    assert!(!a.parent().unwrap().join("Сверка Shiro").exists());
+}
+
+#[test]
+fn sheet_pair_choice_memory_refuses_conflicts_units_and_missing_roles() {
+    use memory::{Columns, Memory};
+    let headers = |cols: [&str; 4]| cols.map(str::to_owned);
+    let units = |v: [&str; 4]| v.map(|u| Some(u.to_owned()));
+    let first = headers([
+        "Код заказа",
+        "История",
+        "Платёж магазина ₽",
+        "Платёж отдела ₽",
+    ]);
+    let u = units(["", "", "₽", "₽"]);
+    let example = [Columns {
+        headers: &first,
+        units: &u,
+    }; 2];
+    let mapping = [[0, 2], [0, 2]];
+    let model = Memory::train(example, mapping).unwrap();
+    assert_eq!(model.predict(example), Some(mapping));
+    assert!(Memory::train(example, [[0, 0], [0, 1]]).is_none());
+    assert!(Memory::train(example, [[0, 2], [0, 4]]).is_none());
+    for [title, alt, measure] in [
+        ["Платёж магазина ₽", "Платёж магазина (₽)", "₽"],
+        ["Не платёж магазина ₽", "Платёж отдела ₽", "₽"],
+        ["Платёж магазина 2025 ₽", "Платёж отдела ₽", "₽"],
+        ["Платёж магазина €", "Платёж отдела €", "€"],
+        ["Платёж магазина", "Платёж отдела", ""],
+        ["Платёж магазина без НДС ₽", "Платёж отдела ₽", "₽"],
+        ["Платёж магазина за день ₽", "Платёж отдела ₽", "₽"],
+    ] {
+        let other = headers(["Код заказа", "История", title, alt]);
+        let units = units(["", "", measure, measure]);
+        let query = Columns {
+            headers: &other,
+            units: &units,
+        };
+        assert_eq!(model.predict([example[0], query]), None, "{title}");
+        assert_eq!(model.predict([query, example[1]]), None, "{title}");
+    }
+    let mut missing = u.to_vec();
+    missing[2] = None;
+    assert_eq!(
+        model.predict([
+            example[0],
+            Columns {
+                headers: &first,
+                units: &missing
+            }
+        ]),
+        None
+    );
+    let mut invalid = first.to_vec();
+    invalid.pop();
+    assert_eq!(
+        model.predict([
+            example[0],
+            Columns {
+                headers: &invalid,
+                units: &u
+            }
+        ]),
+        None
+    );
+    assert_eq!(model.predict(example), Some(mapping));
+}
+
+#[test]
+fn sheet_pair_choice_changing_user_target_retrains_without_crossing_slot_order() {
+    use memory::{Columns, Memory};
+    let a = ["Номер заказа", "Выручка магазина ₽", "Стоимость товара ₽"].map(str::to_owned);
+    let b = ["№ заявки", "Сумма поступления ₽", "Тариф ₽"].map(str::to_owned);
+    let u = ["", "₽", "₽"].map(|s| Some(s.to_owned()));
+    let left = Columns {
+        headers: &a,
+        units: &u,
+    };
+    let right = Columns {
+        headers: &b,
+        units: &u,
+    };
+    let old = [left, right];
+    let new = [[0, 1], [0, 1]];
+    let pick = [[0, 2], [0, 2]];
+    for choice in [new, pick] {
+        let model = Memory::train(old, choice).unwrap();
+        assert_eq!(model.predict(old), Some(choice));
+        assert_eq!(memory::stems_only(old, choice, old), Some(choice));
+        assert_eq!(memory::cosine_only(old, choice, old), Some(choice));
+        assert_eq!(model.predict([right, left]), None);
+    }
+}
+#[test]
+#[ignore = "Локальный Python читает только временные копии этой проверки."]
+fn sheet_pair_choice_forgets_rejected_and_reset_runs() {
+    let dir = Fixture::new();
+    let a = dir.first();
+    let b = a.with_file_name("Приёмка.csv");
+    let ctx = Context::default();
+    let halt = Halt::default();
+    let mut panel = Panel::default();
+    panel.poll(&ctx, &root(), &halt);
+    panel.open();
+    fs::write(&a, "Заказ;Начислено ₽\nA;155\nB;306\n").unwrap();
+    fs::write(&b, "Заявка;Оплата ₽\nB;300\nA;155\n").unwrap();
+    let values = [a.clone(), b.clone()].map(|p| {
+        let source = Snapshot::load(p, &halt).unwrap().0;
+        Some(Slot::read(
+            &root(),
+            source,
+            Layout::default(),
+            vec![],
+            &halt,
+            &halt,
+        ))
+    });
+    panel.slots = values;
+    for slot in &mut panel.slots {
+        slot.as_mut().unwrap().loaded.as_mut().unwrap().chosen = [Some(0), Some(1)];
+    }
+    let pair = panel
+        .slots
+        .each_ref()
+        .map(|s| s.as_ref().unwrap().loaded.as_ref().unwrap().clone());
+    panel.preview = Some(Box::new(
+        model::compare(&root(), pair, false, None, &halt, &halt).unwrap(),
+    ));
+    panel.learn();
+    assert!(panel.example.present());
+    panel.reset();
+    panel.propose();
+    assert_eq!(panel.example.proposal(), Some([[0, 1], [0, 1]]));
+    panel.load_drop(&ctx, &[egui::DroppedFile::default()]);
+    assert!(panel.example.proposal().is_none());
+    assert!(!panel.example.applied());
+    assert!(panel.example.present());
+    assert!(panel.slots[0].is_none());
+    panel.accept_example();
+    assert!(panel.example.proposal().is_none() && !panel.example.applied());
+    assert!(panel.preview.is_none());
+    halt.stop();
+    panel.poll(&ctx, &root(), &halt);
+    assert!(!panel.expanded && !panel.example.present());
+}
+
+#[test]
+fn sheet_pair_choice_invalid_or_ambiguous_units_do_not_train() {
+    use memory::{Columns, Memory};
+    let headers = ["Заказ", "Итог", "Количество"].map(str::to_owned);
+    let implicit = [Some(String::new()), Some(String::new()), Some("₽".into())];
+    let valid = [Some(String::new()), Some("₽".into()), Some("₽".into())];
+    let example = Columns {
+        headers: &headers,
+        units: &implicit,
+    };
+    let other = Columns {
+        headers: &headers,
+        units: &valid,
+    };
+    let target = [[0, 1], [0, 1]];
+    assert!(Memory::train([example, other], target).is_none());
+    assert!(Memory::train([other, example], target).is_none());
+    let ambiguous = ["Заказ", "Итого ₽", "Итого руб."].map(str::to_owned);
+    let other = Columns {
+        headers: &ambiguous,
+        units: &valid,
+    };
+    assert!(Memory::train([other, other], target).is_none());
+    let empty: Vec<Option<String>> = vec![];
+    let invalid = Columns {
+        headers: &headers,
+        units: &empty,
+    };
+    assert!(Memory::train([invalid, invalid], target).is_none());
+}
+
+#[test]
+fn sheet_pair_choice_explicit_unit_and_synonyms_can_move_but_require_all_four_roles() {
+    use memory::{Columns, Memory};
+    let x = ["Код заказа", "Цена ₽", "Сумма заказа ₽"].map(str::to_owned);
+    let y = ["Номер заявки", "Тариф ₽", "Поступило ₽"].map(str::to_owned);
+    let units = ["", "₽", "₽"].map(|s| Some(s.to_owned()));
+    let pair = [&x, &y].map(|names| Columns {
+        headers: names,
+        units: &units,
+    });
+    let m = [[0, 2], [0, 2]];
+    let model = Memory::train(pair, m).unwrap();
+    let x1 = ["Итого по заказу ₽", "Заказ", "Стоимость единицы ₽"].map(str::to_owned);
+    let y1 = ["Получено ₽", "Заявка", "Цена ₽"].map(str::to_owned);
+    let u = ["₽", "", "₽"].map(|s| Some(s.to_owned()));
+    let new = [&x1, &y1].map(|names| Columns {
+        headers: names,
+        units: &u,
+    });
+    assert_eq!(model.predict(new), Some([[1, 0], [1, 0]]));
+    assert!(memory::stems_only(pair, m, new).is_none());
+    let near = ["Поступило ₽", "Заявка", "Получено ₽"].map(str::to_owned);
+    let fresh = Columns {
+        headers: &near,
+        units: &u,
+    };
+    // При одинаковом точном названии и новом синониме вывод требует проверки.
+    let near2 = ["Получили на счёт ₽", "Заявка", "Получено ₽"].map(str::to_owned);
+    let fresh2 = Columns {
+        headers: &near2,
+        units: &u,
+    };
+    assert!(model.predict([new[0], fresh2]).is_none());
+    assert!(model.predict([new[0], fresh]).is_none());
+}

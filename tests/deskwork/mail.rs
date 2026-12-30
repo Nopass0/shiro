@@ -33,6 +33,8 @@ mod paint;
 mod paired;
 #[path = "mail/plan.rs"]
 mod plan;
+#[path = "mail/preference.rs"]
+mod preference;
 #[path = "mail/proof.rs"]
 mod proof;
 #[path = "mail/receipt.rs"]
@@ -203,7 +205,10 @@ impl Lab {
         }
         eprintln!("{} ms {stage}", self.start.elapsed().as_millis());
     }
-    fn tick(&mut self, mut events: Vec<Event>, drop: Option<PathBuf>, stage: Option<&str>) {
+    fn tick(&mut self, events: Vec<Event>, drop: Option<PathBuf>, stage: Option<&str>) {
+        self.tick_files(events, drop.into_iter().collect(), stage)
+    }
+    fn tick_files(&mut self, mut events: Vec<Event>, files: Vec<PathBuf>, stage: Option<&str>) {
         self.raster.finish(&self.out.textures_delta);
         events.append(&mut self.captures);
         let mut input = RawInput {
@@ -212,7 +217,7 @@ impl Lab {
                 vec2(self.size[0] as f32, self.size[1] as f32),
             )),
             events,
-            dropped_files: drop
+            dropped_files: files
                 .into_iter()
                 .map(|p| DroppedFile {
                     path: Some(p),

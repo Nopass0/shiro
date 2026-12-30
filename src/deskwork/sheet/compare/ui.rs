@@ -317,6 +317,7 @@ impl Panel {
                 self.saved.is_some(),
                 self.preview.is_some(),
                 self.active(),
+                self.example.present(),
             ))
             .min_scrolled_height(0.)
             .auto_shrink([false, false])
@@ -331,6 +332,14 @@ impl Panel {
             close |= key(ui, "Назад", false);
             ui.label(title("Сравнение двух выгрузок", 19., INK));
             badge(ui, "Локально", MINT, TURQ);
+            if self.example.present()
+                && free
+                && !self.active()
+                && !self.voice.pending()
+                && key(ui, "Забыть выбор", false)
+            {
+                self.forget();
+            }
             if self.active() {
                 ui.spinner();
                 ui.label(text(self.progress, 13., MUTE));
@@ -429,6 +438,46 @@ impl Panel {
             ctx.request_repaint();
             return true;
         }
+        if self.preview.is_none() && task.is_none() && self.example.present() {
+            if self.example.applied() {
+                ui.label(text(
+                    "Применён прошлый выбор. Сверь названия с примерами значений перед расчётом.",
+                    13.,
+                    MINT,
+                ));
+            } else if let Some(proposed) = self.example.proposal() {
+                let apply=card(TURQ,10).show(ui,|ui|{
+                    ui.set_min_width(ui.available_width());
+                    ui.label(title("По прошлому выбору",15.,MINT));
+                    for (i,pick) in [a,b].into_iter().enumerate(){
+                        let [k,v]=proposed[i];
+                        ui.label(text(format!("{}   Ключ «{}»   ·   Показатель «{}»",i+1,pick.view.headers[k],pick.view.headers[v]),14.,INK));
+                    }
+                    let matches=[a,b].into_iter().zip(proposed).all(|(p,x)|p.fields()==Some(x));
+                    if matches{
+                        ui.label(text("Эти поля уже выбраны. Проверь их на примерах выше.",13.,MUTE));
+                        false
+                    }else{
+                        ui.horizontal_wrapped(|ui|{
+                            let apply=key(ui,"Применить выбор",false);
+                            ui.label(text("Изменю четыре поля. Сравнение и сохранение запускаются отдельно.",13.,MUTE));
+                            apply
+                        }).inner
+                    }
+                }).inner;
+                if apply {
+                    self.accept_example();
+                    ctx.request_repaint();
+                    return true;
+                }
+            } else if !self.suggested && !edit {
+                ui.label(text(
+                    "Не переношу прошлый выбор. Проверь единицы и подбери поля в этой паре.",
+                    13.,
+                    MUTE,
+                ));
+            }
+        }
         if self.preview.is_none()
             && task.is_none()
             && self.root.join("models/office_pair.json").is_file()
@@ -489,6 +538,19 @@ impl Panel {
         if let Some(result) = &self.preview {
             if comparison(ui, result) {
                 task = self.preview.take().map(Task::Save);
+            } else if example::Example::can_learn(a, b, result) {
+                let present = self.example.present();
+                let learn = ui.horizontal_wrapped(|ui| {
+                    let label = if present {"Заменить выбор"}else{"Запомнить выбор"};
+                    let clicked = key(ui,label,false);
+                    let notice = "Только до выхода из сравнения. Учту заголовки и единицы, без значений строк.";
+                    ui.label(text(notice,13.,MUTE));
+                    clicked
+                }).inner;
+                if learn {
+                    self.learn();
+                    ctx.request_repaint();
+                }
             }
         }
         if let Some(task) = task {

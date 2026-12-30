@@ -4,6 +4,8 @@
 use super::*;
 mod condition;
 mod dictate;
+mod example;
+mod memory;
 mod model;
 mod ui;
 use condition::{Query, Selection};
@@ -119,6 +121,7 @@ pub(super) struct Panel {
     slots: [Option<Slot>; 2],
     confirmed: bool,
     suggested: bool,
+    example: example::Example,
     request: String,
     voice: dictate::Voice,
     editor: Option<Context>,
@@ -146,6 +149,7 @@ impl Panel {
     }
     fn reset(&mut self) {
         self.forget_editor();
+        self.example.reset();
         self.voice.clear();
         self.confirmed = false;
         self.suggested = false;
@@ -162,6 +166,7 @@ impl Panel {
     pub(super) fn clear(&mut self) {
         self.cancel.stop();
         self.reset();
+        self.example = example::Example::default();
         self.slots = [None, None];
         self.queued = None;
         self.expanded = false;
@@ -260,6 +265,7 @@ impl Panel {
                         for (index, value) in items {
                             self.slots[index] = Some(value);
                         }
+                        self.propose();
                     }
                     Ok(Ok(ResultView::Preview(view))) => self.preview = Some(view),
                     Ok(Ok(ResultView::Suggested(pairs))) => {
