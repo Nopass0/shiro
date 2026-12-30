@@ -2387,7 +2387,9 @@ def _shapes_extra(s):
                     parts = sorted(parts, key=lambda p: -p.area)
                     visits = 0
 
-                    def place(index):
+                    # Pass the recursive function explicitly. Closing over itself
+                    # would keep the crop, masks and partial board until a GC.
+                    def place(index, descend):
                         nonlocal visits
                         if index == len(parts):
                             return True
@@ -2401,12 +2403,12 @@ def _shapes_extra(s):
                                 if np.any(piece[p.mask] != b):
                                     continue
                                 piece[p.mask] = p.crop[p.mask]
-                                if place(index + 1):
+                                if descend(index + 1, descend):
                                     return True
                                 piece[p.mask] = b
                         return False
 
-                    return out if place(0) else None
+                    return out if place(0, place) else None
 
                 s.orientations(
                     "compose", "Собрать прямоугольник без зазоров", pack, 3.0
@@ -2784,7 +2786,13 @@ def _paths(s):
 
 
 def _pixel_predicates(g, bg, palette):
-    """Boolean facts about position and local/line context, with no absolute coordinates."""
+    """Reuse the same immutable predicate matrix in tree and sparse search."""
+    return g.get(
+        ("predicates", bg, tuple(palette)), lambda: _make_predicates(g, bg, palette)
+    )
+
+
+def _make_predicates(g, bg, palette):
     a = g.a
     ink = a != bg
     rows, cols = np.indices(a.shape)
@@ -2827,6 +2835,16 @@ def _pixel_predicates(g, bg, palette):
     )
 
 
+def _splits(t):
+    return 0 if isinstance(t, int) else 1 + _splits(t[1]) + _splits(t[2])
+
+
+def _select_leaf(t, facts):
+    if isinstance(t, int):
+        return t
+    return np.where(facts[t[0]], _select_leaf(t[2], facts), _select_leaf(t[1], facts))
+
+
 def _induce_tree(s):
     # Restrict learned classifiers to small exact trees with branches independently
     # supported by at least two demonstrations. No query color is a training label.
@@ -2837,13 +2855,20 @@ def _induce_tree(s):
     original = np.concatenate([g.a.ravel() for g in s.observed])
     target = np.concatenate([y.ravel() for y in s.ys])
     for _, role in s.backgrounds():
-        features = {id(g): _pixel_predicates(g, role(g), palette) for g in s.views}
+        features = {}
+        for g in s.views:
+            s.guard()
+            features[id(g)] = _pixel_predicates(g, role(g), palette)
         inputs = np.concatenate([features[id(g)] for g in s.observed], axis=1)
         for keep in (True, False):
             actions = np.where(original == target, 10, target) if keep else target
             onehot = np.eye(11, dtype=np.float32)[actions]
 
-            def fit(indices, depth, actions=actions, inputs=inputs, onehot=onehot):
+            # Avoid a self-referential closure keeping the search and earlier
+            # masks alive across requests until the cyclic collector runs.
+            def fit(
+                descend, indices, depth, actions=actions, inputs=inputs, onehot=onehot
+            ):
                 s.guard()
                 if len(indices) < 2 or origin[indices[0]] == origin[indices[-1]]:
                     return None
@@ -2877,36 +2902,25 @@ def _induce_tree(s):
                 if scores[choice] < 0:
                     return None
                 took = inputs[choice, indices]
-                left = fit(indices[~took], depth + 1)
+                left = descend(descend, indices[~took], depth + 1)
                 if left is None:
                     return None
-                right = fit(indices[took], depth + 1)
+                right = descend(descend, indices[took], depth + 1)
                 if right is None:
                     return None
                 return (choice, left, right)
 
-            tree = fit(np.arange(len(actions)), 0)
-
-            def leaves(t):
-                return 1 if isinstance(t, int) else leaves(t[1]) + leaves(t[2])
-
-            if not isinstance(tree, tuple) or leaves(tree) > 7:
+            tree = fit(fit, np.arange(len(actions)), 0)
+            if not isinstance(tree, tuple):
+                continue
+            n = _splits(tree)
+            if n > 6:
                 continue
 
             def apply(g, tree=tree, features=features):
-                facts = features[id(g)]
-
-                def decide(t):
-                    return (
-                        t
-                        if isinstance(t, int)
-                        else np.where(facts[t[0]], decide(t[2]), decide(t[1]))
-                    )
-
-                action = decide(tree).reshape(g.a.shape)
+                action = _select_leaf(tree, features[id(g)]).reshape(g.a.shape)
                 return np.where(action == 10, g.a, action).astype(np.uint8)
 
-            n = leaves(tree) - 1
             s.test(
                 "local",
                 f"Выбрать цвет по дереву условий ({n})",

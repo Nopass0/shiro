@@ -110,3 +110,10 @@ GoldP (источник выше). Тексты этих двух внешних
   К фрагментам примешивается один канал записи акустической среды с изменённым
   уровнем. Для контроля на русской речи используется подвыборка FLEURS.
   Веса `models/known_audio.npz` обучены на числовых признаках пар фрагментов.
+
+## Поиск закономерностей
+
+* [ARC-AGI-1](https://github.com/fchollet/ARC-AGI/tree/399030444e0ab0cc8b4e199870fb20b863846f34), François Chollet, Apache 2.0. Только задачи из `data/training`. Из них в клиенте двенадцать примеров. Сохранены лицензия и [уведомление](data/arc/NOTICE.txt).
+* [ARC-AGI-2](https://github.com/arcprize/ARC-AGI-2/tree/f3283f727488ad98fe575ea6a5ac981e4a188e49), ARC Prize, Apache 2.0. Архив `179681bc01d55810ee0e90d2717ef04b8d130496541c4853479a8d6fffa4b975`. Только проверка на 233 обучающих задачах после удаления совпадающих имён и контрольных сумм. Векторизатор и сеть на них не обучались.
+* [ConceptARC](https://github.com/victorvikram/ConceptARC/tree/0e67da6af879e4bad3d7cd3c196e8d551b445725), Moskvichev, Odouard и Mitchell, MIT. Только проверка. Архив `f3208d8491528921349ba166cd954d923b9c73ba011412de48c4f03875166980`.
+* [Протокол](docs/arc-flow.md), [сгенерированные пары для обучения](bench/arc_route_pairs.py) и [собственные упражнения](bench/arc_exercises.py). В клиенте упражнения доступны без подключения к сети.

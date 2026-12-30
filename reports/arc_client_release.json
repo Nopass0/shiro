@@ -1,0 +1,121 @@
+{
+  "budget_ms": 750,
+  "python": "3.12.14",
+  "numpy": "2.5.5",
+  "runs": [
+    {
+      "train": {
+        "solved": 241,
+        "correct": 253,
+        "wrong": 13,
+        "empty": 69,
+        "tasks": 320,
+        "inputs": 335,
+        "timeouts": 0,
+        "predictions": "541c9b3267af4a58b5bf6cfba5c0513b6f51460124dd217b45128412dd92aea7",
+        "response": "0ff980bee4bc1747019252faaf947f93269570a32b7ccbf1a502107aad630d6f",
+        "checked": 134879,
+        "fourth": {
+          "1": 4,
+          "4": 1,
+          "5": 2,
+          "2": 2,
+          "0": 1,
+          "8": 1,
+          "7": 1
+        },
+        "wall_ms": {
+          "mean": 47.2822,
+          "p50": 21.591,
+          "p95": 176.662,
+          "max": 595.761
+        },
+        "cpu_ms": {
+          "mean": 47.0164,
+          "p50": 21.8044,
+          "p95": 175.1372,
+          "max": 588.5353
+        }
+      },
+      "dev": {
+        "solved": 28,
+        "correct": 28,
+        "wrong": 6,
+        "empty": 47,
+        "tasks": 80,
+        "inputs": 81,
+        "timeouts": 1,
+        "predictions": "c4a59c5f0dddd524cc476a916b7e3e68f417b8794e1a52c2c15e6b6587ccb430",
+        "response": "5de01f29b262cd41efdfbbcc463ca9ffd51fcade3e9c2dc666fd649c8795e9f1",
+        "checked": 32834,
+        "fourth": {},
+        "wall_ms": {
+          "mean": 103.8162,
+          "p50": 58.167,
+          "p95": 347.051,
+          "max": 752.063
+        },
+        "cpu_ms": {
+          "mean": 105.1129,
+          "p50": 60.2034,
+          "p95": 350.8895,
+          "max": 747.7473
+        }
+      },
+      "concept": {
+        "solved": 25,
+        "correct": 127,
+        "wrong": 124,
+        "empty": 229,
+        "tasks": 160,
+        "inputs": 480,
+        "timeouts": 0,
+        "predictions": "107b0e472ef5fa4ff58dd0ec082686a0c72175865b0d55df330484b2ca44b856",
+        "response": "d6b31519be978d93a8a2726e69ab4cd783fe7bece7c00b187b59464f775c7f30",
+        "checked": 179377,
+        "fourth": {
+          "2": 6
+        },
+        "wall_ms": {
+          "mean": 39.423,
+          "p50": 27.1825,
+          "p95": 105.2371,
+          "max": 605.904
+        },
+        "cpu_ms": {
+          "mean": 40.4882,
+          "p50": 27.5185,
+          "p95": 110.9351,
+          "max": 781.778
+        }
+      },
+      "transfer": {
+        "solved": 9,
+        "correct": 9,
+        "wrong": 12,
+        "empty": 253,
+        "tasks": 233,
+        "inputs": 274,
+        "timeouts": 6,
+        "predictions": "118320aee9d9a91879b6f6de7c174669ff3c384300bc40c76a90bdee4097c289",
+        "response": "751d243670ae63aeb68665bc0b87fa7a219bc0c69c7c360a3f41d5cbbc7921da",
+        "checked": 175557,
+        "fourth": {
+          "7": 1
+        },
+        "wall_ms": {
+          "mean": 142.3753,
+          "p50": 98.7265,
+          "p95": 504.1873,
+          "max": 852.757
+        },
+        "cpu_ms": {
+          "mean": 145.5742,
+          "p50": 99.5893,
+          "p95": 510.8935,
+          "max": 1006.8424
+        }
+      }
+    }
+  ]
+}

@@ -26,7 +26,7 @@
 - [Справка Windows и Office](docs/windows-help.md) и [точность распознавания русской речи](docs/recognition.md)
 - [Голос cl15](docs/cl15.md), [паузы и интонация](docs/ru-front.md), [речь в движении](docs/race-chat.md) и [задержка свободного ответа](docs/latency.md)
 - [Практика на документах](docs/office-start.md), [локальная почта и файлы](docs/deskwork.md) и [сверка трёх колонок](docs/window-compare.md)
-- [Правила для цветных сеток](docs/arc.md), [рекурсивная сеть](docs/recursion.md), [перетаскивание и мозаики](docs/drag.md) и [поиск в длинном документе](docs/needle-client.md)
+- [Упражнения с цветными сетками и проверка на ARC-AGI-2](docs/arc-flow.md), [рекурсивная сеть](docs/recursion.md), [перетаскивание и мозаики](docs/drag.md) и [поиск в длинном документе](docs/needle-client.md)
 - [Тайминг одновременных действий](docs/motion-timing.md), [моторная сеть](docs/motion-v2.md), [обучение на показе](docs/motion-coach.md) и [код отдельного мода](integrations/motion/README.md)
 - [Вопросы к большому тексту с точными цитатами и номером строки](docs/reader.md) и [голосовое уточнение проекта при похожих названиях](docs/span-reader.md).
 - [Поиск надписей на фотографиях монитора](docs/window-lens.md) и [выбор нескольких строк под Windows](docs/office-choice-native.md).

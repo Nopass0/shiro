@@ -1,0 +1,74 @@
+{
+  "train": {
+    "inputs": 335,
+    "retained": 0,
+    "retained_queries": 0,
+    "cpu_ms": {
+      "mean": 28.6221,
+      "p50": 15.6008,
+      "p95": 90.8769,
+      "max": 226.5736
+    },
+    "elapsed_ms": {
+      "mean": 29.3229,
+      "p50": 15.698,
+      "p95": 93.5806,
+      "max": 236.2068
+    },
+    "predictions": "541c9b3267af4a58b5bf6cfba5c0513b6f51460124dd217b45128412dd92aea7"
+  },
+  "dev": {
+    "inputs": 81,
+    "retained": 0,
+    "retained_queries": 0,
+    "cpu_ms": {
+      "mean": 35.4653,
+      "p50": 21.3487,
+      "p95": 104.7178,
+      "max": 223.6224
+    },
+    "elapsed_ms": {
+      "mean": 36.8031,
+      "p50": 21.3526,
+      "p95": 104.7277,
+      "max": 279.3436
+    },
+    "predictions": "c4a59c5f0dddd524cc476a916b7e3e68f417b8794e1a52c2c15e6b6587ccb430"
+  },
+  "concept": {
+    "inputs": 480,
+    "retained": 0,
+    "retained_queries": 0,
+    "cpu_ms": {
+      "mean": 26.5296,
+      "p50": 21.6145,
+      "p95": 64.9411,
+      "max": 127.1082
+    },
+    "elapsed_ms": {
+      "mean": 26.7491,
+      "p50": 21.6201,
+      "p95": 65.0866,
+      "max": 127.1161
+    },
+    "predictions": "107b0e472ef5fa4ff58dd0ec082686a0c72175865b0d55df330484b2ca44b856"
+  },
+  "transfer": {
+    "inputs": 274,
+    "retained": 0,
+    "retained_queries": 0,
+    "cpu_ms": {
+      "mean": 166.727,
+      "p50": 117.7614,
+      "p95": 496.4905,
+      "max": 1054.4558
+    },
+    "elapsed_ms": {
+      "mean": 185.606,
+      "p50": 119.1741,
+      "p95": 554.0273,
+      "max": 1746.9204
+    },
+    "predictions": "88f4e7cc10e61f6085902cf36780f8314e1c57f9a002340b58274955527b2cf5"
+  }
+}

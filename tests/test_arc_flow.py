@@ -170,3 +170,30 @@ def test_paint_catches_cross_grid_and_intra_grid_contradictions():
     s = arc._Search([x, x], [y, y], x, float("inf"), lambda: False)
     s.test("line", "ok", lambda g: g.a.astype("i8"))
     assert np.array_equal(next(iter(s.found.values())).output, y)
+
+
+def test_demo_graph_released_without_a_gc_cycle():
+    import gc
+    import weakref
+
+    route = arc_route.Route.read(MODELS)
+    prior = gc.isenabled()
+    try:
+        gc.disable()
+        for _, task in files():
+            for query in task["test"]:
+                search = arc._Search(
+                    *arc._validated(task["train"], query["input"]),
+                    float("inf"),
+                    lambda: False,
+                )
+                live = weakref.ref(search)
+                raw = weakref.ref(search.first.a)
+                test = weakref.ref(search.query.a)
+                guesses = search.run(flow=True, route=route)
+                assert guesses
+                del search, guesses
+                assert live() is raw() is test() is None
+    finally:
+        if prior:
+            gc.enable()

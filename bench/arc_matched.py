@@ -1,7 +1,7 @@
 """Paired end-to-end CPU microbenchmark. Old and new modules alternate per input.
 
-The reference folder is an importable checkout of the original released ARC
-files, validated against the committed source digests (see docs/arc-flow.md).
+Read a pinned reference from Git into an ephemeral package, validating
+all source digests before use (see docs/arc-flow.md).
 All calls use the same weights in models/. There is no disk cache of queries.
 """
 
