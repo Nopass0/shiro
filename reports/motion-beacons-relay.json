@@ -1,0 +1,474 @@
+[
+  {
+    "varied": false,
+    "commands": false,
+    "rate": "Full",
+    "states": {
+      "Done": 100
+    },
+    "total": {
+      "hits": 1800,
+      "errors": 0,
+      "jumps": 1757,
+      "mixed": 1303,
+      "turn_move": 14130,
+      "forward": 19178,
+      "ticks": 30566,
+      "frames": 30566,
+      "stale": 0,
+      "changed": 0,
+      "request_count": 0,
+      "applied": 0
+    },
+    "completed_ticks": {
+      "50": 305.5,
+      "95": 346.6,
+      "99": 363.28,
+      "100": 391.0
+    },
+    "max_delay_ticks": 0
+  },
+  {
+    "varied": false,
+    "commands": false,
+    "rate": "Half",
+    "states": {
+      "Done": 100
+    },
+    "total": {
+      "hits": 1800,
+      "errors": 0,
+      "jumps": 1827,
+      "mixed": 1650,
+      "turn_move": 15968,
+      "forward": 17739,
+      "ticks": 56636,
+      "frames": 28618,
+      "stale": 0,
+      "changed": 0,
+      "request_count": 0,
+      "applied": 0
+    },
+    "completed_ticks": {
+      "50": 564.0,
+      "95": 652.1,
+      "99": 692.2,
+      "100": 712.0
+    },
+    "max_delay_ticks": 0
+  },
+  {
+    "varied": false,
+    "commands": false,
+    "rate": "Mixed",
+    "states": {
+      "Done": 100
+    },
+    "total": {
+      "hits": 1800,
+      "errors": 0,
+      "jumps": 1865,
+      "mixed": 1540,
+      "turn_move": 14061,
+      "forward": 18206,
+      "ticks": 57707,
+      "frames": 29322,
+      "stale": 0,
+      "changed": 0,
+      "request_count": 0,
+      "applied": 0
+    },
+    "completed_ticks": {
+      "50": 575.5,
+      "95": 666.3,
+      "99": 684.36,
+      "100": 720.0
+    },
+    "max_delay_ticks": 0
+  },
+  {
+    "varied": false,
+    "commands": false,
+    "rate": "Slow",
+    "states": {
+      "Done": 88,
+      "Expired": 12
+    },
+    "total": {
+      "hits": 1731,
+      "errors": 0,
+      "jumps": 2393,
+      "mixed": 2298,
+      "turn_move": 16523,
+      "forward": 17059,
+      "ticks": 112437,
+      "frames": 28536,
+      "stale": 0,
+      "changed": 0,
+      "request_count": 0,
+      "applied": 0
+    },
+    "completed_ticks": {
+      "50": 1158.0,
+      "95": 1336.0,
+      "99": 1371.56,
+      "100": 1382.0
+    },
+    "max_delay_ticks": 0
+  },
+  {
+    "varied": false,
+    "commands": true,
+    "rate": "Full",
+    "states": {
+      "Done": 100
+    },
+    "total": {
+      "hits": 1800,
+      "errors": 0,
+      "jumps": 1812,
+      "mixed": 1330,
+      "turn_move": 14584,
+      "forward": 19618,
+      "ticks": 31960,
+      "frames": 31960,
+      "stale": 0,
+      "changed": 383,
+      "request_count": 474,
+      "applied": 474
+    },
+    "completed_ticks": {
+      "50": 320.0,
+      "95": 375.05,
+      "99": 383.03,
+      "100": 386.0
+    },
+    "max_delay_ticks": 0
+  },
+  {
+    "varied": false,
+    "commands": true,
+    "rate": "Half",
+    "states": {
+      "Done": 100
+    },
+    "total": {
+      "hits": 1800,
+      "errors": 0,
+      "jumps": 1941,
+      "mixed": 1724,
+      "turn_move": 17106,
+      "forward": 18908,
+      "ticks": 65030,
+      "frames": 32815,
+      "stale": 0,
+      "changed": 820,
+      "request_count": 1006,
+      "applied": 1006
+    },
+    "completed_ticks": {
+      "50": 644.0,
+      "95": 800.0,
+      "99": 884.44,
+      "100": 928.0
+    },
+    "max_delay_ticks": 1
+  },
+  {
+    "varied": false,
+    "commands": true,
+    "rate": "Mixed",
+    "states": {
+      "Done": 100
+    },
+    "total": {
+      "hits": 1800,
+      "errors": 0,
+      "jumps": 1985,
+      "mixed": 1601,
+      "turn_move": 15310,
+      "forward": 19483,
+      "ticks": 65863,
+      "frames": 33387,
+      "stale": 0,
+      "changed": 848,
+      "request_count": 1018,
+      "applied": 1018
+    },
+    "completed_ticks": {
+      "50": 655.5,
+      "95": 822.2,
+      "99": 854.37,
+      "100": 891.0
+    },
+    "max_delay_ticks": 3
+  },
+  {
+    "varied": false,
+    "commands": true,
+    "rate": "Slow",
+    "states": {
+      "Expired": 94,
+      "Done": 6
+    },
+    "total": {
+      "hits": 627,
+      "errors": 0,
+      "jumps": 970,
+      "mixed": 927,
+      "turn_move": 7704,
+      "forward": 7944,
+      "ticks": 61343,
+      "frames": 15455,
+      "stale": 0,
+      "changed": 827,
+      "request_count": 937,
+      "applied": 937
+    },
+    "completed_ticks": {
+      "50": 1282.0,
+      "95": 1361.0,
+      "99": 1361.8,
+      "100": 1362.0
+    },
+    "max_delay_ticks": 3
+  },
+  {
+    "varied": true,
+    "commands": false,
+    "rate": "Full",
+    "states": {
+      "Done": 72,
+      "Expired": 28
+    },
+    "total": {
+      "hits": 1520,
+      "errors": 0,
+      "jumps": 1480,
+      "mixed": 1268,
+      "turn_move": 13463,
+      "forward": 15596,
+      "ticks": 34217,
+      "frames": 34217,
+      "stale": 0,
+      "changed": 0,
+      "request_count": 0,
+      "applied": 0
+    },
+    "completed_ticks": {
+      "50": 306.5,
+      "95": 367.95,
+      "99": 440.52,
+      "100": 503.0
+    },
+    "max_delay_ticks": 0
+  },
+  {
+    "varied": true,
+    "commands": false,
+    "rate": "Half",
+    "states": {
+      "Done": 69,
+      "Expired": 31
+    },
+    "total": {
+      "hits": 1504,
+      "errors": 0,
+      "jumps": 1579,
+      "mixed": 1473,
+      "turn_move": 14356,
+      "forward": 14921,
+      "ticks": 57277,
+      "frames": 28884,
+      "stale": 0,
+      "changed": 0,
+      "request_count": 0,
+      "applied": 0
+    },
+    "completed_ticks": {
+      "50": 586.0,
+      "95": 689.2,
+      "99": 728.4,
+      "100": 742.0
+    },
+    "max_delay_ticks": 0
+  },
+  {
+    "varied": true,
+    "commands": false,
+    "rate": "Mixed",
+    "states": {
+      "Done": 71,
+      "Expired": 29
+    },
+    "total": {
+      "hits": 1515,
+      "errors": 0,
+      "jumps": 1637,
+      "mixed": 1334,
+      "turn_move": 12783,
+      "forward": 15423,
+      "ticks": 58462,
+      "frames": 29620,
+      "stale": 0,
+      "changed": 0,
+      "request_count": 0,
+      "applied": 0
+    },
+    "completed_ticks": {
+      "50": 599.0,
+      "95": 713.0,
+      "99": 756.8,
+      "100": 768.0
+    },
+    "max_delay_ticks": 0
+  },
+  {
+    "varied": true,
+    "commands": false,
+    "rate": "Slow",
+    "states": {
+      "Done": 37,
+      "Expired": 63
+    },
+    "total": {
+      "hits": 1189,
+      "errors": 0,
+      "jumps": 1757,
+      "mixed": 1705,
+      "turn_move": 12290,
+      "forward": 12382,
+      "ticks": 88732,
+      "frames": 22456,
+      "stale": 0,
+      "changed": 0,
+      "request_count": 0,
+      "applied": 0
+    },
+    "completed_ticks": {
+      "50": 1146.0,
+      "95": 1323.6,
+      "99": 1374.16,
+      "100": 1390.0
+    },
+    "max_delay_ticks": 0
+  },
+  {
+    "varied": true,
+    "commands": true,
+    "rate": "Full",
+    "states": {
+      "Done": 100
+    },
+    "total": {
+      "hits": 1800,
+      "errors": 0,
+      "jumps": 1779,
+      "mixed": 1492,
+      "turn_move": 16335,
+      "forward": 18944,
+      "ticks": 33621,
+      "frames": 33621,
+      "stale": 0,
+      "changed": 398,
+      "request_count": 495,
+      "applied": 495
+    },
+    "completed_ticks": {
+      "50": 324.5,
+      "95": 418.15,
+      "99": 465.63,
+      "100": 528.0
+    },
+    "max_delay_ticks": 0
+  },
+  {
+    "varied": true,
+    "commands": true,
+    "rate": "Half",
+    "states": {
+      "Done": 100
+    },
+    "total": {
+      "hits": 1800,
+      "errors": 0,
+      "jumps": 2006,
+      "mixed": 1831,
+      "turn_move": 18503,
+      "forward": 19219,
+      "ticks": 69036,
+      "frames": 34818,
+      "stale": 0,
+      "changed": 905,
+      "request_count": 1074,
+      "applied": 1074
+    },
+    "completed_ticks": {
+      "50": 676.0,
+      "95": 839.2,
+      "99": 893.3,
+      "100": 1022.0
+    },
+    "max_delay_ticks": 1
+  },
+  {
+    "varied": true,
+    "commands": true,
+    "rate": "Mixed",
+    "states": {
+      "Done": 99,
+      "Expired": 1
+    },
+    "total": {
+      "hits": 1793,
+      "errors": 0,
+      "jumps": 2088,
+      "mixed": 1698,
+      "turn_move": 16662,
+      "forward": 20047,
+      "ticks": 71811,
+      "frames": 36390,
+      "stale": 0,
+      "changed": 951,
+      "request_count": 1124,
+      "applied": 1124
+    },
+    "completed_ticks": {
+      "50": 710.0,
+      "95": 890.7,
+      "99": 1012.02,
+      "100": 1013.0
+    },
+    "max_delay_ticks": 3
+  },
+  {
+    "varied": true,
+    "commands": true,
+    "rate": "Slow",
+    "states": {
+      "Expired": 96,
+      "Done": 4
+    },
+    "total": {
+      "hits": 584,
+      "errors": 0,
+      "jumps": 920,
+      "mixed": 865,
+      "turn_move": 7168,
+      "forward": 7240,
+      "ticks": 58897,
+      "frames": 14833,
+      "stale": 0,
+      "changed": 797,
+      "request_count": 898,
+      "applied": 898
+    },
+    "completed_ticks": {
+      "50": 1174.0,
+      "95": 1495.4,
+      "99": 1519.88,
+      "100": 1526.0
+    },
+    "max_delay_ticks": 3
+  }
+]

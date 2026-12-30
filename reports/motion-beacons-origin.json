@@ -1,0 +1,55 @@
+{
+  "artifact": 18267994950,
+  "files": {
+    "666-beacons-windows.mp4": "a13ab0c0d7237a2bfb2a20f58139427ffe923e099f35026c4bb209f52af28bba",
+    "667-beacons-windows.png": "fc2d243a80927da67a550d6f223bec9a0232c34f7f028b04d21443e03312108d",
+    "668-beacons-windows-5Hz.png": "9504970fcc73625bbf6c0731366aee9cef8c5347e6724e23f0ba72239473e323",
+    "669-beacons-windows-stop.png": "d907fe8cca383415481b4c75a244c0e130790db58fa241f683dfc09498a25e97",
+    "acoustic-inputs.json": "68f1a2186f48fa9d18b0d9621970440aa197a6cb3d160d713faa788571b5e3f9",
+    "mixed/input.json": "d3e2a0d0b7f2a4cfba04a03c3596eb77b14c7d13ed5c470af7906d61fc728ce8",
+    "mixed/microphone.pcm": "763c0690f35a0fc13ec36a81383e80789e2cccc172b52b5bebe2f22f4251083b",
+    "mixed/result.json": "4ce4a07c97ed8c6dadf86a707b20b3b5518c9c3e7b13082c5ab12d6866d38c81",
+    "mixed/session.wav": "9e0bec6c448bda98e7999a88b15d92dbfa3a147e2a47eadcd9248e7256035170",
+    "replay.json": "1100dc7c588d9500f04705fe56ad465ca37034c423377bfe804837fe049473f2",
+    "slow/input.json": "928a2ff8ecf8d07800c866898e084c8a659ec23943b407cc1a35591b1e7a1c19",
+    "slow/microphone.pcm": "dfda130d21f4c930952b7741b78878cf84bec31fb50476c7348f8d912dbce2d8",
+    "slow/result.json": "0a4a7d1c6f3b18373fb75355cde953fbd5e4d95cf6a4d3660921517c5cdd1666",
+    "slow/session.wav": "52ebc517d627c1911a5b96e5ade57f29ea39af845e7ebb8a38c4c0cb61d84fb6"
+  },
+  "frames": {
+    "mixed": {
+      "count": 319,
+      "sha256_sorted_names_null_and_raw_sha256": "ff454e78ab7092914c404308dff0fb3d11124c2768dd0c4895ea1cfca81bd5bc"
+    },
+    "slow": {
+      "count": 269,
+      "sha256_sorted_names_null_and_raw_sha256": "7e0a6b3410f6345f6a331dcc1e75cda547b7753ac1b7f28847fef59b6d9916ca"
+    }
+  },
+  "job": 163497771857,
+  "repo": "Nopass0/shiro",
+  "revision": "fbd74b448a2e27b906a53294c9b49966d9e78b43",
+  "run": 52818437142,
+  "voice_model_sha256": {
+    "accent.bin": "3612fcf980eb19ee96ce0be4ba633357acb0bed19b200a98bbb54ec205de1f0f",
+    "asr_vocab.json": "9b5c1255eb3d2e2bcd3021fd9edb606fef735c3a3fc9841e56f3014829ea25a6",
+    "mel/flow.onnx": "1d13e5883964a3a68cea7303fa77899d6ea9de1eb67628945a961ec3c1736674",
+    "mel/prior.onnx": "a19d78ece0e8f5e7f7455cd91ceb025b8ccc15245d7d8b9f4842ceef76987679",
+    "mel/text.onnx": "292359a2ff97cfb4c30d30d97bfd5755167b146b7c83fd8f939377dff78fa228",
+    "mel/vocos.onnx": "66d25a15c1f3d659f7dcd7b9ddaeec034adcc58aadd37c34f9805517bbdb5d84",
+    "tone.onnx": "b7e843dee0e656374e778171f9eaf0fbf2cc40c3226da45b903f81d5f17d4c59",
+    "vad.onnx": "a4a068cd6cf1ea8355b84327595838ca748ec29a25bc91fc82e6c299ccdc5808",
+    "voice_boundaries.npz": "56cc46d2c337e49b738c60ae4717b6084cd2844feb4c179fdf942e4ad46255ef",
+    "voice_clusters.npz": "fc4dada87dd5af5634e5a582aca7734a95f40e53dfac65cab78cddeed7522b55",
+    "voice_dialogue.npz": "40958c291a58fd3350094b070665f862fa9f77c8645f84ba9c316ba40eea7b9b",
+    "voice_diction.npz": "3378f4941e153beae5777f17b17b0b1ecfe8a449ab044f83fd72de84ae11df45",
+    "voice_expression.npz": "d9dc950bb59aff49796a7383803c795a5000beb7e71081eb33afeeb57745c822",
+    "voice_gestures.npz": "73d408e4d28f94ab004df8fb566d45bf23f72f3dba773c7a8febdc17eeed4ae6",
+    "voice_profile.npz": "99ddccdc2873320a8400687f03bfaeccd8d0efe27e4f8ab5983bb366a1578ea3",
+    "voice_reactions.npz": "4f532db2e7edb9306c3924a7fd05442922eab3ae5829d807129422574192153b",
+    "voice_release.npz": "9fe82386c72818a750157a6660893b0289243303e8ce6cad9189375551297f21",
+    "voice_stress.bin": "4b665e30b5e8336cb10447acb5af66627987933f3efd394c052f73e771fb92e1",
+    "voice_tint.npz": "eb136d05e45dcf58dbc6273e5fdf8fdf0cc23f356cd0ed1fe39e8c3c2c432189"
+  },
+  "zip_sha256": "6b16950c59b585ddca648f1a8628105119cfa463c03338057344fda022e1e652"
+}
