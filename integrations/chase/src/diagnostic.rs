@@ -299,6 +299,43 @@ impl Diagnostics {
 pub(super) fn reel() -> io::Result<()> {
     let mut ui = Window::new(false, "offline")?;
     let mut output = io::stdout().lock();
+    if std::env::args().nth(2).as_deref() == Some("--contrast") {
+        // First incomplete 5 Hz attempt in the published standard holdout,
+        // then exactly the same arena at full rate, including every tick.
+        for rate in [Rate::Slow, Rate::Full] {
+            ui.reset(480118, rate);
+            let label = match rate {
+                Rate::Slow => "Первая попытка   ·   5 кадров/с",
+                _ => "Та же арена   ·   20 кадров/с",
+            };
+            let show = |ui: &mut Window, out: &mut std::io::StdoutLock, n: usize| {
+                ui.render();
+                ui.paint.rect(26, 700, 539, 33, STRIP, 12);
+                ui.paint.text(39, 716, 514, 19, true, SAND, 0, label);
+                for _ in 0..n {
+                    ui.paint.emit(out)?;
+                }
+                Ok::<_, io::Error>(())
+            };
+            show(&mut ui, &mut output, 21)?;
+            ui.control(Command::Run);
+            while ui.running {
+                ui.tick();
+                show(&mut ui, &mut output, 1)?;
+            }
+            let expected = if rate == Rate::Slow {
+                (300, 2)
+            } else {
+                (68, 3)
+            };
+            require(
+                (ui.arena.w.step, ui.arena.score.good_tags) == expected,
+                "Contrast replay diverged from checked arena",
+            )?;
+            show(&mut ui, &mut output, 35)?;
+        }
+        return Ok(());
+    }
     let frame = |ui: &mut Window, out: &mut std::io::StdoutLock, n: usize| -> io::Result<()> {
         ui.render();
         for _ in 0..n {

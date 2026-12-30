@@ -39,3 +39,54 @@ cmp "$D/chase_motor.bin" models/motion/chase_motor.bin
 ```
 
 В числовом выводе первое число — номер арены. Флаг после числа арен означает повышенную сложность. Названия режимов камер — `default`, `shift`, `low`, `high`, `ramp`. В `ramp` меняется угол и начальное положение, затем чувствительность переходит между 0,63 и 1,37 от номинала каждые 42 такта. Время вычисления измеряется в микросекундах. Числа для `log` после косой черты относятся к позиции после шага, значения перед ней — к оценке по кадру до шага.
+
+## Независимое испытание
+
+[Условия, результаты и ограничения](../../docs/motion-chase.md) включают обычные и смещённые ракурсы, разную скорость камеры, переназначение, пропуски, чёрный экран и скрытые цели. Для сравнения со всеми 4 640 попытками выберите новую папку. При сбое можно продолжить с той же папкой. Программа сверит входы с [манифестом](../../reports/motion-chase-freeze.json) и переиспользует уже полученные таблицы, полностью проверяя набор комбинаций.
+
+```bash
+D=$(mktemp -d)
+rustc --edition=2021 -O -Ctarget-cpu=x86-64 --test integrations/chase/src/main.rs -o "$D/tests"
+"$D/tests" --test-threads=1
+python -m pytest -q tests/test_motion_chase.py
+python -m bench.motion_chase_report --output "$D/result.json" --work "$D/trials"
+```
+
+Время, хеши исходных таблиц, платформа и иногда траектории могут зависеть от компилятора и нагрузки. Первую оценку см. в [отчёте](../../reports/motion-chase.json). При изменении модели для нового контрольного замера выделите новые номера карт.
+
+## Сборка и запуск в Windows
+
+[Первые действия](START.txt) и [проверка окна в Windows](../../.github/workflows/windows-chase.yml). Сборка на Linux использует Rust с целевой платформой `x86_64-pc-windows-gnullvm`, LLVM MinGW, `llvm-readobj`, системные уведомления об авторских правах из Rust и LLVM. Дополнительных загрузок скрипт не делает.
+
+```bash
+D=$(mktemp -d)
+python -m scripts.chase_windows "$D/Shiro-Chase-1-Windows-x64.zip"
+python -m pytest -q tests/test_package_windows.py
+```
+
+Проверенный [архив и хеш EXE](../../reports/motion-chase-portable.json) соответствуют версии Rust 1.101.0. На другом инструментальном наборе контрольные суммы могут измениться. Самостоятельную программу распаковывают и запускают двойным щелчком. Для общей сборки Ши́ро добавьте `--chase путь/к/Shiro-Chase-1-Windows-x64.zip` к обычной команде `python -m scripts.package_windows --output ...`. Сборщик сверяет SHA-256 проверенного архива, переносит программу, инструкции, лицензии и суммы в `practice/ShiroChase`. В клиенте запуск находится в разделе «Действия» без привязанного окна. Экранная подсказка появляется при наличии EXE, перед запуском клиент проверяет сумму. Без архива сборка пропускает этот пункт.
+
+Для самостоятельной диагностики запустите `ShiroChase.exe --self-test` в пустой рабочей папке. Стенд создаст `chase-check` и запишет свои BMP и JSON. В обычном режиме никакие файлы не создаются. В [результате Windows Server](../../reports/motion-chase-win32.json) есть контрольные суммы PNG, полученных в процессе сборки из BMP стенда.
+
+## Запись симуляции
+
+Специальная сборка пишет в stdout собственный холст 1280 × 824 без звука. Она не захватывает рабочий стол. Нужны Wine с работающим графическим окружением, Bash и FFmpeg. Оба запуска проигрывают симуляцию покадрово в игровом темпе 20 тактов/с. У первой записи 333 кадра, у второй 480.
+
+```bash
+set -o pipefail
+D=$(mktemp -d)
+rustc --edition=2021 -Copt-level=3 -Ccodegen-units=1 -Cpanic=abort -Cstrip=symbols \
+  -Ctarget-cpu=x86-64 --target=x86_64-pc-windows-gnullvm \
+  -Clinker=x86_64-w64-mingw32-clang --cfg 'feature="reel"' \
+  integrations/chase/src/main.rs -o "$D/reel.exe"
+record_beacons() {
+    local name=$1
+    shift
+    wine "$D/reel.exe" --reel "$@" | ffmpeg -nostdin -hide_banner -loglevel warning \
+      -threads 1 -f rawvideo -pix_fmt bgra -s 1280x824 -framerate 20 -i - -an \
+      -c:v libx264 -threads 1 -preset veryfast -crf 17 -pix_fmt yuv420p \
+      -movflags +faststart -n "$D/$name.mp4"
+}
+record_beacons change
+record_beacons frequency --contrast
+```
