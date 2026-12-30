@@ -1,0 +1,142 @@
+{
+  "revision": "692256058b478411a09adba112d8d2ada1dc6227",
+  "split": "a5197a16f3c2b602d40e07a5fa82b9dd1c4a7d63d804028d14c77a16012c97d7",
+  "jar": "20d31079874a2beae46bd46571abfbf41852692f2fa2c71865edfa45de2a39be",
+  "data": [
+    [
+      "c09/06234",
+      122,
+      3397039104,
+      3397879808,
+      148488523
+    ],
+    [
+      "c07/13264",
+      198,
+      3176367616,
+      3177139712,
+      70733136
+    ],
+    [
+      "c09/00635",
+      14,
+      4674566144,
+      4675425792,
+      142382446
+    ],
+    [
+      "c07/16837",
+      253,
+      4221264384,
+      4222066688,
+      64089216
+    ],
+    [
+      "c07/01225",
+      22,
+      4578119680,
+      4579059200,
+      126704277
+    ],
+    [
+      "c07/16899",
+      254,
+      4242201600,
+      4243095040,
+      95502870
+    ],
+    [
+      "c07/01733",
+      30,
+      4543389184,
+      4544325632,
+      102101737
+    ],
+    [
+      "c09/08628",
+      153,
+      4352937984,
+      4353670656,
+      123641244
+    ]
+  ],
+  "train": [
+    "c06/03261",
+    "c06/02369",
+    "c07/00237",
+    "c07/13663",
+    "c08/01608",
+    "c08/03025",
+    "c09/06984",
+    "c09/07530",
+    "c10/01311",
+    "c10/01745",
+    "c06/10442",
+    "c07/15989",
+    "c08/02374",
+    "c09/08106",
+    "c10/04760",
+    "c07/15718",
+    "c07/01738",
+    "c07/16904",
+    "c06/31371",
+    "c08/01723",
+    "c10/02953"
+  ],
+  "development": [
+    "c06/19002",
+    "c07/11679",
+    "c08/00122",
+    "c10/02662",
+    "c07/14858",
+    "c10/00210"
+  ],
+  "sha256": {
+    "models/motion/balance.bin": "939db44e5ebae626902d157ad8830c8c65a1b0db8b179bf7bbf657cb8278a1e6",
+    "models/motion/drift.bin": "af7743c9628ff99c82b456887e0d591e5857068728e69097b5dc4512fcb02612",
+    "bench/PulseReplay.java": "31357c56432d224177a71c340e339e0fff4dec52cda8932ad8f11477134b97ad",
+    "data/vpt_manifest.json": "a0d2c81fdbd1e62eb22f24809e1a4ce851f4d91a7c9ca14b2e5c67d4c371a801",
+    "data/vpt_expanded.json": "791171dae3f524ea870df8678ec852dc53111fda035a61497f54fb5bebb5bb7d",
+    "bench/motion_balance_report.py": "f59e85289150129d185589681428ae26892c9be802f504662436bfd951950fe6",
+    "bench/motion_pulse_cache.py": "76c268c1440325ca4e2aaad873ccd5afb4319e05ed320bd568108ee2941afdd9",
+    "bench/motion_balance.py": "702a7e201c300cc077d6ec259929f2d9ee166510e01a91a012f8ecfab5520338",
+    "bench/motion_balance_fit.py": "dd7ee30d8d88a3418a22341aa230934430f92f7814144bfb70f16f4f71e440e6",
+    "bench/motion_veto.py": "628ff1e6b20d4cb0f68e4ff94eb0f24bb7d7c7ccbecf5e16351e4a1a87b7bf1f",
+    "bench/motion_veto_fit.py": "3606f234490c049097cfa01943cc2f2962084fe968accd08307dbebea1fd66a3",
+    "bench/motion_drift.py": "0e6e7bbe5ba58fa25cdae86ab9bbe0803709e8053e0a350cca5a91b7ab02c7ad",
+    "scripts/vpt_stream.py": "85fcc274ccc03419c6df11c7bbaa32b056892a42f5e126183d11f6678e890f53",
+    "shira/optim.py": "8911b9edd5f586aad6017bbbc7a600fd376e86fc17eb57f48c4f7a16a8095393",
+    "reports/motion-balance-dev.json": "f9ab3c3f60dd075df60e35c21c3e9e659bc7626caaa89757f9ad905bbf2caabe",
+    "reports/motion-veto-dev.json": "d69fb6671ac7634243c171f3b43615e357151c2206a6a624333f6ef1096aae4e"
+  },
+  "parameters": {
+    "new_controls": [
+      "jump",
+      "sprint"
+    ],
+    "eligible": "8 consecutive new RGB, W already held, Shift not held",
+    "jump_on": 0.38,
+    "sprint_on": 0.62,
+    "release": 0.1,
+    "cooldown_ticks": 9,
+    "arm_ticks": 160,
+    "ground_estimate": "constant support for all policies"
+  },
+  "methods": [
+    "drift",
+    "raw_hysteresis",
+    "sprint",
+    "jump",
+    "balance"
+  ],
+  "schedules": [
+    "20",
+    "10",
+    "5",
+    "mixed",
+    "4"
+  ],
+  "acceptance": "All seven criteria() checks. 20 Hz primary. Other streams must equal baseline. No tuning from held episodes.",
+  "draws": 16000,
+  "bootstrap_seed": 728245
+}
