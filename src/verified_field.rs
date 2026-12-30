@@ -44,8 +44,10 @@ pub(super) fn click_empty(s: &Snapshot, a: &Action, halt: &Halt) -> Result<(), S
 pub(super) fn focused(w: &Target, a: &Action, halt: &Halt) -> Result<Snapshot, String> {
     // A mouse release is queued too. Check the resulting focus twice.
     let _com = Apartment::init().ok_or(BEFORE)?;
+    tick("wait.start");
     for _ in 0..10 {
         std::thread::sleep(std::time::Duration::from_millis(7));
+        tick("wait.click");
         live(w, halt)?;
         let Some(binding) = Binding::bind(w) else {
             continue;
@@ -70,36 +72,20 @@ struct Binding {
     automation: IUIAutomation,
     element: IUIAutomationElement,
     control: HWND,
-    request: IUIAutomationCacheRequest,
 }
 
 impl Binding {
     fn bind(w: &Target) -> Option<Self> {
+        tick("bind.start");
         let control = native_focus(w)?;
         unsafe {
             let automation = automation().ok()?;
-            let request = automation.CreateCacheRequest().ok()?;
-            // Only metadata is requested here. Never retrieve a Value before
-            // proving ownership, editability and password status independently.
-            for id in [
-                UIA_NativeWindowHandlePropertyId,
-                UIA_ProcessIdPropertyId,
-                UIA_ControlTypePropertyId,
-                UIA_HasKeyboardFocusPropertyId,
-                UIA_IsEnabledPropertyId,
-                UIA_IsOffscreenPropertyId,
-                UIA_IsPasswordPropertyId,
-                UIA_NamePropertyId,
-                UIA_BoundingRectanglePropertyId,
-            ] {
-                request.AddProperty(id).ok()?;
-            }
             let element = automation.GetFocusedElement().ok()?;
+            tick("bind.focus");
             Some(Self {
                 automation,
                 element,
                 control,
-                request,
             })
         }
     }
@@ -107,52 +93,36 @@ impl Binding {
     // Only a dedicated child edit hosted by this process is eligible. Require
     // the native focus, UIA identity, position and name to agree independently.
     fn checked_value(&self, w: &Target, a: &Action) -> Option<windows::core::BSTR> {
+        tick("value.start");
         let h = self.control;
         if native_focus(w)? != h || h == hwnd(w) || password(h) {
             return None;
         }
         unsafe {
-            #[cfg(test)]
-            let separate = SEPARATE_READS.with(|v| v.get());
-            #[cfg(not(test))]
-            let separate = false;
-            let e = if separate {
-                self.automation.GetFocusedElement().ok()?
-            } else {
-                self.automation
-                    .GetFocusedElementBuildCache(&self.request)
-                    .ok()?
-            };
-            macro_rules! property {
-                ($fresh:ident, $cached:ident) => {
-                    if separate {
-                        e.$fresh().ok()?
-                    } else {
-                        e.$cached().ok()?
-                    }
-                };
-            }
+            let e = self.automation.GetFocusedElement().ok()?;
+            tick("value.focus");
             if !self
                 .automation
                 .CompareElements(&self.element, &e)
                 .ok()?
                 .as_bool()
-                || (property!(CurrentNativeWindowHandle, CachedNativeWindowHandle)) != h
-                || (property!(CurrentProcessId, CachedProcessId)) as u32 != w.pid
+                || e.CurrentNativeWindowHandle().ok()? != h
+                || e.CurrentProcessId().ok()? as u32 != w.pid
                 || GetAncestor(h, GA_ROOT) != hwnd(w)
-                || (property!(CurrentControlType, CachedControlType)) != UIA_EditControlTypeId
-                || !(property!(CurrentHasKeyboardFocus, CachedHasKeyboardFocus)).as_bool()
-                || !(property!(CurrentIsEnabled, CachedIsEnabled)).as_bool()
-                || (property!(CurrentIsOffscreen, CachedIsOffscreen)).as_bool()
-                || (property!(CurrentIsPassword, CachedIsPassword)).as_bool()
-                || (property!(CurrentName, CachedName)).to_string() != a.label
+                || e.CurrentControlType().ok()? != UIA_EditControlTypeId
+                || !e.CurrentHasKeyboardFocus().ok()?.as_bool()
+                || !e.CurrentIsEnabled().ok()?.as_bool()
+                || e.CurrentIsOffscreen().ok()?.as_bool()
+                || e.CurrentIsPassword().ok()?.as_bool()
+                || e.CurrentName().ok()?.to_string() != a.label
             {
                 return None;
             }
-            let r = property!(CurrentBoundingRectangle, CachedBoundingRectangle);
+            let r = e.CurrentBoundingRectangle().ok()?;
             if normalized(w, [r.left, r.top, r.right, r.bottom])? != a.target_box? {
                 return None;
             }
+            tick("value.metadata");
             let pattern: IUIAutomationValuePattern =
                 e.GetCurrentPatternAs(UIA_ValuePatternId).ok()?;
             if pattern.CurrentIsReadOnly().ok()?.as_bool()
@@ -162,7 +132,9 @@ impl Binding {
             {
                 return None;
             }
-            pattern.CurrentValue().ok()
+            let v = pattern.CurrentValue().ok();
+            tick("value.read");
+            v
         }
     }
 }
@@ -185,9 +157,11 @@ pub(super) fn perform(s: &Snapshot, a: &Action, halt: &Halt) -> Result<Snapshot,
     send_text(w, &a.arg, halt, control)?;
     // The target processes SendInput asynchronously. Require two identical
     // reads bracketing a fresh window inspection. Never resubmit any input.
+    tick("wait.queue");
     for _ in 0..24 {
         std::thread::sleep(std::time::Duration::from_millis(10));
         live_edit(w, control, halt)?;
+        tick("wait.text");
         let v = edit.checked_value(w, a).ok_or(AFTER)?;
         if !v.iter().copied().eq(a.arg.encode_utf16()) {
             if v.len() >= a.arg.encode_utf16().count()
@@ -198,6 +172,7 @@ pub(super) fn perform(s: &Snapshot, a: &Action, halt: &Halt) -> Result<Snapshot,
             continue;
         }
         std::thread::sleep(std::time::Duration::from_millis(35));
+        tick("wait.settle");
         let mut next = inspect(w.clone(), false, halt.clone())?;
         if !matches(&next, a) || edit.checked_value(w, a).ok_or(AFTER)? != v {
             return Err(AFTER.into());

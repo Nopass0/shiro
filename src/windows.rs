@@ -178,11 +178,36 @@ thread_local! {
 #[cfg(test)]
 thread_local! {
     // Only varies the property transport. All validations stay enabled.
-    static SEPARATE_READS: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
+    static CACHE_ONLY: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
+    static TIMINGS: std::cell::RefCell<Option<Profile>> = const {std::cell::RefCell::new(None)};
 }
 #[cfg(test)]
-pub(crate) fn compare_property_calls(separate: bool) {
-    SEPARATE_READS.with(|v| v.set(separate));
+type Profile = (std::time::Instant, Vec<(&'static str, u64)>);
+#[cfg(test)]
+pub(crate) fn profile_start() {
+    TIMINGS.with(|t| {
+        t.replace(Some((std::time::Instant::now(), Vec::with_capacity(96))));
+    });
+}
+#[cfg(test)]
+pub(crate) fn profile_finish() -> Vec<(&'static str, u64)> {
+    tick("end");
+    TIMINGS.with(|t| t.take().unwrap().1)
+}
+#[inline(always)]
+fn tick(_id: &'static str) {
+    #[cfg(test)]
+    TIMINGS.with(|t| {
+        if let Some((last, trace)) = t.borrow_mut().as_mut() {
+            let now = std::time::Instant::now();
+            trace.push((_id, (now - *last).as_micros() as u64));
+            *last = now;
+        }
+    });
+}
+#[cfg(test)]
+pub(crate) fn compare_tree_calls(cache_only: bool) {
+    CACHE_ONLY.with(|v| v.set(cache_only));
 }
 
 pub(crate) struct Observer {
@@ -219,8 +244,11 @@ fn automation() -> windows::core::Result<IUIAutomation> {
     }
 }
 unsafe fn tree(s: &mut Snapshot, halt: &Halt) -> windows::core::Result<()> {
+    tick("tree.begin");
     let u = automation()?;
+    tick("tree.client");
     let root = u.ElementFromHandle(hwnd(&s.win))?;
+    tick("tree.root");
     let request = u.CreateCacheRequest()?;
     for id in [
         UIA_ControlTypePropertyId,
@@ -233,9 +261,15 @@ unsafe fn tree(s: &mut Snapshot, halt: &Halt) -> windows::core::Result<()> {
     ] {
         request.AddProperty(id)?;
     }
+    #[cfg(test)]
+    if CACHE_ONLY.with(|v| v.get()) {
+        request.SetAutomationElementMode(AutomationElementMode_None)?;
+    }
     let cond = u.CreateTrueCondition()?;
+    tick("tree.request");
     let elements = root.FindAllBuildCache(TreeScope_Descendants, &cond, &request)?;
     let count = elements.Length()?;
+    tick("tree.search");
     for i in 0..count.min(3000) {
         if halt.stopped() {
             break;
@@ -283,6 +317,7 @@ unsafe fn tree(s: &mut Snapshot, halt: &Halt) -> windows::core::Result<()> {
             source: "uia".into(),
         });
     }
+    tick("tree.properties");
     if !s.nodes.is_empty() {
         s.via = "UI Automation".into();
     }
@@ -469,6 +504,7 @@ pub fn inspect(win: Target, pixels: bool, halt: Halt) -> Result<Snapshot, String
         let _ = SetThreadDpiAwarenessContext(DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2);
     }
     unchanged(&win)?;
+    tick("inspect.identity");
     let mut s = Snapshot {
         field_checked: false,
         editor: None,
@@ -483,6 +519,7 @@ pub fn inspect(win: Target, pixels: bool, halt: Halt) -> Result<Snapshot, String
     if apartment.is_some() {
         let _ = unsafe { tree(&mut s, &halt) };
     }
+    tick("inspect.after_tree");
     halt.check()?;
     if !s.protected {
         unsafe {
@@ -500,6 +537,7 @@ pub fn inspect(win: Target, pixels: bool, halt: Halt) -> Result<Snapshot, String
             }
         }
     }
+    tick("inspect.children");
     if !s.protected && notepad::supports(&s.win) {
         // The native edit can lose keyboard focus while the user types the
         // request into Shiro. A single stable editor can be proposed, but
@@ -524,6 +562,7 @@ pub fn inspect(win: Target, pixels: bool, halt: Halt) -> Result<Snapshot, String
     }
     unchanged(&s.win)?;
     halt.check()?;
+    tick("inspect.finish");
     Ok(s)
 }
 
@@ -629,7 +668,9 @@ fn mouse(flags: MOUSE_EVENT_FLAGS, data: i32) -> INPUT {
     }
 }
 fn dispatch(batch: &[INPUT]) -> Result<(), String> {
+    tick("send.before");
     let sent = unsafe { SendInput(batch, size_of::<INPUT>() as i32) } as usize;
+    tick("send.input");
     if sent != batch.len() {
         if sent > 0 {
             let mut release = vec![];
@@ -843,7 +884,9 @@ fn click(s: &Snapshot, a: &Action, halt: &Halt) -> Result<(), String> {
     } else {
         return Err("Нет подтверждения расположения цели.".into());
     }
+    tick("click.before_aim");
     aim(win, q, halt)?;
+    tick("click.aim");
     let seq = [mouse(MOUSEEVENTF_LEFTDOWN, 0), mouse(MOUSEEVENTF_LEFTUP, 0)];
     if a.op == DOUBLE {
         dispatch(&[seq[0], seq[1], seq[0], seq[1]])
@@ -944,6 +987,7 @@ pub fn perform(s: Option<Snapshot>, a: Action, halt: Halt) -> Result<Option<Snap
     }
     foreground_target(win, &halt)?;
     live(win, &halt)?;
+    tick("perform.focus");
     if a.op == CLICK && a.proof == "uia" && a.target_box.is_some() {
         verified_field::click_empty(&screen, &a, &halt)?;
         return verified_field::focused(win, &a, &halt).map(Some);

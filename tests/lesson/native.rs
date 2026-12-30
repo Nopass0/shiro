@@ -170,13 +170,15 @@ fn exercise(folder: &Path, brain: &mut Planner, test: usize, names: [&str; 2]) -
             assert_eq!(a.arg, args[step / 2]);
         }
         assert_eq!(desktop::foreground().as_ref(), Ok(&win));
+        desktop::profile_start();
         let start = Instant::now();
         let input = desktop::perform(Some(screen), a, halt.clone());
         let perform_us = start.elapsed().as_micros();
+        let ticks = desktop::profile_finish();
         trace.push(
             json!({"step":step,"proposal":proposal,"plan":result["plan"],"source":result["source"],
             "network_goals":result["network_goals"],"decision_us":result["decision_us"],
-            "with_pipe_us":latency,"perform_us":perform_us}),
+            "with_pipe_us":latency,"perform_us":perform_us, "trace_us":ticks}),
         );
         if ((test == 3 || test == 4) && step == 0) || (test == 5 && step == 1) {
             let why = input.expect_err("unverified input was accepted");
@@ -236,17 +238,13 @@ fn real_controls_with_swapped_focus_and_truncated_text() {
     // Counterbalance startup effects. Same hardware/process, same six
     // layouts and same approval gates. Each row starts a fresh child.
     let mut pairs = Vec::new();
-    for mode in [0, 1, 2, 3, 3, 2, 1, 0] {
-        desktop::compare_property_calls(mode & 2 == 0);
-        let _client = if mode & 1 == 1 {
-            Some(desktop::keep_automation().unwrap())
-        } else {
-            None
-        };
+    for mode in [0, 1, 1, 0] {
+        desktop::compare_tree_calls(mode == 1);
+        let _client = desktop::keep_automation().unwrap();
         for test in 0..3 {
             let values = names[test];
             let summary = exercise(folder, &mut brain, test, values);
-            pairs.push(json!({"client":mode&1==1, "batch":mode&2!=0, "case":summary}));
+            pairs.push(json!({"client":true, "metadata_only":mode==1, "case":summary}));
         }
         fs::write(
             folder.join("paired.json"),
@@ -254,7 +252,7 @@ fn real_controls_with_swapped_focus_and_truncated_text() {
         )
         .unwrap();
     }
-    desktop::compare_property_calls(false);
+    desktop::compare_tree_calls(true);
     let _client = desktop::keep_automation().unwrap();
     let mut reports = vec![];
     for (test, values) in names.into_iter().enumerate() {
