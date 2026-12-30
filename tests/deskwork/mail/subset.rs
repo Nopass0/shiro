@@ -218,7 +218,7 @@ fn runtime(indices: [usize; 2]) {
     );
 }
 
-fn approve(lab: &mut Lab, stage: &str, headings: [&str; 2]) {
+pub(super) fn approve(lab: &mut Lab, stage: &str, headings: [&str; 2]) {
     lab.lower("Выбрать показатели");
     lab.click("Выбрать показатели");
     lab.view(stage);

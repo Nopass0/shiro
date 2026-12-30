@@ -19,6 +19,11 @@ from integrations.office.statement import MAX_COMMAND
 from .office_outbox import MARKER, column_data, generate, source_for
 
 BASE = Path("staging/office-columns")
+TRANSFER = os.getenv("SHIRO_PAIR_TRANSFER") == "1"
+if TRANSFER:
+    from . import office_pair_transfer as linked
+
+    BASE = Path("staging") / linked.FOLDER
 
 
 def local_program():
@@ -36,7 +41,7 @@ def local_program():
     )
     check(
         regular(BASE.absolute(), directory=True)
-        and (BASE / "fixture").read_bytes() == MARKER,
+        and (BASE / "fixture").read_bytes() == (linked.MARKER if TRANSFER else MARKER),
         "fixture",
     )
     return program
@@ -44,8 +49,13 @@ def local_program():
 
 def run():
     program = local_program()
-    seed = int((BASE / "seed.txt").read_text(encoding="ascii"))
-    expected = generate(column_data(seed), source_for("columns")[1])
+    if TRANSFER:
+        seed = json.loads((BASE / "source.json").read_bytes())["seed"]
+        check(type(seed) is int and 1_000_000 <= seed < 990_000_000, "seed")
+        expected = generate(linked.summary(seed), linked.CHOSEN)
+    else:
+        seed = int((BASE / "seed.txt").read_text(encoding="ascii"))
+        expected = generate(column_data(seed), source_for("columns")[1])
     sys.addaudithook(disable_network)
     raw = sys.stdin.buffer.read(MAX_COMMAND + 1)
     check(1 < len(raw) <= MAX_COMMAND and raw.endswith(b"\n"), "input")

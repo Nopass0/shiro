@@ -16,7 +16,9 @@ const SEED: u32 = 419956091;
 fn sample(index: usize, scene: &std::path::Path) -> (Vec<i16>, Value) {
     let records: Value =
         serde_json::from_str(include_str!("../../../../reports/office-request-cl15.json")).unwrap();
-    let target = if (17..=22).contains(&index) {
+    let target = if (23..=25).contains(&index) {
+        super::super::continuation::target(index, scene)
+    } else if (17..=22).contains(&index) {
         super::super::subset::target(index, scene)
     } else if (14..=16).contains(&index) {
         super::super::outbox::speech::target(index, scene)
@@ -70,7 +72,7 @@ fn sample(index: usize, scene: &std::path::Path) -> (Vec<i16>, Value) {
     let dir = std::env::current_dir()
         .unwrap()
         .join("bench/fixtures/office");
-    let file = if (14..=22).contains(&index) {
+    let file = if (14..=25).contains(&index) {
         scene.join(format!("spoken-{index}.wav"))
     } else if index == 13 {
         scene.join("grid-repair.wav")
@@ -276,6 +278,7 @@ pub(in crate::deskwork::sheet) fn listen(
     assert_eq!(std::env::var("SHIRO_LAB_PLAYBACK").as_deref(), Ok("1"));
     assert!(lab.app.engine.is_none() && lab.app.worker.is_some());
     let (samples, target) = sample(index, &lab.scene);
+    let condition = (17..=24).contains(&index);
     let startup = Instant::now();
     let reused = ready.is_some();
     let worker = if let Some(worker) = ready {
@@ -299,10 +302,10 @@ pub(in crate::deskwork::sheet) fn listen(
     if index >= 5 {
         lab.app.state.input_ready = true;
         lab.view("listed");
-        if index >= 17 {
+        if condition {
             lab.lower("Сказать условие");
         }
-        lab.click(if index >= 17 {
+        lab.click(if condition {
             "Сказать условие"
         } else if index >= 14 {
             "Назвать столбцы"
@@ -332,8 +335,8 @@ pub(in crate::deskwork::sheet) fn listen(
         allow_question: index == 4,
         folder: (5..12).contains(&index),
         grid: (12..=13).contains(&index),
-        columns: (14..=16).contains(&index),
-        condition: index >= 17,
+        columns: matches!(index, 14..=16 | 25),
+        condition,
     };
     // Как у callback реального устройства, выдача блоков не должна
     // зависеть от перерисовки окна или ожидания ответа планировщика.
@@ -377,8 +380,8 @@ pub(in crate::deskwork::sheet) fn listen(
     }
     // В опыте с исправлением микрофон (виртуальный источник) остаётся
     // включён до отказа или принятия, иначе клиент обязан снять подсказку.
-    lab.app.state.mic = matches!(index, 11..=22);
-    let mut observed = if index >= 17 {
+    lab.app.state.mic = matches!(index, 11..=25);
+    let mut observed = if condition {
         lab.app.work.sheet.condition_review().unwrap_or(Value::Null)
     } else if index >= 14 {
         lab.app

@@ -61,7 +61,13 @@ pub(in crate::deskwork::sheet) fn command(cmd: &mut Command, scratch: PathBuf) -
     if std::env::var("SHIRO_TEST_APPS").as_deref() == Ok("1")
         && std::env::var("GITHUB_ACTIONS").as_deref() == Ok("true")
     {
-        for key in ["GITHUB_ACTIONS", "RUNNER_TEMP", "CALC_PROGRAM", "RUNNER_OS"] {
+        for key in [
+            "GITHUB_ACTIONS",
+            "RUNNER_TEMP",
+            "CALC_PROGRAM",
+            "RUNNER_OS",
+            "SHIRO_PAIR_TRANSFER",
+        ] {
             if let Some(value) = std::env::var_os(key) {
                 cmd.env(key, value);
             }

@@ -15,6 +15,8 @@ use image::{
     ExtendedColorType, ImageEncoder,
 };
 use std::{fs, sync::Arc};
+#[path = "mail/continuation.rs"]
+mod continuation;
 #[path = "mail/decision.rs"]
 mod decision;
 #[path = "mail/envelope.rs"]

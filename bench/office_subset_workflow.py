@@ -68,7 +68,7 @@ def example(seed):
     return "".join(";".join(row) + "\r\n" for row in a).encode(), [b[0], *rows]
 
 
-def prepare(folder, seed, *, table=example, marker=SOURCE):
+def prepare(folder, seed, *, table=example, marker=SOURCE, convert=None):
     from openpyxl import Workbook
     from openpyxl.styles import Font
 
@@ -88,11 +88,17 @@ def prepare(folder, seed, *, table=example, marker=SOURCE):
     for cells in ws.iter_rows(min_row=2, max_col=1):
         cells[0].number_format = "#,##0.00"
     ws.freeze_panes = "A2"
-    wb.save(folder / SECOND)
+    original = io.BytesIO()
+    wb.save(original)
+    source = original.getvalue()
+    with (folder / SECOND).open("xb") as target:
+        target.write(convert(source) if convert else source)
     info = {
         "seed": seed,
         "files": {name: digest((folder / name).read_bytes()) for name in INPUTS},
     }
+    if convert:
+        info["converted_from"] = digest(source)
     (folder / "source.json").write_text(
         json.dumps(info, ensure_ascii=False, indent=2) + "\n", encoding="utf8"
     )
@@ -156,14 +162,15 @@ def source_check(folder, *, table=example, marker=SOURCE):
     return seed
 
 
-def products(folder, seed, *, table=example):
+def products(folder, seed, *, table=example, right_prior=None, tamper_file=None):
     from collections import Counter
 
     from shira.deskwork.office import workbook
 
     root = folder / OUT
     require(
-        not any(folder.glob("*.eml"))
+        {f.name for f in folder.glob("*.eml")}
+        == ({tamper_file} if tamper_file else set())
         and {f.name for f in root.iterdir()} == {BOOK, MESSAGE},
         "Письмо или таблица вне разрешённой папки",
     )
@@ -206,9 +213,9 @@ def products(folder, seed, *, table=example):
             "Вторая по строкам": y_total,
             "Вторая минус первая": 0,
             "Первая по прежнему итогу": None,
-            "Вторая по прежнему итогу": None,
+            "Вторая по прежнему итогу": right_prior,
             "Отклонение первой": None,
-            "Отклонение второй": None,
+            "Отклонение второй": None if right_prior is None else y_total - right_prior,
             "Отбор": LABEL,
             "Подходит строк": 2,
         },

@@ -20,6 +20,7 @@ on:
           - pair_condition
           - pair_intent
           - pair_forms
+          - pair_transfer
           - pair_preference
 
 permissions:
@@ -33,7 +34,7 @@ env:
 
 jobs:
   calc:
-    if: inputs.suite != 'pair_client' && inputs.suite != 'pair_condition' && inputs.suite != 'pair_intent' && inputs.suite != 'pair_forms' && inputs.suite != 'pair_preference'
+    if: inputs.suite != 'pair_client' && inputs.suite != 'pair_condition' && inputs.suite != 'pair_intent' && inputs.suite != 'pair_forms' && inputs.suite != 'pair_preference' && inputs.suite != 'pair_transfer'
     runs-on: windows-2025
     timeout-minutes: 25
     name: Calc visual input on Windows
@@ -131,7 +132,7 @@ jobs:
         run: throw 'The independent XLSX to CSV export did not match.'
 
   pair_client:
-    if: inputs.suite == 'pair_client' || inputs.suite == 'pair_condition' || inputs.suite == 'pair_intent' || inputs.suite == 'pair_forms' || inputs.suite == 'pair_preference'
+    if: inputs.suite == 'pair_client' || inputs.suite == 'pair_condition' || inputs.suite == 'pair_intent' || inputs.suite == 'pair_forms' || inputs.suite == 'pair_preference' || inputs.suite == 'pair_transfer'
     name: Two-file voice and desktop check (${{ inputs.suite }})
     runs-on: windows-2025
     timeout-minutes: 28
@@ -146,14 +147,14 @@ jobs:
         with:
           python-version: '3.12'
       - name: Prepare a verified temporary installation
-        if: inputs.suite == 'pair_client'
+        if: inputs.suite == 'pair_client' || inputs.suite == 'pair_transfer'
         shell: pwsh
         run: |
           $deps = Join-Path $env:RUNNER_TEMP 'calc-olefile.txt'
           'olefile==0.47 --hash=sha256:543c7da2a7adadf21214938bb79c83ea12b473a4b6ee4ad4bf854e7715e13d1f' | Set-Content -Encoding ascii -LiteralPath $deps
           python -m pip install --no-deps --only-binary=:all: --require-hashes -r $deps
       - name: Validate the official MSI and headers, extract to temporary storage
-        if: inputs.suite == 'pair_client'
+        if: inputs.suite == 'pair_client' || inputs.suite == 'pair_transfer'
         shell: pwsh
         run: ./bench/office_calc_prepare.ps1
       - name: Prepare the isolated runtime and verified speech assets
@@ -171,6 +172,40 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw 'Acoustic assets failed verification' }
           & .\.venv\Scripts\python.exe -B -m scripts.get_audio
           if ($LASTEXITCODE -ne 0) { throw 'Missing pinned audio input models' }
+      - name: Prepare a new Calc export and three isolated speech turns
+        if: inputs.suite == 'pair_transfer'
+        run: |
+          & .\.venv\Scripts\python.exe -B -m pytest -q tests/test_office_pair_transfer.py tests/test_office_order.py tests/test_office_pair_intent.py tests/test_office_outbox.py
+          if ($LASTEXITCODE -ne 0) { throw 'Independent worksheet verification failed' }
+          cargo test --quiet --locked --bin shiro sheet::compare:: -- --include-ignored --test-threads=1
+          if ($LASTEXITCODE -ne 0) { throw 'Comparison or copy identity regression' }
+          $seed = Get-Random -Minimum 1000000 -Maximum 990000000
+          Write-Host "Synthetic transfer $seed"
+          & .\.venv\Scripts\python.exe -B -m bench.office_pair_transfer staging/office-transfer --prepare $seed --program "$env:CALC_PROGRAM"
+          if ($LASTEXITCODE -ne 0) { throw 'Cannot export a verified test workbook in LibreOffice' }
+      - name: Transfer the reviewed file to Edge, Calc and Writer without sending either draft
+        if: inputs.suite == 'pair_transfer'
+        env:
+          SHIRO_TEST_APPS: '1'
+          SHIRO_PAIR_TRANSFER: '1'
+          SHIRO_OFFICE_REPORT: '1'
+          SHIRO_LAB_PLAYBACK: '1'
+          SHIRO_OFFICE_VOICE: '1'
+        run: |
+          cargo test --quiet --locked --bin shiro office_pair_transfer_runtime -- --ignored --nocapture --test-threads=1
+          if ($LASTEXITCODE -ne 0) { throw 'Window route did not finish' }
+          & .\.venv\Scripts\python.exe -B -m bench.office_pair_transfer staging/office-transfer --verify --windows
+          if ($LASTEXITCODE -ne 0) { throw 'File, frame, voice or privacy mismatch' }
+      - name: Preserve synthetic transfer evidence
+        if: always() && inputs.suite == 'pair_transfer'
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: office-transfer
+          path: |
+            staging/office-transfer/**
+            !staging/office-transfer/apps/*.txt
+          if-no-files-found: warn
+          retention-days: 5
       - name: Check ambiguity, cancellation and a fresh external workbook
         if: inputs.suite == 'pair_client'
         run: |

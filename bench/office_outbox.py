@@ -235,6 +235,10 @@ def proof(folder, seed, direct=None):
     ids, expected, n = totals(source, chosen)
     if chosen:
         require(ids != totals(source)[0], "Отбор по цене дал то же решение")
+    return proof_files(out, source, input_bytes, chosen, ids, expected, n)
+
+
+def proof_files(out, source, input_bytes, chosen, ids, expected, n, *, layout=None):
     task = read(out / BOOK)
     word = read(out / NAME)
     letter = read(out / DRAFT)
@@ -251,17 +255,26 @@ def proof(folder, seed, direct=None):
     # Исходные итоги остаются на листе «Сверка» и проверяются ниже.
     for i, row in zip(ids, expected, strict=True):
         records[-1][i] = str(row[2])
-    require(check["Данные"][0] == records[0], "Не тот лист или заголовки")
+    if layout is not None:
+        require(sorted(layout) == list(range(len(records[0]))), "Порядок столбцов")
+    else:
+        layout = list(range(len(records[0])))
+    require(
+        check["Данные"][0] == [records[0][j] for j in layout],
+        "Не тот лист или заголовки",
+    )
     for visible, original in zip(check["Данные"][1:], records[1:], strict=True):
         require(
-            visible[0] == original[0]
+            visible[layout.index(0)] == original[0]
             and len(visible) == len(original)
             and all(
-                Decimal(str(x).replace(",", ".")) == Decimal(y.replace(",", "."))
-                for x, y in zip(visible[1:], original[1:], strict=True)
+                Decimal(str(visible[layout.index(k)]).replace(",", "."))
+                == Decimal(original[k].replace(",", "."))
+                for k in range(1, len(original))
             ),
             "В локальной копии не те исходные строки",
         )
+    ids = [layout.index(k) for k in ids]
     for k, (row, (name, old, total, delta)) in enumerate(
         zip(sheet[1:], expected, strict=True)
     ):
@@ -291,6 +304,9 @@ def proof(folder, seed, direct=None):
                 "В-921",
                 "Ф-41",
                 "филиалов",
+                "Код заказа",
+                "Начисления.csv",
+                "Возвраты.xlsx",
             )
         ),
         "Обнаружены исходные сведения",
@@ -344,6 +360,10 @@ def verify(folder, require_browser=False, direct=None, *, pair_apps=False):
         "Изменена проверка подмены",
     )
     files = proof(folder, seed, direct)
+    return trace(folder, seed, files, require_browser, direct, pair_apps)
+
+
+def trace(folder, seed, files, require_browser, direct, pair_apps):
     log = json.loads(read(folder / "route.json"))
     steps = []
     apps = {}
@@ -358,7 +378,11 @@ def verify(folder, require_browser=False, direct=None, *, pair_apps=False):
             stage = p["stage"]
             require(
                 stage.isascii()
-                and stage.isalpha()
+                and (
+                    stage.isalpha()
+                    or direct == "transfer"
+                    and stage in ("approved_cost", "approved_income")
+                )
                 and p["file"] == f"{idx:02}-{stage}.png",
                 "Имя кадра",
             )
@@ -443,7 +467,11 @@ def verify(folder, require_browser=False, direct=None, *, pair_apps=False):
         "click.Сохранить отчёт DOCX",
         "view.saved",
     ]
-    if direct:
+    if direct == "transfer":
+        from .office_pair_transfer import prelude
+
+        expected[:8] = prelude()
+    elif direct:
         expected[:8] = [
             "view.start",
             "view.single",

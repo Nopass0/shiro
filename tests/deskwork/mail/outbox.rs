@@ -48,9 +48,6 @@ fn office_outbox_runtime() {
     });
     let out = dir.join("Сверка Shiro 01");
     let archive = dir.join("Отменено Shiro 01");
-    let tab = out.join("Сверка.xlsx");
-    let doc = out.join("Отчёт по сверке.docx");
-    let draft = out.join("Черновик сверки 01.eml");
     assert_eq!(fs::read(scene.join("fixture")).unwrap(), b"shiro-outbox-v1");
     assert!([&scene, &dir, &source].into_iter().all(|p| !p.is_symlink()));
     assert!(!scene.join("route.json").exists() && !out.exists() && !archive.exists());
@@ -122,6 +119,17 @@ fn office_outbox_runtime() {
             assert!(!out.exists() && !archive.exists() && !lab.app.work.sheet.folder.has_catalog());
         }
     }
+    publish(lab, source, columns, original);
+}
+
+// Общая проверка обоих входов. Во втором случае источник — исходный лист из пары.
+pub(super) fn publish(mut lab: Lab, source: PathBuf, columns: bool, original: Vec<u8>) {
+    let dir = source.parent().unwrap();
+    let out = dir.join("Сверка Shiro 01");
+    let archive = dir.join("Отменено Shiro 01");
+    let tab = out.join("Сверка.xlsx");
+    let doc = out.join("Отчёт по сверке.docx");
+    let draft = out.join("Черновик сверки 01.eml");
     let plan = lab.app.work.sheet.preview.as_ref().expect("Нет задания");
     assert!(plan.source.from_folder() && lab.pages >= 2 && !plan.only_differences);
     assert_eq!(plan.selected.len(), 2);
