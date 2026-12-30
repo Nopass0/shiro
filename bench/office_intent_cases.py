@@ -77,7 +77,9 @@ def rows_for_review():
         for ask in [f"Сверь {x} и {y}", f"Проверь, совпадает ли {x} с {z}"]:
             rows.append([f"{a}|{a}", "|".join(right), "-", ask])
             rows.append(["|".join(left), f"{b}|{b}", "-", ask])
-    return rows
+    # При равных названиях их перестановка не меняет задачу.
+    # Оставляем один экземпляр каждого набора полей, команды и ответа.
+    return list(dict.fromkeys(tuple(r) for r in rows))
 
 
 def inspect(binary):

@@ -63,3 +63,35 @@ def test_external_commands_precede_new_model():
     assert hashlib.sha256(control).hexdigest() == baseline["dataset_sha256_lf"]
     assert baseline["cases"] == 10 and baseline["positive"] == 7
     assert baseline["matched"] == 0 and baseline["wrong_choice"] == 0
+
+
+def test_first_transfer_before_reading_holdout_b():
+    a, b = (
+        json.loads(Path("reports/office-intent-" + suffix + ".json").read_bytes())
+        for suffix in ("a-repeat", "b-first")
+    )
+    for name, sample in [("a", a), ("b", b)]:
+        source = Path("data/office-intent-" + name + ".tsv").read_bytes()
+        truth = [r.split("\t")[2] for r in source.decode().splitlines()]
+        for row in sample.values():
+            assert row["cases"] == len(truth) == 10
+            assert row["dataset_sha256_lf"] == hashlib.sha256(source).hexdigest()
+            assert row["wrong_choice"] == 0 and row["refused_correctly"] == 3
+            assert [r["target"] for r in row["details"]] == truth
+            assert row["matched"] == sum(
+                d["target"] == d["answer"] != "-" for d in row["details"]
+            )
+    assert [r["matched"] for r in a.values()] == [2, 4, 7]
+    assert [r["matched"] for r in b.values()] == [3, 3, 3]
+
+
+def test_development_control_at_all_orders():
+    from bench.office_intent_cases import rows_for_review
+
+    rows = rows_for_review()
+    report = json.loads(Path("reports/office-intent-cases.json").read_bytes())
+    assert len(rows) == len({tuple(r) for r in rows}) == 520
+    assert [r[2] for r in rows].count("-") == 400
+    for values in report.values():
+        assert not values["wrong_choice"] and values["refused_correctly"] == 400
+    assert [r["matched"] for r in report.values()] == [100, 108, 120]

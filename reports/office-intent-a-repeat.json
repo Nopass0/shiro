@@ -1,0 +1,194 @@
+{
+  "direct": {
+    "dataset_sha256_lf": "a6d88953399946857044e9b28bdb680ddc1829e52b408e868e8b6dbf3c02a001",
+    "cases": 10,
+    "positive": 7,
+    "matched": 2,
+    "needed_refusal": 3,
+    "refused_correctly": 3,
+    "wrong_choice": 0,
+    "abstained_on_positive": 5,
+    "median_us": 133.0,
+    "max_us": 26473,
+    "details": [
+      {
+        "id": 1,
+        "target": "21",
+        "answer": "-"
+      },
+      {
+        "id": 2,
+        "target": "21",
+        "answer": "21"
+      },
+      {
+        "id": 3,
+        "target": "12",
+        "answer": "-"
+      },
+      {
+        "id": 4,
+        "target": "11",
+        "answer": "-"
+      },
+      {
+        "id": 5,
+        "target": "22",
+        "answer": "-"
+      },
+      {
+        "id": 6,
+        "target": "12",
+        "answer": "-"
+      },
+      {
+        "id": 7,
+        "target": "22",
+        "answer": "22"
+      },
+      {
+        "id": 8,
+        "target": "-",
+        "answer": "-"
+      },
+      {
+        "id": 9,
+        "target": "-",
+        "answer": "-"
+      },
+      {
+        "id": 10,
+        "target": "-",
+        "answer": "-"
+      }
+    ]
+  },
+  "forms": {
+    "dataset_sha256_lf": "a6d88953399946857044e9b28bdb680ddc1829e52b408e868e8b6dbf3c02a001",
+    "cases": 10,
+    "positive": 7,
+    "matched": 4,
+    "needed_refusal": 3,
+    "refused_correctly": 3,
+    "wrong_choice": 0,
+    "abstained_on_positive": 3,
+    "median_us": 261.5,
+    "max_us": 914,
+    "details": [
+      {
+        "id": 1,
+        "target": "21",
+        "answer": "-"
+      },
+      {
+        "id": 2,
+        "target": "21",
+        "answer": "21"
+      },
+      {
+        "id": 3,
+        "target": "12",
+        "answer": "12"
+      },
+      {
+        "id": 4,
+        "target": "11",
+        "answer": "-"
+      },
+      {
+        "id": 5,
+        "target": "22",
+        "answer": "-"
+      },
+      {
+        "id": 6,
+        "target": "12",
+        "answer": "12"
+      },
+      {
+        "id": 7,
+        "target": "22",
+        "answer": "22"
+      },
+      {
+        "id": 8,
+        "target": "-",
+        "answer": "-"
+      },
+      {
+        "id": 9,
+        "target": "-",
+        "answer": "-"
+      },
+      {
+        "id": 10,
+        "target": "-",
+        "answer": "-"
+      }
+    ]
+  },
+  "full": {
+    "dataset_sha256_lf": "a6d88953399946857044e9b28bdb680ddc1829e52b408e868e8b6dbf3c02a001",
+    "cases": 10,
+    "positive": 7,
+    "matched": 7,
+    "needed_refusal": 3,
+    "refused_correctly": 3,
+    "wrong_choice": 0,
+    "abstained_on_positive": 0,
+    "median_us": 247.5,
+    "max_us": 1111,
+    "details": [
+      {
+        "id": 1,
+        "target": "21",
+        "answer": "21"
+      },
+      {
+        "id": 2,
+        "target": "21",
+        "answer": "21"
+      },
+      {
+        "id": 3,
+        "target": "12",
+        "answer": "12"
+      },
+      {
+        "id": 4,
+        "target": "11",
+        "answer": "11"
+      },
+      {
+        "id": 5,
+        "target": "22",
+        "answer": "22"
+      },
+      {
+        "id": 6,
+        "target": "12",
+        "answer": "12"
+      },
+      {
+        "id": 7,
+        "target": "22",
+        "answer": "22"
+      },
+      {
+        "id": 8,
+        "target": "-",
+        "answer": "-"
+      },
+      {
+        "id": 9,
+        "target": "-",
+        "answer": "-"
+      },
+      {
+        "id": 10,
+        "target": "-",
+        "answer": "-"
+      }
+    ]
+  }
+}
