@@ -238,7 +238,7 @@ class Decoder:
             self.in_file = mode == "start" and x == "document"
             self.in_row = mode == "start" and x == "row"
             self.form = x if mode == "start" and isinstance(x, tuple) and len(x)==3 and x[0] in ("form","single","point") else None
-            if self.race and self.ear is not None:
+            if self.race and (self.ear is not None or self.race & (1 << 52)):
                 self.net.turn_scores = []
             elif self.in_row or self.form:
                 # Не более 27 х 10 х 35 float32 для одной приватной диктовки.
@@ -334,7 +334,13 @@ class Decoder:
             }
             if self.race:
                 result["race"] = self.race
-                if self.ear is not None:
+                if self.race & (1 << 52):
+                    from .beacons_ear import vote as beacon_vote
+
+                    suggestion = None if key else beacon_vote(clean(text), self.net.turn_scores)
+                    if suggestion is not None:
+                        result["race_vote"] = suggestion
+                elif self.ear is not None:
                     from .race_ear import intent
                     from .race_gate import verify
 
