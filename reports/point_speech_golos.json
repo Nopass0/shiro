@@ -1,0 +1,90 @@
+{
+  "sources": [
+    "c96d5accdc60a7b245ec4c786fa0cb4699d39e5639a89f733764d28ccf973fe7",
+    "bf2e268b889307bc7ec0361c0f7df3b77c22bf8e943f2726d795fbf4e3c7cff4",
+    "ba694297e728d69969eb606d5653e953a1c5246776431dff0d02ddd9c9a55c07"
+  ],
+  "weights": "f2e11c84c68c2f04047ef8bb2e0423141d0d1a37442d2dbf9e39065e28ad58f2",
+  "graph": "b7e843dee0e656374e778171f9eaf0fbf2cc40c3226da45b903f81d5f17d4c59",
+  "count": 9994,
+  "analyzed": 1303,
+  "duration_s": 4931.984,
+  "by_cue": {
+    "invalid": {
+      "n": 211,
+      "signal": 199,
+      "cue": 4,
+      "guide": 0
+    },
+    "command": {
+      "n": 856,
+      "signal": 815,
+      "cue": 0,
+      "guide": 0
+    },
+    "покажи": {
+      "n": 113,
+      "signal": 110,
+      "cue": 109,
+      "guide": 0,
+      "literal": 84,
+      "learned": 109
+    },
+    "найди": {
+      "n": 101,
+      "signal": 96,
+      "cue": 89,
+      "guide": 0,
+      "literal": 75,
+      "learned": 87
+    },
+    "где": {
+      "n": 22,
+      "signal": 20,
+      "cue": 15,
+      "guide": 0,
+      "literal": 11,
+      "learned": 15
+    }
+  },
+  "outcomes": {
+    "invalid": {
+      "n": 211,
+      "literal_correct": 211,
+      "learned_correct": 211
+    },
+    "command": {
+      "n": 856,
+      "literal_correct": 856,
+      "learned_correct": 856
+    },
+    "present": {
+      "n": 236,
+      "gained": 41,
+      "lost": 0,
+      "literal_miss": 65,
+      "learned_correct": 211,
+      "literal_correct": 170,
+      "learned_miss": 25,
+      "literal_wrong": 1
+    },
+    "absent": {
+      "n": 236,
+      "literal_correct": 235,
+      "learned_correct": 236,
+      "literal_wrong": 1
+    },
+    "duplicate": {
+      "n": 236,
+      "literal_correct": 235,
+      "learned_correct": 236,
+      "literal_wrong": 1
+    }
+  },
+  "thread_ms": [
+    1.649,
+    5.382,
+    11.516,
+    85.786
+  ]
+}

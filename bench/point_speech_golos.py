@@ -94,7 +94,31 @@ def task(words, ref, group, i):
         yield group, subset, -1
 
 
-def run(work, dest, graph):
+def paired_tasks(words, ref, group, i):
+    """Predetermine all alternatives before looking at the decoded transcripts."""
+    rng = random.Random(630471 + i)
+    choices = sorted(words - {ref}, key=lambda w: (edits(ref, w), w))
+    for size in (3, 8, 14, 16, 23, 37, 48):
+        near = min(size - 2, 5)
+        slots = size - int(bool(label(ref)))
+        names = choices[:near] + rng.sample(choices[near:], slots - near)
+        if label(ref):
+            names.append(ref)
+        rng.shuffle(names)
+        if group not in CUES:
+            yield f"{size}_{group}", names, -1
+            continue
+        index = names.index(ref)
+        yield f"{size}_present", names, index
+        gone = names.copy()
+        gone[index] = next(w for w in choices if w not in names)
+        yield f"{size}_absent", gone, -1
+        twins = names.copy()
+        twins[(index + rng.randint(1, size - 1)) % size] = ref
+        yield f"{size}_duplicate", twins, -1
+
+
+def run(work, dest, graph, *, paired=False):
     import pyarrow.parquet as pq
     import soundfile as sf
 
@@ -145,7 +169,8 @@ def run(work, dest, graph):
                         count["signal"] += int(bool(raw))
                         count["cue"] += int(active)
                         count["guide"] += int("guide" in message)
-                        for name, labels, target in task(pool, ref, cue, total):
+                        form = paired_tasks if paired else task
+                        for name, labels, target in form(pool, ref, cue, total):
                             stats = results.setdefault(name, Counter())
                             stats["n"] += 1
                             ix = exact = -1
@@ -179,6 +204,7 @@ def run(work, dest, graph):
         "sources": [digest for _, digest in FILES],
         "weights": PIN,
         "graph": GRAPH,
+        "paired": paired,
         "count": total,
         "analyzed": n,
         "duration_s": round(seconds, 3),
@@ -197,5 +223,8 @@ if __name__ == "__main__":
     p.add_argument(
         "--report", type=Path, default=Path("reports/point_speech_twins_golos.json")
     )
+    p.add_argument("--paired", action="store_true")
     a = p.parse_args()
-    run(a.work, a.report, a.graph)
+    if a.paired and a.report == p.get_default("report"):
+        a.report = a.report.with_name("point_speech_golos_sizes.json")
+    run(a.work, a.report, a.graph, paired=a.paired)
