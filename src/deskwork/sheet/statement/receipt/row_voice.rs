@@ -480,4 +480,34 @@ mod tests {
         file.write_all(&serde_json::to_vec(&results).unwrap())
             .unwrap();
     }
+
+    #[test]
+    #[ignore = "Искусственные заявки bench.office_receipt.grid_speech_audit на русском языке"]
+    fn grid_dictation_candidates() {
+        use std::fs;
+        let dir = PathBuf::from(std::env::var_os("SHIRO_GRID_COMPARE").unwrap());
+        let payload = fs::read(dir.join("proposals.json")).unwrap();
+        assert!(payload.len() <= 2_000_000);
+        let packets: Vec<serde_json::Value> = serde_json::from_slice(&payload).unwrap();
+        assert!(!packets.is_empty() && packets.len() <= 1000);
+        let mut out = vec![];
+        for x in packets {
+            let parse = |s: &str| {
+                parse_address(s)
+                    .map(|a| json!([a.code, a.label]))
+                    .unwrap_or_default()
+            };
+            assert_eq!(
+                parse(&x["text"].as_str().unwrap().replace('+', "")),
+                x["target"]
+            );
+            let mut result = json!({"id":x["id"],"speaker":x["speaker"],"sha256":x["sha256"]});
+            for (method, proposal) in x["methods"].as_object().unwrap() {
+                result[method] = parse(proposal.as_str().unwrap());
+            }
+            out.push(result);
+        }
+        let mut file = fs::File::create_new(dir.join("decisions.json")).unwrap();
+        file.write_all(&serde_json::to_vec(&out).unwrap()).unwrap();
+    }
 }
