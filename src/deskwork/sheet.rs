@@ -689,12 +689,25 @@ impl Sheet {
         let run = thread::Builder::new()
             .name("shiro-table".into())
             .spawn(move || {
-                let mut ret = perform(&root, action, csv, &stop, &global);
-                if let Ok(Outcome::Saved(report)) = &mut ret {
-                    if !stop.stopped() && !global.stopped() {
-                        report.after_save(next);
+                let ret = match perform(&root, action, csv, &stop, &global) {
+                    Ok(Outcome::Saved(mut report)) if !stop.stopped() && !global.stopped() => {
+                        // Книга уже записана. Даже при сбое предпросмотра не
+                        // теряем путь к результату и возможность отменить.
+                        if let Some(statement::Step::Prepare) = report.after_save(next) {
+                            let review = statement::advance(
+                                &root,
+                                &mut report,
+                                statement::Step::Prepare,
+                                &stop,
+                                &global,
+                            );
+                            Ok(Outcome::Reviewed(report, review))
+                        } else {
+                            Ok(Outcome::Saved(report))
+                        }
                     }
-                }
+                    other => other,
+                };
                 repaint.request_repaint();
                 ret
             });

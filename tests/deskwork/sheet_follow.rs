@@ -24,7 +24,8 @@ fn sheet_follow_parses_only_complete_local_requests() {
         ASK,
         "Сверь сумму и возвраты, если есть расхождения покажи черновик",
     ] {
-        let fields = folder::optional_preview(phrase).unwrap().unwrap();
+        let (fields, request) = folder::optional_preview(phrase).unwrap().unwrap();
+        assert_eq!(request, folder::Requested::Letter);
         assert_eq!(fields, ["сумму", "возвраты"]);
     }
     for phrase in [
@@ -125,4 +126,51 @@ fn sheet_follow_compares_cents_including_negative_and_zero() {
     other.selected = vec![1, 2];
     review.read(&other);
     assert_eq!(review.decide(&other), Next::Manual);
+}
+
+#[test]
+fn sheet_follow_word_only_after_exact_review_and_nonzero_total() {
+    let dir = Fixture::new();
+    let mut plan = from_folder(&dir);
+    let mut review = Review::default();
+    for phrase in [
+        "Сверь сумму и возвраты. При разнице покажи отчёт",
+        "Проверь сумму и возвраты, если итоги расходятся подготовь отчет.",
+        "Пересчитай сумму и возвраты, если есть расхождения покажи отчёт!",
+    ] {
+        assert_eq!(
+            review.start(phrase, &plan),
+            Ok(("сверь сумму и возвраты".into(), true))
+        );
+        plan.selected = vec![1, 2];
+        plan.only_differences = true;
+        assert_eq!(review.decide(&plan), Next::Manual);
+        review.read(&plan);
+        assert_eq!(review.decide(&plan), Next::Word(1));
+        plan.view.columns[0].bad = 1;
+        assert_eq!(review.decide(&plan), Next::Unknown);
+        plan.view.columns[0].bad = 0;
+        plan.only_differences = false;
+        assert_eq!(review.decide(&plan), Next::Manual);
+    }
+    plan.only_differences = true;
+    let value = &mut plan.view.columns[0];
+    value.before = value.total.clone();
+    value.delta = "0,00".into();
+    value.state = "Совпало".into();
+    assert_eq!(review.decide(&plan), Next::Same);
+    for suffix in [
+        "если есть расхождения отправь отчёт",
+        "если есть расхождения не показывай отчёт",
+        "если есть расхождения сохрани отчёт",
+        "если итоги не расходятся покажи отчёт",
+        "при разнице покажи отчёт и черновик",
+        "при разнице покажи отчёт и открой в браузере",
+        "при разнице покажи черновик отчёта",
+        "при разнице отправь письмо, затем покажи отчёт",
+    ] {
+        let phrase = format!("Сверь сумму и возвраты, {suffix}");
+        assert!(review.start(&phrase, &plan).is_err(), "{phrase}");
+        assert_eq!(review.decide(&plan), Next::Manual);
+    }
 }

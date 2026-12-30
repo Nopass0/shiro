@@ -5,7 +5,7 @@ use crate::theme::*;
 use egui::*;
 
 mod voice;
-pub(super) use voice::optional_preview;
+pub(super) use voice::{optional_preview, Requested};
 
 #[derive(Default)]
 pub(super) struct Panel {
@@ -159,7 +159,10 @@ impl Panel {
                 }
                 let clause = optional_preview(&self.query);
                 match &clause {
-                    Ok(Some(_)) => {
+                    Ok(Some((_,Requested::Word))) => {
+                        ui.label(text("При разнице покажу отчёт по расхождениям после сохранения XLSX. Документ Word и просмотр в браузере — по отдельным кнопкам.",13.,MINT));
+                    }
+                    Ok(Some((_,Requested::Letter))) => {
                         ui.label(text("При числовой разнице покажу черновик после сохранения XLSX. Вложу только расхождения. Запись письма по отдельной кнопке.",13.,MINT));
                     }
                     Ok(None) => {

@@ -455,6 +455,9 @@ pub(super) enum Navigate {
 }
 
 impl Selection {
+    pub(super) fn wants_word(&self) -> bool {
+        self.review.request == Some(folder::Requested::Word)
+    }
     pub(super) fn next_step(&self, plan: &Check) -> Next {
         if self.busy() {
             return Next::Manual;
@@ -731,7 +734,7 @@ impl Selection {
                     self.highlight = Some(Instant::now());
                     ctx.request_repaint();
                     let note = if plan.only_differences {
-                        " В письмо войдут только расхождения."
+                        " Для сводки оставлю только расхождения."
                     } else {
                         ""
                     };
@@ -800,7 +803,7 @@ impl Selection {
                             self.highlight = Some(Instant::now());
                             ctx.request_repaint();
                             return Some(if plan.only_differences {
-                                "Отметила по снимку. В письмо войдут только расхождения. Проверь выбор.".into()
+                                "Отметила по снимку. Для сводки оставлю только расхождения. Проверь выбор.".into()
                             } else {
                                 "Отметила по снимку окна. Проверь выбор перед сохранением.".into()
                             });

@@ -473,18 +473,22 @@ impl Sheet {
                 }
                 ui.label(text("В новую книгу войдут значения выбранного листа и отдельный лист сравнения. Оформление и формулы не переносятся. Существующие файлы останутся на месте.",13.,MUTE));
                 ui.horizontal_wrapped(|ui|{
-                    if ui.checkbox(&mut plan.only_differences,text("В письмо только расхождения",14.,INK)).changed(){
+                    let filter=if self.vision.wants_word(){"В отчёт только расхождения"}else{"В письмо только расхождения"};
+                    if ui.checkbox(&mut plan.only_differences,text(filter,14.,INK)).changed(){
                         self.vision.revoke_preview();
                         preview=vision::Next::Manual;
                         self.status.clear();
                     }
                     if plan.only_differences {
                         let n=differences;
-                        let label=if n==0{"Нет числовых расхождений. Письма не будет.".into()}else{format!("Во вложении будет столбцов — {n}. Пропуски не включены.")};
+                        let label=if n==0{"Расхождений нет. Сохраню только книгу.".into()}else{format!("В сводке будет столбцов — {n}. Пропуски не включены.")};
                         ui.label(text(label,13.,if n==0{AMBER}else{MINT}));
                     }
                 });
                 match preview{
+                    vision::Next::Word(_) => {
+                        ui.label(text("После сохранения покажу отчёт. Запись DOCX по отдельной кнопке.",13.,MINT));
+                    }
                     vision::Next::Show(_) => {
                         ui.label(text("После сохранения покажу черновик. Запись письма по отдельной кнопке.",13.,MINT));
                     }

@@ -52,8 +52,8 @@ pub(super) fn classify<'a>(
     // Отдельные названия показателей. Остальные условия и единицы
     // можно набрать вручную. Никаких правок «похожего» слова.
     let argument = &rest[end + 1..];
-    let suffix = mail_suffix(argument);
-    let fields = suffix.unwrap_or(argument);
+    let suffix = preview_suffix(argument);
+    let fields = suffix.map_or(argument, |(fields, _)| fields);
     if !valid_fields(fields) {
         return Err(AGAIN);
     }
@@ -72,24 +72,38 @@ pub(super) fn classify<'a>(
     if hits.next().is_some() {
         return Err(AMBIGUOUS);
     }
-    let postfix = if suffix.is_some() { MAIL } else { "" };
+    let postfix = match suffix {
+        Some((_, Requested::Letter)) => ". При разнице покажи черновик",
+        Some((_, Requested::Word)) => ". При разнице покажи отчёт",
+        None => "",
+    };
     Ok((index, format!("Сверь {}{postfix}", fields.join(" "))))
 }
 
-pub(super) const MAIL: &str = ". При разнице покажи черновик";
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub(crate) enum Requested {
+    Letter,
+    Word,
+}
 
-fn mail_suffix<'a, 'b>(words: &'a [&'b str]) -> Option<&'a [&'b str]> {
+fn preview_suffix<'a, 'b>(words: &'a [&'b str]) -> Option<(&'a [&'b str], Requested)> {
+    let [body @ .., "покажи" | "подготовь", target] = words else {
+        return None;
+    };
+    let request = match *target {
+        "черновик" => Requested::Letter,
+        "отчет" => Requested::Word,
+        _ => return None,
+    };
     let endings: &[&[&str]] = &[
-        &["при", "разнице", "покажи", "черновик"],
-        &["при", "разнице", "подготовь", "черновик"],
-        &["если", "итоги", "расходятся", "покажи", "черновик"],
-        &["если", "итоги", "расходятся", "подготовь", "черновик"],
-        &["если", "есть", "расхождения", "покажи", "черновик"],
-        &["если", "есть", "расхождения", "подготовь", "черновик"],
+        &["при", "разнице"],
+        &["если", "итоги", "расходятся"],
+        &["если", "есть", "расхождения"],
     ];
     endings
         .iter()
-        .find_map(|ending| words.strip_suffix(*ending))
+        .find_map(|ending| body.strip_suffix(*ending))
+        .map(|prefix| (prefix, request))
 }
 
 fn valid_fields(fields: &[&str]) -> bool {
@@ -130,16 +144,26 @@ fn valid_fields(fields: &[&str]) -> bool {
 
 /// Одинаковая строгая грамматика для клавиатуры и одноразовой диктовки.
 /// В этом режиме не исполняется ни первая часть, ни условие по отдельности.
-pub(crate) fn optional_preview(body: &str) -> Result<Option<Vec<String>>, &'static str> {
+pub(crate) fn optional_preview(
+    body: &str,
+) -> Result<Option<(Vec<String>, Requested)>, &'static str> {
     let normalized = normal(body);
     let clean = normalized.trim().trim_end_matches(['.', '!']);
     let words = clean.split_whitespace().collect::<Vec<_>>();
-    let Some(left) = mail_suffix(&words) else {
+    let Some((left, goal)) = preview_suffix(&words) else {
         let unknown = words.iter().any(|w| {
             let token = w.trim_matches(['.', ',']);
             matches!(
                 token,
-                "при" | "если" | "покажи" | "подготовь" | "черновик" | "разнице"
+                "при"
+                    | "если"
+                    | "покажи"
+                    | "подготовь"
+                    | "черновик"
+                    | "разнице"
+                    | "отчет"
+                    | "отправь"
+                    | "сохрани"
             )
         });
         let old = clean
@@ -147,8 +171,18 @@ pub(crate) fn optional_preview(body: &str) -> Result<Option<Vec<String>>, &'stat
             .or_else(|| clean.strip_suffix(" в черновик только расхождения"));
         if unknown
             && old.is_none_or(|rest| {
-                rest.split_whitespace()
-                    .any(|w| matches!(w, "если" | "при" | "подготовь" | "отправь" | "покажи"))
+                rest.split_whitespace().any(|w| {
+                    matches!(
+                        w.trim_matches(['.', ',']),
+                        "если"
+                            | "при"
+                            | "подготовь"
+                            | "отправь"
+                            | "покажи"
+                            | "сохрани"
+                            | "отчет"
+                    )
+                })
             })
         {
             return Err(AGAIN);
@@ -164,7 +198,8 @@ pub(crate) fn optional_preview(body: &str) -> Result<Option<Vec<String>>, &'stat
     if !valid_fields(&fields) {
         return Err(AGAIN);
     }
-    Ok(Some(
+    Ok(Some((
         fields.into_iter().step_by(2).map(str::to_owned).collect(),
-    ))
+        goal,
+    )))
 }

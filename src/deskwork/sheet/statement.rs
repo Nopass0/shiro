@@ -212,8 +212,15 @@ fn display(
     close.check()?;
     // Снимок нужен только при проверке из cargo test на вымышленных данных.
     let capture = cfg!(test);
-    let mut wire = serde_json::to_vec(&json!({"body":STANDARD.encode(data),"capture":capture}))
-        .map_err(|_| VIEW)?;
+    // У обычного клиента всегда открывается видимое окно и нет снимков.
+    #[cfg(test)]
+    let visible = std::env::var("SHIRO_OFFICE_REPORT").as_deref() == Ok("1");
+    #[cfg(not(test))]
+    let visible = true;
+    let mut wire = serde_json::to_vec(
+        &json!({"body":STANDARD.encode(data),"capture":capture,"visible":visible}),
+    )
+    .map_err(|_| VIEW)?;
     wire.push(b'\n');
     let mut child = command(Engine::Browser, root)?.spawn().map_err(|_| VIEW)?;
     let run = (|| {
@@ -262,11 +269,13 @@ fn display(
                     sha256: String,
                     version: String,
                     image: Option<String>,
+                    visible: bool,
                 }
                 let reply: Opened = serde_json::from_slice(&raw).map_err(|_| VIEW)?;
                 if reply.sha256 != digest(data)
                     || !plain(&reply.version, 96)
                     || reply.image.is_some() != capture
+                    || reply.visible != visible
                 {
                     return Err(VIEW.into());
                 }

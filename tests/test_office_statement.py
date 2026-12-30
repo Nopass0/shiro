@@ -202,3 +202,40 @@ def test_intercept_only_one_document_and_deny_favicon_and_navigation():
         "Fetch.failRequest",
     ]
     assert not preview.payload
+
+
+def test_visible_capture_requires_own_nonminimized_window():
+    class Pipe:
+        def call(self, cmd, params, *, on_event):
+            assert cmd == "Browser.getWindowForTarget"
+            assert params == {"targetId": "own"}
+            return {"windowId": 5, "bounds": self.bounds}
+
+    page = Preview.__new__(Preview)
+    page.id = "own"
+    page.pipe = Pipe()
+    for state, w, h in (
+        ("minimized", 1024, 700),
+        ("normal", 678, 700),
+        ("normal", 1024, 489),
+    ):
+        page.pipe.bounds = {"windowState": state, "width": w, "height": h}
+        with pytest.raises(ValueError):
+            page.check_window()
+    page.pipe.bounds = {"windowState": "normal", "width": 1024, "height": 700}
+    page.check_window()
+
+
+def test_already_cancelled_does_not_launch_a_browser(monkeypatch):
+    from threading import Event
+
+    from integrations.office import statement_browser as browser
+
+    stop = Event()
+    stop.set()
+    record = compose(packet())
+    monkeypatch.setattr(
+        browser, "view", lambda *a, **kw: pytest.fail("Запуск браузера после отмены")
+    )
+    with pytest.raises(ValueError):
+        browser.serve({"body": record["body"], "capture": True, "visible": True}, stop)

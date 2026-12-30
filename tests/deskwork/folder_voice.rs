@@ -268,7 +268,7 @@ fn folder_voice_recognizes_preview_but_no_storage_or_send() {
         );
         assert_eq!(
             parse::optional_preview(expected),
-            Ok(Some(vec!["доход".into()]))
+            Ok(Some((vec!["доход".into()], Requested::Letter)))
         );
     }
     for clause in [
@@ -305,4 +305,47 @@ fn folder_voice_recognizes_preview_but_no_storage_or_send() {
         app.work.sheet.title_review(),
         Some(json!(["Первый.csv", expected]))
     );
+}
+
+#[test]
+fn folder_voice_word_is_only_an_explicit_preview() {
+    let names = ["Весна.csv", "Весна.eml", "Весна новая.eml"];
+    let expected = "Сверь расходы. При разнице покажи отчёт";
+    let prompt = "письмо весна проверь расходы при разнице покажи отчет";
+    assert_eq!(
+        suggestion(prompt, names.into_iter()),
+        Ok((1, expected.into()))
+    );
+    assert_eq!(
+        parse::optional_preview(expected),
+        Ok(Some((vec!["расходы".into()], Requested::Word)))
+    );
+    for ending in [
+        "не показывай отчёт",
+        "покажи отчёт и открой в браузере",
+        "покажи отчёт и черновик",
+        "отправь отчёт",
+        "сохрани отчет",
+        "покажи отчеты",
+    ] {
+        assert!(suggestion(
+            &format!("письмо весна проверь расходы при разнице {ending}"),
+            names.into_iter()
+        )
+        .is_err());
+    }
+    let (mut app, _dir) = armed();
+    packet(&mut app, 1, "voicing", "");
+    packet(
+        &mut app,
+        1,
+        "heard",
+        "таблица первый проверь расходы при разнице покажи отчет",
+    );
+    assert_eq!(
+        app.work.sheet.title_review(),
+        Some(json!(["Первый.csv", expected]))
+    );
+    let sheet = &app.work.sheet;
+    assert!(sheet.preview.is_none() && sheet.saved.is_none() && sheet.job.is_none());
 }

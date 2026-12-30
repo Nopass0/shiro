@@ -1,4 +1,4 @@
-//! Предпросмотр черновика после отдельного подтверждения записи книги.
+//! Предпросмотр черновика или отчёта после отдельного подтверждения записи книги.
 //! Срабатывает только с точным составом полей, подтверждённым со снимков.
 use super::*;
 
@@ -9,6 +9,7 @@ pub(in crate::deskwork::sheet) enum Next {
     Unknown,
     Same,
     Show(usize),
+    Word(usize),
 }
 
 #[derive(Default)]
@@ -17,6 +18,7 @@ pub(super) struct Review {
     ids: Vec<usize>,
     digest: String,
     sheet: usize,
+    pub(super) request: Option<folder::Requested>,
 }
 
 fn canonical(field: &str) -> &str {
@@ -120,11 +122,12 @@ impl Review {
     ) -> Result<(String, bool), &'static str> {
         *self = Self::default();
         if plan.source.from_folder() {
-            if let Some(fields) = folder::optional_preview(query)? {
+            if let Some((fields, request)) = folder::optional_preview(query)? {
                 let short = format!("сверь {}", fields.join(" и "));
                 self.digest = plan.source.digest();
                 self.sheet = plan.view.sheet;
                 self.expected = fields;
+                self.request = Some(request);
                 return Ok((short, true));
             }
         }
@@ -148,7 +151,11 @@ impl Review {
         {
             return Next::Manual;
         }
-        choose(&plan.view, &self.expected, &self.ids)
+        match (choose(&plan.view, &self.expected, &self.ids), self.request) {
+            (Next::Show(n), Some(folder::Requested::Word)) => Next::Word(n),
+            (_, None) => Next::Manual,
+            (next, _) => next,
+        }
     }
 }
 

@@ -144,6 +144,18 @@ class Preview:
         page = self.page()
         require(page["targetId"] == self.id and page["url"] == URL)
 
+    def check_window(self):
+        """При проверке видимого режима спрашиваем о своём окне, без снимка рабочего стола."""
+        result = self.pipe.call(
+            "Browser.getWindowForTarget",
+            {"targetId": self.id},
+            on_event=self.event,
+        )
+        bounds = result["bounds"]
+        require(type(result["windowId"]) is int)
+        require(bounds["windowState"] in ("normal", "maximized", "fullscreen"))
+        require(bounds["height"] >= 500 and bounds["width"] >= 700)
+
     def event(self, msg):
         if msg.get("sessionId") != self.session:
             return
@@ -202,7 +214,7 @@ class Preview:
 
 
 @contextmanager
-def view(docx, *, capture=False):
+def view(docx, *, capture=False, visible=False):
     exe = installed("auto")
     with (
         socket.socket(socket.AF_INET, socket.SOCK_STREAM) as proxy,
@@ -232,7 +244,7 @@ def view(docx, *, capture=False):
             "--disable-default-apps",
             "--disable-domain-reliability",
             "--metrics-recording-only",
-            "--host-resolver-rules=MAP * ~NOTFOUND",
+            "--dns-prefetch-disable",
             "--no-default-browser-check",
             "--disable-search-engine-choice-screen",
             "--disable-notifications",
@@ -244,21 +256,27 @@ def view(docx, *, capture=False):
             "--lang=ru-RU",
             "--window-size=1070,840",
         ]
-        if capture:
+        if capture and not visible:
             cmd.append("--headless=new")
         with connection([*cmd, "about:blank"]) as channel:
             yield Preview(channel, docx, capture)
 
 
 def serve(request, close):
-    require(type(request) is dict and set(request) == {"body", "capture"})
+    require(
+        type(request) is dict
+        and set(request) in ({"body", "capture"}, {"body", "capture", "visible"})
+    )
     capture = request["capture"]
-    require(type(capture) is bool)
+    visible = request.get("visible", False)
+    require(type(capture) is bool and type(visible) is bool)
     docx = decoded(request["body"], MAX_DOC)
     require(not close.is_set())
-    with view(docx, capture=capture) as page:
+    with view(docx, capture=capture, visible=visible) as page:
         image = None
         if capture:
+            if visible:
+                page.check_window()
             image = page.call("Page.captureScreenshot", {"format": "png"})["data"]
             page.check()
         else:
@@ -276,6 +294,7 @@ def serve(request, close):
             "sha256": hashlib.sha256(docx).hexdigest(),
             "version": page.version,
             "image": image,
+            "visible": visible or not capture,
         }
 
 

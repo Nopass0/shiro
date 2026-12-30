@@ -53,15 +53,28 @@ fn line(c: &Column) -> String {
 }
 
 impl Report {
-    pub(super) fn after_save(&mut self, action: vision::Next) {
-        if let vision::Next::Show(expected) = action {
-            self.preview = expected > 0
-                && self.book.undo().is_some()
-                && self.book.destination().is_some()
-                && self.only_differences
-                && !self.details
-                && self.labels.len() == expected;
+    /// Оба вида предпросмотра используют один допуск. Расхождение
+    /// пересчитано после OCR и независимо при подготовке отдельной книги.
+    pub(super) fn after_save(&mut self, action: vision::Next) -> Option<statement::Step> {
+        let n = match action {
+            vision::Next::Show(n) | vision::Next::Word(n) => n,
+            _ => return None,
+        };
+        if n == 0
+            || self.book.undo().is_none()
+            || !self.only_differences
+            || self.details
+            || self.labels.len() != n
+            || self.preview
+            || self.statement.visible()
+        {
+            return None;
         }
+        if matches!(action, vision::Next::Word(_)) {
+            return self.statement.open();
+        }
+        self.preview = self.book.destination().is_some();
+        None
     }
 
     pub(super) fn new(

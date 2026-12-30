@@ -186,8 +186,8 @@ impl Dictation {
 }
 
 mod parse;
-pub(in crate::deskwork::sheet) use parse::optional_preview;
 use parse::suggestion;
+pub(in crate::deskwork::sheet) use parse::{optional_preview, Requested};
 
 #[cfg(test)]
 #[path = "../../../../tests/deskwork/folder_voice.rs"]
