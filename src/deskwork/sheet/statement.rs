@@ -222,7 +222,12 @@ fn display(
     )
     .map_err(|_| VIEW)?;
     wire.push(b'\n');
-    let mut child = command(Engine::Browser, root)?.spawn().map_err(|_| VIEW)?;
+    let mut browser = command(Engine::Browser, root)?;
+    #[cfg(test)]
+    browser
+        .env("SHIRO_REPORT_STAGES", "1")
+        .stderr(Stdio::inherit());
+    let mut child = browser.spawn().map_err(|_| VIEW)?;
     let run = (|| {
         let mut stdin = child.stdin.take().ok_or(VIEW)?;
         let stdout = child.stdout.take().ok_or(VIEW)?;

@@ -196,6 +196,7 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw 'Report, offline viewing or restore failed' }
           & .\.venv\Scripts\python.exe -B -m bench.office_conditional staging/office-statement --statement
       - name: Speak a different report request, block a stale folder and check a visible offline Edge window
+        id: report_preview
         env:
           SHIRO_OFFICE_REPORT: '1'
           SHIRO_OFFICE_VOICE: '1'
@@ -205,6 +206,7 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw 'Report, stale folder handling or visible Edge failed' }
           & .\.venv\Scripts\python.exe -B -m bench.office_conditional staging/office-report --report
       - name: Refuse a suggested repair, repeat the audio and require separate consent to open
+        if: ${{ !cancelled() && (success() || steps.report_preview.outcome == 'failure') }}
         env:
           SHIRO_OFFICE_REPAIR: '1'
           SHIRO_OFFICE_VOICE: '1'

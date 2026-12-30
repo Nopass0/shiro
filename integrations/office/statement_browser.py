@@ -29,6 +29,7 @@ from .statement import CAPTIONS, FIELDS, MAX_COLS, MAX_DOC, TITLE, decoded, requ
 
 URL = "http://127.0.0.1/shiro/report"
 LIMIT = 100_000
+DIAGNOSTIC = os.getenv("SHIRO_REPORT_STAGES") == "1"
 CSP = (
     "default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; "
     "form-action 'none'; frame-ancestors 'none'; sandbox"
@@ -81,13 +82,22 @@ def markup(docx):
     return content
 
 
+def stage(label):
+    # Включается только тестовым клиентом. Не передавать сюда адрес,
+    # текст документов, имя файла, параметры CDP или ошибки браузера.
+    if DIAGNOSTIC:
+        print("Preview", label, file=sys.stderr, flush=True)
+
+
 class Preview:
     def __init__(self, channel, docx, capture):
         self.pipe = channel
         self.payload = base64.b64encode(markup(docx)).decode("ascii")
         self.delivered = False
         self.loaded = False
+        stage("start")
         self.version = channel.call("Browser.getVersion", timeout=25)["product"]
+        stage("version")
         target = self.page()
         require(target["url"] == "about:blank")
         self.id = target["targetId"]
@@ -118,6 +128,7 @@ class Preview:
                 "Emulation.setDeviceMetricsOverride",
                 {"width": 1024, "height": 700, "deviceScaleFactor": 1, "mobile": False},
             )
+        stage("isolated")
         result = self.call("Page.navigate", {"url": URL})
         require(not result.get("errorText"))
         deadline = time.monotonic() + 7
@@ -127,9 +138,16 @@ class Preview:
                 time.sleep(0.035)
         require(self.loaded and self.delivered)
         self.check()
+        stage("loaded")
 
     def call(self, name, params=None):
-        return self.pipe.call(name, params, session=self.session, on_event=self.event)
+        return self.pipe.call(
+            name,
+            params,
+            session=self.session,
+            on_event=self.event,
+            timeout=22 if name == "Page.captureScreenshot" else 10,
+        )
 
     def page(self):
         result = self.pipe.call(
@@ -214,15 +232,33 @@ class Preview:
 
 
 @contextmanager
+def private_profile():
+    temporary = tempfile.TemporaryDirectory(prefix="shiro-report-")
+    try:
+        yield Path(temporary.name).absolute()
+    finally:
+        # Edge под Windows иногда отпускает файлы рабочего профиля чуть
+        # позднее закрытия основного процесса. Повторяем только очистку.
+        stage("cleanup")
+        for attempt in range(6):
+            try:
+                temporary.cleanup()
+                break
+            except OSError as error:
+                if attempt == 5 or getattr(error, "winerror", None) not in {5, 32, 145}:
+                    raise
+                time.sleep(0.08 * (attempt + 1))
+
+
+@contextmanager
 def view(docx, *, capture=False, visible=False):
     exe = installed("auto")
     with (
         socket.socket(socket.AF_INET, socket.SOCK_STREAM) as proxy,
-        tempfile.TemporaryDirectory(prefix="shiro-report-") as tmp,
+        private_profile() as root,
     ):
         # Сокет только занимает адрес. Прокси намеренно не слушает.
         proxy.bind(("127.0.0.1", 0))
-        root = Path(tmp).absolute()
         profile = root / "profile"
         settings = profile / "Default"
         settings.mkdir(parents=True)
@@ -258,6 +294,16 @@ def view(docx, *, capture=False, visible=False):
         ]
         if capture and not visible:
             cmd.append("--headless=new")
+        elif capture:
+            # В тесте видимое окно может оказаться перекрыто окном стенда.
+            # Сохраняем отрисовку его поверхности в собственном процессе.
+            cmd.extend(
+                (
+                    "--disable-backgrounding-occluded-windows",
+                    "--disable-renderer-backgrounding",
+                    "--disable-background-timer-throttling",
+                )
+            )
         with connection([*cmd, "about:blank"]) as channel:
             yield Preview(channel, docx, capture)
 
@@ -276,9 +322,14 @@ def serve(request, close):
         image = None
         if capture:
             if visible:
+                page.call("Page.bringToFront")
                 page.check_window()
-            image = page.call("Page.captureScreenshot", {"format": "png"})["data"]
+            stage("capture")
+            image = page.call(
+                "Page.captureScreenshot", {"format": "png", "fromSurface": True}
+            )["data"]
             page.check()
+            stage("captured")
         else:
             deadline = time.monotonic() + 180
             while time.monotonic() < deadline and not close.wait(0.25):
@@ -312,6 +363,7 @@ def main():
 
         threading.Thread(target=listen, daemon=True).start()
         reply = serve(json.loads(raw), stop)
+        stage("closed")
     except (
         TypeError,
         ValueError,
@@ -322,7 +374,8 @@ def main():
         EOFError,
         OverflowError,
         zlib.error,
-    ):
+    ) as e:
+        stage(type(e).__name__)
         reply = {"ok": False}
     sys.stdout.buffer.write(json.dumps(reply).encode("utf8"))
 

@@ -239,3 +239,34 @@ def test_already_cancelled_does_not_launch_a_browser(monkeypatch):
     )
     with pytest.raises(ValueError):
         browser.serve({"body": record["body"], "capture": True, "visible": True}, stop)
+
+
+@pytest.mark.parametrize("blocked, attempts", [(0, 1), (2, 3), (8, 6)])
+def test_only_cleanup_repeats_after_a_locked_profile(
+    monkeypatch, tmp_path, blocked, attempts
+):
+    from integrations.office import statement_browser as browser
+
+    class Locked:
+        name = tmp_path
+        calls = 0
+
+        def cleanup(self):
+            self.calls += 1
+            if self.calls <= blocked:
+                error = PermissionError()
+                error.winerror = 32
+                raise error
+
+    profile = Locked()
+    monkeypatch.setattr(browser.tempfile, "TemporaryDirectory", lambda **kw: profile)
+    monkeypatch.setattr(browser.time, "sleep", lambda sec: None)
+    work = []
+    try:
+        with browser.private_profile() as root:
+            work.append(root)
+    except PermissionError:
+        assert blocked >= attempts
+    else:
+        assert blocked < attempts
+    assert work == [tmp_path] and profile.calls == attempts
