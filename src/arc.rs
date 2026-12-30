@@ -13,6 +13,14 @@ const EXAMPLES: [&str; 12] = [
     "6150a2bd", "0d3d703e", "67e8384a", "1e0a9b12", "0520fde7", "d364b489", "007bbfb7", "05269061",
     "6e82a1ae", "f25ffba3", "22168020", "2013d3e2",
 ];
+// The answers in this exercise set stay in the viewer. Worker requests
+// are built explicitly from the demonstrations and a single query grid.
+const PRACTICE: [(&str, &str); 4] = [
+    ("Змейка", include_str!("../data/rules/trail.json")),
+    ("Магнит", include_str!("../data/rules/magnet.json")),
+    ("Полосы", include_str!("../data/rules/patches.json")),
+    ("Орнамент", include_str!("../data/rules/bands.json")),
+];
 const COLORS: [Color32; 10] = [
     rgb(5, 8, 15),
     rgb(0, 116, 217),
@@ -88,6 +96,10 @@ impl Default for Puzzle {
 }
 impl Puzzle {
     fn load(index: usize) -> Result<Self, &'static str> {
+        if let Some(n) = index.checked_sub(EXAMPLES.len()) {
+            let (_, raw) = PRACTICE.get(n).ok_or(MISSING)?;
+            return Self::parse(raw);
+        }
         let name = EXAMPLES.get(index).ok_or(MISSING)?;
         let file = crate::bridge::root()
             .join("data/arc")
@@ -659,12 +671,22 @@ impl ArcPage {
             ui.add_enabled_ui(!pending, |ui| {
                 let mut selection = self.demo;
                 let label = selection.map_or("Своя задача".to_owned(), |i| {
-                    format!("Задача {:02} из 12", i + 1)
+                    if let Some(n) = i.checked_sub(EXAMPLES.len()) {
+                        PRACTICE[n].0.to_owned()
+                    } else {
+                        format!("Задача {:02} из {}", i + 1, EXAMPLES.len())
+                    }
                 });
                 ComboBox::from_id_salt("arc-puzzle")
                     .width(146.)
                     .selected_text(title(label, 13., INK))
                     .show_ui(ui, |ui| {
+                        ui.label(text("УПРАЖНЕНИЯ", 11., FAINT));
+                        for (n, (name, _)) in PRACTICE.iter().enumerate() {
+                            ui.selectable_value(&mut selection, Some(EXAMPLES.len() + n), *name);
+                        }
+                        ui.separator();
+                        ui.label(text("ARC-AGI-1", 11., FAINT));
                         for (i, id) in EXAMPLES.iter().enumerate() {
                             ui.selectable_value(
                                 &mut selection,
@@ -990,10 +1012,17 @@ impl ArcPage {
                     self.challenge(ui, (panels - examples).max(90.));
                     if let Some(index) = self.demo {
                         ui.label(text(
-                            format!(
-                                "ARC-AGI-1   ·   учебная задача {}   ·   Франсуа Шолле",
-                                EXAMPLES[index]
-                            ),
+                            if let Some(n) = index.checked_sub(EXAMPLES.len()) {
+                                format!(
+                                    "Упражнение «{}»   ·   Ши́ро   ·   Два задания по трём примерам",
+                                    PRACTICE[n].0
+                                )
+                            } else {
+                                format!(
+                                    "ARC-AGI-1   ·   учебная задача {}   ·   Франсуа Шолле",
+                                    EXAMPLES[index]
+                                )
+                            },
                             11.,
                             FAINT,
                         ));
@@ -1107,8 +1136,26 @@ mod tests {
         assert_eq!(puzzle.questions.len(), 1);
         assert_eq!(puzzle.questions[0].input, vec![vec![1, 2, 3]]);
         assert!(puzzle.questions[0].answer.is_none());
-        assert!(Puzzle::load(EXAMPLES.len()).is_err());
+        assert!(Puzzle::load(EXAMPLES.len() + PRACTICE.len()).is_err());
     }
+    #[test]
+    fn each_exercise_keeps_its_two_answers_private() {
+        for n in 0..PRACTICE.len() {
+            let t = Puzzle::load(EXAMPLES.len() + n).unwrap();
+            assert_eq!(t.questions.len(), 2);
+            assert_eq!(t.pairs.len(), 3);
+            for (i, q) in t.questions.iter().enumerate() {
+                let r = t.request(i, 17);
+                assert_eq!(r.as_object().unwrap().len(), 4);
+                assert_eq!(r["input"], json!(&q.input));
+                assert!(q.answer.is_some());
+                assert!(r.get("output").is_none());
+                assert!(r.get("test").is_none());
+                assert!(r.get("name").is_none());
+            }
+        }
+    }
+
     #[test]
     fn rejects_out_of_bounds_and_ambiguous_json() {
         for grid in [
@@ -1231,3 +1278,6 @@ mod tests {
         assert!(locate(area, area.max, 2, 3).is_none());
     }
 }
+#[cfg(test)]
+#[path = "../tests/layout/arc.rs"]
+mod lab;

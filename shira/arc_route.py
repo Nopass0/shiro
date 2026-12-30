@@ -8,6 +8,8 @@ from pathlib import Path
 
 import numpy as np
 
+from . import arc_bits
+
 NAMES = (
     "span",
     "wave",
@@ -156,5 +158,7 @@ class Route:
         if not search.same:
             return [8]
         return self.predict(
-            describe((g.a, y) for g, y in zip(search.observed, search.ys, strict=True))
+            arc_bits.describe(
+                (g.a, y) for g, y in zip(search.observed, search.ys, strict=True)
+            )
         ).tolist()

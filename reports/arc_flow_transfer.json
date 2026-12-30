@@ -1,0 +1,169 @@
+{
+  "tasks": 233,
+  "questions": 274,
+  "attempted_fourth": 253,
+  "signature": "d1fac84edb3650c2caed3f0d20fadd30a2112874fb418f26dc98f6610cae09b2",
+  "before": {
+    "tasks_top1": 8,
+    "tasks_top3": 9,
+    "answers_top1": 8,
+    "answers_top3": 9,
+    "abstained": 253,
+    "wrong_first": 13,
+    "extra_first": 0,
+    "extra_wrong": 0,
+    "added_by_group_correct_wrong": {},
+    "cpu_ms": {
+      "mean": 114.2092,
+      "p50": 90.6976,
+      "p95": 353.5195,
+      "max": 784.5728
+    },
+    "extra_cpu_ms": null,
+    "extra_programs": null,
+    "guesses_digest": "33323c55d28ac094afaa8e426523dfc65b826df76f3ca7d051671a641d196f5b"
+  },
+  "fixed": {
+    "tasks_top1": 9,
+    "tasks_top3": 10,
+    "answers_top1": 9,
+    "answers_top3": 10,
+    "abstained": 252,
+    "wrong_first": 13,
+    "extra_first": 1,
+    "extra_wrong": 0,
+    "added_by_group_correct_wrong": {
+      "stripe": [
+        1,
+        0
+      ]
+    },
+    "cpu_ms": {
+      "mean": 122.2814,
+      "p50": 95.4015,
+      "p95": 398.5971,
+      "max": 824.4681
+    },
+    "extra_cpu_ms": {
+      "mean": 8.7422,
+      "p50": 3.2232,
+      "p95": 21.5996,
+      "max": 365.9186
+    },
+    "extra_programs": {
+      "mean": 49.0316,
+      "p50": 28.0,
+      "p95": 166.0,
+      "max": 216.0
+    },
+    "guesses_digest": "88f4e7cc10e61f6085902cf36780f8314e1c57f9a002340b58274955527b2cf5"
+  },
+  "neural": {
+    "tasks_top1": 9,
+    "tasks_top3": 10,
+    "answers_top1": 9,
+    "answers_top3": 10,
+    "abstained": 252,
+    "wrong_first": 13,
+    "extra_first": 1,
+    "extra_wrong": 0,
+    "added_by_group_correct_wrong": {
+      "stripe": [
+        1,
+        0
+      ]
+    },
+    "cpu_ms": {
+      "mean": 123.2381,
+      "p50": 97.0481,
+      "p95": 379.6146,
+      "max": 806.3266
+    },
+    "extra_cpu_ms": {
+      "mean": 9.7783,
+      "p50": 5.7363,
+      "p95": 22.5787,
+      "max": 173.6895
+    },
+    "extra_programs": {
+      "mean": 48.4427,
+      "p50": 28.0,
+      "p95": 166.0,
+      "max": 216.0
+    },
+    "guesses_digest": "88f4e7cc10e61f6085902cf36780f8314e1c57f9a002340b58274955527b2cf5"
+  },
+  "two": {
+    "tasks_top1": 9,
+    "tasks_top3": 10,
+    "answers_top1": 9,
+    "answers_top3": 10,
+    "abstained": 252,
+    "wrong_first": 13,
+    "extra_first": 1,
+    "extra_wrong": 0,
+    "added_by_group_correct_wrong": {
+      "stripe": [
+        1,
+        0
+      ]
+    },
+    "cpu_ms": {
+      "mean": 120.7157,
+      "p50": 96.3336,
+      "p95": 384.4875,
+      "max": 792.8391
+    },
+    "extra_cpu_ms": {
+      "mean": 7.0465,
+      "p50": 4.4433,
+      "p95": 15.1491,
+      "max": 217.5804
+    },
+    "extra_programs": {
+      "mean": 25.0632,
+      "p50": 16.0,
+      "p95": 74.4,
+      "max": 96.0
+    },
+    "guesses_digest": "88f4e7cc10e61f6085902cf36780f8314e1c57f9a002340b58274955527b2cf5"
+  },
+  "fixed_two": {
+    "tasks_top1": 8,
+    "tasks_top3": 9,
+    "answers_top1": 8,
+    "answers_top3": 9,
+    "abstained": 253,
+    "wrong_first": 13,
+    "extra_first": 0,
+    "extra_wrong": 0,
+    "added_by_group_correct_wrong": {},
+    "cpu_ms": {
+      "mean": 116.832,
+      "p50": 92.2546,
+      "p95": 366.2898,
+      "max": 790.3102
+    },
+    "extra_cpu_ms": {
+      "mean": 2.8404,
+      "p50": 0.8527,
+      "p95": 10.8499,
+      "max": 34.962
+    },
+    "extra_programs": {
+      "mean": 15.4743,
+      "p50": 0.0,
+      "p95": 78.0,
+      "max": 96.0
+    },
+    "guesses_digest": "33323c55d28ac094afaa8e426523dfc65b826df76f3ca7d051671a641d196f5b"
+  },
+  "split": "transfer",
+  "route_sha": "9251deddefacf8320b5b8410becc47f77358358294e23a1575f034dd6b572e57",
+  "archives": {
+    "v1": "cd77474113239c5a0a69a2192988ae6c8038b181d6d4cff17b8acaa70b56a15b",
+    "v2": "179681bc01d55810ee0e90d2717ef04b8d130496541c4853479a8d6fffa4b975",
+    "concept": "f3208d8491528921349ba166cd954d923b9c73ba011412de48c4f03875166980"
+  },
+  "clock": "thread_time_ns, single CPU, no timeouts allowed, fourth pass includes independent validation. Simulated bypasses earlier passes."
+}

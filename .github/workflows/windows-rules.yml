@@ -1,0 +1,53 @@
+name: Eight unseen grids through the Windows client and local worker
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exercise:
+    runs-on: windows-2025
+    timeout-minutes: 22
+    env:
+      CARGO_INCREMENTAL: '0'
+      CARGO_PROFILE_TEST_DEBUG: '0'
+      OPENBLAS_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - name: Build the pinned local Russian encoder
+        run: |
+          python -m pip install --only-binary=:all: numpy==2.2.6 onnxruntime==1.24.4 onnx==1.24.0 safetensors==0.8.0 requests pytest piper-tts==1.5.0 scipy==1.15.3 psutil==7.2.2 opencv-python-headless==4.12.0.88 Pillow
+          if ($LASTEXITCODE -ne 0) { throw 'Runtime dependencies failed' }
+          python -m pip install --only-binary=:all: --index-url https://download.pytorch.org/whl/cpu torch==2.8.0
+          if ($LASTEXITCODE -ne 0) { throw 'CPU export dependencies failed' }
+          python -m pip install --only-binary=:all: transformers==4.57.5 tokenizers==0.22.2
+          if ($LASTEXITCODE -ne 0) { throw 'Encoder dependencies failed' }
+          python -m venv --system-site-packages .venv
+          if ($LASTEXITCODE -ne 0) { throw "runtime" }
+          python -B -m scripts.semantic
+          if ($LASTEXITCODE -ne 0) { throw "text" }
+          Get-CimInstance Win32_Processor | Select-Object Name,NumberOfLogicalProcessors
+      - name: Select each exercise, solve both grids, then reveal answers
+        env:
+          SHIRO_LAB_PLAYBACK: '1'
+          SHIRO_RULES_LAB: staging/arc
+        run: |
+          python -B -m pytest -q tests/test_arc_flow.py
+          if ($LASTEXITCODE -ne 0) { throw "rule search invariants" }
+          cargo --config 'profile.test.package.shiro.opt-level=2' test --locked --bin shiro arc:: -- --include-ignored --nocapture --test-threads=1
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: windows-rules
+          path: |
+            staging/arc/*.png
+            staging/arc/*.json
+          if-no-files-found: error
+          retention-days: 7

@@ -130,8 +130,15 @@ def _mode(a):
 
 def _runs(flags):
     """Half-open index intervals where a predicate is true."""
-    edges = np.flatnonzero(np.diff(np.r_[False, flags, False]))
-    return list(zip(edges[::2].tolist(), edges[1::2].tolist(), strict=True))
+    changes = []
+    active = False
+    for i, value in enumerate(flags.tolist()):
+        if value != active:
+            changes.append(i)
+            active = value
+    if active:
+        changes.append(len(flags))
+    return list(zip(changes[::2], changes[1::2], strict=True))
 
 
 @dataclass(slots=True)
@@ -165,42 +172,61 @@ class _Piece:
 
 
 def _pieces(a, bg, diagonal, mono):
-    """Components in raster order. Only tight masks are cached."""
+    """Components in raster order with a one-byte sentinel around the board.
+
+    Internal ARC labels are 0..15. A sentinel lets the flood use flat offsets
+    without testing four bounds or creating NumPy scalars at every neighbor.
+    """
     h, w = a.shape
-    seen = a == bg
-    neighbors = EIGHT if diagonal else CROSS
+    stride = w + 2
+    cells = bytearray(b"\xff") * ((h + 2) * stride)
+    raw = a.astype(np.uint8, copy=False).tobytes()
+    for start in range(0, h * w, w):
+        i = (start // w + 1) * stride + 1
+        cells[i : i + w] = raw[start : start + w]
+    offsets = (-stride, stride, -1, 1)
+    if diagonal:
+        offsets += (-stride - 1, -stride + 1, stride - 1, stride + 1)
     objects = []
-    for r, c in zip(*np.nonzero(~seen), strict=True):
-        if seen[r, c]:
+    for i, color in enumerate(cells):
+        if color == 255 or color == bg:
             continue
-        r, c = int(r), int(c)
-        color = a[r, c]
-        seen[r, c] = True
-        queue = [(r, c)]
-        top = bottom = r
-        left = right = c
-        for row, col in queue:
-            top = min(top, row)
-            bottom = max(bottom, row)
-            left = min(left, col)
-            right = max(right, col)
-            for dy, dx in neighbors:
-                y, x = row + dy, col + dx
-                if (
-                    0 <= y < h
-                    and 0 <= x < w
-                    and not seen[y, x]
-                    and (not mono or a[y, x] == color)
-                ):
-                    queue.append((y, x))
-                    seen[y, x] = True
-        right += 1
-        bottom += 1
-        mask = np.zeros((bottom - top, right - left), bool)
-        for row, col in queue:
-            mask[row - top, col - left] = True
+        cells[i] = 255
+        queue = [i]
+        top, left = divmod(i, stride)
+        right = left
+        bottom = top
+        palette = 1 << color
+        for pos in queue:
+            row, col = divmod(pos, stride)
+            if row < top:
+                top = row
+            elif row > bottom:
+                bottom = row
+            if col < left:
+                left = col
+            elif col > right:
+                right = col
+            for d in offsets:
+                index = pos + d
+                c = cells[index]
+                if c == 255 or c == bg or (mono and c != color):
+                    continue
+                queue.append(index)
+                cells[index] = 255
+                if not mono:
+                    palette |= 1 << c
+        # top and left become zero-based. Bottom and right are exclusive.
+        top -= 1
+        left -= 1
         crop = a[top:bottom, left:right]
-        ncolors = 1 if mono else int(np.count_nonzero(_counts(crop[mask])))
+        if len(queue) == crop.size:
+            mask = np.ones(crop.shape, bool)
+        else:
+            mask = np.zeros(crop.shape, bool)
+            for pos in queue:
+                row, col = divmod(pos, stride)
+                mask[row - top - 1, col - left - 1] = True
         objects.append(
             _Piece(
                 len(queue),
@@ -208,8 +234,8 @@ def _pieces(a, bg, diagonal, mono):
                 left,
                 bottom,
                 right,
-                ncolors,
-                int(color),
+                palette.bit_count(),
+                color,
                 top == 0 or left == 0 or bottom == h or right == w,
                 mask,
                 crop,
@@ -270,6 +296,7 @@ class _Search:
         self.observed = [_View(x) for x in xs]
         self.query = _View(query)
         self.ys = ys
+        self.raw_y = tuple(y.tobytes() for y in ys)
         self.first = self.observed[0]
         self.views = [*self.observed, self.query]
         self.out = ys[0]
@@ -325,8 +352,8 @@ class _Search:
         """
         self.checked += 1
         self.guard()
-        mapping = None
-        for g, y in zip(self.observed, self.ys, strict=True):
+        mapping = [-1] * 16 if paint else None
+        for g, y, expected in zip(self.observed, self.ys, self.raw_y, strict=True):
             if g is not self.first:
                 self.guard()
             pred = fn(g)
@@ -336,20 +363,18 @@ class _Search:
                 if not np.array_equal(pred, y):
                     return
                 continue
-            src = pred.ravel()
-            if src.dtype == np.bool_:
-                src = src.view(np.uint8)
-            if mapping is None:
-                mapping = np.full(16, -1, np.int16)
-            table = np.full(16, -1, np.int16)
-            # A source label must map to exactly one output color everywhere.
-            table[src] = y.ravel()
-            if not np.array_equal(table[src], y.ravel()):
-                return
-            used = table >= 0
-            if np.any(used & (mapping >= 0) & (mapping != table)):
-                return
-            mapping[used] = table[used]
+            # Most rejected candidates contradict the first few color pairs.
+            # Checking a byte stream avoids allocating lookup arrays for them.
+            if pred.dtype.itemsize > 1:
+                pred = pred.astype(np.uint8)
+            for label, ink in zip(pred.tobytes(), expected, strict=True):
+                if label > 15:
+                    return
+                previous = mapping[label]
+                if previous != ink:
+                    if previous != -1:
+                        return
+                    mapping[label] = ink
         z = fn(self.query)
         if z is None or z.ndim != 2 or not all(1 <= s <= MAX_SIDE for s in z.shape):
             return
@@ -357,6 +382,7 @@ class _Search:
             return
         changes = unseen = 0
         if mapping is not None:
+            mapping = np.asarray(mapping, dtype=np.int16)
             available = mapping >= 0
             changes = int(np.count_nonzero(available & (mapping != np.arange(16))))
             if changes or strict or z.max() > 9:
@@ -870,23 +896,33 @@ def _shape_key(mask):
 
 
 def _holes(mask):
-    """False pixels disconnected from every border by a 4-connected walk."""
+    """Four-connected flood of every border void with one bit per byte."""
+    from .arc_bits import _limits
+
     h, w = mask.shape
-    enclosed = ~mask
-    frontier = []
-    edge = np.zeros_like(mask)
-    edge[0] = edge[-1] = True
-    edge[:, 0] = edge[:, -1] = True
-    for y, x in zip(*np.nonzero(edge & enclosed), strict=True):
-        frontier.append((int(y), int(x)))
-        enclosed[y, x] = False
-    for y, x in frontier:
-        for dy, dx in CROSS:
-            r, c = y + dy, x + dx
-            if 0 <= r < h and 0 <= c < w and enclosed[r, c]:
-                enclosed[r, c] = False
-                frontier.append((r, c))
-    return enclosed
+    if h <= 2 or w <= 2:
+        return np.zeros_like(mask, bool)
+    all_bits, north, west, east = _limits(h, w)
+    empty = all_bits ^ int.from_bytes(mask.astype(bool, copy=False).tobytes(), "little")
+    step = 8 * w
+    interior = west & east & north & (all_bits >> step)
+    reachable = empty & ~interior
+    while True:
+        expanded = (
+            ((reachable << 8) & west)
+            | ((reachable >> 8) & east)
+            | (reachable << step)
+            | (reachable >> step)
+        )
+        following = reachable | (expanded & empty)
+        if following == reachable:
+            break
+        reachable = following
+    return (
+        np.frombuffer((empty ^ reachable).to_bytes(h * w, "little"), dtype=bool)
+        .reshape(h, w)
+        .copy()
+    )
 
 
 FEATURES = (
@@ -962,7 +998,9 @@ class _Objects:
         if (i, high) not in self.masks:
             values = self.props[i]
             target = values.max() if high else values.min()
-            chosen = np.r_[False, values == target]
+            chosen = np.empty(len(values) + 1, bool)
+            chosen[0] = False
+            chosen[1:] = values == target
             self.masks[i, high] = chosen[self.index]
         return self.masks[i, high]
 
@@ -1060,7 +1098,9 @@ def _object_masks(s, collection, cost):
                 x = objects.props[i]
                 if x.max() > 14:
                     return None
-                table = np.r_[0, x + 1].astype(np.uint8)
+                table = np.empty(len(x) + 1, np.uint8)
+                table[0] = 0
+                table[1:] = x + 1
                 return table[objects.index]
 
             s.test(

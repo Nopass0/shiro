@@ -1,0 +1,119 @@
+{
+  "control": "8f7fbc91274248f382dbf410fdecad46d477c3ec",
+  "seed": 6274,
+  "numpy": "2.5.5",
+  "python": "3.12.14",
+  "units": "ms thread CPU, single process, order randomized per question; all fields compared except elapsed_ms",
+  "train": {
+    "n": 335,
+    "matched_results": 335,
+    "correct": 253,
+    "empty": 69,
+    "speed_wins": 281,
+    "checked": 134879,
+    "signature": "0ff980bee4bc1747019252faaf947f93269570a32b7ccbf1a502107aad630d6f",
+    "guesses_digest": "541c9b3267af4a58b5bf6cfba5c0513b6f51460124dd217b45128412dd92aea7",
+    "old_ms": {
+      "mean": 64.9737,
+      "p50": 31.6038,
+      "p95": 238.7734,
+      "max": 733.4024
+    },
+    "new_ms": {
+      "mean": 46.5706,
+      "p50": 23.9248,
+      "p95": 161.1234,
+      "max": 399.1967
+    },
+    "paired_speedup": {
+      "mean": 1.4779,
+      "p50": 1.3174,
+      "p95": 2.7484,
+      "max": 8.3578
+    }
+  },
+  "dev": {
+    "n": 81,
+    "matched_results": 81,
+    "correct": 28,
+    "empty": 47,
+    "speed_wins": 65,
+    "checked": 33008,
+    "signature": "a2421efd8029df8f3773d514f2ba7254d07458a4a87b1cd9968cb5e4da6c138f",
+    "guesses_digest": "c4a59c5f0dddd524cc476a916b7e3e68f417b8794e1a52c2c15e6b6587ccb430",
+    "old_ms": {
+      "mean": 123.2344,
+      "p50": 51.3124,
+      "p95": 515.7982,
+      "max": 1664.9787
+    },
+    "new_ms": {
+      "mean": 55.0113,
+      "p50": 38.6773,
+      "p95": 146.6443,
+      "max": 401.0827
+    },
+    "paired_speedup": {
+      "mean": 1.9323,
+      "p50": 1.2897,
+      "p95": 5.5877,
+      "max": 19.9818
+    }
+  },
+  "concept": {
+    "n": 480,
+    "matched_results": 480,
+    "correct": 127,
+    "empty": 229,
+    "speed_wins": 414,
+    "checked": 179377,
+    "signature": "d6b31519be978d93a8a2726e69ab4cd783fe7bece7c00b187b59464f775c7f30",
+    "guesses_digest": "107b0e472ef5fa4ff58dd0ec082686a0c72175865b0d55df330484b2ca44b856",
+    "old_ms": {
+      "mean": 64.4811,
+      "p50": 43.1341,
+      "p95": 188.1173,
+      "max": 698.1044
+    },
+    "new_ms": {
+      "mean": 51.0063,
+      "p50": 33.8147,
+      "p95": 137.0796,
+      "max": 778.5444
+    },
+    "paired_speedup": {
+      "mean": 1.4738,
+      "p50": 1.3085,
+      "p95": 2.6114,
+      "max": 11.1056
+    }
+  },
+  "transfer": {
+    "n": 274,
+    "matched_results": 274,
+    "correct": 9,
+    "empty": 252,
+    "speed_wins": 207,
+    "checked": 177684,
+    "signature": "325461771ac0401c884c7dcae98cca5a4433e5a6831bbd2d2efab675369c6bc0",
+    "guesses_digest": "88f4e7cc10e61f6085902cf36780f8314e1c57f9a002340b58274955527b2cf5",
+    "old_ms": {
+      "mean": 194.0236,
+      "p50": 139.8797,
+      "p95": 559.1048,
+      "max": 919.5
+    },
+    "new_ms": {
+      "mean": 148.0694,
+      "p50": 104.2159,
+      "p95": 449.1382,
+      "max": 956.389
+    },
+    "paired_speedup": {
+      "mean": 1.5504,
+      "p50": 1.2939,
+      "p95": 3.227,
+      "max": 7.974
+    }
+  }
+}

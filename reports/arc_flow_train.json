@@ -1,0 +1,254 @@
+{
+  "tasks": 320,
+  "questions": 335,
+  "attempted_fourth": 81,
+  "signature": "f61c9238d130a7fddede55ceda73b1dc376b985d03c51bbff5286ea5c1b3e086",
+  "before": {
+    "tasks_top1": 229,
+    "tasks_top3": 232,
+    "answers_top1": 241,
+    "answers_top3": 245,
+    "abstained": 81,
+    "wrong_first": 13,
+    "extra_first": 0,
+    "extra_wrong": 0,
+    "added_by_group_correct_wrong": {},
+    "cpu_ms": {
+      "mean": 65.7608,
+      "p50": 35.1843,
+      "p95": 227.8879,
+      "max": 645.9969
+    },
+    "extra_cpu_ms": null,
+    "extra_programs": null,
+    "guesses_digest": "a29ab708fb111421bab401933ffbb2d751d41e4b4d15a93b55c45589cd4a3b3e"
+  },
+  "fixed": {
+    "tasks_top1": 241,
+    "tasks_top3": 244,
+    "answers_top1": 253,
+    "answers_top3": 257,
+    "abstained": 69,
+    "wrong_first": 13,
+    "extra_first": 12,
+    "extra_wrong": 0,
+    "added_by_group_correct_wrong": {
+      "wave": [
+        4,
+        0
+      ],
+      "patch": [
+        1,
+        0
+      ],
+      "containers": [
+        2,
+        0
+      ],
+      "move": [
+        2,
+        0
+      ],
+      "span": [
+        1,
+        0
+      ],
+      "compress": [
+        1,
+        0
+      ],
+      "stripe": [
+        1,
+        0
+      ]
+    },
+    "cpu_ms": {
+      "mean": 67.9887,
+      "p50": 37.1426,
+      "p95": 255.0075,
+      "max": 645.9969
+    },
+    "extra_cpu_ms": {
+      "mean": 9.2139,
+      "p50": 4.8907,
+      "p95": 31.1465,
+      "max": 121.4466
+    },
+    "extra_programs": {
+      "mean": 61.9012,
+      "p50": 24.0,
+      "p95": 174.0,
+      "max": 344.0
+    },
+    "guesses_digest": "541c9b3267af4a58b5bf6cfba5c0513b6f51460124dd217b45128412dd92aea7"
+  },
+  "neural": {
+    "tasks_top1": 241,
+    "tasks_top3": 244,
+    "answers_top1": 253,
+    "answers_top3": 257,
+    "abstained": 69,
+    "wrong_first": 13,
+    "extra_first": 12,
+    "extra_wrong": 0,
+    "added_by_group_correct_wrong": {
+      "wave": [
+        4,
+        0
+      ],
+      "patch": [
+        1,
+        0
+      ],
+      "containers": [
+        2,
+        0
+      ],
+      "move": [
+        2,
+        0
+      ],
+      "span": [
+        1,
+        0
+      ],
+      "compress": [
+        1,
+        0
+      ],
+      "stripe": [
+        1,
+        0
+      ]
+    },
+    "cpu_ms": {
+      "mean": 69.1778,
+      "p50": 36.6003,
+      "p95": 260.0226,
+      "max": 656.7674
+    },
+    "extra_cpu_ms": {
+      "mean": 14.1319,
+      "p50": 8.4829,
+      "p95": 34.936,
+      "max": 241.9637
+    },
+    "extra_programs": {
+      "mean": 58.8395,
+      "p50": 20.0,
+      "p95": 174.0,
+      "max": 344.0
+    },
+    "guesses_digest": "541c9b3267af4a58b5bf6cfba5c0513b6f51460124dd217b45128412dd92aea7"
+  },
+  "two": {
+    "tasks_top1": 239,
+    "tasks_top3": 242,
+    "answers_top1": 251,
+    "answers_top3": 255,
+    "abstained": 71,
+    "wrong_first": 13,
+    "extra_first": 10,
+    "extra_wrong": 0,
+    "added_by_group_correct_wrong": {
+      "patch": [
+        1,
+        0
+      ],
+      "wave": [
+        3,
+        0
+      ],
+      "containers": [
+        1,
+        0
+      ],
+      "move": [
+        2,
+        0
+      ],
+      "span": [
+        1,
+        0
+      ],
+      "compress": [
+        1,
+        0
+      ],
+      "stripe": [
+        1,
+        0
+      ]
+    },
+    "cpu_ms": {
+      "mean": 67.4428,
+      "p50": 36.6003,
+      "p95": 242.0686,
+      "max": 645.9969
+    },
+    "extra_cpu_ms": {
+      "mean": 6.9563,
+      "p50": 5.3567,
+      "p95": 16.5291,
+      "max": 75.691
+    },
+    "extra_programs": {
+      "mean": 19.9877,
+      "p50": 14.0,
+      "p95": 60.0,
+      "max": 71.0
+    },
+    "guesses_digest": "def8ed8f949d2e45e128fca91f2f090d444806d8505ad712065301183eff7de2"
+  },
+  "fixed_two": {
+    "tasks_top1": 235,
+    "tasks_top3": 238,
+    "answers_top1": 247,
+    "answers_top3": 251,
+    "abstained": 75,
+    "wrong_first": 13,
+    "extra_first": 6,
+    "extra_wrong": 0,
+    "added_by_group_correct_wrong": {
+      "wave": [
+        4,
+        0
+      ],
+      "span": [
+        1,
+        0
+      ],
+      "compress": [
+        1,
+        0
+      ]
+    },
+    "cpu_ms": {
+      "mean": 66.7931,
+      "p50": 36.4164,
+      "p95": 242.6821,
+      "max": 645.9969
+    },
+    "extra_cpu_ms": {
+      "mean": 4.2692,
+      "p50": 2.7189,
+      "p95": 13.1541,
+      "max": 22.5241
+    },
+    "extra_programs": {
+      "mean": 24.037,
+      "p50": 12.0,
+      "p95": 78.0,
+      "max": 156.0
+    },
+    "guesses_digest": "8837bfb0bd38048fc29bdbb2e5ca981b61b23ba5b77ed7f90e12e11bfcbd0d50"
+  },
+  "split": "train",
+  "route_sha": "9251deddefacf8320b5b8410becc47f77358358294e23a1575f034dd6b572e57",
+  "archives": {
+    "v1": "cd77474113239c5a0a69a2192988ae6c8038b181d6d4cff17b8acaa70b56a15b",
+    "v2": "179681bc01d55810ee0e90d2717ef04b8d130496541c4853479a8d6fffa4b975",
+    "concept": "f3208d8491528921349ba166cd954d923b9c73ba011412de48c4f03875166980"
+  },
+  "clock": "thread_time_ns, single CPU, no timeouts allowed, fourth pass includes independent validation. Simulated bypasses earlier passes."
+}

@@ -1,0 +1,247 @@
+{
+  "tasks": 800,
+  "questions": 800,
+  "attempted_fourth": 800,
+  "signature": "01eb55f4d8b5050c64776a5458b0993b78bb3bcea24f1a5758e82ec124656ac1",
+  "prediction": {
+    "top1": 800,
+    "top2": 800,
+    "average": 1.0
+  },
+  "fixed": {
+    "tasks_top1": 777,
+    "tasks_top3": 777,
+    "answers_top1": 777,
+    "answers_top3": 777,
+    "abstained": 19,
+    "wrong_first": 4,
+    "extra_first": 777,
+    "extra_wrong": 4,
+    "added_by_group_correct_wrong": {
+      "span": [
+        176,
+        4
+      ],
+      "wave": [
+        70,
+        0
+      ],
+      "move": [
+        100,
+        0
+      ],
+      "mirrors": [
+        100,
+        0
+      ],
+      "patch": [
+        100,
+        0
+      ],
+      "endpoints": [
+        100,
+        0
+      ],
+      "stripe": [
+        100,
+        0
+      ],
+      "containers": [
+        31,
+        0
+      ]
+    },
+    "cpu_ms": {
+      "mean": 24.3619,
+      "p50": 17.1369,
+      "p95": 55.7069,
+      "max": 493.0888
+    },
+    "extra_cpu_ms": {
+      "mean": 24.3619,
+      "p50": 17.1369,
+      "p95": 55.7069,
+      "max": 493.0888
+    },
+    "extra_programs": {
+      "mean": 76.9688,
+      "p50": 76.5,
+      "p95": 156.0,
+      "max": 216.0
+    },
+    "guesses_digest": "74ee2fc5de37511a6a7aff5ff9d5bfcc8e7fe03aa25ec712c5c085e0c4f7b379"
+  },
+  "neural": {
+    "tasks_top1": 781,
+    "tasks_top3": 781,
+    "answers_top1": 781,
+    "answers_top3": 781,
+    "abstained": 19,
+    "wrong_first": 0,
+    "extra_first": 781,
+    "extra_wrong": 0,
+    "added_by_group_correct_wrong": {
+      "span": [
+        100,
+        0
+      ],
+      "wave": [
+        100,
+        0
+      ],
+      "move": [
+        100,
+        0
+      ],
+      "mirrors": [
+        100,
+        0
+      ],
+      "patch": [
+        100,
+        0
+      ],
+      "containers": [
+        81,
+        0
+      ],
+      "endpoints": [
+        100,
+        0
+      ],
+      "stripe": [
+        100,
+        0
+      ]
+    },
+    "cpu_ms": {
+      "mean": 14.1335,
+      "p50": 9.5976,
+      "p95": 30.6829,
+      "max": 320.3681
+    },
+    "extra_cpu_ms": {
+      "mean": 14.1335,
+      "p50": 9.5976,
+      "p95": 30.6829,
+      "max": 320.3681
+    },
+    "extra_programs": {
+      "mean": 22.3738,
+      "p50": 17.0,
+      "p95": 66.0,
+      "max": 66.0
+    },
+    "guesses_digest": "0c9b54fde33fbdad34100efb1b6a5b34b38d794dde55b45f18a5ae2fdd1d3342"
+  },
+  "two": {
+    "tasks_top1": 781,
+    "tasks_top3": 781,
+    "answers_top1": 781,
+    "answers_top3": 781,
+    "abstained": 19,
+    "wrong_first": 0,
+    "extra_first": 781,
+    "extra_wrong": 0,
+    "added_by_group_correct_wrong": {
+      "span": [
+        100,
+        0
+      ],
+      "wave": [
+        100,
+        0
+      ],
+      "move": [
+        100,
+        0
+      ],
+      "mirrors": [
+        100,
+        0
+      ],
+      "patch": [
+        100,
+        0
+      ],
+      "containers": [
+        81,
+        0
+      ],
+      "endpoints": [
+        100,
+        0
+      ],
+      "stripe": [
+        100,
+        0
+      ]
+    },
+    "cpu_ms": {
+      "mean": 15.4072,
+      "p50": 9.5159,
+      "p95": 33.6492,
+      "max": 668.2399
+    },
+    "extra_cpu_ms": {
+      "mean": 15.4072,
+      "p50": 9.5159,
+      "p95": 33.6492,
+      "max": 668.2399
+    },
+    "extra_programs": {
+      "mean": 21.7112,
+      "p50": 16.5,
+      "p95": 66.0,
+      "max": 66.0
+    },
+    "guesses_digest": "0c9b54fde33fbdad34100efb1b6a5b34b38d794dde55b45f18a5ae2fdd1d3342"
+  },
+  "fixed_two": {
+    "tasks_top1": 246,
+    "tasks_top3": 246,
+    "answers_top1": 246,
+    "answers_top3": 246,
+    "abstained": 550,
+    "wrong_first": 4,
+    "extra_first": 246,
+    "extra_wrong": 4,
+    "added_by_group_correct_wrong": {
+      "span": [
+        176,
+        4
+      ],
+      "wave": [
+        70,
+        0
+      ]
+    },
+    "cpu_ms": {
+      "mean": 11.4366,
+      "p50": 8.2913,
+      "p95": 32.5313,
+      "max": 184.7421
+    },
+    "extra_cpu_ms": {
+      "mean": 11.4366,
+      "p50": 8.2913,
+      "p95": 32.5313,
+      "max": 184.7421
+    },
+    "extra_programs": {
+      "mean": 27.7812,
+      "p50": 26.0,
+      "p95": 52.0,
+      "max": 65.0
+    },
+    "guesses_digest": "7c74df745c877f296cb5f23d6aff4ea3d97047de6386ec2b9c012f3aaf52349e"
+  },
+  "split": "simulated",
+  "route_sha": "9251deddefacf8320b5b8410becc47f77358358294e23a1575f034dd6b572e57",
+  "archives": {
+    "v1": "cd77474113239c5a0a69a2192988ae6c8038b181d6d4cff17b8acaa70b56a15b",
+    "v2": "179681bc01d55810ee0e90d2717ef04b8d130496541c4853479a8d6fffa4b975",
+    "concept": "f3208d8491528921349ba166cd954d923b9c73ba011412de48c4f03875166980"
+  },
+  "clock": "thread_time_ns, single CPU, no timeouts allowed, fourth pass includes independent validation. Simulated bypasses earlier passes."
+}
