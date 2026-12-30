@@ -1,0 +1,358 @@
+{
+  "sample": "generated Shiro reports only",
+  "confidence": "the entire table is confirmed only when every displayed amount and blank is verified",
+  "onnx": {
+    "window_numbers.onnx": "12809ec57be342a0ab8d940dac2602701161d678a468972d4e8bb4e00ac0dc44",
+    "window_caption.onnx": "8a68138dd75c537be6d65a016659e6d198c25b0e674bf94b56b28552fc8ab4f3"
+  },
+  "cases": {
+    "linux": {
+      "client": {
+        "viewport": [
+          892,
+          832
+        ],
+        "transport": "egui CPU",
+        "elapsed_ms": 15154,
+        "frames": 16,
+        "field_captures": 2,
+        "browser": "Chrome/156.0.8078.79",
+        "proof": {
+          "different": 0,
+          "matched": 6,
+          "takes": 1,
+          "unclear": 0
+        },
+        "confirmations_and_fields": 13,
+        "action_to_recorded_frame_ms": {
+          "cancel": 252,
+          "check": 5348,
+          "block": 145
+        },
+        "before": [
+          [
+            "Доход, ₽",
+            "750,00",
+            "750,50",
+            "0,50"
+          ],
+          [
+            "Возврат, ₽",
+            "901,00",
+            "900,00",
+            "−1,00"
+          ]
+        ],
+        "changed": [
+          [
+            "Доход, ₽",
+            "750,00",
+            "750,51",
+            "0,51"
+          ],
+          [
+            "Возврат, ₽",
+            "901,00",
+            "900,00",
+            "−1,00"
+          ]
+        ],
+        "original_untouched": true,
+        "replacement_kept": true,
+        "draft_count": 0,
+        "approved": true
+      },
+      "screen": {
+        "seed": 457306,
+        "layouts": 6,
+        "screenshots": 12,
+        "initial_reader_median_ms": 581.84,
+        "repeat_with_init_median_ms": 1042.49,
+        "initial": {
+          "read": 276,
+          "unclear": 18,
+          "wrong": 0,
+          "changed_noticed": 6,
+          "layouts_complete": 0,
+          "cells": 294
+        },
+        "final": {
+          "read": 289,
+          "unclear": 5,
+          "wrong": 0,
+          "changed_noticed": 6,
+          "layouts_complete": 5,
+          "cells": 294
+        },
+        "by_view": [
+          {
+            "css_px": 1024,
+            "device_scale_percent": 100,
+            "cells": 36,
+            "read_first": 35,
+            "read_final": 36,
+            "change": "noticed"
+          },
+          {
+            "css_px": 750,
+            "device_scale_percent": 100,
+            "cells": 30,
+            "read_first": 28,
+            "read_final": 30,
+            "change": "noticed"
+          },
+          {
+            "css_px": 892,
+            "device_scale_percent": 125,
+            "cells": 39,
+            "read_first": 38,
+            "read_final": 39,
+            "change": "noticed"
+          },
+          {
+            "css_px": 892,
+            "device_scale_percent": 150,
+            "cells": 36,
+            "read_first": 29,
+            "read_final": 31,
+            "change": "noticed"
+          },
+          {
+            "css_px": 820,
+            "device_scale_percent": 200,
+            "cells": 36,
+            "read_first": 35,
+            "read_final": 36,
+            "change": "noticed"
+          },
+          {
+            "css_px": 1024,
+            "device_scale_percent": 100,
+            "cells": 117,
+            "read_first": 111,
+            "read_final": 117,
+            "change": "noticed"
+          }
+        ]
+      }
+    },
+    "win1": {
+      "client": {
+        "approved": false,
+        "stop": "client timeout after cancellation",
+        "browser": "Edg/159.0.4402.55"
+      },
+      "screen": {
+        "seed": 42936104,
+        "layouts": 6,
+        "screenshots": 9,
+        "initial_reader_median_ms": 220.76,
+        "repeat_with_init_median_ms": 400.0,
+        "initial": {
+          "read": 288,
+          "unclear": 6,
+          "wrong": 0,
+          "changed_noticed": 5,
+          "layouts_complete": 3,
+          "cells": 294
+        },
+        "final": {
+          "read": 294,
+          "unclear": 0,
+          "wrong": 0,
+          "changed_noticed": 6,
+          "layouts_complete": 6,
+          "cells": 294
+        },
+        "by_view": [
+          {
+            "css_px": 1024,
+            "device_scale_percent": 100,
+            "cells": 36,
+            "read_first": 35,
+            "read_final": 36,
+            "change": "noticed"
+          },
+          {
+            "css_px": 750,
+            "device_scale_percent": 100,
+            "cells": 30,
+            "read_first": 30,
+            "read_final": 30,
+            "change": "noticed"
+          },
+          {
+            "css_px": 892,
+            "device_scale_percent": 125,
+            "cells": 39,
+            "read_first": 38,
+            "read_final": 39,
+            "change": "noticed"
+          },
+          {
+            "css_px": 892,
+            "device_scale_percent": 150,
+            "cells": 36,
+            "read_first": 36,
+            "read_final": 36,
+            "change": "noticed"
+          },
+          {
+            "css_px": 820,
+            "device_scale_percent": 200,
+            "cells": 36,
+            "read_first": 36,
+            "read_final": 36,
+            "change": "noticed"
+          },
+          {
+            "css_px": 1024,
+            "device_scale_percent": 100,
+            "cells": 117,
+            "read_first": 113,
+            "read_final": 117,
+            "change": "noticed"
+          }
+        ]
+      },
+      "run": 52681198645,
+      "job": 163035450552,
+      "commit": "373c067",
+      "artifact": 18211504385
+    },
+    "win2": {
+      "client": {
+        "viewport": [
+          892,
+          832
+        ],
+        "transport": "Win32 WM_PRINTCLIENT",
+        "elapsed_ms": 14814,
+        "frames": 16,
+        "field_captures": 2,
+        "browser": "Edg/159.0.4402.55",
+        "proof": {
+          "different": 0,
+          "matched": 6,
+          "takes": 1,
+          "unclear": 0
+        },
+        "confirmations_and_fields": 13,
+        "action_to_recorded_frame_ms": {
+          "cancel": 546,
+          "check": 3950,
+          "block": 287
+        },
+        "before": [
+          [
+            "Доход, ₽",
+            "750,00",
+            "750,50",
+            "0,50"
+          ],
+          [
+            "Возврат, ₽",
+            "901,00",
+            "900,00",
+            "−1,00"
+          ]
+        ],
+        "changed": [
+          [
+            "Доход, ₽",
+            "750,00",
+            "750,51",
+            "0,51"
+          ],
+          [
+            "Возврат, ₽",
+            "901,00",
+            "900,00",
+            "−1,00"
+          ]
+        ],
+        "original_untouched": true,
+        "replacement_kept": true,
+        "draft_count": 0,
+        "approved": true
+      },
+      "screen": {
+        "seed": 18921507,
+        "layouts": 6,
+        "screenshots": 12,
+        "initial_reader_median_ms": 224.99,
+        "repeat_with_init_median_ms": 588.38,
+        "initial": {
+          "read": 275,
+          "unclear": 19,
+          "wrong": 0,
+          "changed_noticed": 5,
+          "layouts_complete": 0,
+          "cells": 294
+        },
+        "final": {
+          "read": 284,
+          "unclear": 10,
+          "wrong": 0,
+          "changed_noticed": 5,
+          "layouts_complete": 1,
+          "cells": 294
+        },
+        "by_view": [
+          {
+            "css_px": 1024,
+            "device_scale_percent": 100,
+            "cells": 36,
+            "read_first": 32,
+            "read_final": 33,
+            "change": "noticed"
+          },
+          {
+            "css_px": 750,
+            "device_scale_percent": 100,
+            "cells": 30,
+            "read_first": 29,
+            "read_final": 29,
+            "change": "noticed"
+          },
+          {
+            "css_px": 892,
+            "device_scale_percent": 125,
+            "cells": 39,
+            "read_first": 37,
+            "read_final": 38,
+            "change": "noticed"
+          },
+          {
+            "css_px": 892,
+            "device_scale_percent": 150,
+            "cells": 36,
+            "read_first": 33,
+            "read_final": 33,
+            "change": "noticed"
+          },
+          {
+            "css_px": 820,
+            "device_scale_percent": 200,
+            "cells": 36,
+            "read_first": 35,
+            "read_final": 36,
+            "change": "noticed"
+          },
+          {
+            "css_px": 1024,
+            "device_scale_percent": 100,
+            "cells": 117,
+            "read_first": 109,
+            "read_final": 115,
+            "change": "uncertain"
+          }
+        ]
+      },
+      "run": 52681990240,
+      "job": 163038047947,
+      "commit": "bc8c94d",
+      "artifact": 18212715897
+    }
+  }
+}
