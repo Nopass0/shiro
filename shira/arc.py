@@ -283,6 +283,7 @@ class _Search:
         self.cancelled = False
         self.secondary = False
         self.programs = False
+        self.fourth = None
 
     def guard(self):
         if self.cancel():
@@ -404,7 +405,7 @@ class _Search:
             desc = name if code == 0 else name + " и " + SYMMETRIES[code].lower()
             self.test(family, desc, transformed, cost + (0.95 if code else 0.0))
 
-    def run(self, *, base_only=False, programs=True):
+    def run(self, *, base_only=False, programs=True, flow=False, route=None):
         try:
             self.guard()
             for group in _BASE_GROUPS if base_only else _GROUPS:
@@ -416,6 +417,18 @@ class _Search:
                 self.programs = True
                 learn(self)
                 self.guard()
+                if (
+                    flow
+                    and not self.found
+                    and len(self.observed) >= 2
+                    and sum(y.size for y in self.ys) <= 6000
+                ):
+                    from .arc_flow import explore
+
+                    self.fourth = explore(
+                        self, route.order(self) if route is not None else None
+                    )
+                    self.guard()
         except _Stop as stop:
             self.complete = False
             self.cancelled = stop.cancelled
@@ -3078,7 +3091,10 @@ class Solver:
     """Fit bounded programs to demonstrations, then return distinct exact candidates."""
 
     def __init__(self, models=None, *, learned=True):
+        from .arc_route import Route
+
         self.model = _load_ranker(models) if learned else None
+        self.route = Route.read(models) if learned else None
 
     def solve(self, train, input, budget_ms=750, limit=3, cancel=lambda: False):
         """Input is a grid. Do not pass the hidden reference answer to this method."""
@@ -3116,8 +3132,10 @@ class Solver:
             return finish()
         result["total"] = len(xs)
         search = _Search(xs, ys, query, start + budget_ms / 1000, cancel)
-        candidates = search.run()
-        result.update(checked=search.checked, complete=search.complete)
+        candidates = search.run(flow=True, route=self.route)
+        result.update(
+            checked=search.checked, complete=search.complete, fourth=search.fourth
+        )
         if search.cancelled or cancel():
             result.update(status="cancelled", complete=False)
             return finish()
