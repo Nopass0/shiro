@@ -1,0 +1,823 @@
+//! Two side-by-side policies see only pixels from their own private buffers.
+#[allow(dead_code)]
+#[path = "../../course/src/api.rs"]
+mod api;
+#[allow(dead_code)]
+#[path = "../../course/src/canvas.rs"]
+mod canvas;
+#[allow(dead_code)]
+#[path = "../../course/src/clock.rs"]
+mod clock;
+use crate::trial::{Config, Mode, Rate, Trial};
+use crate::world::{FWD, JUMP, LEFT, RIGHT, RUN};
+use api::*;
+use canvas::*;
+use std::cell::RefCell;
+use std::io;
+use std::ptr::null;
+use std::time::{Duration, Instant};
+const TITLE: &str = "Ши́ро  ·  Призма 1.0";
+const WM_PAINT: u32 = 15;
+const WM_KEYDOWN: u32 = 256;
+const WM_TIMER: u32 = 275;
+const WM_MOUSEMOVE: u32 = 512;
+const WM_LBUTTONDOWN: u32 = 513;
+const WM_LBUTTONUP: u32 = 514;
+
+fn point(rect: Rect, key: isize) -> (i32, i32) {
+    let x = key as i16 as i32;
+    let y = (key >> 16) as i16 as i32;
+    (
+        (x - rect.left) * W / (rect.right - rect.left).max(1),
+        (y - rect.top) * H / (rect.bottom - rect.top).max(1),
+    )
+}
+fn target(wnd: Handle) -> Rect {
+    let mut r = Rect::default();
+    unsafe {
+        GetClientRect(wnd, &mut r);
+    }
+    let a = r.right.max(1);
+    let b = r.bottom.max(1);
+    let k = (a as f64 / W as f64).min(b as f64 / H as f64);
+    let (w, h) = ((W as f64 * k) as i32, (H as f64 * k) as i32);
+    Rect {
+        left: (a - w) / 2,
+        top: (b - h) / 2,
+        right: (a + w) / 2,
+        bottom: (b + h) / 2,
+    }
+}
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum Command {
+    Start,
+    Step,
+    Stop,
+    Freeze,
+    Reset,
+    Prev,
+    Next,
+    StartType,
+    Example(usize),
+    Rate(Rate),
+    Compare,
+    Speed,
+}
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum Note {
+    Ready,
+    Play,
+    Pause,
+    Step,
+    Waiting,
+    Stopped,
+    Done,
+    Fault,
+    Overload,
+}
+struct Window {
+    cfg: Config,
+    pair: [Trial; 2],
+    baseline: Mode,
+    running: bool,
+    due: Instant,
+    period: Duration,
+    paint: Canvas,
+    pressed: Option<Command>,
+    over: Option<Command>,
+    message: Note,
+    freeze: bool,
+    probe: Option<usize>,
+    scheduler: &'static str,
+    late: usize,
+    cost: Duration,
+    peak: Duration,
+    steps: usize,
+    arrival: Option<Instant>,
+    intervals: Vec<u128>,
+}
+type Button = (i32, i32, i32, i32, Command, &'static str);
+fn buttons() -> [Button; 14] {
+    use Command::*;
+    [
+        (22, 82, 120, 40, Prev, "←  Карта"),
+        (151, 82, 120, 40, Next, "Карта  →"),
+        (280, 82, 145, 40, StartType, "Старт"),
+        (448, 82, 87, 40, Rate(crate::trial::Rate::Full), "20 Гц"),
+        (543, 82, 87, 40, Rate(crate::trial::Rate::Half), "10 Гц"),
+        (638, 82, 87, 40, Rate(crate::trial::Rate::Quarter), "5 Гц"),
+        (
+            733,
+            82,
+            122,
+            40,
+            Rate(crate::trial::Rate::Mixed),
+            "Переменно",
+        ),
+        (
+            863,
+            82,
+            144,
+            40,
+            Rate(crate::trial::Rate::Fault),
+            "Сбой кадра",
+        ),
+        (1029, 82, 229, 40, Compare, "Поменять сравнение"),
+        (22, 699, 196, 49, Start, "Пуск"),
+        (227, 699, 139, 49, Step, "Шаг  →"),
+        (375, 699, 132, 49, Stop, "Стоп"),
+        (516, 699, 177, 49, Reset, "Сначала"),
+        (702, 699, 295, 49, Freeze, "Заморозить изображение"),
+    ]
+}
+const SPEED: Button = (1006, 699, 252, 49, Command::Speed, "Темп");
+fn all_buttons() -> impl Iterator<Item = Button> {
+    buttons().into_iter().chain([SPEED])
+}
+impl Window {
+    fn new(test: bool, scheduler: &'static str) -> io::Result<Self> {
+        let cfg = Config::default();
+        Ok(Self {
+            cfg,
+            pair: [Trial::new(cfg, Mode::Pace), Trial::new(cfg, Mode::Learn)],
+            baseline: Mode::Pace,
+            running: false,
+            due: Instant::now(),
+            period: Duration::from_millis(50),
+            paint: Canvas::new()?,
+            pressed: None,
+            over: None,
+            message: Note::Ready,
+            freeze: false,
+            probe: test.then_some(0),
+            scheduler,
+            late: 0,
+            cost: Duration::ZERO,
+            peak: Duration::ZERO,
+            steps: 0,
+            arrival: None,
+            intervals: Vec::new(),
+        })
+    }
+    fn tick(&self) -> u16 {
+        self.pair[0].tick.max(self.pair[1].tick)
+    }
+    fn done(&self) -> bool {
+        self.pair.iter().all(|t| t.stopped)
+    }
+    fn reset(&mut self) {
+        self.pair = [
+            Trial::new(self.cfg, self.baseline),
+            Trial::new(self.cfg, Mode::Learn),
+        ];
+        self.running = false;
+        self.message = Note::Ready;
+        self.freeze = false;
+    }
+    fn start(&mut self) {
+        if self.done() {
+            self.reset();
+        }
+        self.due = Instant::now();
+        self.message = if self.freeze {
+            Note::Waiting
+        } else {
+            Note::Play
+        };
+        self.running = true;
+        self.arrival = None;
+    }
+    fn advance(&mut self) {
+        if self.done() {
+            return;
+        }
+        let start = Instant::now();
+        for trial in &mut self.pair {
+            trial.step(self.freeze);
+        }
+        let dt = start.elapsed();
+        self.cost += dt;
+        self.peak = self.peak.max(dt);
+        self.steps += 1;
+        if self.done() {
+            self.running = false;
+            self.message = if self.cfg.rate == Rate::Fault || self.freeze {
+                Note::Fault
+            } else {
+                Note::Done
+            };
+        }
+    }
+    fn hit(&self, x: i32, y: i32) -> Option<Command> {
+        all_buttons()
+            .find(|&(a, b, w, h, _, _)| (a..a + w).contains(&x) && (b..b + h).contains(&y))
+            .map(|v| v.4)
+    }
+    fn key(&mut self, key: usize) {
+        let command = match key {
+            0x71..=0x73 => Command::Example(key - 0x71),
+            0x20 => Command::Start,
+            0x1b => Command::Stop,
+            0x25 => Command::Prev,
+            0x27 => Command::Next,
+            0x0d => Command::Step,
+            0x52 => Command::Reset,
+            0x46 => Command::Freeze,
+            0x54 => Command::Speed,
+            0x31 => Command::Rate(Rate::Full),
+            0x32 => Command::Rate(Rate::Half),
+            0x33 => Command::Rate(Rate::Quarter),
+            0x34 => Command::Rate(Rate::Mixed),
+            0x35 => Command::Rate(Rate::Fault),
+            _ => return,
+        };
+        self.command(command);
+    }
+    fn command(&mut self, cmd: Command) {
+        if self.probe.is_some() {
+            return;
+        }
+        match cmd {
+            Command::Start => {
+                if self.running {
+                    self.running = false;
+                    self.message = Note::Pause;
+                } else {
+                    self.start();
+                }
+            }
+            Command::Stop => {
+                self.running = false;
+                self.message = Note::Stopped;
+                for lane in &mut self.pair {
+                    lane.cancel();
+                }
+            }
+            Command::Step => {
+                if self.done() {
+                    self.reset();
+                }
+                self.running = false;
+                self.message = Note::Step;
+                self.advance();
+            }
+            Command::Freeze => {
+                if self.tick() > 0 && !self.done() {
+                    self.freeze = !self.freeze;
+                    self.message = if self.freeze {
+                        Note::Waiting
+                    } else if self.running {
+                        Note::Play
+                    } else {
+                        Note::Pause
+                    };
+                }
+            }
+            Command::Speed => {
+                self.period = Duration::from_millis(match self.period.as_millis() {
+                    50 => 100,
+                    100 => 200,
+                    _ => 50,
+                });
+                self.arrival = None;
+                self.due = Instant::now() + self.period;
+            }
+            Command::Reset => self.reset(),
+            _ => {
+                match cmd {
+                    Command::Prev => {
+                        self.cfg.seed = if self.cfg.seed <= 90000 {
+                            9_999_999
+                        } else {
+                            self.cfg.seed - 1
+                        }
+                    }
+                    Command::Next => {
+                        self.cfg.seed = if self.cfg.seed >= 9_999_999 {
+                            90000
+                        } else {
+                            self.cfg.seed + 1
+                        }
+                    }
+                    Command::Example(stage) => {
+                        self.baseline = Mode::Pace;
+                        self.cfg = Config::example(stage);
+                    }
+                    Command::Rate(rate) => self.cfg.rate = rate,
+                    Command::StartType => self.cfg.rolling = !self.cfg.rolling,
+                    Command::Compare => {
+                        self.baseline = if self.baseline == Mode::Pace {
+                            Mode::Press
+                        } else {
+                            Mode::Pace
+                        }
+                    }
+                    _ => return,
+                }
+                self.reset()
+            }
+        }
+    }
+    fn pane(p: &mut Canvas, t: &Trial, x: i32, color: u32, label: &str, elapsed: u16) {
+        p.rect(x, 143, 609, 470, PANEL, 16);
+        p.text(x + 18, 172, 394, 23, true, color, 0, label);
+        let (status, ink) = if t.finish != 0 {
+            ("ФИНИШ", MINT)
+        } else if !t.walking {
+            (
+                if t.stop == 160 {
+                    "ЛИМИТ"
+                } else {
+                    "СТОП"
+                },
+                CORAL,
+            )
+        } else if t.tick == 0 {
+            ("ГОТОВО", MUTED)
+        } else if t.world.contact {
+            ("КАСАНИЕ", AMBER)
+        } else if !t.body.support {
+            ("В ВОЗДУХЕ", BLUE)
+        } else {
+            ("НА ЗЕМЛЕ", MUTED)
+        };
+        p.text(x + 413, 172, 175, 18, true, ink, 2, status);
+        p.image(x + 16, 199, 576, 324, &t.camera, 128, 72);
+        let text = if t.finish != 0 {
+            format!("Финиш   {:.2} с", f32::from(t.finish) / 20.)
+        } else if !t.walking {
+            "Ввод выключен".into()
+        } else if t.tick == 0 {
+            "Вход 128 × 72".into()
+        } else if t.changed {
+            "Новый кадр".into()
+        } else {
+            "Повтор кадра".into()
+        };
+        p.rect(x + 27, 210, 176, 31, DARK, 9);
+        p.text(x + 29, 225, 172, 17, true, WHITE, CENTER, &text);
+        let current = t.tick == elapsed;
+        let bits = if current { t.action.keys } else { 0 };
+        let mut bx = x + 16;
+        for (bit, name, w) in [
+            (FWD, "W", 45),
+            (LEFT, "A", 45),
+            (RIGHT, "D", 45),
+            (JUMP, "Прыжок", 105),
+            (RUN, "Бег", 66),
+        ] {
+            let active = bits & bit != 0;
+            p.rect(bx, 537, w, 36, if active { color } else { LITE }, 8);
+            p.text(
+                bx,
+                555,
+                w,
+                18,
+                true,
+                if active { DARK } else { MUTED },
+                CENTER,
+                name,
+            );
+            bx += w + 6;
+        }
+        let yaw = if current { t.action.yaw } else { 0. };
+        p.text(
+            x + 363,
+            555,
+            223,
+            19,
+            false,
+            WHITE,
+            2,
+            &format!("Поворот   {yaw:+.1}°"),
+        );
+        p.text(
+            x + 17,
+            592,
+            330,
+            18,
+            false,
+            WHITE,
+            0,
+            &format!("Ворота   {} / 3       Прыжки   {}", t.gates, t.world.leaps),
+        );
+        p.text(
+            x + 351,
+            592,
+            233,
+            18,
+            false,
+            MUTED,
+            2,
+            &format!("Касания   {}", t.world.hits),
+        );
+        p.rect(x, 627, 609, 46, PANEL, 13);
+        let z = (t.world.z / t.world.map.finish).clamp(0., 1.);
+        p.rect(x + 16, 646, 496, 8, LITE, 4);
+        if z > 0. {
+            p.rect(x + 16, 646, (496. * z) as i32, 8, color, 4);
+        }
+        for (i, g) in t.world.map.gates.iter().enumerate() {
+            let dx = (496. * (g.z + 1.30) / t.world.map.finish).round() as i32;
+            p.rect(
+                x + 13 + dx,
+                642,
+                6,
+                16,
+                if t.gates > i { WHITE } else { MUTED },
+                4,
+            );
+        }
+        p.text(
+            x + 515,
+            650,
+            74,
+            18,
+            true,
+            color,
+            2,
+            &format!("{:.0} %", 100. * z),
+        );
+    }
+    fn render(&mut self) {
+        let tick = self.tick();
+        let left = if self.baseline == Mode::Pace {
+            "01   Коррекция темпа"
+        } else {
+            "01   Темп и частый прыжок"
+        };
+        let p = &mut self.paint;
+        p.rect(0, 0, W, H, DARK, 0);
+        p.text(22, 39, 379, 29, true, WHITE, 0, "Ши́ро    /    Призма");
+        p.text(
+            411,
+            39,
+            340,
+            21,
+            true,
+            BLUE,
+            CENTER,
+            &format!("Карта   {}", self.cfg.seed),
+        );
+        p.text(
+            760,
+            39,
+            494,
+            21,
+            false,
+            MUTED,
+            2,
+            &format!(
+                "Шаг   {tick}     ·     {:.2} с     /     8,00 с",
+                f32::from(tick) / 20.
+            ),
+        );
+        Self::pane(p, &self.pair[0], 22, AMBER, left, tick);
+        Self::pane(p, &self.pair[1], 649, MINT, "02   Обученное руление", tick);
+        for (x, y, w, h, cmd, label) in all_buttons() {
+            let selected = matches!(cmd,Command::Rate(v) if v==self.cfg.rate);
+            let hovered = self.over == Some(cmd);
+            let (bg, fg) = if cmd == Command::Start {
+                (MINT, DARK)
+            } else if selected {
+                (BLUE, DARK)
+            } else if self.freeze && cmd == Command::Freeze {
+                (CORAL, DARK)
+            } else if hovered {
+                (0x37516d, WHITE)
+            } else {
+                (LITE, if cmd == Command::Stop { CORAL } else { WHITE })
+            };
+            let caption = match cmd {
+                Command::Start if self.running => "Пауза",
+                Command::Start if self.pair.iter().all(|t| t.stopped) => "Повторить",
+                Command::Start if tick != 0 => "Продолжить",
+                Command::StartType => {
+                    if self.cfg.rolling {
+                        "С ходу"
+                    } else {
+                        "С места"
+                    }
+                }
+                Command::Freeze if self.freeze => "Вернуть изображение",
+                Command::Speed => match self.period.as_millis() {
+                    50 => "Темп показа    ×1",
+                    100 => "Темп показа    ×0,5",
+                    _ => "Темп показа    ×0,25",
+                },
+                _ => label,
+            };
+            p.rect(x, y, w, h, bg, 10);
+            p.text(
+                x + 2,
+                y + h / 2,
+                w - 4,
+                if y > 650 { 19 } else { 17 },
+                true,
+                fg,
+                CENTER,
+                caption,
+            );
+        }
+        let subtitle=match self.message{
+            Note::Ready=>"Пробел — старт. Enter — один шаг. F2 — удачный пример, F3 — пропуск ворот, F4 — сбой изображения.",
+            Note::Play if self.cfg.rate==Rate::Fault=>"С шага 57 картинка замрёт на полсекунды. При возврате изображения управление останется отключённым.",
+            Note::Play=>"Вход модели показан перед действием. Подсветка — команды шага. Пробел — пауза, Enter — один шаг, Esc — стоп.",
+            Note::Pause=>"Показ на паузе. Подсвечена последняя команда. Пробел продолжит, Enter сделает один шаг, Esc сбросит управление.",
+            Note::Step=>"Один шаг. Подсветка — состояние команд на этом шаге. Нажмите Enter ещё раз или пробел для продолжения.",
+            Note::Waiting=>"Кадр заморожен. Следующие шаги пройдут без команд. На четвёртом повторе управление отключится.",
+            Note::Stopped=>"Управление отключено. Для нового проезда нажмите пробел. Никакие приложения на компьютере не получают ввод.",
+            Note::Done=>"Заезд окончен. Попробуйте другую карту или частоту. Физика работает с шагом 50 мс модельного времени.",
+            Note::Fault=>"Управление отключено. Возврат картинки не запускает управление заново. Пробел начинает новый проезд.",
+            Note::Overload=>"Большая задержка. Показ на паузе, догоняющих команд нет. Нажмите пробел для продолжения.",
+        };
+        p.text(22, 784, 1236, 19, false, MUTED, CENTER, subtitle);
+    }
+    fn audit(&mut self, stage: usize) -> io::Result<bool> {
+        use std::path::Path;
+        if (stage == 0 && self.tick() == 61) || (stage == 2 && self.tick() == 70) {
+            self.paint.save(Path::new(if stage == 0 {
+                "prism-jump.bmp"
+            } else {
+                "prism-halt.bmp"
+            }))?;
+        }
+        if !self.done() {
+            return Ok(false);
+        }
+        let pair = &self.pair;
+        let ref left = pair[0];
+        let ref right = pair[1];
+        let ok = match stage {
+            0 => {
+                left.gates == 1
+                    && left.finish == 0
+                    && right.gates == 3
+                    && right.finish == 144
+                    && right.world.joint == 10
+            }
+            1 => left.finish == 150 && right.gates == 2 && right.finish == 0,
+            2 => pair
+                .iter()
+                .all(|t| t.stop == 60 && t.tick == 76 && !t.walking && t.action.keys == 0),
+            _ => false,
+        };
+        if !ok {
+            return Err(io::Error::other("Prism replay mismatch"));
+        }
+        self.paint.save(Path::new(&format!("prism-{stage}.bmp")))?;
+        if stage == 2 {
+            use std::io::Write;
+            self.intervals.sort_unstable();
+            let quantile =
+                |percent: usize| self.intervals[(self.intervals.len() - 1) * percent / 100];
+            let mut out = std::fs::File::create_new("prism.json")?;
+            writeln!(out,"{{\"steps\":{},\"late\":{},\"timer\":\"{}\",\"mean_pair_us\":{},\"max_pair_us\":{},\"p50_interval_us\":{},\"p95_interval_us\":{},\"max_interval_us\":{},\"halt_tick\":60,\"restart_on_return\":false}}",
+                self.steps,self.late,self.scheduler,self.cost.as_micros()/self.steps as u128,self.peak.as_micros(),quantile(50),quantile(95),quantile(100))?;
+            return Ok(true);
+        }
+        self.probe = Some(stage + 1);
+        self.cfg = Config::example(stage + 1);
+        self.reset();
+        self.start();
+        Ok(false)
+    }
+    fn pulse(&mut self, wnd: Handle, begin: bool) {
+        if begin {
+            self.start();
+        }
+        if !self.running {
+            return;
+        }
+        let now = Instant::now();
+        if let Some(last) = self.arrival {
+            let dt = now - last;
+            if self.probe.is_some() {
+                self.intervals.push(dt.as_micros());
+            }
+            if dt >= self.period + Duration::from_millis(5) {
+                self.late += 1;
+            }
+            if dt >= self.period + Duration::from_millis(180) && self.probe.is_none() {
+                self.running = false;
+                self.message = Note::Overload;
+                self.render();
+                unsafe {
+                    InvalidateRect(wnd, null(), 0);
+                }
+                return;
+            }
+        }
+        self.arrival = Some(now);
+        self.due += self.period;
+        if self.due <= now {
+            self.due = now + self.period;
+        }
+        self.advance();
+        self.render();
+        if let Some(stage) = self.probe {
+            match self.audit(stage) {
+                Ok(false) => {}
+                state => {
+                    unsafe { PostQuitMessage(if state.is_ok() { 0 } else { 2 }) };
+                    return;
+                }
+            }
+        }
+        unsafe {
+            InvalidateRect(wnd, null(), 0);
+        }
+    }
+    fn event(&mut self, wnd: Handle, msg: u32, key: Wparam, param: Lparam) -> Option<isize> {
+        match msg {
+            2 => unsafe {
+                KillTimer(wnd, 1);
+                PostQuitMessage(self.probe.is_some() as i32);
+                return Some(0);
+            },
+            20 => return Some(1), // WM_ERASEBKGND, painted in full
+            WM_PAINT => unsafe {
+                let mut ps: Paint = std::mem::zeroed();
+                let dc = BeginPaint(wnd, &mut ps);
+                if dc != 0 {
+                    let r = target(wnd);
+                    if r.left > 0 || r.top > 0 {
+                        FillRect(dc, &ps.rect, GetStockObject(4));
+                    }
+                    self.paint.show(dc, r);
+                }
+                EndPaint(wnd, &ps);
+                return Some(0);
+            },
+            WM_TIMER if key == 2 && self.probe.is_some() => {
+                unsafe {
+                    KillTimer(wnd, 2);
+                }
+                self.pulse(wnd, true);
+                return Some(0);
+            }
+
+            WM_KEYDOWN => {
+                if param & (1 << 30) != 0 {
+                    return Some(0);
+                }
+                self.key(key);
+            }
+            WM_LBUTTONDOWN => {
+                let (x, y) = point(target(wnd), param);
+                self.pressed = self.hit(x, y);
+                return Some(0);
+            }
+            WM_LBUTTONUP => {
+                let (x, y) = point(target(wnd), param);
+                let Some(cmd) = self.pressed.take() else {
+                    return Some(0);
+                };
+                if self.hit(x, y) != Some(cmd) {
+                    return Some(0);
+                }
+                self.command(cmd);
+            }
+            WM_MOUSEMOVE => {
+                let (x, y) = point(target(wnd), param);
+                let over = self.hit(x, y);
+                unsafe {
+                    SetCursor(LoadCursorW(
+                        0,
+                        if over.is_some() { 32649 } else { 32512 } as *const u16,
+                    ));
+                }
+                if over == self.over {
+                    return Some(0);
+                }
+                self.over = over;
+            }
+            5 if key != 1 => {
+                unsafe {
+                    InvalidateRect(wnd, null(), 0);
+                }
+                return Some(0);
+            }
+            5 | 8 if self.probe.is_none() => {
+                self.running = false;
+                self.pressed = None;
+                self.message = Note::Pause;
+            }
+            _ => return None,
+        }
+        self.render();
+        unsafe {
+            InvalidateRect(wnd, null(), 0);
+        }
+        Some(0)
+    }
+}
+unsafe extern "system" fn dispatch(wnd: Handle, msg: u32, key: Wparam, param: Lparam) -> isize {
+    let ptr = GetWindowLongPtrW(wnd, -21) as *const RefCell<Window>;
+    if let Some(data) = ptr.as_ref() {
+        // Message delivery may be re-entrant. The box is owned by run() throughout.
+        if let Ok(mut view) = data.try_borrow_mut() {
+            if let Some(value) = view.event(wnd, msg, key, param) {
+                return value;
+            }
+        }
+    }
+    DefWindowProcW(wnd, msg, key, param)
+}
+
+pub fn run() -> io::Result<()> {
+    let mut args = std::env::args_os().skip(1);
+    let test = match args.next() {
+        None => false,
+        Some(v) if v == "--self-test" => true,
+        _ => return Err(io::Error::other("Unknown option")),
+    };
+    if args.next().is_some() {
+        return Err(io::Error::other("Unexpected arguments"));
+    }
+    let mut timer = clock::Clock::new(false)?;
+    unsafe {
+        SetProcessDPIAware();
+        let instance = GetModuleHandleW(null());
+        let class = wide("Shiro.Laboratory.Prism.V1");
+        let icon = LoadIconW(instance, 1 as *const u16);
+        let spec = Class {
+            style: 3,
+            callback: dispatch,
+            extra: 0,
+            bytes: 0,
+            instance,
+            icon: if icon != 0 {
+                icon
+            } else {
+                LoadIconW(0, 32512 as *const u16)
+            },
+            cursor: LoadCursorW(0, 32512 as *const u16),
+            background: 0,
+            menu: null(),
+            name: class.as_ptr(),
+        };
+        if instance == 0 || RegisterClassW(&spec) == 0 {
+            return Err(io::Error::last_os_error());
+        }
+        let mut desk = Rect {
+            left: 0,
+            top: 0,
+            right: 1024,
+            bottom: 768,
+        };
+        SystemParametersInfoW(48, 0, &mut desk, 0);
+        let a = desk.right - desk.left;
+        let b = desk.bottom - desk.top;
+        let width = ((a - 24).max(400)).min((b - 72).max(300) * W / H).min(W);
+        let mut rect = Rect {
+            left: 0,
+            top: 0,
+            right: width,
+            bottom: width * H / W,
+        };
+        let style = 0xcf0000;
+        AdjustWindowRect(&mut rect, style, 0);
+        let w = rect.right - rect.left;
+        let h = rect.bottom - rect.top;
+        let data = Box::new(RefCell::new(Window::new(test, timer.name())?));
+        data.borrow_mut().render();
+        let hwnd = CreateWindowExW(
+            0,
+            class.as_ptr(),
+            wide(TITLE).as_ptr(),
+            style,
+            desk.left + (a - w) / 2,
+            desk.top + (b - h) / 2,
+            w,
+            h,
+            0,
+            0,
+            instance,
+            null(),
+        );
+        if hwnd == 0 {
+            return Err(io::Error::last_os_error());
+        }
+        let ptr = &*data as *const RefCell<Window> as isize;
+        SetWindowLongPtrW(hwnd, -21, ptr);
+        if GetWindowLongPtrW(hwnd, -21) != ptr {
+            let err = io::Error::last_os_error();
+            DestroyWindow(hwnd);
+            return Err(err);
+        }
+        ShowWindow(hwnd, 5);
+        UpdateWindow(hwnd);
+        if test && SetTimer(hwnd, 2, 140, null()) == 0 {
+            let err = io::Error::last_os_error();
+            DestroyWindow(hwnd);
+            return Err(err);
+        }
+        let result = timer.serve(hwnd, &data);
+        if GetWindowLongPtrW(hwnd, -21) == ptr {
+            SetWindowLongPtrW(hwnd, -21, 0);
+            DestroyWindow(hwnd);
+        }
+        result
+    }
+}

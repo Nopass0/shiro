@@ -1,0 +1,91 @@
+{
+  "scope": "Dry full-block corridor. JVM policy + PrismarineJS vs Rust. No packet stack in Rust.",
+  "compiler": "rustc 1.101.0 (4fe83d837 2026-12-22)",
+  "reference_sha256": "41ea1f74a40e390a851b3489b71fae08492f31d68246a863784e028cb8fbd685",
+  "trace_sha256": "095b5f4b0ea251238f166002b5fbd32de56498954d5c6a798751f318133e0cca",
+  "native_sha256": "587ee2f8735a64b156136ed75eeb33a744b47f2de1bf43c5542776a02b98ae81",
+  "attempts": 640,
+  "steps": 79852,
+  "exact_fields": [
+    "tick",
+    "scheduled",
+    "active",
+    "keys",
+    "ground",
+    "collision",
+    "gates",
+    "leaps",
+    "mixed_leaps",
+    "blocked"
+  ],
+  "discrete_fnv1a64": "4bb5eb96ae5a53e0",
+  "max_abs_error": {
+    "x": 8.766303283280763e-08,
+    "y": 0.0,
+    "z": 5.994838758738297e-08,
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "dp": 1.0000000050247593e-08,
+    "dy": 1.0000000028043132e-07
+  },
+  "tolerance": 1e-05,
+  "issues": {},
+  "first_issue": null,
+  "by_stream": {
+    "20/pace": {
+      "attempts": 64,
+      "steps": 5892,
+      "issues": 0
+    },
+    "20/learn": {
+      "attempts": 64,
+      "steps": 5892,
+      "issues": 0
+    },
+    "10/pace": {
+      "attempts": 64,
+      "steps": 8510,
+      "issues": 0
+    },
+    "10/learn": {
+      "attempts": 64,
+      "steps": 8510,
+      "issues": 0
+    },
+    "mixed/pace": {
+      "attempts": 64,
+      "steps": 8529,
+      "issues": 0
+    },
+    "mixed/learn": {
+      "attempts": 64,
+      "steps": 8552,
+      "issues": 0
+    },
+    "5/pace": {
+      "attempts": 64,
+      "steps": 9842,
+      "issues": 0
+    },
+    "5/learn": {
+      "attempts": 64,
+      "steps": 9817,
+      "issues": 0
+    },
+    "5/press": {
+      "attempts": 64,
+      "steps": 9444,
+      "issues": 0
+    },
+    "frozen/pace": {
+      "attempts": 32,
+      "steps": 2432,
+      "issues": 0
+    },
+    "frozen/learn": {
+      "attempts": 32,
+      "steps": 2432,
+      "issues": 0
+    }
+  }
+}

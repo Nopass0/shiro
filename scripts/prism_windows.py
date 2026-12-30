@@ -1,0 +1,60 @@
+"""Build the two-lane, offline Shiro Prism exercise. No network calls."""
+
+from __future__ import annotations
+
+import argparse
+from pathlib import Path
+
+from scripts import course_windows as common
+
+BINARY = "ShiroPrism.exe"
+LICENSE = "Prismarine-Physics-MIT.txt"
+PRISM = "9611c5b4db8e6a1f9a9828bb7d9589f9190fe4b0f3bc5002e7fc94afce6f1f72"
+MIT = "2bd8d8d734c5e4186c01918a2539111fe22474615680d31a9a2f820d9136cea4"
+
+
+def glyph(size: int) -> bytes:
+    """Two painted obstacles in the colours of the two lanes."""
+
+    def symbol(x: float, y: float, background: int) -> int:
+        if abs(32 - x) < 3 and 12 <= y <= 52:
+            return 0xFF84BFFF
+        if 8 < x < 26 and 16 < y < 48 and (y < 24 or x < 15 or x > 20):
+            return 0xFFFFBF70
+        if 38 < x < 56 and 16 < y < 48 and (y < 24 or x < 44 or x > 49):
+            return 0xFF67EAD8
+        return background
+
+    return common.icon_dib(size, symbol)
+
+
+def payload(tmp: Path) -> dict[str, bytes]:
+    notice = common.ROOT / "integrations/prism" / LICENSE
+    for path, expected in (
+        (common.ROOT / "models/motion/course.bin", common.MODEL),
+        (common.ROOT / "models/motion/prism.bin", PRISM),
+        (notice, MIT),
+    ):
+        if common.sha(path.read_bytes()) != expected:
+            raise ValueError(f"Unexpected Prism input: {path}")
+    obj = common.resource(
+        tmp,
+        glyph,
+        name="Shiro Prism",
+        version="1.0.0",
+        binary=BINARY,
+        description="Shiro Prism - local RGB motion comparison",
+    )
+    files = common.compile_win32(tmp, "integrations/prism", BINARY, obj)
+    files["notices/" + LICENSE] = notice.read_bytes()
+    del files["CHECKSUMS.txt"]
+    files["CHECKSUMS.txt"] = "".join(
+        f"{common.sha(data)}  {path}\r\n" for path, data in sorted(files.items())
+    ).encode("ascii")
+    return files
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("zip", type=Path, help="Path for a new Windows x64 archive")
+    common.build(parser.parse_args().zip, payload, binary=BINARY)

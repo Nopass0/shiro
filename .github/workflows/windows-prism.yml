@@ -1,0 +1,106 @@
+name: Shiro Prism on Windows
+
+on:
+  workflow_dispatch:
+    inputs:
+      compiler:
+        description: Rust toolchain for the native Windows MSVC build
+        type: choice
+        options:
+          - stable
+          - '1.100.1'
+        default: '1.100.1'
+
+# Read-only. Executable uses its own software canvas and simulated movement.
+permissions:
+  contents: read
+
+jobs:
+  prism:
+    name: Prism RGB replay and Win32 application
+    runs-on: windows-2025
+    timeout-minutes: 12
+    env:
+      CHANNEL: ${{ inputs.compiler }}
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Identify Windows and compile the unchanged Rust sources
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ($env:CHANNEL -notin @('stable','1.100.1')) { throw 'Unexpected toolchain' }
+          if ($env:CHANNEL -ne 'stable') {
+            rustup toolchain install $env:CHANNEL --profile minimal --no-self-update
+            if ($LASTEXITCODE -ne 0) { throw 'Missing Rust compiler' }
+          }
+          $cc = "+$env:CHANNEL"
+          $version = rustc $cc --version
+          if ($LASTEXITCODE -ne 0) { throw 'Compiler version unavailable' }
+          $hostInfo = rustc $cc --version --verbose | Select-String '^host:'
+          if ($hostInfo -notmatch 'x86_64-pc-windows-msvc') { throw 'MSVC x64 required' }
+          New-Item -Type Directory -Path staging/prism | Out-Null
+          $os = Get-CimInstance Win32_OperatingSystem
+          $cpu = Get-CimInstance Win32_Processor | Select-Object -First 1
+          $meta = [ordered]@{
+            commit = $env:GITHUB_SHA
+            rust = $version
+            target = 'x86_64-pc-windows-msvc'
+            cpu = $cpu.Name
+            logical_processors = $cpu.NumberOfLogicalProcessors
+            os = $os.Caption
+            version = $os.Version
+            arch = $os.OSArchitecture
+          }
+          $meta | Format-List
+          $meta | ConvertTo-Json | Set-Content -Encoding utf8 staging/prism/runner.json
+          $flags = @('--edition=2021','-Ctarget-cpu=x86-64','-Copt-level=3','-Ccodegen-units=1')
+          rustc $cc @flags --test integrations/prism/src/main.rs -o staging/tests.exe
+          if ($LASTEXITCODE -ne 0) { throw 'Test compilation failed' }
+          .\staging\tests.exe --test-threads=1
+          if ($LASTEXITCODE -ne 0) { throw 'Unit tests failed' }
+          rustc $cc @flags -Cpanic=abort integrations/prism/src/main.rs -o staging/ShiroPrism.exe
+          if ($LASTEXITCODE -ne 0) { throw 'Application compilation failed' }
+      - name: Check both demonstrations, disconnect and resumed pictures in a native window
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $root = (Resolve-Path staging).Path
+          $proc = Start-Process -FilePath "$root\ShiroPrism.exe" -ArgumentList '--self-test' -WorkingDirectory $root -PassThru
+          if (!$proc.WaitForExit(90000)) {
+            $proc.Kill()
+            throw 'Window test did not terminate'
+          }
+          Add-Type -AssemblyName System.Drawing
+          foreach ($label in 'jump','0','1','halt','2') {
+            $source = "$root\prism-$label.bmp"
+            if (!(Test-Path -LiteralPath $source -PathType Leaf)) {
+              if ($proc.ExitCode -eq 0) { throw "Missing canvas $label" }
+              continue
+            }
+            $bitmap = [System.Drawing.Bitmap]::new($source)
+            try {
+              if ($bitmap.Width -ne 1280 -or $bitmap.Height -ne 824) { throw "Invalid canvas $label" }
+              $bitmap.Save("$root\prism\prism-$label.png", [System.Drawing.Imaging.ImageFormat]::Png)
+            } finally { $bitmap.Dispose() }
+          }
+          if ($proc.ExitCode -ne 0) { throw "Window check returned $($proc.ExitCode)" }
+          $report = Get-Content -LiteralPath "$root\prism.json" -Raw | ConvertFrom-Json
+          if ($report.steps -ne 380 -or $report.halt_tick -ne 60 -or $report.restart_on_return -ne $false) {
+            throw 'Missing paired replay results'
+          }
+          $report | Format-List
+          Copy-Item -LiteralPath "$root\prism.json" -Destination "$root\prism\prism.json"
+      - name: Save application-owned images and measurements only
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: prism-control
+          path: |
+            staging/prism/prism-*.png
+            staging/prism/prism.json
+            staging/prism/runner.json
+          if-no-files-found: error
+          retention-days: 7
