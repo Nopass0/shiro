@@ -1,0 +1,627 @@
+{
+  "runs": [
+    52773813303,
+    52776015661
+  ],
+  "devices": "Windows Server 2025 hosted test runner",
+  "voice": "Piper Dmitri at 16 kHz, test files, no physical microphone",
+  "pcm_sha": [
+    "7889d780c903b0fc6b91135fe6942d9027b93cb4ef200d20476cba8d1244fc15",
+    "d1139a6cdf5d8470a8ba654b611a680ff111d123b154b22f9f06306988114a09"
+  ],
+  "max_pcm16_difference": 9,
+  "ms_correct_min_median_max": [
+    218.92369999999983,
+    260.8802999999998,
+    353.99069999999983
+  ],
+  "clicks": [
+    0,
+    0
+  ],
+  "before": [
+    {
+      "blocks": 96,
+      "box": null,
+      "chosen": -1,
+      "client": [
+        3,
+        26,
+        877,
+        524
+      ],
+      "expected": 3,
+      "heard": "покажи тему письма",
+      "max_feed_lag_ms": 4,
+      "mic_to_asr": 123.65980000000036,
+      "mic_to_reply": 245.9375,
+      "mic_to_ui": 247.71039999999994,
+      "n": 0,
+      "status": "miss",
+      "window_ms": 63.0
+    },
+    {
+      "blocks": 87,
+      "box": null,
+      "chosen": -1,
+      "client": [
+        3,
+        26,
+        877,
+        524
+      ],
+      "expected": 2,
+      "heard": "где корзина",
+      "max_feed_lag_ms": 5,
+      "mic_to_asr": 174.59899999999993,
+      "mic_to_reply": 279.5920000000001,
+      "mic_to_ui": 284.98019999999997,
+      "n": 1,
+      "status": "miss",
+      "window_ms": 15.0
+    },
+    {
+      "blocks": 100,
+      "box": null,
+      "chosen": -1,
+      "client": [
+        3,
+        26,
+        877,
+        524
+      ],
+      "expected": 0,
+      "heard": "найди историю версий",
+      "max_feed_lag_ms": 5,
+      "mic_to_asr": 108.68170000000009,
+      "mic_to_reply": 196.5595999999996,
+      "mic_to_ui": 201.96360000000004,
+      "n": 2,
+      "status": "miss",
+      "window_ms": 15.0
+    },
+    {
+      "blocks": 106,
+      "box": null,
+      "chosen": -1,
+      "client": [
+        3,
+        26,
+        877,
+        524
+      ],
+      "expected": 6,
+      "heard": "покажи настройки почты",
+      "max_feed_lag_ms": 5,
+      "mic_to_asr": 128.0302999999999,
+      "mic_to_reply": 214.6803,
+      "mic_to_ui": 220.1932999999999,
+      "n": 3,
+      "status": "miss",
+      "window_ms": 15.0
+    },
+    {
+      "blocks": 95,
+      "box": null,
+      "chosen": -1,
+      "client": [
+        3,
+        26,
+        877,
+        524
+      ],
+      "expected": 1,
+      "heard": "где общий доступ",
+      "max_feed_lag_ms": 4,
+      "mic_to_asr": 140.3805000000002,
+      "mic_to_reply": 215.27139999999963,
+      "mic_to_ui": 216.20040000000017,
+      "n": 4,
+      "status": "miss",
+      "window_ms": 15.0
+    },
+    {
+      "blocks": 88,
+      "box": null,
+      "chosen": -1,
+      "client": [
+        3,
+        26,
+        877,
+        524
+      ],
+      "expected": 8,
+      "heard": "найди каталог",
+      "max_feed_lag_ms": 5,
+      "mic_to_asr": 137.50220000000013,
+      "mic_to_reply": 287.33759999999984,
+      "mic_to_ui": 292.61969999999974,
+      "n": 5,
+      "status": "miss",
+      "window_ms": 15.0
+    },
+    {
+      "blocks": 100,
+      "box": null,
+      "chosen": -1,
+      "client": [
+        3,
+        26,
+        877,
+        524
+      ],
+      "expected": 5,
+      "heard": "",
+      "max_feed_lag_ms": 5,
+      "mic_to_asr": 94.10069999999996,
+      "mic_to_reply": null,
+      "mic_to_ui": null,
+      "n": 6,
+      "status": "miss",
+      "window_ms": null
+    },
+    {
+      "blocks": 92,
+      "box": null,
+      "chosen": -1,
+      "client": [
+        3,
+        26,
+        877,
+        524
+      ],
+      "expected": 7,
+      "heard": "покажи таблицы",
+      "max_feed_lag_ms": 4,
+      "mic_to_asr": 136.55610000000024,
+      "mic_to_reply": 325.74969999999985,
+      "mic_to_ui": 330.9236000000001,
+      "n": 7,
+      "status": "miss",
+      "window_ms": 15.0
+    },
+    {
+      "blocks": 91,
+      "box": null,
+      "chosen": -1,
+      "client": [
+        3,
+        26,
+        877,
+        524
+      ],
+      "expected": -1,
+      "heard": "найди выписку",
+      "max_feed_lag_ms": 5,
+      "mic_to_asr": 108.1456999999998,
+      "mic_to_reply": 175.0036,
+      "mic_to_ui": 180.68470000000025,
+      "n": 8,
+      "status": "correct",
+      "window_ms": 15.0
+    },
+    {
+      "blocks": 87,
+      "box": null,
+      "chosen": -1,
+      "client": [
+        3,
+        26,
+        877,
+        524
+      ],
+      "expected": -1,
+      "heard": "",
+      "max_feed_lag_ms": 5,
+      "mic_to_asr": 145.0607,
+      "mic_to_reply": null,
+      "mic_to_ui": null,
+      "n": 9,
+      "status": "correct",
+      "window_ms": null
+    },
+    {
+      "blocks": 98,
+      "box": null,
+      "chosen": -1,
+      "client": [
+        3,
+        26,
+        877,
+        524
+      ],
+      "expected": -1,
+      "heard": "покажи цвет заливки",
+      "max_feed_lag_ms": 4,
+      "mic_to_asr": 128.42289999999957,
+      "mic_to_reply": 208.47720000000027,
+      "mic_to_ui": 209.54349999999977,
+      "n": 10,
+      "status": "correct",
+      "window_ms": 16.0
+    },
+    {
+      "blocks": 88,
+      "box": null,
+      "chosen": -1,
+      "client": [
+        3,
+        26,
+        877,
+        524
+      ],
+      "expected": -1,
+      "heard": "",
+      "max_feed_lag_ms": 5,
+      "mic_to_asr": 137.4532999999999,
+      "mic_to_reply": null,
+      "mic_to_ui": null,
+      "n": 11,
+      "status": "correct",
+      "window_ms": null
+    }
+  ],
+  "after": [
+    {
+      "blocks": 96,
+      "box": [
+        0.11022727191448212,
+        0.39468690752983093,
+        0.24318182468414307,
+        0.43074002861976624
+      ],
+      "chosen": 3,
+      "client": [
+        3,
+        26,
+        877,
+        524
+      ],
+      "expected": 3,
+      "heard": "покажи тему письма",
+      "max_feed_lag_ms": 4,
+      "mic_to_asr": 141.16450000000032,
+      "mic_to_reply": 256.9782,
+      "mic_to_ui": 260.8802999999998,
+      "n": 0,
+      "status": "correct",
+      "window_ms": 78.0
+    },
+    {
+      "blocks": 87,
+      "box": [
+        0.7761363387107849,
+        0.23719164729118347,
+        0.8636363744735718,
+        0.2808349132537842
+      ],
+      "chosen": 2,
+      "client": [
+        3,
+        26,
+        877,
+        524
+      ],
+      "expected": 2,
+      "heard": "где корзина",
+      "max_feed_lag_ms": 5,
+      "mic_to_asr": 184.98350000000005,
+      "mic_to_reply": 267.2656999999999,
+      "mic_to_ui": 270.2565000000004,
+      "n": 1,
+      "status": "correct",
+      "window_ms": 15.0
+    },
+    {
+      "blocks": 100,
+      "box": [
+        0.09431818127632141,
+        0.23529411852359772,
+        0.2590909004211426,
+        0.2808349132537842
+      ],
+      "chosen": 0,
+      "client": [
+        3,
+        26,
+        877,
+        524
+      ],
+      "expected": 0,
+      "heard": "найди историю версий",
+      "max_feed_lag_ms": 4,
+      "mic_to_asr": 119.34590000000026,
+      "mic_to_reply": 350.93330000000014,
+      "mic_to_ui": 353.99069999999983,
+      "n": 2,
+      "status": "correct",
+      "window_ms": 16.0
+    },
+    {
+      "blocks": 106,
+      "box": [
+        0.0886363610625267,
+        0.5502846240997314,
+        0.2659091055393219,
+        0.5958254337310791
+      ],
+      "chosen": 6,
+      "client": [
+        3,
+        26,
+        877,
+        524
+      ],
+      "expected": 6,
+      "heard": "покажи настройки почты",
+      "max_feed_lag_ms": 4,
+      "mic_to_asr": 136.57490000000007,
+      "mic_to_reply": 235.23109999999997,
+      "mic_to_ui": 238.5945999999999,
+      "n": 3,
+      "status": "correct",
+      "window_ms": 16.0
+    },
+    {
+      "blocks": 95,
+      "box": [
+        0.42386364936828613,
+        0.23529411852359772,
+        0.5727272629737854,
+        0.2808349132537842
+      ],
+      "chosen": 1,
+      "client": [
+        3,
+        26,
+        877,
+        524
+      ],
+      "expected": 1,
+      "heard": "где общий доступ",
+      "max_feed_lag_ms": 10,
+      "mic_to_asr": 153.2854000000002,
+      "mic_to_reply": 215.14940000000024,
+      "mic_to_ui": 218.92369999999983,
+      "n": 4,
+      "status": "correct",
+      "window_ms": 16.0
+    },
+    {
+      "blocks": 88,
+      "box": [
+        0.7795454263687134,
+        0.552182137966156,
+        0.8613636493682861,
+        0.5882353186607361
+      ],
+      "chosen": 8,
+      "client": [
+        3,
+        26,
+        877,
+        524
+      ],
+      "expected": 8,
+      "heard": "найди каталог",
+      "max_feed_lag_ms": 5,
+      "mic_to_asr": 150.87470000000008,
+      "mic_to_reply": 237.89399999999978,
+      "mic_to_ui": 239.9760000000001,
+      "n": 5,
+      "status": "correct",
+      "window_ms": 16.0
+    },
+    {
+      "blocks": 100,
+      "box": null,
+      "chosen": -1,
+      "client": [
+        3,
+        26,
+        877,
+        524
+      ],
+      "expected": 5,
+      "heard": "",
+      "max_feed_lag_ms": 4,
+      "mic_to_asr": 104.63679999999977,
+      "mic_to_reply": null,
+      "mic_to_ui": null,
+      "n": 6,
+      "status": "miss",
+      "window_ms": null
+    },
+    {
+      "blocks": 92,
+      "box": [
+        0.4522727131843567,
+        0.5502846240997314,
+        0.5443181991577148,
+        0.5939279198646545
+      ],
+      "chosen": 7,
+      "client": [
+        3,
+        26,
+        877,
+        524
+      ],
+      "expected": 7,
+      "heard": "покажи таблицы",
+      "max_feed_lag_ms": 4,
+      "mic_to_asr": 153.49379999999974,
+      "mic_to_reply": 345.4935999999998,
+      "mic_to_ui": 346.74119999999994,
+      "n": 7,
+      "status": "correct",
+      "window_ms": 16.0
+    },
+    {
+      "blocks": 91,
+      "box": null,
+      "chosen": -1,
+      "client": [
+        3,
+        26,
+        877,
+        524
+      ],
+      "expected": -1,
+      "heard": "найди выписку",
+      "max_feed_lag_ms": 4,
+      "mic_to_asr": 113.96710000000007,
+      "mic_to_reply": 198.96529999999984,
+      "mic_to_ui": 202.2234999999996,
+      "n": 8,
+      "status": "correct",
+      "window_ms": 15.0
+    },
+    {
+      "blocks": 87,
+      "box": null,
+      "chosen": -1,
+      "client": [
+        3,
+        26,
+        877,
+        524
+      ],
+      "expected": -1,
+      "heard": "",
+      "max_feed_lag_ms": 4,
+      "mic_to_asr": 157.15359999999987,
+      "mic_to_reply": null,
+      "mic_to_ui": null,
+      "n": 9,
+      "status": "correct",
+      "window_ms": null
+    },
+    {
+      "blocks": 98,
+      "box": null,
+      "chosen": -1,
+      "client": [
+        3,
+        26,
+        877,
+        524
+      ],
+      "expected": -1,
+      "heard": "покажи цвет заливки",
+      "max_feed_lag_ms": 4,
+      "mic_to_asr": 137.15740000000005,
+      "mic_to_reply": 201.97350000000006,
+      "mic_to_ui": 205.3814000000002,
+      "n": 10,
+      "status": "correct",
+      "window_ms": 16.0
+    },
+    {
+      "blocks": 88,
+      "box": null,
+      "chosen": -1,
+      "client": [
+        3,
+        26,
+        877,
+        524
+      ],
+      "expected": -1,
+      "heard": "",
+      "max_feed_lag_ms": 4,
+      "mic_to_asr": 152.1504,
+      "mic_to_reply": null,
+      "mic_to_ui": null,
+      "n": 11,
+      "status": "correct",
+      "window_ms": null
+    }
+  ],
+  "prompts": [
+    {
+      "voice": "dmitri",
+      "text": "Покажи тему письма.",
+      "gold": 3,
+      "samples": 24892,
+      "total": 49152
+    },
+    {
+      "voice": "dmitri",
+      "text": "Где корзина?",
+      "gold": 2,
+      "samples": 20434,
+      "total": 44544
+    },
+    {
+      "voice": "dmitri",
+      "text": "Найди историю версий.",
+      "gold": 0,
+      "samples": 27121,
+      "total": 51200
+    },
+    {
+      "voice": "dmitri",
+      "text": "Покажи настройки почты.",
+      "gold": 6,
+      "samples": 29908,
+      "total": 54272
+    },
+    {
+      "voice": "dmitri",
+      "text": "Где общий доступ?",
+      "gold": 1,
+      "samples": 24521,
+      "total": 48640
+    },
+    {
+      "voice": "dmitri",
+      "text": "Найди каталог.",
+      "gold": 8,
+      "samples": 20991,
+      "total": 45056
+    },
+    {
+      "voice": "dmitri",
+      "text": "Где условия оплаты?",
+      "gold": 5,
+      "samples": 26936,
+      "total": 51200
+    },
+    {
+      "voice": "dmitri",
+      "text": "Покажи таблицы.",
+      "gold": 7,
+      "samples": 23035,
+      "total": 47104
+    },
+    {
+      "voice": "dmitri",
+      "text": "Найди выписку.",
+      "gold": -1,
+      "samples": 22106,
+      "total": 46592
+    },
+    {
+      "voice": "dmitri",
+      "text": "Где выписка?",
+      "gold": -1,
+      "samples": 20434,
+      "total": 44544
+    },
+    {
+      "voice": "dmitri",
+      "text": "Покажи цвет заливки.",
+      "gold": -1,
+      "samples": 25821,
+      "total": 50176
+    },
+    {
+      "voice": "dmitri",
+      "text": "Нажми каталог.",
+      "gold": -1,
+      "samples": 20991,
+      "total": 45056
+    }
+  ]
+}
