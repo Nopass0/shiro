@@ -369,16 +369,22 @@ def serve(request, close):
     with view(docx, capture=capture or proof, visible=visible) as page:
         image = None
         if proof:
+            stage("proof import")
             from .proof import inspect
 
+            stage("proof foreground")
             page.call("Page.bringToFront")
             page.check_window()
             require(not close.is_set())
+            stage("proof capture")
+            pixels = image_for_review(page)
+            stage("proof read")
             cells, attempts = inspect(
-                image_for_review(page),
+                pixels,
                 close.is_set,
                 retake=lambda: image_for_review(page, zoom=True),
             )
+            stage("proof result")
             require(not close.is_set())
             page.check()
             page.check_window()
@@ -418,20 +424,55 @@ def serve(request, close):
         }
 
 
+def listen(stop, done):
+    """Отмена только из частного канала родителя. Нет доступа к консоли.
+
+    Блокирующее чтение stdin через Windows CRT удерживает блокировку
+    файлового дескриптора и может мешать загрузке нативных модулей OCR.
+    Проверяем состояние канала без удержания CRT и без чтения сообщений.
+    """
+    try:
+        if os.name == "nt":
+            import ctypes
+            import msvcrt
+            from ctypes import wintypes
+
+            handle = wintypes.HANDLE(msvcrt.get_osfhandle(0))
+            pending = wintypes.DWORD()
+            peek = ctypes.windll.kernel32.PeekNamedPipe
+            while not done.is_set():
+                if (
+                    not peek(handle, None, 0, None, ctypes.byref(pending), None)
+                    or pending.value
+                ):
+                    stop.set()
+                    return
+                done.wait(0.025)
+        else:
+            import select
+
+            while not done.is_set():
+                if select.select([0], [], [], 0.025)[0]:
+                    stop.set()
+                    return
+    except (OSError, ValueError, TypeError, ImportError):
+        stop.set()
+
+
 def main():
     try:
         raw = sys.stdin.buffer.readline(LIMIT + 1)
         require(0 < len(raw) <= LIMIT)
         stop = threading.Event()
 
-        def listen():
-            try:
-                os.read(0, 1)
-            finally:
-                stop.set()
-
-        threading.Thread(target=listen, daemon=True).start()
-        reply = serve(json.loads(raw), stop)
+        done = threading.Event()
+        reader = threading.Thread(target=listen, args=(stop, done), daemon=True)
+        reader.start()
+        try:
+            reply = serve(json.loads(raw), stop)
+        finally:
+            done.set()
+            reader.join(timeout=0.3)
         stage("closed")
     except (
         TypeError,
