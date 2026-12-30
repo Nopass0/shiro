@@ -313,6 +313,11 @@ class Local:
             from_voice = bool(not known and hint and not racing and not context)
             if from_voice:
                 known = hint
+            contextual = False
+            if (not known and not context and not racing and r.pop("allow_long_help", False)
+                    and getattr(bank, "dialogue_help", None) is not None and not cancel()):
+                known = bank.contextual_guide(request)
+                contextual = known is not None
             if known and not cancel():
                 r.update(text=known.text, source=known.source, evidence=known.key)
                 if known.source == "guide":
@@ -323,11 +328,15 @@ class Local:
                         r["acoustic_help"] = True
                         r["text"] = "Возможно, это поможет. " + known.text
                         r["voice_text"] = "Возможно, это поможет. " + (alternate or known.text)
+                    elif contextual:
+                        r["context_help"] = True
+                        r["text"] = "Возможно, это поможет. " + known.text
+                        r["voice_text"] = "Возможно, это поможет. " + (alternate or known.text)
                     elif alternate:
                         r["voice_text"] = alternate
                 if known.lesson_id:
                     r.update(lesson_id=known.lesson_id, lesson_question=known.question)
-                record(r["text"], external=from_voice or known.source == "taught")
+                record(r["text"], external=from_voice or contextual or known.source == "taught")
                 return
         if cancel():
             return
@@ -723,7 +732,11 @@ class Local:
         )
         self.send("mood", id=serial, mood=mood)
         if r["route"] == "chat":
+            if (op == "ask" and not obj.get("demo") and not obj.get("screen")
+                    and self.watch is None and not self.watching and self.actions.task is None):
+                r["allow_long_help"] = True
             self.talk(serial, q, r, mood, cancel)
+            r.pop("allow_long_help", None)
         if cancel():
             return
         if (op == "ask" and r["route"] == "chat" and not obj.get("demo")

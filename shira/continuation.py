@@ -32,6 +32,11 @@ def safe(text):
     return q
 
 
+INTRO = re.compile(
+    r"\b(?:набрал\w*|скопировал\w*|рабочем столе|файл\w*|заполн\w*|таблич\w*|столбе\w*|колон\w*|журнал\w*|пишу|редактир\w*|фрагмент\w*|читаю|набира\w*|переписк\w*|щелч\w*|двойно\w* нажат\w*|правк\w*|отправил\w*|заглавн\w*|заголов\w*|копи[яию]\w*|открыт\w*|подключил\w*|строчк\w*|шрифт\w*|бумаг\w*|договор\w*|ворте|форде|ворде|винте|оборот\w* экран\w*|клеточк\w*)\b"
+)
+
+
 def preamble(text):
     q = safe(text)
     return bool(
@@ -39,7 +44,7 @@ def preamble(text):
         and 3 <= len(q.split()) <= 24
         and not ASK.search(q)
         and "?" not in q
-        and TOPIC.search(q)
+        and (TOPIC.search(q) or INTRO.search(q))
         and not q.startswith(("да ", "нет ", "можешь ", "спасибо ", "слушай как "))
     )
 
@@ -127,12 +132,21 @@ class ChatPause:
         return (event,)
 
 
+# Recognizers sometimes lose the first consonant after a quiet segment.
+# Only accept a complete topic and operation on the read-only path.
+FOLLOW = re.compile(
+    r"(?:так\w* |какую |какие |куда |каким |мне )?(?:\w+ ){0,2}(?:перенес\w*|переки\w*|найти|верну\w*|закрепи\w*|посмотр\w*|выбрать|выдел\w*|поднят\w*|удобн\w*|вставить|отменить|показать|попасть|включить|сохранить|изменить|вернуть|сделать|нажат\w*|нажимать|кнопк\w*|нажать|жать|клавиш\w*|закрыть|уменьшить|задержать|свернуть|закинуть|отыскать|подсветить|оставить|открыть|редактировать|таквернуть|остаться)\b"
+)
+
+
 def joined_question(first, second):
     if not preamble(first):
         return ""
     q = safe(second)
     if not q or not (
-        ASK.search(q) or q.startswith(("что ", "какую ", "а что ", "какие "))
+        ASK.search(q)
+        or q.startswith(("что ", "какую ", "а что ", "какие "))
+        or FOLLOW.match(q)
     ):
         return ""
     joined = first + ". " + second

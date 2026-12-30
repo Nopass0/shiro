@@ -85,7 +85,8 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("destination", type=Path)
     p.add_argument(
-        "split", choices=("blind", "audio_hold", "compound", "varied", "longtest")
+        "split",
+        choices=("blind", "audio_hold", "compound", "detours", "varied", "longtest"),
     )
     p.add_argument("voice", choices=("dmitri", "denis", "natasha"))
     p.add_argument("--graph", type=Path, required=True)

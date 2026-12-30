@@ -282,6 +282,7 @@ class AnswerBank:
         self.families = None
         self.selector = None
         self.guide = None
+        self.dialogue_help = None
         path = Path(models) / "answer_match.npz"
         if not path.is_file() or not table.is_file():
             return
@@ -310,6 +311,21 @@ class AnswerBank:
             from .windows_help import Help
 
             self.guide = Help(models, guide)
+            from .help_context import FILE, Context
+
+            head = Path(models) / FILE
+            stories = table.with_name("windows_help_stories.tsv")
+            if head.is_file() and stories.is_file():
+                self.dialogue_help = Context(head, self.guide, stories, guide)
+
+    def contextual_guide(self, raw):
+        if self.dialogue_help is None or self.encoder is None:
+            return None
+        result = self.dialogue_help.choose(raw, self.encoder)
+        if result is None:
+            return None
+        card, score = result
+        return Match(card.reply, "guide", "help." + card.key, round(score, 3))
 
     def guide_question(self, text):
         if self.guide is None:

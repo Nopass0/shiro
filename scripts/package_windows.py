@@ -104,6 +104,7 @@ OPTIONAL_MODELS = (
     "answer_select.npz",
     "windows_help.npz",
     "help_acoustic.npz",
+    "help_context.npz",
     "drag.onnx",
     "drag_seams.onnx",
     "arc.npz",
@@ -635,6 +636,8 @@ def optional_files(pkg):
     if Path("models/windows_help.npz").is_file():
         pkg.copy(Path("data/windows_help.tsv"))
         pkg.copy(Path("data/windows_help_sources.json"))
+        if Path("models/help_context.npz").is_file():
+            pkg.copy(Path("data/windows_help_stories.tsv"))
     if Path("data/sight_route.json").is_file():
         pkg.copy(Path("data/sight_route.json"))
     folder = Path("data/arc")
