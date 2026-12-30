@@ -120,3 +120,25 @@ def test_aggregate_keeps_record_byte_order_and_restarts_the_schedule():
     ids = np.array(["a", "b"])
     rates = evaluate(b, truth, ids)
     assert rates["mixed"]["schedule_hz"] == rates["mixed"]["observed_hz"]
+
+
+def test_fresh_holdout_includes_the_failed_mixed_rate():
+    import json
+
+    from bench.motion_lease import FIX, LOCK, REPORT, sha
+
+    data = json.loads(REPORT.read_bytes())
+    assert data["freeze_sha256"] == sha(LOCK) and data["aggregation_sha256"] == sha(FIX)
+    assert data["total_ticks"] == 22880 and data["cancel_tests"] == 1287
+    assert [r["episode"] for r in data["episodes"]] == list(targets())
+    assert not data["all_pass"]
+    rates = data["rates"]
+    assert rates["10"]["pass"] and rates["5"]["pass"] and not rates["mixed"]["pass"]
+    assert rates["mixed"]["metrics"]["lease"]["idle"] == [951, 7892]
+    assert rates["mixed"]["metrics"]["repeat"]["idle"] == [945, 7892]
+    for row in rates.values():
+        assert sum(row["ticks_at_age_minus_one_to_three"]) == data["total_ticks"]
+        assert all(
+            m["ticks"] == 22880 and m["triple"][3] == 1143
+            for m in row["metrics"].values()
+        )
