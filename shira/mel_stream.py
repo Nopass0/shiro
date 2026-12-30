@@ -337,14 +337,15 @@ class StreamingSynth(Synth):
             reactions = self.settings.get("reactions")
             cue = self.settings.get("cue")
             spoken_cue = False
+            tint = self.settings.get("tint")
             cadence = (
-                self.settings.get("cadence")
+                ("tint" if tint is not None else self.settings.get("cadence"))
                 if clusters is not None
                 and clusters.source == mel_emphasis.SOURCE
                 and not self.settings.get("marked")
                 and not self.settings.get("entering")
                 and not self.settings.get("final_clock")
-                and not self.settings.get("breaths")
+                and (tint is not None or not self.settings.get("breaths"))
                 and not following
                 and links is None
                 and cue is None
@@ -476,7 +477,10 @@ class StreamingSynth(Synth):
             if cadence:
                 if stop():
                     return None
-                if cadence in ("edges", "accent"):
+                if cadence == "tint":
+                    adjust_cadence = tint.adjust
+                    cadence = "steady"
+                elif cadence in ("edges", "accent"):
                     from .mel_edges import adjust as adjust_cadence
                 else:
                     adjust_cadence = mel_cadence.adjust

@@ -5,10 +5,10 @@ from types import SimpleNamespace
 import numpy as np
 import pytest
 
-from bench.voice_resonance import FREQ, Held, Resonance, experiment
-from bench.voice_tint_profile import NODES
+from bench.voice_resonance import Held, experiment
 from shira import mel_edges
 from shira.mel_emphasis import SOURCE
+from shira.mel_tint import FREQ, NODES, Resonance
 
 
 def model(cls, scale):

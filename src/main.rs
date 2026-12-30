@@ -125,6 +125,7 @@ struct State {
     system: bool,
     talk: bool,
     breaths: bool,
+    dry_voice: bool,
     pix: bool,
     learn: bool,
     gmail: bool,

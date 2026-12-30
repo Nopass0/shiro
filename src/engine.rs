@@ -22,17 +22,21 @@ fn spoken_guide<'a>(reply: &'a Value, visible: &'a str) -> &'a str {
     visible
 }
 
-fn voice_expression(mood: &Value, breaths: bool) -> Value {
-    // Only the listener may enable breath sounds. Keep the rest of the
-    // expression intact and never let this setting leak into motor timing.
+fn voice_expression(mood: &Value, breaths: bool, dry_voice: bool) -> Value {
+    // The listener owns the optional acoustic controls. Never let those
+    // settings affect the stored expression or motor timing.
     let mut style = mood
         .get("expression")
         .and_then(Value::as_object)
         .cloned()
         .unwrap_or_default();
     style.remove("breath");
+    style.remove("tint");
     if breaths {
         style.insert("breath".into(), Value::Bool(true));
+    }
+    if dry_voice {
+        style.insert("tint".into(), Value::Bool(false));
     }
     if style.is_empty() {
         Value::Null
@@ -228,7 +232,9 @@ impl App {
         let rate = percent(&self.state.mood["rate"]).clamp(0.95, 1.05) * self.speed;
         let voice = string(&self.state.mood["style"]);
         let mode = once.unwrap_or(&self.voice_mode);
-        let mut msg = json!({"cmd":"speak","text":body,"style":voice,"rate":rate,"tone":self.tone,"mode":mode,"expression":voice_expression(&self.state.mood, self.state.breaths),"token":self.state.token,"last":last});
+        let expression =
+            voice_expression(&self.state.mood, self.state.breaths, self.state.dry_voice);
+        let mut msg = json!({"cmd":"speak","text":body,"style":voice,"rate":rate,"tone":self.tone,"mode":mode,"expression":expression,"token":self.state.token,"last":last});
         if let Some(cue) = cue {
             msg["gesture"] = json!(cue);
         }
@@ -1601,16 +1607,29 @@ fn explicit_read_aloud_is_one_turn_only() {
 fn breath_is_opt_in_and_preserves_other_controls() {
     let mood = json!({"expression":{"tone":0.1,"check_ms":37,"breath":true}});
     assert_eq!(
-        voice_expression(&mood, false),
+        voice_expression(&mood, false, false),
         json!({"tone":0.1,"check_ms":37})
     );
-    assert_eq!(voice_expression(&mood, true), mood["expression"]);
-    assert!(voice_expression(&Value::Null, false).is_null());
-    assert_eq!(voice_expression(&Value::Null, true), json!({"breath":true}));
+    assert_eq!(voice_expression(&mood, true, false), mood["expression"]);
+    assert!(voice_expression(&Value::Null, false, false).is_null());
     assert_eq!(
-        voice_expression(&json!({"expression": "invalid"}), true),
+        voice_expression(&Value::Null, true, false),
         json!({"breath":true})
     );
+    assert_eq!(
+        voice_expression(&json!({"expression": "invalid"}), true, false),
+        json!({"breath":true})
+    );
+    let suggestion = json!({"expression":{"tone":0.2,"tint":false}});
+    assert_eq!(
+        voice_expression(&suggestion, true, true),
+        json!({"tone":0.2,"breath":true,"tint":false})
+    );
+    assert_eq!(
+        voice_expression(&suggestion, false, false),
+        json!({"tone":0.2})
+    );
+    assert_eq!(suggestion["expression"]["tint"], false);
 }
 
 #[cfg(test)]

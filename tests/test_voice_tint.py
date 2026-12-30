@@ -8,14 +8,13 @@ import numpy as np
 import pytest
 from scipy.ndimage import gaussian_filter1d
 
-from bench.voice_resonance import Resonance
 from bench.voice_resonance import experiment as compare
 from bench.voice_tint import experiment
 from bench.voice_tint_fit import fit, train
-from bench.voice_tint_profile import NODES, PAINT, VERSION, Tint, design
 from shira.mel import letters
 from shira.mel_emphasis import SOURCE
 from shira.mel_sampler import DesktopVoice
+from shira.mel_tint import NODES, PAINT, VERSION, Resonance, Tint, design
 
 
 def fake_model():
@@ -119,7 +118,9 @@ def test_speech_scope_and_voice_cancel(tmp_path, tag):
             (tmp_path / f.name).symlink_to(f.resolve())
     except OSError:
         pytest.skip("local profile links unavailable")
-    v = DesktopVoice(tmp_path, threads=1, cadence=False, entry="narrow", groups="clear")
+    v = DesktopVoice(
+        tmp_path, threads=1, cadence=False, entry="narrow", groups="clear", tint=False
+    )
     if not v.clusters:
         pytest.skip("local cl15 profiles unavailable")
     v.fast_cpu = False
@@ -155,3 +156,73 @@ def test_speech_scope_and_voice_cancel(tmp_path, tag):
         assert list(it) == []
     np.testing.assert_array_equal(play(sample), plain)
     np.testing.assert_array_equal(play(sample, True), altered)
+
+
+def test_source_fallback_is_not_shared_with_packaged_or_other_bases(tmp_path):
+    from shira.mel_tint import profile_path
+
+    base = tmp_path / ".local" / "models"
+    path = Path("models/voice_tint.npz")
+    local = base / path.name
+    assert profile_path(base) == tmp_path / "models" / path.name
+    assert profile_path(tmp_path / "base") == tmp_path / "base" / path.name
+    assert profile_path(tmp_path / "other") == tmp_path / "other" / path.name
+    base.mkdir(parents=True)
+    local.write_bytes(path.read_bytes())
+    assert profile_path(base) == local
+    assert Resonance.load(profile_path(base), SOURCE) is not None
+    assert Resonance.load(local, "another-checkpoint") is None
+
+
+def test_shipped_profile_selection_cancellation_and_recovery(tmp_path):
+    import shutil
+
+    src = Path("runs/mel90-base")
+    if not (src / "mel/flow.onnx").is_file():
+        pytest.skip("local calibrated cl15 unavailable")
+    base = tmp_path / ".local" / "models"
+    base.mkdir(parents=True)
+    try:
+        for name in ("mel", "accent.bin"):
+            (base / name).symlink_to(
+                (src / name).resolve(), target_is_directory=name == "mel"
+            )
+    except OSError:
+        pytest.skip("local voice links unavailable")
+    for path in Path("models").glob("voice_*.npz"):
+        target = tmp_path / "models" if path.name == "voice_tint.npz" else base
+        target.mkdir(exist_ok=True)
+        shutil.copyfile(path, target / path.name)
+    enabled = DesktopVoice(base, threads=1)
+    disabled = DesktopVoice(base, threads=1, tint=False)
+    assert enabled.tint is not None and disabled.tint is None
+    enabled.fast_cpu = disabled.fast_cpu = False
+
+    def pcm(voice, text, **kwargs):
+        return np.concatenate(list(voice.stream(text, seed=143, **kwargs)))
+
+    t = "Сейчас посмотрю, когда начинается спектакль."
+    original = pcm(disabled, t)
+    expected = pcm(enabled, t)
+    assert len(original) == len(expected) and not np.array_equal(original, expected)
+    previous = {"tint": False}
+    np.testing.assert_array_equal(pcm(enabled, t, expression=previous), original)
+    assert previous == {"tint": False}
+    np.testing.assert_array_equal(pcm(enabled, t), expected)
+    for protected, mode in (
+        ("Мне нра́вятся эти слова.", "auto"),
+        ("На котором часу ты освободишься?", "auto"),
+        (t, "angry"),
+        (t, "elated"),
+    ):
+        np.testing.assert_array_equal(
+            pcm(enabled, protected, mode=mode), pcm(disabled, protected, mode=mode)
+        )
+    stop = Event()
+    stream = enabled.stream(t, cancel=stop.is_set, seed=143)
+    first = next(stream)
+    np.testing.assert_array_equal(first, expected[: len(first)])
+    stop.set()
+    assert list(stream) == []
+    np.testing.assert_array_equal(pcm(enabled, t, expression=previous), original)
+    np.testing.assert_array_equal(pcm(enabled, t), expected)

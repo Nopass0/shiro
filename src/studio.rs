@@ -315,9 +315,19 @@ impl App {
                     if neural && base.join("voice_dialogue.npz").is_file() {
                         ui.checkbox(&mut self.state.breaths, text("Вдохи", 13., MUTE))
                             .on_hover_text("Иногда делать тихий вдох в паузе между фразами");
+                        if base.join("voice_tint.npz").is_file()
+                            || (base.ends_with(".local/models")
+                                && self.root.join("models/voice_tint.npz").is_file())
+                        {
+                            let mut tint = !self.state.dry_voice;
+                            ui.checkbox(&mut tint, text("Мягче", 13., MUTE))
+                                .on_hover_text("Смягчать резкие высокие звуки в обычной речи");
+                            self.state.dry_voice = !tint;
+                        }
                     }
                     if ui.small_button("Сбросить").clicked() {
                         self.state.breaths = false;
+                        self.state.dry_voice = false;
                         self.tone = 0.;
                         self.voice_mode = "auto".into();
                         self.speed = 1.;

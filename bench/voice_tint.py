@@ -9,9 +9,9 @@ from unittest.mock import patch
 from bench.voice_clock import digest
 from bench.voice_groups import run
 from bench.voice_tint_board import SIGNATURE, board
-from bench.voice_tint_profile import PROFILES, Tint
 from shira import mel_edges
 from shira.mel_emphasis import SOURCE
+from shira.mel_tint import PROFILES, Tint
 
 MODES = {"plain": ("clear", False, False, "narrow")}
 MODES.update(

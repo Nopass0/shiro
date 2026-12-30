@@ -6,16 +6,12 @@ import argparse
 from pathlib import Path
 from unittest.mock import patch
 
-import numpy as np
-
 from bench.voice_clock import digest
 from bench.voice_groups import run
 from bench.voice_resonance_board import SIGNATURE, board
-from bench.voice_tint_profile import Tint
 from shira import mel_edges
-from shira.mel_cadence import confidence
-from shira.mel_dialogue import CENTRES
 from shira.mel_emphasis import SOURCE
+from shira.mel_tint import Resonance
 
 MODES = {"plain": ("expressive", False, False, "expressive")}
 MODES.update(
@@ -30,25 +26,6 @@ PAIRS = (
     ("held", "joint"),
     ("voice", "joint"),
 )
-FREQ = CENTRES.astype("f")[None]
-HIGH = np.clip((FREQ - 3400) / 1950, 0, 1)
-
-
-class Resonance(Tint):
-    lift = True
-
-    def residual(self, chars, hints, q, gain):
-        delta = super().residual(chars, hints, q, gain)
-        voiced = confidence(q)[:, None]
-        f0 = np.float32(245.0) * np.exp(np.clip(q[:, :1] * 0.25, -1.1, 1.1))
-        # Preserve the first harmonic, then gently attenuate the high noise
-        # floor. Both terms vanish for unvoiced sibilants and quiet pauses.
-        shift = np.exp(-0.5 * ((f0 - FREQ) / 55.0) ** 2)
-        delta = delta * (1.0 - 0.88 * voiced * shift)
-        delta -= 1.1 * voiced * HIGH
-        if self.lift:
-            delta += 0.55 * np.exp(-0.5 * ((f0 - FREQ) / 58.0) ** 2) * voiced
-        return np.clip(delta, -3.4, 3.2)
 
 
 class Held(Resonance):

@@ -24,6 +24,7 @@ from .mel_profile import VoiceProfile
 from .mel_reactions import Reactions, select
 from .mel_release import Release
 from .mel_stream import StreamingSynth
+from .mel_tint import Resonance, profile_path
 from .ru_front import RussianFront
 
 INTENTS = {
@@ -133,6 +134,7 @@ class DesktopVoice:
         groups="expressive",
         bridge=False,
         entry="expressive",
+        tint=True,
     ):
         front = ArticulatedFront if articulation else RussianFront
         self.front = front(base / "accent.bin")
@@ -217,6 +219,11 @@ class DesktopVoice:
         self.boundaries = (
             Boundaries.load(base / "voice_boundaries.npz", self.identity)
             if boundaries and self.clusters and self.identity == mel_emphasis.SOURCE
+            else None
+        )
+        self.tint = (
+            Resonance.load(profile_path(base), self.identity)
+            if tint and self.clusters and self.identity == mel_emphasis.SOURCE
             else None
         )
         self.expression = (
@@ -340,6 +347,9 @@ class DesktopVoice:
             if isinstance(expression, dict)
             else self.breaths
         )
+        tint = self.tint
+        if isinstance(expression, dict) and expression.get("tint") is False:
+            tint = None
         self.synth.settings.update(
             profile=profile,
             dialogue=self.dialogue if profile else None,
@@ -352,6 +362,7 @@ class DesktopVoice:
             pacing=self.boundaries if self.pacing else None,
             joins="phrase" if self.pacing == "phrase" else self.pacing == "joins",
             cadence=self.cadence,
+            tint=tint if not self.cadence else None,
             groups=self.groups,
             bridge=self.bridge,
             entry=self.entry,
@@ -401,8 +412,13 @@ class DesktopVoice:
         enabled = (
             expression.get("reactions", True) if isinstance(expression, dict) else True
         )
+        # A suppressed vocal gesture must not change the voice of the words
+        # that follow. Preserve the same spectral path for both openings.
+        opening = select(text, kind)
+        if opening is not None:
+            self.synth.settings["tint"] = None
         cue = (
-            select(text, kind)
+            opening
             if self.profile
             and self.dialogue
             and self.reactions

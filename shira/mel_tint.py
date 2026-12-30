@@ -6,10 +6,11 @@ from dataclasses import dataclass
 
 import numpy as np
 
-from shira.mel_dialogue import CENTRES, SIZE
-from shira.mel_edges import suggest
-from shira.mel_emphasis import SOURCE
-from shira.mel_links import project
+from .mel_cadence import confidence
+from .mel_dialogue import CENTRES, SIZE
+from .mel_edges import suggest
+from .mel_emphasis import SOURCE
+from .mel_links import project
 
 VERSION = "shiro-tint-1"
 NODES = np.array(
@@ -162,3 +163,32 @@ class Tint:
         delta = self.residual(np.array(list(plain))[ix], hints[ix, :4], expanded, gain)
         # A two-frame prior is half the log-amplitude residual.
         return cond, prior + np.float32(SIZE * 0.5) * delta.reshape(prior.shape)
+
+
+FREQ = CENTRES.astype("f")[None]
+HIGH = np.clip((FREQ - 3400) / 1950, 0, 1)
+
+
+class Resonance(Tint):
+    lift = True
+
+    def residual(self, chars, hints, q, gain):
+        delta = super().residual(chars, hints, q, gain)
+        voiced = confidence(q)[:, None]
+        f0 = np.float32(245.0) * np.exp(np.clip(q[:, :1] * 0.25, -1.1, 1.1))
+        # Preserve the first harmonic, then gently attenuate the high noise
+        # floor. Both terms vanish for unvoiced sibilants and quiet pauses.
+        shift = np.exp(-0.5 * ((f0 - FREQ) / 55.0) ** 2)
+        delta = delta * (1.0 - 0.88 * voiced * shift)
+        delta -= 1.1 * voiced * HIGH
+        if self.lift:
+            delta += 0.55 * np.exp(-0.5 * ((f0 - FREQ) / 58.0) ** 2) * voiced
+        return np.clip(delta, -3.4, 3.2)
+
+
+def profile_path(base):
+    """Prefer the active runtime, with a fallback for a source checkout."""
+    local = base / "voice_tint.npz"
+    if local.is_file() or base.parts[-2:] != (".local", "models"):
+        return local
+    return base.parent.parent / "models" / local.name

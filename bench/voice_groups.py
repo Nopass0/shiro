@@ -304,6 +304,7 @@ def run(
         pacing=False,
         final_clock=False,
         cadence=False,
+        tint=False,
         groups=False,
         entry=False,
         bridge=False,

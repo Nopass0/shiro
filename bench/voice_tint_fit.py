@@ -12,11 +12,11 @@ from bench.voice_clock import ROOT, digest, direct_takes
 from bench.voice_dialogue import args_for, render
 from bench.voice_harmonics import MelBank
 from bench.voice_links import save
-from bench.voice_tint_profile import CLASSES, NODES, PAINT, VERSION, Tint, design
 from shira import mel_stream as ms
 from shira.mel import delivery_code
 from shira.mel_emphasis import SOURCE
 from shira.mel_sampler import DesktopVoice, interpretation
+from shira.mel_tint import CLASSES, NODES, PAINT, VERSION, Tint, design
 
 PENALTIES = (30, 120, 360, 1100)
 SELECTED = 120
