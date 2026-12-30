@@ -1,12 +1,14 @@
 //! A private, explicitly started RGB feed from one selected window. One
 //! native capture at a time, one unresolved OCR request, one click per F10.
 //! The worker returns observations only. It has no access to input APIs.
+mod exemplar;
 mod form;
 pub(crate) mod frame;
 pub(crate) mod guide;
 pub(crate) mod practice;
 mod route;
 mod runs;
+mod sample;
 #[cfg(any(windows, test))]
 pub(crate) mod selection;
 mod view;
@@ -61,6 +63,7 @@ enum Receipt {
 }
 enum Event {
     Image(Arc<Frame>),
+    Marked(Arc<Frame>, Option<sample::Observation>),
     Recheck(Arc<Frame>),
     #[cfg(windows)]
     Guided(bool),
@@ -93,6 +96,7 @@ struct Review {
     started: Instant,
 }
 struct Session {
+    sample: Option<sample::Demonstration>,
     guide: guide::Overlay,
     win: Target,
     goal: String,
@@ -141,6 +145,7 @@ impl Session {
             win,
             goal,
             hint: false,
+            sample: None,
             form: None,
             transfer: false,
             review: None,
@@ -196,6 +201,9 @@ impl Session {
             && form::comparison(&self.goal).is_some()
     }
     fn manual(&self) -> bool {
+        if self.sample.is_some() {
+            return true;
+        }
         if self.compares() && self.review.is_some() {
             return false;
         }
@@ -317,7 +325,7 @@ impl Session {
         self.latest = Some(image);
     }
     fn matches(&self, original: &Frame, current: &Frame, bounds: Option<frame::Bounds>) -> bool {
-        if self.transfer || self.form.is_some() {
+        if self.transfer || self.form.is_some() || self.sample.is_some() {
             original.unchanged_client(current)
         } else {
             original.same(current, bounds)
@@ -330,7 +338,7 @@ impl Session {
                 .is_some_and(|at| at.elapsed() < frame::PAINT_BUDGET)
     }
     fn request(&mut self, seq: u64, stream: u64) -> Option<Value> {
-        if self.painting.is_some() {
+        if self.sample.is_some() || self.painting.is_some() {
             return None;
         }
         if self.pending.is_some() || self.evidence.is_some() || self.clicked.is_some() {
@@ -483,6 +491,7 @@ pub struct Watch {
     auto_say: bool,
     permit: bool,
     query: String,
+    by_sample: bool,
     hint: bool,
     form: Option<FormRole>,
     route: Option<route::Route>,
@@ -512,7 +521,7 @@ impl Watch {
         self.session.is_some()
     }
     fn prepare_packet(&mut self) -> Option<Value> {
-        if !self.open || self.active() || self.init.tried || self.init.pending {
+        if !self.open || self.by_sample || self.active() || self.init.tried || self.init.pending {
             return None;
         }
         self.init.seq = PREPARE | (self.init.seq.wrapping_add(1) & (PREPARE - 1));
@@ -550,7 +559,8 @@ impl Watch {
         if !self.open || !self.permit || self.active() {
             return;
         }
-        if self.awaiting_selection(&win)
+        if (self.by_sample && (!self.hint || self.route.is_some() || self.form.is_some()))
+            || self.awaiting_selection(&win)
             || (self.form.is_some() && (!self.hint || self.route.is_some()))
         {
             self.permit = false;
@@ -559,6 +569,7 @@ impl Watch {
         let goal = match self.route.as_ref() {
             Some(r) if r.needs_review => None,
             Some(r) => r.goal(),
+            None if self.by_sample => Some(sample::NAME),
             None => Some(self.query.trim()),
         };
         let Some(goal) = goal.filter(|s| frame::valid_query(s)).map(str::to_owned) else {
@@ -585,6 +596,9 @@ impl Watch {
         let mut session = Session::new(win, goal);
         session.hint = self.hint && self.route.is_none();
         session.form = form;
+        if self.by_sample {
+            session.sample = Some(Default::default());
+        }
         session.transfer = self
             .route
             .as_ref()
@@ -618,6 +632,7 @@ impl Watch {
         self.finish(worker, "");
         self.detached = None;
         self.open = false;
+        self.by_sample = false;
         self.query.clear();
         self.hint = false;
         self.form = None;
@@ -857,7 +872,7 @@ impl Watch {
             }
         }
     }
-    fn pump(&mut self, ctx: &Context, worker: &Worker) -> Result<Option<Receipt>, String> {
+    fn pump(&mut self, ctx: &Context, worker: Option<&Worker>) -> Result<Option<Receipt>, String> {
         let (Some(lane), Some(s)) = (&self.lane, &mut self.session) else {
             return Ok(None);
         };
@@ -867,6 +882,14 @@ impl Watch {
                 continue;
             }
             match reply.result? {
+                Event::Marked(image, observation) => {
+                    if !s.guide.showing && s.sample.is_some() {
+                        s.next(image);
+                        if let Some(obs) = observation {
+                            s.apply_sample(obs);
+                        }
+                    }
+                }
                 Event::Image(image) => {
                     // A capture from immediately before the guide may still arrive.
                     if !s.guide.showing {
@@ -910,8 +933,16 @@ impl Watch {
             s.guide.showing = false;
             let win = s.win.clone();
             let stream = self.stream;
+            let job = s.sample_job();
             lane.submit(self.halt.clone(), move |stop| {
-                let result = watch_capture(&win, &stop).map(|img| Event::Image(Arc::new(img)));
+                let result = watch_capture(&win, &stop).map(|img| {
+                    if let Some(job) = job {
+                        let obs = job.run(&img);
+                        Event::Marked(Arc::new(img), obs)
+                    } else {
+                        Event::Image(Arc::new(img))
+                    }
+                });
                 Reply { stream, result }
             })?;
             s.capture = Some(now);
@@ -927,7 +958,7 @@ impl Watch {
         let next = TAG | (self.seq.wrapping_add(1) & !TAG);
         if let Some(packet) = s.request(next, self.stream) {
             self.halt.check()?;
-            if !worker.send(packet) {
+            if !worker.is_some_and(|w| w.send(packet)) {
                 return Err(DISCONNECTED.into());
             }
             // CameraLink atomically replaces any unfinished warm-up.
@@ -957,11 +988,11 @@ impl Watch {
             self.close(worker);
             return;
         }
-        let Some(w) = worker else {
+        if worker.is_none() && !self.by_sample {
             self.finish(None, DISCONNECTED);
             return;
-        };
-        match self.pump(ctx, w) {
+        }
+        match self.pump(ctx, worker) {
             Ok(Some(receipt)) => self.after_click(worker, receipt),
             Err(reason) => self.reject(worker, reason),
             _ => (),

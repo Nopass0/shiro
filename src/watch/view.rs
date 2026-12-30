@@ -75,6 +75,10 @@ impl Session {
             None
         } else if let Some(proof) = &self.evidence {
             match &proof.answer {
+                Answer::Hint(bounds, kind, _) if self.sample.is_some() => {
+                    ui.label(title(format!("{kind}   ·   только подсветка"), 15., AMBER));
+                    Some(*bounds)
+                }
                 Answer::Hint(bounds, kind, score) => {
                     ui.label(title(
                         format!(
@@ -128,7 +132,13 @@ impl Session {
             }
         } else {
             ui.label(text(
-                if self.review.is_some() {
+                if let Some(current) = &self.sample {
+                    current.note.unwrap_or(if current.learned() {
+                        "Сравниваю значки…"
+                    } else {
+                        sample::DRAW
+                    })
+                } else if self.review.is_some() {
                     "Заново сверяю номер, дату и сумму. Дождись зелёной рамки."
                 } else if self.form == Some(FormRole::Compare) {
                     "Сверяю все три значения в одной строке."
@@ -151,7 +161,11 @@ impl Session {
         }
         let fps = self.frames as f32 / self.began.elapsed().as_secs_f32().max(0.25);
         let ocr = if let Some(proof) = &self.evidence {
-            format!("OCR {} мс   ·   ответ {} мс", proof.ocr_ms, proof.round_ms)
+            if self.sample.is_some() {
+                format!("поиск {} мс", proof.ocr_ms)
+            } else {
+                format!("OCR {} мс   ·   ответ {} мс", proof.ocr_ms, proof.round_ms)
+            }
         } else if let Some(req) = &self.pending {
             format!("запрос {} мс", req.sent.elapsed().as_millis())
         } else {
@@ -185,8 +199,13 @@ impl Session {
         }
         let size = vec2(img.rgb.width() as f32, img.rgb.height() as f32);
         let scale = (ui.available_width() / size.x).min((h - 175.).max(172.) / size.y);
-        let (outer, _) =
-            ui.allocate_exact_size(vec2(ui.available_width(), size.y * scale), Sense::hover());
+        let sense = if self.sample.is_some() && self.clicked.is_none() && !self.guide.showing {
+            Sense::drag()
+        } else {
+            Sense::hover()
+        };
+        let (outer, response) =
+            ui.allocate_exact_size(vec2(ui.available_width(), size.y * scale), sense);
         let area = Rect::from_center_size(outer.center(), size * scale);
         let Some((_, texture)) = &self.texture else {
             return;
@@ -199,6 +218,15 @@ impl Session {
             Rect::from_min_max(Pos2::ZERO, Pos2::new(1., 1.)),
             egui::Color32::WHITE,
         );
+        if self
+            .sample
+            .as_mut()
+            .is_some_and(|state| state.drag(&response, area, img))
+        {
+            self.sample_changed();
+            ui.ctx().request_repaint();
+            return;
+        }
         if let Some([x, y, r, b]) = hit {
             let accent = if manual { AMBER } else { MINT };
             let region = Rect::from_min_max(
@@ -429,17 +457,22 @@ impl route::Route {
 
 impl Watch {
     fn single_query(&mut self, ui: &mut Ui) {
-        let previous = (self.hint, self.form);
+        let previous = (self.hint, self.form, self.by_sample);
         ui.horizontal_wrapped(|ui| {
             if ui.selectable_label(!self.hint, "Точная надпись").clicked() {
+                self.by_sample = false;
                 self.hint = false;
                 self.form = None;
             }
             if ui
-                .selectable_label(self.hint && self.form.is_none(), "По описанию")
+                .selectable_label(
+                    self.hint && self.form.is_none() && !self.by_sample,
+                    "По описанию",
+                )
                 .clicked()
             {
                 self.hint = true;
+                self.by_sample = false;
                 self.form = None;
             }
             if ui
@@ -447,9 +480,25 @@ impl Watch {
                 .clicked()
             {
                 self.hint = true;
+                self.by_sample = false;
                 self.form.get_or_insert(FormRole::Amount);
             }
+            if ui.selectable_label(self.by_sample, sample::NAME).clicked() {
+                self.hint = true;
+                self.form = None;
+                self.by_sample = true;
+            }
         });
+        if self.by_sample {
+            if !previous.2 {
+                self.query.clear();
+                self.permit = false;
+                self.note.clear();
+                self.forget = true;
+            }
+            ui.label(text("Обведи значок на кадре. Найду его после прокрутки или перестановки. Пример забуду при остановке.",14.,INK));
+            return;
+        }
         let example = if let Some(mut role) = self.form {
             ui.horizontal_wrapped(|ui| {
                 for option in FormRole::ALL {
@@ -486,7 +535,7 @@ impl Watch {
             ));
             "Например, Каталог"
         };
-        if previous != (self.hint, self.form) {
+        if previous != (self.hint, self.form, self.by_sample) {
             if previous.1 == Some(FormRole::Compare) {
                 self.query.clear();
                 self.forget = true;
@@ -545,6 +594,12 @@ impl Watch {
             if !self.note.is_empty() {ui.label(text(&self.note,14.,AMBER));}
             if self.session.is_some(){self.guide_controls(ui);}
             if let Some(s)=&mut self.session {
+                if s.sample.as_ref().is_some_and(|e|e.learned()){
+                    ui.horizontal_wrapped(|ui|{
+                        if key(ui,"Забыть образец",false){s.clear_sample();}
+                        ui.label(text("Обведи другой значок, чтобы сменить цель. F10 отключён.",13.,MUTE));
+                    });
+                }
                 if let Some(r)=&self.route {
                     ui.label(text(r.progress(),14.,MINT));
                     if s.manual(){
@@ -576,7 +631,7 @@ impl Watch {
                 } else if s.rechecked && s.clicked.is_none() {
                     ui.label(text("Кадр изменился. Клика не было. Проверь новую рамку перед F10.",13.,AMBER));
                 }
-                s.paint(ui,height-38.-if routed||s.compares(){62.}else if s.rechecked{22.}else{0.});
+                s.paint(ui,height-38.-if routed||s.compares()||s.sample.is_some(){62.}else if s.rechecked{22.}else{0.});
                 return;
             }
             card(PANEL,12).show(ui,|ui| {
@@ -615,11 +670,11 @@ impl Watch {
                     "Разрешить кадры этого окна до конца маршрута или остановки"
                 }else{"Разрешить кадры этого окна на один просмотр"});
                 ui.label(text("Кадры обрабатываются локально. Изображение не сохраняется. F9 остановит поток.",13.,MUTE));
-                ui.add_enabled_ui(ready && self.permit && (routed || self.form.map_or_else(||frame::valid_query(self.query.trim()), |role| role.valid(self.query.trim()))),|ui| {
+                ui.add_enabled_ui((ready || self.by_sample) && self.permit && (routed || self.by_sample || self.form.map_or_else(||frame::valid_query(self.query.trim()), |role| role.valid(self.query.trim()))),|ui| {
                     go=primary(ui,"Начать просмотр");
                 });
-                if !ready {ui.label(text("Жду готовности локального движка.",13.,AMBER));}
-                else if self.init.pending {ui.label(text("Готовлю модели. Кадры окна пока не нужны.",13.,MUTE));}
+                if !ready && !self.by_sample {ui.label(text("Жду готовности локального движка.",13.,AMBER));}
+                else if self.init.pending && !self.by_sample {ui.label(text("Готовлю модели. Кадры окна пока не нужны.",13.,MUTE));}
             });
             if self.route.as_ref().is_some_and(|r| r.complete() || r.needs_review) {
                 return;
@@ -647,6 +702,7 @@ impl Watch {
         } else if stop || pause {
             self.finish(worker, "Поток остановлен.");
         } else if switch {
+            self.by_sample = false;
             self.hint = false;
             self.form = None;
             self.chosen_for_step = None;
@@ -655,7 +711,7 @@ impl Watch {
             self.note.clear();
             self.forget = true;
             self.route = (!routed).then(route::Route::default);
-        } else if go && self.permit && ready {
+        } else if go && self.permit && (ready || self.by_sample) {
             if let Some(win) = target {
                 self.begin(win.clone(), ui.ctx());
             }
