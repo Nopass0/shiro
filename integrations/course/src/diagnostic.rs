@@ -8,6 +8,7 @@ use std::time::Instant;
 
 pub(super) struct Diagnostics {
     folder: PathBuf,
+    recovery: bool,
     phase: u8,
     started: Instant,
     prior: Option<Instant>,
@@ -69,12 +70,13 @@ fn stats(v: &mut [u64]) -> String {
 }
 
 impl Diagnostics {
-    pub(super) fn new(scheduler: &'static str) -> io::Result<Self> {
+    pub(super) fn new(scheduler: &'static str, recovery: bool) -> io::Result<Self> {
         let folder = PathBuf::from("course-check");
         // Never merge runs or overwrite a previous capture.
         std::fs::create_dir(&folder)?;
         Ok(Self {
             folder,
+            recovery,
             phase: 0,
             started: Instant::now(),
             prior: None,
@@ -140,7 +142,13 @@ impl Diagnostics {
             self.active_start = process;
             self.capture(ui, "ready")?;
             self.phase = 1;
-            send(wnd, WM_KEYDOWN, 32, 0)?;
+            if self.recovery {
+                click(wnd, ui, Command::Stream(Rate::Mixed))?;
+                click(wnd, ui, Command::Loss)?;
+                click(wnd, ui, Command::Run)?;
+            } else {
+                send(wnd, WM_KEYDOWN, 32, 0)?;
+            }
             return Ok(false);
         }
         unsafe {
@@ -160,6 +168,9 @@ impl Diagnostics {
         #[cfg(feature = "reel")]
         ui.paint.emit(&mut std::io::stdout().lock())?;
         require(r.equal_actions == 0, "stale input")?;
+        if self.recovery {
+            return self.recover(wnd, ui);
+        }
         let ended = r.status != Status::Running;
         match self.phase {
             1 => {
@@ -283,9 +294,154 @@ impl Diagnostics {
         }
         Ok(false)
     }
-    fn report(&mut self) -> io::Result<()> {
+    fn recover(&mut self, wnd: Handle, ui: &Window) -> io::Result<bool> {
+        let r = &ui.trial;
+        let e = r.evidence;
+        let m = e.monitor;
+        let end = r.status != Status::Running;
         require(
-            self.cpu.len() == 596 && self.gap.len() == 591 && !self.net.is_empty(),
+            r.cfg.mode == Driver::Stride && r.equal_actions == 0,
+            "stale input or wrong driver",
+        )?;
+        if !r.changed {
+            require(
+                r.action == Default::default(),
+                "action on missing or duplicate frame",
+            )?;
+        }
+        // Start with two matched attempts. Keep the slower late-loss case
+        // visible, then isolate stepping back and interrupt a pending retry.
+        let (rate, loss, gate, verify, lost, airborne, cleared, finish, hits) = match self.phase {
+            1 => (Rate::Mixed, Loss::Before, 0, false, 36, 48, 51, 147, 4),
+            2 => (Rate::Mixed, Loss::Before, 0, true, 36, 39, 42, 137, 0),
+            3 => (Rate::Mixed, Loss::After, 0, true, 36, 45, 53, 154, 1),
+            4 => (Rate::Half, Loss::After, 0, false, 35, 47, 49, 146, 3),
+            5 => (Rate::Half, Loss::After, 0, true, 35, 45, 49, 145, 0),
+            6 => (Rate::Half, Loss::After, 0, true, 35, 0, 0, 0, 0),
+            7 => (Rate::Drop, Loss::Before, 1, true, 77, 78, 81, 136, 0),
+            _ => return Err(io::Error::other("unknown recovery trial")),
+        };
+        require(
+            r.cfg.rate == rate && r.exercise == Exercise { loss, gate, verify },
+            "exercise configuration",
+        )?;
+        if r.tick < lost {
+            require(
+                e.lost == 0 && m.changed == 0 && m.alarm == 0,
+                "unexpected change before loss",
+            )?;
+        }
+        if r.tick == lost {
+            require(
+                e.lost == lost && r.action.keys & JUMP == 0,
+                "expected lost jump",
+            )?;
+        }
+        match (self.phase, r.tick) {
+            (1, 46) => self.capture(ui, "barrier")?,
+            (2, 36) => self.capture(ui, "lost")?,
+            (2, 39) => {
+                require(
+                    m.alarm == 39 && r.changed && r.action.keys & JUMP != 0,
+                    "missing correction",
+                )?;
+                self.capture(ui, "caught")?;
+            }
+            (3, 154) => self.capture(ui, "late")?,
+            (5, 39) => {
+                require(
+                    r.action.keys & BACK != 0 && m.alarm == 37 && e.airborne == 0,
+                    "no visible repositioning",
+                )?;
+                self.capture(ui, "back")?;
+            }
+            (5, 45) => {
+                require(
+                    m.retry == 45 && r.action.keys & JUMP != 0,
+                    "second proposal never accepted",
+                )?;
+                self.capture(ui, "retry")?;
+            }
+            (6, 39) => {
+                require(
+                    r.action.keys & BACK != 0,
+                    "interrupt test requires pending retry",
+                )?;
+                click(wnd, ui, Command::Freeze)?;
+            }
+            (6, 40..=43) => require(
+                r.frozen() && !r.changed && m.retry == 0,
+                "retry on frozen image",
+            )?,
+            _ => {}
+        }
+        if !end {
+            return Ok(false);
+        }
+        require(
+            (e.lost, e.airborne, e.through, r.finish, r.world.hits)
+                == (lost, airborne, cleared, finish, hits),
+            "recovery outcome changed",
+        )?;
+        if self.phase == 6 {
+            require(
+                r.tick == 43 && r.stop == 43 && r.status == Status::Interrupted,
+                "freeze deadline",
+            )?;
+            self.capture(ui, "cancelled")?;
+        } else {
+            require(
+                r.status == Status::Finished && r.world.gate == 3,
+                "course not complete",
+            )?;
+        }
+        self.rows.push(format!(
+            r#"{{"driver":"Stride","rate":"{rate:?}","gate":{},"loss":"{loss:?}","verify":{verify},"tick":{},"result":"{:?}","lost":{},"alarm":{},"back_steps":{},"retry":{},"airborne":{},"through":{},"blocked":{},"finish":{},"hits":{},"triples":{},"changes":{},"probes":{},"stale":{},"stop":{}}}"#,
+            gate+1,r.tick,r.status,e.lost,m.alarm,m.backing,m.retry,e.airborne,e.through,e.blocked,r.finish,r.world.hits,r.triples,m.changed,m.probes,r.equal_actions,r.stop));
+        self.prior = None;
+        self.phase += 1;
+        match self.phase {
+            2 => {
+                self.capture(ui, "plain")?;
+                click(wnd, ui, Command::Verify)?;
+            }
+            3 => {
+                self.capture(ui, "recovered")?;
+                send(wnd, WM_KEYDOWN, 88, 0)?;
+            }
+            4 => {
+                click(wnd, ui, Command::Stream(Rate::Half))?;
+                send(wnd, WM_KEYDOWN, 86, 0)?;
+            }
+            5 => click(wnd, ui, Command::Verify)?,
+            6 => self.capture(ui, "cleared")?,
+            7 => {
+                click(wnd, ui, Command::Gate)?;
+                click(wnd, ui, Command::Loss)?;
+                click(wnd, ui, Command::Loss)?;
+                click(wnd, ui, Command::Stream(Rate::Drop))?;
+            }
+            8 => {
+                require(
+                    r.dropped_count > 0 && m.alarm == 78,
+                    "missing callback trial",
+                )?;
+                self.capture(ui, "omitted")?;
+                self.report()?;
+                return Ok(true);
+            }
+            _ => return Err(io::Error::other("transition")),
+        }
+        click(wnd, ui, Command::Run)?;
+        Ok(false)
+    }
+    fn report(&mut self) -> io::Result<()> {
+        let (samples, trials) = if self.recovery { (908, 7) } else { (596, 5) };
+        require(
+            self.cpu.len() == samples
+                && self.gap.len() == samples - trials
+                && self.rows.len() == trials
+                && !self.net.is_empty(),
             "insufficient samples",
         )?;
         let mut f = File::create_new(self.folder.join("summary.json"))?;
@@ -298,7 +454,7 @@ impl Diagnostics {
  "active":{{"timer_polls":{},"process_cpu_ms":{:.3}}},
  "input":"WM_KEYDOWN, WM_LBUTTONDOWN and WM_LBUTTONUP posted to own HWND",
  "capture":"own 1280x824 DIB before scaling",
- "seed":48332,"joint_turn_at_51_deg":{:.6},
+ "seed":48332,"joint_turn_at_51_deg":{},
  "elapsed_ms":{:.3},
  "ms":{{
    "successive_timer_steps_within_trial":{},
@@ -317,7 +473,11 @@ impl Diagnostics {
             self.idle_wall_ms,
             self.polls,
             clock::process_ticks()?.saturating_sub(self.active_start) as f64 / 1e4,
-            self.turn,
+            if self.recovery {
+                "null".to_string()
+            } else {
+                format!("{:.6}", self.turn)
+            },
             self.started.elapsed().as_secs_f64() * 1e3,
             stats(&mut self.gap),
             stats(&mut self.jitter),

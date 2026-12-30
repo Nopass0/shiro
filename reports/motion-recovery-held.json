@@ -1,0 +1,2684 @@
+{
+  "lock": "20d82befdb02177b0c633fdfcf216c6969c14990282a59943e2e1b95afdcc869",
+  "os": "Linux",
+  "arch": "x86_64",
+  "rust": "rustc 1.101.0 (4fe83d837 2026-12-22)",
+  "attempts": 5760,
+  "rates": {
+    "Full": {
+      "Off": {
+        "off": {
+          "trials": 192,
+          "miss": 0,
+          "airborne_count": 0,
+          "through_count": 0,
+          "alarm_count": 0,
+          "early_alarm": 0,
+          "back_count": 0,
+          "contacts": 0,
+          "contact_ticks": 0,
+          "finish_count": 192,
+          "gates": 576,
+          "blocked": 0,
+          "hits": 0,
+          "triples": 64,
+          "leaps": 588,
+          "changed_count": 0,
+          "changed": 0,
+          "stale": 0,
+          "equal": 0,
+          "omitted": 0,
+          "probes": 0,
+          "actions": 16492,
+          "mean_airborne_delay": null,
+          "mean_through_delay": null,
+          "mean_ticks": 85.89583
+        },
+        "on": {
+          "trials": 192,
+          "miss": 0,
+          "airborne_count": 0,
+          "through_count": 0,
+          "alarm_count": 0,
+          "early_alarm": 0,
+          "back_count": 0,
+          "contacts": 0,
+          "contact_ticks": 0,
+          "finish_count": 192,
+          "gates": 576,
+          "blocked": 0,
+          "hits": 0,
+          "triples": 64,
+          "leaps": 588,
+          "changed_count": 0,
+          "changed": 0,
+          "stale": 0,
+          "equal": 0,
+          "omitted": 0,
+          "probes": 588,
+          "actions": 16492,
+          "mean_airborne_delay": null,
+          "mean_through_delay": null,
+          "mean_ticks": 85.89583
+        },
+        "difference": {
+          "contact_ticks": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "airborne_delay": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "through_delay": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "finish_count": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ticks": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "blocked": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "paired": {
+          "different_commands": 0,
+          "different_losses": 0,
+          "finish_gained": 0,
+          "finish_lost": 0,
+          "blocked_less": 0,
+          "blocked_more": 0
+        }
+      },
+      "Before": {
+        "off": {
+          "trials": 192,
+          "miss": 192,
+          "airborne_count": 192,
+          "through_count": 190,
+          "alarm_count": 0,
+          "early_alarm": 0,
+          "back_count": 0,
+          "contacts": 26,
+          "contact_ticks": 269,
+          "finish_count": 190,
+          "gates": 570,
+          "blocked": 269,
+          "hits": 26,
+          "triples": 137,
+          "leaps": 584,
+          "changed_count": 0,
+          "changed": 0,
+          "stale": 0,
+          "equal": 0,
+          "omitted": 0,
+          "probes": 0,
+          "actions": 16679,
+          "mean_airborne_delay": 2.08854,
+          "mean_through_delay": 6.55208,
+          "mean_ticks": 86.88021
+        },
+        "on": {
+          "trials": 192,
+          "miss": 192,
+          "airborne_count": 192,
+          "through_count": 192,
+          "alarm_count": 192,
+          "early_alarm": 0,
+          "back_count": 0,
+          "contacts": 0,
+          "contact_ticks": 0,
+          "finish_count": 192,
+          "gates": 576,
+          "blocked": 0,
+          "hits": 0,
+          "triples": 138,
+          "leaps": 584,
+          "changed_count": 30,
+          "changed": 30,
+          "stale": 0,
+          "equal": 0,
+          "omitted": 0,
+          "probes": 584,
+          "actions": 16493,
+          "mean_airborne_delay": 1.0,
+          "mean_through_delay": 4.10417,
+          "mean_ticks": 85.90104
+        },
+        "difference": {
+          "contact_ticks": [
+            -2.11263,
+            -1.401042,
+            -0.804036
+          ],
+          "airborne_delay": [
+            -1.479167,
+            -1.088542,
+            -0.71875
+          ],
+          "through_delay": [
+            -4.619792,
+            -2.447917,
+            -0.84375
+          ],
+          "finish_count": [
+            0.0,
+            0.010417,
+            0.026042
+          ],
+          "ticks": [
+            -1.59375,
+            -0.979167,
+            -0.302083
+          ],
+          "blocked": [
+            -2.11263,
+            -1.401042,
+            -0.804036
+          ]
+        },
+        "paired": {
+          "different_commands": 30,
+          "different_losses": 0,
+          "finish_gained": 2,
+          "finish_lost": 0,
+          "blocked_less": 26,
+          "blocked_more": 0
+        }
+      },
+      "After": {
+        "off": {
+          "trials": 192,
+          "miss": 192,
+          "airborne_count": 192,
+          "through_count": 190,
+          "alarm_count": 0,
+          "early_alarm": 0,
+          "back_count": 0,
+          "contacts": 30,
+          "contact_ticks": 361,
+          "finish_count": 190,
+          "gates": 570,
+          "blocked": 361,
+          "hits": 30,
+          "triples": 132,
+          "leaps": 586,
+          "changed_count": 0,
+          "changed": 0,
+          "stale": 0,
+          "equal": 0,
+          "omitted": 0,
+          "probes": 0,
+          "actions": 16770,
+          "mean_airborne_delay": 2.53646,
+          "mean_through_delay": 7.03125,
+          "mean_ticks": 87.35417
+        },
+        "on": {
+          "trials": 192,
+          "miss": 192,
+          "airborne_count": 192,
+          "through_count": 192,
+          "alarm_count": 192,
+          "early_alarm": 0,
+          "back_count": 0,
+          "contacts": 0,
+          "contact_ticks": 0,
+          "finish_count": 192,
+          "gates": 576,
+          "blocked": 0,
+          "hits": 0,
+          "triples": 138,
+          "leaps": 584,
+          "changed_count": 30,
+          "changed": 30,
+          "stale": 0,
+          "equal": 0,
+          "omitted": 0,
+          "probes": 584,
+          "actions": 16493,
+          "mean_airborne_delay": 1.0,
+          "mean_through_delay": 4.10417,
+          "mean_ticks": 85.90104
+        },
+        "difference": {
+          "contact_ticks": [
+            -2.661458,
+            -1.880208,
+            -1.197917
+          ],
+          "airborne_delay": [
+            -2.03125,
+            -1.536458,
+            -1.067708
+          ],
+          "through_delay": [
+            -5.107422,
+            -2.927083,
+            -1.283203
+          ],
+          "finish_count": [
+            0.0,
+            0.010417,
+            0.026042
+          ],
+          "ticks": [
+            -2.145833,
+            -1.453125,
+            -0.713542
+          ],
+          "blocked": [
+            -2.661458,
+            -1.880208,
+            -1.197917
+          ]
+        },
+        "paired": {
+          "different_commands": 30,
+          "different_losses": 0,
+          "finish_gained": 2,
+          "finish_lost": 0,
+          "blocked_less": 30,
+          "blocked_more": 0
+        }
+      },
+      "combined": {
+        "off": {
+          "trials": 384,
+          "miss": 384,
+          "airborne_count": 384,
+          "through_count": 380,
+          "alarm_count": 0,
+          "early_alarm": 0,
+          "back_count": 0,
+          "contacts": 56,
+          "contact_ticks": 630,
+          "finish_count": 380,
+          "gates": 1140,
+          "blocked": 630,
+          "hits": 56,
+          "triples": 269,
+          "leaps": 1170,
+          "changed_count": 0,
+          "changed": 0,
+          "stale": 0,
+          "equal": 0,
+          "omitted": 0,
+          "probes": 0,
+          "actions": 33449,
+          "mean_airborne_delay": 2.3125,
+          "mean_through_delay": 6.79167,
+          "mean_ticks": 87.11719
+        },
+        "on": {
+          "trials": 384,
+          "miss": 384,
+          "airborne_count": 384,
+          "through_count": 384,
+          "alarm_count": 384,
+          "early_alarm": 0,
+          "back_count": 0,
+          "contacts": 0,
+          "contact_ticks": 0,
+          "finish_count": 384,
+          "gates": 1152,
+          "blocked": 0,
+          "hits": 0,
+          "triples": 276,
+          "leaps": 1168,
+          "changed_count": 60,
+          "changed": 60,
+          "stale": 0,
+          "equal": 0,
+          "omitted": 0,
+          "probes": 1168,
+          "actions": 32986,
+          "mean_airborne_delay": 1.0,
+          "mean_through_delay": 4.10417,
+          "mean_ticks": 85.90104
+        },
+        "difference": {
+          "contact_ticks": [
+            -2.379232,
+            -1.640625,
+            -1.015625
+          ],
+          "airborne_delay": [
+            -1.752604,
+            -1.3125,
+            -0.907227
+          ],
+          "through_delay": [
+            -4.861979,
+            -2.6875,
+            -1.072917
+          ],
+          "finish_count": [
+            0.0,
+            0.010417,
+            0.026042
+          ],
+          "ticks": [
+            -1.855794,
+            -1.216146,
+            -0.527018
+          ],
+          "blocked": [
+            -2.379232,
+            -1.640625,
+            -1.015625
+          ]
+        },
+        "paired": {
+          "different_commands": 60,
+          "different_losses": 0,
+          "finish_gained": 4,
+          "finish_lost": 0,
+          "blocked_less": 56,
+          "blocked_more": 0
+        }
+      },
+      "by_layout": {
+        "ordinary": {
+          "off": {
+            "trials": 192,
+            "miss": 192,
+            "airborne_count": 192,
+            "through_count": 188,
+            "alarm_count": 0,
+            "early_alarm": 0,
+            "back_count": 0,
+            "contacts": 25,
+            "contact_ticks": 365,
+            "finish_count": 188,
+            "gates": 564,
+            "blocked": 365,
+            "hits": 25,
+            "triples": 143,
+            "leaps": 579,
+            "changed_count": 0,
+            "changed": 0,
+            "stale": 0,
+            "equal": 0,
+            "omitted": 0,
+            "probes": 0,
+            "actions": 16591,
+            "mean_airborne_delay": 2.17188,
+            "mean_through_delay": 8.08854,
+            "mean_ticks": 86.43229
+          },
+          "on": {
+            "trials": 192,
+            "miss": 192,
+            "airborne_count": 192,
+            "through_count": 192,
+            "alarm_count": 192,
+            "early_alarm": 0,
+            "back_count": 0,
+            "contacts": 0,
+            "contact_ticks": 0,
+            "finish_count": 192,
+            "gates": 576,
+            "blocked": 0,
+            "hits": 0,
+            "triples": 138,
+            "leaps": 578,
+            "changed_count": 28,
+            "changed": 28,
+            "stale": 0,
+            "equal": 0,
+            "omitted": 0,
+            "probes": 578,
+            "actions": 16450,
+            "mean_airborne_delay": 1.0,
+            "mean_through_delay": 4.09375,
+            "mean_ticks": 85.67708
+          }
+        },
+        "wide": {
+          "off": {
+            "trials": 192,
+            "miss": 192,
+            "airborne_count": 192,
+            "through_count": 192,
+            "alarm_count": 0,
+            "early_alarm": 0,
+            "back_count": 0,
+            "contacts": 31,
+            "contact_ticks": 265,
+            "finish_count": 192,
+            "gates": 576,
+            "blocked": 265,
+            "hits": 31,
+            "triples": 126,
+            "leaps": 591,
+            "changed_count": 0,
+            "changed": 0,
+            "stale": 0,
+            "equal": 0,
+            "omitted": 0,
+            "probes": 0,
+            "actions": 16858,
+            "mean_airborne_delay": 2.45312,
+            "mean_through_delay": 5.49479,
+            "mean_ticks": 87.80208
+          },
+          "on": {
+            "trials": 192,
+            "miss": 192,
+            "airborne_count": 192,
+            "through_count": 192,
+            "alarm_count": 192,
+            "early_alarm": 0,
+            "back_count": 0,
+            "contacts": 0,
+            "contact_ticks": 0,
+            "finish_count": 192,
+            "gates": 576,
+            "blocked": 0,
+            "hits": 0,
+            "triples": 138,
+            "leaps": 590,
+            "changed_count": 32,
+            "changed": 32,
+            "stale": 0,
+            "equal": 0,
+            "omitted": 0,
+            "probes": 590,
+            "actions": 16536,
+            "mean_airborne_delay": 1.0,
+            "mean_through_delay": 4.11458,
+            "mean_ticks": 86.125
+          }
+        }
+      },
+      "ms": {
+        "baseline": {
+          "n": 33449,
+          "p50_p95_p99_max_ms": [
+            0.033661,
+            0.057533,
+            0.172957,
+            12.649772
+          ],
+          "gt50": 0
+        },
+        "enabled": {
+          "n": 32986,
+          "p50_p95_p99_max_ms": [
+            0.033841,
+            0.105509,
+            0.279968,
+            10.409601
+          ],
+          "gt50": 0
+        },
+        "visual_check": {
+          "n": 1168,
+          "p50_p95_p99_max_ms": [
+            0.202686,
+            0.460808,
+            1.624203,
+            10.409601
+          ],
+          "gt50": 0
+        }
+      }
+    },
+    "Half": {
+      "Off": {
+        "off": {
+          "trials": 192,
+          "miss": 0,
+          "airborne_count": 0,
+          "through_count": 0,
+          "alarm_count": 0,
+          "early_alarm": 0,
+          "back_count": 0,
+          "contacts": 0,
+          "contact_ticks": 0,
+          "finish_count": 192,
+          "gates": 576,
+          "blocked": 2,
+          "hits": 2,
+          "triples": 388,
+          "leaps": 1992,
+          "changed_count": 0,
+          "changed": 0,
+          "stale": 0,
+          "equal": 12923,
+          "omitted": 0,
+          "probes": 0,
+          "actions": 13034,
+          "mean_airborne_delay": null,
+          "mean_through_delay": null,
+          "mean_ticks": 135.19271
+        },
+        "on": {
+          "trials": 192,
+          "miss": 0,
+          "airborne_count": 0,
+          "through_count": 0,
+          "alarm_count": 0,
+          "early_alarm": 0,
+          "back_count": 0,
+          "contacts": 0,
+          "contact_ticks": 0,
+          "finish_count": 192,
+          "gates": 576,
+          "blocked": 2,
+          "hits": 2,
+          "triples": 388,
+          "leaps": 1992,
+          "changed_count": 0,
+          "changed": 0,
+          "stale": 0,
+          "equal": 12923,
+          "omitted": 0,
+          "probes": 1932,
+          "actions": 13034,
+          "mean_airborne_delay": null,
+          "mean_through_delay": null,
+          "mean_ticks": 135.19271
+        },
+        "difference": {
+          "contact_ticks": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "airborne_delay": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "through_delay": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "finish_count": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ticks": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "blocked": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "paired": {
+          "different_commands": 0,
+          "different_losses": 0,
+          "finish_gained": 0,
+          "finish_lost": 0,
+          "blocked_less": 0,
+          "blocked_more": 0
+        }
+      },
+      "Before": {
+        "off": {
+          "trials": 192,
+          "miss": 192,
+          "airborne_count": 192,
+          "through_count": 191,
+          "alarm_count": 0,
+          "early_alarm": 0,
+          "back_count": 0,
+          "contacts": 192,
+          "contact_ticks": 929,
+          "finish_count": 180,
+          "gates": 571,
+          "blocked": 930,
+          "hits": 871,
+          "triples": 394,
+          "leaps": 1983,
+          "changed_count": 0,
+          "changed": 0,
+          "stale": 0,
+          "equal": 14019,
+          "omitted": 0,
+          "probes": 0,
+          "actions": 14122,
+          "mean_airborne_delay": 12.0,
+          "mean_through_delay": 14.97917,
+          "mean_ticks": 146.64583
+        },
+        "on": {
+          "trials": 192,
+          "miss": 192,
+          "airborne_count": 192,
+          "through_count": 192,
+          "alarm_count": 187,
+          "early_alarm": 0,
+          "back_count": 0,
+          "contacts": 19,
+          "contact_ticks": 43,
+          "finish_count": 191,
+          "gates": 576,
+          "blocked": 45,
+          "hits": 43,
+          "triples": 436,
+          "leaps": 1827,
+          "changed_count": 187,
+          "changed": 187,
+          "stale": 0,
+          "equal": 13113,
+          "omitted": 0,
+          "probes": 1384,
+          "actions": 13230,
+          "mean_airborne_delay": 2.26042,
+          "mean_through_delay": 5.44271,
+          "mean_ticks": 137.20833
+        },
+        "difference": {
+          "contact_ticks": [
+            -5.328125,
+            -4.614583,
+            -4.166667
+          ],
+          "airborne_delay": [
+            -9.947917,
+            -9.739583,
+            -9.53125
+          ],
+          "through_delay": [
+            -10.9375,
+            -9.536458,
+            -8.65625
+          ],
+          "finish_count": [
+            0.020833,
+            0.057292,
+            0.104167
+          ],
+          "ticks": [
+            -9.911458,
+            -9.4375,
+            -9.015625
+          ],
+          "blocked": [
+            -5.320964,
+            -4.609375,
+            -4.166667
+          ]
+        },
+        "paired": {
+          "different_commands": 187,
+          "different_losses": 0,
+          "finish_gained": 11,
+          "finish_lost": 0,
+          "blocked_less": 187,
+          "blocked_more": 0
+        }
+      },
+      "After": {
+        "off": {
+          "trials": 192,
+          "miss": 192,
+          "airborne_count": 192,
+          "through_count": 191,
+          "alarm_count": 0,
+          "early_alarm": 0,
+          "back_count": 0,
+          "contacts": 192,
+          "contact_ticks": 929,
+          "finish_count": 180,
+          "gates": 571,
+          "blocked": 930,
+          "hits": 871,
+          "triples": 394,
+          "leaps": 1983,
+          "changed_count": 0,
+          "changed": 0,
+          "stale": 0,
+          "equal": 14019,
+          "omitted": 0,
+          "probes": 0,
+          "actions": 14122,
+          "mean_airborne_delay": 12.0,
+          "mean_through_delay": 14.97917,
+          "mean_ticks": 146.64583
+        },
+        "on": {
+          "trials": 192,
+          "miss": 192,
+          "airborne_count": 192,
+          "through_count": 192,
+          "alarm_count": 187,
+          "early_alarm": 0,
+          "back_count": 186,
+          "contacts": 19,
+          "contact_ticks": 53,
+          "finish_count": 183,
+          "gates": 575,
+          "blocked": 56,
+          "hits": 54,
+          "triples": 347,
+          "leaps": 1913,
+          "changed_count": 187,
+          "changed": 745,
+          "stale": 0,
+          "equal": 13779,
+          "omitted": 0,
+          "probes": 1384,
+          "actions": 13887,
+          "mean_airborne_delay": 10.0625,
+          "mean_through_delay": 13.30208,
+          "mean_ticks": 144.14583
+        },
+        "difference": {
+          "contact_ticks": [
+            -5.270833,
+            -4.5625,
+            -4.109375
+          ],
+          "airborne_delay": [
+            -1.979167,
+            -1.9375,
+            -1.885417
+          ],
+          "through_delay": [
+            -3.057292,
+            -1.677083,
+            -0.848958
+          ],
+          "finish_count": [
+            -0.005208,
+            0.015625,
+            0.041667
+          ],
+          "ticks": [
+            -2.935547,
+            -2.5,
+            -2.151042
+          ],
+          "blocked": [
+            -5.263672,
+            -4.552083,
+            -4.098958
+          ]
+        },
+        "paired": {
+          "different_commands": 186,
+          "different_losses": 0,
+          "finish_gained": 4,
+          "finish_lost": 1,
+          "blocked_less": 186,
+          "blocked_more": 0
+        }
+      },
+      "combined": {
+        "off": {
+          "trials": 384,
+          "miss": 384,
+          "airborne_count": 384,
+          "through_count": 382,
+          "alarm_count": 0,
+          "early_alarm": 0,
+          "back_count": 0,
+          "contacts": 384,
+          "contact_ticks": 1858,
+          "finish_count": 360,
+          "gates": 1142,
+          "blocked": 1860,
+          "hits": 1742,
+          "triples": 788,
+          "leaps": 3966,
+          "changed_count": 0,
+          "changed": 0,
+          "stale": 0,
+          "equal": 28038,
+          "omitted": 0,
+          "probes": 0,
+          "actions": 28244,
+          "mean_airborne_delay": 12.0,
+          "mean_through_delay": 14.97917,
+          "mean_ticks": 146.64583
+        },
+        "on": {
+          "trials": 384,
+          "miss": 384,
+          "airborne_count": 384,
+          "through_count": 384,
+          "alarm_count": 374,
+          "early_alarm": 0,
+          "back_count": 186,
+          "contacts": 38,
+          "contact_ticks": 96,
+          "finish_count": 374,
+          "gates": 1151,
+          "blocked": 101,
+          "hits": 97,
+          "triples": 783,
+          "leaps": 3740,
+          "changed_count": 374,
+          "changed": 932,
+          "stale": 0,
+          "equal": 26892,
+          "omitted": 0,
+          "probes": 2768,
+          "actions": 27117,
+          "mean_airborne_delay": 6.16146,
+          "mean_through_delay": 9.3724,
+          "mean_ticks": 140.67708
+        },
+        "difference": {
+          "contact_ticks": [
+            -5.294271,
+            -4.588542,
+            -4.140625
+          ],
+          "airborne_delay": [
+            -5.958333,
+            -5.838542,
+            -5.703125
+          ],
+          "through_delay": [
+            -6.992839,
+            -5.606771,
+            -4.757812
+          ],
+          "finish_count": [
+            0.010417,
+            0.036458,
+            0.066732
+          ],
+          "ticks": [
+            -6.395833,
+            -5.96875,
+            -5.601562
+          ],
+          "blocked": [
+            -5.29069,
+            -4.580729,
+            -4.135417
+          ]
+        },
+        "paired": {
+          "different_commands": 373,
+          "different_losses": 0,
+          "finish_gained": 15,
+          "finish_lost": 1,
+          "blocked_less": 373,
+          "blocked_more": 0
+        }
+      },
+      "by_layout": {
+        "ordinary": {
+          "off": {
+            "trials": 192,
+            "miss": 192,
+            "airborne_count": 192,
+            "through_count": 192,
+            "alarm_count": 0,
+            "early_alarm": 0,
+            "back_count": 0,
+            "contacts": 192,
+            "contact_ticks": 876,
+            "finish_count": 188,
+            "gates": 576,
+            "blocked": 876,
+            "hits": 820,
+            "triples": 352,
+            "leaps": 1958,
+            "changed_count": 0,
+            "changed": 0,
+            "stale": 0,
+            "equal": 13926,
+            "omitted": 0,
+            "probes": 0,
+            "actions": 14020,
+            "mean_airborne_delay": 12.0,
+            "mean_through_delay": 14.35417,
+            "mean_ticks": 145.59375
+          },
+          "on": {
+            "trials": 192,
+            "miss": 192,
+            "airborne_count": 192,
+            "through_count": 192,
+            "alarm_count": 186,
+            "early_alarm": 0,
+            "back_count": 92,
+            "contacts": 17,
+            "contact_ticks": 53,
+            "finish_count": 190,
+            "gates": 576,
+            "blocked": 54,
+            "hits": 50,
+            "triples": 359,
+            "leaps": 1838,
+            "changed_count": 186,
+            "changed": 462,
+            "stale": 0,
+            "equal": 13334,
+            "omitted": 0,
+            "probes": 1366,
+            "actions": 13444,
+            "mean_airborne_delay": 6.19792,
+            "mean_through_delay": 9.34375,
+            "mean_ticks": 139.47917
+          }
+        },
+        "wide": {
+          "off": {
+            "trials": 192,
+            "miss": 192,
+            "airborne_count": 192,
+            "through_count": 190,
+            "alarm_count": 0,
+            "early_alarm": 0,
+            "back_count": 0,
+            "contacts": 192,
+            "contact_ticks": 982,
+            "finish_count": 172,
+            "gates": 566,
+            "blocked": 984,
+            "hits": 922,
+            "triples": 436,
+            "leaps": 2008,
+            "changed_count": 0,
+            "changed": 0,
+            "stale": 0,
+            "equal": 14112,
+            "omitted": 0,
+            "probes": 0,
+            "actions": 14224,
+            "mean_airborne_delay": 12.0,
+            "mean_through_delay": 15.60417,
+            "mean_ticks": 147.69792
+          },
+          "on": {
+            "trials": 192,
+            "miss": 192,
+            "airborne_count": 192,
+            "through_count": 192,
+            "alarm_count": 188,
+            "early_alarm": 0,
+            "back_count": 94,
+            "contacts": 21,
+            "contact_ticks": 43,
+            "finish_count": 184,
+            "gates": 575,
+            "blocked": 47,
+            "hits": 47,
+            "triples": 424,
+            "leaps": 1902,
+            "changed_count": 188,
+            "changed": 470,
+            "stale": 0,
+            "equal": 13558,
+            "omitted": 0,
+            "probes": 1402,
+            "actions": 13673,
+            "mean_airborne_delay": 6.125,
+            "mean_through_delay": 9.40104,
+            "mean_ticks": 141.875
+          }
+        }
+      },
+      "ms": {
+        "baseline": {
+          "n": 28244,
+          "p50_p95_p99_max_ms": [
+            0.037606,
+            0.064167,
+            0.194622,
+            16.983403
+          ],
+          "gt50": 0
+        },
+        "enabled": {
+          "n": 27117,
+          "p50_p95_p99_max_ms": [
+            0.038348,
+            0.210351,
+            0.490567,
+            9.708803
+          ],
+          "gt50": 0
+        },
+        "visual_check": {
+          "n": 2768,
+          "p50_p95_p99_max_ms": [
+            0.20159,
+            0.325711,
+            1.575882,
+            6.369263
+          ],
+          "gt50": 0
+        }
+      }
+    },
+    "Mixed": {
+      "Off": {
+        "off": {
+          "trials": 192,
+          "miss": 0,
+          "airborne_count": 0,
+          "through_count": 0,
+          "alarm_count": 0,
+          "early_alarm": 0,
+          "back_count": 0,
+          "contacts": 0,
+          "contact_ticks": 0,
+          "finish_count": 191,
+          "gates": 575,
+          "blocked": 96,
+          "hits": 62,
+          "triples": 391,
+          "leaps": 1944,
+          "changed_count": 0,
+          "changed": 0,
+          "stale": 0,
+          "equal": 12479,
+          "omitted": 0,
+          "probes": 0,
+          "actions": 13490,
+          "mean_airborne_delay": null,
+          "mean_through_delay": null,
+          "mean_ticks": 135.26042
+        },
+        "on": {
+          "trials": 192,
+          "miss": 0,
+          "airborne_count": 0,
+          "through_count": 0,
+          "alarm_count": 0,
+          "early_alarm": 0,
+          "back_count": 0,
+          "contacts": 0,
+          "contact_ticks": 0,
+          "finish_count": 191,
+          "gates": 575,
+          "blocked": 96,
+          "hits": 62,
+          "triples": 391,
+          "leaps": 1944,
+          "changed_count": 0,
+          "changed": 0,
+          "stale": 0,
+          "equal": 12479,
+          "omitted": 0,
+          "probes": 1884,
+          "actions": 13490,
+          "mean_airborne_delay": null,
+          "mean_through_delay": null,
+          "mean_ticks": 135.26042
+        },
+        "difference": {
+          "contact_ticks": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "airborne_delay": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "through_delay": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "finish_count": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ticks": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "blocked": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "paired": {
+          "different_commands": 0,
+          "different_losses": 0,
+          "finish_gained": 0,
+          "finish_lost": 0,
+          "blocked_less": 0,
+          "blocked_more": 0
+        }
+      },
+      "Before": {
+        "off": {
+          "trials": 192,
+          "miss": 192,
+          "airborne_count": 192,
+          "through_count": 192,
+          "alarm_count": 0,
+          "early_alarm": 0,
+          "back_count": 0,
+          "contacts": 192,
+          "contact_ticks": 1118,
+          "finish_count": 169,
+          "gates": 569,
+          "blocked": 1192,
+          "hits": 678,
+          "triples": 412,
+          "leaps": 1943,
+          "changed_count": 0,
+          "changed": 0,
+          "stale": 0,
+          "equal": 13612,
+          "omitted": 0,
+          "probes": 0,
+          "actions": 14723,
+          "mean_airborne_delay": 12.68229,
+          "mean_through_delay": 17.13021,
+          "mean_ticks": 147.71875
+        },
+        "on": {
+          "trials": 192,
+          "miss": 192,
+          "airborne_count": 192,
+          "through_count": 192,
+          "alarm_count": 173,
+          "early_alarm": 0,
+          "back_count": 0,
+          "contacts": 37,
+          "contact_ticks": 154,
+          "finish_count": 188,
+          "gates": 574,
+          "blocked": 233,
+          "hits": 139,
+          "triples": 440,
+          "leaps": 1843,
+          "changed_count": 173,
+          "changed": 173,
+          "stale": 0,
+          "equal": 12689,
+          "omitted": 0,
+          "probes": 1401,
+          "actions": 13743,
+          "mean_airborne_delay": 3.14583,
+          "mean_through_delay": 6.71354,
+          "mean_ticks": 137.6875
+        },
+        "difference": {
+          "contact_ticks": [
+            -5.526042,
+            -5.020833,
+            -4.569661
+          ],
+          "airborne_delay": [
+            -10.034505,
+            -9.536458,
+            -9.0
+          ],
+          "through_delay": [
+            -11.411458,
+            -10.416667,
+            -9.51237
+          ],
+          "finish_count": [
+            0.052083,
+            0.098958,
+            0.151042
+          ],
+          "ticks": [
+            -10.89388,
+            -10.03125,
+            -9.175781
+          ],
+          "blocked": [
+            -5.520833,
+            -4.994792,
+            -4.515625
+          ]
+        },
+        "paired": {
+          "different_commands": 173,
+          "different_losses": 0,
+          "finish_gained": 19,
+          "finish_lost": 0,
+          "blocked_less": 173,
+          "blocked_more": 0
+        }
+      },
+      "After": {
+        "off": {
+          "trials": 192,
+          "miss": 192,
+          "airborne_count": 192,
+          "through_count": 192,
+          "alarm_count": 0,
+          "early_alarm": 0,
+          "back_count": 0,
+          "contacts": 192,
+          "contact_ticks": 1118,
+          "finish_count": 169,
+          "gates": 569,
+          "blocked": 1192,
+          "hits": 678,
+          "triples": 412,
+          "leaps": 1943,
+          "changed_count": 0,
+          "changed": 0,
+          "stale": 0,
+          "equal": 13612,
+          "omitted": 0,
+          "probes": 0,
+          "actions": 14723,
+          "mean_airborne_delay": 12.68229,
+          "mean_through_delay": 17.13021,
+          "mean_ticks": 147.71875
+        },
+        "on": {
+          "trials": 192,
+          "miss": 192,
+          "airborne_count": 192,
+          "through_count": 192,
+          "alarm_count": 173,
+          "early_alarm": 0,
+          "back_count": 99,
+          "contacts": 44,
+          "contact_ticks": 182,
+          "finish_count": 183,
+          "gates": 573,
+          "blocked": 257,
+          "hits": 155,
+          "triples": 418,
+          "leaps": 1875,
+          "changed_count": 173,
+          "changed": 449,
+          "stale": 0,
+          "equal": 13052,
+          "omitted": 0,
+          "probes": 1401,
+          "actions": 14120,
+          "mean_airborne_delay": 6.88021,
+          "mean_through_delay": 10.88542,
+          "mean_ticks": 141.57812
+        },
+        "difference": {
+          "contact_ticks": [
+            -5.401042,
+            -4.875,
+            -4.390625
+          ],
+          "airborne_delay": [
+            -6.466797,
+            -5.802083,
+            -5.158203
+          ],
+          "through_delay": [
+            -7.380208,
+            -6.244792,
+            -5.184245
+          ],
+          "finish_count": [
+            0.026042,
+            0.072917,
+            0.125
+          ],
+          "ticks": [
+            -7.104167,
+            -6.140625,
+            -5.207031
+          ],
+          "blocked": [
+            -5.416667,
+            -4.869792,
+            -4.361328
+          ]
+        },
+        "paired": {
+          "different_commands": 172,
+          "different_losses": 0,
+          "finish_gained": 17,
+          "finish_lost": 3,
+          "blocked_less": 170,
+          "blocked_more": 2
+        }
+      },
+      "combined": {
+        "off": {
+          "trials": 384,
+          "miss": 384,
+          "airborne_count": 384,
+          "through_count": 384,
+          "alarm_count": 0,
+          "early_alarm": 0,
+          "back_count": 0,
+          "contacts": 384,
+          "contact_ticks": 2236,
+          "finish_count": 338,
+          "gates": 1138,
+          "blocked": 2384,
+          "hits": 1356,
+          "triples": 824,
+          "leaps": 3886,
+          "changed_count": 0,
+          "changed": 0,
+          "stale": 0,
+          "equal": 27224,
+          "omitted": 0,
+          "probes": 0,
+          "actions": 29446,
+          "mean_airborne_delay": 12.68229,
+          "mean_through_delay": 17.13021,
+          "mean_ticks": 147.71875
+        },
+        "on": {
+          "trials": 384,
+          "miss": 384,
+          "airborne_count": 384,
+          "through_count": 384,
+          "alarm_count": 346,
+          "early_alarm": 0,
+          "back_count": 99,
+          "contacts": 81,
+          "contact_ticks": 336,
+          "finish_count": 371,
+          "gates": 1147,
+          "blocked": 490,
+          "hits": 294,
+          "triples": 858,
+          "leaps": 3718,
+          "changed_count": 346,
+          "changed": 622,
+          "stale": 0,
+          "equal": 25741,
+          "omitted": 0,
+          "probes": 2802,
+          "actions": 27863,
+          "mean_airborne_delay": 5.01302,
+          "mean_through_delay": 8.79948,
+          "mean_ticks": 139.63281
+        },
+        "difference": {
+          "contact_ticks": [
+            -5.460938,
+            -4.947917,
+            -4.481771
+          ],
+          "airborne_delay": [
+            -8.19694,
+            -7.669271,
+            -7.140625
+          ],
+          "through_delay": [
+            -9.361003,
+            -8.330729,
+            -7.408854
+          ],
+          "finish_count": [
+            0.041667,
+            0.085938,
+            0.137044
+          ],
+          "ticks": [
+            -8.934896,
+            -8.085938,
+            -7.263021
+          ],
+          "blocked": [
+            -5.467773,
+            -4.932292,
+            -4.440104
+          ]
+        },
+        "paired": {
+          "different_commands": 345,
+          "different_losses": 0,
+          "finish_gained": 36,
+          "finish_lost": 3,
+          "blocked_less": 343,
+          "blocked_more": 2
+        }
+      },
+      "by_layout": {
+        "ordinary": {
+          "off": {
+            "trials": 192,
+            "miss": 192,
+            "airborne_count": 192,
+            "through_count": 192,
+            "alarm_count": 0,
+            "early_alarm": 0,
+            "back_count": 0,
+            "contacts": 192,
+            "contact_ticks": 1154,
+            "finish_count": 176,
+            "gates": 572,
+            "blocked": 1224,
+            "hits": 694,
+            "triples": 392,
+            "leaps": 1924,
+            "changed_count": 0,
+            "changed": 0,
+            "stale": 0,
+            "equal": 13532,
+            "omitted": 0,
+            "probes": 0,
+            "actions": 14642,
+            "mean_airborne_delay": 12.92708,
+            "mean_through_delay": 17.51042,
+            "mean_ticks": 146.84375
+          },
+          "on": {
+            "trials": 192,
+            "miss": 192,
+            "airborne_count": 192,
+            "through_count": 192,
+            "alarm_count": 170,
+            "early_alarm": 0,
+            "back_count": 54,
+            "contacts": 43,
+            "contact_ticks": 179,
+            "finish_count": 189,
+            "gates": 576,
+            "blocked": 244,
+            "hits": 143,
+            "triples": 403,
+            "leaps": 1843,
+            "changed_count": 170,
+            "changed": 323,
+            "stale": 0,
+            "equal": 12788,
+            "omitted": 0,
+            "probes": 1380,
+            "actions": 13845,
+            "mean_airborne_delay": 5.41146,
+            "mean_through_delay": 9.19271,
+            "mean_ticks": 138.72917
+          }
+        },
+        "wide": {
+          "off": {
+            "trials": 192,
+            "miss": 192,
+            "airborne_count": 192,
+            "through_count": 192,
+            "alarm_count": 0,
+            "early_alarm": 0,
+            "back_count": 0,
+            "contacts": 192,
+            "contact_ticks": 1082,
+            "finish_count": 162,
+            "gates": 566,
+            "blocked": 1160,
+            "hits": 662,
+            "triples": 432,
+            "leaps": 1962,
+            "changed_count": 0,
+            "changed": 0,
+            "stale": 0,
+            "equal": 13692,
+            "omitted": 0,
+            "probes": 0,
+            "actions": 14804,
+            "mean_airborne_delay": 12.4375,
+            "mean_through_delay": 16.75,
+            "mean_ticks": 148.59375
+          },
+          "on": {
+            "trials": 192,
+            "miss": 192,
+            "airborne_count": 192,
+            "through_count": 192,
+            "alarm_count": 176,
+            "early_alarm": 0,
+            "back_count": 45,
+            "contacts": 38,
+            "contact_ticks": 157,
+            "finish_count": 182,
+            "gates": 571,
+            "blocked": 246,
+            "hits": 151,
+            "triples": 455,
+            "leaps": 1875,
+            "changed_count": 176,
+            "changed": 299,
+            "stale": 0,
+            "equal": 12953,
+            "omitted": 0,
+            "probes": 1422,
+            "actions": 14018,
+            "mean_airborne_delay": 4.61458,
+            "mean_through_delay": 8.40625,
+            "mean_ticks": 140.53646
+          }
+        }
+      },
+      "ms": {
+        "baseline": {
+          "n": 29446,
+          "p50_p95_p99_max_ms": [
+            0.037587,
+            0.064565,
+            0.223664,
+            21.780542
+          ],
+          "gt50": 0
+        },
+        "enabled": {
+          "n": 27863,
+          "p50_p95_p99_max_ms": [
+            0.038317,
+            0.211128,
+            0.505265,
+            23.232391
+          ],
+          "gt50": 0
+        },
+        "visual_check": {
+          "n": 2802,
+          "p50_p95_p99_max_ms": [
+            0.203302,
+            0.349696,
+            1.955641,
+            23.232391
+          ],
+          "gt50": 0
+        }
+      }
+    },
+    "Drop": {
+      "Off": {
+        "off": {
+          "trials": 192,
+          "miss": 0,
+          "airborne_count": 0,
+          "through_count": 0,
+          "alarm_count": 0,
+          "early_alarm": 0,
+          "back_count": 0,
+          "contacts": 0,
+          "contact_ticks": 0,
+          "finish_count": 191,
+          "gates": 575,
+          "blocked": 96,
+          "hits": 62,
+          "triples": 391,
+          "leaps": 1944,
+          "changed_count": 0,
+          "changed": 0,
+          "stale": 0,
+          "equal": 0,
+          "omitted": 12480,
+          "probes": 0,
+          "actions": 13490,
+          "mean_airborne_delay": null,
+          "mean_through_delay": null,
+          "mean_ticks": 135.26042
+        },
+        "on": {
+          "trials": 192,
+          "miss": 0,
+          "airborne_count": 0,
+          "through_count": 0,
+          "alarm_count": 0,
+          "early_alarm": 0,
+          "back_count": 0,
+          "contacts": 0,
+          "contact_ticks": 0,
+          "finish_count": 191,
+          "gates": 575,
+          "blocked": 96,
+          "hits": 62,
+          "triples": 391,
+          "leaps": 1944,
+          "changed_count": 0,
+          "changed": 0,
+          "stale": 0,
+          "equal": 0,
+          "omitted": 12480,
+          "probes": 1884,
+          "actions": 13490,
+          "mean_airborne_delay": null,
+          "mean_through_delay": null,
+          "mean_ticks": 135.26042
+        },
+        "difference": {
+          "contact_ticks": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "airborne_delay": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "through_delay": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "finish_count": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ticks": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "blocked": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "paired": {
+          "different_commands": 0,
+          "different_losses": 0,
+          "finish_gained": 0,
+          "finish_lost": 0,
+          "blocked_less": 0,
+          "blocked_more": 0
+        }
+      },
+      "Before": {
+        "off": {
+          "trials": 192,
+          "miss": 192,
+          "airborne_count": 192,
+          "through_count": 192,
+          "alarm_count": 0,
+          "early_alarm": 0,
+          "back_count": 0,
+          "contacts": 192,
+          "contact_ticks": 1118,
+          "finish_count": 169,
+          "gates": 569,
+          "blocked": 1192,
+          "hits": 678,
+          "triples": 412,
+          "leaps": 1943,
+          "changed_count": 0,
+          "changed": 0,
+          "stale": 0,
+          "equal": 0,
+          "omitted": 13626,
+          "probes": 0,
+          "actions": 14723,
+          "mean_airborne_delay": 12.68229,
+          "mean_through_delay": 17.13021,
+          "mean_ticks": 147.71875
+        },
+        "on": {
+          "trials": 192,
+          "miss": 192,
+          "airborne_count": 192,
+          "through_count": 192,
+          "alarm_count": 173,
+          "early_alarm": 0,
+          "back_count": 0,
+          "contacts": 37,
+          "contact_ticks": 154,
+          "finish_count": 188,
+          "gates": 574,
+          "blocked": 233,
+          "hits": 139,
+          "triples": 440,
+          "leaps": 1843,
+          "changed_count": 173,
+          "changed": 173,
+          "stale": 0,
+          "equal": 0,
+          "omitted": 12690,
+          "probes": 1401,
+          "actions": 13743,
+          "mean_airborne_delay": 3.14583,
+          "mean_through_delay": 6.71354,
+          "mean_ticks": 137.6875
+        },
+        "difference": {
+          "contact_ticks": [
+            -5.526042,
+            -5.020833,
+            -4.569661
+          ],
+          "airborne_delay": [
+            -10.034505,
+            -9.536458,
+            -9.0
+          ],
+          "through_delay": [
+            -11.411458,
+            -10.416667,
+            -9.51237
+          ],
+          "finish_count": [
+            0.052083,
+            0.098958,
+            0.151042
+          ],
+          "ticks": [
+            -10.89388,
+            -10.03125,
+            -9.175781
+          ],
+          "blocked": [
+            -5.520833,
+            -4.994792,
+            -4.515625
+          ]
+        },
+        "paired": {
+          "different_commands": 173,
+          "different_losses": 0,
+          "finish_gained": 19,
+          "finish_lost": 0,
+          "blocked_less": 173,
+          "blocked_more": 0
+        }
+      },
+      "After": {
+        "off": {
+          "trials": 192,
+          "miss": 192,
+          "airborne_count": 192,
+          "through_count": 192,
+          "alarm_count": 0,
+          "early_alarm": 0,
+          "back_count": 0,
+          "contacts": 192,
+          "contact_ticks": 1118,
+          "finish_count": 169,
+          "gates": 569,
+          "blocked": 1192,
+          "hits": 678,
+          "triples": 412,
+          "leaps": 1943,
+          "changed_count": 0,
+          "changed": 0,
+          "stale": 0,
+          "equal": 0,
+          "omitted": 13626,
+          "probes": 0,
+          "actions": 14723,
+          "mean_airborne_delay": 12.68229,
+          "mean_through_delay": 17.13021,
+          "mean_ticks": 147.71875
+        },
+        "on": {
+          "trials": 192,
+          "miss": 192,
+          "airborne_count": 192,
+          "through_count": 192,
+          "alarm_count": 173,
+          "early_alarm": 0,
+          "back_count": 99,
+          "contacts": 44,
+          "contact_ticks": 182,
+          "finish_count": 183,
+          "gates": 573,
+          "blocked": 257,
+          "hits": 155,
+          "triples": 418,
+          "leaps": 1875,
+          "changed_count": 173,
+          "changed": 449,
+          "stale": 0,
+          "equal": 0,
+          "omitted": 13058,
+          "probes": 1401,
+          "actions": 14120,
+          "mean_airborne_delay": 6.88021,
+          "mean_through_delay": 10.88542,
+          "mean_ticks": 141.57812
+        },
+        "difference": {
+          "contact_ticks": [
+            -5.401042,
+            -4.875,
+            -4.390625
+          ],
+          "airborne_delay": [
+            -6.466797,
+            -5.802083,
+            -5.158203
+          ],
+          "through_delay": [
+            -7.380208,
+            -6.244792,
+            -5.184245
+          ],
+          "finish_count": [
+            0.026042,
+            0.072917,
+            0.125
+          ],
+          "ticks": [
+            -7.104167,
+            -6.140625,
+            -5.207031
+          ],
+          "blocked": [
+            -5.416667,
+            -4.869792,
+            -4.361328
+          ]
+        },
+        "paired": {
+          "different_commands": 172,
+          "different_losses": 0,
+          "finish_gained": 17,
+          "finish_lost": 3,
+          "blocked_less": 170,
+          "blocked_more": 2
+        }
+      },
+      "combined": {
+        "off": {
+          "trials": 384,
+          "miss": 384,
+          "airborne_count": 384,
+          "through_count": 384,
+          "alarm_count": 0,
+          "early_alarm": 0,
+          "back_count": 0,
+          "contacts": 384,
+          "contact_ticks": 2236,
+          "finish_count": 338,
+          "gates": 1138,
+          "blocked": 2384,
+          "hits": 1356,
+          "triples": 824,
+          "leaps": 3886,
+          "changed_count": 0,
+          "changed": 0,
+          "stale": 0,
+          "equal": 0,
+          "omitted": 27252,
+          "probes": 0,
+          "actions": 29446,
+          "mean_airborne_delay": 12.68229,
+          "mean_through_delay": 17.13021,
+          "mean_ticks": 147.71875
+        },
+        "on": {
+          "trials": 384,
+          "miss": 384,
+          "airborne_count": 384,
+          "through_count": 384,
+          "alarm_count": 346,
+          "early_alarm": 0,
+          "back_count": 99,
+          "contacts": 81,
+          "contact_ticks": 336,
+          "finish_count": 371,
+          "gates": 1147,
+          "blocked": 490,
+          "hits": 294,
+          "triples": 858,
+          "leaps": 3718,
+          "changed_count": 346,
+          "changed": 622,
+          "stale": 0,
+          "equal": 0,
+          "omitted": 25748,
+          "probes": 2802,
+          "actions": 27863,
+          "mean_airborne_delay": 5.01302,
+          "mean_through_delay": 8.79948,
+          "mean_ticks": 139.63281
+        },
+        "difference": {
+          "contact_ticks": [
+            -5.460938,
+            -4.947917,
+            -4.481771
+          ],
+          "airborne_delay": [
+            -8.19694,
+            -7.669271,
+            -7.140625
+          ],
+          "through_delay": [
+            -9.361003,
+            -8.330729,
+            -7.408854
+          ],
+          "finish_count": [
+            0.041667,
+            0.085938,
+            0.137044
+          ],
+          "ticks": [
+            -8.934896,
+            -8.085938,
+            -7.263021
+          ],
+          "blocked": [
+            -5.467773,
+            -4.932292,
+            -4.440104
+          ]
+        },
+        "paired": {
+          "different_commands": 345,
+          "different_losses": 0,
+          "finish_gained": 36,
+          "finish_lost": 3,
+          "blocked_less": 343,
+          "blocked_more": 2
+        }
+      },
+      "by_layout": {
+        "ordinary": {
+          "off": {
+            "trials": 192,
+            "miss": 192,
+            "airborne_count": 192,
+            "through_count": 192,
+            "alarm_count": 0,
+            "early_alarm": 0,
+            "back_count": 0,
+            "contacts": 192,
+            "contact_ticks": 1154,
+            "finish_count": 176,
+            "gates": 572,
+            "blocked": 1224,
+            "hits": 694,
+            "triples": 392,
+            "leaps": 1924,
+            "changed_count": 0,
+            "changed": 0,
+            "stale": 0,
+            "equal": 0,
+            "omitted": 13540,
+            "probes": 0,
+            "actions": 14642,
+            "mean_airborne_delay": 12.92708,
+            "mean_through_delay": 17.51042,
+            "mean_ticks": 146.84375
+          },
+          "on": {
+            "trials": 192,
+            "miss": 192,
+            "airborne_count": 192,
+            "through_count": 192,
+            "alarm_count": 170,
+            "early_alarm": 0,
+            "back_count": 54,
+            "contacts": 43,
+            "contact_ticks": 179,
+            "finish_count": 189,
+            "gates": 576,
+            "blocked": 244,
+            "hits": 143,
+            "triples": 403,
+            "leaps": 1843,
+            "changed_count": 170,
+            "changed": 323,
+            "stale": 0,
+            "equal": 0,
+            "omitted": 12791,
+            "probes": 1380,
+            "actions": 13845,
+            "mean_airborne_delay": 5.41146,
+            "mean_through_delay": 9.19271,
+            "mean_ticks": 138.72917
+          }
+        },
+        "wide": {
+          "off": {
+            "trials": 192,
+            "miss": 192,
+            "airborne_count": 192,
+            "through_count": 192,
+            "alarm_count": 0,
+            "early_alarm": 0,
+            "back_count": 0,
+            "contacts": 192,
+            "contact_ticks": 1082,
+            "finish_count": 162,
+            "gates": 566,
+            "blocked": 1160,
+            "hits": 662,
+            "triples": 432,
+            "leaps": 1962,
+            "changed_count": 0,
+            "changed": 0,
+            "stale": 0,
+            "equal": 0,
+            "omitted": 13712,
+            "probes": 0,
+            "actions": 14804,
+            "mean_airborne_delay": 12.4375,
+            "mean_through_delay": 16.75,
+            "mean_ticks": 148.59375
+          },
+          "on": {
+            "trials": 192,
+            "miss": 192,
+            "airborne_count": 192,
+            "through_count": 192,
+            "alarm_count": 176,
+            "early_alarm": 0,
+            "back_count": 45,
+            "contacts": 38,
+            "contact_ticks": 157,
+            "finish_count": 182,
+            "gates": 571,
+            "blocked": 246,
+            "hits": 151,
+            "triples": 455,
+            "leaps": 1875,
+            "changed_count": 176,
+            "changed": 299,
+            "stale": 0,
+            "equal": 0,
+            "omitted": 12957,
+            "probes": 1422,
+            "actions": 14018,
+            "mean_airborne_delay": 4.61458,
+            "mean_through_delay": 8.40625,
+            "mean_ticks": 140.53646
+          }
+        }
+      },
+      "ms": {
+        "baseline": {
+          "n": 29446,
+          "p50_p95_p99_max_ms": [
+            0.037607,
+            0.063436,
+            0.223819,
+            54.505056
+          ],
+          "gt50": 1
+        },
+        "enabled": {
+          "n": 27863,
+          "p50_p95_p99_max_ms": [
+            0.038428,
+            0.210386,
+            0.527742,
+            43.074143
+          ],
+          "gt50": 0
+        },
+        "visual_check": {
+          "n": 2802,
+          "p50_p95_p99_max_ms": [
+            0.201744,
+            0.325716,
+            1.353109,
+            5.958975
+          ],
+          "gt50": 0
+        }
+      }
+    },
+    "Quarter": {
+      "Off": {
+        "off": {
+          "trials": 192,
+          "miss": 0,
+          "airborne_count": 0,
+          "through_count": 0,
+          "alarm_count": 0,
+          "early_alarm": 0,
+          "back_count": 0,
+          "contacts": 0,
+          "contact_ticks": 0,
+          "finish_count": 0,
+          "gates": 379,
+          "blocked": 248,
+          "hits": 240,
+          "triples": 806,
+          "leaps": 2496,
+          "changed_count": 0,
+          "changed": 0,
+          "stale": 0,
+          "equal": 22846,
+          "omitted": 0,
+          "probes": 0,
+          "actions": 7679,
+          "mean_airborne_delay": null,
+          "mean_through_delay": null,
+          "mean_ticks": 159.98438
+        },
+        "on": {
+          "trials": 192,
+          "miss": 0,
+          "airborne_count": 0,
+          "through_count": 0,
+          "alarm_count": 0,
+          "early_alarm": 0,
+          "back_count": 0,
+          "contacts": 0,
+          "contact_ticks": 0,
+          "finish_count": 0,
+          "gates": 379,
+          "blocked": 248,
+          "hits": 240,
+          "triples": 806,
+          "leaps": 2496,
+          "changed_count": 0,
+          "changed": 0,
+          "stale": 0,
+          "equal": 22846,
+          "omitted": 0,
+          "probes": 0,
+          "actions": 7679,
+          "mean_airborne_delay": null,
+          "mean_through_delay": null,
+          "mean_ticks": 159.98438
+        },
+        "difference": {
+          "contact_ticks": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "airborne_delay": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "through_delay": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "finish_count": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ticks": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "blocked": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "paired": {
+          "different_commands": 0,
+          "different_losses": 0,
+          "finish_gained": 0,
+          "finish_lost": 0,
+          "blocked_less": 0,
+          "blocked_more": 0
+        }
+      },
+      "Before": {
+        "off": {
+          "trials": 192,
+          "miss": 128,
+          "airborne_count": 127,
+          "through_count": 127,
+          "alarm_count": 0,
+          "early_alarm": 0,
+          "back_count": 0,
+          "contacts": 66,
+          "contact_ticks": 112,
+          "finish_count": 0,
+          "gates": 378,
+          "blocked": 258,
+          "hits": 248,
+          "triples": 781,
+          "leaps": 2365,
+          "changed_count": 0,
+          "changed": 0,
+          "stale": 0,
+          "equal": 22819,
+          "omitted": 0,
+          "probes": 0,
+          "actions": 7670,
+          "mean_airborne_delay": 11.96875,
+          "mean_through_delay": 16.53125,
+          "mean_ticks": 159.79688
+        },
+        "on": {
+          "trials": 192,
+          "miss": 128,
+          "airborne_count": 127,
+          "through_count": 127,
+          "alarm_count": 0,
+          "early_alarm": 0,
+          "back_count": 0,
+          "contacts": 66,
+          "contact_ticks": 112,
+          "finish_count": 0,
+          "gates": 378,
+          "blocked": 258,
+          "hits": 248,
+          "triples": 781,
+          "leaps": 2365,
+          "changed_count": 0,
+          "changed": 0,
+          "stale": 0,
+          "equal": 22819,
+          "omitted": 0,
+          "probes": 0,
+          "actions": 7670,
+          "mean_airborne_delay": 11.96875,
+          "mean_through_delay": 16.53125,
+          "mean_ticks": 159.79688
+        },
+        "difference": {
+          "contact_ticks": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "airborne_delay": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "through_delay": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "finish_count": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ticks": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "blocked": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "paired": {
+          "different_commands": 0,
+          "different_losses": 0,
+          "finish_gained": 0,
+          "finish_lost": 0,
+          "blocked_less": 0,
+          "blocked_more": 0
+        }
+      },
+      "After": {
+        "off": {
+          "trials": 192,
+          "miss": 128,
+          "airborne_count": 127,
+          "through_count": 127,
+          "alarm_count": 0,
+          "early_alarm": 0,
+          "back_count": 0,
+          "contacts": 66,
+          "contact_ticks": 112,
+          "finish_count": 0,
+          "gates": 378,
+          "blocked": 258,
+          "hits": 248,
+          "triples": 781,
+          "leaps": 2365,
+          "changed_count": 0,
+          "changed": 0,
+          "stale": 0,
+          "equal": 22819,
+          "omitted": 0,
+          "probes": 0,
+          "actions": 7670,
+          "mean_airborne_delay": 11.96875,
+          "mean_through_delay": 16.53125,
+          "mean_ticks": 159.79688
+        },
+        "on": {
+          "trials": 192,
+          "miss": 128,
+          "airborne_count": 127,
+          "through_count": 127,
+          "alarm_count": 0,
+          "early_alarm": 0,
+          "back_count": 0,
+          "contacts": 66,
+          "contact_ticks": 112,
+          "finish_count": 0,
+          "gates": 378,
+          "blocked": 258,
+          "hits": 248,
+          "triples": 781,
+          "leaps": 2365,
+          "changed_count": 0,
+          "changed": 0,
+          "stale": 0,
+          "equal": 22819,
+          "omitted": 0,
+          "probes": 0,
+          "actions": 7670,
+          "mean_airborne_delay": 11.96875,
+          "mean_through_delay": 16.53125,
+          "mean_ticks": 159.79688
+        },
+        "difference": {
+          "contact_ticks": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "airborne_delay": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "through_delay": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "finish_count": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ticks": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "blocked": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "paired": {
+          "different_commands": 0,
+          "different_losses": 0,
+          "finish_gained": 0,
+          "finish_lost": 0,
+          "blocked_less": 0,
+          "blocked_more": 0
+        }
+      },
+      "combined": {
+        "off": {
+          "trials": 384,
+          "miss": 256,
+          "airborne_count": 254,
+          "through_count": 254,
+          "alarm_count": 0,
+          "early_alarm": 0,
+          "back_count": 0,
+          "contacts": 132,
+          "contact_ticks": 224,
+          "finish_count": 0,
+          "gates": 756,
+          "blocked": 516,
+          "hits": 496,
+          "triples": 1562,
+          "leaps": 4730,
+          "changed_count": 0,
+          "changed": 0,
+          "stale": 0,
+          "equal": 45638,
+          "omitted": 0,
+          "probes": 0,
+          "actions": 15340,
+          "mean_airborne_delay": 11.96875,
+          "mean_through_delay": 16.53125,
+          "mean_ticks": 159.79688
+        },
+        "on": {
+          "trials": 384,
+          "miss": 256,
+          "airborne_count": 254,
+          "through_count": 254,
+          "alarm_count": 0,
+          "early_alarm": 0,
+          "back_count": 0,
+          "contacts": 132,
+          "contact_ticks": 224,
+          "finish_count": 0,
+          "gates": 756,
+          "blocked": 516,
+          "hits": 496,
+          "triples": 1562,
+          "leaps": 4730,
+          "changed_count": 0,
+          "changed": 0,
+          "stale": 0,
+          "equal": 45638,
+          "omitted": 0,
+          "probes": 0,
+          "actions": 15340,
+          "mean_airborne_delay": 11.96875,
+          "mean_through_delay": 16.53125,
+          "mean_ticks": 159.79688
+        },
+        "difference": {
+          "contact_ticks": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "airborne_delay": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "through_delay": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "finish_count": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ticks": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "blocked": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "paired": {
+          "different_commands": 0,
+          "different_losses": 0,
+          "finish_gained": 0,
+          "finish_lost": 0,
+          "blocked_less": 0,
+          "blocked_more": 0
+        }
+      },
+      "by_layout": {
+        "ordinary": {
+          "off": {
+            "trials": 192,
+            "miss": 128,
+            "airborne_count": 128,
+            "through_count": 128,
+            "alarm_count": 0,
+            "early_alarm": 0,
+            "back_count": 0,
+            "contacts": 54,
+            "contact_ticks": 90,
+            "finish_count": 0,
+            "gates": 382,
+            "blocked": 228,
+            "hits": 216,
+            "triples": 750,
+            "leaps": 2368,
+            "changed_count": 0,
+            "changed": 0,
+            "stale": 0,
+            "equal": 22848,
+            "omitted": 0,
+            "probes": 0,
+            "actions": 7680,
+            "mean_airborne_delay": 12.0,
+            "mean_through_delay": 16.45312,
+            "mean_ticks": 160.0
+          },
+          "on": {
+            "trials": 192,
+            "miss": 128,
+            "airborne_count": 128,
+            "through_count": 128,
+            "alarm_count": 0,
+            "early_alarm": 0,
+            "back_count": 0,
+            "contacts": 54,
+            "contact_ticks": 90,
+            "finish_count": 0,
+            "gates": 382,
+            "blocked": 228,
+            "hits": 216,
+            "triples": 750,
+            "leaps": 2368,
+            "changed_count": 0,
+            "changed": 0,
+            "stale": 0,
+            "equal": 22848,
+            "omitted": 0,
+            "probes": 0,
+            "actions": 7680,
+            "mean_airborne_delay": 12.0,
+            "mean_through_delay": 16.45312,
+            "mean_ticks": 160.0
+          }
+        },
+        "wide": {
+          "off": {
+            "trials": 192,
+            "miss": 128,
+            "airborne_count": 126,
+            "through_count": 126,
+            "alarm_count": 0,
+            "early_alarm": 0,
+            "back_count": 0,
+            "contacts": 78,
+            "contact_ticks": 134,
+            "finish_count": 0,
+            "gates": 374,
+            "blocked": 288,
+            "hits": 280,
+            "triples": 812,
+            "leaps": 2362,
+            "changed_count": 0,
+            "changed": 0,
+            "stale": 0,
+            "equal": 22790,
+            "omitted": 0,
+            "probes": 0,
+            "actions": 7660,
+            "mean_airborne_delay": 11.9375,
+            "mean_through_delay": 16.60938,
+            "mean_ticks": 159.59375
+          },
+          "on": {
+            "trials": 192,
+            "miss": 128,
+            "airborne_count": 126,
+            "through_count": 126,
+            "alarm_count": 0,
+            "early_alarm": 0,
+            "back_count": 0,
+            "contacts": 78,
+            "contact_ticks": 134,
+            "finish_count": 0,
+            "gates": 374,
+            "blocked": 288,
+            "hits": 280,
+            "triples": 812,
+            "leaps": 2362,
+            "changed_count": 0,
+            "changed": 0,
+            "stale": 0,
+            "equal": 22790,
+            "omitted": 0,
+            "probes": 0,
+            "actions": 7660,
+            "mean_airborne_delay": 11.9375,
+            "mean_through_delay": 16.60938,
+            "mean_ticks": 159.59375
+          }
+        }
+      },
+      "ms": {
+        "baseline": {
+          "n": 15340,
+          "p50_p95_p99_max_ms": [
+            0.037452,
+            0.06473,
+            0.227007,
+            42.78797
+          ],
+          "gt50": 0
+        },
+        "enabled": {
+          "n": 15340,
+          "p50_p95_p99_max_ms": [
+            0.037386,
+            0.06499,
+            0.327254,
+            8.240311
+          ],
+          "gt50": 0
+        },
+        "visual_check": {
+          "n": 0
+        }
+      }
+    }
+  },
+  "checks": {
+    "stale": true,
+    "complete": false,
+    "armed": true,
+    "no_loss_in_controls": true,
+    "Full_passive": true,
+    "Full_exposures": true,
+    "Full_safety": true,
+    "Half_passive": true,
+    "Half_exposures": true,
+    "Half_primary": true,
+    "Mixed_passive": true,
+    "Mixed_exposures": true,
+    "Mixed_primary": true,
+    "Drop_passive": true,
+    "Drop_exposures": true,
+    "Drop_primary": true,
+    "Quarter_passive": true,
+    "Quarter_exposures": true,
+    "Quarter_equal": true
+  },
+  "passed": false
+}

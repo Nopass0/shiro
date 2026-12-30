@@ -4,7 +4,7 @@
 mod api;
 #[path = "canvas.rs"]
 mod canvas;
-use crate::trial::{Config, Driver, Rate, Status, Trial, TICKS};
+use crate::trial::{Config, Driver, Exercise, Loss, Rate, Status, Trial, TICKS};
 use crate::world::{BACK, FWD, JUMP, LEFT, RIGHT, RUN};
 use api::*;
 use canvas::*;
@@ -12,7 +12,7 @@ use std::cell::RefCell;
 use std::io;
 use std::ptr::null;
 use std::time::{Duration, Instant};
-const TITLE: &str = "Ши́ро  ·  Ворота 2";
+const TITLE: &str = "Ши́ро  ·  Ворота 3";
 const TICK: Duration = Duration::from_millis(50);
 #[path = "clock.rs"]
 mod clock;
@@ -39,6 +39,9 @@ enum Command {
     Motion(Driver),
     Stream(Rate),
     Rolling,
+    Loss,
+    Gate,
+    Verify,
 }
 #[derive(Clone, Copy)]
 struct Button {
@@ -114,6 +117,9 @@ fn controls() -> Vec<Button> {
             "Переменная",
         ),
         b(1104, 680, 149, 44, Command::Stream(Rate::Drop), "Пропуски"),
+        b(26, 736, 220, 42, Command::Loss, ""),
+        b(256, 736, 140, 42, Command::Gate, ""),
+        b(406, 736, 245, 42, Command::Verify, ""),
     ]
 }
 fn point(rect: Rect, key: isize) -> (i32, i32) {
@@ -159,12 +165,13 @@ struct Window {
     rolling: bool,
     running: bool,
     due: Instant,
-    last_result: Option<(Config, Status, u16, usize)>,
+    exercise: Exercise,
+    last_result: Option<(Config, Exercise, Status, u16, usize)>,
     tests: Option<Diagnostics>,
 }
 
 impl Window {
-    fn new(test: bool, scheduler: &'static str) -> io::Result<Self> {
+    fn new(test: bool, recovery: bool, scheduler: &'static str) -> io::Result<Self> {
         let mut trial = Trial::new(Config::default());
         if !test {
             // Fresh exercise at startup. A typed card number always reproduces the same map.
@@ -187,9 +194,10 @@ impl Window {
             rolling: false,
             running: false,
             due: Instant::now(),
+            exercise: Exercise::default(),
             last_result: None,
             tests: if test {
-                Some(Diagnostics::new(scheduler)?)
+                Some(Diagnostics::new(scheduler, recovery)?)
             } else {
                 None
             },
@@ -199,6 +207,7 @@ impl Window {
         if self.trial.tick > 0 && self.trial.status != Status::Running {
             self.last_result = Some((
                 self.trial.cfg,
+                self.trial.exercise,
                 self.trial.status,
                 self.trial.tick,
                 self.trial.world.gate,
@@ -206,6 +215,7 @@ impl Window {
         }
         self.trial.cancel();
         self.trial = Trial::new(cfg);
+        self.trial.configure(self.exercise);
         self.rolling = cfg.rolling;
         self.entry = None;
         self.running = false;
@@ -275,6 +285,24 @@ impl Window {
                 cfg.rolling = !cfg.rolling;
                 self.reset(cfg);
             }
+            Command::Gate | Command::Loss | Command::Verify => {
+                if cfg.mode != Driver::Stride {
+                    return;
+                }
+                let e = &mut self.exercise;
+                if c == Command::Loss {
+                    e.loss = match e.loss {
+                        Loss::Off => Loss::Before,
+                        Loss::Before => Loss::After,
+                        Loss::After => Loss::Off,
+                    };
+                } else if c == Command::Gate {
+                    e.gate = (e.gate + 1) % 3;
+                } else {
+                    e.verify = !e.verify;
+                }
+                self.reset(cfg);
+            }
             Command::Motion(m) => {
                 if cfg.mode != m {
                     cfg.mode = m;
@@ -328,6 +356,9 @@ impl Window {
             66 => Command::Motion(Driver::Gates),
             67 => Command::Motion(Driver::Periodic),
             68 => Command::Motion(Driver::Stride),
+            88 => Command::Loss,
+            71 => Command::Gate,
+            86 => Command::Verify,
             _ => return,
         };
         self.control(command);
@@ -352,11 +383,28 @@ impl Window {
             Command::Stream(freq) => r.cfg.rate == freq,
             Command::Number => self.entry.is_some(),
             Command::Freeze => r.frozen(),
+            Command::Loss => r.exercise.loss != Loss::Off,
+            Command::Verify => r.exercise.verify,
             _ => false,
         };
-        let disabled = b.cmd == Command::Freeze && (r.tick == 0 || r.status != Status::Running);
+        let disabled = (b.cmd == Command::Freeze && (r.tick == 0 || r.status != Status::Running))
+            || (r.cfg.mode != Driver::Stride
+                && matches!(b.cmd, Command::Loss | Command::Gate | Command::Verify));
         let label = match b.cmd {
             Command::Run => run.to_string(),
+            Command::Gate => format!("Ворота {}", r.exercise.gate + 1),
+            Command::Loss => match r.exercise.loss {
+                Loss::Off => "Сбой выключен",
+                Loss::Before => "Сбой до фильтра",
+                Loss::After => "Сбой после фильтра",
+            }
+            .to_string(),
+            Command::Verify => if r.exercise.verify {
+                "Проверка включена"
+            } else {
+                "Проверка выключена"
+            }
+            .to_string(),
             Command::Number => self
                 .entry
                 .as_ref()
@@ -375,7 +423,7 @@ impl Window {
             (
                 if b.cmd == Command::Run {
                     MINT
-                } else if b.cmd == Command::Freeze {
+                } else if matches!(b.cmd, Command::Freeze | Command::Loss) {
                     AMBER
                 } else {
                     BLUE
@@ -452,7 +500,7 @@ impl Window {
         let r = &self.trial;
         let p = &mut self.paint;
         p.rect(0, 0, W, H, DARK, 0);
-        p.text(25, 45, 301, 29, true, WHITE, 0, "Ши́ро  /  Ворота 2");
+        p.text(25, 45, 301, 29, true, WHITE, 0, "Ши́ро  /  Ворота 3");
         p.text(
             337,
             45,
@@ -501,6 +549,9 @@ impl Window {
                 ),
                 Status::Interrupted if r.frozen() => {
                     format!("Стоп-кадр. Управление отключено на такте {}.", r.stop)
+                }
+                Status::Interrupted if r.picture.chunks_exact(3).all(|p| p == &r.picture[..3]) => {
+                    "Одноцветный кадр. Ввод отключён.".to_string()
                 }
                 Status::Interrupted => "Изображение не обновляется. Ввод отключён.".to_string(),
                 _ => format!(
@@ -629,32 +680,108 @@ impl Window {
             0,
             "ОБНОВЛЕНИЕ КАРТИНКИ   /   КАДРОВ В СЕКУНДУ",
         );
-        let hint = if self.entry.is_some() {
-            "Введи номер от 1 до 99999 и нажми Enter. Начиная с 90000 меняется угол обзора."
-        } else if r.frozen() {
-            "Стоп-кадр удерживает последний снимок. Пробу нужно запускать заново."
+        let e = r.evidence;
+        let m = e.monitor;
+        let active = r.cfg.mode == Driver::Stride;
+        let (hint, ink) = if self.entry.is_some() {
+            ("Введи карту 1–99999 и нажми Enter.".to_string(), WHITE)
+        } else if r.status == Status::Interrupted || r.frozen() {
+            (
+                "Ввод отключён. Для новой пробы нажми пробел.".to_string(),
+                CORAL,
+            )
+        } else if !active {
+            (
+                "Проверка прыжка доступна в «Упреждении».".to_string(),
+                MUTED,
+            )
         } else if r.cfg.rate == Rate::Quarter {
-            "При 5 кадрах/с все ворота за 8 секунд недостижимы. Сравни, сколько препятствий удастся пройти."
-        } else if r.cfg.mode == Driver::Periodic {
-            "Таймер ведёт прямо и запрашивает прыжок каждые 12 новых кадров. Модель в этом режиме выключена."
-        } else if r.cfg.mode == Driver::Stride && r.cfg.rate == Rate::Full {
-            "На 20 кадрах/с работает базовая сеть. Выбери 10 или «Переменная», чтобы увидеть работу второй сети."
-        } else if r.cfg.mode == Driver::Stride {
-            "Вторая сеть учитывает паузы между снимками, когда выбирает поворот и момент прыжка."
-        } else if r.tick == 0 {
-            "Запусти пробу. Ши́ро сама решает, куда повернуть и когда прыгнуть. Проверь ту же карту на 10 кадрах/с."
-        } else {
-            "Чтобы сравнить попытки, выбери другую частоту или способ управления и снова нажми «Старт»."
-        };
-        p.text(26, 756, 1228, 20, false, WHITE, 0, hint);
-        let footer = self
-            .last_result
-            .filter(|(cfg, ..)| cfg.seed == r.cfg.seed && cfg.rolling == r.cfg.rolling)
-            .map(|(cfg, st, t, g)| {
+            (
+                "При 5 кадрах/с проверка не сработает. Сравни ворота.".to_string(),
+                AMBER,
+            )
+        } else if e.lost > 0 {
+            let mut parts = vec![format!("Сбой {}", e.lost)];
+            if m.alarm > 0 {
+                parts.push(format!("сигнал {}", m.alarm));
+            }
+            if m.backing > 0 {
+                parts.push(format!("назад ×{}", m.backing));
+            }
+            if e.airborne > 0 {
+                parts.push(format!("взлёт {}", e.airborne));
+            }
+            if e.through > 0 {
+                parts.push(format!("цель {}", e.through));
+            }
+            (
+                parts.join("  ·  "),
+                if e.through > 0 { MINT } else { AMBER },
+            )
+        } else if r.exercise.loss != Loss::Off {
+            if r.status != Status::Running {
+                ("Прыжка у выбранных ворот не было.".to_string(), MUTED)
+            } else {
+                (
+                    format!("Пропадёт один прыжок у ворот №{}.", r.exercise.gate + 1),
+                    AMBER,
+                )
+            }
+        } else if r.exercise.verify {
+            (
                 format!(
-                    "Предыдущая проба  ·  {}  ·  {}  ·  {}  ·  ворот — {}  ·  {}",
+                    "Проверено по кадрам — {}. Сигналов — {}.",
+                    m.probes,
+                    u8::from(m.alarm > 0)
+                ),
+                MINT,
+            )
+        } else {
+            (
+                "Включи сбой и сравни прыжки с проверкой и без.".to_string(),
+                WHITE,
+            )
+        };
+        p.text(683, 756, 570, 18, false, ink, 0, &hint);
+
+        if active
+            && e.lost > 0
+            && r.status == Status::Running
+            && !r.frozen()
+            && (e.through == 0 || r.tick <= e.through + 7)
+        {
+            let (msg, tint) = if e.through > 0 {
+                ("Ворота пройдены", MINT)
+            } else if e.airborne > 0 {
+                ("Отрыв от земли", MINT)
+            } else if r.action.keys & BACK != 0 {
+                ("Шаг назад для разбега", BLUE)
+            } else if e.blocked > 0 {
+                ("Касание планки", CORAL)
+            } else if m.backing > 0 {
+                ("Подготовка к прыжку", AMBER)
+            } else if m.alarm > 0 {
+                ("Сеть заметила сбой", AMBER)
+            } else {
+                ("Прыжок потерян", CORAL)
+            };
+            p.rect(247, 103, 385, 37, DARK, 14);
+            p.text(247, 121, 385, 19, true, tint, CENTER, msg);
+        }
+        let footer =
+            self.last_result
+                .filter(|(cfg, ..)| cfg.seed == r.cfg.seed && cfg.rolling == r.cfg.rolling)
+                .map(|(cfg, ex, st, t, g)| {
+                    let attempt = match ex.loss {
+                        Loss::Off => "без сбоя".to_string(),
+                        Loss::Before => format!("сбой до фильтра, №{}", ex.gate + 1),
+                        Loss::After => format!("сбой после фильтра, №{}", ex.gate + 1),
+                    };
+                    format!(
+                    "Прошлая проба  ·  {}  ·  {}  ·  {attempt}  ·  {}  ·  {}  ·  ворот — {}  ·  {}",
                     cfg.mode.label(),
                     cfg.rate.label(),
+                    if ex.verify { "с проверкой" } else { "без проверки" },
                     if st == Status::Finished {
                         "финиш"
                     } else if st == Status::Timeout {
@@ -665,7 +792,7 @@ impl Window {
                     g,
                     time(t)
                 )
-            });
+                });
         p.text(26,796,1227,17,false,MUTED,0,footer.as_deref().unwrap_or("Пробел — запуск и пауза     •     Стрелка вправо — один такт     •     F — стоп-кадр     •     Esc — сброс     •     M — номер карты"));
         self.map();
         for i in 0..self.buttons.len() {
@@ -831,11 +958,12 @@ unsafe extern "system" fn dispatch(wnd: Handle, msg: u32, key: Wparam, param: Lp
 
 pub fn run() -> io::Result<()> {
     let mut args = std::env::args_os().skip(1);
-    let (test, legacy) = match args.next() {
-        None => (false, false),
-        Some(arg) if arg == "--self-test" => (true, false),
-        Some(arg) if arg == "--test-classic" => (true, true),
-        _ => return Err(io::Error::other("Expected --self-test or no arguments")),
+    let (test, legacy, recovery) = match args.next() {
+        None => (false, false, false),
+        Some(arg) if arg == "--self-test" => (true, false, false),
+        Some(arg) if arg == "--test-classic" => (true, true, false),
+        Some(arg) if arg == "--test-recovery" => (true, false, true),
+        _ => return Err(io::Error::other("Unknown test option")),
     };
     if args.next().is_some() {
         return Err(io::Error::other("Unexpected arguments"));
@@ -844,7 +972,7 @@ pub fn run() -> io::Result<()> {
     unsafe {
         SetProcessDPIAware();
         let instance = GetModuleHandleW(null());
-        let class = wide("Shiro.Gates.Course.V2");
+        let class = wide("Shiro.Gates.Course.V3");
         let icon = LoadIconW(instance, 1 as *const u16);
         let spec = Class {
             style: 3,
@@ -885,7 +1013,7 @@ pub fn run() -> io::Result<()> {
         AdjustWindowRect(&mut rect, style, 0);
         let w = rect.right - rect.left;
         let h = rect.bottom - rect.top;
-        let data = Box::new(RefCell::new(Window::new(test, timer.name())?));
+        let data = Box::new(RefCell::new(Window::new(test, recovery, timer.name())?));
         data.borrow_mut().render();
         let hwnd = CreateWindowExW(
             0,

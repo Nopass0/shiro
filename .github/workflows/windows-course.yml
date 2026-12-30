@@ -14,6 +14,10 @@ on:
         description: Compare the waitable timer and previous fixed interval on the same host
         type: boolean
         default: true
+      recovery:
+        description: Check a lost-jump response, two-stage retry and cancellation in the native window
+        type: boolean
+        default: false
       replay:
         description: Also verify 2,880 baseline and 2,880 Stride trajectories against Java
         type: boolean
@@ -111,6 +115,58 @@ jobs:
           }
           Copy-Item -LiteralPath "$root\course-check\summary.json" -Destination "$root\course\summary.json"
           Get-Content -LiteralPath "$root\course\summary.json"
+      - name: Verify visual recovery and a pending correction interrupted by a frozen frame
+        if: ${{ inputs.recovery }}
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $root = (Resolve-Path staging).Path
+          $trial = "$root\verify"
+          New-Item -Type Directory -Path $trial | Out-Null
+          $proc = Start-Process -FilePath "$root\ShiroGates.exe" -ArgumentList '--test-recovery' -WorkingDirectory $trial -PassThru
+          if (!$proc.WaitForExit(150000)) {
+            $proc.Kill()
+            throw 'Visual verifier test timed out'
+          }
+          Add-Type -AssemblyName System.Drawing
+          foreach ($label in 'barrier','lost','caught','plain','recovered','late','back','retry','cleared','cancelled','omitted') {
+            $source = "$trial\course-check\$label.bmp"
+            if (!(Test-Path -LiteralPath $source -PathType Leaf)) {
+              if ($proc.ExitCode -eq 0) { throw "Missing verifier canvas $label" }
+              continue
+            }
+            $bitmap = [System.Drawing.Bitmap]::new($source)
+            try {
+              if ($bitmap.Width -ne 1280 -or $bitmap.Height -ne 824) { throw "Invalid verifier canvas $label" }
+              $bitmap.Save("$root\course\$label.png", [System.Drawing.Imaging.ImageFormat]::Png)
+            } finally { $bitmap.Dispose() }
+          }
+          if ($proc.ExitCode -ne 0) {
+            if (Test-Path -LiteralPath "$trial\course-check\error.txt") { Get-Content -LiteralPath "$trial\course-check\error.txt" }
+            throw "Verifier check returned $($proc.ExitCode)"
+          }
+          Copy-Item -LiteralPath "$trial\course-check\summary.json" -Destination "$root\course\recovery.json"
+          $report = Get-Content -LiteralPath "$root\course\recovery.json" -Raw | ConvertFrom-Json
+          Get-Content -LiteralPath "$root\course\recovery.json"
+          if ($report.seed -ne 48332 -or $report.trials.Count -ne 7 -or $report.ms.simulation_step.n -ne 908) {
+            throw 'Missing visual verification trials'
+          }
+          if ($report.idle.timer_polls -ne 0 -or $report.active.timer_polls -ne 908 -or $report.scheduler -notmatch '^waitable_') {
+            throw 'Unexpected activity during visual verification'
+          }
+          foreach ($t in $report.trials) {
+            if ($t.driver -ne 'Stride' -or $t.stale -ne 0 -or $t.lost -lt 1) { throw 'Invalid visual correction trial' }
+          }
+          $before, $fixed, $late, $half, $back, $stop, $drop = $report.trials
+          if ($before.airborne -ne 48 -or $before.finish -ne 147 -or $fixed.airborne -ne 39 -or $fixed.finish -ne 137 -or $fixed.hits -ne 0) {
+            throw 'Early loss recovery mismatch'
+          }
+          if ($late.finish -ne 154 -or $half.hits -ne 3 -or $back.hits -ne 0 -or $back.back_steps -ne 2 -or $back.airborne -ne 45) {
+            throw 'Late loss recovery mismatch'
+          }
+          if ($stop.stop -ne 43 -or $stop.retry -ne 0 -or $stop.airborne -ne 0 -or $drop.rate -ne 'Drop' -or $drop.finish -ne 136) {
+            throw 'Missing-image guard mismatch'
+          }
       - name: Compare against the original periodic WM_TIMER loop
         if: ${{ inputs.compare_timers }}
         shell: pwsh
@@ -153,6 +209,18 @@ jobs:
             staging/course/runner.json
             staging/course/summary.json
             staging/course/classic.json
+            staging/course/recovery.json
+            staging/course/barrier.png
+            staging/course/lost.png
+            staging/course/caught.png
+            staging/course/plain.png
+            staging/course/recovered.png
+            staging/course/late.png
+            staging/course/back.png
+            staging/course/retry.png
+            staging/course/cleared.png
+            staging/course/cancelled.png
+            staging/course/omitted.png
             staging/course/parity.json
             staging/course/stride-parity.json
             staging/course/ready.png
