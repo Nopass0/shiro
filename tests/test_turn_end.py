@@ -207,3 +207,20 @@ def test_sweep_prioritizes_no_wrong_speculations_over_speed():
     result = score([pos, dict(pos, base=None)], cfg, 28)
     assert result["hits"] == 2 and result["within450"] == 2
     assert result["saved_total"] == 282
+
+
+def test_waits_two_real_packets_and_rejects_return_of_speech():
+    for continued in (False, True):
+        f = front()
+        ep = Endpoint()
+        assert not list(feed(f, ep, end=8))
+        assert ep.candidate == 7
+        results = []
+        for duration in (8, 9):
+            f.duration = duration
+            f.ring["mic"].append(ONE if continued else ZERO)
+            f.last_prob = 0.9 if continued else 0.1
+            if ep.capture(f, RACE, 1):
+                results.append(duration)
+        assert results == ([] if continued else [9])
+        assert not list(feed(f, ep, begin=10))

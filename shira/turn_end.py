@@ -88,10 +88,12 @@ class Endpoint:
         self.hints = Offset()
         self.ticket = None
         self.initial = 0
+        self.candidate = 0
 
     def clear(self):
         self.ticket = None
         self.hints.reset()
+        self.candidate = 0
 
     def capture(self, front, race, generation):
         if not (race & BEACONS) or not generation or not front.active:
@@ -105,19 +107,34 @@ class Endpoint:
             self.initial = min(len(window), 14)
             for samples in window[-4:-1]:
                 self.hints.packet(samples, 1.0)
-        if self.ticket != key or front.duration > 15 or front.trigger:
+        if self.ticket != key or front.duration > 17 or front.trigger:
             self.clear()
             return None
         self.hints.packet(front.ring["mic"][-1], front.last_prob)
-        if front.echo_ttl or front.duration < 6:
-            return None
-        if self.hints.weak < 3 and self.hints.low < 2:
-            return None
         blocks = ((self.initial + front.duration - 1) * 512) // CHUNK
-        if blocks not in (2, 3):
+        if not self.candidate:
+            if (
+                6 <= front.duration <= 15
+                and not front.echo_ttl
+                and blocks in (2, 3)
+                and (self.hints.weak >= 3 or self.hints.low >= 2)
+            ):
+                self.candidate = front.duration
             return None
+        # A plosive closure inside a longer word can sound like its end.
+        # Wait for two more real packets before making the one T-One probe.
+        if front.duration < self.candidate + 2:
+            return None
+        ready = (
+            front.duration == self.candidate + 2
+            and blocks in (2, 3)
+            and not front.echo_ttl
+            and (self.hints.weak >= 2 or self.hints.low >= 2)
+        )
         self.clear()
-        return ("peek", key[0], (race, generation, blocks, front.wave.copy()))
+        if ready:
+            return ("peek", key[0], (race, generation, blocks, front.wave.copy()))
+        return None
 
 
 def quick_stop(listener, tail):
