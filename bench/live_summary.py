@@ -15,6 +15,22 @@ def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def assistant_turns(result):
+    # Only the last question must be completed. Barge-in can arrive
+    # while the previous answer exists in the audio queue alone.
+    lines, answers = result["lines"], result["answers"]
+    shape = tuple(p["user"] for p in lines)
+    if result["case"] == "interrupt":
+        if shape == (True, True, False) and len(answers) == 1:
+            return [(lines[0], None, None), (lines[1], lines[2], answers[0])]
+        expected = (True, False, True, False)
+    else:
+        expected = (True, False)
+    if shape != expected or len(answers) * 2 != len(lines):
+        raise ValueError("missing expected reply")
+    return list(zip(lines[::2], lines[1::2], answers, strict=True))
+
+
 def summarize(folder):
     data, result, profile = [
         json.loads((folder / f"{name}.json").read_text("utf8"))
@@ -34,6 +50,9 @@ def summarize(folder):
         hz = file.getframerate()
         x = np.frombuffer(file.readframes(file.getnframes()), "<i2").reshape(-1, 2)
     replies = []
+    turns = assistant_turns(result)
+    if len(turns) != len(data["items"]):
+        raise ValueError("inconsistent turn count")
     for i, item in enumerate(data["items"]):
         start = follow if i else item["t_ms"]
         end = start + item["len_ms"]
@@ -52,16 +71,17 @@ def summarize(folder):
         if not len(active):
             raise ValueError("empty speech")
         offset = start + int(active[-1] + 1) * 10
-        pair = result["lines"][2 * i : 2 * i + 2]
-        if len(pair) != 2 or not pair[0]["user"] or pair[1]["user"]:
-            raise ValueError("missing expected reply")
+        user, response, answer = turns[i]
+        if response is None and (first is None or follow is None or first >= follow):
+            raise ValueError("first reply was not audible before interruption")
         replies.append(
             {
                 "prompt": item["text"],
-                "transcript": pair[0]["text"],
-                "text": pair[1]["text"],
-                "info": pair[1]["info"],
-                "answer": result["answers"][i],
+                "transcript": user["text"],
+                "text": response["text"] if response else None,
+                "info": response["info"] if response else None,
+                "answer": answer,
+                "interrupted_before_final_text": response is None,
                 "t_ms": start,
                 "onset_ms": onset,
                 "last_active_frame_ms": offset,

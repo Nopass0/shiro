@@ -1,0 +1,456 @@
+{
+  "environment": "GitHub Actions 52666337267 f83b3fa, AMD EPYC 9V45, q7 T-One, cl15, 4 logical CPUs, Lite on *help, 2B GGUF on caption and interrupt",
+  "runs": [
+    {
+      "scenario": "caption",
+      "platform": "Windows-2025Server-10.0.26100-SP0",
+      "affinity": 4,
+      "frames": false,
+      "sample_delay_s": 0.13,
+      "samples": 159,
+      "input_sha256": "16b73d2f72c00a7932330b344af335a869d169788bccac5e32e7545e42f5898a",
+      "sha256": {
+        "processes.json": "24bd573f179dc2325b30dd89753f1381115fb8d8de23fcd58d32192c6037a44f",
+        "result.json": "252612d6f7610b2439d15573a660072495ad4e82d94d0e25244ee13ecf1d07f6",
+        "session.wav": "5759522dbf238e14c6d3625d961239792516c8d1ee52261f4ec44c5a44fd5ec8"
+      },
+      "peak_mib": {
+        "rss_sum": 2347.48,
+        "private_committed_win": 1346.31,
+        "children_rss": 2327.06
+      },
+      "peak_processes": 7,
+      "peak_late_ms": 14.763,
+      "late_callbacks": 4,
+      "p99_callback_cost_ms": 0.056,
+      "cold_ms": 2303.58,
+      "warmup_ms": 5000,
+      "total_ms": 14336,
+      "replies": [
+        {
+          "prompt": "Как написать короткое поздравление для лучшего друга?",
+          "transcript": "как написать короткое поздравление для лучшего друга",
+          "text": "«Самый лучший друг — тот, с кем можно просто так поговорить и разделить любую мелочь. Пусть этот день будет наполнен улыбками и теплом!»",
+          "info": "Первый токен за 105 мс  ·  26.7 ток/с",
+          "answer": {
+            "evidence": null,
+            "ms": 5052,
+            "route": "chat",
+            "source": "model",
+            "stats": {
+              "accepted": 0,
+              "backend": "cpu",
+              "cached": 91,
+              "draft_ms": 0.0,
+              "fallback": 0,
+              "first_ms": 105.13,
+              "forwards": 35,
+              "hardware": "cpu",
+              "heard_prefix": 12,
+              "passes": 0,
+              "prefill_ms": 105.09,
+              "prompt": 107,
+              "proposed": 0,
+              "stop": "end",
+              "tokens": 35,
+              "total_ms": 1414.96,
+              "tps": 26.72,
+              "verification": false
+            },
+            "status": "done",
+            "voice_text": null
+          },
+          "interrupted_before_final_text": false,
+          "t_ms": 544,
+          "onset_ms": 784.0,
+          "last_active_frame_ms": 3134,
+          "end_ms": 3504.5625,
+          "playback_ms": 4712,
+          "latency_including_tail_ms": 1578,
+          "latency_from_packet_end_ms": 1207.4,
+          "hold_from_onset_ms": 112.0
+        }
+      ]
+    },
+    {
+      "scenario": "cliphelp",
+      "platform": "Windows-2025Server-10.0.26100-SP0",
+      "affinity": 4,
+      "frames": true,
+      "sample_delay_s": 0.13,
+      "samples": 264,
+      "input_sha256": "f66f985d8405d3a45e5716d26e327d054a60ad5cdd8a430301c28d318b497ced",
+      "sha256": {
+        "processes.json": "dd5fde2fa6322fce4d3a0602f9f46325f4ad22ed77d3829689e5b68949d6de12",
+        "result.json": "557c981facd6017f83c29f5823d93da6e698bb0306662abe4f102ac4bc670098",
+        "session.wav": "48001039961f9c89a09117f8142d990e645e54a055ccb5b41bb80b91cc7a013d"
+      },
+      "peak_mib": {
+        "rss_sum": 467.81,
+        "private_committed_win": 458.79,
+        "children_rss": 445.25
+      },
+      "peak_processes": 7,
+      "peak_late_ms": 0.825,
+      "late_callbacks": 0,
+      "p99_callback_cost_ms": 0.028,
+      "cold_ms": 2165.314,
+      "warmup_ms": 5000,
+      "total_ms": 24000,
+      "replies": [
+        {
+          "prompt": "Как посмотреть историю буфера обмена?",
+          "transcript": "как посмотреть историю в эфер обмена",
+          "text": "Возможно, это поможет. Нажми Win+V и выбери нужный фрагмент. Если журнал был выключен, старые копии в нём не появятся.",
+          "info": "Справка по компьютеру  ·  40 мс",
+          "answer": {
+            "evidence": "help.history",
+            "ms": 2964,
+            "route": "chat",
+            "source": "guide",
+            "stats": null,
+            "status": "done",
+            "voice_text": "Возможно, это поможет. Нажми Виндоус и ви́. Выбери из списка то, что хочешь вставить. Если история бу́фера была выключена, старых копий там не будет."
+          },
+          "interrupted_before_final_text": false,
+          "t_ms": 544,
+          "onset_ms": 804.0,
+          "last_active_frame_ms": 2444,
+          "end_ms": 2808.0,
+          "playback_ms": 3072,
+          "latency_including_tail_ms": 628,
+          "latency_from_packet_end_ms": 264.0,
+          "hold_from_onset_ms": 92.0
+        }
+      ]
+    },
+    {
+      "scenario": "deskhelp",
+      "platform": "Windows-2025Server-10.0.26100-SP0",
+      "affinity": 4,
+      "frames": false,
+      "sample_delay_s": 0.13,
+      "samples": 159,
+      "input_sha256": "d643f65bea4086ac0ff026fcbcb11a67724c51703a9c4e7c35c5d9c9bcfb0e17",
+      "sha256": {
+        "processes.json": "f8a9a59432110c041ba3f11e1062b19266015d6d56e736a7e027ef01021fff4a",
+        "result.json": "9d7206067277f37e677808db33716ad54082a861c028aca7d818a9dc630e78ce",
+        "session.wav": "b722a3953127abdfa2ae29459315e74eb1618c9ab2ea68bbb6d110c2069bcba8"
+      },
+      "peak_mib": {
+        "rss_sum": 462.16,
+        "private_committed_win": 454.26,
+        "children_rss": 442.28
+      },
+      "peak_processes": 7,
+      "peak_late_ms": 0.805,
+      "late_callbacks": 0,
+      "p99_callback_cost_ms": 0.026,
+      "cold_ms": 2099.087,
+      "warmup_ms": 5000,
+      "total_ms": 14336,
+      "replies": [
+        {
+          "prompt": "Какие кнопки переключают рабочие столы?",
+          "transcript": "какиекнопки переключают рабочие столы",
+          "text": "Для перехода между рабочими столами удерживай Win и Ctrl, затем нажимай стрелку влево или вправо.",
+          "info": "Справка по компьютеру  ·  38 мс",
+          "answer": {
+            "evidence": "help.switchdesk",
+            "ms": 3152,
+            "route": "chat",
+            "source": "guide",
+            "stats": null,
+            "status": "done",
+            "voice_text": "Удерживай Виндоус и контро́л, затем нажимай стрелку влево или вправо."
+          },
+          "interrupted_before_final_text": false,
+          "t_ms": 544,
+          "onset_ms": 814.0,
+          "last_active_frame_ms": 2634,
+          "end_ms": 2982.125,
+          "playback_ms": 3248,
+          "latency_including_tail_ms": 614,
+          "latency_from_packet_end_ms": 265.9,
+          "hold_from_onset_ms": 82.0
+        }
+      ]
+    },
+    {
+      "scenario": "folderhelp",
+      "platform": "Windows-2025Server-10.0.26100-SP0",
+      "affinity": 4,
+      "frames": true,
+      "sample_delay_s": 0.13,
+      "samples": 266,
+      "input_sha256": "c311bfe42936bc3d992187e358f8c7cf5a65b9edf53fbd6d46afb27fe45e28a1",
+      "sha256": {
+        "processes.json": "3ca4d754f12bc6ae748ad66e6b2ad6ade139c012df463aeb60d83ac6e24e5c89",
+        "result.json": "2e2aca237026b3c1328a22befea99efd1621682322c5202389825798bf5657c5",
+        "session.wav": "c52eaa410f9b252306426e5f8d7577a3253059a9c54814701a4f877e0138b198"
+      },
+      "peak_mib": {
+        "rss_sum": 467.39,
+        "private_committed_win": 459.2,
+        "children_rss": 444.11
+      },
+      "peak_processes": 7,
+      "peak_late_ms": 0.839,
+      "late_callbacks": 0,
+      "p99_callback_cost_ms": 0.034,
+      "cold_ms": 2247.58,
+      "warmup_ms": 5000,
+      "total_ms": 24000,
+      "replies": [
+        {
+          "prompt": "Мне надо быстро глянуть вес папки с резервными копиями перед переносом на флешку. Как с клавиатуры вызвать свойства этой папки в Проводнике?",
+          "transcript": "как с клавиатуры вызвать свойства этой папки в проводнике",
+          "text": "Выдели объект в Проводнике и нажми Alt+Enter. Откроется окно его свойств.",
+          "info": "Справка по компьютеру  ·  44 мс",
+          "answer": {
+            "evidence": "help.properties",
+            "ms": 8245,
+            "route": "chat",
+            "source": "guide",
+            "stats": null,
+            "status": "done",
+            "voice_text": "Выдели объект в Проводнике и нажми альт и э́нтер. Откроется окно его свойств."
+          },
+          "interrupted_before_final_text": false,
+          "t_ms": 544,
+          "onset_ms": 824.0,
+          "last_active_frame_ms": 7714,
+          "end_ms": 8078.9375,
+          "playback_ms": 8352,
+          "latency_including_tail_ms": 638,
+          "latency_from_packet_end_ms": 273.1,
+          "hold_from_onset_ms": 104.0
+        }
+      ]
+    },
+    {
+      "scenario": "inboxhelp",
+      "platform": "Windows-2025Server-10.0.26100-SP0",
+      "affinity": 4,
+      "frames": true,
+      "sample_delay_s": 0.13,
+      "samples": 265,
+      "input_sha256": "23eb6a0b3a30e9fba43a392db1860ae72acbf1af7465e5376d7c9448de98e3db",
+      "sha256": {
+        "processes.json": "e014f9b0325dc9eda8cff6dab6738ac2fe10f3acc69b1d6eed14294251987291",
+        "result.json": "20215c9205f8d7e50f5b59f1fa23b34dd26ddcb1742ca6cce45547ac4e165bf1",
+        "session.wav": "f5ed6b8ba4c6ea772e18c37441b1ebfaec623581494bce463f015735ec77839e"
+      },
+      "peak_mib": {
+        "rss_sum": 468.09,
+        "private_committed_win": 459.88,
+        "children_rss": 445.38
+      },
+      "peak_processes": 7,
+      "peak_late_ms": 0.829,
+      "late_callbacks": 0,
+      "p99_callback_cost_ms": 0.027,
+      "cold_ms": 2120.727,
+      "warmup_ms": 5000,
+      "total_ms": 24000,
+      "replies": [
+        {
+          "prompt": "Как в почте гугла найти письма с вложениями?",
+          "transcript": "как в почте гугла найти письма с воложениями",
+          "text": "Возможно, это поможет. Введи в поиск Gmail has:attachment. Если нужен конкретный тип файла, добавь через пробел filename:pdf или другое расширение.",
+          "info": "Справка по компьютеру  ·  37 мс",
+          "answer": {
+            "evidence": "help.mailattach",
+            "ms": 3211,
+            "route": "chat",
+            "source": "guide",
+            "stats": null,
+            "status": "done",
+            "voice_text": "Возможно, это поможет. Вставь в поиск Джимейл первую команду с экрана. Чтобы найти вложения определённого типа, через пробел добавь вторую команду с нужным расширением."
+          },
+          "interrupted_before_final_text": false,
+          "t_ms": 544,
+          "onset_ms": 784.0,
+          "last_active_frame_ms": 2704,
+          "end_ms": 3040.1875,
+          "playback_ms": 3320,
+          "latency_including_tail_ms": 616,
+          "latency_from_packet_end_ms": 279.8,
+          "hold_from_onset_ms": 112.0
+        }
+      ]
+    },
+    {
+      "scenario": "interrupt",
+      "platform": "Windows-2025Server-10.0.26100-SP0",
+      "affinity": 4,
+      "frames": false,
+      "sample_delay_s": 0.13,
+      "samples": 213,
+      "input_sha256": "54669181dde3c198d1d6b598401cfb9c318375419da1d5842551310726fbd119",
+      "sha256": {
+        "processes.json": "a2e442066c7c014bc0ee4984c6fab37a2e0dee975427bac49f9c9ded3f14bfea",
+        "result.json": "11f8be886e2985f5e2879db71e3531c9f5f0fd3c8b47e850a1fa718b876938bc",
+        "session.wav": "db80099c4c0932832cfc6e1b234efeb48ae3db7f01f9bfb486ad9de0ab3ce6f5"
+      },
+      "peak_mib": {
+        "rss_sum": 2347.25,
+        "private_committed_win": 1347.87,
+        "children_rss": 2324.96
+      },
+      "peak_processes": 7,
+      "peak_late_ms": 38.768,
+      "late_callbacks": 37,
+      "p99_callback_cost_ms": 0.059,
+      "cold_ms": 2221.714,
+      "warmup_ms": 5000,
+      "total_ms": 22000,
+      "replies": [
+        {
+          "prompt": "Расскажи мне забавную историю про двух котят и клубок.",
+          "transcript": "расскажи мне забавную историю про двух котят и клубок",
+          "text": null,
+          "info": null,
+          "answer": null,
+          "interrupted_before_final_text": true,
+          "t_ms": 544,
+          "onset_ms": 814.0,
+          "last_active_frame_ms": 3254,
+          "end_ms": 3655.5,
+          "playback_ms": 4688,
+          "latency_including_tail_ms": 1434,
+          "latency_from_packet_end_ms": 1032.5,
+          "hold_from_onset_ms": 82.0
+        },
+        {
+          "prompt": "Сколько будет тридцать семь плюс восемнадцать?",
+          "transcript": "сколько будет тридцать семь плюс восемнадцать",
+          "text": "Получается 55.",
+          "info": "Локально  ·  1 мс",
+          "answer": {
+            "evidence": null,
+            "ms": 7751,
+            "route": "chat",
+            "source": "local",
+            "stats": null,
+            "status": "done",
+            "voice_text": null
+          },
+          "interrupted_before_final_text": false,
+          "t_ms": 5072,
+          "onset_ms": 5332.0,
+          "last_active_frame_ms": 7252,
+          "end_ms": 7603.0,
+          "playback_ms": 7848,
+          "latency_including_tail_ms": 596,
+          "latency_from_packet_end_ms": 245.0,
+          "hold_from_onset_ms": 268.0
+        }
+      ]
+    },
+    {
+      "scenario": "lockhelp",
+      "platform": "Windows-2025Server-10.0.26100-SP0",
+      "affinity": 4,
+      "frames": true,
+      "sample_delay_s": 0.13,
+      "samples": 179,
+      "input_sha256": "7d9a0a2c3ad8bbb4a993afd0eef18398a995f3812cc857a94ddc91595ed42101",
+      "sha256": {
+        "processes.json": "bd7dddf68b87a8f9581fd44b7a8baa34eb0967ce05106d50b42992984071851e",
+        "result.json": "59338e38f0e0fb182346e16d5592c177591b369e5215b2acf54d9d08eb427c8b",
+        "session.wav": "a6929375e1e06c2f72465d5b3c1e0b9217fc0d4301429eb34f2aea3191b288bb"
+      },
+      "peak_mib": {
+        "rss_sum": 463.71,
+        "private_committed_win": 455.39,
+        "children_rss": 443.81
+      },
+      "peak_processes": 7,
+      "peak_late_ms": 2.605,
+      "late_callbacks": 0,
+      "p99_callback_cost_ms": 0.028,
+      "cold_ms": 2046.987,
+      "warmup_ms": 5000,
+      "total_ms": 14336,
+      "replies": [
+        {
+          "prompt": "Я отхожу от ноутбука, как заблокировать экран?",
+          "transcript": "я отхожу от ноутбука как заблокировать экран",
+          "text": "Нажми Win+L. Экран заблокируется, открытые программы останутся на месте.",
+          "info": "Справка по компьютеру  ·  30 мс",
+          "answer": {
+            "evidence": "help.lock",
+            "ms": 3453,
+            "route": "chat",
+            "source": "guide",
+            "stats": null,
+            "status": "done",
+            "voice_text": "Нажми две клавиши, Виндоус и э́ль. Экран заблокируется, а программы останутся открыты."
+          },
+          "interrupted_before_final_text": false,
+          "t_ms": 544,
+          "onset_ms": 814.0,
+          "last_active_frame_ms": 2974,
+          "end_ms": 3318.8125,
+          "playback_ms": 3560,
+          "latency_including_tail_ms": 586,
+          "latency_from_packet_end_ms": 241.2,
+          "hold_from_onset_ms": 82.0
+        }
+      ]
+    },
+    {
+      "scenario": "movehelp",
+      "platform": "Windows-2025Server-10.0.26100-SP0",
+      "affinity": 4,
+      "frames": true,
+      "sample_delay_s": 0.13,
+      "samples": 265,
+      "input_sha256": "7bfafff949b26cdcc920ce9696262767f8960434434bf8671d4441d3a43b17df",
+      "sha256": {
+        "processes.json": "cf877b27d3d2f8cbb5151c5b74f76f750df053244e7124ddb11527ea44b4998a",
+        "result.json": "7f80d597f7ac7064392d075663f9739d19143e31687cb90d2e0249114e123e79",
+        "session.wav": "97a777434d062538cb9d8c8c8a61c77347191925c44aa4226d30d9a3f064043d"
+      },
+      "peak_mib": {
+        "rss_sum": 469.82,
+        "private_committed_win": 428.83,
+        "children_rss": 446.32
+      },
+      "peak_processes": 7,
+      "peak_late_ms": 1.005,
+      "late_callbacks": 0,
+      "p99_callback_cost_ms": 0.033,
+      "cold_ms": 2128.419,
+      "warmup_ms": 5000,
+      "total_ms": 24000,
+      "replies": [
+        {
+          "prompt": "Ноутбук уже показывает большой рабочий стол на двух мониторах, но тачпад еле живой. Как мне с клавиатуры перекинуть открытый чертёж на соседний экран справа?",
+          "transcript": "ноутбук уже показывает большой рабочий стол на двух мониторах но точпат еле живой. как мне с клавиатурой перекинуть открытый чертеж на соседний экран справа",
+          "text": "Возможно, это поможет. Выбери окно, зажми Win и Shift, затем нажми стрелку в сторону другого монитора. Это работает в режиме расширенного рабочего стола.",
+          "info": "Справка по компьютеру  ·  34 мс",
+          "answer": {
+            "evidence": "help.move",
+            "ms": 9094,
+            "route": "chat",
+            "source": "guide",
+            "stats": null,
+            "status": "done",
+            "voice_text": "Возможно, это поможет. Выбери окно, зажми Виндоус и шифт, затем нажми стрелку в сторону другого монитора. Это работает в режиме расширенного рабочего стола."
+          },
+          "interrupted_before_final_text": false,
+          "t_ms": 544,
+          "onset_ms": 824.0,
+          "last_active_frame_ms": 8584,
+          "end_ms": 8926.4375,
+          "playback_ms": 9208,
+          "latency_including_tail_ms": 624,
+          "latency_from_packet_end_ms": 281.6,
+          "hold_from_onset_ms": 72.0
+        }
+      ]
+    }
+  ]
+}
