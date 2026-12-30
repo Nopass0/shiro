@@ -44,10 +44,28 @@ def rub(n):
 
 
 class Session:
+    verifier = staticmethod(verify)
+    lines = LINES
+    sources = FILES
+    snapshots = (
+        "declined",
+        "learning",
+        "currency",
+        "proposed",
+        "compared",
+        "forgotten",
+    )
+    scene_names = ("initial", "learn", "currency", "apply", "rows", "forget")
+    notice = (
+        "Учебные данные. Первый день — Учёт и Подтверждение. Второй — Второй день и Зачисления.\r\n"
+        "Файл «В другой валюте» нужен для проверки отказа. Книга сверки относится только ко второму дню.\r\n"
+        "Все документы синтетические. Письмо не создавалось и не отправлялось.\r\n"
+    )
+
     def __init__(self, folder, windows):
         self.folder = folder
         self.windows = windows
-        result = verify(folder, windows)
+        result = self.verifier(folder, windows)
         require(
             result == json.loads((folder / "verified.json").read_bytes()),
             "Сверка не воспроизводится",
@@ -62,6 +80,9 @@ class Session:
                 self.shots[current] = e
             elif e["kind"] == "driver":
                 self.marks[current] = e["detail"]
+        self.plan(folder, result)
+
+    def plan(self, folder, result):
         a, b = result["first"], result["second"]
         with (folder / FILES[2]).open(encoding="utf-8", newline="") as source:
             rub_header = next(csv.reader(source, delimiter=";"))[0]
@@ -211,23 +232,16 @@ class Session:
         return canvas
 
     def sound(self, folder, path):
-        wav(folder, path, LINES, [(i,) for i in range(len(LINES))], self.sizes)
+        wav(
+            folder, path, self.lines, [(i,) for i in range(len(self.lines))], self.sizes
+        )
 
     def publish(self, voice, out):
-        for i, scene in enumerate(
-            ["initial", "learn", "currency", "apply", "rows", "forget"]
-        ):
+        for i, scene in enumerate(self.scene_names):
             for k, (t, stage, clip) in enumerate(self.cues[i]):
                 end = self.cues[i][k + 1][0] if k + 1 < len(self.cues[i]) else 1.0
                 frame = self.render(i, t + (end - t) * 0.9)
-                if stage in {
-                    "declined",
-                    "learning",
-                    "currency",
-                    "proposed",
-                    "compared",
-                    "forgotten",
-                }:
+                if stage == self.snapshots[i]:
                     frame.save(out.with_name(out.name + "-" + scene + ".png"))
         if not self.windows:
             return
@@ -236,7 +250,7 @@ class Session:
         )
         with ZipFile(out.with_suffix(".zip"), "x", compression=ZIP_DEFLATED) as z:
             for filename in [
-                *FILES,
+                *self.sources,
                 "Сверка Shiro/Сопоставление 01.xlsx",
                 "route.json",
                 "source.json",
@@ -245,11 +259,7 @@ class Session:
                 z.write(self.folder / filename, filename)
             z.writestr(
                 "Прочти меня.txt",
-                (
-                    "Учебные данные. Первый день — Учёт и Подтверждение. Второй — Второй день и Зачисления.\r\n"
-                    "Файл «В другой валюте» нужен для проверки отказа. Книга сверки относится только ко второму дню.\r\n"
-                    "Все документы синтетические. Письмо не создавалось и не отправлялось.\r\n"
-                ).encode("utf-8-sig"),
+                self.notice.encode("utf-8-sig"),
             )
 
 
