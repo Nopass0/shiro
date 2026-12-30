@@ -4,7 +4,7 @@ use super::*;
 
 const LIFETIME: Duration = Duration::from_secs(25);
 const AGAIN: &str = "Не все названия однозначны. Повтори или введи вручную.";
-const CHECK: &str = "Проверь фразу и нажми «Выбрать по окну».";
+const CHECK: &str = "Проверь фразу ниже.";
 const STOP: &str = "Диктовка остановлена. Можно повторить.";
 
 #[derive(PartialEq)]
@@ -302,10 +302,25 @@ impl Selection {
         self.voice.notice = CHECK;
     }
     pub(in crate::deskwork::sheet) fn column_button(&mut self, ui: &mut Ui, plan: &Check) {
-        if self.busy() || !plan.selected.is_empty() {
+        if !plan.selected.is_empty() {
             return;
         }
-        if self.awaiting_columns() {
+        // Между запросом кадра и ответом OCR не сдвигаем строки.
+        // На узком экране исчезновение перенесённой подписи меняет их y.
+        if self.voice.manual_confirmation() {
+            if ui
+                .add_enabled_ui(!self.busy(), |ui| key(ui, "Очистить фразу", false))
+                .inner
+            {
+                self.query.clear();
+                self.voice.clear();
+            } else {
+                ui.label(text(CHECK, 13., MINT))
+                    .on_hover_text("Для проверки заголовков нажми «Выбрать по окну».");
+            }
+        } else if self.busy() {
+            return;
+        } else if self.awaiting_columns() {
             if key(ui, "Отменить диктовку", false) {
                 self.voice.abort();
             }
@@ -320,13 +335,6 @@ impl Selection {
             }
             if !self.voice.notice.is_empty() {
                 ui.label(text(self.voice.notice, 13., MUTE));
-            }
-        } else if self.voice.manual_confirmation() {
-            if key(ui, "Очистить фразу", false) {
-                self.query.clear();
-                self.voice.clear();
-            } else {
-                ui.label(text(CHECK, 13., MINT));
             }
         }
     }

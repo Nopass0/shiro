@@ -67,6 +67,14 @@ fn sheet_columns_voice_names_are_grounded_and_ambiguous_or_partial_fail() {
         parse("проверь печать бирок и прокат", &v).unwrap().1,
         Some(vec![1, 2])
     );
+    for query in [
+        "Сравни столбцы прокат и печать бирок",
+        "отметь печать бирок и прокат",
+        "пересчитай прокат и печать бирок",
+    ] {
+        assert_eq!(parse(query, &v).unwrap().1, Some(vec![1, 2]));
+    }
+    assert!(parse("сравни прокат и доставку", &v).is_none());
     v.headers[0] = "Печать бирок, €".into();
     assert!(parse("проверь печать бирок и прокат", &v).is_none());
     v.columns[1].bad = 1;
@@ -193,6 +201,20 @@ fn sheet_columns_click_then_speech_proposes_only_text_and_no_partial_history() {
                 && app.state.current.is_empty()
                 && app.work.proposed().is_none()
         );
+        click(
+            &ctx,
+            &mut app,
+            size,
+            text_rect(&out, "Выбрать по окну").center(),
+        );
+        for _ in 0..2 {
+            let waiting = draw(&ctx, &mut app, size, vec![]);
+            assert_eq!(text_rect(&out, "Возвраты"), text_rect(&waiting, "Возвраты"));
+            assert!(app.work.sheet.vision.request.is_some());
+            assert!(app.work.sheet.preview.as_ref().unwrap().selected.is_empty());
+        }
+        app.work.sheet.vision.cancel();
+        let out = draw(&ctx, &mut app, size, vec![]);
         click(
             &ctx,
             &mut app,

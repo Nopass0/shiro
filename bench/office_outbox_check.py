@@ -25,17 +25,17 @@ from .office_outbox import (
     FILE,
     GROUP,
     RESULT,
-    branch_data,
     data,
     digest,
     generate,
     read,
     require,
+    source_for,
     verify,
 )
 
 
-def numbers(source):
+def numbers(source, chosen=()):
     """Сверка целыми копейками с первоначальным CSV без функций клиента."""
     records = list(csv.reader(io.StringIO(source.decode("utf8")), delimiter=";"))
     fields, rows, previous = records[0], records[1:-1], records[-1]
@@ -47,7 +47,14 @@ def numbers(source):
         total = sum(int(r[i].replace(",", "")) for r in rows)
         result.append([title, old, total, total - old])
     top = sorted(result, key=lambda item: -item[2])[:2]
-    accepted = [row for row in result if row in top]
+    if chosen:
+        accepted = [row for row in result if row[0] in chosen]
+        require(
+            all(row[0] != "Фрахт, ₽" for row in accepted) and top[0] not in accepted,
+            "Иной порядок",
+        )
+    else:
+        accepted = [row for row in result if row in top]
     require(len(accepted) == 2 and all(r[3] for r in accepted), "Не две разницы")
     return accepted, len(rows)
 
@@ -109,12 +116,13 @@ def attachments(folder):
     checked = verify(folder, True, saved.get("direct"))
     require(checked == saved, "Итог Windows")
     directory = folder / GROUP
-    if checked.get("direct") == "xlsx":
+    sample, chosen = source_for(checked.get("direct"))
+    if checked.get("direct") in ("xlsx", "columns"):
         require(
             digest(read(directory / BOOK_IN)) == checked["files"]["source"],
             "Иная книга",
         )
-        raw = workload(read(directory / BOOK_IN), branch_data(checked["seed"]))
+        raw = workload(read(directory / BOOK_IN), sample(checked["seed"]))
     else:
         raw = read(directory / FILE)
         require(raw == data(checked["seed"]), "Пример не воспроизводится")
@@ -124,10 +132,11 @@ def attachments(folder):
     # Внешние программы открывают только тестовую пару, которую можно
     # воспроизвести из номера генератора побайтово. Произвольные EML запрещены.
     require(
-        files == tuple(base64.b64decode(x, validate=True) for x in generate(raw)),
+        files
+        == tuple(base64.b64decode(x, validate=True) for x in generate(raw, chosen)),
         "Проверять во внешних программах можно только встроенный пример",
     )
-    return files, numbers(raw), checked
+    return files, numbers(raw, chosen), checked
 
 
 def spreadsheet(book, expected, rows):

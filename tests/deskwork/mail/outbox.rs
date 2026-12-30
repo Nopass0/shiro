@@ -1,6 +1,8 @@
 //! Неизвестные до запуска суммы. Драйвер выбирает источник и подтверждает
 //! операции. Отметки в таблице, извлечение и повторная сверка идут в приложении.
 use super::*;
+#[path = "outbox/speech.rs"]
+pub(super) mod speech;
 
 const CSV: &str = "Декабрь.csv";
 const PROMPT: &str = "Итоги ₽ наибольшие 2";
@@ -18,14 +20,20 @@ fn drop_file(lab: &mut Lab, path: PathBuf, stage: &str) {
 fn office_outbox_runtime() {
     assert_eq!(std::env::var("SHIRO_OUTBOX").as_deref(), Ok("1"));
     let direct = std::env::var("SHIRO_DIRECT").ok();
-    assert!(matches!(direct.as_deref(), None | Some("csv" | "xlsx")));
-    let workbook = direct.as_deref() == Some("xlsx");
+    assert!(matches!(
+        direct.as_deref(),
+        None | Some("csv" | "xlsx" | "columns")
+    ));
+    let columns = direct.as_deref() == Some("columns");
+    let workbook = columns || direct.as_deref() == Some("xlsx");
     let base = if cfg!(windows) {
         root().join("staging")
     } else {
         std::env::temp_dir()
     };
-    let scene = base.join(if workbook {
+    let scene = base.join(if columns {
+        "office-columns"
+    } else if workbook {
         "office-workbook"
     } else {
         "office-outbox"
@@ -81,8 +89,12 @@ fn office_outbox_runtime() {
             assert_eq!(charges.view.sheet, 1);
             assert!(charges.selected.is_empty() && charges.source.direct_mode() == Some(false));
         }
-        lab.click("Сверь заказы и сумму без объёма");
-        lab.tick(vec![Event::Text(PROMPT.into())], None, None);
+        if columns {
+            speech::prompt(&mut lab);
+        } else {
+            lab.click("Сверь заказы и сумму без объёма");
+            lab.tick(vec![Event::Text(PROMPT.into())], None, None);
+        }
         lab.view("command");
         lab.click("Выбрать по окну");
         lab.settle("selection");

@@ -4,12 +4,12 @@ use super::*;
 use crate::bridge::Worker;
 use std::sync::atomic::Ordering;
 #[path = "plan/wave.rs"]
-mod wave;
+pub(super) mod wave;
 
 const TYPED:&str="Широ, учебная почта. Сверь заказы и сумму по проекту Линия. Покажи сводку. Подготовь записку и черновик, если сумма больше 700 000.";
 const TRANSCRIPT:&str="учебная почта проверь сумму по районам подготовь записку и черновик если сумма больше семисот тысяч";
 
-fn wait(lab: &mut Lab, state: impl Fn(&App) -> bool) {
+pub(super) fn wait(lab: &mut Lab, state: impl Fn(&App) -> bool) {
     let t = Instant::now();
     loop {
         lab.tick(vec![], None, None);

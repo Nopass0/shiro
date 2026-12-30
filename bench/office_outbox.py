@@ -26,6 +26,7 @@ BOOK_IN = "Отчёт филиалов.xlsx"
 BAD = "Изменено.eml"
 MARKER = b"shiro-outbox-v1"
 TITLES = ("Аренда, ₽", "Доставка, ₽", "Услуги, ₽")
+SPOKEN = ("Печать бирок, ₽", "Прокат, ₽")
 XLSX = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
 DOCX = "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
 
@@ -61,7 +62,7 @@ def data(seed, change=0):
     return ("\r\n".join(";".join(row) for row in rows) + "\r\n").encode()
 
 
-def totals(raw):
+def totals(raw, chosen=()):
     lines = list(csv.reader(raw.decode("utf8").splitlines(), delimiter=";"))
 
     def dec(v):
@@ -72,12 +73,18 @@ def totals(raw):
         before = dec(lines[-1][i])
         total = sum(dec(row[i]) for row in lines[1:-1])
         actual[i] = [name, before, total, total - before]
-    keep = sorted(sorted(actual, key=lambda n: -actual[n][2])[:2])
+    if chosen:
+        keep = [i for i, row in actual.items() if row[0] in chosen]
+        require(
+            sorted(actual[i][0] for i in keep) == sorted(chosen), "Другие заголовки"
+        )
+    else:
+        keep = sorted(sorted(actual, key=lambda n: -actual[n][2])[:2])
     return keep, [actual[k] for k in keep], len(lines) - 2
 
 
-def generate(raw):
-    columns, _, count = totals(raw)
+def generate(raw, chosen=()):
+    columns, _, count = totals(raw, chosen)
     answer = inspect(
         {
             "kind": "csv",
@@ -100,9 +107,9 @@ def generate(raw):
     return answer["audit"], check["body"]
 
 
-def invalid(seed, source=data):
-    xlsx, _ = generate(source(seed))
-    _, docx = generate(source(seed, 1))
+def invalid(seed, source=data, chosen=()):
+    xlsx, _ = generate(source(seed), chosen)
+    _, docx = generate(source(seed, 1), chosen)
 
     def lines(s):
         return "".join(s[i : i + 76] + "\r\n" for i in range(0, len(s), 76))
@@ -132,6 +139,28 @@ def branch_data(seed, change=0):
     for name, new in zip(TITLES, ("Ремонт, ₽", "Связь, ₽", "Топливо, ₽"), strict=True):
         values = values.replace(name, new)
     return values.replace("Группа Д-", "Цех Ф-").replace("Отдел;", "Филиал;").encode()
+
+
+def column_data(seed, change=0):
+    """Самый крупный показатель названий не касается. Отбор по цене не пройдёт."""
+    values = branch_data(seed, change).decode("utf8")
+    for name, new in zip(
+        ("Ремонт, ₽", "Связь, ₽", "Топливо, ₽"),
+        (SPOKEN[0], "Фрахт, ₽", SPOKEN[1]),
+        strict=True,
+    ):
+        values = values.replace(name, new)
+    records = list(csv.reader(values.splitlines(), delimiter=";"))
+    index = records[0].index("Фрахт, ₽")
+    for row in (records[1], records[-1]):
+        row[index] = amount(int(row[index].replace(",", "")) + 140000)
+    return ("\r\n".join(";".join(row) for row in records) + "\r\n").encode()
+
+
+def source_for(direct):
+    if direct == "columns":
+        return column_data, SPOKEN
+    return (branch_data if direct == "xlsx" else data), ()
 
 
 def external_book(raw):
@@ -171,15 +200,16 @@ def prepare(folder, seed, direct=None):
     folder.mkdir(parents=True, exist_ok=False)
     d = folder / GROUP
     d.mkdir()
-    if direct == "xlsx":
-        raw = external_book(branch_data(seed))
+    source, chosen = source_for(direct)
+    if direct in ("xlsx", "columns"):
+        raw = external_book(source(seed))
         (d / BOOK_IN).write_bytes(raw)
         (folder / "source.sha256").write_text(digest(raw), encoding="ascii")
     else:
         (d / FILE).write_bytes(data(seed))
         (d / "Декабрь план.csv").write_bytes(data(seed + 1))
         (d / "Ноябрь.csv").write_bytes(data(seed + 2))
-    (folder / BAD).write_bytes(invalid(seed, branch_data if direct == "xlsx" else data))
+    (folder / BAD).write_bytes(invalid(seed, source, chosen))
     (folder / "fixture").write_bytes(MARKER)
     (folder / "seed.txt").write_text(str(seed), encoding="ascii")
 
@@ -189,19 +219,22 @@ def proof(folder, seed, direct=None):
     out = d / RESULT
     require({p.name for p in out.iterdir()} == {BOOK, NAME, DRAFT}, "Лишний выход")
     require(not (d / "Отменено Shiro 01").exists(), "Папка не вернулась")
-    if direct == "xlsx":
+    sample, chosen = source_for(direct)
+    if direct in ("xlsx", "columns"):
         input_bytes = read(d / BOOK_IN)
         require(
             digest(input_bytes) == read(folder / "source.sha256", 64).decode("ascii"),
             "Изменился исходный XLSX",
         )
-        source = branch_data(seed)
+        source = sample(seed)
         require({p.name for p in d.iterdir()} == {BOOK_IN, RESULT}, "Неожиданный файл")
     else:
         for i, file in enumerate((FILE, "Декабрь план.csv", "Ноябрь.csv")):
             require(read(d / file) == data(seed + i), "Источник был изменён")
         source = input_bytes = read(d / FILE)
-    ids, expected, n = totals(source)
+    ids, expected, n = totals(source, chosen)
+    if chosen:
+        require(ids != totals(source)[0], "Отбор по цене дал то же решение")
     task = read(out / BOOK)
     word = read(out / NAME)
     letter = read(out / DRAFT)
@@ -271,7 +304,7 @@ def proof(folder, seed, direct=None):
         "Другое имя или MIME",
     )
     audit = a.get_payload(decode=True)
-    expected_xlsx, expected_docx = generate(source)
+    expected_xlsx, expected_docx = generate(source, chosen)
     require(
         read_book(audit) == {"Сверка": [row[:6] for row in sheet]}
         and base64.b64encode(audit).decode("ascii") == expected_xlsx
@@ -303,11 +336,11 @@ def proof(folder, seed, direct=None):
 
 
 def verify(folder, require_browser=False, direct=None):
-    require(direct in (None, "csv", "xlsx"), "Неподдерживаемый источник")
+    require(direct in (None, "csv", "xlsx", "columns"), "Неподдерживаемый источник")
     require(read(folder / "fixture") == MARKER, "Нет маркера")
     seed = int(read(folder / "seed.txt"))
     require(
-        read(folder / BAD) == invalid(seed, branch_data if direct == "xlsx" else data),
+        read(folder / BAD) == invalid(seed, *source_for(direct)),
         "Изменена проверка подмены",
     )
     files = proof(folder, seed, direct)
@@ -399,7 +432,7 @@ def verify(folder, require_browser=False, direct=None):
             "view.single",
             *(
                 ["click.Справочно", "view.tabs", "click.Расходы", "view.charges"]
-                if direct == "xlsx"
+                if direct in ("xlsx", "columns")
                 else []
             ),
             "click.Сверь заказы и сумму без объёма",
@@ -412,6 +445,26 @@ def verify(folder, require_browser=False, direct=None):
             "view.plain",
             "click.Отдельная папка с отменой",
             "view.batch",
+        ]
+    speech = {}
+    if direct == "columns":
+        from .office_columns import audit
+
+        speech = audit(folder, log)
+        expected[6:7] = [
+            "view.listed",
+            "click.Назвать столбцы",
+            "view.armed",
+            "view.absent",
+            "view.listed",
+            "click.Назвать столбцы",
+            "view.armed",
+            "view.ranking",
+            "click.Очистить фразу",
+            "view.cleared",
+            "view.listed",
+            "click.Назвать столбцы",
+            "view.armed",
         ]
     if receipts:
         expected += [
@@ -450,6 +503,7 @@ def verify(folder, require_browser=False, direct=None):
     return {
         "seed": seed,
         **({"direct": direct} if direct else {}),
+        **({"speech": speech} if speech else {}),
         "files": files,
         "ms": last,
         "transport": log["transport"],

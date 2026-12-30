@@ -16,7 +16,9 @@ const SEED: u32 = 419956091;
 fn sample(index: usize, scene: &std::path::Path) -> (Vec<i16>, Value) {
     let records: Value =
         serde_json::from_str(include_str!("../../../../reports/office-request-cl15.json")).unwrap();
-    let target = if index == 13 {
+    let target = if (14..=16).contains(&index) {
+        super::super::outbox::speech::target(index, scene)
+    } else if index == 13 {
         assert_eq!(scene.file_name().unwrap(), "office-row-repair");
         assert_eq!(
             fs::read(scene.join("fixture")).unwrap(),
@@ -66,7 +68,9 @@ fn sample(index: usize, scene: &std::path::Path) -> (Vec<i16>, Value) {
     let dir = std::env::current_dir()
         .unwrap()
         .join("bench/fixtures/office");
-    let file = if index == 13 {
+    let file = if (14..=16).contains(&index) {
+        scene.join(format!("spoken-{index}.wav"))
+    } else if index == 13 {
         scene.join("grid-repair.wav")
     } else if index == 12 {
         dir.join("grid-08.wav")
@@ -127,6 +131,7 @@ struct Stream {
     allow_question: bool,
     folder: bool,
     grid: bool,
+    columns: bool,
 }
 
 impl Stream {
@@ -174,6 +179,21 @@ impl Stream {
         );
         assert!(lab.app.work.edge.lab_observation().2.is_none() && !lab.app.work.edge.active());
         let proposed = lab.app.work.proposed().is_some();
+        if self.columns {
+            let sheet = &lab.app.work.sheet;
+            assert!(!proposed && !sheet.active() && sheet.saved.is_none());
+            assert!(sheet.preview.as_ref().unwrap().selected.is_empty());
+            assert!(
+                lab.app.state.lines.is_empty()
+                    && lab.app.state.current.is_empty()
+                    && matches!(lab.app.state.partial.as_str(), "" | "Слушаю…")
+            );
+            assert!(lab.pages == 0 && !lab.scene.join("Проверка/Сверка Shiro 01").exists());
+            if sheet.columns_review().is_some() && self.last_settled.is_none() {
+                self.last_settled = Some(self.time.elapsed().as_millis() as u64);
+            }
+            return;
+        }
         if self.grid {
             let sheet = &lab.app.work.sheet;
             assert!(!proposed && !sheet.active() && sheet.preview.is_none());
@@ -228,7 +248,7 @@ pub(super) fn run(lab: &mut Lab, index: usize) -> String {
     text
 }
 
-pub(super) fn listen(
+pub(in crate::deskwork::sheet) fn listen(
     lab: &mut Lab,
     index: usize,
     ready: Option<Worker>,
@@ -260,7 +280,9 @@ pub(super) fn listen(
     if index >= 5 {
         lab.app.state.input_ready = true;
         lab.view("listed");
-        lab.click(if index >= 12 {
+        lab.click(if index >= 14 {
+            "Назвать столбцы"
+        } else if index >= 12 {
             "Продиктовать строку"
         } else {
             "Продиктовать"
@@ -269,7 +291,7 @@ pub(super) fn listen(
         assert!(lab.app.work.sheet.awaiting_title());
         // В этом сценарии отдельный Worker воспроизводит запись вместо
         // микрофона. Передаём ему тот же режим, что в App::work_page.
-        if index >= 12 {
+        if (12..=13).contains(&index) {
             assert!(worker.send(json!({"cmd":"support","generation":GEN,"chat":false,"row":true})));
         }
     }
@@ -285,7 +307,8 @@ pub(super) fn listen(
         last_settled: None,
         allow_question: index == 4,
         folder: (5..12).contains(&index),
-        grid: index >= 12,
+        grid: (12..=13).contains(&index),
+        columns: index >= 14,
     };
     // Как у callback реального устройства, выдача блоков не должна
     // зависеть от перерисовки окна или ожидания ответа планировщика.
@@ -329,8 +352,14 @@ pub(super) fn listen(
     }
     // В опыте с исправлением микрофон (виртуальный источник) остаётся
     // включён до отказа или принятия, иначе клиент обязан снять подсказку.
-    lab.app.state.mic = matches!(index, 11..=13);
-    let mut observed = if index >= 12 {
+    lab.app.state.mic = matches!(index, 11..=16);
+    let mut observed = if index >= 14 {
+        lab.app
+            .work
+            .sheet
+            .columns_review()
+            .expect("Нет решения по названиям")
+    } else if index >= 12 {
         lab.app.work.sheet.row_review().unwrap_or(Value::Null)
     } else if index >= 5 {
         lab.app.state.input_ready = index == 11;
