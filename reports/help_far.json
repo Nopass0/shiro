@@ -1,0 +1,15 @@
+{
+  "corpus": "Golos far field test",
+  "sha256": "54fc11aba1118d0d39483d686928f85bcde1ee11db0664fd010b69670b94e9ec",
+  "asr": "b7e843dee0e656374e778171f9eaf0fbf2cc40c3226da45b903f81d5f17d4c59",
+  "guide": "fb016d1192a550ab5fa93942c16564c6b4076af02e69f1e65d95337fee2a58f5",
+  "counts": {
+    "reference": 0,
+    "recognized": 0,
+    "considered_audio": 42,
+    "added_audio": 0,
+    "both": 0,
+    "n": 1916
+  },
+  "note": "Guide trigger counts on whole utterances. No topic annotations. No VAD. No audio retained."
+}

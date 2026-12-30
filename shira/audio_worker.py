@@ -13,6 +13,7 @@ from pathlib import Path
 
 import numpy as np
 
+from .continuation import ChatPause
 from .duplex import BLOCK, Decoder, Front
 from .events import SoundScene
 from .hearing import Listener
@@ -44,6 +45,8 @@ class Audio:
         self.listen_id = 0
         self.race = 0
         self.support = False
+        self.pause = ChatPause()
+        self.pause_lock = threading.RLock()
         self.front = None
         self.min_id = 0
         self.last_code = {}
@@ -64,8 +67,28 @@ class Audio:
             self.emit({"event": "error", "part": name, "reason": type(error).__name__})
 
     def report(self, item):
-        if item.get("id", self.min_id) >= self.min_id and self.listen_id:
-            self.emit(dict(**item, generation=self.listen_id))
+        with self.pause_lock:
+            if item.get("id", self.min_id) < self.min_id or not self.listen_id:
+                return
+            events = (item,)
+            if self.front is not None and self.support and not self.race:
+                events = self.pause.route(item, self.front.frames["mic"])
+            for event in events:
+                self.emit(dict(**event, generation=self.listen_id))
+
+    def advance_pause(self, *, flush=False):
+        if self.pause.pending is not None:
+            with self.pause_lock:
+                if (
+                    self.front is not None
+                    and self.listen_id
+                    and self.support
+                    and not self.race
+                ):
+                    for event in self.pause.tick(self.front.frames["mic"], flush=flush):
+                        self.emit(dict(**event, generation=self.listen_id))
+                else:
+                    self.pause.clear()
 
     def request(self, obj):
         op = obj["cmd"]
@@ -94,14 +117,24 @@ class Audio:
                 and type(serial) is int
                 and 0 <= serial < 2**63
             ):
-                self.race = serial
+                with self.pause_lock:
+                    if serial != self.race:
+                        self.pause.clear()
+                    self.race = serial
         elif op == "support":
             if self.listen_id and obj.get("generation") == self.listen_id:
-                self.support = obj.get("chat") is True
+                with self.pause_lock:
+                    if self.support != (obj.get("chat") is True):
+                        self.pause.clear()
+                    self.support = obj.get("chat") is True
         elif op == "setup":
-            self.support = obj.get("chat") is True
-            self.race = 0
-            self.listen_id = int(obj.get("generation", 0))
+            with self.pause_lock:
+                self.pause.clear()
+                self.support = obj.get("chat") is True
+                self.race = 0
+                self.listen_id = int(obj.get("generation", 0))
+                if self.front is not None:
+                    self.min_id = self.front.serial + 1
             if self.listen_id and self.front is None:
                 self.front = Front(
                     self.base,
@@ -125,9 +158,13 @@ class Audio:
             self.front.packet(
                 x, ref, obj.get("source", "mic"), bool(obj.get("playing"))
             )
+            if obj.get("source", "mic") == "mic":
+                self.advance_pause()
         elif op == "flush":
             if self.front:
                 self.front.end()
+                if self.listen_id:
+                    self.queue_asr(("seal", self.front.serial, self.listen_id))
         elif op == "input_reset":
             self.cancel_input()
         elif op in ("speak", "cancel"):
@@ -172,9 +209,11 @@ class Audio:
     def cancel_input(self):
         self.drain(self.asr)
         self.drain(self.scene)
-        if self.front:
-            self.front.cancel()
-            self.min_id = self.front.serial
+        with self.pause_lock:
+            self.pause.clear()
+            if self.front:
+                self.front.cancel()
+                self.min_id = self.front.serial
         self.queue_event("reset", None)
 
     def queue_asr(self, item):
@@ -187,9 +226,11 @@ class Audio:
             self.asr.put_nowait(item)
         except queue.Full:
             self.drain(self.asr)
-            self.front.reset()
-            self.min_id = self.front.serial
-            self.asr.put_nowait(("reset", self.min_id, None))
+            with self.pause_lock:
+                self.pause.clear()
+                self.front.reset()
+                self.min_id = self.front.serial
+                self.asr.put_nowait(("reset", self.min_id, None))
             self.emit({"event": "overrun", "part": "listening"})
 
     def queue_event(self, source, clip):
@@ -244,6 +285,10 @@ class Audio:
                     ear,
                     support,
                 )
+            if job[0] == "seal":
+                if job[2] == self.listen_id and job[1] >= self.min_id:
+                    self.advance_pause(flush=True)
+                continue
             if job[0] == "prime":
                 if job[2] == self.listen_id and job[1] >= self.min_id:
                     self.emit({"event": "ready", "generation": job[2]})

@@ -1109,7 +1109,24 @@ impl App {
                 };
                 #[cfg(test)]
                 self.state.race_chat.heard.push((body.to_owned(), vote));
-                if !body.is_empty() {
+                if let Some(prefix) = event["prior_clause"].as_str().filter(|p| {
+                    self.page == Page::Chat && self.state.mic && self.state.target.is_none()
+                        && !self.state.reader.active() && !self.state.pending && here == 0
+                        && !p.is_empty() && p.chars().count() <= 168
+                        && !body.is_empty() && body.chars().count() <= 168
+                }) {
+                    // The earlier clause is only a read-only chat cue. Never
+                    // feed joined speech to a game, action, dictation or tool.
+                    self.drop_spoken();
+                    let joined = format!("{prefix}. {body}");
+                    self.state.current = joined.clone();
+                    self.push(Line {
+                        body: joined,
+                        user: true,
+                        ..Default::default()
+                    });
+                    self.command(json!({"cmd":"ask","text":body,"prior_clause":prefix,"personal":false}));
+                } else if !body.is_empty() {
                     self.ask_with_race(
                         body,
                         false,
@@ -1573,6 +1590,23 @@ mod initiative_events {
         assert!(app.state.current.is_empty() && app.state.lines.is_empty());
         assert_eq!(app.state.id, 0);
         assert!(!app.state.busy && !app.state.pending && !app.state.mic);
+    }
+
+    #[test]
+    fn speaker_context_stays_in_the_chat_window() {
+        let (_, mut app) = fixture(Page::Chat);
+        app.state.mic = true;
+        app.sound.set_input(3);
+        let first = "Я сейчас в проводнике";
+        let last = "Какие кнопки нажать";
+        app.audio_event(json!({"event":"voicing","id":7,"generation":3}));
+        app.audio_event(json!({"event":"heard","id":7,"generation":3,"text":last, "prior_clause":first}));
+        assert_eq!(app.state.current, format!("{first}. {last}"));
+        let turns = app.state.lines.len();
+        app.audio_event(json!({"event":"heard","id":7,"generation":3,"text":last, "prior_clause":first}));
+        assert_eq!(app.state.lines.len(), turns);
+        assert!(!app.state.pending);
+        assert!(app.page == Page::Chat);
     }
 
     #[test]

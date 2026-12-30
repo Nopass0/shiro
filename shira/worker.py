@@ -575,7 +575,20 @@ class Local:
             return
         serial = obj["id"]
         q = obj.get("text", "") if op in {"ask", "comment"} else ""
-        if op == "ask":
+        if op == "ask" and "prior_clause" in obj:
+            # A combined turn can ask a question. No command routing, search,
+            # task selection, demonstration, note writes or lesson feedback.
+            from .continuation import joined_question
+
+            joined = joined_question(obj.pop("prior_clause"), q)
+            if (not joined or obj.get("demo") or obj.get("screen") or "mic" not in self.inputs
+                    or self.watch is not None or self.watching or self.actions.task is not None):
+                r = answer("Повтори, пожалуйста, сам вопрос.", "voice")
+            else:
+                obj["personal"] = False
+                q = joined
+                r = answer("", joined_speech=True)
+        elif op == "ask":
             if "idea_seq" in obj and not obj.get("demo"):
                 reply = self.ideas.request(
                     {"op": "turn", "seq": obj["idea_seq"]},
@@ -720,7 +733,7 @@ class Local:
             from .answer_bank import allowed
 
             r["can_correct"] = bool(allowed(q))
-        if r["status"] == "done" and not obj.get("demo"):
+        if r["status"] == "done" and not obj.get("demo") and not r.get("joined_speech"):
             if (
                 op == "ask"
                 and r["route"] == "chat"
