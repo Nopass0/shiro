@@ -1,0 +1,72 @@
+{
+  "seed": 51681,
+  "shape": [
+    72,
+    32,
+    7
+  ],
+  "params": 2567,
+  "updates": 850,
+  "batch": 384,
+  "threshold": 0.95,
+  "train": [
+    14001,
+    14240
+  ],
+  "development": [
+    14241,
+    14300
+  ],
+  "frames_per_scene": 64,
+  "examples_train": 47444,
+  "examples_dev": 11762,
+  "data_sha256": "52d331ecdb3f1b82218b68571dd4c23925d4c6676dcc939a9651eb42fa305df6",
+  "candidates": {
+    "statistics": {
+      "counts": [
+        1258,
+        1228,
+        1231,
+        1194,
+        1240,
+        1220,
+        4391
+      ],
+      "foreground": 7371,
+      "not_foreground": 4391,
+      "recognized_top1": 7030,
+      "accepted": 5754,
+      "accepted_correct": 5728,
+      "wrong_class": 15,
+      "wrong_patch": 11,
+      "recall": 0.777099,
+      "precision": 0.995481
+    },
+    "patch": {
+      "counts": [
+        1258,
+        1228,
+        1231,
+        1194,
+        1240,
+        1220,
+        4391
+      ],
+      "foreground": 7371,
+      "not_foreground": 4391,
+      "recognized_top1": 7334,
+      "accepted": 7262,
+      "accepted_correct": 7251,
+      "wrong_class": 1,
+      "wrong_patch": 10,
+      "recall": 0.98372,
+      "precision": 0.998485
+    }
+  },
+  "model_sha256": "ed873f170a0cfd21e021e1d5bdeecd6d84a71652a92711aad6f01e64bb26257b",
+  "parity": {
+    "rows": 11762,
+    "max_error": 4.76837158203125e-06,
+    "mean_error": 5.110098868499335e-07
+  }
+}

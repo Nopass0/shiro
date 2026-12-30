@@ -1,0 +1,81 @@
+{
+  "seed": 41793,
+  "shape": [
+    24,
+    36,
+    9
+  ],
+  "params": 1233,
+  "updates": 1300,
+  "batch": 384,
+  "train": [
+    15001,
+    15240
+  ],
+  "development": [
+    15241,
+    15300
+  ],
+  "ticks_per_scene": 210,
+  "examples_train": 19453,
+  "examples_dev": 4837,
+  "data_sha256": "6a89d698c0430a66a30e507b5289c4b8b4fe27489167df7de3be7180edbac024",
+  "candidates": {
+    "single": {
+      "mae_yaw_pitch": [
+        1.353769,
+        1.836733
+      ],
+      "buttons_f1": {
+        "forward": 0.971187,
+        "back": 0.170854,
+        "left": 0.0,
+        "right": 0.0,
+        "jump": 0.4447,
+        "run": 0.974443,
+        "tag": 0.840467
+      },
+      "all_buttons": 0.722555,
+      "target_counts": [
+        4149,
+        306,
+        161,
+        214,
+        509,
+        3959,
+        937
+      ]
+    },
+    "sequence": {
+      "mae_yaw_pitch": [
+        0.565945,
+        0.811001
+      ],
+      "buttons_f1": {
+        "forward": 0.977965,
+        "back": 0.539062,
+        "left": 0.418773,
+        "right": 0.482759,
+        "jump": 0.795389,
+        "run": 0.98051,
+        "tag": 0.927951
+      },
+      "all_buttons": 0.802357,
+      "target_counts": [
+        4149,
+        306,
+        161,
+        214,
+        509,
+        3959,
+        937
+      ]
+    }
+  },
+  "model_sha256": "83b5de24af4df61406d8664b99b7c4914a2e9f0e14e12f8dd513d0ba3830450d",
+  "parity": {
+    "rows": 4837,
+    "max_error": 5.7220458984375e-06,
+    "mean_error": 5.697040705854306e-07
+  }
+}
