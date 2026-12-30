@@ -135,3 +135,19 @@ def test_control_commands_and_validation_subsets():
         assert modes["full"]["matched"] == 7 and modes["full"]["refused_correctly"] == 3
     regression = report("order-regression")["full"]
     assert regression["matched"] == 120 and regression["refused_correctly"] == 400
+
+
+def test_first_new_requests_preserve_all_answers_and_release_hashes():
+    sample = report("intent-d-first")
+    digest = "4265a420eda8a24d2c0e87410b61b4ab80ab27b5f0d81ba73116729d2a7c9d1a"
+    raw = Path("data/office-intent-d.tsv").read_bytes()
+    assert hashlib.sha256(raw).hexdigest() == sample["expected_sha256"] == digest
+    assert sample["commit"] == "6ae36130a30aae8188c8ae95f61dad2a014492bc"
+    target = [row.split("\t")[2] for row in raw.decode().splitlines()]
+    assert len(target) == 20 and target.count("-") == 5
+    actual = sample["details"]
+    assert [d["id"] for d in actual] == list(range(1, 21))
+    assert [d["target"] for d in actual] == target
+    assert [d["id"] for d in actual if d["answer"] != "-"] == [5, 13, 15]
+    assert all(d["answer"] in (d["target"], "-") for d in actual)
+    assert sample["wrong_choice"] == 0 and sample["abstained_on_positive"] == 12
