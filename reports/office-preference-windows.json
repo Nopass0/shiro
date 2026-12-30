@@ -1,0 +1,45 @@
+{
+  "ci": {
+    "run": 52821278970,
+    "job": 163507401144,
+    "commit": "08829a6",
+    "artifact": 18270153473,
+    "artifact_sha256": "aab6bdae9a428f807e19a6e4124740cb2f6362f33f85e5147e8dc893015bc437"
+  },
+  "seed": 142417641,
+  "client": "Win32 WM_PRINTCLIENT",
+  "frames": 20,
+  "presses": 13,
+  "total_ms": 6092,
+  "learn_to_frame_ms": 164,
+  "reload_to_frame_ms": 518,
+  "apply_to_frame_ms": 148,
+  "compare_to_frame_ms": 330,
+  "save_to_frame_ms": 162,
+  "source_sha256": {
+    "Учёт.csv": "43aa8038a3c99a941f241259974230032ee454a7f992c89c5fe210b93d360b01",
+    "Подтверждение.xlsx": "fa6487a04f5279b190243abca57dd97edc534283611db6f6f1b71cd66f15c0e7",
+    "Второй день.csv": "cbe1a35da0c1910d3f475496435ca534a2949dc1609b5ba1405aeb38d03d3b62",
+    "Зачисления.xlsx": "cbce0b627f30a905f2cb62246d16d0044ad0b3fb7f541614c73164480d4efc87",
+    "В другой валюте.xlsx": "005457aaf3626e07eed982d8626a5f8d296dbd1f059c55da2f0c340dba857690"
+  },
+  "images_sha256": "b38f0ab249c63be09f8d4c8e83b614b447391f4c0483623a3070839ed64f0bda",
+  "book_sha256": "e3fee999f859218af93c325aff289f7918ef07e97ac9416fb443f6f9433fecce",
+  "first": {
+    "sum_a": 41663,
+    "sum_b": 41729,
+    "delta": 66,
+    "prices": 7447,
+    "changed": 2
+  },
+  "second": {
+    "sum_a": 42854,
+    "sum_b": 42904,
+    "delta": 50,
+    "prices": 7729,
+    "changed": 2
+  },
+  "rows": 13,
+  "files_written": 1,
+  "mails_sent": 0
+}
