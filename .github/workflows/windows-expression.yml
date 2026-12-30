@@ -1,0 +1,41 @@
+name: Shiro Windows expressive voice
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  OMP_NUM_THREADS: '1'
+  MKL_NUM_THREADS: '1'
+  OPENBLAS_NUM_THREADS: '1'
+  PYTHONUTF8: '1'
+jobs:
+  voice:
+    name: CPU rehearsal of six affect changes
+    runs-on: windows-2025
+    timeout-minutes: 13
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - name: Prepare CPU laboratory
+        run: |
+          Get-CimInstance Win32_Processor | Select-Object Name,NumberOfLogicalProcessors | Format-List
+          python -m pip install --only-binary=:all: numpy==2.2.6 onnxruntime==1.24.4 onnx==1.24.0 safetensors==0.8.0 requests scipy==1.15.3 pytest
+          if ($LASTEXITCODE -ne 0) { throw 'Speech dependency installation failed' }
+          python -m pip install --only-binary=:all: --index-url https://download.pytorch.org/whl/cpu torch==2.8.0
+          if ($LASTEXITCODE -ne 0) { throw 'CPU PyTorch unavailable' }
+      - name: Build and verify on-device speech graphs
+        run: python -B -u -m bench.voice_setup --base .local/models
+      - name: Alternate old and new synthesis for the same state
+        run: python -B -u -m bench.affective_samples staging/expression
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: voice-expression
+          retention-days: 4
+          path: staging/expression/
+          if-no-files-found: error
