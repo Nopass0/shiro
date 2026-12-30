@@ -45,11 +45,12 @@ def menu(words, seed):
         if dark
         else ("#e8edf3", "#ffffff", "#1a2d45", "#d1dbe8")
     )
-    w, h = 944, 480
+    count = max(5, (len(words) + 2) // 3)
+    w, h = 944, 25 + 91 * count
     m = Image.new("RGB", (w, h), color)
     p = ImageDraw.Draw(m)
     cells = []
-    indices = np.random.default_rng(5507 + seed).permutation(15)
+    indices = np.random.default_rng(5507 + seed).permutation(3 * count)
     for idx, s in zip(indices, words):
         col, row = int(idx % 3), int(idx // 3)
         x, y = 16 + col * 306, 16 + row * 91
@@ -79,7 +80,7 @@ def percentiles(v):
     return np.percentile(v, [50, 95, 99, 100]).round(3).tolist() if v else []
 
 
-def assess(root, net, part, dest):
+def assess(root, net, part, dest, paired=False):
     import cv2
 
     cv2.setNumThreads(1)
@@ -90,7 +91,7 @@ def assess(root, net, part, dest):
     results, hits, exact, symbolic = [], [], [], []
     selected = []
     dest.mkdir(parents=True, exist_ok=True)
-    for i, spec, mode, names, target in displays(part):
+    for i, spec, mode, names, target in displays(part, paired=paired):
         if previous != i:
             with np.load(root / part / f"{i:05d}.npz", allow_pickle=False) as f:
                 assert str(f["spec"]) == json.dumps(spec)
@@ -176,6 +177,7 @@ def assess(root, net, part, dest):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("parts", nargs="+", choices=["dev", "test", "new"])
+    parser.add_argument("--paired", action="store_true")
     parser.add_argument("--root", type=Path, default=HOME)
     parser.add_argument("--weights", type=Path, default=Path("models/point_speech.npz"))
     parser.add_argument("--output", type=Path, default=HOME / "screens")
@@ -185,9 +187,10 @@ if __name__ == "__main__":
         "weights": hashlib.sha256(args.weights.read_bytes()).hexdigest(),
         "ocr": hashlib.sha256(Path("models/display.onnx").read_bytes()).hexdigest(),
         "fonts": FONTS,
+        "paired": args.paired,
     }
     for part in args.parts:
-        row = assess(args.root, model, part, args.output)
+        row = assess(args.root, model, part, args.output, args.paired)
         print(part, row, flush=True)
         data[part] = row
         (args.output / "screens.json").write_text(json.dumps(data, indent=2) + "\n")

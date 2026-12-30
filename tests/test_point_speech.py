@@ -94,9 +94,9 @@ def test_bounded_message():
 
 def test_spoken_duplicate_and_no_actions():
     state = {
-        "mean": np.zeros(44),
-        "scale": np.ones(44),
-        "0.weight": np.zeros((1, 44)),
+        "mean": np.zeros(43),
+        "scale": np.ones(43),
+        "0.weight": np.zeros((1, 43)),
         "0.bias": np.array([-5.0]),
     }
     state["0.weight"][0, 5] = 12.0
@@ -227,3 +227,34 @@ def test_worker_no_fallback(monkeypatch):
     index.caption = "Слово"
     index.complete = False
     assert not w.inspect(packet)["found"]
+
+
+def test_spoken_layout_balanced_by_query():
+    from bench.point_speech_fit import displays
+
+    seen = {}
+    for n, _, mode, labels, answer in displays("dev", paired=True):
+        if mode == "present":
+            assert labels.count(labels[answer]) == 1
+            seen[n] = list(labels), answer
+        elif mode in ("duplicate", "absent"):
+            orig, target = seen[n]
+            assert answer == -1 and len(orig) == len(labels)
+            assert sum(a != b for a, b in zip(orig, labels, strict=True)) == 1
+            assert labels.count(orig[target]) == (2 if mode == "duplicate" else 0)
+    assert len(seen) == 240 and len({len(r[0]) for r in seen.values()}) > 12
+
+
+def test_unrelated_caption_count_cannot_change_any_feature_or_score():
+    raw = "где корзина"
+    x = np.concatenate(blocks(raw))
+    words = ["корзина", "коробка", "размер страницы"]
+    short = shortlist(raw, x, words)
+    assert short is not None and short.features.shape == (2, 43)
+    for size in (3, 4, 8, 12, 13, 14, 15, 16, 23, 45, 48):
+        more = shortlist(raw, x, words + ["местоположение"] * (size - 3))
+        assert more is not None and more.names == short.names
+        assert np.array_equal(more.features, short.features)
+    model = PointSpeech(Path("models/point_speech.npz"))
+    original = model.pick(raw, x, words)
+    assert original == model.pick(raw, x, words + ["местоположение"] * 30)

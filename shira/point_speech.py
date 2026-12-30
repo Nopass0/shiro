@@ -135,7 +135,6 @@ def shortlist(raw, logp, labels):
     near = body_indices[0]
     beyond = body_indices[-1] + 1
     global_features = [
-        min(len(labels), 24),
         len(names),
         len(body),
         len(body.split()),
@@ -226,18 +225,18 @@ class PointSpeech:
     def __init__(self, path):
         with np.load(path, allow_pickle=False) as source:
             state = {k: source[k].astype("f") for k in source.files}
-        shapes = {"mean": (44,), "scale": (44,), "threshold": (1,)}
+        shapes = {"mean": (43,), "scale": (43,), "threshold": (1,)}
         if "3.weight" in state:
             shapes.update(
                 {
-                    "0.weight": (20, 44),
+                    "0.weight": (20, 43),
                     "0.bias": (20,),
                     "3.weight": (1, 20),
                     "3.bias": (1,),
                 }
             )
         else:
-            shapes.update({"0.weight": (1, 44), "0.bias": (1,)})
+            shapes.update({"0.weight": (1, 43), "0.bias": (1,)})
         if (
             set(shapes) != set(state)
             or any(

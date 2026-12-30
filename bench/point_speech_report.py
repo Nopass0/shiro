@@ -16,11 +16,11 @@ from shira.point_speech import PointSpeech, choose
 
 
 def report(root, dest, weight):
-    chosen = json.loads((root / "fit/fit.json").read_text())
+    chosen = json.loads((root / "twins/fit.json").read_text())
     assert not chosen["partial"]
     assert chosen["train"]["observations"] == 1130
     assert chosen["dev"]["observations"] == 290
-    fit = root / "fit" / (chosen["chosen"] + ".npz")
+    fit = root / "twins" / (chosen["chosen"] + ".npz")
     assert fit.read_bytes() == weight.read_bytes()
     net = PointSpeech(weight)
     data = {
@@ -39,7 +39,7 @@ def report(root, dest, weight):
             rows = combined
             meta = {}
         else:
-            rows, meta = get(root, part)
+            rows, meta = get(root, part, paired=True)
             if part != "dev":
                 combined.extend(rows)
         times = []
@@ -84,7 +84,7 @@ def report(root, dest, weight):
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("--root", type=Path, default=HOME)
-    p.add_argument("--dest", type=Path, default=Path("reports/point_speech.json"))
+    p.add_argument("--dest", type=Path, default=Path("reports/point_speech_twins.json"))
     p.add_argument("--weights", type=Path, default=Path("models/point_speech.npz"))
     a = p.parse_args()
     report(a.root, a.dest, a.weights)

@@ -30,10 +30,28 @@ from bench.short_ru import FILES
 from shira.one_value import edits, fold
 from shira.point_speech import CUES, PointSpeech, decode, label, reply, request
 
-PIN = "f2e11c84c68c2f04047ef8bb2e0423141d0d1a37442d2dbf9e39065e28ad58f2"
+PIN = "51a958d7e304a78e416b24a41bfaed840fc717cc425f697b0b0d0f5df059be93"
 COMMANDS = frozenset(
-    "открой скажи поставь включи выключи нажми отправь перейди сохрани "
-    "дай добавь запусти позвони откройте покажите смотреть напиши удали".split()
+    [
+        "открой",
+        "скажи",
+        "поставь",
+        "включи",
+        "выключи",
+        "нажми",
+        "отправь",
+        "перейди",
+        "сохрани",
+        "дай",
+        "добавь",
+        "запусти",
+        "позвони",
+        "откройте",
+        "покажите",
+        "смотреть",
+        "напиши",
+        "удали",
+    ]
 )
 
 
@@ -177,7 +195,7 @@ if __name__ == "__main__":
     p.add_argument("--graph", type=Path, default=Path(".local/models/tone.onnx"))
     p.add_argument("--work", type=Path)
     p.add_argument(
-        "--report", type=Path, default=Path("reports/point_speech_golos.json")
+        "--report", type=Path, default=Path("reports/point_speech_twins_golos.json")
     )
     a = p.parse_args()
     run(a.work, a.report, a.graph)

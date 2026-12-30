@@ -25,9 +25,12 @@ SPLITS = {
 }
 
 
-def displays(part):
+def displays(part, *, paired=False):
     groups = captions(part)
     all_words = functools.reduce(operator.iadd, groups, [])
+    if paired:
+        yield from twins(part, all_words, groups)
+        return
     for i, spec in enumerate(items(part)):
         _, block, pos, mode, _, caption, _ = spec
         base = groups[block].copy()
@@ -50,7 +53,37 @@ def displays(part):
             yield i, spec, "duplicate", duplicate, -1
 
 
-def get(root, part, *, partial=False):
+def twins(part, all_words, groups):
+    # Each utterance has the same number of captions in all conditions.
+    # Replace the answer by a decoy instead of removing it. Keep a random
+    # number of low-distance competitors, and vary the menu's cardinality.
+    for i, spec in enumerate(items(part)):
+        _, block, _, mode, _, caption, _ = spec
+        rng = np.random.default_rng(i * 11 + 710)
+        n = int(rng.choice([3, 5, 7, 9, 10, 11, 14, 15, 16, 18, 20, 23, 26, 31]))
+        cue = caption or groups[block][spec[2]]
+        pool = sorted(
+            (w for w in all_words if w != cue),
+            key=lambda w: (edits(w, cue), w),
+        )
+        m = min(n - 1, int(rng.integers(0, 6)))
+        chosen = list(rng.choice(pool[m + 1 :], n - m - 1, replace=False))
+        names = [cue, *pool[:m], *(str(w) for w in chosen)]
+        rng.shuffle(names)
+        if not caption:
+            yield i, spec, mode, names, -1
+            continue
+        target = names.index(cue)
+        yield i, spec, "present", names, target
+        absent = names.copy()
+        absent[target] = pool[m]
+        yield i, spec, "absent", absent, -1
+        duplicate = names.copy()
+        duplicate[(target + int(rng.integers(1, n))) % n] = cue
+        yield i, spec, "duplicate", duplicate, -1
+
+
+def get(root, part, *, partial=False, paired=False):
     specs = items(part)
     assert hashlib.sha256(repr(specs).encode()).hexdigest() == SPLITS[part]
     old = None
@@ -58,7 +91,7 @@ def get(root, part, *, partial=False):
     digest = hashlib.sha256()
     times = []
     sizes = []
-    for i, spec, mode, labels, target in displays(part):
+    for i, spec, mode, labels, target in displays(part, paired=paired):
         path = root / part / f"{i:05d}.npz"
         if partial and not path.is_file():
             continue
@@ -125,7 +158,7 @@ def metrics(rows, indices, group=None):
 
 
 def matrix(rows):
-    x = np.zeros((len(rows), 24, 44), "f")
+    x = np.zeros((len(rows), 24, 43), "f")
     m = np.zeros((len(rows), 24), bool)
     y = np.full((len(rows),), 24, np.int64)
     for i, r in enumerate(rows):
@@ -164,10 +197,10 @@ def fit(train, dev, seed, linear, ss, steps):
     tx, tm, ty = tensors(train)
     vx, vm, vy = tensors(dev)
     net = (
-        nn.Sequential(nn.Linear(44, 1))
+        nn.Sequential(nn.Linear(43, 1))
         if linear
         else nn.Sequential(
-            nn.Linear(44, 20), nn.SiLU(), nn.Dropout(0.10), nn.Linear(20, 1)
+            nn.Linear(43, 20), nn.SiLU(), nn.Dropout(0.10), nn.Linear(20, 1)
         )
     )
     opt = (
@@ -221,8 +254,8 @@ def tune(state, dev):
 def run(a):
     t = time.monotonic()
     a.out.mkdir(parents=True, exist_ok=True)
-    train, meta = get(a.root, "train", partial=a.partial)
-    dev, info = get(a.root, "dev")
+    train, meta = get(a.root, "train", partial=a.partial, paired=True)
+    dev, info = get(a.root, "dev", paired=True)
     print(meta, info, flush=True)
     tm, dm = matrix(train), matrix(dev)
     print("direct", metrics(dev, [r["direct"] for r in dev]), flush=True)
@@ -255,7 +288,7 @@ def run(a):
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("--root", type=Path, default=HOME)
-    p.add_argument("--out", type=Path, default=HOME / "fit")
+    p.add_argument("--out", type=Path, default=HOME / "twins")
     p.add_argument("--steps", type=int, default=900)
     p.add_argument("--seeds", nargs="+", type=int, default=[197, 617, 947])
     p.add_argument("--partial", action="store_true")
