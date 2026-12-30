@@ -1,0 +1,148 @@
+{
+  "initialized_ms": 3782.094,
+  "late_over_8ms": 0,
+  "max_backlog": 1,
+  "peak_late_ms": 0.834,
+  "callbacks": 3072,
+  "cost_ms_p50_95_99": [
+    0.012,
+    0.037,
+    0.0513
+  ],
+  "turns": [
+    {
+      "text": "Напиши подтверждение встречи по проекту Родник.",
+      "start": 1386.0625,
+      "end": 4086.875,
+      "raw": "напиши подтверждение встречи по проекту родник",
+      "recognized_ms": 4530,
+      "after_ms": 443.125
+    },
+    {
+      "text": "Первый вариант.",
+      "start": 6756.8125,
+      "end": 7606.75,
+      "raw": "первый вариант",
+      "recognized_ms": 8006,
+      "after_ms": 399.25
+    },
+    {
+      "text": "Прочитай черновик.",
+      "start": 9664.25,
+      "end": 10779.3125,
+      "raw": "прочитайте вновик",
+      "recognized_ms": 11233,
+      "after_ms": 453.6875
+    },
+    {
+      "text": "Сожми до одной фразы.",
+      "start": 12030.0,
+      "end": 13392.5,
+      "raw": "сожми до одной фразы",
+      "recognized_ms": 13832,
+      "after_ms": 439.5
+    },
+    {
+      "text": "Озвучь этот черновик.",
+      "start": 16419.0,
+      "end": 17670.6875,
+      "raw": "озвучь этот черновик",
+      "recognized_ms": 18117,
+      "after_ms": 446.3125
+    }
+  ],
+  "texts": [
+    "Здравствуйте! Подтверждаю, что буду на встрече в 13:15.",
+    "Подтверждаю встречу в 13:15."
+  ],
+  "menu": true,
+  "first_choice_ms": 4530,
+  "first_text_ms": 8168,
+  "playback": {
+    "first_8ms_block_ms": 11400,
+    "last_8ms_block_end_ms": 21608,
+    "first_after_input_ms": 620.6875,
+    "dip_after_interruption_ms": 66.0,
+    "hold_after_interruption_ms": 130.0,
+    "changed_ms": 13838,
+    "changed_after_input_ms": 445.5,
+    "resume_after_input_ms": 569.3125,
+    "last_peak_before_hold_ms": 12088.479
+  },
+  "archive": "7651389bc9714e8033c4411e53dd68f7cf0a7169c8d984923998e07243d81f53",
+  "session": "2d5f14378c956e1c189ad72ef66292bba68aa9c9846111f6851da9df5961ee59",
+  "inputs": {
+    "assets": {
+      "mel/text.onnx": "292359a2ff97cfb4c30d30d97bfd5755167b146b7c83fd8f939377dff78fa228",
+      "mel/prior.onnx": "a19d78ece0e8f5e7f7455cd91ceb025b8ccc15245d7d8b9f4842ceef76987679",
+      "mel/flow.onnx": "1d13e5883964a3a68cea7303fa77899d6ea9de1eb67628945a961ec3c1736674",
+      "mel/vocos.onnx": "66d25a15c1f3d659f7dcd7b9ddaeec034adcc58aadd37c34f9805517bbdb5d84",
+      "accent.bin": "3612fcf980eb19ee96ce0be4ba633357acb0bed19b200a98bbb54ec205de1f0f",
+      "tone.onnx": "b7e843dee0e656374e778171f9eaf0fbf2cc40c3226da45b903f81d5f17d4c59",
+      "asr_vocab.json": "9b5c1255eb3d2e2bcd3021fd9edb606fef735c3a3fc9841e56f3014829ea25a6",
+      "vad.onnx": "a4a068cd6cf1ea8355b84327595838ca748ec29a25bc91fc82e6c299ccdc5808",
+      "voice_boundaries.npz": "56cc46d2c337e49b738c60ae4717b6084cd2844feb4c179fdf942e4ad46255ef",
+      "voice_gestures.npz": "73d408e4d28f94ab004df8fb566d45bf23f72f3dba773c7a8febdc17eeed4ae6",
+      "voice_expression.npz": "d9dc950bb59aff49796a7383803c795a5000beb7e71081eb33afeeb57745c822",
+      "voice_tint.npz": "eb136d05e45dcf58dbc6273e5fdf8fdf0cc23f356cd0ed1fe39e8c3c2c432189",
+      "voice_reactions.npz": "4f532db2e7edb9306c3924a7fd05442922eab3ae5829d807129422574192153b",
+      "voice_clusters.npz": "fc4dada87dd5af5634e5a582aca7734a95f40e53dfac65cab78cddeed7522b55",
+      "voice_release.npz": "9fe82386c72818a750157a6660893b0289243303e8ce6cad9189375551297f21",
+      "voice_stress.bin": "4b665e30b5e8336cb10447acb5af66627987933f3efd394c052f73e771fb92e1",
+      "voice_diction.npz": "3378f4941e153beae5777f17b17b0b1ecfe8a449ab044f83fd72de84ae11df45",
+      "voice_dialogue.npz": "40958c291a58fd3350094b070665f862fa9f77c8645f84ba9c316ba40eea7b9b",
+      "voice_profile.npz": "99ddccdc2873320a8400687f03bfaeccd8d0efe27e4f8ab5983bb366a1578ea3"
+    },
+    "speaker": "denis",
+    "inputs": [
+      "879bc365cb14d1380e3f5ed6044162ccf54c99f6161871569b7f830aec3ce841",
+      "5891b94580ae739a8cdc5d17591db6800333f85164d13599aca893883d99b9eb"
+    ],
+    "stimuli": {
+      "first": {
+        "items": [
+          {
+            "text": "Напиши подтверждение встречи по проекту Родник.",
+            "start_ms": 1386.0625,
+            "end_ms": 4086.875,
+            "packet_ms": 1152
+          },
+          {
+            "text": "Первый вариант.",
+            "start_ms": 6756.8125,
+            "end_ms": 7606.75,
+            "packet_ms": 6528
+          },
+          {
+            "text": "Прочитай черновик.",
+            "start_ms": 9664.25,
+            "end_ms": 10779.3125,
+            "packet_ms": 9408
+          }
+        ],
+        "sha256": "97537b684e0e84e9a921b5aa719ae4f3c8431ff5516363c6e7c429bc0418f05e"
+      },
+      "next": {
+        "items": [
+          {
+            "text": "Сожми до одной фразы.",
+            "start_ms": 246.0,
+            "end_ms": 1608.5,
+            "packet_ms": 0
+          },
+          {
+            "text": "Озвучь этот черновик.",
+            "start_ms": 4635.0,
+            "end_ms": 5886.6875,
+            "packet_ms": 4376
+          }
+        ],
+        "sha256": "60c62ee9ee7ab68c506cbaf09c6e0b527169f4e2c363ed6a5592e79de00d2a0d"
+      }
+    }
+  },
+  "spoken_samples": [
+    875520,
+    1037184
+  ]
+}
