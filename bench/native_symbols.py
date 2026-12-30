@@ -149,12 +149,32 @@ def summary(rows):
     }
 
 
-def run(out, pages):
+def engine(strokes):
+    """Select either frozen encoder for this isolated experiment only."""
+    from shira.symbol import SymbolPoint
+    from shira.watch import Watch
+    from shira.window_point import WindowPoint
+
+    root = Path("models")
+    camera = Camera(None, root)
+    camera.watcher = Watch(root, camera.confirm)
+    point = WindowPoint(root, ttl=2.0)
+    point.symbols = SymbolPoint(
+        root / "window_symbol.npz",
+        point.glyphs,
+        ttl=2.0,
+        strokes=root / "window_strokes.onnx" if strokes else None,
+    )
+    camera.watcher.pointer = point
+    return camera
+
+
+def run(out, pages, offset=0, strokes=False):
     if os.name != "nt" or os.environ.get("SHIRO_SYMBOL_BOARD") != "yes":
         raise RuntimeError("Windows lab only")
     out.mkdir(exist_ok=True, parents=True)
     cv2.setNumThreads(1)
-    camera = Camera(None, Path("models"))
+    camera = engine(strokes)
     rows = []
     with subprocess.Popen(
         [sys.executable, "-B", "-m", "bench.native_symbols_board"],
@@ -178,7 +198,7 @@ def run(out, pages):
                 raise ValueError("Accepted a stale click")
             if remote("finish") != {"events": [], "selected": []}:
                 raise ValueError("State changed for a stale page")
-            for page in range(pages):
+            for page in range(offset, offset + pages):
                 for slot in range(len(items(page)[1])):
                     rows.append(play(remote, camera, page, slot, len(rows), out))
                 print(page, summary(rows), flush=True)
@@ -203,6 +223,8 @@ def run(out, pages):
             for s in sorted({r["size"] for r in rows})
         },
         "stale_rejected": True,
+        "start_page": offset,
+        "encoder": "window_strokes.onnx" if strokes else "glyphs.onnx",
     }
     (out / "metrics.json").write_text(json.dumps(report, indent=2) + "\n")
     if not report["all"]["changed"]:
@@ -213,5 +235,7 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("output", type=Path)
     ap.add_argument("--pages", type=int, choices=range(3, 61, 3), default=30)
+    ap.add_argument("--offset", type=int, choices=(0, 96, 192), default=0)
+    ap.add_argument("--strokes", action="store_true")
     a = ap.parse_args()
-    run(a.output, a.pages)
+    run(a.output, a.pages, a.offset, a.strokes)

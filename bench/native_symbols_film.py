@@ -31,12 +31,13 @@ def font(n, strong=False):
     return ImageFont.truetype(BOLD if strong else REG, n)
 
 
-def load(root):
+def load(root, offset=0):
     trace = json.loads((root / "trace.json").read_bytes())
     if len(trace) != 270:
         raise ValueError("Not the 270-question trace")
     for i, r in enumerate(trace):
         p, slot = divmod(i, 9)
+        p += offset
         cells, commands, size = items(p)
         label = commands[slot]
         n = cells.count(label)

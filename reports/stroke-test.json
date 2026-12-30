@@ -1,0 +1,4901 @@
+{
+  "lock": "22a7a4bfde7c68af3af0f46ad2bf2aa242468cfa7eb74f5610c60c970eb056b9",
+  "shapes": {
+    "4": {
+      "n": 540,
+      "classes": 111,
+      "shape_by_size": {
+        "12": {
+          "original": 290,
+          "learned": 452
+        },
+        "16": {
+          "original": 305,
+          "learned": 459
+        },
+        "23": {
+          "original": 311,
+          "learned": 458
+        },
+        "30": {
+          "original": 306,
+          "learned": 456
+        }
+      }
+    },
+    "5": {
+      "n": 438,
+      "classes": 114,
+      "shape_by_size": {
+        "12": {
+          "original": 218,
+          "learned": 331
+        },
+        "16": {
+          "original": 225,
+          "learned": 339
+        },
+        "23": {
+          "original": 228,
+          "learned": 337
+        },
+        "30": {
+          "original": 230,
+          "learned": 346
+        }
+      }
+    }
+  },
+  "fresh": {
+    "n": 629,
+    "frames": 156,
+    "digest": "f07356a3d6f3d369348c6a87e17c3fce6fcc895bdcbcc3cb797b092836950de9",
+    "all": {
+      "old": {
+        "first": 384,
+        "hits": 178,
+        "wrong": 4,
+        "skip": 447,
+        "utility": 130
+      },
+      "retuned": {
+        "first": 384,
+        "hits": 204,
+        "wrong": 10,
+        "skip": 415,
+        "utility": 84
+      },
+      "weights": {
+        "first": 406,
+        "hits": 167,
+        "wrong": 7,
+        "skip": 455,
+        "utility": 83
+      },
+      "learned": {
+        "first": 406,
+        "hits": 198,
+        "wrong": 14,
+        "skip": 417,
+        "utility": 30
+      }
+    },
+    "cpu_ms_for_proposals_and_geometry_p50_p95": {
+      "old": [
+        71.1614,
+        188.377
+      ],
+      "learned": [
+        70.9467,
+        184.4999
+      ]
+    },
+    "by_targets": {
+      "1": {
+        "old": {
+          "first": 384,
+          "hits": 178,
+          "wrong": 4,
+          "skip": 447,
+          "utility": 130
+        },
+        "retuned": {
+          "first": 384,
+          "hits": 204,
+          "wrong": 10,
+          "skip": 415,
+          "utility": 84
+        },
+        "weights": {
+          "first": 406,
+          "hits": 167,
+          "wrong": 7,
+          "skip": 455,
+          "utility": 83
+        },
+        "learned": {
+          "first": 406,
+          "hits": 198,
+          "wrong": 14,
+          "skip": 417,
+          "utility": 30
+        }
+      }
+    },
+    "paired_frame_95_diff_hits_errors_utility": {
+      "old": {
+        "diff": [
+          20,
+          10,
+          -100
+        ],
+        "low": [
+          6.9750000000000085,
+          4.0,
+          -178.0
+        ],
+        "high": [
+          34.0,
+          17.0,
+          -31.0
+        ]
+      },
+      "retuned": {
+        "diff": [
+          -6,
+          4,
+          -54
+        ],
+        "low": [
+          -18.0,
+          1.0,
+          -108.0
+        ],
+        "high": [
+          6.0,
+          8.0,
+          -11.0
+        ]
+      },
+      "weights": {
+        "diff": [
+          31,
+          7,
+          -53
+        ],
+        "low": [
+          20.0,
+          2.0,
+          -128.02499999999998
+        ],
+        "high": [
+          43.0,
+          13.0,
+          8.0
+        ]
+      }
+    },
+    "by_name": {
+      "apps": {
+        "old": {
+          "first": 0,
+          "hits": 0,
+          "wrong": 0,
+          "skip": 2,
+          "utility": 0
+        },
+        "learned": {
+          "first": 0,
+          "hits": 0,
+          "wrong": 0,
+          "skip": 2,
+          "utility": 0
+        }
+      },
+      "back": {
+        "old": {
+          "first": 35,
+          "hits": 2,
+          "wrong": 0,
+          "skip": 40,
+          "utility": 2
+        },
+        "learned": {
+          "first": 37,
+          "hits": 13,
+          "wrong": 0,
+          "skip": 29,
+          "utility": 13
+        }
+      },
+      "captions": {
+        "old": {
+          "first": 0,
+          "hits": 0,
+          "wrong": 0,
+          "skip": 1,
+          "utility": 0
+        },
+        "learned": {
+          "first": 0,
+          "hits": 0,
+          "wrong": 0,
+          "skip": 1,
+          "utility": 0
+        }
+      },
+      "chrome": {
+        "old": {
+          "first": 13,
+          "hits": 3,
+          "wrong": 0,
+          "skip": 18,
+          "utility": 3
+        },
+        "learned": {
+          "first": 13,
+          "hits": 0,
+          "wrong": 0,
+          "skip": 21,
+          "utility": 0
+        }
+      },
+      "close": {
+        "old": {
+          "first": 15,
+          "hits": 0,
+          "wrong": 0,
+          "skip": 25,
+          "utility": 0
+        },
+        "learned": {
+          "first": 18,
+          "hits": 0,
+          "wrong": 0,
+          "skip": 25,
+          "utility": 0
+        }
+      },
+      "copilot": {
+        "old": {
+          "first": 5,
+          "hits": 4,
+          "wrong": 0,
+          "skip": 2,
+          "utility": 4
+        },
+        "learned": {
+          "first": 5,
+          "hits": 4,
+          "wrong": 0,
+          "skip": 2,
+          "utility": 4
+        }
+      },
+      "copy": {
+        "old": {
+          "first": 14,
+          "hits": 4,
+          "wrong": 0,
+          "skip": 11,
+          "utility": 4
+        },
+        "learned": {
+          "first": 14,
+          "hits": 6,
+          "wrong": 0,
+          "skip": 9,
+          "utility": 6
+        }
+      },
+      "delete": {
+        "old": {
+          "first": 6,
+          "hits": 2,
+          "wrong": 0,
+          "skip": 4,
+          "utility": 2
+        },
+        "learned": {
+          "first": 5,
+          "hits": 2,
+          "wrong": 0,
+          "skip": 4,
+          "utility": 2
+        }
+      },
+      "dislike": {
+        "old": {
+          "first": 2,
+          "hits": 2,
+          "wrong": 1,
+          "skip": 5,
+          "utility": -10
+        },
+        "learned": {
+          "first": 4,
+          "hits": 2,
+          "wrong": 1,
+          "skip": 5,
+          "utility": -10
+        }
+      },
+      "edge": {
+        "old": {
+          "first": 41,
+          "hits": 22,
+          "wrong": 0,
+          "skip": 21,
+          "utility": 22
+        },
+        "learned": {
+          "first": 41,
+          "hits": 22,
+          "wrong": 0,
+          "skip": 21,
+          "utility": 22
+        }
+      },
+      "expand": {
+        "old": {
+          "first": 1,
+          "hits": 0,
+          "wrong": 0,
+          "skip": 3,
+          "utility": 0
+        },
+        "learned": {
+          "first": 1,
+          "hits": 0,
+          "wrong": 1,
+          "skip": 2,
+          "utility": -12
+        }
+      },
+      "folder": {
+        "old": {
+          "first": 37,
+          "hits": 30,
+          "wrong": 0,
+          "skip": 10,
+          "utility": 30
+        },
+        "learned": {
+          "first": 37,
+          "hits": 36,
+          "wrong": 3,
+          "skip": 1,
+          "utility": 0
+        }
+      },
+      "forward": {
+        "old": {
+          "first": 17,
+          "hits": 3,
+          "wrong": 0,
+          "skip": 20,
+          "utility": 3
+        },
+        "learned": {
+          "first": 17,
+          "hits": 12,
+          "wrong": 0,
+          "skip": 11,
+          "utility": 12
+        }
+      },
+      "fullscreen": {
+        "old": {
+          "first": 0,
+          "hits": 0,
+          "wrong": 0,
+          "skip": 1,
+          "utility": 0
+        },
+        "learned": {
+          "first": 0,
+          "hits": 0,
+          "wrong": 0,
+          "skip": 1,
+          "utility": 0
+        }
+      },
+      "games": {
+        "old": {
+          "first": 0,
+          "hits": 0,
+          "wrong": 0,
+          "skip": 2,
+          "utility": 0
+        },
+        "learned": {
+          "first": 0,
+          "hits": 0,
+          "wrong": 0,
+          "skip": 2,
+          "utility": 0
+        }
+      },
+      "help": {
+        "old": {
+          "first": 1,
+          "hits": 0,
+          "wrong": 0,
+          "skip": 1,
+          "utility": 0
+        },
+        "learned": {
+          "first": 0,
+          "hits": 0,
+          "wrong": 0,
+          "skip": 1,
+          "utility": 0
+        }
+      },
+      "history": {
+        "old": {
+          "first": 0,
+          "hits": 0,
+          "wrong": 0,
+          "skip": 1,
+          "utility": 0
+        },
+        "learned": {
+          "first": 0,
+          "hits": 0,
+          "wrong": 0,
+          "skip": 1,
+          "utility": 0
+        }
+      },
+      "home": {
+        "old": {
+          "first": 7,
+          "hits": 4,
+          "wrong": 0,
+          "skip": 7,
+          "utility": 4
+        },
+        "learned": {
+          "first": 7,
+          "hits": 5,
+          "wrong": 1,
+          "skip": 5,
+          "utility": -7
+        }
+      },
+      "image": {
+        "old": {
+          "first": 0,
+          "hits": 0,
+          "wrong": 0,
+          "skip": 3,
+          "utility": 0
+        },
+        "learned": {
+          "first": 0,
+          "hits": 0,
+          "wrong": 0,
+          "skip": 3,
+          "utility": 0
+        }
+      },
+      "info": {
+        "old": {
+          "first": 16,
+          "hits": 16,
+          "wrong": 0,
+          "skip": 0,
+          "utility": 16
+        },
+        "learned": {
+          "first": 16,
+          "hits": 14,
+          "wrong": 0,
+          "skip": 2,
+          "utility": 14
+        }
+      },
+      "like": {
+        "old": {
+          "first": 2,
+          "hits": 0,
+          "wrong": 0,
+          "skip": 3,
+          "utility": 0
+        },
+        "learned": {
+          "first": 2,
+          "hits": 0,
+          "wrong": 0,
+          "skip": 3,
+          "utility": 0
+        }
+      },
+      "menu": {
+        "old": {
+          "first": 1,
+          "hits": 0,
+          "wrong": 0,
+          "skip": 1,
+          "utility": 0
+        },
+        "learned": {
+          "first": 1,
+          "hits": 1,
+          "wrong": 0,
+          "skip": 0,
+          "utility": 1
+        }
+      },
+      "minimize": {
+        "old": {
+          "first": 18,
+          "hits": 0,
+          "wrong": 0,
+          "skip": 19,
+          "utility": 0
+        },
+        "learned": {
+          "first": 19,
+          "hits": 0,
+          "wrong": 0,
+          "skip": 19,
+          "utility": 0
+        }
+      },
+      "more": {
+        "old": {
+          "first": 1,
+          "hits": 0,
+          "wrong": 0,
+          "skip": 26,
+          "utility": 0
+        },
+        "learned": {
+          "first": 2,
+          "hits": 0,
+          "wrong": 0,
+          "skip": 26,
+          "utility": 0
+        }
+      },
+      "mute": {
+        "old": {
+          "first": 1,
+          "hits": 1,
+          "wrong": 0,
+          "skip": 2,
+          "utility": 1
+        },
+        "learned": {
+          "first": 1,
+          "hits": 1,
+          "wrong": 0,
+          "skip": 2,
+          "utility": 1
+        }
+      },
+      "new": {
+        "old": {
+          "first": 14,
+          "hits": 0,
+          "wrong": 0,
+          "skip": 21,
+          "utility": 0
+        },
+        "learned": {
+          "first": 13,
+          "hits": 6,
+          "wrong": 0,
+          "skip": 15,
+          "utility": 6
+        }
+      },
+      "new folder": {
+        "old": {
+          "first": 0,
+          "hits": 0,
+          "wrong": 0,
+          "skip": 6,
+          "utility": 0
+        },
+        "learned": {
+          "first": 0,
+          "hits": 0,
+          "wrong": 0,
+          "skip": 6,
+          "utility": 0
+        }
+      },
+      "notification": {
+        "old": {
+          "first": 4,
+          "hits": 4,
+          "wrong": 0,
+          "skip": 0,
+          "utility": 4
+        },
+        "learned": {
+          "first": 4,
+          "hits": 4,
+          "wrong": 0,
+          "skip": 0,
+          "utility": 4
+        }
+      },
+      "other": {
+        "old": {
+          "first": 0,
+          "hits": 0,
+          "wrong": 0,
+          "skip": 9,
+          "utility": 0
+        },
+        "learned": {
+          "first": 0,
+          "hits": 0,
+          "wrong": 0,
+          "skip": 9,
+          "utility": 0
+        }
+      },
+      "outlook": {
+        "old": {
+          "first": 5,
+          "hits": 5,
+          "wrong": 0,
+          "skip": 0,
+          "utility": 5
+        },
+        "learned": {
+          "first": 5,
+          "hits": 5,
+          "wrong": 0,
+          "skip": 0,
+          "utility": 5
+        }
+      },
+      "play": {
+        "old": {
+          "first": 0,
+          "hits": 0,
+          "wrong": 0,
+          "skip": 7,
+          "utility": 0
+        },
+        "learned": {
+          "first": 5,
+          "hits": 0,
+          "wrong": 0,
+          "skip": 7,
+          "utility": 0
+        }
+      },
+      "profile": {
+        "old": {
+          "first": 0,
+          "hits": 0,
+          "wrong": 0,
+          "skip": 15,
+          "utility": 0
+        },
+        "learned": {
+          "first": 0,
+          "hits": 0,
+          "wrong": 4,
+          "skip": 11,
+          "utility": -48
+        }
+      },
+      "reload": {
+        "old": {
+          "first": 17,
+          "hits": 17,
+          "wrong": 0,
+          "skip": 0,
+          "utility": 17
+        },
+        "learned": {
+          "first": 17,
+          "hits": 10,
+          "wrong": 0,
+          "skip": 7,
+          "utility": 10
+        }
+      },
+      "restore": {
+        "old": {
+          "first": 19,
+          "hits": 16,
+          "wrong": 0,
+          "skip": 3,
+          "utility": 16
+        },
+        "learned": {
+          "first": 17,
+          "hits": 9,
+          "wrong": 0,
+          "skip": 10,
+          "utility": 9
+        }
+      },
+      "save": {
+        "old": {
+          "first": 2,
+          "hits": 0,
+          "wrong": 0,
+          "skip": 2,
+          "utility": 0
+        },
+        "learned": {
+          "first": 2,
+          "hits": 0,
+          "wrong": 0,
+          "skip": 2,
+          "utility": 0
+        }
+      },
+      "search": {
+        "old": {
+          "first": 10,
+          "hits": 0,
+          "wrong": 0,
+          "skip": 15,
+          "utility": 0
+        },
+        "learned": {
+          "first": 12,
+          "hits": 2,
+          "wrong": 0,
+          "skip": 13,
+          "utility": 2
+        }
+      },
+      "settings": {
+        "old": {
+          "first": 7,
+          "hits": 4,
+          "wrong": 0,
+          "skip": 13,
+          "utility": 4
+        },
+        "learned": {
+          "first": 14,
+          "hits": 3,
+          "wrong": 0,
+          "skip": 14,
+          "utility": 3
+        }
+      },
+      "share": {
+        "old": {
+          "first": 0,
+          "hits": 0,
+          "wrong": 0,
+          "skip": 3,
+          "utility": 0
+        },
+        "learned": {
+          "first": 2,
+          "hits": 0,
+          "wrong": 0,
+          "skip": 3,
+          "utility": 0
+        }
+      },
+      "shop": {
+        "old": {
+          "first": 42,
+          "hits": 39,
+          "wrong": 3,
+          "skip": 3,
+          "utility": 3
+        },
+        "learned": {
+          "first": 42,
+          "hits": 41,
+          "wrong": 3,
+          "skip": 1,
+          "utility": 5
+        }
+      },
+      "start": {
+        "old": {
+          "first": 14,
+          "hits": 0,
+          "wrong": 0,
+          "skip": 41,
+          "utility": 0
+        },
+        "learned": {
+          "first": 16,
+          "hits": 0,
+          "wrong": 0,
+          "skip": 41,
+          "utility": 0
+        }
+      },
+      "task view": {
+        "old": {
+          "first": 0,
+          "hits": 0,
+          "wrong": 0,
+          "skip": 44,
+          "utility": 0
+        },
+        "learned": {
+          "first": 0,
+          "hits": 0,
+          "wrong": 1,
+          "skip": 43,
+          "utility": -12
+        }
+      },
+      "up": {
+        "old": {
+          "first": 17,
+          "hits": 0,
+          "wrong": 0,
+          "skip": 29,
+          "utility": 0
+        },
+        "learned": {
+          "first": 17,
+          "hits": 0,
+          "wrong": 0,
+          "skip": 29,
+          "utility": 0
+        }
+      },
+      "video": {
+        "old": {
+          "first": 0,
+          "hits": 0,
+          "wrong": 0,
+          "skip": 3,
+          "utility": 0
+        },
+        "learned": {
+          "first": 0,
+          "hits": 0,
+          "wrong": 0,
+          "skip": 3,
+          "utility": 0
+        }
+      },
+      "volume": {
+        "old": {
+          "first": 0,
+          "hits": 0,
+          "wrong": 0,
+          "skip": 1,
+          "utility": 0
+        },
+        "learned": {
+          "first": 0,
+          "hits": 0,
+          "wrong": 0,
+          "skip": 1,
+          "utility": 0
+        }
+      },
+      "zoom in": {
+        "old": {
+          "first": 0,
+          "hits": 0,
+          "wrong": 0,
+          "skip": 2,
+          "utility": 0
+        },
+        "learned": {
+          "first": 0,
+          "hits": 0,
+          "wrong": 0,
+          "skip": 2,
+          "utility": 0
+        }
+      },
+      "zoom out": {
+        "old": {
+          "first": 0,
+          "hits": 0,
+          "wrong": 0,
+          "skip": 2,
+          "utility": 0
+        },
+        "learned": {
+          "first": 0,
+          "hits": 0,
+          "wrong": 0,
+          "skip": 2,
+          "utility": 0
+        }
+      }
+    }
+  },
+  "hero": {
+    "n": 3182,
+    "frames": 56,
+    "digest": "596401dabb7b65a50aaeeacfd5de4ecbab18d744a1a134925f478d46235e670d",
+    "all": {
+      "old": {
+        "first": 1334,
+        "hits": 877,
+        "wrong": 20,
+        "skip": 2285,
+        "utility": 637
+      },
+      "retuned": {
+        "first": 1334,
+        "hits": 935,
+        "wrong": 23,
+        "skip": 2224,
+        "utility": 659
+      },
+      "weights": {
+        "first": 1826,
+        "hits": 1450,
+        "wrong": 19,
+        "skip": 1713,
+        "utility": 1222
+      },
+      "learned": {
+        "first": 1826,
+        "hits": 1477,
+        "wrong": 21,
+        "skip": 1684,
+        "utility": 1225
+      }
+    },
+    "cpu_ms_for_proposals_and_geometry_p50_p95": {
+      "old": [
+        26.2853,
+        83.9047
+      ],
+      "learned": [
+        26.497,
+        103.2418
+      ]
+    },
+    "by_targets": {
+      "0": {
+        "old": {
+          "first": 0,
+          "hits": 0,
+          "wrong": 10,
+          "skip": 998,
+          "utility": -120
+        },
+        "retuned": {
+          "first": 0,
+          "hits": 0,
+          "wrong": 12,
+          "skip": 996,
+          "utility": -144
+        },
+        "weights": {
+          "first": 0,
+          "hits": 0,
+          "wrong": 13,
+          "skip": 995,
+          "utility": -156
+        },
+        "learned": {
+          "first": 0,
+          "hits": 0,
+          "wrong": 13,
+          "skip": 995,
+          "utility": -156
+        }
+      },
+      "1": {
+        "old": {
+          "first": 1334,
+          "hits": 877,
+          "wrong": 7,
+          "skip": 1147,
+          "utility": 793
+        },
+        "retuned": {
+          "first": 1334,
+          "hits": 935,
+          "wrong": 6,
+          "skip": 1090,
+          "utility": 863
+        },
+        "weights": {
+          "first": 1826,
+          "hits": 1450,
+          "wrong": 1,
+          "skip": 580,
+          "utility": 1438
+        },
+        "learned": {
+          "first": 1826,
+          "hits": 1477,
+          "wrong": 2,
+          "skip": 552,
+          "utility": 1453
+        }
+      },
+      "2": {
+        "old": {
+          "first": 0,
+          "hits": 0,
+          "wrong": 3,
+          "skip": 140,
+          "utility": -36
+        },
+        "retuned": {
+          "first": 0,
+          "hits": 0,
+          "wrong": 5,
+          "skip": 138,
+          "utility": -60
+        },
+        "weights": {
+          "first": 0,
+          "hits": 0,
+          "wrong": 5,
+          "skip": 138,
+          "utility": -60
+        },
+        "learned": {
+          "first": 0,
+          "hits": 0,
+          "wrong": 6,
+          "skip": 137,
+          "utility": -72
+        }
+      }
+    },
+    "paired_frame_95_diff_hits_errors_utility": {
+      "old": {
+        "diff": [
+          600,
+          1,
+          588
+        ],
+        "low": [
+          526.975,
+          -11.0,
+          414.0
+        ],
+        "high": [
+          678.0,
+          13.0,
+          766.0
+        ]
+      },
+      "retuned": {
+        "diff": [
+          542,
+          -2,
+          566
+        ],
+        "low": [
+          474.975,
+          -13.0,
+          410.975
+        ],
+        "high": [
+          614.0,
+          9.0,
+          724.0
+        ]
+      },
+      "weights": {
+        "diff": [
+          27,
+          2,
+          3
+        ],
+        "low": [
+          12.0,
+          -3.0,
+          -57.0
+        ],
+        "high": [
+          42.02500000000009,
+          7.0,
+          61.0
+        ]
+      }
+    },
+    "by_name": {
+      "add user": {
+        "old": {
+          "first": 7,
+          "hits": 0,
+          "wrong": 0,
+          "skip": 26,
+          "utility": 0
+        },
+        "learned": {
+          "first": 8,
+          "hits": 0,
+          "wrong": 0,
+          "skip": 26,
+          "utility": 0
+        }
+      },
+      "align left": {
+        "old": {
+          "first": 8,
+          "hits": 5,
+          "wrong": 0,
+          "skip": 21,
+          "utility": 5
+        },
+        "learned": {
+          "first": 7,
+          "hits": 7,
+          "wrong": 0,
+          "skip": 19,
+          "utility": 7
+        }
+      },
+      "align right": {
+        "old": {
+          "first": 7,
+          "hits": 2,
+          "wrong": 0,
+          "skip": 20,
+          "utility": 2
+        },
+        "learned": {
+          "first": 6,
+          "hits": 4,
+          "wrong": 0,
+          "skip": 18,
+          "utility": 4
+        }
+      },
+      "apps": {
+        "old": {
+          "first": 0,
+          "hits": 0,
+          "wrong": 0,
+          "skip": 29,
+          "utility": 0
+        },
+        "learned": {
+          "first": 18,
+          "hits": 11,
+          "wrong": 0,
+          "skip": 18,
+          "utility": 11
+        }
+      },
+      "archive": {
+        "old": {
+          "first": 18,
+          "hits": 18,
+          "wrong": 0,
+          "skip": 13,
+          "utility": 18
+        },
+        "learned": {
+          "first": 18,
+          "hits": 18,
+          "wrong": 0,
+          "skip": 13,
+          "utility": 18
+        }
+      },
+      "attach": {
+        "old": {
+          "first": 17,
+          "hits": 2,
+          "wrong": 0,
+          "skip": 28,
+          "utility": 2
+        },
+        "learned": {
+          "first": 18,
+          "hits": 9,
+          "wrong": 1,
+          "skip": 20,
+          "utility": -3
+        }
+      },
+      "back": {
+        "old": {
+          "first": 21,
+          "hits": 8,
+          "wrong": 0,
+          "skip": 24,
+          "utility": 8
+        },
+        "learned": {
+          "first": 21,
+          "hits": 16,
+          "wrong": 1,
+          "skip": 15,
+          "utility": 4
+        }
+      },
+      "battery": {
+        "old": {
+          "first": 20,
+          "hits": 12,
+          "wrong": 0,
+          "skip": 19,
+          "utility": 12
+        },
+        "learned": {
+          "first": 22,
+          "hits": 18,
+          "wrong": 0,
+          "skip": 13,
+          "utility": 18
+        }
+      },
+      "bold": {
+        "old": {
+          "first": 16,
+          "hits": 16,
+          "wrong": 0,
+          "skip": 11,
+          "utility": 16
+        },
+        "learned": {
+          "first": 16,
+          "hits": 16,
+          "wrong": 0,
+          "skip": 11,
+          "utility": 16
+        }
+      },
+      "book": {
+        "old": {
+          "first": 7,
+          "hits": 0,
+          "wrong": 1,
+          "skip": 27,
+          "utility": -12
+        },
+        "learned": {
+          "first": 18,
+          "hits": 18,
+          "wrong": 0,
+          "skip": 10,
+          "utility": 18
+        }
+      },
+      "brush": {
+        "old": {
+          "first": 1,
+          "hits": 0,
+          "wrong": 0,
+          "skip": 35,
+          "utility": 0
+        },
+        "learned": {
+          "first": 19,
+          "hits": 5,
+          "wrong": 0,
+          "skip": 30,
+          "utility": 5
+        }
+      },
+      "calculator": {
+        "old": {
+          "first": 10,
+          "hits": 4,
+          "wrong": 1,
+          "skip": 25,
+          "utility": -8
+        },
+        "learned": {
+          "first": 12,
+          "hits": 9,
+          "wrong": 1,
+          "skip": 20,
+          "utility": -3
+        }
+      },
+      "calendar": {
+        "old": {
+          "first": 11,
+          "hits": 1,
+          "wrong": 0,
+          "skip": 29,
+          "utility": 1
+        },
+        "learned": {
+          "first": 21,
+          "hits": 21,
+          "wrong": 0,
+          "skip": 9,
+          "utility": 21
+        }
+      },
+      "call": {
+        "old": {
+          "first": 14,
+          "hits": 2,
+          "wrong": 0,
+          "skip": 24,
+          "utility": 2
+        },
+        "learned": {
+          "first": 15,
+          "hits": 14,
+          "wrong": 0,
+          "skip": 12,
+          "utility": 14
+        }
+      },
+      "camera": {
+        "old": {
+          "first": 18,
+          "hits": 18,
+          "wrong": 0,
+          "skip": 15,
+          "utility": 18
+        },
+        "learned": {
+          "first": 18,
+          "hits": 17,
+          "wrong": 0,
+          "skip": 16,
+          "utility": 17
+        }
+      },
+      "chart": {
+        "old": {
+          "first": 7,
+          "hits": 6,
+          "wrong": 0,
+          "skip": 26,
+          "utility": 6
+        },
+        "learned": {
+          "first": 18,
+          "hits": 17,
+          "wrong": 0,
+          "skip": 15,
+          "utility": 17
+        }
+      },
+      "chat": {
+        "old": {
+          "first": 2,
+          "hits": 0,
+          "wrong": 0,
+          "skip": 28,
+          "utility": 0
+        },
+        "learned": {
+          "first": 3,
+          "hits": 0,
+          "wrong": 2,
+          "skip": 26,
+          "utility": -24
+        }
+      },
+      "check": {
+        "old": {
+          "first": 13,
+          "hits": 12,
+          "wrong": 3,
+          "skip": 8,
+          "utility": -24
+        },
+        "learned": {
+          "first": 14,
+          "hits": 14,
+          "wrong": 0,
+          "skip": 9,
+          "utility": 14
+        }
+      },
+      "checked": {
+        "old": {
+          "first": 0,
+          "hits": 0,
+          "wrong": 0,
+          "skip": 27,
+          "utility": 0
+        },
+        "learned": {
+          "first": 19,
+          "hits": 19,
+          "wrong": 0,
+          "skip": 8,
+          "utility": 19
+        }
+      },
+      "close": {
+        "old": {
+          "first": 25,
+          "hits": 9,
+          "wrong": 0,
+          "skip": 23,
+          "utility": 9
+        },
+        "learned": {
+          "first": 26,
+          "hits": 19,
+          "wrong": 0,
+          "skip": 13,
+          "utility": 19
+        }
+      },
+      "cloud": {
+        "old": {
+          "first": 17,
+          "hits": 10,
+          "wrong": 0,
+          "skip": 20,
+          "utility": 10
+        },
+        "learned": {
+          "first": 17,
+          "hits": 14,
+          "wrong": 1,
+          "skip": 15,
+          "utility": 2
+        }
+      },
+      "code": {
+        "old": {
+          "first": 19,
+          "hits": 17,
+          "wrong": 0,
+          "skip": 13,
+          "utility": 17
+        },
+        "learned": {
+          "first": 19,
+          "hits": 18,
+          "wrong": 0,
+          "skip": 12,
+          "utility": 18
+        }
+      },
+      "comment": {
+        "old": {
+          "first": 13,
+          "hits": 12,
+          "wrong": 2,
+          "skip": 13,
+          "utility": -12
+        },
+        "learned": {
+          "first": 15,
+          "hits": 14,
+          "wrong": 1,
+          "skip": 12,
+          "utility": 2
+        }
+      },
+      "copy": {
+        "old": {
+          "first": 3,
+          "hits": 0,
+          "wrong": 0,
+          "skip": 23,
+          "utility": 0
+        },
+        "learned": {
+          "first": 10,
+          "hits": 2,
+          "wrong": 0,
+          "skip": 21,
+          "utility": 2
+        }
+      },
+      "cut": {
+        "old": {
+          "first": 0,
+          "hits": 0,
+          "wrong": 0,
+          "skip": 28,
+          "utility": 0
+        },
+        "learned": {
+          "first": 21,
+          "hits": 9,
+          "wrong": 0,
+          "skip": 19,
+          "utility": 9
+        }
+      },
+      "database": {
+        "old": {
+          "first": 0,
+          "hits": 0,
+          "wrong": 0,
+          "skip": 26,
+          "utility": 0
+        },
+        "learned": {
+          "first": 15,
+          "hits": 14,
+          "wrong": 1,
+          "skip": 11,
+          "utility": 2
+        }
+      },
+      "delete": {
+        "old": {
+          "first": 14,
+          "hits": 10,
+          "wrong": 0,
+          "skip": 9,
+          "utility": 10
+        },
+        "learned": {
+          "first": 14,
+          "hits": 12,
+          "wrong": 0,
+          "skip": 7,
+          "utility": 12
+        }
+      },
+      "desktop": {
+        "old": {
+          "first": 11,
+          "hits": 11,
+          "wrong": 0,
+          "skip": 10,
+          "utility": 11
+        },
+        "learned": {
+          "first": 11,
+          "hits": 11,
+          "wrong": 0,
+          "skip": 10,
+          "utility": 11
+        }
+      },
+      "dislike": {
+        "old": {
+          "first": 8,
+          "hits": 1,
+          "wrong": 1,
+          "skip": 27,
+          "utility": -11
+        },
+        "learned": {
+          "first": 15,
+          "hits": 7,
+          "wrong": 0,
+          "skip": 22,
+          "utility": 7
+        }
+      },
+      "document": {
+        "old": {
+          "first": 11,
+          "hits": 6,
+          "wrong": 1,
+          "skip": 28,
+          "utility": -6
+        },
+        "learned": {
+          "first": 18,
+          "hits": 13,
+          "wrong": 0,
+          "skip": 22,
+          "utility": 13
+        }
+      },
+      "down": {
+        "old": {
+          "first": 15,
+          "hits": 6,
+          "wrong": 0,
+          "skip": 22,
+          "utility": 6
+        },
+        "learned": {
+          "first": 14,
+          "hits": 12,
+          "wrong": 0,
+          "skip": 16,
+          "utility": 12
+        }
+      },
+      "download": {
+        "old": {
+          "first": 8,
+          "hits": 1,
+          "wrong": 0,
+          "skip": 28,
+          "utility": 1
+        },
+        "learned": {
+          "first": 9,
+          "hits": 9,
+          "wrong": 0,
+          "skip": 20,
+          "utility": 9
+        }
+      },
+      "edit": {
+        "old": {
+          "first": 10,
+          "hits": 3,
+          "wrong": 1,
+          "skip": 31,
+          "utility": -9
+        },
+        "learned": {
+          "first": 20,
+          "hits": 8,
+          "wrong": 0,
+          "skip": 27,
+          "utility": 8
+        }
+      },
+      "emoji": {
+        "old": {
+          "first": 21,
+          "hits": 20,
+          "wrong": 0,
+          "skip": 10,
+          "utility": 20
+        },
+        "learned": {
+          "first": 21,
+          "hits": 20,
+          "wrong": 0,
+          "skip": 10,
+          "utility": 20
+        }
+      },
+      "extensions": {
+        "old": {
+          "first": 3,
+          "hits": 0,
+          "wrong": 2,
+          "skip": 20,
+          "utility": -24
+        },
+        "learned": {
+          "first": 8,
+          "hits": 1,
+          "wrong": 0,
+          "skip": 21,
+          "utility": 1
+        }
+      },
+      "eye": {
+        "old": {
+          "first": 10,
+          "hits": 0,
+          "wrong": 0,
+          "skip": 32,
+          "utility": 0
+        },
+        "learned": {
+          "first": 21,
+          "hits": 20,
+          "wrong": 0,
+          "skip": 12,
+          "utility": 20
+        }
+      },
+      "fast forward": {
+        "old": {
+          "first": 18,
+          "hits": 16,
+          "wrong": 0,
+          "skip": 15,
+          "utility": 16
+        },
+        "learned": {
+          "first": 18,
+          "hits": 18,
+          "wrong": 0,
+          "skip": 13,
+          "utility": 18
+        }
+      },
+      "favorites": {
+        "old": {
+          "first": 22,
+          "hits": 22,
+          "wrong": 0,
+          "skip": 7,
+          "utility": 22
+        },
+        "learned": {
+          "first": 22,
+          "hits": 22,
+          "wrong": 0,
+          "skip": 7,
+          "utility": 22
+        }
+      },
+      "filter": {
+        "old": {
+          "first": 3,
+          "hits": 0,
+          "wrong": 0,
+          "skip": 32,
+          "utility": 0
+        },
+        "learned": {
+          "first": 14,
+          "hits": 6,
+          "wrong": 0,
+          "skip": 26,
+          "utility": 6
+        }
+      },
+      "flag": {
+        "old": {
+          "first": 7,
+          "hits": 0,
+          "wrong": 0,
+          "skip": 24,
+          "utility": 0
+        },
+        "learned": {
+          "first": 15,
+          "hits": 15,
+          "wrong": 0,
+          "skip": 9,
+          "utility": 15
+        }
+      },
+      "folder": {
+        "old": {
+          "first": 12,
+          "hits": 3,
+          "wrong": 0,
+          "skip": 22,
+          "utility": 3
+        },
+        "learned": {
+          "first": 16,
+          "hits": 15,
+          "wrong": 0,
+          "skip": 10,
+          "utility": 15
+        }
+      },
+      "forbidden": {
+        "old": {
+          "first": 0,
+          "hits": 0,
+          "wrong": 0,
+          "skip": 28,
+          "utility": 0
+        },
+        "learned": {
+          "first": 15,
+          "hits": 15,
+          "wrong": 0,
+          "skip": 13,
+          "utility": 15
+        }
+      },
+      "forward": {
+        "old": {
+          "first": 16,
+          "hits": 9,
+          "wrong": 1,
+          "skip": 21,
+          "utility": -3
+        },
+        "learned": {
+          "first": 15,
+          "hits": 9,
+          "wrong": 2,
+          "skip": 20,
+          "utility": -15
+        }
+      },
+      "fullscreen": {
+        "old": {
+          "first": 3,
+          "hits": 0,
+          "wrong": 0,
+          "skip": 31,
+          "utility": 0
+        },
+        "learned": {
+          "first": 7,
+          "hits": 0,
+          "wrong": 0,
+          "skip": 31,
+          "utility": 0
+        }
+      },
+      "globe": {
+        "old": {
+          "first": 21,
+          "hits": 8,
+          "wrong": 0,
+          "skip": 22,
+          "utility": 8
+        },
+        "learned": {
+          "first": 22,
+          "hits": 17,
+          "wrong": 0,
+          "skip": 13,
+          "utility": 17
+        }
+      },
+      "heart": {
+        "old": {
+          "first": 15,
+          "hits": 15,
+          "wrong": 0,
+          "skip": 14,
+          "utility": 15
+        },
+        "learned": {
+          "first": 15,
+          "hits": 15,
+          "wrong": 0,
+          "skip": 14,
+          "utility": 15
+        }
+      },
+      "help": {
+        "old": {
+          "first": 20,
+          "hits": 19,
+          "wrong": 0,
+          "skip": 12,
+          "utility": 19
+        },
+        "learned": {
+          "first": 20,
+          "hits": 20,
+          "wrong": 0,
+          "skip": 11,
+          "utility": 20
+        }
+      },
+      "history": {
+        "old": {
+          "first": 15,
+          "hits": 15,
+          "wrong": 0,
+          "skip": 13,
+          "utility": 15
+        },
+        "learned": {
+          "first": 15,
+          "hits": 15,
+          "wrong": 0,
+          "skip": 13,
+          "utility": 15
+        }
+      },
+      "home": {
+        "old": {
+          "first": 15,
+          "hits": 13,
+          "wrong": 0,
+          "skip": 17,
+          "utility": 13
+        },
+        "learned": {
+          "first": 18,
+          "hits": 18,
+          "wrong": 0,
+          "skip": 12,
+          "utility": 18
+        }
+      },
+      "image": {
+        "old": {
+          "first": 1,
+          "hits": 0,
+          "wrong": 0,
+          "skip": 24,
+          "utility": 0
+        },
+        "learned": {
+          "first": 15,
+          "hits": 7,
+          "wrong": 0,
+          "skip": 17,
+          "utility": 7
+        }
+      },
+      "info": {
+        "old": {
+          "first": 20,
+          "hits": 18,
+          "wrong": 0,
+          "skip": 11,
+          "utility": 18
+        },
+        "learned": {
+          "first": 20,
+          "hits": 20,
+          "wrong": 0,
+          "skip": 9,
+          "utility": 20
+        }
+      },
+      "italic": {
+        "old": {
+          "first": 21,
+          "hits": 20,
+          "wrong": 0,
+          "skip": 9,
+          "utility": 20
+        },
+        "learned": {
+          "first": 21,
+          "hits": 21,
+          "wrong": 0,
+          "skip": 8,
+          "utility": 21
+        }
+      },
+      "key": {
+        "old": {
+          "first": 22,
+          "hits": 22,
+          "wrong": 0,
+          "skip": 12,
+          "utility": 22
+        },
+        "learned": {
+          "first": 22,
+          "hits": 22,
+          "wrong": 0,
+          "skip": 12,
+          "utility": 22
+        }
+      },
+      "language": {
+        "old": {
+          "first": 0,
+          "hits": 0,
+          "wrong": 0,
+          "skip": 25,
+          "utility": 0
+        },
+        "learned": {
+          "first": 13,
+          "hits": 13,
+          "wrong": 0,
+          "skip": 12,
+          "utility": 13
+        }
+      },
+      "layers": {
+        "old": {
+          "first": 18,
+          "hits": 15,
+          "wrong": 0,
+          "skip": 14,
+          "utility": 15
+        },
+        "learned": {
+          "first": 18,
+          "hits": 16,
+          "wrong": 0,
+          "skip": 13,
+          "utility": 16
+        }
+      },
+      "lightbulb": {
+        "old": {
+          "first": 13,
+          "hits": 8,
+          "wrong": 1,
+          "skip": 16,
+          "utility": -4
+        },
+        "learned": {
+          "first": 15,
+          "hits": 11,
+          "wrong": 2,
+          "skip": 12,
+          "utility": -13
+        }
+      },
+      "like": {
+        "old": {
+          "first": 19,
+          "hits": 8,
+          "wrong": 0,
+          "skip": 16,
+          "utility": 8
+        },
+        "learned": {
+          "first": 20,
+          "hits": 20,
+          "wrong": 0,
+          "skip": 4,
+          "utility": 20
+        }
+      },
+      "link": {
+        "old": {
+          "first": 0,
+          "hits": 0,
+          "wrong": 0,
+          "skip": 25,
+          "utility": 0
+        },
+        "learned": {
+          "first": 22,
+          "hits": 20,
+          "wrong": 0,
+          "skip": 5,
+          "utility": 20
+        }
+      },
+      "location": {
+        "old": {
+          "first": 17,
+          "hits": 17,
+          "wrong": 0,
+          "skip": 14,
+          "utility": 17
+        },
+        "learned": {
+          "first": 17,
+          "hits": 17,
+          "wrong": 0,
+          "skip": 14,
+          "utility": 17
+        }
+      },
+      "lock": {
+        "old": {
+          "first": 13,
+          "hits": 7,
+          "wrong": 0,
+          "skip": 19,
+          "utility": 7
+        },
+        "learned": {
+          "first": 13,
+          "hits": 12,
+          "wrong": 0,
+          "skip": 14,
+          "utility": 12
+        }
+      },
+      "mail": {
+        "old": {
+          "first": 25,
+          "hits": 7,
+          "wrong": 0,
+          "skip": 26,
+          "utility": 7
+        },
+        "learned": {
+          "first": 27,
+          "hits": 23,
+          "wrong": 0,
+          "skip": 10,
+          "utility": 23
+        }
+      },
+      "map": {
+        "old": {
+          "first": 18,
+          "hits": 14,
+          "wrong": 0,
+          "skip": 14,
+          "utility": 14
+        },
+        "learned": {
+          "first": 18,
+          "hits": 18,
+          "wrong": 0,
+          "skip": 10,
+          "utility": 18
+        }
+      },
+      "menu": {
+        "old": {
+          "first": 15,
+          "hits": 9,
+          "wrong": 0,
+          "skip": 22,
+          "utility": 9
+        },
+        "learned": {
+          "first": 18,
+          "hits": 16,
+          "wrong": 0,
+          "skip": 15,
+          "utility": 16
+        }
+      },
+      "microphone": {
+        "old": {
+          "first": 12,
+          "hits": 4,
+          "wrong": 0,
+          "skip": 23,
+          "utility": 4
+        },
+        "learned": {
+          "first": 14,
+          "hits": 10,
+          "wrong": 0,
+          "skip": 17,
+          "utility": 10
+        }
+      },
+      "minimize": {
+        "old": {
+          "first": 11,
+          "hits": 1,
+          "wrong": 0,
+          "skip": 24,
+          "utility": 1
+        },
+        "learned": {
+          "first": 12,
+          "hits": 1,
+          "wrong": 0,
+          "skip": 24,
+          "utility": 1
+        }
+      },
+      "mobile": {
+        "old": {
+          "first": 0,
+          "hits": 0,
+          "wrong": 0,
+          "skip": 23,
+          "utility": 0
+        },
+        "learned": {
+          "first": 15,
+          "hits": 10,
+          "wrong": 0,
+          "skip": 13,
+          "utility": 10
+        }
+      },
+      "moon": {
+        "old": {
+          "first": 1,
+          "hits": 0,
+          "wrong": 0,
+          "skip": 25,
+          "utility": 0
+        },
+        "learned": {
+          "first": 17,
+          "hits": 17,
+          "wrong": 0,
+          "skip": 8,
+          "utility": 17
+        }
+      },
+      "more": {
+        "old": {
+          "first": 14,
+          "hits": 1,
+          "wrong": 0,
+          "skip": 23,
+          "utility": 1
+        },
+        "learned": {
+          "first": 14,
+          "hits": 2,
+          "wrong": 0,
+          "skip": 22,
+          "utility": 2
+        }
+      },
+      "music": {
+        "old": {
+          "first": 17,
+          "hits": 17,
+          "wrong": 0,
+          "skip": 6,
+          "utility": 17
+        },
+        "learned": {
+          "first": 17,
+          "hits": 17,
+          "wrong": 0,
+          "skip": 6,
+          "utility": 17
+        }
+      },
+      "mute": {
+        "old": {
+          "first": 14,
+          "hits": 11,
+          "wrong": 0,
+          "skip": 13,
+          "utility": 11
+        },
+        "learned": {
+          "first": 15,
+          "hits": 13,
+          "wrong": 0,
+          "skip": 11,
+          "utility": 13
+        }
+      },
+      "network": {
+        "old": {
+          "first": 21,
+          "hits": 21,
+          "wrong": 0,
+          "skip": 10,
+          "utility": 21
+        },
+        "learned": {
+          "first": 21,
+          "hits": 21,
+          "wrong": 0,
+          "skip": 10,
+          "utility": 21
+        }
+      },
+      "new": {
+        "old": {
+          "first": 17,
+          "hits": 5,
+          "wrong": 0,
+          "skip": 25,
+          "utility": 5
+        },
+        "learned": {
+          "first": 17,
+          "hits": 16,
+          "wrong": 0,
+          "skip": 14,
+          "utility": 16
+        }
+      },
+      "new file": {
+        "old": {
+          "first": 8,
+          "hits": 0,
+          "wrong": 0,
+          "skip": 26,
+          "utility": 0
+        },
+        "learned": {
+          "first": 12,
+          "hits": 6,
+          "wrong": 1,
+          "skip": 19,
+          "utility": -6
+        }
+      },
+      "new folder": {
+        "old": {
+          "first": 4,
+          "hits": 0,
+          "wrong": 0,
+          "skip": 26,
+          "utility": 0
+        },
+        "learned": {
+          "first": 17,
+          "hits": 15,
+          "wrong": 0,
+          "skip": 11,
+          "utility": 15
+        }
+      },
+      "notification": {
+        "old": {
+          "first": 17,
+          "hits": 11,
+          "wrong": 0,
+          "skip": 18,
+          "utility": 11
+        },
+        "learned": {
+          "first": 19,
+          "hits": 13,
+          "wrong": 0,
+          "skip": 16,
+          "utility": 13
+        }
+      },
+      "numbering": {
+        "old": {
+          "first": 18,
+          "hits": 18,
+          "wrong": 0,
+          "skip": 8,
+          "utility": 18
+        },
+        "learned": {
+          "first": 18,
+          "hits": 18,
+          "wrong": 0,
+          "skip": 8,
+          "utility": 18
+        }
+      },
+      "paint": {
+        "old": {
+          "first": 1,
+          "hits": 0,
+          "wrong": 0,
+          "skip": 32,
+          "utility": 0
+        },
+        "learned": {
+          "first": 1,
+          "hits": 0,
+          "wrong": 0,
+          "skip": 32,
+          "utility": 0
+        }
+      },
+      "paste": {
+        "old": {
+          "first": 17,
+          "hits": 17,
+          "wrong": 0,
+          "skip": 5,
+          "utility": 17
+        },
+        "learned": {
+          "first": 17,
+          "hits": 17,
+          "wrong": 0,
+          "skip": 5,
+          "utility": 17
+        }
+      },
+      "pause": {
+        "old": {
+          "first": 8,
+          "hits": 7,
+          "wrong": 0,
+          "skip": 23,
+          "utility": 7
+        },
+        "learned": {
+          "first": 10,
+          "hits": 7,
+          "wrong": 0,
+          "skip": 23,
+          "utility": 7
+        }
+      },
+      "people": {
+        "old": {
+          "first": 14,
+          "hits": 11,
+          "wrong": 1,
+          "skip": 22,
+          "utility": -1
+        },
+        "learned": {
+          "first": 16,
+          "hits": 12,
+          "wrong": 3,
+          "skip": 19,
+          "utility": -24
+        }
+      },
+      "play": {
+        "old": {
+          "first": 17,
+          "hits": 10,
+          "wrong": 0,
+          "skip": 16,
+          "utility": 10
+        },
+        "learned": {
+          "first": 17,
+          "hits": 15,
+          "wrong": 0,
+          "skip": 11,
+          "utility": 15
+        }
+      },
+      "power": {
+        "old": {
+          "first": 24,
+          "hits": 24,
+          "wrong": 0,
+          "skip": 11,
+          "utility": 24
+        },
+        "learned": {
+          "first": 24,
+          "hits": 24,
+          "wrong": 0,
+          "skip": 11,
+          "utility": 24
+        }
+      },
+      "print": {
+        "old": {
+          "first": 14,
+          "hits": 12,
+          "wrong": 0,
+          "skip": 20,
+          "utility": 12
+        },
+        "learned": {
+          "first": 16,
+          "hits": 15,
+          "wrong": 0,
+          "skip": 17,
+          "utility": 15
+        }
+      },
+      "profile": {
+        "old": {
+          "first": 10,
+          "hits": 4,
+          "wrong": 0,
+          "skip": 23,
+          "utility": 4
+        },
+        "learned": {
+          "first": 17,
+          "hits": 13,
+          "wrong": 1,
+          "skip": 13,
+          "utility": 1
+        }
+      },
+      "redo": {
+        "old": {
+          "first": 0,
+          "hits": 0,
+          "wrong": 0,
+          "skip": 29,
+          "utility": 0
+        },
+        "learned": {
+          "first": 16,
+          "hits": 13,
+          "wrong": 0,
+          "skip": 16,
+          "utility": 13
+        }
+      },
+      "reload": {
+        "old": {
+          "first": 13,
+          "hits": 13,
+          "wrong": 0,
+          "skip": 20,
+          "utility": 13
+        },
+        "learned": {
+          "first": 12,
+          "hits": 0,
+          "wrong": 0,
+          "skip": 33,
+          "utility": 0
+        }
+      },
+      "rewind": {
+        "old": {
+          "first": 17,
+          "hits": 16,
+          "wrong": 0,
+          "skip": 8,
+          "utility": 16
+        },
+        "learned": {
+          "first": 17,
+          "hits": 17,
+          "wrong": 0,
+          "skip": 7,
+          "utility": 17
+        }
+      },
+      "search": {
+        "old": {
+          "first": 16,
+          "hits": 10,
+          "wrong": 0,
+          "skip": 21,
+          "utility": 10
+        },
+        "learned": {
+          "first": 17,
+          "hits": 16,
+          "wrong": 0,
+          "skip": 15,
+          "utility": 16
+        }
+      },
+      "send": {
+        "old": {
+          "first": 16,
+          "hits": 16,
+          "wrong": 0,
+          "skip": 9,
+          "utility": 16
+        },
+        "learned": {
+          "first": 16,
+          "hits": 16,
+          "wrong": 0,
+          "skip": 9,
+          "utility": 16
+        }
+      },
+      "settings": {
+        "old": {
+          "first": 12,
+          "hits": 9,
+          "wrong": 0,
+          "skip": 25,
+          "utility": 9
+        },
+        "learned": {
+          "first": 19,
+          "hits": 15,
+          "wrong": 0,
+          "skip": 19,
+          "utility": 15
+        }
+      },
+      "share": {
+        "old": {
+          "first": 1,
+          "hits": 0,
+          "wrong": 5,
+          "skip": 22,
+          "utility": -60
+        },
+        "learned": {
+          "first": 18,
+          "hits": 18,
+          "wrong": 0,
+          "skip": 9,
+          "utility": 18
+        }
+      },
+      "shield": {
+        "old": {
+          "first": 18,
+          "hits": 15,
+          "wrong": 0,
+          "skip": 12,
+          "utility": 15
+        },
+        "learned": {
+          "first": 18,
+          "hits": 18,
+          "wrong": 0,
+          "skip": 9,
+          "utility": 18
+        }
+      },
+      "shop": {
+        "old": {
+          "first": 6,
+          "hits": 0,
+          "wrong": 0,
+          "skip": 35,
+          "utility": 0
+        },
+        "learned": {
+          "first": 14,
+          "hits": 10,
+          "wrong": 1,
+          "skip": 24,
+          "utility": -2
+        }
+      },
+      "sort": {
+        "old": {
+          "first": 17,
+          "hits": 0,
+          "wrong": 0,
+          "skip": 32,
+          "utility": 0
+        },
+        "learned": {
+          "first": 16,
+          "hits": 0,
+          "wrong": 0,
+          "skip": 32,
+          "utility": 0
+        }
+      },
+      "stop": {
+        "old": {
+          "first": 11,
+          "hits": 0,
+          "wrong": 0,
+          "skip": 36,
+          "utility": 0
+        },
+        "learned": {
+          "first": 21,
+          "hits": 6,
+          "wrong": 0,
+          "skip": 30,
+          "utility": 6
+        }
+      },
+      "strikethrough": {
+        "old": {
+          "first": 20,
+          "hits": 14,
+          "wrong": 0,
+          "skip": 14,
+          "utility": 14
+        },
+        "learned": {
+          "first": 20,
+          "hits": 18,
+          "wrong": 0,
+          "skip": 10,
+          "utility": 18
+        }
+      },
+      "sun": {
+        "old": {
+          "first": 17,
+          "hits": 16,
+          "wrong": 0,
+          "skip": 13,
+          "utility": 16
+        },
+        "learned": {
+          "first": 17,
+          "hits": 17,
+          "wrong": 0,
+          "skip": 12,
+          "utility": 17
+        }
+      },
+      "sync": {
+        "old": {
+          "first": 0,
+          "hits": 0,
+          "wrong": 0,
+          "skip": 26,
+          "utility": 0
+        },
+        "learned": {
+          "first": 1,
+          "hits": 0,
+          "wrong": 1,
+          "skip": 25,
+          "utility": -12
+        }
+      },
+      "table": {
+        "old": {
+          "first": 7,
+          "hits": 0,
+          "wrong": 0,
+          "skip": 25,
+          "utility": 0
+        },
+        "learned": {
+          "first": 14,
+          "hits": 9,
+          "wrong": 0,
+          "skip": 16,
+          "utility": 9
+        }
+      },
+      "tag": {
+        "old": {
+          "first": 0,
+          "hits": 0,
+          "wrong": 0,
+          "skip": 27,
+          "utility": 0
+        },
+        "learned": {
+          "first": 17,
+          "hits": 17,
+          "wrong": 0,
+          "skip": 10,
+          "utility": 17
+        }
+      },
+      "terminal": {
+        "old": {
+          "first": 0,
+          "hits": 0,
+          "wrong": 0,
+          "skip": 32,
+          "utility": 0
+        },
+        "learned": {
+          "first": 18,
+          "hits": 8,
+          "wrong": 1,
+          "skip": 23,
+          "utility": -4
+        }
+      },
+      "tools": {
+        "old": {
+          "first": 9,
+          "hits": 7,
+          "wrong": 0,
+          "skip": 29,
+          "utility": 7
+        },
+        "learned": {
+          "first": 21,
+          "hits": 8,
+          "wrong": 0,
+          "skip": 28,
+          "utility": 8
+        }
+      },
+      "underline": {
+        "old": {
+          "first": 21,
+          "hits": 14,
+          "wrong": 0,
+          "skip": 20,
+          "utility": 14
+        },
+        "learned": {
+          "first": 21,
+          "hits": 20,
+          "wrong": 0,
+          "skip": 14,
+          "utility": 20
+        }
+      },
+      "undo": {
+        "old": {
+          "first": 0,
+          "hits": 0,
+          "wrong": 0,
+          "skip": 27,
+          "utility": 0
+        },
+        "learned": {
+          "first": 18,
+          "hits": 16,
+          "wrong": 0,
+          "skip": 11,
+          "utility": 16
+        }
+      },
+      "up": {
+        "old": {
+          "first": 20,
+          "hits": 6,
+          "wrong": 0,
+          "skip": 27,
+          "utility": 6
+        },
+        "learned": {
+          "first": 20,
+          "hits": 10,
+          "wrong": 1,
+          "skip": 22,
+          "utility": -2
+        }
+      },
+      "upload": {
+        "old": {
+          "first": 2,
+          "hits": 0,
+          "wrong": 0,
+          "skip": 29,
+          "utility": 0
+        },
+        "learned": {
+          "first": 12,
+          "hits": 8,
+          "wrong": 0,
+          "skip": 21,
+          "utility": 8
+        }
+      },
+      "video": {
+        "old": {
+          "first": 23,
+          "hits": 19,
+          "wrong": 0,
+          "skip": 14,
+          "utility": 19
+        },
+        "learned": {
+          "first": 23,
+          "hits": 23,
+          "wrong": 0,
+          "skip": 10,
+          "utility": 23
+        }
+      },
+      "volume": {
+        "old": {
+          "first": 12,
+          "hits": 11,
+          "wrong": 0,
+          "skip": 15,
+          "utility": 11
+        },
+        "learned": {
+          "first": 15,
+          "hits": 12,
+          "wrong": 0,
+          "skip": 14,
+          "utility": 12
+        }
+      },
+      "warning": {
+        "old": {
+          "first": 22,
+          "hits": 21,
+          "wrong": 0,
+          "skip": 10,
+          "utility": 21
+        },
+        "learned": {
+          "first": 22,
+          "hits": 22,
+          "wrong": 0,
+          "skip": 9,
+          "utility": 22
+        }
+      },
+      "zoom in": {
+        "old": {
+          "first": 22,
+          "hits": 22,
+          "wrong": 0,
+          "skip": 8,
+          "utility": 22
+        },
+        "learned": {
+          "first": 22,
+          "hits": 22,
+          "wrong": 0,
+          "skip": 8,
+          "utility": 22
+        }
+      },
+      "zoom out": {
+        "old": {
+          "first": 19,
+          "hits": 17,
+          "wrong": 0,
+          "skip": 15,
+          "utility": 17
+        },
+        "learned": {
+          "first": 19,
+          "hits": 19,
+          "wrong": 0,
+          "skip": 13,
+          "utility": 19
+        }
+      }
+    }
+  },
+  "ion": {
+    "n": 3351,
+    "frames": 56,
+    "digest": "156bca052b4b2ce6c26e3c8317948b7c50abfcd09586c7c9ae0d91b73c3ce79c",
+    "all": {
+      "old": {
+        "first": 1400,
+        "hits": 824,
+        "wrong": 24,
+        "skip": 2503,
+        "utility": 536
+      },
+      "retuned": {
+        "first": 1400,
+        "hits": 872,
+        "wrong": 32,
+        "skip": 2447,
+        "utility": 488
+      },
+      "weights": {
+        "first": 1873,
+        "hits": 1361,
+        "wrong": 21,
+        "skip": 1969,
+        "utility": 1109
+      },
+      "learned": {
+        "first": 1873,
+        "hits": 1403,
+        "wrong": 23,
+        "skip": 1925,
+        "utility": 1127
+      }
+    },
+    "cpu_ms_for_proposals_and_geometry_p50_p95": {
+      "old": [
+        26.1426,
+        74.6193
+      ],
+      "learned": [
+        27.2859,
+        90.6161
+      ]
+    },
+    "by_targets": {
+      "0": {
+        "old": {
+          "first": 0,
+          "hits": 0,
+          "wrong": 12,
+          "skip": 996,
+          "utility": -144
+        },
+        "retuned": {
+          "first": 0,
+          "hits": 0,
+          "wrong": 15,
+          "skip": 993,
+          "utility": -180
+        },
+        "weights": {
+          "first": 0,
+          "hits": 0,
+          "wrong": 16,
+          "skip": 992,
+          "utility": -192
+        },
+        "learned": {
+          "first": 0,
+          "hits": 0,
+          "wrong": 15,
+          "skip": 993,
+          "utility": -180
+        }
+      },
+      "1": {
+        "old": {
+          "first": 1400,
+          "hits": 824,
+          "wrong": 6,
+          "skip": 1378,
+          "utility": 752
+        },
+        "retuned": {
+          "first": 1400,
+          "hits": 872,
+          "wrong": 11,
+          "skip": 1325,
+          "utility": 740
+        },
+        "weights": {
+          "first": 1873,
+          "hits": 1361,
+          "wrong": 4,
+          "skip": 843,
+          "utility": 1313
+        },
+        "learned": {
+          "first": 1873,
+          "hits": 1403,
+          "wrong": 5,
+          "skip": 800,
+          "utility": 1343
+        }
+      },
+      "2": {
+        "old": {
+          "first": 0,
+          "hits": 0,
+          "wrong": 6,
+          "skip": 129,
+          "utility": -72
+        },
+        "retuned": {
+          "first": 0,
+          "hits": 0,
+          "wrong": 6,
+          "skip": 129,
+          "utility": -72
+        },
+        "weights": {
+          "first": 0,
+          "hits": 0,
+          "wrong": 1,
+          "skip": 134,
+          "utility": -12
+        },
+        "learned": {
+          "first": 0,
+          "hits": 0,
+          "wrong": 3,
+          "skip": 132,
+          "utility": -36
+        }
+      }
+    },
+    "paired_frame_95_diff_hits_errors_utility": {
+      "old": {
+        "diff": [
+          579,
+          -1,
+          591
+        ],
+        "low": [
+          506.0,
+          -13.0,
+          411.975
+        ],
+        "high": [
+          655.0,
+          12.0,
+          765.0
+        ]
+      },
+      "retuned": {
+        "diff": [
+          531,
+          -9,
+          639
+        ],
+        "low": [
+          462.975,
+          -21.0,
+          468.0
+        ],
+        "high": [
+          599.0,
+          3.0,
+          806.0250000000001
+        ]
+      },
+      "weights": {
+        "diff": [
+          42,
+          2,
+          18
+        ],
+        "low": [
+          26.0,
+          -3.0,
+          -50.0
+        ],
+        "high": [
+          59.0,
+          8.0,
+          86.02500000000009
+        ]
+      }
+    },
+    "by_name": {
+      "add user": {
+        "old": {
+          "first": 0,
+          "hits": 0,
+          "wrong": 0,
+          "skip": 27,
+          "utility": 0
+        },
+        "learned": {
+          "first": 19,
+          "hits": 0,
+          "wrong": 0,
+          "skip": 27,
+          "utility": 0
+        }
+      },
+      "alarm": {
+        "old": {
+          "first": 22,
+          "hits": 22,
+          "wrong": 0,
+          "skip": 5,
+          "utility": 22
+        },
+        "learned": {
+          "first": 22,
+          "hits": 22,
+          "wrong": 0,
+          "skip": 5,
+          "utility": 22
+        }
+      },
+      "apps": {
+        "old": {
+          "first": 3,
+          "hits": 0,
+          "wrong": 0,
+          "skip": 30,
+          "utility": 0
+        },
+        "learned": {
+          "first": 20,
+          "hits": 19,
+          "wrong": 1,
+          "skip": 10,
+          "utility": 7
+        }
+      },
+      "archive": {
+        "old": {
+          "first": 14,
+          "hits": 0,
+          "wrong": 0,
+          "skip": 33,
+          "utility": 0
+        },
+        "learned": {
+          "first": 19,
+          "hits": 7,
+          "wrong": 2,
+          "skip": 24,
+          "utility": -17
+        }
+      },
+      "attach": {
+        "old": {
+          "first": 0,
+          "hits": 0,
+          "wrong": 0,
+          "skip": 28,
+          "utility": 0
+        },
+        "learned": {
+          "first": 16,
+          "hits": 12,
+          "wrong": 0,
+          "skip": 16,
+          "utility": 12
+        }
+      },
+      "back": {
+        "old": {
+          "first": 21,
+          "hits": 11,
+          "wrong": 0,
+          "skip": 17,
+          "utility": 11
+        },
+        "learned": {
+          "first": 21,
+          "hits": 15,
+          "wrong": 0,
+          "skip": 13,
+          "utility": 15
+        }
+      },
+      "battery": {
+        "old": {
+          "first": 18,
+          "hits": 14,
+          "wrong": 3,
+          "skip": 16,
+          "utility": -22
+        },
+        "learned": {
+          "first": 18,
+          "hits": 13,
+          "wrong": 0,
+          "skip": 20,
+          "utility": 13
+        }
+      },
+      "bluetooth": {
+        "old": {
+          "first": 19,
+          "hits": 19,
+          "wrong": 0,
+          "skip": 12,
+          "utility": 19
+        },
+        "learned": {
+          "first": 19,
+          "hits": 19,
+          "wrong": 0,
+          "skip": 12,
+          "utility": 19
+        }
+      },
+      "book": {
+        "old": {
+          "first": 7,
+          "hits": 0,
+          "wrong": 0,
+          "skip": 28,
+          "utility": 0
+        },
+        "learned": {
+          "first": 20,
+          "hits": 19,
+          "wrong": 0,
+          "skip": 9,
+          "utility": 19
+        }
+      },
+      "brush": {
+        "old": {
+          "first": 0,
+          "hits": 0,
+          "wrong": 0,
+          "skip": 28,
+          "utility": 0
+        },
+        "learned": {
+          "first": 12,
+          "hits": 0,
+          "wrong": 0,
+          "skip": 28,
+          "utility": 0
+        }
+      },
+      "bullets": {
+        "old": {
+          "first": 15,
+          "hits": 9,
+          "wrong": 1,
+          "skip": 17,
+          "utility": -3
+        },
+        "learned": {
+          "first": 13,
+          "hits": 9,
+          "wrong": 1,
+          "skip": 17,
+          "utility": -3
+        }
+      },
+      "calculator": {
+        "old": {
+          "first": 17,
+          "hits": 12,
+          "wrong": 0,
+          "skip": 14,
+          "utility": 12
+        },
+        "learned": {
+          "first": 19,
+          "hits": 15,
+          "wrong": 0,
+          "skip": 11,
+          "utility": 15
+        }
+      },
+      "calendar": {
+        "old": {
+          "first": 11,
+          "hits": 7,
+          "wrong": 0,
+          "skip": 22,
+          "utility": 7
+        },
+        "learned": {
+          "first": 17,
+          "hits": 14,
+          "wrong": 0,
+          "skip": 15,
+          "utility": 14
+        }
+      },
+      "call": {
+        "old": {
+          "first": 18,
+          "hits": 14,
+          "wrong": 0,
+          "skip": 15,
+          "utility": 14
+        },
+        "learned": {
+          "first": 18,
+          "hits": 17,
+          "wrong": 0,
+          "skip": 12,
+          "utility": 17
+        }
+      },
+      "camera": {
+        "old": {
+          "first": 17,
+          "hits": 17,
+          "wrong": 0,
+          "skip": 12,
+          "utility": 17
+        },
+        "learned": {
+          "first": 17,
+          "hits": 16,
+          "wrong": 0,
+          "skip": 13,
+          "utility": 16
+        }
+      },
+      "chart": {
+        "old": {
+          "first": 0,
+          "hits": 0,
+          "wrong": 0,
+          "skip": 32,
+          "utility": 0
+        },
+        "learned": {
+          "first": 13,
+          "hits": 9,
+          "wrong": 0,
+          "skip": 23,
+          "utility": 9
+        }
+      },
+      "chat": {
+        "old": {
+          "first": 8,
+          "hits": 0,
+          "wrong": 0,
+          "skip": 29,
+          "utility": 0
+        },
+        "learned": {
+          "first": 13,
+          "hits": 7,
+          "wrong": 0,
+          "skip": 22,
+          "utility": 7
+        }
+      },
+      "check": {
+        "old": {
+          "first": 12,
+          "hits": 10,
+          "wrong": 3,
+          "skip": 13,
+          "utility": -26
+        },
+        "learned": {
+          "first": 13,
+          "hits": 13,
+          "wrong": 0,
+          "skip": 13,
+          "utility": 13
+        }
+      },
+      "checked": {
+        "old": {
+          "first": 1,
+          "hits": 0,
+          "wrong": 0,
+          "skip": 25,
+          "utility": 0
+        },
+        "learned": {
+          "first": 18,
+          "hits": 18,
+          "wrong": 0,
+          "skip": 7,
+          "utility": 18
+        }
+      },
+      "close": {
+        "old": {
+          "first": 25,
+          "hits": 15,
+          "wrong": 0,
+          "skip": 19,
+          "utility": 15
+        },
+        "learned": {
+          "first": 28,
+          "hits": 25,
+          "wrong": 0,
+          "skip": 9,
+          "utility": 25
+        }
+      },
+      "cloud": {
+        "old": {
+          "first": 21,
+          "hits": 20,
+          "wrong": 0,
+          "skip": 14,
+          "utility": 20
+        },
+        "learned": {
+          "first": 21,
+          "hits": 20,
+          "wrong": 0,
+          "skip": 14,
+          "utility": 20
+        }
+      },
+      "code": {
+        "old": {
+          "first": 19,
+          "hits": 19,
+          "wrong": 0,
+          "skip": 15,
+          "utility": 19
+        },
+        "learned": {
+          "first": 19,
+          "hits": 19,
+          "wrong": 0,
+          "skip": 15,
+          "utility": 19
+        }
+      },
+      "comment": {
+        "old": {
+          "first": 24,
+          "hits": 12,
+          "wrong": 1,
+          "skip": 22,
+          "utility": 0
+        },
+        "learned": {
+          "first": 24,
+          "hits": 19,
+          "wrong": 0,
+          "skip": 16,
+          "utility": 19
+        }
+      },
+      "copy": {
+        "old": {
+          "first": 0,
+          "hits": 0,
+          "wrong": 0,
+          "skip": 34,
+          "utility": 0
+        },
+        "learned": {
+          "first": 11,
+          "hits": 6,
+          "wrong": 0,
+          "skip": 28,
+          "utility": 6
+        }
+      },
+      "crop": {
+        "old": {
+          "first": 16,
+          "hits": 16,
+          "wrong": 0,
+          "skip": 14,
+          "utility": 16
+        },
+        "learned": {
+          "first": 16,
+          "hits": 16,
+          "wrong": 0,
+          "skip": 14,
+          "utility": 16
+        }
+      },
+      "cut": {
+        "old": {
+          "first": 0,
+          "hits": 0,
+          "wrong": 0,
+          "skip": 29,
+          "utility": 0
+        },
+        "learned": {
+          "first": 21,
+          "hits": 15,
+          "wrong": 0,
+          "skip": 14,
+          "utility": 15
+        }
+      },
+      "database": {
+        "old": {
+          "first": 16,
+          "hits": 0,
+          "wrong": 0,
+          "skip": 33,
+          "utility": 0
+        },
+        "learned": {
+          "first": 23,
+          "hits": 18,
+          "wrong": 0,
+          "skip": 15,
+          "utility": 18
+        }
+      },
+      "delete": {
+        "old": {
+          "first": 6,
+          "hits": 6,
+          "wrong": 0,
+          "skip": 25,
+          "utility": 6
+        },
+        "learned": {
+          "first": 7,
+          "hits": 7,
+          "wrong": 0,
+          "skip": 24,
+          "utility": 7
+        }
+      },
+      "desktop": {
+        "old": {
+          "first": 21,
+          "hits": 18,
+          "wrong": 0,
+          "skip": 7,
+          "utility": 18
+        },
+        "learned": {
+          "first": 21,
+          "hits": 20,
+          "wrong": 0,
+          "skip": 5,
+          "utility": 20
+        }
+      },
+      "dislike": {
+        "old": {
+          "first": 8,
+          "hits": 0,
+          "wrong": 0,
+          "skip": 29,
+          "utility": 0
+        },
+        "learned": {
+          "first": 21,
+          "hits": 7,
+          "wrong": 0,
+          "skip": 22,
+          "utility": 7
+        }
+      },
+      "document": {
+        "old": {
+          "first": 19,
+          "hits": 16,
+          "wrong": 0,
+          "skip": 11,
+          "utility": 16
+        },
+        "learned": {
+          "first": 19,
+          "hits": 19,
+          "wrong": 0,
+          "skip": 8,
+          "utility": 19
+        }
+      },
+      "down": {
+        "old": {
+          "first": 17,
+          "hits": 6,
+          "wrong": 0,
+          "skip": 22,
+          "utility": 6
+        },
+        "learned": {
+          "first": 17,
+          "hits": 10,
+          "wrong": 0,
+          "skip": 18,
+          "utility": 10
+        }
+      },
+      "download": {
+        "old": {
+          "first": 0,
+          "hits": 0,
+          "wrong": 0,
+          "skip": 26,
+          "utility": 0
+        },
+        "learned": {
+          "first": 6,
+          "hits": 0,
+          "wrong": 0,
+          "skip": 26,
+          "utility": 0
+        }
+      },
+      "edit": {
+        "old": {
+          "first": 1,
+          "hits": 0,
+          "wrong": 0,
+          "skip": 27,
+          "utility": 0
+        },
+        "learned": {
+          "first": 1,
+          "hits": 0,
+          "wrong": 1,
+          "skip": 26,
+          "utility": -12
+        }
+      },
+      "emoji": {
+        "old": {
+          "first": 16,
+          "hits": 1,
+          "wrong": 0,
+          "skip": 32,
+          "utility": 1
+        },
+        "learned": {
+          "first": 19,
+          "hits": 19,
+          "wrong": 0,
+          "skip": 14,
+          "utility": 19
+        }
+      },
+      "extensions": {
+        "old": {
+          "first": 19,
+          "hits": 14,
+          "wrong": 0,
+          "skip": 15,
+          "utility": 14
+        },
+        "learned": {
+          "first": 19,
+          "hits": 17,
+          "wrong": 1,
+          "skip": 11,
+          "utility": 5
+        }
+      },
+      "eye": {
+        "old": {
+          "first": 11,
+          "hits": 0,
+          "wrong": 0,
+          "skip": 24,
+          "utility": 0
+        },
+        "learned": {
+          "first": 13,
+          "hits": 12,
+          "wrong": 0,
+          "skip": 12,
+          "utility": 12
+        }
+      },
+      "fast forward": {
+        "old": {
+          "first": 16,
+          "hits": 13,
+          "wrong": 0,
+          "skip": 11,
+          "utility": 13
+        },
+        "learned": {
+          "first": 17,
+          "hits": 16,
+          "wrong": 0,
+          "skip": 8,
+          "utility": 16
+        }
+      },
+      "favorites": {
+        "old": {
+          "first": 16,
+          "hits": 0,
+          "wrong": 0,
+          "skip": 29,
+          "utility": 0
+        },
+        "learned": {
+          "first": 20,
+          "hits": 17,
+          "wrong": 1,
+          "skip": 11,
+          "utility": 5
+        }
+      },
+      "filter": {
+        "old": {
+          "first": 4,
+          "hits": 0,
+          "wrong": 0,
+          "skip": 33,
+          "utility": 0
+        },
+        "learned": {
+          "first": 22,
+          "hits": 21,
+          "wrong": 1,
+          "skip": 11,
+          "utility": 9
+        }
+      },
+      "flag": {
+        "old": {
+          "first": 10,
+          "hits": 0,
+          "wrong": 0,
+          "skip": 27,
+          "utility": 0
+        },
+        "learned": {
+          "first": 19,
+          "hits": 18,
+          "wrong": 0,
+          "skip": 9,
+          "utility": 18
+        }
+      },
+      "folder": {
+        "old": {
+          "first": 16,
+          "hits": 2,
+          "wrong": 0,
+          "skip": 27,
+          "utility": 2
+        },
+        "learned": {
+          "first": 20,
+          "hits": 11,
+          "wrong": 0,
+          "skip": 18,
+          "utility": 11
+        }
+      },
+      "forbidden": {
+        "old": {
+          "first": 1,
+          "hits": 0,
+          "wrong": 0,
+          "skip": 27,
+          "utility": 0
+        },
+        "learned": {
+          "first": 15,
+          "hits": 15,
+          "wrong": 0,
+          "skip": 12,
+          "utility": 15
+        }
+      },
+      "forward": {
+        "old": {
+          "first": 19,
+          "hits": 9,
+          "wrong": 0,
+          "skip": 19,
+          "utility": 9
+        },
+        "learned": {
+          "first": 19,
+          "hits": 14,
+          "wrong": 0,
+          "skip": 14,
+          "utility": 14
+        }
+      },
+      "fullscreen": {
+        "old": {
+          "first": 1,
+          "hits": 0,
+          "wrong": 0,
+          "skip": 23,
+          "utility": 0
+        },
+        "learned": {
+          "first": 4,
+          "hits": 0,
+          "wrong": 0,
+          "skip": 23,
+          "utility": 0
+        }
+      },
+      "games": {
+        "old": {
+          "first": 1,
+          "hits": 0,
+          "wrong": 0,
+          "skip": 33,
+          "utility": 0
+        },
+        "learned": {
+          "first": 20,
+          "hits": 15,
+          "wrong": 0,
+          "skip": 18,
+          "utility": 15
+        }
+      },
+      "globe": {
+        "old": {
+          "first": 12,
+          "hits": 3,
+          "wrong": 0,
+          "skip": 27,
+          "utility": 3
+        },
+        "learned": {
+          "first": 18,
+          "hits": 4,
+          "wrong": 3,
+          "skip": 23,
+          "utility": -32
+        }
+      },
+      "headphones": {
+        "old": {
+          "first": 20,
+          "hits": 18,
+          "wrong": 0,
+          "skip": 13,
+          "utility": 18
+        },
+        "learned": {
+          "first": 20,
+          "hits": 20,
+          "wrong": 0,
+          "skip": 11,
+          "utility": 20
+        }
+      },
+      "heart": {
+        "old": {
+          "first": 24,
+          "hits": 24,
+          "wrong": 0,
+          "skip": 7,
+          "utility": 24
+        },
+        "learned": {
+          "first": 24,
+          "hits": 24,
+          "wrong": 0,
+          "skip": 7,
+          "utility": 24
+        }
+      },
+      "help": {
+        "old": {
+          "first": 25,
+          "hits": 24,
+          "wrong": 0,
+          "skip": 6,
+          "utility": 24
+        },
+        "learned": {
+          "first": 25,
+          "hits": 25,
+          "wrong": 0,
+          "skip": 5,
+          "utility": 25
+        }
+      },
+      "history": {
+        "old": {
+          "first": 16,
+          "hits": 15,
+          "wrong": 0,
+          "skip": 13,
+          "utility": 15
+        },
+        "learned": {
+          "first": 16,
+          "hits": 16,
+          "wrong": 0,
+          "skip": 12,
+          "utility": 16
+        }
+      },
+      "home": {
+        "old": {
+          "first": 15,
+          "hits": 9,
+          "wrong": 0,
+          "skip": 23,
+          "utility": 9
+        },
+        "learned": {
+          "first": 17,
+          "hits": 11,
+          "wrong": 0,
+          "skip": 21,
+          "utility": 11
+        }
+      },
+      "image": {
+        "old": {
+          "first": 17,
+          "hits": 3,
+          "wrong": 1,
+          "skip": 31,
+          "utility": -9
+        },
+        "learned": {
+          "first": 21,
+          "hits": 14,
+          "wrong": 0,
+          "skip": 21,
+          "utility": 14
+        }
+      },
+      "info": {
+        "old": {
+          "first": 0,
+          "hits": 0,
+          "wrong": 0,
+          "skip": 31,
+          "utility": 0
+        },
+        "learned": {
+          "first": 0,
+          "hits": 0,
+          "wrong": 0,
+          "skip": 31,
+          "utility": 0
+        }
+      },
+      "key": {
+        "old": {
+          "first": 24,
+          "hits": 13,
+          "wrong": 0,
+          "skip": 20,
+          "utility": 13
+        },
+        "learned": {
+          "first": 24,
+          "hits": 10,
+          "wrong": 0,
+          "skip": 23,
+          "utility": 10
+        }
+      },
+      "language": {
+        "old": {
+          "first": 0,
+          "hits": 0,
+          "wrong": 0,
+          "skip": 29,
+          "utility": 0
+        },
+        "learned": {
+          "first": 19,
+          "hits": 19,
+          "wrong": 0,
+          "skip": 10,
+          "utility": 19
+        }
+      },
+      "layers": {
+        "old": {
+          "first": 19,
+          "hits": 12,
+          "wrong": 0,
+          "skip": 15,
+          "utility": 12
+        },
+        "learned": {
+          "first": 19,
+          "hits": 12,
+          "wrong": 0,
+          "skip": 15,
+          "utility": 12
+        }
+      },
+      "lightbulb": {
+        "old": {
+          "first": 11,
+          "hits": 0,
+          "wrong": 1,
+          "skip": 32,
+          "utility": -12
+        },
+        "learned": {
+          "first": 17,
+          "hits": 2,
+          "wrong": 1,
+          "skip": 30,
+          "utility": -10
+        }
+      },
+      "like": {
+        "old": {
+          "first": 21,
+          "hits": 3,
+          "wrong": 0,
+          "skip": 31,
+          "utility": 3
+        },
+        "learned": {
+          "first": 24,
+          "hits": 11,
+          "wrong": 0,
+          "skip": 23,
+          "utility": 11
+        }
+      },
+      "link": {
+        "old": {
+          "first": 22,
+          "hits": 21,
+          "wrong": 0,
+          "skip": 7,
+          "utility": 21
+        },
+        "learned": {
+          "first": 22,
+          "hits": 22,
+          "wrong": 0,
+          "skip": 6,
+          "utility": 22
+        }
+      },
+      "location": {
+        "old": {
+          "first": 14,
+          "hits": 13,
+          "wrong": 0,
+          "skip": 13,
+          "utility": 13
+        },
+        "learned": {
+          "first": 14,
+          "hits": 14,
+          "wrong": 0,
+          "skip": 12,
+          "utility": 14
+        }
+      },
+      "location target": {
+        "old": {
+          "first": 4,
+          "hits": 0,
+          "wrong": 0,
+          "skip": 34,
+          "utility": 0
+        },
+        "learned": {
+          "first": 19,
+          "hits": 0,
+          "wrong": 0,
+          "skip": 34,
+          "utility": 0
+        }
+      },
+      "lock": {
+        "old": {
+          "first": 14,
+          "hits": 4,
+          "wrong": 0,
+          "skip": 19,
+          "utility": 4
+        },
+        "learned": {
+          "first": 13,
+          "hits": 6,
+          "wrong": 0,
+          "skip": 17,
+          "utility": 6
+        }
+      },
+      "mail": {
+        "old": {
+          "first": 8,
+          "hits": 4,
+          "wrong": 4,
+          "skip": 21,
+          "utility": -44
+        },
+        "learned": {
+          "first": 20,
+          "hits": 20,
+          "wrong": 0,
+          "skip": 9,
+          "utility": 20
+        }
+      },
+      "map": {
+        "old": {
+          "first": 18,
+          "hits": 13,
+          "wrong": 0,
+          "skip": 14,
+          "utility": 13
+        },
+        "learned": {
+          "first": 18,
+          "hits": 18,
+          "wrong": 0,
+          "skip": 9,
+          "utility": 18
+        }
+      },
+      "menu": {
+        "old": {
+          "first": 7,
+          "hits": 0,
+          "wrong": 0,
+          "skip": 27,
+          "utility": 0
+        },
+        "learned": {
+          "first": 9,
+          "hits": 2,
+          "wrong": 3,
+          "skip": 22,
+          "utility": -34
+        }
+      },
+      "microphone": {
+        "old": {
+          "first": 17,
+          "hits": 0,
+          "wrong": 0,
+          "skip": 34,
+          "utility": 0
+        },
+        "learned": {
+          "first": 20,
+          "hits": 5,
+          "wrong": 0,
+          "skip": 29,
+          "utility": 5
+        }
+      },
+      "minimize": {
+        "old": {
+          "first": 16,
+          "hits": 1,
+          "wrong": 0,
+          "skip": 32,
+          "utility": 1
+        },
+        "learned": {
+          "first": 16,
+          "hits": 1,
+          "wrong": 0,
+          "skip": 32,
+          "utility": 1
+        }
+      },
+      "mobile": {
+        "old": {
+          "first": 0,
+          "hits": 0,
+          "wrong": 0,
+          "skip": 38,
+          "utility": 0
+        },
+        "learned": {
+          "first": 15,
+          "hits": 4,
+          "wrong": 1,
+          "skip": 33,
+          "utility": -8
+        }
+      },
+      "moon": {
+        "old": {
+          "first": 0,
+          "hits": 0,
+          "wrong": 0,
+          "skip": 28,
+          "utility": 0
+        },
+        "learned": {
+          "first": 18,
+          "hits": 18,
+          "wrong": 0,
+          "skip": 10,
+          "utility": 18
+        }
+      },
+      "more": {
+        "old": {
+          "first": 6,
+          "hits": 1,
+          "wrong": 0,
+          "skip": 26,
+          "utility": 1
+        },
+        "learned": {
+          "first": 7,
+          "hits": 1,
+          "wrong": 0,
+          "skip": 26,
+          "utility": 1
+        }
+      },
+      "music": {
+        "old": {
+          "first": 17,
+          "hits": 11,
+          "wrong": 0,
+          "skip": 16,
+          "utility": 11
+        },
+        "learned": {
+          "first": 17,
+          "hits": 11,
+          "wrong": 0,
+          "skip": 16,
+          "utility": 11
+        }
+      },
+      "mute": {
+        "old": {
+          "first": 10,
+          "hits": 3,
+          "wrong": 0,
+          "skip": 25,
+          "utility": 3
+        },
+        "learned": {
+          "first": 9,
+          "hits": 6,
+          "wrong": 0,
+          "skip": 22,
+          "utility": 6
+        }
+      },
+      "network": {
+        "old": {
+          "first": 25,
+          "hits": 25,
+          "wrong": 0,
+          "skip": 7,
+          "utility": 25
+        },
+        "learned": {
+          "first": 25,
+          "hits": 25,
+          "wrong": 0,
+          "skip": 7,
+          "utility": 25
+        }
+      },
+      "new": {
+        "old": {
+          "first": 20,
+          "hits": 7,
+          "wrong": 0,
+          "skip": 31,
+          "utility": 7
+        },
+        "learned": {
+          "first": 23,
+          "hits": 22,
+          "wrong": 0,
+          "skip": 16,
+          "utility": 22
+        }
+      },
+      "next track": {
+        "old": {
+          "first": 17,
+          "hits": 13,
+          "wrong": 2,
+          "skip": 14,
+          "utility": -11
+        },
+        "learned": {
+          "first": 19,
+          "hits": 17,
+          "wrong": 1,
+          "skip": 11,
+          "utility": 5
+        }
+      },
+      "notes": {
+        "old": {
+          "first": 0,
+          "hits": 0,
+          "wrong": 0,
+          "skip": 29,
+          "utility": 0
+        },
+        "learned": {
+          "first": 1,
+          "hits": 0,
+          "wrong": 0,
+          "skip": 29,
+          "utility": 0
+        }
+      },
+      "notification": {
+        "old": {
+          "first": 18,
+          "hits": 16,
+          "wrong": 0,
+          "skip": 8,
+          "utility": 16
+        },
+        "learned": {
+          "first": 18,
+          "hits": 16,
+          "wrong": 0,
+          "skip": 8,
+          "utility": 16
+        }
+      },
+      "paint": {
+        "old": {
+          "first": 0,
+          "hits": 0,
+          "wrong": 0,
+          "skip": 31,
+          "utility": 0
+        },
+        "learned": {
+          "first": 9,
+          "hits": 0,
+          "wrong": 0,
+          "skip": 31,
+          "utility": 0
+        }
+      },
+      "paste": {
+        "old": {
+          "first": 22,
+          "hits": 21,
+          "wrong": 0,
+          "skip": 11,
+          "utility": 21
+        },
+        "learned": {
+          "first": 22,
+          "hits": 21,
+          "wrong": 0,
+          "skip": 11,
+          "utility": 21
+        }
+      },
+      "pause": {
+        "old": {
+          "first": 13,
+          "hits": 10,
+          "wrong": 0,
+          "skip": 21,
+          "utility": 10
+        },
+        "learned": {
+          "first": 13,
+          "hits": 11,
+          "wrong": 0,
+          "skip": 20,
+          "utility": 11
+        }
+      },
+      "people": {
+        "old": {
+          "first": 7,
+          "hits": 0,
+          "wrong": 0,
+          "skip": 37,
+          "utility": 0
+        },
+        "learned": {
+          "first": 16,
+          "hits": 0,
+          "wrong": 0,
+          "skip": 37,
+          "utility": 0
+        }
+      },
+      "play": {
+        "old": {
+          "first": 21,
+          "hits": 15,
+          "wrong": 0,
+          "skip": 13,
+          "utility": 15
+        },
+        "learned": {
+          "first": 22,
+          "hits": 20,
+          "wrong": 0,
+          "skip": 8,
+          "utility": 20
+        }
+      },
+      "power": {
+        "old": {
+          "first": 24,
+          "hits": 24,
+          "wrong": 0,
+          "skip": 9,
+          "utility": 24
+        },
+        "learned": {
+          "first": 24,
+          "hits": 24,
+          "wrong": 0,
+          "skip": 9,
+          "utility": 24
+        }
+      },
+      "previous track": {
+        "old": {
+          "first": 17,
+          "hits": 10,
+          "wrong": 1,
+          "skip": 19,
+          "utility": -2
+        },
+        "learned": {
+          "first": 20,
+          "hits": 18,
+          "wrong": 0,
+          "skip": 12,
+          "utility": 18
+        }
+      },
+      "print": {
+        "old": {
+          "first": 17,
+          "hits": 15,
+          "wrong": 0,
+          "skip": 10,
+          "utility": 15
+        },
+        "learned": {
+          "first": 17,
+          "hits": 17,
+          "wrong": 0,
+          "skip": 8,
+          "utility": 17
+        }
+      },
+      "profile": {
+        "old": {
+          "first": 6,
+          "hits": 0,
+          "wrong": 0,
+          "skip": 30,
+          "utility": 0
+        },
+        "learned": {
+          "first": 19,
+          "hits": 8,
+          "wrong": 0,
+          "skip": 22,
+          "utility": 8
+        }
+      },
+      "record": {
+        "old": {
+          "first": 12,
+          "hits": 7,
+          "wrong": 2,
+          "skip": 13,
+          "utility": -17
+        },
+        "learned": {
+          "first": 14,
+          "hits": 14,
+          "wrong": 0,
+          "skip": 8,
+          "utility": 14
+        }
+      },
+      "redo": {
+        "old": {
+          "first": 0,
+          "hits": 0,
+          "wrong": 0,
+          "skip": 33,
+          "utility": 0
+        },
+        "learned": {
+          "first": 0,
+          "hits": 0,
+          "wrong": 0,
+          "skip": 33,
+          "utility": 0
+        }
+      },
+      "reload": {
+        "old": {
+          "first": 12,
+          "hits": 0,
+          "wrong": 0,
+          "skip": 28,
+          "utility": 0
+        },
+        "learned": {
+          "first": 12,
+          "hits": 0,
+          "wrong": 2,
+          "skip": 26,
+          "utility": -24
+        }
+      },
+      "repeat": {
+        "old": {
+          "first": 12,
+          "hits": 3,
+          "wrong": 0,
+          "skip": 20,
+          "utility": 3
+        },
+        "learned": {
+          "first": 14,
+          "hits": 10,
+          "wrong": 0,
+          "skip": 13,
+          "utility": 10
+        }
+      },
+      "rewind": {
+        "old": {
+          "first": 15,
+          "hits": 11,
+          "wrong": 0,
+          "skip": 14,
+          "utility": 11
+        },
+        "learned": {
+          "first": 17,
+          "hits": 16,
+          "wrong": 0,
+          "skip": 9,
+          "utility": 16
+        }
+      },
+      "save": {
+        "old": {
+          "first": 12,
+          "hits": 0,
+          "wrong": 1,
+          "skip": 30,
+          "utility": -12
+        },
+        "learned": {
+          "first": 17,
+          "hits": 15,
+          "wrong": 0,
+          "skip": 16,
+          "utility": 15
+        }
+      },
+      "search": {
+        "old": {
+          "first": 18,
+          "hits": 8,
+          "wrong": 0,
+          "skip": 23,
+          "utility": 8
+        },
+        "learned": {
+          "first": 19,
+          "hits": 18,
+          "wrong": 0,
+          "skip": 13,
+          "utility": 18
+        }
+      },
+      "send": {
+        "old": {
+          "first": 12,
+          "hits": 11,
+          "wrong": 0,
+          "skip": 18,
+          "utility": 11
+        },
+        "learned": {
+          "first": 17,
+          "hits": 17,
+          "wrong": 0,
+          "skip": 12,
+          "utility": 17
+        }
+      },
+      "settings": {
+        "old": {
+          "first": 18,
+          "hits": 14,
+          "wrong": 0,
+          "skip": 11,
+          "utility": 14
+        },
+        "learned": {
+          "first": 18,
+          "hits": 18,
+          "wrong": 0,
+          "skip": 7,
+          "utility": 18
+        }
+      },
+      "share": {
+        "old": {
+          "first": 7,
+          "hits": 6,
+          "wrong": 0,
+          "skip": 24,
+          "utility": 6
+        },
+        "learned": {
+          "first": 19,
+          "hits": 7,
+          "wrong": 0,
+          "skip": 23,
+          "utility": 7
+        }
+      },
+      "shield": {
+        "old": {
+          "first": 15,
+          "hits": 14,
+          "wrong": 0,
+          "skip": 9,
+          "utility": 14
+        },
+        "learned": {
+          "first": 15,
+          "hits": 15,
+          "wrong": 0,
+          "skip": 8,
+          "utility": 15
+        }
+      },
+      "shop": {
+        "old": {
+          "first": 9,
+          "hits": 0,
+          "wrong": 0,
+          "skip": 27,
+          "utility": 0
+        },
+        "learned": {
+          "first": 11,
+          "hits": 9,
+          "wrong": 1,
+          "skip": 17,
+          "utility": -3
+        }
+      },
+      "shuffle": {
+        "old": {
+          "first": 24,
+          "hits": 18,
+          "wrong": 0,
+          "skip": 20,
+          "utility": 18
+        },
+        "learned": {
+          "first": 24,
+          "hits": 24,
+          "wrong": 0,
+          "skip": 14,
+          "utility": 24
+        }
+      },
+      "sort": {
+        "old": {
+          "first": 0,
+          "hits": 0,
+          "wrong": 0,
+          "skip": 31,
+          "utility": 0
+        },
+        "learned": {
+          "first": 1,
+          "hits": 0,
+          "wrong": 0,
+          "skip": 31,
+          "utility": 0
+        }
+      },
+      "stop": {
+        "old": {
+          "first": 6,
+          "hits": 3,
+          "wrong": 0,
+          "skip": 26,
+          "utility": 3
+        },
+        "learned": {
+          "first": 19,
+          "hits": 8,
+          "wrong": 0,
+          "skip": 21,
+          "utility": 8
+        }
+      },
+      "sun": {
+        "old": {
+          "first": 19,
+          "hits": 19,
+          "wrong": 0,
+          "skip": 10,
+          "utility": 19
+        },
+        "learned": {
+          "first": 19,
+          "hits": 19,
+          "wrong": 0,
+          "skip": 10,
+          "utility": 19
+        }
+      },
+      "sync": {
+        "old": {
+          "first": 0,
+          "hits": 0,
+          "wrong": 0,
+          "skip": 30,
+          "utility": 0
+        },
+        "learned": {
+          "first": 0,
+          "hits": 0,
+          "wrong": 0,
+          "skip": 30,
+          "utility": 0
+        }
+      },
+      "table": {
+        "old": {
+          "first": 7,
+          "hits": 1,
+          "wrong": 1,
+          "skip": 20,
+          "utility": -11
+        },
+        "learned": {
+          "first": 7,
+          "hits": 0,
+          "wrong": 0,
+          "skip": 22,
+          "utility": 0
+        }
+      },
+      "tag": {
+        "old": {
+          "first": 22,
+          "hits": 10,
+          "wrong": 0,
+          "skip": 19,
+          "utility": 10
+        },
+        "learned": {
+          "first": 19,
+          "hits": 10,
+          "wrong": 2,
+          "skip": 17,
+          "utility": -14
+        }
+      },
+      "terminal": {
+        "old": {
+          "first": 2,
+          "hits": 0,
+          "wrong": 0,
+          "skip": 30,
+          "utility": 0
+        },
+        "learned": {
+          "first": 13,
+          "hits": 7,
+          "wrong": 0,
+          "skip": 23,
+          "utility": 7
+        }
+      },
+      "tools": {
+        "old": {
+          "first": 16,
+          "hits": 10,
+          "wrong": 1,
+          "skip": 21,
+          "utility": -2
+        },
+        "learned": {
+          "first": 19,
+          "hits": 19,
+          "wrong": 0,
+          "skip": 13,
+          "utility": 19
+        }
+      },
+      "undo": {
+        "old": {
+          "first": 0,
+          "hits": 0,
+          "wrong": 0,
+          "skip": 22,
+          "utility": 0
+        },
+        "learned": {
+          "first": 1,
+          "hits": 0,
+          "wrong": 0,
+          "skip": 22,
+          "utility": 0
+        }
+      },
+      "up": {
+        "old": {
+          "first": 16,
+          "hits": 3,
+          "wrong": 0,
+          "skip": 27,
+          "utility": 3
+        },
+        "learned": {
+          "first": 16,
+          "hits": 11,
+          "wrong": 0,
+          "skip": 19,
+          "utility": 11
+        }
+      },
+      "upload": {
+        "old": {
+          "first": 1,
+          "hits": 0,
+          "wrong": 0,
+          "skip": 29,
+          "utility": 0
+        },
+        "learned": {
+          "first": 8,
+          "hits": 0,
+          "wrong": 0,
+          "skip": 29,
+          "utility": 0
+        }
+      },
+      "video": {
+        "old": {
+          "first": 16,
+          "hits": 11,
+          "wrong": 0,
+          "skip": 17,
+          "utility": 11
+        },
+        "learned": {
+          "first": 17,
+          "hits": 14,
+          "wrong": 0,
+          "skip": 14,
+          "utility": 14
+        }
+      },
+      "volume": {
+        "old": {
+          "first": 21,
+          "hits": 18,
+          "wrong": 1,
+          "skip": 13,
+          "utility": 6
+        },
+        "learned": {
+          "first": 21,
+          "hits": 19,
+          "wrong": 1,
+          "skip": 12,
+          "utility": 7
+        }
+      },
+      "warning": {
+        "old": {
+          "first": 18,
+          "hits": 4,
+          "wrong": 1,
+          "skip": 26,
+          "utility": -8
+        },
+        "learned": {
+          "first": 18,
+          "hits": 18,
+          "wrong": 0,
+          "skip": 13,
+          "utility": 18
+        }
+      }
+    }
+  }
+}
