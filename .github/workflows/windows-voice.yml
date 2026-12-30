@@ -42,6 +42,8 @@ jobs:
           python -m pip install --only-binary=:all: --index-url https://download.pytorch.org/whl/cpu torch==2.8.0
       - name: Rebuild pinned graphs and verify weights
         run: python -B -u -m bench.voice_setup --base .local/models
+      - name: Verify linked clause delivery, replacement and six cancellations
+        run: python -B -u -m bench.voice_packet --base .local/models --work staging/voice/packet --probe-only
       - name: Compare trained phrase breaks with identical unpunctuated sentences
         run: python -B -u -m bench.voice_join_check .local/models staging/voice/join
       - name: Test the reserve and interruptions
@@ -220,5 +222,6 @@ jobs:
             staging/voice/gestures/*.json
             staging/voice/gestures/*.wav
             staging/voice/race/
+            staging/voice/packet/
           retention-days: 2
           if-no-files-found: error
