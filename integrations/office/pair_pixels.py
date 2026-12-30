@@ -281,6 +281,23 @@ def segment(frame, rect, kind, threshold=108, *, components=False):
         and boxes[-1][2] < r - l
         and all(0 < v[1] and v[3] < b - t for v in boxes)
     )
+    # После уменьшения окна тонкий минус может стать светлее порога,
+    # по которому удалось разделить цифры. Обе сети видят только цифры
+    # и тогда уверенно подтвердили бы противоположное значение. Ищем
+    # пропущенные штрихи до первой границы при низком пороге, оставляя
+    # один пиксель на сглаживание. Если есть след знака, пробуем другой
+    # порог для всей строки. По одному следу знак не восстанавливаем.
+    if x >= 3 and not calc:
+        # По краям увеличенной вырезки бывает видна сетка. Берём полосу,
+        # в которой может располагаться знак по высоте последней цифры.
+        # В Calc минус не ожидается, отрицательные суммы требуют двух
+        # красных скобок и красных цифр. Проверка цвета ниже обязательна.
+        _, top, _, bottom = boxes[-1]
+        middle = (top + bottom) // 2
+        padding = max(2, round(0.35 * (bottom - top)))
+        leading = ink[middle - padding : middle + padding + 1, : x - 1]
+        need(leading.size > 0)
+        need(np.count_nonzero(leading.max(axis=0) >= 39) < 2)
     # Сравнение по двум каналам исключает обычный синий текст с цветным
     # сглаживанием. Произвольное красное пятно не даёт отрицательную сумму.
     high = ink >= 142
@@ -340,6 +357,21 @@ def digits(runs, weights):
             start = end
         results.append((value, confidence))
     return results
+
+
+def alternate(runs, original, weights):
+    """Не меняем уверенный ответ. Несогласие сетей проверит CTC всей строки."""
+    pending = [
+        i
+        for i, (run, (_, conf)) in enumerate(zip(runs, original, strict=True))
+        if run and run.glyphs and conf < 0.90
+    ]
+    stronger = digits([runs[i] for i in pending], weights)
+    updated = list(original)
+    for i, (value, conf) in zip(pending, stronger, strict=True):
+        if value is not None and conf >= 0.97:
+            updated[i] = (value, conf)
+    return updated
 
 
 def consensus(choices):
@@ -404,16 +436,22 @@ class Judgment:
 class WindowTable:
     """Читает числа независимо от исходных документов и их содержания."""
 
-    def __init__(self, root=Path("models")):
+    def __init__(self, root=Path("models"), *, fonts=True):
         cv2.setNumThreads(1)
         self.numeric = Numbers(root / "window_numbers.onnx")
         with np.load(root / "office_pair_digits.npz", allow_pickle=False) as data:
             self.weights = {k: data[k] for k in data.files}
+        self.fallback = None
+        if fonts:
+            with np.load(root / "office_pair_fonts.npz", allow_pickle=False) as data:
+                self.fallback = {k: data[k] for k in data.files}
 
     def compare(self, frame, table, cancel=lambda: False):
         gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
         runs = [extract(frame, box, table.app) for row in table.rows for box in row[1:]]
         separate_read = digits(runs, self.weights)
+        if self.fallback is not None:
+            separate_read = alternate(runs, separate_read, self.fallback)
         areas = [r.area for r in runs if r and r.area]
         strings = iter(by_group(self.numeric, gray, areas, cancel))
         reads = []

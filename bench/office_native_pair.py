@@ -56,7 +56,11 @@ def evaluate(src, report, *, strict=True):
         "method": "Одно измерение CPU после загрузки весов. Включена разметка таблицы по изображению.",
         "weights": {
             name: digest((root / name).read_bytes())
-            for name in ("office_pair_digits.npz", "window_numbers.onnx")
+            for name in (
+                "office_pair_digits.npz",
+                "office_pair_fonts.npz",
+                "window_numbers.onnx",
+            )
         },
     }
     checked(contents["weights"]["office_pair_digits.npz"] == fit["sha256"])

@@ -1,0 +1,263 @@
+{
+  "seed": 2057263,
+  "train": 1775,
+  "validation": 1519,
+  "sha256": "a95c29ceab8ad6b82edcb4b6624c4c123c2583f9ea55143013f30ab940f75979",
+  "bytes": 27930,
+  "fonts": {
+    "liberation/LiberationSans-Regular.ttf": "bade59d822652f76e6941aa87b40a87c13d1cc70db98ededb5011127efafd1d3",
+    "liberation/LiberationSerif-Regular.ttf": "9caef765d2e891c10dd73658894f01e660fe0c1c83e0bda7d6edf561d8f623d4",
+    "noto/NotoSans-Regular.ttf": "89c3c497f618fdaa0b2d1e98fef93582f28c71debd2c4a8cdf41f190ced2909d",
+    "dejavu/DejaVuSans.ttf": "57f73e11f51999432bf7ab22ce55b6f945d5eca1bf824404cfa9ec2e3718c84e",
+    "dejavu/DejaVuSerif.ttf": "8cb29f7db250ebb2551a6ce2c1e0bfd5a0eb520e9e233370db0493e82e1f36f7"
+  },
+  "layers": [
+    141,
+    48,
+    10
+  ],
+  "parameters": 7306,
+  "optimizer": "ShiraStep",
+  "step": 0.004,
+  "batch": 96,
+  "history": [
+    {
+      "epoch": 0,
+      "train": {
+        "wrong": 1630,
+        "weak": 1775,
+        "confident_errors": 0,
+        "log_loss": 2.3091655,
+        "min_probability": 0.1170274
+      },
+      "validation": {
+        "wrong": 1415,
+        "weak": 1519,
+        "confident_errors": 0,
+        "log_loss": 2.3145819,
+        "min_probability": 0.1182828
+      }
+    },
+    {
+      "epoch": 5,
+      "train": {
+        "wrong": 0,
+        "weak": 15,
+        "confident_errors": 0,
+        "log_loss": 0.0098658,
+        "min_probability": 0.6948906
+      },
+      "validation": {
+        "wrong": 0,
+        "weak": 23,
+        "confident_errors": 0,
+        "log_loss": 0.0111179,
+        "min_probability": 0.5405771
+      }
+    },
+    {
+      "epoch": 10,
+      "train": {
+        "wrong": 0,
+        "weak": 0,
+        "confident_errors": 0,
+        "log_loss": 0.0017408,
+        "min_probability": 0.9167721
+      },
+      "validation": {
+        "wrong": 0,
+        "weak": 7,
+        "confident_errors": 0,
+        "log_loss": 0.0031694,
+        "min_probability": 0.6043107
+      }
+    },
+    {
+      "epoch": 15,
+      "train": {
+        "wrong": 0,
+        "weak": 0,
+        "confident_errors": 0,
+        "log_loss": 0.0004227,
+        "min_probability": 0.9792266
+      },
+      "validation": {
+        "wrong": 0,
+        "weak": 3,
+        "confident_errors": 0,
+        "log_loss": 0.001327,
+        "min_probability": 0.7040679
+      }
+    },
+    {
+      "epoch": 20,
+      "train": {
+        "wrong": 0,
+        "weak": 0,
+        "confident_errors": 0,
+        "log_loss": 0.0001308,
+        "min_probability": 0.9886951
+      },
+      "validation": {
+        "wrong": 0,
+        "weak": 3,
+        "confident_errors": 0,
+        "log_loss": 0.0005842,
+        "min_probability": 0.800616
+      }
+    },
+    {
+      "epoch": 25,
+      "train": {
+        "wrong": 0,
+        "weak": 0,
+        "confident_errors": 0,
+        "log_loss": 3e-05,
+        "min_probability": 0.9981134
+      },
+      "validation": {
+        "wrong": 0,
+        "weak": 3,
+        "confident_errors": 0,
+        "log_loss": 0.0005176,
+        "min_probability": 0.7556206
+      }
+    },
+    {
+      "epoch": 30,
+      "train": {
+        "wrong": 0,
+        "weak": 0,
+        "confident_errors": 0,
+        "log_loss": 8.3e-06,
+        "min_probability": 0.9994505
+      },
+      "validation": {
+        "wrong": 0,
+        "weak": 2,
+        "confident_errors": 0,
+        "log_loss": 0.0003313,
+        "min_probability": 0.8184799
+      }
+    },
+    {
+      "epoch": 35,
+      "train": {
+        "wrong": 0,
+        "weak": 0,
+        "confident_errors": 0,
+        "log_loss": 2.4e-06,
+        "min_probability": 0.9998261
+      },
+      "validation": {
+        "wrong": 0,
+        "weak": 2,
+        "confident_errors": 0,
+        "log_loss": 0.000281,
+        "min_probability": 0.8112853
+      }
+    },
+    {
+      "epoch": 40,
+      "train": {
+        "wrong": 0,
+        "weak": 0,
+        "confident_errors": 0,
+        "log_loss": 7e-07,
+        "min_probability": 0.9999609
+      },
+      "validation": {
+        "wrong": 0,
+        "weak": 1,
+        "confident_errors": 0,
+        "log_loss": 0.0002267,
+        "min_probability": 0.8390623
+      }
+    },
+    {
+      "epoch": 45,
+      "train": {
+        "wrong": 0,
+        "weak": 0,
+        "confident_errors": 0,
+        "log_loss": 2e-07,
+        "min_probability": 0.9999833
+      },
+      "validation": {
+        "wrong": 0,
+        "weak": 2,
+        "confident_errors": 0,
+        "log_loss": 0.0002593,
+        "min_probability": 0.7990565
+      }
+    },
+    {
+      "epoch": 50,
+      "train": {
+        "wrong": 0,
+        "weak": 0,
+        "confident_errors": 0,
+        "log_loss": 1e-07,
+        "min_probability": 0.9999961
+      },
+      "validation": {
+        "wrong": 0,
+        "weak": 0,
+        "confident_errors": 0,
+        "log_loss": 7.79e-05,
+        "min_probability": 0.9360802
+      }
+    },
+    {
+      "epoch": 55,
+      "train": {
+        "wrong": 0,
+        "weak": 0,
+        "confident_errors": 0,
+        "log_loss": 0.0,
+        "min_probability": 0.9999986
+      },
+      "validation": {
+        "wrong": 0,
+        "weak": 0,
+        "confident_errors": 0,
+        "log_loss": 6.17e-05,
+        "min_probability": 0.9454324
+      }
+    },
+    {
+      "epoch": 60,
+      "train": {
+        "wrong": 0,
+        "weak": 0,
+        "confident_errors": 0,
+        "log_loss": 0.0,
+        "min_probability": 0.9999993
+      },
+      "validation": {
+        "wrong": 0,
+        "weak": 0,
+        "confident_errors": 0,
+        "log_loss": 5.65e-05,
+        "min_probability": 0.9479978
+      }
+    }
+  ],
+  "best": {
+    "epoch": 60,
+    "train": {
+      "wrong": 0,
+      "weak": 0,
+      "confident_errors": 0,
+      "log_loss": 0.0,
+      "min_probability": 0.9999993
+    },
+    "validation": {
+      "wrong": 0,
+      "weak": 0,
+      "confident_errors": 0,
+      "log_loss": 5.65e-05,
+      "min_probability": 0.9479978
+    }
+  }
+}

@@ -53,6 +53,7 @@ RUNTIME = (
     "integrations/office/pair_pixels.py",
     "integrations/office/pair_check.py",
     "models/office_pair_digits.npz",
+    "models/office_pair_fonts.npz",
     "integrations/office/receipt.py",
     "integrations/office/receipt_scan.py",
     "integrations/office/receipt_invoice.py",

@@ -1,0 +1,1493 @@
+{
+  "base_commit": "308f6ef",
+  "notes": "Синтетические ячейки. В каждом проходе одни и те же 648 чисел для всех шрифтов в подгруппе. Отдельно проверены обработанные копии реальных окон Windows Server 2025.",
+  "initial": {
+    "counts": {
+      "cells": 3240,
+      "pages": 180,
+      "complete": 61,
+      "correct": 2221,
+      "incorrect": 0,
+      "unclear": 1019,
+      "sign_flips": 0
+    },
+    "seed": 7162753,
+    "notes": "Цифры в синтетической ячейке с известными границами. Масштабирование кадров Windows проведено отдельно, офлайн.",
+    "weights": "4c630cf4fb6353ea00c61adf30433ecefad4d99dd7bc1abf2e4c4429f53e215f",
+    "windows_source": 539992543,
+    "resize": {
+      "1": {
+        "cells": 342,
+        "pages": 36,
+        "correct": 342,
+        "complete": 36,
+        "median_ms": 23.455,
+        "incorrect": 0,
+        "unclear": 0,
+        "sign_flips": 0
+      },
+      "0.85": {
+        "cells": 342,
+        "pages": 36,
+        "correct": 194,
+        "unclear": 146,
+        "complete": 2,
+        "incorrect": 2,
+        "sign_flips": 2,
+        "layout": 3,
+        "median_ms": 31.781
+      },
+      "1.15": {
+        "cells": 342,
+        "pages": 36,
+        "unclear": 38,
+        "correct": 304,
+        "complete": 28,
+        "layout": 3,
+        "median_ms": 36.457,
+        "incorrect": 0,
+        "sign_flips": 0
+      },
+      "1.25": {
+        "cells": 342,
+        "pages": 36,
+        "correct": 297,
+        "unclear": 45,
+        "complete": 29,
+        "layout": 3,
+        "median_ms": 30.531,
+        "incorrect": 0,
+        "sign_flips": 0
+      },
+      "1.5": {
+        "cells": 342,
+        "pages": 36,
+        "unclear": 122,
+        "correct": 220,
+        "complete": 20,
+        "layout": 12,
+        "median_ms": 25.569,
+        "incorrect": 0,
+        "sign_flips": 0
+      },
+      "1.75": {
+        "cells": 342,
+        "pages": 36,
+        "unclear": 69,
+        "correct": 273,
+        "complete": 20,
+        "layout": 5,
+        "median_ms": 37.657,
+        "incorrect": 0,
+        "sign_flips": 0
+      },
+      "2": {
+        "cells": 342,
+        "pages": 36,
+        "unclear": 75,
+        "correct": 267,
+        "complete": 23,
+        "layout": 8,
+        "median_ms": 33.227,
+        "incorrect": 0,
+        "sign_flips": 0
+      }
+    },
+    "font": {
+      "LiberationSans-Regular": {
+        "sha256": "bade59d822652f76e6941aa87b40a87c13d1cc70db98ededb5011127efafd1d3",
+        "14": {
+          "cells": 108,
+          "pages": 6,
+          "correct": 54,
+          "unclear": 54,
+          "complete": 0,
+          "median_ms": 56.905,
+          "incorrect": 0,
+          "sign_flips": 0
+        },
+        "16": {
+          "cells": 108,
+          "pages": 6,
+          "unclear": 54,
+          "correct": 54,
+          "complete": 0,
+          "median_ms": 60.349,
+          "incorrect": 0,
+          "sign_flips": 0
+        },
+        "18": {
+          "cells": 108,
+          "pages": 6,
+          "unclear": 80,
+          "correct": 28,
+          "complete": 0,
+          "median_ms": 61.504,
+          "incorrect": 0,
+          "sign_flips": 0
+        },
+        "20": {
+          "cells": 108,
+          "pages": 6,
+          "unclear": 45,
+          "correct": 63,
+          "complete": 0,
+          "median_ms": 80.589,
+          "incorrect": 0,
+          "sign_flips": 0
+        },
+        "24": {
+          "cells": 108,
+          "pages": 6,
+          "correct": 51,
+          "unclear": 57,
+          "complete": 0,
+          "median_ms": 76.174,
+          "incorrect": 0,
+          "sign_flips": 0
+        },
+        "28": {
+          "cells": 108,
+          "pages": 6,
+          "correct": 65,
+          "unclear": 43,
+          "complete": 0,
+          "median_ms": 83.29,
+          "incorrect": 0,
+          "sign_flips": 0
+        }
+      },
+      "LiberationSerif-Regular": {
+        "sha256": "9caef765d2e891c10dd73658894f01e660fe0c1c83e0bda7d6edf561d8f623d4",
+        "14": {
+          "cells": 108,
+          "pages": 6,
+          "unclear": 54,
+          "correct": 54,
+          "complete": 0,
+          "median_ms": 48.473,
+          "incorrect": 0,
+          "sign_flips": 0
+        },
+        "16": {
+          "cells": 108,
+          "pages": 6,
+          "correct": 104,
+          "unclear": 4,
+          "complete": 2,
+          "median_ms": 47.781,
+          "incorrect": 0,
+          "sign_flips": 0
+        },
+        "18": {
+          "cells": 108,
+          "pages": 6,
+          "correct": 103,
+          "unclear": 5,
+          "complete": 3,
+          "median_ms": 44.93,
+          "incorrect": 0,
+          "sign_flips": 0
+        },
+        "20": {
+          "cells": 108,
+          "pages": 6,
+          "correct": 104,
+          "complete": 3,
+          "unclear": 4,
+          "median_ms": 72.413,
+          "incorrect": 0,
+          "sign_flips": 0
+        },
+        "24": {
+          "cells": 108,
+          "pages": 6,
+          "correct": 51,
+          "unclear": 57,
+          "complete": 0,
+          "median_ms": 84.957,
+          "incorrect": 0,
+          "sign_flips": 0
+        },
+        "28": {
+          "cells": 108,
+          "pages": 6,
+          "correct": 108,
+          "complete": 6,
+          "median_ms": 136.684,
+          "incorrect": 0,
+          "unclear": 0,
+          "sign_flips": 0
+        }
+      },
+      "NotoSans-Regular": {
+        "sha256": "89c3c497f618fdaa0b2d1e98fef93582f28c71debd2c4a8cdf41f190ced2909d",
+        "14": {
+          "cells": 108,
+          "pages": 6,
+          "correct": 45,
+          "unclear": 63,
+          "complete": 0,
+          "median_ms": 67.374,
+          "incorrect": 0,
+          "sign_flips": 0
+        },
+        "16": {
+          "cells": 108,
+          "pages": 6,
+          "unclear": 61,
+          "correct": 47,
+          "complete": 0,
+          "median_ms": 76.875,
+          "incorrect": 0,
+          "sign_flips": 0
+        },
+        "18": {
+          "cells": 108,
+          "pages": 6,
+          "unclear": 56,
+          "correct": 52,
+          "complete": 0,
+          "median_ms": 72.756,
+          "incorrect": 0,
+          "sign_flips": 0
+        },
+        "20": {
+          "cells": 108,
+          "pages": 6,
+          "correct": 55,
+          "unclear": 53,
+          "complete": 0,
+          "median_ms": 66.176,
+          "incorrect": 0,
+          "sign_flips": 0
+        },
+        "24": {
+          "cells": 108,
+          "pages": 6,
+          "correct": 51,
+          "unclear": 57,
+          "complete": 0,
+          "median_ms": 163.003,
+          "incorrect": 0,
+          "sign_flips": 0
+        },
+        "28": {
+          "cells": 108,
+          "pages": 6,
+          "correct": 48,
+          "unclear": 60,
+          "complete": 0,
+          "median_ms": 104.139,
+          "incorrect": 0,
+          "sign_flips": 0
+        }
+      },
+      "DejaVuSans": {
+        "sha256": "57f73e11f51999432bf7ab22ce55b6f945d5eca1bf824404cfa9ec2e3718c84e",
+        "14": {
+          "cells": 108,
+          "pages": 6,
+          "correct": 108,
+          "complete": 6,
+          "median_ms": 103.696,
+          "incorrect": 0,
+          "unclear": 0,
+          "sign_flips": 0
+        },
+        "16": {
+          "cells": 108,
+          "pages": 6,
+          "correct": 108,
+          "complete": 6,
+          "median_ms": 49.177,
+          "incorrect": 0,
+          "unclear": 0,
+          "sign_flips": 0
+        },
+        "18": {
+          "cells": 108,
+          "pages": 6,
+          "correct": 108,
+          "complete": 6,
+          "median_ms": 51.649,
+          "incorrect": 0,
+          "unclear": 0,
+          "sign_flips": 0
+        },
+        "20": {
+          "cells": 108,
+          "pages": 6,
+          "correct": 108,
+          "complete": 6,
+          "median_ms": 67.929,
+          "incorrect": 0,
+          "unclear": 0,
+          "sign_flips": 0
+        },
+        "24": {
+          "cells": 108,
+          "pages": 6,
+          "correct": 108,
+          "complete": 6,
+          "median_ms": 66.325,
+          "incorrect": 0,
+          "unclear": 0,
+          "sign_flips": 0
+        },
+        "28": {
+          "cells": 108,
+          "pages": 6,
+          "correct": 108,
+          "complete": 6,
+          "median_ms": 76.779,
+          "incorrect": 0,
+          "unclear": 0,
+          "sign_flips": 0
+        }
+      },
+      "DejaVuSerif": {
+        "sha256": "8cb29f7db250ebb2551a6ce2c1e0bfd5a0eb520e9e233370db0493e82e1f36f7",
+        "14": {
+          "cells": 108,
+          "pages": 6,
+          "correct": 59,
+          "unclear": 49,
+          "complete": 0,
+          "median_ms": 44.574,
+          "incorrect": 0,
+          "sign_flips": 0
+        },
+        "16": {
+          "cells": 108,
+          "pages": 6,
+          "unclear": 52,
+          "correct": 56,
+          "complete": 0,
+          "median_ms": 48.236,
+          "incorrect": 0,
+          "sign_flips": 0
+        },
+        "18": {
+          "cells": 108,
+          "pages": 6,
+          "correct": 55,
+          "unclear": 53,
+          "complete": 0,
+          "median_ms": 59.007,
+          "incorrect": 0,
+          "sign_flips": 0
+        },
+        "20": {
+          "cells": 108,
+          "pages": 6,
+          "correct": 107,
+          "complete": 5,
+          "unclear": 1,
+          "median_ms": 88.011,
+          "incorrect": 0,
+          "sign_flips": 0
+        },
+        "24": {
+          "cells": 108,
+          "pages": 6,
+          "correct": 108,
+          "complete": 6,
+          "median_ms": 71.44,
+          "incorrect": 0,
+          "unclear": 0,
+          "sign_flips": 0
+        },
+        "28": {
+          "cells": 108,
+          "pages": 6,
+          "correct": 51,
+          "unclear": 57,
+          "complete": 0,
+          "median_ms": 102.872,
+          "incorrect": 0,
+          "sign_flips": 0
+        }
+      }
+    }
+  },
+  "updated": {
+    "counts": {
+      "cells": 3240,
+      "pages": 180,
+      "complete": 127,
+      "correct": 3006,
+      "incorrect": 0,
+      "unclear": 234,
+      "sign_flips": 0
+    },
+    "seed": 7162753,
+    "extra": "a95c29ceab8ad6b82edcb4b6624c4c123c2583f9ea55143013f30ab940f75979",
+    "notes": "Цифры в синтетической ячейке с известными границами. Масштабирование кадров Windows проведено отдельно, офлайн.",
+    "weights": "4c630cf4fb6353ea00c61adf30433ecefad4d99dd7bc1abf2e4c4429f53e215f",
+    "windows_source": 539992543,
+    "resize": {
+      "1": {
+        "cells": 342,
+        "pages": 36,
+        "correct": 342,
+        "complete": 36,
+        "median_ms": 26.922,
+        "incorrect": 0,
+        "unclear": 0,
+        "sign_flips": 0
+      },
+      "0.85": {
+        "cells": 342,
+        "pages": 36,
+        "correct": 207,
+        "unclear": 135,
+        "complete": 5,
+        "layout": 3,
+        "median_ms": 27.299,
+        "incorrect": 0,
+        "sign_flips": 0
+      },
+      "1.15": {
+        "cells": 342,
+        "pages": 36,
+        "unclear": 35,
+        "correct": 307,
+        "complete": 29,
+        "layout": 3,
+        "median_ms": 43.378,
+        "incorrect": 0,
+        "sign_flips": 0
+      },
+      "1.25": {
+        "cells": 342,
+        "pages": 36,
+        "correct": 297,
+        "unclear": 45,
+        "complete": 29,
+        "layout": 3,
+        "median_ms": 28.942,
+        "incorrect": 0,
+        "sign_flips": 0
+      },
+      "1.5": {
+        "cells": 342,
+        "pages": 36,
+        "unclear": 122,
+        "correct": 220,
+        "complete": 20,
+        "layout": 12,
+        "median_ms": 35.102,
+        "incorrect": 0,
+        "sign_flips": 0
+      },
+      "1.75": {
+        "cells": 342,
+        "pages": 36,
+        "unclear": 67,
+        "correct": 275,
+        "complete": 21,
+        "layout": 5,
+        "median_ms": 38.838,
+        "incorrect": 0,
+        "sign_flips": 0
+      },
+      "2": {
+        "cells": 342,
+        "pages": 36,
+        "unclear": 75,
+        "correct": 267,
+        "complete": 23,
+        "layout": 8,
+        "median_ms": 67.642,
+        "incorrect": 0,
+        "sign_flips": 0
+      }
+    },
+    "font": {
+      "LiberationSans-Regular": {
+        "sha256": "bade59d822652f76e6941aa87b40a87c13d1cc70db98ededb5011127efafd1d3",
+        "14": {
+          "cells": 108,
+          "pages": 6,
+          "correct": 103,
+          "unclear": 5,
+          "complete": 2,
+          "median_ms": 185.033,
+          "incorrect": 0,
+          "sign_flips": 0
+        },
+        "16": {
+          "cells": 108,
+          "pages": 6,
+          "correct": 104,
+          "unclear": 4,
+          "complete": 3,
+          "median_ms": 104.441,
+          "incorrect": 0,
+          "sign_flips": 0
+        },
+        "18": {
+          "cells": 108,
+          "pages": 6,
+          "correct": 108,
+          "complete": 6,
+          "median_ms": 72.319,
+          "incorrect": 0,
+          "unclear": 0,
+          "sign_flips": 0
+        },
+        "20": {
+          "cells": 108,
+          "pages": 6,
+          "correct": 108,
+          "complete": 6,
+          "median_ms": 64.528,
+          "incorrect": 0,
+          "unclear": 0,
+          "sign_flips": 0
+        },
+        "24": {
+          "cells": 108,
+          "pages": 6,
+          "correct": 108,
+          "complete": 6,
+          "median_ms": 83.862,
+          "incorrect": 0,
+          "unclear": 0,
+          "sign_flips": 0
+        },
+        "28": {
+          "cells": 108,
+          "pages": 6,
+          "correct": 108,
+          "complete": 6,
+          "median_ms": 87.669,
+          "incorrect": 0,
+          "unclear": 0,
+          "sign_flips": 0
+        }
+      },
+      "LiberationSerif-Regular": {
+        "sha256": "9caef765d2e891c10dd73658894f01e660fe0c1c83e0bda7d6edf561d8f623d4",
+        "14": {
+          "cells": 108,
+          "pages": 6,
+          "correct": 98,
+          "unclear": 10,
+          "complete": 0,
+          "median_ms": 55.983,
+          "incorrect": 0,
+          "sign_flips": 0
+        },
+        "16": {
+          "cells": 108,
+          "pages": 6,
+          "correct": 104,
+          "unclear": 4,
+          "complete": 2,
+          "median_ms": 52.115,
+          "incorrect": 0,
+          "sign_flips": 0
+        },
+        "18": {
+          "cells": 108,
+          "pages": 6,
+          "correct": 103,
+          "unclear": 5,
+          "complete": 3,
+          "median_ms": 61.981,
+          "incorrect": 0,
+          "sign_flips": 0
+        },
+        "20": {
+          "cells": 108,
+          "pages": 6,
+          "correct": 104,
+          "complete": 3,
+          "unclear": 4,
+          "median_ms": 62.863,
+          "incorrect": 0,
+          "sign_flips": 0
+        },
+        "24": {
+          "cells": 108,
+          "pages": 6,
+          "correct": 108,
+          "complete": 6,
+          "median_ms": 76.13,
+          "incorrect": 0,
+          "unclear": 0,
+          "sign_flips": 0
+        },
+        "28": {
+          "cells": 108,
+          "pages": 6,
+          "correct": 108,
+          "complete": 6,
+          "median_ms": 86.891,
+          "incorrect": 0,
+          "unclear": 0,
+          "sign_flips": 0
+        }
+      },
+      "NotoSans-Regular": {
+        "sha256": "89c3c497f618fdaa0b2d1e98fef93582f28c71debd2c4a8cdf41f190ced2909d",
+        "14": {
+          "cells": 108,
+          "pages": 6,
+          "correct": 87,
+          "complete": 2,
+          "unclear": 21,
+          "median_ms": 50.731,
+          "incorrect": 0,
+          "sign_flips": 0
+        },
+        "16": {
+          "cells": 108,
+          "pages": 6,
+          "correct": 88,
+          "complete": 2,
+          "unclear": 20,
+          "median_ms": 66.204,
+          "incorrect": 0,
+          "sign_flips": 0
+        },
+        "18": {
+          "cells": 108,
+          "pages": 6,
+          "correct": 90,
+          "complete": 3,
+          "unclear": 18,
+          "median_ms": 67.179,
+          "incorrect": 0,
+          "sign_flips": 0
+        },
+        "20": {
+          "cells": 108,
+          "pages": 6,
+          "correct": 90,
+          "complete": 3,
+          "unclear": 18,
+          "median_ms": 62.101,
+          "incorrect": 0,
+          "sign_flips": 0
+        },
+        "24": {
+          "cells": 108,
+          "pages": 6,
+          "correct": 51,
+          "unclear": 57,
+          "complete": 0,
+          "median_ms": 72.316,
+          "incorrect": 0,
+          "sign_flips": 0
+        },
+        "28": {
+          "cells": 108,
+          "pages": 6,
+          "correct": 90,
+          "complete": 3,
+          "unclear": 18,
+          "median_ms": 95.117,
+          "incorrect": 0,
+          "sign_flips": 0
+        }
+      },
+      "DejaVuSans": {
+        "sha256": "57f73e11f51999432bf7ab22ce55b6f945d5eca1bf824404cfa9ec2e3718c84e",
+        "14": {
+          "cells": 108,
+          "pages": 6,
+          "correct": 108,
+          "complete": 6,
+          "median_ms": 52.15,
+          "incorrect": 0,
+          "unclear": 0,
+          "sign_flips": 0
+        },
+        "16": {
+          "cells": 108,
+          "pages": 6,
+          "correct": 108,
+          "complete": 6,
+          "median_ms": 55.274,
+          "incorrect": 0,
+          "unclear": 0,
+          "sign_flips": 0
+        },
+        "18": {
+          "cells": 108,
+          "pages": 6,
+          "correct": 108,
+          "complete": 6,
+          "median_ms": 131.174,
+          "incorrect": 0,
+          "unclear": 0,
+          "sign_flips": 0
+        },
+        "20": {
+          "cells": 108,
+          "pages": 6,
+          "correct": 108,
+          "complete": 6,
+          "median_ms": 149.242,
+          "incorrect": 0,
+          "unclear": 0,
+          "sign_flips": 0
+        },
+        "24": {
+          "cells": 108,
+          "pages": 6,
+          "correct": 108,
+          "complete": 6,
+          "median_ms": 210.995,
+          "incorrect": 0,
+          "unclear": 0,
+          "sign_flips": 0
+        },
+        "28": {
+          "cells": 108,
+          "pages": 6,
+          "correct": 108,
+          "complete": 6,
+          "median_ms": 150.937,
+          "incorrect": 0,
+          "unclear": 0,
+          "sign_flips": 0
+        }
+      },
+      "DejaVuSerif": {
+        "sha256": "8cb29f7db250ebb2551a6ce2c1e0bfd5a0eb520e9e233370db0493e82e1f36f7",
+        "14": {
+          "cells": 108,
+          "pages": 6,
+          "correct": 59,
+          "unclear": 49,
+          "complete": 0,
+          "median_ms": 63.484,
+          "incorrect": 0,
+          "sign_flips": 0
+        },
+        "16": {
+          "cells": 108,
+          "pages": 6,
+          "correct": 108,
+          "complete": 6,
+          "median_ms": 52.081,
+          "incorrect": 0,
+          "unclear": 0,
+          "sign_flips": 0
+        },
+        "18": {
+          "cells": 108,
+          "pages": 6,
+          "correct": 108,
+          "complete": 6,
+          "median_ms": 55.684,
+          "incorrect": 0,
+          "unclear": 0,
+          "sign_flips": 0
+        },
+        "20": {
+          "cells": 108,
+          "pages": 6,
+          "correct": 107,
+          "complete": 5,
+          "unclear": 1,
+          "median_ms": 103.125,
+          "incorrect": 0,
+          "sign_flips": 0
+        },
+        "24": {
+          "cells": 108,
+          "pages": 6,
+          "correct": 108,
+          "complete": 6,
+          "median_ms": 153.696,
+          "incorrect": 0,
+          "unclear": 0,
+          "sign_flips": 0
+        },
+        "28": {
+          "cells": 108,
+          "pages": 6,
+          "correct": 108,
+          "complete": 6,
+          "median_ms": 151.536,
+          "incorrect": 0,
+          "unclear": 0,
+          "sign_flips": 0
+        }
+      }
+    }
+  },
+  "held_base": {
+    "counts": {
+      "cells": 3240,
+      "pages": 180,
+      "complete": 82,
+      "correct": 2359,
+      "incorrect": 0,
+      "unclear": 881,
+      "sign_flips": 0
+    },
+    "seed": 520066691,
+    "extra": null,
+    "notes": "Цифры в синтетической ячейке с известными границами. Масштабирование кадров Windows проведено отдельно, офлайн.",
+    "weights": "4c630cf4fb6353ea00c61adf30433ecefad4d99dd7bc1abf2e4c4429f53e215f",
+    "windows_source": 539992543,
+    "resize": {},
+    "font": {
+      "LiberationMono-Regular": {
+        "sha256": "5883330d94debd992952cd8f0571b225f478c2d797d3f36c7521b0a5c9bde0f2",
+        "13": {
+          "cells": 108,
+          "pages": 6,
+          "correct": 59,
+          "unclear": 49,
+          "complete": 0,
+          "median_ms": 260.12,
+          "incorrect": 0,
+          "sign_flips": 0
+        },
+        "15": {
+          "cells": 108,
+          "pages": 6,
+          "unclear": 87,
+          "correct": 21,
+          "complete": 0,
+          "median_ms": 280.665,
+          "incorrect": 0,
+          "sign_flips": 0
+        },
+        "17": {
+          "cells": 108,
+          "pages": 6,
+          "correct": 68,
+          "unclear": 40,
+          "complete": 0,
+          "median_ms": 316.054,
+          "incorrect": 0,
+          "sign_flips": 0
+        },
+        "19": {
+          "cells": 108,
+          "pages": 6,
+          "unclear": 79,
+          "correct": 29,
+          "complete": 0,
+          "median_ms": 411.861,
+          "incorrect": 0,
+          "sign_flips": 0
+        },
+        "23": {
+          "cells": 108,
+          "pages": 6,
+          "unclear": 65,
+          "correct": 43,
+          "complete": 0,
+          "median_ms": 343.38,
+          "incorrect": 0,
+          "sign_flips": 0
+        },
+        "29": {
+          "cells": 108,
+          "pages": 6,
+          "unclear": 71,
+          "correct": 37,
+          "complete": 0,
+          "median_ms": 452.437,
+          "incorrect": 0,
+          "sign_flips": 0
+        }
+      },
+      "NotoSerif-Regular": {
+        "sha256": "9d7583b7dc9e812afd32a14280c5cac3160012efe50c8d08938f4fea266ff67f",
+        "13": {
+          "cells": 108,
+          "pages": 6,
+          "correct": 88,
+          "complete": 2,
+          "unclear": 20,
+          "median_ms": 391.457,
+          "incorrect": 0,
+          "sign_flips": 0
+        },
+        "15": {
+          "cells": 108,
+          "pages": 6,
+          "correct": 88,
+          "unclear": 20,
+          "complete": 1,
+          "median_ms": 204.471,
+          "incorrect": 0,
+          "sign_flips": 0
+        },
+        "17": {
+          "cells": 108,
+          "pages": 6,
+          "correct": 89,
+          "complete": 2,
+          "unclear": 19,
+          "median_ms": 223.094,
+          "incorrect": 0,
+          "sign_flips": 0
+        },
+        "19": {
+          "cells": 108,
+          "pages": 6,
+          "correct": 89,
+          "complete": 3,
+          "unclear": 19,
+          "median_ms": 277.89,
+          "incorrect": 0,
+          "sign_flips": 0
+        },
+        "23": {
+          "cells": 108,
+          "pages": 6,
+          "unclear": 51,
+          "correct": 57,
+          "complete": 0,
+          "median_ms": 424.659,
+          "incorrect": 0,
+          "sign_flips": 0
+        },
+        "29": {
+          "cells": 108,
+          "pages": 6,
+          "correct": 89,
+          "complete": 3,
+          "unclear": 19,
+          "median_ms": 589.38,
+          "incorrect": 0,
+          "sign_flips": 0
+        }
+      },
+      "NotoSansMono-Regular": {
+        "sha256": "6b692c4b6d15ccf59f1c1fe8d11cb8a92f51960f3e9f1f523781755a3af7e29f",
+        "13": {
+          "cells": 108,
+          "pages": 6,
+          "correct": 108,
+          "complete": 6,
+          "median_ms": 207.815,
+          "incorrect": 0,
+          "unclear": 0,
+          "sign_flips": 0
+        },
+        "15": {
+          "cells": 108,
+          "pages": 6,
+          "correct": 107,
+          "complete": 5,
+          "unclear": 1,
+          "median_ms": 223.859,
+          "incorrect": 0,
+          "sign_flips": 0
+        },
+        "17": {
+          "cells": 108,
+          "pages": 6,
+          "correct": 108,
+          "complete": 6,
+          "median_ms": 436.575,
+          "incorrect": 0,
+          "unclear": 0,
+          "sign_flips": 0
+        },
+        "19": {
+          "cells": 108,
+          "pages": 6,
+          "correct": 108,
+          "complete": 6,
+          "median_ms": 731.456,
+          "incorrect": 0,
+          "unclear": 0,
+          "sign_flips": 0
+        },
+        "23": {
+          "cells": 108,
+          "pages": 6,
+          "correct": 108,
+          "complete": 6,
+          "median_ms": 754.239,
+          "incorrect": 0,
+          "unclear": 0,
+          "sign_flips": 0
+        },
+        "29": {
+          "cells": 108,
+          "pages": 6,
+          "correct": 108,
+          "complete": 6,
+          "median_ms": 1472.158,
+          "incorrect": 0,
+          "unclear": 0,
+          "sign_flips": 0
+        }
+      },
+      "NotoSansDisplay-Regular": {
+        "sha256": "3dd456595e9226472ab8adaf9408400c671b97dbba241d883d05e2ab70ceadac",
+        "13": {
+          "cells": 108,
+          "pages": 6,
+          "unclear": 62,
+          "correct": 46,
+          "complete": 0,
+          "median_ms": 514.916,
+          "incorrect": 0,
+          "sign_flips": 0
+        },
+        "15": {
+          "cells": 108,
+          "pages": 6,
+          "unclear": 56,
+          "correct": 52,
+          "complete": 0,
+          "median_ms": 383.528,
+          "incorrect": 0,
+          "sign_flips": 0
+        },
+        "17": {
+          "cells": 108,
+          "pages": 6,
+          "correct": 54,
+          "unclear": 54,
+          "complete": 0,
+          "median_ms": 678.916,
+          "incorrect": 0,
+          "sign_flips": 0
+        },
+        "19": {
+          "cells": 108,
+          "pages": 6,
+          "unclear": 59,
+          "correct": 49,
+          "complete": 0,
+          "median_ms": 411.975,
+          "incorrect": 0,
+          "sign_flips": 0
+        },
+        "23": {
+          "cells": 108,
+          "pages": 6,
+          "correct": 52,
+          "unclear": 56,
+          "complete": 0,
+          "median_ms": 597.275,
+          "incorrect": 0,
+          "sign_flips": 0
+        },
+        "29": {
+          "cells": 108,
+          "pages": 6,
+          "correct": 54,
+          "unclear": 54,
+          "complete": 0,
+          "median_ms": 677.45,
+          "incorrect": 0,
+          "sign_flips": 0
+        }
+      },
+      "DejaVuSansMono": {
+        "sha256": "54bf827eb99404e8f430c330ad30f063334f637eba0109b6a18d4f566a8e9dd8",
+        "13": {
+          "cells": 108,
+          "pages": 6,
+          "correct": 108,
+          "complete": 6,
+          "median_ms": 304.771,
+          "incorrect": 0,
+          "unclear": 0,
+          "sign_flips": 0
+        },
+        "15": {
+          "cells": 108,
+          "pages": 6,
+          "correct": 108,
+          "complete": 6,
+          "median_ms": 295.598,
+          "incorrect": 0,
+          "unclear": 0,
+          "sign_flips": 0
+        },
+        "17": {
+          "cells": 108,
+          "pages": 6,
+          "correct": 108,
+          "complete": 6,
+          "median_ms": 303.804,
+          "incorrect": 0,
+          "unclear": 0,
+          "sign_flips": 0
+        },
+        "19": {
+          "cells": 108,
+          "pages": 6,
+          "correct": 108,
+          "complete": 6,
+          "median_ms": 263.23,
+          "incorrect": 0,
+          "unclear": 0,
+          "sign_flips": 0
+        },
+        "23": {
+          "cells": 108,
+          "pages": 6,
+          "correct": 108,
+          "complete": 6,
+          "median_ms": 405.899,
+          "incorrect": 0,
+          "unclear": 0,
+          "sign_flips": 0
+        },
+        "29": {
+          "cells": 108,
+          "pages": 6,
+          "correct": 108,
+          "complete": 6,
+          "median_ms": 616.045,
+          "incorrect": 0,
+          "unclear": 0,
+          "sign_flips": 0
+        }
+      }
+    }
+  },
+  "held_updated": {
+    "counts": {
+      "cells": 3240,
+      "pages": 180,
+      "complete": 116,
+      "correct": 2926,
+      "incorrect": 0,
+      "unclear": 314,
+      "sign_flips": 0
+    },
+    "seed": 520066691,
+    "extra": "a95c29ceab8ad6b82edcb4b6624c4c123c2583f9ea55143013f30ab940f75979",
+    "notes": "Цифры в синтетической ячейке с известными границами. Масштабирование кадров Windows проведено отдельно, офлайн.",
+    "weights": "4c630cf4fb6353ea00c61adf30433ecefad4d99dd7bc1abf2e4c4429f53e215f",
+    "windows_source": 539992543,
+    "resize": {},
+    "font": {
+      "LiberationMono-Regular": {
+        "sha256": "5883330d94debd992952cd8f0571b225f478c2d797d3f36c7521b0a5c9bde0f2",
+        "13": {
+          "cells": 108,
+          "pages": 6,
+          "correct": 107,
+          "complete": 5,
+          "unclear": 1,
+          "median_ms": 348.164,
+          "incorrect": 0,
+          "sign_flips": 0
+        },
+        "15": {
+          "cells": 108,
+          "pages": 6,
+          "correct": 108,
+          "complete": 6,
+          "median_ms": 231.058,
+          "incorrect": 0,
+          "unclear": 0,
+          "sign_flips": 0
+        },
+        "17": {
+          "cells": 108,
+          "pages": 6,
+          "correct": 108,
+          "complete": 6,
+          "median_ms": 260.534,
+          "incorrect": 0,
+          "unclear": 0,
+          "sign_flips": 0
+        },
+        "19": {
+          "cells": 108,
+          "pages": 6,
+          "correct": 105,
+          "complete": 3,
+          "unclear": 3,
+          "median_ms": 358.649,
+          "incorrect": 0,
+          "sign_flips": 0
+        },
+        "23": {
+          "cells": 108,
+          "pages": 6,
+          "correct": 88,
+          "unclear": 20,
+          "complete": 1,
+          "median_ms": 575.126,
+          "incorrect": 0,
+          "sign_flips": 0
+        },
+        "29": {
+          "cells": 108,
+          "pages": 6,
+          "unclear": 20,
+          "correct": 88,
+          "complete": 0,
+          "median_ms": 228.93,
+          "incorrect": 0,
+          "sign_flips": 0
+        }
+      },
+      "NotoSerif-Regular": {
+        "sha256": "9d7583b7dc9e812afd32a14280c5cac3160012efe50c8d08938f4fea266ff67f",
+        "13": {
+          "cells": 108,
+          "pages": 6,
+          "correct": 88,
+          "complete": 2,
+          "unclear": 20,
+          "median_ms": 50.808,
+          "incorrect": 0,
+          "sign_flips": 0
+        },
+        "15": {
+          "cells": 108,
+          "pages": 6,
+          "correct": 88,
+          "unclear": 20,
+          "complete": 1,
+          "median_ms": 53.577,
+          "incorrect": 0,
+          "sign_flips": 0
+        },
+        "17": {
+          "cells": 108,
+          "pages": 6,
+          "correct": 89,
+          "complete": 2,
+          "unclear": 19,
+          "median_ms": 52.696,
+          "incorrect": 0,
+          "sign_flips": 0
+        },
+        "19": {
+          "cells": 108,
+          "pages": 6,
+          "correct": 89,
+          "complete": 3,
+          "unclear": 19,
+          "median_ms": 70.336,
+          "incorrect": 0,
+          "sign_flips": 0
+        },
+        "23": {
+          "cells": 108,
+          "pages": 6,
+          "correct": 90,
+          "complete": 3,
+          "unclear": 18,
+          "median_ms": 64.349,
+          "incorrect": 0,
+          "sign_flips": 0
+        },
+        "29": {
+          "cells": 108,
+          "pages": 6,
+          "correct": 89,
+          "complete": 3,
+          "unclear": 19,
+          "median_ms": 88.13,
+          "incorrect": 0,
+          "sign_flips": 0
+        }
+      },
+      "NotoSansMono-Regular": {
+        "sha256": "6b692c4b6d15ccf59f1c1fe8d11cb8a92f51960f3e9f1f523781755a3af7e29f",
+        "13": {
+          "cells": 108,
+          "pages": 6,
+          "correct": 108,
+          "complete": 6,
+          "median_ms": 52.302,
+          "incorrect": 0,
+          "unclear": 0,
+          "sign_flips": 0
+        },
+        "15": {
+          "cells": 108,
+          "pages": 6,
+          "correct": 107,
+          "complete": 5,
+          "unclear": 1,
+          "median_ms": 56.12,
+          "incorrect": 0,
+          "sign_flips": 0
+        },
+        "17": {
+          "cells": 108,
+          "pages": 6,
+          "correct": 108,
+          "complete": 6,
+          "median_ms": 63.602,
+          "incorrect": 0,
+          "unclear": 0,
+          "sign_flips": 0
+        },
+        "19": {
+          "cells": 108,
+          "pages": 6,
+          "correct": 108,
+          "complete": 6,
+          "median_ms": 62.952,
+          "incorrect": 0,
+          "unclear": 0,
+          "sign_flips": 0
+        },
+        "23": {
+          "cells": 108,
+          "pages": 6,
+          "correct": 108,
+          "complete": 6,
+          "median_ms": 65.767,
+          "incorrect": 0,
+          "unclear": 0,
+          "sign_flips": 0
+        },
+        "29": {
+          "cells": 108,
+          "pages": 6,
+          "correct": 108,
+          "complete": 6,
+          "median_ms": 81.835,
+          "incorrect": 0,
+          "unclear": 0,
+          "sign_flips": 0
+        }
+      },
+      "NotoSansDisplay-Regular": {
+        "sha256": "3dd456595e9226472ab8adaf9408400c671b97dbba241d883d05e2ab70ceadac",
+        "13": {
+          "cells": 108,
+          "pages": 6,
+          "unclear": 23,
+          "correct": 85,
+          "complete": 1,
+          "median_ms": 45.366,
+          "incorrect": 0,
+          "sign_flips": 0
+        },
+        "15": {
+          "cells": 108,
+          "pages": 6,
+          "correct": 88,
+          "unclear": 20,
+          "complete": 1,
+          "median_ms": 57.3,
+          "incorrect": 0,
+          "sign_flips": 0
+        },
+        "17": {
+          "cells": 108,
+          "pages": 6,
+          "correct": 89,
+          "unclear": 19,
+          "complete": 2,
+          "median_ms": 106.101,
+          "incorrect": 0,
+          "sign_flips": 0
+        },
+        "19": {
+          "cells": 108,
+          "pages": 6,
+          "correct": 90,
+          "complete": 3,
+          "unclear": 18,
+          "median_ms": 90.828,
+          "incorrect": 0,
+          "sign_flips": 0
+        },
+        "23": {
+          "cells": 108,
+          "pages": 6,
+          "correct": 52,
+          "unclear": 56,
+          "complete": 0,
+          "median_ms": 107.576,
+          "incorrect": 0,
+          "sign_flips": 0
+        },
+        "29": {
+          "cells": 108,
+          "pages": 6,
+          "correct": 90,
+          "complete": 3,
+          "unclear": 18,
+          "median_ms": 100.135,
+          "incorrect": 0,
+          "sign_flips": 0
+        }
+      },
+      "DejaVuSansMono": {
+        "sha256": "54bf827eb99404e8f430c330ad30f063334f637eba0109b6a18d4f566a8e9dd8",
+        "13": {
+          "cells": 108,
+          "pages": 6,
+          "correct": 108,
+          "complete": 6,
+          "median_ms": 57.57,
+          "incorrect": 0,
+          "unclear": 0,
+          "sign_flips": 0
+        },
+        "15": {
+          "cells": 108,
+          "pages": 6,
+          "correct": 108,
+          "complete": 6,
+          "median_ms": 117.734,
+          "incorrect": 0,
+          "unclear": 0,
+          "sign_flips": 0
+        },
+        "17": {
+          "cells": 108,
+          "pages": 6,
+          "correct": 108,
+          "complete": 6,
+          "median_ms": 140.107,
+          "incorrect": 0,
+          "unclear": 0,
+          "sign_flips": 0
+        },
+        "19": {
+          "cells": 108,
+          "pages": 6,
+          "correct": 108,
+          "complete": 6,
+          "median_ms": 92.827,
+          "incorrect": 0,
+          "unclear": 0,
+          "sign_flips": 0
+        },
+        "23": {
+          "cells": 108,
+          "pages": 6,
+          "correct": 108,
+          "complete": 6,
+          "median_ms": 98.04,
+          "incorrect": 0,
+          "unclear": 0,
+          "sign_flips": 0
+        },
+        "29": {
+          "cells": 108,
+          "pages": 6,
+          "correct": 108,
+          "complete": 6,
+          "median_ms": 130.406,
+          "incorrect": 0,
+          "unclear": 0,
+          "sign_flips": 0
+        }
+      }
+    }
+  }
+}

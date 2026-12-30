@@ -47,6 +47,7 @@ def test_both_profiles_include_invoice_ocr(project, lite):  # noqa: F811
         "models/receipt_invoice.onnx",
         "integrations/office/receipt_invoice.py",
         "models/office_pair_digits.npz",
+        "models/office_pair_fonts.npz",
         "integrations/office/pair_win.py",
         "integrations/office/pair_pixels.py",
         "integrations/office/pair_check.py",
@@ -55,3 +56,4 @@ def test_both_profiles_include_invoice_ocr(project, lite):  # noqa: F811
     assert not (out / "bench/office_receipt/train_invoice.py").exists()
     assert not (out / "bench/office_native_client.py").exists()
     assert not (out / "bench/train_office_pair_pixels.py").exists()
+    assert not (out / "bench/train_office_pair_fonts.py").exists()

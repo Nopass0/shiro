@@ -15,6 +15,7 @@ from integrations.office.pair_pixels import (
     Judgment,
     Uncertain,
     WindowTable,
+    alternate,
     consensus,
     extract,
     locate,
@@ -93,6 +94,16 @@ def test_sign_applied_to_exact_two_digit_fraction_only():
     assert signed(result, 4232) is None
 
 
+@pytest.mark.parametrize("inc", [48, 70, 97, 128, 150, 180])
+def test_writer_light_minus_must_never_turn_into_a_positive_amount(inc):
+    image = sample(" 9.57")
+    box = (0, 0, 182, 34)
+    assert extract(image, box, "Writer").sign == 1
+    image[16:18, 11:19] = 255 - inc
+    mark = extract(image, box, "Writer")
+    assert mark is None or mark.sign == -1
+
+
 def test_weights_match_saved_report():
     reader = WindowTable()
     provenance = json.loads(Path("reports/office-native-pair-fit.json").read_bytes())
@@ -106,6 +117,27 @@ def test_weights_match_saved_report():
     assert not set(provenance["training"]["indices"]).intersection(
         provenance["validation"]["indices"]
     )
+    supplement = json.loads(
+        Path("reports/office-native-pair-font-fit.json").read_bytes()
+    )
+    assert supplement["best"]["validation"]["confident_errors"] == 0
+    assert (
+        supplement["sha256"]
+        == hashlib.sha256(Path("models/office_pair_fonts.npz").read_bytes()).hexdigest()
+    )
+    assert sum(v.size for v in reader.fallback.values()) == supplement["parameters"]
+
+
+def test_supplement_keeps_confident_values(monkeypatch):
+    run = sample_run("3.00")
+    assert run is not None
+    monkeypatch.setattr(
+        "integrations.office.pair_pixels.digits",
+        lambda runs, weights: [(102, 0.967), (103, 0.976)],
+    )
+    out = alternate([run] * 3, [(301, 0.90), (302, 0.89), (303, 0.87)], None)
+    assert out == [(301, 0.90), (302, 0.89), (103, 0.976)]
+    assert Judgment(303, *out[2]).confirmed() is None
 
 
 def test_wide_selected_name_does_not_hide_first_row():
