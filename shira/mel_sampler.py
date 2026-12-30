@@ -362,7 +362,9 @@ class DesktopVoice:
             pacing=self.boundaries if self.pacing else None,
             joins="phrase" if self.pacing == "phrase" else self.pacing == "joins",
             cadence=self.cadence,
-            tint=tint if not self.cadence else None,
+            # An opt-in breath blocks the experimental cadence path. Its
+            # independent tone control still follows the listener's setting.
+            tint=tint if not self.cadence or breaths is True else None,
             groups=self.groups,
             bridge=self.bridge,
             entry=self.entry,
