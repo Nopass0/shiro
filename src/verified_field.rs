@@ -7,10 +7,9 @@ const AFTER: &str =
     "Точный результат в поле не подтверждён. Проверь его вручную, повторять ввод не буду.";
 
 // f64 JSON coordinates pass through Python unchanged, then round back to f32.
-fn matches(s: &Snapshot, a: &Action) -> bool {
+fn target(s: &Snapshot, a: &Action) -> bool {
     !s.protected
         && s.via == "UI Automation"
-        && matches!(s.focus.as_str(), "edit" | "search")
         && !a.label.is_empty()
         && s.nodes
             .iter()
@@ -26,6 +25,47 @@ fn matches(s: &Snapshot, a: &Action) -> bool {
             == 1
 }
 
+fn matches(s: &Snapshot, a: &Action) -> bool {
+    matches!(s.focus.as_str(), "edit" | "search") && target(s, a)
+}
+
+pub(super) fn click_empty(s: &Snapshot, a: &Action, halt: &Halt) -> Result<(), String> {
+    if !target(s, a) {
+        return Err(BEFORE.into());
+    }
+    let [l, t, r, b] = a.target_box.ok_or(BEFORE)?;
+    let [x, y] = a.point.ok_or(BEFORE)?;
+    if !(l < x && x < r && t < y && y < b) {
+        return Err(BEFORE.into());
+    }
+    click(s, a, halt)
+}
+
+pub(super) fn focused(w: &Target, a: &Action, halt: &Halt) -> Result<Snapshot, String> {
+    // A mouse release is queued too. Check the resulting focus twice.
+    let _com = Apartment::init().ok_or(BEFORE)?;
+    for _ in 0..10 {
+        std::thread::sleep(std::time::Duration::from_millis(7));
+        live(w, halt)?;
+        let Some(binding) = Binding::bind(w) else {
+            continue;
+        };
+        let Some(value) = binding.checked_value(w, a) else {
+            continue;
+        };
+        if !value.is_empty() {
+            return Err(BEFORE.into());
+        }
+        let after = inspect(w.clone(), false, halt.clone())?;
+        if !matches(&after, a) || !binding.checked_value(w, a).is_some_and(|v| v.is_empty()) {
+            return Err(BEFORE.into());
+        }
+        live_edit(w, Some(binding.control), halt)?;
+        return Ok(after);
+    }
+    Err(BEFORE.into())
+}
+
 struct Binding {
     automation: IUIAutomation,
     element: IUIAutomationElement,
@@ -36,8 +76,7 @@ impl Binding {
     fn bind(w: &Target) -> Option<Self> {
         let control = native_focus(w)?;
         unsafe {
-            let automation: IUIAutomation =
-                CoCreateInstance(&CUIAutomation, None, CLSCTX_INPROC_SERVER).ok()?;
+            let automation = automation().ok()?;
             let element = automation.GetFocusedElement().ok()?;
             Some(Self {
                 automation,

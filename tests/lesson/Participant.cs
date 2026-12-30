@@ -9,6 +9,7 @@ using System.Runtime.InteropServices;
 
 sealed class Participant : Form {
     [DllImport("user32.dll")] static extern bool SetProcessDPIAware();
+    [DllImport("user32.dll")] static extern IntPtr SendMessage(IntPtr h, uint msg, IntPtr w, IntPtr l);
     readonly TextBox[] fields = new TextBox[3];
     readonly Label[] cards = new Label[3];
     int clicks = 0;
@@ -96,7 +97,11 @@ sealed class Participant : Form {
         if (trial == 5) fields[0].MaxLength = 2;
         label(this, "Учебная форма     •     Данные остаются в этом окне", 26, 423, 622, 32,
             "9DB3CA", 11, false);
-        Shown += delegate { Activate(); start.Focus(); record(); };
+        Shown += delegate {
+            // EM_SETMARGINS keeps large glyphs off the left PrintWindow edge.
+            foreach (var f in fields) SendMessage(f.Handle, 0x00D3, (IntPtr)3, (IntPtr)0x000C000C);
+            Activate(); start.Focus(); record();
+        };
         var timer = new Timer { Interval = 40000 };
         timer.Tick += delegate { Close(); };
         timer.Start();

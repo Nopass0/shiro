@@ -668,6 +668,7 @@ class Actions:
                 if node.source != "uia" or node.role != "entry" or not node.label:
                     raise ValueError("Для этого навыка нужно именованное поле Windows.")
                 task.field = node
+                action["target_box"] = list(node.box)
             action.update(
                 op=int(A.DOUBLE if op == A.DOUBLE else A.CLICK),
                 label=node.label,

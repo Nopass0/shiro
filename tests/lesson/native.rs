@@ -174,7 +174,7 @@ fn exercise(folder: &Path, brain: &mut Planner, test: usize, names: [&str; 2]) -
             "network_goals":result["network_goals"],"decision_us":result["decision_us"],
             "with_pipe_us":latency,"perform_us":perform_us}),
         );
-        if test >= 3 && step == 1 {
+        if ((test == 3 || test == 4) && step == 0) || (test == 5 && step == 1) {
             let why = input.expect_err("unverified input was accepted");
             if test == 5 {
                 assert!(why.starts_with("Точный результат"), "{why}");
@@ -188,15 +188,10 @@ fn exercise(folder: &Path, brain: &mut Planner, test: usize, names: [&str; 2]) -
             break;
         }
         screen = match input.unwrap() {
-            None => {
-                assert_eq!(step % 2, 0);
-                sleep(Duration::from_millis(240));
-                desktop::inspect(win.clone(), false, halt.clone()).unwrap()
-            }
+            None => panic!("every lesson step requires an independent receipt"),
             Some(post) => {
-                assert_eq!(step % 2, 1);
-                assert!(post.field_checked);
-                checks += 1;
+                assert_eq!(post.field_checked, step % 2 == 1);
+                checks += usize::from(post.field_checked);
                 post
             }
         };
@@ -234,6 +229,7 @@ fn real_controls_with_swapped_focus_and_truncated_text() {
         ["Никита", "Омск"],
         ["Лидия", "Пенза"],
     ];
+    let _client = desktop::keep_automation().unwrap();
     let mut reports = vec![];
     for (test, values) in names.into_iter().enumerate() {
         reports.push(exercise(folder, &mut brain, test, values));

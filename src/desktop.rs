@@ -315,6 +315,8 @@ impl<T: Send + 'static> Lane<T> {
         let worker = std::thread::Builder::new()
             .name("shiro-desktop".into())
             .spawn(move || {
+                #[cfg(windows)]
+                let _observer = native::keep_automation();
                 for (stop, job) in jobs {
                     if stop.stopped() {
                         continue;

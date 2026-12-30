@@ -169,8 +169,47 @@ impl Drop for Apartment {
         unsafe { CoUninitialize() }
     }
 }
+// Cache only the UIA client on the owning worker. No element, window,
+// selection, focus, value, or screen information lives across requests.
+thread_local! {
+    static OBSERVER: std::cell::RefCell<Option<IUIAutomation>> = const { std::cell::RefCell::new(None) };
+}
+
+pub(crate) struct Observer {
+    _com: Apartment,
+    _local: std::marker::PhantomData<std::rc::Rc<()>>,
+}
+pub(crate) fn keep_automation() -> Option<Observer> {
+    let com = Apartment::init()?;
+    let u: IUIAutomation =
+        unsafe { CoCreateInstance(&CUIAutomation, None, CLSCTX_INPROC_SERVER).ok()? };
+    OBSERVER.with(|x| {
+        let mut x = x.borrow_mut();
+        if x.is_some() {
+            return None;
+        }
+        *x = Some(u);
+        Some(Observer {
+            _com: com,
+            _local: std::marker::PhantomData,
+        })
+    })
+}
+impl Drop for Observer {
+    fn drop(&mut self) {
+        // Release the COM object on this thread before CoUninitialize.
+        let _old = OBSERVER.with(|x| x.take());
+    }
+}
+fn automation() -> windows::core::Result<IUIAutomation> {
+    if let Some(u) = OBSERVER.with(|x| x.borrow().clone()) {
+        Ok(u)
+    } else {
+        unsafe { CoCreateInstance(&CUIAutomation, None, CLSCTX_INPROC_SERVER) }
+    }
+}
 unsafe fn tree(s: &mut Snapshot, halt: &Halt) -> windows::core::Result<()> {
-    let u: IUIAutomation = CoCreateInstance(&CUIAutomation, None, CLSCTX_INPROC_SERVER)?;
+    let u = automation()?;
     let root = u.ElementFromHandle(hwnd(&s.win))?;
     let request = u.CreateCacheRequest()?;
     for id in [
@@ -625,9 +664,7 @@ fn focus_safe(w: &Target, require_edit: bool) -> Result<(), String> {
     let apartment = Apartment::init();
     if apartment.is_some() {
         unsafe {
-            if let Ok(u) =
-                CoCreateInstance::<_, IUIAutomation>(&CUIAutomation, None, CLSCTX_INPROC_SERVER)
-            {
+            if let Ok(u) = automation() {
                 if let Ok(e) = u.GetFocusedElement() {
                     if e.CurrentIsPassword().is_ok_and(|p| p.as_bool()) {
                         return Err("Я не ввожу данные в защищённое поле.".into());
@@ -896,6 +933,10 @@ pub fn perform(s: Option<Snapshot>, a: Action, halt: Halt) -> Result<Option<Snap
     }
     foreground_target(win, &halt)?;
     live(win, &halt)?;
+    if a.op == CLICK && a.proof == "uia" && a.target_box.is_some() {
+        verified_field::click_empty(&screen, &a, &halt)?;
+        return verified_field::focused(win, &a, &halt).map(Some);
+    }
     if a.op == TYPE && a.proof == "lesson-edit" {
         return verified_field::perform(&screen, &a, &halt).map(Some);
     }
