@@ -1,0 +1,175 @@
+{
+  "source": "44069a7bec1383d13f0e3549b41d104f5b9a0f48f3d1a4f0a5e70b922e5196a5",
+  "manifest": "f9f87a540ad07e39571c13fb424c3adce4787fccac022077860ba7fa82f71b4f",
+  "direct": "2d800eedab8736af50ea9c0be0f3a074c55a3b74c1d20b5b014963d42cfc1e93",
+  "predictions": "c0db47617d306e67b83c030c830418d580387bd8c7c198937dad91d19726e6d8",
+  "reference": "d44d165baae7416549af4733ce0e34ac2a1fc76498179b9eaf52dd44758cddca",
+  "scope": "Train only on direct-train. All pick04 observations in direct-other, regardless of base-model split. Diagnostics on the original grapheme clock. No voice cloning or waveform cache in the model. Synthetic validation labels have a different speaker pitch distribution.",
+  "training_groups": 301,
+  "ranks": 25,
+  "coefficients": [
+    0.04886,
+    -0.75599,
+    -1.5356,
+    -2.03269,
+    -2.15158,
+    -1.76943,
+    -0.98901,
+    -0.30752,
+    0.01481,
+    0.13342,
+    0.20858,
+    -0.14216,
+    -0.07472,
+    0.09992,
+    0.38807,
+    -0.00454,
+    0.02273,
+    -0.42679,
+    -0.01182,
+    0.03162
+  ],
+  "columns": [
+    "W1_st",
+    "abs_median_error_st",
+    "abs_span_error_st",
+    "median_st",
+    "span_st",
+    "frame_mae_st",
+    "step_st"
+  ],
+  "scores": {
+    "direct-train": {
+      "phrases": 128,
+      "groups": 175,
+      "modes": {
+        "clock": [
+          2.32065,
+          2.34865,
+          2.66047,
+          0.16853,
+          5.2938,
+          2.61574,
+          0.43734
+        ],
+        "soft": [
+          2.09821,
+          2.09078,
+          2.50224,
+          -0.5144,
+          5.67531,
+          2.45708,
+          0.47644
+        ],
+        "tone": [
+          2.03545,
+          2.03911,
+          2.40859,
+          -0.87957,
+          5.83572,
+          2.42565,
+          0.49522
+        ]
+      }
+    },
+    "direct-valid": {
+      "phrases": 13,
+      "groups": 15,
+      "modes": {
+        "clock": [
+          3.48073,
+          3.5981,
+          3.16864,
+          0.37823,
+          5.00222,
+          3.72893,
+          0.44108
+        ],
+        "soft": [
+          3.26481,
+          3.42157,
+          3.24286,
+          -0.29388,
+          5.30817,
+          3.54041,
+          0.47621
+        ],
+        "tone": [
+          3.20934,
+          3.40437,
+          3.20389,
+          -0.56982,
+          5.42512,
+          3.49647,
+          0.49331
+        ]
+      }
+    },
+    "direct-other": {
+      "phrases": 20,
+      "groups": 59,
+      "modes": {
+        "clock": [
+          2.89725,
+          2.87278,
+          3.281,
+          0.67483,
+          5.2553,
+          3.21362,
+          0.46839
+        ],
+        "soft": [
+          2.60957,
+          2.53738,
+          3.05276,
+          -0.00206,
+          5.58921,
+          2.99677,
+          0.50551
+        ],
+        "tone": [
+          2.53433,
+          2.43533,
+          2.94711,
+          -0.19595,
+          5.7298,
+          2.95512,
+          0.51946
+        ]
+      }
+    },
+    "valid": {
+      "phrases": 764,
+      "groups": 783,
+      "modes": {
+        "clock": [
+          2.60967,
+          2.54887,
+          2.76323,
+          0.56867,
+          5.17067,
+          2.86517,
+          0.46511
+        ],
+        "soft": [
+          2.7934,
+          2.75884,
+          2.67924,
+          -0.09437,
+          5.52301,
+          3.04655,
+          0.50135
+        ],
+        "tone": [
+          2.84587,
+          2.85538,
+          2.63845,
+          -0.3156,
+          5.6821,
+          3.10708,
+          0.51967
+        ]
+      }
+    }
+  }
+}
