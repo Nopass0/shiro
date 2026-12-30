@@ -173,10 +173,31 @@ def fit(args):
     if args.limit:
         tr = tr[: args.limit]
         dev = dev[:100]
+    if args.notes < 0 or args.notes and not args.scope_only:
+        raise ValueError("extra notes require scoped training")
+    if args.scope_only:
+        if args.crossed or not args.office or args.limit:
+            raise ValueError("scope-only training requires a clean office-only split")
+        tr = []
+    if args.crossed:
+        from bench.span_aug import negative_examples
+
+        tr += negative_examples(tr, args.crossed, args.seed)
     if args.office:
         from bench.span_office import generate
 
-        tr += generate("train", args.office)
+        records = generate("train", args.office)
+        if args.scope_only:
+            from bench.span_scoped import focus
+
+            records = focus(records)
+            dev = focus(generate("dev", 500))
+        tr += records
+    if args.notes:
+        from bench.span_events import make
+
+        tr += make(args.notes)
+        dev += make(405, dev=True)
     pairs = training(tr, inputs.tok)
     net = SpanNet(args.src)
     if args.resume:
@@ -196,6 +217,10 @@ def fit(args):
         "params": sum(x.numel() for x in net.parameters()),
         "metrics": [],
     }
+    if args.resume:
+        import hashlib
+
+        stats["from_sha256"] = hashlib.sha256(args.resume.read_bytes()).hexdigest()
     out = args.out
     out.mkdir(exist_ok=True, parents=True)
     initial = time.monotonic()
@@ -265,6 +290,9 @@ if __name__ == "__main__":
     p.add_argument("--seed", type=int, default=719)
     p.add_argument("--limit", type=int)
     p.add_argument("--office", type=int, default=0)
+    p.add_argument("--crossed", type=int, default=0)
+    p.add_argument("--scope-only", action="store_true")
+    p.add_argument("--notes", type=int, default=0)
     p.add_argument("--optim", choices=("adam", "shira", "packed"), default="shira")
     p.add_argument("--resume", type=Path)
     p.add_argument("--online", action="store_true")
