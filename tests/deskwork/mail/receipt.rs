@@ -6,6 +6,8 @@ use super::*;
 mod bundle;
 #[path = "receipt_grid.rs"]
 mod grid;
+#[path = "receipt_invoice.rs"]
+mod invoice;
 #[cfg(windows)]
 #[path = "receipt_window.rs"]
 mod live;

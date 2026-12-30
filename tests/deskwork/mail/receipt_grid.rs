@@ -22,7 +22,7 @@ fn set_key(lab: &mut Lab) {
     text_rect(&lab.out, CAPTION);
 }
 
-fn replace_number(lab: &mut Lab, number: &str, stage: &str) {
+pub(super) fn replace_number(lab: &mut Lab, number: &str, stage: &str) {
     let mut events = Vec::new();
     for pressed in [true, false] {
         events.push(Event::Key {

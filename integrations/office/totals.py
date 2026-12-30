@@ -541,7 +541,8 @@ def inspect(request, alternatives=None):
 
         try:
             reports = [] if guided else None
-            actual, payload = attachment(raw, reports=reports)
+            pictures = None if guided else []
+            actual, payload = attachment(raw, reports=reports, pictures=pictures)
         except Unsupported as e:
             raise Invalid(str(e)) from None
     try:
@@ -583,6 +584,8 @@ def inspect(request, alternatives=None):
         "sample": [[text(v)[:75] for v in row] for row in body[:4]],
         "columns": [item[0] for item in results.values()],
     }
+    if kind == "eml" and pictures:
+        answer["png_attachment"] = True
     if guided:
         from integrations.office.envelope import training_report
 

@@ -4,6 +4,35 @@
 use super::*;
 
 impl Published {
+    /// Только EML того же снимка. Содержимое письма передаётся отдельному
+    /// обработчику MIME лишь по нажатию кнопки вложения.
+    pub(crate) fn read_mail(&self, stop: &Halt, global: &Halt) -> Result<Vec<u8>, String> {
+        if self.original.kind != "eml" || self.original.peer.is_some() {
+            return Err(INVALID.into());
+        }
+        global.check()?;
+        let bytes = self.original.read(stop)?;
+        global.check()?;
+        Ok(bytes)
+    }
+
+    /// Ручной выбор файла EML не даёт права на создание отчёта в любом
+    /// каталоге. Разрешаем только проверку идентичности уже выведенной книги.
+    pub(crate) fn read_mail_book(&self, stop: &Halt, global: &Halt) -> Result<Vec<u8>, String> {
+        if self.undo.is_some() {
+            return self.read_result(stop, global);
+        }
+        let path = self.path();
+        let _guard = guard_dirs(parent(&path)?)?;
+        self.read_mail(stop, global)?;
+        let (_, stamp, bytes) = snapshot(&path, stop, OUTPUT_LIMIT as u64)?;
+        if stamp != self.book || stamp.file_id == self.original.stamp.file_id {
+            return Err(CHANGED.into());
+        }
+        global.check()?;
+        Ok(bytes)
+    }
+
     fn checked_folder(&self, stop: &Halt, global: &Halt) -> Result<(Vec<File>, &Undo), String> {
         stop.check()?;
         global.check()?;

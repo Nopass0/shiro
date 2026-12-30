@@ -63,6 +63,8 @@ struct Overview {
     headers: Vec<String>,
     sample: Vec<Vec<String>>,
     columns: Vec<Column>,
+    #[serde(default)]
+    png_attachment: bool,
     document: Option<lesson::Document>,
     output: Option<String>,
     output_sha256: Option<String>,
@@ -118,6 +120,7 @@ impl Overview {
         let count = reply.row_count;
         if !reply.ok
             || reply.sha256 != data.digest()
+            || reply.png_attachment && (data.kind() != "eml" || reply.document.is_some())
             || data.kind() == "eml"
                 && !["EML · CSV · ", "EML · XLSX · "]
                     .iter()
@@ -264,6 +267,7 @@ enum Outcome {
 
 enum Engine {
     Totals,
+    ExtractPicture,
     Statement,
     Browser,
     Proof,
@@ -294,9 +298,11 @@ fn command(engine: Engine, root: &Path) -> Result<Command, String> {
             statement::browser_env(&mut cmd);
             "integrations.office.statement_browser"
         }
-        Engine::Totals | Engine::Note | Engine::Compare => {
+        Engine::Totals | Engine::Note | Engine::Compare | Engine::ExtractPicture => {
             cmd.arg("-S");
-            if matches!(engine, Engine::Note) {
+            if matches!(engine, Engine::ExtractPicture) {
+                "integrations.office.envelope"
+            } else if matches!(engine, Engine::Note) {
                 "integrations.office.note"
             } else if matches!(engine, Engine::Compare) {
                 "integrations.office.reconcile"

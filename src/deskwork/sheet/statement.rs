@@ -135,6 +135,12 @@ impl Review {
     pub(super) fn can_compare(&self) -> bool {
         self.receipt.available()
     }
+    pub(super) fn allow_picture(&mut self, allow: bool) {
+        self.receipt.picture = allow && self.receipt.available();
+    }
+    pub(super) fn has_picture(&self) -> bool {
+        self.receipt.picture
+    }
     pub(super) fn compare(&mut self) -> Option<Step> {
         if !self.can_compare() {
             return None;
@@ -183,7 +189,11 @@ fn digest(data: &[u8]) -> String {
 }
 
 fn prepare(root: &Path, report: &Report, stop: &Halt, global: &Halt) -> Result<Word, String> {
-    let saved = report.book.read_result(stop, global)?;
+    let saved = if report.statement.has_picture() {
+        report.book.read_mail_book(stop, global)?
+    } else {
+        report.book.read_result(stop, global)?
+    };
     let input = serde_json::to_vec(&json!({
         "book":STANDARD.encode(&saved),
         "audit":STANDARD.encode(&report.audit),
@@ -236,12 +246,23 @@ pub(super) fn advance(
 ) -> Result<(), String> {
     stop.check()?;
     global.check()?;
-    let group = report.book.undo().ok_or(VERIFY)?;
-    if !report.statement.showing
-        || report.statement.expected.is_empty()
-        || group.has_draft()
-        || group.undone()
-    {
+    if !report.statement.showing || report.statement.expected.is_empty() {
+        return Err(VERIFY.into());
+    }
+    let Some(group) = report.book.undo() else {
+        if !report.statement.has_picture() || !report.statement.receipt.visible() {
+            return Err(VERIFY.into());
+        }
+        return match step {
+            Step::Prepare if report.statement.ready.is_none() => {
+                report.statement.ready = Some(prepare(root, report, stop, global)?);
+                Ok(())
+            }
+            Step::Receipt(action) => receipt::run(root, report, action, stop, global),
+            _ => Err(VERIFY.into()),
+        };
+    };
+    if group.has_draft() || group.undone() {
         return Err(VERIFY.into());
     }
     match step {

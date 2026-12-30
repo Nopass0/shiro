@@ -22,7 +22,7 @@ CRITICAL = {
     b"mime-version",
 }
 UNSUPPORTED = (
-    "Нужно письмо EML с одной таблицей CSV или XLSX в Base64. "
+    "Нужно письмо EML с одной таблицей CSV или XLSX в Base64. Допустим один отдельный PNG. "
     "Можно сохранить вложение вручную и открыть его отдельно."
 )
 
@@ -133,7 +133,7 @@ def base64_payload(body):
     return payload
 
 
-def items(body, data, *, alternative=False, reports=None):
+def items(body, data, *, alternative=False, reports=None, pictures=None):
     """До шести частей, максимум один уровень текстовых альтернатив."""
     for fields, piece in parts(body, data):
         media, attrs = params(fields.get(b"content-type", b""))
@@ -156,6 +156,18 @@ def items(body, data, *, alternative=False, reports=None):
         if b"name" in attrs or b"name*" in attrs:
             require(filename(attrs, b"name") == label)
         require(encoding == b"base64")
+        if kind == "png" and media == b"image/png":
+            # Не декодируем изображение при открытии таблицы. Отдельный
+            # ввод требуется перед любым обращением к декодеру картинки.
+            require(
+                reports is None
+                and pictures is not None
+                and not pictures
+                and b"charset" not in attrs
+                and 0 < len(piece) <= 1 << 20
+            )
+            pictures.append(piece)
+            continue
         if media == b"text/html" and kind in ("html", "htm"):
             # При обычном открытии EML даже Base64 документа не декодируется.
             if reports is not None:
@@ -169,7 +181,7 @@ def items(body, data, *, alternative=False, reports=None):
         yield kind, piece
 
 
-def attachment(raw, *, reports=None):
+def attachment(raw, *, reports=None, pictures=None):
     """Вернуть тип и байты только единственного подтверждённого вложения."""
     require(0 < len(raw) <= 1 << 20 and b"\0" not in raw)
     if b"\r" in raw:
@@ -183,7 +195,7 @@ def attachment(raw, *, reports=None):
     )
     media, data = params(headers.get(b"content-type", b""))
     require(media == b"multipart/mixed")
-    files = list(items(body, data, reports=reports))
+    files = list(items(body, data, reports=reports, pictures=pictures))
     require(len(files) == 1)
     if reports is not None:
         require(len(reports) == 1)
@@ -191,6 +203,57 @@ def attachment(raw, *, reports=None):
     payload = base64_payload(encoded)
     require(payload.startswith(b"PK\x03\x04") == (kind == "xlsx"))
     return kind, payload
+
+
+def picture(raw):
+    """Единственный PNG по отдельной команде, без текста и имён из письма."""
+    import struct
+    import zlib
+
+    blobs = []
+    attachment(raw, pictures=blobs)
+    require(len(blobs) == 1)
+    png = base64_payload(blobs[0])
+    require(len(png) > 48 and png.startswith(b"\x89PNG\r\n\x1a\n"))
+    # Ограниченная форма PNG без метаданных ориентации, вложенной
+    # анимации, ICC-профиля и дополнительных сжатых данных. Прозрачность
+    # RGBA также проверит существующий декодер непосредственно по пикселям.
+    offset = 8
+    started = False
+    for i in range(1024):
+        require(offset + 12 <= len(png))
+        n, tag = struct.unpack_from(">I4s", png, offset)
+        end = offset + 8 + n
+        require(
+            end + 4 <= len(png)
+            and struct.unpack_from(">I", png, end)[0]
+            == zlib.crc32(png[offset + 4 : end])
+        )
+        if i == 0:
+            require(tag == b"IHDR" and n == 13)
+            w, h, depth, color, compression, filter_, interlace = struct.unpack_from(
+                ">IIBBBBB", png, offset + 8
+            )
+            require(
+                48 <= min(w, h)
+                and max(w, h) <= 8192
+                and w * h <= 16_000_000
+                and depth == 8
+                and color in (0, 2, 6)
+                and compression == filter_ == interlace == 0
+            )
+        elif tag == b"IDAT":
+            started = True
+        elif tag == b"IEND":
+            require(started and not n and end + 4 == len(png))
+            return png
+        else:
+            require(
+                not started
+                and {b"sRGB": 1, b"gAMA": 4, b"pHYs": 9, b"cHRM": 32}.get(tag) == n
+            )
+        offset = end + 4
+    raise Unsupported()
 
 
 def training_report(data, headers, body, last):
@@ -235,3 +298,16 @@ def training_report(data, headers, body, last):
                 "sha256": sha256(data).hexdigest(),
             }
     raise Unsupported()
+
+
+if __name__ == "__main__":
+    import sys
+
+    # Процесс использует только стандартную библиотеку. Буфер включает
+    # последний перевод строки, добавленный клиентом в двоичный канал.
+    try:
+        data = sys.stdin.buffer.read((1 << 20) + 2)
+        require(data.endswith(b"\n"))
+        sys.stdout.buffer.write(picture(data[:-1]))
+    except (ValueError, OSError):
+        sys.exit(1)

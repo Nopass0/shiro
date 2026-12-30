@@ -358,3 +358,80 @@ def test_untrusted_or_changed_document_cannot_be_shown(case):
     assert PRIVATE not in str(result)
     normal = process(request(msg.as_bytes()))
     assert normal["ok"] and "document" not in normal
+
+
+def image_mail(png, *, name="Скидка.png", kind="png"):
+    mail = email(CSV.encode(), alt=True)
+    mail.add_attachment(png, maintype="image", subtype=kind, filename=name)
+    return mail
+
+
+def example_png():
+    from PIL import Image
+
+    data = io.BytesIO()
+    Image.new("RGB", (420, 220), "white").save(data, "PNG")
+    return data.getvalue()
+
+
+def test_png_requires_a_separate_request_and_does_not_enter_the_book():
+    from integrations.office.envelope import Unsupported, picture
+
+    valid = example_png()
+    raw = image_mail(valid, name=PRIVATE + ".png").as_bytes()
+    with pytest.raises(Unsupported):
+        attachment(raw)
+    checked = process(request(raw, [1, 2]))
+    assert checked["png_attachment"] is True and checked["ok"]
+    assert PRIVATE not in json.dumps(checked)
+    assert list(unpack(checked)) == list(
+        unpack(process(request(email(CSV.encode()).as_bytes(), [1, 2])))
+    )
+    assert not process(request(raw, training_document=True))["ok"]
+    assert picture(raw) == valid
+    args = [
+        sys.executable,
+        "-I",
+        "-S",
+        "-B",
+        "-c",
+        "import sys,runpy;sys.path.insert(0,'.');runpy.run_module('integrations.office.envelope',run_name='__main__')",
+    ]
+    p = subprocess.run(args, capture_output=True, input=raw + b"\n", check=True)
+    assert p.stdout == valid and p.stderr == b""
+    for invalid in (
+        b"not a png",
+        valid[:-4],
+        valid + b"other",
+        valid[:30] + b"q" + valid[31:],
+    ):
+        sample = image_mail(invalid).as_bytes()
+        # Некачественное вложение не мешает отдельно пересчитать таблицу.
+        assert process(request(sample))["png_attachment"]
+        with pytest.raises(Unsupported):
+            picture(sample)
+        rejected = subprocess.run(
+            args, check=False, capture_output=True, input=sample + b"\n"
+        )
+        assert rejected.returncode != 0 and rejected.stdout == rejected.stderr == b""
+
+
+def test_multiple_pictures_wrong_mime_and_external_name_are_rejected():
+    from integrations.office.envelope import Unsupported, picture
+
+    p = example_png()
+    repeated = image_mail(p)
+    repeated.add_attachment(p, maintype="image", subtype="png", filename="Ещё.png")
+    for mail in (
+        repeated,
+        image_mail(p, kind="jpeg"),
+        image_mail(p, name="..png"),
+        image_mail(p, name="файл.csv"),
+        image_mail(p, name="wrong/1.png"),
+    ):
+        raw = mail.as_bytes()
+        assert process(request(raw)) == {"ok": False, "error": UNSUPPORTED}
+        with pytest.raises(Unsupported):
+            picture(raw)
+    with pytest.raises(Unsupported):
+        picture(email(CSV.encode()).as_bytes())

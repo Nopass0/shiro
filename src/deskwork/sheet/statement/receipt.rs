@@ -42,6 +42,7 @@ impl Mode {
 #[derive(Clone)]
 pub(in crate::deskwork::sheet) enum Action {
     File,
+    Message,
     Window(Target),
     Devices,
     Camera(usize),
@@ -54,6 +55,7 @@ impl Action {
             Self::Devices => "Ищу камеры. Съёмка ещё не началась…",
             Self::Camera(_) => "Один кадр с выбранной камеры и проверка видимой суммы…",
             Self::Window(_) => "Проверяю сумму на кадре выбранного окна…",
+            Self::Message => "Сверяю один PNG из выбранного письма…",
             _ => "Проверяю сумму на выбранном снимке…",
         }
     }
@@ -77,6 +79,8 @@ struct ResultView {
 #[derive(Default)]
 pub(super) struct Review {
     fields: Vec<ColumnRef>,
+    pub(super) picture: bool,
+    used_picture: bool,
     selected: usize,
     label: String,
     code: String,
@@ -227,6 +231,7 @@ impl Review {
                 .is_some_and(|f| !self.mode.cashier() || f.unit == "₽")
     }
     fn reset(&mut self) {
+        self.used_picture = false;
         self.result = None;
         self.checked_by_user = false;
         self.reason.clear();
@@ -243,7 +248,7 @@ impl Review {
     // В реестре разные показатели могут совпадать до копейки. Для
     // произвольных названий связь оставляем на проверку человеку.
     fn unrelated(&self, field: &ColumnRef) -> bool {
-        if self.row_code().is_none() {
+        if self.row_code().is_none() && (!self.used_picture || self.mode.cashier()) {
             return false;
         }
         let label = self.query().to_lowercase();
@@ -251,6 +256,19 @@ impl Review {
             label.as_str(),
             "итого" | "итог" | "сумма" | "всего" | "итого к оплате"
         ) {
+            return false;
+        }
+        if self.used_picture
+            && self.row_code().is_none()
+            && matches!(
+                label.as_str(),
+                "к оплате"
+                    | "итоговая сумма счета"
+                    | "всего по счету"
+                    | "итоговая сумма счёта"
+                    | "всего по счёту"
+            )
+        {
             return false;
         }
         let name = field.name.to_lowercase();
@@ -269,15 +287,37 @@ impl Review {
         })
     }
     pub(super) fn blocked(&self) -> bool {
-        self.attempted && !self.exact() && !self.checked_by_user
+        (self.attempted || self.picture)
+            && !(self.exact() && (!self.picture || self.used_picture))
+            && !self.checked_by_user
     }
     pub(super) fn acknowledge(&mut self, ui: &mut Ui) {
+        if self.picture && !self.used_picture {
+            ui.label(text(
+                "В письме один PNG. Его содержимое ещё не подтверждено.",
+                14.,
+                AMBER,
+            ));
+            ui.checkbox(
+                &mut self.checked_by_user,
+                text(
+                    "Подготовить только итоги таблицы без проверки вложенного PNG.",
+                    14.,
+                    INK,
+                ),
+            );
+            return;
+        }
         if !self.attempted {
             return;
         }
         if self.exact() {
             ui.label(text(
-                "Сумма выбранной строки на снимке совпала с итогом книги.",
+                if self.used_picture {
+                    "Выбранная сумма в PNG из письма совпала с итогом книги."
+                } else {
+                    "Сумма выбранной строки на снимке совпала с итогом книги."
+                },
                 13.,
                 MINT,
             ));
@@ -493,6 +533,17 @@ fn capture(
     };
     stop.check()?;
     global.check()?;
+    read_frame(root, r, frame, attached, stop, global)
+}
+
+fn read_frame(
+    root: &Path,
+    r: &Review,
+    frame: Vec<u8>,
+    attached: Option<Target>,
+    stop: &Halt,
+    global: &Halt,
+) -> Result<ResultView, String> {
     let source = digest(&frame);
     let mut packet =
         json!({"image":STANDARD.encode(&frame),"mode":r.mode.code(),"query":r.query()});
@@ -508,16 +559,34 @@ fn capture(
     Ok(result)
 }
 
+fn message(root: &Path, report: &Report, stop: &Halt, global: &Halt) -> Result<ResultView, String> {
+    let r = &report.statement.receipt;
+    if !r.picture || !r.ready() || r.mode != Mode::Document {
+        return Err(BAD_READ.into());
+    }
+    let raw = report.book.read_mail(stop, global)?;
+    let frame = compute(Engine::ExtractPicture, root, raw, stop, global)
+        .map_err(|_| "Нужен один обычный PNG без прозрачности и анимации.")?;
+    if !(48..=1 << 20).contains(&frame.len()) || !frame.starts_with(b"\x89PNG\r\n\x1a\n") {
+        return Err(BAD_IMAGE.into());
+    }
+    read_frame(root, r, frame, None, stop, global)
+}
+
 fn check_files(report: &Report, stop: &Halt, global: &Halt) -> Result<(), String> {
     let word = report.statement.ready.as_ref().ok_or(VERIFY)?;
     // read_result заново проверяет оригинал, каталог, копию и идентичность
     // файлов. При совпадении тех же входов повторный синтез DOCX не нужен.
-    let source = digest(&report.book.read_result(stop, global)?);
+    let source = if report.statement.has_picture() {
+        digest(&report.book.read_mail_book(stop, global)?)
+    } else {
+        digest(&report.book.read_result(stop, global)?)
+    };
     let current = Binding::new(&source, &report.audit, report.rows, report.only_differences);
     if word.verified != current {
         return Err(VERIFY.into());
     }
-    if report.book.undo().ok_or(VERIFY)?.has_statement() {
+    if report.book.undo().is_some_and(|u| u.has_statement()) {
         report.book.read_statement(&word.data, stop, global)?;
     }
     Ok(())
@@ -561,13 +630,19 @@ pub(super) fn run(
     }
     report.statement.invalid = true;
     check_files(report, stop, global)?;
-    let next = capture(root, &report.statement.receipt, action, stop, global);
+    let from_message = matches!(action, Action::Message);
+    let next = if from_message {
+        message(root, report, stop, global)
+    } else {
+        capture(root, &report.statement.receipt, action, stop, global)
+    };
     stop.check()?;
     global.check()?;
     // Изменённая книга не может подтвердить ни один старый результат.
     check_files(report, stop, global)?;
     report.statement.invalid = false;
     let r = &mut report.statement.receipt;
+    r.used_picture = from_message;
     match next {
         Ok(value) => r.result = Some(value),
         Err(why) => r.reason = why,
@@ -834,8 +909,22 @@ pub(super) fn panel(
             MUTE,
         ));
         ui.horizontal_wrapped(|ui| {
+            if r.picture
+                && r.mode == Mode::Document
+                && ui
+                    .add_enabled_ui(r.ready(), |ui| primary(ui, "Прочитать PNG из письма"))
+                    .inner
+            {
+                request = Some(Action::Message);
+            }
             if ui
-                .add_enabled_ui(r.ready(), |ui| primary(ui, "Выбрать PNG или JPEG"))
+                .add_enabled_ui(r.ready(), |ui| {
+                    if r.picture {
+                        key(ui, "Другой снимок", false)
+                    } else {
+                        primary(ui, "Выбрать PNG или JPEG")
+                    }
+                })
                 .inner
             {
                 request = Some(Action::File);
@@ -907,6 +996,13 @@ pub(super) fn panel(
             });
         }
         ui.add_space(6.);
+        if r.picture && r.used_picture {
+            ui.label(text(
+                "Источник — PNG из выбранного письма. Сверь строку по фрагментам.",
+                13.,
+                LILAC,
+            ));
+        }
         r.evidence(ui);
     });
     if close {
@@ -920,6 +1016,9 @@ pub(super) fn panel(
 
 #[cfg(test)]
 impl super::Review {
+    pub(in crate::deskwork::sheet) fn embedded() -> Step {
+        Step::Receipt(Action::Message)
+    }
     pub(in crate::deskwork::sheet) fn provided(path: PathBuf) -> Step {
         Step::Receipt(Action::Path(path))
     }
@@ -994,6 +1093,32 @@ mod tests {
         assert_eq!(r.cue(), Some(Cue::ReadAgain));
         r.leave();
         assert!(r.cue().is_none());
+    }
+
+    #[test]
+    fn receipt_attached_needs_original_png_or_explicit_review() {
+        let mut r = fixture();
+        r.picture = true;
+        r.attempted = false;
+        assert!(r.blocked());
+        r.checked_by_user = true;
+        assert!(!r.blocked());
+        r.reset();
+        r.attempted = true;
+        r.result = Some(amount(-70050, "₽"));
+        // Равенство с отдельно выбранной картинкой не подтверждает письмо.
+        assert!(r.exact() && r.blocked());
+        r.used_picture = true;
+        assert!(!r.blocked());
+        r.label = "Другой отдел".into();
+        assert!(r.blocked() && !r.exact());
+        r.label = "К оплате".into();
+        assert!(!r.blocked());
+        r.result = Some(amount(-70050, "€"));
+        assert!(r.blocked());
+        r.checked_by_user = true;
+        r.edited(&mut spoken::Spoken::default());
+        assert!(r.blocked() && !r.checked_by_user && !r.used_picture);
     }
 
     #[test]

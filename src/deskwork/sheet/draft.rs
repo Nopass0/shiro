@@ -70,6 +70,7 @@ impl Report {
             || self.labels.len() != n
             || self.preview
             || self.statement.visible()
+            || (matches!(action, vision::Next::Show(_)) && self.statement.blocked())
         {
             return None;
         }
@@ -92,7 +93,8 @@ impl Report {
             .iter()
             .filter(|c| selected.contains(&c.index))
             .collect();
-        let statement = statement::Review::new(&columns, selected);
+        let mut statement = statement::Review::new(&columns, selected);
+        statement.allow_picture(view.png_attachment);
         columns.sort_by_key(|c| match c.state.as_str() {
             "Расхождение" => 0,
             "Итог не число" | "Нет итога" => 1,
@@ -209,13 +211,23 @@ impl Report {
                             *request = self.statement.open();
                             clear_editors(ui.ctx());
                         }
-                        if !self.preview
-                            && self.statement.can_compare()
-                            && key(ui, "Сверить со снимком", false)
-                        {
-                            *request = self.statement.compare();
-                            clear_editors(ui.ctx());
-                        }
+                    }
+                    let picture = self.statement.has_picture();
+                    if !self.preview
+                        && self.statement.can_compare()
+                        && (picture || self.book.undo().is_some())
+                        && key(
+                            ui,
+                            if picture {
+                                "Сверить PNG из письма"
+                            } else {
+                                "Сверить со снимком"
+                            },
+                            false,
+                        )
+                    {
+                        *request = self.statement.compare();
+                        clear_editors(ui.ctx());
                     }
                 }
             });
