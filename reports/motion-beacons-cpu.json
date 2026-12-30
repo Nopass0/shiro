@@ -1,0 +1,1457 @@
+{
+  "host": "AMD EPYC 9V74 80-Core Processor, KVM, Linux x86-64, shared cpuset, 4 CPU quota/5 visible",
+  "acoustic_graph": "b7e843dee0e656374e778171f9eaf0fbf2cc40c3226da45b903f81d5f17d4c59",
+  "settings": {
+    "client": {
+      "revision": "3335222",
+      "opt-level": 2,
+      "chase-opt-level": 0,
+      "binary_sha256": "9b576116239805d6a9429151aa9dceac1a5ba547ffc453630e376d18afd9f88d"
+    },
+    "optimized_chase": {
+      "revision": "fbd74b4",
+      "opt-level": 2,
+      "chase-opt-level": 2,
+      "binary_sha256": "216856deef8895bd171d9030757fb13baa80bd650aade56e6088ef28dd89c47c"
+    }
+  },
+  "profiles": {
+    "play": {
+      "logical_cpu": 3,
+      "optimized_chase": false,
+      "runs": {
+        "mixed": {
+          "last_hits": 8,
+          "last_errors": 0,
+          "ticks": 285,
+          "changes": 2,
+          "jumps": 8,
+          "confirmed_forward_turn": 19,
+          "confirmed_takeoff_turn": 1,
+          "post_stop": 0,
+          "stale_action": 0,
+          "halted_ms": 14452,
+          "audio_warning": false,
+          "stopped_before_request": false,
+          "lost_capture": null,
+          "lost_transport": null,
+          "lost_output": null,
+          "stop_from_onset_ms": 772.0,
+          "passed": true,
+          "backlog_blocks": 2,
+          "replies_ms": [
+            1065.7,
+            868.5,
+            1451.3,
+            1103.6
+          ],
+          "apply_ms": [
+            905.2,
+            807.6
+          ],
+          "votes": [
+            [
+              108
+            ],
+            [
+              103
+            ],
+            [
+              109
+            ],
+            [
+              104
+            ],
+            []
+          ],
+          "callback_late_ms": {
+            "50": 0.137,
+            "95": 4.659,
+            "99": 26.311,
+            "100": 75.52
+          },
+          "motor_delta_ms": {
+            "50": 50.001,
+            "95": 69.725,
+            "99": 83.579,
+            "100": 158.057
+          },
+          "choice_wall_us": {
+            "50": 1798.036,
+            "95": 17046.751,
+            "99": 24913.298,
+            "100": 29837.916
+          },
+          "max_ui_draw_ms": {
+            "50": 3.916,
+            "95": 23.309,
+            "99": 46.674,
+            "100": 116.419
+          }
+        },
+        "slow": {
+          "last_hits": 4,
+          "last_errors": 0,
+          "ticks": 230,
+          "changes": 1,
+          "jumps": 4,
+          "confirmed_forward_turn": 6,
+          "confirmed_takeoff_turn": 0,
+          "post_stop": 0,
+          "stale_action": 0,
+          "halted_ms": 11917,
+          "audio_warning": false,
+          "stopped_before_request": false,
+          "lost_capture": null,
+          "lost_transport": null,
+          "lost_output": null,
+          "stop_from_onset_ms": 733.0,
+          "passed": true,
+          "backlog_blocks": 27,
+          "replies_ms": [
+            2419.9,
+            1377.0,
+            1153.2
+          ],
+          "apply_ms": [
+            1298.0
+          ],
+          "votes": [
+            [
+              null
+            ],
+            [
+              104
+            ],
+            [
+              110
+            ],
+            []
+          ],
+          "callback_late_ms": {
+            "50": 0.224,
+            "95": 12.933,
+            "99": 50.025,
+            "100": 105.32
+          },
+          "motor_delta_ms": {
+            "50": 50.009,
+            "95": 68.106,
+            "99": 131.486,
+            "100": 158.232
+          },
+          "choice_wall_us": {
+            "50": 2757.875,
+            "95": 29789.937,
+            "99": 56157.478,
+            "100": 85052.054
+          },
+          "max_ui_draw_ms": {
+            "50": 4.952,
+            "95": 39.036,
+            "99": 172.528,
+            "100": 365.833
+          }
+        }
+      }
+    },
+    "replay3": {
+      "logical_cpu": 3,
+      "optimized_chase": false,
+      "runs": {
+        "mixed": {
+          "last_hits": 8,
+          "last_errors": 0,
+          "ticks": 285,
+          "changes": 2,
+          "jumps": 8,
+          "confirmed_forward_turn": 21,
+          "confirmed_takeoff_turn": 2,
+          "post_stop": 0,
+          "stale_action": 0,
+          "halted_ms": 14509,
+          "audio_warning": false,
+          "stopped_before_request": false,
+          "lost_capture": null,
+          "lost_transport": null,
+          "lost_output": null,
+          "stop_from_onset_ms": 829.0,
+          "passed": true,
+          "backlog_blocks": 6,
+          "replies_ms": [
+            1113.9,
+            1145.4,
+            1555.3,
+            817.7
+          ],
+          "apply_ms": [
+            754.5,
+            718.2
+          ],
+          "votes": [
+            [
+              108
+            ],
+            [
+              103
+            ],
+            [
+              109
+            ],
+            [
+              104
+            ],
+            []
+          ],
+          "callback_late_ms": {
+            "50": 0.144,
+            "95": 6.097,
+            "99": 50.499,
+            "100": 176.049
+          },
+          "motor_delta_ms": {
+            "50": 50.019,
+            "95": 67.86,
+            "99": 95.664,
+            "100": 207.22
+          },
+          "choice_wall_us": {
+            "50": 2362.988,
+            "95": 10968.419,
+            "99": 19247.05,
+            "100": 22129.31
+          },
+          "max_ui_draw_ms": {
+            "50": 3.874,
+            "95": 20.11,
+            "99": 37.009,
+            "100": 81.253
+          }
+        },
+        "slow": {
+          "last_hits": 4,
+          "last_errors": 0,
+          "ticks": 233,
+          "changes": 1,
+          "jumps": 4,
+          "confirmed_forward_turn": 11,
+          "confirmed_takeoff_turn": 0,
+          "post_stop": 0,
+          "stale_action": 0,
+          "halted_ms": 11906,
+          "audio_warning": false,
+          "stopped_before_request": false,
+          "lost_capture": null,
+          "lost_transport": null,
+          "lost_output": null,
+          "stop_from_onset_ms": 722.0,
+          "passed": true,
+          "backlog_blocks": 5,
+          "replies_ms": [
+            1219.5,
+            1233.2,
+            1422.9
+          ],
+          "apply_ms": [
+            1054.0
+          ],
+          "votes": [
+            [
+              null
+            ],
+            [
+              104
+            ],
+            [
+              110
+            ],
+            []
+          ],
+          "callback_late_ms": {
+            "50": 0.175,
+            "95": 5.385,
+            "99": 22.661,
+            "100": 53.079
+          },
+          "motor_delta_ms": {
+            "50": 50.005,
+            "95": 71.588,
+            "99": 98.862,
+            "100": 120.46
+          },
+          "choice_wall_us": {
+            "50": 3621.937,
+            "95": 20161.311,
+            "99": 48048.777,
+            "100": 55875.187
+          },
+          "max_ui_draw_ms": {
+            "50": 4.823,
+            "95": 26.85,
+            "99": 40.793,
+            "100": 79.212
+          }
+        }
+      }
+    },
+    "replay": {
+      "logical_cpu": 2,
+      "optimized_chase": false,
+      "runs": {
+        "mixed": {
+          "last_hits": 7,
+          "last_errors": 0,
+          "ticks": 270,
+          "changes": 2,
+          "jumps": 7,
+          "confirmed_forward_turn": 13,
+          "confirmed_takeoff_turn": 0,
+          "post_stop": 0,
+          "stale_action": 0,
+          "halted_ms": 14488,
+          "audio_warning": false,
+          "stopped_before_request": false,
+          "lost_capture": null,
+          "lost_transport": null,
+          "lost_output": null,
+          "stop_from_onset_ms": 808.0,
+          "passed": true,
+          "backlog_blocks": 27,
+          "replies_ms": [
+            1513.7,
+            993.5,
+            2243.3,
+            1687.3
+          ],
+          "apply_ms": [
+            881.8,
+            1551.7
+          ],
+          "votes": [
+            [
+              108
+            ],
+            [
+              103
+            ],
+            [
+              109
+            ],
+            [
+              104
+            ],
+            []
+          ],
+          "callback_late_ms": {
+            "50": 0.252,
+            "95": 11.673,
+            "99": 52.69,
+            "100": 115.965
+          },
+          "motor_delta_ms": {
+            "50": 50.032,
+            "95": 83.423,
+            "99": 141.957,
+            "100": 209.199
+          },
+          "choice_wall_us": {
+            "50": 3242.205,
+            "95": 18903.357,
+            "99": 63588.309,
+            "100": 103362.396
+          },
+          "max_ui_draw_ms": {
+            "50": 6.912,
+            "95": 37.975,
+            "99": 340.118,
+            "100": 732.131
+          }
+        },
+        "slow": {
+          "last_hits": 2,
+          "last_errors": 0,
+          "ticks": 168,
+          "changes": 1,
+          "jumps": 2,
+          "confirmed_forward_turn": 9,
+          "confirmed_takeoff_turn": 0,
+          "post_stop": 0,
+          "stale_action": 0,
+          "halted_ms": 11692,
+          "audio_warning": true,
+          "stopped_before_request": false,
+          "lost_capture": null,
+          "lost_transport": null,
+          "lost_output": null,
+          "stop_from_onset_ms": null,
+          "passed": false,
+          "backlog_blocks": 52,
+          "replies_ms": [
+            931.5,
+            985.1,
+            null
+          ],
+          "apply_ms": [
+            688.9
+          ],
+          "votes": [
+            [
+              null
+            ],
+            [
+              104
+            ],
+            [],
+            []
+          ],
+          "callback_late_ms": {
+            "50": 0.647,
+            "95": 93.694,
+            "99": 318.057,
+            "100": 433.96
+          },
+          "motor_delta_ms": {
+            "50": 50.061,
+            "95": 114.072,
+            "99": 280.143,
+            "100": 302.557
+          },
+          "choice_wall_us": {
+            "50": 4296.431,
+            "95": 59138.971,
+            "99": 147906.078,
+            "100": 161210.731
+          },
+          "max_ui_draw_ms": {
+            "50": 4.657,
+            "95": 129.937,
+            "99": 742.445,
+            "100": 1423.891
+          }
+        }
+      }
+    },
+    "alone": {
+      "logical_cpu": 1,
+      "optimized_chase": false,
+      "runs": {
+        "mixed": {
+          "last_hits": 0,
+          "last_errors": 0,
+          "ticks": 24,
+          "changes": 0,
+          "jumps": 1,
+          "confirmed_forward_turn": 0,
+          "confirmed_takeoff_turn": 0,
+          "post_stop": 0,
+          "stale_action": 0,
+          "halted_ms": 2710,
+          "audio_warning": true,
+          "stopped_before_request": true,
+          "lost_capture": null,
+          "lost_transport": null,
+          "lost_output": null,
+          "stop_from_onset_ms": null,
+          "passed": false,
+          "backlog_blocks": 47,
+          "replies_ms": [
+            null,
+            2330.2,
+            null,
+            1273.5
+          ],
+          "apply_ms": [],
+          "votes": [
+            [],
+            [
+              null
+            ],
+            [],
+            [
+              null
+            ],
+            []
+          ],
+          "callback_late_ms": {
+            "50": 0.923,
+            "95": 102.741,
+            "99": 387.072,
+            "100": 513.66
+          },
+          "motor_delta_ms": {
+            "50": 52.818,
+            "95": 98.325,
+            "99": 222.819,
+            "100": 257.749
+          },
+          "choice_wall_us": {
+            "50": 7056.162,
+            "95": 105110.603,
+            "99": 179582.117,
+            "100": 198199.995
+          },
+          "max_ui_draw_ms": {
+            "50": 4.067,
+            "95": 48.581,
+            "99": 622.875,
+            "100": 1357.501
+          }
+        },
+        "slow": {
+          "last_hits": 0,
+          "last_errors": 0,
+          "ticks": 28,
+          "changes": 0,
+          "jumps": 0,
+          "confirmed_forward_turn": 0,
+          "confirmed_takeoff_turn": 0,
+          "post_stop": 0,
+          "stale_action": 0,
+          "halted_ms": 2151,
+          "audio_warning": true,
+          "stopped_before_request": true,
+          "lost_capture": null,
+          "lost_transport": null,
+          "lost_output": null,
+          "stop_from_onset_ms": null,
+          "passed": false,
+          "backlog_blocks": 31,
+          "replies_ms": [
+            null,
+            null,
+            1390.8
+          ],
+          "apply_ms": [],
+          "votes": [
+            [],
+            [
+              null
+            ],
+            [
+              null
+            ],
+            []
+          ],
+          "callback_late_ms": {
+            "50": 0.371,
+            "95": 80.225,
+            "99": 335.233,
+            "100": 420.892
+          },
+          "motor_delta_ms": {
+            "50": 50.046,
+            "95": 92.319,
+            "99": 172.476,
+            "100": 199.595
+          },
+          "choice_wall_us": {
+            "50": 2631.032,
+            "95": 22746.839,
+            "99": 24166.304,
+            "100": 24521.17
+          },
+          "max_ui_draw_ms": {
+            "50": 3.585,
+            "95": 35.513,
+            "99": 161.05,
+            "100": 871.548
+          }
+        }
+      }
+    },
+    "opt3": {
+      "logical_cpu": 3,
+      "optimized_chase": true,
+      "runs": {
+        "mixed": {
+          "last_hits": 6,
+          "last_errors": 0,
+          "ticks": 278,
+          "changes": 2,
+          "jumps": 8,
+          "confirmed_forward_turn": 15,
+          "confirmed_takeoff_turn": 2,
+          "post_stop": 0,
+          "stale_action": 0,
+          "halted_ms": 14554,
+          "audio_warning": false,
+          "stopped_before_request": false,
+          "lost_capture": 0,
+          "lost_transport": 0,
+          "lost_output": 0,
+          "stop_from_onset_ms": 874.0,
+          "passed": true,
+          "backlog_blocks": 18,
+          "replies_ms": [
+            1601.8,
+            1449.0,
+            1092.4,
+            919.4
+          ],
+          "apply_ms": [
+            749.5,
+            649.5
+          ],
+          "votes": [
+            [
+              108
+            ],
+            [
+              103
+            ],
+            [
+              109
+            ],
+            [
+              104
+            ],
+            []
+          ],
+          "callback_late_ms": {
+            "50": 0.265,
+            "95": 14.586,
+            "99": 100.48,
+            "100": 245.779
+          },
+          "motor_delta_ms": {
+            "50": 50.009,
+            "95": 65.381,
+            "99": 105.15,
+            "100": 403.168
+          },
+          "choice_wall_us": {
+            "50": 170.252,
+            "95": 3501.325,
+            "99": 17716.851,
+            "100": 22784.05
+          },
+          "max_ui_draw_ms": {
+            "50": 5.388,
+            "95": 33.187,
+            "99": 66.208,
+            "100": 117.369
+          },
+          "cgroup_total": {
+            "nr_periods": 250,
+            "nr_throttled": 27,
+            "throttled_usec": 1476855
+          }
+        },
+        "slow": {
+          "last_hits": 4,
+          "last_errors": 0,
+          "ticks": 235,
+          "changes": 1,
+          "jumps": 4,
+          "confirmed_forward_turn": 11,
+          "confirmed_takeoff_turn": 1,
+          "post_stop": 0,
+          "stale_action": 0,
+          "halted_ms": 11853,
+          "audio_warning": false,
+          "stopped_before_request": false,
+          "lost_capture": 0,
+          "lost_transport": 0,
+          "lost_output": 0,
+          "stop_from_onset_ms": 669.0,
+          "passed": true,
+          "backlog_blocks": 12,
+          "replies_ms": [
+            1843.7,
+            1002.9,
+            798.8
+          ],
+          "apply_ms": [
+            814.3
+          ],
+          "votes": [
+            [
+              null
+            ],
+            [
+              104
+            ],
+            [
+              110
+            ],
+            []
+          ],
+          "callback_late_ms": {
+            "50": 0.153,
+            "95": 5.114,
+            "99": 88.262,
+            "100": 173.21
+          },
+          "motor_delta_ms": {
+            "50": 50.003,
+            "95": 56.751,
+            "99": 65.534,
+            "100": 153.435
+          },
+          "choice_wall_us": {
+            "50": 165.916,
+            "95": 1117.359,
+            "99": 7354.194,
+            "100": 9502.595
+          },
+          "max_ui_draw_ms": {
+            "50": 3.069,
+            "95": 17.871,
+            "99": 125.077,
+            "100": 185.347
+          },
+          "cgroup_total": {
+            "nr_periods": 190,
+            "nr_throttled": 4,
+            "throttled_usec": 91125
+          }
+        }
+      }
+    },
+    "opt2": {
+      "logical_cpu": 2,
+      "optimized_chase": true,
+      "runs": {
+        "mixed": {
+          "last_hits": 7,
+          "last_errors": 0,
+          "ticks": 277,
+          "changes": 2,
+          "jumps": 7,
+          "confirmed_forward_turn": 24,
+          "confirmed_takeoff_turn": 1,
+          "post_stop": 0,
+          "stale_action": 0,
+          "halted_ms": 14921,
+          "audio_warning": true,
+          "stopped_before_request": false,
+          "lost_capture": 15,
+          "lost_transport": 0,
+          "lost_output": 0,
+          "stop_from_onset_ms": null,
+          "passed": false,
+          "backlog_blocks": 25,
+          "replies_ms": [
+            769.7,
+            1129.0,
+            1038.6,
+            1023.5
+          ],
+          "apply_ms": [
+            952.7,
+            748.6
+          ],
+          "votes": [
+            [
+              108
+            ],
+            [
+              103
+            ],
+            [
+              109
+            ],
+            [
+              104
+            ],
+            []
+          ],
+          "callback_late_ms": {
+            "50": 0.192,
+            "95": 33.376,
+            "99": 571.09,
+            "100": 729.955
+          },
+          "motor_delta_ms": {
+            "50": 50.04,
+            "95": 58.403,
+            "99": 99.698,
+            "100": 127.938
+          },
+          "choice_wall_us": {
+            "50": 169.015,
+            "95": 1807.145,
+            "99": 10423.97,
+            "100": 42298.755
+          },
+          "max_ui_draw_ms": {
+            "50": 5.509,
+            "95": 37.848,
+            "99": 179.316,
+            "100": 313.449
+          },
+          "cgroup_total": {
+            "nr_periods": 218,
+            "nr_throttled": 11,
+            "throttled_usec": 838231
+          }
+        },
+        "slow": {
+          "last_hits": 4,
+          "last_errors": 0,
+          "ticks": 242,
+          "changes": 1,
+          "jumps": 4,
+          "confirmed_forward_turn": 12,
+          "confirmed_takeoff_turn": 1,
+          "post_stop": 0,
+          "stale_action": 0,
+          "halted_ms": 12409,
+          "audio_warning": false,
+          "stopped_before_request": false,
+          "lost_capture": 0,
+          "lost_transport": 0,
+          "lost_output": 0,
+          "stop_from_onset_ms": 1225.0,
+          "passed": true,
+          "backlog_blocks": 14,
+          "replies_ms": [
+            1171.5,
+            809.6,
+            1935.1
+          ],
+          "apply_ms": [
+            792.2
+          ],
+          "votes": [
+            [
+              null
+            ],
+            [
+              104
+            ],
+            [
+              110
+            ],
+            []
+          ],
+          "callback_late_ms": {
+            "50": 0.174,
+            "95": 10.493,
+            "99": 59.178,
+            "100": 165.986
+          },
+          "motor_delta_ms": {
+            "50": 50.01,
+            "95": 59.11,
+            "99": 96.658,
+            "100": 176.478
+          },
+          "choice_wall_us": {
+            "50": 171.438,
+            "95": 6212.92,
+            "99": 26349.486,
+            "100": 49243.67
+          },
+          "max_ui_draw_ms": {
+            "50": 3.419,
+            "95": 22.006,
+            "99": 96.16,
+            "100": 336.997
+          },
+          "cgroup_total": {
+            "nr_periods": 197,
+            "nr_throttled": 12,
+            "throttled_usec": 644729
+          }
+        }
+      }
+    },
+    "opt1": {
+      "logical_cpu": 1,
+      "optimized_chase": true,
+      "runs": {
+        "mixed": {
+          "last_hits": 7,
+          "last_errors": 0,
+          "ticks": 277,
+          "changes": 2,
+          "jumps": 8,
+          "confirmed_forward_turn": 16,
+          "confirmed_takeoff_turn": 1,
+          "post_stop": 0,
+          "stale_action": 0,
+          "halted_ms": 14603,
+          "audio_warning": false,
+          "stopped_before_request": false,
+          "lost_capture": 0,
+          "lost_transport": 0,
+          "lost_output": 0,
+          "stop_from_onset_ms": 923.0,
+          "passed": true,
+          "backlog_blocks": 18,
+          "replies_ms": [
+            1129.7,
+            961.9,
+            1115.3,
+            1040.9
+          ],
+          "apply_ms": [
+            785.4,
+            686.9
+          ],
+          "votes": [
+            [
+              108
+            ],
+            [
+              103
+            ],
+            [
+              109
+            ],
+            [
+              104
+            ],
+            []
+          ],
+          "callback_late_ms": {
+            "50": 0.161,
+            "95": 18.681,
+            "99": 113.622,
+            "100": 225.0
+          },
+          "motor_delta_ms": {
+            "50": 50.016,
+            "95": 67.718,
+            "99": 160.603,
+            "100": 289.687
+          },
+          "choice_wall_us": {
+            "50": 171.579,
+            "95": 4226.09,
+            "99": 17004.724,
+            "100": 19439.756
+          },
+          "max_ui_draw_ms": {
+            "50": 3.218,
+            "95": 33.35,
+            "99": 350.632,
+            "100": 433.734
+          },
+          "cgroup_total": {
+            "nr_periods": 439,
+            "nr_throttled": 5,
+            "throttled_usec": 78004
+          }
+        },
+        "slow": {
+          "last_hits": 4,
+          "last_errors": 0,
+          "ticks": 233,
+          "changes": 1,
+          "jumps": 4,
+          "confirmed_forward_turn": 11,
+          "confirmed_takeoff_turn": 1,
+          "post_stop": 0,
+          "stale_action": 0,
+          "halted_ms": 11853,
+          "audio_warning": false,
+          "stopped_before_request": false,
+          "lost_capture": 0,
+          "lost_transport": 0,
+          "lost_output": 0,
+          "stop_from_onset_ms": 669.0,
+          "passed": true,
+          "backlog_blocks": 23,
+          "replies_ms": [
+            1011.5,
+            1129.1,
+            1998.9
+          ],
+          "apply_ms": [
+            794.5
+          ],
+          "votes": [
+            [
+              null
+            ],
+            [
+              104
+            ],
+            [
+              110
+            ],
+            []
+          ],
+          "callback_late_ms": {
+            "50": 0.172,
+            "95": 6.447,
+            "99": 74.045,
+            "100": 110.068
+          },
+          "motor_delta_ms": {
+            "50": 50.015,
+            "95": 57.382,
+            "99": 107.056,
+            "100": 128.879
+          },
+          "choice_wall_us": {
+            "50": 190.588,
+            "95": 1425.396,
+            "99": 17575.77,
+            "100": 32764.468
+          },
+          "max_ui_draw_ms": {
+            "50": 3.101,
+            "95": 20.856,
+            "99": 74.247,
+            "100": 597.086
+          },
+          "cgroup_total": {
+            "nr_periods": 233,
+            "nr_throttled": 1,
+            "throttled_usec": 26007
+          }
+        }
+      }
+    },
+    "opt2b": {
+      "logical_cpu": 2,
+      "optimized_chase": true,
+      "runs": {
+        "mixed": {
+          "last_hits": 8,
+          "last_errors": 0,
+          "ticks": 287,
+          "changes": 2,
+          "jumps": 8,
+          "confirmed_forward_turn": 27,
+          "confirmed_takeoff_turn": 1,
+          "post_stop": 0,
+          "stale_action": 0,
+          "halted_ms": 14455,
+          "audio_warning": false,
+          "stopped_before_request": false,
+          "lost_capture": 0,
+          "lost_transport": 0,
+          "lost_output": 0,
+          "stop_from_onset_ms": 775.0,
+          "passed": true,
+          "backlog_blocks": 14,
+          "replies_ms": [
+            945.7,
+            1073.1,
+            1067.3,
+            847.3
+          ],
+          "apply_ms": [
+            840.4,
+            688.9
+          ],
+          "votes": [
+            [
+              108
+            ],
+            [
+              103
+            ],
+            [
+              109
+            ],
+            [
+              104
+            ],
+            []
+          ],
+          "callback_late_ms": {
+            "50": 0.133,
+            "95": 4.266,
+            "99": 31.848,
+            "100": 80.252
+          },
+          "motor_delta_ms": {
+            "50": 50.009,
+            "95": 62.824,
+            "99": 72.515,
+            "100": 133.019
+          },
+          "choice_wall_us": {
+            "50": 153.918,
+            "95": 4930.495,
+            "99": 7776.065,
+            "100": 13864.258
+          },
+          "max_ui_draw_ms": {
+            "50": 3.629,
+            "95": 22.253,
+            "99": 44.109,
+            "100": 363.665
+          },
+          "cgroup_total": {
+            "nr_periods": 222,
+            "nr_throttled": 12,
+            "throttled_usec": 754014
+          }
+        },
+        "slow": {
+          "last_hits": 4,
+          "last_errors": 0,
+          "ticks": 237,
+          "changes": 1,
+          "jumps": 4,
+          "confirmed_forward_turn": 10,
+          "confirmed_takeoff_turn": 1,
+          "post_stop": 0,
+          "stale_action": 0,
+          "halted_ms": 11904,
+          "audio_warning": false,
+          "stopped_before_request": false,
+          "lost_capture": 0,
+          "lost_transport": 0,
+          "lost_output": 0,
+          "stop_from_onset_ms": 720.0,
+          "passed": true,
+          "backlog_blocks": 17,
+          "replies_ms": [
+            1187.5,
+            921.0,
+            894.8
+          ],
+          "apply_ms": [
+            718.6
+          ],
+          "votes": [
+            [
+              null
+            ],
+            [
+              104
+            ],
+            [
+              110
+            ],
+            []
+          ],
+          "callback_late_ms": {
+            "50": 0.122,
+            "95": 3.685,
+            "99": 10.429,
+            "100": 39.581
+          },
+          "motor_delta_ms": {
+            "50": 50.028,
+            "95": 57.195,
+            "99": 73.828,
+            "100": 112.775
+          },
+          "choice_wall_us": {
+            "50": 166.011,
+            "95": 2799.929,
+            "99": 15783.221,
+            "100": 21841.728
+          },
+          "max_ui_draw_ms": {
+            "50": 3.268,
+            "95": 26.069,
+            "99": 132.689,
+            "100": 220.833
+          },
+          "cgroup_total": {
+            "nr_periods": 167,
+            "nr_throttled": 7,
+            "throttled_usec": 81184
+          }
+        }
+      }
+    },
+    "opt3b": {
+      "logical_cpu": 3,
+      "optimized_chase": true,
+      "runs": {
+        "mixed": {
+          "last_hits": 7,
+          "last_errors": 0,
+          "ticks": 281,
+          "changes": 2,
+          "jumps": 8,
+          "confirmed_forward_turn": 22,
+          "confirmed_takeoff_turn": 2,
+          "post_stop": 0,
+          "stale_action": 0,
+          "halted_ms": 14921,
+          "audio_warning": false,
+          "stopped_before_request": false,
+          "lost_capture": 0,
+          "lost_transport": 0,
+          "lost_output": 0,
+          "stop_from_onset_ms": 1241.0,
+          "passed": true,
+          "backlog_blocks": 28,
+          "replies_ms": [
+            826.6,
+            938.1,
+            1870.1,
+            1321.4
+          ],
+          "apply_ms": [
+            703.7,
+            752.9
+          ],
+          "votes": [
+            [
+              108
+            ],
+            [
+              103
+            ],
+            [
+              109
+            ],
+            [
+              104
+            ],
+            []
+          ],
+          "callback_late_ms": {
+            "50": 0.195,
+            "95": 26.317,
+            "99": 169.957,
+            "100": 256.207
+          },
+          "motor_delta_ms": {
+            "50": 50.029,
+            "95": 71.037,
+            "99": 172.52,
+            "100": 257.696
+          },
+          "choice_wall_us": {
+            "50": 166.021,
+            "95": 9658.339,
+            "99": 27266.365,
+            "100": 74565.884
+          },
+          "max_ui_draw_ms": {
+            "50": 3.218,
+            "95": 38.608,
+            "99": 380.448,
+            "100": 661.028
+          },
+          "cgroup_total": {
+            "nr_periods": 213,
+            "nr_throttled": 24,
+            "throttled_usec": 1036484
+          }
+        },
+        "slow": {
+          "last_hits": 4,
+          "last_errors": 0,
+          "ticks": 255,
+          "changes": 1,
+          "jumps": 4,
+          "confirmed_forward_turn": 12,
+          "confirmed_takeoff_turn": 0,
+          "post_stop": 0,
+          "stale_action": 0,
+          "halted_ms": 12918,
+          "audio_warning": false,
+          "stopped_before_request": false,
+          "lost_capture": 0,
+          "lost_transport": 0,
+          "lost_output": 0,
+          "stop_from_onset_ms": 1734.0,
+          "passed": true,
+          "backlog_blocks": 19,
+          "replies_ms": [
+            1707.5,
+            985.2,
+            1510.9
+          ],
+          "apply_ms": [
+            839.2
+          ],
+          "votes": [
+            [
+              null
+            ],
+            [
+              104
+            ],
+            [
+              110
+            ],
+            []
+          ],
+          "callback_late_ms": {
+            "50": 0.173,
+            "95": 10.638,
+            "99": 35.108,
+            "100": 73.514
+          },
+          "motor_delta_ms": {
+            "50": 50.007,
+            "95": 59.336,
+            "99": 92.994,
+            "100": 113.568
+          },
+          "choice_wall_us": {
+            "50": 179.841,
+            "95": 6180.884,
+            "99": 9270.949,
+            "100": 11099.014
+          },
+          "max_ui_draw_ms": {
+            "50": 3.729,
+            "95": 20.947,
+            "99": 224.146,
+            "100": 518.573
+          },
+          "cgroup_total": {
+            "nr_periods": 186,
+            "nr_throttled": 11,
+            "throttled_usec": 383487
+          }
+        }
+      }
+    },
+    "opt2c": {
+      "logical_cpu": 2,
+      "optimized_chase": true,
+      "runs": {
+        "mixed": {
+          "last_hits": 8,
+          "last_errors": 0,
+          "ticks": 297,
+          "changes": 2,
+          "jumps": 8,
+          "confirmed_forward_turn": 16,
+          "confirmed_takeoff_turn": 0,
+          "post_stop": 0,
+          "stale_action": 0,
+          "halted_ms": 15014,
+          "audio_warning": false,
+          "stopped_before_request": false,
+          "lost_capture": 0,
+          "lost_transport": 0,
+          "lost_output": 0,
+          "stop_from_onset_ms": 1334.0,
+          "passed": true,
+          "backlog_blocks": 17,
+          "replies_ms": [
+            865.7,
+            1032.9,
+            1339.3,
+            1151.8
+          ],
+          "apply_ms": [
+            750.3,
+            765.1
+          ],
+          "votes": [
+            [
+              108
+            ],
+            [
+              103
+            ],
+            [
+              109
+            ],
+            [
+              104
+            ],
+            []
+          ],
+          "callback_late_ms": {
+            "50": 0.151,
+            "95": 5.88,
+            "99": 28.457,
+            "100": 73.129
+          },
+          "motor_delta_ms": {
+            "50": 50.005,
+            "95": 60.193,
+            "99": 78.592,
+            "100": 155.464
+          },
+          "choice_wall_us": {
+            "50": 152.37,
+            "95": 6165.752,
+            "99": 14735.548,
+            "100": 17777.358
+          },
+          "max_ui_draw_ms": {
+            "50": 4.622,
+            "95": 33.907,
+            "99": 211.145,
+            "100": 407.777
+          },
+          "cgroup_total": {
+            "nr_periods": 224,
+            "nr_throttled": 4,
+            "throttled_usec": 53451
+          }
+        },
+        "slow": {
+          "last_hits": 3,
+          "last_errors": 0,
+          "ticks": 225,
+          "changes": 1,
+          "jumps": 4,
+          "confirmed_forward_turn": 10,
+          "confirmed_takeoff_turn": 1,
+          "post_stop": 0,
+          "stale_action": 0,
+          "halted_ms": 11906,
+          "audio_warning": false,
+          "stopped_before_request": false,
+          "lost_capture": 0,
+          "lost_transport": 0,
+          "lost_output": 0,
+          "stop_from_onset_ms": 722.0,
+          "passed": true,
+          "backlog_blocks": 29,
+          "replies_ms": [
+            2291.5,
+            1529.1,
+            1014.9
+          ],
+          "apply_ms": [
+            1368.9
+          ],
+          "votes": [
+            [
+              null
+            ],
+            [
+              104
+            ],
+            [
+              110
+            ],
+            []
+          ],
+          "callback_late_ms": {
+            "50": 0.169,
+            "95": 33.079,
+            "99": 147.899,
+            "100": 195.091
+          },
+          "motor_delta_ms": {
+            "50": 50.021,
+            "95": 81.397,
+            "99": 155.56,
+            "100": 194.353
+          },
+          "choice_wall_us": {
+            "50": 183.607,
+            "95": 42391.187,
+            "99": 98864.303,
+            "100": 103833.521
+          },
+          "max_ui_draw_ms": {
+            "50": 2.905,
+            "95": 18.431,
+            "99": 523.896,
+            "100": 760.222
+          },
+          "cgroup_total": {
+            "nr_periods": 196,
+            "nr_throttled": 13,
+            "throttled_usec": 455921
+          }
+        }
+      }
+    }
+  }
+}
