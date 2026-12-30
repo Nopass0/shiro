@@ -1,0 +1,623 @@
+{
+  "history": [
+    {
+      "cut": 5.10730504989624,
+      "merit": 19.26214,
+      "advanced": 207,
+      "saved_ms": 22.99,
+      "early": 0,
+      "nuisance": 3,
+      "wasted": 12,
+      "user": 524,
+      "base": 515,
+      "misses": 9,
+      "early_base": 0,
+      "noise": 250,
+      "saves": [
+        308,
+        73,
+        105,
+        29
+      ],
+      "native_onset_ms": [
+        102.344,
+        129.312,
+        379.681
+      ],
+      "lead_onset_ms": [
+        68.781,
+        116.0,
+        375.0
+      ],
+      "spoken": {
+        "dry": [
+          105,
+          259
+        ],
+        "echo": [
+          102,
+          256
+        ],
+        "short": [
+          94,
+          185
+        ],
+        "sentences": [
+          24,
+          64
+        ],
+        "other": [
+          89,
+          266
+        ]
+      },
+      "noise_counts": {
+        "far": [
+          1,
+          1,
+          90
+        ],
+        "ambient": [
+          2,
+          69,
+          160
+        ]
+      },
+      "hidden": 16,
+      "depth": 5,
+      "seed": 7669,
+      "optimizer": "shira",
+      "lr": 0.005,
+      "step": 1700,
+      "moments": 4954,
+      "parameters": 2113,
+      "raw_examples": [
+        6455,
+        194145
+      ],
+      "seconds": 8.959
+    },
+    {
+      "cut": 4.367758750915527,
+      "merit": 15.72039,
+      "advanced": 171,
+      "saved_ms": 18.517,
+      "early": 1,
+      "nuisance": 3,
+      "wasted": 9,
+      "user": 524,
+      "base": 515,
+      "misses": 9,
+      "early_base": 0,
+      "noise": 250,
+      "saves": [
+        344,
+        60,
+        95,
+        16
+      ],
+      "native_onset_ms": [
+        102.344,
+        129.312,
+        379.681
+      ],
+      "lead_onset_ms": [
+        81.625,
+        118.562,
+        379.681
+      ],
+      "spoken": {
+        "dry": [
+          80,
+          259
+        ],
+        "echo": [
+          91,
+          256
+        ],
+        "short": [
+          79,
+          185
+        ],
+        "sentences": [
+          17,
+          64
+        ],
+        "other": [
+          75,
+          266
+        ]
+      },
+      "noise_counts": {
+        "far": [
+          0,
+          1,
+          90
+        ],
+        "ambient": [
+          3,
+          69,
+          160
+        ]
+      },
+      "hidden": 24,
+      "depth": 5,
+      "seed": 7677,
+      "optimizer": "adamw",
+      "lr": 0.0035,
+      "step": 900,
+      "moments": 25368,
+      "parameters": 3169,
+      "raw_examples": [
+        6455,
+        194145
+      ],
+      "seconds": 15.077
+    },
+    {
+      "cut": 4.116936609726544,
+      "merit": 16.7767,
+      "advanced": 186,
+      "saved_ms": 20.816,
+      "early": 2,
+      "nuisance": 1,
+      "wasted": 13,
+      "user": 524,
+      "base": 515,
+      "misses": 9,
+      "early_base": 0,
+      "noise": 250,
+      "saves": [
+        329,
+        55,
+        113,
+        18
+      ],
+      "native_onset_ms": [
+        102.344,
+        129.312,
+        379.681
+      ],
+      "lead_onset_ms": [
+        80.438,
+        115.438,
+        379.681
+      ],
+      "spoken": {
+        "dry": [
+          98,
+          259
+        ],
+        "echo": [
+          88,
+          256
+        ],
+        "short": [
+          82,
+          185
+        ],
+        "sentences": [
+          19,
+          64
+        ],
+        "other": [
+          85,
+          266
+        ]
+      },
+      "noise_counts": {
+        "far": [
+          0,
+          1,
+          90
+        ],
+        "ambient": [
+          1,
+          69,
+          160
+        ]
+      },
+      "hidden": 24,
+      "depth": 5,
+      "seed": 7677,
+      "optimizer": "shira",
+      "lr": 0.0035,
+      "step": 250,
+      "moments": 7162,
+      "parameters": 3169,
+      "raw_examples": [
+        6455,
+        194145
+      ],
+      "seconds": 22.086
+    },
+    {
+      "cut": 5.282609226167664,
+      "merit": 20.25631,
+      "advanced": 224,
+      "saved_ms": 23.363,
+      "early": 0,
+      "nuisance": 3,
+      "wasted": 10,
+      "user": 524,
+      "base": 515,
+      "misses": 9,
+      "early_base": 0,
+      "noise": 250,
+      "saves": [
+        291,
+        96,
+        104,
+        24
+      ],
+      "native_onset_ms": [
+        102.344,
+        129.312,
+        379.681
+      ],
+      "lead_onset_ms": [
+        76.062,
+        114.75,
+        375.0
+      ],
+      "spoken": {
+        "dry": [
+          114,
+          259
+        ],
+        "echo": [
+          110,
+          256
+        ],
+        "short": [
+          94,
+          185
+        ],
+        "sentences": [
+          29,
+          64
+        ],
+        "other": [
+          101,
+          266
+        ]
+      },
+      "noise_counts": {
+        "far": [
+          0,
+          1,
+          90
+        ],
+        "ambient": [
+          3,
+          69,
+          160
+        ]
+      },
+      "hidden": 48,
+      "depth": 5,
+      "seed": 7701,
+      "optimizer": "shira",
+      "lr": 0.003,
+      "step": 1700,
+      "moments": 13786,
+      "parameters": 6337,
+      "raw_examples": [
+        6455,
+        194145
+      ],
+      "seconds": 29.588
+    },
+    {
+      "cut": 4.181371659271477,
+      "merit": 20.93981,
+      "advanced": 240,
+      "saved_ms": 26.843,
+      "early": 0,
+      "nuisance": 3,
+      "wasted": 19,
+      "user": 524,
+      "base": 515,
+      "misses": 9,
+      "early_base": 0,
+      "noise": 250,
+      "saves": [
+        275,
+        85,
+        118,
+        37
+      ],
+      "native_onset_ms": [
+        102.344,
+        129.312,
+        379.681
+      ],
+      "lead_onset_ms": [
+        67.062,
+        111.375,
+        370.094
+      ],
+      "spoken": {
+        "dry": [
+          125,
+          259
+        ],
+        "echo": [
+          115,
+          256
+        ],
+        "short": [
+          106,
+          185
+        ],
+        "sentences": [
+          26,
+          64
+        ],
+        "other": [
+          108,
+          266
+        ]
+      },
+      "noise_counts": {
+        "far": [
+          0,
+          1,
+          90
+        ],
+        "ambient": [
+          3,
+          69,
+          160
+        ]
+      },
+      "hidden": 48,
+      "depth": 5,
+      "seed": 7701,
+      "optimizer": "adamw",
+      "lr": 0.003,
+      "step": 1300,
+      "moments": 50712,
+      "parameters": 6337,
+      "raw_examples": [
+        6455,
+        194145
+      ],
+      "seconds": 33.881
+    },
+    {
+      "cut": 5.005945682525635,
+      "merit": 16.65243,
+      "advanced": 202,
+      "saved_ms": 21.934,
+      "early": 2,
+      "nuisance": 3,
+      "wasted": 17,
+      "user": 524,
+      "base": 515,
+      "misses": 9,
+      "early_base": 0,
+      "noise": 250,
+      "saves": [
+        313,
+        81,
+        91,
+        30
+      ],
+      "native_onset_ms": [
+        102.344,
+        129.312,
+        379.681
+      ],
+      "lead_onset_ms": [
+        77.344,
+        114.375,
+        377.444
+      ],
+      "spoken": {
+        "dry": [
+          98,
+          259
+        ],
+        "echo": [
+          104,
+          256
+        ],
+        "short": [
+          85,
+          185
+        ],
+        "sentences": [
+          30,
+          64
+        ],
+        "other": [
+          87,
+          266
+        ]
+      },
+      "noise_counts": {
+        "far": [
+          0,
+          1,
+          90
+        ],
+        "ambient": [
+          3,
+          69,
+          160
+        ]
+      },
+      "hidden": 32,
+      "depth": 5,
+      "seed": 7685,
+      "optimizer": "shira",
+      "lr": 0.007,
+      "step": 900,
+      "moments": 9370,
+      "parameters": 4225,
+      "raw_examples": [
+        6455,
+        194145
+      ],
+      "seconds": 41.757
+    },
+    {
+      "cut": 4.133930683135986,
+      "merit": 14.16699,
+      "advanced": 163,
+      "saved_ms": 17.895,
+      "early": 1,
+      "nuisance": 3,
+      "wasted": 12,
+      "user": 524,
+      "base": 515,
+      "misses": 9,
+      "early_base": 0,
+      "noise": 250,
+      "saves": [
+        352,
+        57,
+        87,
+        19
+      ],
+      "native_onset_ms": [
+        102.344,
+        129.312,
+        379.681
+      ],
+      "lead_onset_ms": [
+        82.688,
+        119.312,
+        379.681
+      ],
+      "spoken": {
+        "dry": [
+          92,
+          259
+        ],
+        "echo": [
+          71,
+          256
+        ],
+        "short": [
+          75,
+          185
+        ],
+        "sentences": [
+          20,
+          64
+        ],
+        "other": [
+          68,
+          266
+        ]
+      },
+      "noise_counts": {
+        "far": [
+          1,
+          1,
+          90
+        ],
+        "ambient": [
+          2,
+          69,
+          160
+        ]
+      },
+      "hidden": 16,
+      "depth": 5,
+      "seed": 7669,
+      "optimizer": "adamw",
+      "lr": 0.005,
+      "step": 500,
+      "moments": 16920,
+      "parameters": 2113,
+      "raw_examples": [
+        6455,
+        194145
+      ],
+      "seconds": 44.758
+    }
+  ],
+  "best": 4,
+  "sha256": "1f5541df56516f4a7ec22808bccf220236ee61eeb1ac7a05c483bbe8faafd9c6",
+  "signals": "7ef479a13f1f2a5b6b60438460f9f9475efbbdf6e3477a85adb24e0f6840c687",
+  "dev": {
+    "cut": 4.181371659271477,
+    "merit": 20.93981,
+    "advanced": 240,
+    "saved_ms": 26.843,
+    "early": 0,
+    "nuisance": 3,
+    "wasted": 19,
+    "user": 524,
+    "base": 515,
+    "misses": 9,
+    "early_base": 0,
+    "noise": 250,
+    "saves": [
+      275,
+      85,
+      118,
+      37
+    ],
+    "native_onset_ms": [
+      102.344,
+      129.312,
+      379.681
+    ],
+    "lead_onset_ms": [
+      67.062,
+      111.375,
+      370.094
+    ],
+    "spoken": {
+      "dry": [
+        125,
+        259
+      ],
+      "echo": [
+        115,
+        256
+      ],
+      "short": [
+        106,
+        185
+      ],
+      "sentences": [
+        26,
+        64
+      ],
+      "other": [
+        108,
+        266
+      ]
+    },
+    "noise_counts": {
+      "far": [
+        0,
+        1,
+        90
+      ],
+      "ambient": [
+        3,
+        69,
+        160
+      ]
+    },
+    "hidden": 48,
+    "depth": 5,
+    "seed": 7701,
+    "optimizer": "adamw",
+    "lr": 0.003,
+    "step": 1300,
+    "moments": 50712,
+    "parameters": 6337,
+    "raw_examples": [
+      6455,
+      194145
+    ],
+    "seconds": 33.881
+  }
+}

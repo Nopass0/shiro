@@ -1,0 +1,209 @@
+{
+  "dev": {
+    "native": {
+      "cut": 4.775000095367432,
+      "merit": 17.21165,
+      "advanced": 194,
+      "saved_ms": 20.629,
+      "early": 0,
+      "nuisance": 2,
+      "wasted": 11,
+      "user": 524,
+      "base": 515,
+      "misses": 9,
+      "early_base": 0,
+      "noise": 250,
+      "saves": [
+        321,
+        78,
+        94,
+        22
+      ],
+      "native_onset_ms": [
+        102.344,
+        129.312,
+        379.681
+      ],
+      "lead_onset_ms": [
+        78.781,
+        117.438,
+        370.094
+      ],
+      "spoken": {
+        "dry": [
+          106,
+          259
+        ],
+        "echo": [
+          88,
+          256
+        ],
+        "short": [
+          90,
+          185
+        ],
+        "sentences": [
+          22,
+          64
+        ],
+        "other": [
+          82,
+          266
+        ]
+      },
+      "noise_counts": {
+        "far": [
+          0,
+          1,
+          90
+        ],
+        "ambient": [
+          2,
+          69,
+          160
+        ]
+      }
+    },
+    "conditions": [
+      {
+        "stall_ms": 0,
+        "contacts": 515,
+        "confirmed_earlier": 336,
+        "fast_hits": 194,
+        "extra": 56,
+        "premature": 0,
+        "wasted": 11,
+        "without_speech": 250,
+        "nuisance": 2,
+        "only_new_noise": 2,
+        "combined_noise": 5,
+        "old_noise": 3,
+        "extra_time_ms": 4.9709,
+        "prior_ms": [
+          52.09,
+          95.25,
+          365.47
+        ],
+        "new_ms": [
+          47.31,
+          90.5,
+          365.47
+        ],
+        "merit": 1.5534,
+        "cut": 4.775000095367432
+      },
+      {
+        "stall_ms": 32,
+        "contacts": 515,
+        "confirmed_earlier": 336,
+        "fast_hits": 194,
+        "extra": 151,
+        "premature": 0,
+        "wasted": 11,
+        "without_speech": 250,
+        "nuisance": 2,
+        "only_new_noise": 2,
+        "combined_noise": 5,
+        "old_noise": 3,
+        "extra_time_ms": 13.9184,
+        "prior_ms": [
+          84.09,
+          127.25,
+          397.47
+        ],
+        "new_ms": [
+          69.84,
+          110.25,
+          395.2
+        ],
+        "merit": 10.50097,
+        "cut": 4.775000095367432
+      },
+      {
+        "stall_ms": 64,
+        "contacts": 515,
+        "confirmed_earlier": 336,
+        "fast_hits": 194,
+        "extra": 193,
+        "premature": 0,
+        "wasted": 11,
+        "without_speech": 250,
+        "nuisance": 2,
+        "only_new_noise": 2,
+        "combined_noise": 5,
+        "old_noise": 3,
+        "extra_time_ms": 24.8544,
+        "prior_ms": [
+          116.09,
+          159.25,
+          429.47
+        ],
+        "new_ms": [
+          84.0,
+          133.25,
+          427.2
+        ],
+        "merit": 21.43689,
+        "cut": 4.775000095367432
+      },
+      {
+        "stall_ms": 128,
+        "contacts": 515,
+        "confirmed_earlier": 336,
+        "fast_hits": 194,
+        "extra": 194,
+        "premature": 0,
+        "wasted": 11,
+        "without_speech": 250,
+        "nuisance": 2,
+        "only_new_noise": 2,
+        "combined_noise": 5,
+        "old_noise": 3,
+        "extra_time_ms": 36.101,
+        "prior_ms": [
+          180.09,
+          223.25,
+          493.47
+        ],
+        "new_ms": [
+          91.22,
+          192.19,
+          490.12
+        ],
+        "merit": 32.6835,
+        "cut": 4.775000095367432
+      },
+      {
+        "stall_ms": 256,
+        "contacts": 515,
+        "confirmed_earlier": 336,
+        "fast_hits": 194,
+        "extra": 194,
+        "premature": 0,
+        "wasted": 11,
+        "without_speech": 250,
+        "nuisance": 2,
+        "only_new_noise": 2,
+        "combined_noise": 5,
+        "old_noise": 3,
+        "extra_time_ms": 36.1631,
+        "prior_ms": [
+          308.09,
+          351.25,
+          621.47
+        ],
+        "new_ms": [
+          91.22,
+          313.88,
+          618.12
+        ],
+        "merit": 32.74563,
+        "cut": 4.775000095367432
+      }
+    ]
+  },
+  "mixed_utility": 9.4384,
+  "sha256": "63f5f7a44f7535937cddf7db6f8759b436ef5143833943019a06e5ed4b204820",
+  "threshold": 4.775000095367432,
+  "selection": "at most 2 new, 5 total negative trials, no premature real starts"
+}
