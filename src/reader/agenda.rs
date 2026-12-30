@@ -615,10 +615,8 @@ mod tests {
     use super::*;
     #[test]
     fn draft_voice_belongs_to_one_visible_card_and_one_turn() {
-        let mut r = Reader {
-            open: true,
-            ..Reader::default()
-        };
+        let mut r = Reader::default();
+        r.open = true;
         r.begin_draft_turn(4, 1);
         assert!(!r.take_draft_turn(4, 1));
         r.agenda.card = Some(Draft {
