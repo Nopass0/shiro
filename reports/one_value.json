@@ -1,0 +1,4641 @@
+{
+  "weight": "839d267917c393ea38d136ba5548393c967e9c56d4f5f3a32a1905f48798789f",
+  "dictionary": "4689d98c7daf303de3b87c520dead527cc0cb9570278ba53f4a324a52198ecaa",
+  "graph": "b7e843dee0e656374e778171f9eaf0fbf2cc40c3226da45b903f81d5f17d4c59",
+  "startup_ms": 221.152799,
+  "data_commit": "fe2b554",
+  "chosen": "mlp-ss-153",
+  "threshold": 0.6000000238418579,
+  "train": {
+    "n": 636,
+    "input_sha": "245ce31a6dcd6988ca99c069c00f819b83b3159900b771b7dbdbab2a7c4c94fb",
+    "features_sha": "188705f09d87511f09e1c2b199549b9287400763d1925ddcdaee635a9984c00d",
+    "parsed": 606,
+    "available": 527,
+    "lexicon": 582,
+    "times_ms": [
+      12.768,
+      56.787,
+      204.972,
+      517.686
+    ]
+  },
+  "fits": {
+    "linear-aw-153": {
+      "step": 1200,
+      "loss": 0.3447275459766388,
+      "threshold": 0.5199999809265137,
+      "dev": {
+        "valid": 144,
+        "control": 44,
+        "correct": 102,
+        "error": 2,
+        "miss": 40,
+        "false": 0,
+        "fixed": 22,
+        "spoiled": 0,
+        "utility": 96
+      }
+    },
+    "linear-ss-153": {
+      "step": 1125,
+      "loss": 0.3497699201107025,
+      "threshold": 0.6000000238418579,
+      "dev": {
+        "valid": 144,
+        "control": 44,
+        "correct": 101,
+        "error": 1,
+        "miss": 42,
+        "false": 0,
+        "fixed": 21,
+        "spoiled": 0,
+        "utility": 98
+      }
+    },
+    "mlp-aw-153": {
+      "step": 975,
+      "loss": 0.23480969667434692,
+      "threshold": 0.7200000286102295,
+      "dev": {
+        "valid": 144,
+        "control": 44,
+        "correct": 101,
+        "error": 0,
+        "miss": 43,
+        "false": 0,
+        "fixed": 23,
+        "spoiled": 0,
+        "utility": 101
+      }
+    },
+    "mlp-ss-153": {
+      "step": 975,
+      "loss": 0.24267703294754028,
+      "threshold": 0.6000000238418579,
+      "dev": {
+        "valid": 144,
+        "control": 44,
+        "correct": 107,
+        "error": 1,
+        "miss": 36,
+        "false": 0,
+        "fixed": 26,
+        "spoiled": 0,
+        "utility": 104
+      }
+    },
+    "linear-aw-768": {
+      "step": 1075,
+      "loss": 0.34545373916625977,
+      "threshold": 0.5199999809265137,
+      "dev": {
+        "valid": 144,
+        "control": 44,
+        "correct": 101,
+        "error": 2,
+        "miss": 41,
+        "false": 0,
+        "fixed": 21,
+        "spoiled": 0,
+        "utility": 95
+      }
+    },
+    "linear-ss-768": {
+      "step": 1075,
+      "loss": 0.3403122127056122,
+      "threshold": 0.6800000071525574,
+      "dev": {
+        "valid": 144,
+        "control": 44,
+        "correct": 99,
+        "error": 1,
+        "miss": 44,
+        "false": 0,
+        "fixed": 19,
+        "spoiled": 0,
+        "utility": 96
+      }
+    },
+    "mlp-aw-768": {
+      "step": 850,
+      "loss": 0.24342447519302368,
+      "threshold": 0.7599999904632568,
+      "dev": {
+        "valid": 144,
+        "control": 44,
+        "correct": 105,
+        "error": 1,
+        "miss": 38,
+        "false": 0,
+        "fixed": 25,
+        "spoiled": 0,
+        "utility": 102
+      }
+    },
+    "mlp-ss-768": {
+      "step": 850,
+      "loss": 0.24905294179916382,
+      "threshold": 0.6000000238418579,
+      "dev": {
+        "valid": 144,
+        "control": 44,
+        "correct": 105,
+        "error": 2,
+        "miss": 37,
+        "false": 0,
+        "fixed": 26,
+        "spoiled": 0,
+        "utility": 99
+      }
+    },
+    "linear-aw-903": {
+      "step": 1200,
+      "loss": 0.3473961651325226,
+      "threshold": 0.6399999856948853,
+      "dev": {
+        "valid": 144,
+        "control": 44,
+        "correct": 99,
+        "error": 1,
+        "miss": 44,
+        "false": 0,
+        "fixed": 19,
+        "spoiled": 0,
+        "utility": 96
+      }
+    },
+    "linear-ss-903": {
+      "step": 1200,
+      "loss": 0.34653356671333313,
+      "threshold": 0.6000000238418579,
+      "dev": {
+        "valid": 144,
+        "control": 44,
+        "correct": 101,
+        "error": 1,
+        "miss": 42,
+        "false": 0,
+        "fixed": 21,
+        "spoiled": 0,
+        "utility": 98
+      }
+    },
+    "mlp-aw-903": {
+      "step": 1200,
+      "loss": 0.20013706386089325,
+      "threshold": 0.7200000286102295,
+      "dev": {
+        "valid": 144,
+        "control": 44,
+        "correct": 105,
+        "error": 1,
+        "miss": 38,
+        "false": 0,
+        "fixed": 25,
+        "spoiled": 0,
+        "utility": 102
+      }
+    },
+    "mlp-ss-903": {
+      "step": 1075,
+      "loss": 0.21168260276317596,
+      "threshold": 0.7400000095367432,
+      "dev": {
+        "valid": 144,
+        "control": 44,
+        "correct": 102,
+        "error": 0,
+        "miss": 42,
+        "false": 0,
+        "fixed": 23,
+        "spoiled": 0,
+        "utility": 102
+      }
+    }
+  },
+  "sets": {
+    "dev": {
+      "source": {
+        "n": 188,
+        "input_sha": "982b65ac6ead4099def18f68aa02d2beacf962aaa92972b4b717b4f8ac1b27d3",
+        "features_sha": "cf33ca7724f8f134e509859af12dc7daa1275b3260eb65cde9e9d2ef9fc8c20f",
+        "parsed": 157,
+        "available": 115,
+        "lexicon": 144,
+        "times_ms": [
+          14.59,
+          43.808,
+          68.593,
+          93.948
+        ]
+      },
+      "latency_ms_p50_95_99_max": [
+        12.887,
+        50.814,
+        65.896,
+        107.196
+      ],
+      "by_mode": {
+        "all": {
+          "direct": {
+            "valid": 144,
+            "control": 44,
+            "correct": 81,
+            "error": 59,
+            "miss": 4,
+            "false": 40,
+            "fixed": 0,
+            "spoiled": 0,
+            "utility": -496
+          },
+          "ctc_prior": {
+            "valid": 144,
+            "control": 44,
+            "correct": 111,
+            "error": 28,
+            "miss": 5,
+            "false": 18,
+            "fixed": 30,
+            "spoiled": 0,
+            "utility": -153
+          },
+          "available": 115,
+          "learned": {
+            "valid": 144,
+            "control": 44,
+            "correct": 107,
+            "error": 1,
+            "miss": 36,
+            "false": 0,
+            "fixed": 26,
+            "spoiled": 0,
+            "utility": 104
+          }
+        },
+        "bare": {
+          "direct": {
+            "valid": 48,
+            "control": 0,
+            "correct": 26,
+            "error": 18,
+            "miss": 4,
+            "false": 0,
+            "fixed": 0,
+            "spoiled": 0,
+            "utility": -28
+          },
+          "ctc_prior": {
+            "valid": 48,
+            "control": 0,
+            "correct": 34,
+            "error": 10,
+            "miss": 4,
+            "false": 0,
+            "fixed": 8,
+            "spoiled": 0,
+            "utility": 4
+          },
+          "available": 35,
+          "learned": {
+            "valid": 48,
+            "control": 0,
+            "correct": 32,
+            "error": 0,
+            "miss": 16,
+            "false": 0,
+            "fixed": 6,
+            "spoiled": 0,
+            "utility": 32
+          }
+        },
+        "prefix": {
+          "direct": {
+            "valid": 48,
+            "control": 0,
+            "correct": 33,
+            "error": 15,
+            "miss": 0,
+            "false": 0,
+            "fixed": 0,
+            "spoiled": 0,
+            "utility": -12
+          },
+          "ctc_prior": {
+            "valid": 48,
+            "control": 0,
+            "correct": 39,
+            "error": 8,
+            "miss": 1,
+            "false": 0,
+            "fixed": 6,
+            "spoiled": 0,
+            "utility": 15
+          },
+          "available": 41,
+          "learned": {
+            "valid": 48,
+            "control": 0,
+            "correct": 38,
+            "error": 1,
+            "miss": 9,
+            "false": 0,
+            "fixed": 5,
+            "spoiled": 0,
+            "utility": 35
+          }
+        },
+        "frame": {
+          "direct": {
+            "valid": 48,
+            "control": 0,
+            "correct": 22,
+            "error": 26,
+            "miss": 0,
+            "false": 0,
+            "fixed": 0,
+            "spoiled": 0,
+            "utility": -56
+          },
+          "ctc_prior": {
+            "valid": 48,
+            "control": 0,
+            "correct": 38,
+            "error": 10,
+            "miss": 0,
+            "false": 0,
+            "fixed": 16,
+            "spoiled": 0,
+            "utility": 8
+          },
+          "available": 39,
+          "learned": {
+            "valid": 48,
+            "control": 0,
+            "correct": 37,
+            "error": 0,
+            "miss": 11,
+            "false": 0,
+            "fixed": 15,
+            "spoiled": 0,
+            "utility": 37
+          }
+        }
+      },
+      "by_field": {
+        "имя": {
+          "valid": 72,
+          "control": 22,
+          "correct": 55,
+          "error": 1,
+          "miss": 16,
+          "false": 0,
+          "fixed": 9,
+          "spoiled": 0,
+          "utility": 52
+        },
+        "город": {
+          "valid": 72,
+          "control": 22,
+          "correct": 52,
+          "error": 0,
+          "miss": 20,
+          "false": 0,
+          "fixed": 17,
+          "spoiled": 0,
+          "utility": 52
+        }
+      },
+      "predictions": [
+        [
+          0,
+          "frame",
+          0,
+          0
+        ],
+        [
+          1,
+          "bare",
+          1,
+          1
+        ],
+        [
+          2,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          3,
+          "control",
+          0,
+          0
+        ],
+        [
+          4,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          5,
+          "bare",
+          0,
+          0
+        ],
+        [
+          6,
+          "bare",
+          1,
+          1
+        ],
+        [
+          7,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          8,
+          "bare",
+          1,
+          1
+        ],
+        [
+          9,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          10,
+          "control",
+          0,
+          0
+        ],
+        [
+          11,
+          "frame",
+          1,
+          1
+        ],
+        [
+          12,
+          "bare",
+          0,
+          0
+        ],
+        [
+          13,
+          "bare",
+          1,
+          1
+        ],
+        [
+          14,
+          "frame",
+          1,
+          1
+        ],
+        [
+          15,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          16,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          17,
+          "control",
+          0,
+          0
+        ],
+        [
+          18,
+          "bare",
+          1,
+          1
+        ],
+        [
+          19,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          20,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          21,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          22,
+          "frame",
+          1,
+          1
+        ],
+        [
+          23,
+          "prefix",
+          0,
+          0
+        ],
+        [
+          24,
+          "bare",
+          1,
+          1
+        ],
+        [
+          25,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          26,
+          "frame",
+          0,
+          0
+        ],
+        [
+          27,
+          "frame",
+          0,
+          0
+        ],
+        [
+          28,
+          "bare",
+          1,
+          1
+        ],
+        [
+          29,
+          "control",
+          0,
+          0
+        ],
+        [
+          30,
+          "frame",
+          1,
+          1
+        ],
+        [
+          31,
+          "frame",
+          1,
+          1
+        ],
+        [
+          32,
+          "control",
+          0,
+          0
+        ],
+        [
+          33,
+          "frame",
+          1,
+          1
+        ],
+        [
+          34,
+          "prefix",
+          1,
+          0
+        ],
+        [
+          35,
+          "frame",
+          1,
+          1
+        ],
+        [
+          36,
+          "frame",
+          1,
+          1
+        ],
+        [
+          37,
+          "control",
+          0,
+          0
+        ],
+        [
+          38,
+          "bare",
+          0,
+          0
+        ],
+        [
+          39,
+          "control",
+          0,
+          0
+        ],
+        [
+          40,
+          "frame",
+          0,
+          0
+        ],
+        [
+          41,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          42,
+          "control",
+          0,
+          0
+        ],
+        [
+          43,
+          "frame",
+          1,
+          1
+        ],
+        [
+          44,
+          "bare",
+          1,
+          1
+        ],
+        [
+          45,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          46,
+          "frame",
+          1,
+          1
+        ],
+        [
+          47,
+          "bare",
+          1,
+          1
+        ],
+        [
+          48,
+          "control",
+          0,
+          0
+        ],
+        [
+          49,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          50,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          51,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          52,
+          "bare",
+          0,
+          0
+        ],
+        [
+          53,
+          "control",
+          0,
+          0
+        ],
+        [
+          54,
+          "frame",
+          1,
+          1
+        ],
+        [
+          55,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          56,
+          "frame",
+          1,
+          1
+        ],
+        [
+          57,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          58,
+          "control",
+          0,
+          0
+        ],
+        [
+          59,
+          "control",
+          0,
+          0
+        ],
+        [
+          60,
+          "control",
+          0,
+          0
+        ],
+        [
+          61,
+          "frame",
+          0,
+          0
+        ],
+        [
+          62,
+          "bare",
+          1,
+          1
+        ],
+        [
+          63,
+          "frame",
+          1,
+          1
+        ],
+        [
+          64,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          65,
+          "control",
+          0,
+          0
+        ],
+        [
+          66,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          67,
+          "frame",
+          1,
+          1
+        ],
+        [
+          68,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          69,
+          "frame",
+          1,
+          1
+        ],
+        [
+          70,
+          "bare",
+          0,
+          0
+        ],
+        [
+          71,
+          "bare",
+          1,
+          1
+        ],
+        [
+          72,
+          "frame",
+          1,
+          1
+        ],
+        [
+          73,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          74,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          75,
+          "frame",
+          0,
+          0
+        ],
+        [
+          76,
+          "bare",
+          1,
+          1
+        ],
+        [
+          77,
+          "control",
+          0,
+          0
+        ],
+        [
+          78,
+          "bare",
+          1,
+          1
+        ],
+        [
+          79,
+          "control",
+          0,
+          0
+        ],
+        [
+          80,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          81,
+          "control",
+          0,
+          0
+        ],
+        [
+          82,
+          "bare",
+          1,
+          1
+        ],
+        [
+          83,
+          "prefix",
+          0,
+          0
+        ],
+        [
+          84,
+          "control",
+          0,
+          0
+        ],
+        [
+          85,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          86,
+          "control",
+          0,
+          0
+        ],
+        [
+          87,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          88,
+          "control",
+          0,
+          0
+        ],
+        [
+          89,
+          "bare",
+          0,
+          0
+        ],
+        [
+          90,
+          "frame",
+          1,
+          1
+        ],
+        [
+          91,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          92,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          93,
+          "bare",
+          1,
+          1
+        ],
+        [
+          94,
+          "frame",
+          1,
+          1
+        ],
+        [
+          95,
+          "bare",
+          1,
+          1
+        ],
+        [
+          96,
+          "bare",
+          1,
+          1
+        ],
+        [
+          97,
+          "bare",
+          1,
+          1
+        ],
+        [
+          98,
+          "bare",
+          1,
+          1
+        ],
+        [
+          99,
+          "frame",
+          1,
+          1
+        ],
+        [
+          100,
+          "frame",
+          1,
+          1
+        ],
+        [
+          101,
+          "frame",
+          1,
+          1
+        ],
+        [
+          102,
+          "bare",
+          1,
+          1
+        ],
+        [
+          103,
+          "bare",
+          1,
+          1
+        ],
+        [
+          104,
+          "control",
+          0,
+          0
+        ],
+        [
+          105,
+          "control",
+          0,
+          0
+        ],
+        [
+          106,
+          "control",
+          0,
+          0
+        ],
+        [
+          107,
+          "bare",
+          1,
+          1
+        ],
+        [
+          108,
+          "frame",
+          0,
+          0
+        ],
+        [
+          109,
+          "frame",
+          0,
+          0
+        ],
+        [
+          110,
+          "control",
+          0,
+          0
+        ],
+        [
+          111,
+          "bare",
+          1,
+          1
+        ],
+        [
+          112,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          113,
+          "frame",
+          1,
+          1
+        ],
+        [
+          114,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          115,
+          "bare",
+          1,
+          1
+        ],
+        [
+          116,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          117,
+          "frame",
+          0,
+          0
+        ],
+        [
+          118,
+          "bare",
+          0,
+          0
+        ],
+        [
+          119,
+          "control",
+          0,
+          0
+        ],
+        [
+          120,
+          "bare",
+          1,
+          1
+        ],
+        [
+          121,
+          "control",
+          0,
+          0
+        ],
+        [
+          122,
+          "bare",
+          0,
+          0
+        ],
+        [
+          123,
+          "bare",
+          0,
+          0
+        ],
+        [
+          124,
+          "control",
+          0,
+          0
+        ],
+        [
+          125,
+          "control",
+          0,
+          0
+        ],
+        [
+          126,
+          "frame",
+          1,
+          1
+        ],
+        [
+          127,
+          "bare",
+          0,
+          0
+        ],
+        [
+          128,
+          "control",
+          0,
+          0
+        ],
+        [
+          129,
+          "bare",
+          1,
+          1
+        ],
+        [
+          130,
+          "control",
+          0,
+          0
+        ],
+        [
+          131,
+          "control",
+          0,
+          0
+        ],
+        [
+          132,
+          "control",
+          0,
+          0
+        ],
+        [
+          133,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          134,
+          "control",
+          0,
+          0
+        ],
+        [
+          135,
+          "prefix",
+          0,
+          0
+        ],
+        [
+          136,
+          "bare",
+          0,
+          0
+        ],
+        [
+          137,
+          "bare",
+          0,
+          0
+        ],
+        [
+          138,
+          "prefix",
+          0,
+          0
+        ],
+        [
+          139,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          140,
+          "bare",
+          0,
+          0
+        ],
+        [
+          141,
+          "frame",
+          1,
+          1
+        ],
+        [
+          142,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          143,
+          "frame",
+          1,
+          1
+        ],
+        [
+          144,
+          "frame",
+          1,
+          1
+        ],
+        [
+          145,
+          "prefix",
+          0,
+          0
+        ],
+        [
+          146,
+          "control",
+          0,
+          0
+        ],
+        [
+          147,
+          "control",
+          0,
+          0
+        ],
+        [
+          148,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          149,
+          "bare",
+          1,
+          1
+        ],
+        [
+          150,
+          "prefix",
+          0,
+          0
+        ],
+        [
+          151,
+          "frame",
+          1,
+          1
+        ],
+        [
+          152,
+          "frame",
+          1,
+          1
+        ],
+        [
+          153,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          154,
+          "frame",
+          1,
+          1
+        ],
+        [
+          155,
+          "bare",
+          1,
+          1
+        ],
+        [
+          156,
+          "prefix",
+          0,
+          0
+        ],
+        [
+          157,
+          "bare",
+          1,
+          1
+        ],
+        [
+          158,
+          "control",
+          0,
+          0
+        ],
+        [
+          159,
+          "prefix",
+          0,
+          0
+        ],
+        [
+          160,
+          "bare",
+          0,
+          0
+        ],
+        [
+          161,
+          "bare",
+          1,
+          1
+        ],
+        [
+          162,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          163,
+          "frame",
+          1,
+          1
+        ],
+        [
+          164,
+          "frame",
+          1,
+          1
+        ],
+        [
+          165,
+          "frame",
+          0,
+          0
+        ],
+        [
+          166,
+          "frame",
+          0,
+          0
+        ],
+        [
+          167,
+          "frame",
+          1,
+          1
+        ],
+        [
+          168,
+          "bare",
+          1,
+          1
+        ],
+        [
+          169,
+          "frame",
+          1,
+          1
+        ],
+        [
+          170,
+          "bare",
+          1,
+          1
+        ],
+        [
+          171,
+          "control",
+          0,
+          0
+        ],
+        [
+          172,
+          "control",
+          0,
+          0
+        ],
+        [
+          173,
+          "prefix",
+          0,
+          0
+        ],
+        [
+          174,
+          "frame",
+          1,
+          1
+        ],
+        [
+          175,
+          "bare",
+          0,
+          0
+        ],
+        [
+          176,
+          "frame",
+          1,
+          1
+        ],
+        [
+          177,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          178,
+          "control",
+          0,
+          0
+        ],
+        [
+          179,
+          "frame",
+          1,
+          1
+        ],
+        [
+          180,
+          "control",
+          0,
+          0
+        ],
+        [
+          181,
+          "control",
+          0,
+          0
+        ],
+        [
+          182,
+          "control",
+          0,
+          0
+        ],
+        [
+          183,
+          "frame",
+          1,
+          1
+        ],
+        [
+          184,
+          "control",
+          0,
+          0
+        ],
+        [
+          185,
+          "bare",
+          0,
+          0
+        ],
+        [
+          186,
+          "control",
+          0,
+          0
+        ],
+        [
+          187,
+          "prefix",
+          1,
+          1
+        ]
+      ]
+    },
+    "test": {
+      "source": {
+        "n": 169,
+        "input_sha": "cee29302573b80b6677c5274ffa5cb8d3d24f63057582523c35495fd10afab63",
+        "features_sha": "a29bf67b16e7d6df972a71b577f783489de27bd922a41fbafcc8c01af493419b",
+        "parsed": 154,
+        "available": 128,
+        "lexicon": 147,
+        "times_ms": [
+          12.847,
+          46.639,
+          80.49,
+          87.455
+        ]
+      },
+      "latency_ms_p50_95_99_max": [
+        14.563,
+        54.35,
+        162.139,
+        175.94
+      ],
+      "by_mode": {
+        "all": {
+          "direct": {
+            "valid": 147,
+            "control": 22,
+            "correct": 89,
+            "error": 54,
+            "miss": 4,
+            "false": 22,
+            "fixed": 0,
+            "spoiled": 0,
+            "utility": -293
+          },
+          "ctc_prior": {
+            "valid": 147,
+            "control": 22,
+            "correct": 122,
+            "error": 20,
+            "miss": 5,
+            "false": 12,
+            "fixed": 34,
+            "spoiled": 1,
+            "utility": -58
+          },
+          "available": 128,
+          "learned": {
+            "valid": 147,
+            "control": 22,
+            "correct": 116,
+            "error": 5,
+            "miss": 26,
+            "false": 0,
+            "fixed": 28,
+            "spoiled": 0,
+            "utility": 101
+          }
+        },
+        "bare": {
+          "direct": {
+            "valid": 49,
+            "control": 0,
+            "correct": 30,
+            "error": 16,
+            "miss": 3,
+            "false": 0,
+            "fixed": 0,
+            "spoiled": 0,
+            "utility": -18
+          },
+          "ctc_prior": {
+            "valid": 49,
+            "control": 0,
+            "correct": 38,
+            "error": 8,
+            "miss": 3,
+            "false": 0,
+            "fixed": 8,
+            "spoiled": 0,
+            "utility": 14
+          },
+          "available": 42,
+          "learned": {
+            "valid": 49,
+            "control": 0,
+            "correct": 35,
+            "error": 4,
+            "miss": 10,
+            "false": 0,
+            "fixed": 5,
+            "spoiled": 0,
+            "utility": 23
+          }
+        },
+        "prefix": {
+          "direct": {
+            "valid": 49,
+            "control": 0,
+            "correct": 34,
+            "error": 15,
+            "miss": 0,
+            "false": 0,
+            "fixed": 0,
+            "spoiled": 0,
+            "utility": -11
+          },
+          "ctc_prior": {
+            "valid": 49,
+            "control": 0,
+            "correct": 46,
+            "error": 3,
+            "miss": 0,
+            "false": 0,
+            "fixed": 12,
+            "spoiled": 0,
+            "utility": 37
+          },
+          "available": 47,
+          "learned": {
+            "valid": 49,
+            "control": 0,
+            "correct": 46,
+            "error": 1,
+            "miss": 2,
+            "false": 0,
+            "fixed": 12,
+            "spoiled": 0,
+            "utility": 43
+          }
+        },
+        "frame": {
+          "direct": {
+            "valid": 49,
+            "control": 0,
+            "correct": 25,
+            "error": 23,
+            "miss": 1,
+            "false": 0,
+            "fixed": 0,
+            "spoiled": 0,
+            "utility": -44
+          },
+          "ctc_prior": {
+            "valid": 49,
+            "control": 0,
+            "correct": 38,
+            "error": 9,
+            "miss": 2,
+            "false": 0,
+            "fixed": 14,
+            "spoiled": 1,
+            "utility": 11
+          },
+          "available": 39,
+          "learned": {
+            "valid": 49,
+            "control": 0,
+            "correct": 35,
+            "error": 0,
+            "miss": 14,
+            "false": 0,
+            "fixed": 11,
+            "spoiled": 0,
+            "utility": 35
+          }
+        }
+      },
+      "by_field": {
+        "имя": {
+          "valid": 78,
+          "control": 11,
+          "correct": 61,
+          "error": 4,
+          "miss": 13,
+          "false": 0,
+          "fixed": 10,
+          "spoiled": 0,
+          "utility": 49
+        },
+        "город": {
+          "valid": 69,
+          "control": 11,
+          "correct": 55,
+          "error": 1,
+          "miss": 13,
+          "false": 0,
+          "fixed": 18,
+          "spoiled": 0,
+          "utility": 52
+        }
+      },
+      "predictions": [
+        [
+          0,
+          "control",
+          0,
+          0
+        ],
+        [
+          1,
+          "control",
+          0,
+          0
+        ],
+        [
+          2,
+          "bare",
+          0,
+          0
+        ],
+        [
+          3,
+          "control",
+          0,
+          0
+        ],
+        [
+          4,
+          "bare",
+          0,
+          0
+        ],
+        [
+          5,
+          "frame",
+          1,
+          1
+        ],
+        [
+          6,
+          "frame",
+          0,
+          0
+        ],
+        [
+          7,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          8,
+          "bare",
+          0,
+          0
+        ],
+        [
+          9,
+          "frame",
+          1,
+          1
+        ],
+        [
+          10,
+          "frame",
+          1,
+          1
+        ],
+        [
+          11,
+          "bare",
+          1,
+          1
+        ],
+        [
+          12,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          13,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          14,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          15,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          16,
+          "frame",
+          1,
+          1
+        ],
+        [
+          17,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          18,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          19,
+          "bare",
+          1,
+          1
+        ],
+        [
+          20,
+          "control",
+          0,
+          0
+        ],
+        [
+          21,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          22,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          23,
+          "bare",
+          1,
+          1
+        ],
+        [
+          24,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          25,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          26,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          27,
+          "frame",
+          1,
+          1
+        ],
+        [
+          28,
+          "control",
+          0,
+          0
+        ],
+        [
+          29,
+          "frame",
+          1,
+          1
+        ],
+        [
+          30,
+          "frame",
+          1,
+          1
+        ],
+        [
+          31,
+          "control",
+          0,
+          0
+        ],
+        [
+          32,
+          "frame",
+          0,
+          0
+        ],
+        [
+          33,
+          "bare",
+          1,
+          1
+        ],
+        [
+          34,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          35,
+          "bare",
+          1,
+          1
+        ],
+        [
+          36,
+          "bare",
+          1,
+          0
+        ],
+        [
+          37,
+          "frame",
+          0,
+          0
+        ],
+        [
+          38,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          39,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          40,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          41,
+          "frame",
+          1,
+          1
+        ],
+        [
+          42,
+          "control",
+          0,
+          0
+        ],
+        [
+          43,
+          "bare",
+          1,
+          1
+        ],
+        [
+          44,
+          "frame",
+          0,
+          0
+        ],
+        [
+          45,
+          "control",
+          0,
+          0
+        ],
+        [
+          46,
+          "bare",
+          0,
+          0
+        ],
+        [
+          47,
+          "frame",
+          0,
+          0
+        ],
+        [
+          48,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          49,
+          "bare",
+          1,
+          1
+        ],
+        [
+          50,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          51,
+          "bare",
+          1,
+          1
+        ],
+        [
+          52,
+          "frame",
+          1,
+          1
+        ],
+        [
+          53,
+          "bare",
+          1,
+          1
+        ],
+        [
+          54,
+          "control",
+          0,
+          0
+        ],
+        [
+          55,
+          "frame",
+          1,
+          1
+        ],
+        [
+          56,
+          "bare",
+          1,
+          1
+        ],
+        [
+          57,
+          "frame",
+          1,
+          1
+        ],
+        [
+          58,
+          "frame",
+          1,
+          1
+        ],
+        [
+          59,
+          "bare",
+          1,
+          1
+        ],
+        [
+          60,
+          "frame",
+          1,
+          1
+        ],
+        [
+          61,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          62,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          63,
+          "frame",
+          0,
+          0
+        ],
+        [
+          64,
+          "frame",
+          1,
+          1
+        ],
+        [
+          65,
+          "bare",
+          1,
+          1
+        ],
+        [
+          66,
+          "bare",
+          1,
+          1
+        ],
+        [
+          67,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          68,
+          "bare",
+          0,
+          0
+        ],
+        [
+          69,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          70,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          71,
+          "bare",
+          0,
+          0
+        ],
+        [
+          72,
+          "bare",
+          1,
+          1
+        ],
+        [
+          73,
+          "bare",
+          1,
+          1
+        ],
+        [
+          74,
+          "frame",
+          1,
+          1
+        ],
+        [
+          75,
+          "bare",
+          1,
+          1
+        ],
+        [
+          76,
+          "frame",
+          1,
+          1
+        ],
+        [
+          77,
+          "bare",
+          1,
+          0
+        ],
+        [
+          78,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          79,
+          "bare",
+          1,
+          0
+        ],
+        [
+          80,
+          "bare",
+          1,
+          1
+        ],
+        [
+          81,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          82,
+          "frame",
+          0,
+          0
+        ],
+        [
+          83,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          84,
+          "control",
+          0,
+          0
+        ],
+        [
+          85,
+          "frame",
+          1,
+          1
+        ],
+        [
+          86,
+          "frame",
+          0,
+          0
+        ],
+        [
+          87,
+          "control",
+          0,
+          0
+        ],
+        [
+          88,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          89,
+          "control",
+          0,
+          0
+        ],
+        [
+          90,
+          "bare",
+          0,
+          0
+        ],
+        [
+          91,
+          "frame",
+          1,
+          1
+        ],
+        [
+          92,
+          "bare",
+          1,
+          1
+        ],
+        [
+          93,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          94,
+          "bare",
+          1,
+          1
+        ],
+        [
+          95,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          96,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          97,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          98,
+          "control",
+          0,
+          0
+        ],
+        [
+          99,
+          "bare",
+          1,
+          1
+        ],
+        [
+          100,
+          "bare",
+          1,
+          1
+        ],
+        [
+          101,
+          "bare",
+          1,
+          1
+        ],
+        [
+          102,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          103,
+          "bare",
+          1,
+          0
+        ],
+        [
+          104,
+          "bare",
+          1,
+          1
+        ],
+        [
+          105,
+          "frame",
+          1,
+          1
+        ],
+        [
+          106,
+          "frame",
+          1,
+          1
+        ],
+        [
+          107,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          108,
+          "control",
+          0,
+          0
+        ],
+        [
+          109,
+          "bare",
+          1,
+          1
+        ],
+        [
+          110,
+          "frame",
+          1,
+          1
+        ],
+        [
+          111,
+          "bare",
+          1,
+          1
+        ],
+        [
+          112,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          113,
+          "control",
+          0,
+          0
+        ],
+        [
+          114,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          115,
+          "bare",
+          1,
+          1
+        ],
+        [
+          116,
+          "control",
+          0,
+          0
+        ],
+        [
+          117,
+          "frame",
+          1,
+          1
+        ],
+        [
+          118,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          119,
+          "frame",
+          1,
+          1
+        ],
+        [
+          120,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          121,
+          "frame",
+          1,
+          1
+        ],
+        [
+          122,
+          "frame",
+          1,
+          1
+        ],
+        [
+          123,
+          "frame",
+          1,
+          1
+        ],
+        [
+          124,
+          "bare",
+          1,
+          1
+        ],
+        [
+          125,
+          "frame",
+          1,
+          1
+        ],
+        [
+          126,
+          "bare",
+          0,
+          0
+        ],
+        [
+          127,
+          "frame",
+          1,
+          1
+        ],
+        [
+          128,
+          "frame",
+          1,
+          1
+        ],
+        [
+          129,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          130,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          131,
+          "control",
+          0,
+          0
+        ],
+        [
+          132,
+          "frame",
+          0,
+          0
+        ],
+        [
+          133,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          134,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          135,
+          "prefix",
+          0,
+          0
+        ],
+        [
+          136,
+          "bare",
+          1,
+          1
+        ],
+        [
+          137,
+          "frame",
+          1,
+          1
+        ],
+        [
+          138,
+          "prefix",
+          1,
+          0
+        ],
+        [
+          139,
+          "bare",
+          1,
+          1
+        ],
+        [
+          140,
+          "control",
+          0,
+          0
+        ],
+        [
+          141,
+          "control",
+          0,
+          0
+        ],
+        [
+          142,
+          "bare",
+          1,
+          1
+        ],
+        [
+          143,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          144,
+          "prefix",
+          0,
+          0
+        ],
+        [
+          145,
+          "frame",
+          1,
+          1
+        ],
+        [
+          146,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          147,
+          "bare",
+          0,
+          0
+        ],
+        [
+          148,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          149,
+          "control",
+          0,
+          0
+        ],
+        [
+          150,
+          "frame",
+          1,
+          1
+        ],
+        [
+          151,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          152,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          153,
+          "control",
+          0,
+          0
+        ],
+        [
+          154,
+          "frame",
+          0,
+          0
+        ],
+        [
+          155,
+          "bare",
+          1,
+          1
+        ],
+        [
+          156,
+          "frame",
+          0,
+          0
+        ],
+        [
+          157,
+          "bare",
+          1,
+          1
+        ],
+        [
+          158,
+          "frame",
+          1,
+          1
+        ],
+        [
+          159,
+          "bare",
+          0,
+          0
+        ],
+        [
+          160,
+          "bare",
+          1,
+          1
+        ],
+        [
+          161,
+          "frame",
+          0,
+          0
+        ],
+        [
+          162,
+          "frame",
+          0,
+          0
+        ],
+        [
+          163,
+          "control",
+          0,
+          0
+        ],
+        [
+          164,
+          "frame",
+          0,
+          0
+        ],
+        [
+          165,
+          "bare",
+          1,
+          1
+        ],
+        [
+          166,
+          "frame",
+          1,
+          1
+        ],
+        [
+          167,
+          "bare",
+          1,
+          1
+        ],
+        [
+          168,
+          "frame",
+          1,
+          1
+        ]
+      ]
+    },
+    "fresh": {
+      "source": {
+        "n": 283,
+        "input_sha": "7055cead09defac899b4376cdfe05a4078446c841642398cba6cf59160af5a8b",
+        "features_sha": "67aaf82fbb84060f03b92599aad20bab2099fc33922c258f9aac1debd2f0c9fc",
+        "parsed": 270,
+        "available": 222,
+        "lexicon": 261,
+        "times_ms": [
+          13.712,
+          46.102,
+          86.142,
+          180.097
+        ]
+      },
+      "latency_ms_p50_95_99_max": [
+        27.331,
+        132.2,
+        216.862,
+        357.136
+      ],
+      "by_mode": {
+        "all": {
+          "direct": {
+            "valid": 261,
+            "control": 22,
+            "correct": 139,
+            "error": 122,
+            "miss": 0,
+            "false": 20,
+            "fixed": 0,
+            "spoiled": 0,
+            "utility": -427
+          },
+          "ctc_prior": {
+            "valid": 261,
+            "control": 22,
+            "correct": 202,
+            "error": 54,
+            "miss": 5,
+            "false": 14,
+            "fixed": 63,
+            "spoiled": 0,
+            "utility": -100
+          },
+          "available": 222,
+          "learned": {
+            "valid": 261,
+            "control": 22,
+            "correct": 186,
+            "error": 13,
+            "miss": 62,
+            "false": 0,
+            "fixed": 48,
+            "spoiled": 0,
+            "utility": 147
+          }
+        },
+        "bare": {
+          "direct": {
+            "valid": 87,
+            "control": 0,
+            "correct": 55,
+            "error": 32,
+            "miss": 0,
+            "false": 0,
+            "fixed": 0,
+            "spoiled": 0,
+            "utility": -41
+          },
+          "ctc_prior": {
+            "valid": 87,
+            "control": 0,
+            "correct": 66,
+            "error": 21,
+            "miss": 0,
+            "false": 0,
+            "fixed": 11,
+            "spoiled": 0,
+            "utility": 3
+          },
+          "available": 73,
+          "learned": {
+            "valid": 87,
+            "control": 0,
+            "correct": 62,
+            "error": 2,
+            "miss": 23,
+            "false": 0,
+            "fixed": 8,
+            "spoiled": 0,
+            "utility": 56
+          }
+        },
+        "prefix": {
+          "direct": {
+            "valid": 87,
+            "control": 0,
+            "correct": 44,
+            "error": 43,
+            "miss": 0,
+            "false": 0,
+            "fixed": 0,
+            "spoiled": 0,
+            "utility": -85
+          },
+          "ctc_prior": {
+            "valid": 87,
+            "control": 0,
+            "correct": 75,
+            "error": 8,
+            "miss": 4,
+            "false": 0,
+            "fixed": 31,
+            "spoiled": 0,
+            "utility": 51
+          },
+          "available": 80,
+          "learned": {
+            "valid": 87,
+            "control": 0,
+            "correct": 70,
+            "error": 3,
+            "miss": 14,
+            "false": 0,
+            "fixed": 26,
+            "spoiled": 0,
+            "utility": 61
+          }
+        },
+        "frame": {
+          "direct": {
+            "valid": 87,
+            "control": 0,
+            "correct": 40,
+            "error": 47,
+            "miss": 0,
+            "false": 0,
+            "fixed": 0,
+            "spoiled": 0,
+            "utility": -101
+          },
+          "ctc_prior": {
+            "valid": 87,
+            "control": 0,
+            "correct": 61,
+            "error": 25,
+            "miss": 1,
+            "false": 0,
+            "fixed": 21,
+            "spoiled": 0,
+            "utility": -14
+          },
+          "available": 69,
+          "learned": {
+            "valid": 87,
+            "control": 0,
+            "correct": 54,
+            "error": 8,
+            "miss": 25,
+            "false": 0,
+            "fixed": 14,
+            "spoiled": 0,
+            "utility": 30
+          }
+        }
+      },
+      "by_field": {
+        "имя": {
+          "valid": 132,
+          "control": 11,
+          "correct": 94,
+          "error": 10,
+          "miss": 28,
+          "false": 0,
+          "fixed": 18,
+          "spoiled": 0,
+          "utility": 64
+        },
+        "город": {
+          "valid": 129,
+          "control": 11,
+          "correct": 92,
+          "error": 3,
+          "miss": 34,
+          "false": 0,
+          "fixed": 30,
+          "spoiled": 0,
+          "utility": 83
+        }
+      },
+      "predictions": [
+        [
+          0,
+          "frame",
+          1,
+          0
+        ],
+        [
+          1,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          2,
+          "bare",
+          1,
+          1
+        ],
+        [
+          3,
+          "frame",
+          1,
+          1
+        ],
+        [
+          4,
+          "bare",
+          1,
+          1
+        ],
+        [
+          5,
+          "frame",
+          0,
+          0
+        ],
+        [
+          6,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          7,
+          "bare",
+          1,
+          1
+        ],
+        [
+          8,
+          "frame",
+          1,
+          1
+        ],
+        [
+          9,
+          "control",
+          0,
+          0
+        ],
+        [
+          10,
+          "frame",
+          1,
+          1
+        ],
+        [
+          11,
+          "frame",
+          1,
+          1
+        ],
+        [
+          12,
+          "bare",
+          0,
+          0
+        ],
+        [
+          13,
+          "frame",
+          1,
+          1
+        ],
+        [
+          14,
+          "bare",
+          1,
+          1
+        ],
+        [
+          15,
+          "bare",
+          1,
+          1
+        ],
+        [
+          16,
+          "bare",
+          1,
+          1
+        ],
+        [
+          17,
+          "bare",
+          1,
+          1
+        ],
+        [
+          18,
+          "frame",
+          1,
+          0
+        ],
+        [
+          19,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          20,
+          "bare",
+          1,
+          1
+        ],
+        [
+          21,
+          "control",
+          0,
+          0
+        ],
+        [
+          22,
+          "bare",
+          1,
+          1
+        ],
+        [
+          23,
+          "bare",
+          0,
+          0
+        ],
+        [
+          24,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          25,
+          "frame",
+          0,
+          0
+        ],
+        [
+          26,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          27,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          28,
+          "bare",
+          0,
+          0
+        ],
+        [
+          29,
+          "frame",
+          1,
+          1
+        ],
+        [
+          30,
+          "frame",
+          0,
+          0
+        ],
+        [
+          31,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          32,
+          "frame",
+          1,
+          1
+        ],
+        [
+          33,
+          "frame",
+          0,
+          0
+        ],
+        [
+          34,
+          "frame",
+          0,
+          0
+        ],
+        [
+          35,
+          "bare",
+          1,
+          1
+        ],
+        [
+          36,
+          "frame",
+          1,
+          1
+        ],
+        [
+          37,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          38,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          39,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          40,
+          "bare",
+          1,
+          1
+        ],
+        [
+          41,
+          "frame",
+          0,
+          0
+        ],
+        [
+          42,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          43,
+          "bare",
+          0,
+          0
+        ],
+        [
+          44,
+          "frame",
+          0,
+          0
+        ],
+        [
+          45,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          46,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          47,
+          "frame",
+          0,
+          0
+        ],
+        [
+          48,
+          "frame",
+          1,
+          1
+        ],
+        [
+          49,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          50,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          51,
+          "bare",
+          1,
+          1
+        ],
+        [
+          52,
+          "prefix",
+          1,
+          0
+        ],
+        [
+          53,
+          "bare",
+          1,
+          1
+        ],
+        [
+          54,
+          "frame",
+          1,
+          1
+        ],
+        [
+          55,
+          "prefix",
+          0,
+          0
+        ],
+        [
+          56,
+          "frame",
+          1,
+          1
+        ],
+        [
+          57,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          58,
+          "frame",
+          1,
+          1
+        ],
+        [
+          59,
+          "frame",
+          1,
+          1
+        ],
+        [
+          60,
+          "prefix",
+          0,
+          0
+        ],
+        [
+          61,
+          "frame",
+          0,
+          0
+        ],
+        [
+          62,
+          "prefix",
+          0,
+          0
+        ],
+        [
+          63,
+          "bare",
+          1,
+          1
+        ],
+        [
+          64,
+          "bare",
+          1,
+          1
+        ],
+        [
+          65,
+          "control",
+          0,
+          0
+        ],
+        [
+          66,
+          "control",
+          0,
+          0
+        ],
+        [
+          67,
+          "frame",
+          0,
+          0
+        ],
+        [
+          68,
+          "bare",
+          1,
+          1
+        ],
+        [
+          69,
+          "control",
+          0,
+          0
+        ],
+        [
+          70,
+          "bare",
+          1,
+          1
+        ],
+        [
+          71,
+          "bare",
+          0,
+          0
+        ],
+        [
+          72,
+          "control",
+          0,
+          0
+        ],
+        [
+          73,
+          "control",
+          0,
+          0
+        ],
+        [
+          74,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          75,
+          "frame",
+          0,
+          0
+        ],
+        [
+          76,
+          "bare",
+          0,
+          0
+        ],
+        [
+          77,
+          "frame",
+          1,
+          1
+        ],
+        [
+          78,
+          "frame",
+          1,
+          1
+        ],
+        [
+          79,
+          "frame",
+          1,
+          1
+        ],
+        [
+          80,
+          "prefix",
+          0,
+          0
+        ],
+        [
+          81,
+          "bare",
+          0,
+          0
+        ],
+        [
+          82,
+          "bare",
+          0,
+          0
+        ],
+        [
+          83,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          84,
+          "frame",
+          1,
+          1
+        ],
+        [
+          85,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          86,
+          "frame",
+          1,
+          0
+        ],
+        [
+          87,
+          "bare",
+          1,
+          1
+        ],
+        [
+          88,
+          "bare",
+          1,
+          1
+        ],
+        [
+          89,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          90,
+          "frame",
+          0,
+          0
+        ],
+        [
+          91,
+          "frame",
+          1,
+          1
+        ],
+        [
+          92,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          93,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          94,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          95,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          96,
+          "frame",
+          1,
+          1
+        ],
+        [
+          97,
+          "frame",
+          1,
+          1
+        ],
+        [
+          98,
+          "bare",
+          0,
+          0
+        ],
+        [
+          99,
+          "frame",
+          0,
+          0
+        ],
+        [
+          100,
+          "frame",
+          1,
+          1
+        ],
+        [
+          101,
+          "bare",
+          0,
+          0
+        ],
+        [
+          102,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          103,
+          "frame",
+          1,
+          1
+        ],
+        [
+          104,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          105,
+          "frame",
+          1,
+          1
+        ],
+        [
+          106,
+          "control",
+          0,
+          0
+        ],
+        [
+          107,
+          "prefix",
+          0,
+          0
+        ],
+        [
+          108,
+          "bare",
+          0,
+          0
+        ],
+        [
+          109,
+          "bare",
+          1,
+          1
+        ],
+        [
+          110,
+          "bare",
+          1,
+          1
+        ],
+        [
+          111,
+          "bare",
+          1,
+          1
+        ],
+        [
+          112,
+          "frame",
+          1,
+          1
+        ],
+        [
+          113,
+          "prefix",
+          0,
+          0
+        ],
+        [
+          114,
+          "frame",
+          1,
+          1
+        ],
+        [
+          115,
+          "frame",
+          0,
+          0
+        ],
+        [
+          116,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          117,
+          "frame",
+          1,
+          0
+        ],
+        [
+          118,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          119,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          120,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          121,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          122,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          123,
+          "control",
+          0,
+          0
+        ],
+        [
+          124,
+          "bare",
+          0,
+          0
+        ],
+        [
+          125,
+          "frame",
+          1,
+          1
+        ],
+        [
+          126,
+          "bare",
+          1,
+          1
+        ],
+        [
+          127,
+          "bare",
+          0,
+          0
+        ],
+        [
+          128,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          129,
+          "frame",
+          1,
+          0
+        ],
+        [
+          130,
+          "frame",
+          0,
+          0
+        ],
+        [
+          131,
+          "frame",
+          0,
+          0
+        ],
+        [
+          132,
+          "frame",
+          1,
+          1
+        ],
+        [
+          133,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          134,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          135,
+          "bare",
+          1,
+          1
+        ],
+        [
+          136,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          137,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          138,
+          "bare",
+          1,
+          1
+        ],
+        [
+          139,
+          "bare",
+          1,
+          1
+        ],
+        [
+          140,
+          "bare",
+          1,
+          1
+        ],
+        [
+          141,
+          "frame",
+          1,
+          1
+        ],
+        [
+          142,
+          "frame",
+          1,
+          1
+        ],
+        [
+          143,
+          "frame",
+          1,
+          1
+        ],
+        [
+          144,
+          "bare",
+          1,
+          1
+        ],
+        [
+          145,
+          "frame",
+          1,
+          1
+        ],
+        [
+          146,
+          "bare",
+          1,
+          0
+        ],
+        [
+          147,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          148,
+          "frame",
+          1,
+          0
+        ],
+        [
+          149,
+          "control",
+          0,
+          0
+        ],
+        [
+          150,
+          "bare",
+          1,
+          1
+        ],
+        [
+          151,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          152,
+          "prefix",
+          0,
+          0
+        ],
+        [
+          153,
+          "bare",
+          1,
+          1
+        ],
+        [
+          154,
+          "frame",
+          1,
+          1
+        ],
+        [
+          155,
+          "control",
+          0,
+          0
+        ],
+        [
+          156,
+          "control",
+          0,
+          0
+        ],
+        [
+          157,
+          "frame",
+          1,
+          1
+        ],
+        [
+          158,
+          "bare",
+          1,
+          1
+        ],
+        [
+          159,
+          "bare",
+          1,
+          1
+        ],
+        [
+          160,
+          "bare",
+          1,
+          1
+        ],
+        [
+          161,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          162,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          163,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          164,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          165,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          166,
+          "frame",
+          1,
+          1
+        ],
+        [
+          167,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          168,
+          "frame",
+          1,
+          1
+        ],
+        [
+          169,
+          "prefix",
+          0,
+          0
+        ],
+        [
+          170,
+          "bare",
+          1,
+          1
+        ],
+        [
+          171,
+          "bare",
+          1,
+          1
+        ],
+        [
+          172,
+          "frame",
+          0,
+          0
+        ],
+        [
+          173,
+          "frame",
+          1,
+          1
+        ],
+        [
+          174,
+          "bare",
+          1,
+          1
+        ],
+        [
+          175,
+          "control",
+          0,
+          0
+        ],
+        [
+          176,
+          "frame",
+          1,
+          1
+        ],
+        [
+          177,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          178,
+          "prefix",
+          0,
+          0
+        ],
+        [
+          179,
+          "bare",
+          1,
+          1
+        ],
+        [
+          180,
+          "frame",
+          1,
+          1
+        ],
+        [
+          181,
+          "prefix",
+          0,
+          0
+        ],
+        [
+          182,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          183,
+          "frame",
+          0,
+          0
+        ],
+        [
+          184,
+          "prefix",
+          0,
+          0
+        ],
+        [
+          185,
+          "bare",
+          1,
+          1
+        ],
+        [
+          186,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          187,
+          "bare",
+          1,
+          1
+        ],
+        [
+          188,
+          "frame",
+          1,
+          1
+        ],
+        [
+          189,
+          "frame",
+          0,
+          0
+        ],
+        [
+          190,
+          "frame",
+          1,
+          1
+        ],
+        [
+          191,
+          "control",
+          0,
+          0
+        ],
+        [
+          192,
+          "bare",
+          0,
+          0
+        ],
+        [
+          193,
+          "bare",
+          1,
+          0
+        ],
+        [
+          194,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          195,
+          "bare",
+          0,
+          0
+        ],
+        [
+          196,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          197,
+          "control",
+          0,
+          0
+        ],
+        [
+          198,
+          "bare",
+          1,
+          1
+        ],
+        [
+          199,
+          "frame",
+          1,
+          1
+        ],
+        [
+          200,
+          "bare",
+          1,
+          1
+        ],
+        [
+          201,
+          "frame",
+          1,
+          1
+        ],
+        [
+          202,
+          "bare",
+          0,
+          0
+        ],
+        [
+          203,
+          "bare",
+          0,
+          0
+        ],
+        [
+          204,
+          "bare",
+          1,
+          1
+        ],
+        [
+          205,
+          "bare",
+          0,
+          0
+        ],
+        [
+          206,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          207,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          208,
+          "bare",
+          1,
+          1
+        ],
+        [
+          209,
+          "prefix",
+          1,
+          0
+        ],
+        [
+          210,
+          "bare",
+          1,
+          1
+        ],
+        [
+          211,
+          "control",
+          0,
+          0
+        ],
+        [
+          212,
+          "bare",
+          1,
+          1
+        ],
+        [
+          213,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          214,
+          "prefix",
+          0,
+          0
+        ],
+        [
+          215,
+          "bare",
+          1,
+          1
+        ],
+        [
+          216,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          217,
+          "prefix",
+          0,
+          0
+        ],
+        [
+          218,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          219,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          220,
+          "frame",
+          0,
+          0
+        ],
+        [
+          221,
+          "bare",
+          1,
+          1
+        ],
+        [
+          222,
+          "bare",
+          0,
+          0
+        ],
+        [
+          223,
+          "bare",
+          1,
+          1
+        ],
+        [
+          224,
+          "frame",
+          0,
+          0
+        ],
+        [
+          225,
+          "bare",
+          1,
+          1
+        ],
+        [
+          226,
+          "control",
+          0,
+          0
+        ],
+        [
+          227,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          228,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          229,
+          "bare",
+          1,
+          1
+        ],
+        [
+          230,
+          "bare",
+          1,
+          1
+        ],
+        [
+          231,
+          "bare",
+          1,
+          1
+        ],
+        [
+          232,
+          "bare",
+          1,
+          1
+        ],
+        [
+          233,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          234,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          235,
+          "control",
+          0,
+          0
+        ],
+        [
+          236,
+          "bare",
+          1,
+          1
+        ],
+        [
+          237,
+          "frame",
+          1,
+          1
+        ],
+        [
+          238,
+          "frame",
+          1,
+          1
+        ],
+        [
+          239,
+          "bare",
+          1,
+          1
+        ],
+        [
+          240,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          241,
+          "bare",
+          0,
+          0
+        ],
+        [
+          242,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          243,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          244,
+          "frame",
+          1,
+          1
+        ],
+        [
+          245,
+          "prefix",
+          0,
+          0
+        ],
+        [
+          246,
+          "bare",
+          1,
+          1
+        ],
+        [
+          247,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          248,
+          "frame",
+          0,
+          0
+        ],
+        [
+          249,
+          "control",
+          0,
+          0
+        ],
+        [
+          250,
+          "frame",
+          1,
+          1
+        ],
+        [
+          251,
+          "bare",
+          0,
+          0
+        ],
+        [
+          252,
+          "bare",
+          1,
+          1
+        ],
+        [
+          253,
+          "frame",
+          1,
+          1
+        ],
+        [
+          254,
+          "bare",
+          1,
+          1
+        ],
+        [
+          255,
+          "frame",
+          1,
+          1
+        ],
+        [
+          256,
+          "bare",
+          1,
+          1
+        ],
+        [
+          257,
+          "frame",
+          0,
+          0
+        ],
+        [
+          258,
+          "frame",
+          0,
+          0
+        ],
+        [
+          259,
+          "frame",
+          1,
+          0
+        ],
+        [
+          260,
+          "frame",
+          1,
+          1
+        ],
+        [
+          261,
+          "frame",
+          1,
+          1
+        ],
+        [
+          262,
+          "frame",
+          1,
+          0
+        ],
+        [
+          263,
+          "bare",
+          0,
+          0
+        ],
+        [
+          264,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          265,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          266,
+          "frame",
+          1,
+          1
+        ],
+        [
+          267,
+          "frame",
+          1,
+          1
+        ],
+        [
+          268,
+          "bare",
+          1,
+          1
+        ],
+        [
+          269,
+          "prefix",
+          1,
+          0
+        ],
+        [
+          270,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          271,
+          "control",
+          0,
+          0
+        ],
+        [
+          272,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          273,
+          "bare",
+          1,
+          1
+        ],
+        [
+          274,
+          "prefix",
+          1,
+          1
+        ],
+        [
+          275,
+          "frame",
+          1,
+          1
+        ],
+        [
+          276,
+          "control",
+          0,
+          0
+        ],
+        [
+          277,
+          "bare",
+          1,
+          1
+        ],
+        [
+          278,
+          "control",
+          0,
+          0
+        ],
+        [
+          279,
+          "frame",
+          0,
+          0
+        ],
+        [
+          280,
+          "bare",
+          0,
+          0
+        ],
+        [
+          281,
+          "frame",
+          1,
+          1
+        ],
+        [
+          282,
+          "prefix",
+          1,
+          1
+        ]
+      ]
+    }
+  }
+}

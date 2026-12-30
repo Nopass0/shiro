@@ -212,12 +212,13 @@ class Front:
 
 
 class Decoder:
-    def __init__(self, listener, notify, ear=None, support=None, readback=None):
+    def __init__(self, listener, notify, ear=None, support=None, readback=None, one_value=None):
         self.net = listener
         self.race = 0
         self.ear = ear
         self.support = support
         self.readback = readback
+        self.one_value = one_value
         self.form = None
         self.in_chat = False
         self.in_file = False
@@ -236,7 +237,7 @@ class Decoder:
             self.in_chat = mode == "start" and x == "chat" and self.support is not None
             self.in_file = mode == "start" and x == "document"
             self.in_row = mode == "start" and x == "row"
-            self.form = x if mode == "start" and isinstance(x, tuple) and len(x)==3 and x[0]=="form" else None
+            self.form = x if mode == "start" and isinstance(x, tuple) and len(x)==3 and x[0] in ("form","single") else None
             if self.race and self.ear is not None:
                 self.net.turn_scores = []
             elif self.in_row or self.form:
@@ -307,11 +308,12 @@ class Decoder:
         elif self.form is not None:
             # Form turns have their own event type. They can never reach the
             # question or action router, including on rejection or a late result.
-            _,nonce,labels=self.form
+            mode,nonce,labels=self.form
+            head=self.one_value if mode=="single" else self.readback
             reply={"event":"dictated","id":serial,"nonce":nonce}
-            if not overlong and self.readback is not None and text:
+            if not overlong and head is not None and text:
                 try:
-                    suggestion=self.readback.suggest(text,labels,self.net.turn_scores)
+                    suggestion=head.suggest(text,labels,self.net.turn_scores)
                     if suggestion is not None:
                         reply.update(suggestion)
                 except (ValueError,ArithmeticError,TypeError,IndexError):

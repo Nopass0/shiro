@@ -54,7 +54,7 @@ jobs:
           SHIRO_LAB_PLAYBACK: '1'
           SHIRO_SLOT_LAB: staging/lessons
         run: |
-          python -B -m pytest -q tests/test_slot_ear.py tests/test_lesson_program.py tests/test_request_net.py
+          python -B -m pytest -q tests/test_slot_ear.py tests/test_one_value.py tests/test_lesson_program.py tests/test_request_net.py
           if ($LASTEXITCODE -ne 0) { throw "protectors" }
           cargo --config 'profile.test.package.shiro.opt-level=2' test --locked --bin shiro lessons:: -- --include-ignored --nocapture --test-threads=1
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f

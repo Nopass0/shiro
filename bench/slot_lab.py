@@ -13,6 +13,7 @@ import numpy as np
 from bench.lesson_probe import ROOT, example
 from bench.race_speech import speaker, synth
 from bench.slot_examples import rows
+from bench.slot_one import items
 from shira.actions import Actions
 from shira.memory import Memory
 
@@ -36,8 +37,21 @@ def prepare(out, voices, online):
     )
     net = speaker(voices, "denis", online)
     lines = []
-    for n, idx in enumerate(CASES):
-        line = rows("dev")[idx]
+    # Same target, heard once as a pair, then one field at a time.
+    for n, idx in enumerate((*CASES, 57, 187)):
+        if n < 2:
+            line = rows("dev")[idx]
+        else:
+            voice, mode, key, text, word, rate = items("dev")[idx]
+            assert mode == "prefix"
+            line = {
+                "voice": voice,
+                "rate": rate,
+                "text": text,
+                "keys": [key],
+                "values": [word.capitalize()],
+                "type": "single",
+            }
         assert line["voice"] == "denis"
         pcm = synth(net, line["text"], line["rate"])
         # Feed complete 32 ms packets with a silence tail. Keep the input for playback.
@@ -53,7 +67,7 @@ def prepare(out, voices, online):
     (out / "inputs.json").write_text(
         json.dumps(lines, indent=2) + "\n", encoding="utf8"
     )
-    print("made two public practice inputs", flush=True)
+    print("made four public practice inputs", flush=True)
 
 
 if __name__ == "__main__":

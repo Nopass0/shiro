@@ -13,7 +13,7 @@ from dataclasses import dataclass
 import numpy as np
 
 from .memory import sensitive
-from .race_ear import ALPHABET, BLANK, edits, trim_outer_spaces
+from .race_ear import ALPHABET, BLANK, trim_outer_spaces
 from .slot_ear import PLAIN, REJECT, lattice
 
 FIELD = ("имя", "город")
@@ -21,6 +21,37 @@ PATTERN = re.compile("[а-яё]{2,22}")
 LIMIT = 14
 IDS = {c: i for i, c in enumerate(ALPHABET)}
 E, YO = IDS["е"], IDS["ё"]
+
+
+def edits(pattern, text):
+    """Unit-cost Levenshtein distance by Myers' bit-vector update.
+
+    Positive and negative unit differences encode one dynamic programming
+    column. Words of up to 35 letters fit in two CPython integer digits.
+    """
+    if not pattern or not text:
+        return len(pattern) + len(text)
+    if pattern == text:
+        return 0
+    if len(pattern) < len(text):
+        pattern, text = text, pattern
+    equal = {}
+    for bit, ch in enumerate(pattern):
+        equal[ch] = equal.get(ch, 0) | (1 << bit)
+    high = 1 << (len(pattern) - 1)
+    dist = len(pattern)
+    pv, mv = -1, 0
+    for ch in text:
+        eq = equal.get(ch, 0)
+        vx = eq | mv
+        hx = (((eq & pv) + pv) ^ pv) | eq
+        hp = mv | ~(hx | pv)
+        hm = pv & hx
+        dist += bool(hp & high) - bool(hm & high)
+        hp = (hp << 1) | 1
+        pv = (hm << 1) | ~(vx | hp)
+        mv = hp & vx
+    return dist
 
 
 def fold(text):
@@ -104,6 +135,46 @@ def read_lexicon(path):
 
 
 def score_ctc(x, names):
+    """Exact path weights in an ephemeral trie, including repeated letters.
+
+    Unlike a fixed command bank, candidates could identify a person.
+    Never intern or globally cache them. Recompute with independent
+    scaling if the forward mass approaches underflow.
+    """
+    index = {"": 0}
+    ids = [BLANK]
+    links = [0]
+    for name in names:
+        for i, ch in enumerate(name):
+            prefix = name[: i + 1]
+            if prefix in index:
+                continue
+            parent = index[name[:i]]
+            symbol = IDS[ch]
+            links.append(2 * parent + int(symbol == ids[parent]))
+            index[prefix] = len(ids)
+            ids.append(symbol)
+    addresses = np.asarray(links, np.intp)
+    symbols = np.asarray(ids, np.intp)
+    state = np.zeros((len(ids), 2), np.float64)
+    linear = state.ravel()
+    all_mass, blank = state.T
+    all_mass[0] = blank[0] = 1.0
+    emit = np.zeros_like(all_mass)
+    weights = np.exp((x - x.max(axis=1, keepdims=True)).astype(np.float64))
+    for row in weights:
+        emit += linear[addresses]
+        emit[0] = 0
+        emit *= row[symbols]
+        np.multiply(all_mass, row[BLANK], out=blank)
+        np.add(blank, emit, out=all_mass)
+    result = all_mass[[index[name] for name in names]]
+    if result.min(initial=1.0) < 1e-255:
+        return stable_ctc(x, names)
+    return np.log(result)
+
+
+def stable_ctc(x, names):
     """Sum every CTC path, independently per chain. No global phrase cache.
 
     Scaling at every row keeps the 64-bit forward mass in range. Subtract

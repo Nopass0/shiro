@@ -12,12 +12,14 @@ pub(super) struct Capture {
     pub(super) pending: Option<Pending>,
     note: &'static str,
     review: bool,
+    original: Vec<Option<String>>,
 }
 pub(super) struct Pending {
     serial: u64,
     generation: u64,
     turn: Option<u64>,
     start: Instant,
+    field: Option<usize>,
 }
 
 fn russian(word: &str) -> bool {
@@ -49,11 +51,48 @@ impl Values {
                 generation,
                 turn: None,
                 start: Instant::now(),
+                field: None,
             }),
             note: "Слушаю. Назови поля и значения по порядку, одной фразой.",
             review: false,
+            original: Vec::new(),
         };
         Some(json!({"cmd":"form","nonce":serial,"generation":generation,"fields":self.fields}))
+    }
+    fn start_single(&mut self, generation: u64, idx: usize) -> Option<Value> {
+        let field = self.fields.get(idx)?;
+        if generation == 0
+            || !self.dictatable()
+            || self.speech.pending.is_some()
+            || !self.values.get(idx)?.is_empty()
+            || !matches!(field.as_str(), "имя" | "город")
+        {
+            return None;
+        }
+        let serial = NEXT.fetch_add(1, Ordering::Relaxed);
+        self.speech.pending = Some(Pending {
+            serial,
+            generation,
+            turn: None,
+            start: Instant::now(),
+            field: Some(idx),
+        });
+        self.speech.note = if field == "имя" {
+            "Слушаю имя. Скажи, например, «имя Ника»."
+        } else {
+            "Слушаю город. Скажи, например, «город Рязань»."
+        };
+        Some(
+            json!({"cmd":"form","nonce":serial,"generation":generation,"fields":[field],"single":true}),
+        )
+    }
+    fn clear_suggestions(&mut self) {
+        for (value, original) in self.values.iter_mut().zip(&self.speech.original) {
+            if original.as_ref() == Some(value) {
+                value.clear();
+            }
+        }
+        self.speech = Capture::default();
     }
     fn accept_form(&mut self, e: &Value, valid: bool) {
         let Some(p) = self.speech.pending.as_ref() else {
@@ -67,11 +106,16 @@ impl Values {
             return;
         }
         let elapsed = p.start.elapsed();
+        let field = p.field;
         self.speech.pending = None;
-        self.speech.note = REPEAT;
+        self.speech.note = if field.is_some() {
+            "Не уверена в этом слове. Продиктуй его ещё раз или введи вручную."
+        } else {
+            REPEAT
+        };
         if !valid
             || elapsed > EXPIRES
-            || self.values.iter().any(|v| !v.is_empty())
+            || self.fields.len() != self.values.len()
             || e.get("action").is_some()
             || e.get("text").is_some()
             || !e["repaired"].is_boolean()
@@ -81,7 +125,35 @@ impl Values {
         let Some(values) = e["values"].as_array() else {
             return;
         };
-        if values.len() != self.fields.len() {
+        if let Some(i) = field {
+            if e["single"] != true
+                || values.len() != 1
+                || self.values.get(i).is_none_or(|s| !s.is_empty())
+                || !matches!(self.fields[i].as_str(), "имя" | "город")
+            {
+                return;
+            }
+            let Some(word) = values[0].as_str() else {
+                return;
+            };
+            if !(2..=22).contains(&word.chars().count()) || !russian(word) {
+                return;
+            }
+            self.values[i] = word.to_owned();
+            self.speech.original.resize(self.values.len(), None);
+            self.speech.original[i] = Some(word.to_owned());
+            self.speech.review = true;
+            self.speech.note = if e["repaired"] == true {
+                "Подобрала похожее слово из словаря. Проверь его перед продолжением."
+            } else {
+                "Проверь слово. Его можно исправить вручную."
+            };
+            return;
+        }
+        if e.get("single").is_some()
+            || values.len() != self.fields.len()
+            || self.values.iter().any(|v| !v.is_empty())
+        {
             return;
         }
         let mut checked = Vec::new();
@@ -94,6 +166,7 @@ impl Values {
             }
             checked.push(s.to_owned());
         }
+        self.speech.original = checked.iter().cloned().map(Some).collect();
         self.values = checked;
         self.speech.review = true;
         self.speech.note = if e["repaired"] == true {
@@ -143,6 +216,20 @@ impl Lessons {
 }
 
 impl App {
+    pub(super) fn cancel_field_mode(&mut self) {
+        if self
+            .state
+            .lessons
+            .form
+            .as_ref()
+            .is_some_and(|f| f.speech.pending.is_some())
+        {
+            self.state.lessons.abort_voice();
+            if self.engine.is_some() {
+                self.send_audio(json!({"cmd":"form","generation":self.state.generation}));
+            }
+        }
+    }
     pub(super) fn speech_card(&mut self, ui: &mut Ui, key_id: i64, ready: bool) {
         let direct = self.state.mic && !self.state.system && self.state.input_ready;
         let available = ready
@@ -165,6 +252,7 @@ impl App {
         {
             f.speech.note = RESET;
             f.speech.pending = None;
+            message = Some(json!({"cmd":"form","generation":generation}));
         }
         let can = f.values.iter().all(String::is_empty);
         let caption = if f.fields == ["имя", "город"] {
@@ -191,11 +279,34 @@ impl App {
                     &caption
                 };
                 ui.label(text(hint, 12., MUTE));
-            } else if f.speech.review && key(ui, "Очистить диктовку", false) {
-                f.values.iter_mut().for_each(String::clear);
-                f.speech = Capture::default();
             }
         });
+        if f.speech.pending.is_none() && (direct || f.speech.review) {
+            ui.horizontal_wrapped(|ui| {
+                if direct {
+                    for idx in 0..f.fields.len() {
+                        let title = match f.fields[idx].as_str() {
+                            "имя" => "Назвать имя",
+                            "город" => "Назвать город",
+                            _ => continue,
+                        };
+                        if f.values.get(idx).is_some_and(String::is_empty) {
+                            ui.add_enabled_ui(available && f.speech.pending.is_none(), |ui| {
+                                if key(ui, title, false) {
+                                    message = f.start_single(generation, idx);
+                                }
+                            });
+                        }
+                    }
+                }
+                if f.speech.pending.is_none()
+                    && f.speech.review
+                    && key(ui, "Очистить диктовку", false)
+                {
+                    f.clear_suggestions();
+                }
+            });
+        }
         if !f.speech.note.is_empty() {
             ui.label(text(
                 f.speech.note,
@@ -273,6 +384,66 @@ mod tests {
         assert!(f.start_form(21).is_none());
         f.values[0] = "Нина".into();
         assert_eq!(f.submit(false).unwrap()["values"][0], "Нина");
+    }
+
+    #[test]
+    fn accept_one_preserves_typed_fields_and_discard_skips_user_changes() {
+        let mut app = setup();
+        let f = app.state.lessons.form.as_mut().unwrap();
+        f.values[0] = "Майя".into();
+        assert!(f.start_single(21, 0).is_none() && f.start_form(21).is_none());
+        let request = f.start_single(21, 1).unwrap();
+        assert_eq!(request["fields"], json!(["город"]));
+        assert_eq!(request["single"], true);
+        assert!(!request.to_string().contains("Майя"));
+        app.audio_event(json!({"event":"voicing","generation":21,"id":403}));
+        let reply = json!({"event":"dictated","generation":21,"nonce":request["nonce"],
+                               "id":403,"values":["Владимир"],"single":true,"repaired":true});
+        app.audio_event(reply.clone());
+        let f = app.state.lessons.form.as_mut().unwrap();
+        assert_eq!(f.values, ["Майя", "Владимир"]);
+        assert!(f.submit(false).is_some() && f.speech.review);
+        f.clear_suggestions();
+        assert_eq!(f.values, ["Майя", ""]);
+        app.audio_event(reply);
+        assert_eq!(
+            app.state.lessons.form.as_ref().unwrap().values,
+            ["Майя", ""]
+        );
+        assert!(app.state.lines.is_empty() && !app.state.pending);
+        let mut app = setup();
+        let pair = open(&mut app);
+        app.audio_event(pair);
+        let f = app.state.lessons.form.as_mut().unwrap();
+        f.values[1] = "Уфа".into();
+        f.clear_suggestions();
+        assert_eq!(f.values, ["", "Уфа"]);
+    }
+
+    #[test]
+    fn a_single_field_never_accepts_a_pair_or_overwrites_an_edit() {
+        for case in 0..=6 {
+            let mut app = setup();
+            let f = app.state.lessons.form.as_mut().unwrap();
+            let request = f.start_single(21, 0).unwrap();
+            assert!(f.start_single(21, 1).is_none());
+            app.audio_event(json!({"event":"voicing","generation":21,"id":305}));
+            let mut reply = json!({"event":"dictated","generation":21,"nonce":request["nonce"],
+                                  "id":305,"values":["Владимир"],"single":true,"repaired":false});
+            match case {
+                0 => reply["single"] = Value::Null,
+                1 => reply["values"] = json!(["Антон", "Барнаул"]),
+                2 => reply["values"] = json!(["Введи текст"]),
+                3 => reply["action"] = json!("skip"),
+                4 => app.state.lessons.form.as_mut().unwrap().values[0] = "Лида".into(),
+                5 => app.cancel_field_mode(),
+                _ => reply["nonce"] = json!(0),
+            }
+            app.audio_event(reply);
+            let f = app.state.lessons.form.as_ref().unwrap();
+            assert_eq!(f.values, [if case == 4 { "Лида" } else { "" }, ""]);
+            assert!(!app.state.busy && app.state.lines.is_empty() && f.submit(false).is_none());
+        }
     }
 
     #[test]

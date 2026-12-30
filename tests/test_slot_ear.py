@@ -132,6 +132,15 @@ def test_one_shot_mode_resets_and_never_crosses_to_chat():
     Audio.queue_asr(obj, ("start", 3, None))
     assert obj.asr.get_nowait() == ("start", 2, ("form", 35, KEYS))
     assert obj.asr.get_nowait() == ("start", 3, None)
+    single = {**activate, "nonce": 36, "fields": ["имя"], "single": True}
+    Audio.request(obj, single)
+    assert obj.form == ("single", 36, ("имя",))
+    Audio.queue_asr(obj, ("start", 4, None))
+    assert obj.asr.get_nowait() == ("start", 4, ("single", 36, ("имя",)))
+    assert obj.form is None
+    for wrong in ({"fields": list(KEYS)}, {"single": 1}, {"fields": ["проект"]}):
+        Audio.request(obj, {**single, **wrong})
+        assert obj.form is None
     for k in ("race", "support", "row"):
         setattr(obj, k, 1)
         Audio.request(obj, activate)

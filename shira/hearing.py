@@ -27,8 +27,8 @@ class Listener:
         self.buffer = ""
         self.quiet = 0
         self.frames = 0
-        # No waveform. At most 12 blocks (race) or 18 (technical question),
-        # so even the longer window holds only 25,200 bytes of float32.
+        # No waveform. At most 12 blocks (race), 18 (technical question),
+        # or 27 (private dictation). The largest holds 37,800 bytes of float32.
         self.score_limit = 12
         self.turn_scores = None
 

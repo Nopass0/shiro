@@ -98,6 +98,8 @@ MODELS = [
     "request_short.npz",
     "request_long.npz",
     "slot_ear.npz",
+    "one_value.npz",
+    "slot_words.tsv",
     "stepper.npz",
 ]
 VOCAL_EVENTS = "fbad24e2e1af46b8d4f4e7221326221d612627ed4bc5de126d444fd33585f9a5"
@@ -817,6 +819,14 @@ Qwen3.5-2B. Copyright 2026 Alibaba Cloud. See Qwen3.5-2B-LICENSE.txt.
 Q4_K_M GGUF conversion by unsloth, optional for Lite, unmodified by Shiro.
 https://huggingface.co/Qwen/Qwen3.5-2B/tree/15852e8c16360a2fea060d615a32b45270f8a8fc
 https://huggingface.co/unsloth/Qwen3.5-2B-GGUF/tree/f6d5376be1edb4d416d56da11e5397a961aca8ae
+
+OpenCorpora contributors, Russian lemmas, revision 417150.
+https://opencorpora.org/dict.php   CC BY-SA 3.0
+https://creativecommons.org/licenses/by-sa/3.0/
+models/slot_words.tsv is separately distributed under CC BY-SA 3.0.
+Modified via pymorphy3. Selected nominative given and geographical names,
+sorted and deduplicated them, recorded the class and a RuBERT vocabulary flag.
+Rebuild script at https://github.com/Nopass0/shiro/blob/main/bench/form_lexicon.py
 
 MIT License (see the individual files)
 

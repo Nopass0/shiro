@@ -112,13 +112,12 @@ impl App {
     pub(crate) fn teach_panel(&mut self, ui: &mut Ui, rows: &[Value]) {
         let ready = self.state.ready && !self.state.busy && !self.state.pending;
         let mut msg = None;
+        if self.state.lessons.form.as_ref().is_some_and(|f| !f.current(rows)) {
+            self.cancel_field_mode();
+            self.state.lessons.form = None;
+        }
         let s = &mut self.state;
         let ed = &mut s.lessons;
-        if let Some(f) = &ed.form {
-            if !f.current(rows) {
-                ed.form = None;
-            }
-        }
         card(PANEL,14).show(ui,|ui|{
             ui.set_min_width(ui.available_width());
             ui.horizontal_wrapped(|ui|{
@@ -198,6 +197,7 @@ impl App {
                     "Заполнить"
                 };
                 if key(ui, button, show) {
+                    self.cancel_field_mode();
                     self.state.lessons.form = if show { None } else { Values::open(item) };
                 }
                 if ui.small_button("В разговор").clicked() {
@@ -253,6 +253,7 @@ impl App {
             });
         }
         if close {
+            self.cancel_field_mode();
             self.state.lessons.form = None;
         }
         if let Some((name, msg)) = launch {

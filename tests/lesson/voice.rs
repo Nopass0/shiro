@@ -156,7 +156,12 @@ impl Editor {
     fn record(&mut self, n: usize) -> Value {
         let clip = fs::read(self.folder.join(format!("input-{n}.pcm"))).unwrap();
         assert!(clip.len() % 1024 == 0 && (30..=200).contains(&(clip.len() / 1024)));
-        self.touch("Продиктовать поля");
+        self.touch(match n {
+            0 | 1 => "Продиктовать поля",
+            2 => "Назвать имя",
+            3 => "Назвать город",
+            _ => unreachable!(),
+        });
         let pending = &self.app.state.lessons.form.as_ref().unwrap().speech.pending;
         assert!(pending.is_some());
         self.frame(&format!("listen-{n}"));
@@ -242,7 +247,14 @@ impl Editor {
                 f.values.iter().all(String::is_empty) && f.submit(false).is_none(),
                 "{event}"
             );
+        } else if n == 2 {
+            assert_eq!(event["single"], true);
+            assert_eq!(f.values, ["Антон", ""]);
+            assert!(f.speech.review && f.submit(false).is_none());
         } else {
+            if n == 3 {
+                assert_eq!(event["single"], true);
+            }
             assert_eq!(f.values, ["Антон", "Барнаул"]);
             assert!(f.speech.review);
         }
@@ -341,6 +353,14 @@ fn two_dictations() {
     let before = lab.app.state.lines.len();
     let rejected = lab.record(0);
     let accepted = lab.record(1);
+    lab.touch("Очистить диктовку");
+    let name = lab.record(2);
+    let city = lab.record(3);
+    fs::write(
+        folder.join("single.json"),
+        serde_json::to_vec_pretty(&[name, city]).unwrap(),
+    )
+    .unwrap();
     assert_eq!(lab.app.state.lines.len(), before);
     fs::write(
         folder.join("voice.json"),

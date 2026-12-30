@@ -25,7 +25,8 @@ def load(folder):
         return json.loads((folder / (name + ".json")).read_text(encoding="utf8"))
 
     cases, source, steps = map(read, ("voice", "inputs", "steps"))
-    assert len(cases) == len(source) == 2 and len(steps) == 6
+    assert len(cases) == 2 and len(source) in (2, 4) and len(steps) == 6
+    source = source[:2]
     values = ["Антон", "Барнаул", "Антон, Барнаул"]
     assert cases[0]["reply"].get("values") is None
     assert cases[1]["reply"]["values"] == values[:2] == source[1]["values"]

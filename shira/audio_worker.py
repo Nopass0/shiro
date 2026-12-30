@@ -140,7 +140,11 @@ class Audio:
                         and not self.race and not self.support and not self.row
                         and self.front is not None and not self.front.active
                     ):
-                        self.form = ("form", nonce, labels)
+                        single = obj.get("single", False)
+                        if single is False:
+                            self.form = ("form", nonce, labels)
+                        elif single is True and len(labels)==1 and labels[0] in ("имя","город"):
+                            self.form = ("single", nonce, labels)
         elif op == "support":
             if self.listen_id and obj.get("generation") == self.listen_id:
                 with self.pause_lock:
@@ -325,6 +329,15 @@ class Audio:
                         readback = Readback(path)
                     except (ValueError, KeyError, OSError, EOFError):
                         pass
+                one_value = None
+                path = self.models / "one_value.npz"
+                if path.is_file():
+                    from .one_value import OneValue
+
+                    try:
+                        one_value = OneValue(path, self.models / "slot_words.tsv")
+                    except (ValueError, KeyError, OSError, EOFError):
+                        pass
                 dec = Decoder(
                     Listener(
                         self.base,
@@ -335,6 +348,7 @@ class Audio:
                     ear,
                     support,
                     readback,
+                    one_value,
                 )
             if job[0] == "seal":
                 if job[2] == self.listen_id and job[1] >= self.min_id:
