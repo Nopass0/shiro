@@ -1,4 +1,4 @@
-//! Fixture for the live WM_TIMER path. It posts only to this process's own window.
+//! Fixture for the live window message loop. It posts only to this process's own window.
 //! No OS input events are generated. BMPs contain only our private logical canvas.
 use super::*;
 use std::fs::File;
@@ -17,6 +17,13 @@ pub(super) struct Diagnostics {
     gap: Vec<u64>,
     rows: Vec<String>,
     turn: f32,
+    scheduler: &'static str,
+    idle_process: u64,
+    idle_wall_ms: f64,
+    idle_polls: u32,
+    active_start: u64,
+    polls: u32,
+    jitter: Vec<u64>,
 }
 fn require(ok: bool, detail: &str) -> io::Result<()> {
     if ok {
@@ -62,7 +69,7 @@ fn stats(v: &mut [u64]) -> String {
 }
 
 impl Diagnostics {
-    pub(super) fn new() -> io::Result<Self> {
+    pub(super) fn new(scheduler: &'static str) -> io::Result<Self> {
         let folder = PathBuf::from("course-check");
         // Never merge runs or overwrite a previous capture.
         std::fs::create_dir(&folder)?;
@@ -77,7 +84,22 @@ impl Diagnostics {
             gap: vec![],
             rows: vec![],
             turn: 0.,
+            scheduler,
+            idle_process: 0,
+            idle_wall_ms: 0.,
+            idle_polls: 0,
+            active_start: 0,
+            polls: 0,
+            jitter: vec![],
         })
+    }
+    pub(super) fn poll(&mut self) {
+        self.polls += 1;
+    }
+    pub(super) fn begin_idle(&mut self) -> io::Result<()> {
+        self.started = Instant::now();
+        self.idle_process = clock::process_ticks()?;
+        Ok(())
     }
     pub(super) fn error(&self, e: &io::Error) {
         if let Ok(mut f) = File::create_new(self.folder.join("error.txt")) {
@@ -109,6 +131,13 @@ impl Diagnostics {
         require(r.cfg.seed == 48332 && !r.cfg.rolling, "wrong course")?;
         if begin {
             require(self.phase == 0 && r.tick == 0 && !ui.running, "bad start")?;
+            let process = clock::process_ticks()?;
+            self.idle_process = process.saturating_sub(self.idle_process);
+            self.idle_wall_ms = self.started.elapsed().as_secs_f64() * 1e3;
+            self.idle_polls = self.polls;
+            self.polls = 0;
+            self.started = stamp;
+            self.active_start = process;
             self.capture(ui, "ready")?;
             self.phase = 1;
             send(wnd, WM_KEYDOWN, 32, 0)?;
@@ -123,7 +152,9 @@ impl Diagnostics {
             self.net.push(r.inference_ns);
         }
         if let Some(t) = self.prior {
-            self.gap.push((stamp - t).as_nanos() as u64);
+            let gap = (stamp - t).as_nanos() as u64;
+            self.gap.push(gap);
+            self.jitter.push(gap.abs_diff(50_000_000));
         }
         self.prior = Some(stamp);
         #[cfg(feature = "reel")]
@@ -230,13 +261,17 @@ impl Diagnostics {
         writeln!(
             f,
             r#"{{
- "fixture":"Shiro Gates / isolated Win32 WM_TIMER",
+ "fixture":"Shiro Gates / isolated Win32 event loop",
+ "scheduler":"{}",
+ "idle":{{"timer_polls":{},"process_cpu_ms":{:.3},"wall_ms":{:.3}}},
+ "active":{{"timer_polls":{},"process_cpu_ms":{:.3}}},
  "input":"WM_KEYDOWN, WM_LBUTTONDOWN and WM_LBUTTONUP posted to own HWND",
  "capture":"own 1280x824 DIB before scaling",
  "seed":48332,"joint_turn_at_51_deg":{:.6},
  "elapsed_ms":{:.3},
  "ms":{{
    "successive_timer_steps_within_trial":{},
+   "absolute_deviation_from_50ms":{},
    "rgb_action_only_on_changed_input":{},
    "simulation_step":{},
    "step_and_dib_no_present_or_file_io":{}
@@ -245,9 +280,16 @@ impl Diagnostics {
    {}
  ]
 }}"#,
+            self.scheduler,
+            self.idle_polls,
+            self.idle_process as f64 / 1e4,
+            self.idle_wall_ms,
+            self.polls,
+            clock::process_ticks()?.saturating_sub(self.active_start) as f64 / 1e4,
             self.turn,
             self.started.elapsed().as_secs_f64() * 1e3,
             stats(&mut self.gap),
+            stats(&mut self.jitter),
             stats(&mut self.net),
             stats(&mut self.cpu),
             stats(&mut self.render),

@@ -14,7 +14,8 @@ use std::ptr::null;
 use std::time::{Duration, Instant};
 const TITLE: &str = "Ши́ро  ·  Ворота";
 const TICK: Duration = Duration::from_millis(50);
-const TEST: u32 = 0x8111;
+#[path = "clock.rs"]
+mod clock;
 const DIB_W: usize = 396;
 const DIB_H: usize = 223;
 #[path = "diagnostic.rs"]
@@ -155,7 +156,7 @@ struct Window {
 }
 
 impl Window {
-    fn new(test: bool) -> io::Result<Self> {
+    fn new(test: bool, scheduler: &'static str) -> io::Result<Self> {
         let mut trial = Trial::new(Config::default());
         if !test {
             // Fresh exercise at startup. A typed card number always reproduces the same map.
@@ -180,7 +181,7 @@ impl Window {
             due: Instant::now(),
             last_result: None,
             tests: if test {
-                Some(Diagnostics::new()?)
+                Some(Diagnostics::new(scheduler)?)
             } else {
                 None
             },
@@ -651,6 +652,9 @@ impl Window {
     fn pulse(&mut self, wnd: Handle, begin: bool) {
         let start = Instant::now();
         if !begin {
+            if let Some(d) = &mut self.tests {
+                d.poll();
+            }
             if !self.running || start < self.due {
                 if let Some(t) = &self.tests {
                     if t.expired() {
@@ -721,7 +725,10 @@ impl Window {
                 EndPaint(wnd, &ps);
                 return Some(0);
             },
-            TEST if self.tests.is_some() => {
+            WM_TIMER if key == 2 && self.tests.is_some() => {
+                unsafe {
+                    KillTimer(wnd, 2);
+                }
                 self.pulse(wnd, true);
                 return Some(0);
             }
@@ -798,11 +805,16 @@ unsafe extern "system" fn dispatch(wnd: Handle, msg: u32, key: Wparam, param: Lp
 
 pub fn run() -> io::Result<()> {
     let mut args = std::env::args_os().skip(1);
-    let test = match args.next() {
-        None => false,
-        Some(arg) if arg == "--self-test" && args.next().is_none() => true,
+    let (test, legacy) = match args.next() {
+        None => (false, false),
+        Some(arg) if arg == "--self-test" => (true, false),
+        Some(arg) if arg == "--test-classic" => (true, true),
         _ => return Err(io::Error::other("Expected --self-test or no arguments")),
     };
+    if args.next().is_some() {
+        return Err(io::Error::other("Unexpected arguments"));
+    }
+    let mut timer = clock::Clock::new(legacy)?;
     unsafe {
         SetProcessDPIAware();
         let instance = GetModuleHandleW(null());
@@ -847,7 +859,7 @@ pub fn run() -> io::Result<()> {
         AdjustWindowRect(&mut rect, style, 0);
         let w = rect.right - rect.left;
         let h = rect.bottom - rect.top;
-        let data = Box::new(RefCell::new(Window::new(test)?));
+        let data = Box::new(RefCell::new(Window::new(test, timer.name())?));
         data.borrow_mut().render();
         let hwnd = CreateWindowExW(
             0,
@@ -868,34 +880,24 @@ pub fn run() -> io::Result<()> {
         }
         let ptr = &*data as *const RefCell<Window> as isize;
         SetWindowLongPtrW(hwnd, -21, ptr);
-        if GetWindowLongPtrW(hwnd, -21) != ptr || SetTimer(hwnd, 1, 12, null()) == 0 {
+        if GetWindowLongPtrW(hwnd, -21) != ptr || (legacy && SetTimer(hwnd, 1, 12, null()) == 0) {
             let err = io::Error::last_os_error();
             DestroyWindow(hwnd);
             return Err(err);
         }
         ShowWindow(hwnd, 5);
         UpdateWindow(hwnd);
-        if test && PostMessageW(hwnd, TEST, 0, 0) == 0 {
+        let idle = data.borrow_mut().tests.as_mut().map(|t| t.begin_idle());
+        if let Some(Err(e)) = idle {
+            DestroyWindow(hwnd);
+            return Err(e);
+        }
+        if test && SetTimer(hwnd, 2, 1500, null()) == 0 {
             let err = io::Error::last_os_error();
             DestroyWindow(hwnd);
             return Err(err);
         }
-        let mut msg = Message::default();
-        let result = loop {
-            let n = GetMessageW(&mut msg, 0, 0, 0);
-            if n < 0 {
-                break Err(io::Error::last_os_error());
-            }
-            if n == 0 {
-                break if msg.key == 0 {
-                    Ok(())
-                } else {
-                    Err(io::Error::other("Course check failed"))
-                };
-            }
-            TranslateMessage(&msg);
-            DispatchMessageW(&msg);
-        };
+        let result = timer.serve(hwnd, &data);
         if GetWindowLongPtrW(hwnd, -21) == ptr {
             SetWindowLongPtrW(hwnd, -21, 0);
             DestroyWindow(hwnd);

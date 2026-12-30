@@ -10,6 +10,10 @@ on:
           - stable
           - '1.100.1'
         default: stable
+      compare_timers:
+        description: Compare the waitable timer and previous fixed interval on the same host
+        type: boolean
+        default: true
       replay:
         description: Also verify all 2,880 trajectories against the locked Java reference
         type: boolean
@@ -98,8 +102,34 @@ jobs:
           if ($report.seed -ne 48332 -or $report.trials.Count -ne 4 -or $report.ms.simulation_step.n -ne 463) {
             throw 'Missing live trajectory checks'
           }
+          if ($report.idle.timer_polls -ne 0 -or $report.active.timer_polls -ne 463 -or $report.scheduler -notmatch '^waitable_') {
+            throw 'Unexpected periodic activity or missed ticks'
+          }
           Copy-Item -LiteralPath "$root\course-check\summary.json" -Destination "$root\course\summary.json"
           Get-Content -LiteralPath "$root\course\summary.json"
+      - name: Compare against the original periodic WM_TIMER loop
+        if: ${{ inputs.compare_timers }}
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $root = (Resolve-Path staging).Path
+          New-Item -Type Directory -Path "$root\classic" | Out-Null
+          $proc = Start-Process -FilePath "$root\ShiroGates.exe" -ArgumentList '--test-classic' -WorkingDirectory "$root\classic" -PassThru
+          if (!$proc.WaitForExit(150000)) {
+            $proc.Kill()
+            throw 'Classic scheduler test did not terminate'
+          }
+          if ($proc.ExitCode -ne 0) { throw "Classic scheduler returned $($proc.ExitCode)" }
+          $present = Get-Content -LiteralPath "$root\course\summary.json" -Raw | ConvertFrom-Json
+          $previous = Get-Content -LiteralPath "$root\classic\course-check\summary.json" -Raw | ConvertFrom-Json
+          if ($previous.scheduler -ne 'WM_TIMER_12ms' -or $previous.ms.simulation_step.n -ne 463) {
+            throw 'Missing baseline samples'
+          }
+          if (($previous.trials | ConvertTo-Json -Compress) -ne ($present.trials | ConvertTo-Json -Compress)) {
+            throw 'Different outcomes across timers'
+          }
+          Copy-Item -LiteralPath "$root\classic\course-check\summary.json" -Destination "$root\course\classic.json"
+          Get-Content -LiteralPath "$root\course\classic.json"
       - name: Verify every trajectory signature
         if: ${{ inputs.replay }}
         shell: pwsh
@@ -116,6 +146,7 @@ jobs:
           path: |
             staging/course/runner.json
             staging/course/summary.json
+            staging/course/classic.json
             staging/course/parity.json
             staging/course/ready.png
             staging/course/turn.png

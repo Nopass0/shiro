@@ -196,3 +196,42 @@ unsafe extern "system" {
     pub fn LineTo(dc: Handle, x: i32, y: i32) -> i32;
     pub fn SetBrushOrgEx(dc: Handle, x: i32, y: i32, p: *mut c_void) -> i32;
 }
+
+#[link(name = "kernel32")]
+unsafe extern "system" {
+    pub fn CreateWaitableTimerExW(
+        attrs: *const c_void,
+        name: *const u16,
+        flags: u32,
+        access: u32,
+    ) -> Handle;
+    pub fn SetWaitableTimer(
+        h: Handle,
+        due: *const i64,
+        period: i32,
+        callback: *const c_void,
+        arg: *const c_void,
+        resume: i32,
+    ) -> i32;
+    pub fn CancelWaitableTimer(h: Handle) -> i32;
+    pub fn CloseHandle(h: Handle) -> i32;
+    pub fn GetCurrentProcess() -> Handle;
+    pub fn GetProcessTimes(
+        h: Handle,
+        created: *mut u64,
+        exited: *mut u64,
+        kernel: *mut u64,
+        user: *mut u64,
+    ) -> i32;
+}
+#[link(name = "user32")]
+unsafe extern "system" {
+    pub fn MsgWaitForMultipleObjectsEx(
+        n: u32,
+        handles: *const Handle,
+        timeout: u32,
+        wake: u32,
+        flags: u32,
+    ) -> u32;
+    pub fn PeekMessageW(msg: *mut Message, window: Handle, min: u32, max: u32, remove: u32) -> i32;
+}
