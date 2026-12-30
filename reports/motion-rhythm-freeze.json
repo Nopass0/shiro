@@ -1,0 +1,150 @@
+{
+  "replay_lock": "64b2412d773e9df5ccfeb0111d7849693bd59e20e56806da940b9927ad6c0261",
+  "code": "9108bb2532cd8ef6b575e805b13038ec00c7cd0feac5cca2a2aee0bf439b9c7d",
+  "support_smoothing": 20,
+  "seed": 8871,
+  "bootstrap": 4096,
+  "purpose": "Exploratory second endpoint locked after VPT streaming started, before viewing the held results.",
+  "conditions": [
+    "Lower W-conditioned Brier score on continuous eight-second continuation than both constant training mean and crossed earlier lesson.",
+    "Lower tick-weighted absolute error on run share than both controls.",
+    "Report paired recording-bootstrap intervals, coverage and later split halves. No use for changing actual game input."
+  ],
+  "prior": 0.2755877034358047,
+  "support_counts": [
+    2286,
+    8295
+  ],
+  "dev": {
+    "full": {
+      "pairs": 67,
+      "pairs_with_forward": 59,
+      "pairs_with_evidence": 50,
+      "walked": 2442,
+      "ran": 475,
+      "values": {
+        "prior": {
+          "brier": 0.163251,
+          "share_mae": 0.326067
+        },
+        "crossed": {
+          "brier": 0.17105,
+          "share_mae": 0.270682
+        },
+        "demonstration": {
+          "brier": 0.148929,
+          "share_mae": 0.224813
+        }
+      },
+      "improvements": {
+        "prior": {
+          "brier": [
+            -0.060594,
+            0.055144
+          ],
+          "share_mae": [
+            -0.012899,
+            0.162779
+          ]
+        },
+        "crossed": {
+          "brier": [
+            -0.014998,
+            0.066496
+          ],
+          "share_mae": [
+            -0.026362,
+            0.097081
+          ]
+        }
+      }
+    },
+    "first": {
+      "pairs": 67,
+      "pairs_with_forward": 44,
+      "pairs_with_evidence": 38,
+      "walked": 1141,
+      "ran": 261,
+      "values": {
+        "prior": {
+          "brier": 0.178616,
+          "share_mae": 0.357579
+        },
+        "crossed": {
+          "brier": 0.193924,
+          "share_mae": 0.312291
+        },
+        "demonstration": {
+          "brier": 0.165122,
+          "share_mae": 0.238988
+        }
+      },
+      "improvements": {
+        "prior": {
+          "brier": [
+            -0.074155,
+            0.059851
+          ],
+          "share_mae": [
+            -0.008264,
+            0.185258
+          ]
+        },
+        "crossed": {
+          "brier": [
+            -0.007445,
+            0.079536
+          ],
+          "share_mae": [
+            -0.002469,
+            0.133066
+          ]
+        }
+      }
+    },
+    "second": {
+      "pairs": 67,
+      "pairs_with_forward": 48,
+      "pairs_with_evidence": 40,
+      "walked": 1301,
+      "ran": 214,
+      "values": {
+        "prior": {
+          "brier": 0.149775,
+          "share_mae": 0.305632
+        },
+        "crossed": {
+          "brier": 0.150989,
+          "share_mae": 0.240217
+        },
+        "demonstration": {
+          "brier": 0.134728,
+          "share_mae": 0.215022
+        }
+      },
+      "improvements": {
+        "prior": {
+          "brier": [
+            -0.054599,
+            0.050704
+          ],
+          "share_mae": [
+            -0.003849,
+            0.143503
+          ]
+        },
+        "crossed": {
+          "brier": [
+            -0.021241,
+            0.058077
+          ],
+          "share_mae": [
+            -0.038962,
+            0.06112
+          ]
+        }
+      }
+    },
+    "candidate": true
+  }
+}
