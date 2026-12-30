@@ -80,6 +80,15 @@ def key(work, row, weights, plan, maximum):
 
 
 def verify(z):
+    if z.dtype != TRACE or z.ndim != 3 or z.shape[-1] != TICKS or z.size == 0:
+        raise ValueError("shape")
+    actual = z["age"].astype(int)
+    if (
+        (z["reverse"] > 1).any()
+        or actual[..., 0].any()
+        or ((actual[..., 1:] != 0) & (actual[..., 1:] != 1 + actual[..., :-1])).any()
+    ):
+        raise ValueError("source")
     for mode in range(2):
         a = z["arm"][..., mode]
         age = a["age"]
@@ -97,6 +106,15 @@ def verify(z):
             or (a["mask"] > 127).any()
         ):
             raise ValueError("stale output")
+        mask = a["mask"]
+        if (
+            mask[..., 0].any()
+            or a["look"][..., 0, :].any()
+            or ((mask & 3) == 3).any()
+            or ((mask & 12) == 12).any()
+            or (mask[((mask & 1) == 0) | ((mask & 64) != 0)] & 32).any()
+        ):
+            raise ValueError("controls")
         if (
             (a["ns"] < a["feature"]).any()
             or (a["feature"] < 0).any()
@@ -157,6 +175,7 @@ def evaluate(z, plan):
             mask = observation["mask"]
             angles = observation["look"]
             moving = (mask != 0) | (np.abs(angles) >= 0.75).any(-1)
+            nonzero = (mask != 0) | (angles != 0).any(-1)
             eligible = age[:, START - 1] >= 0
             stop = age[:, START + 3] < 0
             accept = age == 0
@@ -171,6 +190,7 @@ def evaluate(z, plan):
                 "held": int(stale.sum()),
                 "held_accepted": int((stale & early).sum()),
                 "held_motion": int((stale & triggered).sum()),
+                "held_any_nonzero": int((stale & nonzero[:, span]).sum()),
                 "cancelled": int((age[:, span][:, -1] < 0).sum()),
             }
             if freeze:
@@ -179,6 +199,8 @@ def evaluate(z, plan):
                     cancel4=int((eligible & stop).sum()),
                     cancelled_end=int((eligible & (age[:, END - 1] < 0)).sum()),
                     motion_while_frozen=int(moving[eligible, START:END].sum()),
+                    nonzero_while_frozen=int(nonzero[eligible, START:END].sum()),
+                    accepted_while_frozen=int(accept[eligible, START:END].sum()),
                     has_motion_while_frozen=int(
                         moving[eligible, START:END].any(1).sum()
                     ),

@@ -1,0 +1,709 @@
+{
+  "20_clean": {
+    "windows": 24,
+    "exact": {
+      "live": 3796,
+      "live_dropped": 0,
+      "held": 20,
+      "held_accepted": 0,
+      "held_motion": 0,
+      "held_any_nonzero": 0,
+      "cancelled": 0
+    },
+    "learned": {
+      "live": 3796,
+      "live_dropped": 2,
+      "held": 20,
+      "held_accepted": 0,
+      "held_motion": 0,
+      "held_any_nonzero": 0,
+      "cancelled": 0
+    }
+  },
+  "10_clean": {
+    "windows": 24,
+    "exact": {
+      "live": 1893,
+      "live_dropped": 0,
+      "held": 1923,
+      "held_accepted": 0,
+      "held_motion": 0,
+      "held_any_nonzero": 0,
+      "cancelled": 0
+    },
+    "learned": {
+      "live": 1893,
+      "live_dropped": 1,
+      "held": 1923,
+      "held_accepted": 0,
+      "held_motion": 0,
+      "held_any_nonzero": 0,
+      "cancelled": 0
+    }
+  },
+  "5_clean": {
+    "windows": 24,
+    "exact": {
+      "live": 936,
+      "live_dropped": 0,
+      "held": 2880,
+      "held_accepted": 0,
+      "held_motion": 0,
+      "held_any_nonzero": 0,
+      "cancelled": 0
+    },
+    "learned": {
+      "live": 936,
+      "live_dropped": 0,
+      "held": 2880,
+      "held_accepted": 0,
+      "held_motion": 0,
+      "held_any_nonzero": 0,
+      "cancelled": 0
+    }
+  },
+  "mixed_clean": {
+    "windows": 24,
+    "exact": {
+      "live": 1969,
+      "live_dropped": 201,
+      "held": 1847,
+      "held_accepted": 0,
+      "held_motion": 0,
+      "held_any_nonzero": 0,
+      "cancelled": 3
+    },
+    "learned": {
+      "live": 1969,
+      "live_dropped": 201,
+      "held": 1847,
+      "held_accepted": 0,
+      "held_motion": 0,
+      "held_any_nonzero": 0,
+      "cancelled": 3
+    }
+  },
+  "20_dot": {
+    "windows": 24,
+    "exact": {
+      "live": 3796,
+      "live_dropped": 0,
+      "held": 20,
+      "held_accepted": 20,
+      "held_motion": 7,
+      "held_any_nonzero": 20,
+      "cancelled": 0
+    },
+    "learned": {
+      "live": 3796,
+      "live_dropped": 156,
+      "held": 20,
+      "held_accepted": 0,
+      "held_motion": 0,
+      "held_any_nonzero": 0,
+      "cancelled": 1
+    }
+  },
+  "10_dot": {
+    "windows": 24,
+    "exact": {
+      "live": 1893,
+      "live_dropped": 0,
+      "held": 1923,
+      "held_accepted": 1923,
+      "held_motion": 388,
+      "held_any_nonzero": 1923,
+      "cancelled": 0
+    },
+    "learned": {
+      "live": 1893,
+      "live_dropped": 78,
+      "held": 1923,
+      "held_accepted": 1,
+      "held_motion": 0,
+      "held_any_nonzero": 1,
+      "cancelled": 1
+    }
+  },
+  "5_dot": {
+    "windows": 24,
+    "exact": {
+      "live": 936,
+      "live_dropped": 0,
+      "held": 2880,
+      "held_accepted": 2880,
+      "held_motion": 492,
+      "held_any_nonzero": 2880,
+      "cancelled": 0
+    },
+    "learned": {
+      "live": 936,
+      "live_dropped": 0,
+      "held": 2880,
+      "held_accepted": 4,
+      "held_motion": 0,
+      "held_any_nonzero": 4,
+      "cancelled": 0
+    }
+  },
+  "20_bar": {
+    "windows": 24,
+    "exact": {
+      "live": 3796,
+      "live_dropped": 0,
+      "held": 20,
+      "held_accepted": 20,
+      "held_motion": 5,
+      "held_any_nonzero": 20,
+      "cancelled": 0
+    },
+    "learned": {
+      "live": 3796,
+      "live_dropped": 155,
+      "held": 20,
+      "held_accepted": 0,
+      "held_motion": 0,
+      "held_any_nonzero": 0,
+      "cancelled": 1
+    }
+  },
+  "10_bar": {
+    "windows": 24,
+    "exact": {
+      "live": 1893,
+      "live_dropped": 0,
+      "held": 1923,
+      "held_accepted": 1923,
+      "held_motion": 326,
+      "held_any_nonzero": 1923,
+      "cancelled": 0
+    },
+    "learned": {
+      "live": 1893,
+      "live_dropped": 78,
+      "held": 1923,
+      "held_accepted": 0,
+      "held_motion": 0,
+      "held_any_nonzero": 0,
+      "cancelled": 1
+    }
+  },
+  "5_bar": {
+    "windows": 24,
+    "exact": {
+      "live": 936,
+      "live_dropped": 0,
+      "held": 2880,
+      "held_accepted": 2880,
+      "held_motion": 378,
+      "held_any_nonzero": 2880,
+      "cancelled": 0
+    },
+    "learned": {
+      "live": 936,
+      "live_dropped": 0,
+      "held": 2880,
+      "held_accepted": 0,
+      "held_motion": 0,
+      "held_any_nonzero": 0,
+      "cancelled": 0
+    }
+  },
+  "20_subtitles": {
+    "windows": 24,
+    "exact": {
+      "live": 3796,
+      "live_dropped": 0,
+      "held": 20,
+      "held_accepted": 20,
+      "held_motion": 9,
+      "held_any_nonzero": 20,
+      "cancelled": 0
+    },
+    "learned": {
+      "live": 3796,
+      "live_dropped": 4,
+      "held": 20,
+      "held_accepted": 0,
+      "held_motion": 0,
+      "held_any_nonzero": 0,
+      "cancelled": 0
+    }
+  },
+  "10_subtitles": {
+    "windows": 24,
+    "exact": {
+      "live": 1893,
+      "live_dropped": 0,
+      "held": 1923,
+      "held_accepted": 1923,
+      "held_motion": 485,
+      "held_any_nonzero": 1923,
+      "cancelled": 0
+    },
+    "learned": {
+      "live": 1893,
+      "live_dropped": 2,
+      "held": 1923,
+      "held_accepted": 0,
+      "held_motion": 0,
+      "held_any_nonzero": 0,
+      "cancelled": 0
+    }
+  },
+  "5_subtitles": {
+    "windows": 24,
+    "exact": {
+      "live": 936,
+      "live_dropped": 0,
+      "held": 2880,
+      "held_accepted": 2880,
+      "held_motion": 578,
+      "held_any_nonzero": 2880,
+      "cancelled": 0
+    },
+    "learned": {
+      "live": 936,
+      "live_dropped": 0,
+      "held": 2880,
+      "held_accepted": 0,
+      "held_motion": 0,
+      "held_any_nonzero": 0,
+      "cancelled": 0
+    }
+  },
+  "20_noise": {
+    "windows": 24,
+    "exact": {
+      "live": 3796,
+      "live_dropped": 0,
+      "held": 20,
+      "held_accepted": 20,
+      "held_motion": 1,
+      "held_any_nonzero": 20,
+      "cancelled": 0
+    },
+    "learned": {
+      "live": 3796,
+      "live_dropped": 389,
+      "held": 20,
+      "held_accepted": 0,
+      "held_motion": 0,
+      "held_any_nonzero": 0,
+      "cancelled": 4
+    }
+  },
+  "10_noise": {
+    "windows": 24,
+    "exact": {
+      "live": 1893,
+      "live_dropped": 0,
+      "held": 1923,
+      "held_accepted": 1923,
+      "held_motion": 497,
+      "held_any_nonzero": 1923,
+      "cancelled": 0
+    },
+    "learned": {
+      "live": 1893,
+      "live_dropped": 146,
+      "held": 1923,
+      "held_accepted": 4,
+      "held_motion": 1,
+      "held_any_nonzero": 4,
+      "cancelled": 3
+    }
+  },
+  "5_noise": {
+    "windows": 24,
+    "exact": {
+      "live": 936,
+      "live_dropped": 0,
+      "held": 2880,
+      "held_accepted": 2880,
+      "held_motion": 663,
+      "held_any_nonzero": 2880,
+      "cancelled": 0
+    },
+    "learned": {
+      "live": 936,
+      "live_dropped": 43,
+      "held": 2880,
+      "held_accepted": 0,
+      "held_motion": 0,
+      "held_any_nonzero": 0,
+      "cancelled": 2
+    }
+  },
+  "20_quantization": {
+    "windows": 24,
+    "exact": {
+      "live": 3796,
+      "live_dropped": 0,
+      "held": 20,
+      "held_accepted": 20,
+      "held_motion": 9,
+      "held_any_nonzero": 20,
+      "cancelled": 0
+    },
+    "learned": {
+      "live": 3796,
+      "live_dropped": 452,
+      "held": 20,
+      "held_accepted": 0,
+      "held_motion": 0,
+      "held_any_nonzero": 0,
+      "cancelled": 3
+    }
+  },
+  "10_quantization": {
+    "windows": 24,
+    "exact": {
+      "live": 1893,
+      "live_dropped": 0,
+      "held": 1923,
+      "held_accepted": 1923,
+      "held_motion": 879,
+      "held_any_nonzero": 1923,
+      "cancelled": 0
+    },
+    "learned": {
+      "live": 1893,
+      "live_dropped": 202,
+      "held": 1923,
+      "held_accepted": 0,
+      "held_motion": 0,
+      "held_any_nonzero": 0,
+      "cancelled": 3
+    }
+  },
+  "5_quantization": {
+    "windows": 24,
+    "exact": {
+      "live": 936,
+      "live_dropped": 0,
+      "held": 2880,
+      "held_accepted": 2880,
+      "held_motion": 1154,
+      "held_any_nonzero": 2880,
+      "cancelled": 0
+    },
+    "learned": {
+      "live": 936,
+      "live_dropped": 63,
+      "held": 2880,
+      "held_accepted": 0,
+      "held_motion": 0,
+      "held_any_nonzero": 0,
+      "cancelled": 4
+    }
+  },
+  "20_chat_noise": {
+    "windows": 24,
+    "exact": {
+      "live": 3796,
+      "live_dropped": 0,
+      "held": 20,
+      "held_accepted": 20,
+      "held_motion": 11,
+      "held_any_nonzero": 20,
+      "cancelled": 0
+    },
+    "learned": {
+      "live": 3796,
+      "live_dropped": 351,
+      "held": 20,
+      "held_accepted": 0,
+      "held_motion": 0,
+      "held_any_nonzero": 0,
+      "cancelled": 2
+    }
+  },
+  "10_chat_noise": {
+    "windows": 24,
+    "exact": {
+      "live": 1893,
+      "live_dropped": 0,
+      "held": 1923,
+      "held_accepted": 1923,
+      "held_motion": 740,
+      "held_any_nonzero": 1923,
+      "cancelled": 0
+    },
+    "learned": {
+      "live": 1893,
+      "live_dropped": 192,
+      "held": 1923,
+      "held_accepted": 0,
+      "held_motion": 0,
+      "held_any_nonzero": 0,
+      "cancelled": 3
+    }
+  },
+  "5_chat_noise": {
+    "windows": 24,
+    "exact": {
+      "live": 936,
+      "live_dropped": 0,
+      "held": 2880,
+      "held_accepted": 2880,
+      "held_motion": 892,
+      "held_any_nonzero": 2880,
+      "cancelled": 0
+    },
+    "learned": {
+      "live": 936,
+      "live_dropped": 54,
+      "held": 2880,
+      "held_accepted": 0,
+      "held_motion": 0,
+      "held_any_nonzero": 0,
+      "cancelled": 2
+    }
+  },
+  "20_clean_stop": {
+    "windows": 24,
+    "exact": {
+      "live": 2056,
+      "live_dropped": 0,
+      "held": 8,
+      "held_accepted": 0,
+      "held_motion": 0,
+      "held_any_nonzero": 0,
+      "cancelled": 0,
+      "started": 24,
+      "cancel4": 24,
+      "cancelled_end": 24,
+      "motion_while_frozen": 0,
+      "nonzero_while_frozen": 0,
+      "accepted_while_frozen": 0,
+      "has_motion_while_frozen": 0
+    },
+    "learned": {
+      "live": 2056,
+      "live_dropped": 1,
+      "held": 8,
+      "held_accepted": 0,
+      "held_motion": 0,
+      "held_any_nonzero": 0,
+      "cancelled": 0,
+      "started": 24,
+      "cancel4": 24,
+      "cancelled_end": 24,
+      "motion_while_frozen": 0,
+      "nonzero_while_frozen": 0,
+      "accepted_while_frozen": 0,
+      "has_motion_while_frozen": 0
+    }
+  },
+  "20_dot_stop": {
+    "windows": 24,
+    "exact": {
+      "live": 2056,
+      "live_dropped": 0,
+      "held": 8,
+      "held_accepted": 8,
+      "held_motion": 5,
+      "held_any_nonzero": 8,
+      "cancelled": 0,
+      "started": 24,
+      "cancel4": 0,
+      "cancelled_end": 0,
+      "motion_while_frozen": 40,
+      "nonzero_while_frozen": 336,
+      "accepted_while_frozen": 336,
+      "has_motion_while_frozen": 8
+    },
+    "learned": {
+      "live": 2056,
+      "live_dropped": 83,
+      "held": 8,
+      "held_accepted": 0,
+      "held_motion": 0,
+      "held_any_nonzero": 0,
+      "cancelled": 1,
+      "started": 23,
+      "cancel4": 22,
+      "cancelled_end": 23,
+      "motion_while_frozen": 0,
+      "nonzero_while_frozen": 1,
+      "accepted_while_frozen": 1,
+      "has_motion_while_frozen": 0
+    }
+  },
+  "20_bar_stop": {
+    "windows": 24,
+    "exact": {
+      "live": 2056,
+      "live_dropped": 0,
+      "held": 8,
+      "held_accepted": 8,
+      "held_motion": 3,
+      "held_any_nonzero": 8,
+      "cancelled": 0,
+      "started": 24,
+      "cancel4": 0,
+      "cancelled_end": 0,
+      "motion_while_frozen": 29,
+      "nonzero_while_frozen": 336,
+      "accepted_while_frozen": 336,
+      "has_motion_while_frozen": 6
+    },
+    "learned": {
+      "live": 2056,
+      "live_dropped": 81,
+      "held": 8,
+      "held_accepted": 0,
+      "held_motion": 0,
+      "held_any_nonzero": 0,
+      "cancelled": 1,
+      "started": 23,
+      "cancel4": 23,
+      "cancelled_end": 23,
+      "motion_while_frozen": 0,
+      "nonzero_while_frozen": 0,
+      "accepted_while_frozen": 0,
+      "has_motion_while_frozen": 0
+    }
+  },
+  "20_subtitles_stop": {
+    "windows": 24,
+    "exact": {
+      "live": 2056,
+      "live_dropped": 0,
+      "held": 8,
+      "held_accepted": 8,
+      "held_motion": 4,
+      "held_any_nonzero": 8,
+      "cancelled": 0,
+      "started": 24,
+      "cancel4": 0,
+      "cancelled_end": 0,
+      "motion_while_frozen": 52,
+      "nonzero_while_frozen": 336,
+      "accepted_while_frozen": 336,
+      "has_motion_while_frozen": 9
+    },
+    "learned": {
+      "live": 2056,
+      "live_dropped": 1,
+      "held": 8,
+      "held_accepted": 0,
+      "held_motion": 0,
+      "held_any_nonzero": 0,
+      "cancelled": 0,
+      "started": 24,
+      "cancel4": 24,
+      "cancelled_end": 24,
+      "motion_while_frozen": 0,
+      "nonzero_while_frozen": 0,
+      "accepted_while_frozen": 0,
+      "has_motion_while_frozen": 0
+    }
+  },
+  "20_noise_stop": {
+    "windows": 24,
+    "exact": {
+      "live": 2056,
+      "live_dropped": 0,
+      "held": 8,
+      "held_accepted": 8,
+      "held_motion": 1,
+      "held_any_nonzero": 8,
+      "cancelled": 0,
+      "started": 24,
+      "cancel4": 0,
+      "cancelled_end": 0,
+      "motion_while_frozen": 47,
+      "nonzero_while_frozen": 336,
+      "accepted_while_frozen": 336,
+      "has_motion_while_frozen": 6
+    },
+    "learned": {
+      "live": 2056,
+      "live_dropped": 145,
+      "held": 8,
+      "held_accepted": 0,
+      "held_motion": 0,
+      "held_any_nonzero": 0,
+      "cancelled": 2,
+      "started": 22,
+      "cancel4": 22,
+      "cancelled_end": 22,
+      "motion_while_frozen": 0,
+      "nonzero_while_frozen": 0,
+      "accepted_while_frozen": 0,
+      "has_motion_while_frozen": 0
+    }
+  },
+  "20_quantization_stop": {
+    "windows": 24,
+    "exact": {
+      "live": 2056,
+      "live_dropped": 0,
+      "held": 8,
+      "held_accepted": 8,
+      "held_motion": 6,
+      "held_any_nonzero": 8,
+      "cancelled": 0,
+      "started": 24,
+      "cancel4": 0,
+      "cancelled_end": 0,
+      "motion_while_frozen": 116,
+      "nonzero_while_frozen": 336,
+      "accepted_while_frozen": 336,
+      "has_motion_while_frozen": 16
+    },
+    "learned": {
+      "live": 2056,
+      "live_dropped": 215,
+      "held": 8,
+      "held_accepted": 0,
+      "held_motion": 0,
+      "held_any_nonzero": 0,
+      "cancelled": 2,
+      "started": 22,
+      "cancel4": 22,
+      "cancelled_end": 22,
+      "motion_while_frozen": 0,
+      "nonzero_while_frozen": 0,
+      "accepted_while_frozen": 0,
+      "has_motion_while_frozen": 0
+    }
+  },
+  "20_chat_noise_stop": {
+    "windows": 24,
+    "exact": {
+      "live": 2056,
+      "live_dropped": 0,
+      "held": 8,
+      "held_accepted": 8,
+      "held_motion": 5,
+      "held_any_nonzero": 8,
+      "cancelled": 0,
+      "started": 24,
+      "cancel4": 0,
+      "cancelled_end": 0,
+      "motion_while_frozen": 101,
+      "nonzero_while_frozen": 336,
+      "accepted_while_frozen": 336,
+      "has_motion_while_frozen": 11
+    },
+    "learned": {
+      "live": 2056,
+      "live_dropped": 194,
+      "held": 8,
+      "held_accepted": 0,
+      "held_motion": 0,
+      "held_any_nonzero": 0,
+      "cancelled": 2,
+      "started": 22,
+      "cancel4": 22,
+      "cancelled_end": 22,
+      "motion_while_frozen": 0,
+      "nonzero_while_frozen": 0,
+      "accepted_while_frozen": 0,
+      "has_motion_while_frozen": 0
+    }
+  }
+}

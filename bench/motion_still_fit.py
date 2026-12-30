@@ -188,6 +188,8 @@ def decode(raw):
     hidden = int.from_bytes(raw[4:8], "big")
     if not 1 <= hidden <= 64:
         raise ValueError("hidden")
+    if len(raw) != 8 + 4 * (2 * DIM + hidden * (DIM + 2) + 2):
+        raise ValueError("size")
     values = np.frombuffer(raw[8:], dtype=">f4").astype("f")
     if not np.isfinite(values).all() or np.abs(values).max() > 256:
         raise ValueError("parameters")

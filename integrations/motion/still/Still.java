@@ -45,7 +45,13 @@ final class Still {
 
     float probability(byte[] rgb,byte[] anchor) {
         if(!delta.compare(rgb,anchor))return 0;
-        float[] x=delta.x;
+        return score(delta.x);
+    }
+
+    // Consumes scratch space. Also used to check every development pair
+    // against the training implementation before independent replay.
+    float score(float[] x) {
+        if(x.length != Delta.SIZE)throw new IllegalArgumentException("feature width");
         for(int j=0;j<x.length;j++)x[j]=Math.max(-6f,Math.min(6f,(x[j]-m[j])*s[j]));
         float logit=bias;
         for(int k=0;k<c.length;k++){

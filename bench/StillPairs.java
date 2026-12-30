@@ -112,12 +112,14 @@ public final class StillPairs {
             for(int condition=0;condition<3;condition++){
                 int fault=condition==0?CLEAN:mode;
                 int previous=condition==0?i-1:j;
-                paint(a,source[previous],fault,overlay,i-1);
+                // The retained anchor can predate the most recent display update.
+                paint(a,source[previous],fault,overlay,previous);
                 paint(b,source[condition==2?previous:i],fault,overlay,i);
                 boolean fresh=condition==0 ? !Arrays.equals(source[i],source[i-1]):unique&&condition==1;
                 out.writeByte(fault);
                 out.writeByte(fresh?1:0);
-                out.writeByte(delta.compare(a,b)?1:0);
+                // Use current minus anchor, in the same order as Still.observed().
+                out.writeByte(delta.compare(b,a)?1:0);
                 for(float v:delta.x)out.writeFloat(v);
             }
         }
