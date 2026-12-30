@@ -345,3 +345,50 @@ fn no_pattern_fallback_can_lose_a_late_outlier() {
     assert_eq!(a.count, 1);
     assert_eq!(a.quotes[0].line, 8501);
 }
+
+#[test]
+fn literal_is_bound_to_exact_unicode_offsets_and_revocable() {
+    let source = "📄 Цена 41 ₽. Итоговая сумма 41 ₽.";
+    let answer = "41 ₽";
+    let offset = source.rfind(answer).unwrap();
+    let chars = source[..offset].chars().count() as u64;
+    let mut r = Reader::default();
+    r.begin("".into());
+    r.found = Some(Results {
+        quotes: vec![index::Passage {
+            text: source.to_string(),
+            line: 1,
+            offset: 0,
+            focus: (0, source.len()),
+            value: None,
+            sentence: true,
+            strong: true,
+            left: false,
+            right: false,
+        }],
+        ..Default::default()
+    });
+    for (position, raw) in [
+        (None, answer),
+        (Some(chars + 1), answer),
+        (Some(chars), "42 ₽"),
+        (Some(u64::MAX), answer),
+    ] {
+        r.pending = Some((0, true));
+        r.receive_at(raw, false, position);
+        assert!(r.literal.is_none() && !r.notice.is_empty());
+    }
+    r.pending = Some((0, true));
+    r.receive_at(answer, false, Some(chars));
+    assert_eq!(r.literal, Some((0, offset, offset + answer.len())));
+    r.reset();
+    r.receive_at(answer, false, Some(chars));
+    assert!(r.literal.is_none());
+    r.pending = Some((1, true));
+    r.stop();
+    r.receive_at(answer, false, Some(chars));
+    assert!(r.literal.is_none());
+}
+
+#[path = "live.rs"]
+mod live;

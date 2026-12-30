@@ -80,7 +80,9 @@ pub struct Reader {
     query: String,
     found: Option<Results>,
     explained: Option<(usize, String)>,
-    pending: Option<usize>,
+    pending: Option<(usize, bool)>,
+    literal: Option<(usize, usize, usize)>,
+    requested: Option<usize>,
     notice: String,
     round: u64,
 }
@@ -107,6 +109,8 @@ impl Reader {
         self.query.clear();
         self.found = None;
         self.explained = None;
+        self.literal = None;
+        self.requested = None;
         self.pending = None;
         self.notice.clear();
         self.round = self.round.wrapping_add(1);
@@ -210,7 +214,12 @@ impl Reader {
         }
     }
     pub fn receive(&mut self, s: &str, error: bool) {
-        let Some(n) = self.pending.take() else { return };
+        self.receive_at(s, error, None);
+    }
+    pub fn receive_at(&mut self, s: &str, error: bool, position: Option<u64>) {
+        let Some((n, extract)) = self.pending.take() else {
+            return;
+        };
         if self.open {
             if error || s.is_empty() {
                 self.notice = if s.is_empty() {
@@ -218,6 +227,22 @@ impl Reader {
                 } else {
                     s.into()
                 };
+            } else if extract {
+                // Python sends Unicode character indices. Resolve to the exact
+                // UTF-8 bytes of this passage and verify the complete substring.
+                self.literal = self.found.as_ref().and_then(|found| {
+                    let p = found.quotes.get(n)?;
+                    if s.chars().count() > 230 || s.trim().is_empty() || s.contains(['\n', '\r']) {
+                        return None;
+                    }
+                    let start = usize::try_from(position?).ok()?;
+                    let a = p.text.char_indices().nth(start)?.0;
+                    let b = a.checked_add(s.len())?;
+                    (p.text.get(a..b) == Some(s)).then_some((n, a, b))
+                });
+                if self.literal.is_none() {
+                    self.notice = "Ответ не совпал с текстом строки. Выбери другую цитату.".into();
+                }
             } else {
                 self.explained = Some((n, s.chars().take(1400).collect()));
             }

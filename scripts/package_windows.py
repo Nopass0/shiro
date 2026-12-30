@@ -105,6 +105,10 @@ OPTIONAL_MODELS = (
     "windows_help.npz",
     "help_acoustic.npz",
     "help_context.npz",
+    "reader_fields.npz",
+    "reader_records.onnx",
+    "reader_prose.onnx",
+    "reader_quality.npz",
     "drag.onnx",
     "drag_seams.onnx",
     "arc.npz",
@@ -808,6 +812,14 @@ See RuBERT-LICENSE.txt. Shiro converted the encoder to ONNX and separated
 the quantized token embedding table, scales and vocabulary.
 https://huggingface.co/sergeyzh/rubert-tiny-turbo/tree/93769a3baad2b037e5c2e4312fccf6bcfe082bf1
 https://huggingface.co/cointegrated/rubert-tiny2/tree/e8ed3b0c8bbf4fb6984c3de043bf7d2f4e5969ae
+
+Shiro reader models use the shared RuBERT embeddings above. Modified encoder,
+trained start/end projections, small document field classifier and quantization.
+Training on Russian TyDi QA GoldP, Clark et al., 2020. Apache 2.0 annotations.
+The source passages are from Wikipedia contributors (CC BY-SA 3.0).
+No passages from the source corpus are included in this package.
+https://github.com/google-research-datasets/tydiqa
+https://creativecommons.org/licenses/by-sa/3.0/
 """.replace(
             b"Original ASR model and vocabulary, renamed.",
             b"ASR model modified by Shiro. 137 MatMul projections use dynamic\n"
@@ -1061,6 +1073,12 @@ Data and models
         text += (
             "* Shiro streaming speech. Adapted local speech predictor and "
             "Vocos mel-24kHz, ONNX conversion. See licenses/Vocos-MIT.txt.\n"
+        )
+    if "models/reader_prose.onnx" in pkg.paths:
+        pkg.copy(Path("models/licenses/Reader-MIT.txt"), "licenses/Reader-MIT.txt")
+        text += (
+            "* Shiro Prose uses modified Den4ikAI/rubert-tiny-squad weights. "
+            "See licenses/Reader-MIT.txt.\n"
         )
     if Path("models/licenses/VPT-MIT.txt").is_file():
         pkg.copy(Path("models/licenses/VPT-MIT.txt"), "licenses/VPT-MIT.txt")

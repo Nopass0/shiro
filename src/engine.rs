@@ -1257,7 +1257,7 @@ impl App {
             "excerpt" => {
                 if self.state.reader.active() && v["id"].as_u64() == Some(self.state.id) {
                     self.state.busy = false;
-                    self.state.reader.receive(body, v["error"] == true);
+                    self.state.reader.receive_at(body, v["error"] == true, v["start"].as_u64());
                 }
             }
             "ready" => {

@@ -1,0 +1,113 @@
+{
+  "weights": {
+    "reader_fields.npz": "00f9d080c269d10f71292ccbe7256e6467fe0ee5a58888befe8eefe09c7a8061",
+    "reader_records.onnx": "f04b88db3c279871bf6185457a374cb7c2f5aa1c9ae95b3702bd572fd464f871",
+    "reader_prose.onnx": "6291f82e2f9e8c5d0ed37478aa4739011ff4c5143635e243ff892441b00890d6",
+    "reader_quality.npz": "4383093e83f554253c67ce34e77e4d2d1a4135ec40927635150558d437cbf07b"
+  },
+  "protocol": "d64dc7d078269374658541feb489bc35b18b44acc4b53f7a28230b8037328f05",
+  "selection": "test",
+  "data_hashes": {
+    "office": "a48c0dcfde213a81c628bce9a373cd86f77e8b41321c91453ea2591b972c1b99",
+    "independent": "ac4d6f30c01c0ac202970614f4556d8af7e0ec6cd4a25260e77fddf2cdf180e2",
+    "tydi": "b422dd91fa3174860a3065c07bc643e3481cac9430e99ffbb05e76809067513c",
+    "crossed": "b7cb090d50b3f95fbc76b0db47034082417f7381a2672e8875859b9933744841"
+  },
+  "corpus": {
+    "office": {
+      "cases": 500,
+      "counts": {
+        "negative": 300,
+        "abstain": 288,
+        "false": 12,
+        "answerable": 200,
+        "exact": 147,
+        "miss": 53
+      },
+      "routes": {
+        "none": 341,
+        "record": 159
+      },
+      "literal_offsets": 147,
+      "selected": 159,
+      "exact_per_answer": 0.92453,
+      "token_f1_per_answer": 0.92453,
+      "recall": 0.735,
+      "p50_p95_ms": [
+        7.323,
+        11.79
+      ],
+      "outcome_hash": "1d6589ba963fe70adb2a72d6864f52d96d937d2812c2977024e04bb634b39964"
+    },
+    "independent": {
+      "cases": 75,
+      "counts": {
+        "answerable": 50,
+        "miss": 49,
+        "negative": 25,
+        "abstain": 25,
+        "wrong": 1
+      },
+      "routes": {
+        "none": 74,
+        "prose": 1
+      },
+      "literal_offsets": 0,
+      "selected": 1,
+      "exact_per_answer": 0.0,
+      "token_f1_per_answer": 0.66667,
+      "recall": 0.0,
+      "p50_p95_ms": [
+        5.562,
+        8.811
+      ],
+      "outcome_hash": "1edb2a7ec802209aec063b66e7e61fb7016db573c11ea02d79f1c7b72a993a3f"
+    },
+    "tydi": {
+      "cases": 812,
+      "counts": {
+        "answerable": 812,
+        "miss": 734,
+        "exact": 59,
+        "wrong": 19
+      },
+      "routes": {
+        "none": 734,
+        "prose": 76,
+        "record": 2
+      },
+      "literal_offsets": 59,
+      "selected": 78,
+      "exact_per_answer": 0.75641,
+      "token_f1_per_answer": 0.82893,
+      "recall": 0.07266,
+      "p50_p95_ms": [
+        7.727,
+        30.456
+      ],
+      "outcome_hash": "16a0da3e3816e196a004d1aa842f6f58b816e57f26cf321e15044281ab364206"
+    },
+    "crossed": {
+      "cases": 812,
+      "counts": {
+        "negative": 812,
+        "abstain": 810,
+        "false": 2
+      },
+      "routes": {
+        "none": 810,
+        "record": 2
+      },
+      "literal_offsets": 0,
+      "selected": 2,
+      "exact_per_answer": 0.0,
+      "token_f1_per_answer": 0.0,
+      "recall": 0.0,
+      "p50_p95_ms": [
+        7.422,
+        29.494
+      ],
+      "outcome_hash": "1a0e540cc1299ff87294aaa798743e89218c903b946169f76cbe0bd769527fac"
+    }
+  }
+}

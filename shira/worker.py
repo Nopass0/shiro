@@ -89,7 +89,9 @@ class Local:
             models, path=(folder / "preferences.json") if folder else None
         )
         self.folder = folder
-        self.models, self.gguf = models, gguf
+        self.base, self.models, self.gguf = base, models, gguf
+        self.doc_reader = None
+        self.doc_used = 0.0
         self.history = collections.deque(maxlen=8)
         self.faq = list(dialogue())
         self.lookup = {
@@ -119,6 +121,8 @@ class Local:
         self.search.expire()
         self.collect_dialogue()
         now = time.monotonic()
+        if self.doc_reader is not None and now - self.doc_used > 40:
+            self.doc_reader = None
         if self.generator is not None and now - self.touched > 90:
             self.generator.close()
             self.generator = None
@@ -828,6 +832,7 @@ class Local:
         return answer(text, "memory", silent=True, saved=ok)
 
     def close(self):
+        self.doc_reader = None
         self.collect_dialogue(wait=True)
         self.search.reset()
         self.episodes.close()

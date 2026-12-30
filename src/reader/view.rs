@@ -6,12 +6,13 @@ use std::sync::atomic::Ordering;
 
 enum Intent {
     Play(String),
-    Explain(usize),
+    Explain(usize, bool),
     Pick,
     Release,
 }
 
-fn quoted(p: &Passage) -> LayoutJob {
+fn quoted(p: &Passage, literal: Option<(usize, usize)>, show_hint: bool) -> LayoutJob {
+    let (from, to) = literal.unwrap_or(p.focus);
     let mut job = LayoutJob::default();
     let plain = TextFormat {
         font_id: font(15., false),
@@ -27,21 +28,28 @@ fn quoted(p: &Passage) -> LayoutJob {
     if p.left {
         job.append("…", 0., plain.clone());
     }
-    job.append(&p.text[..p.focus.0], 0., plain.clone());
-    if let Some((a, b)) = p.value {
+    if literal.is_none() && !show_hint {
+        job.append(&p.text, 0., plain.clone());
+        if p.right {
+            job.append("…", 0., plain);
+        }
+        return job;
+    }
+    job.append(&p.text[..from], 0., plain.clone());
+    if let Some((a, b)) = literal.or(p.value.filter(|_| p.strong)) {
         let key = TextFormat {
             font_id: font(15., true),
             color: Color32::from_rgb(9, 35, 38),
             background: MINT,
             ..Default::default()
         };
-        job.append(&p.text[p.focus.0..a], 0., focus.clone());
+        job.append(&p.text[from..a], 0., focus.clone());
         job.append(&p.text[a..b], 0., key);
-        job.append(&p.text[b..p.focus.1], 0., focus);
+        job.append(&p.text[b..to], 0., focus);
     } else {
         job.append(&p.text[p.focus.0..p.focus.1], 0., focus);
     }
-    job.append(&p.text[p.focus.1..], 0., plain.clone());
+    job.append(&p.text[to..], 0., plain.clone());
     if p.right {
         job.append("…", 0., plain);
     }
@@ -58,7 +66,7 @@ fn short(s: &str, limit: usize) -> String {
 }
 
 impl Reader {
-    fn render(&self, ui: &mut Ui, can_explain: bool) -> Option<Intent> {
+    fn render(&self, ui: &mut Ui, ready: bool, can_explain: bool) -> Option<Intent> {
         let mut intent = None;
         if let Some(doc) = self.doc.as_ref() {
             card(PANEL, 12).show(ui, |ui| {
@@ -140,28 +148,40 @@ impl Reader {
                             if ui.small_button("Скопировать").on_hover_text("Скопировать цитату с именем файла и номером строки").clicked(){
                                 ui.ctx().copy_text(format!("{} · строка {}\n{}{}{}",doc.name,p.line,if p.left{"…"}else{""},p.text,if p.right{"…"}else{""}));
                             }
-                            if ui.add_enabled(can_explain && !self.working()&&!found.quoted,Button::new("Объяснить").small())
+                            if ui.add_enabled(ready && !self.working()&&!found.quoted,Button::new("Найти ответ").small())
+                                    .on_hover_text("Проверить весь видимый фрагмент и выделить точную цитату. Работает и в Lite.")
+                                    .on_disabled_hover_text(if found.quoted{"Введи вопрос вместо точной фразы."}else{"Дождись готовности помощницы."})
+                                    .clicked(){intent=Some(Intent::Explain(n,true));}
+                            if ui.add_enabled(ready && can_explain && !self.working()&&!found.quoted,Button::new("Объяснить").small())
                                     .on_hover_text("Отправить только этот фрагмент и вопрос локальной языковой модели")
                                     .on_disabled_hover_text(if found.quoted{"Для объяснения задай вопрос без кавычек."}else{"Нужна полная сборка с локальным языковым модулем."})
-                                    .clicked(){intent=Some(Intent::Explain(n));}
+                                    .clicked(){intent=Some(Intent::Explain(n,false));}
                         });
                         ui.add_space(2.);
-                        if p.sentence && !p.strong {
+                        let literal = self.literal.and_then(|(idx,a,b)| (idx==n).then_some((a,b)));
+                        let show_hint = self.requested != Some(n);
+                        if p.sentence && !p.strong && show_hint {
                             ui.label(text("Подходят разные фразы. Сверь с контекстом.",12.,AMBER));
                         }
-                        if let Some((a,b))=p.value {
+                        if let Some((a,b))=literal.or(p.value.filter(|_|p.strong && show_hint)) {
                             let v=&p.text[a..b];
                             ui.horizontal_wrapped(|ui|{
-                                ui.label(text("Возможный ответ",13.,MUTE));
+                                ui.label(text(if literal.is_some(){"Цитата · сверь с вопросом"}else{"Возможный ответ"},13.,MUTE));
                                 ui.add(Label::new(title(v,17.,MINT)).wrap().selectable(true));
+                                if literal.is_some() && ui.small_button("Копировать ответ").clicked() {
+                                    ui.ctx().copy_text(v.to_owned());
+                                }
                                 if ui.small_button("Слушать ответ").clicked(){
                                     intent=Some(Intent::Play(v.to_owned()));
                                 }
                             });
                         }
-                        ui.add(Label::new(quoted(p)).wrap().selectable(true));
-                        if self.pending==Some(n){
-                            ui.horizontal_wrapped(|ui|{ui.spinner();ui.label(text("Готовлю объяснение…",13.,LILAC));});
+                        ui.add(Label::new(quoted(p, literal, show_hint)).wrap().selectable(true));
+                        if !show_hint && literal.is_none() && self.pending.is_none() && !self.notice.is_empty() {
+                            ui.label(text(&self.notice,13.,AMBER));
+                        }
+                        if let Some((_,extract))=self.pending.filter(|(idx,_)|*idx==n){
+                            ui.horizontal_wrapped(|ui|{ui.spinner();ui.label(text(if extract{"Сверяю цитату…"}else{"Готовлю объяснение…"},13.,LILAC));});
                         }
                         if let Some((idx,answer))=&self.explained {
                             if *idx==n {
@@ -316,12 +336,17 @@ impl App {
                 .max_height(h)
                 .auto_shrink([false, false])
                 .show(ui, |ui| {
-                    intent = r.render(ui, self.state.ready);
+                    let full = self.root.join("gguf/Qwen3.5-2B-Q4_K_M.gguf").is_file()
+                        || self
+                            .root
+                            .join(".local/gguf/Qwen3.5-2B-Q4_K_M.gguf")
+                            .is_file();
+                    intent = r.render(ui, self.state.ready, full);
                 });
         });
         let status = if !self.state.partial.is_empty() {
             &self.state.partial
-        } else if !r.notice.is_empty() {
+        } else if !r.notice.is_empty() && (r.requested.is_none() || r.literal.is_some()) {
             &r.notice
         } else {
             "Поиск в файле    ·    F9 остановить    ·    Esc закрыть"
@@ -329,7 +354,11 @@ impl App {
         ui.label(text(
             short(status, 86),
             13.,
-            if r.notice.is_empty() { MUTE } else { AMBER },
+            if r.notice.is_empty() || r.requested.is_some() && r.literal.is_none() {
+                MUTE
+            } else {
+                AMBER
+            },
         ));
         match intent {
             Some(Intent::Pick) => {
@@ -349,15 +378,29 @@ impl App {
                 }
             }
             Some(Intent::Play(t)) => self.play(&t, "", true),
-            Some(Intent::Explain(n)) => {
+            Some(Intent::Explain(n, extract)) => {
                 let r = &mut self.state.reader;
                 let p = &r.found.as_ref().unwrap().quotes[n];
-                let msg = json!({"cmd":"excerpt","query":r.query,"excerpt":if p.sentence{&p.text[p.focus.0..p.focus.1]}else{&p.text}});
+                let msg = if extract {
+                    json!({"cmd":"excerpt","query":r.query,"excerpt":p.text,"extract":true})
+                } else {
+                    json!({"cmd":"excerpt","query":r.query,"excerpt":if p.sentence{&p.text[p.focus.0..p.focus.1]}else{&p.text}})
+                };
                 r.notice.clear();
                 r.explained = None;
+                if extract {
+                    r.requested = Some(n);
+                    r.literal = None;
+                    // An explicit check supersedes all preliminary value guesses.
+                    if let Some(found) = &mut r.found {
+                        for quote in &mut found.quotes {
+                            quote.value = None;
+                        }
+                    }
+                }
                 self.command(msg);
                 if self.state.busy {
-                    self.state.reader.pending = Some(n);
+                    self.state.reader.pending = Some((n, extract));
                 }
             }
             None => {}

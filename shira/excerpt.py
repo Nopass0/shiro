@@ -85,6 +85,49 @@ def supported(reply, quote):
     )
 
 
+TINY_UNAVAILABLE = "Не нашла локальные веса для поиска цитаты."
+TINY_REFUSE = "Не уверена, какой фрагмент ответит на вопрос. Проверь выделенную строку."
+
+
+def extract(app, query, quote, cancel, done):
+    # Do not collapse whitespace. All offsets refer to the visible source.
+    if not isinstance(quote, str):
+        return done(BAD, True)
+    if len(quote) > 1536 or len(query) > 320:
+        return done(LIMIT, True)
+    if not quote.strip() or any(
+        unicodedata.category(c) in ("Cc", "Cf", "Cs") and c not in "\t\n\r"
+        for c in quote
+    ):
+        return done(BAD, True)
+    if evidence(query, quote) != quote:
+        # Deleting a sentence could also discard an entity or a correction.
+        return done(TINY_REFUSE, True)
+    if cancel():
+        return
+    from .doc_reader import DocumentReader
+
+    if app.doc_reader is None:
+        app.doc_reader = DocumentReader(
+            app.base, app.models, app.actions.router.semantic
+        )
+    app.doc_used = time.monotonic()
+    try:
+        hit = app.doc_reader.predict(query, quote, cancel)
+    except (OSError, ValueError, RuntimeError):
+        app.doc_reader = None
+        return done(TINY_UNAVAILABLE, True)
+    if cancel():
+        return
+    if hit is None or not (0 <= hit.begin < hit.end <= len(quote)):
+        return done(TINY_REFUSE, True)
+    raw = quote[hit.begin : hit.end]
+    if not raw.strip() or len(raw) > 230 or any(c in raw for c in "\n\r"):
+        return done(TINY_REFUSE, True)
+    app.doc_used = time.monotonic()
+    return done(raw, start=hit.begin)
+
+
 def explain(app, obj, cancel):
     # Remove raw values from the bridge job before sending any output.
     query = obj.pop("query", None)
@@ -92,12 +135,17 @@ def explain(app, obj, cancel):
     if cancel():
         return
 
-    def done(text, error=False):
+    def done(text, error=False, **details):
         if not cancel():
-            app.send("excerpt", id=obj.get("id"), text=text, error=error)
+            app.send("excerpt", id=obj.get("id"), text=text, error=error, **details)
 
     try:
-        query, quote = clean_line(query), clean_line(quote)
+        query = clean_line(query)
+        if "extract" in obj:
+            if obj.pop("extract") is not True:
+                return done(BAD, True)
+            return extract(app, query, quote, cancel, done)
+        quote = clean_line(quote)
     except (TypeError, ValueError):
         return done(BAD, True)
     if len(query) > 320 or len(quote) > 1536:
@@ -110,7 +158,11 @@ def explain(app, obj, cancel):
             return done(UNAVAILABLE, True)
         from .dialogue import Dialogue
 
-        app.generator = Dialogue(app.gguf, app.models, threads=3, backend="auto")
+        from .worker import dialogue_policy
+
+        app.generator = Dialogue(
+            app.gguf, app.models, threads=3, backend="auto", verify=dialogue_policy()
+        )
     generator = app.generator
     app.touched = time.monotonic()
     request = (
