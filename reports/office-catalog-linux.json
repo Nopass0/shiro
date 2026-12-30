@@ -1,0 +1,137 @@
+{
+  "transport": "egui CPU",
+  "source": "Local cl15, synthetic directory and fixed requests. No microphone or user data.",
+  "viewport": [
+    892,
+    832
+  ],
+  "elapsed_ms": 88531,
+  "frames": 33,
+  "frames_sha256": "a2d1f0011ae0d43f61d6dd85042d2a4d203baf4274d48d1c598c0ac7b013a056",
+  "driver_clicks": 16,
+  "ocr_reads": [
+    2,
+    2,
+    2
+  ],
+  "commands": [
+    {
+      "wav": "folder-04.wav",
+      "sha256": "d873a515edd01f13fd99b12595d0688198990f988e80e33aa3ccb6d762bc40b6",
+      "text": "выбери таблицу заря сверь поставки",
+      "voiced_segments": 1,
+      "partials": 8,
+      "pcm_duration_ms": 2688,
+      "startup_ms": 11335,
+      "sent_ms": 4064,
+      "skew_p95_ms": 6,
+      "skew_max_ms": 9,
+      "events_sound": 8,
+      "last_heard_ms": 3918,
+      "plan_ms": 3962,
+      "after_last_heard_ms": 44,
+      "after_pcm_ms": 1018,
+      "review": null
+    },
+    {
+      "wav": "folder-05.wav",
+      "sha256": "cd58aafbc061c342f05ead7c39cca2c6321dd0d6be1ed3cb7ee29eda2718bdc6",
+      "text": "выбери таблицу смена и сверь выручку",
+      "voiced_segments": 1,
+      "partials": 8,
+      "pcm_duration_ms": 2752,
+      "startup_ms": 0,
+      "sent_ms": 4128,
+      "skew_p95_ms": 8,
+      "skew_max_ms": 21,
+      "events_sound": 9,
+      "last_heard_ms": 4298,
+      "plan_ms": 4309,
+      "after_last_heard_ms": 11,
+      "after_pcm_ms": 1301,
+      "review": [
+        "Смена.csv",
+        "Сверь выручку"
+      ]
+    },
+    {
+      "wav": "folder-12.wav",
+      "sha256": "03390404fbaf6829643fe99e49c0b66bc17b6e5c11cb1a7b7fdec04371c486fa",
+      "text": "выбери таблицу склад проверь доход",
+      "voiced_segments": 1,
+      "partials": 8,
+      "pcm_duration_ms": 2635,
+      "startup_ms": 0,
+      "sent_ms": 4032,
+      "skew_p95_ms": 294,
+      "skew_max_ms": 453,
+      "events_sound": 9,
+      "last_heard_ms": 8883,
+      "plan_ms": 8893,
+      "after_last_heard_ms": 10,
+      "after_pcm_ms": 6002,
+      "review": [
+        "Склад.xlsx",
+        "Сверь доход"
+      ]
+    },
+    {
+      "wav": "folder-15.wav",
+      "sha256": "d6bb892f24e39477b4c0290bafc456127db054738ab7e13ccbcb2ff4912aad08",
+      "text": "выбери письмо смена и проверь возвраты",
+      "voiced_segments": 1,
+      "partials": 9,
+      "pcm_duration_ms": 3157,
+      "startup_ms": 0,
+      "sent_ms": 4544,
+      "skew_p95_ms": 197,
+      "skew_max_ms": 389,
+      "events_sound": 10,
+      "last_heard_ms": 6294,
+      "plan_ms": 6296,
+      "after_last_heard_ms": 2,
+      "after_pcm_ms": 2883,
+      "review": [
+        "Смена.eml",
+        "Сверь возвраты"
+      ]
+    }
+  ],
+  "products": [
+    {
+      "name": "Смена.csv",
+      "label": "Выручка",
+      "input_sha256": "dac9a23fc0af5b3022f9f0460c426c118f0e3b9f4811372565bb040c272c35e5",
+      "book_sha256": "740b49a9fb1762c15a86080426d7dd1eac69c04f639cdaf076e5da91df0d50a7",
+      "before": "1 555,00",
+      "computed": "1 550,00",
+      "difference": "−5,00",
+      "archived": true,
+      "input_unchanged": true,
+      "draft_sha256": "345835ed44a1c0bd72739d6d5fa4ff7357249c5adf0d9b55d8055bfa6126970c",
+      "recipients": 0
+    },
+    {
+      "name": "Склад.xlsx",
+      "label": "Доход, ₽",
+      "input_sha256": "e981ef60f8401a93e93655b7f09c38c8da76d07add51e65b5b48b89a9c1d8765",
+      "book_sha256": "9f956996698cc4b32d2a9eb1287127b1d9e4efe1afe4b7a81ef04ca53ff91f93",
+      "before": "750,00",
+      "computed": "750,50",
+      "difference": "0,50",
+      "archived": false,
+      "input_unchanged": true
+    },
+    {
+      "name": "Смена.eml",
+      "label": "Возвраты",
+      "input_sha256": "d62355fa46c604ade305dc84b06bce59e3c73e715a2213527ba7f854e1c80663",
+      "book_sha256": "3eb0cc8f0a77ce7fe6ef1575034c3dc05c7552afd68869713ee95de3a9329b5f",
+      "before": "−11,00",
+      "computed": "−10,00",
+      "difference": "1,00",
+      "archived": true,
+      "input_unchanged": true
+    }
+  ]
+}

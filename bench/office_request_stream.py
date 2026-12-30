@@ -67,8 +67,7 @@ def source(index):
     return ref
 
 
-def audit(packet, index):
-    ref = source(index)
+def delivery(packet, ref):
     check(
         packet["sha256"] == ref["sha256"] and packet["no_device"],
         "Источник аудиофрагмента",
@@ -129,26 +128,6 @@ def audit(packet, index):
         "Оборванная фраза",
     )
     text = " ".join(t["text"] for t in turns)
-    try:
-        proposal = plan(text, 419956091, load("models"))
-    except Clarify as message:
-        check(
-            index == 4
-            and str(message) == QUESTION
-            and packet.get("question") == QUESTION,
-            "Уточнение должно относиться к потере цели",
-        )
-        proposal = None
-    else:
-        check(
-            index != 4 and packet.get("question") is None,
-            "Ожидалось уточнение, а получен план",
-        )
-        proposal.pop("score", None)
-    check(
-        packet["goal_matches"] and proposal == ref["expected"] == packet["proposal"],
-        "Ожидались другие поля или условие",
-    )
     last = turns[-1]["ms"]
     check(
         last == packet["last_heard_ms"] <= packet["proposal_ms"]
@@ -171,8 +150,33 @@ def audit(packet, index):
         "plan_ms": packet["proposal_ms"],
         "after_last_heard_ms": packet["proposal_ms"] - last,
         "after_pcm_ms": packet["proposal_ms"] - 8 * 32 - length,
-        "goal": proposal,
     }
+
+
+def audit(packet, index):
+    ref = source(index)
+    report = delivery(packet, ref)
+    try:
+        proposal = plan(report["text"], 419956091, load("models"))
+    except Clarify as message:
+        check(
+            index == 4
+            and str(message) == QUESTION
+            and packet.get("question") == QUESTION,
+            "Уточнение должно относиться к потере цели",
+        )
+        proposal = None
+    else:
+        check(
+            index != 4 and packet.get("question") is None,
+            "Ожидалось уточнение, а получен план",
+        )
+        proposal.pop("score", None)
+    check(
+        packet["goal_matches"] and proposal == ref["expected"] == packet["proposal"],
+        "Ожидались другие поля или условие",
+    )
+    return report | {"goal": proposal}
 
 
 def inspect(folder):

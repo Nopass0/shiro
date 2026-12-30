@@ -1,0 +1,220 @@
+{
+  "identity": "44069a7bec1383d13f0e3549b41d104f5b9a0f48f3d1a4f0a5e70b922e5196a5",
+  "source": "cl15, c79f8de, one CPU thread, no microphone, invented test commands",
+  "population": 20,
+  "verbatim": [
+    4,
+    5,
+    8,
+    12,
+    13,
+    15,
+    16,
+    20
+  ],
+  "samples": [
+    {
+      "text": "Выбери таблицу Заря, сверь поставки.",
+      "seed": 902034,
+      "mode": "playful",
+      "wav": "folder-04.wav",
+      "sha256": "d873a515edd01f13fd99b12595d0688198990f988e80e33aa3ccb6d762bc40b6",
+      "sha256_pcm": "22a36b9d4ecc962ecb2d5e9320fe9dfeb020cf163b1c01a7791124c45850f38f",
+      "seconds": 2.688,
+      "transcript": [
+        "выбери таблицу заря сверь поставки"
+      ],
+      "expected": null
+    },
+    {
+      "text": "Выбери таблицу Смена и сверь выручку.",
+      "seed": 902035,
+      "mode": "neutral",
+      "wav": "folder-05.wav",
+      "sha256": "cd58aafbc061c342f05ead7c39cca2c6321dd0d6be1ed3cb7ee29eda2718bdc6",
+      "sha256_pcm": "95998be89ac26d38fc88e0ae686373012b24cda779bc560f4bf7e22c744cc540",
+      "seconds": 2.752,
+      "transcript": [
+        "выбери таблицу смена и сверь выручку"
+      ],
+      "expected": [
+        "Смена.csv",
+        "Сверь выручку"
+      ]
+    },
+    {
+      "text": "Выбери таблицу Склад, проверь доход.",
+      "seed": 902042,
+      "mode": "playful",
+      "wav": "folder-12.wav",
+      "sha256": "03390404fbaf6829643fe99e49c0b66bc17b6e5c11cb1a7b7fdec04371c486fa",
+      "sha256_pcm": "a39bd836ef2b1e41171381d6d23264060822576e406f63d855f27ebe30adf1cc",
+      "seconds": 2.6346875,
+      "transcript": [
+        "выбери таблицу склад проверь доход"
+      ],
+      "expected": [
+        "Склад.xlsx",
+        "Сверь доход"
+      ]
+    },
+    {
+      "text": "Выбери письмо Смена и проверь возвраты.",
+      "seed": 902045,
+      "mode": "calm",
+      "wav": "folder-15.wav",
+      "sha256": "d6bb892f24e39477b4c0290bafc456127db054738ab7e13ccbcb2ff4912aad08",
+      "sha256_pcm": "6e4998059be43c84bd5d287789429c26efa21da8907049f781dc20793172bd78",
+      "seconds": 3.157375,
+      "transcript": [
+        "выбери письмо смена и проверь возвраты"
+      ],
+      "expected": [
+        "Смена.eml",
+        "Сверь возвраты"
+      ]
+    }
+  ],
+  "attempts": [
+    {
+      "wav": "folder-01.wav",
+      "transcript": [
+        "выбери таблицу смена сверь поставки и выружку"
+      ],
+      "sha256_pcm": "04d673f52c364dfe644b8458bd11ab159f243e3f3e345ba8ced86039e2439256"
+    },
+    {
+      "wav": "folder-02.wav",
+      "transcript": [
+        "выбели письмо отчет свель возвраты"
+      ],
+      "sha256_pcm": "cb4043027173f2a0f9d2eeb58dd005b693b268661313c316c6a073b03df17ff8"
+    },
+    {
+      "wav": "folder-03.wav",
+      "transcript": [
+        "выбери таблицу склад весь доход"
+      ],
+      "sha256_pcm": "75d958522d804f2aafd9e91af7471d9d3cee75ee0bdacc7904fd284f8ad332e0"
+    },
+    {
+      "wav": "folder-04.wav",
+      "transcript": [
+        "выбери таблицу заря сверь поставки"
+      ],
+      "sha256_pcm": "22a36b9d4ecc962ecb2d5e9320fe9dfeb020cf163b1c01a7791124c45850f38f"
+    },
+    {
+      "wav": "folder-05.wav",
+      "transcript": [
+        "выбери таблицу смена и сверь выручку"
+      ],
+      "sha256_pcm": "95998be89ac26d38fc88e0ae686373012b24cda779bc560f4bf7e22c744cc540"
+    },
+    {
+      "wav": "folder-06.wav",
+      "transcript": [
+        "выбери письмо отчет и сверь возврата"
+      ],
+      "sha256_pcm": "b297f266ed552f247706d4a7b62201b8175cc9e6153e3e7a2fefc8ff406c5a6b"
+    },
+    {
+      "wav": "folder-07.wav",
+      "transcript": [
+        "выбели таблицу склад и свельдоход"
+      ],
+      "sha256_pcm": "1f0d618a39f71300f5a75636b466b0f141c83b51c291051c423bad5adbcaeab4"
+    },
+    {
+      "wav": "folder-08.wav",
+      "transcript": [
+        "выбери таблицу заря и сверь поставки"
+      ],
+      "sha256_pcm": "57e27174200f5999fbe17f40756c257a17bb7f0cb9c6dd048ad13eb6025f1b7d"
+    },
+    {
+      "wav": "folder-09.wav",
+      "transcript": [
+        "выбери письмо отчеп и проверь возвраты"
+      ],
+      "sha256_pcm": "ef3a1c8b711a3cb6d3c7f8553aab576c882028dcc6e86a0f84264d99990b0faf"
+    },
+    {
+      "wav": "folder-10.wav",
+      "transcript": [
+        "выбили письмо отчет и пересчитай возвраты"
+      ],
+      "sha256_pcm": "e983e0649317b3d819e0b5e7e8d7e580b94243d4e7b27346015c9a9c7abeaf52"
+    },
+    {
+      "wav": "folder-11.wav",
+      "transcript": [
+        "выбили письмо отчет проверь возвраты"
+      ],
+      "sha256_pcm": "6f774d1950bb1fdb7be09ebb50b31b16702356fc34adf0901774a38cbd67e9e2"
+    },
+    {
+      "wav": "folder-12.wav",
+      "transcript": [
+        "выбери таблицу склад проверь доход"
+      ],
+      "sha256_pcm": "a39bd836ef2b1e41171381d6d23264060822576e406f63d855f27ebe30adf1cc"
+    },
+    {
+      "wav": "folder-13.wav",
+      "transcript": [
+        "выбери таблицу склад и пересчитай доход"
+      ],
+      "sha256_pcm": "fa49d7b19e83ef34e2e96aaeb805357e41fa6470fb6228bfba954003e3bf0626"
+    },
+    {
+      "wav": "folder-14.wav",
+      "transcript": [
+        "выбери таблицу смена проверь поставки и выружку"
+      ],
+      "sha256_pcm": "ae7847eb539c540ba0af8451e2a7a0a1a82088fad4267e4fb032aaf25a481650"
+    },
+    {
+      "wav": "folder-15.wav",
+      "transcript": [
+        "выбери письмо смена и проверь возвраты"
+      ],
+      "sha256_pcm": "6e4998059be43c84bd5d287789429c26efa21da8907049f781dc20793172bd78"
+    },
+    {
+      "wav": "folder-16.wav",
+      "transcript": [
+        "выбери письмо смена и проверь счета"
+      ],
+      "sha256_pcm": "1fb5caa1d50e1cf6ef3e05627cac914e3a194d6a9d27b41e4588acb8d993778c"
+    },
+    {
+      "wav": "folder-17.wav",
+      "transcript": [
+        "выбели письмо смена и свесь счета"
+      ],
+      "sha256_pcm": "2343d4df76cf42123218600bf457818257fa42968a594f945ad973ec8a612a69"
+    },
+    {
+      "wav": "folder-18.wav",
+      "transcript": [
+        "выбили письмо смена и сверь оплату"
+      ],
+      "sha256_pcm": "2bf7b136e3a7c080542a53e2623f8b1e9cc643cdf60f761da27f34532bcf7539"
+    },
+    {
+      "wav": "folder-19.wav",
+      "transcript": [
+        "выбили письмо смена проверь оплату"
+      ],
+      "sha256_pcm": "5cfa4d795705ab122b58b3ce205d1556434d023ab99a41b8a5947928a770aed2"
+    },
+    {
+      "wav": "folder-20.wav",
+      "transcript": [
+        "выбери письмо смена и пересчитай возвраты"
+      ],
+      "sha256_pcm": "95d9321cd22a3fbc9132e19f104aefb36990f097fe52f454e4e9efa872e5f872"
+    }
+  ]
+}

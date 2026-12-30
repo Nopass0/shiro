@@ -20,6 +20,7 @@ on:
           - native_pilot
           - office_edge
           - office_decision
+          - office_catalog
           - compare
           - compare_examples
 
@@ -120,6 +121,58 @@ jobs:
           path: |
             staging/office-edge/*/Проверка.json
             staging/office-edge/*/Кадры/**
+          if-no-files-found: error
+          retention-days: 3
+  office_catalog:
+    if: inputs.suite == 'office_catalog'
+    name: Spoken file selection in a private Windows catalog
+    runs-on: windows-2025
+    timeout-minutes: 18
+    env:
+      CARGO_PROFILE_TEST_DEBUG: '0'
+      CARGO_INCREMENTAL: '0'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - name: Check the synthetic files and fetch checksum-pinned speech input models
+        run: |
+          python -m venv .venv
+          if ($LASTEXITCODE -ne 0) { throw 'Unable to create a private interpreter' }
+          & .\.venv\Scripts\python.exe -m pip install --only-binary=:all: numpy==2.2.6 onnxruntime==1.24.4 opencv-python-headless==4.12.0.88 pillow==11.3.0 requests==2.32.5 pytest
+          if ($LASTEXITCODE -ne 0) { throw 'Runtime dependencies unavailable' }
+          & .\.venv\Scripts\python.exe -m pip install --only-binary=:all: --no-deps tokenizers==0.22.2
+          if ($LASTEXITCODE -ne 0) { throw 'Local tokenizer missing' }
+          & .\.venv\Scripts\python.exe -B -m pytest -q tests/test_office_catalog.py
+          if ($LASTEXITCODE -ne 0) { throw 'Catalog verification failed' }
+          & .\.venv\Scripts\python.exe -B -m bench.office_catalog staging/office-catalog --prepare
+          if ($LASTEXITCODE -ne 0) { throw 'Cannot create fictional folder samples' }
+          & .\.venv\Scripts\python.exe -B -m scripts.get_audio
+      - name: Check the folder input boundary, privacy and cancellation
+        run: |
+          cargo test --quiet --locked --bin shiro folder_voice -- --test-threads=1
+          if ($LASTEXITCODE -ne 0) { throw 'Unexpected input or lost cancellation' }
+          cargo test --quiet --locked --bin shiro file_copy::sheet::folder:: -- --test-threads=1
+          if ($LASTEXITCODE -ne 0) { throw 'Local file guard failed' }
+          cargo test --quiet --locked --bin shiro deskwork::plan:: -- --test-threads=1
+      - name: Select by voice, review before opening and verify an unsent draft and rollback
+        env:
+          SHIRO_FOLDER_SPOKEN: '1'
+          SHIRO_OFFICE_VOICE: '1'
+          SHIRO_LAB_PLAYBACK: '1'
+        run: |
+          cargo test --quiet --locked --bin shiro office_streamed_folder -- --ignored --test-threads=1 --nocapture
+          if ($LASTEXITCODE -ne 0) { throw 'Audio, approval or visual selection failed' }
+          & .\.venv\Scripts\python.exe -B -m bench.office_catalog staging/office-catalog
+      - name: Keep only synthetic audio test results, frames and audited files
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: office-catalog
+          path: staging/office-catalog/**
           if-no-files-found: error
           retention-days: 3
   office_decision:

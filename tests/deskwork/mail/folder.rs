@@ -30,7 +30,7 @@ fn key_visible(out: &FullOutput, name: &str) -> bool {
     })
 }
 impl Lab {
-    fn lower(&mut self, name: &str) {
+    pub(super) fn lower(&mut self, name: &str) {
         if key_visible(&self.out, name) {
             return;
         }

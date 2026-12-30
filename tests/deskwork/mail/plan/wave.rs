@@ -16,7 +16,12 @@ const SEED: u32 = 419956091;
 fn sample(index: usize) -> (Vec<i16>, Value) {
     let records: Value =
         serde_json::from_str(include_str!("../../../../reports/office-request-cl15.json")).unwrap();
-    let target = if index == 4 {
+    let target = if index >= 5 {
+        let rows: Value =
+            serde_json::from_str(include_str!("../../../../reports/office-folder-cl15.json"))
+                .unwrap();
+        rows["samples"][index - 5].clone()
+    } else if index == 4 {
         serde_json::from_str(include_str!("../../../../reports/office-clarify-cl15.json")).unwrap()
     } else {
         records["samples"][index].clone()
@@ -24,7 +29,12 @@ fn sample(index: usize) -> (Vec<i16>, Value) {
     let dir = std::env::current_dir()
         .unwrap()
         .join("bench/fixtures/office");
-    let file = dir.join(format!("task-{:02}.wav", index + 1));
+    let file = if index >= 5 {
+        let number = [4u8, 5, 12, 15][index - 5];
+        dir.join(format!("folder-{number:02}.wav"))
+    } else {
+        dir.join(format!("task-{:02}.wav", index + 1))
+    };
     let input = crate::file_copy::read_document(&file).unwrap();
     assert!((44..=655360).contains(&input.metadata().unwrap().len()));
     let mut bytes = vec![];
@@ -68,6 +78,7 @@ struct Stream {
     starts: usize,
     last_settled: Option<u64>,
     allow_question: bool,
+    folder: bool,
 }
 
 impl Stream {
@@ -115,6 +126,15 @@ impl Stream {
         );
         assert!(lab.app.work.edge.lab_observation().2.is_none() && !lab.app.work.edge.active());
         let proposed = lab.app.work.proposed().is_some();
+        if self.folder {
+            assert!(!proposed && !lab.app.work.sheet.active());
+            assert!(lab.app.work.sheet.preview.is_none() && lab.app.work.sheet.saved.is_none());
+            assert!(lab.app.state.lines.is_empty() && lab.app.state.current.is_empty());
+            if lab.app.work.sheet.title_review().is_some() && self.last_settled.is_none() {
+                self.last_settled = Some(self.time.elapsed().as_millis() as u64);
+            }
+            return;
+        }
         if self.allow_question {
             assert!(!proposed, "До уточнения появился исполняемый план");
         }
@@ -169,6 +189,13 @@ fn listen(lab: &mut Lab, index: usize, ready: Option<Worker>, filename: &str) ->
     let startup_ms = startup.elapsed().as_millis();
     lab.app.state.mic = true;
     lab.app.sound.generation.store(GEN, Ordering::Release);
+    if index >= 5 {
+        lab.app.state.input_ready = true;
+        lab.view("listed");
+        lab.click("Продиктовать");
+        lab.view("armed");
+        assert!(lab.app.work.sheet.awaiting_title());
+    }
     let mut feeder = Stream {
         worker,
         time: Instant::now(),
@@ -180,6 +207,7 @@ fn listen(lab: &mut Lab, index: usize, ready: Option<Worker>, filename: &str) ->
         last_heard: 0,
         last_settled: None,
         allow_question: index == 4,
+        folder: index >= 5,
     };
     // Как у callback реального устройства, выдача блоков не должна
     // зависеть от перерисовки окна или ожидания ответа планировщика.
@@ -222,7 +250,16 @@ fn listen(lab: &mut Lab, index: usize, ready: Option<Worker>, filename: &str) ->
         thread::sleep(Duration::from_millis(12));
     }
     lab.app.state.mic = false;
-    let mut observed = lab.app.work.proposed().unwrap_or(Value::Null);
+    let mut observed = if index >= 5 {
+        lab.app.state.input_ready = false;
+        lab.app
+            .work
+            .sheet
+            .title_review()
+            .expect("Нет решения по каталогу")
+    } else {
+        lab.app.work.proposed().unwrap_or(Value::Null)
+    };
     if let Some(obj) = observed.as_object_mut() {
         obj.remove("score");
     }
@@ -339,3 +376,6 @@ fn office_streamed_clarification() {
     );
     drop(worker);
 }
+
+#[path = "catalog.rs"]
+mod catalog;
