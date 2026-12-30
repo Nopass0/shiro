@@ -100,7 +100,7 @@ impl Reader {
                         intent = Some(Intent::Pick);
                     }
                     if !self.working()
-                        && (doc.index.cached() || doc.index.groups() > 0)
+                        && self.agenda.prompt.is_none() && (doc.index.cached() || doc.index.groups() > 0)
                         && ui
                             .small_button("Освободить кэш")
                             .on_hover_text(
@@ -133,7 +133,11 @@ impl Reader {
                 ));
             });
             ui.add_space(8.);
-            if self.task.is_some() {
+            if self.agenda.prompt.is_some() {
+                if let Some(action) = self.agenda.menu(ui) {
+                    intent = Some(Intent::Draft(action));
+                }
+            } else if self.task.is_some() {
                 ui.horizontal_wrapped(|ui| {
                     ui.spinner();
                     ui.label(text("Читаю нужные строки…", 15., MINT));
@@ -257,7 +261,16 @@ impl Reader {
                 ui.add_space(12.);
                 ui.label(title("Черновик по расписанию", 16., INK));
                 ui.label(text("Запиши проект, событие и время в одной строке. Например, Проект «Родник». Встреча в 14:30.",14.,MUTE));
-                ui.label(text("Попроси «Напиши подтверждение встречи по проекту „Родник“». Для текста нужны только кавычки вокруг названия проекта.",14.,MINT));
+                ui.label(text(
+                    "Напиши подтверждение встречи по проекту «Родник»",
+                    14.,
+                    MINT,
+                ));
+                ui.label(text(
+                    "Голосом назови проект в конце фразы. Если названия похожи, выбери номер.",
+                    13.,
+                    MUTE,
+                ));
             }
         } else if self.task.is_some() {
             ui.add_space(26.);
@@ -348,7 +361,10 @@ impl App {
             self.state.reader.choose(index);
         } else if self.state.reader.working() {
             self.state.reader.notice = "Поиск ещё идёт. Для остановки нажми F9.".into();
-        } else if self.draft_command(command, spoken) {
+        } else if ((spoken || self.state.reader.agenda.prompt.is_some())
+            && self.spoken_agenda(command))
+            || self.draft_command(command, spoken)
+        {
             return;
         } else {
             self.silence();

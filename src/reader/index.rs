@@ -4,6 +4,8 @@
 mod cache;
 #[path = "pattern.rs"]
 mod pattern;
+#[path = "spoken.rs"]
+pub(super) mod spoken;
 use super::rank::{neural, tokenize, Freq, Match, Question, Word, MAX_TERMS, TOP, WEIGHTS};
 use cache::Cache;
 use pattern::{Location, Patterns};
@@ -154,6 +156,7 @@ struct Candidate {
 
 pub struct Index {
     freq: Freq,
+    pub(super) names: Option<spoken::Names>,
     cache: Option<Cache>,
     patterns: Option<Patterns>,
     modified: std::time::SystemTime,
@@ -209,6 +212,7 @@ impl Index {
         file.rewind().map_err(|_| BAD)?;
         let mut input = BufReader::with_capacity(128 * 1024, file);
         let mut freq = Freq::default();
+        let mut names = spoken::Names::default();
         let mut cache = Cache::new(size);
         let mut patterns = Some(Patterns::new());
         let mut shape = Vec::new();
@@ -256,7 +260,9 @@ impl Index {
                     pairs: [0; PAIRS],
                 };
             }
-            tokenize(safe(&raw)?, &mut tokens);
+            let line = safe(&raw)?;
+            names.add(line);
+            tokenize(line, &mut tokens);
             freq.count(&tokens);
             if patterns.as_mut().is_some_and(|p| {
                 !p.add(
@@ -299,6 +305,7 @@ impl Index {
         freq.freeze();
         progress(size, size);
         Ok(Self {
+            names: Some(names),
             freq,
             pages,
             cache,
@@ -313,11 +320,13 @@ impl Index {
     pub fn bytes(&self) -> usize {
         self.cache.as_ref().map_or(0, Cache::bytes)
             + self.patterns.as_ref().map_or(0, Patterns::bytes)
+            + self.names.as_ref().map_or(0, spoken::Names::bytes)
             + self.freq.bytes()
             + self.pages.capacity() * std::mem::size_of::<Page>()
     }
     pub(super) fn release_cache(&mut self) {
         self.cache = None;
+        self.names = None;
         self.patterns = None;
     }
     pub fn groups(&self) -> usize {

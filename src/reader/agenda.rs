@@ -1,6 +1,9 @@
 //! A local file → grounded draft. Excerpts stay inside the existing worker.
 //! No desktop operations or crossing over to the conversation / memory path.
-use super::Reader;
+use super::{
+    index::spoken::{self, Outcome},
+    Reader,
+};
 use crate::{theme::*, App, Page};
 use egui::{self, *};
 use serde_json::{json, Value};
@@ -15,7 +18,14 @@ const END: &str = "Время на подготовку истекло. Попр
 pub(super) struct Agenda {
     pub(super) armed: bool,
     wait: Option<Ticket>,
+    pub(super) prompt: Option<Prompt>,
     card: Option<Draft>,
+}
+pub(super) struct Prompt {
+    prefix: String,
+    heard: String,
+    names: Vec<String>,
+    until: Instant,
 }
 struct Ticket {
     id: u64,
@@ -36,98 +46,34 @@ pub(super) enum Action {
     Speak,
     Copy,
     Change(u8),
+    Choose(usize),
     Edit(String),
     Clear,
 }
-pub(super) fn target(q: &str) -> Option<String> {
-    if q.chars().count() > 320 || q.contains(['\n', '\r', '\t']) {
-        return None;
-    }
-    let s = q.to_lowercase().replace('ё', "е");
-    let marks: Vec<_> = s
-        .char_indices()
-        .filter(|(_, ch)| "«»\"„“”".contains(*ch))
-        .collect();
-    let &[(a, left), (b, right)] = marks.as_slice() else {
-        return None;
-    };
-    if !matches!(
-        (left, right),
-        ('«', '»') | ('"', '"') | ('„', '“') | ('“', '”') | ('„', '”')
-    ) {
-        return None;
-    }
-    let key = &s[(a + left.len_utf8())..b];
-    if key.trim() != key
-        || key.is_empty()
-        || key.chars().count() > 48
-        || !key
-            .chars()
-            .all(|c| c.is_alphanumeric() || c == ' ' || c == '-')
-    {
-        return None;
-    }
-    let stem = format!("{} {}", &s[..a], &s[b + right.len_utf8()..]);
-    let has = |roots: &[&str]| {
-        stem.split(|c: char| !c.is_alphabetic())
-            .any(|word| roots.iter().any(|r| word.starts_with(r)))
-    };
-    let asks = has(&[
-        "наброс",
-        "состав",
-        "сформулир",
-        "напиш",
-        "придума",
-        "сдела",
-        "сочини",
-        "черновик",
-        "помоги",
-        "предлож",
-        "приготов",
-        "подготов",
-        "представь",
-        "оформ",
-        "написа",
-        "набери",
-        "набрать",
-        "заготовк",
-        "ответ",
-        "письмо",
-        "текст",
-        "сообщени",
-        "напомни",
-        "подтверди",
-        "откаж",
-        "отказать",
-    ]);
-    let intent = has(&[
-        "подтверж",
-        "подтверд",
-        "напом",
-        "отказ",
-        "откаж",
-        "приду",
-        "буду",
-        "присутств",
-        "участ",
-        "соглас",
-        "забы",
-        "приеду",
-        "смог",
-        "могу",
-        "получ",
-        "подходит",
-        "успе",
-        "пропущ",
-        "пропуст",
-        "попаду",
-        "выйдет",
-        "удастся",
-    ]);
-    (asks && intent).then(|| format!("«{key}»"))
-}
+pub(super) use spoken::target;
 
 impl Agenda {
+    pub(super) fn menu(&self, ui: &mut Ui) -> Option<Action> {
+        let p = self.prompt.as_ref()?;
+        let mut action = None;
+        card(BAR,12).stroke(Stroke::new(1_f32,EDGE)).show(ui,|ui|{
+            ui.set_min_width(ui.available_width());
+            badge(ui,"Уточнение",AMBER,PLUM);
+            ui.add_space(6.);
+            ui.label(title(format!("Я услышала «{}». Какой проект нужен?",p.heard),17.,INK));
+            ui.add_space(2.);
+            ui.label(text("Выбери название или назови номер в течение 30 секунд. Чтобы отказаться, скажи «ни один».",14.,MUTE));
+            ui.add_space(8.);
+            for(i,name) in p.names.iter().enumerate(){
+                ui.horizontal(|ui|{
+                    if ui.add(Button::new(title(format!("{}  ·  {}",spoken::CHOICE[i],name),16.,MINT)).fill(TURQ)).clicked(){action=Some(Action::Choose(i));}
+                });
+            }
+            ui.add_space(6.);
+            if ui.button("Ни один").clicked(){action=Some(Action::Clear);}
+        });
+        action
+    }
     pub(super) fn waiting(&self) -> bool {
         self.wait.is_some()
     }
@@ -333,6 +279,13 @@ impl App {
     }
     pub(super) fn tick_agenda(&mut self, ctx: &egui::Context) {
         let r = &mut self.state.reader;
+        if let Some(p) = r.agenda.prompt.as_ref() {
+            if p.until <= Instant::now() {
+                return self.fail_draft("Время на выбор вышло. Повтори запрос.");
+            }
+            ctx.request_repaint_after(p.until.saturating_duration_since(Instant::now()));
+            return;
+        }
         if let Some(ticket) = &r.agenda.wait {
             if ticket.id != self.state.id || ticket.round != r.round || !self.state.busy {
                 self.fail_draft(FAILED);
@@ -416,6 +369,74 @@ impl App {
         r.notice.clear();
         r.agenda.card = Some(d);
     }
+    pub(super) fn spoken_agenda(&mut self, command: &str) -> bool {
+        let r = &self.state.reader;
+        if r.working() || r.queued.is_some() {
+            return false;
+        }
+        if r.agenda.prompt.is_some() {
+            if let Some(n) = spoken::ordinal(command) {
+                self.match_project(n);
+                return true;
+            }
+            if matches!(command, "ни один" | "ничего" | "не надо" | "нет") {
+                self.stop();
+                return true;
+            }
+            self.state.reader.agenda.prompt = None;
+        }
+        let Some((prefix, heard)) = spoken::split(command) else {
+            return false;
+        };
+        if target(&spoken::quote(prefix, heard)).is_none() {
+            return false;
+        }
+        self.silence();
+        let r = &mut self.state.reader;
+        r.reset();
+        if !r.unchanged() {
+            r.notice = CHANGED.into();
+            return true;
+        }
+        let result = r
+            .doc
+            .as_ref()
+            .and_then(|d| d.index.names.as_ref())
+            .map(|list| list.offered(heard));
+        match result {
+            Some(Outcome::Single(name)) => r.queued = Some((spoken::quote(prefix, &name), false)),
+            Some(Outcome::Ask(names)) => {
+                r.agenda.prompt = Some(Prompt {
+                    prefix: prefix.into(),
+                    heard: heard.into(),
+                    names,
+                    until: Instant::now() + Duration::from_secs(30),
+                })
+            }
+            Some(Outcome::Missing) => {
+                r.notice = format!(
+                    "Не нашла проект «{heard}». Повтори название или напиши его в кавычках."
+                )
+            }
+            _ => {
+                r.notice =
+                    "Слишком много имён или кэш отключён. Напиши запрос с названием в кавычках."
+                        .into()
+            }
+        }
+        true
+    }
+    fn match_project(&mut self, n: usize) {
+        let r = &mut self.state.reader;
+        let Some(p) = r.agenda.prompt.take() else {
+            return;
+        };
+        if p.until <= Instant::now() || n >= p.names.len() || !r.unchanged() {
+            return self.fail_draft("Проверь файл и повтори запрос.");
+        }
+        r.queued = Some((spoken::quote(&p.prefix, &p.names[n]), false));
+        r.notice.clear();
+    }
     pub(super) fn draft_command(&mut self, command: &str, spoken: bool) -> bool {
         let r = &self.state.reader;
         if r.agenda.card.is_none()
@@ -483,6 +504,9 @@ impl App {
         if r.working() || r.queued.is_some() {
             return;
         }
+        if let Action::Choose(n) = action {
+            return self.match_project(n);
+        }
         if let Action::Clear = action {
             self.silence();
             self.state.reader.clear_draft();
@@ -506,7 +530,7 @@ impl App {
             }
             Action::Change(mask) => self.request_draft(json!(mask)),
             Action::Edit(s) => self.request_draft(json!(s)),
-            Action::Clear => {}
+            Action::Clear | Action::Choose(_) => {}
         }
     }
 }
