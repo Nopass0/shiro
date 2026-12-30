@@ -103,7 +103,9 @@ def probe(root, mode):
                     "как лучше проходить повороты",
                     "как понять что я иду слишком быстро",
                 ):
-                    line = bot.generate(q, length=16, cancel=lambda: False)
+                    line = bot.generate(
+                        q, length=32 if mode != "x64" else 4, cancel=lambda: False
+                    )
                     assert line and np.isfinite(bot.trace["total_ms"])
                     print(
                         "decoded",
@@ -112,7 +114,7 @@ def probe(root, mode):
                         bot.trace["total_ms"],
                         flush=True,
                     )
-                    if mode == "first":
+                    if mode in {"first", "x64"}:
                         break
             bot.close()
             print("released", flush=True)
@@ -149,7 +151,7 @@ def run(dest, modes):
             out = result.stdout.decode("utf8", "replace").splitlines()
             logs = result.stderr.decode("utf8", "replace").splitlines()
             lines = [
-                t.split(" from ")[0][:170]
+                t.replace("\\", "/").rsplit("/", 1)[-1][:170]
                 for t in logs
                 if any(
                     k in t
