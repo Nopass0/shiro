@@ -1,0 +1,73 @@
+name: Shiro Windows agenda with speaker interruption
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+
+env:
+  OMP_NUM_THREADS: '1'
+  MKL_NUM_THREADS: '1'
+  OPENBLAS_NUM_THREADS: '1'
+  PYTHONUTF8: '1'
+  CARGO_PROFILE_TEST_DEBUG: '0'
+  CARGO_INCREMENTAL: '0'
+jobs:
+  measure:
+    runs-on: windows-2025
+    timeout-minutes: 29
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - name: Prepare offline speech harness and count the available CPUs
+        run: |
+          Get-CimInstance Win32_Processor | Format-List Name,NumberOfLogicalProcessors
+          python -m pip install --only-binary=:all: numpy==2.2.6 onnxruntime==1.24.4 onnx==1.24.0 safetensors==0.8.0 requests pytest scipy==1.15.3 piper-tts==1.5.0 psutil==7.2.2 opencv-python-headless==4.12.0.88 Pillow
+          if ($LASTEXITCODE -ne 0) { throw 'Speech dependency installation failed' }
+          python -m pip install --only-binary=:all: --index-url https://download.pytorch.org/whl/cpu torch==2.8.0
+          if ($LASTEXITCODE -ne 0) { throw 'CPU export dependencies failed' }
+          python -m pip install --only-binary=:all: transformers==4.57.5 tokenizers==0.22.2
+          if ($LASTEXITCODE -ne 0) { throw 'Missing semantic export dependencies' }
+          python -m venv --system-site-packages .venv
+          if ($LASTEXITCODE -ne 0) { throw 'No private runtime' }
+      - name: Build synthesis, Russian ASR and command encoder
+        id: fixtures
+        run: |
+          python -B -u -m bench.voice_setup --base .local/models
+          if ($LASTEXITCODE -ne 0) { throw 'Synthesis model unavailable' }
+          python -B -m scripts.get_audio
+          if ($LASTEXITCODE -ne 0) { throw 'ASR unavailable' }
+          python -B -m scripts.tone_cpu runs/asr/tone-q7.onnx --bits 7
+          if ($LASTEXITCODE -ne 0) { throw 'ASR conversion failed' }
+          $sha = (Get-FileHash "runs/asr/tone-q7.onnx" -Algorithm SHA256).Hash
+          if ($sha -ne 'b7e843dee0e656374e778171f9eaf0fbf2cc40c3226da45b903f81d5f17d4c59') { throw 'Unknown conversion' }
+          Move-Item ".local/models/tone.onnx" "runs/asr/original.onnx"
+          Copy-Item "runs/asr/tone-q7.onnx" ".local/models/tone.onnx"
+          python -B -m scripts.semantic
+          if ($LASTEXITCODE -ne 0) { throw 'Semantic graph not exported' }
+          Copy-Item models/voice_tint.npz .local/models/voice_tint.npz
+          python -B -u -m bench.agenda_conversation staging/agenda-input --online
+          if ($LASTEXITCODE -ne 0) { throw 'Test voice, hash or speech dependencies failed' }
+      - name: Use the normal ASR, UI, two workers, echo and playback
+        env:
+          SHIRO_LAB_PLAYBACK: '1'
+          SHIRO_AGENDA_INPUT: staging/agenda-input
+          SHIRO_AGENDA_OUTPUT: staging/agenda
+        run: |
+          python -B -m pytest -q tests/test_agenda.py
+          if ($LASTEXITCODE -ne 0) { throw 'Evidence checks failed' }
+          cargo --config 'profile.test.package.shiro.opt-level=2' test --locked --bin shiro agenda_duplex_live -- --ignored --nocapture --test-threads=1
+          if ($LASTEXITCODE -ne 0) { throw 'Conversation or timing checks failed' }
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: agenda-conversation
+          retention-days: 2
+          path: |
+            staging/agenda/*.json
+            staging/agenda/*.wav
+            staging/agenda/*.png
+            staging/agenda-input/stimulus.json

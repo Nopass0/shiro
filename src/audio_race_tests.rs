@@ -11,6 +11,8 @@ use std::path::PathBuf;
 
 const W: usize = 1184;
 const H: usize = 838;
+#[path = "../tests/agenda/live.rs"]
+mod agenda;
 #[path = "../tests/beacons/duplex.rs"]
 mod beacons;
 #[path = "../tests/deskwork/mail/paint.rs"]

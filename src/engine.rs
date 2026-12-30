@@ -1197,9 +1197,10 @@ impl App {
                             // silence it before interpreting a correction or follow-up.
                             // F9 and an explicit stop still cancel all context.
                             self.silence();
-                        } else if self.state.reader.choosing() && !self.state.busy && !self.state.pending {
-                            // Barge-in silences this prompt only. Preserve this
-                            // file's ordinal choices for the final transcript.
+                        } else if (self.state.reader.choosing() || self.state.reader.retains_draft())
+                            && !self.state.busy && !self.state.pending {
+                            // Keep the displayed choice or verified draft during
+                            // an interruption. Explicit cancellation still clears it.
                             self.silence();
                         } else if race != 0 && self.state.race_chat.listening_session == race {
                             self.interrupt_race_voice();

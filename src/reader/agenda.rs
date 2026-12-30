@@ -188,6 +188,9 @@ impl Reader {
                 .line,
         )
     }
+    pub(crate) fn retains_draft(&self) -> bool {
+        self.active() && !self.working() && self.agenda.card.is_some()
+    }
     fn checked_lines(&self) -> Result<Vec<&str>, &'static str> {
         let f = self.found.as_ref().ok_or(FAILED)?;
         if f.count == 0 {
@@ -545,7 +548,11 @@ impl Reader {
     }
     pub(crate) fn draft_test(&self) -> Value {
         let Some(d) = self.agenda.card.as_ref() else {
-            return self.test_log();
+            let mut snap = self.test_log();
+            if let Some(prompt) = &self.agenda.prompt {
+                snap["options"] = json!(prompt.names);
+            }
+            return snap;
         };
         let f = self.found.as_ref().unwrap();
         json!({"meta":self.test_log(),"line":self.draft_line(),"style":d.style,"source":f.quotes[d.row].text,
