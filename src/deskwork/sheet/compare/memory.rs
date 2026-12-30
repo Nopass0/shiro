@@ -1,0 +1,330 @@
+//! Локальное предпочтение для двух выгрузок. Обучение только по кнопке.
+//! Вход специально ограничен заголовками, единицами и четырьмя индексами.
+//! В памяти остаются разреженные веса и признаки без путей и значений строк.
+
+use std::collections::hash_map::DefaultHasher;
+use std::hash::{Hash, Hasher};
+
+type Vector = Vec<(u64, f32)>;
+pub(super) type Mapping = [[usize; 2]; 2];
+#[derive(Clone, Copy)]
+pub(super) struct Columns<'a> {
+    pub(super) headers: &'a [String],
+    pub(super) units: &'a [Option<String>],
+}
+
+fn tag<T: Hash>(value: T) -> u64 {
+    let mut h = DefaultHasher::new();
+    value.hash(&mut h);
+    h.finish()
+}
+
+// Сохраняем отличительные части длинных слов. Одинаковые первые буквы
+// («покупка» и «покупатель») не дают права подменить объект.
+fn stem(word: &str) -> String {
+    if word.chars().all(|ch| ('а'..='я').contains(&ch)) {
+        if let Some(base) = word.strip_suffix("ок") {
+            if base.chars().count() >= 4 {
+                // Например, «поставок» и «поставки».
+                return format!("{base}к");
+            }
+        }
+        for end in [
+            "ами", "ями", "ов", "ах", "ях", "ой", "ей", "ом", "ем", "а", "я", "ы", "и", "у", "е",
+            "й", "ь",
+        ] {
+            if let Some(prefix) = word.strip_suffix(end) {
+                if prefix.chars().count() >= 4 {
+                    return prefix.to_owned();
+                }
+            }
+        }
+    }
+    word.to_owned()
+}
+
+// Порядок слов, пробелы, регистр и обозначение единицы могут измениться.
+// Не переносим решение на другое число, знак, отрицание или новый уточнитель.
+struct Features {
+    terms: Vec<u64>,
+    vector: Vector,
+}
+fn features(header: &str, unit: Option<&str>) -> Option<Features> {
+    let header = header
+        .to_lowercase()
+        .replace('ё', "е")
+        .replace("кол-во", "количество")
+        .replace('№', " номер ");
+    let unit = unit?;
+    let mut vector = vec![];
+    let mut terms = vec![];
+    if header.contains(['+', '−', '%', '=', '!', '?', '±', '<', '>', '-', '–', '—']) {
+        return None;
+    }
+    for word in header.split(|c: char| !c.is_alphanumeric() && !matches!(c, '№' | '#')) {
+        // Единица прошла проверку в Python. Здесь удаляем только её запись.
+        if word.is_empty()
+            || match unit {
+                "₽" => matches!(word, "руб" | "рублей" | "рубля" | "рубль" | "rub" | "rur"),
+                "$" => matches!(word, "usd" | "доллар" | "доллара" | "долларов"),
+                "€" => matches!(word, "eur" | "евро"),
+                "шт" => matches!(word, "шт" | "штук" | "штуки" | "штука" | "pcs"),
+                "кг" => matches!(
+                    word,
+                    "кг" | "kg" | "килограмм" | "килограмма" | "килограммов"
+                ),
+                "л" => matches!(word, "л" | "литр" | "литра" | "литров"),
+                "ч" => matches!(word, "ч" | "час" | "часа" | "часов"),
+                _ => false,
+            }
+        {
+            continue;
+        }
+        let word = match word {
+            "#" | "no" => "номер",
+            "идентификатор" | "ид" => "id",
+            "артикул" | "арт" => "артикул",
+            _ => word,
+        };
+        let letters = word.chars().collect::<Vec<_>>();
+        let term = tag(stem(word));
+        terms.push(term);
+        vector.push((tag((0, word)), 0.7));
+        vector.push((tag((2, term)), 1.2));
+        for gram in letters.windows(3) {
+            vector.push((tag((1, gram)), 1.));
+        }
+    }
+    if terms.is_empty() {
+        return None;
+    }
+    terms.sort_unstable();
+    vector.sort_unstable_by_key(|&(k, _)| k);
+    vector.dedup_by_key(|p| p.0);
+    let norm = dot(&vector, &vector).sqrt();
+    for (_, v) in &mut vector {
+        *v /= norm;
+    }
+    Some(Features { terms, vector })
+}
+
+fn dot(a: &Vector, b: &Vector) -> f32 {
+    let mut sum = 0.;
+    let mut j = 0;
+    for &(i, x) in a {
+        while j < b.len() && b[j].0 < i {
+            j += 1;
+        }
+        if j == b.len() {
+            break;
+        }
+        if b[j].0 == i {
+            sum += x * b[j].1;
+        }
+    }
+    sum
+}
+
+struct Ranker {
+    support: Features,
+    weights: Vector,
+}
+
+impl Ranker {
+    fn train(columns: &[Option<Features>], selected: usize) -> Option<Self> {
+        let mut weights = std::collections::BTreeMap::<u64, f32>::new();
+        let positive = columns.get(selected)?.as_ref()?;
+        let mut deltas = Vec::new();
+        for (i, other) in columns.iter().enumerate() {
+            if i == selected {
+                continue;
+            }
+            let Some(other) = other else {
+                continue;
+            };
+            let mut delta = std::collections::BTreeMap::from_iter(positive.vector.iter().copied());
+            for &(k, v) in &other.vector {
+                *delta.entry(k).or_default() -= v;
+            }
+            let norm2 = delta.values().map(|x| x * x).sum::<f32>();
+            if norm2 < 0.0001 {
+                return None;
+            }
+            deltas.push((delta, norm2));
+        }
+
+        // Проекция пассивно-агрессивного алгоритма на w·(x+ − x−) ≥ 1.
+        // Верхняя граница работы — 4 обхода по 39 конкурентам на роль.
+        for _ in 0..4 {
+            for (delta, norm2) in &deltas {
+                let margin = delta
+                    .iter()
+                    .map(|(k, v)| v * weights.get(k).copied().unwrap_or(0.))
+                    .sum::<f32>();
+                if margin >= 1. {
+                    continue;
+                }
+                let scale = (1. - margin) / norm2;
+                for (&k, &v) in delta {
+                    *weights.entry(k).or_default() += v * scale;
+                }
+            }
+        }
+        Some(Self {
+            support: Features {
+                terms: positive.terms.clone(),
+                vector: positive.vector.clone(),
+            },
+            weights: weights.into_iter().collect(),
+        })
+    }
+    fn predict(&self, columns: &[Option<Features>]) -> Option<usize> {
+        if columns
+            .iter()
+            .flatten()
+            .filter(|x| x.terms == self.support.terms)
+            .count()
+            != 1
+        {
+            return None;
+        }
+        let mut first = None;
+        let mut best = f32::NEG_INFINITY;
+        let mut runner = f32::NEG_INFINITY;
+        for (i, col) in columns.iter().enumerate() {
+            let Some(x) = col else {
+                continue;
+            };
+            let score = dot(&x.vector, &self.weights);
+            if score > best {
+                runner = best;
+                best = score;
+                first = Some(i);
+            } else {
+                runner = runner.max(score);
+            }
+        }
+        let i = first?;
+        let x = columns[i].as_ref()?;
+        (best >= 0.15
+            && best - runner >= 0.48
+            && x.terms == self.support.terms
+            && dot(&x.vector, &self.support.vector) >= 0.58)
+            .then_some(i)
+    }
+}
+
+struct Side {
+    key: Ranker,
+    amount: Ranker,
+}
+impl Columns<'_> {
+    fn encode(&self) -> Option<Vec<Option<Features>>> {
+        if !(2..=40).contains(&self.headers.len()) || self.units.len() != self.headers.len() {
+            return None;
+        }
+        Some(
+            self.headers
+                .iter()
+                .zip(self.units)
+                .map(|(header, unit)| features(header, unit.as_deref()))
+                .collect(),
+        )
+    }
+    fn unit(&self, [k, v]: [usize; 2]) -> Option<&str> {
+        if self.units.get(k)?.as_deref() != Some("") {
+            return None;
+        }
+        self.units.get(v)?.as_deref().filter(|s| !s.is_empty())
+    }
+}
+impl Side {
+    fn train(input: Columns<'_>, [k, v]: [usize; 2]) -> Option<Self> {
+        let encoded = input.encode()?;
+        Some(Self {
+            key: Ranker::train(&encoded, k)?,
+            amount: Ranker::train(&encoded, v)?,
+        })
+    }
+    fn predict(&self, input: Columns<'_>) -> Option<[usize; 2]> {
+        let encoded = input.encode()?;
+        Some([self.key.predict(&encoded)?, self.amount.predict(&encoded)?])
+    }
+}
+
+pub(super) struct Memory {
+    sides: [Side; 2],
+    unit: String,
+}
+
+impl Memory {
+    pub(super) fn train(pair: [Columns<'_>; 2], chosen: Mapping) -> Option<Self> {
+        let [a, b] = pair;
+        let [left, right] = chosen;
+        let unit = a.unit(left)?;
+        if unit != b.unit(right)? {
+            return None;
+        }
+        let model = Self {
+            sides: [Side::train(a, left)?, Side::train(b, right)?],
+            unit: unit.to_owned(),
+        };
+        // Чтобы не запомнить неоднозначный ключ, проверяем всю пару.
+        (model.predict(pair) == Some(chosen)).then_some(model)
+    }
+
+    pub(super) fn predict(&self, [a, b]: [Columns<'_>; 2]) -> Option<Mapping> {
+        let left = self.sides[0].predict(a)?;
+        let right = self.sides[1].predict(b)?;
+        (self.unit == a.unit(left)? && self.unit == b.unit(right)?).then_some([left, right])
+    }
+}
+
+// Только для снятия абляции в измерительном драйвере. Все проверки те же.
+#[cfg(test)]
+pub(super) fn cosine_only(
+    x: [Columns<'_>; 2],
+    chosen: Mapping,
+    y: [Columns<'_>; 2],
+) -> Option<Mapping> {
+    let mut model = Memory::train(x, chosen)?;
+    for side in &mut model.sides {
+        for head in [&mut side.key, &mut side.amount] {
+            head.weights = head.support.vector.clone();
+        }
+    }
+    model.predict(y)
+}
+
+/// Та же нормализация без обучения и ранжирования.
+#[cfg(test)]
+pub(super) fn stems_only(
+    x: [Columns<'_>; 2],
+    chosen: Mapping,
+    y: [Columns<'_>; 2],
+) -> Option<Mapping> {
+    let unit = x[0].unit(chosen[0])?;
+    if x[1].unit(chosen[1])? != unit {
+        return None;
+    }
+    let mut out = [[0; 2]; 2];
+    for side in 0..2 {
+        let cols = x[side].encode()?;
+        let target = y[side].encode()?;
+        for role in 0..2 {
+            let a = &cols[chosen[side][role]].as_ref()?.terms;
+            let mut matches = target
+                .iter()
+                .enumerate()
+                .filter_map(|(i, v)| (v.as_ref()?.terms == *a).then_some(i));
+            out[side][role] = matches.next()?;
+            if matches.next().is_some() {
+                return None;
+            }
+        }
+        if y[side].unit(out[side])? != unit {
+            return None;
+        }
+    }
+    Some(out)
+}
