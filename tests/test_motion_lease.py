@@ -1,23 +1,22 @@
 """Prove suppression and persistent stop using synthetic, non-game RGB."""
 
-import json
 import shutil
 import subprocess
+from pathlib import Path
 
 import numpy as np
 import pytest
 
 from bench.motion_lease import (
-    LOCK,
     MOD,
     REC,
     SOURCES_JAVA,
     TICKS,
     TIMING,
     alternatives,
+    check_protocol,
     digest,
     jvm,
-    protocol,
     schedule,
     targets,
     verify,
@@ -26,7 +25,7 @@ from scripts.minecraft import compile_sources
 
 
 def test_frozen_four_new_sources():
-    assert protocol() == json.loads(LOCK.read_bytes())
+    check_protocol()
     assert len(targets()) == 4
     assert sum(r["bytes"] for r in targets().values()) == 394442813
 
@@ -80,7 +79,11 @@ def test_held_does_not_become_ground_truth():
 )
 def test_explicit_cancellation_and_unseen_frames(tmp_path):
     assert digest(MOD) == TIMING
-    compile_sources(SOURCES_JAVA, tmp_path, [MOD])
+    compile_sources([*SOURCES_JAVA, Path("bench/LeaseTrial.java")], tmp_path, [MOD])
+    command = jvm(tmp_path, TICKS)
+    command[-3] = "dev.shiro.motion.LeaseTrial"
+    result = subprocess.check_output(command[:-1], text=True)
+    assert "Trial cases 34, mask pairs 16384" in result
     rng = np.random.default_rng(44004)
     pixels = rng.integers(0, 256, size=(TICKS, 72, 128, 3), dtype="B")
     pixels[40:50] = pixels[39]
@@ -103,3 +106,17 @@ def test_explicit_cancellation_and_unseen_frames(tmp_path):
     for key in REC.names:
         if key != "ns":
             assert np.array_equal(modified[key][:, 2], z[key][:, 2])
+
+
+def test_aggregate_keeps_record_byte_order_and_restarts_the_schedule():
+    from bench.motion_lease import evaluate
+
+    a = valid()
+    # Copy never changes byte order in a single episode, but np.concatenate
+    # defaults to the host byte order. The second episode restarts at phase zero.
+    b = np.concatenate([a, a], dtype=REC)
+    assert b.dtype == REC
+    truth = np.zeros((2, TICKS, 11), "f")
+    ids = np.array(["a", "b"])
+    rates = evaluate(b, truth, ids)
+    assert rates["mixed"]["schedule_hz"] == rates["mixed"]["observed_hz"]

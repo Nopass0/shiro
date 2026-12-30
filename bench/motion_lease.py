@@ -45,6 +45,7 @@ WRAPPER = Path("bench/MotionLease.java")
 RUNNER = Path("bench/LeaseReplay.java")
 LOCK = Path("reports/motion-lease-freeze.json")
 REPORT = Path("reports/motion-lease.json")
+FIX = Path("reports/motion-lease-aggregation.json")
 SOURCES_JAVA = [JAVA, WRAPPER, RUNNER]
 REC = np.dtype(
     [
@@ -260,7 +261,13 @@ def timings(a):
 
 
 def evaluate(z, truth, ids):
-    verify(z)
+    # The pattern in LeaseReplay.java restarts at segment zero for every movie.
+    sizes = [(ids == name).sum() for name in dict.fromkeys(ids)]
+    if not np.array_equal(ids, np.repeat(list(dict.fromkeys(ids)), sizes)):
+        raise ValueError("episodes must be contiguous")
+    for episode in np.split(z, np.cumsum(sizes)[:-1]):
+        verify(episode)
+    expected = np.concatenate([schedule(n) for n in sizes])
     rates = {}
     for j, rate in enumerate(RATES):
         r = z[:, j]
@@ -284,7 +291,7 @@ def evaluate(z, truth, ids):
             ).tolist(),
             "cancelled_segments": int((age < 0).any(1).sum()),
             "observed_hz": round(float((age == 0).mean() * 20), 5),
-            "schedule_hz": round(float((schedule(len(z))[:, j] == 0).mean() * 20), 5),
+            "schedule_hz": round(float((expected[:, j] == 0).mean() * 20), 5),
             "released_key_ticks": int(((age == 1) & (r["lease"] != r["source"])).sum()),
             "timing": {
                 "lease": timings(measured),
@@ -308,8 +315,25 @@ def evaluate(z, truth, ids):
     return rates
 
 
+def check_protocol():
+    # Preserve the original registration, with one explicit post-collection
+    # correction to the Python aggregator only. The JVM trial is untouched.
+    registration = json.loads(LOCK.read_bytes())
+    patch = json.loads(FIX.read_bytes())
+    name = "bench/motion_lease.py"
+    if (
+        patch["freeze_sha256"] != sha(LOCK)
+        or registration["sha256"][name] != patch["before"]
+    ):
+        raise ValueError("wrong registration")
+    registration["sha256"][name] = patch["after"]
+    if registration != protocol():
+        raise ValueError("changed experiment")
+
+
 def run(work):
-    if protocol() != json.loads(LOCK.read_bytes()) or digest(MOD) != TIMING:
+    check_protocol()
+    if digest(MOD) != TIMING:
         raise ValueError("changed experiment")
     work.mkdir(exist_ok=True, parents=True)
     folds = split()
@@ -340,9 +364,10 @@ def run(work):
         row.update(axis_agreement=agreement, windows=len(y) // TICKS)
         labels.append(y[: row["windows"] * TICKS].reshape(-1, TICKS, 11))
     ids = np.repeat(list(targets()), list(map(len, labels)))
-    rates = evaluate(np.concatenate(data), np.concatenate(labels), ids)
+    rates = evaluate(np.concatenate(data, dtype=REC), np.concatenate(labels), ids)
     return {
         "freeze_sha256": sha(LOCK),
+        "aggregation_sha256": sha(FIX),
         "episodes": info,
         "total_ticks": len(ids) * TICKS,
         "cancel_tests": 9 * len(ids),
