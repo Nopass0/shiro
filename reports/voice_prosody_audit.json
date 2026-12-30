@@ -1,0 +1,243 @@
+{
+  "version": "shiro-prosody-pairs-1",
+  "source": "44069a7bec1383d13f0e3549b41d104f5b9a0f48f3d1a4f0a5e70b922e5196a5",
+  "profile": "7c12ab84f50b661cf0a7c84ce6a781043c726d591686662185b25733f90d8a4c",
+  "prompts_sha256": "ed981b0372f796bf2fe096e456cfeaadf3af345423c4a641b4752aa7a58e77f6",
+  "checked_training_rows": 18316,
+  "controls": {
+    "A": [
+      0.0,
+      0.0
+    ],
+    "B": [
+      1.0,
+      1.0
+    ],
+    "C": [
+      0.76,
+      0.84
+    ]
+  },
+  "arms": {
+    "A": {
+      "cases": 48,
+      "words": 485,
+      "errors": [
+        32,
+        26
+      ],
+      "wer_pc": 5.9794,
+      "last_220": 7,
+      "clicks": 0,
+      "clipped": 0,
+      "means": {
+        "f0_hz": 247.14608,
+        "span_st": 7.38877,
+        "hnr_db": 11.62931,
+        "hnr_p10_db": 7.21567,
+        "timbre": 0.64575,
+        "within": 0.64495,
+        "interharmonic_db": -15.83442,
+        "weak_core_pct": 0.63077,
+        "sibilant_hf_p90_db": -16.99754,
+        "longest_pause_ms": 308.95833,
+        "peak_dbfs": -5.12133,
+        "p90_dbfs": -17.63104,
+        "trailing_ms": 91.25
+      }
+    },
+    "B": {
+      "cases": 48,
+      "words": 485,
+      "errors": [
+        34,
+        26
+      ],
+      "wer_pc": 6.1856,
+      "last_220": 8,
+      "clicks": 0,
+      "clipped": 0,
+      "means": {
+        "f0_hz": 230.44388,
+        "span_st": 8.43106,
+        "hnr_db": 10.79592,
+        "hnr_p10_db": 6.29762,
+        "timbre": 0.64585,
+        "within": 0.64388,
+        "interharmonic_db": -15.30158,
+        "weak_core_pct": 0.9361,
+        "sibilant_hf_p90_db": -16.18442,
+        "longest_pause_ms": 311.66667,
+        "peak_dbfs": -4.28092,
+        "p90_dbfs": -17.14198,
+        "trailing_ms": 92.91667
+      }
+    },
+    "C": {
+      "cases": 48,
+      "words": 485,
+      "errors": [
+        33,
+        28
+      ],
+      "wer_pc": 6.2887,
+      "last_220": 8,
+      "clicks": 0,
+      "clipped": 0,
+      "means": {
+        "f0_hz": 234.59208,
+        "span_st": 8.18967,
+        "hnr_db": 11.03165,
+        "hnr_p10_db": 6.55725,
+        "timbre": 0.64922,
+        "within": 0.63984,
+        "interharmonic_db": -15.54027,
+        "weak_core_pct": 0.79475,
+        "sibilant_hf_p90_db": -16.35579,
+        "longest_pause_ms": 311.66667,
+        "peak_dbfs": -4.27602,
+        "p90_dbfs": -17.21625,
+        "trailing_ms": 92.29167
+      }
+    }
+  },
+  "paired": {
+    "B": {
+      "wer_pc": {
+        "pairs": 48,
+        "delta": 0.20619,
+        "ci95": [
+          -1.13872,
+          1.64618
+        ]
+      },
+      "f0_hz": {
+        "pairs": 48,
+        "delta": -16.70221,
+        "ci95": [
+          -18.0761,
+          -15.38751
+        ]
+      },
+      "span_st": {
+        "pairs": 48,
+        "delta": 1.04229,
+        "ci95": [
+          0.86749,
+          1.22511
+        ]
+      },
+      "hnr_db": {
+        "pairs": 48,
+        "delta": -0.8334,
+        "ci95": [
+          -0.94935,
+          -0.71781
+        ]
+      },
+      "timbre": {
+        "pairs": 48,
+        "delta": 0.00011,
+        "ci95": [
+          -0.00535,
+          0.00545
+        ]
+      },
+      "within": {
+        "pairs": 48,
+        "delta": -0.00107,
+        "ci95": [
+          -0.01218,
+          0.01037
+        ]
+      },
+      "weak_core_pct": {
+        "pairs": 48,
+        "delta": 0.30533,
+        "ci95": [
+          0.07384,
+          0.53627
+        ]
+      },
+      "longest_pause_ms": {
+        "pairs": 48,
+        "delta": 2.70833,
+        "ci95": [
+          0.83333,
+          5.20833
+        ]
+      }
+    },
+    "C": {
+      "wer_pc": {
+        "pairs": 48,
+        "delta": 0.30928,
+        "ci95": [
+          -0.93173,
+          1.64271
+        ]
+      },
+      "f0_hz": {
+        "pairs": 48,
+        "delta": -12.554,
+        "ci95": [
+          -13.6518,
+          -11.4599
+        ]
+      },
+      "span_st": {
+        "pairs": 48,
+        "delta": 0.8009,
+        "ci95": [
+          0.66521,
+          0.95105
+        ]
+      },
+      "hnr_db": {
+        "pairs": 48,
+        "delta": -0.59767,
+        "ci95": [
+          -0.68971,
+          -0.50685
+        ]
+      },
+      "timbre": {
+        "pairs": 48,
+        "delta": 0.00348,
+        "ci95": [
+          -0.00109,
+          0.00803
+        ]
+      },
+      "within": {
+        "pairs": 48,
+        "delta": -0.00511,
+        "ci95": [
+          -0.01485,
+          0.00431
+        ]
+      },
+      "weak_core_pct": {
+        "pairs": 48,
+        "delta": 0.16398,
+        "ci95": [
+          -0.03339,
+          0.37773
+        ]
+      },
+      "longest_pause_ms": {
+        "pairs": 48,
+        "delta": 2.70833,
+        "ci95": [
+          0.41667,
+          5.83333
+        ]
+      }
+    }
+  },
+  "stability": {
+    "A": "0fc3b8d99b49b12514d7fc33b8a6f22d5b1c3939120e9153dfc190700776e1f8",
+    "B": "ad0cf7c6d52c1a3e48937c28a1c38b4300f8798ea059fae6cc47c126fd383646",
+    "C": "6df163c726ddf9a06368d00abd0557a4483c7b55db9101f6f2b3600d90b486b0"
+  }
+}
