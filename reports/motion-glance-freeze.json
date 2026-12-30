@@ -1,0 +1,76 @@
+{
+  "pilot_maps": [
+    2200000,
+    28
+  ],
+  "test_maps": [
+    8024931,
+    64
+  ],
+  "dev_episodes": [
+    "c06/53954",
+    "c06/43252",
+    "c09/05344",
+    "c07/05189"
+  ],
+  "held_out": [
+    {
+      "group": "c07",
+      "shard": 264,
+      "offset": 486577664,
+      "episode": "c07/17540",
+      "start": 487439360,
+      "bytes": 92517203,
+      "fold": "test"
+    },
+    {
+      "group": "c07",
+      "shard": 208,
+      "offset": 404350976,
+      "episode": "c07/13958",
+      "start": 405179904,
+      "bytes": 103834516,
+      "fold": "test"
+    },
+    {
+      "group": "c08",
+      "shard": 14,
+      "offset": 278036992,
+      "episode": "c08/00806",
+      "start": 278923264,
+      "bytes": 111720016,
+      "fold": "test"
+    },
+    {
+      "group": "c09",
+      "shard": 109,
+      "offset": 361630208,
+      "episode": "c09/05556",
+      "start": 362384896,
+      "bytes": 126973179,
+      "fold": "test"
+    }
+  ],
+  "jar": "9b1600da9048d3ee207a88785adcffc54e9b89e5192553770120c0dab5fef0b6",
+  "frozen_model": "80f2790577fde22ad794148063abf6c88c767416c39093eec79607aad8c758da",
+  "vpt_source": "https://huggingface.co/datasets/jxiong60/vpt-contractor",
+  "vpt_revision": "692256058b478411a09adba112d8d2ada1dc6227",
+  "split": "a5197a16f3c2b602d40e07a5fa82b9dd1c4a7d63d804028d14c77a16012c97d7",
+  "commands": "RGB only, offline simulated camera correction. Keyboard and mouse labels only for analysis.",
+  "schedule": "20, 10, 5 Hz and mixed. The world advances at 20 ticks/s. One inactive gap, then one recovery opportunity.",
+  "control": "loop_gates and video_gates must pass separately. All hard cuts and planted copies reported.",
+  "hashes": {
+    "bench/Glance.java": "e676baeca315601147d3a9faf5f56638491185f6c9f3d07004a6ca58c6fe7eb2",
+    "bench/GlanceReplay.java": "79b702f12a40fabe7eb016d549cb47ebee9f37cf070643c777fad9a6b8bb1d92",
+    "bench/GlanceLoop.java": "6dc803590d8bddc2dc9a50bbb630ac6905fb0c3c6a301700c9abb00fdf236b8d",
+    "bench/AnchorPairs.java": "8e1b24546c4a87da445b59cd32821c9bc16da4bcc95dfca50f5cc6e06ab7f0e9",
+    "integrations/motion/anchor/Studio.java": "6dc6e2709a0d177222fb15266c4abeb7d97a9bc135ec90922ed11870afe8d049",
+    "integrations/motion/anchor/Survey.java": "56a742e5c9ac18ffe799c77b33f8fb11f816865751fdf0c59fd847c5ce05a0e1",
+    "reports/motion-anchor-video.json": "c50a6f19baf910a418a8a09ff08d39ea17d851a461d3f5cd08c8b1d68f2812e1",
+    "bench/motion_glance_stream.py": "46610a4f15ea724215bec90adb3a37384c700a3951344bc8f826e70a1ceb7b51",
+    "bench/motion_glance.py": "5ed22f46513938518589c91e4e73315f8d9b53173c25167607eb24d541ff7b02",
+    "bench/motion_anchor_report.py": "4e67bd355301bea90d1f1379318caba8505d1041547132cf0b9d9152e02ba24f",
+    "bench/motion_anchor_video.py": "445fa4b7d245efbc1ad2c0eadd6b0fe256ef647e4b7be4e05e0aa5db650dc12c",
+    "reports/motion-anchor-freeze.json": "5f6625ac6bd9a3cfac1c6fadd933f133de13642c3c9776198e532ae0df6f3675"
+  }
+}
