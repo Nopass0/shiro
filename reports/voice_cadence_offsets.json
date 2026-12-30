@@ -1,0 +1,225 @@
+{
+  "signature": "06dcc933f5671409f7b357db14a8d4a0ac29df5d179281617c55cc56f9e964b5",
+  "source": "44069a7bec1383d13f0e3549b41d104f5b9a0f48f3d1a4f0a5e70b922e5196a5",
+  "training_examples_checked": 18316,
+  "boundaries": "56cc46d2c337e49b738c60ae4717b6084cd2844feb4c179fdf942e4ad46255ef",
+  "asr": "b7e843dee0e656374e778171f9eaf0fbf2cc40c3226da45b903f81d5f17d4c59",
+  "camp": "dd1740aa1e1ffa3895f96aef2166b8af2bb2ad09c00769dd275ee36aef6a2a7f",
+  "coefficient_count": 60,
+  "recordings": 261,
+  "phases_ms": [
+    0,
+    4,
+    8,
+    12,
+    16,
+    20,
+    24,
+    28
+  ],
+  "utterances": 96,
+  "reference_words": 516,
+  "bootstrap_utterances": 10000,
+  "errors": {
+    "totals_by_view": {
+      "baseline": [
+        47,
+        49,
+        45,
+        50,
+        49,
+        47,
+        48,
+        39
+      ],
+      "attack": [
+        51,
+        52,
+        45,
+        47,
+        46,
+        46,
+        48,
+        40
+      ],
+      "contour": [
+        48,
+        52,
+        46,
+        45,
+        50,
+        43,
+        43,
+        42
+      ],
+      "speech": [
+        50,
+        54,
+        47,
+        47,
+        51,
+        45,
+        45,
+        42
+      ],
+      "pace": [
+        50,
+        54,
+        47,
+        46,
+        52,
+        46,
+        44,
+        42
+      ]
+    },
+    "paired_per_utterance": {
+      "baseline_to_pace": {
+        "mean_difference": 0.875,
+        "interval_95": [
+          -3.125,
+          4.875
+        ],
+        "better": 15,
+        "worse": 14
+      },
+      "baseline_to_attack": {
+        "mean_difference": 0.125,
+        "interval_95": [
+          -2.875,
+          2.875
+        ],
+        "better": 9,
+        "worse": 11
+      },
+      "attack_to_contour": {
+        "mean_difference": -0.75,
+        "interval_95": [
+          -2.25,
+          0.625
+        ],
+        "better": 8,
+        "worse": 6
+      },
+      "contour_to_speech": {
+        "mean_difference": 1.5,
+        "interval_95": [
+          -0.625,
+          4.375
+        ],
+        "better": 2,
+        "worse": 4
+      },
+      "speech_to_pace": {
+        "mean_difference": 0.0,
+        "interval_95": [
+          -0.375,
+          0.375
+        ],
+        "better": 1,
+        "worse": 1
+      }
+    }
+  },
+  "last_word_errors": {
+    "totals_by_view": {
+      "baseline": [
+        9,
+        12,
+        10,
+        10,
+        10,
+        13,
+        13,
+        11
+      ],
+      "attack": [
+        10,
+        12,
+        10,
+        10,
+        10,
+        13,
+        13,
+        11
+      ],
+      "contour": [
+        10,
+        12,
+        9,
+        11,
+        9,
+        12,
+        11,
+        12
+      ],
+      "speech": [
+        10,
+        12,
+        10,
+        11,
+        10,
+        13,
+        12,
+        12
+      ],
+      "pace": [
+        10,
+        11,
+        10,
+        11,
+        10,
+        14,
+        11,
+        12
+      ]
+    },
+    "paired_per_utterance": {
+      "baseline_to_pace": {
+        "mean_difference": 0.125,
+        "interval_95": [
+          -2.25,
+          2.875
+        ],
+        "better": 5,
+        "worse": 4
+      },
+      "baseline_to_attack": {
+        "mean_difference": 0.125,
+        "interval_95": [
+          -0.25,
+          0.625
+        ],
+        "better": 1,
+        "worse": 2
+      },
+      "attack_to_contour": {
+        "mean_difference": -0.375,
+        "interval_95": [
+          -1.625,
+          0.75
+        ],
+        "better": 3,
+        "worse": 3
+      },
+      "contour_to_speech": {
+        "mean_difference": 0.5,
+        "interval_95": [
+          -1.25,
+          3.0
+        ],
+        "better": 2,
+        "worse": 1
+      },
+      "speech_to_pace": {
+        "mean_difference": -0.125,
+        "interval_95": [
+          -0.375,
+          0.0
+        ],
+        "better": 1,
+        "worse": 0
+      }
+    }
+  }
+}
