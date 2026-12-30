@@ -9,11 +9,13 @@ const LIMIT: &str = "Модуль разницы больше 100,00 ₽";
 const IDENTITY: &str = "44069a7bec1383d13f0e3549b41d104f5b9a0f48f3d1a4f0a5e70b922e5196a5";
 
 pub(super) fn target(index: usize, scene: &Path) -> Value {
-    assert_eq!(scene.file_name().unwrap(), "office-condition");
-    assert_eq!(
-        fs::read(scene.join("fixture")).unwrap(),
-        b"shiro-office-condition-01"
-    );
+    let (folder, marker) = if index > 18 {
+        ("office-intent", "shiro-office-intent-01")
+    } else {
+        ("office-condition", "shiro-office-condition-01")
+    };
+    assert_eq!(scene.file_name().unwrap(), folder);
+    assert_eq!(fs::read(scene.join("fixture")).unwrap(), marker.as_bytes());
     let path = scene.join(format!("spoken-{index}.json"));
     assert!(!scene.is_symlink() && !path.is_symlink() && path.metadata().unwrap().len() < 2048);
     let payload: Value = serde_json::from_slice(&fs::read(path).unwrap()).unwrap();
@@ -30,16 +32,33 @@ pub(super) fn target(index: usize, scene: &Path) -> Value {
             "В черновик только разницы свыше ста рублей.",
             LIMIT,
         ),
+        19 => (
+            681220,
+            "focused",
+            "Сравни цену и тариф. В письмо разницы больше ста рублей.",
+            LIMIT,
+        ),
+        20 => (
+            650802,
+            "focused",
+            "Сравни выручку с поступлениями. В письмо разницы больше ста рублей.",
+            LIMIT,
+        ),
         _ => unreachable!(),
     };
     assert_eq!(payload["identity"], IDENTITY);
     assert_eq!(payload["mode"], mode);
     assert_eq!(payload["seed"], seed);
     assert_eq!(payload["text"], text);
-    assert_eq!(
-        payload["expected"],
-        json!({"query":label,"draft":true,"confirmed":false})
-    );
+    let mut expected = json!({"query":label,"draft":true,"confirmed":false});
+    if index > 18 {
+        expected["fields"] = if index == 19 {
+            json!([0, 2])
+        } else {
+            json!([2, 0])
+        };
+    }
+    assert_eq!(payload["expected"], expected);
     payload
 }
 
@@ -49,15 +68,32 @@ fn office_pair_condition_runtime() {
     if std::env::var("SHIRO_PAIR_CONDITION").as_deref() != Ok("1") {
         return;
     }
+    runtime(false);
+}
+
+#[test]
+#[ignore = "Две синтетические пары показателей и T-One под флагом SHIRO_PAIR_INTENT=1"]
+fn office_pair_intent_runtime() {
+    if std::env::var("SHIRO_PAIR_INTENT").as_deref() == Ok("1") {
+        runtime(true);
+    }
+}
+
+fn runtime(named: bool) {
     for name in ["SHIRO_LAB_PLAYBACK", "SHIRO_OFFICE_VOICE"] {
         assert_eq!(std::env::var(name).as_deref(), Ok("1"));
     }
     let scene = std::env::current_dir()
         .unwrap()
         .join(if cfg!(windows) { "staging" } else { "runs" })
-        .join("office-condition");
+        .join(if named {
+            "office-intent"
+        } else {
+            "office-condition"
+        });
     assert_eq!(fs::read_dir(&scene).unwrap().count(), 8);
-    for n in [17, 18] {
+    let indices = if named { [19, 20] } else { [17, 18] };
+    for n in indices {
         target(n, &scene);
     }
     let original = NAMES.map(|name| fs::read(scene.join(name)).unwrap());
@@ -75,17 +111,29 @@ fn office_pair_condition_runtime() {
     }
     lab.lower("Подобрать по данным");
     lab.click("Подобрать по данным");
-    lab.settle("chosen");
-    for field in ["Талон", "Начислено ₽", "Метка", "После сверки, ₽"]
-    {
-        text_rect(&lab.out, field);
+    if named {
+        lab.settle("ambiguous");
+        text_rect(
+            &lab.out,
+            "Не удалось однозначно подобрать поля. Выбери их вручную.",
+        );
+    } else {
+        lab.settle("chosen");
+        for field in ["Талон", "Начислено ₽", "Метка", "После сверки, ₽"]
+        {
+            text_rect(&lab.out, field);
+        }
     }
     lab.app.state.ready = false;
     lab.app.work.loaded = true;
     lab.app.worker = Some(Worker::open(&lab.app.root, false, None, lab.ctx.clone()).unwrap());
     plan::wait(&mut lab, |app| app.state.ready);
-    let (_, first) = plan::wave::listen(&mut lab, 17, None, "duplicate.json");
-    lab.view("duplicate");
+    let label = if named { "price" } else { "duplicate" };
+    let (_, first) = plan::wave::listen(&mut lab, indices[0], None, &format!("{label}.json"));
+    lab.view(label);
+    if named {
+        approve(&mut lab, "approved_price", ["Цена ₽", "Тариф ₽"]);
+    }
     assert!(!folder.exists());
     lab.lower("Сравнить строки");
     lab.click("Сравнить строки");
@@ -95,9 +143,12 @@ fn office_pair_condition_runtime() {
     lab.click("Очистить");
     lab.view("cleared");
     assert!(lab.app.work.sheet.condition_review().is_none());
-    let (_, second) = plan::wave::listen(&mut lab, 18, Some(first), "amount.json");
+    let (_, second) = plan::wave::listen(&mut lab, indices[1], Some(first), "amount.json");
     drop(second);
     lab.view("amount");
+    if named {
+        approve(&mut lab, "approved_amount", ["Выручка ₽", "Поступления ₽"]);
+    }
     lab.app.state.mic = false;
     lab.app.state.input_ready = false;
     lab.lower("Сравнить строки");
@@ -126,4 +177,16 @@ fn office_pair_condition_runtime() {
         "checked",
         json!({"originals_unchanged":true,"partial_in_chat":false,"files":2}),
     );
+}
+
+fn approve(lab: &mut Lab, stage: &str, headings: [&str; 2]) {
+    lab.lower("Выбрать показатели");
+    lab.click("Выбрать показатели");
+    lab.view(stage);
+    for key in ["Номер заказа", "Код заказа"].into_iter().chain(headings) {
+        text_rect(&lab.out, key);
+    }
+    assert!(lab.app.work.sheet.condition_review().is_none());
+    assert!(!lab.app.work.sheet.active());
+    assert!(!lab.scene.join("Сверка Shiro").exists());
 }

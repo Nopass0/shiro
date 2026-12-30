@@ -16,7 +16,7 @@ const SEED: u32 = 419956091;
 fn sample(index: usize, scene: &std::path::Path) -> (Vec<i16>, Value) {
     let records: Value =
         serde_json::from_str(include_str!("../../../../reports/office-request-cl15.json")).unwrap();
-    let target = if (17..=18).contains(&index) {
+    let target = if (17..=20).contains(&index) {
         super::super::subset::target(index, scene)
     } else if (14..=16).contains(&index) {
         super::super::outbox::speech::target(index, scene)
@@ -70,7 +70,7 @@ fn sample(index: usize, scene: &std::path::Path) -> (Vec<i16>, Value) {
     let dir = std::env::current_dir()
         .unwrap()
         .join("bench/fixtures/office");
-    let file = if (14..=18).contains(&index) {
+    let file = if (14..=20).contains(&index) {
         scene.join(format!("spoken-{index}.wav"))
     } else if index == 13 {
         scene.join("grid-repair.wav")
@@ -377,7 +377,7 @@ pub(in crate::deskwork::sheet) fn listen(
     }
     // В опыте с исправлением микрофон (виртуальный источник) остаётся
     // включён до отказа или принятия, иначе клиент обязан снять подсказку.
-    lab.app.state.mic = matches!(index, 11..=18);
+    lab.app.state.mic = matches!(index, 11..=20);
     let mut observed = if index >= 17 {
         lab.app.work.sheet.condition_review().unwrap_or(Value::Null)
     } else if index >= 14 {

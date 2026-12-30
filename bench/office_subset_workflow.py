@@ -68,13 +68,13 @@ def example(seed):
     return "".join(";".join(row) + "\r\n" for row in a).encode(), [b[0], *rows]
 
 
-def prepare(folder, seed):
+def prepare(folder, seed, *, table=example, marker=SOURCE):
     from openpyxl import Workbook
     from openpyxl.styles import Font
 
     folder.mkdir(parents=True, exist_ok=False)
-    (folder / "fixture").write_bytes(SOURCE)
-    a, b = example(seed)
+    (folder / "fixture").write_bytes(marker)
+    a, b = table(seed)
     (folder / FIRST).write_bytes(a)
     wb = Workbook()
     wb.properties.creator = "Shiro"
@@ -104,11 +104,11 @@ def prompt(spec, payload):
     return ref
 
 
-def synthesize(folder, base):
+def synthesize(folder, base, *, specs=SPEC, reference=prompt):
     from .office_repair_data import synthesizer
 
     voice = synthesizer("cl15", base, None)
-    for spec in SPEC:
+    for spec in specs:
         index, number, mode, text, *_ = spec
         raw = voice({"seed": number, "mode": mode, "text": text})
         audio = io.BytesIO()
@@ -116,22 +116,22 @@ def synthesize(folder, base):
             wav.setparams((1, 2, 16000, 0, "NONE", "NONE"))
             wav.writeframes(raw.tobytes())
         payload = audio.getvalue()
-        ref = prompt(spec, payload)
+        ref = reference(spec, payload)
         with (folder / ref["wav"]).open("xb") as wav:
             wav.write(payload)
         with (folder / f"spoken-{index}.json").open("x", encoding="utf8") as out:
             json.dump(ref, out, ensure_ascii=False, indent=2)
 
 
-def source_check(folder):
-    require(read(folder / "fixture", 100) == SOURCE, "Источник данных")
+def source_check(folder, *, table=example, marker=SOURCE):
+    require(read(folder / "fixture", 100) == marker, "Источник данных")
     info = json.loads(read(folder / "source.json", 1024))
     seed = info["seed"]
     require(
         type(seed) is int and 1_000_000 <= seed < 990_000_000,
         "Неправильное значение seed",
     )
-    a, b = example(seed)
+    a, b = table(seed)
     src, book = (read(folder / name, 1 << 20) for name in INPUTS)
     require(
         a == src
@@ -144,7 +144,9 @@ def source_check(folder):
     wb = load_workbook(io.BytesIO(book), read_only=True, data_only=True)
     entries = [list(row) for row in wb.active.values]
     for row in entries[1:]:
-        row[0] = D(str(row[0]))
+        for idx, cell in enumerate(row):
+            if isinstance(cell, (float, int)):
+                row[idx] = D(str(cell))
     require(
         wb.sheetnames == ["Возвраты"]
         and wb.properties.description == TAG
@@ -154,7 +156,7 @@ def source_check(folder):
     return seed
 
 
-def products(folder, seed):
+def products(folder, seed, *, table=example):
     from collections import Counter
 
     from shira.deskwork.office import workbook
@@ -165,7 +167,7 @@ def products(folder, seed):
         and {f.name for f in root.iterdir()} == {BOOK, MESSAGE},
         "Письмо или таблица вне разрешённой папки",
     )
-    source, other = example(seed)
+    source, other = table(seed)
     original = [s.split(";") for s in source.decode().splitlines()[1:]]
     reference = {key: (i, value) for i, (value, key, _) in enumerate(other[1:], 2)}
     truth = []
@@ -262,7 +264,7 @@ def products(folder, seed):
     }
 
 
-def evidence(folder, windows):
+def evidence(folder, windows, *, specs=SPEC, reference=prompt, named=False):
     proof = json.loads(read(folder / "route.json", 128 << 10))
     rows = proof["events"]
     require(
@@ -296,9 +298,11 @@ def evidence(folder, windows):
             "Сравнить два файла",
             "Подобрать по данным",
             "Сказать условие",
+            *(["Выбрать показатели"] if named else []),
             "Сравнить строки",
             "Очистить",
             "Сказать условие",
+            *(["Выбрать показатели"] if named else []),
             "Сравнить строки",
             "Сохранить сопоставление",
             "Сохранить черновик EML",
@@ -318,15 +322,17 @@ def evidence(folder, windows):
         "open",
         "first",
         "second",
-        "chosen",
+        "ambiguous" if named else "chosen",
         "listed",
         "armed",
-        "duplicate",
+        "price" if named else "duplicate",
+        *(["approved_price"] if named else []),
         "none",
         "cleared",
         "listed",
         "armed",
         "amount",
+        *(["approved_amount"] if named else []),
         "compared",
         "book",
         "draft",
@@ -361,9 +367,9 @@ def evidence(folder, windows):
         last = digest(raw)
     armed = [i for i, f in frames if f["stage"] == "armed"]
     commands = {}
-    for spec, pos in zip(SPEC, armed, strict=True):
+    for spec, pos in zip(specs, armed, strict=True):
         index, *_, name = spec
-        ref = prompt(spec, read(folder / f"spoken-{index}.wav", 160000))
+        ref = reference(spec, read(folder / f"spoken-{index}.wav", 160000))
         require(
             ref == json.loads(read(folder / f"spoken-{index}.json", 2048)),
             "Подмена голосового задания",
@@ -374,7 +380,7 @@ def evidence(folder, windows):
         require(
             sample["goal_matches"]
             and entry["voiced_segments"] == 1
-            and sample["worker_reused"] == (index == 18)
+            and sample["worker_reused"] == (index == specs[1][0])
             and sample["proposal"] == ref["expected"]
             and rows[pos]["ms"]
             <= tick
@@ -394,7 +400,8 @@ def evidence(folder, windows):
         "selection_ms": next(
             r["ms"]
             for _, r in enumerate(rows)
-            if r["kind"] == "frame" and r["detail"]["stage"] == "chosen"
+            if r["kind"] == "frame"
+            and r["detail"]["stage"] == ("ambiguous" if named else "chosen")
         )
         - next(
             r["ms"]
