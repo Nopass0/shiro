@@ -22,6 +22,8 @@ CASES = [
     "lockhelp",
     "deskhelp",
     "cliphelp",
+    "movehelp",
+    "folderhelp",
     "freezehelp",
     "inboxhelp",
     "caption",

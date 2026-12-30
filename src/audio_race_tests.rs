@@ -363,7 +363,7 @@ fn conversation_live() {
     let case = std::env::var("SHIRO_MIC_DEMO").unwrap();
     let guide = matches!(
         case.as_str(),
-        "cliphelp" | "freezehelp" | "inboxhelp" | "lockhelp" | "deskhelp"
+        "cliphelp" | "freezehelp" | "inboxhelp" | "lockhelp" | "deskhelp" | "movehelp" | "folderhelp"
     );
     assert!(guide || matches!(case.as_str(), "caption" | "interrupt"));
     let dest = std::env::var_os("SHIRO_CHAT_OUTPUT")
@@ -381,7 +381,7 @@ fn conversation_live() {
         Some(samples)
     } else {
         // Long spoken operators must finish before we close the real worker.
-        if matches!(case.as_str(), "inboxhelp" | "cliphelp" | "freezehelp") {
+        if matches!(case.as_str(), "inboxhelp" | "cliphelp" | "freezehelp" | "movehelp" | "folderhelp") {
             near.resize(16 * 24000, 0);
         }
         None
@@ -483,6 +483,8 @@ fn conversation_live() {
             "deskhelp" => "help.switchdesk",
             "cliphelp" => "help.history",
             "freezehelp" => "help.freeze",
+            "movehelp" => "help.move",
+            "folderhelp" => "help.properties",
             _ => "help.mailattach",
         };
         assert_eq!(results.len(), 1);
@@ -491,7 +493,7 @@ fn conversation_live() {
         assert_eq!(results[0]["evidence"], key);
         if matches!(
             case.as_str(),
-            "inboxhelp" | "cliphelp" | "lockhelp" | "deskhelp"
+            "inboxhelp" | "cliphelp" | "lockhelp" | "deskhelp" | "movehelp" | "folderhelp"
         ) {
             assert!(results[0]["voice_text"].is_string());
         }

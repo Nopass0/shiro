@@ -56,7 +56,7 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw 'Speech fixtures not prepared' }
       - name: Verify help routing, motor sensitivity and a clean chat start
         run: |
-          python -B -m pytest -q tests/test_windows_help.py tests/test_answer_bank.py tests/test_help_acoustic.py
+          python -B -m pytest -q tests/test_windows_help.py tests/test_answer_bank.py tests/test_help_acoustic.py tests/test_continuation.py tests/test_help_context.py
           if ($LASTEXITCODE -ne 0) { throw 'Local help tests failed' }
           cargo --config 'profile.test.package.shiro.opt-level=2' test --locked --bin shiro voxel::slalom_ui::optics
           if ($LASTEXITCODE -ne 0) { throw 'Motor calibration tests failed' }
@@ -64,7 +64,7 @@ jobs:
       - name: Sample a four-core Lite chat without a generative model
         id: lite
         run: |
-          python -B -u -m bench.live_memory staging/phone lockhelp deskhelp cliphelp inboxhelp --images lockhelp cliphelp inboxhelp --cpus 4
+          python -B -u -m bench.live_memory staging/phone lockhelp deskhelp cliphelp inboxhelp movehelp folderhelp --images lockhelp cliphelp inboxhelp movehelp folderhelp --cpus 4
       - name: Compare free dialogue and interruption after downloading the pinned 2B GGUF
         if: (success() || failure()) && steps.lite.outcome != 'skipped'
         run: |
