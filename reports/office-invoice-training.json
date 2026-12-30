@@ -1,0 +1,150 @@
+{
+  "source": "Синтетические шрифты и произвольные числа. Выбор по точному чтению всей строки.",
+  "base": "052b249a5e437c92342d868149fa6eb997cdb008281c6f128f7b25a05131128b",
+  "optimizer": "ShiraStep",
+  "lr": 9.5e-05,
+  "seed": 4920781,
+  "batch": 24,
+  "steps": 1550,
+  "examples": 37200,
+  "parameters": 200184,
+  "fonts": {
+    "noto/NotoSans-Italic.ttf": "5d7618dda819443fd07301c84adcee9fe8960c873ea5e5e1f0f59db384b78082",
+    "noto/NotoSans-BoldItalic.ttf": "4315b26e5afb62f70f5ffe0edaa3363e57765ff2af2beda12b6fef197e3e5f5a",
+    "noto/NotoSerif-Italic.ttf": "bc25600aa27cd409e1e5b3d86340df3a329bb860fcfbe57a03a95070b229e1b0",
+    "noto/NotoSerif-BoldItalic.ttf": "78a6d685e5690b7dcda0f336b689193afc03b6bab5cf18fc1a9ecc3aa0600059",
+    "liberation/LiberationSans-Italic.ttf": "93ff5260834141b6f9d8f2b846d427f3a5dc492dbdce8ebdad406e38a38f34bb",
+    "liberation/LiberationMono-Italic.ttf": "016743fc425a1b61eb349c72c02f3da6a1349d1da7a5d9aded27321397eed955",
+    "liberation/LiberationSerif-Italic.ttf": "de18fe26337e03241952dca46398d5b66f3c5738d080bfd284f66e67b926f597",
+    "liberation/LiberationSerif-BoldItalic.ttf": "4b2635d2ec4d992373dcae577c742a98ecfd841ffc1b8a103b5f10db163dbc7a",
+    "open-sans/OpenSans-Italic.ttf": "a54dc8488f8193bf30c3820cf6f261f911f9d328d699e1a1b8042641554cec70",
+    "open-sans/OpenSans-BoldItalic.ttf": "3ca680f2444cc9e50447d057c006464566e92f2e77b0b6e26491e5bd757ed4e7",
+    "dejavu/DejaVuSans-Oblique.ttf": "e2f09289f4276309a36b9a93e5a0ac64957ef3eb7158151b243d41f667151ee4",
+    "dejavu/DejaVuSerif-Italic.ttf": "d843bf414381dd64b89e6c7c954075657b74168521f02b30e11d308558eda1d2",
+    "noto/NotoMono-Regular.ttf": "41fd7ccc82375e2a1e47f0cc2c941c14d7c99ba2f57cf69c9f738d07fb257686",
+    "open-sans/OpenSans-Regular.ttf": "e64e508b2aa2880f907e470c4550980ec4c0694d103a43f36150ac3f93189bee",
+    "noto/NotoSans-Regular.ttf": "89c3c497f618fdaa0b2d1e98fef93582f28c71debd2c4a8cdf41f190ced2909d",
+    "liberation/LiberationSerif-Bold.ttf": "443a4dbd694b6e4689925947b456e0532e10b19c90fa32eb39ea6c2cd9db9ebd",
+    "dejavu/DejaVuSansMono.ttf": "54bf827eb99404e8f430c330ad30f063334f637eba0109b6a18d4f566a8e9dd8",
+    "liberation/LiberationSans-Regular.ttf": "bade59d822652f76e6941aa87b40a87c13d1cc70db98ededb5011127efafd1d3",
+    "dejavu/DejaVuSansCondensed-Oblique.ttf": "2cc07734aa87334774ff8355eeb5f082baa164502457d8eab8fff66196cdd400",
+    "dejavu/DejaVuSerifCondensed-Italic.ttf": "79313fd487f83c4285bc4c5b6e5b07422ecbab4cc6bf8c9587a0474bcb19e52f",
+    "open-sans/OpenSans-SemiboldItalic.ttf": "30536248e59274548d51245662f9deec7fb52946faba33aade28c41473bdd39b",
+    "liberation/LiberationSans-BoldItalic.ttf": "352e9dc2be89f210dbd3c0fd5dfaf97135de70e0beb5f22378601861462493a7",
+    "noto/NotoSerif-Bold.ttf": "0af0ff2be8f84910fb21ec5fe1b6b7395e3073250502a334baf6ca2f860c88fe"
+  },
+  "held": [
+    "dejavu/DejaVuSansCondensed-Oblique.ttf",
+    "dejavu/DejaVuSerifCondensed-Italic.ttf",
+    "open-sans/OpenSans-SemiboldItalic.ttf",
+    "liberation/LiberationSans-BoldItalic.ttf",
+    "noto/NotoSerif-Bold.ttf"
+  ],
+  "parity": 2.86102294921875e-05,
+  "validation": [
+    {
+      "step": 0,
+      "correct": 382,
+      "n": 768
+    },
+    {
+      "step": 100,
+      "correct": 667,
+      "n": 768,
+      "batch_loss": 0.017322
+    },
+    {
+      "step": 200,
+      "correct": 696,
+      "n": 768,
+      "batch_loss": 0.019366
+    },
+    {
+      "step": 300,
+      "correct": 702,
+      "n": 768,
+      "batch_loss": 0.013766
+    },
+    {
+      "step": 400,
+      "correct": 709,
+      "n": 768,
+      "batch_loss": 0.016864
+    },
+    {
+      "step": 500,
+      "correct": 713,
+      "n": 768,
+      "batch_loss": 0.002223
+    },
+    {
+      "step": 600,
+      "correct": 715,
+      "n": 768,
+      "batch_loss": 0.059863
+    },
+    {
+      "step": 700,
+      "correct": 730,
+      "n": 768,
+      "batch_loss": 0.011532
+    },
+    {
+      "step": 800,
+      "correct": 726,
+      "n": 768,
+      "batch_loss": 0.000933
+    },
+    {
+      "step": 900,
+      "correct": 725,
+      "n": 768,
+      "batch_loss": 0.001165
+    },
+    {
+      "step": 1000,
+      "correct": 717,
+      "n": 768,
+      "batch_loss": 0.002863
+    },
+    {
+      "step": 1100,
+      "correct": 720,
+      "n": 768,
+      "batch_loss": 0.007366
+    },
+    {
+      "step": 1200,
+      "correct": 727,
+      "n": 768,
+      "batch_loss": 0.003868
+    },
+    {
+      "step": 1300,
+      "correct": 721,
+      "n": 768,
+      "batch_loss": 0.004315
+    },
+    {
+      "step": 1400,
+      "correct": 717,
+      "n": 768,
+      "batch_loss": 0.021186
+    },
+    {
+      "step": 1500,
+      "correct": 731,
+      "n": 768,
+      "batch_loss": 0.004466
+    },
+    {
+      "step": 1550,
+      "correct": 732,
+      "n": 768,
+      "batch_loss": 0.003711
+    }
+  ],
+  "selected": 1550,
+  "export_error": 5.8710575103759766e-05,
+  "sha256": "5645b44e2eb56ff8a4e3d73211434aecef45936fbd373b1c84a35c3efd839cbe"
+}

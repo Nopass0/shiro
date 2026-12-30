@@ -1,0 +1,486 @@
+{
+  "developer": {
+    "source": "Учебные суммы, авторские формы. Ожидания используются только при проверке.",
+    "seed": 7485631,
+    "count": 432,
+    "images": "d4f0148fb439e0c663e1c6112b64d4ea7be189aae31916739399995d0a56ded2",
+    "models": {
+      "receipt_words.onnx": "a16d0a421ab0580e07125c736f5151c443aebb6c1eb9704def6ed0829086f7a6",
+      "window_caption.onnx": "8a68138dd75c537be6d65a016659e6d198c25b0e674bf94b56b28552fc8ab4f3",
+      "window_table.onnx": "052b249a5e437c92342d868149fa6eb997cdb008281c6f128f7b25a05131128b",
+      "window_numbers.onnx": "12809ec57be342a0ab8d940dac2602701161d678a468972d4e8bb4e00ac0dc44",
+      "window_panel.npz": "02d77a596083607c9d87963b4496e3ec751d42eaebefc247254475517aa70f18",
+      "panel.onnx": "4a445c386f8a597c7bb4ca766156f83b72d054ab1d78ec6c4c9e047bcea7ab87"
+    },
+    "fonts": {
+      "NotoMono-Regular.ttf": "41fd7ccc82375e2a1e47f0cc2c941c14d7c99ba2f57cf69c9f738d07fb257686",
+      "OpenSans-Italic.ttf": "a54dc8488f8193bf30c3820cf6f261f911f9d328d699e1a1b8042641554cec70",
+      "NotoSans-Italic.ttf": "5d7618dda819443fd07301c84adcee9fe8960c873ea5e5e1f0f59db384b78082",
+      "DejaVuSerifCondensed-Bold.ttf": "4793af5cf383f3d4a1b86ca8d030a29de0d2c73b3e0f2d6b0b13e7b5d846a06f"
+    },
+    "result": {
+      "correct": 142,
+      "refused": 216,
+      "missed": 74
+    },
+    "baseline": {
+      "correct": 72,
+      "refused": 216,
+      "missed": 144
+    },
+    "invoice_sha256": "5645b44e2eb56ff8a4e3d73211434aecef45936fbd373b1c84a35c3efd839cbe",
+    "by": {
+      "clean": {
+        "correct": 24,
+        "missed": 12
+      },
+      "NotoMono-Regular.ttf": {
+        "correct": 46,
+        "refused": 54,
+        "missed": 8
+      },
+      "narrow": {
+        "correct": 38,
+        "refused": 72,
+        "missed": 34
+      },
+      "duplicate": {
+        "refused": 36
+      },
+      "cent": {
+        "correct": 26,
+        "missed": 10
+      },
+      "suffix": {
+        "refused": 36
+      },
+      "credit": {
+        "missed": 16,
+        "correct": 20
+      },
+      "different": {
+        "refused": 36
+      },
+      "loss": {
+        "missed": 20,
+        "correct": 16
+      },
+      "units": {
+        "refused": 36
+      },
+      "equal": {
+        "correct": 29,
+        "missed": 7
+      },
+      "missing": {
+        "refused": 36
+      },
+      "exact": {
+        "missed": 9,
+        "correct": 27
+      },
+      "bad": {
+        "refused": 36
+      },
+      "paired": {
+        "correct": 51,
+        "refused": 72,
+        "missed": 21
+      },
+      "banner": {
+        "correct": 53,
+        "refused": 72,
+        "missed": 19
+      },
+      "OpenSans-Italic.ttf": {
+        "missed": 29,
+        "refused": 54,
+        "correct": 25
+      },
+      "NotoSans-Italic.ttf": {
+        "missed": 31,
+        "refused": 54,
+        "correct": 23
+      },
+      "DejaVuSerifCondensed-Bold.ttf": {
+        "correct": 48,
+        "refused": 54,
+        "missed": 6
+      }
+    },
+    "mistakes": [],
+    "cpu_ms": [
+      110.34,
+      438.84,
+      1496.64
+    ]
+  },
+  "post_freeze": [
+    {
+      "source": "Учебные суммы, авторские формы. Ожидания используются только при проверке.",
+      "seed": 8726316,
+      "count": 576,
+      "images": "0e0aca9400d6e4db6b9c7e6cc4eb711396c0b78ec47ea3c310777b25997df9cf",
+      "models": {
+        "receipt_words.onnx": "a16d0a421ab0580e07125c736f5151c443aebb6c1eb9704def6ed0829086f7a6",
+        "window_caption.onnx": "8a68138dd75c537be6d65a016659e6d198c25b0e674bf94b56b28552fc8ab4f3",
+        "window_table.onnx": "052b249a5e437c92342d868149fa6eb997cdb008281c6f128f7b25a05131128b",
+        "window_numbers.onnx": "12809ec57be342a0ab8d940dac2602701161d678a468972d4e8bb4e00ac0dc44",
+        "window_panel.npz": "02d77a596083607c9d87963b4496e3ec751d42eaebefc247254475517aa70f18",
+        "panel.onnx": "4a445c386f8a597c7bb4ca766156f83b72d054ab1d78ec6c4c9e047bcea7ab87"
+      },
+      "fonts": {
+        "OpenSans-LightItalic.ttf": "4482d18b30c4534b5481d594b7c0bc7a9913a7c4c261985e452010a89ab755fc",
+        "DejaVuSansMono-BoldOblique.ttf": "2084995adab143b149258f5944b7f863804796b753014526bd7f7915b1b20770",
+        "LiberationMono-BoldItalic.ttf": "2ec6f3e5bd9b24c7fb04c229a1ee64f600e4072c03a041c96c2d62974c2ede2c",
+        "DejaVuSerif-BoldItalic.ttf": "ed336a3d81f5a2d6a3d12c16dda400b28ba7304792254fc9e96c0d6835fbeab2"
+      },
+      "result": {
+        "missed": 146,
+        "refused": 288,
+        "correct": 142
+      },
+      "extra": true,
+      "baseline": {
+        "missed": 245,
+        "refused": 288,
+        "correct": 43
+      },
+      "invoice_sha256": "5645b44e2eb56ff8a4e3d73211434aecef45936fbd373b1c84a35c3efd839cbe",
+      "by": {
+        "clean": {
+          "missed": 26,
+          "correct": 22
+        },
+        "OpenSans-LightItalic.ttf": {
+          "missed": 58,
+          "refused": 72,
+          "correct": 14
+        },
+        "narrow": {
+          "missed": 59,
+          "refused": 96,
+          "correct": 37
+        },
+        "duplicate": {
+          "refused": 48
+        },
+        "cent": {
+          "missed": 21,
+          "correct": 27
+        },
+        "suffix": {
+          "refused": 48
+        },
+        "credit": {
+          "missed": 26,
+          "correct": 22
+        },
+        "different": {
+          "refused": 48
+        },
+        "loss": {
+          "missed": 23,
+          "correct": 25
+        },
+        "units": {
+          "refused": 48
+        },
+        "equal": {
+          "missed": 27,
+          "correct": 21
+        },
+        "missing": {
+          "refused": 48
+        },
+        "exact": {
+          "missed": 23,
+          "correct": 25
+        },
+        "bad": {
+          "refused": 48
+        },
+        "paired": {
+          "missed": 45,
+          "refused": 96,
+          "correct": 51
+        },
+        "banner": {
+          "correct": 54,
+          "refused": 96,
+          "missed": 42
+        },
+        "DejaVuSansMono-BoldOblique.ttf": {
+          "correct": 61,
+          "refused": 72,
+          "missed": 11
+        },
+        "LiberationMono-BoldItalic.ttf": {
+          "missed": 27,
+          "refused": 72,
+          "correct": 45
+        },
+        "DejaVuSerif-BoldItalic.ttf": {
+          "correct": 22,
+          "refused": 72,
+          "missed": 50
+        }
+      },
+      "mistakes": [],
+      "cpu_ms": [
+        108.77,
+        323.93,
+        1298.24
+      ]
+    },
+    {
+      "source": "Учебные суммы, авторские формы. Ожидания используются только при проверке.",
+      "seed": 8597301,
+      "count": 576,
+      "images": "b91873b7e1077cf1ed5d0e2163472f84d61b457cdfa22fe8a57831710e6dd0fc",
+      "models": {
+        "receipt_words.onnx": "a16d0a421ab0580e07125c736f5151c443aebb6c1eb9704def6ed0829086f7a6",
+        "receipt_invoice.onnx": "5645b44e2eb56ff8a4e3d73211434aecef45936fbd373b1c84a35c3efd839cbe",
+        "window_caption.onnx": "8a68138dd75c537be6d65a016659e6d198c25b0e674bf94b56b28552fc8ab4f3",
+        "window_table.onnx": "052b249a5e437c92342d868149fa6eb997cdb008281c6f128f7b25a05131128b",
+        "window_numbers.onnx": "12809ec57be342a0ab8d940dac2602701161d678a468972d4e8bb4e00ac0dc44",
+        "window_panel.npz": "02d77a596083607c9d87963b4496e3ec751d42eaebefc247254475517aa70f18",
+        "panel.onnx": "4a445c386f8a597c7bb4ca766156f83b72d054ab1d78ec6c4c9e047bcea7ab87"
+      },
+      "fonts": {
+        "OpenSans-LightItalic.ttf": "4482d18b30c4534b5481d594b7c0bc7a9913a7c4c261985e452010a89ab755fc",
+        "DejaVuSansMono-BoldOblique.ttf": "2084995adab143b149258f5944b7f863804796b753014526bd7f7915b1b20770",
+        "LiberationMono-BoldItalic.ttf": "2ec6f3e5bd9b24c7fb04c229a1ee64f600e4072c03a041c96c2d62974c2ede2c",
+        "DejaVuSerif-BoldItalic.ttf": "ed336a3d81f5a2d6a3d12c16dda400b28ba7304792254fc9e96c0d6835fbeab2"
+      },
+      "result": {
+        "missed": 129,
+        "refused": 288,
+        "correct": 159
+      },
+      "extra": true,
+      "baseline": {
+        "missed": 235,
+        "refused": 288,
+        "correct": 53
+      },
+      "invoice_sha256": "5645b44e2eb56ff8a4e3d73211434aecef45936fbd373b1c84a35c3efd839cbe",
+      "by": {
+        "clean": {
+          "missed": 20,
+          "correct": 28
+        },
+        "OpenSans-LightItalic.ttf": {
+          "missed": 51,
+          "refused": 72,
+          "correct": 21
+        },
+        "narrow": {
+          "missed": 53,
+          "refused": 96,
+          "correct": 43
+        },
+        "duplicate": {
+          "refused": 48
+        },
+        "cent": {
+          "correct": 26,
+          "missed": 22
+        },
+        "suffix": {
+          "refused": 48
+        },
+        "credit": {
+          "missed": 30,
+          "correct": 18
+        },
+        "different": {
+          "refused": 48
+        },
+        "loss": {
+          "missed": 23,
+          "correct": 25
+        },
+        "units": {
+          "refused": 48
+        },
+        "equal": {
+          "missed": 14,
+          "correct": 34
+        },
+        "missing": {
+          "refused": 48
+        },
+        "exact": {
+          "missed": 20,
+          "correct": 28
+        },
+        "bad": {
+          "refused": 48
+        },
+        "paired": {
+          "missed": 37,
+          "refused": 96,
+          "correct": 59
+        },
+        "banner": {
+          "missed": 39,
+          "refused": 96,
+          "correct": 57
+        },
+        "DejaVuSansMono-BoldOblique.ttf": {
+          "correct": 61,
+          "refused": 72,
+          "missed": 11
+        },
+        "LiberationMono-BoldItalic.ttf": {
+          "missed": 21,
+          "refused": 72,
+          "correct": 51
+        },
+        "DejaVuSerif-BoldItalic.ttf": {
+          "missed": 46,
+          "refused": 72,
+          "correct": 26
+        }
+      },
+      "mistakes": [],
+      "cpu_ms": [
+        117.24,
+        572.92,
+        1191.83
+      ]
+    }
+  ],
+  "screen_photo_regression": {
+    "models": {
+      "receipt_words.onnx": "a16d0a421ab0580e07125c736f5151c443aebb6c1eb9704def6ed0829086f7a6",
+      "receipt_invoice.onnx": "5645b44e2eb56ff8a4e3d73211434aecef45936fbd373b1c84a35c3efd839cbe",
+      "window_caption.onnx": "8a68138dd75c537be6d65a016659e6d198c25b0e674bf94b56b28552fc8ab4f3",
+      "window_table.onnx": "052b249a5e437c92342d868149fa6eb997cdb008281c6f128f7b25a05131128b",
+      "window_numbers.onnx": "12809ec57be342a0ab8d940dac2602701161d678a468972d4e8bb4e00ac0dc44",
+      "window_panel.npz": "02d77a596083607c9d87963b4496e3ec751d42eaebefc247254475517aa70f18",
+      "panel.onnx": "4a445c386f8a597c7bb4ca766156f83b72d054ab1d78ec6c4c9e047bcea7ab87"
+    },
+    "platform": "Linux",
+    "fonts": {
+      "noto/NotoSerif-Bold.ttf": "0af0ff2be8f84910fb21ec5fe1b6b7395e3073250502a334baf6ca2f860c88fe",
+      "noto/NotoSans-Regular.ttf": "89c3c497f618fdaa0b2d1e98fef93582f28c71debd2c4a8cdf41f190ced2909d",
+      "open-sans/OpenSans-Semibold.ttf": "aa3b0ef53db12e3d45094030cac0e69d384e44cc5978643dd4390041cad546e2",
+      "dejavu/DejaVuSansCondensed.ttf": "6de96c09bf752e3774583eea6bc3fb0b60f1733c595f22a926c89219ba8ade43"
+    },
+    "runs": [
+      {
+        "seed": 3541691,
+        "n": 96,
+        "camera": false,
+        "fresh_fonts": true,
+        "displayed": 61,
+        "correct": 53,
+        "ambiguous": 35,
+        "rejected": 35,
+        "wrong": 0,
+        "miss_reason": {
+          "number": 8
+        },
+        "failure_info": [
+          [
+            3541725,
+            "small_change",
+            "number"
+          ],
+          [
+            3541729,
+            "regular",
+            "number"
+          ],
+          [
+            3541735,
+            "regular",
+            "number"
+          ],
+          [
+            3541752,
+            "regular",
+            "number"
+          ],
+          [
+            3541753,
+            "regular",
+            "number"
+          ],
+          [
+            3541763,
+            "regular",
+            "number"
+          ],
+          [
+            3541764,
+            "regular",
+            "number"
+          ],
+          [
+            3541778,
+            "regular",
+            "number"
+          ]
+        ],
+        "latency_ms": {
+          "median": 114.92,
+          "p95": 306.15,
+          "max": 558.38
+        },
+        "label_classifier": true,
+        "selective": true
+      },
+      {
+        "seed": 3541691,
+        "n": 96,
+        "camera": true,
+        "fresh_fonts": true,
+        "displayed": 61,
+        "correct": 56,
+        "ambiguous": 35,
+        "rejected": 35,
+        "wrong": 0,
+        "miss_reason": {
+          "number": 5
+        },
+        "failure_info": [
+          [
+            3541695,
+            "regular",
+            "number"
+          ],
+          [
+            3541700,
+            "regular",
+            "number"
+          ],
+          [
+            3541742,
+            "regular",
+            "number"
+          ],
+          [
+            3541763,
+            "regular",
+            "number"
+          ],
+          [
+            3541778,
+            "regular",
+            "number"
+          ]
+        ],
+        "latency_ms": {
+          "median": 184.95,
+          "p95": 495.19,
+          "max": 962.07
+        },
+        "label_classifier": true,
+        "selective": true
+      }
+    ]
+  }
+}

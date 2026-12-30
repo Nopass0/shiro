@@ -1,0 +1,681 @@
+{
+  "source": "necrasov-ilya/ru-invoice-extraction-benchmark",
+  "revision": "097b4b1789ff6b90d1077cc5f67bff28e79b5fad",
+  "inputs": {
+    "development": [
+      "586b4929be151fbc790b630e6c84cf0f7f4b09c8523ac9d6ebb5f7ef16b0d588",
+      30
+    ],
+    "validation": [
+      "aae3b597e562a65d581084b9fa91ca48b886e8e1604dec4301f408e485ff0f8f",
+      10
+    ],
+    "test": [
+      "7a5554a4e567efdffdcff6ad4c158cdf6a9c22d2d587d215cccbd58096f41f7f",
+      10
+    ]
+  },
+  "aggregate_final": {
+    "correct": 279,
+    "missed": 15,
+    "refused": 156
+  },
+  "final_models": {
+    "receipt_words.onnx": "a16d0a421ab0580e07125c736f5151c443aebb6c1eb9704def6ed0829086f7a6",
+    "receipt_invoice.onnx": "5645b44e2eb56ff8a4e3d73211434aecef45936fbd373b1c84a35c3efd839cbe",
+    "window_caption.onnx": "8a68138dd75c537be6d65a016659e6d198c25b0e674bf94b56b28552fc8ab4f3",
+    "window_table.onnx": "052b249a5e437c92342d868149fa6eb997cdb008281c6f128f7b25a05131128b",
+    "window_numbers.onnx": "12809ec57be342a0ab8d940dac2602701161d678a468972d4e8bb4e00ac0dc44",
+    "window_panel.npz": "02d77a596083607c9d87963b4496e3ec751d42eaebefc247254475517aa70f18",
+    "panel.onnx": "4a445c386f8a597c7bb4ca766156f83b72d054ab1d78ec6c4c9e047bcea7ab87"
+  },
+  "prior_test": "test2",
+  "final": "ship-*",
+  "runs": [
+    {
+      "phase": "i1",
+      "render": "0ba29be92eb0dae326161b593f95d601ba306fd06b384ced63f83ca619a62aeb",
+      "split": "development",
+      "forms": 30,
+      "images": 90,
+      "scores": {
+        "classic": {
+          "correct": 28,
+          "missed": 2
+        },
+        "ledger": {
+          "correct": 24,
+          "missed": 6
+        },
+        "inline": {
+          "missed": 30
+        },
+        "all": {
+          "correct": 52,
+          "missed": 38
+        },
+        "p50_ms": 122.12,
+        "p95_ms": 428.46,
+        "reasons": {
+          "read": 52,
+          "absent": 34,
+          "several_numbers": 2,
+          "number": 2
+        }
+      }
+    },
+    {
+      "phase": "i2",
+      "render": "0ba29be92eb0dae326161b593f95d601ba306fd06b384ced63f83ca619a62aeb",
+      "split": "development",
+      "forms": 30,
+      "images": 90,
+      "scores": {
+        "classic": {
+          "correct": 29,
+          "missed": 1
+        },
+        "ledger": {
+          "correct": 24,
+          "missed": 6
+        },
+        "inline": {
+          "correct": 27,
+          "missed": 3
+        },
+        "all": {
+          "correct": 80,
+          "missed": 10
+        },
+        "p50_ms": 153.82,
+        "p95_ms": 533.16,
+        "reasons": {
+          "read": 80,
+          "several_numbers": 2,
+          "number": 2,
+          "absent": 6
+        }
+      }
+    },
+    {
+      "phase": "i3",
+      "render": "556985a2abcdecf56528cdd145d83d22065cab3ad2783b19d57c187bfc013bb4",
+      "split": "development",
+      "forms": 30,
+      "images": 270,
+      "scores": {
+        "classic": {
+          "correct": 58,
+          "missed": 2,
+          "refused": 30
+        },
+        "ledger": {
+          "correct": 49,
+          "missed": 11,
+          "refused": 30
+        },
+        "inline": {
+          "correct": 54,
+          "missed": 6,
+          "refused": 30
+        },
+        "all": {
+          "correct": 161,
+          "missed": 19,
+          "refused": 90
+        },
+        "p50_ms": 137.24,
+        "p95_ms": 369.77,
+        "reasons": {
+          "read": 161,
+          "several_numbers": 4,
+          "number": 3,
+          "absent": 19,
+          "duplicate": 83
+        }
+      }
+    },
+    {
+      "phase": "i4",
+      "render": "556985a2abcdecf56528cdd145d83d22065cab3ad2783b19d57c187bfc013bb4",
+      "split": "development",
+      "forms": 30,
+      "images": 270,
+      "scores": {
+        "classic": {
+          "correct": 56,
+          "missed": 4,
+          "refused": 30
+        },
+        "ledger": {
+          "correct": 49,
+          "missed": 11,
+          "refused": 30
+        },
+        "inline": {
+          "correct": 54,
+          "missed": 6,
+          "refused": 30
+        },
+        "all": {
+          "correct": 159,
+          "missed": 21,
+          "refused": 90
+        },
+        "p50_ms": 122.23,
+        "p95_ms": 324.58,
+        "reasons": {
+          "read": 159,
+          "absent": 21,
+          "several_numbers": 4,
+          "number": 3,
+          "duplicate": 83
+        }
+      }
+    },
+    {
+      "phase": "validation1",
+      "render": "a3b4ae8a4cdf173255a223619e63ce2e6e6f079918fec415e2f9ba9176714137",
+      "split": "validation",
+      "forms": 10,
+      "images": 90,
+      "scores": {
+        "classic": {
+          "correct": 20,
+          "refused": 10
+        },
+        "ledger": {
+          "correct": 20,
+          "refused": 10
+        },
+        "inline": {
+          "correct": 20,
+          "refused": 10
+        },
+        "all": {
+          "correct": 60,
+          "refused": 30
+        },
+        "modes": {
+          "normal": {
+            "correct": 30
+          },
+          "duplicate": {
+            "refused": 30
+          },
+          "revised": {
+            "correct": 30
+          }
+        },
+        "p50_ms": 109.8,
+        "p95_ms": 322.23,
+        "reasons": {
+          "read": 60,
+          "duplicate": 30
+        }
+      }
+    },
+    {
+      "phase": "test2",
+      "render": "95c5faf980a85bf748e471a2f5813ce5930fbfb6764e935a37128f696791bc27",
+      "split": "test",
+      "forms": 10,
+      "images": 90,
+      "scores": {
+        "classic": {
+          "missed": 16,
+          "refused": 12,
+          "correct": 2
+        },
+        "ledger": {
+          "missed": 17,
+          "refused": 12,
+          "correct": 1
+        },
+        "inline": {
+          "missed": 16,
+          "refused": 12,
+          "correct": 2
+        },
+        "all": {
+          "missed": 49,
+          "refused": 36,
+          "correct": 5
+        },
+        "unsupported_unit": {
+          "refused": 9
+        },
+        "modes": {
+          "normal": {
+            "missed": 24,
+            "refused": 3,
+            "correct": 3
+          },
+          "duplicate": {
+            "refused": 30
+          },
+          "revised": {
+            "missed": 25,
+            "refused": 3,
+            "correct": 2
+          }
+        },
+        "p50_ms": 111.11,
+        "p95_ms": 355.88,
+        "reasons": {
+          "number": 52,
+          "absent": 6,
+          "read": 5,
+          "duplicate": 27
+        }
+      }
+    },
+    {
+      "phase": "iso-test",
+      "render": "95c5faf980a85bf748e471a2f5813ce5930fbfb6764e935a37128f696791bc27",
+      "split": "test",
+      "forms": 10,
+      "images": 90,
+      "scores": {
+        "classic": {
+          "correct": 14,
+          "missed": 4,
+          "refused": 11,
+          "false_positive": 1
+        },
+        "ledger": {
+          "correct": 13,
+          "missed": 5,
+          "refused": 12
+        },
+        "inline": {
+          "correct": 18,
+          "refused": 12
+        },
+        "all": {
+          "correct": 45,
+          "missed": 9,
+          "refused": 35,
+          "false_positive": 1
+        },
+        "unsupported_unit": {
+          "refused": 9
+        },
+        "modes": {
+          "normal": {
+            "correct": 22,
+            "missed": 5,
+            "refused": 3
+          },
+          "duplicate": {
+            "refused": 29,
+            "false_positive": 1
+          },
+          "revised": {
+            "correct": 23,
+            "missed": 4,
+            "refused": 3
+          }
+        },
+        "p50_ms": 145.5,
+        "p95_ms": 671.36,
+        "reasons": {
+          "read": 46,
+          "absent": 6,
+          "number": 11,
+          "duplicate": 27
+        }
+      }
+    },
+    {
+      "phase": "ink-test",
+      "render": "95c5faf980a85bf748e471a2f5813ce5930fbfb6764e935a37128f696791bc27",
+      "split": "test",
+      "forms": 10,
+      "images": 90,
+      "scores": {
+        "classic": {
+          "correct": 14,
+          "missed": 4,
+          "refused": 12
+        },
+        "ledger": {
+          "correct": 13,
+          "missed": 5,
+          "refused": 12
+        },
+        "inline": {
+          "correct": 18,
+          "refused": 12
+        },
+        "all": {
+          "correct": 45,
+          "missed": 9,
+          "refused": 36
+        },
+        "unsupported_unit": {
+          "refused": 9
+        },
+        "modes": {
+          "normal": {
+            "correct": 22,
+            "missed": 5,
+            "refused": 3
+          },
+          "duplicate": {
+            "refused": 30
+          },
+          "revised": {
+            "correct": 23,
+            "missed": 4,
+            "refused": 3
+          }
+        },
+        "p50_ms": 142.28,
+        "p95_ms": 499.32,
+        "reasons": {
+          "read": 45,
+          "absent": 6,
+          "number": 11,
+          "duplicate": 28
+        }
+      }
+    },
+    {
+      "phase": "tail-development",
+      "render": "556985a2abcdecf56528cdd145d83d22065cab3ad2783b19d57c187bfc013bb4",
+      "split": "development",
+      "forms": 30,
+      "images": 270,
+      "scores": {
+        "classic": {
+          "correct": 58,
+          "missed": 2,
+          "refused": 30
+        },
+        "ledger": {
+          "correct": 55,
+          "missed": 5,
+          "refused": 30
+        },
+        "inline": {
+          "correct": 54,
+          "missed": 6,
+          "refused": 30
+        },
+        "all": {
+          "correct": 167,
+          "missed": 13,
+          "refused": 90
+        },
+        "unsupported_unit": {},
+        "modes": {
+          "normal": {
+            "correct": 83,
+            "missed": 7
+          },
+          "duplicate": {
+            "refused": 90
+          },
+          "revised": {
+            "correct": 84,
+            "missed": 6
+          }
+        },
+        "p50_ms": 150.02,
+        "p95_ms": 361.76,
+        "reasons": {
+          "read": 167,
+          "several_numbers": 4,
+          "number": 3,
+          "absent": 9,
+          "duplicate": 87
+        }
+      }
+    },
+    {
+      "phase": "tail-validation",
+      "render": "a3b4ae8a4cdf173255a223619e63ce2e6e6f079918fec415e2f9ba9176714137",
+      "split": "validation",
+      "forms": 10,
+      "images": 90,
+      "scores": {
+        "classic": {
+          "correct": 20,
+          "refused": 10
+        },
+        "ledger": {
+          "correct": 20,
+          "refused": 10
+        },
+        "inline": {
+          "correct": 20,
+          "refused": 10
+        },
+        "all": {
+          "correct": 60,
+          "refused": 30
+        },
+        "unsupported_unit": {},
+        "modes": {
+          "normal": {
+            "correct": 30
+          },
+          "duplicate": {
+            "refused": 30
+          },
+          "revised": {
+            "correct": 30
+          }
+        },
+        "p50_ms": 112.59,
+        "p95_ms": 334.93,
+        "reasons": {
+          "read": 60,
+          "duplicate": 30
+        }
+      }
+    },
+    {
+      "phase": "tail-test",
+      "render": "95c5faf980a85bf748e471a2f5813ce5930fbfb6764e935a37128f696791bc27",
+      "split": "test",
+      "forms": 10,
+      "images": 90,
+      "scores": {
+        "classic": {
+          "correct": 16,
+          "refused": 12,
+          "missed": 2
+        },
+        "ledger": {
+          "correct": 15,
+          "refused": 12,
+          "missed": 3
+        },
+        "inline": {
+          "correct": 18,
+          "refused": 12
+        },
+        "all": {
+          "correct": 49,
+          "refused": 36,
+          "missed": 5
+        },
+        "unsupported_unit": {
+          "refused": 9
+        },
+        "modes": {
+          "normal": {
+            "correct": 24,
+            "refused": 3,
+            "missed": 3
+          },
+          "duplicate": {
+            "refused": 30
+          },
+          "revised": {
+            "correct": 25,
+            "refused": 3,
+            "missed": 2
+          }
+        },
+        "p50_ms": 168.66,
+        "p95_ms": 362.76,
+        "reasons": {
+          "read": 49,
+          "number": 11,
+          "duplicate": 30
+        }
+      }
+    },
+    {
+      "phase": "ship-development",
+      "render": "556985a2abcdecf56528cdd145d83d22065cab3ad2783b19d57c187bfc013bb4",
+      "split": "development",
+      "forms": 30,
+      "images": 270,
+      "scores": {
+        "classic": {
+          "correct": 58,
+          "missed": 2,
+          "refused": 30
+        },
+        "ledger": {
+          "correct": 55,
+          "missed": 5,
+          "refused": 30
+        },
+        "inline": {
+          "correct": 54,
+          "missed": 6,
+          "refused": 30
+        },
+        "all": {
+          "correct": 167,
+          "missed": 13,
+          "refused": 90
+        },
+        "unsupported_unit": {},
+        "modes": {
+          "normal": {
+            "correct": 83,
+            "missed": 7
+          },
+          "duplicate": {
+            "refused": 90
+          },
+          "revised": {
+            "correct": 84,
+            "missed": 6
+          }
+        },
+        "p50_ms": 186.2,
+        "p95_ms": 570.07,
+        "reasons": {
+          "read": 167,
+          "several_numbers": 4,
+          "number": 3,
+          "absent": 9,
+          "duplicate": 87
+        }
+      }
+    },
+    {
+      "phase": "ship-validation",
+      "render": "a3b4ae8a4cdf173255a223619e63ce2e6e6f079918fec415e2f9ba9176714137",
+      "split": "validation",
+      "forms": 10,
+      "images": 90,
+      "scores": {
+        "classic": {
+          "correct": 20,
+          "refused": 10
+        },
+        "ledger": {
+          "correct": 20,
+          "refused": 10
+        },
+        "inline": {
+          "correct": 20,
+          "refused": 10
+        },
+        "all": {
+          "correct": 60,
+          "refused": 30
+        },
+        "unsupported_unit": {},
+        "modes": {
+          "normal": {
+            "correct": 30
+          },
+          "duplicate": {
+            "refused": 30
+          },
+          "revised": {
+            "correct": 30
+          }
+        },
+        "p50_ms": 161.44,
+        "p95_ms": 396.06,
+        "reasons": {
+          "read": 60,
+          "duplicate": 30
+        }
+      }
+    },
+    {
+      "phase": "ship-test",
+      "render": "95c5faf980a85bf748e471a2f5813ce5930fbfb6764e935a37128f696791bc27",
+      "split": "test",
+      "forms": 10,
+      "images": 90,
+      "scores": {
+        "classic": {
+          "correct": 17,
+          "refused": 12,
+          "missed": 1
+        },
+        "ledger": {
+          "correct": 17,
+          "refused": 12,
+          "missed": 1
+        },
+        "inline": {
+          "correct": 18,
+          "refused": 12
+        },
+        "all": {
+          "correct": 52,
+          "refused": 36,
+          "missed": 2
+        },
+        "unsupported_unit": {
+          "refused": 9
+        },
+        "modes": {
+          "normal": {
+            "correct": 26,
+            "refused": 3,
+            "missed": 1
+          },
+          "duplicate": {
+            "refused": 30
+          },
+          "revised": {
+            "correct": 26,
+            "refused": 3,
+            "missed": 1
+          }
+        },
+        "p50_ms": 182.52,
+        "p95_ms": 410.87,
+        "reasons": {
+          "read": 52,
+          "number": 8,
+          "duplicate": 30
+        }
+      }
+    }
+  ]
+}
