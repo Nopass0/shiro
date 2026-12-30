@@ -467,6 +467,26 @@ class StreamingSynth(Synth):
             None, {"features": x, "indices": indices[None], "phase": phase[None]}
         )
         if dialogue is not None:
+            if (
+                text.startswith("я т")
+                and self.settings.get("contacts")
+                and self.settings.get("turn_pauses") is True
+                and group_mode == "expressive"
+                and not following
+                and not self.settings.get("entering")
+                and not groups
+                and not onsets
+                and links is None
+                and number is None
+                and 0.96 <= self.settings["rate"] <= 1.18
+                and mel_turn.eligible(self.settings)
+            ):
+                opening = mel_contact.opening(
+                    text, spans, x, cond, prior, self.enc, self.prior, controls, stop
+                )
+                if opening is None:
+                    return None
+                spans, cond, prior = opening
             cond, prior = dialogue.adjust(
                 plain,
                 spans,

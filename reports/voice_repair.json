@@ -1,0 +1,260 @@
+{
+  "source": "44069a7bec1383d13f0e3549b41d104f5b9a0f48f3d1a4f0a5e70b922e5196a5",
+  "rows_sha256": "eb7f6e6451a368b2073bbb0c570cdb7129b812c4ccf8be0ad81650e1a8a2c4d2",
+  "training_rows_checked": 18316,
+  "affected": [
+    "stove",
+    "cat",
+    "paint",
+    "north",
+    "glasses"
+  ],
+  "matched_durations": 32,
+  "largest_prefix_rms_in_pcm16_units": 0.0674,
+  "scores": {
+    "all": {
+      "base": {
+        "cases": 32,
+        "words": 203,
+        "errors": [
+          41,
+          27
+        ],
+        "wer_pc": 16.7488,
+        "last_220": 3,
+        "clicks": 0,
+        "clipped": 0,
+        "means": {
+          "f0_hz": 264.06631,
+          "span_st": 8.23844,
+          "hnr_db": 11.28178,
+          "hnr_p10_db": 6.18147,
+          "timbre": 0.59854,
+          "within": 0.5892,
+          "interharmonic_db": -14.61847,
+          "weak_core_pct": 3.1,
+          "sibilant_hf_p90_db": -16.28253,
+          "longest_pause_ms": 252.5,
+          "peak_dbfs": -5.86194,
+          "p90_dbfs": -17.89706,
+          "trailing_ms": 90.0
+        }
+      },
+      "candidate": {
+        "cases": 32,
+        "words": 203,
+        "errors": [
+          35,
+          20
+        ],
+        "wer_pc": 13.5468,
+        "last_220": 2,
+        "clicks": 0,
+        "clipped": 0,
+        "means": {
+          "f0_hz": 263.24013,
+          "span_st": 8.20413,
+          "hnr_db": 11.25453,
+          "hnr_p10_db": 6.09256,
+          "timbre": 0.60007,
+          "within": 0.57759,
+          "interharmonic_db": -14.549,
+          "weak_core_pct": 3.13572,
+          "sibilant_hf_p90_db": -16.24072,
+          "longest_pause_ms": 249.6875,
+          "peak_dbfs": -5.86194,
+          "p90_dbfs": -17.91372,
+          "trailing_ms": 90.0
+        }
+      },
+      "delta": {
+        "wer_pc": {
+          "pairs": 32,
+          "delta": -3.20197,
+          "ci95": [
+            -6.3981,
+            -0.50761
+          ]
+        },
+        "f0_hz": {
+          "pairs": 32,
+          "delta": -0.82619,
+          "ci95": [
+            -1.68438,
+            -0.18134
+          ]
+        },
+        "span_st": {
+          "pairs": 32,
+          "delta": -0.03431,
+          "ci95": [
+            -0.09325,
+            0.00613
+          ]
+        },
+        "hnr_db": {
+          "pairs": 32,
+          "delta": -0.02725,
+          "ci95": [
+            -0.07288,
+            -0.00062
+          ]
+        },
+        "timbre": {
+          "pairs": 32,
+          "delta": 0.00153,
+          "ci95": [
+            -0.00024,
+            0.00368
+          ]
+        },
+        "within": {
+          "pairs": 14,
+          "delta": -0.01161,
+          "ci95": [
+            -0.02989,
+            0.00702
+          ]
+        },
+        "weak_core_pct": {
+          "pairs": 32,
+          "delta": 0.03572,
+          "ci95": [
+            0.0,
+            0.10541
+          ]
+        },
+        "longest_pause_ms": {
+          "pairs": 32,
+          "delta": -2.8125,
+          "ci95": [
+            -8.4375,
+            0.0
+          ]
+        }
+      }
+    },
+    "affected": {
+      "base": {
+        "cases": 5,
+        "words": 42,
+        "errors": [
+          7,
+          7
+        ],
+        "wer_pc": 16.6667,
+        "last_220": 1,
+        "clicks": 0,
+        "clipped": 0,
+        "means": {
+          "f0_hz": 267.0788,
+          "span_st": 7.9778,
+          "hnr_db": 12.0972,
+          "hnr_p10_db": 7.5378,
+          "timbre": 0.6222,
+          "within": 0.62188,
+          "interharmonic_db": -15.8094,
+          "weak_core_pct": 0.3046,
+          "sibilant_hf_p90_db": -16.3444,
+          "longest_pause_ms": 188.0,
+          "peak_dbfs": -5.143,
+          "p90_dbfs": -16.9426,
+          "trailing_ms": 64.0
+        }
+      },
+      "candidate": {
+        "cases": 5,
+        "words": 42,
+        "errors": [
+          1,
+          0
+        ],
+        "wer_pc": 1.1905,
+        "last_220": 0,
+        "clicks": 0,
+        "clipped": 0,
+        "means": {
+          "f0_hz": 261.7912,
+          "span_st": 7.7582,
+          "hnr_db": 11.9228,
+          "hnr_p10_db": 6.9688,
+          "timbre": 0.632,
+          "within": 0.58938,
+          "interharmonic_db": -15.3648,
+          "weak_core_pct": 0.5332,
+          "sibilant_hf_p90_db": -16.0768,
+          "longest_pause_ms": 170.0,
+          "peak_dbfs": -5.143,
+          "p90_dbfs": -17.0492,
+          "trailing_ms": 64.0
+        }
+      },
+      "delta": {
+        "wer_pc": {
+          "pairs": 5,
+          "delta": -15.47619,
+          "ci95": [
+            -23.75,
+            -7.5
+          ]
+        },
+        "f0_hz": {
+          "pairs": 5,
+          "delta": -5.2876,
+          "ci95": [
+            -7.8124,
+            -3.1872
+          ]
+        },
+        "span_st": {
+          "pairs": 5,
+          "delta": -0.2196,
+          "ci95": [
+            -0.5024,
+            0.0312
+          ]
+        },
+        "hnr_db": {
+          "pairs": 5,
+          "delta": -0.1744,
+          "ci95": [
+            -0.4102,
+            -0.0158
+          ]
+        },
+        "timbre": {
+          "pairs": 5,
+          "delta": 0.0098,
+          "ci95": [
+            0.0003,
+            0.01908
+          ]
+        },
+        "within": {
+          "pairs": 5,
+          "delta": -0.0325,
+          "ci95": [
+            -0.06514,
+            0.02036
+          ]
+        },
+        "weak_core_pct": {
+          "pairs": 5,
+          "delta": 0.2286,
+          "ci95": [
+            0.0,
+            0.6634
+          ]
+        },
+        "longest_pause_ms": {
+          "pairs": 5,
+          "delta": -18.0,
+          "ci95": [
+            -54.0,
+            0.0
+          ]
+        }
+      }
+    }
+  }
+}

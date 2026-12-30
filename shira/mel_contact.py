@@ -12,6 +12,7 @@ from typing import NamedTuple
 
 import numpy as np
 
+from .mel import letters, stretch
 from .mel_coda import Coda, encode, timing
 from .mel_dialogue import CENTRES, SIZE
 
@@ -191,3 +192,87 @@ def adjust(spans, prior, i, amount):
     out = prior.copy()
     out.reshape(-1, 100)[lo:hi] += np.float32(SIZE * 0.5) * delta.astype("f")
     return out
+
+
+_MARGIN = 8
+_WEIGHTS = np.array([0.94, 0.74, 0.72, 0.21], np.float32)[None, :, None]
+
+
+def reassign(text, d, prior):
+    """The first /t/ may be synthesized as part of the vowel.
+
+    Reallocate a fixed local duration. The original placement of every
+    subsequent letter and random noise sample stays exactly the same.
+    """
+
+    if (
+        not text.startswith("я т")
+        or len(text) < 9
+        or d.ndim != 1
+        or len(d) < 8
+        or d.dtype.kind not in "iu"
+    ):
+        return None
+    t = text.replace("+", "")
+    if len(d) != len(t) or (d < 0).any() or d.max() > 2048 or d.dtype.itemsize < 2:
+        return None
+    n = int(d.sum())
+    if not 8 < n <= 2048 or prior.shape != (1, (n + 1) // 2, 200):
+        return None
+    z = d.copy()
+    if (
+        not t.startswith(("я так ", "я там ", "я так,", "я там,"))
+        or not 6 <= d[0] <= 18
+        or not 10 <= d[2] <= 23
+    ):
+        return None
+    total = int(d[:4].sum())
+    if not 28 <= total <= 55:
+        return None
+    hi = min(28, total - 7)
+    # Limit the decision to the energy peak of voiced middle bands. A natural
+    # /t/ already drops the energy ahead of its release. Never add a second one.
+    m = prior.reshape(-1, 100)[:hi, 16:52] * 2.0 - 2.0
+    y = np.logaddexp.reduce(m * 2.0, axis=1) * 0.5
+    drop = (np.maximum.accumulate(y) - y)[8:].max()
+    if not np.isfinite(drop) or drop >= 1.52:
+        return None
+    centre = round(0.48 * total)
+    space = round(0.13 * total)
+    hold = max(4, min(round(0.23 * total), round(np.sqrt(2.9 * d[2]))))
+    z[:4] = [centre, space, hold, total - centre - space - hold]
+    return z
+
+
+def opening(text, spans, x, cond, p, enc, prior, controls, stop):
+    """Re-run only the changed prefix in cl15. None denotes cancellation."""
+    d = reassign(text, spans, p)
+    if d is None:
+        return spans, cond, p
+    if stop():
+        return None
+    ids, h = letters("+" + text)
+    alt, _ = enc.run(None, {"ids": ids[None], "hints": h[None], "style": controls})
+    x = x.copy()
+    x[:, :4] += (alt[:, :4] - x[:, :4]) * _WEIGHTS
+    if stop():
+        return None
+    ix, ph = stretch(d)
+    if len(ix) % 2:
+        ix = np.append(ix, ix[-1])
+        ph = np.vstack([ph, ph[-1]])
+    # The cl15 prior's local convolutions have pair dilations 1, 2, 4 and 1.
+    # It can change at most eight output pairs on the right. Retain one more
+    # receptive-field width during this pass to avoid a false boundary.
+    last = min((int(d[:4].sum()) + 1) // 2 + _MARGIN, cond.shape[1])
+    right = 2 * (last + _MARGIN)
+    revised, raw = prior.run(
+        None, {"features": x, "indices": ix[None, :right], "phase": ph[None, :right]}
+    )
+    if stop():
+        return None
+    c = cond.copy()
+    u = p.copy()
+    c[:, :last] = revised[:, :last]
+    u[:, :last] = raw[:, :last]
+    return d, c, u
