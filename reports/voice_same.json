@@ -1,0 +1,245 @@
+{
+  "source": "pick04",
+  "master": "5f4443ccb1eed17a17cf0e6761c9e08b38ee88ce5cdee2a06525e6649547e940",
+  "original_script": "6c610e76e4ada4432204b245985632bd3c7efe3d37e642d5e6cb7416c23edc33",
+  "voice": "44069a7bec1383d13f0e3549b41d104f5b9a0f48f3d1a4f0a5e70b922e5196a5",
+  "tint": "eb136d05e45dcf58dbc6273e5fdf8fdf0cc23f356cd0ed1fe39e8c3c2c432189",
+  "recognizer": "b7e843dee0e656374e778171f9eaf0fbf2cc40c3226da45b903f81d5f17d4c59",
+  "speaker_space": "dd1740aa1e1ffa3895f96aef2166b8af2bb2ad09c00769dd275ee36aef6a2a7f",
+  "sampling_hz": 24000,
+  "asr_shifts_ms": [
+    0,
+    220
+  ],
+  "scope": "Same script. A is one original excerpt converted from 48 kHz stereo. B is one cl15 text-only playful stream. No audio splices. Source phrases partly seen by cl15. Neither a blind study nor an identity test.",
+  "player_margin_ms": 260,
+  "trials": {
+    "long": {
+      "first_last_zero_based": [
+        12,
+        16
+      ],
+      "seconds": [
+        56.22,
+        78.17999999999999
+      ],
+      "direct_or_exact_training_match": [
+        [
+          "direct_train"
+        ],
+        [
+          "direct_train"
+        ],
+        [],
+        [
+          "direct_valid"
+        ],
+        [
+          "direct_train"
+        ]
+      ],
+      "text_hash": "003f2965de8412a4aa1c5a92adec5646a92de61753c1079eecd660557015403c",
+      "blocks": 20,
+      "stats": {
+        "original": {
+          "samples": 527040,
+          "sha256": "c119d29c58f9d6aef8c9a452d9037280e5b7b27ad5e1008fd9fef2a2ffff2ee1",
+          "seconds": 21.96,
+          "words": 45,
+          "word_errors": [
+            4,
+            2
+          ],
+          "pitch": {
+            "voiced_s": 10.3,
+            "median_hz": 229.3383,
+            "range_st": 11.5828,
+            "p95_step_st": 2.9587,
+            "max_step_st": 14.0482,
+            "largest_step_at_ms": 1535,
+            "steps_over_4st": 8
+          },
+          "pauses": {
+            "leading_ms": 230,
+            "trailing_ms": 390,
+            "gaps_ms": [
+              180,
+              300,
+              170,
+              840,
+              280,
+              880,
+              710,
+              940,
+              410,
+              860,
+              190,
+              350,
+              120
+            ],
+            "longest_ms": 940,
+            "gap_fraction": 0.2919,
+            "abrupt_dropouts": 0
+          },
+          "levels": {
+            "p90_dbfs": -25.383,
+            "peak_dbfs": -8.896,
+            "hnr_db": 9.568,
+            "weak_core_pct": 11.395,
+            "interharmonic_db": -13.683,
+            "clipped_pct": 0.0,
+            "clicks": 0
+          }
+        },
+        "stream": {
+          "samples": 404480,
+          "sha256": "e0ff14e90002cf2b09b56d6b10c0b0da45af6a084bb4135d6edec200766ff514",
+          "seconds": 16.8533,
+          "words": 45,
+          "word_errors": [
+            3,
+            1
+          ],
+          "pitch": {
+            "voiced_s": 10.63,
+            "median_hz": 246.5813,
+            "range_st": 7.3469,
+            "p95_step_st": 2.2416,
+            "max_step_st": 4.9782,
+            "largest_step_at_ms": 15075,
+            "steps_over_4st": 2
+          },
+          "pauses": {
+            "leading_ms": 60,
+            "trailing_ms": 90,
+            "gaps_ms": [
+              210,
+              180,
+              140,
+              180,
+              150,
+              360,
+              150,
+              270,
+              180,
+              150,
+              150
+            ],
+            "longest_ms": 360,
+            "gap_fraction": 0.1269,
+            "abrupt_dropouts": 0
+          },
+          "levels": {
+            "p90_dbfs": -17.933,
+            "peak_dbfs": -1.681,
+            "hnr_db": 11.454,
+            "weak_core_pct": 0.222,
+            "interharmonic_db": -14.443,
+            "clipped_pct": 0.0,
+            "clicks": 0
+          }
+        }
+      },
+      "cosine_camp_full": 0.72596,
+      "cosine_camp_active": 0.6834
+    },
+    "short": {
+      "first_last_zero_based": [
+        15,
+        15
+      ],
+      "seconds": [
+        69.52000000000001,
+        73.28
+      ],
+      "direct_or_exact_training_match": [
+        [
+          "direct_valid"
+        ]
+      ],
+      "text_hash": "602da4336c0a15e1200886e6af7879a121828c05df1fcf5a45a09d87ac5c8168",
+      "blocks": 4,
+      "stats": {
+        "original": {
+          "samples": 90240,
+          "sha256": "6a11eca94bc5245f13d53568bd6e6811e7890015fea9a4578f55ea4dddafb0a2",
+          "seconds": 3.76,
+          "words": 6,
+          "word_errors": [
+            0,
+            0
+          ],
+          "pitch": {
+            "voiced_s": 1.65,
+            "median_hz": 218.733,
+            "range_st": 10.6776,
+            "p95_step_st": 2.697,
+            "max_step_st": 3.8128,
+            "largest_step_at_ms": null,
+            "steps_over_4st": 0
+          },
+          "pauses": {
+            "leading_ms": 310,
+            "trailing_ms": 300,
+            "gaps_ms": [
+              410
+            ],
+            "longest_ms": 410,
+            "gap_fraction": 0.1302,
+            "abrupt_dropouts": 0
+          },
+          "levels": {
+            "p90_dbfs": -25.363,
+            "peak_dbfs": -10.009,
+            "hnr_db": 8.92,
+            "weak_core_pct": 6.522,
+            "interharmonic_db": -12.434,
+            "clipped_pct": 0.0,
+            "clicks": 0
+          }
+        },
+        "stream": {
+          "samples": 72704,
+          "sha256": "1e7bc74d492084e8654eb8c1d712606bac04ca54bb0254bb837e07f3b28ca177",
+          "seconds": 3.0293,
+          "words": 6,
+          "word_errors": [
+            0,
+            0
+          ],
+          "pitch": {
+            "voiced_s": 1.85,
+            "median_hz": 255.5595,
+            "range_st": 9.7755,
+            "p95_step_st": 2.1961,
+            "max_step_st": 2.7757,
+            "largest_step_at_ms": null,
+            "steps_over_4st": 0
+          },
+          "pauses": {
+            "leading_ms": 60,
+            "trailing_ms": 70,
+            "gaps_ms": [
+              150,
+              120
+            ],
+            "longest_ms": 150,
+            "gap_fraction": 0.0934,
+            "abrupt_dropouts": 0
+          },
+          "levels": {
+            "p90_dbfs": -17.36,
+            "peak_dbfs": -5.704,
+            "hnr_db": 10.414,
+            "weak_core_pct": 0.0,
+            "interharmonic_db": -12.923,
+            "clipped_pct": 0.0,
+            "clicks": 0
+          }
+        }
+      },
+      "cosine_camp_full": 0.68743,
+      "cosine_camp_active": 0.62017
+    }
+  }
+}
