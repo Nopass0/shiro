@@ -20,6 +20,21 @@ use std::{
 const STEP: Duration = Duration::from_millis(50);
 const LATE: Duration = Duration::from_millis(350);
 
+// Windows's unparkable timeout used to add 13–14 ms of p95 interval
+// deviation here. Sleep has no spin loop. Dropping the runner never joins
+// it, and the stop generation is checked before computing or publishing.
+#[cfg(windows)]
+fn use_sleep() -> bool {
+    #[cfg(test)]
+    if std::env::var("SHIRO_LAB_PLAYBACK").as_deref() == Ok("1") {
+        return !matches!(
+            std::env::var("SHIRO_BEACON_PROBE").as_deref(),
+            Ok("plain" | "priority")
+        );
+    }
+    true
+}
+
 struct Exchange {
     order: Option<(u64, u8)>,
     last: Status,
@@ -62,12 +77,8 @@ impl Runner {
         let handle = thread::Builder::new()
             .name("shiro-beacons".into())
             .spawn(move || {
-                #[cfg(all(windows, test))]
-                let compare_sleep = std::env::var("SHIRO_LAB_PLAYBACK").as_deref() == Ok("1")
-                    && matches!(
-                        std::env::var("SHIRO_BEACON_PROBE").as_deref(),
-                        Ok("both" | "clock")
-                    );
+                #[cfg(windows)]
+                let sleep = use_sleep();
                 let cancelled = || quitting.load(Acquire) || stop.load(Acquire) != generation;
                 let (sight, motor) = shiro_chase::weights();
                 let mut due = Instant::now();
@@ -77,10 +88,9 @@ impl Runner {
                     }
                     let now = Instant::now();
                     if now < due {
-                        // Only the scheduled CPU comparison uses a non-park
-                        // wait. Cancellation is rechecked before every step.
-                        #[cfg(all(windows, test))]
-                        if compare_sleep {
+                        // No command or step is carried over across a stop.
+                        #[cfg(windows)]
+                        if sleep {
                             thread::sleep(due - now);
                             continue;
                         }
