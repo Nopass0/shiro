@@ -170,7 +170,7 @@ def consensus(net, raw, y):
     return ACTIONS[k], float(result[k])
 
 
-def read_evidence(raw, y):
+def read_margin(raw, y):
     """Test nearby statements, past tense, and a leading denial in the lattice."""
     from .one_value import score_ctc
     from .race_ear import trim_outer_spaces
@@ -199,7 +199,7 @@ def read_evidence(raw, y):
     parts = raw.split()
     verb = next((w for w in parts if w in forms), None)
     if verb is None:
-        return False
+        return -np.inf
     pos = parts.index(verb)
     neighbors = [" ".join(parts[:pos] + [w] + parts[pos + 1 :]) for w in forms[verb]]
     if "черновик" in parts:
@@ -215,9 +215,13 @@ def read_evidence(raw, y):
         )
     scores = trim_outer_spaces(y)
     if scores is None:
-        return False
+        return -np.inf
     v = score_ctc(scores, [raw, *neighbors])
-    return bool(np.isfinite(v[0]) and v[0] - v[1:].max() >= 4.5)
+    return float(v[0] - v[1:].max()) if np.isfinite(v[0]) else -np.inf
+
+
+def read_evidence(raw, y):
+    return read_margin(raw, y) >= 4.5
 
 
 def learned(net, raw, y, *, beam=True):

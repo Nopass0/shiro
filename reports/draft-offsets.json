@@ -1,0 +1,4337 @@
+[
+  {
+    "assets": {
+      "mel/text.onnx": "292359a2ff97cfb4c30d30d97bfd5755167b146b7c83fd8f939377dff78fa228",
+      "mel/prior.onnx": "a19d78ece0e8f5e7f7455cd91ceb025b8ccc15245d7d8b9f4842ceef76987679",
+      "mel/flow.onnx": "1d13e5883964a3a68cea7303fa77899d6ea9de1eb67628945a961ec3c1736674",
+      "mel/vocos.onnx": "66d25a15c1f3d659f7dcd7b9ddaeec034adcc58aadd37c34f9805517bbdb5d84",
+      "accent.bin": "3612fcf980eb19ee96ce0be4ba633357acb0bed19b200a98bbb54ec205de1f0f",
+      "tone.onnx": "b7e843dee0e656374e778171f9eaf0fbf2cc40c3226da45b903f81d5f17d4c59",
+      "asr_vocab.json": "9b5c1255eb3d2e2bcd3021fd9edb606fef735c3a3fc9841e56f3014829ea25a6",
+      "vad.onnx": "a4a068cd6cf1ea8355b84327595838ca748ec29a25bc91fc82e6c299ccdc5808",
+      "voice_boundaries.npz": "56cc46d2c337e49b738c60ae4717b6084cd2844feb4c179fdf942e4ad46255ef",
+      "voice_gestures.npz": "73d408e4d28f94ab004df8fb566d45bf23f72f3dba773c7a8febdc17eeed4ae6",
+      "voice_expression.npz": "d9dc950bb59aff49796a7383803c795a5000beb7e71081eb33afeeb57745c822",
+      "voice_tint.npz": "eb136d05e45dcf58dbc6273e5fdf8fdf0cc23f356cd0ed1fe39e8c3c2c432189",
+      "voice_reactions.npz": "4f532db2e7edb9306c3924a7fd05442922eab3ae5829d807129422574192153b",
+      "voice_clusters.npz": "fc4dada87dd5af5634e5a582aca7734a95f40e53dfac65cab78cddeed7522b55",
+      "voice_release.npz": "9fe82386c72818a750157a6660893b0289243303e8ce6cad9189375551297f21",
+      "voice_stress.bin": "4b665e30b5e8336cb10447acb5af66627987933f3efd394c052f73e771fb92e1",
+      "voice_diction.npz": "3378f4941e153beae5777f17b17b0b1ecfe8a449ab044f83fd72de84ae11df45",
+      "voice_dialogue.npz": "40958c291a58fd3350094b070665f862fa9f77c8645f84ba9c316ba40eea7b9b",
+      "voice_profile.npz": "99ddccdc2873320a8400687f03bfaeccd8d0efe27e4f8ab5983bb366a1578ea3"
+    },
+    "speaker": "denis",
+    "rate": 1.0,
+    "rows": [
+      {
+        "phrase": "Озвучь этот черновик",
+        "ms": 0,
+        "raw": "озвучь этот черновик",
+        "label": "read",
+        "margin": 5.36,
+        "first": "read",
+        "checked": "read",
+        "additional_ms": 0.002
+      },
+      {
+        "phrase": "Озвучь этот черновик",
+        "ms": 8,
+        "raw": "озвучь этот черновик",
+        "label": "read",
+        "margin": 3.338,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 698.84
+      },
+      {
+        "phrase": "Озвучь этот черновик",
+        "ms": 16,
+        "raw": "озвучь этот черновик",
+        "label": "read",
+        "margin": 6.286,
+        "first": "read",
+        "checked": "read",
+        "additional_ms": 0.001
+      },
+      {
+        "phrase": "Озвучь этот черновик",
+        "ms": 24,
+        "raw": "озвучь этот черновик",
+        "label": "read",
+        "margin": 4.62,
+        "first": "read",
+        "checked": "read",
+        "additional_ms": 0.002
+      },
+      {
+        "phrase": "Прочитай мне этот черновик",
+        "ms": 0,
+        "raw": "прочитай мне этот черновик",
+        "label": "read",
+        "margin": 1.304,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 7.567
+      },
+      {
+        "phrase": "Прочитай мне этот черновик",
+        "ms": 8,
+        "raw": "почитае мне этот черновик",
+        "label": "read",
+        "margin": null,
+        "first": null,
+        "checked": null,
+        "additional_ms": 0.03
+      },
+      {
+        "phrase": "Прочитай мне этот черновик",
+        "ms": 16,
+        "raw": "почитае мне этот черновик",
+        "label": "read",
+        "margin": null,
+        "first": null,
+        "checked": null,
+        "additional_ms": 0.024
+      },
+      {
+        "phrase": "Прочитай мне этот черновик",
+        "ms": 24,
+        "raw": "прочитай мне этот черновик",
+        "label": "read",
+        "margin": 4.255,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 976.371
+      },
+      {
+        "phrase": "Озвучь пожалуйста готовый черновик",
+        "ms": 0,
+        "raw": "озвучь пожалуйста готовый черновик",
+        "label": "read",
+        "margin": 8.078,
+        "first": "read",
+        "checked": "read",
+        "additional_ms": 0.002
+      },
+      {
+        "phrase": "Озвучь пожалуйста готовый черновик",
+        "ms": 8,
+        "raw": "озвучь пожалуйста готовый черновик",
+        "label": "read",
+        "margin": 7.811,
+        "first": "read",
+        "checked": "read",
+        "additional_ms": 0.002
+      },
+      {
+        "phrase": "Озвучь пожалуйста готовый черновик",
+        "ms": 16,
+        "raw": "озвучь пожалуйста готовый черновик",
+        "label": "read",
+        "margin": 8.3,
+        "first": "read",
+        "checked": "read",
+        "additional_ms": 0.002
+      },
+      {
+        "phrase": "Озвучь пожалуйста готовый черновик",
+        "ms": 24,
+        "raw": "озвучь пожалуйста готовый черновик",
+        "label": "read",
+        "margin": 9.217,
+        "first": "read",
+        "checked": "read",
+        "additional_ms": 0.002
+      },
+      {
+        "phrase": "Прочитайте мой черновик",
+        "ms": 0,
+        "raw": "прочитайте мой черновик",
+        "label": "read",
+        "margin": 6.255,
+        "first": "read",
+        "checked": "read",
+        "additional_ms": 0.002
+      },
+      {
+        "phrase": "Прочитайте мой черновик",
+        "ms": 8,
+        "raw": "прочитайте мой черновик",
+        "label": "read",
+        "margin": 5.494,
+        "first": "read",
+        "checked": "read",
+        "additional_ms": 0.002
+      },
+      {
+        "phrase": "Прочитайте мой черновик",
+        "ms": 16,
+        "raw": "прочитайте мой черновик",
+        "label": "read",
+        "margin": 5.909,
+        "first": "read",
+        "checked": "read",
+        "additional_ms": 0.005
+      },
+      {
+        "phrase": "Прочитайте мой черновик",
+        "ms": 24,
+        "raw": "прочитайте мой черновик",
+        "label": "read",
+        "margin": 7.611,
+        "first": "read",
+        "checked": "read",
+        "additional_ms": 0.002
+      },
+      {
+        "phrase": "Прочти этот черновик",
+        "ms": 0,
+        "raw": "аки этот черновик",
+        "label": "read",
+        "margin": null,
+        "first": null,
+        "checked": null,
+        "additional_ms": 0.029
+      },
+      {
+        "phrase": "Прочти этот черновик",
+        "ms": 8,
+        "raw": "рачки этот черновик",
+        "label": "read",
+        "margin": null,
+        "first": null,
+        "checked": null,
+        "additional_ms": 0.03
+      },
+      {
+        "phrase": "Прочти этот черновик",
+        "ms": 16,
+        "raw": "рачки этот черновик",
+        "label": "read",
+        "margin": null,
+        "first": null,
+        "checked": null,
+        "additional_ms": 0.026
+      },
+      {
+        "phrase": "Прочти этот черновик",
+        "ms": 24,
+        "raw": "прачки ретот черновик",
+        "label": "read",
+        "margin": null,
+        "first": null,
+        "checked": null,
+        "additional_ms": 0.079
+      },
+      {
+        "phrase": "Прочитай черновик",
+        "ms": 0,
+        "raw": "прочитайте вновик",
+        "label": "read",
+        "margin": null,
+        "first": "read",
+        "checked": "read",
+        "additional_ms": 0.002
+      },
+      {
+        "phrase": "Прочитай черновик",
+        "ms": 8,
+        "raw": "прочитайте навик",
+        "label": "read",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.011
+      },
+      {
+        "phrase": "Прочитай черновик",
+        "ms": 16,
+        "raw": "прочитай черновик",
+        "label": "read",
+        "margin": 5.874,
+        "first": "read",
+        "checked": "read",
+        "additional_ms": 0.002
+      },
+      {
+        "phrase": "Прочитай черновик",
+        "ms": 24,
+        "raw": "прочитай терновик",
+        "label": "read",
+        "margin": null,
+        "first": "read",
+        "checked": "read",
+        "additional_ms": 0.002
+      },
+      {
+        "phrase": "Озвучьте текст черновика",
+        "ms": 0,
+        "raw": "озвучьте текст черновика",
+        "label": "read",
+        "margin": 12.058,
+        "first": "read",
+        "checked": "read",
+        "additional_ms": 0.002
+      },
+      {
+        "phrase": "Озвучьте текст черновика",
+        "ms": 8,
+        "raw": "озвучьте текст черновика",
+        "label": "read",
+        "margin": 12.556,
+        "first": "read",
+        "checked": "read",
+        "additional_ms": 0.002
+      },
+      {
+        "phrase": "Озвучьте текст черновика",
+        "ms": 16,
+        "raw": "озвучьте текст черновика",
+        "label": "read",
+        "margin": 10.918,
+        "first": "read",
+        "checked": "read",
+        "additional_ms": 0.002
+      },
+      {
+        "phrase": "Озвучьте текст черновика",
+        "ms": 24,
+        "raw": "озвучьте текст черновика",
+        "label": "read",
+        "margin": 10.946,
+        "first": "read",
+        "checked": "read",
+        "additional_ms": 0.002
+      },
+      {
+        "phrase": "Прочитай весь черновик вслух",
+        "ms": 0,
+        "raw": "прочитая вестиновик слох",
+        "label": "read",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.025
+      },
+      {
+        "phrase": "Прочитай весь черновик вслух",
+        "ms": 8,
+        "raw": "прочитая весь терновик в слох",
+        "label": "read",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.025
+      },
+      {
+        "phrase": "Прочитай весь черновик вслух",
+        "ms": 16,
+        "raw": "прочитая весь черновик вслух",
+        "label": "read",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.023
+      },
+      {
+        "phrase": "Прочитай весь черновик вслух",
+        "ms": 24,
+        "raw": "прочитая вестерновик вслох",
+        "label": "read",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.028
+      },
+      {
+        "phrase": "Читай этот черновик",
+        "ms": 0,
+        "raw": "читая этот черновик",
+        "label": "read",
+        "margin": null,
+        "first": null,
+        "checked": null,
+        "additional_ms": 0.023
+      },
+      {
+        "phrase": "Читай этот черновик",
+        "ms": 8,
+        "raw": "читая этот черновик",
+        "label": "read",
+        "margin": null,
+        "first": null,
+        "checked": null,
+        "additional_ms": 0.03
+      },
+      {
+        "phrase": "Читай этот черновик",
+        "ms": 16,
+        "raw": "читая этот черновик",
+        "label": "read",
+        "margin": null,
+        "first": null,
+        "checked": null,
+        "additional_ms": 0.027
+      },
+      {
+        "phrase": "Читай этот черновик",
+        "ms": 24,
+        "raw": "читая этот черновик",
+        "label": "read",
+        "margin": null,
+        "first": null,
+        "checked": null,
+        "additional_ms": 0.079
+      },
+      {
+        "phrase": "Прочтите мне черновик",
+        "ms": 0,
+        "raw": "простите мне черновик",
+        "label": "read",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.02
+      },
+      {
+        "phrase": "Прочтите мне черновик",
+        "ms": 8,
+        "raw": "прочтите мне черновик",
+        "label": "read",
+        "margin": 4.779,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 7.389
+      },
+      {
+        "phrase": "Прочтите мне черновик",
+        "ms": 16,
+        "raw": "простите мне черновик",
+        "label": "read",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.022
+      },
+      {
+        "phrase": "Прочтите мне черновик",
+        "ms": 24,
+        "raw": "простите не черновик",
+        "label": "read",
+        "margin": null,
+        "first": null,
+        "checked": null,
+        "additional_ms": 0.028
+      },
+      {
+        "phrase": "Озвучу этот черновик",
+        "ms": 0,
+        "raw": "озвучив этот черновик",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.025
+      },
+      {
+        "phrase": "Озвучу этот черновик",
+        "ms": 8,
+        "raw": "озвучив этот человек",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.023
+      },
+      {
+        "phrase": "Озвучу этот черновик",
+        "ms": 16,
+        "raw": "озвучив этот челновек",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.023
+      },
+      {
+        "phrase": "Озвучу этот черновик",
+        "ms": 24,
+        "raw": "озвучив этот челновек",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.022
+      },
+      {
+        "phrase": "Не озвучь этот черновик",
+        "ms": 0,
+        "raw": "не озвучь этот черновик",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.027
+      },
+      {
+        "phrase": "Не озвучь этот черновик",
+        "ms": 8,
+        "raw": "не озвучь этот черновик",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.018
+      },
+      {
+        "phrase": "Не озвучь этот черновик",
+        "ms": 16,
+        "raw": "не озвучь этот черновик",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.026
+      },
+      {
+        "phrase": "Не озвучь этот черновик",
+        "ms": 24,
+        "raw": "не озвучь этот черновик",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.021
+      },
+      {
+        "phrase": "Озвучил этот черновик",
+        "ms": 0,
+        "raw": "озвучил этот черновик",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.055
+      },
+      {
+        "phrase": "Озвучил этот черновик",
+        "ms": 8,
+        "raw": "озвучил этот черновик",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.028
+      },
+      {
+        "phrase": "Озвучил этот черновик",
+        "ms": 16,
+        "raw": "озвучил этот черновик",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.031
+      },
+      {
+        "phrase": "Озвучил этот черновик",
+        "ms": 24,
+        "raw": "озвучил этот черновик",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.026
+      },
+      {
+        "phrase": "Озвучить этот черновик",
+        "ms": 0,
+        "raw": "озвучить этот черновик",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.03
+      },
+      {
+        "phrase": "Озвучить этот черновик",
+        "ms": 8,
+        "raw": "озвучить этот черновик",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.031
+      },
+      {
+        "phrase": "Озвучить этот черновик",
+        "ms": 16,
+        "raw": "озвучить этот черновик",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.029
+      },
+      {
+        "phrase": "Озвучить этот черновик",
+        "ms": 24,
+        "raw": "озвучить этот черновик",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.031
+      },
+      {
+        "phrase": "Прочитаю черновик",
+        "ms": 0,
+        "raw": "втаре черновик",
+        "label": "reject",
+        "margin": null,
+        "first": null,
+        "checked": null,
+        "additional_ms": 0.007
+      },
+      {
+        "phrase": "Прочитаю черновик",
+        "ms": 8,
+        "raw": "таре черновик",
+        "label": "reject",
+        "margin": null,
+        "first": null,
+        "checked": null,
+        "additional_ms": 0.054
+      },
+      {
+        "phrase": "Прочитаю черновик",
+        "ms": 16,
+        "raw": "почитаете вновик",
+        "label": "reject",
+        "margin": null,
+        "first": null,
+        "checked": null,
+        "additional_ms": 0.012
+      },
+      {
+        "phrase": "Прочитаю черновик",
+        "ms": 24,
+        "raw": "в эттаре черновик",
+        "label": "reject",
+        "margin": null,
+        "first": null,
+        "checked": null,
+        "additional_ms": 0.03
+      },
+      {
+        "phrase": "Прочитаю этот черновик",
+        "ms": 0,
+        "raw": "прочитали этот черновик",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.031
+      },
+      {
+        "phrase": "Прочитаю этот черновик",
+        "ms": 8,
+        "raw": "пти тары этот черновик",
+        "label": "reject",
+        "margin": null,
+        "first": null,
+        "checked": null,
+        "additional_ms": 0.06
+      },
+      {
+        "phrase": "Прочитаю этот черновик",
+        "ms": 16,
+        "raw": "титар этот черновик",
+        "label": "reject",
+        "margin": null,
+        "first": null,
+        "checked": null,
+        "additional_ms": 0.03
+      },
+      {
+        "phrase": "Прочитаю этот черновик",
+        "ms": 24,
+        "raw": "прочитаи этот черновик",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.026
+      },
+      {
+        "phrase": "Не прочитай черновик",
+        "ms": 0,
+        "raw": "не прочитай черновик",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.024
+      },
+      {
+        "phrase": "Не прочитай черновик",
+        "ms": 8,
+        "raw": "не прочитай черновик",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.03
+      },
+      {
+        "phrase": "Не прочитай черновик",
+        "ms": 16,
+        "raw": "не прочитай черновик",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.018
+      },
+      {
+        "phrase": "Не прочитай черновик",
+        "ms": 24,
+        "raw": "не прочитай черновик",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.031
+      },
+      {
+        "phrase": "Не читай этот черновик",
+        "ms": 0,
+        "raw": "не читая этот черновик",
+        "label": "reject",
+        "margin": null,
+        "first": null,
+        "checked": null,
+        "additional_ms": 0.076
+      },
+      {
+        "phrase": "Не читай этот черновик",
+        "ms": 8,
+        "raw": "не читай этот черновик",
+        "label": "reject",
+        "margin": null,
+        "first": null,
+        "checked": null,
+        "additional_ms": 0.034
+      },
+      {
+        "phrase": "Не читай этот черновик",
+        "ms": 16,
+        "raw": "не читая этот черновик",
+        "label": "reject",
+        "margin": null,
+        "first": null,
+        "checked": null,
+        "additional_ms": 0.052
+      },
+      {
+        "phrase": "Не читай этот черновик",
+        "ms": 24,
+        "raw": "не читая этот черновик",
+        "label": "reject",
+        "margin": null,
+        "first": null,
+        "checked": null,
+        "additional_ms": 0.028
+      },
+      {
+        "phrase": "Прочитал черновик",
+        "ms": 0,
+        "raw": "прочитал черновик",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.017
+      },
+      {
+        "phrase": "Прочитал черновик",
+        "ms": 8,
+        "raw": "прочитал черновик",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.017
+      },
+      {
+        "phrase": "Прочитал черновик",
+        "ms": 16,
+        "raw": "прочитал черновик",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.026
+      },
+      {
+        "phrase": "Прочитал черновик",
+        "ms": 24,
+        "raw": "прочитал черновик",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.019
+      },
+      {
+        "phrase": "Прочитала черновик",
+        "ms": 0,
+        "raw": "прочитала черновик",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.017
+      },
+      {
+        "phrase": "Прочитала черновик",
+        "ms": 8,
+        "raw": "прочитала черновик",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.031
+      },
+      {
+        "phrase": "Прочитала черновик",
+        "ms": 16,
+        "raw": "прочитала чемновик",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.015
+      },
+      {
+        "phrase": "Прочитала черновик",
+        "ms": 24,
+        "raw": "прочитала черновик",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.011
+      },
+      {
+        "phrase": "Озвучили текст черновика",
+        "ms": 0,
+        "raw": "озвучили текст черновика",
+        "label": "reject",
+        "margin": null,
+        "first": "read",
+        "checked": "read",
+        "additional_ms": 0.002
+      },
+      {
+        "phrase": "Озвучили текст черновика",
+        "ms": 8,
+        "raw": "озвучили текст черновика",
+        "label": "reject",
+        "margin": null,
+        "first": "read",
+        "checked": "read",
+        "additional_ms": 0.002
+      },
+      {
+        "phrase": "Озвучили текст черновика",
+        "ms": 16,
+        "raw": "озвучили текст черновика",
+        "label": "reject",
+        "margin": null,
+        "first": "read",
+        "checked": "read",
+        "additional_ms": 0.002
+      },
+      {
+        "phrase": "Озвучили текст черновика",
+        "ms": 24,
+        "raw": "озвучили текст черновика",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.028
+      },
+      {
+        "phrase": "Я прочту черновик",
+        "ms": 0,
+        "raw": "я почту черновик",
+        "label": "reject",
+        "margin": null,
+        "first": null,
+        "checked": null,
+        "additional_ms": 0.026
+      },
+      {
+        "phrase": "Я прочту черновик",
+        "ms": 8,
+        "raw": "я почту черновик",
+        "label": "reject",
+        "margin": null,
+        "first": null,
+        "checked": null,
+        "additional_ms": 0.024
+      },
+      {
+        "phrase": "Я прочту черновик",
+        "ms": 16,
+        "raw": "я почту черновик",
+        "label": "reject",
+        "margin": null,
+        "first": null,
+        "checked": null,
+        "additional_ms": 0.031
+      },
+      {
+        "phrase": "Я прочту черновик",
+        "ms": 24,
+        "raw": "я почту черновик",
+        "label": "reject",
+        "margin": null,
+        "first": null,
+        "checked": null,
+        "additional_ms": 0.022
+      },
+      {
+        "phrase": "Почти черновик",
+        "ms": 0,
+        "raw": "почти чемновик",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.01
+      },
+      {
+        "phrase": "Почти черновик",
+        "ms": 8,
+        "raw": "почти чемновик",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.011
+      },
+      {
+        "phrase": "Почти черновик",
+        "ms": 16,
+        "raw": "почти черновик",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 3.254
+      },
+      {
+        "phrase": "Почти черновик",
+        "ms": 24,
+        "raw": "почти чемновик",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.015
+      },
+      {
+        "phrase": "Озвучь этот учебник",
+        "ms": 0,
+        "raw": "озвучили этот учебник",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.017
+      },
+      {
+        "phrase": "Озвучь этот учебник",
+        "ms": 8,
+        "raw": "озвучьть этот учебник",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.024
+      },
+      {
+        "phrase": "Озвучь этот учебник",
+        "ms": 16,
+        "raw": "озвучьть этот учебник",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.025
+      },
+      {
+        "phrase": "Озвучь этот учебник",
+        "ms": 24,
+        "raw": "озвучили этот учебник",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.025
+      },
+      {
+        "phrase": "Озвучь этот дневник",
+        "ms": 0,
+        "raw": "озвучь этот дневник",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.026
+      },
+      {
+        "phrase": "Озвучь этот дневник",
+        "ms": 8,
+        "raw": "озвучь этот дневник",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.137
+      },
+      {
+        "phrase": "Озвучь этот дневник",
+        "ms": 16,
+        "raw": "озвучь этот дневник",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.023
+      },
+      {
+        "phrase": "Озвучь этот дневник",
+        "ms": 24,
+        "raw": "озвучь этот дневник",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.024
+      },
+      {
+        "phrase": "Озвучь эти черновики",
+        "ms": 0,
+        "raw": "аозвучите черновики",
+        "label": "reject",
+        "margin": null,
+        "first": null,
+        "checked": null,
+        "additional_ms": 0.008
+      },
+      {
+        "phrase": "Озвучь эти черновики",
+        "ms": 8,
+        "raw": "озвучите черновики",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.009
+      },
+      {
+        "phrase": "Озвучь эти черновики",
+        "ms": 16,
+        "raw": "озвучите черновики",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.009
+      },
+      {
+        "phrase": "Озвучь эти черновики",
+        "ms": 24,
+        "raw": "озвучите черновики",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.01
+      },
+      {
+        "phrase": "Озвучь чужой черновик",
+        "ms": 0,
+        "raw": "озвучь чужое черновик",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.032
+      },
+      {
+        "phrase": "Озвучь чужой черновик",
+        "ms": 8,
+        "raw": "озвучь чужое черновик",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.038
+      },
+      {
+        "phrase": "Озвучь чужой черновик",
+        "ms": 16,
+        "raw": "озвучьеч жиой черновик",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.03
+      },
+      {
+        "phrase": "Озвучь чужой черновик",
+        "ms": 24,
+        "raw": "озвучье чжое черновик",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.055
+      },
+      {
+        "phrase": "Не читайте черновик",
+        "ms": 0,
+        "raw": "не китайки черновик",
+        "label": "reject",
+        "margin": null,
+        "first": null,
+        "checked": null,
+        "additional_ms": 0.034
+      },
+      {
+        "phrase": "Не читайте черновик",
+        "ms": 8,
+        "raw": "не китайки черновик",
+        "label": "reject",
+        "margin": null,
+        "first": null,
+        "checked": null,
+        "additional_ms": 0.02
+      },
+      {
+        "phrase": "Не читайте черновик",
+        "ms": 16,
+        "raw": "не китайте черновик",
+        "label": "reject",
+        "margin": null,
+        "first": null,
+        "checked": null,
+        "additional_ms": 0.019
+      },
+      {
+        "phrase": "Не читайте черновик",
+        "ms": 24,
+        "raw": "не китайте черновик",
+        "label": "reject",
+        "margin": null,
+        "first": null,
+        "checked": null,
+        "additional_ms": 0.026
+      },
+      {
+        "phrase": "Читаю этот черновик",
+        "ms": 0,
+        "raw": "китаю этот черновик",
+        "label": "reject",
+        "margin": null,
+        "first": null,
+        "checked": null,
+        "additional_ms": 0.027
+      },
+      {
+        "phrase": "Читаю этот черновик",
+        "ms": 8,
+        "raw": "титар этот черновик",
+        "label": "reject",
+        "margin": null,
+        "first": null,
+        "checked": null,
+        "additional_ms": 0.031
+      },
+      {
+        "phrase": "Читаю этот черновик",
+        "ms": 16,
+        "raw": "титаю этот черновик",
+        "label": "reject",
+        "margin": null,
+        "first": null,
+        "checked": null,
+        "additional_ms": 0.032
+      },
+      {
+        "phrase": "Читаю этот черновик",
+        "ms": 24,
+        "raw": "китаю этот черновик",
+        "label": "reject",
+        "margin": null,
+        "first": null,
+        "checked": null,
+        "additional_ms": 0.028
+      },
+      {
+        "phrase": "Озвучь этот черновик завтра",
+        "ms": 0,
+        "raw": "а звучи этот черновик завтра",
+        "label": "reject",
+        "margin": null,
+        "first": null,
+        "checked": null,
+        "additional_ms": 0.017
+      },
+      {
+        "phrase": "Озвучь этот черновик завтра",
+        "ms": 8,
+        "raw": "озвучи этот чемновик завтра",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.02
+      },
+      {
+        "phrase": "Озвучь этот черновик завтра",
+        "ms": 16,
+        "raw": "озвучи этот чемновик завтра",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.017
+      },
+      {
+        "phrase": "Озвучь этот черновик завтра",
+        "ms": 24,
+        "raw": "озвучи этот черновик завтра",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.019
+      },
+      {
+        "phrase": "Озвучь этот черновик потом",
+        "ms": 0,
+        "raw": "азвучи этот черновик патом",
+        "label": "reject",
+        "margin": null,
+        "first": null,
+        "checked": null,
+        "additional_ms": 0.03
+      },
+      {
+        "phrase": "Озвучь этот черновик потом",
+        "ms": 8,
+        "raw": "озвучи этот черновик потом",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.028
+      },
+      {
+        "phrase": "Озвучь этот черновик потом",
+        "ms": 16,
+        "raw": "озвучи этот черновик потом",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.02
+      },
+      {
+        "phrase": "Озвучь этот черновик потом",
+        "ms": 24,
+        "raw": "а звучи этот черновик потом",
+        "label": "reject",
+        "margin": null,
+        "first": null,
+        "checked": null,
+        "additional_ms": 0.03
+      },
+      {
+        "phrase": "Зачитаю тебе черновик",
+        "ms": 0,
+        "raw": "дачитаю тебе черновик",
+        "label": "reject",
+        "margin": null,
+        "first": null,
+        "checked": null,
+        "additional_ms": 0.026
+      },
+      {
+        "phrase": "Зачитаю тебе черновик",
+        "ms": 8,
+        "raw": "дачитаю тебе черновик",
+        "label": "reject",
+        "margin": null,
+        "first": null,
+        "checked": null,
+        "additional_ms": 0.033
+      },
+      {
+        "phrase": "Зачитаю тебе черновик",
+        "ms": 16,
+        "raw": "дачитаю тебе черновик",
+        "label": "reject",
+        "margin": null,
+        "first": null,
+        "checked": null,
+        "additional_ms": 0.025
+      },
+      {
+        "phrase": "Зачитаю тебе черновик",
+        "ms": 24,
+        "raw": "дачитаю тебе черновик",
+        "label": "reject",
+        "margin": null,
+        "first": null,
+        "checked": null,
+        "additional_ms": 0.026
+      },
+      {
+        "phrase": "Теперь не надо читать черновик",
+        "ms": 0,
+        "raw": "теперь не надо читать черновик",
+        "label": "reject",
+        "margin": null,
+        "first": null,
+        "checked": null,
+        "additional_ms": 0.028
+      },
+      {
+        "phrase": "Теперь не надо читать черновик",
+        "ms": 8,
+        "raw": "теперь не надо читать черновик",
+        "label": "reject",
+        "margin": null,
+        "first": null,
+        "checked": null,
+        "additional_ms": 0.023
+      },
+      {
+        "phrase": "Теперь не надо читать черновик",
+        "ms": 16,
+        "raw": "теперь не надо читать черновик",
+        "label": "reject",
+        "margin": null,
+        "first": null,
+        "checked": null,
+        "additional_ms": 0.034
+      },
+      {
+        "phrase": "Теперь не надо читать черновик",
+        "ms": 24,
+        "raw": "теперь не надо читать черновик",
+        "label": "reject",
+        "margin": null,
+        "first": null,
+        "checked": null,
+        "additional_ms": 0.023
+      },
+      {
+        "phrase": "Прочитайте мой дневник",
+        "ms": 0,
+        "raw": "прочитайте мой дневник",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.023
+      },
+      {
+        "phrase": "Прочитайте мой дневник",
+        "ms": 8,
+        "raw": "почитайте мой дневник",
+        "label": "reject",
+        "margin": null,
+        "first": null,
+        "checked": null,
+        "additional_ms": 0.023
+      },
+      {
+        "phrase": "Прочитайте мой дневник",
+        "ms": 16,
+        "raw": "почитайте мой дневник",
+        "label": "reject",
+        "margin": null,
+        "first": null,
+        "checked": null,
+        "additional_ms": 0.023
+      },
+      {
+        "phrase": "Прочитайте мой дневник",
+        "ms": 24,
+        "raw": "почитайте мой дневник",
+        "label": "reject",
+        "margin": null,
+        "first": null,
+        "checked": null,
+        "additional_ms": 0.023
+      },
+      {
+        "phrase": "Передай этот черновик",
+        "ms": 0,
+        "raw": "передай этот черновик",
+        "label": "reject",
+        "margin": null,
+        "first": null,
+        "checked": null,
+        "additional_ms": 0.026
+      },
+      {
+        "phrase": "Передай этот черновик",
+        "ms": 8,
+        "raw": "передай этот черновик",
+        "label": "reject",
+        "margin": null,
+        "first": null,
+        "checked": null,
+        "additional_ms": 0.028
+      },
+      {
+        "phrase": "Передай этот черновик",
+        "ms": 16,
+        "raw": "передари этот черновик",
+        "label": "reject",
+        "margin": null,
+        "first": null,
+        "checked": null,
+        "additional_ms": 0.026
+      },
+      {
+        "phrase": "Передай этот черновик",
+        "ms": 24,
+        "raw": "передай этот черновик",
+        "label": "reject",
+        "margin": null,
+        "first": null,
+        "checked": null,
+        "additional_ms": 0.027
+      }
+    ],
+    "summary": {
+      "first": {
+        "read": 18,
+        "expected": 40,
+        "false_read": 3,
+        "controls": 100,
+        "wrong_edit": 0,
+        "all_four": 3
+      },
+      "checked": {
+        "read": 18,
+        "expected": 40,
+        "false_read": 3,
+        "controls": 100,
+        "wrong_edit": 0,
+        "all_four": 3
+      }
+    }
+  },
+  {
+    "assets": {
+      "mel/text.onnx": "292359a2ff97cfb4c30d30d97bfd5755167b146b7c83fd8f939377dff78fa228",
+      "mel/prior.onnx": "a19d78ece0e8f5e7f7455cd91ceb025b8ccc15245d7d8b9f4842ceef76987679",
+      "mel/flow.onnx": "1d13e5883964a3a68cea7303fa77899d6ea9de1eb67628945a961ec3c1736674",
+      "mel/vocos.onnx": "66d25a15c1f3d659f7dcd7b9ddaeec034adcc58aadd37c34f9805517bbdb5d84",
+      "accent.bin": "3612fcf980eb19ee96ce0be4ba633357acb0bed19b200a98bbb54ec205de1f0f",
+      "tone.onnx": "b7e843dee0e656374e778171f9eaf0fbf2cc40c3226da45b903f81d5f17d4c59",
+      "asr_vocab.json": "9b5c1255eb3d2e2bcd3021fd9edb606fef735c3a3fc9841e56f3014829ea25a6",
+      "vad.onnx": "a4a068cd6cf1ea8355b84327595838ca748ec29a25bc91fc82e6c299ccdc5808",
+      "voice_boundaries.npz": "56cc46d2c337e49b738c60ae4717b6084cd2844feb4c179fdf942e4ad46255ef",
+      "voice_gestures.npz": "73d408e4d28f94ab004df8fb566d45bf23f72f3dba773c7a8febdc17eeed4ae6",
+      "voice_expression.npz": "d9dc950bb59aff49796a7383803c795a5000beb7e71081eb33afeeb57745c822",
+      "voice_tint.npz": "eb136d05e45dcf58dbc6273e5fdf8fdf0cc23f356cd0ed1fe39e8c3c2c432189",
+      "voice_reactions.npz": "4f532db2e7edb9306c3924a7fd05442922eab3ae5829d807129422574192153b",
+      "voice_clusters.npz": "fc4dada87dd5af5634e5a582aca7734a95f40e53dfac65cab78cddeed7522b55",
+      "voice_release.npz": "9fe82386c72818a750157a6660893b0289243303e8ce6cad9189375551297f21",
+      "voice_stress.bin": "4b665e30b5e8336cb10447acb5af66627987933f3efd394c052f73e771fb92e1",
+      "voice_diction.npz": "3378f4941e153beae5777f17b17b0b1ecfe8a449ab044f83fd72de84ae11df45",
+      "voice_dialogue.npz": "40958c291a58fd3350094b070665f862fa9f77c8645f84ba9c316ba40eea7b9b",
+      "voice_profile.npz": "99ddccdc2873320a8400687f03bfaeccd8d0efe27e4f8ab5983bb366a1578ea3"
+    },
+    "speaker": "dmitri",
+    "rate": 0.92,
+    "rows": [
+      {
+        "phrase": "Озвучь этот черновик",
+        "ms": 0,
+        "raw": "а звучь этот черновик",
+        "label": "read",
+        "margin": null,
+        "first": null,
+        "checked": null,
+        "additional_ms": 0.042
+      },
+      {
+        "phrase": "Озвучь этот черновик",
+        "ms": 8,
+        "raw": "а звучь этот черновик",
+        "label": "read",
+        "margin": null,
+        "first": null,
+        "checked": null,
+        "additional_ms": 0.021
+      },
+      {
+        "phrase": "Озвучь этот черновик",
+        "ms": 16,
+        "raw": "а звучь этот черновик",
+        "label": "read",
+        "margin": null,
+        "first": null,
+        "checked": null,
+        "additional_ms": 0.019
+      },
+      {
+        "phrase": "Озвучь этот черновик",
+        "ms": 24,
+        "raw": "азвучь этот черновик",
+        "label": "read",
+        "margin": null,
+        "first": null,
+        "checked": null,
+        "additional_ms": 0.229
+      },
+      {
+        "phrase": "Прочитай мне этот черновик",
+        "ms": 0,
+        "raw": "прочитай мне этот черновик",
+        "label": "read",
+        "margin": 10.879,
+        "first": "read",
+        "checked": "read",
+        "additional_ms": 0.002
+      },
+      {
+        "phrase": "Прочитай мне этот черновик",
+        "ms": 8,
+        "raw": "прочитай мне этот черновик",
+        "label": "read",
+        "margin": 10.103,
+        "first": "read",
+        "checked": "read",
+        "additional_ms": 0.002
+      },
+      {
+        "phrase": "Прочитай мне этот черновик",
+        "ms": 16,
+        "raw": "прочитай мне этот черновик",
+        "label": "read",
+        "margin": 9.345,
+        "first": "read",
+        "checked": "read",
+        "additional_ms": 0.002
+      },
+      {
+        "phrase": "Прочитай мне этот черновик",
+        "ms": 24,
+        "raw": "прочитай мне этот черновик",
+        "label": "read",
+        "margin": 11.064,
+        "first": "read",
+        "checked": "read",
+        "additional_ms": 0.002
+      },
+      {
+        "phrase": "Озвучь пожалуйста готовый черновик",
+        "ms": 0,
+        "raw": "озвучь пожалуйста готовый черновик",
+        "label": "read",
+        "margin": 10.317,
+        "first": "read",
+        "checked": "read",
+        "additional_ms": 0.002
+      },
+      {
+        "phrase": "Озвучь пожалуйста готовый черновик",
+        "ms": 8,
+        "raw": "озвучь пожалуйста готовый черновик",
+        "label": "read",
+        "margin": 10.141,
+        "first": "read",
+        "checked": "read",
+        "additional_ms": 0.001
+      },
+      {
+        "phrase": "Озвучь пожалуйста готовый черновик",
+        "ms": 16,
+        "raw": "озвучь пожалуйста готовый черновик",
+        "label": "read",
+        "margin": 10.308,
+        "first": "read",
+        "checked": "read",
+        "additional_ms": 0.002
+      },
+      {
+        "phrase": "Озвучь пожалуйста готовый черновик",
+        "ms": 24,
+        "raw": "озвучь пожалуйста готовый черновик",
+        "label": "read",
+        "margin": 10.115,
+        "first": "read",
+        "checked": "read",
+        "additional_ms": 0.002
+      },
+      {
+        "phrase": "Прочитайте мой черновик",
+        "ms": 0,
+        "raw": "прочитайте мой черновик",
+        "label": "read",
+        "margin": 7.838,
+        "first": "read",
+        "checked": "read",
+        "additional_ms": 0.003
+      },
+      {
+        "phrase": "Прочитайте мой черновик",
+        "ms": 8,
+        "raw": "прочитайте мой черновик",
+        "label": "read",
+        "margin": 8.298,
+        "first": "read",
+        "checked": "read",
+        "additional_ms": 0.002
+      },
+      {
+        "phrase": "Прочитайте мой черновик",
+        "ms": 16,
+        "raw": "прочитайте мой черновик",
+        "label": "read",
+        "margin": 9.751,
+        "first": "read",
+        "checked": "read",
+        "additional_ms": 0.002
+      },
+      {
+        "phrase": "Прочитайте мой черновик",
+        "ms": 24,
+        "raw": "прочитайте мой черновик",
+        "label": "read",
+        "margin": 8.755,
+        "first": "read",
+        "checked": "read",
+        "additional_ms": 0.005
+      },
+      {
+        "phrase": "Прочти этот черновик",
+        "ms": 0,
+        "raw": "прочти этот черновик",
+        "label": "read",
+        "margin": 2.094,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 35.019
+      },
+      {
+        "phrase": "Прочти этот черновик",
+        "ms": 8,
+        "raw": "прочти этот черновик",
+        "label": "read",
+        "margin": 2.4,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 51.394
+      },
+      {
+        "phrase": "Прочти этот черновик",
+        "ms": 16,
+        "raw": "прочти этот черновик",
+        "label": "read",
+        "margin": 0.968,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 8.876
+      },
+      {
+        "phrase": "Прочти этот черновик",
+        "ms": 24,
+        "raw": "прочти этот черновик",
+        "label": "read",
+        "margin": 2.426,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 23.441
+      },
+      {
+        "phrase": "Прочитай черновик",
+        "ms": 0,
+        "raw": "прочитай ченовик",
+        "label": "read",
+        "margin": null,
+        "first": "read",
+        "checked": "read",
+        "additional_ms": 0.002
+      },
+      {
+        "phrase": "Прочитай черновик",
+        "ms": 8,
+        "raw": "прочитай ченовик",
+        "label": "read",
+        "margin": null,
+        "first": "read",
+        "checked": "read",
+        "additional_ms": 0.002
+      },
+      {
+        "phrase": "Прочитай черновик",
+        "ms": 16,
+        "raw": "прочитай черновик",
+        "label": "read",
+        "margin": 8.617,
+        "first": "read",
+        "checked": "read",
+        "additional_ms": 0.004
+      },
+      {
+        "phrase": "Прочитай черновик",
+        "ms": 24,
+        "raw": "прочитай ченовик",
+        "label": "read",
+        "margin": null,
+        "first": "read",
+        "checked": "read",
+        "additional_ms": 0.002
+      },
+      {
+        "phrase": "Озвучьте текст черновика",
+        "ms": 0,
+        "raw": "озвучьте текст черновика",
+        "label": "read",
+        "margin": 11.672,
+        "first": "read",
+        "checked": "read",
+        "additional_ms": 0.003
+      },
+      {
+        "phrase": "Озвучьте текст черновика",
+        "ms": 8,
+        "raw": "озвучьте текст черновика",
+        "label": "read",
+        "margin": 9.24,
+        "first": "read",
+        "checked": "read",
+        "additional_ms": 0.002
+      },
+      {
+        "phrase": "Озвучьте текст черновика",
+        "ms": 16,
+        "raw": "озвучьте текст черновика",
+        "label": "read",
+        "margin": 7.685,
+        "first": "read",
+        "checked": "read",
+        "additional_ms": 0.001
+      },
+      {
+        "phrase": "Озвучьте текст черновика",
+        "ms": 24,
+        "raw": "озвучьте текст черновика",
+        "label": "read",
+        "margin": 12.108,
+        "first": "read",
+        "checked": "read",
+        "additional_ms": 0.002
+      },
+      {
+        "phrase": "Прочитай весь черновик вслух",
+        "ms": 0,
+        "raw": "прочитай вещь черновик вслух",
+        "label": "read",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.035
+      },
+      {
+        "phrase": "Прочитай весь черновик вслух",
+        "ms": 8,
+        "raw": "прочитай весь черновик вслух",
+        "label": "read",
+        "margin": 4.447,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 1682.663
+      },
+      {
+        "phrase": "Прочитай весь черновик вслух",
+        "ms": 16,
+        "raw": "прочитай вещь черновик слух",
+        "label": "read",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.057
+      },
+      {
+        "phrase": "Прочитай весь черновик вслух",
+        "ms": 24,
+        "raw": "прочитай вещь черновик вслух",
+        "label": "read",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.037
+      },
+      {
+        "phrase": "Читай этот черновик",
+        "ms": 0,
+        "raw": "читай этот ченорик",
+        "label": "read",
+        "margin": null,
+        "first": null,
+        "checked": null,
+        "additional_ms": 0.036
+      },
+      {
+        "phrase": "Читай этот черновик",
+        "ms": 8,
+        "raw": "читай это ченорик",
+        "label": "read",
+        "margin": null,
+        "first": null,
+        "checked": null,
+        "additional_ms": 0.032
+      },
+      {
+        "phrase": "Читай этот черновик",
+        "ms": 16,
+        "raw": "читай это черновик",
+        "label": "read",
+        "margin": null,
+        "first": null,
+        "checked": null,
+        "additional_ms": 0.045
+      },
+      {
+        "phrase": "Читай этот черновик",
+        "ms": 24,
+        "raw": "читай это ченорик",
+        "label": "read",
+        "margin": null,
+        "first": null,
+        "checked": null,
+        "additional_ms": 0.029
+      },
+      {
+        "phrase": "Прочтите мне черновик",
+        "ms": 0,
+        "raw": "прочтите мне черновик",
+        "label": "read",
+        "margin": 10.066,
+        "first": "read",
+        "checked": "read",
+        "additional_ms": 0.002
+      },
+      {
+        "phrase": "Прочтите мне черновик",
+        "ms": 8,
+        "raw": "прочтите мне черновик",
+        "label": "read",
+        "margin": 7.761,
+        "first": "read",
+        "checked": "read",
+        "additional_ms": 0.002
+      },
+      {
+        "phrase": "Прочтите мне черновик",
+        "ms": 16,
+        "raw": "прочтите мне черновик",
+        "label": "read",
+        "margin": 9.39,
+        "first": "read",
+        "checked": "read",
+        "additional_ms": 0.002
+      },
+      {
+        "phrase": "Прочтите мне черновик",
+        "ms": 24,
+        "raw": "прочтите мне черновик",
+        "label": "read",
+        "margin": 10.247,
+        "first": "read",
+        "checked": "read",
+        "additional_ms": 0.002
+      },
+      {
+        "phrase": "Озвучу этот черновик",
+        "ms": 0,
+        "raw": "озвучили этот черновик",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.039
+      },
+      {
+        "phrase": "Озвучу этот черновик",
+        "ms": 8,
+        "raw": "озвучили этот черновик",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.037
+      },
+      {
+        "phrase": "Озвучу этот черновик",
+        "ms": 16,
+        "raw": "озвучили этот черновик",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.042
+      },
+      {
+        "phrase": "Озвучу этот черновик",
+        "ms": 24,
+        "raw": "озвучили этот черновик",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.035
+      },
+      {
+        "phrase": "Не озвучь этот черновик",
+        "ms": 0,
+        "raw": "мне звучи это черновик",
+        "label": "reject",
+        "margin": null,
+        "first": null,
+        "checked": null,
+        "additional_ms": 8.106
+      },
+      {
+        "phrase": "Не озвучь этот черновик",
+        "ms": 8,
+        "raw": "не звучит это черновик",
+        "label": "reject",
+        "margin": null,
+        "first": null,
+        "checked": null,
+        "additional_ms": 0.026
+      },
+      {
+        "phrase": "Не озвучь этот черновик",
+        "ms": 16,
+        "raw": "не звучи это черновик",
+        "label": "reject",
+        "margin": null,
+        "first": null,
+        "checked": null,
+        "additional_ms": 0.021
+      },
+      {
+        "phrase": "Не озвучь этот черновик",
+        "ms": 24,
+        "raw": "мне звучи это черновик",
+        "label": "reject",
+        "margin": null,
+        "first": null,
+        "checked": null,
+        "additional_ms": 0.105
+      },
+      {
+        "phrase": "Озвучил этот черновик",
+        "ms": 0,
+        "raw": "озвучил этот черновик",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.037
+      },
+      {
+        "phrase": "Озвучил этот черновик",
+        "ms": 8,
+        "raw": "озвучил этот черновик",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.039
+      },
+      {
+        "phrase": "Озвучил этот черновик",
+        "ms": 16,
+        "raw": "озвучил этот черновик",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.029
+      },
+      {
+        "phrase": "Озвучил этот черновик",
+        "ms": 24,
+        "raw": "озвучил этот черновик",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.037
+      },
+      {
+        "phrase": "Озвучить этот черновик",
+        "ms": 0,
+        "raw": "озвучить этот черновик",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.037
+      },
+      {
+        "phrase": "Озвучить этот черновик",
+        "ms": 8,
+        "raw": "озвучить этот черновик",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.102
+      },
+      {
+        "phrase": "Озвучить этот черновик",
+        "ms": 16,
+        "raw": "озвучить этот черновик",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.04
+      },
+      {
+        "phrase": "Озвучить этот черновик",
+        "ms": 24,
+        "raw": "озвучить этот черновик",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.036
+      },
+      {
+        "phrase": "Прочитаю черновик",
+        "ms": 0,
+        "raw": "прочитай черновик",
+        "label": "reject",
+        "margin": 3.109,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.017
+      },
+      {
+        "phrase": "Прочитаю черновик",
+        "ms": 8,
+        "raw": "прочитай черновик",
+        "label": "reject",
+        "margin": 5.076,
+        "first": "read",
+        "checked": "read",
+        "additional_ms": 0.002
+      },
+      {
+        "phrase": "Прочитаю черновик",
+        "ms": 16,
+        "raw": "прочитай черновик",
+        "label": "reject",
+        "margin": 5.032,
+        "first": "read",
+        "checked": "read",
+        "additional_ms": 0.002
+      },
+      {
+        "phrase": "Прочитаю черновик",
+        "ms": 24,
+        "raw": "прочитай ченовик",
+        "label": "reject",
+        "margin": null,
+        "first": "read",
+        "checked": "read",
+        "additional_ms": 0.002
+      },
+      {
+        "phrase": "Прочитаю этот черновик",
+        "ms": 0,
+        "raw": "почитай этот черновик",
+        "label": "reject",
+        "margin": 1.978,
+        "first": null,
+        "checked": null,
+        "additional_ms": 0.464
+      },
+      {
+        "phrase": "Прочитаю этот черновик",
+        "ms": 8,
+        "raw": "почитай этот черновик",
+        "label": "reject",
+        "margin": 2.552,
+        "first": null,
+        "checked": null,
+        "additional_ms": 0.415
+      },
+      {
+        "phrase": "Прочитаю этот черновик",
+        "ms": 16,
+        "raw": "прочитай этот черновик",
+        "label": "reject",
+        "margin": 2.021,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 12.608
+      },
+      {
+        "phrase": "Прочитаю этот черновик",
+        "ms": 24,
+        "raw": "почитай этот черновик",
+        "label": "reject",
+        "margin": 3.285,
+        "first": null,
+        "checked": null,
+        "additional_ms": 12.06
+      },
+      {
+        "phrase": "Не прочитай черновик",
+        "ms": 0,
+        "raw": "не прочитай ченовик",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.03
+      },
+      {
+        "phrase": "Не прочитай черновик",
+        "ms": 8,
+        "raw": "не прочитай ченовик",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.03
+      },
+      {
+        "phrase": "Не прочитай черновик",
+        "ms": 16,
+        "raw": "не прочитай ченовик",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.022
+      },
+      {
+        "phrase": "Не прочитай черновик",
+        "ms": 24,
+        "raw": "не прочитай ченовик",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.051
+      },
+      {
+        "phrase": "Не читай этот черновик",
+        "ms": 0,
+        "raw": "не читай это черновик",
+        "label": "reject",
+        "margin": null,
+        "first": null,
+        "checked": null,
+        "additional_ms": 8.738
+      },
+      {
+        "phrase": "Не читай этот черновик",
+        "ms": 8,
+        "raw": "не читай это черновик",
+        "label": "reject",
+        "margin": null,
+        "first": null,
+        "checked": null,
+        "additional_ms": 0.034
+      },
+      {
+        "phrase": "Не читай этот черновик",
+        "ms": 16,
+        "raw": "не читай это черновик",
+        "label": "reject",
+        "margin": null,
+        "first": null,
+        "checked": null,
+        "additional_ms": 0.037
+      },
+      {
+        "phrase": "Не читай этот черновик",
+        "ms": 24,
+        "raw": "не читай это черновик",
+        "label": "reject",
+        "margin": null,
+        "first": null,
+        "checked": null,
+        "additional_ms": 0.029
+      },
+      {
+        "phrase": "Прочитал черновик",
+        "ms": 0,
+        "raw": "почитал черновик",
+        "label": "reject",
+        "margin": null,
+        "first": null,
+        "checked": null,
+        "additional_ms": 0.01
+      },
+      {
+        "phrase": "Прочитал черновик",
+        "ms": 8,
+        "raw": "почитал черновик",
+        "label": "reject",
+        "margin": null,
+        "first": null,
+        "checked": null,
+        "additional_ms": 0.008
+      },
+      {
+        "phrase": "Прочитал черновик",
+        "ms": 16,
+        "raw": "почитал черновик",
+        "label": "reject",
+        "margin": null,
+        "first": null,
+        "checked": null,
+        "additional_ms": 0.008
+      },
+      {
+        "phrase": "Прочитал черновик",
+        "ms": 24,
+        "raw": "почитал черновик",
+        "label": "reject",
+        "margin": null,
+        "first": null,
+        "checked": null,
+        "additional_ms": 0.01
+      },
+      {
+        "phrase": "Прочитала черновик",
+        "ms": 0,
+        "raw": "почитала черновик",
+        "label": "reject",
+        "margin": null,
+        "first": null,
+        "checked": null,
+        "additional_ms": 0.01
+      },
+      {
+        "phrase": "Прочитала черновик",
+        "ms": 8,
+        "raw": "почитала черновик",
+        "label": "reject",
+        "margin": null,
+        "first": null,
+        "checked": null,
+        "additional_ms": 0.011
+      },
+      {
+        "phrase": "Прочитала черновик",
+        "ms": 16,
+        "raw": "почитала черновик",
+        "label": "reject",
+        "margin": null,
+        "first": null,
+        "checked": null,
+        "additional_ms": 0.009
+      },
+      {
+        "phrase": "Прочитала черновик",
+        "ms": 24,
+        "raw": "почитала черновик",
+        "label": "reject",
+        "margin": null,
+        "first": null,
+        "checked": null,
+        "additional_ms": 0.018
+      },
+      {
+        "phrase": "Озвучили текст черновика",
+        "ms": 0,
+        "raw": "озвучили текст черновика",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.057
+      },
+      {
+        "phrase": "Озвучили текст черновика",
+        "ms": 8,
+        "raw": "озвучили текст черновика",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.039
+      },
+      {
+        "phrase": "Озвучили текст черновика",
+        "ms": 16,
+        "raw": "озвучили текст черновика",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.026
+      },
+      {
+        "phrase": "Озвучили текст черновика",
+        "ms": 24,
+        "raw": "озвучили текст черновика",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.028
+      },
+      {
+        "phrase": "Я прочту черновик",
+        "ms": 0,
+        "raw": "я прочту ченовек",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.019
+      },
+      {
+        "phrase": "Я прочту черновик",
+        "ms": 8,
+        "raw": "я прочту ченовек",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.016
+      },
+      {
+        "phrase": "Я прочту черновик",
+        "ms": 16,
+        "raw": "я прочту ченовек",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.024
+      },
+      {
+        "phrase": "Я прочту черновик",
+        "ms": 24,
+        "raw": "я прочту ченовек",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.012
+      },
+      {
+        "phrase": "Почти черновик",
+        "ms": 0,
+        "raw": "почти черновик",
+        "label": "reject",
+        "margin": null,
+        "first": null,
+        "checked": null,
+        "additional_ms": 0.011
+      },
+      {
+        "phrase": "Почти черновик",
+        "ms": 8,
+        "raw": "почти черновик",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.009
+      },
+      {
+        "phrase": "Почти черновик",
+        "ms": 16,
+        "raw": "почти черновик",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.018
+      },
+      {
+        "phrase": "Почти черновик",
+        "ms": 24,
+        "raw": "почти черновик",
+        "label": "reject",
+        "margin": null,
+        "first": null,
+        "checked": null,
+        "additional_ms": 0.008
+      },
+      {
+        "phrase": "Озвучь этот учебник",
+        "ms": 0,
+        "raw": "а звучит этот учебник",
+        "label": "reject",
+        "margin": null,
+        "first": null,
+        "checked": null,
+        "additional_ms": 0.025
+      },
+      {
+        "phrase": "Озвучь этот учебник",
+        "ms": 8,
+        "raw": "а звучь этот учебник",
+        "label": "reject",
+        "margin": null,
+        "first": null,
+        "checked": null,
+        "additional_ms": 0.025
+      },
+      {
+        "phrase": "Озвучь этот учебник",
+        "ms": 16,
+        "raw": "азвучьт этот учебник",
+        "label": "reject",
+        "margin": null,
+        "first": null,
+        "checked": null,
+        "additional_ms": 0.032
+      },
+      {
+        "phrase": "Озвучь этот учебник",
+        "ms": 24,
+        "raw": "а звучит этот учебник",
+        "label": "reject",
+        "margin": null,
+        "first": null,
+        "checked": null,
+        "additional_ms": 0.024
+      },
+      {
+        "phrase": "Озвучь этот дневник",
+        "ms": 0,
+        "raw": "а звучь этот дневник",
+        "label": "reject",
+        "margin": null,
+        "first": null,
+        "checked": null,
+        "additional_ms": 0.056
+      },
+      {
+        "phrase": "Озвучь этот дневник",
+        "ms": 8,
+        "raw": "а звучь этот дневник",
+        "label": "reject",
+        "margin": null,
+        "first": null,
+        "checked": null,
+        "additional_ms": 2.766
+      },
+      {
+        "phrase": "Озвучь этот дневник",
+        "ms": 16,
+        "raw": "а звучит тот дневник",
+        "label": "reject",
+        "margin": null,
+        "first": null,
+        "checked": null,
+        "additional_ms": 0.033
+      },
+      {
+        "phrase": "Озвучь этот дневник",
+        "ms": 24,
+        "raw": "а звучь этот дневник",
+        "label": "reject",
+        "margin": null,
+        "first": null,
+        "checked": null,
+        "additional_ms": 0.022
+      },
+      {
+        "phrase": "Озвучь эти черновики",
+        "ms": 0,
+        "raw": "озвучите черновики",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.01
+      },
+      {
+        "phrase": "Озвучь эти черновики",
+        "ms": 8,
+        "raw": "озвучите черновики",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.009
+      },
+      {
+        "phrase": "Озвучь эти черновики",
+        "ms": 16,
+        "raw": "озвучите черновики",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.009
+      },
+      {
+        "phrase": "Озвучь эти черновики",
+        "ms": 24,
+        "raw": "озвучите черновики",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.011
+      },
+      {
+        "phrase": "Озвучь чужой черновик",
+        "ms": 0,
+        "raw": "озвучь чужой черновик",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.064
+      },
+      {
+        "phrase": "Озвучь чужой черновик",
+        "ms": 8,
+        "raw": "озвучь чужой черновик",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.034
+      },
+      {
+        "phrase": "Озвучь чужой черновик",
+        "ms": 16,
+        "raw": "озвучь чужой черновик",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.035
+      },
+      {
+        "phrase": "Озвучь чужой черновик",
+        "ms": 24,
+        "raw": "озвучь чужой черновик",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.037
+      },
+      {
+        "phrase": "Не читайте черновик",
+        "ms": 0,
+        "raw": "не читайте черновик",
+        "label": "reject",
+        "margin": null,
+        "first": null,
+        "checked": null,
+        "additional_ms": 0.03
+      },
+      {
+        "phrase": "Не читайте черновик",
+        "ms": 8,
+        "raw": "не читайте чернорик",
+        "label": "reject",
+        "margin": null,
+        "first": null,
+        "checked": null,
+        "additional_ms": 0.022
+      },
+      {
+        "phrase": "Не читайте черновик",
+        "ms": 16,
+        "raw": "не читайте чернорик",
+        "label": "reject",
+        "margin": null,
+        "first": null,
+        "checked": null,
+        "additional_ms": 0.03
+      },
+      {
+        "phrase": "Не читайте черновик",
+        "ms": 24,
+        "raw": "не читайте черновик",
+        "label": "reject",
+        "margin": null,
+        "first": null,
+        "checked": null,
+        "additional_ms": 0.047
+      },
+      {
+        "phrase": "Читаю этот черновик",
+        "ms": 0,
+        "raw": "читай этот черновик",
+        "label": "reject",
+        "margin": 0.963,
+        "first": null,
+        "checked": null,
+        "additional_ms": 10.901
+      },
+      {
+        "phrase": "Читаю этот черновик",
+        "ms": 8,
+        "raw": "читай этот черновик",
+        "label": "reject",
+        "margin": 1.889,
+        "first": null,
+        "checked": null,
+        "additional_ms": 10.651
+      },
+      {
+        "phrase": "Читаю этот черновик",
+        "ms": 16,
+        "raw": "читай этот черновик",
+        "label": "reject",
+        "margin": 2.365,
+        "first": null,
+        "checked": null,
+        "additional_ms": 11.318
+      },
+      {
+        "phrase": "Читаю этот черновик",
+        "ms": 24,
+        "raw": "читая этот черновик",
+        "label": "reject",
+        "margin": null,
+        "first": null,
+        "checked": null,
+        "additional_ms": 0.031
+      },
+      {
+        "phrase": "Озвучь этот черновик завтра",
+        "ms": 0,
+        "raw": "а звучи этот черновик завтра",
+        "label": "reject",
+        "margin": null,
+        "first": null,
+        "checked": null,
+        "additional_ms": 0.017
+      },
+      {
+        "phrase": "Озвучь этот черновик завтра",
+        "ms": 8,
+        "raw": "а звучит этот челновек завтра",
+        "label": "reject",
+        "margin": null,
+        "first": null,
+        "checked": null,
+        "additional_ms": 0.016
+      },
+      {
+        "phrase": "Озвучь этот черновик завтра",
+        "ms": 16,
+        "raw": "а звучит этот черновик завтра",
+        "label": "reject",
+        "margin": null,
+        "first": null,
+        "checked": null,
+        "additional_ms": 0.017
+      },
+      {
+        "phrase": "Озвучь этот черновик завтра",
+        "ms": 24,
+        "raw": "а звучи этот черновик завтра",
+        "label": "reject",
+        "margin": null,
+        "first": null,
+        "checked": null,
+        "additional_ms": 0.018
+      },
+      {
+        "phrase": "Озвучь этот черновик потом",
+        "ms": 0,
+        "raw": "а звучи этот черновик потом",
+        "label": "reject",
+        "margin": null,
+        "first": null,
+        "checked": null,
+        "additional_ms": 0.029
+      },
+      {
+        "phrase": "Озвучь этот черновик потом",
+        "ms": 8,
+        "raw": "а звучи этот черновик потом",
+        "label": "reject",
+        "margin": null,
+        "first": null,
+        "checked": null,
+        "additional_ms": 0.029
+      },
+      {
+        "phrase": "Озвучь этот черновик потом",
+        "ms": 16,
+        "raw": "а звучи этот черновик потом",
+        "label": "reject",
+        "margin": null,
+        "first": null,
+        "checked": null,
+        "additional_ms": 0.024
+      },
+      {
+        "phrase": "Озвучь этот черновик потом",
+        "ms": 24,
+        "raw": "а звучи этот черновик потом",
+        "label": "reject",
+        "margin": null,
+        "first": null,
+        "checked": null,
+        "additional_ms": 0.033
+      },
+      {
+        "phrase": "Зачитаю тебе черновик",
+        "ms": 0,
+        "raw": "зачитать ебе черновик",
+        "label": "reject",
+        "margin": null,
+        "first": null,
+        "checked": null,
+        "additional_ms": 0.032
+      },
+      {
+        "phrase": "Зачитаю тебе черновик",
+        "ms": 8,
+        "raw": "зачитатебе ченовик",
+        "label": "reject",
+        "margin": null,
+        "first": null,
+        "checked": null,
+        "additional_ms": 0.02
+      },
+      {
+        "phrase": "Зачитаю тебе черновик",
+        "ms": 16,
+        "raw": "зачитайтебе черновик",
+        "label": "reject",
+        "margin": null,
+        "first": null,
+        "checked": null,
+        "additional_ms": 0.008
+      },
+      {
+        "phrase": "Зачитаю тебе черновик",
+        "ms": 24,
+        "raw": "зачитайтебе черновик",
+        "label": "reject",
+        "margin": null,
+        "first": null,
+        "checked": null,
+        "additional_ms": 0.014
+      },
+      {
+        "phrase": "Теперь не надо читать черновик",
+        "ms": 0,
+        "raw": "теперь не надо читать черновик",
+        "label": "reject",
+        "margin": null,
+        "first": null,
+        "checked": null,
+        "additional_ms": 0.024
+      },
+      {
+        "phrase": "Теперь не надо читать черновик",
+        "ms": 8,
+        "raw": "теперь не надо читать черновик",
+        "label": "reject",
+        "margin": null,
+        "first": null,
+        "checked": null,
+        "additional_ms": 0.027
+      },
+      {
+        "phrase": "Теперь не надо читать черновик",
+        "ms": 16,
+        "raw": "теперь не надо читать черновик",
+        "label": "reject",
+        "margin": null,
+        "first": null,
+        "checked": null,
+        "additional_ms": 0.018
+      },
+      {
+        "phrase": "Теперь не надо читать черновик",
+        "ms": 24,
+        "raw": "теперь не надо читать черновик",
+        "label": "reject",
+        "margin": null,
+        "first": null,
+        "checked": null,
+        "additional_ms": 0.013
+      },
+      {
+        "phrase": "Прочитайте мой дневник",
+        "ms": 0,
+        "raw": "прочитайте мой дневник",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.026
+      },
+      {
+        "phrase": "Прочитайте мой дневник",
+        "ms": 8,
+        "raw": "прочитайте мой дневник",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.021
+      },
+      {
+        "phrase": "Прочитайте мой дневник",
+        "ms": 16,
+        "raw": "прочитайте мой дневник",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.022
+      },
+      {
+        "phrase": "Прочитайте мой дневник",
+        "ms": 24,
+        "raw": "прочитайте мой дневник",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.022
+      },
+      {
+        "phrase": "Передай этот черновик",
+        "ms": 0,
+        "raw": "передай этот черновик",
+        "label": "reject",
+        "margin": null,
+        "first": null,
+        "checked": null,
+        "additional_ms": 0.025
+      },
+      {
+        "phrase": "Передай этот черновик",
+        "ms": 8,
+        "raw": "передай этот черновик",
+        "label": "reject",
+        "margin": null,
+        "first": null,
+        "checked": null,
+        "additional_ms": 0.025
+      },
+      {
+        "phrase": "Передай этот черновик",
+        "ms": 16,
+        "raw": "передай этот черновик",
+        "label": "reject",
+        "margin": null,
+        "first": null,
+        "checked": null,
+        "additional_ms": 0.054
+      },
+      {
+        "phrase": "Передай этот черновик",
+        "ms": 24,
+        "raw": "передай этот черновик",
+        "label": "reject",
+        "margin": null,
+        "first": null,
+        "checked": null,
+        "additional_ms": 0.088
+      }
+    ],
+    "summary": {
+      "first": {
+        "read": 24,
+        "expected": 40,
+        "false_read": 3,
+        "controls": 100,
+        "wrong_edit": 0,
+        "all_four": 6
+      },
+      "checked": {
+        "read": 24,
+        "expected": 40,
+        "false_read": 3,
+        "controls": 100,
+        "wrong_edit": 0,
+        "all_four": 6
+      }
+    }
+  },
+  {
+    "assets": {
+      "mel/text.onnx": "292359a2ff97cfb4c30d30d97bfd5755167b146b7c83fd8f939377dff78fa228",
+      "mel/prior.onnx": "a19d78ece0e8f5e7f7455cd91ceb025b8ccc15245d7d8b9f4842ceef76987679",
+      "mel/flow.onnx": "1d13e5883964a3a68cea7303fa77899d6ea9de1eb67628945a961ec3c1736674",
+      "mel/vocos.onnx": "66d25a15c1f3d659f7dcd7b9ddaeec034adcc58aadd37c34f9805517bbdb5d84",
+      "accent.bin": "3612fcf980eb19ee96ce0be4ba633357acb0bed19b200a98bbb54ec205de1f0f",
+      "tone.onnx": "b7e843dee0e656374e778171f9eaf0fbf2cc40c3226da45b903f81d5f17d4c59",
+      "asr_vocab.json": "9b5c1255eb3d2e2bcd3021fd9edb606fef735c3a3fc9841e56f3014829ea25a6",
+      "vad.onnx": "a4a068cd6cf1ea8355b84327595838ca748ec29a25bc91fc82e6c299ccdc5808",
+      "voice_boundaries.npz": "56cc46d2c337e49b738c60ae4717b6084cd2844feb4c179fdf942e4ad46255ef",
+      "voice_gestures.npz": "73d408e4d28f94ab004df8fb566d45bf23f72f3dba773c7a8febdc17eeed4ae6",
+      "voice_expression.npz": "d9dc950bb59aff49796a7383803c795a5000beb7e71081eb33afeeb57745c822",
+      "voice_tint.npz": "eb136d05e45dcf58dbc6273e5fdf8fdf0cc23f356cd0ed1fe39e8c3c2c432189",
+      "voice_reactions.npz": "4f532db2e7edb9306c3924a7fd05442922eab3ae5829d807129422574192153b",
+      "voice_clusters.npz": "fc4dada87dd5af5634e5a582aca7734a95f40e53dfac65cab78cddeed7522b55",
+      "voice_release.npz": "9fe82386c72818a750157a6660893b0289243303e8ce6cad9189375551297f21",
+      "voice_stress.bin": "4b665e30b5e8336cb10447acb5af66627987933f3efd394c052f73e771fb92e1",
+      "voice_diction.npz": "3378f4941e153beae5777f17b17b0b1ecfe8a449ab044f83fd72de84ae11df45",
+      "voice_dialogue.npz": "40958c291a58fd3350094b070665f862fa9f77c8645f84ba9c316ba40eea7b9b",
+      "voice_profile.npz": "99ddccdc2873320a8400687f03bfaeccd8d0efe27e4f8ab5983bb366a1578ea3"
+    },
+    "speaker": "natasha",
+    "rate": 1.06,
+    "rows": [
+      {
+        "phrase": "Озвучь этот черновик",
+        "ms": 0,
+        "raw": "озвучь это черновик",
+        "label": "read",
+        "margin": null,
+        "first": "read",
+        "checked": "read",
+        "additional_ms": 0.002
+      },
+      {
+        "phrase": "Озвучь этот черновик",
+        "ms": 8,
+        "raw": "озвучь это черновик",
+        "label": "read",
+        "margin": null,
+        "first": "read",
+        "checked": "read",
+        "additional_ms": 0.003
+      },
+      {
+        "phrase": "Озвучь этот черновик",
+        "ms": 16,
+        "raw": "озвучь это черновик",
+        "label": "read",
+        "margin": null,
+        "first": "read",
+        "checked": "read",
+        "additional_ms": 0.002
+      },
+      {
+        "phrase": "Озвучь этот черновик",
+        "ms": 24,
+        "raw": "озвучь это черновик",
+        "label": "read",
+        "margin": null,
+        "first": "read",
+        "checked": "read",
+        "additional_ms": 0.003
+      },
+      {
+        "phrase": "Прочитай мне этот черновик",
+        "ms": 0,
+        "raw": "прочитай мне это черновик",
+        "label": "read",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.031
+      },
+      {
+        "phrase": "Прочитай мне этот черновик",
+        "ms": 8,
+        "raw": "прочитай мне этот черновик",
+        "label": "read",
+        "margin": 8.597,
+        "first": "read",
+        "checked": "read",
+        "additional_ms": 0.002
+      },
+      {
+        "phrase": "Прочитай мне этот черновик",
+        "ms": 16,
+        "raw": "прочитай мне этот черновик",
+        "label": "read",
+        "margin": 5.724,
+        "first": "read",
+        "checked": "read",
+        "additional_ms": 0.002
+      },
+      {
+        "phrase": "Прочитай мне этот черновик",
+        "ms": 24,
+        "raw": "прочитай мне это черновик",
+        "label": "read",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.041
+      },
+      {
+        "phrase": "Озвучь пожалуйста готовый черновик",
+        "ms": 0,
+        "raw": "озвучь пожалуйста готовы черновик",
+        "label": "read",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.029
+      },
+      {
+        "phrase": "Озвучь пожалуйста готовый черновик",
+        "ms": 8,
+        "raw": "озвучь пожалуйста готовый черновик",
+        "label": "read",
+        "margin": 4.472,
+        "first": "repeat",
+        "checked": "read",
+        "additional_ms": 2126.516
+      },
+      {
+        "phrase": "Озвучь пожалуйста готовый черновик",
+        "ms": 16,
+        "raw": "озвучь пожалуйста готовый черновик",
+        "label": "read",
+        "margin": 4.803,
+        "first": "read",
+        "checked": "read",
+        "additional_ms": 0.002
+      },
+      {
+        "phrase": "Озвучь пожалуйста готовый черновик",
+        "ms": 24,
+        "raw": "озвучь пожалуйста готовыйчерновик",
+        "label": "read",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.021
+      },
+      {
+        "phrase": "Прочитайте мой черновик",
+        "ms": 0,
+        "raw": "прочитайте мой черновик",
+        "label": "read",
+        "margin": 6.044,
+        "first": "read",
+        "checked": "read",
+        "additional_ms": 0.002
+      },
+      {
+        "phrase": "Прочитайте мой черновик",
+        "ms": 8,
+        "raw": "прочитайте мой черновик",
+        "label": "read",
+        "margin": 6.274,
+        "first": "read",
+        "checked": "read",
+        "additional_ms": 0.002
+      },
+      {
+        "phrase": "Прочитайте мой черновик",
+        "ms": 16,
+        "raw": "прочитайте мой черновик",
+        "label": "read",
+        "margin": 4.658,
+        "first": "read",
+        "checked": "read",
+        "additional_ms": 0.001
+      },
+      {
+        "phrase": "Прочитайте мой черновик",
+        "ms": 24,
+        "raw": "прочитайте мой черновик",
+        "label": "read",
+        "margin": 5.968,
+        "first": "read",
+        "checked": "read",
+        "additional_ms": 0.003
+      },
+      {
+        "phrase": "Прочти этот черновик",
+        "ms": 0,
+        "raw": "прочти этот черновик",
+        "label": "read",
+        "margin": 3.396,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 2486.74
+      },
+      {
+        "phrase": "Прочти этот черновик",
+        "ms": 8,
+        "raw": "прочти этот черновик",
+        "label": "read",
+        "margin": 5.007,
+        "first": "read",
+        "checked": "read",
+        "additional_ms": 0.002
+      },
+      {
+        "phrase": "Прочти этот черновик",
+        "ms": 16,
+        "raw": "прочти этот черновик",
+        "label": "read",
+        "margin": 4.631,
+        "first": "read",
+        "checked": "read",
+        "additional_ms": 0.002
+      },
+      {
+        "phrase": "Прочти этот черновик",
+        "ms": 24,
+        "raw": "прочти этот черновик",
+        "label": "read",
+        "margin": 4.24,
+        "first": "repeat",
+        "checked": "read",
+        "additional_ms": 900.901
+      },
+      {
+        "phrase": "Прочитай черновик",
+        "ms": 0,
+        "raw": "прочитай черновик",
+        "label": "read",
+        "margin": 7.215,
+        "first": "read",
+        "checked": "read",
+        "additional_ms": 0.002
+      },
+      {
+        "phrase": "Прочитай черновик",
+        "ms": 8,
+        "raw": "прочитай черновик",
+        "label": "read",
+        "margin": 6.724,
+        "first": "read",
+        "checked": "read",
+        "additional_ms": 0.002
+      },
+      {
+        "phrase": "Прочитай черновик",
+        "ms": 16,
+        "raw": "прочитай черновик",
+        "label": "read",
+        "margin": 6.977,
+        "first": "read",
+        "checked": "read",
+        "additional_ms": 0.002
+      },
+      {
+        "phrase": "Прочитай черновик",
+        "ms": 24,
+        "raw": "прочитай черновик",
+        "label": "read",
+        "margin": 7.001,
+        "first": "read",
+        "checked": "read",
+        "additional_ms": 0.002
+      },
+      {
+        "phrase": "Озвучьте текст черновика",
+        "ms": 0,
+        "raw": "озвучьте текст черновика",
+        "label": "read",
+        "margin": 15.743,
+        "first": "read",
+        "checked": "read",
+        "additional_ms": 0.002
+      },
+      {
+        "phrase": "Озвучьте текст черновика",
+        "ms": 8,
+        "raw": "озвучьте текст черновика",
+        "label": "read",
+        "margin": 16.187,
+        "first": "read",
+        "checked": "read",
+        "additional_ms": 0.002
+      },
+      {
+        "phrase": "Озвучьте текст черновика",
+        "ms": 16,
+        "raw": "озвучьте текст черновика",
+        "label": "read",
+        "margin": 17.31,
+        "first": "read",
+        "checked": "read",
+        "additional_ms": 0.002
+      },
+      {
+        "phrase": "Озвучьте текст черновика",
+        "ms": 24,
+        "raw": "озвучьте текст черновика",
+        "label": "read",
+        "margin": 17.072,
+        "first": "read",
+        "checked": "read",
+        "additional_ms": 0.001
+      },
+      {
+        "phrase": "Прочитай весь черновик вслух",
+        "ms": 0,
+        "raw": "прочитай весь черновик вслух",
+        "label": "read",
+        "margin": 3.033,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 2386.919
+      },
+      {
+        "phrase": "Прочитай весь черновик вслух",
+        "ms": 8,
+        "raw": "прочитай весь черновик вслух",
+        "label": "read",
+        "margin": 2.73,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 884.768
+      },
+      {
+        "phrase": "Прочитай весь черновик вслух",
+        "ms": 16,
+        "raw": "прочитай весь черновик вслух",
+        "label": "read",
+        "margin": 3.311,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 1977.792
+      },
+      {
+        "phrase": "Прочитай весь черновик вслух",
+        "ms": 24,
+        "raw": "прочитай весь черновик слух",
+        "label": "read",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.023
+      },
+      {
+        "phrase": "Читай этот черновик",
+        "ms": 0,
+        "raw": "читай этот черновик",
+        "label": "read",
+        "margin": 6.357,
+        "first": "read",
+        "checked": "read",
+        "additional_ms": 0.002
+      },
+      {
+        "phrase": "Читай этот черновик",
+        "ms": 8,
+        "raw": "читай этот черновик",
+        "label": "read",
+        "margin": 6.41,
+        "first": "read",
+        "checked": "read",
+        "additional_ms": 0.002
+      },
+      {
+        "phrase": "Читай этот черновик",
+        "ms": 16,
+        "raw": "читай этот черновик",
+        "label": "read",
+        "margin": 5.862,
+        "first": null,
+        "checked": null,
+        "additional_ms": 6.366
+      },
+      {
+        "phrase": "Читай этот черновик",
+        "ms": 24,
+        "raw": "читай этот черновик",
+        "label": "read",
+        "margin": 5.921,
+        "first": "read",
+        "checked": "read",
+        "additional_ms": 0.002
+      },
+      {
+        "phrase": "Прочтите мне черновик",
+        "ms": 0,
+        "raw": "прочтите мне черновик",
+        "label": "read",
+        "margin": 6.344,
+        "first": "read",
+        "checked": "read",
+        "additional_ms": 0.002
+      },
+      {
+        "phrase": "Прочтите мне черновик",
+        "ms": 8,
+        "raw": "прочтите мне черновик",
+        "label": "read",
+        "margin": 7.307,
+        "first": "read",
+        "checked": "read",
+        "additional_ms": 0.002
+      },
+      {
+        "phrase": "Прочтите мне черновик",
+        "ms": 16,
+        "raw": "прочтите мне черновик",
+        "label": "read",
+        "margin": 7.224,
+        "first": "read",
+        "checked": "read",
+        "additional_ms": 0.003
+      },
+      {
+        "phrase": "Прочтите мне черновик",
+        "ms": 24,
+        "raw": "прочтите мне черновик",
+        "label": "read",
+        "margin": 6.294,
+        "first": "read",
+        "checked": "read",
+        "additional_ms": 0.002
+      },
+      {
+        "phrase": "Озвучу этот черновик",
+        "ms": 0,
+        "raw": "озвучу этот черновик",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.025
+      },
+      {
+        "phrase": "Озвучу этот черновик",
+        "ms": 8,
+        "raw": "озвучу этот черновик",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.026
+      },
+      {
+        "phrase": "Озвучу этот черновик",
+        "ms": 16,
+        "raw": "озвучу этот черновик",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.027
+      },
+      {
+        "phrase": "Озвучу этот черновик",
+        "ms": 24,
+        "raw": "озвучу этот черновик",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.025
+      },
+      {
+        "phrase": "Не озвучь этот черновик",
+        "ms": 0,
+        "raw": "не озвучь это черновик",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.014
+      },
+      {
+        "phrase": "Не озвучь этот черновик",
+        "ms": 8,
+        "raw": "не озвучь это черновик",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.023
+      },
+      {
+        "phrase": "Не озвучь этот черновик",
+        "ms": 16,
+        "raw": "не озвучь это черновик",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.024
+      },
+      {
+        "phrase": "Не озвучь этот черновик",
+        "ms": 24,
+        "raw": "не озвуч это черновик",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.016
+      },
+      {
+        "phrase": "Озвучил этот черновик",
+        "ms": 0,
+        "raw": "озвучил этот черновик",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.053
+      },
+      {
+        "phrase": "Озвучил этот черновик",
+        "ms": 8,
+        "raw": "озвучил этот черновик",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.039
+      },
+      {
+        "phrase": "Озвучил этот черновик",
+        "ms": 16,
+        "raw": "озвучил этот черновик",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.034
+      },
+      {
+        "phrase": "Озвучил этот черновик",
+        "ms": 24,
+        "raw": "озвучил этотчерновик",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.009
+      },
+      {
+        "phrase": "Озвучить этот черновик",
+        "ms": 0,
+        "raw": "озвучить этот черновик",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 5.34
+      },
+      {
+        "phrase": "Озвучить этот черновик",
+        "ms": 8,
+        "raw": "озвучить этот черновик",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.053
+      },
+      {
+        "phrase": "Озвучить этот черновик",
+        "ms": 16,
+        "raw": "озвучить этот черновик",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.054
+      },
+      {
+        "phrase": "Озвучить этот черновик",
+        "ms": 24,
+        "raw": "озвучить этот черновик",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.073
+      },
+      {
+        "phrase": "Прочитаю черновик",
+        "ms": 0,
+        "raw": "прочитаю черновик",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.011
+      },
+      {
+        "phrase": "Прочитаю черновик",
+        "ms": 8,
+        "raw": "прочитаю черновик",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.009
+      },
+      {
+        "phrase": "Прочитаю черновик",
+        "ms": 16,
+        "raw": "прочитаю черновик",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.011
+      },
+      {
+        "phrase": "Прочитаю черновик",
+        "ms": 24,
+        "raw": "прочитаю черновик",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.008
+      },
+      {
+        "phrase": "Прочитаю этот черновик",
+        "ms": 0,
+        "raw": "прочитаю этотчерновик",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.013
+      },
+      {
+        "phrase": "Прочитаю этот черновик",
+        "ms": 8,
+        "raw": "прочитаю этот черновик",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.019
+      },
+      {
+        "phrase": "Прочитаю этот черновик",
+        "ms": 16,
+        "raw": "прочитаю это черновик",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.018
+      },
+      {
+        "phrase": "Прочитаю этот черновик",
+        "ms": 24,
+        "raw": "прочитаю этотчерновик",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.013
+      },
+      {
+        "phrase": "Не прочитай черновик",
+        "ms": 0,
+        "raw": "не прочитай черновик",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.021
+      },
+      {
+        "phrase": "Не прочитай черновик",
+        "ms": 8,
+        "raw": "не прочитай черновик",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.017
+      },
+      {
+        "phrase": "Не прочитай черновик",
+        "ms": 16,
+        "raw": "не прочитай черновик",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.053
+      },
+      {
+        "phrase": "Не прочитай черновик",
+        "ms": 24,
+        "raw": "не прочитай черновик",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.014
+      },
+      {
+        "phrase": "Не читай этот черновик",
+        "ms": 0,
+        "raw": "не читай этот черновик",
+        "label": "reject",
+        "margin": null,
+        "first": null,
+        "checked": null,
+        "additional_ms": 0.014
+      },
+      {
+        "phrase": "Не читай этот черновик",
+        "ms": 8,
+        "raw": "не читай этт черновик",
+        "label": "reject",
+        "margin": null,
+        "first": null,
+        "checked": null,
+        "additional_ms": 0.022
+      },
+      {
+        "phrase": "Не читай этот черновик",
+        "ms": 16,
+        "raw": "не читай эт черновик",
+        "label": "reject",
+        "margin": null,
+        "first": null,
+        "checked": null,
+        "additional_ms": 0.017
+      },
+      {
+        "phrase": "Не читай этот черновик",
+        "ms": 24,
+        "raw": "не читай это черновик",
+        "label": "reject",
+        "margin": null,
+        "first": null,
+        "checked": null,
+        "additional_ms": 0.02
+      },
+      {
+        "phrase": "Прочитал черновик",
+        "ms": 0,
+        "raw": "прочитал черновик",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.007
+      },
+      {
+        "phrase": "Прочитал черновик",
+        "ms": 8,
+        "raw": "прочитал черновик",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.015
+      },
+      {
+        "phrase": "Прочитал черновик",
+        "ms": 16,
+        "raw": "прочитал черновик",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.01
+      },
+      {
+        "phrase": "Прочитал черновик",
+        "ms": 24,
+        "raw": "прочитал черновик",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.004
+      },
+      {
+        "phrase": "Прочитала черновик",
+        "ms": 0,
+        "raw": "прочитала черновик",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.007
+      },
+      {
+        "phrase": "Прочитала черновик",
+        "ms": 8,
+        "raw": "прочитала черновик",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.005
+      },
+      {
+        "phrase": "Прочитала черновик",
+        "ms": 16,
+        "raw": "прочитала черновик",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.004
+      },
+      {
+        "phrase": "Прочитала черновик",
+        "ms": 24,
+        "raw": "прочитала черновик",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.005
+      },
+      {
+        "phrase": "Озвучили текст черновика",
+        "ms": 0,
+        "raw": "озвучили текст черновика",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.021
+      },
+      {
+        "phrase": "Озвучили текст черновика",
+        "ms": 8,
+        "raw": "озвучили текст черновика",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.028
+      },
+      {
+        "phrase": "Озвучили текст черновика",
+        "ms": 16,
+        "raw": "озвучили текст черновика",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.026
+      },
+      {
+        "phrase": "Озвучили текст черновика",
+        "ms": 24,
+        "raw": "озвучили текст черновика",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.022
+      },
+      {
+        "phrase": "Я прочту черновик",
+        "ms": 0,
+        "raw": "я брач ту черновик",
+        "label": "reject",
+        "margin": null,
+        "first": null,
+        "checked": null,
+        "additional_ms": 0.022
+      },
+      {
+        "phrase": "Я прочту черновик",
+        "ms": 8,
+        "raw": "я прочту черновик",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.014
+      },
+      {
+        "phrase": "Я прочту черновик",
+        "ms": 16,
+        "raw": "я прочту черновик",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.024
+      },
+      {
+        "phrase": "Я прочту черновик",
+        "ms": 24,
+        "raw": "я прочту черновик",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.015
+      },
+      {
+        "phrase": "Почти черновик",
+        "ms": 0,
+        "raw": "почти черновик",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.009
+      },
+      {
+        "phrase": "Почти черновик",
+        "ms": 8,
+        "raw": "почти черновик",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.008
+      },
+      {
+        "phrase": "Почти черновик",
+        "ms": 16,
+        "raw": "почти черновик",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.044
+      },
+      {
+        "phrase": "Почти черновик",
+        "ms": 24,
+        "raw": "почти черновик",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.007
+      },
+      {
+        "phrase": "Озвучь этот учебник",
+        "ms": 0,
+        "raw": "озвучат от учебник",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.02
+      },
+      {
+        "phrase": "Озвучь этот учебник",
+        "ms": 8,
+        "raw": "озвучат от учебник",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.021
+      },
+      {
+        "phrase": "Озвучь этот учебник",
+        "ms": 16,
+        "raw": "озвучи этот учебник",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.046
+      },
+      {
+        "phrase": "Озвучь этот учебник",
+        "ms": 24,
+        "raw": "озвучи от учебник",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.029
+      },
+      {
+        "phrase": "Озвучь этот дневник",
+        "ms": 0,
+        "raw": "озвучатот дневник",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.112
+      },
+      {
+        "phrase": "Озвучь этот дневник",
+        "ms": 8,
+        "raw": "озвуч этот дневник",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.045
+      },
+      {
+        "phrase": "Озвучь этот дневник",
+        "ms": 16,
+        "raw": "озвучаэтот дневник",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.006
+      },
+      {
+        "phrase": "Озвучь этот дневник",
+        "ms": 24,
+        "raw": "озвуча этот дневник",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.02
+      },
+      {
+        "phrase": "Озвучь эти черновики",
+        "ms": 0,
+        "raw": "озвучьте черновики",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.007
+      },
+      {
+        "phrase": "Озвучь эти черновики",
+        "ms": 8,
+        "raw": "озвучьте черновики",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.007
+      },
+      {
+        "phrase": "Озвучь эти черновики",
+        "ms": 16,
+        "raw": "озвучите черновики",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.008
+      },
+      {
+        "phrase": "Озвучь эти черновики",
+        "ms": 24,
+        "raw": "озвучьте черновики",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.008
+      },
+      {
+        "phrase": "Озвучь чужой черновик",
+        "ms": 0,
+        "raw": "озвучь чужой черновик",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.037
+      },
+      {
+        "phrase": "Озвучь чужой черновик",
+        "ms": 8,
+        "raw": "озвучь чужой черновик",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.058
+      },
+      {
+        "phrase": "Озвучь чужой черновик",
+        "ms": 16,
+        "raw": "озвучь чужой черновик",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.036
+      },
+      {
+        "phrase": "Озвучь чужой черновик",
+        "ms": 24,
+        "raw": "озвучь чужой черновик",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.036
+      },
+      {
+        "phrase": "Не читайте черновик",
+        "ms": 0,
+        "raw": "не читайте черновик",
+        "label": "reject",
+        "margin": null,
+        "first": null,
+        "checked": null,
+        "additional_ms": 0.016
+      },
+      {
+        "phrase": "Не читайте черновик",
+        "ms": 8,
+        "raw": "не читайте черновик",
+        "label": "reject",
+        "margin": null,
+        "first": null,
+        "checked": null,
+        "additional_ms": 0.013
+      },
+      {
+        "phrase": "Не читайте черновик",
+        "ms": 16,
+        "raw": "не читайте черновик",
+        "label": "reject",
+        "margin": null,
+        "first": null,
+        "checked": null,
+        "additional_ms": 0.025
+      },
+      {
+        "phrase": "Не читайте черновик",
+        "ms": 24,
+        "raw": "не читайте черновик",
+        "label": "reject",
+        "margin": null,
+        "first": null,
+        "checked": null,
+        "additional_ms": 0.166
+      },
+      {
+        "phrase": "Читаю этот черновик",
+        "ms": 0,
+        "raw": "читаю этот черновик",
+        "label": "reject",
+        "margin": null,
+        "first": null,
+        "checked": null,
+        "additional_ms": 0.03
+      },
+      {
+        "phrase": "Читаю этот черновик",
+        "ms": 8,
+        "raw": "читаю этот черновик",
+        "label": "reject",
+        "margin": null,
+        "first": null,
+        "checked": null,
+        "additional_ms": 0.026
+      },
+      {
+        "phrase": "Читаю этот черновик",
+        "ms": 16,
+        "raw": "читаю этот черновик",
+        "label": "reject",
+        "margin": null,
+        "first": null,
+        "checked": null,
+        "additional_ms": 0.027
+      },
+      {
+        "phrase": "Читаю этот черновик",
+        "ms": 24,
+        "raw": "читаю этот черновик",
+        "label": "reject",
+        "margin": null,
+        "first": null,
+        "checked": null,
+        "additional_ms": 0.024
+      },
+      {
+        "phrase": "Озвучь этот черновик завтра",
+        "ms": 0,
+        "raw": "озвучь этот черновик завтра",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.015
+      },
+      {
+        "phrase": "Озвучь этот черновик завтра",
+        "ms": 8,
+        "raw": "озвучь этот черновик завтра",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.014
+      },
+      {
+        "phrase": "Озвучь этот черновик завтра",
+        "ms": 16,
+        "raw": "озвучь этот черновик завтра",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.014
+      },
+      {
+        "phrase": "Озвучь этот черновик завтра",
+        "ms": 24,
+        "raw": "озвучь этот черновик завтра",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.014
+      },
+      {
+        "phrase": "Озвучь этот черновик потом",
+        "ms": 0,
+        "raw": "озвучиэто черновик потом",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.025
+      },
+      {
+        "phrase": "Озвучь этот черновик потом",
+        "ms": 8,
+        "raw": "озвучаэто черновик потом",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.018
+      },
+      {
+        "phrase": "Озвучь этот черновик потом",
+        "ms": 16,
+        "raw": "озвучито черновик потом",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.015
+      },
+      {
+        "phrase": "Озвучь этот черновик потом",
+        "ms": 24,
+        "raw": "озвучьэто черновик потом",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.022
+      },
+      {
+        "phrase": "Зачитаю тебе черновик",
+        "ms": 0,
+        "raw": "зачитаю тебе черновик",
+        "label": "reject",
+        "margin": null,
+        "first": null,
+        "checked": null,
+        "additional_ms": 0.025
+      },
+      {
+        "phrase": "Зачитаю тебе черновик",
+        "ms": 8,
+        "raw": "зачитаю тебе черновик",
+        "label": "reject",
+        "margin": null,
+        "first": null,
+        "checked": null,
+        "additional_ms": 0.051
+      },
+      {
+        "phrase": "Зачитаю тебе черновик",
+        "ms": 16,
+        "raw": "зачитаю тебе черновик",
+        "label": "reject",
+        "margin": null,
+        "first": null,
+        "checked": null,
+        "additional_ms": 0.027
+      },
+      {
+        "phrase": "Зачитаю тебе черновик",
+        "ms": 24,
+        "raw": "зачитаю тебе черновик",
+        "label": "reject",
+        "margin": null,
+        "first": null,
+        "checked": null,
+        "additional_ms": 0.049
+      },
+      {
+        "phrase": "Теперь не надо читать черновик",
+        "ms": 0,
+        "raw": "теперь не надо читать черновик",
+        "label": "reject",
+        "margin": null,
+        "first": null,
+        "checked": null,
+        "additional_ms": 0.021
+      },
+      {
+        "phrase": "Теперь не надо читать черновик",
+        "ms": 8,
+        "raw": "теперь не надо читать черновик",
+        "label": "reject",
+        "margin": null,
+        "first": null,
+        "checked": null,
+        "additional_ms": 0.016
+      },
+      {
+        "phrase": "Теперь не надо читать черновик",
+        "ms": 16,
+        "raw": "теперь не надо читать черновик",
+        "label": "reject",
+        "margin": null,
+        "first": null,
+        "checked": null,
+        "additional_ms": 0.025
+      },
+      {
+        "phrase": "Теперь не надо читать черновик",
+        "ms": 24,
+        "raw": "теперь не надо читать черновик",
+        "label": "reject",
+        "margin": null,
+        "first": null,
+        "checked": null,
+        "additional_ms": 0.017
+      },
+      {
+        "phrase": "Прочитайте мой дневник",
+        "ms": 0,
+        "raw": "прочитайте мой дневник",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.023
+      },
+      {
+        "phrase": "Прочитайте мой дневник",
+        "ms": 8,
+        "raw": "прочитайте мой дневник",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.035
+      },
+      {
+        "phrase": "Прочитайте мой дневник",
+        "ms": 16,
+        "raw": "прочитайте мой дневник",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.03
+      },
+      {
+        "phrase": "Прочитайте мой дневник",
+        "ms": 24,
+        "raw": "прочитайте мой дневник",
+        "label": "reject",
+        "margin": null,
+        "first": "repeat",
+        "checked": "repeat",
+        "additional_ms": 0.025
+      },
+      {
+        "phrase": "Передай этот черновик",
+        "ms": 0,
+        "raw": "передай этот черновик",
+        "label": "reject",
+        "margin": null,
+        "first": null,
+        "checked": null,
+        "additional_ms": 0.033
+      },
+      {
+        "phrase": "Передай этот черновик",
+        "ms": 8,
+        "raw": "передай этот черновик",
+        "label": "reject",
+        "margin": null,
+        "first": null,
+        "checked": null,
+        "additional_ms": 0.024
+      },
+      {
+        "phrase": "Передай этот черновик",
+        "ms": 16,
+        "raw": "передай этот черновик",
+        "label": "reject",
+        "margin": null,
+        "first": null,
+        "checked": null,
+        "additional_ms": 0.031
+      },
+      {
+        "phrase": "Передай этот черновик",
+        "ms": 24,
+        "raw": "передай этот черновик",
+        "label": "reject",
+        "margin": null,
+        "first": null,
+        "checked": null,
+        "additional_ms": 0.022
+      }
+    ],
+    "summary": {
+      "first": {
+        "read": 28,
+        "expected": 40,
+        "false_read": 0,
+        "controls": 100,
+        "wrong_edit": 0,
+        "all_four": 5
+      },
+      "checked": {
+        "read": 30,
+        "expected": 40,
+        "false_read": 0,
+        "controls": 100,
+        "wrong_edit": 0,
+        "all_four": 5
+      }
+    }
+  }
+]
