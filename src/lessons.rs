@@ -1,6 +1,7 @@
 //! Skill editor. The input form transports typed arguments separate from the
 //! command ID. Examples stay in memory until the editor closes.
 use super::*;
+mod dictate;
 #[derive(Default)]
 pub(crate) struct Lessons {
     paired: bool,
@@ -8,9 +9,11 @@ pub(crate) struct Lessons {
     second: String,
     draft: Option<(u64, String, String)>,
     form: Option<Values>,
+    muted: Option<(u64, u64)>,
 }
 #[derive(Default)]
 struct Values {
+    speech: dictate::Capture,
     key: i64,
     name: String,
     version: String,
@@ -30,6 +33,7 @@ impl Values {
             return None;
         }
         Some(Self {
+            speech: Default::default(),
             key,
             name: item["name"].as_str()?.into(),
             version: version.into(),
@@ -43,7 +47,8 @@ impl Values {
         })
     }
     fn submit(&self, gmail: bool) -> Option<Value> {
-        if self.values.len() != self.fields.len()
+        if self.speech.pending.is_some()
+            || self.values.len() != self.fields.len()
             || self
                 .values
                 .iter()
@@ -62,7 +67,10 @@ fn lines(s: &str) -> Vec<&str> {
 }
 impl Lessons {
     pub(crate) fn close(&mut self) {
-        *self = Self::default();
+        *self = Self {
+            muted: self.muted,
+            ..Default::default()
+        };
     }
     pub(crate) fn receive(&mut self, id: u64, response: &Value) -> Option<String> {
         let (ordered, a, b) = self.draft.take()?;
@@ -205,6 +213,7 @@ impl App {
                 self.state.forget = Some(("skill".into(), key_id));
             }
         });
+        self.speech_card(ui, key_id, ready);
         if let Some(f) = &mut self.state.lessons.form {
             if f.key != key_id {
                 return;
@@ -224,6 +233,7 @@ impl App {
                         ui.add_sized(
                             [ui.available_width(), 30.],
                             TextEdit::singleline(entry)
+                                .interactive(f.speech.pending.is_none())
                                 .hint_text("Значение")
                                 .char_limit(300),
                         );

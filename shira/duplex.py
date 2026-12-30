@@ -212,11 +212,13 @@ class Front:
 
 
 class Decoder:
-    def __init__(self, listener, notify, ear=None, support=None):
+    def __init__(self, listener, notify, ear=None, support=None, readback=None):
         self.net = listener
         self.race = 0
         self.ear = ear
         self.support = support
+        self.readback = readback
+        self.form = None
         self.in_chat = False
         self.in_file = False
         self.in_row = False
@@ -234,9 +236,10 @@ class Decoder:
             self.in_chat = mode == "start" and x == "chat" and self.support is not None
             self.in_file = mode == "start" and x == "document"
             self.in_row = mode == "start" and x == "row"
+            self.form = x if mode == "start" and isinstance(x, tuple) and len(x)==3 and x[0]=="form" else None
             if self.race and self.ear is not None:
                 self.net.turn_scores = []
-            elif self.in_row:
+            elif self.in_row or self.form:
                 # Не более 27 х 10 х 35 float32 для одной приватной диктовки.
                 self.net.score_limit = 27
                 self.net.turn_scores = []
@@ -249,7 +252,8 @@ class Decoder:
         if mode == "part":
             text = self.net.recognize(x)
             if text and text != self.prev:
-                self.notify({"event": "partial", "id": serial, "text": text[:512]})
+                if self.form is None:
+                    self.notify({"event": "partial", "id": serial, "text": text[:512]})
                 if clean(text) in STOP:
                     self.notify(
                         {"event": "stop", "id": serial, "word": text, "code": 1}
@@ -300,6 +304,19 @@ class Decoder:
                 {"event": "stop", "id": serial, "word": text or "стой", "code": 1}
             )
             self.notify({"event": "ended", "id": serial})
+        elif self.form is not None:
+            # Form turns have their own event type. They can never reach the
+            # question or action router, including on rejection or a late result.
+            _,nonce,labels=self.form
+            reply={"event":"dictated","id":serial,"nonce":nonce}
+            if not overlong and self.readback is not None and text:
+                try:
+                    suggestion=self.readback.suggest(text,labels,self.net.turn_scores)
+                    if suggestion is not None:
+                        reply.update(suggestion)
+                except (ValueError,ArithmeticError,TypeError,IndexError):
+                    pass
+            self.notify(reply)
         elif overlong:
             self.notify({"event": "incomplete", "id": serial, "text": text[:512]})
         elif text and len(text) > 1 and any(len(w) >= 2 for w in text.split()):
@@ -366,6 +383,7 @@ class Decoder:
         else:
             self.notify({"event": "ended", "id": serial})
         self.serial = None
+        self.form = None
         self.in_file = False
         self.in_row = False
         self.net.reset()

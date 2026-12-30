@@ -15,7 +15,7 @@ use windows::Win32::UI::HiDpi::{
     SetThreadDpiAwarenessContext, DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2,
 };
 
-struct AutoClose(Child);
+pub(crate) struct AutoClose(Child);
 impl Drop for AutoClose {
     fn drop(&mut self) {
         let _ = self.0.kill();
@@ -81,7 +81,7 @@ impl Planner {
 const FIXTURE: &str = "Participant.exe";
 const LABELS: [&str; 3] = ["Имя", "Город", "Подпись"];
 
-fn attach(folder: &Path, test: usize) -> (AutoClose, Target) {
+pub(crate) fn attach(folder: &Path, test: usize) -> (AutoClose, Target) {
     let prior = folder.join(format!("judge-{test}.txt"));
     if prior.exists() {
         fs::remove_file(prior).unwrap();
@@ -111,7 +111,7 @@ fn attach(folder: &Path, test: usize) -> (AutoClose, Target) {
     panic!("could not attach the child form");
 }
 
-fn check_frame(folder: &Path, test: usize, step: usize, s: &Snapshot) {
+pub(crate) fn check_frame(folder: &Path, test: usize, step: usize, s: &Snapshot) {
     assert_eq!(desktop::foreground().unwrap(), s.win);
     assert!(!s.protected);
     let file = folder.join(format!("frame-{test}-{step}.png"));
@@ -133,7 +133,7 @@ fn check_frame(folder: &Path, test: usize, step: usize, s: &Snapshot) {
         );
     }
 }
-fn judge(folder: &Path, test: usize) -> String {
+pub(crate) fn judge(folder: &Path, test: usize) -> String {
     fs::read_to_string(folder.join(format!("judge-{test}.txt"))).unwrap()
 }
 

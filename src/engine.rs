@@ -121,6 +121,7 @@ impl App {
         self.state.busy = false;
     }
     pub fn stop(&mut self) {
+        self.state.lessons.abort_voice();
         self.state.prefill_turn = 0;
         self.state.reader.stop();
         self.copies.stop();
@@ -183,6 +184,7 @@ impl App {
         }
     }
     pub fn listening(&mut self) {
+        self.state.lessons.abort_voice();
         self.state.prefill_turn = 0;
         self.work.finish_dictation();
         self.devices.stop_input();
@@ -410,6 +412,7 @@ impl App {
         }
     }
     pub fn command(&mut self, mut msg: Value) {
+        self.state.lessons.abort_voice();
         self.copies.leave();
         self.letters.hide();
         self.feed.close(self.worker.as_ref());
@@ -949,7 +952,7 @@ impl App {
                 return;
             }
         }
-        if matches!(typ, "voicing" | "keyword" | "partial" | "heard") {
+        if matches!(typ, "voicing" | "keyword" | "partial" | "heard" | "dictated") {
             if !self.state.mic || !event["generation"].is_u64() {
                 return;
             }
@@ -959,7 +962,7 @@ impl App {
         let body = string(&event["text"]);
         if matches!(
             typ,
-            "voicing" | "partial" | "heard" | "ended" | "incomplete" | "keyword"
+            "voicing" | "partial" | "heard" | "ended" | "incomplete" | "keyword" | "dictated"
         ) {
             let missed = id == 0
                 || id <= self.state.closed_turn
@@ -983,6 +986,33 @@ impl App {
                     self.sound.release(id);
                 }
                 return;
+            }
+        }
+        // Private forms own a turn even when the editor was closed between VAD
+        // and the final result. Never forward a rejected turn to the planner.
+        if typ=="dictated" {
+            self.sound.release(id);
+            self.state.closed_turn=id;
+            self.state.partial.clear();
+            self.drop_spoken();
+            let ok=self.page==Page::Notes && self.state.input_ready && !self.state.system
+                && !self.state.pending && !self.state.busy && !self.state.halt.stopped();
+            self.state.lessons.voice_result(&event,ok,&self.state.notes);
+            return;
+        }
+        if self.state.lessons.muted(self.state.generation,id) ||
+            (self.page==Page::Notes && self.state.lessons.private_entry()) {
+            match typ {
+                "keyword"|"partial" => return,
+                "heard"|"ended"|"incomplete" => {
+                    self.sound.release(id);
+                    self.state.closed_turn=id;
+                    self.state.partial.clear();
+                    self.state.lessons.abort_voice();
+                    self.drop_spoken();
+                    return;
+                }
+                _=>{}
             }
         }
         match typ {
@@ -1010,6 +1040,7 @@ impl App {
                     self.stop();
                 }
                 self.state.listening_turn = id;
+                if self.page==Page::Notes {self.state.lessons.start_voice(self.state.generation,id);}
                 self.state.race_chat.listening_session = self.isolated_run();
                 if self.page == Page::Deskwork {
                     self.work
@@ -1215,6 +1246,7 @@ impl App {
                 self.post(json!({"cmd":"ambient","sound":event}));
             }
             "overrun" => {
+                self.state.lessons.abort_voice();
                 self.state.warning = "Перегрузка записи. Пропущен фрагмент.".into();
                 self.sound.release(id);
                 self.sound.release(self.state.listening_turn);

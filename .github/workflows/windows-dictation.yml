@@ -1,0 +1,70 @@
+name: Spoken skill and external Windows form
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exercise:
+    runs-on: windows-2025
+    timeout-minutes: 22
+    env:
+      CARGO_INCREMENTAL: '0'
+      CARGO_PROFILE_TEST_DEBUG: '0'
+      OPENBLAS_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - name: Compile an independent local Windows form
+        run: |
+          Get-CimInstance Win32_Processor | Select-Object Name,NumberOfLogicalProcessors
+          New-Item -ItemType Directory staging/lessons -Force
+          & "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /nologo /codepage:65001 /target:winexe /reference:System.Windows.Forms.dll /reference:System.Drawing.dll /out:staging\lessons\Participant.exe tests\lesson\Participant.cs
+          if ($LASTEXITCODE -ne 0) { throw "Form compilation failed" }
+      - name: Build the pinned local Russian encoder
+        run: |
+          python -m pip install --only-binary=:all: numpy==2.2.6 onnxruntime==1.24.4 onnx==1.24.0 safetensors==0.8.0 requests pytest piper-tts==1.5.0 scipy==1.15.3 psutil==7.2.2
+          if ($LASTEXITCODE -ne 0) { throw 'Runtime dependencies failed' }
+          python -m pip install --only-binary=:all: --index-url https://download.pytorch.org/whl/cpu torch==2.8.0
+          if ($LASTEXITCODE -ne 0) { throw 'CPU export dependencies failed' }
+          python -m pip install --only-binary=:all: transformers==4.57.5 tokenizers==0.22.2
+          if ($LASTEXITCODE -ne 0) { throw 'Encoder dependencies failed' }
+          python -m venv --system-site-packages .venv
+          if ($LASTEXITCODE -ne 0) { throw "runtime" }
+          python -B -m scripts.semantic
+          if ($LASTEXITCODE -ne 0) { throw "text" }
+          python -B -m scripts.get_audio
+          if ($LASTEXITCODE -ne 0) { throw 'ASR unavailable' }
+          python -B -m scripts.tone_cpu runs/asr/tone-q7.onnx --bits 7
+          if ($LASTEXITCODE -ne 0) { throw 'ASR conversion failed' }
+          $sha = (Get-FileHash "runs/asr/tone-q7.onnx" -Algorithm SHA256).Hash
+          if ($sha -ne 'b7e843dee0e656374e778171f9eaf0fbf2cc40c3226da45b903f81d5f17d4c59') { throw 'Unknown conversion' }
+          Move-Item ".local/models/tone.onnx" "runs/asr/original.onnx"
+          Copy-Item "runs/asr/tone-q7.onnx" ".local/models/tone.onnx"
+          python -B -m bench.slot_lab --online
+      - name: Verify dictation isolation and trigger the offline Windows editor
+        env:
+          SHIRO_TEST_PARTICIPANT: 'yes'
+          SHIRO_LAB_PLAYBACK: '1'
+          SHIRO_SLOT_LAB: staging/lessons
+        run: |
+          python -B -m pytest -q tests/test_slot_ear.py tests/test_lesson_program.py tests/test_request_net.py
+          if ($LASTEXITCODE -ne 0) { throw "protectors" }
+          cargo --config 'profile.test.package.shiro.opt-level=2' test --locked --bin shiro lessons:: -- --include-ignored --nocapture --test-threads=1
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: spoken-form
+          path: |
+            staging/lessons/*.png
+            staging/lessons/*.json
+            staging/lessons/*.txt
+            staging/lessons/*.wav
+          if-no-files-found: error
+          retention-days: 7

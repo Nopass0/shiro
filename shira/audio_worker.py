@@ -47,6 +47,7 @@ class Audio:
         self.support = False
         self.document = False
         self.row = False
+        self.form = None
         self.pause = ChatPause()
         self.pause_lock = threading.RLock()
         self.front = None
@@ -73,7 +74,8 @@ class Audio:
             if item.get("id", self.min_id) < self.min_id or not self.listen_id:
                 return
             events = (item,)
-            if self.front is not None and self.support and not self.race and not getattr(self, "document", False):
+            if (item.get("event") != "dictated" and self.front is not None and self.support
+                    and not self.race and not getattr(self, "document", False)):
                 events = self.pause.route(item, self.front.frames["mic"])
             for event in events:
                 self.emit(dict(**event, generation=self.listen_id))
@@ -123,7 +125,22 @@ class Audio:
                     if serial != self.race:
                         self.pause.clear()
                     self.race = serial
+                    self.form = None
                     self.row = False
+        elif op == "form":
+            if self.listen_id and obj.get("generation") == self.listen_id:
+                from .slot_ear import fields
+
+                with self.pause_lock:
+                    self.form = None
+                    nonce = obj.get("nonce")
+                    labels = fields(obj.get("fields"))
+                    if (
+                        type(nonce) is int and 0 < nonce < 2**63 and labels
+                        and not self.race and not self.support and not self.row
+                        and self.front is not None and not self.front.active
+                    ):
+                        self.form = ("form", nonce, labels)
         elif op == "support":
             if self.listen_id and obj.get("generation") == self.listen_id:
                 with self.pause_lock:
@@ -132,6 +149,7 @@ class Audio:
                         self.pause.clear()
                     self.support = obj.get("chat") is True
                     self.document = doc
+                    self.form = None
                     self.row = obj.get("row") is True and not (self.support or self.race)
         elif op == "setup":
             with self.pause_lock:
@@ -227,6 +245,7 @@ class Audio:
         with self.pause_lock:
             self.pause.clear()
             self.row = False
+            self.form = None
             if self.front:
                 self.front.cancel()
                 self.min_id = self.front.serial
@@ -240,6 +259,9 @@ class Audio:
                 item = (item[0], item[1], "document" if getattr(self,"document", False) else "chat")
             elif getattr(self, "row", False):
                 item = (item[0], item[1], "row")
+            elif getattr(self, "form", None) is not None:
+                item = (item[0], item[1], self.form)
+            self.form = None
             self.row = False
         try:
             self.asr.put_nowait(item)
@@ -294,6 +316,15 @@ class Audio:
                         support = Acoustic(path)
                     except (ValueError, KeyError, OSError, EOFError):
                         pass
+                readback = None
+                path = self.models / "slot_ear.npz"
+                if path.is_file():
+                    from .slot_ear import Readback
+
+                    try:
+                        readback = Readback(path)
+                    except (ValueError, KeyError, OSError, EOFError):
+                        pass
                 dec = Decoder(
                     Listener(
                         self.base,
@@ -303,6 +334,7 @@ class Audio:
                     self.report,
                     ear,
                     support,
+                    readback,
                 )
             if job[0] == "seal":
                 if job[2] == self.listen_id and job[1] >= self.min_id:

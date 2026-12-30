@@ -97,6 +97,7 @@ MODELS = [
     "router.npz",
     "request_short.npz",
     "request_long.npz",
+    "slot_ear.npz",
     "stepper.npz",
 ]
 VOCAL_EVENTS = "fbad24e2e1af46b8d4f4e7221326221d612627ed4bc5de126d444fd33585f9a5"
