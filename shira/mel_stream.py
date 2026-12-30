@@ -8,6 +8,7 @@ import operator
 import numpy as np
 
 from . import (
+    mel_air,
     mel_cadence,
     mel_coda,
     mel_emphasis,
@@ -498,11 +499,22 @@ class StreamingSynth(Synth):
                 prior = mel_groups.vowel(plain, groups, spans, prior)
             if onsets:
                 prior = mel_entry.adjust(spans, onsets, prior)
-            pause = (
-                dialogue.pause(plain, spans, style)
-                if self.settings.get("breaths", False)
-                else None
-            )
+            pause = None
+            if self.settings.get("breaths", False):
+                if (
+                    clusters is not None
+                    and clusters.source == mel_emphasis.SOURCE
+                    and not self.settings.get("marked")
+                    and not self.settings.get("entering")
+                    and not self.settings.get("explicit")
+                    and not following
+                    and links is None
+                    and cue is None
+                    and number is None
+                ):
+                    pause = mel_air.pickup(dialogue, plain, spans, style, cond, prior)
+                elif dialogue.source != mel_emphasis.SOURCE:
+                    pause = dialogue.pause(plain, spans, style)
             if reactions is not None and cue is not None:
                 intro = reactions.plan(
                     cue,
@@ -516,7 +528,7 @@ class StreamingSynth(Synth):
                 )
                 if intro is not None:
                     return n, cond, prior, pause, intro
-            if pause is not None:
+            if pause is not None and not isinstance(pause, mel_air.Gap):
                 return n, cond, prior, pause
             boundaries = self.settings.get("pacing")
             if (
@@ -536,11 +548,16 @@ class StreamingSynth(Synth):
                     joins=self.settings.get("joins", False),
                 )
                 if rows is not None:
+                    # A shorter vocoder timeline invalidates the gap measured
+                    # in source frames. Keep exactly the ordinary speech clock.
                     return n, cond, prior, None, None, rows
+            if pause is not None:
+                return n, cond, prior, pause
         return n, cond, prior
 
     def _emit(self, n, cond, prior, rng, stop, pause=None, intro=None, rows=None):
         cfg = self.settings
+        local_air = isinstance(pause, mel_air.Gap)
         # Draw once for the complete sentence. A partial draw could change both
         # this sentence and the next one for the same random seed.
         alignment = getattr(self, "_noise_order", None)
@@ -611,7 +628,7 @@ class StreamingSynth(Synth):
                         first = max(filled, skip)
                         dest = mel[first + shift : last + shift]
                         dest[:] = np.clip(y[first - filled :], -11.625, 5.375)
-                        if pause is not None:
+                        if pause is not None and not local_air:
                             mix_pause(dest, first, pause)
                         if intro is not None:
                             intro.soften(dest, first)
@@ -619,6 +636,12 @@ class StreamingSynth(Synth):
                 if stop():
                     return
                 pcm = self.voc.render(mel[left:right])
+                if stop():
+                    return
+            if local_air and start < pause[0] + len(pause[1]) and end > pause[0]:
+                pcm = mel_air.render(
+                    self.voc, mel[left:right], pcm, left, start, end, pause
+                )
                 if stop():
                     return
             yield pcm[(start - left) * HOP : (end - left) * HOP] * np.float32(
