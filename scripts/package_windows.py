@@ -1436,6 +1436,7 @@ def practice_guide(pkg, office):
     if office:
         # Only authored examples. Never glob personal or RunOffice work folders.
         pkg.source(Path("bench/office_start.py"))
+        pkg.source(Path("bench/fixtures/office/statement.png"))
         from bench.office_start import check_all, materials
 
         examples = materials()

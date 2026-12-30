@@ -14,7 +14,7 @@ from bench.office_match_verify import CASES, FIRST, SECOND, inputs
 from bench.office_pair_verify import PROFILES, SOURCE, check, files
 from bench.office_transfer_verify import INPUTS
 from integrations.office import reconcile, totals
-from integrations.office.envelope import attachment
+from integrations.office.envelope import attachment, picture
 from shira.deskwork.office import read_book, workbook
 
 PAIR = {
@@ -28,6 +28,12 @@ PAIR = {
 }
 LEDGER = "08 Запомнить выбор"
 INBOX = "09 Проверить вложение"
+PAYMENT = "10 Сверить счёт в письме"
+PNG_SHA = "7ec4648be66b33bde033df153877341ffbd2492b044ad56a538e2ea8db048356"
+GRID = (
+    "Группа;Доход ₽;Расход ₽;Возврат ₽\r\n"
+    "Центр;700,50;-222;1000\r\nЮг;50;50;-100\r\nИтого;750,00;-172;901\r\n"
+).encode("utf-8-sig")
 EXAMPLE = {
     "А": "Филиал;Заказов;Объём;Сумма, ₽\nТверь;2;5;21\nВладимир;3;9;100\nИтого;5;14;121\n",
     "Б": "Филиал;Объём;Сумма, ₽;Заказов\nЗлатоуст;6;42;14\nКурск;8;30;6\nТверь;12;53;11\nИтого;26;125;31\n",
@@ -41,7 +47,7 @@ HELP = """Ши́ро   /   Проверка на учебных копиях
 3. Начни с папки 01. Остальные задания можно проверять в любом порядке.
 
 Все сведения вымышлены. В архиве только исходные документы и эта инструкция.
-Для заданий 01–09 не нужны почтовый аккаунт, интернет или Excel.
+Для заданий 01–10 не нужны почтовый аккаунт, интернет или Excel.
 Перетаскивай файлы из Проводника прямо в окно Ши́ро.
 Чтобы остановить работу, нажми F9. Уже сохранённые файлы останутся на месте.
 
@@ -110,6 +116,17 @@ HELP = """Ши́ро   /   Проверка на учебных копиях
 В сводку письма должен попасть только этот столбец.
 «Сохранить черновик EML» записывает копию на диск. Письмо никому не отправляется.
 
+Проверка суммы на картинке   /   папка 10
+
+Перетащи всю папку 10 в «Задачи». Выбери «Восток.eml».
+Отметь только «Доход ₽» и «В письмо только расхождения». Запиши новый XLSX.
+В исходной таблице указано 750,00. По двум строкам должно получиться 750,50.
+Нажми «Сверить PNG из письма», затем «Прочитать PNG из письма».
+В строке «Итого» 750,51 до скидки. Ши́ро должна показать разницу в одну копейку.
+Исправь подпись на «К оплате» и повтори чтение. Теперь сумма и валюта совпадают.
+Вернись к книге. В сводке письма проверь разницу 0,50 с исходной таблицей.
+Черновик должен содержать только лист сверки без картинки и без получателей.
+
 Самостоятельное прохождение учебной смены
 
 Открой «Задачи» → «Смена в браузере» → «Посмотреть задание».
@@ -138,6 +155,28 @@ def draft():
     return raw
 
 
+def invoice():
+    png = Path(__file__).with_name("fixtures").joinpath("office", "statement.png")
+    check(not png.is_symlink() and png.stat().st_size < 50_000, "Счёт повреждён")
+    data = png.read_bytes()
+    check(hashlib.sha256(data).hexdigest() == PNG_SHA, "Счёт изменён")
+    message = EmailMessage(policy=policy.SMTP)
+    message["X-Unsent"] = "1"
+    message["Subject"] = "Учебный счёт со скидкой"
+    message.set_content("К оплате после скидки. Получатели не указаны.")
+    message.add_attachment(
+        GRID, maintype="text", subtype="csv", filename="Выгрузка.csv"
+    )
+    message.add_attachment(data, maintype="image", subtype="png", filename="Счёт.png")
+    message.set_boundary("training-shiro-check-10")
+    raw = message.as_bytes()
+    check(
+        attachment(raw, pictures=[]) == ("csv", GRID) and picture(raw) == data,
+        "Неверный счёт",
+    )
+    return raw
+
+
 def materials():
     output = {"00 Начни здесь.txt": HELP.replace("\n", "\r\n").encode("utf-8-sig")}
     for kind, folder in PAIR.items():
@@ -152,6 +191,7 @@ def materials():
         )
         output[f"{LEDGER}/Реестр {letter}.csv"] = data.encode()
     output[f"{INBOX}/Проверка объёма.eml"] = draft()
+    output[f"{PAYMENT}/Восток.eml"] = invoice()
     return output
 
 
@@ -222,6 +262,18 @@ def tasks(entries):
         ),
     )
 
+    yield (
+        "totals",
+        "payment",
+        item(
+            entries[f"{PAYMENT}/Восток.eml"],
+            "eml",
+            selected=[1],
+            audit=True,
+            differences=True,
+        ),
+    )
+
 
 def verify(kind, answer):
     if kind in ("blocked", "ambiguous"):
@@ -231,6 +283,16 @@ def verify(kind, answer):
         check(
             answer["ok"] and answer["suggestion"] == [[1, 2], [1, 0]],
             "Неверный выбор полей",
+        )
+    elif kind == "payment":
+        check(
+            answer["ok"]
+            and answer["png_attachment"]
+            and answer["audit_columns"] == [1]
+            and answer["columns"][0]["total"] == "750,50"
+            and answer["columns"][0]["delta"] == "0,50"
+            and answer["columns"][0]["amount_unit"] == "₽",
+            "Счёт не совпадает с книгой",
         )
     elif kind in EXAMPLE or kind == "mail":
         expected = {

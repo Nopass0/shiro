@@ -944,7 +944,7 @@ def test_first_run_guide_and_reviewed_practice_files(tmp_path):
     assert "Shiro.exe" in text and "F9" in text
     folder = root / "PracticeOffice"
     assert (folder / "00 Начни здесь.txt").is_file()
-    assert sum(f.is_file() for f in folder.rglob("*")) == 19
+    assert sum(f.is_file() for f in folder.rglob("*")) == 20
     assert not any(
         f.suffix.lower() in {".exe", ".cmd", ".bat"} for f in folder.rglob("*")
     )
