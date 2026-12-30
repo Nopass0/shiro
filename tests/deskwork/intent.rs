@@ -108,7 +108,14 @@ fn named_pair_holdout() {
     let mode = match std::env::var("SHIRO_PAIR_INTENT_MODE").as_deref() {
         Ok("direct") => intent::Mode::Direct,
         Ok("forms") => intent::Mode::Forms,
-        _ => intent::Mode::Full,
+        Ok("previous") => intent::Mode::Previous,
+        Ok("grammar") => intent::Mode::Grammar,
+        Ok("dictionary") => intent::Mode::Dictionary,
+        Ok("strict") => intent::Mode::Strict,
+        Ok("suffix") => intent::Mode::Suffix,
+        Ok("control") => intent::Mode::Control,
+        Err(_) | Ok("full") => intent::Mode::Full,
+        _ => panic!("Неизвестный режим проверки"),
     };
     for (idx, row) in requests.lines().enumerate() {
         let parts = row.split('\t').collect::<Vec<_>>();
@@ -350,4 +357,84 @@ fn named_pair_declension_and_action_are_evidence_only() {
     ] {
         assert!(checked(cells, q).is_err());
     }
+}
+
+#[test]
+fn named_pair_order_recovers_modifier_and_keeps_full_protection() {
+    let rows = [
+        "Доход чистый ₽|Расходы новые ₽",
+        "Доход валовый ₽|Расходы старые ₽",
+    ];
+    let request = "Мне надо сравнить чистый доход и валовый доход. В письмо дубли";
+    assert!(checked_mode(rows, request, intent::Mode::Strict).is_err());
+    let choice = checked(rows, request).unwrap();
+    assert_eq!(choice.fields, Some([0, 0]));
+    assert!(choice.approximate);
+    assert!(choice.query.unwrap().draft);
+    assert_eq!(
+        checked(rows, "Проверь новые расходы и старые расходы")
+            .unwrap()
+            .fields,
+        Some([1, 1])
+    );
+    for inputs in [
+        ["Доход чистый ₽|Чистый доход ₽", rows[1]],
+        ["Доход после налога ₽", rows[1]],
+        [rows[0], "Доход валовый €"],
+        [rows[0], "Доход валовый 2 ₽"],
+        [rows[0], "Доход от продажи ₽"],
+    ] {
+        assert!(checked(inputs, request).is_err(), "{inputs:?}");
+    }
+    for line in [
+        "Посмотри чистый доход и валовый доход или другие",
+        "Не надо сравнивать чистый доход и валовый доход",
+        "В обеих таблицах сравни не чистый доход и валовый доход",
+        "Мне нужно сравнить чистый доход и валовый доход и отправить",
+        "Сравни чистый доход и валовый доход за прошлый месяц",
+        "По номерам клиентов сравни чистый доход и валовый доход",
+    ] {
+        assert!(checked(rows, line).is_err(), "{line}");
+    }
+    assert!(checked(
+        ["Стоимость заказа ₽", "Доход ₽"],
+        "Сверь заказ стоимости и доход"
+    )
+    .is_err());
+}
+
+#[test]
+fn named_pair_same_object_restored_only_without_competing_totals() {
+    let inputs = [
+        "Выдано наборов шт|Выдано папок шт",
+        "Принято наборов шт|Принято папок шт",
+    ];
+    let command = "Давай сравним, сколько наборов выдали и сколько приняли";
+    let result = checked(inputs, command).unwrap();
+    assert!(result.approximate);
+    assert_eq!(result.fields, Some([0, 0]));
+    for alt in [
+        "Принято наборов шт|Принято шт",
+        "Принято папок шт",
+        "Принято наборов кг",
+        "Принято наборов шт|Наборов принято шт",
+    ] {
+        assert!(checked([inputs[0], alt], command).is_err(), "{alt}");
+    }
+    assert!(checked(inputs, "Сверь сколько наборов выдали и сколько не приняли").is_err());
+    assert!(checked(inputs, "Сверь сколько наборов выдали или сколько приняли").is_err());
+    assert!(checked(
+        ["Отгружено шт", "Доставлено шт"],
+        "Сверь сколько штук отгрузили и сколько доставили"
+    )
+    .is_ok());
+}
+
+#[test]
+fn named_pair_explicit_currency_only_with_both() {
+    let phrase = "В обеих таблицах проверь совпадает ли стоимость упаковки";
+    assert!(checked(["Упаковка ₽", "Упаковка ₽"], phrase).is_ok());
+    assert!(checked(["Упаковка шт", "Упаковка шт"], phrase).is_err());
+    assert!(checked(["Упаковка ₽|Стоимость упаковки ₽", "Упаковка ₽"], phrase).is_err());
+    assert!(checked(["Упаковка ₽", "Упаковка ₽"], "Сравни стоимость упаковки").is_err());
 }

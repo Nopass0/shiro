@@ -1134,9 +1134,15 @@ Data and models
         Path("models/licenses/Office-Inflect-CC-BY-SA-3.0.txt"),
         "licenses/Office-Inflect-CC-BY-SA-3.0.txt",
     )
+    pkg.copy(
+        Path("models/licenses/Office-Order-CC-BY-SA-4.0.txt"),
+        "licenses/Office-Order-CC-BY-SA-4.0.txt",
+    )
     text += (
         "* The Office Inflect weights embedded in Shiro.exe use OpenCorpora. "
         "See licenses/Office-Inflect-CC-BY-SA-3.0.txt for attribution and terms.\n"
+        "* The Office Order weights embedded in Shiro.exe use UD Russian GSD. "
+        "See licenses/Office-Order-CC-BY-SA-4.0.txt for attribution and terms.\n"
     )
     if "models/reader_prose.onnx" in pkg.paths:
         pkg.copy(Path("models/licenses/Reader-MIT.txt"), "licenses/Reader-MIT.txt")

@@ -97,7 +97,21 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("binary", type=Path)
     p.add_argument("dataset", type=Path)
-    p.add_argument("--mode", choices=["direct", "forms", "full"], default="full")
+    p.add_argument(
+        "--mode",
+        choices=[
+            "direct",
+            "forms",
+            "previous",
+            "grammar",
+            "dictionary",
+            "strict",
+            "suffix",
+            "control",
+            "full",
+        ],
+        default="full",
+    )
     args = p.parse_args()
     print(
         json.dumps(

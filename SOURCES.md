@@ -86,21 +86,42 @@ GoldP (источник выше). Тексты этих двух внешних
 
 ### Формы слов в заголовках столбцов
 
-Весовые данные [office-inflect.bin](models/office-inflect.bin) и таблица
-[office-endings.bin](models/office-endings.bin) отдельно
+Весовые данные [office-inflect.bin](models/office-inflect.bin) и таблицы
+[office-endings.bin](models/office-endings.bin) и
+[office-declension.bin](models/office-declension.bin) отдельно
 распространяются по [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
 Источник парадигм и грамматических признаков — коллектив участников
 [OpenCorpora](https://opencorpora.org/dict.php), редакция 417150,
 через `pymorphy3 2.0.6` и `pymorphy3-dicts-ru 2.4.417150.4580142`.
-Словарь применяется только при [подготовке](bench/office_inflect_data.py)
-обучающих и контрольных пар. Изменения включают отбор форм существительных,
+Словарь применяется при [подготовке](bench/office_inflect_data.py)
+обучающих и контрольных пар и таблиц. Изменения включают отбор форм существительных,
 прилагательных и глаголов, удаление имён собственных по словарным пометам,
 нормализацию «ё», выбор разных основ, образование пар и [обучение](bench/train_office_inflect.py)
-с округлением таблицы весов до восьми бит. В клиент не включён сам словарь.
+с округлением таблицы весов до восьми бит. Полного словаря в клиенте нет.
 Веса обучены с нуля отдельно от классификатора ролей столбцов.
 Для второй таблицы [выбраны переходы окончаний](bench/office_inflect_frequent.py)
 по 30 или более разным основам имён существительных в обучающем разделе.
+Дополнительный справочник [выделяет](bench/office_paradigms.py) четыре
+грамматические категории, группирует основы с одинаковым набором форм,
+хранит [сжатые префиксы](bench/office_declension.py) блоками по 16 записей.
 Файлы входят в двоичный клиент с [атрибуцией и условиями](models/licenses/Office-Inflect-CC-BY-SA-3.0.txt).
+
+### Порядок слов в названиях столбцов
+
+[Office Order](models/office-order.bin) распространяется отдельно по
+[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) с
+[указанием авторства](models/licenses/Office-Order-CC-BY-SA-4.0.txt).
+При обучении использована разметка
+[UD Russian GSD r2.17](https://github.com/UniversalDependencies/UD_Russian-GSD/tree/9acc9d677327043bd416fcc89e4b3407c620d885),
+CC BY-SA 4.0, Ryan McDonald, Vitaly Nikolaev, Olga Lyashevskaya,
+Google и коллектив Universal Dependencies. Исходный текст принадлежит
+участникам [русской Википедии](https://ru.wikipedia.org/).
+Изменения включают [извлечение](bench/office_word_order.py) связей между
+определением и существительным, глаголом и дополнением, парами существительных,
+оба порядка, объединение с собственными парами и [обучение](bench/train_office_order.py)
+отдельной сети по длине и окончаниям. Восемь бит отведено на параметр
+таблицы признаков. Веса встроены в клиент. Данные корпуса не поставляются.
+Веса и разметка OpenCorpora не входят в обучение Office Order.
 
 ### Проверка диктовки отдельных значений
 

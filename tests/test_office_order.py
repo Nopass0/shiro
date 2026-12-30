@@ -1,0 +1,137 @@
+"""Проверка источников, воспроизводимости и независимых контролей без Torch."""
+
+import hashlib
+import json
+import math
+import struct
+from pathlib import Path
+
+from bench.office_order_cases import MODES, review
+from bench.office_word_order import SEED, UD_HASHES, synthetic
+
+
+def report(key):
+    return json.loads(Path(f"reports/office-{key}.json").read_bytes())
+
+
+def test_declension_compact_reader_and_header():
+    checked = report("declension")
+    parity = report("declension-parity")
+    m = Path("models/office-declension.bin").read_bytes()
+    digest = hashlib.sha256(m).hexdigest()
+    assert checked["sha256"] == parity["sha256"] == digest
+    assert digest in Path("models/licenses/Office-Inflect-CC-BY-SA-3.0.txt").read_text(
+        "utf8"
+    )
+    assert len(m) == checked["bytes"] == 942633 < checked["without_prefix_coding"]
+    assert struct.unpack_from("<4sHHIII", m) == (b"SOD1", 726, 16, 107222, 130901, 9299)
+    assert parity["source_sha256"] == checked["source_sha256"]
+    assert parity["pairs"] == 2 * checked["associations"] == 261802
+    assert parity["different"] == 0 and parity["sets"]["same"]["related"] == 130901
+    assert all(x > 0 for x in [checked["max_classes"], checked["entries"]])
+
+
+def test_training_order_not_shared_and_weight_metadata():
+    train = report("order")
+    assert train["seed"] == SEED and train["UD_source"] == UD_HASHES
+    source = Path("bench/office_word_order.py").read_bytes().replace(b"\r\n", b"\n")
+    assert hashlib.sha256(source).hexdigest() == train["synthetic_source"]
+    own = synthetic("train")
+    assert (
+        train["joint"]["train_rows"] - 17566
+        == train["control"]["train_rows"]
+        == len(own)
+    )
+    assert (
+        train["joint"]["steps_per_epoch"] == train["control"]["steps_per_epoch"] == 84
+    )
+    seen = set()
+    for split in UD_HASHES:
+        cases = synthetic(split)
+        tokens = {s for a, b, _k in cases for s in [a, b]}
+        assert not seen & tokens
+        seen.update(tokens)
+    for key, path in [
+        ("joint", "models/office-order.bin"),
+        ("control", "tests/deskwork/fixtures/office-order-control.bin"),
+    ]:
+        meta = train[key]
+        b = Path(path).read_bytes()
+        digest = hashlib.sha256(b).hexdigest()
+        assert len(b) == meta["bytes"] == 18532
+        assert digest == meta["sha256"] == report("order-parity")[key]["sha256"]
+        assert meta["epochs"] == 32 and meta["epoch"] in range(1, 33)
+        assert (
+            meta["gate"] == 0.97
+            and meta["history"][-1]["loss"] < meta["history"][0]["loss"]
+        )
+        if key == "joint":
+            assert digest in Path(
+                "models/licenses/Office-Order-CC-BY-SA-4.0.txt"
+            ).read_text("utf8")
+        header = struct.unpack_from("<4sHBBBBHf", b)
+        assert header[:-1] == (b"SOY1", 2048, 8, 4, 24, 5, 0) and 0 < header[-1] < 1
+        assert all(
+            math.isfinite(x) and abs(x) < 100
+            for x in struct.unpack_from("<533f", b, 16)
+        )
+        assert 128 not in b[16 + 533 * 4 :]
+
+
+def test_rule_controls_and_parity():
+    checked = report("order-parity")
+    n = 0
+    for split, case in checked["joint"]["splits"].items():
+        n += case["rust_checked"]
+        assert (
+            case["rust_checked"]
+            == case["initial"]["positive"] + case["initial"]["skip"]
+        )
+        for mode in ["strict", "suffix"]:
+            assert checked["control"]["splits"][split][mode] == case[mode]
+        for mode in ["initial", "strict", "suffix", "confirmed"]:
+            profile = case[mode]
+            assert profile["correct"] + profile["abstained"] <= profile["positive"]
+            assert (
+                profile["positive"] - profile["correct"] - profile["abstained"]
+                <= profile["wrong"]
+            )
+        if split.endswith("_test"):
+            yes = case["confirmed"]
+            assert (
+                yes["correct"]
+                > checked["control"]["splits"][split]["confirmed"]["correct"]
+            )
+            assert yes["wrong"] <= case["strict"]["wrong"]
+    assert n == 19738
+    u = checked["joint"]["splits"]["UD_test"]
+    assert u["confirmed"]["wrong"] == 12 < u["suffix"]["wrong"] == 20
+
+
+def test_control_commands_and_validation_subsets():
+    rows = review()
+    assert len(rows) == len(set(rows)) == 1408
+    results = report("order-cases")
+    assert tuple(results) == tuple(MODES)
+    assert [group["matched"] for group in results.values()] == [
+        0,
+        0,
+        0,
+        192,
+        256,
+        248,
+        256,
+    ]
+    for case in results.values():
+        assert case["positive"] == 256 and case["refused_correctly"] == 1152
+        assert case["wrong_choice"] == 0
+    for letter, modes in report("order-repeats").items():
+        src = (
+            Path(f"data/office-intent-{letter}.tsv")
+            .read_bytes()
+            .replace(b"\r\n", b"\n")
+        )
+        assert modes["full"]["dataset_sha256_lf"] == hashlib.sha256(src).hexdigest()
+        assert modes["full"]["matched"] == 7 and modes["full"]["refused_correctly"] == 3
+    regression = report("order-regression")["full"]
+    assert regression["matched"] == 120 and regression["refused_correctly"] == 400

@@ -1,0 +1,79 @@
+{
+  "previous": {
+    "cases": 1408,
+    "positive": 256,
+    "matched": 0,
+    "needed_refusal": 1152,
+    "refused_correctly": 1152,
+    "wrong_choice": 0,
+    "abstained_on_positive": 256,
+    "median_us": 90.0,
+    "max_us": 10327
+  },
+  "grammar": {
+    "cases": 1408,
+    "positive": 256,
+    "matched": 0,
+    "needed_refusal": 1152,
+    "refused_correctly": 1152,
+    "wrong_choice": 0,
+    "abstained_on_positive": 256,
+    "median_us": 100.0,
+    "max_us": 11872
+  },
+  "dictionary": {
+    "cases": 1408,
+    "positive": 256,
+    "matched": 0,
+    "needed_refusal": 1152,
+    "refused_correctly": 1152,
+    "wrong_choice": 0,
+    "abstained_on_positive": 256,
+    "median_us": 100.0,
+    "max_us": 147094
+  },
+  "strict": {
+    "cases": 1408,
+    "positive": 256,
+    "matched": 192,
+    "needed_refusal": 1152,
+    "refused_correctly": 1152,
+    "wrong_choice": 0,
+    "abstained_on_positive": 64,
+    "median_us": 389.0,
+    "max_us": 209052
+  },
+  "suffix": {
+    "cases": 1408,
+    "positive": 256,
+    "matched": 256,
+    "needed_refusal": 1152,
+    "refused_correctly": 1152,
+    "wrong_choice": 0,
+    "abstained_on_positive": 0,
+    "median_us": 438.0,
+    "max_us": 595587
+  },
+  "control": {
+    "cases": 1408,
+    "positive": 256,
+    "matched": 248,
+    "needed_refusal": 1152,
+    "refused_correctly": 1152,
+    "wrong_choice": 0,
+    "abstained_on_positive": 8,
+    "median_us": 438.0,
+    "max_us": 85142
+  },
+  "full": {
+    "cases": 1408,
+    "positive": 256,
+    "matched": 256,
+    "needed_refusal": 1152,
+    "refused_correctly": 1152,
+    "wrong_choice": 0,
+    "abstained_on_positive": 0,
+    "median_us": 456.0,
+    "max_us": 139905
+  }
+}

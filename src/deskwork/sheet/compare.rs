@@ -3,6 +3,7 @@
 
 use super::*;
 mod condition;
+mod declension;
 mod dictate;
 mod example;
 mod inflect;
@@ -10,6 +11,7 @@ mod intent;
 mod memory;
 mod model;
 mod ui;
+mod word_order;
 use condition::{Query, Selection};
 use model::{Layout, Pick, Preview, Saved};
 

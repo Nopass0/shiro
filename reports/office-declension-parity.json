@@ -1,0 +1,29 @@
+{
+  "source_sha256": "6678c5f86cacc6b1682c673d3205f0aab24880aeb7aef8e2960262b94fb401f5",
+  "sha256": "b40ff2ff054418bfd66c595797a71fc57ba8a22c1277c408023d04442f67ad04",
+  "pairs": 261802,
+  "different": 0,
+  "sets": {
+    "same": {
+      "examples": 130901,
+      "related": 130901
+    },
+    "reverse": {
+      "examples": 32726,
+      "related": 32726
+    },
+    "neighbor": {
+      "examples": 32725,
+      "related": 361
+    },
+    "ending": {
+      "examples": 32725,
+      "related": 1482
+    },
+    "truncated": {
+      "examples": 32725,
+      "related": 2309
+    }
+  },
+  "wall_with_io_ms": 1290.43
+}

@@ -2,6 +2,8 @@ Office Inflect · office-inflect.bin
 SHA-256 bf6de7322df7e8dd02595d62adb39ec710bad44e1a23a4ae3c555e88d2b8624c
 Office Inflect · office-endings.bin
 SHA-256 f22fd51dc9e923e5a6744a95e3f3540ddee222087d92a5fa6ea0de77ea3896f1
+Office Inflect · office-declension.bin
+SHA-256 b40ff2ff054418bfd66c595797a71fc57ba8a22c1277c408023d04442f67ad04
 
 Эти отдельные веса распространяются по CC BY-SA 3.0.
 Лицензия https://creativecommons.org/licenses/by-sa/3.0/legalcode
@@ -15,6 +17,9 @@ pymorphy3-dicts-ru 2.4.417150.4580142, pymorphy3 2.0.6
 восьмибитное квантование параметров таблицы признаков.
 Вторая таблица содержит пары окончаний имён существительных, которые
 встретились у тридцати и более различных основ в обучающей части.
+Третья таблица производная. После отбора слов соединены одинаковые
+парадигмы и применено префиксное сжатие. Оставлены четыре обобщённых
+грамматических признака для проверки связи слов в просьбе о сравнении.
 Функция сравнения таблиц использует эти веса внутри исполняемого файла.
 https://github.com/Nopass0/shiro
 
@@ -22,4 +27,6 @@ This separate set of weights is distributed under CC BY-SA 3.0.
 Source: OpenCorpora morphology dictionary contributors, revision 417150.
 Changes by the Shiro project include selecting and normalizing word forms,
 splitting by stem, generating pairs, training and quantizing the network.
-The dictionary itself is not included in this model.
+The two lookup tables contain common endings and prefix-compressed
+stems linked to selected noun, adjective, participle and past verb forms.
+The complete original dictionary is not distributed with this model.

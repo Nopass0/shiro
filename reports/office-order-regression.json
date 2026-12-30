@@ -1,0 +1,35 @@
+{
+  "direct": {
+    "cases": 520,
+    "positive": 120,
+    "matched": 100,
+    "needed_refusal": 400,
+    "refused_correctly": 400,
+    "wrong_choice": 0,
+    "abstained_on_positive": 20,
+    "median_us": 78.0,
+    "max_us": 13086
+  },
+  "forms": {
+    "cases": 520,
+    "positive": 120,
+    "matched": 108,
+    "needed_refusal": 400,
+    "refused_correctly": 400,
+    "wrong_choice": 0,
+    "abstained_on_positive": 12,
+    "median_us": 81.0,
+    "max_us": 2417
+  },
+  "full": {
+    "cases": 520,
+    "positive": 120,
+    "matched": 120,
+    "needed_refusal": 400,
+    "refused_correctly": 400,
+    "wrong_choice": 0,
+    "abstained_on_positive": 0,
+    "median_us": 82.0,
+    "max_us": 8524
+  }
+}
