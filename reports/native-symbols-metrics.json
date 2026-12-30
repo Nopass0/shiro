@@ -1,0 +1,79 @@
+{
+  "all": {
+    "n": 270,
+    "states": {
+      "skip": 119,
+      "pass": 89,
+      "hit": 61,
+      "absent": 1
+    },
+    "ms_median_p95": [
+      52.463,
+      59.103
+    ],
+    "ms_to_click_median_p95": [
+      79.804,
+      86.927
+    ],
+    "protected": 15,
+    "changed": 62
+  },
+  "sizes": {
+    "16": {
+      "n": 90,
+      "states": {
+        "skip": 48,
+        "pass": 30,
+        "hit": 12
+      },
+      "ms_median_p95": [
+        49.26,
+        53.127
+      ],
+      "ms_to_click_median_p95": [
+        76.284,
+        78.249
+      ],
+      "protected": 5,
+      "changed": 12
+    },
+    "23": {
+      "n": 90,
+      "states": {
+        "skip": 36,
+        "hit": 24,
+        "pass": 30
+      },
+      "ms_median_p95": [
+        52.899,
+        56.7
+      ],
+      "ms_to_click_median_p95": [
+        79.505,
+        85.266
+      ],
+      "protected": 5,
+      "changed": 24
+    },
+    "30": {
+      "n": 90,
+      "states": {
+        "skip": 35,
+        "hit": 25,
+        "pass": 29,
+        "absent": 1
+      },
+      "ms_median_p95": [
+        55.214,
+        60.617
+      ],
+      "ms_to_click_median_p95": [
+        82.59,
+        87.013
+      ],
+      "protected": 5,
+      "changed": 26
+    }
+  },
+  "stale_rejected": true
+}
