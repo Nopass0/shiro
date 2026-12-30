@@ -363,6 +363,8 @@ class Watch:
             self.rows.clear()
         if self.table is not None:
             self.table.clear()
+        if self.folders is not None:
+            self.folders.clear()
         self.index.clear()
         self.stream = None
         self.last = None
@@ -640,7 +642,7 @@ class Watch:
         ):
             parts = self.index(frame, cancel, repeated=True)
             if not self.index.complete:
-                for engine in (self.rows, self.table):
+                for engine in (self.rows, self.table, self.folders):
                     if engine is not None:
                         engine.clear()
         else:

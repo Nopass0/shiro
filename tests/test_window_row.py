@@ -465,3 +465,85 @@ def test_no_names_model_never_falls_back_to_another_reader(tmp_path, monkeypatch
     monkeypatch.setattr(camera.watcher, "models", tmp_path)
     assert not locate(camera, screen, "Расчет 80969 | 1518")
     assert camera.watcher.folders is None
+
+
+def test_folder_read_cache_replays_only_an_unchanged_ordered_batch():
+    from shira.window_names import _Batches
+
+    class Reader:
+        calls = 0
+
+        def _read(self, gray, boxes, cancel, *, height):
+            self.calls += 1
+            return [(str(self.calls), 1.0)] * len(boxes)
+
+    gray = np.arange(80, dtype=np.uint8).reshape(8, 10)
+    gray[4:] = gray[:4]
+    a, b = (1, 0, 4, 4), (5, 0, 8, 4)
+    moved = [(1, 4, 4, 8), (5, 4, 8, 8)]
+    cache = _Batches(Reader())
+
+    def read(boxes, height=22):
+        return cache._read(gray, boxes, lambda: False, height=height)[0][0]
+
+    assert read([a, b]) == "1"
+    cache.begin(True)
+    assert read(moved) == "1"
+    assert read([b, a]) == "2" and read([a]) == "3"
+    assert read([a, b], height=21) == "4"
+    gray[6, 6] ^= 1
+    assert read(moved) == "5"
+    cache.begin(False)
+    assert read([a, b]) == "6"
+    with pytest.raises(Cancelled):
+        cache._read(gray, [a, b], lambda: True, height=22)
+    for i in range(140):
+        read(moved, height=i)
+    assert len(cache.current) == 96 and not cache.previous
+
+
+def test_folder_cache_is_forgotten_on_cancel_change_timeout_and_privacy(monkeypatch):
+    screen = folder_frame("ru")
+    camera = Camera(None, ROOT / "models")
+    q = "Расчет 80969 | 1518"
+    assert locate(camera, screen, q)
+    watch = camera.watcher
+    reader = watch.folders
+    calls = []
+    original = reader.names.reader.read
+
+    def count(*args, **kwargs):
+        calls.append(1)
+        return original(*args, **kwargs)
+
+    monkeypatch.setattr(reader.names.reader, "read", count)
+
+    def empty():
+        return all(not x.current and not x.previous for x in reader._sessions)
+
+    assert not empty()
+    # A pixel outside the candidate title and numeric columns changes.
+    # Resizing the frame, in contrast, must invalidate the whole stream.
+    changed = screen.copy()
+    changed[43, 55] ^= 1
+    assert locate(camera, changed, q)
+    assert not calls
+    expanded = cv2.copyMakeBorder(screen, 25, 0, 0, 0, cv2.BORDER_CONSTANT)
+    assert locate(camera, expanded, q) and calls
+    assert locate(camera, changed, q)
+    calls.clear()
+    reader._recent -= 9.0
+    assert locate(camera, screen, q) and calls
+    calls.clear()
+    assert locate(camera, screen, q, stream=791) and calls
+    with pytest.raises(Cancelled):
+        reader.locate(screen, q, lambda: True)
+    assert empty()
+    assert locate(camera, screen, q)
+    assert not empty()
+    watch.index.limit = 1
+    assert not locate(camera, expanded, q) and empty()
+    watch.index.limit = 220
+    assert locate(camera, screen, q)
+    result = camera.inspect(packet(screen, "Password 80969 | 1518"))
+    assert result["protected"] and not result["found"] and empty()

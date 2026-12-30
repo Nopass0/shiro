@@ -18,16 +18,18 @@ import tempfile
 import time
 from collections import Counter
 from pathlib import Path
+from unittest.mock import patch
 
 import cv2
 import numpy as np
 
 from bench.window_list import ROOT, ListFixture
 from shira.camera import Camera
+from shira.window_names import _Batches
 
 STEPS = ("initial", "moved", "duplicate", "digit", "word", "restored", "away")
 POSITIVE = {"initial", "moved", "restored"}
-LOCK = ROOT / "reports/window-names-view-freeze.json"
+LOCK = ROOT / "reports/window-names-cache-freeze.json"
 SOURCES = (
     "bench/window_names_view.py",
     "bench/window_names_view.c",
@@ -96,7 +98,7 @@ def build(folder):
     return exe
 
 
-def inspect(camera, frame, task, stream):
+def inspect(pair, frame, task, stream, reverse):
     h, w = frame.shape[:2]
     # Same lossless transport used when every pixel is neutral.
     mono = bool(
@@ -120,9 +122,7 @@ def inspect(camera, frame, task, stream):
         "stream": stream,
         **data,
     }
-    start = time.perf_counter_ns()
-    result = camera.inspect(packet)
-    ms = round((time.perf_counter_ns() - start) / 1e6, 2)
+    result, times = paired(pair, packet, reverse)
     if result["safe"] or result["unique"] or "action" in result:
         raise RuntimeError("Unexpected action permission")
     box = None
@@ -138,7 +138,28 @@ def inspect(camera, frame, task, stream):
         x, y, r, b = box
         if not 0 <= x < r <= w or not 0 <= y < b <= h:
             raise RuntimeError("Invalid hint")
-    return box, ms, result["protected"], mono
+    return box, times, result["protected"], mono
+
+
+def uncached(self, key, gray, boxes, cancel, method, *args, **kwargs):
+    """Bypass only the new OCR memoization. Keep all previous Watch caches."""
+    return method(gray, boxes, *args, **kwargs)
+
+
+def paired(pair, packet, reverse):
+    readings = {}
+    times = {}
+    for name in ("memo", "baseline") if reverse else ("baseline", "memo"):
+        call = _Batches._run if name == "memo" else uncached
+        with patch.object(_Batches, "_run", call):
+            start = time.perf_counter_ns()
+            readings[name] = pair[name].inspect(packet)
+            times[name] = round((time.perf_counter_ns() - start) / 1e6, 2)
+    if json.dumps(readings["memo"], sort_keys=True) != json.dumps(
+        readings["baseline"], sort_keys=True
+    ):
+        raise RuntimeError("Changing the OCR cache altered the output")
+    return readings["memo"], times
 
 
 def series(viewer, camera, split, i, folder):
@@ -148,7 +169,9 @@ def series(viewer, camera, split, i, folder):
         if j:
             viewer.write("U")
             frame = viewer.image()
-        box, ms, protected, mono = inspect(camera, frame, task, i + 1)
+        box, times, protected, mono = inspect(
+            camera, frame, task, i + 1, bool((i + j) % 2)
+        )
         x, y = (-1, -1) if not box else ((box[0] + box[2]) // 2, (box[1] + box[3]) // 2)
         viewer.write(f"G {x} {y}")
         tag, grade = viewer.line().split()
@@ -164,7 +187,8 @@ def series(viewer, camera, split, i, folder):
         record = {
             "step": step,
             "grade": grade,
-            "ms": ms,
+            "ms": times["memo"],
+            "baseline_ms": times["baseline"],
             "box": box,
             "protected": protected,
             "mono": mono,
@@ -198,8 +222,18 @@ def summary(runs):
             for key, p in (("p50_ms", 50), ("p95_ms", 95))
         }
 
+    def timing(records):
+        out = {}
+        for key in ("ms", "baseline_ms"):
+            times = [e[key] for e in records]
+            out[key] = [round(float(v), 2) for v in np.percentile(times, [50, 95])]
+        return out
+
+    groups = {"all": events, "changed": [e for e in events if e["step"] != "initial"]}
+    groups.update({step: [e for e in events if e["step"] == step] for step in STEPS})
     return {
         **count(events),
+        "timing_p50_p95": {key: timing(group) for key, group in groups.items()},
         "n": len(events),
         "complete": sum(
             all(e["grade"] in ("correct", "absent") for e in run) for run in runs
@@ -239,7 +273,7 @@ def main():
         p.error("Output directory is required")
     args.output.mkdir(parents=True, exist_ok=False)
     cv2.setNumThreads(1)
-    camera = Camera(None, ROOT / "models")
+    camera = {k: Camera(None, ROOT / "models") for k in ("baseline", "memo")}
     runs = []
     with tempfile.TemporaryDirectory(prefix="ShiroDocumentView") as tmp:
         viewer = ListFixture(build(Path(tmp)))

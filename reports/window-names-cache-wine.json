@@ -1,0 +1,168 @@
+{
+  "renderer": "Wine",
+  "split": "test",
+  "sha256": "06f696d9dd30a2e45936a8730f909b51775389a8b88c24b345de1a6162b770e6",
+  "results": {
+    "correct": 60,
+    "missed": 12,
+    "absent": 96,
+    "wrong": 0,
+    "timing_p50_p95": {
+      "all": {
+        "ms": [
+          101.25,
+          515.4
+        ],
+        "baseline_ms": [
+          187.7,
+          597.9
+        ]
+      },
+      "changed": {
+        "ms": [
+          88.13,
+          386.85
+        ],
+        "baseline_ms": [
+          174.58,
+          564.14
+        ]
+      },
+      "initial": {
+        "ms": [
+          239.3,
+          775.81
+        ],
+        "baseline_ms": [
+          254.05,
+          805.74
+        ]
+      },
+      "moved": {
+        "ms": [
+          23.67,
+          87.87
+        ],
+        "baseline_ms": [
+          189.29,
+          489.29
+        ]
+      },
+      "duplicate": {
+        "ms": [
+          27.05,
+          82.05
+        ],
+        "baseline_ms": [
+          180.77,
+          553.18
+        ]
+      },
+      "digit": {
+        "ms": [
+          99.8,
+          346.22
+        ],
+        "baseline_ms": [
+          138.98,
+          447.35
+        ]
+      },
+      "word": {
+        "ms": [
+          113.63,
+          492.3
+        ],
+        "baseline_ms": [
+          165.28,
+          562.74
+        ]
+      },
+      "restored": {
+        "ms": [
+          86.04,
+          345.51
+        ],
+        "baseline_ms": [
+          178.88,
+          395.3
+        ]
+      },
+      "away": {
+        "ms": [
+          154.1,
+          414.45
+        ],
+        "baseline_ms": [
+          195.44,
+          673.05
+        ]
+      }
+    },
+    "n": 168,
+    "complete": 20,
+    "series": 24,
+    "protected": 0,
+    "monochrome": 168,
+    "p50_ms": 101.25,
+    "p95_ms": 515.4,
+    "by_step": {
+      "initial": {
+        "correct": 20,
+        "missed": 4,
+        "absent": 0,
+        "wrong": 0
+      },
+      "moved": {
+        "correct": 20,
+        "missed": 4,
+        "absent": 0,
+        "wrong": 0
+      },
+      "duplicate": {
+        "correct": 0,
+        "missed": 0,
+        "absent": 24,
+        "wrong": 0
+      },
+      "digit": {
+        "correct": 0,
+        "missed": 0,
+        "absent": 24,
+        "wrong": 0
+      },
+      "word": {
+        "correct": 0,
+        "missed": 0,
+        "absent": 24,
+        "wrong": 0
+      },
+      "restored": {
+        "correct": 20,
+        "missed": 4,
+        "absent": 0,
+        "wrong": 0
+      },
+      "away": {
+        "correct": 0,
+        "missed": 0,
+        "absent": 24,
+        "wrong": 0
+      }
+    },
+    "by_language": {
+      "ru": {
+        "correct": 30,
+        "missed": 6,
+        "absent": 48,
+        "wrong": 0
+      },
+      "en": {
+        "correct": 30,
+        "missed": 6,
+        "absent": 48,
+        "wrong": 0
+      }
+    }
+  }
+}

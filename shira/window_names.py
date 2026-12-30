@@ -6,6 +6,9 @@ scrolling or click capability, no off-screen history and no dictionary.
 
 from __future__ import annotations
 
+import hashlib
+import time
+
 import cv2
 import numpy as np
 
@@ -110,21 +113,105 @@ def candidates(gray, boxes, number, table, numbers, cancel):
     return found
 
 
+class _Batches:
+    """One frame of raw OCR. Keep the entire batch together.
+
+    The caption model pads inputs according to the widths of other crops in
+    the same batch. Reusing a single line out of context could change its
+    vote. The crop pixels, order, dimensions and reading settings must all
+    match. Keys never contain coordinates, labels supplied by the user or
+    screenshots. Decisions are always recomputed.
+    """
+
+    def __init__(self, reader):
+        self.reader = reader
+        self.current = {}
+        self.previous = {}
+
+    def begin(self, reuse):
+        self.previous = self.current if reuse else {}
+        self.current = {}
+
+    def _run(self, key, gray, boxes, cancel, method, *args, **kwargs):
+        check(cancel)
+        batch = hashlib.blake2b(digest_size=24)
+        for x, y, r, b in boxes:
+            patch = np.ascontiguousarray(gray[y:b, x:r])
+            for size in patch.shape:
+                batch.update(size.to_bytes(4, "little"))
+            batch.update(patch)
+        tag = (key, batch.digest())
+        if tag in self.current:
+            check(cancel)
+            return self.current[tag]
+        result = self.previous.get(tag)
+        if result is None:
+            result = method(gray, boxes, *args, **kwargs)
+        check(cancel)
+        if len(self.current) < 96:
+            self.current[tag] = result
+        return result
+
+    def _read(self, gray, boxes, cancel, *, height):
+        return self._run(
+            height, gray, boxes, cancel, self.reader._read, cancel, height=height
+        )
+
+    def read(self, gray, boxes, cancel, heights):
+        return self._run(
+            heights, gray, boxes, cancel, self.reader.read, cancel, heights
+        )
+
+
+class _Words(_Batches):
+    def read(self, gray, boxes, heights=(19, 22, 25), *, lang=None):
+        # Caller already checks cancellation between the name passes.
+        return self._run(
+            (heights, lang),
+            gray,
+            boxes,
+            lambda: False,
+            self.reader.read,
+            heights,
+            lang=lang,
+        )
+
+
 class VisibleFolder:
-    """Match three columns on the current frame. Retain model sessions only."""
+    """Match three columns on the current frame. Retain one OCR batch set."""
 
     def __init__(self, model, caption, table, numbers):
-        self.names = Names(model)
-        self.caption = caption
-        self.table = table
-        self.numbers = numbers
+        self.names = _Words(Names(model))
+        self.caption = _Batches(caption)
+        self.table = _Batches(table)
+        self.numbers = _Batches(numbers)
+        self._sessions = (self.names, self.caption, self.table, self.numbers)
+        self.clear()
+
+    def clear(self):
+        self._recent = 0.0
+        for item in self._sessions:
+            item.begin(False)
 
     def locate(self, frame, label, cancel):
-        check(cancel)
+        reuse = 0.0 < self._recent and time.monotonic() - self._recent < 8.0
+        for item in self._sessions:
+            item.begin(reuse)
+        self._recent = 0.0
         try:
-            return self._locate(frame, label, cancel)
-        except Unclear:
-            return None
+            check(cancel)
+            try:
+                outcome = self._locate(frame, label, cancel)
+            except Unclear:
+                outcome = None
+            check(cancel)
+            self._recent = time.monotonic()
+            return outcome
+        finally:
+            for item in self._sessions:
+                item.previous.clear()
+            if not self._recent:
+                self.clear()
 
     def _locate(self, frame, label, cancel):
         word, number, folder = parse(label)
