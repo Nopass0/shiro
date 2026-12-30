@@ -255,6 +255,7 @@ fn named_pair_keeps_protected_words_and_digits() {
 fn named_pair_explicit_order_condition_cannot_disappear() {
     let title = ["Цена ₽|Вес кг", "Тариф ₽|Масса кг"];
     for command in [
+        "Сравни цену с тарифом по каждому заказу. В письмо дубли",
         "Сравни цену с тарифом по номеру заказа, в письмо дубли",
         "По заказам сравни цену и тариф. В письмо дубли",
         "Проверь, совпадает ли цена в первом файле с тарифом во втором файле. В письмо дубли",
@@ -262,5 +263,91 @@ fn named_pair_explicit_order_condition_cannot_disappear() {
         let goal = checked(title, command).unwrap_or_else(|e| panic!("{command}: {e}"));
         assert_eq!(goal.fields, Some([0, 0]));
         assert!(goal.query.unwrap().draft);
+    }
+}
+
+#[test]
+fn named_pair_measurements_use_exact_units_and_no_conversion() {
+    for (a, b, s) in [
+        (
+            "Длина полотна, м",
+            "Длина отреза, м",
+            "Проверь длину полотна по длине отреза",
+        ),
+        (
+            "Срок, дн",
+            "Ожидание, дней",
+            "Сравни срок с ожиданием в днях",
+        ),
+        (
+            "Расстояние, км",
+            "Маршрут, километров",
+            "Сопоставь расстояние в километрах и маршрут",
+        ),
+        (
+            "Задержка, мин",
+            "Норма, минут",
+            "Нужна сверка задержки с нормой",
+        ),
+        (
+            "Ширина, см",
+            "Размер, см",
+            "Проверь ширину по сравнению с размером",
+        ),
+    ] {
+        let choice = checked([a, b], s).unwrap_or_else(|e| panic!("{s}: {e}"));
+        assert_eq!(choice.fields, Some([0, 0]));
+        assert!(checked([a, b], &format!("{s}. В письмо разницы свыше трёх рублей")).is_err());
+    }
+    assert!(checked(["Длина, м", "Расстояние, км"], "Сравни длину и расстояние").is_err());
+    assert!(checked(["Срок, дн", "Ожидание, мин"], "Сравни срок и ожидание").is_err());
+    assert!(checked(
+        ["Срок, дн", "Ожидание, дн"],
+        "Сравни срок в часах и ожидание"
+    )
+    .is_err());
+}
+
+#[test]
+fn named_pair_declension_and_action_are_evidence_only() {
+    let cells = ["Начисления ₽|План ₽", "Удержание ₽|Итого ₽"];
+    for q in [
+        "Сравни начислили и удержали",
+        "Сверь сколько начислили и сколько удержали",
+    ] {
+        let goal = checked(cells, q).unwrap_or_else(|e| panic!("{q}: {e}"));
+        assert!(goal.approximate);
+        assert_eq!(goal.fields, Some([0, 0]));
+    }
+    let cases = [
+        (
+            ["Отгрузка шт|Запас шт", "Принято шт|Коррекция шт"],
+            "Сравни сколько отгрузили с тем сколько приняли",
+        ),
+        (
+            ["Возврат ₽", "Оплачено ₽"],
+            "Сравни сколько вернули и оплачено",
+        ),
+        (
+            ["Расход ₽", "Выплата ₽"],
+            "Сравни расходы и выплаты. В письмо разницы больше ста рублей",
+        ),
+        (
+            ["Цена ₽", "Тариф ₽"],
+            "Сравни цены с тарифами. В письмо разницы больше ста рублей",
+        ),
+    ];
+    for (pair, q) in cases {
+        assert!(checked_mode(pair, q, intent::Mode::Direct).is_err());
+        let goal = checked(pair, q).unwrap_or_else(|e| panic!("{q}: {e}"));
+        assert!(goal.approximate && goal.fields == Some([0, 0]));
+    }
+    for q in [
+        "Сравни начисления с возвратом",
+        "Сравни сколько начислят с тем сколько удержали",
+        "Сверь предполагаемые начисления с удержанием",
+        "Сверь начисления с удержанием по номеру отгрузки",
+    ] {
+        assert!(checked(cells, q).is_err());
     }
 }

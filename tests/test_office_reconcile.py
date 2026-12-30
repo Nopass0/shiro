@@ -279,3 +279,36 @@ def test_full_outer_join_without_row_loss():
     rows = book["Сверка"][1:] + book["Сверка 2"][1:]
     assert len(rows) == 2 * n and len({r[0] for r in rows}) == 2 * n
     assert data["totals"][2] == 100 * (sum(keys[n:]) - sum(keys[:n]))
+
+
+@pytest.mark.parametrize(
+    "label",
+    [
+        "м2",
+        "м²",
+        "кв. м",
+        "м^3",
+        "м ³",
+        "см²",
+        "см^2",
+        "км2",
+        "куб. см",
+        "м/с",
+        "мин/км",
+        "дм",
+        "мм",
+        "мин и ч",
+        "мин ₴",
+        "мин без учёта кг",
+    ],
+)
+def test_area_volume_and_mixed_measurements_are_never_length(label):
+    a = item(f"Код;Длина, {label}\nA;1\n")
+    b = item("Код;Длина, м\nA;1\n")
+    assert rejected(a, b, confirm=True)
+
+
+def test_workday_is_not_a_second_unit_of_payment():
+    a = item("Код;Плата за день, ₽\nA;50\n")
+    b = item("Код;Ставка, руб\nA;50\n")
+    assert view(a, b)["comparison"]["unit"] == "₽"

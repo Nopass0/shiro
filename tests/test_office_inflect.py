@@ -95,3 +95,34 @@ def test_development_control_at_all_orders():
     for values in report.values():
         assert not values["wrong_choice"] and values["refused_correctly"] == 400
     assert [r["matched"] for r in report.values()] == [100, 108, 120]
+
+
+def test_strict_frequent_endings_require_training_support_and_fresh_parity():
+    raw = Path("models/office-endings.bin").read_bytes()
+    result = json.loads(Path("reports/office-endings.json").read_bytes())
+    assert result["bytes"] == len(raw) == 39712 == 16 * result["records"]
+    assert max(raw) == 32 and min(raw) == 0
+    assert result["source_sha256"] == record()["source_sha256"]
+    assert result["model_sha256"] == record()["sha256"]
+    digest = hashlib.sha256(raw).hexdigest()
+    assert result["sha256"] == digest
+    assert digest in Path("models/licenses/Office-Inflect-CC-BY-SA-3.0.txt").read_text(
+        "utf8"
+    )
+    assert result["train_stems"] == 30720 and result["support"] == 30
+    assert result["weak"] == 6.5
+    for k, improved in [("dev", 373), ("test", 348)]:
+        rows = result[k]
+        base = rows["baseline"]
+        y = rows["accepted"]
+        assert (
+            rows["examples"]
+            == rows["rust_checked"]
+            == record()["splits"][k]["q8"]["examples"]
+        )
+        assert y["right"] == base["right"] + improved
+        assert y["false_real"] == base["false_real"] == 0
+        assert y["false_mismatch"] == base["false_mismatch"]
+    experiment = record("-agreement")["splits"]["test"]["q8"]
+    assert experiment["right"] > result["test"]["accepted"]["right"]
+    assert experiment["false_real"] > result["test"]["accepted"]["false_real"]

@@ -109,6 +109,11 @@ fn take_unit<'a>(words: &mut &'a [&'a str]) -> Option<&'static str> {
             "килограммах" | "kg" => "кг",
             "литрах" => "л",
             "часах" => "ч",
+            "метрах" => "м",
+            "сантиметрах" => "см",
+            "километрах" => "км",
+            "минутах" => "мин",
+            "днях" => "дн",
             _ => return None,
         })
     })?;
@@ -230,8 +235,7 @@ fn compatible(head: &str, word: &str, mode: Mode) -> Option<bool> {
     if protected(head) || protected(word) {
         return None;
     }
-    let logit = inflect::score(head, word).unwrap_or(f32::NEG_INFINITY);
-    if logit >= 7.0 {
+    if inflect::agrees(head, word) {
         return Some(true);
     }
     // Для перехода от названия к действию («зачислено» → «зачислили»)
@@ -245,9 +249,28 @@ fn compatible(head: &str, word: &str, mode: Mode) -> Option<bool> {
         .zip(word.chars())
         .take_while(|(a, b)| a == b)
         .count();
-    let endings = |s: &str| s.ends_with("но") || s.ends_with("то");
+    let participle = |s: &str| s.ends_with("но") || s.ends_with("то");
+    let nominal = |s: &str| {
+        [
+            "ние",
+            "ния",
+            "нию",
+            "нием",
+            "ний",
+            "ниями",
+            "ка",
+            "ки",
+            "ку",
+            "кой",
+        ]
+        .iter()
+        .any(|end| s.ends_with(end))
+    };
     let operation = |a: &str, b: &str| {
-        endings(a) && (b.ends_with("ли") || b.ends_with("ние") || b.ends_with("ния"))
+        (participle(a) && (b.ends_with("ли") || nominal(b)))
+            || (nominal(a) && b.ends_with("ли"))
+            || (matches!(a, "возврат" | "возврата" | "возвраты" | "возвратов")
+                && matches!(b, "вернули" | "возвращено"))
     };
     let action = operation(head, word) || operation(word, head);
     let related = (prefix >= 5
@@ -334,6 +357,8 @@ fn order_scope<'a>(mut s: &'a str, order: &mut bool) -> &'a str {
         "по коду заказа",
         "по кодам заказов",
         "по заказам",
+        "по каждому заказу",
+        "заказ за заказом",
         "для каждого заказа",
     ] {
         if let Some(body) = s
@@ -354,7 +379,22 @@ fn order_scope<'a>(mut s: &'a str, order: &mut bool) -> &'a str {
 }
 
 fn addressing(line: &str) -> Option<(&str, bool)> {
-    const ACTIONS: [&str; 15] = [
+    const ACTIONS: &[&str] = &[
+        "нужна сверка",
+        "сделай сопоставление",
+        "найди разницу между",
+        "покажи разницу между",
+        "рассчитай разницу между",
+        "нужно сопоставление",
+        "нужно сравнение",
+        "сделай сверку",
+        "сделай сравнение",
+        "проведи сверку",
+        "можно сверку",
+        "сверку",
+        "сверка",
+        "сравнение",
+        "сопоставление",
         "сверь",
         "сравни",
         "сопоставь",
@@ -533,8 +573,13 @@ pub(super) fn parse(
             Ok(())
         };
         for (at, word) in all.iter().enumerate() {
-            if matches!(*word, "и" | "с" | "со" | "против" | "а") {
+            if matches!(*word, "и" | "с" | "со" | "против" | "а" | "по") {
                 if let Some(pair) = pair(&sides, &all[..at], &all[at + 1..], mode)? {
+                    record(pair)?;
+                }
+            }
+            if *word == "по" && all[at + 1..].starts_with(&["сравнению", "с"]) {
+                if let Some(pair) = pair(&sides, &all[..at], &all[at + 3..], mode)? {
                     record(pair)?;
                 }
             }

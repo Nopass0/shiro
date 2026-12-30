@@ -88,7 +88,7 @@ def positive(rng, row):
     return None
 
 
-def split_data(table, seed, epochs=3):
+def split_data(table, seed, epochs=3, pieces=None):
     # Разбиение до модификаций. Различные основы в обучении и проверке.
     rng = random.Random(seed)
     rows = list(table)
@@ -135,6 +135,8 @@ def split_data(table, seed, epochs=3):
     valid = {s[0] for s in samples}
     samples.extend(n for n in negs if n[0] not in valid)
     rng.shuffle(samples)
+    if pieces is not None:
+        pieces.extend(s[0] for s in samples)
     xs = np.asarray([features(s[0]) for s in samples], dtype=np.int32)
     ys = np.asarray([s[1] for s in samples], dtype=np.float32)
     labels = np.asarray(
@@ -143,7 +145,7 @@ def split_data(table, seed, epochs=3):
     return torch.from_numpy(xs), torch.from_numpy(ys), torch.from_numpy(labels)
 
 
-def targeted(train, table, seed):
+def targeted(train, table, seed, agreement=False):
     # В деловой просьбе глагол «возместили» и в заголовке причастие
     # «возмещено» часто заменяют друг друга. Из всего словаря дополнительно
     # показываем такие формы, а также смену числа и падежа имён.
@@ -171,11 +173,39 @@ def targeted(train, table, seed):
         else:
             base = ends[0]
             options = rng.sample(ends, min(len(ends), 4))
+        if agreement:
+            # В таблицах обычны число и дополнение в родительном падеже
+            # («принято коробок»), в речи причастие и согласованное с ним
+            # дополнение («принятые коробки»). Расширяем только обучение.
+            options = options + [
+                e for e in ends if e.endswith(("ые", "ие", "ыми", "ими", "енные"))
+            ]
+            if pos == "NOUN":
+                origins = [
+                    e for e in ends if e in ("", "ов", "ев", "ей", "ий", "а", "ы", "и")
+                ]
+                for a in origins:
+                    for b in ends:
+                        if b not in ("ы", "и", "а", "я", "ами", "ями", "е", "у", "ю"):
+                            continue
+                        if piece := parts(stem + a, stem + b):
+                            extra.append(features(piece))
         for end in options:
             piece = parts(stem + base, stem + end)
             if piece:
                 extra.append(features(piece))
     a, b, c = train
+    if agreement:
+        # Если у одной пары окончаний есть допустимый разбор, не учим
+        # отвергать её же из-за автоматически подмешанной словоформы.
+        positive_ids = {tuple(e) for e in extra}
+        keep = np.array(
+            [
+                label == 1 or tuple(x.tolist()) not in positive_ids
+                for x, label in zip(a.numpy(), b.numpy(), strict=True)
+            ]
+        )
+        a, b, c = (t[keep] for t in train)
     return (
         torch.cat([a, torch.tensor(extra, dtype=a.dtype)]),
         torch.cat([b, torch.ones(len(extra))]),
@@ -277,6 +307,7 @@ def main():
     parser.add_argument("--epochs", type=int, default=14)
     parser.add_argument("--lr", type=float, default=0.012)
     parser.add_argument("--targeted", action="store_true")
+    parser.add_argument("--agreement", action="store_true")
     args = parser.parse_args()
     raw = args.source.read_bytes()
     if hashlib.sha256(raw).hexdigest() != DATA_SHA:
@@ -295,8 +326,10 @@ def main():
             ("test", 34560, 38400),
         ]
     }
+    if args.agreement and not args.targeted:
+        parser.error("--agreement требует --targeted")
     if args.targeted:
-        splits["train"] = targeted(splits["train"], table[:30720], SEED)
+        splits["train"] = targeted(splits["train"], table[:30720], SEED, args.agreement)
     model = Net()
     epoch, history = fit(model, splits["train"], splits["dev"], args.epochs, args.lr)
     quant, blob = model.quantize()
@@ -316,6 +349,8 @@ def main():
         "stems": {"train": 30720, "dev": 3840, "test": 3840},
         "splits": {},
     }
+    if args.agreement:
+        meta["agreement"] = True
     with torch.inference_mode():
         for key, s in splits.items():
             a, b = model(s[0]), model(s[0], quant)

@@ -50,7 +50,7 @@ fn safe(value: &str, limit: usize) -> bool {
     plain(value,limit) && !value.contains(['\t','\r','\n']) && !value.chars().any(|c|matches!(c,'\u{200b}'..='\u{200f}'|'\u{202a}'..='\u{202e}'|'\u{2066}'..='\u{2069}'|'\u{feff}'))
 }
 fn unit(name: &str) -> bool {
-    matches!(name, "" | "₽" | "$" | "€" | "шт" | "кг" | "л" | "ч")
+    name.is_empty() || condition::unit_word(name) == Some(name)
 }
 impl Metadata {
     fn valid(&self, source: &Snapshot, tab: usize) -> bool {

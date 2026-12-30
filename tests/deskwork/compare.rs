@@ -165,6 +165,23 @@ fn global_stop_during_read_cancels_the_pair() {
 fn sheet_pair_condition_strict_speech_and_keyboard_leave_ambiguous_requests_inactive() {
     use condition::Test::*;
     for (command, test, draft, limit, unit) in [
+        ("Рост больше двух метров", RiseGt, false, Some(200), "м"),
+        (
+            "В письмо рост больше 3,25 см",
+            RiseGt,
+            true,
+            Some(325),
+            "см",
+        ),
+        (
+            "Снижение свыше пяти километров",
+            DropGt,
+            false,
+            Some(500),
+            "км",
+        ),
+        ("Рост свыше семи минут", RiseGt, false, Some(700), "мин"),
+        ("Разницы от 7 дней", AbsGe, false, Some(700), "дн"),
         (
             "В черновик только разницы свыше ста рублей.",
             AbsGt,

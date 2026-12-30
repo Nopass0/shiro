@@ -174,3 +174,33 @@ def test_sampling_skips_unselected_rows_and_keeps_full_sorted_join():
             ]
             assert [r[0] for r in rows] == expected
             assert [r[0] for r in res["sample"]] == expected[:10]
+
+
+@pytest.mark.parametrize(
+    ("unit", "word", "other"),
+    [
+        ("м", "метров", "см"),
+        ("см", "сантиметра", "м"),
+        ("км", "километров", "м"),
+        ("мин", "минуты", "ч"),
+        ("дн", "дня", "мин"),
+    ],
+)
+def test_distance_and_time_keep_exact_unit_and_boundary(unit, word, other):
+    a = item(f"Номер;План {unit}\nI;1,00 {unit}\nII;3,00\nIII;4,05\n")
+    b = item(
+        [
+            ["Код", f"Факт ({word})"],
+            ["III", D("3.04")],
+            ["II", D("4.00")],
+            ["I", D("1.50")],
+        ]
+    )
+    res, rows = filtered(a, b, rule("abs_gt", 100, unit))
+    assert res["unit"] == unit and not res["unit_confirmed"]
+    assert [r[0] for r in rows] == ["III"]
+    assert not filter_request(a, b, rule("abs_gt", 100, other), confirm=True)["ok"]
+    mixed = item(f"Номер;План {unit}\nI;1,00 {other}\n")
+    assert not filter_request(mixed, b, rule("abs_gt", 100, unit), confirm=True)["ok"]
+    changed = item(f"Номер;План {other}\nI;1,00\n")
+    assert not filter_request(changed, b, rule("abs_gt", 100, unit), confirm=True)["ok"]

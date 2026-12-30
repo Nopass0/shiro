@@ -99,6 +99,9 @@ fn features(header: &str, unit: Option<&str>) -> Option<Features> {
                 ),
                 "л" => matches!(word, "л" | "литр" | "литра" | "литров"),
                 "ч" => word == "ч",
+                "м" | "см" | "км" | "мин" | "дн" => {
+                    super::condition::unit_word(word) == Some(unit)
+                }
                 _ => false,
             }
         {

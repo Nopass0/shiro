@@ -6,6 +6,7 @@ const HIDDEN: usize = 12;
 const IDS: usize = 12;
 const SIZE: usize = 16 + (HIDDEN * 2 + 1) * 4 + WIDTH * HIDDEN;
 const DATA: &[u8; SIZE] = include_bytes!("../../../../models/office-inflect.bin");
+const COMMON: &[u8; 2482 * 16] = include_bytes!("../../../../models/office-endings.bin");
 const _: () = assert!(WIDTH.is_power_of_two());
 
 struct Net<'a> {
@@ -56,7 +57,7 @@ fn h(s: &[&str]) -> usize {
     v
 }
 
-fn features(x: &str, y: &str) -> Option<[usize; IDS]> {
+fn parts<'a>(x: &'a str, y: &'a str) -> Option<(&'a str, &'a str, &'a str)> {
     // Вход только из русских строчных букв, каждая занимает два байта.
     if x.len().max(y.len()) > 160
         || !x
@@ -71,12 +72,17 @@ fn features(x: &str, y: &str) -> Option<[usize; IDS]> {
         return None;
     }
     let stem = &x[n - 4..n];
-    let last = &x[n - 2..n];
     let (a, b) = if x < y {
         (&x[n..], &y[n..])
     } else {
         (&y[n..], &x[n..])
     };
+    Some((stem, a, b))
+}
+
+fn features(x: &str, y: &str) -> Option<[usize; IDS]> {
+    let (stem, a, b) = parts(x, y)?;
+    let last = &stem[2..];
     let left = &a[a.len().saturating_sub(4)..];
     let right = &b[b.len().saturating_sub(4)..];
     let lengths = [
@@ -120,9 +126,59 @@ pub(super) fn score(x: &str, y: &str) -> Option<f32> {
     Some(score)
 }
 
+// Дополнительное подтверждение. По меньшей мере 30 различных именных
+// основ в обучении имеют именно эту пару окончаний и последние две буквы
+// общей части. Переходы кодируются без хеширования и без коллизий.
+fn supported(x: &str, y: &str) -> bool {
+    let Some((stem, a, b)) = parts(x, y) else {
+        return false;
+    };
+    let mut sample = [0u8; 16];
+    for (offset, term) in [(0, stem), (2, a), (9, b)] {
+        for (i, c) in term.chars().enumerate() {
+            sample[offset + i] = 1 + (c as u32 - 'а' as u32) as u8;
+        }
+    }
+    let (mut start, mut end) = (0, COMMON.len() / 16);
+    while start < end {
+        let mid = (start + end) / 2;
+        match COMMON[16 * mid..16 * mid + 16].cmp(&sample) {
+            std::cmp::Ordering::Less => start = mid + 1,
+            std::cmp::Ordering::Greater => end = mid,
+            std::cmp::Ordering::Equal => return true,
+        }
+    }
+    false
+}
+
+pub(super) fn agrees(x: &str, y: &str) -> bool {
+    score(x, y).is_some_and(|s| s >= 7. || (s >= 6.5 && supported(x, y)))
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn supported_noun_requires_both_kinds_of_evidence() {
+        let ordered = COMMON.chunks_exact(16).collect::<Vec<_>>();
+        assert!(ordered.windows(2).all(|r| r[0] < r[1]));
+        assert!(ordered
+            .iter()
+            .all(|r| r[0] > 0 && r[1] > 0 && r.iter().all(|b| *b <= 32)));
+        for (a, b) in [("мест", "места"), ("билетов", "билеты")] {
+            assert!((6.5..7.).contains(&score(a, b).unwrap()));
+            assert!(supported(a, b) && supported(b, a));
+            assert!(agrees(a, b) && agrees(b, a));
+        }
+        for (a, b) in [
+            ("дом", "доля"),
+            ("цена", "ценность"),
+            ("коды", "коду1"),
+            ("платеж", "платёж"),
+        ] {
+            assert!(!agrees(a, b));
+        }
+    }
     #[test]
     fn inflect_rejects_bad_data_and_foreign_or_numeric_words() {
         for n in [0, 4, 12, 15, SIZE - 1] {
