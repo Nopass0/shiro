@@ -430,6 +430,7 @@ impl Sheet {
                 self.status=status;
             }
             let can_save=self.vision.feedback(ui,plan,&mut self.status);
+            let mut preview=self.vision.next_step(plan);
             let differences=plan.diff_count();
             let v=&plan.view;
             ui.add_space(5.);
@@ -455,13 +456,26 @@ impl Sheet {
                 }
                 ui.label(text("В новую книгу войдут значения выбранного листа и отдельный лист сравнения. Оформление и формулы не переносятся. Существующие файлы останутся на месте.",13.,MUTE));
                 ui.horizontal_wrapped(|ui|{
-                    if ui.checkbox(&mut plan.only_differences,text("В письмо только расхождения",14.,INK)).changed(){self.status.clear();}
+                    if ui.checkbox(&mut plan.only_differences,text("В письмо только расхождения",14.,INK)).changed(){
+                        self.vision.revoke_preview();
+                        preview=vision::Next::Manual;
+                        self.status.clear();
+                    }
                     if plan.only_differences {
                         let n=differences;
                         let label=if n==0{"Нет числовых расхождений. Письма не будет.".into()}else{format!("Во вложении будет столбцов — {n}. Пропуски не включены.")};
                         ui.label(text(label,13.,if n==0{AMBER}else{MINT}));
                     }
                 });
+                match preview{
+                    vision::Next::Show(_) => {
+                        ui.label(text("После сохранения покажу черновик. Запись письма по отдельной кнопке.",13.,MINT));
+                    }
+                    vision::Next::Unknown => {
+                        ui.label(text("Не все итоги или подписи удалось подтвердить. Предпросмотра не будет.",13.,AMBER));
+                    }
+                    _ => ()
+                }
                 ui.horizontal_wrapped(|ui|{
                     save=ui.add_enabled_ui(can_save && !plan.selected.is_empty() && change.is_none(),|ui|primary(ui,"Сохранить новый XLSX")).inner;
                     ui.label(text(format!("Выбрано столбцов — {}",plan.selected.len()),13.,INK));

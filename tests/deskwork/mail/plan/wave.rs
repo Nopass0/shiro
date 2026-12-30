@@ -16,7 +16,12 @@ const SEED: u32 = 419956091;
 fn sample(index: usize) -> (Vec<i16>, Value) {
     let records: Value =
         serde_json::from_str(include_str!("../../../../reports/office-request-cl15.json")).unwrap();
-    let target = if index >= 5 {
+    let target = if index == 9 {
+        serde_json::from_str(include_str!(
+            "../../../../reports/office-conditional-cl15.json"
+        ))
+        .unwrap()
+    } else if index >= 5 {
         let rows: Value =
             serde_json::from_str(include_str!("../../../../reports/office-folder-cl15.json"))
                 .unwrap();
@@ -29,7 +34,9 @@ fn sample(index: usize) -> (Vec<i16>, Value) {
     let dir = std::env::current_dir()
         .unwrap()
         .join("bench/fixtures/office");
-    let file = if index >= 5 {
+    let file = if index == 9 {
+        dir.join("review-04.wav")
+    } else if index >= 5 {
         let number = [4u8, 5, 12, 15][index - 5];
         dir.join(format!("folder-{number:02}.wav"))
     } else {
@@ -379,3 +386,5 @@ fn office_streamed_clarification() {
 
 #[path = "catalog.rs"]
 mod catalog;
+#[path = "conditional.rs"]
+mod conditional;

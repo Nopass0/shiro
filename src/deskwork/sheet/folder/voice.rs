@@ -186,6 +186,7 @@ impl Dictation {
 }
 
 mod parse;
+pub(in crate::deskwork::sheet) use parse::optional_preview;
 use parse::suggestion;
 
 #[cfg(test)]

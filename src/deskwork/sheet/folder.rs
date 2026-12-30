@@ -5,6 +5,7 @@ use crate::theme::*;
 use egui::*;
 
 mod voice;
+pub(super) use voice::optional_preview;
 
 #[derive(Default)]
 pub(super) struct Panel {
@@ -153,9 +154,20 @@ impl Panel {
                     }
                     ui.label(text("Оставь поле пустым для ручного выбора столбцов.",13.,MUTE));
                 }
-                ui.label(text("Результат попадёт в новую папку только после нажатия «Сохранить новый XLSX». Исходник останется на месте.",13.,MUTE));
+                let clause = optional_preview(&self.query);
+                match &clause {
+                    Ok(Some(_)) => {
+                        ui.label(text("При числовой разнице покажу черновик после сохранения XLSX. Вложу только расхождения. Запись письма по отдельной кнопке.",13.,MINT));
+                    }
+                    Ok(None) => {
+                        ui.label(text("Результат попадёт в новую папку только после нажатия «Сохранить новый XLSX». Исходник останется на месте.",13.,MUTE));
+                    }
+                    Err(_) => {
+                        ui.label(text("Не разобрала условие. Пример — «Проверь доход. При разнице покажи черновик».",13.,AMBER));
+                    }
+                }
                 let button=if self.query.trim().is_empty(){"Открыть выбранный файл"}else{"Открыть и сверить по окну"};
-                if ui.add_enabled_ui(item.is_some() && !self.dictation.busy(),|ui|primary(ui,button)).inner {
+                if ui.add_enabled_ui(item.is_some() && !self.dictation.busy() && clause.is_ok(),|ui|primary(ui,button)).inner {
                     next=item.cloned().map(Action::Select);
                 }
             });

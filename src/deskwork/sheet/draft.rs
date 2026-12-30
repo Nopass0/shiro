@@ -52,6 +52,17 @@ fn line(c: &Column) -> String {
 }
 
 impl Report {
+    pub(super) fn after_save(&mut self, action: vision::Next) {
+        if let vision::Next::Show(expected) = action {
+            self.preview = expected > 0
+                && self.book.undo().is_some()
+                && self.book.destination().is_some()
+                && self.only_differences
+                && !self.details
+                && self.labels.len() == expected;
+        }
+    }
+
     pub(super) fn new(
         book: Published,
         view: &Overview,

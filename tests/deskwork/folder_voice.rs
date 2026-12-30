@@ -252,3 +252,57 @@ fn folder_voice_short_form_is_scoped_by_type_title_and_fields() {
     )
     .is_err());
 }
+
+#[test]
+fn folder_voice_recognizes_preview_but_no_storage_or_send() {
+    let names = ["Восток.csv", "Восток.eml", "Отчёт.xlsx"];
+    let expected = "Сверь доход. При разнице покажи черновик";
+    for task in [
+        "письмо восток проверь доход при разнице покажи черновик",
+        "выбери письмо восток и сверь доход если есть расхождения подготовь черновик",
+        "письмо восток пересчитай доход если итоги расходятся покажи черновик",
+    ] {
+        assert_eq!(
+            suggestion(task, names.into_iter()),
+            Ok((1, expected.into()))
+        );
+        assert_eq!(
+            parse::optional_preview(expected),
+            Ok(Some(vec!["доход".into()]))
+        );
+    }
+    for clause in [
+        "при разнице покажи",
+        "при разнице покажи черновик и напиши",
+        "если нет расхождений подготовь черновик",
+        "если есть расхождения отправь письмо",
+        "если есть расхождения сохрани черновик",
+        "при разнице покажи черновик без проверки",
+        "и без разницы покажи черновик",
+    ] {
+        assert!(suggestion(
+            &format!("письмо восток проверь доход {clause}"),
+            names.into_iter()
+        )
+        .is_err());
+    }
+    let (mut app, _dir) = armed();
+    packet(&mut app, 1, "voicing", "");
+    packet(
+        &mut app,
+        1,
+        "heard",
+        "таблица первый проверь доход при разнице покажи черновик",
+    );
+    let folder = &app.work.sheet.folder;
+    assert_eq!(folder.query, expected);
+    assert!(
+        app.work.sheet.preview.is_none()
+            && app.work.sheet.saved.is_none()
+            && app.work.sheet.job.is_none()
+    );
+    assert_eq!(
+        app.work.sheet.title_review(),
+        Some(json!(["Первый.csv", expected]))
+    );
+}

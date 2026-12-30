@@ -24,6 +24,9 @@ fn main() -> io::Result<()> {
         let old = parse(false);
         let updated = parse(true);
         let current = parse::suggestion(phrase, names.iter().copied());
+        if let Ok((_, query)) = &current {
+            assert!(parse::optional_preview(query).is_ok());
+        }
         assert!(current == old || current == updated);
         for proposal in [old, updated, current] {
             match proposal {

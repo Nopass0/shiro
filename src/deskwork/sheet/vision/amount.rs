@@ -34,7 +34,7 @@ fn digits(s: &str) -> bool {
 }
 
 /// Значение хранится в сотых долях единицы. До 13 целых разрядов.
-fn cents(input: &str) -> Option<i64> {
+pub(super) fn cents(input: &str) -> Option<i64> {
     let sign = if input.starts_with(['-', '−']) {
         -1
     } else {
@@ -62,7 +62,7 @@ fn cents(input: &str) -> Option<i64> {
     Some((amount + part) * sign)
 }
 
-fn unit(label: &str) -> Option<&str> {
+pub(super) fn unit(label: &str) -> Option<&str> {
     let label = label.trim_end().trim_end_matches('.');
     let signs = label
         .chars()

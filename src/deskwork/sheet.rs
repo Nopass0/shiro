@@ -608,6 +608,10 @@ impl Sheet {
             return;
         }
         self.folder.step(&action);
+        let next = match &action {
+            Action::Save(plan) => self.vision.next_step(plan),
+            _ => vision::Next::Manual,
+        };
         match &action {
             Action::Pick => self.collect_transfer(),
             Action::Save(plan) => {
@@ -662,7 +666,12 @@ impl Sheet {
         let run = thread::Builder::new()
             .name("shiro-table".into())
             .spawn(move || {
-                let ret = perform(&root, action, csv, &stop, &global);
+                let mut ret = perform(&root, action, csv, &stop, &global);
+                if let Ok(Outcome::Saved(report)) = &mut ret {
+                    if !stop.stopped() && !global.stopped() {
+                        report.after_save(next);
+                    }
+                }
                 repaint.request_repaint();
                 ret
             });

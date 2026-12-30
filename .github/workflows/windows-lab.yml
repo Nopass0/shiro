@@ -146,15 +146,19 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw 'Runtime dependencies unavailable' }
           & .\.venv\Scripts\python.exe -m pip install --only-binary=:all: --no-deps tokenizers==0.22.2
           if ($LASTEXITCODE -ne 0) { throw 'Local tokenizer missing' }
-          & .\.venv\Scripts\python.exe -B -m pytest -q tests/test_office_catalog.py
+          & .\.venv\Scripts\python.exe -B -m pytest -q tests/test_office_catalog.py tests/test_office_catalog_pairs.py tests/test_office_conditional.py
           if ($LASTEXITCODE -ne 0) { throw 'Catalog verification failed' }
           & .\.venv\Scripts\python.exe -B -m bench.office_catalog staging/office-catalog --prepare
           if ($LASTEXITCODE -ne 0) { throw 'Cannot create fictional folder samples' }
+          & .\.venv\Scripts\python.exe -B -m bench.office_conditional staging/office-conditional --prepare
+          if ($LASTEXITCODE -ne 0) { throw 'Cannot create synthetic conditional data' }
           & .\.venv\Scripts\python.exe -B -m scripts.get_audio
       - name: Check the folder input boundary, privacy and cancellation
         run: |
           cargo test --quiet --locked --bin shiro folder_voice -- --test-threads=1
           if ($LASTEXITCODE -ne 0) { throw 'Unexpected input or lost cancellation' }
+          cargo test --quiet --locked --bin shiro sheet_follow -- --test-threads=1
+          if ($LASTEXITCODE -ne 0) { throw 'Conditional preview mismatch' }
           cargo test --quiet --locked --bin shiro file_copy::sheet::folder:: -- --test-threads=1
           if ($LASTEXITCODE -ne 0) { throw 'Local file guard failed' }
           cargo test --quiet --locked --bin shiro deskwork::plan:: -- --test-threads=1
@@ -167,6 +171,23 @@ jobs:
           cargo test --quiet --locked --bin shiro office_streamed_folder -- --ignored --test-threads=1 --nocapture
           if ($LASTEXITCODE -ne 0) { throw 'Audio, approval or visual selection failed' }
           & .\.venv\Scripts\python.exe -B -m bench.office_catalog staging/office-catalog
+      - name: Replay a single recording with equal and unequal spreadsheet totals
+        env:
+          SHIRO_OFFICE_CONDITIONAL: '1'
+          SHIRO_OFFICE_VOICE: '1'
+          SHIRO_LAB_PLAYBACK: '1'
+        run: |
+          cargo test --quiet --locked --bin shiro office_conditional_review -- --ignored --test-threads=1 --nocapture
+          if ($LASTEXITCODE -ne 0) { throw 'Unexpected action or missing review' }
+          & .\.venv\Scripts\python.exe -B -m bench.office_conditional staging/office-conditional
+      - name: Keep both branches with their measured choices
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: office-conditional
+          path: staging/office-conditional/**
+          if-no-files-found: error
+          retention-days: 3
       - name: Keep only synthetic audio test results, frames and audited files
         if: always()
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f

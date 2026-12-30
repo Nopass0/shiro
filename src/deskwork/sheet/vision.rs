@@ -2,6 +2,8 @@
 //! Геометрия egui служит для проверки уже полученной точки перед отметкой.
 use super::*;
 mod amount;
+mod follow;
+pub(super) use follow::Next;
 mod correction;
 pub(super) use correction::Ticket;
 mod scroll;
@@ -380,6 +382,7 @@ fn frame(
 #[derive(Default)]
 pub(super) struct Selection {
     query: String,
+    review: follow::Review,
     guided: bool,
     correction: correction::Adapt,
     worker: Option<session::Reader>,
@@ -452,6 +455,15 @@ pub(super) enum Navigate {
 }
 
 impl Selection {
+    pub(super) fn next_step(&self, plan: &Check) -> Next {
+        if self.busy() {
+            return Next::Manual;
+        }
+        self.review.decide(plan)
+    }
+    pub(super) fn revoke_preview(&mut self) {
+        self.review = follow::Review::default();
+    }
     pub(super) fn take_transfer(&mut self, plan: &Check) -> Option<Ticket> {
         if self.busy() {
             return None;
@@ -479,6 +491,7 @@ impl Selection {
         let previous = plan.selected.clone();
         let allowed = self.correction.ui(ui, &self.query, plan, status);
         if plan.selected != previous {
+            self.revoke_preview();
             self.current_target = 0;
             self.highlight = Some(Instant::now());
             ui.ctx().request_repaint();
@@ -557,6 +570,7 @@ impl Selection {
         }
     }
     pub(super) fn manual(&mut self) {
+        self.revoke_preview();
         self.guided = false;
         self.stop.stop();
         self.request = None;
@@ -600,7 +614,10 @@ impl Selection {
                     .hint_text("Сверь заказы и сумму без объёма"),
             );
             let enter = input.lost_focus() && ui.input(|i| i.key_pressed(egui::Key::Enter));
-            if input.changed(){self.correction.invalidate();}
+            if input.changed(){
+                self.correction.invalidate();
+                self.revoke_preview();
+            }
             if busy {
                 if key(ui, "Отменить выбор", false) {
                     self.cancel();
@@ -656,7 +673,7 @@ impl Selection {
         }
         if request && !global.stopped() && plan.selected.is_empty() {
             self.correction.invalidate();
-            let (command, only_differences) = match split_scope(&self.query) {
+            let (command, only_differences) = match self.review.start(&self.query, plan) {
                 Ok(request) => request,
                 Err(msg) => return Some(msg.into()),
             };
@@ -709,6 +726,7 @@ impl Selection {
                     return None;
                 }
                 Ok(true) => {
+                    self.review.read(plan);
                     self.correction.observe(&self.query, plan);
                     self.highlight = Some(Instant::now());
                     ctx.request_repaint();
@@ -777,6 +795,7 @@ impl Selection {
                         Ok(ids) if !self.stop.stopped() && !global.stopped() => {
                             plan.selected = ids;
                             plan.only_differences |= current.only_differences;
+                            self.review.read(plan);
                             self.correction.observe(&self.query, plan);
                             self.highlight = Some(Instant::now());
                             ctx.request_repaint();
