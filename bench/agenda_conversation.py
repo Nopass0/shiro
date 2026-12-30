@@ -20,6 +20,7 @@ def main():
     p.add_argument("--base", type=Path, default=Path(".local/models"))
     p.add_argument("--speaker", choices=["denis", "dmitri", "natasha"], default="denis")
     p.add_argument("--online", action="store_true")
+    p.add_argument("--extended", action="store_true", help="Test two non-bank phrases")
     a = p.parse_args()
     a.out.mkdir(exist_ok=True, parents=True)
     a.piper.mkdir(exist_ok=True, parents=True)
@@ -35,6 +36,11 @@ def main():
         ],
         "next": [(0, "Сделай короче."), (3808, "Прочитай черновик.")],
     }
+    if a.extended:
+        sequences["next"] = [
+            (0, "Сожми до одной фразы."),
+            (4376, "Озвучь этот черновик."),
+        ]
     output = {}
     for tag, items in sequences.items():
         x = np.zeros(16000 * (15 if tag == "first" else 13), "<i2")

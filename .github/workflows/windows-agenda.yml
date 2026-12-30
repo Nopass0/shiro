@@ -1,6 +1,11 @@
 name: Shiro Windows agenda with speaker interruption
 on:
   workflow_dispatch:
+    inputs:
+      extended:
+        description: Use non-bank requests after interruption
+        type: boolean
+        default: false
 permissions:
   contents: read
 
@@ -49,7 +54,9 @@ jobs:
           python -B -m scripts.semantic
           if ($LASTEXITCODE -ne 0) { throw 'Semantic graph not exported' }
           Copy-Item models/voice_tint.npz .local/models/voice_tint.npz
-          python -B -u -m bench.agenda_conversation staging/agenda-input --online
+          $extra = @()
+          if ('${{ inputs.extended }}' -eq 'true') { $extra += '--extended' }
+          python -B -u -m bench.agenda_conversation staging/agenda-input --online @extra
           if ($LASTEXITCODE -ne 0) { throw 'Test voice, hash or speech dependencies failed' }
       - name: Use the normal ASR, UI, two workers, echo and playback
         env:
@@ -57,7 +64,7 @@ jobs:
           SHIRO_AGENDA_INPUT: staging/agenda-input
           SHIRO_AGENDA_OUTPUT: staging/agenda
         run: |
-          python -B -m pytest -q tests/test_agenda.py
+          python -B -m pytest -q tests/test_agenda.py tests/test_agenda_cues.py tests/test_draft_intent.py
           if ($LASTEXITCODE -ne 0) { throw 'Evidence checks failed' }
           cargo --config 'profile.test.package.shiro.opt-level=2' test --locked --bin shiro agenda_duplex_live -- --ignored --nocapture --test-threads=1
           if ($LASTEXITCODE -ne 0) { throw 'Conversation or timing checks failed' }

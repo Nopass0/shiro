@@ -109,7 +109,9 @@ def score(path):
                 if r["repeat"]
             ]
         ),
-        "runtime_us": [round(float(t), 1) for t in np.percentile(elapsed, [50, 95, 100])],
+        "runtime_us": [
+            round(float(t), 1) for t in np.percentile(elapsed, [50, 95, 100])
+        ],
     }
     return {
         "speaker": info["speaker"],
@@ -120,12 +122,18 @@ def score(path):
     }
 
 
-def field(p, base):
+def field(p, base, intent=None):
     from bench.agenda_spoken import Stream
     from bench.far_audio import SHA, dataset
     from bench.phrase_assets import fingerprint
 
     front = Stream(base)
+    if intent is not None:
+        from hashlib import sha256
+
+        from shira.draft_intent import Intent
+
+        front.decoder.draft_intent = Intent(intent)
     tags = Counter()
     orig = front.decoder.notify
 
@@ -149,6 +157,7 @@ def field(p, base):
             print(seen, tags, round(time.perf_counter() - started, 1), flush=True)
     return {
         "corpus": "Golos Farfield test",
+        **({"intent": sha256(intent.read_bytes()).hexdigest()} if intent else {}),
         "sha256": SHA,
         "assets": fingerprint(base),
         "utterances": seen,
@@ -164,10 +173,13 @@ def main():
     p.add_argument("paths", type=Path, nargs="*")
     p.add_argument("--golos", type=Path)
     p.add_argument("--base", type=Path)
+    p.add_argument(
+        "--intent", type=Path, help="Optional extra head for field audio only"
+    )
     a = p.parse_args()
     output = {}
     if a.golos:
-        output["real"] = field(a.golos, a.base)
+        output["real"] = field(a.golos, a.base, a.intent)
     if a.paths:
         output["synthetic"] = [score(folder / "index.json") for folder in a.paths]
         for r in output["synthetic"]:
