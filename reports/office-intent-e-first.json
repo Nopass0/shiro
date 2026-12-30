@@ -1,0 +1,187 @@
+{
+  "commit": "642c27399914a642d86a5e276e3a6d2d193ace76",
+  "inputs": {
+    "src/deskwork/sheet/compare/intent.rs": "f905bbb66625c2ddc6448013d9b5c7ce549670806efa4ce2eda13bc0783e0467",
+    "src/deskwork/sheet/compare/intent/phrasing.rs": "360d83ad9ccda10e20423e9880355a2c81a6ef2d79f3f1cca9c29cb95f418ff7",
+    "src/deskwork/sheet/compare/condition.rs": "ac281746b97e6c666cc7673dfd6c97e65e2fe45d649d00ff5e2c7d2654f7d306",
+    "src/deskwork/sheet/compare/memory.rs": "61b82a306e242edfcb043a2d960f1b2019821ff8a112b84aca36cb23c7f6d17d",
+    "src/deskwork/sheet/compare/roles.rs": "d3d4c7c063caa838b54c5213c5e93723693978c9722cdaadc0afea9cc4d408ec",
+    "src/deskwork/sheet/compare/word_order.rs": "f231453c660d9e143b3d7d8ca1e51117c06b165c387d3613ba8b88cd54818120",
+    "src/deskwork/sheet/compare/declension.rs": "8afdbda142ca721480498a036b976b30e852adb56c4be366b209f969e8d80697",
+    "src/deskwork/sheet/compare/inflect.rs": "36c170915a7f715cf416667a0f1dcbe6e3f651ae30769a8f1cef220fc82f8fb4",
+    "tests/deskwork/intent.rs": "1af953da8694c3c5867df0176b94e8d5334a2803948a7c3ec8173cfa6e57c415",
+    "bench/office_order_blind.py": "51df74b2a438563913c246fd5a99b6450684782f660d6850223b862e03218cd6",
+    "bench/office_intent_score.py": "173f049d899fa5bc7b60dcc22e9d670d4e542fc3f6a41a0a3cc5e1e1e54926bd",
+    "models/office-fields.bin": "d58305770a8d22189ac6c95f8a23b7050d9b92660fb20e8b7842e7c859b18eb1",
+    "models/office-inflect.bin": "bf6de7322df7e8dd02595d62adb39ec710bad44e1a23a4ae3c555e88d2b8624c",
+    "models/office-endings.bin": "f22fd51dc9e923e5a6744a95e3f3540ddee222087d92a5fa6ea0de77ea3896f1",
+    "models/office-declension.bin": "b40ff2ff054418bfd66c595797a71fc57ba8a22c1277c408023d04442f67ad04",
+    "models/office-short-roots.bin": "53356a359a2077df602e7b5a2180bccdc97df318c3c3e54eb7e5aee1b34c825c",
+    "models/office-order.bin": "ad41df13564f3504b704678f621ebfad8fae7e5c2f5ac1c2532d8a92df51b054"
+  },
+  "binary": "bdfceccaed3eeccbf2a29e980ca393279fe53b8273a75420dd8b99a92633a2d0",
+  "mode": "full",
+  "expected_sha256": "465ceecf6a9ae8ab9746df367217aa862c66f1b5df98678dbd91175dd45c10bd",
+  "dataset_sha256_lf": "465ceecf6a9ae8ab9746df367217aa862c66f1b5df98678dbd91175dd45c10bd",
+  "cases": 30,
+  "positive": 22,
+  "matched": 18,
+  "needed_refusal": 8,
+  "refused_correctly": 8,
+  "wrong_choice": 0,
+  "abstained_on_positive": 4,
+  "median_us": 134.5,
+  "max_us": 578,
+  "details": [
+    {
+      "id": 1,
+      "target": "12",
+      "answer": "12"
+    },
+    {
+      "id": 2,
+      "target": "21",
+      "answer": "21"
+    },
+    {
+      "id": 3,
+      "target": "11",
+      "answer": "11"
+    },
+    {
+      "id": 4,
+      "target": "22",
+      "answer": "-"
+    },
+    {
+      "id": 5,
+      "target": "22",
+      "answer": "-"
+    },
+    {
+      "id": 6,
+      "target": "22",
+      "answer": "22"
+    },
+    {
+      "id": 7,
+      "target": "21",
+      "answer": "21"
+    },
+    {
+      "id": 8,
+      "target": "11",
+      "answer": "11"
+    },
+    {
+      "id": 9,
+      "target": "12",
+      "answer": "12"
+    },
+    {
+      "id": 10,
+      "target": "21",
+      "answer": "21"
+    },
+    {
+      "id": 11,
+      "target": "12",
+      "answer": "12"
+    },
+    {
+      "id": 12,
+      "target": "12",
+      "answer": "12"
+    },
+    {
+      "id": 13,
+      "target": "11",
+      "answer": "11"
+    },
+    {
+      "id": 14,
+      "target": "22",
+      "answer": "22"
+    },
+    {
+      "id": 15,
+      "target": "12",
+      "answer": "12"
+    },
+    {
+      "id": 16,
+      "target": "21",
+      "answer": "-"
+    },
+    {
+      "id": 17,
+      "target": "21",
+      "answer": "-"
+    },
+    {
+      "id": 18,
+      "target": "12",
+      "answer": "12"
+    },
+    {
+      "id": 19,
+      "target": "11",
+      "answer": "11"
+    },
+    {
+      "id": 20,
+      "target": "21",
+      "answer": "21"
+    },
+    {
+      "id": 21,
+      "target": "22",
+      "answer": "22"
+    },
+    {
+      "id": 22,
+      "target": "11",
+      "answer": "11"
+    },
+    {
+      "id": 23,
+      "target": "-",
+      "answer": "-"
+    },
+    {
+      "id": 24,
+      "target": "-",
+      "answer": "-"
+    },
+    {
+      "id": 25,
+      "target": "-",
+      "answer": "-"
+    },
+    {
+      "id": 26,
+      "target": "-",
+      "answer": "-"
+    },
+    {
+      "id": 27,
+      "target": "-",
+      "answer": "-"
+    },
+    {
+      "id": 28,
+      "target": "-",
+      "answer": "-"
+    },
+    {
+      "id": 29,
+      "target": "-",
+      "answer": "-"
+    },
+    {
+      "id": 30,
+      "target": "-",
+      "answer": "-"
+    }
+  ]
+}
