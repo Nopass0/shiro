@@ -156,3 +156,67 @@ def test_primary_outcome_counts_cancelled_ticks():
     invalid["guard"][0, 1, 16, -1] = 16
     with pytest.raises(ValueError):
         jvm.verify(invalid[:2])
+
+
+def test_oracle_bound_matches_exhaustive_veto_with_held_actions():
+    from bench import motion_impulse_ceiling as study
+
+    rng = np.random.default_rng(9017)
+    for _ in range(20):
+        enabled = np.zeros((2, fit.N), bool)
+        enabled[:, [4, 6, 8, 9, 10, 11, 14, 17, 18, 19, 21, 22, 23, 30, 31]] = True
+        exposed = np.zeros_like(enabled)
+        exposed[0, [8, 9, 11, 14, 17]] = True
+        exposed[1, [8, 9, 17, 21]] = True
+        pred, truth, ground = rng.integers(0, 2, (3, *enabled.shape)).astype(bool)
+        actual = pred & truth
+        computed = study.ceiling(enabled, exposed, actual, pred, ground, truth)
+        n = int(exposed.sum())
+        gate = np.tile(enabled, (1 << n, 1, 1))
+        gate[:, exposed] = (np.arange(1 << n)[:, None] >> np.arange(n)) & 1
+        emit = fit.guard(gate, ground)
+        n_true = (emit & actual).sum((1, 2))
+        n_pred = (emit & pred).sum((1, 2))
+        target = 2 * n_true / (n_pred + truth.sum())
+        assert computed[0] == round(float(target.max()), 6)
+
+
+def test_oracle_handles_all_missed_and_no_eligible_ticks():
+    from bench import motion_impulse_ceiling as study
+
+    seen = np.zeros((3, fit.N), bool)
+    assert study.ceiling(seen, seen, seen, seen, ~seen, ~seen) == [0.0, 0, 0, 480]
+    assert study.ceiling(seen, seen, seen, seen, ~seen, seen) == [0.0, 0, 0, 0]
+
+
+def test_report_includes_first_failure_and_exact_oracle_comparison():
+    from pathlib import Path
+
+    from bench import motion_impulse_report as study
+
+    held = json.loads(study.REPORT.read_bytes())
+    bounds = json.loads(Path("reports/motion-impulse-ceiling.json").read_bytes())
+    assert held["lock"] == study.sha(study.LOCK)
+    assert bounds["report"] == study.sha(study.REPORT)
+    assert held["verified_guards"] == held["ticks"] * 5 * 4 * 2 == 908800
+    assert not held["passed"] and held["checks"] == {"static": False, "stable": True}
+    assert not held["results"]["10"]["static"]["checks"]["idle_jump"]
+    assert held["results"]["4"]["methods"]["impulse"]["cancelled"] == held["windows"]
+    for rate, item in held["results"].items():
+        method = item["methods"]["impulse"]
+        limit = bounds["stages"][rate]
+        counts = [
+            limit[k]
+            for k in (
+                "human",
+                "scheduled",
+                "observed",
+                "signed_turn",
+                "forward_turn",
+                "jump_requested",
+            )
+        ]
+        assert counts == sorted(counts, reverse=True)
+        for support in study.SUPPORT:
+            assert limit[support][0] + 1e-5 >= method[support]["triple"][0]
+            assert limit[support][1] <= limit["jump_requested"]

@@ -1,0 +1,106 @@
+{
+  "scope": "Post-hoc oracle. Outcome labels condition optimal suppression of existing Pulse jump requests only. No inference use or model selection. Earlier rejected actions, camera, other keys and all time guards remain as in replay.",
+  "report": "07a84494414dbc092da1d8727f28b6758310135d5c81f812f3725d01b719d0ac",
+  "stages": {
+    "20": {
+      "human": 451,
+      "scheduled": 451,
+      "observed": 451,
+      "signed_turn": 296,
+      "forward_turn": 256,
+      "jump_requested": 164,
+      "static": [
+        0.315678,
+        149,
+        493,
+        451
+      ],
+      "stable": [
+        0.195652,
+        72,
+        285,
+        451
+      ]
+    },
+    "10": {
+      "human": 451,
+      "scheduled": 236,
+      "observed": 236,
+      "signed_turn": 157,
+      "forward_turn": 135,
+      "jump_requested": 96,
+      "static": [
+        0.196,
+        49,
+        49,
+        451
+      ],
+      "stable": [
+        0.030568,
+        7,
+        7,
+        451
+      ]
+    },
+    "5": {
+      "human": 451,
+      "scheduled": 119,
+      "observed": 119,
+      "signed_turn": 63,
+      "forward_turn": 52,
+      "jump_requested": 34,
+      "static": [
+        0.097046,
+        23,
+        23,
+        451
+      ],
+      "stable": [
+        0.017582,
+        4,
+        4,
+        451
+      ]
+    },
+    "mixed": {
+      "human": 451,
+      "scheduled": 239,
+      "observed": 239,
+      "signed_turn": 144,
+      "forward_turn": 122,
+      "jump_requested": 87,
+      "static": [
+        0.262042,
+        68,
+        68,
+        451
+      ],
+      "stable": [
+        0.02193,
+        5,
+        5,
+        451
+      ]
+    },
+    "4": {
+      "human": 451,
+      "scheduled": 90,
+      "observed": 3,
+      "signed_turn": 0,
+      "forward_turn": 0,
+      "jump_requested": 0,
+      "static": [
+        0.0,
+        0,
+        0,
+        451
+      ],
+      "stable": [
+        0.0,
+        0,
+        0,
+        451
+      ]
+    }
+  }
+}
