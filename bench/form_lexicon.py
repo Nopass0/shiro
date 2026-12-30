@@ -16,7 +16,7 @@ from collections import Counter
 from pathlib import Path
 
 
-def build(dest, vocab):
+def build(dest, vocab, fields_only=False):
     import pymorphy3
 
     t = time.monotonic()
@@ -43,9 +43,9 @@ def build(dest, vocab):
     for word, key in data.words.iteritems():
         if key in tags and valid.fullmatch(word):
             words[tags[key]].add(word)
-    token = json.loads(vocab.read_text())["model"]["vocab"]
+    token = json.loads(vocab.read_text(encoding="utf-8"))["model"]["vocab"]
     rows = []
-    for i, ls in enumerate(words):
+    for i, ls in enumerate(words[:2] if fields_only else words):
         types = Counter()
         for word in sorted(ls):
             normalized = word.replace("ё", "е")
@@ -69,5 +69,6 @@ if __name__ == "__main__":
         "--output", type=Path, default=Path("runs/relay/dictation/lexicon.tsv")
     )
     p.add_argument("--vocab", type=Path, default=Path(".local/models/ru_tokens.json"))
+    p.add_argument("--fields-only", action="store_true")
     a = p.parse_args()
-    build(a.output, a.vocab)
+    build(a.output, a.vocab, a.fields_only)
