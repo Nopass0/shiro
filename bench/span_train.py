@@ -262,6 +262,8 @@ def fit(args):
                     flush=True,
                 )
         save_file(net.state_dict(), str(out / "last.safetensors"))
+        if args.save_each:
+            save_file(net.state_dict(), str(out / f"epoch-{epoch + 1}.safetensors"))
         scores = measure(net, inputs, dev)
         row = {
             "epoch": epoch + 1,
@@ -301,4 +303,5 @@ if __name__ == "__main__":
     p.add_argument("--optim", choices=("adam", "shira", "packed"), default="shira")
     p.add_argument("--resume", type=Path)
     p.add_argument("--online", action="store_true")
+    p.add_argument("--save-each", action="store_true")
     fit(p.parse_args())
