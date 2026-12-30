@@ -327,7 +327,11 @@ fn conversation_live() {
         .map(PathBuf::from)
         .unwrap_or_else(|| std::env::current_dir().unwrap());
     let case = std::env::var("SHIRO_MIC_DEMO").unwrap();
-    assert!(matches!(case.as_str(), "caption" | "interrupt"));
+    let guide = matches!(
+        case.as_str(),
+        "cliphelp" | "freezehelp" | "inboxhelp" | "lockhelp" | "deskhelp"
+    );
+    assert!(guide || matches!(case.as_str(), "caption" | "interrupt"));
     let dest = std::env::var_os("SHIRO_CHAT_OUTPUT")
         .map(PathBuf::from)
         .unwrap_or_else(|| Path::new("runs/race-audio").join(&case));
@@ -406,7 +410,9 @@ fn conversation_live() {
         requests = requests.max(users);
         if st.lines.len() - users > answered {
             answered = st.lines.len() - users;
-            results.push(json!({"ms":t,"stats":st.result["stats"],"route":st.result["route"],"status":st.result["status"]}));
+            results.push(json!({"ms":t,"stats":st.result["stats"],"route":st.result["route"],
+                "status":st.result["status"],"source":st.result["source"],"evidence":st.result["evidence"],
+                "voice_text":st.result["voice_text"]}));
         }
         assert_ne!(st.result["status"], "confirm");
         if t >= next {
@@ -432,6 +438,22 @@ fn conversation_live() {
         screenshots(&ctx, frames, &dest);
     }
     assert!(warning.is_empty(), "{warning}");
+    if guide {
+        let key = match case.as_str() {
+            "lockhelp" => "help.lock",
+            "deskhelp" => "help.switchdesk",
+            "cliphelp" => "help.history",
+            "freezehelp" => "help.freeze",
+            _ => "help.mailattach",
+        };
+        assert_eq!(results.len(), 1);
+        assert_eq!(results[0]["source"], "guide");
+        assert_eq!(results[0]["route"], "chat");
+        assert_eq!(results[0]["evidence"], key);
+        if case == "inboxhelp" {
+            assert!(results[0]["voice_text"].is_string());
+        }
+    }
     assert!(requests >= if case == "interrupt" { 2 } else { 1 });
     assert!(answered >= 1);
     assert!(callbacks["last_audio_ms"].is_number());

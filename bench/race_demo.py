@@ -14,6 +14,11 @@ from bench.race_speech import speaker, synth
 from bench.room import onset
 
 CHAT = {
+    "lockhelp": [(544, "Я отхожу от ноутбука, как заблокировать экран?")],
+    "deskhelp": [(544, "Какие кнопки переключают рабочие столы?")],
+    "cliphelp": [(544, "Как посмотреть историю буфера обмена?")],
+    "freezehelp": [(544, "Как закрепить верхнюю строку в экселе?")],
+    "inboxhelp": [(544, "Как в почте гугла найти письма с вложениями?")],
     "caption": [(544, "Как написать короткое поздравление для лучшего друга?")],
     "interrupt": [
         (544, "Расскажи мне забавную историю про двух котят и клубок."),
@@ -100,7 +105,9 @@ if __name__ == "__main__":
     p.add_argument("--dest", type=Path, default=Path("runs/race-audio"))
     p.add_argument("--online", action="store_true")
     p.add_argument(
-        "--chat", action="store_true", help="Only prepare the two free chat probes"
+        "--chat",
+        action="store_true",
+        help="Only prepare free chat and offline support questions",
     )
     p.add_argument("--speaker")
     p.add_argument("--rate", type=float, default=1.0)
