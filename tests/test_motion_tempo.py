@@ -85,3 +85,71 @@ def test_blob_is_bounded_and_rejects_bad_dimensions():
     q = tempo.predict(x, blob)
     assert np.all(np.isfinite(q)) and np.all((q >= 0) & (q <= 1))
     np.testing.assert_allclose(q[:10], tempo.predict(x[:10], blob), atol=2e-6)
+
+
+def test_no_forward_gets_maximum_penalty_even_for_zero_target():
+    from bench import motion_tempo_audit as audit
+
+    z = {"run": np.array([0, 0, 0, 1]), "forward": np.array([0, 0, 1, 2])}
+    np.testing.assert_allclose(audit.loss(z, [0, 1, 0, 0.3]), [1, 1, 0, 0.2])
+
+
+def test_closed_loop_keeps_failed_searches_and_checks_new_scenes():
+    from bench import motion_tempo_audit as audit
+
+    t = audit.t
+    assert t.protocol() == json.loads(t.FROZEN.read_bytes())
+    assert audit.protocol() == json.loads(audit.LOCK.read_bytes())
+    old, control = audit.SEEDS
+    assert max(old) + 479 < min(control)
+    for attempt, (file, n_empty) in enumerate(((audit.REPLAY, 3), (audit.CONFIRM, 1))):
+        r = json.loads(file.read_bytes())
+        assert r["confirmation"] is bool(attempt)
+        assert r["lock"] == t.pairs.sha(audit.LOCK)
+        assert (r["count"], r["total_runs"], r["forward_recorded"]) == (
+            479,
+            3150,
+            32016,
+        )
+        assert r["passed"] and all(r["gates"].values())
+        assert r["paired_results"]["no_forward_in_every_profile"] == n_empty
+        for method in r["methods"].values():
+            assert method["n"] == 479
+            assert method["failed"] >= method["without_forward"] >= n_empty
+            assert method["proposed"] == method["run"] + method["modified"]
+            assert method["clean"]
+            w = method["without_weight"] / r["forward_recorded"]
+            assert method["future_share_mae"] == pytest.approx(
+                method["conditional_mae"] * (1 - w) + w, abs=1.1e-7
+            )
+        assert r["vs_fraction"]["last_state"][0] > 0
+        assert r["vs_fraction"]["network"][0] < 0 < r["vs_fraction"]["network"][1]
+        assert r["force_low"]["fraction"]["done"] < r["force_low"]["off"]["done"]
+        assert not r["guards"]["hidden"]["tags"]
+        assert all(r["guards"][k]["proper_stop"] for k in ("freeze", "black"))
+
+
+def test_windows_lesson_prevents_stale_transfer_and_matches_portable():
+    from pathlib import Path
+
+    r = json.loads(Path("reports/motion-tempo-win32.json").read_bytes())
+    native, portable = r["native"], r["portable"]
+    assert portable["two_builds_match"]
+    assert len([k for k in native["files"] if k.endswith(".png")]) == 19
+    for key in ("tempo", "standard"):
+        assert native[key]["trials"] == portable[key]["trials"]
+    for build in native, portable:
+        x = build["tempo"]
+        assert x["focus_loss_cancelled"] and x["disabled_at_5hz"] and x["forgotten"]
+        assert (
+            x["target_map"] != x["support_map"]
+            and x["sprint"] * 2 == x["walked"] == 160
+        )
+        personalized, reset = x["trials"]
+        assert personalized["personalized"] and not reset["personalized"]
+        assert personalized["modified"] > 0 == reset["modified"]
+        assert abs(personalized["sprint"] / personalized["walked"] - 0.5) < 0.03
+        assert reset["sprint"] / reset["walked"] > 0.9
+        for attempt in x["trials"]:
+            assert attempt["goals"] == 3 and attempt["joint"] > 0
+            assert attempt["wrong"] == attempt["stale"] == 0

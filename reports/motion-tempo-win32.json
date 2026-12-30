@@ -1,0 +1,433 @@
+{
+  "workflow": "https://github.com/Nopass0/shiro/actions/runs/52809004236/job/163465605245",
+  "artifact": 18264847182,
+  "artifact_sha256": "dc77c46fda25aacde12700472ed8ac839f316c190253d27ff6f792d7191bba54",
+  "native": {
+    "runner": {
+      "commit": "426fb854ace8d470c6416e3fa5d6c8807861b25b",
+      "rust": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+      "target": "x86_64-pc-windows-msvc",
+      "cpu": "AMD EPYC 9V74 80-Core Processor                ",
+      "logical_processors": 4,
+      "os": "Microsoft Windows Server 2025 Datacenter",
+      "version": "10.0.26100",
+      "arch": "64-bit"
+    },
+    "tempo": {
+      "mode": "Local lesson. Messages sent to own HWND only.",
+      "scheduler": "waitable_high",
+      "ticks": 160,
+      "walked": 160,
+      "sprint": 80,
+      "support_map": 16006,
+      "target_map": 16007,
+      "focus_loss_cancelled": true,
+      "disabled_at_5hz": true,
+      "forgotten": true,
+      "wall_ms": 13829.644,
+      "cpu_ms": 2968.75,
+      "step_paint_ms": {
+        "n": 275,
+        "p50": 2.3879,
+        "p95": 4.9948,
+        "max": 18.8725,
+        "gt50": 0
+      },
+      "decision_ms": {
+        "n": 98,
+        "p50": 0.1108,
+        "p95": 0.185,
+        "max": 1.9312,
+        "gt50": 0
+      },
+      "between_steps_ms": {
+        "n": 274,
+        "p50": 49.9746,
+        "p95": 50.4467,
+        "max": 66.0354,
+        "gt50": 128
+      },
+      "trials": [
+        {
+          "personalized": true,
+          "ticks": 50,
+          "goals": 3,
+          "wrong": 0,
+          "stale": 0,
+          "joint": 2,
+          "walked": 27,
+          "sprint": 14,
+          "modified": 10,
+          "starts": 4
+        },
+        {
+          "personalized": false,
+          "ticks": 48,
+          "goals": 3,
+          "wrong": 0,
+          "stale": 0,
+          "joint": 2,
+          "walked": 23,
+          "sprint": 22,
+          "modified": 0,
+          "starts": 3
+        }
+      ]
+    },
+    "standard": {
+      "simulation": "Shiro Chase / own window and private DIB",
+      "seed": 16006,
+      "scheduler": "waitable_high",
+      "input": "messages posted to own HWND",
+      "idle": {
+        "timer_polls": 0,
+        "wall_ms": 1507.069,
+        "cpu_ms": 15.625
+      },
+      "active": {
+        "timer_polls": 335,
+        "wall_ms": 16798.042,
+        "cpu_ms": 3546.875
+      },
+      "ms": {
+        "step_and_dib": {
+          "n": 335,
+          "p50": 3.183,
+          "p95": 3.5655,
+          "max": 6.3019,
+          "gt50": 0
+        },
+        "fresh_decision": {
+          "n": 171,
+          "p50": 0.1073,
+          "p95": 0.1399,
+          "max": 1.9564,
+          "gt50": 0
+        },
+        "between_steps": {
+          "n": 331,
+          "p50": 49.9806,
+          "p95": 50.3311,
+          "max": 50.7217,
+          "gt50": 157
+        },
+        "absolute_deviation_from_50ms": {
+          "n": 331,
+          "p50": 0.2153,
+          "p95": 0.4286,
+          "max": 0.7217,
+          "gt50": 0
+        }
+      },
+      "trials": [
+        {
+          "phase": 1,
+          "scene": 0,
+          "rate": "Mixed",
+          "state": "Done",
+          "ticks": 123,
+          "goals": 3,
+          "marks": 3,
+          "wrong": 0,
+          "selected_wrong": 0,
+          "joint": 3,
+          "fresh": 63,
+          "stale": 0,
+          "drops": 0,
+          "switch": 27,
+          "freeze_last": 0,
+          "mapper": true,
+          "gain": 0.899
+        },
+        {
+          "phase": 2,
+          "scene": 5,
+          "rate": "Drop",
+          "state": "Done",
+          "ticks": 102,
+          "goals": 3,
+          "marks": 3,
+          "wrong": 0,
+          "selected_wrong": 0,
+          "joint": 3,
+          "fresh": 53,
+          "stale": 0,
+          "drops": 49,
+          "switch": 0,
+          "freeze_last": 0,
+          "mapper": true,
+          "gain": 1.228
+        },
+        {
+          "phase": 3,
+          "scene": 5,
+          "rate": "Drop",
+          "state": "Interrupted",
+          "ticks": 30,
+          "goals": 0,
+          "marks": 0,
+          "wrong": 0,
+          "selected_wrong": 0,
+          "joint": 0,
+          "fresh": 14,
+          "stale": 0,
+          "drops": 13,
+          "switch": 0,
+          "freeze_last": 26,
+          "mapper": true,
+          "gain": 1.305
+        },
+        {
+          "phase": 4,
+          "scene": 6,
+          "rate": "Drop",
+          "state": "Active",
+          "ticks": 80,
+          "goals": 0,
+          "marks": 0,
+          "wrong": 0,
+          "selected_wrong": 0,
+          "joint": 0,
+          "fresh": 41,
+          "stale": 0,
+          "drops": 39,
+          "switch": 0,
+          "freeze_last": 0,
+          "mapper": true,
+          "gain": 0.999
+        }
+      ]
+    },
+    "files": {
+      "absent.png": "f3bc6ec6d24462128ea3d9f609fb3c0a4c952eab9feed078d6b86c9773edb032",
+      "before.png": "34d886d9bb8bd31810842d627376fc7a47ced341a93249dea269c522dbee32bc",
+      "finish.png": "9b28fa652843717dcce82fbee41ac68413dc701b4dad5c9000004403e22be8f2",
+      "hit.png": "a9d9c127d5e4eb3777a999c4c03c472613d1d953d6e1c811cda387ef7fb842b8",
+      "jump.png": "05b534ca0bb6ea6eb77bbe0d645f06b1861e013e749718bf6bd0bd9fd55e44f7",
+      "moving.png": "3ae109d12b9783cfcac5d7dc72110532a6e2be88d76a557522437b5adf04080c",
+      "ready.png": "b088c12f0ff92e4f1ad51a2479417639adc9de16f8ee108cd22445f27421417b",
+      "redirect.png": "8ab2e00f505a23a17877e3437bd0beeba86101e6a4e528388573f71a9501b3cf",
+      "runner.json": "9b78c14754ac8ff0ba939496dd129956ffe57305f813b6ecb08e03e974270550",
+      "shift.png": "2eb4a6020576cf52f0f69db6f9ac0028ea1dbba7b900edcc5e740502859bb7f4",
+      "stop.png": "42a508931eb88fffded390d91b8031d22e66f70045cdc2731f5cb4ca313c971b",
+      "summary.json": "a0c990f07492ceda858e5759793acc895a166fcca550f4bc744bc811338d3b82",
+      "tempo-before.png": "b088c12f0ff92e4f1ad51a2479417639adc9de16f8ee108cd22445f27421417b",
+      "tempo-cancelled.png": "55c5724a84039005c3577cdb8dea67b3f8f82dc8172da90a4308b67da3da3ca8",
+      "tempo-finished.png": "b03fead4a87b07d92024b7d2126b4097eaa44e20d5d345e7a77d2d930e6effa9",
+      "tempo-forgotten.png": "4e1280517d1a3278e3bc33534c86bcaa1d445000b3e1a7c98a7f374435fb50e1",
+      "tempo-jump.png": "d4b46369b2d9d927ed64074c6789cf70fc3f818a40afdecf5fa0d72a34ab94b2",
+      "tempo-ready.png": "1ed480b10a2da527b3fc64b17ad7c59aacb176f79580beffa848a8eb679d1a67",
+      "tempo-run.png": "b63a4baaf0d8097f953d09499e4cf0946951c66786fe4ea8cdfad220944acaff",
+      "tempo-slow.png": "ed3b68dc93ebaab56a722ea58775fa8cb64a9aca0e2595b465bfcb028d044415",
+      "tempo-walk.png": "ea69da4da13045f9f58a5af1f748ca045b1c4184f913ee62614b0158c4f63457",
+      "tempo.json": "1cb8f7f152d85916a543999175f8556f5d76895f45ef5791717467598f0f2cce"
+    }
+  },
+  "portable": {
+    "host": "Linux under load, Wine 12.0-rc2, x86_64-pc-windows-gnullvm",
+    "compiler": "rustc 1.101.0 (4fe83d837 2026-12-22)",
+    "archive": "Shiro-Chase-1.1-Windows-x64.zip",
+    "package_sha256": "196ff09b9af645393ce31c7cfe784e453e5c9651cde802ebe69b341bc6424794",
+    "bytes": 419860,
+    "program_sha256": "0e59d1905f3e8a76daeeecba522c1b93f7b165d6378446392f43886da19dd429",
+    "two_builds_match": true,
+    "tempo": {
+      "mode": "Local lesson. Messages sent to own HWND only.",
+      "scheduler": "waitable_high",
+      "ticks": 160,
+      "walked": 160,
+      "sprint": 80,
+      "support_map": 16006,
+      "target_map": 16007,
+      "focus_loss_cancelled": true,
+      "disabled_at_5hz": true,
+      "forgotten": true,
+      "wall_ms": 17214.638,
+      "cpu_ms": 7980.0,
+      "step_paint_ms": {
+        "n": 275,
+        "p50": 13.0167,
+        "p95": 73.2985,
+        "max": 448.2147,
+        "gt50": 26
+      },
+      "decision_ms": {
+        "n": 98,
+        "p50": 0.2084,
+        "p95": 4.697599,
+        "max": 8.615599,
+        "gt50": 0
+      },
+      "between_steps_ms": {
+        "n": 274,
+        "p50": 50.0751,
+        "p95": 107.4918,
+        "max": 602.3718,
+        "gt50": 146
+      },
+      "trials": [
+        {
+          "personalized": true,
+          "ticks": 50,
+          "goals": 3,
+          "wrong": 0,
+          "stale": 0,
+          "joint": 2,
+          "walked": 27,
+          "sprint": 14,
+          "modified": 10,
+          "starts": 4
+        },
+        {
+          "personalized": false,
+          "ticks": 48,
+          "goals": 3,
+          "wrong": 0,
+          "stale": 0,
+          "joint": 2,
+          "walked": 23,
+          "sprint": 22,
+          "modified": 0,
+          "starts": 3
+        }
+      ]
+    },
+    "standard": {
+      "simulation": "Shiro Chase / own window and private DIB",
+      "seed": 16006,
+      "scheduler": "waitable_high",
+      "input": "messages posted to own HWND",
+      "idle": {
+        "timer_polls": 0,
+        "wall_ms": 1535.103,
+        "cpu_ms": 30.0
+      },
+      "active": {
+        "timer_polls": 335,
+        "wall_ms": 20774.87,
+        "cpu_ms": 10220.0
+      },
+      "ms": {
+        "step_and_dib": {
+          "n": 335,
+          "p50": 14.8729,
+          "p95": 65.1824,
+          "max": 699.4806,
+          "gt50": 24
+        },
+        "fresh_decision": {
+          "n": 171,
+          "p50": 0.1798,
+          "p95": 1.7333,
+          "max": 12.1825,
+          "gt50": 0
+        },
+        "between_steps": {
+          "n": 331,
+          "p50": 50.0655,
+          "p95": 87.5688,
+          "max": 750.892,
+          "gt50": 177
+        },
+        "absolute_deviation_from_50ms": {
+          "n": 331,
+          "p50": 0.5677,
+          "p95": 37.5688,
+          "max": 700.892,
+          "gt50": 12
+        }
+      },
+      "trials": [
+        {
+          "phase": 1,
+          "scene": 0,
+          "rate": "Mixed",
+          "state": "Done",
+          "ticks": 123,
+          "goals": 3,
+          "marks": 3,
+          "wrong": 0,
+          "selected_wrong": 0,
+          "joint": 3,
+          "fresh": 63,
+          "stale": 0,
+          "drops": 0,
+          "switch": 27,
+          "freeze_last": 0,
+          "mapper": true,
+          "gain": 0.899
+        },
+        {
+          "phase": 2,
+          "scene": 5,
+          "rate": "Drop",
+          "state": "Done",
+          "ticks": 102,
+          "goals": 3,
+          "marks": 3,
+          "wrong": 0,
+          "selected_wrong": 0,
+          "joint": 3,
+          "fresh": 53,
+          "stale": 0,
+          "drops": 49,
+          "switch": 0,
+          "freeze_last": 0,
+          "mapper": true,
+          "gain": 1.228
+        },
+        {
+          "phase": 3,
+          "scene": 5,
+          "rate": "Drop",
+          "state": "Interrupted",
+          "ticks": 30,
+          "goals": 0,
+          "marks": 0,
+          "wrong": 0,
+          "selected_wrong": 0,
+          "joint": 0,
+          "fresh": 14,
+          "stale": 0,
+          "drops": 13,
+          "switch": 0,
+          "freeze_last": 26,
+          "mapper": true,
+          "gain": 1.305
+        },
+        {
+          "phase": 4,
+          "scene": 6,
+          "rate": "Drop",
+          "state": "Active",
+          "ticks": 80,
+          "goals": 0,
+          "marks": 0,
+          "wrong": 0,
+          "selected_wrong": 0,
+          "joint": 0,
+          "fresh": 41,
+          "stale": 0,
+          "drops": 39,
+          "switch": 0,
+          "freeze_last": 0,
+          "mapper": true,
+          "gain": 0.999
+        }
+      ]
+    }
+  },
+  "reel": {
+    "simulation": "Deterministic demonstration in a separate reel build, replayed at simulation rate. Scripted lesson, autonomous trials. Not wall time.",
+    "video_sha256": "2703dd5835b82d14e7e809ed8a36901bba1657f376a75e1d08411b5f99d7f2d6",
+    "frames": {
+      "codec_name": "h264",
+      "width": 1280,
+      "height": 824,
+      "pix_fmt": "yuv420p",
+      "r_frame_rate": "20/1",
+      "duration": "21.000000",
+      "nb_frames": "420"
+    }
+  }
+}
