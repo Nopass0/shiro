@@ -1,0 +1,87 @@
+{
+  "run": "52808899137",
+  "job": "163465251809",
+  "commit": "0fd9702",
+  "artifact": "18265326758",
+  "sha256": "56b19acb629e19832234db4adc9e78d211b652a5e95f440c9c6640643303def6",
+  "notes": "Windows Server 2025. Учебные копии, cl15 в реальном времени передаётся в T-One вместо микрофона. Файлы и подтверждения выбирает драйвер, сопоставление полей выполняет модель. Повторная проверка метаданных и каждого значения в Linux прошла.",
+  "seed": 780675693,
+  "weights": "8210256cd4f43d07eea9c3b1fb9aab94ed6dbe624e4ec2762556c413fd60b1b5",
+  "columns": [
+    [
+      1,
+      2
+    ],
+    [
+      1,
+      0
+    ]
+  ],
+  "source": "Учебный синтез cl15. Штатный поток T-One, без аудиоустройства.",
+  "transport": "Win32 WM_PRINTCLIENT",
+  "frames": 17,
+  "confirmations": 9,
+  "spoken": {
+    "duplicate": {
+      "source": "Сравни две таблицы. В письмо только дубли.",
+      "result": {
+        "confirmed": false,
+        "draft": true,
+        "query": "Повторяющиеся ключи"
+      },
+      "wav": "spoken-17.wav",
+      "sha256": "c6959147bd3748ab3e171480bc914a9c6ee6b4399fc048f6d53862c65467cb73",
+      "text": "сравни две таблицы в письмо только дубли",
+      "voiced_segments": 1,
+      "partials": 9,
+      "pcm_duration_ms": 2955,
+      "startup_ms": 3329,
+      "sent_ms": 4352,
+      "skew_p95_ms": 0,
+      "skew_max_ms": 0,
+      "events_sound": 8,
+      "last_heard_ms": 3605,
+      "plan_ms": 3608,
+      "after_last_heard_ms": 3,
+      "after_pcm_ms": 397
+    },
+    "amount": {
+      "source": "В черновик только разницы свыше ста рублей.",
+      "result": {
+        "confirmed": false,
+        "draft": true,
+        "query": "Модуль разницы больше 100,00 ₽"
+      },
+      "wav": "spoken-18.wav",
+      "sha256": "14b3aa7c8a0c495102e6f70b7c75010186da5f90e3db157b770d0fe0dd55ce0c",
+      "text": "в черновик только разницы свыше ста рублей",
+      "voiced_segments": 1,
+      "partials": 9,
+      "pcm_duration_ms": 2923,
+      "startup_ms": 0,
+      "sent_ms": 4320,
+      "skew_p95_ms": 0,
+      "skew_max_ms": 0,
+      "events_sound": 10,
+      "last_heard_ms": 3522,
+      "plan_ms": 3525,
+      "after_last_heard_ms": 3,
+      "after_pcm_ms": 346
+    }
+  },
+  "total_ms": 21053,
+  "selection_ms": 551,
+  "book": "2be49072175e1dd12c27429f273b6f81e291a6079f33001205c89e7318db8f39",
+  "draft": "e1610025eb6067def61328f567c459a1ec751ff79d7a2d0a1676c89da15bd00c",
+  "attachment": "40d98258b176bbe11b697e9902936cf8313acb089a8c815398aaceca9de6f964",
+  "recipients": 0,
+  "all_rows": 16,
+  "unmatched": 6,
+  "selected": 2,
+  "equal_totals": true,
+  "total": "12161.29",
+  "delta": [
+    "-100.01",
+    "100.01"
+  ]
+}
