@@ -203,3 +203,18 @@ def test_normalized_tokens_preserve_every_punctuation_boundary():
     assert re.findall(r"[.,?!]", value) == [",", "?", "!", ",", "."]
     assert len(chunks(value, limit=200)) == 3
     assert not re.search(r"  | [.,!?]", value)
+
+
+def test_program_names_and_shortcuts_are_pronounced_separately():
+    from shira.ru_front import RussianFront
+
+    for brand, reading in [
+        ("Word", "ворд"),
+        ("Excel", "экс+ель"),
+        ("Outlook", "аутл+ук"),
+        ("PowerPoint", "пауэрпойнт"),
+        ("Ctrl+Home", "контрол плюс хоум"),
+        ("Ctrl+PageDown", "контрол плюс пейдж даун"),
+        ("Esc", "эск+ейп"),
+    ]:
+        assert RussianFront.normalize(brand) == reading + "."
