@@ -739,3 +739,7 @@ fn main() -> eframe::Result<()> {
     };
     eframe::run_native("Shiro", options, Box::new(|cc| Ok(Box::new(App::new(cc)))))
 }
+
+#[cfg(all(test, windows))]
+#[path = "../tests/lesson/native.rs"]
+mod lesson_windows;

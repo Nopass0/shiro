@@ -30,6 +30,7 @@ fn state(id: u64) -> State {
         practice_fast: true,
         target: Some(win.clone()),
         shot: Some(Snapshot {
+            field_checked: false,
             editor: None,
             win,
             protected: false,

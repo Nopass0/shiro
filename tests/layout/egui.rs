@@ -58,6 +58,7 @@ fn attach_board(app: &mut App) {
     };
     app.state.target = Some(win.clone());
     app.state.shot = Some(Snapshot {
+        field_checked: false,
         editor: None,
         win,
         nodes: vec![],
@@ -344,6 +345,7 @@ fn needle_keeps_its_separate_keyboard_grant() {
         rect: [0, 0, 866, 832],
     };
     let shot = Snapshot {
+        field_checked: false,
         editor: None,
         win: win.clone(),
         via: "RGB".into(),

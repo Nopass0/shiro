@@ -1,0 +1,43 @@
+name: Shiro learns and verifies a shifted Windows form
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exercise:
+    runs-on: windows-2025
+    timeout-minutes: 18
+    env:
+      CARGO_INCREMENTAL: '0'
+      CARGO_PROFILE_TEST_DEBUG: '0'
+      OPENBLAS_NUM_THREADS: '1'
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - name: Compile an independent local Windows form
+        run: |
+          Get-CimInstance Win32_Processor | Select-Object Name,NumberOfLogicalProcessors
+          New-Item -ItemType Directory staging/lessons -Force
+          & "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /nologo /codepage:65001 /target:winexe /reference:System.Windows.Forms.dll /reference:System.Drawing.dll /out:staging\lessons\Participant.exe tests\lesson\Participant.cs
+          if ($LASTEXITCODE -ne 0) { throw "Form compilation failed" }
+          python -m pip install --only-binary=:all: numpy==2.2.6
+      - name: Send real input and read the receipt from each focused edit
+        env:
+          SHIRO_TEST_PARTICIPANT: 'yes'
+        run: |
+          cargo --config 'profile.test.package.shiro.opt-level=2' test --locked --bin shiro lesson_windows:: -- --ignored --nocapture --test-threads=1
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: native-lessons
+          path: |
+            staging/lessons/*.png
+            staging/lessons/*.json
+            staging/lessons/*.txt
+          if-no-files-found: error
+          retention-days: 7

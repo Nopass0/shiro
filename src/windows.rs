@@ -29,6 +29,8 @@ use windows::{
 mod notepad;
 #[path = "watch/windows.rs"]
 mod stream;
+#[path = "verified_field.rs"]
+mod verified_field;
 pub(crate) use stream::{watch_capture, watch_click, watch_guide};
 
 fn hwnd(t: &Target) -> HWND {
@@ -419,6 +421,7 @@ pub fn inspect(win: Target, pixels: bool, halt: Halt) -> Result<Snapshot, String
     }
     unchanged(&win)?;
     let mut s = Snapshot {
+        field_checked: false,
         editor: None,
         win,
         nodes: Vec::new(),
@@ -657,6 +660,9 @@ fn write_text(win: &Target, text: &str, halt: &Halt) -> Result<(), String> {
     }
     focus_safe(win, true)?;
     let start = native_focus(win);
+    send_text(win, text, halt, start)
+}
+fn send_text(win: &Target, text: &str, halt: &Halt, start: Option<HWND>) -> Result<(), String> {
     let mut inputs = Vec::with_capacity(32);
     for ch in text.chars() {
         for &mut u in ch.encode_utf16(&mut [0; 2]) {
@@ -890,6 +896,9 @@ pub fn perform(s: Option<Snapshot>, a: Action, halt: Halt) -> Result<Option<Snap
     }
     foreground_target(win, &halt)?;
     live(win, &halt)?;
+    if a.op == TYPE && a.proof == "lesson-edit" {
+        return verified_field::perform(&screen, &a, &halt).map(Some);
+    }
     if win.app == "notepad.exe" && (a.op == TYPE || a.op == KEY && a.arg == "ctrl+s") {
         return notepad::perform(&screen, &a, &halt).map(Some);
     }
@@ -938,6 +947,7 @@ pub fn inspect_exercise(win: Target, pixels: bool, halt: Halt) -> Result<Snapsho
     unchanged(&win)?;
     halt.check()?;
     Ok(Snapshot {
+        field_checked: false,
         editor: None,
         win,
         nodes: Vec::new(),

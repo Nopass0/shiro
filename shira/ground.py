@@ -180,6 +180,7 @@ class Observation:
     risky: bool = False
     calculator: bool = False
     editor_checked: str = ""
+    field_checked: bool = False
 
     @property
     def app(self):
@@ -426,6 +427,9 @@ class Ground:
             risky,
             calculator,
             proof,
+            focus in (Focus.EDIT, Focus.SEARCH)
+            and screen.get("field_checked") is True
+            and screen.get("via") == "UI Automation",
         )
 
     def rank(self, obs, goal, step, target, command):

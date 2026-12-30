@@ -479,6 +479,7 @@ fn failed_capture_removes_window_consent_snapshot_and_stale_label() {
     app.state.target = Some(window());
     app.state.pix = true;
     app.state.shot = Some(Snapshot {
+        field_checked: false,
         editor: None,
         win: window(),
         nodes: vec![],

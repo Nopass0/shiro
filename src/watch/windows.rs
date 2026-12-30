@@ -574,6 +574,7 @@ pub(crate) fn watch_guide(
     }
     let shot = Snapshot {
         win: target.clone(),
+        field_checked: false,
         editor: None,
         nodes: Vec::new(),
         focus: String::new(),

@@ -1241,6 +1241,7 @@ mod tests {
 
     pub(super) fn shot() -> Snapshot {
         Snapshot {
+            field_checked: false,
             editor: None,
             win: Target {
                 handle: 1,

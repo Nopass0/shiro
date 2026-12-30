@@ -107,10 +107,12 @@ def test_opened_form_skips_both_text_classifiers_and_checks_six_events(
         assert r["status"] == "confirm" and r["action"]["op"] == A.CLICK, r
         assert r["action"]["label"] == name
         assert r["source"] in ("lesson", "guard")
-        r = actions.advance(shot("edit", more=prior))
+        r = actions.advance(shot("edit"))
         assert r["action"]["op"] == A.TYPE and r["action"]["arg"] == content
+        assert r["action"]["proof"] == "lesson-edit" and r["action"]["label"] == name
+        assert r["action"]["target_box"] == list(shot()["nodes"][len(prior)]["box"])
         prior.append(content)
-        r = actions.advance(shot("edit", more=prior))
+        r = actions.advance(dict(shot("edit"), field_checked=True))
     assert r["status"] == "done" and actions.task is None
     assert len(tokens) >= 6 and set(tokens) == {G.TYPE}
     assert "action" not in actions.advance(shot())
@@ -251,3 +253,24 @@ def test_fresh_window_and_confirmation_required_between_steps(actions):
         d["id"], d["version"], ["Жанна", "Киров"], shot(), cancel=lambda: True
     )
     assert r["status"] == "stopped" and actions.task is None
+
+
+@pytest.mark.parametrize("proof", [False, "true", "typed", 1, None])
+def test_lookalike_label_is_not_a_native_edit_receipt(actions, proof):
+    d = teach(actions)
+    r = actions.run_lesson(d["id"], d["version"], ["Жанна", "Киров"], shot())
+    assert r["status"] == "confirm"
+    r = actions.advance(shot("edit"))
+    assert r["action"]["op"] == A.TYPE
+    r = actions.advance(dict(shot("edit", more=["Жанна"]), field_checked=proof))
+    assert "action" not in r and actions.task is None and r["status"] != "done"
+
+
+def test_field_move_invalidates_a_compiled_binding(actions):
+    d = teach(actions)
+    r = actions.run_lesson(d["id"], d["version"], ["Жанна", "Киров"], shot())
+    assert r["status"] == "confirm"
+    changed = shot("edit")
+    changed["nodes"][0]["box"] = [0.22, 0.22, 0.6, 0.26]
+    r = actions.advance(changed)
+    assert "action" not in r and actions.task is None and r["status"] == "error"

@@ -30,6 +30,9 @@ pub struct Snapshot {
     // Stays on the native side, including when the user opts into OCR.
     #[serde(skip)]
     pub editor: Option<EditorState>,
+    // Only the result of an exact comparison. No value, handle or hash.
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub field_checked: bool,
     pub win: Target,
     pub nodes: Vec<Node>,
     pub focus: String,
@@ -574,6 +577,7 @@ mod tests {
                 assert!(!editor_window(&a, &other, true) && !editor_window(&a, &other, false));
             }
             let snap = Snapshot {
+                field_checked: false,
                 editor: Some(EditorState {
                     control: 101,
                     selection: [2, 7],

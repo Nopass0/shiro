@@ -247,6 +247,7 @@ mod tests {
 
     fn shot() -> Snapshot {
         Snapshot {
+            field_checked: false,
             editor: None,
             win: Target {
                 handle: 128,
