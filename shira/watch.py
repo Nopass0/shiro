@@ -697,7 +697,15 @@ class Watch:
                 if FILE_END.search(target.rstrip())
                 else self.localized or self.choices or self.controls or self.pointer
             )
-            candidate = advisor.suggest(frame, target, cancel=cancel)
+            from .symbol import requested
+
+            label = requested(target)
+            if label is not None and getattr(self.pointer, "symbols", None) is not None:
+                # Explicit symbol queries are never certified as labels. Do
+                # not let a second OCR proposal override a refusal on twins.
+                candidate = self.pointer.symbols.suggest(frame, label, cancel)
+            else:
+                candidate = advisor.suggest(frame, target, cancel=cancel)
             check(cancel)
             result = verdict("Подходящего элемента пока не вижу.")
             if candidate is not None and candidate.source in (

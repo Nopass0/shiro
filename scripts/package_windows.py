@@ -159,6 +159,7 @@ OPTIONAL_MODELS = (
     "window_id.onnx",
     "window_ribbon.onnx",
     "window_point.npz",
+    "window_symbol.npz",
     "window_read.onnx",
     "office_focus.npz",
     "print.onnx",

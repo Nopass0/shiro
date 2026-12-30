@@ -1,0 +1,46 @@
+{
+  "inputs": {
+    "bench/glyph_window.py": "5d3960fbb04f4663a61dbbd4ff42c25f9ddd763d59b74f614ba65e05b3c3aabd",
+    "bench/symbol_cache.py": "5f7c06e94f11c5800fa6db7c20c31620aded3e649686ea50c1955bf3784c9952",
+    "bench/symbol_eval.py": "c8f8f74ab1b110258f05e7ffda65183d678550c6b9955f66155cbcf21a3ecfc7",
+    "bench/symbol_fit.py": "d412ef39d13efe761c6cf2bc554cecc700651c9f488852cc20dd6888d36db775",
+    "bench/symbol_lessons.py": "437546b22471dcf1b6531d7b74c064a851552011a79a34fd9235dac2715b3c57",
+    "bench/symbol_panel_score.py": "c2e1f4388fcf52476056e630aa7df09c1e96cccdd93e9ea7ceea8e1de4439e4d",
+    "bench/symbol_panels.py": "f87ca5040b51f18592bf753f336e1028ec7153691a43e59324bfcf1c0505414d",
+    "bench/symbol_refit.py": "01c19324d8e2f0a55987cc6e31a1aa29d5f5ddb53fd511f8bef1b9de38f09b98",
+    "bench/symbol_select.py": "f03c8768ab97b55177e44fefa4011f3a33c6ec7a1d36a59ee5753ea30b30b3a9",
+    "bench/symbol_set.py": "ad653a8d7e4e54c7efa7d8057f6f001610bb6d22326becfa8a2292230edc74e1",
+    "bench/symbol_shapes.py": "6e5081f6e5ec8ebdccbb646d4874f1246241d8daa4e63eef8d02150607ad2a06",
+    "bench/window_archive_set.py": "741064e8df8dfc7ebc09c1d564a56f89edb4b34cd3a126b98b1ef42f8300aead",
+    "data/atlas-icon-ranges.json": "096ec596c377c6b73904471980d0afe9b867b004cbebcf7b4da1b9c10bea8e51",
+    "models/glyphs.onnx": "b7a255b87de3b2bf5f1a92f899fd56ba77ba23b6862272f91eb77ebf6e5f5cef",
+    "models/window_point.npz": "f08e5bc55364c4092d5e746d0bc2b6d4d3ab0524d5104dfb6b9d1880cf98b67c",
+    "models/window_read.onnx": "73569c928cb464de5c50b69fd2dfcf68303eaef573810910466773c45c7d0ca0",
+    "models/window_symbol.npz": "62230d3bf215bcce05183e6078ec88bd1eabceafbb395a38b4b126db49e267c0",
+    "shira/glyph_contours.py": "4735e8a9b19ebe33e75798cfac577f15299823f096be35e3c737fe101f993090",
+    "shira/glyph_dense.py": "43f38b104c62cd5b2d512734dbea424866a999ed469fd3a4f472bb26194f94a2",
+    "shira/glyph_vocab.py": "527a2835512752e24c7709e3ae07b7cbe976103b98187410df2f10a6baf8a20d",
+    "shira/glyphs.py": "3371a4e6cc26e3bdf3df580f7f111046442105907f5405de1c4c1d09418d0b4d",
+    "shira/language.py": "c5e959465646c8df2227f4e5876bfe712659d10ec4b905b331b2c48d1d8b1924",
+    "shira/quick_ocr.py": "5ea3541f06af4121a2312277bf19acebad7eab86f62e9ba76f3655849591961d",
+    "shira/symbol.py": "c84d8592756fd534d81c2c89568b40a165fb26d79cc6698777c30ed8e6318860",
+    "shira/watch.py": "718c2712969b549be4a0c2cda20eef0752764b01b61bbcebaa8833d9a184fe5c",
+    "shira/window_features.py": "cdf13bd6d4cf8258112a52e9e116e0bcb1c34000e57c7605f5d2f52977a7e46e",
+    "shira/window_point.py": "36f5a6d0e71f58eec21ee5c7e2a995776d37b7c6d09d49b19c63977a3260a9e4",
+    "shira/window_text.py": "a1b39a60a07e462f94ff82cd2646b87c3171d530cde30c01bd76a949e3e1b5b8"
+  },
+  "art": {
+    "bootstrap": "c68c68dc483cc06c897873d2452e23d33f21865d205edc51349332313bdfdae5",
+    "tabler": "ff1057024d11d9eb36e2292433aa4c1488a7c29f2378dd42d8a0be2623cc3819"
+  },
+  "limits": {
+    "confidence_at_least": 0.86,
+    "class_above": 0.5,
+    "backup_at_most": 0.55
+  },
+  "bootstrap": {
+    "seed": 291204,
+    "n": 3000,
+    "penalty": 12
+  }
+}

@@ -173,12 +173,22 @@ class WindowPoint:
             split=True,
         )
         self.glyphs = Glyphs(root)
+        from .symbol import SymbolPoint
+
+        icon_path = root / "window_symbol.npz"
+        self.symbols = (
+            SymbolPoint(icon_path, self.glyphs, ttl=ttl)
+            if icon_path.is_file()
+            else None
+        )
         self.ttl = ttl
         self.fast = fast
         self.clear()
 
     def clear(self):
         self.reader.clear()
+        if self.symbols is not None:
+            self.symbols.clear()
         self._cache = None
 
     def suggest(self, bgr, query, *, threshold=None, cancel=lambda: False):
