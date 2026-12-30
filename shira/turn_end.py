@@ -89,11 +89,13 @@ class Endpoint:
         self.ticket = None
         self.initial = 0
         self.candidate = 0
+        self.prefix = 0
 
     def clear(self):
         self.ticket = None
         self.hints.reset()
         self.candidate = 0
+        self.prefix = 0
 
     def capture(self, front, race, generation):
         if not (race & BEACONS) or not generation or not front.active:
@@ -120,6 +122,7 @@ class Endpoint:
                 and (self.hints.weak >= 3 or self.hints.low >= 2)
             ):
                 self.candidate = front.duration
+                self.prefix = len(front.wave)
             return None
         # A plosive closure inside a longer word can sound like its end.
         # Wait for two more real packets before making the one T-One probe.
@@ -128,12 +131,21 @@ class Endpoint:
         ready = (
             front.duration == self.candidate + 2
             and blocks in (2, 3)
-            and not front.echo_ttl
-            and (self.hints.weak >= 2 or self.hints.low >= 2)
+            and self.hints.weak >= 2
+            and front.last_prob < 0.40
+            and len(front.wave) == self.prefix + 2 * 512
         )
+        # A new CTC block would invalidate the original state. Only the
+        # original echo-free prefix reaches ASR. The two later packets
+        # (which may contain playback) are used for confirmation alone.
+        prefix = self.prefix
         self.clear()
         if ready:
-            return ("peek", key[0], (race, generation, blocks, front.wave.copy()))
+            return (
+                "peek",
+                key[0],
+                (race, generation, blocks, front.wave[:prefix].copy()),
+            )
         return None
 
 

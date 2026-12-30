@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import base64
 import json
+import os
 import queue
 import sys
 import threading
@@ -20,6 +21,8 @@ from .hearing import Listener
 from .playout import Lead, cpu_budget, voice_pools
 from .speech import Voice
 from .turn_end import BEACONS, Endpoint, quick_stop
+
+LAB_PLAYBACK = os.environ.get("SHIRO_LAB_PLAYBACK") == "1"
 
 
 def decode(encoded):
@@ -317,6 +320,13 @@ class Audio:
 
     def try_endpoint(self):
         job = self.endpoint.capture(self.front, self.race, self.listen_id)
+        if LAB_PLAYBACK and self.front.active and 6 <= self.front.duration <= 10:
+            print(
+                "stop-lab", "packet", self.front.serial, self.front.duration,
+                len(self.front.wave), self.front.echo_ttl, round(self.front.last_prob, 2),
+                self.endpoint.hints.weak, self.endpoint.candidate, bool(job), self.asr.qsize(),
+                file=sys.stderr, flush=True,
+            )
         if job is not None and self.asr.qsize() <= 1:
             # Never evict real speech or block the capture thread.
             try:
@@ -338,10 +348,16 @@ class Audio:
             )
 
         with self.pause_lock:
+            if LAB_PLAYBACK:
+                print("stop-lab", "valid", serial, blocks, dec.net.frames, current(),
+                      file=sys.stderr, flush=True)
             if not current():
                 return
         try:
             stop = quick_stop(dec.net, tail)
+            if LAB_PLAYBACK:
+                print("stop-lab", "decision", serial, len(tail), stop, current(),
+                      file=sys.stderr, flush=True)
         except Exception:  # noqa: BLE001 - a failed optional probe must not kill the decoder
             return
         if stop:

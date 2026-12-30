@@ -98,6 +98,7 @@ def front():
 def feed(f, target, begin=1, end=16, race=RACE, gen=1):
     for frame in range(begin, end):
         f.duration = frame
+        f.wave = np.full(((14 + frame - 1) * 512) % 4800, frame, "<i2")
         f.last_prob = 0.05 if frame > 5 else 0.99
         f.ring["mic"].append(ONE if frame <= 5 else ZERO)
         job = target.capture(f, race, gen)
@@ -111,6 +112,7 @@ def test_only_one_hit_per_active_short_turn_and_no_aliases():
     assert len(jobs) == 1
     name, serial, (race, generation, blocks, tail) = jobs[0]
     assert (name, serial, race, generation, blocks) == ("peek", 9, RACE, 1, 2)
+    assert len(tail) == 640
     assert not np.shares_memory(tail, f.wave)
 
 
@@ -155,6 +157,8 @@ def test_optional_hint_never_displaces_a_pending_job():
     audio.asr.put("b")
     for frame in range(1, 17):
         audio.front.duration = frame
+        audio.front.wave = np.zeros(((14 + frame - 1) * 512) % 4800, "<i2")
+        audio.front.ring["mic"].append(ZERO if frame >= 5 else ONE)
         audio.front.last_prob = 0.1 if frame >= 5 else 0.99
         audio.try_endpoint()
     assert list(audio.asr.queue) == ["a", "b"]
@@ -218,9 +222,33 @@ def test_waits_two_real_packets_and_rejects_return_of_speech():
         results = []
         for duration in (8, 9):
             f.duration = duration
+            f.wave = np.concatenate([f.wave, ZERO])
             f.ring["mic"].append(ONE if continued else ZERO)
             f.last_prob = 0.9 if continued else 0.1
             if ep.capture(f, RACE, 1):
                 results.append(duration)
         assert results == ([] if continued else [9])
         assert not list(feed(f, ep, begin=10))
+
+
+@pytest.mark.parametrize("case", ["playback", "new_block", "loud", "voice", "nan"])
+def test_only_validated_prefix_can_reach_asr(case):
+    f, ep = front(), Endpoint()
+    assert not list(feed(f, ep, end=8))
+    assert ep.candidate == 7
+    original = f.wave.copy()
+    for frame in (8, 9):
+        f.duration = frame
+        f.echo_ttl = 3
+        f.ring["mic"].append(ONE if case == "loud" else ZERO)
+        f.wave = np.concatenate([f.wave, np.full(512, 17, "<i2")])
+        if case == "new_block":
+            f.wave = f.wave[:10]
+        f.last_prob = {"voice": 0.40, "nan": np.nan}.get(case, 0.03)
+        job = ep.capture(f, RACE, 1)
+        if frame == 8 or case != "playback":
+            assert job is None
+        else:
+            assert np.array_equal(job[2][-1], original)
+            assert not np.shares_memory(f.wave, job[2][-1])
+    assert ep.ticket is None and not ep.prefix

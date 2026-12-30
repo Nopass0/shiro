@@ -45,6 +45,7 @@ def replay(front, net, row, flags):
     hint = Offset()
     original = None
     trial = []
+    earlier = None
     first_hit = None
     trace = []
     for pos in range(0, len(pcm), PACKET):
@@ -77,13 +78,27 @@ def replay(front, net, row, flags):
             ):
                 continue
             original = front.duration
+            earlier = None
         elapsed = front.duration - original
         if elapsed > 2:
             continue
         trace.append((round(ratio, 5), round(front.last_prob, 4)))
         if elapsed not in (0, 2):
             continue
-        if elapsed and (front.echo_ttl or hint.weak < 2 and hint.low < 2):
+        if elapsed and (hint.weak < 2 and hint.low < 2):
+            continue
+        if elapsed and earlier is not None and net.frames == earlier[0]:
+            trial.append(
+                {
+                    "t": tick,
+                    "on": [7]
+                    + ([] if front.echo_ttl else [8])
+                    + ([9] if hint.weak >= 2 and front.last_prob < 0.40 else []),
+                    "votes": earlier[1],
+                    "ms": 0,
+                }
+            )
+        if elapsed and front.echo_ttl:
             continue
         word, last, minimum = isolated(net, front.wave)[0]
         trial.append(
@@ -97,6 +112,8 @@ def replay(front, net, row, flags):
                 "ms": 0,
             }
         )
+        if not elapsed:
+            earlier = (net.frames, trial[-1]["votes"])
     if front.active:
         front.end()
     if flags and first_hit is None:
@@ -111,12 +128,22 @@ def replay(front, net, row, flags):
 
 
 def results(rows):
+    phase = max((max(p["on"]) for r in rows for p in r["probes"]), default=0)
+
     def both(items):
         out = {}
-        for k in (5, 6):
+        for k in range(5, phase + 1):
             a = score(items, dict(CFG, rule=k))
             a.pop("profile_two_median")
-            out["early" if k == 5 else "continued"] = a
+            out[
+                {
+                    5: "early",
+                    6: "continued",
+                    7: "retained",
+                    8: "strict",
+                    9: "retained_vad",
+                }[k]
+            ] = a
         return out
 
     return {
@@ -140,7 +167,11 @@ def run(args):
     decoder = Decoder(net, event)
     front = Front(args.base, args.models, event, decoder.consume, lambda *_: None)
     front.preview = front.gain = None
-    if args.source == "vits":
+    if args.source == "suffix":
+        from bench.stop_suffix import clips
+
+        corpus = clips(args.root)
+    elif args.source == "vits":
         corpus = cases(args.root / "vits")
     elif args.source == "all":
         from bench.turn_end import corpus as all_rows
@@ -168,11 +199,15 @@ def join(args):
         key=lambda r: r["i"],
     )
     if [r["i"] for r in rows] != list(
-        range({"all": 1577, "vits": 496, "recheck": 191}[args.source])
+        range({"all": 1577, "vits": 496, "suffix": 248, "recheck": 191}[args.source])
     ):
         raise ValueError("missing or duplicate trials")
     report = results(rows)
     report.update(source=args.source)
+    if args.source == "suffix":
+        report["sha256"] = hashlib.sha256(
+            (args.root / "index.json").read_bytes()
+        ).hexdigest()
     if args.source == "vits":
         report.update(
             hashes=[
@@ -190,7 +225,9 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("root", type=Path)
     p.add_argument("out", type=Path)
-    p.add_argument("--source", choices=("vits", "all", "recheck"), default="vits")
+    p.add_argument(
+        "--source", choices=("vits", "all", "recheck", "suffix"), default="vits"
+    )
     p.add_argument("--base", type=Path, default=Path("runs/phrases/winbase"))
     p.add_argument("--models", type=Path, default=Path("models"))
     p.add_argument("--files", nargs="+", type=Path)
