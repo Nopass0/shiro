@@ -1,0 +1,132 @@
+{
+  "args": {
+    "work": "runs/recollect/p0",
+    "start": "runs/qreader/15/best.safetensors",
+    "seed": 7492,
+    "n": 30000,
+    "dev": 1500,
+    "batch": 32,
+    "epochs": 2,
+    "optim": "shira",
+    "lr": 4.5e-05,
+    "pair": 0.0
+  },
+  "init_sha256": "0e9a00eac1b5a31ca3f830a5174b79dbccd1fe4ef9358dc5dc03fa6519a0576d",
+  "params": 2460986,
+  "train": {
+    "count": {
+      "cancel": 3239,
+      "yes": 16591,
+      "other": 2324,
+      "near": 7846
+    },
+    "sha256": "67602be4591cbd528505f89ef13e2ca57720ae778b80351e3504fcc0db22bfba",
+    "mean_tokens": 20.04,
+    "max_tokens": 46
+  },
+  "dev": {
+    "count": {
+      "cancel": 155,
+      "near": 421,
+      "other": 107,
+      "yes": 817
+    },
+    "sha256": "8be0b4386812ecc9ae20dca61910b045e30de013791c5c7e752ac36ab8123e0d",
+    "mean_tokens": 21.76,
+    "max_tokens": 40
+  },
+  "epochs": [
+    {
+      "epoch": 1,
+      "step": 938,
+      "loss": 0.35398,
+      "dev": {
+        "0": {
+          "exact": 728,
+          "false_cancel": 9,
+          "false_near": 49,
+          "false_other": 8,
+          "miss": 79,
+          "partial": 10,
+          "safe": 617
+        },
+        "3": {
+          "exact": 681,
+          "false_cancel": 3,
+          "false_near": 20,
+          "false_other": 3,
+          "miss": 129,
+          "partial": 7,
+          "safe": 657
+        },
+        "6": {
+          "exact": 602,
+          "false_cancel": 1,
+          "false_near": 10,
+          "miss": 211,
+          "partial": 4,
+          "safe": 672
+        }
+      },
+      "seconds": 532.34
+    },
+    {
+      "epoch": 2,
+      "step": 1876,
+      "loss": 0.12459,
+      "dev": {
+        "0": {
+          "exact": 739,
+          "false_cancel": 1,
+          "false_near": 43,
+          "miss": 71,
+          "partial": 7,
+          "safe": 639
+        },
+        "3": {
+          "exact": 711,
+          "false_cancel": 1,
+          "false_near": 26,
+          "miss": 100,
+          "partial": 6,
+          "safe": 656
+        },
+        "6": {
+          "exact": 670,
+          "false_near": 17,
+          "miss": 143,
+          "partial": 4,
+          "safe": 666
+        }
+      },
+      "seconds": 939.66
+    }
+  ],
+  "best": 2,
+  "state_bytes": 5018108,
+  "q7": {
+    "0": {
+      "exact": 736,
+      "false_cancel": 1,
+      "false_near": 47,
+      "miss": 72,
+      "partial": 9,
+      "safe": 635
+    },
+    "3": {
+      "exact": 704,
+      "false_cancel": 1,
+      "false_near": 26,
+      "miss": 106,
+      "partial": 7,
+      "safe": 656
+    },
+    "6": {
+      "exact": 662,
+      "false_near": 15,
+      "miss": 150,
+      "partial": 5,
+      "safe": 668
+    }
+  }
+}
