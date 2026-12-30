@@ -1,0 +1,102 @@
+{
+  "workflow": "https://github.com/Nopass0/shiro/actions/runs/52656735850/job/162954894595",
+  "commit": "f460eec",
+  "version": "Windows Server 2025",
+  "suite": "office_catalog",
+  "probe": {
+    "source": "One cl15 clip twice via local 32 ms IPC without a microphone. Only synthetic messages.",
+    "transport": "Win32 WM_PRINTCLIENT",
+    "viewport": [
+      892,
+      832
+    ],
+    "frames": 17,
+    "frame_digest": "a88e18b648e3cdeb9a9bdf549e53889d902ded1530894e6ffc9a5c21ea429cc5",
+    "captures": 4,
+    "clicks": 7,
+    "duration_ms": 20972,
+    "cases": [
+      {
+        "title": "Первый",
+        "audio": {
+          "wav": "review-04.wav",
+          "sha256": "ff2c1d9ba339279ae49ec69a6f140639bee42b575b46c755b1a92f51cd17ad00",
+          "text": "письмо восток проверь доход при разнице покажи черновик",
+          "voiced_segments": 1,
+          "partials": 13,
+          "pcm_duration_ms": 3915,
+          "startup_ms": 2566,
+          "sent_ms": 5312,
+          "skew_p95_ms": 0,
+          "skew_max_ms": 0,
+          "events_sound": 11,
+          "last_heard_ms": 4549,
+          "plan_ms": 4550,
+          "after_last_heard_ms": 1,
+          "after_pcm_ms": 379
+        },
+        "decision": {
+          "delta": "−5,00",
+          "index": 0,
+          "reads": 2,
+          "show": true,
+          "written": false
+        },
+        "proof": {
+          "former": "950,00",
+          "computed": "945,00",
+          "delta": "−5,00",
+          "eml_sha256": "c57f2d8f96108a401f162cc63f02a84dbaa59a8e9d379a7978b57706a4d0caa1",
+          "saved_sha256": "9a7ef5de559ea49618068fe6579a0acf7e74ff743ac61a9a4a51a9d47b6240e9",
+          "saved_files": [
+            "Сверка.xlsx",
+            "Черновик сверки 01.eml"
+          ],
+          "source_unchanged": true,
+          "ignored_other_difference": "1,00",
+          "draft_sha256": "cd7a1a6a81be93a6a0b3c186dc111ba7eeab5a07d34d86b7c95f8d0898183413",
+          "recipients": 0
+        }
+      },
+      {
+        "title": "Второй",
+        "audio": {
+          "wav": "review-04.wav",
+          "sha256": "ff2c1d9ba339279ae49ec69a6f140639bee42b575b46c755b1a92f51cd17ad00",
+          "text": "письмо восток проверь доход при разнице покажи черновик",
+          "voiced_segments": 1,
+          "partials": 13,
+          "pcm_duration_ms": 3915,
+          "startup_ms": 0,
+          "sent_ms": 5312,
+          "skew_p95_ms": 0,
+          "skew_max_ms": 0,
+          "events_sound": 13,
+          "last_heard_ms": 4545,
+          "plan_ms": 4546,
+          "after_last_heard_ms": 1,
+          "after_pcm_ms": 375
+        },
+        "decision": {
+          "delta": "0,00",
+          "index": 1,
+          "reads": 2,
+          "show": false,
+          "written": false
+        },
+        "proof": {
+          "former": "945,00",
+          "computed": "945,00",
+          "delta": "0,00",
+          "eml_sha256": "3fe609f3923a10915bb9e003ef52a6c47f84b3671fb41f71eaf3a1ad5f919ae2",
+          "saved_sha256": "5909aa42d3f9f7d819cf69539d6d47dd9bbfd4eec58142690b8f62e794728338",
+          "saved_files": [
+            "Сверка.xlsx"
+          ],
+          "source_unchanged": true,
+          "ignored_other_difference": "1,00"
+        }
+      }
+    ]
+  }
+}
