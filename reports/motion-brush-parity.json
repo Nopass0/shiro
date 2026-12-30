@@ -1,0 +1,62 @@
+{
+  "episode": "c10/00210",
+  "weights": "305a510d6df4b5414914784b5c3dbf2b7e27109bfa1810bf1adc6585350fdec2",
+  "jar": "15d4f58c45cb3de743bc952369fe4c528a144a4b396f840cbd70f7631f1a2e81",
+  "rates": [
+    "20",
+    "10",
+    "5",
+    "mixed",
+    "4"
+  ],
+  "decisions": {
+    "cold": {
+      "windows": 36,
+      "ticks": 28800,
+      "max_drift_error_deg": 1.9073486328125e-06,
+      "gate_disagreements": 0,
+      "suppressed": [
+        936,
+        476,
+        181,
+        485,
+        0
+      ],
+      "filter_us": {
+        "n": 13016,
+        "mean_us": 13.424,
+        "p50_p95_p99_max_us": [
+          0.17,
+          7.762,
+          36.646,
+          23649.518
+        ],
+        "over_50ms": 0
+      }
+    },
+    "lesson": {
+      "windows": 17,
+      "ticks": 13600,
+      "max_drift_error_deg": 1.9073486328125e-06,
+      "gate_disagreements": 0,
+      "suppressed": [
+        557,
+        255,
+        94,
+        269,
+        0
+      ],
+      "filter_us": {
+        "n": 6183,
+        "mean_us": 11.869,
+        "p50_p95_p99_max_us": [
+          0.281,
+          13.51,
+          106.521,
+          8060.347
+        ],
+        "over_50ms": 0
+      }
+    }
+  }
+}

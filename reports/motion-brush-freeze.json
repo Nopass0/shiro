@@ -1,0 +1,106 @@
+{
+  "selected_by": "Publisher test assignment, archive headers and size. All six shards are disjoint from training, development, earlier evaluations and each other.",
+  "targets": [
+    {
+      "episode": "c07/12644",
+      "group": "c07",
+      "shard": 189,
+      "offset": 2581741056,
+      "start": 2582543360,
+      "bytes": 56281902,
+      "fold": "test"
+    },
+    {
+      "episode": "c09/05296",
+      "group": "c09",
+      "shard": 104,
+      "offset": 1633249792,
+      "start": 1634060288,
+      "bytes": 126304461,
+      "fold": "test"
+    },
+    {
+      "episode": "c07/02954",
+      "group": "c07",
+      "shard": 52,
+      "offset": 2142201856,
+      "start": 2142674432,
+      "bytes": 67581565,
+      "fold": "test"
+    },
+    {
+      "episode": "c09/00202",
+      "group": "c09",
+      "shard": 4,
+      "offset": 4113266688,
+      "start": 4114110976,
+      "bytes": 134819131,
+      "fold": "test"
+    },
+    {
+      "episode": "c07/02551",
+      "group": "c07",
+      "shard": 44,
+      "offset": 4529821184,
+      "start": 4530749952,
+      "bytes": 94711341,
+      "fold": "test"
+    },
+    {
+      "episode": "c09/00678",
+      "group": "c09",
+      "shard": 15,
+      "offset": 4564213760,
+      "start": 4564997120,
+      "bytes": 121011985,
+      "fold": "test"
+    }
+  ],
+  "revision": "692256058b478411a09adba112d8d2ada1dc6227",
+  "split_sha256": "a5197a16f3c2b602d40e07a5fa82b9dd1c4a7d63d804028d14c77a16012c97d7",
+  "sha256": {
+    "bench/Brush.java": "0377d4c01e8de58d9528b4439c6cab273454e7c5159c17b9a34ca9e6cc9669d6",
+    "bench/BrushReplay.java": "7ec8f5a5f41a1c0d14e012982d886208c5a5f9420e51f7a313e88583a8fda4af",
+    "bench/PulseReplay.java": "31357c56432d224177a71c340e339e0fff4dec52cda8932ad8f11477134b97ad",
+    "bench/motion_brush.py": "ac624a1452663a1e2869857b5fbc98f2b8d09e30b9550e9b983b62cde1d945dc",
+    "bench/motion_brush_fit.py": "b948145a8bf1125958b23c9ff3a7e7abd08a243d6f2679cdf45962e02db71a0a",
+    "bench/motion_brush_jvm.py": "035b3cdc58c6c781fb457a9a36ce84d1231517aeaafa5088842f732b6f187238",
+    "bench/motion_brush_report.py": "ae1ff5a0a4dfd763c8908b5d46aab7f0d350bd9285ef6026e3e925c0b0adf9e8",
+    "bench/motion_drift.py": "0e6e7bbe5ba58fa25cdae86ab9bbe0803709e8053e0a350cca5a91b7ab02c7ad",
+    "bench/motion_pulse_cache.py": "76c268c1440325ca4e2aaad873ccd5afb4319e05ed320bd568108ee2941afdd9",
+    "scripts/motion_packed.py": "8e21d502777b05cfefc24a1662e984b0c8ab9497f6e064c1994bf771a3d3cfe9"
+  },
+  "jar": "15d4f58c45cb3de743bc952369fe4c528a144a4b396f840cbd70f7631f1a2e81",
+  "weights": "305a510d6df4b5414914784b5c3dbf2b7e27109bfa1810bf1adc6585350fdec2",
+  "base_filter": "af7743c9628ff99c82b456887e0d591e5857068728e69097b5dc4512fcb02612",
+  "schedule": [
+    "20",
+    "10",
+    "5",
+    "mixed",
+    "4"
+  ],
+  "step_ms": 50,
+  "ticks": 160,
+  "scope": "Buffered RGB replay, not a live game. Score every complete 160-tick window. Separate replay of complete blocks with lesson 160, ignored gap 20 and query 160. Only the seven earlier key states reach the learner. Secondary lesson analysis reuses the same recordings. No tuning on these sessions.",
+  "limits": {
+    "single_deg": 0.0125,
+    "prefix_l1_deg": 0.035,
+    "trial_travel_deg": 0.125,
+    "max_movie_bytes": 136000000,
+    "max_transient_bytes": 148897792
+  },
+  "definitions": "One tiny command has no key proposal and 0 < max(abs(pitch), abs(yaw)) < .75. Rest means no measured rotation or movement keys. Full rest also has attack/use absent. Fine means 0 < max(abs(human pitch), abs(human yaw)) < .75, irrespective of keys. Useful fine is a tiny proposal reducing the fine two-axis L1 error relative to zero. Gain is that reduction. Report before pitch clamp and game rounding.",
+  "comparators": "Original Packed Drift. Unbounded sum-of-angles threshold .12. Fixed .0015 with both budgets. Limit only .0125 with both budgets. Brush .0125 with both budgets and causal risk below .045. Every method uses the unmodified original proposal mask.",
+  "primary": "Cold 20 Hz. Remove at least 8% of tiny proposals during rest and 2% during full rest. Positive paired lower 95% endpoint for rest removal fraction minus useful fine removal fraction. Remove more rest degrees and fewer useful fine proposals than fixed .0015.",
+  "all": "Both modes at 20, 10, 5 and mixed Hz. At least 20 useful fine cases per cell. Remove at most 10% of useful fine proposals and 1% of their benefit in degrees. Added L1 on all fine targets <= .0001 degrees/tick. No increase in total L1, class or key changes, stale input, or reactivation. Require all trials cancelled at 4 Hz. No release on any failure.",
+  "bootstrap": {
+    "unit": "whole episode",
+    "draws": 4096,
+    "seed": 148394,
+    "limits": [
+      0.025,
+      0.975
+    ]
+  }
+}
