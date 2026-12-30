@@ -268,6 +268,67 @@ fn sheet_columns_rejects_late_turn_on_changed_source_edits_or_expiry() {
 }
 
 #[test]
+fn sheet_columns_overrun_revokes_current_turn_and_preserves_the_next_dictation() {
+    for legacy in [false, true] {
+        let (_, mut app, _dir) = fresh();
+        let s = &mut app.work.sheet;
+        s.vision.voice.arm(s.preview.as_ref().unwrap());
+        packet(&mut app, 11, "voicing", "");
+        packet(&mut app, 11, "partial", ASK);
+        if legacy {
+            app.audio_event(json!({"event":"overrun","part":"listening"}));
+        } else {
+            packet(&mut app, 11, "overrun", "");
+        }
+        assert_eq!(app.state.closed_turn, 11);
+        assert!(!app.work.in_progress() && app.state.partial.is_empty());
+        let s = &mut app.work.sheet;
+        s.vision.voice.arm(s.preview.as_ref().unwrap());
+        packet(&mut app, 12, "voicing", "");
+        packet(&mut app, 11, "overrun", "");
+        app.audio_event(json!({"event":"overrun","id":12,"generation":GEN-1}));
+        packet(&mut app, 11, "heard", ASK);
+        assert!(app.work.in_progress() && app.work.sheet.columns_review().is_none());
+        packet(&mut app, 12, "heard", ASK);
+        assert_eq!(
+            app.work.sheet.columns_review(),
+            Some(json!({"query":"Сверь сумму и возвраты","confirmed":false}))
+        );
+        assert!(app.state.lines.is_empty() && app.state.current.is_empty());
+        assert!(app.work.sheet.preview.as_ref().unwrap().selected.is_empty());
+    }
+}
+
+#[test]
+fn sheet_columns_buffer_gap_invalidates_queued_turn_before_or_after_voice_start() {
+    for begun in [false, true] {
+        let (_, mut app, _dir) = fresh();
+        app.state.generation = GEN;
+        let s = &mut app.work.sheet;
+        s.vision.voice.arm(s.preview.as_ref().unwrap());
+        if begun {
+            packet(&mut app, 21, "voicing", "");
+        }
+        app.sound.overflow.store(true, Ordering::Release);
+        app.tick();
+        assert!(!app.work.in_progress());
+        assert_eq!(app.state.generation, GEN + 1);
+        // Без дочернего процесса в фикстуре имитируем успешное включение.
+        app.state.mic = true;
+        app.state.input_ready = true;
+        app.sound.generation.store(GEN + 1, Ordering::Release);
+        app.work.folder_audio(Some(GEN + 1), true);
+        for kind in ["voicing", "partial", "heard"] {
+            packet(&mut app, 21, kind, ASK);
+        }
+        assert!(app.state.lines.is_empty() && app.state.current.is_empty());
+        assert!(app.state.partial.is_empty() && app.work.sheet.vision.query.is_empty());
+        assert!(app.work.sheet.columns_review().is_none() && app.work.proposed().is_none());
+        assert!(app.work.sheet.preview.as_ref().unwrap().selected.is_empty());
+    }
+}
+
+#[test]
 fn sheet_columns_turn_cancellation_is_private_and_idle_does_not_consume_chat() {
     let (_, mut app, _dir) = fresh();
     let s = &mut app.work.sheet;

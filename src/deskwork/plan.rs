@@ -446,6 +446,11 @@ impl Deskwork {
     pub(crate) fn row_armed(&self) -> bool {
         self.sheet.row_armed()
     }
+    pub(crate) fn awaiting_dictation(&self) -> bool {
+        self.sheet.awaiting_title()
+            || self.outline.voice.is_some()
+            || self.outline.dictation.as_ref().is_some_and(|d| d.next.is_some())
+    }
     pub(crate) fn finish_folder_input(
         &mut self,
         turn: u64,

@@ -312,11 +312,17 @@ class Audio:
         except queue.Full:
             self.drain(self.asr)
             with self.pause_lock:
+                # reset() advances serial. The event belongs to the interrupted
+                # turn, even if setup or a new utterance reaches Rust first.
+                generation, turn = self.listen_id, self.front.serial
                 self.pause.clear()
+                self.row = False
+                self.pointer = 0
+                self.form = None
                 self.front.reset()
                 self.min_id = self.front.serial
                 self.asr.put_nowait(("reset", self.min_id, None))
-            self.emit({"event": "overrun", "part": "listening"})
+            self.emit({"event": "overrun", "part": "listening", "generation": generation, "id": turn})
 
     def try_endpoint(self):
         job = self.endpoint.capture(self.front, self.race, self.listen_id)

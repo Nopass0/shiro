@@ -1352,12 +1352,19 @@ impl App {
                 self.post(json!({"cmd":"ambient","sound":event}));
             }
             "overrun" => {
+                // Старый процесс мог не указывать номер реплики. У нового
+                // он относится к оборванной записи, до сброса счётчика.
+                if id != 0 && (id < self.state.listening_turn || id <= self.state.closed_turn) {
+                    return;
+                }
                 self.familiar_control("stop");
                 self.state.lessons.abort_voice();
+                self.work.finish_dictation();
+                self.drop_spoken();
                 self.state.warning = "Перегрузка записи. Пропущен фрагмент.".into();
                 self.sound.release(id);
                 self.sound.release(self.state.listening_turn);
-                self.state.closed_turn = self.state.closed_turn.max(self.state.listening_turn);
+                self.state.closed_turn = self.state.closed_turn.max(self.state.listening_turn).max(id);
                 self.state.partial.clear();
             }
             "exit" => {
@@ -1664,9 +1671,21 @@ impl App {
         {
             self.silence();
             self.state.pointer_bridge = None;
-            let signal_nonce = self.state.familiar.reconfigure(self.sound.generation.load(Acquire));
-            self.send_audio(json!({"cmd":"input_reset","signal_nonce":signal_nonce}));
-            self.state.warning = "Звуковой буфер переполнен. Прервала воспроизведение.".into();
+            if self.state.mic && self.work.awaiting_dictation() {
+                // В очереди ещё могут быть начало и конец одной реплики.
+                // Отменяем её целиком, иначе после снятия режима диктовки
+                // готовая расшифровка может попасть в обычный чат.
+                self.listening();
+                self.state.warning = if self.state.mic {
+                    "Потеряна часть записи. Включи диктовку заново."
+                } else {
+                    "Запись прервалась. Включи микрофон и повтори диктовку."
+                }.into();
+            } else {
+                let signal_nonce = self.state.familiar.reconfigure(self.sound.generation.load(Acquire));
+                self.send_audio(json!({"cmd":"input_reset","signal_nonce":signal_nonce}));
+                self.state.warning = "Звуковой буфер переполнен. Прервала воспроизведение.".into();
+            }
         }
         while let Some(x) = self.engine.as_ref().and_then(|w| w.rx.try_recv().ok()) {
             self.audio_event(x);

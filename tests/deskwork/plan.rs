@@ -243,7 +243,7 @@ fn late_typed_or_foreign_followup_does_not_change_the_proposal() {
 
 #[test]
 fn test_transcript_window_does_not_outlive_an_incomplete_turn() {
-    for i in 0..4 {
+    for i in 0..8 {
         let (_ctx, mut app) = fixture(Page::Deskwork);
         say(&mut app, 8, "учебная почта проверь заказы");
         app.work.tick(true).unwrap();
@@ -254,6 +254,13 @@ fn test_transcript_window_does_not_outlive_an_incomplete_turn() {
         app.audio_event(json!({"generation":2,"event":"voicing","id":9}));
         if i < 2 {
             app.audio_event(json!({"generation":2,"event":"incomplete","id":9}));
+        } else if i >= 6 {
+            app.state.generation = 2;
+            app.sound.overflow.store(true, std::sync::atomic::Ordering::Release);
+            app.tick();
+        } else if i >= 4 {
+            app.audio_event(json!({"generation":2,"event":"overrun","id":9}));
+            app.audio_event(json!({"generation":2,"event":"heard","id":9,"text":"включи сумму"}));
         } else {
             app.work
                 .outline
