@@ -1,0 +1,95 @@
+{
+  "scope": "Telemetry from isolated Java controller trials on synthetic 128x72 OpenGL scenes. No game launch or desktop input.",
+  "jar": "e50a3322f4b535987f3bb0d57a48d7acecf0aaa2b035bcf83e165fa705af7261",
+  "files": {
+    "bench/MotionCourse.java": "1d7aaa881123adf8f6517c6823ba562a67ebf9f001825919dfba0ce467077723",
+    "bench/CourseBrain.java": "6fb499c516f0705b1e8e604e574e411d93b3342134fa0fe1b58360a4083bd58e",
+    "bench/CourseLearn.java": "3151b8f5fdf68fe9dd2229e78cbcbe89729dc6c12371a099b008924d396490f0",
+    "bench/motion_course.py": "440c90c27cf25457a1e96620a8a622672728f6f5b3fd6b2f25265ca909e71762",
+    "bench/motion_course_fit.py": "e2c0f735f21a95851bc7880515a54adeb8c5e636dc88909d475a6bf3611144b4",
+    "bench/motion_course_report.py": "661c6c40be248c830ccb655b24bd75d14028b704e6ad186f5ee4e6a8d584353e",
+    "scripts/motion_fresh.py": "c8c94819c68996263a43e7cad12642f7fb2b209159f30553e621d1a199a4bb55",
+    "integrations/motion/fresh/FreshMotion.java": "c039a3b1878cb22f69daf42b9a93f732f260176e077944bc2cab7d3289ecf5f7",
+    "integrations/motion/tests/Bridge.java": "52144e02513147fe26fe5cecce7e944d67ed1c148a1bf7d6dce26ae3ce092bee",
+    "integrations/motion/tests/FreshPixels.java": "b72351afd84130b5150746fc21d340a82adc7952301e1d316be16091c49b02fa",
+    "integrations/motion/tests/Offscreen.java": "7be665d42e6261b7ad27beaf18ec4d6683aa03c5bc404f068d61433277c98af4",
+    "models/motion/course.bin": "44c212dd12b7c38d6f662c4ac871bdedea135cb57762591d76cc385b857f0f26",
+    "reports/motion-course-training.json": "b47a52e83d2325da72a6ec476a6f4ad20e6392eef667614d17b8e2f02c548bdc",
+    "reports/motion-course-pilot.json": "c99ad277b0806ee994f54d8dc4c5e53b6d16540ebf4ff8d50681ea59319304f6"
+  },
+  "train": [
+    10000,
+    10467
+  ],
+  "development": [
+    1000,
+    1009
+  ],
+  "test": {
+    "ordinary": [
+      48331,
+      48378
+    ],
+    "perspective": [
+      90761,
+      90808
+    ]
+  },
+  "methods": [
+    "still",
+    "run",
+    "periodic",
+    "teacher",
+    "timing",
+    "fresh",
+    "gates"
+  ],
+  "streams": [
+    "20",
+    "10",
+    "5",
+    "mixed",
+    "drop",
+    "frozen",
+    "mouse",
+    "focus",
+    "blank",
+    "clock"
+  ],
+  "faults": "Cancellation by tick 57 for manual mouse, loss of focus, blank, or 400 ms stall and by tick 60 for a frozen frame. Zero new actions from tick 57, zero stale movement on any equal capture. Require all entered runs on the fault battery to be active at event time.",
+  "primary": "On ordinary maps, meet each minimum, beat both JAR baselines in the specified metric in each condition, and finish more often than fixed periodic jumps at 20 Hz. Fault and key-release checks mandatory. The same criteria on narrower gates with unfamiliar optics are scored separately.",
+  "minima": {
+    "20": [
+      "finish",
+      0.85
+    ],
+    "10": [
+      "finish",
+      0.45
+    ],
+    "5": [
+      "gates_per_trial",
+      0.8
+    ],
+    "mixed": [
+      "finish",
+      0.5
+    ],
+    "drop": [
+      "finish",
+      0.5
+    ]
+  },
+  "control": "Stationary and rolling starts on each map. Fixed policies run at 20 Hz and explicitly skipped callbacks. Fault runs start rolling. The teacher has pose and map access, for feasibility only.",
+  "threshold_note": "Fewer than 18 units possible at 5 Hz while suppressing all repeated-frame actions. Score gate count and report all finish rates, including zeros.",
+  "upper_limit_5hz": {
+    "stationary": 17.094,
+    "rolling": 17.3968
+  },
+  "confidence": {
+    "method": "paired bootstrap of whole seeds, two starts together, percentile 95%",
+    "draws": 4096,
+    "seed": 20261230
+  },
+  "latency": "Synchronous before/after tick checks and input calls including GL readback and prediction. No rendering or upload. Pacing and permissions use deterministic tick time. Inference durations use System.nanoTime."
+}
