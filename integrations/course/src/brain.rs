@@ -23,7 +23,7 @@ pub struct Action {
 }
 
 #[derive(Default)]
-struct Memory {
+pub(crate) struct Memory {
     delay: u16,
     steps: u16,
     side: f32,
@@ -36,7 +36,7 @@ struct Memory {
     height: f32,
 }
 impl Memory {
-    fn see(&self, rgb: &[u8]) -> [f32; N] {
+    pub(crate) fn see(&self, rgb: &[u8]) -> [f32; N] {
         let mut feat = [0f32; N];
         let mut bars = [0usize; W];
         let mut top = [H; W];

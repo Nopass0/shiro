@@ -1,0 +1,70 @@
+{
+  "format": "RCV1",
+  "shape": [
+    135,
+    24,
+    4
+  ],
+  "training_parameters": 3364,
+  "seed": 9001,
+  "updates": 800,
+  "batch": 512,
+  "scenes": {
+    "train": [
+      21551,
+      21650
+    ],
+    "development": [
+      21651,
+      21690
+    ]
+  },
+  "examples": {
+    "train": 27480,
+    "development": 10928
+  },
+  "paired_preframes": 4801,
+  "data_sha256": "1946b71e0a86f96a2bcb56093550a42b492ba9ce407ddd7da5142a1e7d9b3029",
+  "threshold": 0.995,
+  "candidates": {
+    "color": {
+      "failed": 5464,
+      "executed": 5464,
+      "detected": 5275,
+      "false": 0,
+      "max_false_score": 0.972196,
+      "within_two_accuracy": 0.976299
+    },
+    "color_flow": {
+      "failed": 5464,
+      "executed": 5464,
+      "detected": 5435,
+      "false": 0,
+      "max_false_score": 0.980227,
+      "within_two_accuracy": 0.979319
+    },
+    "compressed_color": {
+      "failed": 5464,
+      "executed": 5464,
+      "detected": 4613,
+      "false": 1,
+      "max_false_score": 0.996026,
+      "within_two_accuracy": 0.975018
+    },
+    "flow_motion": {
+      "failed": 5464,
+      "executed": 5464,
+      "detected": 4848,
+      "false": 2,
+      "max_false_score": 0.997042,
+      "within_two_accuracy": 0.822474
+    }
+  },
+  "bytes": 14540,
+  "weights_sha256": "475427c7d9bba122565299b6981ccac5e073ecab4f4c833ba67c2a6b087ef2f1",
+  "parity": {
+    "cases": 38408,
+    "max_abs": 1.4007091522216797e-06,
+    "mismatches": 0
+  }
+}

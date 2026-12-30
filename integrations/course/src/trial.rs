@@ -1,5 +1,6 @@
 //! Tick scheduling, interruption, and simulator-only actuator for Shiro Gates.
 use crate::brain::{Action, Brain};
+use crate::recovery::{Monitor, Stats};
 use crate::world::{World, FRAME, FWD, HEIGHT, JUMP, RUN, WIDTH};
 use std::time::Instant;
 pub const TICKS: u16 = 160;
@@ -80,7 +81,36 @@ impl Rate {
         }
     }
 }
+/// Drop exactly one eligible request either side of the actuator. A late
+/// removal still consumes the refractory interval. No wall-clock delay.
+#[derive(Debug, Copy, Clone, Default, PartialEq, Eq)]
+pub enum Loss {
+    #[default]
+    Off,
+    Before,
+    After,
+}
+
+#[derive(Debug, Copy, Clone, Default, PartialEq, Eq)]
+pub struct Exercise {
+    pub loss: Loss,
+    pub gate: usize,
+    pub verify: bool,
+}
+
+#[derive(Debug, Copy, Clone, Default, PartialEq, Eq)]
+pub struct Evidence {
+    pub lost: u16,
+    pub airborne: u16,
+    pub through: u16,
+    pub blocked: u16,
+    pub monitor: Stats,
+}
+
 pub struct Trial {
+    pub exercise: Exercise,
+    pub evidence: Evidence,
+    verifier: Option<Monitor>,
     pub cfg: Config,
     pub status: Status,
     pub world: World,
@@ -125,6 +155,9 @@ impl Trial {
         let (pitch, yaw) = (world.map.pitch, world.map.yaw);
         world.draw(&mut picture, WIDTH, HEIGHT, pitch, yaw);
         Self {
+            exercise: Exercise::default(),
+            evidence: Evidence::default(),
+            verifier: None,
             cfg,
             status: Status::Running,
             world,
@@ -164,6 +197,17 @@ impl Trial {
         }
     }
 
+    pub fn configure(&mut self, settings: Exercise) {
+        assert_eq!(self.tick, 0);
+        assert!(settings.gate < self.world.map.gates.len());
+        self.exercise = if self.cfg.mode == Driver::Stride {
+            settings
+        } else {
+            Exercise::default()
+        };
+        self.verifier = self.exercise.verify.then(Monitor::new);
+    }
+
     pub fn freeze(&mut self) {
         if self.status == Status::Running && self.tick > 0 {
             self.freeze = true;
@@ -184,6 +228,37 @@ impl Trial {
         self.gate_open = false;
         self.press = false;
         self.brain.reset();
+        self.verifier = None;
+    }
+    fn execute(&mut self, mut a: Action) -> Action {
+        if self.changed {
+            if let Some(verifier) = &mut self.verifier {
+                a = verifier.observe(a, &self.picture, self.tick);
+                self.evidence.monitor = verifier.stats;
+            }
+        }
+        // Simulator instrumentation is intentionally downstream from the
+        // monitor and independent of its prediction. No ground truth goes back.
+        let e = self.exercise;
+        let drop = e.loss != Loss::Off
+            && self.evidence.lost == 0
+            && self.world.gate == e.gate
+            && self.world.map.gates[e.gate].z - self.world.z < 1.95
+            && a.keys & JUMP != 0
+            && !self.press
+            && self.tick - self.last_jump >= 9
+            && self.world.grounded();
+        if drop {
+            self.evidence.lost = self.tick;
+            if e.loss == Loss::Before {
+                a.keys &= !JUMP;
+            }
+        }
+        let mut result = self.allowed(a);
+        if drop && e.loss == Loss::After {
+            result.keys &= !JUMP;
+        }
+        result
     }
     fn allowed(&mut self, mut a: Action) -> Action {
         let jump = a.keys & JUMP != 0;
@@ -281,7 +356,7 @@ impl Trial {
         let active = self.gate_open;
         let before = Instant::now();
         let action = match self.proposal(same) {
-            Some(decision) => self.allowed(decision),
+            Some(decision) => self.execute(decision),
             None => {
                 self.disable();
                 Action::default()
@@ -325,7 +400,18 @@ impl Trial {
                 self.equal_actions += 1;
             }
         }
+        let prior = self.world.leaps;
         self.world.step(action.keys, self.yaw, action.yaw);
+        if self.evidence.lost > 0 && self.evidence.through == 0 {
+            if self.evidence.airborne == 0 && self.world.leaps > prior {
+                self.evidence.airborne = t;
+            }
+            if self.world.gate > self.exercise.gate {
+                self.evidence.through = t;
+            } else if self.world.contact {
+                self.evidence.blocked += 1;
+            }
+        }
         if self.finish == 0 && self.world.finished() {
             self.finish = t;
         }

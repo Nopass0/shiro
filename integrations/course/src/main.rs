@@ -4,6 +4,7 @@
 )]
 //! Shiro Gates. Local-only virtual movement. No access to other applications.
 mod brain;
+mod recovery;
 #[cfg(test)]
 mod tests;
 mod trial;

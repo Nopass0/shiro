@@ -3,6 +3,8 @@
 #![allow(dead_code)]
 #[path = "src/brain.rs"]
 mod brain;
+#[path = "src/recovery.rs"]
+mod recovery;
 #[path = "src/trial.rs"]
 mod trial;
 #[path = "src/world.rs"]

@@ -231,3 +231,187 @@ fn missing_frames_during_sparse_drive_cannot_extend_input() {
         assert!(t.stop <= 49);
     }
 }
+
+use crate::trial::{Exercise, Loss};
+use crate::world::BACK;
+
+fn scenario(rate: Rate, loss: Loss, verify: bool) -> Trial {
+    let mut r = Trial::new(Config {
+        rate,
+        ..Config::default()
+    });
+    r.configure(Exercise {
+        gate: 0,
+        loss,
+        verify,
+    });
+    r
+}
+
+#[test]
+fn verification_stays_passive_when_actions_work() {
+    for rate in [
+        Rate::Full,
+        Rate::Half,
+        Rate::Mixed,
+        Rate::Drop,
+        Rate::Quarter,
+    ] {
+        let mut watched = scenario(rate, Loss::Off, true);
+        let mut plain = scenario(rate, Loss::Off, false);
+        while plain.status == Status::Running {
+            watched.step();
+            plain.step();
+            assert_eq!(watched.action, plain.action);
+            assert_eq!(watched.picture, plain.picture);
+            assert_eq!(watched.status, plain.status);
+        }
+        let seen = watched.evidence.monitor;
+        assert_eq!(
+            (seen.alarm, seen.retry, seen.backing, seen.changed),
+            (0, 0, 0, 0)
+        );
+        assert_eq!(seen.probes == 0, rate == Rate::Quarter);
+    }
+}
+
+#[test]
+fn loss_before_the_filter_requires_fresh_pixels() {
+    for (rate, when, reply) in [
+        (Rate::Half, 35, 37),
+        (Rate::Mixed, 36, 39),
+        (Rate::Drop, 36, 39),
+    ] {
+        let mut corrected = scenario(rate, Loss::Before, true);
+        let mut plain = scenario(rate, Loss::Before, false);
+        for i in 1..=when {
+            corrected.step();
+            plain.step();
+            assert_eq!(corrected.action, plain.action);
+            if i < when {
+                assert_eq!(corrected.evidence.lost, 0);
+            }
+        }
+        assert_eq!(corrected.evidence.lost, when);
+        assert_eq!(corrected.action.keys & JUMP, 0);
+        while corrected.tick < reply {
+            corrected.step();
+            assert_eq!(corrected.changed, corrected.tick == reply);
+            if !corrected.changed {
+                assert_eq!(corrected.action, Action::default());
+            }
+        }
+        assert_eq!(corrected.evidence.airborne, reply);
+        assert_eq!(corrected.evidence.monitor.alarm, reply);
+        assert_ne!(corrected.action.keys & JUMP, 0);
+        while corrected.status == Status::Running {
+            corrected.step();
+        }
+        while plain.status == Status::Running {
+            plain.step();
+        }
+        assert!(corrected.finish > 0 && corrected.finish < plain.finish);
+        assert!(plain.evidence.blocked > 0);
+        assert_eq!(corrected.evidence.blocked, 0);
+        assert_eq!(corrected.evidence.monitor.retry, 0);
+    }
+}
+
+#[test]
+fn late_loss_does_not_bypass_guard_and_steps_back_only_after_second_check() {
+    let mut r = scenario(Rate::Half, Loss::After, true);
+    let mut backing = vec![];
+    while r.status == Status::Running {
+        r.step();
+        if r.action.keys & BACK != 0 {
+            backing.push(r.tick);
+        }
+        if (35..=44).contains(&r.tick) {
+            assert_eq!(r.action.keys & JUMP, 0);
+            assert!(r.world.grounded());
+        }
+        if !r.changed {
+            assert_eq!(r.action, Action::default());
+        }
+    }
+    assert_eq!(backing, [39, 41]);
+    let m = r.evidence.monitor;
+    assert_eq!((r.evidence.lost, m.alarm, m.retry), (35, 37, 45));
+    assert_eq!((r.evidence.airborne, r.evidence.through), (45, 49));
+    assert_eq!((r.world.hits, r.finish), (0, 145));
+}
+
+#[test]
+fn stalled_or_cancelled_while_waiting_has_no_retry() {
+    for t in [35, 37, 39, 41, 43] {
+        for cancel in [true, false] {
+            let mut run = scenario(Rate::Half, Loss::After, true);
+            for _ in 0..t {
+                run.step();
+            }
+            let leaps = run.world.leaps;
+            if cancel {
+                run.cancel();
+            } else {
+                run.freeze();
+            }
+            for _ in 0..20 {
+                run.step();
+                assert_eq!(run.action, Action::default());
+                assert_eq!(run.evidence.monitor.retry, 0);
+            }
+            assert_eq!(run.world.leaps, leaps);
+            assert_eq!(
+                run.status,
+                if cancel {
+                    Status::Cancelled
+                } else {
+                    Status::Interrupted
+                }
+            );
+            assert_eq!(run.tick, if cancel { t } else { t + 4 });
+        }
+    }
+}
+
+#[test]
+fn guard_is_in_force_during_loss_exercises() {
+    for fault in [
+        Fault::Focus,
+        Fault::Clock,
+        Fault::Blank,
+        Fault::Mouse,
+        Fault::Frozen,
+    ] {
+        let mut run = Trial::new(Config {
+            fault,
+            rate: Rate::Mixed,
+            ..Config::default()
+        });
+        run.configure(Exercise {
+            loss: Loss::After,
+            gate: 0,
+            verify: true,
+        });
+        while run.status == Status::Running {
+            run.step();
+            if run.tick >= 57 {
+                assert_eq!(run.action, Action::default());
+            }
+        }
+        assert_eq!(run.status, Status::Interrupted);
+        assert!((57..=60).contains(&run.stop));
+    }
+    for mode in [Driver::Periodic, Driver::Gates, Driver::Pace] {
+        let mut run = Trial::new(Config {
+            mode,
+            ..Config::default()
+        });
+        run.configure(Exercise {
+            loss: Loss::After,
+            gate: 1,
+            verify: true,
+        });
+        assert_eq!(run.exercise, Exercise::default());
+    }
+}

@@ -1,0 +1,83 @@
+{
+  "files": {
+    "integrations/course/src/brain.rs": "d25386979a1ff26539a394505527c5ed16662f172b94199171558ea8466851f6",
+    "integrations/course/src/recovery.rs": "b7b913fa22e3ca94bac8b1d6aab323d13fe4d8b5386bffc3eea3461dae26c194",
+    "integrations/course/src/trial.rs": "358b896b92441368c51cc585dc870e7a40e26879512a798b3ff6252ebbfe8f65",
+    "integrations/course/src/world.rs": "176a95b7d5fc9730bbc4621477cf373118361dd0f76496a2934a2b48d95ea205",
+    "integrations/course/src/tests.rs": "9fa5c94b491bce53863e7f8f18a895f372b21868188f1830203e5e5704f1588f",
+    "integrations/course/recovery_check.rs": "342b1095180be1d23ebcd7d3c790f2529ab281e9eafb9ea3c44faa40108020a2",
+    "bench/motion_recovery_fit.py": "22e3af90427936ae5f666f9aace43c6dff2cc70579b0bb0cda7b712a719afa37",
+    "bench/motion_recovery_report.py": "9af73dbef24a6bf76d5daea78e7f2d43cc4b9e01eecb6457b8abb804397ca123",
+    "reports/motion-recovery-dev.json": "a62acda8706aec4045f986434bbe239567983aa7191466e30490818781d8806d",
+    "reports/motion-recovery-pilot.json": "ba1a5d9254513630ea1e556561847811d078069396f386e4c015c61908db3cdb",
+    "shira/optim.py": "8911b9edd5f586aad6017bbbc7a600fd376e86fc17eb57f48c4f7a16a8095393",
+    "models/motion/course.bin": "44c212dd12b7c38d6f662c4ac871bdedea135cb57762591d76cc385b857f0f26",
+    "models/motion/stride.bin": "e7a35547bf911dc3b7829c1d223a0cbfe6a9c7f5e71d614f86cd34678b04ab22",
+    "models/motion/recovery.bin": "475427c7d9bba122565299b6981ccac5e073ecab4f4c833ba67c2a6b087ef2f1"
+  },
+  "toolchain": [
+    "--edition=2021",
+    "-Ctarget-cpu=x86-64",
+    "-Copt-level=3",
+    "-Ccodegen-units=1"
+  ],
+  "development": {
+    "training": [
+      21551,
+      21650
+    ],
+    "twins": [
+      21651,
+      21690
+    ],
+    "pilots": [
+      [
+        31250,
+        31297
+      ],
+      [
+        90312,
+        90333
+      ],
+      [
+        48332,
+        48332
+      ]
+    ]
+  },
+  "test": {
+    "ordinary": [
+      69621,
+      69668
+    ],
+    "wide": [
+      95101,
+      95148
+    ]
+  },
+  "starts": [
+    "stationary",
+    "rolling"
+  ],
+  "rates": [
+    "Full",
+    "Half",
+    "Mixed",
+    "Drop",
+    "Quarter"
+  ],
+  "loss": [
+    "Off",
+    "Before",
+    "After"
+  ],
+  "attempts": 5760,
+  "fault": "Remove the first ground-eligible jump onset within 1.95 units of the plane of gate (seed + rolling) % 3. Before and After differ in whether the normal refractory interval is consumed. No fault information reaches the verifier.",
+  "primary": "For each of 10 Hz, mixed and omitted frames, pool Before and After equally. Require at least 25% fewer blocked ticks at the affected gate and faster next physical takeoff. Both paired upper 95% bounds on the mean differences must be negative. Require no reduction in finish count. Analyse all trials, including unexposed and timed out.",
+  "secondary": "No new or changed command or alarms on intact runs and at 5 Hz. Same number of identified losses on the same ticks. Zero commands on stale frames, disarm by tick 160, no earlier retry than tick of first alarm, and no early return from an interrupted run. Nondecreasing finish count and no increase in blocked ticks at the affected gate at 20 Hz.",
+  "scoring": "Unexposed attempts score zero delay. If the next launch or crossing is absent after exposure, charge through tick 161. Finish time is capped at 160. Resample whole seeds within each layout family including both starts and stages. Identical refresh schedules with missing callbacks and with duplicates are not independent replicates.",
+  "bootstrap": {
+    "draws": 4096,
+    "seed": 731881
+  }
+}
