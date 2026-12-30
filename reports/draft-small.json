@@ -1,0 +1,1279 @@
+{
+  "train": {
+    "n": 18838,
+    "sha256": "eb95cae7c75e4bd0e1e1aba4998b4d9cea0c7233b7e54666a73ffce59c3e1b2e",
+    "counts": {
+      "0": 8732,
+      "1": 1219,
+      "2": 1143,
+      "3": 1151,
+      "4": 1083,
+      "5": 1077,
+      "6": 1091,
+      "7": 1069,
+      "8": 1137,
+      "9": 1136
+    }
+  },
+  "dev": {
+    "n": 3666,
+    "sha256": "28bc7ab5d71cb91664b3517e83d9bf2c10c1fa88d65ac4040402bd79867555af",
+    "counts": {
+      "0": 1678,
+      "1": 230,
+      "2": 224,
+      "3": 225,
+      "4": 222,
+      "5": 219,
+      "6": 221,
+      "7": 219,
+      "8": 215,
+      "9": 213
+    }
+  },
+  "threshold": 0.88,
+  "scores": [
+    {
+      "seed": 710,
+      "method": "adam",
+      "best": {
+        "step": 1300,
+        "loss": 0.009395,
+        "correct": 1393,
+        "errors": 13,
+        "false_read": 0,
+        "wrong_intent": 2,
+        "penalized": 1289
+      },
+      "params": 49426,
+      "elapsed": 34.147,
+      "optimizer_bytes": 395616,
+      "trace": [
+        {
+          "step": 1,
+          "loss": 2.394706,
+          "correct": 0,
+          "errors": 0,
+          "false_read": 0,
+          "wrong_intent": 0,
+          "penalized": 0
+        },
+        {
+          "step": 100,
+          "loss": 0.267314,
+          "correct": 605,
+          "errors": 7,
+          "false_read": 5,
+          "wrong_intent": 0,
+          "penalized": 389
+        },
+        {
+          "step": 200,
+          "loss": 0.046687,
+          "correct": 923,
+          "errors": 6,
+          "false_read": 0,
+          "wrong_intent": 0,
+          "penalized": 875
+        },
+        {
+          "step": 300,
+          "loss": 0.060796,
+          "correct": 1153,
+          "errors": 8,
+          "false_read": 0,
+          "wrong_intent": 3,
+          "penalized": 1089
+        },
+        {
+          "step": 400,
+          "loss": 0.032248,
+          "correct": 1232,
+          "errors": 21,
+          "false_read": 0,
+          "wrong_intent": 16,
+          "penalized": 1064
+        },
+        {
+          "step": 500,
+          "loss": 0.039339,
+          "correct": 1191,
+          "errors": 4,
+          "false_read": 0,
+          "wrong_intent": 2,
+          "penalized": 1159
+        },
+        {
+          "step": 600,
+          "loss": 0.014699,
+          "correct": 1311,
+          "errors": 9,
+          "false_read": 0,
+          "wrong_intent": 3,
+          "penalized": 1239
+        },
+        {
+          "step": 700,
+          "loss": 0.017331,
+          "correct": 1285,
+          "errors": 11,
+          "false_read": 0,
+          "wrong_intent": 6,
+          "penalized": 1197
+        },
+        {
+          "step": 800,
+          "loss": 0.027794,
+          "correct": 1293,
+          "errors": 21,
+          "false_read": 0,
+          "wrong_intent": 14,
+          "penalized": 1125
+        },
+        {
+          "step": 900,
+          "loss": 0.007252,
+          "correct": 1309,
+          "errors": 15,
+          "false_read": 0,
+          "wrong_intent": 8,
+          "penalized": 1189
+        },
+        {
+          "step": 1000,
+          "loss": 0.028158,
+          "correct": 1306,
+          "errors": 28,
+          "false_read": 0,
+          "wrong_intent": 23,
+          "penalized": 1082
+        },
+        {
+          "step": 1100,
+          "loss": 0.006184,
+          "correct": 1237,
+          "errors": 5,
+          "false_read": 0,
+          "wrong_intent": 1,
+          "penalized": 1197
+        },
+        {
+          "step": 1200,
+          "loss": 0.00915,
+          "correct": 1285,
+          "errors": 11,
+          "false_read": 0,
+          "wrong_intent": 6,
+          "penalized": 1197
+        },
+        {
+          "step": 1300,
+          "loss": 0.009395,
+          "correct": 1393,
+          "errors": 13,
+          "false_read": 0,
+          "wrong_intent": 2,
+          "penalized": 1289
+        },
+        {
+          "step": 1400,
+          "loss": 0.01835,
+          "correct": 1272,
+          "errors": 9,
+          "false_read": 0,
+          "wrong_intent": 2,
+          "penalized": 1200
+        },
+        {
+          "step": 1500,
+          "loss": 0.004207,
+          "correct": 1351,
+          "errors": 11,
+          "false_read": 0,
+          "wrong_intent": 5,
+          "penalized": 1263
+        },
+        {
+          "step": 1600,
+          "loss": 0.013834,
+          "correct": 1305,
+          "errors": 11,
+          "false_read": 0,
+          "wrong_intent": 5,
+          "penalized": 1217
+        },
+        {
+          "step": 1700,
+          "loss": 0.02104,
+          "correct": 1332,
+          "errors": 10,
+          "false_read": 0,
+          "wrong_intent": 3,
+          "penalized": 1252
+        },
+        {
+          "step": 1800,
+          "loss": 0.006121,
+          "correct": 1385,
+          "errors": 21,
+          "false_read": 0,
+          "wrong_intent": 9,
+          "penalized": 1217
+        },
+        {
+          "step": 1900,
+          "loss": 0.005312,
+          "correct": 1358,
+          "errors": 19,
+          "false_read": 0,
+          "wrong_intent": 9,
+          "penalized": 1206
+        },
+        {
+          "step": 2000,
+          "loss": 0.007112,
+          "correct": 1302,
+          "errors": 12,
+          "false_read": 0,
+          "wrong_intent": 5,
+          "penalized": 1206
+        }
+      ]
+    },
+    {
+      "seed": 710,
+      "method": "row",
+      "best": {
+        "step": 1000,
+        "loss": 0.016663,
+        "correct": 1397,
+        "errors": 12,
+        "false_read": 0,
+        "wrong_intent": 9,
+        "penalized": 1301
+      },
+      "params": 49426,
+      "elapsed": 31.421,
+      "optimizer_bytes": 123632,
+      "trace": [
+        {
+          "step": 1,
+          "loss": 2.394706,
+          "correct": 0,
+          "errors": 0,
+          "false_read": 0,
+          "wrong_intent": 0,
+          "penalized": 0
+        },
+        {
+          "step": 100,
+          "loss": 0.246285,
+          "correct": 608,
+          "errors": 6,
+          "false_read": 3,
+          "wrong_intent": 0,
+          "penalized": 464
+        },
+        {
+          "step": 200,
+          "loss": 0.063564,
+          "correct": 950,
+          "errors": 10,
+          "false_read": 0,
+          "wrong_intent": 8,
+          "penalized": 870
+        },
+        {
+          "step": 300,
+          "loss": 0.064098,
+          "correct": 1190,
+          "errors": 20,
+          "false_read": 0,
+          "wrong_intent": 14,
+          "penalized": 1030
+        },
+        {
+          "step": 400,
+          "loss": 0.045978,
+          "correct": 1287,
+          "errors": 26,
+          "false_read": 0,
+          "wrong_intent": 20,
+          "penalized": 1079
+        },
+        {
+          "step": 500,
+          "loss": 0.070412,
+          "correct": 1162,
+          "errors": 35,
+          "false_read": 0,
+          "wrong_intent": 30,
+          "penalized": 882
+        },
+        {
+          "step": 600,
+          "loss": 0.018819,
+          "correct": 1280,
+          "errors": 40,
+          "false_read": 1,
+          "wrong_intent": 36,
+          "penalized": 928
+        },
+        {
+          "step": 700,
+          "loss": 0.027073,
+          "correct": 1372,
+          "errors": 30,
+          "false_read": 1,
+          "wrong_intent": 25,
+          "penalized": 1100
+        },
+        {
+          "step": 800,
+          "loss": 0.011233,
+          "correct": 1325,
+          "errors": 27,
+          "false_read": 0,
+          "wrong_intent": 22,
+          "penalized": 1109
+        },
+        {
+          "step": 900,
+          "loss": 0.02242,
+          "correct": 1418,
+          "errors": 36,
+          "false_read": 2,
+          "wrong_intent": 22,
+          "penalized": 1066
+        },
+        {
+          "step": 1000,
+          "loss": 0.016663,
+          "correct": 1397,
+          "errors": 12,
+          "false_read": 0,
+          "wrong_intent": 9,
+          "penalized": 1301
+        },
+        {
+          "step": 1100,
+          "loss": 0.014358,
+          "correct": 1342,
+          "errors": 25,
+          "false_read": 0,
+          "wrong_intent": 17,
+          "penalized": 1142
+        },
+        {
+          "step": 1200,
+          "loss": 0.013153,
+          "correct": 1446,
+          "errors": 56,
+          "false_read": 1,
+          "wrong_intent": 44,
+          "penalized": 966
+        },
+        {
+          "step": 1300,
+          "loss": 0.0109,
+          "correct": 1393,
+          "errors": 49,
+          "false_read": 0,
+          "wrong_intent": 38,
+          "penalized": 1001
+        },
+        {
+          "step": 1400,
+          "loss": 0.042278,
+          "correct": 1417,
+          "errors": 43,
+          "false_read": 5,
+          "wrong_intent": 28,
+          "penalized": 913
+        },
+        {
+          "step": 1500,
+          "loss": 0.007461,
+          "correct": 1432,
+          "errors": 16,
+          "false_read": 3,
+          "wrong_intent": 11,
+          "penalized": 1208
+        },
+        {
+          "step": 1600,
+          "loss": 0.006921,
+          "correct": 1306,
+          "errors": 46,
+          "false_read": 1,
+          "wrong_intent": 41,
+          "penalized": 906
+        },
+        {
+          "step": 1700,
+          "loss": 0.021403,
+          "correct": 1405,
+          "errors": 53,
+          "false_read": 2,
+          "wrong_intent": 48,
+          "penalized": 917
+        },
+        {
+          "step": 1800,
+          "loss": 0.005864,
+          "correct": 1458,
+          "errors": 52,
+          "false_read": 2,
+          "wrong_intent": 44,
+          "penalized": 978
+        },
+        {
+          "step": 1900,
+          "loss": 0.013364,
+          "correct": 1281,
+          "errors": 62,
+          "false_read": 0,
+          "wrong_intent": 56,
+          "penalized": 785
+        },
+        {
+          "step": 2000,
+          "loss": 0.002052,
+          "correct": 1252,
+          "errors": 20,
+          "false_read": 0,
+          "wrong_intent": 15,
+          "penalized": 1092
+        }
+      ]
+    },
+    {
+      "seed": 1710,
+      "method": "adam",
+      "best": {
+        "step": 1700,
+        "loss": 0.006429,
+        "correct": 1462,
+        "errors": 16,
+        "false_read": 0,
+        "wrong_intent": 7,
+        "penalized": 1334
+      },
+      "params": 49426,
+      "elapsed": 32.952,
+      "optimizer_bytes": 395616,
+      "trace": [
+        {
+          "step": 1,
+          "loss": 2.342665,
+          "correct": 0,
+          "errors": 0,
+          "false_read": 0,
+          "wrong_intent": 0,
+          "penalized": 0
+        },
+        {
+          "step": 100,
+          "loss": 0.241761,
+          "correct": 607,
+          "errors": 3,
+          "false_read": 0,
+          "wrong_intent": 0,
+          "penalized": 583
+        },
+        {
+          "step": 200,
+          "loss": 0.053756,
+          "correct": 994,
+          "errors": 11,
+          "false_read": 0,
+          "wrong_intent": 3,
+          "penalized": 906
+        },
+        {
+          "step": 300,
+          "loss": 0.03751,
+          "correct": 1155,
+          "errors": 7,
+          "false_read": 0,
+          "wrong_intent": 3,
+          "penalized": 1099
+        },
+        {
+          "step": 400,
+          "loss": 0.04232,
+          "correct": 1170,
+          "errors": 16,
+          "false_read": 0,
+          "wrong_intent": 9,
+          "penalized": 1042
+        },
+        {
+          "step": 500,
+          "loss": 0.026955,
+          "correct": 1240,
+          "errors": 14,
+          "false_read": 1,
+          "wrong_intent": 7,
+          "penalized": 1096
+        },
+        {
+          "step": 600,
+          "loss": 0.01993,
+          "correct": 1296,
+          "errors": 22,
+          "false_read": 0,
+          "wrong_intent": 13,
+          "penalized": 1120
+        },
+        {
+          "step": 700,
+          "loss": 0.010674,
+          "correct": 1416,
+          "errors": 24,
+          "false_read": 1,
+          "wrong_intent": 18,
+          "penalized": 1192
+        },
+        {
+          "step": 800,
+          "loss": 0.023159,
+          "correct": 1370,
+          "errors": 14,
+          "false_read": 1,
+          "wrong_intent": 7,
+          "penalized": 1226
+        },
+        {
+          "step": 900,
+          "loss": 0.022382,
+          "correct": 1302,
+          "errors": 15,
+          "false_read": 0,
+          "wrong_intent": 8,
+          "penalized": 1182
+        },
+        {
+          "step": 1000,
+          "loss": 0.013852,
+          "correct": 1357,
+          "errors": 21,
+          "false_read": 0,
+          "wrong_intent": 12,
+          "penalized": 1189
+        },
+        {
+          "step": 1100,
+          "loss": 0.005215,
+          "correct": 1365,
+          "errors": 20,
+          "false_read": 0,
+          "wrong_intent": 12,
+          "penalized": 1205
+        },
+        {
+          "step": 1200,
+          "loss": 0.016177,
+          "correct": 1385,
+          "errors": 22,
+          "false_read": 2,
+          "wrong_intent": 15,
+          "penalized": 1145
+        },
+        {
+          "step": 1300,
+          "loss": 0.006045,
+          "correct": 1410,
+          "errors": 30,
+          "false_read": 2,
+          "wrong_intent": 15,
+          "penalized": 1106
+        },
+        {
+          "step": 1400,
+          "loss": 0.031393,
+          "correct": 1333,
+          "errors": 15,
+          "false_read": 1,
+          "wrong_intent": 7,
+          "penalized": 1181
+        },
+        {
+          "step": 1500,
+          "loss": 0.010011,
+          "correct": 1358,
+          "errors": 10,
+          "false_read": 1,
+          "wrong_intent": 5,
+          "penalized": 1246
+        },
+        {
+          "step": 1600,
+          "loss": 0.005178,
+          "correct": 1387,
+          "errors": 9,
+          "false_read": 2,
+          "wrong_intent": 3,
+          "penalized": 1251
+        },
+        {
+          "step": 1700,
+          "loss": 0.006429,
+          "correct": 1462,
+          "errors": 16,
+          "false_read": 0,
+          "wrong_intent": 7,
+          "penalized": 1334
+        },
+        {
+          "step": 1800,
+          "loss": 0.004299,
+          "correct": 1373,
+          "errors": 14,
+          "false_read": 3,
+          "wrong_intent": 6,
+          "penalized": 1165
+        },
+        {
+          "step": 1900,
+          "loss": 0.008536,
+          "correct": 1210,
+          "errors": 9,
+          "false_read": 0,
+          "wrong_intent": 6,
+          "penalized": 1138
+        },
+        {
+          "step": 2000,
+          "loss": 0.003175,
+          "correct": 1467,
+          "errors": 21,
+          "false_read": 1,
+          "wrong_intent": 12,
+          "penalized": 1267
+        }
+      ]
+    },
+    {
+      "seed": 1710,
+      "method": "row",
+      "best": {
+        "step": 1200,
+        "loss": 0.03557,
+        "correct": 1455,
+        "errors": 28,
+        "false_read": 3,
+        "wrong_intent": 20,
+        "penalized": 1135
+      },
+      "params": 49426,
+      "elapsed": 30.452,
+      "optimizer_bytes": 123632,
+      "trace": [
+        {
+          "step": 1,
+          "loss": 2.342665,
+          "correct": 0,
+          "errors": 0,
+          "false_read": 0,
+          "wrong_intent": 0,
+          "penalized": 0
+        },
+        {
+          "step": 100,
+          "loss": 0.30633,
+          "correct": 519,
+          "errors": 5,
+          "false_read": 1,
+          "wrong_intent": 0,
+          "penalized": 447
+        },
+        {
+          "step": 200,
+          "loss": 0.079362,
+          "correct": 975,
+          "errors": 16,
+          "false_read": 0,
+          "wrong_intent": 5,
+          "penalized": 847
+        },
+        {
+          "step": 300,
+          "loss": 0.060162,
+          "correct": 1124,
+          "errors": 11,
+          "false_read": 0,
+          "wrong_intent": 8,
+          "penalized": 1036
+        },
+        {
+          "step": 400,
+          "loss": 0.055856,
+          "correct": 1238,
+          "errors": 24,
+          "false_read": 0,
+          "wrong_intent": 19,
+          "penalized": 1046
+        },
+        {
+          "step": 500,
+          "loss": 0.044958,
+          "correct": 1240,
+          "errors": 23,
+          "false_read": 0,
+          "wrong_intent": 16,
+          "penalized": 1056
+        },
+        {
+          "step": 600,
+          "loss": 0.025587,
+          "correct": 1453,
+          "errors": 50,
+          "false_read": 0,
+          "wrong_intent": 24,
+          "penalized": 1053
+        },
+        {
+          "step": 700,
+          "loss": 0.029016,
+          "correct": 1345,
+          "errors": 36,
+          "false_read": 1,
+          "wrong_intent": 27,
+          "penalized": 1025
+        },
+        {
+          "step": 800,
+          "loss": 0.065271,
+          "correct": 1426,
+          "errors": 34,
+          "false_read": 3,
+          "wrong_intent": 21,
+          "penalized": 1058
+        },
+        {
+          "step": 900,
+          "loss": 0.017555,
+          "correct": 1398,
+          "errors": 38,
+          "false_read": 0,
+          "wrong_intent": 33,
+          "penalized": 1094
+        },
+        {
+          "step": 1000,
+          "loss": 0.011939,
+          "correct": 1309,
+          "errors": 36,
+          "false_read": 1,
+          "wrong_intent": 28,
+          "penalized": 989
+        },
+        {
+          "step": 1100,
+          "loss": 0.007012,
+          "correct": 1356,
+          "errors": 32,
+          "false_read": 0,
+          "wrong_intent": 26,
+          "penalized": 1100
+        },
+        {
+          "step": 1200,
+          "loss": 0.03557,
+          "correct": 1455,
+          "errors": 28,
+          "false_read": 3,
+          "wrong_intent": 20,
+          "penalized": 1135
+        },
+        {
+          "step": 1300,
+          "loss": 0.055088,
+          "correct": 1427,
+          "errors": 32,
+          "false_read": 3,
+          "wrong_intent": 23,
+          "penalized": 1075
+        },
+        {
+          "step": 1400,
+          "loss": 0.047442,
+          "correct": 1461,
+          "errors": 53,
+          "false_read": 3,
+          "wrong_intent": 46,
+          "penalized": 941
+        },
+        {
+          "step": 1500,
+          "loss": 0.026137,
+          "correct": 1437,
+          "errors": 57,
+          "false_read": 2,
+          "wrong_intent": 48,
+          "penalized": 917
+        },
+        {
+          "step": 1600,
+          "loss": 0.019831,
+          "correct": 1381,
+          "errors": 20,
+          "false_read": 3,
+          "wrong_intent": 15,
+          "penalized": 1125
+        },
+        {
+          "step": 1700,
+          "loss": 0.008401,
+          "correct": 1504,
+          "errors": 43,
+          "false_read": 3,
+          "wrong_intent": 30,
+          "penalized": 1064
+        },
+        {
+          "step": 1800,
+          "loss": 0.027591,
+          "correct": 1365,
+          "errors": 26,
+          "false_read": 4,
+          "wrong_intent": 16,
+          "penalized": 1029
+        },
+        {
+          "step": 1900,
+          "loss": 0.003127,
+          "correct": 1436,
+          "errors": 49,
+          "false_read": 4,
+          "wrong_intent": 34,
+          "penalized": 916
+        },
+        {
+          "step": 2000,
+          "loss": 0.00485,
+          "correct": 1446,
+          "errors": 33,
+          "false_read": 3,
+          "wrong_intent": 18,
+          "penalized": 1086
+        }
+      ]
+    },
+    {
+      "seed": 2710,
+      "method": "adam",
+      "best": {
+        "step": 1500,
+        "loss": 0.005698,
+        "correct": 1440,
+        "errors": 7,
+        "false_read": 1,
+        "wrong_intent": 2,
+        "penalized": 1352
+      },
+      "params": 49426,
+      "elapsed": 19.147,
+      "optimizer_bytes": 395616,
+      "trace": [
+        {
+          "step": 1,
+          "loss": 2.416764,
+          "correct": 0,
+          "errors": 0,
+          "false_read": 0,
+          "wrong_intent": 0,
+          "penalized": 0
+        },
+        {
+          "step": 100,
+          "loss": 0.290045,
+          "correct": 591,
+          "errors": 4,
+          "false_read": 2,
+          "wrong_intent": 0,
+          "penalized": 495
+        },
+        {
+          "step": 200,
+          "loss": 0.103495,
+          "correct": 1069,
+          "errors": 19,
+          "false_read": 2,
+          "wrong_intent": 9,
+          "penalized": 853
+        },
+        {
+          "step": 300,
+          "loss": 0.045902,
+          "correct": 1202,
+          "errors": 14,
+          "false_read": 0,
+          "wrong_intent": 6,
+          "penalized": 1090
+        },
+        {
+          "step": 400,
+          "loss": 0.029745,
+          "correct": 1274,
+          "errors": 18,
+          "false_read": 0,
+          "wrong_intent": 9,
+          "penalized": 1130
+        },
+        {
+          "step": 500,
+          "loss": 0.030497,
+          "correct": 1329,
+          "errors": 24,
+          "false_read": 1,
+          "wrong_intent": 15,
+          "penalized": 1105
+        },
+        {
+          "step": 600,
+          "loss": 0.028062,
+          "correct": 1335,
+          "errors": 8,
+          "false_read": 0,
+          "wrong_intent": 1,
+          "penalized": 1271
+        },
+        {
+          "step": 700,
+          "loss": 0.009871,
+          "correct": 1313,
+          "errors": 8,
+          "false_read": 1,
+          "wrong_intent": 3,
+          "penalized": 1217
+        },
+        {
+          "step": 800,
+          "loss": 0.008017,
+          "correct": 1364,
+          "errors": 10,
+          "false_read": 0,
+          "wrong_intent": 2,
+          "penalized": 1284
+        },
+        {
+          "step": 900,
+          "loss": 0.005856,
+          "correct": 1360,
+          "errors": 24,
+          "false_read": 1,
+          "wrong_intent": 15,
+          "penalized": 1136
+        },
+        {
+          "step": 1000,
+          "loss": 0.014693,
+          "correct": 1395,
+          "errors": 19,
+          "false_read": 1,
+          "wrong_intent": 13,
+          "penalized": 1211
+        },
+        {
+          "step": 1100,
+          "loss": 0.020966,
+          "correct": 1404,
+          "errors": 22,
+          "false_read": 1,
+          "wrong_intent": 18,
+          "penalized": 1196
+        },
+        {
+          "step": 1200,
+          "loss": 0.01379,
+          "correct": 1401,
+          "errors": 48,
+          "false_read": 1,
+          "wrong_intent": 42,
+          "penalized": 985
+        },
+        {
+          "step": 1300,
+          "loss": 0.021148,
+          "correct": 1269,
+          "errors": 35,
+          "false_read": 0,
+          "wrong_intent": 28,
+          "penalized": 989
+        },
+        {
+          "step": 1400,
+          "loss": 0.005533,
+          "correct": 1327,
+          "errors": 7,
+          "false_read": 0,
+          "wrong_intent": 3,
+          "penalized": 1271
+        },
+        {
+          "step": 1500,
+          "loss": 0.005698,
+          "correct": 1440,
+          "errors": 7,
+          "false_read": 1,
+          "wrong_intent": 2,
+          "penalized": 1352
+        },
+        {
+          "step": 1600,
+          "loss": 0.003172,
+          "correct": 1399,
+          "errors": 24,
+          "false_read": 2,
+          "wrong_intent": 14,
+          "penalized": 1143
+        },
+        {
+          "step": 1700,
+          "loss": 0.010388,
+          "correct": 1416,
+          "errors": 21,
+          "false_read": 0,
+          "wrong_intent": 10,
+          "penalized": 1248
+        },
+        {
+          "step": 1800,
+          "loss": 0.003143,
+          "correct": 1426,
+          "errors": 56,
+          "false_read": 2,
+          "wrong_intent": 47,
+          "penalized": 914
+        },
+        {
+          "step": 1900,
+          "loss": 0.006668,
+          "correct": 1380,
+          "errors": 31,
+          "false_read": 0,
+          "wrong_intent": 23,
+          "penalized": 1132
+        },
+        {
+          "step": 2000,
+          "loss": 0.003189,
+          "correct": 1407,
+          "errors": 13,
+          "false_read": 0,
+          "wrong_intent": 7,
+          "penalized": 1303
+        }
+      ]
+    },
+    {
+      "seed": 2710,
+      "method": "row",
+      "best": {
+        "step": 1500,
+        "loss": 0.07729,
+        "correct": 1486,
+        "errors": 32,
+        "false_read": 0,
+        "wrong_intent": 21,
+        "penalized": 1230
+      },
+      "params": 49426,
+      "elapsed": 58.962,
+      "optimizer_bytes": 123632,
+      "trace": [
+        {
+          "step": 1,
+          "loss": 2.416764,
+          "correct": 0,
+          "errors": 0,
+          "false_read": 0,
+          "wrong_intent": 0,
+          "penalized": 0
+        },
+        {
+          "step": 100,
+          "loss": 0.348052,
+          "correct": 523,
+          "errors": 3,
+          "false_read": 0,
+          "wrong_intent": 0,
+          "penalized": 499
+        },
+        {
+          "step": 200,
+          "loss": 0.092355,
+          "correct": 1051,
+          "errors": 7,
+          "false_read": 0,
+          "wrong_intent": 2,
+          "penalized": 995
+        },
+        {
+          "step": 300,
+          "loss": 0.060885,
+          "correct": 1191,
+          "errors": 4,
+          "false_read": 0,
+          "wrong_intent": 1,
+          "penalized": 1159
+        },
+        {
+          "step": 400,
+          "loss": 0.033629,
+          "correct": 1275,
+          "errors": 12,
+          "false_read": 0,
+          "wrong_intent": 8,
+          "penalized": 1179
+        },
+        {
+          "step": 500,
+          "loss": 0.039394,
+          "correct": 1392,
+          "errors": 31,
+          "false_read": 0,
+          "wrong_intent": 18,
+          "penalized": 1144
+        },
+        {
+          "step": 600,
+          "loss": 0.033664,
+          "correct": 1330,
+          "errors": 16,
+          "false_read": 0,
+          "wrong_intent": 8,
+          "penalized": 1202
+        },
+        {
+          "step": 700,
+          "loss": 0.01255,
+          "correct": 1321,
+          "errors": 15,
+          "false_read": 0,
+          "wrong_intent": 3,
+          "penalized": 1201
+        },
+        {
+          "step": 800,
+          "loss": 0.015425,
+          "correct": 1368,
+          "errors": 48,
+          "false_read": 0,
+          "wrong_intent": 32,
+          "penalized": 984
+        },
+        {
+          "step": 900,
+          "loss": 0.014661,
+          "correct": 1413,
+          "errors": 74,
+          "false_read": 0,
+          "wrong_intent": 55,
+          "penalized": 821
+        },
+        {
+          "step": 1000,
+          "loss": 0.009841,
+          "correct": 1353,
+          "errors": 22,
+          "false_read": 0,
+          "wrong_intent": 16,
+          "penalized": 1177
+        },
+        {
+          "step": 1100,
+          "loss": 0.031894,
+          "correct": 1353,
+          "errors": 37,
+          "false_read": 0,
+          "wrong_intent": 33,
+          "penalized": 1057
+        },
+        {
+          "step": 1200,
+          "loss": 0.005557,
+          "correct": 1445,
+          "errors": 57,
+          "false_read": 1,
+          "wrong_intent": 47,
+          "penalized": 957
+        },
+        {
+          "step": 1300,
+          "loss": 0.006689,
+          "correct": 1448,
+          "errors": 67,
+          "false_read": 1,
+          "wrong_intent": 48,
+          "penalized": 880
+        },
+        {
+          "step": 1400,
+          "loss": 0.008098,
+          "correct": 1445,
+          "errors": 31,
+          "false_read": 2,
+          "wrong_intent": 20,
+          "penalized": 1133
+        },
+        {
+          "step": 1500,
+          "loss": 0.07729,
+          "correct": 1486,
+          "errors": 32,
+          "false_read": 0,
+          "wrong_intent": 21,
+          "penalized": 1230
+        },
+        {
+          "step": 1600,
+          "loss": 0.016238,
+          "correct": 1396,
+          "errors": 46,
+          "false_read": 0,
+          "wrong_intent": 38,
+          "penalized": 1028
+        },
+        {
+          "step": 1700,
+          "loss": 0.022478,
+          "correct": 1413,
+          "errors": 80,
+          "false_read": 0,
+          "wrong_intent": 65,
+          "penalized": 773
+        },
+        {
+          "step": 1800,
+          "loss": 0.048615,
+          "correct": 1419,
+          "errors": 79,
+          "false_read": 0,
+          "wrong_intent": 71,
+          "penalized": 787
+        },
+        {
+          "step": 1900,
+          "loss": 0.017949,
+          "correct": 1441,
+          "errors": 41,
+          "false_read": 0,
+          "wrong_intent": 31,
+          "penalized": 1113
+        },
+        {
+          "step": 2000,
+          "loss": 0.031,
+          "correct": 1441,
+          "errors": 77,
+          "false_read": 0,
+          "wrong_intent": 60,
+          "penalized": 825
+        }
+      ]
+    }
+  ]
+}

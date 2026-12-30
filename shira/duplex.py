@@ -212,13 +212,14 @@ class Front:
 
 
 class Decoder:
-    def __init__(self, listener, notify, ear=None, support=None, readback=None, one_value=None):
+    def __init__(self, listener, notify, ear=None, support=None, readback=None, one_value=None, draft_intent=None):
         self.net = listener
         self.race = 0
         self.ear = ear
         self.support = support
         self.readback = readback
         self.one_value = one_value
+        self.draft_intent = draft_intent
         self.form = None
         self.in_chat = False
         self.in_file = False
@@ -383,7 +384,7 @@ class Decoder:
                 else:
                     from .agenda_speech import suggest
                     try:
-                        cue = suggest(text, self.net.turn_scores)
+                        cue = suggest(text, self.net.turn_scores, self.draft_intent)
                     except (ValueError, ArithmeticError, TypeError, IndexError):
                         cue = None
                     if cue:

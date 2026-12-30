@@ -503,9 +503,15 @@ impl App {
             | "озвучь черновик"
             | "прочитай черновик"
             | "прочитай текст черновика" => {
-                if spoken && (!r.hands_free || !self.file_voice_ready()) {
-                    self.state.reader.notice =
-                        "Сначала разреши отвечать вслух для этого файла.".into();
+                // A voice decision must have consumed the matching turn in draft_cue.
+                // Text alone cannot confirm a missing or ambiguous acoustic vote.
+                if spoken {
+                    self.state.reader.notice = if !r.hands_free || !self.file_voice_ready() {
+                        "Сначала разреши отвечать вслух для этого файла."
+                    } else {
+                        "Не уверена в команде. Повтори или выбери кнопку у черновика."
+                    }
+                    .into();
                     return true;
                 }
                 Action::Speak

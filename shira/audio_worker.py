@@ -367,6 +367,15 @@ class Audio:
                         one_value = OneValue(path, self.models / "slot_words.tsv")
                     except (ValueError, KeyError, OSError, EOFError):
                         pass
+                from .draft_intent import FILENAME, Intent
+
+                draft_intent = None
+                path = self.models / FILENAME
+                if path.is_file():
+                    try:
+                        draft_intent = Intent(path)
+                    except (ValueError, KeyError, OSError, EOFError):
+                        pass
                 dec = Decoder(
                     Listener(
                         self.base,
@@ -378,6 +387,7 @@ class Audio:
                     support,
                     readback,
                     one_value,
+                    draft_intent,
                 )
             if job[0] == "seal":
                 if job[2] == self.listen_id and job[1] >= self.min_id:

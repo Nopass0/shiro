@@ -134,6 +134,7 @@ OPTIONAL_MODELS = (
     "phrase_context.npz",
     "phrase_gate.npz",
     "agenda_clock.npz",
+    "draft_intent.npz",
     "agenda_purpose.npz",
     "panel.onnx",
     "desk.npz",

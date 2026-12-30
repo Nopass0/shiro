@@ -1,0 +1,518 @@
+[
+  {
+    "file": "runs/agenda/short2/adam-1710.npz",
+    "sha256": "e6f9287c720124f7d1531aad3031d5512a9a38e6f3fdd9ad4e3ce932e834e95f",
+    "stats": {
+      "dev": {
+        "all": {
+          "bank": {
+            "targets": 100,
+            "controls": 192,
+            "ok": 87,
+            "wrong": 0,
+            "spurious": 0,
+            "false_read": 0
+          },
+          "text": {
+            "targets": 100,
+            "controls": 192,
+            "ok": 82,
+            "wrong": 1,
+            "spurious": 4,
+            "false_read": 3
+          },
+          "guard": {
+            "targets": 100,
+            "controls": 192,
+            "ok": 88,
+            "wrong": 0,
+            "spurious": 0,
+            "false_read": 0
+          },
+          "joint": {
+            "targets": 100,
+            "controls": 192,
+            "ok": 88,
+            "wrong": 0,
+            "spurious": 0,
+            "false_read": 0
+          }
+        }
+      }
+    },
+    "sets": []
+  },
+  {
+    "file": "runs/agenda/short2/adam-2710.npz",
+    "sha256": "e1d448504864a07a4d47a3503ba862693c827694b3a8dbcfe1a5df141b150a14",
+    "stats": {
+      "dev": {
+        "all": {
+          "bank": {
+            "targets": 100,
+            "controls": 192,
+            "ok": 87,
+            "wrong": 0,
+            "spurious": 0,
+            "false_read": 0
+          },
+          "text": {
+            "targets": 100,
+            "controls": 192,
+            "ok": 84,
+            "wrong": 1,
+            "spurious": 3,
+            "false_read": 2
+          },
+          "guard": {
+            "targets": 100,
+            "controls": 192,
+            "ok": 88,
+            "wrong": 0,
+            "spurious": 0,
+            "false_read": 0
+          },
+          "joint": {
+            "targets": 100,
+            "controls": 192,
+            "ok": 88,
+            "wrong": 0,
+            "spurious": 0,
+            "false_read": 0
+          }
+        }
+      }
+    },
+    "sets": []
+  },
+  {
+    "file": "runs/agenda/short2/adam-710.npz",
+    "sha256": "f6777913c8b2c286966a074ea207b4839439fdc5b659fb94babb6176fb6fde0f",
+    "stats": {
+      "dev": {
+        "all": {
+          "bank": {
+            "targets": 100,
+            "controls": 192,
+            "ok": 87,
+            "wrong": 0,
+            "spurious": 0,
+            "false_read": 0
+          },
+          "text": {
+            "targets": 100,
+            "controls": 192,
+            "ok": 81,
+            "wrong": 0,
+            "spurious": 2,
+            "false_read": 2
+          },
+          "guard": {
+            "targets": 100,
+            "controls": 192,
+            "ok": 88,
+            "wrong": 0,
+            "spurious": 0,
+            "false_read": 0
+          },
+          "joint": {
+            "targets": 100,
+            "controls": 192,
+            "ok": 88,
+            "wrong": 0,
+            "spurious": 0,
+            "false_read": 0
+          }
+        }
+      }
+    },
+    "sets": []
+  },
+  {
+    "file": "runs/agenda/short2/row-1710.npz",
+    "sha256": "77fc91df7ed59697c234c796add4e83926e88357e80b3b0817bd91c02c8ebb35",
+    "stats": {
+      "dev": {
+        "all": {
+          "bank": {
+            "targets": 100,
+            "controls": 192,
+            "ok": 87,
+            "wrong": 0,
+            "spurious": 0,
+            "false_read": 0
+          },
+          "text": {
+            "targets": 100,
+            "controls": 192,
+            "ok": 82,
+            "wrong": 0,
+            "spurious": 2,
+            "false_read": 1
+          },
+          "guard": {
+            "targets": 100,
+            "controls": 192,
+            "ok": 88,
+            "wrong": 0,
+            "spurious": 0,
+            "false_read": 0
+          },
+          "joint": {
+            "targets": 100,
+            "controls": 192,
+            "ok": 88,
+            "wrong": 0,
+            "spurious": 0,
+            "false_read": 0
+          }
+        }
+      }
+    },
+    "sets": []
+  },
+  {
+    "file": "runs/agenda/short2/row-2710.npz",
+    "sha256": "560176519e9f836fc3bf29714cebb584d1ba50518872c13acd4c30cd21590127",
+    "stats": {
+      "dev": {
+        "all": {
+          "bank": {
+            "targets": 100,
+            "controls": 192,
+            "ok": 87,
+            "wrong": 0,
+            "spurious": 0,
+            "false_read": 0
+          },
+          "text": {
+            "targets": 100,
+            "controls": 192,
+            "ok": 77,
+            "wrong": 1,
+            "spurious": 3,
+            "false_read": 2
+          },
+          "guard": {
+            "targets": 100,
+            "controls": 192,
+            "ok": 88,
+            "wrong": 0,
+            "spurious": 0,
+            "false_read": 0
+          },
+          "joint": {
+            "targets": 100,
+            "controls": 192,
+            "ok": 88,
+            "wrong": 0,
+            "spurious": 0,
+            "false_read": 0
+          }
+        }
+      }
+    },
+    "sets": []
+  },
+  {
+    "file": "runs/agenda/short2/row-710.npz",
+    "sha256": "dd8e85047c831886f24ac43ed946595d9d516afc5e52661541fa500f02e995b2",
+    "stats": {
+      "dev": {
+        "all": {
+          "bank": {
+            "targets": 100,
+            "controls": 192,
+            "ok": 87,
+            "wrong": 0,
+            "spurious": 0,
+            "false_read": 0
+          },
+          "text": {
+            "targets": 100,
+            "controls": 192,
+            "ok": 79,
+            "wrong": 0,
+            "spurious": 8,
+            "false_read": 2
+          },
+          "guard": {
+            "targets": 100,
+            "controls": 192,
+            "ok": 88,
+            "wrong": 0,
+            "spurious": 0,
+            "false_read": 0
+          },
+          "joint": {
+            "targets": 100,
+            "controls": 192,
+            "ok": 88,
+            "wrong": 0,
+            "spurious": 0,
+            "false_read": 0
+          }
+        }
+      }
+    },
+    "sets": []
+  },
+  {
+    "file": "runs/agenda/short1/adam-1710.npz",
+    "sha256": "3fbd8b69ddbbb91541c761b60c6afe19fb86f2cb2d13bc98caf7cdaba3577ef6",
+    "stats": {
+      "dev": {
+        "all": {
+          "bank": {
+            "targets": 100,
+            "controls": 192,
+            "ok": 87,
+            "wrong": 0,
+            "spurious": 0,
+            "false_read": 0
+          },
+          "text": {
+            "targets": 100,
+            "controls": 192,
+            "ok": 85,
+            "wrong": 1,
+            "spurious": 18,
+            "false_read": 10
+          },
+          "guard": {
+            "targets": 100,
+            "controls": 192,
+            "ok": 88,
+            "wrong": 0,
+            "spurious": 1,
+            "false_read": 0
+          },
+          "joint": {
+            "targets": 100,
+            "controls": 192,
+            "ok": 88,
+            "wrong": 0,
+            "spurious": 1,
+            "false_read": 0
+          }
+        }
+      }
+    },
+    "sets": []
+  },
+  {
+    "file": "runs/agenda/short1/adam-2710.npz",
+    "sha256": "7b8ae79a44524156dfca3986703b5b0beacf1a718d3f155f6300d23192da4487",
+    "stats": {
+      "dev": {
+        "all": {
+          "bank": {
+            "targets": 100,
+            "controls": 192,
+            "ok": 87,
+            "wrong": 0,
+            "spurious": 0,
+            "false_read": 0
+          },
+          "text": {
+            "targets": 100,
+            "controls": 192,
+            "ok": 84,
+            "wrong": 2,
+            "spurious": 25,
+            "false_read": 17
+          },
+          "guard": {
+            "targets": 100,
+            "controls": 192,
+            "ok": 88,
+            "wrong": 0,
+            "spurious": 1,
+            "false_read": 0
+          },
+          "joint": {
+            "targets": 100,
+            "controls": 192,
+            "ok": 88,
+            "wrong": 0,
+            "spurious": 1,
+            "false_read": 0
+          }
+        }
+      }
+    },
+    "sets": []
+  },
+  {
+    "file": "runs/agenda/short1/adam-710.npz",
+    "sha256": "30d97148fc41b336ccb001d7ae4822526432dabce2c8b0131bdb276c0e74588c",
+    "stats": {
+      "dev": {
+        "all": {
+          "bank": {
+            "targets": 100,
+            "controls": 192,
+            "ok": 87,
+            "wrong": 0,
+            "spurious": 0,
+            "false_read": 0
+          },
+          "text": {
+            "targets": 100,
+            "controls": 192,
+            "ok": 88,
+            "wrong": 1,
+            "spurious": 18,
+            "false_read": 10
+          },
+          "guard": {
+            "targets": 100,
+            "controls": 192,
+            "ok": 88,
+            "wrong": 0,
+            "spurious": 1,
+            "false_read": 0
+          },
+          "joint": {
+            "targets": 100,
+            "controls": 192,
+            "ok": 88,
+            "wrong": 0,
+            "spurious": 1,
+            "false_read": 0
+          }
+        }
+      }
+    },
+    "sets": []
+  },
+  {
+    "file": "runs/agenda/short1/row-1710.npz",
+    "sha256": "63db4062b6a4fdacd090e6e3f4a66c8433f2247046e400223a8fed2bd8fbc1d8",
+    "stats": {
+      "dev": {
+        "all": {
+          "bank": {
+            "targets": 100,
+            "controls": 192,
+            "ok": 87,
+            "wrong": 0,
+            "spurious": 0,
+            "false_read": 0
+          },
+          "text": {
+            "targets": 100,
+            "controls": 192,
+            "ok": 85,
+            "wrong": 1,
+            "spurious": 24,
+            "false_read": 20
+          },
+          "guard": {
+            "targets": 100,
+            "controls": 192,
+            "ok": 88,
+            "wrong": 0,
+            "spurious": 0,
+            "false_read": 0
+          },
+          "joint": {
+            "targets": 100,
+            "controls": 192,
+            "ok": 88,
+            "wrong": 0,
+            "spurious": 0,
+            "false_read": 0
+          }
+        }
+      }
+    },
+    "sets": []
+  },
+  {
+    "file": "runs/agenda/short1/row-2710.npz",
+    "sha256": "7d1f76c2cb05fbc8f659329eeded1fedeb6964158adec2dbda6f509861ade074",
+    "stats": {
+      "dev": {
+        "all": {
+          "bank": {
+            "targets": 100,
+            "controls": 192,
+            "ok": 87,
+            "wrong": 0,
+            "spurious": 0,
+            "false_read": 0
+          },
+          "text": {
+            "targets": 100,
+            "controls": 192,
+            "ok": 86,
+            "wrong": 2,
+            "spurious": 32,
+            "false_read": 12
+          },
+          "guard": {
+            "targets": 100,
+            "controls": 192,
+            "ok": 88,
+            "wrong": 0,
+            "spurious": 1,
+            "false_read": 0
+          },
+          "joint": {
+            "targets": 100,
+            "controls": 192,
+            "ok": 88,
+            "wrong": 0,
+            "spurious": 1,
+            "false_read": 0
+          }
+        }
+      }
+    },
+    "sets": []
+  },
+  {
+    "file": "runs/agenda/short1/row-710.npz",
+    "sha256": "0ede8f06a2460571055f5728a05bb1f43f8f9279ad63fb09c10a29bd966d4df8",
+    "stats": {
+      "dev": {
+        "all": {
+          "bank": {
+            "targets": 100,
+            "controls": 192,
+            "ok": 87,
+            "wrong": 0,
+            "spurious": 0,
+            "false_read": 0
+          },
+          "text": {
+            "targets": 100,
+            "controls": 192,
+            "ok": 89,
+            "wrong": 1,
+            "spurious": 35,
+            "false_read": 22
+          },
+          "guard": {
+            "targets": 100,
+            "controls": 192,
+            "ok": 88,
+            "wrong": 0,
+            "spurious": 1,
+            "false_read": 0
+          },
+          "joint": {
+            "targets": 100,
+            "controls": 192,
+            "ok": 88,
+            "wrong": 0,
+            "spurious": 1,
+            "false_read": 0
+          }
+        }
+      }
+    },
+    "sets": []
+  }
+]
