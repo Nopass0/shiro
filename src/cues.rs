@@ -118,6 +118,7 @@ const CHASE_SHA: &str = "0e59d1905f3e8a76daeeecba522c1b93f7b165d6378446392f43886
 pub(super) const PRISM: &str = "practice/ShiroPrism/ShiroPrism.exe";
 const PRISM_SHA: &str = "84357383c35e8aabe674931f0e13f88e1b7e5376152464670deca1e1df7ae366";
 const PRISM_COAST_SHA: &str = "b34ac358246e6379743ddcc35cdd7dd56fecd3d8810319383bc64e5ac2f70ddc";
+const PRISM_LESSON_SHA: &str = "c209815c455e84354f2eb5df76c8b8b96cdd1f77071329274600b68e82bcf6c3";
 
 fn course_command(root: &std::path::Path, course: &str) -> std::io::Result<std::process::Command> {
     use sha2::{Digest, Sha256};
@@ -127,7 +128,7 @@ fn course_command(root: &std::path::Path, course: &str) -> std::io::Result<std::
     // diagnostic flag, user label or seed from the main Shiro window.
     let digests: &[&str] = match course {
         CHASE => &[CHASE_SHA],
-        PRISM => &[PRISM_SHA, PRISM_COAST_SHA],
+        PRISM => &[PRISM_SHA, PRISM_COAST_SHA, PRISM_LESSON_SHA],
         _ => return Err(std::io::Error::other("unknown exercise")),
     };
     let path = root.join(course);

@@ -767,6 +767,7 @@ def test_needle_and_runtime_plugins_are_limited_to_reviewed_inputs(project):
         ("chase", "CHASE_SHA", "1.1"),
         ("prism", "PRISM_SHA", "1.0"),
         ("prism", "PRISM_COAST_SHA", "1.1"),
+        ("prism", "PRISM_LESSON_SHA", "1.2"),
     ],
 )
 def test_practice_optional_locked_archive(project, monkeypatch, key, pin, version):
