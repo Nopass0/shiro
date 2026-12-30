@@ -145,16 +145,40 @@ public final class Replay {
             sample(rgb,i);
             model.tick(rgb);
             model.teach(demo,1);
+            if (i==5) {
+                try {
+                    model.teach(demo,1);
+                    throw new AssertionError("duplicate support frame");
+                } catch (IllegalStateException expected) { /* exactly one label per image */ }
+            }
             require(demo.ready()==(i==159),"timing");
         }
         model.reset();
         model.useLesson(demo);
+        try {
+            model.useLesson(demo);
+            throw new AssertionError("double personalization");
+        } catch (IllegalStateException expected) { /* one support sequence */ }
         demo.erase();
         require(model.adjustment(0)>0 && model.adjustment(1)<0 && !demo.ready(),"adaptation");
         for(int i=0;i<7;i++) require(Math.abs(model.adjustment(i))<=1.25f,"unbounded");
         require(model.tick(rgb).equals(IDLE),"cold playback");
+        try {
+            model.teach(demo,0);
+            throw new AssertionError("self-labelled test data");
+        } catch (IllegalStateException expected) { /* no updates during prediction */ }
+        for(int i=0;i<24;i++) {
+            sample(rgb,300+i);
+            model.tick(rgb);
+        }
         model.reset();
         for(int i=0;i<7;i++) require(model.adjustment(i)==0,"reset");
+        // Compare the entire outgoing decision, not only the exposed offsets.
+        var fresh=Controller.load();
+        for(int i=0;i<160;i++) {
+            sample(rgb,100+i);
+            require(model.tick(rgb).equals(fresh.tick(rgb)), "residual demonstration state");
+        }
     }
 
     public static void main(String[] args) {

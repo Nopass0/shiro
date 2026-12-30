@@ -1,0 +1,76 @@
+{
+  "episode": "c07/00478",
+  "rgb": "55c1f08884cc040f080394a17f3ec43332ac819f82786b20f06a250e8102be92",
+  "frames": 5882,
+  "windows": 17,
+  "taught_each": 2720,
+  "predicted_each": 2720,
+  "flags": [
+    "-XX:ActiveProcessorCount=1",
+    "-XX:-UseSuperWord",
+    "-XX:UseAVX=0",
+    "-XX:+UseSerialGC",
+    "-Xms14m",
+    "-Xmx24m"
+  ],
+  "runtime": "OpenJDK 21, 1 CPU, shared host. No game tick or GPU readback.",
+  "source": "f817db4efaced097d68e28b4c62f0df19ee77bc2a5ec3c30bbd647e3b30b8e90",
+  "timed_each": 2400,
+  "results": {
+    "timing": {
+      "jar": "20d31079874a2beae46bd46571abfbf41852692f2fa2c71865edfa45de2a39be",
+      "weights": "c47e7792e2053c942db389f318181ada76ba8cc5adf481eeba5f6c10ddbec5c9",
+      "key_mismatches": 0,
+      "max_offset_error": 1.1026859283447266e-06,
+      "max_angle_gap_deg": 1.239776611328125e-05,
+      "ns_p50_p95_p99_max": {
+        "with_update": [
+          284760,
+          10976923,
+          22421161,
+          117673192
+        ],
+        "application": [
+          284980,
+          9728044,
+          20479581,
+          77857095
+        ],
+        "update_only": [
+          630,
+          6080,
+          9515,
+          6724339
+        ]
+      }
+    },
+    "timing_alternate": {
+      "jar": "602f65431e88f9395f72e45b8be01513e37cdec4579ca285f2aa6510c28bbd46",
+      "weights": "90bec55510eefdc1fc8d198a98545e51f7f0698a2b7f3372a68a64989a9a2477",
+      "key_mismatches": 0,
+      "max_offset_error": 1.1026859283447266e-06,
+      "max_angle_gap_deg": 1.239776611328125e-05,
+      "ns_p50_p95_p99_max": {
+        "with_update": [
+          277819,
+          9710367,
+          25034285,
+          100828877
+        ],
+        "application": [
+          272711,
+          8946617,
+          20381810,
+          83261863
+        ],
+        "update_only": [
+          561,
+          5979,
+          13711,
+          8067066
+        ]
+      }
+    }
+  },
+  "kernel": "688ed91f3b2a4a"
+}

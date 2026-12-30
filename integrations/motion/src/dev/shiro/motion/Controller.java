@@ -30,7 +30,7 @@ public final class Controller {
     private final float[] feature=new float[D];
     private final int[] grid=new int[81];
     private byte[] previous=new byte[N*3/2],current=new byte[N*3/2];
-    private boolean valid, usingLesson;
+    private boolean valid, usingLesson, sampled;
     private final Timing timing;
     private final float pitchGain, yawGain;
     private final int[] held=new int[7];
@@ -45,15 +45,23 @@ public final class Controller {
         static final int FRAMES=160;
         private final float[] residual=new float[7], information=new float[7];
         private int frames;
-        void observe(float[] raw, int keys) {
+        private boolean joint;
+        void observe(float[] raw, int keys) { observe(raw,keys,null); }
+
+        private void observe(float[] raw, int keys, Timing timing) {
             if (frames>=FRAMES || (keys&~127)!=0 || raw.length<7)
                 throw new IllegalArgumentException("Invalid demonstration");
             for(int i=0;i<7;i++) {
                 if (!Float.isFinite(raw[i])) throw new IllegalArgumentException("Invalid output");
             }
+            if (frames==0) joint=timing!=null;
+            if (joint!=(timing!=null)) throw new IllegalStateException("Changed policy");
             if (++frames==1) return;
             for(int i=0;i<7;i++) {
-                float p=sigmoid(raw[i]);
+                // In Timing, the joint policy is responsible for these two
+                // keys. Their marginals must be measured before utility costs.
+                float p=joint && i==0 ? timing.walk :
+                        joint && i==4 ? timing.jump : sigmoid(raw[i]);
                 residual[i]+=((keys>>i)&1)-p;
                 information[i]+=p*(1f-p);
             }
@@ -61,25 +69,31 @@ public final class Controller {
         boolean ready() { return frames==FRAMES; }
         float bias(int i) {
             if (!ready()) throw new IllegalStateException("Incomplete demonstration");
-            float v=0.65f*residual[i]/(8f+information[i]);
+            float v=joint && (i==0 || i==4)
+                    ? 0.25f*residual[i]/(1f+information[i])
+                    : 0.65f*residual[i]/(8f+information[i]);
             return Math.max(-1.25f,Math.min(1.25f,v));
         }
         void erase() {
             frames=0;
+            joint=false;
             Arrays.fill(residual,0f);
             Arrays.fill(information,0f);
         }
     }
 
     void teach(Lesson demo,int keys) {
-        if (!valid) throw new IllegalStateException("Expected current image");
-        demo.observe(logits,keys);
+        if (!valid || sampled || usingLesson) throw new IllegalStateException("Expected a fresh demonstration");
+        demo.observe(logits,keys,timing);
+        sampled=true;
     }
 
     void useLesson(Lesson demo) {
-        if (valid || !demo.ready()) throw new IllegalStateException("Wrong trial state");
+        if (valid || usingLesson || !demo.ready() || demo.joint!=(timing!=null))
+            throw new IllegalStateException("Wrong trial state");
         usingLesson=true;
         for(int i=0;i<7;i++) offset[i]=demo.bias(i);
+        if (timing!=null) timing.personalize(offset[0],offset[4]);
     }
 
     float adjustment(int i) { return offset[i]; }
@@ -133,6 +147,7 @@ public final class Controller {
     /** Call before switching streams, after a skipped capture, or on user input. */
     public void reset() {
         usingLesson=false;
+        sampled=false;
         if(timing!=null) timing.clear();
         Arrays.fill(offset,0f);
         Arrays.fill(state,0f);
@@ -165,6 +180,7 @@ public final class Controller {
     float[] features() { return feature.clone(); }
 
     private Decision advance() {
+        sampled=false;
         boolean warm=valid;
         motion(current,warm?previous:current,feature,grid);
         byte[] swap=previous; previous=current; current=swap; valid=true;
@@ -286,6 +302,9 @@ public final class Controller {
         private final float[] a=new float[N_H], b=new float[N_H], out=new float[N_OUT];
         private final float[] utility=new float[8];
         private final boolean[] prior=new boolean[4];
+        private final float[] tilt=new float[4];
+        private boolean personal;
+        private float walk,jump;
 
         Timing(DataInputStream in) throws IOException {
             if(in.readInt()!=0x4a544d31 || in.readInt()!=N_IN || in.readInt()!=N_H ||
@@ -307,7 +326,20 @@ public final class Controller {
             cw=values(in,N_H*N_OUT); cb=values(in,N_OUT);
         }
 
+        // A single local update over motion classes {idle, jump, W, W+jump}.
+        // Relative left/right odds within each class are preserved.
+        void personalize(float forward,float leap) {
+            personal=true;
+            tilt[0]=1f;
+            tilt[1]=(float)Math.exp(leap);
+            tilt[2]=(float)Math.exp(forward);
+            tilt[3]=(float)Math.exp(forward+leap);
+        }
+
         void clear() {
+            personal=false;
+            walk=jump=0f;
+            Arrays.fill(tilt,0f);
             Arrays.fill(previous,0);
             Arrays.fill(input,0);
             Arrays.fill(a,0); Arrays.fill(b,0); Arrays.fill(out,0);
@@ -354,8 +386,16 @@ public final class Controller {
             if(config[6]>0) normalize(24);
             Arrays.fill(utility,0);
             float idle=0;
+            if (personal) {
+                float mass=0;
+                for (int i=0;i<12;i++) {
+                    float p=out[12+i]+config[6]*(out[24+i]-out[12+i]);
+                    mass+=out[12+i]=p*tilt[i/3];
+                }
+                for (int i=0;i<12;i++) out[12+i]/=mass;
+            }
             for(int i=0;i<12;i++) {
-                float p=out[12+i]+config[6]*(out[24+i]-out[12+i]);
+                float p=personal ? out[12+i] : out[12+i]+config[6]*(out[24+i]-out[12+i]);
                 boolean walk=i>=6, jump=(i/3)%2==1;
                 if(i==0) idle=config[5]*p;
                 if(walk) utility[0]+=p;
@@ -367,6 +407,8 @@ public final class Controller {
                     if(walk && jump) utility[side+5]+=p;
                 }
             }
+            walk=utility[0];
+            jump=utility[1];
             for(int i=0;i<4;i++) {
                 float onset=sigmoid(out[36+i]-weight[i]);
                 float center=i==0?.022f:i==1?.012f:.075f;
@@ -422,14 +464,14 @@ public final class Controller {
         // Never bind attack/use or invent a click. Motion and camera only.
         for(int i=0;i<7;i++)held[i]=sigmoid(logits[i]+offset[i])>=cut[i]?1:0;
         float yaw=angle(logits,KEYS+BINS,14f,yawGain);
-        if(timing!=null && !usingLesson) {
+        if(timing!=null) {
             int action=timing.decide(this,warm);
             held[0]=action>=6?1:0;
             held[4]=action/3%2;
-            if(held[0]+held[1]==2)held[Math.max(.651f,sigmoid(logits[0]))>=sigmoid(logits[1])?1:0]=0;
+            if(held[0]+held[1]==2)held[Math.max(.651f,sigmoid(logits[0]))>=sigmoid(logits[1]+offset[1])?1:0]=0;
             yaw=timing.observe(held,action%3,yaw,warm);
         } else {
-            // Demonstrations use exactly the calibrated Quiet lesson path.
+            // Older policies retain their seven independent key corrections.
             if(held[0]+held[1]==2)held[logits[0]+offset[0]>=logits[1]+offset[1]?1:0]=0;
         }
         if(held[2]+held[3]==2)held[logits[2]+offset[2]>=logits[3]+offset[3]?3:2]=0;

@@ -1,0 +1,3099 @@
+{
+  "timing": {
+    "episodes": 40,
+    "pairs": 632,
+    "criterion": "React objective on the 160-frame prediction windows. First ties kept.",
+    "baseline": {
+      "spec": {
+        "gain": 0.0,
+        "ridge": 1.0,
+        "cap": 0.0,
+        "pair": false,
+        "side": 0.0
+      },
+      "metrics": {
+        "movement": 0.591556,
+        "w": 0.819997,
+        "jump": 0.653548,
+        "yaw": 0.630883,
+        "double": 0.532524,
+        "triple": 0.436859,
+        "idle": 0.117038,
+        "macro": 0.104403,
+        "score": 0.56652,
+        "objective": 0.609524,
+        "exact": 0.042914,
+        "near": 0.404164,
+        "two": 0.528576
+      }
+    },
+    "selected": {
+      "spec": {
+        "gain": 0.25,
+        "ridge": 1.0,
+        "pair": true,
+        "side": 1.0,
+        "cap": 1.25
+      },
+      "metrics": {
+        "movement": 0.60654,
+        "w": 0.823505,
+        "jump": 0.658596,
+        "yaw": 0.631063,
+        "double": 0.534705,
+        "triple": 0.439657,
+        "idle": 0.118401,
+        "macro": 0.105957,
+        "score": 0.573718,
+        "objective": 0.616878,
+        "exact": 0.043844,
+        "near": 0.405013,
+        "two": 0.530107
+      }
+    },
+    "candidates": [
+      {
+        "spec": {
+          "gain": 0.0,
+          "ridge": 1.0,
+          "cap": 0.0,
+          "pair": false,
+          "side": 0.0
+        },
+        "metrics": {
+          "movement": 0.591556,
+          "w": 0.819997,
+          "jump": 0.653548,
+          "yaw": 0.630883,
+          "double": 0.532524,
+          "triple": 0.436859,
+          "idle": 0.117038,
+          "macro": 0.104403,
+          "score": 0.56652,
+          "objective": 0.609524,
+          "exact": 0.042914,
+          "near": 0.404164,
+          "two": 0.528576
+        }
+      },
+      {
+        "spec": {
+          "gain": 0.0,
+          "ridge": 1.0,
+          "cap": 0.0,
+          "pair": false,
+          "side": 1.0
+        },
+        "metrics": {
+          "movement": 0.605105,
+          "w": 0.819997,
+          "jump": 0.653548,
+          "yaw": 0.630883,
+          "double": 0.532524,
+          "triple": 0.436859,
+          "idle": 0.117038,
+          "macro": 0.104403,
+          "score": 0.57221,
+          "objective": 0.615214,
+          "exact": 0.042914,
+          "near": 0.404164,
+          "two": 0.528576
+        }
+      },
+      {
+        "spec": {
+          "gain": 0.25,
+          "ridge": 1.0,
+          "pair": false,
+          "side": 0.0,
+          "cap": 1.25
+        },
+        "metrics": {
+          "movement": 0.592808,
+          "w": 0.823546,
+          "jump": 0.657972,
+          "yaw": 0.631056,
+          "double": 0.534283,
+          "triple": 0.438182,
+          "idle": 0.118305,
+          "macro": 0.105238,
+          "score": 0.567661,
+          "objective": 0.610859,
+          "exact": 0.0445,
+          "near": 0.404889,
+          "two": 0.529786
+        }
+      },
+      {
+        "spec": {
+          "gain": 0.25,
+          "ridge": 1.0,
+          "pair": false,
+          "side": 1.0,
+          "cap": 1.25
+        },
+        "metrics": {
+          "movement": 0.606498,
+          "w": 0.823546,
+          "jump": 0.657972,
+          "yaw": 0.631056,
+          "double": 0.534283,
+          "triple": 0.438182,
+          "idle": 0.118305,
+          "macro": 0.105238,
+          "score": 0.57341,
+          "objective": 0.616608,
+          "exact": 0.0445,
+          "near": 0.404889,
+          "two": 0.529786
+        }
+      },
+      {
+        "spec": {
+          "gain": 0.25,
+          "ridge": 1.0,
+          "pair": true,
+          "side": 0.0,
+          "cap": 1.25
+        },
+        "metrics": {
+          "movement": 0.592874,
+          "w": 0.823505,
+          "jump": 0.658596,
+          "yaw": 0.631063,
+          "double": 0.534705,
+          "triple": 0.439657,
+          "idle": 0.118401,
+          "macro": 0.105957,
+          "score": 0.567978,
+          "objective": 0.611139,
+          "exact": 0.043844,
+          "near": 0.405013,
+          "two": 0.530107
+        }
+      },
+      {
+        "spec": {
+          "gain": 0.25,
+          "ridge": 1.0,
+          "pair": true,
+          "side": 1.0,
+          "cap": 1.25
+        },
+        "metrics": {
+          "movement": 0.60654,
+          "w": 0.823505,
+          "jump": 0.658596,
+          "yaw": 0.631063,
+          "double": 0.534705,
+          "triple": 0.439657,
+          "idle": 0.118401,
+          "macro": 0.105957,
+          "score": 0.573718,
+          "objective": 0.616878,
+          "exact": 0.043844,
+          "near": 0.405013,
+          "two": 0.530107
+        }
+      },
+      {
+        "spec": {
+          "gain": 0.25,
+          "ridge": 8.0,
+          "pair": false,
+          "side": 0.0,
+          "cap": 1.25
+        },
+        "metrics": {
+          "movement": 0.592573,
+          "w": 0.823039,
+          "jump": 0.657289,
+          "yaw": 0.630828,
+          "double": 0.534222,
+          "triple": 0.439122,
+          "idle": 0.117612,
+          "macro": 0.106027,
+          "score": 0.56762,
+          "objective": 0.610908,
+          "exact": 0.043685,
+          "near": 0.404799,
+          "two": 0.529215
+        }
+      },
+      {
+        "spec": {
+          "gain": 0.25,
+          "ridge": 8.0,
+          "pair": false,
+          "side": 1.0,
+          "cap": 1.25
+        },
+        "metrics": {
+          "movement": 0.606265,
+          "w": 0.823039,
+          "jump": 0.657289,
+          "yaw": 0.630828,
+          "double": 0.534222,
+          "triple": 0.439122,
+          "idle": 0.117612,
+          "macro": 0.106027,
+          "score": 0.57337,
+          "objective": 0.616658,
+          "exact": 0.043685,
+          "near": 0.404799,
+          "two": 0.529215
+        }
+      },
+      {
+        "spec": {
+          "gain": 0.25,
+          "ridge": 8.0,
+          "pair": true,
+          "side": 0.0,
+          "cap": 1.25
+        },
+        "metrics": {
+          "movement": 0.592513,
+          "w": 0.822918,
+          "jump": 0.657046,
+          "yaw": 0.630786,
+          "double": 0.533884,
+          "triple": 0.439785,
+          "idle": 0.117684,
+          "macro": 0.106116,
+          "score": 0.567594,
+          "objective": 0.61075,
+          "exact": 0.043104,
+          "near": 0.404622,
+          "two": 0.529242
+        }
+      },
+      {
+        "spec": {
+          "gain": 0.25,
+          "ridge": 8.0,
+          "pair": true,
+          "side": 1.0,
+          "cap": 1.25
+        },
+        "metrics": {
+          "movement": 0.606178,
+          "w": 0.822918,
+          "jump": 0.657046,
+          "yaw": 0.630786,
+          "double": 0.533884,
+          "triple": 0.439785,
+          "idle": 0.117684,
+          "macro": 0.106116,
+          "score": 0.573333,
+          "objective": 0.61649,
+          "exact": 0.043104,
+          "near": 0.404622,
+          "two": 0.529242
+        }
+      },
+      {
+        "spec": {
+          "gain": 0.25,
+          "ridge": 20.0,
+          "pair": false,
+          "side": 0.0,
+          "cap": 1.25
+        },
+        "metrics": {
+          "movement": 0.59218,
+          "w": 0.821982,
+          "jump": 0.655817,
+          "yaw": 0.630949,
+          "double": 0.533754,
+          "triple": 0.437846,
+          "idle": 0.117588,
+          "macro": 0.104565,
+          "score": 0.567208,
+          "objective": 0.610436,
+          "exact": 0.044153,
+          "near": 0.405018,
+          "two": 0.528572
+        }
+      },
+      {
+        "spec": {
+          "gain": 0.25,
+          "ridge": 20.0,
+          "pair": false,
+          "side": 1.0,
+          "cap": 1.25
+        },
+        "metrics": {
+          "movement": 0.605812,
+          "w": 0.821982,
+          "jump": 0.655817,
+          "yaw": 0.630949,
+          "double": 0.533754,
+          "triple": 0.437846,
+          "idle": 0.117588,
+          "macro": 0.104565,
+          "score": 0.572933,
+          "objective": 0.616161,
+          "exact": 0.044153,
+          "near": 0.405018,
+          "two": 0.528572
+        }
+      },
+      {
+        "spec": {
+          "gain": 0.25,
+          "ridge": 20.0,
+          "pair": true,
+          "side": 0.0,
+          "cap": 1.25
+        },
+        "metrics": {
+          "movement": 0.592131,
+          "w": 0.82193,
+          "jump": 0.655582,
+          "yaw": 0.630907,
+          "double": 0.533645,
+          "triple": 0.437731,
+          "idle": 0.117636,
+          "macro": 0.10458,
+          "score": 0.567138,
+          "objective": 0.610332,
+          "exact": 0.04413,
+          "near": 0.404845,
+          "two": 0.528066
+        }
+      },
+      {
+        "spec": {
+          "gain": 0.25,
+          "ridge": 20.0,
+          "pair": true,
+          "side": 1.0,
+          "cap": 1.25
+        },
+        "metrics": {
+          "movement": 0.605763,
+          "w": 0.82193,
+          "jump": 0.655582,
+          "yaw": 0.630907,
+          "double": 0.533645,
+          "triple": 0.437731,
+          "idle": 0.117636,
+          "macro": 0.10458,
+          "score": 0.572864,
+          "objective": 0.616058,
+          "exact": 0.04413,
+          "near": 0.404845,
+          "two": 0.528066
+        }
+      },
+      {
+        "spec": {
+          "gain": 0.65,
+          "ridge": 1.0,
+          "pair": false,
+          "side": 0.0,
+          "cap": 1.25
+        },
+        "metrics": {
+          "movement": 0.592585,
+          "w": 0.822488,
+          "jump": 0.657409,
+          "yaw": 0.631024,
+          "double": 0.531549,
+          "triple": 0.436437,
+          "idle": 0.121006,
+          "macro": 0.105548,
+          "score": 0.566704,
+          "objective": 0.609033,
+          "exact": 0.0433,
+          "near": 0.404092,
+          "two": 0.529818
+        }
+      },
+      {
+        "spec": {
+          "gain": 0.65,
+          "ridge": 1.0,
+          "pair": false,
+          "side": 1.0,
+          "cap": 1.25
+        },
+        "metrics": {
+          "movement": 0.606403,
+          "w": 0.822511,
+          "jump": 0.657409,
+          "yaw": 0.631024,
+          "double": 0.531584,
+          "triple": 0.436437,
+          "idle": 0.121006,
+          "macro": 0.105548,
+          "score": 0.572516,
+          "objective": 0.614845,
+          "exact": 0.0433,
+          "near": 0.404092,
+          "two": 0.529818
+        }
+      },
+      {
+        "spec": {
+          "gain": 0.65,
+          "ridge": 1.0,
+          "pair": true,
+          "side": 0.0,
+          "cap": 1.25
+        },
+        "metrics": {
+          "movement": 0.592534,
+          "w": 0.822517,
+          "jump": 0.657083,
+          "yaw": 0.631098,
+          "double": 0.53128,
+          "triple": 0.436444,
+          "idle": 0.121316,
+          "macro": 0.104929,
+          "score": 0.566638,
+          "objective": 0.608829,
+          "exact": 0.043378,
+          "near": 0.404013,
+          "two": 0.529576
+        }
+      },
+      {
+        "spec": {
+          "gain": 0.65,
+          "ridge": 1.0,
+          "pair": true,
+          "side": 1.0,
+          "cap": 1.25
+        },
+        "metrics": {
+          "movement": 0.606323,
+          "w": 0.822529,
+          "jump": 0.657083,
+          "yaw": 0.631098,
+          "double": 0.531298,
+          "triple": 0.436444,
+          "idle": 0.121316,
+          "macro": 0.104929,
+          "score": 0.572433,
+          "objective": 0.614625,
+          "exact": 0.043378,
+          "near": 0.404013,
+          "two": 0.529576
+        }
+      },
+      {
+        "spec": {
+          "gain": 0.65,
+          "ridge": 8.0,
+          "pair": false,
+          "side": 0.0,
+          "cap": 1.25
+        },
+        "metrics": {
+          "movement": 0.593089,
+          "w": 0.823147,
+          "jump": 0.659973,
+          "yaw": 0.631089,
+          "double": 0.532735,
+          "triple": 0.436504,
+          "idle": 0.119548,
+          "macro": 0.104551,
+          "score": 0.567212,
+          "objective": 0.609814,
+          "exact": 0.04393,
+          "near": 0.403741,
+          "two": 0.528834
+        }
+      },
+      {
+        "spec": {
+          "gain": 0.65,
+          "ridge": 8.0,
+          "pair": false,
+          "side": 1.0,
+          "cap": 1.25
+        },
+        "metrics": {
+          "movement": 0.606829,
+          "w": 0.82317,
+          "jump": 0.659973,
+          "yaw": 0.631089,
+          "double": 0.53277,
+          "triple": 0.436504,
+          "idle": 0.119548,
+          "macro": 0.104551,
+          "score": 0.57299,
+          "objective": 0.615592,
+          "exact": 0.04393,
+          "near": 0.403741,
+          "two": 0.528834
+        }
+      },
+      {
+        "spec": {
+          "gain": 0.65,
+          "ridge": 8.0,
+          "pair": true,
+          "side": 0.0,
+          "cap": 1.25
+        },
+        "metrics": {
+          "movement": 0.593133,
+          "w": 0.823424,
+          "jump": 0.660183,
+          "yaw": 0.631052,
+          "double": 0.53278,
+          "triple": 0.437057,
+          "idle": 0.119739,
+          "macro": 0.104628,
+          "score": 0.567304,
+          "objective": 0.609807,
+          "exact": 0.043818,
+          "near": 0.403356,
+          "two": 0.528959
+        }
+      },
+      {
+        "spec": {
+          "gain": 0.65,
+          "ridge": 8.0,
+          "pair": true,
+          "side": 1.0,
+          "cap": 1.25
+        },
+        "metrics": {
+          "movement": 0.606883,
+          "w": 0.823447,
+          "jump": 0.660183,
+          "yaw": 0.631052,
+          "double": 0.532816,
+          "triple": 0.437057,
+          "idle": 0.119739,
+          "macro": 0.104628,
+          "score": 0.573087,
+          "objective": 0.61559,
+          "exact": 0.043818,
+          "near": 0.403356,
+          "two": 0.528959
+        }
+      },
+      {
+        "spec": {
+          "gain": 0.65,
+          "ridge": 20.0,
+          "pair": false,
+          "side": 0.0,
+          "cap": 1.25
+        },
+        "metrics": {
+          "movement": 0.592871,
+          "w": 0.823458,
+          "jump": 0.658604,
+          "yaw": 0.630996,
+          "double": 0.533877,
+          "triple": 0.435614,
+          "idle": 0.118759,
+          "macro": 0.105308,
+          "score": 0.567247,
+          "objective": 0.610176,
+          "exact": 0.043903,
+          "near": 0.404312,
+          "two": 0.529052
+        }
+      },
+      {
+        "spec": {
+          "gain": 0.65,
+          "ridge": 20.0,
+          "pair": false,
+          "side": 1.0,
+          "cap": 1.25
+        },
+        "metrics": {
+          "movement": 0.606582,
+          "w": 0.823469,
+          "jump": 0.658604,
+          "yaw": 0.630996,
+          "double": 0.533895,
+          "triple": 0.435614,
+          "idle": 0.118759,
+          "macro": 0.105308,
+          "score": 0.573009,
+          "objective": 0.615939,
+          "exact": 0.043903,
+          "near": 0.404312,
+          "two": 0.529052
+        }
+      },
+      {
+        "spec": {
+          "gain": 0.65,
+          "ridge": 20.0,
+          "pair": true,
+          "side": 0.0,
+          "cap": 1.25
+        },
+        "metrics": {
+          "movement": 0.592891,
+          "w": 0.823402,
+          "jump": 0.65886,
+          "yaw": 0.630924,
+          "double": 0.533791,
+          "triple": 0.437311,
+          "idle": 0.118711,
+          "macro": 0.105539,
+          "score": 0.56744,
+          "objective": 0.610356,
+          "exact": 0.043748,
+          "near": 0.404111,
+          "two": 0.529218
+        }
+      },
+      {
+        "spec": {
+          "gain": 0.65,
+          "ridge": 20.0,
+          "pair": true,
+          "side": 1.0,
+          "cap": 1.25
+        },
+        "metrics": {
+          "movement": 0.606585,
+          "w": 0.823413,
+          "jump": 0.65886,
+          "yaw": 0.630924,
+          "double": 0.533809,
+          "triple": 0.437311,
+          "idle": 0.118711,
+          "macro": 0.105539,
+          "score": 0.573195,
+          "objective": 0.616112,
+          "exact": 0.043748,
+          "near": 0.404111,
+          "two": 0.529218
+        }
+      },
+      {
+        "spec": {
+          "gain": 1.0,
+          "ridge": 1.0,
+          "pair": false,
+          "side": 0.0,
+          "cap": 1.25
+        },
+        "metrics": {
+          "movement": 0.59184,
+          "w": 0.819719,
+          "jump": 0.654311,
+          "yaw": 0.631256,
+          "double": 0.527737,
+          "triple": 0.430268,
+          "idle": 0.124495,
+          "macro": 0.102072,
+          "score": 0.564764,
+          "objective": 0.606298,
+          "exact": 0.043869,
+          "near": 0.406487,
+          "two": 0.529755
+        }
+      },
+      {
+        "spec": {
+          "gain": 1.0,
+          "ridge": 1.0,
+          "pair": false,
+          "side": 1.0,
+          "cap": 1.25
+        },
+        "metrics": {
+          "movement": 0.60559,
+          "w": 0.81973,
+          "jump": 0.654311,
+          "yaw": 0.631256,
+          "double": 0.527755,
+          "triple": 0.430268,
+          "idle": 0.124495,
+          "macro": 0.102072,
+          "score": 0.570543,
+          "objective": 0.612077,
+          "exact": 0.043869,
+          "near": 0.406487,
+          "two": 0.529755
+        }
+      },
+      {
+        "spec": {
+          "gain": 1.0,
+          "ridge": 1.0,
+          "pair": true,
+          "side": 0.0,
+          "cap": 1.25
+        },
+        "metrics": {
+          "movement": 0.591882,
+          "w": 0.819927,
+          "jump": 0.654462,
+          "yaw": 0.631283,
+          "double": 0.528286,
+          "triple": 0.430652,
+          "idle": 0.124997,
+          "macro": 0.100733,
+          "score": 0.564963,
+          "objective": 0.606039,
+          "exact": 0.04429,
+          "near": 0.404293,
+          "two": 0.529945
+        }
+      },
+      {
+        "spec": {
+          "gain": 1.0,
+          "ridge": 1.0,
+          "pair": true,
+          "side": 1.0,
+          "cap": 1.25
+        },
+        "metrics": {
+          "movement": 0.605613,
+          "w": 0.819938,
+          "jump": 0.654462,
+          "yaw": 0.631283,
+          "double": 0.528303,
+          "triple": 0.430652,
+          "idle": 0.124997,
+          "macro": 0.100733,
+          "score": 0.570734,
+          "objective": 0.61181,
+          "exact": 0.04429,
+          "near": 0.404293,
+          "two": 0.529945
+        }
+      },
+      {
+        "spec": {
+          "gain": 1.0,
+          "ridge": 8.0,
+          "pair": false,
+          "side": 0.0,
+          "cap": 1.25
+        },
+        "metrics": {
+          "movement": 0.59268,
+          "w": 0.822134,
+          "jump": 0.658323,
+          "yaw": 0.631093,
+          "double": 0.530405,
+          "triple": 0.433468,
+          "idle": 0.121675,
+          "macro": 0.103197,
+          "score": 0.56611,
+          "objective": 0.608045,
+          "exact": 0.043929,
+          "near": 0.403436,
+          "two": 0.528824
+        }
+      },
+      {
+        "spec": {
+          "gain": 1.0,
+          "ridge": 8.0,
+          "pair": false,
+          "side": 1.0,
+          "cap": 1.25
+        },
+        "metrics": {
+          "movement": 0.606402,
+          "w": 0.822145,
+          "jump": 0.658323,
+          "yaw": 0.631093,
+          "double": 0.530422,
+          "triple": 0.433468,
+          "idle": 0.121675,
+          "macro": 0.103197,
+          "score": 0.571877,
+          "objective": 0.613812,
+          "exact": 0.043929,
+          "near": 0.403436,
+          "two": 0.528824
+        }
+      },
+      {
+        "spec": {
+          "gain": 1.0,
+          "ridge": 8.0,
+          "pair": true,
+          "side": 0.0,
+          "cap": 1.25
+        },
+        "metrics": {
+          "movement": 0.592798,
+          "w": 0.82209,
+          "jump": 0.659394,
+          "yaw": 0.631008,
+          "double": 0.530156,
+          "triple": 0.43555,
+          "idle": 0.121771,
+          "macro": 0.103179,
+          "score": 0.566354,
+          "objective": 0.608218,
+          "exact": 0.043743,
+          "near": 0.403315,
+          "two": 0.528977
+        }
+      },
+      {
+        "spec": {
+          "gain": 1.0,
+          "ridge": 8.0,
+          "pair": true,
+          "side": 1.0,
+          "cap": 1.25
+        },
+        "metrics": {
+          "movement": 0.606556,
+          "w": 0.822101,
+          "jump": 0.659394,
+          "yaw": 0.631008,
+          "double": 0.530173,
+          "triple": 0.43555,
+          "idle": 0.121771,
+          "macro": 0.103179,
+          "score": 0.572137,
+          "objective": 0.614,
+          "exact": 0.043743,
+          "near": 0.403315,
+          "two": 0.528977
+        }
+      },
+      {
+        "spec": {
+          "gain": 1.0,
+          "ridge": 20.0,
+          "pair": false,
+          "side": 0.0,
+          "cap": 1.25
+        },
+        "metrics": {
+          "movement": 0.592982,
+          "w": 0.823323,
+          "jump": 0.659024,
+          "yaw": 0.631071,
+          "double": 0.53357,
+          "triple": 0.436461,
+          "idle": 0.119667,
+          "macro": 0.104028,
+          "score": 0.567349,
+          "objective": 0.609531,
+          "exact": 0.04329,
+          "near": 0.40194,
+          "two": 0.527795
+        }
+      },
+      {
+        "spec": {
+          "gain": 1.0,
+          "ridge": 20.0,
+          "pair": false,
+          "side": 1.0,
+          "cap": 1.25
+        },
+        "metrics": {
+          "movement": 0.60674,
+          "w": 0.823346,
+          "jump": 0.659024,
+          "yaw": 0.631071,
+          "double": 0.533605,
+          "triple": 0.436461,
+          "idle": 0.119667,
+          "macro": 0.104028,
+          "score": 0.573136,
+          "objective": 0.615317,
+          "exact": 0.04329,
+          "near": 0.40194,
+          "two": 0.527795
+        }
+      },
+      {
+        "spec": {
+          "gain": 1.0,
+          "ridge": 20.0,
+          "pair": true,
+          "side": 0.0,
+          "cap": 1.25
+        },
+        "metrics": {
+          "movement": 0.592991,
+          "w": 0.823442,
+          "jump": 0.65901,
+          "yaw": 0.631054,
+          "double": 0.533565,
+          "triple": 0.4361,
+          "idle": 0.119739,
+          "macro": 0.103938,
+          "score": 0.567301,
+          "objective": 0.609579,
+          "exact": 0.043653,
+          "near": 0.402417,
+          "two": 0.52847
+        }
+      },
+      {
+        "spec": {
+          "gain": 1.0,
+          "ridge": 20.0,
+          "pair": true,
+          "side": 1.0,
+          "cap": 1.25
+        },
+        "metrics": {
+          "movement": 0.606752,
+          "w": 0.823464,
+          "jump": 0.65901,
+          "yaw": 0.631054,
+          "double": 0.533601,
+          "triple": 0.4361,
+          "idle": 0.119739,
+          "macro": 0.103938,
+          "score": 0.573089,
+          "objective": 0.615366,
+          "exact": 0.043653,
+          "near": 0.402417,
+          "two": 0.52847
+        }
+      },
+      {
+        "spec": {
+          "gain": 1.5,
+          "ridge": 1.0,
+          "pair": false,
+          "side": 0.0,
+          "cap": 1.25
+        },
+        "metrics": {
+          "movement": 0.590347,
+          "w": 0.815322,
+          "jump": 0.647446,
+          "yaw": 0.631055,
+          "double": 0.524852,
+          "triple": 0.425846,
+          "idle": 0.126957,
+          "macro": 0.101456,
+          "score": 0.562854,
+          "objective": 0.603565,
+          "exact": 0.044146,
+          "near": 0.404339,
+          "two": 0.52527
+        }
+      },
+      {
+        "spec": {
+          "gain": 1.5,
+          "ridge": 1.0,
+          "pair": false,
+          "side": 1.0,
+          "cap": 1.25
+        },
+        "metrics": {
+          "movement": 0.604014,
+          "w": 0.815333,
+          "jump": 0.647446,
+          "yaw": 0.631055,
+          "double": 0.524869,
+          "triple": 0.425846,
+          "idle": 0.126957,
+          "macro": 0.101456,
+          "score": 0.568598,
+          "objective": 0.609309,
+          "exact": 0.044146,
+          "near": 0.404339,
+          "two": 0.52527
+        }
+      },
+      {
+        "spec": {
+          "gain": 1.5,
+          "ridge": 1.0,
+          "pair": true,
+          "side": 0.0,
+          "cap": 1.25
+        },
+        "metrics": {
+          "movement": 0.590701,
+          "w": 0.815834,
+          "jump": 0.649836,
+          "yaw": 0.631337,
+          "double": 0.525527,
+          "triple": 0.428397,
+          "idle": 0.127769,
+          "macro": 0.099744,
+          "score": 0.563552,
+          "objective": 0.603874,
+          "exact": 0.043261,
+          "near": 0.405626,
+          "two": 0.525738
+        }
+      },
+      {
+        "spec": {
+          "gain": 1.5,
+          "ridge": 1.0,
+          "pair": true,
+          "side": 1.0,
+          "cap": 1.25
+        },
+        "metrics": {
+          "movement": 0.604398,
+          "w": 0.815845,
+          "jump": 0.649836,
+          "yaw": 0.631337,
+          "double": 0.525545,
+          "triple": 0.428397,
+          "idle": 0.127769,
+          "macro": 0.099744,
+          "score": 0.569308,
+          "objective": 0.60963,
+          "exact": 0.043261,
+          "near": 0.405626,
+          "two": 0.525738
+        }
+      },
+      {
+        "spec": {
+          "gain": 1.5,
+          "ridge": 8.0,
+          "pair": false,
+          "side": 0.0,
+          "cap": 1.25
+        },
+        "metrics": {
+          "movement": 0.592436,
+          "w": 0.819845,
+          "jump": 0.658776,
+          "yaw": 0.631272,
+          "double": 0.528417,
+          "triple": 0.432323,
+          "idle": 0.124686,
+          "macro": 0.102676,
+          "score": 0.565441,
+          "objective": 0.607003,
+          "exact": 0.044848,
+          "near": 0.404993,
+          "two": 0.528521
+        }
+      },
+      {
+        "spec": {
+          "gain": 1.5,
+          "ridge": 8.0,
+          "pair": false,
+          "side": 1.0,
+          "cap": 1.25
+        },
+        "metrics": {
+          "movement": 0.606147,
+          "w": 0.819856,
+          "jump": 0.658776,
+          "yaw": 0.631272,
+          "double": 0.528435,
+          "triple": 0.432323,
+          "idle": 0.124686,
+          "macro": 0.102676,
+          "score": 0.571203,
+          "objective": 0.612765,
+          "exact": 0.044848,
+          "near": 0.404993,
+          "two": 0.528521
+        }
+      },
+      {
+        "spec": {
+          "gain": 1.5,
+          "ridge": 8.0,
+          "pair": true,
+          "side": 0.0,
+          "cap": 1.25
+        },
+        "metrics": {
+          "movement": 0.592511,
+          "w": 0.81993,
+          "jump": 0.659165,
+          "yaw": 0.631313,
+          "double": 0.52804,
+          "triple": 0.434397,
+          "idle": 0.124878,
+          "macro": 0.102372,
+          "score": 0.565664,
+          "objective": 0.607033,
+          "exact": 0.044647,
+          "near": 0.40434,
+          "two": 0.528485
+        }
+      },
+      {
+        "spec": {
+          "gain": 1.5,
+          "ridge": 8.0,
+          "pair": true,
+          "side": 1.0,
+          "cap": 1.25
+        },
+        "metrics": {
+          "movement": 0.60626,
+          "w": 0.819941,
+          "jump": 0.659165,
+          "yaw": 0.631313,
+          "double": 0.528058,
+          "triple": 0.434397,
+          "idle": 0.124878,
+          "macro": 0.102372,
+          "score": 0.571443,
+          "objective": 0.612812,
+          "exact": 0.044647,
+          "near": 0.40434,
+          "two": 0.528485
+        }
+      },
+      {
+        "spec": {
+          "gain": 1.5,
+          "ridge": 20.0,
+          "pair": false,
+          "side": 0.0,
+          "cap": 1.25
+        },
+        "metrics": {
+          "movement": 0.592764,
+          "w": 0.822193,
+          "jump": 0.658872,
+          "yaw": 0.630936,
+          "double": 0.530707,
+          "triple": 0.432142,
+          "idle": 0.121603,
+          "macro": 0.102921,
+          "score": 0.566008,
+          "objective": 0.608073,
+          "exact": 0.044198,
+          "near": 0.404263,
+          "two": 0.530321
+        }
+      },
+      {
+        "spec": {
+          "gain": 1.5,
+          "ridge": 20.0,
+          "pair": false,
+          "side": 1.0,
+          "cap": 1.25
+        },
+        "metrics": {
+          "movement": 0.606482,
+          "w": 0.822204,
+          "jump": 0.658872,
+          "yaw": 0.630936,
+          "double": 0.530725,
+          "triple": 0.432142,
+          "idle": 0.121603,
+          "macro": 0.102921,
+          "score": 0.571774,
+          "objective": 0.613838,
+          "exact": 0.044198,
+          "near": 0.404263,
+          "two": 0.530321
+        }
+      },
+      {
+        "spec": {
+          "gain": 1.5,
+          "ridge": 20.0,
+          "pair": true,
+          "side": 0.0,
+          "cap": 1.25
+        },
+        "metrics": {
+          "movement": 0.592774,
+          "w": 0.822135,
+          "jump": 0.659076,
+          "yaw": 0.630935,
+          "double": 0.530134,
+          "triple": 0.432788,
+          "idle": 0.121699,
+          "macro": 0.102256,
+          "score": 0.565964,
+          "objective": 0.6079,
+          "exact": 0.044005,
+          "near": 0.404323,
+          "two": 0.529877
+        }
+      },
+      {
+        "spec": {
+          "gain": 1.5,
+          "ridge": 20.0,
+          "pair": true,
+          "side": 1.0,
+          "cap": 1.25
+        },
+        "metrics": {
+          "movement": 0.606494,
+          "w": 0.822146,
+          "jump": 0.659076,
+          "yaw": 0.630935,
+          "double": 0.530152,
+          "triple": 0.432788,
+          "idle": 0.121699,
+          "macro": 0.102256,
+          "score": 0.57173,
+          "objective": 0.613667,
+          "exact": 0.044005,
+          "near": 0.404323,
+          "two": 0.529877
+        }
+      },
+      {
+        "spec": {
+          "gain": 2.5,
+          "ridge": 1.0,
+          "pair": false,
+          "side": 0.0,
+          "cap": 1.25
+        },
+        "metrics": {
+          "movement": 0.588314,
+          "w": 0.81057,
+          "jump": 0.638046,
+          "yaw": 0.631027,
+          "double": 0.520232,
+          "triple": 0.420139,
+          "idle": 0.129466,
+          "macro": 0.096366,
+          "score": 0.560189,
+          "objective": 0.599549,
+          "exact": 0.044939,
+          "near": 0.401577,
+          "two": 0.519948
+        }
+      },
+      {
+        "spec": {
+          "gain": 2.5,
+          "ridge": 1.0,
+          "pair": false,
+          "side": 1.0,
+          "cap": 1.25
+        },
+        "metrics": {
+          "movement": 0.601955,
+          "w": 0.810581,
+          "jump": 0.638046,
+          "yaw": 0.631027,
+          "double": 0.520249,
+          "triple": 0.420139,
+          "idle": 0.129466,
+          "macro": 0.096366,
+          "score": 0.565922,
+          "objective": 0.605282,
+          "exact": 0.044939,
+          "near": 0.401577,
+          "two": 0.519948
+        }
+      },
+      {
+        "spec": {
+          "gain": 2.5,
+          "ridge": 1.0,
+          "pair": true,
+          "side": 0.0,
+          "cap": 1.25
+        },
+        "metrics": {
+          "movement": 0.588821,
+          "w": 0.810876,
+          "jump": 0.64146,
+          "yaw": 0.631169,
+          "double": 0.520132,
+          "triple": 0.422693,
+          "idle": 0.129825,
+          "macro": 0.096792,
+          "score": 0.560743,
+          "objective": 0.600228,
+          "exact": 0.043665,
+          "near": 0.40477,
+          "two": 0.522836
+        }
+      },
+      {
+        "spec": {
+          "gain": 2.5,
+          "ridge": 1.0,
+          "pair": true,
+          "side": 1.0,
+          "cap": 1.25
+        },
+        "metrics": {
+          "movement": 0.60247,
+          "w": 0.810887,
+          "jump": 0.64146,
+          "yaw": 0.631169,
+          "double": 0.520149,
+          "triple": 0.422693,
+          "idle": 0.129825,
+          "macro": 0.096792,
+          "score": 0.566479,
+          "objective": 0.605965,
+          "exact": 0.043665,
+          "near": 0.40477,
+          "two": 0.522836
+        }
+      },
+      {
+        "spec": {
+          "gain": 2.5,
+          "ridge": 8.0,
+          "pair": false,
+          "side": 0.0,
+          "cap": 1.25
+        },
+        "metrics": {
+          "movement": 0.590915,
+          "w": 0.815506,
+          "jump": 0.651233,
+          "yaw": 0.631294,
+          "double": 0.525077,
+          "triple": 0.429008,
+          "idle": 0.127769,
+          "macro": 0.103137,
+          "score": 0.563608,
+          "objective": 0.604224,
+          "exact": 0.043912,
+          "near": 0.403707,
+          "two": 0.52575
+        }
+      },
+      {
+        "spec": {
+          "gain": 2.5,
+          "ridge": 8.0,
+          "pair": false,
+          "side": 1.0,
+          "cap": 1.25
+        },
+        "metrics": {
+          "movement": 0.604586,
+          "w": 0.815517,
+          "jump": 0.651233,
+          "yaw": 0.631294,
+          "double": 0.525094,
+          "triple": 0.429008,
+          "idle": 0.127769,
+          "macro": 0.103137,
+          "score": 0.569353,
+          "objective": 0.609969,
+          "exact": 0.043912,
+          "near": 0.403707,
+          "two": 0.52575
+        }
+      },
+      {
+        "spec": {
+          "gain": 2.5,
+          "ridge": 8.0,
+          "pair": true,
+          "side": 0.0,
+          "cap": 1.25
+        },
+        "metrics": {
+          "movement": 0.591227,
+          "w": 0.815736,
+          "jump": 0.653451,
+          "yaw": 0.63166,
+          "double": 0.524942,
+          "triple": 0.43031,
+          "idle": 0.127889,
+          "macro": 0.101706,
+          "score": 0.563958,
+          "objective": 0.604473,
+          "exact": 0.04377,
+          "near": 0.40473,
+          "two": 0.525452
+        }
+      },
+      {
+        "spec": {
+          "gain": 2.5,
+          "ridge": 8.0,
+          "pair": true,
+          "side": 1.0,
+          "cap": 1.25
+        },
+        "metrics": {
+          "movement": 0.60491,
+          "w": 0.815747,
+          "jump": 0.653451,
+          "yaw": 0.63166,
+          "double": 0.524959,
+          "triple": 0.43031,
+          "idle": 0.127889,
+          "macro": 0.101706,
+          "score": 0.569708,
+          "objective": 0.610224,
+          "exact": 0.04377,
+          "near": 0.40473,
+          "two": 0.525452
+        }
+      },
+      {
+        "spec": {
+          "gain": 2.5,
+          "ridge": 20.0,
+          "pair": false,
+          "side": 0.0,
+          "cap": 1.25
+        },
+        "metrics": {
+          "movement": 0.592326,
+          "w": 0.819546,
+          "jump": 0.658039,
+          "yaw": 0.631259,
+          "double": 0.52815,
+          "triple": 0.43204,
+          "idle": 0.125069,
+          "macro": 0.103293,
+          "score": 0.565294,
+          "objective": 0.606658,
+          "exact": 0.044038,
+          "near": 0.404646,
+          "two": 0.528024
+        }
+      },
+      {
+        "spec": {
+          "gain": 2.5,
+          "ridge": 20.0,
+          "pair": false,
+          "side": 1.0,
+          "cap": 1.25
+        },
+        "metrics": {
+          "movement": 0.606025,
+          "w": 0.819557,
+          "jump": 0.658039,
+          "yaw": 0.631259,
+          "double": 0.528167,
+          "triple": 0.43204,
+          "idle": 0.125069,
+          "macro": 0.103293,
+          "score": 0.571051,
+          "objective": 0.612416,
+          "exact": 0.044038,
+          "near": 0.404646,
+          "two": 0.528024
+        }
+      },
+      {
+        "spec": {
+          "gain": 2.5,
+          "ridge": 20.0,
+          "pair": true,
+          "side": 0.0,
+          "cap": 1.25
+        },
+        "metrics": {
+          "movement": 0.592341,
+          "w": 0.81961,
+          "jump": 0.658262,
+          "yaw": 0.63135,
+          "double": 0.528078,
+          "triple": 0.433571,
+          "idle": 0.12514,
+          "macro": 0.103467,
+          "score": 0.565502,
+          "objective": 0.606849,
+          "exact": 0.044256,
+          "near": 0.404132,
+          "two": 0.527958
+        }
+      },
+      {
+        "spec": {
+          "gain": 2.5,
+          "ridge": 20.0,
+          "pair": true,
+          "side": 1.0,
+          "cap": 1.25
+        },
+        "metrics": {
+          "movement": 0.606082,
+          "w": 0.819622,
+          "jump": 0.658262,
+          "yaw": 0.63135,
+          "double": 0.528095,
+          "triple": 0.433571,
+          "idle": 0.12514,
+          "macro": 0.103467,
+          "score": 0.571278,
+          "objective": 0.612625,
+          "exact": 0.044256,
+          "near": 0.404132,
+          "two": 0.527958
+        }
+      }
+    ]
+  },
+  "timing_alternate": {
+    "episodes": 40,
+    "pairs": 632,
+    "criterion": "React objective on the 160-frame prediction windows. First ties kept.",
+    "baseline": {
+      "spec": {
+        "gain": 0.0,
+        "ridge": 1.0,
+        "cap": 0.0,
+        "pair": false,
+        "side": 0.0
+      },
+      "metrics": {
+        "movement": 0.590202,
+        "w": 0.814779,
+        "jump": 0.649762,
+        "yaw": 0.627022,
+        "double": 0.530583,
+        "triple": 0.429511,
+        "idle": 0.109151,
+        "macro": 0.102347,
+        "score": 0.5637,
+        "objective": 0.606814,
+        "exact": 0.041968,
+        "near": 0.394092,
+        "two": 0.518312
+      }
+    },
+    "selected": {
+      "spec": {
+        "gain": 0.65,
+        "ridge": 8.0,
+        "pair": false,
+        "side": 1.0,
+        "cap": 1.25
+      },
+      "metrics": {
+        "movement": 0.60595,
+        "w": 0.819339,
+        "jump": 0.658508,
+        "yaw": 0.627542,
+        "double": 0.531769,
+        "triple": 0.435615,
+        "idle": 0.111446,
+        "macro": 0.106174,
+        "score": 0.571495,
+        "objective": 0.61578,
+        "exact": 0.046098,
+        "near": 0.398039,
+        "two": 0.519889
+      }
+    },
+    "candidates": [
+      {
+        "spec": {
+          "gain": 0.0,
+          "ridge": 1.0,
+          "cap": 0.0,
+          "pair": false,
+          "side": 0.0
+        },
+        "metrics": {
+          "movement": 0.590202,
+          "w": 0.814779,
+          "jump": 0.649762,
+          "yaw": 0.627022,
+          "double": 0.530583,
+          "triple": 0.429511,
+          "idle": 0.109151,
+          "macro": 0.102347,
+          "score": 0.5637,
+          "objective": 0.606814,
+          "exact": 0.041968,
+          "near": 0.394092,
+          "two": 0.518312
+        }
+      },
+      {
+        "spec": {
+          "gain": 0.0,
+          "ridge": 1.0,
+          "cap": 0.0,
+          "pair": false,
+          "side": 1.0
+        },
+        "metrics": {
+          "movement": 0.603696,
+          "w": 0.814779,
+          "jump": 0.649762,
+          "yaw": 0.627022,
+          "double": 0.530583,
+          "triple": 0.429511,
+          "idle": 0.109151,
+          "macro": 0.102347,
+          "score": 0.569368,
+          "objective": 0.612482,
+          "exact": 0.041968,
+          "near": 0.394092,
+          "two": 0.518312
+        }
+      },
+      {
+        "spec": {
+          "gain": 0.25,
+          "ridge": 1.0,
+          "pair": false,
+          "side": 0.0,
+          "cap": 1.25
+        },
+        "metrics": {
+          "movement": 0.591899,
+          "w": 0.818609,
+          "jump": 0.656864,
+          "yaw": 0.627276,
+          "double": 0.5312,
+          "triple": 0.436912,
+          "idle": 0.109988,
+          "macro": 0.104783,
+          "score": 0.565573,
+          "objective": 0.609486,
+          "exact": 0.044522,
+          "near": 0.396022,
+          "two": 0.519222
+        }
+      },
+      {
+        "spec": {
+          "gain": 0.25,
+          "ridge": 1.0,
+          "pair": false,
+          "side": 1.0,
+          "cap": 1.25
+        },
+        "metrics": {
+          "movement": 0.605526,
+          "w": 0.818609,
+          "jump": 0.656864,
+          "yaw": 0.627276,
+          "double": 0.5312,
+          "triple": 0.436912,
+          "idle": 0.109988,
+          "macro": 0.104783,
+          "score": 0.571296,
+          "objective": 0.61521,
+          "exact": 0.044522,
+          "near": 0.396022,
+          "two": 0.519222
+        }
+      },
+      {
+        "spec": {
+          "gain": 0.25,
+          "ridge": 1.0,
+          "pair": true,
+          "side": 0.0,
+          "cap": 1.25
+        },
+        "metrics": {
+          "movement": 0.591747,
+          "w": 0.818775,
+          "jump": 0.655808,
+          "yaw": 0.627238,
+          "double": 0.530938,
+          "triple": 0.435774,
+          "idle": 0.110036,
+          "macro": 0.103603,
+          "score": 0.565292,
+          "objective": 0.608998,
+          "exact": 0.044002,
+          "near": 0.396337,
+          "two": 0.519
+        }
+      },
+      {
+        "spec": {
+          "gain": 0.25,
+          "ridge": 1.0,
+          "pair": true,
+          "side": 1.0,
+          "cap": 1.25
+        },
+        "metrics": {
+          "movement": 0.605361,
+          "w": 0.818775,
+          "jump": 0.655808,
+          "yaw": 0.627238,
+          "double": 0.530938,
+          "triple": 0.435774,
+          "idle": 0.110036,
+          "macro": 0.103603,
+          "score": 0.57101,
+          "objective": 0.614715,
+          "exact": 0.044002,
+          "near": 0.396337,
+          "two": 0.519
+        }
+      },
+      {
+        "spec": {
+          "gain": 0.25,
+          "ridge": 8.0,
+          "pair": false,
+          "side": 0.0,
+          "cap": 1.25
+        },
+        "metrics": {
+          "movement": 0.591452,
+          "w": 0.817616,
+          "jump": 0.655164,
+          "yaw": 0.62718,
+          "double": 0.53082,
+          "triple": 0.433812,
+          "idle": 0.109629,
+          "macro": 0.102783,
+          "score": 0.564874,
+          "objective": 0.608156,
+          "exact": 0.042668,
+          "near": 0.394887,
+          "two": 0.518521
+        }
+      },
+      {
+        "spec": {
+          "gain": 0.25,
+          "ridge": 8.0,
+          "pair": false,
+          "side": 1.0,
+          "cap": 1.25
+        },
+        "metrics": {
+          "movement": 0.605061,
+          "w": 0.817616,
+          "jump": 0.655164,
+          "yaw": 0.62718,
+          "double": 0.53082,
+          "triple": 0.433812,
+          "idle": 0.109629,
+          "macro": 0.102783,
+          "score": 0.570589,
+          "objective": 0.613872,
+          "exact": 0.042668,
+          "near": 0.394887,
+          "two": 0.518521
+        }
+      },
+      {
+        "spec": {
+          "gain": 0.25,
+          "ridge": 8.0,
+          "pair": true,
+          "side": 0.0,
+          "cap": 1.25
+        },
+        "metrics": {
+          "movement": 0.591343,
+          "w": 0.8175,
+          "jump": 0.654661,
+          "yaw": 0.62714,
+          "double": 0.530493,
+          "triple": 0.432682,
+          "idle": 0.109725,
+          "macro": 0.1025,
+          "score": 0.564597,
+          "objective": 0.607732,
+          "exact": 0.042199,
+          "near": 0.394824,
+          "two": 0.518465
+        }
+      },
+      {
+        "spec": {
+          "gain": 0.25,
+          "ridge": 8.0,
+          "pair": true,
+          "side": 1.0,
+          "cap": 1.25
+        },
+        "metrics": {
+          "movement": 0.604955,
+          "w": 0.8175,
+          "jump": 0.654661,
+          "yaw": 0.62714,
+          "double": 0.530493,
+          "triple": 0.432682,
+          "idle": 0.109725,
+          "macro": 0.1025,
+          "score": 0.570314,
+          "objective": 0.613449,
+          "exact": 0.042199,
+          "near": 0.394824,
+          "two": 0.518465
+        }
+      },
+      {
+        "spec": {
+          "gain": 0.25,
+          "ridge": 20.0,
+          "pair": false,
+          "side": 0.0,
+          "cap": 1.25
+        },
+        "metrics": {
+          "movement": 0.59105,
+          "w": 0.816483,
+          "jump": 0.653564,
+          "yaw": 0.627038,
+          "double": 0.5306,
+          "triple": 0.432048,
+          "idle": 0.109605,
+          "macro": 0.102149,
+          "score": 0.564394,
+          "objective": 0.607802,
+          "exact": 0.043263,
+          "near": 0.395633,
+          "two": 0.518979
+        }
+      },
+      {
+        "spec": {
+          "gain": 0.25,
+          "ridge": 20.0,
+          "pair": false,
+          "side": 1.0,
+          "cap": 1.25
+        },
+        "metrics": {
+          "movement": 0.60464,
+          "w": 0.816483,
+          "jump": 0.653564,
+          "yaw": 0.627038,
+          "double": 0.5306,
+          "triple": 0.432048,
+          "idle": 0.109605,
+          "macro": 0.102149,
+          "score": 0.570101,
+          "objective": 0.613509,
+          "exact": 0.043263,
+          "near": 0.395633,
+          "two": 0.518979
+        }
+      },
+      {
+        "spec": {
+          "gain": 0.25,
+          "ridge": 20.0,
+          "pair": true,
+          "side": 0.0,
+          "cap": 1.25
+        },
+        "metrics": {
+          "movement": 0.591012,
+          "w": 0.816505,
+          "jump": 0.653358,
+          "yaw": 0.627,
+          "double": 0.530646,
+          "triple": 0.431616,
+          "idle": 0.109629,
+          "macro": 0.101887,
+          "score": 0.564324,
+          "objective": 0.607592,
+          "exact": 0.043027,
+          "near": 0.395131,
+          "two": 0.518932
+        }
+      },
+      {
+        "spec": {
+          "gain": 0.25,
+          "ridge": 20.0,
+          "pair": true,
+          "side": 1.0,
+          "cap": 1.25
+        },
+        "metrics": {
+          "movement": 0.604596,
+          "w": 0.816505,
+          "jump": 0.653358,
+          "yaw": 0.627,
+          "double": 0.530646,
+          "triple": 0.431616,
+          "idle": 0.109629,
+          "macro": 0.101887,
+          "score": 0.570029,
+          "objective": 0.613298,
+          "exact": 0.043027,
+          "near": 0.395131,
+          "two": 0.518932
+        }
+      },
+      {
+        "spec": {
+          "gain": 0.65,
+          "ridge": 1.0,
+          "pair": false,
+          "side": 0.0,
+          "cap": 1.25
+        },
+        "metrics": {
+          "movement": 0.591681,
+          "w": 0.819381,
+          "jump": 0.653508,
+          "yaw": 0.62766,
+          "double": 0.531513,
+          "triple": 0.429306,
+          "idle": 0.113262,
+          "macro": 0.101575,
+          "score": 0.564649,
+          "objective": 0.608309,
+          "exact": 0.046067,
+          "near": 0.400807,
+          "two": 0.519798
+        }
+      },
+      {
+        "spec": {
+          "gain": 0.65,
+          "ridge": 1.0,
+          "pair": false,
+          "side": 1.0,
+          "cap": 1.25
+        },
+        "metrics": {
+          "movement": 0.605441,
+          "w": 0.819403,
+          "jump": 0.653508,
+          "yaw": 0.62766,
+          "double": 0.531548,
+          "triple": 0.429306,
+          "idle": 0.113262,
+          "macro": 0.101575,
+          "score": 0.570436,
+          "objective": 0.614096,
+          "exact": 0.046067,
+          "near": 0.400807,
+          "two": 0.519798
+        }
+      },
+      {
+        "spec": {
+          "gain": 0.65,
+          "ridge": 1.0,
+          "pair": true,
+          "side": 0.0,
+          "cap": 1.25
+        },
+        "metrics": {
+          "movement": 0.591723,
+          "w": 0.819396,
+          "jump": 0.654191,
+          "yaw": 0.627684,
+          "double": 0.530638,
+          "triple": 0.43022,
+          "idle": 0.113477,
+          "macro": 0.101246,
+          "score": 0.56459,
+          "objective": 0.60793,
+          "exact": 0.045603,
+          "near": 0.399561,
+          "two": 0.520119
+        }
+      },
+      {
+        "spec": {
+          "gain": 0.65,
+          "ridge": 1.0,
+          "pair": true,
+          "side": 1.0,
+          "cap": 1.25
+        },
+        "metrics": {
+          "movement": 0.605474,
+          "w": 0.819419,
+          "jump": 0.654191,
+          "yaw": 0.627684,
+          "double": 0.530674,
+          "triple": 0.43022,
+          "idle": 0.113477,
+          "macro": 0.101246,
+          "score": 0.570373,
+          "objective": 0.613713,
+          "exact": 0.045603,
+          "near": 0.399561,
+          "two": 0.520119
+        }
+      },
+      {
+        "spec": {
+          "gain": 0.65,
+          "ridge": 8.0,
+          "pair": false,
+          "side": 0.0,
+          "cap": 1.25
+        },
+        "metrics": {
+          "movement": 0.592268,
+          "w": 0.819316,
+          "jump": 0.658508,
+          "yaw": 0.627542,
+          "double": 0.531733,
+          "triple": 0.435615,
+          "idle": 0.111446,
+          "macro": 0.106174,
+          "score": 0.56574,
+          "objective": 0.610025,
+          "exact": 0.046098,
+          "near": 0.398039,
+          "two": 0.519889
+        }
+      },
+      {
+        "spec": {
+          "gain": 0.65,
+          "ridge": 8.0,
+          "pair": false,
+          "side": 1.0,
+          "cap": 1.25
+        },
+        "metrics": {
+          "movement": 0.60595,
+          "w": 0.819339,
+          "jump": 0.658508,
+          "yaw": 0.627542,
+          "double": 0.531769,
+          "triple": 0.435615,
+          "idle": 0.111446,
+          "macro": 0.106174,
+          "score": 0.571495,
+          "objective": 0.61578,
+          "exact": 0.046098,
+          "near": 0.398039,
+          "two": 0.519889
+        }
+      },
+      {
+        "spec": {
+          "gain": 0.65,
+          "ridge": 8.0,
+          "pair": true,
+          "side": 0.0,
+          "cap": 1.25
+        },
+        "metrics": {
+          "movement": 0.592386,
+          "w": 0.819406,
+          "jump": 0.659329,
+          "yaw": 0.627539,
+          "double": 0.531335,
+          "triple": 0.437199,
+          "idle": 0.111422,
+          "macro": 0.105493,
+          "score": 0.565904,
+          "objective": 0.60992,
+          "exact": 0.045399,
+          "near": 0.397482,
+          "two": 0.520332
+        }
+      },
+      {
+        "spec": {
+          "gain": 0.65,
+          "ridge": 8.0,
+          "pair": true,
+          "side": 1.0,
+          "cap": 1.25
+        },
+        "metrics": {
+          "movement": 0.606061,
+          "w": 0.819429,
+          "jump": 0.659329,
+          "yaw": 0.627539,
+          "double": 0.531371,
+          "triple": 0.437199,
+          "idle": 0.111422,
+          "macro": 0.105493,
+          "score": 0.571656,
+          "objective": 0.615672,
+          "exact": 0.045399,
+          "near": 0.397482,
+          "two": 0.520332
+        }
+      },
+      {
+        "spec": {
+          "gain": 0.65,
+          "ridge": 20.0,
+          "pair": false,
+          "side": 0.0,
+          "cap": 1.25
+        },
+        "metrics": {
+          "movement": 0.591831,
+          "w": 0.818413,
+          "jump": 0.656965,
+          "yaw": 0.627228,
+          "double": 0.530593,
+          "triple": 0.435075,
+          "idle": 0.110681,
+          "macro": 0.103677,
+          "score": 0.565155,
+          "objective": 0.608545,
+          "exact": 0.043713,
+          "near": 0.395252,
+          "two": 0.517593
+        }
+      },
+      {
+        "spec": {
+          "gain": 0.65,
+          "ridge": 20.0,
+          "pair": false,
+          "side": 1.0,
+          "cap": 1.25
+        },
+        "metrics": {
+          "movement": 0.605461,
+          "w": 0.818413,
+          "jump": 0.656965,
+          "yaw": 0.627228,
+          "double": 0.530593,
+          "triple": 0.435075,
+          "idle": 0.110681,
+          "macro": 0.103677,
+          "score": 0.57088,
+          "objective": 0.61427,
+          "exact": 0.043713,
+          "near": 0.395252,
+          "two": 0.517593
+        }
+      },
+      {
+        "spec": {
+          "gain": 0.65,
+          "ridge": 20.0,
+          "pair": true,
+          "side": 0.0,
+          "cap": 1.25
+        },
+        "metrics": {
+          "movement": 0.591793,
+          "w": 0.818484,
+          "jump": 0.656787,
+          "yaw": 0.627249,
+          "double": 0.530561,
+          "triple": 0.435524,
+          "idle": 0.110705,
+          "macro": 0.103291,
+          "score": 0.565195,
+          "objective": 0.608422,
+          "exact": 0.043368,
+          "near": 0.394838,
+          "two": 0.517942
+        }
+      },
+      {
+        "spec": {
+          "gain": 0.65,
+          "ridge": 20.0,
+          "pair": true,
+          "side": 1.0,
+          "cap": 1.25
+        },
+        "metrics": {
+          "movement": 0.605416,
+          "w": 0.818484,
+          "jump": 0.656787,
+          "yaw": 0.627249,
+          "double": 0.530561,
+          "triple": 0.435524,
+          "idle": 0.110705,
+          "macro": 0.103291,
+          "score": 0.570917,
+          "objective": 0.614143,
+          "exact": 0.043368,
+          "near": 0.394838,
+          "two": 0.517942
+        }
+      },
+      {
+        "spec": {
+          "gain": 1.0,
+          "ridge": 1.0,
+          "pair": false,
+          "side": 0.0,
+          "cap": 1.25
+        },
+        "metrics": {
+          "movement": 0.590607,
+          "w": 0.816987,
+          "jump": 0.648148,
+          "yaw": 0.627637,
+          "double": 0.526842,
+          "triple": 0.427914,
+          "idle": 0.116321,
+          "macro": 0.099683,
+          "score": 0.562937,
+          "objective": 0.60566,
+          "exact": 0.046742,
+          "near": 0.399482,
+          "two": 0.519578
+        }
+      },
+      {
+        "spec": {
+          "gain": 1.0,
+          "ridge": 1.0,
+          "pair": false,
+          "side": 1.0,
+          "cap": 1.25
+        },
+        "metrics": {
+          "movement": 0.604331,
+          "w": 0.816999,
+          "jump": 0.648148,
+          "yaw": 0.627637,
+          "double": 0.52686,
+          "triple": 0.427914,
+          "idle": 0.116321,
+          "macro": 0.099683,
+          "score": 0.568706,
+          "objective": 0.611428,
+          "exact": 0.046742,
+          "near": 0.399482,
+          "two": 0.519578
+        }
+      },
+      {
+        "spec": {
+          "gain": 1.0,
+          "ridge": 1.0,
+          "pair": true,
+          "side": 0.0,
+          "cap": 1.25
+        },
+        "metrics": {
+          "movement": 0.590927,
+          "w": 0.817514,
+          "jump": 0.649904,
+          "yaw": 0.627669,
+          "double": 0.527383,
+          "triple": 0.426188,
+          "idle": 0.116345,
+          "macro": 0.098703,
+          "score": 0.562979,
+          "objective": 0.60559,
+          "exact": 0.046489,
+          "near": 0.399957,
+          "two": 0.521514
+        }
+      },
+      {
+        "spec": {
+          "gain": 1.0,
+          "ridge": 1.0,
+          "pair": true,
+          "side": 1.0,
+          "cap": 1.25
+        },
+        "metrics": {
+          "movement": 0.604625,
+          "w": 0.817525,
+          "jump": 0.649904,
+          "yaw": 0.627669,
+          "double": 0.527401,
+          "triple": 0.426188,
+          "idle": 0.116345,
+          "macro": 0.098703,
+          "score": 0.568736,
+          "objective": 0.611348,
+          "exact": 0.046489,
+          "near": 0.399957,
+          "two": 0.521514
+        }
+      },
+      {
+        "spec": {
+          "gain": 1.0,
+          "ridge": 8.0,
+          "pair": false,
+          "side": 0.0,
+          "cap": 1.25
+        },
+        "metrics": {
+          "movement": 0.592039,
+          "w": 0.819537,
+          "jump": 0.656284,
+          "yaw": 0.627777,
+          "double": 0.531269,
+          "triple": 0.431504,
+          "idle": 0.113716,
+          "macro": 0.104098,
+          "score": 0.565055,
+          "objective": 0.608909,
+          "exact": 0.046248,
+          "near": 0.400458,
+          "two": 0.519296
+        }
+      },
+      {
+        "spec": {
+          "gain": 1.0,
+          "ridge": 8.0,
+          "pair": false,
+          "side": 1.0,
+          "cap": 1.25
+        },
+        "metrics": {
+          "movement": 0.605816,
+          "w": 0.81956,
+          "jump": 0.656284,
+          "yaw": 0.627777,
+          "double": 0.531304,
+          "triple": 0.431504,
+          "idle": 0.113716,
+          "macro": 0.104098,
+          "score": 0.570849,
+          "objective": 0.614703,
+          "exact": 0.046248,
+          "near": 0.400458,
+          "two": 0.519296
+        }
+      },
+      {
+        "spec": {
+          "gain": 1.0,
+          "ridge": 8.0,
+          "pair": true,
+          "side": 0.0,
+          "cap": 1.25
+        },
+        "metrics": {
+          "movement": 0.59213,
+          "w": 0.819574,
+          "jump": 0.656859,
+          "yaw": 0.627682,
+          "double": 0.531169,
+          "triple": 0.433649,
+          "idle": 0.113716,
+          "macro": 0.103921,
+          "score": 0.565328,
+          "objective": 0.609033,
+          "exact": 0.045705,
+          "near": 0.400215,
+          "two": 0.519439
+        }
+      },
+      {
+        "spec": {
+          "gain": 1.0,
+          "ridge": 8.0,
+          "pair": true,
+          "side": 1.0,
+          "cap": 1.25
+        },
+        "metrics": {
+          "movement": 0.605873,
+          "w": 0.819597,
+          "jump": 0.656859,
+          "yaw": 0.627682,
+          "double": 0.531204,
+          "triple": 0.433649,
+          "idle": 0.113716,
+          "macro": 0.103921,
+          "score": 0.571108,
+          "objective": 0.614814,
+          "exact": 0.045705,
+          "near": 0.400215,
+          "two": 0.519439
+        }
+      },
+      {
+        "spec": {
+          "gain": 1.0,
+          "ridge": 20.0,
+          "pair": false,
+          "side": 0.0,
+          "cap": 1.25
+        },
+        "metrics": {
+          "movement": 0.592103,
+          "w": 0.819377,
+          "jump": 0.657336,
+          "yaw": 0.627585,
+          "double": 0.531646,
+          "triple": 0.433966,
+          "idle": 0.111852,
+          "macro": 0.105383,
+          "score": 0.565446,
+          "objective": 0.609368,
+          "exact": 0.045852,
+          "near": 0.39692,
+          "two": 0.518451
+        }
+      },
+      {
+        "spec": {
+          "gain": 1.0,
+          "ridge": 20.0,
+          "pair": false,
+          "side": 1.0,
+          "cap": 1.25
+        },
+        "metrics": {
+          "movement": 0.60578,
+          "w": 0.8194,
+          "jump": 0.657336,
+          "yaw": 0.627585,
+          "double": 0.531681,
+          "triple": 0.433966,
+          "idle": 0.111852,
+          "macro": 0.105383,
+          "score": 0.571199,
+          "objective": 0.615121,
+          "exact": 0.045852,
+          "near": 0.39692,
+          "two": 0.518451
+        }
+      },
+      {
+        "spec": {
+          "gain": 1.0,
+          "ridge": 20.0,
+          "pair": true,
+          "side": 0.0,
+          "cap": 1.25
+        },
+        "metrics": {
+          "movement": 0.592143,
+          "w": 0.819292,
+          "jump": 0.65776,
+          "yaw": 0.627558,
+          "double": 0.530995,
+          "triple": 0.435263,
+          "idle": 0.111876,
+          "macro": 0.10547,
+          "score": 0.565476,
+          "objective": 0.609255,
+          "exact": 0.04529,
+          "near": 0.396525,
+          "two": 0.518749
+        }
+      },
+      {
+        "spec": {
+          "gain": 1.0,
+          "ridge": 20.0,
+          "pair": true,
+          "side": 1.0,
+          "cap": 1.25
+        },
+        "metrics": {
+          "movement": 0.605811,
+          "w": 0.819315,
+          "jump": 0.65776,
+          "yaw": 0.627558,
+          "double": 0.531031,
+          "triple": 0.435263,
+          "idle": 0.111876,
+          "macro": 0.10547,
+          "score": 0.571225,
+          "objective": 0.615004,
+          "exact": 0.04529,
+          "near": 0.396525,
+          "two": 0.518749
+        }
+      },
+      {
+        "spec": {
+          "gain": 1.5,
+          "ridge": 1.0,
+          "pair": false,
+          "side": 0.0,
+          "cap": 1.25
+        },
+        "metrics": {
+          "movement": 0.588434,
+          "w": 0.811914,
+          "jump": 0.637757,
+          "yaw": 0.627894,
+          "double": 0.523781,
+          "triple": 0.418497,
+          "idle": 0.118903,
+          "macro": 0.096548,
+          "score": 0.560153,
+          "objective": 0.601757,
+          "exact": 0.046548,
+          "near": 0.398312,
+          "two": 0.517612
+        }
+      },
+      {
+        "spec": {
+          "gain": 1.5,
+          "ridge": 1.0,
+          "pair": false,
+          "side": 1.0,
+          "cap": 1.25
+        },
+        "metrics": {
+          "movement": 0.60209,
+          "w": 0.811926,
+          "jump": 0.637757,
+          "yaw": 0.627894,
+          "double": 0.523799,
+          "triple": 0.418497,
+          "idle": 0.118903,
+          "macro": 0.096548,
+          "score": 0.565893,
+          "objective": 0.607496,
+          "exact": 0.046548,
+          "near": 0.398312,
+          "two": 0.517612
+        }
+      },
+      {
+        "spec": {
+          "gain": 1.5,
+          "ridge": 1.0,
+          "pair": true,
+          "side": 0.0,
+          "cap": 1.25
+        },
+        "metrics": {
+          "movement": 0.588807,
+          "w": 0.81276,
+          "jump": 0.639724,
+          "yaw": 0.627938,
+          "double": 0.523687,
+          "triple": 0.41902,
+          "idle": 0.118974,
+          "macro": 0.095986,
+          "score": 0.560366,
+          "objective": 0.60166,
+          "exact": 0.046238,
+          "near": 0.396892,
+          "two": 0.517864
+        }
+      },
+      {
+        "spec": {
+          "gain": 1.5,
+          "ridge": 1.0,
+          "pair": true,
+          "side": 1.0,
+          "cap": 1.25
+        },
+        "metrics": {
+          "movement": 0.602451,
+          "w": 0.812771,
+          "jump": 0.639724,
+          "yaw": 0.627938,
+          "double": 0.523704,
+          "triple": 0.41902,
+          "idle": 0.118974,
+          "macro": 0.095986,
+          "score": 0.5661,
+          "objective": 0.607394,
+          "exact": 0.046238,
+          "near": 0.396892,
+          "two": 0.517864
+        }
+      },
+      {
+        "spec": {
+          "gain": 1.5,
+          "ridge": 8.0,
+          "pair": false,
+          "side": 0.0,
+          "cap": 1.25
+        },
+        "metrics": {
+          "movement": 0.591125,
+          "w": 0.817119,
+          "jump": 0.652248,
+          "yaw": 0.627779,
+          "double": 0.527842,
+          "triple": 0.427113,
+          "idle": 0.116513,
+          "macro": 0.101517,
+          "score": 0.563312,
+          "objective": 0.606138,
+          "exact": 0.045779,
+          "near": 0.400304,
+          "two": 0.518558
+        }
+      },
+      {
+        "spec": {
+          "gain": 1.5,
+          "ridge": 8.0,
+          "pair": false,
+          "side": 1.0,
+          "cap": 1.25
+        },
+        "metrics": {
+          "movement": 0.604838,
+          "w": 0.817131,
+          "jump": 0.652248,
+          "yaw": 0.627779,
+          "double": 0.527859,
+          "triple": 0.427113,
+          "idle": 0.116513,
+          "macro": 0.101517,
+          "score": 0.569075,
+          "objective": 0.611901,
+          "exact": 0.045779,
+          "near": 0.400304,
+          "two": 0.518558
+        }
+      },
+      {
+        "spec": {
+          "gain": 1.5,
+          "ridge": 8.0,
+          "pair": true,
+          "side": 0.0,
+          "cap": 1.25
+        },
+        "metrics": {
+          "movement": 0.591339,
+          "w": 0.817344,
+          "jump": 0.653423,
+          "yaw": 0.627774,
+          "double": 0.527569,
+          "triple": 0.427139,
+          "idle": 0.116728,
+          "macro": 0.100864,
+          "score": 0.563342,
+          "objective": 0.605966,
+          "exact": 0.045589,
+          "near": 0.399955,
+          "two": 0.519245
+        }
+      },
+      {
+        "spec": {
+          "gain": 1.5,
+          "ridge": 8.0,
+          "pair": true,
+          "side": 1.0,
+          "cap": 1.25
+        },
+        "metrics": {
+          "movement": 0.605029,
+          "w": 0.817356,
+          "jump": 0.653423,
+          "yaw": 0.627774,
+          "double": 0.527586,
+          "triple": 0.427139,
+          "idle": 0.116728,
+          "macro": 0.100864,
+          "score": 0.569095,
+          "objective": 0.61172,
+          "exact": 0.045589,
+          "near": 0.399955,
+          "two": 0.519245
+        }
+      },
+      {
+        "spec": {
+          "gain": 1.5,
+          "ridge": 20.0,
+          "pair": false,
+          "side": 0.0,
+          "cap": 1.25
+        },
+        "metrics": {
+          "movement": 0.592161,
+          "w": 0.819236,
+          "jump": 0.657416,
+          "yaw": 0.627802,
+          "double": 0.531104,
+          "triple": 0.432873,
+          "idle": 0.113573,
+          "macro": 0.105024,
+          "score": 0.565252,
+          "objective": 0.609439,
+          "exact": 0.047152,
+          "near": 0.400698,
+          "two": 0.520703
+        }
+      },
+      {
+        "spec": {
+          "gain": 1.5,
+          "ridge": 20.0,
+          "pair": false,
+          "side": 1.0,
+          "cap": 1.25
+        },
+        "metrics": {
+          "movement": 0.605916,
+          "w": 0.819259,
+          "jump": 0.657416,
+          "yaw": 0.627802,
+          "double": 0.531139,
+          "triple": 0.432873,
+          "idle": 0.113573,
+          "macro": 0.105024,
+          "score": 0.571037,
+          "objective": 0.615224,
+          "exact": 0.047152,
+          "near": 0.400698,
+          "two": 0.520703
+        }
+      },
+      {
+        "spec": {
+          "gain": 1.5,
+          "ridge": 20.0,
+          "pair": true,
+          "side": 0.0,
+          "cap": 1.25
+        },
+        "metrics": {
+          "movement": 0.592225,
+          "w": 0.819415,
+          "jump": 0.657745,
+          "yaw": 0.62783,
+          "double": 0.531444,
+          "triple": 0.434705,
+          "idle": 0.113668,
+          "macro": 0.105355,
+          "score": 0.565601,
+          "objective": 0.609576,
+          "exact": 0.046092,
+          "near": 0.40036,
+          "two": 0.519808
+        }
+      },
+      {
+        "spec": {
+          "gain": 1.5,
+          "ridge": 20.0,
+          "pair": true,
+          "side": 1.0,
+          "cap": 1.25
+        },
+        "metrics": {
+          "movement": 0.605978,
+          "w": 0.819437,
+          "jump": 0.657745,
+          "yaw": 0.62783,
+          "double": 0.531479,
+          "triple": 0.434705,
+          "idle": 0.113668,
+          "macro": 0.105355,
+          "score": 0.571385,
+          "objective": 0.615361,
+          "exact": 0.046092,
+          "near": 0.40036,
+          "two": 0.519808
+        }
+      },
+      {
+        "spec": {
+          "gain": 2.5,
+          "ridge": 1.0,
+          "pair": false,
+          "side": 0.0,
+          "cap": 1.25
+        },
+        "metrics": {
+          "movement": 0.586305,
+          "w": 0.806676,
+          "jump": 0.628768,
+          "yaw": 0.628096,
+          "double": 0.518333,
+          "triple": 0.412464,
+          "idle": 0.121173,
+          "macro": 0.09374,
+          "score": 0.557266,
+          "objective": 0.597578,
+          "exact": 0.046081,
+          "near": 0.395224,
+          "two": 0.514649
+        }
+      },
+      {
+        "spec": {
+          "gain": 2.5,
+          "ridge": 1.0,
+          "pair": false,
+          "side": 1.0,
+          "cap": 1.25
+        },
+        "metrics": {
+          "movement": 0.599932,
+          "w": 0.806688,
+          "jump": 0.628768,
+          "yaw": 0.628096,
+          "double": 0.51835,
+          "triple": 0.412464,
+          "idle": 0.121173,
+          "macro": 0.09374,
+          "score": 0.562993,
+          "objective": 0.603305,
+          "exact": 0.046081,
+          "near": 0.395224,
+          "two": 0.514649
+        }
+      },
+      {
+        "spec": {
+          "gain": 2.5,
+          "ridge": 1.0,
+          "pair": true,
+          "side": 0.0,
+          "cap": 1.25
+        },
+        "metrics": {
+          "movement": 0.586696,
+          "w": 0.807788,
+          "jump": 0.630521,
+          "yaw": 0.628132,
+          "double": 0.519384,
+          "triple": 0.409701,
+          "idle": 0.121388,
+          "macro": 0.091185,
+          "score": 0.557321,
+          "objective": 0.597446,
+          "exact": 0.047242,
+          "near": 0.394877,
+          "two": 0.516429
+        }
+      },
+      {
+        "spec": {
+          "gain": 2.5,
+          "ridge": 1.0,
+          "pair": true,
+          "side": 1.0,
+          "cap": 1.25
+        },
+        "metrics": {
+          "movement": 0.600333,
+          "w": 0.807799,
+          "jump": 0.630521,
+          "yaw": 0.628132,
+          "double": 0.5194,
+          "triple": 0.409701,
+          "idle": 0.121388,
+          "macro": 0.091185,
+          "score": 0.563052,
+          "objective": 0.603178,
+          "exact": 0.047242,
+          "near": 0.394877,
+          "two": 0.516429
+        }
+      },
+      {
+        "spec": {
+          "gain": 2.5,
+          "ridge": 8.0,
+          "pair": false,
+          "side": 0.0,
+          "cap": 1.25
+        },
+        "metrics": {
+          "movement": 0.588806,
+          "w": 0.812051,
+          "jump": 0.640698,
+          "yaw": 0.62819,
+          "double": 0.522262,
+          "triple": 0.419024,
+          "idle": 0.119572,
+          "macro": 0.09797,
+          "score": 0.560094,
+          "objective": 0.601806,
+          "exact": 0.047636,
+          "near": 0.397393,
+          "two": 0.516409
+        }
+      },
+      {
+        "spec": {
+          "gain": 2.5,
+          "ridge": 8.0,
+          "pair": false,
+          "side": 1.0,
+          "cap": 1.25
+        },
+        "metrics": {
+          "movement": 0.602459,
+          "w": 0.812062,
+          "jump": 0.640698,
+          "yaw": 0.62819,
+          "double": 0.522279,
+          "triple": 0.419024,
+          "idle": 0.119572,
+          "macro": 0.09797,
+          "score": 0.565832,
+          "objective": 0.607544,
+          "exact": 0.047636,
+          "near": 0.397393,
+          "two": 0.516409
+        }
+      },
+      {
+        "spec": {
+          "gain": 2.5,
+          "ridge": 8.0,
+          "pair": true,
+          "side": 0.0,
+          "cap": 1.25
+        },
+        "metrics": {
+          "movement": 0.589129,
+          "w": 0.812663,
+          "jump": 0.642623,
+          "yaw": 0.628287,
+          "double": 0.522754,
+          "triple": 0.419523,
+          "idle": 0.119763,
+          "macro": 0.097637,
+          "score": 0.560428,
+          "objective": 0.601904,
+          "exact": 0.046464,
+          "near": 0.397866,
+          "two": 0.517927
+        }
+      },
+      {
+        "spec": {
+          "gain": 2.5,
+          "ridge": 8.0,
+          "pair": true,
+          "side": 1.0,
+          "cap": 1.25
+        },
+        "metrics": {
+          "movement": 0.60276,
+          "w": 0.812675,
+          "jump": 0.642623,
+          "yaw": 0.628287,
+          "double": 0.522771,
+          "triple": 0.419523,
+          "idle": 0.119763,
+          "macro": 0.097637,
+          "score": 0.566157,
+          "objective": 0.607633,
+          "exact": 0.046464,
+          "near": 0.397866,
+          "two": 0.517927
+        }
+      },
+      {
+        "spec": {
+          "gain": 2.5,
+          "ridge": 20.0,
+          "pair": false,
+          "side": 0.0,
+          "cap": 1.25
+        },
+        "metrics": {
+          "movement": 0.590957,
+          "w": 0.816423,
+          "jump": 0.651787,
+          "yaw": 0.62793,
+          "double": 0.527695,
+          "triple": 0.427586,
+          "idle": 0.117014,
+          "macro": 0.101361,
+          "score": 0.563302,
+          "objective": 0.605876,
+          "exact": 0.045931,
+          "near": 0.399048,
+          "two": 0.518511
+        }
+      },
+      {
+        "spec": {
+          "gain": 2.5,
+          "ridge": 20.0,
+          "pair": false,
+          "side": 1.0,
+          "cap": 1.25
+        },
+        "metrics": {
+          "movement": 0.604658,
+          "w": 0.816434,
+          "jump": 0.651787,
+          "yaw": 0.62793,
+          "double": 0.527713,
+          "triple": 0.427586,
+          "idle": 0.117014,
+          "macro": 0.101361,
+          "score": 0.569061,
+          "objective": 0.611635,
+          "exact": 0.045931,
+          "near": 0.399048,
+          "two": 0.518511
+        }
+      },
+      {
+        "spec": {
+          "gain": 2.5,
+          "ridge": 20.0,
+          "pair": true,
+          "side": 0.0,
+          "cap": 1.25
+        },
+        "metrics": {
+          "movement": 0.591082,
+          "w": 0.816523,
+          "jump": 0.65239,
+          "yaw": 0.627782,
+          "double": 0.527154,
+          "triple": 0.426657,
+          "idle": 0.117086,
+          "macro": 0.10061,
+          "score": 0.563077,
+          "objective": 0.605438,
+          "exact": 0.045285,
+          "near": 0.39913,
+          "two": 0.518669
+        }
+      },
+      {
+        "spec": {
+          "gain": 2.5,
+          "ridge": 20.0,
+          "pair": true,
+          "side": 1.0,
+          "cap": 1.25
+        },
+        "metrics": {
+          "movement": 0.604779,
+          "w": 0.816534,
+          "jump": 0.65239,
+          "yaw": 0.627782,
+          "double": 0.527171,
+          "triple": 0.426657,
+          "idle": 0.117086,
+          "macro": 0.10061,
+          "score": 0.568834,
+          "objective": 0.611195,
+          "exact": 0.045285,
+          "near": 0.39913,
+          "two": 0.518669
+        }
+      }
+    ]
+  },
+  "shared": {
+    "criterion": "Maximum mean development React objective over both Timing variants.",
+    "mean_objective": 0.615909,
+    "spec": {
+      "gain": 0.25,
+      "ridge": 1.0,
+      "pair": false,
+      "side": 1.0,
+      "cap": 1.25
+    }
+  }
+}

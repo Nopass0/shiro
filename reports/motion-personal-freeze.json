@@ -1,0 +1,50 @@
+{
+  "files": {
+    "data/vpt_manifest.json": "a0d2c81fdbd1e62eb22f24809e1a4ce851f4d91a7c9ca14b2e5c67d4c371a801",
+    "data/vpt_expanded.json": "791171dae3f524ea870df8678ec852dc53111fda035a61497f54fb5bebb5bb7d",
+    "data/vpt_expanded_test.json": "97172267bb1fa295c19125bcd27d4508026ed19550f612a9a70c85377fd3dcfc",
+    "data/vpt_followup.json": "8880afd9860c5c1a7c59d61bd3789d94b81d2ddf6a477f41c5fece0d8003ffea",
+    "data/vpt_reaction.json": "cd4728ce546a02fd1111923a9bb6a9f2bbb47f244886fe84b290b5c8d8d8a94d",
+    "reports/motion_reaction_dev.json": "4e8dc8507a4a147175b92e028bb2ba99fa7e7119b0c271885f38545064158684",
+    "models/motion/quiet.npz": "8227bbbf3cf2934ea725fdfad00a242492d041be4e82cd567d47528ed3f6e02c",
+    "models/motion/quiet.json": "615101e1b0f1a317df547653e54d1a937a8b9007ac2590a8c27e1799c961e76e",
+    "integrations/motion/src/dev/shiro/motion/Controller.java": "f817db4efaced097d68e28b4c62f0df19ee77bc2a5ec3c30bbd647e3b30b8e90",
+    "bench/personal_timing_java.py": "63bb8a4616047a5d5e9acf7fbbd78cf5e2296e4af40fe95cfc9e5f5338ee5290",
+    "bench/CoachCheck.java": "09dac7b672a1c12a5525a7e09c454a5afa48ee4e9574fcbf71051e72ac69e84a",
+    "integrations/motion/tests/Replay.java": "d3fb2701d2ea02be796ecda653a65252da344943b3e3cca32a19365108ed0a46",
+    "shira/motion.py": "42f7c21db1e46abe2cf5c08f241a62fee12543ce150e318d8bfc671cd2da1030",
+    "bench/personal_timing.py": "668074518940677861d6b30e42840514df2c121b32d51f55832272f4411de284",
+    "bench/personal_timing_report.py": "9cf92c0d6f525cec4837ebb7433f2953cb4a4c060a8f442376c6377a749cdfc3",
+    "bench/motion_coach.py": "f64ceff076069c3823533e0bdc4baae2168b4f67e20843f2db1983533444ac76",
+    "bench/motion_early.py": "f9659e5aa6fcb7b9b1783b584fa5558a1920084f45c3186b8c89c9df01431e22",
+    "bench/train_motion.py": "7d49c0621f0d9a5e47b6462ad13195271fa5c804f4c1e76a7738524b111bc36e",
+    "bench/motion_study.py": "0c8e68d1c93f6cf8b668ca6c180eb20f70f67c9b543b53c1bdfeb50afb07c244",
+    "bench/motion_eval.py": "fb9f33188b924ae2134f3827237367a1beba99dd2442a954cdc1a3d147f0d96a",
+    "bench/react.py": "99f71560a2e58dc617f3599e265cf2f6ff60942ea601f94d056ce1a5dd2a91ed",
+    "bench/react_choose.py": "4d58bca3696d7594a0561efb3995500f18e02c632cb38d27daf1893e8e17f279",
+    "bench/react_cache.py": "3f7fe5dd5632210fddc27513954af0c1f37e1c0cc6ca84182e6aa35b5212d1c6",
+    "bench/react_joint.py": "d4577801ce8d5b5d8e19cb3732899cf342a5a3cc1cbd6d2a395b3bbc17bd0650",
+    "bench/react_search.py": "5c6a8d4b8c07369eabff6a2527141835ae6c9298dc841481fd729fe6d94b84b4",
+    "bench/react_score.cpp": "6bb686e369af61e6052361fb4de63c000c469c09576b3db050ba59fcf52c76be",
+    "reports/motion-personal-dev.json": "66944623ee4643b146b56b8fe48cc512194d0e3d77a68f5473c79ce29abde0e8",
+    "models/motion/timing.bin": "c47e7792e2053c942db389f318181ada76ba8cc5adf481eeba5f6c10ddbec5c9",
+    "models/motion/timing.npz": "de81e519a15dc43ab63b16cbb0493f9dfc4253bbe9959d9cc317b8e87ee55988",
+    "models/motion/timing_alternate.bin": "90bec55510eefdc1fc8d198a98545e51f7f0698a2b7f3372a68a64989a9a2477",
+    "models/motion/timing_alternate.npz": "f1ec0ab2422dcec872c5461eebd26710a4ec603f7d5178ce816887f489b6f746"
+  },
+  "splits": {
+    "dev": {
+      "episodes": 40,
+      "pairs": 632
+    },
+    "held": {
+      "episodes": 54,
+      "pairs": 728
+    }
+  },
+  "support": 160,
+  "query": 160,
+  "gap": 20,
+  "seed": 226716,
+  "draws": 4096
+}
