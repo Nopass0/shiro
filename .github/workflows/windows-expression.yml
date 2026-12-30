@@ -35,6 +35,8 @@ jobs:
         run: python -B -u -m bench.affective_samples staging/expression
       - name: Exercise live question contour and interrupt after one packet
         run: python -B -u -m bench.question_samples staging/expression
+      - name: Check sentence boundaries and cancellation during local playback
+        run: python -B -u -m bench.voice_pause_samples staging/expression/pauses
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         with:
           name: voice-expression
