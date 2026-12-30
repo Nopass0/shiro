@@ -757,6 +757,58 @@ def test_needle_and_runtime_plugins_are_limited_to_reviewed_inputs(project):
         pack.build(Path("bad"), **project)
 
 
+def test_chase_optional_locked_archive(project, monkeypatch):
+    ordinary = Path("ordinary")
+    pack.build(ordinary, lite=True, **project)
+    assert not (ordinary / "practice/ShiroChase").exists()
+    assert not json.loads((ordinary / pack.INPUTS).read_text())["chase"]
+    assert "ShiroChase" not in (ordinary / "NOTICE.txt").read_text("utf8")
+
+    sources = {
+        "ShiroChase/ShiroChase.exe": Path("gui.exe").read_bytes(),
+        "ShiroChase/START.txt": b"checked instructions",
+        "ShiroChase/CHECKSUMS.txt": b"inner checksums",
+        "ShiroChase/notices/LLVM-LICENSE.txt": b"license",
+        "other.exe": b"private",
+    }
+    arc = bundle("runs/sample.zip", sources)
+    put("runs/private.txt", b"private")
+    with pytest.raises(ValueError, match="SHA-256 mismatch"):
+        pack.build(Path("bad"), chase=arc, **project)
+    monkeypatch.setattr(pack, "CHASE_SHA", pack.digest(arc))
+    out = Path("demo")
+    pack.main(
+        [
+            "--output",
+            str(out),
+            "--wheels",
+            "wheels",
+            "--exe",
+            "gui.exe",
+            "--chase",
+            str(arc),
+            "--lite",
+        ]
+    )
+    assert pack.verify(out)
+    for name, data in sources.items():
+        if name.startswith("ShiroChase/"):
+            assert (out / "practice" / name).read_bytes() == data
+    assert all((out / n).read_bytes() != b"private" for n in pack.inventory(out))
+    assert "ShiroChase.exe" in (out / "NOTICE.txt").read_text("utf8")
+    meta = json.loads((out / pack.INPUTS).read_text())
+    assert meta["chase"] and not meta["needle"] and not meta["blocks"]
+    assert meta["inputs_sha256"]["ShiroChase.zip"] == pack.digest(arc)
+    with pytest.raises(SystemExit):
+        pack.main(["--verify", str(out), "--chase", str(arc)])
+    with pytest.raises(SystemExit):
+        pack.main(["--add-nano", str(out), "--nano", "nano", "--chase", str(arc)])
+    bad = bundle("runs/bad.zip", {"ShiroChase/ShiroChase.exe": b"bad"})
+    monkeypatch.setattr(pack, "CHASE_SHA", pack.digest(bad))
+    with pytest.raises(ValueError, match="PE32"):
+        pack.build(Path("bad"), chase=bad, **project)
+
+
 def test_arc_runtime_and_verified_notice_only(project, monkeypatch):
     pair = [{"input": [[0, 1]], "output": [[1, 0]]}]
     put("data/arc/1234abcd.json", pack.as_json({"train": pair, "test": pair}))

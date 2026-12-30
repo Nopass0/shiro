@@ -193,6 +193,7 @@ NANO_TABLES = {
     "suffix.npy",
     "ref.npy",
 }
+CHASE_SHA = "df99d729824abea1d947cd4fc780f835ed1641ac16a1a1a034af145b30690521"
 NANO_SUMS = "NANO-SHA256SUMS"
 NANO_INPUTS = "NANO-SOURCES.json"
 SPM = "sentencepiece-0.2.1-cp312-cp312-win_amd64.whl"
@@ -1116,6 +1117,11 @@ Data and models
         text += "* ShiroBlocks.exe is a Shiro practice application.\n"
     if "shironeedle.exe" in pkg.paths:
         text += "* ShiroNeedle.exe is a Shiro practice application.\n"
+    if "practice/shirochase/shirochase.exe" in pkg.paths:
+        text += (
+            "* ShiroChase.exe is a standalone Shiro practice application. "
+            "See practice/ShiroChase/START.txt and practice/ShiroChase/notices/.\n"
+        )
     if "practice/credits.txt" in pkg.paths:
         text += "* Practice images and attribution: see practice/CREDITS.txt.\n"
     if "vc-runtime/msvcp140.dll" in pkg.sources:
@@ -1367,7 +1373,18 @@ def vc_runtime(pkg, folder):
         pkg.copy(matches[0], "runtime/" + name, key="vc-runtime/" + name)
 
 
-def practice(pkg, blocks, assets, needle=None):
+def practice(pkg, blocks, assets, needle=None, chase=None):
+    if chase:
+        # Only the reviewed portable archive. Preserve its own notices, checksums
+        # and relative paths. No scanning of the directory next to the ZIP.
+        pkg.archive(
+            chase,
+            "ShiroChase.zip",
+            CHASE_SHA,
+            "practice/",
+            lambda name: name.startswith("ShiroChase/"),
+        )
+        check_exe(pkg.root / "practice/ShiroChase/ShiroChase.exe")
     for path, name in ((blocks, "ShiroBlocks.exe"), (needle, "ShiroNeedle.exe")):
         if path:
             check_exe(path)
@@ -1437,11 +1454,12 @@ def assemble(
     mel=None,
     office=False,
     compact_asr=None,
+    chase=None,
 ):
     check_exe(exe)
     pkg.source(Path(__file__), "scripts/package_windows.py")
     pkg.copy(exe, "Shiro.exe", key="Shiro.exe")
-    practice(pkg, blocks, assets, needle)
+    practice(pkg, blocks, assets, needle, chase)
     modules(pkg, nano)
     pkg.copy(Path("data/dialogue.tsv"))
     gestures(pkg)
@@ -1485,6 +1503,7 @@ def assemble(
             "blocks": bool(blocks),
             "blocks_assets": bool(assets),
             "needle": bool(needle),
+            "chase": bool(chase),
             "inputs_sha256": pkg.sources,
             "optional_gguf": {"path": "gguf/" + GGUF, "sha256": GGUF_SHA}
             if lite
@@ -1507,6 +1526,7 @@ def build(
     blocks=None,
     blocks_assets=None,
     needle=None,
+    chase=None,
     test_links=False,
     locked=None,
     archive=None,
@@ -1535,6 +1555,7 @@ def build(
             mel,
             office,
             compact_asr,
+            chase=chase,
         )
         if locked and locked.read_bytes() != manifest:
             raise ValueError("source lock differs from these inputs or build options")
@@ -1572,6 +1593,9 @@ def main(argv=None):
     )
     p.add_argument("--blocks", type=Path, help="include the optional ShiroBlocks.exe")
     p.add_argument("--needle", type=Path, help="include the optional ShiroNeedle.exe")
+    p.add_argument(
+        "--chase", type=Path, help="include the reviewed Shiro Chase portable ZIP"
+    )
     p.add_argument(
         "--blocks-assets",
         type=Path,
@@ -1617,6 +1641,7 @@ def main(argv=None):
                 or a.blocks
                 or a.blocks_assets
                 or a.needle
+                or a.chase
                 or a.vc_runtime
                 or a.test_links
                 or a.lite
@@ -1634,6 +1659,7 @@ def main(argv=None):
                 or a.blocks
                 or a.blocks_assets
                 or a.needle
+                or a.chase
                 or a.vc_runtime
                 or a.test_links
                 or a.lite
@@ -1675,6 +1701,7 @@ def main(argv=None):
             blocks=a.blocks,
             blocks_assets=a.blocks_assets,
             needle=a.needle,
+            chase=a.chase,
             test_links=a.test_links,
             locked=a.locked,
             archive=a.zip,

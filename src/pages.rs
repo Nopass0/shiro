@@ -735,6 +735,20 @@ impl App {
                 }
             });
         }
+        if self.root.join(cues::CHASE).is_file() {
+            card(PANEL, 14).show(ui, |ui| {
+                ui.set_min_width(ui.available_width());
+                ui.label(title("Маяки", 16., INK));
+                ui.label(text(
+                    "Ши́ро движется по арене и ищет цель по цвету и знаку. Меняй цель на ходу клавишами 1–6. Ввод остаётся внутри тренажёра.",
+                    13.,
+                    MUTE,
+                ));
+                if key(ui, "Открыть 3D-арену", false) {
+                    self.chase_app();
+                }
+            });
+        }
         if self.root.join("ShiroNeedle.exe").is_file() {
             card(PANEL, 14).show(ui, |ui| {
                 ui.set_min_width(ui.available_width());

@@ -112,6 +112,28 @@ pub fn display(
     Ok(())
 }
 
+pub(super) const CHASE: &str = "practice/ShiroChase/ShiroChase.exe";
+const CHASE_SHA: &str = "c2135cdfecd63c26407393f8e74813263d04db473ca19ed2a2efe8ce040c5be9";
+
+fn chase_command(root: &std::path::Path) -> std::io::Result<std::process::Command> {
+    use sha2::{Digest, Sha256};
+    use std::io::Read;
+
+    // Only the bundled binary can be started. Do not pass a seed, a practice
+    // mode, a user string or diagnostics flags to this independent window.
+    let path = root.join(CHASE);
+    let mut data = Vec::new();
+    std::fs::File::open(&path)?
+        .take(1 << 20)
+        .read_to_end(&mut data)?;
+    if crate::local::sha256_hex(Sha256::digest(data).into()) != CHASE_SHA {
+        return Err(std::io::Error::other("unexpected ShiroChase.exe"));
+    }
+    let mut cmd = std::process::Command::new(&path);
+    cmd.current_dir(root.join("practice/ShiroChase"));
+    Ok(cmd)
+}
+
 impl App {
     pub fn explain_point(&mut self) {
         let Ok(action) =
@@ -184,6 +206,23 @@ impl App {
             }
             _ => return,
         }
+        self.open_practice(cmd, "Нажми F8 в окне с заданием");
+    }
+
+    pub fn chase_app(&mut self) {
+        let Ok(cmd) = chase_command(&self.root) else {
+            self.state.warning =
+                "Не удалось проверить «Маяки». Распакуй исходный архив заново.".into();
+            return;
+        };
+        self.stop();
+        self.state.target = None;
+        self.state.pix = false;
+        self.state.warning.clear();
+        self.open_practice(cmd, "В окне «Маяки» нажми пробел и выбери цель цифрой 1–6.");
+    }
+
+    fn open_practice(&mut self, mut cmd: std::process::Command, status: &str) {
         #[cfg(windows)]
         {
             use std::os::windows::process::CommandExt;
@@ -195,7 +234,7 @@ impl App {
                 std::thread::spawn(move || {
                     let _ = p.wait();
                 });
-                self.state.status = "Нажми F8 в окне с заданием".into();
+                self.state.status = status.into();
             }
             Err(_) => self.state.warning = "Тренажёр не найден. Проверь файлы приложения.".into(),
         }
@@ -205,6 +244,34 @@ impl App {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn chase_requires_the_reviewed_binary() {
+        let root = std::env::temp_dir().join(format!("shiro-chase-{}", std::process::id()));
+        std::fs::create_dir(&root).unwrap();
+        let exe = root.join(CHASE);
+        std::fs::create_dir_all(exe.parent().unwrap()).unwrap();
+        assert!(chase_command(&root).is_err());
+        std::fs::write(&exe, b"MZ replacement").unwrap();
+        assert!(chase_command(&root).is_err());
+        std::fs::remove_file(exe).unwrap();
+        std::fs::remove_dir(root.join("practice/ShiroChase")).unwrap();
+        std::fs::remove_dir(root.join("practice")).unwrap();
+        std::fs::remove_dir(root).unwrap();
+    }
+
+    #[test]
+    #[ignore = "requires the extracted Shiro Chase payload under practice/"]
+    fn bundled_chase_opens_without_diagnostic_arguments() {
+        let root = PathBuf::from(std::env::var_os("SHIRO_TEST_ROOT").unwrap());
+        let cmd = chase_command(&root).unwrap();
+        assert_eq!(cmd.get_program(), root.join(CHASE));
+        assert_eq!(cmd.get_args().count(), 0);
+        assert_eq!(
+            cmd.get_current_dir().unwrap(),
+            root.join("practice/ShiroChase")
+        );
+    }
+
     #[test]
     fn drag_hints_are_optional_and_bounded() {
         let mut a: desktop::Action =
