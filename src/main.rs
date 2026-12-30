@@ -14,6 +14,7 @@ mod engine;
 mod file_copy;
 mod initiative;
 mod ink;
+mod lessons;
 mod local;
 mod motor;
 mod needle;
@@ -133,6 +134,7 @@ struct State {
     input_ready: bool,
     mode: usize,
     playing: String,
+    lessons: lessons::Lessons,
     lesson: String,
     sequence: String,
     remember: String,
@@ -372,6 +374,7 @@ impl App {
         }
         if self.page == Page::Notes {
             self.state.answers.reset();
+            self.state.lessons.close();
             self.state.notes = Value::Null;
         }
         if self.page == Page::People {

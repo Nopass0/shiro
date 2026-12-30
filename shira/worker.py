@@ -582,7 +582,7 @@ class Local:
             if (op == "ask" and previous and 0 <= time.monotonic() - previous[0] <= 120
                     and not obj.get("screen") and not obj.get("demo") and "prior_clause" not in obj):
                 recent = previous[1]
-        if (op in {"cancel","clear","archive","archive_pin","archive_clear","archive_forget","inputs","advance","comment","demo","learn","practice","arc","people","camera"}
+        if (op in {"cancel","clear","archive","archive_pin","archive_clear","archive_forget","inputs","advance","comment","demo","learn","teach","lesson_template","lesson_run","practice","arc","people","camera"}
                 or op=="ask" and "prior_clause" in obj):
             if getattr(self, "facts", None) is not None:
                 self.facts.reset()
@@ -720,6 +720,15 @@ class Local:
             r = self.actions.advance(obj.get("screen"), cancel=cancel)
         elif op == "choose":
             r = self.actions.choose(obj.get("index"), obj.get("learn", False))
+        elif op == "lesson_template":
+            r = self.actions.suggest_lesson(obj.get("left"), obj.get("right"))
+            r["silent"] = True
+        elif op == "lesson_run":
+            r = self.actions.run_lesson(
+                obj.get("key"), obj.get("version"), obj.get("values"),
+                screen=obj.get("screen"), demo=obj.get("demo",False),
+                provider=obj.get("provider","outlook"), cancel=cancel,
+            )
         elif op == "teach":
             r = self.actions.teach(obj["name"], obj["steps"])
         elif op == "undo":
@@ -788,6 +797,7 @@ class Local:
             "ask",
             "choose",
             "advance",
+            "lesson_run",
             "board_next",
             "needle_next",
             "forget",
@@ -869,6 +879,7 @@ class Local:
             "card": "Справка Широ",
             "guide": "Справка по компьютеру",
             "faq": "Быстрый ответ",
+            "lesson": "Обученный навык",
             "joint": "Планировщик",
             "tokens": "Планировщик",
             "guard": "Проверка",

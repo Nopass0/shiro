@@ -865,22 +865,7 @@ impl App {
      }
     });
    });
-   card(PANEL,14).show(ui,|ui|{
-    ui.set_min_width(ui.available_width());
-    ui.label(title("Научить команде",16.,INK));
-    ui.label(text("Одна команда на строку, до восьми шагов. Для параметра используй {текст}.",13.,MUTE));
-    let w=ui.available_width();
-    ui.add_sized([w,32.],TextEdit::singleline(&mut self.state.lesson).hint_text("Название навыка").char_limit(80));
-    ui.add_sized([w,56.],TextEdit::multiline(&mut self.state.sequence).hint_text("Открой браузер\nОткрой почту").char_limit(1900));
-    ui.horizontal_wrapped(|ui|{
-     if primary(ui,"Обучить")&&!self.state.lesson.trim().is_empty(){
-      let lines=self.state.sequence.lines().map(str::trim).filter(|s|!s.is_empty()).collect::<Vec<_>>();
-      self.command(json!({"cmd":"teach","name":self.state.lesson,"steps":lines}));
-     }
-     if key(ui,"Пример",false){self.state.lesson="Разбери входящие".into();self.state.sequence="Открой браузер\nОткрой почту\nОтсортируй письма по дате".into();}
-     if key(ui,"Отменить последнее обучение",false){self.command(json!({"cmd":"undo"}));}
-    });
-   });
+   self.teach_panel(ui, v["skills"].as_array().map_or(&[], Vec::as_slice));
    let last=string(&self.state.result["text"]);
    if !last.is_empty() && self.state.result["lesson_updated"] != true{ui.label(text(last,14.,MINT));}
    ui.add_space(5.);
@@ -900,12 +885,12 @@ impl App {
     });
     if let Some(rows)=v[k].as_array().filter(|a|!a.is_empty()){
      for item in rows{
+      if k=="skills" {self.skill_row(ui,item);continue;}
       let id=item["id"].as_i64().unwrap_or(0);
       ui.horizontal_wrapped(|ui|{
        ui.label(text(format!("№{id}"),12.,MUTE));
        if ui.small_button("Удалить").clicked(){self.state.forget=Some((typ.into(),id));}
        let value=string(&item[field]);
-       if k=="skills"&&ui.small_button("В разговор").clicked(){self.state.text=value.to_string();self.navigate(Page::Chat);}
        ui.label(text(value,14.,INK));
       });
      }

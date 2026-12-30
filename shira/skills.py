@@ -2,12 +2,14 @@
 
 from __future__ import annotations
 
+import itertools
 import re
 import unicodedata
 from dataclasses import replace
 
 from .goals import Slots, split_requests
 from .language import QUOTES, clean, quoted
+from .lesson_program import PARAM, TEXT, compile_steps, derive
 from .memory import TEACHABLE, safe, sensitive
 from .plan_tokens import Goal as G
 from .plan_tokens import State
@@ -42,7 +44,6 @@ KEYS = frozenset(
         "pagedown",
     ]
 )
-TEXT = {G.TYPE, G.DRAFT, G.WRITE_NOTE, G.FIND, G.SEARCH, G.MAIL_QUERY}
 POINT = {G.CLICK, G.DOUBLE, G.SELECT}
 
 # Do not automate the final commit, authentication, or permission changes.
@@ -101,14 +102,41 @@ def validate(goal, slots: Slots, *, lesson=False):
         if (
             "{" in slots.target
             or "}" in slots.target
-            or re.search("[{}]", slots.content.replace("{текст}", ""))
+            or re.search("[{}]", PARAM.sub("", slots.content))
+            or re.search("[{}]", slots.shortcut)
+            or (goal not in TEXT and PARAM.search(slots.content))
         ):
-            raise ValueError("Параметр {текст} допустим только в тексте для ввода.")
+            raise ValueError(
+                "Пиши параметр строчными буквами в фигурных скобках только в тексте для ввода."
+            )
 
 
 class Skills:
     def __init__(self, router, memory):
         self.router, self.memory = router, memory
+
+    def plan_lesson(self, steps):
+        if isinstance(steps, str):
+            steps = steps.strip().splitlines()
+        if not isinstance(steps, (tuple, list)) or not 1 <= len(steps) <= 8:
+            raise ValueError("Для навыка нужно от одного до восьми шагов.")
+        parts = []
+        for line in steps:
+            for request in split_requests(safe(line, 1000)):
+                if len(parts) == 8:
+                    raise ValueError("Для навыка нужно от одного до восьми шагов.")
+                intent = self.router.interpret(
+                    request, State(previous=parts[-1][0] if parts else None)
+                )
+                validate(intent.goal, intent.slots, lesson=True)
+                parts.append((intent.goal, intent.slots))
+        return parts
+
+    def suggest(self, a, b):
+        lines, program = derive(self.router, a, b)
+        if compile_steps(self.plan_lesson(lines)) != program:
+            raise ValueError("Повторное чтение изменило шаги. Уточни названия команд.")
+        return lines, program.labels
 
     def teach(self, name, steps, *, alias=False):
         name = safe(name, 90)
@@ -124,20 +152,8 @@ class Skills:
             in (G.WAIT, G.STOP, G.LEARN, G.REMEMBER, G.RECALL, G.FORGET)
         ):
             raise ValueError("Дай навыку отдельное название без служебных команд.")
-        if isinstance(steps, str):
-            steps = steps.strip().splitlines()
-        if not isinstance(steps, (tuple, list)) or not 1 <= len(steps) <= 8:
-            raise ValueError("Для навыка нужно от одного до восьми шагов.")
-        parts = []
-        for line in steps:
-            for request in split_requests(safe(line, 1000)):
-                if len(parts) == 8:
-                    raise ValueError("Для навыка нужно от одного до восьми шагов.")
-                intent = self.router.interpret(
-                    request, State(previous=parts[-1][0] if parts else None)
-                )
-                validate(intent.goal, intent.slots, lesson=True)
-                parts.append((intent.goal, intent.slots))
+        parts = self.plan_lesson(steps)
+        compile_steps(parts)
         if alias and len(parts) != 1:
             raise ValueError("Для синонима нужна одна команда.")
         return self.memory.put_skill(name, parts)
@@ -164,18 +180,27 @@ class Skills:
             text.strip(),
             flags=re.IGNORECASE,
         )
+        # Only accept a contiguous quoted suffix. In "skill «x» and click"
+        # the tail disqualifies the whole call. Slots never become commands.
+        quoted_at = list(QUOTES.finditer(call))
+        head = call if not quoted_at else call[: quoted_at[0].start()]
+        head = head.strip(" ,.!?")
         args = quoted(call)
-        head = QUOTES.sub("", call).strip(" ,.!?")
+        if quoted_at:
+            if call[quoted_at[-1].end() :].strip(" .!?"):
+                return None
+            if any(
+                call[a.end() : b.start()].strip(" ,")
+                for a, b in itertools.pairwise(quoted_at)
+            ):
+                return None
         if not head:
-            # Quoting a command as ordinary speech must not run it.
             if call == text.strip() or not args:
                 return None
             head = args.pop(0)
-        if len(args) > 1 or (
-            args and list(QUOTES.finditer(call))[-1].end() != len(call.rstrip(" .!?"))
-        ):
+        if not head:
             return None
-        route = self.memory.recall_skill(head, args[0] if args else "")
+        route = self.memory.recall_skill(head, args)
         if not route:
             return None
         if not 1 <= len(route) <= 8:
@@ -183,5 +208,7 @@ class Skills:
         result = []
         for goal, slots in route:
             validate(goal, slots, lesson=True)
-            result.append(replace(intent, goal=goal, slots=slots))
+            result.append(
+                replace(intent, query=None, goal=goal, slots=slots, vector=None)
+            )
         return result

@@ -428,7 +428,8 @@ impl App {
         ink::hide();
         self.idea_turn(&mut msg);
         msg["id"] = json!(self.state.id);
-        if msg["cmd"] == "ask" && self.state.target.is_some() && msg["demo"] != true {
+        if (msg["cmd"] == "ask" || msg["cmd"] == "lesson_run")
+            && self.state.target.is_some() && msg["demo"] != true {
             self.observe(msg, None);
         } else {
             if msg["cmd"] != "choose" {
@@ -1377,6 +1378,11 @@ impl App {
                 }
                 self.state.busy = false;
                 self.state.status.clear();
+                if self.page == Page::Notes && v["lesson_template"].is_array() {
+                    if let Some(steps) = self.state.lessons.receive(self.state.id, &v) {
+                        self.state.sequence = steps;
+                    }
+                }
                 let info = string(&v["info"]);
                 let cue = string(&v["recording"]);
                 let route = string(&v["route"]);

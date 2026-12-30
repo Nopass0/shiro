@@ -17,7 +17,6 @@ from pathlib import Path
 
 import numpy as np
 
-from .goals import Slots
 from .language import clean
 from .plan_tokens import Goal
 
@@ -214,6 +213,9 @@ class Memory:
         title = safe(title, 90)
         if not 1 <= len(parts) <= 8 or len(clean(title)) < 3:
             raise ValueError("Для навыка нужны название и от одного до восьми шагов.")
+        from .lesson_program import compile_steps
+
+        compile_steps(parts)
         data = []
         for goal, slots in parts:
             if goal not in TEACHABLE:
@@ -247,7 +249,7 @@ class Memory:
                 raise ValueError("Уже есть навык с таким названием.") from e
 
     def recall_skill(self, title, argument=""):
-        from .plan_tokens import Order
+        from .lesson_program import restore
 
         with self.lock:
             row = self.db.execute(
@@ -255,37 +257,48 @@ class Memory:
             ).fetchone()
         if not row:
             return None
-        route = []
-        used = False
-        for goal, target, content, shortcut, order in json.loads(row[0]):
-            if Goal(goal) not in TEACHABLE:
-                raise ValueError("Unsupported skill")
-            if "{текст}" in content and not argument:
-                raise ValueError("Добавь к названию текст в кавычках.")
-            used |= "{текст}" in content
-            if argument:
-                safe(argument, 300)
-            route.append(
-                (
-                    Goal(goal),
-                    Slots(
-                        target,
-                        content.replace("{текст}", argument),
-                        shortcut,
-                        Order(order),
-                    ),
-                )
-            )
-        return route if used or not argument else None
+        values = (
+            argument
+            if isinstance(argument, (tuple, list))
+            else [argument]
+            if argument
+            else []
+        )
+        return restore(row[0]).bind(values)
+
+    def skill_by_id(self, ident, version, values):
+        from .lesson_program import restore, signature
+
+        if type(ident) is not int or not 0 < ident < 2**63:
+            raise ValueError("Выбери сохранённый навык.")
+        with self.lock:
+            row = self.db.execute(
+                "SELECT name,parts FROM skills WHERE id=?", (ident,)
+            ).fetchone()
+        if not row or version != signature(row["name"], row["parts"]):
+            raise ValueError("Навык изменился. Открой его заново.")
+        return restore(row["parts"]).bind(values)
 
     def skills(self):
+        from .lesson_program import restore, signature
+
         with self.lock:
-            return [
-                dict(r)
-                for r in self.db.execute(
-                    "SELECT id,name FROM skills ORDER BY id DESC LIMIT 512"
-                )
-            ]
+            rows = self.db.execute(
+                "SELECT id,name,parts FROM skills ORDER BY id DESC LIMIT 512"
+            ).fetchall()
+        result = []
+        for row in rows:
+            try:
+                p = restore(row["parts"])
+                entry = {
+                    "fields": list(p.labels),
+                    "count": len(p.steps),
+                    "version": signature(row["name"], row["parts"]),
+                }
+            except ValueError:
+                entry = {"invalid": True}
+            result.append({"id": row["id"], "name": row["name"], **entry})
+        return result
 
     def drop_skill(self, id):
         with self.lock, self.db:

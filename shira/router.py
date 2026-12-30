@@ -35,7 +35,7 @@ def normalized(text):
 
 @dataclass(frozen=True)
 class Intent:
-    query: np.ndarray
+    query: np.ndarray | None
     goal: G
     slots: Slots
     score: float
@@ -114,6 +114,10 @@ class Router:
         approved, ok, score = self.stepper.plan(intent.goal, st, history)
         if not ok:
             return Decision(intent.goal, approved, score, "guard")
+        # A compiled lesson already has a goal token. Re-encoding its label
+        # or its opaque arguments could propose a different command.
+        if intent.query is None:
+            return Decision(intent.goal, approved, score, "lesson")
         raw = self.model.infer(intent.query, st.encode(), events(history))
         from .plan_tokens import decode_steps
 
@@ -229,13 +233,16 @@ def boundary(text, g, state, score):
         s,
     ):
         return G.NEXT if state.previous is not None else G.CHAT
-    if re.match(
-        r"^(?:где (?:можно |мне )?(?:проверить|посмотреть|узнать|убедиться)|"
-        r"напомни (?:мне )?(?:как тебя зовут|кто ты|ты (?:человек|программа|живая)|у тебя есть)|"
-        r"во сколько|повтори (?:пожалуйста|что ты|свои слова|последн\w+ (?:фразу|ответ))|"
-        r"ты (?:человек|программа|живая|настоящая))\b",
-        s,
-    ) or s == "повтори":
+    if (
+        re.match(
+            r"^(?:где (?:можно |мне )?(?:проверить|посмотреть|узнать|убедиться)|"
+            r"напомни (?:мне )?(?:как тебя зовут|кто ты|ты (?:человек|программа|живая)|у тебя есть)|"
+            r"во сколько|повтори (?:пожалуйста|что ты|свои слова|последн\w+ (?:фразу|ответ))|"
+            r"ты (?:человек|программа|живая|настоящая))\b",
+            s,
+        )
+        or s == "повтори"
+    ):
         return G.CHAT
     if "напомни" in s:
         from .grounding_time import scheduled_reminder
