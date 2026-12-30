@@ -399,9 +399,16 @@ def continuation(q, plain, hints, spans, incoming, outgoing):
 def apply(dialogue, plain, hints, spans, cond, prior, *, incoming, outgoing):
     q = dialogue.estimate(cond)
     shift, level = continuation(q, plain, hints, spans, incoming, outgoing)
+    return project(dialogue, q, shift, level, cond, prior)
+
+
+def project(dialogue, q, shift, level, cond, prior, *, limit=1.3):
+    """Apply semitone and dB targets before flow, sharing the cl15 response."""
     target = q.copy()
     target[:, 0] += shift / F
-    move = np.clip((harmonics(target) - harmonics(q)) @ dialogue.response, -1.3, 1.3)
+    move = np.clip(
+        (harmonics(target) - harmonics(q)) @ dialogue.response, -limit, limit
+    )
     curve, bands = move[None, :, :256], move[:, 256:].reshape(-1, 100)
     taps = np.asarray([1, 2, 3, 4, 5, 4, 3, 2, 1], "f") / 25
     pad = np.pad(bands, ((0, 0), (4, 4)), mode="edge")

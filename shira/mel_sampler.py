@@ -125,6 +125,7 @@ class DesktopVoice:
         questions=True,
         boundaries=True,
         links=True,
+        numbers=True,
     ):
         front = ArticulatedFront if articulation else RussianFront
         self.front = front(base / "accent.bin")
@@ -156,6 +157,7 @@ class DesktopVoice:
         self.breaths = bool(breaths)
         self.connected = bool(connected)
         self.links = bool(links)
+        self.numbers = bool(numbers)
         self.questions = bool(questions)
         self.fluent = bool(fluent)
         self.diction = (
@@ -315,6 +317,7 @@ class DesktopVoice:
             ),
             marked=marked,
             automatic=automatic,
+            numbers=self.numbers,
             acting_code=acting_code,
             explicit="+" in text or "\u0301" in text,
             controls=ctrl,

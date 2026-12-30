@@ -259,7 +259,7 @@ def save(path, data):
 
 def render(base, work, source, prompts):
     checked = verified_count(prompts.values(), source, source / "cl15/report.json")
-    voice = DesktopVoice(base, threads=1)
+    voice = DesktopVoice(base, threads=1, numbers=False)
     if not (voice.clusters and voice.boundaries):
         raise ValueError("install matching cl15 and all voice profiles")
     voice.fast_cpu = False

@@ -201,7 +201,7 @@ def run(args):
     verified = verified_count(
         [(key, t) for key, _, t in CASES], ROOT, ROOT / "cl15/report.json"
     )
-    v = DesktopVoice(args.base, threads=1, links=False)
+    v = DesktopVoice(args.base, threads=1, links=False, numbers=False)
     if v.identity != SOURCE or not v.clusters:
         raise ValueError("cl15 with profiles required")
     v.fast_cpu = False

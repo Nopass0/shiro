@@ -7,7 +7,7 @@ import operator
 
 import numpy as np
 
-from . import mel_emphasis, mel_links, mel_questions
+from . import mel_emphasis, mel_links, mel_numbers, mel_questions
 from .articulation import lead, margins
 from .mel import Synth, durations, letters, segment, stretch
 from .mel_dialogue import mix_pause, release
@@ -151,6 +151,17 @@ class StreamingSynth(Synth):
             text = lead(text)
         if diction is not None:
             text = spelling(text)
+        number = None
+        if (
+            clusters is not None
+            and clusters.source == mel_emphasis.SOURCE
+            and self.settings.get("numbers")
+            and not self.settings.get("marked")
+            and links is None
+            and not self.settings.get("following")
+            and not self.settings.get("entering")
+        ):
+            text, number = mel_numbers.prepare(text)
         ids, hints = letters(text)
         controls = self.controls(style)
         x, d = self.enc.run(
@@ -231,6 +242,8 @@ class StreamingSynth(Synth):
                 original = spans
                 spans = mel_links.clock(text, spans, self.settings["rate"], links)
                 self._noise_order = mel_links.noise_order(original, spans)
+            if number is not None:
+                spans = mel_numbers.timing(plain, spans, self.settings["rate"], number)
             if question:
                 spans = mel_questions.cadence(
                     plain, spans, self.settings["rate"], style
@@ -271,6 +284,8 @@ class StreamingSynth(Synth):
                 cond, prior = automatic.adjust(
                     plain, spans, cond, prior, dialogue, style
                 )
+            if number is not None:
+                cond, prior = mel_numbers.apply(dialogue, number, spans, cond, prior)
             if question:
                 cond, prior = mel_questions.adjust(
                     style, plain, hints, spans, cond, prior, dialogue
