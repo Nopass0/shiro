@@ -1,0 +1,43 @@
+name: Shiro Motion CPU on Windows
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Pure Java 21, five procedural RGB inputs. No game, installer, SDK or VPT files.
+jobs:
+  packed:
+    name: Verify CPU kernels and measure the same actions on a Windows JVM
+    runs-on: windows-2025
+    timeout-minutes: 12
+    env:
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - name: Identify host, select bundled JDK 21 and compare both variants
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $jdk = Join-Path $env:JAVA_HOME_21_X64 'bin'
+          if (-not (Test-Path (Join-Path $jdk 'java.exe'))) { throw 'JDK 21 required' }
+          $env:PATH = "$jdk;$env:PATH"
+          $env:SHIRO_PACKED_CPU = ((Get-CimInstance Win32_Processor | Select-Object -First 1).Name).Trim()
+          Get-CimInstance Win32_OperatingSystem | Format-List Caption,Version,OSArchitecture
+          Get-CimInstance Win32_Processor | Format-List Name,NumberOfLogicalProcessors
+          java -version
+          if ($LASTEXITCODE -ne 0) { throw 'Java 21 missing' }
+          python -B -m bench.motion_packed motion-packed-windows.json
+          if ($LASTEXITCODE -ne 0) { throw 'Motion parity or timing check failed' }
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: motion-packed-windows
+          path: motion-packed-windows.json
+          retention-days: 3
+          if-no-files-found: error
