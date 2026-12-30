@@ -33,6 +33,7 @@ impl Box2 {
         self.left == 0 || self.right + 1 == W || self.top == 0 || self.bottom + 1 == H
     }
 }
+#[derive(Clone)]
 pub struct Eyes {
     mask: Vec<u8>,
     stack: Vec<usize>,

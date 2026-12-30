@@ -16,17 +16,6 @@ pub enum Rate {
     Drop,
 }
 impl Rate {
-    pub fn interval(self, seed: u32) -> u32 {
-        match self {
-            Self::Full => 1,
-            Self::Half => 2,
-            Self::Slow => 4,
-            Self::Mixed | Self::Drop => {
-                let mut r = Random(seed as u64 + 127304);
-                [1, 1, 2, 2, 3, 4][r.next() as usize % 6]
-            }
-        }
-    }
     pub fn fresh(self, seed: u32, t: u32) -> bool {
         if t <= 1 {
             return true;
@@ -83,7 +72,8 @@ pub struct Score {
     pub missing: u32,
     pub switch: u32,
     pub reacquire: u32,
-    pub alerted: bool,
+    pub rejected: u32,
+    pub blocked: u32,
 }
 #[derive(Debug, Default, Clone, Copy, PartialEq)]
 pub enum State {
@@ -159,6 +149,7 @@ pub struct Arena {
     pub last: Event,
     pub hide: bool,
     pub frozen: bool,
+    pub silent: bool,
     pub freeze_at: u32,
     pub stamp: u32,
     pub delay: u32,
@@ -181,6 +172,7 @@ impl Arena {
             last: Event::default(),
             hide: false,
             frozen: false,
+            silent: false,
             freeze_at: 0,
             stamp: 0,
             delay: 0,
@@ -207,7 +199,25 @@ impl Arena {
         }
         let t = self.w.step + 1;
         let slot = self.rate.fresh(self.w.seed, t);
-        let fresh = slot && !self.frozen;
+        let mut fresh = slot && !self.frozen;
+        // Test fixtures can present a black camera even when the timestamp
+        // increases. Identical repeated RGB callbacks are not observations.
+        let mut points = [Spot::default(); K];
+        if fresh {
+            let prior = if self.stamp > 0 {
+                Some(*self.frame)
+            } else {
+                None
+            };
+            if self.silent {
+                self.frame.fill(0);
+            } else {
+                points = self
+                    .w
+                    .frame(&mut self.frame, self.hide.then_some(self.next));
+            }
+            fresh = prior.is_none_or(|last| last != *self.frame) && !flat(&self.frame);
+        }
         let mut e = Event {
             moment: t,
             goal: self.next,
@@ -216,9 +226,6 @@ impl Arena {
             ..Event::default()
         };
         if fresh {
-            let points = self
-                .w
-                .frame(&mut self.frame, self.hide.then_some(self.next));
             self.stamp = t;
             let clock = Instant::now();
             e.read = self
@@ -248,6 +255,8 @@ impl Arena {
             }
         } else {
             self.score.missing += 1;
+            self.score.rejected += u32::from(e.callback);
+            self.score.blocked += u32::from(!e.callback);
             self.score.stale += u32::from(e.read.action != Action::default());
             if t.saturating_sub(self.stamp) >= 4 {
                 self.state = State::Interrupted;
@@ -282,4 +291,12 @@ impl Arena {
         self.last = e;
         e
     }
+}
+
+fn flat(frame: &[u8; N]) -> bool {
+    let first = frame[0] as i32;
+    frame
+        .iter()
+        .step_by(3 * 37)
+        .all(|c| (*c as i32 - first).abs() < 14)
 }

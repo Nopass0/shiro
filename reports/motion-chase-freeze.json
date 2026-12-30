@@ -1,0 +1,241 @@
+{
+  "assets": {
+    "bench/motion_chase_report.py": "d94ffeaba3fa0ec0988fe48d7b9a1f2345c7748c6ca3a0a818577b526b335095",
+    "integrations/chase/check.rs": "2ce9821265da86a89f1454fb2ce7cddf5889fff944152e7930ff751450388c7d",
+    "integrations/chase/coach.rs": "fcf862b33a8e9a87932bcd768352f66b91111f1fe5f2ae1145347ea7c3de1c41",
+    "integrations/chase/optical_test.rs": "4f5cd9d6c7d7626a5a162814c493fac4e7170a2da97b096e4ea989f091a682fa",
+    "integrations/chase/runner.rs": "ed5c563fde5fe9c9cd0ae5fae180c84204989d999fb473b5d7bc0d76372c8ad3",
+    "integrations/chase/src/calibrate.rs": "f3b16ad0b94afd6da101149111c57ef4f19e2a86e0f9981f6be75f3bce55f5b9",
+    "integrations/chase/src/draw.rs": "438ab5401bca065c97edfbb143bd9aae22d9aece22aa77e9c97e4a67dc2233bc",
+    "integrations/chase/src/policy.rs": "ec832f2424577ebf3b97bea8582e03176911793eab1fe24711ac132fe2f521fd",
+    "integrations/chase/src/scene.rs": "7432d07896c5c0dc3e5dcf353ff3c7e0253f82a9a597bac01e2269be16e5180c",
+    "integrations/chase/src/sight.rs": "70e183911a04afa095b80c6bae300d58c0edd5c6187db63ebcacca0fd3ed348c",
+    "integrations/chase/src/tests.rs": "f92c15e51e0b2c95c63b0f1f8f9e2ae2f10d00200202db9d83d1d7e9750732fb",
+    "integrations/chase/src/trial.rs": "176f9f70558a1ed0f0140380d6f335d34e2be165f2fbf2851f71e14a26e25a82",
+    "models/motion/chase_motor.bin": "83b5de24af4df61406d8664b99b7c4914a2e9f0e14e12f8dd513d0ba3830450d",
+    "models/motion/chase_sight.bin": "ed873f170a0cfd21e021e1d5bdeecd6d84a71652a92711aad6f01e64bb26257b",
+    "models/motion/chase_watch.bin": "56ae7a2dfce9a28d8969c61cace6db3ac05a53f880f689cb58710ea745a231ab"
+  },
+  "attempts": 4640,
+  "build": [
+    "rustc",
+    "--edition=2021",
+    "-O",
+    "-Ctarget-cpu=x86-64"
+  ],
+  "change": "Request the other glyph with the same hue the tick after first forward motion, at the latest on tick 36. Compare against old command on a cloned pilot and the exact same frame.",
+  "conditions": {
+    "command": [
+      480101,
+      64,
+      0,
+      [
+        "Full",
+        "Half",
+        "Mixed",
+        "Slow"
+      ],
+      [
+        "Steady"
+      ],
+      [
+        "switch"
+      ],
+      "default"
+    ],
+    "optics_default": [
+      590101,
+      48,
+      1,
+      [
+        "Full",
+        "Half",
+        "Mixed",
+        "Slow"
+      ],
+      [
+        "Chase",
+        "Steady",
+        "Align"
+      ],
+      [
+        "route"
+      ],
+      "default"
+    ],
+    "optics_high": [
+      590101,
+      48,
+      1,
+      [
+        "Full",
+        "Half",
+        "Mixed",
+        "Slow"
+      ],
+      [
+        "Chase",
+        "Steady"
+      ],
+      [
+        "route"
+      ],
+      "high"
+    ],
+    "optics_low": [
+      590101,
+      48,
+      1,
+      [
+        "Full",
+        "Half",
+        "Mixed",
+        "Slow"
+      ],
+      [
+        "Chase",
+        "Steady"
+      ],
+      [
+        "route"
+      ],
+      "low"
+    ],
+    "optics_ramp": [
+      590101,
+      48,
+      1,
+      [
+        "Full",
+        "Half",
+        "Mixed",
+        "Slow"
+      ],
+      [
+        "Chase",
+        "Steady",
+        "Align"
+      ],
+      [
+        "route"
+      ],
+      "ramp"
+    ],
+    "optics_shift": [
+      590101,
+      48,
+      1,
+      [
+        "Full",
+        "Half",
+        "Mixed",
+        "Slow"
+      ],
+      [
+        "Chase",
+        "Steady"
+      ],
+      [
+        "route"
+      ],
+      "shift"
+    ],
+    "redirect": [
+      590101,
+      48,
+      1,
+      [
+        "Full",
+        "Half",
+        "Mixed",
+        "Slow"
+      ],
+      [
+        "Steady"
+      ],
+      [
+        "switch"
+      ],
+      "ramp"
+    ],
+    "signals": [
+      700101,
+      32,
+      1,
+      [
+        "Full",
+        "Half",
+        "Mixed",
+        "Slow",
+        "Drop"
+      ],
+      [
+        "Steady"
+      ],
+      [
+        "freeze",
+        "black",
+        "hidden"
+      ],
+      "ramp"
+    ],
+    "standard": [
+      480101,
+      64,
+      0,
+      [
+        "Full",
+        "Half",
+        "Mixed",
+        "Slow"
+      ],
+      [
+        "Colour",
+        "Reflex",
+        "Chase",
+        "Local",
+        "Steady"
+      ],
+      [
+        "route"
+      ],
+      "default"
+    ],
+    "stream": [
+      700101,
+      32,
+      1,
+      [
+        "Mixed",
+        "Drop"
+      ],
+      [
+        "Steady"
+      ],
+      [
+        "route",
+        "switch"
+      ],
+      "ramp"
+    ]
+  },
+  "gate": {
+    "at_least_one_combined_movement_turn_jump_fraction": 0.7,
+    "callback_drop_parity": 1.0,
+    "changed_action_fraction_among_in_flight_commands": 0.65,
+    "first_new_frame_respects_current_goal": 1.0,
+    "freeze_and_black_stop_ticks": 4,
+    "hidden_tags_or_jumps": 0,
+    "normal_completion_5": 0.75,
+    "normal_completion_each_20_10_variable": 0.9,
+    "normal_redirect_overall": 0.8,
+    "off_target_attempts": 0,
+    "perturbed_completion_overall": 0.7,
+    "retarget_abandoned_goal_tags": 0,
+    "stale_commands": 0
+  },
+  "holdouts": "No launch until the manifest is committed. No threshold changes on these trials. Any failed gate remains visible.",
+  "protocol": 1,
+  "task": "Intercept three distinct moving targets from RGB and a command. Independent arenas. No external input.",
+  "time": "20 Hz simulation. 300 ticks. Movement applies only for a fresh callback. Latency is p50/p95 per attempt and absolute peak in microseconds."
+}

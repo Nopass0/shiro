@@ -78,6 +78,7 @@ pub struct Read {
     pub x: [f32; FEATURES],
     pub used_memory: bool,
 }
+#[derive(Clone)]
 pub struct Pilot {
     eyes: Eyes,
     mem: [Option<Memory>; K],
@@ -95,6 +96,7 @@ pub struct Pilot {
     observation: Option<Box<[u8; N]>>,
     start_tilt: f32,
     last_raw: Action,
+    last_tag: Option<u32>,
     pub optics: Optics,
 }
 impl Pilot {
@@ -116,6 +118,7 @@ impl Pilot {
             observation: None,
             start_tilt: 0.,
             last_raw: Action::default(),
+            last_tag: None,
             optics: Optics::default(),
         }
     }
@@ -283,7 +286,12 @@ impl Pilot {
             if let Some(v) = track.filter(|_| drive != Drive::Lens) {
                 // The teacher favours an early contact. Only commit a tag
                 // close enough to reach, inside the two angular tolerances.
-                if v.yaw.abs() > 8. || v.pitch.abs() > 8. || v.distance > 2.95 || v.distance < 1.2 {
+                if v.yaw.abs() > 8.
+                    || v.pitch.abs() > 8.
+                    || v.distance > 2.95
+                    || v.distance < 1.2
+                    || self.last_tag.is_some_and(|prev| time - prev < 3)
+                {
                     out.action.keys &= !TAG;
                 }
             }
@@ -305,6 +313,9 @@ impl Pilot {
         };
         self.course = wrap(self.course + a.yaw);
         self.tilt = (self.tilt + a.pitch).clamp(-37., 37.);
+        if a.keys & TAG != 0 {
+            self.last_tag = Some(self.time);
+        }
         if a.keys & JUMP != 0 {
             self.jump = Some(self.time);
         }
