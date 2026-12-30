@@ -10,6 +10,8 @@ from __future__ import annotations
 import argparse
 import json
 import re
+from contextlib import nullcontext
+from functools import partial
 from pathlib import Path
 from unittest.mock import patch
 
@@ -48,6 +50,9 @@ RIVALS = {
     "initial": (r"^испр", ("еспр", "я спр", "я испр", "яспр", "эспр")),
     "transfer": (r"^исп", ("есп", "я сп", "я исп", "ясп", "эсп")),
     "time": (r"\bв восемь\b", ("восемь", "всемь", "в семь")),
+    "wait": (r"\bпогоди\b", ("пободи", "побади", "повади", "покади", "пододи")),
+    "race": (r"\bго(?=нк)", ("бо", "до", "ко", "во", "гу")),
+    "transfer_go": (r"\bго(?=[а-я]{2,})", ("бо", "до", "ко", "во", "гу")),
 }
 
 
@@ -221,7 +226,19 @@ def report(data, *, prompts=None, pairs=None):
     for i, (group, _, text, _) in enumerate(prompts):
         row = {name: arm[i]["hash"] for name, arm in records.items()}
         if group == "other" and any(
-            row[name] != row["plain"] for name in ("groups", "aligned") if name in row
+            row[name] != row["plain"]
+            for name in (
+                "groups",
+                "aligned",
+                "extended",
+                "learned",
+                "transfer",
+                "mean",
+                "edge",
+                "body",
+                "steady",
+            )
+            if name in row
         ):
             raise ValueError("negative control changed")
         if "\u0301" in text and len(set(row.values())) > 1:
@@ -260,7 +277,17 @@ def report(data, *, prompts=None, pairs=None):
     }
 
 
-def run(a, *, prompts=None, expected=SIGNATURE, modes=MODES, pairs=None):
+def run(
+    a,
+    *,
+    prompts=None,
+    expected=SIGNATURE,
+    modes=MODES,
+    pairs=None,
+    delivery=None,
+    scope=None,
+    fingerprint=None,
+):
     if prompts is None:
         prompts = list(board())
     if signature(prompts) != expected:
@@ -280,6 +307,10 @@ def run(a, *, prompts=None, expected=SIGNATURE, modes=MODES, pairs=None):
     )
     if voice.identity != SOURCE or not voice.clusters or not voice.boundaries:
         raise ValueError("need calibrated cl15 with boundaries")
+    if delivery is not None:
+        if delivery not in ("auto", "elated", "angry"):
+            raise ValueError("unknown expressive mode")
+        voice.stream = partial(voice.stream, mode=delivery)
     voice.fast_cpu = False
     list(voice.stream("Хорошо, давай начнём."))
     judge = Judge(a.asr)
@@ -293,6 +324,16 @@ def run(a, *, prompts=None, expected=SIGNATURE, modes=MODES, pairs=None):
         "camp": digest(Path("data/raw/camp.onnx")),
         "coefficients": COEFFICIENTS.size,
     }
+    if delivery is not None:
+        # Reusing a checkpoint from a different emotional mode would mix
+        # two populations in a single paired comparison.
+        header.update(
+            delivery=delivery, controls={k: list(v) for k, v in modes.items()}
+        )
+    if fingerprint is not None:
+        if set(header).intersection(fingerprint):
+            raise ValueError("experiment fingerprint shadows required metadata")
+        header.update(fingerprint)
     records = {mode: [] for mode in modes}
     if a.resume:
         previous = json.loads((a.work / "scores.json").read_text(encoding="utf8"))
@@ -313,7 +354,13 @@ def run(a, *, prompts=None, expected=SIGNATURE, modes=MODES, pairs=None):
         for mode in order[j:] + order[:j]:
             voice.groups, voice.cadence, voice.pacing, *entry = modes[mode]
             voice.entry = entry[0] if entry else False
-            y, info = render(voice, group, style, text, rate)
+            trial = (
+                scope(voice, mode)
+                if scope is not None and mode != "plain"
+                else nullcontext()
+            )
+            with trial:
+                y, info = render(voice, group, style, text, rate)
             key = info["hash"]
             if key not in cache:
                 cache[key] = assess(judge, group, text, y)
