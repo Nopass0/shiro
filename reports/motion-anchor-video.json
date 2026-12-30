@@ -1,0 +1,2649 @@
+{
+  "freeze": "5f6625ac6bd9a3cfac1c6fadd933f133de13642c3c9776198e532ae0df6f3675",
+  "recordings": [
+    {
+      "group": "c06",
+      "shard": 119,
+      "offset": 117720576,
+      "episode": "c06/53954",
+      "fold": "test",
+      "count": 1198,
+      "actions_sha256": "a55bf76affd9ac8256360e69881abf5e905145b3f5fb30216a7494fb602637c1",
+      "bytes": 23069668,
+      "start": 117898752,
+      "sha256": "d534c1c1776d98e822381fa6354a95da1d9bf5951d8f079d9575bcd337950a2b"
+    },
+    {
+      "group": "c06",
+      "shard": 113,
+      "offset": 125585920,
+      "episode": "c06/43252",
+      "fold": "test",
+      "count": 944,
+      "actions_sha256": "f1f3d43aa14e087153575ddac41336483993611468c3195380bc2ae634ab42d5",
+      "bytes": 23614931,
+      "start": 125729280,
+      "sha256": "4cbcdcc0c3979e41c50db09aeaf4d46f54c24bd4832a24b77c481da7b6a98900"
+    },
+    {
+      "group": "c09",
+      "shard": 105,
+      "offset": 918687744,
+      "episode": "c09/05344",
+      "fold": "test",
+      "count": 5847,
+      "actions_sha256": "9e1085ebe4c908425025d58190286036cb952b1d82e5f009ae059b6c65a92781",
+      "bytes": 86387733,
+      "start": 919518720,
+      "sha256": "0b394c71886339b922a83649c8b31da6e5a5af3509f857102ac7006cd11cfbd0"
+    },
+    {
+      "group": "c07",
+      "shard": 88,
+      "offset": 0,
+      "episode": "c07/05189",
+      "fold": "test",
+      "count": 5635,
+      "actions_sha256": "322b5a44d5d93e0731e1bf8a59760447c9278bd76528cf18a09a418ed8a9d387",
+      "bytes": 92130409,
+      "start": 824320,
+      "sha256": "ca316cf931ae1048612ab55d184be8f8cc0c76b7127b191508b63367b88fa172"
+    }
+  ],
+  "control": {
+    "warp_coverage": true,
+    "warp_precision": true,
+    "warp_skipped": true,
+    "warp_duplicate": true,
+    "subpixel_mae": true,
+    "flow_sample": true,
+    "flow_coverage": true,
+    "flow_precision": true,
+    "human_small": false,
+    "stop": true
+  },
+  "summary": {
+    "results": {
+      "live_1": {
+        "total": 1364,
+        "labelled": 557,
+        "distinctive": {
+          "accepted": 1141,
+          "scored": 548,
+          "right": 547,
+          "false_alarm": 0,
+          "opposite": 0,
+          "shown": 81,
+          "direction_eligible": 248,
+          "aligned": 245,
+          "distance": 44.359848496880936,
+          "magnitude": 408.27308870846866,
+          "predicted": 407.2135863632414
+        },
+        "learned": {
+          "accepted": 1045,
+          "scored": 541,
+          "right": 540,
+          "false_alarm": 0,
+          "opposite": 0,
+          "shown": 80,
+          "direction_eligible": 247,
+          "aligned": 244,
+          "distance": 42.74264370586632,
+          "magnitude": 403.59887922610085,
+          "predicted": 401.4717767130179
+        }
+      },
+      "live_4": {
+        "total": 1363,
+        "labelled": 294,
+        "distinctive": {
+          "accepted": 903,
+          "scored": 292,
+          "right": 291,
+          "false_alarm": 0,
+          "opposite": 0,
+          "shown": 68,
+          "direction_eligible": 116,
+          "aligned": 116,
+          "distance": 28.63183303727023,
+          "magnitude": 360.60906362380257,
+          "predicted": 363.67739287606884
+        },
+        "learned": {
+          "accepted": 650,
+          "scored": 288,
+          "right": 287,
+          "false_alarm": 0,
+          "opposite": 0,
+          "shown": 66,
+          "direction_eligible": 114,
+          "aligned": 114,
+          "distance": 27.52783232024696,
+          "magnitude": 339.125481755975,
+          "predicted": 341.4645447734598
+        }
+      },
+      "live_8": {
+        "total": 1360,
+        "labelled": 190,
+        "distinctive": {
+          "accepted": 733,
+          "scored": 188,
+          "right": 188,
+          "false_alarm": 0,
+          "opposite": 0,
+          "shown": 28,
+          "direction_eligible": 43,
+          "aligned": 43,
+          "distance": 11.532991403394817,
+          "magnitude": 152.76060947166073,
+          "predicted": 155.47423366154294
+        },
+        "learned": {
+          "accepted": 394,
+          "scored": 184,
+          "right": 184,
+          "false_alarm": 0,
+          "opposite": 0,
+          "shown": 28,
+          "direction_eligible": 42,
+          "aligned": 42,
+          "distance": 10.081968519497229,
+          "magnitude": 152.2808051069457,
+          "predicted": 153.80438908420342
+        }
+      },
+      "warp_cover": {
+        "total": 227,
+        "labelled": 227,
+        "distinctive": {
+          "accepted": 97,
+          "scored": 0,
+          "right": 0,
+          "false_alarm": 97,
+          "opposite": 0,
+          "shown": 0,
+          "direction_eligible": 0,
+          "aligned": 0,
+          "distance": 0.0,
+          "magnitude": 0.0,
+          "predicted": 0.0
+        },
+        "learned": {
+          "accepted": 2,
+          "scored": 0,
+          "right": 0,
+          "false_alarm": 2,
+          "opposite": 0,
+          "shown": 0,
+          "direction_eligible": 0,
+          "aligned": 0,
+          "distance": 0.0,
+          "magnitude": 0.0,
+          "predicted": 0.0
+        }
+      },
+      "warp_duplicate": {
+        "total": 227,
+        "labelled": 227,
+        "distinctive": {
+          "accepted": 0,
+          "scored": 0,
+          "right": 0,
+          "false_alarm": 0,
+          "opposite": 0,
+          "shown": 0,
+          "direction_eligible": 0,
+          "aligned": 0,
+          "distance": 0.0,
+          "magnitude": 0.0,
+          "predicted": 0.0
+        },
+        "learned": {
+          "accepted": 0,
+          "scored": 0,
+          "right": 0,
+          "false_alarm": 0,
+          "opposite": 0,
+          "shown": 0,
+          "direction_eligible": 0,
+          "aligned": 0,
+          "distance": 0.0,
+          "magnitude": 0.0,
+          "predicted": 0.0
+        }
+      },
+      "warp_precision": {
+        "total": 228,
+        "labelled": 228,
+        "distinctive": {
+          "accepted": 217,
+          "scored": 217,
+          "right": 217,
+          "false_alarm": 0,
+          "opposite": 0,
+          "shown": 1,
+          "direction_eligible": 217,
+          "aligned": 216,
+          "distance": 14.657484931470531,
+          "magnitude": 91.05296886120173,
+          "predicted": 95.77561977538392
+        },
+        "learned": {
+          "accepted": 214,
+          "scored": 214,
+          "right": 214,
+          "false_alarm": 0,
+          "opposite": 0,
+          "shown": 1,
+          "direction_eligible": 214,
+          "aligned": 214,
+          "distance": 13.497407821103623,
+          "magnitude": 89.84188803664904,
+          "predicted": 94.4291284824882
+        }
+      },
+      "warp_small": {
+        "total": 228,
+        "labelled": 228,
+        "distinctive": {
+          "accepted": 210,
+          "scored": 210,
+          "right": 210,
+          "false_alarm": 0,
+          "opposite": 0,
+          "shown": 147,
+          "direction_eligible": 210,
+          "aligned": 210,
+          "distance": 12.840551541146851,
+          "magnitude": 394.50369182873595,
+          "predicted": 395.8136118531992
+        },
+        "learned": {
+          "accepted": 209,
+          "scored": 209,
+          "right": 209,
+          "false_alarm": 0,
+          "opposite": 0,
+          "shown": 146,
+          "direction_eligible": 209,
+          "aligned": 209,
+          "distance": 12.691208048273797,
+          "magnitude": 392.56950385709155,
+          "predicted": 393.81818667415337
+        }
+      },
+      "warp_sweep": {
+        "total": 228,
+        "labelled": 228,
+        "distinctive": {
+          "accepted": 215,
+          "scored": 215,
+          "right": 215,
+          "false_alarm": 0,
+          "opposite": 0,
+          "shown": 215,
+          "direction_eligible": 215,
+          "aligned": 215,
+          "distance": 14.047111708480713,
+          "magnitude": 1653.07098110205,
+          "predicted": 1654.3810785890755
+        },
+        "learned": {
+          "accepted": 202,
+          "scored": 202,
+          "right": 202,
+          "false_alarm": 0,
+          "opposite": 0,
+          "shown": 202,
+          "direction_eligible": 202,
+          "aligned": 202,
+          "distance": 12.465214865563247,
+          "magnitude": 1530.0003466927985,
+          "predicted": 1531.5343238304506
+        }
+      },
+      "warp_switch": {
+        "total": 226,
+        "labelled": 226,
+        "distinctive": {
+          "accepted": 76,
+          "scored": 0,
+          "right": 0,
+          "false_alarm": 76,
+          "opposite": 0,
+          "shown": 0,
+          "direction_eligible": 0,
+          "aligned": 0,
+          "distance": 0.0,
+          "magnitude": 0.0,
+          "predicted": 0.0
+        },
+        "learned": {
+          "accepted": 3,
+          "scored": 0,
+          "right": 0,
+          "false_alarm": 3,
+          "opposite": 0,
+          "shown": 0,
+          "direction_eligible": 0,
+          "aligned": 0,
+          "distance": 0.0,
+          "magnitude": 0.0,
+          "predicted": 0.0
+        }
+      },
+      "live": {
+        "total": 4087,
+        "labelled": 1041,
+        "distinctive": {
+          "accepted": 2777,
+          "scored": 1028,
+          "right": 1026,
+          "false_alarm": 0,
+          "opposite": 0,
+          "shown": 177,
+          "direction_eligible": 407,
+          "aligned": 404,
+          "distance": 84.52467293754599,
+          "magnitude": 921.642761803932,
+          "predicted": 926.3652129008532
+        },
+        "learned": {
+          "accepted": 2089,
+          "scored": 1013,
+          "right": 1011,
+          "false_alarm": 0,
+          "opposite": 0,
+          "shown": 174,
+          "direction_eligible": 403,
+          "aligned": 400,
+          "distance": 80.35244454561052,
+          "magnitude": 895.0051660890217,
+          "predicted": 896.740710570681
+        }
+      },
+      "subpixel": {
+        "total": 162,
+        "labelled": 162,
+        "distinctive": {
+          "accepted": 160,
+          "scored": 160,
+          "right": 160,
+          "false_alarm": 0,
+          "opposite": 0,
+          "shown": 0,
+          "direction_eligible": 160,
+          "aligned": 158,
+          "distance": 20.024015453491117,
+          "magnitude": 58.614022679644656,
+          "predicted": 61.39311458869221
+        },
+        "learned": {
+          "accepted": 159,
+          "scored": 159,
+          "right": 159,
+          "false_alarm": 0,
+          "opposite": 0,
+          "shown": 0,
+          "direction_eligible": 159,
+          "aligned": 157,
+          "distance": 19.19549092470549,
+          "magnitude": 58.17142029095821,
+          "predicted": 60.34713190935183
+        }
+      },
+      "modest": {
+        "total": 149,
+        "labelled": 149,
+        "distinctive": {
+          "accepted": 146,
+          "scored": 146,
+          "right": 144,
+          "false_alarm": 0,
+          "opposite": 0,
+          "shown": 76,
+          "direction_eligible": 146,
+          "aligned": 145,
+          "distance": 24.0753844288981,
+          "magnitude": 235.17211371495026,
+          "predicted": 227.926000359045
+        },
+        "learned": {
+          "accepted": 146,
+          "scored": 146,
+          "right": 144,
+          "false_alarm": 0,
+          "opposite": 0,
+          "shown": 76,
+          "direction_eligible": 146,
+          "aligned": 145,
+          "distance": 24.0753844288981,
+          "magnitude": 235.17211371495026,
+          "predicted": 227.926000359045
+        }
+      },
+      "wide": {
+        "total": 104,
+        "labelled": 104,
+        "distinctive": {
+          "accepted": 101,
+          "scored": 101,
+          "right": 101,
+          "false_alarm": 0,
+          "opposite": 0,
+          "shown": 101,
+          "direction_eligible": 101,
+          "aligned": 101,
+          "distance": 22.88870856221366,
+          "magnitude": 621.052872234197,
+          "predicted": 617.8563164457396
+        },
+        "learned": {
+          "accepted": 98,
+          "scored": 98,
+          "right": 98,
+          "false_alarm": 0,
+          "opposite": 0,
+          "shown": 98,
+          "direction_eligible": 98,
+          "aligned": 98,
+          "distance": 22.262237539270252,
+          "magnitude": 594.9448413012566,
+          "predicted": 591.9952801093863
+        }
+      }
+    },
+    "human": {
+      "1": {
+        "all": {
+          "count": 815,
+          "accepted": 616,
+          "consistent": 512,
+          "arrows": 286,
+          "contrary_arrow": 17
+        },
+        "small": {
+          "count": 181,
+          "accepted": 173,
+          "consistent": 117,
+          "arrows": 14,
+          "contrary_arrow": 2
+        },
+        "clear": {
+          "count": 129,
+          "accepted": 114,
+          "consistent": 104,
+          "arrows": 90,
+          "contrary_arrow": 0
+        },
+        "static": {
+          "count": 135,
+          "accepted": 121,
+          "consistent": 0,
+          "arrows": 3,
+          "contrary_arrow": 0
+        }
+      },
+      "4": {
+        "all": {
+          "count": 1099,
+          "accepted": 497,
+          "consistent": 376,
+          "arrows": 266,
+          "contrary_arrow": 25
+        },
+        "small": {
+          "count": 113,
+          "accepted": 103,
+          "consistent": 57,
+          "arrows": 7,
+          "contrary_arrow": 1
+        },
+        "clear": {
+          "count": 151,
+          "accepted": 120,
+          "consistent": 97,
+          "arrows": 72,
+          "contrary_arrow": 0
+        },
+        "static": {
+          "count": 24,
+          "accepted": 19,
+          "consistent": 0,
+          "arrows": 1,
+          "contrary_arrow": 0
+        }
+      },
+      "8": {
+        "all": {
+          "count": 1211,
+          "accepted": 333,
+          "consistent": 243,
+          "arrows": 173,
+          "contrary_arrow": 11
+        },
+        "small": {
+          "count": 38,
+          "accepted": 30,
+          "consistent": 17,
+          "arrows": 2,
+          "contrary_arrow": 1
+        },
+        "clear": {
+          "count": 111,
+          "accepted": 86,
+          "consistent": 60,
+          "arrows": 42,
+          "contrary_arrow": 1
+        },
+        "static": {
+          "count": 6,
+          "accepted": 6,
+          "consistent": 0,
+          "arrows": 0,
+          "contrary_arrow": 0
+        }
+      }
+    },
+    "sequence": {
+      "segments": 338,
+      "frames": 13520,
+      "fresh_output": 2432,
+      "arrows": 760,
+      "wait": 0,
+      "strict_alive": {
+        "0": 320,
+        "1": 253,
+        "4": 140,
+        "8": 77,
+        "19": 31,
+        "39": 19
+      },
+      "retained_after_stop": 0
+    }
+  },
+  "individual": [
+    {
+      "recording": {
+        "group": "c06",
+        "shard": 119,
+        "offset": 117720576,
+        "episode": "c06/53954",
+        "fold": "test",
+        "count": 1198,
+        "actions_sha256": "a55bf76affd9ac8256360e69881abf5e905145b3f5fb30216a7494fb602637c1",
+        "bytes": 23069668,
+        "start": 117898752,
+        "sha256": "d534c1c1776d98e822381fa6354a95da1d9bf5951d8f079d9575bcd337950a2b"
+      },
+      "sequence": {
+        "segments": 29,
+        "frames": 1160,
+        "fresh_output": 94,
+        "arrows": 38,
+        "wait": 0,
+        "strict_alive": {
+          "0": 27,
+          "1": 19,
+          "4": 5,
+          "8": 2,
+          "19": 0,
+          "39": 0
+        },
+        "retained_after_stop": 0
+      },
+      "results": {
+        "live_1": {
+          "total": 120,
+          "labelled": 15,
+          "distinctive": {
+            "accepted": 89,
+            "scored": 15,
+            "right": 15,
+            "false_alarm": 0,
+            "opposite": 0,
+            "shown": 2,
+            "direction_eligible": 9,
+            "aligned": 9,
+            "distance": 1.134005118029132,
+            "magnitude": 8.272431421844862,
+            "predicted": 7.988989899976242
+          },
+          "learned": {
+            "accepted": 84,
+            "scored": 15,
+            "right": 15,
+            "false_alarm": 0,
+            "opposite": 0,
+            "shown": 2,
+            "direction_eligible": 9,
+            "aligned": 9,
+            "distance": 1.134005118029132,
+            "magnitude": 8.272431421844862,
+            "predicted": 7.988989899976242
+          }
+        },
+        "live_4": {
+          "total": 120,
+          "labelled": 2,
+          "distinctive": {
+            "accepted": 44,
+            "scored": 2,
+            "right": 2,
+            "false_alarm": 0,
+            "opposite": 0,
+            "shown": 0,
+            "direction_eligible": 1,
+            "aligned": 1,
+            "distance": 0.25763827245631266,
+            "magnitude": 0.7717014701970093,
+            "predicted": 0.787375957975958
+          },
+          "learned": {
+            "accepted": 28,
+            "scored": 2,
+            "right": 2,
+            "false_alarm": 0,
+            "opposite": 0,
+            "shown": 0,
+            "direction_eligible": 1,
+            "aligned": 1,
+            "distance": 0.25763827245631266,
+            "magnitude": 0.7717014701970093,
+            "predicted": 0.787375957975958
+          }
+        },
+        "live_8": {
+          "total": 119,
+          "labelled": 0,
+          "distinctive": {
+            "accepted": 27,
+            "scored": 0,
+            "right": 0,
+            "false_alarm": 0,
+            "opposite": 0,
+            "shown": 0,
+            "direction_eligible": 0,
+            "aligned": 0,
+            "distance": 0.0,
+            "magnitude": 0.0,
+            "predicted": 0.0
+          },
+          "learned": {
+            "accepted": 9,
+            "scored": 0,
+            "right": 0,
+            "false_alarm": 0,
+            "opposite": 0,
+            "shown": 0,
+            "direction_eligible": 0,
+            "aligned": 0,
+            "distance": 0.0,
+            "magnitude": 0.0,
+            "predicted": 0.0
+          }
+        },
+        "warp_cover": {
+          "total": 20,
+          "labelled": 20,
+          "distinctive": {
+            "accepted": 4,
+            "scored": 0,
+            "right": 0,
+            "false_alarm": 4,
+            "opposite": 0,
+            "shown": 0,
+            "direction_eligible": 0,
+            "aligned": 0,
+            "distance": 0.0,
+            "magnitude": 0.0,
+            "predicted": 0.0
+          },
+          "learned": {
+            "accepted": 0,
+            "scored": 0,
+            "right": 0,
+            "false_alarm": 0,
+            "opposite": 0,
+            "shown": 0,
+            "direction_eligible": 0,
+            "aligned": 0,
+            "distance": 0.0,
+            "magnitude": 0.0,
+            "predicted": 0.0
+          }
+        },
+        "warp_duplicate": {
+          "total": 20,
+          "labelled": 20,
+          "distinctive": {
+            "accepted": 0,
+            "scored": 0,
+            "right": 0,
+            "false_alarm": 0,
+            "opposite": 0,
+            "shown": 0,
+            "direction_eligible": 0,
+            "aligned": 0,
+            "distance": 0.0,
+            "magnitude": 0.0,
+            "predicted": 0.0
+          },
+          "learned": {
+            "accepted": 0,
+            "scored": 0,
+            "right": 0,
+            "false_alarm": 0,
+            "opposite": 0,
+            "shown": 0,
+            "direction_eligible": 0,
+            "aligned": 0,
+            "distance": 0.0,
+            "magnitude": 0.0,
+            "predicted": 0.0
+          }
+        },
+        "warp_precision": {
+          "total": 20,
+          "labelled": 20,
+          "distinctive": {
+            "accepted": 19,
+            "scored": 19,
+            "right": 19,
+            "false_alarm": 0,
+            "opposite": 0,
+            "shown": 0,
+            "direction_eligible": 19,
+            "aligned": 19,
+            "distance": 0.6739912138187267,
+            "magnitude": 7.3995337103307675,
+            "predicted": 7.45930889324462
+          },
+          "learned": {
+            "accepted": 19,
+            "scored": 19,
+            "right": 19,
+            "false_alarm": 0,
+            "opposite": 0,
+            "shown": 0,
+            "direction_eligible": 19,
+            "aligned": 19,
+            "distance": 0.6739912138187267,
+            "magnitude": 7.3995337103307675,
+            "predicted": 7.45930889324462
+          }
+        },
+        "warp_small": {
+          "total": 20,
+          "labelled": 20,
+          "distinctive": {
+            "accepted": 17,
+            "scored": 17,
+            "right": 17,
+            "false_alarm": 0,
+            "opposite": 0,
+            "shown": 13,
+            "direction_eligible": 17,
+            "aligned": 17,
+            "distance": 0.953141993213233,
+            "magnitude": 33.292571504082,
+            "predicted": 33.43900180373147
+          },
+          "learned": {
+            "accepted": 17,
+            "scored": 17,
+            "right": 17,
+            "false_alarm": 0,
+            "opposite": 0,
+            "shown": 13,
+            "direction_eligible": 17,
+            "aligned": 17,
+            "distance": 0.953141993213233,
+            "magnitude": 33.292571504082,
+            "predicted": 33.43900180373147
+          }
+        },
+        "warp_sweep": {
+          "total": 20,
+          "labelled": 20,
+          "distinctive": {
+            "accepted": 17,
+            "scored": 17,
+            "right": 17,
+            "false_alarm": 0,
+            "opposite": 0,
+            "shown": 17,
+            "direction_eligible": 17,
+            "aligned": 17,
+            "distance": 0.9752654417992719,
+            "magnitude": 112.8609026081934,
+            "predicted": 113.08188836849592
+          },
+          "learned": {
+            "accepted": 17,
+            "scored": 17,
+            "right": 17,
+            "false_alarm": 0,
+            "opposite": 0,
+            "shown": 17,
+            "direction_eligible": 17,
+            "aligned": 17,
+            "distance": 0.9752654417992719,
+            "magnitude": 112.8609026081934,
+            "predicted": 113.08188836849592
+          }
+        },
+        "warp_switch": {
+          "total": 20,
+          "labelled": 20,
+          "distinctive": {
+            "accepted": 3,
+            "scored": 0,
+            "right": 0,
+            "false_alarm": 3,
+            "opposite": 0,
+            "shown": 0,
+            "direction_eligible": 0,
+            "aligned": 0,
+            "distance": 0.0,
+            "magnitude": 0.0,
+            "predicted": 0.0
+          },
+          "learned": {
+            "accepted": 0,
+            "scored": 0,
+            "right": 0,
+            "false_alarm": 0,
+            "opposite": 0,
+            "shown": 0,
+            "direction_eligible": 0,
+            "aligned": 0,
+            "distance": 0.0,
+            "magnitude": 0.0,
+            "predicted": 0.0
+          }
+        },
+        "live": {
+          "total": 359,
+          "labelled": 17,
+          "distinctive": {
+            "accepted": 160,
+            "scored": 17,
+            "right": 17,
+            "false_alarm": 0,
+            "opposite": 0,
+            "shown": 2,
+            "direction_eligible": 10,
+            "aligned": 10,
+            "distance": 1.3916433904854442,
+            "magnitude": 9.044132892041869,
+            "predicted": 8.7763658579522
+          },
+          "learned": {
+            "accepted": 121,
+            "scored": 17,
+            "right": 17,
+            "false_alarm": 0,
+            "opposite": 0,
+            "shown": 2,
+            "direction_eligible": 10,
+            "aligned": 10,
+            "distance": 1.3916433904854442,
+            "magnitude": 9.044132892041869,
+            "predicted": 8.7763658579522
+          }
+        },
+        "subpixel": {
+          "total": 7,
+          "labelled": 7,
+          "distinctive": {
+            "accepted": 7,
+            "scored": 7,
+            "right": 7,
+            "false_alarm": 0,
+            "opposite": 0,
+            "shown": 0,
+            "direction_eligible": 7,
+            "aligned": 7,
+            "distance": 0.7677256940344713,
+            "magnitude": 2.9187394761373677,
+            "predicted": 2.39771289838603
+          },
+          "learned": {
+            "accepted": 7,
+            "scored": 7,
+            "right": 7,
+            "false_alarm": 0,
+            "opposite": 0,
+            "shown": 0,
+            "direction_eligible": 7,
+            "aligned": 7,
+            "distance": 0.7677256940344713,
+            "magnitude": 2.9187394761373677,
+            "predicted": 2.39771289838603
+          }
+        },
+        "modest": {
+          "total": 3,
+          "labelled": 3,
+          "distinctive": {
+            "accepted": 3,
+            "scored": 3,
+            "right": 3,
+            "false_alarm": 0,
+            "opposite": 0,
+            "shown": 2,
+            "direction_eligible": 3,
+            "aligned": 3,
+            "distance": 0.2990653466033413,
+            "magnitude": 6.002737554415743,
+            "predicted": 5.95714902805529
+          },
+          "learned": {
+            "accepted": 3,
+            "scored": 3,
+            "right": 3,
+            "false_alarm": 0,
+            "opposite": 0,
+            "shown": 2,
+            "direction_eligible": 3,
+            "aligned": 3,
+            "distance": 0.2990653466033413,
+            "magnitude": 6.002737554415743,
+            "predicted": 5.95714902805529
+          }
+        },
+        "wide": {
+          "total": 0,
+          "labelled": 0,
+          "distinctive": {
+            "accepted": 0,
+            "scored": 0,
+            "right": 0,
+            "false_alarm": 0,
+            "opposite": 0,
+            "shown": 0,
+            "direction_eligible": 0,
+            "aligned": 0,
+            "distance": 0.0,
+            "magnitude": 0.0,
+            "predicted": 0.0
+          },
+          "learned": {
+            "accepted": 0,
+            "scored": 0,
+            "right": 0,
+            "false_alarm": 0,
+            "opposite": 0,
+            "shown": 0,
+            "direction_eligible": 0,
+            "aligned": 0,
+            "distance": 0.0,
+            "magnitude": 0.0,
+            "predicted": 0.0
+          }
+        }
+      },
+      "human": {
+        "pose_mouse_agreement": [
+          0.97243,
+          1.0
+        ],
+        "groups": {
+          "1": {
+            "all": {
+              "count": 83,
+              "accepted": 54,
+              "consistent": 50,
+              "arrows": 24,
+              "contrary_arrow": 1
+            },
+            "small": {
+              "count": 2,
+              "accepted": 2,
+              "consistent": 2,
+              "arrows": 0,
+              "contrary_arrow": 0
+            },
+            "clear": {
+              "count": 4,
+              "accepted": 3,
+              "consistent": 3,
+              "arrows": 3,
+              "contrary_arrow": 0
+            },
+            "static": {
+              "count": 2,
+              "accepted": 2,
+              "consistent": 0,
+              "arrows": 0,
+              "contrary_arrow": 0
+            }
+          },
+          "4": {
+            "all": {
+              "count": 101,
+              "accepted": 20,
+              "consistent": 15,
+              "arrows": 11,
+              "contrary_arrow": 2
+            },
+            "small": {
+              "count": 1,
+              "accepted": 1,
+              "consistent": 1,
+              "arrows": 0,
+              "contrary_arrow": 0
+            },
+            "clear": {
+              "count": 0,
+              "accepted": 0,
+              "consistent": 0,
+              "arrows": 0,
+              "contrary_arrow": 0
+            },
+            "static": {
+              "count": 0,
+              "accepted": 0,
+              "consistent": 0,
+              "arrows": 0,
+              "contrary_arrow": 0
+            }
+          },
+          "8": {
+            "all": {
+              "count": 109,
+              "accepted": 8,
+              "consistent": 7,
+              "arrows": 8,
+              "contrary_arrow": 1
+            },
+            "small": {
+              "count": 0,
+              "accepted": 0,
+              "consistent": 0,
+              "arrows": 0,
+              "contrary_arrow": 0
+            },
+            "clear": {
+              "count": 0,
+              "accepted": 0,
+              "consistent": 0,
+              "arrows": 0,
+              "contrary_arrow": 0
+            },
+            "static": {
+              "count": 0,
+              "accepted": 0,
+              "consistent": 0,
+              "arrows": 0,
+              "contrary_arrow": 0
+            }
+          }
+        }
+      }
+    },
+    {
+      "recording": {
+        "group": "c06",
+        "shard": 113,
+        "offset": 125585920,
+        "episode": "c06/43252",
+        "fold": "test",
+        "count": 944,
+        "actions_sha256": "f1f3d43aa14e087153575ddac41336483993611468c3195380bc2ae634ab42d5",
+        "bytes": 23614931,
+        "start": 125729280,
+        "sha256": "4cbcdcc0c3979e41c50db09aeaf4d46f54c24bd4832a24b77c481da7b6a98900"
+      },
+      "sequence": {
+        "segments": 23,
+        "frames": 920,
+        "fresh_output": 268,
+        "arrows": 98,
+        "wait": 0,
+        "strict_alive": {
+          "0": 21,
+          "1": 20,
+          "4": 14,
+          "8": 9,
+          "19": 5,
+          "39": 2
+        },
+        "retained_after_stop": 0
+      },
+      "results": {
+        "live_1": {
+          "total": 95,
+          "labelled": 42,
+          "distinctive": {
+            "accepted": 79,
+            "scored": 41,
+            "right": 41,
+            "false_alarm": 0,
+            "opposite": 0,
+            "shown": 7,
+            "direction_eligible": 19,
+            "aligned": 19,
+            "distance": 3.265117564016605,
+            "magnitude": 38.96968397094576,
+            "predicted": 38.56401119574905
+          },
+          "learned": {
+            "accepted": 76,
+            "scored": 41,
+            "right": 41,
+            "false_alarm": 0,
+            "opposite": 0,
+            "shown": 7,
+            "direction_eligible": 19,
+            "aligned": 19,
+            "distance": 3.265117564016605,
+            "magnitude": 38.96968397094576,
+            "predicted": 38.56401119574905
+          }
+        },
+        "live_4": {
+          "total": 94,
+          "labelled": 24,
+          "distinctive": {
+            "accepted": 68,
+            "scored": 24,
+            "right": 24,
+            "false_alarm": 0,
+            "opposite": 0,
+            "shown": 5,
+            "direction_eligible": 11,
+            "aligned": 11,
+            "distance": 1.0898096919827545,
+            "magnitude": 16.375101532934266,
+            "predicted": 15.974304801450433
+          },
+          "learned": {
+            "accepted": 54,
+            "scored": 24,
+            "right": 24,
+            "false_alarm": 0,
+            "opposite": 0,
+            "shown": 5,
+            "direction_eligible": 11,
+            "aligned": 11,
+            "distance": 1.0898096919827545,
+            "magnitude": 16.375101532934266,
+            "predicted": 15.974304801450433
+          }
+        },
+        "live_8": {
+          "total": 94,
+          "labelled": 17,
+          "distinctive": {
+            "accepted": 54,
+            "scored": 17,
+            "right": 17,
+            "false_alarm": 0,
+            "opposite": 0,
+            "shown": 2,
+            "direction_eligible": 3,
+            "aligned": 3,
+            "distance": 0.5959360950082299,
+            "magnitude": 12.667339660381995,
+            "predicted": 12.667106666212376
+          },
+          "learned": {
+            "accepted": 37,
+            "scored": 17,
+            "right": 17,
+            "false_alarm": 0,
+            "opposite": 0,
+            "shown": 2,
+            "direction_eligible": 3,
+            "aligned": 3,
+            "distance": 0.5959360950082299,
+            "magnitude": 12.667339660381995,
+            "predicted": 12.667106666212376
+          }
+        },
+        "warp_cover": {
+          "total": 16,
+          "labelled": 16,
+          "distinctive": {
+            "accepted": 6,
+            "scored": 0,
+            "right": 0,
+            "false_alarm": 6,
+            "opposite": 0,
+            "shown": 0,
+            "direction_eligible": 0,
+            "aligned": 0,
+            "distance": 0.0,
+            "magnitude": 0.0,
+            "predicted": 0.0
+          },
+          "learned": {
+            "accepted": 0,
+            "scored": 0,
+            "right": 0,
+            "false_alarm": 0,
+            "opposite": 0,
+            "shown": 0,
+            "direction_eligible": 0,
+            "aligned": 0,
+            "distance": 0.0,
+            "magnitude": 0.0,
+            "predicted": 0.0
+          }
+        },
+        "warp_duplicate": {
+          "total": 16,
+          "labelled": 16,
+          "distinctive": {
+            "accepted": 0,
+            "scored": 0,
+            "right": 0,
+            "false_alarm": 0,
+            "opposite": 0,
+            "shown": 0,
+            "direction_eligible": 0,
+            "aligned": 0,
+            "distance": 0.0,
+            "magnitude": 0.0,
+            "predicted": 0.0
+          },
+          "learned": {
+            "accepted": 0,
+            "scored": 0,
+            "right": 0,
+            "false_alarm": 0,
+            "opposite": 0,
+            "shown": 0,
+            "direction_eligible": 0,
+            "aligned": 0,
+            "distance": 0.0,
+            "magnitude": 0.0,
+            "predicted": 0.0
+          }
+        },
+        "warp_precision": {
+          "total": 16,
+          "labelled": 16,
+          "distinctive": {
+            "accepted": 15,
+            "scored": 15,
+            "right": 15,
+            "false_alarm": 0,
+            "opposite": 0,
+            "shown": 0,
+            "direction_eligible": 15,
+            "aligned": 15,
+            "distance": 0.8981706299946477,
+            "magnitude": 6.392124104723559,
+            "predicted": 6.56802593974454
+          },
+          "learned": {
+            "accepted": 15,
+            "scored": 15,
+            "right": 15,
+            "false_alarm": 0,
+            "opposite": 0,
+            "shown": 0,
+            "direction_eligible": 15,
+            "aligned": 15,
+            "distance": 0.8981706299946477,
+            "magnitude": 6.392124104723559,
+            "predicted": 6.56802593974454
+          }
+        },
+        "warp_small": {
+          "total": 16,
+          "labelled": 16,
+          "distinctive": {
+            "accepted": 14,
+            "scored": 14,
+            "right": 14,
+            "false_alarm": 0,
+            "opposite": 0,
+            "shown": 10,
+            "direction_eligible": 14,
+            "aligned": 14,
+            "distance": 0.7172459383418169,
+            "magnitude": 25.67474409386019,
+            "predicted": 25.21368207995771
+          },
+          "learned": {
+            "accepted": 14,
+            "scored": 14,
+            "right": 14,
+            "false_alarm": 0,
+            "opposite": 0,
+            "shown": 10,
+            "direction_eligible": 14,
+            "aligned": 14,
+            "distance": 0.7172459383418169,
+            "magnitude": 25.67474409386019,
+            "predicted": 25.21368207995771
+          }
+        },
+        "warp_sweep": {
+          "total": 16,
+          "labelled": 16,
+          "distinctive": {
+            "accepted": 14,
+            "scored": 14,
+            "right": 14,
+            "false_alarm": 0,
+            "opposite": 0,
+            "shown": 14,
+            "direction_eligible": 14,
+            "aligned": 14,
+            "distance": 0.787573862053405,
+            "magnitude": 107.33857062578639,
+            "predicted": 107.4688690394918
+          },
+          "learned": {
+            "accepted": 14,
+            "scored": 14,
+            "right": 14,
+            "false_alarm": 0,
+            "opposite": 0,
+            "shown": 14,
+            "direction_eligible": 14,
+            "aligned": 14,
+            "distance": 0.787573862053405,
+            "magnitude": 107.33857062578639,
+            "predicted": 107.4688690394918
+          }
+        },
+        "warp_switch": {
+          "total": 15,
+          "labelled": 15,
+          "distinctive": {
+            "accepted": 3,
+            "scored": 0,
+            "right": 0,
+            "false_alarm": 3,
+            "opposite": 0,
+            "shown": 0,
+            "direction_eligible": 0,
+            "aligned": 0,
+            "distance": 0.0,
+            "magnitude": 0.0,
+            "predicted": 0.0
+          },
+          "learned": {
+            "accepted": 0,
+            "scored": 0,
+            "right": 0,
+            "false_alarm": 0,
+            "opposite": 0,
+            "shown": 0,
+            "direction_eligible": 0,
+            "aligned": 0,
+            "distance": 0.0,
+            "magnitude": 0.0,
+            "predicted": 0.0
+          }
+        },
+        "live": {
+          "total": 283,
+          "labelled": 83,
+          "distinctive": {
+            "accepted": 201,
+            "scored": 82,
+            "right": 82,
+            "false_alarm": 0,
+            "opposite": 0,
+            "shown": 14,
+            "direction_eligible": 33,
+            "aligned": 33,
+            "distance": 4.950863351007589,
+            "magnitude": 68.01212516426203,
+            "predicted": 67.20542266341185
+          },
+          "learned": {
+            "accepted": 167,
+            "scored": 82,
+            "right": 82,
+            "false_alarm": 0,
+            "opposite": 0,
+            "shown": 14,
+            "direction_eligible": 33,
+            "aligned": 33,
+            "distance": 4.950863351007589,
+            "magnitude": 68.01212516426203,
+            "predicted": 67.20542266341185
+          }
+        },
+        "subpixel": {
+          "total": 13,
+          "labelled": 13,
+          "distinctive": {
+            "accepted": 13,
+            "scored": 13,
+            "right": 13,
+            "false_alarm": 0,
+            "opposite": 0,
+            "shown": 0,
+            "direction_eligible": 13,
+            "aligned": 13,
+            "distance": 0.8565070703098008,
+            "magnitude": 4.378804703754781,
+            "predicted": 4.38964488697455
+          },
+          "learned": {
+            "accepted": 13,
+            "scored": 13,
+            "right": 13,
+            "false_alarm": 0,
+            "opposite": 0,
+            "shown": 0,
+            "direction_eligible": 13,
+            "aligned": 13,
+            "distance": 0.8565070703098008,
+            "magnitude": 4.378804703754781,
+            "predicted": 4.38964488697455
+          }
+        },
+        "modest": {
+          "total": 15,
+          "labelled": 15,
+          "distinctive": {
+            "accepted": 14,
+            "scored": 14,
+            "right": 14,
+            "false_alarm": 0,
+            "opposite": 0,
+            "shown": 8,
+            "direction_eligible": 14,
+            "aligned": 14,
+            "distance": 1.9830350887860226,
+            "magnitude": 23.01848426830678,
+            "predicted": 21.75298276720588
+          },
+          "learned": {
+            "accepted": 14,
+            "scored": 14,
+            "right": 14,
+            "false_alarm": 0,
+            "opposite": 0,
+            "shown": 8,
+            "direction_eligible": 14,
+            "aligned": 14,
+            "distance": 1.9830350887860226,
+            "magnitude": 23.01848426830678,
+            "predicted": 21.75298276720588
+          }
+        },
+        "wide": {
+          "total": 6,
+          "labelled": 6,
+          "distinctive": {
+            "accepted": 6,
+            "scored": 6,
+            "right": 6,
+            "false_alarm": 0,
+            "opposite": 0,
+            "shown": 6,
+            "direction_eligible": 6,
+            "aligned": 6,
+            "distance": 1.292511910290169,
+            "magnitude": 40.28110196824244,
+            "predicted": 40.36561948807251
+          },
+          "learned": {
+            "accepted": 6,
+            "scored": 6,
+            "right": 6,
+            "false_alarm": 0,
+            "opposite": 0,
+            "shown": 6,
+            "direction_eligible": 6,
+            "aligned": 6,
+            "distance": 1.292511910290169,
+            "magnitude": 40.28110196824244,
+            "predicted": 40.36561948807251
+          }
+        }
+      },
+      "human": {
+        "pose_mouse_agreement": [
+          0.9438,
+          0.92471
+        ],
+        "groups": {
+          "1": {
+            "all": {
+              "count": 47,
+              "accepted": 34,
+              "consistent": 26,
+              "arrows": 16,
+              "contrary_arrow": 2
+            },
+            "small": {
+              "count": 7,
+              "accepted": 7,
+              "consistent": 5,
+              "arrows": 1,
+              "contrary_arrow": 0
+            },
+            "clear": {
+              "count": 4,
+              "accepted": 4,
+              "consistent": 4,
+              "arrows": 3,
+              "contrary_arrow": 0
+            },
+            "static": {
+              "count": 13,
+              "accepted": 12,
+              "consistent": 0,
+              "arrows": 1,
+              "contrary_arrow": 0
+            }
+          },
+          "4": {
+            "all": {
+              "count": 68,
+              "accepted": 37,
+              "consistent": 26,
+              "arrows": 20,
+              "contrary_arrow": 6
+            },
+            "small": {
+              "count": 14,
+              "accepted": 13,
+              "consistent": 8,
+              "arrows": 2,
+              "contrary_arrow": 1
+            },
+            "clear": {
+              "count": 5,
+              "accepted": 4,
+              "consistent": 4,
+              "arrows": 4,
+              "contrary_arrow": 0
+            },
+            "static": {
+              "count": 1,
+              "accepted": 0,
+              "consistent": 0,
+              "arrows": 0,
+              "contrary_arrow": 0
+            }
+          },
+          "8": {
+            "all": {
+              "count": 83,
+              "accepted": 31,
+              "consistent": 22,
+              "arrows": 17,
+              "contrary_arrow": 4
+            },
+            "small": {
+              "count": 9,
+              "accepted": 9,
+              "consistent": 5,
+              "arrows": 1,
+              "contrary_arrow": 1
+            },
+            "clear": {
+              "count": 10,
+              "accepted": 7,
+              "consistent": 5,
+              "arrows": 5,
+              "contrary_arrow": 0
+            },
+            "static": {
+              "count": 0,
+              "accepted": 0,
+              "consistent": 0,
+              "arrows": 0,
+              "contrary_arrow": 0
+            }
+          }
+        }
+      }
+    },
+    {
+      "recording": {
+        "group": "c09",
+        "shard": 105,
+        "offset": 918687744,
+        "episode": "c09/05344",
+        "fold": "test",
+        "count": 5847,
+        "actions_sha256": "9e1085ebe4c908425025d58190286036cb952b1d82e5f009ae059b6c65a92781",
+        "bytes": 86387733,
+        "start": 919518720,
+        "sha256": "0b394c71886339b922a83649c8b31da6e5a5af3509f857102ac7006cd11cfbd0"
+      },
+      "sequence": {
+        "segments": 146,
+        "frames": 5840,
+        "fresh_output": 1167,
+        "arrows": 208,
+        "wait": 0,
+        "strict_alive": {
+          "0": 140,
+          "1": 102,
+          "4": 54,
+          "8": 34,
+          "19": 18,
+          "39": 13
+        },
+        "retained_after_stop": 0
+      },
+      "results": {
+        "live_1": {
+          "total": 585,
+          "labelled": 276,
+          "distinctive": {
+            "accepted": 488,
+            "scored": 271,
+            "right": 270,
+            "false_alarm": 0,
+            "opposite": 0,
+            "shown": 43,
+            "direction_eligible": 106,
+            "aligned": 105,
+            "distance": 20.929081057531892,
+            "magnitude": 210.29306506683378,
+            "predicted": 209.55045785604318
+          },
+          "learned": {
+            "accepted": 432,
+            "scored": 266,
+            "right": 265,
+            "false_alarm": 0,
+            "opposite": 0,
+            "shown": 42,
+            "direction_eligible": 105,
+            "aligned": 104,
+            "distance": 19.83634225404942,
+            "magnitude": 205.62661950827345,
+            "predicted": 204.3297048010552
+          }
+        },
+        "live_4": {
+          "total": 585,
+          "labelled": 172,
+          "distinctive": {
+            "accepted": 379,
+            "scored": 170,
+            "right": 169,
+            "false_alarm": 0,
+            "opposite": 0,
+            "shown": 35,
+            "direction_eligible": 53,
+            "aligned": 53,
+            "distance": 16.065639604066163,
+            "magnitude": 194.07526884769945,
+            "predicted": 195.0137029899724
+          },
+          "learned": {
+            "accepted": 252,
+            "scored": 166,
+            "right": 165,
+            "false_alarm": 0,
+            "opposite": 0,
+            "shown": 33,
+            "direction_eligible": 51,
+            "aligned": 51,
+            "distance": 14.961638887042895,
+            "magnitude": 172.5916869798719,
+            "predicted": 172.80085488736339
+          }
+        },
+        "live_8": {
+          "total": 584,
+          "labelled": 127,
+          "distinctive": {
+            "accepted": 320,
+            "scored": 125,
+            "right": 125,
+            "false_alarm": 0,
+            "opposite": 0,
+            "shown": 14,
+            "direction_eligible": 18,
+            "aligned": 18,
+            "distance": 5.547415453886679,
+            "magnitude": 69.61895449799133,
+            "predicted": 70.4810728845861
+          },
+          "learned": {
+            "accepted": 175,
+            "scored": 122,
+            "right": 122,
+            "false_alarm": 0,
+            "opposite": 0,
+            "shown": 14,
+            "direction_eligible": 18,
+            "aligned": 18,
+            "distance": 4.924917098774719,
+            "magnitude": 69.58175252196277,
+            "predicted": 69.85721098658696
+          }
+        },
+        "warp_cover": {
+          "total": 97,
+          "labelled": 97,
+          "distinctive": {
+            "accepted": 48,
+            "scored": 0,
+            "right": 0,
+            "false_alarm": 48,
+            "opposite": 0,
+            "shown": 0,
+            "direction_eligible": 0,
+            "aligned": 0,
+            "distance": 0.0,
+            "magnitude": 0.0,
+            "predicted": 0.0
+          },
+          "learned": {
+            "accepted": 2,
+            "scored": 0,
+            "right": 0,
+            "false_alarm": 2,
+            "opposite": 0,
+            "shown": 0,
+            "direction_eligible": 0,
+            "aligned": 0,
+            "distance": 0.0,
+            "magnitude": 0.0,
+            "predicted": 0.0
+          }
+        },
+        "warp_duplicate": {
+          "total": 97,
+          "labelled": 97,
+          "distinctive": {
+            "accepted": 0,
+            "scored": 0,
+            "right": 0,
+            "false_alarm": 0,
+            "opposite": 0,
+            "shown": 0,
+            "direction_eligible": 0,
+            "aligned": 0,
+            "distance": 0.0,
+            "magnitude": 0.0,
+            "predicted": 0.0
+          },
+          "learned": {
+            "accepted": 0,
+            "scored": 0,
+            "right": 0,
+            "false_alarm": 0,
+            "opposite": 0,
+            "shown": 0,
+            "direction_eligible": 0,
+            "aligned": 0,
+            "distance": 0.0,
+            "magnitude": 0.0,
+            "predicted": 0.0
+          }
+        },
+        "warp_precision": {
+          "total": 98,
+          "labelled": 98,
+          "distinctive": {
+            "accepted": 93,
+            "scored": 93,
+            "right": 93,
+            "false_alarm": 0,
+            "opposite": 0,
+            "shown": 0,
+            "direction_eligible": 93,
+            "aligned": 93,
+            "distance": 6.008062427101979,
+            "magnitude": 37.92084230681207,
+            "predicted": 40.73692581510809
+          },
+          "learned": {
+            "accepted": 92,
+            "scored": 92,
+            "right": 92,
+            "false_alarm": 0,
+            "opposite": 0,
+            "shown": 0,
+            "direction_eligible": 92,
+            "aligned": 92,
+            "distance": 5.936769898581557,
+            "magnitude": 37.70161013711911,
+            "predicted": 40.446687451936036
+          }
+        },
+        "warp_small": {
+          "total": 98,
+          "labelled": 98,
+          "distinctive": {
+            "accepted": 90,
+            "scored": 90,
+            "right": 90,
+            "false_alarm": 0,
+            "opposite": 0,
+            "shown": 60,
+            "direction_eligible": 90,
+            "aligned": 90,
+            "distance": 6.811800201995247,
+            "magnitude": 164.92215072333144,
+            "predicted": 166.2215330006829
+          },
+          "learned": {
+            "accepted": 89,
+            "scored": 89,
+            "right": 89,
+            "false_alarm": 0,
+            "opposite": 0,
+            "shown": 59,
+            "direction_eligible": 89,
+            "aligned": 89,
+            "distance": 6.662456709122194,
+            "magnitude": 162.98796275168704,
+            "predicted": 164.2261078216371
+          }
+        },
+        "warp_sweep": {
+          "total": 98,
+          "labelled": 98,
+          "distinctive": {
+            "accepted": 95,
+            "scored": 95,
+            "right": 95,
+            "false_alarm": 0,
+            "opposite": 0,
+            "shown": 95,
+            "direction_eligible": 95,
+            "aligned": 95,
+            "distance": 6.1041910246648685,
+            "magnitude": 730.0309292188763,
+            "predicted": 729.9070857646022
+          },
+          "learned": {
+            "accepted": 85,
+            "scored": 85,
+            "right": 85,
+            "false_alarm": 0,
+            "opposite": 0,
+            "shown": 85,
+            "direction_eligible": 85,
+            "aligned": 85,
+            "distance": 4.798934884751058,
+            "magnitude": 630.5222603947273,
+            "predicted": 630.5443200503847
+          }
+        },
+        "warp_switch": {
+          "total": 97,
+          "labelled": 97,
+          "distinctive": {
+            "accepted": 39,
+            "scored": 0,
+            "right": 0,
+            "false_alarm": 39,
+            "opposite": 0,
+            "shown": 0,
+            "direction_eligible": 0,
+            "aligned": 0,
+            "distance": 0.0,
+            "magnitude": 0.0,
+            "predicted": 0.0
+          },
+          "learned": {
+            "accepted": 2,
+            "scored": 0,
+            "right": 0,
+            "false_alarm": 2,
+            "opposite": 0,
+            "shown": 0,
+            "direction_eligible": 0,
+            "aligned": 0,
+            "distance": 0.0,
+            "magnitude": 0.0,
+            "predicted": 0.0
+          }
+        },
+        "live": {
+          "total": 1754,
+          "labelled": 575,
+          "distinctive": {
+            "accepted": 1187,
+            "scored": 566,
+            "right": 564,
+            "false_alarm": 0,
+            "opposite": 0,
+            "shown": 92,
+            "direction_eligible": 177,
+            "aligned": 176,
+            "distance": 42.54213611548473,
+            "magnitude": 473.98728841252455,
+            "predicted": 475.04523373060164
+          },
+          "learned": {
+            "accepted": 859,
+            "scored": 554,
+            "right": 552,
+            "false_alarm": 0,
+            "opposite": 0,
+            "shown": 89,
+            "direction_eligible": 174,
+            "aligned": 173,
+            "distance": 39.722898239867035,
+            "magnitude": 447.80005901010816,
+            "predicted": 446.98777067500544
+          }
+        },
+        "subpixel": {
+          "total": 55,
+          "labelled": 55,
+          "distinctive": {
+            "accepted": 53,
+            "scored": 53,
+            "right": 53,
+            "false_alarm": 0,
+            "opposite": 0,
+            "shown": 0,
+            "direction_eligible": 53,
+            "aligned": 53,
+            "distance": 5.190462415603133,
+            "magnitude": 23.25977344190852,
+            "predicted": 23.804621110448434
+          },
+          "learned": {
+            "accepted": 53,
+            "scored": 53,
+            "right": 53,
+            "false_alarm": 0,
+            "opposite": 0,
+            "shown": 0,
+            "direction_eligible": 53,
+            "aligned": 53,
+            "distance": 5.190462415603133,
+            "magnitude": 23.25977344190852,
+            "predicted": 23.804621110448434
+          }
+        },
+        "modest": {
+          "total": 68,
+          "labelled": 68,
+          "distinctive": {
+            "accepted": 67,
+            "scored": 67,
+            "right": 65,
+            "false_alarm": 0,
+            "opposite": 0,
+            "shown": 35,
+            "direction_eligible": 67,
+            "aligned": 66,
+            "distance": 14.291935021427554,
+            "magnitude": 109.50400758682294,
+            "predicted": 106.30903000759159
+          },
+          "learned": {
+            "accepted": 67,
+            "scored": 67,
+            "right": 65,
+            "false_alarm": 0,
+            "opposite": 0,
+            "shown": 35,
+            "direction_eligible": 67,
+            "aligned": 66,
+            "distance": 14.291935021427554,
+            "magnitude": 109.50400758682294,
+            "predicted": 106.30903000759159
+          }
+        },
+        "wide": {
+          "total": 59,
+          "labelled": 59,
+          "distinctive": {
+            "accepted": 57,
+            "scored": 57,
+            "right": 57,
+            "false_alarm": 0,
+            "opposite": 0,
+            "shown": 57,
+            "direction_eligible": 57,
+            "aligned": 57,
+            "distance": 13.396318858416457,
+            "magnitude": 338.00985533740334,
+            "predicted": 334.6223848944941
+          },
+          "learned": {
+            "accepted": 54,
+            "scored": 54,
+            "right": 54,
+            "false_alarm": 0,
+            "opposite": 0,
+            "shown": 54,
+            "direction_eligible": 54,
+            "aligned": 54,
+            "distance": 12.769847835473048,
+            "magnitude": 311.9018244044629,
+            "predicted": 308.76134855814075
+          }
+        }
+      },
+      "human": {
+        "pose_mouse_agreement": [
+          0.87068,
+          0.86675
+        ],
+        "groups": {
+          "1": {
+            "all": {
+              "count": 391,
+              "accepted": 289,
+              "consistent": 220,
+              "arrows": 121,
+              "contrary_arrow": 10
+            },
+            "small": {
+              "count": 118,
+              "accepted": 113,
+              "consistent": 71,
+              "arrows": 8,
+              "contrary_arrow": 1
+            },
+            "clear": {
+              "count": 71,
+              "accepted": 64,
+              "consistent": 58,
+              "arrows": 48,
+              "contrary_arrow": 0
+            },
+            "static": {
+              "count": 61,
+              "accepted": 55,
+              "consistent": 0,
+              "arrows": 1,
+              "contrary_arrow": 0
+            }
+          },
+          "4": {
+            "all": {
+              "count": 515,
+              "accepted": 222,
+              "consistent": 149,
+              "arrows": 92,
+              "contrary_arrow": 11
+            },
+            "small": {
+              "count": 61,
+              "accepted": 59,
+              "consistent": 30,
+              "arrows": 3,
+              "contrary_arrow": 0
+            },
+            "clear": {
+              "count": 89,
+              "accepted": 71,
+              "consistent": 56,
+              "arrows": 35,
+              "contrary_arrow": 0
+            },
+            "static": {
+              "count": 12,
+              "accepted": 9,
+              "consistent": 0,
+              "arrows": 0,
+              "contrary_arrow": 0
+            }
+          },
+          "8": {
+            "all": {
+              "count": 548,
+              "accepted": 162,
+              "consistent": 100,
+              "arrows": 58,
+              "contrary_arrow": 4
+            },
+            "small": {
+              "count": 13,
+              "accepted": 9,
+              "consistent": 4,
+              "arrows": 0,
+              "contrary_arrow": 0
+            },
+            "clear": {
+              "count": 63,
+              "accepted": 55,
+              "consistent": 37,
+              "arrows": 23,
+              "contrary_arrow": 0
+            },
+            "static": {
+              "count": 4,
+              "accepted": 4,
+              "consistent": 0,
+              "arrows": 0,
+              "contrary_arrow": 0
+            }
+          }
+        }
+      }
+    },
+    {
+      "recording": {
+        "group": "c07",
+        "shard": 88,
+        "offset": 0,
+        "episode": "c07/05189",
+        "fold": "test",
+        "count": 5635,
+        "actions_sha256": "322b5a44d5d93e0731e1bf8a59760447c9278bd76528cf18a09a418ed8a9d387",
+        "bytes": 92130409,
+        "start": 824320,
+        "sha256": "ca316cf931ae1048612ab55d184be8f8cc0c76b7127b191508b63367b88fa172"
+      },
+      "sequence": {
+        "segments": 140,
+        "frames": 5600,
+        "fresh_output": 903,
+        "arrows": 416,
+        "wait": 0,
+        "strict_alive": {
+          "0": 132,
+          "1": 112,
+          "4": 67,
+          "8": 32,
+          "19": 8,
+          "39": 4
+        },
+        "retained_after_stop": 0
+      },
+      "results": {
+        "live_1": {
+          "total": 564,
+          "labelled": 224,
+          "distinctive": {
+            "accepted": 485,
+            "scored": 221,
+            "right": 221,
+            "false_alarm": 0,
+            "opposite": 0,
+            "shown": 29,
+            "direction_eligible": 114,
+            "aligned": 112,
+            "distance": 19.031644757303308,
+            "magnitude": 150.73790824884426,
+            "predicted": 151.11012741147294
+          },
+          "learned": {
+            "accepted": 453,
+            "scored": 219,
+            "right": 219,
+            "false_alarm": 0,
+            "opposite": 0,
+            "shown": 29,
+            "direction_eligible": 114,
+            "aligned": 112,
+            "distance": 18.507178769771166,
+            "magnitude": 150.7301443250368,
+            "predicted": 150.5890708162374
+          }
+        },
+        "live_4": {
+          "total": 564,
+          "labelled": 96,
+          "distinctive": {
+            "accepted": 412,
+            "scored": 96,
+            "right": 96,
+            "false_alarm": 0,
+            "opposite": 0,
+            "shown": 28,
+            "direction_eligible": 51,
+            "aligned": 51,
+            "distance": 11.218745468765,
+            "magnitude": 149.38699177297184,
+            "predicted": 151.90200912667004
+          },
+          "learned": {
+            "accepted": 316,
+            "scored": 96,
+            "right": 96,
+            "false_alarm": 0,
+            "opposite": 0,
+            "shown": 28,
+            "direction_eligible": 51,
+            "aligned": 51,
+            "distance": 11.218745468765,
+            "magnitude": 149.38699177297184,
+            "predicted": 151.90200912667004
+          }
+        },
+        "live_8": {
+          "total": 563,
+          "labelled": 46,
+          "distinctive": {
+            "accepted": 332,
+            "scored": 46,
+            "right": 46,
+            "false_alarm": 0,
+            "opposite": 0,
+            "shown": 12,
+            "direction_eligible": 22,
+            "aligned": 22,
+            "distance": 5.389639854499908,
+            "magnitude": 70.47431531328742,
+            "predicted": 72.32605411074448
+          },
+          "learned": {
+            "accepted": 173,
+            "scored": 45,
+            "right": 45,
+            "false_alarm": 0,
+            "opposite": 0,
+            "shown": 12,
+            "direction_eligible": 21,
+            "aligned": 21,
+            "distance": 4.56111532571428,
+            "magnitude": 70.03171292460095,
+            "predicted": 71.2800714314041
+          }
+        },
+        "warp_cover": {
+          "total": 94,
+          "labelled": 94,
+          "distinctive": {
+            "accepted": 39,
+            "scored": 0,
+            "right": 0,
+            "false_alarm": 39,
+            "opposite": 0,
+            "shown": 0,
+            "direction_eligible": 0,
+            "aligned": 0,
+            "distance": 0.0,
+            "magnitude": 0.0,
+            "predicted": 0.0
+          },
+          "learned": {
+            "accepted": 0,
+            "scored": 0,
+            "right": 0,
+            "false_alarm": 0,
+            "opposite": 0,
+            "shown": 0,
+            "direction_eligible": 0,
+            "aligned": 0,
+            "distance": 0.0,
+            "magnitude": 0.0,
+            "predicted": 0.0
+          }
+        },
+        "warp_duplicate": {
+          "total": 94,
+          "labelled": 94,
+          "distinctive": {
+            "accepted": 0,
+            "scored": 0,
+            "right": 0,
+            "false_alarm": 0,
+            "opposite": 0,
+            "shown": 0,
+            "direction_eligible": 0,
+            "aligned": 0,
+            "distance": 0.0,
+            "magnitude": 0.0,
+            "predicted": 0.0
+          },
+          "learned": {
+            "accepted": 0,
+            "scored": 0,
+            "right": 0,
+            "false_alarm": 0,
+            "opposite": 0,
+            "shown": 0,
+            "direction_eligible": 0,
+            "aligned": 0,
+            "distance": 0.0,
+            "magnitude": 0.0,
+            "predicted": 0.0
+          }
+        },
+        "warp_precision": {
+          "total": 94,
+          "labelled": 94,
+          "distinctive": {
+            "accepted": 90,
+            "scored": 90,
+            "right": 90,
+            "false_alarm": 0,
+            "opposite": 0,
+            "shown": 1,
+            "direction_eligible": 90,
+            "aligned": 89,
+            "distance": 7.0772606605551776,
+            "magnitude": 39.340468739335336,
+            "predicted": 41.011359127286674
+          },
+          "learned": {
+            "accepted": 88,
+            "scored": 88,
+            "right": 88,
+            "false_alarm": 0,
+            "opposite": 0,
+            "shown": 1,
+            "direction_eligible": 88,
+            "aligned": 88,
+            "distance": 5.9884760787086915,
+            "magnitude": 38.3486200844756,
+            "predicted": 39.955106197563
+          }
+        },
+        "warp_small": {
+          "total": 94,
+          "labelled": 94,
+          "distinctive": {
+            "accepted": 89,
+            "scored": 89,
+            "right": 89,
+            "false_alarm": 0,
+            "opposite": 0,
+            "shown": 64,
+            "direction_eligible": 89,
+            "aligned": 89,
+            "distance": 4.358363407596554,
+            "magnitude": 170.61422550746232,
+            "predicted": 170.93939496882706
+          },
+          "learned": {
+            "accepted": 89,
+            "scored": 89,
+            "right": 89,
+            "false_alarm": 0,
+            "opposite": 0,
+            "shown": 64,
+            "direction_eligible": 89,
+            "aligned": 89,
+            "distance": 4.358363407596554,
+            "magnitude": 170.61422550746232,
+            "predicted": 170.93939496882706
+          }
+        },
+        "warp_sweep": {
+          "total": 94,
+          "labelled": 94,
+          "distinctive": {
+            "accepted": 89,
+            "scored": 89,
+            "right": 89,
+            "false_alarm": 0,
+            "opposite": 0,
+            "shown": 89,
+            "direction_eligible": 89,
+            "aligned": 89,
+            "distance": 6.180081379963167,
+            "magnitude": 702.840578649194,
+            "predicted": 703.9232354164855
+          },
+          "learned": {
+            "accepted": 86,
+            "scored": 86,
+            "right": 86,
+            "false_alarm": 0,
+            "opposite": 0,
+            "shown": 86,
+            "direction_eligible": 86,
+            "aligned": 86,
+            "distance": 5.903440676959513,
+            "magnitude": 679.2786130640915,
+            "predicted": 680.4392463720782
+          }
+        },
+        "warp_switch": {
+          "total": 94,
+          "labelled": 94,
+          "distinctive": {
+            "accepted": 31,
+            "scored": 0,
+            "right": 0,
+            "false_alarm": 31,
+            "opposite": 0,
+            "shown": 0,
+            "direction_eligible": 0,
+            "aligned": 0,
+            "distance": 0.0,
+            "magnitude": 0.0,
+            "predicted": 0.0
+          },
+          "learned": {
+            "accepted": 1,
+            "scored": 0,
+            "right": 0,
+            "false_alarm": 1,
+            "opposite": 0,
+            "shown": 0,
+            "direction_eligible": 0,
+            "aligned": 0,
+            "distance": 0.0,
+            "magnitude": 0.0,
+            "predicted": 0.0
+          }
+        },
+        "live": {
+          "total": 1691,
+          "labelled": 366,
+          "distinctive": {
+            "accepted": 1229,
+            "scored": 363,
+            "right": 363,
+            "false_alarm": 0,
+            "opposite": 0,
+            "shown": 69,
+            "direction_eligible": 187,
+            "aligned": 185,
+            "distance": 35.640030080568216,
+            "magnitude": 370.5992153351035,
+            "predicted": 375.33819064888746
+          },
+          "learned": {
+            "accepted": 942,
+            "scored": 360,
+            "right": 360,
+            "false_alarm": 0,
+            "opposite": 0,
+            "shown": 69,
+            "direction_eligible": 186,
+            "aligned": 184,
+            "distance": 34.28703956425045,
+            "magnitude": 370.1488490226096,
+            "predicted": 373.77115137431156
+          }
+        },
+        "subpixel": {
+          "total": 87,
+          "labelled": 87,
+          "distinctive": {
+            "accepted": 87,
+            "scored": 87,
+            "right": 87,
+            "false_alarm": 0,
+            "opposite": 0,
+            "shown": 0,
+            "direction_eligible": 87,
+            "aligned": 85,
+            "distance": 13.209320273543712,
+            "magnitude": 28.056705057843985,
+            "predicted": 30.801135692883193
+          },
+          "learned": {
+            "accepted": 86,
+            "scored": 86,
+            "right": 86,
+            "false_alarm": 0,
+            "opposite": 0,
+            "shown": 0,
+            "direction_eligible": 86,
+            "aligned": 84,
+            "distance": 12.380795744758082,
+            "magnitude": 27.61410266915754,
+            "predicted": 29.755153013542813
+          }
+        },
+        "modest": {
+          "total": 63,
+          "labelled": 63,
+          "distinctive": {
+            "accepted": 62,
+            "scored": 62,
+            "right": 62,
+            "false_alarm": 0,
+            "opposite": 0,
+            "shown": 31,
+            "direction_eligible": 62,
+            "aligned": 62,
+            "distance": 7.501348972081184,
+            "magnitude": 96.64688430540481,
+            "predicted": 93.90683855619224
+          },
+          "learned": {
+            "accepted": 62,
+            "scored": 62,
+            "right": 62,
+            "false_alarm": 0,
+            "opposite": 0,
+            "shown": 31,
+            "direction_eligible": 62,
+            "aligned": 62,
+            "distance": 7.501348972081184,
+            "magnitude": 96.64688430540481,
+            "predicted": 93.90683855619224
+          }
+        },
+        "wide": {
+          "total": 39,
+          "labelled": 39,
+          "distinctive": {
+            "accepted": 38,
+            "scored": 38,
+            "right": 38,
+            "false_alarm": 0,
+            "opposite": 0,
+            "shown": 38,
+            "direction_eligible": 38,
+            "aligned": 38,
+            "distance": 8.199877793507035,
+            "magnitude": 242.76191492855122,
+            "predicted": 242.86831206317305
+          },
+          "learned": {
+            "accepted": 38,
+            "scored": 38,
+            "right": 38,
+            "false_alarm": 0,
+            "opposite": 0,
+            "shown": 38,
+            "direction_eligible": 38,
+            "aligned": 38,
+            "distance": 8.199877793507035,
+            "magnitude": 242.76191492855122,
+            "predicted": 242.86831206317305
+          }
+        }
+      },
+      "human": {
+        "pose_mouse_agreement": [
+          0.95119,
+          0.94835
+        ],
+        "groups": {
+          "1": {
+            "all": {
+              "count": 294,
+              "accepted": 239,
+              "consistent": 216,
+              "arrows": 125,
+              "contrary_arrow": 4
+            },
+            "small": {
+              "count": 54,
+              "accepted": 51,
+              "consistent": 39,
+              "arrows": 5,
+              "contrary_arrow": 1
+            },
+            "clear": {
+              "count": 50,
+              "accepted": 43,
+              "consistent": 39,
+              "arrows": 36,
+              "contrary_arrow": 0
+            },
+            "static": {
+              "count": 59,
+              "accepted": 52,
+              "consistent": 0,
+              "arrows": 1,
+              "contrary_arrow": 0
+            }
+          },
+          "4": {
+            "all": {
+              "count": 415,
+              "accepted": 218,
+              "consistent": 186,
+              "arrows": 143,
+              "contrary_arrow": 6
+            },
+            "small": {
+              "count": 37,
+              "accepted": 30,
+              "consistent": 18,
+              "arrows": 2,
+              "contrary_arrow": 0
+            },
+            "clear": {
+              "count": 57,
+              "accepted": 45,
+              "consistent": 37,
+              "arrows": 33,
+              "contrary_arrow": 0
+            },
+            "static": {
+              "count": 11,
+              "accepted": 10,
+              "consistent": 0,
+              "arrows": 1,
+              "contrary_arrow": 0
+            }
+          },
+          "8": {
+            "all": {
+              "count": 471,
+              "accepted": 132,
+              "consistent": 114,
+              "arrows": 90,
+              "contrary_arrow": 2
+            },
+            "small": {
+              "count": 16,
+              "accepted": 12,
+              "consistent": 8,
+              "arrows": 1,
+              "contrary_arrow": 0
+            },
+            "clear": {
+              "count": 38,
+              "accepted": 24,
+              "consistent": 18,
+              "arrows": 14,
+              "contrary_arrow": 1
+            },
+            "static": {
+              "count": 2,
+              "accepted": 2,
+              "consistent": 0,
+              "arrows": 0,
+              "contrary_arrow": 0
+            }
+          }
+        }
+      }
+    }
+  ]
+}

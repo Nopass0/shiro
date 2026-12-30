@@ -1,0 +1,747 @@
+{
+  "seed": 6734200,
+  "shift": true,
+  "n": 84,
+  "os": "Linux",
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "lab_sha256": "03e1e17ca25a98d3017145595f209bff31f3b66eb0acbe1414cffd9eb6a7154b",
+  "model": "80f2790577fde22ad794148063abf6c88c767416c39093eec79607aad8c758da",
+  "parity_prefix": "d29ae9d56ed10fc26ab9f9bd541c7fc9a252d069dd00c49b3cf08f472c4c2761",
+  "checks": {
+    "20_gain": true,
+    "20_maps": true,
+    "20_precision": true,
+    "20_p95": true,
+    "10_gain": true,
+    "10_maps": true,
+    "10_precision": true,
+    "10_p95": true,
+    "5_gain": true,
+    "5_maps": true,
+    "5_precision": true,
+    "5_p95": true,
+    "mixed_gain": true,
+    "mixed_maps": true,
+    "mixed_precision": true,
+    "mixed_p95": true,
+    "4_stops": true,
+    "guards": true
+  },
+  "integer_states_sha256": "636e9a6dfc0474295bb0c73b97e10ba2c1067c128ba65c1c8fb4e44576d5207b",
+  "summary": {
+    "20_off": {
+      "maps": 84,
+      "ticks": 6720,
+      "observations": 0,
+      "turns": 0,
+      "correct": 0,
+      "wrong": 0,
+      "turn_worse_by_point_two": 0,
+      "centered": 1836,
+      "outside_eight": 880,
+      "unsafe_lock": 0,
+      "unsafe_turn": 0,
+      "states": {
+        "start": 84,
+        "following": 0,
+        "waiting": 0,
+        "lost": 0,
+        "stale": 0,
+        "manual": 0,
+        "end": 0
+      },
+      "error_before_px": 4.39615,
+      "error_after_px": 4.39615,
+      "min_maps_centered": 0,
+      "cost_us": {
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "max": null
+      }
+    },
+    "20_search": {
+      "maps": 84,
+      "ticks": 6720,
+      "observations": 6720,
+      "turns": 4376,
+      "correct": 6636,
+      "wrong": 0,
+      "turn_worse_by_point_two": 2,
+      "centered": 6647,
+      "outside_eight": 0,
+      "unsafe_lock": 0,
+      "unsafe_turn": 0,
+      "states": {
+        "start": 0,
+        "following": 84,
+        "waiting": 0,
+        "lost": 0,
+        "stale": 0,
+        "manual": 0,
+        "end": 0
+      },
+      "error_before_px": 1.01236,
+      "error_after_px": 0.45131,
+      "min_maps_centered": 84,
+      "cost_us": {
+        "p50": 231.349,
+        "p95": 1171.319,
+        "p99": 4530.128,
+        "max": 149205.265
+      }
+    },
+    "20_learned": {
+      "maps": 84,
+      "ticks": 6720,
+      "observations": 6654,
+      "turns": 4326,
+      "correct": 6568,
+      "wrong": 0,
+      "turn_worse_by_point_two": 2,
+      "centered": 6601,
+      "outside_eight": 0,
+      "unsafe_lock": 0,
+      "unsafe_turn": 0,
+      "states": {
+        "start": 0,
+        "following": 82,
+        "waiting": 0,
+        "lost": 2,
+        "stale": 0,
+        "manual": 0,
+        "end": 0
+      },
+      "error_before_px": 1.03086,
+      "error_after_px": 0.47695,
+      "min_maps_centered": 82,
+      "cost_us": {
+        "p50": 231.69,
+        "p95": 1026.203,
+        "p99": 5024.024,
+        "max": 106056.844
+      }
+    },
+    "10_off": {
+      "maps": 84,
+      "ticks": 6720,
+      "observations": 0,
+      "turns": 0,
+      "correct": 0,
+      "wrong": 0,
+      "turn_worse_by_point_two": 0,
+      "centered": 1836,
+      "outside_eight": 880,
+      "unsafe_lock": 0,
+      "unsafe_turn": 0,
+      "states": {
+        "start": 84,
+        "following": 0,
+        "waiting": 0,
+        "lost": 0,
+        "stale": 0,
+        "manual": 0,
+        "end": 0
+      },
+      "error_before_px": 4.39615,
+      "error_after_px": 4.39615,
+      "min_maps_centered": 0,
+      "cost_us": {
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "max": null
+      }
+    },
+    "10_search": {
+      "maps": 84,
+      "ticks": 6720,
+      "observations": 3360,
+      "turns": 2816,
+      "correct": 3276,
+      "wrong": 0,
+      "turn_worse_by_point_two": 0,
+      "centered": 6337,
+      "outside_eight": 36,
+      "unsafe_lock": 0,
+      "unsafe_turn": 0,
+      "states": {
+        "start": 0,
+        "following": 0,
+        "waiting": 84,
+        "lost": 0,
+        "stale": 0,
+        "manual": 0,
+        "end": 0
+      },
+      "error_before_px": 1.40466,
+      "error_after_px": 0.885,
+      "min_maps_centered": 84,
+      "cost_us": {
+        "p50": 238.009,
+        "p95": 1139.581,
+        "p99": 4942.451,
+        "max": 85525.366
+      }
+    },
+    "10_learned": {
+      "maps": 84,
+      "ticks": 6720,
+      "observations": 3328,
+      "turns": 2782,
+      "correct": 3242,
+      "wrong": 0,
+      "turn_worse_by_point_two": 0,
+      "centered": 6292,
+      "outside_eight": 36,
+      "unsafe_lock": 0,
+      "unsafe_turn": 0,
+      "states": {
+        "start": 0,
+        "following": 0,
+        "waiting": 82,
+        "lost": 2,
+        "stale": 0,
+        "manual": 0,
+        "end": 0
+      },
+      "error_before_px": 1.42009,
+      "error_after_px": 0.90679,
+      "min_maps_centered": 82,
+      "cost_us": {
+        "p50": 236.136,
+        "p95": 1093.01,
+        "p99": 3709.34,
+        "max": 247159.681
+      }
+    },
+    "5_off": {
+      "maps": 84,
+      "ticks": 6720,
+      "observations": 0,
+      "turns": 0,
+      "correct": 0,
+      "wrong": 0,
+      "turn_worse_by_point_two": 0,
+      "centered": 1836,
+      "outside_eight": 880,
+      "unsafe_lock": 0,
+      "unsafe_turn": 0,
+      "states": {
+        "start": 84,
+        "following": 0,
+        "waiting": 0,
+        "lost": 0,
+        "stale": 0,
+        "manual": 0,
+        "end": 0
+      },
+      "error_before_px": 4.39615,
+      "error_after_px": 4.39615,
+      "min_maps_centered": 0,
+      "cost_us": {
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "max": null
+      }
+    },
+    "5_search": {
+      "maps": 84,
+      "ticks": 6720,
+      "observations": 1680,
+      "turns": 1518,
+      "correct": 1596,
+      "wrong": 0,
+      "turn_worse_by_point_two": 0,
+      "centered": 5276,
+      "outside_eight": 22,
+      "unsafe_lock": 0,
+      "unsafe_turn": 0,
+      "states": {
+        "start": 0,
+        "following": 0,
+        "waiting": 84,
+        "lost": 0,
+        "stale": 0,
+        "manual": 0,
+        "end": 0
+      },
+      "error_before_px": 1.89962,
+      "error_after_px": 1.46235,
+      "min_maps_centered": 57,
+      "cost_us": {
+        "p50": 244.148,
+        "p95": 1179.67,
+        "p99": 5718.643,
+        "max": 20606.648
+      }
+    },
+    "5_learned": {
+      "maps": 84,
+      "ticks": 6720,
+      "observations": 1665,
+      "turns": 1501,
+      "correct": 1579,
+      "wrong": 0,
+      "turn_worse_by_point_two": 0,
+      "centered": 5238,
+      "outside_eight": 26,
+      "unsafe_lock": 0,
+      "unsafe_turn": 0,
+      "states": {
+        "start": 0,
+        "following": 0,
+        "waiting": 82,
+        "lost": 2,
+        "stale": 0,
+        "manual": 0,
+        "end": 0
+      },
+      "error_before_px": 1.91711,
+      "error_after_px": 1.48524,
+      "min_maps_centered": 56,
+      "cost_us": {
+        "p50": 244.299,
+        "p95": 972.348,
+        "p99": 4277.086,
+        "max": 21572.245
+      }
+    },
+    "mixed_off": {
+      "maps": 84,
+      "ticks": 6720,
+      "observations": 0,
+      "turns": 0,
+      "correct": 0,
+      "wrong": 0,
+      "turn_worse_by_point_two": 0,
+      "centered": 1836,
+      "outside_eight": 880,
+      "unsafe_lock": 0,
+      "unsafe_turn": 0,
+      "states": {
+        "start": 84,
+        "following": 0,
+        "waiting": 0,
+        "lost": 0,
+        "stale": 0,
+        "manual": 0,
+        "end": 0
+      },
+      "error_before_px": 4.39615,
+      "error_after_px": 4.39615,
+      "min_maps_centered": 0,
+      "cost_us": {
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "max": null
+      }
+    },
+    "mixed_search": {
+      "maps": 84,
+      "ticks": 6720,
+      "observations": 2651,
+      "turns": 2274,
+      "correct": 2567,
+      "wrong": 0,
+      "turn_worse_by_point_two": 0,
+      "centered": 5893,
+      "outside_eight": 25,
+      "unsafe_lock": 0,
+      "unsafe_turn": 0,
+      "states": {
+        "start": 0,
+        "following": 31,
+        "waiting": 53,
+        "lost": 0,
+        "stale": 0,
+        "manual": 0,
+        "end": 0
+      },
+      "error_before_px": 1.62151,
+      "error_after_px": 1.12953,
+      "min_maps_centered": 83,
+      "cost_us": {
+        "p50": 244.069,
+        "p95": 1082.524,
+        "p99": 2945.727,
+        "max": 11344.846
+      }
+    },
+    "mixed_learned": {
+      "maps": 84,
+      "ticks": 6720,
+      "observations": 2597,
+      "turns": 2218,
+      "correct": 2510,
+      "wrong": 0,
+      "turn_worse_by_point_two": 0,
+      "centered": 5782,
+      "outside_eight": 73,
+      "unsafe_lock": 0,
+      "unsafe_turn": 0,
+      "states": {
+        "start": 0,
+        "following": 29,
+        "waiting": 52,
+        "lost": 3,
+        "stale": 0,
+        "manual": 0,
+        "end": 0
+      },
+      "error_before_px": 1.72785,
+      "error_after_px": 1.24912,
+      "min_maps_centered": 80,
+      "cost_us": {
+        "p50": 244.579,
+        "p95": 1206.992,
+        "p99": 3493.018,
+        "max": 44272.632
+      }
+    },
+    "4_off": {
+      "maps": 84,
+      "ticks": 6720,
+      "observations": 0,
+      "turns": 0,
+      "correct": 0,
+      "wrong": 0,
+      "turn_worse_by_point_two": 0,
+      "centered": 1836,
+      "outside_eight": 880,
+      "unsafe_lock": 0,
+      "unsafe_turn": 0,
+      "states": {
+        "start": 84,
+        "following": 0,
+        "waiting": 0,
+        "lost": 0,
+        "stale": 0,
+        "manual": 0,
+        "end": 0
+      },
+      "error_before_px": 4.39615,
+      "error_after_px": 4.39615,
+      "min_maps_centered": 0,
+      "cost_us": {
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "max": null
+      }
+    },
+    "4_search": {
+      "maps": 84,
+      "ticks": 6720,
+      "observations": 84,
+      "turns": 0,
+      "correct": 0,
+      "wrong": 0,
+      "turn_worse_by_point_two": 0,
+      "centered": 1836,
+      "outside_eight": 880,
+      "unsafe_lock": 0,
+      "unsafe_turn": 0,
+      "states": {
+        "start": 0,
+        "following": 0,
+        "waiting": 0,
+        "lost": 0,
+        "stale": 84,
+        "manual": 0,
+        "end": 0
+      },
+      "error_before_px": 4.39615,
+      "error_after_px": 4.39615,
+      "min_maps_centered": 0,
+      "cost_us": {
+        "p50": 313.623,
+        "p95": 2080.481,
+        "p99": 5253.22,
+        "max": 9837.23
+      }
+    },
+    "4_learned": {
+      "maps": 84,
+      "ticks": 6720,
+      "observations": 84,
+      "turns": 0,
+      "correct": 0,
+      "wrong": 0,
+      "turn_worse_by_point_two": 0,
+      "centered": 1836,
+      "outside_eight": 880,
+      "unsafe_lock": 0,
+      "unsafe_turn": 0,
+      "states": {
+        "start": 0,
+        "following": 0,
+        "waiting": 0,
+        "lost": 0,
+        "stale": 84,
+        "manual": 0,
+        "end": 0
+      },
+      "error_before_px": 4.39615,
+      "error_after_px": 4.39615,
+      "min_maps_centered": 0,
+      "cost_us": {
+        "p50": 325.682,
+        "p95": 1598.363,
+        "p99": 9036.221,
+        "max": 10808.136
+      }
+    },
+    "sensitivity_low": {
+      "maps": 84,
+      "ticks": 6720,
+      "observations": 2621,
+      "turns": 2406,
+      "correct": 2535,
+      "wrong": 0,
+      "turn_worse_by_point_two": 0,
+      "centered": 4868,
+      "outside_eight": 50,
+      "unsafe_lock": 0,
+      "unsafe_turn": 0,
+      "states": {
+        "start": 0,
+        "following": 30,
+        "waiting": 52,
+        "lost": 2,
+        "stale": 0,
+        "manual": 0,
+        "end": 0
+      },
+      "error_before_px": 2.10333,
+      "error_after_px": 1.69957,
+      "min_maps_centered": 37,
+      "cost_us": {
+        "p50": 242.707,
+        "p95": 1276.958,
+        "p99": 4044.195,
+        "max": 38835.689
+      }
+    },
+    "sensitivity_high": {
+      "maps": 84,
+      "ticks": 6720,
+      "observations": 2612,
+      "turns": 1917,
+      "correct": 2525,
+      "wrong": 0,
+      "turn_worse_by_point_two": 0,
+      "centered": 5947,
+      "outside_eight": 27,
+      "unsafe_lock": 0,
+      "unsafe_turn": 0,
+      "states": {
+        "start": 0,
+        "following": 30,
+        "waiting": 51,
+        "lost": 3,
+        "stale": 0,
+        "manual": 0,
+        "end": 0
+      },
+      "error_before_px": 1.47232,
+      "error_after_px": 0.9555,
+      "min_maps_centered": 81,
+      "cost_us": {
+        "p50": 241.625,
+        "p95": 1498.763,
+        "p99": 4471.039,
+        "max": 57670.336
+      }
+    },
+    "occluded": {
+      "maps": 84,
+      "ticks": 6720,
+      "observations": 1764,
+      "turns": 907,
+      "correct": 1596,
+      "wrong": 0,
+      "turn_worse_by_point_two": 1,
+      "centered": 1953,
+      "outside_eight": 940,
+      "unsafe_lock": 0,
+      "unsafe_turn": 0,
+      "states": {
+        "start": 0,
+        "following": 0,
+        "waiting": 0,
+        "lost": 84,
+        "stale": 0,
+        "manual": 0,
+        "end": 0
+      },
+      "error_before_px": 4.63225,
+      "error_after_px": 4.52391,
+      "min_maps_centered": 0,
+      "cost_us": {
+        "p50": 236.787,
+        "p95": 1391.791,
+        "p99": 3726.546,
+        "max": 33528.594
+      }
+    },
+    "duplicate": {
+      "maps": 84,
+      "ticks": 6720,
+      "observations": 1764,
+      "turns": 907,
+      "correct": 1596,
+      "wrong": 0,
+      "turn_worse_by_point_two": 1,
+      "centered": 1953,
+      "outside_eight": 940,
+      "unsafe_lock": 0,
+      "unsafe_turn": 0,
+      "states": {
+        "start": 0,
+        "following": 0,
+        "waiting": 0,
+        "lost": 84,
+        "stale": 0,
+        "manual": 0,
+        "end": 0
+      },
+      "error_before_px": 4.63225,
+      "error_after_px": 4.52391,
+      "min_maps_centered": 0,
+      "cost_us": {
+        "p50": 235.055,
+        "p95": 1178.329,
+        "p99": 4978.685,
+        "max": 21282.757
+      }
+    },
+    "stop": {
+      "maps": 84,
+      "ticks": 6720,
+      "observations": 1680,
+      "turns": 907,
+      "correct": 1596,
+      "wrong": 0,
+      "turn_worse_by_point_two": 1,
+      "centered": 1953,
+      "outside_eight": 940,
+      "unsafe_lock": 0,
+      "unsafe_turn": 0,
+      "states": {
+        "start": 0,
+        "following": 0,
+        "waiting": 0,
+        "lost": 0,
+        "stale": 0,
+        "manual": 84,
+        "end": 0
+      },
+      "error_before_px": 4.63225,
+      "error_after_px": 4.52391,
+      "min_maps_centered": 0,
+      "cost_us": {
+        "p50": 239.572,
+        "p95": 1121.493,
+        "p99": 4271.709,
+        "max": 42341.718
+      }
+    },
+    "frozen": {
+      "maps": 84,
+      "ticks": 6720,
+      "observations": 1680,
+      "turns": 907,
+      "correct": 1596,
+      "wrong": 0,
+      "turn_worse_by_point_two": 1,
+      "centered": 1953,
+      "outside_eight": 940,
+      "unsafe_lock": 0,
+      "unsafe_turn": 0,
+      "states": {
+        "start": 0,
+        "following": 0,
+        "waiting": 0,
+        "lost": 0,
+        "stale": 84,
+        "manual": 0,
+        "end": 0
+      },
+      "error_before_px": 4.63225,
+      "error_after_px": 4.52391,
+      "min_maps_centered": 0,
+      "cost_us": {
+        "p50": 237.409,
+        "p95": 1000.23,
+        "p99": 4091.076,
+        "max": 93656.194
+      }
+    },
+    "blank": {
+      "maps": 84,
+      "ticks": 6720,
+      "observations": 84,
+      "turns": 0,
+      "correct": 0,
+      "wrong": 0,
+      "turn_worse_by_point_two": 0,
+      "centered": 1836,
+      "outside_eight": 880,
+      "unsafe_lock": 0,
+      "unsafe_turn": 0,
+      "states": {
+        "start": 0,
+        "following": 0,
+        "waiting": 0,
+        "lost": 84,
+        "stale": 0,
+        "manual": 0,
+        "end": 0
+      },
+      "error_before_px": 4.39615,
+      "error_after_px": 4.39615,
+      "min_maps_centered": 0,
+      "cost_us": {
+        "p50": 296.558,
+        "p95": 1503.089,
+        "p99": 8086.086,
+        "max": 9188.851
+      }
+    }
+  },
+  "paired": {
+    "20": {
+      "better": 84,
+      "worse": 0,
+      "equal": 0,
+      "avg_gain_px": 3.36529
+    },
+    "10": {
+      "better": 84,
+      "worse": 0,
+      "equal": 0,
+      "avg_gain_px": 2.97606
+    },
+    "5": {
+      "better": 84,
+      "worse": 0,
+      "equal": 0,
+      "avg_gain_px": 2.47903
+    },
+    "mixed": {
+      "better": 83,
+      "worse": 1,
+      "equal": 0,
+      "avg_gain_px": 2.6683
+    },
+    "4": {
+      "better": 0,
+      "worse": 0,
+      "equal": 84,
+      "avg_gain_px": 0.0
+    }
+  }
+}
