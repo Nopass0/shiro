@@ -1062,6 +1062,8 @@ impl App {
         self.send_work(msg);
     }
     pub fn work_page(&mut self, ui: &mut Ui) {
+        self.work
+            .receipt_inputs(self.state.target.as_ref(), self.camera.idle_for_window());
         let audio = (self.state.mic && self.state.input_ready && self.local_ready())
             .then(|| self.sound.generation.load(Acquire))
             .filter(|g| *g != 0);

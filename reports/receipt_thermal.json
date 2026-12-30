@@ -1,0 +1,173 @@
+{
+  "seed": 604721,
+  "steps": 3600,
+  "batch": 36,
+  "lr": 0.0025,
+  "optimizer": "ShiraStep",
+  "alphabet": "0123456789.,-=+ИТОГ#",
+  "parameters": 195077,
+  "fonts": {
+    "dejavu/DejaVuSansMono.ttf": "54bf827eb99404e8f430c330ad30f063334f637eba0109b6a18d4f566a8e9dd8",
+    "dejavu/DejaVuSansMono-Bold.ttf": "0d3c03d1b667192f91223660a3163325cf83132662fe4d9f7d6e596bf7a995c2",
+    "liberation/LiberationMono-Regular.ttf": "5883330d94debd992952cd8f0571b225f478c2d797d3f36c7521b0a5c9bde0f2",
+    "liberation/LiberationMono-Bold.ttf": "ddce09ee3483b2d5faf61f0baba8592e76e0ac6dd4ab36683e5334c288bf5eef",
+    "dejavu/DejaVuSans.ttf": "57f73e11f51999432bf7ab22ce55b6f945d5eca1bf824404cfa9ec2e3718c84e",
+    "dejavu/DejaVuSans-Bold.ttf": "a4c5bc453ca281d90ea079e596da7ae0dfeb5777497c29ec254e76d97ff6f890",
+    "liberation/LiberationSans-Regular.ttf": "bade59d822652f76e6941aa87b40a87c13d1cc70db98ededb5011127efafd1d3",
+    "liberation/LiberationSans-Bold.ttf": "1b5f2da6f4cadce4c05b9ecebe3a6fcd374eb95ae443605e799f4c3287978939",
+    "open-sans/OpenSans-CondBold.ttf": "a859a438018739aee16c306586d91a453c208ee500c827d9e9aa063155c8a6e8",
+    "noto/NotoSansMono-Regular.ttf": "6b692c4b6d15ccf59f1c1fe8d11cb8a92f51960f3e9f1f523781755a3af7e29f",
+    "noto/NotoSansMono-Bold.ttf": "b22563d5f03b345a62115e78d8789c9ed99c2cfa8059fad6e7a5c4ced288e21e",
+    "noto/NotoMono-Regular.ttf": "41fd7ccc82375e2a1e47f0cc2c941c14d7c99ba2f57cf69c9f738d07fb257686",
+    "dejavu/DejaVuSansCondensed.ttf": "6de96c09bf752e3774583eea6bc3fb0b60f1733c595f22a926c89219ba8ade43",
+    "open-sans/OpenSans-Regular.ttf": "e64e508b2aa2880f907e470c4550980ec4c0694d103a43f36150ac3f93189bee"
+  },
+  "held_fonts": [
+    "noto/NotoSansMono-Bold.ttf",
+    "noto/NotoMono-Regular.ttf",
+    "dejavu/DejaVuSansCondensed.ttf",
+    "open-sans/OpenSans-Regular.ttf"
+  ],
+  "warmup": true,
+  "fine": true,
+  "epochs": [
+    {
+      "step": 0,
+      "cases": 960,
+      "exact": 191,
+      "hit": 0,
+      "wrong": 0
+    },
+    {
+      "step": 100,
+      "cases": 960,
+      "exact": 214,
+      "hit": 0,
+      "wrong": 0,
+      "loss": 2.028042
+    },
+    {
+      "step": 250,
+      "cases": 960,
+      "exact": 444,
+      "hit": 66,
+      "wrong": 12,
+      "loss": 0.108623
+    },
+    {
+      "step": 500,
+      "cases": 960,
+      "exact": 554,
+      "hit": 158,
+      "wrong": 15,
+      "loss": 0.085999
+    },
+    {
+      "step": 750,
+      "cases": 960,
+      "exact": 677,
+      "hit": 245,
+      "wrong": 22,
+      "loss": 0.146991
+    },
+    {
+      "step": 1000,
+      "cases": 960,
+      "exact": 746,
+      "hit": 274,
+      "wrong": 12,
+      "loss": 0.041292
+    },
+    {
+      "step": 1250,
+      "cases": 960,
+      "exact": 781,
+      "hit": 272,
+      "wrong": 8,
+      "loss": 0.285392
+    },
+    {
+      "step": 1500,
+      "cases": 960,
+      "exact": 812,
+      "hit": 331,
+      "wrong": 21,
+      "loss": 0.110911
+    },
+    {
+      "step": 1750,
+      "cases": 960,
+      "exact": 844,
+      "hit": 421,
+      "wrong": 15,
+      "loss": 0.095771
+    },
+    {
+      "step": 2000,
+      "cases": 960,
+      "exact": 853,
+      "hit": 422,
+      "wrong": 20,
+      "loss": 0.030487
+    },
+    {
+      "step": 2250,
+      "cases": 960,
+      "exact": 873,
+      "hit": 469,
+      "wrong": 13,
+      "loss": 0.090286
+    },
+    {
+      "step": 2500,
+      "cases": 960,
+      "exact": 883,
+      "hit": 452,
+      "wrong": 5,
+      "loss": 0.050161
+    },
+    {
+      "step": 2750,
+      "cases": 960,
+      "exact": 890,
+      "hit": 457,
+      "wrong": 4,
+      "loss": 0.048062
+    },
+    {
+      "step": 3000,
+      "cases": 960,
+      "exact": 893,
+      "hit": 494,
+      "wrong": 6,
+      "loss": 0.161951
+    },
+    {
+      "step": 3250,
+      "cases": 960,
+      "exact": 895,
+      "hit": 455,
+      "wrong": 5,
+      "loss": 0.088057
+    },
+    {
+      "step": 3500,
+      "cases": 960,
+      "exact": 894,
+      "hit": 501,
+      "wrong": 8,
+      "loss": 0.050693
+    },
+    {
+      "step": 3600,
+      "cases": 960,
+      "exact": 893,
+      "hit": 509,
+      "wrong": 10,
+      "loss": 0.041795
+    }
+  ],
+  "selected": 3000,
+  "parity": 1.33514404296875e-05,
+  "sha256": "d3598bd17c63a89948d03fd7bb576cd144b57a97cfa95a00c407e8fdc8357af0"
+}

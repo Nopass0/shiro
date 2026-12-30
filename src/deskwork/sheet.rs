@@ -266,6 +266,7 @@ enum Engine {
     Statement,
     Browser,
     Proof,
+    Receipt,
     Note,
     Compare,
     Choices,
@@ -302,11 +303,13 @@ fn command(engine: Engine, root: &Path) -> Result<Command, String> {
                 "integrations.office.totals"
             }
         }
-        Engine::Choices | Engine::Decision => {
+        Engine::Choices | Engine::Decision | Engine::Receipt => {
             for key in ["OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"] {
                 cmd.env(key, "1");
             }
-            if matches!(engine, Engine::Decision) {
+            if matches!(engine, Engine::Receipt) {
+                "integrations.office.receipt"
+            } else if matches!(engine, Engine::Decision) {
                 "integrations.office.decide"
             } else {
                 "integrations.office.choices"

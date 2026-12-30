@@ -1,0 +1,45 @@
+{
+  "seed": 706813,
+  "cases": 10,
+  "model_sha256": "9233958dd46f54b725fb70ec1a16e8a04413837d19cca84c51be240998c2089d",
+  "runs": {
+    "clear": {
+      "cases": 10,
+      "correct": 10
+    },
+    "thin": {
+      "cases": 10,
+      "correct": 10
+    },
+    "similar": {
+      "cases": 10,
+      "correct": 10
+    },
+    "duplicate": {
+      "cases": 10,
+      "refused": 10,
+      "duplicate": 10
+    },
+    "wrong_label": {
+      "cases": 10,
+      "refused": 10,
+      "absent": 10
+    },
+    "discount": {
+      "cases": 10,
+      "refused": 10,
+      "number": 10
+    },
+    "decimal": {
+      "cases": 10,
+      "refused": 10,
+      "number": 10
+    },
+    "missing": {
+      "cases": 10,
+      "refused": 10,
+      "several_numbers": 10
+    }
+  },
+  "median_ms": 1910.0
+}

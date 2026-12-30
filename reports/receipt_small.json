@@ -1,0 +1,212 @@
+{
+  "seed": 604721,
+  "steps": 5000,
+  "batch": 36,
+  "lr": 0.0025,
+  "optimizer": "ShiraStep",
+  "alphabet": "0123456789.,-=+ИТОГ#",
+  "parameters": 47401,
+  "fonts": {
+    "dejavu/DejaVuSansMono.ttf": "54bf827eb99404e8f430c330ad30f063334f637eba0109b6a18d4f566a8e9dd8",
+    "dejavu/DejaVuSansMono-Bold.ttf": "0d3c03d1b667192f91223660a3163325cf83132662fe4d9f7d6e596bf7a995c2",
+    "liberation/LiberationMono-Regular.ttf": "5883330d94debd992952cd8f0571b225f478c2d797d3f36c7521b0a5c9bde0f2",
+    "liberation/LiberationMono-Bold.ttf": "ddce09ee3483b2d5faf61f0baba8592e76e0ac6dd4ab36683e5334c288bf5eef",
+    "dejavu/DejaVuSans.ttf": "57f73e11f51999432bf7ab22ce55b6f945d5eca1bf824404cfa9ec2e3718c84e",
+    "dejavu/DejaVuSans-Bold.ttf": "a4c5bc453ca281d90ea079e596da7ae0dfeb5777497c29ec254e76d97ff6f890",
+    "liberation/LiberationSans-Regular.ttf": "bade59d822652f76e6941aa87b40a87c13d1cc70db98ededb5011127efafd1d3",
+    "liberation/LiberationSans-Bold.ttf": "1b5f2da6f4cadce4c05b9ecebe3a6fcd374eb95ae443605e799f4c3287978939",
+    "open-sans/OpenSans-CondBold.ttf": "a859a438018739aee16c306586d91a453c208ee500c827d9e9aa063155c8a6e8",
+    "noto/NotoSansMono-Regular.ttf": "6b692c4b6d15ccf59f1c1fe8d11cb8a92f51960f3e9f1f523781755a3af7e29f",
+    "noto/NotoSansMono-Bold.ttf": "b22563d5f03b345a62115e78d8789c9ed99c2cfa8059fad6e7a5c4ced288e21e",
+    "noto/NotoMono-Regular.ttf": "41fd7ccc82375e2a1e47f0cc2c941c14d7c99ba2f57cf69c9f738d07fb257686",
+    "dejavu/DejaVuSansCondensed.ttf": "6de96c09bf752e3774583eea6bc3fb0b60f1733c595f22a926c89219ba8ade43",
+    "open-sans/OpenSans-Regular.ttf": "e64e508b2aa2880f907e470c4550980ec4c0694d103a43f36150ac3f93189bee"
+  },
+  "held_fonts": [
+    "noto/NotoSansMono-Bold.ttf",
+    "noto/NotoMono-Regular.ttf",
+    "dejavu/DejaVuSansCondensed.ttf",
+    "open-sans/OpenSans-Regular.ttf"
+  ],
+  "warmup": true,
+  "epochs": [
+    {
+      "step": 0,
+      "cases": 960,
+      "exact": 0,
+      "hit": 0,
+      "wrong": 0
+    },
+    {
+      "step": 100,
+      "cases": 960,
+      "exact": 0,
+      "hit": 0,
+      "wrong": 7,
+      "loss": 3.785083
+    },
+    {
+      "step": 250,
+      "cases": 960,
+      "exact": 247,
+      "hit": 26,
+      "wrong": 2,
+      "loss": 0.318554
+    },
+    {
+      "step": 500,
+      "cases": 960,
+      "exact": 239,
+      "hit": 24,
+      "wrong": 28,
+      "loss": 0.154385
+    },
+    {
+      "step": 750,
+      "cases": 960,
+      "exact": 426,
+      "hit": 106,
+      "wrong": 22,
+      "loss": 0.215914
+    },
+    {
+      "step": 1000,
+      "cases": 960,
+      "exact": 398,
+      "hit": 59,
+      "wrong": 20,
+      "loss": 0.408501
+    },
+    {
+      "step": 1250,
+      "cases": 960,
+      "exact": 377,
+      "hit": 9,
+      "wrong": 16,
+      "loss": 0.685174
+    },
+    {
+      "step": 1500,
+      "cases": 960,
+      "exact": 428,
+      "hit": 48,
+      "wrong": 19,
+      "loss": 0.598605
+    },
+    {
+      "step": 1750,
+      "cases": 960,
+      "exact": 462,
+      "hit": 70,
+      "wrong": 18,
+      "loss": 0.626679
+    },
+    {
+      "step": 2000,
+      "cases": 960,
+      "exact": 480,
+      "hit": 59,
+      "wrong": 16,
+      "loss": 0.486782
+    },
+    {
+      "step": 2250,
+      "cases": 960,
+      "exact": 567,
+      "hit": 150,
+      "wrong": 18,
+      "loss": 0.478363
+    },
+    {
+      "step": 2500,
+      "cases": 960,
+      "exact": 545,
+      "hit": 99,
+      "wrong": 16,
+      "loss": 0.526472
+    },
+    {
+      "step": 2750,
+      "cases": 960,
+      "exact": 543,
+      "hit": 113,
+      "wrong": 14,
+      "loss": 0.436573
+    },
+    {
+      "step": 3000,
+      "cases": 960,
+      "exact": 540,
+      "hit": 128,
+      "wrong": 25,
+      "loss": 0.3862
+    },
+    {
+      "step": 3250,
+      "cases": 960,
+      "exact": 540,
+      "hit": 138,
+      "wrong": 21,
+      "loss": 0.335297
+    },
+    {
+      "step": 3500,
+      "cases": 960,
+      "exact": 567,
+      "hit": 139,
+      "wrong": 16,
+      "loss": 0.398122
+    },
+    {
+      "step": 3750,
+      "cases": 960,
+      "exact": 578,
+      "hit": 179,
+      "wrong": 22,
+      "loss": 0.128662
+    },
+    {
+      "step": 4000,
+      "cases": 960,
+      "exact": 552,
+      "hit": 131,
+      "wrong": 16,
+      "loss": 0.243379
+    },
+    {
+      "step": 4250,
+      "cases": 960,
+      "exact": 546,
+      "hit": 131,
+      "wrong": 15,
+      "loss": 0.240669
+    },
+    {
+      "step": 4500,
+      "cases": 960,
+      "exact": 561,
+      "hit": 162,
+      "wrong": 19,
+      "loss": 0.375575
+    },
+    {
+      "step": 4750,
+      "cases": 960,
+      "exact": 570,
+      "hit": 149,
+      "wrong": 20,
+      "loss": 0.38425
+    },
+    {
+      "step": 5000,
+      "cases": 960,
+      "exact": 552,
+      "hit": 151,
+      "wrong": 17,
+      "loss": 0.420621
+    }
+  ],
+  "selected": 3750,
+  "parity": 1.7642974853515625e-05,
+  "sha256": "d53aa5bab8be493a54f10ecd32a66c229fbcfc23eb7acac046a0ec1a4f40d93a"
+}

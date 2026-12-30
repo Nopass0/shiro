@@ -318,7 +318,7 @@ impl Sheet {
             }
             if let Some(report)=self.saved.as_mut(){
                 draft=report.ui(ui,&mut self.status,self.training_only,&mut document);
-                self.editor_ctx=(report.preview && !report.statement.visible()).then(||ctx.clone());
+                self.editor_ctx=(report.preview || report.statement.visible()).then(||ctx.clone());
                 return;
             }
             if let Some(file) = self.retry.as_ref() {

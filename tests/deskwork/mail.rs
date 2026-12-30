@@ -33,6 +33,8 @@ mod paired;
 mod plan;
 #[path = "mail/proof.rs"]
 mod proof;
+#[path = "mail/receipt.rs"]
+mod receipt;
 #[path = "mail/transfer.rs"]
 mod transfer;
 #[cfg(windows)]

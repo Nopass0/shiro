@@ -1,0 +1,98 @@
+{
+  "seed": 631609,
+  "steps": 960,
+  "batch": 28,
+  "lr": 0.00031,
+  "teacher": "d3598bd17c63a89948d03fd7bb576cd144b57a97cfa95a00c407e8fdc8357af0",
+  "optimizer": "ShiraStep",
+  "alphabet": "0123456789.,-=+ИТОГ#",
+  "parameters": 195077,
+  "frozen_bn": true,
+  "mixture": {
+    "source": "cdek-ocr/receipt-ocr-ru",
+    "revision": "50a7383534b3fe498c49eff9e7bb35b20f300eba",
+    "license": "MIT",
+    "split": "train",
+    "annotations_sha256": "9f95e02dee1562e21af6bd218c0f9e31ea3df991f4fa62709cc84e8730d09922",
+    "teacher_sha256": "8b47fe3269b0da36ffa3336e565948521d1a6787428cdabaa073614dbc330c56",
+    "counts": {
+      "documents": 554,
+      "amount": 216,
+      "title": 168,
+      "missing": 126
+    },
+    "limit": 0,
+    "originals_kept": false,
+    "maps_sha256": "4530af5c5b19041f52ab010bd9c77150cf9abc26948e75571ed0bd9917484cb7"
+  },
+  "probability": 0.27,
+  "import_parity": 1.52587890625e-05,
+  "epochs": [
+    {
+      "step": 0,
+      "cases": 960,
+      "exact": 886,
+      "hit": 468,
+      "wrong": 10
+    },
+    {
+      "step": 50,
+      "cases": 960,
+      "exact": 877,
+      "hit": 452,
+      "wrong": 16,
+      "loss": 0.09669
+    },
+    {
+      "step": 160,
+      "cases": 960,
+      "exact": 883,
+      "hit": 404,
+      "wrong": 8,
+      "loss": 0.078084
+    },
+    {
+      "step": 320,
+      "cases": 960,
+      "exact": 885,
+      "hit": 426,
+      "wrong": 5,
+      "loss": 0.105893
+    },
+    {
+      "step": 480,
+      "cases": 960,
+      "exact": 890,
+      "hit": 445,
+      "wrong": 3,
+      "loss": 0.097187
+    },
+    {
+      "step": 640,
+      "cases": 960,
+      "exact": 895,
+      "hit": 459,
+      "wrong": 8,
+      "loss": 0.051825
+    },
+    {
+      "step": 800,
+      "cases": 960,
+      "exact": 893,
+      "hit": 444,
+      "wrong": 7,
+      "loss": 0.107676
+    },
+    {
+      "step": 960,
+      "cases": 960,
+      "exact": 892,
+      "hit": 454,
+      "wrong": 8,
+      "loss": 0.157723
+    }
+  ],
+  "train_draws": 7364,
+  "parity": 2.288818359375e-05,
+  "sha256": "9233958dd46f54b725fb70ec1a16e8a04413837d19cca84c51be240998c2089d"
+}

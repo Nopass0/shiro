@@ -11,7 +11,10 @@ pub(super) fn editor_ids() -> [Id; 2] {
 pub(super) fn clear_editors(ctx: &Context) {
     // История Ctrl+Z у TextEdit привязана к виджету и без очистки
     // переживает замену строк в приложении.
-    for id in editor_ids() {
+    for id in editor_ids()
+        .into_iter()
+        .chain([Id::new("external-amount-title")])
+    {
         ctx.memory_mut(|m| m.surrender_focus(id));
         ctx.data_mut(|data| data.remove::<egui::text_edit::TextEditState>(id));
     }
@@ -203,6 +206,13 @@ impl Report {
                         };
                         if key(ui, button, false) {
                             *request = self.statement.open();
+                            clear_editors(ui.ctx());
+                        }
+                        if !self.preview
+                            && self.statement.can_compare()
+                            && key(ui, "Сверить со снимком", false)
+                        {
+                            *request = self.statement.compare();
                             clear_editors(ui.ctx());
                         }
                     }

@@ -15,7 +15,7 @@ pub(super) enum Cell {
 
 /// Значение с двумя дробными цифрами. Здесь нет неоднозначных сокращений
 /// из голосового ввода, округления или приближённого сравнения с ответом.
-fn parse(text: &str) -> Option<Cell> {
+pub(super) fn parse(text: &str) -> Option<Cell> {
     if text == "—" {
         return Some(Cell::Blank {});
     }
@@ -57,7 +57,7 @@ fn parse(text: &str) -> Option<Cell> {
     Some(Cell::Amount { cents })
 }
 
-fn number(n: i64) -> String {
+pub(super) fn number(n: i64) -> String {
     let sign = if n < 0 { "−" } else { "" };
     format!("{sign}{},{:02}", n.abs() / 100, n.abs() % 100)
 }

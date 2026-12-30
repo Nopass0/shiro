@@ -1,6 +1,7 @@
 //! A local camera is an observation source only. No camera text goes to ask,
 //! desktop, voice, mood or history. Dropping a session revokes all older replies.
 mod calibration;
+pub(crate) mod document;
 mod frame;
 #[cfg(windows)]
 #[path = "camera/windows.rs"]

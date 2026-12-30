@@ -1,0 +1,82 @@
+{
+  "seed": 631609,
+  "steps": 960,
+  "batch": 28,
+  "lr": 0.00031,
+  "teacher": "d3598bd17c63a89948d03fd7bb576cd144b57a97cfa95a00c407e8fdc8357af0",
+  "optimizer": "ShiraStep",
+  "alphabet": "0123456789.,-=+ИТОГ#",
+  "parameters": 195077,
+  "frozen_bn": true,
+  "mixture": {},
+  "probability": 0.0,
+  "import_parity": 1.52587890625e-05,
+  "epochs": [
+    {
+      "step": 0,
+      "cases": 960,
+      "exact": 886,
+      "hit": 468,
+      "wrong": 10
+    },
+    {
+      "step": 50,
+      "cases": 960,
+      "exact": 888,
+      "hit": 449,
+      "wrong": 6,
+      "loss": 0.204029
+    },
+    {
+      "step": 160,
+      "cases": 960,
+      "exact": 892,
+      "hit": 494,
+      "wrong": 10,
+      "loss": 0.204564
+    },
+    {
+      "step": 320,
+      "cases": 960,
+      "exact": 894,
+      "hit": 502,
+      "wrong": 8,
+      "loss": 0.097343
+    },
+    {
+      "step": 480,
+      "cases": 960,
+      "exact": 899,
+      "hit": 476,
+      "wrong": 8,
+      "loss": 0.11245
+    },
+    {
+      "step": 640,
+      "cases": 960,
+      "exact": 895,
+      "hit": 487,
+      "wrong": 13,
+      "loss": 0.077321
+    },
+    {
+      "step": 800,
+      "cases": 960,
+      "exact": 897,
+      "hit": 475,
+      "wrong": 7,
+      "loss": 0.089518
+    },
+    {
+      "step": 960,
+      "cases": 960,
+      "exact": 894,
+      "hit": 485,
+      "wrong": 9,
+      "loss": 0.19425
+    }
+  ],
+  "train_draws": 0,
+  "parity": 1.049041748046875e-05,
+  "sha256": "f89f9c973950f3260b9e58941e2cbd55afbe59470cc8b17d65d5d91f5abc6c4f"
+}

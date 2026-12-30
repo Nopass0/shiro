@@ -7,6 +7,7 @@ use egui::{Grid, ScrollArea, Ui};
 use sha2::{Digest, Sha256};
 
 mod proof;
+mod receipt;
 
 const VERIFY: &str = "Числа или названия столбцов не подтверждены. Новый отчёт не записан.";
 const VIEW:&str="Не удалось открыть локальный просмотр. Проверь установку Edge или Chrome. Отчёт остался в папке.";
@@ -18,6 +19,7 @@ pub(super) enum Step {
     Save,
     View(Halt),
     Proof(Halt),
+    Receipt(receipt::Action),
 }
 impl Step {
     pub(super) fn status(&self) -> &'static str {
@@ -26,6 +28,7 @@ impl Step {
             Self::Save => "Проверяю и сохраняю отчёт Word…",
             Self::View(_) => "Локальный просмотр в отдельном окне браузера",
             Self::Proof(_) => "Перепроверяю видимые числа сводки с книгой…",
+            Self::Receipt(action) => action.status(),
         }
     }
 }
@@ -36,6 +39,7 @@ pub(super) struct Review {
     showing: bool,
     ready: Option<Word>,
     check: Option<proof::Check>,
+    receipt: receipt::Review,
     manual: bool,
     invalid: bool,
     #[cfg(test)]
@@ -45,6 +49,28 @@ pub(super) struct Review {
 struct Word {
     data: Vec<u8>,
     lines: [String; 2],
+    verified: Binding,
+}
+
+// Данные, на которых уже выполнена полная сверка книги перед показом.
+// Никаких путей, снимков или дополнительных копий книги.
+#[derive(PartialEq)]
+struct Binding {
+    source: String,
+    audit: String,
+    rows: usize,
+    only_differences: bool,
+}
+
+impl Binding {
+    fn new(source: &str, audit: &[u8], rows: usize, only_differences: bool) -> Self {
+        Self {
+            source: source.to_owned(),
+            audit: digest(audit),
+            rows,
+            only_differences,
+        }
+    }
 }
 
 impl Review {
@@ -57,6 +83,7 @@ impl Review {
             }
         };
         Self {
+            receipt: receipt::Review::new(columns, selected),
             expected: selected
                 .iter()
                 .filter_map(|id| columns.iter().find(|c| c.index == *id))
@@ -77,10 +104,24 @@ impl Review {
     }
     pub(super) fn open(&mut self) -> Option<Step> {
         self.showing = true;
+        self.receipt.leave();
+        self.ready.is_none().then_some(Step::Prepare)
+    }
+    pub(super) fn can_compare(&self) -> bool {
+        self.receipt.available()
+    }
+    pub(super) fn compare(&mut self) -> Option<Step> {
+        if !self.can_compare() {
+            return None;
+        }
+        self.showing = true;
+        self.receipt.enter();
         self.ready.is_none().then_some(Step::Prepare)
     }
     pub(super) fn blocked(&self) -> bool {
-        self.invalid || !self.manual && self.check.as_ref().is_some_and(|v| !v.confirmed())
+        self.invalid
+            || self.receipt.blocked()
+            || !self.manual && self.check.as_ref().is_some_and(|v| !v.confirmed())
     }
     #[cfg(test)]
     pub(super) fn reviewed(&self) -> Option<[usize; 4]> {
@@ -97,6 +138,7 @@ impl Review {
             ));
             return;
         }
+        self.receipt.acknowledge(ui);
         if let Some(check) = self.check.as_ref().filter(|v| !v.confirmed()) {
             check.show(ui);
             ui.checkbox(
@@ -156,6 +198,7 @@ fn prepare(root: &Path, report: &Report, stop: &Halt, global: &Halt) -> Result<W
     Ok(Word {
         data: payload(checked.body, checked.sha256, AUDIT_LIMIT)?,
         lines: checked.lines,
+        verified: Binding::new(&source, &report.audit, report.rows, report.only_differences),
     })
 }
 
@@ -177,6 +220,7 @@ pub(super) fn advance(
         return Err(VERIFY.into());
     }
     match step {
+        Step::Receipt(action) => receipt::run(root, report, action, stop, global)?,
         Step::Prepare => {
             if report.statement.ready.is_some() || group.has_statement() {
                 return Err(VERIFY.into());
@@ -398,6 +442,9 @@ fn display(
 }
 
 pub(super) fn panel(report: &mut Report, ui: &mut Ui) -> Option<Step> {
+    if report.statement.receipt.visible() {
+        return receipt::panel(report, ui);
+    }
     let mut request = None;
     let word = report.statement.ready.as_ref()?;
     let written = report.book.undo()?.has_statement();

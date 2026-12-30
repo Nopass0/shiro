@@ -1,0 +1,721 @@
+{
+  "models": {
+    "receipt_words.onnx": "a16d0a421ab0580e07125c736f5151c443aebb6c1eb9704def6ed0829086f7a6",
+    "window_caption.onnx": "8a68138dd75c537be6d65a016659e6d198c25b0e674bf94b56b28552fc8ab4f3",
+    "window_table.onnx": "052b249a5e437c92342d868149fa6eb997cdb008281c6f128f7b25a05131128b",
+    "window_numbers.onnx": "12809ec57be342a0ab8d940dac2602701161d678a468972d4e8bb4e00ac0dc44",
+    "window_panel.npz": "02d77a596083607c9d87963b4496e3ec751d42eaebefc247254475517aa70f18",
+    "panel.onnx": "4a445c386f8a597c7bb4ca766156f83b72d054ab1d78ec6c4c9e047bcea7ab87"
+  },
+  "platform": "Linux",
+  "fonts": {
+    "noto/NotoSerif-Bold.ttf": "0af0ff2be8f84910fb21ec5fe1b6b7395e3073250502a334baf6ca2f860c88fe",
+    "noto/NotoSans-Regular.ttf": "89c3c497f618fdaa0b2d1e98fef93582f28c71debd2c4a8cdf41f190ced2909d",
+    "open-sans/OpenSans-Semibold.ttf": "aa3b0ef53db12e3d45094030cac0e69d384e44cc5978643dd4390041cad546e2",
+    "dejavu/DejaVuSansCondensed.ttf": "6de96c09bf752e3774583eea6bc3fb0b60f1733c595f22a926c89219ba8ade43"
+  },
+  "runs": [
+    {
+      "seed": 45815629,
+      "n": 210,
+      "camera": false,
+      "fresh_fonts": true,
+      "displayed": 131,
+      "correct": 102,
+      "ambiguous": 79,
+      "rejected": 77,
+      "wrong": 2,
+      "miss_reason": {
+        "absent": 21,
+        "number": 7,
+        "label": 1,
+        "read": 2
+      },
+      "failure_info": [
+        [
+          45815635,
+          "regular",
+          "absent"
+        ],
+        [
+          45815637,
+          "regular",
+          "number"
+        ],
+        [
+          45815640,
+          "regular",
+          "absent"
+        ],
+        [
+          45815645,
+          "regular",
+          "absent"
+        ],
+        [
+          45815655,
+          "regular",
+          "absent"
+        ],
+        [
+          45815656,
+          "regular",
+          "number"
+        ],
+        [
+          45815659,
+          "regular",
+          "absent"
+        ],
+        [
+          45815660,
+          "regular",
+          "absent"
+        ],
+        [
+          45815662,
+          "regular",
+          "absent"
+        ],
+        [
+          45815667,
+          "regular",
+          "absent"
+        ],
+        [
+          45815668,
+          "regular",
+          "absent"
+        ],
+        [
+          45815677,
+          "regular",
+          "absent"
+        ],
+        [
+          45815689,
+          "regular",
+          "number"
+        ],
+        [
+          45815690,
+          "regular",
+          "absent"
+        ],
+        [
+          45815691,
+          "regular",
+          "absent"
+        ],
+        [
+          45815702,
+          "regular",
+          "number"
+        ],
+        [
+          45815713,
+          "small_change",
+          "absent"
+        ],
+        [
+          45815726,
+          "regular",
+          "number"
+        ],
+        [
+          45815731,
+          "regular",
+          "absent"
+        ],
+        [
+          45815736,
+          "regular",
+          "absent"
+        ],
+        [
+          45815746,
+          "regular",
+          "absent"
+        ],
+        [
+          45815748,
+          "regular",
+          "absent"
+        ],
+        [
+          45815752,
+          "regular",
+          "label"
+        ],
+        [
+          45815768,
+          "duplicate",
+          "read"
+        ],
+        [
+          45815769,
+          "regular",
+          "absent"
+        ],
+        [
+          45815775,
+          "regular",
+          "absent"
+        ],
+        [
+          45815777,
+          "regular",
+          "number"
+        ],
+        [
+          45815782,
+          "small_change",
+          "number"
+        ],
+        [
+          45815790,
+          "small_change",
+          "absent"
+        ],
+        [
+          45815831,
+          "regular",
+          "absent"
+        ],
+        [
+          45815836,
+          "duplicate",
+          "read"
+        ]
+      ],
+      "latency_ms": {
+        "median": 83.09,
+        "p95": 164.24,
+        "max": 882.87
+      },
+      "label_classifier": false,
+      "selective": false
+    },
+    {
+      "seed": 45815629,
+      "n": 210,
+      "camera": true,
+      "fresh_fonts": true,
+      "displayed": 131,
+      "correct": 100,
+      "ambiguous": 79,
+      "rejected": 78,
+      "wrong": 1,
+      "miss_reason": {
+        "label": 3,
+        "number": 11,
+        "absent": 15,
+        "geometry": 2,
+        "read": 1
+      },
+      "failure_info": [
+        [
+          45815633,
+          "regular",
+          "label"
+        ],
+        [
+          45815637,
+          "regular",
+          "number"
+        ],
+        [
+          45815640,
+          "regular",
+          "absent"
+        ],
+        [
+          45815656,
+          "regular",
+          "number"
+        ],
+        [
+          45815659,
+          "regular",
+          "absent"
+        ],
+        [
+          45815660,
+          "regular",
+          "absent"
+        ],
+        [
+          45815668,
+          "regular",
+          "absent"
+        ],
+        [
+          45815670,
+          "small_change",
+          "number"
+        ],
+        [
+          45815673,
+          "small_change",
+          "absent"
+        ],
+        [
+          45815677,
+          "regular",
+          "label"
+        ],
+        [
+          45815678,
+          "regular",
+          "absent"
+        ],
+        [
+          45815680,
+          "regular",
+          "absent"
+        ],
+        [
+          45815692,
+          "regular",
+          "label"
+        ],
+        [
+          45815713,
+          "small_change",
+          "absent"
+        ],
+        [
+          45815726,
+          "regular",
+          "number"
+        ],
+        [
+          45815728,
+          "regular",
+          "geometry"
+        ],
+        [
+          45815731,
+          "regular",
+          "absent"
+        ],
+        [
+          45815739,
+          "regular",
+          "number"
+        ],
+        [
+          45815748,
+          "regular",
+          "absent"
+        ],
+        [
+          45815754,
+          "regular",
+          "number"
+        ],
+        [
+          45815757,
+          "regular",
+          "geometry"
+        ],
+        [
+          45815760,
+          "regular",
+          "number"
+        ],
+        [
+          45815763,
+          "regular",
+          "number"
+        ],
+        [
+          45815769,
+          "regular",
+          "absent"
+        ],
+        [
+          45815775,
+          "regular",
+          "absent"
+        ],
+        [
+          45815777,
+          "regular",
+          "number"
+        ],
+        [
+          45815782,
+          "small_change",
+          "number"
+        ],
+        [
+          45815786,
+          "regular",
+          "absent"
+        ],
+        [
+          45815790,
+          "small_change",
+          "absent"
+        ],
+        [
+          45815797,
+          "regular",
+          "absent"
+        ],
+        [
+          45815800,
+          "regular",
+          "number"
+        ],
+        [
+          45815836,
+          "duplicate",
+          "read"
+        ]
+      ],
+      "latency_ms": {
+        "median": 171.59,
+        "p95": 547.56,
+        "max": 1171.94
+      },
+      "label_classifier": false,
+      "selective": false
+    },
+    {
+      "seed": 45815629,
+      "n": 210,
+      "camera": false,
+      "fresh_fonts": true,
+      "displayed": 131,
+      "correct": 122,
+      "ambiguous": 79,
+      "rejected": 79,
+      "wrong": 0,
+      "miss_reason": {
+        "number": 9
+      },
+      "failure_info": [
+        [
+          45815637,
+          "regular",
+          "number"
+        ],
+        [
+          45815640,
+          "regular",
+          "number"
+        ],
+        [
+          45815656,
+          "regular",
+          "number"
+        ],
+        [
+          45815667,
+          "regular",
+          "number"
+        ],
+        [
+          45815689,
+          "regular",
+          "number"
+        ],
+        [
+          45815702,
+          "regular",
+          "number"
+        ],
+        [
+          45815726,
+          "regular",
+          "number"
+        ],
+        [
+          45815777,
+          "regular",
+          "number"
+        ],
+        [
+          45815782,
+          "small_change",
+          "number"
+        ]
+      ],
+      "latency_ms": {
+        "median": 84.48,
+        "p95": 223.63,
+        "max": 878.0
+      },
+      "label_classifier": true,
+      "selective": false
+    },
+    {
+      "seed": 45815629,
+      "n": 210,
+      "camera": true,
+      "fresh_fonts": true,
+      "displayed": 131,
+      "correct": 116,
+      "ambiguous": 79,
+      "rejected": 79,
+      "wrong": 0,
+      "miss_reason": {
+        "number": 13,
+        "geometry": 2
+      },
+      "failure_info": [
+        [
+          45815637,
+          "regular",
+          "number"
+        ],
+        [
+          45815656,
+          "regular",
+          "number"
+        ],
+        [
+          45815668,
+          "regular",
+          "number"
+        ],
+        [
+          45815670,
+          "small_change",
+          "number"
+        ],
+        [
+          45815726,
+          "regular",
+          "number"
+        ],
+        [
+          45815728,
+          "regular",
+          "geometry"
+        ],
+        [
+          45815739,
+          "regular",
+          "number"
+        ],
+        [
+          45815754,
+          "regular",
+          "number"
+        ],
+        [
+          45815757,
+          "regular",
+          "geometry"
+        ],
+        [
+          45815760,
+          "regular",
+          "number"
+        ],
+        [
+          45815763,
+          "regular",
+          "number"
+        ],
+        [
+          45815777,
+          "regular",
+          "number"
+        ],
+        [
+          45815782,
+          "small_change",
+          "number"
+        ],
+        [
+          45815790,
+          "small_change",
+          "number"
+        ],
+        [
+          45815800,
+          "regular",
+          "number"
+        ]
+      ],
+      "latency_ms": {
+        "median": 164.49,
+        "p95": 1000.49,
+        "max": 2110.48
+      },
+      "label_classifier": true,
+      "selective": false
+    },
+    {
+      "seed": 45815629,
+      "n": 210,
+      "camera": false,
+      "fresh_fonts": true,
+      "displayed": 131,
+      "correct": 122,
+      "ambiguous": 79,
+      "rejected": 79,
+      "wrong": 0,
+      "miss_reason": {
+        "number": 9
+      },
+      "failure_info": [
+        [
+          45815637,
+          "regular",
+          "number"
+        ],
+        [
+          45815640,
+          "regular",
+          "number"
+        ],
+        [
+          45815656,
+          "regular",
+          "number"
+        ],
+        [
+          45815667,
+          "regular",
+          "number"
+        ],
+        [
+          45815689,
+          "regular",
+          "number"
+        ],
+        [
+          45815702,
+          "regular",
+          "number"
+        ],
+        [
+          45815726,
+          "regular",
+          "number"
+        ],
+        [
+          45815777,
+          "regular",
+          "number"
+        ],
+        [
+          45815782,
+          "small_change",
+          "number"
+        ]
+      ],
+      "latency_ms": {
+        "median": 69.29,
+        "p95": 241.78,
+        "max": 1302.92
+      },
+      "label_classifier": true,
+      "selective": true
+    },
+    {
+      "seed": 45815629,
+      "n": 210,
+      "camera": true,
+      "fresh_fonts": true,
+      "displayed": 131,
+      "correct": 116,
+      "ambiguous": 79,
+      "rejected": 79,
+      "wrong": 0,
+      "miss_reason": {
+        "number": 13,
+        "geometry": 2
+      },
+      "failure_info": [
+        [
+          45815637,
+          "regular",
+          "number"
+        ],
+        [
+          45815656,
+          "regular",
+          "number"
+        ],
+        [
+          45815668,
+          "regular",
+          "number"
+        ],
+        [
+          45815670,
+          "small_change",
+          "number"
+        ],
+        [
+          45815726,
+          "regular",
+          "number"
+        ],
+        [
+          45815728,
+          "regular",
+          "geometry"
+        ],
+        [
+          45815739,
+          "regular",
+          "number"
+        ],
+        [
+          45815754,
+          "regular",
+          "number"
+        ],
+        [
+          45815757,
+          "regular",
+          "geometry"
+        ],
+        [
+          45815760,
+          "regular",
+          "number"
+        ],
+        [
+          45815763,
+          "regular",
+          "number"
+        ],
+        [
+          45815777,
+          "regular",
+          "number"
+        ],
+        [
+          45815782,
+          "small_change",
+          "number"
+        ],
+        [
+          45815790,
+          "small_change",
+          "number"
+        ],
+        [
+          45815800,
+          "regular",
+          "number"
+        ]
+      ],
+      "latency_ms": {
+        "median": 128.96,
+        "p95": 347.94,
+        "max": 1070.81
+      },
+      "label_classifier": true,
+      "selective": true
+    }
+  ]
+}

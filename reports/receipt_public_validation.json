@@ -1,0 +1,108 @@
+{
+  "dataset": "cdek-ocr/receipt-ocr-ru",
+  "revision": "50a7383534b3fe498c49eff9e7bb35b20f300eba",
+  "annotations_sha256": "be4bdb9f10ae1e602509f89de15c3fa5c3ded4c471d61ca8c3b47a2d6153a7d3",
+  "images_sha256": "78754b10cc8ab0065006b84759077d738d58eeb2b7429f4c486602dc4bc5fa4a",
+  "distinct_downloaded": 117,
+  "split": "validation",
+  "first": 0,
+  "limit": 0,
+  "shared_detection": true,
+  "trials": [
+    {
+      "thermal_sha256": "d3598bd17c63a89948d03fd7bb576cd144b57a97cfa95a00c407e8fdc8357af0",
+      "aggregate": {
+        "labeled": 118,
+        "images": 118,
+        "read": 2,
+        "correct": 2,
+        "rejected": 116,
+        "disagree": 0,
+        "missing": 0,
+        "unsupported": 0
+      },
+      "reasons": {
+        "label": 47,
+        "number": 19,
+        "absent": 21,
+        "several_numbers": 28,
+        "duplicate": 1
+      },
+      "median_ms": 741.7,
+      "slowest_ms": 2775.4
+    },
+    {
+      "thermal_sha256": "f89f9c973950f3260b9e58941e2cbd55afbe59470cc8b17d65d5d91f5abc6c4f",
+      "aggregate": {
+        "labeled": 118,
+        "images": 118,
+        "read": 2,
+        "correct": 2,
+        "rejected": 116,
+        "disagree": 0,
+        "missing": 0,
+        "unsupported": 0
+      },
+      "reasons": {
+        "label": 48,
+        "number": 20,
+        "absent": 19,
+        "several_numbers": 28,
+        "duplicate": 1
+      },
+      "median_ms": 728.7,
+      "slowest_ms": 2375.4
+    },
+    {
+      "thermal_sha256": "9233958dd46f54b725fb70ec1a16e8a04413837d19cca84c51be240998c2089d",
+      "aggregate": {
+        "labeled": 118,
+        "images": 118,
+        "read": 6,
+        "correct": 5,
+        "rejected": 112,
+        "disagree": 1,
+        "missing": 0,
+        "unsupported": 0
+      },
+      "reasons": {
+        "label": 45,
+        "number": 17,
+        "absent": 19,
+        "several_numbers": 30,
+        "duplicate": 1
+      },
+      "median_ms": 749.3,
+      "slowest_ms": 2392.7
+    },
+    {
+      "thermal_sha256": "8b47fe3269b0da36ffa3336e565948521d1a6787428cdabaa073614dbc330c56",
+      "aggregate": {
+        "labeled": 118,
+        "images": 118,
+        "read": 0,
+        "correct": 0,
+        "rejected": 118,
+        "disagree": 0,
+        "missing": 0,
+        "unsupported": 0
+      },
+      "reasons": {
+        "label": 57,
+        "absent": 21,
+        "number": 17,
+        "several_numbers": 22,
+        "duplicate": 1
+      },
+      "median_ms": 718.7,
+      "slowest_ms": 2308.5
+    }
+  ],
+  "paired": {
+    "0,0,0,0": 112,
+    "0,0,1,0": 3,
+    "1,1,1,0": 2,
+    "0,0,-1,0": 1
+  },
+  "raw_saved": false
+}
