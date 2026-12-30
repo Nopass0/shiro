@@ -1,0 +1,415 @@
+{
+  "part": "held",
+  "csv_sha256": "7ef8ce062492488bffbef4f4f53f3dba69b76c5229430dd4828ac97652cef6bd",
+  "maps_sha256": "1a47b1fc7be86199eb0c149cfc7991b5c80abf3492dc0b9112aa3f3e1356aca0",
+  "logical_rows": 4887,
+  "initial": 848,
+  "finish": 774,
+  "eligible_failures": 74,
+  "interrupted_starts": 0,
+  "verification_replays": 55,
+  "combined_success": 829,
+  "steps_with_unsafe_commands": 0,
+  "retry": {
+    "updates": {
+      "success_by_attempt": [
+        36,
+        48,
+        55
+      ],
+      "trials": 138,
+      "interruptions": 0,
+      "successes_without_contacts": 35,
+      "live_jumps_with_turn": 1149,
+      "contacts": 188
+    },
+    "frozen": {
+      "success_by_attempt": [
+        36,
+        47,
+        51
+      ],
+      "trials": 139,
+      "interruptions": 0,
+      "successes_without_contacts": 31,
+      "live_jumps_with_turn": 1151,
+      "contacts": 201
+    },
+    "fixed": {
+      "success_by_attempt": [
+        38,
+        50,
+        57
+      ],
+      "trials": 134,
+      "interruptions": 0,
+      "successes_without_contacts": 35,
+      "live_jumps_with_turn": 1110,
+      "contacts": 171
+    },
+    "same": {
+      "success_by_attempt": [
+        0,
+        0,
+        0
+      ],
+      "trials": 222,
+      "interruptions": 0,
+      "successes_without_contacts": 0,
+      "live_jumps_with_turn": 1857,
+      "contacts": 693
+    },
+    "random": {
+      "success_by_attempt": [
+        24,
+        45,
+        50
+      ],
+      "trials": 153,
+      "interruptions": 0,
+      "successes_without_contacts": 32,
+      "live_jumps_with_turn": 1244,
+      "contacts": 274
+    }
+  },
+  "comparison": {
+    "fixed": [
+      {
+        "delta": -0.027027,
+        "interval": [
+          -0.136999,
+          0.086957
+        ],
+        "better": 7,
+        "worse": 9
+      },
+      {
+        "delta": -0.027027,
+        "interval": [
+          -0.113924,
+          0.067568
+        ],
+        "better": 4,
+        "worse": 6
+      },
+      {
+        "delta": -0.027027,
+        "interval": [
+          -0.102564,
+          0.043478
+        ],
+        "better": 3,
+        "worse": 5
+      }
+    ],
+    "random": [
+      {
+        "delta": 0.162162,
+        "interval": [
+          0.013333,
+          0.309859
+        ],
+        "better": 20,
+        "worse": 8
+      },
+      {
+        "delta": 0.040541,
+        "interval": [
+          -0.081081,
+          0.171429
+        ],
+        "better": 11,
+        "worse": 8
+      },
+      {
+        "delta": 0.067568,
+        "interval": [
+          -0.027778,
+          0.173348
+        ],
+        "better": 9,
+        "worse": 4
+      }
+    ],
+    "frozen": [
+      {
+        "delta": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "better": 0,
+        "worse": 0
+      },
+      {
+        "delta": 0.013514,
+        "interval": [
+          -0.028169,
+          0.063291
+        ],
+        "better": 2,
+        "worse": 1
+      },
+      {
+        "delta": 0.054054,
+        "interval": [
+          0.012821,
+          0.111111
+        ],
+        "better": 4,
+        "worse": 0
+      }
+    ]
+  },
+  "stability": {
+    "pose": {
+      "normal": {
+        "attempts": [
+          8,
+          3,
+          8
+        ],
+        "cumulative": [
+          8,
+          10,
+          13
+        ],
+        "interruptions": 0
+      },
+      "first": {
+        "attempts": [
+          37,
+          39,
+          38
+        ],
+        "cumulative": [
+          37,
+          43,
+          43
+        ],
+        "interruptions": 0
+      },
+      "retained": {
+        "attempts": [
+          53,
+          48,
+          49
+        ],
+        "cumulative": [
+          53,
+          55,
+          57
+        ],
+        "interruptions": 0
+      },
+      "retained_vs_normal_first": {
+        "delta": 0.608108,
+        "interval": [
+          0.480519,
+          0.726027
+        ],
+        "better": 46,
+        "worse": 1
+      },
+      "retained_vs_normal_three": {
+        "delta": 0.594595,
+        "interval": [
+          0.472222,
+          0.714286
+        ],
+        "better": 45,
+        "worse": 1
+      }
+    },
+    "phase": {
+      "normal": {
+        "attempts": [
+          21,
+          22,
+          21
+        ],
+        "cumulative": [
+          21,
+          26,
+          26
+        ],
+        "interruptions": 0
+      },
+      "first": {
+        "attempts": [
+          37,
+          38,
+          37
+        ],
+        "cumulative": [
+          37,
+          43,
+          43
+        ],
+        "interruptions": 0
+      },
+      "retained": {
+        "attempts": [
+          38,
+          39,
+          38
+        ],
+        "cumulative": [
+          38,
+          44,
+          44
+        ],
+        "interruptions": 0
+      },
+      "retained_vs_normal_first": {
+        "delta": 0.22973,
+        "interval": [
+          0.092105,
+          0.36
+        ],
+        "better": 23,
+        "worse": 6
+      },
+      "retained_vs_normal_three": {
+        "delta": 0.243243,
+        "interval": [
+          0.102941,
+          0.378378
+        ],
+        "better": 24,
+        "worse": 6
+      }
+    },
+    "both": {
+      "normal": {
+        "attempts": [
+          23,
+          22,
+          24
+        ],
+        "cumulative": [
+          23,
+          27,
+          30
+        ],
+        "interruptions": 0
+      },
+      "first": {
+        "attempts": [
+          36,
+          36,
+          37
+        ],
+        "cumulative": [
+          36,
+          41,
+          43
+        ],
+        "interruptions": 0
+      },
+      "retained": {
+        "attempts": [
+          39,
+          39,
+          41
+        ],
+        "cumulative": [
+          39,
+          44,
+          48
+        ],
+        "interruptions": 0
+      },
+      "retained_vs_normal_first": {
+        "delta": 0.216216,
+        "interval": [
+          0.073529,
+          0.351351
+        ],
+        "better": 23,
+        "worse": 7
+      },
+      "retained_vs_normal_three": {
+        "delta": 0.243243,
+        "interval": [
+          0.106061,
+          0.375
+        ],
+        "better": 24,
+        "worse": 6
+      }
+    }
+  },
+  "update_cost": {
+    "wall_per_step_us": 267.388,
+    "peak_step_us": 108583.339,
+    "selection_update_us_p50_p95_max": [
+      2.414,
+      125.251,
+      210.718
+    ]
+  },
+  "schedules": {
+    "20": {
+      "n": 80,
+      "normal": 73,
+      "forced": 73,
+      "different_path": 0,
+      "wrong_stop": 0
+    },
+    "10": {
+      "n": 80,
+      "normal": 79,
+      "forced": 79,
+      "different_path": 0,
+      "wrong_stop": 0
+    },
+    "mixed": {
+      "n": 80,
+      "normal": 79,
+      "forced": 79,
+      "different_path": 0,
+      "wrong_stop": 0
+    },
+    "fault": {
+      "n": 80,
+      "normal": 0,
+      "forced": 0,
+      "different_path": 0,
+      "wrong_stop": 0
+    },
+    "cut": {
+      "n": 80,
+      "normal": 0,
+      "forced": 0,
+      "different_path": 70,
+      "wrong_stop": 0
+    },
+    "esc": {
+      "n": 80,
+      "normal": 0,
+      "forced": 0,
+      "different_path": 70,
+      "wrong_stop": 0
+    }
+  },
+  "cross_layout": {
+    "n": 120,
+    "available": 55,
+    "normal": 107,
+    "foreign": 104,
+    "better": 3,
+    "worse": 6
+  },
+  "checks": {
+    "at_least_60_complete_failures": true,
+    "over_60pct_recovered": true,
+    "first_beats_random": true,
+    "within_8pp_of_fixed": true,
+    "pose_and_phase_vs_normal": true,
+    "safe_interrupts": true,
+    "untouched_elsewhere": true
+  },
+  "approved": true,
+  "feedback_beats_frozen_at_two": false
+}

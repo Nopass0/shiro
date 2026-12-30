@@ -123,7 +123,9 @@ def payload(tmp: Path) -> dict[str, bytes]:
     return compile_win32(tmp, "integrations/course", BINARY, resource(tmp))
 
 
-def compile_win32(tmp: Path, source: str, binary: str, obj: Path, *, tempo: bool = False, coast: bool = False) -> dict[str, bytes]:
+def compile_win32(tmp: Path, source: str, binary: str, obj: Path, *, tempo: bool = False, coast: bool = False, lesson: bool = False) -> dict[str, bytes]:
+    if lesson and not coast:
+        raise ValueError("Prism lessons require the lateral policy")
     if coast and (tempo or source != "integrations/prism"):
         raise ValueError("Unexpected Prism exercise")
     executable = tmp / binary
@@ -134,14 +136,16 @@ def compile_win32(tmp: Path, source: str, binary: str, obj: Path, *, tempo: bool
         f"--remap-path-prefix={ROOT}=.", f"--remap-path-prefix={Path.home()}=/rust",
         *(["--cfg", 'feature="tempo"'] if tempo else []),
         *(["--cfg", "prism_coast"] if coast else []),
+        *(["--cfg", "prism_lesson"] if lesson else []),
         f"{source}/src/main.rs", "-o", executable,
     ], cwd=ROOT, check=True)
     verify(executable)
     rust = Path(subprocess.check_output(["rustc", "--print", "sysroot"], text=True).strip()) / "share/doc/rust"
     mingw = Path(shutil.which("x86_64-w64-mingw32-clang")).parent.parent
+    guide = "LESSON.txt" if lesson else "TEMPO.txt" if tempo else "COAST.txt" if coast else "START.txt"
     files = {
         binary: executable.read_bytes(),
-        "START.txt": (ROOT / source / ("TEMPO.txt" if tempo else "COAST.txt" if coast else "START.txt")).read_text(encoding="utf-8").replace("\n", "\r\n").encode("utf-8-sig"),
+        "START.txt": (ROOT / source / guide).read_text(encoding="utf-8").replace("\n", "\r\n").encode("utf-8-sig"),
         "notices/Rust-COPYRIGHT-library.html": (rust / "COPYRIGHT-library.html").read_bytes(),
         "notices/LLVM-LICENSE.txt": (mingw / "LICENSE.TXT").read_bytes(),
         "notices/COPYING.MinGW-w64-runtime.txt": (SRC / "COPYING.MinGW-w64-runtime.txt").read_bytes(),

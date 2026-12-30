@@ -4,13 +4,22 @@ mod body;
 #[path = "../../course/src/brain.rs"]
 #[allow(dead_code)]
 mod brain;
+#[cfg(prism_lesson)]
+#[allow(dead_code)]
+mod clinic;
 #[cfg(not(prism_coast))]
 mod control;
-#[cfg(prism_coast)]
+#[cfg(all(prism_coast, not(prism_lesson)))]
 #[path = "coast.rs"]
+mod control;
+#[cfg(prism_lesson)]
+#[path = "tutor.rs"]
 mod control;
 #[cfg(prism_coast)]
 mod examples;
+#[cfg(prism_lesson)]
+#[allow(dead_code)]
+mod lesson;
 mod render;
 #[cfg(prism_coast)]
 #[allow(dead_code)]

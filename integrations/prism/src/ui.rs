@@ -43,7 +43,11 @@ mod legacy {
         "02   Обученное руление"
     }
 }
-#[cfg(prism_coast)]
+#[cfg(prism_lesson)]
+use crate::clinic::{self, Clinic};
+#[cfg(prism_lesson)]
+const TITLE: &str = "Ши́ро  ·  Призма 1.2";
+#[cfg(all(prism_coast, not(prism_lesson)))]
 const TITLE: &str = "Ши́ро  ·  Призма 1.1";
 #[cfg(not(prism_coast))]
 const TITLE: &str = "Ши́ро  ·  Призма 1.0";
@@ -92,6 +96,8 @@ enum Command {
     Rate(Rate),
     Compare,
     Speed,
+    #[cfg(prism_lesson)]
+    Lesson,
 }
 #[derive(Clone, Copy, PartialEq, Eq)]
 enum Note {
@@ -125,6 +131,10 @@ struct Window {
     steps: usize,
     arrival: Option<Instant>,
     intervals: Vec<u128>,
+    #[cfg(prism_lesson)]
+    clinic: Clinic,
+    #[cfg(prism_lesson)]
+    interrupted: bool,
 }
 type Button = (i32, i32, i32, i32, Command, &'static str);
 fn buttons() -> [Button; 14] {
@@ -162,7 +172,10 @@ fn buttons() -> [Button; 14] {
 }
 const SPEED: Button = (1006, 699, 252, 49, Command::Speed, "Темп");
 fn all_buttons() -> impl Iterator<Item = Button> {
-    buttons().into_iter().chain([SPEED])
+    let b = buttons().into_iter().chain([SPEED]);
+    #[cfg(prism_lesson)]
+    let b = b.chain([(1014, 765, 245, 42, Command::Lesson, "F5   Учебный пример")]);
+    b
 }
 impl Window {
     fn new(test: bool, scheduler: &'static str) -> io::Result<Self> {
@@ -187,6 +200,10 @@ impl Window {
             steps: 0,
             arrival: None,
             intervals: Vec::new(),
+            #[cfg(prism_lesson)]
+            clinic: Clinic::default(),
+            #[cfg(prism_lesson)]
+            interrupted: false,
         })
     }
     fn tick(&self) -> u16 {
@@ -195,7 +212,19 @@ impl Window {
     fn done(&self) -> bool {
         self.pair.iter().all(|t| t.stopped)
     }
+    #[cfg(prism_lesson)]
+    fn can_offer(&self) -> bool {
+        !self.interrupted
+            && !self.clinic.active()
+            && self.done()
+            && Clinic::can_learn(&self.pair[1])
+    }
     fn reset(&mut self) {
+        #[cfg(prism_lesson)]
+        {
+            self.clinic.clear();
+            self.interrupted = false;
+        }
         self.pair = pair(self.cfg, self.baseline);
         self.running = false;
         self.message = Note::Ready;
@@ -203,6 +232,14 @@ impl Window {
     }
     fn start(&mut self) {
         if self.done() {
+            #[cfg(prism_lesson)]
+            if let Some(next) = self.clinic.prepare(self.cfg) {
+                self.pair = next;
+                self.freeze = false;
+            } else {
+                self.reset();
+            }
+            #[cfg(not(prism_lesson))]
             self.reset();
         }
         self.due = Instant::now();
@@ -227,6 +264,8 @@ impl Window {
         self.peak = self.peak.max(dt);
         self.steps += 1;
         if self.done() {
+            #[cfg(prism_lesson)]
+            self.clinic.settle(&self.pair);
             self.running = false;
             self.message = if self.cfg.rate == Rate::Fault || self.freeze {
                 Note::Fault
@@ -243,6 +282,8 @@ impl Window {
     fn key(&mut self, key: usize) {
         let command = match key {
             0x71..=0x73 => Command::Example(key - 0x71),
+            #[cfg(prism_lesson)]
+            0x74 => Command::Lesson,
             0x20 => Command::Start,
             0x1b => Command::Stop,
             0x25 => Command::Prev,
@@ -265,6 +306,18 @@ impl Window {
             return;
         }
         match cmd {
+            #[cfg(prism_lesson)]
+            Command::Lesson => {
+                if self.clinic.active() {
+                    self.reset();
+                } else if self.can_offer() && self.clinic.learn(&self.pair[1]) {
+                    // Explicit opt-in at the end of an ordinary failed run.
+                    self.start();
+                } else if self.tick() == 0 || self.done() {
+                    self.lesson_example();
+                    self.start();
+                }
+            }
             Command::Start => {
                 if self.running {
                     self.running = false;
@@ -274,6 +327,11 @@ impl Window {
                 }
             }
             Command::Stop => {
+                #[cfg(prism_lesson)]
+                {
+                    self.interrupted = true;
+                    self.clinic.interrupt();
+                }
                 self.running = false;
                 self.message = Note::Stopped;
                 for lane in &mut self.pair {
@@ -282,7 +340,7 @@ impl Window {
             }
             Command::Step => {
                 if self.done() {
-                    self.reset();
+                    self.start();
                 }
                 self.running = false;
                 self.message = Note::Step;
@@ -291,6 +349,11 @@ impl Window {
             Command::Freeze => {
                 if self.tick() > 0 && !self.done() {
                     self.freeze = !self.freeze;
+                    #[cfg(prism_lesson)]
+                    if self.freeze {
+                        self.interrupted = true;
+                        self.clinic.interrupt();
+                    }
                     self.message = if self.freeze {
                         Note::Waiting
                     } else if self.running {
@@ -345,6 +408,14 @@ impl Window {
             }
         }
     }
+    #[cfg(prism_lesson)]
+    fn lesson_example(&mut self) {
+        self.cfg = clinic::example();
+        self.baseline = Mode::Pace;
+        self.reset();
+        self.pair[0].controller.policy = Policy::Coast;
+        self.clinic.begin();
+    }
     fn pane(p: &mut Canvas, t: &Trial, x: i32, color: u32, label: &str, elapsed: u16) {
         p.rect(x, 143, 609, 470, PANEL, 16);
         p.text(x + 18, 172, 394, 23, true, color, 0, label);
@@ -387,7 +458,10 @@ impl Window {
         if t.controller.policy != Policy::Original {
             let filter = &t.controller.lateral;
             if filter.proposals != 0 {
-                let info = format!("Снято A/D    {} из {}", filter.vetoes, filter.proposals);
+                let count = filter.vetoes;
+                #[cfg(prism_lesson)]
+                let count = count + t.controller.skipped;
+                let info = format!("Снято A/D    {} из {}", count, filter.proposals);
                 p.rect(x + 365, 210, 214, 31, DARK, 9);
                 p.text(x + 365, 225, 214, 17, true, color, CENTER, &info);
             }
@@ -477,10 +551,27 @@ impl Window {
     }
     fn render(&mut self) {
         let tick = self.tick();
+        #[cfg(prism_lesson)]
+        let offer = self.can_offer();
         let left = first(self.baseline);
+        #[cfg(prism_lesson)]
+        let left = if self.clinic.active() {
+            "01   Без урока"
+        } else {
+            left
+        };
+        let right = second().to_string();
+        #[cfg(prism_lesson)]
+        let right = if self.clinic.active() {
+            self.clinic.title()
+        } else {
+            right
+        };
         let p = &mut self.paint;
         p.rect(0, 0, W, H, DARK, 0);
-        let heading = if cfg!(prism_coast) {
+        let heading = if cfg!(prism_lesson) {
+            "Ши́ро    /    Призма  1.2"
+        } else if cfg!(prism_coast) {
             "Ши́ро    /    Призма  1.1"
         } else {
             "Ши́ро    /    Призма"
@@ -510,10 +601,16 @@ impl Window {
             ),
         );
         Self::pane(p, &self.pair[0], 22, AMBER, left, tick);
-        Self::pane(p, &self.pair[1], 649, MINT, second(), tick);
+        Self::pane(p, &self.pair[1], 649, MINT, &right, tick);
         for (x, y, w, h, cmd, label) in all_buttons() {
             let selected = matches!(cmd,Command::Rate(v) if v==self.cfg.rate);
             let hovered = self.over == Some(cmd);
+            #[cfg(prism_lesson)]
+            let selected = selected
+                || (cmd == Command::Lesson
+                    && !self.clinic.active()
+                    && self.pair.iter().all(|t| t.stopped)
+                    && Clinic::can_learn(&self.pair[1]));
             let (bg, fg) = if cmd == Command::Start {
                 (MINT, DARK)
             } else if selected {
@@ -526,7 +623,19 @@ impl Window {
                 (LITE, if cmd == Command::Stop { CORAL } else { WHITE })
             };
             let caption = match cmd {
+                #[cfg(prism_lesson)]
+                Command::Lesson if self.clinic.active() => "F5   Сбросить урок",
+                #[cfg(prism_lesson)]
+                Command::Lesson if offer => "F5   Разобрать промах",
+                #[cfg(prism_lesson)]
+                Command::Lesson if tick != 0 && !self.pair.iter().all(|t| t.stopped) => {
+                    "Урок после финиша"
+                }
                 Command::Start if self.running => "Пауза",
+                #[cfg(prism_lesson)]
+                Command::Start if self.clinic.active() && self.pair.iter().all(|t| t.stopped) => {
+                    self.clinic.next_label()
+                }
                 Command::Start if self.pair.iter().all(|t| t.stopped) => "Повторить",
                 Command::Start if tick != 0 => "Продолжить",
                 Command::StartType => {
@@ -568,7 +677,36 @@ impl Window {
             Note::Fault=>"Управление отключено. Возврат картинки не запускает управление заново. Пробел начинает новый проезд.",
             Note::Overload=>"Большая задержка. Показ на паузе, догоняющих команд нет. Нажмите пробел для продолжения.",
         };
+        #[cfg(not(prism_lesson))]
         p.text(22, 784, 1236, 19, false, MUTED, CENTER, subtitle);
+        #[cfg(prism_lesson)]
+        {
+            let text = if self.clinic.active()
+                && !matches!(
+                    self.message,
+                    Note::Overload | Note::Stopped | Note::Waiting | Note::Pause
+                ) {
+                self.clinic.note()
+            } else if matches!(self.message, Note::Ready) {
+                "Пробел — старт. Enter — шаг. F2–F4 — примеры. F5 — тренировка после проигрыша."
+                    .to_string()
+            } else if offer {
+                "Справа вышло время. Нажмите F5, чтобы испытать поправку по этой попытке."
+                    .to_string()
+            } else {
+                subtitle.to_string()
+            };
+            p.text(
+                22,
+                786,
+                974,
+                17,
+                false,
+                if self.clinic.active() { BLUE } else { MUTED },
+                CENTER,
+                &text,
+            );
+        }
     }
     fn audit(&mut self, stage: usize) -> io::Result<bool> {
         use std::path::Path;
@@ -751,7 +889,9 @@ impl Window {
             5 | 8 if self.probe.is_none() => {
                 self.running = false;
                 self.pressed = None;
-                self.message = Note::Pause;
+                if !self.done() {
+                    self.message = Note::Pause;
+                }
             }
             _ => return None,
         }
@@ -810,7 +950,27 @@ fn movie() -> io::Result<()> {
     }
     frames.flush()
 }
+#[cfg(prism_lesson)]
+#[path = "clinic_probe.rs"]
+mod clinic_probe;
 pub fn run() -> io::Result<()> {
+    #[cfg(prism_lesson)]
+    if std::env::args_os().len() == 2
+        && std::env::args_os()
+            .nth(1)
+            .is_some_and(|arg| arg == "--lesson-test")
+    {
+        return clinic_probe::replay(None);
+    }
+    #[cfg(all(prism_lesson, prism_movie))]
+    if std::env::args_os()
+        .nth(1)
+        .is_some_and(|arg| arg == "--lesson-movie")
+    {
+        let mut out = std::io::BufWriter::new(std::io::stdout().lock());
+        return clinic_probe::replay(Some(&mut out));
+    }
+
     #[cfg(prism_movie)]
     if std::env::args().nth(1).as_deref() == Some("--movie") {
         return movie();
