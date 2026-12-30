@@ -12,7 +12,6 @@ from pathlib import Path
 
 import numpy as np
 
-from bench.letter_trace import Capture
 from bench.race_speech import speaker, synth
 from bench.windows_help_fit import (
     BASE,
@@ -104,6 +103,8 @@ def phrases(split):
 
 class Stream:
     def __init__(self, graph):
+        from bench.letter_trace import Capture
+
         net = Listener(BASE, 1, with_events=False)
         if graph:
             net.asr = session(graph, 1)
