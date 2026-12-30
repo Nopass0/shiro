@@ -1,4 +1,4 @@
-"""Counterfactual gain timing at several microphone-worker stalls, B-aware.
+"""Counterfactual gain timing at several microphone-worker queue depths.
 
 One unit is a 32 ms frame. The input of an additional native classifier
 never includes the Python VAD, an estimated stall or the desired outcome.

@@ -1,4 +1,4 @@
-"""Learn a reversible early dip, using only features available in the Rust callback."""
+"""Learn a reversible early dip, using microphone and speaker frames in the Rust transport worker."""
 
 from __future__ import annotations
 import argparse
