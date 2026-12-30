@@ -177,8 +177,7 @@ thread_local! {
 
 #[cfg(test)]
 thread_local! {
-    // Only varies the property transport. All validations stay enabled.
-    static CACHE_ONLY: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
+    static SINGLE_FIELD: std::cell::Cell<bool> = const { std::cell::Cell::new(true) };
     static TIMINGS: std::cell::RefCell<Option<Profile>> = const {std::cell::RefCell::new(None)};
 }
 #[cfg(test)]
@@ -206,8 +205,8 @@ fn tick(_id: &'static str) {
     });
 }
 #[cfg(test)]
-pub(crate) fn compare_tree_calls(cache_only: bool) {
-    CACHE_ONLY.with(|v| v.set(cache_only));
+pub(crate) fn compare_tree_calls(narrow: bool) {
+    SINGLE_FIELD.with(|v| v.set(narrow));
 }
 
 pub(crate) struct Observer {
@@ -260,10 +259,6 @@ unsafe fn tree(s: &mut Snapshot, halt: &Halt) -> windows::core::Result<()> {
         UIA_HasKeyboardFocusPropertyId,
     ] {
         request.AddProperty(id)?;
-    }
-    #[cfg(test)]
-    if CACHE_ONLY.with(|v| v.get()) {
-        request.SetAutomationElementMode(AutomationElementMode_None)?;
     }
     let cond = u.CreateTrueCondition()?;
     tick("tree.request");

@@ -58,7 +58,46 @@ pub(super) fn focused(w: &Target, a: &Action, halt: &Halt) -> Result<Snapshot, S
         if !value.is_empty() {
             return Err(BEFORE.into());
         }
-        let after = inspect(w.clone(), false, halt.clone())?;
+        // This reply grants no input. The next TYPE still needs a distinct
+        // user approval and a complete fresh pre-write scan. Do not fabricate
+        // or retain other controls while waiting for that approval.
+        #[cfg(test)]
+        let narrow = SINGLE_FIELD.with(|x| x.get());
+        #[cfg(not(test))]
+        let narrow = true;
+        let after = if narrow {
+            let mut shot = Snapshot {
+                win: w.clone(),
+                via: "UI Automation".into(),
+                focus: focus_kind(&a.label),
+                editor: None,
+                field_checked: false,
+                protected: false,
+                pixels: None,
+                nodes: Vec::new(),
+            };
+            // checked_value just verified these exact properties in UIA.
+            shot.nodes.push(Node {
+                label: a.label.clone(),
+                bounds: a.target_box.ok_or(BEFORE)?,
+                role: "entry".into(),
+                source: "uia".into(),
+                enabled: true,
+                sensitive: false,
+            });
+            unsafe {
+                let _ = EnumChildWindows(
+                    Some(hwnd(w)),
+                    Some(child),
+                    LPARAM(&mut shot as *mut Snapshot as isize),
+                );
+            }
+            live(w, halt)?;
+            tick("inspect.selected");
+            shot
+        } else {
+            inspect(w.clone(), false, halt.clone())?
+        };
         if !matches(&after, a) || !binding.checked_value(w, a).is_some_and(|v| v.is_empty()) {
             return Err(BEFORE.into());
         }

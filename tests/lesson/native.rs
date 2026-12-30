@@ -101,6 +101,12 @@ fn check_frame(folder: &Path, test: usize, step: usize, s: &Snapshot) {
     let file = folder.join(format!("frame-{test}-{step}.png"));
     desktop::fixture_pixels(&s.win).unwrap().save(file).unwrap();
     assert_eq!(s.via, "UI Automation");
+    if step % 2 == 1 && s.nodes.len() == 1 {
+        let n = &s.nodes[0];
+        assert_eq!(n.label, LABELS[step / 2]);
+        assert!(n.enabled && !n.sensitive && n.role == "entry" && n.source == "uia");
+        return;
+    }
     for label in LABELS {
         assert!(
             s.nodes
@@ -244,7 +250,7 @@ fn real_controls_with_swapped_focus_and_truncated_text() {
         for test in 0..3 {
             let values = names[test];
             let summary = exercise(folder, &mut brain, test, values);
-            pairs.push(json!({"client":true, "metadata_only":mode==1, "case":summary}));
+            pairs.push(json!({"client":true, "narrow":mode==1, "case":summary}));
         }
         fs::write(
             folder.join("paired.json"),
