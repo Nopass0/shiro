@@ -1,0 +1,101 @@
+{
+  "development_only": true,
+  "selected_after_listening": true,
+  "items": 20,
+  "asr": "b7e843dee0e656374e778171f9eaf0fbf2cc40c3226da45b903f81d5f17d4c59",
+  "source": "44069a7bec1383d13f0e3549b41d104f5b9a0f48f3d1a4f0a5e70b922e5196a5",
+  "median_cpu_ms": "readout_ms",
+  "scores": {
+    "clock_only": {
+      "words": 157,
+      "errors": 15,
+      "errors_220": 10,
+      "last": 3,
+      "clicks": 0,
+      "timbre": 0.612725,
+      "within": 0.659739,
+      "hnr_db": 11.5496,
+      "duration": 3779.733333,
+      "readout_ms": 0.015728,
+      "pcm_sequence": "9d25a7adff1c5255d898d82368cee11dfd1acb0d8aa377b2bf348e23ed8cc823"
+    },
+    "reference": {
+      "words": 157,
+      "errors": 15,
+      "errors_220": 10,
+      "last": 2,
+      "clicks": 0,
+      "timbre": 0.597305,
+      "within": 0.662658,
+      "hnr_db": 11.66255,
+      "duration": 3779.733333,
+      "readout_ms": 6.730771,
+      "pcm_sequence": "d8058b40482a975192999eb4ca723c409ba87ed90557d702a07f9b5c8ab49b50"
+    },
+    "mixture": {
+      "words": 157,
+      "errors": 18,
+      "errors_220": 10,
+      "last": 2,
+      "clicks": 0,
+      "timbre": 0.598305,
+      "within": 0.664126,
+      "hnr_db": 11.6337,
+      "duration": 3779.733333,
+      "readout_ms": 22.80271,
+      "pcm_sequence": "02bae6b915a61563b1b84e722fcbc5ae1aa5910258c8edb0505354d6f51420b9"
+    },
+    "context0-24": {
+      "words": 157,
+      "errors": 21,
+      "errors_220": 18,
+      "last": 15,
+      "clicks": 0,
+      "timbre": 0.59971,
+      "within": 0.65706,
+      "hnr_db": 11.7116,
+      "duration": 3779.733333,
+      "readout_ms": 0.528143,
+      "pcm_sequence": "ab9a1e6f418dc8dc782da9056abb6bd09025a0d8b1cddb7d8d724f823887f1b9"
+    },
+    "context3-24": {
+      "words": 157,
+      "errors": 21,
+      "errors_220": 17,
+      "last": 16,
+      "clicks": 0,
+      "timbre": 0.60038,
+      "within": 0.66511,
+      "hnr_db": 11.70575,
+      "duration": 3779.733333,
+      "readout_ms": 0.473266,
+      "pcm_sequence": "2b212a087ed0350d0c59213c45767e54c6d5a9d02c0a64ba13155c835b3c0f4d"
+    },
+    "context0-48": {
+      "words": 157,
+      "errors": 18,
+      "errors_220": 13,
+      "last": 6,
+      "clicks": 0,
+      "timbre": 0.600715,
+      "within": 0.667885,
+      "hnr_db": 11.74125,
+      "duration": 3779.733333,
+      "readout_ms": 0.446411,
+      "pcm_sequence": "97e8dd06cce4bac9487ade36aea89d662e3e23f4e6fa1887a74693c27b3ee25c"
+    },
+    "context3-48": {
+      "words": 157,
+      "errors": 16,
+      "errors_220": 12,
+      "last": 7,
+      "clicks": 0,
+      "timbre": 0.599545,
+      "within": 0.671435,
+      "hnr_db": 11.7421,
+      "duration": 3779.733333,
+      "readout_ms": 0.530987,
+      "pcm_sequence": "f2f8af40187e27888e94cd69b549a4fcd9919b7621e7a81a9274a0b983f004bd"
+    }
+  }
+}
