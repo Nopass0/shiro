@@ -270,3 +270,39 @@ def test_only_cleanup_repeats_after_a_locked_profile(
     else:
         assert blocked < attempts
     assert work == [tmp_path] and profile.calls == attempts
+
+
+@pytest.mark.parametrize("different", [True, False])
+def test_reopen_unrelated_letter_verifies_numeric_agreement_and_no_source(different):
+    data = packet(
+        columns=(1, 2),
+        csv="Регион;Пошлина;Налог\nГоры;0,52;-15,51\nНизина;17,9;14,45\nИтого;18,42;1,06\n",
+        diff=different,
+    )
+    built = compose(data)
+    pair = {"summary": data["audit"], "report": built["body"]}
+    see = process(json.dumps(pair).encode())
+    assert (
+        see["rows"] == built["rows"]
+        and see["count"] == 2
+        and see["different"] == different
+    )
+    assert see["rows"][-1] == ["Налог", "1,06", "−1,06", "−2,12"]
+    for kind, value in pair.items():
+        damaged = {**pair, kind: encode(b64decode(value) + b"private")}
+        assert process(json.dumps(damaged).encode()) == {"ok": False}
+    for new in (
+        {"report": compose(packet())["body"]},
+        {"summary": data["book"]},
+        {"extra": True},
+    ):
+        assert process(json.dumps({**pair, **new}).encode()) == {"ok": False}
+    sheet = read_book(b64decode(data["audit"]))
+    for index, val in [(2, None), (3, Decimal("-1.05")), (4, Decimal("0.00")), (5, 3)]:
+        last = sheet["Сверка"][-1]
+        orig = last[index]
+        last[index] = val
+        assert process(
+            json.dumps({**pair, "summary": encode(workbook(sheet))}).encode()
+        ) == {"ok": False}
+        last[index] = orig

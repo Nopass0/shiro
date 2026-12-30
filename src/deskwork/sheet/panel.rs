@@ -301,14 +301,25 @@ impl Sheet {
             if self.folder.receipt.is_some() && !statement && !self.saved.as_ref().is_some_and(|report|report.preview) {
                 folder_action=self.folder.actions(ui,&mut self.status);
                 if self.folder.confirm || self.folder.moved || folder_action.is_some()
-                    || self.saved.is_none() && self.written.is_none(){return;}
+                    || self.saved.is_none() && self.written.is_none() && self.outbox.is_none(){return;}
+            }
+            if let Some(view)=self.outbox.as_ref(){
+                view.ui(ui);
+                return;
             }
             if let Some((path,mail))=self.written.as_ref(){
                 card(TURQ,15).show(ui,|ui|{
                     ui.set_min_width(ui.available_width());
                     ui.label(title("Книга и черновик проверены",17.,MINT));
                     ui.label(text(draft::shown(path,self.training_only),14.,INK));
-                    if self.folder.receipt.as_ref().is_some_and(|r|r.has_statement()) {
+                    if self.folder.receipt.as_ref().is_some_and(|r|r.includes_word()) {
+                        ui.label(text("В письме «Sverka.xlsx» и «Otchet.docx». Для повторной проверки перетащи EML сюда.",14.,MINT));
+                        if let Some(group)=self.folder.receipt.as_ref(){
+                            if !self.training_only && key(ui,"Сверить оба вложения",false){
+                                folder_action=Some(Action::Reopen(group.clone()));
+                            }
+                        }
+                    } else if self.folder.receipt.as_ref().is_some_and(|r|r.has_statement()) {
                         ui.label(text("Отчёт Word сохранён рядом. В письмо он не вложен.",14.,MINT));
                     }
                     ui.label(text(draft::shown(mail,self.training_only),14.,INK));

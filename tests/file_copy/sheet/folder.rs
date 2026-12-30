@@ -43,7 +43,7 @@ impl Fixture {
             body: "Расхождение".into(),
         };
         let (path, receipt) = book
-            .save_with_undo(&letter, b"PK\x03\x04audit", false, &h, &h)
+            .save_with_undo(&letter, b"PK\x03\x04audit", false, None, &h, &h)
             .unwrap();
         (receipt.unwrap(), path)
     }
@@ -229,7 +229,7 @@ fn folder_statement_and_draft_use_one_checked_receipt() {
         body: "Итоги".into(),
     };
     let (eml, receipt) = book
-        .save_with_undo(&letter, b"PK\x03\x04audit", false, &h, &h)
+        .save_with_undo(&letter, b"PK\x03\x04audit", false, None, &h, &h)
         .unwrap();
     let receipt = receipt.unwrap();
     assert!(receipt.has_statement() && receipt.has_draft());
@@ -285,7 +285,7 @@ fn folder_statement_refuses_stale_changed_or_cancelled_input() {
         body: "Отчёт".into(),
     };
     assert!(book
-        .save_with_undo(&letter, b"PK\x03\x04audit", false, &h, &h)
+        .save_with_undo(&letter, b"PK\x03\x04audit", false, None, &h, &h)
         .is_err());
     assert!(!book.destination().unwrap().exists());
 }
@@ -299,4 +299,71 @@ fn folder_statement_needs_a_batch_chosen_in_this_session() {
     assert!(book.read_result(&h, &h).is_err());
     assert!(book.save_statement(b"PK\x03\x04docx", &h, &h).is_err());
     assert!(!book.path().with_file_name(STATEMENT).exists());
+}
+
+#[test]
+fn worksheet_letter_accepts_only_saved_summary_pair_and_never_source() {
+    let dir = Fixture::new();
+    let mut book = dir.save();
+    let h = Halt::default();
+    let word = b"PK\x03\x04docx";
+    let short = b"PK\x03\x04summary";
+    let letter = Letter {
+        subject: "Сводка".into(),
+        body: "Готово".into(),
+    };
+    let expected = book.destination().unwrap().to_owned();
+    assert!(book
+        .save_with_undo(&letter, short, false, Some(word), &h, &h)
+        .is_err());
+    book.save_statement(word, &h, &h).unwrap();
+    assert!(book
+        .save_with_undo(&letter, short, true, Some(word), &h, &h)
+        .is_err());
+    assert!(book
+        .save_with_undo(&letter, short, false, Some(b"PK\x03\x04other"), &h, &h)
+        .is_err());
+    assert!(!expected.exists());
+    let (path, receipt) = book
+        .save_with_undo(&letter, short, false, Some(word), &h, &h)
+        .unwrap();
+    let group = receipt.unwrap();
+    assert!(group.includes_word());
+    let (note, a, b) = Letter::pair(&group.read_pair(&h, &h).unwrap()).unwrap();
+    assert!(note == letter && a == short && b == word);
+    assert_eq!(path, expected);
+    let moved = group.toggle(&h, &h).unwrap();
+    assert!(!path.exists() && moved.read_pair(&h, &h).is_err());
+    let back = moved.toggle(&h, &h).unwrap();
+    assert_eq!(back.read_pair(&h, &h).unwrap(), fs::read(&path).unwrap());
+    fs::write(path.with_file_name(STATEMENT), b"PK\x03\x04changed").unwrap();
+    assert!(back.read_pair(&h, &h).is_err());
+    assert!(back.toggle(&h, &h).is_err());
+    assert_eq!(fs::read(dir.source()).unwrap(), TEXT.as_bytes());
+}
+
+#[test]
+fn worksheet_letter_rejects_modified_sources_before_pair() {
+    for k in 0..3 {
+        let dir = Fixture::new();
+        let mut book = dir.save();
+        let h = Halt::default();
+        let word = b"PK\x03\x04docx";
+        let note = Letter {
+            subject: "Данные".into(),
+            body: "Проверь".into(),
+        };
+        book.save_statement(word, &h, &h).unwrap();
+        let dest = book.destination().unwrap().to_owned();
+        let path = match k {
+            0 => dir.source(),
+            1 => book.path(),
+            _ => book.path().with_file_name(STATEMENT),
+        };
+        fs::write(path, b"PK\x03\x04changed").unwrap();
+        assert!(book
+            .save_with_undo(&note, b"PK\x03\x04summary", false, Some(word), &h, &h)
+            .is_err());
+        assert!(!dest.exists());
+    }
 }

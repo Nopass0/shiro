@@ -25,6 +25,8 @@ mod folder_cases;
 mod goals;
 #[path = "mail/matched.rs"]
 mod matched;
+#[path = "mail/outbox.rs"]
+mod outbox;
 #[path = "mail/paint.rs"]
 mod paint;
 #[path = "mail/paired.rs"]

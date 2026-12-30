@@ -15,7 +15,7 @@ import zlib
 from decimal import Decimal
 from xml.etree.ElementTree import ParseError
 
-from shira.deskwork.office import document, read_book, read_document
+from shira.deskwork.office import document, read_book, read_document, workbook
 
 from .totals import (
     LABELS,
@@ -179,10 +179,83 @@ def compose(packet):
     }
 
 
+def reopen(packet):
+    """Сверка двух вложений клиента без доступа к исходным строкам.
+
+    Здесь можно проверить совпадение сводок и арифметику разницы.
+    Для пересчёта итогов требуется отдельное открытие исходной таблицы.
+    """
+    require(set(packet) == {"summary", "report"})
+    data = decoded(packet["summary"], MAX_AUDIT)
+    note = decoded(packet["report"], MAX_DOC)
+    book = read_book(data)
+    require(list(book) == ["Сверка"])
+    tab = book["Сверка"]
+    require(2 <= len(tab) <= MAX_COLS + 1 and tab[0] == HEAD)
+    header, tables = read_document(note)
+    require(
+        len(header) == 4
+        and header[0] == TITLE
+        and header[3] in CAPTIONS
+        and len(tables) == 1
+    )
+    changed = CAPTIONS.index(header[3]) == 1
+    rows = []
+    names = set()
+    count = tab[1][-1]
+    require(type(count) is int and 1 <= count <= MAX_ROWS)
+    for row in tab[1:]:
+        name, state, before, total, gap, n = row
+        require(
+            valid_name(name)
+            and key(name) not in names
+            and type(n) is int
+            and n == count
+            and type(total) is Decimal
+        )
+        names.add(key(name))
+        current = integer(total)
+        if before is None:
+            require(
+                gap is None and state in ("Посчитано", "Нет итога", "Итог не число")
+            )
+            old, delta = None, None
+        else:
+            require(type(before) is Decimal and type(gap) is Decimal)
+            old = integer(before)
+            delta = current - old
+            require(
+                integer(gap) == delta
+                and state == ("Расхождение" if delta else "Совпало")
+            )
+        require(not changed or delta not in (None, 0))
+        rows.append([name, money(old) or "—", money(current), money(delta) or "—"])
+    lines = sentences(rows, count)
+    grid = [FIELDS, *rows]
+    # Побайтовая пересборка исключает лишние записи ZIP, скрытые строки и
+    # метаданные. После смены формата старый файл потребует ручной сверки.
+    require(
+        header[1:3] == lines
+        and tables == [grid]
+        and workbook(book) == data
+        and document(TITLE, lines, [(header[3], grid)], ledger=True) == note
+    )
+    return {
+        "summary": hashlib.sha256(data).hexdigest(),
+        "report": hashlib.sha256(note).hexdigest(),
+        "different": changed,
+        "count": count,
+        "rows": rows,
+    }
+
+
 def process(raw):
     try:
         require(0 < len(raw) <= MAX_COMMAND)
-        return compose(json.loads(raw))
+        packet = json.loads(raw)
+        if type(packet) is dict and "summary" in packet:
+            return reopen(packet)
+        return compose(packet)
     except (
         TypeError,
         ValueError,
@@ -192,6 +265,7 @@ def process(raw):
         ParseError,
         EOFError,
         OverflowError,
+        RecursionError,
         zlib.error,
     ):
         # Текст исключения может содержать название столбца из пользовательской книги.
@@ -199,5 +273,8 @@ def process(raw):
 
 
 if __name__ == "__main__":
+    from .envelope import local_only
+
+    sys.addaudithook(local_only)
     reply = process(sys.stdin.buffer.readline(MAX_COMMAND + 1))
     sys.stdout.buffer.write(json.dumps(reply, ensure_ascii=False).encode("utf8"))

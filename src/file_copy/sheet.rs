@@ -22,6 +22,9 @@ pub(crate) struct Published {
 }
 
 impl Published {
+    pub(crate) fn digest(&self) -> String {
+        local::sha256_hex(self.book.digest)
+    }
     pub(crate) fn undo(&self) -> Option<Undo> {
         self.undo.clone()
     }
@@ -97,13 +100,16 @@ impl Published {
         stop: &Halt,
         global: &Halt,
     ) -> Result<PathBuf, String> {
-        Ok(self.save_with_undo(letter, audit, details, stop, global)?.0)
+        Ok(self
+            .save_with_undo(letter, audit, details, None, stop, global)?
+            .0)
     }
     pub(crate) fn save_with_undo(
         &self,
         letter: &Letter,
         audit: &[u8],
         details: bool,
+        statement: Option<&[u8]>,
         stop: &Halt,
         global: &Halt,
     ) -> Result<(PathBuf, Option<Undo>), String> {
@@ -134,12 +140,44 @@ impl Published {
         }
         let name = Self::filename(details);
         let attachment = if details { bytes.as_slice() } else { audit };
-        let data = letter.encode(name, attachment)?;
+        // Разрешён только проверенный в текущем сеансе DOCX. Сводка
+        // исключает исходные строки даже при ошибке состояния интерфейса.
+        let mut report = None;
+        let data = if let Some(expected) = statement {
+            if details
+                || peer.is_some()
+                || self.original.batch.is_none()
+                || !self.undo.as_ref().is_some_and(|u| u.has_statement())
+            {
+                return Err(DRAFT_ERROR.into());
+            }
+            let doc = path.with_file_name(STATEMENT);
+            let (file, st, local) = snapshot(&doc, stop, AUDIT_LIMIT as u64)?;
+            if local != expected || [stamp.file_id, book_stamp.file_id].contains(&st.file_id) {
+                return Err(CHANGED.into());
+            }
+            report = Some(Peer {
+                _dirs: vec![],
+                file,
+                path: doc,
+                stamp: st,
+            });
+            letter.encode_pair(audit, &local)?
+        } else {
+            letter.encode(name, attachment)?
+        };
         if !attachment.starts_with(b"PK\x03\x04") || data.len() > DRAFT_LIMIT {
             return Err(DRAFT_ERROR.into());
         }
         let verify = |raw: &[u8]| {
-            if Letter::verify(raw, name, attachment).is_ok_and(|value| &value == letter) {
+            let checked = if let Some(word) = statement {
+                Letter::pair(raw).is_ok_and(|(content, tab, doc)| {
+                    &content == letter && tab == audit && doc == word
+                })
+            } else {
+                Letter::verify(raw, name, attachment).is_ok_and(|value| &value == letter)
+            };
+            if checked {
                 Ok(())
             } else {
                 Err(String::from(DRAFT_ERROR))
@@ -165,11 +203,15 @@ impl Published {
             if observed != data
                 || [stamp.file_id, book_stamp.file_id].contains(&id)
                 || peer.as_ref().is_some_and(|p| p.stamp.file_id == id)
+                || report.as_ref().is_some_and(|p| p.stamp.file_id == id)
             {
                 return Err(DRAFT_ERROR.into());
             }
             verify(&observed)?;
             if let Some(guard) = peer.as_mut() {
+                guard.verify(stop)?;
+            }
+            if let Some(guard) = report.as_mut() {
                 guard.verify(stop)?;
             }
             if stream(&mut original, None, stop)? != stamp
@@ -186,7 +228,7 @@ impl Published {
         let undo = self
             .undo
             .as_ref()
-            .map(|item| item.with_letter(&_guard, destination, &written, stop))
+            .map(|item| item.with_letter(&_guard, destination, &written, statement.is_some(), stop))
             .transpose()?;
         Ok((destination.to_owned(), undo))
     }

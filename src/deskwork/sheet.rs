@@ -22,6 +22,7 @@ mod compare;
 mod draft;
 mod folder;
 mod lesson;
+mod outbox;
 mod panel;
 mod spoken;
 mod statement;
@@ -251,6 +252,7 @@ enum Action {
     Recheck(Snapshot, usize),
     Save(Check),
     Draft(Report),
+    Reopen(Undo),
     Statement(Report, statement::Step),
 }
 enum Outcome {
@@ -263,6 +265,7 @@ enum Outcome {
     Saved(Report),
     Reviewed(Report, Result<(), String>),
     Written(PathBuf, PathBuf),
+    Pair(outbox::View, Option<Undo>),
 }
 
 enum Engine {
@@ -418,6 +421,14 @@ fn perform(
             (source, raw, 0, vec![], None)
         }
         Action::Toggle(receipt) => return Ok(Outcome::Renamed(receipt.toggle(stop, global)?)),
+        Action::Reopen(receipt) => {
+            let raw = receipt.read_pair(stop, global)?;
+            let letter = outbox::inspect(root, &raw, stop, global)?;
+            if receipt.read_pair(stop, global)? != raw {
+                return Err(STALE.into());
+            }
+            return Ok(Outcome::Pair(letter, Some(receipt)));
+        }
         Action::Statement(mut report, step) => {
             let checked = statement::advance(root, &mut report, step, stop, global);
             return Ok(Outcome::Reviewed(report, checked));
@@ -471,6 +482,12 @@ fn perform(
             )
         }
     };
+    if !training && source.kind() == "eml" && prior.is_none() && Letter::is_pair(&bytes) {
+        let preview = outbox::inspect(root, &bytes, stop, global)?;
+        source.read(stop)?;
+        global.check()?;
+        return Ok(Outcome::Pair(preview, None));
+    }
     let input = serde_json::to_vec(&json!({
         "kind":source.kind(),"encoding":if csv.legacy {"cp1251"} else {"auto"},
         "separator": csv.separator.wire(), "audit": !selected.is_empty(),"differences":only_differences,
@@ -587,6 +604,7 @@ pub(super) struct Sheet {
     saved: Option<Report>,
     editor_ctx: Option<Context>,
     written: Option<(PathBuf, PathBuf)>,
+    outbox: Option<outbox::View>,
     status: String,
     next: Option<PathBuf>,
 }
@@ -606,6 +624,7 @@ impl Sheet {
         self.receiving = self.transfer.is_some();
     }
     fn clear_editors(&mut self) {
+        self.outbox = None;
         self.vision.clear();
         self.lesson = lesson::Panel::default();
         if let Some(ctx) = self.editor_ctx.take() {
@@ -823,6 +842,12 @@ impl Sheet {
                         self.spoken.next = Some(spoken::Cue::Draft);
                         self.written = Some((book, message));
                         self.folder.receipt = Some(receipt);
+                    }
+                    Ok(Ok(Outcome::Pair(view, receipt))) => {
+                        self.forget_transfer();
+                        self.folder.clear();
+                        self.folder.receipt = receipt;
+                        self.outbox = Some(view);
                     }
                     Ok(Ok(Outcome::Ready(plan))) => {
                         if plan.view.document.is_some() {

@@ -1,0 +1,365 @@
+"""Новый CSV в каждом прогоне. Независимая сверка обеих сводок и черновика."""
+
+from __future__ import annotations
+
+import argparse
+import base64
+import csv
+import json
+import random
+from decimal import Decimal
+from email import policy
+from email.parser import BytesParser
+from pathlib import Path
+
+from integrations.office.statement import compose, reopen
+from integrations.office.totals import inspect
+from shira.deskwork.office import read_book, read_document
+
+from .office_proof.client import BOOK, GROUP, NAME, RESULT, require
+from .office_receipt.bundle import digest, read
+from .office_receipt.client import DRAFT
+
+FILE = "Декабрь.csv"
+BAD = "Изменено.eml"
+MARKER = b"shiro-outbox-v1"
+TITLES = ("Аренда, ₽", "Доставка, ₽", "Услуги, ₽")
+XLSX = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+DOCX = "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+
+
+def amount(value):
+    return (
+        ("-" if value < 0 else "") + str(abs(value) // 100) + f",{abs(value) % 100:02}"
+    )
+
+
+def data(seed, change=0):
+    rng = random.Random(seed)
+    order = [0, 1, 2]
+    rng.shuffle(order)
+    sums = [
+        rng.randint(86500, 98950) + change,
+        rng.randint(25000, 49800),
+        rng.randint(60500, 74000),
+    ]
+    prior = [sums[0] - 51 - change, sums[1], sums[2] + 32]
+    rows = [["Отдел"] + [TITLES[k] for k in order]]
+    seen = [0] * 3
+    n = rng.randrange(9, 19)
+    for j in range(n):
+        numbers = (
+            [rng.randrange(-1700, 9200) for _ in order]
+            if j < n - 1
+            else [a - b for a, b in zip(sums, seen)]
+        )
+        seen = [v + w for v, w in zip(seen, numbers)]
+        rows.append([f"Группа Д-{j + 1:02d}"] + [amount(numbers[k]) for k in order])
+    rows.append(["Итого"] + [amount(prior[k]) for k in order])
+    return ("\r\n".join(";".join(row) for row in rows) + "\r\n").encode()
+
+
+def totals(raw):
+    lines = list(csv.reader(raw.decode("utf8").splitlines(), delimiter=";"))
+
+    def dec(v):
+        return Decimal(v.replace(",", "."))
+
+    actual = {}
+    for i, name in enumerate(lines[0][1:], 1):
+        before = dec(lines[-1][i])
+        total = sum(dec(row[i]) for row in lines[1:-1])
+        actual[i] = [name, before, total, total - before]
+    keep = sorted(sorted(actual, key=lambda n: -actual[n][2])[:2])
+    return keep, [actual[k] for k in keep], len(lines) - 2
+
+
+def generate(raw):
+    columns, _, count = totals(raw)
+    answer = inspect(
+        {
+            "kind": "csv",
+            "sheet": 0,
+            "encoding": "auto",
+            "separator": ";",
+            "data": base64.b64encode(raw).decode("ascii"),
+            "selected": columns,
+            "audit": True,
+        }
+    )
+    check = compose(
+        {
+            "book": answer["output"],
+            "audit": answer["audit"],
+            "count": count,
+            "different": False,
+        }
+    )
+    return answer["audit"], check["body"]
+
+
+def invalid(seed):
+    xlsx, _ = generate(data(seed))
+    _, docx = generate(data(seed, 1))
+
+    def lines(s):
+        return "".join(s[i : i + 76] + "\r\n" for i in range(0, len(s), 76))
+
+    head = (
+        "X-Unsent: 1\r\nMIME-Version: 1.0\r\nSubject: =?UTF-8?B?"
+        + base64.b64encode("Замена".encode()).decode()
+        + "?=\r\n"
+    )
+    start = "--Shiro-Local-Pair-01"
+    wire = (
+        head + 'Content-Type: multipart/mixed; boundary="Shiro-Local-Pair-01"\r\n\r\n'
+    )
+    wire += (
+        start
+        + "\r\nContent-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n\r\n"
+    )
+    wire += lines(base64.b64encode("Пример замены".encode()).decode())
+    for label, kind, part in (("Sverka.xlsx", XLSX, xlsx), ("Otchet.docx", DOCX, docx)):
+        wire += f'{start}\r\nContent-Type: {kind}\r\nContent-Disposition: attachment; filename="{label}"\r\nContent-Transfer-Encoding: base64\r\n\r\n'
+        wire += lines(part)
+    return (wire + start + "--\r\n").encode("ascii")
+
+
+def prepare(folder, seed):
+    folder.mkdir(parents=True, exist_ok=False)
+    d = folder / GROUP
+    d.mkdir()
+    (d / FILE).write_bytes(data(seed))
+    (d / "Декабрь план.csv").write_bytes(data(seed + 1))
+    (d / "Ноябрь.csv").write_bytes(data(seed + 2))
+    (folder / BAD).write_bytes(invalid(seed))
+    (folder / "fixture").write_bytes(MARKER)
+    (folder / "seed.txt").write_text(str(seed), encoding="ascii")
+
+
+def proof(folder, seed):
+    d = folder / GROUP
+    out = d / RESULT
+    require({p.name for p in out.iterdir()} == {BOOK, NAME, DRAFT}, "Лишний выход")
+    require(not (d / "Отменено Shiro 01").exists(), "Папка не вернулась")
+    for i, file in enumerate((FILE, "Декабрь план.csv", "Ноябрь.csv")):
+        require(read(d / file) == data(seed + i), "Источник был изменён")
+    source = read(d / FILE)
+    ids, expected, n = totals(source)
+    task = read(out / BOOK)
+    word = read(out / NAME)
+    letter = read(out / DRAFT)
+    check = read_book(task)
+    sheet = check["Сверка"]
+    require(
+        len(check["Данные"]) == n + 2 and len(sheet) == 3, "Неверная длина ведомости"
+    )
+    for k, (row, (name, old, total, delta)) in enumerate(
+        zip(sheet[1:], expected, strict=True)
+    ):
+        require(
+            row == [name, "Расхождение", old, total, delta, n, 0, None]
+            and sum(line[ids[k]] for line in check["Данные"][1:-1]) == total,
+            "Неверный итог из CSV",
+        )
+    email = BytesParser(policy=policy.default).parsebytes(letter)
+    require(
+        sorted(email) == ["Content-Type", "MIME-Version", "Subject", "X-Unsent"]
+        and email["X-Unsent"] == "1"
+        and not any(p.defects for p in email.walk())
+        and len(list(email.walk())) == 4
+        and email.get_content_type() == "multipart/mixed",
+        "Получатель или неподтверждённая разметка",
+    )
+    plain = email.get_body(preferencelist=("plain",)).get_content()
+    require(
+        "Отдел" not in plain and "Декабрь" not in plain and "Группа Д-" not in plain,
+        "Обнаружены исходные сведения",
+    )
+    a, b = email.iter_attachments()
+    require(
+        a.get_content_type() == XLSX
+        and a.get_filename() == "Sverka.xlsx"
+        and b.get_content_type() == DOCX
+        and b.get_filename() == "Otchet.docx",
+        "Другое имя или MIME",
+    )
+    audit = a.get_payload(decode=True)
+    require(
+        read_book(audit) == {"Сверка": [row[:6] for row in sheet]}
+        and word == b.get_payload(decode=True),
+        "Исходные строки или неверная сводка",
+    )
+    viewed = reopen(
+        {
+            "summary": a.get_payload().replace("\r\n", ""),
+            "report": b.get_payload().replace("\r\n", ""),
+        }
+    )
+    require(
+        read_document(word)[1][0][1:] == viewed["rows"] and viewed["count"] == n,
+        "Документы не совпадают",
+    )
+    return {
+        "selected": ids,
+        "rows": n,
+        "totals": viewed["rows"],
+        "source": digest(source),
+        "workbook": digest(task),
+        "summary": digest(audit),
+        "document": digest(word),
+        "message": digest(letter),
+        "recipients": 0,
+    }
+
+
+def verify(folder, require_browser=False):
+    require(read(folder / "fixture") == MARKER, "Нет маркера")
+    seed = int(read(folder / "seed.txt"))
+    require(read(folder / BAD) == invalid(seed), "Изменена проверка подмены")
+    files = proof(folder, seed)
+    log = json.loads(read(folder / "route.json"))
+    steps = []
+    receipts = []
+    frames = drivers = scans = 0
+    last = 0
+    for idx, event in enumerate(log["events"]):
+        now, t, p = event["ms"], event["kind"], event["detail"]
+        require(last <= now < 210000, "Метки времени")
+        last = now
+        if t == "frame":
+            stage = p["stage"]
+            require(
+                stage.isascii()
+                and stage.isalpha()
+                and p["file"] == f"{idx:02}-{stage}.png",
+                "Имя кадра",
+            )
+            pic = read(folder / p["file"], 2 << 20)
+            require(
+                pic[:8] == b"\x89PNG\r\n\x1a\n"
+                and int.from_bytes(pic[16:20], "big") == 892
+                and int.from_bytes(pic[20:24], "big") == 832,
+                "Размер окна",
+            )
+            frames += 1
+            if stage == "scan":
+                require(p["capture"], "Нет визуального чтения")
+                scans += 1
+            elif stage not in ("review", "separator", "parsed"):
+                steps.append("view." + stage)
+        elif t == "driver":
+            require(0 < p["x"] < 892 and 0 < p["y"] < 832, "Щелчок за пределами окна")
+            if p["label"] not in ("Авто", "Точка с запятой"):
+                steps.append("click." + p["label"])
+            drivers += 1
+        elif t == "selected":
+            require(p == files["selected"] and scans >= 2, "Другое решение")
+            steps.append(t)
+        elif t == "proof":
+            require(
+                p["matched"] == 6
+                and p["unclear"] == p["different"] == 0
+                and 1 <= p["takes"] <= 2,
+                "Не подтверждены цифры",
+            )
+            receipts.append(p)
+            steps.append(t)
+        elif t == "browser":
+            require(
+                isinstance(p["version"], str)
+                and len(p["version"]) < 80
+                and read(folder / "browser.png", 4 << 20).startswith(b"\x89PNG"),
+                "Нет кадра браузера",
+            )
+            receipts.append(p)
+            steps.append(t)
+        elif t == "complete":
+            require(
+                p == {"sent": False, "reopened": True, "tamper_blocked": True},
+                "Итог проверки",
+            )
+            steps.append(t)
+        else:
+            require(t in ("drop", "scroll"), "Лишняя операция")
+    require(not require_browser or len(receipts) == 2, "Браузер пропущен")
+    expected = [
+        "view.start",
+        "view.listing",
+        "click." + FILE,
+        "view.picked",
+        "click.Например, «Сверь выручку и возвраты»",
+        "view.command",
+        "click.Открыть и сверить по окну",
+        "view.selection",
+        "selected",
+        "click.Сохранить новый XLSX",
+        "view.book",
+        "click.Проверить отчёт Word",
+        "view.word",
+        "click.Сохранить отчёт DOCX",
+        "view.saved",
+    ]
+    if receipts:
+        expected += [
+            "click.Проверить цифры в браузере",
+            "view.checked",
+            "proof",
+            "click.Открыть в браузере",
+            "view.browser",
+            "browser",
+        ]
+    expected += [
+        "click.К письму и книге",
+        "view.back",
+        "click.Подготовить письмо",
+        "view.draft",
+        "click.Приложить отчёт Word к сводке",
+        "view.attached",
+        "click.Сохранить черновик EML",
+        "view.written",
+        "click.Сверить оба вложения",
+        "view.reviewed",
+        "click.Отменить сохранение",
+        "view.ask",
+        "click.Подтвердить перенос",
+        "view.archived",
+        "click.Вернуть результат",
+        "view.ask",
+        "click.Подтвердить перенос",
+        "view.restored",
+        "view.closed",
+        "view.reopened",
+        "view.refused",
+        "complete",
+    ]
+    require(steps == expected, "Не подтверждён порядок")
+    return {
+        "seed": seed,
+        "files": files,
+        "ms": last,
+        "transport": log["transport"],
+        "frames": frames,
+        "clicks": drivers,
+        "ocr": scans,
+        "browser": receipts,
+        "reopened": True,
+        "tamper_blocked": True,
+    }
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("folder", type=Path)
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--prepare", type=int)
+    mode.add_argument("--verify", action="store_true")
+    parser.add_argument("--browser", action="store_true")
+    args = parser.parse_args()
+    if args.prepare is not None:
+        prepare(args.folder, args.prepare)
+    else:
+        report = verify(args.folder, args.browser)
+        with (args.folder / "verified.json").open("x", encoding="utf8") as f:
+            json.dump(report, f, ensure_ascii=False, indent=2)
+        print(report["frames"], report["clicks"], report["ms"])

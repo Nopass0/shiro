@@ -156,6 +156,22 @@ impl Review {
             || self.receipt.blocked()
             || !self.manual && self.check.as_ref().is_some_and(|v| !v.confirmed())
     }
+    pub(super) fn attachment(
+        &self,
+        saved_book: &str,
+        audit: &[u8],
+        rows: usize,
+        different: bool,
+    ) -> Result<&[u8], String> {
+        let word = self.ready.as_ref().ok_or(VERIFY)?;
+        if self.blocked()
+            || self.visible()
+            || word.verified != Binding::new(saved_book, audit, rows, different)
+        {
+            return Err(VERIFY.into());
+        }
+        Ok(&word.data)
+    }
     #[cfg(test)]
     pub(super) fn reviewed(&self) -> Option<[usize; 4]> {
         self.check
@@ -546,7 +562,7 @@ pub(super) fn panel(
                 if key(ui,"Проверить цифры в браузере",false){request=Some(Step::Proof(Halt::default()));}
             });
         }else if primary(ui,"Сохранить отчёт DOCX"){request=Some(Step::Save);}
-        ui.label(text("Документ не вкладывается в письмо. Отправки нет.",13.,MINT));
+        ui.label(text("Чтобы добавить отчёт, вернись к письму и отметь «Приложить отчёт Word к сводке». Отправки нет.",13.,MINT));
     });
     if report.statement.showing {
         request

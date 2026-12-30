@@ -36,6 +36,7 @@ pub(super) struct Report {
     pub(super) audit: Vec<u8>,
     pub(super) letter: Letter,
     pub(super) details: bool,
+    pub(super) include_word: bool,
     pub(super) only_differences: bool,
     pub(super) preview: bool,
     pub(super) statement: statement::Review,
@@ -134,6 +135,7 @@ impl Report {
                 body,
             },
             details: false,
+            include_word: false,
             only_differences,
             preview: false,
             statement,
@@ -157,8 +159,24 @@ impl Report {
         if !self.preview {
             return Err("Открой предпросмотр письма и проверь вложение.".into());
         }
+        let word = if self.include_word {
+            if self.details || !self.book.undo().is_some_and(|u| u.has_statement()) {
+                return Err(
+                    "Сначала сохрани проверенный отчёт Word. Он доступен только вместе со сводкой."
+                        .into(),
+                );
+            }
+            Some(self.statement.attachment(
+                &self.book.digest(),
+                &self.audit,
+                self.rows,
+                self.only_differences,
+            )?)
+        } else {
+            None
+        };
         self.book
-            .save_with_undo(&self.letter, &self.audit, self.details, stop, global)
+            .save_with_undo(&self.letter, &self.audit, self.details, word, stop, global)
     }
     pub(super) fn ui(
         &mut self,
@@ -272,11 +290,23 @@ impl Report {
             } else {
                 ui.checkbox(&mut self.details,text("Включить весь обработанный лист",14.,INK));
             }
-            let label=Published::filename(self.details);
+            if !training && self.book.undo().is_some_and(|u| u.has_statement()){
+                if self.details { self.include_word=false; }
+                ui.add_enabled_ui(!self.details,|ui|{
+                    ui.checkbox(&mut self.include_word,text("Приложить отчёт Word к сводке",14.,INK));
+                });
+                if self.details {
+                    ui.label(text("Чтобы добавить Word, убери исходные строки из письма.",13.,AMBER));
+                }
+            }
+            let label=if self.include_word {"Sverka.xlsx"}else{Published::filename(self.details)};
             if self.details {
                 ui.label(text(format!("Вложение «{label}» содержит сводку и все строки выбранного листа. Строк данных — {}. Включены даже неотмеченные столбцы.",self.rows),14.,AMBER));
                 ui.label(text(self.headers.join("  ·  "),13.,AMBER));
             } else {
+                if self.include_word {
+                    ui.label(text("Второе вложение «Otchet.docx» содержит те же итоги и названия показателей.",14.,MINT));
+                }
                 let description=if self.only_differences {
                     "Только столбцы с числовыми расхождениями. Без совпадений, пропусков и исходных строк."
                 }else{
@@ -297,6 +327,7 @@ impl Report {
                     clear_editors(ui.ctx());
                     self.preview=false;
                     self.details=false;
+                    self.include_word=false;
                     create=false;
                 }
             });

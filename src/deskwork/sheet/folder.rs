@@ -69,6 +69,7 @@ impl Panel {
                 self.confirm = false;
             }
             Action::Save(_)
+            | Action::Reopen(_)
             | Action::Draft(_)
             | Action::Statement(_, _)
             | Action::Recheck(_, _) => self.confirm = false,

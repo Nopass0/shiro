@@ -25,6 +25,7 @@ on:
           - office_dispatch
           - office_proof
           - office_receipt
+          - office_outbox
           - compare
           - compare_examples
 
@@ -434,6 +435,50 @@ jobs:
         with:
           name: office-grid
           path: staging/office-grid/**
+          if-no-files-found: warn
+          retention-days: 5
+  office_outbox:
+    if: inputs.suite == 'office_outbox'
+    name: Check new local CSV, private report and two unsent attachments
+    runs-on: windows-2025
+    timeout-minutes: 16
+    env:
+      CARGO_PROFILE_TEST_DEBUG: '0'
+      CARGO_INCREMENTAL: '0'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - name: Prepare a fresh offline worksheet and refusal example
+        run: |
+          python -m venv .venv
+          if ($LASTEXITCODE -ne 0) { throw 'Private Python unavailable' }
+          & .\.venv\Scripts\python.exe -m pip install --only-binary=:all: numpy==2.2.6 onnxruntime==1.24.4 opencv-python-headless==4.12.0.88 pillow==11.3.0 requests==2.32.5 pytest
+          if ($LASTEXITCODE -ne 0) { throw 'Missing dependencies' }
+          & .\.venv\Scripts\python.exe -B -m pytest -q tests/test_office_statement.py tests/test_office_outbox.py
+          if ($LASTEXITCODE -ne 0) { throw 'Failed independent validation' }
+          $seed = Get-Random -Minimum 1000000 -Maximum 99000000
+          Write-Host "Synthetic seed $seed"
+          & .\.venv\Scripts\python.exe -B -m bench.office_outbox staging/office-outbox --prepare $seed
+      - name: Check stale files and drive the owned window
+        env:
+          SHIRO_OUTBOX: '1'
+          SHIRO_OFFICE_REPORT: '1'
+        run: |
+          cargo test --quiet --locked --bin shiro worksheet_letter -- --test-threads=1
+          if ($LASTEXITCODE -ne 0) { throw 'Invalidated sources were accepted' }
+          cargo test --quiet --locked --bin shiro office_outbox_runtime -- --ignored --nocapture --test-threads=1
+          if ($LASTEXITCODE -ne 0) { throw 'The draft was not independently verified' }
+          & .\.venv\Scripts\python.exe -B -m bench.office_outbox staging/office-outbox --verify --browser
+      - name: Save generated examples and evidence
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: office-outbox
+          path: staging/office-outbox/**
           if-no-files-found: warn
           retention-days: 5
   office_proof:

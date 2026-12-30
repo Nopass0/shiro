@@ -230,6 +230,7 @@ pub(crate) struct Undo {
     source: PathBuf,
     initial: Stamp,
     outputs: Vec<(std::ffi::OsString, Stamp)>,
+    includes_word: bool,
     undone: bool,
 }
 
@@ -272,6 +273,7 @@ impl Undo {
                 book,
             )],
             undone: false,
+            includes_word: false,
         }))
     }
 
@@ -280,12 +282,17 @@ impl Undo {
         chain: &[File],
         path: &Path,
         written: &Stamp,
+        includes_word: bool,
         stop: &Halt,
     ) -> Result<Self, String> {
-        if path.extension() != Some(std::ffi::OsStr::new("eml")) {
+        if path.extension() != Some(std::ffi::OsStr::new("eml"))
+            || includes_word && !self.has_statement()
+        {
             return Err(CHANGED.into());
         }
-        self.with_output(chain, path, written, stop)
+        let mut verified = self.with_output(chain, path, written, stop)?;
+        verified.includes_word = includes_word;
+        Ok(verified)
     }
 
     pub(super) fn with_statement(
@@ -357,6 +364,32 @@ impl Undo {
             .iter()
             .skip(1)
             .any(|(name, _)| name == STATEMENT)
+    }
+    pub(crate) fn includes_word(&self) -> bool {
+        self.includes_word
+    }
+    pub(crate) fn read_pair(&self, stop: &Halt, global: &Halt) -> Result<Vec<u8>, String> {
+        stop.check()?;
+        global.check()?;
+        if !self.includes_word || !self.has_draft() || !self.has_statement() || self.undone {
+            return Err(REFUSE.into());
+        }
+        let root = self.current();
+        let held = guard_dirs(root)?;
+        if dir_key(&held)? != self.id {
+            return Err(REFUSE.into());
+        }
+        self.inspect(root, stop, global)?;
+        let (leaf, stamp) = self.outputs.last().ok_or(REFUSE)?;
+        if Path::new(leaf).extension() != Some(std::ffi::OsStr::new("eml")) {
+            return Err(REFUSE.into());
+        }
+        let (_, recent, bytes) = snapshot(&root.join(leaf), stop, INPUT_LIMIT)?;
+        if &recent != stamp {
+            return Err(REFUSE.into());
+        }
+        global.check()?;
+        Ok(bytes)
     }
 
     fn inspect(&self, root: &Path, stop: &Halt, global: &Halt) -> Result<(), String> {
