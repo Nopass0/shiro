@@ -45,3 +45,26 @@ def test_office_pair_original_external_set_remains_frozen():
     assert first["by_mode"]["внешняя пара"]["online"]["miss"] == 12
     assert first["by_mode"]["перестановка"]["online"]["exact"] == 11
     assert first["score"]["online"]["wrong"] == 0
+
+
+def test_missing_unit_really_removes_a_preexisting_unit():
+    from random import Random
+
+    from bench.office_pair_memory import table_parts
+    from integrations.office.reconcile import explicit_unit
+
+    names = [
+        "Код",
+        "Выдано, ч",
+        "Номер",
+        "Проведено занятий, ч",
+        "Запас",
+        "Исправления",
+    ]
+    for side in [0, 1]:
+        pairs = table_parts(
+            Random(19), names, ("ч", "часов"), "единица отсутствует", side
+        )
+        assert explicit_unit(dict(pairs[side])[1]) == ""
+        assert explicit_unit(dict(pairs[1 - side])[1]) == "ч"
+        assert not dict(pairs[1 - side])[1].endswith("ч ч")

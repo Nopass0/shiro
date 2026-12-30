@@ -19,7 +19,7 @@ from statistics import median
 
 from bench.office_match_verify import request
 from integrations.office.matching import WEIGHTS
-from integrations.office.reconcile import explicit_unit
+from integrations.office.reconcile import SUFFIX, explicit_unit
 from shira.deskwork.office import workbook
 
 # Каждая строка включает две равноправные числовые серии. По обеим есть
@@ -190,6 +190,10 @@ def table_parts(rng, names, unit, mode, problem):
         alt = names[4 + side]
         measure = unit[1 if mode in {"запись", "смешанное"} else 0]
         key, value = (modify(name, mode) for name in (key, value))
+        # Внешняя формулировка может уже содержать суффикс. Каждая
+        # отрицательная проба обязана действительно удалить обозначение.
+        if explicit_unit(value) == unit[0]:
+            value = SUFFIX.sub("", value).rstrip(" ,")
         fields = [
             (0, key),
             (1, f"{value} {measure}"),
@@ -200,6 +204,8 @@ def table_parts(rng, names, unit, mode, problem):
         if problem == side:
             if mode == "единица отсутствует":
                 fields[1] = (1, value)
+                if explicit_unit(value) != "":
+                    raise ValueError("Не удалось убрать единицу")
             if mode == "смена единицы":
                 fields[1] = (1, f"{value} " + ("₽" if unit[0] != "₽" else "€"))
             if mode == "двойник":
