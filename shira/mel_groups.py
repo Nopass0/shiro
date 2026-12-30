@@ -130,6 +130,13 @@ class Cue(NamedTuple):
     kind: str
 
 
+def enabled(mode, delivery):
+    """Only the bright performance passed both independent pronunciation checks."""
+    return bool(mode) and (
+        not delivery or (mode == "expressive" and delivery == "elated")
+    )
+
+
 def locate(plain, hints, *, narrow=False):
     for match in _TERMS.finditer(plain):
         a, b = match.span()

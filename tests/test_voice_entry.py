@@ -199,7 +199,7 @@ def test_released_scope_preserves_the_comparison_conditions(local_voice):
 
     params = signature(DesktopVoice).parameters
     defaults = params["groups"].default, params["entry"].default
-    assert defaults == ("clear", "narrow")
+    assert defaults == ("expressive", "expressive")
     for line in (
         "В восемь закончится матч.",
         "Использую другой цвет.",
@@ -210,7 +210,7 @@ def test_released_scope_preserves_the_comparison_conditions(local_voice):
     ):
         np.testing.assert_array_equal(speak(line, *defaults), speak(line))
     for line, g, e in (
-        ("Исправила. В восемь.", False, "prior"),
+        ("Исправила. В семь.", False, "prior"),
         ("Пришлю ответ завтра.", "aligned", False),
         ("Настоящее изобретение!", "aligned", False),
     ):

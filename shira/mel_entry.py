@@ -31,6 +31,7 @@ TEMPLATE = np.asarray([
 # fmt: on
 
 _REPEATED = re.compile(r"\bв в(?=осемь\b)")
+_HOUR = re.compile(r"\bв в(?=осемь[.!?]\Z)")
 _BINS = np.interp(CENTRES, BANDS, np.arange(len(BANDS)))
 _BANDS = np.maximum(0.0, 1 - abs(_BINS[:, None] - np.arange(len(BANDS)))).astype("f")
 _BANDS /= _BANDS.sum(axis=0)
@@ -63,12 +64,27 @@ def locate(plain, hints, *, narrow=False):
         yield Cue(match.start(), match.end(), "clock")
 
 
+def final_hour(plain, *, isolated=False):
+    """The last preposition only. Avoid extending «в восемь утра»."""
+    match = _HOUR.search(plain)
+    if isolated and match:
+        prefix = plain[: match.start()].rstrip()
+        if prefix and prefix[-1] not in ",.!?":
+            return ()
+    return (Cue(*match.span(), "clock"),) if match else ()
+
+
 def encode(text, cues, style, enc, x):
     # One auxiliary pass for the phrase. A doubled letter models the
     # release from silence; an internal comma models a weak closure between
     # repeated consonants. The auxiliary durations are never consumed.
     first = cues[0].kind == "initial"
-    alt = re.sub(r"\bв в(?=\+?осемь\b)", "в, в", text)
+
+    def insert(m):
+        at = len(text[: m.start()].replace("+", ""))
+        return "в, в" if any(c.left == at and c.kind == "clock" for c in cues) else m[0]
+
+    alt = re.sub(r"\bв в(?=\+?осемь\b)", insert, text)
     if first:
         alt = "и+" + alt
     mapping = alt.replace("+", "")

@@ -1,4 +1,4 @@
-"""Paired transfer check of the released narrow onset and cluster controls."""
+"""Replay the initial narrow release even when live defaults have moved on."""
 
 from __future__ import annotations
 
@@ -8,7 +8,6 @@ from pathlib import Path
 from bench.voice_endings import signature
 from bench.voice_groups import run
 from bench.voice_switch_board import SIGNATURE, board
-from shira.mel_sampler import DesktopVoice
 
 MODES = {
     "plain": (False, False, False, False),
@@ -24,16 +23,6 @@ def prompts():
 
 
 def main():
-    from inspect import signature as arguments
-
-    options = arguments(DesktopVoice).parameters
-    if any(
-        options[k].default != x
-        for k, x in zip(
-            ("groups", "cadence", "pacing", "entry"), MODES["aligned"], strict=True
-        )
-    ):
-        raise ValueError("release defaults do not match the test arm")
     prompts0 = prompts()
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--base", type=Path, default=Path(".local/models"))

@@ -193,13 +193,13 @@ class StreamingSynth(Synth):
         entry = self.settings.get("entry")
         onsets = ()
         group_mode = self.settings.get("groups")
-        aligned_groups = group_mode in ("aligned", "clear")
-        entry_clock = entry is True
+        aligned_groups = group_mode in ("aligned", "clear", "expressive")
+        marked_delivery = self.settings.get("marked")
+        on_clock = ()
         if (
             (group_mode or entry)
             and clusters is not None
             and clusters.source == mel_emphasis.SOURCE
-            and not self.settings.get("marked")
             and not self.settings.get("cue")
             and not self.settings.get("final_clock")
             and not self.settings.get("entering")
@@ -208,18 +208,32 @@ class StreamingSynth(Synth):
             and number is None
         ):
             plain = text.replace("+", "")
-            if group_mode:
+            if mel_groups.enabled(group_mode, marked_delivery):
                 groups = tuple(
-                    mel_groups.locate(plain, hints, narrow=group_mode == "clear")
+                    mel_groups.locate(
+                        plain,
+                        hints,
+                        narrow=group_mode in ("clear", "expressive"),
+                    )
                 )
             if (
-                entry
+                mel_groups.enabled(entry, marked_delivery)
                 and dialogue is not None
                 and (entry != "narrow" or plain.startswith("испр"))
             ):
                 from . import mel_entry
 
-                onsets = tuple(mel_entry.locate(plain, hints, narrow=entry == "narrow"))
+                if entry == "expressive":
+                    onsets = tuple(mel_entry.locate(plain, hints, narrow=True))
+                    if not marked_delivery:
+                        on_clock = mel_entry.final_hour(plain, isolated=True)
+                        onsets += on_clock
+                else:
+                    onsets = tuple(
+                        mel_entry.locate(plain, hints, narrow=entry == "narrow")
+                    )
+                    if entry is True:
+                        on_clock = onsets
         # Short requests retain the ordinary period clock, even when the
         # caller has verified a following connective. The alternate reading
         # only affects a narrow window of the final syllables.
@@ -273,10 +287,10 @@ class StreamingSynth(Synth):
             # A shift in the cumulative rounding can otherwise change a
             # consonant several words later, even when no clocks are edited.
             x = mel_groups.encode(text, groups, controls, self.enc, x)
-        if onsets and entry_clock:
+        if on_clock:
             if stop():
                 return None
-            x = mel_entry.encode(text, onsets, controls, self.enc, x)
+            x = mel_entry.encode(text, on_clock, controls, self.enc, x)
         spans = durations(
             d,
             hints,
@@ -382,14 +396,20 @@ class StreamingSynth(Synth):
                 )
             original = spans
             if groups:
+                timed = groups
+                if marked_delivery:
+                    # The strong-emotion head has already placed the stressed
+                    # vowels. Preserve that clock on «…щее и…» and only colour
+                    # its spectral transition below.
+                    timed = tuple(g for g in groups if g.kind == "send")
                 spans = mel_groups.timing(
-                    plain, groups, spans, self.settings["rate"], aligned=aligned_groups
+                    plain, timed, spans, self.settings["rate"], aligned=aligned_groups
                 )
-            if onsets and entry_clock:
-                spans = mel_entry.clock(spans, onsets, self.settings["rate"])
+            if on_clock:
+                spans = mel_entry.clock(spans, on_clock, self.settings["rate"])
             if cadence in ("speech", "restrained") and form is None and coda is None:
                 spans = mel_cadence.timing(plain, hints, spans, self.settings["rate"])
-            if (onsets and entry_clock) or (
+            if on_clock or (
                 groups
                 and aligned_groups
                 and any(g.kind in ("send", "win") for g in groups)

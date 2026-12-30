@@ -130,9 +130,9 @@ class DesktopVoice:
         pacing=False,
         final_clock=False,
         cadence=False,
-        groups="clear",
+        groups="expressive",
         bridge=False,
-        entry="narrow",
+        entry="expressive",
     ):
         front = ArticulatedFront if articulation else RussianFront
         self.front = front(base / "accent.bin")
@@ -178,13 +178,19 @@ class DesktopVoice:
         ):
             raise ValueError("invalid cadence control")
         self.cadence = cadence
-        if groups not in (False, True, "aligned", "clear"):
+        if groups not in (False, True, "aligned", "clear", "expressive"):
             raise ValueError("invalid group control")
         self.groups = groups
         if bridge not in (False, True, "local"):
             raise ValueError("invalid reaction bridge")
         self.bridge = bridge if bridge == "local" else bool(bridge)
-        if entry not in (False, True, "prior", "narrow"):
+        if entry not in (
+            False,
+            True,
+            "prior",
+            "narrow",
+            "expressive",
+        ):
             raise ValueError("invalid entry control")
         self.entry = entry
         if final_clock not in (False, True, "compressed"):
