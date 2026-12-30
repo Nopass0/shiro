@@ -1,0 +1,20 @@
+{
+  "previous_lock": "1d0d8b6753a23bf84b7821f5efde473e5be467cc9068a7a73900b08ff357119b",
+  "audit_sha256": "4f56134cddcc8312910f03848978b0238d2f3756a56be9def752e8ac0cbfe936",
+  "first": [
+    811301,
+    822301,
+    838701
+  ],
+  "confirmation": [
+    931301,
+    944301,
+    951701
+  ],
+  "reused": "Same 479 recorded demonstrations and continuation weights. New maps only for confirmation.",
+  "amendments": [
+    "The first evaluation aborted at its positive-denominator check. Keep ALL search-only maps as failures.",
+    "Charge one unit of absolute error, the maximum, whenever no forward movement was emitted. Also report conditional error.",
+    "Preserve all original gates, sample size, modes, rates and confidence procedure. Also check wrong commands and visual choices across all six profiles."
+  ]
+}
