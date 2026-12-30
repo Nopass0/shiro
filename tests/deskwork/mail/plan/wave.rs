@@ -16,7 +16,9 @@ const SEED: u32 = 419956091;
 fn sample(index: usize) -> (Vec<i16>, Value) {
     let records: Value =
         serde_json::from_str(include_str!("../../../../reports/office-request-cl15.json")).unwrap();
-    let target = if index == 10 {
+    let target = if index == 11 {
+        serde_json::from_str(include_str!("../../../../reports/office-repair-cl15.json")).unwrap()
+    } else if index == 10 {
         serde_json::from_str(include_str!("../../../../reports/office-report-cl15.json")).unwrap()
     } else if index == 9 {
         serde_json::from_str(include_str!(
@@ -36,7 +38,9 @@ fn sample(index: usize) -> (Vec<i16>, Value) {
     let dir = std::env::current_dir()
         .unwrap()
         .join("bench/fixtures/office");
-    let file = if index == 10 {
+    let file = if index == 11 {
+        dir.join("fix-57.wav")
+    } else if index == 10 {
         dir.join("statement-06.wav")
     } else if index == 9 {
         dir.join("review-04.wav")
@@ -260,9 +264,11 @@ fn listen(lab: &mut Lab, index: usize, ready: Option<Worker>, filename: &str) ->
         }
         thread::sleep(Duration::from_millis(12));
     }
-    lab.app.state.mic = false;
+    // В опыте с исправлением микрофон (виртуальный источник) остаётся
+    // включён до отказа или принятия, иначе клиент обязан снять подсказку.
+    lab.app.state.mic = index == 11;
     let mut observed = if index >= 5 {
-        lab.app.state.input_ready = false;
+        lab.app.state.input_ready = index == 11;
         lab.app
             .work
             .sheet
@@ -392,5 +398,7 @@ fn office_streamed_clarification() {
 mod catalog;
 #[path = "conditional.rs"]
 mod conditional;
+#[path = "repair.rs"]
+mod repair;
 #[path = "report.rs"]
 mod report;

@@ -1,0 +1,157 @@
+{
+  "training_sha256": "7c51078511edebdaa50b185eeedb40640e0cef63462f7f1d0f4ee440545b5bfc",
+  "samples": {
+    "voice_and_commands_sha256": "4548a17b3bc78bf82bcfba978948e27ba1f8799dc71fb8a662f612853a6b3d34",
+    "rows": 322,
+    "valid": 210,
+    "unclear_or_multiple_vad": 0,
+    "pcm_seconds": 840.157,
+    "asr_cpu_seconds": 192.761,
+    "verbatim": 168
+  },
+  "results": {
+    "dmitri": {
+      "strict": {
+        "direct": 37,
+        "repair": 0,
+        "strict_wrong": 0,
+        "repair_wrong": 0,
+        "miss": 68,
+        "rejected": 56,
+        "extra_on_reject": 0
+      },
+      "edit": {
+        "direct": 37,
+        "repair": 15,
+        "strict_wrong": 0,
+        "repair_wrong": 0,
+        "miss": 53,
+        "rejected": 56,
+        "extra_on_reject": 0
+      },
+      "ratio": {
+        "direct": 37,
+        "repair": 3,
+        "strict_wrong": 0,
+        "repair_wrong": 0,
+        "miss": 65,
+        "rejected": 56,
+        "extra_on_reject": 0
+      },
+      "fit": {
+        "direct": 37,
+        "repair": 15,
+        "strict_wrong": 0,
+        "repair_wrong": 0,
+        "miss": 53,
+        "rejected": 56,
+        "extra_on_reject": 0
+      },
+      "seen": {
+        "direct": 37,
+        "repair": 3,
+        "strict_wrong": 0,
+        "repair_wrong": 0,
+        "miss": 65,
+        "rejected": 56,
+        "extra_on_reject": 0
+      }
+    },
+    "natasha": {
+      "strict": {
+        "direct": 73,
+        "repair": 0,
+        "strict_wrong": 0,
+        "repair_wrong": 0,
+        "miss": 32,
+        "rejected": 56,
+        "extra_on_reject": 0
+      },
+      "edit": {
+        "direct": 73,
+        "repair": 12,
+        "strict_wrong": 0,
+        "repair_wrong": 0,
+        "miss": 20,
+        "rejected": 56,
+        "extra_on_reject": 0
+      },
+      "ratio": {
+        "direct": 73,
+        "repair": 3,
+        "strict_wrong": 0,
+        "repair_wrong": 0,
+        "miss": 29,
+        "rejected": 56,
+        "extra_on_reject": 0
+      },
+      "fit": {
+        "direct": 73,
+        "repair": 10,
+        "strict_wrong": 0,
+        "repair_wrong": 0,
+        "miss": 22,
+        "rejected": 56,
+        "extra_on_reject": 0
+      },
+      "seen": {
+        "direct": 73,
+        "repair": 3,
+        "strict_wrong": 0,
+        "repair_wrong": 0,
+        "miss": 29,
+        "rejected": 56,
+        "extra_on_reject": 0
+      }
+    },
+    "typed": {
+      "strict": {
+        "direct": 105,
+        "repair": 0,
+        "strict_wrong": 0,
+        "repair_wrong": 0,
+        "miss": 0,
+        "rejected": 56,
+        "extra_on_reject": 0
+      },
+      "edit": {
+        "direct": 105,
+        "repair": 0,
+        "strict_wrong": 0,
+        "repair_wrong": 0,
+        "miss": 0,
+        "rejected": 56,
+        "extra_on_reject": 0
+      },
+      "ratio": {
+        "direct": 105,
+        "repair": 0,
+        "strict_wrong": 0,
+        "repair_wrong": 0,
+        "miss": 0,
+        "rejected": 56,
+        "extra_on_reject": 0
+      },
+      "fit": {
+        "direct": 105,
+        "repair": 0,
+        "strict_wrong": 0,
+        "repair_wrong": 0,
+        "miss": 0,
+        "rejected": 56,
+        "extra_on_reject": 0
+      },
+      "seen": {
+        "direct": 105,
+        "repair": 0,
+        "strict_wrong": 0,
+        "repair_wrong": 0,
+        "miss": 0,
+        "rejected": 56,
+        "extra_on_reject": 0
+      }
+    }
+  },
+  "seen_count": 26,
+  "rust_parity": 644
+}

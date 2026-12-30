@@ -141,7 +141,10 @@ impl Panel {
             card(ROW,12).show(ui,|ui|{
                 ui.set_min_width(ui.available_width());
                 if vision {
-                    self.dictation.controls(ui, &mut self.filter, &mut self.query, &mut self.selected);
+                    self.dictation.controls(ui, set, &mut self.filter, &mut self.query, &mut self.selected);
+                    if self.dictation.awaiting_correction() {
+                        return;
+                    }
                 }
                 let item=self.selected.and_then(|i|set.items.get(i));
                 if let Some(one)=item{

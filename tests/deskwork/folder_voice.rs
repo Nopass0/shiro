@@ -349,3 +349,137 @@ fn folder_voice_word_is_only_an_explicit_preview() {
     let sheet = &app.work.sheet;
     assert!(sheet.preview.is_none() && sheet.saved.is_none() && sheet.job.is_none());
 }
+
+const UNCLEAR: &str = "таблица первый свель сумму и возвраты";
+
+fn ask_fix(app: &mut App) {
+    packet(app, 1, "voicing", "");
+    packet(app, 1, "heard", UNCLEAR);
+    let sheet = &app.work.sheet;
+    assert!(sheet.folder.dictation.offer.is_some());
+    assert!(sheet.preview.is_none() && sheet.job.is_none());
+    assert!(
+        sheet.folder.selected.is_none()
+            && sheet.folder.query.is_empty()
+            && sheet.folder.filter.is_empty()
+    );
+    assert!(app.state.current.is_empty() && app.state.lines.is_empty());
+    assert_eq!(
+        sheet.title_review(),
+        Some(
+            json!({"name":"Первый.csv","query":"Сверь сумму и возвраты","heard":"свель","proposed":"сверь","confirmed":false})
+        )
+    );
+}
+
+fn accept_fix(panel: &mut Panel) {
+    let catalog = panel.catalog.as_ref().unwrap();
+    panel.dictation.accept(
+        catalog,
+        &mut panel.filter,
+        &mut panel.query,
+        &mut panel.selected,
+    );
+}
+
+#[test]
+fn folder_voice_proposed_edit_never_opens_and_requires_an_extra_click() {
+    let (mut app, dir) = armed();
+    std::fs::remove_file(dir.first()).unwrap();
+    ask_fix(&mut app);
+    let sheet = &mut app.work.sheet;
+    accept_fix(&mut sheet.folder);
+    assert_eq!(
+        sheet.title_review(),
+        Some(json!(["Первый.csv", "Сверь сумму и возвраты"]))
+    );
+    assert!(sheet.preview.is_none() && sheet.job.is_none() && sheet.saved.is_none());
+    assert!(sheet.folder.dictation.offer.is_none());
+    let item = &sheet.folder.catalog.as_ref().unwrap().items[sheet.folder.selected.unwrap()];
+    assert!(item.clone().open(&Halt::default()).is_err());
+    sheet
+        .folder
+        .dictation
+        .changed_source(&mut sheet.folder.query);
+    assert!(sheet.folder.query.is_empty());
+}
+
+#[test]
+fn folder_voice_pending_edit_lifetime_is_local_and_not_reusable() {
+    for mode in 0..9 {
+        let (mut app, _dir) = armed();
+        ask_fix(&mut app);
+        match mode {
+            0 => app.work.sheet.disarm_title(),
+            1 => app.work.folder_audio(None, true),
+            2 => app.work.folder_audio(Some(GEN + 1), true),
+            3 => {
+                app.work
+                    .sheet
+                    .folder
+                    .dictation
+                    .offer
+                    .as_mut()
+                    .unwrap()
+                    .created -= LIFETIME
+            }
+            4 => app.work.sheet.folder.filter = "Смена".into(),
+            5 => app.work.sheet.folder.query = "Моя команда".into(),
+            6 => app.work.sheet.folder.dictation.offer.as_mut().unwrap().name = "Чужое.csv".into(),
+            7 => packet(&mut app, 2, "voicing", ""),
+            _ => app.work.sheet.folder.dictation.reset(),
+        }
+        let sheet = &mut app.work.sheet;
+        accept_fix(&mut sheet.folder);
+        assert!(sheet.folder.dictation.offer.is_none());
+        assert!(sheet.folder.selected.is_none() && sheet.job.is_none() && sheet.preview.is_none());
+        if mode == 5 {
+            assert_eq!(sheet.folder.query, "Моя команда");
+        }
+    }
+}
+
+#[test]
+fn folder_voice_no_repair_for_filename_extra_action_unclear_unit_or_negation() {
+    let folder = ["Склад.csv", "Склад.eml", "Склад копия.csv"];
+    for q in [
+        "письмо склад не свель сумму",
+        "письмо склад свель сумму дополнительно",
+        "таблица склад свель сумму в валюте",
+        "таблица склад свель сумму и отправь письмо",
+        "таблица склад свель сумму потом сохрани отчет",
+        "письмо склат свель сумму",
+        "таблица склат сверь сумму",
+        "таблица склад и свель выружку",
+        "таблица склад свель сумму при разнице отправь черновик",
+        "таблица склад свель недоходы",
+        "таблица склад свель итоги и",
+        "таблица склад проверь проход",
+        "таблица склад пересчитала доход",
+        "выброси таблицу склад и сверь сумму",
+        "письмо склад проверь налоги",
+        "таблица склад свель сумму при разнице покажи отчет и черновик",
+        "таблица склад свель сумму вместо расходов",
+    ] {
+        assert!(parse::suggestion(q, folder.into_iter()).is_err(), "{q}");
+        assert!(rank::propose(q, &folder).is_none(), "{q}");
+    }
+    let query = "таблица склад свель сумму";
+    assert!(rank::propose(query, &["Склад.csv", "Склад.xlsx"]).is_none());
+    assert!(rank::propose(query, &["Склад.eml"]).is_none());
+    assert!(rank::propose(query, &vec!["Склад.csv"; 65]).is_none());
+    let c = rank::propose(query, &folder).unwrap();
+    assert_eq!(
+        (c.index, c.suggested, c.heard.as_str()),
+        (0, "сверь", "свель")
+    );
+    let c = rank::propose(
+        "письмо склад проверь выружку при разнице покажи отчет",
+        &folder,
+    )
+    .unwrap();
+    assert_eq!(
+        (c.index, c.suggested, c.query.as_str()),
+        (1, "выручку", "Сверь выручку. При разнице покажи отчёт")
+    );
+}

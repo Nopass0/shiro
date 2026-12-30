@@ -7,6 +7,13 @@ const AGAIN: &str = "Название или поля не разобраны. �
 const AMBIGUOUS: &str = "Такого файла нет или названия совпадают. Выбери в списке.";
 const CLEARED: &str = "Диктовка отменена. Файл не открывался.";
 const REVIEW: &str = "Сверь имя и поля. Открытие только по кнопке ниже.";
+const CHECK_WORD: &str = "Проверь одно слово";
+
+struct Offer {
+    created: Instant,
+    name: String,
+    fix: repair::Candidate,
+}
 
 #[derive(Default)]
 pub(super) struct Dictation {
@@ -15,12 +22,20 @@ pub(super) struct Dictation {
     armed: Option<Instant>,
     turn: Option<u64>,
     notice: &'static str,
+    offer: Option<Offer>,
 }
 
 impl Sheet {
     #[cfg(test)]
     pub(in crate::deskwork) fn title_review(&self) -> Option<serde_json::Value> {
         let panel = &self.folder;
+        if let Some(offer) = &panel.dictation.offer {
+            if panel.selected.is_none() && panel.query.is_empty() && panel.filter.is_empty() {
+                return Some(json!({"name":offer.name,"query":offer.fix.query,
+                    "heard":offer.fix.heard,"proposed":offer.fix.suggested,"confirmed":false}));
+            }
+            return None;
+        }
         match panel.dictation.notice {
             AGAIN | AMBIGUOUS if panel.selected.is_none() && panel.query.is_empty() => {
                 Some(serde_json::Value::Null)
@@ -54,6 +69,9 @@ impl Sheet {
     pub(in crate::deskwork) fn start_title(&mut self, turn: u64, generation: u64) -> bool {
         let voice = &mut self.folder.dictation;
         if !voice.busy() {
+            if voice.offer.is_some() {
+                voice.cancel();
+            }
             return false;
         }
         if voice.expired() || voice.generation != Some(generation) || voice.turn.is_some() {
@@ -94,6 +112,19 @@ impl Sheet {
                 panel.query = query;
                 panel.dictation.notice = REVIEW;
             }
+            Err(AGAIN) => {
+                let names = listing.items.iter().map(Item::name).collect::<Vec<_>>();
+                if let Some(fix) = rank::propose(body, &names) {
+                    panel.dictation.offer = Some(Offer {
+                        created: Instant::now(),
+                        name: names[fix.index].to_owned(),
+                        fix,
+                    });
+                    panel.dictation.notice = CHECK_WORD;
+                } else {
+                    panel.dictation.notice = AGAIN;
+                }
+            }
             Err(reason) => panel.dictation.notice = reason,
         }
     }
@@ -104,14 +135,23 @@ impl Dictation {
         self.armed.is_some()
     }
 
+    pub(super) fn awaiting_correction(&self) -> bool {
+        self.offer.is_some()
+    }
+
     fn expired(&self) -> bool {
         self.armed.is_some_and(|t| t.elapsed() >= LIFETIME)
+            || self
+                .offer
+                .as_ref()
+                .is_some_and(|v| v.created.elapsed() >= LIFETIME)
     }
 
     pub(super) fn reset(&mut self) {
         self.turn = None;
         self.armed = None;
         self.notice = "";
+        self.offer = None;
     }
 
     pub(super) fn changed_source(&mut self, query: &mut String) {
@@ -122,19 +162,82 @@ impl Dictation {
     }
 
     fn cancel(&mut self) {
-        if self.busy() {
+        if self.busy() || self.offer.is_some() {
             self.reset();
             self.notice = CLEARED;
         }
     }
 
-    pub(super) fn controls(
+    fn accept(
         &mut self,
-        ui: &mut Ui,
+        catalog: &Catalog,
         filter: &mut String,
         query: &mut String,
         selected: &mut Option<usize>,
     ) {
+        if self.expired()
+            || self.busy()
+            || self.notice != CHECK_WORD
+            || self.generation.is_none()
+            || selected.is_some()
+            || !filter.is_empty()
+            || !query.is_empty()
+        {
+            self.cancel();
+            return;
+        }
+        let Some(proposal) = self.offer.take() else {
+            return;
+        };
+        self.reset();
+        if catalog
+            .items
+            .get(proposal.fix.index)
+            .is_none_or(|entry| entry.name() != proposal.name)
+        {
+            self.notice = CLEARED;
+            return;
+        }
+        *selected = Some(proposal.fix.index);
+        *filter = proposal.name;
+        *query = proposal.fix.query;
+        self.notice = REVIEW;
+    }
+
+    pub(super) fn controls(
+        &mut self,
+        ui: &mut Ui,
+        catalog: &Catalog,
+        filter: &mut String,
+        query: &mut String,
+        selected: &mut Option<usize>,
+    ) {
+        if let Some(hint) = &self.offer {
+            ui.label(text(
+                format!(
+                    "Возможно, «{}» вместо «{}»?",
+                    hint.fix.suggested, hint.fix.heard
+                ),
+                15.,
+                AMBER,
+            ));
+            ui.label(text(
+                format!("{}    ·    {}", hint.name, hint.fix.query),
+                14.,
+                INK,
+            ));
+            ui.horizontal_wrapped(|ui| {
+                if key(ui, "Отклонить", false) {
+                    self.cancel();
+                }
+                if key(ui, "Принять поправку", false) {
+                    self.accept(catalog, filter, query, selected);
+                }
+                ui.label(text("Затем отдельно подтверди открытие.", 13., MUTE));
+            });
+            ui.ctx().request_repaint_after(Duration::from_millis(450));
+            return;
+        }
         ui.horizontal_wrapped(|ui| {
             if self.busy() {
                 if key(ui, "Отменить диктовку", false) {
@@ -186,6 +289,8 @@ impl Dictation {
 }
 
 mod parse;
+mod rank;
+mod repair;
 use parse::suggestion;
 pub(in crate::deskwork::sheet) use parse::{optional_preview, Requested};
 

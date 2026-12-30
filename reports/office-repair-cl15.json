@@ -1,0 +1,28 @@
+{
+  "seed": 59338,
+  "text": "Письмо База, сверь оплату и сумму.",
+  "mode": "neutral",
+  "names": [
+    "База.eml",
+    "База копия.eml",
+    "База.xlsx",
+    "Файл База.eml",
+    "Банки.eml"
+  ],
+  "source": "Вымышленное задание. Локальный синтез Ши́ро cl15. Серия dev, пример 57. Без микрофона и записи собеседников.",
+  "identity": "44069a7bec1383d13f0e3549b41d104f5b9a0f48f3d1a4f0a5e70b922e5196a5",
+  "seconds": 2.3466875,
+  "transcript": [
+    "письмо база свель оплату и сумму"
+  ],
+  "expected": {
+    "name": "База.eml",
+    "query": "Сверь оплату и сумму",
+    "heard": "свель",
+    "proposed": "сверь",
+    "confirmed": false
+  },
+  "wav": "fix-57.wav",
+  "sha256": "3ec0e913ff45990b0467d14ff4c2c4da38868fcf1e6daabcddd67bc228a0774c",
+  "sha256_pcm": "1fe9fb3a58b8b30aaef3653aaead33d059782eacc2cf7f34b4791d909b45347e"
+}
