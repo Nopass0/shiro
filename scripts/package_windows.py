@@ -69,6 +69,7 @@ MEL = {
 VOICE_BOUNDARIES = "56cc46d2c337e49b738c60ae4717b6084cd2844feb4c179fdf942e4ad46255ef"
 VOICE_GESTURES = "73d408e4d28f94ab004df8fb566d45bf23f72f3dba773c7a8febdc17eeed4ae6"
 VOICE_EXPRESSION = "d9dc950bb59aff49796a7383803c795a5000beb7e71081eb33afeeb57745c822"
+VOICE_TINT = "eb136d05e45dcf58dbc6273e5fdf8fdf0cc23f356cd0ed1fe39e8c3c2c432189"
 VOICE_REACTIONS = "4f532db2e7edb9306c3924a7fd05442922eab3ae5829d807129422574192153b"
 VOICE_CLUSTERS = "fc4dada87dd5af5634e5a582aca7734a95f40e53dfac65cab78cddeed7522b55"
 VOICE_RELEASE = "9fe82386c72818a750157a6660893b0289243303e8ce6cad9189375551297f21"
@@ -605,6 +606,12 @@ def live_voice(pkg, folder):
         Path("models/voice_gestures.npz"),
         "base/voice_gestures.npz",
         expected=VOICE_GESTURES,
+        weight=True,
+    )
+    pkg.copy(
+        Path("models/voice_tint.npz"),
+        "base/voice_tint.npz",
+        expected=VOICE_TINT,
         weight=True,
     )
     pkg.copy(
