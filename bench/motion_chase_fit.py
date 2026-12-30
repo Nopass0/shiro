@@ -257,9 +257,144 @@ def motion(exe, folder):
     print(json.dumps(result, indent=2))
 
 
+EXTRA = (14301, 240, 64, 1)
+NEW_DEV = (15801, 80, 64, 1)
+
+
+def collect_set(exe, source, mode, spec, extra=()):
+    if not source.exists():
+        with source.open("xb") as f:
+            subprocess.run([exe, mode, *map(str, spec), *extra], check=True, stdout=f)
+    data = source.read_bytes()
+    values = load_rows(data, 75 if mode in ("glyphs", "chroma") else 37)
+    if not np.array_equal(
+        np.unique(values[:, 0]), np.arange(spec[0], spec[0] + spec[1])
+    ):
+        raise ValueError("Unexpected sample split")
+    return data, values
+
+
+def watch(exe, folder, colour=False):
+    datasets = []
+    split = {}
+    for name, spec in [
+        ("eyes", EYE_DATA),
+        ("extra-vision", EXTRA),
+        ("glyph-hard", NEW_DEV),
+    ]:
+        raw, samples = collect_set(exe, folder / (name + ".raw"), "glyphs", spec)
+        split[name] = {"collection": spec, "sha256": sum256(raw), "rows": len(samples)}
+        datasets.append(samples)
+    if colour:
+        spec = (14601, 180, 128)
+        raw, samples = collect_set(exe, folder / "chroma.raw", "chroma", spec)
+        split["chroma"] = {
+            "collection": spec,
+            "sha256": sum256(raw),
+            "rows": len(samples),
+        }
+        datasets.append(samples)
+    data = np.concatenate(datasets)
+    x = data[:, 3:]
+    y = data[:, 2].astype("int64")
+    train = (data[:, 0] < EYE_DEV) | (
+        (data[:, 0] >= EXTRA[0]) & (data[:, 0] < EXTRA[0] + EXTRA[1])
+    )
+    if colour:
+        train |= (data[:, 0] >= 14601) & (data[:, 0] <= 14780)
+    weights, logits, _ = fit_sight(x, y, train)
+    model = folder / ("chase_colour.bin" if colour else "chase_watch.bin")
+    model.write_bytes(weights)
+    hard = data[~train, 0] >= NEW_DEV[0]
+    criteria = {}
+    commands = folder / "watch-dev.bin"
+    commands.write_bytes(x[~train].astype("<f4").tobytes())
+    for name, path in [
+        ("original", Path("models/motion/chase_sight.bin")),
+        ("augmented", model),
+    ]:
+        z = load_rows(subprocess.check_output([exe, "parity", path, commands]), 7)
+        p = np.exp(z - z.max(1, keepdims=True))
+        p /= p.sum(1, keepdims=True)
+        criteria[name] = {
+            "normal": check_eyes(y[~train][~hard], p[~hard]),
+            "perturbed": check_eyes(y[~train][hard], p[hard]),
+        }
+    report = {
+        "collections": split,
+        "seed": EYE_SEED,
+        "shape": EYES,
+        "updates": EYE_UPDATES,
+        "batch": EYE_BATCH,
+        "examples_train": int(train.sum()),
+        "examples_dev": int((~train).sum()),
+        "model_sha256": sum256(weights),
+        "candidates": criteria,
+        "parity": parity(exe, "parity", folder, model, x[~train], logits),
+    }
+    (folder / ("colour.json" if colour else "watch.json")).write_text(
+        json.dumps(report, indent=2) + "\n"
+    )
+    print(json.dumps(report, indent=2))
+
+
+SUPPORT = (15401, 300, 190)
+SUPPORT_DEV = 15641
+
+
+def fine(exe, folder):
+    base = Path("models/motion")
+    motor = base / "chase_motor.bin"
+    eyes = base / "chase_watch.bin"
+    raw1, normal = collect_set(exe, folder / "motion.raw", "motion", MOVES, ["-"])
+    raw2, extra = collect_set(
+        exe, folder / "support.raw", "support", SUPPORT, [motor, eyes]
+    )
+    data = np.concatenate([normal, extra])
+    perturbed = data[:, 0] >= SUPPORT[0]
+    train = ((~perturbed) & (data[:, 0] < MOVE_DEV)) | (
+        perturbed & (data[:, 0] < SUPPORT_DEV)
+    )
+    x = data[:, 4:-9]
+    y = data[:, -9:]
+    weights, logits = predict(x, y, train)
+    model = folder / "chase_fine.bin"
+    model.write_bytes(weights)
+    criteria = {}
+    keys = folder / "support-dev.bin"
+    keys.write_bytes(x[~train].astype("<f4").tobytes())
+    for name, path in [("original", motor), ("augmented", model)]:
+        z = load_rows(subprocess.check_output([exe, "driveparity", path, keys]), 9)
+        m = perturbed[~train]
+        criteria[name] = {
+            "normal": describe(y[~train][~m], z[~m]),
+            "perturbed": describe(y[~train][m], z[m]),
+        }
+    result = {
+        "seed": MOVE_SEED,
+        "shape": MOTION,
+        "updates": MOVE_UPDATES,
+        "batch": MOVE_BATCH,
+        "train": [[MOVES[0], MOVE_DEV - 1], [SUPPORT[0], SUPPORT_DEV - 1]],
+        "development": [
+            [MOVE_DEV, MOVES[0] + MOVES[1] - 1],
+            [SUPPORT_DEV, SUPPORT[0] + SUPPORT[1] - 1],
+        ],
+        "ticks_per_scene": [MOVES[2], SUPPORT[2]],
+        "examples_train": int(train.sum()),
+        "examples_dev": int((~train).sum()),
+        "data_sha256": [sum256(raw1), sum256(raw2)],
+        "model_sha256": sum256(weights),
+        "candidates": criteria,
+        "parity": parity(exe, "driveparity", folder, model, x[~train], logits),
+    }
+    (folder / "fine.json").write_text(json.dumps(result, indent=2) + "\n")
+    print(json.dumps(result, indent=2))
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("task", choices=["sight", "motion"])
+    p.add_argument("task", choices=["sight", "motion", "watch", "colour", "fine"])
     p.add_argument("folder", type=Path)
     p.add_argument("--binary", type=Path)
     a = p.parse_args()
@@ -270,6 +405,12 @@ def main():
         subprocess.run([*COMPILE, ROOT / "check.rs", "-o", exe], check=True)
     if a.task == "sight":
         sight(exe, a.folder)
+    elif a.task == "colour":
+        watch(exe, a.folder, True)
+    elif a.task == "fine":
+        fine(exe, a.folder)
+    elif a.task == "watch":
+        watch(exe, a.folder)
     else:
         motion(exe, a.folder)
 

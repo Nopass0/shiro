@@ -104,6 +104,8 @@ pub struct World {
     traction: f32,
     pub focus: f32,
     pub style: usize,
+    pub gain: f32,
+    pub ramp: bool,
 }
 impl World {
     pub fn new(seed: u32, hard: bool) -> Self {
@@ -159,6 +161,24 @@ impl World {
             traction: r.between(0.88, 1.1),
             focus,
             style: r.next() as usize % 3,
+            gain: 1.,
+            ramp: false,
+        }
+    }
+    /// Optical pose and control gain are hidden from the policy.
+    pub fn vary(&mut self, shift: bool, gain: f32, ramp: bool) {
+        self.gain = gain;
+        self.ramp = ramp;
+        if shift {
+            let mut rng = Random(self.seed as u64 ^ 0x19b70ac1);
+            self.pitch = if rng.next() & 1 == 0 {
+                rng.between(-19., -11.)
+            } else {
+                rng.between(19., 28.)
+            };
+            self.x = rng.between(-5.5, 5.5);
+            self.z = rng.between(-5.5, 5.5);
+            self.yaw = wrap(self.yaw + 127.);
         }
     }
     pub fn orb(&self, id: u8, future: f32) -> Orb {
@@ -192,8 +212,8 @@ impl World {
     }
     pub fn advance(&mut self, a: Action) {
         debug_assert!(a.bounded());
-        self.yaw = wrap(self.yaw + a.yaw);
-        self.pitch = (self.pitch + a.pitch).clamp(-19., 29.);
+        self.yaw = wrap(self.yaw + a.yaw * self.gain);
+        self.pitch = (self.pitch + a.pitch * self.gain).clamp(-19., 29.);
         let active = |bit: u8| u8::from(a.keys & bit != 0) as f32;
         let forward = active(FWD) - active(BACK);
         let side = active(RIGHT) - active(LEFT);
@@ -211,5 +231,8 @@ impl World {
         self.x = (self.x + self.vx).clamp(-8.45, 8.45);
         self.z = (self.z + self.vz).clamp(-8.45, 8.45);
         self.step += 1;
+        if self.ramp && self.step % 42 == 0 {
+            self.gain = 2. - self.gain;
+        }
     }
 }

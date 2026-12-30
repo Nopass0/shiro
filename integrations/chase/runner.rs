@@ -13,8 +13,19 @@ fn run(
     sight: &Sight,
     net: &Motor,
     log: bool,
+    optics: &str,
 ) {
     let mut a = Arena::new(seed, hard, rate);
+    match optics {
+        "default" => {}
+        "shift" => a.w.vary(true, 1., false),
+        "low" => a.w.vary(false, 0.63, false),
+        "high" => a.w.vary(false, 1.52, false),
+        "ramp" => {
+            a.w.vary(true, if seed & 1 == 0 { 1.37 } else { 0.63 }, true)
+        }
+        _ => panic!("Expected the optical condition"),
+    }
     let mut hash = 0xcbf29ce484222325u64;
     let mut costs = vec![];
     let mut changed = 0;
@@ -94,13 +105,32 @@ pub fn suite(a: &[String], eyes: &Sight, net: &Motor) {
             if a[6] != "*" && !a[6].split(',').any(|s| s == format!("{rate:?}")) {
                 continue;
             }
-            for drive in [Drive::Colour, Drive::Reflex, Drive::Short, Drive::Chase] {
+            for drive in [
+                Drive::Colour,
+                Drive::Reflex,
+                Drive::Short,
+                Drive::Chase,
+                Drive::Align,
+                Drive::Steady,
+                Drive::Lens,
+                Drive::Local,
+            ] {
                 if a[7] != "*" && !a[7].split(',').any(|s| s == format!("{drive:?}")) {
                     continue;
                 }
                 for mode in a[8].split(',') {
                     assert!(matches!(mode, "route" | "switch" | "freeze" | "hidden"));
-                    run(seed, hard, rate, drive, mode, eyes, net, log);
+                    run(
+                        seed,
+                        hard,
+                        rate,
+                        drive,
+                        mode,
+                        eyes,
+                        net,
+                        log,
+                        a.get(9).map_or("default", |s| s.as_str()),
+                    );
                 }
             }
         }

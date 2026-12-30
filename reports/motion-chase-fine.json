@@ -1,0 +1,152 @@
+{
+  "seed": 41793,
+  "shape": [
+    24,
+    36,
+    9
+  ],
+  "updates": 1300,
+  "batch": 384,
+  "train": [
+    [
+      15001,
+      15240
+    ],
+    [
+      15401,
+      15640
+    ]
+  ],
+  "development": [
+    [
+      15241,
+      15300
+    ],
+    [
+      15641,
+      15700
+    ]
+  ],
+  "ticks_per_scene": [
+    210,
+    190
+  ],
+  "examples_train": 35617,
+  "examples_dev": 8849,
+  "data_sha256": [
+    "6a89d698c0430a66a30e507b5289c4b8b4fe27489167df7de3be7180edbac024",
+    "f0bf1b17a6c1b164bafaa366db75ff53a61d856a85bfcf79c34a478e0c45f5cf"
+  ],
+  "model_sha256": "a64d9cf0c7ed8f133a9d7154b0786c7aaac02447bd861c0cf10f3cb67a39ca35",
+  "candidates": {
+    "original": {
+      "normal": {
+        "mae_yaw_pitch": [
+          0.565945,
+          0.811001
+        ],
+        "buttons_f1": {
+          "forward": 0.977965,
+          "back": 0.539062,
+          "left": 0.418773,
+          "right": 0.482759,
+          "jump": 0.795389,
+          "run": 0.98051,
+          "tag": 0.927951
+        },
+        "all_buttons": 0.802357,
+        "target_counts": [
+          4149,
+          306,
+          161,
+          214,
+          509,
+          3959,
+          937
+        ]
+      },
+      "perturbed": {
+        "mae_yaw_pitch": [
+          0.758931,
+          1.009863
+        ],
+        "buttons_f1": {
+          "forward": 0.934855,
+          "back": 0.464223,
+          "left": 0.357616,
+          "right": 0.285714,
+          "jump": 0.795732,
+          "run": 0.931395,
+          "tag": 0.854545
+        },
+        "all_buttons": 0.714606,
+        "target_counts": [
+          3572,
+          334,
+          115,
+          76,
+          295,
+          3421,
+          751
+        ]
+      }
+    },
+    "augmented": {
+      "normal": {
+        "mae_yaw_pitch": [
+          0.561696,
+          0.846793
+        ],
+        "buttons_f1": {
+          "forward": 0.977303,
+          "back": 0.509666,
+          "left": 0.157895,
+          "right": 0.360656,
+          "jump": 0.787339,
+          "run": 0.98089,
+          "tag": 0.922301
+        },
+        "all_buttons": 0.794087,
+        "target_counts": [
+          4149,
+          306,
+          161,
+          214,
+          509,
+          3959,
+          937
+        ]
+      },
+      "perturbed": {
+        "mae_yaw_pitch": [
+          0.608652,
+          0.786501
+        ],
+        "buttons_f1": {
+          "forward": 0.98163,
+          "back": 0.832,
+          "left": 0.134021,
+          "right": 0.141844,
+          "jump": 0.867508,
+          "run": 0.980766,
+          "tag": 0.901426
+        },
+        "all_buttons": 0.828764,
+        "target_counts": [
+          3572,
+          334,
+          115,
+          76,
+          295,
+          3421,
+          751
+        ]
+      }
+    }
+  },
+  "parity": {
+    "rows": 8849,
+    "max_error": 9.5367431640625e-06,
+    "mean_error": 6.757594519513077e-07
+  }
+}

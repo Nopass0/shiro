@@ -1,5 +1,6 @@
 //! Controller boundary. No World/Spot, collision, map, focus, object order, pose,
 //! reward or target coordinates. Receives just RGB, command and image timestamp.
+use crate::calibrate::{self, Optics};
 use crate::scene::{wrap, Action, BACK, FWD, H, JUMP, K, LEFT, N, RIGHT, RUN, TAG, W};
 use crate::sight::{self, Box2, Eyes, Net, Sight};
 pub const FEATURES: usize = 24;
@@ -14,6 +15,10 @@ pub enum Drive {
     Reflex,
     Chase,
     Short,
+    Align,
+    Steady,
+    Lens,
+    Local,
 }
 #[derive(Debug, Clone, Copy, Default)]
 pub struct Track {
@@ -31,14 +36,15 @@ pub struct Track {
     pub coherent: u8,
 }
 impl Track {
-    fn from(id: u8, confidence: f32, b: &Box2) -> Self {
+    fn from(id: u8, confidence: f32, b: &Box2, focal: f32) -> Self {
         let x = b.x();
         let y = b.y();
-        let yaw = ((x - W as f32 * 0.5) / 96.).atan().to_degrees();
+        let yaw = ((x - W as f32 * 0.5) / focal).atan().to_degrees();
         let pitch = ((H as f32 * 0.5 - y) / 96. * yaw.to_radians().cos())
             .atan()
             .to_degrees();
-        let distance = 59.52 / b.radius() / yaw.to_radians().cos() / pitch.to_radians().cos();
+        let distance =
+            0.62 * focal / b.radius() / yaw.to_radians().cos() / pitch.to_radians().cos();
         Self {
             id,
             confidence,
@@ -85,6 +91,11 @@ pub struct Pilot {
     last_seen: Option<Track>,
     last_gap: u32,
     last_action: Action,
+    before: Option<Box<[u8; N]>>,
+    observation: Option<Box<[u8; N]>>,
+    start_tilt: f32,
+    last_raw: Action,
+    pub optics: Optics,
 }
 impl Pilot {
     pub fn new() -> Self {
@@ -101,6 +112,11 @@ impl Pilot {
             last_seen: None,
             last_gap: 1,
             last_action: Action::default(),
+            before: None,
+            observation: None,
+            start_tilt: 0.,
+            last_raw: Action::default(),
+            optics: Optics::default(),
         }
     }
     pub fn choose(
@@ -120,6 +136,42 @@ impl Pilot {
             airborne,
             ..Read::default()
         };
+        let adaptive = matches!(drive, Drive::Steady | Drive::Local);
+        let aligned = adaptive || matches!(drive, Drive::Align | Drive::Lens);
+        if aligned && self.time == 0 {
+            self.time = time;
+            self.before = Some(Box::new(*rgb));
+            out.action.yaw = 20.;
+            return out;
+        }
+        if let Some(previous) = self.before.take() {
+            let lens = calibrate::fit(&previous, rgb, self.last_action.yaw);
+            if lens.valid() {
+                self.optics = lens;
+                self.tilt = lens.elevation;
+                self.course = self.last_action.yaw * lens.gain;
+            }
+        }
+        if let Some(observation) = self.observation.as_mut() {
+            let a = self.last_raw;
+            let new = calibrate::update(
+                observation,
+                rgb,
+                self.optics,
+                a.yaw,
+                a.pitch,
+                self.start_tilt,
+            );
+            let delta = new - self.optics.gain;
+            self.course = wrap(self.course + delta * a.yaw);
+            self.tilt = (self.tilt + delta * a.pitch).clamp(-19., 29.);
+            self.optics.gain = new;
+            self.last_action.yaw += delta * a.yaw;
+            self.last_action.pitch += delta * a.pitch;
+            observation.copy_from_slice(rgb);
+        } else if adaptive {
+            self.observation = Some(Box::new(*rgb));
+        }
         let switched = command != self.command;
         if switched {
             self.missing_since = time;
@@ -139,7 +191,7 @@ impl Pilot {
                 if observed[i].is_some() {
                     repeats |= 1 << i;
                 }
-                observed[i] = Some(Track::from(i as u8, scores[i], bb));
+                observed[i] = Some(Track::from(i as u8, scores[i], bb, self.optics.focal));
             }
         }
         for (i, row) in observed.iter_mut().enumerate() {
@@ -198,7 +250,7 @@ impl Pilot {
         } else {
             let missed = time - self.missing_since;
             let recent = self.mem[id].filter(|m| time - m.t <= 57);
-            if switched && drive != Drive::Short {
+            if switched && !matches!(drive, Drive::Short | Drive::Local) {
                 if let Some(m) = recent {
                     let delta = wrap(
                         m.yaw - self.course + m.turn.clamp(-3., 3.) * (time - m.t).min(9) as f32,
@@ -227,11 +279,30 @@ impl Pilot {
                 pitch: vertical,
             };
         }
+        if aligned {
+            if let Some(v) = track.filter(|_| drive != Drive::Lens) {
+                // The teacher favours an early contact. Only commit a tag
+                // close enough to reach, inside the two angular tolerances.
+                if v.yaw.abs() > 8. || v.pitch.abs() > 8. || v.distance > 2.95 || v.distance < 1.2 {
+                    out.action.keys &= !TAG;
+                }
+            }
+            let gain = self.optics.gain;
+            out.action.yaw = (out.action.yaw / gain).clamp(-21., 21.);
+            out.action.pitch = (out.action.pitch / gain).clamp(-9., 9.);
+        }
         self.last_gap = gap;
         out
     }
     pub fn apply(&mut self, a: Action) {
         assert!(a.bounded());
+        self.start_tilt = self.tilt;
+        self.last_raw = a;
+        let a = Action {
+            yaw: a.yaw * self.optics.gain,
+            pitch: a.pitch * self.optics.gain,
+            ..a
+        };
         self.course = wrap(self.course + a.yaw);
         self.tilt = (self.tilt + a.pitch).clamp(-37., 37.);
         if a.keys & JUMP != 0 {

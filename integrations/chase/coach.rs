@@ -64,7 +64,12 @@ pub fn collect(sight: &Sight, first: u32, count: u32, n: u32, motor: Option<&Mot
     let mut rgb = [0; N];
     for seed in first..first + count {
         let mut rng = Random(seed as u64 + 81179);
-        let mut w = World::new(seed, false);
+        let mut w = World::new(seed, motor.is_some());
+        if motor.is_some() {
+            let gain = [1., 0.76, 1.35, 1.19, 0.88][(seed as usize / 7) % 5];
+            w.vary(seed % 3 != 0, gain, seed % 4 == 0);
+        }
+
         let mut pilot = Pilot::new();
         let queue = route(seed);
         let mut id = queue[0];
@@ -72,7 +77,7 @@ pub fn collect(sight: &Sight, first: u32, count: u32, n: u32, motor: Option<&Mot
         let mut change = if seed % 3 == 0 { 29 } else { 68 };
         let rate = RATES[seed as usize % 5];
         let drive = if motor.is_some() {
-            Drive::Chase
+            Drive::Steady
         } else {
             Drive::Reflex
         };
@@ -88,7 +93,10 @@ pub fn collect(sight: &Sight, first: u32, count: u32, n: u32, motor: Option<&Mot
                 let read = pilot.choose(t, id, &rgb, sight, drive, motor);
                 a = read.action;
                 if let Some(m) = read.track {
-                    let best = teacher(&w, id, read);
+                    let mut teacher_view = w.clone();
+                    teacher_view.gain = 1.;
+                    teacher_view.ramp = false;
+                    let best = teacher(&teacher_view, id, read);
                     if m.id == id {
                         emit(
                             &mut out,

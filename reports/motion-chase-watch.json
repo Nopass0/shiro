@@ -1,0 +1,136 @@
+{
+  "collections": {
+    "eyes": {
+      "collection": [
+        14001,
+        300,
+        64,
+        0
+      ],
+      "sha256": "52d331ecdb3f1b82218b68571dd4c23925d4c6676dcc939a9651eb42fa305df6",
+      "rows": 59206
+    },
+    "extra-vision": {
+      "collection": [
+        14301,
+        240,
+        64,
+        1
+      ],
+      "sha256": "73263c99fe06ed09d0ab5999b3b1d453f7ef593384ac4a132c7acdf8ae1c3788",
+      "rows": 46204
+    },
+    "glyph-hard": {
+      "collection": [
+        15801,
+        80,
+        64,
+        1
+      ],
+      "sha256": "6dc704caa1037a4f919acf9b5225c53447fac68bfacd5f324a2668a060e7f098",
+      "rows": 15608
+    }
+  },
+  "seed": 51681,
+  "shape": [
+    72,
+    32,
+    7
+  ],
+  "updates": 850,
+  "batch": 384,
+  "examples_train": 93648,
+  "examples_dev": 27370,
+  "model_sha256": "56ae7a2dfce9a28d8969c61cace6db3ac05a53f880f689cb58710ea745a231ab",
+  "candidates": {
+    "original": {
+      "normal": {
+        "counts": [
+          1258,
+          1228,
+          1231,
+          1194,
+          1240,
+          1220,
+          4391
+        ],
+        "foreground": 7371,
+        "not_foreground": 4391,
+        "recognized_top1": 7334,
+        "accepted": 7262,
+        "accepted_correct": 7251,
+        "wrong_class": 1,
+        "wrong_patch": 10,
+        "recall": 0.98372,
+        "precision": 0.998485
+      },
+      "perturbed": {
+        "counts": [
+          1602,
+          1562,
+          1594,
+          1579,
+          1495,
+          1570,
+          6206
+        ],
+        "foreground": 9402,
+        "not_foreground": 6206,
+        "recognized_top1": 9235,
+        "accepted": 8911,
+        "accepted_correct": 8894,
+        "wrong_class": 7,
+        "wrong_patch": 10,
+        "recall": 0.945969,
+        "precision": 0.998092
+      }
+    },
+    "augmented": {
+      "normal": {
+        "counts": [
+          1258,
+          1228,
+          1231,
+          1194,
+          1240,
+          1220,
+          4391
+        ],
+        "foreground": 7371,
+        "not_foreground": 4391,
+        "recognized_top1": 7339,
+        "accepted": 7256,
+        "accepted_correct": 7246,
+        "wrong_class": 0,
+        "wrong_patch": 10,
+        "recall": 0.983042,
+        "precision": 0.998622
+      },
+      "perturbed": {
+        "counts": [
+          1602,
+          1562,
+          1594,
+          1579,
+          1495,
+          1570,
+          6206
+        ],
+        "foreground": 9402,
+        "not_foreground": 6206,
+        "recognized_top1": 9327,
+        "accepted": 9090,
+        "accepted_correct": 9080,
+        "wrong_class": 1,
+        "wrong_patch": 9,
+        "recall": 0.965752,
+        "precision": 0.9989
+      }
+    }
+  },
+  "parity": {
+    "rows": 27370,
+    "max_error": 4.76837158203125e-06,
+    "mean_error": 4.981084771316091e-07
+  }
+}

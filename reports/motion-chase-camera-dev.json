@@ -1,0 +1,578 @@
+{
+  "seed_range": [
+    16001,
+    16024
+  ],
+  "phase": "development",
+  "initial_optics": {
+    "optic1": {
+      "seeds": [
+        16001,
+        16036
+      ],
+      "n": 432,
+      "quantiles": [
+        0.5,
+        0.95,
+        1.0
+      ],
+      "metrics": {
+        "focal_error_px": [
+          2.0725,
+          8.8775,
+          22.622
+        ],
+        "tilt_error_deg": [
+          0.5935,
+          1.7469,
+          19.119
+        ],
+        "gain_error_pct": [
+          1.4286,
+          6.2619,
+          58.7302
+        ],
+        "time_us": [
+          4105.875,
+          13490.857,
+          121164.12
+        ]
+      }
+    },
+    "optic2": {
+      "seeds": [
+        16001,
+        16036
+      ],
+      "n": 432,
+      "quantiles": [
+        0.5,
+        0.95,
+        1.0
+      ],
+      "metrics": {
+        "focal_error_px": [
+          3.242,
+          18.192,
+          35.809
+        ],
+        "tilt_error_deg": [
+          0.6745,
+          3.1988,
+          19.119
+        ],
+        "gain_error_pct": [
+          2.9,
+          14.7521,
+          58.7302
+        ],
+        "time_us": [
+          1514.54,
+          2239.571,
+          16414.37
+        ]
+      }
+    },
+    "optic4": {
+      "seeds": [
+        16001,
+        16036
+      ],
+      "n": 432,
+      "quantiles": [
+        0.5,
+        0.95,
+        1.0
+      ],
+      "metrics": {
+        "focal_error_px": [
+          2.0725,
+          8.4234,
+          18.688
+        ],
+        "tilt_error_deg": [
+          0.5935,
+          1.741,
+          4.771
+        ],
+        "gain_error_pct": [
+          1.4286,
+          6.2619,
+          38.9474
+        ],
+        "time_us": [
+          3506.84,
+          9017.228,
+          36251.86
+        ]
+      }
+    }
+  },
+  "routes": {
+    "default": {
+      "base_Chase": {
+        "n": 72,
+        "done": 68,
+        "goals": 207,
+        "ticks": 8670,
+        "wrong": 0,
+        "tags": 420,
+        "springs": 277,
+        "joint": 218,
+        "bad": 0,
+        "stale": 0,
+        "peak_us": 3211.87
+      },
+      "align_Align": {
+        "n": 72,
+        "done": 68,
+        "goals": 209,
+        "ticks": 8899,
+        "wrong": 0,
+        "tags": 245,
+        "springs": 257,
+        "joint": 232,
+        "bad": 0,
+        "stale": 0,
+        "peak_us": 39750.8
+      },
+      "col_Align": {
+        "n": 72,
+        "done": 69,
+        "goals": 210,
+        "ticks": 8764,
+        "wrong": 0,
+        "tags": 246,
+        "springs": 256,
+        "joint": 231,
+        "bad": 0,
+        "stale": 0,
+        "peak_us": 50328.64
+      },
+      "lens_Align": {
+        "n": 72,
+        "done": 68,
+        "goals": 207,
+        "ticks": 9033,
+        "wrong": 0,
+        "tags": 210,
+        "springs": 249,
+        "joint": 221,
+        "bad": 0,
+        "stale": 0,
+        "peak_us": 73735.38
+      },
+      "lens_Lens": {
+        "n": 72,
+        "done": 69,
+        "goals": 210,
+        "ticks": 8796,
+        "wrong": 0,
+        "tags": 306,
+        "springs": 235,
+        "joint": 212,
+        "bad": 0,
+        "stale": 0,
+        "peak_us": 136551.77
+      },
+      "lens_Steady": {
+        "n": 72,
+        "done": 68,
+        "goals": 207,
+        "ticks": 9054,
+        "wrong": 0,
+        "tags": 212,
+        "springs": 252,
+        "joint": 219,
+        "bad": 0,
+        "stale": 0,
+        "peak_us": 208949.72
+      },
+      "fine_Steady": {
+        "done": 69,
+        "goals": 210,
+        "ticks": 9098,
+        "wrong": 0,
+        "tags": 216,
+        "springs": 240,
+        "joint": 219,
+        "bad": 0,
+        "stale": 0,
+        "n": 72,
+        "peak_us": 66122.51
+      }
+    },
+    "shift": {
+      "base_Chase": {
+        "n": 72,
+        "done": 52,
+        "goals": 181,
+        "ticks": 14158,
+        "wrong": 0,
+        "tags": 378,
+        "springs": 257,
+        "joint": 198,
+        "bad": 0,
+        "stale": 0,
+        "peak_us": 10838.64
+      },
+      "align_Align": {
+        "n": 72,
+        "done": 65,
+        "goals": 200,
+        "ticks": 10709,
+        "wrong": 0,
+        "tags": 230,
+        "springs": 238,
+        "joint": 205,
+        "bad": 0,
+        "stale": 0,
+        "peak_us": 11239.33
+      },
+      "col_Align": {
+        "n": 72,
+        "done": 66,
+        "goals": 204,
+        "ticks": 10450,
+        "wrong": 0,
+        "tags": 234,
+        "springs": 239,
+        "joint": 205,
+        "bad": 0,
+        "stale": 0,
+        "peak_us": 21349.15
+      },
+      "lens_Align": {
+        "n": 72,
+        "done": 65,
+        "goals": 203,
+        "ticks": 10319,
+        "wrong": 0,
+        "tags": 222,
+        "springs": 234,
+        "joint": 196,
+        "bad": 0,
+        "stale": 0,
+        "peak_us": 41637.47
+      },
+      "lens_Lens": {
+        "n": 72,
+        "done": 65,
+        "goals": 203,
+        "ticks": 10252,
+        "wrong": 0,
+        "tags": 307,
+        "springs": 229,
+        "joint": 195,
+        "bad": 0,
+        "stale": 0,
+        "peak_us": 353462.4
+      },
+      "lens_Steady": {
+        "n": 72,
+        "done": 65,
+        "goals": 203,
+        "ticks": 10383,
+        "wrong": 0,
+        "tags": 223,
+        "springs": 238,
+        "joint": 195,
+        "bad": 0,
+        "stale": 0,
+        "peak_us": 46839.69
+      },
+      "fine_Steady": {
+        "done": 63,
+        "goals": 197,
+        "ticks": 10689,
+        "wrong": 0,
+        "tags": 422,
+        "springs": 260,
+        "joint": 190,
+        "bad": 0,
+        "stale": 0,
+        "n": 72,
+        "peak_us": 88614.08
+      }
+    },
+    "low": {
+      "base_Chase": {
+        "n": 72,
+        "done": 63,
+        "goals": 198,
+        "ticks": 10277,
+        "wrong": 0,
+        "tags": 453,
+        "springs": 283,
+        "joint": 235,
+        "bad": 0,
+        "stale": 0,
+        "peak_us": 3680.8
+      },
+      "align_Align": {
+        "n": 72,
+        "done": 66,
+        "goals": 206,
+        "ticks": 10095,
+        "wrong": 0,
+        "tags": 242,
+        "springs": 262,
+        "joint": 235,
+        "bad": 0,
+        "stale": 0,
+        "peak_us": 8970.68
+      },
+      "col_Align": {
+        "n": 72,
+        "done": 66,
+        "goals": 206,
+        "ticks": 10102,
+        "wrong": 0,
+        "tags": 243,
+        "springs": 263,
+        "joint": 236,
+        "bad": 0,
+        "stale": 0,
+        "peak_us": 37949.93
+      },
+      "lens_Align": {
+        "n": 72,
+        "done": 66,
+        "goals": 206,
+        "ticks": 10169,
+        "wrong": 0,
+        "tags": 216,
+        "springs": 251,
+        "joint": 224,
+        "bad": 0,
+        "stale": 0,
+        "peak_us": 42739.58
+      },
+      "lens_Lens": {
+        "n": 72,
+        "done": 67,
+        "goals": 207,
+        "ticks": 9917,
+        "wrong": 0,
+        "tags": 318,
+        "springs": 237,
+        "joint": 214,
+        "bad": 0,
+        "stale": 0,
+        "peak_us": 143401.7
+      },
+      "lens_Steady": {
+        "n": 72,
+        "done": 66,
+        "goals": 206,
+        "ticks": 10139,
+        "wrong": 0,
+        "tags": 215,
+        "springs": 250,
+        "joint": 229,
+        "bad": 0,
+        "stale": 0,
+        "peak_us": 41180.16
+      },
+      "fine_Steady": {
+        "done": 66,
+        "goals": 206,
+        "ticks": 10426,
+        "wrong": 0,
+        "tags": 222,
+        "springs": 244,
+        "joint": 221,
+        "bad": 0,
+        "stale": 0,
+        "n": 72,
+        "peak_us": 24432.98
+      }
+    },
+    "high": {
+      "base_Chase": {
+        "n": 72,
+        "done": 67,
+        "goals": 206,
+        "ticks": 9208,
+        "wrong": 0,
+        "tags": 354,
+        "springs": 331,
+        "joint": 265,
+        "bad": 0,
+        "stale": 0,
+        "peak_us": 3058.88
+      },
+      "align_Align": {
+        "n": 72,
+        "done": 69,
+        "goals": 210,
+        "ticks": 8852,
+        "wrong": 0,
+        "tags": 218,
+        "springs": 241,
+        "joint": 206,
+        "bad": 0,
+        "stale": 0,
+        "peak_us": 14266.08
+      },
+      "col_Align": {
+        "n": 72,
+        "done": 69,
+        "goals": 210,
+        "ticks": 8835,
+        "wrong": 0,
+        "tags": 221,
+        "springs": 241,
+        "joint": 208,
+        "bad": 0,
+        "stale": 0,
+        "peak_us": 13459.0
+      },
+      "lens_Align": {
+        "n": 72,
+        "done": 69,
+        "goals": 210,
+        "ticks": 8856,
+        "wrong": 0,
+        "tags": 212,
+        "springs": 246,
+        "joint": 206,
+        "bad": 0,
+        "stale": 0,
+        "peak_us": 62504.0
+      },
+      "lens_Lens": {
+        "n": 72,
+        "done": 69,
+        "goals": 210,
+        "ticks": 8633,
+        "wrong": 0,
+        "tags": 299,
+        "springs": 227,
+        "joint": 191,
+        "bad": 0,
+        "stale": 0,
+        "peak_us": 30280.69
+      },
+      "lens_Steady": {
+        "n": 72,
+        "done": 69,
+        "goals": 210,
+        "ticks": 8849,
+        "wrong": 0,
+        "tags": 211,
+        "springs": 245,
+        "joint": 209,
+        "bad": 0,
+        "stale": 0,
+        "peak_us": 48802.09
+      },
+      "fine_Steady": {
+        "done": 69,
+        "goals": 210,
+        "ticks": 9025,
+        "wrong": 0,
+        "tags": 217,
+        "springs": 227,
+        "joint": 192,
+        "bad": 0,
+        "stale": 0,
+        "n": 72,
+        "peak_us": 19169.43
+      }
+    },
+    "ramp": {
+      "base_Chase": {
+        "n": 72,
+        "done": 49,
+        "goals": 172,
+        "ticks": 14464,
+        "wrong": 0,
+        "tags": 328,
+        "springs": 245,
+        "joint": 198,
+        "bad": 0,
+        "stale": 0,
+        "peak_us": 5752.16
+      },
+      "align_Align": {
+        "n": 72,
+        "done": 62,
+        "goals": 197,
+        "ticks": 12422,
+        "wrong": 0,
+        "tags": 246,
+        "springs": 327,
+        "joint": 254,
+        "bad": 0,
+        "stale": 0,
+        "peak_us": 10113.1
+      },
+      "col_Align": {
+        "n": 72,
+        "done": 62,
+        "goals": 196,
+        "ticks": 12306,
+        "wrong": 0,
+        "tags": 246,
+        "springs": 331,
+        "joint": 251,
+        "bad": 0,
+        "stale": 0,
+        "peak_us": 5922.87
+      },
+      "lens_Align": {
+        "n": 72,
+        "done": 62,
+        "goals": 197,
+        "ticks": 12161,
+        "wrong": 0,
+        "tags": 208,
+        "springs": 310,
+        "joint": 248,
+        "bad": 0,
+        "stale": 0,
+        "peak_us": 96876.06
+      },
+      "lens_Lens": {
+        "n": 72,
+        "done": 64,
+        "goals": 199,
+        "ticks": 11490,
+        "wrong": 0,
+        "tags": 327,
+        "springs": 269,
+        "joint": 225,
+        "bad": 0,
+        "stale": 0,
+        "peak_us": 76407.37
+      },
+      "lens_Steady": {
+        "n": 72,
+        "done": 65,
+        "goals": 201,
+        "ticks": 11008,
+        "wrong": 0,
+        "tags": 213,
+        "springs": 253,
+        "joint": 208,
+        "bad": 0,
+        "stale": 0,
+        "peak_us": 67682.02
+      },
+      "fine_Steady": {
+        "done": 64,
+        "goals": 200,
+        "ticks": 10945,
+        "wrong": 0,
+        "tags": 214,
+        "springs": 224,
+        "joint": 193,
+        "bad": 0,
+        "stale": 0,
+        "n": 72,
+        "peak_us": 200132.22
+      }
+    }
+  }
+}
