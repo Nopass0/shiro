@@ -1,0 +1,539 @@
+{
+  "scope": "Private Win32 DIB. Trajectories from our original synthetic simulator. No client game, desktop capture or input injection. Windows MSVC and packaged GNU LLVM builds have separate timing data.",
+  "windows_reference": {
+    "run": 52688694771,
+    "job": 163059973729,
+    "artifact_id": 18215525633,
+    "artifact_sha256": "690be643f657a251153a87b80585e38b0c00d3705f8099f7bc2118a15afa8abf",
+    "parity": {
+      "java_baseline": "df842cc73937e33a82eaecb29e0fa282d48f725ccc824ea7c8e959dbf187ba87",
+      "model": "44c212dd12b7c38d6f662c4ac871bdedea135cb57762591d76cc385b857f0f26",
+      "ordinary": {
+        "trials": 1440,
+        "sha256_sorted_progress_10_decimals": "da5a14e146552443834050f8494635f1c794fd1edc0fc06ce535af65f6d30307",
+        "java_original_csv": "137ad310ac526cb6020a28e3d4a89caf22e5947f0b199e2e5aa7deecb71af765"
+      },
+      "perspective": {
+        "trials": 1440,
+        "sha256_sorted_progress_10_decimals": "f2ade3d7566f5026bd6ce5b45e64ab131b1a0348e6fad9e8f3c44ff460c9ac2e",
+        "java_original_csv": "147803c86bb43744a13a435f853156517ac0e0fbb6e2e70018800027f662a73c"
+      }
+    },
+    "runner": {
+      "commit": "789eb776e2b815fc1f7c66ada676f199659bba33",
+      "rust": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+      "target": "x86_64-pc-windows-msvc",
+      "cpu": "AMD EPYC 9V74 80-Core Processor",
+      "logical_processors": 4,
+      "os": "Microsoft Windows Server 2025 Datacenter",
+      "version": "10.0.26100",
+      "arch": "64-bit"
+    },
+    "summary": {
+      "fixture": "Shiro Gates / isolated Win32 WM_TIMER",
+      "input": "WM_KEYDOWN, WM_LBUTTONDOWN and WM_LBUTTONUP posted to own HWND",
+      "capture": "own 1280x824 DIB before scaling",
+      "seed": 48332,
+      "joint_turn_at_51_deg": -0.998345,
+      "elapsed_ms": 23417.081,
+      "ms": {
+        "successive_timer_steps_within_trial": {
+          "n": 459,
+          "p50": 47.5114,
+          "p95": 63.3222,
+          "max": 78.7972,
+          "gt50": 162
+        },
+        "rgb_action_only_on_changed_input": {
+          "n": 307,
+          "p50": 0.0267,
+          "p95": 0.03,
+          "max": 0.0525,
+          "gt50": 0
+        },
+        "simulation_step": {
+          "n": 463,
+          "p50": 0.2838,
+          "p95": 0.3456,
+          "max": 0.6378,
+          "gt50": 0
+        },
+        "step_and_dib_no_present_or_file_io": {
+          "n": 463,
+          "p50": 5.1372,
+          "p95": 5.6626,
+          "max": 7.6525,
+          "gt50": 0
+        }
+      },
+      "trials": [
+        {
+          "driver": "Pace",
+          "rate": "Full",
+          "result": "Finished",
+          "tick": 87,
+          "gates": 3,
+          "finish_tick": 87,
+          "obstacle_hits": 0,
+          "jumps": 3,
+          "jump_while_turning_and_forward": 1,
+          "actions": 87,
+          "repeated_frames": 0,
+          "actions_on_repeat": 0,
+          "disabled_tick": 0
+        },
+        {
+          "driver": "Gates",
+          "rate": "Mixed",
+          "result": "Timeout",
+          "tick": 160,
+          "gates": 3,
+          "finish_tick": 0,
+          "obstacle_hits": 0,
+          "jumps": 3,
+          "jump_while_turning_and_forward": 1,
+          "actions": 83,
+          "repeated_frames": 76,
+          "actions_on_repeat": 0,
+          "disabled_tick": 160
+        },
+        {
+          "driver": "Pace",
+          "rate": "Mixed",
+          "result": "Finished",
+          "tick": 156,
+          "gates": 3,
+          "finish_tick": 156,
+          "obstacle_hits": 1,
+          "jumps": 10,
+          "jump_while_turning_and_forward": 9,
+          "actions": 81,
+          "repeated_frames": 75,
+          "actions_on_repeat": 0,
+          "disabled_tick": 0
+        },
+        {
+          "driver": "Pace",
+          "rate": "Full",
+          "result": "Interrupted",
+          "tick": 60,
+          "gates": 2,
+          "finish_tick": 0,
+          "obstacle_hits": 0,
+          "jumps": 2,
+          "jump_while_turning_and_forward": 1,
+          "actions": 56,
+          "repeated_frames": 4,
+          "actions_on_repeat": 0,
+          "disabled_tick": 60
+        }
+      ]
+    },
+    "images": {
+      "finish.png": "3a56af912a41563b609d35ce9f9bdf988b065b9f3febc44f243851e89f1726dc",
+      "pace.png": "3deb59fa838e44c65ad2271a518513a748f5dd2f37c38c5b8db4a9a793079aa5",
+      "ready.png": "9fd34fdd5285345d57bb0cf154899a0fbd9f09bc6692d7595c73899a7358ed2d",
+      "stopped.png": "b37689fbb42f516e33dedb2ac60bd69b11eac3f878ec861ade6d4e7f7d73bccb",
+      "timeout.png": "ea3b18d49275d7bd8769a2fc9b87cfb9c9095f798efd77b5a1b505a6073b1dec",
+      "turn.png": "5f0c0cef19eda07d241d5e08ed8dc3eaa251778d853d185e60fac2426bf740c9"
+    }
+  },
+  "windows_comparison": {
+    "run": 52689542554,
+    "job": 163062753176,
+    "artifact_id": 18215017350,
+    "artifact_sha256": "91626014688760d2c12a2bdbaa2238e66bfda08e662c397773f242e4f2a76bc4",
+    "classic": {
+      "fixture": "Shiro Gates / isolated Win32 event loop",
+      "scheduler": "WM_TIMER_12ms",
+      "idle": {
+        "timer_polls": 90,
+        "process_cpu_ms": 0.0,
+        "wall_ms": 1507.884
+      },
+      "active": {
+        "timer_polls": 1389,
+        "process_cpu_ms": 5921.875
+      },
+      "input": "WM_KEYDOWN, WM_LBUTTONDOWN and WM_LBUTTONUP posted to own HWND",
+      "capture": "own 1280x824 DIB before scaling",
+      "seed": 48332,
+      "joint_turn_at_51_deg": -0.998345,
+      "elapsed_ms": 23217.59,
+      "ms": {
+        "successive_timer_steps_within_trial": {
+          "n": 459,
+          "p50": 47.4929,
+          "p95": 63.3568,
+          "max": 79.1223,
+          "gt50": 157
+        },
+        "absolute_deviation_from_50ms": {
+          "n": 459,
+          "p50": 2.8507,
+          "p95": 18.3056,
+          "max": 34.1411,
+          "gt50": 0
+        },
+        "rgb_action_only_on_changed_input": {
+          "n": 307,
+          "p50": 0.0265,
+          "p95": 0.0299,
+          "max": 0.0776,
+          "gt50": 0
+        },
+        "simulation_step": {
+          "n": 463,
+          "p50": 0.2858,
+          "p95": 0.35,
+          "max": 0.4519,
+          "gt50": 0
+        },
+        "step_and_dib_no_present_or_file_io": {
+          "n": 463,
+          "p50": 5.1004,
+          "p95": 5.6417,
+          "max": 7.2874,
+          "gt50": 0
+        }
+      },
+      "trials": [
+        {
+          "driver": "Pace",
+          "rate": "Full",
+          "result": "Finished",
+          "tick": 87,
+          "gates": 3,
+          "finish_tick": 87,
+          "obstacle_hits": 0,
+          "jumps": 3,
+          "jump_while_turning_and_forward": 1,
+          "actions": 87,
+          "repeated_frames": 0,
+          "actions_on_repeat": 0,
+          "disabled_tick": 0
+        },
+        {
+          "driver": "Gates",
+          "rate": "Mixed",
+          "result": "Timeout",
+          "tick": 160,
+          "gates": 3,
+          "finish_tick": 0,
+          "obstacle_hits": 0,
+          "jumps": 3,
+          "jump_while_turning_and_forward": 1,
+          "actions": 83,
+          "repeated_frames": 76,
+          "actions_on_repeat": 0,
+          "disabled_tick": 160
+        },
+        {
+          "driver": "Pace",
+          "rate": "Mixed",
+          "result": "Finished",
+          "tick": 156,
+          "gates": 3,
+          "finish_tick": 156,
+          "obstacle_hits": 1,
+          "jumps": 10,
+          "jump_while_turning_and_forward": 9,
+          "actions": 81,
+          "repeated_frames": 75,
+          "actions_on_repeat": 0,
+          "disabled_tick": 0
+        },
+        {
+          "driver": "Pace",
+          "rate": "Full",
+          "result": "Interrupted",
+          "tick": 60,
+          "gates": 2,
+          "finish_tick": 0,
+          "obstacle_hits": 0,
+          "jumps": 2,
+          "jump_while_turning_and_forward": 1,
+          "actions": 56,
+          "repeated_frames": 4,
+          "actions_on_repeat": 0,
+          "disabled_tick": 60
+        }
+      ]
+    },
+    "runner": {
+      "commit": "a8a5da2adf10facc6e66ac61e4c231283c1d7c36",
+      "rust": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+      "target": "x86_64-pc-windows-msvc",
+      "cpu": "AMD EPYC 9V74 80-Core Processor",
+      "logical_processors": 4,
+      "os": "Microsoft Windows Server 2025 Datacenter",
+      "version": "10.0.26100",
+      "arch": "64-bit"
+    },
+    "summary": {
+      "fixture": "Shiro Gates / isolated Win32 event loop",
+      "scheduler": "waitable_high",
+      "idle": {
+        "timer_polls": 0,
+        "process_cpu_ms": 0.0,
+        "wall_ms": 1499.359
+      },
+      "active": {
+        "timer_polls": 463,
+        "process_cpu_ms": 5703.125
+      },
+      "input": "WM_KEYDOWN, WM_LBUTTONDOWN and WM_LBUTTONUP posted to own HWND",
+      "capture": "own 1280x824 DIB before scaling",
+      "seed": 48332,
+      "joint_turn_at_51_deg": -0.998345,
+      "elapsed_ms": 23218.166,
+      "ms": {
+        "successive_timer_steps_within_trial": {
+          "n": 459,
+          "p50": 49.9509,
+          "p95": 50.4335,
+          "max": 50.5291,
+          "gt50": 190
+        },
+        "absolute_deviation_from_50ms": {
+          "n": 459,
+          "p50": 0.1915,
+          "p95": 0.4408,
+          "max": 0.638,
+          "gt50": 0
+        },
+        "rgb_action_only_on_changed_input": {
+          "n": 307,
+          "p50": 0.0266,
+          "p95": 0.03,
+          "max": 0.0406,
+          "gt50": 0
+        },
+        "simulation_step": {
+          "n": 463,
+          "p50": 0.2808,
+          "p95": 0.3275,
+          "max": 0.4754,
+          "gt50": 0
+        },
+        "step_and_dib_no_present_or_file_io": {
+          "n": 463,
+          "p50": 5.0972,
+          "p95": 5.6278,
+          "max": 20.4578,
+          "gt50": 0
+        }
+      },
+      "trials": [
+        {
+          "driver": "Pace",
+          "rate": "Full",
+          "result": "Finished",
+          "tick": 87,
+          "gates": 3,
+          "finish_tick": 87,
+          "obstacle_hits": 0,
+          "jumps": 3,
+          "jump_while_turning_and_forward": 1,
+          "actions": 87,
+          "repeated_frames": 0,
+          "actions_on_repeat": 0,
+          "disabled_tick": 0
+        },
+        {
+          "driver": "Gates",
+          "rate": "Mixed",
+          "result": "Timeout",
+          "tick": 160,
+          "gates": 3,
+          "finish_tick": 0,
+          "obstacle_hits": 0,
+          "jumps": 3,
+          "jump_while_turning_and_forward": 1,
+          "actions": 83,
+          "repeated_frames": 76,
+          "actions_on_repeat": 0,
+          "disabled_tick": 160
+        },
+        {
+          "driver": "Pace",
+          "rate": "Mixed",
+          "result": "Finished",
+          "tick": 156,
+          "gates": 3,
+          "finish_tick": 156,
+          "obstacle_hits": 1,
+          "jumps": 10,
+          "jump_while_turning_and_forward": 9,
+          "actions": 81,
+          "repeated_frames": 75,
+          "actions_on_repeat": 0,
+          "disabled_tick": 0
+        },
+        {
+          "driver": "Pace",
+          "rate": "Full",
+          "result": "Interrupted",
+          "tick": 60,
+          "gates": 2,
+          "finish_tick": 0,
+          "obstacle_hits": 0,
+          "jumps": 2,
+          "jump_while_turning_and_forward": 1,
+          "actions": 56,
+          "repeated_frames": 4,
+          "actions_on_repeat": 0,
+          "disabled_tick": 60
+        }
+      ]
+    },
+    "images": {
+      "finish.png": "3a56af912a41563b609d35ce9f9bdf988b065b9f3febc44f243851e89f1726dc",
+      "pace.png": "b098377d60ccf0d75b5ca3cc84601335fd002468bdabb58a6a55fdbba10d92d0",
+      "ready.png": "9fd34fdd5285345d57bb0cf154899a0fbd9f09bc6692d7595c73899a7358ed2d",
+      "stopped.png": "b37689fbb42f516e33dedb2ac60bd69b11eac3f878ec861ade6d4e7f7d73bccb",
+      "timeout.png": "7b765a6d6db68c0d46def0e02f7f50a9ef89a8a90fafe9038f10bce6dec2618e",
+      "turn.png": "5f0c0cef19eda07d241d5e08ed8dc3eaa251778d853d185e60fac2426bf740c9"
+    }
+  },
+  "portable": {
+    "filename": "Shiro-Gates-Windows-x64.zip",
+    "zip_bytes": 377064,
+    "zip_sha256": "ac856c1c480a3215f6dc3ad00f580d63678e84bbb96ee7e7f464e230395aa721",
+    "exe_bytes": 470528,
+    "exe_sha256": "b608f6d56e80e1bfe96a40342c7e44f5d7c928fcf5218a6df1a88c50dd967569",
+    "compiler": "rustc 1.101.0 (4fe83d837 2026-12-22), LLVM MinGW clang 23.1.8 x86_64-pc-windows-gnullvm",
+    "repeat_bytes_equal": true,
+    "wine_self_test": {
+      "fixture": "Shiro Gates / isolated Win32 event loop",
+      "scheduler": "waitable_high",
+      "idle": {
+        "timer_polls": 0,
+        "process_cpu_ms": 10.0,
+        "wall_ms": 1520.279
+      },
+      "active": {
+        "timer_polls": 463,
+        "process_cpu_ms": 11020.0
+      },
+      "input": "WM_KEYDOWN, WM_LBUTTONDOWN and WM_LBUTTONUP posted to own HWND",
+      "capture": "own 1280x824 DIB before scaling",
+      "seed": 48332,
+      "joint_turn_at_51_deg": -0.998345,
+      "elapsed_ms": 27770.375,
+      "ms": {
+        "successive_timer_steps_within_trial": {
+          "n": 459,
+          "p50": 50.0978,
+          "p95": 66.778,
+          "max": 766.9566,
+          "gt50": 250
+        },
+        "absolute_deviation_from_50ms": {
+          "n": 459,
+          "p50": 0.8784,
+          "p95": 23.6032,
+          "max": 716.9566,
+          "gt50": 12
+        },
+        "rgb_action_only_on_changed_input": {
+          "n": 307,
+          "p50": 0.0391,
+          "p95": 0.2683,
+          "max": 3.5332,
+          "gt50": 0
+        },
+        "simulation_step": {
+          "n": 463,
+          "p50": 0.4459,
+          "p95": 2.7981,
+          "max": 31.6826,
+          "gt50": 0
+        },
+        "step_and_dib_no_present_or_file_io": {
+          "n": 463,
+          "p50": 16.969,
+          "p95": 48.829,
+          "max": 488.5485,
+          "gt50": 22
+        }
+      },
+      "trials": [
+        {
+          "driver": "Pace",
+          "rate": "Full",
+          "result": "Finished",
+          "tick": 87,
+          "gates": 3,
+          "finish_tick": 87,
+          "obstacle_hits": 0,
+          "jumps": 3,
+          "jump_while_turning_and_forward": 1,
+          "actions": 87,
+          "repeated_frames": 0,
+          "actions_on_repeat": 0,
+          "disabled_tick": 0
+        },
+        {
+          "driver": "Gates",
+          "rate": "Mixed",
+          "result": "Timeout",
+          "tick": 160,
+          "gates": 3,
+          "finish_tick": 0,
+          "obstacle_hits": 0,
+          "jumps": 3,
+          "jump_while_turning_and_forward": 1,
+          "actions": 83,
+          "repeated_frames": 76,
+          "actions_on_repeat": 0,
+          "disabled_tick": 160
+        },
+        {
+          "driver": "Pace",
+          "rate": "Mixed",
+          "result": "Finished",
+          "tick": 156,
+          "gates": 3,
+          "finish_tick": 156,
+          "obstacle_hits": 1,
+          "jumps": 10,
+          "jump_while_turning_and_forward": 9,
+          "actions": 81,
+          "repeated_frames": 75,
+          "actions_on_repeat": 0,
+          "disabled_tick": 0
+        },
+        {
+          "driver": "Pace",
+          "rate": "Full",
+          "result": "Interrupted",
+          "tick": 60,
+          "gates": 2,
+          "finish_tick": 0,
+          "obstacle_hits": 0,
+          "jumps": 2,
+          "jump_while_turning_and_forward": 1,
+          "actions": 56,
+          "repeated_frames": 4,
+          "actions_on_repeat": 0,
+          "disabled_tick": 60
+        }
+      ]
+    }
+  },
+  "media": {
+    "file": "370-gates-replay.mp4",
+    "sha256": "6d94d92d219b15e169dc82f355d44023bdab6d5b0ee7b26a3153d9c16ab9ae1c",
+    "source": "Win32 GNU LLVM 789eb77 on Wine. 463 saved DIBs, encoded 20 Hz nominal simulation time, 23.15 s. Not a screen capture or measured wall clock."
+  },
+  "local_parity": {
+    "runs_per_target": 2880,
+    "java_reference": "reports/motion-pace-held.json",
+    "max_abs_progress_delta": {
+      "x86_64-unknown-linux-gnu": 3.3306690738754696e-16,
+      "x86_64-pc-windows-gnullvm": 0.0
+    },
+    "mismatched_counters": 0
+  }
+}

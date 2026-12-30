@@ -1,0 +1,160 @@
+"""Build the portable x64 Win32 exercise with Rust + LLVM MinGW. No downloads."""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+from pathlib import Path
+import shutil
+import struct
+import subprocess
+import tempfile
+import zipfile
+
+ROOT = Path(__file__).resolve().parents[1]
+SRC = ROOT / "integrations/course"
+BINARY = "ShiroGates.exe"
+TARGET = "x86_64-pc-windows-gnullvm"
+MODEL = "44c212dd12b7c38d6f662c4ac871bdedea135cb57762591d76cc385b857f0f26"
+
+
+def sha(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()
+
+
+def glyph(size: int) -> bytes:
+    """A turquoise gate over a coral take-off strip, matching our own renderer."""
+    dib = bytearray()
+    mask = bytearray()
+    for y in reversed(range(size)):
+        line = 0
+        for x in range(size):
+            a, b = 64 * (x + 0.5) / size, 64 * (y + 0.5) / size
+            corner = max(0, abs(a - 32) - 19) ** 2 + max(0, abs(b - 32) - 19) ** 2
+            color = 0 if corner > 121 else 0xFF0E1823
+            if 12 <= a < 52 and 10 <= b < 50 and (a < 19 or a >= 45 or b < 17):
+                color = 0xFF51E4BD
+            if abs(a - 32) <= 9 and 22 + abs(a - 32) <= b < 29 + abs(a - 32):
+                color = 0xFFF2F6F9
+            if 10 <= a < 54 and 45 <= b < 53:
+                color = 0xFFFF957D
+            dib.extend(struct.pack("<I", color))
+            line = line * 2 + (color == 0)
+        stride = (size + 31) // 32 * 4
+        mask.extend((line << (8 * stride - size)).to_bytes(stride, "big"))
+    return struct.pack("<IIIHHIIIIII", 40, size, 2 * size, 1, 32, 0, len(dib), 0, 0, 0, 0) + dib + mask
+
+
+def resource(tmp: Path) -> Path:
+    sizes = (16, 24, 32, 48, 64)
+    icon = bytearray(struct.pack("<HHH", 0, 1, len(sizes)))
+    data = bytearray()
+    for size in sizes:
+        block = glyph(size)
+        offset = 6 + 16 * len(sizes) + len(data)
+        icon.extend(struct.pack("<BBBBHHII", size, size, 0, 0, 1, 32, len(block), offset))
+        data.extend(block)
+    (tmp / "gates.ico").write_bytes(icon + data)
+    (tmp / "app.rc").write_text(r'''1 ICON "gates.ico"
+1 VERSIONINFO
+ FILEVERSION 1,0,0,0
+ PRODUCTVERSION 1,0,0,0
+ FILEOS 0x40004
+ FILETYPE 1
+BEGIN
+ BLOCK "StringFileInfo"
+ BEGIN
+  BLOCK "040904b0"
+  BEGIN
+   VALUE "FileDescription", "Shiro Gates - local 3D training course"
+   VALUE "FileVersion", "1.0.0"
+   VALUE "ProductName", "Shiro Gates"
+   VALUE "ProductVersion", "1.0.0"
+   VALUE "OriginalFilename", "ShiroGates.exe"
+  END
+ END
+ BLOCK "VarFileInfo"
+ BEGIN
+  VALUE "Translation", 0x409, 1200
+ END
+END
+''', encoding="ascii")
+    subprocess.run(["x86_64-w64-mingw32-windres", "app.rc", "-O", "coff", "-o", "app.o"], cwd=tmp, check=True)
+    return tmp / "app.o"
+
+
+def verify(exe: Path) -> None:
+    pe = exe.read_bytes()
+    base = struct.unpack_from("<I", pe, 60)[0]
+    if (pe[:2] != b"MZ" or pe[base:base+6] != b"PE\0\0\x64\x86"
+            or struct.unpack_from("<H", pe, base + 24 + 68)[0] != 2):
+        raise ValueError("Not an AMD64 Windows GUI application")
+    report = subprocess.check_output(["llvm-readobj", "--coff-imports", exe], text=True)
+    dlls = {line.split("Name: ", 1)[1].lower() for line in report.splitlines() if line.startswith("  Name: ")}
+    required = {"kernel32.dll", "user32.dll", "gdi32.dll"}
+    unexpected = {dll for dll in dlls - required - {"ntdll.dll", "bcryptprimitives.dll"}
+                  if not dll.startswith(("api-ms-win-core-", "api-ms-win-crt-"))}
+    if required - dlls or unexpected:
+        raise ValueError(f"Unexpected Win32 import set: {sorted(dlls)}")
+    for name in ("SendInput", "GetAsyncKeyState", "GetDesktopWindow", "GetWindowDC", "BitBlt"):
+        if "Symbol: " + name + " " in report:
+            raise ValueError(f"Unexpected interactive import {name}")
+
+
+def payload(tmp: Path) -> dict[str, bytes]:
+    if sha((ROOT / "models/motion/course.bin").read_bytes()) != MODEL:
+        raise ValueError("Model does not match the locked benchmark")
+    executable = tmp / BINARY
+    obj = resource(tmp)
+    subprocess.run([
+        "rustc", "--edition=2021", "--target", TARGET, "-Clinker=x86_64-w64-mingw32-clang",
+        "-Copt-level=3", "-Ccodegen-units=1", "-Ctarget-cpu=x86-64", "-Cpanic=abort", "-Cstrip=symbols",
+        "-Clink-arg=-Wl,--no-insert-timestamp", f"-Clink-arg={obj}",
+        f"--remap-path-prefix={ROOT}=.", f"--remap-path-prefix={Path.home()}=/rust",
+        "integrations/course/src/main.rs", "-o", executable,
+    ], cwd=ROOT, check=True)
+    verify(executable)
+    rust = Path(subprocess.check_output(["rustc", "--print", "sysroot"], text=True).strip()) / "share/doc/rust"
+    mingw = Path(shutil.which("x86_64-w64-mingw32-clang")).parent.parent
+    files = {
+        BINARY: executable.read_bytes(),
+        "START.txt": (SRC / "START.txt").read_text(encoding="utf-8").replace("\n", "\r\n").encode("utf-8-sig"),
+        "notices/Rust-COPYRIGHT-library.html": (rust / "COPYRIGHT-library.html").read_bytes(),
+        "notices/LLVM-LICENSE.txt": (mingw / "LICENSE.TXT").read_bytes(),
+        "notices/COPYING.MinGW-w64-runtime.txt": (SRC / "COPYING.MinGW-w64-runtime.txt").read_bytes(),
+    }
+    for p in sorted((rust / "licenses").glob("*.txt")):
+        files["notices/licenses/" + p.name] = p.read_bytes()
+    if "notices/licenses/MIT.txt" not in files:
+        raise ValueError("Missing Rust library notices")
+    files["CHECKSUMS.txt"] = "".join(f"{sha(data)}  {path}\r\n" for path, data in sorted(files.items())).encode("ascii")
+    return files
+
+
+def build(dest: Path) -> None:
+    checksum = dest.with_suffix(".zip.sha256")
+    if dest.suffix != ".zip" or dest.exists() or checksum.exists():
+        raise ValueError("Specify a new .zip path")
+    with tempfile.TemporaryDirectory(prefix="shiro-gates-") as d:
+        files = payload(Path(d))
+    with zipfile.ZipFile(dest, "x") as archive:
+        for name, data in sorted(files.items()):
+            item = zipfile.ZipInfo("ShiroGates/" + name, (2026, 12, 30, 0, 0, 0))
+            item.external_attr = 0o100644 << 16
+            archive.writestr(item, data, zipfile.ZIP_DEFLATED, compresslevel=9)
+    with zipfile.ZipFile(dest) as archive:
+        if archive.testzip() or len(archive.namelist()) != len(files):
+            raise ValueError("Archive failed validation")
+        if any(archive.read("ShiroGates/" + k) != v for k, v in files.items()):
+            raise ValueError("Archive payload mismatch")
+    line = f"{sha(dest.read_bytes())}  {dest.name}\n"
+    with checksum.open("x", encoding="ascii") as out:
+        out.write(line)
+    print(line.strip())
+    print(f"{sha(files[BINARY])}  {BINARY} ({len(files[BINARY])} bytes)")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("zip", type=Path, help="New archive path")
+    build(parser.parse_args().zip)
