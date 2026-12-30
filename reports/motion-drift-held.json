@@ -1,0 +1,2756 @@
+{
+  "freeze": "8434b3eecab0493d78c3e35ba1e1f1b04c44f64943acc43b5ef8951ea0a1003b",
+  "rows": [
+    {
+      "group": "c09",
+      "shard": 109,
+      "offset": 489718272,
+      "episode": "c09/05557",
+      "fold": "test",
+      "count": 5338,
+      "actions_sha256": "c1251660d928cc6c0bf613e088df850aba369ca6d1778accb575b12d582dad6d",
+      "bytes": 119001734,
+      "start": 490473472,
+      "sha256": "b317fb2c67ea8c24a53dcf43c0f81e872b54f4b433c7c6d0e1ef79d9549a1c87",
+      "axis_agreement": [
+        0.95803,
+        0.95447
+      ]
+    },
+    {
+      "group": "c07",
+      "shard": 234,
+      "offset": 1338588160,
+      "episode": "c07/15679",
+      "fold": "test",
+      "count": 5888,
+      "actions_sha256": "ba37c6410b3735c4ba7bcca113bba69f39e2ef2ec6b35a7451b79d73cc18e38f",
+      "bytes": 121213049,
+      "start": 1339426304,
+      "sha256": "41dd4b02ad16f17ab6673cb0c7f28ab85c7cbb62bc2fbe6fd2b39c0427fc5897",
+      "axis_agreement": [
+        0.96144,
+        0.96501
+      ]
+    },
+    {
+      "group": "c07",
+      "shard": 6,
+      "offset": 1388669440,
+      "episode": "c07/00354",
+      "fold": "test",
+      "count": 5939,
+      "actions_sha256": "35646d19f2cfe3b542687a8db99a0b1556610b2a17681634bc5eecd41c42a2b8",
+      "bytes": 106971209,
+      "start": 1389518336,
+      "sha256": "5986b9e29047fae754ffdb316c2c2be68c9ab2e109aefc56c60b8efd44ee8173",
+      "axis_agreement": [
+        0.91007,
+        0.9094
+      ]
+    },
+    {
+      "group": "c09",
+      "shard": 47,
+      "offset": 789650944,
+      "episode": "c09/02203",
+      "fold": "test",
+      "count": 5431,
+      "actions_sha256": "5cbfa412fc8dded33e3367a4a7013685a6f64ed7b7b8b0d7d9e50a57f17c1a46",
+      "bytes": 105280287,
+      "start": 790400512,
+      "sha256": "02a6ff45d9adef60fffc197f790d64d32164b22acddfbd9ceea7700f4eb6c026",
+      "axis_agreement": [
+        0.9582,
+        0.95764
+      ]
+    },
+    {
+      "group": "c09",
+      "shard": 44,
+      "offset": 193281024,
+      "episode": "c09/01942",
+      "fold": "test",
+      "count": 5232,
+      "actions_sha256": "17b8fe947ac4f0564862a6caddbdfe02846d9a9354f2dc3db40310e1a304736c",
+      "bytes": 100149113,
+      "start": 193954816,
+      "sha256": "493ef017fb6c0855044357c82b64a843ff7dca8e7569e08f5baebd04a92706b0",
+      "axis_agreement": [
+        0.97993,
+        0.97477
+      ]
+    },
+    {
+      "group": "c07",
+      "shard": 11,
+      "offset": 419149312,
+      "episode": "c07/00574",
+      "fold": "test",
+      "count": 5901,
+      "actions_sha256": "9a9eba1ebd8df8fe7b779073a2a176eae07838adb5bf32bcc0475828821a0dfc",
+      "bytes": 100403505,
+      "start": 419979776,
+      "sha256": "7c3d0986657fc6bc4a4f40e884fb0acf39d56ac4104c73e74df44e57c3d0621a",
+      "axis_agreement": [
+        0.93695,
+        0.93881
+      ]
+    },
+    {
+      "group": "c07",
+      "shard": 87,
+      "offset": 1255182336,
+      "episode": "c07/05144",
+      "fold": "test",
+      "count": 4688,
+      "actions_sha256": "8cce5a55ef2df7b902f660b10bbcc63e57170884827e35a12d5935145ab603f2",
+      "bytes": 82036103,
+      "start": 1255814656,
+      "sha256": "f74f9ef20bfe141e7b101084b09a09a7130876d1dc2613cde9f2c81705897790",
+      "axis_agreement": [
+        0.85897,
+        0.853
+      ]
+    },
+    {
+      "group": "c09",
+      "shard": 154,
+      "offset": 1242649600,
+      "episode": "c09/08652",
+      "fold": "test",
+      "count": 5239,
+      "actions_sha256": "7f9ec64dc4a0c01738e0f275e040be42cdcd009dadfe66516a59f467d8ffc1e4",
+      "bytes": 57058962,
+      "start": 1243326464,
+      "sha256": "2d8a96c38fb56af0c62c395db0abcc1557300a7e84dc72dedcf18a4e8fc4a08a",
+      "axis_agreement": [
+        0.97938,
+        0.97766
+      ]
+    },
+    {
+      "group": "c07",
+      "shard": 203,
+      "offset": 925520384,
+      "episode": "c07/13593",
+      "fold": "test",
+      "count": 4086,
+      "actions_sha256": "c33bf82599ba1e2e4f94aebbff7fc4a2e960bfa68c4b8c4a0570220120c72f03",
+      "bytes": 53003595,
+      "start": 926089728,
+      "sha256": "ff57497f855f37aecb91f91df593a2e009eb90e5cd637d52daa34726ee7b14f2",
+      "axis_agreement": [
+        0.87368,
+        0.88029
+      ]
+    },
+    {
+      "group": "c09",
+      "shard": 41,
+      "offset": 893519360,
+      "episode": "c09/01705",
+      "fold": "test",
+      "count": 2583,
+      "actions_sha256": "71e4bbcb4ae4eba94f4b016bfa266c94e5657399d404de555f8ab81c7405d69b",
+      "bytes": 46137828,
+      "start": 893854720,
+      "sha256": "1fca6660e2406989808955d1d2bf6dc7aad43aba2e9bf537bf3171153f80a1ab",
+      "axis_agreement": [
+        0.94462,
+        0.94965
+      ]
+    }
+  ],
+  "source_ticks": 50325,
+  "label_alignment": "Pose audit only. Score camera against recorded mouse deltas at the same tick.",
+  "primary": {
+    "windows": 309,
+    "ticks": 49440,
+    "rates": {
+      "20": {
+        "ticks": 49440,
+        "updated": 49091,
+        "stopped_windows": 2,
+        "totals": {
+          "fresh": {
+            "counts": {
+              "ticks": 49440,
+              "active": 27786,
+              "exact": 24325,
+              "active_exact": 7165,
+              "idle_false": 4494,
+              "pitch_match": 6134,
+              "pitch_guess": 11814,
+              "pitch_true": 11106,
+              "triple_match": 198,
+              "triple_guess": 794,
+              "triple_true": 618
+            },
+            "scores": {
+              "exact": 0.4920105,
+              "buttons_exact": 0.6799555,
+              "pitch": 0.7950243,
+              "mae_pitch": 0.7673169,
+              "mae_yaw": 1.331762,
+              "active_exact": 0.2578637,
+              "idle_false": 0.2075367,
+              "pitch_f1": 0.5352531,
+              "yaw_f1": 0.6587524,
+              "forward_turn_f1": 0.5602021,
+              "triple_f1": 0.2804533,
+              "both_f1": 0.1100207,
+              "travel_pitch": 1.0750148,
+              "travel_yaw": 0.7459509,
+              "drift_10_pitch": 4.1180121,
+              "drift_10_yaw": 7.3789225,
+              "drift_40_pitch": 10.1714875,
+              "drift_40_yaw": 19.2651359,
+              "drift_160_pitch": 25.9201702,
+              "drift_160_yaw": 43.5339023
+            }
+          },
+          "slower": {
+            "counts": {
+              "ticks": 49440,
+              "active": 27786,
+              "exact": 24989,
+              "active_exact": 7205,
+              "idle_false": 3870,
+              "pitch_match": 4617,
+              "pitch_guess": 7285,
+              "pitch_true": 11106,
+              "triple_match": 198,
+              "triple_guess": 794,
+              "triple_true": 618
+            },
+            "scores": {
+              "exact": 0.5054409,
+              "buttons_exact": 0.6799555,
+              "pitch": 0.8203479,
+              "mae_pitch": 0.6337308,
+              "mae_yaw": 1.3023765,
+              "active_exact": 0.2593032,
+              "idle_false": 0.1787199,
+              "pitch_f1": 0.5020934,
+              "yaw_f1": 0.6587524,
+              "forward_turn_f1": 0.5602021,
+              "triple_f1": 0.2804533,
+              "both_f1": 0.1131256,
+              "travel_pitch": 0.5373742,
+              "travel_yaw": 0.5984568,
+              "drift_10_pitch": 4.2289171,
+              "drift_10_yaw": 8.2466342,
+              "drift_40_pitch": 10.1236875,
+              "drift_40_yaw": 22.3292853,
+              "drift_160_pitch": 20.2175016,
+              "drift_160_yaw": 49.4293806
+            }
+          },
+          "drift": {
+            "counts": {
+              "ticks": 49440,
+              "active": 27786,
+              "exact": 24596,
+              "active_exact": 7310,
+              "idle_false": 4368,
+              "pitch_match": 5852,
+              "pitch_guess": 10642,
+              "pitch_true": 11106,
+              "triple_match": 198,
+              "triple_guess": 794,
+              "triple_true": 618
+            },
+            "scores": {
+              "exact": 0.4974919,
+              "buttons_exact": 0.6799555,
+              "pitch": 0.8060275,
+              "mae_pitch": 0.6646801,
+              "mae_yaw": 1.3014245,
+              "active_exact": 0.2630821,
+              "idle_false": 0.2017179,
+              "pitch_f1": 0.5381644,
+              "yaw_f1": 0.6587524,
+              "forward_turn_f1": 0.5602021,
+              "triple_f1": 0.2804533,
+              "both_f1": 0.1136303,
+              "travel_pitch": 0.763969,
+              "travel_yaw": 0.7014697,
+              "drift_10_pitch": 3.6516601,
+              "drift_10_yaw": 7.2884208,
+              "drift_40_pitch": 8.7068785,
+              "drift_40_yaw": 19.1054268,
+              "drift_160_pitch": 20.0735499,
+              "drift_160_yaw": 43.3602265
+            }
+          }
+        },
+        "new_images_only": {
+          "fresh": {
+            "counts": {
+              "ticks": 49091,
+              "active": 27664,
+              "exact": 24098,
+              "active_exact": 7165,
+              "idle_false": 4494,
+              "pitch_match": 6134,
+              "pitch_guess": 11814,
+              "pitch_true": 11034,
+              "triple_match": 198,
+              "triple_guess": 794,
+              "triple_true": 618
+            },
+            "scores": {
+              "exact": 0.4908843,
+              "buttons_exact": 0.6788006,
+              "pitch": 0.7950337,
+              "mae_pitch": 0.7697805,
+              "mae_yaw": 1.3368053,
+              "active_exact": 0.2590009,
+              "idle_false": 0.2097354,
+              "pitch_f1": 0.5369398,
+              "yaw_f1": 0.6602308,
+              "forward_turn_f1": 0.5604642,
+              "triple_f1": 0.2804533,
+              "both_f1": 0.1101985,
+              "travel_pitch": 1.0796393,
+              "travel_yaw": 0.7479191
+            }
+          },
+          "slower": {
+            "counts": {
+              "ticks": 49091,
+              "active": 27664,
+              "exact": 24762,
+              "active_exact": 7205,
+              "idle_false": 3870,
+              "pitch_match": 4617,
+              "pitch_guess": 7285,
+              "pitch_true": 11034,
+              "triple_match": 198,
+              "triple_guess": 794,
+              "triple_true": 618
+            },
+            "scores": {
+              "exact": 0.5044102,
+              "buttons_exact": 0.6788006,
+              "pitch": 0.8205374,
+              "mae_pitch": 0.6352448,
+              "mae_yaw": 1.307211,
+              "active_exact": 0.2604468,
+              "idle_false": 0.1806132,
+              "pitch_f1": 0.5040668,
+              "yaw_f1": 0.6602308,
+              "forward_turn_f1": 0.5604642,
+              "triple_f1": 0.2804533,
+              "both_f1": 0.1133179,
+              "travel_pitch": 0.5396859,
+              "travel_yaw": 0.6000358
+            }
+          },
+          "drift": {
+            "counts": {
+              "ticks": 49091,
+              "active": 27664,
+              "exact": 24369,
+              "active_exact": 7310,
+              "idle_false": 4368,
+              "pitch_match": 5852,
+              "pitch_guess": 10642,
+              "pitch_true": 11034,
+              "triple_match": 198,
+              "triple_guess": 794,
+              "triple_true": 618
+            },
+            "scores": {
+              "exact": 0.4964046,
+              "buttons_exact": 0.6788006,
+              "pitch": 0.8061152,
+              "mae_pitch": 0.666414,
+              "mae_yaw": 1.3062522,
+              "active_exact": 0.2642423,
+              "idle_false": 0.2038549,
+              "pitch_f1": 0.539952,
+              "yaw_f1": 0.6602308,
+              "forward_turn_f1": 0.5604642,
+              "triple_f1": 0.2804533,
+              "both_f1": 0.1138211,
+              "travel_pitch": 0.7672555,
+              "travel_yaw": 0.7033205
+            }
+          }
+        },
+        "paired": {
+          "fresh": {
+            "exact": [
+              0.0054814,
+              0.0040815,
+              0.0071606
+            ],
+            "active_exact": [
+              0.0052185,
+              0.0033012,
+              0.0078424
+            ],
+            "idle_false": [
+              -0.0058188,
+              -0.0083754,
+              -0.0034562
+            ],
+            "pitch_f1": [
+              0.0029114,
+              0.0002086,
+              0.0059267
+            ],
+            "both_f1": [
+              0.0036096,
+              0.0015383,
+              0.0057374
+            ],
+            "buttons_exact": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "forward_turn_f1": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "triple_f1": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "mae": [
+              -0.1329743,
+              -0.1445746,
+              -0.1188603
+            ],
+            "path_10": [
+              -0.5568537,
+              -0.6274802,
+              -0.4668064
+            ],
+            "path_40": [
+              -1.624318,
+              -1.915289,
+              -1.3294857
+            ],
+            "path_160": [
+              -6.0202961,
+              -7.0906538,
+              -5.0502832
+            ]
+          },
+          "slower": {
+            "exact": [
+              -0.007949,
+              -0.0100838,
+              -0.0060017
+            ],
+            "active_exact": [
+              0.0037789,
+              0.0015457,
+              0.0069598
+            ],
+            "idle_false": [
+              0.0229981,
+              0.0200194,
+              0.0265515
+            ],
+            "pitch_f1": [
+              0.036071,
+              0.0300078,
+              0.0446576
+            ],
+            "both_f1": [
+              0.0005047,
+              -0.0037423,
+              0.0028275
+            ],
+            "buttons_exact": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "forward_turn_f1": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "triple_f1": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "mae": [
+              0.0299972,
+              0.0143269,
+              0.0441533
+            ],
+            "path_10": [
+              -1.5354704,
+              -1.7494402,
+              -1.3507067
+            ],
+            "path_40": [
+              -4.6406674,
+              -5.3265889,
+              -4.0544387
+            ],
+            "path_160": [
+              -6.2131058,
+              -8.8528388,
+              -4.0138171
+            ]
+          }
+        },
+        "latency_on_new_images": {
+          "fresh": {
+            "n": 49091,
+            "over_50ms": 34,
+            "mean_us": 879.247,
+            "p50_p95_p99_max_us": [
+              426.814,
+              2705.606,
+              6857.232,
+              318260.887
+            ]
+          },
+          "drift": {
+            "n": 49091,
+            "over_50ms": 36,
+            "mean_us": 928.364,
+            "p50_p95_p99_max_us": [
+              445.453,
+              2716.85,
+              6829.991,
+              879810.436
+            ]
+          }
+        }
+      },
+      "10": {
+        "ticks": 49440,
+        "updated": 24566,
+        "stopped_windows": 3,
+        "totals": {
+          "fresh": {
+            "counts": {
+              "ticks": 49440,
+              "active": 27786,
+              "exact": 20525,
+              "active_exact": 2348,
+              "idle_false": 3477,
+              "pitch_match": 3105,
+              "pitch_guess": 8172,
+              "pitch_true": 11106,
+              "triple_match": 36,
+              "triple_guess": 239,
+              "triple_true": 618
+            },
+            "scores": {
+              "exact": 0.4151497,
+              "buttons_exact": 0.6307848,
+              "pitch": 0.7455704,
+              "mae_pitch": 0.9306891,
+              "mae_yaw": 1.7913847,
+              "active_exact": 0.084503,
+              "idle_false": 0.1605708,
+              "pitch_f1": 0.3221289,
+              "yaw_f1": 0.3957489,
+              "forward_turn_f1": 0.3217085,
+              "triple_f1": 0.084014,
+              "both_f1": 0.0335682,
+              "travel_pitch": 0.8159505,
+              "travel_yaw": 0.5364435,
+              "drift_10_pitch": 5.1042847,
+              "drift_10_yaw": 10.592154,
+              "drift_40_pitch": 11.5961299,
+              "drift_40_yaw": 27.6634194,
+              "drift_160_pitch": 26.8150145,
+              "drift_160_yaw": 62.3252775
+            }
+          },
+          "slower": {
+            "counts": {
+              "ticks": 49440,
+              "active": 27786,
+              "exact": 21247,
+              "active_exact": 2393,
+              "idle_false": 2800,
+              "pitch_match": 1666,
+              "pitch_guess": 2992,
+              "pitch_true": 11106,
+              "triple_match": 36,
+              "triple_guess": 239,
+              "triple_true": 618
+            },
+            "scores": {
+              "exact": 0.4297532,
+              "buttons_exact": 0.6307848,
+              "pitch": 0.7849717,
+              "mae_pitch": 0.6902151,
+              "mae_yaw": 1.5953212,
+              "active_exact": 0.0861225,
+              "idle_false": 0.1293064,
+              "pitch_f1": 0.2363456,
+              "yaw_f1": 0.3957489,
+              "forward_turn_f1": 0.3217085,
+              "triple_f1": 0.084014,
+              "both_f1": 0.0383065,
+              "travel_pitch": 0.2039723,
+              "travel_yaw": 0.2208796,
+              "drift_10_pitch": 5.3936009,
+              "drift_10_yaw": 12.7964268,
+              "drift_40_pitch": 12.6731055,
+              "drift_40_yaw": 35.1383832,
+              "drift_160_pitch": 22.3686519,
+              "drift_160_yaw": 74.9778437
+            }
+          },
+          "drift": {
+            "counts": {
+              "ticks": 49440,
+              "active": 27786,
+              "exact": 20612,
+              "active_exact": 2397,
+              "idle_false": 3439,
+              "pitch_match": 3015,
+              "pitch_guess": 7698,
+              "pitch_true": 11106,
+              "triple_match": 36,
+              "triple_guess": 239,
+              "triple_true": 618
+            },
+            "scores": {
+              "exact": 0.4169094,
+              "buttons_exact": 0.6307848,
+              "pitch": 0.7509709,
+              "mae_pitch": 0.8179874,
+              "mae_yaw": 1.7649821,
+              "active_exact": 0.0862665,
+              "idle_false": 0.1588159,
+              "pitch_f1": 0.3206765,
+              "yaw_f1": 0.3957489,
+              "forward_turn_f1": 0.3217085,
+              "triple_f1": 0.084014,
+              "both_f1": 0.0338191,
+              "travel_pitch": 0.5747586,
+              "travel_yaw": 0.5084223,
+              "drift_10_pitch": 4.7258989,
+              "drift_10_yaw": 10.5478511,
+              "drift_40_pitch": 10.5845759,
+              "drift_40_yaw": 27.5688598,
+              "drift_160_pitch": 22.2599662,
+              "drift_160_yaw": 61.7966077
+            }
+          }
+        },
+        "new_images_only": {
+          "fresh": {
+            "counts": {
+              "ticks": 24566,
+              "active": 13829,
+              "exact": 9608,
+              "active_exact": 2348,
+              "idle_false": 3477,
+              "pitch_match": 3105,
+              "pitch_guess": 8172,
+              "pitch_true": 5547,
+              "triple_match": 36,
+              "triple_guess": 239,
+              "triple_true": 316
+            },
+            "scores": {
+              "exact": 0.3911097,
+              "buttons_exact": 0.6040462,
+              "pitch": 0.7142392,
+              "mae_pitch": 1.1774909,
+              "mae_yaw": 1.9151036,
+              "active_exact": 0.1697881,
+              "idle_false": 0.3238335,
+              "pitch_f1": 0.4526569,
+              "yaw_f1": 0.5905732,
+              "forward_turn_f1": 0.4608625,
+              "triple_f1": 0.1297297,
+              "both_f1": 0.0472739,
+              "travel_pitch": 1.6266947,
+              "travel_yaw": 1.0794729
+            }
+          },
+          "slower": {
+            "counts": {
+              "ticks": 24566,
+              "active": 13829,
+              "exact": 10330,
+              "active_exact": 2393,
+              "idle_false": 2800,
+              "pitch_match": 1666,
+              "pitch_guess": 2992,
+              "pitch_true": 5547,
+              "triple_match": 36,
+              "triple_guess": 239,
+              "triple_true": 316
+            },
+            "scores": {
+              "exact": 0.4204999,
+              "buttons_exact": 0.6040462,
+              "pitch": 0.7935358,
+              "mae_pitch": 0.6935281,
+              "mae_yaw": 1.5205185,
+              "active_exact": 0.1730422,
+              "idle_false": 0.2607805,
+              "pitch_f1": 0.3902096,
+              "yaw_f1": 0.5905732,
+              "forward_turn_f1": 0.4608625,
+              "triple_f1": 0.1297297,
+              "both_f1": 0.0553264,
+              "travel_pitch": 0.4066432,
+              "travel_yaw": 0.4444708
+            }
+          },
+          "drift": {
+            "counts": {
+              "ticks": 24566,
+              "active": 13829,
+              "exact": 9695,
+              "active_exact": 2397,
+              "idle_false": 3439,
+              "pitch_match": 3015,
+              "pitch_guess": 7698,
+              "pitch_true": 5547,
+              "triple_match": 36,
+              "triple_guess": 239,
+              "triple_true": 316
+            },
+            "scores": {
+              "exact": 0.3946511,
+              "buttons_exact": 0.6040462,
+              "pitch": 0.7251079,
+              "mae_pitch": 0.9506747,
+              "mae_yaw": 1.8619673,
+              "active_exact": 0.1733314,
+              "idle_false": 0.3202943,
+              "pitch_f1": 0.4552661,
+              "yaw_f1": 0.5905732,
+              "forward_turn_f1": 0.4608625,
+              "triple_f1": 0.1297297,
+              "both_f1": 0.0479616,
+              "travel_pitch": 1.1458499,
+              "travel_yaw": 1.0230864
+            }
+          }
+        },
+        "paired": {
+          "fresh": {
+            "exact": [
+              0.0017597,
+              0.0011179,
+              0.0026158
+            ],
+            "active_exact": [
+              0.0017635,
+              0.0009752,
+              0.0029125
+            ],
+            "idle_false": [
+              -0.0017549,
+              -0.0028894,
+              -0.0009243
+            ],
+            "pitch_f1": [
+              -0.0014524,
+              -0.0026882,
+              -2.06e-05
+            ],
+            "both_f1": [
+              0.0002509,
+              -0.0005715,
+              0.0009954
+            ],
+            "buttons_exact": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "forward_turn_f1": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "triple_f1": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "mae": [
+              -0.1391043,
+              -0.1482457,
+              -0.1290439
+            ],
+            "path_10": [
+              -0.4226887,
+              -0.4816753,
+              -0.3562926
+            ],
+            "path_40": [
+              -1.1061136,
+              -1.3615388,
+              -0.8020326
+            ],
+            "path_160": [
+              -5.0837181,
+              -6.2719576,
+              -3.9156413
+            ]
+          },
+          "slower": {
+            "exact": [
+              -0.0128439,
+              -0.0143541,
+              -0.0115555
+            ],
+            "active_exact": [
+              0.000144,
+              -0.0027403,
+              0.0027856
+            ],
+            "idle_false": [
+              0.0295096,
+              0.0251748,
+              0.0337899
+            ],
+            "pitch_f1": [
+              0.0843309,
+              0.0753166,
+              0.0932432
+            ],
+            "both_f1": [
+              -0.0044873,
+              -0.0097515,
+              -0.0012749
+            ],
+            "buttons_exact": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "forward_turn_f1": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "triple_f1": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "mae": [
+              0.2974331,
+              0.2613674,
+              0.3297135
+            ],
+            "path_10": [
+              -2.9162778,
+              -3.2297195,
+              -2.5638461
+            ],
+            "path_40": [
+              -9.6580529,
+              -11.1279909,
+              -8.2851403
+            ],
+            "path_160": [
+              -13.2899217,
+              -16.4961326,
+              -10.4406293
+            ]
+          }
+        },
+        "latency_on_new_images": {
+          "fresh": {
+            "n": 24566,
+            "over_50ms": 14,
+            "mean_us": 662.854,
+            "p50_p95_p99_max_us": [
+              400.004,
+              1389.599,
+              5622.333,
+              209142.923
+            ]
+          },
+          "drift": {
+            "n": 24566,
+            "over_50ms": 11,
+            "mean_us": 662.062,
+            "p50_p95_p99_max_us": [
+              416.709,
+              1265.981,
+              5390.337,
+              211021.672
+            ]
+          }
+        }
+      },
+      "5": {
+        "ticks": 49440,
+        "updated": 12300,
+        "stopped_windows": 2,
+        "totals": {
+          "fresh": {
+            "counts": {
+              "ticks": 49440,
+              "active": 27786,
+              "exact": 19721,
+              "active_exact": 709,
+              "idle_false": 2642,
+              "pitch_match": 1375,
+              "pitch_guess": 5358,
+              "pitch_true": 11106,
+              "triple_match": 15,
+              "triple_guess": 256,
+              "triple_true": 618
+            },
+            "scores": {
+              "exact": 0.3988875,
+              "buttons_exact": 0.6238673,
+              "pitch": 0.7316545,
+              "mae_pitch": 0.9252869,
+              "mae_yaw": 1.9137643,
+              "active_exact": 0.0255164,
+              "idle_false": 0.1220098,
+              "pitch_f1": 0.1670311,
+              "yaw_f1": 0.1872049,
+              "forward_turn_f1": 0.1435342,
+              "triple_f1": 0.0343249,
+              "both_f1": 0.0080494,
+              "travel_pitch": 0.5347538,
+              "travel_yaw": 0.3207075,
+              "drift_10_pitch": 5.8149812,
+              "drift_10_yaw": 13.4085671,
+              "drift_40_pitch": 13.281807,
+              "drift_40_yaw": 35.0877457,
+              "drift_160_pitch": 28.3317154,
+              "drift_160_yaw": 74.0486179
+            }
+          },
+          "slower": {
+            "counts": {
+              "ticks": 49440,
+              "active": 27786,
+              "exact": 20304,
+              "active_exact": 730,
+              "idle_false": 2080,
+              "pitch_match": 309,
+              "pitch_guess": 736,
+              "pitch_true": 11106,
+              "triple_match": 15,
+              "triple_guess": 256,
+              "triple_true": 618
+            },
+            "scores": {
+              "exact": 0.4106796,
+              "buttons_exact": 0.6238673,
+              "pitch": 0.7738673,
+              "mae_pitch": 0.7022567,
+              "mae_yaw": 1.6817121,
+              "active_exact": 0.0262722,
+              "idle_false": 0.0960562,
+              "pitch_f1": 0.0521871,
+              "yaw_f1": 0.1872049,
+              "forward_turn_f1": 0.1435342,
+              "triple_f1": 0.0343249,
+              "both_f1": 0.0103772,
+              "travel_pitch": 0.0668442,
+              "travel_yaw": 0.0730181,
+              "drift_10_pitch": 5.8955145,
+              "drift_10_yaw": 14.598715,
+              "drift_40_pitch": 13.8336951,
+              "drift_40_yaw": 39.8618505,
+              "drift_160_pitch": 23.9521914,
+              "drift_160_yaw": 84.155293
+            }
+          },
+          "drift": {
+            "counts": {
+              "ticks": 49440,
+              "active": 27786,
+              "exact": 19743,
+              "active_exact": 718,
+              "idle_false": 2629,
+              "pitch_match": 1361,
+              "pitch_guess": 5193,
+              "pitch_true": 11106,
+              "triple_match": 15,
+              "triple_guess": 256,
+              "triple_true": 618
+            },
+            "scores": {
+              "exact": 0.3993325,
+              "buttons_exact": 0.6238673,
+              "pitch": 0.7342638,
+              "mae_pitch": 0.8214281,
+              "mae_yaw": 1.891962,
+              "active_exact": 0.0258404,
+              "idle_false": 0.1214094,
+              "pitch_f1": 0.1670041,
+              "yaw_f1": 0.1872049,
+              "forward_turn_f1": 0.1435342,
+              "triple_f1": 0.0343249,
+              "both_f1": 0.0080995,
+              "travel_pitch": 0.3411663,
+              "travel_yaw": 0.2986952,
+              "drift_10_pitch": 5.5048869,
+              "drift_10_yaw": 13.3926042,
+              "drift_40_pitch": 12.4319797,
+              "drift_40_yaw": 35.1181219,
+              "drift_160_pitch": 24.3140569,
+              "drift_160_yaw": 74.2651707
+            }
+          }
+        },
+        "new_images_only": {
+          "fresh": {
+            "counts": {
+              "ticks": 12300,
+              "active": 6930,
+              "exact": 3437,
+              "active_exact": 709,
+              "idle_false": 2642,
+              "pitch_match": 1375,
+              "pitch_guess": 5358,
+              "pitch_true": 2803,
+              "triple_match": 15,
+              "triple_guess": 256,
+              "triple_true": 160
+            },
+            "scores": {
+              "exact": 0.2794309,
+              "buttons_exact": 0.5256911,
+              "pitch": 0.5964228,
+              "mae_pitch": 1.6344641,
+              "mae_yaw": 2.6650818,
+              "active_exact": 0.1023088,
+              "idle_false": 0.4919926,
+              "pitch_f1": 0.3369685,
+              "yaw_f1": 0.4421226,
+              "forward_turn_f1": 0.3160405,
+              "triple_f1": 0.0721154,
+              "both_f1": 0.0166958,
+              "travel_pitch": 2.1215507,
+              "travel_yaw": 1.2787536
+            }
+          },
+          "slower": {
+            "counts": {
+              "ticks": 12300,
+              "active": 6930,
+              "exact": 4020,
+              "active_exact": 730,
+              "idle_false": 2080,
+              "pitch_match": 309,
+              "pitch_guess": 736,
+              "pitch_true": 2803,
+              "triple_match": 15,
+              "triple_guess": 256,
+              "triple_true": 160
+            },
+            "scores": {
+              "exact": 0.3268293,
+              "buttons_exact": 0.5256911,
+              "pitch": 0.7660976,
+              "mae_pitch": 0.7379916,
+              "mae_yaw": 1.7323452,
+              "active_exact": 0.1053391,
+              "idle_false": 0.3873371,
+              "pitch_f1": 0.1746256,
+              "yaw_f1": 0.4421226,
+              "forward_turn_f1": 0.3160405,
+              "triple_f1": 0.0721154,
+              "both_f1": 0.0231677,
+              "travel_pitch": 0.2651938,
+              "travel_yaw": 0.2911444
+            }
+          },
+          "drift": {
+            "counts": {
+              "ticks": 12300,
+              "active": 6930,
+              "exact": 3459,
+              "active_exact": 718,
+              "idle_false": 2629,
+              "pitch_match": 1361,
+              "pitch_guess": 5193,
+              "pitch_true": 2803,
+              "triple_match": 15,
+              "triple_guess": 256,
+              "triple_true": 160
+            },
+            "scores": {
+              "exact": 0.2812195,
+              "buttons_exact": 0.5256911,
+              "pitch": 0.6069106,
+              "mae_pitch": 1.2170024,
+              "mae_yaw": 2.5774474,
+              "active_exact": 0.1036075,
+              "idle_false": 0.4895717,
+              "pitch_f1": 0.3404202,
+              "yaw_f1": 0.4421226,
+              "forward_turn_f1": 0.3160405,
+              "triple_f1": 0.0721154,
+              "both_f1": 0.0169125,
+              "travel_pitch": 1.3535231,
+              "travel_yaw": 1.1909845
+            }
+          }
+        },
+        "paired": {
+          "fresh": {
+            "exact": [
+              0.000445,
+              0.0002318,
+              0.000684
+            ],
+            "active_exact": [
+              0.0003239,
+              5.77e-05,
+              0.0007156
+            ],
+            "idle_false": [
+              -0.0006004,
+              -0.001015,
+              -0.00027
+            ],
+            "pitch_f1": [
+              -2.7e-05,
+              -0.0008972,
+              0.000733
+            ],
+            "both_f1": [
+              5e-05,
+              2.67e-05,
+              0.0001011
+            ],
+            "buttons_exact": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "forward_turn_f1": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "triple_f1": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "mae": [
+              -0.1256611,
+              -0.1361904,
+              -0.113854
+            ],
+            "path_10": [
+              -0.3260572,
+              -0.3917606,
+              -0.2572703
+            ],
+            "path_40": [
+              -0.819451,
+              -1.1216881,
+              -0.4913198
+            ],
+            "path_160": [
+              -3.8011056,
+              -5.4270447,
+              -2.2824081
+            ]
+          },
+          "slower": {
+            "exact": [
+              -0.0113471,
+              -0.0131699,
+              -0.0095549
+            ],
+            "active_exact": [
+              -0.0004319,
+              -0.0022991,
+              0.0012723
+            ],
+            "idle_false": [
+              0.0253533,
+              0.020151,
+              0.0308223
+            ],
+            "pitch_f1": [
+              0.114817,
+              0.1039911,
+              0.1224803
+            ],
+            "both_f1": [
+              -0.0022777,
+              -0.0047964,
+              -5.57e-05
+            ],
+            "buttons_exact": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "forward_turn_f1": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "triple_f1": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "mae": [
+              0.3294213,
+              0.2958517,
+              0.3623032
+            ],
+            "path_10": [
+              -1.5967384,
+              -2.0203411,
+              -1.2601917
+            ],
+            "path_40": [
+              -6.145444,
+              -7.9818822,
+              -4.8125409
+            ],
+            "path_160": [
+              -9.5282568,
+              -12.3648445,
+              -6.5836046
+            ]
+          }
+        },
+        "latency_on_new_images": {
+          "fresh": {
+            "n": 12300,
+            "over_50ms": 8,
+            "mean_us": 670.576,
+            "p50_p95_p99_max_us": [
+              399.724,
+              1330.869,
+              5345.539,
+              189194.68
+            ]
+          },
+          "drift": {
+            "n": 12300,
+            "over_50ms": 7,
+            "mean_us": 700.392,
+            "p50_p95_p99_max_us": [
+              420.956,
+              1461.166,
+              5640.515,
+              107011.648
+            ]
+          }
+        }
+      },
+      "mixed": {
+        "ticks": 49440,
+        "updated": 25222,
+        "stopped_windows": 9,
+        "totals": {
+          "fresh": {
+            "counts": {
+              "ticks": 49440,
+              "active": 27786,
+              "exact": 20754,
+              "active_exact": 2574,
+              "idle_false": 3474,
+              "pitch_match": 3049,
+              "pitch_guess": 7680,
+              "pitch_true": 11106,
+              "triple_match": 46,
+              "triple_guess": 303,
+              "triple_true": 618
+            },
+            "scores": {
+              "exact": 0.4197816,
+              "buttons_exact": 0.6371359,
+              "pitch": 0.7519215,
+              "mae_pitch": 0.8975093,
+              "mae_yaw": 1.7833442,
+              "active_exact": 0.0926366,
+              "idle_false": 0.1604323,
+              "pitch_f1": 0.3246034,
+              "yaw_f1": 0.3775937,
+              "forward_turn_f1": 0.31605,
+              "triple_f1": 0.0998914,
+              "both_f1": 0.0414187,
+              "travel_pitch": 0.7606546,
+              "travel_yaw": 0.5022073,
+              "drift_10_pitch": 4.8735214,
+              "drift_10_yaw": 10.6938256,
+              "drift_40_pitch": 11.1660181,
+              "drift_40_yaw": 28.4935715,
+              "drift_160_pitch": 25.2141059,
+              "drift_160_yaw": 62.8509026
+            }
+          },
+          "slower": {
+            "counts": {
+              "ticks": 49440,
+              "active": 27786,
+              "exact": 21404,
+              "active_exact": 2647,
+              "idle_false": 2897,
+              "pitch_match": 1760,
+              "pitch_guess": 3036,
+              "pitch_true": 11106,
+              "triple_match": 46,
+              "triple_guess": 303,
+              "triple_true": 618
+            },
+            "scores": {
+              "exact": 0.4329288,
+              "buttons_exact": 0.6371359,
+              "pitch": 0.7874393,
+              "mae_pitch": 0.6843048,
+              "mae_yaw": 1.581202,
+              "active_exact": 0.0952638,
+              "idle_false": 0.1337859,
+              "pitch_f1": 0.248904,
+              "yaw_f1": 0.3775937,
+              "forward_turn_f1": 0.31605,
+              "triple_f1": 0.0998914,
+              "both_f1": 0.0459175,
+              "travel_pitch": 0.2194319,
+              "travel_yaw": 0.2343369,
+              "drift_10_pitch": 5.3105887,
+              "drift_10_yaw": 12.5746495,
+              "drift_40_pitch": 12.4593976,
+              "drift_40_yaw": 34.7017417,
+              "drift_160_pitch": 22.2050994,
+              "drift_160_yaw": 74.1141776
+            }
+          },
+          "drift": {
+            "counts": {
+              "ticks": 49440,
+              "active": 27786,
+              "exact": 20866,
+              "active_exact": 2644,
+              "idle_false": 3432,
+              "pitch_match": 2946,
+              "pitch_guess": 7054,
+              "pitch_true": 11106,
+              "triple_match": 46,
+              "triple_guess": 303,
+              "triple_true": 618
+            },
+            "scores": {
+              "exact": 0.4220469,
+              "buttons_exact": 0.6371359,
+              "pitch": 0.7597896,
+              "mae_pitch": 0.7879472,
+              "mae_yaw": 1.7581766,
+              "active_exact": 0.0951558,
+              "idle_false": 0.1584927,
+              "pitch_f1": 0.3244493,
+              "yaw_f1": 0.3775937,
+              "forward_turn_f1": 0.31605,
+              "triple_f1": 0.0998914,
+              "both_f1": 0.0424081,
+              "travel_pitch": 0.5199185,
+              "travel_yaw": 0.4728386,
+              "drift_10_pitch": 4.6234173,
+              "drift_10_yaw": 10.6683185,
+              "drift_40_pitch": 10.5277159,
+              "drift_40_yaw": 28.4887212,
+              "drift_160_pitch": 21.7764968,
+              "drift_160_yaw": 62.9500849
+            }
+          }
+        },
+        "new_images_only": {
+          "fresh": {
+            "counts": {
+              "ticks": 25222,
+              "active": 14154,
+              "exact": 10168,
+              "active_exact": 2574,
+              "idle_false": 3474,
+              "pitch_match": 3049,
+              "pitch_guess": 7680,
+              "pitch_true": 5634,
+              "triple_match": 46,
+              "triple_guess": 303,
+              "triple_true": 324
+            },
+            "scores": {
+              "exact": 0.4031401,
+              "buttons_exact": 0.6175561,
+              "pitch": 0.7306716,
+              "mae_pitch": 1.0952615,
+              "mae_yaw": 1.8779245,
+              "active_exact": 0.1818567,
+              "idle_false": 0.3138778,
+              "pitch_f1": 0.4580141,
+              "yaw_f1": 0.5657371,
+              "forward_turn_f1": 0.4562,
+              "triple_f1": 0.1467305,
+              "both_f1": 0.0588031,
+              "travel_pitch": 1.4871524,
+              "travel_yaw": 0.9932391
+            }
+          },
+          "slower": {
+            "counts": {
+              "ticks": 25222,
+              "active": 14154,
+              "exact": 10818,
+              "active_exact": 2647,
+              "idle_false": 2897,
+              "pitch_match": 1760,
+              "pitch_guess": 3036,
+              "pitch_true": 5634,
+              "triple_match": 46,
+              "triple_guess": 303,
+              "triple_true": 324
+            },
+            "scores": {
+              "exact": 0.4289113,
+              "buttons_exact": 0.6175561,
+              "pitch": 0.8002934,
+              "mae_pitch": 0.6773395,
+              "mae_yaw": 1.4816866,
+              "active_exact": 0.1870143,
+              "idle_false": 0.2617456,
+              "pitch_f1": 0.4059977,
+              "yaw_f1": 0.5657371,
+              "forward_turn_f1": 0.4562,
+              "triple_f1": 0.1467305,
+              "both_f1": 0.0668342,
+              "travel_pitch": 0.4290103,
+              "travel_yaw": 0.4634592
+            }
+          },
+          "drift": {
+            "counts": {
+              "ticks": 25222,
+              "active": 14154,
+              "exact": 10280,
+              "active_exact": 2644,
+              "idle_false": 3432,
+              "pitch_match": 2946,
+              "pitch_guess": 7054,
+              "pitch_true": 5634,
+              "triple_match": 46,
+              "triple_guess": 303,
+              "triple_true": 324
+            },
+            "scores": {
+              "exact": 0.4075807,
+              "buttons_exact": 0.6175561,
+              "pitch": 0.7460947,
+              "mae_pitch": 0.8804986,
+              "mae_yaw": 1.8285912,
+              "active_exact": 0.1868023,
+              "idle_false": 0.3100831,
+              "pitch_f1": 0.4643758,
+              "yaw_f1": 0.5657371,
+              "forward_turn_f1": 0.4562,
+              "triple_f1": 0.1467305,
+              "both_f1": 0.0607143,
+              "travel_pitch": 1.0164905,
+              "travel_yaw": 0.9351553
+            }
+          }
+        },
+        "paired": {
+          "fresh": {
+            "exact": [
+              0.0022654,
+              0.0016242,
+              0.0029297
+            ],
+            "active_exact": [
+              0.0025193,
+              0.0015672,
+              0.003696
+            ],
+            "idle_false": [
+              -0.0019396,
+              -0.0027422,
+              -0.0012215
+            ],
+            "pitch_f1": [
+              -0.0001541,
+              -0.0023197,
+              0.0019627
+            ],
+            "both_f1": [
+              0.0009894,
+              -0.0005433,
+              0.0028248
+            ],
+            "buttons_exact": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "forward_turn_f1": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "triple_f1": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "mae": [
+              -0.1347296,
+              -0.1461469,
+              -0.1220681
+            ],
+            "path_10": [
+              -0.2756113,
+              -0.3403372,
+              -0.2129767
+            ],
+            "path_40": [
+              -0.6431525,
+              -0.9058625,
+              -0.3662107
+            ],
+            "path_160": [
+              -3.3384268,
+              -4.5233214,
+              -2.2499361
+            ]
+          },
+          "slower": {
+            "exact": [
+              -0.0108819,
+              -0.0121217,
+              -0.0097717
+            ],
+            "active_exact": [
+              -0.000108,
+              -0.0023168,
+              0.0031514
+            ],
+            "idle_false": [
+              0.0247068,
+              0.0208733,
+              0.0286416
+            ],
+            "pitch_f1": [
+              0.0755454,
+              0.0669398,
+              0.0838115
+            ],
+            "both_f1": [
+              -0.0035094,
+              -0.0077354,
+              -0.0005881
+            ],
+            "buttons_exact": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "forward_turn_f1": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "triple_f1": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "mae": [
+              0.2806171,
+              0.2429033,
+              0.3183008
+            ],
+            "path_10": [
+              -2.5935024,
+              -2.8379933,
+              -2.306768
+            ],
+            "path_40": [
+              -8.1447022,
+              -9.26104,
+              -7.1366862
+            ],
+            "path_160": [
+              -11.5926953,
+              -14.787511,
+              -8.7588362
+            ]
+          }
+        },
+        "latency_on_new_images": {
+          "fresh": {
+            "n": 25222,
+            "over_50ms": 10,
+            "mean_us": 650.633,
+            "p50_p95_p99_max_us": [
+              399.002,
+              1341.41,
+              5429.688,
+              157401.398
+            ]
+          },
+          "drift": {
+            "n": 25222,
+            "over_50ms": 13,
+            "mean_us": 689.043,
+            "p50_p95_p99_max_us": [
+              417.72,
+              1428.486,
+              5572.702,
+              209608.195
+            ]
+          }
+        }
+      }
+    },
+    "cancelled_at_4hz": 309
+  },
+  "support": {
+    "queries": 143,
+    "ticks": 22880,
+    "rates": {
+      "20": {
+        "changed_keys": 1925,
+        "totals": {
+          "cold_fresh": {
+            "counts": {
+              "ticks": 22880,
+              "active": 12539,
+              "exact": 11652,
+              "active_exact": 3403,
+              "idle_false": 2092,
+              "pitch_match": 2728,
+              "pitch_guess": 5330,
+              "pitch_true": 5013,
+              "triple_match": 67,
+              "triple_guess": 346,
+              "triple_true": 284
+            },
+            "scores": {
+              "exact": 0.5092657,
+              "buttons_exact": 0.694493,
+              "pitch": 0.7968094,
+              "mae_pitch": 0.736509,
+              "mae_yaw": 1.2525192,
+              "active_exact": 0.2713933,
+              "idle_false": 0.2023015,
+              "pitch_f1": 0.5275065,
+              "yaw_f1": 0.664467,
+              "forward_turn_f1": 0.5701773,
+              "triple_f1": 0.2126984,
+              "both_f1": 0.1157639,
+              "travel_pitch": 1.1019965,
+              "travel_yaw": 0.7635763,
+              "drift_10_pitch": 4.0556352,
+              "drift_10_yaw": 6.7535218,
+              "drift_40_pitch": 9.637792,
+              "drift_40_yaw": 18.045159,
+              "drift_160_pitch": 25.1431726,
+              "drift_160_yaw": 37.0855411
+            }
+          },
+          "cold_drift": {
+            "counts": {
+              "ticks": 22880,
+              "active": 12539,
+              "exact": 11799,
+              "active_exact": 3487,
+              "idle_false": 2029,
+              "pitch_match": 2589,
+              "pitch_guess": 4762,
+              "pitch_true": 5013,
+              "triple_match": 67,
+              "triple_guess": 346,
+              "triple_true": 284
+            },
+            "scores": {
+              "exact": 0.5156906,
+              "buttons_exact": 0.694493,
+              "pitch": 0.8085227,
+              "mae_pitch": 0.6323927,
+              "mae_yaw": 1.2247005,
+              "active_exact": 0.2780924,
+              "idle_false": 0.1962093,
+              "pitch_f1": 0.5297187,
+              "yaw_f1": 0.664467,
+              "forward_turn_f1": 0.5701773,
+              "triple_f1": 0.2126984,
+              "both_f1": 0.1183995,
+              "travel_pitch": 0.7705328,
+              "travel_yaw": 0.7182124,
+              "drift_10_pitch": 3.5385792,
+              "drift_10_yaw": 6.675922,
+              "drift_40_pitch": 8.1126583,
+              "drift_40_yaw": 17.911808,
+              "drift_160_pitch": 19.9547438,
+              "drift_160_yaw": 37.0684818
+            }
+          },
+          "adapted_fresh": {
+            "counts": {
+              "ticks": 22880,
+              "active": 12539,
+              "exact": 12121,
+              "active_exact": 3650,
+              "idle_false": 1870,
+              "pitch_match": 2728,
+              "pitch_guess": 5330,
+              "pitch_true": 5013,
+              "triple_match": 71,
+              "triple_guess": 344,
+              "triple_true": 284
+            },
+            "scores": {
+              "exact": 0.529764,
+              "buttons_exact": 0.7240385,
+              "pitch": 0.7968094,
+              "mae_pitch": 0.736509,
+              "mae_yaw": 1.2527359,
+              "active_exact": 0.2910918,
+              "idle_false": 0.1808336,
+              "pitch_f1": 0.5275065,
+              "yaw_f1": 0.6646241,
+              "forward_turn_f1": 0.5651543,
+              "triple_f1": 0.2261146,
+              "both_f1": 0.1343284,
+              "travel_pitch": 1.1019965,
+              "travel_yaw": 0.7636499,
+              "drift_10_pitch": 4.0556352,
+              "drift_10_yaw": 6.7531775,
+              "drift_40_pitch": 9.637792,
+              "drift_40_yaw": 18.0411758,
+              "drift_160_pitch": 25.1431726,
+              "drift_160_yaw": 37.0710753
+            }
+          },
+          "adapted_drift": {
+            "counts": {
+              "ticks": 22880,
+              "active": 12539,
+              "exact": 12263,
+              "active_exact": 3728,
+              "idle_false": 1806,
+              "pitch_match": 2602,
+              "pitch_guess": 4793,
+              "pitch_true": 5013,
+              "triple_match": 71,
+              "triple_guess": 344,
+              "triple_true": 284
+            },
+            "scores": {
+              "exact": 0.5359703,
+              "buttons_exact": 0.7240385,
+              "pitch": 0.8083479,
+              "mae_pitch": 0.6329526,
+              "mae_yaw": 1.2248389,
+              "active_exact": 0.2973124,
+              "idle_false": 0.1746446,
+              "pitch_f1": 0.5306955,
+              "yaw_f1": 0.6646241,
+              "forward_turn_f1": 0.5651543,
+              "triple_f1": 0.2261146,
+              "both_f1": 0.1369364,
+              "travel_pitch": 0.7747063,
+              "travel_yaw": 0.7182335,
+              "drift_10_pitch": 3.5392093,
+              "drift_10_yaw": 6.673998,
+              "drift_40_pitch": 8.1163785,
+              "drift_40_yaw": 17.8987113,
+              "drift_160_pitch": 19.9805606,
+              "drift_160_yaw": 36.9933159
+            }
+          }
+        },
+        "lesson_effect": {
+          "exact": [
+            0.0202797,
+            0.0126549,
+            0.029175
+          ],
+          "active_exact": [
+            0.01922,
+            0.0061369,
+            0.0337114
+          ],
+          "idle_false": [
+            -0.0215646,
+            -0.0305631,
+            -0.0138493
+          ],
+          "pitch_f1": [
+            0.0009768,
+            -9.15e-05,
+            0.0019711
+          ],
+          "both_f1": [
+            0.0185369,
+            0.003231,
+            0.0322613
+          ],
+          "buttons_exact": [
+            0.0295455,
+            0.0178884,
+            0.0423041
+          ],
+          "forward_turn_f1": [
+            -0.0050229,
+            -0.0105575,
+            -0.0018576
+          ],
+          "triple_f1": [
+            0.0134162,
+            -0.0011029,
+            0.0368319
+          ],
+          "mae": [
+            0.0006982,
+            7.29e-05,
+            0.0014613
+          ],
+          "path_10": [
+            -0.0012939,
+            -0.0085152,
+            0.0053163
+          ],
+          "path_40": [
+            -0.0093766,
+            -0.026586,
+            0.0092187
+          ],
+          "path_160": [
+            -0.0493492,
+            -0.1341496,
+            0.0297414
+          ]
+        },
+        "camera_after_lesson": {
+          "exact": [
+            0.0062063,
+            0.0047583,
+            0.0076693
+          ],
+          "active_exact": [
+            0.0062206,
+            0.0036781,
+            0.0087618
+          ],
+          "idle_false": [
+            -0.006189,
+            -0.0079634,
+            -0.0045778
+          ],
+          "pitch_f1": [
+            0.003189,
+            -0.0007306,
+            0.0083001
+          ],
+          "both_f1": [
+            0.002608,
+            -0.000341,
+            0.0060177
+          ],
+          "buttons_exact": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "forward_turn_f1": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "triple_f1": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mae": [
+            -0.1314535,
+            -0.1431668,
+            -0.1186382
+          ],
+          "path_10": [
+            -0.5956054,
+            -0.6764969,
+            -0.5184051
+          ],
+          "path_40": [
+            -1.663878,
+            -2.2298442,
+            -0.9834071
+          ],
+          "path_160": [
+            -5.2403714,
+            -7.2324342,
+            -3.4639962
+          ]
+        }
+      },
+      "10": {
+        "changed_keys": 959,
+        "totals": {
+          "cold_fresh": {
+            "counts": {
+              "ticks": 22880,
+              "active": 12539,
+              "exact": 9841,
+              "active_exact": 1091,
+              "idle_false": 1591,
+              "pitch_match": 1398,
+              "pitch_guess": 3681,
+              "pitch_true": 5013,
+              "triple_match": 14,
+              "triple_guess": 103,
+              "triple_true": 284
+            },
+            "scores": {
+              "exact": 0.4301136,
+              "buttons_exact": 0.6413899,
+              "pitch": 0.751792,
+              "mae_pitch": 0.8861085,
+              "mae_yaw": 1.6993296,
+              "active_exact": 0.0870085,
+              "idle_false": 0.1538536,
+              "pitch_f1": 0.3216011,
+              "yaw_f1": 0.3938847,
+              "forward_turn_f1": 0.3111915,
+              "triple_f1": 0.0723514,
+              "both_f1": 0.0288719,
+              "travel_pitch": 0.8399162,
+              "travel_yaw": 0.5371636,
+              "drift_10_pitch": 4.8930372,
+              "drift_10_yaw": 9.9524571,
+              "drift_40_pitch": 10.9817139,
+              "drift_40_yaw": 25.9289255,
+              "drift_160_pitch": 28.0854568,
+              "drift_160_yaw": 51.8885922
+            }
+          },
+          "cold_drift": {
+            "counts": {
+              "ticks": 22880,
+              "active": 12539,
+              "exact": 9884,
+              "active_exact": 1114,
+              "idle_false": 1571,
+              "pitch_match": 1359,
+              "pitch_guess": 3471,
+              "pitch_true": 5013,
+              "triple_match": 14,
+              "triple_guess": 103,
+              "triple_true": 284
+            },
+            "scores": {
+              "exact": 0.431993,
+              "buttons_exact": 0.6413899,
+              "pitch": 0.7572552,
+              "mae_pitch": 0.7742473,
+              "mae_yaw": 1.6749009,
+              "active_exact": 0.0888428,
+              "idle_false": 0.1519195,
+              "pitch_f1": 0.3203678,
+              "yaw_f1": 0.3938847,
+              "forward_turn_f1": 0.3111915,
+              "triple_f1": 0.0723514,
+              "both_f1": 0.0290434,
+              "travel_pitch": 0.5872838,
+              "travel_yaw": 0.5094714,
+              "drift_10_pitch": 4.4953799,
+              "drift_10_yaw": 9.9225875,
+              "drift_40_pitch": 10.1230526,
+              "drift_40_yaw": 25.8943835,
+              "drift_160_pitch": 24.4969477,
+              "drift_160_yaw": 51.6391361
+            }
+          },
+          "adapted_fresh": {
+            "counts": {
+              "ticks": 22880,
+              "active": 12539,
+              "exact": 9992,
+              "active_exact": 1159,
+              "idle_false": 1508,
+              "pitch_match": 1398,
+              "pitch_guess": 3681,
+              "pitch_true": 5013,
+              "triple_match": 12,
+              "triple_guess": 99,
+              "triple_true": 284
+            },
+            "scores": {
+              "exact": 0.4367133,
+              "buttons_exact": 0.6533654,
+              "pitch": 0.751792,
+              "mae_pitch": 0.8861085,
+              "mae_yaw": 1.699106,
+              "active_exact": 0.0924316,
+              "idle_false": 0.1458273,
+              "pitch_f1": 0.3216011,
+              "yaw_f1": 0.3940718,
+              "forward_turn_f1": 0.3146474,
+              "triple_f1": 0.0626632,
+              "both_f1": 0.0403123,
+              "travel_pitch": 0.8399162,
+              "travel_yaw": 0.5371441,
+              "drift_10_pitch": 4.8930372,
+              "drift_10_yaw": 9.9510725,
+              "drift_40_pitch": 10.9817139,
+              "drift_40_yaw": 25.9257462,
+              "drift_160_pitch": 28.0854568,
+              "drift_160_yaw": 51.8587539
+            }
+          },
+          "adapted_drift": {
+            "counts": {
+              "ticks": 22880,
+              "active": 12539,
+              "exact": 10037,
+              "active_exact": 1184,
+              "idle_false": 1488,
+              "pitch_match": 1361,
+              "pitch_guess": 3476,
+              "pitch_true": 5013,
+              "triple_match": 12,
+              "triple_guess": 99,
+              "triple_true": 284
+            },
+            "scores": {
+              "exact": 0.4386801,
+              "buttons_exact": 0.6533654,
+              "pitch": 0.7572115,
+              "mae_pitch": 0.7748773,
+              "mae_yaw": 1.6746244,
+              "active_exact": 0.0944254,
+              "idle_false": 0.1438932,
+              "pitch_f1": 0.3206503,
+              "yaw_f1": 0.3940718,
+              "forward_turn_f1": 0.3146474,
+              "triple_f1": 0.0626632,
+              "both_f1": 0.0406429,
+              "travel_pitch": 0.5890161,
+              "travel_yaw": 0.5093767,
+              "drift_10_pitch": 4.4930197,
+              "drift_10_yaw": 9.9193915,
+              "drift_40_pitch": 10.1186148,
+              "drift_40_yaw": 25.8864796,
+              "drift_160_pitch": 24.5734917,
+              "drift_160_yaw": 51.6413161
+            }
+          }
+        },
+        "lesson_effect": {
+          "exact": [
+            0.0066871,
+            0.0045898,
+            0.0091212
+          ],
+          "active_exact": [
+            0.0055826,
+            0.0032287,
+            0.0081972
+          ],
+          "idle_false": [
+            -0.0080263,
+            -0.0123472,
+            -0.0045833
+          ],
+          "pitch_f1": [
+            0.0002825,
+            -0.0004341,
+            0.0012091
+          ],
+          "both_f1": [
+            0.0115995,
+            0.0057694,
+            0.0178264
+          ],
+          "buttons_exact": [
+            0.0119755,
+            0.0088322,
+            0.0157563
+          ],
+          "forward_turn_f1": [
+            0.0034559,
+            -0.0002425,
+            0.0084072
+          ],
+          "triple_f1": [
+            -0.0096882,
+            -0.0261517,
+            0.000719
+          ],
+          "mae": [
+            0.0003535,
+            -0.0001493,
+            0.0008046
+          ],
+          "path_10": [
+            -0.0055562,
+            -0.0106713,
+            -0.0013208
+          ],
+          "path_40": [
+            -0.0123417,
+            -0.0380526,
+            0.0108535
+          ],
+          "path_160": [
+            0.078724,
+            0.0192314,
+            0.140835
+          ]
+        },
+        "camera_after_lesson": {
+          "exact": [
+            0.0019668,
+            0.0014167,
+            0.0026339
+          ],
+          "active_exact": [
+            0.0019938,
+            0.0011429,
+            0.0030131
+          ],
+          "idle_false": [
+            -0.001934,
+            -0.0029731,
+            -0.001052
+          ],
+          "pitch_f1": [
+            -0.0009509,
+            -0.0034256,
+            0.0019302
+          ],
+          "both_f1": [
+            0.0003306,
+            -0.0013786,
+            0.0019413
+          ],
+          "buttons_exact": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "forward_turn_f1": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "triple_f1": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mae": [
+            -0.1357127,
+            -0.1442874,
+            -0.1263114
+          ],
+          "path_10": [
+            -0.4316985,
+            -0.5089206,
+            -0.3664915
+          ],
+          "path_40": [
+            -0.9023657,
+            -1.2745116,
+            -0.4932922
+          ],
+          "path_160": [
+            -3.7294029,
+            -5.458371,
+            -1.9664524
+          ]
+        }
+      },
+      "5": {
+        "changed_keys": 705,
+        "totals": {
+          "cold_fresh": {
+            "counts": {
+              "ticks": 22880,
+              "active": 12539,
+              "exact": 9433,
+              "active_exact": 332,
+              "idle_false": 1240,
+              "pitch_match": 605,
+              "pitch_guess": 2367,
+              "pitch_true": 5013,
+              "triple_match": 5,
+              "triple_guess": 108,
+              "triple_true": 284
+            },
+            "scores": {
+              "exact": 0.4122815,
+              "buttons_exact": 0.6318182,
+              "pitch": 0.7384615,
+              "mae_pitch": 0.8794293,
+              "mae_yaw": 1.8226227,
+              "active_exact": 0.0264774,
+              "idle_false": 0.119911,
+              "pitch_f1": 0.1639566,
+              "yaw_f1": 0.185112,
+              "forward_turn_f1": 0.1363773,
+              "triple_f1": 0.0255102,
+              "both_f1": 0.0074844,
+              "travel_pitch": 0.5527164,
+              "travel_yaw": 0.3332507,
+              "drift_10_pitch": 5.5482407,
+              "drift_10_yaw": 12.6476033,
+              "drift_40_pitch": 12.3076275,
+              "drift_40_yaw": 32.2231632,
+              "drift_160_pitch": 28.3634609,
+              "drift_160_yaw": 64.7184073
+            }
+          },
+          "cold_drift": {
+            "counts": {
+              "ticks": 22880,
+              "active": 12539,
+              "exact": 9450,
+              "active_exact": 342,
+              "idle_false": 1233,
+              "pitch_match": 600,
+              "pitch_guess": 2298,
+              "pitch_true": 5013,
+              "triple_match": 5,
+              "triple_guess": 108,
+              "triple_true": 284
+            },
+            "scores": {
+              "exact": 0.4130245,
+              "buttons_exact": 0.6318182,
+              "pitch": 0.7408654,
+              "mae_pitch": 0.7765133,
+              "mae_yaw": 1.8013005,
+              "active_exact": 0.0272749,
+              "idle_false": 0.1192341,
+              "pitch_f1": 0.1641362,
+              "yaw_f1": 0.185112,
+              "forward_turn_f1": 0.1363773,
+              "triple_f1": 0.0255102,
+              "both_f1": 0.0079531,
+              "travel_pitch": 0.3502203,
+              "travel_yaw": 0.3111342,
+              "drift_10_pitch": 5.2383248,
+              "drift_10_yaw": 12.6155554,
+              "drift_40_pitch": 11.6775021,
+              "drift_40_yaw": 32.2110895,
+              "drift_160_pitch": 25.0081565,
+              "drift_160_yaw": 64.8845577
+            }
+          },
+          "adapted_fresh": {
+            "counts": {
+              "ticks": 22880,
+              "active": 12539,
+              "exact": 9527,
+              "active_exact": 365,
+              "idle_false": 1179,
+              "pitch_match": 605,
+              "pitch_guess": 2367,
+              "pitch_true": 5013,
+              "triple_match": 6,
+              "triple_guess": 106,
+              "triple_true": 284
+            },
+            "scores": {
+              "exact": 0.4163899,
+              "buttons_exact": 0.6408217,
+              "pitch": 0.7384615,
+              "mae_pitch": 0.8794293,
+              "mae_yaw": 1.8230488,
+              "active_exact": 0.0291092,
+              "idle_false": 0.1140122,
+              "pitch_f1": 0.1639566,
+              "yaw_f1": 0.1853477,
+              "forward_turn_f1": 0.1373313,
+              "triple_f1": 0.0307692,
+              "both_f1": 0.0122596,
+              "travel_pitch": 0.5527164,
+              "travel_yaw": 0.3339901,
+              "drift_10_pitch": 5.5482407,
+              "drift_10_yaw": 12.6470928,
+              "drift_40_pitch": 12.3076275,
+              "drift_40_yaw": 32.2304311,
+              "drift_160_pitch": 28.3634609,
+              "drift_160_yaw": 64.7510163
+            }
+          },
+          "adapted_drift": {
+            "counts": {
+              "ticks": 22880,
+              "active": 12539,
+              "exact": 9543,
+              "active_exact": 373,
+              "idle_false": 1171,
+              "pitch_match": 600,
+              "pitch_guess": 2296,
+              "pitch_true": 5013,
+              "triple_match": 6,
+              "triple_guess": 106,
+              "triple_true": 284
+            },
+            "scores": {
+              "exact": 0.4170892,
+              "buttons_exact": 0.6408217,
+              "pitch": 0.7409528,
+              "mae_pitch": 0.7771365,
+              "mae_yaw": 1.8015329,
+              "active_exact": 0.0297472,
+              "idle_false": 0.1132386,
+              "pitch_f1": 0.1641811,
+              "yaw_f1": 0.1853477,
+              "forward_turn_f1": 0.1373313,
+              "triple_f1": 0.0307692,
+              "both_f1": 0.0127687,
+              "travel_pitch": 0.3513797,
+              "travel_yaw": 0.3116924,
+              "drift_10_pitch": 5.23749,
+              "drift_10_yaw": 12.6186404,
+              "drift_40_pitch": 11.6792508,
+              "drift_40_yaw": 32.2249623,
+              "drift_160_pitch": 25.080353,
+              "drift_160_yaw": 64.9369869
+            }
+          }
+        },
+        "lesson_effect": {
+          "exact": [
+            0.0040647,
+            0.0021418,
+            0.0059833
+          ],
+          "active_exact": [
+            0.0024723,
+            0.0006082,
+            0.0048463
+          ],
+          "idle_false": [
+            -0.0059956,
+            -0.0083213,
+            -0.0031691
+          ],
+          "pitch_f1": [
+            4.49e-05,
+            -0.0001172,
+            0.0001937
+          ],
+          "both_f1": [
+            0.0048156,
+            0.0020745,
+            0.0082684
+          ],
+          "buttons_exact": [
+            0.0090035,
+            0.0059349,
+            0.0120462
+          ],
+          "forward_turn_f1": [
+            0.000954,
+            -0.0033665,
+            0.004913
+          ],
+          "triple_f1": [
+            0.005259,
+            -0.000121,
+            0.0229854
+          ],
+          "mae": [
+            0.0008556,
+            0.0001605,
+            0.0017545
+          ],
+          "path_10": [
+            0.0022502,
+            -0.0099384,
+            0.0143651
+          ],
+          "path_40": [
+            0.0156214,
+            -0.0397829,
+            0.054932
+          ],
+          "path_160": [
+            0.1246257,
+            -0.0936053,
+            0.2817365
+          ]
+        },
+        "camera_after_lesson": {
+          "exact": [
+            0.0006993,
+            0.0003653,
+            0.0010833
+          ],
+          "active_exact": [
+            0.000638,
+            0.0002024,
+            0.0012613
+          ],
+          "idle_false": [
+            -0.0007736,
+            -0.0013369,
+            -0.000252
+          ],
+          "pitch_f1": [
+            0.0002245,
+            -0.0007143,
+            0.0012555
+          ],
+          "both_f1": [
+            0.0005091,
+            4.15e-05,
+            0.0016799
+          ],
+          "buttons_exact": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "forward_turn_f1": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "triple_f1": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mae": [
+            -0.1238087,
+            -0.1354037,
+            -0.1123963
+          ],
+          "path_10": [
+            -0.3392031,
+            -0.4124589,
+            -0.267433
+          ],
+          "path_40": [
+            -0.6338456,
+            -1.0620795,
+            -0.1881705
+          ],
+          "path_160": [
+            -3.0971373,
+            -5.2932062,
+            -0.9854557
+          ]
+        }
+      },
+      "mixed": {
+        "changed_keys": 1089,
+        "totals": {
+          "cold_fresh": {
+            "counts": {
+              "ticks": 22880,
+              "active": 12539,
+              "exact": 9890,
+              "active_exact": 1154,
+              "idle_false": 1605,
+              "pitch_match": 1367,
+              "pitch_guess": 3503,
+              "pitch_true": 5013,
+              "triple_match": 17,
+              "triple_guess": 120,
+              "triple_true": 284
+            },
+            "scores": {
+              "exact": 0.4322552,
+              "buttons_exact": 0.6437063,
+              "pitch": 0.7556818,
+              "mae_pitch": 0.8580969,
+              "mae_yaw": 1.6735906,
+              "active_exact": 0.0920329,
+              "idle_false": 0.1552074,
+              "pitch_f1": 0.3210427,
+              "yaw_f1": 0.3890916,
+              "forward_turn_f1": 0.3144886,
+              "triple_f1": 0.0841584,
+              "both_f1": 0.0428857,
+              "travel_pitch": 0.7885556,
+              "travel_yaw": 0.5263158,
+              "drift_10_pitch": 4.7060176,
+              "drift_10_yaw": 9.7585457,
+              "drift_40_pitch": 10.9551667,
+              "drift_40_yaw": 24.7170375,
+              "drift_160_pitch": 25.2716293,
+              "drift_160_yaw": 48.412722
+            }
+          },
+          "cold_drift": {
+            "counts": {
+              "ticks": 22880,
+              "active": 12539,
+              "exact": 9959,
+              "active_exact": 1198,
+              "idle_false": 1580,
+              "pitch_match": 1331,
+              "pitch_guess": 3190,
+              "pitch_true": 5013,
+              "triple_match": 17,
+              "triple_guess": 120,
+              "triple_true": 284
+            },
+            "scores": {
+              "exact": 0.435271,
+              "buttons_exact": 0.6437063,
+              "pitch": 0.7656906,
+              "mae_pitch": 0.7463098,
+              "mae_yaw": 1.6493773,
+              "active_exact": 0.0955419,
+              "idle_false": 0.1527899,
+              "pitch_f1": 0.3245154,
+              "yaw_f1": 0.3890916,
+              "forward_turn_f1": 0.3144886,
+              "triple_f1": 0.0841584,
+              "both_f1": 0.0441477,
+              "travel_pitch": 0.5322268,
+              "travel_yaw": 0.4962788,
+              "drift_10_pitch": 4.4051625,
+              "drift_10_yaw": 9.7471775,
+              "drift_40_pitch": 10.2099791,
+              "drift_40_yaw": 24.7847205,
+              "drift_160_pitch": 22.263675,
+              "drift_160_yaw": 48.2651672
+            }
+          },
+          "adapted_fresh": {
+            "counts": {
+              "ticks": 22880,
+              "active": 12539,
+              "exact": 10114,
+              "active_exact": 1274,
+              "idle_false": 1501,
+              "pitch_match": 1367,
+              "pitch_guess": 3503,
+              "pitch_true": 5013,
+              "triple_match": 17,
+              "triple_guess": 118,
+              "triple_true": 284
+            },
+            "scores": {
+              "exact": 0.4420455,
+              "buttons_exact": 0.6589598,
+              "pitch": 0.7556818,
+              "mae_pitch": 0.8580969,
+              "mae_yaw": 1.6737687,
+              "active_exact": 0.101603,
+              "idle_false": 0.1451504,
+              "pitch_f1": 0.3210427,
+              "yaw_f1": 0.3889422,
+              "forward_turn_f1": 0.3143233,
+              "triple_f1": 0.0845771,
+              "both_f1": 0.0514434,
+              "travel_pitch": 0.7885556,
+              "travel_yaw": 0.5261308,
+              "drift_10_pitch": 4.7060176,
+              "drift_10_yaw": 9.7594846,
+              "drift_40_pitch": 10.9551667,
+              "drift_40_yaw": 24.7141581,
+              "drift_160_pitch": 25.2716293,
+              "drift_160_yaw": 48.3845843
+            }
+          },
+          "adapted_drift": {
+            "counts": {
+              "ticks": 22880,
+              "active": 12539,
+              "exact": 10182,
+              "active_exact": 1317,
+              "idle_false": 1476,
+              "pitch_match": 1329,
+              "pitch_guess": 3193,
+              "pitch_true": 5013,
+              "triple_match": 17,
+              "triple_guess": 118,
+              "triple_true": 284
+            },
+            "scores": {
+              "exact": 0.4450175,
+              "buttons_exact": 0.6589598,
+              "pitch": 0.7654283,
+              "mae_pitch": 0.7471526,
+              "mae_yaw": 1.6495386,
+              "active_exact": 0.1050323,
+              "idle_false": 0.1427328,
+              "pitch_f1": 0.3239093,
+              "yaw_f1": 0.3889422,
+              "forward_turn_f1": 0.3143233,
+              "triple_f1": 0.0845771,
+              "both_f1": 0.0521246,
+              "travel_pitch": 0.533595,
+              "travel_yaw": 0.496056,
+              "drift_10_pitch": 4.4055161,
+              "drift_10_yaw": 9.745886,
+              "drift_40_pitch": 10.2081272,
+              "drift_40_yaw": 24.7817674,
+              "drift_160_pitch": 22.2985435,
+              "drift_160_yaw": 48.2324112
+            }
+          }
+        },
+        "lesson_effect": {
+          "exact": [
+            0.0097465,
+            0.0061398,
+            0.0134411
+          ],
+          "active_exact": [
+            0.0094904,
+            0.0040211,
+            0.0154775
+          ],
+          "idle_false": [
+            -0.0100571,
+            -0.0140111,
+            -0.0067111
+          ],
+          "pitch_f1": [
+            -0.0006061,
+            -0.0012151,
+            -7.97e-05
+          ],
+          "both_f1": [
+            0.007977,
+            0.0002003,
+            0.0154855
+          ],
+          "buttons_exact": [
+            0.0152535,
+            0.0095865,
+            0.0209785
+          ],
+          "forward_turn_f1": [
+            -0.0001653,
+            -0.0033525,
+            0.0028039
+          ],
+          "triple_f1": [
+            0.0004187,
+            -0.016731,
+            0.0172624
+          ],
+          "mae": [
+            0.001004,
+            0.0005078,
+            0.0015312
+          ],
+          "path_10": [
+            -0.0009379,
+            -0.0080169,
+            0.0076231
+          ],
+          "path_40": [
+            -0.004805,
+            -0.0243364,
+            0.01774
+          ],
+          "path_160": [
+            0.0021125,
+            -0.097648,
+            0.1191047
+          ]
+        },
+        "camera_after_lesson": {
+          "exact": [
+            0.002972,
+            0.0020833,
+            0.0040116
+          ],
+          "active_exact": [
+            0.0034293,
+            0.001681,
+            0.0054789
+          ],
+          "idle_false": [
+            -0.0024176,
+            -0.0034478,
+            -0.0013985
+          ],
+          "pitch_f1": [
+            0.0028666,
+            0.0002095,
+            0.0059312
+          ],
+          "both_f1": [
+            0.0006813,
+            -0.0009978,
+            0.0029482
+          ],
+          "buttons_exact": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "forward_turn_f1": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "triple_f1": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mae": [
+            -0.1351744,
+            -0.1461702,
+            -0.1234047
+          ],
+          "path_10": [
+            -0.3141002,
+            -0.4542003,
+            -0.1947532
+          ],
+          "path_40": [
+            -0.6794302,
+            -1.07537,
+            -0.2529985
+          ],
+          "path_160": [
+            -3.1252589,
+            -4.7186647,
+            -1.5778421
+          ]
+        }
+      }
+    }
+  },
+  "criteria": {
+    "20": true,
+    "10": true,
+    "5": true,
+    "mixed": true,
+    "slow_20": true,
+    "lesson_20": true,
+    "slow_10": true,
+    "lesson_10": true,
+    "slow_5": true,
+    "lesson_5": true,
+    "slow_mixed": true,
+    "lesson_mixed": true,
+    "4": true
+  },
+  "passed": true
+}
