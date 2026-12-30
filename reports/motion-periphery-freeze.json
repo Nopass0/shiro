@@ -1,0 +1,61 @@
+{
+  "protocol": "Same observations, zero-label inference. Peripheral flow uses adjacent images. Forecast compares label i+1 against images at most i+1. No commands sent.",
+  "video": [
+    [
+      "c07/00575",
+      11,
+      520739840,
+      521590784,
+      131774037
+    ],
+    [
+      "c09/06484",
+      128,
+      697040896,
+      697922048,
+      131542212
+    ],
+    [
+      "c07/06026",
+      102,
+      815937024,
+      816764416,
+      117124182
+    ],
+    [
+      "c08/03316",
+      46,
+      588013568,
+      588850688,
+      107266015
+    ],
+    [
+      "c08/02001",
+      30,
+      933064192,
+      933890560,
+      101721086
+    ],
+    [
+      "c06/15595",
+      40,
+      680291840,
+      680976384,
+      104856879
+    ]
+  ],
+  "reader": "1b32071913bab83af2bf1a211363bf968ec1aaefea75c911e845577d071c112a",
+  "code": {
+    "bench/motion_periphery_eval.py": "feb1fab9e187d03e82362675d4558f3ed7912678058d353d615bf2dc09cb56d1",
+    "bench/motion_periphery_fit.py": "5d92781ae00559262d1c65c5a750d797938183551e10bfc7fc06ba612c075494",
+    "bench/motion_periphery_choose.py": "4c2849de3654b3b6a78d3c671321b03044291aca3798ee33408ec121f4661a45",
+    "bench/PeripheryCompare.java": "56dd96c1d30ef4d156d452a578cc575b28120493fd30a879280727f9c8ada14e",
+    "reports/motion-glance-freeze.json": "9d0aed1ef471b6449b775aab404a5e87dafdb5c2996ed01913999b25f8258e86",
+    "reports/motion-periphery-readout.json": "61ea6140602600fe9f53c0539463ffe57605550e0905c4b843c2e217b546a75d",
+    "models/motion/periphery-readout.bin": "bdbbe2b8e3fe25dec133d07ecb5d4bd93969a28152062a33811066df31537529",
+    "reports/motion-periphery-forecast.json": "ff1bf3fe4103bf64997f94bd34788598774eae50aef5b987b011682ae15139e9",
+    "models/motion/periphery-forecast.bin": "c311ec6ec3829a0e69ad6e07edad6d92d847ecb7a95ab17dbc1eb0e4860c31c5"
+  },
+  "prior": "15d4f58c45cb3de743bc952369fe4c528a144a4b396f840cbd70f7631f1a2e81",
+  "gates": "gates() freezes readout, uncalibrated 0.18 deg direction and action criteria separately."
+}
