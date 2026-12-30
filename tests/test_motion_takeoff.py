@@ -152,3 +152,20 @@ def test_integrity_and_frozen_split():
     summary = json.loads(dev.REPORT.read_bytes())
     assert summary["training"]["human_jump_starts"] == 677
     assert summary["eligible"] > 0 and min(summary["restored_requests"]) > 0
+
+
+def test_first_prospective_run_keeps_the_failed_decision():
+    result = json.loads(report.REPORT.read_bytes())
+    assert result["lock"] == report.sha(report.LOCK)
+    assert [x["episode"] for x in result["rows"]] == [x["episode"] for x in report.targets()]
+    assert result["windows"] * report.TICKS == result["ticks"] == 25_280
+    assert result["verified_guards"] == result["ticks"] * 5 * 5 * 2
+    assert not result["passed"] and not any(result["checks"].values())
+    mixed = result["results"]["mixed"]["methods"]
+    ref = mixed["fresh"]["static"]["jump_onsets"]
+    current = mixed["takeoff"]["static"]["jump_onsets"]
+    assert current["target"] == ref["target"] == 147
+    assert sum(ref["matched_by_lead"]) == 27
+    assert sum(current["matched_by_lead"]) == 19
+    assert current["lead_f1"] < ref["lead_f1"]
+    assert result["results"]["4"]["methods"]["takeoff"]["cancelled"] == 158
