@@ -103,6 +103,7 @@ OPTIONAL_MODELS = (
     "answer_match.npz",
     "answer_select.npz",
     "windows_help.npz",
+    "help_acoustic.npz",
     "drag.onnx",
     "drag_seams.onnx",
     "arc.npz",

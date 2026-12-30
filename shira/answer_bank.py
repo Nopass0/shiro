@@ -317,6 +317,17 @@ class AnswerBank:
         q = allowed(text, personal=False)
         return bool(q and self.guide.possible(q, text))
 
+    def voice_guide(self, text, vote):
+        if (self.guide is None or not isinstance(vote,str) or not 2<=len(vote)<=24
+            or not allowed(text,personal=False)):
+            return None
+        from .help_acoustic import supports
+
+        for c in self.guide.cards:
+            if c.key==vote and supports(c,text):
+                return Match(c.reply,"guide","help."+c.key)
+        return None
+
     def taught_exact(self, text):
         q = allowed(text)
         if not q:

@@ -49,7 +49,7 @@ impl App {
         self.state.warning = "Движок недоступен или занят. Повтори запрос.".into();
         false
     }
-    fn send_audio(&mut self, obj: Value) -> bool {
+    pub(crate) fn send_audio(&mut self, obj: Value) -> bool {
         if self.engine.as_ref().is_some_and(|w| w.send(obj)) {
             return true;
         }
@@ -198,7 +198,9 @@ impl App {
         self.state.events.clear();
         self.state.listening_for.clear();
         self.post(json!({"cmd":"inputs","mic":self.state.mic,"system":self.state.system}));
-        if !self.send_audio(json!({"cmd":"setup","generation":n})) {
+        if !self.send_audio(
+            json!({"cmd":"setup","generation":n,"chat":self.page==Page::Chat && self.state.mic}),
+        ) {
             self.state.mic = false;
             self.state.system = false;
             self.sound.set_input(0);
@@ -430,9 +432,9 @@ impl App {
         }
     }
     pub fn ask(&mut self, q: &str, demo: bool) {
-        self.ask_with_race(q, demo, voxel::RaceInput::Typed)
+        self.ask_with_race(q, demo, voxel::RaceInput::Typed, None)
     }
-    fn ask_with_race(&mut self, q: &str, demo: bool, source: voxel::RaceInput) {
+    fn ask_with_race(&mut self, q: &str, demo: bool, source: voxel::RaceInput, help: Option<&str>) {
         let q = q.trim();
         if q.is_empty() {
             return;
@@ -550,6 +552,19 @@ impl App {
             && self.state.target.is_none()
             && (matches!(source, voxel::RaceInput::Typed) || self.state.answers.spoken);
         let mut msg = json!({"cmd":"ask","text":q,"personal":personal,"demo":demo,"provider":if self.state.gmail{"gmail"}else{"outlook"}});
+        if self.page == Page::Chat
+            && matches!(source, voxel::RaceInput::Speech(None))
+            && self.state.mic
+            && !demo
+            && self.state.target.is_none()
+            && !self.state.reader.active()
+        {
+            if let Some(key) = help.filter(|key| {
+                (2..=24).contains(&key.len()) && key.bytes().all(|v| v.is_ascii_lowercase())
+            }) {
+                msg["help_vote"] = json!(key);
+            }
+        }
         if matches!(source, voxel::RaceInput::Speech(_))
             && self.state.prefill_turn != 0
             && self.state.closed_turn == self.state.prefill_turn
@@ -1095,7 +1110,12 @@ impl App {
                 #[cfg(test)]
                 self.state.race_chat.heard.push((body.to_owned(), vote));
                 if !body.is_empty() {
-                    self.ask_with_race(body, false, voxel::RaceInput::Speech(vote));
+                    self.ask_with_race(
+                        body,
+                        false,
+                        voxel::RaceInput::Speech(vote),
+                        event["help_vote"].as_str(),
+                    );
                 }
                 self.drop_spoken();
             }

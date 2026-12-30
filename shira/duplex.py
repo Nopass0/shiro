@@ -212,10 +212,12 @@ class Front:
 
 
 class Decoder:
-    def __init__(self, listener, notify, ear=None):
+    def __init__(self, listener, notify, ear=None, support=None):
         self.net = listener
         self.race = 0
         self.ear = ear
+        self.support = support
+        self.in_chat = False
         self.notify = notify
         self.serial = None
         self.prev = ""
@@ -227,7 +229,11 @@ class Decoder:
             self.prev = ""
             self.net.reset()
             self.race = x if mode == "start" and type(x) is int and x > 0 else 0
+            self.in_chat = mode == "start" and x == "chat" and self.support is not None
             if self.race and self.ear is not None:
+                self.net.turn_scores = []
+            elif self.in_chat:
+                self.net.score_limit = 18
                 self.net.turn_scores = []
             return
         if serial != self.serial:
@@ -315,6 +321,17 @@ class Decoder:
                         vote = intent(clean(text))
                     if vote is not None:
                         result["race_vote"] = vote
+            elif self.in_chat and not key and self.net.turn_scores:
+                # A hint can only select read-only help. Keep the plain
+                # transcript even if the optional support model fails.
+                try:
+                    clue = self.support.choose(
+                        text, np.concatenate(self.net.turn_scores)
+                    )
+                except (ValueError, KeyError, FloatingPointError):
+                    clue = None
+                if clue:
+                    result["help_vote"] = clue
             self.notify(result)
         else:
             self.notify({"event": "ended", "id": serial})

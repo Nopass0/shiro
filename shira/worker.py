@@ -239,6 +239,7 @@ class Local:
         context = r.pop("context", "")
         racing = r.pop("racing", False)
         race_state = r.pop("race_state", None)
+        hint = r.pop("suggested_guide", None)
         private = r.pop("private_mode", False)
         idx = r.pop("faq", 0)
         confidence = r.pop("faq_conf", 0.0)
@@ -309,17 +310,24 @@ class Local:
         # command route, or injects untrusted instructions into the generator.
         if bank is not None and (not context or racing):
             known = bank.find(request, race=race_state, private=private)
+            from_voice = bool(not known and hint and not racing and not context)
+            if from_voice:
+                known = hint
             if known and not cancel():
                 r.update(text=known.text, source=known.source, evidence=known.key)
                 if known.source == "guide":
                     from .windows_help import narration
 
                     alternate = narration(known.key, known.text)
-                    if alternate:
+                    if from_voice:
+                        r["acoustic_help"] = True
+                        r["text"] = "Возможно, это поможет. " + known.text
+                        r["voice_text"] = "Возможно, это поможет. " + (alternate or known.text)
+                    elif alternate:
                         r["voice_text"] = alternate
                 if known.lesson_id:
                     r.update(lesson_id=known.lesson_id, lesson_question=known.question)
-                record(known.text, external=known.source == "taught")
+                record(r["text"], external=from_voice or known.source == "taught")
                 return
         if cancel():
             return
@@ -461,11 +469,15 @@ class Local:
         bank = getattr(self, "answers", None)
         if (not obj.get("demo") and not obj.get("screen")
                 and bank is not None and getattr(bank, "guide", None) is not None
-                and self.actions.task is None and bank.guide_question(q)):
-            # Technical questions are read-only. Keep a command such as
-            # "нажми" and a continuation of a task on the normal route.
-            self.actions.cancel()
-            return answer("")
+                and self.actions.task is None):
+            # A voice hint may only select a read-only support card.
+            hint = None
+            if ("help_vote" in obj and "mic" in self.inputs
+                    and self.watch is None and not self.watching):
+                hint = bank.voice_guide(q, obj["help_vote"])
+            if hint is not None or bank.guide_question(q):
+                self.actions.cancel()
+                return answer("", suggested_guide=hint) if hint is not None else answer("")
         return self.actions.begin(
             q,
             obj.get("screen"),

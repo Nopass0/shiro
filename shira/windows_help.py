@@ -94,12 +94,19 @@ def read(path):
     return cards
 
 
+CONDITIONAL = re.compile(
+    r"\b(?:расписан\w*|списан\w*|таймер\w*|вечером|завтра|регулярн\w*|ежедневн\w*|"
+    r"кажды\w*|кто|права|право|доступ\w*|владел\w*|запланир\w*)\b"
+)
+
+
 def restrict(query):
     q = normalize(query)
     words = frozenset(q.split())
     if (
         not 2 <= len(words) <= 21
         or BLOCK.search(q)
+        or CONDITIONAL.search(q)
         or not QUESTION.search(q)
         or any(w not in LATIN for w in re.findall(r"[a-z]+", q))
         or set(re.findall(r"\d+", q)) - {"10", "11"}
@@ -257,7 +264,24 @@ def applicable(card, v, scopes):
         any(w.startswith(group) for w in v[1]) for group in card.terms
     ):
         return False
+    return compatible(card, v)
+
+
+def compatible(card, v):
+    """Reject conflicting operands even when the speech model is confident."""
     q = v[0]
+    if (
+        card.key == "clear"
+        and re.search(
+            r"\bудал\w* (?:\w+ ){0,5}(?:слов|текст|абзац|строк|строч|предлож)\w*\b", q
+        )
+        and not re.search(r"\bудал\w* (?:вс[её] )?форматирован\w*\b", q)
+    ):
+        return False
+    if card.key == "rename" and "меню" in v[1]:
+        return False
+    if card.key == "startup" and any(w.startswith("обнов") for w in v[1]):
+        return False
     if card.key in EXCLUDE and any(w.startswith(EXCLUDE[card.key]) for w in v[1]):
         return False
     if card.scope == "gmail" and re.search(

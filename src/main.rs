@@ -399,6 +399,11 @@ impl App {
             self.stop();
         }
         self.page = page;
+        if self.state.mic {
+            self.send_audio(
+                json!({"cmd":"support","generation":self.state.generation,"chat":page==Page::Chat}),
+            );
+        }
         if page == Page::Notes {
             self.notes();
         }

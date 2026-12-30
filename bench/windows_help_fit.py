@@ -14,7 +14,6 @@ import numpy as np
 from shira.reply_match import matrix, normalize, view
 from shira.windows_help import (
     HID,
-    NFEAT,
     Help,
     applicable,
     candidates,
@@ -116,7 +115,7 @@ def fit(x, y, seed=1561, steps=320):
     scale = x.std(0).clip(0.035)
     data = torch.from_numpy(((x - mean) / scale).clip(-5, 5).astype(np.float32))
     ref = torch.from_numpy(y.astype(np.float32))
-    model = nn.Sequential(nn.Linear(NFEAT, HID), nn.Tanh(), nn.Linear(HID, 1))
+    model = nn.Sequential(nn.Linear(x.shape[1], HID), nn.Tanh(), nn.Linear(HID, 1))
     opt = ShiraStep(model.parameters(), lr=0.004)
     losses = []
     for step in range(steps):

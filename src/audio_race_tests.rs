@@ -380,6 +380,10 @@ fn conversation_live() {
         near.resize(16 * 22000, 0);
         Some(samples)
     } else {
+        // Long spoken operators must finish before we close the real worker.
+        if matches!(case.as_str(), "inboxhelp" | "cliphelp" | "freezehelp") {
+            near.resize(16 * 24000, 0);
+        }
         None
     };
     let total_ms = near.len() / 16;
@@ -407,6 +411,7 @@ fn conversation_live() {
     app.engine = Some(engine);
     app.worker = Some(worker);
     assert!(app.post(json!({"cmd":"inputs","mic":true,"system":false})));
+    assert!(app.send_audio(json!({"cmd":"support","generation":1,"chat":true})));
 
     let viewport = egui::vec2(W as f32, H as f32);
     let mut frames = vec![];
@@ -484,7 +489,10 @@ fn conversation_live() {
         assert_eq!(results[0]["source"], "guide");
         assert_eq!(results[0]["route"], "chat");
         assert_eq!(results[0]["evidence"], key);
-        if case == "inboxhelp" {
+        if matches!(
+            case.as_str(),
+            "inboxhelp" | "cliphelp" | "lockhelp" | "deskhelp"
+        ) {
             assert!(results[0]["voice_text"].is_string());
         }
     }

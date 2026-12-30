@@ -43,6 +43,7 @@ class Audio:
         self.speech_sequence = 0
         self.listen_id = 0
         self.race = 0
+        self.support = False
         self.front = None
         self.min_id = 0
         self.last_code = {}
@@ -94,7 +95,11 @@ class Audio:
                 and 0 <= serial < 2**63
             ):
                 self.race = serial
+        elif op == "support":
+            if self.listen_id and obj.get("generation") == self.listen_id:
+                self.support = obj.get("chat") is True
         elif op == "setup":
+            self.support = obj.get("chat") is True
             self.race = 0
             self.listen_id = int(obj.get("generation", 0))
             if self.listen_id and self.front is None:
@@ -173,8 +178,11 @@ class Audio:
         self.queue_event("reset", None)
 
     def queue_asr(self, item):
-        if item[0] == "start" and self.race:
-            item = (item[0], item[1], self.race)
+        if item[0] == "start":
+            if self.race:
+                item = (item[0], item[1], self.race)
+            elif self.support:
+                item = (item[0], item[1], "chat")
         try:
             self.asr.put_nowait(item)
         except queue.Full:
@@ -217,6 +225,15 @@ class Audio:
                             ear.queries = QueryHead(queries)
                     except (ValueError, KeyError, OSError):
                         pass
+                support = None
+                path = self.models / "help_acoustic.npz"
+                if path.is_file():
+                    from .help_acoustic import Acoustic
+
+                    try:
+                        support = Acoustic(path)
+                    except (ValueError, KeyError, OSError, EOFError):
+                        pass
                 dec = Decoder(
                     Listener(
                         self.base,
@@ -225,6 +242,7 @@ class Audio:
                     ),
                     self.report,
                     ear,
+                    support,
                 )
             if job[0] == "prime":
                 if job[2] == self.listen_id and job[1] >= self.min_id:
