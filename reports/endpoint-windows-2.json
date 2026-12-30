@@ -1,0 +1,782 @@
+{
+  "run": 52842600433,
+  "head": "b1b33225abd66c78854c7499480b96e106578a72",
+  "artifact": 18279012772,
+  "sha256": "bf6a84620796090ae4028664487fd2a34fb29c64024ea8d2db3b714c28c0dee1",
+  "raw": {
+    "mixed": {
+      "cancel_seen_ms": 14319,
+      "early_stop_count": 0,
+      "halted_ms": 14353,
+      "last": [
+        8,
+        8,
+        0,
+        0
+      ],
+      "lost_capture": 0,
+      "lost_output": 0,
+      "lost_transport": 0,
+      "post_stop": 0,
+      "stale_action": 0,
+      "ticks": 287,
+      "voice_forward_turn": 33,
+      "voice_takeoff_turn": 1,
+      "worked": "paused",
+      "audio_warning": false,
+      "worker_threads": {
+        "asr_threads": 1,
+        "processor_limit": 4,
+        "voice_threads": 2
+      },
+      "cold_ms": 3444.18,
+      "audible_motor_ticks": 110,
+      "confirmed_forward_turn": 32,
+      "confirmed_takeoff_turn": 1,
+      "max_ui_draw_ms": {
+        "50": 1.453,
+        "95": 2.28,
+        "99": 2.638,
+        "100": 3.108
+      },
+      "callback_late_ms": {
+        "50": 0.328,
+        "95": 0.605,
+        "99": 0.732,
+        "100": 0.829
+      },
+      "callback_cpu_wall_ms": {
+        "50": 0.01,
+        "95": 0.036,
+        "99": 0.05,
+        "100": 0.143
+      },
+      "motor_delta_ms": {
+        "50": 49.971,
+        "95": 50.767,
+        "99": 51.263,
+        "100": 55.174
+      },
+      "fresh_delta_ms": {
+        "50": 99.723,
+        "95": 200.113,
+        "99": 200.333,
+        "100": 204.193
+      },
+      "motor_wall_us": {
+        "50": 369.5,
+        "95": 680.07,
+        "99": 1382.54,
+        "100": 5397.8
+      },
+      "choice_wall_us": {
+        "50": 73.85,
+        "95": 176.25,
+        "99": 2863.355,
+        "100": 4805.0
+      },
+      "last_hits": 8,
+      "last_errors": 0,
+      "jumps": 8,
+      "changes": 2,
+      "turns": [
+        {
+          "n": 0,
+          "start_ms": 820.0,
+          "offset_ms": 1518.38,
+          "votes": [
+            108
+          ],
+          "heard_from_offset_ms": 534.6,
+          "reply_from_offset_ms": 657.8
+        },
+        {
+          "n": 1,
+          "start_ms": 3442.0,
+          "offset_ms": 4407.06,
+          "votes": [
+            103
+          ],
+          "heard_from_offset_ms": 644.9,
+          "apply_from_offset_ms": 700.1,
+          "apply_goal": 3,
+          "reply_from_offset_ms": 753.4
+        },
+        {
+          "n": 2,
+          "start_ms": 6996.0,
+          "offset_ms": 7700.81,
+          "votes": [
+            109
+          ],
+          "heard_from_offset_ms": 602.2,
+          "reply_from_offset_ms": 707.5
+        },
+        {
+          "n": 3,
+          "start_ms": 10216.0,
+          "offset_ms": 11408.81,
+          "votes": [
+            104
+          ],
+          "heard_from_offset_ms": 543.2,
+          "apply_from_offset_ms": 593.8,
+          "apply_goal": 4,
+          "reply_from_offset_ms": 639.3
+        },
+        {
+          "n": 4,
+          "start_ms": 13680.0,
+          "offset_ms": 13824.31,
+          "votes": []
+        }
+      ],
+      "stopped_before_request": false,
+      "stop_from_onset_ms": 673.0,
+      "stop_from_offset_ms": 528.7,
+      "last_motion_from_stop_ms": 622.5
+    },
+    "slow": {
+      "cancel_seen_ms": 11823,
+      "early_stop_count": 0,
+      "halted_ms": 11852,
+      "last": [
+        4,
+        4,
+        0,
+        0
+      ],
+      "lost_capture": 0,
+      "lost_output": 0,
+      "lost_transport": 0,
+      "post_stop": 0,
+      "stale_action": 0,
+      "ticks": 237,
+      "voice_forward_turn": 10,
+      "voice_takeoff_turn": 1,
+      "worked": "paused",
+      "audio_warning": false,
+      "worker_threads": {
+        "asr_threads": 1,
+        "processor_limit": 4,
+        "voice_threads": 2
+      },
+      "cold_ms": 3444.98,
+      "audible_motor_ticks": 79,
+      "confirmed_forward_turn": 10,
+      "confirmed_takeoff_turn": 1,
+      "max_ui_draw_ms": {
+        "50": 1.22,
+        "95": 2.022,
+        "99": 2.295,
+        "100": 2.95
+      },
+      "callback_late_ms": {
+        "50": 0.334,
+        "95": 0.599,
+        "99": 0.72,
+        "100": 0.836
+      },
+      "callback_cpu_wall_ms": {
+        "50": 0.01,
+        "95": 0.035,
+        "99": 0.048,
+        "100": 0.969
+      },
+      "motor_delta_ms": {
+        "50": 49.979,
+        "95": 50.73,
+        "99": 51.176,
+        "100": 53.725
+      },
+      "fresh_delta_ms": {
+        "50": 199.958,
+        "95": 200.428,
+        "99": 203.34,
+        "100": 203.586
+      },
+      "motor_wall_us": {
+        "50": 5.1,
+        "95": 532.58,
+        "99": 770.728,
+        "100": 3565.4
+      },
+      "choice_wall_us": {
+        "50": 118.65,
+        "95": 190.03,
+        "99": 3074.493,
+        "100": 3214.5
+      },
+      "last_hits": 4,
+      "last_errors": 0,
+      "jumps": 4,
+      "changes": 1,
+      "turns": [
+        {
+          "n": 0,
+          "start_ms": 836.0,
+          "offset_ms": 1804.62,
+          "votes": [
+            null
+          ],
+          "heard_from_offset_ms": 597.4,
+          "reply_from_offset_ms": 731.6
+        },
+        {
+          "n": 1,
+          "start_ms": 4448.0,
+          "offset_ms": 5495.06,
+          "votes": [
+            104
+          ],
+          "heard_from_offset_ms": 558.9,
+          "apply_from_offset_ms": 707.7,
+          "apply_goal": 4,
+          "reply_from_offset_ms": 657.1
+        },
+        {
+          "n": 2,
+          "start_ms": 8106.0,
+          "offset_ms": 8889.25,
+          "votes": [
+            110
+          ],
+          "heard_from_offset_ms": 561.8,
+          "reply_from_offset_ms": 655.1
+        },
+        {
+          "n": 3,
+          "start_ms": 11184.0,
+          "offset_ms": 11328.31,
+          "votes": []
+        }
+      ],
+      "stopped_before_request": false,
+      "stop_from_onset_ms": 668.0,
+      "stop_from_offset_ms": 523.7,
+      "last_motion_from_stop_ms": 618.1
+    }
+  },
+  "paired": {
+    "binary": "ab9fcb84abdac4a64a5fdbc8b7e11fe138453567b7881ea993c50aaed2f551a7",
+    "mic": {
+      "mixed": "763c0690f35a0fc13ec36a81383e80789e2cccc172b52b5bebe2f22f4251083b",
+      "slow": "dfda130d21f4c930952b7741b78878cf84bec31fb50476c7348f8d912dbce2d8"
+    },
+    "rows": [
+      {
+        "case": "mixed",
+        "mode": "plain",
+        "load_windows": 796,
+        "work_chunks": 7836733,
+        "packets": 497,
+        "missing_inside": 0,
+        "packet_queue_us": {
+          "50": 28.0,
+          "95": 44.0,
+          "99": 55.2,
+          "100": 113.0
+        },
+        "packet_service_us": {
+          "50": 74.0,
+          "95": 141.2,
+          "99": 160.0,
+          "100": 176.0
+        },
+        "motor_deviation_ms": {
+          "50": 3.54,
+          "95": 14.024,
+          "99": 16.913,
+          "100": 22.832
+        },
+        "motor_late_10ms": 45,
+        "motor_late_25ms": 0,
+        "speech_correct": true,
+        "choice_ms": [
+          717.6,
+          622.2
+        ],
+        "reply_ms": [
+          673.8,
+          763.0,
+          731.3,
+          661.2
+        ],
+        "stop_ms": 672.0,
+        "stop_end_ms": 527.7,
+        "early_stops": 0,
+        "callback_late_ms": {
+          "50": 0.36,
+          "95": 2.189,
+          "99": 9.862,
+          "100": 12.956
+        },
+        "last_hits": 8,
+        "last_errors": 0,
+        "confirmed_forward_turn": 33,
+        "confirmed_takeoff_turn": 1,
+        "lost_capture": 0,
+        "lost_transport": 0,
+        "lost_output": 0,
+        "stale_action": 0,
+        "post_stop": 0,
+        "audio_warning": false,
+        "endpoint": "off",
+        "block": 0,
+        "ok": true
+      },
+      {
+        "case": "mixed",
+        "mode": "plain",
+        "load_windows": 791,
+        "work_chunks": 7589050,
+        "packets": 497,
+        "missing_inside": 0,
+        "packet_queue_us": {
+          "50": 29.0,
+          "95": 49.2,
+          "99": 63.0,
+          "100": 115.0
+        },
+        "packet_service_us": {
+          "50": 76.0,
+          "95": 147.0,
+          "99": 173.04,
+          "100": 231.0
+        },
+        "motor_deviation_ms": {
+          "50": 3.672,
+          "95": 13.825,
+          "99": 17.773,
+          "100": 23.863
+        },
+        "motor_late_10ms": 40,
+        "motor_late_25ms": 0,
+        "speech_correct": true,
+        "choice_ms": [
+          718.9,
+          618.4
+        ],
+        "reply_ms": [
+          666.0,
+          763.0,
+          731.3,
+          647.4
+        ],
+        "stop_ms": 673.0,
+        "stop_end_ms": 528.7,
+        "early_stops": 0,
+        "callback_late_ms": {
+          "50": 0.399,
+          "95": 6.04,
+          "99": 10.098,
+          "100": 27.547
+        },
+        "last_hits": 8,
+        "last_errors": 0,
+        "confirmed_forward_turn": 32,
+        "confirmed_takeoff_turn": 1,
+        "lost_capture": 0,
+        "lost_transport": 0,
+        "lost_output": 0,
+        "stale_action": 0,
+        "post_stop": 0,
+        "audio_warning": false,
+        "endpoint": "on",
+        "block": 0,
+        "ok": true
+      },
+      {
+        "case": "slow",
+        "mode": "plain",
+        "load_windows": 667,
+        "work_chunks": 6242936,
+        "packets": 419,
+        "missing_inside": 0,
+        "packet_queue_us": {
+          "50": 28.0,
+          "95": 46.0,
+          "99": 60.0,
+          "100": 189.0
+        },
+        "packet_service_us": {
+          "50": 74.0,
+          "95": 147.0,
+          "99": 168.46,
+          "100": 1778.0
+        },
+        "motor_deviation_ms": {
+          "50": 3.956,
+          "95": 14.98,
+          "99": 30.826,
+          "100": 37.593
+        },
+        "motor_late_10ms": 36,
+        "motor_late_25ms": 2,
+        "speech_correct": true,
+        "choice_ms": [
+          713.7
+        ],
+        "reply_ms": [
+          811.7,
+          665.4,
+          663.3
+        ],
+        "stop_ms": 668.0,
+        "stop_end_ms": 523.7,
+        "early_stops": 0,
+        "callback_late_ms": {
+          "50": 0.43,
+          "95": 6.064,
+          "99": 12.378,
+          "100": 53.533
+        },
+        "last_hits": 4,
+        "last_errors": 0,
+        "confirmed_forward_turn": 12,
+        "confirmed_takeoff_turn": 1,
+        "lost_capture": 0,
+        "lost_transport": 0,
+        "lost_output": 0,
+        "stale_action": 0,
+        "post_stop": 0,
+        "audio_warning": false,
+        "endpoint": "on",
+        "block": 1,
+        "ok": true
+      },
+      {
+        "case": "slow",
+        "mode": "plain",
+        "load_windows": 666,
+        "work_chunks": 6454305,
+        "packets": 419,
+        "missing_inside": 0,
+        "packet_queue_us": {
+          "50": 27.0,
+          "95": 43.0,
+          "99": 54.64,
+          "100": 382.0
+        },
+        "packet_service_us": {
+          "50": 69.0,
+          "95": 137.0,
+          "99": 154.64,
+          "100": 171.0
+        },
+        "motor_deviation_ms": {
+          "50": 3.517,
+          "95": 13.898,
+          "99": 23.746,
+          "100": 39.308
+        },
+        "motor_late_10ms": 41,
+        "motor_late_25ms": 1,
+        "speech_correct": true,
+        "choice_ms": [
+          519.0
+        ],
+        "reply_ms": [
+          765.5,
+          635.0,
+          655.5
+        ],
+        "stop_ms": 669.0,
+        "stop_end_ms": 524.7,
+        "early_stops": 0,
+        "callback_late_ms": {
+          "50": 0.382,
+          "95": 6.025,
+          "99": 11.095,
+          "100": 63.599
+        },
+        "last_hits": 4,
+        "last_errors": 0,
+        "confirmed_forward_turn": 11,
+        "confirmed_takeoff_turn": 1,
+        "lost_capture": 0,
+        "lost_transport": 0,
+        "lost_output": 0,
+        "stale_action": 0,
+        "post_stop": 0,
+        "audio_warning": false,
+        "endpoint": "off",
+        "block": 1,
+        "ok": true
+      },
+      {
+        "case": "slow",
+        "mode": "plain",
+        "load_windows": 669,
+        "work_chunks": 6507558,
+        "packets": 419,
+        "missing_inside": 0,
+        "packet_queue_us": {
+          "50": 28.0,
+          "95": 43.0,
+          "99": 52.0,
+          "100": 326.0
+        },
+        "packet_service_us": {
+          "50": 68.0,
+          "95": 135.1,
+          "99": 149.64,
+          "100": 589.0
+        },
+        "motor_deviation_ms": {
+          "50": 3.334,
+          "95": 13.315,
+          "99": 17.671,
+          "100": 35.77
+        },
+        "motor_late_10ms": 34,
+        "motor_late_25ms": 1,
+        "speech_correct": true,
+        "choice_ms": [
+          712.7
+        ],
+        "reply_ms": [
+          762.2,
+          675.0,
+          662.9
+        ],
+        "stop_ms": 669.0,
+        "stop_end_ms": 524.7,
+        "early_stops": 0,
+        "callback_late_ms": {
+          "50": 0.357,
+          "95": 2.069,
+          "99": 10.021,
+          "100": 45.648
+        },
+        "last_hits": 4,
+        "last_errors": 0,
+        "confirmed_forward_turn": 10,
+        "confirmed_takeoff_turn": 1,
+        "lost_capture": 0,
+        "lost_transport": 0,
+        "lost_output": 0,
+        "stale_action": 0,
+        "post_stop": 0,
+        "audio_warning": false,
+        "endpoint": "off",
+        "block": 2,
+        "ok": true
+      },
+      {
+        "case": "slow",
+        "mode": "plain",
+        "load_windows": 671,
+        "work_chunks": 6578337,
+        "packets": 419,
+        "missing_inside": 0,
+        "packet_queue_us": {
+          "50": 27.0,
+          "95": 43.1,
+          "99": 55.28,
+          "100": 71.0
+        },
+        "packet_service_us": {
+          "50": 64.0,
+          "95": 135.1,
+          "99": 145.46,
+          "100": 160.0
+        },
+        "motor_deviation_ms": {
+          "50": 3.678,
+          "95": 13.693,
+          "99": 16.593,
+          "100": 23.19
+        },
+        "motor_late_10ms": 44,
+        "motor_late_25ms": 0,
+        "speech_correct": true,
+        "choice_ms": [
+          713.0
+        ],
+        "reply_ms": [
+          761.5,
+          675.0,
+          663.2
+        ],
+        "stop_ms": 669.0,
+        "stop_end_ms": 524.7,
+        "early_stops": 0,
+        "callback_late_ms": {
+          "50": 0.361,
+          "95": 2.26,
+          "99": 10.036,
+          "100": 36.297
+        },
+        "last_hits": 4,
+        "last_errors": 0,
+        "confirmed_forward_turn": 11,
+        "confirmed_takeoff_turn": 1,
+        "lost_capture": 0,
+        "lost_transport": 0,
+        "lost_output": 0,
+        "stale_action": 0,
+        "post_stop": 0,
+        "audio_warning": false,
+        "endpoint": "on",
+        "block": 2,
+        "ok": true
+      },
+      {
+        "case": "mixed",
+        "mode": "plain",
+        "load_windows": 791,
+        "work_chunks": 7766956,
+        "packets": 497,
+        "missing_inside": 0,
+        "packet_queue_us": {
+          "50": 29.0,
+          "95": 44.0,
+          "99": 57.4,
+          "100": 116.0
+        },
+        "packet_service_us": {
+          "50": 72.0,
+          "95": 139.0,
+          "99": 149.0,
+          "100": 155.0
+        },
+        "motor_deviation_ms": {
+          "50": 3.397,
+          "95": 13.844,
+          "99": 25.551,
+          "100": 30.622
+        },
+        "motor_late_10ms": 48,
+        "motor_late_25ms": 2,
+        "speech_correct": true,
+        "choice_ms": [
+          713.2,
+          602.1
+        ],
+        "reply_ms": [
+          672.4,
+          762.1,
+          731.3,
+          661.3
+        ],
+        "stop_ms": 687.0,
+        "stop_end_ms": 542.7,
+        "early_stops": 0,
+        "callback_late_ms": {
+          "50": 0.367,
+          "95": 3.186,
+          "99": 10.069,
+          "100": 46.584
+        },
+        "last_hits": 8,
+        "last_errors": 0,
+        "confirmed_forward_turn": 32,
+        "confirmed_takeoff_turn": 1,
+        "lost_capture": 0,
+        "lost_transport": 0,
+        "lost_output": 0,
+        "stale_action": 0,
+        "post_stop": 0,
+        "audio_warning": false,
+        "endpoint": "on",
+        "block": 3,
+        "ok": true
+      },
+      {
+        "case": "mixed",
+        "mode": "plain",
+        "load_windows": 795,
+        "work_chunks": 7723498,
+        "packets": 497,
+        "missing_inside": 0,
+        "packet_queue_us": {
+          "50": 29.0,
+          "95": 44.0,
+          "99": 52.04,
+          "100": 72.0
+        },
+        "packet_service_us": {
+          "50": 71.0,
+          "95": 135.2,
+          "99": 148.28,
+          "100": 1975.0
+        },
+        "motor_deviation_ms": {
+          "50": 3.274,
+          "95": 13.008,
+          "99": 13.878,
+          "100": 16.023
+        },
+        "motor_late_10ms": 38,
+        "motor_late_25ms": 0,
+        "speech_correct": true,
+        "choice_ms": [
+          716.5,
+          602.0
+        ],
+        "reply_ms": [
+          665.9,
+          763.0,
+          731.8,
+          663.3
+        ],
+        "stop_ms": 672.0,
+        "stop_end_ms": 527.7,
+        "early_stops": 0,
+        "callback_late_ms": {
+          "50": 0.354,
+          "95": 2.124,
+          "99": 10.017,
+          "100": 22.966
+        },
+        "last_hits": 8,
+        "last_errors": 0,
+        "confirmed_forward_turn": 32,
+        "confirmed_takeoff_turn": 1,
+        "lost_capture": 0,
+        "lost_transport": 0,
+        "lost_output": 0,
+        "stale_action": 0,
+        "post_stop": 0,
+        "audio_warning": false,
+        "endpoint": "off",
+        "block": 3,
+        "ok": true
+      }
+    ],
+    "comparison": {
+      "checks": [
+        {
+          "block": 0,
+          "case": "mixed",
+          "stable": false,
+          "saved_ms": -1.0,
+          "win": false
+        },
+        {
+          "block": 1,
+          "case": "slow",
+          "stable": true,
+          "saved_ms": 1.0,
+          "win": false
+        },
+        {
+          "block": 2,
+          "case": "slow",
+          "stable": true,
+          "saved_ms": 0.0,
+          "win": false
+        },
+        {
+          "block": 3,
+          "case": "mixed",
+          "stable": false,
+          "saved_ms": -15.0,
+          "win": false
+        }
+      ],
+      "meets_gate": false
+    }
+  }
+}

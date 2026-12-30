@@ -32,6 +32,7 @@
 - [Тайминг одновременных действий](docs/motion-timing.md), [моторная сеть](docs/motion-v2.md), [обучение на показе](docs/motion-coach.md) и [код отдельного мода](integrations/motion/README.md)
 - [Вопросы к большому тексту с точными цитатами и номером строки](docs/reader.md) и [голосовое уточнение проекта при похожих названиях](docs/span-reader.md).
 - [Поиск надписей на фотографиях монитора](docs/window-lens.md) и [выбор нескольких строк под Windows](docs/office-choice-native.md).
+- [Остановка по голосу в «Маяках» и проверка похожих слов](docs/stop.md)
 - [Голос и прерывания под Windows](docs/duplex.md), [распознавание человеческих и окружающих звуков](docs/hearing.md).
 - [Движение по кадрам Minecraft](docs/motion.md) и [пробный мод для Java Edition 1.21.1](integrations/motion/README.md). Модель выбирает клавиши и поворот камеры одновременно.
 - [Распознавание значков](docs/glyphs.md) и [поиск по изображению окна](docs/watch-client.md).

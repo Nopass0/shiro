@@ -65,9 +65,9 @@ def collect(source, label):
             i = bisect_right(stamps, len(frames) * 40 - start) - 1
             frames.append(paths[i])
         script += event(
-            start, end, "Left", f"Маяки     /     {label}     /     камера {rate}"
+            start, end, "Left", f"Маяки  ·  {label}  ·  {rate}"
         )
-        script += event(start, end, "Right", "Синтетический микрофон  ·  Ши́ро на CPU")
+        script += event(start, end, "Right", "Синтетический микрофон  ·  CPU")
         script += event(
             start, start + tests[0]["onset_ms"] - 90, "Bottom", "Новый заезд"
         )
