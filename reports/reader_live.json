@@ -1,0 +1,195 @@
+{
+  "github_run": 52679175608,
+  "commit": "89e8d510489d338400bc0e3a8d354aa238eb681c",
+  "os": "Windows Server 2025 x64",
+  "typed": [
+    {
+      "case": "budget",
+      "center": [
+        660.03125,
+        292.0
+      ],
+      "input": "Проект «Сокол». Бюджет 84 300 рублей. Потрачено 52 410 рублей. Проект «Сокол 2». Бюджет 84 390 рублей.",
+      "ms_since_test_click": 194.5596,
+      "notice": "",
+      "query": "Какой бюджет проекта «Сокол»?",
+      "result": "84 300 рублей"
+    },
+    {
+      "case": "spent",
+      "center": [
+        660.03125,
+        292.0
+      ],
+      "input": "Проект «Сокол». Бюджет 84 300 рублей. Потрачено 52 410 рублей. Проект «Сокол 2». Бюджет 84 390 рублей.",
+      "ms_since_test_click": 7.485399999999999,
+      "notice": "",
+      "query": "Сколько потратили на проект «Сокол»?",
+      "result": "52 410 рублей"
+    },
+    {
+      "case": "absent",
+      "center": [
+        660.03125,
+        292.0
+      ],
+      "input": "Проект «Сокол». Бюджет 84 300 рублей. Проект «Сокол 2». Потрачено 52 410 рублей.",
+      "ms_since_test_click": 7.2574,
+      "notice": "Не уверена, какой фрагмент ответит на вопрос. Проверь выделенную строку.",
+      "query": "Сколько потратили на проект «Сокол»?",
+      "result": null
+    },
+    {
+      "case": "revoked",
+      "center": [
+        660.03125,
+        292.0
+      ],
+      "input": "Начало встречи в 14:15. Встречу перенесли. Новая дата пока не назначена.",
+      "ms_since_test_click": 7.6411999999999995,
+      "notice": "Не уверена, какой фрагмент ответит на вопрос. Проверь выделенную строку.",
+      "query": "Когда начнётся встреча?",
+      "result": null
+    }
+  ],
+  "budget": {
+    "session_wav_sha256": "2cc50e9997157dba996bf7a34928d66f0715a444aad83fcd784ce2427e0041dd",
+    "state_sha256": "58e1892eab928d0e1720734d51babc59417ff8d203c1c6e887b82a5ee2871aa9",
+    "speaker": "natasha",
+    "synthetic": true,
+    "echo": 0.09000000357627869,
+    "workers_start_ms": 4483.788,
+    "input_text": [
+      [
+        "какой бюджет проекта сокол",
+        null
+      ],
+      [
+        "сколько потратили на проект сокол",
+        null
+      ]
+    ],
+    "quotes": [
+      "84 300 рублей",
+      "52 410 рублей"
+    ],
+    "events": [
+      {
+        "ms": 0,
+        "query": "",
+        "quote": null,
+        "options": []
+      },
+      {
+        "ms": 2742,
+        "query": "какой бюджет проекта сокол",
+        "quote": null,
+        "options": []
+      },
+      {
+        "ms": 2934,
+        "query": "какой бюджет проекта сокол",
+        "quote": "84 300 рублей",
+        "options": []
+      },
+      {
+        "ms": 5995,
+        "query": "сколько потратили на проект сокол",
+        "quote": null,
+        "options": []
+      },
+      {
+        "ms": 6008,
+        "query": "сколько потратили на проект сокол",
+        "quote": "52 410 рублей",
+        "options": []
+      }
+    ],
+    "first_output_ms": 3104,
+    "second_packet_ms": 3488,
+    "onset_at_450_ms": 3695.88,
+    "muted_ms": 3936,
+    "response_to_interruption_ms": 240.12,
+    "unmuted_ms": 4440,
+    "next_sound_at_263_ms": 6171.33,
+    "last_output_ms": 9560,
+    "late_callbacks": 2,
+    "peak_late_ms": 18.036,
+    "p50_p95_p99_late_ms": [
+      0.324,
+      0.587,
+      0.731
+    ]
+  },
+  "clarify": {
+    "session_wav_sha256": "d79e9dd90556df283f1285f77d21199f5430f2927834fd804ff81ffd848f69f8",
+    "state_sha256": "252edfa49df090694b24b346f7502449a736255634a1a49fd3bc355c43aa6727",
+    "speaker": "dmitri",
+    "synthetic": true,
+    "echo": 0.09000000357627869,
+    "workers_start_ms": 4676.1,
+    "input_text": [
+      [
+        "какой бюджет проекта сока",
+        null
+      ],
+      [
+        "второй вариант",
+        null
+      ]
+    ],
+    "quotes": [
+      "84 390 рублей"
+    ],
+    "events": [
+      {
+        "ms": 0,
+        "query": "",
+        "quote": null,
+        "options": []
+      },
+      {
+        "ms": 2598,
+        "query": "какой бюджет проекта сока",
+        "quote": null,
+        "options": []
+      },
+      {
+        "ms": 2670,
+        "query": "какой бюджет проекта сока",
+        "quote": null,
+        "options": [
+          "Сокол",
+          "Сокол 2"
+        ]
+      },
+      {
+        "ms": 4650,
+        "query": "какой бюджет проекта сока",
+        "quote": null,
+        "options": []
+      },
+      {
+        "ms": 4822,
+        "query": "какой бюджет проекта сока",
+        "quote": "84 390 рублей",
+        "options": []
+      }
+    ],
+    "first_output_ms": 2808,
+    "second_packet_ms": 3192,
+    "onset_at_450_ms": 3446.38,
+    "muted_ms": 3552,
+    "response_to_interruption_ms": 105.62,
+    "unmuted_ms": 4656,
+    "next_sound_at_263_ms": 4959.73,
+    "last_output_ms": 8544,
+    "late_callbacks": 0,
+    "peak_late_ms": 2.423,
+    "p50_p95_p99_late_ms": [
+      0.36,
+      0.621,
+      0.763
+    ]
+  }
+}
