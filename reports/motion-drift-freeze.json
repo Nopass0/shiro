@@ -1,0 +1,206 @@
+{
+  "files": {
+    "bench/motion_drift.py": "0e6e7bbe5ba58fa25cdae86ab9bbe0803709e8053e0a350cca5a91b7ab02c7ad",
+    "bench/motion_drift_fit.py": "cb01167a5c9c8ae5bf9a568ef0d1244643b1b2df79ae9cc9404a60ee720da6e9",
+    "bench/motion_drift_dev.py": "9ba4e3578ec2df680f5aaacd4090f19cd06d707123b9303670b52bdb2f669410",
+    "bench/motion_drift_jvm.py": "66e39624159bf4da1583f2b54374f9cc23629e8f84f6e4b1cb47d69029239296",
+    "bench/motion_drift_report.py": "058fd9f6f20015bc7e899e2ed3e90f826ba98c4568b4c0e08a05302a17aa64dc",
+    "bench/DriftReplay.java": "c020f4722bb13a15164daa4db90da5d6ec69ecb53b5eb0d96d76eb44db15b027",
+    "bench/PulseReplay.java": "31357c56432d224177a71c340e339e0fff4dec52cda8932ad8f11477134b97ad",
+    "bench/FreshReplay.java": "4cffd6a05f23bc42e94e457205b66798c22a74c3b73a6fd68435cbf66e1ce4a9",
+    "reports/motion-drift-parity.json": "914c923aa3019773ed7f599323105a7a571edd7b12eeb831c9b11cedd34d23c5",
+    "reports/motion-drift-dev.json": "a3c4923127f29f82d040da50c44af7763dbeded347c938257bcc9ed23d72dd38",
+    "reports/motion-drift-calibration.json": "36bf4e9f681bc597d4be3ec144bb145a7b964b568029b366b12d8be339b694eb",
+    "reports/motion-takeoff-freeze.json": "1be9e7da204383eda2905aed72766a1994dbd871caa3e35b887623adda87a000",
+    "reports/motion-takeoff-held.json": "dff6de3a0b9cb934e2525e119054a185726e8b3dec6fd5f0f24269b7b143829c",
+    "integrations/motion/drift/Drift.java": "1ca4c0a1c382fac5a9a06eeafcb1222f175fe790b0fb786e7ea38fadbbf82ecd",
+    "integrations/motion/fresh/FreshMotion.java": "c039a3b1878cb22f69daf42b9a93f732f260176e077944bc2cab7d3289ecf5f7",
+    "scripts/motion_drift.py": "22bab905e99dd84ce8d40e726f3ad7eeb6d0f37746528dec7f1679b382c34d6a",
+    "scripts/motion_fresh.py": "c8c94819c68996263a43e7cad12642f7fb2b209159f30553e621d1a199a4bb55",
+    "scripts/motion_pulse.py": "d53c938c0899edec0bbbf37689efd800f968b2f2079e60dfad1600430f511580",
+    "scripts/vpt_stream.py": "85fcc274ccc03419c6df11c7bbaa32b056892a42f5e126183d11f6678e890f53",
+    "bench/motion_pulse_cache.py": "76c268c1440325ca4e2aaad873ccd5afb4319e05ed320bd568108ee2941afdd9",
+    "bench/motion_impulse_fit.py": "3cc084f051d5f6245d76e3872d9bb993c8f11b2e4d2b85e816ea7919e3434614",
+    "bench/motion_takeoff_report.py": "969d3bb03d9552360b7cdc0a76c4978c572f317c9cd98396748a3ffadb861654",
+    "bench/motion_lease.py": "b852739616db14ff0d6428fe0fc5bbd50ab27e64e2421b21cab9ab4ff9b28809"
+  },
+  "revision": "692256058b478411a09adba112d8d2ada1dc6227",
+  "split": "a5197a16f3c2b602d40e07a5fa82b9dd1c4a7d63d804028d14c77a16012c97d7",
+  "weights": "af7743c9628ff99c82b456887e0d591e5857068728e69097b5dc4512fcb02612",
+  "jar": "457590e111084fed5788296fee148c7a390021c45bd677da7dcfb86ca40a3bd5",
+  "fresh_jar": "e50a3322f4b535987f3bb0d57a48d7acecf0aaa2b035bcf83e165fa705af7261",
+  "timing_jar": "20d31079874a2beae46bd46571abfbf41852692f2fa2c71865edfa45de2a39be",
+  "train": [
+    "c06/03261",
+    "c06/02369",
+    "c07/00237",
+    "c07/13663",
+    "c08/01608",
+    "c08/03025",
+    "c09/06984",
+    "c09/07530",
+    "c10/01311",
+    "c10/01745",
+    "c06/10442",
+    "c07/15989",
+    "c08/02374",
+    "c09/08106",
+    "c10/04760",
+    "c07/15718",
+    "c07/01738",
+    "c07/16904",
+    "c06/31371",
+    "c08/01723",
+    "c10/02953"
+  ],
+  "development": [
+    "c06/19002",
+    "c07/11679",
+    "c08/00122",
+    "c10/02662",
+    "c07/14858",
+    "c10/00210",
+    "c06/32417",
+    "c07/17827",
+    "c08/03471",
+    "c09/00375",
+    "c10/00603"
+  ],
+  "targets": [
+    {
+      "episode": "c09/05557",
+      "group": "c09",
+      "shard": 109,
+      "offset": 489718272,
+      "start": 490473472,
+      "bytes": 119001734,
+      "fold": "test"
+    },
+    {
+      "episode": "c07/15679",
+      "group": "c07",
+      "shard": 234,
+      "offset": 1338588160,
+      "start": 1339426304,
+      "bytes": 121213049,
+      "fold": "test"
+    },
+    {
+      "episode": "c07/00354",
+      "group": "c07",
+      "shard": 6,
+      "offset": 1388669440,
+      "start": 1389518336,
+      "bytes": 106971209,
+      "fold": "test"
+    },
+    {
+      "episode": "c09/02203",
+      "group": "c09",
+      "shard": 47,
+      "offset": 789650944,
+      "start": 790400512,
+      "bytes": 105280287,
+      "fold": "test"
+    },
+    {
+      "episode": "c09/01942",
+      "group": "c09",
+      "shard": 44,
+      "offset": 193281024,
+      "start": 193954816,
+      "bytes": 100149113,
+      "fold": "test"
+    },
+    {
+      "episode": "c07/00574",
+      "group": "c07",
+      "shard": 11,
+      "offset": 419149312,
+      "start": 419979776,
+      "bytes": 100403505,
+      "fold": "test"
+    },
+    {
+      "episode": "c07/05144",
+      "group": "c07",
+      "shard": 87,
+      "offset": 1255182336,
+      "start": 1255814656,
+      "bytes": 82036103,
+      "fold": "test"
+    },
+    {
+      "episode": "c09/08652",
+      "group": "c09",
+      "shard": 154,
+      "offset": 1242649600,
+      "start": 1243326464,
+      "bytes": 57058962,
+      "fold": "test"
+    },
+    {
+      "episode": "c07/13593",
+      "group": "c07",
+      "shard": 203,
+      "offset": 925520384,
+      "start": 926089728,
+      "bytes": 53003595,
+      "fold": "test"
+    },
+    {
+      "episode": "c09/01705",
+      "group": "c09",
+      "shard": 41,
+      "offset": 893519360,
+      "start": 893854720,
+      "bytes": 46137828,
+      "fold": "test"
+    }
+  ],
+  "max_local_bytes": 188743680,
+  "schedules": {
+    "20": [
+      1
+    ],
+    "10": [
+      2
+    ],
+    "5": [
+      4
+    ],
+    "mixed": [
+      1,
+      2,
+      1,
+      4,
+      1,
+      3,
+      1,
+      1,
+      2,
+      2,
+      3,
+      1,
+      2,
+      1,
+      4
+    ],
+    "4": [
+      5
+    ]
+  },
+  "trial": "All complete 160-tick windows. Java Trial guard with support available. Direction boundaries at ±0.75 degrees inclusive, before player pitch clamp. Score stopped, cold and duplicate ticks as neutral output. Drift is absolute signed angular error integrated over non-overlapping 10, 40 and 160 tick spans, without wrapping.",
+  "primary": "At 20 Hz require positive lower endpoints for total exact agreement (seven keys and both axis classes) and reduction of summed angular MAE versus Fresh, no loss of exact agreement on active controls, pitch F1 loss <=0.003, no increased idle activation. Require lower summed path errors over 10 and 160 ticks.",
+  "transfer": "Separately at 10, 5 and mixed require lower summed angular MAE and 10-tick error, no higher idle activation, exact agreement loss <=0.001, active exact loss <=0.002 and pitch F1 loss <=0.005. Include the slower comparator and paired intervals. Report 40-tick and active-only limitations.",
+  "deployment": "All primary and transfer conditions including unchanged seven buttons and yaw class, no increased absolute motion on any tick, immediate release on duplicates and no resumption after 4 Hz stops. Require lower 10-tick and 160-tick error than simple slowdown at every rate, lower summed MAE than Fresh and no extra idle activation in the paired lesson probe. Research JAR stays separate, no automatic switching.",
+  "lesson": "Second JVM only. Within each episode repeat disjoint blocks of 160 support RGB and seven keys, 20 ignored ticks, 160 query RGB. Compare the same query with and without a freshly reset one-use Timing lesson. Reuse the same lesson only across independent counterfactual replays. No access to support mouse, attack/use, query labels or poses. Lesson query ticks are a separate analysis, not extra samples.",
+  "inference": "A causal input is computed only on accepted new RGB. 4 Hz is cancellation only. These are open-loop recorded trajectories. No game launched and no claim of closed-loop improvement.",
+  "resampling": {
+    "draws": 4096,
+    "seed": 624793,
+    "unit": "episode",
+    "coverage": 0.95,
+    "method": "paired percentile, same episode draws for all comparisons, no correction for multiple tests"
+  }
+}
