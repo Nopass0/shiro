@@ -1,0 +1,390 @@
+{
+  "seed": 2817031,
+  "source": 28010393,
+  "platform": "Windows-2025Server-10.0.26100-SP0",
+  "msi": "ee44cbdb322e78eb730ccc4f6a3363443f71918b8ac7970dd3297a44da4588db",
+  "optimizer": "ShiraStep",
+  "rate": 0.004,
+  "batch": 64,
+  "noise": 0.025,
+  "sizes": [
+    141,
+    48,
+    10
+  ],
+  "parameters": 7306,
+  "training": {
+    "indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "frame_hash_sequence": "08640946d6c2bc177077b78d93d2abb811d1774f31d547fb11de291a8c18e010",
+    "cells": 228,
+    "negative": 58,
+    "digits": 954,
+    "samples": 386,
+    "unique": 386,
+    "skipped_cells": 0,
+    "frequencies": {
+      "0": 45,
+      "1": 38,
+      "2": 30,
+      "3": 43,
+      "4": 35,
+      "5": 33,
+      "6": 41,
+      "7": 36,
+      "8": 43,
+      "9": 42
+    }
+  },
+  "validation": {
+    "indices": [
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "frame_hash_sequence": "cb555ed32d9d74f295eaa6bc954af308e85b848927e62607b0acf78f6b3ed5de",
+    "cells": 114,
+    "negative": 22,
+    "digits": 498,
+    "samples": 498,
+    "unique": 183,
+    "skipped_cells": 0,
+    "frequencies": {
+      "0": 100,
+      "1": 58,
+      "2": 34,
+      "3": 38,
+      "4": 48,
+      "5": 66,
+      "6": 32,
+      "7": 40,
+      "8": 44,
+      "9": 38
+    }
+  },
+  "history": [
+    {
+      "epoch": 0,
+      "train": {
+        "wrong": 367,
+        "weak": 386,
+        "confident_errors": 0,
+        "log_loss": 2.3030169,
+        "min_probability": 0.1105703
+      },
+      "validation": {
+        "wrong": 473,
+        "weak": 498,
+        "confident_errors": 0,
+        "log_loss": 2.3121532,
+        "min_probability": 0.1105703
+      }
+    },
+    {
+      "epoch": 5,
+      "train": {
+        "wrong": 0,
+        "weak": 304,
+        "confident_errors": 0,
+        "log_loss": 0.2216127,
+        "min_probability": 0.427853
+      },
+      "validation": {
+        "wrong": 0,
+        "weak": 395,
+        "confident_errors": 0,
+        "log_loss": 0.1953751,
+        "min_probability": 0.5618146
+      }
+    },
+    {
+      "epoch": 10,
+      "train": {
+        "wrong": 0,
+        "weak": 25,
+        "confident_errors": 0,
+        "log_loss": 0.0464159,
+        "min_probability": 0.7656743
+      },
+      "validation": {
+        "wrong": 0,
+        "weak": 23,
+        "confident_errors": 0,
+        "log_loss": 0.0399765,
+        "min_probability": 0.8499696
+      }
+    },
+    {
+      "epoch": 15,
+      "train": {
+        "wrong": 0,
+        "weak": 2,
+        "confident_errors": 0,
+        "log_loss": 0.0179136,
+        "min_probability": 0.8870562
+      },
+      "validation": {
+        "wrong": 0,
+        "weak": 0,
+        "confident_errors": 0,
+        "log_loss": 0.0147795,
+        "min_probability": 0.9161825
+      }
+    },
+    {
+      "epoch": 20,
+      "train": {
+        "wrong": 0,
+        "weak": 0,
+        "confident_errors": 0,
+        "log_loss": 0.0090858,
+        "min_probability": 0.9318218
+      },
+      "validation": {
+        "wrong": 0,
+        "weak": 0,
+        "confident_errors": 0,
+        "log_loss": 0.0073446,
+        "min_probability": 0.9477375
+      }
+    },
+    {
+      "epoch": 25,
+      "train": {
+        "wrong": 0,
+        "weak": 0,
+        "confident_errors": 0,
+        "log_loss": 0.0050163,
+        "min_probability": 0.9485069
+      },
+      "validation": {
+        "wrong": 0,
+        "weak": 0,
+        "confident_errors": 0,
+        "log_loss": 0.0037149,
+        "min_probability": 0.9708942
+      }
+    },
+    {
+      "epoch": 30,
+      "train": {
+        "wrong": 0,
+        "weak": 0,
+        "confident_errors": 0,
+        "log_loss": 0.0027063,
+        "min_probability": 0.9681823
+      },
+      "validation": {
+        "wrong": 0,
+        "weak": 0,
+        "confident_errors": 0,
+        "log_loss": 0.0020263,
+        "min_probability": 0.9770308
+      }
+    },
+    {
+      "epoch": 35,
+      "train": {
+        "wrong": 0,
+        "weak": 0,
+        "confident_errors": 0,
+        "log_loss": 0.0015348,
+        "min_probability": 0.9812949
+      },
+      "validation": {
+        "wrong": 0,
+        "weak": 0,
+        "confident_errors": 0,
+        "log_loss": 0.0011247,
+        "min_probability": 0.9896961
+      }
+    },
+    {
+      "epoch": 40,
+      "train": {
+        "wrong": 0,
+        "weak": 0,
+        "confident_errors": 0,
+        "log_loss": 0.000899,
+        "min_probability": 0.9898857
+      },
+      "validation": {
+        "wrong": 0,
+        "weak": 0,
+        "confident_errors": 0,
+        "log_loss": 0.0007043,
+        "min_probability": 0.9927533
+      }
+    },
+    {
+      "epoch": 45,
+      "train": {
+        "wrong": 0,
+        "weak": 0,
+        "confident_errors": 0,
+        "log_loss": 0.0005549,
+        "min_probability": 0.9929453
+      },
+      "validation": {
+        "wrong": 0,
+        "weak": 0,
+        "confident_errors": 0,
+        "log_loss": 0.0004096,
+        "min_probability": 0.9961559
+      }
+    },
+    {
+      "epoch": 50,
+      "train": {
+        "wrong": 0,
+        "weak": 0,
+        "confident_errors": 0,
+        "log_loss": 0.0003212,
+        "min_probability": 0.9950308
+      },
+      "validation": {
+        "wrong": 0,
+        "weak": 0,
+        "confident_errors": 0,
+        "log_loss": 0.0002248,
+        "min_probability": 0.9971546
+      }
+    },
+    {
+      "epoch": 55,
+      "train": {
+        "wrong": 0,
+        "weak": 0,
+        "confident_errors": 0,
+        "log_loss": 0.0001944,
+        "min_probability": 0.9973902
+      },
+      "validation": {
+        "wrong": 0,
+        "weak": 0,
+        "confident_errors": 0,
+        "log_loss": 0.0001464,
+        "min_probability": 0.9981003
+      }
+    },
+    {
+      "epoch": 60,
+      "train": {
+        "wrong": 0,
+        "weak": 0,
+        "confident_errors": 0,
+        "log_loss": 0.0001265,
+        "min_probability": 0.9984383
+      },
+      "validation": {
+        "wrong": 0,
+        "weak": 0,
+        "confident_errors": 0,
+        "log_loss": 9.1e-05,
+        "min_probability": 0.9984383
+      }
+    },
+    {
+      "epoch": 65,
+      "train": {
+        "wrong": 0,
+        "weak": 0,
+        "confident_errors": 0,
+        "log_loss": 7.89e-05,
+        "min_probability": 0.9988366
+      },
+      "validation": {
+        "wrong": 0,
+        "weak": 0,
+        "confident_errors": 0,
+        "log_loss": 5.88e-05,
+        "min_probability": 0.9995286
+      }
+    },
+    {
+      "epoch": 70,
+      "train": {
+        "wrong": 0,
+        "weak": 0,
+        "confident_errors": 0,
+        "log_loss": 4.62e-05,
+        "min_probability": 0.9993488
+      },
+      "validation": {
+        "wrong": 0,
+        "weak": 0,
+        "confident_errors": 0,
+        "log_loss": 3.29e-05,
+        "min_probability": 0.9995946
+      }
+    },
+    {
+      "epoch": 75,
+      "train": {
+        "wrong": 0,
+        "weak": 0,
+        "confident_errors": 0,
+        "log_loss": 3.04e-05,
+        "min_probability": 0.9995084
+      },
+      "validation": {
+        "wrong": 0,
+        "weak": 0,
+        "confident_errors": 0,
+        "log_loss": 2.13e-05,
+        "min_probability": 0.9996977
+      }
+    },
+    {
+      "epoch": 80,
+      "train": {
+        "wrong": 0,
+        "weak": 0,
+        "confident_errors": 0,
+        "log_loss": 1.89e-05,
+        "min_probability": 0.9996884
+      },
+      "validation": {
+        "wrong": 0,
+        "weak": 0,
+        "confident_errors": 0,
+        "log_loss": 1.31e-05,
+        "min_probability": 0.9998087
+      }
+    }
+  ],
+  "best": {
+    "epoch": 80,
+    "train": {
+      "wrong": 0,
+      "weak": 0,
+      "confident_errors": 0,
+      "log_loss": 1.89e-05,
+      "min_probability": 0.9996884
+    },
+    "validation": {
+      "wrong": 0,
+      "weak": 0,
+      "confident_errors": 0,
+      "log_loss": 1.31e-05,
+      "min_probability": 0.9998087
+    }
+  },
+  "bytes": 28026,
+  "sha256": "4c630cf4fb6353ea00c61adf30433ecefad4d99dd7bc1abf2e4c4429f53e215f"
+}

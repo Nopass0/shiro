@@ -64,10 +64,40 @@ def printable(n):
     return f"{negative}{u},{v:02d}"
 
 
-def generated(seed, count):
+EXTRA = (
+    "Ламинация",
+    "Стойки регистрации",
+    "Хранение сырья",
+    "Монтаж полок",
+    "Спортивный инвентарь",
+    "Поставка угля",
+    "Обработка чехлов",
+    "Фильтры грубой очистки",
+    "Тестирование устройств",
+    "Пакеты для обжарки",
+    "Сортировка ягод",
+    "Подарочные наборы",
+    "Ночная доставка",
+    "Аренда экрана",
+    "Техника для выставки",
+    "Страховые взносы",
+    "Замена аккумуляторов",
+    "Развозка материалов",
+    "Проездные",
+    "Уход за растениями",
+    "Печатные карты",
+    "Покраска стоек",
+    "Прокладка кабеля",
+    "Сверление",
+    "Сушка",
+    "Заправка картриджей",
+)
+
+
+def generated(seed, count, *, transfer=False, missing=False):
     """Первый столбец и значения строк в письмо не попадают."""
     rng = random.Random(seed)
-    chosen = [name + ", ₽" for name in rng.sample(TITLES, count)]
+    chosen = [name + ", ₽" for name in rng.sample(EXTRA if transfer else TITLES, count)]
     original = rng.randint(6, 17)
     columns = []
     for i in range(count):
@@ -81,13 +111,28 @@ def generated(seed, count):
         if (i + seed) % 7 == 0:
             n = -n
         correction = rng.choice([1, -1, 0, -38, 46, -167, 391, 1550, -7894])
+        if transfer:
+            n = rng.choice((n, 0, rng.randint(-1501341, 1549038), rng.randint(0, 99)))
+            correction = rng.choice((1, -1, 0, rng.randint(-19723, 24473), n))
         prior = n - correction
+        if missing and i == 0:
+            prior = None
         numbers = [rng.randint(-1856, 30494) for _ in range(original - 1)]
         columns.append([*numbers, n - sum(numbers), prior])
     rows = [";".join(["Подразделение", *chosen])]
     for j in range(original + 1):
         title = f"Учебная группа {j + 1}" if j < original else "Итого"
-        rows.append(";".join([title, *(printable(values[j]) for values in columns)]))
+        rows.append(
+            ";".join(
+                [
+                    title,
+                    *(
+                        printable(values[j]) if values[j] is not None else ""
+                        for values in columns
+                    ),
+                ]
+            )
+        )
     raw = ("\r\n".join(rows) + "\r\n").encode("utf8")
     answer = inspect(
         {
@@ -113,9 +158,15 @@ def generated(seed, count):
     truth = []
     for name, col in zip(chosen, columns, strict=True):
         old, now = col[-1], sum(col[:-1])
-        truth.append([name, old, now, now - old])
+        truth.append([name, old, now, now - old if old is not None else None])
     expected = [
-        [title, *(printable(n).replace("-", "−") for n in amounts)]
+        [
+            title,
+            *(
+                printable(n).replace("-", "−") if n is not None else "—"
+                for n in amounts
+            ),
+        ]
         for title, *amounts in truth
     ]
     actual = [[t, *(n.replace(" ", "") for n in vals)] for t, *vals in att["rows"]]
@@ -127,7 +178,7 @@ def digest(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def capture(seed, n, out):
+def capture(seed, n, out, *, transfer=False):
     checked(
         os.name == "nt"
         and os.getenv("GITHUB_ACTIONS") == "true"
@@ -142,6 +193,7 @@ def capture(seed, n, out):
     report = {
         "seed": seed,
         "n": n,
+        "transfer": transfer,
         "platform": platform.platform(),
         "msi": DIGEST,
         "scope": "Временные процессы Calc и Writer под Windows. Значения и файлы созданы программно. Ввода в другие окна нет.",
@@ -150,12 +202,62 @@ def capture(seed, n, out):
     for k in range(n):
         count = (2, 3, 4, 5, 3, 2)[k % 6]
         zoom = (115, 100, 120, 105, 110, 120)[k % 6]
-        packet, truth = generated(seed + k, count)
+        if transfer:
+            zoom = (104, 118, 116, 107, 112, 123)[k % 6]
+        packet, truth = generated(
+            seed + k, count, transfer=transfer, missing=transfer and k % 5 == 0
+        )
         payloads = validate(packet)[1]
         case = {"i": k, "zoom": zoom, "truth": truth, "windows": []}
         results.append(case)
         with tempfile.TemporaryDirectory(dir=root, prefix="shiro-windows-") as private:
             task = Session(packet, Path(private), program)
+            if transfer:
+                start = time.perf_counter()
+                seen = {}
+
+                def update(kind, image, n, ready, seen=seen):
+                    seen[kind] = image, n
+
+                try:
+                    frames = task.pair(zoom, observe=update)
+                    case["ok"] = True
+                except (ValueError, RuntimeError, OSError) as error:
+                    frames = seen
+                    case.update(
+                        ok=False,
+                        error=type(error).__name__,
+                        win=getattr(error, "winerror", None),
+                    )
+                    if type(error).__name__ == "Failure":
+                        case["stage"] = str(error)
+                case["ms"] = round(1000 * (time.perf_counter() - start))
+                for kind in KINDS:
+                    entry = {
+                        "kind": kind,
+                        "ok": case["ok"],
+                        "input": digest(payloads[kind]),
+                    }
+                    if kind in frames:
+                        last, count = frames[kind]
+                        buf = cv2.imencode(".png", last)[1].tobytes()
+                        path = out / f"{k:03}-{kind}.png"
+                        path.write_bytes(buf)
+                        entry.update(frame=digest(buf), file=path.name, count=count)
+                    case["windows"].append(entry)
+                print(
+                    k,
+                    "pair",
+                    case.get("stage", case.get("error", "ok")),
+                    case["ms"],
+                    flush=True,
+                )
+                (out / "source.json").write_text(
+                    json.dumps(report, ensure_ascii=False, indent=2), encoding="utf8"
+                )
+                if k and not all(c["ok"] for c in results):
+                    break
+                continue
             for kind in KINDS:
                 last = None
 
@@ -206,5 +308,6 @@ if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--seed", type=int, required=True)
     cli.add_argument("--count", type=int, required=True)
+    cli.add_argument("--transfer", action="store_true")
     opts = cli.parse_args()
-    capture(opts.seed, opts.count, Path("staging/calc/apps"))
+    capture(opts.seed, opts.count, Path("staging/calc/apps"), transfer=opts.transfer)

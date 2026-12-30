@@ -1,0 +1,108 @@
+"""Цифры по изображению. Нет чтения пользовательских документов."""
+
+from __future__ import annotations
+
+import hashlib
+import json
+from pathlib import Path
+
+import cv2
+import numpy as np
+import pytest
+
+from bench.office_pair_apps import EXTRA, TITLES, generated
+from integrations.office.pair_pixels import (
+    Judgment,
+    Uncertain,
+    WindowTable,
+    consensus,
+    extract,
+    locate,
+    recovered,
+    signed,
+)
+
+
+def sample(line, *, red=False):
+    pixels = np.full((34, 182, 3), 255, np.uint8)
+    for i, ch in enumerate(line):
+        color = (0, 0, 255) if red else (82, 64, 37)
+        cv2.putText(
+            pixels,
+            ch,
+            (8 + i * 16, 23),
+            cv2.FONT_HERSHEY_SIMPLEX,
+            0.58,
+            color,
+            1,
+            cv2.LINE_AA,
+        )
+    return pixels
+
+
+def sample_run(line, kind="Calc", red=False):
+    return extract(sample(line, red=red), (0, 0, 182, 34), kind)
+
+
+def test_data_generated_with_unseen_names_zeros_missing_and_negative():
+    assert not set(TITLES).intersection(EXTRA)
+    cases = [
+        generated(528159478 + i, 2 + i % 4, transfer=True, missing=i % 5 == 0)
+        for i in range(18)
+    ]
+    targets = [v for _, rs in cases for r in rs for v in r[1:]]
+    assert targets.count(None) == 8
+    assert 0 in targets and -1 in targets and 1 in targets
+
+
+def test_conflicts_and_missed_signs_are_rejections():
+    assert consensus([("3,00", 0.9), ("3.00", 0.9)]) == 300
+    assert consensus([("3.00", 0.94), ("3.00", 0.99), ("3.01", 0.74)]) is None
+    assert recovered([("3.00", 0.95)] * 6 + [("3.01", 0.9)], 300, 1.0) is None
+    assert recovered([("3.00", 0.95)] * 3, 300, 0.98) is None
+    assert recovered([("3.00", 0.95)] * 3, 301, 1.0) is None
+    assert Judgment(25, -25, 0.999).confirmed() is None
+    assert Judgment(876, 876, 0.898).confirmed() is None
+    assert Judgment(0, "blank", 1.0).confirmed() is None
+    assert Judgment("blank", "blank", 1.0).confirmed() == "blank"
+    assert Judgment(-56, -56, 0.975).confirmed() == -56
+
+
+def test_blank_spot_clipped_bracket_and_wrong_document_are_not_amounts():
+    assert sample_run("", "Calc").sign == 0
+    assert sample_run("", "Writer") is None
+    assert sample_run("0.32)", red=True) is None
+    assert sample_run("(0.32", red=True) is None
+    assert sample_run("0.32", red=True) is None
+    assert sample_run("(0.32)", kind="Writer", red=True) is None
+    assert sample_run("0..32") is None
+    assert sample_run("0.32#") is None
+    assert sample_run(".32") is None
+    assert sample_run("0.3") is None
+    for kind in ("Writer", "Calc", "Other"):
+        with pytest.raises(Uncertain):
+            locate(np.zeros((580, 810, 3), np.uint8), kind)
+
+
+def test_sign_applied_to_exact_two_digit_fraction_only():
+    result = sample_run("(0.32)", red=True)
+    assert result is not None and result.sign == -1
+    assert signed(result, 32) == -32
+    assert signed(result, 0) is None
+    assert signed(result, -32) is None
+    assert signed(result, 4232) is None
+
+
+def test_weights_match_saved_report():
+    reader = WindowTable()
+    provenance = json.loads(Path("reports/office-native-pair-fit.json").read_bytes())
+    assert (
+        sum(x.size for x in reader.weights.values()) == provenance["parameters"] == 7306
+    )
+    assert (
+        hashlib.sha256(Path("models/office_pair_digits.npz").read_bytes()).hexdigest()
+        == provenance["sha256"]
+    )
+    assert not set(provenance["training"]["indices"]).intersection(
+        provenance["validation"]["indices"]
+    )

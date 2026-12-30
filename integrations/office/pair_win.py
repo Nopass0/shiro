@@ -345,9 +345,21 @@ class Session:
         self.api = Platform()
 
     def capture(self, kind, zoom=115, timeout=28.0, cancel=lambda: False, observe=None):
-        check(kind in KINDS and type(zoom) is int and 95 <= zoom <= 150, "kind")
+        check(kind in KINDS, "kind")
+
+        def observe_one(_kind, image, index, ready):
+            if observe is not None:
+                observe(image, index, ready)
+
+        return self._capture((kind,), zoom, timeout, cancel, observe_one)[kind]
+
+    def pair(self, zoom=115, timeout=35.0, cancel=lambda: False, observe=None):
+        return self._capture(tuple(KINDS), zoom, timeout, cancel, observe)
+
+    def _capture(self, kinds, zoom, timeout, cancel, observe):
+        check(type(zoom) is int and 95 <= zoom <= 150, "zoom")
         check(not cancel(), "cancel")
-        root = self.root / kind
+        root = self.root / (kinds[0] if len(kinds) == 1 else "Pair")
         root.mkdir()
         for name in ("Roaming", "Local"):
             (root / name).mkdir()
@@ -357,42 +369,53 @@ class Session:
         (user / "registrymodifications.xcu").write_text(
             PROFILE.format(zoom=zoom), encoding="utf8"
         )
-        doc = root / ("Shiro-" + secrets.token_hex(6) + KINDS[kind][0])
-        content = self.payloads[kind]
-        with doc.open("xb") as out:
-            out.write(content)
-        command = arguments(self.program, profile, doc)
+        docs = {}
+        for kind in kinds:
+            docs[kind] = root / ("Shiro-" + secrets.token_hex(6) + KINDS[kind][0])
+            with docs[kind].open("xb") as out:
+                out.write(self.payloads[kind])
+        command = arguments(self.program, profile, docs[kinds[0]])
+        command.extend(str(docs[k]) for k in kinds[1:])
         start = time.monotonic()
+        images = {}
         with self.api.task(command, self.program, root) as job:
-
-            def active():
-                return self.api.page(job, self.program / "soffice.bin", doc.stem, kind)
-
-            count = 0
-            prev = None
-            while time.monotonic() - start < timeout:
-                check(not cancel(), "cancel")
-                page = active()
-                if page is not None:
-                    current = self.api.image(active, page)
-                    count += 1
-                    ready = painted(current)
-                    if observe is not None:
-                        observe(current, count, ready)
-                    if ready and prev is not None and current.shape == prev.shape:
-                        # В окне может мигать каретка или обновляться часы.
-                        delta = cv2.absdiff(current, prev)
-                        if np.count_nonzero(np.max(delta, axis=2) > 12) < 180:
-                            break
-                    prev = current if ready else None
-                time.sleep(0.135)
-            else:
-                raise Failure("paint" if count else "window")
-        check(
-            regular(doc)
-            and doc.stat().st_size == len(content)
-            and doc.read_bytes() == content,
-            "edited",
-        )
+            for kind, doc in docs.items():
+                images[kind] = self._visible(
+                    job, kind, doc, start, timeout, cancel, observe
+                )
+        for kind, doc in docs.items():
+            content = self.payloads[kind]
+            check(
+                regular(doc)
+                and doc.stat().st_size == len(content)
+                and doc.read_bytes() == content,
+                "edited",
+            )
         check(not cancel(), "cancel")
+        return images
+
+    def _visible(self, job, kind, doc, start, timeout, cancel, observe):
+        def active():
+            return self.api.page(job, self.program / "soffice.bin", doc.stem, kind)
+
+        count = 0
+        prev = None
+        while time.monotonic() - start < timeout:
+            check(not cancel(), "cancel")
+            page = active()
+            if page is not None:
+                current = self.api.image(active, page)
+                count += 1
+                ready = painted(current)
+                if observe is not None:
+                    observe(kind, current, count, ready)
+                if ready and prev is not None and current.shape == prev.shape:
+                    # В окне может мигать каретка или обновляться часы.
+                    delta = cv2.absdiff(current, prev)
+                    if np.count_nonzero(np.max(delta, axis=2) > 12) < 180:
+                        break
+                prev = current if ready else None
+            time.sleep(0.135)
+        else:
+            raise Failure("paint" if count else "window")
         return current, count

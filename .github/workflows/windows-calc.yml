@@ -15,6 +15,7 @@ on:
           - holdout
           - route
           - pair_windows
+          - pair_holdout
 
 permissions:
   contents: read
@@ -77,6 +78,16 @@ jobs:
           $seed = Get-Random -Minimum 1000000 -Maximum 99000000
           Write-Host "Synthetic paired views $seed"
           python -B -u -m bench.office_pair_apps --count 18 --seed $seed
+      - name: Check unseen amounts in two windows with a single temporary profile
+        if: inputs.suite == 'pair_holdout'
+        shell: pwsh
+        timeout-minutes: 14
+        run: |
+          $seed = Get-Random -Minimum 120000000 -Maximum 790000000
+          Write-Host "New paired windows $seed"
+          python -B -u -m bench.office_pair_apps --count 18 --seed $seed --transfer
+          if ($LASTEXITCODE -ne 0) { throw 'Cannot capture both windows.' }
+          python -B -u -m bench.office_native_pair staging/calc/apps --report staging/calc/results.json
       - name: Check document loading and keyboard events in private Calc processes
         if: inputs.suite == 'pilot' || inputs.suite == 'full'
         shell: pwsh
