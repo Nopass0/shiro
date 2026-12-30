@@ -113,7 +113,9 @@ def workload(data: bytes, reference: bytes) -> bytes:
 
 def attachments(folder):
     saved = json.loads(read(folder / "verified.json"))
-    checked = verify(folder, True, saved.get("direct"))
+    checked = verify(
+        folder, True, saved.get("direct"), pair_apps=bool(saved.get("native"))
+    )
     require(checked == saved, "Итог Windows")
     directory = folder / GROUP
     sample, chosen = source_for(checked.get("direct"))

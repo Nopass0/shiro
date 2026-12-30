@@ -1,0 +1,153 @@
+{
+  "run": 52797947838,
+  "job": 163427774406,
+  "artifact": 18259284236,
+  "commit": "ecf9cbc",
+  "archive_sha256": "db94d4ebdf15bb982f7d17ca009f59c245a043af3a2d7dc137a945e7b4c74701",
+  "platform": "Windows Server 2025",
+  "scope": "Один сеанс с синтетической XLSX и локально сгенерированными WAV cl15. Программа распознаёт поток T-One. Выбор листа, запросы микрофона и подтверждения воспроизведены стендом.",
+  "durations_ms": {
+    "select_by_image": 1312,
+    "verify_amounts_edge": 4458,
+    "show_edge": 2937,
+    "save_eml": 149,
+    "click_to_native_result": 12228,
+    "reopen": 402,
+    "reject_modified_copy": 399
+  },
+  "verified": {
+    "seed": 229040571,
+    "direct": "columns",
+    "speech": {
+      "absent": {
+        "source": "Сравни прокат и доставку.",
+        "result": null,
+        "wav": "spoken-14.wav",
+        "sha256": "7626da8c4d945562e8e12f7d75cc592e8b66b49b238b769b7918fbf3957ae381",
+        "text": "сравни прокат и доставку",
+        "voiced_segments": 1,
+        "partials": 6,
+        "pcm_duration_ms": 1973,
+        "startup_ms": 3475,
+        "sent_ms": 3360,
+        "skew_p95_ms": 0,
+        "skew_max_ms": 0,
+        "events_sound": 5,
+        "last_heard_ms": 2547,
+        "plan_ms": 2549,
+        "after_last_heard_ms": 2,
+        "after_pcm_ms": 320
+      },
+      "ranking": {
+        "source": "Итоги в рублях, два самых больших.",
+        "result": {
+          "confirmed": false,
+          "query": "Итоги ₽ наибольшие 2"
+        },
+        "wav": "spoken-15.wav",
+        "sha256": "c1d8c845d7fcd9a9713ec3cdb88e28bd4d0e02d062996c20458a60c7be1893ec",
+        "text": "итоги в рублях два самых больших",
+        "voiced_segments": 1,
+        "partials": 7,
+        "pcm_duration_ms": 2645,
+        "startup_ms": 0,
+        "sent_ms": 4032,
+        "skew_p95_ms": 0,
+        "skew_max_ms": 0,
+        "events_sound": 9,
+        "last_heard_ms": 3333,
+        "plan_ms": 3335,
+        "after_last_heard_ms": 2,
+        "after_pcm_ms": 434
+      },
+      "column": {
+        "source": "Проверь печать бирок и прокат.",
+        "result": {
+          "confirmed": false,
+          "query": "Сверь печать бирок и прокат"
+        },
+        "wav": "spoken-16.wav",
+        "sha256": "6676b396dc289eebb8b2b8a91f5f123cbb66340c70dab758f8f44f3fa70946bf",
+        "text": "проверь печать бирок и прокат",
+        "voiced_segments": 1,
+        "partials": 7,
+        "pcm_duration_ms": 2059,
+        "startup_ms": 0,
+        "sent_ms": 3456,
+        "skew_p95_ms": 0,
+        "skew_max_ms": 0,
+        "events_sound": 7,
+        "last_heard_ms": 2737,
+        "plan_ms": 2739,
+        "after_last_heard_ms": 2,
+        "after_pcm_ms": 424
+      }
+    },
+    "native": {
+      "windows": [
+        {
+          "app": "Calc",
+          "shown_ms": 10910,
+          "take": 2,
+          "takes": 3,
+          "sha256": "8980478b430d2bdeaa53b922aaa32437f7412afbbc66de34269825fa843d6d21"
+        },
+        {
+          "app": "Writer",
+          "shown_ms": 11132,
+          "take": 1,
+          "takes": 2,
+          "sha256": "ee45be1a7136b0bb4b8c35cc27ad0e8b666434e233e1b46c4ed321acda04a56e"
+        }
+      ],
+      "elapsed_ms": 11398,
+      "removed": true,
+      "stop_ms": 376
+    },
+    "files": {
+      "selected": [
+        1,
+        2
+      ],
+      "rows": 12,
+      "totals": [
+        [
+          "Прокат, ₽",
+          "634,63",
+          "634,31",
+          "−0,32"
+        ],
+        [
+          "Печать бирок, ₽",
+          "874,53",
+          "875,04",
+          "0,51"
+        ]
+      ],
+      "source": "a42c6ba94b18330bedbd145fa2ad5612e8489f61f1bcd8fc205056e385e39fca",
+      "workbook": "81fade3bf3b6d85381e561d7fbd769084a15e948359856f5abb2bc52a0aa667f",
+      "summary": "2f130aacc448fa200b326b7a53b5a14df62bfb504c7a17f647ccff844fc52e69",
+      "document": "28d700c1564c1600445c7b2feedb362a9eb1e497d09089a482e73fed32c10066",
+      "message": "34725e7d2fbb02807d2a364dff355f645e36c97558bf7a7fed2f6ec30f8d1b2a",
+      "recipients": 0
+    },
+    "ms": 58100,
+    "transport": "Win32 PrintWindow + WM_PRINTCLIENT",
+    "frames": 41,
+    "clicks": 27,
+    "ocr": 2,
+    "browser": [
+      {
+        "different": 0,
+        "matched": 6,
+        "takes": 1,
+        "unclear": 0
+      },
+      {
+        "version": "Edg/159.0.4402.55"
+      }
+    ],
+    "reopened": true,
+    "tamper_blocked": true
+  }
+}

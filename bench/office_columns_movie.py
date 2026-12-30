@@ -103,6 +103,15 @@ def seconds(ms):
 
 class Columns(Playback):
     clicks, browser = 24, 42
+    frames, pair_index = 37, 7
+    lines = LINES
+    narration = (0, None, None, None, 1, 2, 3, 4, 5, 6)
+
+    def prepare(self, results, times):
+        pass
+
+    def documents(self, view):
+        pair(view, self.external, self.totals)
 
     def __init__(self, folder, external):
         results = json.loads(read(folder / "verified.json"))
@@ -197,6 +206,7 @@ class Columns(Playback):
                     voice.readframes(voice.getnframes()), "<i2"
                 ).astype(np.float32)
             self.audio[i] = results["speech"][name], t + 256, last, final, data
+        self.prepare(results, h)
         super().__init__(folder, external)
         self.sizes = [round(s * FPS) for s in self.durations]
         require(
@@ -204,7 +214,7 @@ class Columns(Playback):
             "Порядок сцен",
         )
         require(
-            self.checked["frames"] == 37 and self.checked["ocr"] == 2,
+            self.checked["frames"] == self.frames and self.checked["ocr"] == 2,
             "Другая траектория",
         )
         for i in self.audio:
@@ -218,8 +228,8 @@ class Columns(Playback):
         from scipy.signal import resample_poly
 
         # Синтез комментария не перекрывает ни одной входной команды.
-        scenes = [(i,) for i in (0, None, None, None, 1, 2, 3, 4, 5, 6)]
-        wav(path, target, LINES, scenes, self.sizes)
+        scenes = [(i,) for i in self.narration]
+        wav(path, target, self.lines, scenes, self.sizes)
         with wave.open(str(target), "rb") as src:
             track = np.frombuffer(src.readframes(src.getnframes()), "<i2").astype(
                 np.float32
@@ -282,8 +292,8 @@ class Columns(Playback):
         view = Image.new("RGB", (W, H), BASE)
         d = ImageDraw.Draw(view)
         ms = None
-        if i == 7:
-            pair(view, self.external, self.totals)
+        if i == self.pair_index:
+            self.documents(view)
         else:
             if i in self.audio:
                 self.spoken(d, i, frac)
@@ -294,7 +304,16 @@ class Columns(Playback):
                     line_block(d, 40, 215, body, 491, 25, PALE) < 492,
                     "Слишком длинное описание",
                 )
-                write(d, 40, 506, number, 30, SAND if i == 9 else MINT, True, 503)
+                write(
+                    d,
+                    40,
+                    506,
+                    number,
+                    30,
+                    SAND if i == len(self.scenes) - 1 else MINT,
+                    True,
+                    503,
+                )
                 require(
                     line_block(d, 40, 570, foot, 492, 22, SOFT) < 801,
                     "Слишком длинная подпись",
@@ -359,7 +378,7 @@ class Columns(Playback):
         write(d, 40, 846, note, 21, SOFT, False, 1430)
         d.text(
             (1557, 846),
-            f"{i + 1:02d}    /    10",
+            f"{i + 1:02d}    /    {len(self.scenes):02d}",
             font=font(20),
             fill=PALE,
             anchor="rt",

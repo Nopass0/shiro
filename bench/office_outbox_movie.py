@@ -253,25 +253,7 @@ class Playback:
             "Ожидалась контрольная серия Windows",
         )
         self.events = json.loads(read(folder / "route.json"))["events"]
-        saved = json.loads(read(external / "external.json"))
-        require(
-            saved["n"] == n == self.rows
-            and saved["values"] == [[a, *map(printable, nums)] for a, *nums in want]
-            and self.checked["files"]["message"] == saved["input"],
-            "Внешняя проверка из другой серии",
-        )
-        for k in ["writer", "calc"]:
-            require(
-                saved[k + "_frame"]
-                == digest(read(external / (k.capitalize() + ".png"), 4 << 20)),
-                "Заменён снимок",
-            )
-        for key, e in [
-            ("summary", "summary"),
-            ("document", "report"),
-            ("message", "input"),
-        ]:
-            require(saved[e] == self.checked["files"][key], "Изменён файл")
+        self.check_apps(external, n, want)
         self.marks = {}
         for k, event in enumerate(self.events):
             if event["kind"] == "frame":
@@ -294,6 +276,27 @@ class Playback:
             "Неверные времена",
         )
         require(self.checked["files"]["totals"] == self.totals, "Иные значения")
+
+    def check_apps(self, external, n, want):
+        saved = json.loads(read(external / "external.json"))
+        require(
+            saved["n"] == n == self.rows
+            and saved["values"] == [[a, *map(printable, nums)] for a, *nums in want]
+            and self.checked["files"]["message"] == saved["input"],
+            "Внешняя проверка из другой серии",
+        )
+        for k in ["writer", "calc"]:
+            require(
+                saved[k + "_frame"]
+                == digest(read(external / (k.capitalize() + ".png"), 4 << 20)),
+                "Заменён снимок",
+            )
+        for key, e in [
+            ("summary", "summary"),
+            ("document", "report"),
+            ("message", "input"),
+        ]:
+            require(saved[e] == self.checked["files"][key], "Изменён файл")
 
     def render(self, i, frac):
         view = Image.new("RGB", (W, H), BASE)
@@ -385,6 +388,10 @@ def pictures(play, out):
 def archive(play, voice, out):
     folder, external = play.folder, play.external
     columns = play.checked.get("direct") == "columns"
+    native = bool(play.checked.get("native"))
+    location = (
+        "в том же сеансе Windows" if native else "на Linux после испытания Windows"
+    )
     sound = (
         "Три команды поданы в тест через виртуальный вход. Слова синтезированы локально голосом cl15. "
         "Маркеры и закадровые комментарии добавлены после прогона."
@@ -401,7 +408,7 @@ def archive(play, voice, out):
                 "В «Вложения» находятся точные копии документов из исходного EML. Там только сводки.\r\n"
                 "В «До отправки» находятся запрос теста, источник и локальная полная книга. Она содержит строки исходника.\r\n"
                 f"В «Проверка на Windows» находятся снимки окна и сводка прогона. {sound}\r\n"
-                "В «Другие программы» находятся те же вложения, открытые в Writer и Calc на Linux после испытания Windows.\r\n"
+                f"В «Другие программы» находятся те же вложения, открытые в Writer и Calc {location}.\r\n"
             ).encode("utf-8-sig"),
         )
         (book, word), _, _ = attachments(folder)
@@ -436,7 +443,11 @@ def archive(play, voice, out):
         files = [e["detail"]["file"] for e in play.events if e["kind"] == "frame"]
         for f in [*files, "browser.png", "route.json", "verified.json"]:
             z.writestr("Проверка на Windows/" + f, read(folder / f, 2 << 20))
-        for f in ("external.json", "Writer.png", "Calc.png"):
+        for f in (
+            "captured.json" if native else "external.json",
+            "Writer.png",
+            "Calc.png",
+        ):
             z.writestr("Другие программы/" + f, read(external / f, 4 << 20))
         z.writestr("Закадровый голос.json", read(voice / "manifest.json"))
 
