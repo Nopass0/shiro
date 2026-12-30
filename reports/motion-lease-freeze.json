@@ -1,0 +1,65 @@
+{
+  "first": "0e5f1aaecde220878ace8041a7a0eed5f0936ce4d9fcf3a5a496186cffb2d5ec",
+  "sha256": {
+    "bench/motion_lease.py": "472febceb975bd971aca7b4b63272f8ffec61689c192f1d76eb1518cc6bdc927",
+    "bench/Cadence.java": "03bce64a21f6f53b96bffdc040f1a82a904db01cf195bf04c24a71fa848f2225",
+    "bench/MotionLease.java": "c874593f88f5cb0fc55eac9d989125f6198905d95062204e7907610d0bc813bf",
+    "bench/LeaseReplay.java": "9d14cab1f24b9f6150a645aebfa91d8f08e288d6596db65f5db4e1f91d6eeb6c"
+  },
+  "revision": "692256058b478411a09adba112d8d2ada1dc6227",
+  "split_sha256": "a5197a16f3c2b602d40e07a5fa82b9dd1c4a7d63d804028d14c77a16012c97d7",
+  "timing_jar": "20d31079874a2beae46bd46571abfbf41852692f2fa2c71865edfa45de2a39be",
+  "head": "f1a74ff165ec15f9814c43f6c6d4ff94d8d2e5378f5d5a33797f449882d2d053",
+  "targets": {
+    "c07/03381": {
+      "episode": "c07/03381",
+      "group": "c07",
+      "shard": 58,
+      "offset": 396887552,
+      "start": 397762048,
+      "bytes": 128046446,
+      "fold": "test"
+    },
+    "c08/03474": {
+      "episode": "c08/03474",
+      "group": "c08",
+      "shard": 48,
+      "offset": 296273408,
+      "start": 297051136,
+      "bytes": 67631470,
+      "fold": "test"
+    },
+    "c09/04045": {
+      "episode": "c09/04045",
+      "group": "c09",
+      "shard": 81,
+      "offset": 581527552,
+      "start": 582426624,
+      "bytes": 145938584,
+      "fold": "test"
+    },
+    "c10/00806": {
+      "episode": "c10/00806",
+      "group": "c10",
+      "shard": 8,
+      "offset": 528389120,
+      "start": 529282048,
+      "bytes": 52826313,
+      "fold": "test"
+    }
+  },
+  "acceptance": {
+    "each_of": [
+      "10",
+      "5",
+      "mixed"
+    ],
+    "higher_than_repeat": [
+      "keys_f1",
+      "triple_f1"
+    ],
+    "idle_not_above_repeat": true,
+    "utility_not_below_neutral": true,
+    "additional_constraints": "All stale rotation zero, subset of previous keys only, all keys released by second repeat, cancellation by fourth or 200 ms."
+  }
+}
