@@ -1,0 +1,134 @@
+{
+  "workflow": "https://github.com/Nopass0/shiro/actions/runs/52664136712",
+  "version": "Windows Server 2025",
+  "suite": "office_catalog",
+  "artifact": "office-report",
+  "click_to_next_frame_ms": {
+    "Продиктовать": [
+      145,
+      140
+    ],
+    "Открыть и сверить по окну": [
+      432,
+      414
+    ],
+    "Сохранить новый XLSX": [
+      675,
+      413
+    ],
+    "Сохранить отчёт DOCX": [
+      151,
+      401
+    ],
+    "Открыть в браузере": [
+      2928
+    ],
+    "К письму и книге": [
+      131
+    ]
+  },
+  "probe": {
+    "source": "One cl15 clip twice via local 32 ms IPC without a microphone. Only synthetic messages.",
+    "transport": "Win32 PrintWindow",
+    "viewport": [
+      892,
+      832
+    ],
+    "frames": 21,
+    "frame_digest": "41f671aef1d2125a27f491ec6a8bd21b13b4293f41f4559897925f34f5e2f68d",
+    "captures": 4,
+    "clicks": 10,
+    "duration_ms": 25617,
+    "cases": [
+      {
+        "title": "Март",
+        "audio": {
+          "wav": "statement-06.wav",
+          "sha256": "ea741830c3601095efa5a5c9a8fba0bb8e5dd0dd3176bc51e1b5ff6ff9d66a4a",
+          "text": "письмо весна проверь расходы при разнице покажи отчет",
+          "voiced_segments": 1,
+          "partials": 12,
+          "pcm_duration_ms": 4021,
+          "startup_ms": 3155,
+          "sent_ms": 5408,
+          "skew_p95_ms": 0,
+          "skew_max_ms": 0,
+          "events_sound": 12,
+          "last_heard_ms": 4677,
+          "plan_ms": 4679,
+          "after_last_heard_ms": 2,
+          "after_pcm_ms": 402
+        },
+        "decision": {
+          "delta": "−26,15",
+          "index": 0,
+          "reads": 2,
+          "word": true,
+          "written": false
+        },
+        "proof": {
+          "former": "10 350,00",
+          "computed": "10 323,85",
+          "delta": "−26,15",
+          "eml_sha256": "276b505fb2f250ef5ccf7e9f104ccdf4d50ef65bf205661fb1f95c290bb20853",
+          "saved_sha256": "c6c51bdb73be4d49927cb26c2257879de2913af5ef44951c0b372e736b5d58d4",
+          "saved_files": [
+            "Отчёт по сверке.docx",
+            "Сверка.xlsx"
+          ],
+          "source_unchanged": true,
+          "ignored_other_difference": "1,00",
+          "docx_sha256": "170bb1b807284bb4179b7b45b282b8d22dd370991712123a39207b340ff5b053",
+          "refuse_ms": 151,
+          "browser": {
+            "file": "browser.png",
+            "offline": true,
+            "version": "Edg/159.0.4402.55",
+            "visible": true,
+            "elapsed_ms": 3068,
+            "sha256": "a108554b022e82f06f855c48a829b8a56b3749bf94fc50cd1abb1f9a2127146c"
+          }
+        }
+      },
+      {
+        "title": "Апрель",
+        "audio": {
+          "wav": "statement-06.wav",
+          "sha256": "ea741830c3601095efa5a5c9a8fba0bb8e5dd0dd3176bc51e1b5ff6ff9d66a4a",
+          "text": "письмо весна проверь расходы при разнице покажи отчет",
+          "voiced_segments": 1,
+          "partials": 14,
+          "pcm_duration_ms": 4021,
+          "startup_ms": 0,
+          "sent_ms": 5408,
+          "skew_p95_ms": 0,
+          "skew_max_ms": 0,
+          "events_sound": 14,
+          "last_heard_ms": 4693,
+          "plan_ms": 4694,
+          "after_last_heard_ms": 1,
+          "after_pcm_ms": 417
+        },
+        "decision": {
+          "delta": "0,00",
+          "index": 1,
+          "reads": 2,
+          "word": false,
+          "written": false
+        },
+        "proof": {
+          "former": "10 323,85",
+          "computed": "10 323,85",
+          "delta": "0,00",
+          "eml_sha256": "303041261cae91bd2aa08e13c622a39fb08fd45f0fe4cfd3f9336e4488d68d8b",
+          "saved_sha256": "fe2e6fcaf5109f4a7a20d8092b434e5b71f433b42db2c709e2b6a6a2afa24d24",
+          "saved_files": [
+            "Сверка.xlsx"
+          ],
+          "source_unchanged": true,
+          "ignored_other_difference": "1,00"
+        }
+      }
+    ]
+  }
+}

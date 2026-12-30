@@ -15,7 +15,7 @@ from PIL import Image, ImageDraw
 
 from bench.office_catalog_movie import Story
 from bench.office_clarify_movie import clock, line_block, read_audio
-from bench.office_conditional import FOLDERS, inspect
+from bench.office_conditional import FOLDERS, REPORT_FOLDERS, inspect
 from bench.office_request_movie import (
     BG,
     FPS,
@@ -131,11 +131,91 @@ SECOND = {
 }
 FILES = ("Сверка.xlsx", "Отчёт по сверке.docx", "Черновик сверки 01.eml")
 
+REPORT = {
+    "listed": (
+        "Март   /   Три файла",
+        "В папке две версии письма и таблица. Имя и тип файла в этой команде произнесены вслух.",
+        2.6,
+    ),
+    "armed": SCRIPT["armed"],
+    "review": (
+        "Имя и показатель",
+        "Весна.eml и расходы. Проверь предложение перед тем, как открыть письмо.",
+        3.0,
+    ),
+    "scan": (
+        "Чтение флажков",
+        "Ши́ро проверяет подпись и отметку на снимке своего окна.",
+        1.2,
+    ),
+    "decision": (
+        "Есть расхождение",
+        "Сумма четырёх строк меньше итога на 26,15 ₽. После записи книги откроется отчёт.",
+        3.6,
+    ),
+    "word": (
+        "Отчёт до записи",
+        "Ши́ро показала отчёт. Перед записью DOCX тест добавляет в папку посторонний файл.",
+        3.6,
+    ),
+    "blocked": (
+        "Изменение в папке",
+        "Запись остановлена. Ши́ро оставила книгу и посторонний файл на месте.",
+        4.0,
+    ),
+    "confirm": (
+        "Повторное согласие",
+        "Тест убрал только свой временный файл. Чтобы продолжить, нужно снова нажать кнопку.",
+        3.8,
+    ),
+    "docx": (
+        "Отчёт сохранён",
+        "Следующая кнопка открывает отдельное окно браузера. Туда попадут только итоги.",
+        3.1,
+    ),
+    "browser": SCRIPT["browser"],
+    "viewed": (
+        "Результат проверен",
+        "После просмотра книга и отчёт совпадают с сохранёнными копиями.",
+        2.8,
+    ),
+    "back": (
+        "Два новых файла",
+        "Исходное письмо не изменено. Черновик не запрашивали и не создавали.",
+        2.6,
+    ),
+    "saved": SECOND["saved"],
+}
+REPEAT = {
+    "listed": (
+        "Апрель   /   Повтор",
+        "В учебной таблице заменили один итог. Голосовую команду повторяем без изменений.",
+        3.3,
+    ),
+    "review": (
+        "Тот же запрос",
+        "Снова проверяем расходы. На этот раз есть ошибка только в соседнем столбце.",
+        2.7,
+    ),
+    "decision": (
+        "Суммы совпадают",
+        "Расходы по строкам и в итоге равны 10 323,85 ₽. Ошибка в доходах на 1 ₽ не запускает отчёт.",
+        3.6,
+    ),
+    "saved": (
+        "Только книга",
+        "В апреле потребовался один файл. Оба исходных письма и соседние таблицы проверены побайтно.",
+        3.8,
+    ),
+}
+
 
 class Work:
-    def __init__(self, root):
+    def __init__(self, root, report=False):
         self.root = root
-        self.proof = inspect(root, statement=True)
+        self.report = report
+        self.proof = inspect(root, statement=not report, report=report)
+        script, second = (REPORT, REPEAT) if report else (SCRIPT, SECOND)
         if self.proof != json.loads((root / "verified.json").read_bytes()):
             raise ValueError("Файлы отличаются от проверенных")
         self.system = (
@@ -171,7 +251,7 @@ class Work:
                     tag = "again"
                 count[tag] += 1
                 title, note, seconds = (
-                    SECOND.get(tag, SCRIPT[tag]) if n else SCRIPT[tag]
+                    second.get(tag, script[tag]) if n else script[tag]
                 )
                 self.scenes.append(
                     {
@@ -187,7 +267,7 @@ class Work:
             elif kind == "driver":
                 self.scenes[-1]["click"] = d
         i = next(i for i, s in enumerate(self.scenes) if s["tag"] == "viewed")
-        title, note, seconds = SCRIPT["browser"]
+        title, note, seconds = script["browser"]
         self.scenes.insert(
             i,
             {
@@ -215,7 +295,15 @@ class Work:
         v = self.scenes[k]
         img = Image.new("RGB", (W, H), BG)
         d = ImageDraw.Draw(img)
-        write(d, 47, 31, "Ши́ро    /    От письма до отчёта", 32)
+        write(
+            d,
+            47,
+            31,
+            "Ши́ро    /    Проверка перед сохранением"
+            if self.report
+            else "Ши́ро    /    От письма до отчёта",
+            32,
+        )
         write(d, 946, 40, self.system, 22, GREY, False, 1260)
         write(d, 1270, 40, "Сеанс   " + clock(v["ms"]), 22, VIOLET)
         d.line((47, 91, 1555, 91), LINE, 2)
@@ -277,7 +365,7 @@ class Work:
         if bottom > 492:
             raise ValueError(s["note"])
         total = 0
-        if tag in ("saved", "word"):
+        if tag in ("saved", "word", "blocked", "confirm"):
             total = 1
         elif tag in ("docx", "viewed", "back"):
             total = 2
@@ -294,13 +382,21 @@ class Work:
                 y = 550 + i * 48
                 d.rounded_rectangle((51, y + 6, 69, y + 24), 5, accent)
                 write(d, 94, y, file, 25)
+            if tag == "blocked":
+                write(d, 94, 598, "Только тест.txt    /    посторонний", 24, PEACH)
+                elapsed = self.proof["cases"][n]["proof"]["refuse_ms"]
+                write(
+                    d, 94, 653, f"До отказа на экране   {elapsed} мс", 23, GREY, False
+                )
         else:
             proof = self.proof["cases"][n]["proof"]
             write(
                 d,
                 48,
                 513,
-                "Выбран доход" if tag != "listed" else "Два похожих имени",
+                ("Выбраны расходы" if self.report else "Выбран доход")
+                if tag != "listed"
+                else "Два похожих имени",
                 24,
                 GREY,
                 False,
@@ -308,7 +404,11 @@ class Work:
             value = (
                 f"{proof['former']} ₽     /     {proof['computed']} ₽"
                 if tag != "listed"
-                else "Восток.eml     Восток.xlsx"
+                else (
+                    "Весна.eml     Весна.xlsx"
+                    if self.report
+                    else "Восток.eml     Восток.xlsx"
+                )
             )
             if tag == "review":
                 value = f"После звука   {self.proof['cases'][n]['audio']['after_pcm_ms']} мс"
@@ -353,6 +453,15 @@ class Work:
             ("restored", "restore"),
             ("saved", "equal"),
         ]
+        if self.report:
+            selected = [
+                ("review", "review"),
+                ("decision", "selection"),
+                ("word", "word"),
+                ("blocked", "blocked"),
+                ("browser", "browser"),
+                ("saved", "equal"),
+            ]
         if preview:
             sheet = Image.new("RGB", (1392, 522), BG)
             for i in range(len(self.scenes)):
@@ -372,16 +481,23 @@ class Work:
             sheet.save(prefix.with_suffix(".png"))
             return
         with ZipFile(prefix.with_suffix(".zip"), "x", compression=ZIP_DEFLATED) as out:
+            details = (
+                "В марте разница −26,15 ₽. После подтверждения сохранены книга и отчёт Word.\r\n"
+                "В апреле расходы совпали, хотя доход расходился на 1 ₽. Сохранена только книга.\r\n"
+                "Учебные строки есть в обеих книгах. Письма в архив не входят. Внешней отправки не было.\r\n"
+                if self.report
+                else "В первой папке есть расхождение. Книга, отчёт Word и черновик проверены после восстановления.\r\n"
+                "Во второй папке доход совпал. В ней только сверенная книга.\r\n"
+                "Внешней отправки не было. Открытие EML может запустить почтовое приложение.\r\n"
+            )
             out.writestr(
                 "Прочти.txt",
                 (
                     "Учебная проверка Ши́ро. Все файлы и названия вымышлены.\r\n"
-                    "В первой папке есть расхождение. Книга, отчёт Word и черновик проверены после восстановления.\r\n"
-                    "Во второй папке доход совпал. В ней только сверенная книга.\r\n"
-                    "Внешней отправки не было. Открытие EML может запустить почтовое приложение.\r\n"
+                    + details
                 ).encode("utf-8-sig"),
             )
-            for name in FOLDERS:
+            for name in REPORT_FOLDERS if self.report else FOLDERS:
                 root = self.root / name / "Сверка Shiro 01"
                 for path in sorted(root.iterdir()):
                     out.write(path, path.relative_to(self.root))
@@ -397,5 +513,6 @@ if __name__ == "__main__":
     p.add_argument("root", type=Path)
     p.add_argument("prefix", type=Path)
     p.add_argument("--preview", action="store_true")
+    p.add_argument("--report", action="store_true")
     args = p.parse_args()
-    Work(args.root).save(args.prefix, args.preview)
+    Work(args.root, report=args.report).save(args.prefix, args.preview)
