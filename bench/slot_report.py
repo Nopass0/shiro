@@ -10,6 +10,7 @@ from pathlib import Path
 
 import numpy as np
 
+from bench.slot_examples import rows
 from bench.slot_fit import compare, examples, matrix, vector
 from shira.slot_ear import Readback
 
@@ -22,6 +23,8 @@ PIN = {
 
 
 def score(a):
+    for part, expected in PIN.items():
+        assert hashlib.sha256(repr(rows(part)).encode()).hexdigest() == expected
     assert hashlib.sha256(a.weights.read_bytes()).hexdigest() == WEIGHT
     model = Readback(a.weights)
     info = json.loads(a.models.read_text())
@@ -31,6 +34,7 @@ def score(a):
         "weights": WEIGHT,
         "chosen": info["chosen"],
         "frozen_at": "62d6f9f",
+        "scope_of_freeze": "data protocol only",
         "inputs": PIN,
         "training": best,
         "selection": {

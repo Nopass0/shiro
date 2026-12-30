@@ -29,7 +29,12 @@ def build(dest, vocab):
     for p in range(len(data.paradigms)):
         for idx in range(len(data.paradigms[p]) // 3):
             tag = data.build_tag_info(p, idx)
-            if "nomn" not in tag or "NOUN" not in tag or "Abbr" in tag:
+            if (
+                "nomn" not in tag
+                or "NOUN" not in tag
+                or "Abbr" in tag
+                or ("plur" in tag and "Geox" not in tag)
+            ):
                 continue
             for k, i in groups.items():
                 if k in tag:
@@ -44,7 +49,7 @@ def build(dest, vocab):
         types = Counter()
         for word in sorted(ls):
             normalized = word.replace("ё", "е")
-            known = normalized in token or word in token
+            known = normalized.capitalize() in token or word.capitalize() in token
             rows.append(f"{i}\t{int(known)}\t{word}\n")
             types[known] += 1
         print(i, types)

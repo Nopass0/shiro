@@ -1,0 +1,51 @@
+{
+  "run": 52760930693,
+  "revision": "91083763ebdc6fe264a7c499fa50da040767d309",
+  "platform": "Windows Server 2025",
+  "source": "Piper Denis WAV, dev, preselected for one refusal and one accepted pair",
+  "delay_from_end_of_unpadded_input_ms": [
+    167.6,
+    144.82
+  ],
+  "voice": [
+    {
+      "blocks": 110,
+      "decision_us": 2688166,
+      "reply": {
+        "event": "dictated",
+        "generation": 77,
+        "id": 3,
+        "nonce": 1
+      },
+      "trial": 0
+    },
+    {
+      "blocks": 111,
+      "decision_us": 2688575,
+      "reply": {
+        "event": "dictated",
+        "generation": 77,
+        "id": 4,
+        "nonce": 2,
+        "repaired": false,
+        "values": [
+          "Антон",
+          "Барнаул"
+        ]
+      },
+      "trial": 1
+    }
+  ],
+  "input_receipt_us": [
+    142636,
+    236681,
+    137916,
+    231345,
+    136423,
+    234693
+  ],
+  "median_clicked_ms": 137.916,
+  "median_typed_ms": 234.693,
+  "external_window_result": "3|Антон|Барнаул|Антон, Барнаул",
+  "approvals_by_test": 6
+}
