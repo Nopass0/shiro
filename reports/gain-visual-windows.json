@@ -1,0 +1,172 @@
+{
+  "scope": "Same 1371911 development course with command switches, initial gate color 0, 100 ms input lag, loss of sprint at ticks 47-137 inclusive. Arena::step wall time excludes UI, voice and pacing.",
+  "first_run": {
+    "system": "Windows Server 2025",
+    "commit": "8b8e6b9",
+    "run": 52668423002,
+    "job": 162993502721,
+    "status": "failed",
+    "assertion_1": {
+      "ticks_faults": [
+        140,
+        2
+      ],
+      "expected_linux": [
+        139,
+        2
+      ]
+    },
+    "assertion_2": {
+      "pause_at_tick_118": null,
+      "expected_linux": [
+        118,
+        7
+      ]
+    }
+  },
+  "wine_reference": {
+    "target": "x86_64-pc-windows-gnullvm",
+    "rust": "1.101.0",
+    "simulation": "bench/gain_visual.rs",
+    "trials_validated": 96,
+    "csv_sha256": "9e065c0bd513e66c05f7b807588e603174c0739380315ea64f9d6612a93eac23",
+    "raw": {
+      "state": "WrongGate",
+      "ticks": 140,
+      "faults": 2,
+      "launches": [
+        119
+      ]
+    },
+    "time": {
+      "state": "Complete",
+      "ticks": 242,
+      "faults": 0,
+      "plans": [
+        [
+          119,
+          6
+        ],
+        [
+          160,
+          2
+        ]
+      ],
+      "launches": [
+        125,
+        162
+      ]
+    }
+  },
+  "native": {
+    "system": "Windows Server 2025",
+    "commit": "b212c5c1b1505cbf41b3fa06d0178a9f8446f9d5",
+    "run": 52670582499,
+    "job": 163000652826,
+    "job_url": "https://github.com/Nopass0/shiro/actions/runs/52670582499/job/163000652826",
+    "timing_lines": "SHIRO_SLALOM_LATENCY",
+    "cargo_test_filter": "voxel::slalom_ui::optics",
+    "tests_passed": 5,
+    "package_opt_level": 2,
+    "test_threads": 1,
+    "status": "success",
+    "raw_time": [
+      {
+        "decision": {
+          "max_us": 197,
+          "n": 140,
+          "over_50ms": 0,
+          "p50_us": 10,
+          "p95_us": 169,
+          "p99_us": 187
+        },
+        "decision_from_frame": {
+          "max_us": 197,
+          "n": 63,
+          "over_50ms": 0,
+          "p50_us": 148,
+          "p95_us": 179,
+          "p99_us": 197
+        },
+        "decision_from_memory": {
+          "max_us": 26,
+          "n": 77,
+          "over_50ms": 0,
+          "p50_us": 8,
+          "p95_us": 11,
+          "p99_us": 26
+        },
+        "faults": 2,
+        "gate": 2,
+        "launches": [
+          119
+        ],
+        "plans": [],
+        "retime": false,
+        "route": 1371911,
+        "simulation": {
+          "max_us": 8614,
+          "n": 140,
+          "over_50ms": 0,
+          "p50_us": 11,
+          "p95_us": 2403,
+          "p99_us": 2458
+        },
+        "state": "WrongGate"
+      },
+      {
+        "decision": {
+          "max_us": 194,
+          "n": 241,
+          "over_50ms": 0,
+          "p50_us": 9,
+          "p95_us": 169,
+          "p99_us": 181
+        },
+        "decision_from_frame": {
+          "max_us": 194,
+          "n": 113,
+          "over_50ms": 0,
+          "p50_us": 147,
+          "p95_us": 176,
+          "p99_us": 187
+        },
+        "decision_from_memory": {
+          "max_us": 26,
+          "n": 128,
+          "over_50ms": 0,
+          "p50_us": 8,
+          "p95_us": 9,
+          "p99_us": 11
+        },
+        "faults": 0,
+        "gate": 6,
+        "launches": [
+          125,
+          163
+        ],
+        "plans": [
+          [
+            119,
+            6
+          ],
+          [
+            160,
+            3
+          ]
+        ],
+        "retime": true,
+        "route": 1371911,
+        "simulation": {
+          "max_us": 3627,
+          "n": 241,
+          "over_50ms": 0,
+          "p50_us": 9,
+          "p95_us": 2319,
+          "p99_us": 2401
+        },
+        "state": "Complete"
+      }
+    ]
+  }
+}
