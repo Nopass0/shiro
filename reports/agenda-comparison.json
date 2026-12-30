@@ -1,0 +1,80 @@
+{
+  "templates": {
+    "first-adam": {
+      "correct": 2175,
+      "blocked": 1174,
+      "miss": 118,
+      "spurious": 23,
+      "wrong": 10
+    },
+    "first-row": {
+      "correct": 2154,
+      "blocked": 1175,
+      "miss": 144,
+      "spurious": 22,
+      "wrong": 5
+    },
+    "more-adam": {
+      "correct": 2117,
+      "blocked": 1181,
+      "miss": 170,
+      "spurious": 16,
+      "wrong": 16
+    },
+    "more-row": {
+      "correct": 2052,
+      "blocked": 1186,
+      "miss": 243,
+      "wrong": 8,
+      "spurious": 11
+    },
+    "first": {
+      "wrong": 1200,
+      "spurious": 1197,
+      "correct": 1103
+    },
+    "last": {
+      "correct": 995,
+      "spurious": 1197,
+      "wrong": 1308
+    }
+  },
+  "notes": {
+    "first-adam": {
+      "blocked": 1176,
+      "miss": 687,
+      "correct": 1400,
+      "spurious": 212,
+      "wrong": 25
+    },
+    "first-row": {
+      "blocked": 1167,
+      "miss": 627,
+      "correct": 1480,
+      "spurious": 221,
+      "wrong": 5
+    },
+    "more-adam": {
+      "blocked": 1358,
+      "correct": 1877,
+      "miss": 235,
+      "spurious": 30
+    },
+    "more-row": {
+      "blocked": 1372,
+      "correct": 1820,
+      "miss": 292,
+      "spurious": 16
+    },
+    "first": {
+      "spurious": 1388,
+      "correct": 1420,
+      "wrong": 692
+    },
+    "last": {
+      "spurious": 1388,
+      "wrong": 775,
+      "correct": 1337
+    }
+  }
+}

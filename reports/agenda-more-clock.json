@@ -1,0 +1,570 @@
+[
+  {
+    "kind": "clock",
+    "method": "row",
+    "seed": 2119,
+    "train": 69680,
+    "dev": 4601,
+    "width": 40,
+    "params": 6482,
+    "scores": [
+      {
+        "step": 1,
+        "correct": 0,
+        "false": 0,
+        "miss": 1500,
+        "confusion": [
+          [
+            3101,
+            0
+          ],
+          [
+            1500,
+            0
+          ]
+        ]
+      },
+      {
+        "step": 100,
+        "correct": 1262,
+        "false": 55,
+        "miss": 238,
+        "confusion": [
+          [
+            3046,
+            55
+          ],
+          [
+            238,
+            1262
+          ]
+        ]
+      },
+      {
+        "step": 200,
+        "correct": 1359,
+        "false": 42,
+        "miss": 141,
+        "confusion": [
+          [
+            3059,
+            42
+          ],
+          [
+            141,
+            1359
+          ]
+        ]
+      },
+      {
+        "step": 300,
+        "correct": 1347,
+        "false": 36,
+        "miss": 153,
+        "confusion": [
+          [
+            3065,
+            36
+          ],
+          [
+            153,
+            1347
+          ]
+        ]
+      },
+      {
+        "step": 400,
+        "correct": 1376,
+        "false": 36,
+        "miss": 124,
+        "confusion": [
+          [
+            3065,
+            36
+          ],
+          [
+            124,
+            1376
+          ]
+        ]
+      },
+      {
+        "step": 500,
+        "correct": 1402,
+        "false": 41,
+        "miss": 98,
+        "confusion": [
+          [
+            3060,
+            41
+          ],
+          [
+            98,
+            1402
+          ]
+        ]
+      },
+      {
+        "step": 600,
+        "correct": 1367,
+        "false": 33,
+        "miss": 133,
+        "confusion": [
+          [
+            3068,
+            33
+          ],
+          [
+            133,
+            1367
+          ]
+        ]
+      },
+      {
+        "step": 700,
+        "correct": 1386,
+        "false": 22,
+        "miss": 114,
+        "confusion": [
+          [
+            3079,
+            22
+          ],
+          [
+            114,
+            1386
+          ]
+        ]
+      },
+      {
+        "step": 800,
+        "correct": 1283,
+        "false": 20,
+        "miss": 217,
+        "confusion": [
+          [
+            3081,
+            20
+          ],
+          [
+            217,
+            1283
+          ]
+        ]
+      },
+      {
+        "step": 900,
+        "correct": 1395,
+        "false": 34,
+        "miss": 105,
+        "confusion": [
+          [
+            3067,
+            34
+          ],
+          [
+            105,
+            1395
+          ]
+        ]
+      },
+      {
+        "step": 1000,
+        "correct": 1428,
+        "false": 33,
+        "miss": 72,
+        "confusion": [
+          [
+            3068,
+            33
+          ],
+          [
+            72,
+            1428
+          ]
+        ]
+      },
+      {
+        "step": 1100,
+        "correct": 1405,
+        "false": 37,
+        "miss": 95,
+        "confusion": [
+          [
+            3064,
+            37
+          ],
+          [
+            95,
+            1405
+          ]
+        ]
+      },
+      {
+        "step": 1200,
+        "correct": 1453,
+        "false": 48,
+        "miss": 47,
+        "confusion": [
+          [
+            3053,
+            48
+          ],
+          [
+            47,
+            1453
+          ]
+        ]
+      },
+      {
+        "step": 1300,
+        "correct": 1432,
+        "false": 44,
+        "miss": 68,
+        "confusion": [
+          [
+            3057,
+            44
+          ],
+          [
+            68,
+            1432
+          ]
+        ]
+      },
+      {
+        "step": 1400,
+        "correct": 1388,
+        "false": 33,
+        "miss": 112,
+        "confusion": [
+          [
+            3068,
+            33
+          ],
+          [
+            112,
+            1388
+          ]
+        ]
+      },
+      {
+        "step": 1500,
+        "correct": 1385,
+        "false": 29,
+        "miss": 115,
+        "confusion": [
+          [
+            3072,
+            29
+          ],
+          [
+            115,
+            1385
+          ]
+        ]
+      }
+    ],
+    "best": {
+      "step": 700,
+      "correct": 1386,
+      "false": 22,
+      "miss": 114,
+      "confusion": [
+        [
+          3079,
+          22
+        ],
+        [
+          114,
+          1386
+        ]
+      ]
+    },
+    "optimizer_bytes": 13492
+  },
+  {
+    "kind": "clock",
+    "method": "adam",
+    "seed": 2119,
+    "train": 69680,
+    "dev": 4601,
+    "width": 40,
+    "params": 6482,
+    "scores": [
+      {
+        "step": 1,
+        "correct": 0,
+        "false": 0,
+        "miss": 1500,
+        "confusion": [
+          [
+            3101,
+            0
+          ],
+          [
+            1500,
+            0
+          ]
+        ]
+      },
+      {
+        "step": 100,
+        "correct": 1220,
+        "false": 57,
+        "miss": 280,
+        "confusion": [
+          [
+            3044,
+            57
+          ],
+          [
+            280,
+            1220
+          ]
+        ]
+      },
+      {
+        "step": 200,
+        "correct": 1296,
+        "false": 39,
+        "miss": 204,
+        "confusion": [
+          [
+            3062,
+            39
+          ],
+          [
+            204,
+            1296
+          ]
+        ]
+      },
+      {
+        "step": 300,
+        "correct": 1354,
+        "false": 46,
+        "miss": 146,
+        "confusion": [
+          [
+            3055,
+            46
+          ],
+          [
+            146,
+            1354
+          ]
+        ]
+      },
+      {
+        "step": 400,
+        "correct": 1373,
+        "false": 36,
+        "miss": 127,
+        "confusion": [
+          [
+            3065,
+            36
+          ],
+          [
+            127,
+            1373
+          ]
+        ]
+      },
+      {
+        "step": 500,
+        "correct": 1394,
+        "false": 35,
+        "miss": 106,
+        "confusion": [
+          [
+            3066,
+            35
+          ],
+          [
+            106,
+            1394
+          ]
+        ]
+      },
+      {
+        "step": 600,
+        "correct": 1400,
+        "false": 35,
+        "miss": 100,
+        "confusion": [
+          [
+            3066,
+            35
+          ],
+          [
+            100,
+            1400
+          ]
+        ]
+      },
+      {
+        "step": 700,
+        "correct": 1422,
+        "false": 42,
+        "miss": 78,
+        "confusion": [
+          [
+            3059,
+            42
+          ],
+          [
+            78,
+            1422
+          ]
+        ]
+      },
+      {
+        "step": 800,
+        "correct": 1428,
+        "false": 40,
+        "miss": 72,
+        "confusion": [
+          [
+            3061,
+            40
+          ],
+          [
+            72,
+            1428
+          ]
+        ]
+      },
+      {
+        "step": 900,
+        "correct": 1408,
+        "false": 40,
+        "miss": 92,
+        "confusion": [
+          [
+            3061,
+            40
+          ],
+          [
+            92,
+            1408
+          ]
+        ]
+      },
+      {
+        "step": 1000,
+        "correct": 1427,
+        "false": 41,
+        "miss": 73,
+        "confusion": [
+          [
+            3060,
+            41
+          ],
+          [
+            73,
+            1427
+          ]
+        ]
+      },
+      {
+        "step": 1100,
+        "correct": 1379,
+        "false": 34,
+        "miss": 121,
+        "confusion": [
+          [
+            3067,
+            34
+          ],
+          [
+            121,
+            1379
+          ]
+        ]
+      },
+      {
+        "step": 1200,
+        "correct": 1439,
+        "false": 45,
+        "miss": 61,
+        "confusion": [
+          [
+            3056,
+            45
+          ],
+          [
+            61,
+            1439
+          ]
+        ]
+      },
+      {
+        "step": 1300,
+        "correct": 1428,
+        "false": 42,
+        "miss": 72,
+        "confusion": [
+          [
+            3059,
+            42
+          ],
+          [
+            72,
+            1428
+          ]
+        ]
+      },
+      {
+        "step": 1400,
+        "correct": 1399,
+        "false": 41,
+        "miss": 101,
+        "confusion": [
+          [
+            3060,
+            41
+          ],
+          [
+            101,
+            1399
+          ]
+        ]
+      },
+      {
+        "step": 1500,
+        "correct": 1394,
+        "false": 46,
+        "miss": 106,
+        "confusion": [
+          [
+            3055,
+            46
+          ],
+          [
+            106,
+            1394
+          ]
+        ]
+      }
+    ],
+    "best": {
+      "step": 600,
+      "correct": 1400,
+      "false": 35,
+      "miss": 100,
+      "confusion": [
+        [
+          3066,
+          35
+        ],
+        [
+          100,
+          1400
+        ]
+      ]
+    },
+    "optimizer_bytes": 51872
+  }
+]

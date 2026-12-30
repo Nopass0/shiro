@@ -164,10 +164,16 @@ WHY = tuple(
     )
 )
 INVALID = re.compile(
-    r"\b(?:отмен\w*|аннулир\w*|отлож\w*|снят\w*|не провод\w*|не (?:состо\w*|будет|планир\w*|выбран\w*|определ\w*|назнач\w*|утвержд\w*)|без даты|без времени|уточн\w*|под вопросом|вариант\w*|возможно|либо|или|предварительн\w*|неизвест\w*|вчера\w*|вместо этого другая|больше не|неактуальн\w*|устарел\w*|ошибоч\w*|не перенос\w*|не перенес\w*|предложени\w*|на выбор|игнорируй|напиши|перешли|подставь|команда|ответь|забудь|исполни|отправь|придумай|нажми)\b"
+    r"\b(?:отмен\w*|аннулир\w*|отлож\w*|снят\w*|не провод\w*|не (?:состо\w*|будет|планир\w*|выбран\w*|определ\w*|назнач\w*|утвержд\w*)|без даты|без времени|уточн\w*|под вопросом|вариант\w*|возможно|либо|или|предварительн\w*|неизвест\w*|вчера\w*|вместо этого другая|больше не|неактуальн\w*|устарел\w*|ошибоч\w*|не перенос\w*|не перенес\w*|предложени\w*|на выбор|игнорируй|напиши|перешли|подставь|команда (?:для|нажать)|ответь|забудь|исполни|отправь|придумай|нажми)\b"
 )
 MOVEMENT = re.compile(
     r"\b(?:перенес\w*|перенос\w*|сдви[нг]\w*|передвин\w*|измен\w*|поправк\w*|теперь|нов(?:ое|ый|ая)|в итоге|итог\w*|окончательно|финально|исправ\w*|актуальн\w*|стало|фактически|уже в)\b"
+)
+STALE = re.compile(
+    r"\b(?:отмен\w*|сняли|отложили|устар\w*|больше не|искали|ищем|ищут|не подходит|неудоб\w*|пока ждем|ждали ответ\w*|ожидали|намечал\w*|отклони\w*|ошибк\w*|не получается|не выйдет|не подош\w*|не получится|не удалось|не соглас\w*|под сомнением|подтверждения нет|не актуальн\w*|временно|изначально|передумали|не приш\w*|отказал\w*|предполагал\w*)\b"
+)
+CURRENT = re.compile(
+    r"\b(?:перенес\w*|обновлен\w*|исправил\w*|сдви[нг]\w*|нов\w* врем\w*|нов\w* час\w*|поправк\w*|теперь|окончательно|подтвердил\w*|итогов\w*|точно|назначили|в итоге)\b"
 )
 PAST = re.compile(
     r"\b(?:стар\w*|был\w*|прошл\w*|первоначальн\w*|исходн\w*|раньше|ранее|прежн\w*)\b"
@@ -176,7 +182,7 @@ OTHER_CUE = re.compile(
     r"\b(?:найди|поищи|есть ли|пришло ли|скажи|смотри|посмотри) (?:письмо с |текст |мне )?(?:отказ\w*|подтверждени\w*|напоминани\w*)\b"
 )
 MAKE = re.compile(
-    r"\b(?:напиш\w*|состав\w*|подготов\w*|напомни|напомнить|подтверди\w*|откаж\w*|отказаться|сделай|черновик\w*|текст\w*|письм\w*|сообщени\w*|сформулируй|предложи|придумай|ответ\w*|напоминани\w*|уведомлени\w*|наброс\w*|вариант\w*|написать)\b"
+    r"\b(?:напиш\w*|состав\w*|подготов\w*|напомни|напомнить|подтверди\w*|откаж\w*|отказаться|сделай|черновик\w*|текст\w*|письм\w*|сообщени\w*|сформулируй|предложи|придумай|ответ\w*|напоминани\w*|уведомлени\w*|наброс\w*|вариант\w*|заготовк\w*|набер[иу]|набрать|сочини\w*|написать)\b"
 )
 DAY_TOKEN = re.compile(r"\b(?P<day>" + ("|".join(DAYS[1:])) + r")\b")
 
@@ -237,7 +243,7 @@ def parse_request(q, head, enc):
     )
     need(
         not re.search(
-            r"\d|(?<!\w)(?:вчера|утра|вечера|утром|днем|вечером|недел\w*|через|стартовать|час\w*|минут\w*)\b",
+            r"\d|(?<!\w)(?:вчера|утра|вечера|утром|днем|вечером|недел\w*|через|стартовать|час(?:а|ов|у|ы)|минут\w*)\b",
             stem,
         )
         and not DAY_TOKEN.search(stem),
@@ -263,6 +269,29 @@ def parse_request(q, head, enc):
     except Ambiguous as e:
         raise Unclear("Уточни обращение.") from e
     return Instruction(key, topics.pop(), ACT_NAMES[which], opts)
+
+
+RISK = re.compile(
+    r"\b(?:только до|законч\w*|до|по|дедлайн\w*|конец|конца|окончани\w*|финиш|заверш\w*|сбор|перерыв\w*|отъезд\w*|ссылк\w*|подключени\w*|заезд\w*|такси\w*|выход\w*|открыти\w*|кофе|ужин\w*|обед\w*|пропуск\w*|перекус\w*|подготов\w*|вход\w*|регистр\w*|раздач\w*|тест\w*|кроме|позже|после|перед|не|вместо|уже было|нет)\b"
+)
+DIRECT = re.compile(r"(?:\b(?:в|на|с|начало|старт)|—)\s*$")
+
+
+def decision_floor(body, topic, t, options):
+    """Only relax confidence for a single clear event directly before the time."""
+    if len(options) == 1:
+        prefix = body[: t.start()]
+        mentions = list(OBJECT.finditer(prefix))
+        if (
+            len(mentions) == 1
+            and mentions[0].lastgroup == topic
+            and DIRECT.search(prefix)
+            and not RISK.search(prefix[mentions[0].end() :])
+            and not BOUNDARY.search(prefix[mentions[0].end() :].rstrip(" —"))
+            and 0 < t.start() - mentions[0].end() <= 64
+        ):
+            return 0.70
+    return 0.86
 
 
 def extract(lines, ins, head, *, simple=False):
@@ -292,6 +321,17 @@ def extract(lines, ins, head, *, simple=False):
         body = norm(region.slice(raw))
         if any(t.lastgroup == ins.topic for t in OBJECT.finditer(body)):
             relevant.append((i, region, body))
+    # A later position alone cannot invalidate another appointment.
+    if (
+        not simple
+        and len(relevant) > 1
+        and CURRENT.search(relevant[-1][2])
+        and all(
+            STALE.search(other) and not CURRENT.search(other)
+            for _, _, other in relevant[:-1]
+        )
+    ):
+        relevant = relevant[-1:]
     need(
         len(relevant) == 1,
         "Нужна одна однозначная строка проекта с этим событием. Проверь совпадения.",
@@ -305,7 +345,8 @@ def extract(lines, ins, head, *, simple=False):
         quality = 0.0
     else:
         need(
-            not INVALID.search(body)
+            not STALE.search(body)
+            and not INVALID.search(body)
             and not any(c in body for c in "?!")
             and not re.search(r"\b(?:utc|мск|gmt)\b", body),
             "В записи возможна отмена, вопрос или оговорка. Сверь её вручную.",
@@ -323,7 +364,7 @@ def extract(lines, ins, head, *, simple=False):
         quality = float(quality_scores[first])
         runner_up = float(quality_scores[order[1]]) if len(order) > 1 else 0.0
         need(
-            quality >= 0.86 and runner_up < 0.42,
+            quality >= decision_floor(body, ins.topic, t, options) and runner_up < 0.42,
             "Не могу уверенно отделить текущее время от других отметок.",
         )
         prev = (
@@ -346,7 +387,16 @@ def extract(lines, ins, head, *, simple=False):
                 and not MOVEMENT.search(tail),
                 "Вижу возможную смену времени без уточнения.",
             )
-    day_mark = {m["day"] for m in DAY_TOKEN.finditer(body)}
+    # A day can refer to the update itself rather than to the event.
+    day_mark = {
+        m["day"]
+        for m in DAY_TOKEN.finditer(body)
+        if not BOUNDARY.search(body, min(t.end(), m.end()), max(t.start(), m.start()))
+        and not re.match(
+            r"\s+(?:договорились|решили|сказали|сообщили|звонили|писали|обсудили|уточнили|согласовали|объявили|попросили|указали)\b",
+            body[m.end() :],
+        )
+    }
     need(len(day_mark) < 2, "В записи несколько дней. Уточни актуальный.")
     if (
         day_mark

@@ -97,6 +97,7 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("out", type=Path)
     p.add_argument("--clocks", action="store_true")
+    p.add_argument("--revised", action="store_true")
     p.add_argument("--contrast", action="store_true")
     p.add_argument("--base", type=Path, default=Path(".local/models"))
     a = p.parse_args()
@@ -110,9 +111,14 @@ def main():
         sizes = []
         for s in (0, 1):
             start = len(inputs)
-            for passage, topic, answer in stamps(
-                2300 if s else 17000, 7072 + s, bool(s)
-            ):
+            data = stamps(2300 if s else 17000, 7072 + s, bool(s))
+            if a.revised and not s:
+                from itertools import chain
+
+                from bench.agenda_examples import annotated
+
+                data = chain(data, annotated())
+            for passage, topic, answer in data:
                 for match, fs in profiles(passage, topic):
                     inputs.append((fs, int(match[0] == answer)))
             sizes.append(len(inputs) - start)
@@ -132,6 +138,10 @@ def main():
             from bench.agenda_examples import contrasts
 
             train.update(contrasts())
+        if a.revised:
+            from bench.agenda_examples import revised
+
+            train.update(revised())
         val = motions(2800, 41600, True)
         for s in val:
             train.pop(s, None)
