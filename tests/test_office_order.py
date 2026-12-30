@@ -183,7 +183,35 @@ def test_short_roots_and_direction_checks():
         assert block["wrong_choice"] == 0
     for letter in "abcd":
         metrics = comparisons["direction"][letter]
-        assert metrics["dataset_sha256_lf"] == hashlib.sha256(
-            Path(f"data/office-intent-{letter}.tsv").read_bytes()
-        ).hexdigest()
+        assert (
+            metrics["dataset_sha256_lf"]
+            == hashlib.sha256(
+                Path(f"data/office-intent-{letter}.tsv").read_bytes()
+            ).hexdigest()
+        )
         assert all(x["answer"] == x["target"] for x in metrics["details"])
+
+
+def test_first_after_reordering_keeps_e_answers():
+    metrics = report("intent-e-first")
+    sha = "465ceecf6a9ae8ab9746df367217aa862c66f1b5df98678dbd91175dd45c10bd"
+    raw = Path("data/office-intent-e.tsv").read_bytes()
+    assert metrics["expected_sha256"] == hashlib.sha256(raw).hexdigest() == sha
+    assert metrics["commit"] == "642c27399914a642d86a5e276e3a6d2d193ace76"
+    assert (
+        metrics["binary"]
+        == "bdfceccaed3eeccbf2a29e980ca393279fe53b8273a75420dd8b99a92633a2d0"
+    )
+    target = [row.split("\t")[2] for row in raw.decode().splitlines()]
+    recorded = metrics["details"]
+    assert [row["target"] for row in recorded] == target
+    assert [row["id"] for row in recorded] == list(range(1, 31))
+    assert all(row["answer"] in ("-", row["target"]) for row in recorded)
+    assert [row["id"] for row in recorded if row["answer"] != row["target"]] == [
+        4,
+        5,
+        16,
+        17,
+    ]
+    assert (metrics["matched"], metrics["refused_correctly"]) == (18, 8)
+    assert metrics["wrong_choice"] == 0
