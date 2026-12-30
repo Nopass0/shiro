@@ -10,7 +10,7 @@ from pathlib import Path
 
 import numpy as np
 
-from . import mel_emphasis, mel_links
+from . import mel_emphasis, mel_links, mel_numbers, mel_packet
 from .articulation import ArticulatedFront, split_intro
 from .mel import SPEECH, segment
 from .mel_boundaries import WINDOW, Boundaries
@@ -248,8 +248,15 @@ class DesktopVoice:
         tone=0.0,
         mode="auto",
         seed=None,
+        prior_mark=None,
+        previous=None,
+        continues=False,
     ):
-        """One queue consumer owns the synth. Change a voice only between turns."""
+        """Stream a complete turn or a verified fragment without lookahead.
+
+        The audio worker owns the previous punctuation for the current turn.
+        No marker, text, latent trajectory or PCM is cached between calls here.
+        """
         stop = cancel or (lambda: False)
         if stop():
             return
@@ -327,18 +334,40 @@ class DesktopVoice:
             acting_gain=0.60 if kind == "playful" else 1.0,
         )
         value = self.front.stress(text)
+        # normalize() turns each independently submitted clause into a full
+        # stop. Restore a genuine connective only inside an unfinished turn.
+        # Keep the usual text-derived seed to compare contours on equal noise.
+        packet = (
+            self.links
+            and self.connected
+            and self.boundaries is not None
+            and not marked
+            and not self.synth.settings["explicit"]
+        )
+        incoming = packet and prior_mark in mel_packet.BREAKS
+        outgoing = packet and continues and text.rstrip()[-1:] in mel_packet.BREAKS
+        if incoming and not outgoing and self.numbers and len(value) <= WINDOW:
+            # Keep the dedicated clock and pitch of a terminal cardinal.
+            incoming = (
+                mel_numbers.prepare(value)[1] is None
+                and mel_numbers.vowels(value) is None
+            )
         enabled = (
             expression.get("reactions", True) if isinstance(expression, dict) else True
         )
         cue = (
             select(text, kind)
-            if self.profile and self.dialogue and self.reactions and enabled is True
+            if self.profile
+            and self.dialogue
+            and self.reactions
+            and enabled is True
+            and not incoming
             else None
         )
         self.synth.settings["reactions"] = self.reactions
         parts = split_intro(value) if self.synth.settings["articulation"] else (value,)
         rng = np.random.default_rng(seed) if seed is not None else None
-        for part in parts:
+        for index, part in enumerate(parts):
             if stop():
                 return
             # Each isolated turn sounds like its standalone version. An
@@ -347,36 +376,67 @@ class DesktopVoice:
             if turn is None:
                 key = hashlib.blake2b((kind + "/" + part).encode(), digest_size=8)
                 turn = np.random.default_rng(int.from_bytes(key.digest(), "big"))
-            yield from self._speak(part, kind, turn, stop, cue)
+            yield from self._speak(
+                part,
+                kind,
+                turn,
+                stop,
+                cue,
+                left=incoming and index == 0,
+                right=outgoing and index + 1 == len(parts),
+                previous=previous if incoming and index == 0 else None,
+            )
             cue = None
 
-    def _speak(self, value, kind, rng, stop, cue=None):
+    def _speak(
+        self,
+        value,
+        kind,
+        rng,
+        stop,
+        cue=None,
+        *,
+        left=False,
+        right=False,
+        previous=None,
+    ):
         profile = self.boundaries if self.clusters and self.connected else None
         split = profile.segment if profile is not None else segment
         links = (
             profile
             if self.links
-            and len(value) > WINDOW
+            and (len(value) > WINDOW or left or right)
             and not self.synth.settings.get("explicit")
             and not self.synth.settings.get("marked")
             else None
         )
-        if links is not None and len(value) <= 2048:
+        if right and value.endswith("."):
+            value = value[:-1] + ","
+        if links is not None and WINDOW < len(value) <= 2048:
             value = mel_links.restore(value, links)
-        incoming = False
+        incoming = left
         sentences = itertools.chain(split(value), (None,))
         for index, (sentence, successor) in enumerate(itertools.pairwise(sentences)):
             if stop():
                 return
             begin = time.perf_counter()
-            outgoing = successor is not None and sentence.endswith(",")
+            following = successor is not None or right
+            outgoing = following and sentence.endswith(",")
+            packet = (
+                links is not None
+                and len(value) <= WINDOW
+                and (incoming or outgoing)
+                and index == 0
+                and successor is None
+            )
             self.synth.settings.update(
-                entering=index > 0,
-                following=successor is not None,
+                entering=index > 0 or left,
+                following=following,
                 cue=cue if index == 0 else None,
                 links=links if incoming or outgoing or len(sentence) > WINDOW else None,
                 link_incoming=incoming,
                 link_outgoing=outgoing,
+                packet=packet,
             )
             incoming = outgoing
             self.synth.first, self.synth.batch = acoustic_blocks(
@@ -389,7 +449,14 @@ class DesktopVoice:
                 if self.profile
                 else self.synth.batch
             )
-            args = self.synth._condition(sentence, kind, stop)
+            if packet and previous is not None:
+                self.synth.settings["previous"] = previous
+                try:
+                    args = self.synth._condition(sentence, kind, stop)
+                finally:
+                    self.synth.settings.pop("previous", None)
+            else:
+                args = self.synth._condition(sentence, kind, stop)
             if args is None or stop():
                 return
             n = args[0] + (args[4].shift if len(args) > 4 else 0)

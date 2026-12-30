@@ -13,11 +13,13 @@ from typing import NamedTuple
 import numpy as np
 
 from .mel_links import F, project, ramp
+from .mel_rhythm import alternative
 
 TENS = re.compile(
     r"\b(?:двадцать|тридцать|сорок|пятьдесят|шестьдесят|семьдесят|восемьдесят|девяносто)\b"
 )
 TAIL = re.compile(r" (?:один|пять)[.!]?$")
+VOWELS = re.compile(r" (?:два|три)[.!]$")
 
 
 class Group(NamedTuple):
@@ -25,6 +27,10 @@ class Group(NamedTuple):
     space: int
     end: int
     onset: bool
+
+    @property
+    def open_syllable(self):
+        return self.end - self.space == 4  # « два», « три»
 
 
 def prepare(text):
@@ -46,6 +52,41 @@ def prepare(text):
     return pad + text, Group(hit.start() + n, hit.end() + n, end + n, onset)
 
 
+def vowels(text):
+    """An open-syllable cardinal at the end of one short spoken statement."""
+    plain = text.replace("+", "")
+    hit = TENS.search(plain)
+    if (
+        hit
+        and VOWELS.fullmatch(plain, hit.end())
+        and any(c.isalpha() for c in plain[: hit.start()])
+        and not any(c in plain[: hit.start()] for c in ".!?")
+    ):
+        return Group(hit.start(), hit.end(), hit.end() + 4, False)
+    return None
+
+
+def encode(text, group, controls, enc, x):
+    """Keep the onset. Recover a full stressed vowel before the last stop.
+
+    The text encoder predicts weak voicing at the very end of «три». More
+    frames alone can prolong silence. Interpolate the stressed and released
+    vowel features in the same style *before* duration, prior and flow.
+    Neither auxiliary text is rendered or inserted into the letter clock.
+    """
+    is_three = text.replace("+", "")[group.space + 1] == "т"
+    strong = "тр+и." if is_three else "дв+а."
+    local, _ = alternative(text[: text.rfind(" ") + 1] + strong, controls, enc)
+    cue, _ = alternative("запиш+и." if is_three else "весн+а.", controls, enc)
+    target = x.copy()
+    tip = target[:, -4:]
+    primary = 0.47 * np.linspace(0.66, 1.0, 3, dtype="f")
+    tip[:, :3] += primary[None, :, None] * (local[:, -4:-1] - tip[:, :3])
+    release = np.array([0, 0.18, 0.94, 0.98], "f")
+    tip += release[None, :, None] * (cue[:, -4:] - tip)
+    return target
+
+
 def timing(plain, spans, rate, group):
     """Bound the closing consonant, space and next onset as a single unit."""
     first, space, end, onset = group
@@ -56,6 +97,24 @@ def timing(plain, spans, rate, group):
 
     def cap(index, maximum):
         out[index] = min(out[index], round(maximum * scale))
+
+    if group.open_syllable:
+        if tens.endswith("десят"):
+            caps = 9, 10, 12, 6
+        elif tens.endswith("дцать"):
+            caps = 8, 5, 5
+        elif tens.endswith("сто"):
+            caps = 6, 9
+        else:
+            caps = (6,)
+        for j, value in enumerate(caps, space - len(caps)):
+            cap(j, value)
+        if first and plain[first - 1] == " ":
+            cap(first - 1, 5)
+        tail = (2, 6, 5, 8, 9) if plain[space + 1] == "т" else (1, 6, 6, 9, 9)
+        out[space:] = np.rint(np.array(tail) * scale)
+        out[-2:] += (3, 1)
+        return out
 
     if tens.endswith("десят"):
         if tens.startswith(("пять", "шесть")):
@@ -114,4 +173,6 @@ def apply(dialogue, group, spans, cond, prior):
     if correction is None:
         return cond, prior
     shift, level = correction
+    if group.open_syllable:
+        shift, level = 0.38 * shift, 0.52 * level
     return project(dialogue, q, shift, level, cond, prior, limit=1.35)

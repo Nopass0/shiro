@@ -40,6 +40,7 @@ class Audio:
         self.closed = False
         self.current = 0
         self.generation = 0
+        self.speech_sequence = 0
         self.listen_id = 0
         self.race = 0
         self.front = None
@@ -80,6 +81,7 @@ class Audio:
                         0.0,
                         None,
                         "auto",
+                        None,
                         None,
                     )
                 )
@@ -130,6 +132,9 @@ class Audio:
                 self.current = token
                 self.drain(self.syn)
             if op == "speak":
+                # Count requests before validation/enqueue. A dropped or
+                # malformed fragment must not connect its two neighbours.
+                self.speech_sequence += 1
                 txt = str(obj.get("text", ""))[:1500]
                 if not txt:
                     raise ValueError("empty request")
@@ -145,6 +150,7 @@ class Audio:
                         obj.get("expression"),
                         str(obj.get("mode", "auto")),
                         obj.get("gesture"),
+                        self.speech_sequence,
                     )
                 )
         else:
@@ -262,6 +268,9 @@ class Audio:
         asr_threads, threads = voice_pools(budget)
         lead = Lead()
         gesture_lead = Lead()
+        # Punctuation and two prosody values survive a successful partial request.
+        # A generation change invalidates this even on reuse of the same token.
+        carry = None
         while not self.closed:
             job = self.syn.get()
             if job is None:
@@ -277,7 +286,9 @@ class Audio:
                 expression,
                 mode,
                 gesture,
+                sequence,
             ) = job
+            incoming, carry = carry, None
 
             def cancelled(generation=generation):
                 return self.closed or self.generation != generation
@@ -317,6 +328,7 @@ class Audio:
                 longest = 0.0
                 hz = getattr(voice, "sample_rate", 16000)
                 reserve = gesture_lead if gesture is not None else lead
+                ending = marker = None
                 if gesture is not None:
                     if not isinstance(gesture, str) or not getattr(
                         voice, "gestures", None
@@ -331,6 +343,18 @@ class Audio:
                         **opts,
                     )
                 else:
+                    if opts:
+                        if incoming and incoming[:3] == (generation, token, sequence):
+                            opts["prior_mark"] = incoming[3]
+                            opts["previous"] = incoming[4]
+                        if not last:
+                            opts["continues"] = True
+                            if hz == 24000:
+                                from .mel_packet import Ending, terminal
+
+                                marker = terminal(text, mode, expression)
+                                if marker is not None:
+                                    ending = Ending()
                     stream = voice.stream(
                         text, style=style, rate=rate, cancel=cancelled, **opts
                     )
@@ -356,11 +380,21 @@ class Audio:
                             "pcm": base64.b64encode(pcm).decode("ascii"),
                         }
                     )
+                    if ending is not None:
+                        ending.add(pcm)
                 if not cancelled():
                     if hz == 24000:
                         reserve.finish(longest)
                     if last:
                         self.emit({"event": "finished", "token": token})
+                    elif previous is not None and ending is not None:
+                        carry = (
+                            generation,
+                            token,
+                            sequence + 1,
+                            marker,
+                            ending.finish(),
+                        )
             except Exception as e:  # noqa: BLE001 - allow a fresh request
                 self.emit(
                     {
@@ -370,6 +404,10 @@ class Audio:
                         "reason": type(e).__name__,
                     }
                 )
+            finally:
+                # In particular, release a cancelled or failed partial before
+                # blocking on the next request.
+                ending = incoming = None
 
     def close(self):
         self.closed = True

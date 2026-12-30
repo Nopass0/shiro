@@ -7,7 +7,7 @@ import operator
 
 import numpy as np
 
-from . import mel_emphasis, mel_links, mel_numbers, mel_questions
+from . import mel_emphasis, mel_links, mel_numbers, mel_packet, mel_questions
 from .articulation import lead, margins
 from .mel import Synth, durations, letters, segment, stretch
 from .mel_dialogue import mix_pause, release
@@ -147,6 +147,8 @@ class StreamingSynth(Synth):
             if clusters is not None and clusters.source == mel_emphasis.SOURCE
             else None
         )
+        packet = links is not None and self.settings.get("packet", False)
+        outgoing = self.settings.get("link_outgoing", False)
         if articulate:
             text = lead(text)
         if diction is not None:
@@ -162,7 +164,14 @@ class StreamingSynth(Synth):
             and not self.settings.get("entering")
         ):
             text, number = mel_numbers.prepare(text)
+            if number is None:
+                number = mel_numbers.vowels(text)
         ids, hints = letters(text)
+        # Short requests retain the ordinary period clock, even when the
+        # caller has verified a following connective. The alternate reading
+        # only affects a narrow window of the final syllables.
+        if packet and outgoing and text.endswith(","):
+            ids, hints = letters(text[:-1] + ".")
         controls = self.controls(style)
         x, d = self.enc.run(
             None,
@@ -183,7 +192,11 @@ class StreamingSynth(Synth):
             if stop():
                 return None
             x, d = connect(text, controls, self.enc, x, d)
-            if links is not None:
+            if number is not None and number.open_syllable:
+                x = mel_numbers.encode(text, number, controls, self.enc, x)
+            if packet and outgoing:
+                x = mel_packet.connective(text, controls, self.enc, x)
+            elif links is not None and not packet:
                 x = mel_links.encode(text, controls, self.enc, x)
             x, d = internal(text, controls, self.enc, x, d)
             if diction is not None:
@@ -233,12 +246,14 @@ class StreamingSynth(Synth):
                     spoken_cue = clock is not spans
                     spans = clock
             original = spans
-            spans = release(plain, spans, self.settings["rate"], following=following)
+            spans = release(
+                plain, spans, self.settings["rate"], following=following and not packet
+            )
             if connected:
                 spans = shorten(plain, original, spans, self.settings["rate"])
                 if clusters is not None and clusters.source == mel_emphasis.SOURCE:
                     spans = initial_fricative(text, spans, self.settings["rate"])
-            if links is not None:
+            if links is not None and not packet:
                 original = spans
                 spans = mel_links.clock(text, spans, self.settings["rate"], links)
                 self._noise_order = mel_links.noise_order(original, spans)
@@ -274,6 +289,7 @@ class StreamingSynth(Synth):
                 entering=self.settings.get("entering", False),
                 connected=connected,
                 spoken_cue=spoken_cue,
+                edge_strength=(0.22 if outgoing else 0.10) if packet else 1.0,
             )
             automatic = self.settings.get("automatic")
             if self.settings.get("marked"):
@@ -290,7 +306,15 @@ class StreamingSynth(Synth):
                 cond, prior = mel_questions.adjust(
                     style, plain, hints, spans, cond, prior, dialogue
                 )
-            if links is not None:
+            if packet:
+                cond, prior = mel_packet.apply(
+                    dialogue,
+                    cond,
+                    prior,
+                    outgoing=outgoing,
+                    previous=self.settings.get("previous"),
+                )
+            elif links is not None:
                 cond, prior = mel_links.apply(
                     dialogue,
                     plain,

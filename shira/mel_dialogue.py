@@ -242,6 +242,7 @@ class Dialogue:
         entering=False,
         connected=False,
         spoken_cue=False,
+        edge_strength=1.0,
     ):
         q = self.estimate(cond)
         lift = pickup(q, spans) if spoken_cue else None
@@ -253,6 +254,8 @@ class Dialogue:
         gate = contour_gate(
             plain, spans, len(q), following=following, entering=entering
         )
+        if edge_strength != 1.0:
+            gate *= np.float32(edge_strength)
         if connected:
             gate *= np.float32(0.64 / 0.46)
         if np.any(gate):

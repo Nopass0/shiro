@@ -23,6 +23,7 @@ from bench.voice_clock import ROOT, digest
 from bench.voice_continuity import fbank, levels, mono, pitch_track, runs
 from bench.voice_links import paired, percentiles, save
 from bench.voice_noise import Judge
+from shira import mel_numbers
 from shira import mel_stream as ms
 from shira.affect import Affect
 from shira.language import clean
@@ -242,18 +243,18 @@ def generate(voice, tag, text, options):
     return pcm, capture
 
 
-def render(base, root, group, work):
+def render(base, root, group, work, *, cases=None):
     voice = DesktopVoice(base, threads=1)
     if voice.identity != SOURCE or not voice.clusters:
         raise ValueError("install cl15 and matching profiles")
     voice.fast_cpu = False
     list(voice.stream("Начинаем."))
-    data = prompts(group)
+    data = prompts(group) if cases is None else cases
     targets = {
         k: clean(voice.front.stress(s).replace("+", "")) for k, (s, _) in data.items()
     }
     checked = None
-    if group in ("grid", "transfer"):
+    if group in ("grid", "transfer") or cases is not None:
         checked = verified_count(
             [("", t) for t in targets.values()], root, root / "cl15/report.json"
         )
@@ -278,9 +279,9 @@ def render(base, root, group, work):
     )
 
 
-def assess(group, work, judge):
+def assess(group, work, judge, *, cases=None):
     raw = json.loads((work / "raw.json").read_text(encoding="utf-8"))
-    data = prompts(group)
+    data = prompts(group) if cases is None else cases
     if raw["source"] != SOURCE or any(
         set(data) != set(rows) for rows in raw["results"].values()
     ):
@@ -458,8 +459,11 @@ def main():
     p.add_argument("--work", type=Path, required=True)
     p.add_argument("--out", type=Path, default=Path("reports/voice_numbers.json"))
     args = p.parse_args()
-    for g in GROUPS:
-        render(args.base, args.source, g, args.work / g)
+    # Reproduce the first experiment on 1 and 5 independently from the
+    # later open-syllable experiment in bench.voice_units.
+    with patch.object(mel_numbers, "vowels", return_value=None):
+        for g in GROUPS:
+            render(args.base, args.source, g, args.work / g)
     judge = Judge()
     summary = {"source": SOURCE, "threads": 1, "block": 64}
     for g in GROUPS:

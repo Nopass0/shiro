@@ -93,11 +93,11 @@ class Noise:
 class Judge:
     """Same local T-One and CAM++ references and metrics as bench.nano."""
 
-    def __init__(self):
+    def __init__(self, asr=Path(".local/models")):
         from bench.voice_continuity import Timbre, reference_data, unit
         from shira.hearing import Listener
 
-        self.listener = Listener(Path(".local/models"), 1, with_events=False)
+        self.listener = Listener(asr, 1, with_events=False)
         self.camp = Timbre(Path("data/raw/camp.onnx"))
         ref, _ = reference_data(Path("data/raw/voice2/voice.zip"), ())
         vecs = np.stack([self.camp.representations(x) for x in ref])
