@@ -1,0 +1,193 @@
+{
+  "asr_sha256": "707e4a282d5036304a0b8603ad83945840c3075f53c49911ef88c19bcc5a7d52",
+  "session": {
+    "seed": 7413826,
+    "input": {
+      "wav": "review-04.wav",
+      "sha256": "ff2c1d9ba339279ae49ec69a6f140639bee42b575b46c755b1a92f51cd17ad00",
+      "text": "письмо восток проверь доход при разнице покажи черновик",
+      "voiced_segments": 1,
+      "partials": 13,
+      "pcm_duration_ms": 3915,
+      "startup_ms": 3691,
+      "sent_ms": 5313,
+      "skew_p95_ms": 5,
+      "skew_max_ms": 31,
+      "events_sound": 11,
+      "last_heard_ms": 4649,
+      "plan_ms": 4651,
+      "after_last_heard_ms": 2,
+      "after_pcm_ms": 480
+    },
+    "files": {
+      "source": "818e6992df976c4f3e044a8610dbe8888be6790c15b9833b65144441a4a999e2",
+      "input_attachment": "07880e6e9649c906f221f3f3aa3992f924d7589cbb1347137fe3c56520e844cf",
+      "result": [
+        "0087e480d42975b34a50805cdb2b8e3f6bb8d00002716e7a586b095a8ca68526",
+        "ae1f73ad9eff5ffa9e813abffccc84ba30cf3391a40c76c9a0faf331da7750b4",
+        "fb991a264fc9b06caf99a2fe617a7d11443f31f94ec74848bdcb7c662d6b410c"
+      ],
+      "summary": "23a99ca937e9b6ed2840a751bd3c276fa219fbeaad1ec49fc4ddaed43726dde4",
+      "cents": [
+        75100,
+        75050,
+        -50
+      ],
+      "other_cents_preserved": 500,
+      "recipients": 0
+    },
+    "session": {
+      "transport": "egui CPU",
+      "frames": 29,
+      "pixels_sha256": "5f7f8e6d363377d343b92d19a3045a33d99e69a9db7b0a988acf2f9d1e6d1250",
+      "selection_captures": 2,
+      "approvals": 21,
+      "state_ms": {
+        "before": 1,
+        "request": 11875,
+        "decision": 15003,
+        "book": 16568,
+        "preview": 18160,
+        "word": 20427,
+        "browser": 34843,
+        "guard": 37650,
+        "match": 40222,
+        "letter": 40431,
+        "saved": 42265,
+        "archived": 42794,
+        "restored": 43188
+      },
+      "duration_ms": 43188
+    },
+    "voice": [
+      {
+        "stage": "book",
+        "first_packet_ms": 373.75,
+        "first_callback_ms": 382.51,
+        "samples": 22528,
+        "callback_late_max_ms": 7.22,
+        "extra_ms_upper": 1.33,
+        "empty_callbacks": 0,
+        "hash": "55e6f85b1728634cb0934ba55415633db88809383730ab68b9ca77ab82d0916d"
+      },
+      {
+        "stage": "word",
+        "first_packet_ms": 498.48,
+        "first_callback_ms": 500.81,
+        "samples": 28672,
+        "callback_late_max_ms": 60.91,
+        "extra_ms_upper": 5.33,
+        "empty_callbacks": 0,
+        "hash": "92312f443a4e6b709eb7542a16c3682a4d379bb5ef71fdbf884a406813824dc5"
+      },
+      {
+        "stage": "checked",
+        "first_packet_ms": 256.01,
+        "first_callback_ms": 256.15,
+        "samples": 53248,
+        "callback_late_max_ms": 117.17,
+        "extra_ms_upper": 441.33,
+        "empty_callbacks": 43,
+        "hash": "58cb3518b416d52b0feda823e1085f0c6c1f3bb794f10811c94b08b2363d437f"
+      },
+      {
+        "stage": "difference",
+        "first_packet_ms": 188.46,
+        "first_callback_ms": 192.27,
+        "samples": 23296,
+        "callback_late_max_ms": 86.69,
+        "extra_ms_upper": 9.33,
+        "empty_callbacks": 0,
+        "hash": "b2bd798daba7a5796465453f183bbcc24136db7acfde1e388ba0b39583d6d82c"
+      },
+      {
+        "stage": "matched",
+        "first_packet_ms": 263.18,
+        "first_callback_ms": 263.25,
+        "samples": 26880,
+        "callback_late_max_ms": 63.83,
+        "extra_ms_upper": 0.0,
+        "empty_callbacks": 0,
+        "hash": "961bc97c4a0f061194fb2fd3739a942370841825e6005d7c4f42b8a065b06acd"
+      },
+      {
+        "stage": "saved",
+        "first_packet_ms": 367.45,
+        "first_callback_ms": 428.82,
+        "samples": 31744,
+        "callback_late_max_ms": 37.51,
+        "extra_ms_upper": 7.33,
+        "empty_callbacks": 0,
+        "hash": "ff41d8455928cf8d0bc1461b9abc0de21f13fdcaed71bde5b159821ae2d2abda"
+      }
+    ],
+    "screen": {
+      "version": "Chrome/156.0.8078.79",
+      "browser_attempts": 1,
+      "browser_sha256": "e57063c66d29c24865b463bdec3381219ef96cfef4bc120def0102a32f25b106",
+      "browser_repeat": 3,
+      "external": false,
+      "blocked_cent": 75051,
+      "accepted_cent": 75050
+    }
+  },
+  "speech": [
+    {
+      "stage": "book",
+      "phrase": "Книга готова.",
+      "heard": "книга готова",
+      "equal": true,
+      "first_rms_above_minus40_ms": 502.51
+    },
+    {
+      "stage": "word",
+      "phrase": "Отчёт сохранён.",
+      "heard": "отчет сохранен",
+      "equal": true,
+      "first_rms_above_minus40_ms": 670.81
+    },
+    {
+      "stage": "checked",
+      "phrase": "Я сверила суммы. Всё сходится.",
+      "heard": "я сверила суммы все сходится",
+      "equal": true,
+      "first_rms_above_minus40_ms": 316.15
+    },
+    {
+      "stage": "difference",
+      "phrase": "Есть разница.",
+      "heard": "есть разница",
+      "equal": true,
+      "first_rms_above_minus40_ms": 252.27
+    },
+    {
+      "stage": "matched",
+      "phrase": "Сумма совпала.",
+      "heard": "сумма совпала",
+      "equal": true,
+      "first_rms_above_minus40_ms": 333.25
+    },
+    {
+      "stage": "saved",
+      "phrase": "Черновик сохранён.",
+      "heard": "черновик сохранен",
+      "equal": true,
+      "first_rms_above_minus40_ms": 518.82
+    }
+  ],
+  "first_packet_ms": {
+    "min": 188.46,
+    "median": 315.315,
+    "max": 498.48
+  },
+  "first_callback_ms": {
+    "min": 192.27,
+    "median": 322.88,
+    "max": 500.81
+  },
+  "first_rms_above_minus40_ms": {
+    "min": 252.27,
+    "median": 417.88,
+    "max": 670.81
+  }
+}

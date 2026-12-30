@@ -157,7 +157,7 @@ fn office_bundle_runtime() {
     assert!(!scene.is_symlink() && !scene.join("route.json").exists());
     assert_eq!(
         fs::read(scene.join("fixture")).unwrap(),
-        b"shiro-office-bundle-01"
+        b"shiro-office-bundle-02"
     );
     let mut lab = Lab::new(scene);
     lab.size = [892, 832];

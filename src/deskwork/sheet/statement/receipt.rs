@@ -95,6 +95,9 @@ impl crate::deskwork::Deskwork {
             return;
         };
         let r = &mut report.statement.receipt;
+        if !r.current(t) {
+            self.sheet.spoken.invalidate();
+        }
         r.ensure_current_window(t);
         if r.visible && !self.sheet.training_only {
             if t != r.target.as_ref() {

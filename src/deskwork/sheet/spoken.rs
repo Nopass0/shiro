@@ -20,7 +20,7 @@ impl Cue {
             Self::Book => "Книга готова.",
             Self::Draft => "Черновик сохранён.",
             Self::Word => "Отчёт сохранён.",
-            Self::Browser => "Суммы в отчёте совпали.",
+            Self::Browser => "Я сверила суммы. Всё сходится.",
             Self::Amount => "Сумма совпала.",
             Self::Disagree => "Есть разница.",
             Self::Currency => "Уточни валюту.",
@@ -34,8 +34,18 @@ pub(super) struct Spoken {
     pub(super) enabled: bool,
     pub(super) next: Option<Cue>,
     playing: Option<u64>,
+    cancel: bool,
     #[cfg(test)]
     pub(super) started: Option<(u64, std::time::Instant, &'static str)>,
+}
+
+impl Spoken {
+    // F8 меняет основание для уже начатой реплики. Удаляем также
+    // ещё не отданное в синтез уведомление от старой сверки.
+    pub(super) fn invalidate(&mut self) {
+        self.next = None;
+        self.cancel = self.playing.is_some();
+    }
 }
 
 impl App {
@@ -57,7 +67,9 @@ impl App {
         let quiet = self.sheet_quiet();
         let field = &mut self.work.sheet;
         let cue = field.spoken.next.take();
-        let allow = visible
+        let cancelled = std::mem::take(&mut field.spoken.cancel);
+        let allow = !cancelled
+            && visible
             && self.page == Page::Deskwork
             && field.expanded
             && !field.training_only
@@ -65,7 +77,11 @@ impl App {
             && self.state.talk
             && !field.active()
             && !field.stop.stopped()
-            && !self.state.halt.stopped();
+            && !self.state.halt.stopped()
+            && field
+                .saved
+                .as_ref()
+                .is_none_or(|r| r.statement.current(self.state.target.as_ref()));
         if let Some(token) = field.spoken.playing {
             if token != self.state.token {
                 field.spoken.playing = None;
@@ -80,14 +96,6 @@ impl App {
         let Some(cue) = cue.filter(|_| allow && quiet && self.engine.is_some()) else {
             return;
         };
-        // За время анализа пользователь мог нажать F8 и выбрать другое окно.
-        if !field
-            .saved
-            .as_ref()
-            .is_none_or(|r| r.statement.current(self.state.target.as_ref()))
-        {
-            return;
-        }
         #[cfg(test)]
         let now = std::time::Instant::now();
         self.play(cue.phrase(), "", false);
@@ -105,6 +113,26 @@ impl App {
 mod tests {
     use super::*;
     use crate::pages::layout_tests::fixture;
+
+    #[test]
+    fn screen_change_retracts_old_announcement_but_never_the_new_turn() {
+        let (_, mut app) = fixture(Page::Deskwork);
+        app.work.sheet.expanded = true;
+        app.work.sheet.spoken.enabled = true;
+        app.state.talk = true;
+        for (token, still_playing) in [(17, false), (16, true)] {
+            app.state.emitting = true;
+            app.state.token = 17;
+            let s = &mut app.work.sheet.spoken;
+            s.playing = Some(token);
+            s.next = Some(Cue::Amount);
+            s.invalidate();
+            assert!(s.next.is_none());
+            app.sheet_feedback(true);
+            assert_eq!(app.state.emitting, still_playing);
+            assert!(!app.work.sheet.spoken.cancel);
+        }
+    }
 
     #[test]
     fn sheet_does_not_interrupt_and_drops_busy_cues() {

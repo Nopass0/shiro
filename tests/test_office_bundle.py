@@ -65,6 +65,18 @@ def stream(tmp_path):
     return {"events": events}
 
 
+def test_recorded_announcement_must_match_the_fixture_version(tmp_path):
+    route = stream(tmp_path)
+    with pytest.raises(ValueError):
+        b.speech(tmp_path, route, "sample", marker=b.PREVIOUS_MARK)
+    route["events"][3]["detail"]["text"] = "Суммы в отчёте совпали."
+    with pytest.raises(ValueError):
+        b.speech(tmp_path, route, "sample")
+    assert len(b.speech(tmp_path, route, "sample", marker=b.PREVIOUS_MARK)) == 6
+    with pytest.raises(ValueError):
+        b.speech(tmp_path, route, "sample", marker=b"other")
+
+
 @pytest.mark.parametrize("bad", ["pcm", "order", "voice", "command", "length", "time"])
 def test_speaker_validation_rejects_altered_outputs(tmp_path, bad):
     route = stream(tmp_path)

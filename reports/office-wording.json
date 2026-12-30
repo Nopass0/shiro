@@ -1,0 +1,1062 @@
+{
+  "voice": "44069a7bec1383d13f0e3549b41d104f5b9a0f48f3d1a4f0a5e70b922e5196a5",
+  "recognizers": [
+    "707e4a282d5036304a0b8603ad83945840c3075f53c49911ef88c19bcc5a7d52",
+    "b7e843dee0e656374e778171f9eaf0fbf2cc40c3226da45b903f81d5f17d4c59"
+  ],
+  "texts": [
+    "Суммы в отчёте совпали.",
+    "В отчёте суммы совпали.",
+    "Проверка сумм прошла.",
+    "Все суммы совпали.",
+    "Суммы совпали.",
+    "Я сверила суммы. Всё сходится.",
+    "Все суммы сошлись.",
+    "Суммы верны.",
+    "Суммы в отчёте верны.",
+    "В отчёте суммы верны."
+  ],
+  "dev": [
+    [
+      68174,
+      "neutral",
+      0.95
+    ],
+    [
+      55236,
+      "neutral",
+      1.0
+    ],
+    [
+      825848,
+      "neutral",
+      1.05
+    ]
+  ],
+  "test": [
+    [
+      40191,
+      "neutral",
+      0.96
+    ],
+    [
+      40192,
+      "playful",
+      0.96
+    ],
+    [
+      40193,
+      "serious",
+      0.96
+    ],
+    [
+      40194,
+      "calm",
+      0.96
+    ],
+    [
+      71282,
+      "neutral",
+      1.0
+    ],
+    [
+      71283,
+      "playful",
+      1.0
+    ],
+    [
+      71284,
+      "serious",
+      1.0
+    ],
+    [
+      71285,
+      "calm",
+      1.0
+    ],
+    [
+      94612,
+      "neutral",
+      1.04
+    ],
+    [
+      94613,
+      "playful",
+      1.04
+    ],
+    [
+      94614,
+      "serious",
+      1.04
+    ],
+    [
+      94615,
+      "calm",
+      1.04
+    ],
+    [
+      null,
+      "neutral",
+      1.0
+    ]
+  ],
+  "groups": [
+    {
+      "phase": "dev",
+      "index": 0,
+      "correct": [
+        0
+      ],
+      "rows": [
+        {
+          "duration_ms": 1803,
+          "sha256": "650d5c0dc0945396a14d688afb7c75d3b9351f572030648772cc1179364ba14d",
+          "onset_ms": 100,
+          "heard": [
+            "сума в отчете совпали"
+          ],
+          "equal": [
+            false
+          ]
+        },
+        {
+          "duration_ms": 1717,
+          "sha256": "4587c4b86d7a39416feb44055f82a68ecb3f67e82d5cc64bb27bb60c37119415",
+          "onset_ms": 90,
+          "heard": [
+            "сума в отчуте совпали"
+          ],
+          "equal": [
+            false
+          ]
+        },
+        {
+          "duration_ms": 1632,
+          "sha256": "0ca8d5e35ea949ae4aa8dd8e5dd0a5349a4ba9e154a9d5f83fd5b6ca681f85c9",
+          "onset_ms": 90,
+          "heard": [
+            "сумма в отсчете совпали"
+          ],
+          "equal": [
+            false
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "dev",
+      "index": 1,
+      "correct": [
+        3
+      ],
+      "rows": [
+        {
+          "duration_ms": 1749,
+          "sha256": "831fefab1ebfb20226e771f9206e1e51a84748ca99972c947f6d1189cb79f142",
+          "onset_ms": 60,
+          "heard": [
+            "в отчете суммы совпали"
+          ],
+          "equal": [
+            true
+          ]
+        },
+        {
+          "duration_ms": 1653,
+          "sha256": "c5b099246aa6a97c68f779701029e595d161c6685a3a4b6e604eee246aae861d",
+          "onset_ms": 60,
+          "heard": [
+            "в отчете суммы совпали"
+          ],
+          "equal": [
+            true
+          ]
+        },
+        {
+          "duration_ms": 1579,
+          "sha256": "23be40324cf62a6783d2f3396ef91e379ac600a93a0d5454a9017fe85b94802b",
+          "onset_ms": 60,
+          "heard": [
+            "в отчете суммы совпали"
+          ],
+          "equal": [
+            true
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "dev",
+      "index": 2,
+      "correct": [
+        1
+      ],
+      "rows": [
+        {
+          "duration_ms": 1611,
+          "sha256": "b36b138efccd809c43c8cfc305295d6b53d03b96f24159a31a6f1f93be4e6e88",
+          "onset_ms": 70,
+          "heard": [
+            "проверка сумма прошла"
+          ],
+          "equal": [
+            false
+          ]
+        },
+        {
+          "duration_ms": 1525,
+          "sha256": "08653f05d42a642719e4dedf57eaa495b1598704b8662f32606ec51f371fc5a3",
+          "onset_ms": 70,
+          "heard": [
+            "проверка суммы прошла"
+          ],
+          "equal": [
+            false
+          ]
+        },
+        {
+          "duration_ms": 1461,
+          "sha256": "813446ae92d2cd6fca38ce603b4115503090e7883d1e1a95254876cb2494d4af",
+          "onset_ms": 70,
+          "heard": [
+            "проверка сумм прошла"
+          ],
+          "equal": [
+            true
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "dev",
+      "index": 3,
+      "correct": [
+        0
+      ],
+      "rows": [
+        {
+          "duration_ms": 1419,
+          "sha256": "28fe8352a9c7f3e27fbdce1e8b2585972558b1319bc9a7951034c6d77eb98460",
+          "onset_ms": 80,
+          "heard": [
+            "все суммы совпания"
+          ],
+          "equal": [
+            false
+          ]
+        },
+        {
+          "duration_ms": 1344,
+          "sha256": "7e1789e77a7f8d59e302c67cf6d01ea2b7c275f4380f161a5fff3c0d144f5331",
+          "onset_ms": 70,
+          "heard": [
+            "вся сумма совпали"
+          ],
+          "equal": [
+            false
+          ]
+        },
+        {
+          "duration_ms": 1280,
+          "sha256": "16ab7fb74f0677658460ee3a4126128945871a28c844fc0ec45fc8a82f0ff2c6",
+          "onset_ms": 70,
+          "heard": [
+            "вся сумма совпали"
+          ],
+          "equal": [
+            false
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "dev",
+      "index": 4,
+      "correct": [
+        0
+      ],
+      "rows": [
+        {
+          "duration_ms": 1152,
+          "sha256": "dc12ad81be58297c99de6f73df84f5fcbc76419a34e568f50630b952890e8ee5",
+          "onset_ms": 80,
+          "heard": [
+            "сумма совпали"
+          ],
+          "equal": [
+            false
+          ]
+        },
+        {
+          "duration_ms": 1088,
+          "sha256": "99d706d353dbf84d09ffb4bf8780662e9045e9626377e54d030b945972b82651",
+          "onset_ms": 90,
+          "heard": [
+            "сумма совпали"
+          ],
+          "equal": [
+            false
+          ]
+        },
+        {
+          "duration_ms": 1035,
+          "sha256": "514f9aada6ced5d2ba54631b5e6c2994bc4a092da3c122e43e696c2a7a2643eb",
+          "onset_ms": 80,
+          "heard": [
+            "сумма совпали"
+          ],
+          "equal": [
+            false
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "dev",
+      "index": 5,
+      "correct": [
+        3
+      ],
+      "rows": [
+        {
+          "duration_ms": 2315,
+          "sha256": "f05a5e49744a377326efe1af2e04374ecef99e122d596a08d4217ea6cecf99f7",
+          "onset_ms": 60,
+          "heard": [
+            "я сверила суммы все сходится"
+          ],
+          "equal": [
+            true
+          ]
+        },
+        {
+          "duration_ms": 2197,
+          "sha256": "12831aac129c1cd908a2ee4f05b9984130424fd207de648d2189f3e2d94cedb7",
+          "onset_ms": 60,
+          "heard": [
+            "я сверила суммы все сходится"
+          ],
+          "equal": [
+            true
+          ]
+        },
+        {
+          "duration_ms": 2091,
+          "sha256": "6452baa396a45c0209de995289914b1809da9baae2d09fe86dbe4adf1ac23f06",
+          "onset_ms": 60,
+          "heard": [
+            "я сверила суммы все сходится"
+          ],
+          "equal": [
+            true
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "dev",
+      "index": 6,
+      "correct": [
+        0
+      ],
+      "rows": [
+        {
+          "duration_ms": 1461,
+          "sha256": "0012748abed3752d8121e775ec12ca2fdb2f9b86ac16f408f5a8218287cbdfe0",
+          "onset_ms": 80,
+          "heard": [
+            "вся сумма зашлесть"
+          ],
+          "equal": [
+            false
+          ]
+        },
+        {
+          "duration_ms": 1387,
+          "sha256": "76f6595c4d78f524d4a2ca0c8941f318ff21a25b5b7b0ded2c712bfc062a85a5",
+          "onset_ms": 80,
+          "heard": [
+            "вся суммы со шлисть"
+          ],
+          "equal": [
+            false
+          ]
+        },
+        {
+          "duration_ms": 1323,
+          "sha256": "d332bdb0eb29ffdae7c4bcb52f340bee99e80aaf428f989882bf116b1d9d6ef1",
+          "onset_ms": 70,
+          "heard": [
+            "вся сумма сошлись"
+          ],
+          "equal": [
+            false
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "dev",
+      "index": 7,
+      "correct": [
+        1
+      ],
+      "rows": [
+        {
+          "duration_ms": 907,
+          "sha256": "91c2bb9b9fff44c2aff979b8662d1432242fc01c0c07b4386f9830d51c224275",
+          "onset_ms": 100,
+          "heard": [
+            "суммо верны"
+          ],
+          "equal": [
+            false
+          ]
+        },
+        {
+          "duration_ms": 864,
+          "sha256": "072620eae0cdad5a7786978e02152414a923d047abd460a0f71df5baca7c1bca",
+          "onset_ms": 110,
+          "heard": [
+            "суммы верны"
+          ],
+          "equal": [
+            true
+          ]
+        },
+        {
+          "duration_ms": 821,
+          "sha256": "920a932d929f252a3fa01e8e657dc708e3682691cfcb1ab7e3f6654c58cd6b51",
+          "onset_ms": 90,
+          "heard": [
+            "суммой верны"
+          ],
+          "equal": [
+            false
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "dev",
+      "index": 8,
+      "correct": [
+        0
+      ],
+      "rows": [
+        {
+          "duration_ms": 1600,
+          "sha256": "d5f495d5287cf7cffd0a4f5167a67e4f43742dd81154f440a319b94d69186eb0",
+          "onset_ms": 100,
+          "heard": [
+            "сумма в отчете верны"
+          ],
+          "equal": [
+            false
+          ]
+        },
+        {
+          "duration_ms": 1515,
+          "sha256": "03c529cdeae8e986c873d19036e6aabf9bef33e599bc05c76ec4d1edcafdc320",
+          "onset_ms": 100,
+          "heard": [
+            "сумма в отчете верны"
+          ],
+          "equal": [
+            false
+          ]
+        },
+        {
+          "duration_ms": 1440,
+          "sha256": "59be19c27d5846e41e5dd4029f1d60b79374aae36228c1362ed4084f6f6acaaa",
+          "onset_ms": 90,
+          "heard": [
+            "сумма в отчете верны"
+          ],
+          "equal": [
+            false
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "dev",
+      "index": 9,
+      "correct": [
+        2
+      ],
+      "rows": [
+        {
+          "duration_ms": 1504,
+          "sha256": "8e9d1ab30cd541af9d7fd707a669e9e1ed7d466c26f46c3152ebfec7bb420c52",
+          "onset_ms": 70,
+          "heard": [
+            "в отчете суммы верны"
+          ],
+          "equal": [
+            true
+          ]
+        },
+        {
+          "duration_ms": 1429,
+          "sha256": "010737ee3738fa5901c06c8a433316dd7dbfe7623d0f87d06e4385785a4d3128",
+          "onset_ms": 60,
+          "heard": [
+            "в отчете суммы верны"
+          ],
+          "equal": [
+            true
+          ]
+        },
+        {
+          "duration_ms": 1365,
+          "sha256": "e9cb6d8e3c07645a2576ac011a635cb753b9113ea8147562e705ed9876831672",
+          "onset_ms": 60,
+          "heard": [
+            "в отчете сумму верны"
+          ],
+          "equal": [
+            false
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "test",
+      "index": 0,
+      "correct": [
+        0,
+        0
+      ],
+      "rows": [
+        {
+          "duration_ms": 1781,
+          "sha256": "8cbbe44320df87a69ecebca3bdb6f8f10f2cbb57a9f8260563833f119830dd56",
+          "onset_ms": 100,
+          "heard": [
+            "ну мы в отчете совпали",
+            "ну мы в отчете совпали"
+          ],
+          "equal": [
+            false,
+            false
+          ]
+        },
+        {
+          "duration_ms": 1781,
+          "sha256": "2a1025ca1454e5ee720cd243ba82698a9e183b943ae4048ba5d0db6f7ac2f941",
+          "onset_ms": 70,
+          "heard": [
+            "ну в отчете совпали",
+            "ну в отчете совпали"
+          ],
+          "equal": [
+            false,
+            false
+          ]
+        },
+        {
+          "duration_ms": 1867,
+          "sha256": "002c7bca9d21377a13263cee78ac81bdd13dbf78d8996af9fb69b22079bb0dae",
+          "onset_ms": 60,
+          "heard": [
+            "сумма в отсчете совпали",
+            "сумма в отчете совпали"
+          ],
+          "equal": [
+            false,
+            false
+          ]
+        },
+        {
+          "duration_ms": 1973,
+          "sha256": "e9ffe885544b2f15b7932d82b0130faf091b934addd36c6d5ee066174252438b",
+          "onset_ms": 60,
+          "heard": [
+            "сама в отчете совпание",
+            "сама в отчете совпание"
+          ],
+          "equal": [
+            false,
+            false
+          ]
+        },
+        {
+          "duration_ms": 1717,
+          "sha256": "e9b695948b20072cca94a1ba033ca4885b676d789ccef33a69a7aa96f0fe8335",
+          "onset_ms": 100,
+          "heard": [
+            "сума в отчете совпали",
+            "сума в отчете совпали"
+          ],
+          "equal": [
+            false,
+            false
+          ]
+        },
+        {
+          "duration_ms": 1707,
+          "sha256": "3de0e305c84f75fd151360683ab407929b0d3e4cea6379680fc33b973901d7b4",
+          "onset_ms": 70,
+          "heard": [
+            "ну в отчете совпали",
+            "ну в отчете совпали"
+          ],
+          "equal": [
+            false,
+            false
+          ]
+        },
+        {
+          "duration_ms": 1792,
+          "sha256": "01d10c71638e2221545cd3d850f83907f68d08344988f9aaed0fba9b237938a2",
+          "onset_ms": 60,
+          "heard": [
+            "сумма в отчете совпали",
+            "сумма в отчете совпали"
+          ],
+          "equal": [
+            false,
+            false
+          ]
+        },
+        {
+          "duration_ms": 1899,
+          "sha256": "0ccd5947b4c45f2bd95c9cb7cfbebf35e21fca1b3327050a53b32bfda6cc8954",
+          "onset_ms": 60,
+          "heard": [
+            "сумма в отсчете совпали",
+            "сумма в отсчете совпали"
+          ],
+          "equal": [
+            false,
+            false
+          ]
+        },
+        {
+          "duration_ms": 1643,
+          "sha256": "fce8b6fdacea980edffaa4224009dce1b064066c4e8f2eee33736007a76200f6",
+          "onset_ms": 100,
+          "heard": [
+            "сумма в отсчете совпали",
+            "сумма в отсчете совпали"
+          ],
+          "equal": [
+            false,
+            false
+          ]
+        },
+        {
+          "duration_ms": 1643,
+          "sha256": "8639d55d3d4d17f765e2a4e90b814b7dd03906e522da70949bd7e508203310ee",
+          "onset_ms": 70,
+          "heard": [
+            "сумма в отсчете совпали",
+            "сумма в отсчете совпали"
+          ],
+          "equal": [
+            false,
+            false
+          ]
+        },
+        {
+          "duration_ms": 1717,
+          "sha256": "05243322d8275e95ae271d6c9a37a10811d303098bcd6e9a4a908cc19e8097e7",
+          "onset_ms": 60,
+          "heard": [
+            "сумма в отсчете совпали",
+            "сумма в отсчете совпали"
+          ],
+          "equal": [
+            false,
+            false
+          ]
+        },
+        {
+          "duration_ms": 1824,
+          "sha256": "f1fbc68f2c5bcb4a2f53e23a9efb19dc7a8d084540d79384b261a6332431598e",
+          "onset_ms": 60,
+          "heard": [
+            "сумма в отчете совпали",
+            "сумма в отчете совпали"
+          ],
+          "equal": [
+            false,
+            false
+          ]
+        },
+        {
+          "duration_ms": 1717,
+          "sha256": "96b7c89f97a0c5860e6381de58dea4cb7f3da7460a4c6bab425d388cf47d0ddc",
+          "onset_ms": 90,
+          "heard": [
+            "сумма в отсчете совпали",
+            "сумма в отсчете совпали"
+          ],
+          "equal": [
+            false,
+            false
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "test",
+      "index": 1,
+      "correct": [
+        9,
+        9
+      ],
+      "rows": [
+        {
+          "duration_ms": 1728,
+          "sha256": "ef68bf7e8d8009b80f85f5f353f6b004f26ccab1710acfb085609fd6acf8533f",
+          "onset_ms": 60,
+          "heard": [
+            "в отчете суммы совпали",
+            "в отчете суммы совпали"
+          ],
+          "equal": [
+            true,
+            true
+          ]
+        },
+        {
+          "duration_ms": 1728,
+          "sha256": "e708c5558aa615bf31d543fa8d81773463f197874b796f0d5fe46a0f09f86d38",
+          "onset_ms": 70,
+          "heard": [
+            "в отчете суммы совпали",
+            "в отчете суммы совпали"
+          ],
+          "equal": [
+            true,
+            true
+          ]
+        },
+        {
+          "duration_ms": 1792,
+          "sha256": "01d68417a516df3b8ec5b4aad7bc79449a89ff6fefe4a54a8270f08333bdb57d",
+          "onset_ms": 60,
+          "heard": [
+            "в отчете суммы совпради",
+            "в отчете суммы совпради"
+          ],
+          "equal": [
+            false,
+            false
+          ]
+        },
+        {
+          "duration_ms": 1899,
+          "sha256": "6accc4beae2a1d9de560d435d99b6722517e88e67460ac77daa86822446792b0",
+          "onset_ms": 150,
+          "heard": [
+            "в отчете суммы совпали",
+            "в отчете суммы совпали"
+          ],
+          "equal": [
+            true,
+            true
+          ]
+        },
+        {
+          "duration_ms": 1653,
+          "sha256": "5e27f8a17dc46b1128e9dcb2a07ed106adfb996bf8b3fe4351e83254172e162e",
+          "onset_ms": 60,
+          "heard": [
+            "в отчете суммы совпали",
+            "в отчете суммы совпали"
+          ],
+          "equal": [
+            true,
+            true
+          ]
+        },
+        {
+          "duration_ms": 1664,
+          "sha256": "e27e925688c2e0316408563991df4dcb3f67d7e7f064fcd258240930b07a6b0d",
+          "onset_ms": 70,
+          "heard": [
+            "в отчете суммы совпали",
+            "в отчете суммы совпали"
+          ],
+          "equal": [
+            true,
+            true
+          ]
+        },
+        {
+          "duration_ms": 1728,
+          "sha256": "62b00c001195302f1ed99ee2e668b76d3b41e4fedc0fc8dd92943a621a54452f",
+          "onset_ms": 60,
+          "heard": [
+            "в отчете сумма совпали",
+            "в отчете сумма совпали"
+          ],
+          "equal": [
+            false,
+            false
+          ]
+        },
+        {
+          "duration_ms": 1813,
+          "sha256": "835bc9a1e73194034ab230096dbabc91339653c4837292627add74b2662aad86",
+          "onset_ms": 140,
+          "heard": [
+            "в отчете суммы совпали",
+            "в отчете суммы совпали"
+          ],
+          "equal": [
+            true,
+            true
+          ]
+        },
+        {
+          "duration_ms": 1589,
+          "sha256": "8fc1e48f6e5a64d3e7ac5253c65d9604b7e7a23bb919886e19b95282c73bb54d",
+          "onset_ms": 60,
+          "heard": [
+            "в отчете суммы совпали",
+            "в отчете суммы совпали"
+          ],
+          "equal": [
+            true,
+            true
+          ]
+        },
+        {
+          "duration_ms": 1589,
+          "sha256": "c5ccdf54025d151cceafa10592cee0ae9de82e4c0c436af749314db03703ecc2",
+          "onset_ms": 60,
+          "heard": [
+            "в отчете суммы совпали",
+            "в отчете суммы совпали"
+          ],
+          "equal": [
+            true,
+            true
+          ]
+        },
+        {
+          "duration_ms": 1653,
+          "sha256": "8a354614ce3c4e108dacd399cdd22a5eb80f141301f286999e40397ee1ccac9b",
+          "onset_ms": 60,
+          "heard": [
+            "в отчете сумно совпали",
+            "в отчете сумно совпали"
+          ],
+          "equal": [
+            false,
+            false
+          ]
+        },
+        {
+          "duration_ms": 1749,
+          "sha256": "05c0c596d962d9d35e95847c8ad28d01e8a5489442241a53d86d853861b713ee",
+          "onset_ms": 130,
+          "heard": [
+            "в отчете суммы совпали",
+            "в отчете суммы совпали"
+          ],
+          "equal": [
+            true,
+            true
+          ]
+        },
+        {
+          "duration_ms": 1653,
+          "sha256": "806223ea699881a6e6066087a7d56b32faefe64e8b0c3e194a671ec8255af7b5",
+          "onset_ms": 60,
+          "heard": [
+            "в отчуте суммы совпали",
+            "в отчуте суммы совпали"
+          ],
+          "equal": [
+            false,
+            false
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "test",
+      "index": 5,
+      "correct": [
+        12,
+        12
+      ],
+      "rows": [
+        {
+          "duration_ms": 2283,
+          "sha256": "da46e639ccf3d8a2ec7fe45c8c027edec52337d11622a9ceea2ec3d1c54e2f1c",
+          "onset_ms": 60,
+          "heard": [
+            "я сверила суммы все сходится",
+            "я сверила суммы все сходится"
+          ],
+          "equal": [
+            true,
+            true
+          ]
+        },
+        {
+          "duration_ms": 2283,
+          "sha256": "5ce9bb90722695148b037f7ca1082eb524c4995d4b005fe2eae96ab7e1f344dc",
+          "onset_ms": 60,
+          "heard": [
+            "я сверила суммы все сходится",
+            "я сверила суммы все сходится"
+          ],
+          "equal": [
+            true,
+            true
+          ]
+        },
+        {
+          "duration_ms": 2336,
+          "sha256": "ae4096cb4c285ba857677c3cf2d21cb2028dda44c84eb335c19d1bdc0b74615c",
+          "onset_ms": 50,
+          "heard": [
+            "я сверила суммы все сходится",
+            "я сверила суммы все сходится"
+          ],
+          "equal": [
+            true,
+            true
+          ]
+        },
+        {
+          "duration_ms": 2475,
+          "sha256": "89d7858e446b5dde1f2dda21f1bbdad8e7090ea6c38a388e8cd94e94fbbe2385",
+          "onset_ms": 50,
+          "heard": [
+            "я зверила суммы все сходится",
+            "я верила суммы все сходится"
+          ],
+          "equal": [
+            false,
+            false
+          ]
+        },
+        {
+          "duration_ms": 2197,
+          "sha256": "c2e46d5f995391a9986e88b78197f27f950b62925b3dc1fb72c60c5c6bcd4a4b",
+          "onset_ms": 60,
+          "heard": [
+            "я сверила суммы все сходится",
+            "я сверила суммы все сходится"
+          ],
+          "equal": [
+            true,
+            true
+          ]
+        },
+        {
+          "duration_ms": 2197,
+          "sha256": "a92bb202291c5c6dd47e7151bed40f0bdfe09666f2837667cffd4702e476f9f1",
+          "onset_ms": 60,
+          "heard": [
+            "я сверила суммы все сходится",
+            "я сверила суммы все сходится"
+          ],
+          "equal": [
+            true,
+            true
+          ]
+        },
+        {
+          "duration_ms": 2240,
+          "sha256": "a98897e17d97ef25a7ef2e13c498a5cd112b21f79f8d2dbca831bae58e41b408",
+          "onset_ms": 60,
+          "heard": [
+            "я сверила суммы все сходится",
+            "я сверила суммы все сходится"
+          ],
+          "equal": [
+            true,
+            true
+          ]
+        },
+        {
+          "duration_ms": 2400,
+          "sha256": "cd8e2e51932df8233816eedc5cf0bb7f0e1c859f0008aea6ac67d9a2ebfd184f",
+          "onset_ms": 50,
+          "heard": [
+            "я сверила суммы все сходится",
+            "я сверила суммы все сходится"
+          ],
+          "equal": [
+            true,
+            true
+          ]
+        },
+        {
+          "duration_ms": 2123,
+          "sha256": "719e5bbb3ceee3ac313b037519b69ab4fc71713b35d3e0b92f08e92efde83dcd",
+          "onset_ms": 60,
+          "heard": [
+            "я сверила суммы все сходится",
+            "я сверила суммы все сходится"
+          ],
+          "equal": [
+            true,
+            true
+          ]
+        },
+        {
+          "duration_ms": 2123,
+          "sha256": "2457e262793166e1b7fb80fcd1aa9f472c364a64f96f8d9c2f0c79e8e43ab8bd",
+          "onset_ms": 60,
+          "heard": [
+            "я сверила суммы все сходится",
+            "я сверила суммы все сходится"
+          ],
+          "equal": [
+            true,
+            true
+          ]
+        },
+        {
+          "duration_ms": 2155,
+          "sha256": "208230e500e21a9833543924a0c3d495249a84480d50a84934d989d95d0c6ea5",
+          "onset_ms": 60,
+          "heard": [
+            "я сверила суммы все сходится",
+            "я сверила суммы все сходится"
+          ],
+          "equal": [
+            true,
+            true
+          ]
+        },
+        {
+          "duration_ms": 2304,
+          "sha256": "36da6545b18eb4460a50afc49407876ce39a36ebe54e1da5fbb3dddcbb246f7c",
+          "onset_ms": 60,
+          "heard": [
+            "я сверила суммы все сходится",
+            "я сверила суммы все сходится"
+          ],
+          "equal": [
+            true,
+            true
+          ]
+        },
+        {
+          "duration_ms": 2197,
+          "sha256": "65e242aa2d99ef0ab29cdfa76a6af3a3583659d32d2135f440d7462f5a6917de",
+          "onset_ms": 60,
+          "heard": [
+            "я сверила суммы все сходится",
+            "я сверила суммы все сходится"
+          ],
+          "equal": [
+            true,
+            true
+          ]
+        }
+      ]
+    }
+  ]
+}

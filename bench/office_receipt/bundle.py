@@ -22,7 +22,8 @@ from shira.deskwork.office import read_book, read_document, workbook
 
 from .client import DRAFT, statement
 
-MARK = b"shiro-office-bundle-01"
+MARK = b"shiro-office-bundle-02"
+PREVIOUS_MARK = b"shiro-office-bundle-01"
 INBOX = "Восток.eml"
 WALL = "Проверить цифры в браузере"
 OUTPUT = (BOOK, NAME, DRAFT)
@@ -206,16 +207,20 @@ def audit(folder):
 PHRASES = {
     "book": "Книга готова.",
     "word": "Отчёт сохранён.",
-    "checked": "Суммы в отчёте совпали.",
+    "checked": "Я сверила суммы. Всё сходится.",
     "difference": "Есть разница.",
     "matched": "Сумма совпала.",
     "saved": "Черновик сохранён.",
 }
 
 
-def speech(folder, route, identity):
+def speech(folder, route, identity, *, marker=MARK):
     import numpy as np
 
+    require(marker in (MARK, PREVIOUS_MARK), "Неизвестная версия набора")
+    phrases = PHRASES
+    if marker == PREVIOUS_MARK:
+        phrases = {**PHRASES, "checked": "Суммы в отчёте совпали."}
     events = route["events"]
     (engine,) = [e["detail"] for e in events if e["kind"] == "voice"]
     require(
@@ -244,7 +249,7 @@ def speech(folder, route, identity):
         times = [f[0] for f in frames]
         require(
             digest(raw) == d["sha256"]
-            and d["text"] == PHRASES[stage]
+            and d["text"] == phrases[stage]
             and 1 <= len(frames) <= 12
             and times == sorted(times)
             and 0 < times[0] <= times[-1] <= 20000
@@ -601,7 +606,8 @@ def history(route, info, folder, heard):
 
 
 def verify(folder, seed):
-    require(read(folder / "fixture") == MARK, "Другая программа")
+    marker = read(folder / "fixture")
+    require(marker in (MARK, PREVIOUS_MARK), "Другая программа")
     ref = recording()
     heard = json.loads(read(folder / "heard.json"))
     transcript = delivery(heard, ref)
@@ -618,7 +624,7 @@ def verify(folder, seed):
         "input": transcript,
         "files": info,
         "session": history(route, info, folder, heard),
-        "voice": speech(folder, route, ref["identity"]),
+        "voice": speech(folder, route, ref["identity"], marker=marker),
         "screen": evidence(folder, seed, route, info),
     }
 
