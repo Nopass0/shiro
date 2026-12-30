@@ -237,6 +237,9 @@ def report(data, *, prompts=None, pairs=None):
                 "edge",
                 "body",
                 "steady",
+                "held",
+                "voice",
+                "joint",
             )
             if name in row
         ):
