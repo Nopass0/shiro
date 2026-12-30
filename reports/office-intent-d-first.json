@@ -1,0 +1,131 @@
+{
+  "commit": "6ae36130a30aae8188c8ae95f61dad2a014492bc",
+  "inputs": {
+    "src/deskwork/sheet/compare/intent.rs": "21aed799ee04887e3aa6e7586f15eeec888b8e3d7d3c1ee50ad6b1d059503006",
+    "src/deskwork/sheet/compare/word_order.rs": "f231453c660d9e143b3d7d8ca1e51117c06b165c387d3613ba8b88cd54818120",
+    "src/deskwork/sheet/compare/declension.rs": "6741e9e4730a8f62ef8ad135173c3055a64b3ca02f863810dbffc31767649446",
+    "src/deskwork/sheet/compare/inflect.rs": "36c170915a7f715cf416667a0f1dcbe6e3f651ae30769a8f1cef220fc82f8fb4",
+    "tests/deskwork/intent.rs": "35dfe4160c839db38bb262e03d9905033b917a3d0003177938c00f9b104a55af",
+    "bench/office_order_blind.py": "c1da151a614d8dd4e0c917e342129e581e55beab81ed4d317dabfb039fba7635",
+    "bench/office_intent_score.py": "252c0712b2ef5411beea03bd98b91317f93137ada0755f4e4e6e02b0e074b664",
+    "models/office-inflect.bin": "bf6de7322df7e8dd02595d62adb39ec710bad44e1a23a4ae3c555e88d2b8624c",
+    "models/office-endings.bin": "f22fd51dc9e923e5a6744a95e3f3540ddee222087d92a5fa6ea0de77ea3896f1",
+    "models/office-declension.bin": "b40ff2ff054418bfd66c595797a71fc57ba8a22c1277c408023d04442f67ad04",
+    "models/office-order.bin": "ad41df13564f3504b704678f621ebfad8fae7e5c2f5ac1c2532d8a92df51b054"
+  },
+  "binary": "7d0e4f654a332ab944a37a2ebbf5dc946193edbce6cc8d263acfe63563dc9020",
+  "mode": "full",
+  "expected_sha256": "4265a420eda8a24d2c0e87410b61b4ab80ab27b5f0d81ba73116729d2a7c9d1a",
+  "dataset_sha256_lf": "4265a420eda8a24d2c0e87410b61b4ab80ab27b5f0d81ba73116729d2a7c9d1a",
+  "cases": 20,
+  "positive": 15,
+  "matched": 3,
+  "needed_refusal": 5,
+  "refused_correctly": 5,
+  "wrong_choice": 0,
+  "abstained_on_positive": 12,
+  "median_us": 131.0,
+  "max_us": 4323,
+  "details": [
+    {
+      "id": 1,
+      "target": "12",
+      "answer": "-"
+    },
+    {
+      "id": 2,
+      "target": "21",
+      "answer": "-"
+    },
+    {
+      "id": 3,
+      "target": "21",
+      "answer": "-"
+    },
+    {
+      "id": 4,
+      "target": "12",
+      "answer": "-"
+    },
+    {
+      "id": 5,
+      "target": "22",
+      "answer": "22"
+    },
+    {
+      "id": 6,
+      "target": "22",
+      "answer": "-"
+    },
+    {
+      "id": 7,
+      "target": "21",
+      "answer": "-"
+    },
+    {
+      "id": 8,
+      "target": "12",
+      "answer": "-"
+    },
+    {
+      "id": 9,
+      "target": "21",
+      "answer": "-"
+    },
+    {
+      "id": 10,
+      "target": "12",
+      "answer": "-"
+    },
+    {
+      "id": 11,
+      "target": "21",
+      "answer": "-"
+    },
+    {
+      "id": 12,
+      "target": "11",
+      "answer": "-"
+    },
+    {
+      "id": 13,
+      "target": "12",
+      "answer": "12"
+    },
+    {
+      "id": 14,
+      "target": "12",
+      "answer": "-"
+    },
+    {
+      "id": 15,
+      "target": "21",
+      "answer": "21"
+    },
+    {
+      "id": 16,
+      "target": "-",
+      "answer": "-"
+    },
+    {
+      "id": 17,
+      "target": "-",
+      "answer": "-"
+    },
+    {
+      "id": 18,
+      "target": "-",
+      "answer": "-"
+    },
+    {
+      "id": 19,
+      "target": "-",
+      "answer": "-"
+    },
+    {
+      "id": 20,
+      "target": "-",
+      "answer": "-"
+    }
+  ]
+}
