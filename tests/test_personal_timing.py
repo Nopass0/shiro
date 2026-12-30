@@ -177,3 +177,33 @@ def test_selected_recipe_is_fixed_and_shared():
     assert d["shared"]["spec"] == CURRENT
     assert all(len(d[k]["candidates"]) == len(list(grid())) == 62 for k in ROLES)
     assert signature() == json.loads(FIXED.read_bytes())
+
+
+def test_reports_belong_to_frozen_controller_and_count_all_query_frames():
+    import hashlib
+    from pathlib import Path
+
+    from bench.personal_timing_report import SPLIT
+
+    held = json.loads(SPLIT.read_bytes())
+    runtime = json.loads(Path("reports/motion-personal-java.json").read_bytes())
+    assert (
+        held["protocol"]
+        == hashlib.sha256(FIXED.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+    )
+    assert (
+        runtime["source"]
+        == signature()["files"][
+            "integrations/motion/src/dev/shiro/motion/Controller.java"
+        ]
+    )
+    for policy in ROLES:
+        row = held[policy]
+        assert row["windows"] == 728 and row["records"] == 54 and row["spec"] == CURRENT
+        for group in row["groups"].values():
+            assert group["ticks"] == 728 * 160 and group["idle"][1] == 51152
+        results = runtime["results"][policy]
+        assert runtime["windows"] == 17 and runtime["predicted_each"] == 17 * 160
+        assert results["key_mismatches"] == 0 and results["max_offset_error"] < 1.0e-4
+        assert results["max_angle_gap_deg"] < 0.001
+        assert results["weights"] == signature()["files"][f"models/motion/{policy}.bin"]
