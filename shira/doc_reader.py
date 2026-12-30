@@ -68,6 +68,51 @@ def result(source, hit, path):
     return Finding(hit.begin, hit.end, path)
 
 
+# A second reader must not re-enable an answer that a later edit revokes.
+# Look only inside this record. Never turn an apparent correction into a
+# replacement answer, since a second date could be another event altogether.
+SCHEDULE = re.compile(
+    r"\b(?:когда|сколько|срок\w*|дат[ауые]|час\w*|начн\w*|врем\w*|числ[аоу])\b"
+)
+REVISED = re.compile(
+    r"\b(?:отмен\w*|аннулир\w*|отлож\w*|перен(?:ес|ос)\w*|сдвин\w*|"
+    r"после пересмотра|отзыва\w*|не будет|не состои\w*|уже не|не состо\w*|"
+    r"отозва\w*|недействител\w*|не актуаль\w*|неактуаль\w*|неверн\w*|"
+    r"измен(?:ен|ил)\w*|скорректир\w*|исправ(?:лен|ил)\w*|ошиб\w*|устар\w*|"
+    r"не назнач\w*|не определ\w*|не согласован\w*|неизвестн\w*|"
+    r"(?:нов\w*|друг\w*)\s+(?:время|дата|срок|число)|вместо|уточня\w*|замен\w*)\b"
+)
+EVENTS = re.compile(
+    r"\b(?:встреч|доклад|концерт|заняти|лекци|ужин|обед|собрани|трениров|звон|созвон|доставк|курьер|"
+    r"семинар|показ|матч|рейс|совещани|урок|инструктаж|планерк|экскурси|конференци|презентаци)"
+)
+STAMP = re.compile(r"\b(?:[01]?\d|2[0-3])[:.][0-5]\d\b")
+
+
+def current(query, context, region, finding):
+    """Abstain on a later reschedule. Offsets refer to the original text."""
+    if not finding or not region.start <= finding.begin < finding.end <= region.stop:
+        return None
+
+    def low(t):
+        return t.casefold().replace("ё", "е")
+
+    q = low(query)
+    if not (SCHEDULE.search(q) or STAMP.search(finding.quote(context))):
+        return finding
+    later = low(context[finding.end : region.stop])
+    if not REVISED.search(later):
+        return finding
+    # For an explicitly different event only, leave the first clock intact.
+    topic = set(EVENTS.findall(q))
+    for phrase in re.split(r"[.?!;\n]+", later):
+        if REVISED.search(phrase):
+            mentioned = set(EVENTS.findall(phrase))
+            if not (topic and mentioned and topic.isdisjoint(mentioned)):
+                return None
+    return finding
+
+
 class DocumentReader:
     """Use one shared semantic session. Load each optional model on first use."""
 
@@ -110,7 +155,7 @@ class DocumentReader:
 
         prior = self._primary(query, context, cancel, region, record, general)
         if prior is not None or cancel() or region.explicit:
-            return None if cancel() else prior
+            return None if cancel() else current(query, context, region, prior)
 
         # Never send named records to the less constrained notes model. A
         # second look is limited to short narratives in this same selection.
@@ -130,7 +175,11 @@ class DocumentReader:
             return None
 
         hit = self.notes.predict(query, context, general, cancel)
-        return None if cancel() else result(context, hit, "memo")
+        return (
+            None
+            if cancel()
+            else current(query, context, region, result(context, hit, "memo"))
+        )
 
     def _primary(self, query, context, cancel, region, record, general):
         if record:
