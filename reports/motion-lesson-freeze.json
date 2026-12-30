@@ -1,0 +1,31 @@
+{
+  "maps_sha256": "1a47b1fc7be86199eb0c149cfc7991b5c80abf3492dc0b9112aa3f3e1356aca0",
+  "files": {
+    "bench/prism/coast_report.py": "9cd8c0ba1dcab28854b129dee29d089d25fcd1d426eddad3a53d6ad9d79074ee",
+    "bench/prism/rehearsal.rs": "07c36140b8d9c4a400690ac5d3ffad519959111b305fd00232e1e6a571cac10d",
+    "bench/prism/steer.py": "1f60ccda92bf092a93c5b9128dd2494a5fe1c1c417bff62dfda180a259dc64b2",
+    "bench/prism/coast.rs": "144c073500ce96292017c34fb3620690546f38e2ebd6e283e501c596dd55969d",
+    "integrations/prism/src/body.rs": "680d4d09dae4165cb66799e0a4ec832a99b8bbbef28a1362c5acd7e17d577be8",
+    "integrations/prism/src/trial.rs": "13b086fb7ae5153a0c22d9e9533b36a3666224b2f9e57c1be17a16a31b03a6fc",
+    "integrations/prism/src/render.rs": "934c48e5729e7cfaae8ee0546094fa65dd714af493f20f18a2a3e4930db801ea",
+    "integrations/prism/src/control.rs": "65e751057b003c8c8e59d752134e8a25d099b7653adb8599aa4f68989683c81e",
+    "integrations/prism/src/steer.rs": "60bfc0e3b19bbb0bbcf32e34ad115b2933a64a500147fdf40a5b7cb500f093c9",
+    "integrations/prism/src/coast.rs": "a29b6c58c12cb1f453885b68c6868f237aea79890e01d9bd79161f4562df855f",
+    "integrations/course/src/brain.rs": "d25386979a1ff26539a394505527c5ed16662f172b94199171558ea8466851f6",
+    "integrations/course/src/world.rs": "176a95b7d5fc9730bbc4621477cf373118361dd0f76496a2934a2b48d95ea205",
+    "models/motion/course.bin": "44c212dd12b7c38d6f662c4ac871bdedea135cb57762591d76cc385b857f0f26",
+    "models/motion/stride.bin": "e7a35547bf911dc3b7829c1d223a0cbfe6a9c7f5e71d614f86cd34678b04ab22",
+    "models/motion/prism.bin": "9611c5b4db8e6a1f9a9828bb7d9589f9190fe4b0f3bc5002e7fc94afce6f1f72",
+    "models/motion/coast.bin": "aa9275affbb38a50e1189164607d9f3ecf025d95d16ecd7d4c6f5a7a4d83a947",
+    "reports/motion-coast-training.json": "03f950d4e17c24130309b2f6edb0a7b450a6f7ac85b08917a8e651e161557a50",
+    "shira/optim.py": "8911b9edd5f586aad6017bbbc7a600fd376e86fc17eb57f48c4f7a16a8095393",
+    "bench/prism/lesson.rs": "aaacdb87a2353359b9156390ba4753b7b9d3e53dd2a7dce72467122d06e586eb",
+    "bench/prism/lesson_fit.py": "fec927d0643eaecb3a4e847e30faeb91b4f0a428949c566a176329b5166d68b4",
+    "bench/prism/retry.rs": "3669e38d73e49c123f21847596f43c422f685a53c67c856b81f2570063164e86",
+    "bench/prism/retry_report.py": "53245b85370f79f063ce074b211785a49ff50387de90ca3fa9e042f7449b1ed3",
+    "integrations/prism/src/lesson.rs": "d9ab9cc6500135b0347356c849193e9ae71414743757043508cf9db21a131b18",
+    "integrations/prism/src/tutor.rs": "89dfbd750718867f0540abc49645f6d02a7e494d15c961c17b164430ed8d3973",
+    "models/motion/lesson.bin": "9032e8d5f0310e460332750ca0ad2c8fd445d6771c499224288d64dcaf45f98b",
+    "reports/motion-lesson-training.json": "91ab7e1f6098fb2f72e58c7a6b24ad138ff65b817b2f3f73d5b8824a1ad0aed2"
+  }
+}
