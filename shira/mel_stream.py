@@ -7,7 +7,7 @@ import operator
 
 import numpy as np
 
-from . import mel_emphasis, mel_links, mel_numbers, mel_packet, mel_questions
+from . import mel_coda, mel_emphasis, mel_links, mel_numbers, mel_packet, mel_questions
 from .articulation import lead, margins
 from .mel import Synth, durations, letters, segment, stretch
 from .mel_dialogue import mix_pause, release
@@ -153,6 +153,15 @@ class StreamingSynth(Synth):
             text = lead(text)
         if diction is not None:
             text = spelling(text)
+        coda = None
+        if (
+            clusters is not None
+            and clusters.source == mel_emphasis.SOURCE
+            and not self.settings.get("marked")
+            and (links is None or packet)
+            and (not self.settings.get("following") or packet)
+        ):
+            coda = mel_coda.locate(text, outgoing=packet and outgoing)
         number = None
         if (
             clusters is not None
@@ -192,6 +201,8 @@ class StreamingSynth(Synth):
             if stop():
                 return None
             x, d = connect(text, controls, self.enc, x, d)
+            if coda is not None:
+                x = mel_coda.encode(text, coda, controls, self.enc, x)
             if number is not None and number.open_syllable:
                 x = mel_numbers.encode(text, number, controls, self.enc, x)
             if packet and outgoing:
@@ -237,6 +248,8 @@ class StreamingSynth(Synth):
                         spans = word_release.timing(text, spans, self.settings["rate"])
                     if clusters is not None:
                         spans = clusters.timing(text, spans, self.settings["rate"])
+                        if coda is not None:
+                            spans = mel_coda.timing(spans, coda, self.settings["rate"])
                 if (
                     self.settings.get("fluent", False)
                     and reactions is not None
