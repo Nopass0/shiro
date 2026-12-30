@@ -1,0 +1,123 @@
+{
+  "run": 52774174841,
+  "job": 163346326257,
+  "sha": "b8b75968fadf2cc6121fa3616e4a3d86806db152",
+  "artifact": 18250117858,
+  "scope": "Учебные данные, Windows Server 2025, одно новое число генератора, подтверждения задаёт тест. Повторное открытие исходного EML в Ши́ро.",
+  "windows": {
+    "seed": 2088955,
+    "files": {
+      "selected": [
+        2,
+        3
+      ],
+      "rows": 9,
+      "totals": [
+        [
+          "Аренда, ₽",
+          "875,84",
+          "876,35",
+          "0,51"
+        ],
+        [
+          "Услуги, ₽",
+          "691,26",
+          "690,94",
+          "−0,32"
+        ]
+      ],
+      "source": "7003e23b179b1bd6ecd856c6ca439031d90a42f7d1a1f66585c1baaf2e11a899",
+      "workbook": "62e05fcde888631c43b0cc6bb2f82fac27b78a8ed0281e7c47ec5cc78980479b",
+      "summary": "55b079ca4803babe0e1ce695a2ba92b5fa24195f65a016011dbf048aa359ada8",
+      "document": "347af0128f9306b7c819e612cdeb3dd028be3bfc3344b83b25fd5ddfafce90d0",
+      "message": "af5b3240ef8120826d46e545d735da6e6d40d433a19ffc4673842921232704e0",
+      "recipients": 0
+    },
+    "ms": 18324,
+    "transport": "Win32 WM_PRINTCLIENT",
+    "frames": 26,
+    "clicks": 19,
+    "ocr": 2,
+    "browser": [
+      {
+        "different": 0,
+        "matched": 6,
+        "takes": 1,
+        "unclear": 0
+      },
+      {
+        "version": "Edg/159.0.4402.55"
+      }
+    ],
+    "reopened": true,
+    "tamper_blocked": true
+  },
+  "intervals_ms": {
+    "list": 238,
+    "initial_csv_parse": 521,
+    "parse_scan_select": 1841,
+    "save_book": 505,
+    "word_preview": 506,
+    "save_document": 513,
+    "read_edge_numbers": 4283,
+    "view_in_edge": 2989,
+    "save_eml": 246,
+    "paired_review": 510,
+    "archive": 243,
+    "restore": 246,
+    "reopen_eml": 502,
+    "refuse_replacement": 504
+  },
+  "definition": "От тестового нажатия или передачи файла до отметки о следующем кадре клиента, включая подготовку кадра.",
+  "external_linux": {
+    "input": "af5b3240ef8120826d46e545d735da6e6d40d433a19ffc4673842921232704e0",
+    "versions": {
+      "python-docx": "1.2.0",
+      "openpyxl": "3.1.5",
+      "pypdfium2": "5.13.0"
+    },
+    "office": {
+      "ProductName": "LibreOfficeDev",
+      "ProductVersion": "26.8",
+      "ProductExtension": ".0.0.alpha0",
+      "BuildId": "2c87e51eeaa2b413ff4ae097b2705eea1995d8e5"
+    },
+    "n": 9,
+    "values": [
+      [
+        "Аренда, ₽",
+        "875,84",
+        "876,35",
+        "0,51"
+      ],
+      [
+        "Услуги, ₽",
+        "691,26",
+        "690,94",
+        "−0,32"
+      ]
+    ],
+    "summary": "55b079ca4803babe0e1ce695a2ba92b5fa24195f65a016011dbf048aa359ada8",
+    "report": "347af0128f9306b7c819e612cdeb3dd028be3bfc3344b83b25fd5ddfafce90d0",
+    "calc_frame": "b186ca24079e4ac6562d017c981fb2007fbf43336c0db2909b790767b29e1fcb",
+    "writer_frame": "569ecbf7c9cb6a7ec884857a5b5db9329f292380949498d133e05d06065fd686",
+    "csv_matches": {
+      "writer_text": 6,
+      "openpyxl": 6,
+      "docx": 6,
+      "calc_saved": 6
+    }
+  },
+  "comparison": "На Linux Writer через печать PDF. Calc через LibreOfficeKit и повторное открытие полученной XLSX в openpyxl. Обычная командная конвертация Calc в этом окружении не завершилась из-за роста памяти.",
+  "recording": {
+    "note": "Прогон Windows с паузами, сравнение вложений после прогона, затем отдельный закадровый синтез cl15.",
+    "fps": 15,
+    "frame_count": 793,
+    "width": 1600,
+    "height": 900,
+    "sha256": {
+      "536-office-outbox.mp4": "9f03224c814fe41310fc93fc237226490c4d21c9ca3902565e10eaf2c88a2ce5",
+      "536-office-outbox.zip": "8091858633d304c6489c8667559e97acd90f8b359cd5e22390dc63a90b3bf7f0"
+    }
+  }
+}
