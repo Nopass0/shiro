@@ -46,6 +46,7 @@ class Audio:
         self.race = 0
         self.support = False
         self.document = False
+        self.row = False
         self.pause = ChatPause()
         self.pause_lock = threading.RLock()
         self.front = None
@@ -122,6 +123,7 @@ class Audio:
                     if serial != self.race:
                         self.pause.clear()
                     self.race = serial
+                    self.row = False
         elif op == "support":
             if self.listen_id and obj.get("generation") == self.listen_id:
                 with self.pause_lock:
@@ -130,11 +132,13 @@ class Audio:
                         self.pause.clear()
                     self.support = obj.get("chat") is True
                     self.document = doc
+                    self.row = obj.get("row") is True and not (self.support or self.race)
         elif op == "setup":
             with self.pause_lock:
                 self.pause.clear()
                 self.support = obj.get("chat") is True
                 self.document = False
+                self.row = False
                 self.race = 0
                 self.listen_id = int(obj.get("generation", 0))
                 if self.front is not None:
@@ -222,6 +226,7 @@ class Audio:
         self.drain(self.scene)
         with self.pause_lock:
             self.pause.clear()
+            self.row = False
             if self.front:
                 self.front.cancel()
                 self.min_id = self.front.serial
@@ -233,6 +238,9 @@ class Audio:
                 item = (item[0], item[1], self.race)
             elif self.support:
                 item = (item[0], item[1], "document" if getattr(self,"document", False) else "chat")
+            elif getattr(self, "row", False):
+                item = (item[0], item[1], "row")
+            self.row = False
         try:
             self.asr.put_nowait(item)
         except queue.Full:

@@ -89,3 +89,50 @@ def fresh(seed, speaker):
             "scale": (1.05, 0.89, 1.0, 1.08)[(i + (j // 2)) % 4],
             "seed": rng.randrange(200000, 999999),
         }
+
+
+FOILS = ("cl15", "denis", "natasha", "dmitri")
+
+
+def neighbors(seed, speaker):
+    """Контроль близких терминов после первого независимого прогона."""
+    rng = Random(seed + FOILS.index(speaker) * 821)
+    labels = [
+        "цена",
+        "сцена",
+        "цены",
+        "цену",
+        "стена",
+        "сена",
+        "долг",
+        "долги",
+        "оплата",
+        "оплаты",
+        "сумма",
+        "сумки",
+        "скидка",
+        "скидки",
+        "итого",
+        "итоги",
+    ]
+    for i in range(32):
+        label = labels[i // 2]
+        n = "".join(rng.choices("0123456789", k=rng.randint(4, 7)))
+        if i % 2 == 0:
+            n = "0" + n[1:]
+        question = rng.choice(("номер", "заявка", "строка"))
+        field = rng.choice(("столбец", "колонка"))
+        digits = rng.choice((" ", ", ")).join(NUMS[int(x)] for x in n)
+        a, b = question + " " + digits, field + " " + label
+        text = (f"{b}, {a}" if i % 2 else f"{a}, {b}").capitalize() + "."
+        if speaker == "cl15":
+            text = text.replace("ноль", "н+оль").replace("итого", "ит+ого")
+        yield {
+            "id": i,
+            "speaker": speaker,
+            "text": text,
+            "target": [n, label.capitalize()] if label.capitalize() in FIELDS else None,
+            "mode": MODES[i % 4],
+            "scale": rng.choice((0.96, 1.06, 1.0)),
+            "seed": rng.randrange(200000, 999999),
+        }

@@ -1125,6 +1125,7 @@ impl App {
                     id,
                     self.sound.generation.load(Acquire),
                     body,
+                    &event["row_vote"],
                     self.page == Page::Deskwork && self.state.mic && self.state.input_ready,
                 ) {
                     self.drop_spoken();

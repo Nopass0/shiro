@@ -39,6 +39,21 @@ COLUMNS = (
     "скидка",
     "налог",
 )
+# Отдельный контроль созвучных слов этого заголовка только блокирует
+# попытку. Клиент не допускает их в поле.
+DISTRACTORS = (
+    "сцена",
+    "стена",
+    "сена",
+    "цены",
+    "цену",
+    "сцены",
+    "уценка",
+    "оплаты",
+    "оплате",
+    "оплату",
+    "оплатить",
+)
 SLOTS = 11
 NEVER = -1e20
 
@@ -75,7 +90,8 @@ def compressed(arcs):
 class Graph:
     """Один путь охватывает обе части запроса. Пути другой длины тоже участвуют."""
 
-    def __init__(self):
+    def __init__(self, contrast=False):
+        self.columns = COLUMNS + DISTRACTORS if contrast else COLUMNS
         self.tags = {}
         self.tokens = [BLANK]
         self.previous = [[0]]
@@ -99,7 +115,7 @@ class Graph:
             return [k for i, s in enumerate(names) for k in word(prev, s, slot, i)]
 
         def column(prev, space=True):
-            return choose(choose(prev, LABELS, -1, space), COLUMNS, 0)
+            return choose(choose(prev, LABELS, -1, space), self.columns, 0)
 
         def digits(prev, space=True):
             before = choose(prev, KEYS, -2, space)
@@ -163,7 +179,7 @@ class Graph:
         raw_code = "".join(str(i) for k, i in tags if k > 0)
         target = dict(tags)
         words = [
-            (DIGITS if k > 0 else {0: COLUMNS, -1: LABELS, -2: KEYS}[k])[idx]
+            (DIGITS if k > 0 else {0: self.columns, -1: LABELS, -2: KEYS}[k])[idx]
             for k, idx in tags
         ]
         y_next = np.full(m, NEVER, dtype=np.float32)
@@ -194,7 +210,7 @@ class Graph:
             margin = min(margin, best - float(short))
         return {
             "code": raw_code,
-            "label": COLUMNS[target[0]],
+            "label": self.columns[target[0]],
             "words": " ".join(words),
             "gap": round(margin, 3),
             "title_gap": round(field_gap, 3),
@@ -202,9 +218,9 @@ class Graph:
         }
 
 
-@lru_cache(maxsize=1)
-def graph():
-    return Graph()
+@lru_cache(maxsize=2)
+def graph(contrast=False):
+    return Graph(contrast)
 
 
 def eligible(heard):
@@ -280,10 +296,46 @@ def suggest(heard, scores):
         return None
     # Сопоставляем подпись ровно с той же CTC-трассой, не со словом
     # из предыдущей реплики, другого канала или другого участка речи.
+    return agreement(heard, path) if greedy(scores) == heard else None
+
+
+def greedy(scores):
     indices = scores.argmax(axis=1)
-    greedy = "".join(
+    return "".join(
         ALPHABET[k]
         for t, k in enumerate(indices)
         if k != BLANK and (not t or indices[t - 1] != k)
     ).strip()
-    return agreement(heard, path) if greedy == heard else None
+
+
+def private_vote(heard, scores):
+    """Только одна активная диктовка. Возврат False означает переспрос,
+    None — исходный разбор, строка — отдельное предложение, не команда."""
+    if not isinstance(heard, str) or not 8 <= len(heard) <= 150:
+        return False
+    if not any(t in heard.split() for t in (*KEYS, *LABELS)):
+        return False
+    review = eligible(heard)
+    # Исходную фразу тоже проверяем. Декодер может съесть один из
+    # повторных нулей или передать «сцена» как «цена».
+    need_contrast = bool({"цена", "оплата"}.intersection(heard.split()))
+    path = graph(need_contrast).read(scores)
+    if (
+        not path
+        or path["label"] not in COLUMNS
+        or not 4 <= len(path["code"]) <= 9
+        or path["gap"] < 7
+        or path["title_gap"] < 4
+        or path["loss"] > 5.5
+        or greedy(scores) != heard
+    ):
+        return False
+    if review:
+        if path["words"] != review:
+            return False
+        if not need_contrast:
+            return agreement(heard, path) or False
+        return suggest(heard, scores) or False
+    if path["words"] != heard.replace("и того", "итого").replace("нуль", "ноль"):
+        return False
+    return None

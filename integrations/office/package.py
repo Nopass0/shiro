@@ -13,6 +13,7 @@ REQUIRED = (
     "shira/office_focus.py",
     "shira/office_scan.py",
     "shira/office_request.py",
+    "shira/row_speech.py",
     "shira/office_unbound.py",
     "shira/printnet.py",
     "shira/quick_ocr.py",

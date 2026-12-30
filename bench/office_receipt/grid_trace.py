@@ -14,7 +14,7 @@ import numpy as np
 from bench.office_mail_verify import check
 from bench.office_repair_data import Listener, chunks, synthesizer
 
-from .grid_challenge import VOICES, fresh
+from .grid_challenge import VOICES, fresh, neighbors
 from .grid_speech import SPEAKERS, templates
 
 
@@ -70,7 +70,9 @@ def main():
     p.add_argument("--asr", type=Path, required=True)
     p.add_argument("--piper", type=Path, required=True)
     p.add_argument("--speaker", choices=VOICES, required=True)
-    p.add_argument("--fresh", action="store_true")
+    suite = p.add_mutually_exclusive_group()
+    suite.add_argument("--fresh", action="store_true")
+    suite.add_argument("--neighbors", action="store_true")
     args = p.parse_args()
     who = args.speaker
     dest = args.folder / f"{who}.npz"
@@ -87,7 +89,8 @@ def main():
             return emotionless(spec["text"], spec["scale"])
 
     ear = Trace(args.asr, threads=1, with_events=False)
-    items = fresh(args.seed, who) if args.fresh else templates(args.seed, who)
+    cases = neighbors if args.neighbors else fresh if args.fresh else templates
+    items = cases(args.seed, who)
     collect(args.asr, dest, draw, ear, items)
 
 

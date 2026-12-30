@@ -443,11 +443,15 @@ impl Deskwork {
     pub(crate) fn private_folder_turn(&self, turn: u64, generation: u64) -> bool {
         self.folder_turn == Some((turn, generation))
     }
+    pub(crate) fn row_armed(&self) -> bool {
+        self.sheet.row_armed()
+    }
     pub(crate) fn finish_folder_input(
         &mut self,
         turn: u64,
         generation: u64,
         body: &str,
+        row_vote: &serde_json::Value,
         on_page: bool,
     ) -> bool {
         if !self.private_folder_turn(turn, generation) {
@@ -455,7 +459,7 @@ impl Deskwork {
         }
         self.folder_turn = None;
         if on_page && self.picker.is_none() && self.pending.is_none() {
-            self.sheet.finish_title(turn, generation, body);
+            self.sheet.finish_title(turn, generation, body, row_vote);
         } else {
             self.sheet.disarm_title();
         }

@@ -90,8 +90,14 @@ impl Sheet {
         true
     }
 
-    pub(in crate::deskwork) fn finish_title(&mut self, turn: u64, generation: u64, body: &str) {
-        if self.finish_row(turn, generation, body) {
+    pub(in crate::deskwork) fn finish_title(
+        &mut self,
+        turn: u64,
+        generation: u64,
+        body: &str,
+        row_vote: &serde_json::Value,
+    ) {
+        if self.finish_row(turn, generation, body, row_vote) {
             self.folder.dictation.cancel();
             return;
         }

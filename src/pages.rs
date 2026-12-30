@@ -1080,6 +1080,7 @@ impl App {
         self.send_work(msg);
     }
     pub fn work_page(&mut self, ui: &mut Ui) {
+        let was_armed = self.work.row_armed();
         self.work
             .receipt_inputs(self.state.target.as_ref(), self.camera.idle_for_window());
         let audio = (self.state.mic && self.state.input_ready && self.local_ready())
@@ -1088,6 +1089,10 @@ impl App {
         self.work
             .folder_audio(audio, self.state.closed_turn >= self.state.listening_turn);
         let packet = self.work.ui(ui, self.local_ready());
+        let armed = self.work.row_armed();
+        if was_armed != armed && self.engine.is_some() && audio.is_some() {
+            self.send_audio(json!({"cmd":"support","generation":audio,"chat":false,"row":armed}));
+        }
         self.send_work(packet);
     }
 }

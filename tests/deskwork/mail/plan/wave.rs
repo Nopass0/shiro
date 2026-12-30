@@ -239,6 +239,11 @@ pub(super) fn listen(
         });
         lab.view("armed");
         assert!(lab.app.work.sheet.awaiting_title());
+        // В этом сценарии отдельный Worker воспроизводит запись вместо
+        // микрофона. Передаём ему тот же режим, что в App::work_page.
+        if index >= 12 {
+            assert!(worker.send(json!({"cmd":"support","generation":GEN,"chat":false,"row":true})));
+        }
     }
     let mut feeder = Stream {
         worker,

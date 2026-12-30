@@ -18,12 +18,27 @@ from pathlib import Path
 import numpy as np
 
 from bench.office_mail_verify import check
+from shira.row_speech import (
+    COLUMNS,
+    DIGITS,
+    KEYS,
+    LABELS,
+    edits,
+    eligible,
+    graph,
+    private_vote,
+    suggest,
+)
 
-from .grid_challenge import VOICES, fresh
-from .grid_fst import COLUMNS, DIGITS, KEYS, LABELS, edits, eligible, graph, suggest
+from .grid_challenge import VOICES, fresh, neighbors
 from .grid_speech import SPEAKERS, templates
 
-METHODS = ("strict", "edit", "one_edit", "ctc", "agreement")
+METHODS = ("strict", "edit", "one_edit", "ctc", "agreement", "client")
+
+
+def cases(args, who):
+    draw = neighbors if args.neighbors else fresh if args.fresh else templates
+    return draw(args.seed, who)
 
 
 def nearest(raw):
@@ -41,7 +56,7 @@ def nearest(raw):
 
 def propose(heard, scores):
     before = time.process_time_ns()
-    guarded = suggest(heard, scores)
+    verdict = private_vote(heard, scores)
     spent = (time.process_time_ns() - before) / 1e6
     if scores is None:
         candidate = None
@@ -53,7 +68,8 @@ def propose(heard, scores):
             "edit": nearest(heard),
             "one_edit": eligible(heard) or heard,
             "ctc": candidate["words"] if candidate else heard,
-            "agreement": guarded or heard,
+            "agreement": suggest(heard, scores) or heard,
+            "client": True if verdict is None else verdict,
         },
         round(spent, 4),
     )
@@ -94,7 +110,7 @@ def prepare(args):
             if args.previous:
                 check(not args.fresh, "Ранний прогон относится к набору настройки")
                 compare_previous(args.previous, speaker, lines)
-            expected = (fresh if args.fresh else templates)(args.seed, speaker)
+            expected = cases(args, speaker)
             for spec, line in zip(expected, lines, strict=True):
                 check(all(line[k] == v for k, v in spec.items()), "Фраза изменилась")
                 check(
@@ -176,14 +192,22 @@ def results(rows, methods):
         ),
         "Изменён уже разобранный ответ",
     )
-    clocks = [x["cpu_ms"] for x in rows if eligible(x["heard"]) and x["frames"]]
+    clocks = [
+        x["cpu_ms"]
+        for x in rows
+        if (
+            x["frames"]
+            and 8 <= len(x["heard"]) <= 150
+            and set(x["heard"].split()).intersection((*KEYS, *LABELS))
+        )
+    ]
     return {
         "metrics": by,
         "additional": len(new),
         "wrong_additional": errors,
         "enough_frames": sum(1 for x in rows if x["frames"]),
         "ctc_requested": len(clocks),
-        "agreement_cpu_ms": stats([x["cpu_ms"] for x in rows]),
+        "client_cpu_ms": stats([x["cpu_ms"] for x in rows]),
         "requested_cpu_ms": stats(clocks),
     }
 
@@ -200,9 +224,7 @@ def report(args):
             for r in read_json(args.previous / "decisions.json")
         }
         methods.append("strict_full")
-    wanted = [
-        s for v in speakers for s in (fresh if args.fresh else templates)(args.seed, v)
-    ]
+    wanted = [s for v in speakers for s in cases(args, v)]
     check(len(rows) == len(answers) == len(wanted), "Неполный ответ")
     fingerprint = sha256()
     for x, z, s in zip(rows, answers, wanted, strict=True):
@@ -225,12 +247,18 @@ def report(args):
         )
         fingerprint.update(bytes.fromhex(x["sha256"]))
     out = {
-        "split": "new" if args.fresh else "development",
+        "split": "neighbors"
+        if args.neighbors
+        else "new"
+        if args.fresh
+        else "development",
         "seed": args.seed,
         "sources": "Вымышленные задания, искусственная речь. Без микрофона. Строгий парсер Rust одинаков для всех вариантов.",
         "pcm_sha256_chain": fingerprint.hexdigest(),
         "parser": "src/deskwork/sheet/statement/receipt/row_voice.rs",
-        "acoustic_filter": "d6416b6",
+        "initial_filter": "d6416b6",
+        "client_sha256": sha256(Path("shira/row_speech.py").read_bytes()).hexdigest(),
+        "client_title_gap": 4,
         "cap_frames": 270,
         "limits": {"max_loss": 5.5, "min_digit_gap": 7, "min_field_gap": 7},
         "voice": {
@@ -248,7 +276,9 @@ def main():
     p.add_argument("op", choices=("prepare", "report"))
     p.add_argument("case", type=Path)
     p.add_argument("--seed", type=int, required=True)
-    p.add_argument("--fresh", action="store_true")
+    suite = p.add_mutually_exclusive_group()
+    suite.add_argument("--fresh", action="store_true")
+    suite.add_argument("--neighbors", action="store_true")
     p.add_argument("--traces", type=Path)
     p.add_argument("--previous", type=Path)
     p.add_argument("--output", type=Path)

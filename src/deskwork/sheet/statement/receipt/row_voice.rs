@@ -80,6 +80,84 @@ fn parse_address(body: &str) -> Option<Address> {
     })
 }
 
+const TERMS: [&str; 15] = [
+    "номер",
+    "заявка",
+    "строка",
+    "столбец",
+    "колонка",
+    "ноль",
+    "один",
+    "два",
+    "три",
+    "четыре",
+    "пять",
+    "шесть",
+    "семь",
+    "восемь",
+    "девять",
+];
+
+fn one_edit(a: &str, b: &str) -> bool {
+    let a = a.chars().collect::<Vec<_>>();
+    let b = b.chars().collect::<Vec<_>>();
+    let i = a.iter().zip(b.iter()).take_while(|(x, y)| x == y).count();
+    if i == a.len().min(b.len()) {
+        return a.len().abs_diff(b.len()) == 1;
+    }
+    if a.len() == b.len() {
+        a[i + 1..] == b[i + 1..]
+    } else if a.len() > b.len() {
+        a[i + 1..] == b[i..]
+    } else {
+        a[i..] == b[i + 1..]
+    }
+}
+
+fn correction(raw: &str, proposal: &str) -> Option<(Address, String)> {
+    if raw.len() > 300 || proposal.len() > 300 || parse_address(raw).is_some() {
+        return None;
+    }
+    let original = raw.split_whitespace().collect::<Vec<_>>();
+    let actual = proposal.split_whitespace().collect::<Vec<_>>();
+    if original.len() != actual.len() || !(7..=13).contains(&actual.len()) {
+        return None;
+    }
+    let mut change = None;
+    for (old, new) in original.into_iter().zip(actual) {
+        if !(old.chars().all(|z| ('а'..='я').contains(&z) || z == 'ё'))
+            || matches!(
+                old,
+                "не" | "нет"
+                    | "стой"
+                    | "стоп"
+                    | "пауза"
+                    | "отмена"
+                    | "или"
+                    | "нуль"
+                    | "десять"
+                    | "сто"
+            )
+        {
+            return None;
+        }
+        if old == new {
+            continue;
+        }
+        if change.is_some()
+            || !(3..=7).contains(&old.chars().count())
+            || TERMS.contains(&old)
+            || !TERMS.contains(&new)
+            || !one_edit(old, new)
+            || TERMS.iter().any(|w| *w != new && one_edit(old, w))
+        {
+            return None;
+        }
+        change = Some(format!("«{old}» → «{new}»?"));
+    }
+    Some((parse_address(proposal)?, change?))
+}
+
 #[derive(Default)]
 pub(super) struct State {
     generation: Option<u64>,
@@ -87,6 +165,7 @@ pub(super) struct State {
     armed: Option<Instant>,
     turn: Option<u64>,
     offer: Option<Address>,
+    replacement: Option<String>,
     message: &'static str,
 }
 
@@ -103,6 +182,7 @@ impl State {
         self.armed = None;
         self.turn = None;
         self.offer = None;
+        self.replacement = None;
         self.message = "";
     }
 
@@ -144,13 +224,28 @@ impl State {
         true
     }
 
+    #[cfg(test)]
     fn finish(&mut self, turn: u64, generation: u64, body: &str) {
+        self.review(turn, generation, body, &serde_json::Value::Bool(true));
+    }
+
+    fn review(&mut self, turn: u64, generation: u64, body: &str, vote: &serde_json::Value) {
         if !self.active() || self.turn != Some(turn) || self.generation != Some(generation) {
             self.cancel();
             return;
         }
         self.turn = None;
-        if let Some(a) = parse_address(body) {
+        // Без отдельной оценки нельзя проверить пропуск одного из
+        // повторных нулей или созвучные «цена» и «сцена».
+        let address = match vote {
+            serde_json::Value::Bool(true) => parse_address(body),
+            serde_json::Value::String(text) => correction(body, text).map(|(a, why)| {
+                self.replacement = Some(why);
+                a
+            }),
+            _ => None,
+        };
+        if let Some(a) = address {
             self.offer = Some(a);
             self.armed = Some(Instant::now());
         } else {
@@ -161,6 +256,12 @@ impl State {
 }
 
 impl Sheet {
+    pub(in crate::deskwork) fn row_armed(&self) -> bool {
+        self.saved.as_ref().is_some_and(|s| {
+            let d = &s.statement.receipt.dictation;
+            d.pending() && d.turn.is_none() && d.offer.is_none()
+        })
+    }
     fn row_voice(&mut self) -> Option<&mut State> {
         let r = &mut self.saved.as_mut()?.statement.receipt;
         (r.visible && !r.mode.cashier()).then_some(&mut r.dictation)
@@ -192,6 +293,7 @@ impl Sheet {
         turn: u64,
         generation: u64,
         body: &str,
+        vote: &serde_json::Value,
     ) -> bool {
         let allowed =
             self.expanded && !self.training_only && self.job.is_none() && !self.global.stopped();
@@ -199,7 +301,7 @@ impl Sheet {
             return false;
         };
         if allowed {
-            v.finish(turn, generation, body);
+            v.review(turn, generation, body, vote);
         } else {
             v.cancel();
         }
@@ -269,6 +371,9 @@ impl Review {
             } else {
                 ui.ctx().request_repaint_after(Duration::from_secs(1));
                 if let Some(a) = self.dictation.offer.as_ref() {
+                    if let Some(change) = &self.dictation.replacement {
+                        ui.label(text(change, 13., AMBER));
+                    }
                     ui.label(title(
                         format!("Сверь   {}   ·   {}", a.code, a.label),
                         15.,
@@ -368,6 +473,72 @@ mod tests {
         r.enter();
         r.dictation.refresh(Some(7), true);
         r
+    }
+
+    #[test]
+    fn row_voice_has_one_private_suggestion_and_two_separate_decisions() {
+        let raw = "звявка ноль ноль три один семь ноль столбец долг";
+        let patch = "заявка ноль ноль три один семь ноль столбец долг";
+        let mut r = sample();
+        r.attempted = true;
+        let mut s = spoken::Spoken::default();
+        r.arm(&mut s);
+        assert!(r.dictation.start(9, 7));
+        r.dictation.review(9, 7, raw, &json!(patch));
+        assert_eq!(r.selection(), "Цена#4012");
+        assert_eq!(
+            r.dictation.replacement.as_deref(),
+            Some("«звявка» → «заявка»?")
+        );
+        assert!(!r.ready() && r.result.is_none());
+        assert!(r.apply(&mut s));
+        assert_eq!(r.selection(), "Долг#003170");
+        assert!(r.blocked() && r.ready() && r.result.is_none());
+        assert!(r.dictation.replacement.is_none() && !r.apply(&mut s));
+        // Повтор вопроса снимает предложение. Старое событие не имеет силы.
+        r.arm(&mut s);
+        assert!(r.dictation.start(10, 7));
+        r.dictation.review(10, 7, raw, &json!(patch));
+        assert!(!r.dictation.start(11, 7));
+        r.dictation.review(10, 7, raw, &json!(patch));
+        assert!(r.dictation.offer.is_none() && !r.apply(&mut s));
+    }
+
+    #[test]
+    fn row_hint_is_not_permission_to_overwrite_a_number_or_header() {
+        let raw = "заявка нол один ноль восемь столбец сумма";
+        let patch = "заявка ноль один ноль восемь столбец сумма";
+        assert!(correction(raw, patch).is_some());
+        for (a, b) in [
+            (raw.to_string(), patch.replace("один", "семь")),
+            (patch.to_string(), patch.replace("сумма", "цена")),
+            (patch.replace("один", "семь"), patch.to_string()),
+            (patch.replace("один", "не"), patch.to_string()),
+            (patch.replace("восемь", "семь"), patch.to_string()),
+            (
+                patch.replace("сумма", "сцена"),
+                patch.replace("сумма", "цена"),
+            ),
+            (
+                patch.replace("один", "десять"),
+                patch.replace("один", "девять"),
+            ),
+            (format!("не {raw}"), patch.to_string()),
+            (format!("{raw} отправь"), patch.to_string()),
+            (patch.replace("ноль", "нол"), patch.to_string()),
+        ] {
+            assert!(correction(&a, &b).is_none(), "{a}");
+        }
+        let price = patch.replace("сумма", "цена");
+        for vote in [json!(false), json!(null), json!({}), json!(""), json!(1)] {
+            let mut r = sample();
+            let mut s = spoken::Spoken::default();
+            r.arm(&mut s);
+            assert!(r.dictation.start(9, 7));
+            r.dictation.review(9, 7, &price, &vote);
+            assert!(r.dictation.offer.is_none() && !r.apply(&mut s));
+            assert_eq!(r.selection(), "Цена#4012");
+        }
     }
 
     #[test]
@@ -503,7 +674,21 @@ mod tests {
             );
             let mut result = json!({"id":x["id"],"speaker":x["speaker"],"sha256":x["sha256"]});
             for (method, proposal) in x["methods"].as_object().unwrap() {
-                result[method] = parse(proposal.as_str().unwrap());
+                if method == "client" {
+                    let mut state = State {
+                        armed: Some(Instant::now()),
+                        turn: Some(7),
+                        generation: Some(5),
+                        ..Default::default()
+                    };
+                    state.review(7, 5, x["heard"].as_str().unwrap(), proposal);
+                    result[method] = state
+                        .offer
+                        .map(|a| json!([a.code, a.label]))
+                        .unwrap_or_default();
+                } else {
+                    result[method] = parse(proposal.as_str().unwrap());
+                }
             }
             out.push(result);
         }
