@@ -198,27 +198,38 @@ jobs:
             if ($LASTEXITCODE -eq 0) { break }
           }
           if ($LASTEXITCODE -ne 0) { throw 'Missing pinned OCR weights' }
-          & .\.venv\Scripts\python.exe -B -m pytest -q tests/test_office_receipt.py
+          $file = 'zxing_cpp-3.2.3-cp312-abi3-win_amd64.whl'
+          $wheel = Join-Path $env:RUNNER_TEMP $file
+          & .\.venv\Scripts\python.exe -m pip download --only-binary=:all: --no-deps --dest "$env:RUNNER_TEMP" zxing-cpp==3.2.3
+          if ($LASTEXITCODE -ne 0 -or (Get-FileHash -Algorithm SHA256 -LiteralPath $wheel).Hash -ne '7b80a825bd22358c9d087626cbe31c107163a23be4324192525704983cd7bab9') { throw 'Unverified barcode reader' }
+          & .\.venv\Scripts\python.exe -m pip install --no-deps --no-index $wheel
+          if ($LASTEXITCODE -ne 0) { throw 'Missing barcode reader' }
+          & .\.venv\Scripts\python.exe -B -m pytest -q tests/test_office_receipt.py tests/test_office_receipt_qr.py
           if ($LASTEXITCODE -ne 0) { throw 'Unexpected image or numeric handling' }
-          & .\.venv\Scripts\python.exe -B -m bench.office_receipt.client staging/office-receipt --prepare --seed 98056174
+          & .\.venv\Scripts\python.exe -B -m bench.office_receipt.client staging/office-receipt --prepare --seed 9144503 --fiscal
       - name: Check one kopeck, ambiguity, correction and the independent test window
         env:
           SHIRO_OFFICE_RECEIPT: '1'
-          SHIRO_RECEIPT_SEED: '98056174'
+          SHIRO_OFFICE_FISCAL: '1'
+          SHIRO_RECEIPT_SEED: '9144503'
         run: |
           cargo test --quiet --locked --bin shiro sheet::statement::receipt -- --test-threads=1
           if ($LASTEXITCODE -ne 0) { throw 'Rust receipt validation failed' }
           cargo test --quiet --locked --bin shiro office_receipt_runtime -- --ignored --nocapture --test-threads=1
           if ($LASTEXITCODE -ne 0) { throw 'Unexpected result in the desktop client' }
-          & .\.venv\Scripts\python.exe -B -m bench.office_receipt.client staging/office-receipt --verify --seed 98056174
+          & .\.venv\Scripts\python.exe -B -m bench.office_receipt.client staging/office-receipt --verify --seed 9144503 --fiscal
       - name: Withhold ambiguous positions with Windows fonts and synthetic perspective
         if: success() || failure()
         run: |
-          & .\.venv\Scripts\python.exe -B -u -m bench.office_receipt.evaluate staging/office-receipt/replay.json --fresh --count 96 --seed 95728036 --require-safe
+          & .\.venv\Scripts\python.exe -B -u -m bench.office_receipt.evaluate staging/office-receipt/replay.json --fresh --count 96 --seed 73128431 --require-safe
       - name: Check separate paper totals, discounts, missing and double decimal marks
         if: success() || failure()
         run: |
-          & .\.venv\Scripts\python.exe -B -u -m bench.office_receipt.paper staging/office-receipt/paper.json --cases 8 --seed 30668194 --require-safe
+          & .\.venv\Scripts\python.exe -B -u -m bench.office_receipt.paper staging/office-receipt/paper.json --cases 8 --seed 59147212 --require-safe
+      - name: Reject ambiguous QR codes, returns, links and unrelated prices
+        if: success() || failure()
+        run: |
+          & .\.venv\Scripts\python.exe -B -u -m bench.office_receipt.fiscal staging/office-receipt/fiscal.json --cases 4 --seed 51803734
       - name: Export controlled screenshots and aggregate results only
         if: always()
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f

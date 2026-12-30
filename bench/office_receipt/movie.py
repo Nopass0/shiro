@@ -80,6 +80,51 @@ DETAIL = {
         "750,50 без ₽",
         "Число совпало. Без подтверждения валюты одного совпадения недостаточно для перехода к письму.",
     ),
+    "qr_mode": (
+        16,
+        "Чек с QR",
+        "Тест выбирает чтение одного кода. Вымышленные реквизиты не передаются по сети.",
+    ),
+    "qr_a": (
+        None,
+        "Сумма в коде изменена",
+        "На бумаге 750,50. В учебном коде 750,51. Ши́ро закроет QR перед распознаванием текста.",
+    ),
+    "code_shift": (
+        17,
+        "Проверка остановлена",
+        "У кода и строки итога разные суммы. Изменённый код сам по себе не разрешает ни одного действия.",
+    ),
+    "qr_b": (
+        18,
+        "Ложное совпадение",
+        "Итог отсутствует. В коде 23,03. Две цены по 23,03 и сдача в той же сумме не доказывают итог.",
+    ),
+    "code_prices": (
+        None,
+        "Требуется другой снимок",
+        "Строки с нужной подписью нет. Значение из кода в результат не попало.",
+    ),
+    "qr_c": (
+        None,
+        "Видна строка оплаты",
+        "Безналичная оплата — 750,50. Подпись итога скрыта. Код и строку оплаты модель читает отдельно.",
+    ),
+    "code_transfer": (
+        19,
+        "Подсказка для проверки",
+        "Сумма из кода встречается в печати. На экране показано только число. Проверку строки итога оставили человеку.",
+    ),
+    "qr_d": (
+        20,
+        "Чек повёрнут",
+        "Угол поворота можно оценить по углам и ориентации кода. Содержимое QR не помогает распознавать цифры.",
+    ),
+    "code_matched": (
+        21,
+        "Итог и код совпали",
+        "750,50 подтверждено дважды. Знака рубля на чеке нет. Переход к письму по-прежнему требует ручной проверки.",
+    ),
     "changed": (
         5,
         "Новый снимок",
@@ -142,8 +187,14 @@ SOURCE = {
     "till": "till.png",
     "changed": "changed.png",
     "live": "window.png",
+    "qr_a": "code-shift.png",
+    "qr_b": "code-prices.png",
+    "qr_c": "code-transfer.png",
+    "qr_d": "code-matched.png",
 }
+FISCAL = {k for k in DETAIL if k.startswith(("qr_", "code_"))}
 WARN = {"changed", "difference", "duplicate", "ambiguous", "refused", "guard", "paper"}
+WARN.update(FISCAL - {"qr_mode"})
 
 
 def load(path):
@@ -155,7 +206,7 @@ def digest(path):
 
 
 class Reel:
-    def __init__(self, folder, voices):
+    def __init__(self, folder, voices, *, fiscal=False):
         self.folder = folder
         self.draw = lru_cache(maxsize=3)(self.draw)
         self.verified = data = load(folder / "verified.json")
@@ -187,7 +238,15 @@ class Reel:
             for name in DETAIL
             if name not in ({"file"} if self.native else {"attached", "live", "window"})
             and (name not in {"till", "paper"} or "paper" in self.frames)
+            and (name not in FISCAL or "qr_mode" in self.frames)
         ]
+        if fiscal:
+            require("qr_mode" in self.frames, "Нет проверки QR")
+            self.names = [
+                key
+                for key in self.names
+                if key in FISCAL or key in {"selected", "book"}
+            ]
         self.clips = []
         self.sizes = []
         meta = load(voices / "manifest.json")
@@ -264,6 +323,13 @@ class Reel:
             file, ms, point = self.frames[name]
             label = "ОКНО КЛИЕНТА"
             crop = (0, 0, 892, 832)
+            if name in FISCAL:
+                # Увеличение исходного фрагмента применяется только в ролике.
+                # Геометрия захвата окна и входы распознавателя не меняются.
+                crop = (208, 84, 882, 588)
+                label = "ФРАГМЕНТ ОКНА"
+                if k + 1 == len(self.names):
+                    point = None
         write(d, 43, 145, label, 20, color)
         _, heading, description = DETAIL[name]
         bottom = line_block(d, 43, 207, heading, 631, 42, WHITE, True)
@@ -294,6 +360,8 @@ class Reel:
             "window" if self.native else "file",
             "saved",
         ):
+            if name not in self.names:
+                continue
             self.draw(self.names.index(name), True).save(
                 prefix.with_name(prefix.name + "-" + name + ".png")
             )
@@ -306,8 +374,15 @@ class Reel:
             render=lambda r, i, t: r.draw(i, t > 0.70),
         )
         files = {"inputs.json", "route.json", "verified.json", *MAP}
+        if "qr_mode" in self.frames:
+            files.update(client.SCAN)
+            for name in ("code_shift", "code_prices", "code_transfer", "code_matched"):
+                self.draw(self.names.index(name), False).save(
+                    prefix.with_name(prefix.name + "-" + name + ".png")
+                )
         if "paper" in self.frames:
             files.add("till.png")
+        if "paper" in self.names:
             self.draw(self.names.index("paper"), False).save(
                 prefix.with_name(prefix.name + "-paper.png")
             )
@@ -318,7 +393,7 @@ class Reel:
         )
         if self.native:
             files.add("window.png")
-        for summary in ("replay.json", "paper.json"):
+        for summary in ("replay.json", "paper.json", "fiscal.json"):
             if (self.folder / summary).is_file():
                 files.add(summary)
         files.add(f"{GROUP}/{LEAF}")
@@ -342,8 +417,9 @@ def main():
     p.add_argument("voices", type=Path)
     p.add_argument("prefix", type=Path)
     p.add_argument("--preview", action="store_true")
+    p.add_argument("--fiscal", action="store_true")
     args = p.parse_args()
-    reel = Reel(args.folder, args.voices)
+    reel = Reel(args.folder, args.voices, fiscal=args.fiscal)
     for i, name in enumerate(reel.names):
         reel.draw(i, False)
         image = reel.draw(i, True)

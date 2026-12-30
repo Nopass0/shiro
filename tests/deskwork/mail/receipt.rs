@@ -48,9 +48,14 @@ fn office_receipt_runtime() {
     };
     let scene = staging.join("office-receipt");
     assert!(!scene.is_symlink() && !scene.join("route.json").exists());
+    let fiscal = std::env::var("SHIRO_OFFICE_FISCAL").as_deref() == Ok("1");
     assert_eq!(
         fs::read(scene.join("fixture")).unwrap(),
-        b"shiro-office-receipt-02"
+        if fiscal {
+            b"shiro-office-receipt-03"
+        } else {
+            b"shiro-office-receipt-02"
+        }
     );
     let mut lab = Lab::new(scene);
     lab.size = [892, 832];
@@ -105,6 +110,34 @@ fn office_receipt_runtime() {
     // согласие на черновик автоматически не даётся.
     check(&mut lab, "paper", Some(75050), false);
     assert!(!draft.exists());
+    if fiscal {
+        lab.click("Чек с QR");
+        lab.view("qr_mode");
+        same(&lab, None, false);
+        for (sample, stage, amount) in [
+            ("code-shift.png", "code_shift", None),
+            ("code-prices.png", "code_prices", None),
+            ("code-transfer.png", "code_transfer", Some(75050)),
+            ("code-matched.png", "code_matched", Some(75050)),
+        ] {
+            provide(&mut lab, sample);
+            check(&mut lab, stage, amount, false);
+            assert!(!draft.exists());
+            if stage == "code_shift" {
+                text_rect(
+                    &lab.out,
+                    "В QR и на бумаге разные суммы. Проверь этот чек вручную.",
+                );
+            } else if stage == "code_transfer" {
+                text_rect(
+                    &lab.out,
+                    "Сумма из QR есть в печати. Строку итога проверь вручную.",
+                );
+            } else if stage == "code_matched" {
+                text_rect(&lab.out, "Итог в печати совпал с суммой из QR.");
+            }
+        }
+    }
     lab.click("Прямой снимок");
     lab.view("reset_again");
     same(&lab, None, false);

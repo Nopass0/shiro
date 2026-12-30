@@ -1,0 +1,170 @@
+{
+  "seed": 31397811,
+  "batch": 36,
+  "steps": 1900,
+  "lr": 0.003,
+  "optimizer": "ShiraStep",
+  "parameters": 34411,
+  "examples": 68400,
+  "positive": {
+    "total": [
+      "ИТОГ",
+      "ИТОГО"
+    ],
+    "payment": [
+      "БЕЗНАЛИЧНЫМИ",
+      "ЭЛЕКТРОННЫМИ",
+      "НАЛИЧНЫМИ",
+      "БЕЗНАЛИЧНЫЕ",
+      "НАЛИЧНЫЕ",
+      "КАРТОЙ"
+    ]
+  },
+  "synthetic": true,
+  "fonts": {
+    "dejavu/DejaVuSansMono.ttf": "54bf827eb99404e8f430c330ad30f063334f637eba0109b6a18d4f566a8e9dd8",
+    "dejavu/DejaVuSansMono-Bold.ttf": "0d3c03d1b667192f91223660a3163325cf83132662fe4d9f7d6e596bf7a995c2",
+    "liberation/LiberationMono-Regular.ttf": "5883330d94debd992952cd8f0571b225f478c2d797d3f36c7521b0a5c9bde0f2",
+    "liberation/LiberationMono-Bold.ttf": "ddce09ee3483b2d5faf61f0baba8592e76e0ac6dd4ab36683e5334c288bf5eef",
+    "dejavu/DejaVuSans.ttf": "57f73e11f51999432bf7ab22ce55b6f945d5eca1bf824404cfa9ec2e3718c84e",
+    "dejavu/DejaVuSans-Bold.ttf": "a4c5bc453ca281d90ea079e596da7ae0dfeb5777497c29ec254e76d97ff6f890",
+    "liberation/LiberationSans-Regular.ttf": "bade59d822652f76e6941aa87b40a87c13d1cc70db98ededb5011127efafd1d3",
+    "liberation/LiberationSans-Bold.ttf": "1b5f2da6f4cadce4c05b9ecebe3a6fcd374eb95ae443605e799f4c3287978939",
+    "open-sans/OpenSans-CondBold.ttf": "a859a438018739aee16c306586d91a453c208ee500c827d9e9aa063155c8a6e8",
+    "noto/NotoSansMono-Regular.ttf": "6b692c4b6d15ccf59f1c1fe8d11cb8a92f51960f3e9f1f523781755a3af7e29f",
+    "noto/NotoSansMono-Bold.ttf": "b22563d5f03b345a62115e78d8789c9ed99c2cfa8059fad6e7a5c4ced288e21e",
+    "noto/NotoMono-Regular.ttf": "41fd7ccc82375e2a1e47f0cc2c941c14d7c99ba2f57cf69c9f738d07fb257686",
+    "dejavu/DejaVuSansCondensed.ttf": "6de96c09bf752e3774583eea6bc3fb0b60f1733c595f22a926c89219ba8ade43",
+    "open-sans/OpenSans-Regular.ttf": "e64e508b2aa2880f907e470c4550980ec4c0694d103a43f36150ac3f93189bee"
+  },
+  "validation_fonts": [
+    "noto/NotoSansMono-Bold.ttf",
+    "noto/NotoMono-Regular.ttf",
+    "dejavu/DejaVuSansCondensed.ttf",
+    "open-sans/OpenSans-Regular.ttf"
+  ],
+  "epochs": [
+    {
+      "step": 0,
+      "n": 1024,
+      "exact": 213,
+      "read": 0,
+      "unknown_labels": 505,
+      "hit": 0,
+      "wrong": 0
+    },
+    {
+      "step": 100,
+      "n": 1024,
+      "exact": 884,
+      "read": 381,
+      "unknown_labels": 505,
+      "hit": 359,
+      "wrong": 22,
+      "loss": 0.411632
+    },
+    {
+      "step": 200,
+      "n": 1024,
+      "exact": 928,
+      "read": 296,
+      "unknown_labels": 505,
+      "hit": 286,
+      "wrong": 10,
+      "loss": 0.233276
+    },
+    {
+      "step": 400,
+      "n": 1024,
+      "exact": 934,
+      "read": 352,
+      "unknown_labels": 505,
+      "hit": 334,
+      "wrong": 18,
+      "loss": 0.381023
+    },
+    {
+      "step": 600,
+      "n": 1024,
+      "exact": 966,
+      "read": 444,
+      "unknown_labels": 505,
+      "hit": 432,
+      "wrong": 12,
+      "loss": 0.132876
+    },
+    {
+      "step": 800,
+      "n": 1024,
+      "exact": 976,
+      "read": 408,
+      "unknown_labels": 505,
+      "hit": 403,
+      "wrong": 5,
+      "loss": 0.117831
+    },
+    {
+      "step": 1000,
+      "n": 1024,
+      "exact": 1001,
+      "read": 437,
+      "unknown_labels": 505,
+      "hit": 437,
+      "wrong": 0,
+      "loss": 0.119529
+    },
+    {
+      "step": 1200,
+      "n": 1024,
+      "exact": 988,
+      "read": 483,
+      "unknown_labels": 505,
+      "hit": 479,
+      "wrong": 4,
+      "loss": 0.065645
+    },
+    {
+      "step": 1400,
+      "n": 1024,
+      "exact": 999,
+      "read": 483,
+      "unknown_labels": 505,
+      "hit": 483,
+      "wrong": 0,
+      "loss": 0.170142
+    },
+    {
+      "step": 1600,
+      "n": 1024,
+      "exact": 1005,
+      "read": 484,
+      "unknown_labels": 505,
+      "hit": 483,
+      "wrong": 1,
+      "loss": 0.081255
+    },
+    {
+      "step": 1800,
+      "n": 1024,
+      "exact": 1004,
+      "read": 495,
+      "unknown_labels": 505,
+      "hit": 494,
+      "wrong": 1,
+      "loss": 0.097831
+    },
+    {
+      "step": 1900,
+      "n": 1024,
+      "exact": 1006,
+      "read": 490,
+      "unknown_labels": 505,
+      "hit": 490,
+      "wrong": 0,
+      "loss": 0.070322
+    }
+  ],
+  "selected": 1900,
+  "parity": 1.430511474609375e-06,
+  "sha256": "04c554acc7ad1e7ca37d9a7494d96a7f7389695c9116729725617c378304b8fa"
+}

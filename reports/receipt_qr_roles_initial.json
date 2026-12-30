@@ -1,0 +1,99 @@
+{
+  "dataset": "cdek-ocr/receipt-ocr-ru",
+  "revision": "50a7383534b3fe498c49eff9e7bb35b20f300eba",
+  "annotations_sha256": "be4bdb9f10ae1e602509f89de15c3fa5c3ded4c471d61ca8c3b47a2d6153a7d3",
+  "images_sha256": "78754b10cc8ab0065006b84759077d738d58eeb2b7429f4c486602dc4bc5fa4a",
+  "split": "validation",
+  "first": 0,
+  "limit": 0,
+  "distinct_downloaded": 117,
+  "zxing_cpp": "3.2.3",
+  "roles_sha256": "04c554acc7ad1e7ca37d9a7494d96a7f7389695c9116729725617c378304b8fa",
+  "code_only_not_client": {
+    "thermal_sha256": "9233958dd46f54b725fb70ec1a16e8a04413837d19cca84c51be240998c2089d",
+    "aggregate": {
+      "labeled": 118,
+      "images": 118,
+      "read": 74,
+      "correct": 73,
+      "rejected": 44,
+      "disagree": 1,
+      "missing": 0,
+      "unsupported": 0
+    },
+    "reasons": {
+      "code_missing": 42,
+      "code_invalid": 1,
+      "code_many": 1
+    },
+    "median_ms": 53.7,
+    "slowest_ms": 863.3
+  },
+  "cross_check": {
+    "thermal_sha256": "9233958dd46f54b725fb70ec1a16e8a04413837d19cca84c51be240998c2089d",
+    "aggregate": {
+      "labeled": 118,
+      "images": 118,
+      "read": 9,
+      "correct": 9,
+      "rejected": 109,
+      "disagree": 0,
+      "missing": 0,
+      "unsupported": 0
+    },
+    "reasons": {
+      "several_numbers": 24,
+      "number": 7,
+      "absent": 12,
+      "code_missing": 42,
+      "label": 16,
+      "code_invalid": 1,
+      "code_conflict": 5,
+      "code_many": 1,
+      "duplicate": 1
+    },
+    "median_ms": 616.8,
+    "slowest_ms": 4971.4
+  },
+  "median_when_code_present_ms": 1043.9,
+  "paired": {
+    "1,0": 64,
+    "0,0": 44,
+    "1,1": 9,
+    "-1,0": 1
+  },
+  "sources": {
+    "several_numbers -> several_numbers": 24,
+    "number -> number": 7,
+    "absent -> absent": 12,
+    "label -> label": 16,
+    "found -> found": 5,
+    "read -> read": 4,
+    "read -> code_conflict": 2,
+    "found -> code_conflict": 3,
+    "duplicate -> duplicate": 1
+  },
+  "timings": {
+    "detect_ms": {
+      "n": 74,
+      "median": 574.59,
+      "p95": 2185.82
+    },
+    "total_ms": {
+      "n": 74,
+      "median": 135.28,
+      "p95": 667.66
+    },
+    "extra_ms": {
+      "n": 67,
+      "median": 216.27,
+      "p95": 1189.03
+    },
+    "crop_ms": {
+      "n": 9,
+      "median": 1.68,
+      "p95": 10.42
+    }
+  },
+  "raw_saved": false
+}

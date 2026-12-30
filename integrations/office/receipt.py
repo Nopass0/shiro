@@ -30,7 +30,7 @@ import numpy as np
 from .receipt_scan import Reader
 
 LABEL = re.compile(r"[А-Яа-яЁёA-Za-z]+(?:[ -][А-Яа-яЁёA-Za-z]+)*")
-MODES = ("image", "monitor", "receipt")
+MODES = ("image", "monitor", "receipt", "fiscal")
 MONEY = "Итог чека"
 
 
@@ -86,10 +86,10 @@ def decode(raw):
 
 
 def preview(frame, result):
-    """Сохраняем только сами два фрагмента с промежутком, без соседних полей."""
+    """Только вырезки с числами и, если есть, подписью. Никаких кадров и QR."""
     parts = []
     height = 0
-    for l, t, r, b in (result.label, result.number):
+    for l, t, r, b in ([result.label] if result.label else []) + [result.number]:
         need(0 <= l < r <= frame.shape[1] and 0 <= t < b <= frame.shape[0])
         parts.append(frame[t:b, l:r])
         height = max(height, b - t)
@@ -109,7 +109,7 @@ def preview(frame, result):
         h, w = part.shape[:2]
         y = (image.shape[0] - h) // 2
         image[y : y + h, x : x + w] = part
-        if i:
+        if i or len(parts) == 1:
             cv2.rectangle(
                 image, (x - 4, y - 4), (x + w + 3, y + h + 3), (202, 204, 75), 2
             )
@@ -133,9 +133,18 @@ def verify(raw, mode, query, *, reader=None):
         from .receipt_paper import total
 
         result, image = total(reader, frame)
+    elif mode == "fiscal":
+        need(query == MONEY)
+        from .receipt_qr import inspect
+
+        result, image = inspect(reader, frame)
     else:
         result, image = reader.scan(frame, query, photo=mode == "monitor")
-    need(result.amount is None or result.reason == "read")
+    need(
+        result.amount is None
+        or result.reason == "read"
+        or (mode == "fiscal" and result.reason == "found" and result.label is None)
+    )
     return {
         "source": hashlib.sha256(raw).hexdigest(),
         "mode": mode,

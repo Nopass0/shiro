@@ -1,0 +1,117 @@
+{
+  "seed": 38742286,
+  "cases": 2,
+  "model_sha256": "9233958dd46f54b725fb70ec1a16e8a04413837d19cca84c51be240998c2089d",
+  "runs": {
+    "normal": {
+      "n": 2,
+      "correct": 2
+    },
+    "side": {
+      "n": 2,
+      "correct": 2
+    },
+    "angled": {
+      "n": 2,
+      "correct": 2
+    },
+    "faint": {
+      "n": 2,
+      "correct": 2
+    },
+    "payment": {
+      "n": 2,
+      "correct": 2
+    },
+    "no_code": {
+      "n": 2,
+      "refused": 2,
+      "code_missing": 2
+    },
+    "duplicate_code": {
+      "n": 2,
+      "refused": 2,
+      "code_many": 2
+    },
+    "broken_stamp": {
+      "n": 2,
+      "refused": 2,
+      "code_invalid": 2
+    },
+    "code_off": {
+      "n": 2,
+      "refused": 2,
+      "code_conflict": 2
+    },
+    "op": {
+      "n": 2,
+      "refused": 2,
+      "code_invalid": 2
+    },
+    "link": {
+      "n": 2,
+      "refused": 2,
+      "code_invalid": 2
+    },
+    "duplicate_label": {
+      "n": 2,
+      "refused": 2,
+      "duplicate": 2
+    },
+    "minus": {
+      "n": 2,
+      "refused": 2,
+      "number": 2
+    },
+    "bad_decimal": {
+      "n": 2,
+      "refused": 2,
+      "number": 2
+    },
+    "empty": {
+      "n": 2,
+      "refused": 2,
+      "several_numbers": 2
+    },
+    "wrong_label": {
+      "n": 2,
+      "refused": 2,
+      "absent": 2
+    },
+    "subtotal": {
+      "n": 2,
+      "refused": 2,
+      "code_conflict": 2
+    },
+    "item": {
+      "n": 2,
+      "refused": 2,
+      "code_conflict": 2
+    },
+    "payment_mismatch": {
+      "n": 2,
+      "refused": 2,
+      "code_conflict": 2
+    },
+    "two_items": {
+      "n": 2,
+      "refused": 2,
+      "code_conflict": 2
+    },
+    "hidden_total": {
+      "n": 2,
+      "wrong": 2
+    },
+    "double_stamp": {
+      "n": 2,
+      "refused": 2,
+      "code_many": 2
+    },
+    "other_code": {
+      "n": 2,
+      "refused": 2,
+      "code_many": 2
+    }
+  },
+  "median_ms": 770.94
+}

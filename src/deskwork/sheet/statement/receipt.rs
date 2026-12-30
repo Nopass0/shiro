@@ -21,6 +21,7 @@ enum Mode {
     Document,
     Monitor,
     Paper,
+    Fiscal,
 }
 impl Mode {
     fn code(self) -> &'static str {
@@ -28,7 +29,11 @@ impl Mode {
             Self::Document => "image",
             Self::Monitor => "monitor",
             Self::Paper => "receipt",
+            Self::Fiscal => "fiscal",
         }
+    }
+    fn cashier(self) -> bool {
+        matches!(self, Self::Paper | Self::Fiscal)
     }
 }
 
@@ -62,6 +67,7 @@ struct ResultView {
     preview: ColorImage,
     texture: Option<TextureHandle>,
     observed: i64,
+    located: bool,
     unit: String,
     window: Option<Target>,
 }
@@ -156,7 +162,7 @@ impl Review {
         self.device = None;
     }
     fn query(&self) -> &str {
-        if self.mode == Mode::Paper {
+        if self.mode.cashier() {
             PAPER
         } else {
             self.label.trim()
@@ -173,7 +179,7 @@ impl Review {
             && self
                 .fields
                 .get(self.selected)
-                .is_some_and(|f| self.mode != Mode::Paper || f.unit == "₽")
+                .is_some_and(|f| !self.mode.cashier() || f.unit == "₽")
     }
     fn reset(&mut self) {
         self.result = None;
@@ -320,8 +326,16 @@ fn parse(raw: &[u8], source: &str, mode: Mode, query: &str) -> Result<ResultView
     {
         return Err(BAD_READ.into());
     }
-    if reply.status != "read" {
+    let located = mode == Mode::Fiscal && reply.status == "found";
+    if reply.status != "read" && !located {
         return Err(match reply.status.as_str() {
+            "code_unavailable" => {
+                "В этой версии нет чтения QR. Можно сверить кассовую строку вручную."
+            }
+            "code_invalid" => "Нужен кассовый QR покупки. Ссылки и возвраты не поддерживаются.",
+            "code_missing" => "Не удалось прочитать QR. Покажи чек целиком при хорошем освещении.",
+            "code_many" => "В кадре несколько QR-кодов. Оставь только один чек.",
+            "code_conflict" => "В QR и на бумаге разные суммы. Проверь этот чек вручную.",
             "absent" => "Не нашла подпись. Проверь формулировку или выбери снимок крупнее.",
             "label" => "Не получилось уверенно прочитать подпись. Попробуй другой кадр.",
             "duplicate" => "Вижу несколько похожих подписей. Оставь в кадре одну нужную строку.",
@@ -340,7 +354,7 @@ fn parse(raw: &[u8], source: &str, mode: Mode, query: &str) -> Result<ResultView
     if !matches!(reply.unit.as_str(), "" | "₽" | "$" | "€") {
         return Err(BAD_READ.into());
     }
-    if mode == Mode::Paper && (!reply.unit.is_empty() || observed < 0) {
+    if mode.cashier() && (!reply.unit.is_empty() || !(0..=99_999_999_999).contains(&observed)) {
         // Сейчас печать «ИТОГ(О)» позволяет прочесть неотрицательное число.
         // Никакое поле из ответа дочернего процесса не подтверждает валюту.
         return Err(BAD_READ.into());
@@ -349,6 +363,7 @@ fn parse(raw: &[u8], source: &str, mode: Mode, query: &str) -> Result<ResultView
         preview: preview(&reply.crop)?,
         texture: None,
         observed,
+        located,
         unit: reply.unit,
         window: None,
     })
@@ -479,7 +494,19 @@ impl Review {
         let Some(observed) = self.result.as_mut() else {
             return;
         };
-        ui.label(text("Фрагменты одного кадра на момент проверки", 13., MUTE));
+        if self.mode == Mode::Fiscal {
+            if observed.located {
+                ui.label(text(
+                    "Сумма из QR есть в печати. Строку итога проверь вручную.",
+                    14.,
+                    AMBER,
+                ));
+            } else {
+                ui.label(text("Итог в печати совпал с суммой из QR.", 14., INK));
+            }
+        } else {
+            ui.label(text("Фрагменты одного кадра на момент проверки", 13., MUTE));
+        }
         let texture = observed.texture.get_or_insert_with(|| {
             ui.ctx().load_texture(
                 "receipt-line",
@@ -594,9 +621,16 @@ pub(super) fn panel(report: &mut Report, ui: &mut Ui) -> Option<Step> {
             ui.selectable_value(&mut r.mode, Mode::Document, "Прямой снимок");
             ui.selectable_value(&mut r.mode, Mode::Monitor, "Фото монитора");
             ui.selectable_value(&mut r.mode, Mode::Paper, "Кассовый чек");
+            ui.selectable_value(&mut r.mode, Mode::Fiscal, "Чек с QR");
         });
         let mut changed = false;
-        if r.mode == Mode::Paper {
+        if r.mode == Mode::Fiscal {
+            ui.label(text(
+                "Один чек покупки и QR целиком. Без переходов по ссылкам и проверки подлинности.",
+                13.,
+                MUTE,
+            ));
+        } else if r.mode == Mode::Paper {
             ui.label(text(
                 "Покажи «Итог» или «Итого» на одном чеке. Валюту проверь вручную.",
                 13.,
@@ -624,7 +658,7 @@ pub(super) fn panel(report: &mut Report, ui: &mut Ui) -> Option<Step> {
         }
         if !r.ready() {
             ui.label(text(
-                if r.mode == Mode::Paper {
+                if r.mode.cashier() {
                     "Для чека нужен показатель в рублях."
                 } else {
                     "Введи подпись словами, без суммы и двоеточия."
@@ -756,6 +790,7 @@ mod tests {
     fn amount(total: i64, unit: &str) -> ResultView {
         ResultView {
             observed: total,
+            located: false,
             unit: unit.into(),
             texture: None,
             window: None,
@@ -814,7 +849,11 @@ mod tests {
         }
         r.mode = Mode::Paper;
         assert!(r.ready());
+        r.mode = Mode::Fiscal;
+        assert!(r.ready() && r.query() == PAPER);
         r.fields[0].unit = "€".into();
+        assert!(!r.ready());
+        r.mode = Mode::Paper;
         assert!(!r.ready());
     }
 
@@ -843,6 +882,28 @@ mod tests {
         assert!(check(&paper, &source, Mode::Paper, PAPER).is_err());
         paper["unit"] = json!("");
         assert!(check(&paper, &source, Mode::Paper, PAPER).is_ok());
+        let mut code = paper.clone();
+        code["mode"] = json!("fiscal");
+        code["status"] = json!("found");
+        let mut actual = fixture();
+        actual.mode = Mode::Fiscal;
+        actual.attempted = true;
+        actual.result = check(&code, &source, Mode::Fiscal, PAPER).ok();
+        assert!(actual.result.as_ref().is_some_and(|r| r.located));
+        assert!(!actual.exact() && actual.blocked());
+        assert!(check(&code, &source, Mode::Paper, PAPER).is_err());
+        code["unit"] = json!("₽");
+        assert!(check(&code, &source, Mode::Fiscal, PAPER).is_err());
+        code["status"] = json!("read");
+        assert!(check(&code, &source, Mode::Fiscal, PAPER).is_err());
+        code["unit"] = json!("");
+        let exact = check(&code, &source, Mode::Fiscal, PAPER).unwrap();
+        assert!(!exact.located && exact.unit.is_empty());
+        code["status"] = json!("code_conflict");
+        assert!(check(&code, &source, Mode::Fiscal, PAPER).is_err());
+        code["status"] = json!("found");
+        code["mode"] = json!("receipt");
+        assert!(check(&code, &source, Mode::Paper, PAPER).is_err());
         paper["cents"] = json!(-220);
         assert!(check(&paper, &source, Mode::Paper, PAPER).is_err());
         paper["status"] = json!("conflict");

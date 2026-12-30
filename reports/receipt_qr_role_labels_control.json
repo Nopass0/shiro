@@ -1,0 +1,183 @@
+{
+  "seed": 78560901,
+  "cases": 3,
+  "model_sha256": "9233958dd46f54b725fb70ec1a16e8a04413837d19cca84c51be240998c2089d",
+  "roles_sha256": "04c554acc7ad1e7ca37d9a7494d96a7f7389695c9116729725617c378304b8fa",
+  "runs": {
+    "normal": {
+      "n": 3,
+      "correct": 3
+    },
+    "side": {
+      "n": 3,
+      "correct": 3
+    },
+    "angled": {
+      "n": 3,
+      "correct": 3
+    },
+    "faint": {
+      "n": 3,
+      "correct": 3
+    },
+    "payment": {
+      "n": 3,
+      "correct": 3
+    },
+    "perspective": {
+      "n": 3,
+      "correct": 3
+    },
+    "no_code": {
+      "n": 3,
+      "refused": 3,
+      "code_missing": 3
+    },
+    "duplicate_code": {
+      "n": 3,
+      "refused": 3,
+      "code_many": 3
+    },
+    "broken_stamp": {
+      "n": 3,
+      "refused": 3,
+      "code_invalid": 3
+    },
+    "code_off": {
+      "n": 3,
+      "refused": 3,
+      "code_conflict": 3
+    },
+    "op": {
+      "n": 3,
+      "refused": 3,
+      "code_invalid": 3
+    },
+    "link": {
+      "n": 3,
+      "refused": 3,
+      "code_invalid": 3
+    },
+    "duplicate_label": {
+      "n": 3,
+      "refused": 3,
+      "duplicate": 3
+    },
+    "minus": {
+      "n": 3,
+      "refused": 3,
+      "number": 3
+    },
+    "bad_decimal": {
+      "n": 3,
+      "refused": 3,
+      "number": 3
+    },
+    "empty": {
+      "n": 3,
+      "refused": 3,
+      "several_numbers": 3
+    },
+    "wrong_label": {
+      "n": 3,
+      "refused": 3,
+      "absent": 3
+    },
+    "subtotal": {
+      "n": 3,
+      "refused": 3,
+      "code_conflict": 3
+    },
+    "item": {
+      "n": 3,
+      "refused": 3,
+      "code_conflict": 3
+    },
+    "payment_mismatch": {
+      "n": 3,
+      "refused": 3,
+      "code_conflict": 3
+    },
+    "two_items": {
+      "n": 3,
+      "refused": 3,
+      "code_conflict": 3
+    },
+    "hidden_total": {
+      "n": 3,
+      "refused": 3,
+      "absent": 3
+    },
+    "low_prices": {
+      "n": 3,
+      "refused": 3,
+      "absent": 3
+    },
+    "prepaid": {
+      "n": 3,
+      "refused": 3,
+      "absent": 3
+    },
+    "two_payments": {
+      "n": 3,
+      "refused": 3,
+      "absent": 3
+    },
+    "double_stamp": {
+      "n": 3,
+      "refused": 3,
+      "code_many": 3
+    },
+    "other_code": {
+      "n": 3,
+      "refused": 3,
+      "code_many": 3
+    },
+    "subtotal_only": {
+      "n": 3,
+      "refused": 3,
+      "absent": 3
+    },
+    "before_discount": {
+      "n": 3,
+      "refused": 3,
+      "absent": 3
+    },
+    "card_debt": {
+      "n": 3,
+      "refused": 3,
+      "absent": 3
+    },
+    "prepayment": {
+      "n": 3,
+      "refused": 3,
+      "absent": 3
+    },
+    "split_tender": {
+      "n": 3,
+      "refused": 3,
+      "absent": 3
+    },
+    "near_totals": {
+      "n": 3,
+      "refused": 3,
+      "absent": 3
+    },
+    "tax_row": {
+      "n": 3,
+      "refused": 3,
+      "absent": 3
+    },
+    "balance_only": {
+      "n": 3,
+      "refused": 3,
+      "absent": 3
+    },
+    "coupon": {
+      "n": 3,
+      "refused": 3,
+      "absent": 3
+    }
+  },
+  "median_ms": 794.01
+}

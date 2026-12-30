@@ -108,9 +108,16 @@ MAP = {
 }
 LEGACY = b"shiro-office-receipt-01"
 MARK = b"shiro-office-receipt-02"
+FISCAL = b"shiro-office-receipt-03"
+SCAN = {
+    "code-shift.png": "code_off",
+    "code-prices.png": "hidden_total",
+    "code-transfer.png": "payment",
+    "code-matched.png": "side",
+}
 
 
-def prepare(folder, seed):
+def prepare(folder, seed, *, fiscal=False):
     from .paper import synthetic
 
     folder.mkdir(parents=True, exist_ok=False)
@@ -119,18 +126,24 @@ def prepare(folder, seed):
     (root / LEAF).write_bytes(source())
     (root / "Поставки.csv").write_text("Счёт;Расход\nA;100\n", encoding="utf8")
     (root / "Доход.csv").write_text("Счёт;Доход\nB;2500\n", encoding="utf8")
-    (folder / "fixture").write_bytes(MARK)
+    (folder / "fixture").write_bytes(FISCAL if fiscal else MARK)
     for name, mode in MAP.items():
         (folder / name).write_bytes(statement(seed, mode))
     till, _ = synthetic(seed, "clear", value=75050)
     (folder / "till.png").write_bytes(cv2.imencode(".png", till)[1].tobytes())
+    if fiscal:
+        from .fiscal import draw
+
+        for name, variant in SCAN.items():
+            page, _ = draw(seed, variant, value=75050)
+            (folder / name).write_bytes(cv2.imencode(".png", page)[1].tobytes())
     (folder / "inputs.json").write_text(
         json.dumps(
             {
                 "seed": seed,
                 "sha256": {
                     s: hashlib.sha256((folder / s).read_bytes()).hexdigest()
-                    for s in (*MAP, "till.png")
+                    for s in [*MAP, "till.png"] + (list(SCAN) if fiscal else [])
                 },
             },
             indent=2,
@@ -142,8 +155,10 @@ def prepare(folder, seed):
 
 def verify(folder, seed):
     marker = (folder / "fixture").read_bytes()
-    require(marker in (LEGACY, MARK), "Неизвестные файлы")
-    present = set(MAP) | ({"till.png"} if marker == MARK else set())
+    require(marker in (LEGACY, MARK, FISCAL), "Неизвестные файлы")
+    present = set(MAP) | ({"till.png"} if marker != LEGACY else set())
+    if marker == FISCAL:
+        present.update(SCAN)
     inputs = json.loads((folder / "inputs.json").read_bytes())
     require(
         inputs["seed"] == seed and set(inputs["sha256"]) == present, "Не тот комплект"
@@ -255,8 +270,16 @@ def verify(folder, seed):
         ("ambiguous", None, False, True),
         ("difference", 75051, False, True),
     ]
-    if marker == MARK:
+    if marker != LEGACY:
         expected.insert(2, ("paper", 75050, False, True))
+    if marker == FISCAL:
+        expected[3:3] = [
+            ("code_shift", None, False, True),
+            ("code_prices", None, False, True),
+            ("code_transfer", 75050, False, True),
+            ("code_matched", 75050, False, True),
+        ]
+        require(clicks.count("Чек с QR") == 1, "Нужен явный выбор чтения QR")
     native = route["transport"].startswith("Win32")
     if native:
         expected.append(("window", 75050, True, False))
@@ -278,7 +301,8 @@ def verify(folder, seed):
     require(
         supplied
         == ["monitor.jpg", "duplicate.png"]
-        + (["till.png"] if marker == MARK else [])
+        + (["till.png"] if marker != LEGACY else [])
+        + (list(SCAN) if marker == FISCAL else [])
         + ["changed.png"]
         + ([] if native else ["matched.png"])
         and len(selected) == 1
@@ -319,6 +343,7 @@ if __name__ == "__main__":
     options = p.add_mutually_exclusive_group(required=True)
     options.add_argument("--prepare", action="store_true")
     options.add_argument("--verify", action="store_true")
+    p.add_argument("--fiscal", action="store_true")
     args = p.parse_args()
     folder = args.folder
     require(
@@ -326,9 +351,12 @@ if __name__ == "__main__":
         "Только отдельная папка",
     )
     if args.prepare:
-        prepare(folder, args.seed)
+        prepare(folder, args.seed, fiscal=args.fiscal)
     else:
-        require((folder / "fixture").read_bytes() == MARK, "Нужен полный сценарий")
+        require(
+            (folder / "fixture").read_bytes() == (FISCAL if args.fiscal else MARK),
+            "Нужен полный сценарий",
+        )
         result = verify(folder, args.seed)
         target = folder / "verified.json"
         if target.exists():

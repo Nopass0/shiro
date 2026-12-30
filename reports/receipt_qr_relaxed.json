@@ -1,0 +1,76 @@
+{
+  "dataset": "cdek-ocr/receipt-ocr-ru",
+  "revision": "50a7383534b3fe498c49eff9e7bb35b20f300eba",
+  "annotations_sha256": "be4bdb9f10ae1e602509f89de15c3fa5c3ded4c471d61ca8c3b47a2d6153a7d3",
+  "images_sha256": "78754b10cc8ab0065006b84759077d738d58eeb2b7429f4c486602dc4bc5fa4a",
+  "split": "validation",
+  "first": 0,
+  "limit": 0,
+  "distinct_downloaded": 117,
+  "zxing_cpp": "3.2.3",
+  "code_only_not_client": {
+    "thermal_sha256": "9233958dd46f54b725fb70ec1a16e8a04413837d19cca84c51be240998c2089d",
+    "aggregate": {
+      "labeled": 118,
+      "images": 118,
+      "read": 74,
+      "correct": 73,
+      "rejected": 44,
+      "disagree": 1,
+      "missing": 0,
+      "unsupported": 0
+    },
+    "reasons": {
+      "code_missing": 42,
+      "code_invalid": 1,
+      "code_many": 1
+    },
+    "median_ms": 49.7,
+    "slowest_ms": 1200.3
+  },
+  "cross_check": {
+    "thermal_sha256": "9233958dd46f54b725fb70ec1a16e8a04413837d19cca84c51be240998c2089d",
+    "aggregate": {
+      "labeled": 118,
+      "images": 118,
+      "read": 15,
+      "correct": 15,
+      "rejected": 103,
+      "disagree": 0,
+      "missing": 0,
+      "unsupported": 0
+    },
+    "reasons": {
+      "several_numbers": 21,
+      "number": 6,
+      "absent": 9,
+      "code_missing": 42,
+      "label": 16,
+      "code_invalid": 1,
+      "code_conflict": 6,
+      "code_many": 1,
+      "duplicate": 1
+    },
+    "median_ms": 664.7,
+    "slowest_ms": 3570.9
+  },
+  "median_when_code_present_ms": 1026.13,
+  "paired": {
+    "1,0": 58,
+    "0,0": 44,
+    "1,1": 15,
+    "-1,0": 1
+  },
+  "sources": {
+    "several_numbers -> several_numbers": 21,
+    "number -> number": 6,
+    "absent -> absent": 9,
+    "label -> label": 16,
+    "repeated -> repeated": 11,
+    "read -> read": 4,
+    "read -> code_conflict": 2,
+    "repeated -> code_conflict": 4,
+    "duplicate -> duplicate": 1
+  },
+  "raw_saved": false
+}
