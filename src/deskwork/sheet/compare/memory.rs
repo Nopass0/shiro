@@ -4,6 +4,8 @@
 
 use std::collections::hash_map::DefaultHasher;
 use std::hash::{Hash, Hasher};
+#[path = "roles.rs"]
+mod roles;
 
 type Vector = Vec<(u64, f32)>;
 pub(super) type Mapping = [[usize; 2]; 2];
@@ -48,17 +50,30 @@ fn stem(word: &str) -> String {
 struct Features {
     terms: Vec<u64>,
     vector: Vector,
+    role: Option<roles::Class>,
+    guards: Vec<u64>,
+}
+fn unit_for<'a>(header: &str, unit: Option<&'a str>) -> Option<&'a str> {
+    let clean = header.trim().to_lowercase().replace('ё', "е");
+    match (unit, clean.as_str()) {
+        (None, "л/с") | (Some("л"), "номер л. счета" | "л. счет") => Some(""),
+        _ => unit,
+    }
 }
 fn features(header: &str, unit: Option<&str>) -> Option<Features> {
+    let unit = unit_for(header, unit)?;
     let header = header
         .to_lowercase()
         .replace('ё', "е")
         .replace("кол-во", "количество")
         .replace('№', " номер ");
-    let unit = unit?;
     let mut vector = vec![];
     let mut terms = vec![];
-    if header.contains(['+', '−', '%', '=', '!', '?', '±', '<', '>', '-', '–', '—']) {
+    let mut words = vec![];
+    let mut guards = vec![];
+    if header.contains(['+', '−', '%', '=', '!', '?', '±', '<', '>', '–', '—'])
+        || !unit.is_empty() && header.contains('-')
+    {
         return None;
     }
     for word in header.split(|c: char| !c.is_alphanumeric() && !matches!(c, '№' | '#')) {
@@ -74,7 +89,7 @@ fn features(header: &str, unit: Option<&str>) -> Option<Features> {
                     "кг" | "kg" | "килограмм" | "килограмма" | "килограммов"
                 ),
                 "л" => matches!(word, "л" | "литр" | "литра" | "литров"),
-                "ч" => matches!(word, "ч" | "час" | "часа" | "часов"),
+                "ч" => word == "ч",
                 _ => false,
             }
         {
@@ -88,6 +103,44 @@ fn features(header: &str, unit: Option<&str>) -> Option<Features> {
         };
         let letters = word.chars().collect::<Vec<_>>();
         let term = tag(stem(word));
+        if word.chars().any(char::is_numeric)
+            || matches!(
+                word,
+                "не" | "нет"
+                    | "без"
+                    | "до"
+                    | "после"
+                    | "предыдущий"
+                    | "прошлый"
+                    | "вместо"
+                    | "возврат"
+                    | "налог"
+                    | "ндс"
+                    | "сегодня"
+                    | "вчера"
+                    | "завтра"
+                    | "год"
+                    | "месяц"
+                    | "день"
+                    | "период"
+                    | "неделя"
+                    | "прогноз"
+                    | "утром"
+                    | "вечером"
+                    | "брутто"
+                    | "нетто"
+                    | "минус"
+                    | "плюс"
+                    | "заказчик"
+                    | "поставщик"
+                    | "отмена"
+                    | "отменено"
+                    | "черновик"
+            )
+        {
+            guards.push(term);
+        }
+        words.push(word);
         terms.push(term);
         vector.push((tag((0, word)), 0.7));
         vector.push((tag((2, term)), 1.2));
@@ -99,13 +152,23 @@ fn features(header: &str, unit: Option<&str>) -> Option<Features> {
         return None;
     }
     terms.sort_unstable();
+    guards.sort_unstable();
+    let role = roles::predict(&words, !unit.is_empty());
+    if let Some(x) = role.filter(|x| x.score >= 0.55 && x.id != 34 && x.id != 64) {
+        vector.push((tag((3, x.id)), (vector.len() as f32 * 2.25).sqrt()));
+    }
     vector.sort_unstable_by_key(|&(k, _)| k);
     vector.dedup_by_key(|p| p.0);
     let norm = dot(&vector, &vector).sqrt();
     for (_, v) in &mut vector {
         *v /= norm;
     }
-    Some(Features { terms, vector })
+    Some(Features {
+        terms,
+        vector,
+        role,
+        guards,
+    })
 }
 
 fn dot(a: &Vector, b: &Vector) -> f32 {
@@ -128,6 +191,7 @@ fn dot(a: &Vector, b: &Vector) -> f32 {
 struct Ranker {
     support: Features,
     weights: Vector,
+    competitors: usize,
 }
 
 impl Ranker {
@@ -171,22 +235,46 @@ impl Ranker {
             }
         }
         Some(Self {
+            competitors: positive.role.map_or(0, |role| {
+                columns
+                    .iter()
+                    .flatten()
+                    .filter_map(|x| x.role)
+                    .filter(|v| v.id == role.id && v.score > 0.25)
+                    .count()
+            }),
             support: Features {
                 terms: positive.terms.clone(),
                 vector: positive.vector.clone(),
+                role: positive.role,
+                guards: positive.guards.clone(),
             },
             weights: weights.into_iter().collect(),
         })
     }
     fn predict(&self, columns: &[Option<Features>]) -> Option<usize> {
-        if columns
+        let mut exact = columns
             .iter()
-            .flatten()
-            .filter(|x| x.terms == self.support.terms)
-            .count()
-            != 1
-        {
-            return None;
+            .enumerate()
+            .filter_map(|(i, x)| (x.as_ref()?.terms == self.support.terms).then_some(i));
+        if let Some(i) = exact.next() {
+            if let Some(old) = self
+                .support
+                .role
+                .filter(|old| old.score > 0.7 && old.id != 34 && old.id != 64)
+            {
+                if columns
+                    .iter()
+                    .flatten()
+                    .filter_map(|x| x.role)
+                    .filter(|v| v.id == old.id && v.score > 0.25)
+                    .count()
+                    > self.competitors
+                {
+                    return None;
+                }
+            }
+            return exact.next().is_none().then_some(i);
         }
         let mut first = None;
         let mut best = f32::NEG_INFINITY;
@@ -206,10 +294,61 @@ impl Ranker {
         }
         let i = first?;
         let x = columns[i].as_ref()?;
-        (best >= 0.15
-            && best - runner >= 0.48
-            && x.terms == self.support.terms
-            && dot(&x.vector, &self.support.vector) >= 0.58)
+        // Потеря или добавление части заголовка может менять смысл. Снять
+        // ограничение разрешают лишь идентификаторы и нейтральные обозначения.
+        if self.support.terms.len() != x.terms.len() {
+            let (short, long) = if x.terms.len() < self.support.terms.len() {
+                (&x.terms, &self.support.terms)
+            } else {
+                (&self.support.terms, &x.terms)
+            };
+            if short.iter().all(|n| long.contains(n)) {
+                let neutral = [
+                    "код",
+                    "номер",
+                    "id",
+                    "всего",
+                    "сумма",
+                    "объем",
+                    "вес",
+                    "масса",
+                    "фактически",
+                    "оценка",
+                    "наименование",
+                    "имя",
+                    "число",
+                    "количество",
+                ];
+                if long
+                    .iter()
+                    .filter(|n| !short.contains(n))
+                    .any(|&n| !neutral.iter().any(|w| n == tag(stem(w))))
+                {
+                    return None;
+                }
+            }
+        }
+        {
+            let old = self.support.role?;
+            let new = x.role?;
+            if old.id != new.id
+                || old.score < 0.70
+                || new.score < 0.70
+                || old.id == 34
+                || old.id == 64
+                || self.support.guards != x.guards
+                || columns
+                    .iter()
+                    .flatten()
+                    .filter_map(|f| f.role)
+                    .filter(|c| c.id == old.id && c.score > 0.25)
+                    .count()
+                    != 1
+            {
+                return None;
+            }
+        }
+        (best >= 0.14 && best - runner >= 0.29 && dot(&x.vector, &self.support.vector) >= 0.50)
             .then_some(i)
     }
 }
@@ -232,7 +371,7 @@ impl Columns<'_> {
         )
     }
     fn unit(&self, [k, v]: [usize; 2]) -> Option<&str> {
-        if self.units.get(k)?.as_deref() != Some("") {
+        if unit_for(self.headers.get(k)?, self.units.get(k)?.as_deref()) != Some("") {
             return None;
         }
         self.units.get(v)?.as_deref().filter(|s| !s.is_empty())

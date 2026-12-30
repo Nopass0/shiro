@@ -1,0 +1,404 @@
+{
+  "seed": 880411,
+  "schemas": 12,
+  "cycles": 1,
+  "tasks": 108,
+  "fit_count": 108,
+  "weights_sha256": "8210256cd4f43d07eea9c3b1fb9aab94ed6dbe624e4ec2762556c413fd60b1b5",
+  "rust_sha256": "f496e18dae094062ef428936392a52f188261d823ea6859dfd989f79caedc2a2",
+  "score": {
+    "stock": {
+      "exact": 0,
+      "wrong": 0,
+      "miss": 24,
+      "refused": 84
+    },
+    "exact": {
+      "exact": 11,
+      "wrong": 11,
+      "miss": 13,
+      "refused": 73
+    },
+    "tokens": {
+      "exact": 11,
+      "wrong": 0,
+      "miss": 13,
+      "refused": 84
+    },
+    "stems": {
+      "exact": 12,
+      "wrong": 0,
+      "miss": 12,
+      "refused": 84
+    },
+    "cosine": {
+      "exact": 16,
+      "wrong": 0,
+      "miss": 8,
+      "refused": 84
+    },
+    "online": {
+      "exact": 16,
+      "wrong": 0,
+      "miss": 8,
+      "refused": 84
+    }
+  },
+  "by_mode": {
+    "перестановка": {
+      "stock": {
+        "exact": 0,
+        "wrong": 0,
+        "miss": 12,
+        "refused": 0
+      },
+      "exact": {
+        "exact": 11,
+        "wrong": 0,
+        "miss": 1,
+        "refused": 0
+      },
+      "tokens": {
+        "exact": 11,
+        "wrong": 0,
+        "miss": 1,
+        "refused": 0
+      },
+      "stems": {
+        "exact": 12,
+        "wrong": 0,
+        "miss": 0,
+        "refused": 0
+      },
+      "cosine": {
+        "exact": 12,
+        "wrong": 0,
+        "miss": 0,
+        "refused": 0
+      },
+      "online": {
+        "exact": 12,
+        "wrong": 0,
+        "miss": 0,
+        "refused": 0
+      }
+    },
+    "внешняя пара": {
+      "stock": {
+        "exact": 0,
+        "wrong": 0,
+        "miss": 12,
+        "refused": 0
+      },
+      "exact": {
+        "exact": 0,
+        "wrong": 0,
+        "miss": 12,
+        "refused": 0
+      },
+      "tokens": {
+        "exact": 0,
+        "wrong": 0,
+        "miss": 12,
+        "refused": 0
+      },
+      "stems": {
+        "exact": 0,
+        "wrong": 0,
+        "miss": 12,
+        "refused": 0
+      },
+      "cosine": {
+        "exact": 4,
+        "wrong": 0,
+        "miss": 8,
+        "refused": 0
+      },
+      "online": {
+        "exact": 4,
+        "wrong": 0,
+        "miss": 8,
+        "refused": 0
+      }
+    },
+    "единица отсутствует": {
+      "stock": {
+        "exact": 0,
+        "wrong": 0,
+        "miss": 0,
+        "refused": 12
+      },
+      "exact": {
+        "exact": 0,
+        "wrong": 0,
+        "miss": 0,
+        "refused": 12
+      },
+      "tokens": {
+        "exact": 0,
+        "wrong": 0,
+        "miss": 0,
+        "refused": 12
+      },
+      "stems": {
+        "exact": 0,
+        "wrong": 0,
+        "miss": 0,
+        "refused": 12
+      },
+      "cosine": {
+        "exact": 0,
+        "wrong": 0,
+        "miss": 0,
+        "refused": 12
+      },
+      "online": {
+        "exact": 0,
+        "wrong": 0,
+        "miss": 0,
+        "refused": 12
+      }
+    },
+    "смена единицы": {
+      "stock": {
+        "exact": 0,
+        "wrong": 0,
+        "miss": 0,
+        "refused": 12
+      },
+      "exact": {
+        "exact": 0,
+        "wrong": 0,
+        "miss": 0,
+        "refused": 12
+      },
+      "tokens": {
+        "exact": 0,
+        "wrong": 0,
+        "miss": 0,
+        "refused": 12
+      },
+      "stems": {
+        "exact": 0,
+        "wrong": 0,
+        "miss": 0,
+        "refused": 12
+      },
+      "cosine": {
+        "exact": 0,
+        "wrong": 0,
+        "miss": 0,
+        "refused": 12
+      },
+      "online": {
+        "exact": 0,
+        "wrong": 0,
+        "miss": 0,
+        "refused": 12
+      }
+    },
+    "двойник": {
+      "stock": {
+        "exact": 0,
+        "wrong": 0,
+        "miss": 0,
+        "refused": 12
+      },
+      "exact": {
+        "exact": 0,
+        "wrong": 11,
+        "miss": 0,
+        "refused": 1
+      },
+      "tokens": {
+        "exact": 0,
+        "wrong": 0,
+        "miss": 0,
+        "refused": 12
+      },
+      "stems": {
+        "exact": 0,
+        "wrong": 0,
+        "miss": 0,
+        "refused": 12
+      },
+      "cosine": {
+        "exact": 0,
+        "wrong": 0,
+        "miss": 0,
+        "refused": 12
+      },
+      "online": {
+        "exact": 0,
+        "wrong": 0,
+        "miss": 0,
+        "refused": 12
+      }
+    },
+    "другое поле": {
+      "stock": {
+        "exact": 0,
+        "wrong": 0,
+        "miss": 0,
+        "refused": 12
+      },
+      "exact": {
+        "exact": 0,
+        "wrong": 0,
+        "miss": 0,
+        "refused": 12
+      },
+      "tokens": {
+        "exact": 0,
+        "wrong": 0,
+        "miss": 0,
+        "refused": 12
+      },
+      "stems": {
+        "exact": 0,
+        "wrong": 0,
+        "miss": 0,
+        "refused": 12
+      },
+      "cosine": {
+        "exact": 0,
+        "wrong": 0,
+        "miss": 0,
+        "refused": 12
+      },
+      "online": {
+        "exact": 0,
+        "wrong": 0,
+        "miss": 0,
+        "refused": 12
+      }
+    },
+    "отрицание": {
+      "stock": {
+        "exact": 0,
+        "wrong": 0,
+        "miss": 0,
+        "refused": 12
+      },
+      "exact": {
+        "exact": 0,
+        "wrong": 0,
+        "miss": 0,
+        "refused": 12
+      },
+      "tokens": {
+        "exact": 0,
+        "wrong": 0,
+        "miss": 0,
+        "refused": 12
+      },
+      "stems": {
+        "exact": 0,
+        "wrong": 0,
+        "miss": 0,
+        "refused": 12
+      },
+      "cosine": {
+        "exact": 0,
+        "wrong": 0,
+        "miss": 0,
+        "refused": 12
+      },
+      "online": {
+        "exact": 0,
+        "wrong": 0,
+        "miss": 0,
+        "refused": 12
+      }
+    },
+    "суффикс": {
+      "stock": {
+        "exact": 0,
+        "wrong": 0,
+        "miss": 0,
+        "refused": 12
+      },
+      "exact": {
+        "exact": 0,
+        "wrong": 0,
+        "miss": 0,
+        "refused": 12
+      },
+      "tokens": {
+        "exact": 0,
+        "wrong": 0,
+        "miss": 0,
+        "refused": 12
+      },
+      "stems": {
+        "exact": 0,
+        "wrong": 0,
+        "miss": 0,
+        "refused": 12
+      },
+      "cosine": {
+        "exact": 0,
+        "wrong": 0,
+        "miss": 0,
+        "refused": 12
+      },
+      "online": {
+        "exact": 0,
+        "wrong": 0,
+        "miss": 0,
+        "refused": 12
+      }
+    },
+    "похожее поле": {
+      "stock": {
+        "exact": 0,
+        "wrong": 0,
+        "miss": 0,
+        "refused": 12
+      },
+      "exact": {
+        "exact": 0,
+        "wrong": 0,
+        "miss": 0,
+        "refused": 12
+      },
+      "tokens": {
+        "exact": 0,
+        "wrong": 0,
+        "miss": 0,
+        "refused": 12
+      },
+      "stems": {
+        "exact": 0,
+        "wrong": 0,
+        "miss": 0,
+        "refused": 12
+      },
+      "cosine": {
+        "exact": 0,
+        "wrong": 0,
+        "miss": 0,
+        "refused": 12
+      },
+      "online": {
+        "exact": 0,
+        "wrong": 0,
+        "miss": 0,
+        "refused": 12
+      }
+    }
+  },
+  "us": {
+    "fit": {
+      "p50": 153.19,
+      "p95": 341.49,
+      "max": 2182.32
+    },
+    "predict": {
+      "p50": 42.85,
+      "p95": 219.34,
+      "max": 2624.35
+    }
+  },
+  "external_sha256": "a2434c87858688e73a22746e8a2d9531c7a55b44ff74c01834f9567346a36eb9"
+}
