@@ -141,7 +141,7 @@ fn slot_view(
     task
 }
 
-fn comparison(ui: &mut Ui, preview: &Preview) -> bool {
+fn comparison(ui: &mut Ui, preview: &Preview, follow: &mut Option<review::Request>) -> bool {
     let mut save = false;
     card(PANEL,13).show(ui,|ui|{
         ui.set_min_width(ui.available_width());
@@ -172,11 +172,7 @@ fn comparison(ui: &mut Ui, preview: &Preview) -> bool {
             }
         });
         if summary.totals[2].is_none(){ui.label(text("Пропущенное или нераспознанное число не заменяю нулём. Неполный итог скрыт.",13.,AMBER));}
-        for i in 0..2 {
-            if preview.footer[i] && (summary.totals[i].is_none()||summary.prior[i]!=summary.totals[i]){
-                ui.label(text(format!("Проверь итог {} выгрузки. В файле стоит {}.",if i==0{"первой"}else{"второй"},money(summary.prior[i])),13.,AMBER));
-            }
-        }
+        *follow=review::offer(ui,preview.discrepancies());
         ui.horizontal_wrapped(|ui|{
             for (name,count) in summary.reasons(){
                 ui.label(text(format!("{name} — {count}"),13.,if name=="Совпало"{MINT}else{INK}));
@@ -318,6 +314,7 @@ impl Panel {
                 self.preview.is_some(),
                 self.active(),
                 self.example.count(),
+                self.review.is_some(),
             ))
             .min_scrolled_height(0.)
             .auto_shrink([false, false])
@@ -349,7 +346,9 @@ impl Panel {
             }
         });
         if close {
-            self.clear();
+            if self.review.take().is_none() {
+                self.clear();
+            }
             return true;
         }
         if free {
@@ -374,6 +373,11 @@ impl Panel {
             ui.label(text(&self.message, 14., AMBER));
         }
         if self.active() || !free {
+            self.review = None;
+            return true;
+        }
+        if self.review.is_some() {
+            self.confirmation(ui);
             return true;
         }
         let mut task = None;
@@ -384,6 +388,8 @@ impl Panel {
             } else if write {
                 let saved = self.saved.take().unwrap();
                 self.start(&ctx, Task::Write(saved));
+            } else {
+                self.review = review::offer(ui, saved.discrepancies);
             }
             return true;
         }
@@ -599,7 +605,7 @@ impl Panel {
             }
         }
         if let Some(result) = &self.preview {
-            if comparison(ui, result) {
+            if comparison(ui, result, &mut self.review) {
                 task = self.preview.take().map(Task::Save);
             } else if example::Example::can_learn(a, b, result) {
                 let (add, replace) = ui.horizontal_wrapped(|ui| {

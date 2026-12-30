@@ -250,6 +250,8 @@ enum Action {
     Download(super::edge::Download),
     Lesson(super::edge::Download),
     Recheck(Snapshot, usize),
+    // Переход из сопоставления двух таблиц только по явному подтверждению.
+    ReviewCopy(Snapshot, usize),
     Destination(Check, bool),
     Save(Check),
     Draft(Report),
@@ -480,6 +482,13 @@ fn perform(
             let raw = source.read(stop)?;
             (source, raw, tab, vec![], None)
         }
+        Action::ReviewCopy(source, tab) => {
+            // Путь не открывает новое разрешение. Сверяем идентичность,
+            // содержимое и отдельно выбираем свободное имя обратимой папки.
+            let target = source.direct_output(true, stop, global)?;
+            let raw = target.read(stop)?;
+            (target, raw, tab, vec![], None)
+        }
         Action::Destination(mut plan, separate) => {
             if plan.csv != csv || plan.view.document.is_some() {
                 return Err(STALE.into());
@@ -699,6 +708,7 @@ impl Sheet {
             }
             Action::Lesson(_)
             | Action::Download(_)
+            | Action::ReviewCopy(..)
             | Action::Destination(_, _)
             | Action::List(_)
             | Action::Select(_)

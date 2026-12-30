@@ -10,6 +10,7 @@ mod inflect;
 mod intent;
 mod memory;
 mod model;
+mod review;
 mod ui;
 mod word_order;
 use condition::{Query, Selection};
@@ -131,6 +132,7 @@ pub(super) struct Panel {
     editor: Option<Context>,
     preview: Option<Box<Preview>>,
     saved: Option<Box<Saved>>,
+    review: Option<review::Request>,
     message: String,
     progress: &'static str,
     job: Option<JoinHandle<Result<ResultView, String>>>,
@@ -160,6 +162,7 @@ impl Panel {
         self.request.clear();
         self.preview = None;
         self.saved = None;
+        self.review = None;
         self.message.clear();
     }
     fn changed_columns(&mut self) {

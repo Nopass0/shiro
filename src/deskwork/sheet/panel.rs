@@ -142,6 +142,14 @@ impl Sheet {
             self.pair.open();
         }
         if !self.training_only && self.pair.ui(ui, free) {
+            if free && !self.active() && !self.global.stopped() {
+                if let Some((source, tab, csv)) = self.pair.take_confirmed() {
+                    self.stop();
+                    self.expanded = true;
+                    self.csv = csv;
+                    self.start(&ctx, Action::ReviewCopy(source, tab));
+                }
+            }
             return true;
         }
         let dropped = ctx.input(|i| {

@@ -917,3 +917,79 @@ fn office_profiles_session_adopts_second_only_after_review() {
 
 #[path = "intent.rs"]
 mod named;
+
+#[test]
+#[ignore = "Для проверок рабочих копий нужен локальный Python"]
+fn check_pair_review_preserves_sheet_and_csv_requires_fresh_matching_copy() {
+    let dir = Fixture::new();
+    let first = dir.first();
+    let other = first.with_file_name("Касса.csv");
+    let raw = "Заказ;Сумма ₽\nA01;1252,12\nА02;47,88\nИтого;1300\n";
+    fs::write(&other, raw).unwrap();
+    let halt = Halt::default();
+    let layout = Layout {
+        tab: 0,
+        csv: Csv {
+            legacy: false,
+            separator: CsvDelimiter::Semicolon,
+        },
+    };
+    let mut panel = Panel::default();
+    panel.open();
+    let picks = [&first, &other].map(|file| {
+        let (snap, _) = Snapshot::load(file.clone(), &halt).unwrap();
+        let mut selected = Slot::read(&root(), snap, layout, vec![], &halt, &halt);
+        selected.loaded.as_mut().unwrap().chosen = [Some(0), Some(1)];
+        selected
+    });
+    let sheets = picks
+        .each_ref()
+        .map(|slot| slot.loaded.as_ref().unwrap().clone());
+    let preview = model::compare(&root(), sheets, true, None, &halt, &halt).unwrap();
+    assert_eq!(
+        preview.discrepancies(),
+        [
+            Some(model::Discrepancy {
+                prior: Some(129900),
+                total: Some(130000)
+            }),
+            None
+        ]
+    );
+    panel.slots = picks.map(Some);
+    panel.preview = Some(Box::new(preview));
+    panel.review = Some(review::Request::Confirm(0));
+    assert!(panel.take_confirmed().is_none());
+    panel.review = Some(review::Request::Approved(1));
+    assert!(panel.take_confirmed().is_none());
+    panel.review = Some(review::Request::Approved(0));
+    let (source, tab, csv) = panel.take_confirmed().unwrap();
+    assert!(panel.take_confirmed().is_none());
+    assert_eq!(source.path(), first);
+    assert_eq!(tab, 0);
+    assert!(csv == layout.csv);
+    let check = |src| perform(&root(), Action::ReviewCopy(src, tab), csv, &halt, &halt);
+    let Outcome::Ready(view) = check(source.clone()).unwrap() else {
+        panic!()
+    };
+    assert!(view.selected.is_empty() && view.source.direct_mode() == Some(true));
+    assert!(!view.source.output().exists());
+    let saved = panel.preview.take().unwrap().save(&halt, &halt).unwrap();
+    assert!(saved.discrepancies[0].is_some() && saved.discrepancies[1].is_none());
+    panel.saved = Some(Box::new(saved));
+    panel.review = Some(review::Request::Approved(0));
+    let taken = panel.take_confirmed().unwrap();
+    assert_eq!(taken.0.path(), first);
+    assert!(!view.source.output().exists());
+    let changed = fs::read_to_string(&first)
+        .unwrap()
+        .replace("1 299", "1 313");
+    fs::write(&first, &changed).unwrap();
+    assert!(check(taken.0).is_err());
+    assert_eq!(fs::read_to_string(&first).unwrap(), changed);
+    assert_eq!(fs::read_to_string(&other).unwrap(), raw);
+    assert!(!view.source.output().exists());
+    panel.review = Some(review::Request::Approved(0));
+    panel.reset();
+    assert!(panel.take_confirmed().is_none());
+}

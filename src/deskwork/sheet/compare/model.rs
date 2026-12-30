@@ -333,6 +333,23 @@ pub(super) struct Preview {
     pub(super) footer: [bool; 2],
 }
 
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub(super) struct Discrepancy {
+    pub(super) prior: Option<i64>,
+    pub(super) total: Option<i64>,
+}
+
+impl Preview {
+    pub(super) fn discrepancies(&self) -> [Option<Discrepancy>; 2] {
+        std::array::from_fn(|i| {
+            let prior = self.data.prior[i];
+            let total = self.data.totals[i];
+            (self.footer[i] && (total.is_none() || prior != total))
+                .then_some(Discrepancy { prior, total })
+        })
+    }
+}
+
 pub(super) fn suggest(
     root: &Path,
     picks: [Pick; 2],
@@ -422,6 +439,7 @@ pub(super) fn compare(
 
 pub(super) struct Saved {
     pub(super) book: Published,
+    pub(super) discrepancies: [Option<Discrepancy>; 2],
     pub(super) draft: Option<(Letter, Vec<u8>)>,
     pub(super) preview: bool,
     pub(super) message: Option<PathBuf>,
@@ -430,6 +448,7 @@ pub(super) struct Saved {
 
 impl Preview {
     pub(super) fn save(self, stop: &Halt, global: &Halt) -> Result<Saved, String> {
+        let discrepancies = self.discrepancies();
         let letter = self.data.body(self.footer);
         let raw = self.data.output;
         let file = payload(raw.data, raw.sha256, 2 << 20)?;
@@ -446,6 +465,7 @@ impl Preview {
         let selection = self.data.subset.as_ref().map(|s| (s.query.draft, s.count));
         Ok(Saved {
             book,
+            discrepancies,
             draft,
             preview: selection.is_some()
                 && self
