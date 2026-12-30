@@ -201,6 +201,15 @@ def fit(args):
 
         tr += make(args.notes)
         dev += make(405, dev=True)
+    if args.short:
+        from bench.short_notes import generate as memos
+
+        if args.notes or args.scope_only or args.office or args.limit:
+            raise ValueError("memo training expects only base replay")
+        if args.short < 0 or not 0 <= args.replay <= len(tr):
+            raise ValueError("invalid number of memos or replay items")
+        tr = memos(args.short) + random.Random(args.seed).sample(tr, args.replay)
+        dev = memos(810, dev=True)
     pairs = training(tr, inputs.tok)
     state = load_file(str(args.resume)) if args.resume else None
     net = SpanNet(args.src, adapter=state is not None and "adapter.weight" in state)
@@ -300,6 +309,8 @@ if __name__ == "__main__":
     p.add_argument("--crossed", type=int, default=0)
     p.add_argument("--scope-only", action="store_true")
     p.add_argument("--notes", type=int, default=0)
+    p.add_argument("--short", type=int, default=0)
+    p.add_argument("--replay", type=int, default=0)
     p.add_argument("--optim", choices=("adam", "shira", "packed"), default="shira")
     p.add_argument("--resume", type=Path)
     p.add_argument("--online", action="store_true")
