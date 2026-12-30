@@ -1,0 +1,902 @@
+{
+  "a5/locked": {
+    "audio_hold/denis": {
+      "raw": {
+        "n": 84,
+        "known": 36,
+        "unknown": 48,
+        "correct": 12,
+        "missed": 24,
+        "wrong": 0,
+        "false": 6,
+        "extra_correct": 0,
+        "extra_wrong": 0
+      },
+      "extended": {
+        "n": 84,
+        "known": 36,
+        "unknown": 48,
+        "correct": 18,
+        "missed": 18,
+        "wrong": 0,
+        "false": 10,
+        "extra_correct": 6,
+        "extra_wrong": 4
+      },
+      "count": 27,
+      "p50_p95_ms": [
+        10.6,
+        25.659
+      ]
+    },
+    "audio_hold/natasha": {
+      "raw": {
+        "n": 84,
+        "known": 36,
+        "unknown": 48,
+        "correct": 21,
+        "missed": 15,
+        "wrong": 0,
+        "false": 7,
+        "extra_correct": 0,
+        "extra_wrong": 0
+      },
+      "extended": {
+        "n": 84,
+        "known": 36,
+        "unknown": 48,
+        "correct": 30,
+        "missed": 6,
+        "wrong": 0,
+        "false": 9,
+        "extra_correct": 9,
+        "extra_wrong": 2
+      },
+      "count": 38,
+      "p50_p95_ms": [
+        9.431,
+        10.508
+      ]
+    },
+    "audio_hold/dmitri": {
+      "raw": {
+        "n": 84,
+        "known": 36,
+        "unknown": 48,
+        "correct": 10,
+        "missed": 26,
+        "wrong": 0,
+        "false": 3,
+        "extra_correct": 0,
+        "extra_wrong": 0
+      },
+      "extended": {
+        "n": 84,
+        "known": 36,
+        "unknown": 48,
+        "correct": 17,
+        "missed": 19,
+        "wrong": 0,
+        "false": 4,
+        "extra_correct": 7,
+        "extra_wrong": 1
+      },
+      "count": 21,
+      "p50_p95_ms": [
+        9.43,
+        9.787
+      ]
+    },
+    "threshold": -0.5
+  },
+  "a6/summary": {
+    "training": {
+      "seed": 1805,
+      "steps": 280,
+      "losses": [
+        0.835369,
+        0.086858
+      ],
+      "train_pairs": 5084,
+      "positive": 957,
+      "params": 689,
+      "state_bytes": 1750
+    },
+    "dev/dmitri": {
+      "raw": {
+        "n": 97,
+        "known": 78,
+        "unknown": 19,
+        "correct": 29,
+        "missed": 49,
+        "wrong": 0,
+        "false": 0,
+        "extra_correct": 0,
+        "extra_wrong": 0
+      },
+      "extended": {
+        "n": 97,
+        "known": 78,
+        "unknown": 19,
+        "correct": 44,
+        "missed": 34,
+        "wrong": 0,
+        "false": 0,
+        "extra_correct": 15,
+        "extra_wrong": 0
+      },
+      "count": 33,
+      "p50_p95_ms": [
+        9.76,
+        11.279
+      ]
+    },
+    "dev/natasha": {
+      "raw": {
+        "n": 78,
+        "known": 78,
+        "unknown": 0,
+        "correct": 49,
+        "missed": 29,
+        "wrong": 0,
+        "false": 0,
+        "extra_correct": 0,
+        "extra_wrong": 0
+      },
+      "extended": {
+        "n": 78,
+        "known": 78,
+        "unknown": 0,
+        "correct": 63,
+        "missed": 15,
+        "wrong": 0,
+        "false": 0,
+        "extra_correct": 14,
+        "extra_wrong": 0
+      },
+      "count": 51,
+      "p50_p95_ms": [
+        9.591,
+        10.723
+      ]
+    },
+    "transfer/denis": {
+      "raw": {
+        "n": 96,
+        "known": 52,
+        "unknown": 44,
+        "correct": 17,
+        "missed": 35,
+        "wrong": 0,
+        "false": 0,
+        "extra_correct": 0,
+        "extra_wrong": 0
+      },
+      "extended": {
+        "n": 96,
+        "known": 52,
+        "unknown": 44,
+        "correct": 30,
+        "missed": 22,
+        "wrong": 0,
+        "false": 0,
+        "extra_correct": 13,
+        "extra_wrong": 0
+      },
+      "count": 23,
+      "p50_p95_ms": [
+        9.969,
+        11.21
+      ]
+    },
+    "transfer/natasha": {
+      "raw": {
+        "n": 96,
+        "known": 52,
+        "unknown": 44,
+        "correct": 31,
+        "missed": 21,
+        "wrong": 0,
+        "false": 0,
+        "extra_correct": 0,
+        "extra_wrong": 0
+      },
+      "extended": {
+        "n": 96,
+        "known": 52,
+        "unknown": 44,
+        "correct": 39,
+        "missed": 13,
+        "wrong": 0,
+        "false": 0,
+        "extra_correct": 8,
+        "extra_wrong": 0
+      },
+      "count": 27,
+      "p50_p95_ms": [
+        9.553,
+        10.809
+      ]
+    },
+    "out/denis": {
+      "raw": {
+        "n": 21,
+        "known": 0,
+        "unknown": 21,
+        "correct": 0,
+        "missed": 0,
+        "wrong": 0,
+        "false": 0,
+        "extra_correct": 0,
+        "extra_wrong": 0
+      },
+      "extended": {
+        "n": 21,
+        "known": 0,
+        "unknown": 21,
+        "correct": 0,
+        "missed": 0,
+        "wrong": 0,
+        "false": 0,
+        "extra_correct": 0,
+        "extra_wrong": 0
+      },
+      "count": 0,
+      "p50_p95_ms": []
+    },
+    "out/natasha": {
+      "raw": {
+        "n": 19,
+        "known": 0,
+        "unknown": 19,
+        "correct": 0,
+        "missed": 0,
+        "wrong": 0,
+        "false": 0,
+        "extra_correct": 0,
+        "extra_wrong": 0
+      },
+      "extended": {
+        "n": 19,
+        "known": 0,
+        "unknown": 19,
+        "correct": 0,
+        "missed": 0,
+        "wrong": 0,
+        "false": 0,
+        "extra_correct": 0,
+        "extra_wrong": 0
+      },
+      "count": 0,
+      "p50_p95_ms": []
+    },
+    "test/dmitri": {
+      "raw": {
+        "n": 142,
+        "known": 78,
+        "unknown": 64,
+        "correct": 26,
+        "missed": 52,
+        "wrong": 0,
+        "false": 0,
+        "extra_correct": 0,
+        "extra_wrong": 0
+      },
+      "extended": {
+        "n": 142,
+        "known": 78,
+        "unknown": 64,
+        "correct": 40,
+        "missed": 38,
+        "wrong": 0,
+        "false": 0,
+        "extra_correct": 14,
+        "extra_wrong": 0
+      },
+      "count": 39,
+      "p50_p95_ms": [
+        9.372,
+        11.299
+      ]
+    },
+    "test/natasha": {
+      "raw": {
+        "n": 142,
+        "known": 78,
+        "unknown": 64,
+        "correct": 43,
+        "missed": 35,
+        "wrong": 0,
+        "false": 0,
+        "extra_correct": 0,
+        "extra_wrong": 0
+      },
+      "extended": {
+        "n": 142,
+        "known": 78,
+        "unknown": 64,
+        "correct": 57,
+        "missed": 21,
+        "wrong": 0,
+        "false": 0,
+        "extra_correct": 14,
+        "extra_wrong": 0
+      },
+      "count": 48,
+      "p50_p95_ms": [
+        10.169,
+        11.467
+      ]
+    },
+    "check/natasha": {
+      "raw": {
+        "n": 112,
+        "known": 62,
+        "unknown": 50,
+        "correct": 35,
+        "missed": 27,
+        "wrong": 0,
+        "false": 0,
+        "extra_correct": 0,
+        "extra_wrong": 0
+      },
+      "extended": {
+        "n": 112,
+        "known": 62,
+        "unknown": 50,
+        "correct": 43,
+        "missed": 19,
+        "wrong": 0,
+        "false": 0,
+        "extra_correct": 8,
+        "extra_wrong": 0
+      },
+      "count": 32,
+      "p50_p95_ms": [
+        9.633,
+        12.586
+      ]
+    },
+    "audio_hold/denis": {
+      "raw": {
+        "n": 84,
+        "known": 36,
+        "unknown": 48,
+        "correct": 12,
+        "missed": 24,
+        "wrong": 0,
+        "false": 1,
+        "extra_correct": 0,
+        "extra_wrong": 0
+      },
+      "extended": {
+        "n": 84,
+        "known": 36,
+        "unknown": 48,
+        "correct": 18,
+        "missed": 18,
+        "wrong": 0,
+        "false": 1,
+        "extra_correct": 6,
+        "extra_wrong": 0
+      },
+      "count": 22,
+      "p50_p95_ms": [
+        9.855,
+        11.16
+      ]
+    },
+    "audio_hold/natasha": {
+      "raw": {
+        "n": 84,
+        "known": 36,
+        "unknown": 48,
+        "correct": 21,
+        "missed": 15,
+        "wrong": 0,
+        "false": 2,
+        "extra_correct": 0,
+        "extra_wrong": 0
+      },
+      "extended": {
+        "n": 84,
+        "known": 36,
+        "unknown": 48,
+        "correct": 30,
+        "missed": 6,
+        "wrong": 0,
+        "false": 2,
+        "extra_correct": 9,
+        "extra_wrong": 0
+      },
+      "count": 31,
+      "p50_p95_ms": [
+        9.74,
+        42.235
+      ]
+    },
+    "audio_hold/dmitri": {
+      "raw": {
+        "n": 84,
+        "known": 36,
+        "unknown": 48,
+        "correct": 10,
+        "missed": 26,
+        "wrong": 0,
+        "false": 1,
+        "extra_correct": 0,
+        "extra_wrong": 0
+      },
+      "extended": {
+        "n": 84,
+        "known": 36,
+        "unknown": 48,
+        "correct": 17,
+        "missed": 19,
+        "wrong": 0,
+        "false": 1,
+        "extra_correct": 7,
+        "extra_wrong": 0
+      },
+      "count": 18,
+      "p50_p95_ms": [
+        9.294,
+        11.307
+      ]
+    },
+    "threshold": -0.5
+  },
+  "a7/blind": {
+    "blind/denis": {
+      "raw": {
+        "n": 64,
+        "known": 32,
+        "unknown": 32,
+        "correct": 0,
+        "missed": 32,
+        "wrong": 0,
+        "false": 0,
+        "extra_correct": 0,
+        "extra_wrong": 0
+      },
+      "extended": {
+        "n": 64,
+        "known": 32,
+        "unknown": 32,
+        "correct": 0,
+        "missed": 32,
+        "wrong": 0,
+        "false": 0,
+        "extra_correct": 0,
+        "extra_wrong": 0
+      },
+      "count": 0,
+      "p50_p95_ms": []
+    },
+    "blind/natasha": {
+      "raw": {
+        "n": 64,
+        "known": 32,
+        "unknown": 32,
+        "correct": 0,
+        "missed": 32,
+        "wrong": 0,
+        "false": 0,
+        "extra_correct": 0,
+        "extra_wrong": 0
+      },
+      "extended": {
+        "n": 64,
+        "known": 32,
+        "unknown": 32,
+        "correct": 0,
+        "missed": 32,
+        "wrong": 0,
+        "false": 0,
+        "extra_correct": 0,
+        "extra_wrong": 0
+      },
+      "count": 0,
+      "p50_p95_ms": []
+    },
+    "blind/dmitri": {
+      "raw": {
+        "n": 64,
+        "known": 32,
+        "unknown": 32,
+        "correct": 0,
+        "missed": 32,
+        "wrong": 0,
+        "false": 0,
+        "extra_correct": 0,
+        "extra_wrong": 0
+      },
+      "extended": {
+        "n": 64,
+        "known": 32,
+        "unknown": 32,
+        "correct": 0,
+        "missed": 32,
+        "wrong": 0,
+        "false": 0,
+        "extra_correct": 0,
+        "extra_wrong": 0
+      },
+      "count": 0,
+      "p50_p95_ms": []
+    },
+    "threshold": -0.5
+  },
+  "c3/training": {
+    "seed": 3511,
+    "steps": 460,
+    "losses": [
+      0.812458,
+      0.011357
+    ],
+    "train_pairs": 14623,
+    "positive": 1912,
+    "params": 961,
+    "state_bytes": 2362,
+    "inputs": 1132,
+    "extras": [
+      "compound/denis",
+      "compound/dmitri",
+      "detours/dmitri"
+    ],
+    "guide": "d2969a209acb9ff2a776ecc4a4dad6af3ac5bca8d5a6912fe3eac8af3d2b6919",
+    "stories": "055df324f43bd35fe57da32a499612577e442f63c861ff6a22d3dbadaf2ee81d"
+  },
+  "c3/dev": {
+    "cut": 1.0,
+    "gap": 1.7,
+    "blind/text": {
+      "n": 64,
+      "known": 32,
+      "other": 32,
+      "mode": {
+        "text": 64
+      },
+      "considered": 58,
+      "correct": 11,
+      "wrong": 0,
+      "false": 0,
+      "missed": 21
+    },
+    "blind/denis": {
+      "n": 64,
+      "known": 32,
+      "other": 32,
+      "mode": {
+        "joined": 26,
+        "single": 16,
+        "suffix": 4,
+        "split": 18
+      },
+      "considered": 33,
+      "correct": 7,
+      "wrong": 0,
+      "false": 0,
+      "missed": 25
+    },
+    "blind/natasha": {
+      "n": 64,
+      "known": 32,
+      "other": 32,
+      "mode": {
+        "suffix": 9,
+        "single": 19,
+        "split": 15,
+        "joined": 21
+      },
+      "considered": 34,
+      "correct": 9,
+      "wrong": 0,
+      "false": 0,
+      "missed": 23
+    },
+    "blind/dmitri": {
+      "n": 64,
+      "known": 32,
+      "other": 32,
+      "mode": {
+        "joined": 30,
+        "single": 16,
+        "suffix": 2,
+        "split": 16
+      },
+      "considered": 37,
+      "correct": 6,
+      "wrong": 0,
+      "false": 0,
+      "missed": 26
+    },
+    "audio_hold/text": {
+      "n": 84,
+      "known": 36,
+      "other": 48,
+      "mode": {
+        "text": 84
+      },
+      "considered": 4,
+      "correct": 1,
+      "wrong": 0,
+      "false": 0,
+      "missed": 35
+    },
+    "check/text": {
+      "n": 112,
+      "known": 62,
+      "other": 50,
+      "mode": {
+        "text": 112
+      },
+      "considered": 7,
+      "correct": 4,
+      "wrong": 0,
+      "false": 0,
+      "missed": 58
+    }
+  },
+  "c3/frozen": {
+    "cut": 1.0,
+    "gap": 1.7,
+    "longtest/text": {
+      "n": 70,
+      "known": 35,
+      "other": 35,
+      "mode": {
+        "text": 70
+      },
+      "considered": 59,
+      "correct": 10,
+      "wrong": 0,
+      "false": 0,
+      "missed": 25
+    },
+    "longtest/denis": {
+      "n": 70,
+      "known": 35,
+      "other": 35,
+      "mode": {
+        "joined": 24,
+        "single": 33,
+        "suffix": 5,
+        "split": 8
+      },
+      "considered": 46,
+      "correct": 4,
+      "wrong": 0,
+      "false": 0,
+      "missed": 31
+    },
+    "longtest/natasha": {
+      "n": 70,
+      "known": 35,
+      "other": 35,
+      "mode": {
+        "joined": 13,
+        "single": 39,
+        "suffix": 12,
+        "split": 5,
+        "cancelled": 1
+      },
+      "considered": 41,
+      "correct": 5,
+      "wrong": 0,
+      "false": 0,
+      "missed": 30
+    },
+    "longtest/dmitri": {
+      "n": 70,
+      "known": 35,
+      "other": 35,
+      "mode": {
+        "joined": 24,
+        "single": 33,
+        "suffix": 4,
+        "split": 8,
+        "cancelled": 1
+      },
+      "considered": 46,
+      "correct": 6,
+      "wrong": 0,
+      "false": 0,
+      "missed": 29
+    }
+  },
+  "c3/routes": {
+    "text": {
+      "counts": {
+        "items": 70,
+        "known": 35,
+        "turns": 70,
+        "multi": 0,
+        "empty": 0,
+        "context": 10,
+        "joined": 0,
+        "proposals": 1,
+        "route_chat": 66,
+        "correct": 10,
+        "other": 35,
+        "missed": 25,
+        "route_action": 1,
+        "route_error": 3
+      },
+      "errors": [],
+      "p50_p95_ms": [
+        22.1,
+        40.712
+      ]
+    },
+    "dmitri": {
+      "counts": {
+        "items": 70,
+        "known": 35,
+        "turns": 79,
+        "multi": 9,
+        "empty": 0,
+        "context": 6,
+        "joined": 24,
+        "proposals": 1,
+        "route_chat": 76,
+        "correct": 6,
+        "other": 35,
+        "missed": 28,
+        "route_action": 1,
+        "route_error": 1,
+        "after_extra_turn": 1,
+        "route_stop": 1
+      },
+      "errors": [],
+      "p50_p95_ms": [
+        19.396,
+        32.408
+      ]
+    },
+    "denis": {
+      "counts": {
+        "items": 70,
+        "known": 35,
+        "turns": 78,
+        "multi": 8,
+        "empty": 0,
+        "context": 4,
+        "joined": 24,
+        "proposals": 2,
+        "route_chat": 74,
+        "correct": 4,
+        "other": 35,
+        "missed": 30,
+        "route_action": 2,
+        "route_error": 1,
+        "after_extra_turn": 1,
+        "route_ask": 1
+      },
+      "errors": [],
+      "p50_p95_ms": [
+        19.074,
+        30.884
+      ]
+    },
+    "natasha": {
+      "counts": {
+        "items": 70,
+        "known": 35,
+        "turns": 74,
+        "multi": 5,
+        "empty": 1,
+        "context": 5,
+        "joined": 13,
+        "proposals": 1,
+        "route_chat": 71,
+        "missed": 30,
+        "other": 35,
+        "correct": 5,
+        "route_action": 1,
+        "route_error": 2
+      },
+      "errors": [],
+      "p50_p95_ms": [
+        20.966,
+        35.744
+      ]
+    }
+  },
+  "c3/routes_fixed": {
+    "text": {
+      "counts": {
+        "items": 70,
+        "known": 35,
+        "turns": 70,
+        "multi": 0,
+        "empty": 0,
+        "context": 10,
+        "joined": 0,
+        "proposals": 0,
+        "route_chat": 70,
+        "correct": 10,
+        "other": 35,
+        "missed": 25
+      },
+      "errors": [],
+      "p50_p95_ms": [
+        29.144,
+        51.975
+      ]
+    },
+    "dmitri": {
+      "counts": {
+        "items": 70,
+        "known": 35,
+        "turns": 79,
+        "multi": 9,
+        "empty": 0,
+        "context": 6,
+        "joined": 24,
+        "proposals": 0,
+        "route_chat": 78,
+        "correct": 6,
+        "other": 35,
+        "missed": 28,
+        "after_extra_turn": 1,
+        "route_stop": 1
+      },
+      "errors": [],
+      "p50_p95_ms": [
+        19.347,
+        34.882
+      ]
+    },
+    "denis": {
+      "counts": {
+        "items": 70,
+        "known": 35,
+        "turns": 78,
+        "multi": 8,
+        "empty": 0,
+        "context": 4,
+        "joined": 24,
+        "proposals": 0,
+        "route_chat": 77,
+        "correct": 4,
+        "other": 35,
+        "missed": 30,
+        "after_extra_turn": 1,
+        "route_ask": 1
+      },
+      "errors": [],
+      "p50_p95_ms": [
+        17.916,
+        39.45
+      ]
+    },
+    "natasha": {
+      "counts": {
+        "items": 70,
+        "known": 35,
+        "turns": 74,
+        "multi": 5,
+        "empty": 1,
+        "context": 5,
+        "joined": 13,
+        "proposals": 0,
+        "route_chat": 73,
+        "missed": 30,
+        "other": 35,
+        "correct": 5,
+        "route_error": 1
+      },
+      "errors": [],
+      "p50_p95_ms": [
+        16.093,
+        38.99
+      ]
+    }
+  },
+  "weights": {
+    "help_acoustic.npz": "fb016d1192a550ab5fa93942c16564c6b4076af02e69f1e65d95337fee2a58f5",
+    "help_context.npz": "ca4301dc718e23723dca6c71d977ccfdca3030fe2a46840f3705dacdaa067f88",
+    "windows_help.npz": "5655de5623372bb52a11319893a3343767c68edd93b565dff8bf5f5664f4b1b7"
+  }
+}
