@@ -126,7 +126,7 @@ def run(args):
     checked = verified_count(
         [(s, t) for s, t, _ in prompts], ROOT, ROOT / "cl15/report.json"
     )
-    voice = DesktopVoice(args.base, threads=1, pacing=True)
+    voice = DesktopVoice(args.base, threads=1, pacing=True, final_clock=False)
     if not voice.clusters or not voice.boundaries:
         raise ValueError("requires cl15 profiles")
     voice.fast_cpu = False

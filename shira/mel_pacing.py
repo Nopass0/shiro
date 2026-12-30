@@ -35,7 +35,7 @@ _PREPOSITION = frozenset(
 _VOWEL = "аеёиоуыэюя"
 
 
-def quiet_rows(plain, spans, prior, rate, boundaries):
+def quiet_rows(plain, spans, prior, rate, boundaries, *, joins=False):
     """Map Vocos rows to the original 10.67 ms mel rows, or None for identity."""
     n = int(spans.sum())
     if n < 49 or len(spans) != len(plain):
@@ -51,8 +51,17 @@ def quiet_rows(plain, spans, prior, rate, boundaries):
             or gap.right in _CONNECTIVE
         ):
             continue
+        # The narrower mode only touches a very long silence *before*
+        # a preposition. After a single consonant the alignment often puts
+        # that preposition's entire sound into the following space.
+        if joins and (
+            not 14 <= spans[i] <= 34
+            or len(gap.left) < 3
+            or gap.right not in _PREPOSITION
+        ):
+            continue
         evidence = float(boundaries.logit(gap))
-        if evidence > 0.24:
+        if evidence > (-1.0 if joins else 0.24):
             continue
         # Preserve a larger rest where a semantic boundary is plausible.
         t = min(1.0, max(0.0, (evidence + 1.35) / 1.5))
@@ -62,6 +71,8 @@ def quiet_rows(plain, spans, prior, rate, boundaries):
             reserve += 1.5
         width = int(spans[i])
         want = min(width - round(reserve * rate / 1.09), round(0.8 * width))
+        if joins:
+            want = min(want, width - 5, 11)
         if want < 3:
             continue
         if level is None:
@@ -72,7 +83,7 @@ def quiet_rows(plain, spans, prior, rate, boundaries):
             level = 10 * np.log10(energy)
             level -= np.percentile(level, 90)
         start = int(spans[:i].sum())
-        safe = level[start : start + width] < -33
+        safe = level[start : start + width] < (-37 if joins else -33)
         safe[0] = safe[-1] = False
         edges = np.diff(safe.astype(np.int8))
         left = np.flatnonzero(edges > 0) + 1
@@ -82,7 +93,7 @@ def quiet_rows(plain, spans, prior, rate, boundaries):
         best = int(np.argmax(lengths))
         length = int(lengths[best])
         count = min(want, length - 2)
-        if count < 3:
+        if count < (8 if joins else 3):
             continue
         k = start + int(left[best]) + (length - count) // 2
         if keep is None:

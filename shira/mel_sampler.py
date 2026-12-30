@@ -160,7 +160,9 @@ class DesktopVoice:
         self.breaths = bool(breaths)
         self.connected = bool(connected)
         self.links = bool(links)
-        self.pacing = bool(pacing)
+        if pacing not in (False, True, "joins"):
+            raise ValueError("expected pacing=False, True or 'joins'")
+        self.pacing = pacing
         self.final_clock = bool(final_clock)
         self.numbers = bool(numbers)
         self.questions = bool(questions)
@@ -316,6 +318,7 @@ class DesktopVoice:
             word_release=self.word_release,
             clusters=self.clusters,
             pacing=self.boundaries if self.pacing else None,
+            joins=self.pacing == "joins",
             final_clock=self.final_clock,
             questions=(
                 self.questions

@@ -402,7 +402,12 @@ class StreamingSynth(Synth):
                 and not self.settings.get("marked")
             ):
                 rows = mel_pacing.quiet_rows(
-                    plain, spans, prior, self.settings["rate"], boundaries
+                    plain,
+                    spans,
+                    prior,
+                    self.settings["rate"],
+                    boundaries,
+                    joins=self.settings.get("joins", False),
                 )
                 if rows is not None:
                     return n, cond, prior, None, None, rows

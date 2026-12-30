@@ -9,7 +9,9 @@ from shira.mel_stream import StreamingSynth
 from shira.vocos import HOP
 
 
-def candidate(plain, position, *, quiet=14, width=16, level=-50.0, logit=-3.0):
+def candidate(
+    plain, position, *, quiet=14, width=16, level=-50.0, logit=-3.0, joins=False
+):
     text = plain.replace("|", " ")
     lengths = np.full(len(text), 5, "i4")
     lengths[position] = width
@@ -19,7 +21,7 @@ def candidate(plain, position, *, quiet=14, width=16, level=-50.0, logit=-3.0):
     # Model units are half log-amplitude. Make a calibrated gap in the prior.
     prior.reshape(-1, 100)[start + 1 : start + 1 + quiet] = level * np.log(10) / 40
     profile = SimpleNamespace(logit=lambda gap: logit)
-    return quiet_rows(text, lengths, prior, 1.09, profile), total, start
+    return quiet_rows(text, lengths, prior, 1.09, profile, joins=joins), total, start
 
 
 def test_remap_keeps_letters_and_guard_rows():
@@ -46,6 +48,32 @@ def test_remap_keeps_letters_and_guard_rows():
 )
 def test_no_edit_of_conjunction_punctuation_short_and_voiced_gaps(word, options):
     assert candidate(word, word.index("|"), **options)[0] is None
+
+
+def test_retain_a_brief_rest_during_narrow_prepositional_join():
+    text = "выиграть|у соперника."
+    rows, n, start = candidate(
+        text, text.index("|"), joins=True, width=15, quiet=13, logit=-1.67
+    )
+    assert len(rows) == n - 10
+    np.testing.assert_array_equal(rows, np.r_[0 : start + 2, start + 12 : n])
+
+
+@pytest.mark.parametrize(
+    "text, options",
+    [
+        ("темам|новые записи.", {}),
+        ("идти в|правый зал.", {}),
+        ("возле|у окна.", {"width": 13, "quiet": 11}),
+        ("сразу|на экране.", {"width": 35}),
+        ("отдать|у двери.", {"logit": -0.8}),
+        ("отдать|у двери.", {"level": -35}),
+        ("отдать|у двери.", {"quiet": 9}),
+    ],
+)
+def test_narrow_joins_protect_ordinary_pauses(text, options):
+    assert candidate(text, text.index("|"), **options)[0] is not None
+    assert candidate(text, text.index("|"), joins=True, **options)[0] is None
 
 
 class Flow:
@@ -121,7 +149,8 @@ def test_identical_noise_and_stream_across_odd_skip_at_block_boundary(
     not Path("runs/mel90-base/mel/flow.onnx").is_file(),
     reason="optional local speech graphs",
 )
-def test_client_never_keeps_timeline_after_cancellation(tmp_path):
+@pytest.mark.parametrize("pacing", [True, "joins"])
+def test_client_never_keeps_timeline_after_cancellation(tmp_path, pacing):
     from shira.mel_sampler import DesktopVoice
 
     base = Path("runs/mel90-base")
@@ -136,7 +165,7 @@ def test_client_never_keeps_timeline_after_cancellation(tmp_path):
         except OSError:
             pytest.skip("local graph link unavailable")
         base = tmp_path
-    v = DesktopVoice(base, threads=1, pacing=True)
+    v = DesktopVoice(base, threads=1, pacing=pacing, final_clock=False)
     v.fast_cpu = False
     if not v.boundaries:
         pytest.skip("matching voice profiles not installed")
@@ -154,8 +183,10 @@ def test_client_never_keeps_timeline_after_cancellation(tmp_path):
     v.pacing = False
     baseline = np.concatenate(list(v.stream(phrase, style="focused", rate=0.87)))
     assert len(baseline) > len(reference)
+    if pacing == "joins":
+        assert len(baseline) - len(reference) == 10 * HOP
     # User annotations take priority.
     explicit = "Вперв+ые удал+ось в+ыиграть у теб+я ферз+я!"
     expected = np.concatenate(list(v.stream(explicit)))
-    v.pacing = True
+    v.pacing = pacing
     np.testing.assert_array_equal(expected, np.concatenate(list(v.stream(explicit))))

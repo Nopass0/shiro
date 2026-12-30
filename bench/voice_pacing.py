@@ -173,7 +173,7 @@ def render(a, prompts):
     checked = verified_count(
         [(s, t) for s, t, _ in prompts], ROOT, ROOT / "cl15/report.json"
     )
-    voice = DesktopVoice(a.base, threads=1)
+    voice = DesktopVoice(a.base, threads=1, pacing=False, final_clock=False)
     if voice.boundaries is None or not voice.clusters:
         raise ValueError("requires calibrated cl15 with boundaries")
     voice.fast_cpu = False
