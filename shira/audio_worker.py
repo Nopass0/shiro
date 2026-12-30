@@ -45,6 +45,7 @@ class Audio:
         self.listen_id = 0
         self.race = 0
         self.support = False
+        self.document = False
         self.pause = ChatPause()
         self.pause_lock = threading.RLock()
         self.front = None
@@ -71,7 +72,7 @@ class Audio:
             if item.get("id", self.min_id) < self.min_id or not self.listen_id:
                 return
             events = (item,)
-            if self.front is not None and self.support and not self.race:
+            if self.front is not None and self.support and not self.race and not getattr(self, "document", False):
                 events = self.pause.route(item, self.front.frames["mic"])
             for event in events:
                 self.emit(dict(**event, generation=self.listen_id))
@@ -124,13 +125,16 @@ class Audio:
         elif op == "support":
             if self.listen_id and obj.get("generation") == self.listen_id:
                 with self.pause_lock:
-                    if self.support != (obj.get("chat") is True):
+                    doc = obj.get("chat") is True and obj.get("document") is True
+                    if self.support != (obj.get("chat") is True) or doc != getattr(self, "document", False):
                         self.pause.clear()
                     self.support = obj.get("chat") is True
+                    self.document = doc
         elif op == "setup":
             with self.pause_lock:
                 self.pause.clear()
                 self.support = obj.get("chat") is True
+                self.document = False
                 self.race = 0
                 self.listen_id = int(obj.get("generation", 0))
                 if self.front is not None:
@@ -221,7 +225,7 @@ class Audio:
             if self.race:
                 item = (item[0], item[1], self.race)
             elif self.support:
-                item = (item[0], item[1], "chat")
+                item = (item[0], item[1], "document" if getattr(self,"document", False) else "chat")
         try:
             self.asr.put_nowait(item)
         except queue.Full:

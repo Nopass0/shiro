@@ -218,6 +218,7 @@ class Decoder:
         self.ear = ear
         self.support = support
         self.in_chat = False
+        self.in_file = False
         self.notify = notify
         self.serial = None
         self.prev = ""
@@ -230,9 +231,10 @@ class Decoder:
             self.net.reset()
             self.race = x if mode == "start" and type(x) is int and x > 0 else 0
             self.in_chat = mode == "start" and x == "chat" and self.support is not None
+            self.in_file = mode == "start" and x == "document"
             if self.race and self.ear is not None:
                 self.net.turn_scores = []
-            elif self.in_chat:
+            elif self.in_chat or self.in_file:
                 self.net.score_limit = 18
                 self.net.turn_scores = []
             return
@@ -321,6 +323,12 @@ class Decoder:
                         vote = intent(clean(text))
                     if vote is not None:
                         result["race_vote"] = vote
+            elif self.in_file and not key and self.net.turn_scores:
+                from .named_speech import encode
+
+                audio_hint = encode(text, self.net.turn_scores)
+                if audio_hint:
+                    result["file_scores"] = audio_hint
             elif self.in_chat and not key and self.net.turn_scores:
                 # A hint can only select read-only help. Keep the plain
                 # transcript even if the optional support model fails.
@@ -336,4 +344,5 @@ class Decoder:
         else:
             self.notify({"event": "ended", "id": serial})
         self.serial = None
+        self.in_file = False
         self.net.reset()

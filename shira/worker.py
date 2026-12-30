@@ -1014,6 +1014,7 @@ def run(base, models, gguf, folder, stdin, stdout):
                 if obj.get("cmd") == "excerpt":
                     obj.pop("excerpt", None)
                     obj.pop("query", None)
+                    obj.pop("file_scores", None)
     finally:
         camera.close()
         desk.close()

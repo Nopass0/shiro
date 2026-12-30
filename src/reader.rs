@@ -72,7 +72,17 @@ type Task = JoinHandle<Result<Completed, String>>;
 pub struct Reader {
     open: bool,
     draft: String,
-    queued: Option<String>,
+    queued: Option<(String, bool)>,
+    // A new file always starts silent. Only a final microphone question in
+    // this document may arm the next verified quote for automatic playout.
+    hands_free: bool,
+    ask_aloud: bool,
+    say_reply: bool,
+    file_scores: Option<String>,
+    selected: Option<(String, bool)>,
+    choices: Vec<String>,
+    chosen: Option<usize>,
+    choose_until: Option<std::time::Instant>,
     doc: Option<Arc<Document>>,
     task: Option<Task>,
     halt: Halt,
@@ -99,14 +109,129 @@ impl Reader {
         if self.task.is_some() {
             self.halt.stop();
         }
-        if self.working() {
+        if self.working() || !self.choices.is_empty() {
             self.notice = "Остановлено.".into();
         }
         self.queued = None;
         self.pending = None;
+        self.drop_choices();
+        self.disarm();
+    }
+    fn disarm(&mut self) {
+        self.ask_aloud = false;
+        self.say_reply = false;
+        self.file_scores = None;
+        if let Some((_, from_mic)) = &mut self.queued {
+            *from_mic = false;
+        }
+    }
+    fn drop_choices(&mut self) {
+        self.choices.clear();
+        self.chosen = None;
+        self.choose_until = None;
+    }
+    pub(crate) fn choosing(&self) -> bool {
+        self.open
+            && self.hands_free
+            && !self.working()
+            && !self.choices.is_empty()
+            && self
+                .choose_until
+                .is_some_and(|v| v > std::time::Instant::now())
+    }
+    pub(crate) fn offer_choices(&mut self, choices: Option<&Vec<serde_json::Value>>) {
+        self.drop_choices();
+        let Some(names) = choices else { return };
+        if !self.say_reply
+            || !self.open
+            || !self.hands_free
+            || !(2..=4).contains(&names.len())
+            || self.literal.is_some()
+            || self.requested != Some(0)
+            || !self.unchanged()
+        {
+            return;
+        }
+        let Some(line) = self.found.as_ref().and_then(|r| r.quotes.first()) else {
+            return;
+        };
+        let mut list = Vec::<String>::new();
+        for item in names {
+            let Some(s) = item.as_str() else { return };
+            if s.is_empty()
+                || s.chars().count() > 32
+                || !s.chars().all(|v| v.is_alphanumeric() || v == ' ')
+                || !line.text.contains(s)
+                || list.iter().any(|p| p.to_lowercase() == s.to_lowercase())
+            {
+                return;
+            }
+            list.push(s.to_owned());
+        }
+        self.choices = list;
+        self.choose_until = Some(std::time::Instant::now() + std::time::Duration::from_secs(30));
+    }
+    fn choose(&mut self, n: usize) -> bool {
+        if !self.choosing() || n >= self.choices.len() || !self.unchanged() {
+            self.drop_choices();
+            self.disarm();
+            self.notice = "Выбор уже недоступен. Проверь файл и задай вопрос ещё раз.".into();
+            return false;
+        }
+        self.say_reply = true;
+        self.chosen = Some(n);
+        true
+    }
+    fn ordinal(&self, s: &str) -> Option<usize> {
+        if !self.choosing() {
+            return None;
+        }
+        match s {
+            "первый"
+            | "первый вариант"
+            | "вариант один"
+            | "вариант номер один"
+            | "первый проект" => Some(0),
+            "второй" | "второй вариант" | "вариант два" | "вариант номер два" | "второй проект" => {
+                Some(1)
+            }
+            "третий" | "третий вариант" | "вариант три" | "вариант номер три" | "третий проект" => {
+                Some(2)
+            }
+            "четвертый"
+            | "четвёртый"
+            | "четвертый вариант"
+            | "четвёртый вариант"
+            | "вариант четыре" => Some(3),
+            _ => None,
+        }
+    }
+    pub(crate) fn mute_file(&mut self) {
+        self.drop_choices();
+        self.hands_free = false;
+        self.disarm();
+    }
+    pub(crate) fn receive_scores(&mut self, payload: Option<&str>) {
+        if self.hands_free && self.queued.as_ref().is_some_and(|(_, armed)| *armed) {
+            self.file_scores = payload
+                .filter(|s| (1400..=16800).contains(&s.len()) && s.is_ascii())
+                .map(str::to_owned);
+        }
+    }
+    pub(crate) fn receive_name(&mut self, name: Option<&str>, adjusted: bool) {
+        if self.say_reply && self.hands_free && self.literal.is_some() {
+            self.selected = name
+                .filter(|s| {
+                    !s.is_empty() && s.chars().count() <= 72 && !s.chars().any(char::is_control)
+                })
+                .map(|s| (s.to_owned(), adjusted));
+        }
     }
     fn reset(&mut self) {
+        self.drop_choices();
+        self.disarm();
         self.query.clear();
+        self.selected = None;
         self.found = None;
         self.explained = None;
         self.literal = None;
@@ -125,6 +250,7 @@ impl Reader {
         self.task = None;
         self.doc = None;
         self.open = false;
+        self.mute_file();
         self.reset();
         std::mem::take(&mut self.draft)
     }
@@ -132,6 +258,8 @@ impl Reader {
         if self.working() {
             return;
         }
+        self.queued = None;
+        self.mute_file();
         self.reset();
         self.doc = None;
         self.progress = Arc::new(AtomicU32::new(0));
@@ -213,7 +341,76 @@ impl Reader {
             Err(message) => self.notice = message,
         }
     }
+    fn unchanged(&self) -> bool {
+        self.doc
+            .as_ref()
+            .is_some_and(|d| d.index.stable(&d.file).is_ok())
+    }
+    // Consume permission when the result arrives. Re-renders, late worker
+    // events, manual checks and text searches cannot re-use it.
+    fn auto_check(&mut self) -> bool {
+        if self.task.is_some() || !std::mem::take(&mut self.ask_aloud) || !self.hands_free {
+            return false;
+        }
+        let Some(hits) = self.found.as_ref() else {
+            self.file_scores = None;
+            return false;
+        };
+        if hits.quoted
+            || hits.count != 1
+            || hits.quotes.len() != 1
+            || hits.quotes[0].left
+            || hits.quotes[0].right
+        {
+            self.file_scores = None;
+            if !hits.quoted && !hits.quotes.is_empty() {
+                self.notice = "Выбери фрагмент для проверки. Для автоматического ответа нужна одна полная строка.".into();
+            }
+            return false;
+        }
+        if !self.unchanged() {
+            self.file_scores = None;
+            self.notice = "Файл изменился. Открой его заново.".into();
+            return false;
+        }
+        self.say_reply = true;
+        true
+    }
+    pub(crate) fn reply_once(&mut self) -> Option<String> {
+        if !std::mem::take(&mut self.say_reply) || !self.hands_free || !self.open {
+            return None;
+        }
+        if self.choosing() {
+            if !self.unchanged() {
+                self.drop_choices();
+                return None;
+            }
+            return Some(
+                match self.choices.len() {
+                    2 => "Какой проект, первый или второй?",
+                    3 => "Уточни, пожалуйста. Первый, второй или третий проект?",
+                    _ => "Выбери проект на экране или скажи номер варианта.",
+                }
+                .to_string(),
+            );
+        }
+        let (n, a, b) = self.literal?;
+        let text = self.found.as_ref()?.quotes.get(n)?.text.get(a..b)?;
+        if n != 0
+            || text.chars().count() > 128
+            || text.chars().any(char::is_control)
+            || !self.unchanged()
+        {
+            return None;
+        }
+        if let Some((name, true)) = self.selected.as_ref() {
+            Some(format!("Если это «{name}», {text}."))
+        } else {
+            Some(text.to_owned())
+        }
+    }
     pub fn receive(&mut self, s: &str, error: bool) {
+        self.disarm();
         self.receive_at(s, error, None);
     }
     pub fn receive_at(&mut self, s: &str, error: bool, position: Option<u64>) {
@@ -253,5 +450,28 @@ impl Reader {
 impl Drop for Reader {
     fn drop(&mut self) {
         self.stop();
+    }
+}
+
+#[cfg(test)]
+impl Reader {
+    pub(crate) fn audio_fixture(&mut self, file: PathBuf, ctx: &egui::Context, halt: &Halt) {
+        self.begin(String::new());
+        self.pick(Some(file), ctx, halt);
+        let time = std::time::Instant::now();
+        while self.task.is_some() {
+            self.poll(ctx);
+            assert!(time.elapsed().as_secs() < 10);
+            std::thread::yield_now();
+        }
+        assert!(self.doc.is_some(), "{}", self.notice);
+        assert!(!self.hands_free);
+    }
+    pub(crate) fn test_log(&self) -> serde_json::Value {
+        let result = self
+            .literal
+            .and_then(|(n, i, j)| self.found.as_ref()?.quotes.get(n)?.text.get(i..j));
+        serde_json::json!({"enabled":self.hands_free,"name":self.selected,"choices":self.choices,"query":self.query,"quote":result,"notice":self.notice,
+          "count":self.found.as_ref().map(|rows|rows.count)})
     }
 }

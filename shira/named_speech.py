@@ -274,3 +274,42 @@ def revise(query, context, trace, model):
             return None
     m = suffix(query)
     return query[: m.start("name")] + "«" + target + "»", target, not h.direct
+
+
+def options(query, context, trace):
+    """Offer verified project names, in document order, without guessing."""
+    m = suffix(query)
+    if m is None or len(context) > 1536:
+        return []
+    raw = scores(trace)
+    if raw is None or transcript(raw) != query:
+        return []
+    found = list(HEADER.finditer(context))
+    if not 2 <= len(found) <= 4:
+        return []
+    labels = [h["name"] for h in found]
+    if not all(
+        len(s) <= 32
+        and KNOWN.fullmatch(canonical(s))
+        and s.strip() == s
+        and re.search(r"\bпроект[аеу]?\b", h[0].split(s, 1)[0], re.IGNORECASE)
+        for h, s in zip(found, labels, strict=True)
+    ):
+        return []
+    if len({spoken(s) for s in labels}) != len(labels):
+        return []
+    return labels
+
+
+def confirm(query, context, slot):
+    """A choice re-reads one heading. It cannot change the file question."""
+    if type(slot) is not int or not 0 <= slot <= 3:
+        return None
+    names = [h["name"] for h in HEADER.finditer(context)]
+    m = suffix(query)
+    if m is None or len(names) > 4 or slot >= len(names):
+        return None
+    target = names[slot]
+    if not KNOWN.fullmatch(canonical(target)) or len(target) > 32:
+        return None
+    return query[: m.start("name")] + "«" + target + "»", target, False

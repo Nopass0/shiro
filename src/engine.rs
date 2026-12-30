@@ -440,7 +440,7 @@ impl App {
             return;
         }
         if self.state.reader.active() {
-            self.reader_input(q);
+            self.reader_input(q, matches!(source, voxel::RaceInput::Speech(_)));
             return;
         }
         if self.state.pending {
@@ -1056,7 +1056,11 @@ impl App {
                     }
                     if self.state.busy || self.state.emitting || self.sound.queued() > 0 {
                         let race = self.isolated_run();
-                        if race != 0 && self.state.race_chat.listening_session == race {
+                        if self.state.reader.choosing() && !self.state.busy && !self.state.pending {
+                            // Barge-in silences this prompt only. Preserve this
+                            // file's ordinal choices for the final transcript.
+                            self.silence();
+                        } else if race != 0 && self.state.race_chat.listening_session == race {
                             self.interrupt_race_voice();
                         } else if !self.state.busy
                             && !self.state.pending
@@ -1133,6 +1137,9 @@ impl App {
                         voxel::RaceInput::Speech(vote),
                         event["help_vote"].as_str(),
                     );
+                    if self.state.reader.active() {
+                        self.state.reader.receive_scores(event["file_scores"].as_str());
+                    }
                 }
                 self.drop_spoken();
             }
@@ -1258,6 +1265,13 @@ impl App {
                 if self.state.reader.active() && v["id"].as_u64() == Some(self.state.id) {
                     self.state.busy = false;
                     self.state.reader.receive_at(body, v["error"] == true, v["start"].as_u64());
+                    self.state.reader.receive_name(v["selected"].as_str(), v["adjusted"] == true);
+                    self.state.reader.offer_choices(v["choices"].as_array());
+                    if let Some(answer) = self.state.reader.reply_once() {
+                        if self.file_voice_ready() && !self.sound.held() && self.state.partial.is_empty() {
+                            self.play(&answer, "", false);
+                        }
+                    }
                 }
             }
             "ready" => {

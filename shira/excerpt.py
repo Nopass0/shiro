@@ -89,7 +89,9 @@ TINY_UNAVAILABLE = "Не нашла локальные веса для поис�
 TINY_REFUSE = "Не уверена, какой фрагмент ответит на вопрос. Проверь выделенную строку."
 
 
-def extract(app, query, quote, cancel, done):
+def extract(
+    app, query, quote, cancel, done, *, spoken=False, trace=None, selected=None
+):
     # Do not collapse whitespace. All offsets refer to the visible source.
     if not isinstance(quote, str):
         return done(BAD, True)
@@ -106,6 +108,37 @@ def extract(app, query, quote, cancel, done):
     if cancel():
         return
     from .doc_reader import DocumentReader
+
+    details = {}
+    if spoken:
+        from .named_speech import confirm, options, revise
+        from .record_scope import HEADER, project
+
+        if HEADER.search(quote):
+            # In spoken mode a project must be uniquely identified. Never
+            # fall back to the prefix if a suffix may contain a number.
+            try:
+                candidate = (
+                    revise(query, quote, trace, app.models)
+                    if selected is None
+                    else confirm(query, quote, selected)
+                )
+            except (ValueError, OSError, ArithmeticError, KeyError):
+                candidate = None
+            if candidate is None:
+                choices = options(query, quote, trace) if selected is None else []
+                if choices:
+                    return done(
+                        "Не расслышала название. Выбери проект или скажи номер варианта.",
+                        True,
+                        choices=choices,
+                    )
+                return done(TINY_REFUSE, True)
+            query, target, changed = candidate
+            region = project(query, quote)
+            if region is None or not region.explicit:
+                return done(TINY_REFUSE, True)
+            details.update(selected=target, adjusted=changed)
 
     if app.doc_reader is None:
         app.doc_reader = DocumentReader(
@@ -125,13 +158,16 @@ def extract(app, query, quote, cancel, done):
     if not raw.strip() or len(raw) > 230 or any(c in raw for c in "\n\r"):
         return done(TINY_REFUSE, True)
     app.doc_used = time.monotonic()
-    return done(raw, start=hit.begin)
+    return done(raw, start=hit.begin, **details)
 
 
 def explain(app, obj, cancel):
     # Remove raw values from the bridge job before sending any output.
     query = obj.pop("query", None)
     quote = obj.pop("excerpt", None)
+    spoken = obj.pop("from_mic", False) is True
+    trace = obj.pop("file_scores", None)
+    selected = obj.pop("selection", None)
     if cancel():
         return
 
@@ -144,7 +180,16 @@ def explain(app, obj, cancel):
         if "extract" in obj:
             if obj.pop("extract") is not True:
                 return done(BAD, True)
-            return extract(app, query, quote, cancel, done)
+            return extract(
+                app,
+                query,
+                quote,
+                cancel,
+                done,
+                spoken=spoken,
+                trace=trace,
+                selected=selected,
+            )
         quote = clean_line(quote)
     except (TypeError, ValueError):
         return done(BAD, True)
@@ -157,7 +202,6 @@ def explain(app, obj, cancel):
         if not any(app.gguf.glob("*.gguf")):
             return done(UNAVAILABLE, True)
         from .dialogue import Dialogue
-
         from .worker import dialogue_policy
 
         app.generator = Dialogue(

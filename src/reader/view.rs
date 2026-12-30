@@ -9,6 +9,9 @@ enum Intent {
     Explain(usize, bool),
     Pick,
     Release,
+    Voice(bool),
+    Select(usize),
+    Dismiss,
 }
 
 fn quoted(p: &Passage, literal: Option<(usize, usize)>, show_hint: bool) -> LayoutJob {
@@ -66,7 +69,13 @@ fn short(s: &str, limit: usize) -> String {
 }
 
 impl Reader {
-    fn render(&self, ui: &mut Ui, ready: bool, can_explain: bool) -> Option<Intent> {
+    fn render(
+        &self,
+        ui: &mut Ui,
+        ready: bool,
+        can_explain: bool,
+        microphone: bool,
+    ) -> Option<Intent> {
         let mut intent = None;
         if let Some(doc) = self.doc.as_ref() {
             card(PANEL, 12).show(ui, |ui| {
@@ -101,6 +110,15 @@ impl Reader {
                         intent = Some(Intent::Release);
                     }
                 });
+                ui.horizontal_wrapped(|ui| {
+                    let mut selected = self.hands_free;
+                    if ui.add_enabled(microphone && ready, Checkbox::new(&mut selected, "Отвечать вслух на вопросы с микрофона"))
+                        .on_hover_text("Для этого файла. При одной подходящей строке Широ попробует найти короткую цитату и прочесть её вслух.")
+                        .on_disabled_hover_text("Включи микрофон и голос Широ. Дождись соединения.")
+                        .changed() {
+                        intent = Some(Intent::Voice(selected));
+                    }
+                });
                 ui.label(text(
                     format!(
                         "{} строк   ·   {:.2} МиБ   ·   индекс {:.1} МиБ   ·   создан за {:.0} мс",
@@ -121,6 +139,17 @@ impl Reader {
                 });
             } else if let Some(found) = &self.found {
                 ui.label(title(short(&self.query, 180), 18., INK));
+                if let Some((name, adjusted)) = &self.selected {
+                    if *adjusted {
+                        ui.label(text(
+                            format!("По звучанию подходит «{name}». Сверь название."),
+                            14.,
+                            AMBER,
+                        ));
+                    } else {
+                        ui.label(text(format!("Вопрос по записи «{name}»"), 14., MINT));
+                    }
+                }
                 ui.label(text(format!("{}  {}   ·   {:.2} мс   ·   прочитано {:.1} КиБ",
                   if found.quoted {"Совпадений по строкам"}else{"Строк с совпадениями"},found.count,found.ms,found.read as f64/1024.),13.,MUTE))
                   .on_hover_text(if found.quoted{"Фраза в кавычках ищется по целым словам в пределах одной строки. Регистр, знаки и ё не различаются. Показаны первые пять совпадений."}
@@ -179,6 +208,14 @@ impl Reader {
                         ui.add(Label::new(quoted(p, literal, show_hint)).wrap().selectable(true));
                         if !show_hint && literal.is_none() && self.pending.is_none() && !self.notice.is_empty() {
                             ui.label(text(&self.notice,13.,AMBER));
+                            if self.choosing(){
+                                ui.horizontal_wrapped(|ui|{
+                                    for (i,name) in self.choices.iter().enumerate(){
+                                        if ui.button(format!("{} · {}",i+1,name)).clicked(){intent=Some(Intent::Select(i));}
+                                    }
+                                    if ui.small_button("Ни один").clicked(){intent=Some(Intent::Dismiss);}
+                                });
+                            }
                         }
                         if let Some((_,extract))=self.pending.filter(|(idx,_)|*idx==n){
                             ui.horizontal_wrapped(|ui|{ui.spinner();ui.label(text(if extract{"Сверяю цитату…"}else{"Готовлю объяснение…"},13.,LILAC));});
@@ -254,6 +291,7 @@ impl App {
             return;
         }
         self.stop();
+        self.file_speech_mode(false);
         self.state.text = self.state.reader.close();
         self.state.status.clear();
     }
@@ -274,7 +312,7 @@ impl App {
             self.start_reader();
         }
     }
-    pub fn reader_input(&mut self, q: &str) {
+    pub fn reader_input(&mut self, q: &str, spoken: bool) {
         let key = q.trim_end_matches(['.', ',', '!', '?']).to_lowercase();
         let command = key.trim_start_matches("широ, ").trim_start_matches("широ ");
         if matches!(
@@ -285,12 +323,65 @@ impl App {
         } else if matches!(command, "закрой документ" | "закрой файл" | "к диалогу")
         {
             self.close_reader();
+        } else if self.state.reader.choosing()
+            && matches!(command, "ни один" | "нет" | "не надо" | "ничего")
+        {
+            self.stop();
+        } else if let Some(index) = self.state.reader.ordinal(command) {
+            self.silence();
+            self.state.reader.choose(index);
         } else if self.state.reader.working() {
             self.state.reader.notice = "Поиск ещё идёт. Для остановки нажми F9.".into();
         } else {
             self.silence();
-            self.state.reader.queued = Some(q.to_string());
+            self.state.reader.drop_choices();
+            self.state.reader.disarm();
+            let armed = spoken
+                && self.state.reader.hands_free
+                && self.file_voice_ready()
+                && command.split(|c: char| !c.is_alphabetic()).any(|w| {
+                    matches!(
+                        w,
+                        "что"
+                            | "где"
+                            | "когда"
+                            | "сколько"
+                            | "кто"
+                            | "кого"
+                            | "кому"
+                            | "зачем"
+                            | "почему"
+                            | "куда"
+                            | "чем"
+                            | "как"
+                            | "какой"
+                            | "каких"
+                            | "каком"
+                            | "какая"
+                            | "какое"
+                            | "какие"
+                            | "какую"
+                            | "какого"
+                            | "каков"
+                            | "чей"
+                            | "назови"
+                    )
+                });
+            self.state.reader.queued = Some((q.to_string(), armed));
         }
+    }
+    fn file_speech_mode(&mut self, enabled: bool) {
+        if self.state.mic && self.engine.is_some() {
+            self.send_audio(json!({"cmd":"support","generation":self.state.generation,"chat":true,"document":enabled}));
+        }
+    }
+    pub(crate) fn file_voice_ready(&self) -> bool {
+        self.page == Page::Chat
+            && self.state.mic
+            && self.state.input_ready
+            && self.state.talk
+            && self.state.ready
+            && self.engine.is_some()
     }
     pub fn reader_panel(&mut self, ui: &mut Ui) -> bool {
         let ctx = ui.ctx().clone();
@@ -310,10 +401,27 @@ impl App {
             self.close_reader();
             return true;
         }
+        if !self.file_voice_ready() && self.state.reader.hands_free {
+            self.file_speech_mode(false);
+            self.state.reader.mute_file();
+        }
+        if let Some(time) = self.state.reader.choose_until {
+            if time <= std::time::Instant::now() {
+                self.state.reader.drop_choices();
+                self.state.reader.notice = "Время на выбор истекло. Задай вопрос ещё раз.".into();
+            } else {
+                ctx.request_repaint_after(
+                    time.saturating_duration_since(std::time::Instant::now()),
+                );
+            }
+        }
         self.state.reader.poll(&ctx);
         if !self.state.reader.working() {
             if open || drop.is_some() {
                 self.silence();
+                self.file_speech_mode(false);
+                self.state.reader.mute_file();
+                self.state.reader.queued = None;
                 self.state.text.clear();
                 if drop == Some(None) {
                     self.state.reader.notice = CHOOSE.into();
@@ -322,8 +430,13 @@ impl App {
                         .reader
                         .pick(drop.flatten(), &ctx, &self.state.halt);
                 }
-            } else if let Some(q) = self.state.reader.queued.take() {
+            } else if let Some((q, armed)) = self.state.reader.queued.take() {
+                let trace = self.state.reader.file_scores.take();
                 self.state.reader.search(&q, &ctx, &self.state.halt);
+                self.state.reader.ask_aloud = armed && self.state.reader.task.is_some();
+                if self.state.reader.ask_aloud {
+                    self.state.reader.file_scores = trace;
+                }
             }
         }
         let r = &self.state.reader;
@@ -341,7 +454,7 @@ impl App {
                             .root
                             .join(".local/gguf/Qwen3.5-2B-Q4_K_M.gguf")
                             .is_file();
-                    intent = r.render(ui, self.state.ready, full);
+                    intent = r.render(ui, self.state.ready, full, self.file_voice_ready());
                 });
         });
         let status = if !self.state.partial.is_empty() {
@@ -360,8 +473,31 @@ impl App {
                 AMBER
             },
         ));
+        if let Some(Intent::Select(n)) = intent {
+            self.silence();
+            self.state.reader.choose(n);
+            intent = None;
+        }
+        if intent.is_none()
+            && (self.state.reader.chosen.is_some() || self.state.reader.auto_check())
+        {
+            intent = Some(Intent::Explain(0, true));
+        } else if intent.is_some() {
+            self.state.reader.drop_choices();
+            self.state.reader.disarm();
+        }
         match intent {
+            Some(Intent::Dismiss) => self.stop(),
+            Some(Intent::Select(_)) => unreachable!(),
+            Some(Intent::Voice(enabled)) => {
+                self.state.reader.hands_free = enabled && self.file_voice_ready();
+                self.file_speech_mode(self.state.reader.hands_free);
+                if !enabled {
+                    self.silence();
+                }
+            }
             Some(Intent::Pick) => {
+                self.file_speech_mode(false);
                 self.state.text.clear();
                 self.silence();
                 self.state.reader.pick(None, &ctx, &self.state.halt);
@@ -382,10 +518,12 @@ impl App {
                 let r = &mut self.state.reader;
                 let p = &r.found.as_ref().unwrap().quotes[n];
                 let msg = if extract {
-                    json!({"cmd":"excerpt","query":r.query,"excerpt":p.text,"extract":true})
+                    r.selected = None;
+                    json!({"cmd":"excerpt","query":r.query,"excerpt":p.text,"extract":true,"from_mic":r.say_reply,"file_scores":r.file_scores.take(), "selection":r.chosen.take()})
                 } else {
                     json!({"cmd":"excerpt","query":r.query,"excerpt":if p.sentence{&p.text[p.focus.0..p.focus.1]}else{&p.text}})
                 };
+                r.drop_choices();
                 r.notice.clear();
                 r.explained = None;
                 if extract {
@@ -401,6 +539,8 @@ impl App {
                 self.command(msg);
                 if self.state.busy {
                     self.state.reader.pending = Some((n, extract));
+                } else {
+                    self.state.reader.disarm();
                 }
             }
             None => {}

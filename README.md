@@ -21,7 +21,7 @@
 - [Практика на документах](docs/office-start.md), [локальная почта и файлы](docs/deskwork.md) и [сверка трёх колонок](docs/window-compare.md)
 - [Правила для цветных сеток](docs/arc.md), [рекурсивная сеть](docs/recursion.md), [перетаскивание и мозаики](docs/drag.md) и [поиск в длинном документе](docs/needle-client.md)
 - [Тайминг одновременных действий](docs/motion-timing.md), [моторная сеть](docs/motion-v2.md), [обучение на показе](docs/motion-coach.md) и [код отдельного мода](integrations/motion/README.md)
-- [Вопросы к большому тексту с точными цитатами и номером строки](docs/reader.md).
+- [Вопросы к большому тексту с точными цитатами и номером строки](docs/reader.md) и [голосовое уточнение проекта при похожих названиях](docs/span-reader.md).
 - [Поиск надписей на фотографиях монитора](docs/window-lens.md) и [выбор нескольких строк под Windows](docs/office-choice-native.md).
 - [Голос и прерывания под Windows](docs/duplex.md), [распознавание человеческих и окружающих звуков](docs/hearing.md).
 - [Движение по кадрам Minecraft](docs/motion.md) и [пробный мод для Java Edition 1.21.1](integrations/motion/README.md). Модель выбирает клавиши и поворот камеры одновременно.

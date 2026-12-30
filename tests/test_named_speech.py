@@ -172,3 +172,58 @@ def test_names_splits_disjoint_and_seeded():
     assert sum(map(len, names)) == len(set(functools.reduce(operator.iadd, names, [])))
     assert len(list(plan("train", "denis"))) == 360
     assert len(list(plan("held", "dmitri"))) == 256
+
+
+def test_clarification_is_a_local_choice_and_never_carries_over(tmp_path):
+    from shira.named_speech import confirm, options
+
+    old = Q[:-1] + "а"
+    assert options(old, DOCUMENT, wire(old)) == ["Озеро", "Озеро 2"]
+    assert options(old, DOCUMENT, wire(Q)) == []
+    assert options(old, DOCUMENT.replace("Озеро 2", "Озеро"), wire(old)) == []
+    assert options(old, DOCUMENT.replace("Проект", "Папка"), wire(old)) == []
+    assert options(old, DOCUMENT.replace("Озеро 2", "Счёт 584250990"), wire(old)) == []
+    for idx in (None, False, True, 1.0, "0", -1, 2, 7):
+        assert confirm(old, DOCUMENT, idx) is None
+    assert confirm(old, DOCUMENT, 1) == (
+        "какой бюджет проекта «Озеро 2»",
+        "Озеро 2",
+        False,
+    )
+    replies = []
+    seen = []
+
+    def predict(query, context, cancel):
+        seen.append(query)
+        i = context.index("250 рублей")
+        return Finding(i, i + 10, "record")
+
+    app = SimpleNamespace(
+        models=tmp_path,
+        doc_reader=SimpleNamespace(predict=predict),
+        send=lambda e, **v: replies.append(v),
+    )
+    obj = {
+        "id": 6,
+        "excerpt": DOCUMENT,
+        "extract": True,
+        "query": old,
+        "from_mic": True,
+        "file_scores": wire(old),
+    }
+    excerpt.explain(app, obj, lambda: False)
+    assert (
+        not seen and obj == {"id": 6} and replies[0]["choices"] == ["Озеро", "Озеро 2"]
+    )
+    obj = {
+        "id": 7,
+        "excerpt": DOCUMENT,
+        "query": old,
+        "extract": True,
+        "from_mic": True,
+        "selection": 1,
+    }
+    excerpt.explain(app, obj, lambda: False)
+    assert seen == ["какой бюджет проекта «Озеро 2»"]
+    assert replies[-1]["selected"] == "Озеро 2" and "choices" not in replies[-1]
+    assert replies[-1]["text"] == "250 рублей" and obj == {"id": 7}

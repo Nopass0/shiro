@@ -56,7 +56,7 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw 'Speech fixtures not prepared' }
       - name: Verify help routing, motor sensitivity and a clean chat start
         run: |
-          python -B -m pytest -q tests/test_windows_help.py tests/test_answer_bank.py tests/test_help_acoustic.py tests/test_continuation.py tests/test_help_context.py tests/test_live_summary.py tests/test_excerpt.py tests/test_field_reader.py tests/test_excerpt_extract.py tests/test_span_reader.py tests/test_record_scope.py
+          python -B -m pytest -q tests/test_windows_help.py tests/test_answer_bank.py tests/test_help_acoustic.py tests/test_continuation.py tests/test_help_context.py tests/test_live_summary.py tests/test_excerpt.py tests/test_field_reader.py tests/test_excerpt_extract.py tests/test_span_reader.py tests/test_record_scope.py tests/test_named_speech.py tests/test_short_notes.py
           if ($LASTEXITCODE -ne 0) { throw 'Local help tests failed' }
           cargo --config 'profile.test.package.shiro.opt-level=2' test --locked --bin shiro voxel::slalom_ui::optics
           if ($LASTEXITCODE -ne 0) { throw 'Motor calibration tests failed' }
@@ -75,6 +75,32 @@ jobs:
           path: |
             staging/reader/*.png
             staging/reader/*.json
+          if-no-files-found: warn
+      - name: Resolve an ambiguous spoken project by asking the speaker
+        env:
+          SHIRO_LAB_PLAYBACK: '1'
+          SHIRO_READ_SPEECH: staging/docvoice/clarify
+          SHIRO_READ_CLARIFY: '1'
+        run: |
+          cargo --config 'profile.test.package.shiro.opt-level=2' test --locked --bin shiro audio::session_tests::race::document_duplex_live -- --ignored --test-threads=1
+          if ($LASTEXITCODE -ne 0) { throw 'Voice clarification failed' }
+      - name: Interrupt the first spoken number with a new document question
+        if: success() || failure()
+        env:
+          SHIRO_LAB_PLAYBACK: '1'
+          SHIRO_READ_SPEECH: staging/docvoice/budget
+          SHIRO_READ_MIC: runs/natasha
+        run: |
+          python -B -m bench.race_demo --online --chat --speaker natasha --dest runs/natasha
+          if ($LASTEXITCODE -ne 0) { throw 'Missing second voice' }
+          cargo --config 'profile.test.package.shiro.opt-level=2' test --locked --bin shiro audio::session_tests::race::document_duplex_live -- --ignored --test-threads=1
+          if ($LASTEXITCODE -ne 0) { throw 'Spoken document exercise failed' }
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: document-microphone
+          retention-days: 3
+          path: staging/docvoice/
           if-no-files-found: warn
       - name: Sample a four-core Lite chat without a generative model
         id: lite

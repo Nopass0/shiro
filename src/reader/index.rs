@@ -326,7 +326,7 @@ impl Index {
     pub fn cached(&self) -> bool {
         self.cache.is_some()
     }
-    fn stable(&self, file: &File) -> Result<(), String> {
+    pub(super) fn stable(&self, file: &File) -> Result<(), String> {
         let m = file.metadata().map_err(|_| BAD)?;
         if m.len() != self.size || m.modified().ok() != Some(self.modified) {
             Err(INCOMPLETE.into())

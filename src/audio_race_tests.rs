@@ -363,7 +363,13 @@ fn conversation_live() {
     let case = std::env::var("SHIRO_MIC_DEMO").unwrap();
     let guide = matches!(
         case.as_str(),
-        "cliphelp" | "freezehelp" | "inboxhelp" | "lockhelp" | "deskhelp" | "movehelp" | "folderhelp"
+        "cliphelp"
+            | "freezehelp"
+            | "inboxhelp"
+            | "lockhelp"
+            | "deskhelp"
+            | "movehelp"
+            | "folderhelp"
     );
     assert!(guide || matches!(case.as_str(), "caption" | "interrupt"));
     let dest = std::env::var_os("SHIRO_CHAT_OUTPUT")
@@ -381,7 +387,10 @@ fn conversation_live() {
         Some(samples)
     } else {
         // Long spoken operators must finish before we close the real worker.
-        if matches!(case.as_str(), "inboxhelp" | "cliphelp" | "freezehelp" | "movehelp" | "folderhelp") {
+        if matches!(
+            case.as_str(),
+            "inboxhelp" | "cliphelp" | "freezehelp" | "movehelp" | "folderhelp"
+        ) {
             near.resize(16 * 24000, 0);
         }
         None
@@ -501,4 +510,154 @@ fn conversation_live() {
     assert!(requests >= if case == "interrupt" { 2 } else { 1 });
     assert!(answered >= 1);
     assert!(callbacks["last_audio_ms"].is_number());
+}
+
+#[test]
+#[ignore = "file + recorded test speech, microphone echo and the local Shiro mixer"]
+fn document_duplex_live() {
+    use crate::pages::layout_tests::text_rect;
+    use egui::{Event, Modifiers, PointerButton};
+    assert_eq!(std::env::var("SHIRO_LAB_PLAYBACK").as_deref(), Ok("1"));
+    let root = std::env::var_os("SHIRO_AUDIO_LAB_ROOT")
+        .map(PathBuf::from)
+        .unwrap_or_else(|| std::env::current_dir().unwrap());
+    let dest =
+        PathBuf::from(std::env::var_os("SHIRO_READ_SPEECH").expect("test output path required"));
+    fs::create_dir_all(&dest).unwrap();
+    let file = dest.join("Сводка.txt");
+    fs::write(&file,"Проект «Сокол». Бюджет 84 300 рублей. Потрачено 52 410 рублей. Проект «Сокол 2». Бюджет 84 390 рублей.\nОбед в 13:30.\n").unwrap();
+    let dir = std::env::var_os("SHIRO_READ_MIC")
+        .map(PathBuf::from)
+        .unwrap_or_else(|| Path::new("runs/race-audio").to_owned());
+    let clarify = std::env::var("SHIRO_READ_CLARIFY").as_deref() == Ok("1");
+    let scenario = if clarify { "clarifydoc" } else { "document" };
+    let mut near = microphone(&dir, scenario);
+    let card: Value =
+        serde_json::from_slice(&fs::read(dir.join(format!("{scenario}.json"))).unwrap()).unwrap();
+    let time = card["items"][1]["t_ms"].as_u64().unwrap() as usize;
+    assert!((5200..=11000).contains(&time) && time * 16 < near.len());
+    let followup = near.split_off(time * 16);
+    near.resize(16 * 15600, 0);
+    let (ctx, mut app) = fixture(Page::Chat);
+    let sound = app.sound.clone();
+    let init = Instant::now();
+    let engine = Worker::open(&root, true, Some(sound.hook()), ctx.clone()).unwrap();
+    let worker = Worker::open(&root, false, None, ctx.clone()).unwrap();
+    assert!(engine.send(json!({"cmd":"warm"})));
+    assert_eq!(wait_for(&engine, "speaker")["rate"], 24000);
+    setup(&engine, &sound, 1);
+    let ready = wait_for(&worker, "ready");
+    let cold = ms(init.elapsed());
+    app.root = root;
+    app.state.mood = ready["mood"].clone();
+    app.state.ready = true;
+    app.state.generation = 1;
+    app.state.token = 1;
+    app.state.mic = true;
+    app.state.input_ready = true;
+    app.state.talk = true;
+    app.state.lab_playout = true;
+    let sender = engine.sender.clone();
+    app.engine = Some(engine);
+    app.worker = Some(worker);
+    assert!(app.post(json!({"cmd":"inputs","mic":true,"system":false})));
+    assert!(app.send_audio(json!({"cmd":"support","generation":1,"chat":true})));
+    let size = egui::vec2(W as f32, H as f32);
+    app.state.reader.audio_fixture(file, &ctx, &app.state.halt);
+    let mut frames = vec![];
+    for _ in 0..3 {
+        frames.push((0, draw(&ctx, &mut app, size, vec![])));
+    }
+    let pos = text_rect(
+        &frames.last().unwrap().1,
+        "Отвечать вслух на вопросы с микрофона",
+    )
+    .center();
+    for pressed in [true, false] {
+        frames.push((
+            0,
+            draw(
+                &ctx,
+                &mut app,
+                size,
+                vec![
+                    Event::PointerMoved(pos),
+                    Event::PointerButton {
+                        pos,
+                        button: PointerButton::Primary,
+                        pressed,
+                        modifiers: Modifiers::NONE,
+                    },
+                ],
+            ),
+        ));
+    }
+    assert_eq!(app.state.reader.test_log()["enabled"], true);
+    let warm = Instant::now();
+    while warm.elapsed() < Duration::from_secs(3) {
+        app.tick();
+        thread::sleep(Duration::from_millis(8));
+    }
+    let origin = Instant::now() + Duration::from_millis(30);
+    let io = thread::spawn(move || stream(sound, sender, near, origin, 0.09, Some(followup)));
+    let mut next = 0;
+    let mut peak = Duration::ZERO;
+    let mut seen = Value::Null;
+    let mut log = Vec::new();
+    let mut quotes = Vec::new();
+    realtime(0, origin, &mut peak);
+    while origin.elapsed().as_millis() < 15600 {
+        let t = origin.elapsed().as_millis() as usize;
+        if t >= next || app.state.reader.working() {
+            frames.push((t, draw(&ctx, &mut app, size, vec![])));
+            next = t + 150;
+        } else {
+            app.tick();
+        }
+        let st = &app.state;
+        let read = st.reader.test_log();
+        let state = json!({"reader":read,"partial":st.partial,"busy":st.busy,"warning":st.warning,
+            "emitting":st.emitting,"token":st.token,"events":st.race_chat.heard.len()});
+        if state != seen {
+            if let Some(q) = read["quote"].as_str() {
+                if quotes.last().is_none_or(|p: &String| p != q) {
+                    quotes.push(q.to_owned());
+                }
+            }
+            log.push(json!({"ms":t,"state":state}));
+            seen = state;
+        }
+        assert!(st.lines.is_empty() && st.target.is_none() && st.result["status"] != "confirm");
+        thread::sleep(Duration::from_millis(5));
+    }
+    let (mix, callbacks) = io.join().unwrap();
+    save_recording(&dest, &mix);
+    let data = json!({"case":scenario,"cold_ms":cold,"total_ms":15600,"callbacks":callbacks,"events":log,
+        "heard":app.state.race_chat.heard,"quotes":quotes,"speaker":card["speaker"]});
+    fs::write(dest.join("result.json"), serde_json::to_vec(&data).unwrap()).unwrap();
+    println!(
+        "{} {} {}",
+        data["heard"], data["quotes"], callbacks["active_audio_ms"]
+    );
+    let warning = app.state.warning.clone();
+    app.close_reader();
+    assert_eq!(app.state.reader.test_log()["enabled"], false);
+    drop(app);
+    screenshots(&ctx, frames, &dest);
+    assert!(warning.is_empty(), "{warning}");
+    if clarify {
+        assert_eq!(quotes, ["84 390 рублей"]);
+        assert!(log.iter().any(|v| v["state"]["reader"]["choices"]
+            .as_array()
+            .is_some_and(|l| l.len() == 2)));
+    } else {
+        assert_eq!(quotes, ["84 300 рублей", "52 410 рублей"]);
+    }
+    assert!(callbacks["second_packet_ms"]
+        .as_u64()
+        .is_some_and(|v| v < 10000));
+    assert!(
+        callbacks["last_audio_ms"].as_u64().unwrap()
+            > callbacks["second_packet_ms"].as_u64().unwrap() + 2450
+    );
 }

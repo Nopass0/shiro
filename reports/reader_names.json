@@ -1,0 +1,86 @@
+{
+  "train": {
+    "literal": {
+      "utterances": 720,
+      "exact": 394,
+      "wrong": 2,
+      "absent_hit": 2,
+      "precision": 0.9899,
+      "recall": 0.5472
+    },
+    "ctc": {
+      "utterances": 720,
+      "exact": 533,
+      "wrong": 8,
+      "absent_hit": 228,
+      "precision": 0.6931,
+      "recall": 0.7403
+    },
+    "adjusted": {
+      "utterances": 720,
+      "exact": 441,
+      "wrong": 3,
+      "absent_hit": 2,
+      "precision": 0.9888,
+      "recall": 0.6125
+    }
+  },
+  "dev": {
+    "literal": {
+      "utterances": 288,
+      "exact": 168,
+      "wrong": 1,
+      "absent_hit": 1,
+      "precision": 0.9882,
+      "recall": 0.5833
+    },
+    "ctc": {
+      "utterances": 288,
+      "exact": 216,
+      "wrong": 4,
+      "absent_hit": 71,
+      "precision": 0.7423,
+      "recall": 0.75
+    },
+    "adjusted": {
+      "utterances": 288,
+      "exact": 188,
+      "wrong": 1,
+      "absent_hit": 1,
+      "precision": 0.9895,
+      "recall": 0.6528
+    }
+  },
+  "cut": 2.25,
+  "positive": 139,
+  "negative": 232,
+  "sha256": "51b7a61932b63fc8262708131d168b904460b5f495d7a4bbec6b4b6b96f94763",
+  "partial": false,
+  "test": {
+    "literal": {
+      "utterances": 256,
+      "exact": 124,
+      "wrong": 4,
+      "absent_hit": 4,
+      "precision": 0.9394,
+      "recall": 0.4844
+    },
+    "ctc": {
+      "utterances": 256,
+      "exact": 170,
+      "wrong": 4,
+      "absent_hit": 59,
+      "precision": 0.7296,
+      "recall": 0.6641
+    },
+    "adjusted": {
+      "utterances": 256,
+      "exact": 135,
+      "wrong": 4,
+      "absent_hit": 4,
+      "precision": 0.9441,
+      "recall": 0.5273
+    }
+  },
+  "frozen": "aacc4af"
+}

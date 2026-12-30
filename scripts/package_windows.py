@@ -109,6 +109,7 @@ OPTIONAL_MODELS = (
     "reader_records.onnx",
     "reader_prose.onnx",
     "reader_quality.npz",
+    "reader_names.npz",
     "drag.onnx",
     "drag_seams.onnx",
     "arc.npz",

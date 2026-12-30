@@ -392,3 +392,139 @@ fn literal_is_bound_to_exact_unicode_offsets_and_revocable() {
 
 #[path = "live.rs"]
 mod live;
+
+#[test]
+fn single_voice_grant_expires_on_playback_change_or_stop() {
+    let source = "Проект «Сокол». Бюджет 84 300 рублей.";
+    let ctx = egui::Context::default();
+    let mut r = Reader::default();
+    let halt = Halt::default();
+    let d = Fixture::new(source);
+    r.audio_fixture(d.0.clone(), &ctx, &halt);
+    let q = "Какой бюджет проекта Сокол?";
+    r.search(q, &ctx, &halt);
+    wait(&ctx, &mut r);
+    let offset = source.split_once("84").unwrap().0.chars().count() as u64;
+    let answer = |r: &mut Reader| {
+        r.pending = Some((0, true));
+        r.receive_at("84 300 рублей", false, Some(offset));
+        r.reply_once()
+    };
+    assert_eq!(answer(&mut r), None);
+    r.hands_free = true;
+    assert!(!r.auto_check());
+    r.ask_aloud = true;
+    assert!(r.auto_check());
+    assert!(!r.auto_check());
+    assert_eq!(answer(&mut r).as_deref(), Some("84 300 рублей"));
+    assert!(answer(&mut r).is_none());
+    for mode in 0..3 {
+        r.ask_aloud = true;
+        assert!(r.auto_check());
+        match mode {
+            0 => r.stop(),
+            1 => r.mute_file(),
+            _ => r.disarm(),
+        }
+        assert!(answer(&mut r).is_none());
+        r.hands_free = true;
+    }
+    let found = r.found.as_mut().unwrap();
+    found.count = 2;
+    r.ask_aloud = true;
+    assert!(!r.auto_check());
+    assert!(answer(&mut r).is_none());
+    r.found.as_mut().unwrap().count = 1;
+    r.ask_aloud = true;
+    assert!(r.auto_check());
+    r.close();
+    assert!(!r.hands_free);
+    assert!(answer(&mut r).is_none());
+}
+
+#[cfg(unix)]
+#[test]
+fn replacement_after_answer_request_revokes_voice() {
+    let ctx = egui::Context::default();
+    let mut r = Reader::default();
+    let halt = Halt::default();
+    let d = Fixture::new("Бюджет 123 руб.");
+    r.audio_fixture(d.0.clone(), &ctx, &halt);
+    r.hands_free = true;
+    r.search("Какой бюджет?", &ctx, &halt);
+    wait(&ctx, &mut r);
+    r.ask_aloud = true;
+    assert!(r.auto_check());
+    r.pending = Some((0, true));
+    fs::write(&d.0, "Бюджет отозван.").unwrap();
+    r.receive_at("123", false, Some(7));
+    assert!(r.reply_once().is_none());
+}
+
+#[test]
+fn spoken_confirmation_matches_one_file_and_one_question() {
+    let ctx = egui::Context::default();
+    let mut r = Reader::default();
+    let halt = Halt::default();
+    let d = Fixture::new("Проект «След». Бюджет 120 рублей. Проект «След 2». Бюджет 190 рублей.");
+    r.audio_fixture(d.0.clone(), &ctx, &halt);
+    r.hands_free = true;
+    let raw = serde_json::json!(["След", "След 2"]);
+    let opts = raw.as_array();
+    r.search("какой бюджет проекта слет", &ctx, &halt);
+    wait(&ctx, &mut r);
+    r.requested = Some(0);
+    r.offer_choices(opts);
+    assert!(!r.choosing());
+    r.ask_aloud = true;
+    assert!(r.auto_check());
+    r.offer_choices(serde_json::json!(["След", "Иной"]).as_array());
+    assert!(!r.choosing());
+    r.offer_choices(opts);
+    assert!(r.choosing());
+    assert!(r.reply_once().unwrap().contains("второй"));
+    assert!(r.reply_once().is_none());
+    for q in [
+        "да",
+        "нет",
+        "не второй",
+        "первый или второй",
+        "расходы на второй проект",
+        "два",
+        "1",
+    ] {
+        assert_eq!(r.ordinal(q), None);
+    }
+    assert_eq!(r.ordinal("второй вариант"), Some(1));
+    assert!(r.choose(1));
+    r.stop();
+    assert!(!r.choosing() && r.chosen.is_none());
+    r.ask_aloud = true;
+    assert!(r.auto_check());
+    r.offer_choices(opts);
+    r.choose_until = Some(std::time::Instant::now());
+    assert!(!r.choose(1));
+    assert!(r.ordinal("второй").is_none());
+    r.close();
+    assert!(!r.hands_free);
+}
+
+#[test]
+fn selecting_a_different_file_discards_the_queued_utterance() {
+    let ctx = egui::Context::default();
+    let halt = Halt::default();
+    let d = Fixture::new("Участок 19");
+    let next = Fixture::new("Участок 20");
+    let mut r = Reader::default();
+    r.audio_fixture(d.0.clone(), &ctx, &halt);
+    r.hands_free = true;
+    r.queued = Some(("Где участок 19?".into(), true));
+    r.receive_scores(Some(&"x".repeat(2000)));
+    assert!(r.file_scores.is_some());
+    r.pick(Some(next.0.clone()), &ctx, &halt);
+    wait(&ctx, &mut r);
+    assert!(r.doc.is_some());
+    assert!(r.queued.is_none() && r.file_scores.is_none() && !r.hands_free);
+    assert!(r.query.is_empty() && r.found.is_none());
+    assert!(r.reply_once().is_none());
+}
