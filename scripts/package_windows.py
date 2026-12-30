@@ -132,6 +132,7 @@ OPTIONAL_MODELS = (
     "arc_route.npz",
     "phrasing.npz",
     "phrase_context.npz",
+    "phrase_gate.npz",
     "panel.onnx",
     "desk.npz",
     "work_meaning.npz",

@@ -1,0 +1,142 @@
+{
+  "0": {
+    "words": {
+      "edits": 36,
+      "words": 307,
+      "first": 22,
+      "last": 34,
+      "all": 17,
+      "n": 41
+    },
+    "session": {
+      "start_n": 14,
+      "start_correct": 10,
+      "edit_n": 27,
+      "edit_correct": 18,
+      "chains": 9,
+      "chains_n": 14,
+      "all_cases": 41,
+      "p50_p95_ms": [
+        1.774,
+        9.068
+      ]
+    }
+  },
+  "96": {
+    "words": {
+      "edits": 23,
+      "words": 307,
+      "first": 34,
+      "last": 33,
+      "all": 23,
+      "n": 41
+    },
+    "session": {
+      "start_n": 14,
+      "start_correct": 12,
+      "edit_n": 27,
+      "edit_correct": 21,
+      "chains": 10,
+      "chains_n": 14,
+      "all_cases": 41,
+      "p50_p95_ms": [
+        0.83,
+        3.756
+      ]
+    }
+  },
+  "192": {
+    "words": {
+      "edits": 22,
+      "words": 307,
+      "first": 34,
+      "last": 33,
+      "all": 24,
+      "n": 41
+    },
+    "session": {
+      "start_n": 14,
+      "start_correct": 13,
+      "edit_n": 27,
+      "edit_correct": 20,
+      "bad_draft": 1,
+      "chains": 9,
+      "chains_n": 14,
+      "all_cases": 41,
+      "p50_p95_ms": [
+        1.247,
+        5.283
+      ]
+    }
+  },
+  "288": {
+    "words": {
+      "edits": 18,
+      "words": 307,
+      "first": 37,
+      "last": 34,
+      "all": 27,
+      "n": 41
+    },
+    "session": {
+      "start_n": 14,
+      "start_correct": 13,
+      "edit_n": 27,
+      "edit_correct": 20,
+      "chains": 9,
+      "chains_n": 14,
+      "all_cases": 41,
+      "p50_p95_ms": [
+        3.978,
+        11.719
+      ]
+    }
+  },
+  "384": {
+    "words": {
+      "edits": 21,
+      "words": 307,
+      "first": 37,
+      "last": 33,
+      "all": 26,
+      "n": 41
+    },
+    "session": {
+      "start_n": 14,
+      "start_correct": 13,
+      "edit_n": 27,
+      "edit_correct": 20,
+      "chains": 9,
+      "chains_n": 14,
+      "all_cases": 41,
+      "p50_p95_ms": [
+        0.899,
+        3.674
+      ]
+    }
+  },
+  "480": {
+    "words": {
+      "edits": 22,
+      "words": 307,
+      "first": 36,
+      "last": 33,
+      "all": 26,
+      "n": 41
+    },
+    "session": {
+      "start_n": 14,
+      "start_correct": 13,
+      "edit_n": 27,
+      "edit_correct": 19,
+      "bad_draft": 1,
+      "chains": 8,
+      "chains_n": 14,
+      "all_cases": 41,
+      "p50_p95_ms": [
+        1.493,
+        7.083
+      ]
+    }
+  }
+}

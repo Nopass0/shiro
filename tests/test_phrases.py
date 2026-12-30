@@ -115,6 +115,8 @@ def test_group_split():
         ("в четверть пятого вечера", 975),
         ("в семь ноль пять", 425),
         ("в полночь", 0),
+        ("без четверти двенадцать утра", 705),
+        ("без четверти двенадцать ночи", 1425),
         ("с 23:59", 1439),
     ],
 )
@@ -275,3 +277,45 @@ def test_part_of_day_and_delay_change():
     assert edit(q, MEETING) == replace(MEETING, clock=945)
     q = plain("В пятницу не могу, давай на четверг")
     assert edit(q, MEETING) == replace(MEETING, day=7)
+
+
+@pytest.mark.parametrize(
+    "request_text",
+    [
+        "С приветствием, мы с ней на восемь",
+        "Время давай завтрак в одиннадцать утра",
+        "Измени на обед, лучше в пятнадцать",
+        "Вместо среды лучше где-то после ужина",
+    ],
+)
+def test_no_new_time_from_ambiguous_speech(request_text):
+    s = plain(request_text)
+    answer = edit(s, MEETING, learned=True)
+    assert answer is None or (answer.problem and answer.plan == MEETING)
+
+
+def test_active_gate(encoder):
+    from shira.phrase_gate import Gate
+
+    model = Composer.open(ROOT, encoder)
+    assert model.gate is not None
+    with np.load(ROOT / "phrase_gate.npz") as z:
+        w = dict(z)
+    q = plain("Подскажи, как мне ответить, что задержусь на десять минут?")
+    label, score = model.gate.predict(q)
+    assert isinstance(label, int) and 0 <= score <= 1
+    assert model.gate.predict("")[0] == 0
+    for patch in [
+        dict(mode=np.array("missing")),
+        dict(inp=w["inp"][:-1]),
+        dict(center=np.full((2, 312), np.nan)),
+    ]:
+        with pytest.raises(ValueError):
+            Gate({**w, **patch}, encoder)
+
+
+def test_independent_written_sets_as_regression(encoder):
+    model = Composer.open(ROOT, encoder)
+    for name, n in [("outside", 20), ("oral", 14), ("last", 16)]:
+        result = evaluate(model, False, path=Path(f"data/phrase_{name}.tsv"))
+        assert result["chains"] == n and not result["errors"]

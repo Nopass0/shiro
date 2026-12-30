@@ -17,6 +17,7 @@ from shira.phrase_input import (
     plain,
 )
 from shira.semantic import Meaning
+from shira.phrase_gate import Gate
 
 
 def cases(path=Path("data/phrase_sessions.tsv")):
@@ -90,12 +91,16 @@ def evaluate(model, verbose, *, path=Path("data/phrase_sessions.tsv")):
     return report
 
 
-def build(folder, enc, threshold=0.7):
+def build(folder, enc, threshold=0.7, gate_path=None):
     with np.load(Path("models") / WEIGHTS, allow_pickle=False) as d:
         writer = Writer(d)
     with np.load(folder, allow_pickle=False) as d:
         cl = Context(d, enc) if "center" in d else Classifier(d, enc)
-    return Composer(writer, cl, threshold)
+    gate = None
+    if gate_path:
+        with np.load(gate_path, allow_pickle=False) as z:
+            gate = Gate(z, enc)
+    return Composer(writer, cl, threshold, gate)
 
 
 def main():
@@ -104,6 +109,7 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("weights", nargs="+", type=Path)
     p.add_argument("--threshold", default=0.7, type=float)
+    p.add_argument("--gate", type=Path)
     p.add_argument("--verbose", action="store_true")
     p.add_argument("--out", type=Path)
     p.add_argument("--data", type=Path, default=Path("data/phrase_sessions.tsv"))
@@ -112,7 +118,7 @@ def main():
     stats = {}
     for path in a.weights:
         print(path)
-        instance = build(path, enc, a.threshold)
+        instance = build(path, enc, a.threshold, a.gate)
         stats[path.name] = evaluate(instance, a.verbose, path=a.data)
     if a.out:
         a.out.write_text(

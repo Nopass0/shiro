@@ -1,0 +1,593 @@
+{
+  "definition": "Regression on exposed sets, not a held-out score. No retraining on their text. Last #14 corrected from 675 to 705 minutes. Heard is an independent utterance, duplex-30 includes activity detection, stop and segmentation.",
+  "runs": {
+    "off": {
+      "phrase_sessions": {
+        "start_n": 20,
+        "start_correct": 20,
+        "edit_n": 43,
+        "edit_correct": 43,
+        "other_n": 30,
+        "other_correct": 30,
+        "block_n": 10,
+        "block_correct": 10,
+        "chains": 20,
+        "chains_n": 20,
+        "all_cases": 103,
+        "p50_p95_ms": [
+          0.341,
+          3.848
+        ]
+      },
+      "phrase_outside": {
+        "start_n": 20,
+        "start_correct": 20,
+        "edit_n": 45,
+        "edit_correct": 45,
+        "chains": 20,
+        "chains_n": 20,
+        "all_cases": 65,
+        "p50_p95_ms": [
+          0.619,
+          6.912
+        ]
+      },
+      "phrase_oral": {
+        "start_n": 14,
+        "start_correct": 14,
+        "edit_n": 27,
+        "edit_correct": 27,
+        "chains": 14,
+        "chains_n": 14,
+        "all_cases": 41,
+        "p50_p95_ms": [
+          0.491,
+          5.845
+        ]
+      },
+      "phrase_last": {
+        "start_n": 16,
+        "start_correct": 13,
+        "edit_n": 25,
+        "edit_correct": 18,
+        "chains": 11,
+        "chains_n": 16,
+        "all_cases": 41,
+        "p50_p95_ms": [
+          0.448,
+          4.428
+        ]
+      },
+      "heard": {
+        "start_n": 14,
+        "start_correct": 8,
+        "edit_n": 27,
+        "edit_correct": 13,
+        "chains": 6,
+        "chains_n": 14,
+        "all_cases": 41,
+        "p50_p95_ms": [
+          0.212,
+          3.757
+        ]
+      },
+      "duplex-30": {
+        "start_n": 14,
+        "start_correct": 12,
+        "edit_n": 27,
+        "edit_correct": 16,
+        "chains": 7,
+        "chains_n": 14,
+        "all_cases": 41,
+        "p50_p95_ms": [
+          0.528,
+          6.899
+        ]
+      }
+    },
+    "context-adam": {
+      "phrase_sessions": {
+        "start_n": 20,
+        "start_correct": 20,
+        "edit_n": 43,
+        "edit_correct": 43,
+        "other_n": 30,
+        "other_correct": 30,
+        "block_n": 10,
+        "block_correct": 10,
+        "chains": 20,
+        "chains_n": 20,
+        "all_cases": 103,
+        "p50_p95_ms": [
+          2.88,
+          5.575
+        ]
+      },
+      "phrase_outside": {
+        "start_n": 20,
+        "start_correct": 20,
+        "edit_n": 45,
+        "edit_correct": 45,
+        "chains": 20,
+        "chains_n": 20,
+        "all_cases": 65,
+        "p50_p95_ms": [
+          3.175,
+          4.153
+        ]
+      },
+      "phrase_oral": {
+        "start_n": 14,
+        "start_correct": 14,
+        "edit_n": 27,
+        "edit_correct": 27,
+        "chains": 14,
+        "chains_n": 14,
+        "all_cases": 41,
+        "p50_p95_ms": [
+          3.693,
+          7.006
+        ]
+      },
+      "phrase_last": {
+        "start_n": 16,
+        "start_correct": 16,
+        "edit_n": 25,
+        "edit_correct": 24,
+        "chains": 15,
+        "chains_n": 16,
+        "all_cases": 41,
+        "p50_p95_ms": [
+          3.47,
+          5.436
+        ]
+      },
+      "heard": {
+        "start_n": 14,
+        "start_correct": 11,
+        "edit_n": 27,
+        "edit_correct": 19,
+        "chains": 9,
+        "chains_n": 14,
+        "all_cases": 41,
+        "p50_p95_ms": [
+          3.197,
+          6.774
+        ]
+      },
+      "duplex-30": {
+        "start_n": 14,
+        "start_correct": 13,
+        "edit_n": 27,
+        "edit_correct": 18,
+        "chains": 8,
+        "chains_n": 14,
+        "all_cases": 41,
+        "p50_p95_ms": [
+          2.464,
+          4.159
+        ]
+      }
+    },
+    "context-row": {
+      "phrase_sessions": {
+        "start_n": 20,
+        "start_correct": 20,
+        "edit_n": 43,
+        "edit_correct": 43,
+        "other_n": 30,
+        "other_correct": 30,
+        "block_n": 10,
+        "block_correct": 10,
+        "chains": 20,
+        "chains_n": 20,
+        "all_cases": 103,
+        "p50_p95_ms": [
+          2.82,
+          13.565
+        ]
+      },
+      "phrase_outside": {
+        "start_n": 20,
+        "start_correct": 20,
+        "edit_n": 45,
+        "edit_correct": 45,
+        "chains": 20,
+        "chains_n": 20,
+        "all_cases": 65,
+        "p50_p95_ms": [
+          3.169,
+          5.337
+        ]
+      },
+      "phrase_oral": {
+        "start_n": 14,
+        "start_correct": 14,
+        "edit_n": 27,
+        "edit_correct": 27,
+        "chains": 14,
+        "chains_n": 14,
+        "all_cases": 41,
+        "p50_p95_ms": [
+          3.268,
+          7.75
+        ]
+      },
+      "phrase_last": {
+        "start_n": 16,
+        "start_correct": 16,
+        "edit_n": 25,
+        "edit_correct": 24,
+        "chains": 15,
+        "chains_n": 16,
+        "all_cases": 41,
+        "p50_p95_ms": [
+          3.171,
+          5.693
+        ]
+      },
+      "heard": {
+        "start_n": 14,
+        "start_correct": 11,
+        "edit_n": 27,
+        "edit_correct": 19,
+        "chains": 9,
+        "chains_n": 14,
+        "all_cases": 41,
+        "p50_p95_ms": [
+          2.833,
+          6.029
+        ]
+      },
+      "duplex-30": {
+        "start_n": 14,
+        "start_correct": 13,
+        "edit_n": 27,
+        "edit_correct": 18,
+        "chains": 8,
+        "chains_n": 14,
+        "all_cases": 41,
+        "p50_p95_ms": [
+          3.304,
+          5.326
+        ]
+      }
+    },
+    "joint-adam": {
+      "phrase_sessions": {
+        "start_n": 20,
+        "start_correct": 20,
+        "edit_n": 43,
+        "edit_correct": 43,
+        "other_n": 30,
+        "other_correct": 30,
+        "block_n": 10,
+        "block_correct": 10,
+        "chains": 20,
+        "chains_n": 20,
+        "all_cases": 103,
+        "p50_p95_ms": [
+          2.784,
+          4.216
+        ]
+      },
+      "phrase_outside": {
+        "start_n": 20,
+        "start_correct": 20,
+        "edit_n": 45,
+        "edit_correct": 45,
+        "chains": 20,
+        "chains_n": 20,
+        "all_cases": 65,
+        "p50_p95_ms": [
+          3.406,
+          4.407
+        ]
+      },
+      "phrase_oral": {
+        "start_n": 14,
+        "start_correct": 14,
+        "edit_n": 27,
+        "edit_correct": 27,
+        "chains": 14,
+        "chains_n": 14,
+        "all_cases": 41,
+        "p50_p95_ms": [
+          3.316,
+          4.557
+        ]
+      },
+      "phrase_last": {
+        "start_n": 16,
+        "start_correct": 16,
+        "edit_n": 25,
+        "edit_correct": 25,
+        "chains": 16,
+        "chains_n": 16,
+        "all_cases": 41,
+        "p50_p95_ms": [
+          3.53,
+          7.614
+        ]
+      },
+      "heard": {
+        "start_n": 14,
+        "start_correct": 10,
+        "edit_n": 27,
+        "edit_correct": 18,
+        "chains": 9,
+        "chains_n": 14,
+        "all_cases": 41,
+        "p50_p95_ms": [
+          2.845,
+          6.003
+        ]
+      },
+      "duplex-30": {
+        "start_n": 14,
+        "start_correct": 13,
+        "edit_n": 27,
+        "edit_correct": 18,
+        "chains": 8,
+        "chains_n": 14,
+        "all_cases": 41,
+        "p50_p95_ms": [
+          2.937,
+          4.417
+        ]
+      }
+    },
+    "joint-row": {
+      "phrase_sessions": {
+        "start_n": 20,
+        "start_correct": 20,
+        "edit_n": 43,
+        "edit_correct": 43,
+        "other_n": 30,
+        "other_correct": 30,
+        "block_n": 10,
+        "block_correct": 10,
+        "chains": 20,
+        "chains_n": 20,
+        "all_cases": 103,
+        "p50_p95_ms": [
+          2.519,
+          3.238
+        ]
+      },
+      "phrase_outside": {
+        "start_n": 20,
+        "start_correct": 20,
+        "edit_n": 45,
+        "edit_correct": 45,
+        "chains": 20,
+        "chains_n": 20,
+        "all_cases": 65,
+        "p50_p95_ms": [
+          2.956,
+          3.855
+        ]
+      },
+      "phrase_oral": {
+        "start_n": 14,
+        "start_correct": 14,
+        "edit_n": 27,
+        "edit_correct": 27,
+        "chains": 14,
+        "chains_n": 14,
+        "all_cases": 41,
+        "p50_p95_ms": [
+          3.013,
+          4.061
+        ]
+      },
+      "phrase_last": {
+        "start_n": 16,
+        "start_correct": 16,
+        "edit_n": 25,
+        "edit_correct": 25,
+        "chains": 16,
+        "chains_n": 16,
+        "all_cases": 41,
+        "p50_p95_ms": [
+          2.959,
+          4.317
+        ]
+      },
+      "heard": {
+        "start_n": 14,
+        "start_correct": 10,
+        "edit_n": 27,
+        "edit_correct": 18,
+        "chains": 9,
+        "chains_n": 14,
+        "all_cases": 41,
+        "p50_p95_ms": [
+          2.836,
+          3.987
+        ]
+      },
+      "duplex-30": {
+        "start_n": 14,
+        "start_correct": 13,
+        "edit_n": 27,
+        "edit_correct": 18,
+        "chains": 8,
+        "chains_n": 14,
+        "all_cases": 41,
+        "p50_p95_ms": [
+          4.005,
+          11.748
+        ]
+      }
+    },
+    "lexical-adam": {
+      "phrase_sessions": {
+        "start_n": 20,
+        "start_correct": 20,
+        "edit_n": 43,
+        "edit_correct": 43,
+        "other_n": 30,
+        "other_correct": 30,
+        "block_n": 10,
+        "block_correct": 10,
+        "chains": 20,
+        "chains_n": 20,
+        "all_cases": 103,
+        "p50_p95_ms": [
+          0.744,
+          4.915
+        ]
+      },
+      "phrase_outside": {
+        "start_n": 20,
+        "start_correct": 20,
+        "edit_n": 45,
+        "edit_correct": 45,
+        "chains": 20,
+        "chains_n": 20,
+        "all_cases": 65,
+        "p50_p95_ms": [
+          0.839,
+          4.19
+        ]
+      },
+      "phrase_oral": {
+        "start_n": 14,
+        "start_correct": 14,
+        "edit_n": 27,
+        "edit_correct": 27,
+        "chains": 14,
+        "chains_n": 14,
+        "all_cases": 41,
+        "p50_p95_ms": [
+          1.053,
+          4.528
+        ]
+      },
+      "phrase_last": {
+        "start_n": 16,
+        "start_correct": 16,
+        "edit_n": 25,
+        "edit_correct": 25,
+        "chains": 16,
+        "chains_n": 16,
+        "all_cases": 41,
+        "p50_p95_ms": [
+          0.949,
+          4.168
+        ]
+      },
+      "heard": {
+        "start_n": 14,
+        "start_correct": 10,
+        "edit_n": 27,
+        "edit_correct": 18,
+        "chains": 9,
+        "chains_n": 14,
+        "all_cases": 41,
+        "p50_p95_ms": [
+          0.687,
+          3.917
+        ]
+      },
+      "duplex-30": {
+        "start_n": 14,
+        "start_correct": 13,
+        "edit_n": 27,
+        "edit_correct": 18,
+        "chains": 8,
+        "chains_n": 14,
+        "all_cases": 41,
+        "p50_p95_ms": [
+          0.803,
+          3.961
+        ]
+      }
+    },
+    "lexical-row": {
+      "phrase_sessions": {
+        "start_n": 20,
+        "start_correct": 20,
+        "edit_n": 43,
+        "edit_correct": 43,
+        "other_n": 30,
+        "other_correct": 30,
+        "block_n": 10,
+        "block_correct": 10,
+        "chains": 20,
+        "chains_n": 20,
+        "all_cases": 103,
+        "p50_p95_ms": [
+          0.53,
+          3.434
+        ]
+      },
+      "phrase_outside": {
+        "start_n": 20,
+        "start_correct": 20,
+        "edit_n": 45,
+        "edit_correct": 45,
+        "chains": 20,
+        "chains_n": 20,
+        "all_cases": 65,
+        "p50_p95_ms": [
+          0.793,
+          4.08
+        ]
+      },
+      "phrase_oral": {
+        "start_n": 14,
+        "start_correct": 14,
+        "edit_n": 27,
+        "edit_correct": 27,
+        "chains": 14,
+        "chains_n": 14,
+        "all_cases": 41,
+        "p50_p95_ms": [
+          0.868,
+          4.899
+        ]
+      },
+      "phrase_last": {
+        "start_n": 16,
+        "start_correct": 16,
+        "edit_n": 25,
+        "edit_correct": 25,
+        "chains": 16,
+        "chains_n": 16,
+        "all_cases": 41,
+        "p50_p95_ms": [
+          0.804,
+          3.728
+        ]
+      },
+      "heard": {
+        "start_n": 14,
+        "start_correct": 10,
+        "edit_n": 27,
+        "edit_correct": 18,
+        "chains": 9,
+        "chains_n": 14,
+        "all_cases": 41,
+        "p50_p95_ms": [
+          0.808,
+          4.315
+        ]
+      },
+      "duplex-30": {
+        "start_n": 14,
+        "start_correct": 13,
+        "edit_n": 27,
+        "edit_correct": 18,
+        "chains": 8,
+        "chains_n": 14,
+        "all_cases": 41,
+        "p50_p95_ms": [
+          0.825,
+          4.002
+        ]
+      }
+    }
+  }
+}

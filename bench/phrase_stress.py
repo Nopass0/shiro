@@ -24,9 +24,8 @@ def main():
         if not u:
             continue
         counts["accepted_format"] += 1
-        if not can_start(u):
-            continue
-        counts["envelope"] += 1
+        if can_start(u):
+            counts["envelope"] += 1
         out = model.compose(q)
         if out is None:
             continue

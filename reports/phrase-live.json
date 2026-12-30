@@ -1,0 +1,933 @@
+{
+  "assets": {
+    "mel/text.onnx": "292359a2ff97cfb4c30d30d97bfd5755167b146b7c83fd8f939377dff78fa228",
+    "mel/prior.onnx": "a19d78ece0e8f5e7f7455cd91ceb025b8ccc15245d7d8b9f4842ceef76987679",
+    "mel/flow.onnx": "1d13e5883964a3a68cea7303fa77899d6ea9de1eb67628945a961ec3c1736674",
+    "mel/vocos.onnx": "66d25a15c1f3d659f7dcd7b9ddaeec034adcc58aadd37c34f9805517bbdb5d84",
+    "accent.bin": "3612fcf980eb19ee96ce0be4ba633357acb0bed19b200a98bbb54ec205de1f0f",
+    "tone.onnx": "b7e843dee0e656374e778171f9eaf0fbf2cc40c3226da45b903f81d5f17d4c59",
+    "asr_vocab.json": "9b5c1255eb3d2e2bcd3021fd9edb606fef735c3a3fc9841e56f3014829ea25a6",
+    "vad.onnx": "a4a068cd6cf1ea8355b84327595838ca748ec29a25bc91fc82e6c299ccdc5808",
+    "voice_boundaries.npz": "56cc46d2c337e49b738c60ae4717b6084cd2844feb4c179fdf942e4ad46255ef",
+    "voice_gestures.npz": "73d408e4d28f94ab004df8fb566d45bf23f72f3dba773c7a8febdc17eeed4ae6",
+    "voice_expression.npz": "d9dc950bb59aff49796a7383803c795a5000beb7e71081eb33afeeb57745c822",
+    "voice_tint.npz": "eb136d05e45dcf58dbc6273e5fdf8fdf0cc23f356cd0ed1fe39e8c3c2c432189",
+    "voice_reactions.npz": "4f532db2e7edb9306c3924a7fd05442922eab3ae5829d807129422574192153b",
+    "voice_clusters.npz": "fc4dada87dd5af5634e5a582aca7734a95f40e53dfac65cab78cddeed7522b55",
+    "voice_release.npz": "9fe82386c72818a750157a6660893b0289243303e8ce6cad9189375551297f21",
+    "voice_stress.bin": "4b665e30b5e8336cb10447acb5af66627987933f3efd394c052f73e771fb92e1",
+    "voice_diction.npz": "3378f4941e153beae5777f17b17b0b1ecfe8a449ab044f83fd72de84ae11df45",
+    "voice_dialogue.npz": "40958c291a58fd3350094b070665f862fa9f77c8645f84ba9c316ba40eea7b9b",
+    "voice_profile.npz": "99ddccdc2873320a8400687f03bfaeccd8d0efe27e4f8ab5983bb366a1578ea3"
+  },
+  "lead_packets": 30,
+  "n": 41,
+  "totals": {
+    "words": 307,
+    "edits": 33,
+    "first": 35,
+    "last": 31
+  },
+  "scores": {
+    "start_n": 14,
+    "start_correct": 13,
+    "edit_n": 27,
+    "edit_correct": 18,
+    "chains": 8,
+    "chains_n": 14,
+    "all_cases": 41,
+    "p50_p95_ms": [
+      0.825,
+      4.002
+    ],
+    "errors": [
+      {
+        "session": 2,
+        "request": "давай с приветствием и мы с ним на восемь",
+        "answer": "?"
+      },
+      {
+        "session": 3,
+        "request": "-",
+        "answer": "-"
+      },
+      {
+        "session": 3,
+        "request": "извинись еще за неудобства",
+        "answer": "-"
+      },
+      {
+        "session": 8,
+        "request": "а время давай завтрак в одиннадцать утра",
+        "answer": "?"
+      },
+      {
+        "session": 10,
+        "request": "-",
+        "answer": "-"
+      },
+      {
+        "session": 10,
+        "request": "сначала поздоровайся",
+        "answer": "-"
+      },
+      {
+        "session": 12,
+        "request": "сделай совсем куротко",
+        "answer": "-"
+      },
+      {
+        "session": 14,
+        "request": "на тебя и мне здесь фразу что я перезвоню сегодня в шестнадцать пятьдесят",
+        "answer": "-"
+      },
+      {
+        "session": 14,
+        "request": "лучше в полорине шестого вечера",
+        "answer": "-"
+      },
+      {
+        "session": 14,
+        "request": "день не измени напослезавтра",
+        "answer": "-"
+      }
+    ]
+  },
+  "traces": [
+    {
+      "index": 0,
+      "text": "шило набросай мне здесь сообщение что я задержусь на пятнадцать минут",
+      "segments": [
+        "шило набросай мне здесь сообщение что я задержусь на пятнадцать минут"
+      ],
+      "detected": [
+        8
+      ],
+      "p95_front_us": 3580.49,
+      "asr_total_ms": 767.97,
+      "events": [
+        "voicing",
+        "heard"
+      ],
+      "edits": 1,
+      "words": 11,
+      "first": 0,
+      "last": 1
+    },
+    {
+      "index": 1,
+      "text": "ой я еще в пробке лучше на двадцать пять и добавь извинения",
+      "segments": [
+        "ой я еще в пробке лучше на двадцать пять и добавь извинения"
+      ],
+      "detected": [
+        10
+      ],
+      "p95_front_us": 1897.25,
+      "asr_total_ms": 815.79,
+      "events": [
+        "voicing",
+        "heard"
+      ],
+      "edits": 1,
+      "words": 12,
+      "first": 1,
+      "last": 0
+    },
+    {
+      "index": 2,
+      "text": "а можно покороче",
+      "segments": [
+        "а можно покороче"
+      ],
+      "detected": [
+        6
+      ],
+      "p95_front_us": 15977.97,
+      "asr_total_ms": 368.34,
+      "events": [
+        "voicing",
+        "heard"
+      ],
+      "edits": 0,
+      "words": 3,
+      "first": 1,
+      "last": 1
+    },
+    {
+      "index": 3,
+      "text": "составь текст для чата хочу предложить созвониться завтра в половине двенадцатого утра",
+      "segments": [
+        "составь текст для чата хочу предложить созвониться завтра в половине двенадцатого утра"
+      ],
+      "detected": [
+        6
+      ],
+      "p95_front_us": 2057.48,
+      "asr_total_ms": 786.8,
+      "events": [
+        "voicing",
+        "heard"
+      ],
+      "edits": 0,
+      "words": 12,
+      "first": 1,
+      "last": 1
+    },
+    {
+      "index": 4,
+      "text": "нет ровно в полдень",
+      "segments": [
+        "нет ровно в полдень"
+      ],
+      "detected": [
+        5
+      ],
+      "p95_front_us": 1851.18,
+      "asr_total_ms": 1489.48,
+      "events": [
+        "voicing",
+        "keyword",
+        "keyword",
+        "heard"
+      ],
+      "edits": 0,
+      "words": 4,
+      "first": 1,
+      "last": 1
+    },
+    {
+      "index": 5,
+      "text": "давай с приветствием и мы с ним на восемь",
+      "segments": [
+        "давай с приветствием и мы с ним на восемь"
+      ],
+      "detected": [
+        6
+      ],
+      "p95_front_us": 1986.14,
+      "asr_total_ms": 418.5,
+      "events": [
+        "voicing",
+        "heard"
+      ],
+      "edits": 1,
+      "words": 9,
+      "first": 1,
+      "last": 0
+    },
+    {
+      "index": 6,
+      "text": "напиши тут черновик как попросить перенести встречу на пятницу на пять вечера",
+      "segments": [
+        "напиши тут черновик как попросить перенести встречу на пятницу на пять вечера"
+      ],
+      "detected": [
+        5
+      ],
+      "p95_front_us": 1688.6,
+      "asr_total_ms": 665.32,
+      "events": [
+        "voicing",
+        "heard"
+      ],
+      "edits": 0,
+      "words": 12,
+      "first": 1,
+      "last": 1
+    },
+    {
+      "index": 7,
+      "text": "-",
+      "segments": [],
+      "detected": [
+        11
+      ],
+      "p95_front_us": 2003.76,
+      "asr_total_ms": 1556.3,
+      "events": [
+        "voicing",
+        "stop",
+        "stop",
+        "stop",
+        "ended"
+      ],
+      "edits": 8,
+      "words": 8,
+      "first": 0,
+      "last": 0
+    },
+    {
+      "index": 8,
+      "text": "извинись еще за неудобства",
+      "segments": [
+        "извинись еще за неудобства"
+      ],
+      "detected": [
+        5
+      ],
+      "p95_front_us": 3731.55,
+      "asr_total_ms": 550.48,
+      "events": [
+        "voicing",
+        "keyword",
+        "heard"
+      ],
+      "edits": 0,
+      "words": 4,
+      "first": 1,
+      "last": 1
+    },
+    {
+      "index": 9,
+      "text": "помоги сочинить объявление в чат занятия уже перенесли на послезавтра на восемнадцать сорок пять",
+      "segments": [
+        "помоги сочинить объявление в чат занятия уже перенесли на послезавтра на восемнадцать сорок пять"
+      ],
+      "detected": [
+        8
+      ],
+      "p95_front_us": 4175.78,
+      "asr_total_ms": 2735.09,
+      "events": [
+        "voicing",
+        "heard"
+      ],
+      "edits": 1,
+      "words": 14,
+      "first": 1,
+      "last": 1
+    },
+    {
+      "index": 10,
+      "text": "время поправь на семь вечера",
+      "segments": [
+        "время поправь на семь вечера"
+      ],
+      "detected": [
+        6
+      ],
+      "p95_front_us": 4719.08,
+      "asr_total_ms": 445.66,
+      "events": [
+        "voicing",
+        "heard"
+      ],
+      "edits": 0,
+      "words": 5,
+      "first": 1,
+      "last": 1
+    },
+    {
+      "index": 11,
+      "text": "придумай вежливый ответ на вы я подтверждаю собеседование завтра в девять тридцать утро",
+      "segments": [
+        "придумай вежливый ответ на вы я подтверждаю собеседование завтра в девять тридцать утро"
+      ],
+      "detected": [
+        6
+      ],
+      "p95_front_us": 5178.76,
+      "asr_total_ms": 1926.53,
+      "events": [
+        "voicing",
+        "heard"
+      ],
+      "edits": 1,
+      "words": 13,
+      "first": 1,
+      "last": 0
+    },
+    {
+      "index": 12,
+      "text": "замени завтра на вторник",
+      "segments": [
+        "замени завтра на вторник"
+      ],
+      "detected": [
+        5
+      ],
+      "p95_front_us": 1527.38,
+      "asr_total_ms": 332.43,
+      "events": [
+        "voicing",
+        "heard"
+      ],
+      "edits": 0,
+      "words": 4,
+      "first": 1,
+      "last": 1
+    },
+    {
+      "index": 13,
+      "text": "и поблагодари в конце",
+      "segments": [
+        "и поблагодари в конце"
+      ],
+      "detected": [
+        5
+      ],
+      "p95_front_us": 5350.81,
+      "asr_total_ms": 1678.31,
+      "events": [
+        "voicing",
+        "heard"
+      ],
+      "edits": 0,
+      "words": 4,
+      "first": 1,
+      "last": 1
+    },
+    {
+      "index": 14,
+      "text": "формулируй мне тут ответ как вежливо отказаться от сегодняшнего показа",
+      "segments": [
+        "формулируй мне тут ответ как вежливо отказаться от сегодняшнего показа"
+      ],
+      "detected": [
+        10
+      ],
+      "p95_front_us": 6141.67,
+      "asr_total_ms": 941.0,
+      "events": [
+        "voicing",
+        "heard"
+      ],
+      "edits": 1,
+      "words": 10,
+      "first": 0,
+      "last": 1
+    },
+    {
+      "index": 15,
+      "text": "для начала надо поздороваться",
+      "segments": [
+        "для начала надо поздороваться"
+      ],
+      "detected": [
+        8
+      ],
+      "p95_front_us": 1759.88,
+      "asr_total_ms": 557.34,
+      "events": [
+        "voicing",
+        "heard"
+      ],
+      "edits": 0,
+      "words": 4,
+      "first": 1,
+      "last": 1
+    },
+    {
+      "index": 16,
+      "text": "хотя мы уже здоровались убери приветствие и сократите раз",
+      "segments": [
+        "хотя мы уже здоровались убери приветствие и сократите раз"
+      ],
+      "detected": [
+        6
+      ],
+      "p95_front_us": 10348.74,
+      "asr_total_ms": 1068.01,
+      "events": [
+        "voicing",
+        "heard"
+      ],
+      "edits": 2,
+      "words": 9,
+      "first": 1,
+      "last": 0
+    },
+    {
+      "index": 17,
+      "text": "подготовить текст сообщения об отмене консультации в среду в четырнадцать сорок пять",
+      "segments": [
+        "подготовить текст сообщения об отмене консультации в среду в четырнадцать сорок пять"
+      ],
+      "detected": [
+        5
+      ],
+      "p95_front_us": 4967.11,
+      "asr_total_ms": 1642.79,
+      "events": [
+        "voicing",
+        "keyword",
+        "heard"
+      ],
+      "edits": 1,
+      "words": 12,
+      "first": 0,
+      "last": 1
+    },
+    {
+      "index": 18,
+      "text": "я ошибся на час там пятнадцать сорок пять",
+      "segments": [
+        "я ошибся на час там пятнадцать сорок пять"
+      ],
+      "detected": [
+        5
+      ],
+      "p95_front_us": 4693.56,
+      "asr_total_ms": 795.69,
+      "events": [
+        "voicing",
+        "heard"
+      ],
+      "edits": 0,
+      "words": 8,
+      "first": 1,
+      "last": 1
+    },
+    {
+      "index": 19,
+      "text": "мы на ты сделай попроще",
+      "segments": [
+        "мы на ты сделай попроще"
+      ],
+      "detected": [
+        5
+      ],
+      "p95_front_us": 2896.0,
+      "asr_total_ms": 535.16,
+      "events": [
+        "voicing",
+        "keyword",
+        "heard"
+      ],
+      "edits": 0,
+      "words": 5,
+      "first": 1,
+      "last": 1
+    },
+    {
+      "index": 20,
+      "text": "дай мне текст напоминания про встречу в понедельник в десять утра",
+      "segments": [
+        "дай мне текст напоминания про встречу в понедельник в десять утра"
+      ],
+      "detected": [
+        8
+      ],
+      "p95_front_us": 7008.01,
+      "asr_total_ms": 1233.84,
+      "events": [
+        "voicing",
+        "heard"
+      ],
+      "edits": 0,
+      "words": 11,
+      "first": 1,
+      "last": 1
+    },
+    {
+      "index": 21,
+      "text": "только по факту это звонок а не встреча",
+      "segments": [
+        "только по факту это звонок а не встреча"
+      ],
+      "detected": [
+        5
+      ],
+      "p95_front_us": 6003.99,
+      "asr_total_ms": 994.26,
+      "events": [
+        "voicing",
+        "heard"
+      ],
+      "edits": 0,
+      "words": 8,
+      "first": 1,
+      "last": 1
+    },
+    {
+      "index": 22,
+      "text": "а время давай завтрак в одиннадцать утра",
+      "segments": [
+        "а время давай завтрак в одиннадцать утра"
+      ],
+      "detected": [
+        7
+      ],
+      "p95_front_us": 2626.4,
+      "asr_total_ms": 568.86,
+      "events": [
+        "voicing",
+        "keyword",
+        "heard"
+      ],
+      "edits": 1,
+      "words": 7,
+      "first": 1,
+      "last": 1
+    },
+    {
+      "index": 23,
+      "text": "сочини здесь пару слов чтобы попросить прислать смету",
+      "segments": [
+        "сочини здесь пару слов чтобы попросить прислать смету"
+      ],
+      "detected": [
+        11
+      ],
+      "p95_front_us": 2051.57,
+      "asr_total_ms": 1201.91,
+      "events": [
+        "voicing",
+        "heard"
+      ],
+      "edits": 0,
+      "words": 8,
+      "first": 1,
+      "last": 1
+    },
+    {
+      "index": 24,
+      "text": "я перепутала мне нужен счет",
+      "segments": [
+        "я перепутала мне нужен счет"
+      ],
+      "detected": [
+        5
+      ],
+      "p95_front_us": 16081.77,
+      "asr_total_ms": 1048.24,
+      "events": [
+        "voicing",
+        "heard"
+      ],
+      "edits": 0,
+      "words": 5,
+      "first": 1,
+      "last": 1
+    },
+    {
+      "index": 25,
+      "text": "обратись на вы и скажи заранее спасибо",
+      "segments": [
+        "обратись на вы и скажи заранее спасибо"
+      ],
+      "detected": [
+        5
+      ],
+      "p95_front_us": 6263.49,
+      "asr_total_ms": 804.31,
+      "events": [
+        "voicing",
+        "heard"
+      ],
+      "edits": 0,
+      "words": 7,
+      "first": 1,
+      "last": 1
+    },
+    {
+      "index": 26,
+      "text": "составь для меня сообщение в чат о том что отчет готов",
+      "segments": [
+        "составь для меня сообщение в чат о том что отчет готов"
+      ],
+      "detected": [
+        8
+      ],
+      "p95_front_us": 28501.59,
+      "asr_total_ms": 813.01,
+      "events": [
+        "voicing",
+        "heard"
+      ],
+      "edits": 0,
+      "words": 11,
+      "first": 1,
+      "last": 1
+    },
+    {
+      "index": 27,
+      "text": "-",
+      "segments": [
+        "неотчет презентация",
+        "остальное оставь"
+      ],
+      "detected": [
+        5,
+        68
+      ],
+      "p95_front_us": 1523.17,
+      "asr_total_ms": 849.29,
+      "events": [
+        "voicing",
+        "keyword",
+        "voicing",
+        "heard",
+        "heard"
+      ],
+      "edits": 5,
+      "words": 5,
+      "first": 0,
+      "last": 0
+    },
+    {
+      "index": 28,
+      "text": "сначала поздоровайся",
+      "segments": [
+        "сначала поздоровайся"
+      ],
+      "detected": [
+        7
+      ],
+      "p95_front_us": 4299.15,
+      "asr_total_ms": 432.65,
+      "events": [
+        "voicing",
+        "heard"
+      ],
+      "edits": 0,
+      "words": 2,
+      "first": 1,
+      "last": 1
+    },
+    {
+      "index": 29,
+      "text": "помоги написать прямо здесь что я получил договор",
+      "segments": [
+        "помоги написать прямо здесь что я получил договор"
+      ],
+      "detected": [
+        5
+      ],
+      "p95_front_us": 2265.53,
+      "asr_total_ms": 1642.05,
+      "events": [
+        "voicing",
+        "heard"
+      ],
+      "edits": 0,
+      "words": 8,
+      "first": 1,
+      "last": 1
+    },
+    {
+      "index": 30,
+      "text": "допиши спасибо пожалуйста",
+      "segments": [
+        "допиши спасибо пожалуйста"
+      ],
+      "detected": [
+        7
+      ],
+      "p95_front_us": 4392.89,
+      "asr_total_ms": 441.76,
+      "events": [
+        "voicing",
+        "heard"
+      ],
+      "edits": 0,
+      "words": 3,
+      "first": 1,
+      "last": 1
+    },
+    {
+      "index": 31,
+      "text": "только назови его просто документом",
+      "segments": [
+        "только назови его просто документом"
+      ],
+      "detected": [
+        6
+      ],
+      "p95_front_us": 2273.51,
+      "asr_total_ms": 564.13,
+      "events": [
+        "voicing",
+        "heard"
+      ],
+      "edits": 0,
+      "words": 5,
+      "first": 1,
+      "last": 1
+    },
+    {
+      "index": 32,
+      "text": "дай вариант ответа в переписке хочу поблагодарить за фотографию",
+      "segments": [
+        "дай вариант ответа в переписке хочу поблагодарить за фотографию"
+      ],
+      "detected": [
+        8
+      ],
+      "p95_front_us": 2497.28,
+      "asr_total_ms": 1787.97,
+      "events": [
+        "voicing",
+        "keyword",
+        "heard"
+      ],
+      "edits": 0,
+      "words": 9,
+      "first": 1,
+      "last": 1
+    },
+    {
+      "index": 33,
+      "text": "мы с ней на ты",
+      "segments": [
+        "мы с ней на ты"
+      ],
+      "detected": [
+        5
+      ],
+      "p95_front_us": 1631.83,
+      "asr_total_ms": 208.05,
+      "events": [
+        "voicing",
+        "heard"
+      ],
+      "edits": 0,
+      "words": 5,
+      "first": 1,
+      "last": 1
+    },
+    {
+      "index": 34,
+      "text": "сделай совсем куротко",
+      "segments": [
+        "сделай совсем куротко"
+      ],
+      "detected": [
+        5
+      ],
+      "p95_front_us": 1609.1,
+      "asr_total_ms": 292.29,
+      "events": [
+        "voicing",
+        "heard"
+      ],
+      "edits": 1,
+      "words": 3,
+      "first": 1,
+      "last": 0
+    },
+    {
+      "index": 35,
+      "text": "придумай мне текст для чата о том что я буду на связи сегодня в половине девятого вечера",
+      "segments": [
+        "придумай мне текст для чата о том что я буду на связи сегодня в половине девятого вечера"
+      ],
+      "detected": [
+        5
+      ],
+      "p95_front_us": 1510.19,
+      "asr_total_ms": 2032.53,
+      "events": [
+        "voicing",
+        "heard"
+      ],
+      "edits": 0,
+      "words": 17,
+      "first": 1,
+      "last": 1
+    },
+    {
+      "index": 36,
+      "text": "погоди лучше завтра в восемь тридцать утро",
+      "segments": [
+        "погоди лучше завтра в восемь тридцать утро"
+      ],
+      "detected": [
+        5
+      ],
+      "p95_front_us": 6729.91,
+      "asr_total_ms": 532.88,
+      "events": [
+        "voicing",
+        "heard"
+      ],
+      "edits": 1,
+      "words": 7,
+      "first": 1,
+      "last": 0
+    },
+    {
+      "index": 37,
+      "text": "и добавь извинения",
+      "segments": [
+        "и добавь извинения"
+      ],
+      "detected": [
+        5
+      ],
+      "p95_front_us": 1925.05,
+      "asr_total_ms": 360.88,
+      "events": [
+        "voicing",
+        "heard"
+      ],
+      "edits": 1,
+      "words": 3,
+      "first": 1,
+      "last": 0
+    },
+    {
+      "index": 38,
+      "text": "на тебя и мне здесь фразу что я перезвоню сегодня в шестнадцать пятьдесят",
+      "segments": [
+        "на тебя и мне здесь фразу что я перезвоню сегодня в шестнадцать пятьдесят"
+      ],
+      "detected": [
+        5
+      ],
+      "p95_front_us": 23620.74,
+      "asr_total_ms": 788.59,
+      "events": [
+        "voicing",
+        "heard"
+      ],
+      "edits": 3,
+      "words": 11,
+      "first": 0,
+      "last": 1
+    },
+    {
+      "index": 39,
+      "text": "лучше в полорине шестого вечера",
+      "segments": [
+        "лучше в полорине шестого вечера"
+      ],
+      "detected": [
+        9
+      ],
+      "p95_front_us": 1538.26,
+      "asr_total_ms": 346.93,
+      "events": [
+        "voicing",
+        "heard"
+      ],
+      "edits": 1,
+      "words": 5,
+      "first": 1,
+      "last": 1
+    },
+    {
+      "index": 40,
+      "text": "день не измени напослезавтра",
+      "segments": [
+        "день не измени напослезавтра"
+      ],
+      "detected": [
+        8
+      ],
+      "p95_front_us": 1721.21,
+      "asr_total_ms": 329.03,
+      "events": [
+        "voicing",
+        "heard"
+      ],
+      "edits": 3,
+      "words": 4,
+      "first": 1,
+      "last": 0
+    }
+  ],
+  "protocol": "cl15, neutral style, turn_pauses=True, 24k to 16k resampling, 30 leading and 32 trailing silent packets. Offline sequential replay through Front and Decoder, one final 'heard' required. No microphone. Revised text checks are a regression after examining errors.",
+  "gold": "data/phrase_oral.tsv"
+}

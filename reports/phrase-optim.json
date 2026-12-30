@@ -1,0 +1,203 @@
+{
+  "input_key": "495c25e155de079e",
+  "train": 18075,
+  "dev": 4478,
+  "steps": 800,
+  "lr": 0.009,
+  "threshold": 0.8,
+  "batch": 160,
+  "endpoint": "6 * wrong + miss",
+  "unit": "paired seed on one fixed dev split; 871 was used for development",
+  "pairing": {
+    "cost": {
+      "row_mean": 478.5,
+      "adam_mean": 527.0,
+      "delta": -48.5,
+      "lo_hi_bootstrap": [
+        -104.875,
+        12.75
+      ],
+      "wins": 5,
+      "two_sided_sign_flip": 0.171875
+    },
+    "wrong": {
+      "row_mean": 45.5,
+      "adam_mean": 54.0,
+      "delta": -8.5,
+      "lo_hi_bootstrap": [
+        -16.75,
+        0.625
+      ],
+      "wins": 6,
+      "two_sided_sign_flip": 0.1171875
+    },
+    "miss": {
+      "row_mean": 205.5,
+      "adam_mean": 203.0,
+      "delta": 2.5,
+      "lo_hi_bootstrap": [
+        -8.875,
+        15.25
+      ],
+      "wins": 4,
+      "two_sided_sign_flip": 0.75
+    }
+  },
+  "new_seeds": {
+    "cost": {
+      "row_mean": 487.85714285714283,
+      "adam_mean": 525.1428571428571,
+      "delta": -37.285714285714285,
+      "lo_hi_bootstrap": [
+        -99.14285714285714,
+        26.571428571428573
+      ],
+      "wins": 4,
+      "two_sided_sign_flip": 0.3125
+    },
+    "wrong": {
+      "row_mean": 45.857142857142854,
+      "adam_mean": 52.714285714285715,
+      "delta": -6.857142857142857,
+      "lo_hi_bootstrap": [
+        -16.0,
+        2.5714285714285716
+      ],
+      "wins": 5,
+      "two_sided_sign_flip": 0.21875
+    },
+    "miss": {
+      "row_mean": 212.71428571428572,
+      "adam_mean": 208.85714285714286,
+      "delta": 3.857142857142857,
+      "lo_hi_bootstrap": [
+        -9.285714285714286,
+        17.714285714285715
+      ],
+      "wins": 3,
+      "two_sided_sign_flip": 0.6875
+    }
+  },
+  "runs": [
+    {
+      "seed": 871,
+      "row": {
+        "wrong": 43,
+        "miss": 155,
+        "cost": 413,
+        "state_bytes": 30978
+      },
+      "adam": {
+        "wrong": 63,
+        "miss": 162,
+        "cost": 540,
+        "state_bytes": 121384
+      }
+    },
+    {
+      "seed": 3581,
+      "row": {
+        "wrong": 44,
+        "miss": 239,
+        "cost": 503,
+        "state_bytes": 30978
+      },
+      "adam": {
+        "wrong": 32,
+        "miss": 205,
+        "cost": 397,
+        "state_bytes": 121384
+      }
+    },
+    {
+      "seed": 2349,
+      "row": {
+        "wrong": 46,
+        "miss": 218,
+        "cost": 494,
+        "state_bytes": 30978
+      },
+      "adam": {
+        "wrong": 37,
+        "miss": 237,
+        "cost": 459,
+        "state_bytes": 121384
+      }
+    },
+    {
+      "seed": 9721,
+      "row": {
+        "wrong": 42,
+        "miss": 233,
+        "cost": 485,
+        "state_bytes": 30978
+      },
+      "adam": {
+        "wrong": 52,
+        "miss": 221,
+        "cost": 533,
+        "state_bytes": 121384
+      }
+    },
+    {
+      "seed": 4201,
+      "row": {
+        "wrong": 48,
+        "miss": 229,
+        "cost": 517,
+        "state_bytes": 30978
+      },
+      "adam": {
+        "wrong": 69,
+        "miss": 229,
+        "cost": 643,
+        "state_bytes": 121384
+      }
+    },
+    {
+      "seed": 887,
+      "row": {
+        "wrong": 52,
+        "miss": 154,
+        "cost": 466,
+        "state_bytes": 30978
+      },
+      "adam": {
+        "wrong": 65,
+        "miss": 159,
+        "cost": 549,
+        "state_bytes": 121384
+      }
+    },
+    {
+      "seed": 7091,
+      "row": {
+        "wrong": 25,
+        "miss": 226,
+        "cost": 376,
+        "state_bytes": 30978
+      },
+      "adam": {
+        "wrong": 27,
+        "miss": 204,
+        "cost": 366,
+        "state_bytes": 121384
+      }
+    },
+    {
+      "seed": 13137,
+      "row": {
+        "wrong": 64,
+        "miss": 190,
+        "cost": 574,
+        "state_bytes": 30978
+      },
+      "adam": {
+        "wrong": 87,
+        "miss": 207,
+        "cost": 729,
+        "state_bytes": 121384
+      }
+    }
+  ]
+}

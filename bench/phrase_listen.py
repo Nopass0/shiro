@@ -37,6 +37,9 @@ def main():
     a = p.parse_args()
     path = a.cache
     path.mkdir(parents=True, exist_ok=True)
+    from bench.phrase_assets import verify
+
+    manifest = verify(a.base, path, create=not a.reuse)
     trace = path / "input.json"
     if not a.reuse:
         voice = DesktopVoice(a.base, threads=1, turn_pauses=True)
@@ -91,6 +94,7 @@ def main():
     result["input"] = (
         "cl15 through 24→16 kHz PCM and T-One, independent recordings with end padding; no human or room noise"
     )
+    result["assets"] = manifest
     result["trace"] = info
     if a.out:
         a.out.write_text(

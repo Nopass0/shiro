@@ -37,6 +37,9 @@ def main():
     ap.add_argument("--all", nargs="+", type=int, default=[0, 96, 192, 288, 384, 480])
     a = ap.parse_args()
     path = a.cache
+    from bench.phrase_assets import verify
+
+    verify(a.base, path)
     info = json.loads((path / "input.json").read_text(encoding="utf8"))
     traces = [x["original"].split("\t") for x in info]
     net = Listener(a.base, threads=1, with_events=False)

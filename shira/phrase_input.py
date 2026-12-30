@@ -8,6 +8,7 @@ import unicodedata
 import numpy as np
 from .grounding_time import normalize
 from .phrase_clock import spoken, absolute
+from .phrase_gate import Gate, MAY_WRITE, FOR_WRITING
 from .phrasing import ACTS, SUBJECTS, Message, Writer, WEIGHTS, checked, surface
 
 # Deliberately separate this from the computer-use action space.
@@ -29,6 +30,13 @@ ENVELOPE = re.compile(
     r"|как (?:(?:мне|бы|лучше|мягко|помягче|деликатно|вежливо|кратко|красиво|неформально|коротко|ему|ей|в письме|правильно) ){0,5}"
     r"(?:написать|ответить|сказать|сформулировать|попросить|предложить|сообщить|отказаться|предупредить|объяснить)"
     r"|с текстом (?:ответа|сообщения|письма|напоминания)|ответить|ответим|черновик (?:сообщения|ответа|письма)|текст (?:письма|ответа|сообщения))\b"
+)
+CHANNEL = re.compile(
+    r"^(?:(?:широ|ты|а|пожалуйста|ну|можешь|можно|помоги|мне|давай) ){0,5}"
+    r"(?:написать|напиши|составь|придумай|предложи|накидай|сформулируй|набросай|подготовить) (?:как )?"
+    r"(?:в (?:рабочий )?чат[е]?|в переписке|для (?:чата|переписки)) "
+    r"(?:подтверждени\w*|приглашени\w*|предложить|отказаться|поблагодарить|договориться|сообщени\w*|"
+    r"сообщить|попросить|напомнить|сказать|ответить|вежливо ответить|подтвердить|что я|что встреча)\b"
 )
 EVIDENCE = re.compile(
     r"\b(?:встреч\w*|встрет\w*|созв\w*|позвон\w*|звон\w*|набер\w*|перезвон\w*|"
@@ -130,7 +138,7 @@ def plain(q):
     return " ".join(s.split())
 
 
-def can_start(q):
+def in_domain(q):
     if not TOPIC.search(q) and not re.search(
         r"\b(?:опозд\w*|задерж\w*|опазд\w*|запазд\w*|связи|недоступ\w*|доступен|свяж\w*|ответить позже|договорились|соглас\w*|устраива\w*|не возражаю|не против|позже|перезвон\w*|наберу|позвон\w*|автоответ|не смогу ответить)\b",
         q,
@@ -139,7 +147,6 @@ def can_start(q):
     return bool(
         q
         and not EXTERNAL.search(q)
-        and ENVELOPE.match(q)
         and EVIDENCE.search(q)
         and not re.search(
             r"\b(?:где|файлов\w*|программ\w*|сочинени\w*|происход\w*|объясн\w*|глав\w*|инструкц\w*|написан\w*|андроид\w*|мобильн\w*|компьютер\w*|вайбер\w*|польз\w*|истори\w*|социальн\w*|профил\w*|описани\w*|изображени\w*|приложен\w*|о том как|сайта|рассказывая|английск\w*|на обед|поездк\w*|длин\w*|переведи)\b",
@@ -149,6 +156,10 @@ def can_start(q):
             r"\b(?:как (?:мне )?ответить на звонок|написать текст о том)\b", q
         )
     )
+
+
+def can_start(q):
+    return bool(ENVELOPE.match(q) and in_domain(q))
 
 
 def route_input(q):
@@ -215,12 +226,15 @@ def pick(candidates, text, old, *, edit, kind):
     left, gap = text[:s1], text[e1:s2]
     transition = re.search(
         r"\b(?:не|вместо)\s+(?:(?:в|во|на)\s+)?$", left
-    ) and re.fullmatch(r"\s*(?:а |пусть будет |лучше |за )?(?:в |во |на )?\s*", gap)
+    ) and re.fullmatch(
+        r"\s*(?:а |пусть будет |лучше |попроси |напиши |поставь |за )?(?:в |во |на )?\s*",
+        gap,
+    )
     replace_from = re.search(
         r"\b(?:поменяй|замени|исправь|сдвинь|перенеси|перенесем|переделай)\b", left
     ) and re.fullmatch(r"\s*на\s*", gap)
     if re.search(
-        r"\b(?:обобщим|вместо|теперь|напиши|переделай|выбери|лучше|замени|не могу давай|не подходит давай|не выходит давай|не получится лучше)\b",
+        r"\b(?:обобщим|вместо|теперь|напиши|переделай|выбери|лучше|замени|попроси|укажи|не могу давай|не подходит давай|не выходит давай|не получится лучше)\b",
         gap,
     ) and not re.search(r"\b(?:или|и|либо)\b", gap):
         return after
@@ -232,7 +246,7 @@ def pick(candidates, text, old, *, edit, kind):
 def time_body(text):
     # Length and style expressions include numerals but are never clocks.
     return re.sub(
-        r"\b(?:в (?:одн[уо]|две|два|1|2) (?:строк[уи]|строчк[уи]|слов[ао]|предложени[ея]|фраз[уы])|в (?:двух|трех) (?:словах|строках|предложениях)|до одной (?:фразы|строки)|одн(?:ой|им) (?:строкой|фразой|предложением)|в пару слов|пару слов|одним словом)\b",
+        r"\b(?:в (?:одн[уо]|две|два|1|2) (?:строк[уи]|строчк[уи]|слов[ао]|предложени[ея]|фраз[уы])|в (?:двух|трех) (?:словах|строках|предложениях)|до одной (?:фразы|строки)|одн(?:ой|им) (?:(?:коротк|лаконичн|кратк)(?:ой|им) )?(?:строкой|фразой|предложением)|(?:в )?пару (?:слов|строк|фраз)|одним словом)\b",
         "коротко",
         text,
     )
@@ -246,7 +260,7 @@ def times(text, prior, act):
         raise Ambiguous("time") from e
     edit = prior is not None
     if re.search(
-        r"\b(?:или|либо|между|по очереди|разных|через день|следующ\w*|следом|пару (?!слов)|недел\w*|вчера\w*|месяц\w*|числ\w*|ближайш\w*|примерно|около|раньше|позже на|минус|плюс|полвторого|половин\w*|утром|вечером|ночью|днем|недостает)\b",
+        r"\b(?:завтрак\w*|обед\w*|ужин\w*|или|либо|между|по очереди|разных|через день|следующ\w*|следом|пару (?!слов)|недел\w*|вчера\w*|месяц\w*|числ\w*|ближайш\w*|примерно|около|раньше|позже на|минус|плюс|полвторого|половин\w*|утром|вечером|ночью|днем|недостает)\b",
         value,
     ):
         raise Ambiguous("options")
@@ -260,6 +274,12 @@ def times(text, prior, act):
         r"\1 \2:\3",
         value,
     )
+    # In an edit, “мы с ним на …” usually describes the form of
+    # address. A decoded numeral in this position may be a misheard pronoun.
+    if edit and re.search(
+        r"\b(?:мы (?:с \w+ )?|общаемся |обращени\w* )на \d+\b", value
+    ):
+        raise Ambiguous("tone")
     value = re.sub(r"\bполдень\b", "12:00", value)
     value = re.sub(r"\bполночь\b", "00:00", value)
     vals = {}
@@ -368,7 +388,7 @@ def style(q, *, edit=False):
 
     setif(
         "formal",
-        r"на ты|неформальн\w*|по[- ]дружески|попроще|дружеск\w*|приятелю|другу|для друга|привет",
+        r"на ты|без выканья|без официоза|не надо выкать|неформальн\w*|по[- ]дружески|попроще|дружеск\w*|приятелю|другу|для друга|привет",
         r"на вы|официальн\w*|делов\w*|формально|повежливее|начальник\w*|руководител\w*|клиенту",
     )
     setif(
@@ -379,17 +399,17 @@ def style(q, *, edit=False):
     setif(
         "hello",
         r"без (?:приветстви\w*|здравствуйте|привета)|не здоровайся|убери (?:приветствие|привет|здравствуйте)|приветствие (?:не надо|убери|не вставляй|лишнее|не нужно)|не нужно здороваться|не надо здороваться",
-        r"с приветствием|добав\w* приветстви\w*|поздоровайся|поздороваться|здороваться|в начало (?:здравствуйте|привет)|начни с(?:о)? (?:привета|здравствуйте|привет)|верни приветствие",
+        r"(?:с )?приветствием|добав\w* (?:в начале |в начало )?приветстви\w*|поздоровайся|поздороваться|здороваться|в начало (?:здравствуйте|привет)|начни с(?:о)? (?:привета|здравствуйте|привет)|верни приветствие",
     )
     setif(
         "sorry",
-        r"(?:убери|без|вычеркни|не надо) (?:все-таки |все таки |эти )?(?:извин\w*|просьб\w* о прощении)|не извиняйся|извин\w* (?:убери|не надо)",
+        r"(?:убери|без|вычеркни|не надо|вместо) (?:все-таки |все таки |эти )?(?:извин\w*|просьб\w* о прощении)|не извиняйся|извин\w* (?:убери|не надо)",
         r"извин\w*|попроси прощения|прости|с извинениями",
     )
     setif(
         "thanks",
         r"(?:убери|без|не нужно) (?:спасибо|благодарност\w*)|не благодар\w*|(?:спасибо|благодарность) (?:не надо|убери)",
-        r"поблагодар\w*|(?:добав\w*|еще|плюс|и|скажи|заранее|допиши|напиши|вставь|со|конце) спасибо|с благодарностью|спасибо за понимание",
+        r"поблагодар\w*|(?:добав\w*|еще|плюс|и|скажи|заранее|допиши|напиши|вставь|со|скажем|словом|конце) спасибо|(?:с|закончи|заверши) благодарностью|добав\w* благодарность|спасибо за понимание",
     )
     setif(
         "check",
@@ -453,7 +473,7 @@ CUES = (
     r"подтверж\w*|подтвер\w*|приду|буду на|подходит|в силе|соглас\w*",
     r"не (?:смогу|приду|получ\w*|будет|могу|подход\w*)|отказ\w*|откаж\w*|нет возможности|пропуст\w*",
     r"отмен\w*|не состоится",
-    r"чтобы (?:\w+ ){0,3}прислали|пришл\w*|предостав\w*|присла\w*|отправить|скин\w*|получить|запрос\w*|выслать|попроси\w*|нужен|жду",
+    r"чтобы? (?:\w+ ){0,3}прислали|пришл\w*|предостав\w*|присла\w*|отправить|скин\w*|получить|запрос\w*|выслать|попроси\w*|нужен|жду",
     r"готов\w*|подготови\w*|сделали|закончи\w*|заверш\w*",
     r"получ(?:ил\w*|ен\w*)|дош\w*|приш\w*|прислали",
     r"напом\w*|забы\w*|забуд\w*|помнить",
@@ -513,7 +533,7 @@ def clarify(kind, prior):
     )
 
 
-def edit(q, prior):
+def edit(q, prior, *, learned=False):
     # Restrict "say" in a follow-up to one noun or thanks, never an
     # instruction aimed at somebody, an application, or a quoted value.
     if re.fullmatch(
@@ -531,6 +551,14 @@ def edit(q, prior):
     q = re.sub(r"\b(?:напиши|укажи) что (?=на |в |во |к |через )", "исправь ", q)
     q = re.sub(r"\b(?:уложи|умести) (?:все )?в пару слов\b", "сократи", q)
     q = re.sub(r"\bдо одной фразы\b", "", q).strip()
+    if re.search(
+        r"\b(?:готова?|получен\w*)\b.*\b(?:замени|поменяй|исправь)\b", q
+    ) and ACTS[prior.act] in ("ready", "received"):
+        prefix, op, tail = re.split(r"\b(замени|поменяй|исправь)\b", q, maxsplit=1)
+        claims = [m.lastgroup for m in TOPIC.finditer(prefix)]
+        possible = [m.lastgroup for m in TOPIC.finditer(tail)]
+        if claims and len(possible) == 2 and claims == possible[-1:]:
+            q = op + " " + tail.strip()
     if (
         not q
         or len(q) > 106
@@ -554,7 +582,8 @@ def edit(q, prior):
         patch = style(q, edit=True)
         n = normalize(time_body(q))
         related = bool(
-            EDIT_HEAD.match(q)
+            learned
+            or EDIT_HEAD.match(q)
             or (
                 len(q.split()) <= 16
                 and re.search(
@@ -568,6 +597,11 @@ def edit(q, prior):
             )
             or re.fullmatch(r"\d{1,2}(?::\d\d)?(?: минут\w*)?", n)
         )
+        if prior.act == AWAY and re.search(
+            r"\b(?:освобожусь|вернусь|выйду на связь|буду доступ(?:ен|на)) (?:только |лишь )?(?:в |к )?\d\d?:\d\d\b",
+            n,
+        ):
+            related = True
         if patch and (NUMBER.search(n) or DAY.search(n) or TOPIC.search(n)):
             related = True
         if related:
@@ -597,7 +631,8 @@ def edit(q, prior):
 class Composer:
     """Safe to call only in plain chat. No side effects, no transcript retained."""
 
-    def __init__(self, writer, classifier, threshold=0.7):
+    def __init__(self, writer, classifier, threshold=0.7, gate=None):
+        self.gate = gate
         self.writer = writer
         self.classifier = classifier
         self.threshold = threshold
@@ -611,7 +646,12 @@ class Composer:
                 writer = Writer(d)
             with np.load(Path(models) / ROUTER, allow_pickle=False) as d:
                 model = Context(d, encoder) if "center" in d else Classifier(d, encoder)
-            return cls(writer, model)
+            route = Path(models) / "phrase_gate.npz"
+            gate = None
+            if route.is_file():
+                with np.load(route, allow_pickle=False) as w:
+                    gate = Gate(w, encoder)
+            return cls(writer, model, gate=gate)
         except (OSError, ValueError, KeyError, IndexError, TypeError, EOFError):
             return None
 
@@ -632,6 +672,8 @@ class Composer:
                     q,
                 )
             )
+            if purpose and ACTS[act] == "request":
+                reliable = True
             if purpose and ACTS[act] == "received":
                 return clarify("meaning", None)
             if not reliable or conf < self.threshold:
@@ -691,12 +733,35 @@ class Composer:
         s = plain(q)
         if not s:
             return None
-        start = can_start(s)
+        start = can_start(s) or bool(CHANNEL.match(s) and in_domain(s))
+        if not start and re.match(
+            r"^(?:подготовить|сформулировать|формулируй) (?:(?:мне|тут|сюда|короткий|вежливый) ){0,3}(?:ответ|текст|объявление|сообщение|фразу|черновик)\b",
+            s,
+        ):
+            start = in_domain(s)
+        revision = False
+        if not start and self.gate is not None:
+            novel = (
+                MAY_WRITE.search(s)
+                and FOR_WRITING.search(s)
+                and in_domain(s)
+                and any(p.search(s) for p in CUES[1:])
+            )
+            if novel or (
+                prior is not None
+                and not EXTERNAL.search(s)
+                and not EDIT_IGNORE.search(s)
+            ):
+                tag, confidence = self.gate.predict(s)
+                if novel and tag == 1 and confidence >= 0.80:
+                    start = True
+                elif prior is not None and tag == 2 and confidence >= 0.80:
+                    revision = True
         if not start and not prior:
             return None
-        if not start and ENVELOPE.match(s):
+        if not start and ENVELOPE.match(s) and not revision:
             return None
-        state = self.start(s) if start else edit(s, prior)
+        state = self.start(s) if start else edit(s, prior, learned=revision)
         if not isinstance(state, Message):
             return state
         words, score = self.writer.decode(state)

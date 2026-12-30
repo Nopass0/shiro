@@ -74,7 +74,12 @@ def minus(m):
     n = 15 if m["span"] in ("четверти", "четверть") else int(m["span"])
     if not 0 < n < 60:
         raise ValueError("fraction")
-    h = absolute(int(m["hour"]), m["period"])
+    # «Без четверти двенадцать утра» still belongs to the morning.
+    h = (
+        12
+        if m["hour"] == "12" and m["period"] == "утра"
+        else absolute(int(m["hour"]), m["period"])
+    )
     return clocktext((h * 60 - n) % 1440)
 
 

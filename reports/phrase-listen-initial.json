@@ -193,7 +193,7 @@
       "answer": "-"
     }
   ],
-  "input": "cl15 through 24→16 kHz PCM and T-One, independent recordings with end padding; no human or room noise",
+  "input": "Legacy mel3 (text.onnx 103fe7a9) through 24→16 kHz PCM and float T-One. This historical run was mislabelled cl15 before rechecking assets. Not the shipped voice. Independent synthetic recordings with end padding and no room noise.",
   "trace": [
     {
       "original": "1\tlate\tdelay=15\tШиро, набросай мне здесь сообщение, что я задержусь на пятнадцать минут.",
