@@ -102,6 +102,7 @@ OPTIONAL_MODELS = (
     "race_query.npz",
     "answer_match.npz",
     "answer_select.npz",
+    "windows_help.npz",
     "drag.onnx",
     "drag_seams.onnx",
     "arc.npz",
@@ -630,6 +631,9 @@ def optional_files(pkg):
     if Path("models/answer_match.npz").is_file():
         pkg.copy(Path("data/answers.tsv"))
         pkg.copy(Path("data/answer_evidence.tsv"))
+    if Path("models/windows_help.npz").is_file():
+        pkg.copy(Path("data/windows_help.tsv"))
+        pkg.copy(Path("data/windows_help_sources.json"))
     if Path("data/sight_route.json").is_file():
         pkg.copy(Path("data/sight_route.json"))
     folder = Path("data/arc")

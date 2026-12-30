@@ -16,6 +16,7 @@
 - [Как устроены модули, их математика и ограничения](docs/system.md)
 - [Что именно проверено в этой версии](CHECKPOINT.md) и [данные и лицензии](SOURCES.md)
 - [Ответы на русском и личные исправления](docs/answers.md), [инициатива](docs/initiative.md), [эмоции](docs/affect.md) и [пометки поверх окна](docs/ink.md)
+- [Справка Windows и Office](docs/windows-help.md) и [точность распознавания русской речи](docs/recognition.md)
 - [Голос cl15](docs/cl15.md), [паузы и интонация](docs/ru-front.md), [речь в движении](docs/race-chat.md) и [задержка свободного ответа](docs/latency.md)
 - [Практика на документах](docs/office-start.md), [локальная почта и файлы](docs/deskwork.md) и [сверка трёх колонок](docs/window-compare.md)
 - [Правила для цветных сеток](docs/arc.md), [рекурсивная сеть](docs/recursion.md), [перетаскивание и мозаики](docs/drag.md) и [поиск в длинном документе](docs/needle-client.md)

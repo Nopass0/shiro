@@ -311,6 +311,12 @@ class Local:
             known = bank.find(request, race=race_state, private=private)
             if known and not cancel():
                 r.update(text=known.text, source=known.source, evidence=known.key)
+                if known.source == "guide":
+                    from .windows_help import narration
+
+                    alternate = narration(known.key)
+                    if alternate:
+                        r["voice_text"] = alternate
                 if known.lesson_id:
                     r.update(lesson_id=known.lesson_id, lesson_question=known.question)
                 record(known.text, external=known.source == "taught")
@@ -452,6 +458,14 @@ class Local:
         if sounds is not None:
             self.actions.cancel()
             return sounds
+        bank = getattr(self, "answers", None)
+        if (not obj.get("demo") and not obj.get("screen")
+                and bank is not None and getattr(bank, "guide", None) is not None
+                and self.actions.task is None and bank.guide_question(q)):
+            # Technical questions are read-only. Keep a command such as
+            # "нажми" and a continuation of a task on the normal route.
+            self.actions.cancel()
+            return answer("")
         return self.actions.begin(
             q,
             obj.get("screen"),
@@ -690,7 +704,7 @@ class Local:
         if (op == "ask" and r["route"] == "chat" and not obj.get("demo")
                 and not obj.get("screen") and obj.get("personal") is True
                 and not self.watching and self.watch is None
-                and r.get("source") in ("model","card","taught") and r["status"] == "done"):
+                and r.get("source") in ("model","card","guide","taught") and r["status"] == "done"):
             from .answer_bank import allowed
 
             r["can_correct"] = bool(allowed(q))
@@ -719,6 +733,7 @@ class Local:
             "model": "Локальная модель",
             "taught": "Твой ответ",
             "card": "Справка Широ",
+            "guide": "Справка по компьютеру",
             "faq": "Быстрый ответ",
             "joint": "Планировщик",
             "tokens": "Планировщик",

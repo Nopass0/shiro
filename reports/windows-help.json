@@ -1,0 +1,242 @@
+{
+  "model_sha256": "5655de5623372bb52a11319893a3343767c68edd93b565dff8bf5f5664f4b1b7",
+  "fit": {
+    "seed": 1561,
+    "steps": 320,
+    "losses": [
+      0.884358,
+      0.075331
+    ],
+    "train_pairs": 8321,
+    "positive": 1163,
+    "params": 737,
+    "state_bytes": 1858,
+    "cut": 0.0,
+    "dev_plus_fit_negatives": {
+      "correct": 66,
+      "miss": 12,
+      "wrong": 0,
+      "outside": 0,
+      "abstain": 36
+    },
+    "index_queries": 312,
+    "topics": 78,
+    "dev": {
+      "nearest": {
+        "correct": 56,
+        "miss": 0,
+        "wrong": 22,
+        "outside": 0,
+        "abstain": 0
+      },
+      "scoped": {
+        "correct": 78,
+        "miss": 0,
+        "wrong": 0,
+        "outside": 0,
+        "abstain": 0
+      },
+      "neural": {
+        "correct": 66,
+        "miss": 12,
+        "wrong": 0,
+        "outside": 0,
+        "abstain": 0
+      },
+      "p50_p95_ms_no_encoder": [
+        0.5352,
+        4.8784
+      ]
+    }
+  },
+  "protocol": "Russian authored prompts. Test and transfer were used for feature design. Check was run once before the final exclusions. Replays include those changes.",
+  "first_worker_check": {
+    "examples": 112,
+    "guide": {
+      "missing": 10,
+      "correct": 52,
+      "editable": 58,
+      "spoken_variants": 3,
+      "declined": 44,
+      "unsuitable": 6
+    },
+    "routes": {
+      "chat/tokens": 20,
+      "chat/guide": 58,
+      "chat/unavailable": 13,
+      "chat/joint": 14,
+      "chat/local": 1,
+      "ask/joint": 3,
+      "chat/card": 1,
+      "action/joint": 1,
+      "error/local": 1
+    },
+    "guide_p50_p95_ms": [
+      28.35,
+      59.746
+    ]
+  },
+  "replays": {
+    "test": {
+      "standalone": {
+        "nearest": {
+          "correct": 72,
+          "miss": 0,
+          "wrong": 6,
+          "outside": 64,
+          "abstain": 0
+        },
+        "scoped": {
+          "correct": 78,
+          "miss": 0,
+          "wrong": 0,
+          "outside": 0,
+          "abstain": 64
+        },
+        "neural": {
+          "correct": 67,
+          "miss": 11,
+          "wrong": 0,
+          "outside": 0,
+          "abstain": 64
+        },
+        "p50_p95_ms_no_encoder": [
+          0.4343,
+          0.7403
+        ]
+      },
+      "worker": {
+        "examples": 142,
+        "guide": {
+          "correct": 67,
+          "editable": 69,
+          "missing": 11,
+          "spoken_variants": 5,
+          "declined": 64
+        },
+        "routes": {
+          "chat/guide": 67,
+          "chat/unavailable": 11,
+          "chat/tokens": 32,
+          "ask/local": 1,
+          "chat/joint": 23,
+          "chat/card": 2,
+          "ask/joint": 4,
+          "chat/local": 1,
+          "action/tokens": 1
+        },
+        "guide_p50_p95_ms": [
+          5.73,
+          26.3
+        ]
+      }
+    },
+    "transfer": {
+      "standalone": {
+        "nearest": {
+          "correct": 45,
+          "miss": 0,
+          "wrong": 7,
+          "outside": 44,
+          "abstain": 0
+        },
+        "scoped": {
+          "correct": 52,
+          "miss": 0,
+          "wrong": 0,
+          "outside": 0,
+          "abstain": 44
+        },
+        "neural": {
+          "correct": 48,
+          "miss": 4,
+          "wrong": 0,
+          "outside": 0,
+          "abstain": 44
+        },
+        "p50_p95_ms_no_encoder": [
+          0.3926,
+          0.5956
+        ]
+      },
+      "worker": {
+        "examples": 96,
+        "guide": {
+          "correct": 46,
+          "editable": 46,
+          "missing": 6,
+          "spoken_variants": 5,
+          "declined": 44
+        },
+        "routes": {
+          "chat/guide": 46,
+          "chat/joint": 22,
+          "chat/unavailable": 4,
+          "chat/local": 1,
+          "chat/tokens": 20,
+          "chat/card": 1,
+          "ask/joint": 1,
+          "error/local": 1
+        },
+        "guide_p50_p95_ms": [
+          6.185,
+          30.47
+        ]
+      }
+    },
+    "check": {
+      "standalone": {
+        "nearest": {
+          "correct": 51,
+          "miss": 0,
+          "wrong": 11,
+          "outside": 50,
+          "abstain": 0
+        },
+        "scoped": {
+          "correct": 59,
+          "miss": 3,
+          "wrong": 0,
+          "outside": 7,
+          "abstain": 43
+        },
+        "neural": {
+          "correct": 53,
+          "miss": 9,
+          "wrong": 0,
+          "outside": 0,
+          "abstain": 50
+        },
+        "p50_p95_ms_no_encoder": [
+          0.4439,
+          0.741
+        ]
+      },
+      "worker": {
+        "examples": 112,
+        "guide": {
+          "missing": 10,
+          "correct": 52,
+          "editable": 53,
+          "spoken_variants": 3,
+          "declined": 50
+        },
+        "routes": {
+          "chat/tokens": 24,
+          "chat/guide": 52,
+          "chat/unavailable": 13,
+          "chat/joint": 16,
+          "chat/local": 1,
+          "ask/joint": 3,
+          "chat/card": 1,
+          "action/joint": 1,
+          "error/local": 1
+        },
+        "guide_p50_p95_ms": [
+          5.925,
+          28.876
+        ]
+      }
+    }
+  }
+}

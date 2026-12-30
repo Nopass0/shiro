@@ -281,6 +281,7 @@ class AnswerBank:
         self.embeddings = None
         self.families = None
         self.selector = None
+        self.guide = None
         path = Path(models) / "answer_match.npz"
         if not path.is_file() or not table.is_file():
             return
@@ -304,6 +305,17 @@ class AnswerBank:
         head = Path(models) / "answer_select.npz"
         if head.is_file():
             self.selector = Select(head)
+        guide = table.with_name("windows_help.tsv")
+        if guide.is_file() and (Path(models) / "windows_help.npz").is_file():
+            from .windows_help import Help
+
+            self.guide = Help(models, guide)
+
+    def guide_question(self, text):
+        if self.guide is None:
+            return False
+        q = allowed(text, personal=False)
+        return bool(q and self.guide.possible(q, text))
 
     def taught_exact(self, text):
         q = allowed(text)
@@ -406,6 +418,11 @@ class AnswerBank:
                 known = Match(
                     sentence(self.body[key], race), "card", key, round(score, 3)
                 )
+        if not active and self.guide is not None:
+            match = self.guide.choose(a, vector, text)
+            if match is not None:
+                card, value = match
+                known = Match(card.reply, "guide", "help." + card.key, round(value, 3))
         if not own:
             return known
         ranked = {}
