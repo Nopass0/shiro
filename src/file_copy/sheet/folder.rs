@@ -241,7 +241,8 @@ impl Undo {
         global: &Halt,
     ) -> Result<(), String> {
         if self.undone
-            || self.outputs.len() != 1
+            || self.has_draft()
+            || self.outputs.len() != 1 + usize::from(self.has_statement())
             || dir_key(chain)? != self.id
             || !vacant(&self.batch.archived)
         {
@@ -281,8 +282,35 @@ impl Undo {
         written: &Stamp,
         stop: &Halt,
     ) -> Result<Self, String> {
+        if path.extension() != Some(std::ffi::OsStr::new("eml")) {
+            return Err(CHANGED.into());
+        }
+        self.with_output(chain, path, written, stop)
+    }
+
+    pub(super) fn with_statement(
+        &self,
+        chain: &[File],
+        path: &Path,
+        written: &Stamp,
+        stop: &Halt,
+    ) -> Result<Self, String> {
+        if path.file_name() != Some(std::ffi::OsStr::new(STATEMENT)) || self.has_statement() {
+            return Err(CHANGED.into());
+        }
+        self.with_output(chain, path, written, stop)
+    }
+
+    fn with_output(
+        &self,
+        chain: &[File],
+        path: &Path,
+        written: &Stamp,
+        stop: &Halt,
+    ) -> Result<Self, String> {
         if self.undone
-            || self.outputs.len() != 1
+            || self.has_draft()
+            || self.outputs.len() != 1 + usize::from(self.has_statement())
             || dir_key(chain)? != self.id
             || parent(path)? != self.batch.target
         {
@@ -319,7 +347,16 @@ impl Undo {
         self.undone
     }
     pub(crate) fn has_draft(&self) -> bool {
-        self.outputs.len() == 2
+        self.outputs
+            .iter()
+            .skip(1)
+            .any(|(name, _)| Path::new(name).extension() == Some(std::ffi::OsStr::new("eml")))
+    }
+    pub(crate) fn has_statement(&self) -> bool {
+        self.outputs
+            .iter()
+            .skip(1)
+            .any(|(name, _)| name == STATEMENT)
     }
 
     fn inspect(&self, root: &Path, stop: &Halt, global: &Halt) -> Result<(), String> {

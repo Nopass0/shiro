@@ -2,6 +2,7 @@
 pub(crate) use super::letter::Letter;
 use super::*;
 pub(crate) mod folder;
+mod statement;
 use folder::{Batch, Undo};
 
 const INPUT_LIMIT: u64 = 1024 * 1024;
@@ -9,6 +10,7 @@ const OUTPUT_LIMIT: usize = 2 * 1024 * 1024;
 const FORMAT: &str = "Выбери непустой CSV, XLSX или EML до 1 МиБ.";
 pub(crate) const FOLDER: &str = "Сверка Shiro";
 pub(crate) const AUDIT_LIMIT: usize = 64 * 1024;
+pub(crate) const STATEMENT: &str = "Отчёт по сверке.docx";
 const DRAFT_LIMIT: usize = 3 * 1024 * 1024;
 const DRAFT_ERROR: &str = "Не удалось проверить письмо и вложение. Сверенная книга сохранена.";
 

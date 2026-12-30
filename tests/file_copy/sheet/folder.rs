@@ -207,3 +207,96 @@ fn folder_second_session_skips_previous_book_and_archived_names() {
     assert!(!archived.destination().exists());
     assert!(next.current().exists());
 }
+
+#[test]
+fn folder_statement_and_draft_use_one_checked_receipt() {
+    let dir = Fixture::new();
+    let h = Halt::default();
+    let mut book = dir.save();
+    let raw = b"PK\x03\x04word";
+    let path = book.path().with_file_name(STATEMENT);
+    assert_eq!(book.read_result(&h, &h).unwrap(), b"PK\x03\x04verified");
+    assert!(book.read_statement(raw, &h, &h).is_err());
+    assert!(!path.exists());
+    book.save_statement(raw, &h, &h).unwrap();
+    assert!(book.save_statement(raw, &h, &h).is_err());
+    assert!(book.read_statement(b"other", &h, &h).is_err());
+    assert_eq!(book.read_statement(raw, &h, &h).unwrap(), raw);
+    let receipt = book.undo().unwrap();
+    assert!(receipt.has_statement() && !receipt.has_draft());
+    let letter = Letter {
+        subject: "Проверка".into(),
+        body: "Итоги".into(),
+    };
+    let (eml, receipt) = book
+        .save_with_undo(&letter, b"PK\x03\x04audit", false, &h, &h)
+        .unwrap();
+    let receipt = receipt.unwrap();
+    assert!(receipt.has_statement() && receipt.has_draft());
+    let undo = receipt.toggle(&h, &h).unwrap();
+    assert!(!path.exists() && !eml.exists());
+    assert_eq!(fs::read(undo.current().join(STATEMENT)).unwrap(), raw);
+    assert_eq!(fs::read_to_string(dir.source()).unwrap(), TEXT);
+    let restore = undo.toggle(&h, &h).unwrap();
+    assert_eq!(fs::read(&path).unwrap(), raw);
+    assert!(eml.exists() && book.path().exists());
+    fs::write(&path, b"changed").unwrap();
+    assert!(restore.toggle(&h, &h).is_err());
+    assert!(eml.exists());
+}
+
+#[test]
+fn folder_statement_refuses_stale_changed_or_cancelled_input() {
+    let h = Halt::default();
+    let raw = b"PK\x03\x04report";
+    for n in 0..6 {
+        let dir = Fixture::new();
+        let mut book = dir.save();
+        let path = book.path().with_file_name(STATEMENT);
+        let stop = Halt::default();
+        let global = Halt::default();
+        match n {
+            0 => fs::write(dir.source(), b"replaced").unwrap(),
+            1 => fs::write(book.path(), b"replaced").unwrap(),
+            2 => fs::write(&path, b"keep").unwrap(),
+            3 => stop.stop(),
+            4 => global.stop(),
+            _ => fs::write(path.with_file_name("readme"), b"keep").unwrap(),
+        }
+        assert!(book.read_result(&stop, &global).is_err());
+        assert!(book.save_statement(raw, &stop, &global).is_err());
+        if n == 2 {
+            assert_eq!(fs::read(&path).unwrap(), b"keep");
+        } else {
+            assert!(!path.exists());
+        }
+    }
+    let dir = Fixture::new();
+    let mut book = dir.save();
+    assert!(book.save_statement(b"garbage", &h, &h).is_err());
+    assert!(book
+        .save_statement(&vec![0; AUDIT_LIMIT + 1], &h, &h)
+        .is_err());
+    book.save_statement(raw, &h, &h).unwrap();
+    fs::write(book.path().with_file_name(STATEMENT), b"other").unwrap();
+    assert!(book.read_statement(raw, &h, &h).is_err());
+    let letter = Letter {
+        subject: "Без отправки".into(),
+        body: "Отчёт".into(),
+    };
+    assert!(book
+        .save_with_undo(&letter, b"PK\x03\x04audit", false, &h, &h)
+        .is_err());
+    assert!(!book.destination().unwrap().exists());
+}
+
+#[test]
+fn folder_statement_needs_a_batch_chosen_in_this_session() {
+    let h = Halt::default();
+    let dir = Fixture::new();
+    let (s, _) = Snapshot::load(dir.source(), &h).unwrap();
+    let mut book = s.save(b"PK\x03\x04copy", &h, &h).unwrap();
+    assert!(book.read_result(&h, &h).is_err());
+    assert!(book.save_statement(b"PK\x03\x04docx", &h, &h).is_err());
+    assert!(!book.path().with_file_name(STATEMENT).exists());
+}
