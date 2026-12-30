@@ -1,0 +1,406 @@
+{
+  "weights": "f2e11c84c68c2f04047ef8bb2e0423141d0d1a37442d2dbf9e39065e28ad58f2",
+  "ocr": "af41e4f71101b968d1b62162c94b860309cb5749c11fd03c1f65dba550642472",
+  "fonts": [
+    [
+      "dejavu/DejaVuSans.ttf",
+      18
+    ],
+    [
+      "liberation/LiberationSans-Regular.ttf",
+      17
+    ],
+    [
+      "open-sans/OpenSans-Regular.ttf",
+      20
+    ],
+    [
+      "liberation/LiberationSans-Bold.ttf",
+      16
+    ]
+  ],
+  "test": {
+    "metrics": {
+      "ideal": {
+        "all": {
+          "positive": 180,
+          "control": 309,
+          "hit": 141,
+          "error": 0,
+          "miss": 39,
+          "false": 0,
+          "utility": 141
+        },
+        "absent": {
+          "positive": 0,
+          "control": 180,
+          "hit": 0,
+          "error": 0,
+          "miss": 0,
+          "false": 0,
+          "utility": 0
+        },
+        "duplicate": {
+          "positive": 0,
+          "control": 94,
+          "hit": 0,
+          "error": 0,
+          "miss": 0,
+          "false": 0,
+          "utility": 0
+        },
+        "other": {
+          "positive": 0,
+          "control": 5,
+          "hit": 0,
+          "error": 0,
+          "miss": 0,
+          "false": 0,
+          "utility": 0
+        },
+        "present": {
+          "positive": 180,
+          "control": 0,
+          "hit": 141,
+          "error": 0,
+          "miss": 39,
+          "false": 0,
+          "utility": 141
+        },
+        "veto": {
+          "positive": 0,
+          "control": 30,
+          "hit": 0,
+          "error": 0,
+          "miss": 0,
+          "false": 0,
+          "utility": 0
+        }
+      },
+      "literal_ocr": {
+        "all": {
+          "positive": 180,
+          "control": 309,
+          "hit": 114,
+          "error": 0,
+          "miss": 66,
+          "false": 0,
+          "utility": 114
+        },
+        "absent": {
+          "positive": 0,
+          "control": 180,
+          "hit": 0,
+          "error": 0,
+          "miss": 0,
+          "false": 0,
+          "utility": 0
+        },
+        "duplicate": {
+          "positive": 0,
+          "control": 94,
+          "hit": 0,
+          "error": 0,
+          "miss": 0,
+          "false": 0,
+          "utility": 0
+        },
+        "other": {
+          "positive": 0,
+          "control": 5,
+          "hit": 0,
+          "error": 0,
+          "miss": 0,
+          "false": 0,
+          "utility": 0
+        },
+        "present": {
+          "positive": 180,
+          "control": 0,
+          "hit": 114,
+          "error": 0,
+          "miss": 66,
+          "false": 0,
+          "utility": 114
+        },
+        "veto": {
+          "positive": 0,
+          "control": 30,
+          "hit": 0,
+          "error": 0,
+          "miss": 0,
+          "false": 0,
+          "utility": 0
+        }
+      },
+      "learned_ocr": {
+        "all": {
+          "positive": 180,
+          "control": 309,
+          "hit": 141,
+          "error": 0,
+          "miss": 39,
+          "false": 0,
+          "utility": 141
+        },
+        "absent": {
+          "positive": 0,
+          "control": 180,
+          "hit": 0,
+          "error": 0,
+          "miss": 0,
+          "false": 0,
+          "utility": 0
+        },
+        "duplicate": {
+          "positive": 0,
+          "control": 94,
+          "hit": 0,
+          "error": 0,
+          "miss": 0,
+          "false": 0,
+          "utility": 0
+        },
+        "other": {
+          "positive": 0,
+          "control": 5,
+          "hit": 0,
+          "error": 0,
+          "miss": 0,
+          "false": 0,
+          "utility": 0
+        },
+        "present": {
+          "positive": 180,
+          "control": 0,
+          "hit": 141,
+          "error": 0,
+          "miss": 39,
+          "false": 0,
+          "utility": 141
+        },
+        "veto": {
+          "positive": 0,
+          "control": 30,
+          "hit": 0,
+          "error": 0,
+          "miss": 0,
+          "false": 0,
+          "utility": 0
+        }
+      }
+    },
+    "ocr_ms": [
+      24.998,
+      101.555,
+      396.159,
+      991.593
+    ],
+    "decision_ms": [
+      1.424,
+      9.855,
+      37.469,
+      380.494
+    ],
+    "labels": [
+      14.0,
+      15.0,
+      15.0,
+      15.0
+    ],
+    "frames": 364,
+    "total": 489
+  },
+  "new": {
+    "metrics": {
+      "ideal": {
+        "all": {
+          "positive": 240,
+          "control": 408,
+          "hit": 190,
+          "error": 0,
+          "miss": 50,
+          "false": 0,
+          "utility": 190
+        },
+        "absent": {
+          "positive": 0,
+          "control": 240,
+          "hit": 0,
+          "error": 0,
+          "miss": 0,
+          "false": 0,
+          "utility": 0
+        },
+        "duplicate": {
+          "positive": 0,
+          "control": 123,
+          "hit": 0,
+          "error": 0,
+          "miss": 0,
+          "false": 0,
+          "utility": 0
+        },
+        "other": {
+          "positive": 0,
+          "control": 5,
+          "hit": 0,
+          "error": 0,
+          "miss": 0,
+          "false": 0,
+          "utility": 0
+        },
+        "present": {
+          "positive": 240,
+          "control": 0,
+          "hit": 190,
+          "error": 0,
+          "miss": 50,
+          "false": 0,
+          "utility": 190
+        },
+        "veto": {
+          "positive": 0,
+          "control": 40,
+          "hit": 0,
+          "error": 0,
+          "miss": 0,
+          "false": 0,
+          "utility": 0
+        }
+      },
+      "literal_ocr": {
+        "all": {
+          "positive": 240,
+          "control": 408,
+          "hit": 162,
+          "error": 0,
+          "miss": 78,
+          "false": 0,
+          "utility": 162
+        },
+        "absent": {
+          "positive": 0,
+          "control": 240,
+          "hit": 0,
+          "error": 0,
+          "miss": 0,
+          "false": 0,
+          "utility": 0
+        },
+        "duplicate": {
+          "positive": 0,
+          "control": 123,
+          "hit": 0,
+          "error": 0,
+          "miss": 0,
+          "false": 0,
+          "utility": 0
+        },
+        "other": {
+          "positive": 0,
+          "control": 5,
+          "hit": 0,
+          "error": 0,
+          "miss": 0,
+          "false": 0,
+          "utility": 0
+        },
+        "present": {
+          "positive": 240,
+          "control": 0,
+          "hit": 162,
+          "error": 0,
+          "miss": 78,
+          "false": 0,
+          "utility": 162
+        },
+        "veto": {
+          "positive": 0,
+          "control": 40,
+          "hit": 0,
+          "error": 0,
+          "miss": 0,
+          "false": 0,
+          "utility": 0
+        }
+      },
+      "learned_ocr": {
+        "all": {
+          "positive": 240,
+          "control": 408,
+          "hit": 189,
+          "error": 0,
+          "miss": 51,
+          "false": 0,
+          "utility": 189
+        },
+        "absent": {
+          "positive": 0,
+          "control": 240,
+          "hit": 0,
+          "error": 0,
+          "miss": 0,
+          "false": 0,
+          "utility": 0
+        },
+        "duplicate": {
+          "positive": 0,
+          "control": 123,
+          "hit": 0,
+          "error": 0,
+          "miss": 0,
+          "false": 0,
+          "utility": 0
+        },
+        "other": {
+          "positive": 0,
+          "control": 5,
+          "hit": 0,
+          "error": 0,
+          "miss": 0,
+          "false": 0,
+          "utility": 0
+        },
+        "present": {
+          "positive": 240,
+          "control": 0,
+          "hit": 189,
+          "error": 0,
+          "miss": 51,
+          "false": 0,
+          "utility": 189
+        },
+        "veto": {
+          "positive": 0,
+          "control": 40,
+          "hit": 0,
+          "error": 0,
+          "miss": 0,
+          "false": 0,
+          "utility": 0
+        }
+      }
+    },
+    "ocr_ms": [
+      20.212,
+      61.349,
+      111.509,
+      257.361
+    ],
+    "decision_ms": [
+      1.345,
+      5.673,
+      19.429,
+      79.391
+    ],
+    "labels": [
+      14.0,
+      15.0,
+      15.0,
+      15.0
+    ],
+    "frames": 478,
+    "total": 648
+  }
+}
