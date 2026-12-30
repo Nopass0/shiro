@@ -1,0 +1,220 @@
+{
+  "commit": "751aa25",
+  "url": "https://github.com/Nopass0/shiro/actions/runs/52698691922/job/163092559241",
+  "host": "Windows Server 2025, EPYC 7763, 4 logical CPUs",
+  "case_count": 2,
+  "document": [
+    {
+      "case": "budget",
+      "center": [
+        660.03125,
+        292.0
+      ],
+      "input": "Проект «Сокол». Бюджет 84 300 рублей. Потрачено 52 410 рублей. Проект «Сокол 2». Бюджет 84 390 рублей.",
+      "ms_since_test_click": 185.4915,
+      "notice": "",
+      "query": "Какой бюджет проекта «Сокол»?",
+      "result": "84 300 рублей"
+    },
+    {
+      "case": "spent",
+      "center": [
+        660.03125,
+        292.0
+      ],
+      "input": "Проект «Сокол». Бюджет 84 300 рублей. Потрачено 52 410 рублей. Проект «Сокол 2». Бюджет 84 390 рублей.",
+      "ms_since_test_click": 6.8253,
+      "notice": "",
+      "query": "Сколько потратили на проект «Сокол»?",
+      "result": "52 410 рублей"
+    },
+    {
+      "case": "absent",
+      "center": [
+        660.03125,
+        292.0
+      ],
+      "input": "Проект «Сокол». Бюджет 84 300 рублей. Проект «Сокол 2». Потрачено 52 410 рублей.",
+      "ms_since_test_click": 10.005099999999999,
+      "notice": "Не уверена, какой фрагмент ответит на вопрос. Проверь выделенную строку.",
+      "query": "Сколько потратили на проект «Сокол»?",
+      "result": null
+    },
+    {
+      "case": "revoked",
+      "center": [
+        660.03125,
+        292.0
+      ],
+      "input": "Начало встречи в 14:15. Встречу перенесли. Новая дата пока не назначена.",
+      "ms_since_test_click": 416.7848,
+      "notice": "Не уверена, какой фрагмент ответит на вопрос. Проверь выделенную строку.",
+      "query": "Когда начнётся встреча?",
+      "result": null
+    }
+  ],
+  "streams": [
+    {
+      "scenario": "recalltime",
+      "voice": "dmitri",
+      "input_is_generated": true,
+      "near_end_sha256": "83808d9120f46528a83b2b548915a014f0f348632d8bfde9568c3a3830e23068",
+      "session_sha256": "0fcd56b53b332441ad7a7009e4d376062a4f36e9476c4b5f1c27337eed3b0520",
+      "log_sha256": "9b39120768a4211839337082ebb1e5e2b6cb1987361e3c34eaec4d8bd7c417ce",
+      "cold_ms": 3597.102,
+      "turns": [
+        {
+          "expected_input": "Встреча с Анной в пять.",
+          "heard": "встреча с анной в пять",
+          "response": "Запомнила. В пять.",
+          "intent": "new",
+          "source": 1,
+          "prepared": 2426,
+          "model_ms": 23.49,
+          "onset": 809.31,
+          "last_voice_ms": 1892.23,
+          "reply_start": 2558.25,
+          "last_reply_ms": 2935.98,
+          "last_voice_to_sound": 666.02
+        },
+        {
+          "expected_input": "Нет, в восемь.",
+          "heard": "нет восемь",
+          "response": "Исправила. В восемь.",
+          "intent": "changed",
+          "source": 2,
+          "prepared": 4355,
+          "model_ms": 1.03,
+          "onset": 3225.19,
+          "last_voice_ms": 3872.35,
+          "reply_start": 4557.68,
+          "last_reply_ms": 6079.77,
+          "last_voice_to_sound": 685.33
+        },
+        {
+          "expected_input": "Во сколько встреча с Анной?",
+          "heard": "по сколько встреча с анной",
+          "response": "В восемь.",
+          "intent": "read",
+          "source": 2,
+          "prepared": 11104,
+          "model_ms": 4.27,
+          "onset": 9482.81,
+          "last_voice_ms": 10627.98,
+          "reply_start": 11153.96,
+          "last_reply_ms": 11692.25,
+          "last_voice_to_sound": 525.98
+        }
+      ],
+      "overlap": true,
+      "hold_after_user_ms": 102.81,
+      "last_render_ms": 3267.23,
+      "held_silent": true,
+      "held_range": [
+        3328,
+        4352
+      ],
+      "echo_coefficient": 0.09000000357627869,
+      "late_callbacks": 0,
+      "peak_late_ms": 0.809,
+      "process": {
+        "platform": "Windows-2025Server-10.0.26100-SP0",
+        "cpu": "AMD64 Family 25 Model 1 Stepping 1, AuthenticAMD",
+        "affinity": 4,
+        "peak_by_counter": {
+          "t_ms": 37594.0,
+          "processes": 7,
+          "rss_sum": 508588032,
+          "private_committed_win": 469774336,
+          "threads": 46,
+          "harness_rss": 30449664,
+          "children_rss": 485240832,
+          "cpu_sum_ms": 7203.125
+        },
+        "returncode": 0
+      },
+      "verified_answer": true
+    },
+    {
+      "scenario": "recallmove",
+      "voice": "natasha",
+      "input_is_generated": true,
+      "near_end_sha256": "0fe691f63ea5138e032bbb061a5b9901219c68eee3b5f5939a5640f5c601903c",
+      "session_sha256": "0a522ac450a135c3c2334a2394da287736a044e04cef14b5c602cc2b5a77fbb2",
+      "log_sha256": "f5bd5e36cacf05be4482159db4a239c5ef624d06699e917babcc29806f3ed757",
+      "cold_ms": 3541.448,
+      "turns": [
+        {
+          "expected_input": "Встреча с Анной в пять.",
+          "heard": "встреча с анной в пять",
+          "response": "Запомнила. В пять.",
+          "intent": "new",
+          "source": 1,
+          "prepared": 2391,
+          "model_ms": 24.42,
+          "onset": 724.5,
+          "last_voice_ms": 1897.04,
+          "reply_start": 2518.25,
+          "last_reply_ms": 2895.98,
+          "last_voice_to_sound": 621.21
+        },
+        {
+          "expected_input": "Встречу с Анной перенесли на шесть.",
+          "heard": "встречу с анной перенесли на шесть",
+          "response": "Исправила. Теперь на шесть.",
+          "intent": "changed",
+          "source": 2,
+          "prepared": 5319,
+          "model_ms": 2.6,
+          "onset": 3075.31,
+          "last_voice_ms": 4861.1,
+          "reply_start": 5438.06,
+          "last_reply_ms": 7197.12,
+          "last_voice_to_sound": 576.96
+        },
+        {
+          "expected_input": "Во сколько встреча с Анной?",
+          "heard": "во сколько встреча с анной",
+          "response": "Перенесли на шесть.",
+          "intent": "read",
+          "source": 2,
+          "prepared": 11207,
+          "model_ms": 5.15,
+          "onset": 9368.06,
+          "last_voice_ms": 10735.73,
+          "reply_start": 11311.44,
+          "last_reply_ms": 12488.17,
+          "last_voice_to_sound": 575.71
+        }
+      ],
+      "overlap": true,
+      "hold_after_user_ms": 220.69,
+      "last_render_ms": 3236.79,
+      "held_silent": true,
+      "held_range": [
+        3296,
+        5320
+      ],
+      "echo_coefficient": 0.09000000357627869,
+      "late_callbacks": 0,
+      "peak_late_ms": 0.825,
+      "process": {
+        "platform": "Windows-2025Server-10.0.26100-SP0",
+        "cpu": "AMD64 Family 25 Model 1 Stepping 1, AuthenticAMD",
+        "affinity": 4,
+        "peak_by_counter": {
+          "t_ms": 37390.0,
+          "processes": 7,
+          "rss_sum": 509042688,
+          "private_committed_win": 472903680,
+          "threads": 46,
+          "harness_rss": 30498816,
+          "children_rss": 486653952,
+          "cpu_sum_ms": 7078.125
+        },
+        "returncode": 0
+      },
+      "verified_answer": true
+    }
+  ]
+}
