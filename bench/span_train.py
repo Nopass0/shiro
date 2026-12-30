@@ -68,9 +68,11 @@ class Block(nn.Module):
 
 
 class SpanNet(nn.Module):
-    def __init__(self, folder):
+    def __init__(self, folder, adapter=False, weights=None):
         super().__init__()
-        weights = load_file(str(folder / "model.safetensors"), device="cpu")
+        if weights is None:
+            weights = load_file(str(folder / "model.safetensors"), device="cpu")
+        self.adapter = nn.Linear(D, D) if adapter else nn.Identity()
         self.position = nn.Parameter(
             weights["embeddings.position_embeddings.weight"][:WINDOW].clone()
         )
@@ -88,6 +90,7 @@ class SpanNet(nn.Module):
         nn.init.zeros_(self.head.bias)
 
     def forward(self, x, segment, mask):
+        x = self.adapter(x)
         text = self.segment(segment)
         x = self.drop(self.norm(x + self.position[None, : x.shape[1]] + text))
         bias = (mask[:, None, None, :] - 1) * 10000.0
@@ -199,9 +202,11 @@ def fit(args):
         tr += make(args.notes)
         dev += make(405, dev=True)
     pairs = training(tr, inputs.tok)
-    net = SpanNet(args.src)
-    if args.resume:
-        net.load_state_dict(load_file(str(args.resume)))
+    state = load_file(str(args.resume)) if args.resume else None
+    net = SpanNet(args.src, adapter=state is not None and "adapter.weight" in state)
+    if state:
+        net.load_state_dict(state)
+    del state
     opt = optimizer(net, args.optim, args.lr)
     total = math.ceil(len(pairs) / args.batch) * args.epochs
     stats = {

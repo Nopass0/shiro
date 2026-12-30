@@ -100,6 +100,8 @@ class Evidence:
     end: int
     score: float
     margin: float
+    boundary: float = 0.0
+    certainty: float = 0.0
 
     def quote(self, source):
         return source[self.begin : self.end]
@@ -145,18 +147,24 @@ def rank(text, windows, logits):
     best = sorted(candidates.values(), reverse=True)
     score, a, b = best[0]
     other = next((v for v, x, y in best[1:] if x >= b or y <= a), -100.0)
-    return Evidence(a, b, score, score - other)
+    # A competing *overlap* tests the chosen boundaries rather than its topic.
+    # Keeping this separate avoids e.g. treating a missing last name as certainty.
+    next_score = best[1][0] if len(best) > 1 else -100.0
+    certainty = -np.log(
+        np.exp(np.clip(np.asarray([v[0] for v in best]) - score, -100, 0)).sum()
+    )
+    return Evidence(a, b, score, score - other, score - next_score, float(certainty))
 
 
 class Reader:
-    def __init__(self, base, models):
+    def __init__(self, base, models, *, filename=MODEL):
         from .ocr import session
 
         base = Path(base)
         self.tok = tokenizer(base / "ru_tokens.json")
         self.table = np.load(base / "ru_table.npy", mmap_mode="r", allow_pickle=False)
         self.scale = np.load(base / "ru_scale.npy", mmap_mode="r", allow_pickle=False)
-        self.model = session(Path(models) / MODEL, 1)
+        self.model = session(Path(models) / filename, 1)
 
     def predict(self, query, text, cancel=lambda: False):
         if len(text) > 1536 or len(query) > 320 or cancel():

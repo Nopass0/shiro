@@ -39,6 +39,17 @@ def project(query, context):
     names = list(NAME.finditer(query))
     headers = list(HEADER.finditer(context))
     if not headers:
+        # In a list of records a quoted entity is a requirement. In free
+        # prose the complete quoted string must at least be present.
+        if (
+            len(names) > 1
+            or names
+            and not any(
+                canonical(names[0][1]) == canonical(m[1])
+                for m in NAME.finditer(context)
+            )
+        ):
+            return None
         return Region(0, len(context)) if context else None
     if len(names) > 1:
         return None

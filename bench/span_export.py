@@ -22,7 +22,7 @@ from shira.span_reader import MODEL, WINDOW
 FIELDS = ["x", "segment", "mask"]
 
 
-def compress(src, dest):
+def compress(src, dest, expected=12):
     model = onnx.load(src)
     graph = model.graph
     found = {w.name: w for w in graph.initializer}
@@ -54,8 +54,8 @@ def compress(src, dest):
                 domain="com.microsoft",
             )
         )
-    if len(used) != 12:
-        raise ValueError(f"Expected 12 constant projections, got {len(used)}")
+    if len(used) != expected:
+        raise ValueError(f"Expected {expected} constant projections, got {len(used)}")
     for key in used:
         graph.initializer.remove(found[key])
     del graph.node[:]
@@ -92,8 +92,9 @@ def describe(path):
 @torch.inference_mode()
 def export(checkpoint, out, weights):
     torch.set_num_threads(1)
-    net = SpanNet(weights).eval()
-    net.load_state_dict(load_file(str(checkpoint)))
+    state = load_file(str(checkpoint))
+    net = SpanNet(weights, adapter="adapter.weight" in state).eval()
+    net.load_state_dict(state)
     rng = np.random.default_rng(3946)
     fp = out / "float" / MODEL
     fp.parent.mkdir(parents=True, exist_ok=True)
@@ -108,11 +109,15 @@ def export(checkpoint, out, weights):
         dynamo=False,
     )
     m = onnx.load(fp)
-    m.doc_string = "Shiro Russian extractive QA. Fine-tuned from sergeyzh/rubert-tiny-turbo, trained on TyDi QA GoldP. See SOURCES.md."
+    m.doc_string = (
+        "Shiro Russian extractive QA. Adapted from Den4ikAI/rubert-tiny-squad with sergeyzh/rubert-tiny-turbo embeddings and TyDi QA GoldP. See SOURCES.md."
+        if "adapter.weight" in state
+        else "Shiro Russian extractive QA. Fine-tuned from sergeyzh/rubert-tiny-turbo, trained on TyDi QA GoldP. See SOURCES.md."
+    )
     onnx.checker.check_model(m)
     onnx.save_model(m, fp)
     q7 = out / "q7" / MODEL
-    compress(fp, q7)
+    compress(fp, q7, expected=12 + int("adapter.weight" in state))
     sessions = [session(p, 1) for p in (fp, q7)]
     checks = []
     for n, t in [(1, 5), (2, 23), (1, 128), (4, WINDOW)]:
