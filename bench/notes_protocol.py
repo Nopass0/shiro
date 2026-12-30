@@ -45,6 +45,13 @@ def main(args):
     files = [
         *sorted(args.models.glob("reader_*")),
         *sorted(Path("shira").glob("*reader*.py")),
+        *sorted(Path("shira").glob("memo_*.py")),
+        *[
+            Path("shira") / (key + ".py")
+            for key in ("record_scope", "span_confidence", "semantic", "reply_match")
+        ],
+        Path("bench/reader_protocol.py"),
+        Path("bench/span_data.py"),
     ]
     manifest = {
         "data": SEALED,

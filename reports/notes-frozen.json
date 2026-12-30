@@ -1,0 +1,32 @@
+{
+  "data": "957f1b1f7cba95584d02be96993d3d8bc19a9fefd7a443dff1cf308e453abaff",
+  "code": "51b34a9cfbd047644d8e0ee2787184d88731a1984912f8d40d8060289e8f4b3e",
+  "weights": {
+    "reader_fields.npz": "00f9d080c269d10f71292ccbe7256e6467fe0ee5a58888befe8eefe09c7a8061",
+    "reader_records.onnx": "f04b88db3c279871bf6185457a374cb7c2f5aa1c9ae95b3702bd572fd464f871",
+    "reader_prose.onnx": "6291f82e2f9e8c5d0ed37478aa4739011ff4c5143635e243ff892441b00890d6",
+    "reader_quality.npz": "4383093e83f554253c67ce34e77e4d2d1a4135ec40927635150558d437cbf07b"
+  },
+  "files": {
+    "reader_fields.npz": "00f9d080c269d10f71292ccbe7256e6467fe0ee5a58888befe8eefe09c7a8061",
+    "reader_memo_quality.npz": "ffac7a36ad5fcd35ba1ead14b7c20d74aef42aefb9b72160a81c312e8687b248",
+    "reader_memos.onnx": "8b4063ac878d90b5f41b7268fc94f1ae03f30468f8a421076335067bf1cdb598",
+    "reader_names.npz": "51b7a61932b63fc8262708131d168b904460b5f495d7a4bbec6b4b6b96f94763",
+    "reader_prose.onnx": "6291f82e2f9e8c5d0ed37478aa4739011ff4c5143635e243ff892441b00890d6",
+    "reader_quality.npz": "4383093e83f554253c67ce34e77e4d2d1a4135ec40927635150558d437cbf07b",
+    "reader_records.onnx": "f04b88db3c279871bf6185457a374cb7c2f5aa1c9ae95b3702bd572fd464f871",
+    "reader_review.onnx": "56ce015b0d3ab24e050fbff121e89b232f91e9e5f796b7a0cb6ad532f7c03373",
+    "doc_reader.py": "317fb54b5835d6f20e4f8c0d846ac4a14334855a04ff661667a949695f76a0c9",
+    "field_reader.py": "c22bd7bcad8561a59e08e30c7d4d80ff3e0c3231b633c92c86cb1a2cb6d29405",
+    "memo_reader.py": "0896f16da6f67b4b95cddb9c61b6f70d5d7fb6e07e6d3b29c59b5c292c2d0e83",
+    "span_reader.py": "600de643bde063c661fc95b81f44dd7fdaf7b1c049117ca8929011f14a62bd33",
+    "memo_context.py": "99f78d09d68e1a109cafec6a4807ec31a8c49e43a5e19ae6a97c1b09ecc9a879",
+    "memo_scope.py": "79ead43151ee141cc20e2d756eb3a654d295ee142743314bd7fa6ff3d9acc2e5",
+    "record_scope.py": "f5359e014518b88eda36a2c5121cc7cfdc0df38503c62a1c30a8521c38d13846",
+    "span_confidence.py": "641d6082044faf341388a734833d1f29cb58b5defb5f2f616b3bc50e690698c0",
+    "semantic.py": "90ccd712ea3330733be60c7ca5e0ec55dabe21685c408a33234e527f931320cb",
+    "reply_match.py": "a501dd191b899c4c496916b032883880d6c5f2a1eefb9fe2a1520396186ee004",
+    "reader_protocol.py": "d64dc7d078269374658541feb489bc35b18b44acc4b53f7a28230b8037328f05",
+    "span_data.py": "740c36f916451dfb39a9693910f9cb1de0fa2fe81e11371b93f9d9c60135f7ec"
+  }
+}

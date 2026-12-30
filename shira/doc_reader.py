@@ -79,6 +79,7 @@ class DocumentReader:
         self.records = None
         self.prose = None
         self.gate = None
+        self.notes = None
 
     def predict(self, query, context, cancel=lambda: False):
         if (
@@ -92,7 +93,47 @@ class DocumentReader:
         region = project(query, context)
         if region is None:
             return None
-        if looks_like_record(query, context):
+        record = looks_like_record(query, context)
+        # Two checks may request the same logits. Reuse them for this call
+        # only. A subsequent question, even in the same file, starts clean.
+        present = False
+        raw = None
+
+        def general():
+            nonlocal present, raw
+            if not present and not cancel():
+                if self.prose is None:
+                    self.prose = Reader(self.base, self.models, filename=PROSE)
+                raw = self.prose.predict(query, context, cancel)
+                present = True
+            return raw
+
+        prior = self._primary(query, context, cancel, region, record, general)
+        if prior is not None or cancel() or region.explicit:
+            return None if cancel() else prior
+
+        # Never send named records to the less constrained notes model. A
+        # second look is limited to short narratives in this same selection.
+        from .memo_reader import CHECK, MEMO, REVIEW, Notes, acceptable
+        from .memo_scope import initial, narrative
+
+        if not (
+            narrative(query, context)
+            and initial(query, context)
+            and acceptable(query, context)
+            and all((self.models / f).is_file() for f in (MEMO, REVIEW, CHECK, PROSE))
+        ):
+            return None
+        if self.notes is None:
+            self.notes = Notes(self.base, self.models, self.encoder)
+        if cancel():
+            return None
+
+        hit = self.notes.predict(query, context, general, cancel)
+        return None if cancel() else result(context, hit, "memo")
+
+    def _primary(self, query, context, cancel, region, record, general):
+        if record:
             if ambiguous(region.slice(context)) or (
                 NAME.search(query) and not region.explicit
             ):
@@ -115,14 +156,12 @@ class DocumentReader:
             self.gate = Quality(self.models)
         if cancel():
             return None
-        if self.prose is None:
-            self.prose = Reader(self.base, self.models, filename=PROSE)
-        hit = self.prose.predict(query, context, cancel)
+        hit = general()
         if hit is None or cancel():
             return None
         score = self.gate.score(query, context, hit)
-        return (
-            result(context, hit, "prose")
-            if score >= self.gate.cut and not cancel()
-            else None
-        )
+        if not score >= self.gate.cut or cancel():
+            return None
+        from .memo_scope import complete
+
+        return result(context, complete(query, context, hit), "prose")
