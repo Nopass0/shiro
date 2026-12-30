@@ -117,7 +117,7 @@ def render(v, text, style, rate, active):
     }
 
 
-def summarize(meta, groups):
+def summarize(meta, groups, *, tags=TAGS, target="last_word_points"):
     out = {**meta}
     for tag, rows in groups.items():
         data = list(rows.values())
@@ -137,7 +137,7 @@ def summarize(meta, groups):
             "clipped": sum(r["clipped_pct"] > 0 for r in data),
             "stem_misses": {
                 s: sum(r["lost"] for r in data if r["word"] == s)
-                for s in ("путь", "надпись", "запись")
+                for s in sorted({row["word"] for row in data})
             },
             **{
                 k: percentiles(r[k] for r in data if r.get(k) is not None)
@@ -152,13 +152,13 @@ def summarize(meta, groups):
                 )
             },
         }
-    a, b = (groups[t] for t in TAGS)
+    a, b = (groups[t] for t in tags)
     diff = np.array([(b[k]["lost"] - v["lost"]) / 2 for k, v in a.items()])
     rng = np.random.default_rng(64124)
     draw = 100 * rng.choice(diff, size=(10000, len(a))).mean(1)
     out["paired"] = {
         **paired(a, b),
-        "last_word_points": {
+        target: {
             "value": round(float(100 * diff.mean()), 4),
             "interval_95": np.percentile(draw, [2.5, 97.5]).round(4).tolist(),
         },

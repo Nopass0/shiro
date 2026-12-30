@@ -154,6 +154,7 @@ class StreamingSynth(Synth):
         if diction is not None:
             text = spelling(text)
         coda = None
+        form = None
         if (
             clusters is not None
             and clusters.source == mel_emphasis.SOURCE
@@ -162,6 +163,7 @@ class StreamingSynth(Synth):
             and (not self.settings.get("following") or packet)
         ):
             coda = mel_coda.locate(text, outgoing=packet and outgoing)
+            text, form = mel_coda.prepare(text, outgoing=packet and outgoing)
         number = None
         if (
             clusters is not None
@@ -212,6 +214,10 @@ class StreamingSynth(Synth):
             x, d = internal(text, controls, self.enc, x, d)
             if diction is not None:
                 x = diction.encode(text, controls, self.enc, x)
+                if form is not None:
+                    x = mel_coda.word_features(
+                        text, form, controls, self.enc, x, diction
+                    )
                 if word_release is not None:
                     x = word_release.encode(text, x)
                 if clusters is not None:
@@ -227,6 +233,8 @@ class StreamingSynth(Synth):
         )
         if articulate:
             spans = margins(text, spans, gap=self.settings.get("onset_gap", 3))
+        if form is not None:
+            spans = mel_coda.word_timing(text, spans, form, self.settings["rate"])
         if dialogue is not None:
             plain = text.replace("+", "")
             question = (

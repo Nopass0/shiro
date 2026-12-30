@@ -1,0 +1,170 @@
+{
+  "panel": "transfer",
+  "source": "44069a7bec1383d13f0e3549b41d104f5b9a0f48f3d1a4f0a5e70b922e5196a5",
+  "threads": 1,
+  "block": 64,
+  "asr": "b7e843dee0e656374e778171f9eaf0fbf2cc40c3226da45b903f81d5f17d4c59",
+  "training_examples_checked": 18316,
+  "plain": {
+    "sentences": 40,
+    "words": 230,
+    "errors": 57,
+    "errors_220": 44,
+    "clicks": 0,
+    "break_count": 6,
+    "frication_gaps": 0,
+    "clipped": 0,
+    "stem_misses": {
+      "ключ": 17,
+      "конь": 18,
+      "пешку": 6,
+      "ферзя": 19
+    },
+    "timbre": {
+      "median": 0.5971,
+      "p90": 0.6386,
+      "p95": 0.6624
+    },
+    "within": {
+      "median": 0.5752,
+      "p90": 0.6338,
+      "p95": 0.6535
+    },
+    "hnr_db": {
+      "median": 11.6455,
+      "p90": 12.3209,
+      "p95": 12.8162
+    },
+    "duration": {
+      "median": 2560.0,
+      "p90": 3043.2,
+      "p95": 3128.5333
+    },
+    "trailing_ms": {
+      "median": 100.0,
+      "p90": 140.0,
+      "p95": 141.0
+    },
+    "cpu_first": {
+      "median": 114.2566,
+      "p90": 180.9487,
+      "p95": 220.9267
+    },
+    "cpu_rtf": {
+      "median": 0.1093,
+      "p90": 0.1902,
+      "p95": 0.2087
+    }
+  },
+  "guard": {
+    "sentences": 40,
+    "words": 230,
+    "errors": 26,
+    "errors_220": 15,
+    "clicks": 0,
+    "break_count": 2,
+    "frication_gaps": 0,
+    "clipped": 0,
+    "stem_misses": {
+      "ключ": 0,
+      "конь": 4,
+      "пешку": 2,
+      "ферзя": 1
+    },
+    "timbre": {
+      "median": 0.5854,
+      "p90": 0.6369,
+      "p95": 0.646
+    },
+    "within": {
+      "median": 0.5917,
+      "p90": 0.7155,
+      "p95": 0.7186
+    },
+    "hnr_db": {
+      "median": 11.7015,
+      "p90": 12.8054,
+      "p95": 13.2552
+    },
+    "duration": {
+      "median": 2480.0,
+      "p90": 2897.0667,
+      "p95": 2997.3333
+    },
+    "trailing_ms": {
+      "median": 70.0,
+      "p90": 110.0,
+      "p95": 120.0
+    },
+    "cpu_first": {
+      "median": 128.4595,
+      "p90": 198.5744,
+      "p95": 265.6684
+    },
+    "cpu_rtf": {
+      "median": 0.1178,
+      "p90": 0.1948,
+      "p95": 0.2048
+    }
+  },
+  "paired": {
+    "wer_points": {
+      "value": -13.04348,
+      "interval_95": [
+        -16.16395,
+        -9.91379
+      ]
+    },
+    "timbre": {
+      "count": 40,
+      "value": -0.01715,
+      "interval_95": [
+        -0.03305,
+        -0.00575
+      ]
+    },
+    "hnr_db": {
+      "value": 0.234,
+      "interval_95": [
+        0.007,
+        0.4115
+      ]
+    },
+    "span_st": {
+      "value": -0.745,
+      "interval_95": [
+        -1.149,
+        -0.25974
+      ]
+    },
+    "cpu_first": {
+      "value": 8.95018,
+      "interval_95": [
+        1.57629,
+        30.9872
+      ]
+    },
+    "cpu_rtf": {
+      "value": 0.00716,
+      "interval_95": [
+        0.00199,
+        0.02584
+      ]
+    },
+    "target_word_points": {
+      "value": -66.25,
+      "interval_95": [
+        -78.75,
+        -52.5
+      ]
+    },
+    "within": {
+      "count": 10,
+      "value": 0.0296,
+      "interval_95": [
+        0.0004,
+        0.0874
+      ]
+    }
+  }
+}
