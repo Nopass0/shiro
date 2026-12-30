@@ -1,0 +1,153 @@
+{
+  "run": 52737450457,
+  "job": 163222018632,
+  "artifact": 18233684480,
+  "sha256": "f4e0eab9c3085eeada3cfeac37acea21604710059bec9d9a48991c43ac5c8c9a",
+  "url": "https://github.com/Nopass0/shiro/actions/runs/52737450457/job/163222018632",
+  "runner": {
+    "commit": "a401543e4430904d672da73a7114e2dc5857a5fc",
+    "rust": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+    "target": "x86_64-pc-windows-msvc",
+    "cpu": "AMD EPYC 9V74 80-Core Processor                ",
+    "logical_processors": 4,
+    "os": "Microsoft Windows Server 2025 Datacenter",
+    "version": "10.0.26100",
+    "arch": "64-bit"
+  },
+  "summary": {
+    "simulation": "Shiro Chase / own window and private DIB",
+    "seed": 16006,
+    "scheduler": "waitable_high",
+    "input": "messages posted to own HWND",
+    "idle": {
+      "timer_polls": 0,
+      "wall_ms": 1509.062,
+      "cpu_ms": 0.0
+    },
+    "active": {
+      "timer_polls": 335,
+      "wall_ms": 16801.2,
+      "cpu_ms": 3765.625
+    },
+    "ms": {
+      "step_and_dib": {
+        "n": 335,
+        "p50": 3.3035,
+        "p95": 3.8939,
+        "max": 6.7467,
+        "gt50": 0
+      },
+      "fresh_decision": {
+        "n": 171,
+        "p50": 0.1206,
+        "p95": 0.1554,
+        "max": 2.264299,
+        "gt50": 0
+      },
+      "between_steps": {
+        "n": 331,
+        "p50": 49.9912,
+        "p95": 50.2887,
+        "max": 50.5697,
+        "gt50": 161
+      },
+      "absolute_deviation_from_50ms": {
+        "n": 331,
+        "p50": 0.2353,
+        "p95": 0.4031,
+        "max": 0.5839,
+        "gt50": 0
+      }
+    },
+    "trials": [
+      {
+        "phase": 1,
+        "scene": 0,
+        "rate": "Mixed",
+        "state": "Done",
+        "ticks": 123,
+        "goals": 3,
+        "marks": 3,
+        "wrong": 0,
+        "selected_wrong": 0,
+        "joint": 3,
+        "fresh": 63,
+        "stale": 0,
+        "drops": 0,
+        "switch": 27,
+        "freeze_last": 0,
+        "mapper": true,
+        "gain": 0.899
+      },
+      {
+        "phase": 2,
+        "scene": 5,
+        "rate": "Drop",
+        "state": "Done",
+        "ticks": 102,
+        "goals": 3,
+        "marks": 3,
+        "wrong": 0,
+        "selected_wrong": 0,
+        "joint": 3,
+        "fresh": 53,
+        "stale": 0,
+        "drops": 49,
+        "switch": 0,
+        "freeze_last": 0,
+        "mapper": true,
+        "gain": 1.228
+      },
+      {
+        "phase": 3,
+        "scene": 5,
+        "rate": "Drop",
+        "state": "Interrupted",
+        "ticks": 30,
+        "goals": 0,
+        "marks": 0,
+        "wrong": 0,
+        "selected_wrong": 0,
+        "joint": 0,
+        "fresh": 14,
+        "stale": 0,
+        "drops": 13,
+        "switch": 0,
+        "freeze_last": 26,
+        "mapper": true,
+        "gain": 1.305
+      },
+      {
+        "phase": 4,
+        "scene": 6,
+        "rate": "Drop",
+        "state": "Active",
+        "ticks": 80,
+        "goals": 0,
+        "marks": 0,
+        "wrong": 0,
+        "selected_wrong": 0,
+        "joint": 0,
+        "fresh": 41,
+        "stale": 0,
+        "drops": 39,
+        "switch": 0,
+        "freeze_last": 0,
+        "mapper": true,
+        "gain": 0.999
+      }
+    ]
+  },
+  "canvas_sha256": {
+    "ready.png": "7032549186818621419b17408139e89233015457f289c47181b58138f070a3cf",
+    "before.png": "058b01baf9c6ddae4fe809415e6665c4aa13e9af4bc35fba740c75ad61ec4799",
+    "redirect.png": "d7ca5602efb36d478bceced7d8461bd811d44dd7256c1802dd4c2d12ed14afa0",
+    "jump.png": "bfbc7cad97b095698197c678d45234ee25a0a9cc0e775292bc6e7ad57590deeb",
+    "hit.png": "a5d929d45680a5f37dda7316a290ae6a9ec1686b7cb5c2180bc158cabd7433ba",
+    "finish.png": "2fd461c11d281bf656a48f73b08b6324673f9ddebe550a42e9c06a2b4bb08223",
+    "moving.png": "edd915dc2c935e3dfd03f9ad62764ff22b5b3119b269a0dd6a29278e95e74695",
+    "shift.png": "2cee0612a96ee28696cd438411a154c9080d2ac20c8082db6a6015d3acccdc79",
+    "stop.png": "0ba8d2873f24c7db3abe0675875d94b4c7df3b438222db01b5929cebcebd4fa9",
+    "absent.png": "65406477911e8aaccdee1758881e7da9ad8a3367c89c66af06896662fa49d0a4"
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "compiler": "rustc 1.101.0 (4fe83d837 2026-12-22)",
+  "os": "Linux, Wine, GNU LLVM target x86-64",
+  "package_sha256": "df99d729824abea1d947cd4fc780f835ed1641ac16a1a1a034af145b30690521",
+  "program_sha256": "c2135cdfecd63c26407393f8e74813263d04db473ca19ed2a2efe8ce040c5be9",
+  "summary": {
+    "simulation": "Shiro Chase / own window and private DIB",
+    "seed": 16006,
+    "scheduler": "waitable_high",
+    "input": "messages posted to own HWND",
+    "idle": {
+      "timer_polls": 0,
+      "wall_ms": 1573.852,
+      "cpu_ms": 50.0
+    },
+    "active": {
+      "timer_polls": 335,
+      "wall_ms": 37127.212,
+      "cpu_ms": 6060.0
+    },
+    "ms": {
+      "step_and_dib": {
+        "n": 335,
+        "p50": 12.9713,
+        "p95": 352.8623,
+        "max": 1664.0324,
+        "gt50": 40
+      },
+      "fresh_decision": {
+        "n": 171,
+        "p50": 0.1495,
+        "p95": 1.8881,
+        "max": 82.7354,
+        "gt50": 1
+      },
+      "between_steps": {
+        "n": 331,
+        "p50": 50.1639,
+        "p95": 563.2009,
+        "max": 2092.7487,
+        "gt50": 188
+      },
+      "absolute_deviation_from_50ms": {
+        "n": 331,
+        "p50": 0.7301,
+        "p95": 513.2009,
+        "max": 2042.7487,
+        "gt50": 36
+      }
+    },
+    "trials": [
+      {
+        "phase": 1,
+        "scene": 0,
+        "rate": "Mixed",
+        "state": "Done",
+        "ticks": 123,
+        "goals": 3,
+        "marks": 3,
+        "wrong": 0,
+        "selected_wrong": 0,
+        "joint": 3,
+        "fresh": 63,
+        "stale": 0,
+        "drops": 0,
+        "switch": 27,
+        "freeze_last": 0,
+        "mapper": true,
+        "gain": 0.899
+      },
+      {
+        "phase": 2,
+        "scene": 5,
+        "rate": "Drop",
+        "state": "Done",
+        "ticks": 102,
+        "goals": 3,
+        "marks": 3,
+        "wrong": 0,
+        "selected_wrong": 0,
+        "joint": 3,
+        "fresh": 53,
+        "stale": 0,
+        "drops": 49,
+        "switch": 0,
+        "freeze_last": 0,
+        "mapper": true,
+        "gain": 1.228
+      },
+      {
+        "phase": 3,
+        "scene": 5,
+        "rate": "Drop",
+        "state": "Interrupted",
+        "ticks": 30,
+        "goals": 0,
+        "marks": 0,
+        "wrong": 0,
+        "selected_wrong": 0,
+        "joint": 0,
+        "fresh": 14,
+        "stale": 0,
+        "drops": 13,
+        "switch": 0,
+        "freeze_last": 26,
+        "mapper": true,
+        "gain": 1.305
+      },
+      {
+        "phase": 4,
+        "scene": 6,
+        "rate": "Drop",
+        "state": "Active",
+        "ticks": 80,
+        "goals": 0,
+        "marks": 0,
+        "wrong": 0,
+        "selected_wrong": 0,
+        "joint": 0,
+        "fresh": 41,
+        "stale": 0,
+        "drops": 39,
+        "switch": 0,
+        "freeze_last": 0,
+        "mapper": true,
+        "gain": 0.999
+      }
+    ]
+  }
+}
