@@ -53,7 +53,19 @@ def check(folder):
         assert len(case["actions"]) in ([6] if i < 3 else [2] if i == 5 else [1, 2])
         assert case["native_checks"] == (3 if i < 3 else 0)
         assert bool(case["stop"]) == (i >= 3)
+        if "request" in case:
+            read = case["actions"][0]["read"]
+            assert len(read) == 4 and read[0][0] == case["request"]
+            assert len(case["baseline"]) == 3
+            assert all(
+                a == b and c == 3 and d != 3
+                for (a, c), (b, d) in zip(read[1:], case["baseline"], strict=True)
+            )
         for k, event in enumerate(case["actions"]):
+            if "request" in case:
+                assert event["source"] in {"joint", "tokens"}
+                if k:
+                    assert not event["read"]
             op = event["proposal"]
             assert event["step"] == k
             assert event["network_goals"] and set(event["network_goals"]) == {3}
@@ -82,7 +94,13 @@ def panel(folder, case, step):
         assert size >= 14, s
         d.text((x, y), s, font=font(size, bold), fill=ink, anchor="lt")
 
-    write(35, 24, "ШИ́РО     /     ОБУЧЕНИЕ ПО ДВУМ ПРИМЕРАМ", 15, HI, True)
+    direct = case.get("request")
+    title = (
+        "ОДНА ПРОСЬБА БЕЗ СОХРАНЁННОГО НАВЫКА"
+        if direct
+        else "ОБУЧЕНИЕ ПО ДВУМ ПРИМЕРАМ"
+    )
+    write(35, 24, "ШИ́РО     /     " + title, 15, HI, True)
     write(35, 59, heading, 32, FG, True)
     write(818, 28, "WINDOWS SERVER 2025     •     WINFORMS", 15, SOFT, True)
     for j in range(6):
@@ -103,9 +121,20 @@ def panel(folder, case, step):
             d.ellipse((px - 16, py - 16, px + 16, py + 16), outline=HI, width=3)
             d.ellipse((px - 4, py - 4, px + 4, py + 4), fill="#146B71")
     d.rounded_rectangle((792, 116, 1252, 659), 18, fill="#142134")
-    write(818, 139, f"КАРТОЧКА    {index + 1}  /  6", 15, SOFT, True)
-    write(818, 176, f"{name}   •   {city}", 24, FG, True, 1232)
-    write(818, 226, "Имя + запятая + город → подпись", 17, SOFT)
+    if direct:
+        write(818, 135, f"ПРОСЬБА    {index + 1}  /  6", 15, SOFT, True)
+        import textwrap
+
+        lines = textwrap.wrap(
+            direct, width=39, break_long_words=False, break_on_hyphens=False
+        )
+        assert len(lines) <= 5
+        for j, line in enumerate(lines):
+            write(818, 160 + 20 * j, line, 16, FG, False, 1231)
+    else:
+        write(818, 139, f"КАРТОЧКА    {index + 1}  /  6", 15, SOFT, True)
+        write(818, 176, f"{name}   •   {city}", 24, FG, True, 1232)
+        write(818, 226, "Имя + запятая + город → подпись", 17, SOFT)
     d.line((818, 261, 1224, 261), fill="#2E435F", width=1)
     for j, lab in enumerate(["Имя", "Город", "Подпись"]):
         top = 289 + 44 * j
@@ -132,7 +161,13 @@ def panel(folder, case, step):
     write(818, 451, summary, 24, color, True, 1226)
     write(818, 495, detail, 19, FG, False, 1226)
     if event:
-        write(818, 562, "Решение модели", 17, SOFT)
+        write(
+            818,
+            562,
+            "Разбор и план" if direct and step == 1 else "Следующий шаг",
+            17,
+            SOFT,
+        )
         write(
             1082,
             562,

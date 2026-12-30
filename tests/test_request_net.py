@@ -197,3 +197,48 @@ def test_neural_heads_share_encoder_without_reading_slot_contents(host, monkeypa
     router.plan(before, state, ())
     router.plan(before, state, ())
     assert calls == ["по объект щелкни мышкой один раз"]
+
+
+@pytest.mark.parametrize(
+    "text",
+    (
+        "В почте с утра опять сотня непрочитанных.",
+        "Во входящих висят непрочитанные письма.",
+        "Письма по отправителю разобраны.",
+        "Письма разложены по дате.",
+        "В почте нет непрочитанных.",
+        "Письма в ящике уже отсортированы.",
+        "Во входящих накопилось 12 писем.",
+        "В почте уже сотня писем.",
+        "У меня почта открылась сама.",
+        "Про запуск Хрома потом поговорим.",
+        "Об электронной почте побеседуем позже.",
+        "Она ждала секунду, а потом продолжила рассказ.",
+        "Они нажали «Дальше», потом открыли браузер.",
+        "Он сохранил файл, а затем вернулся к почте.",
+    ),
+)
+def test_statement_never_suggests_an_action(host, text):
+    from shira.router import boundary
+
+    host.cancel()
+    assert boundary(text, G.SORT_MAIL, State(), 1) == G.CHAT
+    assert route(text, G.OPEN_MAIL, G.SORT_MAIL) == G.CHAT
+    assert host.router.interpret(text).goal == G.CHAT
+    assert "action" not in host.begin(text, view())
+    assert not host.task
+
+
+@pytest.mark.parametrize(
+    ("text", "goal"),
+    (
+        ("У меня просьба, открой почту.", G.OPEN_MAIL),
+        ("В почте сначала покажи всё непрочитанное.", G.SORT_MAIL),
+        ("В почте непрочитанные первыми.", G.SORT_MAIL),
+        ("Сначала непрочитанные письма.", G.SORT_MAIL),
+        ("Сортируй входящие по дате.", G.SORT_MAIL),
+        ("Поставь непрочитанные письма выше.", G.SORT_MAIL),
+    ),
+)
+def test_direct_mail_requests_remain_usable(host, text, goal):
+    assert host.router.interpret(text).goal == goal
