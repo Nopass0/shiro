@@ -120,6 +120,7 @@ jobs:
       - name: Publish synthetic user prompts, aggregate memory counters, replay and audio
         if: always()
         run: |
+          if (-not (Test-Path staging/phone -PathType Container)) { return }
           Get-ChildItem -Path staging/phone -Directory | ForEach-Object {
             Copy-Item "runs/race-audio/$($_.Name).json" "$($_.FullName)/input.json"
           }

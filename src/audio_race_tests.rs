@@ -524,7 +524,11 @@ fn document_duplex_live() {
     let dest =
         PathBuf::from(std::env::var_os("SHIRO_READ_SPEECH").expect("test output path required"));
     fs::create_dir_all(&dest).unwrap();
-    let file = dest.join("Сводка.txt");
+    // Local file access intentionally rejects a relative directory on Windows.
+    let file = std::env::current_dir()
+        .unwrap()
+        .join(&dest)
+        .join("Сводка.txt");
     fs::write(&file,"Проект «Сокол». Бюджет 84 300 рублей. Потрачено 52 410 рублей. Проект «Сокол 2». Бюджет 84 390 рублей.\nОбед в 13:30.\n").unwrap();
     let dir = std::env::var_os("SHIRO_READ_MIC")
         .map(PathBuf::from)
