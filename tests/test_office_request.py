@@ -326,3 +326,162 @@ def test_explicit_scope(weights, phrase, fields, view, mail, note):
 def test_ambiguous_explicit_scope(weights, instruction):
     with pytest.raises(Clarify):
         plan(instruction, SEED, weights)
+
+
+@pytest.mark.parametrize(
+    "instruction",
+    [
+        "сверь объем и покажи осчет составь ответ если объем ниже семисот восьмидесяти",
+        "проверь количество заказов покажи т чет составь справку",
+        "с вельсуму и заказы сделай справку без черновика",
+        "напиши письмо на английском пересчитай сумму",
+        "сверь объем открой фотографию",
+        "пересчитай заявки затем покажи расписание",
+        "сравни выручку и заказы напиши приглашение",
+    ],
+)
+def test_unknown_office_object_blocks_entire_request(instruction):
+    from shira.office_unbound import QUESTION
+
+    bridge = DeskLink(ROOT / "models", lambda _: None)
+    request = {
+        "cmd": "deskwork",
+        "op": "office_plan",
+        "seq": 1,
+        "seed": SEED,
+        "text": "учебная почта " + instruction,
+    }
+    rejected = bridge.request(request)
+    # Явно неподдерживаемую фотографию отсеивает более ранний
+    # фильтр. У обоих отказов одинаковая семантика для клиента.
+    from shira.office_request import UNSUPPORTED
+
+    expected = UNSUPPORTED if "фотографию" in instruction else QUESTION
+    assert rejected == {"event": "deskwork", "seq": 1, "error": expected}
+    assert bridge.work is None
+    assert len(QUESTION) < 240
+    allowed = bridge.request(
+        request | {"text": "учебная почта проверь сумму", "seq": 2}
+    )
+    assert allowed["error"] is None and allowed["office_plan"]["fields"] == 4
+    assert allowed["seq"] == 2 and bridge.work is None
+
+
+def test_missing_or_modified_completeness_weights(tmp_path):
+    from shira.office_request import GUARD
+
+    (tmp_path / MODEL).write_bytes((ROOT / "models" / MODEL).read_bytes())
+    with pytest.raises(FileNotFoundError):
+        load(tmp_path)
+    original = (ROOT / "models" / GUARD).read_bytes()
+    for data in [original[:-1], bytes(65537), original + b"bad"]:
+        (tmp_path / GUARD).write_bytes(data)
+        with pytest.raises(ValueError, match="веса"):
+            load(tmp_path)
+
+
+def test_guard_disallows_nonfinite_probability(weights):
+    import numpy as np
+
+    from shira.office_unbound import QUESTION
+
+    corrupt = {
+        **weights,
+        "guard": {**weights["guard"], "offset": np.array([np.nan], np.float32)},
+    }
+    with pytest.raises(Clarify, match=QUESTION.split(".")[0]):
+        plan("учебная почта свесь заявки", SEED, corrupt)
+
+
+def test_guard_matches_training_export(weights):
+    import json
+
+    import numpy as np
+
+    from shira.office_request import GUARD_HASH
+    from shira.office_unbound import MINIMUM, classes, probability
+
+    report = json.loads((ROOT / "reports/office-unbound-train.json").read_bytes())
+    assert report["weights_sha256"] == GUARD_HASH
+    assert report["validation"]["chosen"]["threshold"] == MINIMUM
+    assert report["parameters"] == sum(m.size for m in weights["guard"].values())
+    samples = json.loads((ROOT / "reports/office-unbound.json").read_bytes())
+    count = 0
+    for split in ("check", "blind"):
+        for trial in samples[split]["details"]:
+            score = trial["heard_decision"]["probability"]
+            if score is not None:
+                assert np.isclose(
+                    probability(classes(trial["heard"]), weights["guard"]),
+                    score,
+                    atol=1e-5,
+                    rtol=0,
+                )
+                count += 1
+    assert count > 50
+
+
+def test_whole_field_expansion_is_used_before_completeness_veto(weights):
+    query = (
+        "учебная почта праверь все показатели и покажи обзор создай справку и черновик"
+    )
+    result = plan(query, SEED, weights)
+    assert result["fields"] == 7 and all(
+        result[k] for k in ("inspect", "mail", "document")
+    )
+
+
+def test_clarification_fixture_must_require_a_question():
+    from bench.office_request_stream import source
+    from shira.office_unbound import QUESTION
+
+    records = [source(i) for i in range(5)]
+    assert len({f["sha256"] for f in records}) == 5
+    assert records[-1]["expected"] is None
+    assert records[-1]["question"] == QUESTION
+    assert records[0]["expected"]["mail"] is True
+    with pytest.raises(ValueError):
+        source(5)
+
+
+def test_audit_clarification_defends_against_false_success():
+    from bench.office_request_stream import audit, source
+
+    reference = source(4)
+    events = [
+        {"event": "voicing", "ms": 400, "id": 2},
+        {"event": "partial", "ms": 858, "id": 2, "text": "учебная почта"},
+        {"event": "heard", "ms": 4700, "id": 2, "text": reference["transcript"]},
+    ]
+    proof = {
+        "sha256": reference["sha256"],
+        "pcm_samples": round(reference["seconds"] * 16000),
+        "block_size": 512,
+        "prefix_blocks": 8,
+        "suffix_blocks": 36,
+        "startup_ms": 3200,
+        "stream_start_ms": 3430,
+        "p95_delivery_skew_ms": 0,
+        "max_delivery_skew_ms": 3,
+        "sent_ms": 5450,
+        "partials": 1,
+        "events": events,
+        "sound_events": 0,
+        "last_heard_ms": 4700,
+        "proposal_ms": 4800,
+        "goal_matches": True,
+        "proposal": None,
+        "no_device": True,
+        "question": reference["question"],
+    }
+    out = audit(proof, 4)
+    assert out["goal"] is None and out["text"] == reference["transcript"]
+    for change in (
+        {"proposal": source(0)["expected"]},
+        {"question": None},
+        {"no_device": False},
+        {"goal_matches": False},
+        {"sha256": "0" * 64},
+    ):
+        with pytest.raises(ValueError):
+            audit(proof | change, 4)

@@ -209,14 +209,46 @@ struct Dictation {
     count: u8,
 }
 
-fn continuation(key: &str) -> bool {
+fn direct_followup(key: &str) -> bool {
     let first = key.split_whitespace().next().unwrap_or("");
-    if key.split_whitespace().any(|word| {
+    matches!(
+        first,
+        "покажи"
+            | "составь"
+            | "подготовь"
+            | "создай"
+            | "добавь"
+            | "исключи"
+            | "пересчитай"
+            | "сверь"
+            | "проверь"
+            | "напиши"
+            | "пропусти"
+            | "убери"
+            | "никаких"
+            | "никакой"
+            | "никакого"
+            | "открой"
+            | "сделай"
+            | "сохрани"
+            | "посчитай"
+            | "затем"
+            | "потом"
+    ) && !is_question(key)
+}
+
+fn is_question(key: &str) -> bool {
+    key.split_whitespace().any(|word| {
         matches!(
             word,
             "когда" | "почему" | "сколько" | "как" | "зачем" | "что" | "где"
         )
-    }) {
+    })
+}
+
+fn continuation(key: &str) -> bool {
+    let first = key.split_whitespace().next().unwrap_or("");
+    if is_question(key) {
         return false;
     }
     if matches!(
@@ -227,57 +259,76 @@ fn continuation(key: &str) -> bool {
         // разбор. Старый план нельзя подтвердить в обход отказа.
         return true;
     }
-    let command = matches!(
-        first,
-        "не" | "ни"
-            | "без"
-            | "бес"
-            | "но"
-            | "плюс"
-            | "потом"
-            | "затем"
-            | "и"
-            | "если"
-            | "также"
-            | "только"
-            | "еще"
-            | "нужен"
-            | "нужна"
-            | "нужны"
-            | "учти"
-            | "пересчитай"
-            | "сверь"
-            | "проверь"
-            | "покажи"
-            | "открой"
-            | "посчитай"
-            | "сделай"
-            | "составь"
-            | "напиши"
-            | "подготовь"
-            | "сохрани"
-            | "создай"
-            | "добавь"
-            | "исключи"
-            | "непиши"
-            | "неделай"
-            | "несохраняй"
-            | "неготовь"
-            | "несоздавай"
-            | "неоткрывай"
-    );
+    let omitted = key.split_whitespace().last().is_some_and(|tail| {
+        matches!(
+            tail.trim_end_matches(['.', '!', ',']),
+            "пропусти"
+                | "пропустите"
+                | "исключи"
+                | "исключите"
+                | "убери"
+                | "уберите"
+        )
+    });
+    let tail_negative = key.split_whitespace().skip(1).any(|word| word == "не")
+        && matches!(
+            first,
+            "ответ"
+                | "черновик"
+                | "записку"
+                | "записка"
+                | "справку"
+                | "справка"
+                | "отчет"
+                | "сводку"
+                | "сводка"
+                | "заказы"
+                | "объем"
+                | "сумму"
+        );
+    let command = omitted
+        || tail_negative
+        || direct_followup(key)
+        || matches!(
+            first,
+            "не" | "ни"
+                | "без"
+                | "бес"
+                | "но"
+                | "плюс"
+                | "и"
+                | "если"
+                | "также"
+                | "только"
+                | "еще"
+                | "нужен"
+                | "нужна"
+                | "нужны"
+                | "учти"
+                | "непиши"
+                | "неделай"
+                | "несохраняй"
+                | "неготовь"
+                | "несоздавай"
+                | "неоткрывай"
+        );
     command
         && key.split_whitespace().any(|word| {
             [
                 "сумм",
                 "объем",
                 "заказ",
-                "заяв",
+                "заявк",
+                "заявок",
                 "ответ",
                 "чернов",
                 "записк",
                 "справк",
                 "сводк",
+                "сводок",
+                "записок",
+                "справок",
+                "обзор",
                 "отчет",
                 "показател",
                 "выручк",
@@ -322,10 +373,11 @@ impl crate::App {
             self.work.notice = "Остановлено. Новых действий не будет.".into();
             return true;
         }
-        if spoken && continuation(key) && self.work.extend_dictation(self.state.closed_turn, text) {
+        let adjacent = spoken && continuation(key);
+        if adjacent && self.work.extend_dictation(self.state.closed_turn, text) {
             return true;
         }
-        if spoken && continuation(key) {
+        if adjacent {
             if let Some(VoiceWindow {
                 id,
                 start,
@@ -348,6 +400,22 @@ impl crate::App {
                     return true;
                 }
             }
+        }
+        // Если в соседнем фрагменте была ещё команда без знакомого
+        // объекта, она может относиться к обычному чату. Не добавляем
+        // её молча и не разрешаем запуск неполной предыдущей версии.
+        if spoken
+            && direct_followup(key)
+            && self
+                .work
+                .outline
+                .dictation
+                .as_ref()
+                .is_some_and(|d| d.next.is_some_and(|(id, _)| id == self.state.closed_turn))
+        {
+            self.work.finish_dictation();
+            self.work.notice = "Уточни вторую часть задания. Проверь текст перед повторным разбором. Выполнение не начато.".into();
+            return true;
         }
         // Посторонний запрос не меняет существующее предложение.
         self.work.outline.dictation = None;
@@ -604,6 +672,7 @@ impl Deskwork {
                 let busy=self.pending.is_some()||self.outline.scheduled;
                 if ui.add_enabled(!busy,egui::TextEdit::multiline(&mut self.outline.input).desired_rows(4).desired_width(f32::INFINITY).char_limit(480).hint_text(EXAMPLE)).changed(){
                     self.finish_dictation();
+                    self.notice.clear();
                 }
                 ui.horizontal_wrapped(|ui|{
                     if ui.add_enabled_ui(!busy&&free&&!self.outline.input.trim().is_empty(),|ui|primary(ui,"Показать план")).inner {
@@ -612,10 +681,12 @@ impl Deskwork {
                     if ui.add_enabled_ui(!busy,|ui|key(ui,"Подставить пример",false)).inner {
                         self.outline.input=EXAMPLE.to_owned();
                         self.finish_dictation();
+                        self.notice.clear();
                     }
                     if ui.add_enabled_ui(!busy,|ui|key(ui,"Очистить",false)).inner {
                         self.outline.input.clear();
                         self.finish_dictation();
+                        self.notice.clear();
                     }
                 });
                 if busy {ui.label(text("Жду локальный разбор задания…",14.,MINT));}

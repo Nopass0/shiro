@@ -6,14 +6,15 @@ import json
 import time
 from collections import Counter
 from pathlib import Path
+from unittest.mock import patch
 
 import numpy as np
 
 from bench.office_omission_eval import cases as permutation
 from bench.office_request_eval import cases as broad
 from bench.office_spoken_eval import metric, prediction, requests
-from bench.office_unbound import classes, predicate, probability
 from shira import office_request as parser
+from shira.office_unbound import classes, predicate, probability
 
 MODES = ("without", "rule", "net", "either")
 
@@ -56,7 +57,13 @@ def legacy(net, threshold):
     return stats
 
 
+@patch("shira.office_unbound.complete", new=lambda _text, _weights: None)
 def evaluate(split, source, net, threshold):
+    """Сравнить варианты на выходе разметчика до подключения фильтра.
+
+    Замена действует только внутри обработки размеченного JSONL без клиента.
+    Новую проверку в рабочем приложении измеряет bench.office_followthrough.
+    """
     rows = [json.loads(s) for s in source.read_text(encoding="utf8").splitlines()]
     planner = parser.load("models")
     keys = requests(split)

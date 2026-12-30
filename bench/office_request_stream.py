@@ -7,14 +7,28 @@ import struct
 from pathlib import Path
 
 from bench.office_mail_verify import check
-from shira.office_request import load, plan
+from shira.office_request import Clarify, load, plan
+from shira.office_unbound import QUESTION
 
 
 def source(index):
     from bench.office_request_audio import SAMPLES, SEED
 
-    record = json.loads(Path("reports/office-request-cl15.json").read_bytes())
-    ref = record["samples"][index]
+    if index == 4:
+        record = ref = json.loads(Path("reports/office-clarify-cl15.json").read_bytes())
+        text = "Учебная почта. Пересчитай заявки, затем покажи расписание."
+        seed = 646261
+        check(
+            ref["expected"] is None
+            and ref["question"] == QUESTION
+            and ref["mode"] == "focused",
+            "Пример должен запросить уточнение",
+        )
+    else:
+        check(0 <= index < 4, "Неизвестный учебный сигнал")
+        record = json.loads(Path("reports/office-request-cl15.json").read_bytes())
+        ref = record["samples"][index]
+        text, seed = SAMPLES[index], SEED + index
     name = f"task-{index + 1:02}.wav"
     path = Path("bench/fixtures/office") / name
     check(
@@ -43,8 +57,9 @@ def source(index):
         and not len(raw) % 2
         and ref["wav"] == name
         and hashlib.sha256(raw).hexdigest() == ref["sha256"]
-        and ref["text"] == SAMPLES[index]
-        and ref["seed"] == SEED + index
+        and ref["text"] == text
+        and ref["seed"] == seed
+        and (index != 4 or ref["sha256_pcm"] == hashlib.sha256(raw[44:]).hexdigest())
         and record["identity"]
         == "44069a7bec1383d13f0e3549b41d104f5b9a0f48f3d1a4f0a5e70b922e5196a5",
         "Посторонние данные или другая версия акустической модели",
@@ -114,8 +129,22 @@ def audit(packet, index):
         "Оборванная фраза",
     )
     text = " ".join(t["text"] for t in turns)
-    proposal = plan(text, 419956091, load("models"))
-    proposal.pop("score", None)
+    try:
+        proposal = plan(text, 419956091, load("models"))
+    except Clarify as message:
+        check(
+            index == 4
+            and str(message) == QUESTION
+            and packet.get("question") == QUESTION,
+            "Уточнение должно относиться к потере цели",
+        )
+        proposal = None
+    else:
+        check(
+            index != 4 and packet.get("question") is None,
+            "Ожидалось уточнение, а получен план",
+        )
+        proposal.pop("score", None)
     check(
         packet["goal_matches"] and proposal == ref["expected"] == packet["proposal"],
         "Ожидались другие поля или условие",
@@ -163,10 +192,96 @@ def inspect(folder):
     }
 
 
+def clarify(folder):
+    packets = [
+        json.loads((folder / path).read_bytes())
+        for path in ("blocked.json", "repeated.json")
+    ]
+    reports = [audit(p, i) for p, i in zip(packets, (4, 0), strict=True)]
+    report = json.loads((folder / "route.json").read_bytes())
+    check([report["width"], report["height"]] == [892, 832], "Размер учебного окна")
+    events = report["events"]
+    check(
+        [e["kind"] for e in events]
+        == ["frame", "blocked", "driver", "frame", "frame", "awaiting"],
+        "Ожидалось одно подтверждение очистки между двумя диктовками",
+    )
+    check(
+        [e["ms"] for e in events] == sorted(e["ms"] for e in events), "Порядок событий"
+    )
+    check(
+        events[1]["detail"] == {"plan": False, "button": False, "running": False}
+        and events[5]["detail"]
+        == {"plan": True, "button": True, "running": False, "confirmed": False},
+        "Нарушена последовательность уточнения",
+    )
+    click = events[2]["detail"]
+    check(
+        click["label"] == "Очистить" and 0 < click["x"] < 892 and 0 < click["y"] < 832,
+        "Разрешена только локальная очистка текста",
+    )
+    first, second = packets
+    check(
+        first["worker_reused"] is False
+        and second["worker_reused"] is True
+        and second["events"][0]["id"] > first["events"][-1]["id"]
+        and first["stream_start_ms"] + first["proposal_ms"] <= events[0]["ms"]
+        and events[3]["ms"] <= second["stream_start_ms"]
+        and second["stream_start_ms"] + second["proposal_ms"] <= events[4]["ms"],
+        "План получен до повторной диктовки",
+    )
+    frames = {}
+    for n, stage in ((0, "clarify"), (3, "cleared"), (4, "proposal")):
+        name = f"{n:02}-{stage}.png"
+        frame = folder / name
+        check(
+            events[n]["detail"]["file"] == name
+            and frame.stat().st_size < 3 << 20
+            and not frame.is_symlink(),
+            "Нет кадра программы",
+        )
+        data = frame.read_bytes()
+        check(
+            data.startswith(b"\x89PNG\r\n\x1a\n")
+            and struct.unpack(">II", data[16:24]) == (892, 832),
+            "Неверный размер кадра",
+        )
+        frames[name] = hashlib.sha256(data).hexdigest()
+    check(len(set(frames.values())) == 3, "Окно не изменилось")
+    expected = set(frames) | {
+        "blocked.json",
+        "repeated.json",
+        "route.json",
+        "verified.json",
+    }
+    check(
+        all(
+            x.name in expected and not x.is_symlink() and x.is_file()
+            for x in folder.iterdir()
+        ),
+        "Неожиданные выходные файлы",
+    )
+    return {
+        "transport": report["transport"],
+        "cases": reports,
+        "frames": frames,
+        "driver": click,
+        "started": False,
+        "confirmed": False,
+        "question": QUESTION,
+    }
+
+
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("folder", type=Path)
-    p.add_argument(
+    mode = p.add_mutually_exclusive_group()
+    mode.add_argument(
+        "--clarify",
+        action="store_true",
+        help="Проверить отказ и повтор в одном процессе",
+    )
+    mode.add_argument(
         "--route", action="store_true", help="Проверить полную сцену до файлов"
     )
     args = p.parse_args()
@@ -177,6 +292,8 @@ if __name__ == "__main__":
         check(
             report["mode"] == "stream" and "audio" in report, "Требуется настоящий PCM"
         )
+    elif args.clarify:
+        report = clarify(args.folder)
     else:
         report = inspect(args.folder)
     with (args.folder / "verified.json").open("x", encoding="utf8") as stream:

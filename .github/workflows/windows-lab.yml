@@ -287,7 +287,7 @@ jobs:
           path: staging/office-match/**
           if-no-files-found: error
           retention-days: 3
-      - name: Fetch only checksum-pinned input graphs for four synthetic Shiro requests
+      - name: Fetch only checksum-pinned input graphs for five synthetic Shiro requests
         if: success() || failure()
         id: office_audio_setup
         run: |
@@ -295,7 +295,7 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw 'Audio download dependency missing' }
           & .\.venv\Scripts\python.exe -B -m scripts.get_audio
           if ($LASTEXITCODE -ne 0) { throw 'Input model verification failed' }
-          & .\.venv\Scripts\python.exe -B -c "from bench.office_request_stream import source; [source(i) for i in range(4)]"
+          & .\.venv\Scripts\python.exe -B -c "from bench.office_request_stream import source; [source(i) for i in range(5)]"
       - name: Stream four cl15 fixtures through the Rust audio bridge without opening a microphone
         if: (success() || failure()) && steps.office_audio_setup.outcome == 'success'
         env:
@@ -305,6 +305,16 @@ jobs:
           cargo test --quiet --locked --bin shiro office_streamed_audio -- --ignored --test-threads=1 --nocapture
           if ($LASTEXITCODE -ne 0) { throw 'Unconfirmed audio plans failed' }
           & .\.venv\Scripts\python.exe -B -m bench.office_request_stream staging/voice-to-office
+      - name: Confirm an incomplete cl15 command stays blocked until a fresh spoken request
+        if: (success() || failure()) && steps.office_audio_setup.outcome == 'success'
+        env:
+          SHIRO_OFFICE_VOICE: '1'
+          SHIRO_OFFICE_CLARIFY: '1'
+          SHIRO_LAB_PLAYBACK: '1'
+        run: |
+          cargo test --quiet --locked --bin shiro office_streamed_clarification -- --ignored --test-threads=1 --nocapture
+          if ($LASTEXITCODE -ne 0) { throw 'Blocked or corrected request did not match the plan controls' }
+          & .\.venv\Scripts\python.exe -B -m bench.office_request_stream staging/office-clarification --clarify
       - name: Authorize one acoustic plan and verify its Edge clicks and generated local files
         if: (success() || failure()) && steps.office_audio_setup.outcome == 'success'
         env:
@@ -323,6 +333,7 @@ jobs:
           path: |
             staging/voice-to-office/**
             staging/office-spoken/**
+            staging/office-clarification/**
           if-no-files-found: error
           retention-days: 3
   pilot:

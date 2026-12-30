@@ -382,3 +382,75 @@ fn reordered_heard_can_only_join_an_addressed_pair_before_any_execution() {
         assert!(matches!(app.page, Page::Deskwork));
     }
 }
+
+#[test]
+fn omitted_objects_force_reparse_and_supersede_old_answer() {
+    for extra in [
+        "никаких черновиков",
+        "никакой справки",
+        "никаких записок и сводок",
+        "объем и сумму пропусти",
+        "заявки и объем исключите",
+        "сводку не открывай",
+        "ответ не нужен",
+    ] {
+        let (_ctx, mut app) = fixture(Page::Deskwork);
+        let start = "учебная почта проверь заказы";
+        say(&mut app, 1, start);
+        app.work.tick(true).unwrap();
+        app.work.receive(&answer(1));
+        say(&mut app, 2, extra);
+        assert!(app.work.proposed().is_none(), "{extra}");
+        let msg = app.work.tick(true).expect("Повторный разбор");
+        assert_eq!(msg["text"], format!("{start} {extra}"));
+        app.work.receive(&answer(1));
+        assert!(app.work.proposed().is_none() && app.work.pending.is_some());
+        let question =
+            "Не удалось разобрать все части задания. Что нужно проверить или подготовить?";
+        app.work
+            .receive(&json!({"event":"deskwork","seq":2,"error":question}));
+        assert_eq!(app.work.notice, question);
+        assert!(!app.work.in_progress() && app.work.proposed().is_none());
+        assert!(app.work.tick(true).is_none());
+    }
+}
+
+#[test]
+fn unclear_followup_within_dictation_invalidates_pending_or_arrived_plan() {
+    for accepted in [false, true] {
+        for extra in [
+            "покажи осчет",
+            "напиши заявление",
+            "открой картинку",
+            "затем свит слово",
+        ] {
+            let (_ctx, mut app) = fixture(Page::Deskwork);
+            let start = "учебная почта проверь сумму";
+            say(&mut app, 1, start);
+            app.work.tick(true).unwrap();
+            if accepted {
+                app.work.receive(&answer(1));
+            }
+            say(&mut app, 2, extra);
+            assert!(app.work.notice.contains("Уточни"), "{extra}");
+            app.work.receive(&answer(1));
+            assert_eq!(app.work.outline.input, start);
+            assert!(app.work.proposed().is_none());
+            assert!(app.work.tick(true).is_none() && !app.work.in_progress());
+            assert!(app.work.pending.is_none());
+        }
+    }
+}
+
+#[test]
+fn ordinary_question_is_not_an_office_command() {
+    for text in [
+        "покажи как это сделать",
+        "покажи сколько сейчас времени",
+        "как подготовить записку",
+        "почему заказы пропусти",
+    ] {
+        assert!(!continuation(text));
+        assert!(!direct_followup(text));
+    }
+}

@@ -10,7 +10,8 @@ import numpy as np
 import torch
 from torch import nn
 
-from bench.office_unbound import (
+from shira.office_request import _words, normal
+from shira.office_unbound import (
     N_CLASSES,
     UNKNOWN,
     WINDOW,
@@ -20,7 +21,6 @@ from bench.office_unbound import (
     probability,
     windows,
 )
-from shira.office_request import _words, normal
 from shira.optim import ShiraStep
 
 SEED = 4293801

@@ -1,14 +1,13 @@
-"""Эксперимент. Можно лишь отклонить план с неизвестным объектом действия.
+"""Проверка, не потерялась ли часть поручения при разборе.
 
-Не читает экран, не подключается к клиенту и не создаёт действия.
-Кандидат-предикат и сеть получают один и тот же поток классов слов.
+Может только вернуть запрос уточнения. Не добавляет и не меняет цели.
 """
 
 import re
 
 import numpy as np
 
-from shira import office_request as p
+from . import office_request as p
 
 # Только общий словарь категорий. Неизвестные имена и глаголы не входят
 # в списки исключений, и конкретные искажения слов ASR не исправляются.
@@ -17,6 +16,11 @@ PADDING, KNOWN, FIELD, PREDICATE, NEGATIVE, BREAK, AND, AUX, MODIFIER, UNKNOWN =
 )
 WINDOW = 3
 N_CLASSES = UNKNOWN + 1
+QUESTION = (
+    "Не удалось разобрать все части задания. Что нужно проверить или подготовить? "
+    "Укажи показатели и нужные документы. Ничего не запущено."
+)
+MINIMUM = 0.2
 AUXILIARY = frozenset(
     [
         "учебная",
@@ -153,3 +157,24 @@ def probability(tokens, net):
     )
     logit = (hidden @ net["output"] + net["offset"]).max()
     return float(1 / (1 + np.exp(-logit)))
+
+
+def complete(text, net):
+    """Проверка проводится на тех же фразах, которые получает разметчик.
+
+    К этому моменту из команды уже выделено условие и раскрыты «все поля».
+    Не угадываем пункт между двумя соединительными словами, в том числе
+    потерянное в слитной речи название одного из показателей.
+    """
+    tokens = [category(w) for w in p._words(text)]
+    if UNKNOWN not in tokens:
+        return
+    if (
+        not predicate(tokens)
+        or any(
+            left == AND and mid == UNKNOWN and right == AND
+            for left, mid, right in zip(tokens, tokens[1:], tokens[2:])
+        )
+        or not probability(tokens, net) < MINIMUM
+    ):
+        raise p.Clarify(QUESTION)

@@ -17,6 +17,8 @@ PROJECTS = ("Сирень", "Каскад", "Факел", "Ирис", "Ладо�
 SENDERS = ("Отдел снабжения", "Группа контроля", "Служба выездов", "Учёт поставок")
 MODEL = "office_request.npz"
 DIGEST = "47c788c6ed0ef6f317aa80ac980ddd8b694e4cb424e034cfe765f05afe0ac960"
+GUARD = "office_unbound.npz"
+GUARD_HASH = "56b61f3ae99ba9c44b9516aa5a73d8649b9299a0c5dfa7a8a5331fd7d590fe9e"
 
 # Категории слов общие для всех шести целей. Действие и отрицание
 # определяются в контексте, порядок полей и глаголов свободный.
@@ -102,15 +104,21 @@ def predict(tokens, values):
     return prob / prob.sum(axis=1, keepdims=True)
 
 
-def load(folder):
-    with (Path(folder) / MODEL).open("rb") as f:
+def _weights(folder, name, digest):
+    with (Path(folder) / name).open("rb") as f:
         raw = f.read(65537)
-    if len(raw) > 65536 or hashlib.sha256(raw).hexdigest() != DIGEST:
+    if len(raw) > 65536 or hashlib.sha256(raw).hexdigest() != digest:
         raise ValueError("Проверь веса разбора задания")
     import io
 
     with np.load(io.BytesIO(raw), allow_pickle=False) as f:
         return dict(f.items())
+
+
+def load(folder):
+    weights = _weights(folder, MODEL, DIGEST)
+    weights["guard"] = _weights(folder, GUARD, GUARD_HASH)
+    return weights
 
 
 RELATIONS = {
@@ -486,6 +494,8 @@ def classify_goals(q, weights):
 
 
 def plan(text, seed, weights):
+    from .office_unbound import complete
+
     if (
         not isinstance(text, str)
         or len(text) > 480
@@ -516,6 +526,7 @@ def plan(text, seed, weights):
         "заказы и объем и сумму",
         q,
     )
+    complete(q, weights["guard"])
     fields, show, mail, doc, confidence = classify_goals(q, weights)
     if rule and (not mail or not rule["field"] & fields):
         raise Clarify(CONDITION)

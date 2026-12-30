@@ -1,0 +1,68 @@
+{
+  "transport": "egui CPU",
+  "cases": [
+    {
+      "wav": "task-05.wav",
+      "sha256": "bd7c05fce2b5f1682caa6f0f3e6efb11faf10a17db01652aab3d4c147cc038d7",
+      "text": "учебная почта пересчитай заявки затем покажи расписание",
+      "voiced_segments": 1,
+      "partials": 13,
+      "pcm_duration_ms": 4043,
+      "startup_ms": 5791,
+      "sent_ms": 5440,
+      "skew_p95_ms": 16,
+      "skew_max_ms": 27,
+      "events_sound": 12,
+      "last_heard_ms": 4889,
+      "plan_ms": 5093,
+      "after_last_heard_ms": 204,
+      "after_pcm_ms": 794,
+      "goal": null
+    },
+    {
+      "wav": "task-01.wav",
+      "sha256": "d8a1f86a2995bccfeb8200e5d903f13c95168e871f78cabaa3917bd9abc73066",
+      "text": "учебная почта проверь сумму по районам подготовь записку и черновик если сумма больше семисот тысяч",
+      "voiced_segments": 1,
+      "partials": 22,
+      "pcm_duration_ms": 6997,
+      "startup_ms": 0,
+      "sent_ms": 8386,
+      "skew_p95_ms": 7,
+      "skew_max_ms": 108,
+      "events_sound": 23,
+      "last_heard_ms": 7946,
+      "plan_ms": 8014,
+      "after_last_heard_ms": 68,
+      "after_pcm_ms": 761,
+      "goal": {
+        "seed": 419956091,
+        "project": 3,
+        "sender": 2,
+        "group": 0,
+        "fields": 4,
+        "inspect": false,
+        "mail": true,
+        "document": true,
+        "condition": {
+          "field": 4,
+          "relation": "gt",
+          "value": 700000
+        }
+      }
+    }
+  ],
+  "frames": {
+    "00-clarify.png": "0873e93f78b99ad945cffc9a890952c578f9b896a7efaa02a7916fa0ec9b77fb",
+    "03-cleared.png": "f39f996c3c765341e414dfcf650ef792497bfef85d86d5f565ea76f4c6b1400e",
+    "04-proposal.png": "1745aed0b58351ea30397fc9d05c89bea9590fd4f0bdc79bf904c8f864479ed2"
+  },
+  "driver": {
+    "label": "Очистить",
+    "x": 576.0,
+    "y": 310.0
+  },
+  "started": false,
+  "confirmed": false,
+  "question": "Не удалось разобрать все части задания. Что нужно проверить или подготовить? Укажи показатели и нужные документы. Ничего не запущено."
+}

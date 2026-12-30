@@ -16,7 +16,11 @@ const SEED: u32 = 419956091;
 fn sample(index: usize) -> (Vec<i16>, Value) {
     let records: Value =
         serde_json::from_str(include_str!("../../../../reports/office-request-cl15.json")).unwrap();
-    let target = records["samples"][index].clone();
+    let target = if index == 4 {
+        serde_json::from_str(include_str!("../../../../reports/office-clarify-cl15.json")).unwrap()
+    } else {
+        records["samples"][index].clone()
+    };
     let dir = std::env::current_dir()
         .unwrap()
         .join("bench/fixtures/office");
@@ -63,6 +67,7 @@ struct Stream {
     last_heard: u64,
     starts: usize,
     last_settled: Option<u64>,
+    allow_question: bool,
 }
 
 impl Stream {
@@ -109,7 +114,11 @@ impl Stream {
             lab.app.state.warning
         );
         assert!(lab.app.work.edge.lab_observation().2.is_none() && !lab.app.work.edge.active());
-        if lab.app.work.proposed().is_some() {
+        let proposed = lab.app.work.proposed().is_some();
+        if self.allow_question {
+            assert!(!proposed, "До уточнения появился исполняемый план");
+        }
+        if proposed || (self.allow_question && !lab.app.work.notice.is_empty()) {
             if self.last_settled.is_none() {
                 self.last_settled = Some(self.time.elapsed().as_millis() as u64);
             }
@@ -132,20 +141,31 @@ impl Stream {
 }
 
 pub(super) fn run(lab: &mut Lab, index: usize) -> String {
+    let (text, _worker) = listen(lab, index, None, "voice.json");
+    text
+}
+
+fn listen(lab: &mut Lab, index: usize, ready: Option<Worker>, filename: &str) -> (String, Worker) {
     assert_eq!(std::env::var("SHIRO_LAB_PLAYBACK").as_deref(), Ok("1"));
     assert!(lab.app.engine.is_none() && lab.app.worker.is_some());
     let (samples, target) = sample(index);
     let startup = Instant::now();
-    let worker = Worker::open(&lab.app.root, true, None, lab.ctx.clone()).unwrap();
-    assert!(worker.send(json!({"cmd":"setup","generation":GEN})));
-    loop {
-        assert!(startup.elapsed() < Duration::from_secs(80));
-        let packet = worker.rx.recv_timeout(Duration::from_secs(80)).unwrap();
-        check(&packet);
-        if packet["event"] == "ready" && packet["generation"] == GEN {
-            break;
+    let reused = ready.is_some();
+    let worker = if let Some(worker) = ready {
+        worker
+    } else {
+        let worker = Worker::open(&lab.app.root, true, None, lab.ctx.clone()).unwrap();
+        assert!(worker.send(json!({"cmd":"setup","generation":GEN})));
+        loop {
+            assert!(startup.elapsed() < Duration::from_secs(80));
+            let packet = worker.rx.recv_timeout(Duration::from_secs(80)).unwrap();
+            check(&packet);
+            if packet["event"] == "ready" && packet["generation"] == GEN {
+                break;
+            }
         }
-    }
+        worker
+    };
     let startup_ms = startup.elapsed().as_millis();
     lab.app.state.mic = true;
     lab.app.sound.generation.store(GEN, Ordering::Release);
@@ -159,6 +179,7 @@ pub(super) fn run(lab: &mut Lab, index: usize) -> String {
         starts: 0,
         last_heard: 0,
         last_settled: None,
+        allow_question: index == 4,
     };
     // Как у callback реального устройства, выдача блоков не должна
     // зависеть от перерисовки окна или ожидания ответа планировщика.
@@ -205,20 +226,26 @@ pub(super) fn run(lab: &mut Lab, index: usize) -> String {
     if let Some(obj) = observed.as_object_mut() {
         obj.remove("score");
     }
+    let question = if index == 4 {
+        Some(lab.app.work.notice.clone())
+    } else {
+        None
+    };
     let ok = observed == target["expected"]
+        && (index != 4 || target["question"] == lab.app.work.notice)
         && feeder.starts > 0
         && feeder.starts == feeder.phrases.len();
     delays.sort_unstable();
     let proof = json!({
         "sha256":target["sha256"],"pcm_samples":count,"block_size":PCM_FRAMES,
         "prefix_blocks":BEFORE,"suffix_blocks":AFTER,"startup_ms":startup_ms,
-        "stream_start_ms":stream_start_ms,
+        "stream_start_ms":stream_start_ms,"worker_reused":reused,"question":question,
         "p95_delivery_skew_ms":delays[delays.len()*95/100],"max_delivery_skew_ms":delays.last(),
         "sent_ms":sent,"partials":feeder.partials,"events":feeder.log,"sound_events":feeder.scenes,
         "last_heard_ms":feeder.last_heard,"proposal_ms":feeder.last_settled,
         "goal_matches":ok,"proposal":observed,"no_device":lab.app.engine.is_none(),
     });
-    fs::File::create_new(lab.scene.join("voice.json"))
+    fs::File::create_new(lab.scene.join(filename))
         .unwrap()
         .write_all(&serde_json::to_vec_pretty(&proof).unwrap())
         .unwrap();
@@ -227,7 +254,7 @@ pub(super) fn run(lab: &mut Lab, index: usize) -> String {
         "Получен неполный план. См. журнал голосовой лаборатории."
     );
     assert!(feeder.last_settled.is_some_and(|t| t >= feeder.last_heard));
-    feeder.phrases.join(" ")
+    (feeder.phrases.join(" "), feeder.worker)
 }
 
 #[test]
@@ -253,4 +280,62 @@ fn office_streamed_audio() {
         lab.view("plan");
         assert!(!lab.app.work.in_progress() && !lab.app.work.edge.active());
     }
+}
+
+fn verify_absent(lab: &Lab, label: &str) {
+    assert!(
+        !lab.out
+            .shapes
+            .iter()
+            .any(|s| matches!(&s.shape, egui::epaint::Shape::Text(t) if t.galley.text()==label)),
+        "Лишняя кнопка {label}"
+    );
+}
+
+#[test]
+#[ignore = "Только пять утверждённых WAV, повтор в том же тракте без микрофона"]
+fn office_streamed_clarification() {
+    if std::env::var("SHIRO_OFFICE_CLARIFY").as_deref() != Ok("1") {
+        return;
+    }
+    assert_eq!(std::env::var("SHIRO_LAB_PLAYBACK").as_deref(), Ok("1"));
+    assert_eq!(std::env::var("SHIRO_OFFICE_VOICE").as_deref(), Ok("1"));
+    let scene = staging().join("office-clarification");
+    fs::create_dir(&scene).unwrap();
+    let mut lab = Lab::new(scene);
+    lab.size = [892, 832];
+    lab.app.state.ready = false;
+    lab.app.work.loaded = true;
+    lab.app.worker = Some(Worker::open(&lab.app.root, false, None, lab.ctx.clone()).unwrap());
+    wait(&mut lab, |app| app.state.ready);
+    lab.app.work.edge.lab_seed(SEED);
+    let (_, worker) = listen(&mut lab, 4, None, "blocked.json");
+    let question = lab.app.work.notice.clone();
+    assert!(!question.is_empty());
+    lab.view("clarify");
+    text_rect(&lab.out, &question);
+    text_rect(&lab.out, "Очистить");
+    let launch = "Выполнить в учебной папке";
+    verify_absent(&lab, launch);
+    assert!(lab.app.work.proposed().is_none() && !lab.app.work.in_progress());
+    lab.log(
+        "blocked",
+        json!({"plan":false,"button":false,"running":false}),
+    );
+    lab.click("Очистить");
+    lab.view("cleared");
+    assert!(lab.app.work.notice.is_empty() && lab.app.work.proposed().is_none());
+    verify_absent(&lab, launch);
+    let (_, worker) = listen(&mut lab, 0, Some(worker), "repeated.json");
+    lab.view("proposal");
+    text_rect(&lab.out, launch);
+    text_rect(&lab.out, "Проверь план перед запуском");
+    assert!(lab.app.work.proposed().is_some() && lab.app.work.notice.is_empty());
+    assert!(!lab.app.work.in_progress() && !lab.app.work.edge.active());
+    assert!(lab.app.work.edge.lab_observation().2.is_none());
+    lab.log(
+        "awaiting",
+        json!({"plan":true,"button":true,"running":false,"confirmed":false}),
+    );
+    drop(worker);
 }
