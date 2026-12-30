@@ -12,7 +12,7 @@ use std::cell::RefCell;
 use std::io;
 use std::ptr::null;
 use std::time::{Duration, Instant};
-const TITLE: &str = "Ши́ро  ·  Ворота";
+const TITLE: &str = "Ши́ро  ·  Ворота 2";
 const TICK: Duration = Duration::from_millis(50);
 #[path = "clock.rs"]
 mod clock;
@@ -73,26 +73,34 @@ fn controls() -> Vec<Button> {
         b(
             26,
             680,
-            210,
+            166,
+            44,
+            Command::Motion(Driver::Stride),
+            "Упреждение",
+        ),
+        b(
+            202,
+            680,
+            139,
             44,
             Command::Motion(Driver::Pace),
-            "С учётом частоты",
+            "По частоте",
         ),
         b(
-            246,
+            351,
             680,
-            164,
+            163,
             44,
             Command::Motion(Driver::Gates),
-            "Нейросеть",
+            "Базовая сеть",
         ),
         b(
-            420,
+            524,
             680,
-            230,
+            127,
             44,
             Command::Motion(Driver::Periodic),
-            "Бег по таймеру",
+            "Таймер",
         ),
         b(683, 680, 80, 44, Command::Stream(Rate::Full), "20"),
         b(773, 680, 80, 44, Command::Stream(Rate::Half), "10"),
@@ -319,6 +327,7 @@ impl Window {
             65 => Command::Motion(Driver::Pace),
             66 => Command::Motion(Driver::Gates),
             67 => Command::Motion(Driver::Periodic),
+            68 => Command::Motion(Driver::Stride),
             _ => return,
         };
         self.control(command);
@@ -443,16 +452,16 @@ impl Window {
         let r = &self.trial;
         let p = &mut self.paint;
         p.rect(0, 0, W, H, DARK, 0);
-        p.text(25, 45, 265, 31, true, WHITE, 0, "Ши́ро   /   Ворота");
+        p.text(25, 45, 301, 29, true, WHITE, 0, "Ши́ро  /  Ворота 2");
         p.text(
-            303,
+            337,
             45,
             380,
             18,
             false,
             MUTED,
             0,
-            "3D-практикум  •  Локальная модель",
+            "3D-практикум  •  Локальные сети",
         );
         r.world.draw(&mut self.camera, DIB_W, DIB_H, r.pitch, r.yaw);
         p.image(26, 88, 806, 455, &self.camera, DIB_W as i32, DIB_H as i32);
@@ -596,7 +605,20 @@ impl Window {
             2,
             &format!("Наклон {}°", num(r.action.pitch)),
         );
-        p.text(26, 653, 600, 18, true, MUTED, 0, "УПРАВЛЕНИЕ");
+        p.text(26, 653, 197, 18, true, MUTED, 0, "УПРАВЛЕНИЕ");
+        if r.cfg.mode == Driver::Stride && r.actions > 0 {
+            let tone = if r.refinements > 0 { MINT } else { MUTED };
+            p.text(
+                228,
+                653,
+                423,
+                18,
+                false,
+                tone,
+                2,
+                &format!("Вторая сеть  ·  {} из {} команд", r.refinements, r.actions),
+            );
+        }
         p.text(
             683,
             653,
@@ -615,6 +637,10 @@ impl Window {
             "При 5 кадрах/с все ворота за 8 секунд недостижимы. Сравни, сколько препятствий удастся пройти."
         } else if r.cfg.mode == Driver::Periodic {
             "Таймер ведёт прямо и запрашивает прыжок каждые 12 новых кадров. Модель в этом режиме выключена."
+        } else if r.cfg.mode == Driver::Stride && r.cfg.rate == Rate::Full {
+            "На 20 кадрах/с работает базовая сеть. Выбери 10 или «Переменная», чтобы увидеть работу второй сети."
+        } else if r.cfg.mode == Driver::Stride {
+            "Вторая сеть учитывает паузы между снимками, когда выбирает поворот и момент прыжка."
         } else if r.tick == 0 {
             "Запусти пробу. Ши́ро сама решает, куда повернуть и когда прыгнуть. Проверь ту же карту на 10 кадрах/с."
         } else {
@@ -818,7 +844,7 @@ pub fn run() -> io::Result<()> {
     unsafe {
         SetProcessDPIAware();
         let instance = GetModuleHandleW(null());
-        let class = wide("Shiro.Gates.Course.V1");
+        let class = wide("Shiro.Gates.Course.V2");
         let icon = LoadIconW(instance, 1 as *const u16);
         let spec = Class {
             style: 3,

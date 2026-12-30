@@ -114,9 +114,9 @@ impl Diagnostics {
     }
     fn store(&mut self, r: &Trial) {
         self.rows.push(format!(
-            r#"{{"driver":"{:?}","rate":"{:?}","result":"{:?}","tick":{},"gates":{},"finish_tick":{},"obstacle_hits":{},"jumps":{},"jump_while_turning_and_forward":{},"actions":{},"repeated_frames":{},"actions_on_repeat":{},"disabled_tick":{}}}"#,
+            r#"{{"driver":"{:?}","rate":"{:?}","result":"{:?}","tick":{},"gates":{},"finish_tick":{},"obstacle_hits":{},"jumps":{},"jump_while_turning_and_forward":{},"actions":{},"refined":{},"repeated_frames":{},"actions_on_repeat":{},"disabled_tick":{}}}"#,
             r.cfg.mode,r.cfg.rate,r.status,r.tick,r.world.gate,r.finish,r.world.hits,
-            r.world.leaps,r.triples,r.actions,r.equal,r.equal_actions,r.stop));
+            r.world.leaps,r.triples,r.actions,r.refinements,r.equal,r.equal_actions,r.stop));
         self.prior = None;
     }
     pub(super) fn observe(
@@ -164,7 +164,7 @@ impl Diagnostics {
         match self.phase {
             1 => {
                 require(
-                    r.cfg.mode == Driver::Pace && r.cfg.rate == Rate::Full,
+                    r.cfg.mode == Driver::Stride && r.cfg.rate == Rate::Full && r.refinements == 0,
                     "initial mode",
                 )?;
                 if r.tick == 51 {
@@ -216,13 +216,44 @@ impl Diagnostics {
                     require(r.finish == 156 && r.world.gate == 3, "pace trial")?;
                     self.store(r);
                     self.phase = 4;
-                    send(wnd, WM_KEYDOWN, 49, 0)?;
+                    click(wnd, ui, Command::Motion(Driver::Stride))?;
                     click(wnd, ui, Command::Run)?;
                 }
             }
             4 => {
                 require(
-                    r.cfg.mode == Driver::Pace && r.cfg.rate == Rate::Full,
+                    r.cfg.mode == Driver::Stride && r.cfg.rate == Rate::Mixed,
+                    "second network selection",
+                )?;
+                if r.tick == 36 {
+                    require(
+                        r.refinements == 17
+                            && r.actions == 19
+                            && r.action.keys & (FWD | RUN | JUMP) == FWD | RUN | JUMP
+                            && r.action.yaw.abs() >= 0.75,
+                        "joint corrected motion",
+                    )?;
+                    self.capture(ui, "correction")?;
+                }
+                if ended {
+                    self.capture(ui, "stride")?;
+                    require(
+                        r.finish == 133
+                            && r.world.hits == 0
+                            && r.refinements == 67
+                            && r.refinements < r.actions
+                            && r.actions == 69,
+                        "sparse trajectory",
+                    )?;
+                    self.store(r);
+                    self.phase = 5;
+                    send(wnd, WM_KEYDOWN, 49, 0)?;
+                    click(wnd, ui, Command::Run)?;
+                }
+            }
+            5 => {
+                require(
+                    r.cfg.mode == Driver::Stride && r.cfg.rate == Rate::Full && r.refinements == 0,
                     "rate key",
                 )?;
                 if r.tick == 56 {
@@ -254,7 +285,7 @@ impl Diagnostics {
     }
     fn report(&mut self) -> io::Result<()> {
         require(
-            self.cpu.len() == 463 && self.gap.len() == 459 && !self.net.is_empty(),
+            self.cpu.len() == 596 && self.gap.len() == 591 && !self.net.is_empty(),
             "insufficient samples",
         )?;
         let mut f = File::create_new(self.folder.join("summary.json"))?;

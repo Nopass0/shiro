@@ -9,6 +9,7 @@ const EVENT: u16 = 57;
 pub enum Driver {
     Gates,
     Pace,
+    Stride,
     Periodic,
 }
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -50,7 +51,7 @@ impl Default for Config {
         Self {
             seed: 48332,
             rolling: false,
-            mode: Driver::Pace,
+            mode: Driver::Stride,
             rate: Rate::Full,
             fault: Fault::None,
         }
@@ -60,9 +61,10 @@ impl Default for Config {
 impl Driver {
     pub fn label(self) -> &'static str {
         match self {
-            Self::Gates => "Нейросеть",
-            Self::Pace => "С учётом частоты",
-            Self::Periodic => "Прыжки по таймеру",
+            Self::Gates => "Базовая сеть",
+            Self::Pace => "По частоте",
+            Self::Stride => "Упреждение",
+            Self::Periodic => "Таймер",
         }
     }
 }
@@ -90,6 +92,7 @@ pub struct Trial {
     pub changed: bool,
     pub dropped: bool,
     pub actions: u16,
+    pub refinements: u16,
     pub forward: u16,
     pub jumps: u16,
     pub triples: u16,
@@ -133,6 +136,7 @@ impl Trial {
             changed: true,
             dropped: false,
             actions: 0,
+            refinements: 0,
             forward: 0,
             jumps: 0,
             triples: 0,
@@ -234,8 +238,7 @@ impl Trial {
                 ..Action::default()
             });
         }
-        self.brain
-            .tick(&self.picture, self.tick, self.cfg.mode == Driver::Pace)
+        self.brain.tick(&self.picture, self.tick, self.cfg.mode)
     }
 
     pub fn step(&mut self) {
@@ -289,6 +292,9 @@ impl Trial {
         let moved = action != Action::default();
         if moved {
             self.actions += 1;
+            if self.brain.used_stride {
+                self.refinements += 1;
+            }
             if self.started == 0 {
                 self.started = t;
             }

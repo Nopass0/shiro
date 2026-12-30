@@ -43,6 +43,7 @@ fn full_speed_can_turn_and_jump_while_running() {
 #[test]
 fn same_policy_differs_from_pace_at_mixed_refresh() {
     let cfg = Config {
+        mode: Driver::Pace,
         rate: Rate::Mixed,
         ..Config::default()
     };
@@ -150,19 +151,19 @@ fn frozen_and_manual_cancel_are_sticky() {
 #[test]
 fn malformed_frames_and_invalid_time_have_no_action() {
     let mut b = Brain::new();
-    assert_eq!(b.tick(&[], 1, true), None);
-    assert_eq!(b.tick(&vec![255; FRAME], 1, true), None);
+    assert_eq!(b.tick(&[], 1, Driver::Pace), None);
+    assert_eq!(b.tick(&vec![255; FRAME], 1, Driver::Pace), None);
     let img = Trial::new(Config::default()).picture;
-    let first = b.tick(&img, 1, true).unwrap();
+    let first = b.tick(&img, 1, Driver::Pace).unwrap();
     assert!(first.keys & FWD != 0);
-    assert_eq!(b.tick(&img, 1, true), None);
-    assert_eq!(b.tick(&img, 7, true), None);
+    assert_eq!(b.tick(&img, 1, Driver::Pace), None);
+    assert_eq!(b.tick(&img, 7, Driver::Pace), None);
     b.reset();
-    assert_eq!(b.tick(&img, 1, true), Some(first));
+    assert_eq!(b.tick(&img, 1, Driver::Pace), Some(first));
     for t in 2..=4 {
-        assert_eq!(b.tick(&img, t, true), Some(Action::default()));
+        assert_eq!(b.tick(&img, t, Driver::Pace), Some(Action::default()));
     }
-    assert_eq!(b.tick(&img, 5, true), None);
+    assert_eq!(b.tick(&img, 5, Driver::Pace), None);
 }
 #[test]
 fn timer_control_has_no_yaw_and_honors_freeze() {
@@ -179,4 +180,54 @@ fn timer_control_has_no_yaw_and_honors_freeze() {
     r.step();
     assert_eq!(r.status, Status::Interrupted);
     assert_eq!(r.action, Action::default());
+}
+
+#[test]
+fn second_network_only_handles_recent_sparsity() {
+    let cfg = Config::default();
+    assert_eq!(cfg.mode, Driver::Stride);
+    let full = execute(cfg);
+    assert_eq!(full.refinements, 0);
+    for rate in [Rate::Mixed, Rate::Drop, Rate::Half, Rate::Quarter] {
+        let t = execute(Config { rate, ..cfg });
+        assert!(t.refinements > 0 && t.refinements < t.actions);
+        assert_eq!(t.equal_actions, 0);
+        match rate {
+            Rate::Mixed | Rate::Drop => {
+                assert_eq!((t.finish, t.world.hits, t.actions), (133, 0, 69))
+            }
+            Rate::Half => assert_eq!((t.finish, t.world.hits, t.actions), (136, 0, 68)),
+            Rate::Quarter => assert_eq!((t.finish, t.world.gate, t.actions), (0, 2, 40)),
+            _ => unreachable!(),
+        }
+        let prior = execute(Config {
+            mode: Driver::Pace,
+            rate,
+            ..cfg
+        });
+        assert_eq!(prior.refinements, 0);
+    }
+}
+
+#[test]
+fn missing_frames_during_sparse_drive_cannot_extend_input() {
+    for rate in [Rate::Mixed, Rate::Half, Rate::Quarter] {
+        let mut t = Trial::new(Config {
+            rate,
+            ..Config::default()
+        });
+        for _ in 0..45 {
+            t.step();
+        }
+        assert!(t.refinements > 0);
+        let done = t.refinements;
+        t.freeze();
+        for _ in 0..6 {
+            t.step();
+            assert_eq!(t.action, Action::default());
+            assert_eq!(t.refinements, done);
+        }
+        assert_eq!(t.status, Status::Interrupted);
+        assert!(t.stop <= 49);
+    }
 }

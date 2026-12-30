@@ -15,7 +15,7 @@ on:
         type: boolean
         default: true
       replay:
-        description: Also verify all 2,880 trajectories against the locked Java reference
+        description: Also verify 2,880 baseline and 2,880 Stride trajectories against Java
         type: boolean
         default: true
 
@@ -71,7 +71,7 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw 'Unit tests failed' }
           rustc $cc @flags -Cpanic=abort integrations/course/src/main.rs -o staging/ShiroGates.exe
           if ($LASTEXITCODE -ne 0) { throw 'Application compilation failed' }
-      - name: Run four attempts using the window timer and verify the private canvas
+      - name: Run five attempts using the window timer and verify the private canvas
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
@@ -82,7 +82,7 @@ jobs:
             throw 'Window test did not terminate'
           }
           Add-Type -AssemblyName System.Drawing
-          foreach ($label in 'ready','turn','finish','timeout','pace','stopped') {
+          foreach ($label in 'ready','turn','finish','timeout','pace','correction','stride','stopped') {
             $source = "$root\course-check\$label.bmp"
             if (!(Test-Path -LiteralPath $source -PathType Leaf)) {
               if ($proc.ExitCode -eq 0) { throw "Missing canvas $label" }
@@ -99,11 +99,15 @@ jobs:
             throw "Win32 check returned $($proc.ExitCode)"
           }
           $report = Get-Content -LiteralPath "$root\course-check\summary.json" -Raw | ConvertFrom-Json
-          if ($report.seed -ne 48332 -or $report.trials.Count -ne 4 -or $report.ms.simulation_step.n -ne 463) {
+          if ($report.seed -ne 48332 -or $report.trials.Count -ne 5 -or $report.ms.simulation_step.n -ne 596) {
             throw 'Missing live trajectory checks'
           }
-          if ($report.idle.timer_polls -ne 0 -or $report.active.timer_polls -ne 463 -or $report.scheduler -notmatch '^waitable_') {
+          if ($report.idle.timer_polls -ne 0 -or $report.active.timer_polls -ne 596 -or $report.scheduler -notmatch '^waitable_') {
             throw 'Unexpected periodic activity or missed ticks'
+          }
+          $corrected = $report.trials[3]
+          if ($corrected.driver -ne 'Stride' -or $corrected.rate -ne 'Mixed' -or $corrected.refined -ne 67 -or $corrected.finish_tick -ne 133 -or $corrected.obstacle_hits -ne 0 -or $corrected.actions_on_repeat -ne 0) {
+            throw 'Mismatch in the adaptive gate controller'
           }
           Copy-Item -LiteralPath "$root\course-check\summary.json" -Destination "$root\course\summary.json"
           Get-Content -LiteralPath "$root\course\summary.json"
@@ -122,7 +126,7 @@ jobs:
           if ($proc.ExitCode -ne 0) { throw "Classic scheduler returned $($proc.ExitCode)" }
           $present = Get-Content -LiteralPath "$root\course\summary.json" -Raw | ConvertFrom-Json
           $previous = Get-Content -LiteralPath "$root\classic\course-check\summary.json" -Raw | ConvertFrom-Json
-          if ($previous.scheduler -ne 'WM_TIMER_12ms' -or $previous.ms.simulation_step.n -ne 463) {
+          if ($previous.scheduler -ne 'WM_TIMER_12ms' -or $previous.ms.simulation_step.n -ne 596) {
             throw 'Missing baseline samples'
           }
           if (($previous.trials | ConvertTo-Json -Compress) -ne ($present.trials | ConvertTo-Json -Compress)) {
@@ -138,6 +142,8 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw 'Parity runner compilation failed' }
           python -B scripts/course_parity.py staging/compare.exe --output staging/course/parity.json
           if ($LASTEXITCODE -ne 0) { throw 'Replay failed against the reference trajectories' }
+          python -B scripts/course_stride.py staging/compare.exe --output staging/course/stride-parity.json
+          if ($LASTEXITCODE -ne 0) { throw 'Replay failed against the new stride trajectories' }
       - name: Export only authored canvas frames and aggregate results
         if: ${{ always() }}
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
@@ -148,11 +154,14 @@ jobs:
             staging/course/summary.json
             staging/course/classic.json
             staging/course/parity.json
+            staging/course/stride-parity.json
             staging/course/ready.png
             staging/course/turn.png
             staging/course/finish.png
             staging/course/timeout.png
             staging/course/pace.png
+            staging/course/correction.png
+            staging/course/stride.png
             staging/course/stopped.png
           retention-days: 3
           if-no-files-found: error

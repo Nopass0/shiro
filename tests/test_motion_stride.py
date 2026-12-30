@@ -103,3 +103,55 @@ def test_development_run_has_both_fault_and_progress_probes():
             t = result["results"]["10"][arm]
             assert t["held_motion"] == 0 < t["held"]
             assert t["trials"] == 48
+
+
+def test_whole_protocol_completed_without_stale_input():
+    report = json.loads(stride.REPORT.read_bytes())
+    assert report["lock"] == stride.guard.sha(stride.LOCK)
+    count = interrupted = 0
+    for name, (first, n) in stride.MAPS.items():
+        group = report[name]
+        assert group["first"] == first and group["count"] == n
+        for skin in stride.SKINS:
+            result = group[skin]
+            assert result["pass"] and all(result["checks"].values())
+            for mode, by_arm in result["results"].items():
+                for arm in stride.ARMS:
+                    r = by_arm[arm]
+                    count += r["trials"]
+                    assert r["held_motion"] == 0
+                    if mode in stride.env.FAULTS:
+                        assert r["timely"] == r["started"] == r["trials"] == n
+                        assert r["after"] == 0
+                        interrupted += r["trials"]
+                    else:
+                        assert r["trials"] == n * 2 and r["equal_actions"] == 0
+                if mode in ("10", "mixed", "drop"):
+                    assert by_arm["effect"]["interval"][0] > 0
+                if mode == "20":
+                    assert by_arm["effect"]["mean"] == 0
+    assert count == 5568 and interrupted == 1728
+
+
+def test_portable_controller_matches_java_and_releases_on_freeze():
+    from scripts import course_stride
+
+    portable = json.loads(Path("reports/motion-stride-portable.json").read_bytes())
+    parity = portable["parity"]
+    assert parity["lock"] == portable["protocol"] == stride.guard.sha(stride.LOCK)
+    assert parity["stride"] == stride.env.sha(fit.WEIGHTS)
+    for group, digest in course_stride.SIGNED.items():
+        assert parity[group]["trials"] == 1440
+        assert parity[group]["canonical_sha256"] == digest
+        assert parity[group]["max_abs_progress_error"] <= 1e-12
+    assert portable["archive"]["rebuild"]
+    window = portable["window"]
+    assert window["idle"]["timer_polls"] == 0
+    full, baseline, pace, corrected, stop = window["trials"]
+    assert full["refined"] == 0 and baseline["result"] == "Timeout"
+    assert corrected["finish_tick"] == 133 < pace["finish_tick"] == 156
+    assert corrected["refined"] == 67 and corrected["actions"] == 69
+    assert corrected["jump_while_turning_and_forward"] > 0
+    assert corrected["obstacle_hits"] == corrected["actions_on_repeat"] == 0
+    assert corrected["repeated_frames"] == 64
+    assert stop["disabled_tick"] == 60 and stop["actions_on_repeat"] == 0

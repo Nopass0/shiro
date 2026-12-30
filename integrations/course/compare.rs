@@ -15,6 +15,11 @@ fn main() -> io::Result<()> {
     let start = args[1].parse::<u32>().unwrap();
     let n = args[2].parse::<u32>().unwrap();
     assert!(n <= 96);
+    let variants = if args.get(3).map(String::as_str) == Some("stride") {
+        [("pace", Driver::Pace), ("stride", Driver::Stride)]
+    } else {
+        [("gates", Driver::Gates), ("pace", Driver::Pace)]
+    };
     let mut stream = io::BufWriter::new(io::stdout().lock());
     writeln!(stream,"seed,start,stream,policy,ticks,finish,gates,contacts,blocked,leaps,turning_leaps,triples,actions,equal,equal_actions,dropped,before,after,stop,disarmed,progress,forward,jump,first,post_frozen")?;
     for seed in start..start + n {
@@ -34,7 +39,7 @@ fn main() -> io::Result<()> {
                 if !rolling && fault != Fault::None {
                     continue;
                 }
-                for (policy, mode) in [("gates", Driver::Gates), ("pace", Driver::Pace)] {
+                for (policy, mode) in variants {
                     let mut r = Trial::new(Config {
                         seed,
                         mode,

@@ -4,17 +4,18 @@ from __future__ import annotations
 
 import argparse
 import hashlib
-from pathlib import Path
 import shutil
 import struct
 import subprocess
 import tempfile
 import zipfile
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "integrations/course"
-BINARY = "ShiroGates.exe"
+BINARY = "ShiroGates2.exe"
 TARGET = "x86_64-pc-windows-gnullvm"
+STRIDE = "e7a35547bf911dc3b7829c1d223a0cbfe6a9c7f5e71d614f86cd34678b04ab22"
 MODEL = "44c212dd12b7c38d6f662c4ac871bdedea135cb57762591d76cc385b857f0f26"
 
 
@@ -57,8 +58,8 @@ def resource(tmp: Path) -> Path:
     (tmp / "gates.ico").write_bytes(icon + data)
     (tmp / "app.rc").write_text(r'''1 ICON "gates.ico"
 1 VERSIONINFO
- FILEVERSION 1,0,0,0
- PRODUCTVERSION 1,0,0,0
+ FILEVERSION 2,0,0,0
+ PRODUCTVERSION 2,0,0,0
  FILEOS 0x40004
  FILETYPE 1
 BEGIN
@@ -67,10 +68,10 @@ BEGIN
   BLOCK "040904b0"
   BEGIN
    VALUE "FileDescription", "Shiro Gates - local 3D training course"
-   VALUE "FileVersion", "1.0.0"
+   VALUE "FileVersion", "2.0.0"
    VALUE "ProductName", "Shiro Gates"
-   VALUE "ProductVersion", "1.0.0"
-   VALUE "OriginalFilename", "ShiroGates.exe"
+   VALUE "ProductVersion", "2.0.0"
+   VALUE "OriginalFilename", "ShiroGates2.exe"
   END
  END
  BLOCK "VarFileInfo"
@@ -104,6 +105,8 @@ def verify(exe: Path) -> None:
 def payload(tmp: Path) -> dict[str, bytes]:
     if sha((ROOT / "models/motion/course.bin").read_bytes()) != MODEL:
         raise ValueError("Model does not match the locked benchmark")
+    if sha((ROOT / "models/motion/stride.bin").read_bytes()) != STRIDE:
+        raise ValueError("Unexpected sparse-policy weights")
     executable = tmp / BINARY
     obj = resource(tmp)
     subprocess.run([
@@ -139,13 +142,13 @@ def build(dest: Path) -> None:
         files = payload(Path(d))
     with zipfile.ZipFile(dest, "x") as archive:
         for name, data in sorted(files.items()):
-            item = zipfile.ZipInfo("ShiroGates/" + name, (2026, 12, 30, 0, 0, 0))
+            item = zipfile.ZipInfo("ShiroGates2/" + name, (2026, 12, 30, 0, 0, 0))
             item.external_attr = 0o100644 << 16
             archive.writestr(item, data, zipfile.ZIP_DEFLATED, compresslevel=9)
     with zipfile.ZipFile(dest) as archive:
         if archive.testzip() or len(archive.namelist()) != len(files):
             raise ValueError("Archive failed validation")
-        if any(archive.read("ShiroGates/" + k) != v for k, v in files.items()):
+        if any(archive.read("ShiroGates2/" + k) != v for k, v in files.items()):
             raise ValueError("Archive payload mismatch")
     line = f"{sha(dest.read_bytes())}  {dest.name}\n"
     with checksum.open("x", encoding="ascii") as out:

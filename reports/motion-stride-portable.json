@@ -1,0 +1,166 @@
+{
+  "protocol": "e258e6b13313982a22e52728338cd217e827ff80724ee50c19d369afbd703f31",
+  "platform": "Linux x86_64, rustc -Ctarget-cpu=x86-64 for parity, LLVM MinGW Rust x86_64-pc-windows-gnullvm under Wine for packaged UI",
+  "parity": {
+    "stride": "e7a35547bf911dc3b7829c1d223a0cbfe6a9c7f5e71d614f86cd34678b04ab22",
+    "lock": "e258e6b13313982a22e52728338cd217e827ff80724ee50c19d369afbd703f31",
+    "ordinary": {
+      "trials": 1440,
+      "canonical_sha256": "ce12e747428d77bce50f6105f74ca460b95d56baef69e69e2d927f229770ecd8",
+      "source_csv": "365ce74128913c0b532210937975896d7b3600564f36f8e2ff6871ec04254987",
+      "max_abs_progress_error": 1.1102230246251565e-16
+    },
+    "perspective": {
+      "trials": 1440,
+      "canonical_sha256": "c8464a4563b097fcd8d20b5e004490a5fef8e115bacf3dfc9214c92d3057e9dc",
+      "source_csv": "ee4d5819fa2e886051c03df8a52f9e933223b639ea859fa84c39de9be838cdfc",
+      "max_abs_progress_error": 0.0
+    }
+  },
+  "exe": {
+    "size": 505856,
+    "sha256": "8783cfce7f57187af4c0ecfe21ae99d64af885050c93a21f917b4bdba1b0699c"
+  },
+  "archive": {
+    "size": 406242,
+    "sha256": "2eb9c8f98de7ac851c3e3e52b280fdd8241e65775f7c8f50c5d10cc0938e41df",
+    "rebuild": true
+  },
+  "window": {
+    "fixture": "Shiro Gates / isolated Win32 event loop",
+    "scheduler": "waitable_high",
+    "idle": {
+      "timer_polls": 0,
+      "process_cpu_ms": 20.0,
+      "wall_ms": 1528.739
+    },
+    "active": {
+      "timer_polls": 596,
+      "process_cpu_ms": 11140.0
+    },
+    "input": "WM_KEYDOWN, WM_LBUTTONDOWN and WM_LBUTTONUP posted to own HWND",
+    "capture": "own 1280x824 DIB before scaling",
+    "seed": 48332,
+    "joint_turn_at_51_deg": -0.998345,
+    "elapsed_ms": 35908.272,
+    "ms": {
+      "successive_timer_steps_within_trial": {
+        "n": 591,
+        "p50": 50.1918,
+        "p95": 70.5603,
+        "max": 954.3202,
+        "gt50": 336
+      },
+      "absolute_deviation_from_50ms": {
+        "n": 591,
+        "p50": 0.8504,
+        "p95": 21.2882,
+        "max": 904.3202,
+        "gt50": 15
+      },
+      "rgb_action_only_on_changed_input": {
+        "n": 376,
+        "p50": 0.0419,
+        "p95": 0.1986,
+        "max": 2.2871,
+        "gt50": 0
+      },
+      "simulation_step": {
+        "n": 596,
+        "p50": 0.4902,
+        "p95": 2.0761,
+        "max": 17.8972,
+        "gt50": 0
+      },
+      "step_and_dib_no_present_or_file_io": {
+        "n": 596,
+        "p50": 19.6055,
+        "p95": 54.8447,
+        "max": 926.122,
+        "gt50": 35
+      }
+    },
+    "trials": [
+      {
+        "driver": "Stride",
+        "rate": "Full",
+        "result": "Finished",
+        "tick": 87,
+        "gates": 3,
+        "finish_tick": 87,
+        "obstacle_hits": 0,
+        "jumps": 3,
+        "jump_while_turning_and_forward": 1,
+        "actions": 87,
+        "refined": 0,
+        "repeated_frames": 0,
+        "actions_on_repeat": 0,
+        "disabled_tick": 0
+      },
+      {
+        "driver": "Gates",
+        "rate": "Mixed",
+        "result": "Timeout",
+        "tick": 160,
+        "gates": 3,
+        "finish_tick": 0,
+        "obstacle_hits": 0,
+        "jumps": 3,
+        "jump_while_turning_and_forward": 1,
+        "actions": 83,
+        "refined": 0,
+        "repeated_frames": 76,
+        "actions_on_repeat": 0,
+        "disabled_tick": 160
+      },
+      {
+        "driver": "Pace",
+        "rate": "Mixed",
+        "result": "Finished",
+        "tick": 156,
+        "gates": 3,
+        "finish_tick": 156,
+        "obstacle_hits": 1,
+        "jumps": 10,
+        "jump_while_turning_and_forward": 9,
+        "actions": 81,
+        "refined": 0,
+        "repeated_frames": 75,
+        "actions_on_repeat": 0,
+        "disabled_tick": 0
+      },
+      {
+        "driver": "Stride",
+        "rate": "Mixed",
+        "result": "Finished",
+        "tick": 133,
+        "gates": 3,
+        "finish_tick": 133,
+        "obstacle_hits": 0,
+        "jumps": 10,
+        "jump_while_turning_and_forward": 2,
+        "actions": 69,
+        "refined": 67,
+        "repeated_frames": 64,
+        "actions_on_repeat": 0,
+        "disabled_tick": 0
+      },
+      {
+        "driver": "Stride",
+        "rate": "Full",
+        "result": "Interrupted",
+        "tick": 60,
+        "gates": 2,
+        "finish_tick": 0,
+        "obstacle_hits": 0,
+        "jumps": 2,
+        "jump_while_turning_and_forward": 1,
+        "actions": 56,
+        "refined": 0,
+        "repeated_frames": 4,
+        "actions_on_repeat": 0,
+        "disabled_tick": 60
+      }
+    ]
+  }
+}
