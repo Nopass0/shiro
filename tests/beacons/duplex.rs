@@ -170,6 +170,9 @@ fn beacon_voice_live() {
     }
     let summary = json!({"voice_forward_turn":voice_move,"voice_takeoff_turn":voice_jump,
         "stale_action":stale,"post_stop":later,"ticks":trace.len(),"halted_ms":halted,
+        "lost_capture":app.sound.lost_capture.load(Acquire),
+        "lost_transport":app.sound.lost_transport.load(Acquire),
+        "lost_output":app.sound.lost_output.load(Acquire),
         "cancel_seen_ms":cancelled,"last":app.voxel.brief(),"worked":app.voxel.race_assessment()});
     let data = json!({"scenario":case,"cold_ms":cold,"speaker":speaker,"length_ms":total_ms,
         "audio":callbacks,"summary":summary,"heard":observed,"warning":warning,
@@ -185,7 +188,7 @@ fn beacon_voice_live() {
         screenshots(&ctx, frames, &dest);
     }
     assert_eq!((stale, later), (0, 0));
-    assert!(halted.is_some() && app.voxel.active_race() == 0);
+    assert!(halted.is_some() && cancelled.is_some() && app.voxel.active_race() == 0);
     assert!(voice_move > 0 && trace.iter().any(|r| r.1.action.mixed()));
     assert!(trace.iter().any(|r| r.1.hits > 0 && r.1.changes > 0));
     assert!(warning.is_empty());
