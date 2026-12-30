@@ -82,6 +82,7 @@ TIMBRE = {
 }
 MODELS = [
     "affect.npz",
+    "smalltalk.npz",
     "commands.onnx",
     "detector.onnx",
     "draft.npz",
@@ -640,6 +641,8 @@ def optional_files(pkg):
         for name, sha in PEOPLE_FILES.items():
             src = PEOPLE_DIR / name
             pkg.copy(src, "models/people/" + name, expected=sha, weight=True)
+    if Path("models/smalltalk.npz").is_file():
+        pkg.copy(Path("data/smalltalk_lines.tsv"))
     if Path("models/answer_match.npz").is_file():
         pkg.copy(Path("data/answers.tsv"))
         pkg.copy(Path("data/answer_evidence.tsv"))

@@ -1,0 +1,896 @@
+{
+  "plain": {
+    "train": 29687,
+    "dev": 7215,
+    "parameters": 61664,
+    "best": 12,
+    "private": 128328,
+    "sha": "8faec6faa76d96c51cd4cb06f68d1427922d0fed64adef1fd52217bee7f37824",
+    "evaluations": {
+      "good": {
+        "1": {
+          "n": 30586,
+          "exact": 30583,
+          "move": 30586,
+          "topic": 30586,
+          "phrase": 30585,
+          "accepted": 30580,
+          "false": 1,
+          "nll": 0.00036
+        },
+        "2": {
+          "n": 30586,
+          "exact": 30579,
+          "move": 30586,
+          "topic": 30586,
+          "phrase": 30584,
+          "accepted": 30574,
+          "false": 4,
+          "nll": 0.0006
+        },
+        "3": {
+          "n": 30586,
+          "exact": 30576,
+          "move": 30586,
+          "topic": 30586,
+          "phrase": 30583,
+          "accepted": 30576,
+          "false": 7,
+          "nll": 0.00065
+        }
+      },
+      "blend_0.20": {
+        "1": {
+          "n": 30586,
+          "exact": 29640,
+          "move": 30198,
+          "topic": 30441,
+          "phrase": 30089,
+          "accepted": 29497,
+          "false": 392,
+          "nll": 0.02789
+        },
+        "2": {
+          "n": 30586,
+          "exact": 29633,
+          "move": 30209,
+          "topic": 30415,
+          "phrase": 30114,
+          "accepted": 29522,
+          "false": 426,
+          "nll": 0.02797
+        },
+        "3": {
+          "n": 30586,
+          "exact": 29603,
+          "move": 30195,
+          "topic": 30401,
+          "phrase": 30139,
+          "accepted": 29553,
+          "false": 466,
+          "nll": 0.02726
+        }
+      },
+      "blend_0.40": {
+        "1": {
+          "n": 30586,
+          "exact": 15953,
+          "move": 23403,
+          "topic": 26477,
+          "phrase": 22798,
+          "accepted": 21765,
+          "false": 8494,
+          "nll": 0.19434
+        },
+        "2": {
+          "n": 30586,
+          "exact": 16142,
+          "move": 23743,
+          "topic": 26396,
+          "phrase": 23206,
+          "accepted": 21940,
+          "false": 8453,
+          "nll": 0.19049
+        },
+        "3": {
+          "n": 30586,
+          "exact": 16140,
+          "move": 23742,
+          "topic": 26360,
+          "phrase": 23289,
+          "accepted": 22284,
+          "false": 8693,
+          "nll": 0.18484
+        }
+      },
+      "blend_0.49": {
+        "1": {
+          "n": 30586,
+          "exact": 6567,
+          "move": 16456,
+          "topic": 21554,
+          "phrase": 15793,
+          "accepted": 19314,
+          "false": 14632,
+          "nll": 0.23955
+        },
+        "2": {
+          "n": 30586,
+          "exact": 6759,
+          "move": 16823,
+          "topic": 21643,
+          "phrase": 16190,
+          "accepted": 19580,
+          "false": 14621,
+          "nll": 0.23783
+        },
+        "3": {
+          "n": 30586,
+          "exact": 6756,
+          "move": 16908,
+          "topic": 21629,
+          "phrase": 16195,
+          "accepted": 19912,
+          "false": 14936,
+          "nll": 0.23036
+        }
+      },
+      "missing_detail": {
+        "1": {
+          "n": 30586,
+          "exact": 17279,
+          "move": 28697,
+          "topic": 30586,
+          "phrase": 24867,
+          "accepted": 25808,
+          "false": 9585,
+          "nll": 0.10447
+        },
+        "2": {
+          "n": 30586,
+          "exact": 17043,
+          "move": 28322,
+          "topic": 30586,
+          "phrase": 24435,
+          "accepted": 25696,
+          "false": 9673,
+          "nll": 0.10729
+        },
+        "3": {
+          "n": 30586,
+          "exact": 17007,
+          "move": 28495,
+          "topic": 30586,
+          "phrase": 24348,
+          "accepted": 25975,
+          "false": 9941,
+          "nll": 0.10214
+        }
+      },
+      "stale_detail": {
+        "1": {
+          "n": 30586,
+          "exact": 12863,
+          "move": 30586,
+          "topic": 30586,
+          "phrase": 21042,
+          "accepted": 30551,
+          "false": 17692,
+          "nll": 0.00125
+        },
+        "2": {
+          "n": 30586,
+          "exact": 12861,
+          "move": 30586,
+          "topic": 30586,
+          "phrase": 21040,
+          "accepted": 30529,
+          "false": 17678,
+          "nll": 0.00175
+        },
+        "3": {
+          "n": 30586,
+          "exact": 12861,
+          "move": 30586,
+          "topic": 30586,
+          "phrase": 21037,
+          "accepted": 30526,
+          "false": 17674,
+          "nll": 0.0018
+        }
+      },
+      "jitter_0.05": {
+        "1": {
+          "n": 30586,
+          "exact": 29848,
+          "move": 30248,
+          "topic": 30562,
+          "phrase": 30220,
+          "accepted": 29958,
+          "false": 390,
+          "nll": 0.01585
+        },
+        "2": {
+          "n": 30586,
+          "exact": 29721,
+          "move": 30226,
+          "topic": 30545,
+          "phrase": 30163,
+          "accepted": 29846,
+          "false": 438,
+          "nll": 0.01761
+        },
+        "3": {
+          "n": 30586,
+          "exact": 29686,
+          "move": 30219,
+          "topic": 30540,
+          "phrase": 30150,
+          "accepted": 29901,
+          "false": 499,
+          "nll": 0.01691
+        }
+      },
+      "jitter_0.10": {
+        "1": {
+          "n": 30586,
+          "exact": 24360,
+          "move": 28033,
+          "topic": 29262,
+          "phrase": 27419,
+          "accepted": 27177,
+          "false": 4002,
+          "nll": 0.08005
+        },
+        "2": {
+          "n": 30586,
+          "exact": 24157,
+          "move": 27975,
+          "topic": 29210,
+          "phrase": 27340,
+          "accepted": 27149,
+          "false": 4165,
+          "nll": 0.08064
+        },
+        "3": {
+          "n": 30586,
+          "exact": 24110,
+          "move": 28015,
+          "topic": 29190,
+          "phrase": 27306,
+          "accepted": 27161,
+          "false": 4219,
+          "nll": 0.07948
+        }
+      },
+      "jitter_0.15": {
+        "1": {
+          "n": 30586,
+          "exact": 15812,
+          "move": 24529,
+          "topic": 24987,
+          "phrase": 23064,
+          "accepted": 24172,
+          "false": 9810,
+          "nll": 0.14505
+        },
+        "2": {
+          "n": 30586,
+          "exact": 15628,
+          "move": 24494,
+          "topic": 24933,
+          "phrase": 23005,
+          "accepted": 24140,
+          "false": 9927,
+          "nll": 0.14666
+        },
+        "3": {
+          "n": 30586,
+          "exact": 15658,
+          "move": 24500,
+          "topic": 24933,
+          "phrase": 22989,
+          "accepted": 24331,
+          "false": 10131,
+          "nll": 0.14256
+        }
+      }
+    }
+  },
+  "refine": {
+    "train": 29687,
+    "dev": 7215,
+    "parameters": 61664,
+    "best": 14,
+    "private": 128328,
+    "sha": "022497714914ed2f2ac33f20f021f7d8078420efd856428173b99b0e49bb7038",
+    "evaluations": {
+      "good": {
+        "1": {
+          "n": 30586,
+          "exact": 30583,
+          "move": 30586,
+          "topic": 30586,
+          "phrase": 30584,
+          "accepted": 30579,
+          "false": 1,
+          "nll": 0.00048
+        },
+        "2": {
+          "n": 30586,
+          "exact": 30582,
+          "move": 30586,
+          "topic": 30585,
+          "phrase": 30586,
+          "accepted": 30581,
+          "false": 3,
+          "nll": 0.00033
+        },
+        "3": {
+          "n": 30586,
+          "exact": 30583,
+          "move": 30586,
+          "topic": 30585,
+          "phrase": 30586,
+          "accepted": 30581,
+          "false": 2,
+          "nll": 0.00022
+        }
+      },
+      "blend_0.20": {
+        "1": {
+          "n": 30586,
+          "exact": 29955,
+          "move": 30230,
+          "topic": 30473,
+          "phrase": 30295,
+          "accepted": 29769,
+          "false": 236,
+          "nll": 0.02172
+        },
+        "2": {
+          "n": 30586,
+          "exact": 30069,
+          "move": 30258,
+          "topic": 30508,
+          "phrase": 30274,
+          "accepted": 30070,
+          "false": 258,
+          "nll": 0.01492
+        },
+        "3": {
+          "n": 30586,
+          "exact": 30189,
+          "move": 30312,
+          "topic": 30508,
+          "phrase": 30310,
+          "accepted": 30262,
+          "false": 243,
+          "nll": 0.01039
+        }
+      },
+      "blend_0.40": {
+        "1": {
+          "n": 30586,
+          "exact": 17688,
+          "move": 23873,
+          "topic": 26938,
+          "phrase": 24256,
+          "accepted": 21404,
+          "false": 6708,
+          "nll": 0.2008
+        },
+        "2": {
+          "n": 30586,
+          "exact": 18713,
+          "move": 23628,
+          "topic": 27100,
+          "phrase": 23803,
+          "accepted": 23288,
+          "false": 7133,
+          "nll": 0.16634
+        },
+        "3": {
+          "n": 30586,
+          "exact": 19463,
+          "move": 23572,
+          "topic": 27038,
+          "phrase": 23748,
+          "accepted": 24822,
+          "false": 7535,
+          "nll": 0.13791
+        }
+      },
+      "blend_0.49": {
+        "1": {
+          "n": 30586,
+          "exact": 7093,
+          "move": 16315,
+          "topic": 21468,
+          "phrase": 16568,
+          "accepted": 18194,
+          "false": 13142,
+          "nll": 0.26299
+        },
+        "2": {
+          "n": 30586,
+          "exact": 7808,
+          "move": 15960,
+          "topic": 20823,
+          "phrase": 16021,
+          "accepted": 20598,
+          "false": 14658,
+          "nll": 0.22206
+        },
+        "3": {
+          "n": 30586,
+          "exact": 8386,
+          "move": 15786,
+          "topic": 20551,
+          "phrase": 15834,
+          "accepted": 22357,
+          "false": 15654,
+          "nll": 0.19012
+        }
+      },
+      "missing_detail": {
+        "1": {
+          "n": 30586,
+          "exact": 17550,
+          "move": 29638,
+          "topic": 30586,
+          "phrase": 25800,
+          "accepted": 25795,
+          "false": 9383,
+          "nll": 0.10638
+        },
+        "2": {
+          "n": 30586,
+          "exact": 17725,
+          "move": 29647,
+          "topic": 30586,
+          "phrase": 26306,
+          "accepted": 27124,
+          "false": 10236,
+          "nll": 0.07998
+        },
+        "3": {
+          "n": 30586,
+          "exact": 17842,
+          "move": 29791,
+          "topic": 30586,
+          "phrase": 26349,
+          "accepted": 28148,
+          "false": 10843,
+          "nll": 0.06139
+        }
+      },
+      "stale_detail": {
+        "1": {
+          "n": 30586,
+          "exact": 12861,
+          "move": 30581,
+          "topic": 30586,
+          "phrase": 21041,
+          "accepted": 30545,
+          "false": 17687,
+          "nll": 0.00138
+        },
+        "2": {
+          "n": 30586,
+          "exact": 12862,
+          "move": 30582,
+          "topic": 30586,
+          "phrase": 21041,
+          "accepted": 30547,
+          "false": 17689,
+          "nll": 0.00114
+        },
+        "3": {
+          "n": 30586,
+          "exact": 12863,
+          "move": 30583,
+          "topic": 30586,
+          "phrase": 21041,
+          "accepted": 30545,
+          "false": 17687,
+          "nll": 0.00099
+        }
+      },
+      "jitter_0.05": {
+        "1": {
+          "n": 30586,
+          "exact": 30068,
+          "move": 30351,
+          "topic": 30575,
+          "phrase": 30290,
+          "accepted": 30078,
+          "false": 229,
+          "nll": 0.013
+        },
+        "2": {
+          "n": 30586,
+          "exact": 30191,
+          "move": 30381,
+          "topic": 30558,
+          "phrase": 30357,
+          "accepted": 30278,
+          "false": 227,
+          "nll": 0.0085
+        },
+        "3": {
+          "n": 30586,
+          "exact": 30243,
+          "move": 30380,
+          "topic": 30558,
+          "phrase": 30364,
+          "accepted": 30396,
+          "false": 247,
+          "nll": 0.00601
+        }
+      },
+      "jitter_0.10": {
+        "1": {
+          "n": 30586,
+          "exact": 25349,
+          "move": 28495,
+          "topic": 29381,
+          "phrase": 28052,
+          "accepted": 27466,
+          "false": 3177,
+          "nll": 0.07351
+        },
+        "2": {
+          "n": 30586,
+          "exact": 25993,
+          "move": 28584,
+          "topic": 29388,
+          "phrase": 28246,
+          "accepted": 28107,
+          "false": 3011,
+          "nll": 0.05938
+        },
+        "3": {
+          "n": 30586,
+          "exact": 26174,
+          "move": 28565,
+          "topic": 29359,
+          "phrase": 28251,
+          "accepted": 28653,
+          "false": 3241,
+          "nll": 0.04905
+        }
+      },
+      "jitter_0.15": {
+        "1": {
+          "n": 30586,
+          "exact": 17378,
+          "move": 25471,
+          "topic": 25341,
+          "phrase": 24253,
+          "accepted": 24420,
+          "false": 8584,
+          "nll": 0.14015
+        },
+        "2": {
+          "n": 30586,
+          "exact": 17944,
+          "move": 25439,
+          "topic": 25285,
+          "phrase": 24418,
+          "accepted": 25241,
+          "false": 8652,
+          "nll": 0.12429
+        },
+        "3": {
+          "n": 30586,
+          "exact": 18304,
+          "move": 25409,
+          "topic": 25307,
+          "phrase": 24433,
+          "accepted": 26080,
+          "false": 9028,
+          "nll": 0.10741
+        }
+      }
+    }
+  },
+  "step": {
+    "train": 29687,
+    "dev": 7215,
+    "parameters": 61664,
+    "best": 13,
+    "private": 128328,
+    "sha": "81cf128e5f673f8d051a4668e3a9ad99334c8fa8e5b996ee847f88d112eb7276",
+    "evaluations": {
+      "good": {
+        "1": {
+          "n": 30586,
+          "exact": 30557,
+          "move": 30581,
+          "topic": 30586,
+          "phrase": 30576,
+          "accepted": 30549,
+          "false": 14,
+          "nll": 0.00143
+        },
+        "2": {
+          "n": 30586,
+          "exact": 30574,
+          "move": 30582,
+          "topic": 30585,
+          "phrase": 30582,
+          "accepted": 30563,
+          "false": 4,
+          "nll": 0.00091
+        },
+        "3": {
+          "n": 30586,
+          "exact": 30572,
+          "move": 30580,
+          "topic": 30585,
+          "phrase": 30581,
+          "accepted": 30566,
+          "false": 6,
+          "nll": 0.00073
+        }
+      },
+      "blend_0.20": {
+        "1": {
+          "n": 30586,
+          "exact": 30114,
+          "move": 30460,
+          "topic": 30445,
+          "phrase": 30449,
+          "accepted": 29911,
+          "false": 207,
+          "nll": 0.01897
+        },
+        "2": {
+          "n": 30586,
+          "exact": 30199,
+          "move": 30439,
+          "topic": 30488,
+          "phrase": 30430,
+          "accepted": 30076,
+          "false": 190,
+          "nll": 0.01444
+        },
+        "3": {
+          "n": 30586,
+          "exact": 30298,
+          "move": 30471,
+          "topic": 30496,
+          "phrase": 30446,
+          "accepted": 30274,
+          "false": 166,
+          "nll": 0.01021
+        }
+      },
+      "blend_0.40": {
+        "1": {
+          "n": 30586,
+          "exact": 18199,
+          "move": 25058,
+          "topic": 26738,
+          "phrase": 24764,
+          "accepted": 22138,
+          "false": 6732,
+          "nll": 0.18602
+        },
+        "2": {
+          "n": 30586,
+          "exact": 19362,
+          "move": 25047,
+          "topic": 27065,
+          "phrase": 24545,
+          "accepted": 23910,
+          "false": 6971,
+          "nll": 0.15321
+        },
+        "3": {
+          "n": 30586,
+          "exact": 20159,
+          "move": 24995,
+          "topic": 26986,
+          "phrase": 24759,
+          "accepted": 25456,
+          "false": 7236,
+          "nll": 0.12417
+        }
+      },
+      "blend_0.49": {
+        "1": {
+          "n": 30586,
+          "exact": 8003,
+          "move": 17922,
+          "topic": 21762,
+          "phrase": 17495,
+          "accepted": 18876,
+          "false": 12965,
+          "nll": 0.2525
+        },
+        "2": {
+          "n": 30586,
+          "exact": 9022,
+          "move": 17773,
+          "topic": 21364,
+          "phrase": 17241,
+          "accepted": 21332,
+          "false": 14218,
+          "nll": 0.20807
+        },
+        "3": {
+          "n": 30586,
+          "exact": 9685,
+          "move": 17726,
+          "topic": 21149,
+          "phrase": 17277,
+          "accepted": 23085,
+          "false": 15145,
+          "nll": 0.17501
+        }
+      },
+      "missing_detail": {
+        "1": {
+          "n": 30586,
+          "exact": 16462,
+          "move": 27662,
+          "topic": 30586,
+          "phrase": 23445,
+          "accepted": 24465,
+          "false": 9332,
+          "nll": 0.13165
+        },
+        "2": {
+          "n": 30586,
+          "exact": 16896,
+          "move": 27577,
+          "topic": 30586,
+          "phrase": 23896,
+          "accepted": 26671,
+          "false": 10683,
+          "nll": 0.09306
+        },
+        "3": {
+          "n": 30586,
+          "exact": 17015,
+          "move": 27753,
+          "topic": 30586,
+          "phrase": 24054,
+          "accepted": 26942,
+          "false": 10925,
+          "nll": 0.08606
+        }
+      },
+      "stale_detail": {
+        "1": {
+          "n": 30586,
+          "exact": 12867,
+          "move": 30579,
+          "topic": 30586,
+          "phrase": 21041,
+          "accepted": 30525,
+          "false": 17665,
+          "nll": 0.00204
+        },
+        "2": {
+          "n": 30586,
+          "exact": 12869,
+          "move": 30579,
+          "topic": 30585,
+          "phrase": 21039,
+          "accepted": 30557,
+          "false": 17692,
+          "nll": 0.0011
+        },
+        "3": {
+          "n": 30586,
+          "exact": 12869,
+          "move": 30578,
+          "topic": 30585,
+          "phrase": 21042,
+          "accepted": 30563,
+          "false": 17699,
+          "nll": 0.00099
+        }
+      },
+      "jitter_0.05": {
+        "1": {
+          "n": 30586,
+          "exact": 29826,
+          "move": 30230,
+          "topic": 30568,
+          "phrase": 30155,
+          "accepted": 29939,
+          "false": 406,
+          "nll": 0.01622
+        },
+        "2": {
+          "n": 30586,
+          "exact": 30025,
+          "move": 30296,
+          "topic": 30558,
+          "phrase": 30237,
+          "accepted": 30210,
+          "false": 379,
+          "nll": 0.01011
+        },
+        "3": {
+          "n": 30586,
+          "exact": 30038,
+          "move": 30263,
+          "topic": 30555,
+          "phrase": 30220,
+          "accepted": 30296,
+          "false": 407,
+          "nll": 0.00832
+        }
+      },
+      "jitter_0.10": {
+        "1": {
+          "n": 30586,
+          "exact": 24971,
+          "move": 28280,
+          "topic": 29351,
+          "phrase": 27719,
+          "accepted": 27469,
+          "false": 3585,
+          "nll": 0.07343
+        },
+        "2": {
+          "n": 30586,
+          "exact": 25520,
+          "move": 28444,
+          "topic": 29339,
+          "phrase": 27933,
+          "accepted": 28066,
+          "false": 3511,
+          "nll": 0.06048
+        },
+        "3": {
+          "n": 30586,
+          "exact": 25679,
+          "move": 28389,
+          "topic": 29296,
+          "phrase": 27959,
+          "accepted": 28523,
+          "false": 3658,
+          "nll": 0.05181
+        }
+      },
+      "jitter_0.15": {
+        "1": {
+          "n": 30586,
+          "exact": 16824,
+          "move": 25215,
+          "topic": 25253,
+          "phrase": 23540,
+          "accepted": 24480,
+          "false": 9118,
+          "nll": 0.13953
+        },
+        "2": {
+          "n": 30586,
+          "exact": 17440,
+          "move": 25347,
+          "topic": 25142,
+          "phrase": 23874,
+          "accepted": 25270,
+          "false": 9139,
+          "nll": 0.12312
+        },
+        "3": {
+          "n": 30586,
+          "exact": 17709,
+          "move": 25343,
+          "topic": 25074,
+          "phrase": 23988,
+          "accepted": 26036,
+          "false": 9509,
+          "nll": 0.10756
+        }
+      }
+    }
+  }
+}

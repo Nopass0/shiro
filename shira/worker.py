@@ -83,6 +83,10 @@ class Local:
         from .answer_bank import AnswerBank
 
         self.answers = AnswerBank(models, self.actions.router.semantic, self.memory)
+        from .smalltalk import Speaker
+
+        self.short_turns = Speaker.open(models, self.actions.router.semantic)
+        self.short_thread = None
         self.boards = Boards(models)
         self.search = Search(models, base)
         self.arc = ArcTask(models)
@@ -249,6 +253,9 @@ class Local:
         hint = r.pop("suggested_guide", None)
         private = r.pop("private_mode", False)
         archive_allowed = r.pop("archive_allowed", True)
+        recent = r.pop("_dialogue_thread", None)
+        inside = (r.get("allow_long_help") and not r.get("joined_speech")
+                  and not racing and not context and getattr(self, "short_turns", None) is not None)
         idx = r.pop("faq", 0)
         confidence = r.pop("faq_conf", 0.0)
         if cancel():
@@ -307,6 +314,19 @@ class Local:
             direct = decide(
                 request, [], self.faq, self.lookup, idx, confidence, bool(context)
             )
+        if inside and keep:
+            from .smalltalk import mood_reply
+
+            if (body := mood_reply(request, state)) is not None:
+                if not cancel():
+                    r.update(text=body, source="local")
+                    record(body)
+                return
+        delayed = None
+        if (inside and direct and direct.source == "faq" and not direct.replay
+                and any((tag in ("tired", "sad", "nervous") or recent and tag == "thanks")
+                        and text == direct.text for tag, _, _, text in self.faq)):
+            delayed, direct = direct, None
         if direct:
             if cancel():
                 return
@@ -347,6 +367,33 @@ class Local:
                 record(r["text"], external=from_voice or contextual or known.source == "taught")
                 return
         if cancel():
+            return
+        if inside and keep:
+            from .reply_tokens import Thread
+
+            prior = recent if recent is not None and history else Thread()
+            # No second pass through the sentence encoder. Only a live
+            # CHAT decision may contribute its numeric vector.
+            current = self.actions.last_intent
+            v = getattr(current, "vector", None)
+            if v is not None:
+                short = self.short_turns.answer(
+                    request, prior, state, vector=v,
+                    strict=self.generator is not None or any(self.gguf.glob("*.gguf")),
+                )
+                if cancel():
+                    return
+                if short and short.text not in (s for role,s in history if role=="assistant"):
+                    r.update(text=short.text, source="dialogue", dialogue_topic=short.topic,
+                             dialogue_move=short.move, dialogue_tokens=short.tokens)
+                    record(short.text)
+                    if self.history and self.history[-1] == ("assistant", short.text):
+                        self.short_thread = (time.monotonic(), short.thread)
+                    return
+        if delayed:
+            if not cancel():
+                r.update(text=delayed.text, source=delayed.source)
+                record(delayed.text)
             return
         # Old turns are untrusted quoted context for chat only. Actions and
         # voice commands are resolved before this point, on the live request.
@@ -528,6 +575,13 @@ class Local:
     def command(self, obj, cancel=lambda: False):
         start = time.perf_counter()
         op = obj["cmd"]
+        recent = None
+        if op not in {"ambient", "feedback", "notes", "initiative"}:
+            previous = getattr(self, "short_thread", None)
+            self.short_thread = None
+            if (op == "ask" and previous and 0 <= time.monotonic() - previous[0] <= 120
+                    and not obj.get("screen") and not obj.get("demo") and "prior_clause" not in obj):
+                recent = previous[1]
         if (op in {"cancel","clear","archive","archive_pin","archive_clear","archive_forget","inputs","advance","comment","demo","learn","practice","arc","people","camera"}
                 or op=="ask" and "prior_clause" in obj):
             if getattr(self, "facts", None) is not None:
@@ -772,6 +826,8 @@ class Local:
             if (op == "ask" and not obj.get("demo") and not obj.get("screen")
                     and self.watch is None and not self.watching and self.actions.task is None):
                 r["allow_long_help"] = True
+                if recent is not None:
+                    r["_dialogue_thread"] = recent
             self.talk(serial, q, r, mood, cancel)
             r.pop("allow_long_help", None)
         if cancel():
@@ -779,7 +835,7 @@ class Local:
         if (op == "ask" and r["route"] == "chat" and not obj.get("demo")
                 and not obj.get("screen") and obj.get("personal") is True
                 and not self.watching and self.watch is None
-                and r.get("source") in ("model","card","guide","taught") and r["status"] == "done"):
+                and r.get("source") in ("model","card","guide","taught","dialogue") and r["status"] == "done"):
             from .answer_bank import allowed
 
             r["can_correct"] = bool(allowed(q))
@@ -807,6 +863,7 @@ class Local:
             "board": "Зрение",
             "needle": "Поиск по образцу",
             "model": "Локальная модель",
+            "dialogue": "Быстрый диалог",
             "taught": "Твой ответ",
             "episode": "Память разговора",
             "card": "Справка Широ",
