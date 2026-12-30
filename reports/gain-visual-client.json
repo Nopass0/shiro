@@ -1,0 +1,207 @@
+{
+  "commit": "8b8e6b9",
+  "system": "Linux",
+  "cpu": "AMD EPYC 9V74",
+  "affinity": [
+    4
+  ],
+  "rust": "1.101.0",
+  "package_opt_level": 2,
+  "scope": "Arena::step called directly, excluding UI, audio and pacing",
+  "concurrent_low_priority": [
+    {
+      "decision": {
+        "max_us": 35572,
+        "n": 139,
+        "over_50ms": 0,
+        "p50_us": 15,
+        "p95_us": 8302,
+        "p99_us": 15465
+      },
+      "decision_from_frame": {
+        "max_us": 35572,
+        "n": 61,
+        "over_50ms": 0,
+        "p50_us": 271,
+        "p95_us": 13982,
+        "p99_us": 35572
+      },
+      "decision_from_memory": {
+        "max_us": 209,
+        "n": 78,
+        "over_50ms": 0,
+        "p50_us": 12,
+        "p95_us": 59,
+        "p99_us": 209
+      },
+      "faults": 2,
+      "gate": 2,
+      "launches": [
+        118
+      ],
+      "plans": [],
+      "retime": false,
+      "route": 1371911,
+      "simulation": {
+        "max_us": 68501,
+        "n": 139,
+        "over_50ms": 2,
+        "p50_us": 16,
+        "p95_us": 38610,
+        "p99_us": 54047
+      },
+      "state": "WrongGate"
+    },
+    {
+      "decision": {
+        "max_us": 39532,
+        "n": 243,
+        "over_50ms": 0,
+        "p50_us": 17,
+        "p95_us": 2487,
+        "p99_us": 10862
+      },
+      "decision_from_frame": {
+        "max_us": 39532,
+        "n": 114,
+        "over_50ms": 0,
+        "p50_us": 251,
+        "p95_us": 4345,
+        "p99_us": 18737
+      },
+      "decision_from_memory": {
+        "max_us": 10862,
+        "n": 129,
+        "over_50ms": 0,
+        "p50_us": 12,
+        "p95_us": 17,
+        "p99_us": 4101
+      },
+      "faults": 0,
+      "gate": 6,
+      "launches": [
+        125,
+        165
+      ],
+      "plans": [
+        [
+          118,
+          7
+        ],
+        [
+          159,
+          6
+        ]
+      ],
+      "retime": true,
+      "route": 1371911,
+      "simulation": {
+        "max_us": 140768,
+        "n": 243,
+        "over_50ms": 2,
+        "p50_us": 17,
+        "p95_us": 19102,
+        "p99_us": 35512
+      },
+      "state": "Complete"
+    }
+  ],
+  "after_other_trial": [
+    {
+      "decision": {
+        "max_us": 317,
+        "n": 139,
+        "over_50ms": 0,
+        "p50_us": 13,
+        "p95_us": 290,
+        "p99_us": 313
+      },
+      "decision_from_frame": {
+        "max_us": 317,
+        "n": 61,
+        "over_50ms": 0,
+        "p50_us": 237,
+        "p95_us": 303,
+        "p99_us": 317
+      },
+      "decision_from_memory": {
+        "max_us": 30,
+        "n": 78,
+        "over_50ms": 0,
+        "p50_us": 12,
+        "p95_us": 14,
+        "p99_us": 30
+      },
+      "faults": 2,
+      "gate": 2,
+      "launches": [
+        118
+      ],
+      "plans": [],
+      "retime": false,
+      "route": 1371911,
+      "simulation": {
+        "max_us": 3570,
+        "n": 139,
+        "over_50ms": 0,
+        "p50_us": 13,
+        "p95_us": 3410,
+        "p99_us": 3549
+      },
+      "state": "WrongGate"
+    },
+    {
+      "decision": {
+        "max_us": 495,
+        "n": 243,
+        "over_50ms": 0,
+        "p50_us": 14,
+        "p95_us": 292,
+        "p99_us": 374
+      },
+      "decision_from_frame": {
+        "max_us": 495,
+        "n": 114,
+        "over_50ms": 0,
+        "p50_us": 257,
+        "p95_us": 316,
+        "p99_us": 405
+      },
+      "decision_from_memory": {
+        "max_us": 52,
+        "n": 129,
+        "over_50ms": 0,
+        "p50_us": 12,
+        "p95_us": 15,
+        "p99_us": 34
+      },
+      "faults": 0,
+      "gate": 6,
+      "launches": [
+        125,
+        165
+      ],
+      "plans": [
+        [
+          118,
+          7
+        ],
+        [
+          159,
+          6
+        ]
+      ],
+      "retime": true,
+      "route": 1371911,
+      "simulation": {
+        "max_us": 4991,
+        "n": 243,
+        "over_50ms": 0,
+        "p50_us": 14,
+        "p95_us": 3387,
+        "p99_us": 3557
+      },
+      "state": "Complete"
+    }
+  ]
+}

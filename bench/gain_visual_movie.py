@@ -86,7 +86,14 @@ def hud(pair, last):
         draw.text((x, y), text, fill=color, font=font(size, emph), anchor=anchor)
 
     put(32, 39, "ШИ́РО", 28, MINT, True)
-    put(150, 39, "Слалом   /   Если пропал бег", 28, FG, True)
+    put(
+        150,
+        39,
+        "Слалом   /   Если пропал бег" if loss else "Слалом   /   Бег без перебоев",
+        28,
+        FG,
+        True,
+    )
     put(
         1312,
         39,
@@ -127,7 +134,7 @@ def hud(pair, last):
         put(x + 16, 552, "Цель", 15, MUTED)
         target = GOLD if row["goal"] else MINT
         draw.ellipse((x + 60, 546, x + 72, 558), fill=target)
-        put(x + 80, 552, "Оранжевые" if row["goal"] else "Бирюзовые", 15, target, True)
+        put(x + 80, 552, "Янтарные" if row["goal"] else "Бирюзовые", 15, target, True)
         if done:
             status = DEAD.get(
                 row["state"], "Финиш с касанием" if failure else "Чистый финиш"
@@ -178,7 +185,7 @@ def hud(pair, last):
             )
             if recent["eta"] >= 0:
                 text += label_text(
-                    f"     ·     До ворот ≈ {recent['eta'] * 0.05:.2f} с"
+                    f"     ·     Оценка при запросе  {recent['eta'] * 0.05:.2f} с"
                 )
         else:
             text = "Пилот ещё не запрашивал прыжок"

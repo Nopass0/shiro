@@ -162,3 +162,37 @@ def test_protocol_and_weights():
         subset = set(range(start, start + count))
         assert not subset & used
         used.update(subset)
+
+
+@pytest.mark.parametrize("part", ["dev", "test"])
+def test_published_trial_arithmetic(part):
+    report = json.loads((LOCK.parent / f"gain-visual-{part}.json").read_bytes())
+    assert report["split"] == part
+    assert (
+        report["signature"]
+        == hashlib.sha256(json.dumps(signature(), sort_keys=True).encode()).hexdigest()
+    )
+    assert report["runs"] == PARTS[part][1] * 16 * len(METHODS)
+    assert report["ticks"] == sum(x["ticks"] for x in report["all"].values())
+    for arm in METHODS:
+        m = report["all"][arm]
+        assert m["runs"] == 16 * PARTS[part][1]
+        assert m["clean"] <= m.get("Complete", 0)
+        assert (
+            sum(m.get(k, 0) for k in ("Complete", "WrongGate", "Edge", "Timeout"))
+            == m["runs"]
+        )
+        assert m["contact_runs"] + m["clean"] <= m["runs"]
+        assert m["forward_turn_launch"] <= m["jumps"]
+        for cuts in ("loss_per_three", "lag_ms"):
+            for metric in ("clean", "ticks", "runs", "faults", "views", "tokens"):
+                assert sum(
+                    ss[arm].get(metric, 0) for ss in report[cuts].values()
+                ) == m.get(metric, 0)
+        if arm != "Time":
+            delta = m["time_vs_this"]
+            assert delta["both"] + delta["gain"] == report["all"]["Time"]["clean"]
+            assert delta["both"] + delta["loss"] == m["clean"]
+            assert (
+                sum(delta[n] for n in ("both", "gain", "loss", "neither")) == m["runs"]
+            )
