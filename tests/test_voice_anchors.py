@@ -3,16 +3,16 @@
 import numpy as np
 
 from bench.voice_anchors import (
-    CENTRES,
     ROOT,
     SOFT,
     adjust,
     cue_clock,
     cue_text,
-    landmark,
     locate,
 )
 from shira.mel import letters
+from shira.mel_contact import landmark
+from shira.mel_dialogue import CENTRES
 
 
 def test_transfer_requires_clearly_unstressed_penult():

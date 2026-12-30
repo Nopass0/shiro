@@ -135,6 +135,7 @@ class DesktopVoice:
         bridge=False,
         entry="expressive",
         tint=True,
+        contacts=True,
     ):
         front = ArticulatedFront if articulation else RussianFront
         self.front = front(base / "accent.bin")
@@ -183,6 +184,7 @@ class DesktopVoice:
         if groups not in (False, True, "aligned", "clear", "expressive"):
             raise ValueError("invalid group control")
         self.groups = groups
+        self.contacts = bool(contacts)
         if bridge not in (False, True, "local"):
             raise ValueError("invalid reaction bridge")
         self.bridge = bridge if bridge == "local" else bool(bridge)
@@ -366,6 +368,7 @@ class DesktopVoice:
             # independent tone control still follows the listener's setting.
             tint=tint if not self.cadence or breaths is True else None,
             groups=self.groups,
+            contacts=self.contacts,
             bridge=self.bridge,
             entry=self.entry,
             final_clock=self.final_clock,

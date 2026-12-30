@@ -11,6 +11,7 @@ from . import (
     mel_air,
     mel_cadence,
     mel_coda,
+    mel_contact,
     mel_emphasis,
     mel_final,
     mel_groups,
@@ -197,6 +198,7 @@ class StreamingSynth(Synth):
         aligned_groups = group_mode in ("aligned", "clear", "expressive")
         marked_delivery = self.settings.get("marked")
         on_clock = ()
+        contact = None
         if (
             (group_mode or entry)
             and clusters is not None
@@ -235,6 +237,17 @@ class StreamingSynth(Synth):
                     )
                     if entry is True:
                         on_clock = onsets
+            if (
+                self.settings.get("contacts")
+                and group_mode == "expressive"
+                and not marked_delivery
+                and not groups
+                and not onsets
+                and not self.settings.get("cadence")
+                and coda is None
+                and form is None
+            ):
+                contact = mel_contact.locate(plain, hints)
         # Short requests retain the ordinary period clock, even when the
         # caller has verified a following connective. The alternate reading
         # only affects a narrow window of the final syllables.
@@ -288,6 +301,10 @@ class StreamingSynth(Synth):
             # A shift in the cumulative rounding can otherwise change a
             # consonant several words later, even when no clocks are edited.
             x = mel_groups.encode(text, groups, controls, self.enc, x)
+        if contact is not None and contact.tap:
+            if stop():
+                return None
+            x = contact.features(text, controls, self.enc, x)
         if on_clock:
             if stop():
                 return None
@@ -409,6 +426,10 @@ class StreamingSynth(Synth):
                 )
             if on_clock:
                 spans = mel_entry.clock(spans, on_clock, self.settings["rate"])
+            if contact is not None:
+                spans = contact.clock(spans, self.settings["rate"])
+                if spans is not original:
+                    self._noise_order = mel_links.noise_order(original, spans)
             if cadence in ("speech", "restrained") and form is None and coda is None:
                 spans = mel_cadence.timing(plain, hints, spans, self.settings["rate"])
             if on_clock or (
@@ -497,6 +518,8 @@ class StreamingSynth(Synth):
                 )
             if groups:
                 prior = mel_groups.vowel(plain, groups, spans, prior)
+            if contact is not None:
+                prior = contact.spectrum(spans, prior)
             if onsets:
                 prior = mel_entry.adjust(spans, onsets, prior)
             pause = None

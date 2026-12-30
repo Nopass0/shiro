@@ -291,6 +291,7 @@ def run(
     scope=None,
     fingerprint=None,
     tint=False,
+    contacts=False,
 ):
     if prompts is None:
         prompts = list(board())
@@ -306,6 +307,7 @@ def run(
         final_clock=False,
         cadence=False,
         tint=tint,
+        contacts=contacts,
         groups=False,
         entry=False,
         bridge=False,
@@ -341,6 +343,8 @@ def run(
         from shira.mel_tint import profile_path
 
         header["tint"] = digest(profile_path(a.base))
+    if contacts:
+        header["contacts"] = True
     if fingerprint is not None:
         if set(header).intersection(fingerprint):
             raise ValueError("experiment fingerprint shadows required metadata")
