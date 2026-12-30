@@ -1,0 +1,243 @@
+{
+  "windows_ci": 52794443628,
+  "job": 163415825386,
+  "artifact": 18257694008,
+  "zip_sha256": "5d7ddced89db65c26271ae9d0a59ee5958f082c1f0e2740d9334c94b3296f708",
+  "commit": "c745932",
+  "platform": "Windows-2025Server-10.0.26100-SP0",
+  "identity": "44069a7bec1383d13f0e3549b41d104f5b9a0f48f3d1a4f0a5e70b922e5196a5",
+  "threads": 1,
+  "timing": "Single observations on eight utterances. One CPU thread, warm graphs, dynamic packet size, text to first PCM, no loudspeaker or ASR. Six utterances have audio pairs and two unmodified controls report hashes.",
+  "summary": {
+    "a": {
+      "first_ms_median": 89.98,
+      "first_ms_p95": 100.002,
+      "rtf_median": 0.088735
+    },
+    "b": {
+      "first_ms_median": 91.055,
+      "first_ms_p95": 100.3665,
+      "rtf_median": 0.085107
+    }
+  },
+  "recordings": {
+    "pie": {
+      "text": "Получилось! Пирог сразу вышел из формы.",
+      "style": "joy",
+      "cancelled_after_one": true,
+      "unchanged_outside_quiet_frames": true,
+      "edits": [
+        {
+          "at_ms": 917.33,
+          "added_ms": 192.0
+        }
+      ],
+      "a": {
+        "first_ms": 90.02,
+        "synthesis_ms": 257.67,
+        "packets": 4,
+        "duration_ms": 2890.67,
+        "safe_buffer_ms": 90.02,
+        "sha256": "ce193ca19d400f412d380b882853bd3f9c55f58db6213985b480cbd6dc600c2d"
+      },
+      "b": {
+        "first_ms": 91.64,
+        "synthesis_ms": 259.58,
+        "packets": 4,
+        "duration_ms": 3082.67,
+        "safe_buffer_ms": 91.64,
+        "sha256": "b5f2f48da92f73a5ef39822ec11a846d5baf48c433f279fc1ae3545b9f9baf73"
+      }
+    },
+    "ice": {
+      "text": "Все спят. У меня есть план. Пойдём тихонько за мороженым?",
+      "style": "playful",
+      "cancelled_after_one": true,
+      "unchanged_outside_quiet_frames": true,
+      "edits": [
+        {
+          "at_ms": 725.33,
+          "added_ms": 192.0
+        },
+        {
+          "at_ms": 1792.0,
+          "added_ms": 192.0
+        }
+      ],
+      "b": {
+        "first_ms": 100.72,
+        "synthesis_ms": 323.81,
+        "packets": 5,
+        "duration_ms": 4010.67,
+        "safe_buffer_ms": 100.72,
+        "sha256": "8720cf92d842aefc57fe3bb6485e78128440e03ab1463cdd1bcb019c8fbf7202"
+      },
+      "a": {
+        "first_ms": 100.17,
+        "synthesis_ms": 319.67,
+        "packets": 5,
+        "duration_ms": 3626.67,
+        "safe_buffer_ms": 100.17,
+        "sha256": "d5717b7d282e861d51352ecb2efd484be60bbabb072042afa918ab67d3a92e73"
+      }
+    },
+    "soft": {
+      "text": "Мне тоже немного грустно. Если хочешь, я побуду рядом.",
+      "style": "calm",
+      "cancelled_after_one": true,
+      "unchanged_outside_quiet_frames": true,
+      "edits": [
+        {
+          "at_ms": 1696.0,
+          "added_ms": 192.0
+        }
+      ],
+      "a": {
+        "first_ms": 99.69,
+        "synthesis_ms": 368.56,
+        "packets": 5,
+        "duration_ms": 4053.33,
+        "safe_buffer_ms": 99.69,
+        "sha256": "bbe0def3ab4425ae3c84879166428ab144caf47a61fa9219393e7f0b524eea1e"
+      },
+      "b": {
+        "first_ms": 99.71,
+        "synthesis_ms": 375.55,
+        "packets": 5,
+        "duration_ms": 4245.33,
+        "safe_buffer_ms": 99.71,
+        "sha256": "7683477c451537bf7543a745e1e2b6859da8a86233982995cb531ab6cf93096e"
+      }
+    },
+    "birds": {
+      "text": "Слышишь? Похоже, скворцы уже вернулись!",
+      "style": "surprised",
+      "cancelled_after_one": true,
+      "unchanged_outside_quiet_frames": true,
+      "edits": [
+        {
+          "at_ms": 821.33,
+          "added_ms": 106.67
+        }
+      ],
+      "b": {
+        "first_ms": 80.93,
+        "synthesis_ms": 260.33,
+        "packets": 4,
+        "duration_ms": 3093.33,
+        "safe_buffer_ms": 80.93,
+        "sha256": "94cfa9320fabe60a848acd3dc4b8d4dda5376e738fdba6ebfbe0d602123d98a2"
+      },
+      "a": {
+        "first_ms": 82.37,
+        "synthesis_ms": 254.31,
+        "packets": 4,
+        "duration_ms": 2986.67,
+        "safe_buffer_ms": 82.37,
+        "sha256": "fc0d4e2cc4bbf71d0ee8de16d912447653e068bc13667244acfd95083c9ad194"
+      }
+    },
+    "paper": {
+      "text": "Я собрала листы. Давай ещё раз сверим номера страниц.",
+      "style": "focused",
+      "cancelled_after_one": true,
+      "unchanged_outside_quiet_frames": true,
+      "edits": [
+        {
+          "at_ms": 1162.67,
+          "added_ms": 192.0
+        }
+      ],
+      "a": {
+        "first_ms": 97.56,
+        "synthesis_ms": 318.01,
+        "packets": 5,
+        "duration_ms": 3605.33,
+        "safe_buffer_ms": 97.56,
+        "sha256": "ffcfc3b28fe69c8f938fdf1ea6ca34e4a57946d2a084833fa4151432cbd26705"
+      },
+      "b": {
+        "first_ms": 98.16,
+        "synthesis_ms": 315.03,
+        "packets": 5,
+        "duration_ms": 3797.33,
+        "safe_buffer_ms": 98.16,
+        "sha256": "76347c5137d6f42513d1b02a81d3eaafb9ea817be4c4a86230de408287218072"
+      }
+    },
+    "coach": {
+      "text": "Неплохо! Ещё один поворот, и ты у цели.",
+      "style": "playful",
+      "cancelled_after_one": true,
+      "unchanged_outside_quiet_frames": true,
+      "edits": [
+        {
+          "at_ms": 682.67,
+          "added_ms": 192.0
+        }
+      ],
+      "b": {
+        "first_ms": 90.47,
+        "synthesis_ms": 251.37,
+        "packets": 4,
+        "duration_ms": 2922.67,
+        "safe_buffer_ms": 90.47,
+        "sha256": "d83486067519c13f056d971dc3bb71a38bfcf7b211b8cf98060e7d1ab4c11839"
+      },
+      "a": {
+        "first_ms": 89.94,
+        "synthesis_ms": 249.66,
+        "packets": 4,
+        "duration_ms": 2730.67,
+        "safe_buffer_ms": 89.94,
+        "sha256": "918e16cfcd312818c5a8e42f8f7a74ec27dd54da8d8f5a1059d3d2a412716c1f"
+      }
+    },
+    "manual": {
+      "text": "Всё хор+ошо. Давай посидим ещё немного.",
+      "style": "calm",
+      "cancelled_after_one": true,
+      "unchanged_outside_quiet_frames": true,
+      "edits": [],
+      "a": {
+        "first_ms": 86.8,
+        "synthesis_ms": 253.45,
+        "packets": 4,
+        "duration_ms": 2869.33,
+        "safe_buffer_ms": 86.8,
+        "sha256": "66823f19b20e0b0cbd7f2258c022d0aaabd5095b41cc4f327a02d3e30d00bf2d"
+      },
+      "b": {
+        "first_ms": 86.17,
+        "synthesis_ms": 253.98,
+        "packets": 4,
+        "duration_ms": 2869.33,
+        "safe_buffer_ms": 86.17,
+        "sha256": "66823f19b20e0b0cbd7f2258c022d0aaabd5095b41cc4f327a02d3e30d00bf2d"
+      }
+    },
+    "single": {
+      "text": "Пора полить мяту на кухне.",
+      "style": "neutral",
+      "cancelled_after_one": true,
+      "unchanged_outside_quiet_frames": true,
+      "edits": [],
+      "b": {
+        "first_ms": 67.74,
+        "synthesis_ms": 157.98,
+        "packets": 3,
+        "duration_ms": 1749.33,
+        "safe_buffer_ms": 67.74,
+        "sha256": "7a3eb95b4020b2809bb958ec18e4cb9629e2a0c55498c3fd183d39dbb8c44200"
+      },
+      "a": {
+        "first_ms": 68.04,
+        "synthesis_ms": 156.49,
+        "packets": 3,
+        "duration_ms": 1749.33,
+        "safe_buffer_ms": 68.04,
+        "sha256": "7a3eb95b4020b2809bb958ec18e4cb9629e2a0c55498c3fd183d39dbb8c44200"
+      }
+    }
+  }
+}
