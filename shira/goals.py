@@ -135,6 +135,17 @@ def shortcut(s):
     text = clean(s)
     text = re.sub(r"\b(?:контрол|контроль|контрл|контр)\b", "ctrl", text)
     text = re.sub(r"\bальт\b", "alt", text)
+    # Restrict the extra phrasings to an explicitly named shortcut. A quoted
+    # word such as «Tab» is the content or a target, never a keypress.
+    if QUOTES.search(s):
+        return ""
+    text = re.sub(
+        r"\b(?:набери|выполни|используй|примени) (?:комбинацию|сочетание)(?: клавиш)?\b",
+        "нажми",
+        text,
+    )
+    text = re.sub(r"\b(?:на клавиатуре|кнопку на клавиатуре)\b", "", text)
+    text = " ".join(text.split())
     text = re.sub(r"\bшифт\b", "shift", text)
     text = re.sub(
         r"^(?:(?:широ|shiro|пожалуйста|ты|давай|можешь|нажми|нажать|нажимай|жми|зажми|дай команду|клавишу|клавиши|кнопку|комбинацию|клавиш|сочетание клавиш|сочетание|кнопка|на|вызови поиск сочетанием|press) )+",

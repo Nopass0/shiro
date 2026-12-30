@@ -99,7 +99,7 @@ def main():
     keys = {token_key(q) for _, q in rows}
     history = overlap(keys)
     data = rows, build(rows)
-    host = Router(a.models, Meaning(a.base))
+    host = Router(a.models, Meaning(a.base), request=False)
     report = {
         "query_sha256": {k: FILES[k][1] for k in ("hold", "sound")},
         "hold_queries": len(rows),

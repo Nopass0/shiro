@@ -30,7 +30,8 @@ from .plan_tokens import Focus, Order, Scene, Signal, State, Step
 from .plan_tokens import Goal as G
 from .plan_tokens import Op as A
 from .plan_tokens import Ref as R
-from .router import Intent, Router, about_usage
+from .request_gate import contextual_block
+from .router import Intent, Router, about_usage, normalized, trim
 from .sandbox import MailDemo
 from .semantic import Meaning
 from .skills import Skills, dangerous, printable, validate
@@ -362,7 +363,9 @@ class Actions:
             raise ValueError("Демо не изменяет личные заметки.")
         # Keep a question intact even when it includes a sequence such as
         # "how do I do X and then Y". Its later clauses are not commands.
-        if first.goal == G.CHAT and not demo and about_usage(text):
+        if first.goal == G.CHAT and (
+            contextual_block(trim(normalized(text))) or (not demo and about_usage(text))
+        ):
             return self._local(first, text, cancel)
         if first.goal in (G.REMEMBER, G.RECALL, G.FORGET, G.LEARN):
             return self._local(first, text, cancel)

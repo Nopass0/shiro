@@ -147,7 +147,7 @@ def main():
     }
     sets = build(rows)
     sem = Meaning(a.base)
-    host = Router(a.models, sem)
+    host = Router(a.models, sem, request=False)
     for name in ["shipped", *a.variants]:
         root = a.models if name == "shipped" else a.runs / name
         p = root / "planner.npz"

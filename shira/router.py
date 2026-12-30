@@ -53,7 +53,7 @@ class Decision:
 
 
 class Router:
-    def __init__(self, models, semantic=None):
+    def __init__(self, models, semantic=None, *, request=True):
         self.policy = Policy(models / "policy.npz")
         self.model = Planner(models / "planner.npz")
         self.stepper = (
@@ -64,6 +64,13 @@ class Router:
         with np.load(models / "router.npz", allow_pickle=False) as f:
             self.weights = dict(f)
         self.semantic = semantic
+        self.requests = None
+        if request and semantic is not None:
+            from .request_net import Request
+
+            paths = [models / f"request_{name}.npz" for name in ("short", "long")]
+            if all(path.is_file() for path in paths):
+                self.requests = tuple(Request(p) for p in paths)
 
     def scores(self, text, state, history):
         ids = np.asarray(query_ids(text), dtype=np.int64)
@@ -90,12 +97,18 @@ class Router:
         ids, _, _, votes, faq, v = self.scores(text, state, history)
         name = G(int(votes.argmax()))
         chosen = boundary(text, name, state, float(votes.max()))
+        score = float(votes[chosen])
+        if self.requests is not None and v is not None:
+            from .request_gate import combine
+
+            narrow, wide = (net.forward(ids, v)[0] for net in self.requests)
+            chosen, score = combine(text, state, chosen, votes, narrow, wide)
         par = slots(text, chosen)
         return Intent(
             ids,
             chosen,
             par,
-            float(votes[chosen]),
+            score,
             int(faq.argmax()),
             float(faq.max()),
             v,
@@ -204,7 +217,7 @@ def boundary(text, g, state, score):
         if duration_correction(s):
             return G.CHAT
     if re.match(
-        r"^(?:стоп|стой|хватит|замолчи|остановись|останови|отмени задачу|перестань|не надо|ничего не делай|не нажимай|больше ничего|прекрати|прервись|замри|stop|все дальше не надо|не продолжай|отмени все)\b",
+        r"^(?:стоп|стой|хватит|замолчи|остановись|останови|отмени задачу|перестань|не надо|ничего не делай|не делай этого|не нажимай|больше ничего|прекрати|прервись|замри|stop|все дальше не надо|не продолжай|отмени все)\b",
         s,
     ):
         return G.STOP if not re.search(r"на секунд|на минут", s) else G.WAIT
