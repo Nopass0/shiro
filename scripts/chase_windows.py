@@ -28,20 +28,25 @@ def glyph(size: int) -> bytes:
     return common.icon_dib(size, symbol)
 
 
-def payload(tmp: Path) -> dict[str, bytes]:
+def payload(tmp: Path, *, tempo: bool = False) -> dict[str, bytes]:
     lock = common.ROOT / "reports/motion-chase-freeze.json"
     assets = json.loads(lock.read_bytes())["assets"]
+    if tempo:
+        audit = json.loads((common.ROOT / "reports/motion-tempo-arena-freeze.json").read_bytes())
+        assets.update(audit["sha256"])
     for path, expected in assets.items():
         if common.sha((common.ROOT / path).read_bytes()) != expected:
             raise ValueError(f"Asset does not match the locked exercise: {path}")
     obj = common.resource(
-        tmp, glyph, name="Shiro Chase", version="1.0.0", binary=BINARY,
+        tmp, glyph, name="Shiro Chase", version="1.1.0" if tempo else "1.0.0", binary=BINARY,
         description="Shiro Chase - local RGB pursuit exercise",
     )
-    return common.compile_win32(tmp, "integrations/chase", BINARY, obj)
+    return common.compile_win32(tmp, "integrations/chase", BINARY, obj, tempo=tempo)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("zip", type=Path, help="New archive path")
-    common.build(parser.parse_args().zip, payload, binary=BINARY)
+    parser.add_argument("--tempo", action="store_true", help="Include the explicit sprint demonstration option")
+    args = parser.parse_args()
+    common.build(args.zip, lambda tmp: payload(tmp, tempo=args.tempo), binary=BINARY)

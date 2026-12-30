@@ -1,6 +1,9 @@
 //! Fixture for the live window message loop. It posts only to this process's own window.
 //! No OS input events are generated. BMPs contain only our private logical canvas.
 use super::*;
+#[cfg(feature = "tempo")]
+#[path = "tempo_diagnostic.rs"]
+pub(super) mod tempo;
 use std::fs::File;
 use std::io::Write;
 use std::path::PathBuf;
@@ -8,6 +11,8 @@ use std::time::Instant;
 
 pub(super) struct Diagnostics {
     folder: PathBuf,
+    #[cfg(feature = "tempo")]
+    specialized: bool,
     issued: Option<u8>,
     phase: u8,
     started: Instant,
@@ -74,10 +79,23 @@ fn stats(v: &mut [u64]) -> String {
 
 impl Diagnostics {
     pub(super) fn new(scheduler: &'static str) -> io::Result<Self> {
+        #[cfg(feature = "tempo")]
+        let specialized = std::env::args_os()
+            .nth(1)
+            .is_some_and(|a| a == "--tempo-test");
+        #[cfg(feature = "tempo")]
+        let folder = PathBuf::from(if specialized {
+            "tempo-check"
+        } else {
+            "chase-check"
+        });
+        #[cfg(not(feature = "tempo"))]
         let folder = PathBuf::from("chase-check");
         // Never merge runs or overwrite a previous capture.
         std::fs::create_dir(&folder)?;
         Ok(Self {
+            #[cfg(feature = "tempo")]
+            specialized,
             folder,
             issued: None,
             phase: 0,
@@ -161,6 +179,10 @@ impl Diagnostics {
         stamp: Instant,
         begin: bool,
     ) -> io::Result<bool> {
+        #[cfg(feature = "tempo")]
+        if self.specialized {
+            return self.tempo_test(wnd, ui, stamp, begin);
+        }
         let a = &ui.arena;
         require(!self.expired(), "Diagnostic timed out")?;
         require(a.w.seed == FIRST, "Unexpected map")?;

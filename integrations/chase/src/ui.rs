@@ -7,6 +7,9 @@ mod canvas;
 mod clock;
 #[path = "diagnostic.rs"]
 mod diagnostic;
+#[cfg(feature = "tempo")]
+#[path = "practice.rs"]
+mod practice;
 use crate::policy::{Drive, Motor};
 use crate::scene::{self, BACK, FWD, JUMP, LEFT, PALETTE, RIGHT, RUN, TAG};
 use crate::sight::Sight;
@@ -81,6 +84,10 @@ enum Command {
     Pick(u8),
     Next,
     Seed,
+    #[cfg(feature = "tempo")]
+    Lesson,
+    #[cfg(feature = "tempo")]
+    Forget,
 }
 #[derive(Clone, Copy)]
 struct Button {
@@ -99,6 +106,11 @@ fn controls() -> Vec<Button> {
     use Command::*;
     let mut boxes = Vec::new();
     let mut add = |cmd, x, y, w, h| boxes.push(Button { x, y, w, h, cmd });
+    #[cfg(feature = "tempo")]
+    {
+        add(Lesson, 837, 644, 226, 37);
+        add(Forget, 1073, 644, 159, 37);
+    }
     add(Seed, 935, 24, 139, 49);
     add(Next, 1084, 24, 170, 49);
     for i in 0..6 {
@@ -168,6 +180,8 @@ fn marker(p: &Canvas, x: i32, y: i32, size: i32, id: u8) {
     }
 }
 struct Window {
+    #[cfg(feature = "tempo")]
+    tempo: practice::Practice,
     paint: Canvas,
     arena: Arena,
     eyes: Sight,
@@ -192,6 +206,8 @@ struct Window {
 impl Window {
     fn new(test: bool, scheduler: &'static str) -> io::Result<Self> {
         let mut ui = Self {
+            #[cfg(feature = "tempo")]
+            tempo: practice::Practice::default(),
             paint: Canvas::new()?,
             arena: Arena::new(FIRST, false, Rate::Mixed),
             eyes: Sight::decode(
@@ -237,6 +253,8 @@ impl Window {
         self.entry = None;
         self.pressed = None;
         self.arena = Arena::new(seed, self.level > 0, rate);
+        #[cfg(feature = "tempo")]
+        self.configure_tempo();
         let a = &mut self.arena;
         match self.level {
             2 => a.w.vary(true, 1., false),
@@ -263,6 +281,11 @@ impl Window {
         );
     }
     fn tick(&mut self) {
+        #[cfg(feature = "tempo")]
+        if self.tempo.lesson.is_some() {
+            self.lesson_tick();
+            return;
+        }
         if self.arena.state != State::Active {
             return;
         }
@@ -299,6 +322,10 @@ impl Window {
             self.entry = None;
         }
         match cmd {
+            #[cfg(feature = "tempo")]
+            Lesson => self.begin_lesson(),
+            #[cfg(feature = "tempo")]
+            Forget => self.clear_lesson(),
             Seed => {
                 self.running = false;
                 if self.entry.is_some() {
@@ -406,6 +433,10 @@ impl Window {
         }
         use Command::*;
         let cmd = match key {
+            #[cfg(feature = "tempo")]
+            0x54 => Lesson,
+            #[cfg(feature = "tempo")]
+            0x58 => Forget,
             0x31..=0x36 | 0x61..=0x66 => Pick((key as u8 & 15) - 1),
             0x20 => Run,
             0x27 => Step,
@@ -516,6 +547,27 @@ impl Window {
                     WHITE
                 },
             ),
+            #[cfg(feature = "tempo")]
+            Lesson => (
+                if self.tempo.saved.is_some() {
+                    "T  ·  Новый показ"
+                } else {
+                    "T  ·  Показать темп"
+                }
+                .to_string(),
+                fill,
+                AQUA,
+            ),
+            #[cfg(feature = "tempo")]
+            Forget => (
+                "X  ·  Забыть".to_string(),
+                fill,
+                if self.tempo.saved.is_some() {
+                    WHITE
+                } else {
+                    DIM
+                },
+            ),
             Next => ("Новая арена".to_string(), fill, WHITE),
             Seed => (
                 self.entry
@@ -530,6 +582,11 @@ impl Window {
         p.text(x, y + h / 2, w, 20, true, ink, CENTER, &label);
     }
     fn render(&mut self) {
+        #[cfg(feature = "tempo")]
+        if self.tempo.lesson.is_some() {
+            self.draw_lesson();
+            return;
+        }
         let a = &self.arena;
         let e = &a.last;
         let v = e.read.track;
@@ -781,12 +838,15 @@ impl Window {
             2,
             &format!("Вперёд + поворот + прыжок   ×{}", a.score.simultaneous),
         );
-        p.rect(816, 552, 438, 143, CARD, 20);
-        p.text(837, 575, 360, 18, true, FAINT, 0, "Ход попытки");
-        for (i, (when, name, ink)) in self.activity.iter().rev().enumerate() {
-            let y = 604 + i as i32 * 24;
-            p.text(837, y, 58, 17, false, DIM, 0, &format!("{:03}", when));
-            p.text(891, y, 341, 17, i == 0, *ink, 0, name);
+        #[cfg(not(feature = "tempo"))]
+        {
+            p.rect(816, 552, 438, 143, CARD, 20);
+            p.text(837, 575, 360, 18, true, FAINT, 0, "Ход попытки");
+            for (i, (when, name, ink)) in self.activity.iter().rev().enumerate() {
+                let y = 604 + i as i32 * 24;
+                p.text(837, y, 58, 17, false, DIM, 0, &format!("{:03}", when));
+                p.text(891, y, 341, 17, i == 0, *ink, 0, name);
+            }
         }
         p.text(
             27,
@@ -827,6 +887,8 @@ impl Window {
                 &format!("Пик от начала попытки  {:.3} мс", self.peak).replace('.', ","),
             );
         }
+        #[cfg(feature = "tempo")]
+        self.lesson_panel();
         for i in 0..self.buttons.len() {
             self.button(self.buttons[i]);
         }
@@ -849,6 +911,20 @@ impl Window {
             }
             let late = start.saturating_duration_since(self.due);
             // Never re-issue stale commands to catch up after a suspended laptop.
+            #[cfg(feature = "tempo")]
+            // Diagnostic BMP writes can block for longer than one frame. The
+            // fixture uses scripted messages, never the live keyboard state.
+            if late > Duration::from_millis(350)
+                && self.tempo.lesson.is_some()
+                && self.tests.is_none()
+            {
+                self.leave_lesson("Показ отменён после задержки");
+                self.render();
+                unsafe {
+                    InvalidateRect(wnd, null(), 0);
+                }
+                return;
+            }
             if late > Duration::from_millis(350) && self.tests.is_none() {
                 self.running = false;
                 self.notice = Some((
@@ -920,6 +996,46 @@ impl Window {
                 }
                 self.pulse(wnd, true);
                 return Some(0);
+            }
+            #[cfg(feature = "tempo")]
+            WM_KEYDOWN | practice::UP if self.tempo.lesson.is_some() => {
+                if msg == WM_KEYDOWN && param & (1 << 30) != 0 {
+                    return Some(0);
+                }
+                self.lesson_key(key, msg == WM_KEYDOWN);
+            }
+            #[cfg(feature = "tempo")]
+            WM_LBUTTONDOWN | WM_LBUTTONUP | WM_MOUSEMOVE if self.tempo.lesson.is_some() => {
+                let (x, y) = point(target(wnd), param);
+                let active = (1011..1254).contains(&x) && (740..791).contains(&y);
+                if msg == WM_LBUTTONDOWN {
+                    self.pressed = active.then_some(Command::Lesson);
+                } else if msg == WM_LBUTTONUP
+                    && self.pressed.take() == Some(Command::Lesson)
+                    && active
+                {
+                    self.leave_lesson("Показ отменён");
+                } else if msg == WM_MOUSEMOVE {
+                    unsafe {
+                        SetCursor(LoadCursorW(
+                            0,
+                            if active { 32649 } else { 32512 } as *const u16,
+                        ));
+                    }
+                    return Some(0);
+                }
+            }
+            #[cfg(feature = "tempo")]
+            5 | 8 if (msg == 8 || key == 1) && self.tempo.lesson.is_some() => {
+                self.leave_lesson("Окно неактивно. Показ отменён");
+                if self
+                    .tests
+                    .as_ref()
+                    .is_some_and(|d| !d.expected_focus_loss())
+                {
+                    self.fail(wnd, io::Error::other("Unexpected loss of lesson focus"));
+                    return Some(0);
+                }
             }
             WM_KEYDOWN => {
                 if param & (1 << 30) != 0 {
@@ -1000,6 +1116,10 @@ pub fn run() -> io::Result<()> {
     let test = match args.next() {
         None => false,
         Some(arg) if arg == "--self-test" => true,
+        #[cfg(feature = "tempo")]
+        Some(arg) if arg == "--tempo-test" => true,
+        #[cfg(all(feature = "tempo", feature = "reel"))]
+        Some(arg) if arg == "--tempo-reel" => return diagnostic::tempo::reel(),
         #[cfg(feature = "reel")]
         Some(arg) if arg == "--reel" => return diagnostic::reel(),
         _ => return Err(io::Error::other("Unknown test option")),

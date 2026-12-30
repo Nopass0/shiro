@@ -3,6 +3,10 @@ name: Shiro Chase on Windows
 on:
   workflow_dispatch:
     inputs:
+      tempo:
+        description: Include the practice window and verify a manual sprint demonstration
+        type: boolean
+        default: false
       compiler:
         description: Rust toolchain for the native Windows MSVC build
         type: choice
@@ -22,6 +26,7 @@ jobs:
     timeout-minutes: 12
     env:
       CHANNEL: ${{ inputs.compiler }}
+      TEMPO: ${{ inputs.tempo }}
       PYTHONUTF8: '1'
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
@@ -57,6 +62,7 @@ jobs:
           $meta | Format-List
           $meta | ConvertTo-Json | Set-Content -Encoding utf8 staging/chase/runner.json
           $flags = @('--edition=2021','-Ctarget-cpu=x86-64','-Copt-level=3','-Ccodegen-units=1')
+          if ($env:TEMPO -eq 'true') { $flags += @('--cfg','feature="tempo"') }
           rustc $cc @flags --test integrations/chase/src/main.rs -o staging/tests.exe
           if ($LASTEXITCODE -ne 0) { throw 'Test compilation failed' }
           .\staging\tests.exe --test-threads=1
@@ -115,6 +121,53 @@ jobs:
           if ($report.ms.fresh_decision.n -ne $frames -or $report.ms.step_and_dib.n -ne $polls -or $report.active.timer_polls -ne $polls) {
             throw 'Step or frame accounting failed'
           }
+      - name: Transfer the manual sprint rate to a new map and then forget it
+        if: ${{ inputs.tempo }}
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $root = (Resolve-Path staging).Path
+          $proc = Start-Process -FilePath "$root\ShiroChase.exe" -ArgumentList '--tempo-test' -WorkingDirectory $root -PassThru
+          if (!$proc.WaitForExit(150000)) {
+            $proc.Kill()
+            throw 'Tempo test did not terminate'
+          }
+          Add-Type -AssemblyName System.Drawing
+          foreach ($label in 'before','cancelled','walk','run','ready','jump','finished','slow','forgotten') {
+            $source = "$root\tempo-check\tempo-$label.bmp"
+            if (!(Test-Path -LiteralPath $source -PathType Leaf)) {
+              if ($proc.ExitCode -eq 0) { throw "Missing tempo canvas $label" }
+              continue
+            }
+            $bitmap = [System.Drawing.Bitmap]::new($source)
+            try {
+              if ($bitmap.Width -ne 1280 -or $bitmap.Height -ne 824) { throw "Unexpected canvas size $label" }
+              $bitmap.Save("$root\chase\tempo-$label.png", [System.Drawing.Imaging.ImageFormat]::Png)
+            } finally { $bitmap.Dispose() }
+          }
+          if ($proc.ExitCode -ne 0) {
+            if (Test-Path -LiteralPath "$root\tempo-check\error.txt") { Get-Content -LiteralPath "$root\tempo-check\error.txt" }
+            throw "Tempo check failed with code $($proc.ExitCode)"
+          }
+          Copy-Item -LiteralPath "$root\tempo-check\tempo.json" -Destination "$root\chase\tempo.json"
+          Get-Content -LiteralPath "$root\chase\tempo.json"
+          $r = Get-Content -LiteralPath "$root\chase\tempo.json" -Raw | ConvertFrom-Json
+          if ($r.walked -ne 160 -or $r.sprint -ne 80 -or $r.target_map -eq $r.support_map -or $r.trials.Count -ne 2) {
+            throw 'Invalid demonstration'
+          }
+          if (!$r.focus_loss_cancelled -or !$r.forgotten -or !$r.disabled_at_5hz) { throw 'Invalid cancellation' }
+          $learned,$base = $r.trials
+          if (!$learned.personalized -or $base.personalized -or $base.modified -ne 0 -or $learned.modified -lt 1) {
+            throw 'Missing local adaptation or failure to reset it'
+          }
+          foreach ($t in $learned,$base) {
+            if ($t.goals -ne 3 -or $t.wrong -ne 0 -or $t.stale -ne 0 -or $t.walked -lt 6) {
+              throw 'Check of a pursuit trial failed'
+            }
+          }
+          if ([Math]::Abs(($learned.sprint / $learned.walked) - 0.5) -ge [Math]::Abs(($base.sprint / $base.walked) - 0.5)) {
+            throw 'Sprint did not approach the demonstrated rate'
+          }
       - name: Upload only private application frames and diagnostics
         if: ${{ always() }}
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
@@ -135,3 +188,13 @@ jobs:
             staging/chase/shift.png
             staging/chase/stop.png
             staging/chase/absent.png
+            staging/chase/tempo.json
+            staging/chase/tempo-before.png
+            staging/chase/tempo-cancelled.png
+            staging/chase/tempo-walk.png
+            staging/chase/tempo-run.png
+            staging/chase/tempo-ready.png
+            staging/chase/tempo-jump.png
+            staging/chase/tempo-finished.png
+            staging/chase/tempo-slow.png
+            staging/chase/tempo-forgotten.png
