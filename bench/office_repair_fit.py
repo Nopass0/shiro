@@ -339,6 +339,11 @@ def freeze_vocab(folder, probe, path, out):
         print("];", file=f)
 
 
+def training_digest(data: bytes) -> str:
+    """Считаем хеш JSON в представлении git, до замены LF на CRLF при checkout."""
+    return hashlib.sha256(data.replace(b"\r\n", b"\n")).hexdigest()
+
+
 def hold(folder, probe, path, parity=None):
     v = json.loads(path.read_bytes())
     w = np.array(v["coefficients"], np.float32)
@@ -347,7 +352,7 @@ def hold(folder, probe, path, parity=None):
     seen = vocab(query(list(observations(folder, "fit")), probe), w, v["limits"]["fit"])
     limits = v["limits"] | {"seen": v["limits"]["fit"]}
     proof = {
-        "training_sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+        "training_sha256": training_digest(path.read_bytes()),
         "samples": summary(data),
         "results": by_group(rows, w, limits, seen),
         "seen_count": len(seen),

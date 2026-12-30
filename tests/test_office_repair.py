@@ -12,7 +12,7 @@ import numpy as np
 import pytest
 
 from bench.office_repair_data import DEV, ROLES, TEST, TRAIN, cases
-from bench.office_repair_fit import WIDTH, Row, accepted, train
+from bench.office_repair_fit import WIDTH, Row, accepted, train, training_digest
 from bench.office_repair_runtime import NAME, prepare, products, recording, sources
 from integrations.office.totals import inspect
 
@@ -91,7 +91,10 @@ def test_committed_selection_and_holdout():
     fit = json.loads(path.read_bytes())
     hold = json.loads(Path("reports/office-repair-holdout.json").read_bytes())
     assert fit["training"]["positive"] + fit["training"]["negative"] == 184
-    assert hold["training_sha256"] == hashlib.sha256(path.read_bytes()).hexdigest()
+    canonical = path.read_bytes().replace(b"\r\n", b"\n")
+    assert hold["training_sha256"] == hashlib.sha256(canonical).hexdigest()
+    assert training_digest(canonical.replace(b"\n", b"\r\n")) == hold["training_sha256"]
+    assert training_digest(canonical + b" ") != hold["training_sha256"]
     assert hold["samples"]["rows"] == 322 and hold["rust_parity"] == 644
     for speaker in ROLES["test"]:
         data = hold["results"][speaker]["seen"]
