@@ -99,6 +99,11 @@ def test_prospective_interruption_and_deadline_accounting():
     )
     old = json.loads((report.REPORT.parent / "motion-recovery-win32.json").read_bytes())
     assert old["recovery"]["trials"] == portable["summary"]["trials"][:7]
+    native = json.loads((report.REPORT.parent / "motion-deadline-win32.json").read_bytes())
+    assert native["recovery"]["trials"] == portable["summary"]["trials"]
+    assert native["recovery"]["ms"]["simulation_step"]["n"] == 952
+    assert not native["recovery"]["idle"]["timer_polls"]
+    assert len(native["canvas_sha256"]["deadline.png"]) == 64
     expired = portable["summary"]["trials"][7]
     assert expired["rate"] == "Drop" and expired["stop"] == 44
     assert not expired["stale"] and not expired["retry"] and not expired["airborne"]
