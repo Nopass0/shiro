@@ -188,6 +188,14 @@ impl Voxel {
         self.arena().test_options(delay, economy);
     }
     #[cfg(test)]
+    pub fn test_optics(&mut self, factor: &str, adapt: bool) {
+        self.arena().set_optical_trial(factor, adapt);
+    }
+    #[cfg(test)]
+    pub fn test_optical_record(&mut self) -> Option<Vec<[f32; 12]>> {
+        self.arena().optical_samples.take()
+    }
+    #[cfg(test)]
     pub fn test_race_thread(&mut self, enabled: bool) {
         self.arena().parallel = enabled;
     }

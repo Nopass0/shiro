@@ -33,6 +33,17 @@ impl Settings {
 }
 
 impl Arena {
+    #[cfg(test)]
+    pub(in crate::voxel) fn set_optical_trial(&mut self, factor: &str, adapt: bool) {
+        assert!(self.economy && !self.active);
+        let change = match factor {
+            "half" => Change::Half,
+            "double" => Change::Double,
+            _ => panic!("unknown test sensitivity"),
+        };
+        self.optics = Settings { change, adapt };
+        self.optical_samples = Some(Vec::with_capacity(480));
+    }
     pub(super) fn optical_controls(&mut self, ui: &mut Ui) {
         let mut settings = self.optics;
         ui.horizontal_wrapped(|ui| {

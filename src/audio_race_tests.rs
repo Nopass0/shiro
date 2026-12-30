@@ -186,7 +186,17 @@ fn race_voice_live() {
     app.engine = Some(engine);
     app.worker = Some(worker);
     assert!(app.post(json!({"cmd":"inputs","mic":true,"system":false})));
-    app.voxel.test_race_options(0, true);
+    let optics = std::env::var("SHIRO_RACE_OPTICS").ok();
+    let delay = std::env::var("SHIRO_RACE_LAG")
+        .ok()
+        .map(|s| s.parse::<usize>().unwrap())
+        .unwrap_or(0);
+    assert!(delay <= 2);
+    app.voxel.test_race_options(delay, true);
+    let adapt = std::env::var("SHIRO_RACE_ADAPT").as_deref() == Ok("1");
+    if let Some(mode) = &optics {
+        app.voxel.test_optics(mode, adapt);
+    }
     let threaded = std::env::var("SHIRO_RACE_THREAD").as_deref() != Ok("0");
     let pause_ms = std::env::var("SHIRO_RACE_FREEZE_MS")
         .ok()
@@ -279,10 +289,26 @@ fn race_voice_live() {
     app.tick();
     let samples = app.voxel.test_race_sampler(false).unwrap();
     assert_eq!(samples.len(), app.voxel.test_race_stats()[0] as usize);
-    let report = json!({"scenario":case,"cold_ms":cold,"moves":samples,"parallel":threaded,"stalls_ms":freeze,"length_ms":total_ms,"speaker":speaker,"max_ui_gap_ms":largest,
+    let mut report = json!({"scenario":case,"cold_ms":cold,"moves":samples,"parallel":threaded,"stalls_ms":freeze,"length_ms":total_ms,"speaker":speaker,"max_ui_gap_ms":largest,
         "frames":timeline,"labels":captions,"heard":events,"warning":warning,
         "audio":callbacks,"scores":app.voxel.test_race_stats(),"last":app.voxel.brief(),
         "events":ambient,"messages":app.state.lines.iter().map(|l|(&l.body,l.user)).collect::<Vec<_>>()});
+    if let Some(mode) = &optics {
+        let rows = app.voxel.test_optical_record().unwrap();
+        let together = rows
+            .windows(2)
+            .filter(|pair| {
+                let r = pair[1];
+                r[5] > pair[0][5] && (r[6] as u8) & 33 == 33 && r[7].abs() >= 1.
+            })
+            .count();
+        report["optics"] = json!({
+            "mode":mode,"delay_ms":delay*50,"adapt":adapt,
+            "run_turn_takeoff":together,
+            "columns":["tick","sensitivity","estimate","goal","gates","jumps","mask","yaw","pitch","gusts","knocks","faults"],
+            "rows":rows
+        });
+    }
     fs::create_dir_all(&dest).unwrap();
     save_recording(&dest, &mix);
     fs::write(
@@ -311,6 +337,14 @@ fn race_voice_live() {
     assert!(!events.is_empty());
     assert!(!callbacks["held"].as_array().unwrap().is_empty());
     assert!(app.voxel.test_race_stats()[2] > 10);
+    if optics.is_some() {
+        let rows = report["optics"]["rows"].as_array().unwrap();
+        assert_eq!(rows.len(), samples.len());
+        assert!(rows.windows(2).any(|w| w[0][1] != w[1][1]));
+        if adapt {
+            assert!(rows.iter().any(|row| row[2].as_f64().unwrap() != 1.));
+        }
+    }
     if case == "stop" {
         assert!(!app.voxel.active() && app.voxel.brief()[0] < 6);
         assert_eq!(app.voxel.test_race_stats()[4], 0);

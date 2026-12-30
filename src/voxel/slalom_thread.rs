@@ -41,6 +41,8 @@ struct Exchange {
     event: Option<String>,
     #[cfg(test)]
     samples: Vec<[f32; 4]>,
+    #[cfg(test)]
+    optical: Vec<[f32; 12]>,
 }
 
 pub(super) struct Lane {
@@ -119,6 +121,8 @@ impl Arena {
             last_tick: self.last_tick,
             #[cfg(test)]
             clock_samples: self.clock_samples.as_ref().map(|_| Vec::with_capacity(1)),
+            #[cfg(test)]
+            optical_samples: self.optical_samples.as_ref().map(|_| Vec::with_capacity(1)),
         })
     }
 
@@ -154,6 +158,10 @@ impl Arena {
         #[cfg(test)]
         if let Some(tape) = &mut self.clock_samples {
             mail.samples.append(tape);
+        }
+        #[cfg(test)]
+        if let Some(tape) = &mut self.optical_samples {
+            mail.optical.append(tape);
         }
     }
 
@@ -200,6 +208,10 @@ impl Arena {
             #[cfg(test)]
             if let Some(all) = &mut self.clock_samples {
                 all.append(&mut mail.samples);
+            }
+            #[cfg(test)]
+            if let Some(all) = &mut self.optical_samples {
+                all.append(&mut mail.optical);
             }
         }
         drop(mail);

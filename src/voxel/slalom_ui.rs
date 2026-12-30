@@ -81,6 +81,8 @@ pub(super) struct Arena {
     latency: f32,
     #[cfg(test)]
     pub clock_samples: Option<Vec<[f32; 4]>>,
+    #[cfg(test)]
+    pub(in crate::voxel) optical_samples: Option<Vec<[f32; 12]>>,
     peak: f32,
     flash_until: u32,
     cue_until: u32,
@@ -137,6 +139,8 @@ impl Arena {
             latency: 0.,
             #[cfg(test)]
             clock_samples: None,
+            #[cfg(test)]
+            optical_samples: None,
             peak: 0.,
             flash_until: 0,
             cue_until: 0,
@@ -663,7 +667,26 @@ impl Arena {
         if sparse {
             self.course.scale *= self.optics.factor(self.course.seed, self.course.ticks);
         }
+        #[cfg(test)]
+        let target = self.course.goal;
         self.course.step(a);
+        #[cfg(test)]
+        if let Some(samples) = &mut self.optical_samples {
+            samples.push([
+                self.course.ticks as f32,
+                self.course.scale,
+                self.estimate.unwrap_or(1.),
+                target as f32,
+                self.course.done as f32,
+                self.course.jumps as f32,
+                a.mask as f32,
+                a.yaw,
+                a.pitch,
+                self.course.gusts as f32,
+                self.course.knocks as f32,
+                self.course.faults as f32,
+            ]);
+        }
         self.course.scale = base;
         if self.course.jumps != jumping {
             self.flash_until = self.course.ticks + 5;
