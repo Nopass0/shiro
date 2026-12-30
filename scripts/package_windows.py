@@ -208,6 +208,7 @@ NANO_TABLES = {
     "ref.npy",
 }
 PRISM_SHA = "49199528cb88eabccc585cc89504884bc0b4fbbecec30c1d85f3f3adb5ca961f"
+PRISM_COAST_SHA = "95fe1d8b1c5d702d751911ff9d9c294e8a01786f9ee92f72bb93039d6d56b27e"
 CHASE_SHA = "196ff09b9af645393ce31c7cfe784e453e5c9651cde802ebe69b341bc6424794"
 NANO_SUMS = "NANO-SHA256SUMS"
 NANO_INPUTS = "NANO-SOURCES.json"
@@ -1169,8 +1170,9 @@ Data and models
             "See practice/ShiroChase/START.txt and practice/ShiroChase/notices/.\n"
         )
     if "practice/shiroprism/shiroprism.exe" in pkg.paths:
+        version = "1.1" if pkg.sources["ShiroPrism.zip"] == PRISM_COAST_SHA else "1.0"
         text += (
-            "* ShiroPrism.exe 1.0 compares two local RGB controllers. "
+            f"* ShiroPrism.exe {version} compares two local RGB controllers. "
             "Dry corridor movement adapted from prismarine-physics 1.11.1, "
             "MIT, Copyright (c) 2020 PrismarineJS. "
             "See practice/ShiroPrism/START.txt and "
@@ -1430,9 +1432,14 @@ def vc_runtime(pkg, folder):
 def practice(pkg, blocks, assets, needle=None, chase=None, prism=None):
     # Each ZIP is pinned independently. Preserve notices and extract only
     # members under the application folder. Never scan neighbouring paths.
+    prism_pin = PRISM_SHA
+    if prism:
+        regular(prism)
+        if digest(prism) == PRISM_COAST_SHA:
+            prism_pin = PRISM_COAST_SHA
     for source, stem, checksum in (
         (chase, "ShiroChase", CHASE_SHA),
-        (prism, "ShiroPrism", PRISM_SHA),
+        (prism, "ShiroPrism", prism_pin),
     ):
         if source:
             pkg.archive(
@@ -1669,7 +1676,7 @@ def main(argv=None):
     p.add_argument(
         "--prism",
         type=Path,
-        help="include the reviewed Shiro-Prism-1.0-Windows-x64.zip",
+        help="include the reviewed Shiro-Prism-1.1-Windows-x64.zip or version 1.0",
     )
     p.add_argument(
         "--blocks-assets",

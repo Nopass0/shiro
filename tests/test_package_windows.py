@@ -761,10 +761,16 @@ def test_needle_and_runtime_plugins_are_limited_to_reviewed_inputs(project):
         pack.build(Path("bad"), **project)
 
 
-@pytest.mark.parametrize("key", ["chase", "prism"])
-def test_practice_optional_locked_archive(project, monkeypatch, key):
+@pytest.mark.parametrize(
+    "key,pin,version",
+    [
+        ("chase", "CHASE_SHA", "1.1"),
+        ("prism", "PRISM_SHA", "1.0"),
+        ("prism", "PRISM_COAST_SHA", "1.1"),
+    ],
+)
+def test_practice_optional_locked_archive(project, monkeypatch, key, pin, version):
     stem = "Shiro" + key.title()
-    pin = key.upper() + "_SHA"
     flag = "--" + key
     ordinary = Path("ordinary")
     pack.build(ordinary, lite=True, **project)
@@ -803,7 +809,7 @@ def test_practice_optional_locked_archive(project, monkeypatch, key):
         if name.startswith(f"{stem}/"):
             assert (out / "practice" / name).read_bytes() == data
     assert all((out / n).read_bytes() != b"private" for n in pack.inventory(out))
-    assert stem + ".exe" in (out / "NOTICE.txt").read_text("utf8")
+    assert f"{stem}.exe {version}" in (out / "NOTICE.txt").read_text("utf8")
     if key == "prism":
         assert "PrismarineJS" in (out / "NOTICE.txt").read_text("utf8")
     meta = json.loads((out / pack.INPUTS).read_text())
