@@ -140,6 +140,54 @@ def trim(s):
     )
 
 
+# Past-tense observations and follow-up how-to questions are common in
+# running speech. The bare prefix "откр" also matches "открыл", which
+# previously let a description of a browser become a proposal to reopen it.
+_PAST = re.compile(
+    r"^(?:(?:вчера|сегодня|уже|случайно|сейчас|только что|тут|здесь|я|мы|утром|сначала) )*"
+    r"(?:откр[ыи]л|закрыл|запустил|установил|включил|выключил|переключил|нажал|"
+    r"распечатал|добавил|прислал|присылал|перенес|выделил|нашел|скопировал|"
+    r"сохранил|отправил|показал|зашел|прочитал|создал|записал|ввел|убрал|убирал|"
+    r"искал|перешел|пролистал|поставил|удалил|передвинул)(?:а|о|и)?\b"
+)
+_TUTORIAL = re.compile(
+    r"\b(?:как(?:ие|ой|ая|ую|их|им|ими|ово|ое)?|куда|где|чем|зачем|"
+    r"почему|что (?:жать|нажать|выбрать|делать|ввести)|можно ли|есть ли)\b"
+)
+_REQUEST = re.compile(
+    r"^(?:можешь ли ты |можно ли (?:попросить )?(?:тебя )?)?"
+    r"(?:введи|напиши|нажми|удали|позвони|запусти|обнови|создай|повтори|перейди|"
+    r"открой|закрой|рассортируй|разложи|сортируй|жми|покажи|найди|кликни|выдели|"
+    r"сохрани|скопируй|выбери|продолжи|продолжай|вставь|скажи|спроси|отправь|"
+    r"включи|выключи|запомни|забудь|напомни|вспомни|научи|выучи|сделай|"
+    r"прекрати|стой|стоп|хватит|пауза|отмени|прервись|не надо|подожди|погоди|"
+    r"останови|остановись|замолчи|не нажимай|не делай|ничего не делай|помолчи)\b"
+)
+
+
+def about_usage(text):
+    """Apply the same decision before token routing and before sentence splitting."""
+    if len(text) > 4096:
+        return False
+    s = trim(normalized(text))
+    if _REQUEST.match(s):
+        return False
+    if _PAST.match(s) and _TUTORIAL.search(s):
+        return True
+    if len(s.split()) < 8:
+        return False
+    from .continuation import TOPIC
+
+    m = _TUTORIAL.search(s)
+    if not m or not TOPIC.search(s):
+        return False
+    return bool(
+        m.start() > 0
+        or m[0]
+        in {"как", "почему", "зачем", "каким", "чем", "какое", "какую", "какими"}
+    )
+
+
 def boundary(text, g, state, score):
     s = trim(normalized(text))
     if not s or s == "объект":
@@ -157,6 +205,8 @@ def boundary(text, g, state, score):
     ):
         return G.STOP if not re.search(r"на секунд|на минут", s) else G.WAIT
     if sensitive(text):
+        return G.CHAT
+    if not state.active and about_usage(text):
         return G.CHAT
     if re.match(
         r"^(?:(?:(?:в|на|из) \w+(?: \w+)?|он|она|кто то|друг|страница|сайт|письмо|документ|"

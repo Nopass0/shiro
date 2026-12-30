@@ -435,3 +435,37 @@ def test_editor_receipt_requires_native_window(actions, app, klass, focus):
     win["win"]["class"] = klass
     expect_action(actions.begin("Введи «Роза»", win), Op.TYPE, "Роза")
     assert actions.advance(dict(win, editor_checked="typed"))["status"] == "unverified"
+
+
+@pytest.mark.parametrize(
+    "query",
+    [
+        "Открыл браузер на рабочем столе, где включить это окно на всех столах?",
+        "Открыла в браузере калькулятор цен. Каким сочетанием сделать копию вкладки?",
+        "У меня в почте есть два важных письма, как прочитать их и потом удалить?",
+        "В настройках компьютера две раскладки, как добавить ещё одну, а потом вернуться назад?",
+        "С утра запустил редактор на компьютере, как узнать его версию?",
+        "Вчера я открыла браузер, а где искать старые загрузки?",
+        "В длинном тексте на сайте слово «Открой браузер». Как найти его и потом посмотреть второе совпадение?",
+    ],
+)
+def test_questions_about_a_sequence_do_not_propose_the_first_action(actions, query):
+    for picked in (None, screen(node("Открыть"), node("Браузер"))):
+        result = actions.begin(query, picked)
+        assert result["route"] == "chat" and result["status"] == "done"
+        assert not result.get("action") and actions.task is None
+
+
+def test_a_direct_command_is_still_a_proposal(actions):
+    from shira.router import about_usage
+
+    for q in (
+        "Открой браузер",
+        "нажми на «Как это работает»",
+        "запомни как я работаю с почтой",
+        "Пожалуйста открой проводник, а потом найди папку «Как это делать»",
+        "Широ, стоп",
+    ):
+        assert not about_usage(q)
+    result = actions.begin("Открой браузер")
+    assert result["route"] == "action" and result["status"] == "confirm"
