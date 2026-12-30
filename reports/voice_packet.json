@@ -1,0 +1,416 @@
+{
+  "panel": "transfer",
+  "source": "44069a7bec1383d13f0e3549b41d104f5b9a0f48f3d1a4f0a5e70b922e5196a5",
+  "asr": "b7e843dee0e656374e778171f9eaf0fbf2cc40c3226da45b903f81d5f17d4c59",
+  "training_examples_checked": 18316,
+  "block": 64,
+  "threads": 1,
+  "cancel": {
+    "cancelled": 6,
+    "reused_token": 3,
+    "exact_replacements": 6,
+    "queued_fragments_dropped": 6,
+    "first_before_next_text_ms": 1281.556,
+    "first_before_next_text_cpu_ms": 131.029,
+    "joined_pcm_sha256": "0842060453b187b95638427d919a6fba10b789f1379ad311b3a7c28fe9a5275a",
+    "standalone_pcm_sha256": "f62e4f618cd8172e9e5fe2b0181bafa87558d4c3d44e2b6975be1d9ce462b9b4",
+    "replacement_ms": [
+      1550.826,
+      1056.542,
+      1709.863,
+      1181.393,
+      1127.944,
+      914.036
+    ],
+    "replacement_cpu_ms": [
+      163.453,
+      111.882,
+      167.023,
+      125.949,
+      143.553,
+      114.877
+    ]
+  },
+  "cases": [
+    "button",
+    "level",
+    "interrupted",
+    "schedule",
+    "book",
+    "tactics",
+    "playlist",
+    "view",
+    "delivery",
+    "road",
+    "headset",
+    "signal",
+    "island",
+    "train",
+    "price",
+    "glasses",
+    "meter",
+    "reserve",
+    "stop",
+    "why",
+    "careful",
+    "flag",
+    "resume",
+    "reading"
+  ],
+  "independent": {
+    "turns": 24,
+    "words": 273,
+    "errors": 22,
+    "errors_220": 14,
+    "last_word_error_220": 3,
+    "clicks": 0,
+    "break_count": 8,
+    "clipped": 0,
+    "all_joins": {
+      "count": 26,
+      "measured": 26,
+      "pitch_st": {
+        "median": 8.2186,
+        "p90": 10.9484,
+        "p95": 12.1526
+      },
+      "level_db": {
+        "median": 7.7308,
+        "p90": 15.5435,
+        "p95": 16.2029
+      },
+      "gap_ms": {
+        "median": 177.5,
+        "p90": 245.0,
+        "p95": 270.0
+      },
+      "loud_edges": 0
+    },
+    "commas": {
+      "count": 19,
+      "measured": 19,
+      "pitch_st": {
+        "median": 8.4643,
+        "p90": 11.0706,
+        "p95": 12.4896
+      },
+      "level_db": {
+        "median": 9.5673,
+        "p90": 15.6785,
+        "p95": 16.7943
+      },
+      "gap_ms": {
+        "median": 180.0,
+        "p90": 270.0,
+        "p95": 280.0
+      },
+      "loud_edges": 0
+    },
+    "metrics": {
+      "timbre": {
+        "median": 0.644,
+        "p90": 0.6689,
+        "p95": 0.6834
+      },
+      "within": {
+        "median": 0.7226,
+        "p90": 0.7961,
+        "p95": 0.813
+      },
+      "f0_hz": {
+        "median": 250.276,
+        "p90": 272.3812,
+        "p95": 282.0483
+      },
+      "span_st": {
+        "median": 9.103,
+        "p90": 10.9464,
+        "p95": 11.0925
+      },
+      "hnr_db": {
+        "median": 11.534,
+        "p90": 13.055,
+        "p95": 13.4876
+      },
+      "cpu_first": {
+        "median": 125.0212,
+        "p90": 190.6248,
+        "p95": 211.697
+      },
+      "cpu_required": {
+        "median": 125.0212,
+        "p90": 190.6248,
+        "p95": 211.697
+      },
+      "cpu_rtf": {
+        "median": 0.1266,
+        "p90": 0.1694,
+        "p95": 0.1805
+      },
+      "duration": {
+        "median": 4832.0,
+        "p90": 5764.2667,
+        "p95": 6176.0
+      },
+      "local_st_p95": {
+        "median": 2.8867,
+        "p90": 3.7572,
+        "p95": 3.8084
+      },
+      "dips_ms": {
+        "median": 225.0,
+        "p90": 391.0,
+        "p95": 417.0
+      }
+    },
+    "packet_cosine": {
+      "median": 0.7437,
+      "p90": 0.7913,
+      "p95": 0.8136
+    },
+    "continuation_cpu_ms": {
+      "median": 144.2903,
+      "p90": 229.664,
+      "p95": 278.086
+    }
+  },
+  "packet": {
+    "turns": 24,
+    "words": 273,
+    "errors": 27,
+    "errors_220": 15,
+    "last_word_error_220": 3,
+    "clicks": 0,
+    "break_count": 8,
+    "clipped": 0,
+    "all_joins": {
+      "count": 26,
+      "measured": 26,
+      "pitch_st": {
+        "median": 1.6088,
+        "p90": 7.07,
+        "p95": 9.27
+      },
+      "level_db": {
+        "median": 2.8832,
+        "p90": 7.7211,
+        "p95": 9.0902
+      },
+      "gap_ms": {
+        "median": 177.5,
+        "p90": 240.0,
+        "p95": 297.5
+      },
+      "loud_edges": 0
+    },
+    "commas": {
+      "count": 19,
+      "measured": 19,
+      "pitch_st": {
+        "median": 1.4274,
+        "p90": 2.8074,
+        "p95": 3.2236
+      },
+      "level_db": {
+        "median": 2.7446,
+        "p90": 7.1421,
+        "p95": 7.5648
+      },
+      "gap_ms": {
+        "median": 180.0,
+        "p90": 281.0,
+        "p95": 312.0
+      },
+      "loud_edges": 0
+    },
+    "metrics": {
+      "timbre": {
+        "median": 0.6342,
+        "p90": 0.6614,
+        "p95": 0.6713
+      },
+      "within": {
+        "median": 0.7015,
+        "p90": 0.7639,
+        "p95": 0.7674
+      },
+      "f0_hz": {
+        "median": 250.9775,
+        "p90": 272.9379,
+        "p95": 282.0464
+      },
+      "span_st": {
+        "median": 7.871,
+        "p90": 10.0319,
+        "p95": 10.2043
+      },
+      "hnr_db": {
+        "median": 11.469,
+        "p90": 12.8951,
+        "p95": 13.1382
+      },
+      "cpu_first": {
+        "median": 153.3693,
+        "p90": 244.197,
+        "p95": 292.8344
+      },
+      "cpu_required": {
+        "median": 153.3693,
+        "p90": 244.197,
+        "p95": 292.8344
+      },
+      "cpu_rtf": {
+        "median": 0.1439,
+        "p90": 0.2204,
+        "p95": 0.2333
+      },
+      "duration": {
+        "median": 4832.0,
+        "p90": 5764.2667,
+        "p95": 6176.0
+      },
+      "local_st_p95": {
+        "median": 2.9561,
+        "p90": 3.8778,
+        "p95": 3.9904
+      },
+      "dips_ms": {
+        "median": 225.0,
+        "p90": 400.0,
+        "p95": 468.0
+      }
+    },
+    "packet_cosine": {
+      "median": 0.7291,
+      "p90": 0.7823,
+      "p95": 0.8143
+    },
+    "continuation_cpu_ms": {
+      "median": 151.4204,
+      "p90": 291.2697,
+      "p95": 292.4289
+    }
+  },
+  "same_comma": {
+    "pairs": 19,
+    "only_separate": 0,
+    "only_linked": 0,
+    "pitch_st": {
+      "separate": {
+        "median": 8.4643,
+        "p90": 11.0706,
+        "p95": 12.4896
+      },
+      "linked": {
+        "median": 1.4274,
+        "p90": 2.8074,
+        "p95": 3.2236
+      },
+      "lower": 19,
+      "higher": 0,
+      "median_difference": -7.1211
+    },
+    "level_db": {
+      "separate": {
+        "median": 9.5673,
+        "p90": 15.6785,
+        "p95": 16.7943
+      },
+      "linked": {
+        "median": 2.7446,
+        "p90": 7.1421,
+        "p95": 7.5648
+      },
+      "lower": 15,
+      "higher": 4,
+      "median_difference": -8.3776
+    },
+    "gap": {
+      "separate": {
+        "median": 180.0,
+        "p90": 270.0,
+        "p95": 280.0
+      },
+      "linked": {
+        "median": 180.0,
+        "p90": 281.0,
+        "p95": 312.0
+      },
+      "lower": 9,
+      "higher": 9,
+      "median_difference": 0.0
+    }
+  },
+  "paired": {
+    "wer_points": {
+      "value": 1.0989,
+      "interval_95": [
+        0.35211,
+        2.08333
+      ]
+    },
+    "timbre": {
+      "value": -0.00955,
+      "interval_95": [
+        -0.0139,
+        -0.0026
+      ]
+    },
+    "within": {
+      "value": -0.00755,
+      "interval_95": [
+        -0.0272,
+        0.0
+      ]
+    },
+    "hnr_db": {
+      "value": -0.08,
+      "interval_95": [
+        -0.293,
+        0.0
+      ]
+    },
+    "span_st": {
+      "value": -0.9105,
+      "interval_95": [
+        -1.333,
+        -0.586
+      ]
+    },
+    "local_st_p95": {
+      "value": 0.05693,
+      "interval_95": [
+        0.0,
+        0.2632
+      ]
+    },
+    "cpu_first": {
+      "value": 22.22359,
+      "interval_95": [
+        -1.77577,
+        39.35721
+      ]
+    },
+    "cpu_rtf": {
+      "value": 0.00967,
+      "interval_95": [
+        -0.01174,
+        0.05144
+      ]
+    },
+    "dips_ms": {
+      "value": 0.0,
+      "interval_95": [
+        -10.0,
+        0.0
+      ]
+    },
+    "packet_cosine": {
+      "value": -0.0064,
+      "ci95": [
+        -0.02411,
+        0.0
+      ]
+    }
+  }
+}

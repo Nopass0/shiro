@@ -1,0 +1,33 @@
+{
+  "source": "44069a7bec1383d13f0e3549b41d104f5b9a0f48f3d1a4f0a5e70b922e5196a5",
+  "threads": 1,
+  "block": 64,
+  "probe": {
+    "cancelled": 6,
+    "reused_token": 3,
+    "exact_replacements": 6,
+    "queued_fragments_dropped": 6,
+    "first_before_next_text_ms": 80.981,
+    "first_before_next_text_cpu_ms": 78.125,
+    "joined_pcm_sha256": "8a41c885db90ec829ab2487fe238b4badd90127b600fe54c2321345bb7f70341",
+    "standalone_pcm_sha256": "2a6d697f6f58d8a2a5ea4f0bd1bc34ebaf8cca0940863e5e6cb8723427244fe2",
+    "replacement_ms": [
+      84.74,
+      84.781,
+      85.121,
+      85.208,
+      84.53,
+      85.185
+    ],
+    "replacement_cpu_ms": [
+      93.75,
+      78.125,
+      78.125,
+      93.75,
+      93.75,
+      78.125
+    ]
+  },
+  "os": "Windows Server 2025",
+  "run": "52654981470"
+}
