@@ -184,19 +184,24 @@ def tune(rows, method, w):
     return min(possible)
 
 
-def accepted(r, method, w, cut):
+def accepted(r, method, w, cut, seen=None):
     if r.parsed:
         return r.parsed
-    q = top(r, method, w)
+    if method == "seen":
+        q = top(r, "fit", w)
+        if not q or q[2:] not in seen:
+            return None
+    else:
+        q = top(r, method, w)
     return q[1] if q and q[0] >= cut else None
 
 
-def evaluate(rows, w, limits):
+def evaluate(rows, w, limits, seen=None):
     out = {}
     for method, cut in limits.items():
         tally = Counter()
         for row in rows:
-            answer = accepted(row, method, w, cut)
+            answer = accepted(row, method, w, cut, seen)
             if row.target is None:
                 tally["extra_on_reject" if answer else "rejected"] += 1
             elif answer is None:
@@ -220,10 +225,10 @@ def evaluate(rows, w, limits):
     return out
 
 
-def by_group(rows, w, limits):
+def by_group(rows, w, limits, seen=None):
     return {
         voice: evaluate(
-            [r for r in rows if r.voice == voice and r.source == "asr"], w, limits
+            [r for r in rows if r.voice == voice and r.source == "asr"], w, limits, seen
         )
         for voice in sorted({r.voice for r in rows})
     } | {
@@ -231,6 +236,7 @@ def by_group(rows, w, limits):
             [r for r in rows if r.voice == rows[0].voice and r.source == "typed"],
             w,
             limits,
+            seen,
         )
     }
 
@@ -285,20 +291,71 @@ def fit(folder, probe):
     }
 
 
+def vocab(rows, w, cut):
+    # Допустимы лишь фактически зарегистрированные подмены одного слова.
+    # Личные имена и строки каталога никогда не входят в массив.
+    seen = set()
+    rejected = set()
+    for row in rows:
+        candidate = top(row, "fit", w)
+        if (
+            candidate
+            and candidate[0] >= cut
+            and candidate[1] == row.target
+            and row.source == "asr"
+        ):
+            seen.add(candidate[2:])
+        for result, heard, fixed, *_ in row.extra:
+            if result != row.target:
+                rejected.add((heard, fixed))
+    return seen - rejected
+
+
+def freeze_vocab(folder, probe, path, out):
+    v = json.loads(path.read_bytes())
+    w = np.array(v["coefficients"], np.float32)
+    data = list(observations(folder, "fit"))
+    if (
+        summary(data)["voice_and_commands_sha256"]
+        != v["samples"]["fit"]["voice_and_commands_sha256"]
+    ):
+        raise ValueError("Другие тексты или распознавание исходных примеров")
+    seen = vocab(query(data, probe), w, v["limits"]["fit"])
+    with out.open("x", encoding="utf8") as f:
+        print(
+            "// Пары из обучающей выборки a9087eb после порога и проверки отказов.",
+            file=f,
+        )
+        print("pub(super) const ALLOWED: &[(&str,&str)] = &[", file=f)
+        for first, last in sorted(seen):
+            if not (
+                first.isalpha()
+                and last.isalpha()
+                and len(first) <= 15
+                and len(last) <= 15
+            ):
+                raise ValueError("Ожидалось одно слово")
+            print(f'    ("{first}", "{last}"),', file=f)
+        print("];", file=f)
+
+
 def hold(folder, probe, path, parity=None):
     v = json.loads(path.read_bytes())
     w = np.array(v["coefficients"], np.float32)
     data = list(observations(folder, "test"))
     rows = query(data, probe)
+    seen = vocab(query(list(observations(folder, "fit")), probe), w, v["limits"]["fit"])
+    limits = v["limits"] | {"seen": v["limits"]["fit"]}
     proof = {
         "training_sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
         "samples": summary(data),
-        "results": by_group(rows, w, v["limits"]),
+        "results": by_group(rows, w, limits, seen),
+        "seen_count": len(seen),
     }
     if parity:
         check = query(data, parity, features=False)
         for row, line in zip(rows, check, strict=True):
-            proposed = accepted(row, "fit", w, v["limits"]["fit"])
+            proposed = accepted(row, "seen", w, limits["seen"], seen)
             if line != ("\t".join(proposed) if proposed else "-"):
                 raise ValueError("Клиент выдал другую рекомендацию")
         proof["rust_parity"] = len(rows)
@@ -331,7 +388,11 @@ if __name__ == "__main__":
     parser.add_argument("--hold", type=Path)
     parser.add_argument("--client", type=Path)
     parser.add_argument("--export", type=Path)
+    parser.add_argument("--vocab", type=Path)
     a = parser.parse_args()
+    if a.vocab:
+        freeze_vocab(a.root, a.probe, a.report, a.vocab)
+        raise SystemExit()
     result = (
         fit(a.root, a.probe) if not a.hold else hold(a.root, a.probe, a.hold, a.client)
     )

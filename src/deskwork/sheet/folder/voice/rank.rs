@@ -6,6 +6,9 @@ use super::repair::{self, Candidate};
 mod model;
 use model::{GAP, LIMIT, WEIGHTS};
 
+#[path = "rank_seen.rs"]
+mod seen;
+
 fn logit(item: &Candidate) -> f32 {
     item.input.iter().zip(WEIGHTS).map(|(x, w)| x * w).sum()
 }
@@ -23,6 +26,9 @@ pub(super) fn propose(body: &str, names: &[&str]) -> Option<Candidate> {
         return None;
     }
     if rows.any(|item| item.query != best.query && p - logit(&item) < GAP) {
+        return None;
+    }
+    if !seen::ALLOWED.contains(&(best.heard.as_str(), best.suggested)) {
         return None;
     }
     Some(best)
