@@ -12,7 +12,15 @@ mod sight;
 #[cfg(test)]
 mod tests;
 mod trial;
+#[cfg(windows)]
+mod ui;
 fn main() {
+    #[cfg(windows)]
+    if let Err(e) = ui::run() {
+        eprintln!("{e}");
+        std::process::exit(2);
+    }
+
     #[cfg(not(windows))]
     eprintln!("Ши́ро · Маяки поддерживает Windows 10 и 11 x64.");
 }

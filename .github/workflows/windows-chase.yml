@@ -1,0 +1,137 @@
+name: Shiro Chase on Windows
+
+on:
+  workflow_dispatch:
+    inputs:
+      compiler:
+        description: Rust toolchain for the native Windows MSVC build
+        type: choice
+        options:
+          - stable
+          - '1.100.1'
+        default: '1.100.1'
+
+# Manually invoked, simulated movement only, local messages to one owned HWND.
+permissions:
+  contents: read
+
+jobs:
+  chase:
+    name: Closed-loop pursuit from RGB
+    runs-on: windows-2025
+    timeout-minutes: 12
+    env:
+      CHANNEL: ${{ inputs.compiler }}
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Identify Windows and compile the unchanged Rust sources
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ($env:CHANNEL -notin @('stable','1.100.1')) { throw 'Unexpected toolchain' }
+          if ($env:CHANNEL -ne 'stable') {
+            rustup toolchain install $env:CHANNEL --profile minimal --no-self-update
+            if ($LASTEXITCODE -ne 0) { throw 'Missing Rust compiler' }
+          }
+          $cc = "+$env:CHANNEL"
+          $version = rustc $cc --version
+          if ($LASTEXITCODE -ne 0) { throw 'Compiler version unavailable' }
+          $hostInfo = rustc $cc --version --verbose | Select-String '^host:'
+          if ($hostInfo -notmatch 'x86_64-pc-windows-msvc') { throw 'MSVC x64 required' }
+          New-Item -Type Directory -Path staging/chase | Out-Null
+          $os = Get-CimInstance Win32_OperatingSystem
+          $cpu = Get-CimInstance Win32_Processor | Select-Object -First 1
+          $meta = [ordered]@{
+            commit = $env:GITHUB_SHA
+            rust = $version
+            target = 'x86_64-pc-windows-msvc'
+            cpu = $cpu.Name
+            logical_processors = $cpu.NumberOfLogicalProcessors
+            os = $os.Caption
+            version = $os.Version
+            arch = $os.OSArchitecture
+          }
+          $meta | Format-List
+          $meta | ConvertTo-Json | Set-Content -Encoding utf8 staging/chase/runner.json
+          $flags = @('--edition=2021','-Ctarget-cpu=x86-64','-Copt-level=3','-Ccodegen-units=1')
+          rustc $cc @flags --test integrations/chase/src/main.rs -o staging/tests.exe
+          if ($LASTEXITCODE -ne 0) { throw 'Test compilation failed' }
+          .\staging\tests.exe --test-threads=1
+          if ($LASTEXITCODE -ne 0) { throw 'Unit tests failed' }
+          rustc $cc @flags -Cpanic=abort integrations/chase/src/main.rs -o staging/ShiroChase.exe
+          if ($LASTEXITCODE -ne 0) { throw 'Application compilation failed' }
+      - name: Verify change of command, variable gain, frame loss and a missing target
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $root = (Resolve-Path staging).Path
+          $proc = Start-Process -FilePath "$root\ShiroChase.exe" -ArgumentList '--self-test' -WorkingDirectory $root -PassThru
+          if (!$proc.WaitForExit(150000)) {
+            $proc.Kill()
+            throw 'Window test did not terminate'
+          }
+          Add-Type -AssemblyName System.Drawing
+          foreach ($label in 'ready','before','redirect','jump','hit','finish','moving','shift','stop','absent') {
+            $source = "$root\chase-check\$label.bmp"
+            if (!(Test-Path -LiteralPath $source -PathType Leaf)) {
+              if ($proc.ExitCode -eq 0) { throw "Missing canvas $label" }
+              continue
+            }
+            $bitmap = [System.Drawing.Bitmap]::new($source)
+            try {
+              if ($bitmap.Width -ne 1280 -or $bitmap.Height -ne 824) { throw "Unexpected canvas size $label" }
+              $bitmap.Save("$root\chase\$label.png", [System.Drawing.Imaging.ImageFormat]::Png)
+            } finally { $bitmap.Dispose() }
+          }
+          if ($proc.ExitCode -ne 0) {
+            if (Test-Path -LiteralPath "$root\chase-check\error.txt") { Get-Content -LiteralPath "$root\chase-check\error.txt" }
+            throw "Closed-loop pursuit failed with code $($proc.ExitCode)"
+          }
+          Copy-Item -LiteralPath "$root\chase-check\summary.json" -Destination "$root\chase\summary.json"
+          Get-Content -LiteralPath "$root\chase\summary.json"
+          $report = Get-Content -LiteralPath "$root\chase\summary.json" -Raw | ConvertFrom-Json
+          if ($report.seed -ne 16006 -or $report.trials.Count -ne 4 -or $report.idle.timer_polls -ne 0 -or $report.scheduler -notmatch '^waitable_') {
+            throw 'Incomplete or unexpected diagnostic'
+          }
+          $first, $change, $stop, $absent = $report.trials
+          if ($first.switch -le 1 -or $first.rate -ne 'Mixed' -or $change.rate -ne 'Drop' -or $change.drops -lt 1 -or $change.scene -ne 5) {
+            throw 'The confirmed target or the camera shift was missing'
+          }
+          foreach ($test in $first, $change) {
+            if ($test.state -ne 'Done' -or $test.goals -ne 3 -or $test.joint -lt 1 -or !$test.mapper) { throw 'No successful combined action' }
+          }
+          if ($stop.state -ne 'Interrupted' -or $stop.freeze_last -lt 1 -or ($stop.ticks - $stop.freeze_last) -ne 4) { throw 'Camera loss not recognized' }
+          if ($absent.scene -ne 6 -or $absent.marks -ne 0 -or $absent.ticks -ne 80) { throw 'False alarm on missing target' }
+          $frames = 0
+          $polls = 0
+          foreach ($test in $report.trials) {
+            if ($test.stale -ne 0 -or $test.wrong -ne 0) { throw 'Stale or incorrect mark' }
+            $frames += $test.fresh
+            $polls += $test.ticks
+          }
+          if ($report.ms.fresh_decision.n -ne $frames -or $report.ms.step_and_dib.n -ne $polls -or $report.active.timer_polls -ne $polls) {
+            throw 'Step or frame accounting failed'
+          }
+      - name: Upload only private application frames and diagnostics
+        if: ${{ always() }}
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: shiro-chase
+          retention-days: 3
+          if-no-files-found: error
+          path: |
+            staging/chase/runner.json
+            staging/chase/summary.json
+            staging/chase/ready.png
+            staging/chase/before.png
+            staging/chase/redirect.png
+            staging/chase/jump.png
+            staging/chase/hit.png
+            staging/chase/finish.png
+            staging/chase/moving.png
+            staging/chase/shift.png
+            staging/chase/stop.png
+            staging/chase/absent.png
