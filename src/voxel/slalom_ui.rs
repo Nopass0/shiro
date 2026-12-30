@@ -30,6 +30,14 @@ mod optics;
 #[path = "slalom_thread.rs"]
 mod runner;
 
+#[path = "slalom_timer.rs"]
+mod timer;
+
+fn jump_model() -> &'static timer::Clock {
+    static MODEL: std::sync::OnceLock<timer::Clock> = std::sync::OnceLock::new();
+    MODEL.get_or_init(|| timer::Clock::read(include_bytes!("../../models/gain_visual.bin")))
+}
+
 enum TargetRequest {
     Switch,
     Colour(usize),
@@ -57,6 +65,8 @@ pub(super) struct Arena {
     optics: optics::Settings,
     calibration: Option<Box<Sensor>>,
     estimate: Option<f32>,
+    jump_timer: Option<Box<timer::Visual>>,
+    jump_note: Option<(u32, u8)>,
     cadence: Cadence,
     clock: VisualClock,
     seen: u32,
@@ -115,6 +125,8 @@ impl Arena {
             optics: optics::Settings::default(),
             calibration: None,
             estimate: None,
+            jump_timer: None,
+            jump_note: None,
             cadence: Cadence::default(),
             clock: VisualClock::default(),
             first: 0,
@@ -160,6 +172,8 @@ impl Arena {
         self.clock.reset();
         self.cadence.reset();
         self.calibration = None;
+        self.jump_timer = None;
+        self.jump_note = None;
         self.next_goal = None;
         self.latest = Decision::default();
     }
@@ -647,10 +661,22 @@ impl Arena {
             self.manual()
         };
         // Adjust at the actuator, never on a pending action or manual input.
-        let a = match &mut self.calibration {
+        let mut a = match &mut self.calibration {
             Some(sensor) if sparse && self.optics.adapt => sensor.apply(a),
             _ => a,
         };
+        if sparse && self.optics.retime {
+            // Only visual history and previously requested controls are
+            // visible to the clock. The environment applies lost steps later.
+            let timer = self.jump_timer.get_or_insert_with(Default::default);
+            timer.observe(&self.driver, a, fresh);
+            let (mask, request) =
+                timer.command(jump_model(), a, self.delay, self.estimate.unwrap_or(1.), 0.);
+            a.mask = mask;
+            if let Some((_, _, wait)) = request {
+                self.jump_note = Some((self.course.ticks, wait));
+            }
+        }
         let cost = t.elapsed().as_secs_f32() * 1000.;
         self.latency = if self.latency == 0. {
             cost
@@ -666,6 +692,12 @@ impl Arena {
         let base = self.course.scale;
         if sparse {
             self.course.scale *= self.optics.factor(self.course.seed, self.course.ticks);
+            if self
+                .optics
+                .drops_sprint(self.course.seed, self.course.ticks)
+            {
+                a.mask &= !32;
+            }
         }
         #[cfg(test)]
         let target = self.course.goal;
@@ -945,7 +977,7 @@ impl Arena {
             }
             ui.add_space(6.);
             let w=ui.available_width();
-            let reserve=(if w<560.{264.}else{205.})+if !self.auto {0.}else if w<610.{70.}else{35.}+if self.auto && self.economy {32.}else{0.};
+            let reserve=(if w<560.{264.}else{205.})+if !self.auto {0.}else if w<610.{70.}else{35.}+if self.auto && self.economy {62.}else{0.};
             let width=w.min((h-reserve).max(158.)*16./9.).clamp(16.,1152.);
             ui.vertical_centered(|ui|self.show(ui,width));
             ui.add_space(6.);

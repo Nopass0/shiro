@@ -23,6 +23,7 @@ struct Snapshot {
     driver: Driver,
     latest: Decision,
     estimate: Option<f32>,
+    jump_note: Option<(u32, u8)>,
     seen: u32,
     together: u32,
     turns: u32,
@@ -91,6 +92,8 @@ impl Arena {
             optics: self.optics,
             calibration: self.calibration.clone(),
             estimate: self.estimate,
+            jump_timer: self.jump_timer.clone(),
+            jump_note: self.jump_note,
             cadence: self.cadence.clone(),
             clock: self.clock.clone(),
             seen: self.seen,
@@ -133,6 +136,7 @@ impl Arena {
             driver: self.driver.clone(),
             latest: self.latest,
             estimate: self.estimate,
+            jump_note: self.jump_note,
             seen: self.seen,
             together: self.together,
             turns: self.turns,
@@ -185,6 +189,7 @@ impl Arena {
             self.driver = p.driver;
             self.latest = p.latest;
             self.estimate = p.estimate;
+            self.jump_note = p.jump_note;
             self.seen = p.seen;
             self.together = p.together;
             self.turns = p.turns;
@@ -359,10 +364,12 @@ mod tests {
         a.economy = true;
         a.delay = 2;
         a.optics.adapt = true;
+        a.optics.retime = true;
         a.begin(true);
         a.step();
         let mut w = a.worker_copy();
         assert!(w.optics.adapt && w.calibration.is_some());
+        assert!(w.optics.retime && w.jump_timer.is_some());
         w.step();
         assert_ne!(a.context(), w.context());
         let captured = w.estimate;
@@ -370,14 +377,17 @@ mod tests {
         a.estimate = None;
         a.lane = Some(fake_lane(&a));
         let channel = a.lane.as_ref().unwrap().mailbox.clone();
+        w.jump_note = Some((1, 4));
         w.publish(&channel, 0);
         a.receive();
         assert_eq!(a.estimate, captured);
+        assert_eq!(a.jump_note, w.jump_note);
         assert_eq!(a.context(), w.context());
         assert_eq!(a.latest, w.latest);
         a.pause();
         assert!(a.calibration.is_none() && a.lane.is_none());
-        assert!(w.calibration.is_some());
+        assert!(a.jump_timer.is_none() && a.jump_note.is_none());
+        assert!(w.jump_timer.is_some() && w.calibration.is_some());
         a.begin(true);
         assert_eq!(a.estimate, None);
     }

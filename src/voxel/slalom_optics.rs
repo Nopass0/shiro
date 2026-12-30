@@ -1,4 +1,4 @@
-//! In-app sensitivity exercise. There is no OS mouse input or output here.
+//! In-app sensitivity and speed exercises. There is no OS mouse input or output here.
 use super::super::scene::Rng;
 use super::{Arena, RichText, Ui, MINT, MUTED};
 
@@ -14,13 +14,29 @@ enum Change {
 pub(super) struct Settings {
     change: Change,
     pub(super) adapt: bool,
+    sprint_loss: u32,
+    pub(super) retime: bool,
 }
 
 fn onset(seed: u32) -> u32 {
     52 + Rng(seed.wrapping_mul(97513) ^ 0xb513776c).pick(25)
 }
 
+fn loss_window(seed: u32) -> (u32, u32, u32) {
+    let mut rng = Rng(seed ^ 0x3a4b_0f71);
+    let start = 30 + rng.pick(48);
+    let end = start + 51 + rng.pick(56);
+    (start, end, rng.pick(3))
+}
+
 impl Settings {
+    pub(super) fn drops_sprint(self, seed: u32, tick: u32) -> bool {
+        if self.sprint_loss == 0 {
+            return false;
+        }
+        let (start, end, phase) = loss_window(seed);
+        (start..end).contains(&tick) && (tick + phase) % 3 < self.sprint_loss
+    }
     pub(super) fn factor(self, seed: u32, tick: u32) -> f32 {
         if self.change == Change::Steady || tick < onset(seed) {
             return 1.;
@@ -41,7 +57,11 @@ impl Arena {
             "double" => Change::Double,
             _ => panic!("unknown test sensitivity"),
         };
-        self.optics = Settings { change, adapt };
+        self.optics = Settings {
+            change,
+            adapt,
+            ..Default::default()
+        };
         self.optical_samples = Some(Vec::with_capacity(480));
     }
     pub(super) fn optical_controls(&mut self, ui: &mut Ui) {
@@ -68,6 +88,31 @@ impl Arena {
                     .on_hover_text("Множители относительно начала забега. При паузе настройка по кадрам сбрасывается.");
             }
         });
+        ui.horizontal_wrapped(|ui| {
+            ui.label(RichText::new("Сбой бега").size(13.).color(MUTED))
+                .on_hover_text("В середине трассы модель продолжает нажимать бег. Среда пропускает часть этих команд. Например, ⅓ означает один пропуск из трёх. Смена настройки перезапустит забег.");
+            for (n, title) in ["Нет", "1/3", "2/3", "Полный"].iter().enumerate() {
+                ui.selectable_value(&mut settings.sprint_loss, n as u32, *title);
+            }
+            ui.checkbox(&mut settings.retime, "Подстроить прыжок")
+                .on_hover_text("Ши́ро оценит по кадрам время до ворот и отложит запрос прыжка до 400 мс. Фактическую скорость она не получает.");
+            if settings.sprint_loss != 0 && self.course.ticks > 0 {
+                let (start, end, _) = loss_window(self.course.seed);
+                let label = match self.course.ticks-1 {
+                    i if i >= end => "Бег восстановлен",
+                    i if i >= start && settings.sprint_loss == 3 => "Только шаг",
+                    i if i >= start => "Бег с перебоями",
+                    _ => "Бег доступен",
+                };
+                ui.label(RichText::new(label).size(13.).color(MINT));
+            }
+            if let Some((at, wait)) = self.jump_note {
+                if self.course.ticks.saturating_sub(at) <= 24 && wait != 0 {
+                    let ms = u32::from(wait)*50;
+                    ui.label(RichText::new(format!("Прыжок +{ms} мс")).size(13.).color(MINT));
+                }
+            }
+        });
         if settings != self.optics {
             self.restart(self.course.seed, self.first);
             self.optics = settings;
@@ -88,6 +133,7 @@ mod tests {
         a.optics = Settings {
             change: if half { Change::Half } else { Change::Double },
             adapt,
+            ..Default::default()
         };
         a.begin(true);
         a
@@ -126,6 +172,140 @@ mod tests {
             "before={yaw}"
         );
         assert!(a.calibration.is_none() && a.estimate.is_none());
+    }
+
+    fn speed_trial(retime: bool) -> Arena {
+        let mut a = Arena::new(1371911);
+        a.delay = 2;
+        a.economy = true;
+        a.optics = Settings {
+            adapt: true,
+            retime,
+            sprint_loss: 3,
+            ..Default::default()
+        };
+        a.begin(true);
+        a
+    }
+
+    fn drive(a: &mut Arena) {
+        let order = match a.course.ticks {
+            22 | 151 => Some("чередуй цвета"),
+            80 => Some("оставь цвет"),
+            93 => Some("смени цвет"),
+            _ => None,
+        };
+        if let Some(message) = order {
+            assert!(a.live_reply(message, true).is_some());
+        }
+        a.step();
+    }
+
+    // A direct call to Arena::step measures CPU work. It does not include the
+    // 50 ms game interval, an OS event queue, UI composition or speech.
+    fn timings(values: impl Iterator<Item = f32>) -> serde_json::Value {
+        let mut v = values.collect::<Vec<_>>();
+        assert!(!v.is_empty() && v.iter().all(|x| x.is_finite() && *x >= 0.));
+        v.sort_unstable_by(f32::total_cmp);
+        let us = |p: usize| (v[(p * v.len()).div_ceil(100) - 1] * 1000.).round() as u32;
+        serde_json::json!({
+            "n": v.len(), "p50_us": us(50), "p95_us": us(95),
+            "p99_us": us(99), "max_us": us(100),
+            "over_50ms": v.iter().filter(|&&ms| ms > 50.).count(),
+        })
+    }
+
+    #[test]
+    fn speed_drop_replays_development_course_with_commands() {
+        assert_eq!(loss_window(1371911), (47, 138, 1));
+        for retime in [false, true] {
+            let mut a = speed_trial(retime);
+            a.clock_samples = Some(Vec::with_capacity(480));
+            let mut jumps = vec![];
+            let mut plans = vec![];
+            while a.active {
+                let at = a.course.ticks;
+                let before = a.course.jumps;
+                drive(&mut a);
+                if (47..138).contains(&at) {
+                    assert_eq!(a.latest.mask & 32, 0);
+                }
+                if before != a.course.jumps {
+                    jumps.push(at);
+                }
+                if let Some((tick, wait)) = a.jump_note {
+                    if tick == at {
+                        plans.push((tick, wait));
+                    }
+                }
+            }
+            if retime {
+                assert_eq!(a.course.state, State::Complete);
+                assert_eq!((a.course.ticks, a.course.faults), (243, 0));
+                assert_eq!(plans, [(118, 7), (159, 6)]);
+                assert_eq!(jumps, [125, 165]);
+            } else {
+                assert_eq!(a.course.state, State::WrongGate);
+                assert_eq!((a.course.ticks, a.course.faults), (139, 2));
+            }
+            assert!(a.jump_timer.is_none() && a.jump_note.is_none());
+            let tape = a.clock_samples.as_ref().unwrap();
+            assert_eq!(tape.len(), a.course.ticks as usize);
+            assert!(tape.iter().all(|row| row[2] >= row[1]));
+            let summary = serde_json::json!({
+                "route": a.course.seed, "retime": retime,
+                "gate": a.course.done, "faults": a.course.faults,
+                "state": format!("{:?}", a.course.state),
+                "plans": plans, "launches": jumps,
+                "decision": timings(tape.iter().map(|r| r[1])),
+                "decision_from_frame": timings(tape.iter().filter(|r| r[0] > 0.).map(|r| r[1])),
+                "decision_from_memory": timings(tape.iter().filter(|r| r[0] == 0.).map(|r| r[1])),
+                "simulation": timings(tape.iter().map(|r| r[2])),
+            });
+            println!("SHIRO_SLALOM_LATENCY {summary}");
+        }
+    }
+
+    #[test]
+    fn pausing_drops_a_pending_jump_and_restores_manual_controls() {
+        let mut a = speed_trial(true);
+        for _ in 0..119 {
+            drive(&mut a);
+        }
+        assert_eq!(a.jump_note, Some((118, 7)));
+        a.pause();
+        assert!(a.jump_timer.is_none() && a.jump_note.is_none());
+        a.begin(false);
+        for _ in 0..9 {
+            a.keys[0] = true;
+            a.step();
+            assert_eq!(a.latest.mask & 16, 0);
+            assert!(a.jump_timer.is_none() && a.jump_note.is_none());
+        }
+        a.restart(1371911, 0);
+        a.economy = false;
+        a.begin(true);
+        a.step();
+        assert!(a.jump_timer.is_none());
+    }
+
+    #[test]
+    fn partial_loss_is_local_to_the_configured_window() {
+        let (start, end, _) = loss_window(1371911);
+        for n in 0..=3 {
+            let opts = Settings {
+                sprint_loss: n,
+                ..Default::default()
+            };
+            assert!(!opts.drops_sprint(1371911, start - 1));
+            assert!(!opts.drops_sprint(1371911, end));
+            for i in start..end - 2 {
+                let count = (i..i + 3)
+                    .filter(|&tick| opts.drops_sprint(1371911, tick))
+                    .count();
+                assert_eq!(count, n as usize);
+            }
+        }
     }
 
     #[test]
