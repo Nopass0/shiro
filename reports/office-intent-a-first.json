@@ -1,0 +1,64 @@
+{
+  "dataset_sha256_lf": "a6d88953399946857044e9b28bdb680ddc1829e52b408e868e8b6dbf3c02a001",
+  "cases": 10,
+  "positive": 7,
+  "matched": 0,
+  "needed_refusal": 3,
+  "refused_correctly": 3,
+  "wrong_choice": 0,
+  "abstained_on_positive": 7,
+  "median_us": 76.5,
+  "max_us": 3398,
+  "details": [
+    {
+      "id": 1,
+      "target": "21",
+      "answer": "-"
+    },
+    {
+      "id": 2,
+      "target": "21",
+      "answer": "-"
+    },
+    {
+      "id": 3,
+      "target": "12",
+      "answer": "-"
+    },
+    {
+      "id": 4,
+      "target": "11",
+      "answer": "-"
+    },
+    {
+      "id": 5,
+      "target": "22",
+      "answer": "-"
+    },
+    {
+      "id": 6,
+      "target": "12",
+      "answer": "-"
+    },
+    {
+      "id": 7,
+      "target": "22",
+      "answer": "-"
+    },
+    {
+      "id": 8,
+      "target": "-",
+      "answer": "-"
+    },
+    {
+      "id": 9,
+      "target": "-",
+      "answer": "-"
+    },
+    {
+      "id": 10,
+      "target": "-",
+      "answer": "-"
+    }
+  ]
+}
