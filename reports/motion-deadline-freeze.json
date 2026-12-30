@@ -1,0 +1,21 @@
+{
+  "files": {
+    "integrations/course/deadline_check.rs": "38dcd2ac4e71978b980b4a8d569c00d9b109b66c6d62956698a5dc984fe19d00",
+    "integrations/course/src/deadline.rs": "eb2906ece2caef248793a35822c00041208f0b0f67f2beb67afff597e4a4e5da",
+    "bench/motion_recovery_deadline.py": "7ce90da89313cc812979d307e98739e7d21c2a1a8730a491bc70a2b8f22cd535",
+    "reports/motion-recovery-audit-freeze.json": "326c99ad095657c259ca8c1d59d559af6c18db8f67e5eb4fc171bf67d28d8337",
+    "reports/motion-recovery-audit.json": "6ebf33bc1dd349a931b3ba53929f5a4706192eee244a6077000d08c3263e9810"
+  },
+  "starts": {
+    "replay": {
+      "ordinary": 73110,
+      "wide": 99390
+    },
+    "new": {
+      "ordinary": 67521,
+      "wide": 96601
+    }
+  },
+  "cards_per_block": 48,
+  "test": "Half, Mixed and Drop freeze immediately after the first loss alarm. All schedules also freeze after tick 33 + seed mod 17 or run with no fault as a negative control. Trigger denotes the most recent fresh frame. Require zero input on stale frames, zero changed actions before the fault or on healthy runs, expiry exactly four ticks from the last fresh observation in every exposed run, and at least 75% exposure for the alarm trials."
+}
