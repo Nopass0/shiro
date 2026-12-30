@@ -1,6 +1,6 @@
 """Unseen natural speech. Spoken words define a retrieval problem with decoys.
 
-The "screen" here is an oracle list of 14 text captions, not OCR or a screenshot.
+The screen is represented by a known list of captions (3 to 48 in paired trials).
 No speaker, audio, caption, or per-record identifier is in the report. Do not
 train on any of these shards. Delete each verified partition before the next.
 """
@@ -131,6 +131,8 @@ def run(work, dest, graph, *, paired=False):
     results = {}
     by_cue = {}
     timing = []
+    if work is not None:
+        Path(work).mkdir(parents=True, exist_ok=True)
     for i in range(len(FILES)):
         with tempfile.TemporaryDirectory(dir=work) as tmp:
             path = download(Path(tmp), i)

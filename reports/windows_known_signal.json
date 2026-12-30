@@ -1,0 +1,204 @@
+{
+  "windows_run": 52782764538,
+  "commit": "016b9d5",
+  "mode": "egui scripted pointer events with synthetic PCM fed in real time. No physical capture.",
+  "windows": {
+    "wav_seconds_sha256": {
+      "other.wav": [
+        2.56,
+        "7ecc359fb7848dd9a221c8299433876ae64a269e1c7727d08cca071cc30ceab9"
+      ],
+      "replay.wav": [
+        2.816,
+        "7f49f0f534182a961809acc0996075ca606ea0dda632aa3e3424edbfcfe9bcb2"
+      ],
+      "signal.wav": [
+        2.56,
+        "b6cd3dbfea84ec6b88e9820dc30cb4d293c4c6b669f8f74bc893536b7097fa3b"
+      ]
+    },
+    "trace": {
+      "enrollment": [
+        {
+          "frames": 0,
+          "kind": "record",
+          "ms": 7
+        },
+        {
+          "frames": 8,
+          "kind": "record",
+          "ms": 226
+        },
+        {
+          "frames": 16,
+          "kind": "record",
+          "ms": 481
+        },
+        {
+          "frames": 24,
+          "kind": "record",
+          "ms": 738
+        },
+        {
+          "frames": 32,
+          "kind": "record",
+          "ms": 1000
+        },
+        {
+          "frames": 40,
+          "kind": "record",
+          "ms": 1249
+        },
+        {
+          "frames": 48,
+          "kind": "record",
+          "ms": 1505
+        },
+        {
+          "frames": 56,
+          "kind": "record",
+          "ms": 1762
+        },
+        {
+          "frames": 64,
+          "kind": "record",
+          "ms": 2018
+        },
+        {
+          "frames": 72,
+          "kind": "record",
+          "ms": 2273
+        },
+        {
+          "max_input_lag_us": 794
+        },
+        {
+          "frames": null,
+          "kind": "stored",
+          "ms": 2533
+        }
+      ],
+      "erase": [],
+      "other": [
+        {
+          "frames": null,
+          "kind": "listen",
+          "ms": 0
+        },
+        {
+          "max_input_lag_us": 637
+        }
+      ],
+      "replay": [
+        {
+          "frames": null,
+          "kind": "match",
+          "ms": 1123
+        },
+        {
+          "max_input_lag_us": 757
+        }
+      ]
+    }
+  },
+  "linux": {
+    "wav_seconds_sha256": {
+      "other.wav": [
+        2.56,
+        "7ecc359fb7848dd9a221c8299433876ae64a269e1c7727d08cca071cc30ceab9"
+      ],
+      "replay.wav": [
+        2.816,
+        "7f49f0f534182a961809acc0996075ca606ea0dda632aa3e3424edbfcfe9bcb2"
+      ],
+      "signal.wav": [
+        2.56,
+        "b6cd3dbfea84ec6b88e9820dc30cb4d293c4c6b669f8f74bc893536b7097fa3b"
+      ]
+    },
+    "trace": {
+      "enrollment": [
+        {
+          "frames": 0,
+          "kind": "record",
+          "ms": 27
+        },
+        {
+          "frames": 8,
+          "kind": "record",
+          "ms": 226
+        },
+        {
+          "frames": 16,
+          "kind": "record",
+          "ms": 482
+        },
+        {
+          "frames": 24,
+          "kind": "record",
+          "ms": 739
+        },
+        {
+          "frames": 32,
+          "kind": "record",
+          "ms": 993
+        },
+        {
+          "frames": 40,
+          "kind": "record",
+          "ms": 1250
+        },
+        {
+          "frames": 48,
+          "kind": "record",
+          "ms": 1506
+        },
+        {
+          "frames": 56,
+          "kind": "record",
+          "ms": 1793
+        },
+        {
+          "frames": 64,
+          "kind": "record",
+          "ms": 2020
+        },
+        {
+          "frames": 72,
+          "kind": "record",
+          "ms": 2275
+        },
+        {
+          "max_input_lag_us": 23027
+        },
+        {
+          "frames": null,
+          "kind": "stored",
+          "ms": 2544
+        }
+      ],
+      "erase": [
+        {
+          "frames": null,
+          "kind": "idle",
+          "ms": 5
+        }
+      ],
+      "other": [
+        {
+          "max_input_lag_us": 21694
+        }
+      ],
+      "replay": [
+        {
+          "frames": null,
+          "kind": "match",
+          "ms": 1121
+        },
+        {
+          "max_input_lag_us": 8316
+        }
+      ]
+    }
+  }
+}
