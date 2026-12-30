@@ -1,0 +1,61 @@
+{
+  "test": "Offline file validation only, no installed game, no launch or mod actions",
+  "system": "Wine 12.0-rc2 on Linux, isolated C: drive",
+  "runtime": "CPython 3.12.10 AMD64, Windows embeddable, extracted from Shiro-Win64-Lite.zip",
+  "sha256": {
+    "runtime/python.exe": "4d6f5f81a4bca11191c4c7c6b43632694d0a4ce74e068619d8fdc161d469859a",
+    "runtime/python312.zip": "fb131c0ef7e35cc5250a74c8cd18744bf4115fb8163710711f3758d7df3d1f88",
+    "Shiro-Motion-1.21.1.zip": "127c83b134bd77f3afad9132df6b62ef8e1a0bee6dde44da0f5bc02f69cb35a8",
+    "shiro-motion-1.21.1-timing.jar": "20d31079874a2beae46bd46571abfbf41852692f2fa2c71865edfa45de2a39be",
+    "shiro-motion-1.21.1-timing_alternate.jar": "602f65431e88f9395f72e45b8be01513e37cdec4579ca285f2aa6510c28bbd46",
+    "fabric-api-0.116.6+1.21.1.jar": "cc531256ecce945b65b179bcedc45ca40b69d7364b95448d255270bb6fccaac8",
+    "loader_profile_sample": "34f01c8c14acc7e181821b557e3c61d47c6c10ce6008f859292affbc71f3b0a3"
+  },
+  "loader_profile": "https://meta.fabricmc.net/v2/versions/loader/1.21.1/0.16.14/profile/json",
+  "api": "https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api/0.116.6+1.21.1/fabric-api-0.116.6+1.21.1.jar",
+  "java_release_source": "OpenJDK 21.0.13 on Linux, reading only the release metadata",
+  "cases": [
+    {
+      "case": "valid",
+      "exit_code": 0,
+      "ok": 4,
+      "warning": 0,
+      "error": 0
+    },
+    {
+      "case": "quick",
+      "exit_code": 1,
+      "ok": 2,
+      "warning": 2,
+      "error": 0
+    },
+    {
+      "case": "duplicate",
+      "exit_code": 2,
+      "ok": 3,
+      "warning": 0,
+      "error": 1
+    },
+    {
+      "case": "alternate",
+      "exit_code": 0,
+      "ok": 4,
+      "warning": 0,
+      "error": 0
+    },
+    {
+      "case": "too_old_java",
+      "exit_code": 2,
+      "ok": 3,
+      "warning": 0,
+      "error": 1
+    },
+    {
+      "case": "wrong_game",
+      "exit_code": 2,
+      "ok": 3,
+      "warning": 0,
+      "error": 1
+    }
+  ]
+}
