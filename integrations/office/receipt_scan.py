@@ -74,7 +74,7 @@ class Reading:
     number: tuple[int, int, int, int] | None = None
 
 
-def components(gray):
+def components(gray, *, grid=False):
     """Независимые горизонтальные строки и слова. Сохраняем соседние цифры."""
     h, w = gray.shape
     # Сглаженный перепад освещения для фото бумаги и экрана.
@@ -87,6 +87,18 @@ def components(gray):
     for kernel in ((1, 69), (71, 1)):
         straight = cv2.morphologyEx(binary, cv2.MORPH_OPEN, np.ones(kernel, np.uint8))
         binary = cv2.subtract(binary, straight)
+    if grid:
+        # Короткие линии цветной шапки также похожи на вертикальную
+        # черту. Порог берём из реальных размеров глифов этой страницы.
+        count, _, stats, _ = cv2.connectedComponentsWithStats(binary, 8)
+        if count > 22000:
+            return []
+        hs = stats[1:]
+        ink = hs[(hs[:, 3] >= 7) & (hs[:, 3] < 68) & (hs[:, 4] > 15)]
+        if len(ink) > 20:
+            k = max(23, round(float(np.median(ink[:, 3])) * 1.79))
+            rule = cv2.morphologyEx(binary, cv2.MORPH_OPEN, np.ones((k, 1), np.uint8))
+            binary = cv2.subtract(binary, rule)
     count, _, stats, _ = cv2.connectedComponentsWithStats(binary, 8)
     if count > 22000:
         return []
@@ -126,7 +138,9 @@ def components(gray):
         if len(cols) < 10:
             continue
         ranges = np.split(
-            cols, np.flatnonzero(np.diff(cols) > max(8, height * 1.68)) + 1
+            cols,
+            np.flatnonzero(np.diff(cols) > max(8, height * (1.18 if grid else 1.68)))
+            + 1,
         )
         for part in ranges:
             if not len(part):
