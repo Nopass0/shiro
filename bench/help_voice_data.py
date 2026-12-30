@@ -53,6 +53,12 @@ def speakable(q):
 
 
 def phrases(split):
+    if split == "compound":
+        data=[]
+        for line in lines(Path("data/windows_help_stories.tsv")):
+            key, s, q=line.split("\t")
+            data.append((key, s+". "+q+"?"))
+        return data
     if split == "traps":
         hard = [("", q) for q in lines(CONTRAST)]
         hard += [
