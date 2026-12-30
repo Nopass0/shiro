@@ -1,0 +1,99 @@
+{
+  "optimizer": "ShiraStep",
+  "architecture": [
+    21,
+    48,
+    11
+  ],
+  "activation": "ReLU",
+  "examples": 24576,
+  "seed": 90121239,
+  "updates": 650,
+  "batch": 128,
+  "parameters": 1595,
+  "sha256": "4d45fdc9f0910e82bf80c9f15110bab7e7d09d131a472cf4b642e466416043d6",
+  "states_only": true,
+  "unique_training_vectors": 306,
+  "unique_validation_vectors": 281,
+  "unseen_validation_vectors": 0,
+  "unseen_combined_faults": {
+    "unique": 510,
+    "expected": "stop",
+    "raw_stops": 510,
+    "wrong_moves_over_threshold": 0
+  },
+  "steps": [
+    {
+      "step": 0,
+      "accuracy": 568,
+      "n": 8192,
+      "needed": 5667,
+      "correct_move": 0,
+      "wrong_move": 0,
+      "loss": 2.4045093059539795
+    },
+    {
+      "step": 100,
+      "accuracy": 8192,
+      "n": 8192,
+      "needed": 5667,
+      "correct_move": 5559,
+      "wrong_move": 0,
+      "loss": 0.019634461030364037
+    },
+    {
+      "step": 200,
+      "accuracy": 8192,
+      "n": 8192,
+      "needed": 5667,
+      "correct_move": 5667,
+      "wrong_move": 0,
+      "loss": 0.002790444064885378
+    },
+    {
+      "step": 300,
+      "accuracy": 8192,
+      "n": 8192,
+      "needed": 5667,
+      "correct_move": 5667,
+      "wrong_move": 0,
+      "loss": 0.0006890824879519641
+    },
+    {
+      "step": 400,
+      "accuracy": 8192,
+      "n": 8192,
+      "needed": 5667,
+      "correct_move": 5667,
+      "wrong_move": 0,
+      "loss": 0.00022070511477068067
+    },
+    {
+      "step": 500,
+      "accuracy": 8192,
+      "n": 8192,
+      "needed": 5667,
+      "correct_move": 5667,
+      "wrong_move": 0,
+      "loss": 7.946311961859465e-05
+    },
+    {
+      "step": 600,
+      "accuracy": 8192,
+      "n": 8192,
+      "needed": 5667,
+      "correct_move": 5667,
+      "wrong_move": 0,
+      "loss": 3.220192593289539e-05
+    },
+    {
+      "step": 650,
+      "accuracy": 8192,
+      "n": 8192,
+      "needed": 5667,
+      "correct_move": 5667,
+      "wrong_move": 0,
+      "loss": 1.9882341803167947e-05
+    }
+  ]
+}

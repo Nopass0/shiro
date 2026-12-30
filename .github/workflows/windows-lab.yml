@@ -22,6 +22,7 @@ on:
           - office_decision
           - office_catalog
           - office_unseen
+          - office_dispatch
           - office_proof
           - office_receipt
           - compare
@@ -126,6 +127,58 @@ jobs:
             staging/office-edge/*/Кадры/**
           if-no-files-found: error
           retention-days: 3
+  office_dispatch:
+    if: inputs.suite == 'office_dispatch'
+    name: Check a warehouse queue through Edge and a private Win32 board
+    runs-on: windows-2025
+    timeout-minutes: 16
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - name: Build the isolated control and check its limits
+        run: |
+          python -m pip install --only-binary=:all: numpy==2.2.6 onnxruntime==1.24.4 opencv-python-headless==4.12.0.88 pillow==11.3.0 requests==2.32.5 pytest
+          if ($LASTEXITCODE -ne 0) { throw 'Runtime dependencies unavailable' }
+          python -B -m pytest -q tests/test_office_dispatch.py
+          if ($LASTEXITCODE -ne 0) { throw 'Safety or file checks failed' }
+          if (!(Get-Command gcc -ErrorAction SilentlyContinue)) { $env:PATH += ";C:\mingw64\bin" }
+          gcc -dumpmachine
+          New-Item -ItemType Directory -Force -Path staging | Out-Null
+          gcc -std=c11 -O2 -Wall -Wextra -finput-charset=UTF-8 bench/office_dispatch/desk.c -lgdi32 -o staging/dispatch.exe
+          if ($LASTEXITCODE -ne 0) { throw 'Cannot compile the Win32 fixture' }
+          python -B -m scripts.get_audio
+      - name: Recover from lost and misdirected drags and refuse conflicting documents
+        id: ordinary
+        run: |
+          python -B -u -m bench.office_dispatch staging/office-dispatch --exe staging/dispatch.exe --visible --seed 30947218
+          if ($LASTEXITCODE -ne 0) { throw 'At least one session failed' }
+          python -B -u -m bench.office_dispatch staging/office-dispatch --verify
+      - name: Transfer to held-out layouts and longer queues
+        if: success() || (failure() && steps.ordinary.outcome == 'failure')
+        run: |
+          python -B -u -m bench.office_dispatch staging/office-dispatch-fresh --exe staging/dispatch.exe --visible --fresh --seed 85421973
+          if ($LASTEXITCODE -ne 0) { throw 'At least one additional layout failed' }
+          python -B -u -m bench.office_dispatch staging/office-dispatch-fresh --verify
+      - name: Preserve synthetic material, frames and action times
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: office-dispatch
+          path: staging/office-dispatch/**
+          if-no-files-found: warn
+          retention-days: 4
+      - name: Preserve independent examples separately
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: office-dispatch-fresh
+          path: staging/office-dispatch-fresh/**
+          if-no-files-found: warn
+          retention-days: 4
   office_unseen:
     if: inputs.suite == 'office_unseen'
     name: Follow spoken and typed goals across Edge and an owned Win32 window
