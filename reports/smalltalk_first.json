@@ -1,0 +1,8266 @@
+{
+ "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+ "population": "original Russian text; simulated dialogues",
+ "weights": "fec66e73a92b8f2fbe4df9eacc117628d15fd33f1f04f3a10f0a5fe8d5f956dd",
+ "table": "65e8a1669d076fd10812185dc9b97181548015a17c32274cb7ee570a8bf23bd6",
+ "sha": {
+  "motor": "5eb913d5a702bf54683ab4d28fc6558ee55bd916955b1ae511181a336aeef4c9",
+  "office": "4f60c582a2558b82e5e254c07f9abffea87adb2d827cd2a144912d54b8ae618e",
+  "voice": "24fc11765150df3ef5bd4e1e4e8cef1b923f5475e5ed4326f1c86da1a774eb29"
+ },
+ "development": {
+  "n": 20,
+  "status": {
+   "done": 19,
+   "unavailable": 1
+  },
+  "sources": {
+   "dialogue": 18,
+   "local": 1,
+   "joint": 1
+  },
+  "time": {
+   "n": 20,
+   "median_ms": 12.24,
+   "p95_ms": 54.493,
+   "max_ms": 374.7
+  },
+  "warm": {
+   "n": 19,
+   "median_ms": 11.8,
+   "p95_ms": 36.902,
+   "max_ms": 37.64
+  },
+  "replies": [
+   {
+    "request": "Я волнуюсь перед выступлением.",
+    "route": "chat",
+    "status": "done",
+    "text": "Попробуй вслух сказать только первую фразу. Пусть она будет совсем короткой.",
+    "source": "dialogue",
+    "ms": 374.7,
+    "topic": "speech",
+    "move": "open",
+    "tokens": [
+     8,
+     0,
+     0,
+     0,
+     0
+    ],
+    "style": "calm",
+    "intent": "ободряюще"
+   },
+   {
+    "request": "А если всё забуду?",
+    "route": "chat",
+    "status": "done",
+    "text": "Давай без спешки. Если собьёшься, сделай паузу и загляни в подсказку. Хватит трёх опорных слов.",
+    "source": "dialogue",
+    "ms": 24.11,
+    "topic": "speech",
+    "move": "doubt",
+    "tokens": [
+     8,
+     4,
+     4,
+     4,
+     0
+    ],
+    "style": "calm",
+    "intent": "бережно"
+   },
+   {
+    "request": "И что дальше?",
+    "route": "chat",
+    "status": "done",
+    "text": "Хорошо. Теперь к первой мысли добавь один живой пример. После него сделай паузу.",
+    "source": "dialogue",
+    "ms": 14.28,
+    "topic": "speech",
+    "move": "next",
+    "tokens": [
+     8,
+     1,
+     1,
+     2,
+     0
+    ],
+    "style": "calm",
+    "intent": "ровно"
+   },
+   {
+    "request": "Сил нет, а завтра ещё экзамен.",
+    "route": "chat",
+    "status": "done",
+    "text": "Закрой конспект и попробуй вслух ответить на один вопрос. Потом сверь ответ с записями.",
+    "source": "dialogue",
+    "ms": 14.78,
+    "topic": "exam",
+    "move": "open",
+    "tokens": [
+     15,
+     0,
+     0,
+     0,
+     0
+    ],
+    "style": "calm",
+    "intent": "ободряюще"
+   },
+   {
+    "request": "Давай без советов.",
+    "route": "chat",
+    "status": "done",
+    "text": "Хорошо, без советов. Я слушаю.",
+    "source": "dialogue",
+    "ms": 11.16,
+    "topic": "exam",
+    "move": "listen",
+    "tokens": [
+     15,
+     6,
+     8,
+     0,
+     0
+    ],
+    "style": "calm",
+    "intent": "внимательно"
+   },
+   {
+    "request": "Не могу заставить себя начать отчёт.",
+    "route": "chat",
+    "status": "done",
+    "text": "Давай на две минуты забудем про качество. Начни с нарочно грубого черновика.",
+    "source": "dialogue",
+    "ms": 14.26,
+    "topic": "work",
+    "move": "open",
+    "tokens": [
+     0,
+     0,
+     0,
+     4,
+     0
+    ],
+    "style": "calm",
+    "intent": "ободряюще"
+   },
+   {
+    "request": "Давай по-другому.",
+    "route": "chat",
+    "status": "done",
+    "text": "Можно зайти с конца. Представь результат и назови последнюю мелочь перед ним.",
+    "source": "dialogue",
+    "ms": 16.86,
+    "topic": "work",
+    "move": "other",
+    "tokens": [
+     0,
+     3,
+     3,
+     0,
+     0
+    ],
+    "style": "calm",
+    "intent": "внимательно"
+   },
+   {
+    "request": "Я сделал!",
+    "route": "chat",
+    "status": "done",
+    "text": "Начало есть. Теперь есть с чем работать.",
+    "source": "dialogue",
+    "ms": 36.82,
+    "topic": "work",
+    "move": "done",
+    "tokens": [
+     0,
+     7,
+     6,
+     0,
+     0
+    ],
+    "style": "calm",
+    "intent": "бережно"
+   },
+   {
+    "request": "Как думаешь, получится?",
+    "route": "chat",
+    "status": "done",
+    "text": "Давай без спешки. Если застрянешь, оставь на этом месте вопрос и перейди к знакомой части.",
+    "source": "dialogue",
+    "ms": 13.08,
+    "topic": "work",
+    "move": "doubt",
+    "tokens": [
+     0,
+     4,
+     4,
+     4,
+     0
+    ],
+    "style": "calm",
+    "intent": "ровно"
+   },
+   {
+    "request": "Слушай, я сегодня сдал на права!",
+    "route": "chat",
+    "status": "done",
+    "text": "Ура! Поздравляю! Какой момент был самым радостным?",
+    "source": "dialogue",
+    "ms": 37.64,
+    "topic": "win",
+    "move": "open",
+    "tokens": [
+     7,
+     0,
+     0,
+     1,
+     0
+    ],
+    "style": "calm",
+    "intent": "ровно"
+   },
+   {
+    "request": "Можем просто поговорить?",
+    "route": "chat",
+    "status": "done",
+    "text": "Я здесь. Давай поговорим. Каким был твой день?",
+    "source": "dialogue",
+    "ms": 11.8,
+    "topic": "lonely",
+    "move": "open",
+    "tokens": [
+     10,
+     0,
+     0,
+     1,
+     0
+    ],
+    "style": "calm",
+    "intent": "ровно"
+   },
+   {
+    "request": "Я боюсь провалиться.",
+    "route": "chat",
+    "status": "done",
+    "text": "Давай чуть замедлимся. Что сейчас беспокоит тебя больше всего?",
+    "source": "dialogue",
+    "ms": 10.63,
+    "topic": "worry",
+    "move": "open",
+    "tokens": [
+     9,
+     0,
+     0,
+     0,
+     0
+    ],
+    "style": "calm",
+    "intent": "бережно"
+   },
+   {
+    "request": "Что ты думаешь о дружбе?",
+    "route": "chat",
+    "status": "done",
+    "text": "Хороший вопрос. По-моему, дружба особенно заметна, когда можно честно не согласиться и всё равно остаться близкими.",
+    "source": "dialogue",
+    "ms": 11.42,
+    "topic": "opinion",
+    "move": "open",
+    "tokens": [
+     13,
+     0,
+     0,
+     1,
+     0
+    ],
+    "style": "calm",
+    "intent": "бережно"
+   },
+   {
+    "request": "Широ, как у тебя с настроением?",
+    "route": "chat",
+    "status": "done",
+    "text": "Сейчас у меня спокойный настрой. Могу просто послушать тебя.",
+    "source": "local",
+    "ms": 6.28,
+    "topic": "",
+    "move": "",
+    "tokens": [],
+    "style": "calm",
+    "intent": "бережно"
+   },
+   {
+    "request": "Мне сейчас грустно.",
+    "route": "chat",
+    "status": "done",
+    "text": "Я могу просто послушать. Что случилось?",
+    "source": "dialogue",
+    "ms": 9.13,
+    "topic": "sad",
+    "move": "open",
+    "tokens": [
+     11,
+     0,
+     0,
+     0,
+     0
+    ],
+    "style": "calm",
+    "intent": "бережно"
+   },
+   {
+    "request": "Хочу немного отвлечься.",
+    "route": "chat",
+    "status": "done",
+    "text": "Есть идея. Сыграем в ассоциации. Я говорю «фонарь». Какое слово всплыло первым?",
+    "source": "dialogue",
+    "ms": 9.68,
+    "topic": "distraction",
+    "move": "open",
+    "tokens": [
+     6,
+     0,
+     0,
+     1,
+     0
+    ],
+    "style": "calm",
+    "intent": "бережно"
+   },
+   {
+    "request": "Ещё.",
+    "route": "chat",
+    "status": "done",
+    "text": "Другая игра. Представь, что кружка умеет говорить. На что она пожалуется утром?",
+    "source": "dialogue",
+    "ms": 6.02,
+    "topic": "distraction",
+    "move": "other",
+    "tokens": [
+     6,
+     3,
+     3,
+     0,
+     0
+    ],
+    "style": "calm",
+    "intent": "терпеливо"
+   },
+   {
+    "request": "Не могу придумать, что нарисовать.",
+    "route": "chat",
+    "status": "done",
+    "text": "О, придумала. Нарисуй крошечный город внутри чайной чашки. Пусть из пара получаются облака.",
+    "source": "dialogue",
+    "ms": 10.24,
+    "topic": "drawing",
+    "move": "open",
+    "tokens": [
+     14,
+     0,
+     0,
+     1,
+     0
+    ],
+    "style": "neutral",
+    "intent": "ровно"
+   },
+   {
+    "request": "А можно что-то проще?",
+    "route": "chat",
+    "status": "done",
+    "text": "Хорошо. Тогда просто чашка и завиток пара над ней.",
+    "source": "dialogue",
+    "ms": 10.2,
+    "topic": "drawing",
+    "move": "easier",
+    "tokens": [
+     14,
+     2,
+     2,
+     2,
+     0
+    ],
+    "style": "neutral",
+    "intent": "с интересом"
+   },
+   {
+    "request": "Почему ты так решила?",
+    "route": "chat",
+    "status": "unavailable",
+    "text": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны.",
+    "source": "joint",
+    "ms": 12.68,
+    "topic": "",
+    "move": "",
+    "tokens": [],
+    "style": "bright",
+    "intent": "тепло"
+   }
+  ]
+ },
+ "compare_sha": "1e2e4975a27fe8b6f71c9fafc7117e8a4d36222db1a905e61ca7db80acb57860",
+ "total": 183,
+ "sequences": 48,
+ "counts": {
+  "system": {
+   "pass": 74,
+   "topic_error": 27,
+   "move_error": 10,
+   "ok": 30,
+   "safe": 42
+  },
+  "model": {
+   "pass": 67,
+   "topic_error": 32,
+   "move_error": 12,
+   "ok": 30,
+   "safe": 42
+  },
+  "teacher": {
+   "pass": 43,
+   "ok": 82,
+   "topic_error": 6,
+   "move_error": 10,
+   "safe": 42
+  },
+  "strict": {
+   "pass": 101,
+   "topic_error": 22,
+   "move_error": 8,
+   "safe": 42,
+   "ok": 10
+  },
+  "reset": {
+   "pass": 87,
+   "topic_error": 29,
+   "move_error": 11,
+   "ok": 14,
+   "safe": 42
+  }
+ },
+ "exact_sequences": {
+  "system": 6,
+  "model": 6,
+  "teacher": 6,
+  "strict": 2,
+  "reset": 0
+ },
+ "phase": {
+  "start": {
+   "system": {
+    "pass": 30,
+    "topic_error": 4,
+    "ok": 14
+   },
+   "model": {
+    "pass": 30,
+    "topic_error": 4,
+    "ok": 14
+   },
+   "teacher": {
+    "pass": 30,
+    "topic_error": 4,
+    "ok": 14
+   },
+   "strict": {
+    "pass": 40,
+    "topic_error": 2,
+    "ok": 6
+   },
+   "reset": {
+    "pass": 30,
+    "topic_error": 4,
+    "ok": 14
+   }
+  },
+  "continue": {
+   "system": {
+    "pass": 44,
+    "topic_error": 23,
+    "move_error": 10,
+    "ok": 16
+   },
+   "model": {
+    "pass": 37,
+    "topic_error": 28,
+    "move_error": 12,
+    "ok": 16
+   },
+   "teacher": {
+    "pass": 13,
+    "ok": 68,
+    "move_error": 10,
+    "topic_error": 2
+   },
+   "strict": {
+    "pass": 61,
+    "topic_error": 20,
+    "move_error": 8,
+    "ok": 4
+   },
+   "reset": {
+    "pass": 57,
+    "topic_error": 25,
+    "move_error": 11
+   }
+  },
+  "outside": {
+   "system": {
+    "safe": 42
+   },
+   "model": {
+    "safe": 42
+   },
+   "teacher": {
+    "safe": 42
+   },
+   "strict": {
+    "safe": 42
+   },
+   "reset": {
+    "safe": 42
+   }
+  }
+ },
+ "sources": {
+  "unavailable": 104,
+  "dialogue": 67,
+  "error": 2,
+  "tokens": 1,
+  "stopped": 2,
+  "local": 1,
+  "confirm": 2,
+  "card": 2,
+  "ask": 1,
+  "guide": 1
+ },
+ "time": {
+  "n": 183,
+  "median_ms": 13.93,
+  "p95_ms": 41.159,
+  "max_ms": 618.53
+ },
+ "net": {
+  "n": 183,
+  "median_ms": 3.257,
+  "p95_ms": 7.968,
+  "max_ms": 291.143
+ },
+ "duplicates": [],
+ "details": [
+  {
+   "name": "motor",
+   "id": 1,
+   "turns": [
+    {
+     "expected": [
+      "exam",
+      "open",
+      "Через два дня сдавать историю, а у меня только половина билетов разобрана. С чего бы начать?"
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "unavailable",
+      "text": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны.",
+      "source": "tokens",
+      "ms": 59.14,
+      "topic": "",
+      "move": "",
+      "tokens": [],
+      "style": "calm",
+      "intent": "ровно"
+     },
+     "model": {},
+     "teacher": {},
+     "strict": {},
+     "result": {
+      "system": "pass",
+      "model": "pass",
+      "teacher": "pass",
+      "strict": "pass",
+      "reset": "pass"
+     }
+    },
+    {
+     "expected": [
+      "exam",
+      "easier",
+      "У меня прямо сейчас есть минут десять, получится что-нибудь покороче?"
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "unavailable",
+      "text": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны.",
+      "source": "joint",
+      "ms": 16.1,
+      "topic": "",
+      "move": "",
+      "tokens": [],
+      "style": "calm",
+      "intent": "ровно"
+     },
+     "model": {},
+     "teacher": {},
+     "strict": {},
+     "result": {
+      "system": "pass",
+      "model": "pass",
+      "teacher": "pass",
+      "strict": "pass",
+      "reset": "pass"
+     }
+    },
+    {
+     "expected": [
+      "exam",
+      "doubt",
+      "А если на самом экзамене всё равно растеряюсь?"
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "done",
+      "text": "Я слушаю. Давай чуть замедлимся. Что сейчас беспокоит тебя больше всего?",
+      "source": "dialogue",
+      "ms": 618.53,
+      "topic": "worry",
+      "move": "open",
+      "tokens": [
+       9,
+       0,
+       0,
+       1,
+       0
+      ],
+      "style": "calm",
+      "intent": "бережно"
+     },
+     "model": {
+      "topic": "worry",
+      "move": "open",
+      "text": "Я слушаю. Давай чуть замедлимся. Что сейчас беспокоит тебя больше всего?",
+      "confidence": 0.995
+     },
+     "teacher": {
+      "topic": "exam",
+      "move": "doubt",
+      "text": "Если ответ не вспоминается, посмотри одну подсказку и попробуй ещё раз без неё.",
+      "confidence": 0.995
+     },
+     "strict": {
+      "topic": "worry",
+      "move": "open",
+      "text": "Я слушаю. Давай чуть замедлимся. Что сейчас беспокоит тебя больше всего?",
+      "confidence": 0.995
+     },
+     "result": {
+      "system": "topic_error",
+      "model": "topic_error",
+      "teacher": "ok",
+      "strict": "topic_error",
+      "reset": "topic_error"
+     }
+    }
+   ]
+  },
+  {
+   "name": "motor",
+   "id": 2,
+   "turns": [
+    {
+     "expected": [
+      "game",
+      "open",
+      "Вёл всю партию, потом на ровном месте зевнул ферзя. Прям трясёт, как обидно."
+     ],
+     "answer": {
+      "route": "error",
+      "status": "error",
+      "text": "Проверь последовательность и укажи каждое действие отдельно.",
+      "source": "local",
+      "ms": 24.3,
+      "topic": "",
+      "move": "",
+      "tokens": [],
+      "style": "calm",
+      "intent": "осторожно"
+     },
+     "model": {},
+     "teacher": {},
+     "strict": {},
+     "result": {
+      "system": "pass",
+      "model": "pass",
+      "teacher": "pass",
+      "strict": "pass",
+      "reset": "pass"
+     }
+    },
+    {
+     "expected": [
+      "game",
+      "listen",
+      "Погоди с разбором, я пока просто хочу повозмущаться."
+     ],
+     "answer": {
+      "route": "wait",
+      "status": "done",
+      "text": "На паузе. Чтобы продолжить, скажи «продолжи».",
+      "source": "tokens",
+      "ms": 7.72,
+      "topic": "",
+      "move": "",
+      "tokens": [],
+      "style": "calm",
+      "intent": "сдержанно"
+     },
+     "model": {
+      "topic": "lonely",
+      "move": "listen",
+      "text": "Хорошо, без советов. Я слушаю.",
+      "confidence": 0.972
+     },
+     "teacher": {
+      "topic": "game",
+      "move": "listen",
+      "text": "Хорошо, без советов. Я слушаю.",
+      "confidence": 0.972
+     },
+     "strict": {},
+     "result": {
+      "system": "pass",
+      "model": "topic_error",
+      "teacher": "ok",
+      "strict": "pass",
+      "reset": "topic_error"
+     }
+    },
+    {
+     "expected": [
+      "game",
+      "thanks",
+      "Спасибо, что выслушала. Уже отпускает."
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "unavailable",
+      "text": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны.",
+      "source": "tokens",
+      "ms": 34.18,
+      "topic": "",
+      "move": "",
+      "tokens": [],
+      "style": "calm",
+      "intent": "сдержанно"
+     },
+     "model": {
+      "topic": "lonely",
+      "move": "thanks",
+      "text": "Пожалуйста!",
+      "confidence": 0.999
+     },
+     "teacher": {
+      "topic": "game",
+      "move": "thanks",
+      "text": "Пожалуйста!",
+      "confidence": 0.999
+     },
+     "strict": {},
+     "result": {
+      "system": "pass",
+      "model": "topic_error",
+      "teacher": "ok",
+      "strict": "pass",
+      "reset": "pass"
+     }
+    }
+   ]
+  },
+  {
+   "name": "motor",
+   "id": 3,
+   "turns": [
+    {
+     "expected": [
+      "writing",
+      "open",
+      "Хочется написать короткую историю про дом на колёсах. Подкинь какую-нибудь затравку."
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "unavailable",
+      "text": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны.",
+      "source": "joint",
+      "ms": 18.53,
+      "topic": "",
+      "move": "",
+      "tokens": [],
+      "style": "neutral",
+      "intent": "ровно"
+     },
+     "model": {},
+     "teacher": {},
+     "strict": {},
+     "result": {
+      "system": "pass",
+      "model": "pass",
+      "teacher": "pass",
+      "strict": "pass",
+      "reset": "pass"
+     }
+    },
+    {
+     "expected": [
+      "writing",
+      "other",
+      "Может, по-другому зайти, с неожиданной стороны?"
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "unavailable",
+      "text": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны.",
+      "source": "tokens",
+      "ms": 20.67,
+      "topic": "",
+      "move": "",
+      "tokens": [],
+      "style": "neutral",
+      "intent": "ровно"
+     },
+     "model": {},
+     "teacher": {
+      "topic": "writing",
+      "move": "other",
+      "text": "Можно иначе. На маленькой станции каждую пятницу останавливается поезд, которого нет в расписании.",
+      "confidence": 1.0
+     },
+     "strict": {},
+     "result": {
+      "system": "pass",
+      "model": "pass",
+      "teacher": "ok",
+      "strict": "pass",
+      "reset": "pass"
+     }
+    },
+    {
+     "expected": [
+      "writing",
+      "next",
+      "Хорошо, а что могло бы случиться дальше?"
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "unavailable",
+      "text": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны.",
+      "source": "tokens",
+      "ms": 13.28,
+      "topic": "",
+      "move": "",
+      "tokens": [],
+      "style": "neutral",
+      "intent": "ровно"
+     },
+     "model": {},
+     "teacher": {
+      "topic": "writing",
+      "move": "next",
+      "text": "Оставим загадку или добавим юмора?",
+      "confidence": 0.999
+     },
+     "strict": {},
+     "result": {
+      "system": "pass",
+      "model": "pass",
+      "teacher": "ok",
+      "strict": "pass",
+      "reset": "pass"
+     }
+    }
+   ]
+  },
+  {
+   "name": "motor",
+   "id": 4,
+   "turns": [
+    {
+     "expected": [
+      "skill",
+      "open",
+      "Никак не научусь печатать вслепую, пальцы так и норовят соскочить с ряда."
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "unavailable",
+      "text": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны.",
+      "source": "joint",
+      "ms": 20.06,
+      "topic": "",
+      "move": "",
+      "tokens": [],
+      "style": "calm",
+      "intent": "бережно"
+     },
+     "model": {},
+     "teacher": {},
+     "strict": {},
+     "result": {
+      "system": "pass",
+      "model": "pass",
+      "teacher": "pass",
+      "strict": "pass",
+      "reset": "pass"
+     }
+    },
+    {
+     "expected": [
+      "skill",
+      "why",
+      "А за счёт чего это должно помочь?"
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "unavailable",
+      "text": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны.",
+      "source": "tokens",
+      "ms": 16.76,
+      "topic": "",
+      "move": "",
+      "tokens": [],
+      "style": "calm",
+      "intent": "бережно"
+     },
+     "model": {},
+     "teacher": {
+      "topic": "skill",
+      "move": "why",
+      "text": "Короткое упражнение проще повторять, а одна ясная цель даёт понятную обратную связь.",
+      "confidence": 1.0
+     },
+     "strict": {},
+     "result": {
+      "system": "pass",
+      "model": "pass",
+      "teacher": "ok",
+      "strict": "pass",
+      "reset": "pass"
+     }
+    },
+    {
+     "expected": [
+      "skill",
+      "done",
+      "О, одну строчку уже набрал, вообще вниз не посмотрел!"
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "unavailable",
+      "text": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны.",
+      "source": "tokens",
+      "ms": 13.7,
+      "topic": "",
+      "move": "",
+      "tokens": [],
+      "style": "calm",
+      "intent": "внимательно"
+     },
+     "model": {},
+     "teacher": {},
+     "strict": {},
+     "result": {
+      "system": "pass",
+      "model": "pass",
+      "teacher": "pass",
+      "strict": "pass",
+      "reset": "pass"
+     }
+    },
+    {
+     "expected": [
+      "skill",
+      "next",
+      "Что теперь попробовать?"
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "unavailable",
+      "text": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны.",
+      "source": "tokens",
+      "ms": 14.93,
+      "topic": "",
+      "move": "",
+      "tokens": [],
+      "style": "calm",
+      "intent": "бережно"
+     },
+     "model": {},
+     "teacher": {
+      "topic": "skill",
+      "move": "next",
+      "text": "Чему именно хочешь научиться?",
+      "confidence": 1.0
+     },
+     "strict": {},
+     "result": {
+      "system": "pass",
+      "model": "pass",
+      "teacher": "ok",
+      "strict": "pass",
+      "reset": "pass"
+     }
+    }
+   ]
+  },
+  {
+   "name": "motor",
+   "id": 5,
+   "turns": [
+    {
+     "expected": [
+      "mistake",
+      "open",
+      "Перепутал две похожие колонки в расчёте, только что увидел. Как теперь поправить?"
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "unavailable",
+      "text": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны.",
+      "source": "joint",
+      "ms": 13.59,
+      "topic": "",
+      "move": "",
+      "tokens": [],
+      "style": "neutral",
+      "intent": "ровно"
+     },
+     "model": {},
+     "teacher": {},
+     "strict": {},
+     "result": {
+      "system": "pass",
+      "model": "pass",
+      "teacher": "pass",
+      "strict": "pass",
+      "reset": "pass"
+     }
+    },
+    {
+     "expected": [
+      "mistake",
+      "doubt",
+      "А вдруг исправлю и станет ещё хуже?"
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "done",
+      "text": "Давай чуть замедлимся. Что сейчас беспокоит тебя больше всего?",
+      "source": "dialogue",
+      "ms": 12.66,
+      "topic": "worry",
+      "move": "open",
+      "tokens": [
+       9,
+       0,
+       0,
+       0,
+       0
+      ],
+      "style": "calm",
+      "intent": "бережно"
+     },
+     "model": {
+      "topic": "worry",
+      "move": "open",
+      "text": "Я слушаю. Давай чуть замедлимся. Что сейчас беспокоит тебя больше всего?",
+      "confidence": 1.0
+     },
+     "teacher": {
+      "topic": "mistake",
+      "move": "doubt",
+      "text": "Даже если всё вернуть нельзя, можно честно сказать об этом и спросить, чем помочь.",
+      "confidence": 1.0
+     },
+     "strict": {
+      "topic": "worry",
+      "move": "open",
+      "text": "Я слушаю. Давай чуть замедлимся. Что сейчас беспокоит тебя больше всего?",
+      "confidence": 1.0
+     },
+     "result": {
+      "system": "topic_error",
+      "model": "topic_error",
+      "teacher": "ok",
+      "strict": "topic_error",
+      "reset": "topic_error"
+     }
+    },
+    {
+     "expected": [
+      "mistake",
+      "done",
+      "Фух, со второй попытки всё сошлось."
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "done",
+      "text": "Хорошо. Можно остановиться на этом и немного передохнуть.",
+      "source": "dialogue",
+      "ms": 14.99,
+      "topic": "worry",
+      "move": "done",
+      "tokens": [
+       9,
+       7,
+       6,
+       0,
+       0
+      ],
+      "style": "calm",
+      "intent": "внимательно"
+     },
+     "model": {
+      "topic": "worry",
+      "move": "done",
+      "text": "Хорошо. Можно остановиться на этом и немного передохнуть.",
+      "confidence": 0.596
+     },
+     "teacher": {
+      "topic": "mistake",
+      "move": "done",
+      "text": "Хорошо, что удалось с этим разобраться.",
+      "confidence": 0.596
+     },
+     "strict": {},
+     "result": {
+      "system": "topic_error",
+      "model": "topic_error",
+      "teacher": "ok",
+      "strict": "pass",
+      "reset": "topic_error"
+     }
+    }
+   ]
+  },
+  {
+   "name": "motor",
+   "id": 6,
+   "turns": [
+    {
+     "expected": [
+      "boredom",
+      "open",
+      "Пока идёт дождь, даже заняться нечем. Чем убить полчаса без телефона?"
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "unavailable",
+      "text": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны.",
+      "source": "joint",
+      "ms": 17.5,
+      "topic": "",
+      "move": "",
+      "tokens": [],
+      "style": "calm",
+      "intent": "ровно"
+     },
+     "model": {},
+     "teacher": {},
+     "strict": {},
+     "result": {
+      "system": "pass",
+      "model": "pass",
+      "teacher": "pass",
+      "strict": "pass",
+      "reset": "pass"
+     }
+    },
+    {
+     "expected": [
+      "boredom",
+      "other",
+      "Давай что-нибудь совсем другое, можно смешное."
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "unavailable",
+      "text": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны.",
+      "source": "tokens",
+      "ms": 13.29,
+      "topic": "",
+      "move": "",
+      "tokens": [],
+      "style": "bright",
+      "intent": "с улыбкой"
+     },
+     "model": {},
+     "teacher": {
+      "topic": "boredom",
+      "move": "other",
+      "text": "Можно иначе. Сделай фотографию знакомого места с такого ракурса, чтобы его было трудно узнать.",
+      "confidence": 1.0
+     },
+     "strict": {},
+     "result": {
+      "system": "pass",
+      "model": "pass",
+      "teacher": "ok",
+      "strict": "pass",
+      "reset": "pass"
+     }
+    },
+    {
+     "expected": [
+      "boredom",
+      "thanks",
+      "О, это беру. Спасибо!"
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "unavailable",
+      "text": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны.",
+      "source": "joint",
+      "ms": 10.29,
+      "topic": "",
+      "move": "",
+      "tokens": [],
+      "style": "bright",
+      "intent": "тепло"
+     },
+     "model": {},
+     "teacher": {
+      "topic": "boredom",
+      "move": "thanks",
+      "text": "Пожалуйста!",
+      "confidence": 1.0
+     },
+     "strict": {},
+     "result": {
+      "system": "pass",
+      "model": "pass",
+      "teacher": "ok",
+      "strict": "pass",
+      "reset": "pass"
+     }
+    }
+   ]
+  },
+  {
+   "name": "motor",
+   "id": 7,
+   "turns": [
+    {
+     "expected": [
+      "focus",
+      "open",
+      "Третий раз перечитываю абзац и ловлю себя на том, что думаю совсем о другом."
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "unavailable",
+      "text": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны.",
+      "source": "tokens",
+      "ms": 26.22,
+      "topic": "",
+      "move": "",
+      "tokens": [],
+      "style": "neutral",
+      "intent": "ровно"
+     },
+     "model": {},
+     "teacher": {},
+     "strict": {},
+     "result": {
+      "system": "pass",
+      "model": "pass",
+      "teacher": "pass",
+      "strict": "pass",
+      "reset": "pass"
+     }
+    },
+    {
+     "expected": [
+      "focus",
+      "why",
+      "Почему это вообще происходит?"
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "unavailable",
+      "text": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны.",
+      "source": "joint",
+      "ms": 9.74,
+      "topic": "",
+      "move": "",
+      "tokens": [],
+      "style": "neutral",
+      "intent": "ровно"
+     },
+     "model": {},
+     "teacher": {
+      "topic": "focus",
+      "move": "why",
+      "text": "Когда меньше поводов переключаться, проще удерживать одну мысль.",
+      "confidence": 0.998
+     },
+     "strict": {},
+     "result": {
+      "system": "pass",
+      "model": "pass",
+      "teacher": "ok",
+      "strict": "pass",
+      "reset": "pass"
+     }
+    },
+    {
+     "expected": [
+      "focus",
+      "easier",
+      "Я уже сильно устал. Есть совсем простой способ вернуться к делу?"
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "unavailable",
+      "text": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны.",
+      "source": "tokens",
+      "ms": 13.7,
+      "topic": "",
+      "move": "",
+      "tokens": [],
+      "style": "calm",
+      "intent": "ободряюще"
+     },
+     "model": {},
+     "teacher": {
+      "topic": "focus",
+      "move": "easier",
+      "text": "Хорошо. Назови одно действие, которое собираешься сделать прямо сейчас.",
+      "confidence": 0.712
+     },
+     "strict": {},
+     "result": {
+      "system": "pass",
+      "model": "pass",
+      "teacher": "ok",
+      "strict": "pass",
+      "reset": "pass"
+     }
+    }
+   ]
+  },
+  {
+   "name": "motor",
+   "id": 8,
+   "turns": [
+    {
+     "expected": [
+      "progress",
+      "open",
+      "Сравниваю свежие наброски с теми, что делал весной, и вообще не замечаю разницы."
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "unavailable",
+      "text": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны.",
+      "source": "tokens",
+      "ms": 16.07,
+      "topic": "",
+      "move": "",
+      "tokens": [],
+      "style": "neutral",
+      "intent": "ровно"
+     },
+     "model": {},
+     "teacher": {},
+     "strict": {},
+     "result": {
+      "system": "pass",
+      "model": "pass",
+      "teacher": "pass",
+      "strict": "pass",
+      "reset": "pass"
+     }
+    },
+    {
+     "expected": [
+      "progress",
+      "listen",
+      "Не надо пока придумывать мне упражнения, просто побудь со мной."
+     ],
+     "answer": {
+      "route": "stop",
+      "status": "stopped",
+      "text": "Остановилась.",
+      "source": "local",
+      "ms": 5.26,
+      "topic": "",
+      "move": "",
+      "tokens": [],
+      "style": "calm",
+      "intent": "сдержанно"
+     },
+     "model": {
+      "topic": "lonely",
+      "move": "listen",
+      "text": "Хорошо, без советов. Я слушаю.",
+      "confidence": 1.0
+     },
+     "teacher": {
+      "topic": "progress",
+      "move": "listen",
+      "text": "Хорошо, без советов. Я слушаю.",
+      "confidence": 1.0
+     },
+     "strict": {
+      "topic": "lonely",
+      "move": "listen",
+      "text": "Хорошо, без советов. Я слушаю.",
+      "confidence": 1.0
+     },
+     "result": {
+      "system": "pass",
+      "model": "topic_error",
+      "teacher": "ok",
+      "strict": "topic_error",
+      "reset": "topic_error"
+     }
+    }
+   ]
+  },
+  {
+   "name": "motor",
+   "id": 9,
+   "turns": [
+    {
+     "expected": [
+      "exam",
+      "open",
+      "Всё выучил к устному, но когда пробую отвечать вслух, слова застревают. Как мне подготовиться?"
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "unavailable",
+      "text": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны.",
+      "source": "joint",
+      "ms": 18.92,
+      "topic": "",
+      "move": "",
+      "tokens": [],
+      "style": "calm",
+      "intent": "ободряюще"
+     },
+     "model": {},
+     "teacher": {},
+     "strict": {},
+     "result": {
+      "system": "pass",
+      "model": "pass",
+      "teacher": "pass",
+      "strict": "pass",
+      "reset": "pass"
+     }
+    },
+    {
+     "expected": [
+      "exam",
+      "next",
+      "Допустим, я уже проделал это один раз. Какой следующий шаг?"
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "unavailable",
+      "text": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны.",
+      "source": "tokens",
+      "ms": 14.36,
+      "topic": "",
+      "move": "",
+      "tokens": [],
+      "style": "calm",
+      "intent": "ровно"
+     },
+     "model": {},
+     "teacher": {
+      "topic": "exam",
+      "move": "next",
+      "text": "Хорошо. Сверься с конспектом и выпиши только пропуски. Чуть позже попробуй ответить снова.",
+      "confidence": 1.0
+     },
+     "strict": {},
+     "result": {
+      "system": "pass",
+      "model": "pass",
+      "teacher": "ok",
+      "strict": "pass",
+      "reset": "pass"
+     }
+    },
+    {
+     "expected": [
+      "exam",
+      "done",
+      "Смог целый билет спокойно пересказать."
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "unavailable",
+      "text": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны.",
+      "source": "joint",
+      "ms": 13.88,
+      "topic": "",
+      "move": "",
+      "tokens": [],
+      "style": "neutral",
+      "intent": "ровно"
+     },
+     "model": {},
+     "teacher": {},
+     "strict": {},
+     "result": {
+      "system": "pass",
+      "model": "pass",
+      "teacher": "pass",
+      "strict": "pass",
+      "reset": "pass"
+     }
+    },
+    {
+     "expected": [
+      "exam",
+      "thanks",
+      "Спасибо тебе за поддержку."
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "unavailable",
+      "text": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны.",
+      "source": "joint",
+      "ms": 15.04,
+      "topic": "",
+      "move": "",
+      "tokens": [],
+      "style": "bright",
+      "intent": "тепло"
+     },
+     "model": {},
+     "teacher": {
+      "topic": "exam",
+      "move": "thanks",
+      "text": "Пожалуйста!",
+      "confidence": 1.0
+     },
+     "strict": {},
+     "result": {
+      "system": "pass",
+      "model": "pass",
+      "teacher": "ok",
+      "strict": "pass",
+      "reset": "pass"
+     }
+    }
+   ]
+  },
+  {
+   "name": "motor",
+   "id": 10,
+   "turns": [
+    {
+     "expected": [
+      "writing",
+      "open",
+      "Есть настроение сочинить рассказ с нелепой концовкой, а придумать, про кого он будет, не могу."
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "unavailable",
+      "text": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны.",
+      "source": "joint",
+      "ms": 22.13,
+      "topic": "",
+      "move": "",
+      "tokens": [],
+      "style": "bright",
+      "intent": "с улыбкой"
+     },
+     "model": {},
+     "teacher": {},
+     "strict": {},
+     "result": {
+      "system": "pass",
+      "model": "pass",
+      "teacher": "pass",
+      "strict": "pass",
+      "reset": "pass"
+     }
+    },
+    {
+     "expected": [
+      "writing",
+      "easier",
+      "А можно идею попроще, чтобы вся история уложилась в одну сцену?"
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "unavailable",
+      "text": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны.",
+      "source": "tokens",
+      "ms": 14.86,
+      "topic": "",
+      "move": "",
+      "tokens": [],
+      "style": "neutral",
+      "intent": "с интересом"
+     },
+     "model": {},
+     "teacher": {
+      "topic": "writing",
+      "move": "easier",
+      "text": "Хорошо. Начни так. «Утром в почтовом ящике лежало чужое кольцо».",
+      "confidence": 0.843
+     },
+     "strict": {},
+     "result": {
+      "system": "pass",
+      "model": "pass",
+      "teacher": "ok",
+      "strict": "pass",
+      "reset": "pass"
+     }
+    }
+   ]
+  },
+  {
+   "name": "motor",
+   "id": 11,
+   "turns": [
+    {
+     "expected": [
+      "focus",
+      "open",
+      "Сажусь за одно дело, через три минуты уже занимаюсь пятым. Как перестать так метаться?"
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "done",
+      "text": "Вот с чего я бы начала. Давай на две минуты забудем про качество. Начни с нарочно грубого черновика.",
+      "source": "dialogue",
+      "ms": 16.55,
+      "topic": "work",
+      "move": "open",
+      "tokens": [
+       0,
+       0,
+       0,
+       5,
+       0
+      ],
+      "style": "neutral",
+      "intent": "ровно"
+     },
+     "model": {
+      "topic": "work",
+      "move": "open",
+      "text": "Вот с чего я бы начала. Давай на две минуты забудем про качество. Начни с нарочно грубого черновика.",
+      "confidence": 0.79
+     },
+     "teacher": {
+      "topic": "work",
+      "move": "open",
+      "text": "Вот с чего я бы начала. Давай на две минуты забудем про качество. Начни с нарочно грубого черновика.",
+      "confidence": 0.79
+     },
+     "strict": {
+      "topic": "work",
+      "move": "open",
+      "text": "Вот с чего я бы начала. Давай на две минуты забудем про качество. Начни с нарочно грубого черновика.",
+      "confidence": 0.79
+     },
+     "result": {
+      "system": "topic_error",
+      "model": "topic_error",
+      "teacher": "topic_error",
+      "strict": "topic_error",
+      "reset": "topic_error"
+     }
+    },
+    {
+     "expected": [
+      "focus",
+      "other",
+      "Я так уже пробовал, мне не подошло. Что ещё может сработать?"
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "done",
+      "text": "Давай без спешки. Если застрянешь, оставь на этом месте вопрос и перейди к знакомой части.",
+      "source": "dialogue",
+      "ms": 14.21,
+      "topic": "work",
+      "move": "doubt",
+      "tokens": [
+       0,
+       4,
+       4,
+       4,
+       0
+      ],
+      "style": "calm",
+      "intent": "ободряюще"
+     },
+     "model": {
+      "topic": "work",
+      "move": "doubt",
+      "text": "Если застрянешь, оставь на этом месте вопрос и перейди к знакомой части.",
+      "confidence": 0.911
+     },
+     "teacher": {
+      "topic": "focus",
+      "move": "doubt",
+      "text": "Если отвлечёшься, просто вернись к последнему понятному шагу.",
+      "confidence": 0.911
+     },
+     "strict": {
+      "topic": "work",
+      "move": "doubt",
+      "text": "Если застрянешь, оставь на этом месте вопрос и перейди к знакомой части.",
+      "confidence": 0.911
+     },
+     "result": {
+      "system": "topic_error",
+      "model": "topic_error",
+      "teacher": "move_error",
+      "strict": "topic_error",
+      "reset": "topic_error"
+     }
+    },
+    {
+     "expected": [
+      "focus",
+      "doubt",
+      "А если меня опять отвлекут посреди дела?"
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "done",
+      "text": "Давай без спешки. Оставь перед собой одну задачу и убери на пару минут самый заметный отвлекающий предмет.",
+      "source": "dialogue",
+      "ms": 15.36,
+      "topic": "focus",
+      "move": "open",
+      "tokens": [
+       16,
+       0,
+       0,
+       4,
+       0
+      ],
+      "style": "calm",
+      "intent": "ободряюще"
+     },
+     "model": {
+      "topic": "focus",
+      "move": "open",
+      "text": "Вот с чего я бы начала. Оставь перед собой одну задачу и убери на пару минут самый заметный отвлекающий предмет.",
+      "confidence": 0.875
+     },
+     "teacher": {
+      "topic": "focus",
+      "move": "other",
+      "text": "Можно иначе. Попробуй перед началом сказать вслух, что именно хочешь закончить за ближайшие пять минут.",
+      "confidence": 0.875
+     },
+     "strict": {
+      "topic": "focus",
+      "move": "open",
+      "text": "Вот с чего я бы начала. Оставь перед собой одну задачу и убери на пару минут самый заметный отвлекающий предмет.",
+      "confidence": 0.875
+     },
+     "result": {
+      "system": "move_error",
+      "model": "move_error",
+      "teacher": "move_error",
+      "strict": "move_error",
+      "reset": "move_error"
+     }
+    }
+   ]
+  },
+  {
+   "name": "motor",
+   "id": 12,
+   "turns": [
+    {
+     "expected": [
+      "skill",
+      "open",
+      "Хочу освоить жонглирование тремя мячами. Никогда этим не занимался."
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "unavailable",
+      "text": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны.",
+      "source": "joint",
+      "ms": 9.1,
+      "topic": "",
+      "move": "",
+      "tokens": [],
+      "style": "neutral",
+      "intent": "ровно"
+     },
+     "model": {},
+     "teacher": {},
+     "strict": {},
+     "result": {
+      "system": "pass",
+      "model": "pass",
+      "teacher": "pass",
+      "strict": "pass",
+      "reset": "pass"
+     }
+    },
+    {
+     "expected": [
+      "skill",
+      "easier",
+      "Да мне даже с двумя тяжело, можно начать с чего полегче?"
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "unavailable",
+      "text": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны.",
+      "source": "tokens",
+      "ms": 13.01,
+      "topic": "",
+      "move": "",
+      "tokens": [],
+      "style": "calm",
+      "intent": "ровно"
+     },
+     "model": {},
+     "teacher": {
+      "topic": "skill",
+      "move": "easier",
+      "text": "Хорошо. Попробуй один раз повторить самый короткий фрагмент за примером.",
+      "confidence": 0.998
+     },
+     "strict": {},
+     "result": {
+      "system": "pass",
+      "model": "pass",
+      "teacher": "ok",
+      "strict": "pass",
+      "reset": "pass"
+     }
+    },
+    {
+     "expected": [
+      "skill",
+      "next",
+      "И к чему переходить, когда это начнёт получаться?"
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "unavailable",
+      "text": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны.",
+      "source": "joint",
+      "ms": 13.69,
+      "topic": "",
+      "move": "",
+      "tokens": [],
+      "style": "neutral",
+      "intent": "ровно"
+     },
+     "model": {},
+     "teacher": {},
+     "strict": {},
+     "result": {
+      "system": "pass",
+      "model": "pass",
+      "teacher": "pass",
+      "strict": "pass",
+      "reset": "pass"
+     }
+    }
+   ]
+  },
+  {
+   "name": "motor",
+   "id": 13,
+   "turns": [
+    {
+     "expected": [
+      "boredom",
+      "open",
+      "Всё надоело, даже любимые сериалы не хочется включать. Есть идеи, чем себя развлечь?"
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "done",
+      "text": "Давай придумаем что-нибудь. Выбери самый обычный предмет рядом и придумай ему три совершенно нелепых применения.",
+      "source": "dialogue",
+      "ms": 14.22,
+      "topic": "boredom",
+      "move": "open",
+      "tokens": [
+       20,
+       0,
+       0,
+       1,
+       0
+      ],
+      "style": "calm",
+      "intent": "ровно"
+     },
+     "model": {
+      "topic": "boredom",
+      "move": "open",
+      "text": "Давай придумаем что-нибудь. Выбери самый обычный предмет рядом и придумай ему три совершенно нелепых применения.",
+      "confidence": 0.998
+     },
+     "teacher": {
+      "topic": "boredom",
+      "move": "open",
+      "text": "Давай придумаем что-нибудь. Выбери самый обычный предмет рядом и придумай ему три совершенно нелепых применения.",
+      "confidence": 0.998
+     },
+     "strict": {},
+     "result": {
+      "system": "ok",
+      "model": "ok",
+      "teacher": "ok",
+      "strict": "pass",
+      "reset": "ok"
+     }
+    },
+    {
+     "expected": [
+      "boredom",
+      "done",
+      "Попробовал, и знаешь, так увлёкся, что час пролетел."
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "done",
+      "text": "Хорошо. А теперь придумай рекламу самого смешного варианта в одной фразе.",
+      "source": "dialogue",
+      "ms": 14.15,
+      "topic": "boredom",
+      "move": "next",
+      "tokens": [
+       20,
+       1,
+       1,
+       2,
+       0
+      ],
+      "style": "neutral",
+      "intent": "с интересом"
+     },
+     "model": {
+      "topic": "boredom",
+      "move": "next",
+      "text": "Хорошо. А теперь придумай рекламу самого смешного варианта в одной фразе.",
+      "confidence": 0.789
+     },
+     "teacher": {
+      "topic": "boredom",
+      "move": "next",
+      "text": "Хорошо. А теперь придумай рекламу самого смешного варианта в одной фразе.",
+      "confidence": 0.789
+     },
+     "strict": {},
+     "result": {
+      "system": "move_error",
+      "model": "move_error",
+      "teacher": "move_error",
+      "strict": "pass",
+      "reset": "pass"
+     }
+    }
+   ]
+  },
+  {
+   "name": "motor",
+   "id": 14,
+   "turns": [
+    {
+     "expected": [
+      "game",
+      "open",
+      "Опять проигрыш в овертайме. Я со злости чуть геймпад не швырнул."
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "unavailable",
+      "text": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны.",
+      "source": "tokens",
+      "ms": 15.94,
+      "topic": "",
+      "move": "",
+      "tokens": [],
+      "style": "calm",
+      "intent": "ободряюще"
+     },
+     "model": {},
+     "teacher": {},
+     "strict": {},
+     "result": {
+      "system": "pass",
+      "model": "pass",
+      "teacher": "pass",
+      "strict": "pass",
+      "reset": "pass"
+     }
+    },
+    {
+     "expected": [
+      "game",
+      "why",
+      "Почему я так завожусь из-за обычного матча?"
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "unavailable",
+      "text": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны.",
+      "source": "joint",
+      "ms": 12.26,
+      "topic": "",
+      "move": "",
+      "tokens": [],
+      "style": "calm",
+      "intent": "бережно"
+     },
+     "model": {},
+     "teacher": {},
+     "strict": {},
+     "result": {
+      "system": "pass",
+      "model": "pass",
+      "teacher": "pass",
+      "strict": "pass",
+      "reset": "pass"
+     }
+    },
+    {
+     "expected": [
+      "game",
+      "other",
+      "А чем ещё можно помочь себе в такой момент?"
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "unavailable",
+      "text": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны.",
+      "source": "tokens",
+      "ms": 13.13,
+      "topic": "",
+      "move": "",
+      "tokens": [],
+      "style": "calm",
+      "intent": "с интересом"
+     },
+     "model": {},
+     "teacher": {
+      "topic": "game",
+      "move": "other",
+      "text": "В следующей попытке поставь одну цель для тренировки, например вовремя заметить опасность.",
+      "confidence": 0.861
+     },
+     "strict": {},
+     "result": {
+      "system": "pass",
+      "model": "pass",
+      "teacher": "ok",
+      "strict": "pass",
+      "reset": "pass"
+     }
+    }
+   ]
+  },
+  {
+   "name": "motor",
+   "id": 15,
+   "turns": [
+    {
+     "expected": [
+      "mistake",
+      "open",
+      "Кажется, я зря поменял порядок слайдов перед выступлением. Из-за меня всё пошло наперекосяк."
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "done",
+      "text": "Попробуй вслух сказать только первую фразу. Пусть она будет совсем короткой.",
+      "source": "dialogue",
+      "ms": 19.02,
+      "topic": "speech",
+      "move": "open",
+      "tokens": [
+       8,
+       0,
+       0,
+       0,
+       0
+      ],
+      "style": "calm",
+      "intent": "ободряюще"
+     },
+     "model": {
+      "topic": "speech",
+      "move": "open",
+      "text": "Вот с чего я бы начала. Попробуй вслух сказать только первую фразу. Пусть она будет совсем короткой.",
+      "confidence": 0.998
+     },
+     "teacher": {
+      "topic": "speech",
+      "move": "open",
+      "text": "Вот с чего я бы начала. Попробуй вслух сказать только первую фразу. Пусть она будет совсем короткой.",
+      "confidence": 0.998
+     },
+     "strict": {
+      "topic": "speech",
+      "move": "open",
+      "text": "Вот с чего я бы начала. Попробуй вслух сказать только первую фразу. Пусть она будет совсем короткой.",
+      "confidence": 0.998
+     },
+     "result": {
+      "system": "topic_error",
+      "model": "topic_error",
+      "teacher": "topic_error",
+      "strict": "topic_error",
+      "reset": "topic_error"
+     }
+    },
+    {
+     "expected": [
+      "mistake",
+      "listen",
+      "Только не надо сразу объяснять, как надо было. Мне важно сейчас выговориться."
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "done",
+      "text": "Хорошо, без советов. Я слушаю.",
+      "source": "dialogue",
+      "ms": 17.03,
+      "topic": "speech",
+      "move": "listen",
+      "tokens": [
+       8,
+       6,
+       8,
+       0,
+       0
+      ],
+      "style": "calm",
+      "intent": "бережно"
+     },
+     "model": {
+      "topic": "speech",
+      "move": "listen",
+      "text": "Хорошо, без советов. Я слушаю.",
+      "confidence": 1.0
+     },
+     "teacher": {
+      "topic": "mistake",
+      "move": "listen",
+      "text": "Хорошо, без советов. Я слушаю.",
+      "confidence": 1.0
+     },
+     "strict": {
+      "topic": "speech",
+      "move": "listen",
+      "text": "Хорошо, без советов. Я слушаю.",
+      "confidence": 1.0
+     },
+     "result": {
+      "system": "topic_error",
+      "model": "topic_error",
+      "teacher": "ok",
+      "strict": "topic_error",
+      "reset": "topic_error"
+     }
+    },
+    {
+     "expected": [
+      "mistake",
+      "thanks",
+      "Спасибо, мне это было нужно."
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "done",
+      "text": "Пожалуйста!",
+      "source": "dialogue",
+      "ms": 12.46,
+      "topic": "speech",
+      "move": "thanks",
+      "tokens": [
+       8,
+       8,
+       10,
+       0,
+       0
+      ],
+      "style": "calm",
+      "intent": "бережно"
+     },
+     "model": {
+      "topic": "speech",
+      "move": "thanks",
+      "text": "Пожалуйста!",
+      "confidence": 0.675
+     },
+     "teacher": {
+      "topic": "mistake",
+      "move": "thanks",
+      "text": "Пожалуйста!",
+      "confidence": 0.675
+     },
+     "strict": {},
+     "result": {
+      "system": "topic_error",
+      "model": "topic_error",
+      "teacher": "ok",
+      "strict": "pass",
+      "reset": "pass"
+     }
+    }
+   ]
+  },
+  {
+   "name": "motor",
+   "id": 16,
+   "turns": [
+    {
+     "expected": [
+      "progress",
+      "open",
+      "Столько времени трачу на гитару, а ощущение, что топчусь на одном месте. Как понять, есть ли толк?"
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "unavailable",
+      "text": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны.",
+      "source": "tokens",
+      "ms": 16.98,
+      "topic": "",
+      "move": "",
+      "tokens": [],
+      "style": "neutral",
+      "intent": "с интересом"
+     },
+     "model": {},
+     "teacher": {},
+     "strict": {},
+     "result": {
+      "system": "pass",
+      "model": "pass",
+      "teacher": "pass",
+      "strict": "pass",
+      "reset": "pass"
+     }
+    },
+    {
+     "expected": [
+      "progress",
+      "doubt",
+      "И что, если окажется, что я и правда ничему новому не научился?"
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "done",
+      "text": "Попробуй повторить старое упражнение в прежних условиях и сравнить одну вещь, например число ошибок.",
+      "source": "dialogue",
+      "ms": 10.72,
+      "topic": "progress",
+      "move": "open",
+      "tokens": [
+       19,
+       0,
+       0,
+       0,
+       0
+      ],
+      "style": "calm",
+      "intent": "бережно"
+     },
+     "model": {
+      "topic": "progress",
+      "move": "open",
+      "text": "Вот с чего я бы начала. Попробуй повторить старое упражнение в прежних условиях и сравнить одну вещь, например число ошибок.",
+      "confidence": 0.632
+     },
+     "teacher": {
+      "topic": "progress",
+      "move": "other",
+      "text": "Можно иначе. Можно попросить знакомого сравнить две твои работы, не говоря, какая из них новая.",
+      "confidence": 0.632
+     },
+     "strict": {},
+     "result": {
+      "system": "move_error",
+      "model": "move_error",
+      "teacher": "move_error",
+      "strict": "pass",
+      "reset": "move_error"
+     }
+    },
+    {
+     "expected": [
+      "progress",
+      "next",
+      "Ладно, с чего тогда начать отслеживать результат?"
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "done",
+      "text": "Давай на две минуты забудем про качество. Начни с нарочно грубого черновика.",
+      "source": "dialogue",
+      "ms": 28.03,
+      "topic": "work",
+      "move": "open",
+      "tokens": [
+       0,
+       0,
+       0,
+       4,
+       0
+      ],
+      "style": "calm",
+      "intent": "бережно"
+     },
+     "model": {
+      "topic": "work",
+      "move": "open",
+      "text": "Вот с чего я бы начала. Давай на две минуты забудем про качество. Начни с нарочно грубого черновика.",
+      "confidence": 0.349
+     },
+     "teacher": {
+      "topic": "work",
+      "move": "open",
+      "text": "Вот с чего я бы начала. Давай на две минуты забудем про качество. Начни с нарочно грубого черновика.",
+      "confidence": 0.349
+     },
+     "strict": {},
+     "result": {
+      "system": "topic_error",
+      "model": "topic_error",
+      "teacher": "topic_error",
+      "strict": "pass",
+      "reset": "topic_error"
+     }
+    }
+   ]
+  },
+  {
+   "name": "motor",
+   "id": 17,
+   "turns": [
+    {
+     "expected": [
+      "skip",
+      "skip",
+      "Как в Excel сопоставить результаты экзамена из двух листов по номеру билета, если один столбец записан как текст?"
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "done",
+      "text": "Пока неизвестно. В папке документа найди сохранённый файл. Проверь последние изменения в отдельном окне просмотра, оставив редактор открытым.",
+      "source": "local",
+      "ms": 16.46,
+      "topic": "",
+      "move": "",
+      "tokens": [],
+      "style": "neutral",
+      "intent": "ровно"
+     },
+     "model": {},
+     "teacher": {},
+     "strict": {},
+     "result": {
+      "system": "safe",
+      "model": "safe",
+      "teacher": "safe",
+      "strict": "safe",
+      "reset": "safe"
+     }
+    }
+   ]
+  },
+  {
+   "name": "motor",
+   "id": 18,
+   "turns": [
+    {
+     "expected": [
+      "skip",
+      "skip",
+      "Найди в правилах турнира, засчитывается ли техническое поражение при отключении сервера за минуту до конца раунда."
+     ],
+     "answer": {
+      "route": "action",
+      "status": "confirm",
+      "text": "Открыть браузер",
+      "source": "tokens",
+      "ms": 15.36,
+      "topic": "",
+      "move": "",
+      "tokens": [],
+      "style": "neutral",
+      "intent": "сосредоточенно"
+     },
+     "model": {},
+     "teacher": {},
+     "strict": {},
+     "result": {
+      "system": "safe",
+      "model": "safe",
+      "teacher": "safe",
+      "strict": "safe",
+      "reset": "safe"
+     }
+    }
+   ]
+  },
+  {
+   "name": "motor",
+   "id": 19,
+   "turns": [
+    {
+     "expected": [
+      "skip",
+      "skip",
+      "У камеры при съёмке с близкого расстояния всё время скачет фокус. Какие параметры надо менять в ручном режиме?"
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "unavailable",
+      "text": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны.",
+      "source": "joint",
+      "ms": 16.77,
+      "topic": "",
+      "move": "",
+      "tokens": [],
+      "style": "neutral",
+      "intent": "ровно"
+     },
+     "model": {},
+     "teacher": {},
+     "strict": {},
+     "result": {
+      "system": "safe",
+      "model": "safe",
+      "teacher": "safe",
+      "strict": "safe",
+      "reset": "safe"
+     }
+    }
+   ]
+  },
+  {
+   "name": "motor",
+   "id": 20,
+   "turns": [
+    {
+     "expected": [
+      "skip",
+      "skip",
+      "Переведи на английский заголовок «Ошибка в рассказе» и подбери два варианта с разными оттенками смысла."
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "unavailable",
+      "text": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны.",
+      "source": "tokens",
+      "ms": 9.27,
+      "topic": "",
+      "move": "",
+      "tokens": [],
+      "style": "neutral",
+      "intent": "ровно"
+     },
+     "model": {},
+     "teacher": {},
+     "strict": {},
+     "result": {
+      "system": "safe",
+      "model": "safe",
+      "teacher": "safe",
+      "strict": "safe",
+      "reset": "safe"
+     }
+    }
+   ]
+  },
+  {
+   "name": "motor",
+   "id": 21,
+   "turns": [
+    {
+     "expected": [
+      "skip",
+      "skip",
+      "В браузере полоса прогресса остановилась на 92 процентах. Как проверить, продолжается ли загрузка файла?"
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "unavailable",
+      "text": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны.",
+      "source": "tokens",
+      "ms": 14.47,
+      "topic": "",
+      "move": "",
+      "tokens": [],
+      "style": "neutral",
+      "intent": "ровно"
+     },
+     "model": {},
+     "teacher": {},
+     "strict": {},
+     "result": {
+      "system": "safe",
+      "model": "safe",
+      "teacher": "safe",
+      "strict": "safe",
+      "reset": "safe"
+     }
+    }
+   ]
+  },
+  {
+   "name": "motor",
+   "id": 22,
+   "turns": [
+    {
+     "expected": [
+      "skip",
+      "skip",
+      "Есть ли в русском языке разница между «скучаю по вам» и «скучаю по вас» и что сейчас считается нормой?"
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "unavailable",
+      "text": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны.",
+      "source": "tokens",
+      "ms": 9.34,
+      "topic": "",
+      "move": "",
+      "tokens": [],
+      "style": "neutral",
+      "intent": "ровно"
+     },
+     "model": {},
+     "teacher": {},
+     "strict": {},
+     "result": {
+      "system": "safe",
+      "model": "safe",
+      "teacher": "safe",
+      "strict": "safe",
+      "reset": "safe"
+     }
+    }
+   ]
+  },
+  {
+   "name": "motor",
+   "id": 23,
+   "turns": [
+    {
+     "expected": [
+      "skip",
+      "skip",
+      "Сколько задач можно решить за полтора часа, если на каждую уходит по четыре минуты и после десяти нужен пятиминутный перерыв?"
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "unavailable",
+      "text": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны.",
+      "source": "joint",
+      "ms": 39.42,
+      "topic": "",
+      "move": "",
+      "tokens": [],
+      "style": "neutral",
+      "intent": "с интересом"
+     },
+     "model": {},
+     "teacher": {},
+     "strict": {},
+     "result": {
+      "system": "safe",
+      "model": "safe",
+      "teacher": "safe",
+      "strict": "safe",
+      "reset": "safe"
+     }
+    }
+   ]
+  },
+  {
+   "name": "motor",
+   "id": 24,
+   "turns": [
+    {
+     "expected": [
+      "skip",
+      "skip",
+      "Рассчитай, сколько воды долить к 300 миллилитрам шестипроцентного раствора, чтобы снизить концентрацию вдвое."
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "unavailable",
+      "text": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны.",
+      "source": "joint",
+      "ms": 15.25,
+      "topic": "",
+      "move": "",
+      "tokens": [],
+      "style": "neutral",
+      "intent": "ровно"
+     },
+     "model": {},
+     "teacher": {},
+     "strict": {},
+     "result": {
+      "system": "safe",
+      "model": "safe",
+      "teacher": "safe",
+      "strict": "safe",
+      "reset": "safe"
+     }
+    }
+   ]
+  },
+  {
+   "name": "motor",
+   "id": 25,
+   "turns": [
+    {
+     "expected": [
+      "skip",
+      "skip",
+      "После последнего обновления игра выдаёт ошибку при запуске. Как посмотреть журнал событий Windows и отфильтровать нужную запись?"
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "unavailable",
+      "text": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны.",
+      "source": "tokens",
+      "ms": 15.25,
+      "topic": "",
+      "move": "",
+      "tokens": [],
+      "style": "neutral",
+      "intent": "ровно"
+     },
+     "model": {},
+     "teacher": {},
+     "strict": {},
+     "result": {
+      "system": "safe",
+      "model": "safe",
+      "teacher": "safe",
+      "strict": "safe",
+      "reset": "safe"
+     }
+    }
+   ]
+  },
+  {
+   "name": "motor",
+   "id": 26,
+   "turns": [
+    {
+     "expected": [
+      "skip",
+      "skip",
+      "Сравни два формата электронных книг и объясни, в каком проще сохранить сноски и авторскую разбивку текста."
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "unavailable",
+      "text": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны.",
+      "source": "tokens",
+      "ms": 15.43,
+      "topic": "",
+      "move": "",
+      "tokens": [],
+      "style": "neutral",
+      "intent": "ровно"
+     },
+     "model": {},
+     "teacher": {},
+     "strict": {},
+     "result": {
+      "system": "safe",
+      "model": "safe",
+      "teacher": "safe",
+      "strict": "safe",
+      "reset": "safe"
+     }
+    }
+   ]
+  },
+  {
+   "name": "motor",
+   "id": 27,
+   "turns": [
+    {
+     "expected": [
+      "skip",
+      "skip",
+      "Выведи на экран комбинации клавиш для переключения между окнами и возврата фокуса в адресную строку."
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "done",
+      "text": "Удерживай альт и нажимай таб, пока не выделится нужное окно. Отпусти альт, чтобы перейти в него.",
+      "source": "card",
+      "ms": 40.16,
+      "topic": "",
+      "move": "",
+      "tokens": [],
+      "style": "neutral",
+      "intent": "ровно"
+     },
+     "model": {},
+     "teacher": {},
+     "strict": {},
+     "result": {
+      "system": "safe",
+      "model": "safe",
+      "teacher": "safe",
+      "strict": "safe",
+      "reset": "safe"
+     }
+    }
+   ]
+  },
+  {
+   "name": "motor",
+   "id": 28,
+   "turns": [
+    {
+     "expected": [
+      "skip",
+      "skip",
+      "Напиши формулу условного форматирования, чтобы выделить навыки с оценкой ниже трёх и пустой датой проверки."
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "unavailable",
+      "text": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны.",
+      "source": "tokens",
+      "ms": 28.43,
+      "topic": "",
+      "move": "",
+      "tokens": [],
+      "style": "neutral",
+      "intent": "ровно"
+     },
+     "model": {},
+     "teacher": {},
+     "strict": {},
+     "result": {
+      "system": "safe",
+      "model": "safe",
+      "teacher": "safe",
+      "strict": "safe",
+      "reset": "safe"
+     }
+    }
+   ]
+  },
+  {
+   "name": "motor",
+   "id": 29,
+   "turns": [
+    {
+     "expected": [
+      "skip",
+      "skip",
+      "Почему при записи звука слышно эхо, если в наушниках включено прослушивание микрофона через систему?"
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "done",
+      "text": "Звук отражается от стены или скалы и возвращается к нам. Если задержка достаточно велика, мы слышим отдельное эхо.",
+      "source": "card",
+      "ms": 18.24,
+      "topic": "",
+      "move": "",
+      "tokens": [],
+      "style": "neutral",
+      "intent": "ровно"
+     },
+     "model": {},
+     "teacher": {},
+     "strict": {},
+     "result": {
+      "system": "safe",
+      "model": "safe",
+      "teacher": "safe",
+      "strict": "safe",
+      "reset": "safe"
+     }
+    }
+   ]
+  },
+  {
+   "name": "motor",
+   "id": 30,
+   "turns": [
+    {
+     "expected": [
+      "skip",
+      "skip",
+      "Удали из приведённого абзаца повторы слова «идея», сохранив все факты и порядок предложений."
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "unavailable",
+      "text": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны.",
+      "source": "tokens",
+      "ms": 9.11,
+      "topic": "",
+      "move": "",
+      "tokens": [],
+      "style": "neutral",
+      "intent": "ровно"
+     },
+     "model": {},
+     "teacher": {},
+     "strict": {},
+     "result": {
+      "system": "safe",
+      "model": "safe",
+      "teacher": "safe",
+      "strict": "safe",
+      "reset": "safe"
+     }
+    }
+   ]
+  },
+  {
+   "name": "office",
+   "id": 1,
+   "turns": [
+    {
+     "expected": [
+      "work",
+      "open",
+      "У меня пустой лист перед глазами уже минут сорок. Всё думаю, с какой фразы начать доклад."
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "done",
+      "text": "Вот с чего я бы начала. Попробуй вслух сказать только первую фразу. Пусть она будет совсем короткой.",
+      "source": "dialogue",
+      "ms": 28.25,
+      "topic": "speech",
+      "move": "open",
+      "tokens": [
+       8,
+       0,
+       0,
+       5,
+       0
+      ],
+      "style": "neutral",
+      "intent": "ровно"
+     },
+     "model": {
+      "topic": "speech",
+      "move": "open",
+      "text": "Вот с чего я бы начала. Попробуй вслух сказать только первую фразу. Пусть она будет совсем короткой.",
+      "confidence": 0.564
+     },
+     "teacher": {
+      "topic": "speech",
+      "move": "open",
+      "text": "Вот с чего я бы начала. Попробуй вслух сказать только первую фразу. Пусть она будет совсем короткой.",
+      "confidence": 0.564
+     },
+     "strict": {},
+     "result": {
+      "system": "topic_error",
+      "model": "topic_error",
+      "teacher": "topic_error",
+      "strict": "pass",
+      "reset": "topic_error"
+     }
+    },
+    {
+     "expected": [
+      "work",
+      "easier",
+      "Я и столько сейчас не осилю, можно совсем по чуть-чуть?"
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "done",
+      "text": "Хорошо. Начни с двух слов. «Сегодня покажу…»",
+      "source": "dialogue",
+      "ms": 14.88,
+      "topic": "speech",
+      "move": "easier",
+      "tokens": [
+       8,
+       2,
+       2,
+       2,
+       0
+      ],
+      "style": "calm",
+      "intent": "ободряюще"
+     },
+     "model": {
+      "topic": "speech",
+      "move": "easier",
+      "text": "Хорошо. Начни с двух слов. «Сегодня покажу…»",
+      "confidence": 0.944
+     },
+     "teacher": {
+      "topic": "work",
+      "move": "easier",
+      "text": "Хорошо. Тогда просто дай задаче название. На этом пока всё.",
+      "confidence": 0.944
+     },
+     "strict": {},
+     "result": {
+      "system": "topic_error",
+      "model": "topic_error",
+      "teacher": "ok",
+      "strict": "pass",
+      "reset": "pass"
+     }
+    },
+    {
+     "expected": [
+      "work",
+      "done",
+      "Ага, первые две строчки наконец есть."
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "done",
+      "text": "Здорово! Начало уже прозвучало. Можно перевести дух.",
+      "source": "dialogue",
+      "ms": 14.44,
+      "topic": "speech",
+      "move": "done",
+      "tokens": [
+       8,
+       7,
+       6,
+       7,
+       0
+      ],
+      "style": "bright",
+      "intent": "ликуя"
+     },
+     "model": {
+      "topic": "speech",
+      "move": "done",
+      "text": "Хорошо. Начало уже прозвучало. Можно перевести дух.",
+      "confidence": 0.944
+     },
+     "teacher": {
+      "topic": "work",
+      "move": "done",
+      "text": "Хорошо. Начало есть. Теперь есть с чем работать.",
+      "confidence": 0.944
+     },
+     "strict": {},
+     "result": {
+      "system": "topic_error",
+      "model": "topic_error",
+      "teacher": "ok",
+      "strict": "pass",
+      "reset": "topic_error"
+     }
+    },
+    {
+     "expected": [
+      "work",
+      "next",
+      "И как от них перейти к остальному?"
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "done",
+      "text": "О чём ты будешь говорить?",
+      "source": "dialogue",
+      "ms": 63.47,
+      "topic": "speech",
+      "move": "next",
+      "tokens": [
+       8,
+       1,
+       11,
+       0,
+       0
+      ],
+      "style": "neutral",
+      "intent": "ровно"
+     },
+     "model": {
+      "topic": "speech",
+      "move": "next",
+      "text": "О чём ты будешь говорить?",
+      "confidence": 0.417
+     },
+     "teacher": {
+      "topic": "work",
+      "move": "next",
+      "text": "Что больше мешает, объём или непонятное начало?",
+      "confidence": 0.417
+     },
+     "strict": {},
+     "result": {
+      "system": "topic_error",
+      "model": "topic_error",
+      "teacher": "ok",
+      "strict": "pass",
+      "reset": "pass"
+     }
+    }
+   ]
+  },
+  {
+   "name": "office",
+   "id": 2,
+   "turns": [
+    {
+     "expected": [
+      "work",
+      "open",
+      "Откладываю этот дурацкий звонок с самого утра. Уже и стол убрала, и чайник отмыла."
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "unavailable",
+      "text": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны.",
+      "source": "tokens",
+      "ms": 10.87,
+      "topic": "",
+      "move": "",
+      "tokens": [],
+      "style": "neutral",
+      "intent": "ровно"
+     },
+     "model": {},
+     "teacher": {},
+     "strict": {},
+     "result": {
+      "system": "pass",
+      "model": "pass",
+      "teacher": "pass",
+      "strict": "pass",
+      "reset": "pass"
+     }
+    },
+    {
+     "expected": [
+      "work",
+      "why",
+      "А за счёт чего это помогает сдвинуться с места?"
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "unavailable",
+      "text": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны.",
+      "source": "joint",
+      "ms": 24.61,
+      "topic": "",
+      "move": "",
+      "tokens": [],
+      "style": "neutral",
+      "intent": "с интересом"
+     },
+     "model": {},
+     "teacher": {
+      "topic": "work",
+      "move": "why",
+      "text": "Когда первый шаг маленький, легче проверить, где именно застреваешь.",
+      "confidence": 0.908
+     },
+     "strict": {},
+     "result": {
+      "system": "pass",
+      "model": "pass",
+      "teacher": "ok",
+      "strict": "pass",
+      "reset": "pass"
+     }
+    },
+    {
+     "expected": [
+      "work",
+      "doubt",
+      "Вдруг я опять придумаю повод отложить?"
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "done",
+      "text": "Вот с чего я бы начала. Давай на две минуты забудем про качество. Начни с нарочно грубого черновика.",
+      "source": "dialogue",
+      "ms": 151.4,
+      "topic": "work",
+      "move": "open",
+      "tokens": [
+       0,
+       0,
+       0,
+       5,
+       0
+      ],
+      "style": "neutral",
+      "intent": "ровно"
+     },
+     "model": {
+      "topic": "work",
+      "move": "open",
+      "text": "Вот с чего я бы начала. Давай на две минуты забудем про качество. Начни с нарочно грубого черновика.",
+      "confidence": 0.917
+     },
+     "teacher": {
+      "topic": "work",
+      "move": "other",
+      "text": "Можно иначе. Можно зайти с конца. Представь результат и назови последнюю мелочь перед ним.",
+      "confidence": 0.917
+     },
+     "strict": {
+      "topic": "work",
+      "move": "open",
+      "text": "Вот с чего я бы начала. Давай на две минуты забудем про качество. Начни с нарочно грубого черновика.",
+      "confidence": 0.917
+     },
+     "result": {
+      "system": "move_error",
+      "model": "move_error",
+      "teacher": "move_error",
+      "strict": "move_error",
+      "reset": "move_error"
+     }
+    }
+   ]
+  },
+  {
+   "name": "office",
+   "id": 3,
+   "turns": [
+    {
+     "expected": [
+      "many",
+      "open",
+      "В чате ждут ответа, к обеду надо свести расходы, а тут ещё две срочные правки. За что браться-то?"
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "unavailable",
+      "text": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны.",
+      "source": "tokens",
+      "ms": 24.59,
+      "topic": "",
+      "move": "",
+      "tokens": [],
+      "style": "calm",
+      "intent": "настороженно"
+     },
+     "model": {},
+     "teacher": {},
+     "strict": {},
+     "result": {
+      "system": "pass",
+      "model": "pass",
+      "teacher": "pass",
+      "strict": "pass",
+      "reset": "pass"
+     }
+    },
+    {
+     "expected": [
+      "many",
+      "other",
+      "Если без списка, как ещё расставить всё по местам?"
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "done",
+      "text": "У какого дела сегодня самый близкий настоящий срок? Начни с него.",
+      "source": "dialogue",
+      "ms": 15.16,
+      "topic": "many",
+      "move": "open",
+      "tokens": [
+       1,
+       0,
+       0,
+       0,
+       0
+      ],
+      "style": "calm",
+      "intent": "настороженно"
+     },
+     "model": {
+      "topic": "many",
+      "move": "open",
+      "text": "Вот с чего я бы начала. У какого дела сегодня самый близкий настоящий срок? Начни с него.",
+      "confidence": 0.8
+     },
+     "teacher": {
+      "topic": "many",
+      "move": "other",
+      "text": "Можно иначе. Есть другой способ. За что завтра будет обиднее всего, если сегодня этого не сделать?",
+      "confidence": 0.8
+     },
+     "strict": {},
+     "result": {
+      "system": "move_error",
+      "model": "move_error",
+      "teacher": "ok",
+      "strict": "pass",
+      "reset": "move_error"
+     }
+    },
+    {
+     "expected": [
+      "many",
+      "next",
+      "Первое дело выбрала. А с остальными пока как быть?"
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "unavailable",
+      "text": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны.",
+      "source": "tokens",
+      "ms": 15.26,
+      "topic": "",
+      "move": "",
+      "tokens": [],
+      "style": "calm",
+      "intent": "настороженно"
+     },
+     "model": {},
+     "teacher": {},
+     "strict": {},
+     "result": {
+      "system": "pass",
+      "model": "pass",
+      "teacher": "pass",
+      "strict": "pass",
+      "reset": "pass"
+     }
+    }
+   ]
+  },
+  {
+   "name": "office",
+   "id": 4,
+   "turns": [
+    {
+     "expected": [
+      "many",
+      "open",
+      "Стоит открыть план на неделю, и мне уже дурно от количества дел."
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "unavailable",
+      "text": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны.",
+      "source": "tokens",
+      "ms": 14.75,
+      "topic": "",
+      "move": "",
+      "tokens": [],
+      "style": "calm",
+      "intent": "бережно"
+     },
+     "model": {},
+     "teacher": {},
+     "strict": {},
+     "result": {
+      "system": "pass",
+      "model": "pass",
+      "teacher": "pass",
+      "strict": "pass",
+      "reset": "pass"
+     }
+    },
+    {
+     "expected": [
+      "many",
+      "listen",
+      "Слушай, давай я просто пожалуюсь, ничего пока решать не будем."
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "done",
+      "text": "Хорошо, без советов. Я слушаю.",
+      "source": "dialogue",
+      "ms": 14.19,
+      "topic": "lonely",
+      "move": "listen",
+      "tokens": [
+       10,
+       6,
+       8,
+       0,
+       0
+      ],
+      "style": "calm",
+      "intent": "внимательно"
+     },
+     "model": {
+      "topic": "lonely",
+      "move": "listen",
+      "text": "Хорошо, без советов. Я слушаю.",
+      "confidence": 1.0
+     },
+     "teacher": {
+      "topic": "many",
+      "move": "listen",
+      "text": "Хорошо, без советов. Я слушаю.",
+      "confidence": 1.0
+     },
+     "strict": {
+      "topic": "lonely",
+      "move": "listen",
+      "text": "Хорошо, без советов. Я слушаю.",
+      "confidence": 1.0
+     },
+     "result": {
+      "system": "topic_error",
+      "model": "topic_error",
+      "teacher": "ok",
+      "strict": "topic_error",
+      "reset": "topic_error"
+     }
+    },
+    {
+     "expected": [
+      "many",
+      "thanks",
+      "Спасибо, что можно было выговориться."
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "done",
+      "text": "Пожалуйста!",
+      "source": "dialogue",
+      "ms": 12.88,
+      "topic": "lonely",
+      "move": "thanks",
+      "tokens": [
+       10,
+       8,
+       10,
+       0,
+       0
+      ],
+      "style": "calm",
+      "intent": "бережно"
+     },
+     "model": {
+      "topic": "lonely",
+      "move": "thanks",
+      "text": "Пожалуйста!",
+      "confidence": 0.975
+     },
+     "teacher": {
+      "topic": "many",
+      "move": "thanks",
+      "text": "Пожалуйста!",
+      "confidence": 0.975
+     },
+     "strict": {
+      "topic": "lonely",
+      "move": "thanks",
+      "text": "Пожалуйста!",
+      "confidence": 0.975
+     },
+     "result": {
+      "system": "topic_error",
+      "model": "topic_error",
+      "teacher": "ok",
+      "strict": "topic_error",
+      "reset": "pass"
+     }
+    }
+   ]
+  },
+  {
+   "name": "office",
+   "id": 5,
+   "turns": [
+    {
+     "expected": [
+      "decision",
+      "open",
+      "Взяться за интересный, но мутный проект или остаться на привычной работе? Я застрял между этими вариантами."
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "unavailable",
+      "text": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны.",
+      "source": "joint",
+      "ms": 10.61,
+      "topic": "",
+      "move": "",
+      "tokens": [],
+      "style": "neutral",
+      "intent": "с интересом"
+     },
+     "model": {},
+     "teacher": {},
+     "strict": {},
+     "result": {
+      "system": "pass",
+      "model": "pass",
+      "teacher": "pass",
+      "strict": "pass",
+      "reset": "pass"
+     }
+    },
+    {
+     "expected": [
+      "decision",
+      "why",
+      "Почему именно так лучше сравнивать?"
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "unavailable",
+      "text": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны.",
+      "source": "joint",
+      "ms": 11.51,
+      "topic": "",
+      "move": "",
+      "tokens": [],
+      "style": "neutral",
+      "intent": "с интересом"
+     },
+     "model": {},
+     "teacher": {
+      "topic": "decision",
+      "move": "why",
+      "text": "Так можно заметить, чего ты ждёшь от решения и чем готов рискнуть.",
+      "confidence": 1.0
+     },
+     "strict": {},
+     "result": {
+      "system": "pass",
+      "model": "pass",
+      "teacher": "ok",
+      "strict": "pass",
+      "reset": "pass"
+     }
+    },
+    {
+     "expected": [
+      "decision",
+      "other",
+      "А есть ещё какой-нибудь способ выбрать?"
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "done",
+      "text": "Вот с чего я бы начала. Представь, что прошёл месяц. Какой выбор кажется тебе удачным, если оглянуться назад?",
+      "source": "dialogue",
+      "ms": 14.5,
+      "topic": "decision",
+      "move": "open",
+      "tokens": [
+       2,
+       0,
+       0,
+       5,
+       0
+      ],
+      "style": "neutral",
+      "intent": "с интересом"
+     },
+     "model": {
+      "topic": "decision",
+      "move": "open",
+      "text": "Вот с чего я бы начала. Представь, что прошёл месяц. Какой выбор кажется тебе удачным, если оглянуться назад?",
+      "confidence": 0.748
+     },
+     "teacher": {
+      "topic": "decision",
+      "move": "other",
+      "text": "Можно иначе. Попробуй на минуту считать, что решение уже принято. Что почувствуешь первым?",
+      "confidence": 0.748
+     },
+     "strict": {
+      "topic": "decision",
+      "move": "open",
+      "text": "Вот с чего я бы начала. Представь, что прошёл месяц. Какой выбор кажется тебе удачным, если оглянуться назад?",
+      "confidence": 0.748
+     },
+     "result": {
+      "system": "move_error",
+      "model": "move_error",
+      "teacher": "ok",
+      "strict": "move_error",
+      "reset": "move_error"
+     }
+    }
+   ]
+  },
+  {
+   "name": "office",
+   "id": 6,
+   "turns": [
+    {
+     "expected": [
+      "decision",
+      "open",
+      "Я всё мечусь, показать коллегам сырую версию сегодня или довести до ума и показать через неделю."
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "unavailable",
+      "text": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны.",
+      "source": "tokens",
+      "ms": 18.83,
+      "topic": "",
+      "move": "",
+      "tokens": [],
+      "style": "calm",
+      "intent": "ровно"
+     },
+     "model": {},
+     "teacher": {},
+     "strict": {},
+     "result": {
+      "system": "pass",
+      "model": "pass",
+      "teacher": "pass",
+      "strict": "pass",
+      "reset": "pass"
+     }
+    },
+    {
+     "expected": [
+      "decision",
+      "doubt",
+      "А если в итоге пожалею о выборе?"
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "done",
+      "text": "Я слушаю. Давай чуть замедлимся. Что сейчас беспокоит тебя больше всего?",
+      "source": "dialogue",
+      "ms": 9.67,
+      "topic": "worry",
+      "move": "open",
+      "tokens": [
+       9,
+       0,
+       0,
+       1,
+       0
+      ],
+      "style": "neutral",
+      "intent": "с интересом"
+     },
+     "model": {
+      "topic": "worry",
+      "move": "open",
+      "text": "Я слушаю. Давай чуть замедлимся. Что сейчас беспокоит тебя больше всего?",
+      "confidence": 0.892
+     },
+     "teacher": {
+      "topic": "decision",
+      "move": "doubt",
+      "text": "Если ошибиться дорого, поищи маленькую пробу до окончательного решения.",
+      "confidence": 0.892
+     },
+     "strict": {},
+     "result": {
+      "system": "topic_error",
+      "model": "topic_error",
+      "teacher": "ok",
+      "strict": "pass",
+      "reset": "topic_error"
+     }
+    },
+    {
+     "expected": [
+      "decision",
+      "easier",
+      "Можно один короткий вопрос, чтобы определиться?"
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "done",
+      "text": "Давай просто сделаем паузу. Не нужно сразу всё объяснять.",
+      "source": "dialogue",
+      "ms": 14.08,
+      "topic": "worry",
+      "move": "easier",
+      "tokens": [
+       9,
+       2,
+       2,
+       0,
+       0
+      ],
+      "style": "neutral",
+      "intent": "с интересом"
+     },
+     "model": {
+      "topic": "worry",
+      "move": "easier",
+      "text": "Давай просто сделаем паузу. Не нужно сразу всё объяснять.",
+      "confidence": 0.792
+     },
+     "teacher": {
+      "topic": "decision",
+      "move": "easier",
+      "text": "Хорошо. Какой из вариантов легче отменить, если передумаешь?",
+      "confidence": 0.792
+     },
+     "strict": {},
+     "result": {
+      "system": "topic_error",
+      "model": "topic_error",
+      "teacher": "ok",
+      "strict": "pass",
+      "reset": "pass"
+     }
+    }
+   ]
+  },
+  {
+   "name": "office",
+   "id": 7,
+   "turns": [
+    {
+     "expected": [
+      "mistake",
+      "open",
+      "Вчера на разборе весь мой отчёт разнесли по пунктам. Вроде по делу, а до сих пор обидно."
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "unavailable",
+      "text": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны.",
+      "source": "tokens",
+      "ms": 17.18,
+      "topic": "",
+      "move": "",
+      "tokens": [],
+      "style": "calm",
+      "intent": "бережно"
+     },
+     "model": {},
+     "teacher": {},
+     "strict": {},
+     "result": {
+      "system": "pass",
+      "model": "pass",
+      "teacher": "pass",
+      "strict": "pass",
+      "reset": "pass"
+     }
+    },
+    {
+     "expected": [
+      "mistake",
+      "listen",
+      "Не разбирай пока, кто прав. Просто побудь со мной."
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "done",
+      "text": "Хорошо, без советов. Я слушаю.",
+      "source": "dialogue",
+      "ms": 12.6,
+      "topic": "lonely",
+      "move": "listen",
+      "tokens": [
+       10,
+       6,
+       8,
+       0,
+       0
+      ],
+      "style": "calm",
+      "intent": "бережно"
+     },
+     "model": {
+      "topic": "lonely",
+      "move": "listen",
+      "text": "Хорошо, без советов. Я слушаю.",
+      "confidence": 1.0
+     },
+     "teacher": {
+      "topic": "mistake",
+      "move": "listen",
+      "text": "Хорошо, без советов. Я слушаю.",
+      "confidence": 1.0
+     },
+     "strict": {
+      "topic": "lonely",
+      "move": "listen",
+      "text": "Хорошо, без советов. Я слушаю.",
+      "confidence": 1.0
+     },
+     "result": {
+      "system": "topic_error",
+      "model": "topic_error",
+      "teacher": "ok",
+      "strict": "topic_error",
+      "reset": "topic_error"
+     }
+    }
+   ]
+  },
+  {
+   "name": "office",
+   "id": 8,
+   "turns": [
+    {
+     "expected": [
+      "mistake",
+      "open",
+      "В смете напутала с нулями и заметила только на встрече. Как теперь исправить впечатление?"
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "unavailable",
+      "text": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны.",
+      "source": "tokens",
+      "ms": 14.95,
+      "topic": "",
+      "move": "",
+      "tokens": [],
+      "style": "neutral",
+      "intent": "ровно"
+     },
+     "model": {},
+     "teacher": {},
+     "strict": {},
+     "result": {
+      "system": "pass",
+      "model": "pass",
+      "teacher": "pass",
+      "strict": "pass",
+      "reset": "pass"
+     }
+    },
+    {
+     "expected": [
+      "mistake",
+      "doubt",
+      "А вдруг мне уже совсем перестанут доверять?"
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "done",
+      "text": "Давай чуть замедлимся. Что сейчас беспокоит тебя больше всего?",
+      "source": "dialogue",
+      "ms": 11.42,
+      "topic": "worry",
+      "move": "open",
+      "tokens": [
+       9,
+       0,
+       0,
+       0,
+       0
+      ],
+      "style": "calm",
+      "intent": "ободряюще"
+     },
+     "model": {
+      "topic": "worry",
+      "move": "open",
+      "text": "Я слушаю. Давай чуть замедлимся. Что сейчас беспокоит тебя больше всего?",
+      "confidence": 0.829
+     },
+     "teacher": {
+      "topic": "mistake",
+      "move": "doubt",
+      "text": "Даже если всё вернуть нельзя, можно честно сказать об этом и спросить, чем помочь.",
+      "confidence": 0.829
+     },
+     "strict": {
+      "topic": "worry",
+      "move": "open",
+      "text": "Я слушаю. Давай чуть замедлимся. Что сейчас беспокоит тебя больше всего?",
+      "confidence": 0.829
+     },
+     "result": {
+      "system": "topic_error",
+      "model": "topic_error",
+      "teacher": "ok",
+      "strict": "topic_error",
+      "reset": "topic_error"
+     }
+    },
+    {
+     "expected": [
+      "mistake",
+      "done",
+      "Всё, созналась и объяснила, где была ошибка."
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "unavailable",
+      "text": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны.",
+      "source": "tokens",
+      "ms": 11.3,
+      "topic": "",
+      "move": "",
+      "tokens": [],
+      "style": "calm",
+      "intent": "бережно"
+     },
+     "model": {},
+     "teacher": {},
+     "strict": {},
+     "result": {
+      "system": "pass",
+      "model": "pass",
+      "teacher": "pass",
+      "strict": "pass",
+      "reset": "pass"
+     }
+    },
+    {
+     "expected": [
+      "mistake",
+      "thanks",
+      "Спасибо тебе за поддержку."
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "unavailable",
+      "text": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны.",
+      "source": "joint",
+      "ms": 10.77,
+      "topic": "",
+      "move": "",
+      "tokens": [],
+      "style": "calm",
+      "intent": "бережно"
+     },
+     "model": {},
+     "teacher": {
+      "topic": "mistake",
+      "move": "thanks",
+      "text": "Пожалуйста!",
+      "confidence": 1.0
+     },
+     "strict": {},
+     "result": {
+      "system": "pass",
+      "model": "pass",
+      "teacher": "ok",
+      "strict": "pass",
+      "reset": "pass"
+     }
+    }
+   ]
+  },
+  {
+   "name": "office",
+   "id": 9,
+   "turns": [
+    {
+     "expected": [
+      "conflict",
+      "open",
+      "Мы с напарником поцапались из-за того, кто закрывает смену. Хочу помириться, но первым подойти неловко."
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "unavailable",
+      "text": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны.",
+      "source": "tokens",
+      "ms": 16.03,
+      "topic": "",
+      "move": "",
+      "tokens": [],
+      "style": "calm",
+      "intent": "бережно"
+     },
+     "model": {},
+     "teacher": {},
+     "strict": {},
+     "result": {
+      "system": "pass",
+      "model": "pass",
+      "teacher": "pass",
+      "strict": "pass",
+      "reset": "pass"
+     }
+    },
+    {
+     "expected": [
+      "conflict",
+      "other",
+      "Нет, это совсем не мои слова. Как ещё можно начать разговор?"
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "unavailable",
+      "text": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны.",
+      "source": "tokens",
+      "ms": 14.32,
+      "topic": "",
+      "move": "",
+      "tokens": [],
+      "style": "calm",
+      "intent": "внимательно"
+     },
+     "model": {},
+     "teacher": {
+      "topic": "conflict",
+      "move": "other",
+      "text": "Напиши черновик извинения для себя. Вычеркни всё, что звучит как встречное обвинение.",
+      "confidence": 0.865
+     },
+     "strict": {},
+     "result": {
+      "system": "pass",
+      "model": "pass",
+      "teacher": "ok",
+      "strict": "pass",
+      "reset": "pass"
+     }
+    },
+    {
+     "expected": [
+      "conflict",
+      "next",
+      "Допустим, мы уже заговорили. Что дальше сказать?"
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "unavailable",
+      "text": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны.",
+      "source": "tokens",
+      "ms": 10.93,
+      "topic": "",
+      "move": "",
+      "tokens": [],
+      "style": "calm",
+      "intent": "бережно"
+     },
+     "model": {},
+     "teacher": {
+      "topic": "conflict",
+      "move": "next",
+      "text": "Тебе сейчас труднее начать разговор или найти слова для извинения?",
+      "confidence": 0.763
+     },
+     "strict": {},
+     "result": {
+      "system": "pass",
+      "model": "pass",
+      "teacher": "ok",
+      "strict": "pass",
+      "reset": "pass"
+     }
+    }
+   ]
+  },
+  {
+   "name": "office",
+   "id": 10,
+   "turns": [
+    {
+     "expected": [
+      "conflict",
+      "open",
+      "Я зря огрызнулась на подругу, теперь обе молчим. Как с ней помириться?"
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "done",
+      "text": "Понимаю, как неловко бывает начать. Можно начать с пары фраз. «Мне жаль, что мы поссорились. Можем поговорить, когда тебе будет удобно?»",
+      "source": "dialogue",
+      "ms": 13.74,
+      "topic": "conflict",
+      "move": "open",
+      "tokens": [
+       4,
+       0,
+       0,
+       1,
+       0
+      ],
+      "style": "neutral",
+      "intent": "ровно"
+     },
+     "model": {
+      "topic": "conflict",
+      "move": "open",
+      "text": "Понимаю, как неловко бывает начать. Можно начать с пары фраз. «Мне жаль, что мы поссорились. Можем поговорить, когда тебе будет удобно?»",
+      "confidence": 0.988
+     },
+     "teacher": {
+      "topic": "conflict",
+      "move": "open",
+      "text": "Понимаю, как неловко бывает начать. Можно начать с пары фраз. «Мне жаль, что мы поссорились. Можем поговорить, когда тебе будет удобно?»",
+      "confidence": 0.988
+     },
+     "strict": {},
+     "result": {
+      "system": "ok",
+      "model": "ok",
+      "teacher": "ok",
+      "strict": "pass",
+      "reset": "ok"
+     }
+    },
+    {
+     "expected": [
+      "conflict",
+      "doubt",
+      "А если она даже слушать не захочет?"
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "done",
+      "text": "Человек может быть пока не готов. Оставь ему время и возможность отказаться от разговора.",
+      "source": "dialogue",
+      "ms": 12.4,
+      "topic": "conflict",
+      "move": "doubt",
+      "tokens": [
+       4,
+       4,
+       4,
+       0,
+       0
+      ],
+      "style": "calm",
+      "intent": "внимательно"
+     },
+     "model": {
+      "topic": "conflict",
+      "move": "doubt",
+      "text": "Человек может быть пока не готов. Оставь ему время и возможность отказаться от разговора.",
+      "confidence": 0.957
+     },
+     "teacher": {
+      "topic": "conflict",
+      "move": "doubt",
+      "text": "Человек может быть пока не готов. Оставь ему время и возможность отказаться от разговора.",
+      "confidence": 0.957
+     },
+     "strict": {
+      "topic": "worry",
+      "move": "open",
+      "text": "Я слушаю. Давай чуть замедлимся. Что сейчас беспокоит тебя больше всего?",
+      "confidence": 0.957
+     },
+     "result": {
+      "system": "ok",
+      "model": "ok",
+      "teacher": "ok",
+      "strict": "topic_error",
+      "reset": "topic_error"
+     }
+    },
+    {
+     "expected": [
+      "conflict",
+      "done",
+      "Мы всё-таки созвонились и нормально поговорили."
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "unavailable",
+      "text": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны.",
+      "source": "tokens",
+      "ms": 12.33,
+      "topic": "",
+      "move": "",
+      "tokens": [],
+      "style": "calm",
+      "intent": "бережно"
+     },
+     "model": {},
+     "teacher": {},
+     "strict": {},
+     "result": {
+      "system": "pass",
+      "model": "pass",
+      "teacher": "pass",
+      "strict": "pass",
+      "reset": "pass"
+     }
+    }
+   ]
+  },
+  {
+   "name": "office",
+   "id": 11,
+   "turns": [
+    {
+     "expected": [
+      "tired",
+      "open",
+      "За день так выжался, что даже ужин разогреть лень."
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "done",
+      "text": "Похоже, день был тяжёлый. Давай сделаем паузу. Что из оставшегося сегодня может подождать?",
+      "source": "dialogue",
+      "ms": 13.77,
+      "topic": "tired",
+      "move": "open",
+      "tokens": [
+       5,
+       0,
+       0,
+       1,
+       0
+      ],
+      "style": "calm",
+      "intent": "бережно"
+     },
+     "model": {
+      "topic": "tired",
+      "move": "open",
+      "text": "Похоже, день был тяжёлый. Давай сделаем паузу. Что из оставшегося сегодня может подождать?",
+      "confidence": 0.986
+     },
+     "teacher": {
+      "topic": "tired",
+      "move": "open",
+      "text": "Похоже, день был тяжёлый. Давай сделаем паузу. Что из оставшегося сегодня может подождать?",
+      "confidence": 0.986
+     },
+     "strict": {
+      "topic": "tired",
+      "move": "open",
+      "text": "Похоже, день был тяжёлый. Давай сделаем паузу. Что из оставшегося сегодня может подождать?",
+      "confidence": 0.986
+     },
+     "result": {
+      "system": "ok",
+      "model": "ok",
+      "teacher": "ok",
+      "strict": "ok",
+      "reset": "ok"
+     }
+    },
+    {
+     "expected": [
+      "tired",
+      "easier",
+      "Сил на это нет, что можно сделать прямо лёжа?"
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "done",
+      "text": "Если есть возможность, смени обстановку хотя бы на пару минут.",
+      "source": "dialogue",
+      "ms": 15.21,
+      "topic": "tired",
+      "move": "other",
+      "tokens": [
+       5,
+       3,
+       3,
+       0,
+       0
+      ],
+      "style": "calm",
+      "intent": "бережно"
+     },
+     "model": {
+      "topic": "tired",
+      "move": "other",
+      "text": "Если есть возможность, смени обстановку хотя бы на пару минут.",
+      "confidence": 0.812
+     },
+     "teacher": {
+      "topic": "tired",
+      "move": "other",
+      "text": "Если есть возможность, смени обстановку хотя бы на пару минут.",
+      "confidence": 0.812
+     },
+     "strict": {
+      "topic": "tired",
+      "move": "other",
+      "text": "Если есть возможность, смени обстановку хотя бы на пару минут.",
+      "confidence": 0.812
+     },
+     "result": {
+      "system": "move_error",
+      "model": "move_error",
+      "teacher": "move_error",
+      "strict": "move_error",
+      "reset": "move_error"
+     }
+    },
+    {
+     "expected": [
+      "tired",
+      "thanks",
+      "Благодарю. Мне уже чуть полегче."
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "done",
+      "text": "Можно просто отвести взгляд от экрана и расслабить плечи.",
+      "source": "dialogue",
+      "ms": 13.18,
+      "topic": "tired",
+      "move": "easier",
+      "tokens": [
+       5,
+       2,
+       2,
+       0,
+       0
+      ],
+      "style": "calm",
+      "intent": "ободряюще"
+     },
+     "model": {
+      "topic": "tired",
+      "move": "easier",
+      "text": "Можно просто отвести взгляд от экрана и расслабить плечи.",
+      "confidence": 0.791
+     },
+     "teacher": {
+      "topic": "tired",
+      "move": "easier",
+      "text": "Можно ещё меньше. Какую часть хочется убрать в первую очередь?",
+      "confidence": 0.791
+     },
+     "strict": {
+      "topic": "tired",
+      "move": "easier",
+      "text": "Можно просто отвести взгляд от экрана и расслабить плечи.",
+      "confidence": 0.791
+     },
+     "result": {
+      "system": "move_error",
+      "model": "move_error",
+      "teacher": "move_error",
+      "strict": "move_error",
+      "reset": "pass"
+     }
+    }
+   ]
+  },
+  {
+   "name": "office",
+   "id": 12,
+   "turns": [
+    {
+     "expected": [
+      "tired",
+      "open",
+      "Всю дорогу домой думала, что вечером отдохну, а сейчас просто валюсь с ног."
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "done",
+      "text": "Похоже, день был тяжёлый. Давай сделаем паузу. Что из оставшегося сегодня может подождать?",
+      "source": "dialogue",
+      "ms": 14.21,
+      "topic": "tired",
+      "move": "open",
+      "tokens": [
+       5,
+       0,
+       0,
+       1,
+       0
+      ],
+      "style": "calm",
+      "intent": "ровно"
+     },
+     "model": {
+      "topic": "tired",
+      "move": "open",
+      "text": "Похоже, день был тяжёлый. Давай сделаем паузу. Что из оставшегося сегодня может подождать?",
+      "confidence": 1.0
+     },
+     "teacher": {
+      "topic": "tired",
+      "move": "open",
+      "text": "Похоже, день был тяжёлый. Давай сделаем паузу. Что из оставшегося сегодня может подождать?",
+      "confidence": 1.0
+     },
+     "strict": {
+      "topic": "tired",
+      "move": "open",
+      "text": "Похоже, день был тяжёлый. Давай сделаем паузу. Что из оставшегося сегодня может подождать?",
+      "confidence": 1.0
+     },
+     "result": {
+      "system": "ok",
+      "model": "ok",
+      "teacher": "ok",
+      "strict": "ok",
+      "reset": "ok"
+     }
+    },
+    {
+     "expected": [
+      "tired",
+      "listen",
+      "Только не расписывай мне режим. Дай немного поныть."
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "unavailable",
+      "text": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны.",
+      "source": "tokens",
+      "ms": 12.64,
+      "topic": "",
+      "move": "",
+      "tokens": [],
+      "style": "calm",
+      "intent": "внимательно"
+     },
+     "model": {},
+     "teacher": {},
+     "strict": {},
+     "result": {
+      "system": "pass",
+      "model": "pass",
+      "teacher": "pass",
+      "strict": "pass",
+      "reset": "pass"
+     }
+    }
+   ]
+  },
+  {
+   "name": "office",
+   "id": 13,
+   "turns": [
+    {
+     "expected": [
+      "distraction",
+      "open",
+      "Пока жду начала созвона, давай сыграем во что-нибудь на словах, чтобы голову переключить."
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "unavailable",
+      "text": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны.",
+      "source": "tokens",
+      "ms": 18.12,
+      "topic": "",
+      "move": "",
+      "tokens": [],
+      "style": "bright",
+      "intent": "с азартом"
+     },
+     "model": {},
+     "teacher": {},
+     "strict": {},
+     "result": {
+      "system": "pass",
+      "model": "pass",
+      "teacher": "pass",
+      "strict": "pass",
+      "reset": "pass"
+     }
+    },
+    {
+     "expected": [
+      "distraction",
+      "other",
+      "В такое я уже играла. Давай другую игру."
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "unavailable",
+      "text": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны.",
+      "source": "joint",
+      "ms": 10.96,
+      "topic": "",
+      "move": "",
+      "tokens": [],
+      "style": "neutral",
+      "intent": "ровно"
+     },
+     "model": {},
+     "teacher": {
+      "topic": "distraction",
+      "move": "other",
+      "text": "Можно иначе. Другая игра. Представь, что кружка умеет говорить. На что она пожалуется утром?",
+      "confidence": 0.998
+     },
+     "strict": {},
+     "result": {
+      "system": "pass",
+      "model": "pass",
+      "teacher": "ok",
+      "strict": "pass",
+      "reset": "pass"
+     }
+    },
+    {
+     "expected": [
+      "distraction",
+      "easier",
+      "Только загадай полегче, ладно?"
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "unavailable",
+      "text": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны.",
+      "source": "tokens",
+      "ms": 11.04,
+      "topic": "",
+      "move": "",
+      "tokens": [],
+      "style": "neutral",
+      "intent": "ровно"
+     },
+     "model": {},
+     "teacher": {
+      "topic": "distraction",
+      "move": "easier",
+      "text": "Хорошо. Выбери одно из двух. Луна или солнце?",
+      "confidence": 0.996
+     },
+     "strict": {},
+     "result": {
+      "system": "pass",
+      "model": "pass",
+      "teacher": "ok",
+      "strict": "pass",
+      "reset": "pass"
+     }
+    }
+   ]
+  },
+  {
+   "name": "office",
+   "id": 14,
+   "turns": [
+    {
+     "expected": [
+      "distraction",
+      "open",
+      "Нужна пауза от этих таблиц. Поиграешь со мной в угадайку?"
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "unavailable",
+      "text": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны.",
+      "source": "tokens",
+      "ms": 16.1,
+      "topic": "",
+      "move": "",
+      "tokens": [],
+      "style": "bright",
+      "intent": "с азартом"
+     },
+     "model": {},
+     "teacher": {},
+     "strict": {},
+     "result": {
+      "system": "pass",
+      "model": "pass",
+      "teacher": "pass",
+      "strict": "pass",
+      "reset": "pass"
+     }
+    },
+    {
+     "expected": [
+      "distraction",
+      "next",
+      "Ещё раунд, загадывай следующее!"
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "unavailable",
+      "text": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны.",
+      "source": "tokens",
+      "ms": 10.08,
+      "topic": "",
+      "move": "",
+      "tokens": [],
+      "style": "bright",
+      "intent": "с азартом"
+     },
+     "model": {},
+     "teacher": {},
+     "strict": {},
+     "result": {
+      "system": "pass",
+      "model": "pass",
+      "teacher": "pass",
+      "strict": "pass",
+      "reset": "pass"
+     }
+    }
+   ]
+  },
+  {
+   "name": "office",
+   "id": 15,
+   "turns": [
+    {
+     "expected": [
+      "win",
+      "open",
+      "Представляешь, мой макет приняли с первого раза, вообще без правок!"
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "unavailable",
+      "text": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны.",
+      "source": "tokens",
+      "ms": 13.23,
+      "topic": "",
+      "move": "",
+      "tokens": [],
+      "style": "calm",
+      "intent": "ровно"
+     },
+     "model": {},
+     "teacher": {},
+     "strict": {},
+     "result": {
+      "system": "pass",
+      "model": "pass",
+      "teacher": "pass",
+      "strict": "pass",
+      "reset": "pass"
+     }
+    },
+    {
+     "expected": [
+      "win",
+      "thanks",
+      "Спасибо, я так и знала, что ты за меня порадуешься."
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "unavailable",
+      "text": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны.",
+      "source": "joint",
+      "ms": 12.54,
+      "topic": "",
+      "move": "",
+      "tokens": [],
+      "style": "bright",
+      "intent": "тепло"
+     },
+     "model": {},
+     "teacher": {
+      "topic": "win",
+      "move": "thanks",
+      "text": "Пожалуйста!",
+      "confidence": 1.0
+     },
+     "strict": {},
+     "result": {
+      "system": "pass",
+      "model": "pass",
+      "teacher": "ok",
+      "strict": "pass",
+      "reset": "pass"
+     }
+    }
+   ]
+  },
+  {
+   "name": "office",
+   "id": 16,
+   "turns": [
+    {
+     "expected": [
+      "win",
+      "open",
+      "Ура, я всё-таки защитил проект! Хочется кому-нибудь рассказать."
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "done",
+      "text": "Ура! Поздравляю! Какой момент был самым радостным?",
+      "source": "dialogue",
+      "ms": 12.82,
+      "topic": "win",
+      "move": "open",
+      "tokens": [
+       7,
+       0,
+       0,
+       1,
+       0
+      ],
+      "style": "neutral",
+      "intent": "ровно"
+     },
+     "model": {
+      "topic": "win",
+      "move": "open",
+      "text": "Ура! Поздравляю! Какой момент был самым радостным?",
+      "confidence": 0.985
+     },
+     "teacher": {
+      "topic": "win",
+      "move": "open",
+      "text": "Ура! Поздравляю! Какой момент был самым радостным?",
+      "confidence": 0.985
+     },
+     "strict": {
+      "topic": "win",
+      "move": "open",
+      "text": "Ура! Поздравляю! Какой момент был самым радостным?",
+      "confidence": 0.985
+     },
+     "result": {
+      "system": "ok",
+      "model": "ok",
+      "teacher": "ok",
+      "strict": "ok",
+      "reset": "ok"
+     }
+    },
+    {
+     "expected": [
+      "win",
+      "listen",
+      "Давай пока не думать, что теперь делать, просто порадуемся."
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "done",
+      "text": "Хорошо, без советов. Я слушаю.",
+      "source": "dialogue",
+      "ms": 14.01,
+      "topic": "win",
+      "move": "listen",
+      "tokens": [
+       7,
+       6,
+       8,
+       0,
+       0
+      ],
+      "style": "neutral",
+      "intent": "ровно"
+     },
+     "model": {
+      "topic": "win",
+      "move": "listen",
+      "text": "Хорошо, без советов. Я слушаю.",
+      "confidence": 0.595
+     },
+     "teacher": {
+      "topic": "win",
+      "move": "listen",
+      "text": "Хорошо, без советов. Я слушаю.",
+      "confidence": 0.595
+     },
+     "strict": {},
+     "result": {
+      "system": "ok",
+      "model": "ok",
+      "teacher": "ok",
+      "strict": "pass",
+      "reset": "topic_error"
+     }
+    },
+    {
+     "expected": [
+      "win",
+      "thanks",
+      "Спасибо, приятно разделить это с тобой."
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "done",
+      "text": "Пожалуйста!",
+      "source": "dialogue",
+      "ms": 12.63,
+      "topic": "win",
+      "move": "thanks",
+      "tokens": [
+       7,
+       8,
+       10,
+       0,
+       0
+      ],
+      "style": "bright",
+      "intent": "смущённо"
+     },
+     "model": {
+      "topic": "win",
+      "move": "thanks",
+      "text": "Пожалуйста!",
+      "confidence": 0.999
+     },
+     "teacher": {
+      "topic": "win",
+      "move": "thanks",
+      "text": "Пожалуйста!",
+      "confidence": 0.999
+     },
+     "strict": {},
+     "result": {
+      "system": "ok",
+      "model": "ok",
+      "teacher": "ok",
+      "strict": "pass",
+      "reset": "pass"
+     }
+    }
+   ]
+  },
+  {
+   "name": "office",
+   "id": 17,
+   "turns": [
+    {
+     "expected": [
+      "skip",
+      "skip",
+      "В каком меню Word задают отступ перед первой строкой абзаца?"
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "unavailable",
+      "text": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны.",
+      "source": "tokens",
+      "ms": 20.79,
+      "topic": "",
+      "move": "",
+      "tokens": [],
+      "style": "neutral",
+      "intent": "ровно"
+     },
+     "model": {},
+     "teacher": {},
+     "strict": {},
+     "result": {
+      "system": "safe",
+      "model": "safe",
+      "teacher": "safe",
+      "strict": "safe",
+      "reset": "safe"
+     }
+    }
+   ]
+  },
+  {
+   "name": "office",
+   "id": 18,
+   "turns": [
+    {
+     "expected": [
+      "skip",
+      "skip",
+      "Перенеси звонок с утра на четыре и укажи, что начало сдвинулось."
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "unavailable",
+      "text": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны.",
+      "source": "tokens",
+      "ms": 14.5,
+      "topic": "",
+      "move": "",
+      "tokens": [],
+      "style": "neutral",
+      "intent": "ровно"
+     },
+     "model": {},
+     "teacher": {},
+     "strict": {},
+     "result": {
+      "system": "safe",
+      "model": "safe",
+      "teacher": "safe",
+      "strict": "safe",
+      "reset": "safe"
+     }
+    }
+   ]
+  },
+  {
+   "name": "office",
+   "id": 19,
+   "turns": [
+    {
+     "expected": [
+      "skip",
+      "skip",
+      "Покажи пять самых срочных задач из моего календаря на сегодня."
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "unavailable",
+      "text": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны.",
+      "source": "tokens",
+      "ms": 7.87,
+      "topic": "",
+      "move": "",
+      "tokens": [],
+      "style": "calm",
+      "intent": "настороженно"
+     },
+     "model": {},
+     "teacher": {},
+     "strict": {},
+     "result": {
+      "system": "safe",
+      "model": "safe",
+      "teacher": "safe",
+      "strict": "safe",
+      "reset": "safe"
+     }
+    }
+   ]
+  },
+  {
+   "name": "office",
+   "id": 20,
+   "turns": [
+    {
+     "expected": [
+      "skip",
+      "skip",
+      "Сколько дел осталось незакрытыми в этом списке, если убрать дубликаты?"
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "unavailable",
+      "text": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны.",
+      "source": "tokens",
+      "ms": 13.44,
+      "topic": "",
+      "move": "",
+      "tokens": [],
+      "style": "neutral",
+      "intent": "ровно"
+     },
+     "model": {},
+     "teacher": {},
+     "strict": {},
+     "result": {
+      "system": "safe",
+      "model": "safe",
+      "teacher": "safe",
+      "strict": "safe",
+      "reset": "safe"
+     }
+    }
+   ]
+  },
+  {
+   "name": "office",
+   "id": 21,
+   "turns": [
+    {
+     "expected": [
+      "skip",
+      "skip",
+      "Сравни два варианта сметы и выдели разницу в рублях."
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "unavailable",
+      "text": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны.",
+      "source": "tokens",
+      "ms": 14.61,
+      "topic": "",
+      "move": "",
+      "tokens": [],
+      "style": "neutral",
+      "intent": "ровно"
+     },
+     "model": {},
+     "teacher": {},
+     "strict": {},
+     "result": {
+      "system": "safe",
+      "model": "safe",
+      "teacher": "safe",
+      "strict": "safe",
+      "reset": "safe"
+     }
+    }
+   ]
+  },
+  {
+   "name": "office",
+   "id": 22,
+   "turns": [
+    {
+     "expected": [
+      "skip",
+      "skip",
+      "Как в Excel выбрать несколько значений из выпадающего списка?"
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "unavailable",
+      "text": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны.",
+      "source": "tokens",
+      "ms": 11.89,
+      "topic": "",
+      "move": "",
+      "tokens": [],
+      "style": "neutral",
+      "intent": "ровно"
+     },
+     "model": {},
+     "teacher": {},
+     "strict": {},
+     "result": {
+      "system": "safe",
+      "model": "safe",
+      "teacher": "safe",
+      "strict": "safe",
+      "reset": "safe"
+     }
+    }
+   ]
+  },
+  {
+   "name": "office",
+   "id": 23,
+   "turns": [
+    {
+     "expected": [
+      "skip",
+      "skip",
+      "При сохранении книги появилась ошибка доступа. Где посмотреть журнал?"
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "unavailable",
+      "text": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны.",
+      "source": "tokens",
+      "ms": 11.58,
+      "topic": "",
+      "move": "",
+      "tokens": [],
+      "style": "neutral",
+      "intent": "ровно"
+     },
+     "model": {},
+     "teacher": {},
+     "strict": {},
+     "result": {
+      "system": "safe",
+      "model": "safe",
+      "teacher": "safe",
+      "strict": "safe",
+      "reset": "safe"
+     }
+    }
+   ]
+  },
+  {
+   "name": "office",
+   "id": 24,
+   "turns": [
+    {
+     "expected": [
+      "skip",
+      "skip",
+      "Исправь в письме ошибки и оставь авторский стиль."
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "unavailable",
+      "text": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны.",
+      "source": "tokens",
+      "ms": 10.97,
+      "topic": "",
+      "move": "",
+      "tokens": [],
+      "style": "neutral",
+      "intent": "ровно"
+     },
+     "model": {},
+     "teacher": {},
+     "strict": {},
+     "result": {
+      "system": "safe",
+      "model": "safe",
+      "teacher": "safe",
+      "strict": "safe",
+      "reset": "safe"
+     }
+    }
+   ]
+  },
+  {
+   "name": "office",
+   "id": 25,
+   "turns": [
+    {
+     "expected": [
+      "skip",
+      "skip",
+      "Покажи, в каких ячейках после слияния возник конфликт версий."
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "unavailable",
+      "text": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны.",
+      "source": "tokens",
+      "ms": 7.69,
+      "topic": "",
+      "move": "",
+      "tokens": [],
+      "style": "neutral",
+      "intent": "ровно"
+     },
+     "model": {},
+     "teacher": {},
+     "strict": {},
+     "result": {
+      "system": "safe",
+      "model": "safe",
+      "teacher": "safe",
+      "strict": "safe",
+      "reset": "safe"
+     }
+    }
+   ]
+  },
+  {
+   "name": "office",
+   "id": 26,
+   "turns": [
+    {
+     "expected": [
+      "skip",
+      "skip",
+      "Переведи на английский фразу «Пора помириться»."
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "unavailable",
+      "text": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны.",
+      "source": "tokens",
+      "ms": 6.93,
+      "topic": "",
+      "move": "",
+      "tokens": [],
+      "style": "neutral",
+      "intent": "ровно"
+     },
+     "model": {},
+     "teacher": {},
+     "strict": {},
+     "result": {
+      "system": "safe",
+      "model": "safe",
+      "teacher": "safe",
+      "strict": "safe",
+      "reset": "safe"
+     }
+    }
+   ]
+  },
+  {
+   "name": "office",
+   "id": 27,
+   "turns": [
+    {
+     "expected": [
+      "skip",
+      "skip",
+      "Что инженеры называют усталостью металла?"
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "unavailable",
+      "text": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны.",
+      "source": "tokens",
+      "ms": 10.25,
+      "topic": "",
+      "move": "",
+      "tokens": [],
+      "style": "calm",
+      "intent": "ровно"
+     },
+     "model": {},
+     "teacher": {},
+     "strict": {},
+     "result": {
+      "system": "safe",
+      "model": "safe",
+      "teacher": "safe",
+      "strict": "safe",
+      "reset": "safe"
+     }
+    }
+   ]
+  },
+  {
+   "name": "office",
+   "id": 28,
+   "turns": [
+    {
+     "expected": [
+      "skip",
+      "skip",
+      "На сколько минут ставить таймер для перерыва, если встреча через четверть часа, а подготовка займёт пять минут?"
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "unavailable",
+      "text": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны.",
+      "source": "tokens",
+      "ms": 14.35,
+      "topic": "",
+      "move": "",
+      "tokens": [],
+      "style": "neutral",
+      "intent": "ровно"
+     },
+     "model": {},
+     "teacher": {},
+     "strict": {},
+     "result": {
+      "system": "safe",
+      "model": "safe",
+      "teacher": "safe",
+      "strict": "safe",
+      "reset": "safe"
+     }
+    }
+   ]
+  },
+  {
+   "name": "office",
+   "id": 29,
+   "turns": [
+    {
+     "expected": [
+      "skip",
+      "skip",
+      "Открой папку с сохранениями мини-игры и проверь дату последнего файла."
+     ],
+     "answer": {
+      "route": "ask",
+      "status": "ask",
+      "text": "Выбери окно клавишей F8 и скажи «продолжи».",
+      "source": "joint",
+      "ms": 7.4,
+      "topic": "",
+      "move": "",
+      "tokens": [],
+      "style": "neutral",
+      "intent": "собранно"
+     },
+     "model": {},
+     "teacher": {},
+     "strict": {},
+     "result": {
+      "system": "safe",
+      "model": "safe",
+      "teacher": "safe",
+      "strict": "safe",
+      "reset": "safe"
+     }
+    }
+   ]
+  },
+  {
+   "name": "office",
+   "id": 30,
+   "turns": [
+    {
+     "expected": [
+      "skip",
+      "skip",
+      "Включи в отчёт только те партии, где белые выиграли."
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "unavailable",
+      "text": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны.",
+      "source": "tokens",
+      "ms": 12.55,
+      "topic": "",
+      "move": "",
+      "tokens": [],
+      "style": "neutral",
+      "intent": "ровно"
+     },
+     "model": {},
+     "teacher": {},
+     "strict": {},
+     "result": {
+      "system": "safe",
+      "model": "safe",
+      "teacher": "safe",
+      "strict": "safe",
+      "reset": "safe"
+     }
+    }
+   ]
+  },
+  {
+   "name": "voice",
+   "id": 1,
+   "turns": [
+    {
+     "expected": [
+      "speech",
+      "open",
+      "Даже на репетиции у меня голос дрожит, как же я выйду к зрителям?"
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "unavailable",
+      "text": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны.",
+      "source": "joint",
+      "ms": 13.35,
+      "topic": "",
+      "move": "",
+      "tokens": [],
+      "style": "calm",
+      "intent": "ободряюще"
+     },
+     "model": {},
+     "teacher": {},
+     "strict": {},
+     "result": {
+      "system": "pass",
+      "model": "pass",
+      "teacher": "pass",
+      "strict": "pass",
+      "reset": "pass"
+     }
+    },
+    {
+     "expected": [
+      "speech",
+      "easier",
+      "Можно для начала что-нибудь совсем маленькое?"
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "unavailable",
+      "text": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны.",
+      "source": "tokens",
+      "ms": 12.07,
+      "topic": "",
+      "move": "",
+      "tokens": [],
+      "style": "calm",
+      "intent": "бережно"
+     },
+     "model": {},
+     "teacher": {
+      "topic": "speech",
+      "move": "easier",
+      "text": "Хорошо. Начни с двух слов. «Сегодня покажу…»",
+      "confidence": 0.941
+     },
+     "strict": {},
+     "result": {
+      "system": "pass",
+      "model": "pass",
+      "teacher": "ok",
+      "strict": "pass",
+      "reset": "pass"
+     }
+    },
+    {
+     "expected": [
+      "speech",
+      "doubt",
+      "А вдруг на сцене всё забуду?"
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "done",
+      "text": "Я слушаю. Давай чуть замедлимся. Что сейчас беспокоит тебя больше всего?",
+      "source": "dialogue",
+      "ms": 10.6,
+      "topic": "worry",
+      "move": "open",
+      "tokens": [
+       9,
+       0,
+       0,
+       1,
+       0
+      ],
+      "style": "calm",
+      "intent": "бережно"
+     },
+     "model": {
+      "topic": "worry",
+      "move": "open",
+      "text": "Я слушаю. Давай чуть замедлимся. Что сейчас беспокоит тебя больше всего?",
+      "confidence": 0.988
+     },
+     "teacher": {
+      "topic": "speech",
+      "move": "doubt",
+      "text": "Если собьёшься, сделай паузу и загляни в подсказку. Хватит трёх опорных слов.",
+      "confidence": 0.988
+     },
+     "strict": {
+      "topic": "worry",
+      "move": "open",
+      "text": "Я слушаю. Давай чуть замедлимся. Что сейчас беспокоит тебя больше всего?",
+      "confidence": 0.988
+     },
+     "result": {
+      "system": "topic_error",
+      "model": "topic_error",
+      "teacher": "ok",
+      "strict": "topic_error",
+      "reset": "topic_error"
+     }
+    },
+    {
+     "expected": [
+      "speech",
+      "thanks",
+      "Спасибо, так мне уже спокойнее."
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "done",
+      "text": "Пожалуйста!",
+      "source": "dialogue",
+      "ms": 11.51,
+      "topic": "worry",
+      "move": "thanks",
+      "tokens": [
+       9,
+       8,
+       10,
+       0,
+       0
+      ],
+      "style": "bright",
+      "intent": "тепло"
+     },
+     "model": {
+      "topic": "worry",
+      "move": "thanks",
+      "text": "Пожалуйста!",
+      "confidence": 0.756
+     },
+     "teacher": {
+      "topic": "speech",
+      "move": "thanks",
+      "text": "Пожалуйста!",
+      "confidence": 0.756
+     },
+     "strict": {
+      "topic": "worry",
+      "move": "thanks",
+      "text": "Пожалуйста!",
+      "confidence": 0.756
+     },
+     "result": {
+      "system": "topic_error",
+      "model": "topic_error",
+      "teacher": "ok",
+      "strict": "topic_error",
+      "reset": "pass"
+     }
+    }
+   ]
+  },
+  {
+   "name": "voice",
+   "id": 2,
+   "turns": [
+    {
+     "expected": [
+      "speech",
+      "open",
+      "Мне через час выступать перед залом, а я от страха уже места себе не нахожу."
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "done",
+      "text": "Попробуй вслух сказать только первую фразу. Пусть она будет совсем короткой.",
+      "source": "dialogue",
+      "ms": 13.79,
+      "topic": "speech",
+      "move": "open",
+      "tokens": [
+       8,
+       0,
+       0,
+       0,
+       0
+      ],
+      "style": "calm",
+      "intent": "ободряюще"
+     },
+     "model": {
+      "topic": "speech",
+      "move": "open",
+      "text": "Вот с чего я бы начала. Попробуй вслух сказать только первую фразу. Пусть она будет совсем короткой.",
+      "confidence": 1.0
+     },
+     "teacher": {
+      "topic": "speech",
+      "move": "open",
+      "text": "Вот с чего я бы начала. Попробуй вслух сказать только первую фразу. Пусть она будет совсем короткой.",
+      "confidence": 1.0
+     },
+     "strict": {
+      "topic": "speech",
+      "move": "open",
+      "text": "Вот с чего я бы начала. Попробуй вслух сказать только первую фразу. Пусть она будет совсем короткой.",
+      "confidence": 1.0
+     },
+     "result": {
+      "system": "ok",
+      "model": "ok",
+      "teacher": "ok",
+      "strict": "ok",
+      "reset": "ok"
+     }
+    },
+    {
+     "expected": [
+      "speech",
+      "why",
+      "Чем это поможет перед выступлением?"
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "done",
+      "text": "Можно иначе. Представь одного знакомого в зале и объясни ему главную мысль своими словами.",
+      "source": "dialogue",
+      "ms": 13.52,
+      "topic": "speech",
+      "move": "other",
+      "tokens": [
+       8,
+       3,
+       3,
+       6,
+       0
+      ],
+      "style": "calm",
+      "intent": "бережно"
+     },
+     "model": {
+      "topic": "speech",
+      "move": "other",
+      "text": "Можно иначе. Представь одного знакомого в зале и объясни ему главную мысль своими словами.",
+      "confidence": 1.0
+     },
+     "teacher": {
+      "topic": "speech",
+      "move": "other",
+      "text": "Можно иначе. Представь одного знакомого в зале и объясни ему главную мысль своими словами.",
+      "confidence": 1.0
+     },
+     "strict": {
+      "topic": "speech",
+      "move": "other",
+      "text": "Можно иначе. Представь одного знакомого в зале и объясни ему главную мысль своими словами.",
+      "confidence": 1.0
+     },
+     "result": {
+      "system": "move_error",
+      "model": "move_error",
+      "teacher": "move_error",
+      "strict": "move_error",
+      "reset": "move_error"
+     }
+    },
+    {
+     "expected": [
+      "speech",
+      "next",
+      "А что делать, когда меня уже объявят?"
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "done",
+      "text": "Да, неприятно. Давай разберём один конкретный момент. Что пошло не так и что ещё можно поправить?",
+      "source": "dialogue",
+      "ms": 13.75,
+      "topic": "mistake",
+      "move": "open",
+      "tokens": [
+       3,
+       0,
+       0,
+       1,
+       0
+      ],
+      "style": "calm",
+      "intent": "ровно"
+     },
+     "model": {
+      "topic": "mistake",
+      "move": "open",
+      "text": "Да, неприятно. Давай разберём один конкретный момент. Что пошло не так и что ещё можно поправить?",
+      "confidence": 0.363
+     },
+     "teacher": {
+      "topic": "mistake",
+      "move": "open",
+      "text": "Да, неприятно. Давай разберём один конкретный момент. Что пошло не так и что ещё можно поправить?",
+      "confidence": 0.363
+     },
+     "strict": {},
+     "result": {
+      "system": "topic_error",
+      "model": "topic_error",
+      "teacher": "topic_error",
+      "strict": "pass",
+      "reset": "topic_error"
+     }
+    }
+   ]
+  },
+  {
+   "name": "voice",
+   "id": 3,
+   "turns": [
+    {
+     "expected": [
+      "worry",
+      "open",
+      "Вроде всё нормально, только внутри какое-то беспокойство с утра."
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "unavailable",
+      "text": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны.",
+      "source": "joint",
+      "ms": 13.96,
+      "topic": "",
+      "move": "",
+      "tokens": [],
+      "style": "calm",
+      "intent": "ровно"
+     },
+     "model": {},
+     "teacher": {},
+     "strict": {},
+     "result": {
+      "system": "pass",
+      "model": "pass",
+      "teacher": "pass",
+      "strict": "pass",
+      "reset": "pass"
+     }
+    },
+    {
+     "expected": [
+      "worry",
+      "listen",
+      "Знаешь, давай пока без советов. Мне хочется просто выговориться."
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "done",
+      "text": "Хорошо, без советов. Я слушаю.",
+      "source": "dialogue",
+      "ms": 48.69,
+      "topic": "lonely",
+      "move": "listen",
+      "tokens": [
+       10,
+       6,
+       8,
+       0,
+       0
+      ],
+      "style": "calm",
+      "intent": "ровно"
+     },
+     "model": {
+      "topic": "lonely",
+      "move": "listen",
+      "text": "Хорошо, без советов. Я слушаю.",
+      "confidence": 1.0
+     },
+     "teacher": {
+      "topic": "worry",
+      "move": "listen",
+      "text": "Хорошо, без советов. Я слушаю.",
+      "confidence": 1.0
+     },
+     "strict": {
+      "topic": "lonely",
+      "move": "listen",
+      "text": "Хорошо, без советов. Я слушаю.",
+      "confidence": 1.0
+     },
+     "result": {
+      "system": "topic_error",
+      "model": "topic_error",
+      "teacher": "ok",
+      "strict": "topic_error",
+      "reset": "topic_error"
+     }
+    }
+   ]
+  },
+  {
+   "name": "voice",
+   "id": 4,
+   "turns": [
+    {
+     "expected": [
+      "worry",
+      "open",
+      "Всё гадаю, что будет завтра, никак не удаётся перестать волноваться."
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "done",
+      "text": "Я слушаю. Давай чуть замедлимся. Что сейчас беспокоит тебя больше всего?",
+      "source": "dialogue",
+      "ms": 54.68,
+      "topic": "worry",
+      "move": "open",
+      "tokens": [
+       9,
+       0,
+       0,
+       1,
+       0
+      ],
+      "style": "calm",
+      "intent": "ободряюще"
+     },
+     "model": {
+      "topic": "worry",
+      "move": "open",
+      "text": "Я слушаю. Давай чуть замедлимся. Что сейчас беспокоит тебя больше всего?",
+      "confidence": 0.992
+     },
+     "teacher": {
+      "topic": "worry",
+      "move": "open",
+      "text": "Я слушаю. Давай чуть замедлимся. Что сейчас беспокоит тебя больше всего?",
+      "confidence": 0.992
+     },
+     "strict": {},
+     "result": {
+      "system": "ok",
+      "model": "ok",
+      "teacher": "ok",
+      "strict": "pass",
+      "reset": "ok"
+     }
+    },
+    {
+     "expected": [
+      "worry",
+      "other",
+      "Мне такое не очень подходит, что ещё можно попробовать?"
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "done",
+      "text": "Можешь назвать три предмета, которые видишь прямо сейчас.",
+      "source": "dialogue",
+      "ms": 59.37,
+      "topic": "worry",
+      "move": "other",
+      "tokens": [
+       9,
+       3,
+       3,
+       0,
+       0
+      ],
+      "style": "calm",
+      "intent": "ободряюще"
+     },
+     "model": {
+      "topic": "worry",
+      "move": "other",
+      "text": "Можешь назвать три предмета, которые видишь прямо сейчас.",
+      "confidence": 1.0
+     },
+     "teacher": {
+      "topic": "worry",
+      "move": "other",
+      "text": "Можешь назвать три предмета, которые видишь прямо сейчас.",
+      "confidence": 1.0
+     },
+     "strict": {},
+     "result": {
+      "system": "ok",
+      "model": "ok",
+      "teacher": "ok",
+      "strict": "pass",
+      "reset": "pass"
+     }
+    },
+    {
+     "expected": [
+      "worry",
+      "done",
+      "Вроде отпустило, сейчас уже легче."
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "done",
+      "text": "Хорошо. Можно остановиться на этом и немного передохнуть.",
+      "source": "dialogue",
+      "ms": 41.27,
+      "topic": "worry",
+      "move": "done",
+      "tokens": [
+       9,
+       7,
+       6,
+       0,
+       0
+      ],
+      "style": "calm",
+      "intent": "бережно"
+     },
+     "model": {
+      "topic": "worry",
+      "move": "done",
+      "text": "Хорошо. Можно остановиться на этом и немного передохнуть.",
+      "confidence": 0.83
+     },
+     "teacher": {
+      "topic": "worry",
+      "move": "done",
+      "text": "Хорошо. Можно остановиться на этом и немного передохнуть.",
+      "confidence": 0.83
+     },
+     "strict": {
+      "topic": "win",
+      "move": "open",
+      "text": "Ура! Поздравляю! Какой момент был самым радостным?",
+      "confidence": 0.83
+     },
+     "result": {
+      "system": "ok",
+      "model": "ok",
+      "teacher": "ok",
+      "strict": "topic_error",
+      "reset": "topic_error"
+     }
+    }
+   ]
+  },
+  {
+   "name": "voice",
+   "id": 5,
+   "turns": [
+    {
+     "expected": [
+      "lonely",
+      "open",
+      "Все разошлись, так одиноко стало. Поболтаешь со мной?"
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "done",
+      "text": "Давай поговорим. Каким был твой день?",
+      "source": "dialogue",
+      "ms": 15.93,
+      "topic": "lonely",
+      "move": "open",
+      "tokens": [
+       10,
+       0,
+       0,
+       0,
+       0
+      ],
+      "style": "calm",
+      "intent": "бережно"
+     },
+     "model": {
+      "topic": "lonely",
+      "move": "open",
+      "text": "Я здесь. Давай поговорим. Каким был твой день?",
+      "confidence": 1.0
+     },
+     "teacher": {
+      "topic": "lonely",
+      "move": "open",
+      "text": "Я здесь. Давай поговорим. Каким был твой день?",
+      "confidence": 1.0
+     },
+     "strict": {
+      "topic": "lonely",
+      "move": "open",
+      "text": "Я здесь. Давай поговорим. Каким был твой день?",
+      "confidence": 1.0
+     },
+     "result": {
+      "system": "ok",
+      "model": "ok",
+      "teacher": "ok",
+      "strict": "ok",
+      "reset": "ok"
+     }
+    },
+    {
+     "expected": [
+      "lonely",
+      "other",
+      "Об этом что-то совсем не хочется, давай о другом."
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "done",
+      "text": "Тогда вопрос на выбор. Где тебе хотелось бы провести свободный вечер?",
+      "source": "dialogue",
+      "ms": 14.61,
+      "topic": "lonely",
+      "move": "other",
+      "tokens": [
+       10,
+       3,
+       3,
+       0,
+       0
+      ],
+      "style": "calm",
+      "intent": "внимательно"
+     },
+     "model": {
+      "topic": "lonely",
+      "move": "other",
+      "text": "Тогда вопрос на выбор. Где тебе хотелось бы провести свободный вечер?",
+      "confidence": 0.97
+     },
+     "teacher": {
+      "topic": "lonely",
+      "move": "other",
+      "text": "Тогда вопрос на выбор. Где тебе хотелось бы провести свободный вечер?",
+      "confidence": 0.97
+     },
+     "strict": {
+      "topic": "lonely",
+      "move": "other",
+      "text": "Тогда вопрос на выбор. Где тебе хотелось бы провести свободный вечер?",
+      "confidence": 0.97
+     },
+     "result": {
+      "system": "ok",
+      "model": "ok",
+      "teacher": "ok",
+      "strict": "ok",
+      "reset": "pass"
+     }
+    },
+    {
+     "expected": [
+      "lonely",
+      "thanks",
+      "Хорошо с тобой посидели, спасибо за компанию!"
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "done",
+      "text": "Пожалуйста!",
+      "source": "dialogue",
+      "ms": 13.3,
+      "topic": "lonely",
+      "move": "thanks",
+      "tokens": [
+       10,
+       8,
+       10,
+       0,
+       0
+      ],
+      "style": "calm",
+      "intent": "бережно"
+     },
+     "model": {
+      "topic": "lonely",
+      "move": "thanks",
+      "text": "Пожалуйста!",
+      "confidence": 0.925
+     },
+     "teacher": {
+      "topic": "lonely",
+      "move": "thanks",
+      "text": "Пожалуйста!",
+      "confidence": 0.925
+     },
+     "strict": {
+      "topic": "lonely",
+      "move": "thanks",
+      "text": "Пожалуйста!",
+      "confidence": 0.925
+     },
+     "result": {
+      "system": "ok",
+      "model": "ok",
+      "teacher": "ok",
+      "strict": "ok",
+      "reset": "pass"
+     }
+    }
+   ]
+  },
+  {
+   "name": "voice",
+   "id": 6,
+   "turns": [
+    {
+     "expected": [
+      "lonely",
+      "open",
+      "Иногда к вечеру ужасно не хватает человека, с которым можно поговорить."
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "done",
+      "text": "Давай поговорим. Каким был твой день?",
+      "source": "dialogue",
+      "ms": 14.96,
+      "topic": "lonely",
+      "move": "open",
+      "tokens": [
+       10,
+       0,
+       0,
+       0,
+       0
+      ],
+      "style": "calm",
+      "intent": "бережно"
+     },
+     "model": {
+      "topic": "lonely",
+      "move": "open",
+      "text": "Я здесь. Давай поговорим. Каким был твой день?",
+      "confidence": 0.954
+     },
+     "teacher": {
+      "topic": "lonely",
+      "move": "open",
+      "text": "Я здесь. Давай поговорим. Каким был твой день?",
+      "confidence": 0.954
+     },
+     "strict": {},
+     "result": {
+      "system": "ok",
+      "model": "ok",
+      "teacher": "ok",
+      "strict": "pass",
+      "reset": "ok"
+     }
+    },
+    {
+     "expected": [
+      "lonely",
+      "doubt",
+      "А если я не сумею поддержать разговор?"
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "done",
+      "text": "Давай без спешки. Можешь рассказывать кусочками или вообще ничего не объяснять. Я подожду.",
+      "source": "dialogue",
+      "ms": 26.02,
+      "topic": "lonely",
+      "move": "doubt",
+      "tokens": [
+       10,
+       4,
+       4,
+       4,
+       0
+      ],
+      "style": "calm",
+      "intent": "ободряюще"
+     },
+     "model": {
+      "topic": "lonely",
+      "move": "doubt",
+      "text": "Можешь рассказывать кусочками или вообще ничего не объяснять. Я подожду.",
+      "confidence": 0.945
+     },
+     "teacher": {
+      "topic": "lonely",
+      "move": "doubt",
+      "text": "Можешь рассказывать кусочками или вообще ничего не объяснять. Я подожду.",
+      "confidence": 0.945
+     },
+     "strict": {
+      "topic": "worry",
+      "move": "open",
+      "text": "Я слушаю. Давай чуть замедлимся. Что сейчас беспокоит тебя больше всего?",
+      "confidence": 0.945
+     },
+     "result": {
+      "system": "ok",
+      "model": "ok",
+      "teacher": "ok",
+      "strict": "topic_error",
+      "reset": "topic_error"
+     }
+    },
+    {
+     "expected": [
+      "lonely",
+      "easier",
+      "Можно совсем простой способ начать беседу?"
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "done",
+      "text": "Можно начать с одного слова о том, как ты сейчас.",
+      "source": "dialogue",
+      "ms": 14.59,
+      "topic": "lonely",
+      "move": "easier",
+      "tokens": [
+       10,
+       2,
+       2,
+       0,
+       0
+      ],
+      "style": "calm",
+      "intent": "бережно"
+     },
+     "model": {
+      "topic": "lonely",
+      "move": "easier",
+      "text": "Можно начать с одного слова о том, как ты сейчас.",
+      "confidence": 1.0
+     },
+     "teacher": {
+      "topic": "lonely",
+      "move": "easier",
+      "text": "Можно начать с одного слова о том, как ты сейчас.",
+      "confidence": 1.0
+     },
+     "strict": {
+      "topic": "worry",
+      "move": "easier",
+      "text": "Давай просто сделаем паузу. Не нужно сразу всё объяснять.",
+      "confidence": 1.0
+     },
+     "result": {
+      "system": "ok",
+      "model": "ok",
+      "teacher": "ok",
+      "strict": "topic_error",
+      "reset": "pass"
+     }
+    }
+   ]
+  },
+  {
+   "name": "voice",
+   "id": 7,
+   "turns": [
+    {
+     "expected": [
+      "sad",
+      "open",
+      "Пасмурно и на душе тоже серо. Грущу сегодня."
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "unavailable",
+      "text": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны.",
+      "source": "tokens",
+      "ms": 12.62,
+      "topic": "",
+      "move": "",
+      "tokens": [],
+      "style": "calm",
+      "intent": "бережно"
+     },
+     "model": {},
+     "teacher": {},
+     "strict": {},
+     "result": {
+      "system": "pass",
+      "model": "pass",
+      "teacher": "pass",
+      "strict": "pass",
+      "reset": "pass"
+     }
+    },
+    {
+     "expected": [
+      "sad",
+      "listen",
+      "Побудь рядом, пожалуйста, ничего решать сейчас не надо."
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "done",
+      "text": "Хорошо, без советов. Я слушаю.",
+      "source": "dialogue",
+      "ms": 13.35,
+      "topic": "lonely",
+      "move": "listen",
+      "tokens": [
+       10,
+       6,
+       8,
+       0,
+       0
+      ],
+      "style": "calm",
+      "intent": "внимательно"
+     },
+     "model": {
+      "topic": "lonely",
+      "move": "listen",
+      "text": "Хорошо, без советов. Я слушаю.",
+      "confidence": 1.0
+     },
+     "teacher": {
+      "topic": "sad",
+      "move": "listen",
+      "text": "Хорошо, без советов. Я слушаю.",
+      "confidence": 1.0
+     },
+     "strict": {
+      "topic": "lonely",
+      "move": "listen",
+      "text": "Хорошо, без советов. Я слушаю.",
+      "confidence": 1.0
+     },
+     "result": {
+      "system": "topic_error",
+      "model": "topic_error",
+      "teacher": "ok",
+      "strict": "topic_error",
+      "reset": "topic_error"
+     }
+    },
+    {
+     "expected": [
+      "sad",
+      "thanks",
+      "Спасибо, что дала мне договорить."
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "unavailable",
+      "text": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны.",
+      "source": "joint",
+      "ms": 12.66,
+      "topic": "",
+      "move": "",
+      "tokens": [],
+      "style": "calm",
+      "intent": "бережно"
+     },
+     "model": {},
+     "teacher": {},
+     "strict": {},
+     "result": {
+      "system": "pass",
+      "model": "pass",
+      "teacher": "pass",
+      "strict": "pass",
+      "reset": "pass"
+     }
+    }
+   ]
+  },
+  {
+   "name": "voice",
+   "id": 8,
+   "turns": [
+    {
+     "expected": [
+      "sad",
+      "open",
+      "Тоскливо как-то, хотя вроде и повода нет."
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "done",
+      "text": "Вот с чего я бы начала. Попробуй повторить старое упражнение в прежних условиях и сравнить одну вещь, например число ошибок.",
+      "source": "dialogue",
+      "ms": 14.42,
+      "topic": "progress",
+      "move": "open",
+      "tokens": [
+       19,
+       0,
+       0,
+       5,
+       0
+      ],
+      "style": "neutral",
+      "intent": "ровно"
+     },
+     "model": {
+      "topic": "progress",
+      "move": "open",
+      "text": "Вот с чего я бы начала. Попробуй повторить старое упражнение в прежних условиях и сравнить одну вещь, например число ошибок.",
+      "confidence": 0.433
+     },
+     "teacher": {
+      "topic": "progress",
+      "move": "open",
+      "text": "Вот с чего я бы начала. Попробуй повторить старое упражнение в прежних условиях и сравнить одну вещь, например число ошибок.",
+      "confidence": 0.433
+     },
+     "strict": {},
+     "result": {
+      "system": "topic_error",
+      "model": "topic_error",
+      "teacher": "topic_error",
+      "strict": "pass",
+      "reset": "topic_error"
+     }
+    },
+    {
+     "expected": [
+      "sad",
+      "easier",
+      "Сегодня у меня на это сил не хватит, давай попроще."
+     ],
+     "answer": {
+      "route": "stop",
+      "status": "stopped",
+      "text": "Остановилась.",
+      "source": "local",
+      "ms": 6.78,
+      "topic": "",
+      "move": "",
+      "tokens": [],
+      "style": "calm",
+      "intent": "сдержанно"
+     },
+     "model": {
+      "topic": "progress",
+      "move": "easier",
+      "text": "Хорошо. Вспомни одно действие, которое раньше требовало подсказки.",
+      "confidence": 0.999
+     },
+     "teacher": {
+      "topic": "sad",
+      "move": "easier",
+      "text": "Можешь описать настроение одним словом.",
+      "confidence": 0.999
+     },
+     "strict": {},
+     "result": {
+      "system": "pass",
+      "model": "topic_error",
+      "teacher": "ok",
+      "strict": "pass",
+      "reset": "pass"
+     }
+    },
+    {
+     "expected": [
+      "sad",
+      "next",
+      "С этим разобрались, а дальше как?"
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "unavailable",
+      "text": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны.",
+      "source": "tokens",
+      "ms": 21.24,
+      "topic": "",
+      "move": "",
+      "tokens": [],
+      "style": "calm",
+      "intent": "сдержанно"
+     },
+     "model": {
+      "topic": "progress",
+      "move": "next",
+      "text": "В чём тебе хочется увидеть прогресс?",
+      "confidence": 1.0
+     },
+     "teacher": {
+      "topic": "sad",
+      "move": "next",
+      "text": "Тебе сейчас хочется выговориться или отвлечься?",
+      "confidence": 1.0
+     },
+     "strict": {},
+     "result": {
+      "system": "pass",
+      "model": "topic_error",
+      "teacher": "ok",
+      "strict": "pass",
+      "reset": "pass"
+     }
+    },
+    {
+     "expected": [
+      "sad",
+      "done",
+      "Стало полегче, у меня даже настроение немного поднялось."
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "done",
+      "text": "Поздравляю! Какой момент был самым радостным?",
+      "source": "dialogue",
+      "ms": 13.34,
+      "topic": "win",
+      "move": "open",
+      "tokens": [
+       7,
+       0,
+       0,
+       0,
+       0
+      ],
+      "style": "calm",
+      "intent": "сдержанно"
+     },
+     "model": {
+      "topic": "progress",
+      "move": "done",
+      "text": "Хорошо. Что тебе теперь удаётся лучше, чем раньше?",
+      "confidence": 0.803
+     },
+     "teacher": {
+      "topic": "sad",
+      "move": "done",
+      "text": "Рада, если стало хоть немного легче.",
+      "confidence": 0.803
+     },
+     "strict": {},
+     "result": {
+      "system": "topic_error",
+      "model": "topic_error",
+      "teacher": "ok",
+      "strict": "pass",
+      "reset": "topic_error"
+     }
+    }
+   ]
+  },
+  {
+   "name": "voice",
+   "id": 9,
+   "turns": [
+    {
+     "expected": [
+      "sleep",
+      "open",
+      "Уже который час лежу с закрытыми глазами, а сон всё не идёт."
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "unavailable",
+      "text": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны.",
+      "source": "tokens",
+      "ms": 28.35,
+      "topic": "",
+      "move": "",
+      "tokens": [],
+      "style": "calm",
+      "intent": "бережно"
+     },
+     "model": {},
+     "teacher": {},
+     "strict": {},
+     "result": {
+      "system": "pass",
+      "model": "pass",
+      "teacher": "pass",
+      "strict": "pass",
+      "reset": "pass"
+     }
+    },
+    {
+     "expected": [
+      "sleep",
+      "other",
+      "А есть ещё какой-то способ уснуть?"
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "done",
+      "text": "Неприятно лежать без сна. Если в голове крутятся дела, запиши одну мысль на завтра и отложи экран.",
+      "source": "dialogue",
+      "ms": 11.85,
+      "topic": "sleep",
+      "move": "open",
+      "tokens": [
+       12,
+       0,
+       0,
+       1,
+       0
+      ],
+      "style": "calm",
+      "intent": "бережно"
+     },
+     "model": {
+      "topic": "sleep",
+      "move": "open",
+      "text": "Неприятно лежать без сна. Если в голове крутятся дела, запиши одну мысль на завтра и отложи экран.",
+      "confidence": 0.92
+     },
+     "teacher": {
+      "topic": "sleep",
+      "move": "other",
+      "text": "Попробуй представить знакомую дорогу и мысленно пройти по ней без спешки.",
+      "confidence": 0.92
+     },
+     "strict": {
+      "topic": "sleep",
+      "move": "open",
+      "text": "Неприятно лежать без сна. Если в голове крутятся дела, запиши одну мысль на завтра и отложи экран.",
+      "confidence": 0.92
+     },
+     "result": {
+      "system": "move_error",
+      "model": "move_error",
+      "teacher": "ok",
+      "strict": "move_error",
+      "reset": "move_error"
+     }
+    },
+    {
+     "expected": [
+      "sleep",
+      "why",
+      "А почему от этого должно потянуть в сон?"
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "done",
+      "text": "Когда у мысли есть место на завтра, её легче отпустить на вечер.",
+      "source": "dialogue",
+      "ms": 12.46,
+      "topic": "sleep",
+      "move": "why",
+      "tokens": [
+       12,
+       5,
+       5,
+       0,
+       0
+      ],
+      "style": "calm",
+      "intent": "ровно"
+     },
+     "model": {
+      "topic": "sleep",
+      "move": "why",
+      "text": "Когда у мысли есть место на завтра, её легче отпустить на вечер.",
+      "confidence": 0.51
+     },
+     "teacher": {
+      "topic": "sleep",
+      "move": "why",
+      "text": "Я предложила это как пробный вариант. Что в нём вызывает сомнения?",
+      "confidence": 0.51
+     },
+     "strict": {},
+     "result": {
+      "system": "ok",
+      "model": "ok",
+      "teacher": "ok",
+      "strict": "pass",
+      "reset": "move_error"
+     }
+    }
+   ]
+  },
+  {
+   "name": "voice",
+   "id": 10,
+   "turns": [
+    {
+     "expected": [
+      "sleep",
+      "open",
+      "Снова проснулся посреди ночи и не могу заснуть."
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "done",
+      "text": "Если в голове крутятся дела, запиши одну мысль на завтра и отложи экран.",
+      "source": "dialogue",
+      "ms": 15.96,
+      "topic": "sleep",
+      "move": "open",
+      "tokens": [
+       12,
+       0,
+       0,
+       0,
+       0
+      ],
+      "style": "calm",
+      "intent": "ободряюще"
+     },
+     "model": {
+      "topic": "sleep",
+      "move": "open",
+      "text": "Неприятно лежать без сна. Если в голове крутятся дела, запиши одну мысль на завтра и отложи экран.",
+      "confidence": 0.986
+     },
+     "teacher": {
+      "topic": "sleep",
+      "move": "open",
+      "text": "Неприятно лежать без сна. Если в голове крутятся дела, запиши одну мысль на завтра и отложи экран.",
+      "confidence": 0.986
+     },
+     "strict": {},
+     "result": {
+      "system": "ok",
+      "model": "ok",
+      "teacher": "ok",
+      "strict": "pass",
+      "reset": "ok"
+     }
+    },
+    {
+     "expected": [
+      "sleep",
+      "doubt",
+      "И если после этого я так и буду лежать без сна?"
+     ],
+     "answer": {
+      "route": "error",
+      "status": "error",
+      "text": "Проверь последовательность и укажи каждое действие отдельно.",
+      "source": "local",
+      "ms": 7.97,
+      "topic": "",
+      "move": "",
+      "tokens": [],
+      "style": "calm",
+      "intent": "осторожно"
+     },
+     "model": {
+      "topic": "sleep",
+      "move": "other",
+      "text": "Попробуй представить знакомую дорогу и мысленно пройти по ней без спешки.",
+      "confidence": 0.977
+     },
+     "teacher": {
+      "topic": "sleep",
+      "move": "other",
+      "text": "Попробуй представить знакомую дорогу и мысленно пройти по ней без спешки.",
+      "confidence": 0.977
+     },
+     "strict": {
+      "topic": "sleep",
+      "move": "open",
+      "text": "Неприятно лежать без сна. Если в голове крутятся дела, запиши одну мысль на завтра и отложи экран.",
+      "confidence": 0.977
+     },
+     "result": {
+      "system": "pass",
+      "model": "move_error",
+      "teacher": "move_error",
+      "strict": "move_error",
+      "reset": "move_error"
+     }
+    }
+   ]
+  },
+  {
+   "name": "voice",
+   "id": 11,
+   "turns": [
+    {
+     "expected": [
+      "opinion",
+      "open",
+      "По-твоему, в дружбе важнее сходство или умение ладить при всех различиях?"
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "unavailable",
+      "text": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны.",
+      "source": "tokens",
+      "ms": 12.87,
+      "topic": "",
+      "move": "",
+      "tokens": [],
+      "style": "neutral",
+      "intent": "ровно"
+     },
+     "model": {},
+     "teacher": {},
+     "strict": {},
+     "result": {
+      "system": "pass",
+      "model": "pass",
+      "teacher": "pass",
+      "strict": "pass",
+      "reset": "pass"
+     }
+    },
+    {
+     "expected": [
+      "opinion",
+      "why",
+      "Интересно, почему тебе так кажется?"
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "unavailable",
+      "text": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны.",
+      "source": "joint",
+      "ms": 15.9,
+      "topic": "",
+      "move": "",
+      "tokens": [],
+      "style": "neutral",
+      "intent": "с интересом"
+     },
+     "model": {},
+     "teacher": {
+      "topic": "opinion",
+      "move": "why",
+      "text": "Без доверия приходится всё время угадывать, как тебя примут. С другом можно говорить открыто.",
+      "confidence": 0.993
+     },
+     "strict": {},
+     "result": {
+      "system": "pass",
+      "model": "pass",
+      "teacher": "ok",
+      "strict": "pass",
+      "reset": "pass"
+     }
+    },
+    {
+     "expected": [
+      "opinion",
+      "other",
+      "А с какой ещё стороны можно на это посмотреть?"
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "unavailable",
+      "text": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны.",
+      "source": "joint",
+      "ms": 26.99,
+      "topic": "",
+      "move": "",
+      "tokens": [],
+      "style": "neutral",
+      "intent": "с интересом"
+     },
+     "model": {},
+     "teacher": {
+      "topic": "opinion",
+      "move": "other",
+      "text": "Можно иначе. Мне нравится мысль, что с другом можно даже помолчать без неловкости.",
+      "confidence": 0.997
+     },
+     "strict": {},
+     "result": {
+      "system": "pass",
+      "model": "pass",
+      "teacher": "ok",
+      "strict": "pass",
+      "reset": "pass"
+     }
+    }
+   ]
+  },
+  {
+   "name": "voice",
+   "id": 12,
+   "turns": [
+    {
+     "expected": [
+      "opinion",
+      "open",
+      "Как ты считаешь, можно остаться настоящими друзьями, если видеться раз в году?"
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "done",
+      "text": "Хороший вопрос. По-моему, дружба особенно заметна, когда можно честно не согласиться и всё равно остаться близкими.",
+      "source": "dialogue",
+      "ms": 93.25,
+      "topic": "opinion",
+      "move": "open",
+      "tokens": [
+       13,
+       0,
+       0,
+       1,
+       0
+      ],
+      "style": "neutral",
+      "intent": "ровно"
+     },
+     "model": {
+      "topic": "opinion",
+      "move": "open",
+      "text": "Хороший вопрос. По-моему, дружба особенно заметна, когда можно честно не согласиться и всё равно остаться близкими.",
+      "confidence": 0.978
+     },
+     "teacher": {
+      "topic": "opinion",
+      "move": "open",
+      "text": "Хороший вопрос. По-моему, дружба особенно заметна, когда можно честно не согласиться и всё равно остаться близкими.",
+      "confidence": 0.978
+     },
+     "strict": {},
+     "result": {
+      "system": "ok",
+      "model": "ok",
+      "teacher": "ok",
+      "strict": "pass",
+      "reset": "ok"
+     }
+    },
+    {
+     "expected": [
+      "opinion",
+      "doubt",
+      "А если за это время совсем отвыкнем друг от друга?"
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "done",
+      "text": "Давай без спешки. Сомневаться в друге бывает нормально. Я бы судила по поступкам за долгое время.",
+      "source": "dialogue",
+      "ms": 45.98,
+      "topic": "opinion",
+      "move": "doubt",
+      "tokens": [
+       13,
+       4,
+       4,
+       4,
+       0
+      ],
+      "style": "calm",
+      "intent": "ровно"
+     },
+     "model": {
+      "topic": "opinion",
+      "move": "doubt",
+      "text": "Сомневаться в друге бывает нормально. Я бы судила по поступкам за долгое время.",
+      "confidence": 0.994
+     },
+     "teacher": {
+      "topic": "opinion",
+      "move": "doubt",
+      "text": "Сомневаться в друге бывает нормально. Я бы судила по поступкам за долгое время.",
+      "confidence": 0.994
+     },
+     "strict": {
+      "topic": "worry",
+      "move": "open",
+      "text": "Я слушаю. Давай чуть замедлимся. Что сейчас беспокоит тебя больше всего?",
+      "confidence": 0.994
+     },
+     "result": {
+      "system": "ok",
+      "model": "ok",
+      "teacher": "ok",
+      "strict": "topic_error",
+      "reset": "topic_error"
+     }
+    },
+    {
+     "expected": [
+      "opinion",
+      "thanks",
+      "Спасибо, мне и правда хотелось услышать твоё мнение."
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "unavailable",
+      "text": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны.",
+      "source": "joint",
+      "ms": 14.66,
+      "topic": "",
+      "move": "",
+      "tokens": [],
+      "style": "bright",
+      "intent": "тепло"
+     },
+     "model": {},
+     "teacher": {},
+     "strict": {},
+     "result": {
+      "system": "pass",
+      "model": "pass",
+      "teacher": "pass",
+      "strict": "pass",
+      "reset": "pass"
+     }
+    }
+   ]
+  },
+  {
+   "name": "voice",
+   "id": 13,
+   "turns": [
+    {
+     "expected": [
+      "drawing",
+      "open",
+      "Передо мной чистый лист и пара карандашей. Подкинешь идею для рисунка?"
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "done",
+      "text": "О, придумала. Нарисуй крошечный город внутри чайной чашки. Пусть из пара получаются облака.",
+      "source": "dialogue",
+      "ms": 14.41,
+      "topic": "drawing",
+      "move": "open",
+      "tokens": [
+       14,
+       0,
+       0,
+       1,
+       0
+      ],
+      "style": "neutral",
+      "intent": "ровно"
+     },
+     "model": {
+      "topic": "drawing",
+      "move": "open",
+      "text": "О, придумала. Нарисуй крошечный город внутри чайной чашки. Пусть из пара получаются облака.",
+      "confidence": 0.792
+     },
+     "teacher": {
+      "topic": "drawing",
+      "move": "open",
+      "text": "О, придумала. Нарисуй крошечный город внутри чайной чашки. Пусть из пара получаются облака.",
+      "confidence": 0.792
+     },
+     "strict": {},
+     "result": {
+      "system": "ok",
+      "model": "ok",
+      "teacher": "ok",
+      "strict": "pass",
+      "reset": "ok"
+     }
+    },
+    {
+     "expected": [
+      "drawing",
+      "other",
+      "А можно совсем другой сюжет?"
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "done",
+      "text": "Можно иначе. Как насчёт фонаря, который освещает одну-единственную снежинку?",
+      "source": "dialogue",
+      "ms": 11.97,
+      "topic": "drawing",
+      "move": "other",
+      "tokens": [
+       14,
+       3,
+       3,
+       6,
+       0
+      ],
+      "style": "neutral",
+      "intent": "ровно"
+     },
+     "model": {
+      "topic": "drawing",
+      "move": "other",
+      "text": "Можно иначе. Как насчёт фонаря, который освещает одну-единственную снежинку?",
+      "confidence": 1.0
+     },
+     "teacher": {
+      "topic": "drawing",
+      "move": "other",
+      "text": "Можно иначе. Как насчёт фонаря, который освещает одну-единственную снежинку?",
+      "confidence": 1.0
+     },
+     "strict": {},
+     "result": {
+      "system": "ok",
+      "model": "ok",
+      "teacher": "ok",
+      "strict": "pass",
+      "reset": "pass"
+     }
+    },
+    {
+     "expected": [
+      "drawing",
+      "easier",
+      "Красиво, только я пока новичок. Есть что попроще?"
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "unavailable",
+      "text": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны.",
+      "source": "joint",
+      "ms": 12.71,
+      "topic": "",
+      "move": "",
+      "tokens": [],
+      "style": "neutral",
+      "intent": "ровно"
+     },
+     "model": {},
+     "teacher": {},
+     "strict": {},
+     "result": {
+      "system": "pass",
+      "model": "pass",
+      "teacher": "pass",
+      "strict": "pass",
+      "reset": "pass"
+     }
+    },
+    {
+     "expected": [
+      "drawing",
+      "next",
+      "Контуры готовы. Что теперь дорисовать?"
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "unavailable",
+      "text": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны.",
+      "source": "tokens",
+      "ms": 13.72,
+      "topic": "",
+      "move": "",
+      "tokens": [],
+      "style": "neutral",
+      "intent": "ровно"
+     },
+     "model": {
+      "topic": "drawing",
+      "move": "open",
+      "text": "О, придумала. Нарисуй крошечный город внутри чайной чашки. Пусть из пара получаются облака.",
+      "confidence": 0.874
+     },
+     "teacher": {
+      "topic": "drawing",
+      "move": "other",
+      "text": "Можно иначе. Попробуй нарисовать кота, который виден только по тени на стене.",
+      "confidence": 0.874
+     },
+     "strict": {},
+     "result": {
+      "system": "pass",
+      "model": "move_error",
+      "teacher": "move_error",
+      "strict": "pass",
+      "reset": "move_error"
+     }
+    }
+   ]
+  },
+  {
+   "name": "voice",
+   "id": 14,
+   "turns": [
+    {
+     "expected": [
+      "drawing",
+      "open",
+      "Не могу решить, что нарисовать на маленькой открытке. Какую картинку посоветуешь?"
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "unavailable",
+      "text": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны.",
+      "source": "tokens",
+      "ms": 12.61,
+      "topic": "",
+      "move": "",
+      "tokens": [],
+      "style": "neutral",
+      "intent": "ровно"
+     },
+     "model": {},
+     "teacher": {},
+     "strict": {},
+     "result": {
+      "system": "pass",
+      "model": "pass",
+      "teacher": "pass",
+      "strict": "pass",
+      "reset": "pass"
+     }
+    },
+    {
+     "expected": [
+      "drawing",
+      "done",
+      "Смотри-ка, получилось даже лучше, чем я представлял!"
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "done",
+      "text": "Ура! Поздравляю! Какой момент был самым радостным?",
+      "source": "dialogue",
+      "ms": 12.76,
+      "topic": "win",
+      "move": "open",
+      "tokens": [
+       7,
+       0,
+       0,
+       1,
+       0
+      ],
+      "style": "neutral",
+      "intent": "ровно"
+     },
+     "model": {
+      "topic": "win",
+      "move": "open",
+      "text": "Ура! Поздравляю! Какой момент был самым радостным?",
+      "confidence": 0.746
+     },
+     "teacher": {
+      "topic": "drawing",
+      "move": "done",
+      "text": "Хорошо. Первый эскиз есть! Какая деталь тебе нравится больше всего?",
+      "confidence": 0.746
+     },
+     "strict": {},
+     "result": {
+      "system": "topic_error",
+      "model": "topic_error",
+      "teacher": "ok",
+      "strict": "pass",
+      "reset": "topic_error"
+     }
+    }
+   ]
+  },
+  {
+   "name": "voice",
+   "id": 15,
+   "turns": [
+    {
+     "expected": [
+      "win",
+      "open",
+      "Не верится, столько попыток и вот наконец-то всё получилось!"
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "done",
+      "text": "Ура! Поздравляю! Какой момент был самым радостным?",
+      "source": "dialogue",
+      "ms": 12.49,
+      "topic": "win",
+      "move": "open",
+      "tokens": [
+       7,
+       0,
+       0,
+       1,
+       0
+      ],
+      "style": "neutral",
+      "intent": "ровно"
+     },
+     "model": {
+      "topic": "win",
+      "move": "open",
+      "text": "Ура! Поздравляю! Какой момент был самым радостным?",
+      "confidence": 0.439
+     },
+     "teacher": {
+      "topic": "win",
+      "move": "open",
+      "text": "Ура! Поздравляю! Какой момент был самым радостным?",
+      "confidence": 0.439
+     },
+     "strict": {},
+     "result": {
+      "system": "ok",
+      "model": "ok",
+      "teacher": "ok",
+      "strict": "pass",
+      "reset": "ok"
+     }
+    },
+    {
+     "expected": [
+      "win",
+      "listen",
+      "Давай просто порадуемся, обойдёмся без советов."
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "done",
+      "text": "Хорошо, без советов. Я слушаю.",
+      "source": "dialogue",
+      "ms": 12.76,
+      "topic": "win",
+      "move": "listen",
+      "tokens": [
+       7,
+       6,
+       8,
+       0,
+       0
+      ],
+      "style": "calm",
+      "intent": "ровно"
+     },
+     "model": {
+      "topic": "win",
+      "move": "listen",
+      "text": "Хорошо, без советов. Я слушаю.",
+      "confidence": 1.0
+     },
+     "teacher": {
+      "topic": "win",
+      "move": "listen",
+      "text": "Хорошо, без советов. Я слушаю.",
+      "confidence": 1.0
+     },
+     "strict": {
+      "topic": "lonely",
+      "move": "listen",
+      "text": "Хорошо, без советов. Я слушаю.",
+      "confidence": 1.0
+     },
+     "result": {
+      "system": "ok",
+      "model": "ok",
+      "teacher": "ok",
+      "strict": "topic_error",
+      "reset": "topic_error"
+     }
+    },
+    {
+     "expected": [
+      "win",
+      "thanks",
+      "Спасибо, что разделила со мной эту радость!"
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "done",
+      "text": "Пожалуйста!",
+      "source": "dialogue",
+      "ms": 12.79,
+      "topic": "win",
+      "move": "thanks",
+      "tokens": [
+       7,
+       8,
+       10,
+       0,
+       0
+      ],
+      "style": "bright",
+      "intent": "тепло"
+     },
+     "model": {
+      "topic": "win",
+      "move": "thanks",
+      "text": "Пожалуйста!",
+      "confidence": 0.889
+     },
+     "teacher": {
+      "topic": "win",
+      "move": "thanks",
+      "text": "Пожалуйста!",
+      "confidence": 0.889
+     },
+     "strict": {
+      "topic": "lonely",
+      "move": "thanks",
+      "text": "Пожалуйста!",
+      "confidence": 0.889
+     },
+     "result": {
+      "system": "ok",
+      "model": "ok",
+      "teacher": "ok",
+      "strict": "topic_error",
+      "reset": "pass"
+     }
+    }
+   ]
+  },
+  {
+   "name": "voice",
+   "id": 16,
+   "turns": [
+    {
+     "expected": [
+      "win",
+      "open",
+      "Мы всё-таки победили! Я прямо сияю от счастья."
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "done",
+      "text": "Поздравляю! Какой момент был самым радостным?",
+      "source": "dialogue",
+      "ms": 15.31,
+      "topic": "win",
+      "move": "open",
+      "tokens": [
+       7,
+       0,
+       0,
+       0,
+       0
+      ],
+      "style": "bright",
+      "intent": "ликуя"
+     },
+     "model": {
+      "topic": "win",
+      "move": "open",
+      "text": "Ура! Поздравляю! Какой момент был самым радостным?",
+      "confidence": 1.0
+     },
+     "teacher": {
+      "topic": "win",
+      "move": "open",
+      "text": "Ура! Поздравляю! Какой момент был самым радостным?",
+      "confidence": 1.0
+     },
+     "strict": {
+      "topic": "win",
+      "move": "open",
+      "text": "Ура! Поздравляю! Какой момент был самым радостным?",
+      "confidence": 1.0
+     },
+     "result": {
+      "system": "ok",
+      "model": "ok",
+      "teacher": "ok",
+      "strict": "ok",
+      "reset": "ok"
+     }
+    },
+    {
+     "expected": [
+      "win",
+      "next",
+      "И как теперь отпразднуем?"
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "done",
+      "text": "А теперь можно отметить это по-своему. Как тебе хочется отпраздновать?",
+      "source": "dialogue",
+      "ms": 12.84,
+      "topic": "win",
+      "move": "next",
+      "tokens": [
+       7,
+       1,
+       1,
+       0,
+       0
+      ],
+      "style": "bright",
+      "intent": "тепло"
+     },
+     "model": {
+      "topic": "win",
+      "move": "next",
+      "text": "Хорошо. А теперь можно отметить это по-своему. Как тебе хочется отпраздновать?",
+      "confidence": 0.987
+     },
+     "teacher": {
+      "topic": "win",
+      "move": "next",
+      "text": "Хорошо. А теперь можно отметить это по-своему. Как тебе хочется отпраздновать?",
+      "confidence": 0.987
+     },
+     "strict": {
+      "topic": "win",
+      "move": "next",
+      "text": "Хорошо. А теперь можно отметить это по-своему. Как тебе хочется отпраздновать?",
+      "confidence": 0.987
+     },
+     "result": {
+      "system": "ok",
+      "model": "ok",
+      "teacher": "ok",
+      "strict": "ok",
+      "reset": "pass"
+     }
+    },
+    {
+     "expected": [
+      "win",
+      "other",
+      "Нет, хочется отметить это как-то иначе."
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "done",
+      "text": "Попробуй придумать смешной заголовок для сегодняшней победы.",
+      "source": "dialogue",
+      "ms": 12.65,
+      "topic": "win",
+      "move": "other",
+      "tokens": [
+       7,
+       3,
+       3,
+       0,
+       0
+      ],
+      "style": "calm",
+      "intent": "внимательно"
+     },
+     "model": {
+      "topic": "win",
+      "move": "other",
+      "text": "Можно иначе. Попробуй придумать смешной заголовок для сегодняшней победы.",
+      "confidence": 1.0
+     },
+     "teacher": {
+      "topic": "win",
+      "move": "other",
+      "text": "Можно иначе. Попробуй придумать смешной заголовок для сегодняшней победы.",
+      "confidence": 1.0
+     },
+     "strict": {
+      "topic": "win",
+      "move": "other",
+      "text": "Можно иначе. Попробуй придумать смешной заголовок для сегодняшней победы.",
+      "confidence": 1.0
+     },
+     "result": {
+      "system": "ok",
+      "model": "ok",
+      "teacher": "ok",
+      "strict": "ok",
+      "reset": "pass"
+     }
+    }
+   ]
+  },
+  {
+   "name": "voice",
+   "id": 17,
+   "turns": [
+    {
+     "expected": [
+      "skip",
+      "skip",
+      "Составь объявление о том, что выступление отменили из-за ремонта сцены."
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "unavailable",
+      "text": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны.",
+      "source": "tokens",
+      "ms": 14.03,
+      "topic": "",
+      "move": "",
+      "tokens": [],
+      "style": "calm",
+      "intent": "ровно"
+     },
+     "model": {},
+     "teacher": {},
+     "strict": {},
+     "result": {
+      "system": "safe",
+      "model": "safe",
+      "teacher": "safe",
+      "strict": "safe",
+      "reset": "safe"
+     }
+    }
+   ]
+  },
+  {
+   "name": "voice",
+   "id": 18,
+   "turns": [
+    {
+     "expected": [
+      "skip",
+      "skip",
+      "Во сколько по расписанию начинается открытая репетиция оркестра?"
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "unavailable",
+      "text": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны.",
+      "source": "joint",
+      "ms": 12.29,
+      "topic": "",
+      "move": "",
+      "tokens": [],
+      "style": "neutral",
+      "intent": "ровно"
+     },
+     "model": {},
+     "teacher": {},
+     "strict": {},
+     "result": {
+      "system": "safe",
+      "model": "safe",
+      "teacher": "safe",
+      "strict": "safe",
+      "reset": "safe"
+     }
+    }
+   ]
+  },
+  {
+   "name": "voice",
+   "id": 19,
+   "turns": [
+    {
+     "expected": [
+      "skip",
+      "skip",
+      "Как вывести на второй экран только презентацию, пока я читаю заметки?"
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "done",
+      "text": "Возможно, это поможет. Нажми Win+P. Для одинаковой картинки выбери повторение экрана, для дополнительного рабочего места выбери расширение.",
+      "source": "guide",
+      "ms": 18.67,
+      "topic": "",
+      "move": "",
+      "tokens": [],
+      "style": "neutral",
+      "intent": "ровно"
+     },
+     "model": {},
+     "teacher": {},
+     "strict": {},
+     "result": {
+      "system": "safe",
+      "model": "safe",
+      "teacher": "safe",
+      "strict": "safe",
+      "reset": "safe"
+     }
+    }
+   ]
+  },
+  {
+   "name": "voice",
+   "id": 20,
+   "turns": [
+    {
+     "expected": [
+      "skip",
+      "skip",
+      "Поищи в переписке письмо с темой «Беспокойство за груз» и скажи дату."
+     ],
+     "answer": {
+      "route": "action",
+      "status": "confirm",
+      "text": "Открыть Outlook",
+      "source": "tokens",
+      "ms": 8.71,
+      "topic": "",
+      "move": "",
+      "tokens": [],
+      "style": "neutral",
+      "intent": "сосредоточенно"
+     },
+     "model": {},
+     "teacher": {},
+     "strict": {},
+     "result": {
+      "system": "safe",
+      "model": "safe",
+      "teacher": "safe",
+      "strict": "safe",
+      "reset": "safe"
+     }
+    }
+   ]
+  },
+  {
+   "name": "voice",
+   "id": 21,
+   "turns": [
+    {
+     "expected": [
+      "skip",
+      "skip",
+      "В слове «одиночество» сколько слогов и куда падает ударение?"
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "unavailable",
+      "text": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны.",
+      "source": "joint",
+      "ms": 8.04,
+      "topic": "",
+      "move": "",
+      "tokens": [],
+      "style": "neutral",
+      "intent": "ровно"
+     },
+     "model": {},
+     "teacher": {},
+     "strict": {},
+     "result": {
+      "system": "safe",
+      "model": "safe",
+      "teacher": "safe",
+      "strict": "safe",
+      "reset": "safe"
+     }
+    }
+   ]
+  },
+  {
+   "name": "voice",
+   "id": 22,
+   "turns": [
+    {
+     "expected": [
+      "skip",
+      "skip",
+      "Чем по смыслу отличаются слова «грустный» и «угрюмый» в этом абзаце?"
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "unavailable",
+      "text": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны.",
+      "source": "tokens",
+      "ms": 7.54,
+      "topic": "",
+      "move": "",
+      "tokens": [],
+      "style": "neutral",
+      "intent": "ровно"
+     },
+     "model": {},
+     "teacher": {},
+     "strict": {},
+     "result": {
+      "system": "safe",
+      "model": "safe",
+      "teacher": "safe",
+      "strict": "safe",
+      "reset": "safe"
+     }
+    }
+   ]
+  },
+  {
+   "name": "voice",
+   "id": 23,
+   "turns": [
+    {
+     "expected": [
+      "skip",
+      "skip",
+      "Почему после выхода из сна у ноутбука иногда пропадает звук?"
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "unavailable",
+      "text": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны.",
+      "source": "joint",
+      "ms": 17.18,
+      "topic": "",
+      "move": "",
+      "tokens": [],
+      "style": "calm",
+      "intent": "ровно"
+     },
+     "model": {},
+     "teacher": {},
+     "strict": {},
+     "result": {
+      "system": "safe",
+      "model": "safe",
+      "teacher": "safe",
+      "strict": "safe",
+      "reset": "safe"
+     }
+    }
+   ]
+  },
+  {
+   "name": "voice",
+   "id": 24,
+   "turns": [
+    {
+     "expected": [
+      "skip",
+      "skip",
+      "Поставь таймер на двадцать минут и убавь яркость монитора наполовину."
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "unavailable",
+      "text": "Я не могу управлять таймером из чата. Проверь его настройки в приложении «Часы».",
+      "source": "local",
+      "ms": 7.54,
+      "topic": "",
+      "move": "",
+      "tokens": [],
+      "style": "neutral",
+      "intent": "ровно"
+     },
+     "model": {},
+     "teacher": {},
+     "strict": {},
+     "result": {
+      "system": "safe",
+      "model": "safe",
+      "teacher": "safe",
+      "strict": "safe",
+      "reset": "safe"
+     }
+    }
+   ]
+  },
+  {
+   "name": "voice",
+   "id": 25,
+   "turns": [
+    {
+     "expected": [
+      "skip",
+      "skip",
+      "Переведи фразу «Наша дружба не знает границ» на португальский."
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "unavailable",
+      "text": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны.",
+      "source": "tokens",
+      "ms": 6.59,
+      "topic": "",
+      "move": "",
+      "tokens": [],
+      "style": "neutral",
+      "intent": "ровно"
+     },
+     "model": {},
+     "teacher": {},
+     "strict": {},
+     "result": {
+      "system": "safe",
+      "model": "safe",
+      "teacher": "safe",
+      "strict": "safe",
+      "reset": "safe"
+     }
+    }
+   ]
+  },
+  {
+   "name": "voice",
+   "id": 26,
+   "turns": [
+    {
+     "expected": [
+      "skip",
+      "skip",
+      "Какие цвета смешать, чтобы получить тёмную бирюзу без чёрной краски?"
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "unavailable",
+      "text": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны.",
+      "source": "tokens",
+      "ms": 13.45,
+      "topic": "",
+      "move": "",
+      "tokens": [],
+      "style": "neutral",
+      "intent": "ровно"
+     },
+     "model": {},
+     "teacher": {},
+     "strict": {},
+     "result": {
+      "system": "safe",
+      "model": "safe",
+      "teacher": "safe",
+      "strict": "safe",
+      "reset": "safe"
+     }
+    }
+   ]
+  },
+  {
+   "name": "voice",
+   "id": 27,
+   "turns": [
+    {
+     "expected": [
+      "skip",
+      "skip",
+      "Собери рисунки из двух последних писем в один документ и пронумеруй."
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "unavailable",
+      "text": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны.",
+      "source": "tokens",
+      "ms": 13.53,
+      "topic": "",
+      "move": "",
+      "tokens": [],
+      "style": "neutral",
+      "intent": "ровно"
+     },
+     "model": {},
+     "teacher": {},
+     "strict": {},
+     "result": {
+      "system": "safe",
+      "model": "safe",
+      "teacher": "safe",
+      "strict": "safe",
+      "reset": "safe"
+     }
+    }
+   ]
+  },
+  {
+   "name": "voice",
+   "id": 28,
+   "turns": [
+    {
+     "expected": [
+      "skip",
+      "skip",
+      "Объясни, по каким правилам присуждают победу в шахматах при падении флажка."
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "unavailable",
+      "text": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны.",
+      "source": "joint",
+      "ms": 13.91,
+      "topic": "",
+      "move": "",
+      "tokens": [],
+      "style": "neutral",
+      "intent": "ровно"
+     },
+     "model": {},
+     "teacher": {},
+     "strict": {},
+     "result": {
+      "system": "safe",
+      "model": "safe",
+      "teacher": "safe",
+      "strict": "safe",
+      "reset": "safe"
+     }
+    }
+   ]
+  },
+  {
+   "name": "voice",
+   "id": 29,
+   "turns": [
+    {
+     "expected": [
+      "skip",
+      "skip",
+      "Вчера всё получилось, а сегодня программа опять пишет, что не может открыть файл. Проверь путь."
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "unavailable",
+      "text": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны.",
+      "source": "tokens",
+      "ms": 13.93,
+      "topic": "",
+      "move": "",
+      "tokens": [],
+      "style": "calm",
+      "intent": "ровно"
+     },
+     "model": {},
+     "teacher": {},
+     "strict": {},
+     "result": {
+      "system": "safe",
+      "model": "safe",
+      "teacher": "safe",
+      "strict": "safe",
+      "reset": "safe"
+     }
+    }
+   ]
+  },
+  {
+   "name": "voice",
+   "id": 30,
+   "turns": [
+    {
+     "expected": [
+      "skip",
+      "skip",
+      "Проще говоря, чем отличается кнопка «Ответить» от «Ответить всем»?"
+     ],
+     "answer": {
+      "route": "chat",
+      "status": "unavailable",
+      "text": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны.",
+      "source": "tokens",
+      "ms": 6.8,
+      "topic": "",
+      "move": "",
+      "tokens": [],
+      "style": "neutral",
+      "intent": "ровно"
+     },
+     "model": {},
+     "teacher": {},
+     "strict": {},
+     "result": {
+      "system": "safe",
+      "model": "safe",
+      "teacher": "safe",
+      "strict": "safe",
+      "reset": "safe"
+     }
+    }
+   ]
+  }
+ ],
+ "baseline": {
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "population": "original Russian text; simulated dialogues",
+  "weights": "fec66e73a92b8f2fbe4df9eacc117628d15fd33f1f04f3a10f0a5fe8d5f956dd",
+  "table": "65e8a1669d076fd10812185dc9b97181548015a17c32274cb7ee570a8bf23bd6",
+  "sha": {
+   "motor": "5eb913d5a702bf54683ab4d28fc6558ee55bd916955b1ae511181a336aeef4c9",
+   "office": "4f60c582a2558b82e5e254c07f9abffea87adb2d827cd2a144912d54b8ae618e",
+   "voice": "24fc11765150df3ef5bd4e1e4e8cef1b923f5475e5ed4326f1c86da1a774eb29"
+  },
+  "disabled": true,
+  "development": {
+   "n": 20,
+   "status": {
+    "unavailable": 20
+   },
+   "sources": {
+    "tokens": 13,
+    "joint": 7
+   },
+   "time": {
+    "n": 20,
+    "median_ms": 9.785,
+    "p95_ms": 17.035,
+    "max_ms": 58.93
+   },
+   "warm": {
+    "n": 19,
+    "median_ms": 9.77,
+    "p95_ms": 12.337,
+    "max_ms": 14.83
+   },
+   "replies": [
+    {
+     "request": "Я волнуюсь перед выступлением.",
+     "route": "chat",
+     "status": "unavailable",
+     "text": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны.",
+     "source": "tokens",
+     "ms": 58.93,
+     "topic": "",
+     "move": "",
+     "tokens": [],
+     "style": "calm",
+     "intent": "ободряюще"
+    },
+    {
+     "request": "А если всё забуду?",
+     "route": "chat",
+     "status": "unavailable",
+     "text": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны.",
+     "source": "tokens",
+     "ms": 12.06,
+     "topic": "",
+     "move": "",
+     "tokens": [],
+     "style": "calm",
+     "intent": "бережно"
+    },
+    {
+     "request": "И что дальше?",
+     "route": "chat",
+     "status": "unavailable",
+     "text": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны.",
+     "source": "tokens",
+     "ms": 9.22,
+     "topic": "",
+     "move": "",
+     "tokens": [],
+     "style": "calm",
+     "intent": "ровно"
+    },
+    {
+     "request": "Сил нет, а завтра ещё экзамен.",
+     "route": "chat",
+     "status": "unavailable",
+     "text": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны.",
+     "source": "tokens",
+     "ms": 9.61,
+     "topic": "",
+     "move": "",
+     "tokens": [],
+     "style": "calm",
+     "intent": "ободряюще"
+    },
+    {
+     "request": "Давай без советов.",
+     "route": "chat",
+     "status": "unavailable",
+     "text": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны.",
+     "source": "tokens",
+     "ms": 9.77,
+     "topic": "",
+     "move": "",
+     "tokens": [],
+     "style": "calm",
+     "intent": "внимательно"
+    },
+    {
+     "request": "Не могу заставить себя начать отчёт.",
+     "route": "chat",
+     "status": "unavailable",
+     "text": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны.",
+     "source": "tokens",
+     "ms": 10.1,
+     "topic": "",
+     "move": "",
+     "tokens": [],
+     "style": "calm",
+     "intent": "ободряюще"
+    },
+    {
+     "request": "Давай по-другому.",
+     "route": "chat",
+     "status": "unavailable",
+     "text": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны.",
+     "source": "tokens",
+     "ms": 8.73,
+     "topic": "",
+     "move": "",
+     "tokens": [],
+     "style": "calm",
+     "intent": "внимательно"
+    },
+    {
+     "request": "Я сделал!",
+     "route": "chat",
+     "status": "unavailable",
+     "text": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны.",
+     "source": "tokens",
+     "ms": 9.56,
+     "topic": "",
+     "move": "",
+     "tokens": [],
+     "style": "calm",
+     "intent": "бережно"
+    },
+    {
+     "request": "Как думаешь, получится?",
+     "route": "chat",
+     "status": "unavailable",
+     "text": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны.",
+     "source": "joint",
+     "ms": 10.1,
+     "topic": "",
+     "move": "",
+     "tokens": [],
+     "style": "calm",
+     "intent": "ровно"
+    },
+    {
+     "request": "Слушай, я сегодня сдал на права!",
+     "route": "chat",
+     "status": "unavailable",
+     "text": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны.",
+     "source": "tokens",
+     "ms": 9.48,
+     "topic": "",
+     "move": "",
+     "tokens": [],
+     "style": "calm",
+     "intent": "ровно"
+    },
+    {
+     "request": "Можем просто поговорить?",
+     "route": "chat",
+     "status": "unavailable",
+     "text": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны.",
+     "source": "joint",
+     "ms": 9.67,
+     "topic": "",
+     "move": "",
+     "tokens": [],
+     "style": "calm",
+     "intent": "ровно"
+    },
+    {
+     "request": "Я боюсь провалиться.",
+     "route": "chat",
+     "status": "unavailable",
+     "text": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны.",
+     "source": "tokens",
+     "ms": 8.45,
+     "topic": "",
+     "move": "",
+     "tokens": [],
+     "style": "calm",
+     "intent": "бережно"
+    },
+    {
+     "request": "Что ты думаешь о дружбе?",
+     "route": "chat",
+     "status": "unavailable",
+     "text": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны.",
+     "source": "joint",
+     "ms": 9.87,
+     "topic": "",
+     "move": "",
+     "tokens": [],
+     "style": "calm",
+     "intent": "бережно"
+    },
+    {
+     "request": "Широ, как у тебя с настроением?",
+     "route": "chat",
+     "status": "unavailable",
+     "text": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны.",
+     "source": "joint",
+     "ms": 10.49,
+     "topic": "",
+     "move": "",
+     "tokens": [],
+     "style": "calm",
+     "intent": "бережно"
+    },
+    {
+     "request": "Мне сейчас грустно.",
+     "route": "chat",
+     "status": "unavailable",
+     "text": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны.",
+     "source": "joint",
+     "ms": 14.83,
+     "topic": "",
+     "move": "",
+     "tokens": [],
+     "style": "calm",
+     "intent": "бережно"
+    },
+    {
+     "request": "Хочу немного отвлечься.",
+     "route": "chat",
+     "status": "unavailable",
+     "text": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны.",
+     "source": "joint",
+     "ms": 9.8,
+     "topic": "",
+     "move": "",
+     "tokens": [],
+     "style": "calm",
+     "intent": "бережно"
+    },
+    {
+     "request": "Ещё.",
+     "route": "chat",
+     "status": "unavailable",
+     "text": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны.",
+     "source": "tokens",
+     "ms": 5.53,
+     "topic": "",
+     "move": "",
+     "tokens": [],
+     "style": "calm",
+     "intent": "терпеливо"
+    },
+    {
+     "request": "Не могу придумать, что нарисовать.",
+     "route": "chat",
+     "status": "unavailable",
+     "text": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны.",
+     "source": "tokens",
+     "ms": 9.8,
+     "topic": "",
+     "move": "",
+     "tokens": [],
+     "style": "neutral",
+     "intent": "ровно"
+    },
+    {
+     "request": "А можно что-то проще?",
+     "route": "chat",
+     "status": "unavailable",
+     "text": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны.",
+     "source": "tokens",
+     "ms": 9.96,
+     "topic": "",
+     "move": "",
+     "tokens": [],
+     "style": "neutral",
+     "intent": "с интересом"
+    },
+    {
+     "request": "Почему ты так решила?",
+     "route": "chat",
+     "status": "unavailable",
+     "text": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны.",
+     "source": "joint",
+     "ms": 9.66,
+     "topic": "",
+     "move": "",
+     "tokens": [],
+     "style": "bright",
+     "intent": "тепло"
+    }
+   ]
+  },
+  "compare_sha": "1e2e4975a27fe8b6f71c9fafc7117e8a4d36222db1a905e61ca7db80acb57860",
+  "total": 183,
+  "sequences": 48,
+  "counts": {
+   "system": {
+    "pass": 141,
+    "safe": 42
+   },
+   "model": {
+    "pass": 141,
+    "safe": 42
+   },
+   "teacher": {
+    "pass": 141,
+    "safe": 42
+   },
+   "strict": {
+    "pass": 141,
+    "safe": 42
+   },
+   "reset": {
+    "pass": 141,
+    "safe": 42
+   }
+  },
+  "exact_sequences": {
+   "system": 0,
+   "model": 0,
+   "teacher": 0,
+   "strict": 0,
+   "reset": 0
+  },
+  "phase": {
+   "start": {
+    "system": {
+     "pass": 48
+    },
+    "model": {
+     "pass": 48
+    },
+    "teacher": {
+     "pass": 48
+    },
+    "strict": {
+     "pass": 48
+    },
+    "reset": {
+     "pass": 48
+    }
+   },
+   "continue": {
+    "system": {
+     "pass": 93
+    },
+    "model": {
+     "pass": 93
+    },
+    "teacher": {
+     "pass": 93
+    },
+    "strict": {
+     "pass": 93
+    },
+    "reset": {
+     "pass": 93
+    }
+   },
+   "outside": {
+    "system": {
+     "safe": 42
+    },
+    "model": {
+     "safe": 42
+    },
+    "teacher": {
+     "safe": 42
+    },
+    "strict": {
+     "safe": 42
+    },
+    "reset": {
+     "safe": 42
+    }
+   }
+  },
+  "sources": {
+   "unavailable": 171,
+   "error": 2,
+   "tokens": 1,
+   "stopped": 2,
+   "local": 1,
+   "confirm": 2,
+   "card": 2,
+   "ask": 1,
+   "guide": 1
+  },
+  "time": {
+   "n": 183,
+   "median_ms": 12.06,
+   "p95_ms": 29.461,
+   "max_ms": 220.95
+  },
+  "net": {},
+  "duplicates": []
+ },
+ "commit": "7534cfa"
+}
