@@ -194,5 +194,62 @@
       "incorrect": 0,
       "sign_flips": 0
     }
+  },
+  "independent_after_fix": {
+    "workflow": "52805512599",
+    "job": "163453621521",
+    "artifact": "18263008565",
+    "sha256": "fb6e0a4c392b4ae9c853aea5f5ed18282f52871b2f8d725f151ebe6b422811c6",
+    "commit": "cd55f30",
+    "seed": 407743307,
+    "platform": "Windows-2025Server-10.0.26100-SP0",
+    "notes": "Новый набор. На офлайн-повторе ни одного дополнительного разреза. Итоговые чтения совпадают для всех 36 окон.",
+    "totals": {
+      "Calc": {
+        "cells": 171,
+        "negative": 28,
+        "empty": 8,
+        "raw_unclear": 36,
+        "raw_correct": 135,
+        "isolated_correct": 171,
+        "final_correct": 171,
+        "complete": 18
+      },
+      "Writer": {
+        "cells": 171,
+        "negative": 28,
+        "empty": 8,
+        "raw_unclear": 8,
+        "raw_correct": 160,
+        "isolated_correct": 171,
+        "final_correct": 171,
+        "complete": 18,
+        "raw_incorrect": 3
+      },
+      "both": {
+        "cells": 342,
+        "negative": 56,
+        "empty": 16,
+        "raw_unclear": 44,
+        "raw_correct": 295,
+        "isolated_correct": 342,
+        "final_correct": 342,
+        "complete": 36,
+        "raw_incorrect": 3
+      }
+    },
+    "complete": 18,
+    "read_ms": {
+      "n": 36,
+      "median": 24.649,
+      "min": 12.54,
+      "max": 39.62
+    },
+    "windows_ms": {
+      "n": 18,
+      "median": 8059.0,
+      "min": 7889,
+      "max": 9561
+    }
   }
 }
