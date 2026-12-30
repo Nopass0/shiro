@@ -144,6 +144,36 @@ def test_agreement_scoped_to_ambiguous_readings():
         assert front.stress(prompt) == previous, ref
 
 
+def test_plural_parts_and_train_genitive_without_crossing_manual_accents():
+    front = ArticulatedFront(".local/models/accent.bin")
+    front.readings = lookup(TABLE)
+    for raw, target in (
+        ("На две части.", "ч+асти"),
+        ("Эти части лежат рядом.", "ч+асти"),
+        ("В верхней части экрана.", "ч+асти"),
+        ("Соберём все части изображения.", "ч+асти"),
+        ("По большей части.", "ч+асти"),
+        ("Проверь номер поезда.", "п+оезда"),
+        ("Время прибытия скорого поезда.", "п+оезда"),
+        ("Остановка следующего поезда.", "п+оезда"),
+        ("Номер поезда́.", "поезд+а"),
+        ("Все част+и здесь.", "част+и"),
+    ):
+        assert target in front.stress(raw)
+    for raw in (
+        "Не части, пожалуйста.",
+        "Сначала номер. Поезда приходят утром.",
+        "Встречные поезда.",
+        "В расписании все поезда.",
+        "Прибытие. Какие поезда?",
+        "Три поезда.",
+    ):
+        front.contextual = False
+        reference = front.stress(raw)
+        front.contextual = True
+        assert front.stress(raw) == reference
+
+
 def test_explicit_agreement_and_punctuation():
     front = ArticulatedFront(".local/models/accent.bin")
     front.readings = lookup(TABLE)
