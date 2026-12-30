@@ -206,7 +206,7 @@ NANO_TABLES = {
     "suffix.npy",
     "ref.npy",
 }
-CHASE_SHA = "df99d729824abea1d947cd4fc780f835ed1641ac16a1a1a034af145b30690521"
+CHASE_SHA = "196ff09b9af645393ce31c7cfe784e453e5c9651cde802ebe69b341bc6424794"
 NANO_SUMS = "NANO-SHA256SUMS"
 NANO_INPUTS = "NANO-SOURCES.json"
 SPM = "sentencepiece-0.2.1-cp312-cp312-win_amd64.whl"
@@ -1146,7 +1146,9 @@ Data and models
         text += "* ShiroNeedle.exe is a Shiro practice application.\n"
     if "practice/shirochase/shirochase.exe" in pkg.paths:
         text += (
-            "* ShiroChase.exe is a standalone Shiro practice application. "
+            "* ShiroChase.exe 1.1 is a standalone Shiro practice application. "
+            "Use it to demonstrate a movement pace. Voice commands are in "
+            "the main Shiro client under Islands, Beacons. "
             "See practice/ShiroChase/START.txt and practice/ShiroChase/notices/.\n"
         )
     if "practice/credits.txt" in pkg.paths:
@@ -1627,7 +1629,7 @@ def main(argv=None):
     p.add_argument("--blocks", type=Path, help="include the optional ShiroBlocks.exe")
     p.add_argument("--needle", type=Path, help="include the optional ShiroNeedle.exe")
     p.add_argument(
-        "--chase", type=Path, help="include the reviewed Shiro Chase portable ZIP"
+        "--chase", type=Path, help="include the reviewed Shiro-Chase-1.1-Windows-x64.zip"
     )
     p.add_argument(
         "--blocks-assets",
