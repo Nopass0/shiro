@@ -106,3 +106,38 @@ def test_weights_match_saved_report():
     assert not set(provenance["training"]["indices"]).intersection(
         provenance["validation"]["indices"]
     )
+
+
+def test_wide_selected_name_does_not_hide_first_row():
+    from integrations.office.pair_pixels import calc
+
+    # Цвет выделения перекрывает почти треть первой строки сетки. Считать
+    # границы по всему листу нельзя, поскольку будут пропущены обе строки.
+    gray = np.full((600, 980), 255, np.uint8)
+    boundaries = (36, 243, 334, 445, 556, 667, 745)
+    for x in boundaries[1:]:
+        gray[190:520, x] = 200
+    for y in range(215, 520, 25):
+        gray[y, boundaries[0] : boundaries[-1]] = 200
+    gray[215, 36:245] = 81
+    for y in (201, 226):
+        gray[y : y + 8, 387:411] = 48
+    found = calc(gray, (36, 157, 747, 190))
+    assert len(found.rows) == 2
+    assert found.rows[0][1][1] < 201 < found.rows[0][1][-1]
+
+
+def test_connected_digit_and_separator_must_have_disjoint_ink():
+    from integrations.office.pair_pixels import segments
+
+    ink = np.zeros((25, 40), np.uint8)
+    ink[5:13, 22:26] = 255
+    ink[15:18, 26:28] = 255
+    assert segments(ink, 95) == [(22, 5, 26, 13), (26, 15, 28, 18)]
+    ink[13:15, 25] = 255
+    assert segments(ink, 95) == [(22, 5, 28, 18)]
+
+
+def test_red_missing_bracket_cannot_be_compensated_with_extra_ocr():
+    assert sample_run("0.32)", red=True) is None
+    assert recovered([("0.32", 0.97)] * 11 + [("0.33", 0.94)], 32, 0.999) is None

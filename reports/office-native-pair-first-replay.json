@@ -1,0 +1,348 @@
+{
+  "transfer": true,
+  "seed": 467727328,
+  "n": 18,
+  "msi": "ee44cbdb322e78eb730ccc4f6a3363443f71918b8ac7970dd3297a44da4588db",
+  "platform": "Windows-2025Server-10.0.26100-SP0",
+  "method": "Одно измерение CPU после загрузки весов. Включена разметка таблицы по изображению.",
+  "weights": {
+    "office_pair_digits.npz": "4c630cf4fb6353ea00c61adf30433ecefad4d99dd7bc1abf2e4c4429f53e215f",
+    "window_numbers.onnx": "12809ec57be342a0ab8d940dac2602701161d678a468972d4e8bb4e00ac0dc44"
+  },
+  "totals": {
+    "Calc": {
+      "cells": 171,
+      "negative": 40,
+      "empty": 8,
+      "raw_unclear": 48,
+      "raw_correct": 123,
+      "isolated_correct": 171,
+      "final_correct": 171,
+      "complete": 18
+    },
+    "Writer": {
+      "cells": 171,
+      "negative": 40,
+      "empty": 8,
+      "raw_unclear": 8,
+      "raw_correct": 163,
+      "isolated_correct": 171,
+      "final_correct": 171,
+      "complete": 18
+    },
+    "both": {
+      "cells": 342,
+      "negative": 80,
+      "empty": 16,
+      "raw_unclear": 56,
+      "raw_correct": 286,
+      "isolated_correct": 342,
+      "final_correct": 342,
+      "complete": 36
+    }
+  },
+  "complete": 18,
+  "read_ms": {
+    "n": 36,
+    "median": 197.089,
+    "min": 75.159,
+    "max": 1660.335
+  },
+  "windows_ms": {
+    "n": 18,
+    "median": 7993.5,
+    "min": 7918,
+    "max": 9290
+  },
+  "windows_total_ms": 146366,
+  "results": [
+    {
+      "i": 0,
+      "app": "Calc",
+      "rows": 2,
+      "ms": 229.249,
+      "correct": 6,
+      "missed": 0
+    },
+    {
+      "i": 0,
+      "app": "Writer",
+      "rows": 2,
+      "ms": 312.437,
+      "correct": 6,
+      "missed": 0
+    },
+    {
+      "i": 1,
+      "app": "Calc",
+      "rows": 3,
+      "ms": 182.02,
+      "correct": 9,
+      "missed": 0
+    },
+    {
+      "i": 1,
+      "app": "Writer",
+      "rows": 3,
+      "ms": 1660.335,
+      "correct": 9,
+      "missed": 0
+    },
+    {
+      "i": 2,
+      "app": "Calc",
+      "rows": 4,
+      "ms": 398.913,
+      "correct": 12,
+      "missed": 0
+    },
+    {
+      "i": 2,
+      "app": "Writer",
+      "rows": 4,
+      "ms": 366.64,
+      "correct": 12,
+      "missed": 0
+    },
+    {
+      "i": 3,
+      "app": "Calc",
+      "rows": 5,
+      "ms": 1461.516,
+      "correct": 15,
+      "missed": 0
+    },
+    {
+      "i": 3,
+      "app": "Writer",
+      "rows": 5,
+      "ms": 206.898,
+      "correct": 15,
+      "missed": 0
+    },
+    {
+      "i": 4,
+      "app": "Calc",
+      "rows": 3,
+      "ms": 153.094,
+      "correct": 9,
+      "missed": 0
+    },
+    {
+      "i": 4,
+      "app": "Writer",
+      "rows": 3,
+      "ms": 158.532,
+      "correct": 9,
+      "missed": 0
+    },
+    {
+      "i": 5,
+      "app": "Calc",
+      "rows": 2,
+      "ms": 203.317,
+      "correct": 6,
+      "missed": 0
+    },
+    {
+      "i": 5,
+      "app": "Writer",
+      "rows": 2,
+      "ms": 80.369,
+      "correct": 6,
+      "missed": 0
+    },
+    {
+      "i": 6,
+      "app": "Calc",
+      "rows": 2,
+      "ms": 121.344,
+      "correct": 6,
+      "missed": 0
+    },
+    {
+      "i": 6,
+      "app": "Writer",
+      "rows": 2,
+      "ms": 138.173,
+      "correct": 6,
+      "missed": 0
+    },
+    {
+      "i": 7,
+      "app": "Calc",
+      "rows": 3,
+      "ms": 1325.687,
+      "correct": 9,
+      "missed": 0
+    },
+    {
+      "i": 7,
+      "app": "Writer",
+      "rows": 3,
+      "ms": 311.031,
+      "correct": 9,
+      "missed": 0
+    },
+    {
+      "i": 8,
+      "app": "Calc",
+      "rows": 4,
+      "ms": 345.589,
+      "correct": 12,
+      "missed": 0
+    },
+    {
+      "i": 8,
+      "app": "Writer",
+      "rows": 4,
+      "ms": 256.062,
+      "correct": 12,
+      "missed": 0
+    },
+    {
+      "i": 9,
+      "app": "Calc",
+      "rows": 5,
+      "ms": 200.13,
+      "correct": 15,
+      "missed": 0
+    },
+    {
+      "i": 9,
+      "app": "Writer",
+      "rows": 5,
+      "ms": 1243.959,
+      "correct": 15,
+      "missed": 0
+    },
+    {
+      "i": 10,
+      "app": "Calc",
+      "rows": 3,
+      "ms": 119.69,
+      "correct": 9,
+      "missed": 0
+    },
+    {
+      "i": 10,
+      "app": "Writer",
+      "rows": 3,
+      "ms": 100.021,
+      "correct": 9,
+      "missed": 0
+    },
+    {
+      "i": 11,
+      "app": "Calc",
+      "rows": 2,
+      "ms": 78.188,
+      "correct": 6,
+      "missed": 0
+    },
+    {
+      "i": 11,
+      "app": "Writer",
+      "rows": 2,
+      "ms": 87.624,
+      "correct": 6,
+      "missed": 0
+    },
+    {
+      "i": 12,
+      "app": "Calc",
+      "rows": 2,
+      "ms": 75.159,
+      "correct": 6,
+      "missed": 0
+    },
+    {
+      "i": 12,
+      "app": "Writer",
+      "rows": 2,
+      "ms": 82.462,
+      "correct": 6,
+      "missed": 0
+    },
+    {
+      "i": 13,
+      "app": "Calc",
+      "rows": 3,
+      "ms": 121.026,
+      "correct": 9,
+      "missed": 0
+    },
+    {
+      "i": 13,
+      "app": "Writer",
+      "rows": 3,
+      "ms": 574.186,
+      "correct": 9,
+      "missed": 0
+    },
+    {
+      "i": 14,
+      "app": "Calc",
+      "rows": 4,
+      "ms": 141.878,
+      "correct": 12,
+      "missed": 0
+    },
+    {
+      "i": 14,
+      "app": "Writer",
+      "rows": 4,
+      "ms": 194.048,
+      "correct": 12,
+      "missed": 0
+    },
+    {
+      "i": 15,
+      "app": "Calc",
+      "rows": 5,
+      "ms": 243.053,
+      "correct": 15,
+      "missed": 0
+    },
+    {
+      "i": 15,
+      "app": "Writer",
+      "rows": 5,
+      "ms": 185.008,
+      "correct": 15,
+      "missed": 0
+    },
+    {
+      "i": 16,
+      "app": "Calc",
+      "rows": 3,
+      "ms": 230.114,
+      "correct": 9,
+      "missed": 0
+    },
+    {
+      "i": 16,
+      "app": "Writer",
+      "rows": 3,
+      "ms": 223.269,
+      "correct": 9,
+      "missed": 0
+    },
+    {
+      "i": 17,
+      "app": "Calc",
+      "rows": 2,
+      "ms": 176.219,
+      "correct": 6,
+      "missed": 0
+    },
+    {
+      "i": 17,
+      "app": "Writer",
+      "rows": 2,
+      "ms": 123.928,
+      "correct": 6,
+      "missed": 0
+    }
+  ]
+}

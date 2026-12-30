@@ -93,7 +93,12 @@ def calc(gray, header):
     need(len(xs) == 7 and abs(xs[-1] - r) < 6 and min(np.diff(xs)) >= 40)
     # Первые две колонки — имя и подпись результата. Последняя — счётчик.
     need(np.ptp(np.diff(xs[2:6])) < 8)
-    horizontal = edges(np.count_nonzero(mid, axis=1) > 0.74 * (r - l))
+    # Синяя рамка выбора в первой ячейке перекрывает первую линию
+    # сетки при широком названии. Смотрим только правее имени.
+    start = xs[1] - l + 4
+    horizontal = edges(
+        np.count_nonzero(mid[:, start : r - l], axis=1) > 0.87 * (r - l - start)
+    )
     ys = [bottom - 1, *(v + bottom for v in horizontal if v > 6)]
     rows = []
     for a, b in pairwise(ys):
@@ -234,7 +239,23 @@ def parse(ink, boxes, l, t, red, calc):
     return GlyphRun(sign, area, tuple(glyphs))
 
 
-def segment(frame, rect, kind, threshold=108):
+def segments(ink, threshold):
+    """На мелком кегле границы глифов могут совпасть по горизонтали.
+
+    Оставляем раздельные компоненты только при полном разрыве краски
+    по восьмисвязности. Второй способ не разделяет соединённые штрихи.
+    """
+    _, _, areas, _ = cv2.connectedComponentsWithStats(
+        (ink >= threshold).astype(np.uint8), connectivity=8
+    )
+    boxes = sorted(
+        (int(x), int(y), int(x + w), int(y + h)) for x, y, w, h, _ in areas[1:]
+    )
+    need(all(a[2] <= b[0] for a, b in pairwise(boxes)))
+    return boxes
+
+
+def segment(frame, rect, kind, threshold=108, *, components=False):
     l, t, r, b = rect
     pixels = frame[t:b, l:r]
     calc = kind == "Calc"
@@ -247,7 +268,7 @@ def segment(frame, rect, kind, threshold=108):
         return GlyphRun(0, None)
     need(peak >= 96)
     ink = cv2.convertScaleAbs(ink, alpha=255 / peak)
-    boxes = blocks(ink, threshold)
+    boxes = segments(ink, threshold) if components else blocks(ink, threshold)
     need(boxes)
     x, y, _, bottom = boxes[0]
     if len(boxes) == 1 and not calc:
@@ -276,6 +297,11 @@ def extract(frame, box, kind):
     for limit in CUTS:
         try:
             return segment(frame, box, kind, limit)
+        except Uncertain:
+            pass
+    for limit in (95, 108, 87):
+        try:
+            return segment(frame, box, kind, limit, components=True)
         except Uncertain:
             pass
     return None
@@ -404,6 +430,11 @@ class WindowTable:
                         gray, [run.area], cancel, heights=(17, 19, 23, 26)
                     )[0]
                     whole = recovered(base + extra, value, confidence)
+                    if whole is None:
+                        layer = self.numeric.read(
+                            gray, [run.area], cancel, heights=(15, 16, 21, 25)
+                        )[0]
+                        whole = recovered(base + extra + layer, value, confidence)
                 reads.append(
                     Judgment(signed(run, whole), signed(run, value), confidence)
                 )
