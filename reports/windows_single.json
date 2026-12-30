@@ -1,0 +1,85 @@
+{
+  "run": 52765906285,
+  "revision": "bcfe0a7f3f1934d9bbe7a53725a155eab6256d8b",
+  "platform": "Windows Server 2025",
+  "source": "Piper Denis WAV, chosen dev examples",
+  "delay_from_end_of_unpadded_input_ms": [
+    135.67,
+    112.63,
+    125.65,
+    114.04
+  ],
+  "voice": [
+    {
+      "blocks": 110,
+      "decision_us": 2656235,
+      "reply": {
+        "event": "dictated",
+        "generation": 77,
+        "id": 3,
+        "nonce": 1
+      },
+      "trial": 0
+    },
+    {
+      "blocks": 111,
+      "decision_us": 2656379,
+      "reply": {
+        "event": "dictated",
+        "generation": 77,
+        "id": 4,
+        "nonce": 2,
+        "repaired": false,
+        "values": [
+          "Антон",
+          "Барнаул"
+        ]
+      },
+      "trial": 1
+    },
+    {
+      "blocks": 90,
+      "decision_us": 1984460,
+      "reply": {
+        "event": "dictated",
+        "generation": 77,
+        "id": 5,
+        "nonce": 3,
+        "repaired": false,
+        "single": true,
+        "values": [
+          "Антон"
+        ]
+      },
+      "trial": 2
+    },
+    {
+      "blocks": 94,
+      "decision_us": 2112168,
+      "reply": {
+        "event": "dictated",
+        "generation": 77,
+        "id": 6,
+        "nonce": 4,
+        "repaired": true,
+        "single": true,
+        "values": [
+          "Барнаул"
+        ]
+      },
+      "trial": 3
+    }
+  ],
+  "input_receipt_us": [
+    113238,
+    223692,
+    107267,
+    215243,
+    109393,
+    215629
+  ],
+  "median_clicked_ms": 109.393,
+  "median_typed_ms": 215.629,
+  "external_window_result": "3|Антон|Барнаул|Антон, Барнаул",
+  "approvals_by_test": 6
+}

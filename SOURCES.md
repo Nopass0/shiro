@@ -83,3 +83,12 @@ GoldP (источник выше). Тексты этих двух внешних
 буквы. Воспроизведение через [form_lexicon.py](bench/form_lexicon.py)
 с параметром `--fields-only`. Разметка не отражает частоту употребления.
 В таблицу не включены контакты пользователя.
+
+### Проверка диктовки отдельных значений
+
+В [проверке на коротких словах](docs/one-value.md) используются
+[копия тестовой части Golos Crowd](https://huggingface.co/datasets/bonlime/golos-test/tree/ce3c06f0b17979a1d8295a1cbc73396b8e9b0040/crowd)
+и [справочник городов HFLabs](https://github.com/hflabs/city/tree/ae661bffe572880472249097c9b29c42b09650ea)
+([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)).
+Города сопоставляются со словами из расшифровок для вычисления статистики.
+В клиенте нет аудиозаписей Golos или копии этого справочника.

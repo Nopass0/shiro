@@ -1,0 +1,58 @@
+{
+  "population": 9994,
+  "one_word": 713,
+  "model": "839d267917c393ea38d136ba5548393c967e9c56d4f5f3a32a1905f48798789f",
+  "dict": "4689d98c7daf303de3b87c520dead527cc0cb9570278ba53f4a324a52198ecaa",
+  "recognizer": "b7e843dee0e656374e778171f9eaf0fbf2cc40c3226da45b903f81d5f17d4c59",
+  "source": [
+    "c96d5accdc60a7b245ec4c786fa0cb4699d39e5639a89f733764d28ccf973fe7",
+    "bf2e268b889307bc7ec0361c0f7df3b77c22bf8e943f2726d795fbf4e3c7cff4",
+    "ba694297e728d69969eb606d5653e953a1c5246776431dff0d02ddd9c9a55c07"
+  ],
+  "gazetteer": "aefd11fd133881c348e0138b273a300ec6b3909c8f61d8d1d5ffc5e85021ec0d",
+  "catalog_size": 994,
+  "outcomes": {
+    "city": {
+      "total": 78,
+      "direct_nonempty": 78,
+      "direct_correct": 53,
+      "in_lexicon": 74,
+      "learned_correct": 59,
+      "learned_error": 2,
+      "learned_abstain": 17,
+      "rescued": 10
+    },
+    "other_geo": {
+      "total": 37,
+      "direct_nonempty": 36,
+      "direct_correct": 16,
+      "in_lexicon": 37,
+      "learned_correct": 24,
+      "learned_error": 2,
+      "learned_abstain": 11,
+      "rescued": 8
+    },
+    "name_form": {
+      "total": 8,
+      "direct_nonempty": 7,
+      "direct_correct": 6,
+      "in_lexicon": 8,
+      "learned_correct": 6,
+      "learned_error": 0,
+      "learned_abstain": 2,
+      "rescued": 0
+    },
+    "outside": {
+      "total": 590,
+      "direct_nonempty": 568,
+      "direct_correct": 401,
+      "name_suggested": 5,
+      "city_suggested": 38,
+      "either": 42
+    }
+  },
+  "head_thread_p50_p95_ms": [
+    2.052,
+    8.82
+  ]
+}

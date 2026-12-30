@@ -26,7 +26,14 @@ def load(folder):
 
     cases, source, steps = map(read, ("voice", "inputs", "steps"))
     assert len(cases) == 2 and len(source) in (2, 4) and len(steps) == 6
-    source = source[:2]
+    single = read("single") if len(source) == 4 else []
+    if single:
+        assert len(single) == 2
+        for row, item in zip(single, source[2:], strict=True):
+            assert row["reply"]["single"] is True
+            assert row["reply"]["values"] == item["values"]
+        assert [row["reply"]["values"][0] for row in single] == source[1]["values"]
+    cases += single
     values = ["Антон", "Барнаул", "Антон, Барнаул"]
     assert cases[0]["reply"].get("values") is None
     assert cases[1]["reply"]["values"] == values[:2] == source[1]["values"]
@@ -76,7 +83,7 @@ def movie(folder, output, report, run, revision):
         "run": run,
         "revision": revision,
         "platform": "Windows Server 2025",
-        "source": "Piper Denis WAV, dev, preselected for one refusal and one accepted pair",
+        "source": "Piper Denis WAV, chosen dev examples",
         "delay_from_end_of_unpadded_input_ms": latency,
         "voice": cases,
         "input_receipt_us": [r["input_receipt_us"] for r in steps],
@@ -91,7 +98,7 @@ def movie(folder, output, report, run, revision):
     }
     slides = []
     track = bytearray()
-    for i in range(2):
+    for i in range(len(cases)):
         with wave.open(str(folder / f"input-{i}.wav"), "rb") as wav:
             assert (wav.getframerate(), wav.getnchannels(), wav.getsampwidth()) == (
                 16000,
@@ -105,11 +112,17 @@ def movie(folder, output, report, run, revision):
         track.extend(data.ljust(32000 * total // FPS, b"\0"))
         phrase = source[i]["text"].strip(".")
         for pending in (True, False):
-            pic, text = sheet(f"0{i + 1}    /    Одна фраза, два поля", f"«{phrase}»")
+            stage = (
+                "Одна фраза, два поля",
+                "Одна фраза, два поля",
+                "После очистки диктуем только имя",
+                "Теперь диктуем только город",
+            )[i]
+            pic, text = sheet(f"0{i + 1}    /    {stage}", f"«{phrase}»")
             with Image.open(
                 folder / f"notes-{'listen' if pending else 'heard'}-{i}.png"
             ) as snap:
-                form = snap.crop((210, 764, 1100, 1066))
+                form = snap.crop((210, 757, 1100, 1100))
                 pic.paste(form, (46, 247))
             if pending:
                 text(951, 317, "Слушает", 29, ACCENT, True)
@@ -129,7 +142,7 @@ def movie(folder, output, report, run, revision):
             text(
                 46,
                 662,
-                "Входной голос — Piper Denis. Два выбранных примера. Кадры интерфейса Ши́ро.",
+                "Входной голос — Piper Denis. Выбранные примеры. Кадры интерфейса Ши́ро.",
                 22,
                 SOFT,
             )
@@ -144,7 +157,7 @@ def movie(folder, output, report, run, revision):
                 f"Клик по полю «{a['label']}»" if i % 2 == 0 else f"Вводим «{a['arg']}»"
             )
         )
-        pic, text = sheet("03    /    Отдельное окно Windows", title)
+        pic, text = sheet(f"0{len(cases) + 1}    /    Отдельное окно Windows", title)
         with Image.open(folder / f"frame-1-{i}.png") as snap:
             w, h = snap.size
             pic.paste(snap, (46, 202))
