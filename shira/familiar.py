@@ -54,6 +54,9 @@ class Memory:
         if op in ("forget", "stop"):
             self.status(job, "idle")
             return
+        if op == "record" and self.saved[slot] is not None:
+            self.status(job, "occupied")
+            return
         if not self.model:
             self.model = Head(self.path)
         if op == "record":
@@ -81,9 +84,16 @@ class Memory:
                 sig = enroll(self.learn)
                 self.release()
                 with self.guard:
-                    if sig is not None and self.allowed == job:
+                    if self.allowed != job:
+                        return
+                    if self.saved[job[2]] is not None:
+                        result = "occupied"
+                    elif sig is not None:
                         self.saved[job[2]] = sig
-                self.status(job, "stored" if sig is not None else "quiet")
+                        result = "stored"
+                    else:
+                        result = "quiet"
+                self.status(job, result)
             elif self.fill % 8 == 0:
                 self.status(job, "record")
         elif self.monitor is not None:
@@ -129,13 +139,32 @@ class Lane:
             except queue.Empty:
                 break
 
-    def reset(self):
+    def reset(self, generation=None, nonce=None):
+        # Linearize the new stream with the final enrollment commit. A late
+        # stored/idle can be dropped safely because this snapshot supersedes it.
         self.feeding = False
         with self.memory.guard:
             self.current = self.memory.allowed = None
+            saved = [s is not None for s in self.memory.saved]
         self._discard()
         if self.thread:
             self.jobs.put_nowait(("start", None, None, False))
+        if (
+            type(generation) is int
+            and 0 <= generation < 2**64
+            and type(nonce) is int
+            and self.last < nonce < 2**63
+        ):
+            self.last = nonce
+            self.emit(
+                {
+                    "event": "familiar",
+                    "kind": "snapshot",
+                    "generation": generation,
+                    "nonce": nonce,
+                    "saved": saved,
+                }
+            )
 
     def control(self, obj, active):
         n, slot, source, action = (

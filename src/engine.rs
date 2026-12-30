@@ -206,7 +206,6 @@ impl App {
         }
     }
     pub fn listening(&mut self) {
-        self.state.familiar.reset();
         self.state.lessons.abort_voice();
         self.state.prefill_turn = 0;
         self.work.finish_dictation();
@@ -224,11 +223,12 @@ impl App {
         self.state.race_chat.session_sent = 0;
         self.state.partial.clear();
         self.sound.set_input(n);
+        let signal_nonce = self.state.familiar.reconfigure(n);
         self.state.events.clear();
         self.state.listening_for.clear();
         self.post(json!({"cmd":"inputs","mic":self.state.mic,"system":self.state.system}));
         if !self.send_audio(
-            json!({"cmd":"setup","generation":n,"chat":self.page==Page::Chat && self.state.mic}),
+            json!({"cmd":"setup","generation":n,"chat":self.page==Page::Chat && self.state.mic, "signal_nonce":signal_nonce}),
         ) {
             self.state.mic = false;
             self.state.system = false;
@@ -1629,8 +1629,8 @@ impl App {
         {
             self.silence();
             self.state.pointer_bridge = None;
-            self.state.familiar.reset();
-            self.send_audio(json!({"cmd":"input_reset"}));
+            let signal_nonce = self.state.familiar.reconfigure(self.sound.generation.load(Acquire));
+            self.send_audio(json!({"cmd":"input_reset","signal_nonce":signal_nonce}));
             self.state.warning = "Звуковой буфер переполнен. Прервала воспроизведение.".into();
         }
         while let Some(x) = self.engine.as_ref().and_then(|w| w.rx.try_recv().ok()) {

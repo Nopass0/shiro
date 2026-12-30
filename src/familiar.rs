@@ -20,6 +20,7 @@ pub(crate) struct Familiar {
     generation: u64,
     nonce: u64,
     phase: Phase,
+    inventory: Option<(u64, u64)>,
     note: &'static str,
     count: u64,
     recent: Option<Instant>,
@@ -41,6 +42,13 @@ impl Familiar {
         self.recent = None;
         self.note = "";
         self.phase = Phase::Idle;
+        self.inventory = None;
+    }
+
+    pub(crate) fn reconfigure(&mut self, generation: u64) -> u64 {
+        self.reset();
+        self.inventory = Some((generation, self.nonce));
+        self.nonce
     }
 
     fn active(&self) -> bool {
@@ -70,6 +78,7 @@ impl Familiar {
         self.generation = generation;
         self.phase = phase;
         self.note = if phase == Phase::Idle {
+            self.inventory = Some((generation, self.nonce));
             "Остановлено."
         } else {
             "Подключаю…"
@@ -81,8 +90,22 @@ impl Familiar {
     }
 
     fn accept(&mut self, e: &Value) -> bool {
-        if !self.active()
-            || e["nonce"].as_u64() != Some(self.nonce)
+        if !self.active() {
+            if let Some((generation, nonce)) = self.inventory {
+                if e["generation"].as_u64() == Some(generation)
+                    && e["nonce"].as_u64() == Some(nonce)
+                    && self.nonce == nonce
+                    && matches!(string(&e["kind"]), "snapshot" | "idle")
+                {
+                    if let Ok(saved) = serde_json::from_value::<[bool; 3]>(e["saved"].clone()) {
+                        self.saved = saved;
+                        self.inventory = None;
+                    }
+                }
+            }
+            return false;
+        }
+        if e["nonce"].as_u64() != Some(self.nonce)
             || e["generation"].as_u64() != Some(self.generation)
             || e["slot"].as_u64() != Some(self.slot as u64)
             || e["source"] != self.source()
@@ -113,6 +136,9 @@ impl Familiar {
             }
             (Phase::Capture, "stored") if saved[self.slot] => {
                 "Запомнила. Теперь можно ждать повтора."
+            }
+            (Phase::Capture, "occupied") if saved[self.slot] => {
+                "Здесь уже есть образец. Для замены сначала удали его."
             }
             (Phase::Capture, "quiet") => "Слишком тихо или громко. Проверь уровень и повтори.",
             (Phase::Capture, "playback") => "Ши́ро говорила во время записи. Попробуй ещё раз.",
@@ -161,11 +187,15 @@ impl Familiar {
                         }
                     }
                 });
-                if mic!=system{self.desktop=system;}
+                if !active && mic!=system{self.desktop=system;}
                 ui.horizontal_wrapped(|ui|{
                     ui.label(text("Источник",13.,MUTE));
-                    if key(ui,"С микрофона",!self.desktop){self.desktop=false;}
-                    if key(ui,"С компьютера",self.desktop){self.desktop=true;}
+                    ui.add_enabled_ui(mic||!system,|ui|{
+                        if key(ui,"С микрофона",!self.desktop){self.desktop=false;}
+                    });
+                    ui.add_enabled_ui(system||!mic,|ui|{
+                        if key(ui,"С компьютера",self.desktop){self.desktop=true;}
+                    });
                 });
             });
             let available=ready && if self.desktop{system}else{mic};

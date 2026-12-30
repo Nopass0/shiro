@@ -268,3 +268,54 @@ fn private_signal_via_audio_worker() {
     )
     .unwrap();
 }
+
+#[test]
+fn switching_input_does_not_drop_a_commit_or_revive_old_alerts() {
+    let mut ear = Familiar::default();
+    let mut original = ear.command("record", 42).unwrap();
+    original["kind"] = json!("stored");
+    original["saved"] = json!([true, false, false]);
+    let n = ear.reconfigure(45);
+    let mut snap = json!({"kind":"snapshot","generation":45,"nonce":n,"saved":[true,false,false]});
+    assert!(!ear.accept(&original));
+    assert!(!ear.saved[0] && !ear.active());
+    assert!(!ear.accept(&snap));
+    assert!(ear.saved[0] && !ear.active() && ear.recent.is_none());
+    assert!(ear.command("record", 45).is_none());
+    snap["saved"] = json!([false, false, false]);
+    assert!(!ear.accept(&snap));
+    assert!(ear.saved[0]);
+    let mut wait = ear.command("listen", 45).unwrap();
+    wait["kind"] = json!("match");
+    wait["saved"] = original["saved"].clone();
+    let mut stop = ear.command("stop", 45).unwrap();
+    assert!(!ear.active() && !ear.accept(&wait));
+    assert!(ear.recent.is_none());
+    stop["kind"] = json!("idle");
+    stop["saved"] = json!([true, false, true]);
+    assert!(!ear.accept(&stop));
+    assert!(ear.saved[2]);
+    let n = ear.reconfigure(0);
+    let wrong = json!({"kind":"snapshot","generation":1,"nonce":n,"saved":[false,false,false]});
+    assert!(!ear.accept(&wrong));
+    assert!(ear.saved[2]);
+    let newer = ear.command("forget", 0).unwrap();
+    let stale = json!({"kind":"snapshot","generation":0,"nonce":n,"saved":[false,false,false]});
+    assert!(!ear.accept(&stale));
+    assert!(ear.active() && ear.saved[2]);
+    let mut erased = newer;
+    erased["kind"] = json!("idle");
+    erased["saved"] = json!([false, false, true]);
+    assert!(!ear.accept(&erased));
+    assert_eq!(ear.saved, [false, false, true]);
+}
+
+#[test]
+fn late_record_sees_occupied_slot() {
+    let mut ear = Familiar::default();
+    let mut r = ear.command("record", 77).unwrap();
+    r["kind"] = json!("occupied");
+    r["saved"] = json!([true, false, false]);
+    assert!(!ear.accept(&r));
+    assert!(ear.saved[0] && !ear.active() && ear.recent.is_none());
+}

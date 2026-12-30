@@ -186,7 +186,7 @@ class Audio:
                     self.queue_asr,
                     self.queue_event,
                 )
-            self.cancel_input()
+            self.cancel_input(obj.get("signal_nonce"))
             if self.listen_id:
                 # Do not open a device before the recognizer can consume its first
                 # frames. Loading the graph can outlast a complete short question.
@@ -227,7 +227,7 @@ class Audio:
                 if self.listen_id:
                     self.queue_asr(("seal", self.front.serial, self.listen_id))
         elif op == "input_reset":
-            self.cancel_input()
+            self.cancel_input(obj.get("signal_nonce"))
         elif op in ("speak", "cancel"):
             token = int(obj["token"])
             if op == "cancel" or self.current != token:
@@ -267,9 +267,9 @@ class Audio:
             except queue.Empty:
                 break
 
-    def cancel_input(self):
+    def cancel_input(self, signal_nonce=None):
         if getattr(self, "familiar", None):
-            self.familiar.reset()
+            self.familiar.reset(self.listen_id, signal_nonce)
         self.drain(self.asr)
         self.drain(self.scene)
         with self.pause_lock:

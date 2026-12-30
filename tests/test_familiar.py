@@ -193,3 +193,86 @@ def test_worker_accepts_only_current_source():
         assert out.get(timeout=5)["kind"] == "playback"
     finally:
         worker.familiar.close()
+
+
+def test_snapshot_after_commit_and_reject_stale_overwrite():
+    events = queue.Queue()
+    lane = Lane(MODEL, events.put_nowait)
+    try:
+        lane.control(obj(1, "record"), 7)
+        assert events.get(timeout=4)["kind"] == "record"
+        for i, x in enumerate(recordings()[0].reshape(-1, 512)):
+            lane.packet("desktop", x, False)
+            if i % 8 == 7:
+                assert events.get(timeout=4)["kind"] == (
+                    "stored" if i == 79 else "record"
+                )
+        old = lane.memory.saved[0]
+        assert old is not None
+        lane.reset(50, 3)
+        snapshot = events.get(timeout=4)
+        assert snapshot == {
+            "event": "familiar",
+            "kind": "snapshot",
+            "generation": 50,
+            "nonce": 3,
+            "saved": [True, False, False],
+        }
+        lane.control(obj(3, "forget", generation=50), 50)
+        assert lane.memory.saved[0] is old
+        lane.control(obj(4, "record", generation=50), 50)
+        event = events.get(timeout=4)
+        assert event["kind"] == "occupied" and event["saved"][0]
+        assert (
+            not lane.feeding
+            and lane.memory.saved[0] is old
+            and lane.memory.learn is None
+        )
+        lane.control(obj(5, "forget", generation=50), 50)
+        assert not any(events.get(timeout=4)["saved"])
+        lane.reset(0, 6)
+        assert events.get(timeout=4) == {
+            "event": "familiar",
+            "kind": "snapshot",
+            "generation": 0,
+            "nonce": 6,
+            "saved": [False] * 3,
+        }
+    finally:
+        lane.close()
+
+
+def test_setup_while_fft_in_progress(monkeypatch):
+    started = threading.Event()
+    unblock = threading.Event()
+
+    def delayed(signal):
+        started.set()
+        assert unblock.wait(5)
+        return enroll(signal)
+
+    monkeypatch.setattr("shira.familiar.enroll", delayed)
+    received = queue.Queue()
+    lane = Lane(MODEL, received.put_nowait)
+    try:
+        lane.control(obj(1, "record"), 7)
+        assert received.get(timeout=4)["kind"] == "record"
+        for i, x in enumerate(recordings()[0].reshape(-1, 512)):
+            lane.packet("desktop", x, False)
+            if i % 8 == 7 and i < 79:
+                assert received.get(timeout=4)["kind"] == "record"
+        assert started.wait(4)
+        lane.reset(0, 2)
+        snapshot = received.get(timeout=4)
+        assert (
+            snapshot["kind"] == "snapshot"
+            and snapshot["nonce"] == 2
+            and not any(snapshot["saved"])
+        )
+        unblock.set()
+        lane.control(obj(3, "listen", generation=8), 8)
+        assert received.get(timeout=4)["kind"] == "empty"
+        assert not any(lane.memory.saved)
+    finally:
+        unblock.set()
+        lane.close()
