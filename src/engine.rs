@@ -1113,6 +1113,14 @@ impl App {
                 self.state.partial = "Слушаю…".into();
             }
             "keyword" => {
+                // Одноразовая диктовка остаётся внутри формы до финала.
+                // Короткая акустическая догадка тоже не попадает в чат.
+                if self
+                    .work
+                    .private_folder_turn(id, self.sound.generation.load(Acquire))
+                {
+                    return;
+                }
                 // A short acoustic hypothesis is only a caption. Never let it
                 // replace streaming ASR, issue commands or cancel a response.
                 const HINTS: [&str; 13] = [

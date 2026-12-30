@@ -142,7 +142,14 @@ fn exercise(fault: Fault) {
             egui::CentralPanel::default().show(ctx, |ui| {
                 ui.set_clip_rect(viewport());
                 if result.is_none() {
-                    result = Some(job.advance(ui, shifted(page == 1), &mut plan, &local, &global));
+                    result = Some(job.advance(
+                        ui,
+                        shifted(page == 1),
+                        &mut plan,
+                        &local,
+                        &global,
+                        &Default::default(),
+                    ));
                 }
             });
         });

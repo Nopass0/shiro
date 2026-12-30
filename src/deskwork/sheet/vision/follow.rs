@@ -42,7 +42,7 @@ fn heading(name: &str) -> &str {
 
 /// Независимо сопоставляем распознанные слова с уникальными исходными
 /// заголовками. Не предлагаем неполное подмножество или «похожее» поле.
-fn targets(view: &Overview, fields: &[String]) -> Option<Vec<usize>> {
+pub(super) fn targets(view: &Overview, fields: &[String]) -> Option<Vec<usize>> {
     if fields.is_empty() || fields.len() > 5 {
         return None;
     }

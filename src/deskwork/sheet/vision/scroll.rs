@@ -216,6 +216,7 @@ impl Sweep {
         plan: &mut Check,
         stop: &Halt,
         global: &Halt,
+        voice: &dictate::Voice,
     ) -> Result<bool, String> {
         let ctx = ui.ctx();
         let clip = ui.clip_rect();
@@ -336,7 +337,7 @@ impl Sweep {
                 job.join().map_err(|_| UNAVAILABLE)??;
                 stop.check()?;
                 global.check()?;
-                if self.accepted.is_empty() {
+                if self.accepted.is_empty() || !voice.matches(&self.accepted) {
                     return Err(MISMATCH.into());
                 }
                 plan.selected = std::mem::take(&mut self.accepted);

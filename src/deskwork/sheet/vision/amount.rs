@@ -200,6 +200,14 @@ impl<'a> Filter<'a> {
         Ok(accepted)
     }
 
+    pub(super) fn unambiguous(&self, columns: &[Column]) -> Result<(), &'static str> {
+        let values = columns
+            .iter()
+            .map(|c| self.number(c))
+            .collect::<Result<Vec<_>, _>>()?;
+        self.decide(&values).map(|_| ())
+    }
+
     pub(super) fn validate(
         &self,
         proof: &Proof,

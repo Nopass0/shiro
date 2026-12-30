@@ -2,6 +2,7 @@
 //! Геометрия egui служит для проверки уже полученной точки перед отметкой.
 use super::*;
 mod amount;
+mod dictate;
 mod follow;
 pub(super) use follow::Next;
 mod correction;
@@ -382,6 +383,7 @@ fn frame(
 #[derive(Default)]
 pub(super) struct Selection {
     query: String,
+    voice: dictate::Voice,
     review: follow::Review,
     guided: bool,
     correction: correction::Adapt,
@@ -574,6 +576,7 @@ impl Selection {
     }
     pub(super) fn manual(&mut self) {
         self.revoke_preview();
+        self.voice.abort();
         self.guided = false;
         self.stop.stop();
         self.request = None;
@@ -593,6 +596,7 @@ impl Selection {
         self.worker = None;
         self.correction = correction::Adapt::default();
         self.query.clear();
+        self.voice.clear();
         if let Some(ctx) = self.ctx.take() {
             ctx.memory_mut(|m| m.surrender_focus(Self::id()));
             ctx.data_mut(|d| d.remove::<egui::text_edit::TextEditState>(Self::id()));
@@ -620,6 +624,7 @@ impl Selection {
             if input.changed(){
                 self.correction.invalidate();
                 self.revoke_preview();
+                self.voice.clear();
             }
             if busy {
                 if key(ui, "Отменить выбор", false) {
@@ -630,7 +635,7 @@ impl Selection {
                 let valid = empty && !self.query.trim().is_empty();
                 let control = ui.add_enabled_ui(valid, |ui| key(ui, "Выбрать по окну", false));
                 control.response.on_hover_text(NOTE);
-                request = valid && (control.inner || enter || auto && !input.changed());
+                request = valid && (control.inner || !self.voice.manual_confirmation() && (enter || auto && !input.changed()));
                 if empty {
                     ui.label(text("По сумме", 13., MINT)).on_hover_text(
                         "Во всех числовых заголовках нужна одна единица — ₽, €, $ или шт.\nНапример, «Итоги ₽ не меньше 1200,50» или «Итоги шт наибольшие 3».\nПоддерживаются больше, меньше, ровно, не меньше, не больше, наибольшие и наименьшие."
@@ -675,6 +680,10 @@ impl Selection {
             }
         }
         if request && !global.stopped() && plan.selected.is_empty() {
+            if self.awaiting_columns() || !self.voice.current(&self.query, plan) {
+                self.cancel();
+                return Some(CHANGED.into());
+            }
             self.correction.invalidate();
             let (command, only_differences) = match self.review.start(&self.query, plan) {
                 Ok(request) => request,
@@ -719,7 +728,7 @@ impl Selection {
             return None;
         }
         if let Some(mut sweep) = self.sweep.take() {
-            match sweep.advance(ui, rows, plan, &self.stop, global) {
+            match sweep.advance(ui, rows, plan, &self.stop, global, &self.voice) {
                 Err(msg) => {
                     self.cancel();
                     return Some(msg);
@@ -795,7 +804,12 @@ impl Selection {
                 Err(msg) => Err(msg),
                 Ok(Some((latest, _))) if latest == proof => {
                     match proof.verify(&current.command, &rows, &plan.view.columns, &hits) {
-                        Ok(ids) if !self.stop.stopped() && !global.stopped() => {
+                        Ok(ids)
+                            if !self.stop.stopped()
+                                && !global.stopped()
+                                && self.voice.current(&self.query, plan)
+                                && self.voice.matches(&ids) =>
+                        {
                             plan.selected = ids;
                             plan.only_differences |= current.only_differences;
                             self.review.read(plan);

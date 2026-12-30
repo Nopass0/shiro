@@ -410,6 +410,7 @@ impl Sheet {
             });
             ui.add_space(3.);
             ui.horizontal_wrapped(|ui|{
+                let v=&plan.view;
                 ui.label(title("Какие суммы включить",15.,INK));
                 if key(ui,"Предложить",false){
                     self.vision.cancel();
@@ -417,6 +418,9 @@ impl Sheet {
                     self.status=if plan.selected.is_empty(){"По заголовкам неясно, какие столбцы складывать. Отметь их вручную.".into()}else{String::new()};
                 }
                 if v.columns.len()<=8 && !plan.selected.is_empty() && key(ui,"Снять отметки",false){self.vision.cancel();plan.selected.clear();self.status.clear();}
+                if free && v.document.is_none() && self.root.join("models/office_choice.npz").is_file() {
+                    self.vision.column_button(ui,plan);
+                }
             });
             let heading=ui.next_widget_position();
             let request=self.vision.controls(ui,&self.root,plan.selected.is_empty());
@@ -426,6 +430,7 @@ impl Sheet {
                 _=>None
             };
             let mut rows=vision::Rows::default();
+            let v=&plan.view;
             for c in &v.columns{
                 card(PANEL,9).show(ui,|ui|{
                     ui.set_min_width(ui.available_width());
