@@ -10,6 +10,7 @@ import numpy as np
 from . import (
     mel_coda,
     mel_emphasis,
+    mel_final,
     mel_links,
     mel_numbers,
     mel_pacing,
@@ -243,6 +244,24 @@ class StreamingSynth(Synth):
             spans = margins(text, spans, gap=self.settings.get("onset_gap", 3))
         if form is not None:
             spans = mel_coda.word_timing(text, spans, form, self.settings["rate"])
+        if (
+            self.settings.get("final_clock")
+            and clusters is not None
+            and clusters.source == mel_emphasis.SOURCE
+            and not self.settings.get("cue")
+            and links is None
+            and not self.settings.get("marked")
+            and not self.settings.get("following")
+            and form is None
+            and coda is None
+            and number is None
+        ):
+            ending = mel_final.locate(text, spans, self.settings["rate"])
+            if ending is not None:
+                if stop():
+                    return None
+                x = mel_final.encode(text, ending, controls, self.enc, x)
+                spans = mel_final.timing(text, ending, spans, self.settings["rate"])
         if dialogue is not None:
             plain = text.replace("+", "")
             question = (

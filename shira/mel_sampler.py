@@ -128,6 +128,7 @@ class DesktopVoice:
         links=True,
         numbers=True,
         pacing=False,
+        final_clock=False,
     ):
         front = ArticulatedFront if articulation else RussianFront
         self.front = front(base / "accent.bin")
@@ -160,6 +161,7 @@ class DesktopVoice:
         self.connected = bool(connected)
         self.links = bool(links)
         self.pacing = bool(pacing)
+        self.final_clock = bool(final_clock)
         self.numbers = bool(numbers)
         self.questions = bool(questions)
         self.fluent = bool(fluent)
@@ -314,6 +316,7 @@ class DesktopVoice:
             word_release=self.word_release,
             clusters=self.clusters,
             pacing=self.boundaries if self.pacing else None,
+            final_clock=self.final_clock,
             questions=(
                 self.questions
                 and not marked
