@@ -40,6 +40,7 @@ RUNTIME = {
     "onnxruntime-1.24.4-cp312-cp312-win_amd64.whl": "535b29475ca42b593c45fbb2152fbf1cdf3f287315bf650e6a724a0a1d065cdb",
     "opencv_python_headless-4.12.0.88-cp37-abi3-win_amd64.whl": "86b413bdd6c6bf497832e346cd5371995de148e579b9774f8eba686dee3f5528",
     "tokenizers-0.22.2-cp39-abi3-win_amd64.whl": "c9ea31edff2968b44a88f97d784c2f16dc0729b8b143ed004699ebca91f05c48",
+    "zxing_cpp-3.2.3-cp312-abi3-win_amd64.whl": "7b80a825bd22358c9d087626cbe31c107163a23be4324192525704983cd7bab9",
     "sentencepiece-0.2.1-cp312-cp312-win_amd64.whl": "4cdc7c36234fda305e85c32949c5211faaf8dd886096c7cea289ddc12a2d02de",
 }
 # Deliberately omit the earlier say.onnx and wave.onnx from .local/models.

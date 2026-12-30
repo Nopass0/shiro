@@ -908,3 +908,18 @@ def test_only_verified_compact_asr_is_packaged(project, monkeypatch):
     assert pack.digest(out / "base/tone.onnx") == pack.COMPACT_ASR
     assert pack.digest(Path(".local/models/tone.onnx")) == before
     assert [p.name for p in out.rglob("*tone*")] == ["tone.onnx"]
+
+def test_qr_wheel_preserves_binary_loader_and_license(tmp_path):
+    name = "zxing_cpp-3.2.3-cp312-abi3-win_amd64.whl"
+    wheel = pack.WHEELS / name
+    if not wheel.is_file():
+        pytest.skip("requires the pinned Windows zxing-cpp wheel")
+    pkg = pack.Package(tmp_path)
+    pkg.archive(wheel, name, pack.RUNTIME[name], "runtime/", pack.wheel_file)
+    base = tmp_path / "runtime"
+    assert (base / "zxingcpp/__init__.py").is_file()
+    assert (base / "zxingcpp/zxingcpp.pyd").read_bytes()[:2] == b"MZ"
+    assert len(list((base / "zxing_cpp.libs").glob("msvcp140-*.dll"))) == 1
+    license_file = base / "zxing_cpp-3.2.3.dist-info/licenses/LICENSE"
+    assert "Apache License" in license_file.read_text("utf8")
+    assert not (base / "zxingcpp/zxingcpp.pyi").exists()
