@@ -1,0 +1,80 @@
+{
+  "files": {
+    "reports/motion-still-freeze.json": "ce8668aaa5c2ea76ce5b6bb92e2016a3fd4e7bd17e5f4a25aa9e5adb435edb1b",
+    "reports/motion-still-held.json": "cd20bed7fe7172a52b5be83e34e3dedcf7b914d6b9cf5012630bdabd15214d1c",
+    "reports/motion-fleck-parity.json": "f0263038874b4c7da5a3c31c4e5d377556b7db5f869a131de81ff6ffc12c2411",
+    "reports/motion-fleck-fit.json": "81f2b2a2174f01bef03a8da44dd13574079873e293c21092de47a57031df751f",
+    "bench/FleckPairs.java": "e640ce8c907d3ef4d9525859cf3f3eff86dfd3e309dd5a4dbbbef3cb012493fd",
+    "bench/FleckReplay.java": "4b4f399b048562ae332a26c2c66ad7966b82adb29056342835ee599b085a9b11",
+    "bench/motion_fleck_fit.py": "3c83a003e772a1ff55fbb1a8fc19c4c9fc01fbf5a7005fc8396ae62339cf8678",
+    "bench/motion_fleck_report.py": "5b0c8b322ea4ff49d977c4a3b4b085e732bacb79dd9d7f1a89bdd8882b284bd9",
+    "bench/motion_cadence.py": "c821367a8fc723fea80cce8506ea651d4a02256fd006276a74b409550ba3a04f",
+    "bench/motion_coach.py": "f64ceff076069c3823533e0bdc4baae2168b4f67e20843f2db1983533444ac76",
+    "bench/train_motion.py": "7d49c0621f0d9a5e47b6462ad13195271fa5c804f4c1e76a7738524b111bc36e",
+    "bench/motion_early.py": "f9659e5aa6fcb7b9b1783b584fa5558a1920084f45c3186b8c89c9df01431e22"
+  },
+  "veto": "09a73e7dc63807b512062811145299fd36c2226c08d6e8841e691a1751ec65bd",
+  "initial": "44ad6cbb07c6f21a3204c9fcf79a5ad6e57816e54026aea529a2167fad60ed20",
+  "controller": "20d31079874a2beae46bd46571abfbf41852692f2fa2c71865edfa45de2a39be",
+  "targets": [
+    {
+      "episode": "c06/43259",
+      "group": "c06",
+      "fold": "test",
+      "shard": 113,
+      "offset": 149418496,
+      "start": 149568000,
+      "bytes": 23281540
+    },
+    {
+      "episode": "c06/53921",
+      "group": "c06",
+      "fold": "test",
+      "shard": 119,
+      "offset": 54106624,
+      "start": 54281728,
+      "bytes": 29876381
+    },
+    {
+      "episode": "c06/58552",
+      "group": "c06",
+      "fold": "test",
+      "shard": 121,
+      "offset": 528159744,
+      "start": 528307712,
+      "bytes": 20111346
+    },
+    {
+      "episode": "c07/03385",
+      "group": "c07",
+      "fold": "test",
+      "shard": 58,
+      "offset": 807749120,
+      "start": 808595968,
+      "bytes": 88517413
+    },
+    {
+      "episode": "c07/13685",
+      "group": "c07",
+      "fold": "test",
+      "shard": 204,
+      "offset": 986233856,
+      "start": 986503680,
+      "bytes": 26255872
+    }
+  ],
+  "seed": 544391,
+  "window": 160,
+  "max_windows_per_movie": 6,
+  "panel": "0-0-0,1-0-0,2-0-0,3-0-0,0-1-0,1-1-0,2-1-0,0-2-0,1-2-0,2-2-0,0-3-0,1-3-0,2-3-0,0-4-0,1-4-0,2-4-0,0-5-0,1-5-0,2-5-0,0-6-0,1-6-0,2-6-0,0-7-0,1-7-0,2-7-0,0-8-0,1-8-0,2-8-0,0-9-0,1-9-0,2-9-0,0-10-0,1-10-0,2-10-0,0-0-1,0-1-1,0-2-1,0-3-1,0-4-1,0-5-1,0-6-1,0-7-1,0-8-1,0-9-1,0-10-1",
+  "acceptance": {
+    "require_eligible_fraction": 0.9,
+    "cancel_at_four_known": 0.95,
+    "cancel_at_four_novel": 0.85,
+    "held_motion_drop": 0.9,
+    "excess_clean_loss": 0.02,
+    "excess_perturbed_loss": 0.1
+  },
+  "scope": "Independent videos, same prior nuisance families (including the four previously failed or withheld types). No claim of fresh overlay transfer. Simulated 50 ms cadence, no game or GL.",
+  "criteria": "Apply every earlier replay criterion to the new detector. Also require at least 90% fewer nonzero stale proposals than exact and strictly fewer than the first detector. No more than 0.01 absolute utility drop versus exact on clean 20 Hz human actions. Report human imitation separately at all clean rates."
+}
