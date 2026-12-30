@@ -367,3 +367,83 @@ fn worksheet_letter_rejects_modified_sources_before_pair() {
         assert!(!dest.exists());
     }
 }
+
+#[test]
+fn worksheet_letter_only_one_file_in_a_folder_too_large_to_list() {
+    let h = Halt::default();
+    let dir = Fixture::new();
+    let (original, _) = Snapshot::load(dir.source(), &h).unwrap();
+    assert_eq!(original.direct_mode(), Some(false));
+    for i in 0..65 {
+        fs::write(dir.0.join(format!("separate-{i}.csv")), TEXT).unwrap();
+    }
+    assert!(dir.list().is_err());
+    let occupied = dir.0.join("Сверка Shiro 01");
+    fs::create_dir(&occupied).unwrap();
+    let other = occupied.join("Ранее.xlsx");
+    fs::write(&other, b"other").unwrap();
+    let direct = original.direct_output(true, &h, &h).unwrap();
+    assert!(direct.direct_output(true, &h, &h).is_err());
+    assert_eq!(direct.direct_mode(), Some(true));
+    assert_eq!(direct.path(), original.path());
+    assert_eq!(
+        direct.output(),
+        dir.0.join("Сверка Shiro 02").join("Сверка.xlsx")
+    );
+    assert!(!direct.output().parent().unwrap().exists());
+    let switched = direct.direct_output(false, &h, &h).unwrap();
+    assert_eq!(switched.output(), original.output());
+    assert_eq!(switched.direct_mode(), Some(false));
+    assert!(!switched.output().exists());
+    let mut saved = direct.save(b"PK\x03\x04table", &h, &h).unwrap();
+    saved.save_statement(b"PK\x03\x04doc", &h, &h).unwrap();
+    let letter = Letter {
+        subject: "Сверка".into(),
+        body: "Подтверждено".into(),
+    };
+    let (draft, receipt) = saved
+        .save_with_undo(
+            &letter,
+            b"PK\x03\x04audit",
+            false,
+            Some(b"PK\x03\x04doc"),
+            &h,
+            &h,
+        )
+        .unwrap();
+    assert!(draft.exists());
+    let hidden = receipt.unwrap().toggle(&h, &h).unwrap();
+    assert!(!draft.exists());
+    assert_eq!(fs::read(&other).unwrap(), b"other");
+    hidden.toggle(&h, &h).unwrap();
+    assert!(draft.exists());
+    assert_eq!(fs::read(dir.source()).unwrap(), TEXT.as_bytes());
+    assert_eq!(fs::read(&other).unwrap(), b"other");
+}
+
+#[test]
+fn worksheet_letter_rejects_direct_mode_after_replacement_or_stop() {
+    let h = Halt::default();
+    let dir = Fixture::new();
+    let (one, _) = Snapshot::load(dir.source(), &h).unwrap();
+    let direct = one.direct_output(true, &h, &h).unwrap();
+    let stopped = Halt::default();
+    stopped.stop();
+    assert!(one.direct_output(true, &h, &stopped).is_err());
+    assert!(direct.direct_output(false, &stopped, &h).is_err());
+    assert!(direct.save(b"abc", &h, &stopped).is_err());
+    assert!(!direct.output().parent().unwrap().exists());
+    let (folder, _) = dir.one().open(&h).unwrap();
+    assert_eq!(folder.direct_mode(), None);
+    assert!(folder.direct_output(false, &h, &h).is_err());
+    let name = dir.0.join("Вход.eml");
+    fs::write(&name, b"message").unwrap();
+    let (msg, _) = Snapshot::load(name, &h).unwrap();
+    assert_eq!(msg.direct_mode(), None);
+    assert!(msg.direct_output(true, &h, &h).is_err());
+    fs::write(dir.source(), TEXT.replace("31,08", "31,80")).unwrap();
+    assert!(one.direct_output(true, &h, &h).is_err());
+    assert!(direct.direct_output(false, &h, &h).is_err());
+    assert!(direct.save(b"abc", &h, &h).is_err());
+    assert!(!direct.output().parent().unwrap().exists());
+}

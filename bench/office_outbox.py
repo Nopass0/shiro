@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import base64
 import csv
+import io
 import json
 import random
 from decimal import Decimal
@@ -21,6 +22,7 @@ from .office_receipt.bundle import digest, read
 from .office_receipt.client import DRAFT
 
 FILE = "Декабрь.csv"
+BOOK_IN = "Отчёт филиалов.xlsx"
 BAD = "Изменено.eml"
 MARKER = b"shiro-outbox-v1"
 TITLES = ("Аренда, ₽", "Доставка, ₽", "Услуги, ₽")
@@ -98,9 +100,9 @@ def generate(raw):
     return answer["audit"], check["body"]
 
 
-def invalid(seed):
-    xlsx, _ = generate(data(seed))
-    _, docx = generate(data(seed, 1))
+def invalid(seed, source=data):
+    xlsx, _ = generate(source(seed))
+    _, docx = generate(source(seed, 1))
 
     def lines(s):
         return "".join(s[i : i + 76] + "\r\n" for i in range(0, len(s), 76))
@@ -125,26 +127,80 @@ def invalid(seed):
     return (wire + start + "--\r\n").encode("ascii")
 
 
-def prepare(folder, seed):
+def branch_data(seed, change=0):
+    values = data(seed, change).decode("utf8")
+    for name, new in zip(TITLES, ("Ремонт, ₽", "Связь, ₽", "Топливо, ₽"), strict=True):
+        values = values.replace(name, new)
+    return values.replace("Группа Д-", "Цех Ф-").replace("Отдел;", "Филиал;").encode()
+
+
+def external_book(raw):
+    """Книга из другой библиотеки, с похожим первым листом и фильтрами."""
+    from openpyxl import Workbook
+    from openpyxl.styles import Font, PatternFill
+
+    entries = list(csv.reader(raw.decode().splitlines(), delimiter=";"))
+    book = Workbook()
+    book.properties.creator = "Учебная книга для проверки"
+    book.properties.title = "Внутренние сведения Ф-41"
+    note = book.active
+    note.title = "Справочно"
+    note.append(entries[0])
+    note.append(["Образец В-921", 350, 650, 950])
+    note.append(["Итого", 350, 650, 950])
+    sheet = book.create_sheet("Расходы")
+    sheet.append(entries[0])
+    for title, *values in entries[1:]:
+        sheet.append([title, *(float(v.replace(",", ".")) for v in values)])
+    sheet.freeze_panes = "B2"
+    sheet.auto_filter.ref = sheet.dimensions
+    for letter in "ABCD":
+        sheet.column_dimensions[letter].width = 20
+    for c in sheet[1]:
+        c.font = Font(bold=True, color="FFFFFFFF")
+        c.fill = PatternFill("solid", fgColor="FF175045")
+    for row in list(sheet.rows)[1:]:
+        for cell in row[1:]:
+            cell.number_format = '#,##0.00 "₽"'
+    out = io.BytesIO()
+    book.save(out)
+    return out.getvalue()
+
+
+def prepare(folder, seed, direct=None):
     folder.mkdir(parents=True, exist_ok=False)
     d = folder / GROUP
     d.mkdir()
-    (d / FILE).write_bytes(data(seed))
-    (d / "Декабрь план.csv").write_bytes(data(seed + 1))
-    (d / "Ноябрь.csv").write_bytes(data(seed + 2))
-    (folder / BAD).write_bytes(invalid(seed))
+    if direct == "xlsx":
+        raw = external_book(branch_data(seed))
+        (d / BOOK_IN).write_bytes(raw)
+        (folder / "source.sha256").write_text(digest(raw), encoding="ascii")
+    else:
+        (d / FILE).write_bytes(data(seed))
+        (d / "Декабрь план.csv").write_bytes(data(seed + 1))
+        (d / "Ноябрь.csv").write_bytes(data(seed + 2))
+    (folder / BAD).write_bytes(invalid(seed, branch_data if direct == "xlsx" else data))
     (folder / "fixture").write_bytes(MARKER)
     (folder / "seed.txt").write_text(str(seed), encoding="ascii")
 
 
-def proof(folder, seed):
+def proof(folder, seed, direct=None):
     d = folder / GROUP
     out = d / RESULT
     require({p.name for p in out.iterdir()} == {BOOK, NAME, DRAFT}, "Лишний выход")
     require(not (d / "Отменено Shiro 01").exists(), "Папка не вернулась")
-    for i, file in enumerate((FILE, "Декабрь план.csv", "Ноябрь.csv")):
-        require(read(d / file) == data(seed + i), "Источник был изменён")
-    source = read(d / FILE)
+    if direct == "xlsx":
+        input_bytes = read(d / BOOK_IN)
+        require(
+            digest(input_bytes) == read(folder / "source.sha256", 64).decode("ascii"),
+            "Изменился исходный XLSX",
+        )
+        source = branch_data(seed)
+        require({p.name for p in d.iterdir()} == {BOOK_IN, RESULT}, "Неожиданный файл")
+    else:
+        for i, file in enumerate((FILE, "Декабрь план.csv", "Ноябрь.csv")):
+            require(read(d / file) == data(seed + i), "Источник был изменён")
+        source = input_bytes = read(d / FILE)
     ids, expected, n = totals(source)
     task = read(out / BOOK)
     word = read(out / NAME)
@@ -152,15 +208,34 @@ def proof(folder, seed):
     check = read_book(task)
     sheet = check["Сверка"]
     require(
-        len(check["Данные"]) == n + 2 and len(sheet) == 3, "Неверная длина ведомости"
+        list(check) == ["Данные", "Сверка"]
+        and len(check["Данные"]) == n + 2
+        and len(sheet) == 3,
+        "Неверная длина ведомости",
     )
+    records = list(csv.reader(source.decode().splitlines(), delimiter=";"))
+    # В рабочей копии заменяется только подвал выбранных сумм.
+    # Исходные итоги остаются на листе «Сверка» и проверяются ниже.
+    for i, row in zip(ids, expected, strict=True):
+        records[-1][i] = str(row[2])
+    require(check["Данные"][0] == records[0], "Не тот лист или заголовки")
+    for visible, original in zip(check["Данные"][1:], records[1:], strict=True):
+        require(
+            visible[0] == original[0]
+            and len(visible) == len(original)
+            and all(
+                Decimal(str(x).replace(",", ".")) == Decimal(y.replace(",", "."))
+                for x, y in zip(visible[1:], original[1:], strict=True)
+            ),
+            "В локальной копии не те исходные строки",
+        )
     for k, (row, (name, old, total, delta)) in enumerate(
         zip(sheet[1:], expected, strict=True)
     ):
         require(
             row == [name, "Расхождение", old, total, delta, n, 0, None]
             and sum(line[ids[k]] for line in check["Данные"][1:-1]) == total,
-            "Неверный итог из CSV",
+            "Неверный итог по строкам",
         )
     email = BytesParser(policy=policy.default).parsebytes(letter)
     require(
@@ -173,7 +248,18 @@ def proof(folder, seed):
     )
     plain = email.get_body(preferencelist=("plain",)).get_content()
     require(
-        "Отдел" not in plain and "Декабрь" not in plain and "Группа Д-" not in plain,
+        all(
+            s not in plain and s not in str(email["Subject"])
+            for s in (
+                "Отдел",
+                "Декабрь",
+                "Группа Д-",
+                "Цех Ф-",
+                "В-921",
+                "Ф-41",
+                "филиалов",
+            )
+        ),
         "Обнаружены исходные сведения",
     )
     a, b = email.iter_attachments()
@@ -185,8 +271,11 @@ def proof(folder, seed):
         "Другое имя или MIME",
     )
     audit = a.get_payload(decode=True)
+    expected_xlsx, expected_docx = generate(source)
     require(
         read_book(audit) == {"Сверка": [row[:6] for row in sheet]}
+        and base64.b64encode(audit).decode("ascii") == expected_xlsx
+        and base64.b64encode(word).decode("ascii") == expected_docx
         and word == b.get_payload(decode=True),
         "Исходные строки или неверная сводка",
     )
@@ -204,7 +293,7 @@ def proof(folder, seed):
         "selected": ids,
         "rows": n,
         "totals": viewed["rows"],
-        "source": digest(source),
+        "source": digest(input_bytes),
         "workbook": digest(task),
         "summary": digest(audit),
         "document": digest(word),
@@ -213,11 +302,15 @@ def proof(folder, seed):
     }
 
 
-def verify(folder, require_browser=False):
+def verify(folder, require_browser=False, direct=None):
+    require(direct in (None, "csv", "xlsx"), "Неподдерживаемый источник")
     require(read(folder / "fixture") == MARKER, "Нет маркера")
     seed = int(read(folder / "seed.txt"))
-    require(read(folder / BAD) == invalid(seed), "Изменена проверка подмены")
-    files = proof(folder, seed)
+    require(
+        read(folder / BAD) == invalid(seed, branch_data if direct == "xlsx" else data),
+        "Изменена проверка подмены",
+    )
+    files = proof(folder, seed, direct)
     log = json.loads(read(folder / "route.json"))
     steps = []
     receipts = []
@@ -300,6 +393,26 @@ def verify(folder, require_browser=False):
         "click.Сохранить отчёт DOCX",
         "view.saved",
     ]
+    if direct:
+        expected[:8] = [
+            "view.start",
+            "view.single",
+            *(
+                ["click.Справочно", "view.tabs", "click.Расходы", "view.charges"]
+                if direct == "xlsx"
+                else []
+            ),
+            "click.Сверь заказы и сумму без объёма",
+            "view.command",
+            "click.Выбрать по окну",
+            "view.selection",
+            "click.Отдельная папка с отменой",
+            "view.separate",
+            "click.Отдельная папка с отменой",
+            "view.plain",
+            "click.Отдельная папка с отменой",
+            "view.batch",
+        ]
     if receipts:
         expected += [
             "click.Проверить цифры в браузере",
@@ -336,6 +449,7 @@ def verify(folder, require_browser=False):
     require(steps == expected, "Не подтверждён порядок")
     return {
         "seed": seed,
+        **({"direct": direct} if direct else {}),
         "files": files,
         "ms": last,
         "transport": log["transport"],
@@ -355,11 +469,12 @@ if __name__ == "__main__":
     mode.add_argument("--prepare", type=int)
     mode.add_argument("--verify", action="store_true")
     parser.add_argument("--browser", action="store_true")
+    parser.add_argument("--direct", choices=("csv", "xlsx"))
     args = parser.parse_args()
     if args.prepare is not None:
-        prepare(args.folder, args.prepare)
+        prepare(args.folder, args.prepare, args.direct)
     else:
-        report = verify(args.folder, args.browser)
+        report = verify(args.folder, args.browser, args.direct)
         with (args.folder / "verified.json").open("x", encoding="utf8") as f:
             json.dump(report, f, ensure_ascii=False, indent=2)
         print(report["frames"], report["clicks"], report["ms"])

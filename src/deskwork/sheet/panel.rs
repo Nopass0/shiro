@@ -174,6 +174,7 @@ impl Sheet {
         let mut pick = false;
         let mut save = false;
         let mut draft = false;
+        let mut destination = None;
         let mut document = None;
         let mut change = None;
         let mut folder_action = None;
@@ -362,7 +363,8 @@ impl Sheet {
                     ui.set_min_width(ui.available_width());
                     ui.label(title("Перетащи сюда CSV, XLSX или EML",18.,INK));
                     ui.label(text("Выбери один файл до 1 МиБ с локального диска. Оригинал останется без изменений.",14.,MUTE));
-                    ui.label(text("В письме нужна одна таблица CSV или XLSX в Base64. Ши́ро извлечёт её в памяти. Текст письма, HTML и адреса в результаты не попадут.",13.,MUTE));
+                    ui.label(text("Для отчёта Word выбери «Отдельная папка с отменой» перед сохранением книги.",13.,MINT));
+                    ui.label(text("Из письма можно прочитать одну таблицу CSV или XLSX в Base64. В исходном черновике Ши́ро с двумя вложениями можно сверить сводку и отчёт Word.",13.,MUTE));
                     ui.add_space(9.);
                     ui.label(title("Что будет проверено",15.,MINT));
                     ui.label(text("Ши́ро покажет суммы по столбцам, пропущенные числа и отклонения от строки «Итого». Ты выберешь, какие столбцы включить в новую книгу.",14.,INK));
@@ -493,6 +495,12 @@ impl Sheet {
                 }
                 ui.label(text("В новую книгу войдут значения выбранного листа и отдельный лист сравнения. Оформление и формулы не переносятся. Существующие файлы останутся на месте.",13.,MUTE));
                 ui.horizontal_wrapped(|ui|{
+                    if let Some(mut separate)=plan.source.direct_mode(){
+                        let response=ui.add_enabled_ui(can_save && change.is_none(),|ui|
+                            ui.checkbox(&mut separate,text("Отдельная папка с отменой",14.,INK))).inner;
+                        if response.changed(){ destination=Some(separate); }
+                        response.on_hover_text("Позволит сохранить и приложить Word. Прочитаю только выбранный файл. Папка появится после сохранения XLSX.");
+                    }
                     let filter=if self.vision.wants_word(){"В отчёт только расхождения"}else{"В письмо только расхождения"};
                     if ui.checkbox(&mut plan.only_differences,text(filter,14.,INK)).changed(){
                         self.vision.revoke_preview();
@@ -518,7 +526,7 @@ impl Sheet {
                     _ => ()
                 }
                 ui.horizontal_wrapped(|ui|{
-                    save=ui.add_enabled_ui(can_save && !plan.selected.is_empty() && change.is_none(),|ui|primary(ui,"Сохранить новый XLSX")).inner;
+                    save=ui.add_enabled_ui(can_save && !plan.selected.is_empty() && change.is_none() && destination.is_none(),|ui|primary(ui,"Сохранить новый XLSX")).inner;
                     ui.label(text(format!("Выбрано столбцов — {}",plan.selected.len()),13.,INK));
                 });
             });
@@ -542,6 +550,10 @@ impl Sheet {
             self.start(&ctx, toggle);
         } else if let Some((source, tab)) = change {
             self.start(&ctx, Action::Recheck(source, tab));
+        } else if let Some(separate) = destination {
+            if let Some(plan) = self.preview.take() {
+                self.start(&ctx, Action::Destination(plan, separate));
+            }
         } else if let Some(step) = document {
             if let Some(report) = self.saved.take() {
                 self.start(&ctx, Action::Statement(report, step));

@@ -195,12 +195,15 @@ pub(super) struct Batch {
     root_id: Id,
     target: PathBuf,
     archived: PathBuf,
+    // Пользователь дал доступ к одному файлу. Каталог не перечислялся.
+    direct: bool,
 }
 impl Batch {
     fn next(root: &Path, root_id: Id) -> Result<Self, String> {
         (1..=100)
             .map(|n| Self {
                 root_id,
+                direct: false,
                 target: root.join(format!("Сверка Shiro {n:02}")),
                 archived: root.join(format!("Отменено Shiro {n:02}")),
             })
@@ -220,6 +223,57 @@ impl Batch {
             return Err(CHANGED.into());
         }
         Ok(())
+    }
+}
+
+impl Snapshot {
+    pub(crate) fn direct_mode(&self) -> Option<bool> {
+        if !matches!(self.kind, "csv" | "xlsx") || self.peer.is_some() {
+            return None;
+        }
+        match &self.batch {
+            Some(group) if group.direct => Some(true),
+            None if !self.new_folder_only => Some(false),
+            _ => None,
+        }
+    }
+
+    // Смена пути не даёт доступа к списку файлов. Проверяем только источник
+    // и наличие конкретных имён возможных папок до явной записи.
+    pub(crate) fn direct_output(
+        &self,
+        separate: bool,
+        stop: &Halt,
+        global: &Halt,
+    ) -> Result<Self, String> {
+        stop.check()?;
+        global.check()?;
+        if self.direct_mode() != Some(!separate) {
+            return Err(INVALID.into());
+        }
+        let root = parent(&self.path)?;
+        if root.file_name().is_none() {
+            return Err("Выбери таблицу в папке, а не в корне диска.".into());
+        }
+        let guard = guard_dirs(root)?;
+        let id = dir_key(&guard)?;
+        if self.batch.as_ref().is_some_and(|b| b.root_id != id) {
+            return Err(CHANGED.into());
+        }
+        let group = if separate {
+            let mut group = Batch::next(root, id)?;
+            group.direct = true;
+            Some(group)
+        } else {
+            None
+        };
+        let (new, _) = Self::load_inner(self.path.clone(), stop, group)?;
+        if new.stamp != self.stamp || new.kind != self.kind {
+            return Err(CHANGED.into());
+        }
+        stop.check()?;
+        global.check()?;
+        Ok(new)
     }
 }
 

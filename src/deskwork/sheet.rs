@@ -250,6 +250,7 @@ enum Action {
     Download(super::edge::Download),
     Lesson(super::edge::Download),
     Recheck(Snapshot, usize),
+    Destination(Check, bool),
     Save(Check),
     Draft(Report),
     Reopen(Undo),
@@ -468,6 +469,13 @@ fn perform(
             let raw = source.read(stop)?;
             (source, raw, tab, vec![], None)
         }
+        Action::Destination(mut plan, separate) => {
+            if plan.csv != csv || plan.view.document.is_some() {
+                return Err(STALE.into());
+            }
+            plan.source = plan.source.direct_output(separate, stop, global)?;
+            return Ok(Outcome::Ready(plan));
+        }
         Action::Save(plan) => {
             if plan.csv != csv || plan.selected.is_empty() {
                 return Err(STALE.into());
@@ -679,6 +687,7 @@ impl Sheet {
             }
             Action::Lesson(_)
             | Action::Download(_)
+            | Action::Destination(_, _)
             | Action::List(_)
             | Action::Select(_)
             | Action::Toggle(_) => self.forget_transfer(),

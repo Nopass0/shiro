@@ -5,6 +5,7 @@ use super::*;
 const CSV: &str = "Декабрь.csv";
 const PROMPT: &str = "Итоги ₽ наибольшие 2";
 const INCLUDE: &str = "Приложить отчёт Word к сводке";
+const MODE: &str = "Отдельная папка с отменой";
 
 fn drop_file(lab: &mut Lab, path: PathBuf, stage: &str) {
     lab.log("drop", json!("fixture"));
@@ -16,14 +17,25 @@ fn drop_file(lab: &mut Lab, path: PathBuf, stage: &str) {
 #[ignore = "Нужна отдельная папка с проверочными файлами и SHIRO_OUTBOX=1"]
 fn office_outbox_runtime() {
     assert_eq!(std::env::var("SHIRO_OUTBOX").as_deref(), Ok("1"));
+    let direct = std::env::var("SHIRO_DIRECT").ok();
+    assert!(matches!(direct.as_deref(), None | Some("csv" | "xlsx")));
+    let workbook = direct.as_deref() == Some("xlsx");
     let base = if cfg!(windows) {
         root().join("staging")
     } else {
         std::env::temp_dir()
     };
-    let scene = base.join("office-outbox");
+    let scene = base.join(if workbook {
+        "office-workbook"
+    } else {
+        "office-outbox"
+    });
     let dir = scene.join("Проверка");
-    let source = dir.join(CSV);
+    let source = dir.join(if workbook {
+        "Отчёт филиалов.xlsx"
+    } else {
+        CSV
+    });
     let out = dir.join("Сверка Shiro 01");
     let archive = dir.join("Отменено Shiro 01");
     let tab = out.join("Сверка.xlsx");
@@ -36,19 +48,65 @@ fn office_outbox_runtime() {
     let mut lab = Lab::new(scene);
     lab.size = [892, 832];
     lab.view("start");
-    drop_file(&mut lab, dir.clone(), "listing");
-    lab.click(CSV);
-    lab.view("picked");
-    lab.click("Например, «Сверь выручку и возвраты»");
-    lab.tick(vec![Event::Text(PROMPT.into())], None, None);
-    lab.view("command");
-    lab.click("Открыть и сверить по окну");
-    lab.settle("selection");
+    if direct.is_some() {
+        drop_file(&mut lab, source.clone(), "single");
+    } else {
+        drop_file(&mut lab, dir.clone(), "listing");
+        lab.click(CSV);
+        lab.view("picked");
+        lab.click("Например, «Сверь выручку и возвраты»");
+        lab.tick(vec![Event::Text(PROMPT.into())], None, None);
+        lab.view("command");
+        lab.click("Открыть и сверить по окну");
+        lab.settle("selection");
+    }
     if lab.app.work.sheet.retry.is_some() {
         lab.click("Авто");
         lab.view("separator");
         lab.click("Точка с запятой");
         lab.settle("parsed");
+    }
+    if direct.is_some() {
+        let first = lab.app.work.sheet.preview.as_ref().unwrap();
+        assert_eq!(first.source.direct_mode(), Some(false));
+        assert!(!lab.app.work.sheet.folder.has_catalog());
+        if workbook {
+            assert_eq!(first.view.sheets, ["Справочно", "Расходы"]);
+            assert_eq!(first.view.sheet, 0);
+            lab.click("Справочно");
+            lab.view("tabs");
+            lab.click("Расходы");
+            lab.settle("charges");
+            let charges = lab.app.work.sheet.preview.as_ref().unwrap();
+            assert_eq!(charges.view.sheet, 1);
+            assert!(charges.selected.is_empty() && charges.source.direct_mode() == Some(false));
+        }
+        lab.click("Сверь заказы и сумму без объёма");
+        lab.tick(vec![Event::Text(PROMPT.into())], None, None);
+        lab.view("command");
+        lab.click("Выбрать по окну");
+        lab.settle("selection");
+        let chosen = lab
+            .app
+            .work
+            .sheet
+            .preview
+            .as_ref()
+            .unwrap()
+            .selected
+            .clone();
+        assert_eq!(chosen.len(), 2);
+        for (step, value) in [("separate", true), ("plain", false), ("batch", true)] {
+            lab.lower(MODE);
+            lab.click(MODE);
+            lab.settle(step);
+            let now = lab.app.work.sheet.preview.as_ref().unwrap();
+            assert_eq!(now.source.direct_mode(), Some(value));
+            assert_eq!(now.selected, chosen);
+            assert_eq!(now.source.path(), source.as_path());
+            assert_eq!(now.view.sheet, usize::from(workbook));
+            assert!(!out.exists() && !archive.exists() && !lab.app.work.sheet.folder.has_catalog());
+        }
     }
     let plan = lab.app.work.sheet.preview.as_ref().expect("Нет задания");
     assert!(plan.source.from_folder() && lab.pages >= 2 && !plan.only_differences);

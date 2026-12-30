@@ -56,3 +56,37 @@ def test_correct_mime_with_unrelated_docx_is_refused(tmp_path):
     assert invalid(seed) == (root / BAD).read_bytes()
     with pytest.raises(FileExistsError):
         prepare(root, seed + 1)
+
+
+@pytest.mark.parametrize("seed", [4014860, 28819286, 73165833, 98412071])
+def test_two_tab_external_workbook_does_not_put_decoy_into_summary(tmp_path, seed):
+    from bench.office_outbox import BOOK_IN, branch_data, digest
+    from integrations.office.totals import inspect
+
+    pytest.importorskip("openpyxl")
+    root = tmp_path / "new"
+    prepare(root, seed, "xlsx")
+    raw = (root / GROUP / BOOK_IN).read_bytes()
+    assert digest(raw) == (root / "source.sha256").read_text()
+    rows = branch_data(seed)
+    ids, expected, _ = totals(rows)
+    data = base64.b64encode(raw).decode()
+    request = {
+        "kind": "xlsx",
+        "sheet": 1,
+        "encoding": "auto",
+        "separator": "auto",
+        "data": data,
+        "selected": ids,
+        "audit": True,
+    }
+    result = inspect(request)
+    summary, report = generate(rows)
+    assert result["audit"] == summary
+    assert inspect({**request, "sheet": 0})["audit"] != summary
+    assert [e[0] for e in expected] == [
+        r[0] for r in reopen({"summary": summary, "report": report})["rows"]
+    ]
+    values = read_book(base64.b64decode(result["output"]))
+    assert "В-921" not in repr(values) and "Ф-41" not in repr(values)
+    assert list(values) == ["Данные", "Сверка"]
