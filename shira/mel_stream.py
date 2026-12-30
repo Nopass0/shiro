@@ -190,8 +190,13 @@ class StreamingSynth(Synth):
                 number = mel_numbers.vowels(text)
         ids, hints = letters(text)
         groups = ()
+        entry = self.settings.get("entry")
+        onsets = ()
+        group_mode = self.settings.get("groups")
+        aligned_groups = group_mode in ("aligned", "clear")
+        entry_clock = entry is True
         if (
-            self.settings.get("groups")
+            (group_mode or entry)
             and clusters is not None
             and clusters.source == mel_emphasis.SOURCE
             and not self.settings.get("marked")
@@ -202,7 +207,19 @@ class StreamingSynth(Synth):
             and links is None
             and number is None
         ):
-            groups = tuple(mel_groups.locate(text.replace("+", ""), hints))
+            plain = text.replace("+", "")
+            if group_mode:
+                groups = tuple(
+                    mel_groups.locate(plain, hints, narrow=group_mode == "clear")
+                )
+            if (
+                entry
+                and dialogue is not None
+                and (entry != "narrow" or plain.startswith("испр"))
+            ):
+                from . import mel_entry
+
+                onsets = tuple(mel_entry.locate(plain, hints, narrow=entry == "narrow"))
         # Short requests retain the ordinary period clock, even when the
         # caller has verified a following connective. The alternate reading
         # only affects a narrow window of the final syllables.
@@ -239,7 +256,7 @@ class StreamingSynth(Synth):
             x, d = internal(text, controls, self.enc, x, d)
             if diction is not None:
                 x = diction.encode(text, controls, self.enc, x)
-                if groups:
+                if groups and not aligned_groups:
                     x = mel_groups.encode(text, groups, controls, self.enc, x)
                 if form is not None:
                     x = mel_coda.word_features(
@@ -251,6 +268,15 @@ class StreamingSynth(Synth):
                     x = clusters.encode(text, x)
         if profile is not None:
             d = profile.timing(hints, x, d)
+        if groups and aligned_groups:
+            # Keep the learned duration head independent of the acoustic cue.
+            # A shift in the cumulative rounding can otherwise change a
+            # consonant several words later, even when no clocks are edited.
+            x = mel_groups.encode(text, groups, controls, self.enc, x)
+        if onsets and entry_clock:
+            if stop():
+                return None
+            x = mel_entry.encode(text, onsets, controls, self.enc, x)
         spans = durations(
             d,
             hints,
@@ -354,10 +380,21 @@ class StreamingSynth(Synth):
                 spans = mel_emphasis.timing(
                     style, plain, hints, spans, self.settings["rate"]
                 )
+            original = spans
             if groups:
-                spans = mel_groups.timing(plain, groups, spans, self.settings["rate"])
+                spans = mel_groups.timing(
+                    plain, groups, spans, self.settings["rate"], aligned=aligned_groups
+                )
+            if onsets and entry_clock:
+                spans = mel_entry.clock(spans, onsets, self.settings["rate"])
             if cadence in ("speech", "restrained") and form is None and coda is None:
                 spans = mel_cadence.timing(plain, hints, spans, self.settings["rate"])
+            if (onsets and entry_clock) or (
+                groups
+                and aligned_groups
+                and any(g.kind in ("send", "win") for g in groups)
+            ):
+                self._noise_order = mel_links.noise_order(original, spans)
         n = int(spans.sum())
         if n < 2 or n > 2048:
             raise ValueError("bad duration")
@@ -419,7 +456,11 @@ class StreamingSynth(Synth):
             if cadence:
                 if stop():
                     return None
-                cond, prior = mel_cadence.adjust(
+                if cadence in ("edges", "accent"):
+                    from .mel_edges import adjust as adjust_cadence
+                else:
+                    adjust_cadence = mel_cadence.adjust
+                cond, prior = adjust_cadence(
                     cadence,
                     dialogue,
                     plain,
@@ -431,6 +472,8 @@ class StreamingSynth(Synth):
                 )
             if groups:
                 prior = mel_groups.vowel(plain, groups, spans, prior)
+            if onsets:
+                prior = mel_entry.adjust(spans, onsets, prior)
             pause = (
                 dialogue.pause(plain, spans, style)
                 if self.settings.get("breaths", False)
@@ -445,6 +488,7 @@ class StreamingSynth(Synth):
                     prior,
                     self.settings["rate"],
                     inhale=spoken_cue,
+                    bridge=self.settings.get("bridge", False),
                 )
                 if intro is not None:
                     return n, cond, prior, pause, intro

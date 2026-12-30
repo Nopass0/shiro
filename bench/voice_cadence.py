@@ -211,7 +211,14 @@ def run(a):
         [(s, t) for _, s, t, _ in prompts], ROOT, ROOT / "cl15/report.json"
     )
     voice = DesktopVoice(
-        a.base, threads=1, pacing=False, final_clock=False, cadence=False
+        a.base,
+        threads=1,
+        pacing=False,
+        final_clock=False,
+        cadence=False,
+        groups=False,
+        entry=False,
+        bridge=False,
     )
     if voice.identity != SOURCE or not voice.clusters or not voice.boundaries:
         raise ValueError("need calibrated cl15 with boundaries")

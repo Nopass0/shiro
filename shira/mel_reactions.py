@@ -15,6 +15,7 @@ from pathlib import Path
 import numpy as np
 
 from .mel_dialogue import CENTRES, ROLL, SIZE
+from .mel_links import E, ramp
 
 VERSION = "shiro-gesture-1"
 HIDDEN = 120
@@ -129,6 +130,73 @@ def power(x):
     )
 
 
+def glide(mel, shift):
+    """Resample low harmonics, compensating half the lost log power.
+
+    A scalar is a gesture shift. One value per frame moves the next word
+    smoothly. Noise above 5.4 kHz and the original timeline are untouched
+    by the frequency mapping. The level correction is per frame, so it
+    cannot depend on a future chunk or the chosen chunk size.
+    """
+    strength = np.clip((5400 - CENTRES) / (5400 - 1750), 0.0, 1.0)
+    freq = CENTRES[None] * np.exp(-np.asarray(shift).reshape(-1, 1) * strength)
+    index = np.interp(freq, CENTRES, np.arange(100))
+    lower = np.minimum(98, np.floor(index).astype(int))
+    frac = (index - lower).astype("f")
+    i = np.arange(len(mel))[:, None]
+    result = mel[i, lower] * (1.0 - frac) + mel[i, lower + 1] * frac
+
+    def log_power(x):
+        return np.log(np.maximum(1e-7, np.exp(2 * x).sum(1)))
+
+    change = np.clip(log_power(mel) - log_power(result), -1.0, 1.0)
+    return result + change[:, None] * np.float32(0.32)
+
+
+@dataclass(frozen=True)
+class Handoff:
+    """Small, signal-dependent transition on both sides of the opening."""
+
+    offset: float
+    centre: float
+    tilt: float
+    trim: float
+    shift: np.ndarray
+    gain: np.ndarray
+
+    @classmethod
+    def predict(cls, kind, body, attack, q):
+        if kind not in ("sigh", "giggle"):
+            return None
+        t = np.arange(len(q), dtype="f")
+        w = ramp((q[:, 1] + 0.1) / 0.91) * ramp((q[:, 2] + 0.48) / 0.94)
+        index = np.flatnonzero((w > 0.55) & (t >= 0.5 * body))[:8]
+        if len(index) < 4:
+            return None
+        z = np.median(q[index], axis=0)
+        hz = 245.0 * np.exp(float(z[0]) / 4)
+        db = float(z[2]) * E
+        anchor = index[0]
+        ticks = np.repeat(t, 2)[:attack]
+        dist = ticks - anchor
+        window = np.exp(-0.5 * (dist / np.where(dist < 0, 2.8, 6.1)) ** 2)
+        window *= np.repeat(w, 2)[:attack] * ramp((2 * ticks - body + 4) / 4)
+        window *= ramp((anchor + 12.0 - ticks) / 4)
+        if kind == "sigh":
+            offset, centre = 0.18, 1.0 - 0.135
+            tilt = np.clip(np.log(hz / 226) * 0.49, -0.013, 0.071)
+            trim = np.clip((db - 12) * 0.035, -0.08, 0.18)
+            shift = np.clip(np.log(235 / hz) * 0.50, -0.112, 0.012)
+            level = -np.clip((db - 11) * 0.33, 0.4, 2.2)
+        else:
+            offset, centre = -0.12, 1.0 + 0.086
+            tilt = np.clip(np.log(hz / 335) * 0.51, -0.060, 0.016)
+            trim = np.clip((db - 19) * 0.035, -0.15, 0.07)
+            shift = np.clip(np.log(307 / hz) * 0.48, -0.02, 0.067)
+            level = np.clip((19 - db) * 0.22, 0.15, 1.3)
+        return cls(offset, centre, tilt, trim, shift * window, level * window)
+
+
 @dataclass(frozen=True)
 class Intro:
     cut: int
@@ -137,6 +205,7 @@ class Intro:
     # For a spoken «ой» the decoder contributes a short breath only.
     # The word and its pause still live on the original flow timeline.
     spoken_edge: int | None = None
+    handoff: Handoff | None = None
 
     @property
     def shift(self):
@@ -155,6 +224,14 @@ class Intro:
         end = min(len(mel), self.attack - pos)
         fade = np.clip((self.attack - pos - np.arange(end)) / 25.0, 0, 1)
         mel[:end] -= (1.35 * SIZE * fade[:, None]).astype("f")
+        if self.handoff is not None:
+            edge = self.handoff
+            n = min(end, len(edge.shift) - pos)
+            if n > 0:
+                section = slice(pos, pos + n)
+                moved = glide(mel[:n], edge.shift[section])
+                moved += (edge.gain[section, None] * SIZE).astype("f")
+                mel[:n] = np.clip(moved, -11.625, 5.375)
 
 
 @dataclass(frozen=True)
@@ -200,7 +277,7 @@ class Reactions:
         y = block(z, "head") * self.params["std"] + self.params["means"]
         return np.clip(y, -11.625, 5.375)
 
-    def plan(self, kind, plain, spans, q, prior, rate, *, inhale=False):
+    def plan(self, kind, plain, spans, q, prior, rate, *, inhale=False, bridge=False):
         """Fit to the first 30 reliably voiced frames after the written cue."""
         match = OPEN.match(plain)
         if not match or kind not in KINDS:
@@ -231,6 +308,11 @@ class Reactions:
         pitch = float(np.clip(u[0], -0.6, 1.1))
         hz = 245 * np.exp(pitch / 4)
         speed, offset, center = SHAPE[kind]
+        attack = int(indices[0] + 25)
+        handoff = Handoff.predict(kind, body, attack, q) if bridge else None
+        if handoff is not None:
+            offset += handoff.offset
+            center *= handoff.centre
         index = KINDS.index(kind)
         speed *= (1 - 0.048 * pitch - 0.05 * intensity) * (rate / 1.09) ** 0.65
         length = max(16, round(self.params["frames"][index] * speed))
@@ -266,4 +348,8 @@ class Reactions:
                 np.minimum(bridge, -6) - np.sin(np.linspace(0.1, 3.0, gap))[:, None] * 2
             )
             y = np.concatenate((y, bridge.astype("f")))
-        return Intro(cut, np.clip(y, -11.625, 5.375), int(indices[0] + 25))
+        y = np.clip(y, -11.625, 5.375)
+        if handoff is not None:
+            y = glide(y, handoff.tilt) + np.float32(handoff.trim)
+            y = np.clip(y, -11.625, 5.375)
+        return Intro(cut, y, attack, handoff=handoff)

@@ -45,6 +45,9 @@ RIVALS = {
     "send": (r"шлю\b", ("шю", "шу", "шло", "шла", "слю")),
     "play": (r"\bвыиграю\b", ("выигрю", "выигрею", "выигра", "выигрыю")),
     "singular": (r"щее (?=и)", ("щие ", "щий ", "щей ", "щая ")),
+    "initial": (r"^испр", ("еспр", "я спр", "я испр", "яспр", "эспр")),
+    "transfer": (r"^исп", ("есп", "я сп", "я исп", "ясп", "эсп")),
+    "time": (r"\bв восемь\b", ("восемь", "всемь", "в семь")),
 }
 
 
@@ -207,8 +210,9 @@ def category(a, b):
     return result
 
 
-def report(data):
-    prompts = list(board())
+def report(data, *, prompts=None, pairs=None):
+    if prompts is None:
+        prompts = list(board())
     if data["header"]["signature"] != signature(prompts):
         raise ValueError("different speech board")
     records = data["records"]
@@ -216,12 +220,14 @@ def report(data):
         raise ValueError("incomplete paired audit")
     for i, (group, _, text, _) in enumerate(prompts):
         row = {name: arm[i]["hash"] for name, arm in records.items()}
-        if group == "other" and row["groups"] != row["plain"]:
+        if group == "other" and any(
+            row[name] != row["plain"] for name in ("groups", "aligned") if name in row
+        ):
             raise ValueError("negative control changed")
         if "\u0301" in text and len(set(row.values())) > 1:
             raise ValueError("user accent was altered")
     checks = {}
-    for left, right in (
+    for left, right in pairs or (
         ("plain", "groups"),
         ("plain", "restrained"),
         ("plain", "mix"),
@@ -254,15 +260,23 @@ def report(data):
     }
 
 
-def run(a):
-    prompts = list(board())
-    if signature(prompts) != SIGNATURE:
+def run(a, *, prompts=None, expected=SIGNATURE, modes=MODES, pairs=None):
+    if prompts is None:
+        prompts = list(board())
+    if signature(prompts) != expected:
         raise ValueError("changed prompts")
     checked = verified_count(
         [(s, t) for _, s, t, _ in prompts], ROOT, ROOT / "cl15/report.json"
     )
     voice = DesktopVoice(
-        a.base, threads=1, pacing=False, final_clock=False, cadence=False, groups=False
+        a.base,
+        threads=1,
+        pacing=False,
+        final_clock=False,
+        cadence=False,
+        groups=False,
+        entry=False,
+        bridge=False,
     )
     if voice.identity != SOURCE or not voice.clusters or not voice.boundaries:
         raise ValueError("need calibrated cl15 with boundaries")
@@ -271,7 +285,7 @@ def run(a):
     judge = Judge(a.asr)
     a.work.mkdir(parents=True, exist_ok=True)
     header = {
-        "signature": SIGNATURE,
+        "signature": expected,
         "source": voice.identity,
         "training_examples_checked": checked,
         "boundaries": digest(a.base / "voice_boundaries.npz"),
@@ -279,10 +293,10 @@ def run(a):
         "camp": digest(Path("data/raw/camp.onnx")),
         "coefficients": COEFFICIENTS.size,
     }
-    records = {mode: [] for mode in MODES}
+    records = {mode: [] for mode in modes}
     if a.resume:
         previous = json.loads((a.work / "scores.json").read_text(encoding="utf8"))
-        if previous["header"] != header or list(previous["records"]) != list(MODES):
+        if previous["header"] != header or list(previous["records"]) != list(modes):
             raise ValueError("incompatible speech checkpoint")
         if any(len(rows) < a.resume for rows in previous["records"].values()):
             raise ValueError("invalid speech checkpoint extent")
@@ -294,10 +308,11 @@ def run(a):
         if i < a.resume:
             continue
         cache = {}
-        order = list(MODES)
+        order = list(modes)
         j = i % len(order)
         for mode in order[j:] + order[:j]:
-            voice.groups, voice.cadence, voice.pacing = MODES[mode]
+            voice.groups, voice.cadence, voice.pacing, *entry = modes[mode]
+            voice.entry = entry[0] if entry else False
             y, info = render(voice, group, style, text, rate)
             key = info["hash"]
             if key not in cache:
@@ -309,7 +324,7 @@ def run(a):
             print("Scored", i + 1, group, flush=True)
             save(a.work / "scores.json", data)
     save(a.work / "scores.json", data)
-    save(a.out, report(data))
+    save(a.out, report(data, prompts=prompts, pairs=pairs))
 
 
 def main():

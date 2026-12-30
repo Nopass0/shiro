@@ -1,4 +1,4 @@
-"""Experimental, bounded cues for three contrastive Russian letter groups.
+"""Bounded acoustic cues for contrastive Russian letter groups.
 
 All positions refer to the original text after removing the stress marks.
 Only an internal text encoding can carry an extra clue. No added letters
@@ -130,16 +130,20 @@ class Cue(NamedTuple):
     kind: str
 
 
-def locate(plain, hints):
+def locate(plain, hints, *, narrow=False):
     for match in _TERMS.finditer(plain):
         a, b = match.span()
         if match[0].endswith("шлю"):
             yield Cue(b - 3, b, "send")
         elif match[0] == "выиграю":
+            if narrow:
+                continue
             if hints[a + 1, 2] and not hints[b - 2 : b, 2].any():
                 yield Cue(b - 5, b, "win")
         elif plain[b : b + 2] == " и" and not hints[b - 2 : b, 2].any():
             yield Cue(b - 3, b, "singular")
+    if narrow:
+        return
     mark = _LEAD.match(plain)
     if mark:
         yield Cue(mark.end() - 1, mark.end(), "lead")
@@ -184,7 +188,7 @@ def encode(text, cues, style, enc, x):
     return out
 
 
-def timing(plain, cues, spans, rate):
+def timing(plain, cues, spans, rate, *, aligned=False):
     if not cues:
         return spans
     out = spans.copy()
@@ -199,6 +203,21 @@ def timing(plain, cues, spans, rate):
             out[b] = max(out[b], round(3 * scale))
             out[a - 1] = min(out[a - 1], round(14 * scale))
             out[a:b] = np.rint(np.array([10.0, 7.0, 6.0]) * scale)
+        elif aligned:
+            # Keep the unchanged suffix on its current frame pair. The
+            # acoustic flow consumes two grapheme frames together. Choose
+            # the closest parity for the last vowel, preserving the whole
+            # word's primary stress and all following phone durations.
+            if kind == "win":
+                out[b - 3] = min(out[b - 3], round(8 * scale))
+                out[b - 2] = max(out[b - 2], round(7 * scale))
+                out[b - 1] = max(out[b - 1], round(6 * scale))
+            else:
+                lower = np.rint(np.asarray([6, 7, 8]) * scale)
+                upper = np.rint(np.asarray([9, 8, 12]) * scale)
+                out[a:b] = np.clip(out[a:b], lower, upper)
+            if (out[a:b].sum() - spans[a:b].sum()) % 2:
+                out[b - 1] += 1 if out[b - 1] <= spans[b - 1] else -1
         elif kind == "win":
             out[b - 3 : b] = np.rint(np.array([6.0, 8.0, 7.0]) * scale)
             if b < len(plain) and plain[b] == " ":

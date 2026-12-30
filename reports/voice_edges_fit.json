@@ -1,0 +1,161 @@
+{
+  "source": "44069a7bec1383d13f0e3549b41d104f5b9a0f48f3d1a4f0a5e70b922e5196a5",
+  "manifest": "f9f87a540ad07e39571c13fb424c3adce4787fccac022077860ba7fa82f71b4f",
+  "readout_tracks": "c0db47617d306e67b83c030c830418d580387bd8c7c198937dad91d19726e6d8",
+  "reference_tracks": "d44d165baae7416549af4733ce0e34ac2a1fc76498179b9eaf52dd44758cddca",
+  "seed": 948823,
+  "regularizer": 1000.0,
+  "huber_thresholds": [
+    1.6,
+    2.5
+  ],
+  "parameters": 148,
+  "metrics": {
+    "train": {
+      "first": {
+        "utterances": 4564,
+        "heldout_cl15": 0,
+        "voiced_pairs": 59709,
+        "mae_semitones_db": {
+          "unchanged": [
+            2.274116,
+            2.993918
+          ],
+          "linear_fit": [
+            2.17655,
+            2.774228
+          ]
+        }
+      },
+      "last": {
+        "utterances": 4588,
+        "heldout_cl15": 0,
+        "voiced_pairs": 60829,
+        "mae_semitones_db": {
+          "unchanged": [
+            2.553152,
+            3.551797
+          ],
+          "linear_fit": [
+            2.269135,
+            2.885723
+          ]
+        }
+      }
+    },
+    "valid": {
+      "first": {
+        "utterances": 571,
+        "heldout_cl15": 571,
+        "voiced_pairs": 7351,
+        "mae_semitones_db": {
+          "unchanged": [
+            2.451216,
+            3.113135
+          ],
+          "linear_fit": [
+            2.357341,
+            2.916678
+          ],
+          "edges": [
+            2.399063,
+            3.014285
+          ],
+          "accent": [
+            2.405481,
+            3.063257
+          ],
+          "previous": [
+            2.419147,
+            3.116606
+          ]
+        }
+      },
+      "last": {
+        "utterances": 579,
+        "heldout_cl15": 579,
+        "voiced_pairs": 7599,
+        "mae_semitones_db": {
+          "unchanged": [
+            2.702776,
+            3.635751
+          ],
+          "linear_fit": [
+            2.412464,
+            2.903191
+          ],
+          "edges": [
+            2.479383,
+            3.256979
+          ],
+          "accent": [
+            2.479383,
+            3.451555
+          ],
+          "previous": [
+            2.59303,
+            3.590147
+          ]
+        }
+      }
+    },
+    "direct": {
+      "first": {
+        "utterances": 141,
+        "heldout_cl15": 13,
+        "voiced_pairs": 1918,
+        "mae_semitones_db": {
+          "unchanged": [
+            2.658551,
+            3.479919
+          ],
+          "linear_fit": [
+            2.711823,
+            3.228779
+          ],
+          "edges": [
+            2.671092,
+            3.346007
+          ],
+          "accent": [
+            2.676526,
+            3.419094
+          ],
+          "previous": [
+            2.685762,
+            3.492746
+          ]
+        }
+      },
+      "last": {
+        "utterances": 141,
+        "heldout_cl15": 13,
+        "voiced_pairs": 1941,
+        "mae_semitones_db": {
+          "unchanged": [
+            2.815122,
+            3.557344
+          ],
+          "linear_fit": [
+            2.325428,
+            2.977562
+          ],
+          "edges": [
+            2.392786,
+            3.20956
+          ],
+          "accent": [
+            2.392786,
+            3.383587
+          ],
+          "previous": [
+            2.533144,
+            3.499774
+          ]
+        }
+      }
+    }
+  },
+  "max_abs_difference_installed": 0.0,
+  "matrix_sha256": "ff7d08de845b8a3b164b1fa74d0ee771edda29124f1a4233f83f6d07c404b0fe"
+}
