@@ -110,6 +110,16 @@ CREATE TABLE IF NOT EXISTS facts(
     id INTEGER PRIMARY KEY, slot BLOB NOT NULL, active INTEGER NOT NULL
 );
 CREATE UNIQUE INDEX IF NOT EXISTS by_slot ON facts(slot) WHERE active=1;
+CREATE TABLE IF NOT EXISTS amendments(
+    id INTEGER PRIMARY KEY, original INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS amended ON amendments(original);
+CREATE TRIGGER IF NOT EXISTS drop_amendment AFTER DELETE ON turns BEGIN
+    UPDATE facts SET active=0 WHERE id IN (
+        SELECT id FROM amendments WHERE original=old.id
+    );
+    DELETE FROM amendments WHERE id=old.id OR original=old.id;
+END;
 CREATE TRIGGER IF NOT EXISTS drop_fact AFTER DELETE ON turns BEGIN
     DELETE FROM facts WHERE id=old.id;
 END;
@@ -496,6 +506,8 @@ class Episodes:
         version=None,
         cancel=None,
         invalidate=(),
+        original=None,
+        lexical=False,
     ):
         if not 1 <= len(items) <= BATCH or (generation := self._generation()) is None:
             return []
@@ -523,11 +535,29 @@ class Episodes:
                 accepted.append((text, stamp, raw))
         if not accepted:
             return []
-        embeddings = self._vectors.encode([row[0] for row in accepted])
+        if original is not None and (
+            slot is None or type(original) is not int or not 0 < original < 1 << 63
+        ):
+            return []
+        # Personal fact snippets never reach generative context. Keep the
+        # word postings for explicit, attributed lookup and the archive UI.
+        embeddings = (
+            [(None, (), None)]
+            if slot is not None and lexical
+            else self._vectors.encode([row[0] for row in accepted])
+        )
         with self.db:
             self.db.execute("BEGIN IMMEDIATE")
             if generation != self._generation() or (cancel is not None and cancel()):
                 return []
+            if original is not None:
+                target = self.db.execute(
+                    "SELECT COALESCE(amendments.original, facts.id) FROM facts "
+                    "LEFT JOIN amendments USING(id) WHERE facts.slot=? AND facts.active=1",
+                    (slot,),
+                ).fetchone()
+                if target is None or target[0] != original:
+                    return []
             ids = [
                 self._append(
                     *row, vector, generation, goal, order, fact=slot is not None
@@ -540,6 +570,10 @@ class Episodes:
                     [(val,) for val in (slot, *invalidate)],
                 )
                 self.db.execute("INSERT INTO facts VALUES (?,?,1)", (ids[0], slot))
+                if original is not None:
+                    self.db.execute(
+                        "INSERT INTO amendments VALUES (?,?)", (ids[0], original)
+                    )
                 self.db.execute(
                     "UPDATE settings SET generation=generation+1 WHERE id=1"
                 )
@@ -551,13 +585,26 @@ class Episodes:
     def version(self):
         return self._generation()
 
-    def revise(self, text, slot, version, cancel=None, *, at=None, invalidate=()):
+    def revise(
+        self,
+        text,
+        slot,
+        version,
+        cancel=None,
+        *,
+        at=None,
+        invalidate=(),
+        original=None,
+        lexical=False,
+    ):
         """Store a user utterance and replace its active index in one transaction."""
         ids = (
             self._batch(
                 [(text, int(time.time() if at is None else at))],
                 slot=slot,
                 invalidate=invalidate,
+                original=original,
+                lexical=lexical,
                 version=version,
                 cancel=cancel,
             )
@@ -602,8 +649,60 @@ class Episodes:
             if row:
                 records = self._rows([row[0]])
                 if records:
-                    return records[0]
+                    current = records[0]
+                    original = self.db.execute(
+                        "SELECT original FROM amendments WHERE id=?", (row[0],)
+                    ).fetchone()
+                    if original:
+                        parent = self._rows([original[0]])
+                        if not parent:
+                            return None
+                        current["original"] = parent[0]
+                    return current
         return None
+
+    @_fallback(None)
+    def fact_candidates(self, query, version):
+        """Read a fixed number of recent occurrences per query word.
+
+        Never ask a general vector search or the text generator for a
+        personal fact. Pending, deleted and old versions are not eligible.
+        """
+        if type(version) is not int or not _safe(query):
+            return None
+        with self.db:
+            self.db.execute("BEGIN")
+            if self._generation() != version:
+                return None
+            # 8 recent rows independent of clock changes, plus <=12*2*8
+            # recent postings. id, not the wall clock, orders corrections.
+            ids = {
+                r[0]
+                for r in self.db.execute(
+                    "SELECT id FROM facts ORDER BY id DESC LIMIT 8"
+                )
+            }
+            for code in _tags(query):
+                for pin in (0, 1):
+                    ids.update(
+                        v[0]
+                        for v in self.db.execute(
+                            "SELECT id FROM postings WHERE tag=? AND pinned=? ORDER BY stamp DESC,id DESC LIMIT 8",
+                            (code, pin),
+                        )
+                    )
+            if not ids:
+                return []
+            marks = ",".join("?" * len(ids))
+            keys = {
+                r[0]: bytes(r[1])
+                for r in self.db.execute(
+                    f"SELECT facts.id,facts.slot FROM facts LEFT JOIN amendments USING(id) "
+                    f"WHERE facts.id IN ({marks}) AND active=1 AND amendments.id IS NULL ORDER BY facts.id DESC LIMIT 24",
+                    tuple(ids),
+                )
+            }
+            return [row | {"slot": keys[row["id"]]} for row in self._rows(list(keys))]
 
     def record(self, text, *, role="user", route="chat", at=None):
         if role != "user" or route != "chat":

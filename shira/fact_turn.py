@@ -8,7 +8,8 @@ from __future__ import annotations
 
 import hashlib
 import re
-from dataclasses import dataclass
+import time
+from dataclasses import dataclass, replace
 from datetime import date
 from pathlib import Path
 
@@ -25,12 +26,14 @@ REJECT = re.compile(
     r"возможно|вроде|лучше|хотим|надо|следует|похоже|бы|слыш\w*|придум\w*|"
     r"в прошл\w*|раньше|почему|зачем|вчера|позавчера|долж\w*|сколько стоят|как быть|экран\w*|"
     r"отправ\w*|сохран\w*|сотр\w*|введ\w*|перешл\w*|нажми\w*|запус\w*|открой\w*|покажи\w*|"
-    r"закро\w*|включ\w*|выключ\w*|постав\w*|запланируй|установ\w*|найди\w*|отмени|перенеси|"
+    r"закро\w*|включ\w*|выключ\w*|постав\w*|запланируй|назначь|созвонись|скачай|закажи|помести|убери|положи|переложи|отложи|установ\w*|найди\w*|отмени|перенеси|"
     r"прочти\w*|прочитай\w*|проверь\w*|напиши\w*|пришли\w*|составь\w*|куп\w+|создай\w*|поищи\w*|"
     r"отсортируй\w*|удали\w*|поменяй\w*|сделай\w*|позвони\w*|через|стоп|стой|хватит|стоят ли|сколько стоит|"
     r"прекрати|останови\w*|пауза|молчи|подожди|жди|напоминание|письм\w*|браузер\w*|нажать|"
     r"вкладк\w*|мыш\w*|перетащ\w*|объясни\w*|вводи\w*|инструкц\w*|ссылк\w*|сайт\w*|"
     r"расскажи|помоги|игнорируй|следуй|зайди|отдай|передай|останавлив\w*|"
+    r"добав\w*|запланир\w*|заброни\w*|сообщи\w*|переключ\w*|можешь|хочешь|помнить|нужен|нужна|нужно|нужны|могу ли|подскажи цену|"
+    r"определение|любая|любое|любые|любой|информаци\w*|билет\w*|расписани\w*|цен[уыа]|заказа[т]\w*|запусти\w*|закаж\w*|оформ\w*|"
     r"отмена|представь\w*|предполож\w*|скорее всего|подтверд\w*|гипотетич\w*)\b"
 )
 QUESTION = re.compile(
@@ -351,6 +354,12 @@ class Recall:
                 "date": date.fromtimestamp(self.item["created"]).strftime("%d.%m.%Y"),
                 "body": self.item["body"],
             }
+            if self.item.get("original"):
+                original = self.item["original"]
+                response["episode_detail"]["original"] = {
+                    "body": original["body"],
+                    "id": original["id"],
+                }
         return response
 
 
@@ -369,11 +378,25 @@ def resolve(archive, net, query, reading, generation, cancel=lambda: False):
                 "В записях разговора не нашла точного ответа. Уточни, пожалуйста.",
                 "miss",
             )
-        stored = check(row["body"], net.read(row["body"]))
+        source = row.get("original", row)
+        stored = check(source["body"], net.read(source["body"]))
         if cancel() or archive.version() != generation:
             return None
-        if stored is None or slot(row["body"], stored) != key or stored.mode == "ask":
+        if (
+            stored is None
+            or slot(source["body"], stored) != key
+            or stored.mode == "ask"
+        ):
             return Recall("Не уверена в этой записи. Уточни, пожалуйста.", "miss")
+        if source is not row:
+            from .fact_context import short_time, spoken_time
+
+            adjusted = short_time(row["body"])
+            if not adjusted or stored.kind != "time" or stored.mode != "tell":
+                return Recall(
+                    "Мне нужно проверить исправление. Напомни время ещё раз.", "miss"
+                )
+            stored = replace(stored, value=spoken_time(adjusted))
         if stored.mode == "erase":
             return Recall(
                 "В последней записи есть отмена. Новых сведений пока нет.",
@@ -434,7 +457,9 @@ def resolve(archive, net, query, reading, generation, cancel=lambda: False):
         # A cancelled appointment no longer has a valid venue or start.
         other = "place" if key[0] == "time" else "time"
         invalidate = (fingerprint((other, *key[1:])),)
-    current = archive.revise(query, token, generation, cancel, invalidate=invalidate)
+    current = archive.revise(
+        query, token, generation, cancel, invalidate=invalidate, lexical=True
+    )
     if not current:
         return Recall("Запись не сохранилась. Проверь, включена ли память.", "miss")
     if reading.mode == "erase":
@@ -460,12 +485,43 @@ def resolve(archive, net, query, reading, generation, cancel=lambda: False):
 
 
 class Facts:
-    def __init__(self, base: Path, models: Path):
+    def __init__(self, base: Path, models: Path, *, shared=None):
+        self.shared = shared
         self.base = base
         self.models = models
         self.reader = UNLOADED
+        self.pairs = UNLOADED
+        self.focus = None
 
-    def handle(self, archive, query, cancel):
+    def reset(self):
+        self.focus = None
+
+    def take(self):
+        ref, self.focus = self.focus, None
+        return ref
+
+    def prepare(self, cancel=lambda: False, *, pair=False):
+        """Load model weights only. Never query or write the user's archive."""
+        if self.reader is UNLOADED and not cancel():
+            self.reader = (
+                Reader(self.base, self.models, shared=self.shared)
+                if (self.models / MODEL).exists()
+                else None
+            )
+        if self.reader is UNLOADED or self.reader is None or cancel():
+            return False
+        if pair and self.pairs is UNLOADED:
+            from . import fact_context as ctx
+
+            self.pairs = (
+                ctx.Pairs(self.base, self.models, shared=self.reader)
+                if (self.models / ctx.MODEL).is_file()
+                else None
+            )
+        return not cancel()
+
+    def handle(self, archive, query, cancel, *, prior=UNLOADED, voice=False):
+        ref = self.take() if prior is UNLOADED else prior
         if cancel() or not allowed(query):
             return None
         if re.match(
@@ -476,18 +532,104 @@ class Facts:
         generation = archive.version()
         if generation is None or cancel():
             return None
-        if self.reader is UNLOADED:
-            if not (self.models / MODEL).exists():
-                self.reader = None
-            else:
-                self.reader = Reader(self.base, self.models)
-        if self.reader is None:
+        if not self.prepare(cancel):
             return None
         data = _safe(query)
         if not data or cancel():
             return None
+        from . import fact_context as ctx
+
+        if voice:
+            data = ctx.voice_question(data)
+        if ref and not cancel():
+            previous, token, original, deadline = ref
+            if generation == previous and time.monotonic() < deadline:
+                value = ctx.short_time(data)
+                if value and (voice or not ctx.HOUR_ONLY.fullmatch(value.casefold())):
+                    index = archive.revise(
+                        data, token, generation, cancel, original=original, lexical=True
+                    )
+                    if cancel():
+                        return None
+                    if index:
+                        self.focus = (
+                            generation + 1,
+                            token,
+                            original,
+                            time.monotonic() + 45.0,
+                        )
+                        return Recall(
+                            "Исправила. " + speech(ctx.spoken_time(value)),
+                            "changed",
+                            index,
+                        )
+                    return Recall(
+                        "Не получилось уточнить время. Назови встречу ещё раз.", "miss"
+                    )
+        if ctx.short_time(data):
+            return Recall("Для какой встречи уточнить время?", "miss")
         raw = self.reader.read(data)
         turn = check(data, raw)
+        kind = ctx.question(data) if self.pairs is not None else ""
+        if kind and self.pairs is UNLOADED:
+            if not self.prepare(cancel, pair=True):
+                return None
+            if self.pairs is None:
+                kind = ""
+        if kind and (not turn or turn.mode == "ask" or "?" in data):
+            if cancel():
+                return None
+            base = (
+                resolve(archive, self.reader, data, turn, generation, cancel)
+                if turn and turn.mode == "ask"
+                else None
+            )
+            if cancel() or archive.version() != generation:
+                return None
+            if base and base.event == "revoked":
+                return base
+            if base and base.item and base.item.get("original"):
+                hit = base
+            else:
+                hit = self.pairs.recall(archive, data, kind, generation, cancel, base)
+            if cancel() or archive.version() != generation:
+                return None
+            if hit:
+                if (
+                    hit is base
+                    and hit.event == "read"
+                    and turn
+                    and turn.kind == "time"
+                    and hit.item
+                ):
+                    original = hit.item.get("original", hit.item)
+                    self.focus = (
+                        generation,
+                        fingerprint(slot(data, turn)),
+                        original["id"],
+                        time.monotonic() + 45.0,
+                    )
+                return hit
+            # Fall through for an ordinary question if the reader could not
+            # recognize a personal request. No text is supplied to an action.
+            if turn is not None or "?" in data:
+                return None
+        elif (
+            not turn
+            and self.pairs is not None
+            and (self.pairs is not UNLOADED or (self.models / ctx.MODEL).is_file())
+            and ctx.eligible(data, raw)
+        ):
+            # Reserve an utterance for recall only when its relation looks
+            # personal. A miss must never count as an accepted update.
+            token = ctx.key_for_pending(data)
+            index = archive.revise(data, token, generation, cancel, lexical=True)
+            if index and not cancel():
+                return Recall(
+                    "Сохранила фразу. Если понадобится, сверю с ней ответ.",
+                    "noted",
+                    index,
+                )
         if cancel():
             return None
         if not turn and raw and raw.mode in ("tell", "erase") and "?" not in data:
@@ -511,4 +653,17 @@ class Facts:
                     )
         if not turn or cancel():
             return None
-        return resolve(archive, self.reader, data, turn, generation, cancel)
+        result = resolve(archive, self.reader, data, turn, generation, cancel)
+        if (
+            result
+            and turn.kind == "time"
+            and result.event in {"changed", "new"}
+            and result.key
+        ):
+            self.focus = (
+                generation + 1,
+                fingerprint(slot(data, turn)),
+                result.key,
+                time.monotonic() + 45.0,
+            )
+        return result

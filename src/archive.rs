@@ -134,6 +134,15 @@ pub(crate) fn show_evidence(ui: &mut Ui, result: &Value) {
     egui::CollapsingHeader::new(text(format!("Из разговора    №{id}  ·  {day}"), 12., MINT))
         .id_salt(("episode_detail", id, result["id"].as_u64()))
         .show(ui, |ui| {
+            let previous = &detail["original"];
+            if let (Some(from), Some(line)) = (
+                previous["id"].as_i64().filter(|n| *n > 0 && *n < id),
+                previous["body"].as_str().filter(|s| !s.is_empty() && s.chars().count() <= 200),
+            ) {
+                ui.label(text(format!("До поправки   №{from}"), 12., MUTE));
+                ui.add(Label::new(text(line, 14., MUTE)).wrap().selectable(true));
+                ui.label(text("Поправка", 12., MINT));
+            }
             ui.add(Label::new(text(body, 14., MUTE)).wrap().selectable(true));
         });
 }

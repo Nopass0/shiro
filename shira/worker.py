@@ -79,7 +79,7 @@ class Local:
         self.episodes = Episodes(folder, semantic=self.actions.router.semantic)
         from .fact_turn import Facts
 
-        self.facts = Facts(base, models)
+        self.facts = Facts(base, models, shared=self.actions.router.semantic)
         from .answer_bank import AnswerBank
 
         self.answers = AnswerBank(models, self.actions.router.semantic, self.memory)
@@ -419,6 +419,7 @@ class Local:
 
     def private_archive(self, obj):
         return (obj.get("personal_facts", obj.get("personal")) is True
+                and (not obj.get("episode_voice") or self.inputs == {"mic"})
                 and not obj.get("demo") and not obj.get("screen")
                 and "prior_clause" not in obj and self.watch is None and not self.watching)
 
@@ -428,6 +429,7 @@ class Local:
             raise ValueError("request length")
         self.search.reset()
         self.boards.reset()
+        previous = self.facts.take() if getattr(self, "facts", None) is not None else None
         request = read_aloud(q)
         if request is not None:
             self.actions.cancel()
@@ -492,7 +494,7 @@ class Local:
             if taught is not None:
                 self.actions.cancel()
                 return answer("")
-            fact = self.facts.handle(self.episodes, q, cancel)
+            fact = self.facts.handle(self.episodes, q, cancel, prior=previous, voice=obj.get("episode_voice") is True)
             if fact is not None:
                 self.actions.cancel()
                 self.history.clear()
@@ -526,6 +528,10 @@ class Local:
     def command(self, obj, cancel=lambda: False):
         start = time.perf_counter()
         op = obj["cmd"]
+        if (op in {"cancel","clear","archive","archive_pin","archive_clear","archive_forget","inputs","advance","comment","demo","learn","practice","arc","people","camera"}
+                or op=="ask" and "prior_clause" in obj):
+            if getattr(self, "facts", None) is not None:
+                self.facts.reset()
         if op == "practice":
             result = obj.get("result")
             if result not in {"running", "paused", "success", "failure"}:
@@ -998,6 +1004,13 @@ def run(base, models, gguf, folder, stdin, stdout):
         while not shutdown.is_set():
             if prepare.is_set() and jobs.empty():
                 prepare.clear()
+                # Warm optional weights on the planner thread, never inside
+                # the audio callback or the input reader. A queued job wins.
+                if app.inputs == {"mic"} and app.episodes.enabled:
+                    app.facts.prepare(
+                        lambda: shutdown.is_set() or app.inputs != {"mic"} or not jobs.empty(),
+                        pair=True,
+                    )
                 app.prepare_dialogue(
                     lambda: shutdown.is_set() or "mic" not in app.inputs or not jobs.empty()
                 )

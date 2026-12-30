@@ -554,7 +554,8 @@ impl App {
         let personal_facts = self.page == Page::Chat
             && !demo
             && self.state.target.is_none()
-            && (matches!(source, voxel::RaceInput::Typed) || self.state.episode_mic);
+            && (matches!(source, voxel::RaceInput::Typed)
+                || (self.state.episode_mic && self.state.mic && !self.state.system));
         let mut msg = json!({"cmd":"ask","text":q,"personal":personal,"personal_facts":personal_facts,"demo":demo,"provider":if self.state.gmail{"gmail"}else{"outlook"}});
         if self.page == Page::Chat
             && matches!(source, voxel::RaceInput::Speech(None))
@@ -563,6 +564,9 @@ impl App {
             && self.state.target.is_none()
             && !self.state.reader.active()
         {
+            if personal_facts {
+                msg["episode_voice"] = json!(true);
+            }
             if let Some(key) = help.filter(|key| {
                 (2..=24).contains(&key.len()) && key.bytes().all(|v| v.is_ascii_lowercase())
             }) {
@@ -1060,7 +1064,20 @@ impl App {
                     }
                     if self.state.busy || self.state.emitting || self.sound.queued() > 0 {
                         let race = self.isolated_run();
-                        if self.state.reader.choosing() && !self.state.busy && !self.state.pending {
+                        if self.page == Page::Chat
+                            && self.state.episode_mic
+                            && self.state.target.is_none()
+                            && self.state.result["source"] == "episode"
+                            && self.state.result["status"] == "done"
+                            && !self.state.busy
+                            && !self.state.pending
+                            && race == 0
+                        {
+                            // The reply is already committed. Let a new spoken turn
+                            // silence it before interpreting a possible correction.
+                            // F9 and an explicit stop still cancel all context.
+                            self.silence();
+                        } else if self.state.reader.choosing() && !self.state.busy && !self.state.pending {
                             // Barge-in silences this prompt only. Preserve this
                             // file's ordinal choices for the final transcript.
                             self.silence();

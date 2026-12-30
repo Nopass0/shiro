@@ -157,19 +157,39 @@ def rank(text, windows, logits):
 
 
 class Reader:
-    def __init__(self, base, models, *, filename=MODEL):
+    def __init__(self, base, models, *, filename=MODEL, short_context=None):
         from .ocr import session
 
         base = Path(base)
-        self.tok = tokenizer(base / "ru_tokens.json")
-        self.table = np.load(base / "ru_table.npy", mmap_mode="r", allow_pickle=False)
-        self.scale = np.load(base / "ru_scale.npy", mmap_mode="r", allow_pickle=False)
+        self.short = short_context is not None
+        if self.short:
+            self.tok, self.table, self.scale = (
+                short_context.tok,
+                short_context.table,
+                short_context.scale,
+            )
+            # This branch is reserved for a pair of short utterances. The
+            # normal document reader still uses all its overlapping windows.
+            if self.tok.padding or (
+                self.tok.truncation and self.tok.truncation["max_length"] <= 54
+            ):
+                raise ValueError("unsafe tokenizer for short pairs")
+        else:
+            self.tok = tokenizer(base / "ru_tokens.json")
+            self.table = np.load(
+                base / "ru_table.npy", mmap_mode="r", allow_pickle=False
+            )
+            self.scale = np.load(
+                base / "ru_scale.npy", mmap_mode="r", allow_pickle=False
+            )
         self.model = session(Path(models) / filename, 1)
 
     def predict(self, query, text, cancel=lambda: False):
         if len(text) > 1536 or len(query) > 320 or cancel():
             return None
         rows = windows(self.tok, query, text)
+        if self.short and (len(rows) != 1 or len(rows[0].offsets) > 54):
+            return None
         if not rows:
             return None
         output = []

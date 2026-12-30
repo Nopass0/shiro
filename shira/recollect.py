@@ -86,13 +86,30 @@ def decode(encoded, line, y):
 
 
 class Reader:
-    def __init__(self, base: Path, models: Path):
+    def __init__(self, base: Path, models: Path, *, shared=None):
         from .ocr import session
         from .span_reader import tokenizer
 
-        self.tok = tokenizer(base / "ru_tokens.json")
-        self.table = np.load(base / "ru_table.npy", allow_pickle=False, mmap_mode="r")
-        self.scale = np.load(base / "ru_scale.npy", allow_pickle=False, mmap_mode="r")
+        if (
+            shared is not None
+            and (
+                not shared.tok.truncation
+                or shared.tok.truncation["max_length"] > MAX_TOKENS
+            )
+            and not shared.tok.padding
+        ):
+            # The router drops input beyond 96. Our check requires <=54, so
+            # a truncated utterance cannot turn into a valid span. Never
+            # change the other consumer's padding/truncation configuration.
+            self.tok, self.table, self.scale = shared.tok, shared.table, shared.scale
+        else:
+            self.tok = tokenizer(base / "ru_tokens.json")
+            self.table = np.load(
+                base / "ru_table.npy", allow_pickle=False, mmap_mode="r"
+            )
+            self.scale = np.load(
+                base / "ru_scale.npy", allow_pickle=False, mmap_mode="r"
+            )
         self.net = session(models / MODEL, 1)
 
     def read(self, line):

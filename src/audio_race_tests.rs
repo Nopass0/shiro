@@ -371,15 +371,19 @@ fn conversation_live() {
             | "movehelp"
             | "folderhelp"
     );
-    assert!(guide || matches!(case.as_str(), "caption" | "interrupt"));
+    let facts = matches!(case.as_str(), "recalltime" | "recallmove" | "recallpet");
+    assert!(guide || facts || matches!(case.as_str(), "caption" | "interrupt"));
     let dest = std::env::var_os("SHIRO_CHAT_OUTPUT")
         .map(PathBuf::from)
         .unwrap_or_else(|| Path::new("runs/race-audio").join(&case));
     fs::create_dir_all(&dest).unwrap();
-    let mut near = microphone(Path::new("runs/race-audio"), &case);
-    let followup = if case == "interrupt" {
+    let mic = std::env::var_os("SHIRO_CHAT_MIC")
+        .map(PathBuf::from)
+        .unwrap_or_else(|| PathBuf::from("runs/race-audio"));
+    let mut near = microphone(&mic, &case);
+    let followup = if case == "interrupt" || facts {
         let metadata: Value =
-            serde_json::from_slice(&fs::read("runs/race-audio/interrupt.json").unwrap()).unwrap();
+            serde_json::from_slice(&fs::read(mic.join(format!("{case}.json"))).unwrap()).unwrap();
         let time = metadata["items"][1]["t_ms"].as_u64().unwrap() as usize;
         assert!((5200..=11000).contains(&time) && time * 16 < near.len());
         let samples = near.split_off(time * 16);
@@ -407,6 +411,14 @@ fn conversation_live() {
     setup(&engine, &sound, 1);
     let ready = wait_for(&worker, "ready");
     let cold = ms(t_init.elapsed());
+    if facts {
+        // Do not send any user utterance, hint or transcript to either worker.
+        assert_eq!(ready["persistent"], false);
+        assert!(worker.send(json!({"cmd":"archive","enabled":true,"id":0})));
+        let accepted = wait_for(&worker, "answer");
+        assert_eq!(accepted["status"], "done");
+        app.state.episode_mic = true;
+    }
     app.root = root;
     app.state.mood = ready["mood"].clone();
     app.state.generation = 1;
@@ -460,7 +472,9 @@ fn conversation_live() {
             answered = st.lines.len() - users;
             results.push(json!({"ms":t,"stats":st.result["stats"],"route":st.result["route"],
                 "status":st.result["status"],"source":st.result["source"],"evidence":st.result["evidence"],
-                "voice_text":st.result["voice_text"]}));
+                "voice_text":st.result["voice_text"],"op":st.result["episode_op"],"from":st.result["episode_id"],
+                "detail":st.result["episode_detail"],"text":st.result["text"],"model_ms":st.result["ms"],
+                "style":st.mood["style"],"rate":st.mood["rate"],"expression":st.mood["expression"]}));
         }
         assert_ne!(st.result["status"], "confirm");
         if t >= next {
@@ -506,6 +520,32 @@ fn conversation_live() {
         ) {
             assert!(results[0]["voice_text"].is_string());
         }
+    }
+    if facts {
+        assert_eq!(requests, 3);
+        assert_eq!(results.len(), 3);
+        for entry in &results {
+            assert_eq!(entry["source"], "episode");
+            assert_eq!(entry["status"], "done");
+            assert_eq!(entry["route"], "chat");
+        }
+        assert_eq!(results[2]["op"], "read");
+        let (id, word) = match case.as_str() {
+            "recalltime" => (2, "восемь"),
+            "recallmove" => (2, "шесть"),
+            _ => (1, "барсик"),
+        };
+        assert_eq!(results[2]["from"], id);
+        assert!(results[2]["text"]
+            .as_str()
+            .unwrap()
+            .to_lowercase()
+            .contains(word));
+        assert!(callbacks["held"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .any(|v| v[1] == true));
     }
     assert!(requests >= if case == "interrupt" { 2 } else { 1 });
     assert!(answered >= 1);

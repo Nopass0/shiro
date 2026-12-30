@@ -28,6 +28,9 @@ CASES = [
     "inboxhelp",
     "caption",
     "interrupt",
+    "recalltime",
+    "recallmove",
+    "recallpet",
 ]
 
 
