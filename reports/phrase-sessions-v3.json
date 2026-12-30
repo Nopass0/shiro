@@ -1,0 +1,20 @@
+{
+  "phrase_context.npz": {
+    "start_n": 20,
+    "start_correct": 20,
+    "edit_n": 43,
+    "edit_correct": 43,
+    "other_n": 30,
+    "other_correct": 30,
+    "block_n": 10,
+    "block_correct": 10,
+    "chains": 20,
+    "chains_n": 20,
+    "all_cases": 103,
+    "p50_p95_ms": [
+      0.286,
+      2.854
+    ],
+    "errors": []
+  }
+}

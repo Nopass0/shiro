@@ -24,12 +24,20 @@ def batch_vectors(encoder, items):
     return out
 
 
-def data(r, encoder):
+def data(r, encoder, boost=False):
     tr, va = synth()
     raw, sources = real_negative(Path("data/raw"))
     for q in raw[:3600]:
         if q not in va and q not in tr:
             tr[q] = 0
+    if boost:
+        from bench.phrase_boost import augment
+
+        extra = augment()
+        # Do not place exact development prompts into train.
+        for s, t in extra.items():
+            if s and s not in va and s not in tr:
+                tr[s] = t
     prompts = list(tr) + list(va)
     owners = np.array([*tr.values(), *va.values()], dtype=np.int64)
     key = hashlib.sha256("\n".join(prompts).encode()).hexdigest()[:16]
@@ -44,12 +52,13 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("folder", type=Path)
     p.add_argument("--seed", type=int, default=1228)
+    p.add_argument("--boost", action="store_true")
     a = p.parse_args()
     a.folder.mkdir(exist_ok=True, parents=True)
     torch.manual_seed(a.seed)
     torch.set_num_threads(1)
     enc = Meaning(Path(".local/models"))
-    x, y, n = data(a.folder, enc)
+    x, y, n = data(a.folder, enc, a.boost)
     x, y = torch.from_numpy(x).float(), torch.from_numpy(y)
     mu = x[:n].mean(0)
     x = F.normalize(x - mu, dim=1)
@@ -59,7 +68,7 @@ def main():
     from shira.optim import ShiraStep
 
     opt = ShiraStep(model.parameters(), lr=0.009)
-    report = {"train": n, "val": len(x) - n, "eval": []}
+    report = {"boost": a.boost, "train": n, "val": len(x) - n, "eval": []}
     best = -9999
     for i in range(1, 1501):
         k = torch.randint(0, n, (160,))

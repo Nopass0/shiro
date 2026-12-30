@@ -257,3 +257,21 @@ def test_drafts_cannot_reach_the_desktop(encoder, tmp_path):
         assert not app.message_turn and not out[-1].get("is_draft")
     finally:
         app.close()
+
+
+def test_edit_must_apply_words_and_amount_together():
+    q = plain(
+        "Я застрял в пробке, чуть дольше, сделай лучше на тридцать пять и добавь извинение"
+    )
+    assert edit(q, LATE) == replace(LATE, delay=35, sorry=True)
+    q = plain("Сделай в одну строчку покороче")
+    assert edit(q, MEETING) == replace(MEETING, brief=True, hello=False)
+    q = plain("В одну строку и в половине первого дня")
+    assert edit(q, MEETING) == replace(MEETING, brief=True, hello=False, clock=750)
+
+
+def test_part_of_day_and_delay_change():
+    q = plain("Я ошибся на час, там пятнадцать сорок пять")
+    assert edit(q, MEETING) == replace(MEETING, clock=945)
+    q = plain("В пятницу не могу, давай на четверг")
+    assert edit(q, MEETING) == replace(MEETING, day=7)
