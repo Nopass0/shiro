@@ -61,6 +61,7 @@ def test_correct_mime_with_unrelated_docx_is_refused(tmp_path):
 @pytest.mark.parametrize("seed", [4014860, 28819286, 73165833, 98412071])
 def test_two_tab_external_workbook_does_not_put_decoy_into_summary(tmp_path, seed):
     from bench.office_outbox import BOOK_IN, branch_data, digest
+    from bench.office_outbox_check import workload
     from integrations.office.totals import inspect
 
     pytest.importorskip("openpyxl")
@@ -69,6 +70,9 @@ def test_two_tab_external_workbook_does_not_put_decoy_into_summary(tmp_path, see
     raw = (root / GROUP / BOOK_IN).read_bytes()
     assert digest(raw) == (root / "source.sha256").read_text()
     rows = branch_data(seed)
+    assert workload(raw, rows) == rows
+    with pytest.raises(ValueError, match="Данные листа"):
+        workload(raw, branch_data(seed, 1))
     ids, expected, _ = totals(rows)
     data = base64.b64encode(raw).decode()
     request = {

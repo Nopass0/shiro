@@ -1,0 +1,289 @@
+{
+  "run": 52780409344,
+  "job": 163367576223,
+  "sha": "0404bc0606e38dab32c2495d87546caf328bfde5",
+  "scope": "Windows Server 2025. Два новых синтетических входа, выбор листа, текст и подтверждения от теста. Проверка вложений в Linux после прогона. Отправки нет.",
+  "cases": [
+    {
+      "artifact": 18252542902,
+      "name": "office-workbook",
+      "windows": {
+        "seed": 145490405,
+        "direct": "xlsx",
+        "files": {
+          "selected": [
+            2,
+            3
+          ],
+          "rows": 12,
+          "totals": [
+            [
+              "Топливо, ₽",
+              "618,57",
+              "618,25",
+              "−0,32"
+            ],
+            [
+              "Ремонт, ₽",
+              "971,61",
+              "972,12",
+              "0,51"
+            ]
+          ],
+          "source": "f0faa735b9e3b68b16e9e716bf2baac5c1cb0a4a86b47bebb3825f94d458359d",
+          "workbook": "76ca2a5c22f3b467e333c74c0a40de38743be51584911e1a0d0b06de22482846",
+          "summary": "7574255c1d709277afe139777fbc7d1239ca56f47aa75c6d9848bb041e579181",
+          "document": "94a088ac917c9f641eea7cd4103a82bb7b5c2754287b72ed76fd40d23cb862f6",
+          "message": "b34f1d5721ea0214a4d8f5e67a3533aea4f6cef7c7d962855ea15dc04f0a365a",
+          "recipients": 0
+        },
+        "ms": 20490,
+        "transport": "Win32 PrintWindow + WM_PRINTCLIENT",
+        "frames": 28,
+        "clicks": 21,
+        "ocr": 2,
+        "browser": [
+          {
+            "different": 0,
+            "matched": 6,
+            "takes": 1,
+            "unclear": 0
+          },
+          {
+            "version": "Edg/159.0.4402.55"
+          }
+        ],
+        "reopened": true,
+        "tamper_blocked": true
+      },
+      "elapsed_ms": {
+        "choose_or_parse": 1267,
+        "save_xlsx": 412,
+        "save_docx": 439,
+        "verify_in_edge": 6500,
+        "open_edge": 3678,
+        "save_eml": 152,
+        "verify_eml": 536,
+        "reopen": 469,
+        "refuse": 449
+      },
+      "marks": [
+        [
+          9,
+          12
+        ],
+        [
+          20,
+          21
+        ],
+        [
+          24,
+          25
+        ],
+        [
+          26,
+          27
+        ],
+        [
+          29,
+          30
+        ],
+        [
+          38,
+          39
+        ],
+        [
+          40,
+          41
+        ],
+        [
+          51,
+          52
+        ],
+        [
+          53,
+          54
+        ]
+      ],
+      "linux": {
+        "input": "b34f1d5721ea0214a4d8f5e67a3533aea4f6cef7c7d962855ea15dc04f0a365a",
+        "versions": {
+          "python-docx": "1.2.0",
+          "openpyxl": "3.1.5",
+          "pypdfium2": "5.13.0"
+        },
+        "office": {
+          "ProductName": "LibreOfficeDev",
+          "ProductVersion": "26.8",
+          "ProductExtension": ".0.0.alpha0",
+          "BuildId": "2c87e51eeaa2b413ff4ae097b2705eea1995d8e5"
+        },
+        "n": 12,
+        "values": [
+          [
+            "Топливо, ₽",
+            "618,57",
+            "618,25",
+            "−0,32"
+          ],
+          [
+            "Ремонт, ₽",
+            "971,61",
+            "972,12",
+            "0,51"
+          ]
+        ],
+        "summary": "7574255c1d709277afe139777fbc7d1239ca56f47aa75c6d9848bb041e579181",
+        "report": "94a088ac917c9f641eea7cd4103a82bb7b5c2754287b72ed76fd40d23cb862f6",
+        "calc_frame": "bad492a1fb6e31828d05bab3ab77399dfb41ea5a7b89a16d253eeb101d69b337",
+        "writer_frame": "e0e760046f51256e085aeaecad7f300a61d13ade5a2b1381f10f797e166c5879",
+        "csv_matches": {
+          "writer_text": 6,
+          "openpyxl": 6,
+          "docx": 6,
+          "calc_saved": 6
+        }
+      }
+    },
+    {
+      "artifact": 18252532939,
+      "name": "office-outbox",
+      "windows": {
+        "seed": 77312554,
+        "files": {
+          "selected": [
+            1,
+            2
+          ],
+          "rows": 16,
+          "totals": [
+            [
+              "Аренда, ₽",
+              "867,31",
+              "867,82",
+              "0,51"
+            ],
+            [
+              "Услуги, ₽",
+              "654,44",
+              "654,12",
+              "−0,32"
+            ]
+          ],
+          "source": "8a87c635b5db2e1f2c25f10bc064e881e9b0a0e9253a381cc5252d082c75909d",
+          "workbook": "59f9f99a316afd08c5bbcb44d7d5e9f7a4964a0869cd858b1b4ff7f02fd706a3",
+          "summary": "442b0277f02bd1a9776deb74866bb9619b26610ca4601d10cabf7180ab2017ba",
+          "document": "ffb789f8b991b832b6f5951edd721aacfb10208a4bc7a84c10fcdf060704bc60",
+          "message": "759b35ed7918ac2c431b35dc7ffb4216120984efde995cfc3b000c0bac3631e1",
+          "recipients": 0
+        },
+        "ms": 25162,
+        "transport": "Win32 PrintWindow + WM_PRINTCLIENT",
+        "frames": 26,
+        "clicks": 19,
+        "ocr": 2,
+        "browser": [
+          {
+            "different": 0,
+            "matched": 6,
+            "takes": 1,
+            "unclear": 0
+          },
+          {
+            "version": "Edg/159.0.4402.55"
+          }
+        ],
+        "reopened": true,
+        "tamper_blocked": true
+      },
+      "elapsed_ms": {
+        "choose_or_parse": 1974,
+        "save_xlsx": 530,
+        "save_docx": 534,
+        "verify_in_edge": 7543,
+        "open_edge": 7218,
+        "save_eml": 157,
+        "verify_eml": 411,
+        "reopen": 420,
+        "refuse": 395
+      },
+      "marks": [
+        [
+          11,
+          14
+        ],
+        [
+          16,
+          17
+        ],
+        [
+          20,
+          21
+        ],
+        [
+          22,
+          23
+        ],
+        [
+          25,
+          26
+        ],
+        [
+          34,
+          35
+        ],
+        [
+          36,
+          37
+        ],
+        [
+          47,
+          48
+        ],
+        [
+          49,
+          50
+        ]
+      ],
+      "linux": {
+        "input": "759b35ed7918ac2c431b35dc7ffb4216120984efde995cfc3b000c0bac3631e1",
+        "versions": {
+          "python-docx": "1.2.0",
+          "openpyxl": "3.1.5",
+          "pypdfium2": "5.13.0"
+        },
+        "office": {
+          "ProductName": "LibreOfficeDev",
+          "ProductVersion": "26.8",
+          "ProductExtension": ".0.0.alpha0",
+          "BuildId": "2c87e51eeaa2b413ff4ae097b2705eea1995d8e5"
+        },
+        "n": 16,
+        "values": [
+          [
+            "Аренда, ₽",
+            "867,31",
+            "867,82",
+            "0,51"
+          ],
+          [
+            "Услуги, ₽",
+            "654,44",
+            "654,12",
+            "−0,32"
+          ]
+        ],
+        "summary": "442b0277f02bd1a9776deb74866bb9619b26610ca4601d10cabf7180ab2017ba",
+        "report": "ffb789f8b991b832b6f5951edd721aacfb10208a4bc7a84c10fcdf060704bc60",
+        "calc_frame": "9d5f90bf8fc344637e907bdc22b8b9c0186588e8e8b23e2eb03eef327d80b53b",
+        "writer_frame": "f9aaa1b7a49466ab76659e681b4a3bf9bbdbe4174a590e2d40f6e10c169a709f",
+        "csv_matches": {
+          "writer_text": 6,
+          "openpyxl": 6,
+          "docx": 6,
+          "calc_saved": 6
+        }
+      }
+    }
+  ]
+}

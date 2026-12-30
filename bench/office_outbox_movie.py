@@ -6,12 +6,13 @@ import argparse
 import json
 from functools import lru_cache
 from pathlib import Path
+from typing import ClassVar
 from zipfile import ZIP_DEFLATED, ZipFile
 
 from PIL import Image, ImageDraw
 
 from .office_clarify_movie import line_block
-from .office_outbox import DRAFT, FILE, GROUP, RESULT, digest, read, require
+from .office_outbox import BOOK_IN, DRAFT, FILE, GROUP, RESULT, digest, read, require
 from .office_outbox_check import attachments, printable
 from .office_request_movie import FPS, H, W, font, save_video, sec, wav, write
 from .office_request_voice import commentary
@@ -110,7 +111,6 @@ SCENES = [
     ),
 ]
 
-COUNTS = tuple(round(s[4] * FPS) for s in SCENES)
 # Номера кадров и поля вырезки сверяются с исходной серией.
 FULL = (200, 63, 892, 809)
 TOP = (200, 63, 892, 562)
@@ -168,7 +168,7 @@ def delta(d, x, y, color, main, note):
     write(d, x + 22, y + 88, note, 22, PALE, False)
 
 
-def pair(view, external):
+def pair(view, external, rows):
     d = ImageDraw.Draw(view)
     write(d, 42, 110, SCENES[5][0], 43)
     write(
@@ -191,8 +191,17 @@ def pair(view, external):
     place(view, left, (108, 114, 1090, 490), 49, 302, 720, 303)
     place(view, right, (0, 0, 927, 154), 827, 302, 716, 143)
     place(view, right, (606, 0, 897, 125), 835, 439, 690, 156)
-    delta(d, 55, 639, MINT, "+0,51 ₽ · аренда", "Было 875,84 ₽    /    Стало 876,35 ₽")
-    delta(d, 832, 639, SAND, "–0,32 ₽ · услуги", "Было 691,26 ₽    /    Стало 690,94 ₽")
+    for x, (name, before, after, diff) in zip((55, 832), rows, strict=True):
+        negative = diff.startswith("−")
+        value = diff.replace("−", "–") if negative else "+" + diff
+        delta(
+            d,
+            x,
+            639,
+            SAND if negative else MINT,
+            f"{value} ₽ · {name.removesuffix(', ₽').lower()}",
+            f"Было {before} ₽    /    Стало {after} ₽",
+        )
 
 
 def timeline(view, index, frac, ms):
@@ -225,19 +234,28 @@ def timeline(view, index, frac, ms):
 
 
 class Playback:
+    seed, rows, clicks, browser = SEED, 9, 19, 26
+    transport = "Win32 WM_PRINTCLIENT"
+    scenes, cues = SCENES, CUES
+    delays = (18324, 4283, 2989)
+    totals: ClassVar = [
+        ["Аренда, ₽", "875,84", "876,35", "0,51"],
+        ["Услуги, ₽", "691,26", "690,94", "−0,32"],
+    ]
+
     def __init__(self, folder, external):
         self.folder = folder
         self.external = external
         _, (want, n), self.checked = attachments(folder)
         require(
-            self.checked["seed"] == SEED
-            and self.checked["transport"] == "Win32 WM_PRINTCLIENT",
+            self.checked["seed"] == self.seed
+            and self.checked["transport"] == self.transport,
             "Ожидалась контрольная серия Windows",
         )
         self.events = json.loads(read(folder / "route.json"))["events"]
         saved = json.loads(read(external / "external.json"))
         require(
-            saved["n"] == n == 9
+            saved["n"] == n == self.rows
             and saved["values"] == [[a, *map(printable, nums)] for a, *nums in want]
             and self.checked["files"]["message"] == saved["input"],
             "Внешняя проверка из другой серии",
@@ -261,36 +279,30 @@ class Playback:
             elif event["kind"] == "driver":
                 self.marks[last] = event["detail"]
         require(
-            len(self.marks) == 19
-            and self.marks.keys() <= {cue[1] for scene in CUES for cue in scene},
+            len(self.marks) == self.clicks
+            and self.marks.keys() <= {cue[1] for scene in self.cues for cue in scene},
             "Пропущен щелчок",
         )
         require(
             (
                 self.checked["ms"],
-                self.events[23]["ms"] - self.events[22]["ms"],
-                self.events[26]["ms"] - self.events[25]["ms"],
+                self.events[self.browser - 3]["ms"]
+                - self.events[self.browser - 4]["ms"],
+                self.events[self.browser]["ms"] - self.events[self.browser - 1]["ms"],
             )
-            == (18324, 4283, 2989),
+            == self.delays,
             "Неверные времена",
         )
-        require(
-            self.checked["files"]["totals"]
-            == [
-                ["Аренда, ₽", "875,84", "876,35", "0,51"],
-                ["Услуги, ₽", "691,26", "690,94", "−0,32"],
-            ],
-            "Иные значения",
-        )
+        require(self.checked["files"]["totals"] == self.totals, "Иные значения")
 
     def render(self, i, frac):
         view = Image.new("RGB", (W, H), BASE)
         d = ImageDraw.Draw(view)
         if i == 5:
-            pair(view, self.external)
+            pair(view, self.external, self.totals)
             timeline(view, i, frac, None)
             return view
-        title, explain, number, footnote, *_ = SCENES[i]
+        title, explain, number, footnote, *_ = self.scenes[i]
         ink = SAND if i == 8 else MINT
         width = 450
         horizontal(d, 42, 133, title, 35, PALE)
@@ -299,13 +311,13 @@ class Playback:
         horizontal(d, 42, 501, number, 30, ink)
         y = line_block(d, 42, 564, footnote, 42 + width, 22, SOFT)
         require(y < 801, "Заметка не уместилась")
-        cues = CUES[i]
+        cues = self.cues[i]
         j = max(q for q, (start, _, _) in enumerate(cues) if start <= frac)
         start, idx, crop = cues[j]
         end = cues[j + 1][0] if j + 1 < len(cues) else 1.0
         d.rounded_rectangle((520, 97, 1564, 783), 24, fill=PANEL)
         if idx == -1:
-            ms = self.events[26]["ms"]
+            ms = self.events[self.browser]["ms"]
             place(
                 view,
                 self.folder / "browser.png",
@@ -355,10 +367,6 @@ def narration(path, base):
         )
 
 
-def soundtrack(voice, target):
-    wav(voice, target, UTTERANCES, SCENES, COUNTS)
-
-
 def pictures(play, out):
     for i, tag, at in [
         (1, "select", 0.68),
@@ -399,7 +407,8 @@ def archive(play, voice, out):
         z.writestr(
             "До отправки/Сверка.xlsx", read(folder / GROUP / RESULT / "Сверка.xlsx")
         )
-        z.writestr("До отправки/" + FILE, read(folder / GROUP / FILE))
+        source = BOOK_IN if play.checked.get("direct") == "xlsx" else FILE
+        z.writestr("До отправки/" + source, read(folder / GROUP / source))
         z.writestr("До отправки/Запрос.txt", "Итоги ₽ наибольшие 2".encode("utf-8-sig"))
         files = [e["detail"]["file"] for e in play.events if e["kind"] == "frame"]
         for f in [*files, "browser.png", "route.json", "verified.json"]:
@@ -409,7 +418,7 @@ def archive(play, voice, out):
         z.writestr("Закадровый голос.json", read(voice / "manifest.json"))
 
 
-def main():
+def main(episode=Playback, lines=UTTERANCES, narrator=narration):
     c = argparse.ArgumentParser(description=__doc__)
     c.add_argument("folder", type=Path)
     c.add_argument("--external", type=Path, required=True)
@@ -417,14 +426,20 @@ def main():
     c.add_argument("--base", type=Path, help="Локальные модели для нового комментария")
     c.add_argument("--out", type=Path, required=True)
     a = c.parse_args()
-    play = Playback(a.folder, a.external)
+    play = episode(a.folder, a.external)
     if a.base:
-        narration(a.voice, a.base)
+        narrator(a.voice, a.base)
     a.out.parent.mkdir(exist_ok=True, parents=True)
     pictures(play, a.out)
     archive(play, a.voice, a.out)
+    sizes = tuple(round(s[4] * FPS) for s in play.scenes)
     save_video(
-        play, a.voice, a.out, audio=soundtrack, sizes=COUNTS, render=Playback.render
+        play,
+        a.voice,
+        a.out,
+        audio=lambda voice, target: wav(voice, target, lines, play.scenes, sizes),
+        sizes=sizes,
+        render=episode.render,
     )
 
 

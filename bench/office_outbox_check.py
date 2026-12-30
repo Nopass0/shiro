@@ -17,6 +17,7 @@ from email import policy
 from email.parser import BytesParser
 from importlib.metadata import version
 from pathlib import Path
+from zipfile import ZipFile
 
 from .office_outbox import (
     BOOK_IN,
@@ -55,6 +56,54 @@ def printable(v):
     return f"{Decimal(v) / 100:.2f}".replace(".", ",").replace("-", "−")
 
 
+def workload(data: bytes, reference: bytes) -> bytes:
+    """Снова прочитать обе вкладки учебной книги независимо от клиента."""
+    from openpyxl import load_workbook
+
+    require(0 < len(data) <= 65536, "Неверный размер учебной книги")
+    with ZipFile(io.BytesIO(data)) as archive:
+        entries = archive.infolist()
+        require(
+            len(set(archive.namelist())) == len(entries) == 10
+            and sum(f.file_size for f in entries) < 131072,
+            "Неожиданный состав учебной книги",
+        )
+    book = load_workbook(io.BytesIO(data), read_only=False, keep_links=False)
+    try:
+        require(book.sheetnames == ["Справочно", "Расходы"], "Иные листы")
+        target = book["Расходы"]
+        require(
+            target.freeze_panes == "B2"
+            and target.auto_filter.ref == target.dimensions
+            and target.max_column == 4
+            and 11 <= target.max_row <= 20
+            and book["Справочно"].dimensions == "A1:D3",
+            "Иной формат книги",
+        )
+        header, *rows = target.values
+        require(
+            list(book["Справочно"].values)
+            == [header, ("Образец В-921", 350, 650, 950), ("Итого", 350, 650, 950)],
+            "Иной справочный лист",
+        )
+        lines = io.StringIO()
+        out = csv.writer(lines, delimiter=";")
+        out.writerow(header)
+        for label, *numbers in rows:
+            values = []
+            for value in numbers:
+                require(type(value) in (float, int), "Ожидалось число")
+                cents = Decimal(str(value)) * 100
+                require(cents == int(cents), "Доли копейки")
+                values.append(printable(int(cents)).replace("−", "-"))
+            out.writerow([label, *values])
+        raw = lines.getvalue().encode("utf8")
+        require(raw == reference, "Данные листа не соответствуют испытанию")
+        return raw
+    finally:
+        book.close()
+
+
 def attachments(folder):
     saved = json.loads(read(folder / "verified.json"))
     checked = verify(folder, True, saved.get("direct"))
@@ -65,7 +114,7 @@ def attachments(folder):
             digest(read(directory / BOOK_IN)) == checked["files"]["source"],
             "Иная книга",
         )
-        raw = branch_data(checked["seed"])
+        raw = workload(read(directory / BOOK_IN), branch_data(checked["seed"]))
     else:
         raw = read(directory / FILE)
         require(raw == data(checked["seed"]), "Пример не воспроизводится")
