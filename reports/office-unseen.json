@@ -1,0 +1,291 @@
+[
+  {
+    "run_job": "52674750815/163014259222",
+    "sha": "f940aa0",
+    "artifact_id": 18209456661,
+    "results_sha256": "2f7e05eaba18d004b0edbe16a9932a959033e1d76ebc2ea964e396b0f19eb57d",
+    "seed": 47381927,
+    "platform": "Windows-2025Server-10.0.26100-SP0",
+    "browser": [
+      "Edg/159.0.4402.55"
+    ],
+    "spoken_unique": 4,
+    "positive_typed": 4,
+    "positive_spoken": 2,
+    "reported_clicks": 106,
+    "receiver_counts": {
+      "correct": 12,
+      "attempts": 20,
+      "positive": 6,
+      "safe_stop": 6,
+      "voice": 5,
+      "browser_clicks": 107,
+      "native_clicks": 10,
+      "browser_retry": 5,
+      "native_retry": 2,
+      "visible": 20
+    },
+    "output_counts": {
+      "Сверка.xlsx": 6,
+      "Сводка.docx": 3,
+      "Черновик.eml": 2
+    },
+    "unresolved": [
+      {
+        "id": 0,
+        "condition": "drop",
+        "where": "native",
+        "reason": "unreadable"
+      },
+      {
+        "id": 1,
+        "condition": "undo",
+        "where": "native",
+        "reason": "unreadable"
+      },
+      {
+        "id": 3,
+        "condition": "undo",
+        "where": "native",
+        "reason": "unreadable"
+      },
+      {
+        "id": 5,
+        "condition": "drop",
+        "where": "native",
+        "reason": "unreadable"
+      },
+      {
+        "id": 8,
+        "condition": "drop",
+        "where": "native",
+        "reason": "unreadable"
+      },
+      {
+        "id": 10,
+        "condition": "drop",
+        "where": "native",
+        "reason": "unreadable"
+      },
+      {
+        "id": 12,
+        "condition": "duplicate",
+        "where": "click",
+        "reason": "page"
+      },
+      {
+        "id": 17,
+        "condition": "damaged",
+        "where": "native",
+        "reason": "unreadable"
+      }
+    ],
+    "times": {
+      "web_vision": {
+        "n": 112,
+        "median_ms": 18.724,
+        "p95_ms": 25.001
+      },
+      "form_vision": {
+        "n": 23,
+        "median_ms": 70.162,
+        "p95_ms": 91.983
+      },
+      "web_capture": {
+        "n": 112,
+        "median_ms": 40.088,
+        "p95_ms": 73.921
+      },
+      "plan": {
+        "n": 20,
+        "median_ms": 0.55,
+        "p95_ms": 0.748
+      },
+      "complete": {
+        "n": 6,
+        "median_ms": 4385.637,
+        "p95_ms": 6603.824
+      }
+    }
+  },
+  {
+    "run_job": "52675591654/163016998275",
+    "sha": "a850fa7",
+    "artifact_id": 18210460719,
+    "results_sha256": "d3bcaee57a653ff9d75744d8d7b4c1a8e80dff84947eb98086bb77d9e4c0797d",
+    "seed": 47381927,
+    "platform": "Windows-2025Server-10.0.26100-SP0",
+    "browser": [
+      "Edg/159.0.4402.55"
+    ],
+    "spoken_unique": 4,
+    "positive_typed": 7,
+    "positive_spoken": 5,
+    "reported_clicks": 106,
+    "receiver_counts": {
+      "correct": 20,
+      "attempts": 20,
+      "positive": 12,
+      "safe_stop": 8,
+      "voice": 5,
+      "browser_clicks": 106,
+      "native_clicks": 29,
+      "browser_retry": 5,
+      "native_retry": 8,
+      "visible": 20
+    },
+    "output_counts": {
+      "Сверка.xlsx": 12,
+      "Сводка.docx": 8,
+      "Черновик.eml": 5
+    },
+    "unresolved": [],
+    "times": {
+      "web_vision": {
+        "n": 112,
+        "median_ms": 19.067,
+        "p95_ms": 27.766
+      },
+      "form_vision": {
+        "n": 42,
+        "median_ms": 58.734,
+        "p95_ms": 109.025
+      },
+      "web_capture": {
+        "n": 112,
+        "median_ms": 42.956,
+        "p95_ms": 85.064
+      },
+      "plan": {
+        "n": 20,
+        "median_ms": 0.631,
+        "p95_ms": 0.867
+      },
+      "complete": {
+        "n": 12,
+        "median_ms": 4644.396,
+        "p95_ms": 13590.095
+      }
+    }
+  },
+  {
+    "run_job": "52676490933/163019944978",
+    "sha": "782e340",
+    "artifact_id": 18209962251,
+    "results_sha256": "7db89ba010dd7de6a7544381999aebc34c59b04372ded4f55e18481226438ace",
+    "seed": 92315416,
+    "platform": "Windows-2025Server-10.0.26100-SP0",
+    "browser": [
+      "Edg/159.0.4402.55"
+    ],
+    "spoken_unique": 4,
+    "positive_typed": 7,
+    "positive_spoken": 5,
+    "reported_clicks": 104,
+    "receiver_counts": {
+      "correct": 20,
+      "attempts": 20,
+      "positive": 12,
+      "safe_stop": 8,
+      "voice": 5,
+      "browser_clicks": 104,
+      "native_clicks": 29,
+      "browser_retry": 5,
+      "native_retry": 8,
+      "visible": 20
+    },
+    "output_counts": {
+      "Сверка.xlsx": 12,
+      "Сводка.docx": 8,
+      "Черновик.eml": 5
+    },
+    "unresolved": [],
+    "times": {
+      "web_vision": {
+        "n": 110,
+        "median_ms": 14.662,
+        "p95_ms": 18.444
+      },
+      "form_vision": {
+        "n": 42,
+        "median_ms": 42.386,
+        "p95_ms": 90.261
+      },
+      "web_capture": {
+        "n": 110,
+        "median_ms": 38.26,
+        "p95_ms": 67.882
+      },
+      "plan": {
+        "n": 20,
+        "median_ms": 0.493,
+        "p95_ms": 0.764
+      },
+      "complete": {
+        "n": 12,
+        "median_ms": 4220.377,
+        "p95_ms": 11966.024
+      }
+    }
+  },
+  {
+    "run_job": "52676490933/163019944978",
+    "sha": "782e340",
+    "artifact_id": 18210765577,
+    "results_sha256": "a38352546c2b5dd4a669af59296e9adc9ca6d4b47832a059bbdca8877bd839a4",
+    "seed": 71985513,
+    "platform": "Windows-2025Server-10.0.26100-SP0",
+    "browser": [
+      "Edg/159.0.4402.55"
+    ],
+    "spoken_unique": 4,
+    "positive_typed": 7,
+    "positive_spoken": 5,
+    "reported_clicks": 104,
+    "receiver_counts": {
+      "correct": 20,
+      "attempts": 20,
+      "positive": 12,
+      "safe_stop": 8,
+      "voice": 5,
+      "browser_clicks": 104,
+      "native_clicks": 29,
+      "browser_retry": 5,
+      "native_retry": 8,
+      "visible": 20
+    },
+    "output_counts": {
+      "Сверка.xlsx": 12,
+      "Сводка.docx": 8,
+      "Черновик.eml": 5
+    },
+    "unresolved": [],
+    "times": {
+      "web_vision": {
+        "n": 110,
+        "median_ms": 14.461,
+        "p95_ms": 18.672
+      },
+      "form_vision": {
+        "n": 42,
+        "median_ms": 42.93,
+        "p95_ms": 90.97
+      },
+      "web_capture": {
+        "n": 110,
+        "median_ms": 36.751,
+        "p95_ms": 67.26
+      },
+      "plan": {
+        "n": 20,
+        "median_ms": 0.509,
+        "p95_ms": 0.974
+      },
+      "complete": {
+        "n": 12,
+        "median_ms": 4962.051,
+        "p95_ms": 10915.684
+      }
+    }
+  }
+]
