@@ -3,6 +3,10 @@ name: Shiro Prism on Windows
 on:
   workflow_dispatch:
     inputs:
+      coast:
+        description: Compare version 1.1 selective lateral movement with 1.0
+        type: boolean
+        default: false
       compiler:
         description: Rust toolchain for the native Windows MSVC build
         type: choice
@@ -21,6 +25,7 @@ jobs:
     runs-on: windows-2025
     timeout-minutes: 12
     env:
+      COAST: ${{ inputs.coast }}
       CHANNEL: ${{ inputs.compiler }}
       PYTHONUTF8: '1'
     steps:
@@ -46,6 +51,7 @@ jobs:
           $cpu = Get-CimInstance Win32_Processor | Select-Object -First 1
           $meta = [ordered]@{
             commit = $env:GITHUB_SHA
+            coast = ($env:COAST -eq 'true')
             rust = $version
             target = 'x86_64-pc-windows-msvc'
             cpu = $cpu.Name
@@ -57,6 +63,13 @@ jobs:
           $meta | Format-List
           $meta | ConvertTo-Json | Set-Content -Encoding utf8 staging/prism/runner.json
           $flags = @('--edition=2021','-Ctarget-cpu=x86-64','-Copt-level=3','-Ccodegen-units=1')
+          if ($env:COAST -eq 'true') {
+            rustc $cc @flags --test bench/prism/coast.rs -o staging/filter-tests.exe
+            if ($LASTEXITCODE -ne 0) { throw 'Filter test compilation failed' }
+            .\staging\filter-tests.exe --test-threads=1
+            if ($LASTEXITCODE -ne 0) { throw 'Filter tests failed' }
+            $flags += @('--cfg', 'prism_coast')
+          }
           rustc $cc @flags --test integrations/prism/src/main.rs -o staging/tests.exe
           if ($LASTEXITCODE -ne 0) { throw 'Test compilation failed' }
           .\staging\tests.exe --test-threads=1
@@ -74,7 +87,13 @@ jobs:
             throw 'Window test did not terminate'
           }
           Add-Type -AssemblyName System.Drawing
-          foreach ($label in 'jump','0','1','halt','2') {
+          $labels = @('jump','0','1','halt','2')
+          $steps = 380
+          if ($env:COAST -eq 'true') {
+            $labels += 'suppressed'
+            $steps = 396
+          }
+          foreach ($label in $labels) {
             $source = "$root\prism-$label.bmp"
             if (!(Test-Path -LiteralPath $source -PathType Leaf)) {
               if ($proc.ExitCode -eq 0) { throw "Missing canvas $label" }
@@ -88,7 +107,7 @@ jobs:
           }
           if ($proc.ExitCode -ne 0) { throw "Window check returned $($proc.ExitCode)" }
           $report = Get-Content -LiteralPath "$root\prism.json" -Raw | ConvertFrom-Json
-          if ($report.steps -ne 380 -or $report.halt_tick -ne 60 -or $report.restart_on_return -ne $false) {
+          if ($report.steps -ne $steps -or $report.halt_tick -ne 60 -or $report.restart_on_return -ne $false) {
             throw 'Missing paired replay results'
           }
           $report | Format-List

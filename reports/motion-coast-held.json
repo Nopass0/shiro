@@ -1,0 +1,452 @@
+{
+  "part": "held",
+  "attempts": 3072,
+  "input_sha256": "f94111b77491e89a1c84c5d07dec485e8263a74681c838bf51f47db62ed79ff8",
+  "csv_sha256": "357d1c5fd616341ae9c0baf84c00e680c35c29a836bd147a9dc42cf17c9f6354",
+  "summary": {
+    "5": {
+      "original": {
+        "ticks": 29299,
+        "gates": 510,
+        "hits": 401,
+        "blocked": 434,
+        "leaps": 2242,
+        "together": 1297,
+        "proposed": 0,
+        "skipped": 0,
+        "side": 2468,
+        "stale": 21907,
+        "late": 0,
+        "distance": 0.975152,
+        "angle": 125.530579,
+        "n": 192,
+        "finish": 126,
+        "mean_step_us": 217.223,
+        "max_step_us": 18146.703,
+        "stopped": 66
+      },
+      "straight": {
+        "ticks": 28507,
+        "gates": 533,
+        "hits": 546,
+        "blocked": 589,
+        "leaps": 2176,
+        "together": 1714,
+        "proposed": 2711,
+        "skipped": 2711,
+        "side": 312,
+        "stale": 21295,
+        "late": 0,
+        "distance": 0.982292,
+        "angle": 140.526679,
+        "n": 192,
+        "finish": 150,
+        "mean_step_us": 220.489,
+        "max_step_us": 18851.649,
+        "stopped": 42
+      },
+      "joint": {
+        "ticks": 28613,
+        "gates": 515,
+        "hits": 673,
+        "blocked": 714,
+        "leaps": 2195,
+        "together": 874,
+        "proposed": 3121,
+        "skipped": 2141,
+        "side": 1292,
+        "stale": 21392,
+        "late": 0,
+        "distance": 0.967431,
+        "angle": 108.954208,
+        "n": 192,
+        "finish": 140,
+        "mean_step_us": 229.967,
+        "max_step_us": 63750.87,
+        "stopped": 52
+      },
+      "coast": {
+        "ticks": 28397,
+        "gates": 544,
+        "hits": 364,
+        "blocked": 389,
+        "leaps": 2181,
+        "together": 1651,
+        "proposed": 2595,
+        "skipped": 1605,
+        "side": 1302,
+        "stale": 21221,
+        "late": 0,
+        "distance": 0.990366,
+        "angle": 136.701929,
+        "n": 192,
+        "finish": 160,
+        "mean_step_us": 231.095,
+        "max_step_us": 41974.213,
+        "stopped": 32
+      }
+    },
+    "20": {
+      "original": {
+        "ticks": 17939,
+        "gates": 567,
+        "hits": 283,
+        "blocked": 1148,
+        "leaps": 646,
+        "together": 160,
+        "proposed": 0,
+        "skipped": 0,
+        "side": 6108,
+        "stale": 4,
+        "late": 0,
+        "distance": 0.990878,
+        "angle": 109.612539,
+        "n": 192,
+        "finish": 188,
+        "mean_step_us": 861.207,
+        "max_step_us": 154510.458,
+        "stopped": 4
+      },
+      "coast": {
+        "ticks": 17939,
+        "gates": 567,
+        "hits": 283,
+        "blocked": 1148,
+        "leaps": 646,
+        "together": 160,
+        "proposed": 0,
+        "skipped": 0,
+        "side": 6108,
+        "stale": 4,
+        "late": 0,
+        "distance": 0.990878,
+        "angle": 109.612539,
+        "n": 192,
+        "finish": 188,
+        "mean_step_us": 881.484,
+        "max_step_us": 61768.685,
+        "stopped": 4
+      }
+    },
+    "10": {
+      "original": {
+        "ticks": 25213,
+        "gates": 561,
+        "hits": 397,
+        "blocked": 446,
+        "leaps": 1323,
+        "together": 802,
+        "proposed": 0,
+        "skipped": 0,
+        "side": 2417,
+        "stale": 12572,
+        "late": 0,
+        "distance": 0.99274,
+        "angle": 109.791848,
+        "n": 192,
+        "finish": 177,
+        "mean_step_us": 521.729,
+        "max_step_us": 67521.204,
+        "stopped": 15
+      },
+      "coast": {
+        "ticks": 25213,
+        "gates": 561,
+        "hits": 397,
+        "blocked": 446,
+        "leaps": 1323,
+        "together": 802,
+        "proposed": 0,
+        "skipped": 0,
+        "side": 2417,
+        "stale": 12572,
+        "late": 0,
+        "distance": 0.99274,
+        "angle": 109.791848,
+        "n": 192,
+        "finish": 177,
+        "mean_step_us": 542.925,
+        "max_step_us": 110811.259,
+        "stopped": 15
+      }
+    },
+    "mixed": {
+      "original": {
+        "ticks": 25112,
+        "gates": 562,
+        "hits": 297,
+        "blocked": 516,
+        "leaps": 1284,
+        "together": 745,
+        "proposed": 0,
+        "skipped": 0,
+        "side": 2532,
+        "stale": 12063,
+        "late": 0,
+        "distance": 0.993859,
+        "angle": 111.846005,
+        "n": 192,
+        "finish": 178,
+        "mean_step_us": 936.25,
+        "max_step_us": 157866.3,
+        "stopped": 14
+      },
+      "coast": {
+        "ticks": 25112,
+        "gates": 562,
+        "hits": 297,
+        "blocked": 516,
+        "leaps": 1284,
+        "together": 745,
+        "proposed": 0,
+        "skipped": 0,
+        "side": 2532,
+        "stale": 12063,
+        "late": 0,
+        "distance": 0.993859,
+        "angle": 111.846005,
+        "n": 192,
+        "finish": 178,
+        "mean_step_us": 985.611,
+        "max_step_us": 176275.831,
+        "stopped": 14
+      }
+    },
+    "fault": {
+      "original": {
+        "ticks": 14592,
+        "gates": 291,
+        "hits": 152,
+        "blocked": 376,
+        "leaps": 349,
+        "together": 78,
+        "proposed": 0,
+        "skipped": 0,
+        "side": 4181,
+        "stale": 3840,
+        "late": 0,
+        "distance": 0.661817,
+        "angle": 74.154753,
+        "n": 192,
+        "finish": 0,
+        "mean_step_us": 1590.917,
+        "max_step_us": 110464.95,
+        "stopped": 192
+      },
+      "coast": {
+        "ticks": 14592,
+        "gates": 291,
+        "hits": 152,
+        "blocked": 376,
+        "leaps": 349,
+        "together": 78,
+        "proposed": 0,
+        "skipped": 0,
+        "side": 4181,
+        "stale": 3840,
+        "late": 0,
+        "distance": 0.661817,
+        "angle": 74.154753,
+        "n": 192,
+        "finish": 0,
+        "mean_step_us": 1696.848,
+        "max_step_us": 91247.354,
+        "stopped": 192
+      }
+    },
+    "cut": {
+      "original": {
+        "ticks": 9408,
+        "gates": 70,
+        "hits": 143,
+        "blocked": 150,
+        "leaps": 768,
+        "together": 439,
+        "proposed": 0,
+        "skipped": 0,
+        "side": 595,
+        "stale": 7104,
+        "late": 0,
+        "distance": 0.34549,
+        "angle": 30.843772,
+        "n": 192,
+        "finish": 0,
+        "mean_step_us": 333.348,
+        "max_step_us": 58785.882,
+        "stopped": 192
+      },
+      "coast": {
+        "ticks": 9408,
+        "gates": 100,
+        "hits": 151,
+        "blocked": 163,
+        "leaps": 768,
+        "together": 537,
+        "proposed": 383,
+        "skipped": 332,
+        "side": 363,
+        "stale": 7104,
+        "late": 0,
+        "distance": 0.353637,
+        "angle": 33.462144,
+        "n": 192,
+        "finish": 0,
+        "mean_step_us": 323.61,
+        "max_step_us": 56224.516,
+        "stopped": 192
+      }
+    },
+    "esc": {
+      "original": {
+        "ticks": 9408,
+        "gates": 76,
+        "hits": 143,
+        "blocked": 150,
+        "leaps": 768,
+        "together": 439,
+        "proposed": 0,
+        "skipped": 0,
+        "side": 687,
+        "stale": 6912,
+        "late": 0,
+        "distance": 0.346391,
+        "angle": 35.429652,
+        "n": 192,
+        "finish": 0,
+        "mean_step_us": 257.372,
+        "max_step_us": 65196.153,
+        "stopped": 192
+      },
+      "coast": {
+        "ticks": 9408,
+        "gates": 100,
+        "hits": 151,
+        "blocked": 163,
+        "leaps": 768,
+        "together": 537,
+        "proposed": 478,
+        "skipped": 388,
+        "side": 402,
+        "stale": 6912,
+        "late": 0,
+        "distance": 0.354693,
+        "angle": 38.419485,
+        "n": 192,
+        "finish": 0,
+        "mean_step_us": 270.485,
+        "max_step_us": 53736.459,
+        "stopped": 192
+      }
+    }
+  },
+  "paired": {
+    "original": {
+      "finish": {
+        "delta": 0.1770833,
+        "interval": [
+          0.1145833,
+          0.2447917
+        ]
+      },
+      "hits": {
+        "delta": -0.1927083,
+        "interval": [
+          -0.4010417,
+          0.0104167
+        ]
+      },
+      "blocked": {
+        "delta": -0.234375,
+        "interval": [
+          -0.4583333,
+          -0.015625
+        ]
+      },
+      "distance": {
+        "delta": 0.0152143,
+        "interval": [
+          0.0093464,
+          0.0211773
+        ]
+      },
+      "wins": 35,
+      "losses": 1
+    },
+    "straight": {
+      "finish": {
+        "delta": 0.0520833,
+        "interval": [
+          -0.0052083,
+          0.109375
+        ]
+      },
+      "hits": {
+        "delta": -0.9479167,
+        "interval": [
+          -1.2708333,
+          -0.6666667
+        ]
+      },
+      "blocked": {
+        "delta": -1.0416667,
+        "interval": [
+          -1.375,
+          -0.7395833
+        ]
+      },
+      "distance": {
+        "delta": 0.0080738,
+        "interval": [
+          0.0024013,
+          0.0145607
+        ]
+      },
+      "wins": 16,
+      "losses": 6
+    },
+    "joint": {
+      "finish": {
+        "delta": 0.1041667,
+        "interval": [
+          0.0364583,
+          0.171875
+        ]
+      },
+      "hits": {
+        "delta": -1.609375,
+        "interval": [
+          -2.3177083,
+          -0.9895833
+        ]
+      },
+      "blocked": {
+        "delta": -1.6927083,
+        "interval": [
+          -2.4270833,
+          -1.046875
+        ]
+      },
+      "distance": {
+        "delta": 0.0229354,
+        "interval": [
+          0.0101125,
+          0.0378515
+        ]
+      },
+      "wins": 27,
+      "losses": 7
+    }
+  },
+  "checks": {
+    "finish_gain_at_least_8pp": true,
+    "positive_lower_limit": true,
+    "distance_no_regression": true,
+    "no_more_contacts": true,
+    "at_least_10pct_fewer_than_straight": true,
+    "at_most_4pp_lost_vs_straight": true,
+    "no_loss_of_joint_actions": true,
+    "other_schedules_exact": true,
+    "all_stops": true
+  },
+  "approved": true
+}

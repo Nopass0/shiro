@@ -123,7 +123,9 @@ def payload(tmp: Path) -> dict[str, bytes]:
     return compile_win32(tmp, "integrations/course", BINARY, resource(tmp))
 
 
-def compile_win32(tmp: Path, source: str, binary: str, obj: Path, *, tempo: bool = False) -> dict[str, bytes]:
+def compile_win32(tmp: Path, source: str, binary: str, obj: Path, *, tempo: bool = False, coast: bool = False) -> dict[str, bytes]:
+    if coast and (tempo or source != "integrations/prism"):
+        raise ValueError("Unexpected Prism exercise")
     executable = tmp / binary
     subprocess.run([
         "rustc", "--edition=2021", "--target", TARGET, "-Clinker=x86_64-w64-mingw32-clang",
@@ -131,6 +133,7 @@ def compile_win32(tmp: Path, source: str, binary: str, obj: Path, *, tempo: bool
         "-Clink-arg=-Wl,--no-insert-timestamp", f"-Clink-arg={obj}",
         f"--remap-path-prefix={ROOT}=.", f"--remap-path-prefix={Path.home()}=/rust",
         *(["--cfg", 'feature="tempo"'] if tempo else []),
+        *(["--cfg", "prism_coast"] if coast else []),
         f"{source}/src/main.rs", "-o", executable,
     ], cwd=ROOT, check=True)
     verify(executable)
@@ -138,7 +141,7 @@ def compile_win32(tmp: Path, source: str, binary: str, obj: Path, *, tempo: bool
     mingw = Path(shutil.which("x86_64-w64-mingw32-clang")).parent.parent
     files = {
         binary: executable.read_bytes(),
-        "START.txt": (ROOT / source / ("TEMPO.txt" if tempo else "START.txt")).read_text(encoding="utf-8").replace("\n", "\r\n").encode("utf-8-sig"),
+        "START.txt": (ROOT / source / ("TEMPO.txt" if tempo else "COAST.txt" if coast else "START.txt")).read_text(encoding="utf-8").replace("\n", "\r\n").encode("utf-8-sig"),
         "notices/Rust-COPYRIGHT-library.html": (rust / "COPYRIGHT-library.html").read_bytes(),
         "notices/LLVM-LICENSE.txt": (mingw / "LICENSE.TXT").read_bytes(),
         "notices/COPYING.MinGW-w64-runtime.txt": (SRC / "COPYING.MinGW-w64-runtime.txt").read_bytes(),

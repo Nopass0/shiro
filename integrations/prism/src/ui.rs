@@ -10,12 +10,42 @@ mod canvas;
 mod clock;
 use crate::trial::{Config, Mode, Rate, Trial};
 use crate::world::{FWD, JUMP, LEFT, RIGHT, RUN};
+#[cfg(prism_coast)]
+use crate::{
+    examples::{self, example, first, pair, second},
+    steer::Policy,
+};
 use api::*;
 use canvas::*;
+#[cfg(not(prism_coast))]
+use legacy::{example, first, pair, second};
 use std::cell::RefCell;
 use std::io;
 use std::ptr::null;
 use std::time::{Duration, Instant};
+#[cfg(not(prism_coast))]
+mod legacy {
+    use super::*;
+    pub fn example(stage: usize) -> Config {
+        Config::example(stage)
+    }
+    pub fn pair(cfg: Config, base: Mode) -> [Trial; 2] {
+        [Trial::new(cfg, base), Trial::new(cfg, Mode::Learn)]
+    }
+    pub fn first(base: Mode) -> &'static str {
+        if base == Mode::Pace {
+            "01   Коррекция темпа"
+        } else {
+            "01   Темп и частый прыжок"
+        }
+    }
+    pub fn second() -> &'static str {
+        "02   Обученное руление"
+    }
+}
+#[cfg(prism_coast)]
+const TITLE: &str = "Ши́ро  ·  Призма 1.1";
+#[cfg(not(prism_coast))]
 const TITLE: &str = "Ши́ро  ·  Призма 1.0";
 const WM_PAINT: u32 = 15;
 const WM_KEYDOWN: u32 = 256;
@@ -136,10 +166,10 @@ fn all_buttons() -> impl Iterator<Item = Button> {
 }
 impl Window {
     fn new(test: bool, scheduler: &'static str) -> io::Result<Self> {
-        let cfg = Config::default();
+        let cfg = example(0);
         Ok(Self {
             cfg,
-            pair: [Trial::new(cfg, Mode::Pace), Trial::new(cfg, Mode::Learn)],
+            pair: pair(cfg, Mode::Pace),
             baseline: Mode::Pace,
             running: false,
             due: Instant::now(),
@@ -166,10 +196,7 @@ impl Window {
         self.pair.iter().all(|t| t.stopped)
     }
     fn reset(&mut self) {
-        self.pair = [
-            Trial::new(self.cfg, self.baseline),
-            Trial::new(self.cfg, Mode::Learn),
-        ];
+        self.pair = pair(self.cfg, self.baseline);
         self.running = false;
         self.message = Note::Ready;
         self.freeze = false;
@@ -301,7 +328,7 @@ impl Window {
                     }
                     Command::Example(stage) => {
                         self.baseline = Mode::Pace;
-                        self.cfg = Config::example(stage);
+                        self.cfg = example(stage);
                     }
                     Command::Rate(rate) => self.cfg.rate = rate,
                     Command::StartType => self.cfg.rolling = !self.cfg.rolling,
@@ -356,6 +383,15 @@ impl Window {
         };
         p.rect(x + 27, 210, 176, 31, DARK, 9);
         p.text(x + 29, 225, 172, 17, true, WHITE, CENTER, &text);
+        #[cfg(prism_coast)]
+        if t.controller.policy != Policy::Original {
+            let filter = &t.controller.lateral;
+            if filter.proposals != 0 {
+                let info = format!("Снято A/D    {} из {}", filter.vetoes, filter.proposals);
+                p.rect(x + 365, 210, 214, 31, DARK, 9);
+                p.text(x + 365, 225, 214, 17, true, color, CENTER, &info);
+            }
+        }
         let current = t.tick == elapsed;
         let bits = if current { t.action.keys } else { 0 };
         let mut bx = x + 16;
@@ -441,14 +477,15 @@ impl Window {
     }
     fn render(&mut self) {
         let tick = self.tick();
-        let left = if self.baseline == Mode::Pace {
-            "01   Коррекция темпа"
-        } else {
-            "01   Темп и частый прыжок"
-        };
+        let left = first(self.baseline);
         let p = &mut self.paint;
         p.rect(0, 0, W, H, DARK, 0);
-        p.text(22, 39, 379, 29, true, WHITE, 0, "Ши́ро    /    Призма");
+        let heading = if cfg!(prism_coast) {
+            "Ши́ро    /    Призма  1.1"
+        } else {
+            "Ши́ро    /    Призма"
+        };
+        p.text(22, 39, 379, 29, true, WHITE, 0, heading);
         p.text(
             411,
             39,
@@ -473,7 +510,7 @@ impl Window {
             ),
         );
         Self::pane(p, &self.pair[0], 22, AMBER, left, tick);
-        Self::pane(p, &self.pair[1], 649, MINT, "02   Обученное руление", tick);
+        Self::pane(p, &self.pair[1], 649, MINT, second(), tick);
         for (x, y, w, h, cmd, label) in all_buttons() {
             let selected = matches!(cmd,Command::Rate(v) if v==self.cfg.rate);
             let hovered = self.over == Some(cmd);
@@ -535,7 +572,17 @@ impl Window {
     }
     fn audit(&mut self, stage: usize) -> io::Result<bool> {
         use std::path::Path;
-        if (stage == 0 && self.tick() == 61) || (stage == 2 && self.tick() == 70) {
+        let hop = if cfg!(prism_coast) { 33 } else { 61 };
+        #[cfg(prism_coast)]
+        if stage == 0 && self.tick() == 9 {
+            examples::check_suppressed(&self.pair)?;
+            self.paint.save(Path::new("prism-suppressed.bmp"))?;
+        }
+        #[cfg(prism_coast)]
+        if stage == 0 && self.tick() == hop {
+            examples::check_jump(&self.pair)?;
+        }
+        if (stage == 0 && self.tick() == hop) || (stage == 2 && self.tick() == 70) {
             self.paint.save(Path::new(if stage == 0 {
                 "prism-jump.bmp"
             } else {
@@ -548,6 +595,9 @@ impl Window {
         let pair = &self.pair;
         let ref left = pair[0];
         let ref right = pair[1];
+        #[cfg(prism_coast)]
+        let ok = examples::matches(stage, left, right);
+        #[cfg(not(prism_coast))]
         let ok = match stage {
             0 => {
                 left.gates == 1
@@ -577,7 +627,7 @@ impl Window {
             return Ok(true);
         }
         self.probe = Some(stage + 1);
-        self.cfg = Config::example(stage + 1);
+        self.cfg = example(stage + 1);
         self.reset();
         self.start();
         Ok(false)
@@ -725,7 +775,46 @@ unsafe extern "system" fn dispatch(wnd: Handle, msg: u32, key: Wparam, param: Lp
     DefWindowProcW(wnd, msg, key, param)
 }
 
+#[cfg(prism_movie)]
+fn movie() -> io::Result<()> {
+    // Test build only. Emit this program's own 1280x824 BGRA canvas.
+    // The end-user build never enables this entry point.
+    use std::io::Write;
+    let mut window = Window::new(false, "export")?;
+    let mut frames = std::io::BufWriter::new(std::io::stdout().lock());
+    for stage in 0..3 {
+        window.cfg = example(stage);
+        window.reset();
+        window.start();
+        window.render();
+        for _ in 0..12 {
+            window.paint.emit(&mut frames)?;
+        }
+        while !window.done() {
+            window.advance();
+            if stage == 0 && window.tick() == 9 {
+                examples::check_suppressed(&window.pair)?;
+            }
+            if stage == 0 && window.tick() == 33 {
+                examples::check_jump(&window.pair)?;
+            }
+            window.render();
+            window.paint.emit(&mut frames)?;
+        }
+        if !examples::matches(stage, &window.pair[0], &window.pair[1]) {
+            return Err(io::Error::other("Replay mismatch"));
+        }
+        for _ in 0..20 {
+            window.paint.emit(&mut frames)?;
+        }
+    }
+    frames.flush()
+}
 pub fn run() -> io::Result<()> {
+    #[cfg(prism_movie)]
+    if std::env::args().nth(1).as_deref() == Some("--movie") {
+        return movie();
+    }
     let mut args = std::env::args_os().skip(1);
     let test = match args.next() {
         None => false,

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+from functools import partial
 from pathlib import Path
 
 from scripts import course_windows as common
@@ -10,6 +11,7 @@ from scripts import course_windows as common
 BINARY = "ShiroPrism.exe"
 LICENSE = "Prismarine-Physics-MIT.txt"
 PRISM = "9611c5b4db8e6a1f9a9828bb7d9589f9190fe4b0f3bc5002e7fc94afce6f1f72"
+COAST = "aa9275affbb38a50e1189164607d9f3ecf025d95d16ecd7d4c6f5a7a4d83a947"
 MIT = "2bd8d8d734c5e4186c01918a2539111fe22474615680d31a9a2f820d9136cea4"
 
 
@@ -28,7 +30,7 @@ def glyph(size: int) -> bytes:
     return common.icon_dib(size, symbol)
 
 
-def payload(tmp: Path) -> dict[str, bytes]:
+def payload(tmp: Path, *, coast: bool = False) -> dict[str, bytes]:
     notice = common.ROOT / "integrations/prism" / LICENSE
     for path, expected in (
         (common.ROOT / "models/motion/course.bin", common.MODEL),
@@ -37,15 +39,20 @@ def payload(tmp: Path) -> dict[str, bytes]:
     ):
         if common.sha(path.read_bytes()) != expected:
             raise ValueError(f"Unexpected Prism input: {path}")
+    if (
+        coast
+        and common.sha((common.ROOT / "models/motion/coast.bin").read_bytes()) != COAST
+    ):
+        raise ValueError("Unexpected lateral policy")
     obj = common.resource(
         tmp,
         glyph,
         name="Shiro Prism",
-        version="1.0.0",
+        version="1.1.0" if coast else "1.0.0",
         binary=BINARY,
         description="Shiro Prism - local RGB motion comparison",
     )
-    files = common.compile_win32(tmp, "integrations/prism", BINARY, obj)
+    files = common.compile_win32(tmp, "integrations/prism", BINARY, obj, coast=coast)
     files["notices/" + LICENSE] = notice.read_bytes()
     del files["CHECKSUMS.txt"]
     files["CHECKSUMS.txt"] = "".join(
@@ -57,4 +64,8 @@ def payload(tmp: Path) -> dict[str, bytes]:
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("zip", type=Path, help="Path for a new Windows x64 archive")
-    common.build(parser.parse_args().zip, payload, binary=BINARY)
+    parser.add_argument(
+        "--coast", action="store_true", help="Build version 1.1 with lateral filtering"
+    )
+    args = parser.parse_args()
+    common.build(args.zip, partial(payload, coast=args.coast), binary=BINARY)
