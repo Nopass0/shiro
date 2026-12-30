@@ -125,3 +125,34 @@ def test_frozen_protocol_and_export():
         subset = set(range(start, start + count))
         assert not subset & used
         used.update(subset)
+
+
+def test_held_summary_has_all_routes_and_conditions():
+    summary = json.loads((ROOT / "reports/gain-stride-test.json").read_bytes())
+    expected = hashlib.sha256(
+        json.dumps(signature(), sort_keys=True).encode()
+    ).hexdigest()
+    assert summary["split"] == "test" and summary["signature"] == expected
+    per_method = PARTS["test"][1] * 12
+    assert summary["runs"] == per_method * len(TEST)
+    assert sum(item["ticks"] for item in summary["all"].values()) == summary["ticks"]
+    assert len(summary["source_sha256"]) == 1
+    for name in TEST:
+        item = summary["all"][name]
+        assert item["runs"] == per_method
+        assert item["clean"] <= item["Complete"] <= per_method
+        for group in ("sensitivity", "delay_ms"):
+            cells = [sub[name] for sub in summary[group].values()]
+            for key in ("ticks", "runs", "clean", "jumps", "done"):
+                assert sum(x[key] for x in cells) == item[key]
+        if name != "Learned":
+            pair = summary["paired"][name]
+            assert (
+                pair["gain"] - pair["loss"]
+                == summary["all"]["Learned"]["clean"] - item["clean"]
+            )
+            assert pair["success_both"] + pair["loss"] == item["clean"]
+            assert (
+                pair["success_both"] + pair["loss"] + pair["gain"] + pair["absent_both"]
+                == per_method
+            )
