@@ -1,0 +1,238 @@
+{
+  "debug": {
+    "mode": "half",
+    "adaptive": true,
+    "delay_ms": 0,
+    "ticks": 87,
+    "fresh": 34,
+    "onset_index": 60,
+    "within15": 24,
+    "post_switch_ticks": 27,
+    "lock_ms": 150,
+    "gates": 2,
+    "jumps": 1,
+    "faults": 0,
+    "gusts": 2,
+    "knocks": 1,
+    "simultaneous_takeoff_indices": [
+      58
+    ],
+    "new_goal_indices": [],
+    "activation_ms": {
+      "p50": 0.239,
+      "p95": 58.7331,
+      "p99": 72.1893,
+      "max": 81.5016
+    },
+    "step_ms": {
+      "p50": 0.25,
+      "p95": 380.6492,
+      "p99": 630.348,
+      "max": 711.6093
+    },
+    "interval_ms": {
+      "p50": 54.791,
+      "p95": 444.932,
+      "p99": 699.523,
+      "max": 775.4643
+    },
+    "ui_gap_max_ms": 742,
+    "heard": [
+      [
+        12147,
+        "сколько осталось",
+        null,
+        73
+      ]
+    ],
+    "state": "running",
+    "lock_tick_interval_ms": 995.898,
+    "tick_span_ms": 14314.349,
+    "tick_interval_above_50_ms": 59,
+    "interval_above_75_ms": 36,
+    "input_duration_ms": 14336,
+    "end_seen_ms": null,
+    "trace_sha256": "c9f31a3ce2d07d0ad7fbb662694d239d6de23a37376cd334b59238022912ee95",
+    "near_sha256": "6aa218d8a8835cec7e27e01da1ebce803cd0ff2366c6e62c37b2e2a71d068318",
+    "output_voice_sha256": "3a859ce93dbe7cac7c588589d8e8190670392e283e9e5d71c4537ee7f598cf3b",
+    "speaker": "denis",
+    "prompts": [
+      {
+        "prompt": "какой цвет",
+        "heard_count": 0,
+        "literal": false,
+        "achieved": false,
+        "separate_hold": false
+      },
+      {
+        "prompt": "по очереди",
+        "heard_count": 0,
+        "literal": false,
+        "achieved": false,
+        "separate_hold": false
+      },
+      {
+        "prompt": "сколько осталось",
+        "heard_count": 1,
+        "literal": true,
+        "achieved": true,
+        "separate_hold": false,
+        "heard": "сколько осталось",
+        "vote": null,
+        "tick": 73,
+        "heard_ms": 12147,
+        "gates": 2,
+        "asr_after_onset_ms": 5663,
+        "audio_after_onset_ms": 6484,
+        "reply": "Ши́ро   ·   Осталось четверо ворот.",
+        "hold_ms": null,
+        "audio_after_heard_ms": 821
+      }
+    ],
+    "literal_count": 1,
+    "achieved_count": 1,
+    "full_turns": 0,
+    "callback_count": 1792,
+    "callbacks_over_8ms": 768,
+    "warning": [
+      "Звуковой буфер переполнен. Прервала воспроизведение."
+    ],
+    "cpu_limit": 1,
+    "voice_threads": 1,
+    "asr_threads": 1,
+    "echo": 0.1899999976158142,
+    "first_audio_ms": 12968,
+    "steps_over_50ms": 33,
+    "fresh_step_ms": {
+      "p50": 251.3725,
+      "p95": 548.5241,
+      "p99": 680.4276,
+      "max": 711.6093
+    },
+    "fresh_activation_ms": {
+      "p50": 38.7204,
+      "p95": 70.2447,
+      "p99": 77.9283,
+      "max": 81.5016
+    },
+    "replay_count": 53
+  },
+  "optimized": {
+    "mode": "half",
+    "adaptive": true,
+    "delay_ms": 0,
+    "ticks": 210,
+    "fresh": 89,
+    "onset_index": 60,
+    "within15": 122,
+    "post_switch_ticks": 150,
+    "lock_ms": 150,
+    "gates": 6,
+    "jumps": 3,
+    "faults": 0,
+    "gusts": 6,
+    "knocks": 2,
+    "simultaneous_takeoff_indices": [
+      58,
+      95,
+      204
+    ],
+    "new_goal_indices": [],
+    "activation_ms": {
+      "p50": 0.0236,
+      "p95": 18.4382,
+      "p99": 37.8592,
+      "max": 136.4994
+    },
+    "step_ms": {
+      "p50": 0.0271,
+      "p95": 47.513,
+      "p99": 261.8118,
+      "max": 314.6248
+    },
+    "interval_ms": {
+      "p50": 50.0084,
+      "p95": 110.1828,
+      "p99": 352.2311,
+      "max": 472.4456
+    },
+    "ui_gap_max_ms": 989,
+    "heard": [
+      [
+        8500,
+        "сколько осталось",
+        null,
+        131
+      ]
+    ],
+    "state": "success",
+    "lock_tick_interval_ms": 783.296,
+    "tick_span_ms": 12808.518,
+    "tick_interval_above_50_ms": 112,
+    "interval_above_75_ms": 14,
+    "input_duration_ms": 14336,
+    "end_seen_ms": 12875,
+    "trace_sha256": "15b15a64bf7a3cc2defe7b5e11d562b280b9e6337cebc936429f372961482467",
+    "near_sha256": "6aa218d8a8835cec7e27e01da1ebce803cd0ff2366c6e62c37b2e2a71d068318",
+    "output_voice_sha256": "3a859ce93dbe7cac7c588589d8e8190670392e283e9e5d71c4537ee7f598cf3b",
+    "speaker": "denis",
+    "prompts": [
+      {
+        "prompt": "какой цвет",
+        "heard_count": 0,
+        "literal": false,
+        "achieved": false,
+        "separate_hold": false
+      },
+      {
+        "prompt": "по очереди",
+        "heard_count": 0,
+        "literal": false,
+        "achieved": false,
+        "separate_hold": false
+      },
+      {
+        "prompt": "сколько осталось",
+        "heard_count": 1,
+        "literal": true,
+        "achieved": true,
+        "separate_hold": false,
+        "heard": "сколько осталось",
+        "vote": null,
+        "tick": 131,
+        "heard_ms": 8500,
+        "gates": 3,
+        "asr_after_onset_ms": 2016,
+        "audio_after_onset_ms": 2644,
+        "reply": "Ши́ро   ·   Ещё трое ворот.",
+        "hold_ms": null,
+        "audio_after_heard_ms": 628
+      }
+    ],
+    "literal_count": 1,
+    "achieved_count": 1,
+    "full_turns": 0,
+    "callback_count": 1792,
+    "callbacks_over_8ms": 213,
+    "warning": [],
+    "cpu_limit": 1,
+    "voice_threads": 1,
+    "asr_threads": 1,
+    "echo": 0.1899999976158142,
+    "first_audio_ms": 360,
+    "steps_over_50ms": 11,
+    "fresh_step_ms": {
+      "p50": 5.9521,
+      "p95": 109.7916,
+      "p99": 289.2808,
+      "max": 314.6248
+    },
+    "fresh_activation_ms": {
+      "p50": 0.2774,
+      "p95": 24.7009,
+      "p99": 46.8592,
+      "max": 109.1006
+    },
+    "replay_count": 121
+  }
+}

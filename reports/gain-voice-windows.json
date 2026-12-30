@@ -1,0 +1,683 @@
+{
+  "half-0": {
+    "mode": "half",
+    "adaptive": false,
+    "delay_ms": 0,
+    "ticks": 168,
+    "fresh": 73,
+    "onset_index": 60,
+    "within15": 0,
+    "post_switch_ticks": 108,
+    "lock_ms": null,
+    "gates": 4,
+    "jumps": 3,
+    "faults": 0,
+    "gusts": 5,
+    "knocks": 2,
+    "simultaneous_takeoff_indices": [
+      58,
+      95,
+      129
+    ],
+    "new_goal_indices": [
+      102,
+      136
+    ],
+    "activation_ms": {
+      "p50": 0.0175,
+      "p95": 0.1266,
+      "p99": 0.2031,
+      "max": 0.2302
+    },
+    "step_ms": {
+      "p50": 0.019,
+      "p95": 1.97,
+      "p99": 3.337,
+      "max": 3.486
+    },
+    "interval_ms": {
+      "p50": 49.5165,
+      "p95": 60.8149,
+      "p99": 63.276,
+      "max": 64.512
+    },
+    "ui_gap_max_ms": 26,
+    "heard": [
+      [
+        2050,
+        "какой цвет",
+        null,
+        40
+      ],
+      [
+        4701,
+        "почереди",
+        7,
+        93
+      ],
+      [
+        7750,
+        "сколько осталось",
+        null,
+        154
+      ]
+    ],
+    "state": "failure",
+    "video": {
+      "frames": 287,
+      "sample_ms": 50,
+      "available_frames": 288,
+      "largest_capture_gap_ms": 51,
+      "still_ms": [
+        0,
+        3250,
+        5500,
+        8800,
+        14100
+      ]
+    },
+    "h264_sha256": "c1ef486a9a9931fe1d79c5e04f6168b4a5b0687611a7ad6f7906100d01ccff25",
+    "lock_tick_interval_ms": null,
+    "tick_span_ms": 8352.599,
+    "tick_interval_above_50_ms": 79,
+    "interval_above_75_ms": 0,
+    "input_duration_ms": 14336,
+    "end_seen_ms": 8425,
+    "trace_sha256": "5fc7b722897daf6f3552cd694052ed64d35338575af103e13e7932f4f667e13c",
+    "near_sha256": "6aa218d8a8835cec7e27e01da1ebce803cd0ff2366c6e62c37b2e2a71d068318",
+    "output_voice_sha256": "44069a7bec1383d13f0e3549b41d104f5b9a0f48f3d1a4f0a5e70b922e5196a5",
+    "speaker": "denis",
+    "prompts": [
+      {
+        "prompt": "какой цвет",
+        "heard_count": 1,
+        "literal": true,
+        "achieved": true,
+        "separate_hold": true,
+        "heard": "какой цвет",
+        "vote": null,
+        "tick": 40,
+        "heard_ms": 2050,
+        "gates": 1,
+        "asr_after_onset_ms": 1176,
+        "audio_after_onset_ms": 1326,
+        "reply": "Ши́ро   ·   Сейчас бирюзовые ворота.",
+        "hold_ms": 158,
+        "audio_after_heard_ms": 150
+      },
+      {
+        "prompt": "по очереди",
+        "heard_count": 1,
+        "literal": false,
+        "achieved": true,
+        "separate_hold": true,
+        "heard": "почереди",
+        "vote": 7,
+        "tick": 93,
+        "heard_ms": 4701,
+        "gates": 2,
+        "asr_after_onset_ms": 1209,
+        "audio_after_onset_ms": 1324,
+        "reply": "Ши́ро   ·   Хорошо, буду чередовать.",
+        "hold_ms": 124,
+        "audio_after_heard_ms": 115,
+        "next_crossing_ms": 5125,
+        "next_colour": 1
+      },
+      {
+        "prompt": "сколько осталось",
+        "heard_count": 1,
+        "literal": true,
+        "achieved": true,
+        "separate_hold": true,
+        "heard": "сколько осталось",
+        "vote": null,
+        "tick": 154,
+        "heard_ms": 7750,
+        "gates": 4,
+        "asr_after_onset_ms": 1266,
+        "audio_after_onset_ms": 1364,
+        "reply": "Ши́ро   ·   Ещё двое ворот.",
+        "hold_ms": 108,
+        "audio_after_heard_ms": 98
+      }
+    ],
+    "literal_count": 2,
+    "achieved_count": 3,
+    "full_turns": 3,
+    "callback_count": 1792,
+    "callbacks_over_8ms": 0,
+    "warning": [],
+    "cpu_limit": 4,
+    "voice_threads": 2,
+    "asr_threads": 1,
+    "echo": 0.1899999976158142,
+    "first_audio_ms": 120,
+    "steps_over_50ms": 0,
+    "fresh_step_ms": {
+      "p50": 1.8668,
+      "p95": 2.6578,
+      "p99": 3.4001,
+      "max": 3.486
+    },
+    "fresh_activation_ms": {
+      "p50": 0.1142,
+      "p95": 0.1927,
+      "p99": 0.215,
+      "max": 0.2302
+    },
+    "replay_count": 95
+  },
+  "half-1": {
+    "mode": "half",
+    "adaptive": true,
+    "delay_ms": 0,
+    "ticks": 204,
+    "fresh": 86,
+    "onset_index": 60,
+    "within15": 116,
+    "post_switch_ticks": 144,
+    "lock_ms": 150,
+    "gates": 6,
+    "jumps": 4,
+    "faults": 0,
+    "gusts": 6,
+    "knocks": 2,
+    "simultaneous_takeoff_indices": [
+      58,
+      95,
+      128,
+      199
+    ],
+    "new_goal_indices": [
+      102,
+      135,
+      167
+    ],
+    "activation_ms": {
+      "p50": 0.0178,
+      "p95": 0.1753,
+      "p99": 0.2341,
+      "max": 0.3021
+    },
+    "step_ms": {
+      "p50": 0.0191,
+      "p95": 2.0556,
+      "p99": 2.9321,
+      "max": 3.3816
+    },
+    "interval_ms": {
+      "p50": 47.3228,
+      "p95": 63.19,
+      "p99": 63.7156,
+      "max": 64.2149
+    },
+    "ui_gap_max_ms": 26,
+    "heard": [
+      [
+        2050,
+        "какой цвет",
+        null,
+        40
+      ],
+      [
+        4700,
+        "почереди",
+        7,
+        93
+      ],
+      [
+        7751,
+        "сколько осталось",
+        null,
+        154
+      ]
+    ],
+    "state": "success",
+    "video": {
+      "frames": 287,
+      "sample_ms": 50,
+      "available_frames": 288,
+      "largest_capture_gap_ms": 51,
+      "still_ms": [
+        0,
+        3250,
+        5500,
+        8800,
+        14100
+      ]
+    },
+    "h264_sha256": "3b0f36166f7488141848d383f0e5224491993630c3a21619ab9b33964d0f6c85",
+    "lock_tick_interval_ms": 157.566,
+    "tick_span_ms": 10151.574,
+    "tick_interval_above_50_ms": 56,
+    "interval_above_75_ms": 0,
+    "input_duration_ms": 14336,
+    "end_seen_ms": 10226,
+    "trace_sha256": "db14c664e6389f1555e0c9f6e0071f2a2ea1ea5de97289e9438a787f4e9e9568",
+    "near_sha256": "6aa218d8a8835cec7e27e01da1ebce803cd0ff2366c6e62c37b2e2a71d068318",
+    "output_voice_sha256": "44069a7bec1383d13f0e3549b41d104f5b9a0f48f3d1a4f0a5e70b922e5196a5",
+    "speaker": "denis",
+    "prompts": [
+      {
+        "prompt": "какой цвет",
+        "heard_count": 1,
+        "literal": true,
+        "achieved": true,
+        "separate_hold": true,
+        "heard": "какой цвет",
+        "vote": null,
+        "tick": 40,
+        "heard_ms": 2050,
+        "gates": 1,
+        "asr_after_onset_ms": 1176,
+        "audio_after_onset_ms": 1326,
+        "reply": "Ши́ро   ·   Сейчас бирюзовые ворота.",
+        "hold_ms": 158,
+        "audio_after_heard_ms": 150
+      },
+      {
+        "prompt": "по очереди",
+        "heard_count": 1,
+        "literal": false,
+        "achieved": true,
+        "separate_hold": true,
+        "heard": "почереди",
+        "vote": 7,
+        "tick": 93,
+        "heard_ms": 4700,
+        "gates": 2,
+        "asr_after_onset_ms": 1208,
+        "audio_after_onset_ms": 1324,
+        "reply": "Ши́ро   ·   Хорошо, буду чередовать.",
+        "hold_ms": 124,
+        "audio_after_heard_ms": 116,
+        "next_crossing_ms": 5126,
+        "next_colour": 1
+      },
+      {
+        "prompt": "сколько осталось",
+        "heard_count": 1,
+        "literal": true,
+        "achieved": true,
+        "separate_hold": true,
+        "heard": "сколько осталось",
+        "vote": null,
+        "tick": 154,
+        "heard_ms": 7751,
+        "gates": 4,
+        "asr_after_onset_ms": 1267,
+        "audio_after_onset_ms": 1364,
+        "reply": "Ши́ро   ·   Ещё двое ворот.",
+        "hold_ms": 108,
+        "audio_after_heard_ms": 97
+      }
+    ],
+    "literal_count": 2,
+    "achieved_count": 3,
+    "full_turns": 3,
+    "callback_count": 1792,
+    "callbacks_over_8ms": 0,
+    "warning": [],
+    "cpu_limit": 4,
+    "voice_threads": 2,
+    "asr_threads": 1,
+    "echo": 0.1899999976158142,
+    "first_audio_ms": 120,
+    "steps_over_50ms": 0,
+    "fresh_step_ms": {
+      "p50": 1.9074,
+      "p95": 2.2452,
+      "p99": 3.1031,
+      "max": 3.3816
+    },
+    "fresh_activation_ms": {
+      "p50": 0.1475,
+      "p95": 0.1961,
+      "p99": 0.2462,
+      "max": 0.3021
+    },
+    "replay_count": 118
+  },
+  "double-1": {
+    "mode": "double",
+    "adaptive": true,
+    "delay_ms": 0,
+    "ticks": 204,
+    "fresh": 89,
+    "onset_index": 60,
+    "within15": 121,
+    "post_switch_ticks": 144,
+    "lock_ms": 150,
+    "gates": 6,
+    "jumps": 4,
+    "faults": 0,
+    "gusts": 6,
+    "knocks": 2,
+    "simultaneous_takeoff_indices": [
+      58,
+      95,
+      128
+    ],
+    "new_goal_indices": [
+      102,
+      135,
+      167
+    ],
+    "activation_ms": {
+      "p50": 0.017,
+      "p95": 0.1728,
+      "p99": 0.2163,
+      "max": 0.2785
+    },
+    "step_ms": {
+      "p50": 0.0182,
+      "p95": 2.0343,
+      "p99": 3.0691,
+      "max": 3.5665
+    },
+    "interval_ms": {
+      "p50": 49.5331,
+      "p95": 61.2449,
+      "p99": 63.6652,
+      "max": 65.8176
+    },
+    "ui_gap_max_ms": 26,
+    "heard": [
+      [
+        2050,
+        "какой цвет",
+        null,
+        40
+      ],
+      [
+        4701,
+        "почереди",
+        7,
+        93
+      ],
+      [
+        7750,
+        "сколько осталось",
+        null,
+        154
+      ]
+    ],
+    "state": "success",
+    "video": {
+      "frames": 287,
+      "sample_ms": 50,
+      "available_frames": 288,
+      "largest_capture_gap_ms": 51,
+      "still_ms": [
+        0,
+        3250,
+        5500,
+        8800,
+        14100
+      ]
+    },
+    "h264_sha256": "3a53ab08bc3c4f69e38b67b52433169e704f50571266bd7e929cc6bdde86a20a",
+    "lock_tick_interval_ms": 145.194,
+    "tick_span_ms": 10155.389,
+    "tick_interval_above_50_ms": 92,
+    "interval_above_75_ms": 0,
+    "input_duration_ms": 14336,
+    "end_seen_ms": 10226,
+    "trace_sha256": "d92cc05aa44aa0185ceb7eae333b6d33d0625f2c1bcd96da2284f68fe492cde2",
+    "near_sha256": "6aa218d8a8835cec7e27e01da1ebce803cd0ff2366c6e62c37b2e2a71d068318",
+    "output_voice_sha256": "44069a7bec1383d13f0e3549b41d104f5b9a0f48f3d1a4f0a5e70b922e5196a5",
+    "speaker": "denis",
+    "prompts": [
+      {
+        "prompt": "какой цвет",
+        "heard_count": 1,
+        "literal": true,
+        "achieved": true,
+        "separate_hold": true,
+        "heard": "какой цвет",
+        "vote": null,
+        "tick": 40,
+        "heard_ms": 2050,
+        "gates": 1,
+        "asr_after_onset_ms": 1176,
+        "audio_after_onset_ms": 1326,
+        "reply": "Ши́ро   ·   Сейчас бирюзовые ворота.",
+        "hold_ms": 166,
+        "audio_after_heard_ms": 150
+      },
+      {
+        "prompt": "по очереди",
+        "heard_count": 1,
+        "literal": false,
+        "achieved": true,
+        "separate_hold": true,
+        "heard": "почереди",
+        "vote": 7,
+        "tick": 93,
+        "heard_ms": 4701,
+        "gates": 2,
+        "asr_after_onset_ms": 1209,
+        "audio_after_onset_ms": 1308,
+        "reply": "Ши́ро   ·   Хорошо, буду чередовать.",
+        "hold_ms": 124,
+        "audio_after_heard_ms": 99,
+        "next_crossing_ms": 5125,
+        "next_colour": 1
+      },
+      {
+        "prompt": "сколько осталось",
+        "heard_count": 1,
+        "literal": true,
+        "achieved": true,
+        "separate_hold": true,
+        "heard": "сколько осталось",
+        "vote": null,
+        "tick": 154,
+        "heard_ms": 7750,
+        "gates": 4,
+        "asr_after_onset_ms": 1266,
+        "audio_after_onset_ms": 1364,
+        "reply": "Ши́ро   ·   Ещё двое ворот.",
+        "hold_ms": 108,
+        "audio_after_heard_ms": 98
+      }
+    ],
+    "literal_count": 2,
+    "achieved_count": 3,
+    "full_turns": 3,
+    "callback_count": 1792,
+    "callbacks_over_8ms": 0,
+    "warning": [],
+    "cpu_limit": 4,
+    "voice_threads": 2,
+    "asr_threads": 1,
+    "echo": 0.1899999976158142,
+    "first_audio_ms": 120,
+    "steps_over_50ms": 0,
+    "fresh_step_ms": {
+      "p50": 1.8828,
+      "p95": 2.9656,
+      "p99": 3.225,
+      "max": 3.5665
+    },
+    "fresh_activation_ms": {
+      "p50": 0.1443,
+      "p95": 0.2116,
+      "p99": 0.2332,
+      "max": 0.2785
+    },
+    "replay_count": 115
+  },
+  "double-0": {
+    "mode": "double",
+    "adaptive": false,
+    "delay_ms": 0,
+    "ticks": 204,
+    "fresh": 87,
+    "onset_index": 60,
+    "within15": 0,
+    "post_switch_ticks": 144,
+    "lock_ms": null,
+    "gates": 6,
+    "jumps": 4,
+    "faults": 0,
+    "gusts": 6,
+    "knocks": 2,
+    "simultaneous_takeoff_indices": [
+      58,
+      95,
+      128,
+      198
+    ],
+    "new_goal_indices": [
+      102,
+      135,
+      166
+    ],
+    "activation_ms": {
+      "p50": 0.0166,
+      "p95": 0.1248,
+      "p99": 0.1664,
+      "max": 0.2838
+    },
+    "step_ms": {
+      "p50": 0.0179,
+      "p95": 1.9832,
+      "p99": 2.9512,
+      "max": 3.2523
+    },
+    "interval_ms": {
+      "p50": 49.5525,
+      "p95": 61.1366,
+      "p99": 63.7078,
+      "max": 65.1725
+    },
+    "ui_gap_max_ms": 26,
+    "heard": [
+      [
+        2051,
+        "какой цвет",
+        null,
+        40
+      ],
+      [
+        4701,
+        "почереди",
+        7,
+        93
+      ],
+      [
+        7750,
+        "сколько осталось",
+        null,
+        154
+      ]
+    ],
+    "state": "success",
+    "video": {
+      "frames": 287,
+      "sample_ms": 50,
+      "available_frames": 288,
+      "largest_capture_gap_ms": 51,
+      "still_ms": [
+        0,
+        3250,
+        5451,
+        8750,
+        14101
+      ]
+    },
+    "h264_sha256": "e7ce6dc9959977d66f3235d4aeedc9f3f639b427c5a980c62357ebc2ed35719e",
+    "lock_tick_interval_ms": null,
+    "tick_span_ms": 10163.542,
+    "tick_interval_above_50_ms": 91,
+    "interval_above_75_ms": 0,
+    "input_duration_ms": 14336,
+    "end_seen_ms": 10225,
+    "trace_sha256": "602f9798b18cca8ec39e9c76f1b9a9e96503a5b54f45b1c426b4bd467cbac8da",
+    "near_sha256": "6aa218d8a8835cec7e27e01da1ebce803cd0ff2366c6e62c37b2e2a71d068318",
+    "output_voice_sha256": "44069a7bec1383d13f0e3549b41d104f5b9a0f48f3d1a4f0a5e70b922e5196a5",
+    "speaker": "denis",
+    "prompts": [
+      {
+        "prompt": "какой цвет",
+        "heard_count": 1,
+        "literal": true,
+        "achieved": true,
+        "separate_hold": true,
+        "heard": "какой цвет",
+        "vote": null,
+        "tick": 40,
+        "heard_ms": 2051,
+        "gates": 1,
+        "asr_after_onset_ms": 1177,
+        "audio_after_onset_ms": 1326,
+        "reply": "Ши́ро   ·   Сейчас бирюзовые ворота.",
+        "hold_ms": 166,
+        "audio_after_heard_ms": 149
+      },
+      {
+        "prompt": "по очереди",
+        "heard_count": 1,
+        "literal": false,
+        "achieved": true,
+        "separate_hold": true,
+        "heard": "почереди",
+        "vote": 7,
+        "tick": 93,
+        "heard_ms": 4701,
+        "gates": 2,
+        "asr_after_onset_ms": 1209,
+        "audio_after_onset_ms": 1324,
+        "reply": "Ши́ро   ·   Хорошо, буду чередовать.",
+        "hold_ms": 124,
+        "audio_after_heard_ms": 115,
+        "next_crossing_ms": 5126,
+        "next_colour": 1
+      },
+      {
+        "prompt": "сколько осталось",
+        "heard_count": 1,
+        "literal": true,
+        "achieved": true,
+        "separate_hold": true,
+        "heard": "сколько осталось",
+        "vote": null,
+        "tick": 154,
+        "heard_ms": 7750,
+        "gates": 4,
+        "asr_after_onset_ms": 1266,
+        "audio_after_onset_ms": 1364,
+        "reply": "Ши́ро   ·   Ещё двое ворот.",
+        "hold_ms": 108,
+        "audio_after_heard_ms": 98
+      }
+    ],
+    "literal_count": 2,
+    "achieved_count": 3,
+    "full_turns": 3,
+    "callback_count": 1792,
+    "callbacks_over_8ms": 0,
+    "warning": [],
+    "cpu_limit": 4,
+    "voice_threads": 2,
+    "asr_threads": 1,
+    "echo": 0.1899999976158142,
+    "first_audio_ms": 120,
+    "steps_over_50ms": 0,
+    "fresh_step_ms": {
+      "p50": 1.851,
+      "p95": 2.376,
+      "p99": 3.0059,
+      "max": 3.2523
+    },
+    "fresh_activation_ms": {
+      "p50": 0.1153,
+      "p95": 0.1485,
+      "p99": 0.1943,
+      "max": 0.2838
+    },
+    "replay_count": 117
+  }
+}
