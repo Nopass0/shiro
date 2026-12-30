@@ -21,6 +21,10 @@ impl App {
             });
             ui.add_space(3.);
             ui.label(text("С разрешения Широ запоминает твои реплики и типы успешных действий. Записи хранятся на этом компьютере без шифрования. Голос и снимки экрана в них не попадают.", 13., MUTE));
+            if enabled {
+                ui.label(text("В разговоре можно уточнять факты. Например, «Встреча с Анной в пять», затем «Встречу с Анной перенесли на шесть». Последний ответ можно раскрыть и сверить с исходной фразой.", 13., MUTE));
+                ui.checkbox(&mut self.state.episode_mic, "Разрешить поправки и ответы из памяти по микрофону до выхода");
+            }
             if !available && !archive.is_null() {
                 ui.label(text("Хранилище недоступно. Закрой другие экземпляры приложения и обнови список.",13.,CORAL));
             }
@@ -35,6 +39,7 @@ impl App {
                     let label = if enabled {"Выключить"} else {"Включить память"};
                     if key(ui, label, false) {
                         self.state.erase_archive = false;
+                        self.state.episode_mic = false;
                         self.command(json!({"cmd":"archive","enabled":!enabled}));
                     }
                     if key(ui, if expanded {"Скрыть записи"} else {"Посмотреть записи"}, expanded) {
@@ -110,4 +115,25 @@ impl App {
             }
         });
     }
+}
+
+/// Only the latest completed personal reply can reveal its supporting line.
+/// The quote isn't copied into history or joined to the speech queue.
+pub(crate) fn show_evidence(ui: &mut Ui, result: &Value) {
+    if result["source"] != "episode" || result["route"] != "chat" {
+        return;
+    }
+    let Some(id) = result["episode_id"].as_i64().filter(|i| *i > 0) else {
+        return;
+    };
+    let detail = &result["episode_detail"];
+    let Some(body) = detail["body"].as_str().filter(|s| !s.is_empty() && s.chars().count() <= 200) else {
+        return;
+    };
+    let day = detail["date"].as_str().unwrap_or("");
+    egui::CollapsingHeader::new(text(format!("Из разговора    №{id}  ·  {day}"), 12., MINT))
+        .id_salt(("episode_detail", id, result["id"].as_u64()))
+        .show(ui, |ui| {
+            ui.add(Label::new(text(body, 14., MUTE)).wrap().selectable(true));
+        });
 }

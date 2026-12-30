@@ -138,6 +138,7 @@ struct State {
     answers: replies::Editor,
     query: String,
     show_archive: bool,
+    episode_mic: bool,
     erase_archive: bool,
     erase_episode: Option<i64>,
     pins: bool,

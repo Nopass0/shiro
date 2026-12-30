@@ -551,7 +551,11 @@ impl App {
             && !demo
             && self.state.target.is_none()
             && (matches!(source, voxel::RaceInput::Typed) || self.state.answers.spoken);
-        let mut msg = json!({"cmd":"ask","text":q,"personal":personal,"demo":demo,"provider":if self.state.gmail{"gmail"}else{"outlook"}});
+        let personal_facts = self.page == Page::Chat
+            && !demo
+            && self.state.target.is_none()
+            && (matches!(source, voxel::RaceInput::Typed) || self.state.episode_mic);
+        let mut msg = json!({"cmd":"ask","text":q,"personal":personal,"personal_facts":personal_facts,"demo":demo,"provider":if self.state.gmail{"gmail"}else{"outlook"}});
         if self.page == Page::Chat
             && matches!(source, voxel::RaceInput::Speech(None))
             && self.state.mic
@@ -1129,7 +1133,7 @@ impl App {
                         user: true,
                         ..Default::default()
                     });
-                    self.command(json!({"cmd":"ask","text":body,"prior_clause":prefix,"personal":false}));
+                    self.command(json!({"cmd":"ask","text":body,"prior_clause":prefix,"personal":false,"personal_facts":false}));
                 } else if !body.is_empty() {
                     self.ask_with_race(
                         body,

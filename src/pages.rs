@@ -332,6 +332,12 @@ impl App {
                                                     .selectable(true),
                                             );
                                             if !line.user {
+                                                if !busy && i + 1 == self.state.lines.len()
+                                                    && self.state.result["id"] == self.state.id
+                                                    && self.state.result["text"] == line.body
+                                                {
+                                                    crate::archive::show_evidence(ui, &self.state.result);
+                                                }
                                                 ui.horizontal_wrapped(|ui| {
                                                     if ui.small_button("Слушать").clicked() {
                                                         play = Some(line.clone());
