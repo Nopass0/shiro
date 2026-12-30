@@ -36,6 +36,25 @@ SPEC = (
     ),
 )
 PAIR = {19: [0, 2], 20: [2, 0]}
+FORMS = (
+    (
+        21,
+        630019,
+        "focused",
+        "Сравни цены с тарифами. В письмо разницы больше ста рублей.",
+        route.LABEL,
+        "price",
+    ),
+    (
+        22,
+        630018,
+        "neutral",
+        "Сравни расходы и выплаты. В письмо разницы больше ста рублей.",
+        route.LABEL,
+        "amount",
+    ),
+)
+FORMS_SOURCE = b"shiro-office-forms-01"
 
 
 def example(seed):
@@ -57,13 +76,29 @@ def example(seed):
 
 def prompt(spec, raw):
     ref = route.prompt(spec, raw)
-    ref["expected"]["fields"] = PAIR[spec[0]]
+    if spec[0] in (21, 22):
+        ref["expected"].update(fields=PAIR[spec[0] - 2], forms=True)
+    else:
+        ref["expected"]["fields"] = PAIR[spec[0]]
     return ref
 
 
-def contrast(folder):
+def declined(seed):
+    raw, book = example(seed)
+    lines = raw.decode().splitlines(keepends=True)
+    lines[0] = "Цена ₽;Номер заказа;Расход ₽\r\n"
+    book[0] = ["Выплата ₽", "Код заказа", "Тариф ₽"]
+    return "".join(lines).encode(), book
+
+
+def variant(forms):
+    return (declined, FORMS_SOURCE, FORMS) if forms else (example, SOURCE, SPEC)
+
+
+def contrast(folder, *, forms=False):
     """Без голоса модель обязана сообщить неоднозначность. Эталон по каждому ключу."""
-    seed = route.source_check(folder, table=example, marker=SOURCE)
+    table, marker, _ = variant(forms)
+    seed = route.source_check(folder, table=table, marker=marker)
     a, b = [read(folder / name, 1 << 20) for name in route.INPUTS]
     auto = request(a, b)
     require(
@@ -72,7 +107,7 @@ def contrast(folder):
         and auto["error"] == MISSING,
         "Нужен явный отказ от выбора только по данным",
     )
-    _, right = example(seed)
+    _, right = table(seed)
     left = [line.split(";") for line in a.decode().splitlines()[1:]]
     by_key = {row[1]: row for row in right[1:]}
     summary = []
@@ -98,16 +133,23 @@ def contrast(folder):
     return seed, summary
 
 
-def prepare(folder, seed, base):
-    route.prepare(folder, seed, table=example, marker=SOURCE)
-    contrast(folder)
-    route.synthesize(folder, base, specs=SPEC, reference=prompt)
+def prepare(folder, seed, base, *, forms=False):
+    table, marker, specs = variant(forms)
+    route.prepare(folder, seed, table=table, marker=marker)
+    contrast(folder, forms=forms)
+    route.synthesize(folder, base, specs=specs, reference=prompt)
 
 
-def verify(folder, *, windows=False):
-    seed, summary = contrast(folder)
-    events = route.evidence(folder, windows, specs=SPEC, reference=prompt, named=True)
-    files = route.products(folder, seed, table=example)
+def verify(folder, *, windows=False, forms=False):
+    table, _, specs = variant(forms)
+    seed, summary = contrast(folder, forms=forms)
+    events = route.evidence(folder, windows, specs=specs, reference=prompt, named=True)
+    files = route.products(folder, seed, table=table)
+    if forms:
+        events["morphology"] = {
+            name: digest((Path("models") / name).read_bytes())
+            for name in ("office-inflect.bin", "office-endings.bin")
+        }
     return dict(
         seed=seed,
         weights=SHA,
@@ -124,14 +166,15 @@ if __name__ == "__main__":
     cli.add_argument("folder", type=Path)
     cli.add_argument("--base", type=Path, default=Path(".local/models"))
     cli.add_argument("--windows", action="store_true")
+    cli.add_argument("--forms", action="store_true")
     modes = cli.add_mutually_exclusive_group(required=True)
     modes.add_argument("--prepare", type=int)
     modes.add_argument("--verify", action="store_true")
     args = cli.parse_args()
     if args.prepare is not None:
-        prepare(args.folder, args.prepare, args.base)
+        prepare(args.folder, args.prepare, args.base, forms=args.forms)
     else:
-        report = verify(args.folder, windows=args.windows)
+        report = verify(args.folder, windows=args.windows, forms=args.forms)
         with (args.folder / "verified.json").open("x", encoding="utf8") as out:
             json.dump(report, out, indent=2, ensure_ascii=False)
         print(

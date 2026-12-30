@@ -12,9 +12,11 @@ from tests.test_office_reconcile import item, request
 from tests.test_office_subset import filtered, rule
 
 
-def test_unselected_columns_have_different_rows_for_the_same_condition():
+@pytest.mark.parametrize("forms", [False, True])
+def test_unselected_columns_have_different_rows_for_the_same_condition(forms):
+    create, _, _ = task.variant(forms)
     for seed in random.Random(20261230).sample(range(1_000_000, 990_000_000), 20):
-        a, b = task.example(seed)
+        a, b = create(seed)
         files = [item(a), item(b)]
         for table in files:
             facts = process(request(table))
@@ -36,14 +38,18 @@ def test_unselected_columns_have_different_rows_for_the_same_condition():
             assert len(wrong) > 2
 
 
-def test_external_fixture_must_not_be_substituted(tmp_path):
+@pytest.mark.parametrize("forms", [False, True])
+def test_external_fixture_must_not_be_substituted(tmp_path, forms):
     pytest.importorskip("openpyxl")
     root = tmp_path / "demo"
-    route.prepare(root, 555005551, table=task.example, marker=task.SOURCE)
-    assert task.contrast(root)[0] == 555005551
+    table, marker, _ = task.variant(forms)
+    route.prepare(root, 555005551, table=table, marker=marker)
+    assert task.contrast(root, forms=forms)[0] == 555005551
+    with pytest.raises(ValueError, match="Источник данных"):
+        task.contrast(root, forms=not forms)
     path = root / "source.json"
     doc = json.loads(path.read_bytes())
     doc["seed"] += 1
     path.write_text(json.dumps(doc), encoding="utf-8")
     with pytest.raises(ValueError, match="Подмена исходных"):
-        task.contrast(root)
+        task.contrast(root, forms=forms)

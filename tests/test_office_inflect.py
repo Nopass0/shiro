@@ -66,11 +66,11 @@ def test_external_commands_precede_new_model():
 
 
 def test_first_transfer_before_reading_holdout_b():
-    a, b = (
+    a, b, c = (
         json.loads(Path("reports/office-intent-" + suffix + ".json").read_bytes())
-        for suffix in ("a-repeat", "b-first")
+        for suffix in ("a-repeat", "b-first", "c-first")
     )
-    for name, sample in [("a", a), ("b", b)]:
+    for name, sample in [("a", a), ("b", b), ("c", c)]:
         source = Path("data/office-intent-" + name + ".tsv").read_bytes()
         truth = [r.split("\t")[2] for r in source.decode().splitlines()]
         for row in sample.values():
@@ -83,6 +83,7 @@ def test_first_transfer_before_reading_holdout_b():
             )
     assert [r["matched"] for r in a.values()] == [2, 4, 7]
     assert [r["matched"] for r in b.values()] == [3, 3, 3]
+    assert [r["matched"] for r in c.values()] == [1, 1, 1]
 
 
 def test_development_control_at_all_orders():

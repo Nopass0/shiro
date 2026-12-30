@@ -166,9 +166,18 @@ impl Sheet {
         };
         let goal = intent::interpret(&panel.request, [a, b]).ok()?;
         if let Some(fields) = goal.fields {
-            return Some(
-                json!({"fields":fields,"query":goal.query.as_ref().map(Query::label),"draft":goal.query.is_some_and(|q|q.draft),"confirmed":false}),
-            );
+            let mut result = json!({"fields":fields,"query":goal.query.as_ref().map(Query::label),"draft":goal.query.is_some_and(|q|q.draft),"confirmed":false});
+            if goal.approximate {
+                // Положение и текст колонок не сообщаются тестовой программой.
+                // На той же расшифровке проверяем, что без модели разбора нет.
+                let direct = intent::parse(
+                    &panel.request,
+                    [a, b].map(example::columns),
+                    intent::Mode::Direct,
+                );
+                result["forms"] = json!(direct.is_err());
+            }
+            return Some(result);
         }
         let query = goal.query?;
         Some(json!({"query":query.label(),"draft":query.draft,"confirmed":false}))

@@ -19,6 +19,7 @@ on:
           - pair_client
           - pair_condition
           - pair_intent
+          - pair_forms
           - pair_preference
 
 permissions:
@@ -32,7 +33,7 @@ env:
 
 jobs:
   calc:
-    if: inputs.suite != 'pair_client' && inputs.suite != 'pair_condition' && inputs.suite != 'pair_intent' && inputs.suite != 'pair_preference'
+    if: inputs.suite != 'pair_client' && inputs.suite != 'pair_condition' && inputs.suite != 'pair_intent' && inputs.suite != 'pair_forms' && inputs.suite != 'pair_preference'
     runs-on: windows-2025
     timeout-minutes: 25
     name: Calc visual input on Windows
@@ -130,7 +131,7 @@ jobs:
         run: throw 'The independent XLSX to CSV export did not match.'
 
   pair_client:
-    if: inputs.suite == 'pair_client' || inputs.suite == 'pair_condition' || inputs.suite == 'pair_intent' || inputs.suite == 'pair_preference'
+    if: inputs.suite == 'pair_client' || inputs.suite == 'pair_condition' || inputs.suite == 'pair_intent' || inputs.suite == 'pair_forms' || inputs.suite == 'pair_preference'
     name: Two-file voice and desktop check (${{ inputs.suite }})
     runs-on: windows-2025
     timeout-minutes: 28
@@ -240,30 +241,41 @@ jobs:
           retention-days: 5
           if-no-files-found: warn
       - name: Generate equally plausible columns, verify refusal, then stream two named decisions
-        if: inputs.suite == 'pair_intent'
+        if: inputs.suite == 'pair_intent' || inputs.suite == 'pair_forms'
         env:
-          SHIRO_PAIR_INTENT: '1'
+          PAIR_SUITE: ${{ inputs.suite }}
           SHIRO_LAB_PLAYBACK: '1'
           SHIRO_OFFICE_VOICE: '1'
         run: |
-          & .\.venv\Scripts\python.exe -B -m pytest -q tests/test_office_pair_intent.py tests/test_office_subset.py tests/test_office_reconcile.py
+          $options = @()
+          if ($env:PAIR_SUITE -eq 'pair_forms') {
+            $env:SHIRO_PAIR_FORMS = '1'
+            $folder = 'staging/office-forms'
+            $runtime = 'office_pair_forms_runtime'
+            $options = @('--forms')
+          } else {
+            $env:SHIRO_PAIR_INTENT = '1'
+            $folder = 'staging/office-intent'
+            $runtime = 'office_pair_intent_runtime'
+          }
+          & .\.venv\Scripts\python.exe -B -m pytest -q tests/test_office_pair_intent.py tests/test_office_inflect.py tests/test_office_subset.py tests/test_office_reconcile.py
           if ($LASTEXITCODE -ne 0) { throw 'Column contrast or filter mismatch' }
-          cargo test --quiet --locked --bin shiro sheet::compare::tests -- --include-ignored --test-threads=1
+          cargo test --quiet --locked --bin shiro sheet::compare:: -- --include-ignored --test-threads=1
           if ($LASTEXITCODE -ne 0) { throw 'Pair confirmation regression' }
           $seed = Get-Random -Minimum 1000000 -Maximum 990000000
           Write-Host "Independent synthetic pair seed $seed"
-          & .\.venv\Scripts\python.exe -B -m bench.office_pair_intent staging/office-intent --prepare $seed
+          & .\.venv\Scripts\python.exe -B -m bench.office_pair_intent $folder --prepare $seed @options
           if ($LASTEXITCODE -ne 0) { throw 'Failed to prepare the synthetic pair' }
-          cargo test --quiet --locked --bin shiro office_pair_intent_runtime -- --ignored --nocapture --test-threads=1
+          cargo test --quiet --locked --bin shiro $runtime -- --ignored --nocapture --test-threads=1
           if ($LASTEXITCODE -ne 0) { throw 'Named selection did not finish' }
-          & .\.venv\Scripts\python.exe -B -m bench.office_pair_intent staging/office-intent --verify --windows
+          & .\.venv\Scripts\python.exe -B -m bench.office_pair_intent $folder --verify --windows @options
           if ($LASTEXITCODE -ne 0) { throw 'Unverified goal, changed originals or incomplete output checks' }
       - name: Save both decisions, test inputs and local attachments
-        if: always() && inputs.suite == 'pair_intent'
+        if: always() && (inputs.suite == 'pair_intent' || inputs.suite == 'pair_forms')
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         with:
-          name: office-intent
-          path: staging/office-intent/**
+          name: ${{ inputs.suite == 'pair_forms' && 'office-forms' || 'office-intent' }}
+          path: ${{ inputs.suite == 'pair_forms' && 'staging/office-forms/**' || 'staging/office-intent/**' }}
           retention-days: 5
           if-no-files-found: warn
       - name: Verify field weights and create temporary spreadsheet examples

@@ -9,7 +9,9 @@ const LIMIT: &str = "Модуль разницы больше 100,00 ₽";
 const IDENTITY: &str = "44069a7bec1383d13f0e3549b41d104f5b9a0f48f3d1a4f0a5e70b922e5196a5";
 
 pub(super) fn target(index: usize, scene: &Path) -> Value {
-    let (folder, marker) = if index > 18 {
+    let (folder, marker) = if index > 20 {
+        ("office-forms", "shiro-office-forms-01")
+    } else if index > 18 {
         ("office-intent", "shiro-office-intent-01")
     } else {
         ("office-condition", "shiro-office-condition-01")
@@ -44,6 +46,18 @@ pub(super) fn target(index: usize, scene: &Path) -> Value {
             "Сравни выручку с поступлениями. В письмо разницы больше ста рублей.",
             LIMIT,
         ),
+        21 => (
+            630019,
+            "focused",
+            "Сравни цены с тарифами. В письмо разницы больше ста рублей.",
+            LIMIT,
+        ),
+        22 => (
+            630018,
+            "neutral",
+            "Сравни расходы и выплаты. В письмо разницы больше ста рублей.",
+            LIMIT,
+        ),
         _ => unreachable!(),
     };
     assert_eq!(payload["identity"], IDENTITY);
@@ -52,11 +66,14 @@ pub(super) fn target(index: usize, scene: &Path) -> Value {
     assert_eq!(payload["text"], text);
     let mut expected = json!({"query":label,"draft":true,"confirmed":false});
     if index > 18 {
-        expected["fields"] = if index == 19 {
+        expected["fields"] = if index % 2 == 1 {
             json!([0, 2])
         } else {
             json!([2, 0])
         };
+        if index > 20 {
+            expected["forms"] = json!(true);
+        }
     }
     assert_eq!(payload["expected"], expected);
     payload
@@ -68,31 +85,42 @@ fn office_pair_condition_runtime() {
     if std::env::var("SHIRO_PAIR_CONDITION").as_deref() != Ok("1") {
         return;
     }
-    runtime(false);
+    runtime([17, 18]);
 }
 
 #[test]
 #[ignore = "Две синтетические пары показателей и T-One под флагом SHIRO_PAIR_INTENT=1"]
 fn office_pair_intent_runtime() {
     if std::env::var("SHIRO_PAIR_INTENT").as_deref() == Ok("1") {
-        runtime(true);
+        runtime([19, 20]);
     }
 }
 
-fn runtime(named: bool) {
+#[test]
+#[ignore = "Новый учебный синтез с парой словоформ, SHIRO_PAIR_FORMS=1"]
+fn office_pair_forms_runtime() {
+    if std::env::var("SHIRO_PAIR_FORMS").as_deref() == Ok("1") {
+        runtime([21, 22]);
+    }
+}
+
+fn runtime(indices: [usize; 2]) {
+    let named = indices[0] >= 19;
+    let forms = indices[0] >= 21;
     for name in ["SHIRO_LAB_PLAYBACK", "SHIRO_OFFICE_VOICE"] {
         assert_eq!(std::env::var(name).as_deref(), Ok("1"));
     }
     let scene = std::env::current_dir()
         .unwrap()
         .join(if cfg!(windows) { "staging" } else { "runs" })
-        .join(if named {
+        .join(if forms {
+            "office-forms"
+        } else if named {
             "office-intent"
         } else {
             "office-condition"
         });
     assert_eq!(fs::read_dir(&scene).unwrap().count(), 8);
-    let indices = if named { [19, 20] } else { [17, 18] };
     for n in indices {
         target(n, &scene);
     }
@@ -131,6 +159,9 @@ fn runtime(named: bool) {
     let label = if named { "price" } else { "duplicate" };
     let (_, first) = plan::wave::listen(&mut lab, indices[0], None, &format!("{label}.json"));
     lab.view(label);
+    if forms {
+        text_rect(&lab.out, "Похожие названия. Проверь оба показателя");
+    }
     if named {
         approve(&mut lab, "approved_price", ["Цена ₽", "Тариф ₽"]);
     }
@@ -146,8 +177,16 @@ fn runtime(named: bool) {
     let (_, second) = plan::wave::listen(&mut lab, indices[1], Some(first), "amount.json");
     drop(second);
     lab.view("amount");
+    if forms {
+        text_rect(&lab.out, "Похожие названия. Проверь оба показателя");
+    }
     if named {
-        approve(&mut lab, "approved_amount", ["Выручка ₽", "Поступления ₽"]);
+        let names = if forms {
+            ["Расход ₽", "Выплата ₽"]
+        } else {
+            ["Выручка ₽", "Поступления ₽"]
+        };
+        approve(&mut lab, "approved_amount", names);
     }
     lab.app.state.mic = false;
     lab.app.state.input_ready = false;
