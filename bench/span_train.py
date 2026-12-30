@@ -125,7 +125,7 @@ def make_batches(rows, size, seed):
 
 
 @torch.inference_mode()
-def measure(model, inputs, dev):
+def measure(model, inputs, dev, abstain=False):
     model.eval()
     data = [windows(inputs.tok, item.question, item.context) for item in dev]
     pending = sorted(
@@ -140,7 +140,11 @@ def measure(model, inputs, dev):
     tokens = []
     for entry, rows in zip(dev, data, strict=True):
         result = rank(entry.context, rows, [pred[id(r)] for r in rows])
-        phrase = result.quote(entry.context) if result else ""
+        phrase = (
+            result.quote(entry.context)
+            if result and (not abstain or result.score > 0)
+            else ""
+        )
         em, f1 = overlap(phrase, entry.expected())
         tokens.append((em, f1, float(result is not None and result.score > 0)))
     return {
@@ -201,7 +205,11 @@ def fit(args):
 
         tr += make(args.notes)
         dev += make(405, dev=True)
-    if args.short:
+    twin_count = getattr(args, "twin", 0)
+    penalty = getattr(args, "pair_loss", 0.0)
+    if not 0 <= penalty <= 1 or penalty and not twin_count:
+        raise ValueError("expected 0 <= pair-loss <= 1 with paired training")
+    if args.short and not twin_count:
         from bench.short_notes import generate as memos
 
         if args.notes or args.scope_only or args.office or args.limit:
@@ -210,22 +218,35 @@ def fit(args):
             raise ValueError("invalid number of memos or replay items")
         tr = memos(args.short) + random.Random(args.seed).sample(tr, args.replay)
         dev = memos(810, dev=True)
-    pairs = training(tr, inputs.tok)
+    if twin_count:
+        from bench.memo_loss import batches, objective, samples
+
+        if args.limit or args.notes or args.office or args.scope_only or args.batch % 2:
+            raise ValueError("use an even batch and independent memo samples")
+        twins, fill, dev = samples(
+            tr, inputs.tok, twin_count, args.short, args.replay, args.seed
+        )
+        size = 2 * len(twins) + len(fill)
+        examples = 2 * len(twins) + args.short + args.replay
+    else:
+        pairs = training(tr, inputs.tok)
+        size = len(pairs)
+        examples = len(tr)
     state = load_file(str(args.resume)) if args.resume else None
     net = SpanNet(args.src, adapter=state is not None and "adapter.weight" in state)
     if state:
         net.load_state_dict(state)
     del state
     opt = optimizer(net, args.optim, args.lr)
-    total = math.ceil(len(pairs) / args.batch) * args.epochs
+    total = math.ceil(size / args.batch) * args.epochs
     stats = {
         "arguments": {
             k: str(v) if isinstance(v, Path) else v
             for k, v in vars(args).items()
             if k not in {"base", "src", "raw", "out", "resume"}
         },
-        "train": len(tr),
-        "windows": len(pairs),
+        "train": examples,
+        "windows": size,
         "dev": len(dev),
         "steps": total,
         "params": sum(x.numel() for x in net.parameters()),
@@ -244,7 +265,12 @@ def fit(args):
     for epoch in range(args.epochs):
         net.train()
         losses = []
-        for batch in make_batches(pairs, args.batch, args.seed + epoch):
+        schedule = (
+            batches(twins, fill, args.batch, args.seed + epoch)
+            if twin_count
+            else ((b, 0) for b in make_batches(pairs, args.batch, args.seed + epoch))
+        )
+        for batch, matches in schedule:
             step += 1
             scale = min(1.0, step / max(8, int(total * 0.08))) * (
                 1.0 - 0.9 * step / total
@@ -253,8 +279,14 @@ def fit(args):
                 group["lr"] = args.lr * ratio * scale
             rows, tgt = zip(*batch, strict=True)
             opt.zero_grad(set_to_none=True)
-            logits = net(*inputs.batch(rows))
-            loss = F.cross_entropy(logits, torch.tensor(tgt))
+            args_in = inputs.batch(rows)
+            logits = net(*args_in)
+            target = torch.tensor(tgt)
+            loss = (
+                objective(logits, target, args_in[1], matches, penalty)
+                if twin_count
+                else F.cross_entropy(logits, target)
+            )
             loss.backward()
             torch.nn.utils.clip_grad_norm_(
                 net.parameters(), 1.0, error_if_nonfinite=True
@@ -273,7 +305,7 @@ def fit(args):
         save_file(net.state_dict(), str(out / "last.safetensors"))
         if args.save_each:
             save_file(net.state_dict(), str(out / f"epoch-{epoch + 1}.safetensors"))
-        scores = measure(net, inputs, dev)
+        scores = measure(net, inputs, dev, abstain=bool(twin_count))
         row = {
             "epoch": epoch + 1,
             "steps": step,
@@ -311,6 +343,8 @@ if __name__ == "__main__":
     p.add_argument("--notes", type=int, default=0)
     p.add_argument("--short", type=int, default=0)
     p.add_argument("--replay", type=int, default=0)
+    p.add_argument("--twin", type=int, default=0)
+    p.add_argument("--pair-loss", type=float, default=0.0)
     p.add_argument("--optim", choices=("adam", "shira", "packed"), default="shira")
     p.add_argument("--resume", type=Path)
     p.add_argument("--online", action="store_true")
