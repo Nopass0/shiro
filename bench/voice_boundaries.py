@@ -23,6 +23,7 @@ from bench.voice_clock import ROOT, digest
 from shira.hearing import Listener
 from shira.language import clean
 from shira.mel_boundaries import Boundaries
+from shira.mel_pacing import frame_count
 from shira.mel_sampler import DesktopVoice
 
 RATE = 24000
@@ -136,7 +137,7 @@ def gather(voice, style, text):
 
     def condition(value, kind, stop):
         args = old(value, kind, stop)
-        n = args[0] + (args[4].shift if len(args) > 4 else 0)
+        n = frame_count(args)
         pieces.append(
             {
                 "text": value,

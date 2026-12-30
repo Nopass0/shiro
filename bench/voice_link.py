@@ -253,9 +253,12 @@ class Clock:
         if result is not None:
             plain = lead(text).replace("+", "")
             n = result[0]
-            spans = np.bincount(self.idx[:n], minlength=len(plain))
-            assert int(spans.sum()) == n
-            self.records.append((plain, spans, len(result) > 3))
+            rows = self.idx[result[5]] if len(result) > 5 else self.idx[:n]
+            spans = np.bincount(rows, minlength=len(plain))
+            assert int(spans.sum()) == len(rows)
+            self.records.append(
+                (plain, spans, len(result) > 3 and result[3] is not None)
+            )
         return result
 
 

@@ -82,7 +82,7 @@ class Trace:
 
     def capture(self, *args):
         result = self.original(*args)
-        if result is not None and len(result) > 4:
+        if result is not None and len(result) > 4 and result[4] is not None:
             if self.intro is not None:
                 raise AssertionError("repeated gesture")
             self.intro = result[4]

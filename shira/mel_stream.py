@@ -7,7 +7,15 @@ import operator
 
 import numpy as np
 
-from . import mel_coda, mel_emphasis, mel_links, mel_numbers, mel_packet, mel_questions
+from . import (
+    mel_coda,
+    mel_emphasis,
+    mel_links,
+    mel_numbers,
+    mel_pacing,
+    mel_packet,
+    mel_questions,
+)
 from .articulation import lead, margins
 from .mel import Synth, durations, letters, segment, stretch
 from .mel_dialogue import mix_pause, release
@@ -365,9 +373,23 @@ class StreamingSynth(Synth):
                     return n, cond, prior, pause, intro
             if pause is not None:
                 return n, cond, prior, pause
+            boundaries = self.settings.get("pacing")
+            if (
+                boundaries is not None
+                and clusters is not None
+                and clusters.source == mel_emphasis.SOURCE
+                and links is None
+                and cue is None
+                and not self.settings.get("marked")
+            ):
+                rows = mel_pacing.quiet_rows(
+                    plain, spans, prior, self.settings["rate"], boundaries
+                )
+                if rows is not None:
+                    return n, cond, prior, None, None, rows
         return n, cond, prior
 
-    def _emit(self, n, cond, prior, rng, stop, pause=None, intro=None):
+    def _emit(self, n, cond, prior, rng, stop, pause=None, intro=None, rows=None):
         cfg = self.settings
         # Draw once for the complete sentence. A partial draw could change both
         # this sentence and the next one for the same random seed.
@@ -392,7 +414,7 @@ class StreamingSynth(Synth):
         # prefix can be streamed before the first flow solve is needed.
         source_n = n
         skip, shift = (intro.cut, intro.shift) if intro is not None else (0, 0)
-        n += shift
+        n = n + shift if rows is None else len(rows)
         mel = np.empty((n, 100), np.float32)
         if intro is not None:
             mel[: len(intro.mel)] = intro.mel
@@ -416,8 +438,11 @@ class StreamingSynth(Synth):
                     tail = batch
                 if start and ((start > self.first and batch > 64) or n - right <= tail):
                     goal = n
-                if goal - shift > max(filled, skip):
-                    pairs = (goal - shift + 1) // 2
+                # The solver's halo and deterministic noise live in the
+                # source clock even when the vocoder skips silent frames.
+                target = goal - shift if rows is None else int(rows[goal - 1]) + 1
+                if target > max(filled, skip):
+                    pairs = (target + 1) // 2
                     if not solve.advance(pairs, stop):
                         return
                     sl = slice(filled // 2, pairs)
@@ -428,13 +453,18 @@ class StreamingSynth(Synth):
                     y = value.reshape(-1, 100)[: last - filled] * 2 - 2
                     if not np.isfinite(y).all():
                         raise ValueError("invalid mel prediction")
-                    first = max(filled, skip)
-                    dest = mel[first + shift : last + shift]
-                    dest[:] = np.clip(y[first - filled :], -11.625, 5.375)
-                    if pause is not None:
-                        mix_pause(dest, first, pause)
-                    if intro is not None:
-                        intro.soften(dest, first)
+                    if rows is not None:
+                        begin, finish = np.searchsorted(rows, (filled, last))
+                        indices = rows[begin:finish] - filled
+                        mel[begin:finish] = np.clip(y[indices], -11.625, 5.375)
+                    else:
+                        first = max(filled, skip)
+                        dest = mel[first + shift : last + shift]
+                        dest[:] = np.clip(y[first - filled :], -11.625, 5.375)
+                        if pause is not None:
+                            mix_pause(dest, first, pause)
+                        if intro is not None:
+                            intro.soften(dest, first)
                     filled = last
                 if stop():
                     return

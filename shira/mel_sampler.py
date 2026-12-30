@@ -19,6 +19,7 @@ from .mel_dialogue import Dialogue
 from .mel_diction import Diction
 from .mel_expression import Expression, blend
 from .mel_gestures import Gestures
+from .mel_pacing import frame_count
 from .mel_profile import VoiceProfile
 from .mel_reactions import Reactions, select
 from .mel_release import Release
@@ -126,6 +127,7 @@ class DesktopVoice:
         boundaries=True,
         links=True,
         numbers=True,
+        pacing=False,
     ):
         front = ArticulatedFront if articulation else RussianFront
         self.front = front(base / "accent.bin")
@@ -157,6 +159,7 @@ class DesktopVoice:
         self.breaths = bool(breaths)
         self.connected = bool(connected)
         self.links = bool(links)
+        self.pacing = bool(pacing)
         self.numbers = bool(numbers)
         self.questions = bool(questions)
         self.fluent = bool(fluent)
@@ -310,6 +313,7 @@ class DesktopVoice:
             diction=self.diction,
             word_release=self.word_release,
             clusters=self.clusters,
+            pacing=self.boundaries if self.pacing else None,
             questions=(
                 self.questions
                 and not marked
@@ -459,7 +463,7 @@ class DesktopVoice:
                 args = self.synth._condition(sentence, kind, stop)
             if args is None or stop():
                 return
-            n = args[0] + (args[4].shift if len(args) > 4 else 0)
+            n = frame_count(args)
             offset = 0
             for frame in self.synth._emit(*args[:3], rng, stop, *args[3:]):
                 if stop():
