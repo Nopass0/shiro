@@ -1,0 +1,108 @@
+{
+  "seed": 1347571,
+  "weights": "8210256cd4f43d07eea9c3b1fb9aab94ed6dbe624e4ec2762556c413fd60b1b5",
+  "source": "Учебный синтез cl15. Поток T-One по 32 мс, без аудиоустройства.",
+  "baseline_refused": true,
+  "cases": [
+    {
+      "fields": [
+        0,
+        2
+      ],
+      "matched": 10,
+      "differences": 6,
+      "delta": "0.00",
+      "selected": 0
+    },
+    {
+      "fields": [
+        2,
+        0
+      ],
+      "matched": 10,
+      "differences": 6,
+      "delta": "0.00",
+      "selected": 2
+    }
+  ],
+  "transport": "Win32 WM_PRINTCLIENT",
+  "frames": 19,
+  "confirmations": 11,
+  "spoken": {
+    "price": {
+      "source": "Сравни цены с тарифами. В письмо разницы больше ста рублей.",
+      "result": {
+        "confirmed": false,
+        "draft": true,
+        "fields": [
+          0,
+          2
+        ],
+        "forms": true,
+        "query": "Модуль разницы больше 100,00 ₽"
+      },
+      "wav": "spoken-21.wav",
+      "sha256": "0e242b46ea12b25bb76fe16bd6f87e54660ab2b60e184f2b4f4a7002fd5f7cc7",
+      "text": "сравни цены с тарифами в письмо разницы больше ста рублей",
+      "voiced_segments": 1,
+      "partials": 11,
+      "pcm_duration_ms": 3968,
+      "startup_ms": 3327,
+      "sent_ms": 5344,
+      "skew_p95_ms": 0,
+      "skew_max_ms": 0,
+      "events_sound": 12,
+      "last_heard_ms": 4638,
+      "plan_ms": 4641,
+      "after_last_heard_ms": 3,
+      "after_pcm_ms": 417
+    },
+    "amount": {
+      "source": "Сравни расходы и выплаты. В письмо разницы больше ста рублей.",
+      "result": {
+        "confirmed": false,
+        "draft": true,
+        "fields": [
+          2,
+          0
+        ],
+        "forms": true,
+        "query": "Модуль разницы больше 100,00 ₽"
+      },
+      "wav": "spoken-22.wav",
+      "sha256": "bd3243023846ee970e48d8fd88c0404a1cd06e6b1f30a8d6c5f6f2cee23960b2",
+      "text": "сравни расходы и выплаты в письмо разницы больше ста рублей",
+      "voiced_segments": 1,
+      "partials": 13,
+      "pcm_duration_ms": 4053,
+      "startup_ms": 0,
+      "sent_ms": 5440,
+      "skew_p95_ms": 0,
+      "skew_max_ms": 0,
+      "events_sound": 14,
+      "last_heard_ms": 4696,
+      "plan_ms": 4699,
+      "after_last_heard_ms": 3,
+      "after_pcm_ms": 390
+    }
+  },
+  "total_ms": 22861,
+  "selection_ms": 511,
+  "morphology": {
+    "office-inflect.bin": "bf6de7322df7e8dd02595d62adb39ec710bad44e1a23a4ae3c555e88d2b8624c",
+    "office-endings.bin": "f22fd51dc9e923e5a6744a95e3f3540ddee222087d92a5fa6ea0de77ea3896f1"
+  },
+  "book": "2e1f57024319ee375e7950cf42e6e1c23849f5be8dc6311d5c3b150f91345a2e",
+  "draft": "e1610025eb6067def61328f567c459a1ec751ff79d7a2d0a1676c89da15bd00c",
+  "attachment": "40d98258b176bbe11b697e9902936cf8313acb089a8c815398aaceca9de6f964",
+  "recipients": 0,
+  "all_rows": 16,
+  "unmatched": 6,
+  "selected": 2,
+  "equal_totals": true,
+  "total": "22765.95",
+  "delta": [
+    "-100.01",
+    "100.01"
+  ]
+}

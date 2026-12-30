@@ -3,10 +3,11 @@
 from __future__ import annotations
 
 import argparse
+from functools import partial
 from pathlib import Path
 
 from .office_outbox_movie import commentary
-from .office_pair_intent import SPEC, verify
+from .office_pair_intent import FORMS, SPEC, verify
 from .office_request_movie import FPS, sec
 from .office_subset_movie import PairConditions
 
@@ -24,8 +25,8 @@ class IntentMovie(PairConditions):
     reader = staticmethod(verify)
     first = "ambiguous"
 
-    def __init__(self, folder):
-        super().__init__(folder, windows=True)
+    def __init__(self, folder, *, windows=True):
+        super().__init__(folder, windows=windows)
         self.scenes = [
             (
                 "Какую пару сверить?",
@@ -77,6 +78,57 @@ class IntentMovie(PairConditions):
         self.cues[4][-1] = (0.24, self.frames["review"], (201, 390, 887, 815))
 
 
+class FormsMovie(IntentMovie):
+    lines = (
+        ("neutral", "В каждом файле два столбца с суммами. Какие сравнить?"),
+        ("neutral", "Сто рублей ровно. Это ещё в пределах нормы."),
+        ("focused", "Итоги совпали. Зато в двух заказах разница больше ста рублей."),
+        ("calm", "Черновик готов. Проверьте сводку во вложении."),
+    )
+    title = "ШИРО     /     СЛОВА И СТОЛБЦЫ"
+    specs = FORMS
+    tags = ("choice", "prices", "threshold", "costs", "matched", "draft")
+    reader = staticmethod(partial(verify, forms=True))
+
+    def __init__(self, folder, *, windows=True):
+        super().__init__(folder, windows=windows)
+        self.scenes[0] = (
+            "Подходят две пары",
+            "У каждой пары совпали суммы в десяти заказах из шестнадцати. Одних чисел для выбора мало.",
+            "Ши́ро ждёт уточнения",
+            "Порог для двух команд один и тот же. Проверим, меняет ли голос выбор полей.",
+        )
+        self.scenes[1] = (
+            "Цена и тариф",
+            "Сказано «цены с тарифами». Заголовки в единственном числе. Ши́ро предлагает пару и ждёт подтверждения.",
+        )
+        self.scenes[2] = (
+            "Ровно 100 ₽",
+            "Это самая большая разница. Нужны суммы строго больше ста рублей.",
+            "Файлов пока нет",
+            "Тест очистил условие. Обе таблицы остаются открыты.",
+        )
+        self.scenes[3] = (
+            "Расход и выплата",
+            "Изменились названия в просьбе. Ши́ро нашла другие столбцы. Слово «расходы» дополнительно проверил словарь.",
+        )
+        self.scenes[4] = (
+            "Два заказа",
+            "Порог превышен на одну копейку в каждом из двух заказов. Разницы взаимно погасились.",
+            "−100,01 ₽    и    +100,01 ₽",
+            "Без модели словоформ программа отказалась выбирать показатели по обеим расшифровкам.",
+        )
+        self.scenes[5] = (
+            "Письмо без адресата",
+            "Вложена сводка с количеством расхождений. Все исходные строки остались в локальной книге.",
+            f"Сеанс за {sec(self.values['total_ms'])}",
+            "Каждое сохранение подтвердил тест. Отправки нет. Оригиналы проверены и остались без изменений.",
+        )
+        self.sizes[0] = round(5.8 * FPS)
+        self.sizes[4] = round(6.7 * FPS)
+        self.sizes[5] = round(5.6 * FPS)
+
+
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("folder", type=Path)
@@ -84,7 +136,11 @@ if __name__ == "__main__":
     cli.add_argument("out", type=Path)
     cli.add_argument("--base", type=Path)
     cli.add_argument("--preview", action="store_true")
+    cli.add_argument("--forms", action="store_true")
     args = cli.parse_args()
+    cls = FormsMovie if args.forms else IntentMovie
     if args.base:
-        commentary(args.voice, args.base, 734531, lines=IntentMovie.lines)
-    IntentMovie(args.folder).publish(args.out, args.voice, images=args.preview)
+        commentary(
+            args.voice, args.base, 745541 if args.forms else 734531, lines=cls.lines
+        )
+    cls(args.folder).publish(args.out, args.voice, images=args.preview)
