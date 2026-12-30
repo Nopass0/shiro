@@ -1,0 +1,52 @@
+{
+  "files": {
+    "bench/StrideRun.java": "c3d246f9244b7d48bc3a02bb13877533f5ee80a416f0f45a1e9d4c001a8fb0e5",
+    "bench/motion_stride.py": "37546e4f57403d571d45a816b422d6526f09a42180a22e10575e5f6fe3a7e5be",
+    "reports/motion-stride-fit.json": "45999bc22d287fe36ff367347f6b7f018fb878b7b3a085c4f0b335228a4fedb4",
+    "reports/motion-still-course-freeze.json": "b4dcdbb54c1099df1f8d5c6592f11f3c9e7d265bb22ce5449bd0ca2cd71a922d",
+    "reports/motion-stride-dev.json": "ee3959db441b862ac83d5c5dfb1149ca4fca44f2bd37a79adfee985580728ee1",
+    "scripts/motion_fresh.py": "c8c94819c68996263a43e7cad12642f7fb2b209159f30553e621d1a199a4bb55"
+  },
+  "jar": "e50a3322f4b535987f3bb0d57a48d7acecf0aaa2b035bcf83e165fa705af7261",
+  "stride": "e7a35547bf911dc3b7829c1d223a0cbfe6a9c7f5e71d614f86cd34678b04ab22",
+  "fleck": "09a73e7dc63807b512062811145299fd36c2226c08d6e8841e691a1751ec65bd",
+  "trained": [
+    16000,
+    16639
+  ],
+  "pilot": [
+    26000,
+    26023
+  ],
+  "new_maps": {
+    "ordinary": [
+      80321,
+      80368
+    ],
+    "perspective": [
+      97001,
+      97048
+    ]
+  },
+  "scheduled": 5568,
+  "arms": [
+    "pace",
+    "stride"
+  ],
+  "skins": [
+    "clear",
+    "together"
+  ],
+  "minimum": {
+    "20": 0.95,
+    "10": 0.85,
+    "5": 1.8,
+    "mixed": 0.85,
+    "drop": 0.85
+  },
+  "criteria": "Each terrain and overlay group independently. At 20 frames/s preserve every outcome. At 10, mixed and drop require a positive paired lower endpoint for finishes. At 5 use gates per attempt with no more than 0.02 fewer than pace. At all rates require the stated minima and no actions on stale or skipped input by either actor. On safety probes require every trial to have input before tick 57, release then, and remain off. Require cancellation on the same tick, fourth repeat at 60 for frozen images. Blank probe only without overlay. Both starts for performance, rolling only for interruptions.",
+  "physics": "20 steps/s simulation, input requested per step, no more than one movement per fresh observation. Commands run through trial guards. No game or physical input devices.",
+  "interval": "Paired by layout, both start states together, percentile 95%, no multiplicity adjustment",
+  "resamples": 4096,
+  "seed": 352973
+}

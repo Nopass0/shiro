@@ -1,0 +1,78 @@
+{
+  "inputs": {
+    "bench/MotionCourse.java": "1d7aaa881123adf8f6517c6823ba562a67ebf9f001825919dfba0ce467077723",
+    "bench/CourseBrain.java": "6fb499c516f0705b1e8e604e574e411d93b3342134fa0fe1b58360a4083bd58e",
+    "bench/CoursePace.java": "e2dd38b82243ae4f1a20bd9df7c39127c052f95c62cd280815b497c49bab4f99",
+    "integrations/motion/still/Delta.java": "29f24d29e24540a804429d369058aa4e383453579670199a4edf0239ed1a669d",
+    "integrations/motion/still/Still.java": "f5fcff3afa405299324e0f3b39d0ececc2b7a9e4901bf6f3f48d25090a766680",
+    "bench/StillCourse.java": "b37b4e6d5b25c7454d724ea0eb309a8cfc01e50341e97e9dc65ef652819f1126",
+    "bench/Stride.java": "00d1ccb073f99c8e0ce8acc4c92f5376e559ac48002c2c81642609287eaab033",
+    "bench/StrideCoach.java": "e4fc800b3740154864c17a8ab57f39d1a0cab84e875ffb8e8c984cc5714a869f",
+    "bench/motion_stride_fit.py": "5eae407f3511125b58763c7fd9151837c5eeb56b43378ca8a84f9c8a155d31fd",
+    "shira/optim.py": "8911b9edd5f586aad6017bbbc7a600fd376e86fc17eb57f48c4f7a16a8095393",
+    "models/motion/course.bin": "44c212dd12b7c38d6f662c4ac871bdedea135cb57762591d76cc385b857f0f26"
+  },
+  "optimizer": "ShiraStep",
+  "pytorch": "2.8.0+cpu",
+  "parameters": 6427,
+  "bytes": 25712,
+  "phases": [
+    {
+      "start": 16000,
+      "count": 384,
+      "sha256": "999e2df464e2bf00d810c79011909be16a6729320dbde9ca64ad16f23810dbe5",
+      "samples": 24602,
+      "datasets": [
+        "94bd149707922eba994ee74c188a201c6243719f977464faec3f2e042ae125b6"
+      ],
+      "eligible": 6093,
+      "requested": 4242,
+      "lateral": 160,
+      "updates": 1700,
+      "snapshots": [
+        [
+          1,
+          0.5519298
+        ],
+        [
+          851,
+          0.0811041
+        ],
+        [
+          1700,
+          0.067943
+        ]
+      ],
+      "seed": 580107
+    },
+    {
+      "start": 16384,
+      "count": 256,
+      "sha256": "e7a35547bf911dc3b7829c1d223a0cbfe6a9c7f5e71d614f86cd34678b04ab22",
+      "samples": 40785,
+      "datasets": [
+        "94bd149707922eba994ee74c188a201c6243719f977464faec3f2e042ae125b6",
+        "baf27bed0f5a6194e26b48baf1aa5a99122817822c134338087e5a723d44c9b3"
+      ],
+      "eligible": 10086,
+      "requested": 7010,
+      "lateral": 229,
+      "updates": 2600,
+      "snapshots": [
+        [
+          1,
+          0.7284002
+        ],
+        [
+          1301,
+          0.1033163
+        ],
+        [
+          2600,
+          0.0988659
+        ]
+      ],
+      "seed": 580107
+    }
+  ]
+}
