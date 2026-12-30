@@ -274,3 +274,46 @@ def test_field_move_invalidates_a_compiled_binding(actions):
     changed["nodes"][0]["box"] = [0.22, 0.22, 0.6, 0.26]
     r = actions.advance(changed)
     assert "action" not in r and actions.task is None and r["status"] == "error"
+
+
+@pytest.mark.skipif(
+    not Path(".local/models/ru_tokens.json").is_file(), reason="Russian encoder"
+)
+def test_new_request_on_empty_profile(tmp_path):
+    from bench.request_probe import baseline, read_request
+
+    memory = Memory(tmp_path)
+    host = Actions(Path("models"), Path(".local/models"), memory)
+    assert host.router.requests
+    for name, city in (
+        ("Ника", "Рязань"),
+        ("Илья", "Орёл"),
+        ("Роза", "Ростов-на-Дону"),
+        ("Жанна", "Киров"),
+        ("Никита", "Омск"),
+        ("Лидия", "Пенза"),
+    ):
+        q = (
+            f"В графу «Имя» впиши, пожалуйста, «{name}», затем в графу «Город» "
+            f"давай внесём «{city}», потом в строку «Подпись» нужно напечатать «{name}, {city}»."
+        )
+        result = read_request(host, {"screen": shot(), "text": q})
+        assert [t for _, t in result["read"][1:]] == [G.TYPE] * 3
+        for label, value in zip(
+            ("Имя", "Город", "Подпись"), (name, city, f"{name}, {city}"), strict=True
+        ):
+            assert (
+                result["action"]["label"] == label and result["action"]["op"] == A.CLICK
+            )
+            assert result["source"] in ("joint", "tokens")
+            result = read_request(host, {"screen": shot("edit")})
+            assert not result["read"] and result["action"]["arg"] == value
+            assert result["action"]["proof"] == "lesson-edit"
+            assert result["action"]["op"] == A.TYPE
+            result = read_request(
+                host, {"screen": dict(shot("edit"), field_checked=True)}
+            )
+            assert not result["read"]
+        assert result["status"] == "done" and not memory.skills()
+        assert all(t != G.TYPE for _, t in baseline(host.router, q))
+    memory.close()

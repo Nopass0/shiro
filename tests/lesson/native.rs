@@ -23,6 +23,10 @@ impl Drop for AutoClose {
     }
 }
 
+fn direct() -> bool {
+    std::env::var("SHIRO_REQUEST_TEST").as_deref() == Ok("yes")
+}
+
 struct Planner {
     stdin: std::process::ChildStdin,
     stdout: BufReader<std::process::ChildStdout>,
@@ -33,7 +37,15 @@ impl Planner {
     fn init() -> Self {
         let mut child = AutoClose(
             Command::new("python")
-                .args(["-u", "-m", "bench.lesson_probe"])
+                .args([
+                    "-u",
+                    "-m",
+                    if direct() {
+                        "bench.request_probe"
+                    } else {
+                        "bench.lesson_probe"
+                    },
+                ])
                 .stdin(Stdio::piped())
                 .stdout(Stdio::piped())
                 .spawn()
@@ -45,7 +57,11 @@ impl Planner {
             child,
         };
         let reply = p.receive();
-        assert_eq!(reply["fields"], json!(["имя", "город"]));
+        if direct() {
+            assert_eq!(reply["mode"], "direct");
+        } else {
+            assert_eq!(reply["fields"], json!(["имя", "город"]));
+        }
         p
     }
     fn receive(&mut self) -> Value {
@@ -126,6 +142,10 @@ fn exercise(folder: &Path, brain: &mut Planner, test: usize, names: [&str; 2]) -
     let halt = Halt::default();
     let signature = names.join(", ");
     let args = [names[0], names[1], signature.as_str()];
+    let text = format!(
+        "В графу «Имя» впиши, пожалуйста, «{}», затем в графу «Город» давай внесём «{}», потом в строку «Подпись» нужно напечатать «{}».",
+        args[0], args[1], args[2]
+    );
     let mut trace = Vec::new();
     let mut screen = desktop::inspect(win.clone(), false, halt.clone()).unwrap();
     let mut blocked = None;
@@ -134,7 +154,11 @@ fn exercise(folder: &Path, brain: &mut Planner, test: usize, names: [&str; 2]) -
         check_frame(folder, test, step, &screen);
         let mut request = json!({"screen":&screen});
         if step == 0 {
-            request["values"] = json!(names);
+            if direct() {
+                request["text"] = json!(text);
+            } else {
+                request["values"] = json!(names);
+            }
         }
         let then = Instant::now();
         let result = brain.predict(request);
@@ -149,6 +173,22 @@ fn exercise(folder: &Path, brain: &mut Planner, test: usize, names: [&str; 2]) -
                 .is_some_and(|g| !g.is_empty() && g.iter().all(|x| x == 3)),
             "{result}"
         );
+        if direct() {
+            let reads = result["read"].as_array().unwrap();
+            if step == 0 {
+                assert_eq!(reads.len(), 4, "{result}");
+                assert_eq!(reads[0][0], text);
+                assert!(reads[1..].iter().all(|pair| pair[1] == 3));
+            } else {
+                assert!(reads.is_empty());
+            }
+            if step < 6 {
+                assert!(
+                    matches!(result["source"].as_str(), Some("joint" | "tokens")),
+                    "{result}"
+                );
+            }
+        }
         if step == 6 {
             assert_eq!(result["status"], "done");
             assert!(result.get("action").is_none());
@@ -183,7 +223,7 @@ fn exercise(folder: &Path, brain: &mut Planner, test: usize, names: [&str; 2]) -
         let ticks = desktop::profile_finish();
         trace.push(
             json!({"step":step,"proposal":proposal,"plan":result["plan"],"source":result["source"],
-            "network_goals":result["network_goals"],"decision_us":result["decision_us"],
+            "read":result["read"], "network_goals":result["network_goals"],"decision_us":result["decision_us"],
             "with_pipe_us":latency,"perform_us":perform_us, "trace_us":ticks}),
         );
         if ((test == 3 || test == 4) && step == 0) || (test == 5 && step == 1) {
@@ -217,7 +257,19 @@ fn exercise(folder: &Path, brain: &mut Planner, test: usize, names: [&str; 2]) -
     };
     assert_eq!(actual, expected);
     assert_eq!(blocked.is_some(), test >= 3);
-    json!({"test":test,"actions":trace,"native_checks":checks,"observed":actual,"stop":blocked})
+    let mut outcome = json!({"test":test,"actions":trace,"native_checks":checks,"observed":actual,"stop":blocked});
+    if direct() {
+        let control = brain.predict(json!({"ablate": text}));
+        let base = control["base"].as_array().unwrap();
+        assert_eq!(base.len(), 3);
+        assert!(base
+            .iter()
+            .enumerate()
+            .all(|(idx, row)| row[1] != 3 && row[0] == outcome["actions"][0]["read"][idx + 1][0]));
+        outcome["request"] = json!(text);
+        outcome["baseline"] = control["base"].clone();
+    }
+    outcome
 }
 
 #[test]
@@ -244,7 +296,7 @@ fn real_controls_with_swapped_focus_and_truncated_text() {
     // Counterbalance startup effects. Same hardware/process, same six
     // layouts and same approval gates. Each row starts a fresh child.
     let mut pairs = Vec::new();
-    for mode in [0, 1, 1, 0] {
+    for mode in [0, 1, 1, 0].into_iter().filter(|_| !direct()) {
         desktop::compare_tree_calls(mode == 1);
         let _client = desktop::keep_automation().unwrap();
         for test in 0..3 {
