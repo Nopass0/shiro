@@ -1,0 +1,80 @@
+{
+  "acoustic_source": "44069a7bec1383d13f0e3549b41d104f5b9a0f48f3d1a4f0a5e70b922e5196a5",
+  "recognition": "b7e843dee0e656374e778171f9eaf0fbf2cc40c3226da45b903f81d5f17d4c59",
+  "verified_training_utterances": 18316,
+  "prompt_signature": "0287e5eb1e209bf76c6b4b6e65ae6d668c3e02c5bb2528de2713c75aa60bc721",
+  "pads_ms": [
+    0,
+    220
+  ],
+  "forty_five": {
+    "stock": {
+      "items": 20,
+      "words_per_view": 177,
+      "changed": 0,
+      "target_correct": 40,
+      "word_errors": 20,
+      "mean_margin": 6.6468,
+      "duration_ms": 3739.7333,
+      "hnr_db": 11.2276,
+      "tail_dbfs": -20.3955
+    },
+    "longer": {
+      "items": 20,
+      "words_per_view": 177,
+      "changed": 18,
+      "target_correct": 40,
+      "word_errors": 20,
+      "mean_margin": 6.5996,
+      "duration_ms": 3769.0667,
+      "hnr_db": 11.184,
+      "tail_dbfs": -19.1753
+    },
+    "extra": {
+      "items": 20,
+      "words_per_view": 177,
+      "changed": 20,
+      "target_correct": 40,
+      "word_errors": 20,
+      "mean_margin": 6.5408,
+      "duration_ms": 3769.0667,
+      "hnr_db": 11.1907,
+      "tail_dbfs": -18.4909
+    }
+  },
+  "other_tens": {
+    "stock": {
+      "items": 12,
+      "words_per_view": 89,
+      "changed": 0,
+      "target_correct": 24,
+      "word_errors": 12,
+      "mean_margin": 7.0512,
+      "duration_ms": 3152.8889,
+      "hnr_db": 11.3408,
+      "tail_dbfs": -18.8494
+    },
+    "longer": {
+      "items": 12,
+      "words_per_view": 89,
+      "changed": 12,
+      "target_correct": 24,
+      "word_errors": 12,
+      "mean_margin": 7.1497,
+      "duration_ms": 3177.7778,
+      "hnr_db": 11.2078,
+      "tail_dbfs": -18.0185
+    },
+    "extra": {
+      "items": 12,
+      "words_per_view": 89,
+      "changed": 12,
+      "target_correct": 24,
+      "word_errors": 13,
+      "mean_margin": 6.977,
+      "duration_ms": 3178.6667,
+      "hnr_db": 11.2118,
+      "tail_dbfs": -16.8622
+    }
+  }
+}
