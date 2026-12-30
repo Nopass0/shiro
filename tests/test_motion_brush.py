@@ -104,3 +104,33 @@ def test_metrics_separate_attack_from_still_and_useful_small_deltas():
     assert saved["fine"] == 2 and saved["helpful_fine"] == 1
     assert saved["helpful_gain_deg"] == pytest.approx(0.001)
     assert saved["fine_l1_change"] == pytest.approx(0)
+
+
+def test_internal_segments_of_random_runs_match_the_proof():
+    rng = np.random.default_rng(81917)
+    z = np.zeros((64, 4, 160), cache.DTYPE)
+    proposals = rng.uniform(-0.009, 0.009, (*z.shape, 2)).astype("f")
+    possible = rng.random(z.shape) > 0.25
+    possible[..., 0] = False
+    decisions = b.bounded(proposals, possible)
+    assert decisions.sum() > 1_000
+    b.validate(z, proposals, decisions)
+    prefix = np.cumsum(
+        np.where(decisions[..., None], proposals, 0).astype("d"), axis=-2
+    )
+    prefix = np.pad(prefix, ((0, 0), (0, 0), (1, 0), (0, 0)))
+    for length in (1, 2, 3, 20, 51, 139, 159, 160):
+        distance = np.abs(prefix[..., length:, :] - prefix[..., :-length, :]).sum(-1)
+        assert distance.max() <= 2 * b.NET
+    assert not (decisions & ~possible).any()
+
+
+def test_small_correct_and_opposite_directions_have_distinct_gain():
+    y = np.zeros((4, 11), "f")
+    y[:, -1] = [0.15, 0.15, 0, 0.9]
+    c = np.array([[0, 0.01], [0, -0.01], [0, 0.01], [0, 0.01]], "f")
+    states = b.labels(y, c)
+    np.testing.assert_array_equal(states[:, 5], [True, False, False, False])
+    np.testing.assert_array_equal(states[:, 4], [True, False, False, True])
+    np.testing.assert_array_equal(states[:, 7], [True, False, False, False])
+    np.testing.assert_array_equal(states[:, 2], [False, False, True, False])
