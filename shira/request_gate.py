@@ -108,7 +108,7 @@ _WORK = (
     }
 )
 _MORE_SPECIFIC = {
-    G.CLICK: {G.DOUBLE, G.SELECT, G.KEY},
+    G.CLICK: {G.DOUBLE, G.SELECT, G.KEY, G.FILES, G.NEW_TAB, G.REOPEN, G.BROWSE_BACK},
     G.SEARCH: {G.FIND, G.MAIL_QUERY},
     G.OPEN_MAIL: {G.MAIL_QUERY, G.SORT_MAIL, G.DRAFT},
     G.OPEN_BROWSER: {G.BROWSE_BACK, G.REOPEN, G.NEW_TAB},
@@ -131,9 +131,42 @@ _GAMES = re.compile(
 )
 
 
+_OBSERVATION = re.compile(
+    r"^(?:мне (?:кажется|показалось|интересно)|я (?:заметил[аи]?|вижу|думаю|уже|проверил[аи]?|"
+    r"рассказывал[аи]?|решил[аи]?)|у меня (?:на экране |тут )?(?:сам\w* |всё |все )?|"
+    r"двойной (?:клик|щелчок) у|дважды (?:кликнул|щелкнул|нажал)\w*|"
+    r"пауза (?:между|при|на записи|в (?:речи|словах|разговоре))|"
+    r"шахматн\w* (?:фигур\w*|доск\w*|клуб\w*|книг\w*|теори\w*)|"
+    r"открытие|закрытие|при (?:открытии|запуске|нажатии)|почему то|"
+    r"вчера|позавчера|знаешь ли|насчет|я заметил что|интересуюсь)\b"
+)
+_QUESTION = re.compile(
+    r"\b(?:безопасн\w*|опасн\w*|удобн\w*|проще|сложнее|выгодн\w*|дороже|быстрее ли|"
+    r"сколько|зачем|почему|стоит ли|правда ли|есть ли|правильно ли|"
+    r"нагружа\w*|грузит|влияет|нормально|медленнее|имеет смысл|полезн\w*)\b"
+)
+_INFINITIVE = re.compile(
+    r"^(?:откры(?:ва)?ть|делать|закры(?:ва)?ть|запуска?ть|запустить|"
+    r"наж(?:ать|имать)|вводить|выбирать|выделять|сортировать|включать|"
+    r"создавать|писать|копировать|вставлять|ставить|сохранять)\b"
+)
+
+
+def narrative(s):
+    """No imperative is implied by an observation, even if it names an app."""
+    return bool(
+        _OBSERVATION.match(s)
+        or _INFINITIVE.match(s)
+        and _QUESTION.search(s)
+        or re.search(
+            r"\b(?:не будем|не собираюсь|пока не надо|пока рано|не стоит)\b", s
+        )
+    )
+
+
 def contextual_block(s):
     """Called on dequoted text before splitting a mixed request into commands."""
-    if _RETRACT.search(s):
+    if _RETRACT.search(s) or narrative(s):
         return True
     if _POINT_DESCRIPTION.fullmatch(s) and not _REPORTED.search(
         s.replace("где написано объект", "")
@@ -148,6 +181,8 @@ def combine(text, state, chosen, votes, narrow, wide):
 
     s = trim(normalized(text))
     vote = float(votes[chosen])
+    if narrative(s) and not state.active:
+        return G.CHAT, float(votes[0])
     if chosen in (G.WAIT, G.STOP) and _EXPLICIT_STOP.match(s):
         return chosen, vote
     if not s or s == "объект" or sensitive(text):

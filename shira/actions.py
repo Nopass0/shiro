@@ -127,6 +127,7 @@ class Task:
     options: list[Candidate] = field(default_factory=list)
     choice_obs: Observation | None = None
     field: Element | None = None
+    batch: bool = False
     criterion: bool = False
     paused: bool = False
 
@@ -463,7 +464,13 @@ class Actions:
                 provider = next(iter(named))
         if demo and not all(i.goal in MAIL | {G.OPEN_BROWSER} for i, _ in requests):
             raise ValueError("Демо выполняет только команды учебной почты и браузера.")
-        self.task = Task(requests, provider, MailDemo() if demo else None, bool(named))
+        self.task = Task(
+            requests,
+            provider,
+            MailDemo() if demo else None,
+            bool(named),
+            batch=len(requests) > 1,
+        )
         return self._run(screen, cancel)
 
     @_guarded
@@ -662,16 +669,14 @@ class Actions:
                 raise ValueError("Элемент недоступен. Обнови окно.")
             if obs.risky and canonical(node.label) in ("yes", "ok", "next", "apply"):
                 raise ValueError("Подтверди это решение в приложении самостоятельно.")
-            if (
-                op == A.FOCUS
-                and intent.query is None
-                and intent.goal == G.TYPE
-                and intent.slots.target
-            ):
-                if node.source != "uia" or node.role != "entry" or not node.label:
-                    raise ValueError("Для этого навыка нужно именованное поле Windows.")
-                task.field = node
-                action["target_box"] = list(node.box)
+            if op == A.FOCUS and intent.goal == G.TYPE and intent.slots.target:
+                if node.source == "uia" and node.role == "entry" and node.label:
+                    task.field = node
+                    action["target_box"] = list(node.box)
+                elif intent.query is None or task.batch:
+                    raise ValueError(
+                        "Для этой последовательности нужно именованное поле Windows."
+                    )
             action.update(
                 op=int(A.DOUBLE if op == A.DOUBLE else A.CLICK),
                 label=node.label,
@@ -699,10 +704,16 @@ class Actions:
                 re.IGNORECASE,
             ):
                 raise ValueError("Исполняемые адреса в браузере требуют ручного ввода.")
-            if intent.query is None and intent.goal == G.TYPE and intent.slots.target:
+            if (
+                intent.goal == G.TYPE
+                and intent.slots.target
+                and (task.field is not None or intent.query is None)
+            ):
                 node = task.field
                 if not node or node not in obs.nodes:
-                    raise ValueError("Выбранное поле изменилось. Запусти навык заново.")
+                    raise ValueError(
+                        "Выбранное поле изменилось. Проверь окно и повтори запрос."
+                    )
                 action.update(
                     proof="lesson-edit", label=node.label, target_box=list(node.box)
                 )

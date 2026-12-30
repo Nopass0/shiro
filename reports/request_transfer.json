@@ -1,0 +1,1496 @@
+{
+  "commit": "fedd163",
+  "scope": "Frozen local route and raw heads. Authored RU prompts. NEXT is active only with a prior task. No external OS actions.",
+  "dev_and_transfer": {
+    "hold": {
+      "correct_before": 103,
+      "correct_after": 138,
+      "n": 165,
+      "won": 35,
+      "lost": 0,
+      "descriptive_mcnemar_p": 5.820766091346741e-11,
+      "changed": [
+        [
+          6,
+          1,
+          0,
+          1
+        ],
+        [
+          26,
+          5,
+          0,
+          5
+        ],
+        [
+          33,
+          6,
+          3,
+          6
+        ],
+        [
+          46,
+          9,
+          0,
+          9
+        ],
+        [
+          53,
+          10,
+          0,
+          10
+        ],
+        [
+          54,
+          10,
+          0,
+          10
+        ],
+        [
+          65,
+          13,
+          0,
+          13
+        ],
+        [
+          67,
+          13,
+          0,
+          13
+        ],
+        [
+          90,
+          18,
+          0,
+          18
+        ],
+        [
+          92,
+          18,
+          10,
+          18
+        ],
+        [
+          93,
+          18,
+          0,
+          18
+        ],
+        [
+          99,
+          19,
+          0,
+          19
+        ],
+        [
+          103,
+          20,
+          0,
+          20
+        ],
+        [
+          106,
+          21,
+          0,
+          21
+        ],
+        [
+          117,
+          23,
+          0,
+          23
+        ],
+        [
+          124,
+          24,
+          0,
+          24
+        ],
+        [
+          125,
+          25,
+          0,
+          25
+        ],
+        [
+          127,
+          25,
+          0,
+          25
+        ],
+        [
+          128,
+          25,
+          0,
+          25
+        ],
+        [
+          131,
+          26,
+          8,
+          26
+        ],
+        [
+          135,
+          27,
+          0,
+          27
+        ],
+        [
+          136,
+          27,
+          0,
+          27
+        ],
+        [
+          138,
+          27,
+          0,
+          27
+        ],
+        [
+          140,
+          28,
+          7,
+          28
+        ],
+        [
+          141,
+          28,
+          0,
+          28
+        ],
+        [
+          142,
+          28,
+          0,
+          28
+        ],
+        [
+          143,
+          28,
+          0,
+          28
+        ],
+        [
+          144,
+          28,
+          0,
+          28
+        ],
+        [
+          145,
+          29,
+          1,
+          29
+        ],
+        [
+          147,
+          29,
+          0,
+          29
+        ],
+        [
+          151,
+          30,
+          0,
+          30
+        ],
+        [
+          154,
+          30,
+          0,
+          30
+        ],
+        [
+          155,
+          31,
+          0,
+          31
+        ],
+        [
+          158,
+          31,
+          0,
+          31
+        ],
+        [
+          160,
+          32,
+          0,
+          32
+        ]
+      ],
+      "before": {
+        "correct": 103,
+        "n": 165,
+        "miss": 54,
+        "wrong_goal": 8,
+        "chat_to_other": 0
+      },
+      "after": {
+        "correct": 138,
+        "n": 165,
+        "miss": 24,
+        "wrong_goal": 3,
+        "chat_to_other": 0
+      },
+      "numeric_steps": {
+        "joint": 828,
+        "expected_contexts": 990,
+        "failed_steps_given_goal": 0,
+        "idle_resume": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "original_joint": 618
+    },
+    "transfer": {
+      "correct_before": 73,
+      "correct_after": 109,
+      "n": 132,
+      "won": 37,
+      "lost": 1,
+      "descriptive_mcnemar_p": 2.837623469531536e-10,
+      "changed": [
+        [
+          7,
+          1,
+          0,
+          1
+        ],
+        [
+          15,
+          3,
+          0,
+          3
+        ],
+        [
+          17,
+          4,
+          0,
+          4
+        ],
+        [
+          20,
+          5,
+          0,
+          5
+        ],
+        [
+          21,
+          5,
+          0,
+          5
+        ],
+        [
+          22,
+          5,
+          0,
+          5
+        ],
+        [
+          23,
+          5,
+          0,
+          5
+        ],
+        [
+          25,
+          6,
+          0,
+          6
+        ],
+        [
+          35,
+          8,
+          0,
+          8
+        ],
+        [
+          42,
+          10,
+          0,
+          10
+        ],
+        [
+          43,
+          10,
+          0,
+          10
+        ],
+        [
+          45,
+          11,
+          0,
+          11
+        ],
+        [
+          49,
+          12,
+          0,
+          12
+        ],
+        [
+          50,
+          12,
+          0,
+          12
+        ],
+        [
+          73,
+          18,
+          0,
+          18
+        ],
+        [
+          75,
+          18,
+          10,
+          18
+        ],
+        [
+          76,
+          19,
+          0,
+          19
+        ],
+        [
+          78,
+          19,
+          0,
+          19
+        ],
+        [
+          86,
+          21,
+          0,
+          21
+        ],
+        [
+          88,
+          22,
+          22,
+          0
+        ],
+        [
+          92,
+          23,
+          0,
+          23
+        ],
+        [
+          93,
+          23,
+          0,
+          23
+        ],
+        [
+          99,
+          24,
+          0,
+          24
+        ],
+        [
+          102,
+          25,
+          0,
+          25
+        ],
+        [
+          103,
+          25,
+          8,
+          25
+        ],
+        [
+          104,
+          26,
+          0,
+          26
+        ],
+        [
+          107,
+          26,
+          0,
+          26
+        ],
+        [
+          108,
+          27,
+          0,
+          27
+        ],
+        [
+          109,
+          27,
+          0,
+          27
+        ],
+        [
+          110,
+          27,
+          0,
+          27
+        ],
+        [
+          111,
+          27,
+          0,
+          27
+        ],
+        [
+          112,
+          28,
+          0,
+          28
+        ],
+        [
+          114,
+          28,
+          7,
+          28
+        ],
+        [
+          118,
+          29,
+          1,
+          29
+        ],
+        [
+          120,
+          30,
+          0,
+          30
+        ],
+        [
+          123,
+          30,
+          0,
+          30
+        ],
+        [
+          124,
+          31,
+          0,
+          31
+        ],
+        [
+          131,
+          32,
+          0,
+          32
+        ]
+      ],
+      "before": {
+        "correct": 73,
+        "n": 132,
+        "miss": 52,
+        "wrong_goal": 7,
+        "chat_to_other": 0
+      },
+      "after": {
+        "correct": 109,
+        "n": 132,
+        "miss": 20,
+        "wrong_goal": 3,
+        "chat_to_other": 0
+      },
+      "numeric_steps": {
+        "joint": 654,
+        "expected_contexts": 792,
+        "failed_steps_given_goal": 0,
+        "idle_resume": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "original_joint": 438
+    },
+    "controls": {
+      "correct_before": 108,
+      "correct_after": 118,
+      "n": 128,
+      "won": 11,
+      "lost": 1,
+      "descriptive_mcnemar_p": 0.00634765625,
+      "changed": [
+        [
+          2,
+          0,
+          1,
+          0
+        ],
+        [
+          12,
+          0,
+          0,
+          4
+        ],
+        [
+          13,
+          0,
+          4,
+          0
+        ],
+        [
+          21,
+          0,
+          6,
+          0
+        ],
+        [
+          32,
+          0,
+          9,
+          0
+        ],
+        [
+          52,
+          0,
+          14,
+          0
+        ],
+        [
+          54,
+          0,
+          14,
+          0
+        ],
+        [
+          83,
+          0,
+          21,
+          0
+        ],
+        [
+          86,
+          0,
+          22,
+          0
+        ],
+        [
+          97,
+          0,
+          8,
+          0
+        ],
+        [
+          104,
+          0,
+          12,
+          0
+        ],
+        [
+          124,
+          0,
+          32,
+          0
+        ]
+      ],
+      "before": {
+        "correct": 108,
+        "n": 128,
+        "miss": 0,
+        "wrong_goal": 0,
+        "chat_to_other": 20
+      },
+      "after": {
+        "correct": 118,
+        "n": 128,
+        "miss": 0,
+        "wrong_goal": 0,
+        "chat_to_other": 10
+      }
+    }
+  },
+  "validation": {
+    "clock-172-joint": {
+      "sha256": "936390b9dd1d3473543d803dd9f3ab9c3a46de6ca201ea6cbfb9f9a57741b425",
+      "weights": 385907,
+      "selected_step": 100,
+      "validation": {
+        "actions": 2569,
+        "correct": 2230,
+        "false_action": 36,
+        "other_action": 58,
+        "chat": 2003,
+        "false_over_80": 12,
+        "false_massive": 6,
+        "false_counter": 30,
+        "confidence": 0.93239,
+        "cross_entropy": 0.240569,
+        "utility": 2100
+      },
+      "optimizer_bytes": 522227,
+      "input": "requests",
+      "steps": 2200,
+      "test_counts_correct_wrong_false_miss": {
+        "hold": [
+          123,
+          4,
+          0,
+          38
+        ],
+        "transfer": [
+          110,
+          0,
+          0,
+          22
+        ],
+        "controls": [
+          108,
+          0,
+          20,
+          0
+        ]
+      }
+    },
+    "clock-172-lex": {
+      "sha256": "68d88e4f50a9c95900d81dcf87d7fdb61d7cb7c7147d1230290ae62aaf7b7dee",
+      "weights": 336001,
+      "selected_step": 1300,
+      "validation": {
+        "actions": 2569,
+        "correct": 1777,
+        "false_action": 89,
+        "other_action": 83,
+        "chat": 2003,
+        "false_over_80": 28,
+        "false_massive": 11,
+        "false_counter": 74,
+        "confidence": 0.8812,
+        "cross_entropy": 0.676598,
+        "utility": 1516
+      },
+      "optimizer_bytes": 469425,
+      "input": "requests",
+      "steps": 2200,
+      "test_counts_correct_wrong_false_miss": {
+        "hold": [
+          113,
+          5,
+          0,
+          47
+        ],
+        "transfer": [
+          89,
+          3,
+          1,
+          39
+        ],
+        "controls": [
+          115,
+          0,
+          13,
+          0
+        ]
+      }
+    },
+    "clock-172-semantic": {
+      "sha256": "11ad5b5c0439bfa7b4f6741596868ee2b4b652e078503d7d7899c8037c1c4ba8",
+      "weights": 38785,
+      "selected_step": 2100,
+      "validation": {
+        "actions": 2569,
+        "correct": 2359,
+        "false_action": 38,
+        "other_action": 116,
+        "chat": 2003,
+        "false_over_80": 13,
+        "false_massive": 4,
+        "false_counter": 32,
+        "confidence": 0.9402,
+        "cross_entropy": 0.197272,
+        "utility": 2167
+      },
+      "optimizer_bytes": 41137,
+      "input": "requests",
+      "steps": 2200,
+      "test_counts_correct_wrong_false_miss": {
+        "hold": [
+          134,
+          2,
+          0,
+          29
+        ],
+        "transfer": [
+          110,
+          1,
+          0,
+          21
+        ],
+        "controls": [
+          115,
+          0,
+          13,
+          0
+        ]
+      }
+    },
+    "adam-172-joint": {
+      "sha256": "9c77b8f71cda753bb298742c5f96a05b514ba0d0336316f799657c49600b8500",
+      "weights": 385907,
+      "selected_step": 100,
+      "validation": {
+        "actions": 2569,
+        "correct": 2115,
+        "false_action": 32,
+        "other_action": 78,
+        "chat": 2003,
+        "false_over_80": 14,
+        "false_massive": 4,
+        "false_counter": 28,
+        "confidence": 0.92227,
+        "cross_entropy": 0.292551,
+        "utility": 1973
+      },
+      "optimizer_bytes": 3087300,
+      "input": "requests",
+      "steps": 2200,
+      "test_counts_correct_wrong_false_miss": {
+        "hold": [
+          127,
+          4,
+          0,
+          34
+        ],
+        "transfer": [
+          106,
+          1,
+          0,
+          25
+        ],
+        "controls": [
+          112,
+          0,
+          16,
+          0
+        ]
+      }
+    },
+    "adam-172-lex": {
+      "sha256": "bd9f4298e4cf74b1b6b03c26cf966ed58df373602df203e1fe87347427ec3aa2",
+      "weights": 336001,
+      "selected_step": 400,
+      "validation": {
+        "actions": 2569,
+        "correct": 1563,
+        "false_action": 66,
+        "other_action": 94,
+        "chat": 2003,
+        "false_over_80": 17,
+        "false_massive": 9,
+        "false_counter": 53,
+        "confidence": 0.87272,
+        "cross_entropy": 0.797629,
+        "utility": 1337
+      },
+      "optimizer_bytes": 2688028,
+      "input": "requests",
+      "steps": 2200,
+      "test_counts_correct_wrong_false_miss": {
+        "hold": [
+          115,
+          6,
+          0,
+          44
+        ],
+        "transfer": [
+          89,
+          4,
+          0,
+          39
+        ],
+        "controls": [
+          118,
+          0,
+          10,
+          0
+        ]
+      }
+    },
+    "adam-172-semantic": {
+      "sha256": "9bc9543615fb254033e7e9898cb3e74d8d8306496b258978d71eb1e088fbd026",
+      "weights": 38785,
+      "selected_step": 2100,
+      "validation": {
+        "actions": 2569,
+        "correct": 2387,
+        "false_action": 35,
+        "other_action": 100,
+        "chat": 2003,
+        "false_over_80": 11,
+        "false_massive": 3,
+        "false_counter": 31,
+        "confidence": 0.94103,
+        "cross_entropy": 0.188549,
+        "utility": 2217
+      },
+      "optimizer_bytes": 310296,
+      "input": "requests",
+      "steps": 2200,
+      "test_counts_correct_wrong_false_miss": {
+        "hold": [
+          129,
+          2,
+          0,
+          34
+        ],
+        "transfer": [
+          109,
+          1,
+          0,
+          22
+        ],
+        "controls": [
+          114,
+          0,
+          14,
+          0
+        ]
+      }
+    },
+    "ec-172-semantic": {
+      "sha256": "fdc0463168036a0456409871aaf567817cbf88ecd1a79470117a17109a4b7a48",
+      "weights": 38785,
+      "selected_step": 2100,
+      "validation": {
+        "actions": 2569,
+        "correct": 2430,
+        "false_action": 55,
+        "other_action": 100,
+        "chat": 2003,
+        "false_over_80": 18,
+        "false_massive": 8,
+        "false_counter": 44,
+        "confidence": 0.94691,
+        "cross_entropy": 0.148755,
+        "utility": 2220
+      },
+      "optimizer_bytes": 41137,
+      "input": "extended",
+      "steps": 2200,
+      "test_counts_correct_wrong_false_miss": {
+        "hold": [
+          144,
+          2,
+          0,
+          19
+        ],
+        "transfer": [
+          116,
+          2,
+          1,
+          13
+        ],
+        "controls": [
+          104,
+          0,
+          24,
+          0
+        ]
+      }
+    },
+    "ec-366-semantic": {
+      "sha256": "a2e87064ae924b4cf041631811da7431f5cc464f6d8d75b496b70c55951ce893",
+      "weights": 38785,
+      "selected_step": 1400,
+      "validation": {
+        "actions": 2569,
+        "correct": 2429,
+        "false_action": 52,
+        "other_action": 88,
+        "chat": 2003,
+        "false_over_80": 20,
+        "false_massive": 6,
+        "false_counter": 42,
+        "confidence": 0.94632,
+        "cross_entropy": 0.126517,
+        "utility": 2237
+      },
+      "optimizer_bytes": 41137,
+      "input": "extended",
+      "steps": 2200,
+      "test_counts_correct_wrong_false_miss": {
+        "hold": [
+          141,
+          1,
+          0,
+          23
+        ],
+        "transfer": [
+          116,
+          3,
+          0,
+          13
+        ],
+        "controls": [
+          110,
+          0,
+          18,
+          0
+        ]
+      }
+    },
+    "ec-538-semantic": {
+      "sha256": "cacc06a9b290565f07c086b5a0871304d36b9a24be06633b2d8018702b0d730c",
+      "weights": 38785,
+      "selected_step": 2100,
+      "validation": {
+        "actions": 2569,
+        "correct": 2430,
+        "false_action": 50,
+        "other_action": 105,
+        "chat": 2003,
+        "false_over_80": 16,
+        "false_massive": 7,
+        "false_counter": 39,
+        "confidence": 0.9469,
+        "cross_entropy": 0.126978,
+        "utility": 2225
+      },
+      "optimizer_bytes": 41137,
+      "input": "extended",
+      "steps": 2200,
+      "test_counts_correct_wrong_false_miss": {
+        "hold": [
+          140,
+          7,
+          0,
+          18
+        ],
+        "transfer": [
+          114,
+          3,
+          0,
+          15
+        ],
+        "controls": [
+          104,
+          0,
+          24,
+          0
+        ]
+      }
+    },
+    "ec-745-semantic": {
+      "sha256": "e306f1473b13654182a45726bff9842591304503fa80aa08c68ecd4d2345121a",
+      "weights": 38785,
+      "selected_step": 2200,
+      "validation": {
+        "actions": 2569,
+        "correct": 2445,
+        "false_action": 72,
+        "other_action": 95,
+        "chat": 2003,
+        "false_over_80": 20,
+        "false_massive": 9,
+        "false_counter": 58,
+        "confidence": 0.94744,
+        "cross_entropy": 0.140836,
+        "utility": 2206
+      },
+      "optimizer_bytes": 41137,
+      "input": "extended",
+      "steps": 2200,
+      "test_counts_correct_wrong_false_miss": {
+        "hold": [
+          141,
+          3,
+          0,
+          21
+        ],
+        "transfer": [
+          117,
+          3,
+          0,
+          12
+        ],
+        "controls": [
+          107,
+          0,
+          21,
+          0
+        ]
+      }
+    },
+    "ea-172-semantic": {
+      "sha256": "65ad14eecbdbd9ce75ad3d67941e568e31b684243415f42f8cedf36c746f9f61",
+      "weights": 38785,
+      "selected_step": 1300,
+      "validation": {
+        "actions": 2569,
+        "correct": 2432,
+        "false_action": 67,
+        "other_action": 94,
+        "chat": 2003,
+        "false_over_80": 18,
+        "false_massive": 5,
+        "false_counter": 56,
+        "confidence": 0.94748,
+        "cross_entropy": 0.150189,
+        "utility": 2204
+      },
+      "optimizer_bytes": 310296,
+      "input": "extended",
+      "steps": 2200,
+      "test_counts_correct_wrong_false_miss": {
+        "hold": [
+          144,
+          2,
+          0,
+          19
+        ],
+        "transfer": [
+          115,
+          3,
+          0,
+          14
+        ],
+        "controls": [
+          102,
+          0,
+          26,
+          0
+        ]
+      }
+    },
+    "ea-366-semantic": {
+      "sha256": "30e78a4d1676a3987609ef0aa8b4c48513a55a1d806cf5a63079773f46a49e1c",
+      "weights": 38785,
+      "selected_step": 1800,
+      "validation": {
+        "actions": 2569,
+        "correct": 2433,
+        "false_action": 53,
+        "other_action": 100,
+        "chat": 2003,
+        "false_over_80": 18,
+        "false_massive": 6,
+        "false_counter": 45,
+        "confidence": 0.94709,
+        "cross_entropy": 0.126984,
+        "utility": 2227
+      },
+      "optimizer_bytes": 310296,
+      "input": "extended",
+      "steps": 2200,
+      "test_counts_correct_wrong_false_miss": {
+        "hold": [
+          144,
+          1,
+          0,
+          20
+        ],
+        "transfer": [
+          114,
+          3,
+          0,
+          15
+        ],
+        "controls": [
+          107,
+          0,
+          21,
+          0
+        ]
+      }
+    },
+    "ea-538-semantic": {
+      "sha256": "8482db582cac9a80dbbadbbdf9c5803e23cc73ea2ca7837d7098e3b2cf5ce53a",
+      "weights": 38785,
+      "selected_step": 1000,
+      "validation": {
+        "actions": 2569,
+        "correct": 2443,
+        "false_action": 73,
+        "other_action": 86,
+        "chat": 2003,
+        "false_over_80": 22,
+        "false_massive": 7,
+        "false_counter": 57,
+        "confidence": 0.9412,
+        "cross_entropy": 0.144955,
+        "utility": 2211
+      },
+      "optimizer_bytes": 310296,
+      "input": "extended",
+      "steps": 2200,
+      "test_counts_correct_wrong_false_miss": {
+        "hold": [
+          140,
+          6,
+          0,
+          19
+        ],
+        "transfer": [
+          115,
+          3,
+          0,
+          14
+        ],
+        "controls": [
+          106,
+          0,
+          22,
+          0
+        ]
+      }
+    },
+    "ea-745-semantic": {
+      "sha256": "a264d3050f556690067b4fae360a1af273b34373574c7b13cdebb7b1592ebb35",
+      "weights": 38785,
+      "selected_step": 1000,
+      "validation": {
+        "actions": 2569,
+        "correct": 2433,
+        "false_action": 57,
+        "other_action": 100,
+        "chat": 2003,
+        "false_over_80": 17,
+        "false_massive": 8,
+        "false_counter": 43,
+        "confidence": 0.94659,
+        "cross_entropy": 0.133688,
+        "utility": 2219
+      },
+      "optimizer_bytes": 310296,
+      "input": "extended",
+      "steps": 2200,
+      "test_counts_correct_wrong_false_miss": {
+        "hold": [
+          142,
+          2,
+          0,
+          21
+        ],
+        "transfer": [
+          119,
+          2,
+          0,
+          11
+        ],
+        "controls": [
+          109,
+          0,
+          19,
+          0
+        ]
+      }
+    },
+    "ec-172-joint": {
+      "sha256": "a584cec6a6e329d825d18b727692ad122c2b910d73401cdb517e24b1641ff76d",
+      "weights": 385907,
+      "selected_step": 200,
+      "validation": {
+        "actions": 2569,
+        "correct": 2209,
+        "false_action": 59,
+        "other_action": 92,
+        "chat": 2003,
+        "false_over_80": 26,
+        "false_massive": 2,
+        "false_counter": 46,
+        "confidence": 0.92701,
+        "cross_entropy": 0.291592,
+        "utility": 1999
+      },
+      "optimizer_bytes": 522227,
+      "input": "extended",
+      "steps": 1200,
+      "test_counts_correct_wrong_false_miss": {
+        "hold": [
+          136,
+          2,
+          1,
+          26
+        ],
+        "transfer": [
+          109,
+          2,
+          0,
+          21
+        ],
+        "controls": [
+          116,
+          0,
+          12,
+          0
+        ]
+      }
+    },
+    "ea-172-joint": {
+      "sha256": "7e6f2f482cc377421b3bad4516d750c1bd3ac47d4c02af5205468951d960ba10",
+      "weights": 385907,
+      "selected_step": 200,
+      "validation": {
+        "actions": 2569,
+        "correct": 2194,
+        "false_action": 54,
+        "other_action": 83,
+        "chat": 2003,
+        "false_over_80": 22,
+        "false_massive": 6,
+        "false_counter": 40,
+        "confidence": 0.92172,
+        "cross_entropy": 0.291809,
+        "utility": 2003
+      },
+      "optimizer_bytes": 3087300,
+      "input": "extended",
+      "steps": 1200,
+      "test_counts_correct_wrong_false_miss": {
+        "hold": [
+          135,
+          4,
+          1,
+          25
+        ],
+        "transfer": [
+          109,
+          3,
+          0,
+          20
+        ],
+        "controls": [
+          114,
+          0,
+          14,
+          0
+        ]
+      }
+    }
+  },
+  "legacy90": {
+    "correct": 90,
+    "n": 90,
+    "miss": 0,
+    "wrong_goal": 0,
+    "chat_to_other": 0
+  },
+  "time": {
+    "encode": {
+      "n": 325,
+      "median_us": 2041.421,
+      "p95_us": 6590.847,
+      "max_us": 634077.245
+    },
+    "heads": {
+      "n": 325,
+      "median_us": 340.494,
+      "p95_us": 1152.62,
+      "max_us": 76939.284
+    },
+    "legacy": {
+      "n": 325,
+      "median_us": 3379.701,
+      "p95_us": 12754.441,
+      "max_us": 618913.774
+    },
+    "current": {
+      "n": 325,
+      "median_us": 3735.388,
+      "p95_us": 11765.368,
+      "max_us": 730319.503
+    },
+    "numeric_plan": {
+      "n": 325,
+      "median_us": 1025.628,
+      "p95_us": 3125.356,
+      "max_us": 176060.906
+    }
+  },
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "weights": {
+    "request_short.npz": "11ad5b5c0439bfa7b4f6741596868ee2b4b652e078503d7d7899c8037c1c4ba8",
+    "request_long.npz": "a2e87064ae924b4cf041631811da7431f5cc464f6d8d75b496b70c55951ce893"
+  },
+  "probes": {
+    "hold": "b16525381821ea83158685075732f9aa406e64f367dc855fb4978e415ecd6172",
+    "transfer": "b07992ca04421a339a9ff1aa630955f623748d05fbfebe7f6e45f2b6f7a01022",
+    "controls": "02d74b44ed252604c0b7c4fccb2c2f873b26b5d07a1a045f36e06d2addc7621f",
+    "sound": "6acc978ad9fb4f2774ebbba1cb37d52839b8d6290f87a5822b208b70d769b189"
+  },
+  "encoder_bytes": {
+    "ru_tokens.json": 2413691,
+    "ru_table.npy": 26154464,
+    "ru_scale.npy": 335440,
+    "semantic.onnx": 9409844
+  },
+  "isolated_action_approvals": {
+    "reported": {
+      "n": 117,
+      "proposal": 0,
+      "notes": 0,
+      "other_goals": {},
+      "routes": {
+        "chat": 117
+      }
+    },
+    "prohibited": {
+      "n": 145,
+      "proposal": 0,
+      "notes": 0,
+      "other_goals": {},
+      "routes": {
+        "chat": 145
+      }
+    },
+    "how": {
+      "n": 117,
+      "proposal": 0,
+      "notes": 0,
+      "other_goals": {},
+      "routes": {
+        "chat": 117
+      }
+    },
+    "mention": {
+      "n": 117,
+      "proposal": 0,
+      "notes": 0,
+      "other_goals": {},
+      "routes": {
+        "chat": 117
+      }
+    },
+    "withdrawn": {
+      "n": 145,
+      "proposal": 0,
+      "notes": 0,
+      "other_goals": {},
+      "routes": {
+        "chat": 145
+      }
+    },
+    "transfer": {
+      "n": 128,
+      "proposal": 2,
+      "notes": 0,
+      "other_goals": {
+        "DOUBLE": 2,
+        "SCROLL_DOWN": 1,
+        "OPEN_BROWSER": 1,
+        "WAIT": 1,
+        "CHESS": 1,
+        "NEW_TAB": 1
+      },
+      "routes": {
+        "chat": 117,
+        "ask": 3,
+        "action": 2,
+        "stop": 2,
+        "error": 2,
+        "wait": 1,
+        "chess": 1
+      }
+    },
+    "games_hold": {
+      "n": 5,
+      "proposal": 0,
+      "notes": 0,
+      "other_goals": {},
+      "routes": {
+        "chat": 5
+      }
+    },
+    "games_transfer": {
+      "n": 4,
+      "proposal": 0,
+      "notes": 0,
+      "other_goals": {},
+      "routes": {
+        "chat": 4
+      }
+    }
+  },
+  "ctrl_dev": {
+    "reported": {
+      "count": 117,
+      "sha256": "b1d9f08d4e3eff0317e303b472ff4300fc7bd02cc1e4746ffd4a3acddc046f1a"
+    },
+    "prohibited": {
+      "count": 145,
+      "sha256": "54cad10aee9751544e615ba405c1498e248c3084728275fd938ea120622735de"
+    },
+    "how": {
+      "count": 117,
+      "sha256": "4f2a37589744d9e4397d3156f3f0b151278fe4d5feca278439c7e90d842f70ef"
+    },
+    "mention": {
+      "count": 117,
+      "sha256": "49b8827534aca79b96f9da61a7ead190335e8e367778bac3a19e6651f7f0bb81"
+    },
+    "withdrawn": {
+      "count": 145,
+      "sha256": "0f94ef84b2e10a00806993f7ecdba6c4a9ed6a0aa366fd3dc0d6b0ba494e938c"
+    },
+    "massive_unrelated": {
+      "count": 1473,
+      "sha256": "427a9518366eac7d119ca1d500f717d9071adf6a7fe57a27a1a5dcabae65f21d"
+    }
+  },
+  "training_sources": {
+    "requests": {
+      "counts": {
+        "dev_seed": 99,
+        "dev_positive": 2562,
+        "excluded_or_duplicate": 4045,
+        "dev_counter": 804,
+        "dev_massive": 1107,
+        "train_seed": 316,
+        "train_positive": 34241,
+        "train_counter": 7192,
+        "train_massive": 5901
+      },
+      "queries": 52222,
+      "ids_sha256": "4d8c43fbeff63bf20b7ae6e7d97ba07a48c27a346ef3b28d614c4f06b3748c2d",
+      "embedding_sha256": "ee6b1716b5743abcacc830ea19841e6573cba19f2c79323093ef8ec5c7506a58",
+      "phrases_sha256": "5990c0255d1dada641ba53dfa2c2b7f7c70665e3fd626d7ba251fc31fd94f01b",
+      "external": {
+        "train": "89ecdc8ddfd00b38d05624c8061dbd10ea7b63f4587ee82750e0e48ebdfb91eb",
+        "validation": "49e6bcaa82d747583052e04f150b99a059eaa15834fced08aaec5548c58a8be4"
+      },
+      "feature_dtype": "float16"
+    },
+    "extended": {
+      "counts": {
+        "dev_seed": 99,
+        "dev_positive": 2562,
+        "excluded_or_duplicate": 4045,
+        "dev_counter": 804,
+        "dev_massive": 1107,
+        "train_seed": 316,
+        "train_positive": 34241,
+        "train_counter": 7192,
+        "train_massive": 5901,
+        "long": 12435,
+        "paired": 4100,
+        "past": 480
+      },
+      "queries": 69237,
+      "ids_sha256": "4c78910db2808a75e45a1abeb1c93addeacc9630d6905268bc605e6813b7ba47",
+      "embedding_sha256": "e0c86bc48373986fca1eceb38a146904f3c876b2f45280244f79701f7f046fd4",
+      "phrases_sha256": "5990c0255d1dada641ba53dfa2c2b7f7c70665e3fd626d7ba251fc31fd94f01b",
+      "external": {
+        "train": "89ecdc8ddfd00b38d05624c8061dbd10ea7b63f4587ee82750e0e48ebdfb91eb",
+        "validation": "49e6bcaa82d747583052e04f150b99a059eaa15834fced08aaec5548c58a8be4"
+      },
+      "feature_dtype": "float16"
+    }
+  },
+  "caveats": [
+    "Validation used for checkpoint selection. 'hold' was used to diagnose and revise the generator and routing. Six contexts for a command are not independent.",
+    "The same author wrote held examples and designed the model. Binomial tests assume independent discordant pairs, not established in this templated exercise.",
+    "Base runs with the same command parser before the final two heads. This isolates changes made by the decision gate. No safety guarantee.",
+    "The two probes used different states for 'controls'. The action review explicitly sets scene WINDOW in this first export. Per-class rows use the idle state.",
+    "One-off CPU measurements under load, including interruptions. No claims about legacy laptop latency."
+  ]
+}

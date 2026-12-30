@@ -1,4 +1,4 @@
-//! Only for named fields of a saved lesson. A title, echoed text or an OCR
+//! Named UIA fields of a lesson or direct request. A title, echoed text or an OCR
 //! fragment elsewhere in the window is never a receipt for a write.
 use super::*;
 

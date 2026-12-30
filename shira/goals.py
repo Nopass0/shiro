@@ -145,6 +145,7 @@ def shortcut(s):
         text,
     )
     text = re.sub(r"\b(?:на клавиатуре|кнопку на клавиатуре)\b", "", text)
+    text = re.sub(r"\bпрожми(?: сейчас)?\b", "нажми", text)
     text = " ".join(text.split())
     text = re.sub(r"\bшифт\b", "shift", text)
     text = re.sub(
@@ -199,7 +200,7 @@ def slots(s, goal):
         value = target = ""
         if len(q) > 1:
             if re.search(
-                r"(?:пол[ея]|строк[уе]|граф[уе]|field)\s*$",
+                r"(?:пол[ея]|строк[уе]|граф[уе]|ячейк[уе]|field)\s*$",
                 s[: QUOTES.search(s).start()],
                 re.IGNORECASE,
             ):

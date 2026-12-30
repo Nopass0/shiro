@@ -187,7 +187,14 @@ def test_focus_and_window_identity(actions):
     assert "action" not in actions.begin("продолжи", swapped)
     assert actions.task is None
     actions.begin("введи в поле «Имя» «Анна»", win)
-    expect_action(actions.advance({**win, "focus": "edit"}), Op.TYPE, "Анна")
+    typed = expect_action(
+        actions.advance({**win, "focus": "edit"}), Op.TYPE, "Анна", label="Имя"
+    )
+    assert typed["proof"] == "lesson-edit" and typed["target_box"] == list(
+        win["nodes"][0]["box"]
+    )
+    echo = screen(node("Имя", "entry"), node("Анна", "label"), focus="edit")
+    assert actions.advance(echo)["status"] == "unverified"
 
 
 @pytest.mark.parametrize(

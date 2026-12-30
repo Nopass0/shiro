@@ -221,6 +221,12 @@ def boundary(text, g, state, score):
         s,
     ):
         return G.STOP if not re.search(r"на секунд|на минут", s) else G.WAIT
+    from .request_gate import contextual_block
+
+    if contextual_block(s) and not re.match(
+        r"^(?:вспомни|помнишь|что я (?:сказал|говорил))\b", s
+    ):
+        return G.CHAT
     if sensitive(text):
         return G.CHAT
     if not state.active and about_usage(text):
@@ -336,6 +342,13 @@ def boundary(text, g, state, score):
     if re.match(
         r"^(?:поставь|установи|помести|перемести) курсор в (?:поле|строку|графу) объект "
         r"(?:(?:и|затем) )?(?:введи|впиши|напечатай|набери) объект\b",
+        s,
+    ):
+        return G.TYPE
+    if re.fullmatch(
+        r"(?:(?:в |во )?(?:поле|строку|графу|ячейку) объект (?:внеси|впиши|введи|напечатай|запиши|подставь|укажи)|"
+        r"(?:заполни|укажи|подставь|внеси|занеси|запиши) (?:в )?(?:поле|строку|графу|ячейку) объект)"
+        r"(?: текст| словом| словами| значение| строку)? объект(?: пожалуйста)?",
         s,
     ):
         return G.TYPE
