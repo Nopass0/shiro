@@ -136,7 +136,7 @@ def timeline(folder, trace, out):
             img = Image.new("RGB", (W, H), navy)
             draw = ImageDraw.Draw(img)
 
-            def line(x, y, s, n, c=ink, b=False):
+            def line(x, y, s, n, c=ink, b=False, draw=draw):
                 assert draw.textlength(s, font=font(n, b)) + x <= W - 10, s
                 draw.text((x, y), s, font=font(n, b), fill=c, anchor="lt")
 

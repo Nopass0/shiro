@@ -3,6 +3,13 @@
 #[path = "../src/watch/exemplar.rs"]
 mod exemplar;
 use exemplar::*;
+#[cfg(foil)]
+#[path = "../src/watch/foil.rs"]
+mod foil;
+#[cfg(foil)]
+const BUFFER: usize = foil::WIDE;
+#[cfg(not(foil))]
+const BUFFER: usize = FEATURES;
 type External = [u32; 4];
 unsafe fn input<'a>(a: *const u8, w: u32, h: u32) -> Option<View<'a>> {
     let (w, h) = (w as usize, h as usize);
@@ -22,7 +29,7 @@ pub unsafe extern "C" fn sample(
     bh: u32,
     exact: *mut External,
     areas: *mut External,
-    samples: *mut [f32; FEATURES],
+    samples: *mut [f32; BUFFER],
     cost: *mut f64,
 ) -> i32 {
     let Some(p) = input(a, w, h) else {
@@ -44,15 +51,28 @@ pub unsafe extern "C" fn sample(
     };
     *cost = now.elapsed().as_secs_f64() * 1e3;
     let then = std::time::Instant::now();
-    let Some(options) = landmarks(&v, client, &ex.mark) else {
+    #[cfg(foil)]
+    let candidates = landmarks_with(&v, client, &ex.mark, foil::GAPS);
+    #[cfg(not(foil))]
+    let candidates = landmarks(&v, client, &ex.mark);
+    let Some(options) = candidates else {
         return -3;
     };
     if options.len() > MAX {
         return -4;
     }
+    #[cfg(foil)]
+    let source = foil::Spread::from(&ex.mark);
     for (i, o) in options.iter().enumerate() {
         *areas.add(i) = o.bounds.map(|p| p as u32);
-        *samples.add(i) = features(&ex.mark, o);
+        #[cfg(not(foil))]
+        {
+            *samples.add(i) = features(&ex.mark, o);
+        }
+        #[cfg(foil)]
+        {
+            *samples.add(i) = foil::extended(&ex.mark, &source, o);
+        }
     }
     *cost.add(1) = then.elapsed().as_secs_f64() * 1e3;
     options.len() as i32

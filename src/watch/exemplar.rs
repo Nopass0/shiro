@@ -340,6 +340,9 @@ fn edges(v: &View, b: BoxPx) -> Option<Vec<Vec<Run>>> {
 }
 
 fn components(rows: &[Vec<Run>], top: usize, gap: usize, out: &mut Vec<BoxPx>) -> Option<()> {
+    if gap > 10 {
+        return None;
+    }
     let mut boxes = Vec::<BoxPx>::new();
     let mut labels = Vec::new();
     let mut prev = vec![Vec::<Run>::new(); gap + 1];
@@ -352,7 +355,7 @@ fn components(rows: &[Vec<Run>], top: usize, gap: usize, out: &mut Vec<BoxPx>) -
                 _ => current.push(*r),
             }
         }
-        let mut indices = [0usize; 5];
+        let mut indices = [0usize; 11];
         for r in &mut current {
             let y = j + top;
             let mut label = None;
@@ -409,12 +412,16 @@ fn ratio(x: usize, y: usize) -> f32 {
     min(x, y) as f32 / max(x, y) as f32
 }
 pub fn landmarks(v: &View, client: BoxPx, ex: &Mark) -> Option<Vec<Mark>> {
+    landmarks_with(v, client, ex, &[0, 2, 4])
+}
+
+pub fn landmarks_with(v: &View, client: BoxPx, ex: &Mark, gaps: &[usize]) -> Option<Vec<Mark>> {
     if !v.contains(client) {
         return None;
     }
     let rows = edges(v, client)?;
     let mut boxes = Vec::new();
-    for gap in [0, 2, 4] {
+    for &gap in gaps {
         components(&rows, client[1], gap, &mut boxes)?;
     }
     boxes.sort_unstable();
@@ -592,7 +599,7 @@ pub fn features(a: &Mark, b: &Mark) -> [f32; FEATURES] {
     ]
 }
 
-fn same_region(a: BoxPx, b: BoxPx) -> bool {
+pub(super) fn same_region(a: BoxPx, b: BoxPx) -> bool {
     let common = (min(a[2], b[2]).saturating_sub(max(a[0], b[0])))
         * (min(a[3], b[3]).saturating_sub(max(a[1], b[1])));
     2 * common >= min(width(a) * height(a), width(b) * height(b))
@@ -614,7 +621,7 @@ const fn decode(bytes: &[u8; 148]) -> [f32; 37] {
     }
     result
 }
-const WEIGHTS: [f32; 37] = decode(include_bytes!("../../models/exemplar.bin"));
+pub(super) const WEIGHTS: [f32; 37] = decode(include_bytes!("../../models/exemplar.bin"));
 
 pub fn score(x: &[f32; FEATURES]) -> f32 {
     let inverse = |i: usize| (1. - x[i]).max(0.);
