@@ -271,10 +271,18 @@ _PARTS = _words(
     "собери соберу собрать собираю сложи сложим сложить соедини соединю "
     "соединить переставь разложи найди найти покажи выдели перемести на по"
 )
+_CLIPBOARD = _words(
+    "история истории историю журнал журнала журнале содержимое содержимого "
+    "содержимым размер размера объём объёма очистка очистки данные данных "
+    "синхронизация синхронизации настройки настройках из для до после"
+)
 
 
 def agreement(word, prev, left, following, after):
     """Return only context-sensitive overrides, leaving the dictionary fallback."""
+    # Genitive singular in «история буфера» vs. plural «вагонные буфера».
+    if word == "буфера" and (following == "обмена" or prev in _CLIPBOARD):
+        return "б+уфера"
     # Plural and singular forms of «часть» share an accent. A bare
     # imperative in «не части!» belongs to the verb «частить».
     if word == "части" and (

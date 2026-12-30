@@ -24,6 +24,7 @@ _COMMON = {
     "звонок": "звон+ок",
     "после": "п+осле",
     "потом": "пот+ом",
+    "джимейл": "джим+ейл",
     "перетащите": "перетащ+ите",
 }
 # Handle hyphenation before it disappears in RussianFront.normalize().

@@ -14,6 +14,31 @@ from shira.pronounce import key
 TABLE = Path("models/voice_stress.bin")
 
 
+def test_mail_and_clipboard_preserve_explicit_pronunciation():
+    front = ArticulatedFront(".local/models/accent.bin")
+    front.readings = lookup(TABLE)
+    for raw, target in (
+        ("Проверь почту в Gmail.", "джим+ейл"),
+        ("В поиске Джимейл укажи дату.", "джим+ейл"),
+        ("Скопируй в Gmail запрос.", "джим+ейл"),
+        ("В Джи́мейл.", "дж+имейл"),
+        ("Нажми на значок Дж+имейл.", "дж+имейл"),
+        ("История буфера выключена.", "б+уфера"),
+        ("Как вставить из буфера?", "б+уфера"),
+        ("Удали историю буфера обмена.", "б+уфера"),
+        ("Из системного буфера обмена.", "б+уфера"),
+        ("История буфера́.", "буфер+а"),
+        ("Значок буфер+а обмена.", "буфер+а"),
+    ):
+        assert target in front.stress(raw), raw
+    for raw in ("Проверили вагонные буфера.", "Нужна история. Буфера нет."):
+        front.contextual = False
+        previous = front.stress(raw)
+        front.contextual = True
+        assert front.stress(raw) == previous
+    assert ArticulatedFront().stress("Gmail.") == "джим+ейл."
+
+
 def test_paged_index_is_sorted_and_optional(tmp_path):
     assert lookup(None) is None
     assert lookup(tmp_path / "missing") is None
