@@ -1,0 +1,93 @@
+{
+  "windows_ci": 52747358277,
+  "commit": "7a1d6aa",
+  "processor": "AMD EPYC 7763",
+  "threads": 1,
+  "timing": "single observations, no speaker or network latency",
+  "recordings": {
+    "picture": {
+      "text": "Можешь посмотреть на этот рисунок?",
+      "changed": true,
+      "cancelled_after_one": true,
+      "a": {
+        "first_ms": 98.42,
+        "synthesis_ms": 232.31,
+        "packets": 4,
+        "duration_ms": 2464.0,
+        "safe_buffer_ms": 98.42,
+        "sha256": "1002de725d0ad89d293420f7e8f194bed312ad5c648cba3e844731bfa5908599"
+      },
+      "b": {
+        "first_ms": 86.73,
+        "synthesis_ms": 219.14,
+        "packets": 4,
+        "duration_ms": 2464.0,
+        "safe_buffer_ms": 86.73,
+        "sha256": "7e1fdb0bf669ac22fbb2c6f73c2d0e50e58aed5ed2e9efc39b40fbf33fa93e65"
+      }
+    },
+    "result": {
+      "text": "Хочешь, в пятницу проверим результат?",
+      "changed": true,
+      "cancelled_after_one": true,
+      "b": {
+        "first_ms": 84.63,
+        "synthesis_ms": 243.01,
+        "packets": 4,
+        "duration_ms": 2720.0,
+        "safe_buffer_ms": 84.63,
+        "sha256": "dcf91adc409cc053bb7998f7c853994fc2c8654e633e88eebd693b0e4b2908d5"
+      },
+      "a": {
+        "first_ms": 77.95,
+        "synthesis_ms": 236.36,
+        "packets": 4,
+        "duration_ms": 2720.0,
+        "safe_buffer_ms": 77.95,
+        "sha256": "bb86e45b8ab298e3767332067a302c514f334a0a7d259c507091941e05d77548"
+      }
+    },
+    "fact": {
+      "text": "Здесь будет новый поворот.",
+      "changed": false,
+      "cancelled_after_one": true,
+      "a": {
+        "first_ms": 70.79,
+        "synthesis_ms": 181.53,
+        "packets": 3,
+        "duration_ms": 1952.0,
+        "safe_buffer_ms": 70.79,
+        "sha256": "a6942cb8526344e98b11b5baafcc1dd262c8a966cb81ea0f7131a64ace314762"
+      },
+      "b": {
+        "first_ms": 70.74,
+        "synthesis_ms": 181.91,
+        "packets": 3,
+        "duration_ms": 1952.0,
+        "safe_buffer_ms": 70.74,
+        "sha256": "a6942cb8526344e98b11b5baafcc1dd262c8a966cb81ea0f7131a64ace314762"
+      }
+    },
+    "manual": {
+      "text": "Хочешь повтори́ть вопрос?",
+      "changed": false,
+      "cancelled_after_one": true,
+      "b": {
+        "first_ms": 72.68,
+        "synthesis_ms": 174.79,
+        "packets": 3,
+        "duration_ms": 1898.67,
+        "safe_buffer_ms": 72.68,
+        "sha256": "ac25187f75f2504934aa804bd73695de88f542e3dc3865609c7d30967da4e340"
+      },
+      "a": {
+        "first_ms": 67.15,
+        "synthesis_ms": 168.66,
+        "packets": 3,
+        "duration_ms": 1898.67,
+        "safe_buffer_ms": 67.15,
+        "sha256": "ac25187f75f2504934aa804bd73695de88f542e3dc3865609c7d30967da4e340"
+      }
+    }
+  }
+}
