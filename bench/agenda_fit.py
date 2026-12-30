@@ -98,6 +98,8 @@ def main():
     p.add_argument("out", type=Path)
     p.add_argument("--clocks", action="store_true")
     p.add_argument("--revised", action="store_true")
+    p.add_argument("--rich", action="store_true")
+    p.add_argument("--attachments", action="store_true")
     p.add_argument("--contrast", action="store_true")
     p.add_argument("--base", type=Path, default=Path(".local/models"))
     a = p.parse_args()
@@ -118,8 +120,14 @@ def main():
                 from bench.agenda_examples import annotated
 
                 data = chain(data, annotated())
+            if a.attachments and not s:
+                from itertools import chain
+
+                from bench.agenda_examples import attachments
+
+                data = chain(data, attachments())
             for passage, topic, answer in data:
-                for match, fs in profiles(passage, topic):
+                for match, fs in profiles(passage, topic, rich=a.rich):
                     inputs.append((fs, int(match[0] == answer)))
             sizes.append(len(inputs) - start)
         x, gold = zip(*inputs)
@@ -129,7 +137,17 @@ def main():
         print(sizes, z.shape, torch.bincount(gold), flush=True)
         for method in ("row", "adam"):
             reports.append(
-                make(z, gold, n, a.out, "clock", np.zeros(1, "f"), 1500, method, 2119)
+                make(
+                    z,
+                    gold,
+                    n,
+                    a.out,
+                    "clock",
+                    np.zeros(1, "f"),
+                    3200 if a.attachments else 1500,
+                    method,
+                    2119,
+                )
             )
         name = "stamps"
     else:

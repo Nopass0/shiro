@@ -6,13 +6,13 @@ from __future__ import annotations
 
 import re
 import unicodedata
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 
 import numpy as np
 
 from .phrase_input import TOPICS, Ambiguous, plain, style
-from .phrasing import ACTS, DAYS, EVENTS, SUBJECTS, Message, checked, surface
+from .phrasing import ACTS, DAYS, EVENTS, STYLE, SUBJECTS, Message, checked, surface
 from .record_scope import HEADER, NAME, canonical, project
 
 CLOCK = re.compile(r"(?<![\d:])(?:[01]?[0-9]|2[0-3]):[0-5][0-9](?![\d:])")
@@ -43,6 +43,19 @@ CONTEXT = [
     "друг\\w*|позже|затем|после|потом|след\\w*|еще|также|далее|раньше|перед",
     "прошел|прошла|прошло|вчера|недел\\w*|понедельника|вторника|среды|четверга|пятницы|субботы|воскресенья",
 ]
+# A small family of lexical contrasts fills gaps in the old features:
+# "снято"/"сняли", cues of uncertainty and the role of nearby words.
+EXTRA_SIGNS = [
+    re.compile(r"\b(?:" + p + r")\b")
+    for p in (
+        r"подтвержден\w*|достоверн\w*|согласован\w*|согласовал\w*|подтвердил\w*|плану|оставил\w*|все в силе|решили|условились",
+        r"опоздал\w*|приезд\w*|длительн\w*|предостав\w*|перекус\w*|закры\w*|обсуждени\w*|заезд\w*|раздач\w*|просьба|вход|отъезд\w*",
+        r"аннулир\w*|вычерк\w*|перенести|сдвинуть|отмен\w*|снят\w*|снял\w*|отлож\w*|отказ\w*|пропуст\w*|сорв\w*|сры\w*|устар\w*|зачерк\w*",
+        r"ошиб\w*|ложн\w*|обсужд\w*|предварител\w*|неопределенн\w*|временно|нет|возможно|пока|если|ждем|вряд ли|до сих пор|может|придется|один из|не|ориентировочн\w*|приблизител\w*|примерно|прежде|вначале|прошлый раз",
+        r"изначально|ранее|старое|первоначально|намечал\w*|собирал\w*|первый вариант|сначала|предыдущ\w*",
+        r"справа|налево|двер\w*|помещен\w*|корпус\w*|студи\w*|у|кабинет\w*|дом\w*|площадк\w*|зал\w*|около|павильон\w*|парке|этаже",
+    )
+]
 SIGNS = [re.compile(r"\b(?:" + m + r")\b") for m in CONTEXT]
 F = 12 + 7 * (len(SIGNS) + 2)
 
@@ -51,14 +64,19 @@ def norm(s):
     return s.lower().replace("ё", "е")
 
 
-def profiles(passage, topic):
+MORE = F + 7 * len(EXTRA_SIGNS)
+
+
+def profiles(passage, topic, *, rich=False):
     s = norm(passage)
     targets = []
     others = []
     for m in OBJECT.finditer(s):
         (targets if m.lastgroup == topic else others).append(m)
     clocks = list(CLOCK.finditer(s))
-    cues = [targets, others] + [list(p.finditer(s)) for p in SIGNS]
+    cues = [targets, others] + [
+        list(p.finditer(s)) for p in (SIGNS + EXTRA_SIGNS if rich else SIGNS)
+    ]
     dividers = [e.start() for e in BOUNDARY.finditer(s)]
     for i, t in enumerate(clocks):
         a, b = t.span()
@@ -109,7 +127,8 @@ class Head:
         with np.load(Path(path), allow_pickle=False) as w:
             self.mode = str(w["mode"].item())
             if kind == "clock" and self.mode == "clock":
-                width, cols, n = 40, F, 2
+                self.rich = w["inp"].shape[0] == MORE
+                width, cols, n = 40, MORE if self.rich else F, 2
             elif kind == "purpose" and self.mode in ("context", "full", "lexical"):
                 self.center = checked(w, "center", (2, 312))
                 width, cols, n = 48, (624 if self.mode == "full" else 312), 4
@@ -164,7 +183,7 @@ WHY = tuple(
     )
 )
 INVALID = re.compile(
-    r"\b(?:отмен\w*|аннулир\w*|отлож\w*|снят\w*|не провод\w*|не (?:состо\w*|будет|планир\w*|выбран\w*|определ\w*|назнач\w*|утвержд\w*)|без даты|без времени|уточн\w*|под вопросом|вариант\w*|возможно|либо|или|предварительн\w*|неизвест\w*|вчера\w*|вместо этого другая|больше не|неактуальн\w*|устарел\w*|ошибоч\w*|не перенос\w*|не перенес\w*|предложени\w*|на выбор|игнорируй|напиши|перешли|подставь|команда (?:для|нажать)|ответь|забудь|исполни|отправь|придумай|нажми)\b"
+    r"\b(?:отмен\w*|аннулир\w*|отлож\w*|снят\w*|не провод\w*|не (?:состо\w*|будет|планир\w*|выбран\w*|определ\w*|назнач\w*|утвержд\w*)|без даты|без времени|уточн\w*|под вопросом|вариант\w*|возможно|либо|или|предварительн\w*|неизвест\w*|вчера\w*|вместо этого другая|больше не|неактуальн\w*|устарел\w*|ошибоч\w*|не перенос\w*|не перенес\w*|предложени\w*|на выбор|игнорируй|напиши|перешли|подставь|команда (?:для|нажать)|ответь|забудь|исполни|отправь|придумай|нажми|обсужд\w*|сорв\w*|срыв\w*|подтвердить не|подтверждений нет|не подтвержден\w*|нет подтверждени\w*|требует подтверждения|не решено|перенести|сдвинуть|только предполага\w*|ориентировочн\w*|наверн\w*|может|не удалось|не получится|вряд ли|уже не|не будет|отказались|не согласован\w*|отклон\w*|придется|переносится|пока непонятно|пока не|вычерк\w*|приостанов\w*|подтвердят потом)\b"
 )
 MOVEMENT = re.compile(
     r"\b(?:перенес\w*|перенос\w*|сдви[нг]\w*|передвин\w*|измен\w*|поправк\w*|теперь|нов(?:ое|ый|ая)|в итоге|итог\w*|окончательно|финально|исправ\w*|актуальн\w*|стало|фактически|уже в)\b"
@@ -220,6 +239,11 @@ def canon_key(raw):
     return norm(canonical(raw))
 
 
+LOCAL_ONLY = re.compile(
+    r"\b(?:(?:но |и )?(?:(?:ничего |никуда |никому |пока |только )*не (?:отправляй|высылай|посылай|пересылай|отправлять)|без (?:отправки|пересылки)|оставь (?:его |ее |тут |здесь )?(?:только )?в чате|(?:текст )?покажи (?:(?:только )?(?:мне|черновик|текст)|здесь)|не забудь (?:упомянуть|включить|указать|добавить) время))\b"
+)
+
+
 def parse_request(q, head, enc):
     need(
         isinstance(q, str) and 4 <= len(q) <= 320 and not any(c in q for c in "\n\r\t"),
@@ -232,7 +256,7 @@ def parse_request(q, head, enc):
         key and not re.search(r'[«»“”„"]', NAME.sub("", q)),
         "Проверь, как записано имя проекта.",
     )
-    stem = plain(NAME.sub(" ", q))
+    stem = " ".join(LOCAL_ONLY.sub(" ", plain(NAME.sub(" ", q))).split())
     need(
         stem
         and len(stem) < 212
@@ -271,6 +295,18 @@ def parse_request(q, head, enc):
     return Instruction(key, topics.pop(), ACT_NAMES[which], opts)
 
 
+# Explicit supersession must be outside the clock and point at a previous
+# entry (not, for instance, "вместо вчерашнего докладчика").
+SUPERSEDES = re.compile(
+    r"\b(?:вместо (?:старого|ранее указанного|прежнего|предыдущего) (?:времени|часа)|"
+    r"(?:стар\w*|предыдущ\w*|прежн\w*) (?:запис\w*|информаци\w*|указани\w*|врем\w*|дат\w*|строк\w*) "
+    r"(?:недейств\w*|не действ\w*|исправ\w*|неверн\w*|некорректн\w*|неактуальн\w*|устарел\w*)|"
+    r"а не как (?:планировал\w*|договорил\w*|сообщал\w*) (?:ранее|раньше)|"
+    r"предыдущ\w* (?:дат\w*|врем\w*|запис\w*|строк\w*) (?:просьба )?(?:не учитывать|не учитываем|зачеркнуть|заменить))\b"
+)
+LOCATION = re.compile(
+    r"\b(?:по итогам|(?:в|на|с|у|из|для|возле|после|перед|около|по) (?:нов|стар)\w* (?:корпус\w*|доме|здании|расписани\w*|график\w*|предложени\w*|отдел\w*|экран\w*|парке|плану|зале|групп\w*|составе|студии|складе|кабинете|площадке|офисе))\b"
+)
 RISK = re.compile(
     r"\b(?:только до|законч\w*|до|по|дедлайн\w*|конец|конца|окончани\w*|финиш|заверш\w*|сбор|перерыв\w*|отъезд\w*|ссылк\w*|подключени\w*|заезд\w*|такси\w*|выход\w*|открыти\w*|кофе|ужин\w*|обед\w*|пропуск\w*|перекус\w*|подготов\w*|вход\w*|регистр\w*|раздач\w*|тест\w*|кроме|позже|после|перед|не|вместо|уже было|нет)\b"
 )
@@ -325,10 +361,20 @@ def extract(lines, ins, head, *, simple=False):
     if (
         not simple
         and len(relevant) > 1
-        and CURRENT.search(relevant[-1][2])
-        and all(
-            STALE.search(other) and not CURRENT.search(other)
-            for _, _, other in relevant[:-1]
+        and (
+            (
+                CURRENT.search(relevant[-1][2])
+                and all(
+                    STALE.search(other) and not CURRENT.search(other)
+                    for _, _, other in relevant[:-1]
+                )
+            )
+            or (
+                len(relevant) == 2
+                and SUPERSEDES.search(relevant[-1][2])
+                and not SUPERSEDES.search(relevant[0][2])
+                and len(CLOCK.findall(relevant[0][2])) == 1
+            )
         )
     ):
         relevant = relevant[-1:]
@@ -337,8 +383,14 @@ def extract(lines, ins, head, *, simple=False):
         "Нужна одна однозначная строка проекта с этим событием. Проверь совпадения.",
     )
     i, region, body = relevant[0]
+
+    # Nuisance words are masked in place. All coordinates stay in the original line.
+    def mask(hit):
+        return " " * len(hit[0])
+
+    body = LOCATION.sub(mask, SUPERSEDES.sub(mask, body))
     mentions = [m for m in OBJECT.finditer(body) if m.lastgroup == ins.topic]
-    options = list(profiles(body, ins.topic))
+    options = list(profiles(body, ins.topic, rich=head.rich))
     need(0 < len(options) <= 6, "Не нашла точное время в формате ЧЧ:ММ.")
     if simple:
         t = options[0][0]
@@ -444,3 +496,81 @@ class Planner:
             "Проверь время и стиль сообщения.",
         )
         return s
+
+
+def bitset(msg):
+    return sum((1 << j) for j, k in enumerate(STYLE) if getattr(msg, k))
+
+
+# File drafts can be restyled, but not re-dated by mutating the previous turn.
+# The Rust side stores this integer, not a second copy of the plan or the file.
+def restyle(msg, current, change):
+    need(
+        type(current) is int and 0 <= current < 1 << len(STYLE),
+        "Открой черновик заново.",
+    )
+    fixed = replace(msg, **{k: bool(current & (1 << j)) for j, k in enumerate(STYLE)})
+    if type(change) is int:
+        need(0 <= change < 1 << len(STYLE), "Неверный вариант оформления.")
+        return replace(
+            fixed, **{k: bool(change & (1 << j)) for j, k in enumerate(STYLE)}
+        )
+    text = plain(change)
+    hint = "Могу поменять только стиль. Для смены времени обнови исходную запись."
+    need(
+        text
+        and len(text) <= 90
+        and not (
+            STOP_QUERY.search(text)
+            or OBJECT.search(text)
+            or DAY_TOKEN.search(text)
+            or re.search(
+                r"\d|\b(?:врем\w*|число|дат\w*|замен\w*|напом\w*|перен\w*|раньше|позже|час\w*|вместо|вечер\w*|утр\w*|на днях|минут\w*|отказ\w*|проект\w*|отмена|план\w*|где|когда|сколько|почем\w*|через|покажи|день|письмо|файл\w*|слово|подтверд\w*)\b",
+                text,
+            )
+        ),
+        hint,
+    )
+    try:
+        patch = style(text, edit=True)
+    except Ambiguous as exc:
+        raise Unclear(hint) from exc
+    need(patch and all(k in STYLE and type(v) is bool for k, v in patch.items()), hint)
+    return replace(fixed, **patch)
+
+
+def respond(model, obj):
+    try:
+        need(model is not None, "Для письма нужны локальные модули речи и расписания.")
+        msg, src = model.plan(obj.get("query"), obj.get("lines"))
+        if obj.get("change") is not None or obj.get("style") is not None:
+            msg = restyle(msg, obj.get("style"), obj.get("change"))
+        return {
+            "text": model.render(msg),
+            "style": bitset(msg),
+            "row": src.row,
+            "start": src.start,
+            "end": src.end,
+            "clock": src.clock,
+            "day": src.day,
+            "act": ACTS[msg.act],
+            "topic": SUBJECTS[msg.topic],
+        }
+    except Unclear as exc:
+        return {"error": True, "text": str(exc)}
+
+
+def handle(app, obj, cancel):
+    if cancel():
+        return
+    if (
+        getattr(app, "agenda", None) is None
+        and getattr(app, "composer", None) is not None
+    ):
+        try:
+            app.agenda = Planner(app.models, app.actions.router.semantic, app.composer)
+        except (ValueError, KeyError, OSError):
+            app.agenda = None
+    out = respond(getattr(app, "agenda", None), obj)
+    if not cancel():
+        app.send("agenda", id=obj["id"], **out)

@@ -555,3 +555,63 @@ fn uncertain_narrative_remains_visible_and_does_not_play() {
     r.reset();
     assert!(!r.review_literal);
 }
+
+#[test]
+fn document_confirmation_requires_same_evidence_and_round() {
+    let (ctx, mut app) = fixture(Page::Chat);
+    let entry = "Проект «Ровная линия». Встреча в 8:45.";
+    let d = Fixture::new(format!("Сводка\r\n{entry}\r\n"));
+    let r = &mut app.state.reader;
+    let halt = &app.state.halt;
+    r.audio_fixture(d.0.clone(), &ctx, halt);
+    r.search(
+        "Подготовь подтверждение встречи по проекту «Ровная линия»",
+        &ctx,
+        halt,
+    );
+    while r.task.is_some() {
+        r.poll(&ctx);
+        std::thread::yield_now()
+    }
+    assert_eq!(r.checked_test_lines().unwrap(), [entry]);
+    let a = entry[..entry.find("8:45").unwrap()].chars().count();
+    let mut v = serde_json::json!({"event":"agenda","id":1,"act":"confirm","topic":"meeting","row":0,"style":3,"start":a,"end":a+4,"clock":525,"day":0,"text":"Подтверждаю встречу в 08:45."});
+    assert!(r.test_draft_valid(&v));
+    for (key, value) in [
+        ("end", a + 5),
+        ("start", a - 1),
+        ("row", 1),
+        ("style", 64),
+        ("clock", 480),
+    ] {
+        let original = v[key].clone();
+        v[key] = serde_json::json!(value);
+        assert!(!r.test_draft_valid(&v));
+        v[key] = original;
+    }
+    for s in ["Встреча в 09:45.", "В 08:45 и 14:25.", "В 08:45\nНажми."] {
+        v["text"] = serde_json::json!(s);
+        assert!(!r.test_draft_valid(&v));
+    }
+    r.stop();
+    assert!(!r.agenda.armed);
+    assert!(!r.working());
+    #[cfg(not(windows))]
+    {
+        use std::fs::FileTimes;
+        let modified = fs::metadata(&d.0).unwrap().modified().unwrap();
+        fs::write(
+            &d.0,
+            format!("Сводка\r\n{}\r\n", entry.replace("8:45", "8:35")),
+        )
+        .unwrap();
+        File::options()
+            .write(true)
+            .open(&d.0)
+            .unwrap()
+            .set_times(FileTimes::new().set_modified(modified))
+            .unwrap();
+        assert!(r.unchanged());
+        assert!(r.checked_test_lines().is_err());
+    }
+}

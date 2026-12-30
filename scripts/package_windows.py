@@ -133,6 +133,8 @@ OPTIONAL_MODELS = (
     "phrasing.npz",
     "phrase_context.npz",
     "phrase_gate.npz",
+    "agenda_clock.npz",
+    "agenda_purpose.npz",
     "panel.onnx",
     "desk.npz",
     "work_meaning.npz",
@@ -958,6 +960,12 @@ def rust_licenses(pkg):
     )
     items = {}
     for line in tree.splitlines()[1:]:
+        # This path-only crate is part of the application. All of its external
+        # dependencies still occur as individual registry entries in the tree.
+        chase = Path("integrations/chase")
+        if line == f"shiro-chase v1.1.0 ({chase.resolve()})|":
+            pkg.source(chase / "Cargo.toml")
+            continue
         match = re.fullmatch(
             r"([\w-]+) v([^ ]+?)(?: \(proc-macro\))?\|(.+?)(?: \(\*\))?", line
         )

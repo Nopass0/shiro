@@ -34,13 +34,13 @@ jobs:
           python -B -m scripts.semantic
           if ($LASTEXITCODE -ne 0) { throw "text" }
           Get-CimInstance Win32_Processor | Select-Object Name,NumberOfLogicalProcessors
-      - name: Send nine chat turns through the actual UI and verify the Windows clipboard
+      - name: Verify nine chat turns and a 180,000-line file through the Windows UI and clipboard
         env:
           SHIRO_LAB_PLAYBACK: '1'
           SHIRO_PHRASE_UI: staging/phrases
           SHIRO_CLIPBOARD_CI: '1'
         run: |
-          python -B -m pytest -q tests/test_phrases.py
+          python -B -m pytest -q tests/test_phrases.py tests/test_agenda.py
           if ($LASTEXITCODE -ne 0) { throw "composition invariants" }
           cargo --config 'profile.test.package.shiro.opt-level=2' test --locked --bin shiro phrase_panel:: -- --include-ignored --nocapture --test-threads=1
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f

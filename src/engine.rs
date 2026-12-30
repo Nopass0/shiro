@@ -539,11 +539,16 @@ impl App {
         {
             self.navigate(Page::Islands);
         }
+        if !demo && matches!(key.as_str(), "открой задачи" | "покажи задачи" | "перейди к задачам") {
+            self.navigate(Page::Deskwork);
+            return;
+        }
         if !demo
             && matches!(
                 key.as_str(),
-                "открой задачи"
-                    | "покажи задачи"
+                "открой закономерности"
+                    | "покажи задачи арк"
+                    | "открой задачи арк"
                     | "открой арк"
                     | "открой arc"
                     | "открой арк эй джи ай"
@@ -1401,6 +1406,7 @@ impl App {
             self.invalidate();
         }
         match string(&v["event"]) {
+            "agenda" => self.agenda_reply(&v),
             "excerpt" => {
                 if self.state.reader.active() && v["id"].as_u64() == Some(self.state.id) {
                     self.state.busy = false;

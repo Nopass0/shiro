@@ -631,6 +631,10 @@ class Local:
             self.search.reset()
         if op == "feedback":
             return self.feedback(obj["value"])
+        if op == "agenda":
+            from .agenda import handle
+
+            return handle(self, obj, cancel)
         if op == "excerpt":
             from .excerpt import explain
 
@@ -1146,7 +1150,9 @@ def run(base, models, gguf, folder, stdin, stdout):
                     app.generator.discard_heard()
                 # Do not retain a second raw screenshot while waiting on stdin.
                 obj.pop("screen", None)
-                if obj.get("cmd") == "excerpt":
+                if obj.get("cmd") in {"excerpt","agenda"}:
+                    obj.pop("lines", None)
+                    obj.pop("change", None)
                     obj.pop("excerpt", None)
                     obj.pop("query", None)
                     obj.pop("file_scores", None)

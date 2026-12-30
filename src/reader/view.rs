@@ -1,4 +1,4 @@
-use super::{index::Passage, Reader, CHOOSE, FILES};
+use super::{agenda, index::Passage, Reader, CHOOSE, FILES};
 use crate::{theme::*, App, Page};
 use egui::{self, text::LayoutJob, *};
 use serde_json::json;
@@ -6,6 +6,7 @@ use std::sync::atomic::Ordering;
 
 enum Intent {
     Play(String),
+    Draft(agenda::Action),
     Explain(usize, bool),
     Pick,
     Release,
@@ -154,6 +155,9 @@ impl Reader {
                   if found.quoted {"Совпадений по строкам"}else{"Строк с совпадениями"},found.count,found.ms,found.read as f64/1024.),13.,MUTE))
                   .on_hover_text(if found.quoted{"Фраза в кавычках ищется по целым словам в пределах одной строки. Регистр, знаки и ё не различаются. Показаны первые пять совпадений."}
                     else{"До пяти самых вероятных фрагментов. Совпавшие части слов могут быть у разных слов. Проверяй источник."});
+                if let Some(action) = self.agenda.render(ui, self.draft_line()) {
+                    intent = Some(Intent::Draft(action));
+                }
                 if found.quotes.is_empty() {
                     ui.add_space(12.);
                     ui.label(text(
@@ -162,10 +166,14 @@ impl Reader {
                         MUTE,
                     ));
                 }
-                for (n, p) in found.quotes.iter().enumerate() {
+                let focus = self.draft_line();
+                let mut order: Vec<_> = found.quotes.iter().enumerate().collect();
+                order.sort_by_key(|(_, p)| Some(p.line) != focus);
+                for (n, p) in order {
                     ui.add_space(8.);
-                    let fill = if n == 0 { PANEL } else { BAR };
-                    card(fill,12).stroke(Stroke::new(1_f32,if n==0{TURQ}else{EDGE})).show(ui,|ui|{
+                    let selected = focus.map_or(n == 0, |line| p.line == line);
+                    let fill = if selected { PANEL } else { BAR };
+                    card(fill,12).stroke(Stroke::new(1_f32,if selected{TURQ}else{EDGE})).show(ui,|ui|{
                         ui.set_min_width(ui.available_width());
                         ui.horizontal_wrapped(|ui|{
                             badge(ui,&format!("Строка {}",p.line),MINT,TURQ);
@@ -192,7 +200,7 @@ impl Reader {
                         if p.sentence && !p.strong && show_hint {
                             ui.label(text("Подходят разные фразы. Сверь с контекстом.",12.,AMBER));
                         }
-                        if let Some((a,b))=literal.or(p.value.filter(|_|p.strong && show_hint)) {
+                        if let Some((a,b))=literal.or(p.value.filter(|_|p.strong && show_hint)).filter(|_| focus.is_none()) {
                             let v=&p.text[a..b];
                             ui.horizontal_wrapped(|ui|{
                                 if literal.is_some() && self.review_literal{
@@ -246,6 +254,10 @@ impl Reader {
                     14.,
                     MINT,
                 ));
+                ui.add_space(12.);
+                ui.label(title("Черновик по расписанию", 16., INK));
+                ui.label(text("Запиши проект, событие и время в одной строке. Например, Проект «Родник». Встреча в 14:30.",14.,MUTE));
+                ui.label(text("Попроси «Напиши подтверждение встречи по проекту „Родник“». Для текста нужны только кавычки вокруг названия проекта.",14.,MINT));
             }
         } else if self.task.is_some() {
             ui.add_space(26.);
@@ -336,6 +348,8 @@ impl App {
             self.state.reader.choose(index);
         } else if self.state.reader.working() {
             self.state.reader.notice = "Поиск ещё идёт. Для остановки нажми F9.".into();
+        } else if self.draft_command(command, spoken) {
+            return;
         } else {
             self.silence();
             self.state.reader.drop_choices();
@@ -443,6 +457,7 @@ impl App {
                 }
             }
         }
+        self.tick_agenda(&ctx);
         let r = &self.state.reader;
         let h = (ui.available_height() - 103.).max(48.);
         let w = ui.available_width();
@@ -492,6 +507,7 @@ impl App {
         }
         match intent {
             Some(Intent::Dismiss) => self.stop(),
+            Some(Intent::Draft(action)) => self.draft_action(action, Some(&ctx)),
             Some(Intent::Select(_)) => unreachable!(),
             Some(Intent::Voice(enabled)) => {
                 self.state.reader.hands_free = enabled && self.file_voice_ready();

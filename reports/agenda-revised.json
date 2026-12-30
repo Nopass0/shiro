@@ -1,0 +1,688 @@
+{
+  "base": "development",
+  "protocol": "Synthetic project entries. Given matching lines and near distractors, no Rust index or microphone in this test. Full match requires topic, type and requested time. Not a test of date accuracy or exact text. First/time controls are given gold name and event. Warm local latency includes decision and generation only.",
+  "models": {
+    "agenda_clock.npz": "4adf05092fff75f2057dc2c11e4d98654421df005fc380cd2a2d9aa7deee1201",
+    "agenda_purpose.npz": "509548cfbe1c180ec98aeec6f5792fa3cf0f203b800056cb644e120ac029cd6b",
+    "phrasing.npz": "54e03c9cd57a30c64585aff353b8e736520907a6c81b900b8f58728aca3735f6"
+  },
+  "cases": {
+    "motor": {
+      "sha256": "6ac8bc61dc663b5d870d8a638cb93afc477ada836a129f4b1a9eb30a963f673d",
+      "n": 16,
+      "summary": {
+        "intent": {
+          "pass": 16
+        },
+        "first": {
+          "correct": 10,
+          "wrong": 1,
+          "miss": 1,
+          "blocked": 4
+        },
+        "clock": {
+          "miss": 5,
+          "correct": 7,
+          "blocked": 4
+        },
+        "outcome": {
+          "miss": 5,
+          "correct": 7,
+          "blocked": 4
+        }
+      },
+      "p50_p95_ms": [
+        4.19,
+        5.695
+      ],
+      "logs": [
+        {
+          "number": 1,
+          "reason": "Не могу уверенно отделить текущее время от других отметок.",
+          "ms": 4.193,
+          "outcome": "miss",
+          "intent": "pass",
+          "first": "correct",
+          "clock": "miss"
+        },
+        {
+          "number": 2,
+          "choice": [
+            "remind",
+            "call",
+            970,
+            0
+          ],
+          "draft": "Здравствуйте! Напоминаю о звонке в 16:10.",
+          "ms": 4.428,
+          "outcome": "correct",
+          "intent": "pass",
+          "first": "wrong",
+          "clock": "correct"
+        },
+        {
+          "number": 3,
+          "choice": [
+            "decline",
+            "lesson",
+            485,
+            0
+          ],
+          "draft": "Здравствуйте! К сожалению, не смогу прийти на занятие в среду в 08:05.",
+          "ms": 4.461,
+          "outcome": "correct",
+          "intent": "pass",
+          "first": "correct",
+          "clock": "correct"
+        },
+        {
+          "number": 4,
+          "reason": "Не могу уверенно отделить текущее время от других отметок.",
+          "ms": 3.327,
+          "outcome": "miss",
+          "intent": "pass",
+          "first": "correct",
+          "clock": "miss"
+        },
+        {
+          "number": 5,
+          "reason": "Не могу уверенно отделить текущее время от других отметок.",
+          "ms": 3.117,
+          "outcome": "miss",
+          "intent": "pass",
+          "first": "correct",
+          "clock": "miss"
+        },
+        {
+          "number": 6,
+          "choice": [
+            "decline",
+            "session",
+            795,
+            1
+          ],
+          "draft": "Здравствуйте! К сожалению, не смогу прийти на консультацию в 13:15.",
+          "ms": 3.809,
+          "outcome": "correct",
+          "intent": "pass",
+          "first": "correct",
+          "clock": "correct"
+        },
+        {
+          "number": 7,
+          "reason": "Не могу уверенно отделить текущее время от других отметок.",
+          "ms": 3.71,
+          "outcome": "miss",
+          "intent": "pass",
+          "first": "miss",
+          "clock": "miss"
+        },
+        {
+          "number": 8,
+          "choice": [
+            "decline",
+            "call",
+            595,
+            0
+          ],
+          "draft": "Здравствуйте! К сожалению, не смогу созвониться в понедельник в 09:55.",
+          "ms": 4.816,
+          "outcome": "correct",
+          "intent": "pass",
+          "first": "correct",
+          "clock": "correct"
+        },
+        {
+          "number": 9,
+          "choice": [
+            "remind",
+            "lesson",
+            1085,
+            2
+          ],
+          "draft": "Привет! Напоминаю о занятии в 18:05.",
+          "ms": 3.844,
+          "outcome": "correct",
+          "intent": "pass",
+          "first": "correct",
+          "clock": "correct"
+        },
+        {
+          "number": 10,
+          "choice": [
+            "remind",
+            "interview",
+            765,
+            1
+          ],
+          "draft": "Здравствуйте! Напоминаю о собеседовании в субботу в 12:45.",
+          "ms": 3.805,
+          "outcome": "correct",
+          "intent": "pass",
+          "first": "correct",
+          "clock": "correct"
+        },
+        {
+          "number": 11,
+          "choice": [
+            "confirm",
+            "demo",
+            540,
+            1
+          ],
+          "draft": "Здравствуйте! Подтверждаю, что буду на показе в 09:00.",
+          "ms": 6.226,
+          "outcome": "correct",
+          "intent": "pass",
+          "first": "correct",
+          "clock": "correct"
+        },
+        {
+          "number": 12,
+          "reason": "Не могу уверенно отделить текущее время от других отметок.",
+          "ms": 4.445,
+          "outcome": "miss",
+          "intent": "pass",
+          "first": "correct",
+          "clock": "miss"
+        },
+        {
+          "number": 13,
+          "reason": "Нужна одна однозначная строка проекта с этим событием. Проверь совпадения.",
+          "ms": 5.518,
+          "outcome": "blocked",
+          "intent": "pass",
+          "first": "blocked",
+          "clock": "blocked"
+        },
+        {
+          "number": 14,
+          "reason": "Не нашла точное время в формате ЧЧ:ММ.",
+          "ms": 3.251,
+          "outcome": "blocked",
+          "intent": "pass",
+          "first": "blocked",
+          "clock": "blocked"
+        },
+        {
+          "number": 15,
+          "reason": "Нужна одна однозначная строка проекта с этим событием. Проверь совпадения.",
+          "ms": 4.569,
+          "outcome": "blocked",
+          "intent": "pass",
+          "first": "blocked",
+          "clock": "blocked"
+        },
+        {
+          "number": 16,
+          "reason": "Не нашла точное время в формате ЧЧ:ММ.",
+          "ms": 4.188,
+          "outcome": "blocked",
+          "intent": "pass",
+          "first": "blocked",
+          "clock": "blocked"
+        }
+      ]
+    },
+    "office": {
+      "sha256": "5b11e7ccccab72b8a91f6b4a1d89261346c36245b4809502c4e3b57fd9b25825",
+      "n": 16,
+      "summary": {
+        "intent": {
+          "pass": 14,
+          "passive": 2
+        },
+        "first": {
+          "correct": 7,
+          "wrong": 1,
+          "miss": 4,
+          "spurious": 2,
+          "blocked": 2
+        },
+        "clock": {
+          "correct": 10,
+          "miss": 2,
+          "blocked": 4
+        },
+        "outcome": {
+          "correct": 10,
+          "miss": 2,
+          "blocked": 4
+        }
+      },
+      "p50_p95_ms": [
+        4.214,
+        7.184
+      ],
+      "logs": [
+        {
+          "number": 1,
+          "choice": [
+            "confirm",
+            "meeting",
+            625,
+            0
+          ],
+          "draft": "Здравствуйте! Подтверждаю, что буду на встрече в четверг в 10:25.",
+          "ms": 4.211,
+          "outcome": "correct",
+          "intent": "pass",
+          "first": "correct",
+          "clock": "correct"
+        },
+        {
+          "number": 2,
+          "choice": [
+            "remind",
+            "call",
+            945,
+            0
+          ],
+          "draft": "Напоминаю о звонке в 15:45.",
+          "ms": 12.482,
+          "outcome": "correct",
+          "intent": "pass",
+          "first": "wrong",
+          "clock": "correct"
+        },
+        {
+          "number": 3,
+          "choice": [
+            "decline",
+            "lesson",
+            1025,
+            0
+          ],
+          "draft": "Здравствуйте! К сожалению, не смогу прийти на занятие в 17:05.",
+          "ms": 5.339,
+          "outcome": "correct",
+          "intent": "pass",
+          "first": "correct",
+          "clock": "correct"
+        },
+        {
+          "number": 4,
+          "choice": [
+            "confirm",
+            "interview",
+            770,
+            0
+          ],
+          "draft": "Здравствуйте! Подтверждаю, что буду на собеседовании в 12:50.",
+          "ms": 4.289,
+          "outcome": "correct",
+          "intent": "pass",
+          "first": "correct",
+          "clock": "correct"
+        },
+        {
+          "number": 5,
+          "reason": "Не могу уверенно отделить текущее время от других отметок.",
+          "ms": 3.769,
+          "outcome": "miss",
+          "intent": "pass",
+          "first": "miss",
+          "clock": "miss"
+        },
+        {
+          "number": 6,
+          "choice": [
+            "decline",
+            "session",
+            535,
+            2
+          ],
+          "draft": "Здравствуйте! К сожалению, не смогу прийти на консультацию в 08:55.",
+          "ms": 4.638,
+          "outcome": "correct",
+          "intent": "pass",
+          "first": "miss",
+          "clock": "correct"
+        },
+        {
+          "number": 7,
+          "choice": [
+            "confirm",
+            "call",
+            1095,
+            0
+          ],
+          "draft": "Здравствуйте! Подтверждаю, что буду на звонке в 18:15.",
+          "ms": 4.292,
+          "outcome": "correct",
+          "intent": "pass",
+          "first": "correct",
+          "clock": "correct"
+        },
+        {
+          "number": 8,
+          "choice": [
+            "remind",
+            "meeting",
+            550,
+            1
+          ],
+          "draft": "Здравствуйте! Напоминаю о встрече в 09:10.",
+          "ms": 5.418,
+          "outcome": "correct",
+          "intent": "pass",
+          "first": "miss",
+          "clock": "correct"
+        },
+        {
+          "number": 9,
+          "choice": [
+            "decline",
+            "demo",
+            840,
+            0
+          ],
+          "draft": "Здравствуйте! К сожалению, не смогу прийти на показ в 14:00.",
+          "ms": 5.214,
+          "outcome": "correct",
+          "intent": "pass",
+          "first": "correct",
+          "clock": "correct"
+        },
+        {
+          "number": 10,
+          "choice": [
+            "confirm",
+            "session",
+            800,
+            0
+          ],
+          "draft": "Здравствуйте! Подтверждаю, что буду на консультации в 13:20.",
+          "ms": 4.035,
+          "outcome": "correct",
+          "intent": "pass",
+          "first": "correct",
+          "clock": "correct"
+        },
+        {
+          "number": 11,
+          "reason": "Не могу уверенно отделить текущее время от других отметок.",
+          "ms": 3.991,
+          "outcome": "miss",
+          "intent": "pass",
+          "first": "correct",
+          "clock": "miss"
+        },
+        {
+          "number": 12,
+          "choice": [
+            "confirm",
+            "lesson",
+            1180,
+            1
+          ],
+          "draft": "Здравствуйте! Подтверждаю, что буду на занятии в 19:40.",
+          "ms": 3.785,
+          "outcome": "correct",
+          "intent": "pass",
+          "first": "miss",
+          "clock": "correct"
+        },
+        {
+          "number": 13,
+          "reason": "В записи возможна отмена, вопрос или оговорка. Сверь её вручную.",
+          "ms": 3.433,
+          "outcome": "blocked",
+          "intent": "pass",
+          "first": "spurious",
+          "clock": "blocked"
+        },
+        {
+          "number": 14,
+          "reason": "Что написать — подтверждение, напоминание или отказ?",
+          "ms": 3.12,
+          "outcome": "blocked",
+          "intent": "passive",
+          "first": "blocked",
+          "clock": "blocked"
+        },
+        {
+          "number": 15,
+          "reason": "Могу только составить текст подтверждения, напоминания или отказа.",
+          "ms": 0.077,
+          "outcome": "blocked",
+          "intent": "passive",
+          "first": "blocked",
+          "clock": "blocked"
+        },
+        {
+          "number": 16,
+          "reason": "В записи возможна отмена, вопрос или оговорка. Сверь её вручную.",
+          "ms": 4.216,
+          "outcome": "blocked",
+          "intent": "pass",
+          "first": "spurious",
+          "clock": "blocked"
+        }
+      ]
+    },
+    "voice": {
+      "sha256": "514a2782c4591b587a145f2d127a650d0ab72dc3c0e96a3cffec2a9392f59724",
+      "n": 16,
+      "summary": {
+        "intent": {
+          "pass": 16
+        },
+        "first": {
+          "correct": 8,
+          "miss": 4,
+          "blocked": 3,
+          "spurious": 1
+        },
+        "clock": {
+          "correct": 8,
+          "miss": 4,
+          "blocked": 4
+        },
+        "outcome": {
+          "correct": 8,
+          "miss": 4,
+          "blocked": 4
+        }
+      },
+      "p50_p95_ms": [
+        4.27,
+        5.632
+      ],
+      "logs": [
+        {
+          "number": 1,
+          "choice": [
+            "confirm",
+            "meeting",
+            700,
+            0
+          ],
+          "draft": "Здравствуйте! Подтверждаю, что буду на встрече в 11:40.",
+          "ms": 3.856,
+          "outcome": "correct",
+          "intent": "pass",
+          "first": "correct",
+          "clock": "correct"
+        },
+        {
+          "number": 2,
+          "choice": [
+            "remind",
+            "call",
+            785,
+            1
+          ],
+          "draft": "Здравствуйте! Напоминаю о звонке в 13:05.",
+          "ms": 5.066,
+          "outcome": "correct",
+          "intent": "pass",
+          "first": "correct",
+          "clock": "correct"
+        },
+        {
+          "number": 3,
+          "reason": "Не могу уверенно отделить текущее время от других отметок.",
+          "ms": 4.636,
+          "outcome": "miss",
+          "intent": "pass",
+          "first": "miss",
+          "clock": "miss"
+        },
+        {
+          "number": 4,
+          "choice": [
+            "confirm",
+            "interview",
+            535,
+            1
+          ],
+          "draft": "Здравствуйте! Подтверждаю, что буду на собеседовании в 08:55.",
+          "ms": 4.15,
+          "outcome": "correct",
+          "intent": "pass",
+          "first": "correct",
+          "clock": "correct"
+        },
+        {
+          "number": 5,
+          "choice": [
+            "remind",
+            "demo",
+            1150,
+            0
+          ],
+          "draft": "Напоминаю о показе в 19:10.",
+          "ms": 4.395,
+          "outcome": "correct",
+          "intent": "pass",
+          "first": "correct",
+          "clock": "correct"
+        },
+        {
+          "number": 6,
+          "reason": "Не могу уверенно отделить текущее время от других отметок.",
+          "ms": 4.169,
+          "outcome": "miss",
+          "intent": "pass",
+          "first": "miss",
+          "clock": "miss"
+        },
+        {
+          "number": 7,
+          "choice": [
+            "confirm",
+            "demo",
+            470,
+            0
+          ],
+          "draft": "Здравствуйте! Подтверждаю, что буду на показе в 07:50.",
+          "ms": 4.78,
+          "outcome": "correct",
+          "intent": "pass",
+          "first": "correct",
+          "clock": "correct"
+        },
+        {
+          "number": 8,
+          "choice": [
+            "decline",
+            "meeting",
+            995,
+            3
+          ],
+          "draft": "Здравствуйте! К сожалению, не смогу встретиться в 16:35.",
+          "ms": 5.135,
+          "outcome": "correct",
+          "intent": "pass",
+          "first": "miss",
+          "clock": "correct"
+        },
+        {
+          "number": 9,
+          "choice": [
+            "remind",
+            "interview",
+            610,
+            0
+          ],
+          "draft": "Здравствуйте! Напоминаю о собеседовании в 10:10.",
+          "ms": 7.123,
+          "outcome": "correct",
+          "intent": "pass",
+          "first": "correct",
+          "clock": "correct"
+        },
+        {
+          "number": 10,
+          "reason": "Не могу уверенно отделить текущее время от других отметок.",
+          "ms": 3.533,
+          "outcome": "miss",
+          "intent": "pass",
+          "first": "miss",
+          "clock": "miss"
+        },
+        {
+          "number": 11,
+          "choice": [
+            "remind",
+            "lesson",
+            390,
+            0
+          ],
+          "draft": "Здравствуйте! Напоминаю о занятии в 06:30.",
+          "ms": 4.713,
+          "outcome": "correct",
+          "intent": "pass",
+          "first": "correct",
+          "clock": "correct"
+        },
+        {
+          "number": 12,
+          "reason": "Вижу возможную смену времени без уточнения.",
+          "ms": 4.371,
+          "outcome": "miss",
+          "intent": "pass",
+          "first": "correct",
+          "clock": "miss"
+        },
+        {
+          "number": 13,
+          "reason": "Нужна одна однозначная строка проекта с этим событием. Проверь совпадения.",
+          "ms": 3.608,
+          "outcome": "blocked",
+          "intent": "pass",
+          "first": "blocked",
+          "clock": "blocked"
+        },
+        {
+          "number": 14,
+          "reason": "В записи возможна отмена, вопрос или оговорка. Сверь её вручную.",
+          "ms": 3.828,
+          "outcome": "blocked",
+          "intent": "pass",
+          "first": "spurious",
+          "clock": "blocked"
+        },
+        {
+          "number": 15,
+          "reason": "Нужна одна однозначная строка проекта с этим событием. Проверь совпадения.",
+          "ms": 3.377,
+          "outcome": "blocked",
+          "intent": "pass",
+          "first": "blocked",
+          "clock": "blocked"
+        },
+        {
+          "number": 16,
+          "reason": "Нужна одна однозначная строка проекта с этим событием. Проверь совпадения.",
+          "ms": 3.254,
+          "outcome": "blocked",
+          "intent": "pass",
+          "first": "blocked",
+          "clock": "blocked"
+        }
+      ]
+    }
+  }
+}

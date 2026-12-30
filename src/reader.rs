@@ -1,5 +1,6 @@
 //! A separate local document scope within Chat. No action proposal, planning,
 //! archive, contact or screen traffic is originated by this mode.
+mod agenda;
 #[cfg(test)]
 mod demo;
 mod focus;
@@ -71,6 +72,7 @@ type Task = JoinHandle<Result<Completed, String>>;
 #[derive(Default)]
 pub struct Reader {
     open: bool,
+    agenda: agenda::Agenda,
     draft: String,
     queued: Option<(String, bool)>,
     // A new file always starts silent. Only a final microphone question in
@@ -103,7 +105,7 @@ impl Reader {
         self.open
     }
     pub fn working(&self) -> bool {
-        self.task.is_some() || self.pending.is_some()
+        self.task.is_some() || self.pending.is_some() || self.agenda.waiting()
     }
     pub fn stop(&mut self) {
         // A new search uses a fresh handle only after this thread has stopped.
@@ -114,6 +116,7 @@ impl Reader {
             self.notice = "Остановлено.".into();
         }
         self.queued = None;
+        self.clear_draft();
         self.pending = None;
         self.drop_choices();
         self.disarm();
@@ -229,6 +232,7 @@ impl Reader {
         }
     }
     fn reset(&mut self) {
+        self.agenda.reset();
         self.drop_choices();
         self.disarm();
         self.query.clear();
@@ -314,7 +318,9 @@ impl Reader {
             self.notice = "Сократи вопрос.".into();
             return;
         }
-        let input = self.query.clone();
+        let token = agenda::target(&self.query);
+        self.agenda.armed = token.is_some();
+        let input = token.unwrap_or_else(|| self.query.clone());
         self.spawn(halt, ctx, move |stop| {
             doc.search(&input, stop).map(Completed::Search)
         });
@@ -422,6 +428,10 @@ impl Reader {
         }
     }
     pub fn receive(&mut self, s: &str, error: bool) {
+        if error && self.agenda.waiting() {
+            self.clear_draft();
+            self.notice = "Ошибка при подготовке черновика. Попробуй ещё раз.".into();
+        }
         self.disarm();
         self.receive_at(s, error, None);
     }

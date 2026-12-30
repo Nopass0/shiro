@@ -16,10 +16,13 @@ def evaluate(source, weights):
     groups = {name: Counter() for name in [*heads, "first", "last"]}
     for text, topic, expect in source:
         times, x = zip(*profiles(text, topic))
+        rich_x = None
         values = [m[0] for m in times]
         sel = {"first": values[0], "last": values[-1]}
         for key, head in heads.items():
-            p = head.probabilities(np.array(x, "f"))[:, 1]
+            if head.rich and rich_x is None:
+                _, rich_x = zip(*profiles(text, topic, rich=True))
+            p = head.probabilities(np.array(rich_x if head.rich else x, "f"))[:, 1]
             idx = np.argsort(-p)
             sel[key] = (
                 values[idx[0]]
