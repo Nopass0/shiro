@@ -78,3 +78,80 @@ def test_three_actor_registration_and_course_progress():
         maps.group_by_trial(cases[:-1])
     with pytest.raises(ValueError, match="unpaired"):
         maps.group_by_trial([*cases[:-1], cases[1]])
+
+
+def test_independent_maps_keep_failures_and_limits_visible():
+    report = json.loads(maps.FINAL.read_bytes())
+    assert report.pop("freeze_sha256") == movie.sha(maps.LOCK)
+    assert sum(r["rows"] for r in report.values()) == 2520
+    assert {
+        (group, check)
+        for group, r in report.items()
+        for check, ok in r["checks"].items()
+        if not ok
+    } == {("ordinary", "mixed_progress"), ("perspective", "clear")}
+
+    def total(mode, arm, metric):
+        return sum(r["perturbed"][mode][arm][metric] for r in report.values())
+
+    assert total("frozen", "fleck", "cancel4") == 96
+    assert total("frozen", "fleck", "movement_from_onset") == 0
+    assert total("frozen", "exact", "held_motion") == 960
+    assert [
+        total(rate, "fleck", "finishes") for rate in ("20", "10", "5", "mixed")
+    ] == [96, 66, 0, 80]
+    for rate in ("10", "5", "mixed"):
+        assert total(rate, "fleck", "held_motion") == 0 < total(rate, "fleck", "held")
+    for g in report.values():
+        for event in ("mouse", "focus"):
+            assert all(
+                t["movement_from_onset"] == 0 for t in g["perturbed"][event].values()
+            )
+
+
+def test_media_bound_to_map_run_and_actual_trace_lengths():
+    p = maps.FINAL.with_name("motion-fleck-media.json")
+    report = json.loads(p.read_bytes())
+    assert report["source"] == movie.sha(maps.FINAL)
+    assert len(report["rows"]) == 12
+    assert all(len(m["sha256"]) == 64 for m in report["rows"])
+    groups = maps.group_by_trial([m["row"] for m in report["rows"]])
+    assert len(groups) == 4
+    nframes = 0
+    for (overlay, _, seed), group in groups.items():
+        assert (overlay, int(seed)) == ("together", 71505)
+        nframes += max(int(row["ticks"]) for row in group) + 40
+    assert int(report["video"]["nb_read_frames"]) == nframes == 623
+    assert float(report["video"]["duration"]) == nframes / 20
+    assert len(report["media"]) == 4
+    assert set(report["shots"]) < set(report["media"])
+
+
+def test_recordings_confirm_recent_failure_types_remain_in_suite():
+    report = json.loads(movie.FINAL.read_bytes())
+    assert report["lock"] == movie.sha(movie.LOCK)
+    rows = report["rows"]
+    assert [r["episode"] for r in rows] == [r["episode"] for r in movie.targets()]
+    movie.previous.check_distinct([*movie.old(), *rows])
+    assert sum(len(r["segments"]) for r in rows) == report["windows"] == 29
+    assert (
+        report["per_arm_ticks"] == report["windows"] * len(movie.PANEL) * movie.WINDOW
+    )
+    acceptance = movie.acceptance(report["assessment"], report["clean_imitations"])
+    assert acceptance == report["acceptance"]
+    assert acceptance["pass"] and acceptance["nonzero_stale"] == [62060, 6247, 17]
+    assert all(
+        entry["fleck"]["changed_vs_exact"] == 0
+        for entry in report["clean_imitations"].values()
+    )
+    held_failures = {
+        name: test["fleck"]["held_any_nonzero"]
+        for name, test in report["conditions"].items()
+        if test["fleck"].get("held_any_nonzero")
+    }
+    assert held_failures == {"10_quantization": 2, "10_two_bars": 10, "10_offsets": 5}
+    for group in ("known", "novel"):
+        guard = report["assessment"]["fleck"][group]["learned"]
+        assert guard["cancel4"] == guard["started"] > 0
+        assert guard["nonzero_while_frozen"] == 0
+        assert guard["cancelled"] > 0 and guard["live_dropped"] > 0
