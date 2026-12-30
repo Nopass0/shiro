@@ -384,6 +384,13 @@ def pictures(play, out):
 
 def archive(play, voice, out):
     folder, external = play.folder, play.external
+    columns = play.checked.get("direct") == "columns"
+    sound = (
+        "Три команды поданы в тест через виртуальный вход. Слова синтезированы локально голосом cl15. "
+        "Маркеры и закадровые комментарии добавлены после прогона."
+        if columns
+        else "Жёлтые маркеры и голос в ролике добавлены после испытания."
+    )
     with ZipFile(out.with_suffix(".zip"), "x", compression=ZIP_DEFLATED) as z:
         z.writestr(
             "О проверке.txt",
@@ -393,7 +400,7 @@ def archive(play, voice, out):
                 "В «Для сравнения» лежит версия с изменением одной копейки в документе Word. Она должна вызвать отказ.\r\n"
                 "В «Вложения» находятся точные копии документов из исходного EML. Там только сводки.\r\n"
                 "В «До отправки» находятся запрос теста, источник и локальная полная книга. Она содержит строки исходника.\r\n"
-                "В «Проверка на Windows» находятся снимки окна и сводка прогона. Жёлтые маркеры и голос в ролике добавлены после испытания.\r\n"
+                f"В «Проверка на Windows» находятся снимки окна и сводка прогона. {sound}\r\n"
                 "В «Другие программы» находятся те же вложения, открытые в Writer и Calc на Linux после испытания Windows.\r\n"
             ).encode("utf-8-sig"),
         )
@@ -407,9 +414,25 @@ def archive(play, voice, out):
         z.writestr(
             "До отправки/Сверка.xlsx", read(folder / GROUP / RESULT / "Сверка.xlsx")
         )
-        source = BOOK_IN if play.checked.get("direct") == "xlsx" else FILE
+        source = BOOK_IN if play.checked.get("direct") in ("xlsx", "columns") else FILE
         z.writestr("До отправки/" + source, read(folder / GROUP / source))
-        z.writestr("До отправки/Запрос.txt", "Итоги ₽ наибольшие 2".encode("utf-8-sig"))
+        query = "Итоги ₽ наибольшие 2"
+        if columns:
+            from .office_columns import SPEC
+
+            lines = []
+            for index, _, _, words, _, task in SPEC:
+                reply = play.checked["speech"][task]["result"]
+                outcome = reply["query"] if reply else "Столбцы не выбраны"
+                lines.append(f"«{words}» → {outcome}")
+                for name in (
+                    f"spoken-{index}.wav",
+                    f"spoken-{index}.json",
+                    task + ".json",
+                ):
+                    z.writestr("Команды/" + name, read(folder / name, 160000))
+            query = "\r\n".join(lines)
+        z.writestr("До отправки/Запрос.txt", query.encode("utf-8-sig"))
         files = [e["detail"]["file"] for e in play.events if e["kind"] == "frame"]
         for f in [*files, "browser.png", "route.json", "verified.json"]:
             z.writestr("Проверка на Windows/" + f, read(folder / f, 2 << 20))

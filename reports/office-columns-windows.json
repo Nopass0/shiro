@@ -1,0 +1,219 @@
+{
+  "run": 52788290021,
+  "job": 163394618361,
+  "sha": "661b9ec24700e95e3380144f43ce7c99512789ce",
+  "artifact": 18256701991,
+  "archive_sha256": "eb1253848f56d1c69445c2ec82ea6846410545db24d5175027d6399e75a9fe59",
+  "scope": "Тест Windows Server 2025. Команды синтезированы локально голосом cl15. Выбор листа и подтверждения выполняет тест. Черновик не отправляется.",
+  "windows": {
+    "seed": 5844202,
+    "direct": "columns",
+    "speech": {
+      "absent": {
+        "source": "Сравни прокат и доставку.",
+        "result": null,
+        "wav": "spoken-14.wav",
+        "sha256": "7626da8c4d945562e8e12f7d75cc592e8b66b49b238b769b7918fbf3957ae381",
+        "text": "сравни прокат и доставку",
+        "voiced_segments": 1,
+        "partials": 6,
+        "pcm_duration_ms": 1973,
+        "startup_ms": 2341,
+        "sent_ms": 3360,
+        "skew_p95_ms": 0,
+        "skew_max_ms": 0,
+        "events_sound": 5,
+        "last_heard_ms": 2515,
+        "plan_ms": 2517,
+        "after_last_heard_ms": 2,
+        "after_pcm_ms": 288
+      },
+      "ranking": {
+        "source": "Итоги в рублях, два самых больших.",
+        "result": {
+          "confirmed": false,
+          "query": "Итоги ₽ наибольшие 2"
+        },
+        "wav": "spoken-15.wav",
+        "sha256": "c1d8c845d7fcd9a9713ec3cdb88e28bd4d0e02d062996c20458a60c7be1893ec",
+        "text": "итоги в рублях два самых больших",
+        "voiced_segments": 1,
+        "partials": 7,
+        "pcm_duration_ms": 2645,
+        "startup_ms": 0,
+        "sent_ms": 4032,
+        "skew_p95_ms": 0,
+        "skew_max_ms": 0,
+        "events_sound": 9,
+        "last_heard_ms": 3276,
+        "plan_ms": 3277,
+        "after_last_heard_ms": 1,
+        "after_pcm_ms": 376
+      },
+      "column": {
+        "source": "Проверь печать бирок и прокат.",
+        "result": {
+          "confirmed": false,
+          "query": "Сверь печать бирок и прокат"
+        },
+        "wav": "spoken-16.wav",
+        "sha256": "6676b396dc289eebb8b2b8a91f5f123cbb66340c70dab758f8f44f3fa70946bf",
+        "text": "проверь печать бирок и прокат",
+        "voiced_segments": 1,
+        "partials": 7,
+        "pcm_duration_ms": 2059,
+        "startup_ms": 0,
+        "sent_ms": 3456,
+        "skew_p95_ms": 0,
+        "skew_max_ms": 0,
+        "events_sound": 7,
+        "last_heard_ms": 2688,
+        "plan_ms": 2690,
+        "after_last_heard_ms": 2,
+        "after_pcm_ms": 375
+      }
+    },
+    "files": {
+      "selected": [
+        2,
+        3
+      ],
+      "rows": 14,
+      "totals": [
+        [
+          "Прокат, ₽",
+          "676,70",
+          "676,38",
+          "−0,32"
+        ],
+        [
+          "Печать бирок, ₽",
+          "951,21",
+          "951,72",
+          "0,51"
+        ]
+      ],
+      "source": "f89c301df37c1c23b5a3ec4a8e2ad0f379b76898aeb2d89f497c4988332ee28b",
+      "workbook": "b7a82d64b959f7a8742c5fd896529d63748d372efa0ae0ac59a5ee9d422b489d",
+      "summary": "8138dc6235513cd85543ce57bed2c30c8f5b6a5199a86091f124c5ec016d7df5",
+      "document": "64fbacc48005daa9396056a492e1e8315791e224aeb1379e71f8429e48b55886",
+      "message": "e4602270838079172bcd44cd8fc81beef0c0947c74b8012fa38d640efc663972",
+      "recipients": 0
+    },
+    "ms": 31422,
+    "transport": "Win32 WM_PRINTCLIENT",
+    "frames": 37,
+    "clicks": 24,
+    "ocr": 2,
+    "browser": [
+      {
+        "different": 0,
+        "matched": 6,
+        "takes": 2,
+        "unclear": 0
+      },
+      {
+        "version": "Edg/159.0.4402.55"
+      }
+    ],
+    "reopened": true,
+    "tamper_blocked": true
+  },
+  "elapsed_ms": {
+    "select": {
+      "from_event": 21,
+      "to_frame": 24,
+      "ms": 923
+    },
+    "save_xlsx": {
+      "from_event": 32,
+      "to_frame": 33,
+      "ms": 364
+    },
+    "view_docx": {
+      "from_event": 34,
+      "to_frame": 35,
+      "ms": 348
+    },
+    "save_docx": {
+      "from_event": 36,
+      "to_frame": 37,
+      "ms": 354
+    },
+    "edge_numbers": {
+      "from_event": 38,
+      "to_frame": 39,
+      "ms": 4136
+    },
+    "edge_open": {
+      "from_event": 41,
+      "to_frame": 42,
+      "ms": 2813
+    },
+    "save_eml": {
+      "from_event": 50,
+      "to_frame": 51,
+      "ms": 171
+    },
+    "check_pair": {
+      "from_event": 52,
+      "to_frame": 53,
+      "ms": 367
+    },
+    "reopen": {
+      "from_event": 63,
+      "to_frame": 64,
+      "ms": 367
+    },
+    "changed": {
+      "from_event": 65,
+      "to_frame": 66,
+      "ms": 373
+    }
+  },
+  "independent_linux": {
+    "input": "e4602270838079172bcd44cd8fc81beef0c0947c74b8012fa38d640efc663972",
+    "versions": {
+      "python-docx": "1.2.0",
+      "openpyxl": "3.1.5",
+      "pypdfium2": "5.13.0"
+    },
+    "office": {
+      "ProductName": "LibreOfficeDev",
+      "ProductVersion": "26.8",
+      "ProductExtension": ".0.0.alpha0",
+      "BuildId": "2c87e51eeaa2b413ff4ae097b2705eea1995d8e5"
+    },
+    "n": 14,
+    "values": [
+      [
+        "Прокат, ₽",
+        "676,70",
+        "676,38",
+        "−0,32"
+      ],
+      [
+        "Печать бирок, ₽",
+        "951,21",
+        "951,72",
+        "0,51"
+      ]
+    ],
+    "summary": "8138dc6235513cd85543ce57bed2c30c8f5b6a5199a86091f124c5ec016d7df5",
+    "report": "64fbacc48005daa9396056a492e1e8315791e224aeb1379e71f8429e48b55886",
+    "calc_frame": "695b85c518a453bc9ba689b35ef82982b6c3d12b0cd76940e96d305f3565c0b0",
+    "writer_frame": "95f4a7029d325f1749bead3c0a18ac0f7331e711dd864e1542cc2f4175716c63",
+    "csv_matches": {
+      "writer_text": 6,
+      "openpyxl": 6,
+      "docx": 6,
+      "calc_saved": 6
+    }
+  },
+  "preview": {
+    "commands": "PCM испытания в исходном темпе. Отдельный комментарий добавлен после прогона. Интервалы между кадрами слышимой команды и готовности ответа сохранены.",
+    "voice": "cl15",
+    "duration_s": 65.933,
+    "sha256": "e9c07ae97f6d6ddb10389d87927b01cb2d428444f09f7989eb2caed5135dbf5d"
+  }
+}
