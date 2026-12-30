@@ -136,6 +136,8 @@ impl Review {
             Cue::Currency
         } else if out.observed != field.total {
             Cue::Disagree
+        } else if self.unrelated(field) {
+            Cue::Fields
         } else {
             Cue::Amount
         })
@@ -238,11 +240,32 @@ impl Review {
         }
         self.reset();
     }
+    // В реестре разные показатели могут совпадать до копейки. Для
+    // произвольных названий связь оставляем на проверку человеку.
+    fn unrelated(&self, field: &ColumnRef) -> bool {
+        if self.row_code().is_none() {
+            return false;
+        }
+        let label = self.query().to_lowercase();
+        if matches!(
+            label.as_str(),
+            "итого" | "итог" | "сумма" | "всего" | "итого к оплате"
+        ) {
+            return false;
+        }
+        let name = field.name.to_lowercase();
+        let name = name.trim();
+        let plain = name
+            .strip_suffix(&field.unit)
+            .unwrap_or(name)
+            .trim_end_matches(|c: char| c.is_whitespace() || c == ',');
+        plain != label
+    }
     fn exact(&self) -> bool {
         self.result.as_ref().is_some_and(|r| {
             self.fields
                 .get(self.selected)
-                .is_some_and(|f| f.unit == r.unit && f.total == r.observed)
+                .is_some_and(|f| f.unit == r.unit && f.total == r.observed && !self.unrelated(f))
         })
     }
     pub(super) fn blocked(&self) -> bool {
@@ -259,11 +282,17 @@ impl Review {
                 MINT,
             ));
         } else {
-            ui.label(text(
-                "Проверка снимка не подтвердила сумму и валюту. Сверь их вручную.",
-                14.,
-                AMBER,
-            ));
+            let reason = if self.result.is_some()
+                && self
+                    .fields
+                    .get(self.selected)
+                    .is_some_and(|f| self.unrelated(f))
+            {
+                "Заголовки столбцов различаются. Проверь, что сравниваешь один показатель."
+            } else {
+                "Проверка снимка не подтвердила сумму и валюту. Сверь их вручную."
+            };
+            ui.label(text(reason, 14., AMBER));
             ui.checkbox(
                 &mut self.checked_by_user,
                 text(
@@ -557,6 +586,7 @@ impl Review {
         let Some(field) = self.fields.get(self.selected) else {
             return;
         };
+        let unrelated = self.unrelated(field);
         let Some(observed) = self.result.as_mut() else {
             return;
         };
@@ -601,7 +631,8 @@ impl Review {
             15.,
             INK,
         ));
-        let color = if observed.unit == field.unit && observed.observed == field.total {
+        let color = if !unrelated && observed.unit == field.unit && observed.observed == field.total
+        {
             MINT
         } else {
             AMBER
@@ -620,6 +651,13 @@ impl Review {
             return;
         }
         let delta = observed.observed - field.total;
+        if unrelated {
+            ui.label(text(
+                "Заголовки столбцов различаются. Сверь показатель вручную.",
+                14.,
+                AMBER,
+            ));
+        }
         if observed.unit.is_empty() {
             ui.label(text(
                 "Валюта не указана. Сравни числа и проверь валюту вручную.",
@@ -630,6 +668,8 @@ impl Review {
         let info = if delta == 0 {
             if observed.unit.is_empty() {
                 "Числа совпадают, валюта не подтверждена.".to_owned()
+            } else if unrelated {
+                "Числа равны. Проверка не завершена.".to_owned()
             } else {
                 "Сумма и валюта совпадают.".to_owned()
             }
@@ -652,7 +692,7 @@ impl Review {
         ui.label(title(
             info,
             15.,
-            if delta == 0 && !observed.unit.is_empty() {
+            if !unrelated && delta == 0 && !observed.unit.is_empty() {
                 MINT
             } else {
                 AMBER
@@ -975,6 +1015,29 @@ mod tests {
         assert!(r.blocked() && r.result.is_none());
     }
 
+    #[test]
+    fn row_unrelated_amount_never_confirms_matching_digits() {
+        let mut r = fixture();
+        r.enter();
+        r.code = "003170".into();
+        r.fields[0].name = " Доход, ₽ ".into();
+        r.result = Some(amount(-70050, "₽"));
+        for name in ["Долг", "Продажи", "Доходы", "Доход от аренды", "ДОХОД-НДС"]
+        {
+            r.label = name.into();
+            assert!(r.ready() && r.blocked() && !r.exact());
+            assert_eq!(r.cue(), Some(spoken::Cue::Fields));
+        }
+        for name in ["Доход", "доход", "Итого"] {
+            r.label = name.into();
+            assert!(r.ready() && r.exact() && !r.blocked());
+        }
+        r.label = "Возврат".into();
+        r.checked_by_user = true;
+        assert!(!r.exact() && !r.blocked());
+        r.edited(&mut spoken::Spoken::default());
+        assert!(r.blocked());
+    }
     #[test]
     fn receipt_rejects_amount_hints_and_unknown_currency() {
         let mut r = fixture();

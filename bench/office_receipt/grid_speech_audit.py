@@ -203,8 +203,30 @@ def results(rows, methods):
     ]
     return {
         "metrics": by,
-        "additional": len(new),
-        "wrong_additional": errors,
+        "agreement_additional": len(new),
+        "agreement_wrong_additional": errors,
+        "client_added": sum(
+            x["output"]["strict"] is None and x["output"]["client"] is not None
+            for x in rows
+        ),
+        "client_bad_additions": sum(
+            x["output"]["strict"] is None
+            and x["output"]["client"] is not None
+            and x["output"]["client"] != x["target"]
+            for x in rows
+        ),
+        "client_held_correct": sum(
+            x["target"] is not None
+            and x["output"]["strict"] == x["target"]
+            and x["output"]["client"] is None
+            for x in rows
+        ),
+        "client_held_wrong": sum(
+            x["output"]["strict"] is not None
+            and x["output"]["strict"] != x["target"]
+            and x["output"]["client"] is None
+            for x in rows
+        ),
         "enough_frames": sum(1 for x in rows if x["frames"]),
         "ctc_requested": len(clocks),
         "client_cpu_ms": stats([x["cpu_ms"] for x in rows]),

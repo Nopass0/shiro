@@ -11,6 +11,7 @@ pub(super) enum Cue {
     Amount,
     Disagree,
     Currency,
+    Fields,
     ReadAgain,
 }
 
@@ -24,6 +25,7 @@ impl Cue {
             Self::Amount => "Сумма совпала.",
             Self::Disagree => "Есть разница.",
             Self::Currency => "Уточни валюту.",
+            Self::Fields => "Проверь названия столбцов.",
             Self::ReadAgain => "Нужно проверить вручную.",
         }
     }

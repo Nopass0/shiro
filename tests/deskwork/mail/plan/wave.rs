@@ -13,10 +13,36 @@ const BEFORE: usize = 8;
 const AFTER: usize = 36;
 const SEED: u32 = 419956091;
 
-fn sample(index: usize) -> (Vec<i16>, Value) {
+fn sample(index: usize, scene: &std::path::Path) -> (Vec<i16>, Value) {
     let records: Value =
         serde_json::from_str(include_str!("../../../../reports/office-request-cl15.json")).unwrap();
-    let target = if index == 12 {
+    let target = if index == 13 {
+        assert_eq!(scene.file_name().unwrap(), "office-row-repair");
+        assert_eq!(
+            fs::read(scene.join("fixture")).unwrap(),
+            b"shiro-office-grid-01"
+        );
+        let path = scene.join("prompt.json");
+        assert!(
+            !scene.is_symlink() && !path.is_symlink() && path.metadata().unwrap().len() <= 2048
+        );
+        let reference: Value = serde_json::from_slice(&fs::read(path).unwrap()).unwrap();
+        assert_eq!(reference["seed"], 943572);
+        assert_eq!(reference["mode"], "calm");
+        assert_eq!(
+            reference["text"],
+            "Заявка н+оль н+оль три один семь н+оль, столбец долг."
+        );
+        assert_eq!(
+            reference["identity"],
+            "44069a7bec1383d13f0e3549b41d104f5b9a0f48f3d1a4f0a5e70b922e5196a5"
+        );
+        assert_eq!(
+            reference["expected"],
+            json!({"label":"Долг","code":"003170","confirmed":false})
+        );
+        reference
+    } else if index == 12 {
         serde_json::from_str(include_str!("../../../../reports/office-grid-cl15.json")).unwrap()
     } else if index == 11 {
         serde_json::from_str(include_str!("../../../../reports/office-repair-cl15.json")).unwrap()
@@ -40,7 +66,9 @@ fn sample(index: usize) -> (Vec<i16>, Value) {
     let dir = std::env::current_dir()
         .unwrap()
         .join("bench/fixtures/office");
-    let file = if index == 12 {
+    let file = if index == 13 {
+        scene.join("grid-repair.wav")
+    } else if index == 12 {
         dir.join("grid-08.wav")
     } else if index == 11 {
         dir.join("fix-57.wav")
@@ -208,7 +236,7 @@ pub(super) fn listen(
 ) -> (String, Worker) {
     assert_eq!(std::env::var("SHIRO_LAB_PLAYBACK").as_deref(), Ok("1"));
     assert!(lab.app.engine.is_none() && lab.app.worker.is_some());
-    let (samples, target) = sample(index);
+    let (samples, target) = sample(index, &lab.scene);
     let startup = Instant::now();
     let reused = ready.is_some();
     let worker = if let Some(worker) = ready {
@@ -232,7 +260,7 @@ pub(super) fn listen(
     if index >= 5 {
         lab.app.state.input_ready = true;
         lab.view("listed");
-        lab.click(if index == 12 {
+        lab.click(if index >= 12 {
             "Продиктовать строку"
         } else {
             "Продиктовать"
@@ -257,7 +285,7 @@ pub(super) fn listen(
         last_settled: None,
         allow_question: index == 4,
         folder: (5..12).contains(&index),
-        grid: index == 12,
+        grid: index >= 12,
     };
     // Как у callback реального устройства, выдача блоков не должна
     // зависеть от перерисовки окна или ожидания ответа планировщика.
@@ -301,8 +329,8 @@ pub(super) fn listen(
     }
     // В опыте с исправлением микрофон (виртуальный источник) остаётся
     // включён до отказа или принятия, иначе клиент обязан снять подсказку.
-    lab.app.state.mic = matches!(index, 11 | 12);
-    let mut observed = if index == 12 {
+    lab.app.state.mic = matches!(index, 11..=13);
+    let mut observed = if index >= 12 {
         lab.app.work.sheet.row_review().unwrap_or(Value::Null)
     } else if index >= 5 {
         lab.app.state.input_ready = index == 11;

@@ -27,7 +27,7 @@ CODE = "003291"
 CAPTION = "Итого"
 
 
-def card(kind="", caption="Сумма"):
+def card(kind="", caption="Сумма", *, code=CODE):
     doc = Image.new("RGB", (1160, 645), "#fafcff")
     d = ImageDraw.Draw(doc)
     ink = "#173054"
@@ -36,6 +36,8 @@ def card(kind="", caption="Сумма"):
     titles = ["Заявка", caption, "Скидка", "Склад"]
     if kind == "header":
         titles[2] = caption
+    if kind == "two":
+        titles[2] = "Доход"
     if kind in ("%", "₽", "$", "1", "руб."):
         titles[1] += " " + kind
     d.rectangle((40, 111, 1110, 165), fill="#dcebea")
@@ -44,12 +46,14 @@ def card(kind="", caption="Сумма"):
     cells = [
         ["003921", "750,49 ₽", "1,20 ₽", "Склад Б"],
         ["013921", "750,51 ₽", "1,25 ₽", "Ручей"],
-        ["003291", "750,50 ₽", "2,03 ₽", "Склад В"],
+        [code, "750,50 ₽", "2,03 ₽", "Склад В"],
         ["103291", "750,49 ₽", "2,60 ₽", "Склад А"],
         ["003299", "750,50 ₽", "1,28 ₽", "Склад В"],
         ["003092", "751,00 ₽", "2,10 ₽", "Поле"],
     ]
-    if kind == "dup":
+    if kind == "two":
+        cells[2][2] = "750,50 ₽"
+    elif kind == "dup":
         cells[-1][0] = cells[2][0]
     elif kind == "gap":
         cells[2][1] = ""

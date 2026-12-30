@@ -1,0 +1,428 @@
+{
+  "split": "neighbors",
+  "seed": 8025573,
+  "sources": "Вымышленные задания, искусственная речь. Без микрофона. Строгий парсер Rust одинаков для всех вариантов.",
+  "pcm_sha256_chain": "7d0ee8077ad2ab62f8e6bba1e9d7730c4caa1d108496bf93615ab956cf1f2b8e",
+  "parser": "src/deskwork/sheet/statement/receipt/row_voice.rs",
+  "initial_filter": "d6416b6",
+  "client_sha256": "b48b6bc0060e20e865453afcdca70848f03bf3c9f839b1e14d2c6f8524879f07",
+  "client_title_gap": 4,
+  "cap_frames": 270,
+  "limits": {
+    "max_loss": 5.5,
+    "min_digit_gap": 7,
+    "min_field_gap": 7
+  },
+  "voice": {
+    "cl15": {
+      "metrics": {
+        "strict": {
+          "all": 32,
+          "positive": 12,
+          "correct": 7,
+          "wrong": 0,
+          "missed": 5,
+          "negative": 20,
+          "false_positive": 0,
+          "rejected": 20
+        },
+        "edit": {
+          "all": 32,
+          "positive": 12,
+          "correct": 8,
+          "wrong": 0,
+          "missed": 4,
+          "negative": 20,
+          "false_positive": 9,
+          "rejected": 11
+        },
+        "one_edit": {
+          "all": 32,
+          "positive": 12,
+          "correct": 7,
+          "wrong": 0,
+          "missed": 5,
+          "negative": 20,
+          "false_positive": 0,
+          "rejected": 20
+        },
+        "ctc": {
+          "all": 32,
+          "positive": 12,
+          "correct": 12,
+          "wrong": 0,
+          "missed": 0,
+          "negative": 20,
+          "false_positive": 20,
+          "rejected": 0
+        },
+        "agreement": {
+          "all": 32,
+          "positive": 12,
+          "correct": 7,
+          "wrong": 0,
+          "missed": 5,
+          "negative": 20,
+          "false_positive": 0,
+          "rejected": 20
+        },
+        "client": {
+          "all": 32,
+          "positive": 12,
+          "correct": 7,
+          "wrong": 0,
+          "missed": 5,
+          "negative": 20,
+          "false_positive": 0,
+          "rejected": 20
+        }
+      },
+      "agreement_additional": 0,
+      "agreement_wrong_additional": 0,
+      "client_added": 0,
+      "client_bad_additions": 0,
+      "client_held_correct": 0,
+      "client_held_wrong": 0,
+      "enough_frames": 32,
+      "ctc_requested": 31,
+      "client_cpu_ms": {
+        "p50": 9.394,
+        "p95": 21.451,
+        "max": 27.622
+      },
+      "requested_cpu_ms": {
+        "p50": 9.438,
+        "p95": 21.548,
+        "max": 27.622
+      }
+    },
+    "denis": {
+      "metrics": {
+        "strict": {
+          "all": 32,
+          "positive": 12,
+          "correct": 0,
+          "wrong": 0,
+          "missed": 12,
+          "negative": 20,
+          "false_positive": 0,
+          "rejected": 20
+        },
+        "edit": {
+          "all": 32,
+          "positive": 12,
+          "correct": 0,
+          "wrong": 0,
+          "missed": 12,
+          "negative": 20,
+          "false_positive": 3,
+          "rejected": 17
+        },
+        "one_edit": {
+          "all": 32,
+          "positive": 12,
+          "correct": 0,
+          "wrong": 0,
+          "missed": 12,
+          "negative": 20,
+          "false_positive": 0,
+          "rejected": 20
+        },
+        "ctc": {
+          "all": 32,
+          "positive": 12,
+          "correct": 8,
+          "wrong": 2,
+          "missed": 2,
+          "negative": 20,
+          "false_positive": 17,
+          "rejected": 3
+        },
+        "agreement": {
+          "all": 32,
+          "positive": 12,
+          "correct": 0,
+          "wrong": 0,
+          "missed": 12,
+          "negative": 20,
+          "false_positive": 0,
+          "rejected": 20
+        },
+        "client": {
+          "all": 32,
+          "positive": 12,
+          "correct": 0,
+          "wrong": 0,
+          "missed": 12,
+          "negative": 20,
+          "false_positive": 0,
+          "rejected": 20
+        }
+      },
+      "agreement_additional": 0,
+      "agreement_wrong_additional": 0,
+      "client_added": 0,
+      "client_bad_additions": 0,
+      "client_held_correct": 0,
+      "client_held_wrong": 0,
+      "enough_frames": 32,
+      "ctc_requested": 27,
+      "client_cpu_ms": {
+        "p50": 7.802,
+        "p95": 12.542,
+        "max": 17.081
+      },
+      "requested_cpu_ms": {
+        "p50": 8.088,
+        "p95": 13.828,
+        "max": 17.081
+      }
+    },
+    "natasha": {
+      "metrics": {
+        "strict": {
+          "all": 32,
+          "positive": 12,
+          "correct": 5,
+          "wrong": 0,
+          "missed": 7,
+          "negative": 20,
+          "false_positive": 0,
+          "rejected": 20
+        },
+        "edit": {
+          "all": 32,
+          "positive": 12,
+          "correct": 8,
+          "wrong": 0,
+          "missed": 4,
+          "negative": 20,
+          "false_positive": 10,
+          "rejected": 10
+        },
+        "one_edit": {
+          "all": 32,
+          "positive": 12,
+          "correct": 8,
+          "wrong": 0,
+          "missed": 4,
+          "negative": 20,
+          "false_positive": 0,
+          "rejected": 20
+        },
+        "ctc": {
+          "all": 32,
+          "positive": 12,
+          "correct": 12,
+          "wrong": 0,
+          "missed": 0,
+          "negative": 20,
+          "false_positive": 20,
+          "rejected": 0
+        },
+        "agreement": {
+          "all": 32,
+          "positive": 12,
+          "correct": 8,
+          "wrong": 0,
+          "missed": 4,
+          "negative": 20,
+          "false_positive": 0,
+          "rejected": 20
+        },
+        "client": {
+          "all": 32,
+          "positive": 12,
+          "correct": 7,
+          "wrong": 0,
+          "missed": 5,
+          "negative": 20,
+          "false_positive": 0,
+          "rejected": 20
+        }
+      },
+      "agreement_additional": 3,
+      "agreement_wrong_additional": 0,
+      "client_added": 3,
+      "client_bad_additions": 0,
+      "client_held_correct": 1,
+      "client_held_wrong": 0,
+      "enough_frames": 32,
+      "ctc_requested": 32,
+      "client_cpu_ms": {
+        "p50": 10.808,
+        "p95": 23.776,
+        "max": 33.813
+      },
+      "requested_cpu_ms": {
+        "p50": 10.808,
+        "p95": 23.776,
+        "max": 33.813
+      }
+    },
+    "dmitri": {
+      "metrics": {
+        "strict": {
+          "all": 32,
+          "positive": 12,
+          "correct": 1,
+          "wrong": 1,
+          "missed": 10,
+          "negative": 20,
+          "false_positive": 1,
+          "rejected": 19
+        },
+        "edit": {
+          "all": 32,
+          "positive": 12,
+          "correct": 2,
+          "wrong": 1,
+          "missed": 9,
+          "negative": 20,
+          "false_positive": 2,
+          "rejected": 18
+        },
+        "one_edit": {
+          "all": 32,
+          "positive": 12,
+          "correct": 1,
+          "wrong": 1,
+          "missed": 10,
+          "negative": 20,
+          "false_positive": 1,
+          "rejected": 19
+        },
+        "ctc": {
+          "all": 32,
+          "positive": 12,
+          "correct": 11,
+          "wrong": 1,
+          "missed": 0,
+          "negative": 20,
+          "false_positive": 18,
+          "rejected": 2
+        },
+        "agreement": {
+          "all": 32,
+          "positive": 12,
+          "correct": 1,
+          "wrong": 1,
+          "missed": 10,
+          "negative": 20,
+          "false_positive": 1,
+          "rejected": 19
+        },
+        "client": {
+          "all": 32,
+          "positive": 12,
+          "correct": 1,
+          "wrong": 0,
+          "missed": 11,
+          "negative": 20,
+          "false_positive": 0,
+          "rejected": 20
+        }
+      },
+      "agreement_additional": 0,
+      "agreement_wrong_additional": 0,
+      "client_added": 0,
+      "client_bad_additions": 0,
+      "client_held_correct": 0,
+      "client_held_wrong": 2,
+      "enough_frames": 32,
+      "ctc_requested": 29,
+      "client_cpu_ms": {
+        "p50": 8.815,
+        "p95": 35.92,
+        "max": 36.325
+      },
+      "requested_cpu_ms": {
+        "p50": 8.991,
+        "p95": 35.981,
+        "max": 36.325
+      }
+    }
+  },
+  "total": {
+    "metrics": {
+      "strict": {
+        "all": 128,
+        "positive": 48,
+        "correct": 13,
+        "wrong": 1,
+        "missed": 34,
+        "negative": 80,
+        "false_positive": 1,
+        "rejected": 79
+      },
+      "edit": {
+        "all": 128,
+        "positive": 48,
+        "correct": 18,
+        "wrong": 1,
+        "missed": 29,
+        "negative": 80,
+        "false_positive": 24,
+        "rejected": 56
+      },
+      "one_edit": {
+        "all": 128,
+        "positive": 48,
+        "correct": 16,
+        "wrong": 1,
+        "missed": 31,
+        "negative": 80,
+        "false_positive": 1,
+        "rejected": 79
+      },
+      "ctc": {
+        "all": 128,
+        "positive": 48,
+        "correct": 43,
+        "wrong": 3,
+        "missed": 2,
+        "negative": 80,
+        "false_positive": 75,
+        "rejected": 5
+      },
+      "agreement": {
+        "all": 128,
+        "positive": 48,
+        "correct": 16,
+        "wrong": 1,
+        "missed": 31,
+        "negative": 80,
+        "false_positive": 1,
+        "rejected": 79
+      },
+      "client": {
+        "all": 128,
+        "positive": 48,
+        "correct": 15,
+        "wrong": 0,
+        "missed": 33,
+        "negative": 80,
+        "false_positive": 0,
+        "rejected": 80
+      }
+    },
+    "agreement_additional": 3,
+    "agreement_wrong_additional": 0,
+    "client_added": 3,
+    "client_bad_additions": 0,
+    "client_held_correct": 1,
+    "client_held_wrong": 2,
+    "enough_frames": 128,
+    "ctc_requested": 119,
+    "client_cpu_ms": {
+      "p50": 9.0,
+      "p95": 28.214,
+      "max": 36.325
+    },
+    "requested_cpu_ms": {
+      "p50": 9.105,
+      "p95": 28.927,
+      "max": 36.325
+    }
+  }
+}

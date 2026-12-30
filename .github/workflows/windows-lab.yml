@@ -351,7 +351,7 @@ jobs:
         if: always() && !cancelled() && steps.bundle_setup.outcome == 'success'
         id: grid
         run: |
-          & .\.venv\Scripts\python.exe -B -m pytest -q tests/test_office_grid.py
+          & .\.venv\Scripts\python.exe -B -m pytest -q tests/test_office_grid.py tests/test_office_grid_speech.py tests/test_office_grid_prompt.py
           if ($LASTEXITCODE -ne 0) { throw 'Row recognition regression' }
           New-Item -Type Directory -Path staging/office-grid -ErrorAction Stop
           & .\.venv\Scripts\python.exe -B -u -m bench.office_receipt.grid_browser staging/office-grid/browser --seed 9016703 --count 24 --visible --require-client
@@ -371,6 +371,32 @@ jobs:
           cargo test --quiet --locked --bin shiro office_grid_runtime -- --ignored --nocapture --test-threads=1
           if ($LASTEXITCODE -ne 0) { throw 'Unverified content or action' }
           & .\.venv\Scripts\python.exe -B -u -m bench.office_receipt.grid_client staging/office-grid --verify --require-dictation --seed 9016703 --count 24
+      - name: Synthesize cl15 here and check cancellation, correction and different headings with identical numbers
+        if: always() && !cancelled() && steps.grid.outcome == 'success'
+        env:
+          SHIRO_OFFICE_RECEIPT: '1'
+          SHIRO_RECEIPT_SEED: '9016703'
+          SHIRO_OFFICE_SPEECH: '1'
+          SHIRO_OFFICE_GRID: '1'
+          SHIRO_GRID_REPAIR: '1'
+          SHIRO_LAB_PLAYBACK: '1'
+          SHIRO_OFFICE_VOICE: '1'
+        run: |
+          & .\.venv\Scripts\python.exe -m pip install --only-binary=:all: scipy==1.15.3
+          if ($LASTEXITCODE -ne 0) { throw 'Missing replay resampler' }
+          & .\.venv\Scripts\python.exe -B -m bench.office_receipt.grid_prompt staging/office-row-repair --prepare .local/models --seed 9016703
+          if ($LASTEXITCODE -ne 0) { throw 'Missing local cl15 prompt' }
+          cargo test --quiet --locked --bin shiro office_grid_repair_runtime -- --ignored --nocapture --test-threads=1
+          if ($LASTEXITCODE -ne 0) { throw 'Incorrect correction, cancelled state, or total' }
+          & .\.venv\Scripts\python.exe -B -m bench.office_receipt.grid_prompt staging/office-row-repair --verify --seed 9016703
+      - name: Export only the replay, fictional inputs and local client frames
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: office-row-repair
+          path: staging/office-row-repair/**
+          if-no-files-found: warn
+          retention-days: 5
       - name: Compare intersections on independently shuffled sheets and angled monitor renderings
         if: always() && !cancelled() && steps.grid.outcome == 'success'
         run: |

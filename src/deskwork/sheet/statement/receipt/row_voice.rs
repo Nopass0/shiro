@@ -153,7 +153,7 @@ fn correction(raw: &str, proposal: &str) -> Option<(Address, String)> {
         {
             return None;
         }
-        change = Some(format!("«{old}» → «{new}»?"));
+        change = Some(format!("«{new}» вместо «{old}»?"));
     }
     Some((parse_address(proposal)?, change?))
 }
@@ -338,6 +338,9 @@ impl Review {
         };
         self.label = a.label;
         self.code = a.code;
+        // Даже если это первая проверка, подстановка полей сама по себе
+        // не подтверждает сумму. Нужен свежий кадр либо ручная сверка.
+        self.attempted = true;
         self.edited(feedback);
         true
     }
@@ -480,7 +483,6 @@ mod tests {
         let raw = "звявка ноль ноль три один семь ноль столбец долг";
         let patch = "заявка ноль ноль три один семь ноль столбец долг";
         let mut r = sample();
-        r.attempted = true;
         let mut s = spoken::Spoken::default();
         r.arm(&mut s);
         assert!(r.dictation.start(9, 7));
@@ -488,7 +490,7 @@ mod tests {
         assert_eq!(r.selection(), "Цена#4012");
         assert_eq!(
             r.dictation.replacement.as_deref(),
-            Some("«звявка» → «заявка»?")
+            Some("«заявка» вместо «звявка»?")
         );
         assert!(!r.ready() && r.result.is_none());
         assert!(r.apply(&mut s));
@@ -555,6 +557,7 @@ mod tests {
             unit: "₽".into(),
             window: None,
         });
+        r.fields[0].name = "Цена, ₽".into();
         assert!(r.exact() && !r.blocked());
         s.next = r.cue();
         r.arm(&mut s);

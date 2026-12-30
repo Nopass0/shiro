@@ -49,7 +49,7 @@ pub(super) fn listen_to_order(lab: &mut Lab) {
     text_rect(&lab.out, "Файл «Восток.eml»");
 }
 
-pub(super) fn listen_to_row(lab: &mut Lab) {
+pub(super) fn listen_to_row(lab: &mut Lab, repair: bool) {
     assert_eq!(std::env::var("SHIRO_LAB_PLAYBACK").as_deref(), Ok("1"));
     assert_eq!(std::env::var("SHIRO_OFFICE_VOICE").as_deref(), Ok("1"));
     // Реплика о готовности книги уже закончена. На вход подаётся только
@@ -60,9 +60,30 @@ pub(super) fn listen_to_row(lab: &mut Lab) {
     lab.app.work.loaded = true;
     lab.app.worker = Some(Worker::open(&lab.app.root, false, None, lab.ctx.clone()).unwrap());
     wait(lab, |a| a.state.ready);
-    let (heard, _audio) = wave::listen(lab, 12, None, "address.json");
-    assert_eq!(heard, "номер ноль ноль три два девять один столбец итого");
-    lab.view("suggested");
+    if repair {
+        let first = "звявка ноль ноль три один семь ноль столбец долг";
+        let (heard, reuse) = wave::listen(lab, 13, None, "declined.json");
+        assert_eq!(heard, first);
+        lab.view("suggested");
+        text_rect(&lab.out, "«заявка» вместо «звявка»?");
+        assert!(lab.app.work.sheet.row_review().is_some());
+        lab.click("Отменить диктовку");
+        lab.view("cancelled");
+        text_rect(&lab.out, "необязательно");
+        assert!(!lab.app.work.sheet.awaiting_title());
+        assert!(lab.app.work.sheet.row_review().is_none());
+        let (heard, _audio) = wave::listen(lab, 13, Some(reuse), "accepted.json");
+        lab.view("repeated");
+        if heard == first {
+            text_rect(&lab.out, "«заявка» вместо «звявка»?");
+        } else {
+            assert_eq!(heard, "заявка ноль ноль три один семь ноль столбец долг");
+        }
+    } else {
+        let (heard, _audio) = wave::listen(lab, 12, None, "address.json");
+        assert_eq!(heard, "номер ноль ноль три два девять один столбец итого");
+        lab.view("suggested");
+    }
     assert!(lab.app.work.sheet.row_review().is_some());
     lab.click("Подставить поля");
     assert!(!lab.app.work.sheet.awaiting_title());

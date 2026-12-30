@@ -12,7 +12,7 @@ fn fingerprint(input: &[u8]) -> String {
 
 fn set_key(lab: &mut Lab) {
     if std::env::var("SHIRO_GRID_SPEAK").as_deref() == Ok("1") {
-        plan::listen_to_row(lab);
+        plan::listen_to_row(lab, false);
     } else {
         lab.click("необязательно");
         lab.tick(vec![Event::Text(KEY.into())], None, None);
@@ -43,6 +43,17 @@ fn replace_number(lab: &mut Lab, number: &str, stage: &str) {
 #[test]
 #[ignore = "SHIRO_OFFICE_GRID=1 только на своей учебной выгрузке"]
 fn office_grid_runtime() {
+    run(false);
+}
+
+#[test]
+#[ignore = "Синтез cl15 перед проверкой. Условия совпадают с office_grid_runtime"]
+fn office_grid_repair_runtime() {
+    assert_eq!(std::env::var("SHIRO_GRID_REPAIR").as_deref(), Ok("1"));
+    run(true);
+}
+
+fn run(repair: bool) {
     for name in ["SHIRO_OFFICE_RECEIPT", "SHIRO_OFFICE_GRID"] {
         assert_eq!(std::env::var(name).as_deref(), Ok("1"));
     }
@@ -51,7 +62,11 @@ fn office_grid_runtime() {
     } else {
         std::env::temp_dir()
     };
-    let scene = staging.join("office-grid");
+    let scene = staging.join(if repair {
+        "office-row-repair"
+    } else {
+        "office-grid"
+    });
     assert!(!scene.is_symlink() && !scene.join("route.json").exists());
     assert_eq!(
         fs::read(scene.join("fixture")).unwrap(),
@@ -97,6 +112,41 @@ fn office_grid_runtime() {
     lab.lower(LABEL);
     lab.click(LABEL);
     lab.settle("choice");
+    if repair {
+        plan::listen_to_row(&mut lab, true);
+        lab.view("lookup");
+        text_rect(&lab.out, "003170");
+        text_rect(&lab.out, "Долг");
+        same(&lab, None, false);
+        assert!(!draft.exists() && !lab.app.work.sheet.saved.as_ref().unwrap().preview);
+        provide(&mut lab, "changed.png");
+        check(&mut lab, "difference", Some(75051), false);
+        voice.collect(&mut lab, "difference");
+        provide(&mut lab, "matched.png");
+        check(&mut lab, "unrelated", Some(75050), false);
+        voice.collect(&mut lab, "unrelated");
+        text_rect(&lab.out, "Числа равны. Проверка не завершена.");
+        lab.click(MENU);
+        lab.view("withheld");
+        lab.lower("Подготовить письмо");
+        lab.click("Подготовить письмо");
+        lab.view("blocked");
+        assert!(!draft.exists() && !lab.app.work.sheet.saved.as_ref().unwrap().preview);
+        lab.lower(LABEL);
+        lab.click(LABEL);
+        lab.settle("again");
+        lab.click("Долг");
+        replace_number(&mut lab, "Доход", "income");
+        provide(&mut lab, "matched.png");
+        check(&mut lab, "matched", Some(75050), true);
+        voice.collect(&mut lab, "matched");
+        assert_eq!(fs::read(&source).unwrap(), original);
+        assert_eq!(fs::read(&book).unwrap(), saved);
+        assert!(!draft.exists() && fs::read_dir(&dest).unwrap().count() == 1);
+        assert!(lab.app.state.lines.is_empty() && lab.app.state.current.is_empty());
+        lab.log("repair",json!({"book":fingerprint(&saved),"source":fingerprint(&original),"sent":false,"draft":false}));
+        return;
+    }
     set_key(&mut lab);
     provide(&mut lab, "duplicate.png");
     check(&mut lab, "duplicate", None, false);
