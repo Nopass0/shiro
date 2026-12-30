@@ -1,0 +1,224 @@
+{
+  "platform": [
+    "Windows",
+    "2025Server",
+    "10.0.26100",
+    "AMD64"
+  ],
+  "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
+  "jdk": [
+    "openjdk version \"21.0.13.1\" 2026-11-17 LTS",
+    "OpenJDK Runtime Environment Temurin-21.0.13.1+2 (build 21.0.13.1+2-LTS)",
+    "OpenJDK 64-Bit Server VM Temurin-21.0.13.1+2 (build 21.0.13.1+2-LTS, mixed mode, sharing)"
+  ],
+  "active_processor_count": 1,
+  "mode_flags": {
+    "scalar": [
+      "-XX:-UseSuperWord",
+      "-XX:UseAVX=0"
+    ],
+    "default": []
+  },
+  "source_sha256": {
+    "PackedProbe.java": "cbe4ab80b535e8f22efd70b2f0b0cc576abf6798641fc2fcef24a94d87663110",
+    "Packed.java": "dacbb031426c579375f30482a8df4780336f42b69e221a89913b385e852ea96f",
+    "PackedCheck.java": "3afc447724b3ea9790c278487377da87910bbc26fcdab70a91b6305b7ce34885",
+    "Controller.java": "e6c53947cefcf3648d90a11d68bdd14627fbc43dd27149573ec234e859a3135d",
+    "Drift.java": "db8e91f076aae39698b9f4f608c9c61787ff61f34a3ac2a5114bd5f24ae0007e",
+    "timing.bin": "c47e7792e2053c942db389f318181ada76ba8cc5adf481eeba5f6c10ddbec5c9",
+    "drift.bin": "af7743c9628ff99c82b456887e0d591e5857068728e69097b5dc4512fcb02612"
+  },
+  "protocol": "Clean JVM per measurement. Alternate order in each pair. No capture or game. Five synthetic RGB streams, six scenes of 160 ticks per cycle. CPU and allocation counters for calling Java thread only. All samples included.",
+  "parity_frames_per_mode": 3200,
+  "pairs": 4,
+  "warm_frames_per_process": 2880,
+  "timed_frames_per_process": 5760,
+  "results": {
+    "scalar": {
+      "state_sha256": "555b0f4928eec71438587e5714c7bf2c1bbefb624251cf77de5a02bb5513cbed",
+      "decision_checks": [
+        "ed02b1017c467326",
+        "4a8bafc0c1f3024c"
+      ],
+      "drift": {
+        "processes": [
+          {
+            "wall_mean_us": 228.016,
+            "calling_thread_cpu_us": 225.152,
+            "calling_thread_bytes": 1295.826
+          },
+          {
+            "wall_mean_us": 228.679,
+            "calling_thread_cpu_us": 227.865,
+            "calling_thread_bytes": 1295.826
+          },
+          {
+            "wall_mean_us": 230.891,
+            "calling_thread_cpu_us": 230.577,
+            "calling_thread_bytes": 1295.826
+          },
+          {
+            "wall_mean_us": 230.88,
+            "calling_thread_cpu_us": 230.577,
+            "calling_thread_bytes": 1295.826
+          }
+        ],
+        "latency": {
+          "n": 23040,
+          "mean_us": 229.347,
+          "p50_p95_p99_max_us": [
+            224.7,
+            251.0,
+            338.4,
+            852.2
+          ],
+          "over_50ms": 0
+        },
+        "means": {
+          "wall_mean_us": 229.617,
+          "calling_thread_cpu_us": 228.543,
+          "calling_thread_bytes": 1295.826
+        }
+      },
+      "packed": {
+        "processes": [
+          {
+            "wall_mean_us": 126.123,
+            "calling_thread_cpu_us": 127.496,
+            "calling_thread_bytes": 63.826
+          },
+          {
+            "wall_mean_us": 127.05,
+            "calling_thread_cpu_us": 122.07,
+            "calling_thread_bytes": 63.826
+          },
+          {
+            "wall_mean_us": 126.966,
+            "calling_thread_cpu_us": 127.496,
+            "calling_thread_bytes": 63.826
+          },
+          {
+            "wall_mean_us": 127.75,
+            "calling_thread_cpu_us": 127.496,
+            "calling_thread_bytes": 63.826
+          }
+        ],
+        "latency": {
+          "n": 23040,
+          "mean_us": 126.675,
+          "p50_p95_p99_max_us": [
+            123.1,
+            145.8,
+            236.9,
+            400.9
+          ],
+          "over_50ms": 0
+        },
+        "means": {
+          "wall_mean_us": 126.972,
+          "calling_thread_cpu_us": 126.139,
+          "calling_thread_bytes": 63.826
+        }
+      },
+      "paired_cpu_savings_pct": [
+        43.373,
+        46.429,
+        44.706,
+        44.706
+      ]
+    },
+    "default": {
+      "state_sha256": "555b0f4928eec71438587e5714c7bf2c1bbefb624251cf77de5a02bb5513cbed",
+      "decision_checks": [
+        "ed02b1017c467326",
+        "4a8bafc0c1f3024c"
+      ],
+      "drift": {
+        "processes": [
+          {
+            "wall_mean_us": 231.375,
+            "calling_thread_cpu_us": 227.865,
+            "calling_thread_bytes": 1295.826
+          },
+          {
+            "wall_mean_us": 230.854,
+            "calling_thread_cpu_us": 227.865,
+            "calling_thread_bytes": 1295.826
+          },
+          {
+            "wall_mean_us": 229.566,
+            "calling_thread_cpu_us": 230.577,
+            "calling_thread_bytes": 1295.826
+          },
+          {
+            "wall_mean_us": 235.821,
+            "calling_thread_cpu_us": 236.003,
+            "calling_thread_bytes": 1295.826
+          }
+        ],
+        "latency": {
+          "n": 23040,
+          "mean_us": 231.622,
+          "p50_p95_p99_max_us": [
+            227.1,
+            254.2,
+            296.3,
+            476.1
+          ],
+          "over_50ms": 0
+        },
+        "means": {
+          "wall_mean_us": 231.904,
+          "calling_thread_cpu_us": 230.577,
+          "calling_thread_bytes": 1295.826
+        }
+      },
+      "packed": {
+        "processes": [
+          {
+            "wall_mean_us": 131.714,
+            "calling_thread_cpu_us": 130.208,
+            "calling_thread_bytes": 63.826
+          },
+          {
+            "wall_mean_us": 132.699,
+            "calling_thread_cpu_us": 132.921,
+            "calling_thread_bytes": 63.826
+          },
+          {
+            "wall_mean_us": 135.415,
+            "calling_thread_cpu_us": 132.921,
+            "calling_thread_bytes": 63.826
+          },
+          {
+            "wall_mean_us": 133.372,
+            "calling_thread_cpu_us": 132.921,
+            "calling_thread_bytes": 63.826
+          }
+        ],
+        "latency": {
+          "n": 23040,
+          "mean_us": 133.031,
+          "p50_p95_p99_max_us": [
+            128.3,
+            155.9,
+            249.4,
+            457.2
+          ],
+          "over_50ms": 0
+        },
+        "means": {
+          "wall_mean_us": 133.3,
+          "calling_thread_cpu_us": 132.243,
+          "calling_thread_bytes": 63.826
+        }
+      },
+      "paired_cpu_savings_pct": [
+        42.857,
+        41.667,
+        42.353,
+        43.678
+      ]
+    }
+  }
+}

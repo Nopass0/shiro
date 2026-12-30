@@ -1,8 +1,11 @@
 from __future__ import annotations
 
+import io
 import os
 import shutil
 import struct
+import subprocess
+import sys
 from pathlib import Path
 from zipfile import ZipFile
 
@@ -10,6 +13,7 @@ import pytest
 
 from bench import motion_packed as bench
 from scripts import motion_packed as build
+from scripts import motion_packed_zip as package
 
 
 def test_inputs_are_pinned_and_generated_locally(tmp_path):
@@ -78,3 +82,59 @@ def test_mod_has_no_changes_to_actuation_or_weights(tmp_path):
         }
         assert a.read("shiro/motion.bin") == bench.MODEL.read_bytes()
         assert a.read("shiro/drift.bin") == bench.DRIFT.read_bytes()
+    archive = package.package(new[0])
+    assert archive == package.package(new[0])
+    mods = tmp_path / "Пример" / "mods"
+    mods.mkdir(parents=True)
+    script = tmp_path / "ShiroMotionCheck.py"
+    with ZipFile(io.BytesIO(archive)) as z:
+        base = package.DIRECTORY + "/"
+        expected = {
+            "START.txt",
+            "ShiroMotionCheck.py",
+            "ShiroMotionCheck.cmd",
+            "SHA256SUMS",
+            build.JAR,
+        }
+        assert set(z.namelist()) == {base + name for name in expected}
+        for line in z.read(base + "SHA256SUMS").decode("ascii").splitlines():
+            digest, name = line.split("  ")
+            assert package.sha(z.read(base + name)) == digest
+        instructions = z.read(base + "START.txt").decode("utf-8-sig")
+        for word in (
+            "Ctrl+Shift+Esc",
+            "ОСТАНОВИТЬ ПРОБУ",
+            "ВОЗВРАТ К v3",
+            "200 мс",
+            package.KNOWN,
+            build.JAR,
+        ):
+            assert word in instructions
+        script.write_bytes(z.read(base + script.name))
+        addon = mods / build.JAR
+        addon.write_bytes(z.read(base + build.JAR))
+
+    def inspect():
+        run = subprocess.run(
+            [sys.executable, "-I", "-S", "-B", "-X", "utf8", script, mods],
+            encoding="utf8",
+            check=False,
+            capture_output=True,
+            timeout=15,
+        )
+        assert run.returncode == 2  # Deliberately no Fabric API.
+        return run.stdout
+
+    assert "[OK] Shiro Motion Packed v3.1" in inspect()
+    (mods / build.drift.JAR).write_bytes(old[0].read_bytes())
+    assert "Найдено версий Shiro Motion" in inspect()
+    addon.unlink()
+    assert "[?] Здесь другая версия" in inspect()
+
+
+def test_release_locked_to_compared_outputs(tmp_path):
+    package.verified()
+    wrong = tmp_path / "wrong.jar"
+    wrong.write_bytes(b"wrong")
+    with pytest.raises(ValueError, match="Expected the verified"):
+        package.package(wrong)
