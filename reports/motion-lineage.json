@@ -1,0 +1,42 @@
+{
+  "reference_recordings": 447,
+  "reference_sessions": 240,
+  "candidates": [
+    {
+      "episode": "c07/00576",
+      "same_session_as_training": true,
+      "same_test_session": false,
+      "eligible": false
+    },
+    {
+      "episode": "c07/05190",
+      "same_session_as_training": false,
+      "same_test_session": false,
+      "eligible": true
+    },
+    {
+      "episode": "c07/05249",
+      "same_session_as_training": true,
+      "same_test_session": true,
+      "eligible": false
+    },
+    {
+      "episode": "c07/06025",
+      "same_session_as_training": false,
+      "same_test_session": false,
+      "eligible": true
+    },
+    {
+      "episode": "c08/00807",
+      "same_session_as_training": false,
+      "same_test_session": false,
+      "eligible": true
+    },
+    {
+      "episode": "c09/00210",
+      "same_session_as_training": false,
+      "same_test_session": false,
+      "eligible": true
+    }
+  ]
+}
