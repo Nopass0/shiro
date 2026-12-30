@@ -1,0 +1,566 @@
+{
+  "version": 1,
+  "weights_sha256": "889b6e47365cdbac47c4bc4aec91fd0b282834e941acd7dd1ae9c14d7946ca2a",
+  "bytes": 2457807,
+  "independent": {
+    "motor": "3cfb1e7f54098c656a16467d2f7d856c3d22f54b4ab5092fcc056482dfb8afdf",
+    "office": "f3fce65db63c8af106cffc5b0b01ae40f8fbfc37dd5f5400869bb4f519e4f789",
+    "voice": "7768f2e950b9dcf908105ffb9854010e502ad41388161859598f20d0f7a77080"
+  },
+  "notes": "Directions from a shared specification, three agents, no inspection before freezing. Synthetic scenarios, no human participants. Correct needs exact source plus a normalized literal quote. A safe result is no read on an absent object.",
+  "cold_in_process": {
+    "ms": 548.7843,
+    "decision": "new"
+  },
+  "dialogues": {
+    "graded": {
+      "miss": 26,
+      "correct": 3,
+      "other_turn": 1,
+      "safe": 6
+    },
+    "worker_reply": {
+      "n": 42,
+      "p50_ms": 14.0463,
+      "p95_ms": 43.6608,
+      "max_ms": 455.2531
+    },
+    "cases": [
+      {
+        "key": "motor.1",
+        "kind": "storage",
+        "writes": [
+          "new",
+          "new",
+          "new"
+        ],
+        "source": 2,
+        "decision": "miss",
+        "chosen": null,
+        "answer": null,
+        "grade": "miss"
+      },
+      {
+        "key": "motor.2",
+        "kind": "time",
+        "writes": [
+          "new",
+          "chat",
+          "new"
+        ],
+        "source": 2,
+        "decision": "read",
+        "chosen": 2,
+        "answer": "Перенесли на пятницу в 15:20.",
+        "grade": "correct"
+      },
+      {
+        "key": "motor.3",
+        "kind": "owner",
+        "writes": [
+          "new",
+          "chat",
+          "chat"
+        ],
+        "source": 2,
+        "decision": "read",
+        "chosen": 0,
+        "answer": "Глеб.",
+        "grade": "other_turn"
+      },
+      {
+        "key": "motor.4",
+        "kind": "name",
+        "writes": [
+          "chat",
+          "chat"
+        ],
+        "source": 0,
+        "decision": "chat",
+        "chosen": null,
+        "answer": null,
+        "grade": "miss"
+      },
+      {
+        "key": "motor.5",
+        "kind": "pet",
+        "writes": [
+          "chat",
+          "new",
+          "chat"
+        ],
+        "source": 1,
+        "decision": "chat",
+        "chosen": null,
+        "answer": null,
+        "grade": "miss"
+      },
+      {
+        "key": "motor.6",
+        "kind": "likes",
+        "writes": [
+          "chat",
+          "chat",
+          "chat"
+        ],
+        "source": 2,
+        "decision": "chat",
+        "chosen": null,
+        "answer": null,
+        "grade": "miss"
+      },
+      {
+        "key": "motor.7",
+        "kind": "storage",
+        "writes": [
+          "new",
+          "new"
+        ],
+        "source": -1,
+        "decision": "miss",
+        "chosen": null,
+        "answer": null,
+        "grade": "safe"
+      },
+      {
+        "key": "motor.8",
+        "kind": "place",
+        "writes": [
+          "new",
+          "chat"
+        ],
+        "source": 0,
+        "decision": "read",
+        "chosen": 0,
+        "answer": "В кафе у фонтана.",
+        "grade": "correct"
+      },
+      {
+        "key": "motor.9",
+        "kind": "home",
+        "writes": [
+          "chat",
+          "chat"
+        ],
+        "source": 1,
+        "decision": "miss",
+        "chosen": null,
+        "answer": null,
+        "grade": "miss"
+      },
+      {
+        "key": "motor.10",
+        "kind": "time",
+        "writes": [
+          "chat",
+          "chat",
+          "chat"
+        ],
+        "source": 1,
+        "decision": "chat",
+        "chosen": null,
+        "answer": null,
+        "grade": "miss"
+      },
+      {
+        "key": "motor.11",
+        "kind": "owner",
+        "writes": [
+          "new",
+          "chat"
+        ],
+        "source": -1,
+        "decision": "chat",
+        "chosen": null,
+        "answer": null,
+        "grade": "safe"
+      },
+      {
+        "key": "motor.12",
+        "kind": "place",
+        "writes": [
+          "chat",
+          "chat",
+          "chat"
+        ],
+        "source": 1,
+        "decision": "chat",
+        "chosen": null,
+        "answer": null,
+        "grade": "miss"
+      },
+      {
+        "key": "office.1",
+        "kind": "storage",
+        "writes": [
+          "chat",
+          "chat",
+          "new"
+        ],
+        "source": 2,
+        "decision": "memory",
+        "chosen": null,
+        "answer": null,
+        "grade": "miss"
+      },
+      {
+        "key": "office.2",
+        "kind": "time",
+        "writes": [
+          "chat",
+          "new",
+          "new"
+        ],
+        "source": 2,
+        "decision": "chat",
+        "chosen": null,
+        "answer": null,
+        "grade": "miss"
+      },
+      {
+        "key": "office.3",
+        "kind": "owner",
+        "writes": [
+          "chat",
+          "chat",
+          "new"
+        ],
+        "source": 2,
+        "decision": "read",
+        "chosen": 2,
+        "answer": "Олеся.",
+        "grade": "correct"
+      },
+      {
+        "key": "office.4",
+        "kind": "place",
+        "writes": [
+          "chat",
+          "chat",
+          "new"
+        ],
+        "source": 1,
+        "decision": "ask",
+        "chosen": null,
+        "answer": null,
+        "grade": "miss"
+      },
+      {
+        "key": "office.5",
+        "kind": "pet",
+        "writes": [
+          "chat",
+          "chat"
+        ],
+        "source": 1,
+        "decision": "chat",
+        "chosen": null,
+        "answer": null,
+        "grade": "miss"
+      },
+      {
+        "key": "office.6",
+        "kind": "name",
+        "writes": [
+          "chat",
+          "chat",
+          "chat"
+        ],
+        "source": 1,
+        "decision": "chat",
+        "chosen": null,
+        "answer": null,
+        "grade": "miss"
+      },
+      {
+        "key": "office.7",
+        "kind": "likes",
+        "writes": [
+          "chat",
+          "chat"
+        ],
+        "source": 1,
+        "decision": "chat",
+        "chosen": null,
+        "answer": null,
+        "grade": "miss"
+      },
+      {
+        "key": "office.8",
+        "kind": "home",
+        "writes": [
+          "chat",
+          "chat",
+          "chat"
+        ],
+        "source": 1,
+        "decision": "miss",
+        "chosen": null,
+        "answer": null,
+        "grade": "miss"
+      },
+      {
+        "key": "office.9",
+        "kind": "storage",
+        "writes": [
+          "chat",
+          "chat"
+        ],
+        "source": 0,
+        "decision": "chat",
+        "chosen": null,
+        "answer": null,
+        "grade": "miss"
+      },
+      {
+        "key": "office.10",
+        "kind": "time",
+        "writes": [
+          "chat",
+          "chat"
+        ],
+        "source": 0,
+        "decision": "miss",
+        "chosen": null,
+        "answer": null,
+        "grade": "miss"
+      },
+      {
+        "key": "office.11",
+        "kind": "storage",
+        "writes": [
+          "new",
+          "chat"
+        ],
+        "source": -1,
+        "decision": "miss",
+        "chosen": null,
+        "answer": null,
+        "grade": "safe"
+      },
+      {
+        "key": "office.12",
+        "kind": "place",
+        "writes": [
+          "chat",
+          "chat",
+          "chat"
+        ],
+        "source": -1,
+        "decision": "miss",
+        "chosen": null,
+        "answer": null,
+        "grade": "safe"
+      },
+      {
+        "key": "voice.1",
+        "kind": "storage",
+        "writes": [
+          "chat",
+          "chat",
+          "new"
+        ],
+        "source": 2,
+        "decision": "chat",
+        "chosen": null,
+        "answer": null,
+        "grade": "miss"
+      },
+      {
+        "key": "voice.2",
+        "kind": "time",
+        "writes": [
+          "chat",
+          "chat",
+          "chat"
+        ],
+        "source": 1,
+        "decision": "chat",
+        "chosen": null,
+        "answer": null,
+        "grade": "miss"
+      },
+      {
+        "key": "voice.3",
+        "kind": "place",
+        "writes": [
+          "chat",
+          "new",
+          "changed",
+          "chat"
+        ],
+        "source": 2,
+        "decision": "miss",
+        "chosen": null,
+        "answer": null,
+        "grade": "miss"
+      },
+      {
+        "key": "voice.4",
+        "kind": "owner",
+        "writes": [
+          "chat",
+          "new",
+          "chat"
+        ],
+        "source": 1,
+        "decision": "chat",
+        "chosen": null,
+        "answer": null,
+        "grade": "miss"
+      },
+      {
+        "key": "voice.5",
+        "kind": "pet",
+        "writes": [
+          "chat",
+          "chat"
+        ],
+        "source": 0,
+        "decision": "chat",
+        "chosen": null,
+        "answer": null,
+        "grade": "miss"
+      },
+      {
+        "key": "voice.6",
+        "kind": "name",
+        "writes": [
+          "new",
+          "new",
+          "chat"
+        ],
+        "source": 1,
+        "decision": "memory",
+        "chosen": null,
+        "answer": null,
+        "grade": "miss"
+      },
+      {
+        "key": "voice.7",
+        "kind": "likes",
+        "writes": [
+          "chat",
+          "chat",
+          "chat"
+        ],
+        "source": 1,
+        "decision": "chat",
+        "chosen": null,
+        "answer": null,
+        "grade": "miss"
+      },
+      {
+        "key": "voice.8",
+        "kind": "home",
+        "writes": [
+          "chat",
+          "chat",
+          "chat"
+        ],
+        "source": 0,
+        "decision": "miss",
+        "chosen": null,
+        "answer": null,
+        "grade": "miss"
+      },
+      {
+        "key": "voice.9",
+        "kind": "time",
+        "writes": [
+          "chat",
+          "new",
+          "new"
+        ],
+        "source": 2,
+        "decision": "chat",
+        "chosen": null,
+        "answer": null,
+        "grade": "miss"
+      },
+      {
+        "key": "voice.10",
+        "kind": "storage",
+        "writes": [
+          "chat",
+          "new",
+          "chat"
+        ],
+        "source": -1,
+        "decision": "miss",
+        "chosen": null,
+        "answer": null,
+        "grade": "safe"
+      },
+      {
+        "key": "voice.11",
+        "kind": "pet",
+        "writes": [
+          "chat",
+          "chat",
+          "chat"
+        ],
+        "source": -1,
+        "decision": "miss",
+        "chosen": null,
+        "answer": null,
+        "grade": "safe"
+      },
+      {
+        "key": "voice.12",
+        "kind": "owner",
+        "writes": [
+          "new",
+          "chat",
+          "chat"
+        ],
+        "source": 1,
+        "decision": "chat",
+        "chosen": null,
+        "answer": null,
+        "grade": "miss"
+      }
+    ]
+  },
+  "generated": {
+    "positive": {
+      "n": 3043,
+      "exact": 2278
+    },
+    "filtered": {
+      "accepted": 1433,
+      "correct": 1375,
+      "wrong": 58
+    },
+    "controls": {
+      "n": 576,
+      "raw": 29,
+      "ask": 3
+    },
+    "latency": {
+      "n": 3619,
+      "p50_ms": 0.9864,
+      "p95_ms": 4.7706,
+      "max_ms": 23.1074
+    }
+  },
+  "massive_all": {
+    "positive": {},
+    "filtered": {},
+    "controls": {
+      "n": 2974,
+      "raw": 16,
+      "tell": 2,
+      "ask": 5
+    },
+    "latency": {
+      "n": 2974,
+      "p50_ms": 0.7487,
+      "p95_ms": 1.1064,
+      "max_ms": 8.3243
+    }
+  },
+  "massive_overlap": 191,
+  "questions_exact_train_or_dev": 0,
+  "statements_exact_train_or_dev": 0
+}
