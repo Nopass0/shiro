@@ -314,7 +314,7 @@ class Local:
                 if known.source == "guide":
                     from .windows_help import narration
 
-                    alternate = narration(known.key)
+                    alternate = narration(known.key, known.text)
                     if alternate:
                         r["voice_text"] = alternate
                 if known.lesson_id:

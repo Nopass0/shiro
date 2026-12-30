@@ -138,3 +138,16 @@ def test_private_lesson_priority_and_no_race_guide(tmp_path, model):
         assert race is None or race.source != "guide"
     finally:
         memory.close()
+
+
+def test_copyable_commands_and_readable_spoken_shortcuts(model):
+    import re
+
+    for c in model.cards:
+        spoken = narration("help." + c.key, c.reply) or c.reply
+        assert len(spoken) <= 350
+        assert not re.search(r"[A-Za-z+]", spoken), (c.key, spoken)
+        assert narration("lesson." + c.key, c.reply) is None
+    assert "Win+L" in model.cards[0].reply
+    assert "э́ль" in narration("help.lock", model.cards[0].reply)
+    assert "контро́л, шифт и" in narration("help.bookmarks", "Ctrl+Shift+O")

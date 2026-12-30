@@ -569,6 +569,12 @@ class Help:
 # The screen keeps copyable operators. Read their meaning instead of a string
 # of Latin letters, slashes and colons. Only a verified guide can use this.
 SPOKEN = {
+    "lock": "Нажми две клавиши, Виндоус и э́ль. Экран заблокируется, а программы останутся открыты.",
+    "switchdesk": "Удерживай Виндоус и контро́л, затем нажимай стрелку влево или вправо.",
+    "history": "Нажми Виндоус и ви́. Выбери нужный фрагмент. Если история буфера была выключена, старых копий там не будет.",
+    "capture": "Удерживай Виндоус и шифт, затем нажми э́с. Выбери прямоугольник и выдели мышкой нужную область. Чтобы вставить снимок, нажми контро́л и ви́.",
+    "url": "В браузере нажми контро́л и э́ль, чтобы выделить адрес страницы. Для копирования нажми контро́л и си́.",
+    "absolute": "В формуле выдели ссылку на ячейку и нажимай эф четыре. Знак доллара перед буквой закрепляет столбец, а перед числом закрепляет строку.",
     "mailunread": "Я вывела запрос для непрочитанных писем. Скопируй его в строку поиска Джимейл. Если нужны только входящие, добавь в начало второй запрос через пробел.",
     "mailfrom": "Вставь в поиск Джимейл команду с экрана и сразу после двоеточия напиши имя или адрес отправителя.",
     "mailattach": "Вставь в поиск Джимейл первую команду с экрана. Чтобы найти вложения определённого типа, через пробел добавь вторую команду с нужным расширением.",
@@ -578,6 +584,79 @@ SPOKEN = {
 }
 
 
-def narration(key):
-    if key.startswith("help."):
-        return SPOKEN.get(key[5:])
+# Transliterate a key only in a verified local help answer. Do not replace
+# letters in an address, a filename, a copied instruction or user input.
+KEYS = {
+    "Win": "Виндоус",
+    "Ctrl": "контро́л",
+    "Shift": "шифт",
+    "Alt": "альт",
+    "Enter": "э́нтер",
+    "Tab": "таб",
+    "Fn": "эф э́н",
+    "Home": "хо́ум",
+    "End": "энд",
+    "PageDown": "пейдж да́ун",
+    "PageUp": "пейдж ап",
+    "F2": "эф два",
+    "F3": "эф три",
+    "F4": "эф четыре",
+    "F11": "эф одиннадцать",
+    "0": "ноль",
+    "1": "один",
+    "8": "восемь",
+    "B": "би́",
+    "C": "си́",
+    "D": "ди́",
+    "E": "и́",
+    "F": "э́ф",
+    "H": "э́йч",
+    "I": "а́й",
+    "J": "дже́й",
+    "K": "ке́й",
+    "L": "э́ль",
+    "M": "э́м",
+    "N": "э́н",
+    "O": "о́у",
+    "P": "пи́",
+    "R": "а́р",
+    "S": "э́с",
+    "T": "ти́",
+    "V": "ви́",
+    "W": "да́бл ю",
+}
+PRODUCTS = {
+    "Windows": "Виндоус",
+    "Chrome": "Хром",
+    "Edge": "Эдж",
+    "Gmail": "Джимейл",
+    "Word": "Ворд",
+    "Excel": "Эксель",
+    "Microsoft": "Майкрософт",
+}
+CHORD = re.compile(r"\b[A-Za-z0-9]+(?:\+[A-Za-z0-9]+)*\b")
+
+
+def _spoken_key(m):
+    item = m.group(0)
+    if item in PRODUCTS:
+        return PRODUCTS[item]
+    parts = item.split("+")
+    if any(p not in KEYS for p in parts):
+        return item
+    sounds = [KEYS[p] for p in parts]
+    if len(sounds) == 1:
+        return sounds[0]
+    return ", ".join(sounds[:-1]) + " и " + sounds[-1]
+
+
+def narration(key, reply=None):
+    if not key.startswith("help."):
+        return None
+    if key[5:] in SPOKEN:
+        return SPOKEN[key[5:]]
+    if reply:
+        spoken = CHORD.sub(_spoken_key, reply)
+        if spoken != reply and len(spoken) <= 350:
+            return spoken
+    return None
