@@ -45,6 +45,17 @@ def record(index, row):
 
 
 def requests(split):
+    if split in ("check", "blind"):
+        from bench.office_unbound_cases import BLIND, CHECK
+
+        group, offset = (CHECK, 26000) if split == "check" else (BLIND, 34000)
+        rows = []
+        for i, (bits, text) in enumerate(group):
+            flags = "".join("1" if bits & n else "0" for n in (8, 32, 16))
+            rows.append(record(offset + i, (bits & 7, flags, None, text)))
+        return rows
+    if split not in ("dev", "held"):
+        raise ValueError("Неизвестная выборка")
     group, offset = (cases.DEV, 0) if split == "dev" else (cases.HELD, 8000)
     return [record(offset + i, row) for i, row in enumerate(group)]
 
@@ -147,10 +158,13 @@ def evaluate(path, split):
             sample[route + "_result"] = result
             if result in ("wrong", "clarified", "false_plan"):
                 print(split, route, i + 1, result, sample[route], proposal)
+    listing = Path(cases.__file__)
+    if split in ("check", "blind"):
+        listing = listing.with_name("office_unbound_cases.py")
     return {
         "split": split,
         "acoustic": ID,
-        "cases_sha256": hashlib.sha256(Path(cases.__file__).read_bytes()).hexdigest(),
+        "cases_sha256": hashlib.sha256(listing.read_bytes()).hexdigest(),
         "evaluation": "Authored closed UI goals. Offline serial Front + Decoder. Joined final transcripts. No application launch.",
         "counts": counts,
         "cases": rows,
@@ -159,7 +173,7 @@ def evaluate(path, split):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("split", choices=["dev", "held"])
+    p.add_argument("split", choices=["dev", "held", "check", "blind"])
     p.add_argument("source", type=Path)
     p.add_argument("--base", type=Path)
     p.add_argument("--cache", type=Path)

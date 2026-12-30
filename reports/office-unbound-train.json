@@ -1,0 +1,152 @@
+{
+  "seed": 4293801,
+  "parameters": 1153,
+  "weights_sha256": "56b61f3ae99ba9c44b9516aa5a73d8649b9299a0c5dfa7a8a5331fd7d590fe9e",
+  "architecture": "7 positions x 10 shared word classes x 16-dimensional embedding, tanh + logistic. Max over unknown words. Can only abstain.",
+  "optimizer": "ShiraStep lr 0.007, 12 epochs, 128 examples. Threshold and epoch chosen on validation by 3 * missed invalid + blocked valid.",
+  "train": {
+    "sha256": "2e8522f84bc6ef7a96e8e9e118e7c5d443f384aa077f3c725c35bfd2fdcb657e",
+    "count": 9800,
+    "windows": 20664,
+    "positive_windows": 6158
+  },
+  "validation": {
+    "sha256": "ff303caf84cafa652bf2216a975ad4aea5c1a2f13d063be6f7103e4fc1c27603",
+    "count": 1600,
+    "windows": 3346,
+    "trace": [
+      {
+        "blocked_invalid": 943,
+        "missed_invalid": 41,
+        "blocked_valid": 36,
+        "kept_valid": 580,
+        "epoch": 1,
+        "threshold": 0.2
+      },
+      {
+        "blocked_invalid": 962,
+        "missed_invalid": 22,
+        "blocked_valid": 39,
+        "kept_valid": 577,
+        "epoch": 2,
+        "threshold": 0.2
+      },
+      {
+        "blocked_invalid": 962,
+        "missed_invalid": 22,
+        "blocked_valid": 38,
+        "kept_valid": 578,
+        "epoch": 3,
+        "threshold": 0.2
+      },
+      {
+        "blocked_invalid": 966,
+        "missed_invalid": 18,
+        "blocked_valid": 31,
+        "kept_valid": 585,
+        "epoch": 4,
+        "threshold": 0.2
+      },
+      {
+        "blocked_invalid": 972,
+        "missed_invalid": 12,
+        "blocked_valid": 35,
+        "kept_valid": 581,
+        "epoch": 5,
+        "threshold": 0.2
+      },
+      {
+        "blocked_invalid": 977,
+        "missed_invalid": 7,
+        "blocked_valid": 34,
+        "kept_valid": 582,
+        "epoch": 6,
+        "threshold": 0.2
+      },
+      {
+        "blocked_invalid": 975,
+        "missed_invalid": 9,
+        "blocked_valid": 26,
+        "kept_valid": 590,
+        "epoch": 7,
+        "threshold": 0.2
+      },
+      {
+        "blocked_invalid": 972,
+        "missed_invalid": 12,
+        "blocked_valid": 14,
+        "kept_valid": 602,
+        "epoch": 8,
+        "threshold": 0.2
+      },
+      {
+        "blocked_invalid": 975,
+        "missed_invalid": 9,
+        "blocked_valid": 21,
+        "kept_valid": 595,
+        "epoch": 9,
+        "threshold": 0.2
+      },
+      {
+        "blocked_invalid": 980,
+        "missed_invalid": 4,
+        "blocked_valid": 27,
+        "kept_valid": 589,
+        "epoch": 10,
+        "threshold": 0.2
+      },
+      {
+        "blocked_invalid": 973,
+        "missed_invalid": 11,
+        "blocked_valid": 13,
+        "kept_valid": 603,
+        "epoch": 11,
+        "threshold": 0.2
+      },
+      {
+        "blocked_invalid": 980,
+        "missed_invalid": 4,
+        "blocked_valid": 21,
+        "kept_valid": 595,
+        "epoch": 12,
+        "threshold": 0.2
+      }
+    ],
+    "chosen": {
+      "blocked_invalid": 980,
+      "missed_invalid": 4,
+      "blocked_valid": 21,
+      "kept_valid": 595,
+      "epoch": 12,
+      "threshold": 0.2
+    },
+    "network": {
+      "blocked_invalid": 980,
+      "missed_invalid": 4,
+      "blocked_valid": 21,
+      "kept_valid": 595
+    },
+    "rule": {
+      "blocked_invalid": 880,
+      "missed_invalid": 104,
+      "blocked_valid": 107,
+      "kept_valid": 509
+    }
+  },
+  "held": {
+    "sha256": "06226e015cfbff8b8e7cb4cf4b7ea6ab0611e53727a4016704247d35276be426",
+    "count": 2400,
+    "network": {
+      "blocked_invalid": 1466,
+      "missed_invalid": 13,
+      "blocked_valid": 31,
+      "kept_valid": 890
+    },
+    "rule": {
+      "blocked_invalid": 1342,
+      "missed_invalid": 137,
+      "blocked_valid": 154,
+      "kept_valid": 767
+    }
+  }
+}
