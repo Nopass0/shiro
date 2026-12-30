@@ -137,6 +137,7 @@ class DesktopVoice:
         tint=True,
         contacts=True,
         lift=True,
+        request_joins=True,
     ):
         front = ArticulatedFront if articulation else RussianFront
         self.front = front(base / "accent.bin")
@@ -187,6 +188,7 @@ class DesktopVoice:
         self.groups = groups
         self.contacts = bool(contacts)
         self.lift = bool(lift)
+        self.request_joins = bool(request_joins)
         if bridge not in (False, True, "local"):
             raise ValueError("invalid reaction bridge")
         self.bridge = bridge if bridge == "local" else bool(bridge)
@@ -372,6 +374,11 @@ class DesktopVoice:
             groups=self.groups,
             contacts=self.contacts,
             lift=self.lift,
+            request_joins=(
+                self.boundaries
+                if self.request_joins and self.identity == mel_emphasis.SOURCE
+                else None
+            ),
             bridge=self.bridge,
             entry=self.entry,
             final_clock=self.final_clock,

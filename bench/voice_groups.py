@@ -309,6 +309,7 @@ def run(
         tint=tint,
         contacts=contacts,
         lift=False,
+        request_joins=False,
         groups=False,
         entry=False,
         bridge=False,

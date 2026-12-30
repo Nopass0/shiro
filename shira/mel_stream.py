@@ -21,6 +21,7 @@ from . import (
     mel_pacing,
     mel_packet,
     mel_questions,
+    mel_request,
 )
 from .articulation import lead, margins
 from .mel import Synth, durations, letters, segment, stretch
@@ -570,6 +571,33 @@ class StreamingSynth(Synth):
             if pause is not None and not isinstance(pause, mel_air.Gap):
                 return n, cond, prior, pause
             boundaries = self.settings.get("pacing")
+            request = self.settings.get("request_joins")
+            if (
+                request is not None
+                and connected
+                and tint is not None
+                and clusters is not None
+                and clusters.source == mel_emphasis.SOURCE
+                and not self.settings.get("explicit")
+                and not self.settings.get("marked")
+                and not self.settings.get("entering")
+                and not following
+                and links is None
+                and cue is None
+                and number is None
+                and pause is None
+                and boundaries is None
+                and not self.settings.get("final_clock")
+                and not self.settings.get("cadence")
+            ):
+                cuts = mel_request.choose(
+                    plain, spans, prior, request, self.settings["rate"], 4
+                )
+                rows = mel_request.output(n, cuts)
+                if rows is not None:
+                    # Denoise the unmodified sentence. Only the vocoder timeline
+                    # skips the interior of a deep, bounded silent region.
+                    return n, cond, prior, None, None, rows
             if (
                 boundaries is not None
                 and clusters is not None
