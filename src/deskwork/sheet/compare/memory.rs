@@ -374,7 +374,7 @@ impl Columns<'_> {
         if unit_for(self.headers.get(k)?, self.units.get(k)?.as_deref()) != Some("") {
             return None;
         }
-        self.units.get(v)?.as_deref().filter(|s| !s.is_empty())
+        unit_for(self.headers.get(v)?, self.units.get(v)?.as_deref()).filter(|s| !s.is_empty())
     }
 }
 impl Side {
@@ -385,9 +385,21 @@ impl Side {
             amount: Ranker::train(&encoded, v)?,
         })
     }
-    fn predict(&self, input: Columns<'_>) -> Option<[usize; 2]> {
-        let encoded = input.encode()?;
-        Some([self.key.predict(&encoded)?, self.amount.predict(&encoded)?])
+    fn inspect(
+        &self,
+        input: Columns<'_>,
+        encoded: &[Option<Features>],
+        unit: &str,
+    ) -> [Option<usize>; 2] {
+        let key = self
+            .key
+            .predict(encoded)
+            .filter(|&i| unit_for(&input.headers[i], input.units[i].as_deref()) == Some(""));
+        let amount = self
+            .amount
+            .predict(encoded)
+            .filter(|&i| unit_for(&input.headers[i], input.units[i].as_deref()) == Some(unit));
+        [key, amount]
     }
 }
 
@@ -413,9 +425,96 @@ impl Memory {
     }
 
     pub(super) fn predict(&self, [a, b]: [Columns<'_>; 2]) -> Option<Mapping> {
-        let left = self.sides[0].predict(a)?;
-        let right = self.sides[1].predict(b)?;
-        (self.unit == a.unit(left)? && self.unit == b.unit(right)?).then_some([left, right])
+        let [k, v] = self.sides[0].inspect(a, &a.encode()?, &self.unit);
+        let [l, w] = self.sides[1].inspect(b, &b.encode()?, &self.unit);
+        Some([[k?, v?], [l?, w?]])
+    }
+}
+
+// Не складываем прогнозы разных примеров. Для подсказки нужен полный,
+// согласованный ответ хотя бы одного и отсутствие конфликтующих ответов.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub(super) enum Transfer {
+    Ready(Mapping),
+    Uncertain(u8),
+    Conflict,
+    #[default]
+    Empty,
+}
+
+impl Transfer {
+    pub(super) fn mapping(self) -> Option<Mapping> {
+        if let Self::Ready(m) = self {
+            Some(m)
+        } else {
+            None
+        }
+    }
+}
+
+#[derive(Default)]
+pub(super) struct Profiles(Vec<Memory>);
+
+impl Profiles {
+    pub(super) fn count(&self) -> usize {
+        self.0.len()
+    }
+
+    pub(super) fn one(memory: Memory) -> Self {
+        Self(vec![memory])
+    }
+
+    pub(super) fn add(&mut self, input: [Columns<'_>; 2], choice: Mapping) -> bool {
+        if self.0.len() != 1 || self.inspect(input).mapping().is_some() {
+            return false;
+        }
+        let Some(memory) = Memory::train(input, choice) else {
+            return false;
+        };
+        self.0.push(memory);
+        if self.inspect(input) != Transfer::Ready(choice) {
+            self.0.pop();
+            return false;
+        }
+        true
+    }
+
+    pub(super) fn inspect(&self, [a, b]: [Columns<'_>; 2]) -> Transfer {
+        if self.0.is_empty() {
+            return Transfer::Empty;
+        }
+        let (Some(left), Some(right)) = (a.encode(), b.encode()) else {
+            return Transfer::Uncertain(15);
+        };
+        let mut answer = None;
+        let mut unresolved = 15_u8;
+        let mut seen = [None; 4];
+        for memory in &self.0 {
+            let mut mask = 0_u8;
+            let fields = [
+                memory.sides[0].inspect(a, &left, &memory.unit),
+                memory.sides[1].inspect(b, &right, &memory.unit),
+            ];
+            for (i, &candidate) in fields.iter().flatten().enumerate() {
+                if let Some(index) = candidate {
+                    if seen[i].is_some_and(|other| index != other) {
+                        return Transfer::Conflict;
+                    }
+                    seen[i] = Some(index);
+                } else {
+                    mask |= 1 << i;
+                }
+            }
+            match mask.count_ones().cmp(&unresolved.count_ones()) {
+                std::cmp::Ordering::Less => unresolved = mask,
+                std::cmp::Ordering::Equal => unresolved |= mask,
+                std::cmp::Ordering::Greater => (),
+            }
+            if let [[Some(k), Some(v)], [Some(l), Some(w)]] = fields {
+                answer = Some([[k, v], [l, w]]);
+            }
+        }
+        answer.map_or(Transfer::Uncertain(unresolved), Transfer::Ready)
     }
 }
 

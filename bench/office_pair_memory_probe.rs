@@ -2,7 +2,7 @@
 #[path = "../src/deskwork/sheet/compare/memory.rs"]
 mod memory;
 
-use memory::{Columns, Mapping, Memory};
+use memory::{Columns, Mapping, Memory, Profiles, Transfer};
 use std::io::{stdin, BufRead};
 use std::time::Instant;
 
@@ -34,16 +34,66 @@ fn record(map: Option<Mapping>) -> String {
         .unwrap_or_else(|| "-".to_string())
 }
 
+fn read_choice(line: &str) -> Mapping {
+    let [a, b, c, d] = <[usize; 4]>::try_from(
+        line.split('\t')
+            .map(|s| s.parse().unwrap())
+            .collect::<Vec<_>>(),
+    )
+    .unwrap();
+    [[a, b], [c, d]]
+}
+
+fn two_profiles(mut input: impl Iterator<Item = String>) {
+    while let Some(keys) = input.next() {
+        let first = read_choice(&keys);
+        let old: [Source; 2] = std::array::from_fn(|_| Source::read(&input.next().unwrap()));
+        let second = read_choice(&input.next().unwrap());
+        let new: [Source; 2] = std::array::from_fn(|_| Source::read(&input.next().unwrap()));
+        let query: [Source; 2] = std::array::from_fn(|_| Source::read(&input.next().unwrap()));
+        let x = old.each_ref().map(Source::columns);
+        let y = new.each_ref().map(Source::columns);
+        let z = query.each_ref().map(Source::columns);
+        let old = Memory::train(x, first).unwrap();
+        let new = Memory::train(y, second).unwrap();
+        let baseline = old.predict(z);
+        let replaced = new.predict(z);
+        let mut profiles = Profiles::one(old);
+        let initial = profiles.inspect(y);
+        let start = Instant::now();
+        let added = profiles.add(y, second);
+        let fit = start.elapsed().as_nanos();
+        let start = Instant::now();
+        let answer = profiles.inspect(z);
+        let predict = start.elapsed().as_nanos();
+        let why = |v: Transfer| match v {
+            Transfer::Ready(_) => 0,
+            Transfer::Uncertain(mask) => mask,
+            Transfer::Conflict => 16,
+            Transfer::Empty => 17,
+        };
+        println!(
+            "{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}",
+            added,
+            profiles.count(),
+            record(baseline),
+            record(replaced),
+            record(answer.mapping()),
+            why(initial),
+            why(answer),
+            fit,
+            predict
+        );
+    }
+}
 fn main() {
     let mut input = stdin().lock().lines().map(Result::unwrap);
+    if std::env::args().nth(1).as_deref() == Some("--profiles") {
+        two_profiles(input);
+        return;
+    }
     while let Some(keys) = input.next() {
-        let [a, b, c, d] = <[usize; 4]>::try_from(
-            keys.split('\t')
-                .map(|s| s.parse().unwrap())
-                .collect::<Vec<_>>(),
-        )
-        .unwrap();
-        let selected = [[a, b], [c, d]];
+        let selected = read_choice(&keys);
         let example: [Source; 2] = std::array::from_fn(|_| Source::read(&input.next().unwrap()));
         let target: [Source; 2] = std::array::from_fn(|_| Source::read(&input.next().unwrap()));
         let x = example.each_ref().map(Source::columns);

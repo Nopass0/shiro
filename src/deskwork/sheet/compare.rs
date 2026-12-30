@@ -160,7 +160,9 @@ impl Panel {
     }
     fn changed_columns(&mut self) {
         let keep = std::mem::take(&mut self.request);
+        let may_extend = self.example.may_extend();
         self.reset();
+        self.example.preserve_eligibility(may_extend);
         self.request = keep;
     }
     pub(super) fn clear(&mut self) {

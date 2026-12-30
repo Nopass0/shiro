@@ -730,3 +730,137 @@ fn sheet_pair_choice_explicit_unit_and_synonyms_can_move_but_require_all_four_ro
     assert!(model.predict([new[0], fresh2]).is_none());
     assert!(model.predict([new[0], fresh]).is_none());
 }
+
+#[test]
+fn office_profiles_dont_cross_roles_or_approve_different_units() {
+    use memory::{Columns, Memory, Profiles, Transfer};
+    let titles = ["Заказ", "Выручка ₽", "Цена ₽"].map(str::to_owned);
+    let other = ["Касса", "Сдано в банк ₽", "Цена ₽"].map(str::to_owned);
+    let units = ["", "₽", "₽"].map(|v| Some(v.to_owned()));
+    let source = Columns {
+        headers: &titles,
+        units: &units,
+    };
+    let alternate = Columns {
+        headers: &other,
+        units: &units,
+    };
+    let choice = [[0, 1]; 2];
+    let examples = [source; 2];
+    let mut list = Profiles::one(Memory::train(examples, choice).unwrap());
+    assert_eq!(list.count(), 1);
+    assert_eq!(list.inspect(examples), Transfer::Ready(choice));
+    assert!(!list.add(examples, [[0, 2]; 2]));
+    assert_eq!(list.count(), 1);
+    let bad_units = ["", "€", "₽"].map(|v| Some(v.to_owned()));
+    let bad = Columns {
+        headers: &titles,
+        units: &bad_units,
+    };
+    assert_eq!(list.inspect([source, bad]), Transfer::Uncertain(8));
+    assert!(!list.add([alternate, bad], choice));
+    assert_eq!(list.count(), 1);
+    assert!(list.add([alternate; 2], choice));
+    assert_eq!(list.count(), 2);
+    assert_eq!(list.inspect(examples), Transfer::Ready(choice));
+    assert_eq!(list.inspect([alternate; 2]), Transfer::Ready(choice));
+    assert!(list.inspect([alternate, source]).mapping().is_none());
+    assert!(list.inspect([alternate, bad]).mapping().is_none());
+    assert!(!list.add([alternate; 2], choice));
+
+    let both = ["Заказ", "Выручка ₽", "Касса", "Сдано в банк ₽", "Цена ₽"].map(str::to_owned);
+    let measured = ["", "₽", "", "₽", "₽"].map(|s| Some(s.to_owned()));
+    let combined = Columns {
+        headers: &both,
+        units: &measured,
+    };
+    assert_eq!(list.inspect([combined; 2]), Transfer::Conflict);
+    assert_eq!(list.inspect([source, combined]), Transfer::Conflict);
+    let combined = ["Заказ", "Сдано в банк ₽", "Цена ₽"].map(str::to_owned);
+    let split = Columns {
+        headers: &combined,
+        units: &units,
+    };
+    assert!(list.inspect([split; 2]).mapping().is_none());
+}
+
+#[test]
+fn office_old_account_header_is_not_a_volume_field() {
+    use memory::{Columns, Memory};
+    let h = ["Заказ", "Л. счёт", "Итого л"].map(str::to_owned);
+    let u = ["", "л", "л"].map(|v| Some(v.to_owned()));
+    let pair = [Columns {
+        headers: &h,
+        units: &u,
+    }; 2];
+    assert!(Memory::train(pair, [[0, 1]; 2]).is_none());
+    assert!(Memory::train(pair, [[1, 2]; 2]).is_some());
+}
+
+#[test]
+#[ignore = "Чтение и сверка только временных копий локальным Python."]
+fn office_profiles_session_adopts_second_only_after_review() {
+    let fixture = Fixture::new();
+    let source = fixture.first();
+    let next = source.with_file_name("Расходы.csv");
+    let files = [source, next];
+    let ctx = Context::default();
+    let halt = Halt::default();
+    let mut panel = Panel::default();
+    panel.poll(&ctx, &root(), &halt);
+    panel.open();
+    let refresh = |view: &mut Panel, label: &str| {
+        view.reset();
+        for (slot, path) in view.slots.iter_mut().zip(files.iter()) {
+            let csv = format!("{label};Цена ₽\nA;150;10\nB;300;20\n");
+            fs::write(path, csv).unwrap();
+            let source = Snapshot::load(path.to_owned(), &halt).unwrap().0;
+            *slot = Some(Slot::read(
+                &root(),
+                source,
+                Layout::default(),
+                vec![],
+                &halt,
+                &halt,
+            ));
+        }
+        view.propose();
+    };
+    let preview = |view: &mut Panel| {
+        view.changed_columns();
+        for slot in &mut view.slots {
+            slot.as_mut().unwrap().loaded.as_mut().unwrap().chosen = [Some(0), Some(1)];
+        }
+        let selected = view
+            .slots
+            .each_ref()
+            .map(|s| s.as_ref().unwrap().loaded.as_ref().unwrap().clone());
+        view.preview = Some(Box::new(
+            model::compare(&root(), selected, false, None, &halt, &halt).unwrap(),
+        ));
+    };
+    refresh(&mut panel, "Заказ;Выручка ₽");
+    preview(&mut panel);
+    panel.learn();
+    refresh(&mut panel, "Касса;Сдано в банк ₽");
+    assert!(panel.example.may_extend());
+    panel.learn_example(true);
+    assert_eq!(panel.example.count(), 1);
+    assert!(panel.example.proposal().is_none());
+    preview(&mut panel);
+    assert_eq!(panel.example.count(), 1);
+    assert!(panel.example.may_extend());
+    panel.learn_example(true);
+    assert_eq!(panel.example.count(), 2);
+    assert!(!panel.example.may_extend());
+    for label in ["Заказ;Выручка ₽", "Касса;Сдано в банк ₽"] {
+        refresh(&mut panel, label);
+        assert_eq!(panel.example.proposal(), Some([[0, 1]; 2]));
+        assert!(panel.saved.is_none() && panel.preview.is_none());
+    }
+    panel.accept_example();
+    assert!(panel.example.applied());
+    panel.forget();
+    assert!(!panel.example.applied() && !panel.example.present());
+    assert!(!files[0].parent().unwrap().join("Сверка Shiro").exists());
+}

@@ -317,7 +317,7 @@ impl Panel {
                 self.saved.is_some(),
                 self.preview.is_some(),
                 self.active(),
-                self.example.present(),
+                self.example.count(),
             ))
             .min_scrolled_height(0.)
             .auto_shrink([false, false])
@@ -339,6 +339,9 @@ impl Panel {
                 && key(ui, "Забыть выбор", false)
             {
                 self.forget();
+            }
+            if self.example.count() == 2 {
+                ui.label(text("Два примера", 13., MINT));
             }
             if self.active() {
                 ui.spinner();
@@ -476,6 +479,9 @@ impl Panel {
                     13.,
                     MUTE,
                 ));
+                if let Some(reason) = self.example.status() {
+                    ui.label(text(reason, 14., AMBER));
+                }
             }
         }
         if self.preview.is_none()
@@ -539,16 +545,24 @@ impl Panel {
             if comparison(ui, result) {
                 task = self.preview.take().map(Task::Save);
             } else if example::Example::can_learn(a, b, result) {
-                let present = self.example.present();
-                let learn = ui.horizontal_wrapped(|ui| {
-                    let label = if present {"Заменить выбор"}else{"Запомнить выбор"};
-                    let clicked = key(ui,label,false);
+                let (add, replace) = ui.horizontal_wrapped(|ui| {
+                    let add = self.example.may_extend() && key(ui, "Запомнить второй вариант", false);
+                    let label = match self.example.count() {
+                        0 => "Запомнить выбор",
+                        1 => "Заменить выбор",
+                        _ => "Заменить оба примера"
+                    };
+                    let replace = key(ui, label, false);
                     let notice = "Только до выхода из сравнения. Учту заголовки и единицы, без значений строк.";
                     ui.label(text(notice,13.,MUTE));
-                    clicked
+                    (add, replace)
                 }).inner;
-                if learn {
-                    self.learn();
+                if add || replace {
+                    if add {
+                        self.learn_example(true);
+                    } else {
+                        self.learn();
+                    }
                     ctx.request_repaint();
                 }
             }
