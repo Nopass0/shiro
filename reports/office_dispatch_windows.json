@@ -1,0 +1,198 @@
+[
+  {
+    "run": 52718648664,
+    "job": 163158575310,
+    "revision": "954198a",
+    "artifacts": [
+      {
+        "name": "office-dispatch",
+        "id": 18227666533,
+        "digest": "sha256:cab88c77415613fab4d208bb9b2ad9927ee0e8fe5f061cf668b9ee23229f501a",
+        "seed": 30947218,
+        "browser": "Edg/159.0.4402.55",
+        "platform": "Windows-2025Server-10.0.26100-SP0",
+        "fresh": false,
+        "live_voice": false,
+        "passed": 9,
+        "sessions": 12,
+        "failed": [
+          {
+            "i": 0,
+            "why": "weak",
+            "expected": "ok"
+          },
+          {
+            "i": 3,
+            "why": "shape",
+            "expected": "retries"
+          },
+          {
+            "i": 10,
+            "why": "footer",
+            "expected": "ok"
+          }
+        ]
+      },
+      {
+        "name": "office-dispatch-fresh",
+        "id": 18227273925,
+        "digest": "sha256:b8742a8c47a56259a6c7e1f507396032af4437773595f1ec8fe31768d660cf56",
+        "seed": 85421973,
+        "browser": "Edg/159.0.4402.55",
+        "platform": "Windows-2025Server-10.0.26100-SP0",
+        "fresh": true,
+        "live_voice": false,
+        "passed": 3,
+        "sessions": 5,
+        "failed": [
+          {
+            "i": 0,
+            "why": "weak",
+            "expected": "ok"
+          },
+          {
+            "i": 1,
+            "why": "shape",
+            "expected": "ok"
+          }
+        ]
+      }
+    ],
+    "weights": "4d45fdc9f0910e82bf80c9f15110bab7e7d09d131a472cf4b642e466416043d6",
+    "window_sha256": "d45135ec5151597f7d3181a241a3e2e5515c1cd182879270cb750bdd238206d0",
+    "end": {
+      "weak": 2,
+      "ok": 1,
+      "mismatch": 2,
+      "shape": 2,
+      "columns": 1,
+      "cancelled": 2,
+      "ambiguous": 2,
+      "missing": 1,
+      "altered_download": 1,
+      "request": 1,
+      "footer": 1,
+      "occupied": 1
+    },
+    "metrics": {
+      "sessions": 17,
+      "passed": 12,
+      "documents": 1,
+      "drafts": 0,
+      "expected_stops": 11,
+      "source_preserved": 11,
+      "voice_passed": 1,
+      "voice_count": 2,
+      "browser_frames": 124,
+      "browser_clicks": 24,
+      "bad_browser_clicks": 0,
+      "wheels": 94,
+      "native_frames": 129,
+      "native_clicks": 26,
+      "native_drags": 32,
+      "observed_lost": 2,
+      "observed_slip": 2,
+      "audited_rows": 7,
+      "audited_median_ms": 8179.27,
+      "web_vision_median_ms": 42.31,
+      "win_vision_median_ms": 6.3,
+      "policy_median_us": 51.85
+    },
+    "duration_documents_ms": [
+      8179.27
+    ]
+  },
+  {
+    "run": 52719597517,
+    "job": 163161752352,
+    "revision": "a50b217",
+    "artifacts": [
+      {
+        "name": "office-dispatch-fresh",
+        "id": 18228375752,
+        "digest": "sha256:f235d07804296351254ff9b9ed74b7fcf98bacb6c62374432e14b5406465b974",
+        "seed": 85421973,
+        "browser": "Edg/159.0.4402.55",
+        "platform": "Windows-2025Server-10.0.26100-SP0",
+        "fresh": true,
+        "live_voice": false,
+        "passed": 5,
+        "sessions": 5,
+        "failed": []
+      },
+      {
+        "name": "office-dispatch-random",
+        "id": 18228177139,
+        "digest": "sha256:8c5c3d7debb319301b101e06ef7c3b6737b43b91f79054f7b8ec94b1f966f0c2",
+        "seed": 284258,
+        "browser": "Edg/159.0.4402.55",
+        "platform": "Windows-2025Server-10.0.26100-SP0",
+        "fresh": true,
+        "live_voice": false,
+        "passed": 5,
+        "sessions": 5,
+        "failed": []
+      },
+      {
+        "name": "office-dispatch",
+        "id": 18227921807,
+        "digest": "sha256:4f43d093da606c4503b2865410cf4edeccca6e17cc9e30a433c35b48cdba33a7",
+        "seed": 30947218,
+        "browser": "Edg/159.0.4402.55",
+        "platform": "Windows-2025Server-10.0.26100-SP0",
+        "fresh": false,
+        "live_voice": false,
+        "passed": 12,
+        "sessions": 12,
+        "failed": []
+      }
+    ],
+    "weights": "4d45fdc9f0910e82bf80c9f15110bab7e7d09d131a472cf4b642e466416043d6",
+    "window_sha256": "d45135ec5151597f7d3181a241a3e2e5515c1cd182879270cb750bdd238206d0",
+    "end": {
+      "ok": 7,
+      "mismatch": 3,
+      "retries": 1,
+      "columns": 1,
+      "cancelled": 3,
+      "ambiguous": 3,
+      "missing": 1,
+      "altered_download": 1,
+      "request": 1,
+      "occupied": 1
+    },
+    "metrics": {
+      "sessions": 22,
+      "passed": 22,
+      "documents": 7,
+      "drafts": 3,
+      "expected_stops": 15,
+      "source_preserved": 21,
+      "voice_passed": 2,
+      "voice_count": 2,
+      "browser_frames": 202,
+      "browser_clicks": 40,
+      "bad_browser_clicks": 0,
+      "wheels": 158,
+      "native_frames": 355,
+      "native_clicks": 77,
+      "native_drags": 89,
+      "observed_lost": 5,
+      "observed_slip": 3,
+      "audited_rows": 69,
+      "audited_median_ms": 9821.93,
+      "web_vision_median_ms": 42.94,
+      "win_vision_median_ms": 5.875,
+      "policy_median_us": 54.6
+    },
+    "duration_documents_ms": [
+      16037.26,
+      8999.04,
+      9821.93,
+      17181.97,
+      8126.01,
+      15451.61,
+      9764.55
+    ]
+  }
+]
