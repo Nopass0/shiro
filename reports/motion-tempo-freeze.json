@@ -1,0 +1,45 @@
+{
+  "criteria": [
+    "First result for this predictor on archived Followup + Reaction (54 recordings), already used for earlier controllers.",
+    "Support 160 manual ticks, 20 unused ticks, 160 future ticks. Observe at least 20 W support ticks. Only W ticks in query are scored. No sequence identity as input.",
+    "Primary: lower Brier + weighted share MAE than each baseline. Both errors strictly lower than final state and observed fraction.",
+    "Check paired 95% episode intervals vs observed fraction for both errors. Claim reliable improvement only if both lower bounds are positive.",
+    "If criterion fails, no default deployment as learned tempo. Still evaluate the non-personalized and own-demonstration alternatives separately on novel 3D maps."
+  ],
+  "sha256": {
+    "motion_tempo_eval.py": "1fbc34a48cbe96f3a131c6c2a71e62b16ea9804d7128f84d88ddb26ad3fce5da",
+    "motion_tempo_keys.py": "8eddd35c9a1758737a5007a61b315a911db319963bd9f9fc20f8a974916909ea",
+    "motion_tempo.py": "4a7dd9efdb16b91da1be3366f5dc274e354b43eddf1aa78cfe22cf0dc501082c",
+    "motion_imprint.py": "5eaaaaee35bd9ab6ac12bc094090e8356445dcf46918e980cfaae0b78c2a1628",
+    "motion_rhythm.py": "9108bb2532cd8ef6b575e805b13038ec00c7cd0feac5cca2a2aee0bf439b9c7d",
+    "motion_tempo_fit.py": "df083639b8857fcf765fb7f038b4e4bdcb42d6faa9b73d525be6572697741bff",
+    "optim.py": "8911b9edd5f586aad6017bbbc7a600fd376e86fc17eb57f48c4f7a16a8095393",
+    "vpt_stream.py": "85fcc274ccc03419c6df11c7bbaa32b056892a42f5e126183d11f6678e890f53",
+    "tempo.bin": "3a38fcc1ebadfbfc3565a614831f5f475cfe990fada47160c05328aa7a3a6b8f",
+    "motion-tempo-dev.json": "4f9f1aa6f1d20ce101b178e3cb80f3604d497d1c5c07e63555c48eb6a03ba866",
+    "vpt_manifest.json": "a0d2c81fdbd1e62eb22f24809e1a4ce851f4d91a7c9ca14b2e5c67d4c371a801",
+    "vpt_expanded.json": "791171dae3f524ea870df8678ec852dc53111fda035a61497f54fb5bebb5bb7d",
+    "vpt_followup.json": "8880afd9860c5c1a7c59d61bd3789d94b81d2ddf6a477f41c5fece0d8003ffea",
+    "vpt_reaction.json": "cd4728ce546a02fd1111923a9bb6a9f2bbb47f244886fe84b290b5c8d8d8a94d"
+  },
+  "controls": [
+    "training_prior",
+    "last_state",
+    "last_forward",
+    "recent",
+    "fraction",
+    "smoothed",
+    "tuned",
+    "linear",
+    "crossed"
+  ],
+  "bootstrap": {
+    "draws": 4096,
+    "seed": 8871
+  },
+  "minimum": 20,
+  "pairs": [
+    54,
+    728
+  ]
+}
