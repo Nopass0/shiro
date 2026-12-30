@@ -1,11 +1,14 @@
 """The deadline audit must count late samples and use only earlier turns."""
 
 import hashlib
+import json
 
 import numpy as np
 import pytest
 
 from bench.voice_budget import ROWS, budget, ceil_quantile, interrupt, render, reset
+from bench.voice_budget_report import FRAMES, audit
+from shira.mel_emphasis import SOURCE
 
 
 def trace(first, arrival):
@@ -62,6 +65,57 @@ class Playback:
                 return
             self.startup = 0.19
             yield np.full(step * 256, k + 5, dtype=np.int16)
+
+
+def test_recalculate_report_reject_unpaired_or_wrong_affinity():
+    def record(key):
+        return {
+            "key": key,
+            "first_sha256": "a" * 64,
+            "sha256": "b" * 64,
+            **trace(38, 92),
+        }
+
+    rows = [record(r[0]) for r in ROWS[:2]]
+    results = {}
+    for mode, frames in zip(FRAMES, (24, 40, 64), strict=True):
+        results[mode] = {
+            "initial_frames": frames,
+            "cancel_replay_passed": 2,
+            "rows": list(rows),
+            "wall": budget(rows, "wall", 1.0),
+            "cpu": budget(rows, "cpu", 1.0),
+            "hypothetical_cpu": [
+                budget(rows, "cpu", factor) for factor in (2, 3, 4, 6)
+            ],
+        }
+    data = {
+        "source": SOURCE,
+        "platform": "lab",
+        "threads": 1,
+        "logical_cpu_limit": 1,
+        "native_vector": True,
+        "slow_graph": False,
+        "repeat": 1,
+        "prompts": 2,
+        "prompt_sha256": hashlib.sha256(json.dumps(ROWS[:2]).encode()).hexdigest(),
+        "cold": record(ROWS[5][0]),
+        "load_ms": 10.0,
+        "results": results,
+    }
+    report = audit(data)
+    assert report["across_modes_identical"] == 2
+    assert report["results"]["buffered"]["within_mode_identical"] is None
+    assert report["results"]["constrained"]["wall"]["first_ms_p95"] == 88
+    with pytest.raises(ValueError, match="single-processor"):
+        audit({**data, "logical_cpu_limit": 2})
+    results["short"]["rows"].reverse()
+    with pytest.raises(ValueError, match="unpaired"):
+        audit(data)
+    results["short"]["rows"].reverse()
+    results["short"]["wall"]["first_ms_p95"] = 8.0
+    with pytest.raises(ValueError, match="inconsistent"):
+        audit(data)
 
 
 @pytest.mark.parametrize("policy,frames", [("short", 24), ("constrained", 64)])
