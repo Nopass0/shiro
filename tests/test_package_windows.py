@@ -43,6 +43,7 @@ def project(tmp_path, monkeypatch):
     exe[64:70] = b"PE\0\0\x64\x86"
     exe[88:90] = b"\x0b\x02"
     put("gui.exe", exe)
+    put("models/licenses/Office-Inflect-CC-BY-SA-3.0.txt", b"OpenCorpora attribution")
     put("data/dialogue.tsv", b"greet\tnormal\thi\tHello\n")
     put("shira/__init__.py", b"")
     put("shira/audio_worker.py", b"import numpy\n")
@@ -131,6 +132,7 @@ def test_private_files_excluded_and_speech_source_selected(project):
     put("models/drag.onnx", b"puzzle detector")
     sha = pack.build(root, **project)
     assert pack.verify(root, sha) == sha
+    assert (root / "licenses/Office-Inflect-CC-BY-SA-3.0.txt").read_bytes() == b"OpenCorpora attribution"
     assert (root / "models/drag.onnx").read_bytes() == b"puzzle detector"
     assert not (root / "models/nano.npz").exists()
     assert (root / "runtime/python312._pth").read_bytes() == pack.PTH

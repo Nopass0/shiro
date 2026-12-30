@@ -1128,6 +1128,15 @@ Data and models
             "* Shiro streaming speech. Adapted local speech predictor and "
             "Vocos mel-24kHz, ONNX conversion. See licenses/Vocos-MIT.txt.\n"
         )
+    # Compiled into the Rust binary, including installations without office practice.
+    pkg.copy(
+        Path("models/licenses/Office-Inflect-CC-BY-SA-3.0.txt"),
+        "licenses/Office-Inflect-CC-BY-SA-3.0.txt",
+    )
+    text += (
+        "* The Office Inflect weights embedded in Shiro.exe use OpenCorpora. "
+        "See licenses/Office-Inflect-CC-BY-SA-3.0.txt for attribution and terms.\n"
+    )
     if "models/reader_prose.onnx" in pkg.paths:
         pkg.copy(Path("models/licenses/Reader-MIT.txt"), "licenses/Reader-MIT.txt")
         text += (
