@@ -163,7 +163,9 @@ class DesktopVoice:
         if pacing not in (False, True, "joins"):
             raise ValueError("expected pacing=False, True or 'joins'")
         self.pacing = pacing
-        self.final_clock = bool(final_clock)
+        if final_clock not in (False, True, "compressed"):
+            raise ValueError("expected final_clock=False, True or 'compressed'")
+        self.final_clock = final_clock
         self.numbers = bool(numbers)
         self.questions = bool(questions)
         self.fluent = bool(fluent)

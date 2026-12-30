@@ -57,6 +57,21 @@ def test_conservative_selection_and_protection():
     assert mf.locate("ещё одн+о очк+о!", spans, 1.09) == "очк+о"
 
 
+def test_compressed_mode_keeps_moderate_peaks_and_respects_speed():
+    text = "я узн+ала г+олос д+иктора!"
+    spans = example(text, [15, 18, 11, 8, 6, 3, 3])
+    assert mf.locate(text, spans, 1.09) == "д+иктора"
+    assert mf.locate(text, spans, 1.09, compressed=True) is None
+    text = "со ст+арыми за+явками."
+    spans = example(text, [13, 17, 24, 8, 8, 4, 4, 3])
+    assert mf.locate(text, spans, 1.28, compressed=True) == "за+явками"
+    assert mf.locate(text, spans, 1.35, compressed=True) is None
+    text = "ещё одн+о очк+о!"
+    spans = example(text, [15, 7, 5, 8])
+    spans[-7] = 24
+    assert mf.locate(text, spans, 1.09, compressed=True) == "очк+о"
+
+
 @pytest.mark.parametrize(
     "word",
     (

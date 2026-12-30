@@ -257,7 +257,7 @@ def run(a):
         cache = {}
         for key in order:
             voice.pacing = "joins" if key == "both" else False
-            voice.final_clock = key != "baseline"
+            voice.final_clock = "compressed" if key != "baseline" else False
             y, info = play(voice, style, text, rate)
             fingerprint = info["hash"]
             if fingerprint not in cache:

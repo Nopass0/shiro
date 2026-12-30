@@ -256,7 +256,12 @@ class StreamingSynth(Synth):
             and coda is None
             and number is None
         ):
-            ending = mel_final.locate(text, spans, self.settings["rate"])
+            ending = mel_final.locate(
+                text,
+                spans,
+                self.settings["rate"],
+                compressed=self.settings["final_clock"] == "compressed",
+            )
             if ending is not None:
                 if stop():
                     return None

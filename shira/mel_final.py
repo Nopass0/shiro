@@ -146,7 +146,7 @@ _PROTECTED = frozenset(
 _END = re.compile(r"[а-яё] ([+а-яё]+)[.!]$")
 
 
-def locate(text, spans, rate):
+def locate(text, spans, rate, *, compressed=False):
     """Select a long onset followed by a squeezed word ending.
 
     Normalize time to the user's neutral speed, then require evidence of
@@ -171,7 +171,11 @@ def locate(text, spans, rate):
     d = spans[-1 - n : -1]
     ending = d[-2] + d[-1]
     peak = d.max()
-    long = peak >= 16.5 * duration and ending <= 8 * duration
+    # A 20-frame peak is about 213 ms at normal speed. The original
+    # research setting is more intrusive and can shorten inflections
+    # which were pronounced correctly on the first pass.
+    required = 19.5 if compressed else 16.5
+    long = peak >= required * duration and ending <= 8 * duration
     bridge = (
         plain[0] in VOWELS
         and text[hit.start()] in VOWELS
