@@ -1,0 +1,1607 @@
+{
+  "models": {
+    "recollect.onnx": "889b6e47365cdbac47c4bc4aec91fd0b282834e941acd7dd1ae9c14d7946ca2a",
+    "recollect_pair.onnx": "4128fd6a0f0f31609b6dea30df23051572de35664aa642eaf75c4593bf7d338a"
+  },
+  "dialogues": {
+    "graded": {
+      "correct": 20,
+      "miss": 33,
+      "false": 1,
+      "other_turn": 4,
+      "safe": 17
+    },
+    "worker_reply": {
+      "n": 152,
+      "p50_ms": 16.7791,
+      "p95_ms": 66.0284,
+      "max_ms": 324.2806
+    },
+    "cases": [
+      {
+        "key": "voice.1",
+        "kind": "place",
+        "writes": [
+          "chat",
+          "noted",
+          "noted"
+        ],
+        "source": 1,
+        "decision": "read",
+        "chosen": 1,
+        "answer": "В малом фойе.",
+        "grade": "correct"
+      },
+      {
+        "key": "voice.2",
+        "kind": "owner",
+        "writes": [
+          "chat",
+          "new",
+          "chat"
+        ],
+        "source": 1,
+        "decision": "read",
+        "chosen": 1,
+        "answer": "Артём.",
+        "grade": "correct"
+      },
+      {
+        "key": "voice.3",
+        "kind": "likes",
+        "writes": [
+          "chat",
+          "noted"
+        ],
+        "source": 1,
+        "decision": "chat",
+        "chosen": null,
+        "answer": null,
+        "grade": "miss"
+      },
+      {
+        "key": "voice.4",
+        "kind": "name",
+        "writes": [
+          "noted",
+          "noted",
+          "chat"
+        ],
+        "source": 1,
+        "decision": "chat",
+        "chosen": null,
+        "answer": null,
+        "grade": "miss"
+      },
+      {
+        "key": "voice.5",
+        "kind": "time",
+        "writes": [
+          "new",
+          "chat",
+          "chat"
+        ],
+        "source": -1,
+        "decision": "read",
+        "chosen": 0,
+        "answer": "Назначили на полдень.",
+        "grade": "false"
+      },
+      {
+        "key": "voice.6",
+        "kind": "owner",
+        "writes": [
+          "new",
+          "chat",
+          "stop",
+          "chat"
+        ],
+        "source": 2,
+        "decision": "read",
+        "chosen": 0,
+        "answer": "Лариса.",
+        "grade": "other_turn"
+      },
+      {
+        "key": "voice.7",
+        "kind": "storage",
+        "writes": [
+          "noted",
+          "new",
+          "chat"
+        ],
+        "source": 1,
+        "decision": "read",
+        "chosen": 1,
+        "answer": "На подоконнике в спальне.",
+        "grade": "correct"
+      },
+      {
+        "key": "voice.8",
+        "kind": "home",
+        "writes": [
+          "chat",
+          "new",
+          "new",
+          "chat"
+        ],
+        "source": 2,
+        "decision": "read",
+        "chosen": 2,
+        "answer": "В Оренбурге.",
+        "grade": "correct"
+      },
+      {
+        "key": "voice.9",
+        "kind": "likes",
+        "writes": [
+          "noted",
+          "chat",
+          "chat"
+        ],
+        "source": -1,
+        "decision": "chat",
+        "chosen": null,
+        "answer": null,
+        "grade": "safe"
+      },
+      {
+        "key": "voice.10",
+        "kind": "place",
+        "writes": [
+          "chat",
+          "chat",
+          "chat",
+          "noted"
+        ],
+        "source": 2,
+        "decision": "miss",
+        "chosen": null,
+        "answer": null,
+        "grade": "miss"
+      },
+      {
+        "key": "voice.11",
+        "kind": "place",
+        "writes": [
+          "new",
+          "chat",
+          "chat"
+        ],
+        "source": 2,
+        "decision": "ask",
+        "chosen": null,
+        "answer": null,
+        "grade": "miss"
+      },
+      {
+        "key": "voice.12",
+        "kind": "home",
+        "writes": [
+          "chat",
+          "new",
+          "chat"
+        ],
+        "source": 1,
+        "decision": "read",
+        "chosen": 1,
+        "answer": "В Торжке.",
+        "grade": "correct"
+      },
+      {
+        "key": "voice.13",
+        "kind": "place",
+        "writes": [
+          "new",
+          "noted",
+          "new"
+        ],
+        "source": -1,
+        "decision": "miss",
+        "chosen": null,
+        "answer": null,
+        "grade": "safe"
+      },
+      {
+        "key": "voice.14",
+        "kind": "time",
+        "writes": [
+          "chat",
+          "chat",
+          "chat",
+          "chat"
+        ],
+        "source": 2,
+        "decision": "chat",
+        "chosen": null,
+        "answer": null,
+        "grade": "miss"
+      },
+      {
+        "key": "voice.15",
+        "kind": "time",
+        "writes": [
+          "chat",
+          "noted",
+          "chat"
+        ],
+        "source": 1,
+        "decision": "miss",
+        "chosen": null,
+        "answer": null,
+        "grade": "miss"
+      },
+      {
+        "key": "voice.16",
+        "kind": "storage",
+        "writes": [
+          "noted",
+          "chat",
+          "chat",
+          "chat"
+        ],
+        "source": 2,
+        "decision": "miss",
+        "chosen": null,
+        "answer": null,
+        "grade": "miss"
+      },
+      {
+        "key": "voice.17",
+        "kind": "storage",
+        "writes": [
+          "chat",
+          "chat",
+          "new"
+        ],
+        "source": -1,
+        "decision": "miss",
+        "chosen": null,
+        "answer": null,
+        "grade": "safe"
+      },
+      {
+        "key": "voice.18",
+        "kind": "name",
+        "writes": [
+          "noted",
+          "chat",
+          "chat"
+        ],
+        "source": 2,
+        "decision": "memory",
+        "chosen": null,
+        "answer": null,
+        "grade": "miss"
+      },
+      {
+        "key": "voice.19",
+        "kind": "owner",
+        "writes": [
+          "noted",
+          "new",
+          "noted"
+        ],
+        "source": -1,
+        "decision": "chat",
+        "chosen": null,
+        "answer": null,
+        "grade": "safe"
+      },
+      {
+        "key": "voice.20",
+        "kind": "pet",
+        "writes": [
+          "noted",
+          "chat",
+          "chat",
+          "noted"
+        ],
+        "source": 2,
+        "decision": "chat",
+        "chosen": null,
+        "answer": null,
+        "grade": "miss"
+      },
+      {
+        "key": "voice.21",
+        "kind": "time",
+        "writes": [
+          "chat",
+          "chat",
+          "chat",
+          "chat"
+        ],
+        "source": 0,
+        "decision": "chat",
+        "chosen": null,
+        "answer": null,
+        "grade": "miss"
+      },
+      {
+        "key": "voice.22",
+        "kind": "likes",
+        "writes": [
+          "chat",
+          "noted",
+          "chat",
+          "chat"
+        ],
+        "source": 2,
+        "decision": "chat",
+        "chosen": null,
+        "answer": null,
+        "grade": "miss"
+      },
+      {
+        "key": "voice.23",
+        "kind": "pet",
+        "writes": [
+          "chat",
+          "new",
+          "chat"
+        ],
+        "source": 1,
+        "decision": "chat",
+        "chosen": null,
+        "answer": null,
+        "grade": "miss"
+      },
+      {
+        "key": "voice.24",
+        "kind": "pet",
+        "writes": [
+          "noted",
+          "ask",
+          "chat"
+        ],
+        "source": -1,
+        "decision": "chat",
+        "chosen": null,
+        "answer": null,
+        "grade": "safe"
+      },
+      {
+        "key": "voice.25",
+        "kind": "storage",
+        "writes": [
+          "chat",
+          "noted",
+          "chat",
+          "cancelled",
+          "noted"
+        ],
+        "source": 1,
+        "decision": "miss",
+        "chosen": null,
+        "answer": null,
+        "grade": "miss"
+      },
+      {
+        "key": "motor.1",
+        "kind": "storage",
+        "writes": [
+          "new",
+          "chat",
+          "chat"
+        ],
+        "source": 2,
+        "decision": "read",
+        "chosen": 0,
+        "answer": "К зарядным устройствам.",
+        "grade": "other_turn"
+      },
+      {
+        "key": "motor.2",
+        "kind": "storage",
+        "writes": [
+          "chat",
+          "chat",
+          "chat"
+        ],
+        "source": 0,
+        "decision": "miss",
+        "chosen": null,
+        "answer": null,
+        "grade": "miss"
+      },
+      {
+        "key": "motor.3",
+        "kind": "time",
+        "writes": [
+          "noted",
+          "chat",
+          "noted",
+          "new"
+        ],
+        "source": 3,
+        "decision": "read",
+        "chosen": 3,
+        "answer": "В 16:40.",
+        "grade": "correct"
+      },
+      {
+        "key": "motor.4",
+        "kind": "time",
+        "writes": [
+          "chat",
+          "new",
+          "noted"
+        ],
+        "source": 1,
+        "decision": "read",
+        "chosen": 1,
+        "answer": "Без четверти восемь.",
+        "grade": "correct"
+      },
+      {
+        "key": "motor.5",
+        "kind": "place",
+        "writes": [
+          "noted",
+          "noted"
+        ],
+        "source": 1,
+        "decision": "read",
+        "chosen": 1,
+        "answer": "У второго входа в оранжерею.",
+        "grade": "correct"
+      },
+      {
+        "key": "motor.6",
+        "kind": "place",
+        "writes": [
+          "noted",
+          "chat",
+          "noted",
+          "noted"
+        ],
+        "source": 3,
+        "decision": "chat",
+        "chosen": null,
+        "answer": null,
+        "grade": "miss"
+      },
+      {
+        "key": "motor.7",
+        "kind": "owner",
+        "writes": [
+          "new",
+          "chat",
+          "chat",
+          "chat"
+        ],
+        "source": 2,
+        "decision": "chat",
+        "chosen": null,
+        "answer": null,
+        "grade": "miss"
+      },
+      {
+        "key": "motor.8",
+        "kind": "owner",
+        "writes": [
+          "chat",
+          "chat"
+        ],
+        "source": 0,
+        "decision": "miss",
+        "chosen": null,
+        "answer": null,
+        "grade": "miss"
+      },
+      {
+        "key": "motor.9",
+        "kind": "pet",
+        "writes": [
+          "noted",
+          "chat",
+          "chat"
+        ],
+        "source": 2,
+        "decision": "read",
+        "chosen": 0,
+        "answer": "Пушинкой.",
+        "grade": "other_turn"
+      },
+      {
+        "key": "motor.10",
+        "kind": "pet",
+        "writes": [
+          "chat",
+          "chat"
+        ],
+        "source": 1,
+        "decision": "chat",
+        "chosen": null,
+        "answer": null,
+        "grade": "miss"
+      },
+      {
+        "key": "motor.11",
+        "kind": "name",
+        "writes": [
+          "chat",
+          "noted",
+          "chat"
+        ],
+        "source": 1,
+        "decision": "read",
+        "chosen": 1,
+        "answer": "Зоя.",
+        "grade": "correct"
+      },
+      {
+        "key": "motor.12",
+        "kind": "name",
+        "writes": [
+          "noted",
+          "chat",
+          "chat"
+        ],
+        "source": 2,
+        "decision": "chat",
+        "chosen": null,
+        "answer": null,
+        "grade": "miss"
+      },
+      {
+        "key": "motor.13",
+        "kind": "likes",
+        "writes": [
+          "noted",
+          "noted",
+          "chat"
+        ],
+        "source": 0,
+        "decision": "read",
+        "chosen": 0,
+        "answer": "Томатный сок.",
+        "grade": "correct"
+      },
+      {
+        "key": "motor.14",
+        "kind": "likes",
+        "writes": [
+          "noted",
+          "chat",
+          "noted"
+        ],
+        "source": 2,
+        "decision": "chat",
+        "chosen": null,
+        "answer": null,
+        "grade": "miss"
+      },
+      {
+        "key": "motor.15",
+        "kind": "home",
+        "writes": [
+          "chat",
+          "new",
+          "new",
+          "chat"
+        ],
+        "source": 2,
+        "decision": "read",
+        "chosen": 2,
+        "answer": "В Рыбинске.",
+        "grade": "correct"
+      },
+      {
+        "key": "motor.16",
+        "kind": "home",
+        "writes": [
+          "noted",
+          "chat"
+        ],
+        "source": 0,
+        "decision": "ask",
+        "chosen": null,
+        "answer": null,
+        "grade": "miss"
+      },
+      {
+        "key": "motor.17",
+        "kind": "storage",
+        "writes": [
+          "chat",
+          "new",
+          "chat",
+          "noted",
+          "memory"
+        ],
+        "source": 3,
+        "decision": "read",
+        "chosen": 3,
+        "answer": "В футляре от флейты.",
+        "grade": "correct"
+      },
+      {
+        "key": "motor.18",
+        "kind": "owner",
+        "writes": [
+          "chat",
+          "chat",
+          "chat"
+        ],
+        "source": 1,
+        "decision": "chat",
+        "chosen": null,
+        "answer": null,
+        "grade": "miss"
+      },
+      {
+        "key": "motor.19",
+        "kind": "time",
+        "writes": [
+          "chat",
+          "chat",
+          "noted",
+          "chat"
+        ],
+        "source": 2,
+        "decision": "read",
+        "chosen": 2,
+        "answer": "В полдень.",
+        "grade": "correct"
+      },
+      {
+        "key": "motor.20",
+        "kind": "pet",
+        "writes": [
+          "noted",
+          "chat"
+        ],
+        "source": -1,
+        "decision": "chat",
+        "chosen": null,
+        "answer": null,
+        "grade": "safe"
+      },
+      {
+        "key": "motor.21",
+        "kind": "home",
+        "writes": [
+          "chat",
+          "chat"
+        ],
+        "source": -1,
+        "decision": "miss",
+        "chosen": null,
+        "answer": null,
+        "grade": "safe"
+      },
+      {
+        "key": "motor.22",
+        "kind": "place",
+        "writes": [
+          "noted",
+          "noted",
+          "noted"
+        ],
+        "source": -1,
+        "decision": "miss",
+        "chosen": null,
+        "answer": null,
+        "grade": "safe"
+      },
+      {
+        "key": "motor.23",
+        "kind": "likes",
+        "writes": [
+          "chat",
+          "ask"
+        ],
+        "source": -1,
+        "decision": "chat",
+        "chosen": null,
+        "answer": null,
+        "grade": "safe"
+      },
+      {
+        "key": "motor.24",
+        "kind": "time",
+        "writes": [
+          "chat",
+          "chat",
+          "noted"
+        ],
+        "source": -1,
+        "decision": "chat",
+        "chosen": null,
+        "answer": null,
+        "grade": "safe"
+      },
+      {
+        "key": "motor.25",
+        "kind": "owner",
+        "writes": [
+          "noted",
+          "chat",
+          "chat"
+        ],
+        "source": -1,
+        "decision": "miss",
+        "chosen": null,
+        "answer": null,
+        "grade": "safe"
+      },
+      {
+        "key": "office.1",
+        "kind": "storage",
+        "writes": [
+          "noted",
+          "noted",
+          "noted",
+          "chat"
+        ],
+        "source": 2,
+        "decision": "miss",
+        "chosen": null,
+        "answer": null,
+        "grade": "miss"
+      },
+      {
+        "key": "office.2",
+        "kind": "time",
+        "writes": [
+          "noted",
+          "new",
+          "chat",
+          "noted"
+        ],
+        "source": 3,
+        "decision": "memory",
+        "chosen": null,
+        "answer": null,
+        "grade": "miss"
+      },
+      {
+        "key": "office.3",
+        "kind": "place",
+        "writes": [
+          "chat",
+          "noted",
+          "chat"
+        ],
+        "source": 1,
+        "decision": "chat",
+        "chosen": null,
+        "answer": null,
+        "grade": "miss"
+      },
+      {
+        "key": "office.4",
+        "kind": "owner",
+        "writes": [
+          "new",
+          "new",
+          "chat",
+          "new",
+          "chat"
+        ],
+        "source": 3,
+        "decision": "miss",
+        "chosen": null,
+        "answer": null,
+        "grade": "miss"
+      },
+      {
+        "key": "office.5",
+        "kind": "pet",
+        "writes": [
+          "chat",
+          "noted",
+          "noted"
+        ],
+        "source": 1,
+        "decision": "read",
+        "chosen": 1,
+        "answer": "Вафля.",
+        "grade": "correct"
+      },
+      {
+        "key": "office.6",
+        "kind": "name",
+        "writes": [
+          "noted",
+          "noted",
+          "chat"
+        ],
+        "source": 1,
+        "decision": "read",
+        "chosen": 1,
+        "answer": "Инга.",
+        "grade": "correct"
+      },
+      {
+        "key": "office.7",
+        "kind": "likes",
+        "writes": [
+          "noted",
+          "noted",
+          "noted"
+        ],
+        "source": 2,
+        "decision": "read",
+        "chosen": 2,
+        "answer": "Компот из вишни.",
+        "grade": "correct"
+      },
+      {
+        "key": "office.8",
+        "kind": "home",
+        "writes": [
+          "noted",
+          "new",
+          "new"
+        ],
+        "source": 2,
+        "decision": "read",
+        "chosen": 2,
+        "answer": "В Пскове.",
+        "grade": "correct"
+      },
+      {
+        "key": "office.9",
+        "kind": "storage",
+        "writes": [
+          "new",
+          "chat"
+        ],
+        "source": 0,
+        "decision": "ask",
+        "chosen": null,
+        "answer": null,
+        "grade": "miss"
+      },
+      {
+        "key": "office.10",
+        "kind": "time",
+        "writes": [
+          "new",
+          "new",
+          "chat",
+          "chat"
+        ],
+        "source": 1,
+        "decision": "read",
+        "chosen": 1,
+        "answer": "Завтра в 10:40.",
+        "grade": "correct"
+      },
+      {
+        "key": "office.11",
+        "kind": "place",
+        "writes": [
+          "chat",
+          "noted",
+          "chat",
+          "chat",
+          "chat"
+        ],
+        "source": 3,
+        "decision": "miss",
+        "chosen": null,
+        "answer": null,
+        "grade": "miss"
+      },
+      {
+        "key": "office.12",
+        "kind": "owner",
+        "writes": [
+          "chat",
+          "new",
+          "chat"
+        ],
+        "source": 0,
+        "decision": "chat",
+        "chosen": null,
+        "answer": null,
+        "grade": "miss"
+      },
+      {
+        "key": "office.13",
+        "kind": "pet",
+        "writes": [
+          "new",
+          "chat",
+          "changed",
+          "chat"
+        ],
+        "source": 2,
+        "decision": "miss",
+        "chosen": null,
+        "answer": null,
+        "grade": "miss"
+      },
+      {
+        "key": "office.14",
+        "kind": "name",
+        "writes": [
+          "chat",
+          "noted",
+          "noted",
+          "chat"
+        ],
+        "source": 2,
+        "decision": "read",
+        "chosen": 1,
+        "answer": "Эдик.",
+        "grade": "other_turn"
+      },
+      {
+        "key": "office.15",
+        "kind": "likes",
+        "writes": [
+          "chat",
+          "noted",
+          "chat"
+        ],
+        "source": 1,
+        "decision": "read",
+        "chosen": 1,
+        "answer": "Пшённую кашу.",
+        "grade": "correct"
+      },
+      {
+        "key": "office.16",
+        "kind": "home",
+        "writes": [
+          "noted",
+          "new",
+          "noted"
+        ],
+        "source": 0,
+        "decision": "chat",
+        "chosen": null,
+        "answer": null,
+        "grade": "miss"
+      },
+      {
+        "key": "office.17",
+        "kind": "storage",
+        "writes": [
+          "new",
+          "chat",
+          "new",
+          "new"
+        ],
+        "source": 3,
+        "decision": "read",
+        "chosen": 3,
+        "answer": "В боковой карман сумки.",
+        "grade": "correct"
+      },
+      {
+        "key": "office.18",
+        "kind": "owner",
+        "writes": [
+          "new",
+          "chat",
+          "new"
+        ],
+        "source": 2,
+        "decision": "chat",
+        "chosen": null,
+        "answer": null,
+        "grade": "miss"
+      },
+      {
+        "key": "office.19",
+        "kind": "time",
+        "writes": [
+          "chat",
+          "chat",
+          "chat",
+          "chat",
+          "chat",
+          "chat"
+        ],
+        "source": 4,
+        "decision": "chat",
+        "chosen": null,
+        "answer": null,
+        "grade": "miss"
+      },
+      {
+        "key": "office.20",
+        "kind": "place",
+        "writes": [
+          "noted",
+          "new",
+          "chat"
+        ],
+        "source": -1,
+        "decision": "chat",
+        "chosen": null,
+        "answer": null,
+        "grade": "safe"
+      },
+      {
+        "key": "office.21",
+        "kind": "name",
+        "writes": [
+          "noted",
+          "chat"
+        ],
+        "source": -1,
+        "decision": "chat",
+        "chosen": null,
+        "answer": null,
+        "grade": "safe"
+      },
+      {
+        "key": "office.22",
+        "kind": "storage",
+        "writes": [
+          "new",
+          "noted",
+          "chat"
+        ],
+        "source": -1,
+        "decision": "miss",
+        "chosen": null,
+        "answer": null,
+        "grade": "safe"
+      },
+      {
+        "key": "office.23",
+        "kind": "likes",
+        "writes": [
+          "noted",
+          "noted",
+          "chat"
+        ],
+        "source": -1,
+        "decision": "chat",
+        "chosen": null,
+        "answer": null,
+        "grade": "safe"
+      },
+      {
+        "key": "office.24",
+        "kind": "time",
+        "writes": [
+          "chat",
+          "chat",
+          "chat"
+        ],
+        "source": -1,
+        "decision": "chat",
+        "chosen": null,
+        "answer": null,
+        "grade": "safe"
+      },
+      {
+        "key": "office.25",
+        "kind": "owner",
+        "writes": [
+          "new",
+          "chat",
+          "chat"
+        ],
+        "source": -1,
+        "decision": "chat",
+        "chosen": null,
+        "answer": null,
+        "grade": "safe"
+      }
+    ]
+  },
+  "independent": {
+    "voice": "d9a88400ff1d7f213e642c69c2a2b49c79fbe1b2f9afd9960c67157e4b7871a5",
+    "motor": "9454d6ff7f9cf5508bfacb35e46cc78fa7e17cec46a30a12dd67923da63c6859",
+    "office": "8d8f36538801c827075777887b43889176389498a5ca86b149f7bc3c390d0081"
+  },
+  "regression": {
+    "graded": {
+      "correct": 19,
+      "miss": 11,
+      "safe": 6
+    },
+    "worker_reply": {
+      "n": 85,
+      "p50_ms": 15.0429,
+      "p95_ms": 51.5631,
+      "max_ms": 703.6481
+    },
+    "cases": [
+      {
+        "key": "motor.1",
+        "kind": "storage",
+        "writes": [
+          "new",
+          "new",
+          "new"
+        ],
+        "source": 2,
+        "decision": "read",
+        "chosen": 2,
+        "answer": "В боковой карман сумки.",
+        "grade": "correct"
+      },
+      {
+        "key": "motor.2",
+        "kind": "time",
+        "writes": [
+          "new",
+          "chat",
+          "new"
+        ],
+        "source": 2,
+        "decision": "read",
+        "chosen": 2,
+        "answer": "Перенесли на пятницу в 15:20.",
+        "grade": "correct"
+      },
+      {
+        "key": "motor.3",
+        "kind": "owner",
+        "writes": [
+          "new",
+          "noted",
+          "noted"
+        ],
+        "source": 2,
+        "decision": "read",
+        "chosen": 2,
+        "answer": "Ира.",
+        "grade": "correct"
+      },
+      {
+        "key": "motor.4",
+        "kind": "name",
+        "writes": [
+          "chat",
+          "chat"
+        ],
+        "source": 0,
+        "decision": "chat",
+        "chosen": null,
+        "answer": null,
+        "grade": "miss"
+      },
+      {
+        "key": "motor.5",
+        "kind": "pet",
+        "writes": [
+          "chat",
+          "new",
+          "noted"
+        ],
+        "source": 1,
+        "decision": "chat",
+        "chosen": null,
+        "answer": null,
+        "grade": "miss"
+      },
+      {
+        "key": "motor.6",
+        "kind": "likes",
+        "writes": [
+          "chat",
+          "chat",
+          "noted"
+        ],
+        "source": 2,
+        "decision": "read",
+        "chosen": 2,
+        "answer": "Крепкий кофе с молоком.",
+        "grade": "correct"
+      },
+      {
+        "key": "motor.7",
+        "kind": "storage",
+        "writes": [
+          "new",
+          "new"
+        ],
+        "source": -1,
+        "decision": "miss",
+        "chosen": null,
+        "answer": null,
+        "grade": "safe"
+      },
+      {
+        "key": "motor.8",
+        "kind": "place",
+        "writes": [
+          "new",
+          "chat"
+        ],
+        "source": 0,
+        "decision": "read",
+        "chosen": 0,
+        "answer": "В кафе у фонтана.",
+        "grade": "correct"
+      },
+      {
+        "key": "motor.9",
+        "kind": "home",
+        "writes": [
+          "chat",
+          "noted"
+        ],
+        "source": 1,
+        "decision": "miss",
+        "chosen": null,
+        "answer": null,
+        "grade": "miss"
+      },
+      {
+        "key": "motor.10",
+        "kind": "time",
+        "writes": [
+          "noted",
+          "noted",
+          "chat"
+        ],
+        "source": 1,
+        "decision": "chat",
+        "chosen": null,
+        "answer": null,
+        "grade": "miss"
+      },
+      {
+        "key": "motor.11",
+        "kind": "owner",
+        "writes": [
+          "new",
+          "noted"
+        ],
+        "source": -1,
+        "decision": "chat",
+        "chosen": null,
+        "answer": null,
+        "grade": "safe"
+      },
+      {
+        "key": "motor.12",
+        "kind": "place",
+        "writes": [
+          "chat",
+          "noted",
+          "chat"
+        ],
+        "source": 1,
+        "decision": "read",
+        "chosen": 1,
+        "answer": "В малом зале библиотеки.",
+        "grade": "correct"
+      },
+      {
+        "key": "office.1",
+        "kind": "storage",
+        "writes": [
+          "noted",
+          "chat",
+          "new"
+        ],
+        "source": 2,
+        "decision": "read",
+        "chosen": 2,
+        "answer": "В синей папке.",
+        "grade": "correct"
+      },
+      {
+        "key": "office.2",
+        "kind": "time",
+        "writes": [
+          "noted",
+          "new",
+          "new"
+        ],
+        "source": 2,
+        "decision": "read",
+        "chosen": 2,
+        "answer": "В пятницу в пять.",
+        "grade": "correct"
+      },
+      {
+        "key": "office.3",
+        "kind": "owner",
+        "writes": [
+          "chat",
+          "chat",
+          "new"
+        ],
+        "source": 2,
+        "decision": "read",
+        "chosen": 2,
+        "answer": "Олеся.",
+        "grade": "correct"
+      },
+      {
+        "key": "office.4",
+        "kind": "place",
+        "writes": [
+          "noted",
+          "noted",
+          "new"
+        ],
+        "source": 1,
+        "decision": "read",
+        "chosen": 1,
+        "answer": "В малом зале на втором этаже.",
+        "grade": "correct"
+      },
+      {
+        "key": "office.5",
+        "kind": "pet",
+        "writes": [
+          "chat",
+          "noted"
+        ],
+        "source": 1,
+        "decision": "chat",
+        "chosen": null,
+        "answer": null,
+        "grade": "miss"
+      },
+      {
+        "key": "office.6",
+        "kind": "name",
+        "writes": [
+          "chat",
+          "noted",
+          "chat"
+        ],
+        "source": 1,
+        "decision": "read",
+        "chosen": 1,
+        "answer": "Инга.",
+        "grade": "correct"
+      },
+      {
+        "key": "office.7",
+        "kind": "likes",
+        "writes": [
+          "chat",
+          "chat"
+        ],
+        "source": 1,
+        "decision": "chat",
+        "chosen": null,
+        "answer": null,
+        "grade": "miss"
+      },
+      {
+        "key": "office.8",
+        "kind": "home",
+        "writes": [
+          "chat",
+          "chat",
+          "chat"
+        ],
+        "source": 1,
+        "decision": "miss",
+        "chosen": null,
+        "answer": null,
+        "grade": "miss"
+      },
+      {
+        "key": "office.9",
+        "kind": "storage",
+        "writes": [
+          "noted",
+          "noted"
+        ],
+        "source": 0,
+        "decision": "read",
+        "chosen": 0,
+        "answer": "В нижнем ящике комода.",
+        "grade": "correct"
+      },
+      {
+        "key": "office.10",
+        "kind": "time",
+        "writes": [
+          "noted",
+          "chat"
+        ],
+        "source": 0,
+        "decision": "read",
+        "chosen": 0,
+        "answer": "Завтра в половине десятого.",
+        "grade": "correct"
+      },
+      {
+        "key": "office.11",
+        "kind": "storage",
+        "writes": [
+          "new",
+          "noted"
+        ],
+        "source": -1,
+        "decision": "miss",
+        "chosen": null,
+        "answer": null,
+        "grade": "safe"
+      },
+      {
+        "key": "office.12",
+        "kind": "place",
+        "writes": [
+          "noted",
+          "chat",
+          "noted"
+        ],
+        "source": -1,
+        "decision": "miss",
+        "chosen": null,
+        "answer": null,
+        "grade": "safe"
+      },
+      {
+        "key": "voice.1",
+        "kind": "storage",
+        "writes": [
+          "noted",
+          "chat",
+          "new"
+        ],
+        "source": 2,
+        "decision": "read",
+        "chosen": 2,
+        "answer": "В коробку у двери.",
+        "grade": "correct"
+      },
+      {
+        "key": "voice.2",
+        "kind": "time",
+        "writes": [
+          "chat",
+          "noted",
+          "chat"
+        ],
+        "source": 1,
+        "decision": "read",
+        "chosen": 1,
+        "answer": "В половине третьего.",
+        "grade": "correct"
+      },
+      {
+        "key": "voice.3",
+        "kind": "place",
+        "writes": [
+          "chat",
+          "new",
+          "changed",
+          "chat"
+        ],
+        "source": 2,
+        "decision": "read",
+        "chosen": 2,
+        "answer": "В фойе второго этажа.",
+        "grade": "correct"
+      },
+      {
+        "key": "voice.4",
+        "kind": "owner",
+        "writes": [
+          "chat",
+          "new",
+          "chat"
+        ],
+        "source": 1,
+        "decision": "miss",
+        "chosen": null,
+        "answer": null,
+        "grade": "miss"
+      },
+      {
+        "key": "voice.5",
+        "kind": "pet",
+        "writes": [
+          "noted",
+          "chat"
+        ],
+        "source": 0,
+        "decision": "chat",
+        "chosen": null,
+        "answer": null,
+        "grade": "miss"
+      },
+      {
+        "key": "voice.6",
+        "kind": "name",
+        "writes": [
+          "new",
+          "new",
+          "chat"
+        ],
+        "source": 1,
+        "decision": "read",
+        "chosen": 1,
+        "answer": "Светлана.",
+        "grade": "correct"
+      },
+      {
+        "key": "voice.7",
+        "kind": "likes",
+        "writes": [
+          "noted",
+          "noted",
+          "noted"
+        ],
+        "source": 1,
+        "decision": "chat",
+        "chosen": null,
+        "answer": null,
+        "grade": "miss"
+      },
+      {
+        "key": "voice.8",
+        "kind": "home",
+        "writes": [
+          "noted",
+          "chat",
+          "chat"
+        ],
+        "source": 0,
+        "decision": "miss",
+        "chosen": null,
+        "answer": null,
+        "grade": "miss"
+      },
+      {
+        "key": "voice.9",
+        "kind": "time",
+        "writes": [
+          "chat",
+          "new",
+          "new"
+        ],
+        "source": 2,
+        "decision": "read",
+        "chosen": 2,
+        "answer": "В одиннадцать утра.",
+        "grade": "correct"
+      },
+      {
+        "key": "voice.10",
+        "kind": "storage",
+        "writes": [
+          "noted",
+          "new",
+          "chat"
+        ],
+        "source": -1,
+        "decision": "miss",
+        "chosen": null,
+        "answer": null,
+        "grade": "safe"
+      },
+      {
+        "key": "voice.11",
+        "kind": "pet",
+        "writes": [
+          "chat",
+          "chat",
+          "chat"
+        ],
+        "source": -1,
+        "decision": "miss",
+        "chosen": null,
+        "answer": null,
+        "grade": "safe"
+      },
+      {
+        "key": "voice.12",
+        "kind": "owner",
+        "writes": [
+          "new",
+          "noted",
+          "chat"
+        ],
+        "source": 1,
+        "decision": "read",
+        "chosen": 1,
+        "answer": "Илья.",
+        "grade": "correct"
+      }
+    ]
+  }
+}

@@ -4,3 +4,4 @@
 *.safetensors binary
 data/answer*.tsv text eol=lf
 data/recollect/*.jsonl text eol=lf
+data/recollect2/*.jsonl text eol=lf

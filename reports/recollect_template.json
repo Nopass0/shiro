@@ -1,0 +1,137 @@
+{
+  "models": {
+    "recollect.onnx": "889b6e47365cdbac47c4bc4aec91fd0b282834e941acd7dd1ae9c14d7946ca2a",
+    "recollect_pair.onnx": "4128fd6a0f0f31609b6dea30df23051572de35664aa642eaf75c4593bf7d338a"
+  },
+  "massive": {
+    "part": "test",
+    "decision": {
+      "pass": 2933,
+      "noted": 33,
+      "new": 2,
+      "miss": 6
+    }
+  },
+  "synthetic": {
+    "counts": {
+      "skip_near": 1173,
+      "miss": 1266,
+      "skip_other": 353,
+      "exact": 1138,
+      "skip_cancel": 461,
+      "incorrect": 4,
+      "false_other": 3,
+      "false_near": 2
+    },
+    "n": 4400,
+    "topics": {
+      "name": {
+        "skip_near": 146,
+        "skip_other": 41,
+        "exact": 178,
+        "miss": 132,
+        "skip_cancel": 64,
+        "false_near": 1
+      },
+      "pet": {
+        "miss": 154,
+        "exact": 155,
+        "skip_near": 146,
+        "skip_other": 40,
+        "skip_cancel": 53,
+        "incorrect": 2,
+        "false_near": 1
+      },
+      "time": {
+        "skip_other": 48,
+        "miss": 179,
+        "exact": 96,
+        "skip_near": 144,
+        "skip_cancel": 55,
+        "false_other": 3
+      },
+      "storage": {
+        "skip_near": 167,
+        "miss": 165,
+        "skip_other": 53,
+        "skip_cancel": 65,
+        "exact": 139,
+        "incorrect": 1
+      },
+      "place": {
+        "skip_cancel": 58,
+        "skip_near": 173,
+        "exact": 115,
+        "miss": 179,
+        "skip_other": 43,
+        "incorrect": 1
+      },
+      "owner": {
+        "skip_near": 144,
+        "miss": 180,
+        "exact": 104,
+        "skip_other": 37,
+        "skip_cancel": 60
+      },
+      "home": {
+        "exact": 236,
+        "skip_cancel": 63,
+        "skip_near": 130,
+        "miss": 51,
+        "skip_other": 44
+      },
+      "likes": {
+        "skip_other": 47,
+        "skip_near": 123,
+        "miss": 226,
+        "skip_cancel": 43,
+        "exact": 115
+      }
+    },
+    "part": 2,
+    "seed": 23317,
+    "latency": {
+      "learn": {
+        "n": 4400,
+        "p50_ms": 7.0466,
+        "p95_ms": 27.7464,
+        "max_ms": 947.4224
+      },
+      "recall": {
+        "n": 4400,
+        "p50_ms": 4.5662,
+        "p95_ms": 19.5098,
+        "max_ms": 1218.5691
+      },
+      "prefill": {
+        "n": 80,
+        "p50_ms": 6.7588,
+        "p95_ms": 14.644,
+        "max_ms": 98.7798
+      },
+      "ood": {
+        "n": 2974,
+        "p50_ms": 0.1535,
+        "p95_ms": 6.0992,
+        "max_ms": 816.5469
+      }
+    }
+  },
+  "mixed": {
+    "counts": {
+      "miss": 930,
+      "exact": 876,
+      "wrong": 15
+    },
+    "latency": {
+      "n": 1821,
+      "p50_ms": 5.5633,
+      "p95_ms": 17.0802,
+      "max_ms": 166.7015
+    },
+    "overwritten": 32,
+    "split": 2,
+    "size": 8,
+    "seed": 23325
+  }
+}
