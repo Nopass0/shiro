@@ -1,0 +1,512 @@
+{
+  "jar": "15d4f58c45cb3de743bc952369fe4c528a144a4b396f840cbd70f7631f1a2e81",
+  "renderer": "Headless GL 4.5 (Compatibility Profile) Mesa 25.0.7-2+deb13u1, llvmpipe (LLVM 19.1.7, 256 bits)",
+  "sources": {
+    "PackedSample.java": "b3c82e8855c50ecf15500172fcffc4f29b1582c4f06e712084bcb2ab4949eff8",
+    "PackedArea.java": "f3fcf063fa5ba13f24938019ca848b66e53337bd26267a3a106a66ebd1e68967",
+    "PulseReplay.java": "31357c56432d224177a71c340e339e0fff4dec52cda8932ad8f11477134b97ad"
+  },
+  "protocol": "Synthetic RGBA8 procedural noise, checker, stripes and moving rectangles. Owned EGL context with controlled GL state. Alternate order by cyclic rotation. glFinish before triplet. Measure drawing reduction, synchronous read and CPU copy without rendering, erasing, controller or game. First call and shader construction separate. Warm medians are not a production prediction.",
+  "warmup": 8,
+  "timed": 48,
+  "sizes": {
+    "512x288": {
+      "sample_side": 4,
+      "fused_compile_us": 192498.594,
+      "frames": 56,
+      "bytes_per_method": 1548288,
+      "methods": {
+        "pyramid": {
+          "cold_us": 6460.562,
+          "warm": {
+            "n": 48,
+            "mean_us": 4490.114,
+            "p50_p95_p99_max_us": [
+              3341.454,
+              8493.592,
+              10450.574,
+              10450.574
+            ],
+            "over_50ms": 0
+          }
+        },
+        "fused": {
+          "cold_us": 1743874.857,
+          "warm": {
+            "n": 48,
+            "mean_us": 3827.73,
+            "p50_p95_p99_max_us": [
+              2841.488,
+              8190.714,
+              10573.801,
+              10573.801
+            ],
+            "over_50ms": 0
+          },
+          "different_rgb_bytes": 0,
+          "max_abs_channel": 0,
+          "rmse": 0.0,
+          "different_frames": 0,
+          "different_decisions": 0,
+          "different_key_proposals": 0
+        },
+        "single": {
+          "cold_us": 78500.022,
+          "warm": {
+            "n": 48,
+            "mean_us": 1271.742,
+            "p50_p95_p99_max_us": [
+              486.394,
+              5737.801,
+              6455.214,
+              6455.214
+            ],
+            "over_50ms": 0
+          },
+          "different_rgb_bytes": 483500,
+          "max_abs_channel": 115,
+          "rmse": 18.367085,
+          "different_frames": 56,
+          "different_decisions": 55,
+          "different_key_proposals": 0
+        }
+      }
+    },
+    "854x480": {
+      "sample_side": 4,
+      "fused_compile_us": 124526.412,
+      "frames": 56,
+      "bytes_per_method": 1548288,
+      "methods": {
+        "pyramid": {
+          "cold_us": 6454.282,
+          "warm": {
+            "n": 48,
+            "mean_us": 14673.672,
+            "p50_p95_p99_max_us": [
+              10468.331,
+              39359.301,
+              55544.121,
+              55544.121
+            ],
+            "over_50ms": 1
+          }
+        },
+        "fused": {
+          "cold_us": 1577326.21,
+          "warm": {
+            "n": 48,
+            "mean_us": 21128.135,
+            "p50_p95_p99_max_us": [
+              9619.5,
+              74735.668,
+              138573.774,
+              138573.774
+            ],
+            "over_50ms": 6
+          },
+          "different_rgb_bytes": 0,
+          "max_abs_channel": 0,
+          "rmse": 0.0,
+          "different_frames": 0,
+          "different_decisions": 0,
+          "different_key_proposals": 0
+        },
+        "single": {
+          "cold_us": 81115.039,
+          "warm": {
+            "n": 48,
+            "mean_us": 4007.695,
+            "p50_p95_p99_max_us": [
+              604.643,
+              23409.591,
+              32718.236,
+              32718.236
+            ],
+            "over_50ms": 0
+          },
+          "different_rgb_bytes": 1053927,
+          "max_abs_channel": 161,
+          "rmse": 39.266172,
+          "different_frames": 56,
+          "different_decisions": 55,
+          "different_key_proposals": 8
+        }
+      }
+    },
+    "1280x720": {
+      "sample_side": 8,
+      "fused_compile_us": 122127.796,
+      "frames": 56,
+      "bytes_per_method": 1548288,
+      "methods": {
+        "pyramid": {
+          "cold_us": 27814.715,
+          "warm": {
+            "n": 48,
+            "mean_us": 30345.96,
+            "p50_p95_p99_max_us": [
+              15567.579,
+              115988.209,
+              179464.81,
+              179464.81
+            ],
+            "over_50ms": 6
+          }
+        },
+        "fused": {
+          "cold_us": 45963348.155,
+          "warm": {
+            "n": 48,
+            "mean_us": 29225.768,
+            "p50_p95_p99_max_us": [
+              12771.859,
+              112750.398,
+              225072.106,
+              225072.106
+            ],
+            "over_50ms": 6
+          },
+          "different_rgb_bytes": 0,
+          "max_abs_channel": 0,
+          "rmse": 0.0,
+          "different_frames": 0,
+          "different_decisions": 0,
+          "different_key_proposals": 0
+        },
+        "single": {
+          "cold_us": 102702.145,
+          "warm": {
+            "n": 48,
+            "mean_us": 926.571,
+            "p50_p95_p99_max_us": [
+              575.679,
+              4029.382,
+              4801.198,
+              4801.198
+            ],
+            "over_50ms": 0
+          },
+          "different_rgb_bytes": 882153,
+          "max_abs_channel": 148,
+          "rmse": 37.074727,
+          "different_frames": 56,
+          "different_decisions": 55,
+          "different_key_proposals": 33
+        }
+      }
+    },
+    "1366x768": {
+      "sample_side": 8,
+      "fused_compile_us": 57179.317,
+      "frames": 56,
+      "bytes_per_method": 1548288,
+      "methods": {
+        "pyramid": {
+          "cold_us": 13610.145,
+          "warm": {
+            "n": 48,
+            "mean_us": 21505.32,
+            "p50_p95_p99_max_us": [
+              17625.616,
+              52222.298,
+              54160.778,
+              54160.778
+            ],
+            "over_50ms": 3
+          }
+        },
+        "fused": {
+          "cold_us": 32136160.275,
+          "warm": {
+            "n": 48,
+            "mean_us": 26205.651,
+            "p50_p95_p99_max_us": [
+              18546.344,
+              52943.706,
+              171746.449,
+              171746.449
+            ],
+            "over_50ms": 3
+          },
+          "different_rgb_bytes": 0,
+          "max_abs_channel": 0,
+          "rmse": 0.0,
+          "different_frames": 0,
+          "different_decisions": 0,
+          "different_key_proposals": 0
+        },
+        "single": {
+          "cold_us": 298541.769,
+          "warm": {
+            "n": 48,
+            "mean_us": 1216.029,
+            "p50_p95_p99_max_us": [
+              614.748,
+              2018.897,
+              23615.997,
+              23615.997
+            ],
+            "over_50ms": 0
+          },
+          "different_rgb_bytes": 1322228,
+          "max_abs_channel": 153,
+          "rmse": 47.463965,
+          "different_frames": 56,
+          "different_decisions": 55,
+          "different_key_proposals": 33
+        }
+      }
+    },
+    "1600x900": {
+      "sample_side": 8,
+      "fused_compile_us": 78032.326,
+      "frames": 56,
+      "bytes_per_method": 1548288,
+      "methods": {
+        "pyramid": {
+          "cold_us": 14913.782,
+          "warm": {
+            "n": 48,
+            "mean_us": 63710.525,
+            "p50_p95_p99_max_us": [
+              44978.473,
+              176895.233,
+              508901.001,
+              508901.001
+            ],
+            "over_50ms": 23
+          }
+        },
+        "fused": {
+          "cold_us": 59153755.857,
+          "warm": {
+            "n": 48,
+            "mean_us": 45870.576,
+            "p50_p95_p99_max_us": [
+              33586.057,
+              110424.16,
+              227600.863,
+              227600.863
+            ],
+            "over_50ms": 17
+          },
+          "different_rgb_bytes": 0,
+          "max_abs_channel": 0,
+          "rmse": 0.0,
+          "different_frames": 0,
+          "different_decisions": 0,
+          "different_key_proposals": 0
+        },
+        "single": {
+          "cold_us": 118580.993,
+          "warm": {
+            "n": 48,
+            "mean_us": 2286.924,
+            "p50_p95_p99_max_us": [
+              1058.728,
+              6746.383,
+              19351.501,
+              19351.501
+            ],
+            "over_50ms": 0
+          },
+          "different_rgb_bytes": 1363970,
+          "max_abs_channel": 158,
+          "rmse": 43.997693,
+          "different_frames": 56,
+          "different_decisions": 55,
+          "different_key_proposals": 16
+        }
+      }
+    },
+    "1920x1080": {
+      "sample_side": 8,
+      "fused_compile_us": 52965.739,
+      "frames": 56,
+      "bytes_per_method": 1548288,
+      "methods": {
+        "pyramid": {
+          "cold_us": 87093.363,
+          "warm": {
+            "n": 48,
+            "mean_us": 38478.902,
+            "p50_p95_p99_max_us": [
+              18772.957,
+              109815.949,
+              301564.34,
+              301564.34
+            ],
+            "over_50ms": 11
+          }
+        },
+        "fused": {
+          "cold_us": 54369994.958,
+          "warm": {
+            "n": 48,
+            "mean_us": 34036.763,
+            "p50_p95_p99_max_us": [
+              25941.958,
+              125922.537,
+              138588.124,
+              138588.124
+            ],
+            "over_50ms": 8
+          },
+          "different_rgb_bytes": 0,
+          "max_abs_channel": 0,
+          "rmse": 0.0,
+          "different_frames": 0,
+          "different_decisions": 0,
+          "different_key_proposals": 0
+        },
+        "single": {
+          "cold_us": 397660.323,
+          "warm": {
+            "n": 48,
+            "mean_us": 1412.318,
+            "p50_p95_p99_max_us": [
+              616.931,
+              4006.539,
+              20392.048,
+              20392.048
+            ],
+            "over_50ms": 0
+          },
+          "different_rgb_bytes": 1395463,
+          "max_abs_channel": 190,
+          "rmse": 76.321006,
+          "different_frames": 56,
+          "different_decisions": 55,
+          "different_key_proposals": 15
+        }
+      }
+    },
+    "1920x1200": {
+      "sample_side": 8,
+      "fused_compile_us": 78648.707,
+      "frames": 56,
+      "bytes_per_method": 1548288,
+      "methods": {
+        "pyramid": {
+          "cold_us": 18604.432,
+          "warm": {
+            "n": 48,
+            "mean_us": 25452.86,
+            "p50_p95_p99_max_us": [
+              21084.259,
+              51341.626,
+              63500.616,
+              63500.616
+            ],
+            "over_50ms": 3
+          }
+        },
+        "fused": {
+          "cold_us": 34452703.279,
+          "warm": {
+            "n": 48,
+            "mean_us": 24639.567,
+            "p50_p95_p99_max_us": [
+              19353.095,
+              48499.806,
+              52282.125,
+              52282.125
+            ],
+            "over_50ms": 1
+          },
+          "different_rgb_bytes": 0,
+          "max_abs_channel": 0,
+          "rmse": 0.0,
+          "different_frames": 0,
+          "different_decisions": 0,
+          "different_key_proposals": 0
+        },
+        "single": {
+          "cold_us": 169798.267,
+          "warm": {
+            "n": 48,
+            "mean_us": 1397.112,
+            "p50_p95_p99_max_us": [
+              627.157,
+              3162.844,
+              20144.873,
+              20144.873
+            ],
+            "over_50ms": 0
+          },
+          "different_rgb_bytes": 1404632,
+          "max_abs_channel": 172,
+          "rmse": 53.902344,
+          "different_frames": 56,
+          "different_decisions": 55,
+          "different_key_proposals": 31
+        }
+      }
+    },
+    "2560x1440": {
+      "sample_side": 8,
+      "fused_compile_us": 38120.898,
+      "frames": 56,
+      "bytes_per_method": 1548288,
+      "methods": {
+        "pyramid": {
+          "cold_us": 12271.635,
+          "warm": {
+            "n": 48,
+            "mean_us": 61029.62,
+            "p50_p95_p99_max_us": [
+              35294.487,
+              194076.778,
+              567763.802,
+              567763.802
+            ],
+            "over_50ms": 15
+          }
+        },
+        "fused": {
+          "cold_us": 39974486.391,
+          "warm": {
+            "n": 48,
+            "mean_us": 44073.542,
+            "p50_p95_p99_max_us": [
+              22585.737,
+              191564.243,
+              238347.16,
+              238347.16
+            ],
+            "over_50ms": 12
+          },
+          "different_rgb_bytes": 0,
+          "max_abs_channel": 0,
+          "rmse": 0.0,
+          "different_frames": 0,
+          "different_decisions": 0,
+          "different_key_proposals": 0
+        },
+        "single": {
+          "cold_us": 252890.937,
+          "warm": {
+            "n": 48,
+            "mean_us": 2408.494,
+            "p50_p95_p99_max_us": [
+              967.142,
+              6621.381,
+              33735.752,
+              33735.752
+            ],
+            "over_50ms": 0
+          },
+          "different_rgb_bytes": 981093,
+          "max_abs_channel": 163,
+          "rmse": 36.572066,
+          "different_frames": 56,
+          "different_decisions": 55,
+          "different_key_proposals": 15
+        }
+      }
+    }
+  },
+  "identical": true,
+  "production_changes": false
+}
