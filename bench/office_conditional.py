@@ -13,14 +13,23 @@ from email.message import EmailMessage
 from email.parser import BytesParser
 from pathlib import Path
 
-from bench.office_conditional_audio import ID, OPTIONS, SEED
+from bench.office_conditional_audio import (
+    ID,
+    OPTIONS,
+    REPORT_OPTIONS,
+    REPORT_SEED,
+    SEED,
+)
 from bench.office_mail_verify import check, ru, sha
 from bench.office_request_stream import delivery
 from shira.deskwork.office import read_book, read_document, workbook
 
 TAG = b"shiro-conditional-01"
+REPORT_TAG = b"shiro-folder-word-01"
 GOAL = ["Восток.eml", "Сверь доход. При разнице покажи черновик"]
+REPORT_GOAL = ["Весна.eml", "Сверь расходы. При разнице покажи отчёт"]
 FOLDERS = ("Первый", "Второй")
+REPORT_FOLDERS = ("Март", "Апрель")
 PRIVATE = "ZZ-HIDDEN-421"
 HEADER = ["Филиал", "Доход, ₽", "Расход, ₽", "Возвраты, ₽"]
 BODY = [
@@ -28,18 +37,29 @@ BODY = [
     ["Озеро", Decimal("110.37"), 115, -32],
     ["Мост", Decimal("-24.60"), 115, -5],
 ]
+REPORT_ROWS = [
+    ["Филиал", "Заказы, шт", "Доход, ₽", "Расходы, ₽"],
+    ["Юг", 15, 9580, Decimal("7122.40")],
+    ["Север", 17, 6900, Decimal("2500.55")],
+    ["Запад", 12, 2013, Decimal("770.95")],
+    ["Возврат", -1, -312, Decimal("-70.05")],
+]
 
 
-def recording():
-    ref = json.loads(Path("reports/office-conditional-cl15.json").read_bytes())
-    name = "review-04.wav"
+def recording(*, report=False):
+    stem, name, text, seed, goal = (
+        ("report", "statement-06.wav", REPORT_OPTIONS[5], REPORT_SEED + 5, REPORT_GOAL)
+        if report
+        else ("conditional", "review-04.wav", OPTIONS[3], SEED + 3, GOAL)
+    )
+    ref = json.loads(Path(f"reports/office-{stem}-cl15.json").read_bytes())
     path = Path("bench/fixtures/office") / name
     check(
         ref["identity"] == ID
-        and ref["text"] == OPTIONS[3]
-        and ref["seed"] == SEED + 3
+        and ref["text"] == text
+        and ref["seed"] == seed
         and ref["wav"] == name
-        and ref["expected"] == GOAL
+        and ref["expected"] == goal
         and not path.is_symlink()
         and 44 < path.stat().st_size <= 140000,
         "Недопустимый пример",
@@ -72,15 +92,18 @@ def recording():
     return ref
 
 
-def original(index):
+def original(index, *, report=False):
+    if report:
+        prior = Decimal("10350.00" if index == 0 else "10323.85")
+        return [*[row.copy() for row in REPORT_ROWS], ["Итого", 43, 18180, prior]]
     before = Decimal("950.00" if index == 0 else "945.00")
     # Итог возвращённых средств намеренно тоже неверный. Он не выбран
     # и не должен дать ложный сигнал о необходимости письма.
     return [HEADER.copy(), *[row.copy() for row in BODY], ["Итого", before, 345, -60]]
 
 
-def examples(i):
-    data = workbook({"Первый лист": original(i)})
+def examples(i, *, report=False):
+    data = workbook({"Первый лист": original(i, report=report)})
     message = EmailMessage(policy=policy.SMTP)
     message["Subject"] = PRIVATE
     message.set_content(
@@ -93,6 +116,14 @@ def examples(i):
         filename=PRIVATE + ".xlsx",
     )
     message.set_boundary("shiro-condition-01")
+    if report:
+        return {
+            "Весна.eml": message.as_bytes(),
+            "Весна.xlsx": workbook(
+                {"Месяц": [["Регион", "Расходы"], ["Юг", 8300], ["Итого", 8000]]}
+            ),
+            "Весна новая.eml": b"Test. Not an input.",
+        }
     return {
         "Восток.eml": message.as_bytes(),
         "Восток.xlsx": workbook(
@@ -102,37 +133,40 @@ def examples(i):
     }
 
 
-def prepare(root):
-    recording()
+def prepare(root, *, report=False):
+    recording(report=report)
     root.mkdir(parents=True, exist_ok=False)
-    for i, title in enumerate(FOLDERS):
+    for i, title in enumerate(REPORT_FOLDERS if report else FOLDERS):
         path = root / title
         path.mkdir()
-        for name, raw in examples(i).items():
+        for name, raw in examples(i, report=report).items():
             with (path / name).open("xb") as f:
                 f.write(raw)
-    (root / "fixture").write_bytes(TAG)
+    (root / "fixture").write_bytes(REPORT_TAG if report else TAG)
 
 
-def contents(root, i, *, statement=False):
-    source = original(i)
-    before = source[-1][1]
-    computed = sum(row[1] for row in source[1:-1])
+def contents(root, i, *, statement=False, report=False):
+    source = original(i, report=report)
+    selected, excluded = (3, 2) if report else (1, 3)
+    label = source[0][selected]
+    before = source[-1][selected]
+    computed = sum(row[selected] for row in source[1:-1])
     delta = computed - before
     needed = delta != 0
-    source[-1][1] = computed
+    source[-1][selected] = computed
     expected = [
-        HEADER[1],
+        label,
         "Расхождение" if needed else "Совпало",
         before,
         computed,
         delta,
-        len(BODY),
+        len(source) - 2,
         0,
         None,
     ]
-    path = root / FOLDERS[i]
-    originals = examples(i)
+    path = root / (REPORT_FOLDERS if report else FOLDERS)[i]
+    originals = examples(i, report=report)
+    check(not path.is_symlink(), "Подмена папки")
     for name, raw in originals.items():
         item = path / name
         check(
@@ -147,8 +181,10 @@ def contents(root, i, *, statement=False):
         and {p.name for p in path.iterdir()} == set(originals) | {out.name},
         "Неожиданный путь",
     )
-    expected_files = {"Сверка.xlsx"} | ({"Черновик сверки 01.eml"} if needed else set())
-    if needed and statement:
+    expected_files = {"Сверка.xlsx"}
+    if needed and not report:
+        expected_files.add("Черновик сверки 01.eml")
+    if needed and (statement or report):
         expected_files.add("Отчёт по сверке.docx")
     check(
         {p.name for p in out.iterdir()} == expected_files
@@ -169,15 +205,17 @@ def contents(root, i, *, statement=False):
         "former": ru(before),
         "computed": ru(computed),
         "delta": ru(delta),
-        "eml_sha256": sha(originals["Восток.eml"]),
+        "eml_sha256": sha(originals[(REPORT_GOAL if report else GOAL)[0]]),
         "saved_sha256": sha(saved),
         "saved_files": sorted(expected_files),
         "source_unchanged": True,
-        "ignored_other_difference": ru(sum(row[3] for row in BODY) - source[-1][3]),
+        "ignored_other_difference": ru(
+            sum(row[excluded] for row in source[1:-1]) - source[-1][excluded]
+        ),
     }
     if not needed:
         return summary
-    if statement:
+    if statement or report:
         doc = (out / "Отчёт по сверке.docx").read_bytes()
         check(len(doc) <= 64 << 10, "Слишком большой отчёт")
         paragraphs, tables = read_document(doc)
@@ -189,24 +227,23 @@ def contents(root, i, *, statement=False):
             == [
                 [
                     ["Показатель", "Было", "По строкам", "Разница"],
-                    [HEADER[1], ru(before), ru(computed), ru(delta)],
+                    [label, ru(before), ru(computed), ru(delta)],
                 ]
             ]
             and not any(
                 token in " ".join(paragraphs)
                 for token in (
                     PRIVATE,
-                    "Восток",
-                    "Сосна",
-                    "Озеро",
-                    "Мост",
-                    "Расход",
-                    "Возвраты",
+                    "Весна" if report else "Восток",
+                    *(row[0] for row in source[1:-1]),
+                    *(name.split(",")[0] for name in source[0] if name != label),
                 )
             ),
             "Неверный состав отчёта",
         )
         summary["docx_sha256"] = sha(doc)
+    if report:
+        return summary
     wire = (out / "Черновик сверки 01.eml").read_bytes()
     mail = BytesParser(policy=policy.default).parsebytes(wire)
     check(
@@ -236,9 +273,13 @@ def contents(root, i, *, statement=False):
     return summary | {"draft_sha256": sha(wire), "recipients": 0}
 
 
-def inspect(root, *, statement=False):
-    ref = recording()
-    check((root / "fixture").read_bytes() == TAG, "Другая папка")
+def inspect(root, *, statement=False, report=False):
+    check(not (statement and report), "Выбери один сценарий")
+    ref = recording(report=report)
+    check(
+        (root / "fixture").read_bytes() == (REPORT_TAG if report else TAG),
+        "Другая папка",
+    )
     route = json.loads((root / "route.json").read_bytes())
     events = route["events"]
     check(
@@ -300,8 +341,8 @@ def inspect(root, *, statement=False):
 
     cases = []
     last_id = 0
-    for i, title in enumerate(FOLDERS):
-        product = contents(root, i, statement=statement)
+    for i, title in enumerate(REPORT_FOLDERS if report else FOLDERS):
+        product = contents(root, i, statement=statement, report=report)
         differs = product["delta"] != "0,00"
         check(next_event("drop") == {"fixture": title}, "Другая подборка")
         frame("listing")
@@ -312,7 +353,7 @@ def inspect(root, *, statement=False):
         packet = json.loads((root / f"voice-{i}.json").read_bytes())
         case = delivery(packet, ref)
         check(
-            packet["proposal"] == GOAL
+            packet["proposal"] == (REPORT_GOAL if report else GOAL)
             and packet["goal_matches"]
             and packet["worker_reused"] == (i > 0)
             and case["voiced_segments"] == 1
@@ -338,22 +379,39 @@ def inspect(root, *, statement=False):
             == {
                 "index": i,
                 "reads": reads,
-                "show": differs,
+                "word" if report else "show": differs,
                 "delta": product["delta"],
                 "written": False,
             },
             "Условие или запись не совпали",
         )
         click("Сохранить новый XLSX")
-        frame("saved")
+        frame("word" if report and differs else "saved")
+        saved = {"index": i, "eml": False}
+        saved.update({"word": differs, "docx": False} if report else {"shown": differs})
         check(
-            next_event("saved") == {"index": i, "shown": differs, "eml": False},
+            next_event("saved") == saved,
             "Лишнее письмо до согласия",
         )
         if differs:
             if statement:
                 click("Проверить отчёт Word")
                 frame("word")
+            if report:
+                check(
+                    next_event("interference") == {"added": True},
+                    "Пропущено изменение папки",
+                )
+                click("Сохранить отчёт DOCX")
+                requested = previous
+                frame("blocked")
+                product["refuse_ms"] = previous - requested
+                check(
+                    next_event("interference") == {"added": False},
+                    "Нет исправления перед повтором",
+                )
+                frame("confirm")
+            if statement or report:
                 click("Сохранить отчёт DOCX")
                 frame("docx")
                 click("Открыть в браузере")
@@ -363,6 +421,11 @@ def inspect(root, *, statement=False):
                 image = root / "browser.png"
                 check(
                     opened["offline"] is True
+                    and (
+                        not report
+                        or opened["visible"] is True
+                        and not opened["version"].startswith("Headless")
+                    )
                     and opened["file"] == image.name
                     and re.fullmatch(
                         r"(?:Edg|Chrome|HeadlessChrome)/[0-9.]+", opened["version"]
@@ -384,8 +447,9 @@ def inspect(root, *, statement=False):
                 }
                 click("К письму и книге")
                 frame("back")
-            click("Сохранить черновик EML")
-            frame("draft")
+            if not report:
+                click("Сохранить черновик EML")
+                frame("draft")
             if statement:
                 for label, stage in (
                     ("Отменить сохранение", "archived"),
@@ -395,8 +459,11 @@ def inspect(root, *, statement=False):
                     frame("ask")
                     click("Подтвердить перенос")
                     frame(stage)
+        complete = {"index": i, "draft": differs and not report}
+        if report:
+            complete["docx"] = differs
         check(
-            next_event("complete") == {"index": i, "draft": differs},
+            next_event("complete") == complete,
             "Расхождение с решением на диске",
         )
         cases.append(
@@ -430,12 +497,14 @@ if __name__ == "__main__":
     arg = argparse.ArgumentParser(description=__doc__)
     arg.add_argument("root", type=Path)
     arg.add_argument("--prepare", action="store_true")
-    arg.add_argument("--statement", action="store_true")
+    role = arg.add_mutually_exclusive_group()
+    role.add_argument("--statement", action="store_true")
+    role.add_argument("--report", action="store_true")
     a = arg.parse_args()
     if a.prepare:
-        prepare(a.root)
+        prepare(a.root, report=a.report)
     else:
-        data = inspect(a.root, statement=a.statement)
+        data = inspect(a.root, statement=a.statement, report=a.report)
         with (a.root / "verified.json").open("x", encoding="utf8") as f:
             print(json.dumps(data, ensure_ascii=False, indent=2), file=f)
         print(

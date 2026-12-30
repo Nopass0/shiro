@@ -154,6 +154,8 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw 'Cannot create synthetic conditional data' }
           & .\.venv\Scripts\python.exe -B -m bench.office_conditional staging/office-statement --prepare
           if ($LASTEXITCODE -ne 0) { throw 'Cannot create separate Word and Edge fixtures' }
+          & .\.venv\Scripts\python.exe -B -m bench.office_conditional staging/office-report --report --prepare
+          if ($LASTEXITCODE -ne 0) { throw 'Cannot create independent spoken report fixtures' }
           & .\.venv\Scripts\python.exe -B -m scripts.get_audio
       - name: Check the folder input boundary, privacy and cancellation
         run: |
@@ -191,6 +193,23 @@ jobs:
           cargo test --quiet --locked --bin shiro office_statement_runtime -- --ignored --test-threads=1 --nocapture
           if ($LASTEXITCODE -ne 0) { throw 'Report, offline viewing or restore failed' }
           & .\.venv\Scripts\python.exe -B -m bench.office_conditional staging/office-statement --statement
+      - name: Speak a different report request, block a stale folder and check a visible offline Edge window
+        env:
+          SHIRO_OFFICE_REPORT: '1'
+          SHIRO_OFFICE_VOICE: '1'
+          SHIRO_LAB_PLAYBACK: '1'
+        run: |
+          cargo test --quiet --locked --bin shiro office_report_runtime -- --ignored --test-threads=1 --nocapture
+          if ($LASTEXITCODE -ne 0) { throw 'Report, stale folder handling or visible Edge failed' }
+          & .\.venv\Scripts\python.exe -B -m bench.office_conditional staging/office-report --report
+      - name: Keep both outcomes and the isolated visible browser page
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: office-report
+          path: staging/office-report/**
+          if-no-files-found: error
+          retention-days: 3
       - name: Keep the two synthetic branches and isolated browser frame
         if: always()
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f

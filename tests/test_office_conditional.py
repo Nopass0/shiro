@@ -73,3 +73,59 @@ def test_condition_rejects_changed_source_extra_file_and_wrong_cell(tmp_path):
     (folder.parent / "Восток.eml").write_bytes(b"replace")
     with pytest.raises(ValueError, match="Исходник изменён"):
         contents(base, 1)
+
+
+def test_report_sample_and_end_states(tmp_path):
+    from bench.office_conditional import REPORT_FOLDERS, REPORT_GOAL
+    from integrations.office.statement import compose
+
+    ref = recording(report=True)
+    assert ref["wav"] == "statement-06.wav"
+    assert ref["expected"] == REPORT_GOAL
+    assert ref["seconds"] == pytest.approx(4.021375)
+    assert 6 in set(ref["verbatim_cl15"]) & set(ref["verbatim_q7"])
+    assert len(ref["all_outputs"]) == ref["population"] == 12
+    root = tmp_path / "word"
+    prepare(root, report=True)
+    for i, case in enumerate(REPORT_FOLDERS):
+        folder = root / case
+        output = folder / "Сверка Shiro 01"
+        output.mkdir()
+        raw = (folder / "Весна.eml").read_bytes()
+        packet = {
+            "kind": "eml",
+            "sheet": 0,
+            "data": b64encode(raw).decode("ascii"),
+            "encoding": "auto",
+            "selected": [3],
+            "audit": True,
+            "differences": True,
+        }
+        result = inspect(packet)
+        assert result["audit_columns"] == ([3] if i == 0 else [])
+        assert inspect(packet | {"selected": [2]})["audit_columns"] == [2]
+        saved = output / "Сверка.xlsx"
+        saved.write_bytes(b64decode(result["output"]))
+        doc = output / "Отчёт по сверке.docx"
+        reviewed = {
+            "book": result["output"],
+            "audit": result["audit"],
+            "count": 4,
+            "different": True,
+        }
+        if i == 0:
+            report = compose(reviewed)
+            assert report["rows"] == [
+                ["Расходы, ₽", "10 350,00", "10 323,85", "−26,15"]
+            ]
+            doc.write_bytes(b64decode(report["body"]))
+        else:
+            with pytest.raises(ValueError):
+                compose(reviewed)
+        proof = contents(root, i, report=True)
+        assert proof["delta"] == ("−26,15" if i == 0 else "0,00")
+        assert proof["ignored_other_difference"] == "1,00"
+        assert proof["source_unchanged"] and ("docx_sha256" in proof) == (i == 0)
+        (output / "Черновик сверки 01.eml").write_bytes(b"unexpected mail")
+        with pytest.raises(ValueError, match="Неверная ветка"):
+            contents(root, i, report=True)
