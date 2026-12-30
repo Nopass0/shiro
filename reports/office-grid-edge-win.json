@@ -1,0 +1,493 @@
+{
+  "run": 52741515847,
+  "job": 163235650973,
+  "commit": "158e21ea68e13f7cc724cc32c786caf4fa54fd45",
+  "artifact": 18237827240,
+  "archive_sha256": "faed78af7bbb2a366c9a9a1ef918b95f9d7dfc6c041648e33ff43eda2633dedf",
+  "status": "success",
+  "os": "Windows Server 2025",
+  "verification": {
+    "seed": 9016703,
+    "browser": {
+      "browser": [
+        "Edg/159.0.4402.55"
+      ],
+      "series": 24,
+      "outcomes": {
+        "complete": 9,
+        "blocked": 15
+      },
+      "observed": {
+        "open": 26,
+        "back": 9,
+        "export": 9
+      },
+      "stops": {
+        "persistent": 3,
+        "key_twice": 1,
+        "unknown_card": 2,
+        "layout": 1,
+        "key": 1,
+        "unsafe_button": 2,
+        "cancel": 1,
+        "number": 1,
+        "label": 1,
+        "changed_sheet": 1,
+        "wrong_heading": 1
+      },
+      "frames_replayed": 59,
+      "sha256": "b64491108f96b52a18dbdae933a8c123b41f0b3e9d06927d78952977a3081117",
+      "elapsed_ms": [
+        2587.528,
+        3431.968
+      ],
+      "vision_ms": [
+        86.267,
+        101.554
+      ],
+      "capture_ms": [
+        45.4,
+        87.661
+      ]
+    },
+    "files": {
+      "source": "db3989be08a9443658a3ffe5ad1b526492049be04fc32b92e30bb2064072b712",
+      "book": "3959320ba9ee09b7f61537e88d4e02f75fab5f0deec9b07b0b792bfa722c7978",
+      "letter": "2532a3fe19b764763321ded648219c9ef55bec93480b619363aea436f98f2521",
+      "summary": "805bdf7ec82d3ebc0fbb222bf64b7f45c54acf64895c43d856ab651f10b2a1e3",
+      "recipients": 0
+    },
+    "screen": {
+      "duplicate.png": null,
+      "changed.png": 75051,
+      "window.png": 75050
+    },
+    "session": {
+      "screen": "Win32 WM_PRINTCLIENT",
+      "address": {
+        "wav": "grid-08.wav",
+        "sha256": "a62ea355976d63b7e7f536755ff4c971d578517e1ce69667bb1e808f21e48ea6",
+        "text": "номер ноль ноль три два девять один столбец итого",
+        "voiced_segments": 1,
+        "partials": 11,
+        "pcm_duration_ms": 3893,
+        "startup_ms": 3200,
+        "sent_ms": 5280,
+        "skew_p95_ms": 0,
+        "skew_max_ms": 0,
+        "events_sound": 11,
+        "last_heard_ms": 4511,
+        "plan_ms": 4512,
+        "after_last_heard_ms": 1,
+        "after_pcm_ms": 363
+      },
+      "ms": 27989,
+      "frames": 26,
+      "driver_clicks": 16,
+      "sha256": "b46361f5befb0972815f57991f155371bca2e21f7b19ec329ea852a3cc9e5cc8",
+      "win32": true,
+      "sent": false
+    },
+    "voice": [
+      {
+        "stage": "book",
+        "first_packet_ms": 77.34,
+        "first_callback_ms": 82.79,
+        "samples": 23552,
+        "callback_late_max_ms": 1.56,
+        "extra_ms_upper": 8.67,
+        "empty_callbacks": 0,
+        "hash": "1df3a26da6ceb969930fecb488850a648cbdd2e89def62dab2968352bfeda7a5"
+      },
+      {
+        "stage": "duplicate",
+        "first_packet_ms": 70.12,
+        "first_callback_ms": 73.46,
+        "samples": 44288,
+        "callback_late_max_ms": 1.45,
+        "extra_ms_upper": 4.67,
+        "empty_callbacks": 0,
+        "hash": "d4a0475ecee9e112221997b5a3e2c5f0ea5430e56a0b9168f08ed668b8825c6c"
+      },
+      {
+        "stage": "difference",
+        "first_packet_ms": 50.89,
+        "first_callback_ms": 51.37,
+        "samples": 23296,
+        "callback_late_max_ms": 0.74,
+        "extra_ms_upper": 9.33,
+        "empty_callbacks": 0,
+        "hash": "097b0dacc513e73c9f770719b53f01d7a89d91833a2c13f8d97030cddec2a614"
+      },
+      {
+        "stage": "matched",
+        "first_packet_ms": 60.5,
+        "first_callback_ms": 65.97,
+        "samples": 26624,
+        "callback_late_max_ms": 0.78,
+        "extra_ms_upper": 0.67,
+        "empty_callbacks": 0,
+        "hash": "ba196428fe125f819758ddf5e35a404a4bbf90e8fb29f157ba4dba5bfeea12b8"
+      },
+      {
+        "stage": "saved",
+        "first_packet_ms": 54.54,
+        "first_callback_ms": 55.25,
+        "samples": 31488,
+        "callback_late_max_ms": 0.78,
+        "extra_ms_upper": 8.0,
+        "empty_callbacks": 0,
+        "hash": "d16f3a689939c5fb0466187317286394ab21487c41757d71d1a959a519250ebc"
+      }
+    ]
+  },
+  "example": {
+    "duration_ms": 3443.543,
+    "steps": [
+      {
+        "click_ms": 2107.951,
+        "vision_ms": 115.543,
+        "action": "open",
+        "reason": "row_and_column",
+        "point": [
+          153,
+          307
+        ],
+        "cents": 75050,
+        "unit": "₽"
+      },
+      {
+        "click_ms": 2389.938,
+        "vision_ms": 92.834,
+        "action": "back",
+        "reason": "mismatch",
+        "point": [
+          171,
+          458
+        ],
+        "cents": 75051,
+        "unit": "₽"
+      },
+      {
+        "click_ms": 2656.995,
+        "vision_ms": 88.173,
+        "action": "open",
+        "reason": "row_and_column",
+        "point": [
+          589,
+          475
+        ],
+        "cents": 75050,
+        "unit": "₽"
+      },
+      {
+        "click_ms": 2918.421,
+        "vision_ms": 90.554,
+        "action": "export",
+        "reason": "equal",
+        "point": [
+          596,
+          458
+        ],
+        "cents": 75050,
+        "unit": "₽"
+      }
+    ]
+  },
+  "start_retries": 0,
+  "screen": {
+    "seed": 5148173,
+    "count": 144,
+    "fresh": true,
+    "photo": false,
+    "os": "Windows",
+    "models": {
+      "receipt_words.onnx": "a16d0a421ab0580e07125c736f5151c443aebb6c1eb9704def6ed0829086f7a6",
+      "window_caption.onnx": "8a68138dd75c537be6d65a016659e6d198c25b0e674bf94b56b28552fc8ab4f3",
+      "window_table.onnx": "052b249a5e437c92342d868149fa6eb997cdb008281c6f128f7b25a05131128b",
+      "window_numbers.onnx": "12809ec57be342a0ab8d940dac2602701161d678a468972d4e8bb4e00ac0dc44",
+      "window_panel.npz": "02d77a596083607c9d87963b4496e3ec751d42eaebefc247254475517aa70f18",
+      "panel.onnx": "4a445c386f8a597c7bb4ca766156f83b72d054ab1d78ec6c4c9e047bcea7ab87",
+      "grid": "77f8fa55ce76e1ca04eb94622c9f08f344a7b1e089e69aa0ab624218a0b8d656"
+    },
+    "population": {
+      "required": 66,
+      "negative": 78
+    },
+    "results": {
+      "shipping": {
+        "correct": 54
+      },
+      "center": {
+        "correct": 54,
+        "wrong_cell": 3,
+        "moved_on_missing": 18
+      },
+      "ranked": {
+        "correct": 47,
+        "moved_on_missing": 6
+      },
+      "center+guard": {
+        "correct": 51
+      },
+      "ranked+guard": {
+        "correct": 45
+      },
+      "learned": {
+        "correct": 43,
+        "moved_on_missing": 9
+      },
+      "learned+guard": {
+        "correct": 40
+      },
+      "aligned+guard": {
+        "correct": 54
+      },
+      "projected+guard": {
+        "correct": 54
+      }
+    },
+    "by_mode": {
+      "regular": {
+        "correct": 5,
+        "refused": 1
+      },
+      "reversed": {
+        "correct": 5,
+        "refused": 1
+      },
+      "zero_first": {
+        "correct": 5,
+        "refused": 1
+      },
+      "similar": {
+        "correct": 6
+      },
+      "other_missing": {
+        "correct": 5,
+        "refused": 1
+      },
+      "near_extra": {
+        "correct": 4,
+        "refused": 2
+      },
+      "shadow": {
+        "correct": 5,
+        "refused": 1
+      },
+      "short": {
+        "correct": 5,
+        "refused": 1
+      },
+      "broad": {
+        "correct": 6
+      },
+      "offset": {
+        "correct": 4,
+        "refused": 2
+      },
+      "misleading": {
+        "correct": 4,
+        "refused": 2
+      },
+      "key_absent": {
+        "refused": 6
+      },
+      "key_twice": {
+        "refused": 6
+      },
+      "key_prefix": {
+        "refused": 6
+      },
+      "label_twice": {
+        "refused": 6
+      },
+      "label_suffix": {
+        "refused": 6
+      },
+      "missing": {
+        "refused": 6
+      },
+      "malformed": {
+        "refused": 6
+      },
+      "subtotal": {
+        "refused": 6
+      },
+      "split": {
+        "refused": 6
+      },
+      "different_table": {
+        "refused": 6
+      },
+      "code_suffix": {
+        "refused": 6
+      },
+      "split_money": {
+        "refused": 6
+      },
+      "foreign": {
+        "refused": 6
+      }
+    },
+    "misses": {
+      "number": 2,
+      "layout": 3,
+      "key": 6,
+      "label": 1
+    },
+    "time_ms": [
+      59.807,
+      103.447,
+      115.141
+    ]
+  },
+  "simulated_photo": {
+    "seed": 6017413,
+    "count": 96,
+    "fresh": true,
+    "photo": true,
+    "os": "Windows",
+    "models": {
+      "receipt_words.onnx": "a16d0a421ab0580e07125c736f5151c443aebb6c1eb9704def6ed0829086f7a6",
+      "window_caption.onnx": "8a68138dd75c537be6d65a016659e6d198c25b0e674bf94b56b28552fc8ab4f3",
+      "window_table.onnx": "052b249a5e437c92342d868149fa6eb997cdb008281c6f128f7b25a05131128b",
+      "window_numbers.onnx": "12809ec57be342a0ab8d940dac2602701161d678a468972d4e8bb4e00ac0dc44",
+      "window_panel.npz": "02d77a596083607c9d87963b4496e3ec751d42eaebefc247254475517aa70f18",
+      "panel.onnx": "4a445c386f8a597c7bb4ca766156f83b72d054ab1d78ec6c4c9e047bcea7ab87",
+      "grid": "77f8fa55ce76e1ca04eb94622c9f08f344a7b1e089e69aa0ab624218a0b8d656"
+    },
+    "population": {
+      "required": 44,
+      "negative": 52
+    },
+    "results": {
+      "shipping": {
+        "correct": 23
+      },
+      "center": {
+        "correct": 28,
+        "moved_on_missing": 8,
+        "wrong_cell": 1
+      },
+      "ranked": {
+        "correct": 21,
+        "moved_on_missing": 1
+      },
+      "center+guard": {
+        "correct": 24
+      },
+      "ranked+guard": {
+        "correct": 19
+      },
+      "learned": {
+        "correct": 21,
+        "moved_on_missing": 3
+      },
+      "learned+guard": {
+        "correct": 18
+      },
+      "aligned+guard": {
+        "correct": 23
+      },
+      "projected+guard": {
+        "correct": 23
+      }
+    },
+    "by_mode": {
+      "regular": {
+        "correct": 1,
+        "refused": 3
+      },
+      "reversed": {
+        "refused": 2,
+        "correct": 2
+      },
+      "zero_first": {
+        "refused": 2,
+        "correct": 2
+      },
+      "similar": {
+        "correct": 4
+      },
+      "other_missing": {
+        "correct": 2,
+        "refused": 2
+      },
+      "near_extra": {
+        "correct": 1,
+        "refused": 3
+      },
+      "shadow": {
+        "correct": 3,
+        "refused": 1
+      },
+      "short": {
+        "correct": 3,
+        "refused": 1
+      },
+      "broad": {
+        "correct": 2,
+        "refused": 2
+      },
+      "offset": {
+        "refused": 4
+      },
+      "misleading": {
+        "correct": 3,
+        "refused": 1
+      },
+      "key_absent": {
+        "refused": 4
+      },
+      "key_twice": {
+        "refused": 4
+      },
+      "key_prefix": {
+        "refused": 4
+      },
+      "label_twice": {
+        "refused": 4
+      },
+      "label_suffix": {
+        "refused": 4
+      },
+      "missing": {
+        "refused": 4
+      },
+      "malformed": {
+        "refused": 4
+      },
+      "subtotal": {
+        "refused": 4
+      },
+      "split": {
+        "refused": 4
+      },
+      "different_table": {
+        "refused": 4
+      },
+      "code_suffix": {
+        "refused": 4
+      },
+      "split_money": {
+        "refused": 4
+      },
+      "foreign": {
+        "refused": 4
+      }
+    },
+    "misses": {
+      "key": 8,
+      "absent": 2,
+      "layout": 6,
+      "number": 4,
+      "geometry": 1
+    },
+    "time_ms": [
+      128.313,
+      164.159,
+      207.753
+    ]
+  }
+}
