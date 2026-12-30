@@ -353,6 +353,352 @@
       "job": 163038047947,
       "commit": "bc8c94d",
       "artifact": 18212715897
+    },
+    "linux2": {
+      "commit": "ce99945",
+      "client": {
+        "viewport": [
+          892,
+          832
+        ],
+        "transport": "egui CPU",
+        "elapsed_ms": 20107,
+        "frames": 16,
+        "field_captures": 2,
+        "browser": "Chrome/156.0.8078.79",
+        "proof": {
+          "different": 0,
+          "matched": 6,
+          "takes": 1,
+          "unclear": 0
+        },
+        "confirmations_and_fields": 13,
+        "action_to_recorded_frame_ms": {
+          "cancel": 240,
+          "check": 6465,
+          "block": 504
+        },
+        "before": [
+          [
+            "Доход, ₽",
+            "750,00",
+            "750,50",
+            "0,50"
+          ],
+          [
+            "Возврат, ₽",
+            "901,00",
+            "900,00",
+            "−1,00"
+          ]
+        ],
+        "changed": [
+          [
+            "Доход, ₽",
+            "750,00",
+            "750,51",
+            "0,51"
+          ],
+          [
+            "Возврат, ₽",
+            "901,00",
+            "900,00",
+            "−1,00"
+          ]
+        ],
+        "original_untouched": true,
+        "replacement_kept": true,
+        "draft_count": 0,
+        "approved": true
+      },
+      "screen": {
+        "seed": 70331829,
+        "layouts": 6,
+        "screenshots": 10,
+        "initial_reader_median_ms": 780.04,
+        "repeat_with_init_median_ms": 798.02,
+        "initial": {
+          "read": 289,
+          "unclear": 5,
+          "wrong": 0,
+          "changed_noticed": 6,
+          "layouts_complete": 2,
+          "cells": 294
+        },
+        "final": {
+          "read": 293,
+          "unclear": 1,
+          "wrong": 0,
+          "changed_noticed": 6,
+          "layouts_complete": 5,
+          "cells": 294
+        },
+        "by_view": [
+          {
+            "css_px": 1024,
+            "device_scale_percent": 100,
+            "cells": 36,
+            "read_first": 35,
+            "read_final": 36,
+            "change": "noticed"
+          },
+          {
+            "css_px": 750,
+            "device_scale_percent": 100,
+            "cells": 30,
+            "read_first": 29,
+            "read_final": 30,
+            "change": "noticed"
+          },
+          {
+            "css_px": 892,
+            "device_scale_percent": 125,
+            "cells": 39,
+            "read_first": 39,
+            "read_final": 39,
+            "change": "noticed"
+          },
+          {
+            "css_px": 892,
+            "device_scale_percent": 150,
+            "cells": 36,
+            "read_first": 35,
+            "read_final": 35,
+            "change": "noticed"
+          },
+          {
+            "css_px": 820,
+            "device_scale_percent": 200,
+            "cells": 36,
+            "read_first": 36,
+            "read_final": 36,
+            "change": "noticed"
+          },
+          {
+            "css_px": 1024,
+            "device_scale_percent": 100,
+            "cells": 117,
+            "read_first": 115,
+            "read_final": 117,
+            "change": "noticed"
+          }
+        ]
+      },
+      "errors": [
+        {
+          "scale": 100,
+          "image_sha256": "ca0c75613c822577e1ad31f79bd3164b06d5c5d47e0fbaf4ebbae2e9b1bcdf6e",
+          "damaged": 40,
+          "accepted_rows": [],
+          "controls": 80,
+          "wrong_controls": [],
+          "unclear_controls": 3
+        },
+        {
+          "scale": 125,
+          "image_sha256": "308f97d40af2c0b56eded8fc11ca71e03827234ce615ff82dbed2e19b8659e82",
+          "damaged": 40,
+          "accepted_rows": [],
+          "controls": 80,
+          "wrong_controls": [],
+          "unclear_controls": 0
+        },
+        {
+          "scale": 150,
+          "image_sha256": "bdd7632a7d15ef6ccad90a4977eddb96be5b410cbae40c5eadd0acbfc7e9da76",
+          "damaged": 40,
+          "accepted_rows": [],
+          "controls": 80,
+          "wrong_controls": [],
+          "unclear_controls": 4
+        }
+      ]
+    },
+    "win3": {
+      "commit": "ce99945",
+      "client": {
+        "viewport": [
+          892,
+          832
+        ],
+        "transport": "Win32 WM_PRINTCLIENT",
+        "elapsed_ms": 10610,
+        "frames": 16,
+        "field_captures": 2,
+        "browser": "Edg/159.0.4402.55",
+        "proof": {
+          "different": 0,
+          "matched": 6,
+          "takes": 1,
+          "unclear": 0
+        },
+        "confirmations_and_fields": 13,
+        "action_to_recorded_frame_ms": {
+          "cancel": 353,
+          "check": 3074,
+          "block": 181
+        },
+        "before": [
+          [
+            "Доход, ₽",
+            "750,00",
+            "750,50",
+            "0,50"
+          ],
+          [
+            "Возврат, ₽",
+            "901,00",
+            "900,00",
+            "−1,00"
+          ]
+        ],
+        "changed": [
+          [
+            "Доход, ₽",
+            "750,00",
+            "750,51",
+            "0,51"
+          ],
+          [
+            "Возврат, ₽",
+            "901,00",
+            "900,00",
+            "−1,00"
+          ]
+        ],
+        "original_untouched": true,
+        "replacement_kept": true,
+        "draft_count": 0,
+        "approved": true
+      },
+      "screen": {
+        "seed": 57106037,
+        "layouts": 6,
+        "screenshots": 10,
+        "initial_reader_median_ms": 124.12,
+        "repeat_with_init_median_ms": 301.47,
+        "initial": {
+          "read": 281,
+          "unclear": 13,
+          "wrong": 0,
+          "changed_noticed": 6,
+          "layouts_complete": 2,
+          "cells": 294
+        },
+        "final": {
+          "read": 294,
+          "unclear": 0,
+          "wrong": 0,
+          "changed_noticed": 6,
+          "layouts_complete": 6,
+          "cells": 294
+        },
+        "by_view": [
+          {
+            "css_px": 1024,
+            "device_scale_percent": 100,
+            "cells": 36,
+            "read_first": 33,
+            "read_final": 36,
+            "change": "noticed"
+          },
+          {
+            "css_px": 750,
+            "device_scale_percent": 100,
+            "cells": 30,
+            "read_first": 28,
+            "read_final": 30,
+            "change": "noticed"
+          },
+          {
+            "css_px": 892,
+            "device_scale_percent": 125,
+            "cells": 39,
+            "read_first": 39,
+            "read_final": 39,
+            "change": "noticed"
+          },
+          {
+            "css_px": 892,
+            "device_scale_percent": 150,
+            "cells": 36,
+            "read_first": 36,
+            "read_final": 36,
+            "change": "noticed"
+          },
+          {
+            "css_px": 820,
+            "device_scale_percent": 200,
+            "cells": 36,
+            "read_first": 35,
+            "read_final": 36,
+            "change": "noticed"
+          },
+          {
+            "css_px": 1024,
+            "device_scale_percent": 100,
+            "cells": 117,
+            "read_first": 110,
+            "read_final": 117,
+            "change": "noticed"
+          }
+        ]
+      },
+      "errors": [
+        {
+          "scale": 100,
+          "image_sha256": "506c4165bc0406e634c3192fe2155dcd3286c7051ff70c04785b29ace6e716fd",
+          "damaged": 40,
+          "accepted_rows": [],
+          "controls": 80,
+          "wrong_controls": [],
+          "unclear_controls": 5
+        },
+        {
+          "scale": 125,
+          "image_sha256": "6db49f680f331e1bdc255190fb63665e245011a65e8e16e5f31a9cb42e3c5323",
+          "damaged": 40,
+          "accepted_rows": [],
+          "controls": 80,
+          "wrong_controls": [],
+          "unclear_controls": 1
+        },
+        {
+          "scale": 150,
+          "image_sha256": "a22deff7796fa44ac7675851a1e28443d4f5fe99eec93a26100e9ca7a97948bf",
+          "damaged": 40,
+          "accepted_rows": [],
+          "controls": 80,
+          "wrong_controls": [],
+          "unclear_controls": 3
+        }
+      ],
+      "run": 52684761459,
+      "job": 163047129733,
+      "artifact": 18214120284
     }
-  }
+  },
+  "repeat_on_old_pixels": [
+    {
+      "seed": 42936104,
+      "before": 294,
+      "after": 294,
+      "different_prior_accepts": 0,
+      "wrong": 0
+    },
+    {
+      "seed": 18921507,
+      "before": 284,
+      "after": 294,
+      "different_prior_accepts": 0,
+      "wrong": 0
+    },
+    {
+      "seed": 457306,
+      "before": 289,
+      "after": 294,
+      "different_prior_accepts": 0,
+      "wrong": 0
+    }
+  ]
 }

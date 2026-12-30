@@ -34,7 +34,7 @@ from bench.office_request_movie import (
 from bench.office_spoken_eval import ID
 from integrations.office.proof import decode, grid
 
-from . import client, layouts
+from . import ambiguous, client, layouts
 from .client import require
 
 # Независимый монтаж без ускорения голоса. Каждый WAV получается после опыта.
@@ -169,6 +169,13 @@ class Movie:
             self.clips.append(samples)
             self.sizes.append(math.ceil((len(samples) / RATE + 1.1) * FPS))
         self.study = self.choose_layout()
+        self.damaged = None
+        if (folder / "errors").is_dir():
+            self.damaged = ambiguous.run(
+                folder, verified["layouts"]["seed"], replay=True
+            )
+            self.clips.append(None)
+            self.sizes.append(9 * FPS)
         self.cached = None
 
     def choose_layout(self):
@@ -230,7 +237,7 @@ class Movie:
             False,
             1420,
         )
-        write(d, 1453, 842, f"{k + 1:02} / {len(SPEECH)}", 21, accent(name))
+        write(d, 1453, 842, f"{k + 1:02} / {len(self.sizes)}", 21, accent(name))
         return img
 
     def page(self, img, name, marked):
@@ -406,10 +413,53 @@ class Movie:
             GREY,
         )
 
+    def control(self, img):
+        d = ImageDraw.Draw(img)
+        area = self.folder / "errors"
+        index = ambiguous.PATTERNS.index("a,b..cd")
+        stats = self.damaged["screens"]
+        count = sum(x["damaged"] for x in stats)
+        proper = sum(x["controls"] for x in stats)
+        uncertain = sum(x["unclear_controls"] for x in stats)
+        source = area / "scale-150.png"
+        xs, ys = grid(decode(base64.b64encode(source.read_bytes()).decode()))
+        cells = read(source.with_suffix(".json"))[index]
+        require(
+            cells[0]["kind"] == "uncertain" and cells[1]["kind"] == "amount",
+            "Для иллюстрации нужна отклонённая сумма и проверенная соседняя",
+        )
+        write(d, 60, 138, "Две точки вместо одной", 43)
+        write(d, 60, 224, "Вид со страницы  /  масштаб 150 %  /  строка 33", 24, VIOLET)
+        for k, label in enumerate(("Не принято", "Принято"), start=1):
+            x = 63 if k == 1 else 822
+            crop = (xs[k], ys[index + 1], xs[k + 1] + 1, ys[index + 2] + 1)
+            place(img, x, 290, source, crop, None, VIOLET, (699, 210))
+            write(d, x, 527, label, 33, PEACH if k == 1 else GREEN)
+        write(
+            d, 62, 634, f"Испорченные записи    {count} из {count} отклонены", 31, PEACH
+        )
+        write(
+            d,
+            62,
+            692,
+            f"Соседние суммы    {proper - uncertain} из {proper} прочитаны. Без подтверждения    {uncertain}.",
+            31,
+            GREEN,
+        )
+        write(
+            d,
+            62,
+            757,
+            "Отдельное задание    /    40 строк при трёх масштабах    /    Ни одной неверной суммы не принято",
+            23,
+            GREY,
+            False,
+        )
+
     def frame(self, k, marked):
         if self.cached is not None and self.cached[:2] == (k, marked):
             return self.cached[2]
-        name = SPEECH[k][0]
+        name = SPEECH[k][0] if k < len(SPEECH) else "control"
         img = self.base(k, name)
         if name in DETAILS:
             self.page(img, name, marked)
@@ -421,6 +471,8 @@ class Movie:
             self.distinction(img)
         elif name == "summary":
             self.summary(img)
+        elif name == "control":
+            self.control(img)
         else:
             raise ValueError(name)
         self.cached = k, marked, img
@@ -468,6 +520,16 @@ class Movie:
                 if e["kind"] == "frame":
                     file = e["detail"]["file"]
                     archive.write(self.folder / file, "01 Рабочая копия/Окно/" + file)
+            if self.damaged:
+                for name in (
+                    "scale-150.png",
+                    "scale-150.json",
+                    "result.json",
+                    "challenge.docx",
+                ):
+                    archive.write(
+                        self.folder / "errors" / name, f"03 Контроль ошибок/{name}"
+                    )
             archive.writestr(
                 "Озвучка.json",
                 json.dumps(
@@ -479,6 +541,10 @@ class Movie:
         for k, (key, _, _) in enumerate(SPEECH):
             if key in {"checked", "changed", "blocked", "detail", "summary"}:
                 self.frame(k, False).save(prefix.with_name(prefix.name + f"-{key}.png"))
+        if self.damaged:
+            self.frame(len(SPEECH), False).save(
+                prefix.with_name(prefix.name + "-control.png")
+            )
         save_video(
             self,
             None,
@@ -497,7 +563,8 @@ def main():
     parser.add_argument("--preview", action="store_true")
     args = parser.parse_args()
     reel = Movie(args.folder, args.voices)
-    for k, (key, _, _) in enumerate(SPEECH):
+    for k in range(len(reel.sizes)):
+        key = SPEECH[k][0] if k < len(SPEECH) else "control"
         image = reel.frame(k, True)
         reel.frame(k, False)
         if args.preview:
