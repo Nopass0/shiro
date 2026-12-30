@@ -37,6 +37,12 @@
 
 **Интерфейс.** [На Windows Server 2025](https://github.com/Nopass0/shiro/actions/runs/52800327335) в версии `2e9b5d1` ожидали готовности обработчика. В окне egui программно нажимали отправку и копирование. [Все 9 текстов](../reports/phrase-windows.json) прочёл второй экземпляр доступа к системному буферу обмена. Это отдельная проверка взаимодействия виджетов, локального процесса и системного буфера. Кликом по стороннему приложению и испытанием на физической Windows 10/11 она не является.
 
+## Как произносить время
+
+Сравнили краткую запись часов и минут с развёрнутой. Каждый синтезированный фрагмент обрабатывал один и тот же локальный распознаватель T-One Q7. Пауза перед фразой составляла 192 или 320 мс. Успех означал совпадение последовательности числительных при обоих сдвигах. Эта проверка пропускает ошибки остальных слов. Сдвиги одного фрагмента не являются разными записями.
+
+В [серии для настройки](../reports/phrase-clock-dev.json) полная версия дала 72/72, краткая 71/72. На [60 новых примерах](../reports/phrase-clock-hold.json) обе дали 56/60. Средняя длительность всей фразы сократилась с 4,208 до 3,503 с, на 16,8 %. В клиенте оставили короткое чтение. При важных датах и времени сверьте цифры на экране.
+
 ## Повторение
 
 После подготовки русских корпусов и общего кодировщика из [перечня](../SOURCES.md) нужны файлы `.local/models`. Для звука укажите каталог `base` распакованной переносимой сборки с cl15 и компактным T-One. Выходные каталоги аудио должны быть новыми. Тесты не включают микрофон.
@@ -51,5 +57,7 @@ python -m bench.phrase_sessions models/phrase_context.npz --gate models/phrase_g
 python -m bench.phrase_listen runs/messages/mic --base Shiro/base --out runs/messages/listen.json
 python -m bench.phrase_duplex runs/messages/mic runs/messages/live.json --base Shiro/base
 python -m bench.phrase_lead runs/messages/mic --base Shiro/base --out runs/messages/lead.json
+python -m bench.phrase_timing runs/clocks-dev runs/clocks-dev.json --base Shiro/base
+python -m bench.phrase_timing runs/clocks-held runs/clocks-held.json --base Shiro/base --held
 python -m pytest -q tests/test_phrases.py
 ~~~

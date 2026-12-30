@@ -1457,6 +1457,11 @@ def practice_guide(pkg, office):
         pkg.source(guide)
         body = guide.read_text("utf-8").replace("\n", "\r\n")
         pkg.write("START.txt", body.encode("utf-8-sig"))
+    schedule = Path("data/agenda/example.txt")
+    if schedule.is_file():
+        pkg.source(schedule)
+        records = schedule.read_text("utf-8").replace("\n", "\r\n")
+        pkg.write("Расписание.txt", records.encode("utf-8"))
     if office:
         # Only authored examples. Never glob personal or RunOffice work folders.
         pkg.source(Path("bench/office_start.py"))

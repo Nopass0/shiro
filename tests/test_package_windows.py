@@ -942,6 +942,9 @@ def test_first_run_guide_and_reviewed_practice_files(tmp_path):
     pack.practice_guide(pack.Package(root), True)
     text = (root / "START.txt").read_text("utf-8-sig")
     assert "Shiro.exe" in text and "F9" in text
+    sample = root / "Расписание.txt"
+    assert sample.read_text("utf-8") == Path("data/agenda/example.txt").read_text("utf-8")
+    assert b"13:15" in sample.read_bytes()
     folder = root / "PracticeOffice"
     assert (folder / "00 Начни здесь.txt").is_file()
     assert sum(f.is_file() for f in folder.rglob("*")) == 20

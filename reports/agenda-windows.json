@@ -1,0 +1,243 @@
+{
+  "windows": "Server 2025 runner, no physical microphone",
+  "source": "ce52fc7",
+  "run": 52813794772,
+  "job": 163481977786,
+  "artifact": 18267781866,
+  "sha256": "7d4c6cbb4f051f8caf38e625fadbc5f216cf980f2ad9f1252d57f47405106609",
+  "trace": [
+    {
+      "index_ms": 510.45359999999994,
+      "indexed": 180000
+    },
+    {
+      "answer": "Здравствуйте! Подтверждаю, что буду на встрече в 13:15.",
+      "bytes": 19848956,
+      "clipboard": true,
+      "clock": 795,
+      "control": "Найти",
+      "copy": [
+        309.359375,
+        430.5
+      ],
+      "copy_ok": true,
+      "input": "Проверь время встречи по проекту «Родник» и напиши подтверждение",
+      "line": 171917,
+      "meta": {
+        "choices": [],
+        "count": 3,
+        "enabled": false,
+        "name": null,
+        "notice": "",
+        "query": "Проверь время встречи по проекту «Родник» и напиши подтверждение",
+        "quote": "13:15"
+      },
+      "ms": 0.6386000000000001,
+      "ms_with_poll": 32.678,
+      "point": [
+        810.5,
+        740.5
+      ],
+      "read": 12615,
+      "rows": 3,
+      "source": "Проект «Родник». Встречу перенесли с 10:00 на 13:15.",
+      "style": 5
+    },
+    {
+      "answer": "Подтверждаю встречу в 13:15.",
+      "bytes": 19848956,
+      "clipboard": true,
+      "clock": 795,
+      "control": "Короче",
+      "copy": [
+        309.359375,
+        430.5
+      ],
+      "copy_ok": true,
+      "input": "",
+      "line": 171917,
+      "meta": {
+        "choices": [],
+        "count": 3,
+        "enabled": false,
+        "name": null,
+        "notice": "",
+        "query": "Проверь время встречи по проекту «Родник» и напиши подтверждение",
+        "quote": "13:15"
+      },
+      "ms": 0.6386000000000001,
+      "ms_with_poll": 6.139,
+      "point": [
+        268.4375,
+        390.0
+      ],
+      "read": 12615,
+      "rows": 3,
+      "source": "Проект «Родник». Встречу перенесли с 10:00 на 13:15.",
+      "style": 3
+    },
+    {
+      "answer": "Подтверждаю встречу в 13:15. Спасибо!",
+      "bytes": 19848956,
+      "clipboard": true,
+      "clock": 795,
+      "control": "Найти",
+      "copy": [
+        309.359375,
+        430.5
+      ],
+      "copy_ok": true,
+      "input": "Добавь благодарность",
+      "line": 171917,
+      "meta": {
+        "choices": [],
+        "count": 3,
+        "enabled": false,
+        "name": null,
+        "notice": "",
+        "query": "Проверь время встречи по проекту «Родник» и напиши подтверждение",
+        "quote": "13:15"
+      },
+      "ms": 0.6386000000000001,
+      "ms_with_poll": 6.811,
+      "point": [
+        810.5,
+        740.5
+      ],
+      "read": 12615,
+      "rows": 3,
+      "source": "Проект «Родник». Встречу перенесли с 10:00 на 13:15.",
+      "style": 19
+    },
+    {
+      "answer": "Здравствуйте! Подтверждаю встречу в 13:15. Спасибо!",
+      "bytes": 19848956,
+      "clipboard": true,
+      "clock": 795,
+      "control": "С приветствием",
+      "copy": [
+        309.359375,
+        430.5
+      ],
+      "copy_ok": true,
+      "input": "",
+      "line": 171917,
+      "meta": {
+        "choices": [],
+        "count": 3,
+        "enabled": false,
+        "name": null,
+        "notice": "",
+        "query": "Проверь время встречи по проекту «Родник» и напиши подтверждение",
+        "quote": "13:15"
+      },
+      "ms": 0.6386000000000001,
+      "ms_with_poll": 5.519,
+      "point": [
+        478.921875,
+        390.0
+      ],
+      "read": 12615,
+      "rows": 3,
+      "source": "Проект «Родник». Встречу перенесли с 10:00 на 13:15.",
+      "style": 23
+    },
+    {
+      "answer": "Привет! Подтверждаю встречу в 13:15. Спасибо!",
+      "bytes": 19848956,
+      "clipboard": true,
+      "clock": 795,
+      "control": "На ты",
+      "copy": [
+        309.359375,
+        430.5
+      ],
+      "copy_ok": true,
+      "input": "",
+      "line": 171917,
+      "meta": {
+        "choices": [],
+        "count": 3,
+        "enabled": false,
+        "name": null,
+        "notice": "",
+        "query": "Проверь время встречи по проекту «Родник» и напиши подтверждение",
+        "quote": "13:15"
+      },
+      "ms": 0.6386000000000001,
+      "ms_with_poll": 5.937,
+      "point": [
+        370.796875,
+        390.0
+      ],
+      "read": 12615,
+      "rows": 3,
+      "source": "Проект «Родник». Встречу перенесли с 10:00 на 13:15.",
+      "style": 22
+    },
+    {
+      "answer": "Привет! Подтверждаю встречу в 13:15. Спасибо!",
+      "bytes": 19848956,
+      "clipboard": true,
+      "clock": 795,
+      "control": "Найти",
+      "copy": [
+        309.359375,
+        430.5
+      ],
+      "copy_ok": true,
+      "input": "Поменяй время на 16:30",
+      "line": 171917,
+      "meta": {
+        "choices": [],
+        "count": 3,
+        "enabled": false,
+        "name": null,
+        "notice": "Могу поменять только стиль. Для смены времени обнови исходную запись.",
+        "query": "Проверь время встречи по проекту «Родник» и напиши подтверждение",
+        "quote": "13:15"
+      },
+      "ms": 0.6386000000000001,
+      "ms_with_poll": 6.581,
+      "point": [
+        810.5,
+        740.5
+      ],
+      "read": 12615,
+      "rows": 3,
+      "source": "Проект «Родник». Встречу перенесли с 10:00 на 13:15.",
+      "style": 22
+    },
+    {
+      "choices": [],
+      "control": "Найти",
+      "count": 1,
+      "enabled": false,
+      "input": "Проверь время встречи по проекту «Ключ» и напиши подтверждение",
+      "ms_with_poll": 9.169,
+      "name": null,
+      "notice": "В записи возможна отмена, вопрос или оговорка. Сверь её вручную.",
+      "point": [
+        810.5,
+        740.5
+      ],
+      "query": "Проверь время встречи по проекту «Ключ» и напиши подтверждение",
+      "quote": null
+    }
+  ],
+  "hashes": {
+    "schedule-05-answer.png": "26db840cfc12e50e1c72dc01d82e27f178e6e9cb32b4ad7af21050723b6b9b41",
+    "schedule-06-request.png": "db9686938c038e86f24cee8bd5e8891a401ed2e38c7c25f5e2893c161873df0f",
+    "schedule.json": "3d489d5676ee816df182f1223e310539cff248257e6d9e610d8bad0b1a774f7f",
+    "schedule-01-request.png": "bebacac9c059ce700eefe8974d1daacd76e600b1871f753dbbe186286de868fb",
+    "schedule-00.png": "ede3237ae25fa8bed30f6652d2d745688ee7e91afffde9c593602fbe64c37cc9",
+    "schedule-01-answer.png": "f6b22880cf11909ff5c9b48b6dc03d982bff6956c7c92967e280f33490a42d56",
+    "schedule-07-answer.png": "501a443706e08477d2e755b0f131c3f4c771368ea673e1e332b444bdf7f167ef",
+    "schedule-03-request.png": "2ffa584ae839284b7896bf473d1cbd5ca55f938e0d7ace1a7393b51ef4151c21",
+    "schedule-03-answer.png": "91777ba90437d999f11775d66a3c7750689f0f603c802c5092588726e7a1e2b3",
+    "schedule-06-answer.png": "3be987fe434b1eec56612e8488cb5961ab985f1da1668ee56a9ceccda273fbfe",
+    "schedule-07-request.png": "f0b168f133cd9f527b52428f08ab91fd09b6436a78446d4a30536775b183aac0",
+    "schedule-04-answer.png": "75f7012edacc90c4556a188df084d457d21478c79cd2f67323dcaee62719cf6b",
+    "schedule-02-answer.png": "a1f9e62ce4c8a35e883d25bb3956c29d0a6097e369a2012e175616628ed3d253"
+  }
+}

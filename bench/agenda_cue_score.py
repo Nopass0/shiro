@@ -121,11 +121,11 @@ def score(path):
 
 
 def field(p, base):
-    from bench.agenda_cues import Capture
+    from bench.agenda_spoken import Stream
     from bench.far_audio import SHA, dataset
     from bench.phrase_assets import fingerprint
 
-    front = Capture(base)
+    front = Stream(base)
     tags = Counter()
     orig = front.decoder.notify
 

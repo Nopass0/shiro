@@ -189,3 +189,15 @@ def test_worker_no_other_path(planner):
         {"action", "plan", "query", "lines", "memory", "screen"}
     )
     assert app.message_turn is None and app.short_thread is None
+
+
+def test_portable_guide_matches_runtime(planner):
+    lines = Path("data/agenda/example.txt").read_text("utf-8").splitlines()
+    for project in ["«Родник»", "„Родник“"]:
+        query = f"Напиши подтверждение встречи по проекту {project}"
+        answer = respond(planner, {"query": query, "lines": lines})
+        assert answer.get("clock") == 795, answer
+        assert "13:15" in answer["text"]
+        assert "10:00" not in answer["text"]
+    query = "Напиши подтверждение встречи по проекту «Ключ»"
+    assert respond(planner, {"query": query, "lines": lines})["error"]
