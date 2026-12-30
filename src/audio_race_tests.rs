@@ -41,6 +41,8 @@ fn stream(
     let mut hold = false;
     let mut peak = Duration::ZERO;
     let mut start = vec![];
+    let mut dips = vec![];
+    let mut reduced = false;
     let mut trigger = None;
     let mut last = None;
     let mut late = 0;
@@ -60,6 +62,10 @@ fn stream(
             held_at.push((tick * 8, muted));
         }
         player.render(&s, &mut out, 1, 48000, muted, |x| x);
+        if (player.level < 0.95) != reduced {
+            reduced = !reduced;
+            dips.push((tick * 8, reduced));
+        }
         if out.iter().any(|&v| v.abs() > 0.008) {
             if last.is_none_or(|t| tick - t >= 20) {
                 start.push(tick * 8);
@@ -98,6 +104,7 @@ fn stream(
         mix,
         json!({"callback_late_ms":tardy,"callback_cost_ms":cost,"late_callbacks":late,"peak_late_ms":ms(peak),"held":held_at,
                 "active_audio_ms":start,"last_audio_ms":last.map(|t|(t+1)*8),
+                "dips":dips,"native_hints":s.native_hints.load(Acquire),"max_backlog":s.transport_trace.load(Acquire),
                 "echo_coefficient":echo_gain,"second_packet_ms":trigger.map(|n|n*8)}),
     )
 }
@@ -572,7 +579,11 @@ fn conversation_live() {
             assert_eq!(entry["transition"], goal);
             assert_eq!(entry["plan"].as_array().unwrap().len(), 5);
         }
-        assert!(callbacks["held"].as_array().unwrap().iter().any(|v| v[1] == true));
+        assert!(callbacks["held"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .any(|v| v[1] == true));
     }
     assert!(requests >= if case == "interrupt" { 2 } else { 1 });
     assert!(answered >= 1);

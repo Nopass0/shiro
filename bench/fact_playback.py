@@ -95,6 +95,14 @@ def summarize(folder: Path, source=None):
     mute = next((t for t, m in holds if m), None)
     free = next((t for t, m in holds if not m and mute and t > mute), None)
     second = turns[1]["onset"]
+    early = next(
+        (
+            t
+            for t, on in cb.get("dips", [])
+            if on and second is not None and second <= t < (mute or final)
+        ),
+        None,
+    )
     before_hold = onset(answer, start - 80, mute or start, 267)[1]
     during = onset(answer, mute or start, free or start, 2)[0]
     overlap = bool(before_hold and second and before_hold > second)
@@ -158,6 +166,16 @@ def summarize(folder: Path, source=None):
         "last_render_ms": before_hold,
         "held_silent": bool(mute and free and during is None),
         "held_range": [mute, free],
+        "dip_ms": round(early - second, 2)
+        if early is not None and second is not None
+        else None,
+        "first_attenuation_or_hold_ms": round(
+            (early if early is not None else mute) - second, 2
+        )
+        if second is not None and (early is not None or mute is not None)
+        else None,
+        "native_hints": cb.get("native_hints"),
+        "max_audio_backlog": cb.get("max_backlog"),
         "echo_coefficient": cb["echo_coefficient"],
         "late_callbacks": cb["late_callbacks"],
         "peak_late_ms": cb["peak_late_ms"],

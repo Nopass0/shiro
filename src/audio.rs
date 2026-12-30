@@ -193,6 +193,12 @@ pub struct Sound {
     pub simulation_stop: Arc<AtomicU64>,
     held: AtomicU64,
     prevoice: AtomicU64,
+    captured: AtomicU64,
+    processed: AtomicU64,
+    #[cfg(test)]
+    native_hints: AtomicU32,
+    #[cfg(test)]
+    transport_trace: AtomicU64,
     pub overflow: AtomicBool,
     #[cfg(test)]
     lost_output: AtomicU32,
@@ -215,6 +221,9 @@ impl Sound {
         Arc::new(move |v| s.accept(v))
     }
     pub fn set_input(&self, generation: u64) {
+        self.generation.store(0, Release);
+        self.captured.store(0, Release);
+        self.processed.store(0, Release);
         self.generation.store(generation, Release);
         self.held.store(0, Release);
         self.prevoice.store(0, Release);
@@ -269,6 +278,12 @@ impl Sound {
         }
         if let (Some(g), Some(id)) = (v["generation"].as_u64(), v["id"].as_u64()) {
             if g != self.generation.load(Acquire) || g == 0 {
+                return true;
+            }
+            if v["event"] == "mic_progress" {
+                if id > 0 && id <= self.captured.load(Acquire) {
+                    self.processed.fetch_max(id, AcqRel);
+                }
                 return true;
             }
             if v["event"] == "prevoice" {
@@ -343,11 +358,14 @@ impl Sound {
     }
 }
 
+mod contact;
+mod onset;
 mod resample;
 use resample::Resample;
 
 struct Packet {
     generation: u64,
+    sequence: u64,
     desktop: bool,
     samples: [i16; BLOCK],
     reference: [i16; BLOCK],
@@ -364,6 +382,7 @@ fn packets(s: &Arc<Sound>, pipe: Sender) -> SyncSender<Packet> {
     let (tx, rx) = mpsc::sync_channel::<Packet>(10);
     let s = s.clone();
     thread::spawn(move || {
+        let mut contact = contact::Backoff::default();
         for p in rx {
             if p.generation != s.generation.load(Acquire) {
                 continue;
@@ -371,6 +390,27 @@ fn packets(s: &Arc<Sound>, pipe: Sender) -> SyncSender<Packet> {
             let mut msg = json!({"cmd":"frame","generation":p.generation,"source":if p.desktop{"desktop"}else{"mic"},"pcm":b64(&p.samples),"playing":p.playing});
             if !p.desktop {
                 msg["ref"] = b64(&p.reference).into();
+                msg["sequence"] = p.sequence.into();
+                let first = s.processed.load(Acquire);
+                #[cfg(test)]
+                s.transport_trace
+                    .fetch_max(p.sequence.saturating_sub(first + 1), AcqRel);
+                if contact.push(
+                    p.generation,
+                    p.sequence,
+                    first,
+                    &p.samples,
+                    &p.reference,
+                    p.playing,
+                ) && !s.held()
+                    && s.queued() != 0
+                    && s.generation.load(Acquire) == p.generation
+                    && s.captured.load(Acquire).saturating_sub(p.sequence) <= 1
+                {
+                    s.prevoice.store(p.generation, Release);
+                    #[cfg(test)]
+                    s.native_hints.fetch_add(1, AcqRel);
+                }
             }
             if !pipe.send(msg) {
                 #[cfg(test)]
@@ -435,6 +475,11 @@ impl Recorder {
                 }
                 let mut p = Packet {
                     generation: *generation,
+                    sequence: if *desktop {
+                        0
+                    } else {
+                        sound.captured.fetch_add(1, AcqRel) + 1
+                    },
                     desktop: *desktop,
                     samples: *data,
                     reference: [0; BLOCK],

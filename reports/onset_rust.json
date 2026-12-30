@@ -1,0 +1,116 @@
+{
+  "group_count": 1108,
+  "packets": 68026,
+  "max_drift": 1.4781951904296875e-05,
+  "repeated": 0,
+  "quick": {
+    "stall_ms": 32,
+    "contacts": 840,
+    "confirmed_earlier": 634,
+    "fast_hits": 0,
+    "extra": 0,
+    "premature": 0,
+    "wasted": 0,
+    "without_speech": 250,
+    "nuisance": 0,
+    "only_new_noise": 0,
+    "combined_noise": 3,
+    "old_noise": 3,
+    "extra_time_ms": 0.0,
+    "prior_ms": [
+      67.05,
+      97.09,
+      265.28
+    ],
+    "new_ms": [
+      67.05,
+      97.09,
+      265.28
+    ],
+    "merit": 0.0,
+    "cut": 4.775000095367432
+  },
+  "stalled": [
+    {
+      "stall_ms": 64,
+      "contacts": 840,
+      "confirmed_earlier": 634,
+      "fast_hits": 465,
+      "extra": 456,
+      "premature": 3,
+      "wasted": 28,
+      "without_speech": 250,
+      "nuisance": 2,
+      "only_new_noise": 2,
+      "combined_noise": 5,
+      "old_noise": 3,
+      "extra_time_ms": 36.6476,
+      "prior_ms": [
+        99.05,
+        129.09,
+        297.28
+      ],
+      "new_ms": [
+        50.02,
+        95.97,
+        265.12
+      ],
+      "merit": 31.31429,
+      "cut": 4.775000095367432
+    },
+    {
+      "stall_ms": 128,
+      "contacts": 840,
+      "confirmed_earlier": 634,
+      "fast_hits": 465,
+      "extra": 465,
+      "premature": 3,
+      "wasted": 28,
+      "without_speech": 250,
+      "nuisance": 2,
+      "only_new_noise": 2,
+      "combined_noise": 5,
+      "old_noise": 3,
+      "extra_time_ms": 52.8,
+      "prior_ms": [
+        163.05,
+        193.09,
+        361.28
+      ],
+      "new_ms": [
+        50.02,
+        138.94,
+        327.31
+      ],
+      "merit": 47.46667,
+      "cut": 4.775000095367432
+    },
+    {
+      "stall_ms": 256,
+      "contacts": 840,
+      "confirmed_earlier": 634,
+      "fast_hits": 465,
+      "extra": 465,
+      "premature": 3,
+      "wasted": 28,
+      "without_speech": 250,
+      "nuisance": 2,
+      "only_new_noise": 2,
+      "combined_noise": 5,
+      "old_noise": 3,
+      "extra_time_ms": 53.1429,
+      "prior_ms": [
+        291.05,
+        321.09,
+        489.28
+      ],
+      "new_ms": [
+        50.02,
+        151.72,
+        455.31
+      ],
+      "merit": 47.80952,
+      "cut": 4.775000095367432
+    }
+  ]
+}

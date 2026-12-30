@@ -232,3 +232,21 @@ fn distinguish_full_capture_queue_from_playout_and_transport() {
     assert!(s.overflow.load(Acquire));
     assert_eq!(s.lost_output.load(Acquire), 1);
 }
+
+#[test]
+fn packet_progress_never_releases_a_hold_or_accepts_a_future_frame() {
+    let s = Sound::new();
+    s.set_input(1);
+    s.captured.store(11, Release);
+    s.accept(&json!({"generation":1,"id":23,"event":"voicing"}));
+    for i in [8, 1, 24, 0] {
+        assert!(s.accept(&json!({"generation":1,"id":i,"event":"mic_progress"})));
+    }
+    assert_eq!(s.processed.load(Acquire), 8);
+    assert!(s.held());
+    assert_eq!(s.prevoice.load(Acquire), 0);
+    s.set_input(2);
+    s.captured.store(14, Release);
+    s.accept(&json!({"generation":1,"id":11,"event":"mic_progress"}));
+    assert_eq!(s.processed.load(Acquire), 0);
+}

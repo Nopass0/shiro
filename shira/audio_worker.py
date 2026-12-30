@@ -164,6 +164,13 @@ class Audio:
             )
             if obj.get("source", "mic") == "mic":
                 self.advance_pause()
+                # Audio thread progress only. The main window never sees
+                # these packets and receives neither PCM nor user text.
+                seq = obj.get("sequence")
+                if type(seq) is int and 0 < seq < 2**63 and (
+                    obj.get("playing") is True or seq % 2 == 0
+                ):
+                    self.emit({"event": "mic_progress", "generation": self.listen_id, "id": seq})
         elif op == "flush":
             if self.front:
                 self.front.end()

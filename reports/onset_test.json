@@ -1,0 +1,203 @@
+{
+  "native": {
+    "cut": 4.775000095367432,
+    "merit": 26.97143,
+    "advanced": 465,
+    "saved_ms": 32.305,
+    "early": 3,
+    "nuisance": 2,
+    "wasted": 28,
+    "user": 858,
+    "base": 840,
+    "misses": 11,
+    "early_base": 7,
+    "noise": 250,
+    "saves": [
+      375,
+      155,
+      237,
+      73
+    ],
+    "native_onset_ms": [
+      94.141,
+      111.438,
+      263.912
+    ],
+    "lead_onset_ms": [
+      46.5,
+      90.156,
+      232.169
+    ],
+    "spoken": {
+      "dry": [
+        251,
+        419
+      ],
+      "echo": [
+        214,
+        421
+      ],
+      "short": [
+        186,
+        275
+      ],
+      "sentences": [
+        19,
+        59
+      ],
+      "other": [
+        260,
+        506
+      ]
+    },
+    "noise_counts": {
+      "far": [
+        0,
+        0,
+        90
+      ],
+      "ambient": [
+        2,
+        58,
+        160
+      ]
+    }
+  },
+  "conditions": [
+    {
+      "stall_ms": 0,
+      "contacts": 840,
+      "confirmed_earlier": 634,
+      "fast_hits": 465,
+      "extra": 137,
+      "premature": 3,
+      "wasted": 28,
+      "without_speech": 250,
+      "nuisance": 2,
+      "only_new_noise": 2,
+      "combined_noise": 5,
+      "old_noise": 3,
+      "extra_time_ms": 6.9333,
+      "prior_ms": [
+        35.05,
+        65.09,
+        233.28
+      ],
+      "new_ms": [
+        29.88,
+        58.91,
+        222.73
+      ],
+      "merit": 1.6,
+      "cut": 4.775000095367432
+    },
+    {
+      "stall_ms": 32,
+      "contacts": 840,
+      "confirmed_earlier": 634,
+      "fast_hits": 465,
+      "extra": 369,
+      "premature": 3,
+      "wasted": 28,
+      "without_speech": 250,
+      "nuisance": 2,
+      "only_new_noise": 2,
+      "combined_noise": 5,
+      "old_noise": 3,
+      "extra_time_ms": 20.7238,
+      "prior_ms": [
+        67.05,
+        97.09,
+        265.28
+      ],
+      "new_ms": [
+        46.47,
+        78.09,
+        242.51
+      ],
+      "merit": 15.39048,
+      "cut": 4.775000095367432
+    },
+    {
+      "stall_ms": 64,
+      "contacts": 840,
+      "confirmed_earlier": 634,
+      "fast_hits": 465,
+      "extra": 456,
+      "premature": 3,
+      "wasted": 28,
+      "without_speech": 250,
+      "nuisance": 2,
+      "only_new_noise": 2,
+      "combined_noise": 5,
+      "old_noise": 3,
+      "extra_time_ms": 36.6476,
+      "prior_ms": [
+        99.05,
+        129.09,
+        297.28
+      ],
+      "new_ms": [
+        50.02,
+        95.97,
+        265.12
+      ],
+      "merit": 31.31429,
+      "cut": 4.775000095367432
+    },
+    {
+      "stall_ms": 128,
+      "contacts": 840,
+      "confirmed_earlier": 634,
+      "fast_hits": 465,
+      "extra": 465,
+      "premature": 3,
+      "wasted": 28,
+      "without_speech": 250,
+      "nuisance": 2,
+      "only_new_noise": 2,
+      "combined_noise": 5,
+      "old_noise": 3,
+      "extra_time_ms": 52.8,
+      "prior_ms": [
+        163.05,
+        193.09,
+        361.28
+      ],
+      "new_ms": [
+        50.02,
+        138.94,
+        327.31
+      ],
+      "merit": 47.46667,
+      "cut": 4.775000095367432
+    },
+    {
+      "stall_ms": 256,
+      "contacts": 840,
+      "confirmed_earlier": 634,
+      "fast_hits": 465,
+      "extra": 465,
+      "premature": 3,
+      "wasted": 28,
+      "without_speech": 250,
+      "nuisance": 2,
+      "only_new_noise": 2,
+      "combined_noise": 5,
+      "old_noise": 3,
+      "extra_time_ms": 53.1429,
+      "prior_ms": [
+        291.05,
+        321.09,
+        489.28
+      ],
+      "new_ms": [
+        50.02,
+        151.72,
+        455.31
+      ],
+      "merit": 47.80952,
+      "cut": 4.775000095367432
+    }
+  ]
+}
