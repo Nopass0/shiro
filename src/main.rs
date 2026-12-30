@@ -11,6 +11,7 @@ mod cues;
 mod desktop;
 mod deskwork;
 mod engine;
+mod familiar;
 mod file_copy;
 mod initiative;
 mod ink;
@@ -89,6 +90,7 @@ struct Inspected {
 struct State {
     need_stop_key: Arc<std::sync::atomic::AtomicBool>,
     ideas: initiative::Ideas,
+    familiar: familiar::Familiar,
     reader: reader::Reader,
     page_cmd: String,
     text: String,
@@ -633,7 +635,9 @@ impl eframe::App for App {
                         ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
                             let mood = string(&self.state.mood["mood"]);
                             let listening = self.state.mic || self.state.system;
-                            let status = if self.sound.held() {
+                            let status = if let Some(signal) = self.state.familiar.headline() {
+                                signal
+                            } else if self.sound.held() {
                                 "Слушаю"
                             } else if self.sound.queued() > 0 {
                                 "Говорю"

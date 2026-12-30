@@ -867,6 +867,7 @@ impl App {
    });
    ui.add_space(5.);
    self.reply_panel(ui, &v);
+   self.familiar_panel(ui);
    self.archive_panel(ui, &v);
    card(PANEL,14).show(ui,|ui|{
     ui.set_min_width(ui.available_width());

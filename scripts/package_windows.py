@@ -100,6 +100,7 @@ MODELS = [
     "slot_ear.npz",
     "one_value.npz",
     "point_speech.npz",
+    "known_audio.npz",
     "slot_words.tsv",
     "stepper.npz",
 ]

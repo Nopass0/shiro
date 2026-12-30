@@ -142,6 +142,7 @@ impl App {
         self.state.busy = false;
     }
     pub fn stop(&mut self) {
+        self.familiar_control("stop");
         self.state.lessons.abort_voice();
         self.state.prefill_turn = 0;
         self.state.reader.stop();
@@ -205,6 +206,7 @@ impl App {
         }
     }
     pub fn listening(&mut self) {
+        self.state.familiar.reset();
         self.state.lessons.abort_voice();
         self.state.prefill_turn = 0;
         self.work.finish_dictation();
@@ -963,6 +965,12 @@ impl App {
     }
     pub(crate) fn audio_event(&mut self, event: Value) {
         let typ = string(&event["event"]);
+        if typ == "familiar" {
+            if event["generation"].as_u64() == Some(self.sound.generation.load(Acquire)) {
+                self.familiar_event(&event);
+            }
+            return;
+        }
         if let Some(n) = event["generation"].as_u64() {
             if n == 0 || n != self.sound.generation.load(Acquire) {
                 return;
@@ -1302,6 +1310,7 @@ impl App {
                 self.post(json!({"cmd":"ambient","sound":event}));
             }
             "overrun" => {
+                self.familiar_control("stop");
                 self.state.lessons.abort_voice();
                 self.state.warning = "Перегрузка записи. Пропущен фрагмент.".into();
                 self.sound.release(id);
@@ -1311,6 +1320,7 @@ impl App {
             }
             "exit" => {
                 self.engine = None;
+                self.state.familiar = Default::default();
                 self.state.talk = false;
                 self.state.mic = false;
                 self.state.system = false;
@@ -1611,6 +1621,7 @@ impl App {
         {
             self.silence();
             self.state.pointer_bridge = None;
+            self.state.familiar.reset();
             self.send_audio(json!({"cmd":"input_reset"}));
             self.state.warning = "Звуковой буфер переполнен. Прервала воспроизведение.".into();
         }

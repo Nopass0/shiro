@@ -38,6 +38,7 @@ class Audio:
         self.syn = queue.Queue(6)
         self.asr = queue.Queue(18)
         self.scene = queue.Queue(6)
+        self.familiar = None
         self.closed = False
         self.current = 0
         self.generation = 0
@@ -114,6 +115,11 @@ class Audio:
                         None,
                     )
                 )
+        elif op == "familiar":
+            if getattr(self, "familiar", None) is None:
+                from .familiar import Lane
+                self.familiar = Lane(self.models / "known_audio.npz", self.emit)
+            self.familiar.control(obj, self.listen_id)
         elif op == "race":
             serial = obj.get("serial")
             if (
@@ -195,6 +201,17 @@ class Audio:
             self.front.packet(
                 x, ref, obj.get("source", "mic"), bool(obj.get("playing"))
             )
+            lane = getattr(self, "familiar", None)
+            if lane and lane.feeding:
+                source = obj.get("source", "mic")
+                window = self.front.ring[source]
+                if window:
+                    muted = bool(obj.get("playing")) or (
+                        source == "mic" and (self.front.play_ttl or self.front.echo_ttl)
+                    )
+                    lane.packet(source, window[-1], bool(muted))
+                else:
+                    lane.interrupt()
             if obj.get("source", "mic") == "mic":
                 self.advance_pause()
                 # Audio thread progress only. The main window never sees
@@ -251,6 +268,8 @@ class Audio:
                 break
 
     def cancel_input(self):
+        if getattr(self, "familiar", None):
+            self.familiar.reset()
         self.drain(self.asr)
         self.drain(self.scene)
         with self.pause_lock:
@@ -549,6 +568,8 @@ class Audio:
 
     def close(self):
         self.closed = True
+        if getattr(self, "familiar", None):
+            self.familiar.close()
         self.generation += 1
         for q in [self.asr, self.syn, self.scene]:
             self.drain(q)
