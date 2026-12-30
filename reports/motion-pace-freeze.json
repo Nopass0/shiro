@@ -1,0 +1,48 @@
+{
+  "scope": "One CPU thread, controlled 20-tick/s closed-loop benchmark. Same Java model, physics, permissions, and terrain distributions. Only rolling history of delivered RGB, time and the previous proposal available to the pace correction.",
+  "first_protocol": "3f8e2b2ca5a3a25c5eaed27923f5c29b8b5ba09e7cb85c22a4651ffaba814739",
+  "sha256": {
+    "bench/CourseBrain.java": "6fb499c516f0705b1e8e604e574e411d93b3342134fa0fe1b58360a4083bd58e",
+    "bench/CourseLearn.java": "3151b8f5fdf68fe9dd2229e78cbcbe89729dc6c12371a099b008924d396490f0",
+    "bench/CoursePace.java": "e2dd38b82243ae4f1a20bd9df7c39127c052f95c62cd280815b497c49bab4f99",
+    "bench/CourseAdapt.java": "92087eb0091423d5b5cd0a6d2ff7460e4a6f88fa0e52dcea8c12b7e72dec8842",
+    "reports/motion-pace-dev.json": "199338a6dfc9bef1abeb3f981b29ea7b87dfe525d49ea27d9a11d7f497e1457b",
+    "models/motion/course.bin": "44c212dd12b7c38d6f662c4ac871bdedea135cb57762591d76cc385b857f0f26",
+    "bench/motion_course_pace.py": "b59bde3b1680a9d97e894873513e108c482ddade99276383b50f726c6f5e66e4"
+  },
+  "new_maps": {
+    "ordinary": [
+      58147,
+      58194
+    ],
+    "perspective": [
+      92341,
+      92388
+    ]
+  },
+  "control": "gates",
+  "treatment": "pace",
+  "paired": "By map with both starts paired. Percentile intervals from 4096 resamples. Same stream order for both methods. Effects on 20 Hz must be exactly zero per trajectory.",
+  "score": "Finish rate at 20, 10 and variable rates. Gates per trial at 5 Hz. At 10 Hz and variable updates require improvement relative to previous weights and a lower paired 95% bootstrap endpoint above zero. At 5 Hz require higher gate coverage. Require no repeated input or late disarm for any fault. Judge the transfer maps separately.",
+  "minimum": {
+    "20": 0.85,
+    "10": 0.6,
+    "mixed": 0.6,
+    "drop": 0.6,
+    "5": 1.2
+  },
+  "rates": [
+    "20",
+    "10",
+    "5",
+    "mixed",
+    "drop"
+  ],
+  "interruptions": [
+    "frozen",
+    "mouse",
+    "focus",
+    "blank",
+    "clock"
+  ]
+}
