@@ -1,0 +1,1420 @@
+{
+  "source": "44069a7bec1383d13f0e3549b41d104f5b9a0f48f3d1a4f0a5e70b922e5196a5",
+  "prompts": "1827bdec5f4b35c2430b60fd5bf685b3fa944db91f7f0d1b412e17a0bcc8e4c7",
+  "board": "f03d8429e1c5509931145e7e86a756a3c08f0aa9e8933a9f3cd82660d4816c8b",
+  "training_examples_checked": 18316,
+  "asr": "b7e843dee0e656374e778171f9eaf0fbf2cc40c3226da45b903f81d5f17d4c59",
+  "reactions": "4f532db2e7edb9306c3924a7fd05442922eab3ae5829d807129422574192153b",
+  "arms": {
+    "plain": false,
+    "predicted": true,
+    "local": "local"
+  },
+  "items": 48,
+  "protected_unchanged": 8,
+  "views_ms": [
+    0,
+    220
+  ],
+  "columns": [
+    "first",
+    "second",
+    "difference",
+    "paired_lower_95",
+    "paired_upper_95"
+  ],
+  "results": {
+    "plain_to_local": {
+      "all": {
+        "paired": {
+          "count": 40,
+          "step_st": {
+            "medians": [
+              3.546,
+              1.7065
+            ],
+            "decreased": 26,
+            "increased": 14
+          },
+          "step_db": {
+            "medians": [
+              3.6125,
+              2.449
+            ],
+            "decreased": 27,
+            "increased": 13
+          },
+          "unvoiced_ms": {
+            "medians": [
+              200.0,
+              200.0
+            ],
+            "decreased": 7,
+            "increased": 11
+          }
+        },
+        "mean_absolute": {
+          "step_st": [
+            3.4543,
+            2.52442,
+            -0.92987,
+            -1.34163,
+            -0.52217
+          ],
+          "step_db": [
+            3.9677,
+            2.8785,
+            -1.0892,
+            -1.8365,
+            -0.3643
+          ],
+          "unvoiced_ms": [
+            207.25,
+            208.0,
+            0.75,
+            -3.0,
+            4.25
+          ]
+        },
+        "arms": {
+          "plain": {
+            "all": {
+              "items": 40,
+              "spoken_words_per_view": 180,
+              "errors": [
+                31,
+                8
+              ],
+              "junctions_voiced_both_sides": 40,
+              "abs_step_st": 3.546,
+              "abs_step_db": 3.6125,
+              "unvoiced_ms": 200.0,
+              "mean_intro_ms": 586.4,
+              "block_repeats": 0,
+              "peak_pcm16": 26206
+            },
+            "giggle": {
+              "items": 20,
+              "spoken_words_per_view": 87,
+              "errors": [
+                17,
+                7
+              ],
+              "junctions_voiced_both_sides": 20,
+              "abs_step_st": 3.4685,
+              "abs_step_db": 2.5835,
+              "unvoiced_ms": 190.0,
+              "mean_intro_ms": 541.8667,
+              "block_repeats": 0,
+              "peak_pcm16": 26206
+            },
+            "sigh": {
+              "items": 20,
+              "spoken_words_per_view": 93,
+              "errors": [
+                14,
+                1
+              ],
+              "junctions_voiced_both_sides": 20,
+              "abs_step_st": 3.653,
+              "abs_step_db": 3.748,
+              "unvoiced_ms": 210.0,
+              "mean_intro_ms": 630.9333,
+              "block_repeats": 0,
+              "peak_pcm16": 20489
+            }
+          },
+          "local": {
+            "all": {
+              "items": 40,
+              "spoken_words_per_view": 180,
+              "errors": [
+                33,
+                8
+              ],
+              "junctions_voiced_both_sides": 40,
+              "abs_step_st": 1.7065,
+              "abs_step_db": 2.449,
+              "unvoiced_ms": 200.0,
+              "mean_intro_ms": 586.4,
+              "block_repeats": 0,
+              "peak_pcm16": 26206
+            },
+            "giggle": {
+              "items": 20,
+              "spoken_words_per_view": 87,
+              "errors": [
+                17,
+                7
+              ],
+              "junctions_voiced_both_sides": 20,
+              "abs_step_st": 3.636,
+              "abs_step_db": 2.34,
+              "unvoiced_ms": 190.0,
+              "mean_intro_ms": 541.8667,
+              "block_repeats": 0,
+              "peak_pcm16": 26206
+            },
+            "sigh": {
+              "items": 20,
+              "spoken_words_per_view": 93,
+              "errors": [
+                16,
+                1
+              ],
+              "junctions_voiced_both_sides": 20,
+              "abs_step_st": 1.232,
+              "abs_step_db": 2.9395,
+              "unvoiced_ms": 210.0,
+              "mean_intro_ms": 630.9333,
+              "block_repeats": 0,
+              "peak_pcm16": 20489
+            }
+          }
+        },
+        "max_tail_lsb": 1,
+        "content_errors_per_sentence": [
+          0.975,
+          1.025,
+          0.05,
+          -0.075,
+          0.2
+        ],
+        "cpu_first_ms": [
+          197.49305,
+          182.02298,
+          -15.47007,
+          -58.67015,
+          24.95893
+        ],
+        "cpu_rtf": [
+          0.17684,
+          0.17196,
+          -0.00488,
+          -0.03489,
+          0.02497
+        ],
+        "local_transition_counts": [
+          0,
+          40
+        ]
+      },
+      "sigh": {
+        "paired": {
+          "count": 20,
+          "step_st": {
+            "medians": [
+              3.653,
+              1.232
+            ],
+            "decreased": 16,
+            "increased": 4
+          },
+          "step_db": {
+            "medians": [
+              3.748,
+              2.9395
+            ],
+            "decreased": 11,
+            "increased": 9
+          },
+          "unvoiced_ms": {
+            "medians": [
+              210.0,
+              210.0
+            ],
+            "decreased": 3,
+            "increased": 7
+          }
+        },
+        "mean_absolute": {
+          "step_st": [
+            3.52845,
+            1.7117,
+            -1.81675,
+            -2.31791,
+            -1.2557
+          ],
+          "step_db": [
+            4.1679,
+            3.42045,
+            -0.74745,
+            -2.01654,
+            0.4867
+          ],
+          "unvoiced_ms": [
+            235.5,
+            237.0,
+            1.5,
+            -5.0,
+            7.5
+          ]
+        },
+        "arms": {
+          "plain": {
+            "all": {
+              "items": 20,
+              "spoken_words_per_view": 93,
+              "errors": [
+                14,
+                1
+              ],
+              "junctions_voiced_both_sides": 20,
+              "abs_step_st": 3.653,
+              "abs_step_db": 3.748,
+              "unvoiced_ms": 210.0,
+              "mean_intro_ms": 630.9333,
+              "block_repeats": 0,
+              "peak_pcm16": 20489
+            },
+            "sigh": {
+              "items": 20,
+              "spoken_words_per_view": 93,
+              "errors": [
+                14,
+                1
+              ],
+              "junctions_voiced_both_sides": 20,
+              "abs_step_st": 3.653,
+              "abs_step_db": 3.748,
+              "unvoiced_ms": 210.0,
+              "mean_intro_ms": 630.9333,
+              "block_repeats": 0,
+              "peak_pcm16": 20489
+            }
+          },
+          "local": {
+            "all": {
+              "items": 20,
+              "spoken_words_per_view": 93,
+              "errors": [
+                16,
+                1
+              ],
+              "junctions_voiced_both_sides": 20,
+              "abs_step_st": 1.232,
+              "abs_step_db": 2.9395,
+              "unvoiced_ms": 210.0,
+              "mean_intro_ms": 630.9333,
+              "block_repeats": 0,
+              "peak_pcm16": 20489
+            },
+            "sigh": {
+              "items": 20,
+              "spoken_words_per_view": 93,
+              "errors": [
+                16,
+                1
+              ],
+              "junctions_voiced_both_sides": 20,
+              "abs_step_st": 1.232,
+              "abs_step_db": 2.9395,
+              "unvoiced_ms": 210.0,
+              "mean_intro_ms": 630.9333,
+              "block_repeats": 0,
+              "peak_pcm16": 20489
+            }
+          }
+        },
+        "max_tail_lsb": 1,
+        "content_errors_per_sentence": [
+          0.75,
+          0.85,
+          0.1,
+          -0.1,
+          0.35
+        ],
+        "cpu_first_ms": [
+          200.56281,
+          180.48266,
+          -20.08015,
+          -96.55668,
+          45.997
+        ],
+        "cpu_rtf": [
+          0.17957,
+          0.16869,
+          -0.01088,
+          -0.06029,
+          0.03562
+        ],
+        "local_transition_counts": [
+          0,
+          20
+        ]
+      },
+      "giggle": {
+        "paired": {
+          "count": 20,
+          "step_st": {
+            "medians": [
+              3.4685,
+              3.636
+            ],
+            "decreased": 10,
+            "increased": 10
+          },
+          "step_db": {
+            "medians": [
+              2.5835,
+              2.34
+            ],
+            "decreased": 16,
+            "increased": 4
+          },
+          "unvoiced_ms": {
+            "medians": [
+              190.0,
+              190.0
+            ],
+            "decreased": 4,
+            "increased": 4
+          }
+        },
+        "mean_absolute": {
+          "step_st": [
+            3.38015,
+            3.33715,
+            -0.043,
+            -0.35586,
+            0.24546
+          ],
+          "step_db": [
+            3.7675,
+            2.33655,
+            -1.43095,
+            -2.14721,
+            -0.68629
+          ],
+          "unvoiced_ms": [
+            179.0,
+            179.0,
+            0.0,
+            -3.5,
+            3.5125
+          ]
+        },
+        "arms": {
+          "plain": {
+            "all": {
+              "items": 20,
+              "spoken_words_per_view": 87,
+              "errors": [
+                17,
+                7
+              ],
+              "junctions_voiced_both_sides": 20,
+              "abs_step_st": 3.4685,
+              "abs_step_db": 2.5835,
+              "unvoiced_ms": 190.0,
+              "mean_intro_ms": 541.8667,
+              "block_repeats": 0,
+              "peak_pcm16": 26206
+            },
+            "giggle": {
+              "items": 20,
+              "spoken_words_per_view": 87,
+              "errors": [
+                17,
+                7
+              ],
+              "junctions_voiced_both_sides": 20,
+              "abs_step_st": 3.4685,
+              "abs_step_db": 2.5835,
+              "unvoiced_ms": 190.0,
+              "mean_intro_ms": 541.8667,
+              "block_repeats": 0,
+              "peak_pcm16": 26206
+            }
+          },
+          "local": {
+            "all": {
+              "items": 20,
+              "spoken_words_per_view": 87,
+              "errors": [
+                17,
+                7
+              ],
+              "junctions_voiced_both_sides": 20,
+              "abs_step_st": 3.636,
+              "abs_step_db": 2.34,
+              "unvoiced_ms": 190.0,
+              "mean_intro_ms": 541.8667,
+              "block_repeats": 0,
+              "peak_pcm16": 26206
+            },
+            "giggle": {
+              "items": 20,
+              "spoken_words_per_view": 87,
+              "errors": [
+                17,
+                7
+              ],
+              "junctions_voiced_both_sides": 20,
+              "abs_step_st": 3.636,
+              "abs_step_db": 2.34,
+              "unvoiced_ms": 190.0,
+              "mean_intro_ms": 541.8667,
+              "block_repeats": 0,
+              "peak_pcm16": 26206
+            }
+          }
+        },
+        "max_tail_lsb": 1,
+        "content_errors_per_sentence": [
+          1.2,
+          1.2,
+          0.0,
+          -0.15,
+          0.15
+        ],
+        "cpu_first_ms": [
+          194.42329,
+          183.56329,
+          -10.85999,
+          -50.58547,
+          33.98761
+        ],
+        "cpu_rtf": [
+          0.1741,
+          0.17523,
+          0.00112,
+          -0.03321,
+          0.03864
+        ],
+        "local_transition_counts": [
+          0,
+          20
+        ]
+      }
+    },
+    "plain_to_predicted": {
+      "all": {
+        "paired": {
+          "count": 40,
+          "step_st": {
+            "medians": [
+              3.546,
+              2.0765
+            ],
+            "decreased": 32,
+            "increased": 8
+          },
+          "step_db": {
+            "medians": [
+              3.6125,
+              2.166
+            ],
+            "decreased": 25,
+            "increased": 15
+          },
+          "unvoiced_ms": {
+            "medians": [
+              200.0,
+              205.0
+            ],
+            "decreased": 4,
+            "increased": 21
+          }
+        },
+        "mean_absolute": {
+          "step_st": [
+            3.4543,
+            2.41027,
+            -1.04402,
+            -1.52388,
+            -0.56189
+          ],
+          "step_db": [
+            3.9677,
+            3.06705,
+            -0.90065,
+            -1.90104,
+            0.11348
+          ],
+          "unvoiced_ms": [
+            207.25,
+            213.5,
+            6.25,
+            2.75,
+            9.75
+          ]
+        },
+        "arms": {
+          "plain": {
+            "all": {
+              "items": 40,
+              "spoken_words_per_view": 180,
+              "errors": [
+                31,
+                8
+              ],
+              "junctions_voiced_both_sides": 40,
+              "abs_step_st": 3.546,
+              "abs_step_db": 3.6125,
+              "unvoiced_ms": 200.0,
+              "mean_intro_ms": 586.4,
+              "block_repeats": 0,
+              "peak_pcm16": 26206
+            },
+            "giggle": {
+              "items": 20,
+              "spoken_words_per_view": 87,
+              "errors": [
+                17,
+                7
+              ],
+              "junctions_voiced_both_sides": 20,
+              "abs_step_st": 3.4685,
+              "abs_step_db": 2.5835,
+              "unvoiced_ms": 190.0,
+              "mean_intro_ms": 541.8667,
+              "block_repeats": 0,
+              "peak_pcm16": 26206
+            },
+            "sigh": {
+              "items": 20,
+              "spoken_words_per_view": 93,
+              "errors": [
+                14,
+                1
+              ],
+              "junctions_voiced_both_sides": 20,
+              "abs_step_st": 3.653,
+              "abs_step_db": 3.748,
+              "unvoiced_ms": 210.0,
+              "mean_intro_ms": 630.9333,
+              "block_repeats": 0,
+              "peak_pcm16": 20489
+            }
+          },
+          "predicted": {
+            "all": {
+              "items": 40,
+              "spoken_words_per_view": 180,
+              "errors": [
+                33,
+                10
+              ],
+              "junctions_voiced_both_sides": 40,
+              "abs_step_st": 2.0765,
+              "abs_step_db": 2.166,
+              "unvoiced_ms": 205.0,
+              "mean_intro_ms": 586.4,
+              "block_repeats": 0,
+              "peak_pcm16": 26206
+            },
+            "giggle": {
+              "items": 20,
+              "spoken_words_per_view": 87,
+              "errors": [
+                18,
+                9
+              ],
+              "junctions_voiced_both_sides": 20,
+              "abs_step_st": 2.825,
+              "abs_step_db": 1.806,
+              "unvoiced_ms": 190.0,
+              "mean_intro_ms": 541.8667,
+              "block_repeats": 0,
+              "peak_pcm16": 26206
+            },
+            "sigh": {
+              "items": 20,
+              "spoken_words_per_view": 93,
+              "errors": [
+                15,
+                1
+              ],
+              "junctions_voiced_both_sides": 20,
+              "abs_step_st": 1.473,
+              "abs_step_db": 2.452,
+              "unvoiced_ms": 210.0,
+              "mean_intro_ms": 630.9333,
+              "block_repeats": 0,
+              "peak_pcm16": 20489
+            }
+          }
+        },
+        "max_tail_lsb": 1,
+        "content_errors_per_sentence": [
+          0.975,
+          1.075,
+          0.1,
+          -0.1,
+          0.3
+        ],
+        "cpu_first_ms": [
+          197.49305,
+          183.78041,
+          -13.71264,
+          -52.14624,
+          21.95343
+        ],
+        "cpu_rtf": [
+          0.17684,
+          0.16727,
+          -0.00957,
+          -0.03662,
+          0.01789
+        ],
+        "local_transition_counts": [
+          0,
+          40
+        ]
+      },
+      "sigh": {
+        "paired": {
+          "count": 20,
+          "step_st": {
+            "medians": [
+              3.653,
+              1.473
+            ],
+            "decreased": 16,
+            "increased": 4
+          },
+          "step_db": {
+            "medians": [
+              3.748,
+              2.452
+            ],
+            "decreased": 10,
+            "increased": 10
+          },
+          "unvoiced_ms": {
+            "medians": [
+              210.0,
+              210.0
+            ],
+            "decreased": 4,
+            "increased": 11
+          }
+        },
+        "mean_absolute": {
+          "step_st": [
+            3.52845,
+            1.73725,
+            -1.7912,
+            -2.53605,
+            -0.91736
+          ],
+          "step_db": [
+            4.1679,
+            3.6501,
+            -0.5178,
+            -2.33098,
+            1.21856
+          ],
+          "unvoiced_ms": [
+            235.5,
+            242.5,
+            7.0,
+            1.0,
+            13.5
+          ]
+        },
+        "arms": {
+          "plain": {
+            "all": {
+              "items": 20,
+              "spoken_words_per_view": 93,
+              "errors": [
+                14,
+                1
+              ],
+              "junctions_voiced_both_sides": 20,
+              "abs_step_st": 3.653,
+              "abs_step_db": 3.748,
+              "unvoiced_ms": 210.0,
+              "mean_intro_ms": 630.9333,
+              "block_repeats": 0,
+              "peak_pcm16": 20489
+            },
+            "sigh": {
+              "items": 20,
+              "spoken_words_per_view": 93,
+              "errors": [
+                14,
+                1
+              ],
+              "junctions_voiced_both_sides": 20,
+              "abs_step_st": 3.653,
+              "abs_step_db": 3.748,
+              "unvoiced_ms": 210.0,
+              "mean_intro_ms": 630.9333,
+              "block_repeats": 0,
+              "peak_pcm16": 20489
+            }
+          },
+          "predicted": {
+            "all": {
+              "items": 20,
+              "spoken_words_per_view": 93,
+              "errors": [
+                15,
+                1
+              ],
+              "junctions_voiced_both_sides": 20,
+              "abs_step_st": 1.473,
+              "abs_step_db": 2.452,
+              "unvoiced_ms": 210.0,
+              "mean_intro_ms": 630.9333,
+              "block_repeats": 0,
+              "peak_pcm16": 20489
+            },
+            "sigh": {
+              "items": 20,
+              "spoken_words_per_view": 93,
+              "errors": [
+                15,
+                1
+              ],
+              "junctions_voiced_both_sides": 20,
+              "abs_step_st": 1.473,
+              "abs_step_db": 2.452,
+              "unvoiced_ms": 210.0,
+              "mean_intro_ms": 630.9333,
+              "block_repeats": 0,
+              "peak_pcm16": 20489
+            }
+          }
+        },
+        "max_tail_lsb": 1,
+        "content_errors_per_sentence": [
+          0.75,
+          0.8,
+          0.05,
+          -0.3,
+          0.35
+        ],
+        "cpu_first_ms": [
+          200.56281,
+          163.1333,
+          -37.42951,
+          -94.83264,
+          10.39804
+        ],
+        "cpu_rtf": [
+          0.17957,
+          0.16394,
+          -0.01563,
+          -0.06174,
+          0.02882
+        ],
+        "local_transition_counts": [
+          0,
+          20
+        ]
+      },
+      "giggle": {
+        "paired": {
+          "count": 20,
+          "step_st": {
+            "medians": [
+              3.4685,
+              2.825
+            ],
+            "decreased": 16,
+            "increased": 4
+          },
+          "step_db": {
+            "medians": [
+              2.5835,
+              1.806
+            ],
+            "decreased": 15,
+            "increased": 5
+          },
+          "unvoiced_ms": {
+            "medians": [
+              190.0,
+              190.0
+            ],
+            "decreased": 0,
+            "increased": 10
+          }
+        },
+        "mean_absolute": {
+          "step_st": [
+            3.38015,
+            3.0833,
+            -0.29685,
+            -0.5221,
+            -0.04405
+          ],
+          "step_db": [
+            3.7675,
+            2.484,
+            -1.2835,
+            -2.11315,
+            -0.3203
+          ],
+          "unvoiced_ms": [
+            179.0,
+            184.5,
+            5.5,
+            3.0,
+            8.0
+          ]
+        },
+        "arms": {
+          "plain": {
+            "all": {
+              "items": 20,
+              "spoken_words_per_view": 87,
+              "errors": [
+                17,
+                7
+              ],
+              "junctions_voiced_both_sides": 20,
+              "abs_step_st": 3.4685,
+              "abs_step_db": 2.5835,
+              "unvoiced_ms": 190.0,
+              "mean_intro_ms": 541.8667,
+              "block_repeats": 0,
+              "peak_pcm16": 26206
+            },
+            "giggle": {
+              "items": 20,
+              "spoken_words_per_view": 87,
+              "errors": [
+                17,
+                7
+              ],
+              "junctions_voiced_both_sides": 20,
+              "abs_step_st": 3.4685,
+              "abs_step_db": 2.5835,
+              "unvoiced_ms": 190.0,
+              "mean_intro_ms": 541.8667,
+              "block_repeats": 0,
+              "peak_pcm16": 26206
+            }
+          },
+          "predicted": {
+            "all": {
+              "items": 20,
+              "spoken_words_per_view": 87,
+              "errors": [
+                18,
+                9
+              ],
+              "junctions_voiced_both_sides": 20,
+              "abs_step_st": 2.825,
+              "abs_step_db": 1.806,
+              "unvoiced_ms": 190.0,
+              "mean_intro_ms": 541.8667,
+              "block_repeats": 0,
+              "peak_pcm16": 26206
+            },
+            "giggle": {
+              "items": 20,
+              "spoken_words_per_view": 87,
+              "errors": [
+                18,
+                9
+              ],
+              "junctions_voiced_both_sides": 20,
+              "abs_step_st": 2.825,
+              "abs_step_db": 1.806,
+              "unvoiced_ms": 190.0,
+              "mean_intro_ms": 541.8667,
+              "block_repeats": 0,
+              "peak_pcm16": 26206
+            }
+          }
+        },
+        "max_tail_lsb": 1,
+        "content_errors_per_sentence": [
+          1.2,
+          1.35,
+          0.15,
+          0.0,
+          0.4
+        ],
+        "cpu_first_ms": [
+          194.42329,
+          204.42752,
+          10.00423,
+          -39.68766,
+          59.10284
+        ],
+        "cpu_rtf": [
+          0.1741,
+          0.1706,
+          -0.0035,
+          -0.03347,
+          0.02523
+        ],
+        "local_transition_counts": [
+          0,
+          20
+        ]
+      }
+    },
+    "predicted_to_local": {
+      "all": {
+        "paired": {
+          "count": 40,
+          "step_st": {
+            "medians": [
+              2.0765,
+              1.7065
+            ],
+            "decreased": 13,
+            "increased": 27
+          },
+          "step_db": {
+            "medians": [
+              2.166,
+              2.449
+            ],
+            "decreased": 24,
+            "increased": 16
+          },
+          "unvoiced_ms": {
+            "medians": [
+              205.0,
+              200.0
+            ],
+            "decreased": 18,
+            "increased": 4
+          }
+        },
+        "mean_absolute": {
+          "step_st": [
+            2.41027,
+            2.52442,
+            0.11415,
+            -0.13743,
+            0.35208
+          ],
+          "step_db": [
+            3.06705,
+            2.8785,
+            -0.18855,
+            -0.95366,
+            0.58703
+          ],
+          "unvoiced_ms": [
+            213.5,
+            208.0,
+            -5.5,
+            -9.0,
+            -2.0
+          ]
+        },
+        "arms": {
+          "predicted": {
+            "all": {
+              "items": 40,
+              "spoken_words_per_view": 180,
+              "errors": [
+                33,
+                10
+              ],
+              "junctions_voiced_both_sides": 40,
+              "abs_step_st": 2.0765,
+              "abs_step_db": 2.166,
+              "unvoiced_ms": 205.0,
+              "mean_intro_ms": 586.4,
+              "block_repeats": 0,
+              "peak_pcm16": 26206
+            },
+            "giggle": {
+              "items": 20,
+              "spoken_words_per_view": 87,
+              "errors": [
+                18,
+                9
+              ],
+              "junctions_voiced_both_sides": 20,
+              "abs_step_st": 2.825,
+              "abs_step_db": 1.806,
+              "unvoiced_ms": 190.0,
+              "mean_intro_ms": 541.8667,
+              "block_repeats": 0,
+              "peak_pcm16": 26206
+            },
+            "sigh": {
+              "items": 20,
+              "spoken_words_per_view": 93,
+              "errors": [
+                15,
+                1
+              ],
+              "junctions_voiced_both_sides": 20,
+              "abs_step_st": 1.473,
+              "abs_step_db": 2.452,
+              "unvoiced_ms": 210.0,
+              "mean_intro_ms": 630.9333,
+              "block_repeats": 0,
+              "peak_pcm16": 20489
+            }
+          },
+          "local": {
+            "all": {
+              "items": 40,
+              "spoken_words_per_view": 180,
+              "errors": [
+                33,
+                8
+              ],
+              "junctions_voiced_both_sides": 40,
+              "abs_step_st": 1.7065,
+              "abs_step_db": 2.449,
+              "unvoiced_ms": 200.0,
+              "mean_intro_ms": 586.4,
+              "block_repeats": 0,
+              "peak_pcm16": 26206
+            },
+            "giggle": {
+              "items": 20,
+              "spoken_words_per_view": 87,
+              "errors": [
+                17,
+                7
+              ],
+              "junctions_voiced_both_sides": 20,
+              "abs_step_st": 3.636,
+              "abs_step_db": 2.34,
+              "unvoiced_ms": 190.0,
+              "mean_intro_ms": 541.8667,
+              "block_repeats": 0,
+              "peak_pcm16": 26206
+            },
+            "sigh": {
+              "items": 20,
+              "spoken_words_per_view": 93,
+              "errors": [
+                16,
+                1
+              ],
+              "junctions_voiced_both_sides": 20,
+              "abs_step_st": 1.232,
+              "abs_step_db": 2.9395,
+              "unvoiced_ms": 210.0,
+              "mean_intro_ms": 630.9333,
+              "block_repeats": 0,
+              "peak_pcm16": 20489
+            }
+          }
+        },
+        "max_tail_lsb": 1,
+        "content_errors_per_sentence": [
+          1.075,
+          1.025,
+          -0.05,
+          -0.175,
+          0.1
+        ],
+        "cpu_first_ms": [
+          183.78041,
+          182.02298,
+          -1.75743,
+          -38.17462,
+          32.1538
+        ],
+        "cpu_rtf": [
+          0.16727,
+          0.17196,
+          0.00469,
+          -0.02115,
+          0.03025
+        ],
+        "local_transition_counts": [
+          40,
+          40
+        ]
+      },
+      "sigh": {
+        "paired": {
+          "count": 20,
+          "step_st": {
+            "medians": [
+              1.473,
+              1.232
+            ],
+            "decreased": 7,
+            "increased": 13
+          },
+          "step_db": {
+            "medians": [
+              2.452,
+              2.9395
+            ],
+            "decreased": 13,
+            "increased": 7
+          },
+          "unvoiced_ms": {
+            "medians": [
+              210.0,
+              210.0
+            ],
+            "decreased": 10,
+            "increased": 4
+          }
+        },
+        "mean_absolute": {
+          "step_st": [
+            1.73725,
+            1.7117,
+            -0.02555,
+            -0.42605,
+            0.36186
+          ],
+          "step_db": [
+            3.6501,
+            3.42045,
+            -0.22965,
+            -1.62888,
+            1.25936
+          ],
+          "unvoiced_ms": [
+            242.5,
+            237.0,
+            -5.5,
+            -11.5,
+            0.5
+          ]
+        },
+        "arms": {
+          "predicted": {
+            "all": {
+              "items": 20,
+              "spoken_words_per_view": 93,
+              "errors": [
+                15,
+                1
+              ],
+              "junctions_voiced_both_sides": 20,
+              "abs_step_st": 1.473,
+              "abs_step_db": 2.452,
+              "unvoiced_ms": 210.0,
+              "mean_intro_ms": 630.9333,
+              "block_repeats": 0,
+              "peak_pcm16": 20489
+            },
+            "sigh": {
+              "items": 20,
+              "spoken_words_per_view": 93,
+              "errors": [
+                15,
+                1
+              ],
+              "junctions_voiced_both_sides": 20,
+              "abs_step_st": 1.473,
+              "abs_step_db": 2.452,
+              "unvoiced_ms": 210.0,
+              "mean_intro_ms": 630.9333,
+              "block_repeats": 0,
+              "peak_pcm16": 20489
+            }
+          },
+          "local": {
+            "all": {
+              "items": 20,
+              "spoken_words_per_view": 93,
+              "errors": [
+                16,
+                1
+              ],
+              "junctions_voiced_both_sides": 20,
+              "abs_step_st": 1.232,
+              "abs_step_db": 2.9395,
+              "unvoiced_ms": 210.0,
+              "mean_intro_ms": 630.9333,
+              "block_repeats": 0,
+              "peak_pcm16": 20489
+            },
+            "sigh": {
+              "items": 20,
+              "spoken_words_per_view": 93,
+              "errors": [
+                16,
+                1
+              ],
+              "junctions_voiced_both_sides": 20,
+              "abs_step_st": 1.232,
+              "abs_step_db": 2.9395,
+              "unvoiced_ms": 210.0,
+              "mean_intro_ms": 630.9333,
+              "block_repeats": 0,
+              "peak_pcm16": 20489
+            }
+          }
+        },
+        "max_tail_lsb": 1,
+        "content_errors_per_sentence": [
+          0.8,
+          0.85,
+          0.05,
+          -0.15,
+          0.3
+        ],
+        "cpu_first_ms": [
+          163.1333,
+          180.48266,
+          17.34936,
+          -18.43279,
+          56.00092
+        ],
+        "cpu_rtf": [
+          0.16394,
+          0.16869,
+          0.00475,
+          -0.03324,
+          0.04071
+        ],
+        "local_transition_counts": [
+          20,
+          20
+        ]
+      },
+      "giggle": {
+        "paired": {
+          "count": 20,
+          "step_st": {
+            "medians": [
+              2.825,
+              3.636
+            ],
+            "decreased": 6,
+            "increased": 14
+          },
+          "step_db": {
+            "medians": [
+              1.806,
+              2.34
+            ],
+            "decreased": 11,
+            "increased": 9
+          },
+          "unvoiced_ms": {
+            "medians": [
+              190.0,
+              190.0
+            ],
+            "decreased": 8,
+            "increased": 0
+          }
+        },
+        "mean_absolute": {
+          "step_st": [
+            3.0833,
+            3.33715,
+            0.25385,
+            -0.06695,
+            0.53291
+          ],
+          "step_db": [
+            2.484,
+            2.33655,
+            -0.14745,
+            -0.70535,
+            0.35001
+          ],
+          "unvoiced_ms": [
+            184.5,
+            179.0,
+            -5.5,
+            -9.0,
+            -2.5
+          ]
+        },
+        "arms": {
+          "predicted": {
+            "all": {
+              "items": 20,
+              "spoken_words_per_view": 87,
+              "errors": [
+                18,
+                9
+              ],
+              "junctions_voiced_both_sides": 20,
+              "abs_step_st": 2.825,
+              "abs_step_db": 1.806,
+              "unvoiced_ms": 190.0,
+              "mean_intro_ms": 541.8667,
+              "block_repeats": 0,
+              "peak_pcm16": 26206
+            },
+            "giggle": {
+              "items": 20,
+              "spoken_words_per_view": 87,
+              "errors": [
+                18,
+                9
+              ],
+              "junctions_voiced_both_sides": 20,
+              "abs_step_st": 2.825,
+              "abs_step_db": 1.806,
+              "unvoiced_ms": 190.0,
+              "mean_intro_ms": 541.8667,
+              "block_repeats": 0,
+              "peak_pcm16": 26206
+            }
+          },
+          "local": {
+            "all": {
+              "items": 20,
+              "spoken_words_per_view": 87,
+              "errors": [
+                17,
+                7
+              ],
+              "junctions_voiced_both_sides": 20,
+              "abs_step_st": 3.636,
+              "abs_step_db": 2.34,
+              "unvoiced_ms": 190.0,
+              "mean_intro_ms": 541.8667,
+              "block_repeats": 0,
+              "peak_pcm16": 26206
+            },
+            "giggle": {
+              "items": 20,
+              "spoken_words_per_view": 87,
+              "errors": [
+                17,
+                7
+              ],
+              "junctions_voiced_both_sides": 20,
+              "abs_step_st": 3.636,
+              "abs_step_db": 2.34,
+              "unvoiced_ms": 190.0,
+              "mean_intro_ms": 541.8667,
+              "block_repeats": 0,
+              "peak_pcm16": 26206
+            }
+          }
+        },
+        "max_tail_lsb": 1,
+        "content_errors_per_sentence": [
+          1.35,
+          1.2,
+          -0.15,
+          -0.3,
+          0.0
+        ],
+        "cpu_first_ms": [
+          204.42752,
+          183.56329,
+          -20.86423,
+          -80.47235,
+          34.96993
+        ],
+        "cpu_rtf": [
+          0.1706,
+          0.17523,
+          0.00463,
+          -0.0296,
+          0.04053
+        ],
+        "local_transition_counts": [
+          20,
+          20
+        ]
+      }
+    }
+  }
+}

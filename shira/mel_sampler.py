@@ -181,7 +181,9 @@ class DesktopVoice:
         if groups not in (False, True, "aligned", "clear"):
             raise ValueError("invalid group control")
         self.groups = groups
-        self.bridge = bool(bridge)
+        if bridge not in (False, True, "local"):
+            raise ValueError("invalid reaction bridge")
+        self.bridge = bridge if bridge == "local" else bool(bridge)
         if entry not in (False, True, "prior", "narrow"):
             raise ValueError("invalid entry control")
         self.entry = entry

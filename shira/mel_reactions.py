@@ -153,6 +153,40 @@ def glide(mel, shift):
     return result + change[:, None] * np.float32(0.32)
 
 
+_HARMONIC = (CENTRES >= 140) & (CENTRES < 370)
+_BASE = (CENTRES > 130) & (CENTRES < 470)
+_AIR = CENTRES > 3800
+
+
+def register(mel, start=0):
+    """Approximate the speaker register from at most twelve voiced frames.
+
+    Use the energy centroid around the expected first harmonic as a pitch
+    proxy. This does not assume a known waveform or a complete pitch track.
+    """
+    block = mel[start : start + 41] if start else mel
+    if len(block) < 4:
+        return None
+    power = np.exp(np.clip(2 * block, -30, 24))
+    level = 10 * np.log10(power.sum(1))
+    low, air = block[:, _BASE].max(1), block[:, _AIR].max(1)
+    voiced = np.flatnonzero(
+        (level > np.quantile(level, 0.9) - 19.0) & (low > air + 0.25)
+    )
+    if len(voiced) < 4:
+        return None
+    voiced = voiced[:12] if start else voiced[-12:]
+    energy = power[voiced][:, _HARMONIC]
+    centre = (energy @ CENTRES[_HARMONIC]) / energy.sum(1)
+    confidence = np.clip(1.0 - (centre.std() - 28.0) / 50.0, 0.5, 1.0)
+    return (
+        float(np.median(centre)),
+        float(np.quantile(level[voiced], 0.8)),
+        int(start + voiced[0]),
+        float(confidence),
+    )
+
+
 @dataclass(frozen=True)
 class Handoff:
     """Small, signal-dependent transition on both sides of the opening."""
@@ -163,6 +197,56 @@ class Handoff:
     trim: float
     shift: np.ndarray
     gain: np.ndarray
+
+    @classmethod
+    def local(cls, kind, first, body, attack, gesture, prior):
+        """Measure the actual gesture, then share the correction with speech."""
+        if kind not in ("sigh", "giggle"):
+            return None
+        a, b = register(gesture), register(prior, body)
+        if a is None or b is None:
+            return None
+        hz0, db0, _, stability0 = a
+        hz1, db1, anchor, stability1 = b
+        step = np.log(hz1 / hz0)
+        hiss = first in "жзчшсщцф"
+        if kind == "sigh":
+            # A small upward motion into speech is natural. A sibilant is
+            # less reliable than a rounded vowel for the onset estimate.
+            shift = (step - 0.42 * np.log(2) / 12) * 0.92
+            if hiss:
+                shift *= 0.30
+            tilt = np.clip(0.68 * shift * stability0 * stability1, -0.13, 0.13)
+            speech = -0.34 * shift * stability0 * stability1
+            bias = 1.85 if first in "ауеияойёыэю" else 1.18
+            db = 0.89 * np.clip(db1 - db0 - bias - 0.45, -2.0, 0.7 if hiss else 4.6)
+            share = 0.19
+        else:
+            shift = (step + 0.63 * np.log(2) / 12) * 0.85
+            if hiss:
+                shift *= 1.16
+            tilt = np.clip(0.59 * shift * stability0 * stability1, -0.09, 0.09)
+            speech = -0.20 * shift * stability0 * stability1
+            if abs(step) < 0.04:
+                speech *= 0.4
+            db = 0.78 * np.clip(db1 - db0 + 0.35, -4.15, 0.45)
+            share = 0.17
+        # Keep the original timeline and limit the speech correction to the
+        # existing finite attack. No lookahead beyond the acoustic prior.
+        n = min(attack, len(prior))
+        ticks = np.arange(n)
+        weight = np.clip((ticks - body + 1) / 3.0, 0, 1)
+        weight *= np.clip((attack - ticks) / 8, 0, 1)
+        weight *= np.exp(-0.5 * ((ticks - (anchor + 5)) / 10.0) ** 2)
+        weight *= ramp((prior[:n, CENTRES < 690].max(1) + 2) / 4.0)
+        return cls(
+            0.0,
+            1.0,
+            tilt,
+            (1 - share) * db * SIZE,
+            np.clip(speech, -0.06, 0.06) * weight,
+            -share * db * weight,
+        )
 
     @classmethod
     def predict(cls, kind, body, attack, q):
@@ -309,7 +393,7 @@ class Reactions:
         hz = 245 * np.exp(pitch / 4)
         speed, offset, center = SHAPE[kind]
         attack = int(indices[0] + 25)
-        handoff = Handoff.predict(kind, body, attack, q) if bridge else None
+        handoff = Handoff.predict(kind, body, attack, q) if bridge is True else None
         if handoff is not None:
             offset += handoff.offset
             center *= handoff.centre
@@ -343,12 +427,15 @@ class Reactions:
             return Intro(2, np.clip(breath, -11.625, 5.375), 12, mid)
         gap = max(0, (2 if match[2] == "," else 5) - (body - cut) // 3)
         if gap:
-            bridge = np.linspace(y[-1], p[cut], gap + 2)[1:-1]
-            bridge = (
-                np.minimum(bridge, -6) - np.sin(np.linspace(0.1, 3.0, gap))[:, None] * 2
+            silence = np.linspace(y[-1], p[cut], gap + 2)[1:-1]
+            silence = (
+                np.minimum(silence, -6)
+                - np.sin(np.linspace(0.1, 3.0, gap))[:, None] * 2
             )
-            y = np.concatenate((y, bridge.astype("f")))
+            y = np.concatenate((y, silence.astype("f")))
         y = np.clip(y, -11.625, 5.375)
+        if bridge == "local":
+            handoff = Handoff.local(kind, plain[match.end()], body, attack, y, p)
         if handoff is not None:
             y = glide(y, handoff.tilt) + np.float32(handoff.trim)
             y = np.clip(y, -11.625, 5.375)
