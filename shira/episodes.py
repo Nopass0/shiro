@@ -102,6 +102,18 @@ CREATE TABLE IF NOT EXISTS postings(
     id INTEGER NOT NULL, PRIMARY KEY(tag,pinned,stamp,id)
 ) WITHOUT ROWID;
 """
+# A secondary, text-free index. Past fact rows remain available to the
+# management UI but are never replayed to the language model. Deletion has
+# no path back to a superseded claim, including for older user_version=1 DBs.
+_FACTS = """
+CREATE TABLE IF NOT EXISTS facts(
+    id INTEGER PRIMARY KEY, slot BLOB NOT NULL, active INTEGER NOT NULL
+);
+CREATE UNIQUE INDEX IF NOT EXISTS by_slot ON facts(slot) WHERE active=1;
+CREATE TRIGGER IF NOT EXISTS drop_fact AFTER DELETE ON turns BEGIN
+    DELETE FROM facts WHERE id=old.id;
+END;
+"""
 _FIELDS = "id,stamp,grp,count,pinned,goal,vec,tags"
 
 
@@ -368,6 +380,7 @@ class Episodes:
                     )
                 elif version != 1:
                     raise sqlite3.DatabaseError("unsupported episodes schema")
+                db.executescript(_FACTS)
             except sqlite3.Error:
                 db.close()
                 raise
@@ -413,8 +426,21 @@ class Episodes:
     def _links(keys, pinned, stamp, entry):
         return [(tag, pinned, stamp, entry) for tag in keys]
 
-    def _append(self, text, stamp, payload, embedding, generation, goal=0, order=0):
-        group = self._group
+    def _append(
+        self,
+        text,
+        stamp,
+        payload,
+        embedding,
+        generation,
+        goal=0,
+        order=0,
+        *,
+        fact=False,
+    ):
+        # Every accepted correction is an occurrence, even A → B → A in
+        # a single second. Keep it out of ordinary message deduplication.
+        group = None if fact else self._group
         if goal:
             grp = -(stamp // DAY + 1)
         elif (
@@ -460,8 +486,33 @@ class Episodes:
         return entry
 
     @_fallback(list)
-    def _batch(self, items, goal=0, order=0):
+    def _batch(
+        self,
+        items,
+        goal=0,
+        order=0,
+        *,
+        slot=None,
+        version=None,
+        cancel=None,
+        invalidate=(),
+    ):
         if not 1 <= len(items) <= BATCH or (generation := self._generation()) is None:
+            return []
+        if slot is not None and (
+            goal
+            or len(items) != 1
+            or type(slot) is not bytes
+            or len(slot) != 20
+            or type(version) is not int
+            or version != generation
+        ):
+            return []
+        if invalidate and (
+            slot is None
+            or len(invalidate) > 2
+            or any(type(s) is not bytes or len(s) != 20 for s in invalidate)
+        ):
             return []
         accepted = []
         for text, stamp in items:
@@ -475,14 +526,84 @@ class Episodes:
         embeddings = self._vectors.encode([row[0] for row in accepted])
         with self.db:
             self.db.execute("BEGIN IMMEDIATE")
-            if generation != self._generation():
+            if generation != self._generation() or (cancel is not None and cancel()):
                 return []
             ids = [
-                self._append(*row, vector, generation, goal, order)
-                for row, vector in zip(accepted, embeddings)
+                self._append(
+                    *row, vector, generation, goal, order, fact=slot is not None
+                )
+                for row, vector in zip(accepted, embeddings, strict=True)
             ]
+            if slot is not None:
+                self.db.executemany(
+                    "UPDATE facts SET active=0 WHERE active=1 AND slot=?",
+                    [(val,) for val in (slot, *invalidate)],
+                )
+                self.db.execute("INSERT INTO facts VALUES (?,?,1)", (ids[0], slot))
+                self.db.execute(
+                    "UPDATE settings SET generation=generation+1 WHERE id=1"
+                )
+                self._group = None
         self._full = False
         return ids
+
+    @_fallback(None)
+    def version(self):
+        return self._generation()
+
+    def revise(self, text, slot, version, cancel=None, *, at=None, invalidate=()):
+        """Store a user utterance and replace its active index in one transaction."""
+        ids = (
+            self._batch(
+                [(text, int(time.time() if at is None else at))],
+                slot=slot,
+                invalidate=invalidate,
+                version=version,
+                cancel=cancel,
+            )
+            if slot is not None
+            else []
+        )
+        return ids[0] if ids else None
+
+    @_fallback(False)
+    def stale(self, slot, version, cancel):
+        """An uncertain correction can retire an answer, never invent a new value."""
+        if type(slot) is not bytes or len(slot) != 20 or type(version) is not int:
+            return False
+        with self.db:
+            self.db.execute("BEGIN IMMEDIATE")
+            if version != self._generation() or cancel():
+                return False
+            row = self.db.execute(
+                "UPDATE facts SET active=0 WHERE active=1 AND slot=?", (slot,)
+            )
+            if row.rowcount:
+                self.db.execute(
+                    "UPDATE settings SET generation=generation+1 WHERE id=1"
+                )
+                self._group = None
+                return True
+            return False
+
+    @_fallback(None)
+    def latest(self, slot, version):
+        if type(slot) is not bytes or len(slot) != 20 or type(version) is not int:
+            return None
+        with self.db:
+            self.db.execute("BEGIN")
+            if version != self._generation():
+                return None
+            row = self.db.execute(
+                "SELECT turns.id FROM facts JOIN turns USING(id) "
+                "WHERE facts.slot=? AND facts.active=1 AND turns.goal=0",
+                (slot,),
+            ).fetchone()
+            if row:
+                records = self._rows([row[0]])
+                if records:
+                    return records[0]
+        return None
 
     def record(self, text, *, role="user", route="chat", at=None):
         if role != "user" or route != "chat":
@@ -665,6 +786,18 @@ class Episodes:
             )
         return result
 
+    def _readable(self, ids, auto):
+        if auto and ids:
+            marks = ",".join("?" * len(ids))
+            hidden = {
+                r[0]
+                for r in self.db.execute(
+                    f"SELECT id FROM facts WHERE id IN ({marks})", tuple(ids)
+                )
+            }
+            ids = [i for i in ids if i not in hidden]
+        return self._rows(ids)
+
     @_fallback(list)
     def _read(self, query, limit, pinned, since, until, auto):
         generation = self._generation()
@@ -695,7 +828,7 @@ class Episodes:
                 ids = self._rank(
                     keys, embedding, pinned, lower, upper, limit, identifiers, auto
                 )
-                rows = self._rows(ids)
+                rows = self._readable(ids, auto)
                 if identifiers:
                     # Don't substitute another project with the same vocabulary.
                     rows = [
@@ -719,7 +852,7 @@ class Episodes:
                         (lower, upper, limit),
                     )
                 ]
-            return self._rows(ids)
+            return self._readable(ids, auto)
 
     def records(self, query="", limit=50, pinned=None, *, since=None, until=None):
         """Explicit management view. Time bounds use Unix seconds, [since, until)."""

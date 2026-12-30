@@ -172,6 +172,12 @@ def digest(data):
 def sets(a):
     inputs = Inputs()
     data = prepare(make(0, a.n, a.controls, SEED), inputs.tok)
+    if getattr(a, "extra", 0):
+        from bench.recollect_extra import extras
+
+        data.extend(
+            prepare(extras(a.extra), inputs.tok, {clean(r[2][0]) for r in data})
+        )
     val = prepare(
         make(1, 2019, 1600, SEED + 1), inputs.tok, {clean(r[2][0]) for r in data}
     )
@@ -278,6 +284,7 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("work", type=Path)
     p.add_argument("--n", type=int, default=21400)
+    p.add_argument("--extra", type=int, default=0)
     p.add_argument("--controls", type=int, default=7800)
     p.add_argument("--batch", type=int, default=40)
     p.add_argument("--epochs", type=int, default=4)

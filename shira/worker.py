@@ -77,6 +77,9 @@ class Local:
         self.memory = Memory(folder)
         self.actions = Actions(models, base, self.memory)
         self.episodes = Episodes(folder, semantic=self.actions.router.semantic)
+        from .fact_turn import Facts
+
+        self.facts = Facts(base, models)
         from .answer_bank import AnswerBank
 
         self.answers = AnswerBank(models, self.actions.router.semantic, self.memory)
@@ -245,6 +248,7 @@ class Local:
         race_state = r.pop("race_state", None)
         hint = r.pop("suggested_guide", None)
         private = r.pop("private_mode", False)
+        archive_allowed = r.pop("archive_allowed", True)
         idx = r.pop("faq", 0)
         confidence = r.pop("faq_conf", 0.0)
         if cancel():
@@ -346,7 +350,7 @@ class Local:
             return
         # Old turns are untrusted quoted context for chat only. Actions and
         # voice commands are resolved before this point, on the live request.
-        recall = self.episodes.context(request)
+        recall = self.episodes.context(request) if archive_allowed and not racing else ""
         if recall:
             context = "\n".join(filter(None, (context, recall)))
             r["recalled"] = True
@@ -413,6 +417,11 @@ class Local:
         if result and keep and not context:
             record(result)
 
+    def private_archive(self, obj):
+        return (obj.get("personal_facts", obj.get("personal")) is True
+                and not obj.get("demo") and not obj.get("screen")
+                and "prior_clause" not in obj and self.watch is None and not self.watching)
+
     def ask(self, obj, cancel):
         q = obj["text"]
         if not isinstance(q, str) or not 1 <= len(q) <= 4096:
@@ -475,6 +484,21 @@ class Local:
                 }.get(val, "Хорошо, учту."),
                 "voice",
             )
+        if (self.private_archive(obj) and getattr(self, "facts", None) is not None
+                and self.actions.task is None and not cancel()):
+            # A saved personal reply has priority over inference. Window, task
+            # and mixed-microphone turns never reach this shortcut.
+            taught = self.answers.taught_exact(q) if obj.get("personal") is True else None
+            if taught is not None:
+                self.actions.cancel()
+                return answer("")
+            fact = self.facts.handle(self.episodes, q, cancel)
+            if fact is not None:
+                self.actions.cancel()
+                self.history.clear()
+                if self.generator:
+                    self.generator.clear()
+                return fact.result()
         sounds = self.observation(clean(q))
         if sounds is not None:
             self.actions.cancel()
@@ -611,7 +635,8 @@ class Local:
                 if reply is not None:
                     self.send("initiative", **reply)
             r = self.ask(obj, cancel)
-            if r["route"] == "chat":
+            if r["route"] == "chat" and r.get("source") != "episode":
+                r["archive_allowed"] = self.private_archive(obj)
                 r["private_mode"] = (obj.get("personal") is True
                     and not obj.get("demo") and not obj.get("screen") and self.watch is None
                     and not self.watching)
@@ -735,7 +760,9 @@ class Local:
             )
         )
         self.send("mood", id=serial, mood=mood)
-        if r["route"] == "chat":
+        if r["route"] == "chat" and r.get("source") != "episode":
+            if r.get("joined_speech"):
+                r["archive_allowed"] = False
             if (op == "ask" and not obj.get("demo") and not obj.get("screen")
                     and self.watch is None and not self.watching and self.actions.task is None):
                 r["allow_long_help"] = True
@@ -755,6 +782,7 @@ class Local:
                 op == "ask"
                 and r["route"] == "chat"
                 and r.get("source") in {"model", "faq"}
+                and self.private_archive(obj)
             ):
                 self.episodes.record(q)
             elif (
@@ -774,6 +802,7 @@ class Local:
             "needle": "Поиск по образцу",
             "model": "Локальная модель",
             "taught": "Твой ответ",
+            "episode": "Память разговора",
             "card": "Справка Широ",
             "guide": "Справка по компьютеру",
             "faq": "Быстрый ответ",
@@ -782,6 +811,8 @@ class Local:
             "guard": "Проверка",
             "local": "Локально",
         }.get(r.get("source"), "На устройстве")
+        if r.get("source")=="episode" and r.get("episode_id"):
+            source += f"  №{r['episode_id']}"
         info = f"{source}  ·  {round(elapsed)} мс"
         if r.get("stats"):
             info = f"Первый токен за {round(r['stats'].get('first_ms', 0))} мс  ·  {r['stats'].get('tps', 0):.1f} ток/с"

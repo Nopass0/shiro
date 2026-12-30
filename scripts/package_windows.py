@@ -111,6 +111,7 @@ OPTIONAL_MODELS = (
     "reader_quality.npz",
     "reader_names.npz",
     "reader_memos.onnx",
+    "recollect.onnx",
     "reader_review.onnx",
     "reader_memo_quality.npz",
     "drag.onnx",
@@ -816,6 +817,13 @@ See RuBERT-LICENSE.txt. Shiro converted the encoder to ONNX and separated
 the quantized token embedding table, scales and vocabulary.
 https://huggingface.co/sergeyzh/rubert-tiny-turbo/tree/93769a3baad2b037e5c2e4312fccf6bcfe082bf1
 https://huggingface.co/cointegrated/rubert-tiny2/tree/e8ed3b0c8bbf4fb6984c3de043bf7d2f4e5969ae
+
+Shiro's personal fact reader reuses these RuBERT embeddings, modifies the encoder,
+and adds mode, category and span heads. Training uses locally generated examples
+and Russian controls from MASSIVE, FitzGerald et al., 2022, CC BY 4.0.
+The controls were re-labelled as out-of-task examples and combined with Shiro data.
+https://huggingface.co/datasets/AmazonScience/massive
+https://creativecommons.org/licenses/by/4.0/
 
 Shiro reader models use the shared RuBERT embeddings above. Modified encoder,
 trained start/end projections, small document field classifier and quantization.
